@@ -1,8 +1,4 @@
-source_id	tier	title	publisher_or_owner	url	accessed_at	allowed_use	notes
-SRC-QIDIAN-BOOK	primary	仙逆作品页	起点中文网 / 阅文集团	https://book.qidian.com/info/1264634/	2026-08-08	Chinese metadata and edition verification	Authoritative work page; full chapter access may require an account or purchase.
-SRC-QIDIAN-CATALOG	primary	仙逆目录	起点中文网 / 阅文集团	https://www.qidian.com/book/1264634/catalog/	2026-08-08	Chinese chapter metadata and edition alignment	Authoritative current catalog; preserve chapter IDs and composite-label evidence.
-SRC-WW-BOOK	primary-licensed	Renegade Immortal	Wuxiaworld	https://www.wuxiaworld.com/novel/renegade-immortal	2026-08-08	Metadata only	Licensed English title, author, translator, licensor, and platform entry count; do not ingest prose.
-SRC-WW-POLICY	primary-policy	Fan Translations & Reposting Policy	Wuxiaworld	https://support.wuxiaworld.com/support/solutions/articles/157000302560-fan-translations-reposting-policy	2026-08-08	Rights boundary	Explicitly excludes unauthorized reuse/retranslation of Wuxiaworld text.
-SRC-WW-POSTSCRIPT	primary-licensed	Renegade Immortal - Postscript	Wuxiaworld	https://www.wuxiaworld.com/novel/renegade-immortal/rge-chapter-2089	2026-08-08	Metadata only	Page explicitly identifies the item as an author postscript; never import its English prose.
-SRC-LOCAL-CLEAN	project-primary	仙逆.txt	User-supplied workspace	仙逆.txt	2026-08-08	Diplomatic source	Immutable baseline after approved paratext removal.
-SRC-LOCAL-LOG	project-primary	原文清理记录	User-supplied workspace	source-cleaning-log.md	2026-08-08	Provenance and author-note claims	Not corpus text.
+source_id	tier	language	source_kind	authority_level	title	publisher_or_owner	locator	accessed_at	allowed_use	notes
+SRC-LOCAL-CLEAN	project-authority	zh	local-corpus	project-only	仙逆.txt	用户提供的工作区	仙逆.txt	2026-08-08	底本、内部一致性审计与中文校勘	唯一正文权威；字节级不可变，任何修订只能进入补丁层。
+SRC-LOCAL-LOG	provenance-only	zh	project-record	project-only	原文清理记录	用户提供的工作区	source-cleaning-log.md	2026-08-08	来源链、白名单删除与作者附言所载纠错线索	不是小说语料，不得并入正文；其中可证伪线索必须回查现存本地正文。
+SRC-LOCAL-MANIFEST	integrity-control	und	project-record	project-only	底本校验清单	本项目	data/source/baseline.json	2026-08-08	哈希、编码、换行与清理证据校验	只证明当前本地底本身份与重建条件，不证明任何外部版本关系。

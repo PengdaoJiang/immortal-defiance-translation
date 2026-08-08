@@ -244,7 +244,7 @@ class IntegrationTests(unittest.TestCase):
         invalid = {
             name: False for name in pipeline.REQUIRED_EDITORIAL_DECISIONS
         }
-        invalid["rights_cleared_for_intended_use"] = "false"
+        invalid["intended_use_confirmed"] = "false"
         with self.assertRaises(pipeline.PipelineError):
             pipeline.validate_editorial_decisions(
                 {"editorial_decisions": invalid}
@@ -259,6 +259,21 @@ class IntegrationTests(unittest.TestCase):
                 with self.subTest(decision=name):
                     self.assertTrue(locks["verified"][name])
                     self.assertTrue(locks["details"][name])
+
+    def test_gate_decisions_require_semantically_relevant_artifact_locks(self) -> None:
+        gate = pipeline.load_json(pipeline.GATE_PATH)
+        gate["editorial_decisions"]["full_text_alignment_completed"] = True
+        project_hash = pipeline.sha256_bytes(pipeline.CONFIG_PATH.read_bytes())
+        gate["artifact_locks"]["full_text_alignment_completed"] = [
+            {"path": "project.json", "sha256": project_hash}
+        ]
+        decisions = pipeline.validate_editorial_decisions(gate)
+        locks = pipeline.validate_gate_artifact_locks(gate, decisions)
+        self.assertFalse(locks["verified"]["full_text_alignment_completed"])
+        self.assertIn(
+            "required semantic artifact is not locked",
+            str(locks["details"]["full_text_alignment_completed"]),
+        )
 
 
 if __name__ == "__main__":

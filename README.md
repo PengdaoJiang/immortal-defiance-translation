@@ -1,6 +1,6 @@
 # 《仙逆》专业英译工程
 
-本工作区采用“不可变中文基线 + 可审计修订层 + 稳定段落对齐 + 可重建检索/质检”的结构。全面翻译尚未启动；当前阶段先完成中文清理、结构校勘、考据、术语和启动闸门。译文层暂按英语预配置，须由用户确认目标语言后才启动试译；中文底稿工程不受该选择影响。
+本工作区采用“不可变中文基线 + 可审计修订层 + 稳定段落对齐 + 可重建检索/质检”的结构。目标语言已确认为英语，但全面翻译尚未启动。启动前依次完成：中文全文对齐与校勘、中文名词考据、英译命名设计、代表性试译与风格定稿。
 
 ## 当前文本层级
 
@@ -10,7 +10,7 @@
 4. `build/corpus.sqlite3`：按卷、物理章节单元和稳定段落 ID 建立的中文全文检索库。
 5. `translation/en/`：未来英文译文；必须与源段落 ID 对齐。
 
-原文有 13 卷、2,079 个物理章节单元，显示章号最终到 2088。两个范围章和六处本地重号/边界异常意味着“章号”不能作为数据库主键；流水线使用 `SU-000001` 形式的顺序稳定 ID。四组重号已由起点一手目录确认，1373与1389另按版本异常登记，不能一概自动重编号。
+原文有 13 卷、2,079 个物理章节单元，显示章号最终到 2088。两个范围题头和六组本地重号／边界异常意味着“章号”不能作为数据库主键；流水线使用 `SU-000001` 形式的顺序稳定 ID。所有结构判断只依据本地中文文本及其内部一致性；外部平台目录和既有英译均被全面排除。
 
 ## 常用命令
 
@@ -20,16 +20,21 @@ python -X utf8 scripts/novel_pipeline.py build
 python -X utf8 scripts/novel_pipeline.py audit
 python -X utf8 scripts/novel_pipeline.py search "罗天星域" --limit 10
 python -X utf8 scripts/novel_pipeline.py gate
+python -X utf8 scripts/novel_pipeline.py chinese-qa
+python -X utf8 scripts/novel_pipeline.py nomenclature-qa
 python -X utf8 scripts/novel_pipeline.py translation-qa
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-`build` 会校验基线哈希、应用补丁、切分卷章、生成段落对齐模板、建立 SQLite FTS5 检索库和审计报告。`translation-qa` 会检查译文单元的源哈希、状态和段落覆盖；任何锚点不匹配都会中止，不会产生“尽量修”的模糊结果。
+`build` 会校验基线哈希、应用补丁、切分卷章、生成中文审查模板、建立 SQLite FTS5 检索库和审计报告。`chinese-qa` 核验 2,093 个中文审查范围（前置文本、13 个卷题、2,079 个物理单元）的覆盖与双人终审；`nomenclature-qa` 分开报告 N0–N1 中文名词考据和 N2–N4 英译命名设计；`translation-qa` 留给将来的译文单元。任何源哈希失配都会使依赖记录失效。
 
 ## 关键入口
 
 - 中文文本政策：`docs/editorial/source-policy.md`
+- 中文全文对齐：`docs/workflow/full-text-alignment.md`
 - 英译风格基线：`docs/editorial/translation-style-guide.md`
+- 项目品味档案：`docs/editorial/taste-profile.md`
+- 中文名词考据与英译命名设计：`docs/workflow/nomenclature-research.md`
 - 术语与身份建模政策：`docs/editorial/termbase-policy.md`
 - 前置工作闸门：`docs/workflow/pretranslation-gate.md`
 - 初步考据与权利边界：`docs/research/baseline-research.md`

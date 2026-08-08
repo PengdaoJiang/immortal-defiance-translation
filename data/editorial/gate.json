@@ -1,42 +1,51 @@
 {
   "schema_version": 1,
   "editorial_decisions": {
-    "composite_ranges_resolved_or_accepted": true,
-    "repeated_chapter_numbers_resolved_or_accepted": true,
-    "target_language_confirmed": false,
-    "high_severity_text_issues_closed_or_waived": false,
-    "core_termbase_frozen": false,
+    "local_source_structure_policy_accepted": true,
+    "target_language_confirmed": true,
+    "full_text_alignment_completed": false,
+    "chinese_nomenclature_research_completed": false,
+    "english_naming_system_approved": false,
     "pilot_translation_approved": false,
     "style_guide_frozen": false,
-    "rights_cleared_for_intended_use": false
+    "intended_use_confirmed": true
   },
   "artifact_locks": {
-    "composite_ranges_resolved_or_accepted": [
+    "local_source_structure_policy_accepted": [
       {
         "path": "data/research/decisions.tsv",
-        "sha256": "C7848180246E3685640BC740C4DB3492EB2B1CE6557C4A9ADBFC32F7C14EACD5"
+        "sha256": "37F03170FF42C1A7CE528A56B804BDE5B5659A3DDF28B9EBFFFF2D5E82B2C3CE"
       },
       {
         "path": "data/research/structure-evidence.tsv",
-        "sha256": "87832211A97904EF6C5A7C2411FECFD4CF82228DF15BD6452DECC432E6B6A5D2"
-      }
-    ],
-    "repeated_chapter_numbers_resolved_or_accepted": [
-      {
-        "path": "data/research/decisions.tsv",
-        "sha256": "C7848180246E3685640BC740C4DB3492EB2B1CE6557C4A9ADBFC32F7C14EACD5"
+        "sha256": "DCAF34FC42646B3B1F493ED289D6D02C67F3434C4B43F2581803E06730D866F5"
       },
       {
-        "path": "data/research/structure-evidence.tsv",
-        "sha256": "87832211A97904EF6C5A7C2411FECFD4CF82228DF15BD6452DECC432E6B6A5D2"
+        "path": "docs/editorial/source-policy.md",
+        "sha256": "11A1799E3E221634A3E3CA0CA4AED3AF09F6C7F4963E85393492FEF035CB226A"
       }
     ],
-    "target_language_confirmed": [],
-    "high_severity_text_issues_closed_or_waived": [],
-    "core_termbase_frozen": [],
+    "target_language_confirmed": [
+      {
+        "path": "project.json",
+        "sha256": "45CE9259802826847B57988FDAAE2F90B14ABE98D8D3561EDAFD6883261A46F5"
+      },
+      {
+        "path": "data/research/decisions.tsv",
+        "sha256": "37F03170FF42C1A7CE528A56B804BDE5B5659A3DDF28B9EBFFFF2D5E82B2C3CE"
+      }
+    ],
+    "full_text_alignment_completed": [],
+    "chinese_nomenclature_research_completed": [],
+    "english_naming_system_approved": [],
     "pilot_translation_approved": [],
     "style_guide_frozen": [],
-    "rights_cleared_for_intended_use": []
+    "intended_use_confirmed": [
+      {
+        "path": "data/editorial/use-scope.json",
+        "sha256": "837E18327814E9A7EF7675156D521EA66F387A82DB3E1A67011F8857470850D4"
+      }
+    ]
   },
-  "notes": "The target layer is provisionally configured for English; user confirmation is required before pilot translation. Set a decision true only after recording its evidence in the issue/research ledgers. Rights clearance is required for public, distributed, or commercial use."
+  "notes": "English is confirmed. Formal translation remains blocked until complete Chinese full-text alignment, Chinese nomenclature provenance research, English naming design, representative pilot approval, style freeze, and intended-use confirmation. External platform catalogs and existing translations are excluded from every evidence path."
 }

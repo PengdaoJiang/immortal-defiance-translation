@@ -1,14 +1,14 @@
 issue_id	severity	category	status	source_location	observed	proposal	confidence	evidence_or_next_action	notes
-ISSUE-STRUCT-0001	high	structure	approved	5887;5977	第三卷卷题与第141、142章合行且重复	拆出一次卷题并保留两章原题	high	Internal sequence and cross-edition directory check	Applied only in critical view.
-ISSUE-STRUCT-0002	high	structure	approved	41591;41655	第七卷卷题与659章合行，660章前又重复	以659章为卷首并删除重复卷题	high	Volume six ends at 658; external directories also prefix volume seven at 659	Volume wording corrected under ISSUE-TERM-0001.
+ISSUE-STRUCT-0001	high	structure	approved	5887;5977	第三卷卷题与第141、142章合行且重复	拆出一次卷题并保留两章原题	high	本地卷章序列与两处原行足以证明合行和重复	Applied only in critical view.
+ISSUE-STRUCT-0002	high	structure	approved	41591;41655	第七卷卷题与659章合行，660章前又重复	以659章为卷首并删除重复卷题	high	本地第六卷止于658章；第七卷题先与659章合行并在660章前重复	Volume wording corrected under ISSUE-TERM-0001.
 ISSUE-STRUCT-0003	medium	structure	approved	106403;122571	章号与题名之间缺空格	补一个空格	high	Corpus heading convention	No semantic change.
 ISSUE-NUM-0001	high	chapter-number	approved	34881;35448;40533;56022;60558;69585;77538;85009;103010	九处重复号恰对应相邻缺号	按连续序列修正显示号	high	Each correction closes exactly one gap without changing unit order	Does not renumber the six source-attested duplicate groups.
-ISSUE-RANGE-0001	critical	edition-alignment	accepted	1936	第五十二章-第六十一章仅一个普通单元体量	按单一物理单元翻译；不虚构内部边界	high	Range heading recurs across independent directories; current source supplies no internal boundaries	Reopen only if an authorized edition supplies verifiable boundaries.
-ISSUE-RANGE-0002	critical	edition-alignment	accepted	2047	第六十四章-第七十章仅一个普通单元体量	按单一物理单元翻译；不虚构内部边界	high	Range heading recurs across independent directories; current source supplies no internal boundaries	Reopen only if an authorized edition supplies verifiable boundaries.
-ISSUE-DUPNUM-0001	high	chapter-number	accepted	45232;45299;83091;83144;88840;88895;106001;106059	717、1362、1455、1740各有两个不同正文单元与相同显示号	保留为不同 source_unit_id	high	起点当前目录每组均有两个不同 chapter ID 和题名	显示层可加 occurrence 后缀；不级联重编号。
-ISSUE-DUPNUM-0002	high	edition-numbering	accepted	83749;83802	本地有两个1373单元；起点现目录以1370/1371和1372/1373二合一造成重叠编目	保留两个内容单元，但不裁定第二单元的公开章号	medium-high	起点一手目录证明二合一/重叠异常；尚未取得可逐段比对的授权正文	不得声称起点当前目录有两个独立1373链接。
-ISSUE-BOUNDARY-0001	high	edition-boundary	detected	84729;84786;84805	第二个裸1389仅约781字，随后1390约2425字；起点仅有1389/1390二合一	保留 provenance 与物理单元，列为错误内部边界候选	medium-high	两段合计约一普通章；授权中文正文尚未逐段对齐	未核实前不删除题头、不合并、不猜题；阻止高严重度文本闸门关闭。
-ISSUE-TITLE-0001	medium	missing-title	detected	chapters 109,111-116,537,763-764,1117; second 1373; second 1389	十三个物理章头无题	核对权威目录；未裁定前保留空题	medium	Corpus-wide heading audit	Do not generate titles.
+ISSUE-RANGE-0001	critical	source-boundary	accepted	1936	第五十二章-第六十一章仅一个普通单元体量	按单一物理单元翻译；不虚构内部边界	high	本地L1936至L1982之间无独立章头；下一章明确为第62章	仅当全文内部证据能唯一定位边界，或用户明确提供新本地中文见证本时重开。
+ISSUE-RANGE-0002	critical	source-boundary	accepted	2047	第六十四章-第七十章仅一个普通单元体量	按单一物理单元翻译；不虚构内部边界	high	本地L2047至L2110之间无独立章头；下一章明确为第71章	仅当全文内部证据能唯一定位边界，或用户明确提供新本地中文见证本时重开。
+ISSUE-DUPNUM-0001	high	chapter-number	accepted	45232;45299;83091;83144;88840;88895;106001;106059	717、1362、1455、1740各有两个不同正文单元与相同显示号	保留为不同 source_unit_id	high	本地每组均有两个题名和正文不同的连续单元	显示层可加 occurrence 后缀；不级联重编号。
+ISSUE-DUPNUM-0002	high	source-numbering	detected	83749;83802	本地连续出现有题的1373与无题的1373，两段正文不同；异常成因不明	保留两个内容单元，不裁定第二单元的题名与正确显示号	medium	仅能由本地原行确认重号和缺题；全文内部证据尚不能唯一裁定	不得给异常附加外部版本解释；未裁定前显示为1373#2。
+ISSUE-BOUNDARY-0001	high	source-boundary	detected	84729;84786;84800	本地依次出现1389（1）、无题1389、1390（2），中间题头的作用与边界正确性未明	保留来源形态与物理单元，列为全文对齐的高优先级边界异常	medium	顺序、题头和正文长度均来自本地；现有证据不足以唯一裁定	未核实前不删除题头、不合并、不猜题；阻止高严重度文本闸门关闭。
+ISSUE-TITLE-0001	medium	missing-title	detected	chapters 109,111-116,537,763-764,1117; second 1373; second 1389	十三个物理章头无题	在全文内部对齐中核查语篇与编号；未裁定前保留空题	medium	Corpus-wide local heading audit	Do not generate titles.
 ISSUE-TERM-0001	high	setting-name	approved	41591;41655;41658;41687;41711	卷题、章题及两行正文误作罗云/罗云星域	改为罗天/罗天星域	high	罗天星域 420 次；误写仅三次；人物罗云另有其人	Line-scoped repair prevents damage to the person name.
 ISSUE-PUNCT-0001	high	punctuation	approved	55138;126881	中文双引号全局净缺三个闭引号	纠正方向一个并补闭引号一个	high	Exact quote-balance localization	Cross-chapter quotation at 1096/1097 intentionally untouched.
 ISSUE-SPACE-0001	low	whitespace	approved	97177	唯一四个 ASCII 空格正文缩进	改为两个全角空格	high	120696 other body lines use the standard indent	Diplomatic source remains unchanged.
@@ -21,6 +21,6 @@ ISSUE-TYPO-0006	high	contextual-orthography	approved	66 occurrences	补充轮严
 ISSUE-REALM-0001	high	setting-term-orthography	approved	42631等	窥捏10处、净捏1处、次空捏1处	分别修作窥涅、净涅、次空涅	high	同一境界标准形分别出现373/307处；上下文均指境界或对应具名物	严格按完整词形替换，不全局替换“捏”。
 ISSUE-MISSING-0001	high	missing-text	approved	114592	最终，让走进了那七道宗，山门大殿之内	最终，他走进了那七道宗山门大殿之内	high	Subject and destination are fixed by adjacent sentences	Critical layer only.
 ISSUE-CONTEXT-0001	medium	word-substitution	approved	67776	这场真正	这场战争	high	Previous and following lines explicitly name the same war	Critical layer only.
-ISSUE-DUPTEXT-0001	medium	possible-overlap	accepted	4503-4504;4508-4509	第118/119章交界约119字紧邻重复	作为连载章末/章首复述保留	medium	External chapter 119 also begins with the repeated two paragraphs	Do not deduplicate.
-ISSUE-FRONT-0001	low	paratext	detected	5-12	内容简介第6与第10行高度近似	核对是否保留双版本宣传文案	medium	Official metadata comparison	Exclude front matter from chapter TM.
-ISSUE-RIGHTS-0001	critical	rights	open	project	已有阅文授权英文版且平台政策限制同人翻译/重译	公开或商业使用前确认翻译权	medium	SRC-WW-BOOK; SRC-WW-POLICY	Does not block private source preparation; blocks release readiness.
+ISSUE-DUPTEXT-0001	medium	possible-overlap	accepted	4503-4504;4508-4509	第118/119章交界约119字紧邻重复	作为底本所载章末/章首重复保留	high	本地两组段落逐字相同，且中间有明确第119章题头	Do not deduplicate without uniquely decisive internal evidence.
+ISSUE-FRONT-0001	low	paratext	detected	5-12	内容简介第6与第10行高度近似	作为两个本地前置文本记录；全文内部审计后再决定展示方式	medium	Local front-matter comparison	Exclude front matter from chapter TM.
+ISSUE-SCOPE-0001	medium	delivery-scope	accepted	project	本次请求只涉及本地工作区，未要求公开、上传、分发或商业使用	当前范围锁为local-workspace-only；任何外部行动另行重开确认	high	用户请求范围与data/editorial/use-scope.json	这不是版权裁定；它只限制本项目目前获准采取的行动。

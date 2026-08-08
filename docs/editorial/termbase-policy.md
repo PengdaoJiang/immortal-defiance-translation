@@ -9,19 +9,21 @@
 - `term-variants.tsv`：同一术语概念的可审计中文表层变体。变体继承 canonical term 的英文，不产生第二个概念所有者；例如 `凝气期` 指向 canonical `凝气`。
 - `candidates.tsv`：全书召回后的待裁定队列；进入 canonical 表前仍可改译、拆分或否决。
 - `candidate-links.tsv`：候选晋升后的唯一 canonical 指向。候选行必须改为 `promoted`，且恰有一个 `promoted-to` 链接；canonical 层自己的 `provisional/approved` 状态与“已从候选队列晋升”相互独立。
+- `data/nomenclature/items.tsv` 与 `chinese-origins.tsv`：正式翻译前 N0–N1 的全量对象盘点和中文内部溯源账本；不是第二套 canonical 词库。
+- `name-analysis.tsv` 的姓名结构、构词、关系与披露限制字段属于 N1；其 `pinyin_form`、`recommended_strategy` 与 `approved` 状态属于 N2–N4。`english-precedents.tsv`、`rendering-candidates.tsv` 也只能在整本 N0–N1 完成后启用，获批结果再晋升到本目录。
 
 同一中文项只能有一个 canonical owner。频次是检索证据，不是语义证明；单字、同形词和复合词命中必须人工校对。`first_source_unit` 指该语义的首见，不是任意子串首见。
 
 ## 状态
 
-- `provisional`：工作译法，可用于检索和试译，不得视为定稿。
+- `provisional`：历史工作占位，只可用于检索和发现冲突，不得作为考据证据，也不得直接进入代表性试译。
 - `freeze-candidate`：内部证据充分，待代表性试译与双语复核。
 - `approved`：词族、大小写、复数、称谓变体和关键反例均已复核，方可用于正式译稿。
 - `deprecated`：保留历史记录，但不得新用。
 
-`promoted` 仅用于 `candidates.tsv`，表示该证据记录已移交给 canonical owner；它不表示英文译名已经批准。已存在 canonical owner 的中文项不得继续以 `provisional` 或 `freeze-candidate` 留在候选队列中，避免双真源。
+`promoted` 仅用于 `candidates.tsv`，表示该证据记录已移交给 canonical owner；它不表示英文译名已经批准。已存在 canonical owner 的中文项不得继续以 `provisional` 或 `freeze-candidate` 留在候选队列中，避免双真源。当前表中已有英文字符串一律按占位处理；不得倒灌成中文源流结论或跳过 N2–N4。
 
-冻结必须按词族进行：修真/修仙/修道，神/元神/神识，朱雀，星/星域，逆/逆天，涅，道，尊，以及人物姓名/道号格式。不得逐章临时决定。
+冻结必须按词族进行：修真/修仙/修道，神/元神/神识，朱雀，星/星域，逆/逆天，涅，道，尊，以及人物姓名/道号格式。不得逐章临时决定；所谓“核心术语冻结”只是 N4 的验收结果，不是脱离中文考据的另一个阶段。
 
 ## 境界模型
 

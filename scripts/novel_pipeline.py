@@ -30,9 +30,50 @@ GATE_PATH = ROOT / "data" / "editorial" / "gate.json"
 TRANSLATION_DIR = ROOT / "translation" / "en" / "units"
 METADATA_TRANSLATION_PATH = ROOT / "translation" / "en" / "metadata.json"
 ALIGNMENT_STATUS_PATH = ROOT / "data" / "alignment" / "status.tsv"
+CHINESE_REVIEW_STATUS_PATH = ROOT / "data" / "alignment" / "zh-review.tsv"
+ISSUE_SCOPES_PATH = ROOT / "data" / "editorial" / "issue-scopes.tsv"
+RESEARCH_SOURCES_PATH = ROOT / "data" / "research" / "sources.tsv"
 TERMBASE_DIR = ROOT / "data" / "termbase"
 TERMBASE_MANIFEST_PATH = TERMBASE_DIR / "corpus-manifest.json"
+NOMENCLATURE_DIR = ROOT / "data" / "nomenclature"
+NOMENCLATURE_MANIFEST_PATH = NOMENCLATURE_DIR / "manifest.json"
 TRANSLATION_STATUSES = {"pilot-draft", "draft", "review", "approved", "stale"}
+CHINESE_REVIEW_STATUSES = {
+    "unreviewed",
+    "scanned",
+    "repaired",
+    "needs-review",
+    "unresolvable",
+    "approved",
+}
+CHINESE_REVIEW_FINAL_STATUSES = {"unresolvable", "approved"}
+CHINESE_REVIEW_HEADER = (
+    "scope_id",
+    "kind",
+    "volume_id",
+    "declared_chapter",
+    "declared_occurrence",
+    "review_status",
+    "source_critical_sha256",
+    "reviewer",
+    "editor",
+    "updated_at",
+    "issue_ids",
+    "notes",
+)
+ISSUE_SCOPE_HEADER = ("issue_id", "scope_id", "relation", "notes")
+ISSUE_HEADER = (
+    "issue_id",
+    "severity",
+    "category",
+    "status",
+    "source_location",
+    "observed",
+    "proposal",
+    "confidence",
+    "evidence_or_next_action",
+    "notes",
+)
 TERMBASE_STATUSES = {"provisional", "freeze-candidate", "approved", "deprecated"}
 CANDIDATE_STATUSES = {
     "provisional",
@@ -116,6 +157,313 @@ TERMBASE_TABLE_SCHEMAS = {
         "notes",
     ),
 }
+NOMENCLATURE_TABLE_SCHEMAS = {
+    "items": (
+        "item_id",
+        "zh_form",
+        "kind",
+        "first_source_unit",
+        "context_anchor",
+        "depth",
+        "cultural_density",
+        "recurrence_scope",
+        "mistranslation_risk",
+        "source_status",
+        "research_status",
+        "canonical_owner_id",
+        "notes",
+    ),
+    "chinese-origins": (
+        "claim_id",
+        "item_id",
+        "claim_type",
+        "lineage",
+        "claim_text",
+        "source_id",
+        "locator",
+        "evidence_excerpt_or_fact",
+        "accessed_at",
+        "reviewer",
+        "status",
+        "notes",
+    ),
+    "forms": (
+        "form_id",
+        "item_id",
+        "zh_form",
+        "relation_type",
+        "first_source_unit",
+        "context_anchor",
+        "source_status",
+        "notes",
+    ),
+    "english-precedents": (
+        "precedent_id",
+        "item_id",
+        "domain",
+        "english_form",
+        "sense_scope",
+        "source_id",
+        "locator",
+        "evidence_type",
+        "cultural_assumptions",
+        "strengths",
+        "risks",
+        "status",
+        "notes",
+    ),
+    "rendering-candidates": (
+        "rendering_id",
+        "item_id",
+        "english_form",
+        "strategy",
+        "register",
+        "semantic_review",
+        "ecological_review",
+        "phonology_review",
+        "morphology_review",
+        "false_association_review",
+        "derivatives",
+        "status",
+        "reviewer",
+        "notes",
+    ),
+    "name-analysis": (
+        "name_analysis_id",
+        "item_id",
+        "structure_type",
+        "surname_zh",
+        "given_name_zh",
+        "pinyin_form",
+        "literal_elements",
+        "allusion_or_resonance",
+        "relationship_scope",
+        "disclosure_constraint",
+        "recommended_strategy",
+        "status",
+        "reviewer",
+        "notes",
+    ),
+}
+NOMENCLATURE_ITEM_KINDS = {
+    "person-name",
+    "nickname",
+    "alias",
+    "title",
+    "epithet",
+    "place",
+    "organization",
+    "realm",
+    "technique",
+    "ability",
+    "formation",
+    "artifact",
+    "material",
+    "species",
+    "institution",
+    "measure",
+    "time-expression",
+    "scripture-or-text",
+    "allusion",
+    "cultural-concept",
+    "poetic-compound",
+    "ordinary-noun",
+    "other",
+}
+NOMENCLATURE_RESEARCH_STATUSES = {
+    "inventoried",
+    "zh-researching",
+    "zh-reviewed",
+    "en-researching",
+    "en-reviewed",
+    "rendering-review",
+    "approved",
+    "deprecated",
+}
+NOMENCLATURE_ZH_COMPLETE_STATUSES = {
+    "zh-reviewed",
+    "en-researching",
+    "en-reviewed",
+    "rendering-review",
+    "approved",
+    "deprecated",
+}
+NOMENCLATURE_ORIGIN_LINEAGES = {
+    "classical",
+    "confucian",
+    "daoist-philosophical",
+    "daoist-religious",
+    "chinese-buddhist",
+    "indic-buddhist-upstream",
+    "other-external-upstream",
+    "medical",
+    "alchemy",
+    "astronomy-calendar",
+    "divination",
+    "institutional",
+    "folk",
+    "modern",
+    "authorial-recombination",
+    "uncertain",
+}
+NOMENCLATURE_CLAIM_TYPES = {
+    "form",
+    "historical-sense",
+    "established-sense",
+    "novel-sense",
+    "allusion",
+    "name-structure",
+    "authorial-formation",
+}
+NOMENCLATURE_FORM_RELATIONS = {
+    "orthographic-variant",
+    "alias-surface",
+    "abbreviation",
+    "title-surface",
+    "other",
+}
+NOMENCLATURE_NAME_KINDS = {
+    "person-name",
+    "nickname",
+    "alias",
+    "title",
+    "epithet",
+}
+NOMENCLATURE_NAME_STRUCTURES = {
+    "han-surname-given",
+    "compound-surname-given",
+    "nickname",
+    "courtesy-or-style",
+    "daoist-name",
+    "title",
+    "meaning-name",
+    "non-han-or-uncertain",
+}
+NOMENCLATURE_CANDIDATE_STATUSES = {
+    "proposed",
+    "shortlisted",
+    "rejected",
+    "approved",
+}
+NOMENCLATURE_ORIGIN_STATUSES = {
+    "proposed",
+    "supported",
+    "disputed",
+    "superseded",
+}
+NOMENCLATURE_PRECEDENT_STATUSES = {
+    "recorded",
+    "verified",
+    "excluded",
+    "deprecated",
+}
+NOMENCLATURE_NAME_ANALYSIS_STATUSES = {
+    "proposed",
+    "reviewed",
+    "approved",
+    "superseded",
+}
+NOMENCLATURE_RENDERING_STRATEGIES = {
+    "pinyin",
+    "established-term",
+    "semantic-calque",
+    "descriptive-compound",
+    "hybrid",
+    "literary-neologism",
+}
+RESEARCH_SOURCE_HEADER = (
+    "source_id",
+    "tier",
+    "language",
+    "source_kind",
+    "authority_level",
+    "title",
+    "publisher_or_owner",
+    "locator",
+    "accessed_at",
+    "allowed_use",
+    "notes",
+)
+RESEARCH_SOURCE_TIERS = {
+    "project-authority",
+    "provenance-only",
+    "integrity-control",
+    "primary-source",
+    "authoritative-reference",
+    "peer-reviewed-research",
+    "scholarly-monograph",
+    "institutional-terminology",
+}
+RESEARCH_SOURCE_KINDS = {
+    "local-corpus",
+    "project-record",
+    "classical-text",
+    "critical-edition",
+    "dictionary",
+    "terminology-database",
+    "journal-article",
+    "monograph",
+    "institutional-reference",
+}
+RESEARCH_SOURCE_AUTHORITIES = {
+    "project-only",
+    "primary",
+    "scholarly",
+    "institutional",
+}
+PROFESSIONAL_ENGLISH_SOURCE_TIERS = {
+    "authoritative-reference",
+    "peer-reviewed-research",
+    "scholarly-monograph",
+    "institutional-terminology",
+}
+PROFESSIONAL_SOURCE_KINDS = {
+    "critical-edition",
+    "dictionary",
+    "terminology-database",
+    "journal-article",
+    "monograph",
+    "institutional-reference",
+}
+UPSTREAM_CHINESE_SOURCE_TIERS = {
+    "primary-source",
+    "authoritative-reference",
+    "peer-reviewed-research",
+    "scholarly-monograph",
+    "institutional-terminology",
+}
+CANDIDATE_CATEGORY_TO_NOMENCLATURE_KINDS = {
+    "person": {"person-name"},
+    "author": {"person-name"},
+    "manifestation": {"person-name"},
+    "ancient-god": {"person-name"},
+    "title-person": {"title"},
+    "sect": {"organization"},
+    "organization": {"organization"},
+    "clan": {"organization"},
+    "artifact": {"artifact"},
+    "star-domain": {"place"},
+    "planet": {"place"},
+    "state": {"place"},
+    "place": {"place"},
+    "realm-place": {"place"},
+    "continent": {"place"},
+    "realm": {"realm"},
+    "transition-realm": {"realm"},
+    "realm-and-soul-form": {"realm"},
+    "tribulation-sequence": {"realm"},
+    "power-title": {"title"},
+    "ability": {"ability"},
+    "core-concept": {"cultural-concept"},
+    "cultivation-concept": {"cultural-concept"},
+    "soul-concept": {"cultural-concept"},
+    "energy": {"cultural-concept"},
+    "artifact-class": {"artifact"},
+    "cultivated-object": {"artifact", "material"},
+    "method": {"technique"},
+    "technique-and-object": {"technique", "artifact"},
+    "formation": {"formation"},
+}
 ENTITY_CATEGORIES = {
     "person",
     "author",
@@ -159,15 +507,55 @@ ENTITY_RELATION_TYPES = {
 }
 TERM_VARIANT_RELATION_TYPES = {"explicit-realm-form"}
 REQUIRED_EDITORIAL_DECISIONS = (
-    "composite_ranges_resolved_or_accepted",
-    "repeated_chapter_numbers_resolved_or_accepted",
+    "local_source_structure_policy_accepted",
     "target_language_confirmed",
-    "high_severity_text_issues_closed_or_waived",
-    "core_termbase_frozen",
+    "full_text_alignment_completed",
+    "chinese_nomenclature_research_completed",
+    "english_naming_system_approved",
     "pilot_translation_approved",
     "style_guide_frozen",
-    "rights_cleared_for_intended_use",
+    "intended_use_confirmed",
 )
+DECISION_REQUIRED_LOCK_PATHS = {
+    "local_source_structure_policy_accepted": {
+        "data/research/decisions.tsv",
+        "data/research/structure-evidence.tsv",
+        "docs/editorial/source-policy.md",
+    },
+    "target_language_confirmed": {
+        "project.json",
+        "data/research/decisions.tsv",
+    },
+    "full_text_alignment_completed": {
+        "data/alignment/zh-review.tsv",
+        "data/editorial/issues.tsv",
+        "data/editorial/issue-scopes.tsv",
+    },
+    "chinese_nomenclature_research_completed": {
+        "data/nomenclature/manifest.json",
+        "data/nomenclature/items.tsv",
+        "data/nomenclature/forms.tsv",
+        "data/nomenclature/chinese-origins.tsv",
+        "data/nomenclature/name-analysis.tsv",
+        "data/research/sources.tsv",
+    },
+    "english_naming_system_approved": {
+        "data/nomenclature/manifest.json",
+        "data/nomenclature/english-precedents.tsv",
+        "data/nomenclature/rendering-candidates.tsv",
+        "data/nomenclature/name-analysis.tsv",
+    },
+    "pilot_translation_approved": {
+        "data/editorial/pilot-approval.json",
+    },
+    "style_guide_frozen": {
+        "docs/editorial/translation-style-guide.md",
+        "docs/editorial/taste-profile.md",
+    },
+    "intended_use_confirmed": {
+        "data/editorial/use-scope.json",
+    },
+}
 TRANSLATION_TOP_LEVEL_KEYS = {
     "schema_version",
     "source_unit_id",
@@ -350,17 +738,28 @@ def build_input_fingerprint(config: dict[str, Any]) -> str:
         Path(__file__).resolve(),
         ROOT / "schemas" / "translation-unit.schema.json",
         ROOT / "schemas" / "metadata-translation.schema.json",
+        ROOT / "schemas" / "chinese-alignment-record.schema.json",
         ROOT / "data" / "source" / "baseline.json",
         ROOT / config["cleaning_log_path"],
         ROOT / config["source_path"],
         ROOT / config["patches_path"],
+        ROOT / "data" / "editorial" / "issues.tsv",
+        ISSUE_SCOPES_PATH,
+        RESEARCH_SOURCES_PATH,
         GATE_PATH,
         ALIGNMENT_STATUS_PATH,
+        CHINESE_REVIEW_STATUS_PATH,
         TERMBASE_MANIFEST_PATH,
+        NOMENCLATURE_MANIFEST_PATH,
+        NOMENCLATURE_DIR / "schema.md",
     ]
     paths.extend(
         TERMBASE_DIR / f"{table_name}.tsv"
         for table_name in TERMBASE_TABLE_SCHEMAS
+    )
+    paths.extend(
+        NOMENCLATURE_DIR / f"{table_name}.tsv"
+        for table_name in NOMENCLATURE_TABLE_SCHEMAS
     )
     paths.extend(sorted(TRANSLATION_DIR.glob("*.json")))
     paths.append(METADATA_TRANSLATION_PATH)
@@ -397,6 +796,8 @@ def build_is_fresh(config: dict[str, Any]) -> bool:
         build_dir / "corpus.sqlite3",
         build_dir / "reports" / "source-audit.json",
         build_dir / "reports" / "termbase-audit.json",
+        build_dir / "reports" / "chinese-alignment-qa.json",
+        build_dir / "reports" / "nomenclature-qa.json",
         build_dir / "runs" / "latest.json",
     ]
     if not all(path.exists() for path in required_outputs):
@@ -419,6 +820,12 @@ def build_is_fresh(config: dict[str, Any]) -> bool:
         report_hashes = {
             "source_audit_sha256": build_dir / "reports" / "source-audit.json",
             "termbase_audit_sha256": build_dir / "reports" / "termbase-audit.json",
+            "chinese_alignment_audit_sha256": build_dir
+            / "reports"
+            / "chinese-alignment-qa.json",
+            "nomenclature_audit_sha256": build_dir
+            / "reports"
+            / "nomenclature-qa.json",
         }
         for key, path in report_hashes.items():
             expected_hash = latest.get(key)
@@ -1382,6 +1789,28 @@ def validate_patch_ledger(
         "reason",
         "depends_on",
     }
+    issues_path = ROOT / "data" / "editorial" / "issues.tsv"
+    try:
+        with issues_path.open("r", encoding="utf-8", newline="") as handle:
+            raw_issue_rows = list(csv.reader(handle, delimiter="\t"))
+    except FileNotFoundError as exc:
+        raise PipelineError(f"Issue ledger is missing: {issues_path}") from exc
+    if not raw_issue_rows or tuple(raw_issue_rows[0]) != ISSUE_HEADER:
+        raise PipelineError("Issue ledger header does not match the required schema")
+    known_issue_ids: set[str] = set()
+    for line_number, values in enumerate(raw_issue_rows[1:], start=2):
+        if len(values) != len(ISSUE_HEADER):
+            raise PipelineError(
+                f"Issue ledger line {line_number} has {len(values)} fields, expected {len(ISSUE_HEADER)}"
+            )
+        issue_id = values[0]
+        if not re.fullmatch(r"ISSUE-[A-Z0-9-]+", issue_id):
+            raise PipelineError(
+                f"Issue ledger line {line_number} has invalid issue_id {issue_id!r}"
+            )
+        if issue_id in known_issue_ids:
+            raise PipelineError(f"Duplicate issue ID: {issue_id}")
+        known_issue_ids.add(issue_id)
     seen_ids: set[str] = set()
     approved_ids_in_order: list[str] = []
     approved: list[dict[str, Any]] = []
@@ -1398,6 +1827,10 @@ def validate_patch_ledger(
         seen_ids.add(patch_id)
         if not isinstance(patch.get("issue_id"), str) or not patch["issue_id"]:
             raise PipelineError(f"{patch_id}: issue_id must be a non-empty string")
+        if patch["issue_id"] not in known_issue_ids:
+            raise PipelineError(
+                f"{patch_id}: unknown issue_id {patch['issue_id']!r}"
+            )
         status = patch.get("status")
         if status not in allowed_statuses:
             raise PipelineError(f"{patch_id}: unsupported status {status!r}")
@@ -2018,6 +2451,8 @@ def audit_markdown(audit: dict[str, Any]) -> str:
     patches = audit["patches"]
     duplicate = audit["duplicate_paragraphs"]
     translation_qa = audit.get("translation_qa", {})
+    chinese_alignment = audit.get("chinese_alignment", {})
+    nomenclature = audit.get("nomenclature", {})
     coverage = structure["coverage"]
     lines = [
         "# 中文底本自动审计报告",
@@ -2064,6 +2499,26 @@ def audit_markdown(audit: dict[str, Any]) -> str:
           f"- 错误/警告：{len(translation_qa.get('errors', []))}/"
           f"{len(translation_qa.get('warnings', []))}。",
           "",
+          "## 中文全文对齐与校勘",
+          "",
+          f"- 账本结构：{'有效' if chinese_alignment.get('valid') else '无效'}。",
+          f"- 翻译前覆盖："
+          f"{chinese_alignment.get('final_scope_count', 0):,}/"
+          f"{chinese_alignment.get('scope_total', 0):,} 个范围完成双人终审或留疑裁定。",
+          f"- 已进入人工流程："
+          f"{chinese_alignment.get('reviewed_scope_count', 0):,}。",
+          f"- 完整阶段状态："
+          f"{'完成' if chinese_alignment.get('complete_for_translation') else '未完成'}。",
+          "",
+          "## 名词考据与英译命名设计",
+          "",
+          f"- 数据契约：{'有效' if nomenclature.get('valid') else '无效'}；"
+          f"登记对象 {nomenclature.get('item_count', 0):,}。",
+          f"- N0–N1 中文名词考据："
+          f"{'完成' if nomenclature.get('chinese_research_complete') else '未完成'}。",
+          f"- N2–N4 英译命名设计："
+          f"{'完成' if nomenclature.get('english_naming_complete') else '未完成'}。",
+          "",
           "## 重复与待人工核验",
         "",
         f"长度不少于 20 字的完全重复段落：{duplicate['groups']} 组、"
@@ -2079,7 +2534,7 @@ def audit_markdown(audit: dict[str, Any]) -> str:
             "",
             "## 当前判断",
             "",
-            "机器层已达到可重复、可检索、可对齐；版本裁定、全书文字校勘、核心术语冻结、试译风格和权利确认仍未完成。正式全面翻译闸门尚未通过。",
+            "机器层已达到可重复、可检索、可对齐；中文全文校勘与名词中文溯源必须先各自完整完成，随后才进入代表性试译、风格定稿与交付用途确认。正式全面翻译闸门尚未通过。",
             "",
         ]
     )
@@ -2854,6 +3309,1391 @@ def validate_metadata_translation(
     }
 
 
+def chinese_alignment_scopes(corpus: Corpus) -> list[dict[str, str]]:
+    """Return the complete, ordered Chinese review surface.
+
+    Review is deliberately tracked at physical-source-unit granularity.  This
+    avoids pretending that display chapter numbers are unique identifiers and
+    keeps the front matter inside the completeness calculation.
+    """
+    paratext_payload = [
+        {
+            "paragraph_id": paragraph.paragraph_id,
+            "zh_critical": paragraph.zh_critical,
+        }
+        for paragraph in corpus.paratext_paragraphs
+    ]
+    scopes = [
+        {
+            "scope_id": "PT-000001",
+            "kind": "paratext",
+            "volume_id": "",
+            "declared_chapter": "",
+            "declared_occurrence": "",
+            "source_critical_sha256": sha256_text(
+                json.dumps(
+                    paratext_payload,
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                )
+            ),
+        }
+    ]
+    units_by_volume: defaultdict[str, list[SourceUnit]] = defaultdict(list)
+    for unit in corpus.units:
+        units_by_volume[unit.volume_id].append(unit)
+    for volume in corpus.volumes:
+        scopes.append(
+            {
+                "scope_id": volume.volume_id,
+                "kind": "volume-heading",
+                "volume_id": volume.volume_id,
+                "declared_chapter": "",
+                "declared_occurrence": "",
+                "source_critical_sha256": sha256_text(volume.heading_critical),
+            }
+        )
+        scopes.extend(
+            {
+                "scope_id": unit.source_unit_id,
+                "kind": "source-unit",
+                "volume_id": unit.volume_id,
+                "declared_chapter": (
+                    str(unit.declared_start)
+                    if unit.declared_start == unit.declared_end
+                    else f"{unit.declared_start}-{unit.declared_end}"
+                ),
+                "declared_occurrence": str(unit.declared_occurrence),
+                "source_critical_sha256": unit.critical_sha256,
+            }
+            for unit in units_by_volume[volume.volume_id]
+        )
+    return scopes
+
+
+def _is_timezone_aware_iso8601(value: str) -> bool:
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return parsed.tzinfo is not None and parsed.utcoffset() is not None
+
+
+def validate_chinese_alignment(
+    corpus: Corpus,
+    *,
+    status_path: Path = CHINESE_REVIEW_STATUS_PATH,
+) -> dict[str, Any]:
+    """Validate the coverage ledger for systematic Chinese-source review."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    scopes = chinese_alignment_scopes(corpus)
+    expected = {scope["scope_id"]: scope for scope in scopes}
+    known_issue_ids: set[str] = set()
+    issue_metadata: dict[str, dict[str, str]] = {}
+    issues_path = ROOT / "data" / "editorial" / "issues.tsv"
+    try:
+        with issues_path.open("r", encoding="utf-8", newline="") as handle:
+            issue_rows = list(csv.DictReader(handle, delimiter="\t"))
+            issue_metadata = {
+                row.get("issue_id", ""): row
+                for row in issue_rows
+                if row.get("issue_id")
+            }
+            known_issue_ids = set(issue_metadata)
+    except FileNotFoundError:
+        errors.append(f"required issue ledger is missing: {issues_path}")
+    issue_scope_links: set[tuple[str, str, str]] = set()
+    try:
+        with ISSUE_SCOPES_PATH.open("r", encoding="utf-8", newline="") as handle:
+            raw_issue_scope_rows = list(csv.reader(handle, delimiter="\t"))
+        if not raw_issue_scope_rows or tuple(raw_issue_scope_rows[0]) != ISSUE_SCOPE_HEADER:
+            errors.append(
+                f"{ISSUE_SCOPES_PATH.name}: header must be {list(ISSUE_SCOPE_HEADER)}"
+            )
+        else:
+            for row_number, values in enumerate(raw_issue_scope_rows[1:], start=2):
+                prefix = f"{ISSUE_SCOPES_PATH.name}:{row_number}"
+                if len(values) != len(ISSUE_SCOPE_HEADER):
+                    errors.append(
+                        f"{prefix}: expected {len(ISSUE_SCOPE_HEADER)} TSV fields"
+                    )
+                    continue
+                link = dict(zip(ISSUE_SCOPE_HEADER, values, strict=True))
+                key = (link["issue_id"], link["scope_id"], link["relation"])
+                if key in issue_scope_links:
+                    errors.append(f"{prefix}: duplicate issue/scope/relation link")
+                issue_scope_links.add(key)
+                if link["issue_id"] not in known_issue_ids:
+                    errors.append(f"{prefix}: unknown issue_id {link['issue_id']!r}")
+                if link["scope_id"] not in expected:
+                    errors.append(f"{prefix}: unknown scope_id {link['scope_id']!r}")
+                if link["relation"] not in {
+                    "unresolved-source-condition",
+                    "repair-applied",
+                    "review-context",
+                }:
+                    errors.append(f"{prefix}: invalid relation {link['relation']!r}")
+                if not link["notes"].strip():
+                    errors.append(f"{prefix}: notes are required")
+    except FileNotFoundError:
+        errors.append(f"required issue/scope ledger is missing: {ISSUE_SCOPES_PATH}")
+
+    rows: list[dict[str, str]] = []
+    try:
+        with status_path.open("r", encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle, delimiter="\t")
+            actual_header = tuple(reader.fieldnames or ())
+            if actual_header != CHINESE_REVIEW_HEADER:
+                errors.append(
+                    f"{status_path.name}: header mismatch; expected "
+                    f"{list(CHINESE_REVIEW_HEADER)}, got {list(actual_header)}"
+                )
+            for row_number, row in enumerate(reader, start=2):
+                if None in row:
+                    errors.append(
+                        f"{status_path.name}:{row_number}: too many TSV fields"
+                    )
+                    continue
+                normalized = {
+                    key: (value if isinstance(value, str) else "")
+                    for key, value in row.items()
+                    if key is not None
+                }
+                if not any(normalized.values()):
+                    errors.append(f"{status_path.name}:{row_number}: empty row")
+                    continue
+                normalized["_row_number"] = str(row_number)
+                rows.append(normalized)
+    except FileNotFoundError:
+        errors.append(f"required Chinese alignment ledger is missing: {status_path}")
+
+    seen: set[str] = set()
+    row_status_by_scope: dict[str, str] = {}
+    row_issue_ids_by_scope: dict[str, set[str]] = {}
+    status_counts: Counter[str] = Counter()
+    final_count = 0
+    reviewed_count = 0
+    for row in rows:
+        row_number = row.pop("_row_number")
+        prefix = f"{status_path.name}:{row_number}"
+        scope_id = row.get("scope_id", "")
+        if scope_id in seen:
+            errors.append(f"{prefix}: duplicate scope_id {scope_id}")
+            continue
+        seen.add(scope_id)
+        scope = expected.get(scope_id)
+        if scope is None:
+            errors.append(f"{prefix}: unknown scope_id {scope_id!r}")
+            continue
+        for field_name in (
+            "kind",
+            "volume_id",
+            "declared_chapter",
+            "declared_occurrence",
+        ):
+            if row.get(field_name, "") != scope[field_name]:
+                errors.append(
+                    f"{prefix}: {field_name} must be {scope[field_name]!r}"
+                )
+        status = row.get("review_status", "")
+        if status not in CHINESE_REVIEW_STATUSES:
+            errors.append(f"{prefix}: invalid review_status {status!r}")
+            continue
+        row_status_by_scope[scope_id] = status
+        status_counts[status] += 1
+        if status != "unreviewed":
+            reviewed_count += 1
+        if status in CHINESE_REVIEW_FINAL_STATUSES:
+            final_count += 1
+        source_hash = row.get("source_critical_sha256", "")
+        if source_hash and source_hash != scope["source_critical_sha256"]:
+            errors.append(f"{prefix}: stale source_critical_sha256")
+        if status != "unreviewed":
+            if source_hash != scope["source_critical_sha256"]:
+                errors.append(f"{prefix}: reviewed row requires the current source hash")
+            if not row.get("reviewer", "").strip():
+                errors.append(f"{prefix}: reviewed row requires reviewer")
+            if not _is_timezone_aware_iso8601(row.get("updated_at", "")):
+                errors.append(
+                    f"{prefix}: reviewed row requires timezone-aware ISO-8601 updated_at"
+                )
+        if status == "repaired" and not row.get("issue_ids", "").strip():
+            errors.append(f"{prefix}: repaired row requires issue_ids")
+        if status in CHINESE_REVIEW_FINAL_STATUSES:
+            reviewer = row.get("reviewer", "").strip()
+            editor = row.get("editor", "").strip()
+            if not editor:
+                errors.append(f"{prefix}: final row requires editor")
+            elif editor == reviewer:
+                errors.append(f"{prefix}: reviewer and editor must be distinct")
+        if status == "unresolvable":
+            if not row.get("issue_ids", "").strip():
+                errors.append(f"{prefix}: unresolvable row requires issue_ids")
+            if not row.get("notes", "").strip():
+                errors.append(f"{prefix}: unresolvable row requires notes")
+        issue_ids = [
+            value.strip()
+            for value in row.get("issue_ids", "").split(";")
+            if value.strip()
+        ]
+        row_issue_ids_by_scope[scope_id] = set(issue_ids)
+        unknown_issue_ids = sorted(set(issue_ids) - known_issue_ids)
+        if unknown_issue_ids:
+            errors.append(f"{prefix}: unknown issue_ids {unknown_issue_ids}")
+        if status == "unresolvable":
+            for issue_id in issue_ids:
+                if (
+                    issue_id,
+                    scope_id,
+                    "unresolved-source-condition",
+                ) not in issue_scope_links:
+                    errors.append(
+                        f"{prefix}: {issue_id} is not linked to {scope_id} as an unresolved source condition"
+                    )
+                metadata = issue_metadata.get(issue_id, {})
+                if metadata.get("status") not in {"detected", "accepted", "open"}:
+                    errors.append(
+                        f"{prefix}: {issue_id} is not an open/accepted unresolved issue"
+                    )
+        for field_name in CHINESE_REVIEW_HEADER:
+            value = row.get(field_name, "")
+            if any(character in value for character in ("\t", "\r", "\n")):
+                errors.append(f"{prefix}: {field_name} contains a TSV control character")
+
+    for issue_id, scope_id, relation in sorted(issue_scope_links):
+        if relation != "unresolved-source-condition":
+            continue
+        if issue_metadata.get(issue_id, {}).get("status") not in {
+            "detected",
+            "accepted",
+            "open",
+        }:
+            continue
+        scope_status = row_status_by_scope.get(scope_id, "unreviewed")
+        if scope_status == "approved":
+            errors.append(
+                f"{scope_id}: cannot be approved while active unresolved issue {issue_id} is linked"
+            )
+        elif scope_status == "unresolvable" and issue_id not in row_issue_ids_by_scope.get(
+            scope_id, set()
+        ):
+            errors.append(
+                f"{scope_id}: unresolvable final row must cite linked issue {issue_id}"
+            )
+
+    implicit_unreviewed = len(expected) - len(seen & set(expected))
+    status_counts["unreviewed"] += implicit_unreviewed
+    if implicit_unreviewed:
+        warnings.append(
+            f"{implicit_unreviewed} review scopes have no row and remain implicitly unreviewed"
+        )
+    total = len(scopes)
+    complete = not errors and final_count == total
+    return {
+        "valid": not errors,
+        "complete_for_translation": complete,
+        "scope_total": total,
+        "row_count": len(rows),
+        "reviewed_scope_count": reviewed_count,
+        "final_scope_count": final_count,
+        "implicit_unreviewed": implicit_unreviewed,
+        "status_counts": {
+            status: status_counts.get(status, 0)
+            for status in sorted(CHINESE_REVIEW_STATUSES)
+        },
+        "errors": errors,
+        "warnings": warnings,
+        "scopes": scopes,
+    }
+
+
+def chinese_alignment_template(report: dict[str, Any]) -> str:
+    lines = ["\t".join(CHINESE_REVIEW_HEADER)]
+    for scope in report["scopes"]:
+        row = {
+            **scope,
+            "review_status": "unreviewed",
+            "reviewer": "",
+            "editor": "",
+            "updated_at": "",
+            "issue_ids": "",
+            "notes": "",
+        }
+        lines.append("\t".join(row[field] for field in CHINESE_REVIEW_HEADER))
+    return "\n".join(lines) + "\n"
+
+
+def chinese_alignment_markdown(report: dict[str, Any]) -> str:
+    return "\n".join(
+        [
+            "# 中文全文对齐与校勘覆盖报告",
+            "",
+            f"账本结构校验：{'通过' if report['valid'] else '未通过'}。",
+            f"翻译前覆盖完成：{'是' if report['complete_for_translation'] else '否'}。",
+            f"审查范围：{report['scope_total']:,}（前置文本 1 + 卷题 13 + "
+            f"正文物理单元 {report['scope_total'] - 14:,}）。",
+            f"已进入人工流程：{report['reviewed_scope_count']:,}；"
+            f"双人终审或留疑裁定：{report['final_scope_count']:,}。",
+            f"未登记而视为未审：{report['implicit_unreviewed']:,}。",
+            "",
+            "状态计数：",
+            "",
+            *(
+                f"- `{status}`：{count:,}"
+                for status, count in report["status_counts"].items()
+            ),
+            "",
+            f"错误/警告：{len(report['errors'])}/{len(report['warnings'])}。",
+            "",
+            "本报告只证明覆盖账本与当前中文修订层绑定；它不把外部网页、"
+            "既有英译或平台目录当作校勘依据。",
+            "",
+        ]
+    )
+
+
+def _load_nomenclature_table(
+    table_name: str,
+    errors: list[str],
+) -> list[dict[str, str]]:
+    path = NOMENCLATURE_DIR / f"{table_name}.tsv"
+    expected_header = NOMENCLATURE_TABLE_SCHEMAS[table_name]
+    try:
+        with path.open("r", encoding="utf-8", newline="") as handle:
+            raw_rows = list(csv.reader(handle, delimiter="\t"))
+    except FileNotFoundError:
+        errors.append(f"{path.relative_to(ROOT)}: required table is missing")
+        return []
+    if not raw_rows:
+        errors.append(f"{path.relative_to(ROOT)}: table is empty")
+        return []
+    if tuple(raw_rows[0]) != expected_header:
+        errors.append(
+            f"{path.relative_to(ROOT)}: header does not match the data contract"
+        )
+        return []
+    rows: list[dict[str, str]] = []
+    for line_number, values in enumerate(raw_rows[1:], start=2):
+        if len(values) != len(expected_header):
+            errors.append(
+                f"{path.relative_to(ROOT)}:{line_number}: expected "
+                f"{len(expected_header)} columns, found {len(values)}"
+            )
+            continue
+        if any(any(character in value for character in ("\t", "\r", "\n")) for value in values):
+            errors.append(
+                f"{path.relative_to(ROOT)}:{line_number}: field contains TSV control character"
+            )
+        row = dict(zip(expected_header, values, strict=True))
+        row["_line_number"] = str(line_number)
+        rows.append(row)
+    return rows
+
+
+def _unique_nomenclature_ids(
+    rows: Sequence[dict[str, str]],
+    *,
+    table_name: str,
+    id_field: str,
+    pattern: str,
+    errors: list[str],
+) -> dict[str, dict[str, str]]:
+    owners: dict[str, dict[str, str]] = {}
+    for row in rows:
+        line_number = row["_line_number"]
+        identifier = row.get(id_field, "")
+        prefix = f"data/nomenclature/{table_name}.tsv:{line_number}"
+        if not re.fullmatch(pattern, identifier):
+            errors.append(f"{prefix}: invalid {id_field} {identifier!r}")
+        elif identifier in owners:
+            errors.append(f"{prefix}: duplicate {id_field} {identifier}")
+        else:
+            owners[identifier] = row
+    return owners
+
+
+def validate_nomenclature(
+    corpus: Corpus,
+    critical_sha256: str,
+    *,
+    required_seed_forms: set[str] | None = None,
+) -> dict[str, Any]:
+    """Validate Chinese provenance research separately from English naming."""
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    def is_english_script_form(value: str) -> bool:
+        has_latin_letter = bool(
+            re.search(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]", value)
+        )
+        has_cjk_script = bool(
+            re.search(
+                r"[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF"
+                r"\u3040-\u30FF\uAC00-\uD7AF]",
+                value,
+            )
+        )
+        return has_latin_letter and not has_cjk_script
+    manifest = load_json(NOMENCLATURE_MANIFEST_PATH)
+    allowed_manifest_keys = {
+        "schema_version",
+        "source_layer",
+        "source_critical_sha256",
+        "inventory_frozen",
+        "chinese_research_complete",
+        "english_naming_complete",
+        "external_novel_translations",
+        "notes",
+    }
+    if set(manifest) != allowed_manifest_keys:
+        errors.append(
+            "data/nomenclature/manifest.json: keys mismatch; "
+            f"missing={sorted(allowed_manifest_keys - set(manifest))}, "
+            f"unknown={sorted(set(manifest) - allowed_manifest_keys)}"
+        )
+    if manifest.get("schema_version") != 1:
+        errors.append("data/nomenclature/manifest.json: schema_version must be 1")
+    if manifest.get("source_layer") != "zh-critical":
+        errors.append("data/nomenclature/manifest.json: source_layer must be zh-critical")
+    for field_name in (
+        "inventory_frozen",
+        "chinese_research_complete",
+        "english_naming_complete",
+    ):
+        if not isinstance(manifest.get(field_name), bool):
+            errors.append(
+                f"data/nomenclature/manifest.json: {field_name} must be boolean"
+            )
+    if manifest.get("external_novel_translations") != "excluded":
+        errors.append(
+            "data/nomenclature/manifest.json: external_novel_translations must remain excluded"
+        )
+    locked_hash = manifest.get("source_critical_sha256")
+    if locked_hash is not None and (
+        not isinstance(locked_hash, str)
+        or not re.fullmatch(r"[A-F0-9]{64}", locked_hash)
+    ):
+        errors.append(
+            "data/nomenclature/manifest.json: source_critical_sha256 must be null or SHA-256"
+        )
+    if manifest.get("inventory_frozen") and locked_hash != critical_sha256:
+        errors.append(
+            "data/nomenclature/manifest.json: frozen inventory is not bound to the current critical text"
+        )
+    if manifest.get("chinese_research_complete") and not manifest.get(
+        "inventory_frozen"
+    ):
+        errors.append(
+            "data/nomenclature/manifest.json: Chinese research cannot complete before inventory freeze"
+        )
+    if manifest.get("english_naming_complete") and not manifest.get(
+        "chinese_research_complete"
+    ):
+        errors.append(
+            "data/nomenclature/manifest.json: English naming cannot complete before Chinese research"
+        )
+
+    tables = {
+        name: _load_nomenclature_table(name, errors)
+        for name in NOMENCLATURE_TABLE_SCHEMAS
+    }
+    early_english_name_analysis = any(
+        row["status"] == "approved"
+        or bool(row["pinyin_form"].strip())
+        or bool(row["recommended_strategy"].strip())
+        for row in tables["name-analysis"]
+    )
+    early_english_item_status = any(
+        row["research_status"]
+        in {"en-researching", "en-reviewed", "rendering-review", "approved"}
+        for row in tables["items"]
+    )
+    if (
+        tables["english-precedents"]
+        or tables["rendering-candidates"]
+        or early_english_name_analysis
+        or early_english_item_status
+    ) and not manifest.get("chinese_research_complete"):
+        errors.append(
+            "N2-N4 English naming rows are forbidden; N2-N4 item states are forbidden and name-analysis decisions are forbidden until the complete N0-N1 Chinese stage is declared complete"
+        )
+    item_owners = _unique_nomenclature_ids(
+        tables["items"],
+        table_name="items",
+        id_field="item_id",
+        pattern=r"NOM-[0-9]{6}",
+        errors=errors,
+    )
+    origin_owners = _unique_nomenclature_ids(
+        tables["chinese-origins"],
+        table_name="chinese-origins",
+        id_field="claim_id",
+        pattern=r"ZHOR-[0-9]{6}",
+        errors=errors,
+    )
+    form_owners = _unique_nomenclature_ids(
+        tables["forms"],
+        table_name="forms",
+        id_field="form_id",
+        pattern=r"FORM-[0-9]{6}",
+        errors=errors,
+    )
+    precedent_owners = _unique_nomenclature_ids(
+        tables["english-precedents"],
+        table_name="english-precedents",
+        id_field="precedent_id",
+        pattern=r"ENPR-[0-9]{6}",
+        errors=errors,
+    )
+    rendering_owners = _unique_nomenclature_ids(
+        tables["rendering-candidates"],
+        table_name="rendering-candidates",
+        id_field="rendering_id",
+        pattern=r"REND-[0-9]{6}",
+        errors=errors,
+    )
+    name_analysis_owners = _unique_nomenclature_ids(
+        tables["name-analysis"],
+        table_name="name-analysis",
+        id_field="name_analysis_id",
+        pattern=r"NAME-[0-9]{6}",
+        errors=errors,
+    )
+    del origin_owners, precedent_owners, rendering_owners, name_analysis_owners
+    known_units = {
+        "PT-000001",
+        *(volume.volume_id for volume in corpus.volumes),
+        *(unit.source_unit_id for unit in corpus.units),
+    }
+    paragraphs_by_unit: defaultdict[str, list[str]] = defaultdict(list)
+    for paragraph in corpus.paragraphs:
+        paragraphs_by_unit[paragraph.source_unit_id].append(paragraph.zh_critical)
+    unit_text = {
+        unit.source_unit_id: "\n".join(
+            [unit.heading_critical, *paragraphs_by_unit[unit.source_unit_id]]
+        )
+        for unit in corpus.units
+    }
+    unit_text["PT-000001"] = "\n".join(
+        paragraph.zh_critical for paragraph in corpus.paratext_paragraphs
+    )
+    unit_text.update(
+        {volume.volume_id: volume.heading_critical for volume in corpus.volumes}
+    )
+    context_anchors: dict[str, str] = {
+        paragraph.paragraph_id: paragraph.zh_critical
+        for paragraph in [*corpus.paratext_paragraphs, *corpus.paragraphs]
+    }
+    context_anchors.update(
+        {f"{volume.volume_id}#heading": volume.heading_critical for volume in corpus.volumes}
+    )
+    context_anchors.update(
+        {f"{unit.source_unit_id}#heading": unit.heading_critical for unit in corpus.units}
+    )
+    seed_obligations: list[dict[str, Any]] = []
+    known_canonical_owner_ids: set[str] = set()
+    if required_seed_forms is None:
+        loaded_seed_tables: dict[str, list[dict[str, str]]] = {}
+        for table_name in (
+            "candidates",
+            "entities",
+            "terms",
+            "aliases",
+            "term-variants",
+        ):
+            seed_path = TERMBASE_DIR / f"{table_name}.tsv"
+            expected_seed_header = TERMBASE_TABLE_SCHEMAS[table_name]
+            try:
+                with seed_path.open("r", encoding="utf-8", newline="") as handle:
+                    raw_seed_rows = list(csv.reader(handle, delimiter="\t"))
+            except FileNotFoundError:
+                errors.append(f"{seed_path.relative_to(ROOT)}: seed table is missing")
+                loaded_seed_tables[table_name] = []
+                continue
+            if not raw_seed_rows or tuple(raw_seed_rows[0]) != expected_seed_header:
+                errors.append(
+                    f"data/termbase/{table_name}.tsv: header does not match the locked census"
+                )
+                loaded_seed_tables[table_name] = []
+                continue
+            table_rows: list[dict[str, str]] = []
+            for line_number, values in enumerate(raw_seed_rows[1:], start=2):
+                if len(values) != len(expected_seed_header):
+                    errors.append(
+                        f"data/termbase/{table_name}.tsv:{line_number}: malformed census row"
+                    )
+                    continue
+                table_rows.append(dict(zip(expected_seed_header, values, strict=True)))
+            loaded_seed_tables[table_name] = table_rows
+
+        def add_seed_obligation(
+            obligation_id: str,
+            zh_form: str,
+            category: str,
+            canonical_owner_id: str | None = None,
+            allowed_kinds_override: set[str] | None = None,
+        ) -> None:
+            allowed_kinds = (
+                allowed_kinds_override
+                or CANDIDATE_CATEGORY_TO_NOMENCLATURE_KINDS.get(category)
+            )
+            if not allowed_kinds:
+                errors.append(
+                    f"{obligation_id}: no nomenclature mapping for category {category!r}"
+                )
+                return
+            seed_obligations.append(
+                {
+                    "obligation_id": obligation_id,
+                    "zh_form": zh_form,
+                    "allowed_kinds": allowed_kinds,
+                    "allowed_depths": {"A", "B"},
+                    "canonical_owner_id": canonical_owner_id,
+                }
+            )
+
+        for row in loaded_seed_tables["candidates"]:
+            add_seed_obligation(row["candidate_id"], row["zh"], row["category"])
+        entity_categories = {
+            row["entity_id"]: row["category"]
+            for row in loaded_seed_tables["entities"]
+        }
+        term_categories = {
+            row["term_id"]: row["category"]
+            for row in loaded_seed_tables["terms"]
+        }
+        known_canonical_owner_ids.update(entity_categories)
+        known_canonical_owner_ids.update(term_categories)
+        for row in loaded_seed_tables["entities"]:
+            add_seed_obligation(
+                f"CANON-{row['entity_id']}",
+                row["zh_canonical"],
+                row["category"],
+                row["entity_id"],
+            )
+        for row in loaded_seed_tables["terms"]:
+            add_seed_obligation(
+                f"CANON-{row['term_id']}",
+                row["zh"],
+                row["category"],
+                row["term_id"],
+            )
+        for row in loaded_seed_tables["aliases"]:
+            category = entity_categories.get(row["entity_id"])
+            if category is None:
+                errors.append(
+                    f"{row['alias_id']}: alias owner is absent from the entity census"
+                )
+            else:
+                alias_kinds = {
+                    "nickname": {"nickname"},
+                    "hypocoristic": {"nickname"},
+                    "pseudonym": {"alias"},
+                    "title": {"title", "epithet"},
+                }.get(row["relation_type"])
+                if alias_kinds is None:
+                    errors.append(
+                        f"{row['alias_id']}: no nomenclature mapping for alias relation {row['relation_type']!r}"
+                    )
+                else:
+                    add_seed_obligation(
+                        row["alias_id"],
+                        row["zh_alias"],
+                        category,
+                        row["entity_id"],
+                        alias_kinds,
+                    )
+        for row in loaded_seed_tables["term-variants"]:
+            category = term_categories.get(row["term_id"])
+            if category is None:
+                errors.append(
+                    f"{row['term_variant_id']}: variant owner is absent from the term census"
+                )
+            else:
+                add_seed_obligation(
+                    row["term_variant_id"],
+                    row["zh_variant"],
+                    category,
+                    row["term_id"],
+                )
+    else:
+        seed_obligations.extend(
+            {
+                "obligation_id": f"TEST-SEED-{index:04d}",
+                "zh_form": value,
+                "allowed_kinds": set(NOMENCLATURE_ITEM_KINDS),
+                "allowed_depths": {"A", "B", "C", "D"},
+                "canonical_owner_id": None,
+            }
+            for index, value in enumerate(sorted(required_seed_forms), start=1)
+        )
+
+    research_source_metadata: dict[str, dict[str, str]] = {}
+    source_path = RESEARCH_SOURCES_PATH
+    try:
+        with source_path.open("r", encoding="utf-8", newline="") as handle:
+            raw_source_rows = list(csv.reader(handle, delimiter="\t"))
+        if not raw_source_rows or tuple(raw_source_rows[0]) != RESEARCH_SOURCE_HEADER:
+            errors.append(
+                "data/research/sources.tsv: header does not match the research-source contract"
+            )
+        else:
+            for line_number, values in enumerate(raw_source_rows[1:], start=2):
+                prefix = f"data/research/sources.tsv:{line_number}"
+                if len(values) != len(RESEARCH_SOURCE_HEADER):
+                    errors.append(
+                        f"{prefix}: expected {len(RESEARCH_SOURCE_HEADER)} columns"
+                    )
+                    continue
+                source_row = dict(zip(RESEARCH_SOURCE_HEADER, values, strict=True))
+                source_id = source_row["source_id"]
+                if not re.fullmatch(r"SRC-[A-Z0-9-]+", source_id):
+                    errors.append(f"{prefix}: invalid source_id {source_id!r}")
+                elif source_id in research_source_metadata:
+                    errors.append(f"{prefix}: duplicate source_id {source_id}")
+                else:
+                    research_source_metadata[source_id] = source_row
+                if source_row["tier"] not in RESEARCH_SOURCE_TIERS:
+                    errors.append(f"{prefix}: invalid tier {source_row['tier']!r}")
+                if not re.fullmatch(
+                    r"(?:zh|en|sa|pi|und|multilingual)(?:-[A-Za-z0-9]+)*",
+                    source_row["language"],
+                ):
+                    errors.append(
+                        f"{prefix}: invalid language {source_row['language']!r}"
+                    )
+                if source_row["source_kind"] not in RESEARCH_SOURCE_KINDS:
+                    errors.append(
+                        f"{prefix}: invalid source_kind {source_row['source_kind']!r}"
+                    )
+                if source_row["authority_level"] not in RESEARCH_SOURCE_AUTHORITIES:
+                    errors.append(
+                        f"{prefix}: invalid authority_level {source_row['authority_level']!r}"
+                    )
+                tier_contracts = {
+                    "project-authority": (
+                        {"local-corpus"},
+                        {"project-only"},
+                    ),
+                    "provenance-only": (
+                        {"project-record"},
+                        {"project-only"},
+                    ),
+                    "integrity-control": (
+                        {"project-record"},
+                        {"project-only"},
+                    ),
+                    "primary-source": (
+                        {"classical-text", "critical-edition"},
+                        {"primary"},
+                    ),
+                    "authoritative-reference": (
+                        {"dictionary", "critical-edition", "institutional-reference"},
+                        {"scholarly", "institutional"},
+                    ),
+                    "peer-reviewed-research": (
+                        {"journal-article"},
+                        {"scholarly"},
+                    ),
+                    "scholarly-monograph": (
+                        {"monograph"},
+                        {"scholarly"},
+                    ),
+                    "institutional-terminology": (
+                        {"terminology-database", "institutional-reference"},
+                        {"institutional"},
+                    ),
+                }
+                tier_contract = tier_contracts.get(source_row["tier"])
+                if tier_contract and (
+                    source_row["source_kind"] not in tier_contract[0]
+                    or source_row["authority_level"] not in tier_contract[1]
+                ):
+                    errors.append(
+                        f"{prefix}: tier/source_kind/authority_level combination is invalid"
+                    )
+                for field_name in (
+                    "title",
+                    "publisher_or_owner",
+                    "locator",
+                    "accessed_at",
+                    "allowed_use",
+                ):
+                    if not source_row[field_name].strip():
+                        errors.append(f"{prefix}: {field_name} is required")
+                if source_row["accessed_at"]:
+                    try:
+                        datetime.strptime(source_row["accessed_at"], "%Y-%m-%d")
+                    except ValueError:
+                        errors.append(f"{prefix}: accessed_at must be YYYY-MM-DD")
+    except FileNotFoundError:
+        errors.append("data/research/sources.tsv is missing")
+    known_research_sources = set(research_source_metadata)
+    for item_id, row in item_owners.items():
+        prefix = f"data/nomenclature/items.tsv:{row['_line_number']}"
+        if not row["zh_form"].strip():
+            errors.append(f"{prefix}: zh_form is required")
+        if row["kind"] not in NOMENCLATURE_ITEM_KINDS:
+            errors.append(f"{prefix}: invalid kind {row['kind']!r}")
+        if row["depth"] not in {"A", "B", "C", "D"}:
+            errors.append(f"{prefix}: depth must be A, B, C, or D")
+        if row["cultural_density"] not in {"low", "medium", "high"}:
+            errors.append(f"{prefix}: invalid cultural_density")
+        if row["recurrence_scope"] not in {
+            "single",
+            "chapter",
+            "volume",
+            "cross-volume",
+            "whole-book",
+        }:
+            errors.append(f"{prefix}: invalid recurrence_scope")
+        if row["mistranslation_risk"] not in {
+            "low",
+            "medium",
+            "high",
+            "critical",
+        }:
+            errors.append(f"{prefix}: invalid mistranslation_risk")
+        if row["source_status"] not in {"clean", "source-question", "resolved"}:
+            errors.append(f"{prefix}: invalid source_status {row['source_status']!r}")
+        if row["research_status"] not in NOMENCLATURE_RESEARCH_STATUSES:
+            errors.append(
+                f"{prefix}: invalid research_status {row['research_status']!r}"
+            )
+        if row["canonical_owner_id"] and not re.fullmatch(
+            r"(?:ENT|TERM)-[0-9]{4}", row["canonical_owner_id"]
+        ):
+            errors.append(f"{prefix}: invalid canonical_owner_id")
+        elif (
+            row["canonical_owner_id"]
+            and known_canonical_owner_ids
+            and row["canonical_owner_id"] not in known_canonical_owner_ids
+        ):
+            errors.append(
+                f"{prefix}: unknown canonical_owner_id {row['canonical_owner_id']!r}"
+            )
+        if row["first_source_unit"] not in known_units:
+            errors.append(
+                f"{prefix}: unknown first_source_unit {row['first_source_unit']!r}"
+            )
+        elif row["zh_form"] and row["zh_form"] not in unit_text[
+            row["first_source_unit"]
+        ]:
+            errors.append(
+                f"{prefix}: zh_form is not attested in first_source_unit"
+            )
+        for field_name in ("context_anchor",):
+            if not row[field_name].strip():
+                errors.append(f"{prefix}: {field_name} is required")
+        if row["context_anchor"]:
+            anchor_text = context_anchors.get(row["context_anchor"])
+            if anchor_text is None:
+                errors.append(f"{prefix}: unknown context_anchor {row['context_anchor']!r}")
+            elif row["zh_form"] not in anchor_text:
+                errors.append(f"{prefix}: context_anchor does not attest zh_form")
+        if row["source_status"] == "source-question" and row[
+            "research_status"
+        ] in NOMENCLATURE_ZH_COMPLETE_STATUSES - {"deprecated"}:
+            errors.append(
+                f"{prefix}: unresolved source-question blocks research promotion"
+            )
+
+    seen_item_forms: set[tuple[str, str]] = set()
+    form_rows_by_item: defaultdict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in form_owners.values():
+        prefix = f"data/nomenclature/forms.tsv:{row['_line_number']}"
+        item = item_owners.get(row["item_id"])
+        if item is None:
+            errors.append(f"{prefix}: unknown item_id {row['item_id']!r}")
+        else:
+            form_rows_by_item[row["item_id"]].append(row)
+        key = (row["item_id"], row["zh_form"])
+        if key in seen_item_forms:
+            errors.append(f"{prefix}: duplicate Chinese surface for one item")
+        seen_item_forms.add(key)
+        if not row["zh_form"].strip():
+            errors.append(f"{prefix}: zh_form is required")
+        if row["relation_type"] not in NOMENCLATURE_FORM_RELATIONS:
+            errors.append(
+                f"{prefix}: invalid relation_type {row['relation_type']!r}"
+            )
+        if row["source_status"] not in {"clean", "source-question", "resolved"}:
+            errors.append(
+                f"{prefix}: invalid source_status {row['source_status']!r}"
+            )
+        if row["first_source_unit"] not in known_units:
+            errors.append(
+                f"{prefix}: unknown first_source_unit {row['first_source_unit']!r}"
+            )
+        elif row["zh_form"] and row["zh_form"] not in unit_text[
+            row["first_source_unit"]
+        ]:
+            errors.append(f"{prefix}: zh_form is not attested in first_source_unit")
+        anchor_text = context_anchors.get(row["context_anchor"])
+        if anchor_text is None:
+            errors.append(f"{prefix}: unknown context_anchor {row['context_anchor']!r}")
+        elif row["zh_form"] not in anchor_text:
+            errors.append(f"{prefix}: context_anchor does not attest zh_form")
+
+    supported_origins: Counter[str] = Counter()
+    supported_novel_usage: Counter[str] = Counter()
+    supported_upstream_origins: Counter[str] = Counter()
+    for row in tables["chinese-origins"]:
+        prefix = f"data/nomenclature/chinese-origins.tsv:{row['_line_number']}"
+        item = item_owners.get(row["item_id"])
+        if item is None:
+            errors.append(f"{prefix}: unknown item_id {row['item_id']!r}")
+        if row["claim_type"] not in NOMENCLATURE_CLAIM_TYPES:
+            errors.append(f"{prefix}: invalid claim_type {row['claim_type']!r}")
+        if row["lineage"] not in NOMENCLATURE_ORIGIN_LINEAGES:
+            errors.append(f"{prefix}: invalid lineage {row['lineage']!r}")
+        if row["status"] not in NOMENCLATURE_ORIGIN_STATUSES:
+            errors.append(f"{prefix}: invalid status {row['status']!r}")
+        if row["status"] == "supported":
+            supported_origins[row["item_id"]] += 1
+            for field_name in (
+                "claim_text",
+                "source_id",
+                "locator",
+                "evidence_excerpt_or_fact",
+                "accessed_at",
+                "reviewer",
+            ):
+                if not row[field_name].strip():
+                    errors.append(f"{prefix}: supported claim requires {field_name}")
+            if row["source_id"] and row["source_id"] not in known_research_sources:
+                errors.append(
+                    f"{prefix}: unknown source_id {row['source_id']!r}"
+                )
+            source_metadata = research_source_metadata.get(row["source_id"])
+            if source_metadata is not None:
+                if (
+                    row["claim_type"] in {"form", "novel-sense", "authorial-formation"}
+                    and source_metadata["tier"] == "project-authority"
+                    and source_metadata["source_kind"] == "local-corpus"
+                ):
+                    supported_novel_usage[row["item_id"]] += 1
+                if (
+                    row["claim_type"]
+                    in {
+                        "historical-sense",
+                        "established-sense",
+                        "allusion",
+                        "name-structure",
+                        "authorial-formation",
+                    }
+                    and row["lineage"] != "uncertain"
+                    and source_metadata["tier"] in UPSTREAM_CHINESE_SOURCE_TIERS
+                    and source_metadata["authority_level"]
+                    in {"primary", "scholarly", "institutional"}
+                    and (
+                        source_metadata["language"] == "multilingual"
+                        or source_metadata["language"].split("-", 1)[0]
+                        in {"zh", "sa", "pi"}
+                    )
+                ):
+                    supported_upstream_origins[row["item_id"]] += 1
+                if row["claim_type"] in {
+                    "historical-sense",
+                    "established-sense",
+                    "allusion",
+                    "name-structure",
+                } and source_metadata["tier"] not in UPSTREAM_CHINESE_SOURCE_TIERS:
+                    errors.append(
+                        f"{prefix}: upstream claim requires a qualified primary or scholarly source"
+                    )
+            if row["accessed_at"]:
+                try:
+                    datetime.strptime(row["accessed_at"], "%Y-%m-%d")
+                except ValueError:
+                    errors.append(f"{prefix}: accessed_at must be YYYY-MM-DD")
+
+    reviewed_name_analyses: Counter[str] = Counter()
+    final_name_analyses: Counter[str] = Counter()
+    final_name_strategy: dict[str, str] = {}
+    final_name_pinyin: dict[str, str] = {}
+    for row in tables["name-analysis"]:
+        prefix = f"data/nomenclature/name-analysis.tsv:{row['_line_number']}"
+        item = item_owners.get(row["item_id"])
+        if item is None:
+            errors.append(f"{prefix}: unknown item_id {row['item_id']!r}")
+        if row["structure_type"] not in NOMENCLATURE_NAME_STRUCTURES:
+            errors.append(
+                f"{prefix}: invalid structure_type {row['structure_type']!r}"
+            )
+        if row["status"] not in NOMENCLATURE_NAME_ANALYSIS_STATUSES:
+            errors.append(f"{prefix}: invalid status {row['status']!r}")
+        if row["status"] in {"reviewed", "approved"}:
+            reviewed_name_analyses[row["item_id"]] += 1
+            for field_name in (
+                "literal_elements",
+                "allusion_or_resonance",
+                "relationship_scope",
+                "disclosure_constraint",
+                "reviewer",
+            ):
+                if not row[field_name].strip():
+                    errors.append(
+                        f"{prefix}: reviewed name analysis requires {field_name}"
+                    )
+            if row["structure_type"] in {
+                "han-surname-given",
+                "compound-surname-given",
+            }:
+                for field_name in ("surname_zh", "given_name_zh"):
+                    if not row[field_name].strip():
+                        errors.append(
+                            f"{prefix}: surname-given analysis requires {field_name}"
+                        )
+                if item is not None and (
+                    row["surname_zh"] + row["given_name_zh"] != item["zh_form"]
+                ):
+                    errors.append(
+                        f"{prefix}: surname_zh + given_name_zh must equal the item zh_form"
+                    )
+        if row["status"] == "approved":
+            if row["recommended_strategy"] not in NOMENCLATURE_RENDERING_STRATEGIES:
+                errors.append(
+                    f"{prefix}: approved name analysis requires a valid recommended_strategy"
+                )
+            if row["recommended_strategy"] == "pinyin" and not row[
+                "pinyin_form"
+            ].strip():
+                errors.append(
+                    f"{prefix}: pinyin strategy requires pinyin_form"
+                )
+            if row["structure_type"] in {
+                "han-surname-given",
+                "compound-surname-given",
+            }:
+                if not row["pinyin_form"].strip():
+                    errors.append(
+                        f"{prefix}: approved surname-given analysis requires pinyin_form"
+                    )
+                if row["recommended_strategy"] != "pinyin":
+                    errors.append(
+                        f"{prefix}: confirmed surname-given names require pinyin strategy"
+                    )
+            final_name_analyses[row["item_id"]] += 1
+            final_name_strategy[row["item_id"]] = row["recommended_strategy"]
+            final_name_pinyin[row["item_id"]] = row["pinyin_form"]
+
+    precedent_decisions: Counter[str] = Counter()
+    qualified_professional_research: Counter[str] = Counter()
+    attested_professional_precedents: Counter[str] = Counter()
+    precedent_domains = {
+        "sinology",
+        "philosophy",
+        "religious-studies",
+        "buddhist-studies",
+        "daoist-studies",
+        "history",
+        "medicine",
+        "astronomy",
+        "linguistics",
+        "general-lexicography",
+        "other",
+    }
+    for row in tables["english-precedents"]:
+        prefix = f"data/nomenclature/english-precedents.tsv:{row['_line_number']}"
+        item = item_owners.get(row["item_id"])
+        if item is None:
+            errors.append(f"{prefix}: unknown item_id {row['item_id']!r}")
+        if row["domain"] not in precedent_domains:
+            errors.append(f"{prefix}: invalid domain {row['domain']!r}")
+        if row["evidence_type"] not in {"attested", "analytical-equivalent"}:
+            errors.append(f"{prefix}: invalid evidence_type {row['evidence_type']!r}")
+        if row["status"] not in NOMENCLATURE_PRECEDENT_STATUSES:
+            errors.append(f"{prefix}: invalid status {row['status']!r}")
+        if row["status"] == "verified":
+            precedent_decisions[row["item_id"]] += 1
+            if item is not None and item["research_status"] not in (
+                NOMENCLATURE_ZH_COMPLETE_STATUSES - {"deprecated"}
+            ):
+                errors.append(
+                    f"{prefix}: verified English precedent requires completed Chinese research"
+                )
+            for field_name in ("english_form", "sense_scope", "source_id", "locator"):
+                if not row[field_name].strip():
+                    errors.append(f"{prefix}: verified precedent requires {field_name}")
+            if row["source_id"] and row["source_id"] not in known_research_sources:
+                errors.append(
+                    f"{prefix}: unknown source_id {row['source_id']!r}"
+                )
+            source_metadata = research_source_metadata.get(row["source_id"])
+            professional_source = bool(
+                source_metadata
+                and source_metadata["tier"] in PROFESSIONAL_ENGLISH_SOURCE_TIERS
+                and source_metadata["source_kind"] in PROFESSIONAL_SOURCE_KINDS
+                and source_metadata["authority_level"]
+                in {"scholarly", "institutional"}
+                and (
+                    source_metadata["language"] == "multilingual"
+                    or source_metadata["language"].split("-", 1)[0] == "en"
+                )
+            )
+            if not professional_source:
+                errors.append(
+                    f"{prefix}: verified English precedent requires a qualified English-language professional source"
+                )
+            else:
+                qualified_professional_research[row["item_id"]] += 1
+            if row["evidence_type"] == "attested":
+                if professional_source:
+                    attested_professional_precedents[row["item_id"]] += 1
+        elif row["status"] == "excluded":
+            precedent_decisions[row["item_id"]] += 1
+            if not row["risks"].strip() and not row["notes"].strip():
+                errors.append(
+                    f"{prefix}: excluded precedent decision requires risks or notes"
+                )
+
+    for row in tables["rendering-candidates"]:
+        prefix = f"data/nomenclature/rendering-candidates.tsv:{row['_line_number']}"
+        item = item_owners.get(row["item_id"])
+        if item is None:
+            errors.append(f"{prefix}: unknown item_id {row['item_id']!r}")
+        if row["status"] not in NOMENCLATURE_CANDIDATE_STATUSES:
+            errors.append(f"{prefix}: invalid status {row['status']!r}")
+        if row["status"] == "approved" and item is not None and item[
+            "research_status"
+        ] not in NOMENCLATURE_ZH_COMPLETE_STATUSES - {"deprecated"}:
+            errors.append(
+                f"{prefix}: English approval requires completed Chinese research"
+            )
+
+    approved_renderings: Counter[str] = Counter()
+    for row in tables["rendering-candidates"]:
+        prefix = f"data/nomenclature/rendering-candidates.tsv:{row['_line_number']}"
+        if row["strategy"] not in NOMENCLATURE_RENDERING_STRATEGIES:
+            errors.append(f"{prefix}: invalid strategy {row['strategy']!r}")
+        if row["status"] == "approved":
+            approved_renderings[row["item_id"]] += 1
+            for field_name in (
+                "english_form",
+                "semantic_review",
+                "ecological_review",
+                "phonology_review",
+                "morphology_review",
+                "false_association_review",
+                "register",
+                "reviewer",
+            ):
+                if not row[field_name].strip():
+                    errors.append(
+                        f"{prefix}: approved rendering requires {field_name}"
+                    )
+            if row["english_form"].strip() and not is_english_script_form(
+                row["english_form"]
+            ):
+                errors.append(
+                    f"{prefix}: approved english_form must use an English-script form with Latin letters and no CJK text"
+                )
+            item = item_owners.get(row["item_id"])
+            if item is not None and item["kind"] in NOMENCLATURE_NAME_KINDS:
+                if final_name_analyses[row["item_id"]] != 1:
+                    errors.append(
+                        f"{prefix}: approved name rendering requires exactly one approved name analysis"
+                    )
+                elif row["strategy"] != final_name_strategy[row["item_id"]]:
+                    errors.append(
+                        f"{prefix}: rendering strategy disagrees with approved name analysis"
+                    )
+                elif final_name_strategy[row["item_id"]] == "pinyin" and row[
+                    "english_form"
+                ] != final_name_pinyin[row["item_id"]]:
+                    errors.append(
+                        f"{prefix}: pinyin rendering must equal the approved pinyin_form"
+                    )
+
+    active_items = [
+        row for row in item_owners.values() if row["research_status"] != "deprecated"
+    ]
+    active_item_by_id = {row["item_id"]: row for row in active_items}
+    active_primary_surface_owners: defaultdict[str, set[str]] = defaultdict(set)
+    for row in active_items:
+        if row["source_status"] != "source-question":
+            active_primary_surface_owners[row["zh_form"]].add(row["item_id"])
+    missing_seed_obligations: list[str] = []
+    for obligation in seed_obligations:
+        matching_items = [
+            active_item_by_id[item_id]
+            for item_id in active_primary_surface_owners.get(
+                obligation["zh_form"], set()
+            )
+            if item_id in active_item_by_id
+        ]
+        if not any(
+            item["kind"] in obligation["allowed_kinds"]
+            and item["depth"] in obligation["allowed_depths"]
+            and (
+                obligation.get("canonical_owner_id") is None
+                or item["canonical_owner_id"]
+                == obligation["canonical_owner_id"]
+            )
+            for item in matching_items
+        ):
+            missing_seed_obligations.append(obligation["obligation_id"])
+    chinese_rows_complete = bool(active_items) and all(
+        row["research_status"] == "deprecated"
+        or (
+            row["research_status"] in NOMENCLATURE_ZH_COMPLETE_STATUSES
+            and row["source_status"] != "source-question"
+            and supported_origins[row["item_id"]] >= 1
+            and supported_novel_usage[row["item_id"]] >= 1
+            and (
+                row["depth"] not in {"A", "B"}
+                or supported_upstream_origins[row["item_id"]] >= 1
+            )
+            and all(
+                form["source_status"] != "source-question"
+                for form in form_rows_by_item[row["item_id"]]
+            )
+            and (
+                row["kind"] not in NOMENCLATURE_NAME_KINDS
+                or reviewed_name_analyses[row["item_id"]] >= 1
+            )
+        )
+        for row in item_owners.values()
+    )
+    chinese_complete = bool(
+        not errors
+        and manifest.get("inventory_frozen")
+        and manifest.get("chinese_research_complete")
+        and chinese_rows_complete
+        and not missing_seed_obligations
+    )
+    english_rows_complete = bool(active_items) and all(
+        row["research_status"] == "approved"
+        and approved_renderings[row["item_id"]] == 1
+        and precedent_decisions[row["item_id"]] >= 1
+        and (
+            row["depth"] == "D"
+            or qualified_professional_research[row["item_id"]] >= 1
+        )
+        for row in active_items
+    )
+    english_complete = bool(
+        chinese_complete
+        and manifest.get("english_naming_complete")
+        and english_rows_complete
+    )
+    if manifest.get("chinese_research_complete") and not chinese_rows_complete:
+        errors.append(
+            "nomenclature manifest declares Chinese research complete but item evidence is incomplete"
+        )
+        chinese_complete = False
+        english_complete = False
+    if manifest.get("chinese_research_complete") and missing_seed_obligations:
+        errors.append(
+            "nomenclature manifest declares Chinese research complete but omits "
+            f"{len(missing_seed_obligations)} typed recall obligations"
+        )
+        chinese_complete = False
+        english_complete = False
+    if manifest.get("english_naming_complete") and not english_rows_complete:
+        errors.append(
+            "nomenclature manifest declares English naming complete but approvals are incomplete"
+        )
+        english_complete = False
+    if not item_owners:
+        warnings.append("N0 nomenclature inventory has not started")
+    return {
+        "valid": not errors,
+        "inventory_frozen": bool(manifest.get("inventory_frozen")),
+        "chinese_research_complete": chinese_complete,
+        "english_naming_complete": english_complete,
+        "item_count": len(item_owners),
+        "active_item_count": len(active_items),
+        "supported_chinese_origin_claims": sum(supported_origins.values()),
+        "supported_novel_usage_claims": sum(supported_novel_usage.values()),
+        "supported_upstream_origin_claims": sum(
+            supported_upstream_origins.values()
+        ),
+        "reviewed_name_analyses": sum(reviewed_name_analyses.values()),
+        "approved_name_analyses": sum(final_name_analyses.values()),
+        "approved_renderings": sum(approved_renderings.values()),
+        "qualified_professional_english_records": sum(
+            qualified_professional_research.values()
+        ),
+        "attested_professional_english_forms": sum(
+            attested_professional_precedents.values()
+        ),
+        "known_seed_obligations_total": len(seed_obligations),
+        "known_seed_obligations_covered": len(seed_obligations)
+        - len(missing_seed_obligations),
+        "missing_seed_obligations": missing_seed_obligations,
+        "seed_obligations": [
+            {
+                "obligation_id": obligation["obligation_id"],
+                "zh_form": obligation["zh_form"],
+                "allowed_kinds": sorted(obligation["allowed_kinds"]),
+                "allowed_depths": sorted(obligation["allowed_depths"]),
+                "canonical_owner_id": obligation.get("canonical_owner_id"),
+            }
+            for obligation in seed_obligations
+        ],
+        "table_rows": {name: len(rows) for name, rows in tables.items()},
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def nomenclature_markdown(report: dict[str, Any]) -> str:
+    return "\n".join(
+        [
+            "# 名词研究阶段报告",
+            "",
+            f"数据契约：{'有效' if report['valid'] else '无效'}。",
+            f"N0 全量盘点冻结：{'是' if report['inventory_frozen'] else '否'}。",
+            f"N0–N1 中文名词考据完成："
+            f"{'是' if report['chinese_research_complete'] else '否'}。",
+            f"N2–N4 英译命名设计完成："
+            f"{'是' if report['english_naming_complete'] else '否'}。",
+            f"已登记对象：{report['item_count']:,}；"
+            f"支持成立的中文源流主张：{report['supported_chinese_origin_claims']:,}；"
+            f"已复核姓名结构分析：{report['reviewed_name_analyses']:,}；"
+            f"批准英文定名：{report['approved_renderings']:,}。",
+            f"机器已知最低召回义务："
+            f"{report['known_seed_obligations_covered']:,}/"
+            f"{report['known_seed_obligations_total']:,}；"
+            "N0 仍须在此基础上继续全书召回，不能把最低集合当作完整清单。",
+            "",
+            "中文名词考据不以英文候选代替；既有本书英译和小说站材料在所有阶段均排除。",
+            "",
+        ]
+    )
+
+
+def nomenclature_seed_template(report: dict[str, Any]) -> str:
+    header = (
+        "obligation_id",
+        "zh_form",
+        "allowed_kinds",
+        "allowed_depths",
+        "canonical_owner_id",
+        "coverage_status",
+    )
+    missing = set(report["missing_seed_obligations"])
+    lines = ["\t".join(header)]
+    for obligation in report["seed_obligations"]:
+        row = {
+            **obligation,
+            "allowed_kinds": ";".join(obligation["allowed_kinds"]),
+            "allowed_depths": ";".join(obligation["allowed_depths"]),
+            "canonical_owner_id": obligation["canonical_owner_id"] or "",
+            "coverage_status": (
+                "missing"
+                if obligation["obligation_id"] in missing
+                else "represented"
+            ),
+        }
+        lines.append("\t".join(str(row[field]) for field in header))
+    return "\n".join(lines) + "\n"
+
+
 def validate_editorial_decisions(gate_document: dict[str, Any]) -> dict[str, bool]:
     decisions = gate_document.get("editorial_decisions")
     if not isinstance(decisions, dict):
@@ -2938,6 +4778,23 @@ def validate_gate_artifact_locks(
                     "matches": matches,
                 }
             )
+        if decisions[decision_name]:
+            normalized_seen = {Path(value).as_posix() for value in seen_paths}
+            missing_semantic_locks = sorted(
+                DECISION_REQUIRED_LOCK_PATHS[decision_name] - normalized_seen
+            )
+            if missing_semantic_locks:
+                group_valid = False
+                group_details.extend(
+                    {
+                        "path": path_value,
+                        "expected_sha256": None,
+                        "actual_sha256": None,
+                        "matches": False,
+                        "reason": "required semantic artifact is not locked",
+                    }
+                    for path_value in missing_semantic_locks
+                )
         verified[decision_name] = group_valid
         details[decision_name] = group_details
     return {"verified": verified, "details": details}
@@ -2970,6 +4827,21 @@ def evaluate_gate(audit: dict[str, Any]) -> dict[str, Any]:
         == 0,
         "search_index_verified": audit.get("search_index", {}).get("valid", False),
         "termbase_valid": audit.get("termbase", {}).get("valid", False),
+        "chinese_alignment_ledger_valid": audit.get("chinese_alignment", {}).get(
+            "valid", False
+        ),
+        "full_text_alignment_coverage_complete": audit.get(
+            "chinese_alignment", {}
+        ).get("complete_for_translation", False),
+        "nomenclature_ledger_valid": audit.get("nomenclature", {}).get(
+            "valid", False
+        ),
+        "chinese_nomenclature_research_complete": audit.get(
+            "nomenclature", {}
+        ).get("chinese_research_complete", False),
+        "english_naming_system_complete": audit.get("nomenclature", {}).get(
+            "english_naming_complete", False
+        ),
         "translation_alignment_valid": audit.get("translation_qa", {}).get(
             "valid", False
         ),
@@ -3021,6 +4893,15 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         )
     audit = build_audit(source_stats, critical_bytes, critical_text, corpus, patch_log)
     audit["termbase"] = termbase_report
+    chinese_alignment = validate_chinese_alignment(corpus)
+    audit["chinese_alignment"] = {
+        key: value for key, value in chinese_alignment.items() if key != "scopes"
+    }
+    nomenclature_report = validate_nomenclature(
+        corpus,
+        audit["critical"]["sha256"],
+    )
+    audit["nomenclature"] = nomenclature_report
     audit["translation_qa"] = validate_translation_units(corpus)
     metadata_source = build_metadata_source(corpus)
     metadata_qa = validate_metadata_translation(metadata_source)
@@ -3043,6 +4924,14 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         (asdict(paragraph) for paragraph in corpus.paratext_paragraphs),
     )
     write_json(build_dir / "manifests" / "metadata-source.json", metadata_source)
+    atomic_write_text(
+        build_dir / "manifests" / "zh-review-template.tsv",
+        chinese_alignment_template(chinese_alignment),
+    )
+    atomic_write_text(
+        build_dir / "manifests" / "nomenclature-seed-obligations.tsv",
+        nomenclature_seed_template(nomenclature_report),
+    )
     write_jsonl(build_dir / "manifests" / "patch-log.jsonl", patch_log)
     expected_search_documents = (
         len(corpus.paratext_paragraphs)
@@ -3074,12 +4963,28 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
     write_json(
         build_dir / "reports" / "translation-qa.json", audit["translation_qa"]
     )
+    write_json(
+        build_dir / "reports" / "chinese-alignment-qa.json",
+        audit["chinese_alignment"],
+    )
+    write_json(
+        build_dir / "reports" / "nomenclature-qa.json",
+        nomenclature_report,
+    )
     atomic_write_text(
         build_dir / "reports" / "source-audit.md", audit_markdown(audit)
     )
     atomic_write_text(
         build_dir / "reports" / "termbase-audit.md",
         termbase_audit_markdown(termbase_report),
+    )
+    atomic_write_text(
+        build_dir / "reports" / "chinese-alignment-qa.md",
+        chinese_alignment_markdown(chinese_alignment),
+    )
+    atomic_write_text(
+        build_dir / "reports" / "nomenclature-qa.md",
+        nomenclature_markdown(nomenclature_report),
     )
     gate = evaluate_gate(audit)
     write_json(build_dir / "reports" / "pretranslation-gate.json", gate)
@@ -3095,6 +5000,15 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         "patch_records": len(patch_log),
         "termbase_valid": termbase_report["valid"],
         "promoted_candidates": termbase_report["promoted_candidates"],
+        "chinese_alignment_valid": chinese_alignment["valid"],
+        "chinese_alignment_final_scopes": chinese_alignment["final_scope_count"],
+        "chinese_alignment_total_scopes": chinese_alignment["scope_total"],
+        "nomenclature_valid": nomenclature_report["valid"],
+        "nomenclature_items": nomenclature_report["item_count"],
+        "chinese_nomenclature_complete": nomenclature_report[
+            "chinese_research_complete"
+        ],
+        "english_naming_complete": nomenclature_report["english_naming_complete"],
         "gate_ready": gate["ready_for_full_translation"],
         "input_fingerprint": input_fingerprint,
         "source_audit_sha256": sha256_bytes(
@@ -3102,6 +5016,12 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         ),
         "termbase_audit_sha256": sha256_bytes(
             (build_dir / "reports" / "termbase-audit.json").read_bytes()
+        ),
+        "chinese_alignment_audit_sha256": sha256_bytes(
+            (build_dir / "reports" / "chinese-alignment-qa.json").read_bytes()
+        ),
+        "nomenclature_audit_sha256": sha256_bytes(
+            (build_dir / "reports" / "nomenclature-qa.json").read_bytes()
         ),
     }
     write_json(build_dir / "runs" / "latest.json", run_manifest)
@@ -3123,6 +5043,7 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
 def command_doctor(_: argparse.Namespace) -> int:
     config = load_config()
     checks: list[tuple[str, bool, str]] = []
+    doctor_corpus: Corpus | None = None
     try:
         manifest = validate_baseline_manifest(config)
         checks.append(
@@ -3149,6 +5070,7 @@ def command_doctor(_: argparse.Namespace) -> int:
         _, diplomatic_text, lines, _ = read_and_validate_baseline(config)
         records, _ = apply_patches(lines, config)
         corpus = segment_corpus(records, lines, config)
+        doctor_corpus = corpus
         termbase_report = validate_termbase(
             config,
             corpus,
@@ -3167,6 +5089,34 @@ def command_doctor(_: argparse.Namespace) -> int:
         checks.append(("termbase", termbase_report["valid"], detail))
     except Exception as exc:
         checks.append(("termbase", False, str(exc)))
+    try:
+        if doctor_corpus is None:
+            raise PipelineError("corpus unavailable because an earlier source check failed")
+        chinese_report = validate_chinese_alignment(doctor_corpus)
+        detail = (
+            f"{chinese_report['final_scope_count']} of "
+            f"{chinese_report['scope_total']} final; "
+            f"{len(chinese_report['errors'])} ledger errors"
+        )
+        checks.append(("chinese-alignment-ledger", chinese_report["valid"], detail))
+    except Exception as exc:
+        checks.append(("chinese-alignment-ledger", False, str(exc)))
+    try:
+        if doctor_corpus is None:
+            raise PipelineError("corpus unavailable because an earlier source check failed")
+        critical_text = "\r\n".join(record.text for record in records) + "\r\n"
+        nomenclature_report = validate_nomenclature(
+            doctor_corpus,
+            sha256_bytes(critical_text.encode("utf-8")),
+        )
+        detail = (
+            f"{nomenclature_report['item_count']} items / "
+            f"Chinese={'complete' if nomenclature_report['chinese_research_complete'] else 'open'} / "
+            f"English={'complete' if nomenclature_report['english_naming_complete'] else 'open'}"
+        )
+        checks.append(("nomenclature-ledgers", nomenclature_report["valid"], detail))
+    except Exception as exc:
+        checks.append(("nomenclature-ledgers", False, str(exc)))
     try:
         connection = sqlite3.connect(":memory:")
         fts5 = bool(
@@ -3324,6 +5274,42 @@ def command_translation_qa(_: argparse.Namespace) -> int:
     return 0 if report["valid"] else 2
 
 
+def command_chinese_qa(_: argparse.Namespace) -> int:
+    audit, _ = run_build(quiet=True)
+    report = audit["chinese_alignment"]
+    print(
+        f"{'COMPLETE' if report['complete_for_translation'] else 'INCOMPLETE'}: "
+        f"{report['final_scope_count']} of {report['scope_total']} scopes final; "
+        f"{report['reviewed_scope_count']} entered review"
+    )
+    for warning in report["warnings"]:
+        print(f"WARNING: {warning}")
+    for error in report["errors"]:
+        print(f"ERROR: {error}")
+    if not report["valid"]:
+        return 2
+    return 0 if report["complete_for_translation"] else 1
+
+
+def command_nomenclature_qa(_: argparse.Namespace) -> int:
+    audit, _ = run_build(quiet=True)
+    report = audit["nomenclature"]
+    print(
+        f"Chinese N0-N1: "
+        f"{'COMPLETE' if report['chinese_research_complete'] else 'INCOMPLETE'}; "
+        f"English N2-N4: "
+        f"{'COMPLETE' if report['english_naming_complete'] else 'INCOMPLETE'}; "
+        f"{report['item_count']} items"
+    )
+    for warning in report["warnings"]:
+        print(f"WARNING: {warning}")
+    for error in report["errors"]:
+        print(f"ERROR: {error}")
+    if not report["valid"]:
+        return 2
+    return 0 if report["english_naming_complete"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Prepare, audit, align, and search the immutable Chinese novel source."
@@ -3345,6 +5331,16 @@ def build_parser() -> argparse.ArgumentParser:
         "translation-qa", help="Validate target units, source hashes, and alignment"
     )
     translation_qa.set_defaults(func=command_translation_qa)
+    chinese_qa = subparsers.add_parser(
+        "chinese-qa",
+        help="Validate full-text Chinese alignment and proofreading coverage",
+    )
+    chinese_qa.set_defaults(func=command_chinese_qa)
+    nomenclature_qa = subparsers.add_parser(
+        "nomenclature-qa",
+        help="Validate Chinese provenance research and later English naming design",
+    )
+    nomenclature_qa.set_defaults(func=command_nomenclature_qa)
     return parser
 
 
