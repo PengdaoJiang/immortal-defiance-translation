@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "count_basis": {
+    "role": "immutable-diplomatic-baseline",
+    "source_path": "仙逆.txt",
+    "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "unit": "non-overlapping Unicode substring occurrences",
+    "default_method": "literal-substring",
+    "default_scope": "whole-corpus"
+  },
+  "candidate_count_rules": {
+    "PERS-0004": {
+      "method": "literal-substring",
+      "scope": "from-first-source-line"
+    },
+    "PERS-0020": {
+      "method": "literal-substring-excluding-immediate-suffix",
+      "scope": "whole-corpus",
+      "excluded_suffixes": [
+        "封"
+      ]
+    }
+  }
+}
