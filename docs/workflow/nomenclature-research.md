@@ -110,6 +110,8 @@ N2 的产物是可比较的专业对应，不直接等于小说定名。
 - `english-precedents.tsv`：阶段 III／N2 的专业对应，不含既有小说译本；
 - `rendering-candidates.tsv`：阶段 III／N3 的文学候选及测试结果；
 - `name-analysis.tsv`：以阶段 II 的姓名结构与关系为基础，记录阶段 III 的策略；
+- `n0-inventory-coverage.tsv`：阶段 II 对全部 2,093 个中文范围逐一盘点的覆盖账本；
+- `data/editorial/m2-chinese-nomenclature-snapshot.json`：阶段 II 完成时冻结的中文专属投影。它排除后续英文候选、拼音与定名字段，因而 N2–N4 的合法推进不会反向使 M2 失效；中文形、分类、源流、姓名结构、中文来源或 N0 覆盖变化则会使快照失效。
 
 机器召回清单中的每个已知词形都必须由一个同形的主条目承接；不能把许多独立人物、称号或概念降格成单一条目的 `forms.tsv` 别名来伪造“全量完成”。共享同一人物或概念所有者，只表示关系得到保留，不免除各词形自己的语境核验。
 - `schema.md`：字段、枚举和晋级约束。

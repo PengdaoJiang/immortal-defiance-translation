@@ -48,6 +48,7 @@
 python -X utf8 scripts/novel_pipeline.py chinese-qa
 python -X utf8 scripts/novel_pipeline.py nomenclature-qa
 python -X utf8 scripts/novel_pipeline.py gate
+python -X utf8 scripts/novel_pipeline.py milestones
 ```
 
-`gate` 只有在机器覆盖、人工决定及其锁定文件同时有效时才输出 `READY`。当前应保持 `NOT READY`，且不创建正式译文章节。
+`gate` 只有在 M4 的依赖、机器覆盖、人工决定及其锁定文件同时有效时才输出 `READY`。`milestones` 同时显示 M0–M7 的计算状态；当前应为 M0 `accepted`、M1/M2 `not_started`、M3–M7 `blocked`，且不创建正式译文章节。详见 `docs/workflow/milestones.md`。

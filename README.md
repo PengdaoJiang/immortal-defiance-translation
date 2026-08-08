@@ -23,10 +23,15 @@ python -X utf8 scripts/novel_pipeline.py gate
 python -X utf8 scripts/novel_pipeline.py chinese-qa
 python -X utf8 scripts/novel_pipeline.py nomenclature-qa
 python -X utf8 scripts/novel_pipeline.py translation-qa
+python -X utf8 scripts/novel_pipeline.py milestones
+# 未来在相应机器条件满足后：
+python -X utf8 scripts/novel_pipeline.py freeze-stage M5
+python -X utf8 scripts/novel_pipeline.py freeze-stage M6
+python -X utf8 scripts/novel_pipeline.py master
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-`build` 会校验基线哈希、应用补丁、切分卷章、生成中文审查模板、建立 SQLite FTS5 检索库和审计报告。`chinese-qa` 核验 2,093 个中文审查范围（前置文本、13 个卷题、2,079 个物理单元）的覆盖与双人终审；`nomenclature-qa` 分开报告 N0–N1 中文名词考据和 N2–N4 英译命名设计；`translation-qa` 留给将来的译文单元。任何源哈希失配都会使依赖记录失效。
+`build` 会校验基线哈希、应用补丁、切分卷章、生成中文审查模板、建立 SQLite FTS5 检索库和审计报告。`chinese-qa` 核验 2,093 个中文审查范围（前置文本、13 个卷题、2,079 个物理单元）的覆盖与双人终审；`nomenclature-qa` 分开报告 N0–N1 中文名词考据和 N2–N4 英译命名设计；`translation-qa` 留给将来的译文单元；`milestones` 显示完全由证据计算的 M0–M7 状态、进度与锁状态。达到 M5/M6 机器条件后，`freeze-stage` 生成可离线重放 QA 的完整阶段归档；M6 接受后，`master` 才能从当前全量获批目标树确定性生成三项本地主母版。冻结与生成命令都不会代替后续双人批准、人工决定或 artifact lock。任何源哈希失配都会使依赖记录失效。
 
 ## 关键入口
 
@@ -37,6 +42,8 @@ python -X utf8 -m unittest discover -s tests -v
 - 中文名词考据与英译命名设计：`docs/workflow/nomenclature-research.md`
 - 术语与身份建模政策：`docs/editorial/termbase-policy.md`
 - 前置工作闸门：`docs/workflow/pretranslation-gate.md`
+- 里程碑合同与状态语义：`docs/workflow/milestones.md`
+- 正式翻译与卷级交付：`docs/workflow/translation-production.md`
 - 初步考据与权利边界：`docs/research/baseline-research.md`
 - 章节结构证据快照：`data/research/structure-evidence.tsv`
 - 问题台账：`data/editorial/issues.tsv`

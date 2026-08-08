@@ -17,6 +17,7 @@ import sqlite3
 import statistics
 import sys
 import tempfile
+import zipfile
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
@@ -27,6 +28,39 @@ from typing import Any, Iterable, Sequence
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "project.json"
 GATE_PATH = ROOT / "data" / "editorial" / "gate.json"
+MILESTONE_CONTRACT_PATH = ROOT / "data" / "editorial" / "milestones.json"
+TRANSLATION_VOLUME_PLAN_PATH = (
+    ROOT / "data" / "editorial" / "translation-volume-plan.tsv"
+)
+PILOT_APPROVAL_PATH = ROOT / "data" / "editorial" / "pilot-approval.json"
+STYLE_FREEZE_PATH = ROOT / "data" / "editorial" / "style-freeze.json"
+DELIVERY_GATE_PATH = ROOT / "data" / "editorial" / "delivery-gate.json"
+FULL_DRAFT_APPROVAL_PATH = (
+    ROOT / "data" / "editorial" / "full-draft-approval.json"
+)
+M5_TARGET_SNAPSHOT_PATH = (
+    ROOT / "data" / "editorial" / "m5-full-draft-snapshot.json"
+)
+M5_TARGET_ARCHIVE_PATH = (
+    ROOT / "build" / "stage-snapshots" / "M5-full-draft.zip"
+)
+BILINGUAL_EDIT_APPROVAL_PATH = (
+    ROOT / "data" / "editorial" / "bilingual-edit-approval.json"
+)
+M6_TARGET_SNAPSHOT_PATH = (
+    ROOT / "data" / "editorial" / "m6-bilingual-approved-snapshot.json"
+)
+M6_TARGET_ARCHIVE_PATH = (
+    ROOT / "build" / "stage-snapshots" / "M6-bilingual-approved.zip"
+)
+BOOK_MASTER_APPROVAL_PATH = (
+    ROOT / "data" / "editorial" / "book-master-approval.json"
+)
+LOCAL_MASTER_CHECKSUMS_PATH = (
+    ROOT / "data" / "editorial" / "local-master-checksums.json"
+)
+FINAL_QA_PATH = ROOT / "data" / "editorial" / "final-qa.json"
+TRANSLATION_ISSUES_PATH = ROOT / "data" / "editorial" / "translation-issues.tsv"
 TRANSLATION_DIR = ROOT / "translation" / "en" / "units"
 METADATA_TRANSLATION_PATH = ROOT / "translation" / "en" / "metadata.json"
 ALIGNMENT_STATUS_PATH = ROOT / "data" / "alignment" / "status.tsv"
@@ -37,6 +71,10 @@ TERMBASE_DIR = ROOT / "data" / "termbase"
 TERMBASE_MANIFEST_PATH = TERMBASE_DIR / "corpus-manifest.json"
 NOMENCLATURE_DIR = ROOT / "data" / "nomenclature"
 NOMENCLATURE_MANIFEST_PATH = NOMENCLATURE_DIR / "manifest.json"
+N0_INVENTORY_COVERAGE_PATH = NOMENCLATURE_DIR / "n0-inventory-coverage.tsv"
+M2_NOMENCLATURE_SNAPSHOT_PATH = (
+    ROOT / "data" / "editorial" / "m2-chinese-nomenclature-snapshot.json"
+)
 TRANSLATION_STATUSES = {"pilot-draft", "draft", "review", "approved", "stale"}
 CHINESE_REVIEW_STATUSES = {
     "unreviewed",
@@ -61,6 +99,41 @@ CHINESE_REVIEW_HEADER = (
     "issue_ids",
     "notes",
 )
+N0_INVENTORY_STATUSES = {
+    "unreviewed",
+    "scanned",
+    "needs-review",
+    "inventoried",
+    "no-new-items",
+}
+N0_INVENTORY_FINAL_STATUSES = {"inventoried", "no-new-items"}
+N0_INVENTORY_HEADER = (
+    "scope_id",
+    "kind",
+    "volume_id",
+    "inventory_status",
+    "source_critical_sha256",
+    "reviewer",
+    "editor",
+    "updated_at",
+    "item_ids",
+    "notes",
+)
+PILOT_REQUIRED_CATEGORIES = (
+    "normal-narrative",
+    "combat-spatial",
+    "cultivation-exposition",
+    "poetic-philosophical",
+    "classical-ritual",
+    "dialogue",
+    "name-types",
+)
+LOCAL_MASTER_REQUIRED_PATHS = {
+    "build/master/immortal-defiance.en.txt",
+    "build/master/immortal-defiance.bilingual.jsonl",
+    "build/master/manifest.json",
+}
+MILESTONE_IDS = tuple(f"M{index}" for index in range(8))
 ISSUE_SCOPE_HEADER = ("issue_id", "scope_id", "relation", "notes")
 ISSUE_HEADER = (
     "issue_id",
@@ -74,6 +147,32 @@ ISSUE_HEADER = (
     "evidence_or_next_action",
     "notes",
 )
+TRANSLATION_ISSUE_HEADER = (
+    "issue_id",
+    "scope_kind",
+    "scope_id",
+    "severity",
+    "category",
+    "status",
+    "summary",
+    "owner",
+    "resolution",
+    "updated_at",
+    "notes",
+)
+TRANSLATION_ISSUE_SEVERITIES = {"low", "medium", "high", "critical"}
+TRANSLATION_ISSUE_STATUSES = {"open", "in-review", "resolved", "waived"}
+TRANSLATION_ISSUE_CATEGORIES = {
+    "accuracy",
+    "omission",
+    "terminology",
+    "name",
+    "style",
+    "register",
+    "continuity",
+    "formatting",
+    "other",
+}
 TERMBASE_STATUSES = {"provisional", "freeze-candidate", "approved", "deprecated"}
 CANDIDATE_STATUSES = {
     "provisional",
@@ -516,10 +615,34 @@ REQUIRED_EDITORIAL_DECISIONS = (
     "style_guide_frozen",
     "intended_use_confirmed",
 )
+DELIVERY_EDITORIAL_DECISIONS = (
+    "full_draft_accepted",
+    "bilingual_edit_approved",
+    "local_master_accepted",
+)
+DELIVERY_REQUIRED_LOCK_PATHS = {
+    "full_draft_accepted": {
+        "data/editorial/full-draft-approval.json",
+        "data/editorial/m5-full-draft-snapshot.json",
+        "build/stage-snapshots/M5-full-draft.zip",
+    },
+    "bilingual_edit_approved": {
+        "data/editorial/bilingual-edit-approval.json",
+        "data/editorial/m6-bilingual-approved-snapshot.json",
+        "build/stage-snapshots/M6-bilingual-approved.zip",
+    },
+    "local_master_accepted": {
+        "data/editorial/book-master-approval.json",
+        "data/editorial/local-master-checksums.json",
+        "data/editorial/final-qa.json",
+    },
+}
 DECISION_REQUIRED_LOCK_PATHS = {
     "local_source_structure_policy_accepted": {
         "data/research/decisions.tsv",
         "data/research/structure-evidence.tsv",
+        "data/editorial/milestones.json",
+        "data/editorial/translation-volume-plan.tsv",
         "docs/editorial/source-policy.md",
     },
     "target_language_confirmed": {
@@ -530,27 +653,36 @@ DECISION_REQUIRED_LOCK_PATHS = {
         "data/alignment/zh-review.tsv",
         "data/editorial/issues.tsv",
         "data/editorial/issue-scopes.tsv",
+        "data/editorial/patches.json",
     },
     "chinese_nomenclature_research_completed": {
-        "data/nomenclature/manifest.json",
-        "data/nomenclature/items.tsv",
-        "data/nomenclature/forms.tsv",
-        "data/nomenclature/chinese-origins.tsv",
-        "data/nomenclature/name-analysis.tsv",
-        "data/research/sources.tsv",
+        "data/editorial/m2-chinese-nomenclature-snapshot.json",
     },
     "english_naming_system_approved": {
         "data/nomenclature/manifest.json",
+        "data/nomenclature/items.tsv",
         "data/nomenclature/english-precedents.tsv",
         "data/nomenclature/rendering-candidates.tsv",
         "data/nomenclature/name-analysis.tsv",
+        "data/research/sources.tsv",
+        "data/termbase/corpus-manifest.json",
+        "data/termbase/candidates.tsv",
+        "data/termbase/candidate-links.tsv",
+        "data/termbase/entities.tsv",
+        "data/termbase/terms.tsv",
+        "data/termbase/aliases.tsv",
+        "data/termbase/relations.tsv",
+        "data/termbase/term-variants.tsv",
     },
     "pilot_translation_approved": {
         "data/editorial/pilot-approval.json",
+        "schemas/pilot-approval.schema.json",
     },
     "style_guide_frozen": {
+        "data/editorial/style-freeze.json",
         "docs/editorial/translation-style-guide.md",
         "docs/editorial/taste-profile.md",
+        "schemas/style-freeze.schema.json",
     },
     "intended_use_confirmed": {
         "data/editorial/use-scope.json",
@@ -739,6 +871,10 @@ def build_input_fingerprint(config: dict[str, Any]) -> str:
         ROOT / "schemas" / "translation-unit.schema.json",
         ROOT / "schemas" / "metadata-translation.schema.json",
         ROOT / "schemas" / "chinese-alignment-record.schema.json",
+        ROOT / "schemas" / "pilot-approval.schema.json",
+        ROOT / "schemas" / "style-freeze.schema.json",
+        ROOT / "docs" / "editorial" / "translation-style-guide.md",
+        ROOT / "docs" / "editorial" / "taste-profile.md",
         ROOT / "data" / "source" / "baseline.json",
         ROOT / config["cleaning_log_path"],
         ROOT / config["source_path"],
@@ -747,8 +883,25 @@ def build_input_fingerprint(config: dict[str, Any]) -> str:
         ISSUE_SCOPES_PATH,
         RESEARCH_SOURCES_PATH,
         GATE_PATH,
+        MILESTONE_CONTRACT_PATH,
+        TRANSLATION_VOLUME_PLAN_PATH,
+        PILOT_APPROVAL_PATH,
+        STYLE_FREEZE_PATH,
+        DELIVERY_GATE_PATH,
+        FULL_DRAFT_APPROVAL_PATH,
+        M5_TARGET_SNAPSHOT_PATH,
+        M5_TARGET_ARCHIVE_PATH,
+        BILINGUAL_EDIT_APPROVAL_PATH,
+        M6_TARGET_SNAPSHOT_PATH,
+        M6_TARGET_ARCHIVE_PATH,
+        BOOK_MASTER_APPROVAL_PATH,
+        LOCAL_MASTER_CHECKSUMS_PATH,
+        FINAL_QA_PATH,
+        TRANSLATION_ISSUES_PATH,
         ALIGNMENT_STATUS_PATH,
         CHINESE_REVIEW_STATUS_PATH,
+        N0_INVENTORY_COVERAGE_PATH,
+        M2_NOMENCLATURE_SNAPSHOT_PATH,
         TERMBASE_MANIFEST_PATH,
         NOMENCLATURE_MANIFEST_PATH,
         NOMENCLATURE_DIR / "schema.md",
@@ -763,16 +916,36 @@ def build_input_fingerprint(config: dict[str, Any]) -> str:
     )
     paths.extend(sorted(TRANSLATION_DIR.glob("*.json")))
     paths.append(METADATA_TRANSLATION_PATH)
-    gate_document = load_json(GATE_PATH)
-    artifact_locks = gate_document.get("artifact_locks", {})
-    if isinstance(artifact_locks, dict):
-        for locks in artifact_locks.values():
-            if isinstance(locks, list):
-                for lock in locks:
-                    if isinstance(lock, dict) and isinstance(lock.get("path"), str):
-                        candidate = Path(lock["path"])
-                        if not candidate.is_absolute():
-                            paths.append(ROOT / candidate)
+    master_root = ROOT / "build" / "master"
+    if master_root.exists():
+        paths.extend(sorted(path for path in master_root.rglob("*") if path.is_file()))
+    for decision_path in (GATE_PATH, DELIVERY_GATE_PATH):
+        gate_document = load_json(decision_path)
+        artifact_locks = gate_document.get("artifact_locks", {})
+        if isinstance(artifact_locks, dict):
+            for locks in artifact_locks.values():
+                if isinstance(locks, list):
+                    for lock in locks:
+                        if isinstance(lock, dict) and isinstance(lock.get("path"), str):
+                            candidate = Path(lock["path"])
+                            if not candidate.is_absolute():
+                                paths.append(ROOT / candidate)
+    master_checksum_document = load_json(LOCAL_MASTER_CHECKSUMS_PATH)
+    master_files = master_checksum_document.get("files", [])
+    if isinstance(master_files, list):
+        for row in master_files:
+            if not isinstance(row, dict):
+                continue
+            path_value = row.get("path")
+            if not isinstance(path_value, str) or Path(path_value).is_absolute():
+                continue
+            candidate = (ROOT / path_value).resolve()
+            try:
+                candidate.relative_to(ROOT.resolve())
+            except ValueError:
+                continue
+            if Path(path_value).as_posix().startswith("build/master/"):
+                paths.append(candidate)
     digest = hashlib.sha256()
     for path in paths:
         try:
@@ -798,6 +971,10 @@ def build_is_fresh(config: dict[str, Any]) -> bool:
         build_dir / "reports" / "termbase-audit.json",
         build_dir / "reports" / "chinese-alignment-qa.json",
         build_dir / "reports" / "nomenclature-qa.json",
+        build_dir / "reports" / "translation-qa.json",
+        build_dir / "reports" / "translation-issues-qa.json",
+        build_dir / "reports" / "pretranslation-gate.json",
+        build_dir / "reports" / "milestones.json",
         build_dir / "runs" / "latest.json",
     ]
     if not all(path.exists() for path in required_outputs):
@@ -826,6 +1003,18 @@ def build_is_fresh(config: dict[str, Any]) -> bool:
             "nomenclature_audit_sha256": build_dir
             / "reports"
             / "nomenclature-qa.json",
+            "milestones_report_sha256": build_dir
+            / "reports"
+            / "milestones.json",
+            "translation_qa_sha256": build_dir
+            / "reports"
+            / "translation-qa.json",
+            "translation_issues_qa_sha256": build_dir
+            / "reports"
+            / "translation-issues-qa.json",
+            "pretranslation_gate_sha256": build_dir
+            / "reports"
+            / "pretranslation-gate.json",
         }
         for key, path in report_hashes.items():
             expected_hash = latest.get(key)
@@ -2883,6 +3072,8 @@ def validate_translation_units(
     *,
     translation_dir: Path = TRANSLATION_DIR,
     status_path: Path = ALIGNMENT_STATUS_PATH,
+    pilot_entry_authorized: bool = True,
+    formal_entry_authorized: bool = True,
 ) -> dict[str, Any]:
     """Validate target-unit identity, source hashes, and paragraph coverage.
 
@@ -2942,6 +3133,10 @@ def validate_translation_units(
             )
         if status not in TRANSLATION_STATUSES:
             errors.append(f"{prefix}: invalid status {status!r}")
+        elif status == "pilot-draft" and not pilot_entry_authorized:
+            errors.append(f"{prefix}: pilot translation is forbidden before M3 acceptance")
+        elif status in {"draft", "review", "approved"} and not formal_entry_authorized:
+            errors.append(f"{prefix}: formal translation is forbidden before M4 acceptance")
         if not isinstance(segments, list):
             errors.append(f"{prefix}: segments must be an array")
             continue
@@ -2950,6 +3145,8 @@ def validate_translation_units(
         covered: set[str] = set()
         target_ids: set[str] = set()
         previous_source_ordinal = -1
+        nonempty_english_segments = 0
+        empty_english_segments = 0
         for index, segment in enumerate(segments, start=1):
             segment_prefix = f"{prefix} segment {index}"
             if not isinstance(segment, dict):
@@ -2972,6 +3169,11 @@ def validate_translation_units(
             english = segment.get("en")
             if not isinstance(english, str):
                 errors.append(f"{segment_prefix}: en must be a string")
+                empty_english_segments += 1
+            elif english.strip():
+                nonempty_english_segments += 1
+            else:
+                empty_english_segments += 1
             if "notes" in segment and not isinstance(segment["notes"], str):
                 errors.append(f"{segment_prefix}: notes must be a string")
             expected_target_id = f"{source_unit_id}-T{index:04d}"
@@ -3041,6 +3243,20 @@ def validate_translation_units(
                 "segments": len(segments),
                 "source_paragraphs_covered": len(covered & expected_paragraphs),
                 "source_paragraphs_total": len(expected_paragraphs),
+                "complete_source_coverage": not missing,
+                "nonempty_english_segments": nonempty_english_segments,
+                "empty_english_segments": empty_english_segments,
+                "translator_present": bool(str(document.get("translator", "")).strip()),
+                "editor_present": bool(str(document.get("editor", "")).strip()),
+                "translator_editor_distinct": bool(
+                    str(document.get("translator", "")).strip()
+                    and str(document.get("editor", "")).strip()
+                    and document.get("translator") != document.get("editor")
+                ),
+                "title_translated": bool(
+                    not unit.title_zh
+                    or str(document.get("chapter_title_en", "")).strip()
+                ),
             }
         )
 
@@ -3192,6 +3408,8 @@ def validate_metadata_translation(
     metadata_source: dict[str, Any],
     *,
     translation_path: Path = METADATA_TRANSLATION_PATH,
+    pilot_entry_authorized: bool = True,
+    formal_entry_authorized: bool = True,
 ) -> dict[str, Any]:
     if not translation_path.exists():
         return {
@@ -3200,6 +3418,11 @@ def validate_metadata_translation(
             "status": None,
             "source_items_covered": 0,
             "source_items_total": len(metadata_source["items"]),
+            "complete_source_coverage": False,
+            "empty_english_segments": 0,
+            "translator_present": False,
+            "editor_present": False,
+            "translator_editor_distinct": False,
             "errors": [],
             "warnings": [],
         }
@@ -3232,6 +3455,10 @@ def validate_metadata_translation(
     status = document.get("status")
     if status not in TRANSLATION_STATUSES:
         errors.append(f"metadata.json: invalid status {status!r}")
+    elif status == "pilot-draft" and not pilot_entry_authorized:
+        errors.append("metadata.json: pilot translation is forbidden before M3 acceptance")
+    elif status in {"draft", "review", "approved"} and not formal_entry_authorized:
+        errors.append("metadata.json: formal translation is forbidden before M4 acceptance")
     for key in ("translator", "editor", "notes"):
         if key in document and not isinstance(document[key], str):
             errors.append(f"metadata.json: {key} must be a string")
@@ -3244,6 +3471,7 @@ def validate_metadata_translation(
     source_order = {source_id: index for index, source_id in enumerate(expected_ids)}
     covered: set[str] = set()
     previous_ordinal = -1
+    empty_english_segments = 0
     for index, segment in enumerate(segments, start=1):
         prefix = f"metadata.json segment {index}"
         if not isinstance(segment, dict):
@@ -3283,8 +3511,11 @@ def validate_metadata_translation(
         covered.update(value for value in source_ids if value in source_order)
         if not isinstance(segment.get("en"), str):
             errors.append(f"{prefix}: en must be a string")
-        elif status in {"review", "approved"} and not segment["en"].strip():
-            errors.append(f"{prefix}: reviewed text cannot be empty")
+            empty_english_segments += 1
+        elif not segment["en"].strip():
+            empty_english_segments += 1
+            if status in {"review", "approved"}:
+                errors.append(f"{prefix}: reviewed text cannot be empty")
         if "notes" in segment and not isinstance(segment["notes"], str):
             errors.append(f"{prefix}: notes must be a string")
     omitted = set(expected_ids) - covered
@@ -3304,6 +3535,15 @@ def validate_metadata_translation(
         "status": status,
         "source_items_covered": len(covered),
         "source_items_total": len(expected_ids),
+        "complete_source_coverage": not omitted,
+        "empty_english_segments": empty_english_segments,
+        "translator_present": bool(str(document.get("translator", "")).strip()),
+        "editor_present": bool(str(document.get("editor", "")).strip()),
+        "translator_editor_distinct": bool(
+            str(document.get("translator", "")).strip()
+            and str(document.get("editor", "")).strip()
+            and document.get("translator") != document.get("editor")
+        ),
         "errors": errors,
         "warnings": warnings,
     }
@@ -3372,7 +3612,9 @@ def chinese_alignment_scopes(corpus: Corpus) -> list[dict[str, str]]:
     return scopes
 
 
-def _is_timezone_aware_iso8601(value: str) -> bool:
+def _is_timezone_aware_iso8601(value: Any) -> bool:
+    if not isinstance(value, str) or not value.strip():
+        return False
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
@@ -3654,6 +3896,182 @@ def chinese_alignment_markdown(report: dict[str, Any]) -> str:
     )
 
 
+def validate_n0_inventory_coverage(
+    corpus: Corpus,
+    item_owners: dict[str, dict[str, str]],
+    *,
+    coverage_path: Path | None = None,
+) -> dict[str, Any]:
+    """Validate the whole-corpus N0 census independently of known seed recall."""
+    path = coverage_path or (NOMENCLATURE_DIR / "n0-inventory-coverage.tsv")
+    errors: list[str] = []
+    warnings: list[str] = []
+    scopes = chinese_alignment_scopes(corpus)
+    expected = {scope["scope_id"]: scope for scope in scopes}
+    rows: list[dict[str, str]] = []
+    try:
+        with path.open("r", encoding="utf-8", newline="") as handle:
+            raw_rows = list(csv.reader(handle, delimiter="\t"))
+    except FileNotFoundError:
+        errors.append(f"required N0 inventory coverage ledger is missing: {path}")
+        raw_rows = []
+    if raw_rows:
+        if tuple(raw_rows[0]) != N0_INVENTORY_HEADER:
+            errors.append(
+                f"{path.name}: header mismatch; expected {list(N0_INVENTORY_HEADER)}, "
+                f"got {raw_rows[0]}"
+            )
+        else:
+            for row_number, values in enumerate(raw_rows[1:], start=2):
+                if len(values) != len(N0_INVENTORY_HEADER):
+                    errors.append(
+                        f"{path.name}:{row_number}: expected "
+                        f"{len(N0_INVENTORY_HEADER)} TSV fields, found {len(values)}"
+                    )
+                    continue
+                row = dict(zip(N0_INVENTORY_HEADER, values, strict=True))
+                row["_row_number"] = str(row_number)
+                rows.append(row)
+    elif not errors:
+        errors.append(f"{path.name}: table is empty")
+
+    active_item_ids = {
+        item_id
+        for item_id, item in item_owners.items()
+        if item.get("research_status") != "deprecated"
+    }
+    seen_scopes: set[str] = set()
+    inventoried_item_ids: set[str] = set()
+    status_counts: Counter[str] = Counter()
+    final_count = 0
+    reviewed_count = 0
+    for row in rows:
+        row_number = row.pop("_row_number")
+        prefix = f"{path.name}:{row_number}"
+        scope_id = row["scope_id"]
+        if scope_id in seen_scopes:
+            errors.append(f"{prefix}: duplicate scope_id {scope_id}")
+            continue
+        seen_scopes.add(scope_id)
+        scope = expected.get(scope_id)
+        if scope is None:
+            errors.append(f"{prefix}: unknown scope_id {scope_id!r}")
+            continue
+        for field_name in ("kind", "volume_id"):
+            if row[field_name] != scope[field_name]:
+                errors.append(
+                    f"{prefix}: {field_name} must be {scope[field_name]!r}"
+                )
+        status = row["inventory_status"]
+        if status not in N0_INVENTORY_STATUSES:
+            errors.append(f"{prefix}: invalid inventory_status {status!r}")
+            continue
+        status_counts[status] += 1
+        if status != "unreviewed":
+            reviewed_count += 1
+            if row["source_critical_sha256"] != scope["source_critical_sha256"]:
+                errors.append(f"{prefix}: reviewed row requires the current source hash")
+            if not row["reviewer"].strip():
+                errors.append(f"{prefix}: reviewed row requires reviewer")
+            if not _is_timezone_aware_iso8601(row["updated_at"]):
+                errors.append(
+                    f"{prefix}: reviewed row requires timezone-aware ISO-8601 updated_at"
+                )
+        elif row["source_critical_sha256"] and row[
+            "source_critical_sha256"
+        ] != scope["source_critical_sha256"]:
+            errors.append(f"{prefix}: stale source_critical_sha256")
+        if status in N0_INVENTORY_FINAL_STATUSES:
+            final_count += 1
+            if not row["editor"].strip():
+                errors.append(f"{prefix}: final inventory row requires editor")
+            elif row["editor"].strip() == row["reviewer"].strip():
+                errors.append(
+                    f"{prefix}: inventory reviewer and editor must be distinct"
+                )
+        if status == "needs-review" and not row["notes"].strip():
+            errors.append(f"{prefix}: needs-review requires notes")
+
+        item_ids = [
+            value.strip() for value in row["item_ids"].split(";") if value.strip()
+        ]
+        if len(item_ids) != len(set(item_ids)):
+            errors.append(f"{prefix}: duplicate item_ids")
+        if status == "inventoried" and not item_ids:
+            errors.append(f"{prefix}: inventoried scope requires item_ids")
+        if status == "no-new-items" and item_ids:
+            errors.append(f"{prefix}: no-new-items scope must not list item_ids")
+        for item_id in item_ids:
+            item = item_owners.get(item_id)
+            if item is None:
+                errors.append(f"{prefix}: unknown item_id {item_id}")
+                continue
+            if item_id in inventoried_item_ids:
+                errors.append(f"{prefix}: item_id {item_id} is listed by multiple scopes")
+                continue
+            inventoried_item_ids.add(item_id)
+            if item.get("first_source_unit") != scope_id:
+                errors.append(
+                    f"{prefix}: {item_id} first_source_unit is "
+                    f"{item.get('first_source_unit')!r}, not {scope_id!r}"
+                )
+
+    implicit_unreviewed = len(expected) - len(seen_scopes & set(expected))
+    status_counts["unreviewed"] += implicit_unreviewed
+    missing_active_items = sorted(active_item_ids - inventoried_item_ids)
+    if implicit_unreviewed:
+        warnings.append(
+            f"{implicit_unreviewed} N0 scopes have no row and remain implicitly unreviewed"
+        )
+    if missing_active_items:
+        warnings.append(
+            f"{len(missing_active_items)} active nomenclature items are absent from N0 scope coverage"
+        )
+    complete = bool(
+        not errors
+        and final_count == len(scopes)
+        and not missing_active_items
+    )
+    return {
+        "valid": not errors,
+        "complete": complete,
+        "scope_total": len(scopes),
+        "row_count": len(rows),
+        "reviewed_scope_count": reviewed_count,
+        "final_scope_count": final_count,
+        "implicit_unreviewed": implicit_unreviewed,
+        "active_items_total": len(active_item_ids),
+        "active_items_covered": len(active_item_ids & inventoried_item_ids),
+        "missing_active_item_ids": missing_active_items,
+        "status_counts": {
+            status: status_counts.get(status, 0)
+            for status in sorted(N0_INVENTORY_STATUSES)
+        },
+        "errors": errors,
+        "warnings": warnings,
+        "scopes": scopes,
+    }
+
+
+def n0_inventory_template(report: dict[str, Any]) -> str:
+    lines = ["\t".join(N0_INVENTORY_HEADER)]
+    for scope in report["scopes"]:
+        row = {
+            "scope_id": scope["scope_id"],
+            "kind": scope["kind"],
+            "volume_id": scope["volume_id"],
+            "inventory_status": "unreviewed",
+            "source_critical_sha256": scope["source_critical_sha256"],
+            "reviewer": "",
+            "editor": "",
+            "updated_at": "",
+            "item_ids": "",
+            "notes": "",
+        }
+        lines.append("\t".join(row[field] for field in N0_INVENTORY_HEADER))
+    return "\n".join(lines) + "\n"
+
+
 def _load_nomenclature_table(
     table_name: str,
     errors: list[str],
@@ -3894,8 +4312,8 @@ def validate_nomenclature(
     )
     seed_obligations: list[dict[str, Any]] = []
     known_canonical_owner_ids: set[str] = set()
+    loaded_seed_tables: dict[str, list[dict[str, str]]] = {}
     if required_seed_forms is None:
-        loaded_seed_tables: dict[str, list[dict[str, str]]] = {}
         for table_name in (
             "candidates",
             "entities",
@@ -4465,12 +4883,14 @@ def validate_nomenclature(
             )
 
     approved_renderings: Counter[str] = Counter()
+    approved_rendering_forms: dict[str, str] = {}
     for row in tables["rendering-candidates"]:
         prefix = f"data/nomenclature/rendering-candidates.tsv:{row['_line_number']}"
         if row["strategy"] not in NOMENCLATURE_RENDERING_STRATEGIES:
             errors.append(f"{prefix}: invalid strategy {row['strategy']!r}")
         if row["status"] == "approved":
             approved_renderings[row["item_id"]] += 1
+            approved_rendering_forms[row["item_id"]] = row["english_form"].strip()
             for field_name in (
                 "english_form",
                 "semantic_review",
@@ -4511,7 +4931,59 @@ def validate_nomenclature(
     active_items = [
         row for row in item_owners.values() if row["research_status"] != "deprecated"
     ]
+    canonical_promotions: dict[str, bool] = {}
+    if required_seed_forms is None:
+        entity_by_id = {
+            row["entity_id"]: row for row in loaded_seed_tables.get("entities", [])
+        }
+        term_by_id = {
+            row["term_id"]: row for row in loaded_seed_tables.get("terms", [])
+        }
+        aliases_by_owner_and_form = {
+            (row["entity_id"], row["zh_alias"]): row
+            for row in loaded_seed_tables.get("aliases", [])
+        }
+        variants_by_owner_and_form = {
+            (row["term_id"], row["zh_variant"]): row
+            for row in loaded_seed_tables.get("term-variants", [])
+        }
+        for item in active_items:
+            item_id = item["item_id"]
+            owner_id = item["canonical_owner_id"]
+            english_form = approved_rendering_forms.get(item_id, "")
+            promoted = False
+            if owner_id.startswith("ENT-"):
+                entity = entity_by_id.get(owner_id)
+                alias = aliases_by_owner_and_form.get((owner_id, item["zh_form"]))
+                if entity is not None and item["zh_form"] == entity["zh_canonical"]:
+                    promoted = bool(
+                        entity["status"] == "approved"
+                        and entity["en_preferred"] == english_form
+                    )
+                elif alias is not None:
+                    promoted = bool(
+                        alias["status"] == "approved"
+                        and alias["en_alias"] == english_form
+                    )
+            elif owner_id.startswith("TERM-"):
+                term = term_by_id.get(owner_id)
+                variant = variants_by_owner_and_form.get((owner_id, item["zh_form"]))
+                if term is not None and item["zh_form"] == term["zh"]:
+                    promoted = bool(
+                        term["status"] == "approved"
+                        and term["en_preferred"] == english_form
+                    )
+                elif term is not None and variant is not None:
+                    promoted = bool(
+                        term["status"] == "approved"
+                        and variant["status"] == "approved"
+                        and term["en_preferred"] == english_form
+                    )
+            canonical_promotions[item_id] = promoted
     active_item_by_id = {row["item_id"]: row for row in active_items}
+    inventory_coverage = validate_n0_inventory_coverage(corpus, item_owners)
+    errors.extend(inventory_coverage["errors"])
+    warnings.extend(inventory_coverage["warnings"])
     active_primary_surface_owners: defaultdict[str, set[str]] = defaultdict(set)
     for row in active_items:
         if row["source_status"] != "source-question":
@@ -4541,6 +5013,7 @@ def validate_nomenclature(
         or (
             row["research_status"] in NOMENCLATURE_ZH_COMPLETE_STATUSES
             and row["source_status"] != "source-question"
+            and bool(row["canonical_owner_id"])
             and supported_origins[row["item_id"]] >= 1
             and supported_novel_usage[row["item_id"]] >= 1
             and (
@@ -4564,6 +5037,7 @@ def validate_nomenclature(
         and manifest.get("chinese_research_complete")
         and chinese_rows_complete
         and not missing_seed_obligations
+        and inventory_coverage["complete"]
     )
     english_rows_complete = bool(active_items) and all(
         row["research_status"] == "approved"
@@ -4575,10 +5049,15 @@ def validate_nomenclature(
         )
         for row in active_items
     )
+    canonical_promotion_complete = bool(active_items) and (
+        required_seed_forms is not None
+        or all(canonical_promotions.get(row["item_id"], False) for row in active_items)
+    )
     english_complete = bool(
         chinese_complete
         and manifest.get("english_naming_complete")
         and english_rows_complete
+        and canonical_promotion_complete
     )
     if manifest.get("chinese_research_complete") and not chinese_rows_complete:
         errors.append(
@@ -4593,18 +5072,162 @@ def validate_nomenclature(
         )
         chinese_complete = False
         english_complete = False
+    if manifest.get("inventory_frozen") and not inventory_coverage["complete"]:
+        errors.append(
+            "nomenclature manifest freezes N0 inventory before whole-corpus scope coverage is complete"
+        )
+        chinese_complete = False
+        english_complete = False
     if manifest.get("english_naming_complete") and not english_rows_complete:
         errors.append(
             "nomenclature manifest declares English naming complete but approvals are incomplete"
         )
         english_complete = False
+    if manifest.get("english_naming_complete") and not canonical_promotion_complete:
+        errors.append(
+            "nomenclature manifest declares English naming complete before every active "
+            "approved rendering is promoted to its canonical termbase owner"
+        )
+        english_complete = False
     if not item_owners:
         warnings.append("N0 nomenclature inventory has not started")
+    chinese_source_ids = {
+        row["source_id"]
+        for row in tables["chinese-origins"]
+        if row.get("source_id")
+    }
+    item_projection_fields = (
+        "item_id",
+        "zh_form",
+        "kind",
+        "first_source_unit",
+        "context_anchor",
+        "depth",
+        "cultural_density",
+        "recurrence_scope",
+        "mistranslation_risk",
+        "source_status",
+        "canonical_owner_id",
+    )
+    name_projection_fields = (
+        "name_analysis_id",
+        "item_id",
+        "structure_type",
+        "surname_zh",
+        "given_name_zh",
+        "literal_elements",
+        "allusion_or_resonance",
+        "relationship_scope",
+        "disclosure_constraint",
+        "reviewer",
+    )
+    chinese_projection = {
+        "schema_version": 1,
+        "source_critical_sha256": critical_sha256,
+        "manifest": {
+            "source_layer": manifest.get("source_layer"),
+            "source_critical_sha256": manifest.get("source_critical_sha256"),
+            "inventory_frozen": manifest.get("inventory_frozen"),
+            "chinese_research_complete": manifest.get("chinese_research_complete"),
+            "external_novel_translations": manifest.get(
+                "external_novel_translations"
+            ),
+        },
+        "items": sorted(
+            (
+                {
+                    **{field: row[field] for field in item_projection_fields},
+                    "chinese_stage_status": (
+                        "deprecated"
+                        if row["research_status"] == "deprecated"
+                        else (
+                            "complete"
+                            if row["research_status"]
+                            in NOMENCLATURE_ZH_COMPLETE_STATUSES
+                            else row["research_status"]
+                        )
+                    ),
+                }
+                for row in item_owners.values()
+            ),
+            key=lambda row: row["item_id"],
+        ),
+        "forms": sorted(
+            (
+                {key: value for key, value in row.items() if key != "_line_number"}
+                for row in tables["forms"]
+            ),
+            key=lambda row: row["form_id"],
+        ),
+        "chinese_origins": sorted(
+            (
+                {key: value for key, value in row.items() if key != "_line_number"}
+                for row in tables["chinese-origins"]
+            ),
+            key=lambda row: row["claim_id"],
+        ),
+        "name_analysis": sorted(
+            (
+                {
+                    **{field: row[field] for field in name_projection_fields},
+                    "chinese_stage_status": (
+                        "reviewed"
+                        if row["status"] in {"reviewed", "approved"}
+                        else row["status"]
+                    ),
+                }
+                for row in tables["name-analysis"]
+            ),
+            key=lambda row: row["name_analysis_id"],
+        ),
+        "research_sources": sorted(
+            (
+                research_source_metadata[source_id]
+                for source_id in chinese_source_ids
+                if source_id in research_source_metadata
+            ),
+            key=lambda row: row["source_id"],
+        ),
+        "seed_obligations": sorted(
+            (
+                {
+                    "obligation_id": obligation["obligation_id"],
+                    "zh_form": obligation["zh_form"],
+                    "allowed_kinds": sorted(obligation["allowed_kinds"]),
+                    "allowed_depths": sorted(obligation["allowed_depths"]),
+                    "canonical_owner_id": obligation.get("canonical_owner_id"),
+                }
+                for obligation in seed_obligations
+            ),
+            key=lambda row: row["obligation_id"],
+        ),
+        "n0_inventory_coverage_sha256": (
+            sha256_bytes(
+                (NOMENCLATURE_DIR / "n0-inventory-coverage.tsv").read_bytes()
+            )
+            if (NOMENCLATURE_DIR / "n0-inventory-coverage.tsv").exists()
+            else None
+        ),
+    }
+    chinese_projection_sha256 = sha256_text(
+        json.dumps(
+            chinese_projection,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+    )
     return {
         "valid": not errors,
         "inventory_frozen": bool(manifest.get("inventory_frozen")),
         "chinese_research_complete": chinese_complete,
         "english_naming_complete": english_complete,
+        "english_work_started": bool(
+            tables["english-precedents"]
+            or tables["rendering-candidates"]
+            or early_english_name_analysis
+            or early_english_item_status
+        ),
         "item_count": len(item_owners),
         "active_item_count": len(active_items),
         "supported_chinese_origin_claims": sum(supported_origins.values()),
@@ -4615,6 +5238,9 @@ def validate_nomenclature(
         "reviewed_name_analyses": sum(reviewed_name_analyses.values()),
         "approved_name_analyses": sum(final_name_analyses.values()),
         "approved_renderings": sum(approved_renderings.values()),
+        "canonical_promotions": sum(canonical_promotions.values()),
+        "canonical_promotion_complete": canonical_promotion_complete,
+        "chinese_projection_sha256": chinese_projection_sha256,
         "qualified_professional_english_records": sum(
             qualified_professional_research.values()
         ),
@@ -4624,6 +5250,11 @@ def validate_nomenclature(
         "known_seed_obligations_total": len(seed_obligations),
         "known_seed_obligations_covered": len(seed_obligations)
         - len(missing_seed_obligations),
+        "inventory_coverage": {
+            key: value
+            for key, value in inventory_coverage.items()
+            if key != "scopes"
+        },
         "missing_seed_obligations": missing_seed_obligations,
         "seed_obligations": [
             {
@@ -4660,11 +5291,98 @@ def nomenclature_markdown(report: dict[str, Any]) -> str:
             f"{report['known_seed_obligations_covered']:,}/"
             f"{report['known_seed_obligations_total']:,}；"
             "N0 仍须在此基础上继续全书召回，不能把最低集合当作完整清单。",
+            f"N0 逐范围盘点覆盖："
+            f"{report['inventory_coverage']['final_scope_count']:,}/"
+            f"{report['inventory_coverage']['scope_total']:,}；"
+            f"active items {report['inventory_coverage']['active_items_covered']:,}/"
+            f"{report['inventory_coverage']['active_items_total']:,}。",
             "",
             "中文名词考据不以英文候选代替；既有本书英译和小说站材料在所有阶段均排除。",
             "",
         ]
     )
+
+
+def validate_m2_nomenclature_snapshot(
+    nomenclature_report: dict[str, Any],
+    critical_sha256: str,
+) -> dict[str, Any]:
+    document = load_json(M2_NOMENCLATURE_SNAPSHOT_PATH)
+    expected_keys = {
+        "schema_version",
+        "status",
+        "source_critical_sha256",
+        "chinese_projection_sha256",
+        "scope_count",
+        "item_count",
+        "captured_by",
+        "independent_reviewer",
+        "captured_at",
+        "notes",
+    }
+    errors: list[str] = []
+    if set(document) != expected_keys:
+        errors.append("m2-chinese-nomenclature-snapshot.json keys mismatch")
+    if document.get("schema_version") != 1:
+        errors.append("M2 snapshot schema_version must be 1")
+    status = document.get("status")
+    if status not in {"not-started", "captured", "stale"}:
+        errors.append(f"M2 snapshot invalid status {status!r}")
+    for field_name in ("captured_by", "independent_reviewer", "notes"):
+        if not isinstance(document.get(field_name), str):
+            errors.append(f"M2 snapshot {field_name} must be a string")
+    for field_name in ("scope_count", "item_count"):
+        if not isinstance(document.get(field_name), int) or document.get(field_name) < 0:
+            errors.append(f"M2 snapshot {field_name} must be a non-negative integer")
+    for field_name in ("source_critical_sha256", "chinese_projection_sha256"):
+        value = document.get(field_name)
+        if value is not None and (
+            not isinstance(value, str) or not re.fullmatch(r"[A-F0-9]{64}", value)
+        ):
+            errors.append(f"M2 snapshot {field_name} must be null or SHA-256")
+    has_work = bool(
+        status != "not-started"
+        or document.get("source_critical_sha256") is not None
+        or document.get("chinese_projection_sha256") is not None
+        or document.get("scope_count")
+        or document.get("item_count")
+        or str(document.get("captured_by", "")).strip()
+        or str(document.get("independent_reviewer", "")).strip()
+        or document.get("captured_at") is not None
+    )
+    if status == "not-started" and has_work:
+        errors.append("not-started M2 snapshot must not contain captured evidence")
+    if status == "captured":
+        if not nomenclature_report.get("chinese_research_complete"):
+            errors.append("M2 snapshot cannot capture incomplete Chinese research")
+        if document.get("source_critical_sha256") != critical_sha256:
+            errors.append("M2 snapshot source hash is stale")
+        if document.get("chinese_projection_sha256") != nomenclature_report.get(
+            "chinese_projection_sha256"
+        ):
+            errors.append("M2 snapshot Chinese-only projection has drifted")
+        expected_scope_count = int(
+            nomenclature_report.get("inventory_coverage", {}).get("scope_total", 0)
+        )
+        if document.get("scope_count") != expected_scope_count:
+            errors.append("M2 snapshot scope_count differs from the N0 census")
+        if document.get("item_count") != nomenclature_report.get("item_count"):
+            errors.append("M2 snapshot item_count differs from the N0 inventory")
+        capturer = str(document.get("captured_by", "")).strip()
+        reviewer = str(document.get("independent_reviewer", "")).strip()
+        if not capturer or not reviewer:
+            errors.append("captured M2 snapshot requires two named reviewers")
+        elif capturer == reviewer:
+            errors.append("M2 snapshot reviewers must be distinct")
+        if not _is_timezone_aware_iso8601(document.get("captured_at")):
+            errors.append("captured M2 snapshot requires timezone-aware captured_at")
+    return {
+        "valid": not errors,
+        "status": status,
+        "has_work": has_work,
+        "complete": bool(status == "captured" and not errors),
+        "errors": errors,
+    }
 
 
 def nomenclature_seed_template(report: dict[str, Any]) -> str:
@@ -4694,7 +5412,887 @@ def nomenclature_seed_template(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def validate_pilot_approval(
+    corpus: Corpus,
+    critical_sha256: str,
+    *,
+    entry_authorized: bool,
+    path: Path = PILOT_APPROVAL_PATH,
+) -> dict[str, Any]:
+    errors: list[str] = []
+    document = load_json(path)
+    expected_keys = {
+        "schema_version",
+        "status",
+        "source_critical_sha256",
+        "nomenclature_manifest_sha256",
+        "style_guide_sha256",
+        "required_categories",
+        "samples",
+        "approved_by",
+        "updated_at",
+        "notes",
+    }
+    if set(document) != expected_keys:
+        errors.append(
+            "pilot-approval.json keys mismatch; "
+            f"missing={sorted(expected_keys - set(document))}, "
+            f"unknown={sorted(set(document) - expected_keys)}"
+        )
+    if document.get("schema_version") != 1:
+        errors.append("pilot-approval.json schema_version must be 1")
+    status = document.get("status")
+    if status not in {"not-started", "in-progress", "in-review", "approved", "stale"}:
+        errors.append(f"pilot-approval.json invalid status {status!r}")
+    required_categories = document.get("required_categories")
+    if required_categories != list(PILOT_REQUIRED_CATEGORIES):
+        errors.append("pilot-approval.json required_categories must match the locked seven-category matrix")
+    samples = document.get("samples")
+    if not isinstance(samples, list):
+        errors.append("pilot-approval.json samples must be an array")
+        samples = []
+    if not isinstance(document.get("approved_by"), str):
+        errors.append("pilot-approval.json approved_by must be a string")
+    if not isinstance(document.get("notes"), str):
+        errors.append("pilot-approval.json notes must be a string")
+    for field_name in (
+        "source_critical_sha256",
+        "nomenclature_manifest_sha256",
+        "style_guide_sha256",
+    ):
+        value = document.get(field_name)
+        if value is not None and (
+            not isinstance(value, str) or not re.fullmatch(r"[A-F0-9]{64}", value)
+        ):
+            errors.append(f"pilot-approval.json {field_name} must be null or SHA-256")
+
+    has_work = status != "not-started" or bool(samples)
+    if has_work and not entry_authorized:
+        errors.append("pilot work is forbidden before M3 English naming is accepted")
+    unit_by_id = {unit.source_unit_id: unit for unit in corpus.units}
+    paragraphs_by_unit: defaultdict[str, set[str]] = defaultdict(set)
+    for paragraph in corpus.paragraphs:
+        paragraphs_by_unit[paragraph.source_unit_id].add(paragraph.paragraph_id)
+    seen_sample_ids: set[str] = set()
+    approved_categories: set[str] = set()
+    seen_target_segment_ids: set[str] = set()
+    sample_keys = {
+        "sample_id",
+        "category",
+        "source_unit_id",
+        "source_paragraph_ids",
+        "source_unit_critical_sha256",
+        "target_segments",
+        "translator",
+        "editor",
+        "status",
+        "notes",
+    }
+    for index, sample in enumerate(samples, start=1):
+        prefix = f"pilot-approval.json sample {index}"
+        if not isinstance(sample, dict):
+            errors.append(f"{prefix}: must be an object")
+            continue
+        if set(sample) != sample_keys:
+            errors.append(f"{prefix}: keys mismatch")
+            continue
+        sample_id = sample["sample_id"]
+        if not isinstance(sample_id, str) or not re.fullmatch(r"PILOT-[0-9]{3}", sample_id):
+            errors.append(f"{prefix}: invalid sample_id {sample_id!r}")
+        elif sample_id in seen_sample_ids:
+            errors.append(f"{prefix}: duplicate sample_id {sample_id}")
+        else:
+            seen_sample_ids.add(sample_id)
+        category = sample["category"]
+        if not isinstance(category, str) or category not in PILOT_REQUIRED_CATEGORIES:
+            errors.append(f"{prefix}: invalid category {category!r}")
+        sample_status = sample["status"]
+        if not isinstance(sample_status, str) or sample_status not in {
+            "draft",
+            "in-review",
+            "approved",
+            "stale",
+        }:
+            errors.append(f"{prefix}: invalid status {sample_status!r}")
+        if sample_status == "approved" and category in PILOT_REQUIRED_CATEGORIES:
+            approved_categories.add(category)
+        source_unit_id = sample["source_unit_id"]
+        source_key = source_unit_id if isinstance(source_unit_id, str) else ""
+        unit = unit_by_id.get(source_key)
+        if unit is None:
+            errors.append(f"{prefix}: unknown source_unit_id {source_unit_id!r}")
+        elif sample["source_unit_critical_sha256"] != unit.critical_sha256:
+            errors.append(f"{prefix}: stale source_unit_critical_sha256")
+        source_ids = sample["source_paragraph_ids"]
+        if not isinstance(source_ids, list) or not source_ids or not all(
+            isinstance(value, str) for value in source_ids
+        ):
+            errors.append(f"{prefix}: source_paragraph_ids must be non-empty strings")
+            source_ids = []
+        elif len(source_ids) != len(set(source_ids)):
+            errors.append(f"{prefix}: duplicate source_paragraph_ids")
+        unknown_source_ids = sorted(
+            set(source_ids) - paragraphs_by_unit.get(source_key, set())
+        )
+        if unknown_source_ids:
+            errors.append(f"{prefix}: unknown source_paragraph_ids {unknown_source_ids}")
+        target_segments = sample["target_segments"]
+        if not isinstance(target_segments, list) or not target_segments:
+            errors.append(f"{prefix}: target_segments must be a non-empty array")
+            target_segments = []
+        covered_source_ids: set[str] = set()
+        for target_index, segment in enumerate(target_segments, start=1):
+            segment_prefix = f"{prefix} target segment {target_index}"
+            if not isinstance(segment, dict) or set(segment) != {
+                "target_segment_id",
+                "source_paragraph_ids",
+                "en",
+            }:
+                errors.append(f"{segment_prefix}: keys mismatch")
+                continue
+            target_id = segment["target_segment_id"]
+            if not isinstance(target_id, str) or not re.fullmatch(
+                rf"{re.escape(source_unit_id if isinstance(source_unit_id, str) else '')}-T[0-9]{{4}}",
+                target_id,
+            ):
+                errors.append(
+                    f"{segment_prefix}: target_segment_id must belong to {source_unit_id}"
+                )
+            elif target_id in seen_target_segment_ids:
+                errors.append(f"{segment_prefix}: duplicate target_segment_id {target_id}")
+            else:
+                seen_target_segment_ids.add(target_id)
+            segment_source_ids = segment["source_paragraph_ids"]
+            if not isinstance(segment_source_ids, list) or not segment_source_ids or not all(
+                isinstance(value, str) for value in segment_source_ids
+            ):
+                errors.append(
+                    f"{segment_prefix}: source_paragraph_ids must be non-empty strings"
+                )
+                continue
+            if len(segment_source_ids) != len(set(segment_source_ids)):
+                errors.append(f"{segment_prefix}: duplicate source_paragraph_ids")
+            unknown_segment_sources = sorted(
+                set(segment_source_ids)
+                - paragraphs_by_unit.get(source_key, set())
+            )
+            if unknown_segment_sources:
+                errors.append(
+                    f"{segment_prefix}: unknown source paragraphs {unknown_segment_sources}"
+                )
+            if not isinstance(segment["en"], str) or not segment["en"].strip():
+                errors.append(f"{segment_prefix}: English snapshot must be non-empty")
+            covered_source_ids.update(segment_source_ids)
+        if not set(source_ids).issubset(covered_source_ids):
+            errors.append(
+                f"{prefix}: target snapshot does not cover every pilot source paragraph"
+            )
+        for field_name in ("translator", "editor", "notes"):
+            if not isinstance(sample[field_name], str):
+                errors.append(f"{prefix}: {field_name} must be a string")
+        if sample_status == "approved":
+            translator = sample["translator"].strip()
+            editor = sample["editor"].strip()
+            if not translator or not editor:
+                errors.append(f"{prefix}: approved sample requires translator and editor")
+            elif translator == editor:
+                errors.append(f"{prefix}: translator and editor must be distinct")
+
+
+    current_hashes = {
+        "source_critical_sha256": critical_sha256,
+        "nomenclature_manifest_sha256": sha256_bytes(
+            NOMENCLATURE_MANIFEST_PATH.read_bytes()
+        ),
+        "style_guide_sha256": sha256_bytes(
+            (ROOT / "docs" / "editorial" / "translation-style-guide.md").read_bytes()
+        ),
+    }
+    if status == "not-started":
+        if samples or any(document.get(field) is not None for field in current_hashes):
+            errors.append("not-started pilot approval must not contain samples or artifact hashes")
+        if document.get("approved_by") or document.get("updated_at") is not None:
+            errors.append("not-started pilot approval must not contain approval fields")
+    if status == "approved":
+        for field_name, current_hash in current_hashes.items():
+            if document.get(field_name) != current_hash:
+                errors.append(f"pilot-approval.json {field_name} is stale")
+        if approved_categories != set(PILOT_REQUIRED_CATEGORIES):
+            errors.append(
+                "pilot approval does not contain an approved sample for every required category"
+            )
+        if not str(document.get("approved_by", "")).strip():
+            errors.append("approved pilot requires approved_by")
+        if not _is_timezone_aware_iso8601(document.get("updated_at")):
+            errors.append("approved pilot requires timezone-aware ISO-8601 updated_at")
+    return {
+        "valid": not errors,
+        "status": status,
+        "has_work": has_work,
+        "complete": bool(status == "approved" and not errors),
+        "sample_count": len(samples),
+        "approved_categories": sorted(approved_categories),
+        "required_categories": list(PILOT_REQUIRED_CATEGORIES),
+        "errors": errors,
+    }
+
+
+def validate_style_freeze(
+    *,
+    entry_authorized: bool,
+    pilot_report: dict[str, Any],
+    path: Path = STYLE_FREEZE_PATH,
+) -> dict[str, Any]:
+    errors: list[str] = []
+    document = load_json(path)
+    expected_keys = {
+        "schema_version",
+        "status",
+        "pilot_approval_sha256",
+        "nomenclature_manifest_sha256",
+        "termbase_manifest_sha256",
+        "style_guide_sha256",
+        "taste_profile_sha256",
+        "approved_by",
+        "independent_reviewer",
+        "updated_at",
+        "notes",
+    }
+    if set(document) != expected_keys:
+        errors.append("style-freeze.json keys mismatch")
+    if document.get("schema_version") != 1:
+        errors.append("style-freeze.json schema_version must be 1")
+    status = document.get("status")
+    if status not in {"not-started", "in-progress", "in-review", "frozen", "stale"}:
+        errors.append(f"style-freeze.json invalid status {status!r}")
+    has_work = status != "not-started"
+    if has_work and not entry_authorized:
+        errors.append("style-freeze work is forbidden before M3 English naming is accepted")
+    hash_paths = {
+        "pilot_approval_sha256": PILOT_APPROVAL_PATH,
+        "nomenclature_manifest_sha256": NOMENCLATURE_MANIFEST_PATH,
+        "termbase_manifest_sha256": TERMBASE_MANIFEST_PATH,
+        "style_guide_sha256": ROOT / "docs" / "editorial" / "translation-style-guide.md",
+        "taste_profile_sha256": ROOT / "docs" / "editorial" / "taste-profile.md",
+    }
+    for field_name in hash_paths:
+        value = document.get(field_name)
+        if value is not None and (
+            not isinstance(value, str) or not re.fullmatch(r"[A-F0-9]{64}", value)
+        ):
+            errors.append(f"style-freeze.json {field_name} must be null or SHA-256")
+    for field_name in ("approved_by", "independent_reviewer", "notes"):
+        if not isinstance(document.get(field_name), str):
+            errors.append(f"style-freeze.json {field_name} must be a string")
+    if status == "not-started":
+        if any(document.get(field_name) is not None for field_name in hash_paths):
+            errors.append("not-started style freeze must not contain artifact hashes")
+        if (
+            document.get("approved_by")
+            or document.get("independent_reviewer")
+            or document.get("updated_at") is not None
+        ):
+            errors.append("not-started style freeze must not contain approval fields")
+    if status == "frozen":
+        if not pilot_report.get("complete"):
+            errors.append("style freeze requires a complete representative pilot")
+        for field_name, artifact_path in hash_paths.items():
+            current_hash = sha256_bytes(artifact_path.read_bytes())
+            if document.get(field_name) != current_hash:
+                errors.append(f"style-freeze.json {field_name} is stale")
+        approver = str(document.get("approved_by", "")).strip()
+        reviewer = str(document.get("independent_reviewer", "")).strip()
+        if not approver or not reviewer:
+            errors.append("frozen style requires approver and independent reviewer")
+        elif approver == reviewer:
+            errors.append("style approver and independent reviewer must be distinct")
+        if not _is_timezone_aware_iso8601(document.get("updated_at")):
+            errors.append("frozen style requires timezone-aware ISO-8601 updated_at")
+    return {
+        "valid": not errors,
+        "status": status,
+        "has_work": has_work,
+        "complete": bool(status == "frozen" and not errors),
+        "errors": errors,
+    }
+
+
+def validate_milestone_contract(
+    path: Path = MILESTONE_CONTRACT_PATH,
+) -> dict[str, Any]:
+    document = load_json(path)
+    expected_top_keys = {
+        "schema_version",
+        "plan_id",
+        "definition_status",
+        "adopted_at",
+        "status_policy",
+        "formal_translation_entry",
+        "milestones",
+    }
+    if set(document) != expected_top_keys:
+        raise PipelineError(
+            "milestones.json top-level keys mismatch; "
+            f"missing={sorted(expected_top_keys - set(document))}, "
+            f"unknown={sorted(set(document) - expected_top_keys)}"
+        )
+    if document["schema_version"] != 1:
+        raise PipelineError("milestones.json schema_version must be 1")
+    if document["plan_id"] != "immortal-defiance-translation-milestones-v1":
+        raise PipelineError("milestones.json plan_id is not the adopted plan")
+    if document["definition_status"] != "accepted":
+        raise PipelineError("milestones.json definition_status must be accepted")
+    try:
+        datetime.strptime(document["adopted_at"], "%Y-%m-%d")
+    except (TypeError, ValueError) as exc:
+        raise PipelineError("milestones.json adopted_at must be YYYY-MM-DD") from exc
+    if document["status_policy"] != "computed-from-artifacts":
+        raise PipelineError("milestones.json status_policy must be computed-from-artifacts")
+    if document["formal_translation_entry"] != "M4":
+        raise PipelineError("milestones.json formal_translation_entry must be M4")
+    milestones = document["milestones"]
+    if not isinstance(milestones, list):
+        raise PipelineError("milestones.json milestones must be an array")
+    milestone_keys = {
+        "milestone_id",
+        "title_zh",
+        "depends_on",
+        "machine_profile",
+        "decision_names",
+        "lock_groups",
+        "progress_profile",
+        "deliverables",
+        "exit_criteria",
+    }
+    expected_dependencies = {
+        "M0": [],
+        "M1": ["M0"],
+        "M2": ["M0"],
+        "M3": ["M1", "M2"],
+        "M4": ["M3"],
+        "M5": ["M4"],
+        "M6": ["M5"],
+        "M7": ["M6"],
+    }
+    expected_machine_profiles = {
+        "M0": "foundation-integrity-v1",
+        "M1": "zh-alignment-final-v1",
+        "M2": "zh-nomenclature-n0-n1-final-v1",
+        "M3": "en-naming-n2-n4-final-v1",
+        "M4": "pretranslation-release-v1",
+        "M5": "en-full-draft-final-v1",
+        "M6": "en-bilingual-approval-final-v1",
+        "M7": "local-master-freeze-v1",
+    }
+    expected_progress_profiles = {
+        "M0": "foundation-checks-v1",
+        "M1": "alignment-scopes-v1",
+        "M2": "nomenclature-inventory-v1",
+        "M3": "naming-renderings-v1",
+        "M4": "pilot-matrix-v1",
+        "M5": "draft-source-units-v1",
+        "M6": "approved-source-units-v1",
+        "M7": "master-checklist-v1",
+    }
+    expected_decisions = {
+        "M0": [
+            "local_source_structure_policy_accepted",
+            "target_language_confirmed",
+            "intended_use_confirmed",
+        ],
+        "M1": ["full_text_alignment_completed"],
+        "M2": ["chinese_nomenclature_research_completed"],
+        "M3": ["english_naming_system_approved"],
+        "M4": ["pilot_translation_approved", "style_guide_frozen"],
+        "M5": ["full_draft_accepted"],
+        "M6": ["bilingual_edit_approved"],
+        "M7": ["local_master_accepted"],
+    }
+    owners: dict[str, dict[str, Any]] = {}
+    for index, milestone in enumerate(milestones, start=1):
+        prefix = f"milestones.json milestone {index}"
+        if not isinstance(milestone, dict) or set(milestone) != milestone_keys:
+            raise PipelineError(f"{prefix}: keys mismatch")
+        milestone_id = milestone["milestone_id"]
+        if milestone_id in owners:
+            raise PipelineError(f"{prefix}: duplicate milestone_id {milestone_id}")
+        owners[milestone_id] = milestone
+        if milestone_id not in MILESTONE_IDS:
+            raise PipelineError(f"{prefix}: unknown milestone_id {milestone_id!r}")
+        if milestone["depends_on"] != expected_dependencies[milestone_id]:
+            raise PipelineError(f"{prefix}: dependencies differ from the adopted DAG")
+        if milestone["machine_profile"] != expected_machine_profiles[milestone_id]:
+            raise PipelineError(f"{prefix}: unsupported machine_profile")
+        if milestone["progress_profile"] != expected_progress_profiles[milestone_id]:
+            raise PipelineError(f"{prefix}: unsupported progress_profile")
+        if milestone["decision_names"] != expected_decisions[milestone_id]:
+            raise PipelineError(f"{prefix}: decision_names differ from the adopted contract")
+        if milestone["lock_groups"] != expected_decisions[milestone_id]:
+            raise PipelineError(f"{prefix}: lock_groups must match decision_names")
+        for field_name in ("title_zh",):
+            if not isinstance(milestone[field_name], str) or not milestone[field_name].strip():
+                raise PipelineError(f"{prefix}: {field_name} is required")
+        for field_name in ("deliverables", "exit_criteria"):
+            values = milestone[field_name]
+            if not isinstance(values, list) or not values or not all(
+                isinstance(value, str) and value.strip() for value in values
+            ):
+                raise PipelineError(f"{prefix}: {field_name} must be non-empty strings")
+    if tuple(owners) != MILESTONE_IDS:
+        raise PipelineError(
+            f"milestones.json must contain exactly {list(MILESTONE_IDS)} in order"
+        )
+    return document
+
+
+def validate_translation_volume_plan(corpus: Corpus) -> dict[str, Any]:
+    header = (
+        "checkpoint_id",
+        "volume_id",
+        "first_source_unit",
+        "last_source_unit",
+        "expected_units",
+        "expected_paragraphs",
+        "zh_characters_reference",
+        "delivery_order",
+    )
+    errors: list[str] = []
+    try:
+        with TRANSLATION_VOLUME_PLAN_PATH.open(
+            "r", encoding="utf-8", newline=""
+        ) as handle:
+            raw_rows = list(csv.reader(handle, delimiter="\t"))
+    except FileNotFoundError:
+        return {"valid": False, "rows": [], "errors": ["translation volume plan is missing"]}
+    if not raw_rows or tuple(raw_rows[0]) != header:
+        return {"valid": False, "rows": [], "errors": ["translation volume plan header mismatch"]}
+    units_by_volume: defaultdict[str, list[SourceUnit]] = defaultdict(list)
+    paragraphs_by_unit = Counter(
+        paragraph.source_unit_id for paragraph in corpus.paragraphs
+    )
+    for unit in corpus.units:
+        units_by_volume[unit.volume_id].append(unit)
+    rows: list[dict[str, Any]] = []
+    for row_number, values in enumerate(raw_rows[1:], start=2):
+        prefix = f"translation-volume-plan.tsv:{row_number}"
+        if len(values) != len(header):
+            errors.append(f"{prefix}: expected {len(header)} fields")
+            continue
+        raw = dict(zip(header, values, strict=True))
+        volume_id = raw["volume_id"]
+        units = units_by_volume.get(volume_id, [])
+        try:
+            row = {
+                **raw,
+                "expected_units": int(raw["expected_units"]),
+                "expected_paragraphs": int(raw["expected_paragraphs"]),
+                "zh_characters_reference": int(raw["zh_characters_reference"]),
+                "delivery_order": int(raw["delivery_order"]),
+            }
+        except ValueError:
+            errors.append(f"{prefix}: numeric fields must be integers")
+            continue
+        expected_order = len(rows) + 1
+        expected_volume = f"V{expected_order:02d}"
+        if volume_id != expected_volume or row["delivery_order"] != expected_order:
+            errors.append(f"{prefix}: volume/order differs from the locked sequence")
+        if raw["checkpoint_id"] != f"TR-{volume_id}":
+            errors.append(f"{prefix}: checkpoint_id must be TR-{volume_id}")
+        if not units:
+            errors.append(f"{prefix}: unknown volume_id {volume_id}")
+        else:
+            actual = {
+                "first_source_unit": units[0].source_unit_id,
+                "last_source_unit": units[-1].source_unit_id,
+                "expected_units": len(units),
+                "expected_paragraphs": sum(
+                    paragraphs_by_unit[unit.source_unit_id] for unit in units
+                ),
+                "zh_characters_reference": sum(unit.character_count for unit in units),
+            }
+            for field_name, actual_value in actual.items():
+                if row[field_name] != actual_value:
+                    errors.append(
+                        f"{prefix}: {field_name} expected {actual_value!r}, got {row[field_name]!r}"
+                    )
+        row["source_unit_ids"] = [unit.source_unit_id for unit in units]
+        rows.append(row)
+    if len(rows) != 13:
+        errors.append(f"translation volume plan must contain 13 rows, found {len(rows)}")
+    return {"valid": not errors, "rows": rows, "errors": errors}
+
+
+def translation_snapshot_sha256() -> str:
+    paths = [ALIGNMENT_STATUS_PATH, METADATA_TRANSLATION_PATH]
+    paths.extend(sorted(TRANSLATION_DIR.glob("*.json")))
+    digest = hashlib.sha256()
+    for path in paths:
+        relative = path.relative_to(ROOT).as_posix()
+        digest.update(relative.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes() if path.exists() else b"<missing>")
+        digest.update(b"\0")
+    return digest.hexdigest().upper()
+
+
+def _target_tree_paths(corpus: Corpus) -> list[Path]:
+    return [
+        ALIGNMENT_STATUS_PATH,
+        TRANSLATION_ISSUES_PATH,
+        METADATA_TRANSLATION_PATH,
+        *(TRANSLATION_DIR / f"{unit.source_unit_id}.json" for unit in corpus.units),
+    ]
+
+
+def _target_tree_entries(corpus: Corpus) -> list[dict[str, str | None]]:
+    return [
+        {
+            "path": path.relative_to(ROOT).as_posix(),
+            "sha256": sha256_bytes(path.read_bytes()) if path.exists() else None,
+        }
+        for path in _target_tree_paths(corpus)
+    ]
+
+
+def _target_tree_digest(entries: Sequence[dict[str, Any]]) -> str:
+    canonical = sorted(
+        ({"path": row["path"], "sha256": row["sha256"]} for row in entries),
+        key=lambda row: row["path"],
+    )
+    return sha256_text(
+        json.dumps(
+            canonical,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+    )
+
+
+def _stage_machine_facts(
+    *,
+    quality_profile: str,
+    corpus: Corpus,
+    translation_report: dict[str, Any],
+    metadata_report: dict[str, Any],
+    translation_issues: dict[str, Any],
+) -> dict[str, bool]:
+    unit_rows = translation_report.get("files", [])
+    if not isinstance(unit_rows, list):
+        unit_rows = []
+    draft_complete = sum(
+        bool(
+            isinstance(row, dict)
+            and row.get("status") in {"draft", "review", "approved"}
+            and row.get("complete_source_coverage")
+            and row.get("empty_english_segments") == 0
+            and row.get("translator_present")
+            and row.get("title_translated")
+        )
+        for row in unit_rows
+    )
+    approved = sum(
+        bool(
+            isinstance(row, dict)
+            and row.get("status") == "approved"
+            and row.get("complete_source_coverage")
+            and row.get("empty_english_segments") == 0
+            and row.get("translator_present")
+            and row.get("editor_present")
+            and row.get("translator_editor_distinct")
+            and row.get("title_translated")
+        )
+        for row in unit_rows
+    )
+    if quality_profile == "full-draft-v1":
+        return {
+            "translation_qa_valid": bool(translation_report.get("valid")),
+            "translation_issue_ledger_valid": bool(translation_issues.get("valid")),
+            "all_source_units_have_complete_drafts": draft_complete
+            == len(corpus.units),
+            "metadata_draft_complete": bool(
+                metadata_report.get("present")
+                and metadata_report.get("status") in {"draft", "review", "approved"}
+                and metadata_report.get("complete_source_coverage")
+                and metadata_report.get("empty_english_segments") == 0
+                and metadata_report.get("translator_present")
+            ),
+        }
+    if quality_profile == "bilingual-approved-v1":
+        return {
+            "translation_qa_valid": bool(translation_report.get("valid")),
+            "all_source_units_approved": approved == len(corpus.units),
+            "metadata_approved": bool(
+                metadata_report.get("present")
+                and metadata_report.get("status") == "approved"
+                and metadata_report.get("complete_source_coverage")
+                and metadata_report.get("empty_english_segments") == 0
+                and metadata_report.get("translator_editor_distinct")
+            ),
+            "translation_issue_ledger_valid": bool(translation_issues.get("valid")),
+            "no_unresolved_high_severity_translation_issues": (
+                translation_issues.get("unresolved_high_severity_count") == 0
+            ),
+        }
+    raise PipelineError(f"unsupported target-stage quality profile: {quality_profile}")
+
+
+def validate_target_stage_snapshot(
+    path: Path,
+    *,
+    milestone_id: str,
+    quality_profile: str,
+    corpus: Corpus,
+    critical_sha256: str,
+    upstream_acceptance_digest: str,
+    current_machine_facts: dict[str, Any],
+    historical_acceptance: bool,
+) -> dict[str, Any]:
+    document = load_json(path)
+    label = path.name
+    expected_keys = {
+        "schema_version",
+        "milestone_id",
+        "quality_profile",
+        "status",
+        "source_critical_sha256",
+        "upstream_acceptance_digest",
+        "translation_snapshot_sha256",
+        "archive_path",
+        "archive_sha256",
+        "file_count",
+        "files",
+        "machine_facts",
+        "captured_at",
+        "notes",
+    }
+    errors: list[str] = []
+    if set(document) != expected_keys:
+        errors.append(f"{label} keys mismatch")
+    if document.get("schema_version") != 1:
+        errors.append(f"{label} schema_version must be 1")
+    if document.get("milestone_id") != milestone_id:
+        errors.append(f"{label} milestone_id must be {milestone_id}")
+    if document.get("quality_profile") != quality_profile:
+        errors.append(f"{label} quality_profile must be {quality_profile}")
+    status = document.get("status")
+    if status not in {"not-started", "frozen"}:
+        errors.append(f"{label} status must be not-started or frozen")
+    if not isinstance(document.get("notes"), str):
+        errors.append(f"{label} notes must be a string")
+    if not isinstance(document.get("file_count"), int) or document.get("file_count") < 0:
+        errors.append(f"{label} file_count must be a non-negative integer")
+    files = document.get("files")
+    if not isinstance(files, list):
+        errors.append(f"{label} files must be an array")
+        files = []
+    if not isinstance(document.get("machine_facts"), dict):
+        errors.append(f"{label} machine_facts must be an object")
+    for field_name in (
+        "source_critical_sha256",
+        "upstream_acceptance_digest",
+        "translation_snapshot_sha256",
+        "archive_sha256",
+    ):
+        value = document.get(field_name)
+        if value is not None and (
+            not isinstance(value, str) or not re.fullmatch(r"[A-F0-9]{64}", value)
+        ):
+            errors.append(f"{label} {field_name} must be null or SHA-256")
+    normalized_files: list[dict[str, str]] = []
+    seen_paths: set[str] = set()
+    for index, row in enumerate(files, start=1):
+        prefix = f"{label} file {index}"
+        if not isinstance(row, dict) or set(row) != {"path", "sha256"}:
+            errors.append(f"{prefix}: must contain exactly path and sha256")
+            continue
+        path_value = row.get("path")
+        digest = row.get("sha256")
+        if not isinstance(path_value, str) or not path_value or Path(path_value).is_absolute():
+            errors.append(f"{prefix}: path must be relative")
+            continue
+        resolved = (ROOT / path_value).resolve()
+        try:
+            resolved.relative_to(ROOT.resolve())
+        except ValueError:
+            errors.append(f"{prefix}: path escapes the workspace")
+            continue
+        if path_value in seen_paths:
+            errors.append(f"{prefix}: duplicate path {path_value}")
+        seen_paths.add(path_value)
+        if not isinstance(digest, str) or not re.fullmatch(r"[A-F0-9]{64}", digest):
+            errors.append(f"{prefix}: invalid SHA-256")
+            continue
+        normalized_files.append({"path": path_value, "sha256": digest})
+    normalized_files.sort(key=lambda row: row["path"])
+    has_work = bool(
+        status != "not-started"
+        or document.get("source_critical_sha256") is not None
+        or document.get("upstream_acceptance_digest") is not None
+        or document.get("translation_snapshot_sha256") is not None
+        or document.get("archive_path") is not None
+        or document.get("archive_sha256") is not None
+        or document.get("file_count")
+        or files
+        or document.get("machine_facts")
+        or document.get("captured_at") is not None
+    )
+    if status == "not-started" and has_work:
+        errors.append(f"{label} not-started snapshot must not contain evidence")
+    snapshot_digest = _target_tree_digest(normalized_files) if normalized_files else None
+    if status == "frozen":
+        archive_path = (
+            M5_TARGET_ARCHIVE_PATH if milestone_id == "M5" else M6_TARGET_ARCHIVE_PATH
+        )
+        archive_relative = archive_path.relative_to(ROOT).as_posix()
+        expected_paths = {
+            path.relative_to(ROOT).as_posix() for path in _target_tree_paths(corpus)
+        }
+        if seen_paths != expected_paths:
+            errors.append(
+                f"{label} must contain exactly status.tsv, metadata.json, and all "
+                f"{len(corpus.units)} source-unit translation files and the target issue ledger"
+            )
+        if document.get("file_count") != len(expected_paths):
+            errors.append(f"{label} file_count differs from the required target tree")
+        if document.get("translation_snapshot_sha256") != snapshot_digest:
+            errors.append(f"{label} translation_snapshot_sha256 is internally inconsistent")
+        if document.get("archive_path") != archive_relative:
+            errors.append(f"{label} archive_path must be {archive_relative}")
+        actual_archive_sha256 = (
+            sha256_bytes(archive_path.read_bytes()) if archive_path.exists() else None
+        )
+        if document.get("archive_sha256") != actual_archive_sha256:
+            errors.append(f"{label} archive is missing or its SHA-256 has drifted")
+        if document.get("source_critical_sha256") != critical_sha256:
+            errors.append(f"{label} source_critical_sha256 is stale")
+        if document.get("upstream_acceptance_digest") != upstream_acceptance_digest:
+            errors.append(f"{label} upstream acceptance has drifted")
+        if not _is_timezone_aware_iso8601(document.get("captured_at")):
+            errors.append(f"{label} frozen snapshot requires timezone-aware captured_at")
+        if set(document.get("machine_facts", {})) != set(current_machine_facts):
+            errors.append(f"{label} machine_facts keys differ from the quality profile")
+        elif not all(bool(value) for value in document["machine_facts"].values()):
+            errors.append(f"{label} frozen machine_facts must all pass")
+        archive_members: list[str] = []
+        if archive_path.exists():
+            try:
+                with zipfile.ZipFile(archive_path, "r") as archive:
+                    archive_members = [info.filename for info in archive.infolist()]
+                    if len(archive_members) != len(set(archive_members)):
+                        errors.append(f"{label} archive contains duplicate paths")
+                    if set(archive_members) != expected_paths:
+                        errors.append(
+                            f"{label} archive paths differ from the exact target tree"
+                        )
+                    snapshot_by_path = {
+                        row["path"]: row["sha256"] for row in normalized_files
+                    }
+                    for member in archive_members:
+                        if member in snapshot_by_path and sha256_bytes(
+                            archive.read(member)
+                        ) != snapshot_by_path[member]:
+                            errors.append(
+                                f"{label} archive member hash differs: {member}"
+                            )
+            except (OSError, zipfile.BadZipFile) as exc:
+                errors.append(f"{label} archive cannot be read: {exc}")
+        if not historical_acceptance:
+            current_entries = _target_tree_entries(corpus)
+            if any(row["sha256"] is None for row in current_entries):
+                errors.append(f"{label} cannot freeze a target tree with missing files")
+            elif normalized_files != sorted(
+                current_entries, key=lambda row: str(row["path"])
+            ):
+                errors.append(f"{label} no longer matches the current target tree")
+            if document.get("machine_facts") != current_machine_facts:
+                errors.append(f"{label} machine_facts do not match current QA")
+        elif archive_path.exists() and set(archive_members) == expected_paths:
+            try:
+                with tempfile.TemporaryDirectory() as temp_name:
+                    replay_root = Path(temp_name)
+                    with zipfile.ZipFile(archive_path, "r") as archive:
+                        archive.extractall(replay_root)
+                    replay_translation = validate_translation_units(
+                        corpus,
+                        translation_dir=replay_root / "translation" / "en" / "units",
+                        status_path=replay_root / "data" / "alignment" / "status.tsv",
+                        pilot_entry_authorized=True,
+                        formal_entry_authorized=True,
+                    )
+                    replay_metadata = validate_metadata_translation(
+                        build_metadata_source(corpus),
+                        translation_path=replay_root
+                        / "translation"
+                        / "en"
+                        / "metadata.json",
+                        pilot_entry_authorized=True,
+                        formal_entry_authorized=True,
+                    )
+                    replay_translation["metadata"] = replay_metadata
+                    replay_translation["valid"] = bool(
+                        replay_translation.get("valid") and replay_metadata.get("valid")
+                    )
+                    replay_issues = validate_translation_issues(
+                        corpus,
+                        issues_path=replay_root
+                        / "data"
+                        / "editorial"
+                        / "translation-issues.tsv",
+                        translation_dir=replay_root
+                        / "translation"
+                        / "en"
+                        / "units",
+                        metadata_path=replay_root
+                        / "translation"
+                        / "en"
+                        / "metadata.json",
+                    )
+                    replay_facts = _stage_machine_facts(
+                        quality_profile=quality_profile,
+                        corpus=corpus,
+                        translation_report=replay_translation,
+                        metadata_report=replay_metadata,
+                        translation_issues=replay_issues,
+                    )
+                    if document.get("machine_facts") != replay_facts:
+                        errors.append(
+                            f"{label} archived target tree does not replay the frozen quality profile"
+                        )
+            except (OSError, zipfile.BadZipFile, PipelineError) as exc:
+                errors.append(f"{label} archived quality profile cannot be replayed: {exc}")
+    return {
+        "valid": not errors,
+        "status": status,
+        "has_work": has_work,
+        "complete": bool(status == "frozen" and not errors),
+        "translation_snapshot_sha256": snapshot_digest,
+        "machine_facts": (
+            document.get("machine_facts", {})
+            if isinstance(document.get("machine_facts"), dict)
+            else {}
+        ),
+        "errors": errors,
+    }
+
+
 def validate_editorial_decisions(gate_document: dict[str, Any]) -> dict[str, bool]:
+    expected_top_keys = {
+        "schema_version",
+        "editorial_decisions",
+        "artifact_locks",
+        "notes",
+    }
+    if set(gate_document) != expected_top_keys:
+        raise PipelineError(
+            "gate.json top-level keys mismatch; "
+            f"missing={sorted(expected_top_keys - set(gate_document))}, "
+            f"unknown={sorted(set(gate_document) - expected_top_keys)}"
+        )
+    if gate_document.get("schema_version") != 1:
+        raise PipelineError("gate.json schema_version must be 1")
+    if not isinstance(gate_document.get("notes"), str):
+        raise PipelineError("gate.json notes must be a string")
     decisions = gate_document.get("editorial_decisions")
     if not isinstance(decisions, dict):
         raise PipelineError("gate.json editorial_decisions must be an object")
@@ -4713,26 +6311,35 @@ def validate_editorial_decisions(gate_document: dict[str, Any]) -> dict[str, boo
     return decisions
 
 
-def validate_gate_artifact_locks(
-    gate_document: dict[str, Any], decisions: dict[str, bool]
+def _validate_artifact_locks(
+    gate_document: dict[str, Any],
+    decisions: dict[str, bool],
+    *,
+    decision_names: Sequence[str],
+    required_paths: dict[str, set[str]],
+    document_label: str,
 ) -> dict[str, Any]:
     lock_groups = gate_document.get("artifact_locks")
     if not isinstance(lock_groups, dict):
-        raise PipelineError("gate.json artifact_locks must be an object")
-    missing = sorted(set(REQUIRED_EDITORIAL_DECISIONS) - set(lock_groups))
-    unknown = sorted(set(lock_groups) - set(REQUIRED_EDITORIAL_DECISIONS))
+        raise PipelineError(f"{document_label} artifact_locks must be an object")
+    expected_names = set(decision_names)
+    missing = sorted(expected_names - set(lock_groups))
+    unknown = sorted(set(lock_groups) - expected_names)
     if missing or unknown:
         raise PipelineError(
-            f"gate.json artifact lock keys mismatch; missing={missing}, unknown={unknown}"
+            f"{document_label} artifact lock keys mismatch; "
+            f"missing={missing}, unknown={unknown}"
         )
     verified: dict[str, bool] = {}
+    states: dict[str, str] = {}
     details: dict[str, list[dict[str, Any]]] = {}
-    for decision_name in REQUIRED_EDITORIAL_DECISIONS:
+    for decision_name in decision_names:
         locks = lock_groups[decision_name]
         if not isinstance(locks, list):
             raise PipelineError(f"artifact_locks.{decision_name} must be an array")
         if decisions[decision_name] and not locks:
             verified[decision_name] = False
+            states[decision_name] = "drifted"
             details[decision_name] = []
             continue
         group_valid = True
@@ -4781,7 +6388,7 @@ def validate_gate_artifact_locks(
         if decisions[decision_name]:
             normalized_seen = {Path(value).as_posix() for value in seen_paths}
             missing_semantic_locks = sorted(
-                DECISION_REQUIRED_LOCK_PATHS[decision_name] - normalized_seen
+                required_paths[decision_name] - normalized_seen
             )
             if missing_semantic_locks:
                 group_valid = False
@@ -4796,11 +6403,1298 @@ def validate_gate_artifact_locks(
                     for path_value in missing_semantic_locks
                 )
         verified[decision_name] = group_valid
+        states[decision_name] = (
+            "inactive"
+            if not decisions[decision_name]
+            else ("verified" if group_valid else "drifted")
+        )
         details[decision_name] = group_details
-    return {"verified": verified, "details": details}
+    return {"verified": verified, "states": states, "details": details}
 
 
-def evaluate_gate(audit: dict[str, Any]) -> dict[str, Any]:
+def validate_gate_artifact_locks(
+    gate_document: dict[str, Any], decisions: dict[str, bool]
+) -> dict[str, Any]:
+    return _validate_artifact_locks(
+        gate_document,
+        decisions,
+        decision_names=REQUIRED_EDITORIAL_DECISIONS,
+        required_paths=DECISION_REQUIRED_LOCK_PATHS,
+        document_label="gate.json",
+    )
+
+
+def validate_delivery_gate() -> dict[str, Any]:
+    document = load_json(DELIVERY_GATE_PATH)
+    expected_top_keys = {
+        "schema_version",
+        "editorial_decisions",
+        "artifact_locks",
+        "notes",
+    }
+    if set(document) != expected_top_keys:
+        raise PipelineError(
+            "delivery-gate.json top-level keys mismatch; "
+            f"missing={sorted(expected_top_keys - set(document))}, "
+            f"unknown={sorted(set(document) - expected_top_keys)}"
+        )
+    if document.get("schema_version") != 1:
+        raise PipelineError("delivery-gate.json schema_version must be 1")
+    if not isinstance(document.get("notes"), str):
+        raise PipelineError("delivery-gate.json notes must be a string")
+    decisions = document.get("editorial_decisions")
+    expected_names = set(DELIVERY_EDITORIAL_DECISIONS)
+    if not isinstance(decisions, dict):
+        raise PipelineError(
+            "delivery-gate.json editorial_decisions must be an object"
+        )
+    missing = sorted(expected_names - set(decisions))
+    unknown = sorted(set(decisions) - expected_names)
+    if missing or unknown:
+        raise PipelineError(
+            "delivery-gate.json decision keys mismatch; "
+            f"missing={missing}, unknown={unknown}"
+        )
+    non_boolean = sorted(
+        name for name, value in decisions.items() if not isinstance(value, bool)
+    )
+    if non_boolean:
+        raise PipelineError(
+            f"delivery-gate.json decisions must be booleans: {non_boolean}"
+        )
+    locks = _validate_artifact_locks(
+        document,
+        decisions,
+        decision_names=DELIVERY_EDITORIAL_DECISIONS,
+        required_paths=DELIVERY_REQUIRED_LOCK_PATHS,
+        document_label="delivery-gate.json",
+    )
+    return {"decisions": decisions, "artifact_locks": locks}
+
+
+def validate_delivery_approval(
+    path: Path,
+    *,
+    entry_authorized: bool,
+    machine_evidence_complete: bool,
+    critical_sha256: str,
+    translation_snapshot: str | None,
+    historical_acceptance: bool = False,
+) -> dict[str, Any]:
+    """Validate a signed post-entry acceptance record without trusting its status."""
+    document = load_json(path)
+    label = path.name
+    expected_keys = {
+        "schema_version",
+        "status",
+        "source_critical_sha256",
+        "translation_snapshot_sha256",
+        "approved_by",
+        "independent_reviewer",
+        "updated_at",
+        "notes",
+    }
+    errors: list[str] = []
+    if set(document) != expected_keys:
+        errors.append(
+            f"{label} keys mismatch; missing={sorted(expected_keys - set(document))}, "
+            f"unknown={sorted(set(document) - expected_keys)}"
+        )
+    if document.get("schema_version") != 1:
+        errors.append(f"{label} schema_version must be 1")
+    status = document.get("status")
+    if status not in {"not-started", "in-review", "approved", "stale"}:
+        errors.append(f"{label} invalid status {status!r}")
+    for field_name in ("approved_by", "independent_reviewer", "notes"):
+        if not isinstance(document.get(field_name), str):
+            errors.append(f"{label} {field_name} must be a string")
+    for field_name in ("source_critical_sha256", "translation_snapshot_sha256"):
+        value = document.get(field_name)
+        if value is not None and (
+            not isinstance(value, str) or not re.fullmatch(r"[A-F0-9]{64}", value)
+        ):
+            errors.append(f"{label} {field_name} must be null or SHA-256")
+    has_work = bool(
+        status != "not-started"
+        or document.get("source_critical_sha256") is not None
+        or document.get("translation_snapshot_sha256") is not None
+        or str(document.get("approved_by", "")).strip()
+        or str(document.get("independent_reviewer", "")).strip()
+        or document.get("updated_at") is not None
+    )
+    if has_work and not entry_authorized and not historical_acceptance:
+        errors.append(f"{label} work is forbidden before its upstream milestone is accepted")
+    if status == "not-started":
+        if has_work:
+            errors.append(f"{label} not-started record must not contain acceptance evidence")
+    if status in {"in-review", "approved"}:
+        if document.get("source_critical_sha256") != critical_sha256:
+            errors.append(f"{label} source_critical_sha256 is stale")
+        if (
+            not historical_acceptance
+            and document.get("translation_snapshot_sha256") != translation_snapshot
+        ):
+            errors.append(f"{label} translation_snapshot_sha256 is stale")
+    if status == "approved":
+        if not historical_acceptance and not machine_evidence_complete:
+            errors.append(f"{label} cannot approve incomplete machine evidence")
+        approver = str(document.get("approved_by", "")).strip()
+        reviewer = str(document.get("independent_reviewer", "")).strip()
+        if not approver or not reviewer:
+            errors.append(f"{label} approved status requires two named reviewers")
+        elif approver == reviewer:
+            errors.append(f"{label} approver and independent reviewer must be distinct")
+        if not _is_timezone_aware_iso8601(document.get("updated_at")):
+            errors.append(f"{label} approved status requires timezone-aware updated_at")
+    return {
+        "valid": not errors,
+        "status": status,
+        "has_work": has_work,
+        "complete": bool(status == "approved" and not errors),
+        "errors": errors,
+    }
+
+
+def validate_translation_issues(
+    corpus: Corpus,
+    *,
+    issues_path: Path = TRANSLATION_ISSUES_PATH,
+    translation_dir: Path = TRANSLATION_DIR,
+    metadata_path: Path = METADATA_TRANSLATION_PATH,
+) -> dict[str, Any]:
+    """Validate the target-text issue ledger used by M6 and M7."""
+    errors: list[str] = []
+    known_units = {unit.source_unit_id for unit in corpus.units}
+    known_target_segments: set[str] = set()
+    for path in sorted(translation_dir.glob("*.json")):
+        try:
+            document = load_json(path)
+        except PipelineError as exc:
+            errors.append(f"cannot inspect target segment scopes in {path.name}: {exc}")
+            continue
+        segments = document.get("segments", [])
+        if isinstance(segments, list):
+            for segment in segments:
+                if isinstance(segment, dict) and isinstance(
+                    segment.get("target_segment_id"), str
+                ):
+                    known_target_segments.add(segment["target_segment_id"])
+    known_metadata_segments: set[str] = set()
+    if metadata_path.exists():
+        try:
+            metadata_document = load_json(metadata_path)
+        except PipelineError as exc:
+            errors.append(f"cannot inspect metadata issue scopes: {exc}")
+        else:
+            segments = metadata_document.get("segments", [])
+            if isinstance(segments, list):
+                for segment in segments:
+                    if isinstance(segment, dict) and isinstance(
+                        segment.get("target_segment_id"), str
+                    ):
+                        known_metadata_segments.add(segment["target_segment_id"])
+
+    try:
+        with issues_path.open(
+            "r", encoding="utf-8", newline=""
+        ) as handle:
+            raw_rows = list(csv.reader(handle, delimiter="\t"))
+    except FileNotFoundError:
+        return {
+            "valid": False,
+            "issue_count": 0,
+            "open_count": 0,
+            "unresolved_high_severity_count": 0,
+            "errors": ["translation issue ledger is missing"],
+        }
+    if not raw_rows or tuple(raw_rows[0]) != TRANSLATION_ISSUE_HEADER:
+        return {
+            "valid": False,
+            "issue_count": 0,
+            "open_count": 0,
+            "unresolved_high_severity_count": 0,
+            "errors": ["translation issue ledger header mismatch"],
+        }
+
+    seen_ids: set[str] = set()
+    active_count = 0
+    unresolved_high = 0
+    rows: list[dict[str, str]] = []
+    for row_number, values in enumerate(raw_rows[1:], start=2):
+        prefix = f"translation-issues.tsv:{row_number}"
+        if len(values) != len(TRANSLATION_ISSUE_HEADER):
+            errors.append(
+                f"{prefix}: expected {len(TRANSLATION_ISSUE_HEADER)} fields"
+            )
+            continue
+        row = dict(zip(TRANSLATION_ISSUE_HEADER, values, strict=True))
+        rows.append(row)
+        issue_id = row["issue_id"]
+        if not re.fullmatch(r"TGT-[0-9]{6}", issue_id):
+            errors.append(f"{prefix}: invalid issue_id {issue_id!r}")
+        elif issue_id in seen_ids:
+            errors.append(f"{prefix}: duplicate issue_id {issue_id}")
+        seen_ids.add(issue_id)
+        scope_kind = row["scope_kind"]
+        scope_id = row["scope_id"]
+        if scope_kind == "source-unit":
+            if scope_id not in known_units:
+                errors.append(f"{prefix}: unknown source-unit scope {scope_id!r}")
+        elif scope_kind == "target-segment":
+            if scope_id not in known_target_segments:
+                errors.append(f"{prefix}: unknown target-segment scope {scope_id!r}")
+        elif scope_kind == "metadata-segment":
+            if scope_id not in known_metadata_segments:
+                errors.append(f"{prefix}: unknown metadata-segment scope {scope_id!r}")
+        elif scope_kind == "book":
+            if scope_id != "BOOK":
+                errors.append(f"{prefix}: book scope_id must be BOOK")
+        else:
+            errors.append(f"{prefix}: invalid scope_kind {scope_kind!r}")
+        if row["severity"] not in TRANSLATION_ISSUE_SEVERITIES:
+            errors.append(f"{prefix}: invalid severity {row['severity']!r}")
+        if row["category"] not in TRANSLATION_ISSUE_CATEGORIES:
+            errors.append(f"{prefix}: invalid category {row['category']!r}")
+        status = row["status"]
+        if status not in TRANSLATION_ISSUE_STATUSES:
+            errors.append(f"{prefix}: invalid status {status!r}")
+        if not row["summary"].strip():
+            errors.append(f"{prefix}: summary is required")
+        if not row["owner"].strip():
+            errors.append(f"{prefix}: owner is required")
+        if not _is_timezone_aware_iso8601(row["updated_at"]):
+            errors.append(f"{prefix}: updated_at must be timezone-aware ISO-8601")
+        if status in {"resolved", "waived"} and not row["resolution"].strip():
+            errors.append(f"{prefix}: resolved or waived issue requires resolution")
+        if status in {"open", "in-review"}:
+            active_count += 1
+            if row["severity"] in {"high", "critical"}:
+                unresolved_high += 1
+    return {
+        "valid": not errors,
+        "issue_count": len(rows),
+        "open_count": active_count,
+        "unresolved_high_severity_count": unresolved_high,
+        "errors": errors,
+    }
+
+
+def build_expected_master_artifacts(
+    corpus: Corpus,
+    *,
+    critical_sha256: str,
+    translation_snapshot: str,
+) -> dict[str, bytes]:
+    """Render the canonical local master deterministically from approved targets."""
+    metadata_source = build_metadata_source(corpus)
+    metadata_document = load_json(METADATA_TRANSLATION_PATH)
+    metadata_segments = metadata_document.get("segments")
+    if not isinstance(metadata_segments, list):
+        raise PipelineError("metadata translation has no segment array")
+    source_item_by_id = {
+        item["source_id"]: item for item in metadata_source["items"]
+    }
+    source_order = {
+        item["source_id"]: index for index, item in enumerate(metadata_source["items"])
+    }
+    normalized_metadata: list[dict[str, Any]] = []
+    for segment in metadata_segments:
+        if not isinstance(segment, dict):
+            raise PipelineError("metadata translation contains a non-object segment")
+        source_ids = segment.get("source_ids")
+        if not isinstance(source_ids, list) or not source_ids:
+            raise PipelineError("metadata translation segment has no source_ids")
+        if any(source_id not in source_item_by_id for source_id in source_ids):
+            raise PipelineError("metadata translation refers to an unknown source item")
+        english = segment.get("en")
+        if not isinstance(english, str) or not english.strip():
+            raise PipelineError("metadata translation contains empty English")
+        normalized_metadata.append(
+            {
+                "target_segment_id": segment.get("target_segment_id"),
+                "source_ids": list(source_ids),
+                "en": english,
+                "first_order": min(source_order[source_id] for source_id in source_ids),
+            }
+        )
+    normalized_metadata.sort(key=lambda row: row["first_order"])
+    metadata_by_source: dict[str, dict[str, Any]] = {}
+    for segment in normalized_metadata:
+        for source_id in segment["source_ids"]:
+            if source_id in metadata_by_source:
+                raise PipelineError("metadata source item is covered more than once")
+            metadata_by_source[source_id] = segment
+
+    paragraph_by_id = {
+        paragraph.paragraph_id: paragraph for paragraph in corpus.paragraphs
+    }
+    bilingual_rows: list[dict[str, Any]] = []
+    for segment in normalized_metadata:
+        bilingual_rows.append(
+            {
+                "kind": "metadata",
+                "target_segment_id": segment["target_segment_id"],
+                "source_ids": segment["source_ids"],
+                "zh_critical": [
+                    source_item_by_id[source_id]["zh_critical"]
+                    for source_id in segment["source_ids"]
+                ],
+                "en": segment["en"],
+            }
+        )
+
+    english_blocks: list[str] = []
+    emitted_metadata: set[str] = set()
+
+    def emit_metadata(source_id: str) -> None:
+        segment = metadata_by_source.get(source_id)
+        if segment is None:
+            raise PipelineError(f"metadata source item is untranslated: {source_id}")
+        target_id = str(segment["target_segment_id"])
+        if target_id not in emitted_metadata:
+            english_blocks.append(str(segment["en"]).strip())
+            emitted_metadata.add(target_id)
+
+    for item in metadata_source["items"]:
+        if item["kind"] == "paratext":
+            emit_metadata(item["source_id"])
+
+    units_by_volume: defaultdict[str, list[SourceUnit]] = defaultdict(list)
+    for unit in corpus.units:
+        units_by_volume[unit.volume_id].append(unit)
+    target_segment_count = len(normalized_metadata)
+    for volume in corpus.volumes:
+        emit_metadata(f"{volume.volume_id}-H")
+        for unit in units_by_volume[volume.volume_id]:
+            unit_path = TRANSLATION_DIR / f"{unit.source_unit_id}.json"
+            document = load_json(unit_path)
+            segments = document.get("segments")
+            if not isinstance(segments, list):
+                raise PipelineError(f"{unit_path.name} has no segment array")
+            number_label = (
+                str(unit.declared_start)
+                if unit.declared_start == unit.declared_end
+                else f"{unit.declared_start}\u2013{unit.declared_end}"
+            )
+            chapter_label = (
+                f"Chapter {number_label}"
+                if unit.declared_start == unit.declared_end
+                else f"Chapters {number_label}"
+            )
+            title_en = document.get("chapter_title_en")
+            if isinstance(title_en, str) and title_en.strip():
+                chapter_label += f": {title_en.strip()}"
+            english_blocks.append(chapter_label)
+            bilingual_rows.append(
+                {
+                    "kind": "chapter-heading",
+                    "target_segment_id": f"{unit.source_unit_id}-H",
+                    "source_ids": [unit.source_unit_id],
+                    "zh_critical": [unit.heading_critical],
+                    "en": chapter_label,
+                }
+            )
+            for segment in segments:
+                if not isinstance(segment, dict):
+                    raise PipelineError(f"{unit_path.name} contains a non-object segment")
+                source_ids = segment.get("source_paragraph_ids")
+                english = segment.get("en")
+                if not isinstance(source_ids, list) or not source_ids:
+                    raise PipelineError(f"{unit_path.name} contains an unaligned segment")
+                if any(source_id not in paragraph_by_id for source_id in source_ids):
+                    raise PipelineError(f"{unit_path.name} refers to an unknown paragraph")
+                if not isinstance(english, str) or not english.strip():
+                    raise PipelineError(f"{unit_path.name} contains empty English")
+                english_blocks.append(english.strip())
+                bilingual_rows.append(
+                    {
+                        "kind": "paragraph",
+                        "target_segment_id": segment.get("target_segment_id"),
+                        "source_ids": list(source_ids),
+                        "zh_critical": [
+                            paragraph_by_id[source_id].zh_critical
+                            for source_id in source_ids
+                        ],
+                        "en": english,
+                    }
+                )
+                target_segment_count += 1
+
+    english_bytes = ("\n\n".join(english_blocks) + "\n").encode("utf-8")
+    bilingual_bytes = "".join(
+        json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
+        for row in bilingual_rows
+    ).encode("utf-8")
+    manifest = {
+        "schema_version": 1,
+        "source_critical_sha256": critical_sha256,
+        "translation_snapshot_sha256": translation_snapshot,
+        "source_units": len(corpus.units),
+        "source_paragraphs": len(corpus.paragraphs),
+        "metadata_source_items": len(metadata_source["items"]),
+        "target_segments": target_segment_count,
+        "bilingual_records": len(bilingual_rows),
+        "files": [
+            {
+                "path": "build/master/immortal-defiance.en.txt",
+                "sha256": sha256_bytes(english_bytes),
+            },
+            {
+                "path": "build/master/immortal-defiance.bilingual.jsonl",
+                "sha256": sha256_bytes(bilingual_bytes),
+            },
+        ],
+    }
+    manifest_bytes = (
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=False) + "\n"
+    ).encode("utf-8")
+    return {
+        "build/master/immortal-defiance.en.txt": english_bytes,
+        "build/master/immortal-defiance.bilingual.jsonl": bilingual_bytes,
+        "build/master/manifest.json": manifest_bytes,
+    }
+
+
+def validate_local_master_artifacts(
+    *,
+    corpus: Corpus,
+    entry_authorized: bool,
+    critical_sha256: str,
+    translation_snapshot: str,
+    translation_issues: dict[str, Any],
+) -> dict[str, Any]:
+    errors: list[str] = []
+    checksum_document = load_json(LOCAL_MASTER_CHECKSUMS_PATH)
+    checksum_keys = {
+        "schema_version",
+        "status",
+        "source_critical_sha256",
+        "translation_snapshot_sha256",
+        "files",
+        "tree_sha256",
+        "generated_at",
+        "notes",
+    }
+    if set(checksum_document) != checksum_keys:
+        errors.append("local-master-checksums.json keys mismatch")
+    if checksum_document.get("schema_version") != 1:
+        errors.append("local-master-checksums.json schema_version must be 1")
+    checksum_status = checksum_document.get("status")
+    if checksum_status not in {"not-started", "frozen", "stale"}:
+        errors.append(f"local-master-checksums.json invalid status {checksum_status!r}")
+    if not isinstance(checksum_document.get("notes"), str):
+        errors.append("local-master-checksums.json notes must be a string")
+    files = checksum_document.get("files")
+    if not isinstance(files, list):
+        errors.append("local-master-checksums.json files must be an array")
+        files = []
+    checksum_has_work = bool(
+        checksum_status != "not-started"
+        or files
+        or checksum_document.get("source_critical_sha256") is not None
+        or checksum_document.get("translation_snapshot_sha256") is not None
+        or checksum_document.get("tree_sha256") is not None
+        or checksum_document.get("generated_at") is not None
+    )
+    if checksum_has_work and not entry_authorized:
+        errors.append("local master checksum work is forbidden before M6 acceptance")
+    if checksum_status == "not-started" and checksum_has_work:
+        errors.append("not-started local master checksum record must be empty")
+    seen_paths: set[str] = set()
+    normalized_files: list[dict[str, str]] = []
+    for index, row in enumerate(files, start=1):
+        prefix = f"local-master-checksums.json file {index}"
+        if not isinstance(row, dict) or set(row) != {"path", "sha256"}:
+            errors.append(f"{prefix}: must contain exactly path and sha256")
+            continue
+        path_value = row.get("path")
+        digest = row.get("sha256")
+        if (
+            not isinstance(path_value, str)
+            or not path_value
+            or Path(path_value).is_absolute()
+        ):
+            errors.append(f"{prefix}: path must be a relative workspace path")
+            continue
+        path = (ROOT / path_value).resolve()
+        try:
+            path.relative_to(ROOT.resolve())
+        except ValueError:
+            errors.append(f"{prefix}: path escapes the workspace")
+            continue
+        if not Path(path_value).as_posix().startswith("build/master/"):
+            errors.append(f"{prefix}: every local-master artifact must be under build/master/")
+            continue
+        if path_value in seen_paths:
+            errors.append(f"{prefix}: duplicate path {path_value}")
+        seen_paths.add(path_value)
+        if not isinstance(digest, str) or not re.fullmatch(r"[A-F0-9]{64}", digest):
+            errors.append(f"{prefix}: invalid SHA-256")
+            continue
+        actual = sha256_bytes(path.read_bytes()) if path.exists() else None
+        if checksum_status == "frozen" and actual != digest:
+            errors.append(f"{prefix}: file is missing or checksum has drifted")
+        normalized_files.append({"path": path_value, "sha256": digest})
+    expected_tree_hash = sha256_text(
+        json.dumps(
+            sorted(normalized_files, key=lambda row: row["path"]),
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+    )
+    if checksum_status == "frozen":
+        master_root = ROOT / "build" / "master"
+        actual_master_paths = {
+            path.relative_to(ROOT).as_posix()
+            for path in master_root.rglob("*")
+            if path.is_file()
+        } if master_root.exists() else set()
+        declared_master_paths = {row["path"] for row in normalized_files}
+        if not LOCAL_MASTER_REQUIRED_PATHS.issubset(declared_master_paths):
+            errors.append(
+                "frozen local master is missing one or more required canonical artifacts"
+            )
+        if declared_master_paths != actual_master_paths:
+            errors.append(
+                "local-master checksum paths must equal the complete recursive build/master file set"
+            )
+        if checksum_document.get("source_critical_sha256") != critical_sha256:
+            errors.append("local-master-checksums.json source hash is stale")
+        if checksum_document.get("translation_snapshot_sha256") != translation_snapshot:
+            errors.append("local-master-checksums.json translation snapshot is stale")
+        if not normalized_files:
+            errors.append("frozen local master requires at least one checksummed file")
+        if checksum_document.get("tree_sha256") != expected_tree_hash:
+            errors.append("local-master-checksums.json tree_sha256 is stale")
+        if not _is_timezone_aware_iso8601(checksum_document.get("generated_at")):
+            errors.append("frozen local master requires timezone-aware generated_at")
+        try:
+            expected_artifacts = build_expected_master_artifacts(
+                corpus,
+                critical_sha256=critical_sha256,
+                translation_snapshot=translation_snapshot,
+            )
+        except PipelineError as exc:
+            errors.append(f"canonical local master cannot be rendered: {exc}")
+        else:
+            for relative, expected_bytes in expected_artifacts.items():
+                candidate = ROOT / relative
+                if not candidate.exists() or candidate.read_bytes() != expected_bytes:
+                    errors.append(
+                        f"canonical local-master content differs from the current approved target: {relative}"
+                    )
+
+    qa_document = load_json(FINAL_QA_PATH)
+    qa_keys = {
+        "schema_version",
+        "status",
+        "source_critical_sha256",
+        "translation_snapshot_sha256",
+        "checks",
+        "approved_by",
+        "independent_reviewer",
+        "updated_at",
+        "notes",
+    }
+    if set(qa_document) != qa_keys:
+        errors.append("final-qa.json keys mismatch")
+    if qa_document.get("schema_version") != 1:
+        errors.append("final-qa.json schema_version must be 1")
+    qa_status = qa_document.get("status")
+    if qa_status not in {"not-started", "in-review", "approved", "stale"}:
+        errors.append(f"final-qa.json invalid status {qa_status!r}")
+    for field_name in ("approved_by", "independent_reviewer", "notes"):
+        if not isinstance(qa_document.get(field_name), str):
+            errors.append(f"final-qa.json {field_name} must be a string")
+    checks = qa_document.get("checks")
+    if not isinstance(checks, list):
+        errors.append("final-qa.json checks must be an array")
+        checks = []
+    qa_has_work = bool(
+        qa_status != "not-started"
+        or checks
+        or qa_document.get("source_critical_sha256") is not None
+        or qa_document.get("translation_snapshot_sha256") is not None
+        or str(qa_document.get("approved_by", "")).strip()
+        or str(qa_document.get("independent_reviewer", "")).strip()
+        or qa_document.get("updated_at") is not None
+    )
+    if qa_has_work and not entry_authorized:
+        errors.append("final QA is forbidden before M6 acceptance")
+    if qa_status == "not-started" and qa_has_work:
+        errors.append("not-started final QA record must be empty")
+    required_checks = {
+        "source-critical-identity",
+        "translation-snapshot-identity",
+        "unit-and-metadata-coverage",
+        "bilingual-approval",
+        "no-high-severity-target-blockers",
+        "rebuild-verification",
+    }
+    seen_checks: set[str] = set()
+    passed_checks: set[str] = set()
+    all_checks_pass = True
+    for index, row in enumerate(checks, start=1):
+        prefix = f"final-qa.json check {index}"
+        if not isinstance(row, dict) or set(row) != {"check_id", "passed", "evidence"}:
+            errors.append(f"{prefix}: keys mismatch")
+            all_checks_pass = False
+            continue
+        check_id = row.get("check_id")
+        if not isinstance(check_id, str) or check_id not in required_checks:
+            errors.append(f"{prefix}: unknown check_id {check_id!r}")
+        elif check_id in seen_checks:
+            errors.append(f"{prefix}: duplicate check_id {check_id}")
+        else:
+            seen_checks.add(check_id)
+        if not isinstance(row.get("passed"), bool):
+            errors.append(f"{prefix}: passed must be boolean")
+            all_checks_pass = False
+        elif not row["passed"]:
+            all_checks_pass = False
+        elif check_id in required_checks:
+            passed_checks.add(check_id)
+        if (
+            check_id == "no-high-severity-target-blockers"
+            and row.get("passed") is True
+            and (
+                not translation_issues.get("valid")
+                or translation_issues.get("unresolved_high_severity_count") != 0
+            )
+        ):
+            errors.append(
+                f"{prefix}: target blocker check conflicts with the translation issue ledger"
+            )
+            all_checks_pass = False
+        if not isinstance(row.get("evidence"), str) or not row["evidence"].strip():
+            errors.append(f"{prefix}: evidence is required")
+    if qa_status == "approved":
+        if qa_document.get("source_critical_sha256") != critical_sha256:
+            errors.append("final-qa.json source hash is stale")
+        if qa_document.get("translation_snapshot_sha256") != translation_snapshot:
+            errors.append("final-qa.json translation snapshot is stale")
+        if seen_checks != required_checks or not all_checks_pass:
+            errors.append("approved final QA requires every locked check to pass")
+        approver = str(qa_document.get("approved_by", "")).strip()
+        reviewer = str(qa_document.get("independent_reviewer", "")).strip()
+        if not approver or not reviewer:
+            errors.append("approved final QA requires two named reviewers")
+        elif approver == reviewer:
+            errors.append("final QA approver and reviewer must be distinct")
+        if not _is_timezone_aware_iso8601(qa_document.get("updated_at")):
+            errors.append("approved final QA requires timezone-aware updated_at")
+    complete = bool(
+        checksum_status == "frozen" and qa_status == "approved" and not errors
+    )
+    return {
+        "valid": not errors,
+        "complete": complete,
+        "has_work": checksum_has_work or qa_has_work,
+        "checksum_status": checksum_status,
+        "qa_status": qa_status,
+        "checks_passed": len(passed_checks),
+        "checks_total": len(required_checks),
+        "errors": errors,
+    }
+
+
+def build_translation_volume_rollup(
+    corpus: Corpus,
+    translation_report: dict[str, Any],
+    volume_plan: dict[str, Any],
+) -> dict[str, Any]:
+    summaries = {
+        row["source_unit_id"]: row for row in translation_report.get("files", [])
+    }
+    rows: list[dict[str, Any]] = []
+    for planned in volume_plan.get("rows", []):
+        unit_ids = planned.get("source_unit_ids", [])
+        unit_rows = [summaries.get(unit_id) for unit_id in unit_ids]
+        present = sum(row is not None for row in unit_rows)
+        draft_complete = sum(
+            bool(
+                row
+                and row.get("status") in {"draft", "review", "approved"}
+                and row.get("complete_source_coverage")
+                and row.get("empty_english_segments") == 0
+                and row.get("translator_present")
+                and row.get("title_translated")
+            )
+            for row in unit_rows
+        )
+        review_complete = sum(
+            bool(
+                row
+                and row.get("status") in {"review", "approved"}
+                and row.get("complete_source_coverage")
+                and row.get("empty_english_segments") == 0
+                and row.get("translator_present")
+                and row.get("editor_present")
+                and row.get("translator_editor_distinct")
+                and row.get("title_translated")
+            )
+            for row in unit_rows
+        )
+        approved = sum(
+            bool(
+                row
+                and row.get("status") == "approved"
+                and row.get("complete_source_coverage")
+                and row.get("empty_english_segments") == 0
+                and row.get("translator_present")
+                and row.get("editor_present")
+                and row.get("translator_editor_distinct")
+                and row.get("title_translated")
+            )
+            for row in unit_rows
+        )
+        expected_units = int(planned.get("expected_units", 0))
+        covered_paragraphs = sum(
+            int(row.get("source_paragraphs_covered", 0))
+            for row in unit_rows
+            if row is not None
+        )
+        expected_paragraphs = int(planned.get("expected_paragraphs", 0))
+        rows.append(
+            {
+                "checkpoint_id": planned.get("checkpoint_id"),
+                "volume_id": planned.get("volume_id"),
+                "first_source_unit": planned.get("first_source_unit"),
+                "last_source_unit": planned.get("last_source_unit"),
+                "expected_units": expected_units,
+                "expected_paragraphs": expected_paragraphs,
+                "covered_paragraphs": covered_paragraphs,
+                "zh_characters_reference": int(
+                    planned.get("zh_characters_reference", 0)
+                ),
+                "delivery_order": int(planned.get("delivery_order", 0)),
+                "present_units": present,
+                "draft_complete_units": draft_complete,
+                "review_complete_units": review_complete,
+                "approved_units": approved,
+                "draft_checkpoint_complete": draft_complete == expected_units,
+                "review_checkpoint_complete": review_complete == expected_units,
+                "approved_checkpoint_complete": approved == expected_units,
+                "paragraph_coverage_complete": covered_paragraphs
+                == expected_paragraphs,
+            }
+        )
+    totals = {
+        "expected_units": sum(row["expected_units"] for row in rows),
+        "present_units": sum(row["present_units"] for row in rows),
+        "draft_complete_units": sum(row["draft_complete_units"] for row in rows),
+        "review_complete_units": sum(row["review_complete_units"] for row in rows),
+        "approved_units": sum(row["approved_units"] for row in rows),
+        "expected_paragraphs": sum(row["expected_paragraphs"] for row in rows),
+        "covered_paragraphs": sum(row["covered_paragraphs"] for row in rows),
+        "zh_characters_reference": sum(
+            row["zh_characters_reference"] for row in rows
+        ),
+    }
+    return {"rows": rows, "totals": totals}
+
+
+def _milestone_row(
+    definition: dict[str, Any],
+    *,
+    machine_checks: dict[str, bool],
+    progress: dict[str, Any],
+    dependency_rows: dict[str, dict[str, Any]],
+    decisions: dict[str, bool],
+    artifact_locks: dict[str, Any],
+    has_work: bool,
+) -> dict[str, Any]:
+    dependencies = definition["depends_on"]
+    dependency_states = {
+        dependency: dependency_rows[dependency]["state"] for dependency in dependencies
+    }
+    dependencies_accepted = all(
+        state == "accepted" for state in dependency_states.values()
+    )
+    decision_names = definition["decision_names"]
+    decision_values = {name: bool(decisions.get(name, False)) for name in decision_names}
+    lock_verified = artifact_locks.get("verified", {})
+    lock_states = artifact_locks.get("states", {})
+    all_decisions = all(decision_values.values())
+    all_locks = all(lock_verified.get(name, False) for name in decision_names)
+    machine_pass = all(machine_checks.values())
+    if any(
+        decision_values[name] and not lock_verified.get(name, False)
+        for name in decision_names
+    ):
+        lock_state = "drifted"
+    elif all_decisions and all_locks:
+        lock_state = "verified"
+    else:
+        lock_state = "inactive"
+    true_decision_lock_drift = any(
+        decision_values[name] and not lock_verified.get(name, False)
+        for name in decision_names
+    )
+    if not dependencies_accepted:
+        state = "stale" if any(decision_values.values()) else "blocked"
+    elif true_decision_lock_drift:
+        state = "stale"
+    elif machine_pass and all_decisions and all_locks:
+        state = "accepted"
+    elif all_decisions and not machine_pass:
+        state = "stale"
+    elif machine_pass:
+        state = "awaiting_acceptance"
+    elif any(decision_values.values()):
+        state = "in_progress"
+    elif not has_work and int(progress.get("current", 0)) == 0:
+        state = "not_started"
+    else:
+        state = "in_progress"
+    blockers: list[str] = []
+    blockers.extend(
+        f"dependency_not_accepted:{milestone_id}"
+        for milestone_id, dependency_state in dependency_states.items()
+        if dependency_state != "accepted"
+    )
+    blockers.extend(
+        f"machine:{name}" for name, passed in machine_checks.items() if not passed
+    )
+    blockers.extend(
+        f"decision:{name}" for name, passed in decision_values.items() if not passed
+    )
+    blockers.extend(
+        f"artifact_lock:{name}"
+        for name, passed in decision_values.items()
+        if passed and not lock_verified.get(name, False)
+    )
+    row = {
+        "milestone_id": definition["milestone_id"],
+        "title_zh": definition["title_zh"],
+        "state": state,
+        "dependencies": dependency_states,
+        "machine_profile": definition["machine_profile"],
+        "machine_checks": machine_checks,
+        "machine_pass": machine_pass,
+        "decisions": decision_values,
+        "lock_state": lock_state,
+        "lock_groups": {
+            name: lock_states.get(name, "inactive") for name in decision_names
+        },
+        "progress": progress,
+        "blockers": blockers,
+    }
+    row["evidence_digest"] = sha256_text(
+        json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    )
+    return row
+
+
+def compute_pretranslation_milestones(
+    audit: dict[str, Any],
+    contract: dict[str, Any],
+    volume_plan: dict[str, Any],
+    *,
+    pilot_report: dict[str, Any] | None = None,
+    style_report: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    gate_document = load_json(GATE_PATH)
+    decisions = validate_editorial_decisions(gate_document)
+    locks = validate_gate_artifact_locks(gate_document, decisions)
+    definitions = {
+        milestone["milestone_id"]: milestone for milestone in contract["milestones"]
+    }
+    rows: dict[str, dict[str, Any]] = {}
+    expected = load_config()["expected_structure"]
+    foundation_checks = {
+        "milestone_contract_valid": True,
+        "translation_volume_plan_valid": bool(volume_plan.get("valid")),
+        "baseline_verified": audit["source"]["sha256"]
+        == load_config()["expected_source"]["sha256"],
+        "volume_count_verified": audit["structure"]["volumes"] == expected["volumes"],
+        "source_unit_count_verified": audit["structure"]["source_units"]
+        == expected["source_units"],
+        "structure_coverage_verified": not audit["structure"]["coverage"][
+            "missing_declared_numbers_after_range_expansion"
+        ],
+        "expected_repeated_numbers_only": audit["structure"]["coverage"][
+            "repeated_declared_numbers_after_range_expansion"
+        ]
+        == expected["repeated_declared_numbers"],
+        "critical_text_clean": bool(
+            audit["critical"]["quote_balance"] == 0
+            and not any(audit["critical"]["unicode_anomalies"].values())
+            and audit["critical"]["body_lines_with_four_ascii_spaces"] == 0
+        ),
+        "search_index_verified": audit.get("search_index", {}).get("valid", False),
+        "termbase_valid": audit.get("termbase", {}).get("valid", False),
+    }
+    rows["M0"] = _milestone_row(
+        definitions["M0"],
+        machine_checks=foundation_checks,
+        progress={
+            "current": sum(foundation_checks.values()),
+            "total": len(foundation_checks),
+            "unit": "foundation checks",
+        },
+        dependency_rows=rows,
+        decisions=decisions,
+        artifact_locks=locks,
+        has_work=True,
+    )
+    alignment = audit.get("chinese_alignment", {})
+    rows["M1"] = _milestone_row(
+        definitions["M1"],
+        machine_checks={
+            "ledger_valid": bool(alignment.get("valid")),
+            "all_scopes_final": bool(alignment.get("complete_for_translation")),
+        },
+        progress={
+            "current": int(alignment.get("final_scope_count", 0)),
+            "total": int(alignment.get("scope_total", 0)),
+            "unit": "Chinese review scopes",
+        },
+        dependency_rows=rows,
+        decisions=decisions,
+        artifact_locks=locks,
+        has_work=bool(alignment.get("reviewed_scope_count", 0)),
+    )
+    nomenclature = audit.get("nomenclature", {})
+    coverage = nomenclature.get("inventory_coverage", {})
+    rows["M2"] = _milestone_row(
+        definitions["M2"],
+        machine_checks={
+            "nomenclature_ledger_valid": bool(nomenclature.get("valid")),
+            "whole_corpus_inventory_complete": bool(coverage.get("complete")),
+            "chinese_research_complete": bool(
+                nomenclature.get("chinese_research_complete")
+            ),
+            "chinese_stage_snapshot_valid": bool(
+                audit.get("m2_nomenclature_snapshot", {}).get("valid")
+            ),
+            "chinese_stage_snapshot_captured": bool(
+                audit.get("m2_nomenclature_snapshot", {}).get("complete")
+            ),
+        },
+        progress={
+            "current": int(coverage.get("final_scope_count", 0)),
+            "total": int(coverage.get("scope_total", 0)),
+            "unit": "N0 inventory scopes",
+        },
+        dependency_rows=rows,
+        decisions=decisions,
+        artifact_locks=locks,
+        has_work=bool(
+            coverage.get("reviewed_scope_count", 0)
+            or audit.get("m2_nomenclature_snapshot", {}).get("has_work")
+        ),
+    )
+    rows["M3"] = _milestone_row(
+        definitions["M3"],
+        machine_checks={
+            "nomenclature_ledger_valid": bool(nomenclature.get("valid")),
+            "english_naming_complete": bool(nomenclature.get("english_naming_complete")),
+        },
+        progress={
+            "current": int(nomenclature.get("approved_renderings", 0)),
+            "total": int(nomenclature.get("active_item_count", 0)),
+            "unit": "approved English renderings",
+        },
+        dependency_rows=rows,
+        decisions=decisions,
+        artifact_locks=locks,
+        has_work=bool(nomenclature.get("english_work_started")),
+    )
+    if pilot_report is not None and style_report is not None:
+        rows["M4"] = _milestone_row(
+            definitions["M4"],
+            machine_checks={
+                "pilot_record_valid": bool(pilot_report.get("valid")),
+                "pilot_matrix_complete": bool(pilot_report.get("complete")),
+                "style_freeze_valid": bool(style_report.get("valid")),
+                "style_freeze_complete": bool(style_report.get("complete")),
+            },
+            progress={
+                "current": len(pilot_report.get("approved_categories", [])),
+                "total": len(PILOT_REQUIRED_CATEGORIES),
+                "unit": "approved pilot categories",
+            },
+            dependency_rows=rows,
+            decisions=decisions,
+            artifact_locks=locks,
+            has_work=bool(pilot_report.get("has_work") or style_report.get("has_work")),
+        )
+    return {"rows": rows, "decisions": decisions, "artifact_locks": locks}
+
+
+def evaluate_milestones(
+    audit: dict[str, Any],
+    corpus: Corpus,
+    contract: dict[str, Any],
+    volume_plan: dict[str, Any],
+    pretranslation: dict[str, Any],
+    *,
+    input_fingerprint: str,
+) -> dict[str, Any]:
+    rows = dict(pretranslation["rows"])
+    if "M4" not in rows:
+        raise PipelineError("M4 cannot be evaluated without pilot and style reports")
+    definitions = {
+        milestone["milestone_id"]: milestone for milestone in contract["milestones"]
+    }
+    delivery = validate_delivery_gate()
+    decisions = {**pretranslation["decisions"], **delivery["decisions"]}
+    locks = {
+        "verified": {
+            **pretranslation["artifact_locks"]["verified"],
+            **delivery["artifact_locks"]["verified"],
+        },
+        "states": {
+            **pretranslation["artifact_locks"]["states"],
+            **delivery["artifact_locks"]["states"],
+        },
+    }
+    translation_report = audit["translation_qa"]
+    translation_issues = audit.get("translation_issues", {})
+    metadata = translation_report.get("metadata", {})
+    volume_rollup = build_translation_volume_rollup(
+        corpus, translation_report, volume_plan
+    )
+    totals = volume_rollup["totals"]
+    snapshot = translation_snapshot_sha256()
+    draft_machine_facts = _stage_machine_facts(
+        quality_profile="full-draft-v1",
+        corpus=corpus,
+        translation_report=translation_report,
+        metadata_report=metadata,
+        translation_issues=translation_issues,
+    )
+    m5_historical = bool(
+        delivery["decisions"]["full_draft_accepted"]
+        and delivery["artifact_locks"]["verified"]["full_draft_accepted"]
+    )
+    m5_snapshot = validate_target_stage_snapshot(
+        M5_TARGET_SNAPSHOT_PATH,
+        milestone_id="M5",
+        quality_profile="full-draft-v1",
+        corpus=corpus,
+        critical_sha256=audit["critical"]["sha256"],
+        upstream_acceptance_digest=rows["M4"]["evidence_digest"],
+        current_machine_facts=draft_machine_facts,
+        historical_acceptance=m5_historical,
+    )
+    draft_effective_facts = (
+        m5_snapshot.get("machine_facts", {})
+        if m5_historical
+        else draft_machine_facts
+    )
+    draft_evidence_complete = bool(
+        all(draft_effective_facts.values()) and m5_snapshot["complete"]
+    )
+    full_draft_approval = validate_delivery_approval(
+        FULL_DRAFT_APPROVAL_PATH,
+        entry_authorized=rows["M4"]["state"] == "accepted",
+        machine_evidence_complete=draft_evidence_complete,
+        critical_sha256=audit["critical"]["sha256"],
+        translation_snapshot=m5_snapshot.get("translation_snapshot_sha256"),
+        historical_acceptance=m5_historical,
+    )
+    rows["M5"] = _milestone_row(
+        definitions["M5"],
+        machine_checks={
+            **draft_effective_facts,
+            "full_draft_snapshot_valid": bool(m5_snapshot.get("complete")),
+            "full_draft_approval_valid": bool(full_draft_approval.get("complete")),
+        },
+        progress={
+            "current": totals["draft_complete_units"],
+            "total": len(corpus.units),
+            "unit": "complete source-unit drafts",
+        },
+        dependency_rows=rows,
+        decisions=decisions,
+        artifact_locks=locks,
+        has_work=bool(
+            translation_report.get("translation_files")
+            or metadata.get("present")
+            or m5_snapshot.get("has_work")
+            or full_draft_approval.get("has_work")
+        ),
+    )
+    bilingual_machine_facts = _stage_machine_facts(
+        quality_profile="bilingual-approved-v1",
+        corpus=corpus,
+        translation_report=translation_report,
+        metadata_report=metadata,
+        translation_issues=translation_issues,
+    )
+    m6_historical = bool(
+        delivery["decisions"]["bilingual_edit_approved"]
+        and delivery["artifact_locks"]["verified"]["bilingual_edit_approved"]
+    )
+    m6_snapshot = validate_target_stage_snapshot(
+        M6_TARGET_SNAPSHOT_PATH,
+        milestone_id="M6",
+        quality_profile="bilingual-approved-v1",
+        corpus=corpus,
+        critical_sha256=audit["critical"]["sha256"],
+        upstream_acceptance_digest=rows["M5"]["evidence_digest"],
+        current_machine_facts=bilingual_machine_facts,
+        historical_acceptance=m6_historical,
+    )
+    bilingual_effective_facts = (
+        m6_snapshot.get("machine_facts", {})
+        if m6_historical
+        else bilingual_machine_facts
+    )
+    bilingual_evidence_complete = bool(
+        all(bilingual_effective_facts.values()) and m6_snapshot["complete"]
+    )
+    bilingual_approval = validate_delivery_approval(
+        BILINGUAL_EDIT_APPROVAL_PATH,
+        entry_authorized=rows["M5"]["state"] == "accepted",
+        machine_evidence_complete=bilingual_evidence_complete,
+        critical_sha256=audit["critical"]["sha256"],
+        translation_snapshot=m6_snapshot.get("translation_snapshot_sha256"),
+        historical_acceptance=m6_historical,
+    )
+    rows["M6"] = _milestone_row(
+        definitions["M6"],
+        machine_checks={
+            **bilingual_effective_facts,
+            "bilingual_target_snapshot_valid": bool(m6_snapshot.get("complete")),
+            "bilingual_edit_approval_valid": bool(bilingual_approval.get("complete")),
+        },
+        progress={
+            "current": totals["approved_units"],
+            "total": len(corpus.units),
+            "unit": "approved source units",
+        },
+        dependency_rows=rows,
+        decisions=decisions,
+        artifact_locks=locks,
+        has_work=bool(
+            totals["review_complete_units"]
+            or m6_snapshot.get("has_work")
+            or bilingual_approval.get("has_work")
+        ),
+    )
+    master_artifacts = validate_local_master_artifacts(
+        corpus=corpus,
+        entry_authorized=rows["M6"]["state"] == "accepted",
+        critical_sha256=audit["critical"]["sha256"],
+        translation_snapshot=snapshot,
+        translation_issues=translation_issues,
+    )
+    m7_current_target_checks = {
+        "current_translation_qa_valid": bool(translation_report.get("valid")),
+        "current_source_units_approved": totals["approved_units"]
+        == len(corpus.units),
+        "current_metadata_approved": bool(
+            metadata.get("present")
+            and metadata.get("status") == "approved"
+            and metadata.get("complete_source_coverage")
+            and metadata.get("empty_english_segments") == 0
+            and metadata.get("translator_editor_distinct")
+        ),
+        "translation_issue_ledger_valid": bool(translation_issues.get("valid")),
+        "no_unresolved_high_severity_target_text_blockers": (
+            translation_issues.get("unresolved_high_severity_count") == 0
+        ),
+    }
+    master_approval = validate_delivery_approval(
+        BOOK_MASTER_APPROVAL_PATH,
+        entry_authorized=rows["M6"]["state"] == "accepted",
+        machine_evidence_complete=bool(
+            rows["M6"]["state"] == "accepted"
+            and all(m7_current_target_checks.values())
+            and master_artifacts["complete"]
+        ),
+        critical_sha256=audit["critical"]["sha256"],
+        translation_snapshot=snapshot,
+    )
+    rows["M7"] = _milestone_row(
+        definitions["M7"],
+        machine_checks={
+            "bilingual_edit_accepted": rows["M6"]["state"] == "accepted",
+            **m7_current_target_checks,
+            "local_master_artifacts_valid": bool(master_artifacts.get("complete")),
+            "local_master_approval_valid": bool(master_approval.get("complete")),
+        },
+        progress={
+            "current": int(master_artifacts.get("checks_passed", 0)),
+            "total": int(master_artifacts.get("checks_total", 5)),
+            "unit": "final master QA checks",
+        },
+        dependency_rows=rows,
+        decisions=decisions,
+        artifact_locks=locks,
+        has_work=bool(master_approval.get("has_work")),
+    )
+    ordered_rows = [rows[milestone_id] for milestone_id in MILESTONE_IDS]
+    report = {
+        "schema_version": 1,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "plan_id": contract["plan_id"],
+        "contract_sha256": sha256_bytes(MILESTONE_CONTRACT_PATH.read_bytes()),
+        "input_fingerprint": input_fingerprint,
+        "source_sha256": audit["source"]["sha256"],
+        "critical_sha256": audit["critical"]["sha256"],
+        "translation_snapshot_sha256": snapshot,
+        "formal_translation_entry_authorized": rows["M4"]["state"] == "accepted",
+        "project_complete": rows["M7"]["state"] == "accepted",
+        "milestones": ordered_rows,
+        "volume_checkpoints": volume_rollup,
+        "delivery_approvals": {
+            "full_draft": full_draft_approval,
+            "full_draft_snapshot": m5_snapshot,
+            "bilingual_edit": bilingual_approval,
+            "bilingual_edit_snapshot": m6_snapshot,
+            "local_master": master_approval,
+            "local_master_artifacts": master_artifacts,
+        },
+    }
+    report["evidence_digest"] = sha256_text(
+        json.dumps(
+            {key: value for key, value in report.items() if key != "generated_at"},
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+    )
+    return report
+
+
+def milestones_markdown(report: dict[str, Any]) -> str:
+    lines = [
+        "# 项目里程碑状态",
+        "",
+        f"正式全文翻译放行：{'是' if report['formal_translation_entry_authorized'] else '否'}。",
+        f"本地主母版完成：{'是' if report['project_complete'] else '否'}。",
+        "",
+        "| 里程碑 | 状态 | 进度 | 证据锁 |",
+        "|---|---|---:|---|",
+    ]
+    for row in report["milestones"]:
+        progress = row["progress"]
+        lines.append(
+            f"| {row['milestone_id']} {row['title_zh']} | `{row['state']}` | "
+            f"{progress['current']:,}/{progress['total']:,} {progress['unit']} | "
+            f"`{row['lock_state']}` |"
+        )
+    lines.extend(
+        [
+            "",
+            "`not_started` 表示上游已满足但尚无工作记录；`blocked` 表示上游尚未接受；"
+            "`awaiting_acceptance` 表示机器退出条件已满足而人工决定尚未签署；"
+            "`stale` 表示曾作出决定但证据、依赖或机器条件已经失效。",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def evaluate_gate(
+    audit: dict[str, Any],
+    pretranslation: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     gate_document = load_json(GATE_PATH)
     decisions = validate_editorial_decisions(gate_document)
     artifact_locks = validate_gate_artifact_locks(gate_document, decisions)
@@ -4839,11 +7733,30 @@ def evaluate_gate(audit: dict[str, Any]) -> dict[str, Any]:
         "chinese_nomenclature_research_complete": audit.get(
             "nomenclature", {}
         ).get("chinese_research_complete", False),
+        "chinese_nomenclature_snapshot_valid": audit.get(
+            "m2_nomenclature_snapshot", {}
+        ).get("valid", False),
+        "chinese_nomenclature_snapshot_captured": audit.get(
+            "m2_nomenclature_snapshot", {}
+        ).get("complete", False),
         "english_naming_system_complete": audit.get("nomenclature", {}).get(
             "english_naming_complete", False
         ),
-        "translation_alignment_valid": audit.get("translation_qa", {}).get(
+        "milestone_contract_valid": audit.get("milestone_contract", {}).get(
             "valid", False
+        ),
+        "translation_volume_plan_valid": audit.get(
+            "translation_volume_plan", {}
+        ).get("valid", False),
+        "representative_pilot_valid": audit.get("pilot_approval", {}).get(
+            "valid", False
+        ),
+        "representative_pilot_complete": audit.get("pilot_approval", {}).get(
+            "complete", False
+        ),
+        "style_freeze_valid": audit.get("style_freeze", {}).get("valid", False),
+        "style_freeze_complete": audit.get("style_freeze", {}).get(
+            "complete", False
         ),
     }
     blockers = [name for name, passed in machine_checks.items() if not passed]
@@ -4853,9 +7766,23 @@ def evaluate_gate(audit: dict[str, Any]) -> dict[str, Any]:
         for name, passed in artifact_locks["verified"].items()
         if decisions[name] and not passed
     )
+    milestone_m4_state = (
+        pretranslation.get("rows", {}).get("M4", {}).get("state")
+        if pretranslation is not None
+        else None
+    )
+    ready = (
+        milestone_m4_state == "accepted" and not blockers
+        if milestone_m4_state is not None
+        else not blockers
+    )
+    if milestone_m4_state is not None and not ready:
+        blockers.append(f"milestone:M4:{milestone_m4_state}")
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "ready_for_full_translation": not blockers,
+        "ready_for_full_translation": ready,
+        "formal_entry_milestone": "M4",
+        "formal_entry_milestone_state": milestone_m4_state,
         "machine_checks": machine_checks,
         "editorial_decisions": decisions,
         "artifact_locks": artifact_locks,
@@ -4902,13 +7829,28 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         audit["critical"]["sha256"],
     )
     audit["nomenclature"] = nomenclature_report
-    audit["translation_qa"] = validate_translation_units(corpus)
-    metadata_source = build_metadata_source(corpus)
-    metadata_qa = validate_metadata_translation(metadata_source)
-    audit["translation_qa"]["metadata"] = metadata_qa
-    audit["translation_qa"]["valid"] = (
-        audit["translation_qa"]["valid"] and metadata_qa["valid"]
+    audit["m2_nomenclature_snapshot"] = validate_m2_nomenclature_snapshot(
+        nomenclature_report,
+        audit["critical"]["sha256"],
     )
+    milestone_contract = validate_milestone_contract()
+    volume_plan = validate_translation_volume_plan(corpus)
+    if not volume_plan["valid"]:
+        raise PipelineError(
+            "Translation volume plan validation failed: "
+            + "; ".join(volume_plan["errors"][:5])
+        )
+    audit["milestone_contract"] = {
+        "valid": True,
+        "plan_id": milestone_contract["plan_id"],
+        "sha256": sha256_bytes(MILESTONE_CONTRACT_PATH.read_bytes()),
+    }
+    audit["translation_volume_plan"] = {
+        "valid": True,
+        "rows": len(volume_plan["rows"]),
+        "sha256": sha256_bytes(TRANSLATION_VOLUME_PLAN_PATH.read_bytes()),
+    }
+    metadata_source = build_metadata_source(corpus)
     atomic_write_bytes(build_dir / "zh-critical.txt", critical_bytes)
     write_jsonl(build_dir / "manifests" / "volumes.jsonl", (asdict(v) for v in corpus.volumes))
     write_jsonl(
@@ -4931,6 +7873,10 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
     atomic_write_text(
         build_dir / "manifests" / "nomenclature-seed-obligations.tsv",
         nomenclature_seed_template(nomenclature_report),
+    )
+    atomic_write_text(
+        build_dir / "manifests" / "n0-inventory-template.tsv",
+        n0_inventory_template({"scopes": chinese_alignment_scopes(corpus)}),
     )
     write_jsonl(build_dir / "manifests" / "patch-log.jsonl", patch_log)
     expected_search_documents = (
@@ -4958,10 +7904,85 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         raise PipelineError(
             f"New search index failed verification: {audit['search_index']['errors']}"
         )
+    pretranslation = compute_pretranslation_milestones(
+        audit,
+        milestone_contract,
+        volume_plan,
+    )
+    m1_accepted = pretranslation["rows"]["M1"]["state"] == "accepted"
+    m2_accepted = pretranslation["rows"]["M2"]["state"] == "accepted"
+    if nomenclature_report.get("english_work_started") and not (
+        m1_accepted and m2_accepted
+    ):
+        stage_error = (
+            "English N2-N4 records are forbidden until both M1 Chinese alignment "
+            "and M2 Chinese nomenclature research are accepted"
+        )
+        if stage_error not in nomenclature_report["errors"]:
+            nomenclature_report["errors"].append(stage_error)
+        nomenclature_report["valid"] = False
+        nomenclature_report["english_naming_complete"] = False
+        audit["nomenclature"] = nomenclature_report
+        pretranslation = compute_pretranslation_milestones(
+            audit,
+            milestone_contract,
+            volume_plan,
+        )
+    pilot_entry_authorized = (
+        pretranslation["rows"]["M3"]["state"] == "accepted"
+    )
+    pilot_report = validate_pilot_approval(
+        corpus,
+        audit["critical"]["sha256"],
+        entry_authorized=pilot_entry_authorized,
+    )
+    style_report = validate_style_freeze(
+        entry_authorized=pilot_entry_authorized,
+        pilot_report=pilot_report,
+    )
+    audit["pilot_approval"] = pilot_report
+    audit["style_freeze"] = style_report
+    pretranslation = compute_pretranslation_milestones(
+        audit,
+        milestone_contract,
+        volume_plan,
+        pilot_report=pilot_report,
+        style_report=style_report,
+    )
+    formal_entry_authorized = (
+        pretranslation["rows"]["M4"]["state"] == "accepted"
+    )
+    audit["translation_qa"] = validate_translation_units(
+        corpus,
+        pilot_entry_authorized=pilot_entry_authorized,
+        formal_entry_authorized=formal_entry_authorized,
+    )
+    metadata_qa = validate_metadata_translation(
+        metadata_source,
+        pilot_entry_authorized=pilot_entry_authorized,
+        formal_entry_authorized=formal_entry_authorized,
+    )
+    audit["translation_qa"]["metadata"] = metadata_qa
+    audit["translation_qa"]["valid"] = (
+        audit["translation_qa"]["valid"] and metadata_qa["valid"]
+    )
+    audit["translation_issues"] = validate_translation_issues(corpus)
+    milestone_report = evaluate_milestones(
+        audit,
+        corpus,
+        milestone_contract,
+        volume_plan,
+        pretranslation,
+        input_fingerprint=input_fingerprint,
+    )
     write_json(build_dir / "reports" / "source-audit.json", audit)
     write_json(build_dir / "reports" / "termbase-audit.json", termbase_report)
     write_json(
         build_dir / "reports" / "translation-qa.json", audit["translation_qa"]
+    )
+    write_json(
+        build_dir / "reports" / "translation-issues-qa.json",
+        audit["translation_issues"],
     )
     write_json(
         build_dir / "reports" / "chinese-alignment-qa.json",
@@ -4986,7 +8007,12 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         build_dir / "reports" / "nomenclature-qa.md",
         nomenclature_markdown(nomenclature_report),
     )
-    gate = evaluate_gate(audit)
+    write_json(build_dir / "reports" / "milestones.json", milestone_report)
+    atomic_write_text(
+        build_dir / "reports" / "milestones.md",
+        milestones_markdown(milestone_report),
+    )
+    gate = evaluate_gate(audit, pretranslation)
     write_json(build_dir / "reports" / "pretranslation-gate.json", gate)
     run_manifest = {
         "generated_at": audit["generated_at"],
@@ -5010,6 +8036,14 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         ],
         "english_naming_complete": nomenclature_report["english_naming_complete"],
         "gate_ready": gate["ready_for_full_translation"],
+        "formal_translation_entry_authorized": milestone_report[
+            "formal_translation_entry_authorized"
+        ],
+        "project_complete": milestone_report["project_complete"],
+        "milestone_states": {
+            row["milestone_id"]: row["state"]
+            for row in milestone_report["milestones"]
+        },
         "input_fingerprint": input_fingerprint,
         "source_audit_sha256": sha256_bytes(
             (build_dir / "reports" / "source-audit.json").read_bytes()
@@ -5022,6 +8056,18 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         ),
         "nomenclature_audit_sha256": sha256_bytes(
             (build_dir / "reports" / "nomenclature-qa.json").read_bytes()
+        ),
+        "translation_qa_sha256": sha256_bytes(
+            (build_dir / "reports" / "translation-qa.json").read_bytes()
+        ),
+        "translation_issues_qa_sha256": sha256_bytes(
+            (build_dir / "reports" / "translation-issues-qa.json").read_bytes()
+        ),
+        "pretranslation_gate_sha256": sha256_bytes(
+            (build_dir / "reports" / "pretranslation-gate.json").read_bytes()
+        ),
+        "milestones_report_sha256": sha256_bytes(
+            (build_dir / "reports" / "milestones.json").read_bytes()
         ),
     }
     write_json(build_dir / "runs" / "latest.json", run_manifest)
@@ -5117,6 +8163,51 @@ def command_doctor(_: argparse.Namespace) -> int:
         checks.append(("nomenclature-ledgers", nomenclature_report["valid"], detail))
     except Exception as exc:
         checks.append(("nomenclature-ledgers", False, str(exc)))
+    try:
+        if doctor_corpus is None:
+            raise PipelineError("corpus unavailable because an earlier source check failed")
+        contract = validate_milestone_contract()
+        volume_plan = validate_translation_volume_plan(doctor_corpus)
+        if not volume_plan["valid"]:
+            raise PipelineError("; ".join(volume_plan["errors"][:3]))
+        critical_text = "\r\n".join(record.text for record in records) + "\r\n"
+        critical_sha256 = sha256_bytes(critical_text.encode("utf-8"))
+        pilot = validate_pilot_approval(
+            doctor_corpus,
+            critical_sha256,
+            entry_authorized=False,
+        )
+        style = validate_style_freeze(
+            entry_authorized=False,
+            pilot_report=pilot,
+        )
+        delivery = validate_delivery_gate()
+        if not pilot["valid"] or not style["valid"]:
+            raise PipelineError("pilot/style control documents are invalid")
+        checks.append(
+            (
+                "milestone-controls",
+                True,
+                f"{contract['plan_id']} / {len(volume_plan['rows'])} volume checkpoints / "
+                f"delivery decisions {len(delivery['decisions'])}",
+            )
+        )
+    except Exception as exc:
+        checks.append(("milestone-controls", False, str(exc)))
+    try:
+        if doctor_corpus is None:
+            raise PipelineError("corpus unavailable because an earlier source check failed")
+        target_issues = validate_translation_issues(doctor_corpus)
+        checks.append(
+            (
+                "translation-issue-ledger",
+                target_issues["valid"],
+                f"{target_issues['issue_count']} total / "
+                f"{target_issues['unresolved_high_severity_count']} unresolved high severity",
+            )
+        )
+    except Exception as exc:
+        checks.append(("translation-issue-ledger", False, str(exc)))
     try:
         connection = sqlite3.connect(":memory:")
         fts5 = bool(
@@ -5229,16 +8320,12 @@ def command_search(args: argparse.Namespace) -> int:
 
 def command_gate(_: argparse.Namespace) -> int:
     config = load_config()
-    report_path = ROOT / config["build_dir"] / "reports" / "source-audit.json"
+    gate_path = ROOT / config["build_dir"] / "reports" / "pretranslation-gate.json"
     if build_is_fresh(config):
-        audit = load_json(report_path)
+        gate = load_json(gate_path)
     else:
-        audit, _ = run_build(quiet=True)
-    gate = evaluate_gate(audit)
-    write_json(
-        ROOT / config["build_dir"] / "reports" / "pretranslation-gate.json",
-        gate,
-    )
+        run_build(quiet=True)
+        gate = load_json(gate_path)
     print("READY" if gate["ready_for_full_translation"] else "NOT READY")
     for blocker in gate["blockers"]:
         print(f"- {blocker}")
@@ -5310,6 +8397,205 @@ def command_nomenclature_qa(_: argparse.Namespace) -> int:
     return 0 if report["english_naming_complete"] else 1
 
 
+def command_milestones(_: argparse.Namespace) -> int:
+    config = load_config()
+    report_path = ROOT / config["build_dir"] / "reports" / "milestones.json"
+    if not build_is_fresh(config):
+        run_build(quiet=True)
+    report = load_json(report_path)
+    print(milestones_markdown(report))
+    return 0
+
+
+def _write_deterministic_target_archive(
+    archive_path: Path, entries: Sequence[dict[str, Any]]
+) -> None:
+    archive_path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix=f".{archive_path.name}.", suffix=".tmp", dir=archive_path.parent
+    )
+    os.close(descriptor)
+    temporary_path = Path(temporary_name)
+    try:
+        with zipfile.ZipFile(
+            temporary_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
+        ) as archive:
+            for row in sorted(entries, key=lambda value: str(value["path"])):
+                relative = str(row["path"])
+                source_path = ROOT / relative
+                if not source_path.exists():
+                    raise PipelineError(
+                        f"cannot freeze a target stage with missing file: {relative}"
+                    )
+                info = zipfile.ZipInfo(relative, date_time=(1980, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, source_path.read_bytes())
+        os.replace(temporary_path, archive_path)
+    except Exception:
+        try:
+            temporary_path.unlink()
+        except FileNotFoundError:
+            pass
+        raise
+
+
+def command_freeze_stage(args: argparse.Namespace) -> int:
+    audit, corpus = run_build(quiet=True)
+    stage = args.stage.upper()
+    report = load_json(ROOT / "build" / "reports" / "milestones.json")
+    rows = {row["milestone_id"]: row for row in report["milestones"]}
+    delivery = validate_delivery_gate()
+    if stage == "M5":
+        decision_name = "full_draft_accepted"
+        prerequisite = "M4"
+        quality_profile = "full-draft-v1"
+        snapshot_path = M5_TARGET_SNAPSHOT_PATH
+        archive_path = M5_TARGET_ARCHIVE_PATH
+    else:
+        decision_name = "bilingual_edit_approved"
+        prerequisite = "M5"
+        quality_profile = "bilingual-approved-v1"
+        snapshot_path = M6_TARGET_SNAPSHOT_PATH
+        archive_path = M6_TARGET_ARCHIVE_PATH
+    if delivery["decisions"][decision_name]:
+        raise PipelineError(
+            f"{stage} is already editorially accepted; its historical receipt cannot be regenerated"
+        )
+    if rows[prerequisite]["state"] != "accepted":
+        raise PipelineError(f"{stage} cannot freeze before {prerequisite} is accepted")
+    translation_report = audit["translation_qa"]
+    metadata_report = translation_report.get("metadata", {})
+    issue_report = audit["translation_issues"]
+    machine_facts = _stage_machine_facts(
+        quality_profile=quality_profile,
+        corpus=corpus,
+        translation_report=translation_report,
+        metadata_report=metadata_report,
+        translation_issues=issue_report,
+    )
+    if not all(machine_facts.values()):
+        failed = [name for name, passed in machine_facts.items() if not passed]
+        raise PipelineError(f"{stage} quality profile is incomplete: {failed}")
+    entries = _target_tree_entries(corpus)
+    if any(row["sha256"] is None for row in entries):
+        raise PipelineError(f"{stage} target tree contains missing files")
+    _write_deterministic_target_archive(archive_path, entries)
+    snapshot_document = {
+        "schema_version": 1,
+        "milestone_id": stage,
+        "quality_profile": quality_profile,
+        "status": "frozen",
+        "source_critical_sha256": audit["critical"]["sha256"],
+        "upstream_acceptance_digest": rows[prerequisite]["evidence_digest"],
+        "translation_snapshot_sha256": _target_tree_digest(entries),
+        "archive_path": archive_path.relative_to(ROOT).as_posix(),
+        "archive_sha256": sha256_bytes(archive_path.read_bytes()),
+        "file_count": len(entries),
+        "files": sorted(entries, key=lambda row: str(row["path"])),
+        "machine_facts": machine_facts,
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "notes": f"Reproducible {stage} target-stage archive awaiting human acceptance.",
+    }
+    write_json(snapshot_path, snapshot_document)
+    validated = validate_target_stage_snapshot(
+        snapshot_path,
+        milestone_id=stage,
+        quality_profile=quality_profile,
+        corpus=corpus,
+        critical_sha256=audit["critical"]["sha256"],
+        upstream_acceptance_digest=rows[prerequisite]["evidence_digest"],
+        current_machine_facts=machine_facts,
+        historical_acceptance=False,
+    )
+    if not validated["complete"]:
+        raise PipelineError(
+            f"generated {stage} receipt failed validation: {validated['errors'][:3]}"
+        )
+    print(
+        f"{stage} stage frozen: {len(entries)} files / "
+        f"archive SHA-256 {snapshot_document['archive_sha256']}"
+    )
+    print("The approval record, editorial decision, and all required artifact locks remain separate human acceptance steps.")
+    return 0
+
+
+def command_master(_: argparse.Namespace) -> int:
+    audit, corpus = run_build(quiet=True)
+    milestone_report = load_json(ROOT / "build" / "reports" / "milestones.json")
+    rows = {row["milestone_id"]: row for row in milestone_report["milestones"]}
+    if rows["M6"]["state"] != "accepted":
+        raise PipelineError("local master generation requires accepted M6")
+    delivery = validate_delivery_gate()
+    if delivery["decisions"]["local_master_accepted"]:
+        raise PipelineError("the accepted local master cannot be regenerated in place")
+    translation_report = audit["translation_qa"]
+    metadata = translation_report.get("metadata", {})
+    issue_report = audit["translation_issues"]
+    current_checks = {
+        "translation_qa_valid": bool(translation_report.get("valid")),
+        "all_source_units_approved": sum(
+            row.get("status") == "approved"
+            and row.get("complete_source_coverage")
+            and row.get("empty_english_segments") == 0
+            for row in translation_report.get("files", [])
+        )
+        == len(corpus.units),
+        "metadata_approved": bool(
+            metadata.get("present")
+            and metadata.get("status") == "approved"
+            and metadata.get("complete_source_coverage")
+            and metadata.get("empty_english_segments") == 0
+            and metadata.get("translator_editor_distinct")
+        ),
+        "translation_issue_ledger_valid": bool(issue_report.get("valid")),
+        "no_unresolved_high_severity_target_text_blockers": (
+            issue_report.get("unresolved_high_severity_count") == 0
+        ),
+    }
+    if not all(current_checks.values()):
+        failed = [name for name, passed in current_checks.items() if not passed]
+        raise PipelineError(f"current target is not ready for master rendering: {failed}")
+    target_snapshot = translation_snapshot_sha256()
+    artifacts = build_expected_master_artifacts(
+        corpus,
+        critical_sha256=audit["critical"]["sha256"],
+        translation_snapshot=target_snapshot,
+    )
+    for relative, data in artifacts.items():
+        atomic_write_bytes(ROOT / relative, data)
+    master_root = ROOT / "build" / "master"
+    files = [
+        {
+            "path": path.relative_to(ROOT).as_posix(),
+            "sha256": sha256_bytes(path.read_bytes()),
+        }
+        for path in sorted(master_root.rglob("*"))
+        if path.is_file()
+    ]
+    checksum_document = {
+        "schema_version": 1,
+        "status": "frozen",
+        "source_critical_sha256": audit["critical"]["sha256"],
+        "translation_snapshot_sha256": target_snapshot,
+        "files": files,
+        "tree_sha256": sha256_text(
+            json.dumps(
+                files,
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+            )
+        ),
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "notes": "Deterministically rendered local master awaiting final QA and human acceptance.",
+    }
+    write_json(LOCAL_MASTER_CHECKSUMS_PATH, checksum_document)
+    print(f"Local master rendered: {len(files)} checksummed files")
+    print("Final QA, two-person book-master approval, decision, and artifact locks remain required for M7 acceptance.")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Prepare, audit, align, and search the immutable Chinese novel source."
@@ -5341,6 +8627,22 @@ def build_parser() -> argparse.ArgumentParser:
         help="Validate Chinese provenance research and later English naming design",
     )
     nomenclature_qa.set_defaults(func=command_nomenclature_qa)
+    milestones = subparsers.add_parser(
+        "milestones",
+        help="Show computed project milestone states and evidence progress",
+    )
+    milestones.set_defaults(func=command_milestones)
+    freeze_stage = subparsers.add_parser(
+        "freeze-stage",
+        help="Capture a replayable M5 or M6 target-stage archive before acceptance",
+    )
+    freeze_stage.add_argument("stage", choices=("M5", "M6", "m5", "m6"))
+    freeze_stage.set_defaults(func=command_freeze_stage)
+    master = subparsers.add_parser(
+        "master",
+        help="Render the canonical local master from an accepted M6 target tree",
+    )
+    master.set_defaults(func=command_master)
     return parser
 
 

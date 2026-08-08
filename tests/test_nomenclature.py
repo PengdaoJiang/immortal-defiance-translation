@@ -166,6 +166,7 @@ class NomenclatureTests(unittest.TestCase):
         tables: dict[str, list[dict[str, str]]] | None = None,
         use_production_seeds: bool = False,
         research_sources_text: str | None = None,
+        complete_inventory_coverage: bool = False,
     ) -> dict[str, object]:
         table_rows = tables or {}
         with tempfile.TemporaryDirectory(
@@ -189,6 +190,37 @@ class NomenclatureTests(unittest.TestCase):
                     "\n".join(lines) + "\n",
                     encoding="utf-8",
                 )
+            coverage_lines = ["\t".join(pipeline.N0_INVENTORY_HEADER)]
+            if complete_inventory_coverage:
+                items_by_scope: dict[str, list[str]] = {}
+                for item in table_rows.get("items", []):
+                    if item.get("research_status") != "deprecated":
+                        items_by_scope.setdefault(item["first_source_unit"], []).append(
+                            item["item_id"]
+                        )
+                for scope in pipeline.chinese_alignment_scopes(self.corpus):
+                    item_ids = sorted(items_by_scope.get(scope["scope_id"], []))
+                    row = {
+                        "scope_id": scope["scope_id"],
+                        "kind": scope["kind"],
+                        "volume_id": scope["volume_id"],
+                        "inventory_status": (
+                            "inventoried" if item_ids else "no-new-items"
+                        ),
+                        "source_critical_sha256": scope["source_critical_sha256"],
+                        "reviewer": "Reviewer A",
+                        "editor": "Editor B",
+                        "updated_at": "2026-08-08T00:00:00+08:00",
+                        "item_ids": ";".join(item_ids),
+                        "notes": "complete synthetic census",
+                    }
+                    coverage_lines.append(
+                        "\t".join(row[field] for field in pipeline.N0_INVENTORY_HEADER)
+                    )
+            (nomenclature_dir / "n0-inventory-coverage.tsv").write_text(
+                "\n".join(coverage_lines) + "\n",
+                encoding="utf-8",
+            )
             with (
                 mock.patch.object(pipeline, "NOMENCLATURE_DIR", nomenclature_dir),
                 mock.patch.object(
@@ -308,7 +340,11 @@ class NomenclatureTests(unittest.TestCase):
             ),
             tables={
                 "items": [
-                    self._item(research_status="zh-reviewed", depth="D")
+                    self._item(
+                        research_status="zh-reviewed",
+                        depth="D",
+                        canonical_owner_id="TERM-0001",
+                    )
                 ],
                 "chinese-origins": [
                     self._origin(
@@ -318,6 +354,7 @@ class NomenclatureTests(unittest.TestCase):
                     )
                 ],
             },
+            complete_inventory_coverage=True,
         )
 
         self.assertTrue(report["valid"], report["errors"])

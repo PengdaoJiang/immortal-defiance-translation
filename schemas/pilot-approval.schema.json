@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/immortal-defiance/pilot-approval.schema.json",
+  "title": "Representative pilot translation approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "source_critical_sha256",
+    "nomenclature_manifest_sha256",
+    "style_guide_sha256",
+    "required_categories",
+    "samples",
+    "approved_by",
+    "updated_at",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "status": {
+      "enum": ["not-started", "in-progress", "in-review", "approved", "stale"]
+    },
+    "source_critical_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "nomenclature_manifest_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "style_guide_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "required_categories": {
+      "const": [
+        "normal-narrative",
+        "combat-spatial",
+        "cultivation-exposition",
+        "poetic-philosophical",
+        "classical-ritual",
+        "dialogue",
+        "name-types"
+      ]
+    },
+    "samples": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sample" }
+    },
+    "approved_by": { "type": "string" },
+    "updated_at": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "format": "date-time" }
+      ]
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "nullableSha256": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[A-F0-9]{64}$" }
+      ]
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_id",
+        "category",
+        "source_unit_id",
+        "source_paragraph_ids",
+        "source_unit_critical_sha256",
+        "target_segments",
+        "translator",
+        "editor",
+        "status",
+        "notes"
+      ],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "pattern": "^PILOT-[0-9]{3}$"
+        },
+        "category": {
+          "enum": [
+            "normal-narrative",
+            "combat-spatial",
+            "cultivation-exposition",
+            "poetic-philosophical",
+            "classical-ritual",
+            "dialogue",
+            "name-types"
+          ]
+        },
+        "source_unit_id": {
+          "type": "string",
+          "pattern": "^SU-[0-9]{6}$"
+        },
+        "source_paragraph_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^SU-[0-9]{6}-P[0-9]{4}$"
+          }
+        },
+        "source_unit_critical_sha256": {
+          "type": "string",
+          "pattern": "^[A-F0-9]{64}$"
+        },
+        "target_segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target_segment_id", "source_paragraph_ids", "en"],
+            "properties": {
+              "target_segment_id": {
+                "type": "string",
+                "pattern": "^SU-[0-9]{6}-T[0-9]{4}$"
+              },
+              "source_paragraph_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^SU-[0-9]{6}-P[0-9]{4}$"
+                }
+              },
+              "en": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "translator": { "type": "string" },
+        "editor": { "type": "string" },
+        "status": {
+          "enum": ["draft", "in-review", "approved", "stale"]
+        },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "status": { "const": "approved" } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "translator": { "minLength": 1 },
+              "editor": { "minLength": 1 }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "not-started" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "source_critical_sha256": { "type": "null" },
+          "nomenclature_manifest_sha256": { "type": "null" },
+          "style_guide_sha256": { "type": "null" },
+          "samples": { "maxItems": 0 },
+          "approved_by": { "maxLength": 0 },
+          "updated_at": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "approved" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "source_critical_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "nomenclature_manifest_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "style_guide_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "samples": {
+            "minItems": 7,
+            "items": {
+              "allOf": [
+                { "$ref": "#/$defs/sample" },
+                { "properties": { "status": { "const": "approved" } } }
+              ]
+            },
+            "allOf": [
+              { "contains": { "properties": { "category": { "const": "normal-narrative" } }, "required": ["category"] }, "minContains": 1 },
+              { "contains": { "properties": { "category": { "const": "combat-spatial" } }, "required": ["category"] }, "minContains": 1 },
+              { "contains": { "properties": { "category": { "const": "cultivation-exposition" } }, "required": ["category"] }, "minContains": 1 },
+              { "contains": { "properties": { "category": { "const": "poetic-philosophical" } }, "required": ["category"] }, "minContains": 1 },
+              { "contains": { "properties": { "category": { "const": "classical-ritual" } }, "required": ["category"] }, "minContains": 1 },
+              { "contains": { "properties": { "category": { "const": "dialogue" } }, "required": ["category"] }, "minContains": 1 },
+              { "contains": { "properties": { "category": { "const": "name-types" } }, "required": ["category"] }, "minContains": 1 }
+            ]
+          },
+          "approved_by": { "minLength": 1 },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  ]
+}

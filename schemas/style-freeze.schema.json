@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/immortal-defiance/style-freeze.schema.json",
+  "title": "Translation style freeze record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "pilot_approval_sha256",
+    "nomenclature_manifest_sha256",
+    "termbase_manifest_sha256",
+    "style_guide_sha256",
+    "taste_profile_sha256",
+    "approved_by",
+    "independent_reviewer",
+    "updated_at",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "status": {
+      "enum": ["not-started", "in-progress", "in-review", "frozen", "stale"]
+    },
+    "pilot_approval_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "nomenclature_manifest_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "termbase_manifest_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "style_guide_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "taste_profile_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "approved_by": { "type": "string" },
+    "independent_reviewer": { "type": "string" },
+    "updated_at": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "format": "date-time" }
+      ]
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "nullableSha256": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[A-F0-9]{64}$" }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "not-started" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "pilot_approval_sha256": { "type": "null" },
+          "nomenclature_manifest_sha256": { "type": "null" },
+          "termbase_manifest_sha256": { "type": "null" },
+          "style_guide_sha256": { "type": "null" },
+          "taste_profile_sha256": { "type": "null" },
+          "approved_by": { "maxLength": 0 },
+          "independent_reviewer": { "maxLength": 0 },
+          "updated_at": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "frozen" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "pilot_approval_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "nomenclature_manifest_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "termbase_manifest_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "style_guide_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "taste_profile_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "approved_by": { "minLength": 1 },
+          "independent_reviewer": { "minLength": 1 },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  ]
+}
