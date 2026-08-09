@@ -15,12 +15,42 @@ ISSUE-SPACE-0001	low	whitespace	approved	97177	唯一四个 ASCII 空格正文�
 ISSUE-TYPO-0001	high	orthography	approved	corpus-wide	固定词组与明确字形误写	按精确词组批量替换	high	Every rule has an asserted baseline count and avoids single-character replacement	Further typo classes remain to be audited.
 ISSUE-TYPO-0002	medium	missing-or-wrong-character	approved	106404	开纸一般	开枝一般	high	Tree-branch metaphor	Line-specific.
 ISSUE-TYPO-0003	medium	orthography	approved	12 occurrences	不知觉得	不知不觉地	high	All twelve contexts independently express unnoticed/involuntary action	Exact phrase only.
-ISSUE-TYPO-0004	medium	contextual-orthography	approved	corpus-wide	第二轮固定搭配、同音字及方位/副词误写	按完整上下文词组精确修复	high	逐例阅读上下文；补丁均断言原文出现次数	“再远处”明确保留；“不再此地打扰”“不再此界”因各有补字/删字两解而撤回待考；“不再这里浪费时间”补作“不再在”以保留时间义。
-ISSUE-TYPO-0005	high	orthography-and-grammar	approved	corpus-wide	第三轮高置信固定搭配、同音字、量词与句内残缺	按完整短语及断言计数修复	high	57条规则逐类抽查；所有原串计数在critical输入层锁定	不包含“一柱香/一炷香”“水份/水分”等版本或规范化选择。
-ISSUE-TYPO-0006	high	contextual-orthography	approved	66 occurrences	补充轮严格高置信动作字、量词、重字及句内错字	以51条完整短语精确修复	high	逐处核读上下文并锁定基线出现次数；重字均排除修辞性叠用	不含“柱香/炷香”“再远处”“近一步”模糊用例及任何仅属规范化偏好的项目。
+ISSUE-TYPO-0004	medium	contextual-orthography	approved	corpus-wide	第二轮固定搭配、同音字及方位/副词误写	按完整上下文词组精确修复；不能排他的个案撤回并另建未决项	high	逐例阅读上下文；保留补丁均断言原文出现次数	PATCH-GLOBAL-0069“不再体内→不在体内”已撤回并转ISSUE-M1-FOR-W0069；其余含“再远处”等保留裁定继续有效。
+ISSUE-TYPO-0005	high	orthography-and-grammar	approved	corpus-wide	第三轮固定搭配、同音字、量词与句内残缺候选	原57条中保留53条精确修复，撤回4条可成立文学形态	high	所有保留原串计数在critical输入层锁定；天之娇女、炫丽、漂落大地、爆增经全文反审转preserve	不包含“一柱香/一炷香”“水份/水分”等版本或规范化选择；撤回事实保留在各patch记录。
+ISSUE-TYPO-0006	high	contextual-orthography	approved	66 occurrences	补充轮动作字、量词、重字及句内错字候选	原51条中保留46条精确修复，撤回5条语义可成立形态	high	逐处核读上下文并锁定基线出现次数；侵透、爬在地上、门坎、留下眼泪、无以伦比转preserve	不含任何仅属规范化偏好的修订；撤回事实保留在各patch记录。
 ISSUE-REALM-0001	high	setting-term-orthography	approved	42631等	窥捏10处、净捏1处、次空捏1处	分别修作窥涅、净涅、次空涅	high	同一境界标准形分别出现373/307处；上下文均指境界或对应具名物	严格按完整词形替换，不全局替换“捏”。
-ISSUE-MISSING-0001	high	missing-text	approved	114592	最终，让走进了那七道宗，山门大殿之内	最终，他走进了那七道宗山门大殿之内	high	Subject and destination are fixed by adjacent sentences	Critical layer only.
+ISSUE-MISSING-0001	high	superseded-repair	accepted	114592	“最终，让走进了……”确定损坏；旧方案曾补“他”并删内逗号	撤回旧补字方案，转由ISSUE-M1-FOR-W0043记录未决竞争恢复	high	相邻段只能锁定行动者为王林，不能锁定缺字、多字与标点损坏的精确组合	PATCH-GLOBAL-0043保留withdrawn provenance；critical恢复底本字面。
 ISSUE-CONTEXT-0001	medium	word-substitution	approved	67776	这场真正	这场战争	high	Previous and following lines explicitly name the same war	Critical layer only.
 ISSUE-DUPTEXT-0001	medium	possible-overlap	accepted	4503-4504;4508-4509	第118/119章交界约119字紧邻重复	作为底本所载章末/章首重复保留	high	本地两组段落逐字相同，且中间有明确第119章题头	Do not deduplicate without uniquely decisive internal evidence.
 ISSUE-FRONT-0001	low	paratext	detected	5-12	内容简介第6与第10行高度近似	作为两个本地前置文本记录；全文内部审计后再决定展示方式	medium	Local front-matter comparison	Exclude front matter from chapter TM.
 ISSUE-SCOPE-0001	medium	delivery-scope	accepted	project	本次请求只涉及本地工作区，未要求公开、上传、分发或商业使用	当前范围锁为local-workspace-only；任何外部行动另行重开确认	high	用户请求范围与data/editorial/use-scope.json	这不是版权裁定；它只限制本项目目前获准采取的行动。
+ISSUE-M1-CAND-0007	medium	contextual-orthography	approved	5888	湿衣贴身处写作“粘呼呼”	按同场景与全文平行用例精确修作“黏糊糊”	high	L979与同一修魔海潮湿场景L6061均以“黏糊糊”表达相同黏腻感	仅修复L5888的精确短语，不作单字全局归一。
+ISSUE-M1-CAND-0021	medium	unresolved-lexical-form	detected	58568	象牙光泽写作“森白苍芒”，现形可疑但尚可勉强释读	保留底本文字并把“寒芒／光芒”竞争读法带入M1未决档案	medium	全书仅此一例；“森白寒芒”与“森白光芒”均合语境而不能排他	翻译与名词研究不得自行选择一种原文恢复方案。
+ISSUE-M1-CAND-0022	high	missing-text	detected	66453	“但对于来说来说”句法确定损坏且缺失成分不明	保留底本文字并记录“对于王林来说／对王林来说／代词结构”竞争解	medium	全书同时使用“对于王林来说”与“对王林来说”两种模板，频次不能唯一裁定	后续任务禁止猜补人名或代词。
+ISSUE-M1-CAND-0024	high	damaged-syntax	detected	117430	“似挣扎挣扎，要从定身术中苏醒”存在确定句法损坏	保留底本文字并记录补“在／着”或删重的竞争解	medium	L107475只能支持“似挣扎着”一解，不能排除“似在挣扎”或删重	后续任务不得机械删重或猜补虚词。
+ISSUE-M1-CAND-0026	high	missing-text	approved	109982	“一些受到的伤害”缺少由前文集合要求的中心语	补作“一些物品受到的伤害”	high	同句前半明确建立“所有的物品”全集，后半“一些”只能从该集合取部分	与同句PATCH-GLOBAL-0148去重保持独立锚点责任。
+ISSUE-M1-CAND-0030	medium	classifier-usage	accepted	20340	画面式景象的量词写作“一副”，另处同构句使用“一幅”	保留“一副奇异的景象”；两种量词均可成立	medium	L7312的“一幅”只证明竞争用法，不能排除“一副”作为整体外观／情状量词	PATCH-M1-CAND-0030 已撤回；不得用反向补丁掩盖撤回事实。
+ISSUE-M1-CAND-0031	high	wrong-character	detected	47074	“九千九百九十九坐凝固点”中的“坐”在量词槽中不成立	保留底本文字并记录“座／处／个”竞争量词	medium	全书“凝固点”仅此一例，阵法语境不能排除三个候选量词	后续名词研究与翻译不得仅凭同音猜改为“座”。
+ISSUE-M1-CAND-0034	high	timeline-orthography	approved	105421	“一年多年的岁月”与紧邻千年时间线冲突	修作“一千多年的岁月”	high	L105422明确写“这一千多年”，L83109至L83110复述同一千年尺度	精确修复一个错字，不改写句法。
+ISSUE-M1-FOR-W0043	high	missing-text	detected	114592	“最终，让走进了那七道宗，山门大殿之内”句法损坏且主语／动词关系残缺	保留底本文字；记录删“让”、补“他／王林”及标点调整等竞争恢复	medium	相邻叙述只能锁定行动者为王林，不能锁定原句究竟缺字、多字还是复合损坏	PATCH-GLOBAL-0043 已撤回；翻译前必须以未决原文说明约束解释，不得把旧补字当成原文事实。
+ISSUE-M1-FOR-W0069	high	damaged-locative	detected	44355	“若非是凌天候的剑气不再体内”中的“再”兼有可疑字形与省略读法	保留底本文字；记录“不在体内”与“不再（留在）体内”竞争恢复	medium	反事实语境同时容纳位置义与状态终止义，单一底本无平行句排他	PATCH-GLOBAL-0069 已撤回；后续不得仅按惯用搭配选择“在”。
+ISSUE-M1-FOR-TEXT-ACCEPTED	high	full-text-forensic-repair	approved	m1-forensics-adjudication-v1.md §2.1–2.2;§3;§4.1	全文内部取证确认一组机械重字、形近／同音错字、缺字与受损固定结构	仅按裁定净表的精确行锚或受保护全局出现数修复	high	data/alignment/discovery/m1-forensics-counter-review-v1.md逐项表与m1-forensics-adjudication-v1.md最终覆盖表	每个PATCH-M1-FOR-F*／G*／U014A均在补丁理由中保留具体排他证据；本总项不授权表外归一。
+ISSUE-M1-FOR-STRUCT-ACCEPTED	high	heading-structure	approved	29242;36781;41442;41525;102224	四项题头分部／卷终／专名异常及一处同类正文专名可由相邻结构与全书内部专名唯一恢复	应用S001、原子S002+S003，并把S004与F071合并为两处“朱雀幕→朱雀墓”规则	high	data/alignment/discovery/m1-structure-counter-review-v1.md §3及m1-forensics-adjudication-v1.md最终净表	只改题头或精确专名字形，不移动、合并、拆分正文；S002与S003不得单独生效。
+ISSUE-M1-FOR-PUNCT-ACCEPTED	medium	punctuation-and-spacing	approved	26479;26506;58731;118541	三个句末双标点与一个唯一ASCII空格破坏本段标点／排版闭合	按P001–P003与W001精确删除多余字符	high	全书引号字符流、连续对白标点及唯一空格扫描共同排他	L6164单破折号另行preserve，不纳入本修复组。
+ISSUE-M1-FOR-F001	high	corrupt-lexeme	detected	264	“人头怂恿”在人群状态槽中损坏	保留字面；记录“人头攒动／人头涌动”等竞争恢复	medium	邻句只能锁定人群涌动义，不能锁定原始双字表层	不得把常见度当成“攒动”唯一证据。
+ISSUE-M1-FOR-F002	high	corrupt-spatial-phrase	detected	394	“固定在旁位的石块”空间短语损坏	保留字面；记录“旁边／旁侧／旁的一块”等竞争恢复	medium	洞口绳索语境锁定侧旁位置，但不能排他恢复具体字面	后续翻译可达意，不得回写猜补。
+ISSUE-M1-FOR-F013C	medium	corrupt-sensation-noun	detected	4966	“颤涑感”中的词形损坏	保留字面；记录“颤抖感／颤栗感”竞争恢复	medium	另两处同形在不同句法槽可恢复“颤抖”，不能越权决定此名词槽	F013-a/b修复不构成本锚的全局规则。
+ISSUE-M1-FOR-F014	high	corrupt-fear-lexeme	detected	89687;89697	同一恐惧场景两处“颤憟”词形损坏	保留字面；记录“颤抖／颤栗”竞争恢复	medium	同场L89695直接使用“颤抖”，但两种恢复仍均合恐惧语境	不得建立 occurrence=2 的猜测补丁。
+ISSUE-M1-FOR-F027	high	missing-object	detected	9060	“不会对法展开攻击”中的受事字形／缺字损坏	保留字面；记录“对他／对其”等竞争恢复	medium	语义指称可锁定为王林，精确代词表层却不能唯一恢复	翻译须表达指称而不得把任一代词登记为已修原文。
+ISSUE-M1-FOR-F036	high	damaged-syntax	detected	28088	“被这粉雾笼罩再来”句法损坏	保留字面；记录“笼罩起来／笼罩在内”竞争恢复	medium	前置范围结构与全文频次分别支持不同读法，不能排他	不得按频次盲选“在内”。
+ISSUE-M1-FOR-F037C	medium	variant-lexeme	detected	45726	“襦慕之情”首字可疑	保留字面；记录“孺慕／濡慕”竞争恢复	medium	本书同时存在可成立的“濡慕”和“孺慕”内部先例	同场两处“濡慕”另判preserve，不得全局归一。
+ISSUE-M1-FOR-F050	medium	damaged-directional	detected	57882	“向前前方”存在方向词重叠	保留字面；记录删一“前”与补“着”的竞争恢复	medium	“向前方”与“向着前方”均闭合动作结构	不得把最小删字自动等同唯一原文。
+ISSUE-M1-FOR-F052	medium	damaged-idiom	detected	60473	“之前前所未闻”存在重叠损坏	保留字面；记录“前所未闻／之前所未闻”竞争恢复	medium	两种结构语法均成立，频次不能排他	后续不得机械删前一个或后一个“前”。
+ISSUE-M1-FOR-F059	high	corrupt-classifier	detected	67291;87119	两处“一出出”在复数景物量词槽中损坏	保留字面；逐锚记录“处／株／丛”等竞争量词	medium	两处受事分别为巨木与植被，统一改“一处处”会抹平不同量词可能	不得成组盲改。
+ISSUE-M1-FOR-F066	medium	corrupt-demonstrative	detected	80787	“看到了俄寒冷的大地”首字损坏	保留字面；记录删“俄”及改“那／这”的竞争恢复	medium	排比只锁定指示结构可能，不能证明具体指示词或纯删除	后续翻译按可见大地达意，不回写猜字。
+ISSUE-M1-FOR-F082	high	damaged-motion-phrase	detected	114939;120613	两处“走出中”在进行状语槽中损坏	保留字面；逐锚记录“走动中／行走中／走出时（后）”竞争恢复	medium	同形重复与全文平行不足以排除逐处不同原形	L114939的体态字可独立修复，不授权同行猜补本短语。
+ISSUE-M1-FOR-U001	high	corrupt-ranking-phrase	detected	702	“也是啷当最后”谓语损坏	保留字面；记录“落到／吊在／排在／沦到最后”等竞争恢复	medium	嘲讽语境只锁定末位义，具体动作字不能排他	翻译可保留嘲讽效果但须注明原文未决。
+ISSUE-M1-FOR-U002	high	corrupt-material-name	detected	6980	“黑色谭布长衫”材质字形损坏	保留字面；记录“缎布／粗布／葛布”等竞争恢复	low	人物外观与全文材质用例不能唯一锁定织物	该词可能影响服饰意象，进入后续名物研究但不得猜补。
+ISSUE-M1-FOR-U013	high	corrupt-modifier	detected	59111	“一场炒家的造化”修饰语确定腐损	保留字面；记录“天大的／超大的／莫大的”等竞争恢复	medium	三处“一场天大的造化”提供强平行但不能排除其他幅度词	不得仅按最常见平行回写。
+ISSUE-M1-FOR-U014B	high	damaged-impact-clause	detected	90614	“轰隆隆之之卷在了东临星的禁制之上”后半句损坏	保留后半字面；记录“之中撞在了／之中卷在了／地卷在了”等竞争恢复	medium	同句前半星体数量与方位可独立修复，冲击动作的表层仍不能排他	PATCH-M1-FOR-U014A只改不重叠前半，严禁整行覆盖。
+ISSUE-M1-FOR-PABAI	high	corrupt-political-verb	detected	121700	“罢劾古皇”中的政治处分动词可疑	保留字面；记录“罢免／弹劾／罢黜”及作者性压合竞争解	medium	三种动作强度与制度含义不同，全文内部无同构句排他	此词直接影响英文动作强度，M2/N1必须引用未决说明而非擅选原形。

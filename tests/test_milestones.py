@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import contextlib
 import importlib.util
 import io
@@ -41,7 +42,7 @@ class MilestoneTests(unittest.TestCase):
             row["milestone_id"]: row["state"] for row in report["milestones"]
         }
         self.assertEqual(states["M0"], "accepted")
-        self.assertEqual(states["M1"], "not_started")
+        self.assertEqual(states["M1"], "accepted")
         self.assertEqual(states["M2"], "not_started")
         self.assertTrue(all(states[key] == "blocked" for key in ("M3", "M4", "M5", "M6", "M7")))
         config = pipeline.load_config()
@@ -50,6 +51,245 @@ class MilestoneTests(unittest.TestCase):
             exit_code = pipeline.command_gate(argparse.Namespace())
         self.assertEqual(exit_code, 1)
         self.assertTrue(pipeline.build_is_fresh(config))
+
+    def _m0_subject_fixture(
+        self, temporary: Path
+    ) -> tuple[dict[str, object], dict[str, object], dict[str, Path]]:
+        config = copy.deepcopy(pipeline.load_config())
+        config_path = temporary / "project.json"
+        use_scope_path = temporary / "data" / "editorial" / "use-scope.json"
+        policy_path = temporary / "docs" / "editorial" / "source-policy.md"
+        governance_path = temporary / "docs" / "editorial" / "codex-governance.md"
+        schema_path = temporary / "data" / "governance" / "schema.md"
+        milestones_path = temporary / "data" / "editorial" / "milestones.json"
+        volume_plan_path = temporary / "data" / "translation" / "volume-plan.tsv"
+        paths = {
+            "config": config_path,
+            "use_scope": use_scope_path,
+            "policy": policy_path,
+            "governance": governance_path,
+            "schema": schema_path,
+            "milestones": milestones_path,
+            "volume_plan": volume_plan_path,
+        }
+        for path in paths.values():
+            path.parent.mkdir(parents=True, exist_ok=True)
+        config_path.write_text(json.dumps(config), encoding="utf-8")
+        use_scope_path.write_text('{"scope":"private"}', encoding="utf-8")
+        for label, path in paths.items():
+            if label not in {"config", "use_scope"}:
+                path.write_text(f"{label} contract\n", encoding="utf-8")
+        volume_plan_path.write_text(
+            "checkpoint_id\tvolume_id\tfirst_source_unit\tlast_source_unit\t"
+            "expected_units\texpected_paragraphs\tzh_characters_reference\t"
+            "delivery_order\n"
+            "TR-V01\tV01\tSU-000001\tSU-000002\t2\t10\t500\t1\n"
+            "TR-V02\tV02\tSU-000003\tSU-000004\t2\t10\t500\t2\n",
+            encoding="utf-8",
+        )
+        audit: dict[str, object] = {
+            "source": {
+                "sha256": "A" * 64,
+                "bytes": 1000,
+                "physical_lines": 100,
+                "crlf_count": 100,
+            },
+            "critical": {"sha256": "B" * 64},
+            "structure": {
+                "volumes": 2,
+                "source_units": 4,
+                "paragraphs": 20,
+                "paratext_paragraphs": 1,
+                "volume_unit_counts": {"V01": 2, "V02": 2},
+                "range_units": [
+                    {
+                        "source_unit_id": "SU-000002",
+                        "declared_range": [2, 3],
+                        "source_line": 20,
+                        "paragraphs": 5,
+                        "characters": 500,
+                    }
+                ],
+                "repeated_number_units": [
+                    {
+                        "source_unit_id": "SU-000004",
+                        "declared_number": 4,
+                        "occurrence": 2,
+                        "source_line": 80,
+                        "title_zh": "原题",
+                    }
+                ],
+                "missing_title_units": [],
+                "coverage": {
+                    "first_declared_chapter": 1,
+                    "last_declared_chapter": 4,
+                    "missing_declared_numbers_after_range_expansion": [],
+                    "repeated_declared_numbers_after_range_expansion": [4],
+                    "out_of_range_declared_numbers": [],
+                    "logical_number_slots_counting_ranges_and_repeats": 5,
+                    "unique_declared_numbers": 4,
+                    "structure_signature_sha256": "C" * 64,
+                    "topology_signature_sha256": "D" * 64,
+                    "classified_nonblank_records": 99,
+                    "unassigned_nonblank_records": 0,
+                },
+            },
+        }
+        return config, audit, paths
+
+    def _m0_subject_from_fixture(
+        self,
+        temporary: Path,
+        audit: dict[str, object],
+        paths: dict[str, Path],
+    ) -> str:
+        with (
+            mock.patch.object(pipeline, "ROOT", temporary),
+            mock.patch.object(pipeline, "CONFIG_PATH", paths["config"]),
+            mock.patch.object(
+                pipeline, "MILESTONE_CONTRACT_PATH", paths["milestones"]
+            ),
+            mock.patch.object(
+                pipeline, "TRANSLATION_VOLUME_PLAN_PATH", paths["volume_plan"]
+            ),
+        ):
+            return pipeline.m0_foundation_subject_sha256(audit)
+
+    def test_m0_subject_ignores_m1_writing_level_changes(self) -> None:
+        with tempfile.TemporaryDirectory(dir=ROOT) as temporary_name:
+            temporary = Path(temporary_name)
+            config, audit, paths = self._m0_subject_fixture(temporary)
+            initial = self._m0_subject_from_fixture(temporary, audit, paths)
+            changed = copy.deepcopy(audit)
+            changed["critical"]["sha256"] = "D" * 64
+            changed["structure"]["paragraphs"] = 22
+            changed["structure"]["paratext_paragraphs"] = 2
+            changed["structure"]["range_units"][0]["paragraphs"] = 7
+            changed["structure"]["range_units"][0]["characters"] = 700
+            changed["structure"]["repeated_number_units"][0]["title_zh"] = "修订题"
+            changed["structure"]["missing_title_units"] = [
+                {"source_unit_id": "SU-000001"}
+            ]
+            changed["structure"]["coverage"]["structure_signature_sha256"] = (
+                "E" * 64
+            )
+            changed["structure"]["coverage"]["classified_nonblank_records"] = 101
+            self.assertEqual(
+                initial,
+                self._m0_subject_from_fixture(temporary, changed, paths),
+            )
+            changed_config = copy.deepcopy(config)
+            changed_config["expected_structure"]["structure_signature_sha256"] = (
+                "F" * 64
+            )
+            paths["config"].write_text(
+                json.dumps(changed_config), encoding="utf-8"
+            )
+            self.assertEqual(
+                initial,
+                self._m0_subject_from_fixture(temporary, audit, paths),
+            )
+            volume_plan = paths["volume_plan"].read_text(encoding="utf-8")
+            paths["volume_plan"].write_text(
+                volume_plan.replace("\t500\t1", "\t501\t1"),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                initial,
+                self._m0_subject_from_fixture(temporary, audit, paths),
+            )
+
+    def test_m0_ordered_topology_signature_ignores_wording_only(self) -> None:
+        volumes = copy.deepcopy(self.corpus.volumes[:1])
+        units = copy.deepcopy(
+            [unit for unit in self.corpus.units if unit.volume_id == volumes[0].volume_id]
+        )
+        initial = pipeline.structure_topology_signature(volumes, units)
+        volumes[0].title_zh = "修订卷名"
+        volumes[0].heading_critical = "修订后的卷题"
+        units[0].title_zh = "修订章名"
+        units[0].heading_critical = "修订后的章题"
+        units[0].source_anchor_sha256 = "0" * 64
+        self.assertEqual(
+            initial, pipeline.structure_topology_signature(volumes, units)
+        )
+        units[0].source_line_start += 1
+        self.assertNotEqual(
+            initial, pipeline.structure_topology_signature(volumes, units)
+        )
+
+    def test_m0_subject_drifts_for_baseline_topology_and_contract_changes(self) -> None:
+        with tempfile.TemporaryDirectory(dir=ROOT) as temporary_name:
+            temporary = Path(temporary_name)
+            config, audit, paths = self._m0_subject_fixture(temporary)
+            initial = self._m0_subject_from_fixture(temporary, audit, paths)
+
+            audit_changes = {
+                "baseline hash": ("source", "sha256", "F" * 64),
+                "baseline size": ("source", "bytes", 1001),
+                "baseline lines": ("source", "physical_lines", 101),
+                "actual topology": ("structure", "source_units", 5),
+            }
+            for label, (section, field, value) in audit_changes.items():
+                changed = copy.deepcopy(audit)
+                changed[section][field] = value
+                with self.subTest(label=label):
+                    self.assertNotEqual(
+                        initial,
+                        self._m0_subject_from_fixture(temporary, changed, paths),
+                    )
+
+            changed = copy.deepcopy(audit)
+            changed["structure"]["coverage"]["topology_signature_sha256"] = (
+                "0" * 64
+            )
+            self.assertNotEqual(
+                initial,
+                self._m0_subject_from_fixture(temporary, changed, paths),
+            )
+
+            changed_config = copy.deepcopy(config)
+            changed_config["expected_structure"]["source_units"] += 1
+            paths["config"].write_text(
+                json.dumps(changed_config), encoding="utf-8"
+            )
+            self.assertNotEqual(
+                initial, self._m0_subject_from_fixture(temporary, audit, paths)
+            )
+            paths["config"].write_text(json.dumps(config), encoding="utf-8")
+
+            changed_config = copy.deepcopy(config)
+            changed_config["expected_source"]["bytes"] += 1
+            paths["config"].write_text(
+                json.dumps(changed_config), encoding="utf-8"
+            )
+            self.assertNotEqual(
+                initial, self._m0_subject_from_fixture(temporary, audit, paths)
+            )
+            paths["config"].write_text(json.dumps(config), encoding="utf-8")
+
+            for label in (
+                "use_scope",
+                "policy",
+                "governance",
+                "schema",
+                "milestones",
+                "volume_plan",
+            ):
+                path = paths[label]
+                original = path.read_text(encoding="utf-8")
+                changed_content = (
+                    '{"scope":"private","changed":true}'
+                    if label == "use_scope"
+                    else original + "changed\n"
+                )
+                path.write_text(changed_content, encoding="utf-8")
+                with self.subTest(contract=label):
+                    self.assertNotEqual(
+                        initial,
+                        self._m0_subject_from_fixture(temporary, audit, paths),
+                    )
+                path.write_text(original, encoding="utf-8")
 
     def test_contract_rejects_hand_written_milestone_state(self) -> None:
         document = pipeline.load_json(pipeline.MILESTONE_CONTRACT_PATH)

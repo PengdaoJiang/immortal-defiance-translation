@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "dossier_type": "m1-alignment-batch-counter-review",
+  "stage": "M1",
+  "batch_id": "M1-V12-09",
+  "producer_receipt_id": "RCP-20260810-1164",
+  "producer_output_sha256": "D1BE995156F15C59F5D4D533D8FB58D7F51D5D4ABAFF18FA024B09EA09747C4B",
+  "subject_sha256": "1DCF328AA7FAFA98FD62BCF35C7FAA9B5F55BBEE446AA5088928074660E8C021",
+  "scope_reviews": [
+    {
+      "scope_id": "SU-001881",
+      "scope_subject_sha256": "8889333D7A645AACD1F0373AECC61FCD2B5DD29E0E9ADB80F9C038A8AB3B3066",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1890章 劫？造化？] and all 51 critical paragraphs at L114875-L114926; opening anchor [那第四个传送者内走出之人，是一个中年男子，此人穿着黑白道袍，身影挺拔...], closing anchor [“将此人镇压在那绿魔蝎庙内，以其身体，滋养绿魔，以其神魂，使得绿魔复...]. Boundary ownership was challenged against previous SU-001880 [第1889章 道魔宗主！]; next SU-001882 [第1891章 借雷抹神]. Quote profile is 6 opening/6 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. No diplomatic/critical delta occurs in this scope. ",
+      "rationale": "Approve SU-001881 [第1890章 劫？造化？] at L114875-L114926. 51 paragraphs run from [那第四个传送者内走出之人，是一个中年男子，此人穿着黑白道袍，身影...] to [“将此人镇压在那绿魔蝎庙内，以其身体，滋养绿魔，以其神魂，使得绿...], following SU-001880 [第1889章 道魔宗主！] and handing off to SU-001882 [第1891章 借雷抹神]; the quote profile is 6/6 and the non-short whole-book parallel count is 0. These concrete endpoints and neighboring headings support one complete ownership span; issue, candidate, patch, quotation, and repeat checks supply no scope-specific basis for correction, merging, or splitting."
+    },
+    {
+      "scope_id": "SU-001882",
+      "scope_subject_sha256": "FCC41FD5F74C559204DFFFCC4D0FFA37C755ED6BD135FB1C22B8513CEDCE3B45",
+      "recommendation": "unresolvable",
+      "findings": "Independent counter-collation read heading [第1891章 借雷抹神] and all 46 critical paragraphs at L114929-L114975; opening anchor [数月后，绿魔洲中心，大地一片绿意的沼泽，其内时而有大量的气泡冒出，散...], closing anchor [那蝎子体内深处，绿色的空间内，王林身子蓦然剧烈的颤抖起来，其体内的雷...]. Boundary ownership was challenged against previous SU-001881 [第1890章 劫？造化？]; next SU-001883 [第1892章 昔梦成真！]. Quote profile is 12 opening/12 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. Diplomatic/critical deltas were reconstructed independently: SU-001882-P0010 \"身影似极为苍老，此刻岣嵝着身子，走出中，咳嗽起来。\" -> \"身影似极为苍老，此刻佝偻着身子，走出中，咳嗽起来。\" via PATCH-M1-FOR-F081; SU-001882-P0024 \"护卫一般的绿魔使者，至始至终一语未发，随之一同进入蝎子体...\" -> \"护卫一般的绿魔使者，自始至终一语未发，随之一同进入蝎子体...\" via PATCH-GLOBAL-0100. Issue cross-index: ISSUE-M1-FOR-F082/unresolved-source-condition: observed [两处“走出中”在进行状语槽中损坏]; L114939“走出中”在“走动中／行走中／走出时”等之间未决。 | ISSUE-M1-FOR-TEXT-ACCEPTED/repair-applied: observed [全文内部取证确认一组机械重字、形近／同音错字、缺字与受损固定结构]; F081：L114939“岣嵝→佝偻”；同行“走出中”仍未决。. ",
+      "rationale": "Keep SU-001882 [第1891章 借雷抹神] at L114929-L114975 unresolvable. 46 paragraphs run from [数月后，绿魔洲中心，大地一片绿意的沼泽，其内时而有大量的气泡冒出...] to [那蝎子体内深处，绿色的空间内，王林身子蓦然剧烈的颤抖起来，其体内...], following SU-001881 [第1890章 劫？造化？] and handing off to SU-001883 [第1892章 昔梦成真！]; the quote profile is 12/12 and the non-short whole-book parallel count is 0. The counter-challenge isolates ISSUE-M1-FOR-F082 [两处“走出中”在进行状语槽中损坏]: L114939“走出中”在“走动中／行走中／走出时”等之间未决。; Chinese-internal parallels still permit more than one substantive restoration. Existing bounded repairs are PATCH-M1-FOR-F081 at SU-001882-P0010 [似极为苍老，此刻岣嵝着身子，走出中，咳嗽起来。] -> [似极为苍老，此刻佝偻着身子，走出中，咳嗽起来。]; PATCH-GLOBAL-0100 at SU-001882-P0024 [一般的绿魔使者，至始至终一语未发，随之一同进入蝎...] -> [一般的绿魔使者，自始至终一语未发，随之一同进入蝎...], but they do not determine this separate residue. Preserving the diplomatic residue is therefore safer than supplying syntax, actor, or motion by conjecture."
+    },
+    {
+      "scope_id": "SU-001883",
+      "scope_subject_sha256": "3B36A7ABE7DC75BF462D6A308C9D302BA81BABF31ADB0A6060AAD61CEF934C66",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1892章 昔梦成真！] and all 46 critical paragraphs at L114978-L115024; opening anchor [王林体内的雷霆本源，在这段日子的继续吸收下，越加的庞大起来，只不过因...], closing anchor [毕竟真身是自己凝聚，是完全属于自己，是自己身体的一部分，绝不可能出现...]. Boundary ownership was challenged against previous SU-001882 [第1891章 借雷抹神]; next SU-001884 [第1893章 各有图谋！]. Quote profile is 4 opening/4 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. Diplomatic/critical deltas were reconstructed independently: SU-001883-P0008 \"出，化作了与之前那一摸一样的雷帝珠，直奔道魔宗宗主而去。\" -> \"出，化作了与之前那一模一样的雷帝珠，直奔道魔宗宗主而去。\" via PATCH-GLOBAL-0001; SU-001883-P0044 \"，与如今他所看到，一摸一样！！\" -> \"，与如今他所看到，一模一样！！\" via PATCH-GLOBAL-0001. ",
+      "rationale": "Approve SU-001883 [第1892章 昔梦成真！] at L114978-L115024. 46 paragraphs run from [王林体内的雷霆本源，在这段日子的继续吸收下，越加的庞大起来，只不...] to [毕竟真身是自己凝聚，是完全属于自己，是自己身体的一部分，绝不可能...], following SU-001882 [第1891章 借雷抹神] and handing off to SU-001884 [第1893章 各有图谋！]; the quote profile is 4/4 and the non-short whole-book parallel count is 0. Exact diplomatic comparison confines every change to PATCH-GLOBAL-0001 at SU-001883-P0008 [化作了与之前那一摸一样的雷帝珠，直奔道魔宗宗主而...] -> [化作了与之前那一模一样的雷帝珠，直奔道魔宗宗主而...]; PATCH-GLOBAL-0001 at SU-001883-P0044 [如今他所看到，一摸一样！！] -> [如今他所看到，一模一样！！]. The repaired reading remains continuous with both anchors, and no unregistered wording or boundary alteration survives the challenge."
+    },
+    {
+      "scope_id": "SU-001884",
+      "scope_subject_sha256": "6668579248AD9AF06033829AA59695846123F93D58FF4F43A0C0ADC858E1E7B0",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1893章 各有图谋！] and all 49 critical paragraphs at L115027-L115076; opening anchor [与自身一模一样的雷霆本源真身，在上方冷漠的看着王林，其全身发出轰轰雷...], closing anchor [那老者咳嗽中，慢慢的远去。]. Boundary ownership was challenged against previous SU-001883 [第1892章 昔梦成真！]; next SU-001885 [第1894章 一场岁月年华]. Quote profile is 11 opening/11 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. Diplomatic/critical deltas were reconstructed independently: SU-001884-P0001 \"与自身一摸一样的雷霆本源真身，在上方冷漠的看着王林，其全...\" -> \"与自身一模一样的雷霆本源真身，在上方冷漠的看着王林，其全...\" via PATCH-GLOBAL-0001. ",
+      "rationale": "Approve SU-001884 [第1893章 各有图谋！] at L115027-L115076. 49 paragraphs run from [与自身一模一样的雷霆本源真身，在上方冷漠的看着王林，其全身发出轰...] to [那老者咳嗽中，慢慢的远去。], following SU-001883 [第1892章 昔梦成真！] and handing off to SU-001885 [第1894章 一场岁月年华]; the quote profile is 11/11 and the non-short whole-book parallel count is 0. Exact diplomatic comparison confines every change to PATCH-GLOBAL-0001 at SU-001884-P0001 [与自身一摸一样的雷霆本源真身，在上方冷漠的看着王...] -> [与自身一模一样的雷霆本源真身，在上方冷漠的看着王...]. The repaired reading remains continuous with both anchors, and no unregistered wording or boundary alteration survives the challenge."
+    },
+    {
+      "scope_id": "SU-001885",
+      "scope_subject_sha256": "34FEBF091AB61B6714B6BCE6CFC04ECDADFE4C52B4C0E591C065AA198E6BEF58",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1894章 一场岁月年华] and all 60 critical paragraphs at L115079-L115139; opening anchor [在那绿袍老者以及其两个绿魔守护使者离去后，王林的肉身，依旧盘膝坐在那...], closing anchor [摆在他面前的，是王林当年的选择，等，还是不等！]. Boundary ownership was challenged against previous SU-001884 [第1893章 各有图谋！]; next SU-001886 [第1895章 第九本源]. Quote profile is 2 opening/2 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. No diplomatic/critical delta occurs in this scope. ",
+      "rationale": "Approve SU-001885 [第1894章 一场岁月年华] at L115079-L115139. 60 paragraphs run from [在那绿袍老者以及其两个绿魔守护使者离去后，王林的肉身，依旧盘膝坐...] to [摆在他面前的，是王林当年的选择，等，还是不等！], following SU-001884 [第1893章 各有图谋！] and handing off to SU-001886 [第1895章 第九本源]; the quote profile is 2/2 and the non-short whole-book parallel count is 0. These concrete endpoints and neighboring headings support one complete ownership span; issue, candidate, patch, quotation, and repeat checks supply no scope-specific basis for correction, merging, or splitting."
+    },
+    {
+      "scope_id": "SU-001886",
+      "scope_subject_sha256": "C386E49867B5732272267414D1937E9F26F36A5547ACB5060A6EE2B8939005E0",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1895章 第九本源] and all 53 critical paragraphs at L115142-L115195; opening anchor [他选择了等，他还有近六十年的寿元，他不想在自己这最后的这五十年，把自...], closing anchor [“此人身体内，虚之本源有三，特殊本源有二，其余四道全部都是实之本源…...]. Boundary ownership was challenged against previous SU-001885 [第1894章 一场岁月年华]; next SU-001887 [第1896章 疯狂的造化！]. Quote profile is 7 opening/7 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. No diplomatic/critical delta occurs in this scope. ",
+      "rationale": "Approve SU-001886 [第1895章 第九本源] at L115142-L115195. 53 paragraphs run from [他选择了等，他还有近六十年的寿元，他不想在自己这最后的这五十年，...] to [“此人身体内，虚之本源有三，特殊本源有二，其余四道全部都是实之本...], following SU-001885 [第1894章 一场岁月年华] and handing off to SU-001887 [第1896章 疯狂的造化！]; the quote profile is 7/7 and the non-short whole-book parallel count is 0. These concrete endpoints and neighboring headings support one complete ownership span; issue, candidate, patch, quotation, and repeat checks supply no scope-specific basis for correction, merging, or splitting."
+    },
+    {
+      "scope_id": "SU-001887",
+      "scope_subject_sha256": "5ACA73AFA80A8DF06DD2F22BA798A3E79ABB09DBD8B66B46C5B0F260D92B25D4",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1896章 疯狂的造化！] and all 28 critical paragraphs at L115198-L115226; opening anchor [“老夫一族准备了这些年之物，终于可以用到了！”那绿袍老者双目一闪，左...], closing anchor [咔的一声，王林盘膝而做的身体，其右手上，自掌心内，一把九尺长刀，赫然...]. Boundary ownership was challenged against previous SU-001886 [第1895章 第九本源]; next SU-001888 [第1897章 绿魔炉！]. Quote profile is 6 opening/6 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. No diplomatic/critical delta occurs in this scope. ",
+      "rationale": "Approve SU-001887 [第1896章 疯狂的造化！] at L115198-L115226. 28 paragraphs run from [“老夫一族准备了这些年之物，终于可以用到了！”那绿袍老者双目一闪...] to [咔的一声，王林盘膝而做的身体，其右手上，自掌心内，一把九尺长刀，...], following SU-001886 [第1895章 第九本源] and handing off to SU-001888 [第1897章 绿魔炉！]; the quote profile is 6/6 and the non-short whole-book parallel count is 0. These concrete endpoints and neighboring headings support one complete ownership span; issue, candidate, patch, quotation, and repeat checks supply no scope-specific basis for correction, merging, or splitting."
+    },
+    {
+      "scope_id": "SU-001888",
+      "scope_subject_sha256": "715B400D834099B9CD30F9A63887F30BCF79C58F8DB74344A46237978CBABE89",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1897章 绿魔炉！] and all 53 critical paragraphs at L115229-L115282; opening anchor [在此刀出现的刹那，这绿色空间仿若掀起了一场风暴，那风暴呼啸弥漫，寒气...], closing anchor [归一宗宗主的计划，不知为何，拖延了一百多年，至今方才重新开展！]. Boundary ownership was challenged against previous SU-001887 [第1896章 疯狂的造化！]; next SU-001889 [第1898章 气绝！！]. Quote profile is 9 opening/9 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. Diplomatic/critical deltas were reconstructed independently: SU-001888-P0007 \"，不见丝毫踪影，不由的大笑起来。\" -> \"，不见丝毫踪影，不由得大笑起来。\" via PATCH-GLOBAL-0132. ",
+      "rationale": "Approve SU-001888 [第1897章 绿魔炉！] at L115229-L115282. 53 paragraphs run from [在此刀出现的刹那，这绿色空间仿若掀起了一场风暴，那风暴呼啸弥漫，...] to [归一宗宗主的计划，不知为何，拖延了一百多年，至今方才重新开展！], following SU-001887 [第1896章 疯狂的造化！] and handing off to SU-001889 [第1898章 气绝！！]; the quote profile is 9/9 and the non-short whole-book parallel count is 0. Exact diplomatic comparison confines every change to PATCH-GLOBAL-0132 at SU-001888-P0007 [见丝毫踪影，不由的大笑起来。] -> [见丝毫踪影，不由得大笑起来。]. The repaired reading remains continuous with both anchors, and no unregistered wording or boundary alteration survives the challenge."
+    },
+    {
+      "scope_id": "SU-001889",
+      "scope_subject_sha256": "5B101F82D200229617E31AA3165B0D55B0AA04F30A9F7001BED95B0BFB02063C",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1898章 气绝！！] and all 67 critical paragraphs at L115285-L115352; opening anchor [绿魔炉外，在这十年之后，那两个连续喷出元神之气的绿魔使者，他们的元神...], closing anchor [那绿袍老者，呆呆地看着这一幕，喷出一口鲜血，怒睁着双目，顿时气绝！！...]. Boundary ownership was challenged against previous SU-001888 [第1897章 绿魔炉！]; next SU-001890 [第1899章 奉献！]. Quote profile is 11 opening/11 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. Diplomatic/critical deltas were reconstructed independently: SU-001889-P0059 \"化作了一个与其身影一摸一样的火焰真身！！\" -> \"化作了一个与其身影一模一样的火焰真身！！\" via PATCH-GLOBAL-0001. ",
+      "rationale": "Approve SU-001889 [第1898章 气绝！！] at L115285-L115352. 67 paragraphs run from [绿魔炉外，在这十年之后，那两个连续喷出元神之气的绿魔使者，他们的...] to [那绿袍老者，呆呆地看着这一幕，喷出一口鲜血，怒睁着双目，顿时气绝...], following SU-001888 [第1897章 绿魔炉！] and handing off to SU-001890 [第1899章 奉献！]; the quote profile is 11/11 and the non-short whole-book parallel count is 0. Exact diplomatic comparison confines every change to PATCH-GLOBAL-0001 at SU-001889-P0059 [了一个与其身影一摸一样的火焰真身！！] -> [了一个与其身影一模一样的火焰真身！！]. The repaired reading remains continuous with both anchors, and no unregistered wording or boundary alteration survives the challenge."
+    },
+    {
+      "scope_id": "SU-001890",
+      "scope_subject_sha256": "43B89DB1E30D80AE28ADDE9584E1B7A48D8A9A11E6823B50BB5D40DFC6A5A9D7",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1899章 奉献！] and all 50 critical paragraphs at L115355-L115405; opening anchor [“我恨啊！！！”这是那绿袍老者，在死前，吼出的其一生最后一句话语！以...], closing anchor [还有那道魔宗，我曾发誓，那誓言，在这一百多年中，永不忘！！”王林神色...]. Boundary ownership was challenged against previous SU-001889 [第1898章 气绝！！]; next SU-001891 [第1900章 修为暴增！！]. Quote profile is 9 opening/9 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. Diplomatic/critical deltas were reconstructed independently: SU-001890-P0026 \"，面色直接煞白，额头弭除汗水，耳边轰鸣不断，他有种似被这...\" -> \"，面色直接煞白，额头泌出汗水，耳边轰鸣不断，他有种似被这...\" via PATCH-M1-FOR-F083. Issue cross-index: ISSUE-M1-FOR-TEXT-ACCEPTED/repair-applied: observed [全文内部取证确认一组机械重字、形近／同音错字、缺字与受损固定结构]; F083：L115381按密集内部平行修作“额头泌出汗水”。. ",
+      "rationale": "Approve SU-001890 [第1899章 奉献！] at L115355-L115405. 50 paragraphs run from [“我恨啊！！！”这是那绿袍老者，在死前，吼出的其一生最后一句话语...] to [还有那道魔宗，我曾发誓，那誓言，在这一百多年中，永不忘！！”王林...], following SU-001889 [第1898章 气绝！！] and handing off to SU-001891 [第1900章 修为暴增！！]; the quote profile is 9/9 and the non-short whole-book parallel count is 0. Exact diplomatic comparison confines every change to PATCH-M1-FOR-F083 at SU-001890-P0026 [色直接煞白，额头弭除汗水，耳边轰鸣不断，他有种似...] -> [色直接煞白，额头泌出汗水，耳边轰鸣不断，他有种似...]. The repaired reading remains continuous with both anchors, and no unregistered wording or boundary alteration survives the challenge."
+    },
+    {
+      "scope_id": "SU-001891",
+      "scope_subject_sha256": "6D8856DBD13E303B3B8556DA3626420CC5F9D4420244EE46E74125B16047B30E",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1900章 修为暴增！！] and all 43 critical paragraphs at L115408-L115451; opening anchor [盘膝坐在那里，王林四周，那四大本源真身平静的守护，有这四大真身在，王...], closing anchor [时间一晃，又是数月，在这数月后的这一天，王林身前的雷霆本源真身，爆发...]. Boundary ownership was challenged against previous SU-001890 [第1899章 奉献！]; next SU-001892 [第1901章 雷！]. Quote profile is 7 opening/7 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. No diplomatic/critical delta occurs in this scope. ",
+      "rationale": "Approve SU-001891 [第1900章 修为暴增！！] at L115408-L115451. 43 paragraphs run from [盘膝坐在那里，王林四周，那四大本源真身平静的守护，有这四大真身在...] to [时间一晃，又是数月，在这数月后的这一天，王林身前的雷霆本源真身，...], following SU-001890 [第1899章 奉献！] and handing off to SU-001892 [第1901章 雷！]; the quote profile is 7/7 and the non-short whole-book parallel count is 0. These concrete endpoints and neighboring headings support one complete ownership span; issue, candidate, patch, quotation, and repeat checks supply no scope-specific basis for correction, merging, or splitting."
+    },
+    {
+      "scope_id": "SU-001892",
+      "scope_subject_sha256": "BFB159EC4A8A636ECE6272C7F9CA55E261394AD0C7319703BC1CE125B7021CA1",
+      "recommendation": "approved",
+      "findings": "Independent counter-collation read heading [第1901章 雷！] and all 58 critical paragraphs at L115454-L115512; opening anchor [雷，天地至极之威，没有之一，而是唯一！], closing anchor [他抬起头，望着远处，双目内渐渐有了精光一闪而过。]. Boundary ownership was challenged against previous SU-001891 [第1900章 修为暴增！！]; next SU-001893 [第1902章 楼台观玄劫]. Quote profile is 2 opening/2 closing marks; whole-book exact-paragraph query returned 0 non-short parallel(s), inspected without evidence of a lost heading or paragraph transfer. Diplomatic/critical deltas were reconstructed independently: SU-001892-P0036 \"在这股力量做为养分的情况下，王林白发如狂风吹过飘动间，其...\" -> \"在这股力量作为养分的情况下，王林白发如狂风吹过飘动间，其...\" via PATCH-GLOBAL-0056. Candidate challenge: TYPO-CAND-0029 [攀升攀升再攀升]=preserve (递进式反复具有明确节奏与强化功能。). ",
+      "rationale": "Approve SU-001892 [第1901章 雷！] at L115454-L115512. 58 paragraphs run from [雷，天地至极之威，没有之一，而是唯一！] to [他抬起头，望着远处，双目内渐渐有了精光一闪而过。], following SU-001891 [第1900章 修为暴增！！] and handing off to SU-001893 [第1902章 楼台观玄劫]; the quote profile is 2/2 and the non-short whole-book parallel count is 0. Exact collation confines the critical changes to PATCH-GLOBAL-0056 at SU-001892-P0036 [在这股力量做为养分的情况下，王林白发如狂风吹过飘...] -> [在这股力量作为养分的情况下，王林白发如狂风吹过飘...]. The candidate cross-check (TYPO-CAND-0029 [攀升攀升再攀升]=preserve) adds no unresolved competing reading; the repairs improve the identified mechanical defects while leaving viable literary wording untouched."
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "dossier_type": "m1-alignment-batch",
+  "stage": "M1",
+  "batch_id": "M1-V07-01",
+  "input_manifest_sha256": "B6FA0A59F01510D15455A6AD9EB4C59F9612DA75313FC34E37D44C1000B4611C",
+  "subject_sha256": "845ACD3FDAD12C5A8F84B90950EA98ABC1850EB3CE15E7F11B1A068BCC175CB8",
+  "scope_records": [
+    {
+      "scope_id": "V07",
+      "scope_subject_sha256": "0BE85A7F7E701BBB7A336046DE8858E62A50492D1B305A850E76DC1360477CB2",
+      "source_critical_sha256": "9DE10F79AB80692634B3183E9850EB0DD19FA20B902CFEDB5D071A3BE27DA3B6",
+      "review_status": "approved",
+      "issue_ids": [
+        "ISSUE-STRUCT-0002"
+      ],
+      "paragraph_count": 1,
+      "source_line_start": 41591,
+      "source_line_end": 41591,
+      "patch_ids": [
+        "PATCH-TERM-0001"
+      ],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Volume heading \"第七卷 名震罗天\" is anchored at L41591; its diplomatic and critical wording, volume number, and title were checked. The preceding edge is SU-000643 heading \"第658章 老怪降临（2）（此卷终）\", last paragraph \"凌天候一掌按下，打开了妖灵之门，大袖一甩，踏...\"; the following edge enters SU-000644 at heading \"第659章 离去\". Patch-by-patch diplomatic/critical check: PATCH-TERM-0001 [expected \"第七卷 名震罗云 第659章 离...\" => replacement \"第七卷 名震罗天 / 第659章...\"]. L41591 contains the V07 heading and chapter 659 heading on one source line. PATCH-STRUCT-0003 removes only the repeated volume heading at L41655; ISSUE-STRUCT-0002 binds the V07 repair and the SU-000644/SU-000645 boundary context, with no body prose moved. Repair-applied issue links checked: ISSUE-STRUCT-0002.",
+      "disposition_rationale": "V07 has one effective volume-start anchor in the current topology, closed against the previous volume ending and SU-000644. Any repaired duplicate display has stable issue/patch provenance and moves no body text. With no active unresolved source condition, disposition is approved.",
+      "notes": "Verified patches PATCH-TERM-0001; Read the recorded structural special case."
+    },
+    {
+      "scope_id": "SU-000644",
+      "scope_subject_sha256": "D3B3FF215C3AEC3CA5777BE8434AFFE188C3FE1B3F6D7A82F92B7DA5012BB1B0",
+      "source_critical_sha256": "EFFB3498A7945042C0B3FA0DDED6B8F1CA6EE7AF815755B867B8E5E929968A8A",
+      "review_status": "approved",
+      "issue_ids": [
+        "ISSUE-STRUCT-0002"
+      ],
+      "paragraph_count": 61,
+      "source_line_start": 41591,
+      "source_line_end": 41652,
+      "patch_ids": [
+        "PATCH-TERM-0001"
+      ],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第659章 离去\" and all 61 body paragraphs across L41591-L41652. The first paragraph is L41592 \"这一掌，印在的是妖灵漩涡，但撼动的，却是整个妖灵之地，这一刻，妖灵之...\"; the last is L41652 \"天运子默默的望着那漩涡，眼中露出奇异之芒，没有人，可以看出他的心思。\". The preceding edge is V07 volume heading \"第七卷 名震罗天\"; the following edge is SU-000645 heading \"第660章 初入罗天\", first paragraph \"罗天星域。\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. Patch-by-patch diplomatic/critical check: PATCH-TERM-0001 [expected \"第七卷 名震罗云 第659章 离...\" => replacement \"第七卷 名震罗天 / 第659章...\"]. Whole-book variant search: TYPO-CAND-0010 pattern \"微不可查\" retained under its recorded literary/orthographic rationale; TYPO-CAND-0018 pattern \"旋涡\" retained under its recorded literary/orthographic rationale. This is chapter 659 and the first physical unit of V07. The repeated V07 heading at L41655 falls after this unit and its removal does not absorb or relocate body prose. ISSUE-STRUCT-0002 is cited here only as cross-boundary review-context for the deleted repeated V07 heading; the repair-applied relation belongs to V07, not to SU-000644 itself.",
+      "disposition_rationale": "SU-000644 heading \"第659章 离去\" and L41591-L41652 form one complete physical unit, with both neighboring boundaries closed. Each listed patch is locked to exact source evidence and changes no paragraph ownership. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Verified patches PATCH-TERM-0001; Preserved variants TYPO-CAND-0010,TYPO-CAND-0018; Read the recorded structural special case."
+    },
+    {
+      "scope_id": "SU-000645",
+      "scope_subject_sha256": "7C5B68F162156BDDABB0209389CA953760A9A4C0E49F642321D936752804F7BA",
+      "source_critical_sha256": "7C11C99585898A06B7340FDF2C7B5115286DE9D73F67F0989DEFC22E56990405",
+      "review_status": "approved",
+      "issue_ids": [
+        "ISSUE-STRUCT-0002"
+      ],
+      "paragraph_count": 57,
+      "source_line_start": 41658,
+      "source_line_end": 41715,
+      "patch_ids": [
+        "PATCH-TERM-0002",
+        "PATCH-TERM-0003",
+        "PATCH-TERM-0004"
+      ],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第660章 初入罗天\" and all 57 body paragraphs across L41658-L41715. The first paragraph is L41659 \"罗天星域。\"; the last is L41715 \"此言一出，孙云山面色立刻大变，他内心暗道：“是了，此人一定是雷仙使者...\". The preceding edge is SU-000644 heading \"第659章 离去\", last paragraph \"天运子默默的望着那漩涡，眼中露出奇异之芒，没...\"; the following edge is SU-000646 heading \"第661章 眉儿\", first paragraph \"“雷仙使者……”王林神色没有半点变化，平淡的...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. Patch-by-patch diplomatic/critical check: PATCH-TERM-0002 [expected \"第660章 初入罗云\" => replacement \"第660章 初入罗天\"]; PATCH-TERM-0003 [expected \"罗云星域\" => replacement \"罗天星域\"]; PATCH-TERM-0004 [expected \"罗云星域\" => replacement \"罗天星域\"]. This is chapter 660. The repeated V07 heading formerly present immediately before this heading at L41655 was removed; the chapter retains its independent heading and body boundary. ISSUE-STRUCT-0002 is cited here only as cross-boundary review-context for the deleted repeated V07 heading; the repair-applied relation belongs to V07, not to SU-000645 itself.",
+      "disposition_rationale": "SU-000645 heading \"第660章 初入罗天\" and L41658-L41715 form one complete physical unit, with both neighboring boundaries closed. Each listed patch is locked to exact source evidence and changes no paragraph ownership. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Verified patches PATCH-TERM-0002,PATCH-TERM-0003,PATCH-TERM-0004; Read the recorded structural special case."
+    },
+    {
+      "scope_id": "SU-000646",
+      "scope_subject_sha256": "DE134935CA20D8D14C9D480EA839DE840023E838B3DC43138C203029D7D67E19",
+      "source_critical_sha256": "B7E21926812F7F94C7A760F893FEB3FFF19700AE9EB69C9C316563E58F9CE7BB",
+      "review_status": "approved",
+      "issue_ids": [],
+      "paragraph_count": 58,
+      "source_line_start": 41718,
+      "source_line_end": 41776,
+      "patch_ids": [],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第661章 眉儿\" and all 58 body paragraphs across L41718-L41776. The first paragraph is L41719 \"“雷仙使者……”王林神色没有半点变化，平淡的扫了四人一眼，既没有承认...\"; the last is L41776 \"几百年的相处，让他对这弟子更加爱护，甚至为了她，放弃继续在这里寻找天...\". The preceding edge is SU-000645 heading \"第660章 初入罗天\", last paragraph \"此言一出，孙云山面色立刻大变，他内心暗道：“...\"; the following edge is SU-000647 heading \"第662章 谋玉\", first paragraph \"罗天星域、冉云星。\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. Whole-book variant search: TYPO-CAND-0010 pattern \"微不可查\" retained under its recorded literary/orthographic rationale.",
+      "disposition_rationale": "SU-000646 heading \"第661章 眉儿\" and L41718-L41776 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Preserved variants TYPO-CAND-0010."
+    },
+    {
+      "scope_id": "SU-000647",
+      "scope_subject_sha256": "F0A6E74AD5A7C1989D6980F2CD7EE65BB2C79904478EFCD4E9A9BDAB91426967",
+      "source_critical_sha256": "BD08F07E6A3B0B455B16A3426F99CD52CD5523FF6B291F44A62B8D18F12A084A",
+      "review_status": "approved",
+      "issue_ids": [],
+      "paragraph_count": 57,
+      "source_line_start": 41779,
+      "source_line_end": 41836,
+      "patch_ids": [],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第662章 谋玉\" and all 57 body paragraphs across L41779-L41836. The first paragraph is L41780 \"罗天星域、冉云星。\"; the last is L41836 \"至于最后的那把飞剑，王林没有印下任何意境，而是打出一道挪移印诀，拍在...\". The preceding edge is SU-000646 heading \"第661章 眉儿\", last paragraph \"几百年的相处，让他对这弟子更加爱护，甚至为了...\"; the following edge is SU-000648 heading \"第663章 孙老\", first paragraph \"右手在半空挥洒，三个法宝化作晶光落在了王林手...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. Whole-book variant search: TYPO-CAND-0005 pattern \"柱香\" retained under its recorded literary/orthographic rationale.",
+      "disposition_rationale": "SU-000647 heading \"第662章 谋玉\" and L41779-L41836 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Preserved variants TYPO-CAND-0005."
+    },
+    {
+      "scope_id": "SU-000648",
+      "scope_subject_sha256": "2B2F2F509A735AF164B1E36ABBACB707C5CD6CDE55A1119EAAB14958635CABEA",
+      "source_critical_sha256": "9A4D8B21DF957101D8A2BA8858EB19DDEA691EB2D7EE4325E475B7E6064BFC63",
+      "review_status": "approved",
+      "issue_ids": [],
+      "paragraph_count": 58,
+      "source_line_start": 41839,
+      "source_line_end": 41897,
+      "patch_ids": [
+        "PATCH-GLOBAL-0125"
+      ],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第663章 孙老\" and all 58 body paragraphs across L41839-L41897. The first paragraph is L41840 \"右手在半空挥洒，三个法宝化作晶光落在了王林手心之上，彼此缓缓的转动，...\"; the last is L41897 \"从宝合楼内走出一个老者，此人驼着背，样子极为苍老，脸上更是充满了岁月...\". The preceding edge is SU-000647 heading \"第662章 谋玉\", last paragraph \"至于最后的那把飞剑，王林没有印下任何意境，而...\"; the following edge is SU-000649 heading \"第664章 错过\", first paragraph \"中年男子恭敬的说道：“是一把飞剑，晚辈看了，...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. Patch-by-patch diplomatic/critical check: PATCH-GLOBAL-0125 [expected \"不敢兴趣\" => replacement \"不感兴趣\"]. Whole-book variant search: TYPO-CAND-0037 pattern \"炫丽\" retained under its recorded literary/orthographic rationale.",
+      "disposition_rationale": "SU-000648 heading \"第663章 孙老\" and L41839-L41897 form one complete physical unit, with both neighboring boundaries closed. Each listed patch is locked to exact source evidence and changes no paragraph ownership. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Verified patches PATCH-GLOBAL-0125; Preserved variants TYPO-CAND-0037."
+    },
+    {
+      "scope_id": "SU-000649",
+      "scope_subject_sha256": "66A22DCEB9F715D27756C269E0D26A454C96E8CB390C0BFA8DBC652CF4B0BDC8",
+      "source_critical_sha256": "E8672DDB3784B67318F0642290D0ABAA37F9352341DA6C93F8646CBDC2BA1F3C",
+      "review_status": "approved",
+      "issue_ids": [],
+      "paragraph_count": 55,
+      "source_line_start": 41900,
+      "source_line_end": 41955,
+      "patch_ids": [],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第664章 错过\" and all 55 body paragraphs across L41900-L41955. The first paragraph is L41901 \"中年男子恭敬的说道：“是一把飞剑，晚辈看了，极为寻常，或许真有什么神...\"; the last is L41955 \"老者接过，只看了一眼，便立刻面色前所未有的大变，甚至比之前看到飞剑时...\". The preceding edge is SU-000648 heading \"第663章 孙老\", last paragraph \"从宝合楼内走出一个老者，此人驼着背，样子极为...\"; the following edge is SU-000650 heading \"第665章 警告\", first paragraph \"老者直勾勾的盯着这传承伪仙宝，眼中微不可查的...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. The whole-book variant, fixed-expression, and exact-repeat indexes leave no unresolved or deletion proposal for this scope; no majority spelling was imposed on valid source diction.",
+      "disposition_rationale": "SU-000649 heading \"第664章 错过\" and L41900-L41955 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Full alignment reading complete; no active unresolved source condition."
+    },
+    {
+      "scope_id": "SU-000650",
+      "scope_subject_sha256": "08D3F98BEF4E8DACCCE7C2933F18B896B01FB3FA45F0258573CCB30E971142FD",
+      "source_critical_sha256": "0D71D2C3FA79FD6F04974713348716489F6A54CEA6D426CBAAD0BBBDC7F56FF3",
+      "review_status": "approved",
+      "issue_ids": [],
+      "paragraph_count": 61,
+      "source_line_start": 41958,
+      "source_line_end": 42019,
+      "patch_ids": [],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第665章 警告\" and all 61 body paragraphs across L41958-L42019. The first paragraph is L41959 \"老者直勾勾的盯着这传承伪仙宝，眼中微不可查的露出贪婪。\"; the last is L42019 \"“他最后的那一眼，是警告么……是了，他在告诉我，不要去打扰他……此人...\". The preceding edge is SU-000649 heading \"第664章 错过\", last paragraph \"老者接过，只看了一眼，便立刻面色前所未有的大...\"; the following edge is SU-000651 heading \"第666章 女扮男装\", first paragraph \"低调，是王林在冉云星准备行事的方法，以便使得...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. Whole-book variant search: TYPO-CAND-0010 pattern \"微不可查\" retained under its recorded literary/orthographic rationale.",
+      "disposition_rationale": "SU-000650 heading \"第665章 警告\" and L41958-L42019 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Preserved variants TYPO-CAND-0010."
+    },
+    {
+      "scope_id": "SU-000651",
+      "scope_subject_sha256": "84654E0A346489B284D35C1FB9148C873499989A632766F1618013F60A343D0A",
+      "source_critical_sha256": "3ABD3734211246FA8D2F0537596277BB0D552DDFD69D4590D2BEECA24585048D",
+      "review_status": "approved",
+      "issue_ids": [],
+      "paragraph_count": 55,
+      "source_line_start": 42022,
+      "source_line_end": 42077,
+      "patch_ids": [],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第666章 女扮男装\" and all 55 body paragraphs across L42022-L42077. The first paragraph is L42023 \"低调，是王林在冉云星准备行事的方法，以便使得自己可以安心修炼，早日提...\"; the last is L42077 \"若是我不为这丹药心动，则代表我的修为已经踏出了修道的第一步。”王林摸...\". The preceding edge is SU-000650 heading \"第665章 警告\", last paragraph \"“他最后的那一眼，是警告么……是了，他在告诉...\"; the following edge is SU-000652 heading \"第667章 针对王林的特殊法宝\", first paragraph \"罗天星域北域，一道长虹疾驰，其内传出沧桑的声...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. The whole-book variant, fixed-expression, and exact-repeat indexes leave no unresolved or deletion proposal for this scope; no majority spelling was imposed on valid source diction.",
+      "disposition_rationale": "SU-000651 heading \"第666章 女扮男装\" and L42022-L42077 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Full alignment reading complete; no active unresolved source condition."
+    },
+    {
+      "scope_id": "SU-000652",
+      "scope_subject_sha256": "78878D24B8BAAEDEBDFAA5F57EC1C6EEC4014332B8D624998254FA2F4C2CDB3F",
+      "source_critical_sha256": "153BD7E0CF4B6283E64BBB918EC86333EFC65B38F210A82CE82E556DE25C3FB4",
+      "review_status": "approved",
+      "issue_ids": [],
+      "paragraph_count": 64,
+      "source_line_start": 42080,
+      "source_line_end": 42144,
+      "patch_ids": [],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第667章 针对王林的特殊法宝\" and all 64 body paragraphs across L42080-L42144. The first paragraph is L42081 \"罗天星域北域，一道长虹疾驰，其内传出沧桑的声音。\"; the last is L42144 \"这孙析，正是冉云星上三个问鼎修士之一，孙家的问鼎初期老祖。从海底修炼...\". The preceding edge is SU-000651 heading \"第666章 女扮男装\", last paragraph \"若是我不为这丹药心动，则代表我的修为已经踏出...\"; the following edge is SU-000653 heading \"第668章 四年前之因\", first paragraph \"“许某给过你警告！”王林平淡的说道。在他的心...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. The whole-book variant, fixed-expression, and exact-repeat indexes leave no unresolved or deletion proposal for this scope; no majority spelling was imposed on valid source diction.",
+      "disposition_rationale": "SU-000652 heading \"第667章 针对王林的特殊法宝\" and L42080-L42144 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Full alignment reading complete; no active unresolved source condition."
+    },
+    {
+      "scope_id": "SU-000653",
+      "scope_subject_sha256": "7C326E6F1F899E6F708035166B75A6E60127B2756FF127A10F1579FFE5F20227",
+      "source_critical_sha256": "63A9F6BF1A2DB71FD7579C75210E369C7EAC44ED9B96CBA7A172D12A80754E02",
+      "review_status": "approved",
+      "issue_ids": [],
+      "paragraph_count": 56,
+      "source_line_start": 42147,
+      "source_line_end": 42203,
+      "patch_ids": [],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第668章 四年前之因\" and all 56 body paragraphs across L42147-L42203. The first paragraph is L42148 \"“许某给过你警告！”王林平淡的说道。在他的心底，这孙析修为虽说与他相...\"; the last is L42203 \"“接下来拍卖的，是一枚八品丹药，此丹药唯有问鼎修士才可服下，若是问鼎...\". The preceding edge is SU-000652 heading \"第667章 针对王林的特殊法宝\", last paragraph \"这孙析，正是冉云星上三个问鼎修士之一，孙家的...\"; the following edge is SU-000654 heading \"第669章 孙泰\", first paragraph \"只见二楼拍卖大厅中，一个身穿红色长袍的中年男...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. The whole-book variant, fixed-expression, and exact-repeat indexes leave no unresolved or deletion proposal for this scope; no majority spelling was imposed on valid source diction.",
+      "disposition_rationale": "SU-000653 heading \"第668章 四年前之因\" and L42147-L42203 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Full alignment reading complete; no active unresolved source condition."
+    },
+    {
+      "scope_id": "SU-000654",
+      "scope_subject_sha256": "3AC37ACD5366A097FEB6EB8A30861C8DFB5B9652E7F74076ADBB9816DC6C461D",
+      "source_critical_sha256": "61BFD441B98078F6155BDE4711AB351C85BEB110EB0AC62040DC2F78CD640AA5",
+      "review_status": "approved",
+      "issue_ids": [],
+      "paragraph_count": 47,
+      "source_line_start": 42206,
+      "source_line_end": 42253,
+      "patch_ids": [],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第669章 孙泰\" and all 47 body paragraphs across L42206-L42253. The first paragraph is L42207 \"只见二楼拍卖大厅中，一个身穿红色长袍的中年男子，手里拿着一个墨玉盒，...\"; the last is L42253 \"盘膝坐在一旁，王林望着孙泰，开口道：“你现在，可以说了！”\". The preceding edge is SU-000653 heading \"第668章 四年前之因\", last paragraph \"“接下来拍卖的，是一枚八品丹药，此丹药唯有问...\"; the following edge is SU-000655 heading \"第670章 生死之上，可是因果\", first paragraph \"孙泰眼中露出复杂，看着王林，许久说不出话来，...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. The whole-book variant, fixed-expression, and exact-repeat indexes leave no unresolved or deletion proposal for this scope; no majority spelling was imposed on valid source diction.",
+      "disposition_rationale": "SU-000654 heading \"第669章 孙泰\" and L42206-L42253 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Full alignment reading complete; no active unresolved source condition."
+    },
+    {
+      "scope_id": "SU-000655",
+      "scope_subject_sha256": "70863C8304F7F791F6D45B9186D4C0E7D563554FF755C179D0C4E1AA5ECFEC5C",
+      "source_critical_sha256": "4D531D663001D7EA602AEFB9A94323746D1ABAAF7D6B335E11CCF85C201FB15B",
+      "review_status": "approved",
+      "issue_ids": [],
+      "paragraph_count": 59,
+      "source_line_start": 42256,
+      "source_line_end": 42315,
+      "patch_ids": [],
+      "checks": {
+        "diplomatic_critical_checked": true,
+        "adjacent_continuity_checked": true,
+        "full_text_variants_checked": true,
+        "heading_paragraph_quote_checked": true
+      },
+      "findings": "Read heading \"第670章 生死之上，可是因果\" and all 59 body paragraphs across L42256-L42315. The first paragraph is L42257 \"孙泰眼中露出复杂，看着王林，许久说不出话来，他修为跌至化神期，但眼力...\"; the last is L42315 \"“因果，生死轮回意境之后，又一表现，甚至可以说，这因果，便是生与死的...\". The preceding edge is SU-000654 heading \"第669章 孙泰\", last paragraph \"盘膝坐在一旁，王林望着孙泰，开口道：“你现在...\"; the following edge is SU-000656 heading \"第671章 仙风轻拂，树欲不静\", first paragraph \"有人说生与死，是世间最莫测之事，因为凡人，无...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. The whole-book variant, fixed-expression, and exact-repeat indexes leave no unresolved or deletion proposal for this scope; no majority spelling was imposed on valid source diction.",
+      "disposition_rationale": "SU-000655 heading \"第670章 生死之上，可是因果\" and L42256-L42315 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+      "notes": "Full alignment reading complete; no active unresolved source condition."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "dossier_type": "m1-alignment-batch-counter-review",
+  "stage": "M1",
+  "batch_id": "M1-V07-01",
+  "producer_receipt_id": "RCP-20260810-1058",
+  "producer_output_sha256": "3871CF4C20BC59AE2731833E83C96C132CAB242970021065B77C1773255232C2",
+  "subject_sha256": "845ACD3FDAD12C5A8F84B90950EA98ABC1850EB3CE15E7F11B1A068BCC175CB8",
+  "scope_reviews": [
+    {
+      "scope_id": "V07",
+      "scope_subject_sha256": "0BE85A7F7E701BBB7A336046DE8858E62A50492D1B305A850E76DC1360477CB2",
+      "recommendation": "approved",
+      "findings": "Independent volume-heading read: V07@L41591 diplomatic \"第七卷 名震罗云 第659章 离去\" versus critical \"第七卷 名震罗天\". The source line is also the anchor of SU-000644, so the split was challenged as a possible prose move. Previous edge SU-000643 \"第658章 老怪降临（2）（此卷终）\" / \"凌天候一掌按下，打开了妖灵之门，大袖一甩，踏步而去……\"; next edge SU-000644 \"第659章 离去\" / \"这一掌，印在的是妖灵漩涡，但撼动的，却是整个妖灵之地，这一刻，妖灵之地九郡，轰然颤动。\". No display-number claim applies to a volume-heading scope. Approved patch anchors rerun: PATCH-TERM-0001@41591 \"第七卷 名震罗云 第659章 离去\"→\"第七卷 名震罗天 / 第659章 离去\". Issue challenge: ISSUE-STRUCT-0002/repair-applied: 第七卷卷题与659章合行，660章前又重复; L41591 \"第七卷 名震罗云 第659章 离去\"; link note V07卷题由L41591合行拆出并按内部专名证据定为“名震罗天”，L41655重复卷题删除。. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for V07. Anchor \"第七卷 名震罗天\". V07 has one effective current volume anchor, and the independent previous/next-edge check found no body paragraph absorbed by its display repair. Approved patch coverage is PATCH-TERM-0001."
+    },
+    {
+      "scope_id": "SU-000644",
+      "scope_subject_sha256": "D3B3FF215C3AEC3CA5777BE8434AFFE188C3FE1B3F6D7A82F92B7DA5012BB1B0",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000644@L41591-L41652, diplomatic heading \"第七卷 名震罗云 第659章 离去\", critical heading \"第659章 离去\", 61 body paragraphs. First anchor SU-000644-P0001@L41592 \"这一掌，印在的是妖灵漩涡，但撼动的，却是整个妖灵之地，这一刻，妖灵之地九郡，轰然颤动。\"; last anchor SU-000644-P0061@L41652 \"天运子默默的望着那漩涡，眼中露出奇异之芒，没有人，可以看出他的心思。\". Previous edge V07 \"第七卷 名震罗天\"; next edge SU-000645 \"第660章 初入罗天\" / \"罗天星域。\". Body challenge counts: heading-like paragraphs=0, curly quotes=21/21, exact-duplicate membership=none. Display-number challenge: 659 has one physical occurrence in the reconstructed corpus. Approved patch anchors rerun: PATCH-TERM-0001@41591 \"第七卷 名震罗云 第659章 离去\"→\"第七卷 名震罗天 / 第659章 离去\". Issue challenge: ISSUE-STRUCT-0002/review-context: 第七卷卷题与659章合行，660章前又重复; L41591 \"第七卷 名震罗云 第659章 离去\"; link note L41591卷题／第659章合行是V07卷首结构取证锚点。. Candidate-ledger cross-search: TYPO-CAND-0010:preserve \"微不可查\"×1; TYPO-CAND-0018:preserve \"旋涡\"×1. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000644. Anchor \"第659章 离去\". Every recorded approved patch was checked against its diplomatic anchor and current replacement; paragraph count, first/last anchors, and both neighboring units remain stable. Patches PATCH-TERM-0001 repair wording/display only and create no new boundary claim."
+    },
+    {
+      "scope_id": "SU-000645",
+      "scope_subject_sha256": "7C5B68F162156BDDABB0209389CA953760A9A4C0E49F642321D936752804F7BA",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000645@L41658-L41715, diplomatic heading \"第660章 初入罗云\", critical heading \"第660章 初入罗天\", 57 body paragraphs. First anchor SU-000645-P0001@L41659 \"罗天星域。\"; last anchor SU-000645-P0057@L41715 \"此言一出，孙云山面色立刻大变，他内心暗道：“是了，此人一定是雷仙使者！只是……这雷仙使者为什么要去冉云星……”\". Previous edge SU-000644 \"第659章 离去\" / \"天运子默默的望着那漩涡，眼中露出奇异之芒，没有人，可以看出他的心思。\"; next edge SU-000646 \"第661章 眉儿\" / \"“雷仙使者……”王林神色没有半点变化，平淡的扫了四人一眼，既没有承认，也没有否认。\". Body challenge counts: heading-like paragraphs=0, curly quotes=12/12, exact-duplicate membership=none. Display-number challenge: 660 has one physical occurrence in the reconstructed corpus. Approved patch anchors rerun: PATCH-TERM-0002@41658 \"第660章 初入罗云\"→\"第660章 初入罗天\"; PATCH-TERM-0003@41687 \"罗云星域\"→\"罗天星域\"; PATCH-TERM-0004@41711 \"罗云星域\"→\"罗天星域\". Issue challenge: ISSUE-STRUCT-0002/review-context: 第七卷卷题与659章合行，660章前又重复; L41591 \"第七卷 名震罗云 第659章 离去\"; L41655 \"第七卷 名震罗云\"; link note L41655重复卷题位于SU-000644与SU-000645边界；删除仅修复显示层，不移动正文。. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000645. Anchor \"第660章 初入罗天\". Every recorded approved patch was checked against its diplomatic anchor and current replacement; paragraph count, first/last anchors, and both neighboring units remain stable. Patches PATCH-TERM-0002,PATCH-TERM-0003,PATCH-TERM-0004 repair wording/display only and create no new boundary claim."
+    },
+    {
+      "scope_id": "SU-000646",
+      "scope_subject_sha256": "DE134935CA20D8D14C9D480EA839DE840023E838B3DC43138C203029D7D67E19",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000646@L41718-L41776, diplomatic heading \"第661章 眉儿\", critical heading \"第661章 眉儿\", 58 body paragraphs. First anchor SU-000646-P0001@L41719 \"“雷仙使者……”王林神色没有半点变化，平淡的扫了四人一眼，既没有承认，也没有否认。\"; last anchor SU-000646-P0058@L41776 \"几百年的相处，让他对这弟子更加爱护，甚至为了她，放弃继续在这里寻找天逆珠。而是带其回罗天星域。\". Previous edge SU-000645 \"第660章 初入罗天\" / \"此言一出，孙云山面色立刻大变，他内心暗道：“是了，此人一定是雷仙使者！只是……这雷仙使者为什么…\"; next edge SU-000647 \"第662章 谋玉\" / \"罗天星域、冉云星。\". Body challenge counts: heading-like paragraphs=0, curly quotes=20/20, exact-duplicate membership=none. Display-number challenge: 661 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger cross-search: TYPO-CAND-0010:preserve \"微不可查\"×1. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000646. Anchor \"第661章 眉儿\". The heading and 58 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+    },
+    {
+      "scope_id": "SU-000647",
+      "scope_subject_sha256": "F0A6E74AD5A7C1989D6980F2CD7EE65BB2C79904478EFCD4E9A9BDAB91426967",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000647@L41779-L41836, diplomatic heading \"第662章 谋玉\", critical heading \"第662章 谋玉\", 57 body paragraphs. First anchor SU-000647-P0001@L41780 \"罗天星域、冉云星。\"; last anchor SU-000647-P0057@L41836 \"至于最后的那把飞剑，王林没有印下任何意境，而是打出一道挪移印诀，拍在了飞剑内。\". Previous edge SU-000646 \"第661章 眉儿\" / \"几百年的相处，让他对这弟子更加爱护，甚至为了她，放弃继续在这里寻找天逆珠。而是带其回罗天星域。\"; next edge SU-000648 \"第663章 孙老\" / \"右手在半空挥洒，三个法宝化作晶光落在了王林手心之上，彼此缓缓的转动，散出夺目的光芒，看去极为炫…\". Body challenge counts: heading-like paragraphs=0, curly quotes=14/14, exact-duplicate membership=none. Display-number challenge: 662 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger cross-search: TYPO-CAND-0005:preserve \"柱香\"×1. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000647. Anchor \"第662章 谋玉\". The heading and 57 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+    },
+    {
+      "scope_id": "SU-000648",
+      "scope_subject_sha256": "2B2F2F509A735AF164B1E36ABBACB707C5CD6CDE55A1119EAAB14958635CABEA",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000648@L41839-L41897, diplomatic heading \"第663章 孙老\", critical heading \"第663章 孙老\", 58 body paragraphs. First anchor SU-000648-P0001@L41840 \"右手在半空挥洒，三个法宝化作晶光落在了王林手心之上，彼此缓缓的转动，散出夺目的光芒，看去极为炫丽。\"; last anchor SU-000648-P0058@L41897 \"从宝合楼内走出一个老者，此人驼着背，样子极为苍老，脸上更是充满了岁月的痕迹，他双眼并无太多的神采，望着中年男子，平淡的说道：“什么法宝？”\". Previous edge SU-000647 \"第662章 谋玉\" / \"至于最后的那把飞剑，王林没有印下任何意境，而是打出一道挪移印诀，拍在了飞剑内。\"; next edge SU-000649 \"第664章 错过\" / \"中年男子恭敬的说道：“是一把飞剑，晚辈看了，极为寻常，或许真有什么神通之处，但想来也不会太强，…\". Body challenge counts: heading-like paragraphs=0, curly quotes=20/20, exact-duplicate membership=none. Display-number challenge: 663 has one physical occurrence in the reconstructed corpus. Approved patch anchors rerun: PATCH-GLOBAL-0125@global \"不敢兴趣\"→\"不感兴趣\". No issue-scope relation is active or contextual here. Candidate-ledger cross-search: TYPO-CAND-0037:preserve \"炫丽\"×1. Withdrawn-patch challenge: PATCH-GLOBAL-0115 retained-source \"炫丽\" (visible=2, withdrawn replacement hits=0).",
+      "rationale": "Recommendation approved for SU-000648. Anchor \"第663章 孙老\". Every recorded approved patch was checked against its diplomatic anchor and current replacement; paragraph count, first/last anchors, and both neighboring units remain stable. Patches PATCH-GLOBAL-0125 repair wording/display only and create no new boundary claim."
+    },
+    {
+      "scope_id": "SU-000649",
+      "scope_subject_sha256": "66A22DCEB9F715D27756C269E0D26A454C96E8CB390C0BFA8DBC652CF4B0BDC8",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000649@L41900-L41955, diplomatic heading \"第664章 错过\", critical heading \"第664章 错过\", 55 body paragraphs. First anchor SU-000649-P0001@L41901 \"中年男子恭敬的说道：“是一把飞剑，晚辈看了，极为寻常，或许真有什么神通之处，但想来也不会太强，这一类法宝，不符合我们宝合楼的交易条例。”\"; last anchor SU-000649-P0055@L41955 \"老者接过，只看了一眼，便立刻面色前所未有的大变，甚至比之前看到飞剑时还要震惊，他失声道：“传承伪仙宝！！”\". Previous edge SU-000648 \"第663章 孙老\" / \"从宝合楼内走出一个老者，此人驼着背，样子极为苍老，脸上更是充满了岁月的痕迹，他双眼并无太多的神…\"; next edge SU-000650 \"第665章 警告\" / \"老者直勾勾的盯着这传承伪仙宝，眼中微不可查的露出贪婪。\". Body challenge counts: heading-like paragraphs=0, curly quotes=26/26, exact-duplicate membership=none. Display-number challenge: 664 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000649. Anchor \"第664章 错过\". The heading and 55 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+    },
+    {
+      "scope_id": "SU-000650",
+      "scope_subject_sha256": "08D3F98BEF4E8DACCCE7C2933F18B896B01FB3FA45F0258573CCB30E971142FD",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000650@L41958-L42019, diplomatic heading \"第665章 警告\", critical heading \"第665章 警告\", 61 body paragraphs. First anchor SU-000650-P0001@L41959 \"老者直勾勾的盯着这传承伪仙宝，眼中微不可查的露出贪婪。\"; last anchor SU-000650-P0061@L42019 \"“他最后的那一眼，是警告么……是了，他在告诉我，不要去打扰他……此人，有这个资格，对我这般说话……”男子沉默，许久，身子一动，直接从海底飞出，踏步…\". Previous edge SU-000649 \"第664章 错过\" / \"老者接过，只看了一眼，便立刻面色前所未有的大变，甚至比之前看到飞剑时还要震惊，他失声道：“传承…\"; next edge SU-000651 \"第666章 女扮男装\" / \"低调，是王林在冉云星准备行事的方法，以便使得自己可以安心修炼，早日提高修为返回联盟星域。\". Body challenge counts: heading-like paragraphs=0, curly quotes=23/23, exact-duplicate membership=none. Display-number challenge: 665 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger cross-search: TYPO-CAND-0010:preserve \"微不可查\"×1. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000650. Anchor \"第665章 警告\". The heading and 61 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+    },
+    {
+      "scope_id": "SU-000651",
+      "scope_subject_sha256": "84654E0A346489B284D35C1FB9148C873499989A632766F1618013F60A343D0A",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000651@L42022-L42077, diplomatic heading \"第666章 女扮男装\", critical heading \"第666章 女扮男装\", 55 body paragraphs. First anchor SU-000651-P0001@L42023 \"低调，是王林在冉云星准备行事的方法，以便使得自己可以安心修炼，早日提高修为返回联盟星域。\"; last anchor SU-000651-P0055@L42077 \"若是我不为这丹药心动，则代表我的修为已经踏出了修道的第一步。”王林摸了摸装有二十万仙玉的储物袋，便把此事略过。\". Previous edge SU-000650 \"第665章 警告\" / \"“他最后的那一眼，是警告么……是了，他在告诉我，不要去打扰他……此人，有这个资格，对我这般说话…\"; next edge SU-000652 \"第667章 针对王林的特殊法宝\" / \"罗天星域北域，一道长虹疾驰，其内传出沧桑的声音。\". Body challenge counts: heading-like paragraphs=0, curly quotes=21/21, exact-duplicate membership=none. Display-number challenge: 666 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000651. Anchor \"第666章 女扮男装\". The heading and 55 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+    },
+    {
+      "scope_id": "SU-000652",
+      "scope_subject_sha256": "78878D24B8BAAEDEBDFAA5F57EC1C6EEC4014332B8D624998254FA2F4C2CDB3F",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000652@L42080-L42144, diplomatic heading \"第667章 针对王林的特殊法宝\", critical heading \"第667章 针对王林的特殊法宝\", 64 body paragraphs. First anchor SU-000652-P0001@L42081 \"罗天星域北域，一道长虹疾驰，其内传出沧桑的声音。\"; last anchor SU-000652-P0064@L42144 \"这孙析，正是冉云星上三个问鼎修士之一，孙家的问鼎初期老祖。从海底修炼结束后，他便直奔这冉运城而来。\". Previous edge SU-000651 \"第666章 女扮男装\" / \"若是我不为这丹药心动，则代表我的修为已经踏出了修道的第一步。”王林摸了摸装有二十万仙玉的储物袋…\"; next edge SU-000653 \"第668章 四年前之因\" / \"“许某给过你警告！”王林平淡的说道。在他的心底，这孙析修为虽说与他相当，但却没有放在他的眼中，…\". Body challenge counts: heading-like paragraphs=0, curly quotes=24/24, exact-duplicate membership=none. Display-number challenge: 667 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000652. Anchor \"第667章 针对王林的特殊法宝\". The heading and 64 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+    },
+    {
+      "scope_id": "SU-000653",
+      "scope_subject_sha256": "7C326E6F1F899E6F708035166B75A6E60127B2756FF127A10F1579FFE5F20227",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000653@L42147-L42203, diplomatic heading \"第668章 四年前之因\", critical heading \"第668章 四年前之因\", 56 body paragraphs. First anchor SU-000653-P0001@L42148 \"“许某给过你警告！”王林平淡的说道。在他的心底，这孙析修为虽说与他相当，但却没有放在他的眼中，甚至可以说，这整个冉云星上，没有任何一个修士，可以让…\"; last anchor SU-000653-P0056@L42203 \"“接下来拍卖的，是一枚八品丹药，此丹药唯有问鼎修士才可服下，若是问鼎以下修为服食，立刻身体自爆而亡，现在拍卖，起价一万仙玉……”二楼内，传来一个男…\". Previous edge SU-000652 \"第667章 针对王林的特殊法宝\" / \"这孙析，正是冉云星上三个问鼎修士之一，孙家的问鼎初期老祖。从海底修炼结束后，他便直奔这冉运城而…\"; next edge SU-000654 \"第669章 孙泰\" / \"只见二楼拍卖大厅中，一个身穿红色长袍的中年男子，手里拿着一个墨玉盒，打开之后，露出其内一个婴儿…\". Body challenge counts: heading-like paragraphs=0, curly quotes=24/24, exact-duplicate membership=none. Display-number challenge: 668 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000653. Anchor \"第668章 四年前之因\". The heading and 56 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+    },
+    {
+      "scope_id": "SU-000654",
+      "scope_subject_sha256": "3AC37ACD5366A097FEB6EB8A30861C8DFB5B9652E7F74076ADBB9816DC6C461D",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000654@L42206-L42253, diplomatic heading \"第669章 孙泰\", critical heading \"第669章 孙泰\", 47 body paragraphs. First anchor SU-000654-P0001@L42207 \"只见二楼拍卖大厅中，一个身穿红色长袍的中年男子，手里拿着一个墨玉盒，打开之后，露出其内一个婴儿拳头大小的蜡丸。\"; last anchor SU-000654-P0047@L42253 \"盘膝坐在一旁，王林望着孙泰，开口道：“你现在，可以说了！”\". Previous edge SU-000653 \"第668章 四年前之因\" / \"“接下来拍卖的，是一枚八品丹药，此丹药唯有问鼎修士才可服下，若是问鼎以下修为服食，立刻身体自爆…\"; next edge SU-000655 \"第670章 生死之上，可是因果\" / \"孙泰眼中露出复杂，看着王林，许久说不出话来，他修为跌至化神期，但眼力仍在，可无论他怎么看，也看…\". Body challenge counts: heading-like paragraphs=0, curly quotes=21/21, exact-duplicate membership=none. Display-number challenge: 669 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000654. Anchor \"第669章 孙泰\". The heading and 47 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+    },
+    {
+      "scope_id": "SU-000655",
+      "scope_subject_sha256": "70863C8304F7F791F6D45B9186D4C0E7D563554FF755C179D0C4E1AA5ECFEC5C",
+      "recommendation": "approved",
+      "findings": "Independent full-unit read: SU-000655@L42256-L42315, diplomatic heading \"第670章 生死之上，可是因果\", critical heading \"第670章 生死之上，可是因果\", 59 body paragraphs. First anchor SU-000655-P0001@L42257 \"孙泰眼中露出复杂，看着王林，许久说不出话来，他修为跌至化神期，但眼力仍在，可无论他怎么看，也看不透王林的修为。\"; last anchor SU-000655-P0059@L42315 \"“因果，生死轮回意境之后，又一表现，甚至可以说，这因果，便是生与死的本源，因为有了生，所以才会结出死亡的果……”王林眼中有了一丝明悟，只不过却仍然…\". Previous edge SU-000654 \"第669章 孙泰\" / \"盘膝坐在一旁，王林望着孙泰，开口道：“你现在，可以说了！”\"; next edge SU-000656 \"第671章 仙风轻拂，树欲不静\" / \"有人说生与死，是世间最莫测之事，因为凡人，无法知晓自己何时会面临，所以，死亡的神秘，便如同那莫…\". Body challenge counts: heading-like paragraphs=0, curly quotes=24/24, exact-duplicate membership=none. Display-number challenge: 670 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+      "rationale": "Recommendation approved for SU-000655. Anchor \"第670章 生死之上，可是因果\". The heading and 59 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+    }
+  ]
+}

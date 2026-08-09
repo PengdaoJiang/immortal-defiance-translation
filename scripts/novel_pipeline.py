@@ -102,6 +102,73 @@ CHINESE_REVIEW_HEADER = (
     "issue_ids",
     "notes",
 )
+M1_ALIGNMENT_BATCH_MAX_SOURCE_UNITS = 12
+M1_ALIGNMENT_BATCH_MAX_HAN_CHARACTERS = 60_000
+M1_ALIGNMENT_BATCH_DOSSIER_KEYS = {
+    "schema_version",
+    "dossier_type",
+    "stage",
+    "batch_id",
+    "input_manifest_sha256",
+    "subject_sha256",
+    "scope_records",
+}
+M1_ALIGNMENT_SCOPE_RECORD_KEYS = {
+    "scope_id",
+    "scope_subject_sha256",
+    "source_critical_sha256",
+    "review_status",
+    "issue_ids",
+    "paragraph_count",
+    "source_line_start",
+    "source_line_end",
+    "patch_ids",
+    "checks",
+    "findings",
+    "disposition_rationale",
+    "notes",
+}
+M1_ALIGNMENT_CHECK_KEYS = {
+    "diplomatic_critical_checked",
+    "adjacent_continuity_checked",
+    "full_text_variants_checked",
+    "heading_paragraph_quote_checked",
+}
+M1_ALIGNMENT_REVIEW_KEYS = {
+    "schema_version",
+    "dossier_type",
+    "stage",
+    "batch_id",
+    "producer_receipt_id",
+    "producer_output_sha256",
+    "subject_sha256",
+    "scope_reviews",
+}
+M1_ALIGNMENT_SCOPE_REVIEW_KEYS = {
+    "scope_id",
+    "scope_subject_sha256",
+    "recommendation",
+    "findings",
+    "rationale",
+}
+M1_ALIGNMENT_ADJUDICATION_KEYS = {
+    "schema_version",
+    "dossier_type",
+    "stage",
+    "batch_id",
+    "producer_receipt_id",
+    "review_receipt_id",
+    "review_output_sha256",
+    "subject_sha256",
+    "disposition",
+    "scope_adjudications",
+}
+M1_ALIGNMENT_SCOPE_ADJUDICATION_KEYS = {
+    "scope_id",
+    "scope_subject_sha256",
+    "disposition",
+    "rationale",
+}
 N0_INVENTORY_STATUSES = {
     "unreviewed",
     "scanned",
@@ -699,6 +766,7 @@ DECISION_REQUIRED_LOCK_PATHS = {
         "data/editorial/issues.tsv",
         "data/editorial/issue-scopes.tsv",
         "data/editorial/patches.json",
+        "data/editorial/typo-candidates.tsv",
     },
     "chinese_nomenclature_research_completed": {
         "data/editorial/m2-chinese-nomenclature-snapshot.json",
@@ -820,6 +888,7 @@ class Volume:
     source_line: int
     record_index: int
     unit_count: int = 0
+    patch_ids: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -843,6 +912,7 @@ class SourceUnit:
     source_anchor_sha256: str
     critical_sha256: str
     flags: list[str]
+    patch_ids: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -894,6 +964,40 @@ def structure_signature(volumes: Sequence[Volume], units: Sequence[SourceUnit]) 
                 "heading_critical": unit.heading_critical,
                 "source_line_start": unit.source_line_start,
                 "source_anchor_sha256": unit.source_anchor_sha256,
+            }
+            for unit in units
+        ],
+    }
+    serialized = json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    )
+    return sha256_text(serialized)
+
+
+def structure_topology_signature(
+    volumes: Sequence[Volume], units: Sequence[SourceUnit]
+) -> str:
+    """Lock ordered structural facts while deliberately excluding wording."""
+    payload = {
+        "volumes": [
+            {
+                "ordinal": volume.ordinal,
+                "volume_id": volume.volume_id,
+                "declared_number": volume.declared_number,
+                "source_line": volume.source_line,
+            }
+            for volume in volumes
+        ],
+        "units": [
+            {
+                "ordinal": unit.ordinal,
+                "source_unit_id": unit.source_unit_id,
+                "volume_id": unit.volume_id,
+                "declared_start": unit.declared_start,
+                "declared_end": unit.declared_end,
+                "declared_occurrence": unit.declared_occurrence,
+                "heading_kind": unit.heading_kind,
+                "source_line_start": unit.source_line_start,
             }
             for unit in units
         ],
@@ -2929,6 +3033,7 @@ def segment_corpus(
                 heading_diplomatic=original_lines[record.source_line - 1],
                 source_line=record.source_line,
                 record_index=index,
+                patch_ids=list(record.patch_ids),
             )
         )
     volume_by_index = sorted(volumes, key=lambda item: item.record_index)
@@ -3063,6 +3168,7 @@ def segment_corpus(
                 source_anchor_sha256=sha256_text(source_anchor),
                 critical_sha256=sha256_text(critical_block),
                 flags=flags,
+                patch_ids=list(heading_record.patch_ids),
             )
         )
         volume_lookup[volume.volume_id].unit_count += 1
@@ -3132,6 +3238,9 @@ def segment_corpus(
         )
     signature = structure_signature(volumes, units)
     coverage["structure_signature_sha256"] = signature
+    coverage["topology_signature_sha256"] = structure_topology_signature(
+        volumes, units
+    )
     expected_signature = expected_structure.get("structure_signature_sha256")
     if not isinstance(expected_signature, str) or not re.fullmatch(
         r"[A-F0-9]{64}", expected_signature
@@ -3315,20 +3424,89 @@ def build_audit(
 
 
 def m0_foundation_subject_sha256(audit: dict[str, Any]) -> str:
-    """Stable semantic payload governed by the project-level M0 Codex chain."""
+    """Hash the stable M0 foundation without absorbing legitimate M1 edits.
+
+    M0 locks the immutable baseline and the corpus topology/operating contract.
+    The critical text and the legacy structure signature are deliberately not
+    part of this subject: both include wording that M1 is expected to repair.
+    """
     config = load_config()
-    payload = {
-        "source_sha256": audit["source"]["sha256"],
-        "critical_sha256": audit["critical"]["sha256"],
-        "structure": {
-            "volumes": audit["structure"]["volumes"],
-            "source_units": audit["structure"]["source_units"],
-            "paragraphs": audit["structure"]["paragraphs"],
-            "paratext_paragraphs": audit["structure"]["paratext_paragraphs"],
-            "signature_sha256": audit["structure"]["coverage"][
-                "structure_signature_sha256"
-            ],
+    structure = audit["structure"]
+    coverage = structure["coverage"]
+    expected_structure = {
+        key: value
+        for key, value in config["expected_structure"].items()
+        if key != "structure_signature_sha256"
+    }
+    actual_topology = {
+        "ordered_topology_sha256": coverage["topology_signature_sha256"],
+        "volumes": structure["volumes"],
+        "source_units": structure["source_units"],
+        "volume_unit_counts": structure["volume_unit_counts"],
+        "range_units": [
+            {
+                "source_unit_id": row["source_unit_id"],
+                "declared_range": row["declared_range"],
+                "source_line": row["source_line"],
+            }
+            for row in structure["range_units"]
+        ],
+        "repeated_number_units": [
+            {
+                "source_unit_id": row["source_unit_id"],
+                "declared_number": row["declared_number"],
+                "occurrence": row["occurrence"],
+                "source_line": row["source_line"],
+            }
+            for row in structure["repeated_number_units"]
+        ],
+        "declared_chapter_coverage": {
+            key: coverage[key]
+            for key in (
+                "first_declared_chapter",
+                "last_declared_chapter",
+                "missing_declared_numbers_after_range_expansion",
+                "repeated_declared_numbers_after_range_expansion",
+                "out_of_range_declared_numbers",
+                "logical_number_slots_counting_ranges_and_repeats",
+                "unique_declared_numbers",
+            )
         },
+    }
+    try:
+        with TRANSLATION_VOLUME_PLAN_PATH.open(
+            "r", encoding="utf-8", newline=""
+        ) as handle:
+            volume_plan_rows = list(csv.DictReader(handle, delimiter="\t"))
+    except (FileNotFoundError, UnicodeDecodeError, OSError) as exc:
+        raise PipelineError("M0 requires a readable translation volume plan") from exc
+    volume_plan_contract = [
+        {
+            key: row.get(key, "")
+            for key in (
+                "checkpoint_id",
+                "volume_id",
+                "first_source_unit",
+                "last_source_unit",
+                "expected_units",
+                "expected_paragraphs",
+                "delivery_order",
+            )
+        }
+        for row in volume_plan_rows
+    ]
+    payload = {
+        "immutable_baseline": {
+            "source_path": config["source_path"],
+            "expected": config["expected_source"],
+            "actual": {
+                key: audit["source"][key]
+                for key in ("sha256", "bytes", "physical_lines", "crlf_count")
+            },
+        },
+        "expected_topology": expected_structure,
+        "actual_topology": actual_topology,
+        "project_id": config.get("project_id"),
         "source_language": config.get("source_language"),
         "target_language": config.get("target_language"),
         "use_scope": load_json(ROOT / "data" / "editorial" / "use-scope.json"),
@@ -3342,7 +3520,11 @@ def m0_foundation_subject_sha256(audit: dict[str, Any]) -> str:
             (ROOT / "data" / "governance" / "schema.md").read_bytes()
         ),
         "milestone_contract_sha256": sha256_bytes(MILESTONE_CONTRACT_PATH.read_bytes()),
-        "volume_plan_sha256": sha256_bytes(TRANSLATION_VOLUME_PLAN_PATH.read_bytes()),
+        # `zh_characters_reference` is deliberately excluded: it is a derived
+        # workload statistic that legitimate M1 spelling repairs can change.
+        "volume_plan_contract_sha256": canonical_payload_sha256(
+            volume_plan_contract
+        ),
     }
     return canonical_payload_sha256(payload)
 
@@ -4392,6 +4574,242 @@ def chinese_alignment_scopes(corpus: Corpus) -> list[dict[str, str]]:
     return scopes
 
 
+def _ordered_unique_strings(values: Iterable[str]) -> list[str]:
+    """Preserve evidence order while removing repeated patch identifiers."""
+    return list(dict.fromkeys(value for value in values if value))
+
+
+def chinese_alignment_scope_evidence(corpus: Corpus) -> dict[str, dict[str, Any]]:
+    """Return the deterministic source evidence that an M1 dossier must quote.
+
+    These are machine-verifiable anchors, not machine literary judgments.  The
+    source-unit paragraph count intentionally retains the corpus convention of
+    counting body paragraphs; the separately bound source hash includes its
+    heading.
+    """
+    paragraphs_by_unit: defaultdict[str, list[Paragraph]] = defaultdict(list)
+    for paragraph in corpus.paragraphs:
+        paragraphs_by_unit[paragraph.source_unit_id].append(paragraph)
+
+    def paragraph_records(paragraphs: Sequence[Paragraph]) -> list[dict[str, Any]]:
+        return [
+            {
+                "paragraph_id": paragraph.paragraph_id,
+                "source_line": paragraph.source_line,
+                "diplomatic_sha256": paragraph.diplomatic_sha256,
+                "critical_sha256": paragraph.critical_sha256,
+                "patch_ids": list(paragraph.patch_ids),
+            }
+            for paragraph in paragraphs
+        ]
+
+    paratext = list(corpus.paratext_paragraphs)
+    evidence: dict[str, dict[str, Any]] = {
+        "PT-000001": {
+            "paragraph_count": len(paratext),
+            "source_line_start": min(
+                (paragraph.source_line for paragraph in paratext), default=0
+            ),
+            "source_line_end": max(
+                (paragraph.source_line for paragraph in paratext), default=0
+            ),
+            "patch_ids": _ordered_unique_strings(
+                patch_id
+                for paragraph in paratext
+                for patch_id in paragraph.patch_ids
+            ),
+            "paragraphs": paragraph_records(paratext),
+        }
+    }
+    for volume in corpus.volumes:
+        evidence[volume.volume_id] = {
+            "paragraph_count": 1,
+            "source_line_start": volume.source_line,
+            "source_line_end": volume.source_line,
+            "patch_ids": list(volume.patch_ids),
+            "paragraphs": [],
+        }
+    for unit in corpus.units:
+        paragraphs = paragraphs_by_unit[unit.source_unit_id]
+        evidence[unit.source_unit_id] = {
+            "paragraph_count": unit.paragraph_count,
+            "source_line_start": unit.source_line_start,
+            "source_line_end": unit.source_line_end,
+            "patch_ids": _ordered_unique_strings(
+                [
+                    *unit.patch_ids,
+                    *(
+                        patch_id
+                        for paragraph in paragraphs
+                        for patch_id in paragraph.patch_ids
+                    ),
+                ]
+            ),
+            "paragraphs": paragraph_records(paragraphs),
+        }
+    return evidence
+
+
+def _source_unit_han_character_count(
+    unit: SourceUnit, paragraphs: Sequence[Paragraph]
+) -> int:
+    text = "\n".join(
+        [unit.heading_critical, *(paragraph.zh_critical for paragraph in paragraphs)]
+    )
+    return len(HAN_RE.findall(text))
+
+
+def chinese_alignment_batches(corpus: Corpus) -> list[dict[str, Any]]:
+    """Partition M1 into deterministic, volume-local evidence batches.
+
+    Paratext is its own batch.  A volume heading accompanies that volume's
+    first batch.  Each body batch has at most twelve source units and at most
+    60,000 Han characters.  A source unit that is itself over the character
+    ceiling is rejected explicitly rather than silently creating an unbounded
+    task.
+    """
+    batches: list[dict[str, Any]] = [
+        {"batch_id": "M1-PT", "volume_id": "", "scope_ids": ["PT-000001"]}
+    ]
+    paragraphs_by_unit: defaultdict[str, list[Paragraph]] = defaultdict(list)
+    for paragraph in corpus.paragraphs:
+        paragraphs_by_unit[paragraph.source_unit_id].append(paragraph)
+    units_by_volume: defaultdict[str, list[SourceUnit]] = defaultdict(list)
+    for unit in corpus.units:
+        units_by_volume[unit.volume_id].append(unit)
+    for volume in corpus.volumes:
+        batch_number = 1
+        member_ids: list[str] = [volume.volume_id]
+        source_unit_count = 0
+        han_character_count = 0
+
+        def emit() -> None:
+            nonlocal batch_number, member_ids, source_unit_count, han_character_count
+            batches.append(
+                {
+                    "batch_id": f"M1-{volume.volume_id}-{batch_number:02d}",
+                    "volume_id": volume.volume_id,
+                    "scope_ids": list(member_ids),
+                }
+            )
+            batch_number += 1
+            member_ids = []
+            source_unit_count = 0
+            han_character_count = 0
+
+        for unit in units_by_volume[volume.volume_id]:
+            unit_han_count = _source_unit_han_character_count(
+                unit, paragraphs_by_unit[unit.source_unit_id]
+            )
+            if unit_han_count > M1_ALIGNMENT_BATCH_MAX_HAN_CHARACTERS:
+                raise PipelineError(
+                    f"{unit.source_unit_id} contains {unit_han_count} Han characters; "
+                    f"the M1 batch ceiling is {M1_ALIGNMENT_BATCH_MAX_HAN_CHARACTERS}"
+                )
+            if source_unit_count and (
+                source_unit_count >= M1_ALIGNMENT_BATCH_MAX_SOURCE_UNITS
+                or han_character_count + unit_han_count
+                > M1_ALIGNMENT_BATCH_MAX_HAN_CHARACTERS
+            ):
+                emit()
+            member_ids.append(unit.source_unit_id)
+            source_unit_count += 1
+            han_character_count += unit_han_count
+        if member_ids:
+            emit()
+    return batches
+
+
+def chinese_alignment_batch_subject_sha256(
+    scope_ids: Sequence[str], rows_by_scope: dict[str, dict[str, str]]
+) -> str:
+    """Hash ordered M1 ledger payloads while excluding governance pointers."""
+    return canonical_payload_sha256(
+        [
+            {
+                "scope_id": scope_id,
+                "scope_subject_sha256": governed_subject_sha256(
+                    rows_by_scope[scope_id], exclude_status=False
+                ),
+            }
+            for scope_id in scope_ids
+        ]
+    )
+
+
+M1_ALIGNMENT_INPUT_PATHS = (
+    "data/editorial/patches.json",
+    "data/editorial/issues.tsv",
+    "data/editorial/issue-scopes.tsv",
+    "data/editorial/typo-candidates.tsv",
+)
+
+
+def chinese_alignment_batch_input_manifest(
+    corpus: Corpus, batch: dict[str, Any]
+) -> dict[str, Any]:
+    """Build the canonical locked-input manifest for one M1 production task."""
+    scopes = chinese_alignment_scopes(corpus)
+    scope_order = {scope["scope_id"]: index for index, scope in enumerate(scopes)}
+    scopes_by_id = {scope["scope_id"]: scope for scope in scopes}
+    evidence = chinese_alignment_scope_evidence(corpus)
+    scope_inputs: list[dict[str, Any]] = []
+    for scope_id in batch["scope_ids"]:
+        index = scope_order[scope_id]
+        previous_scope = scopes[index - 1] if index else None
+        following_scope = scopes[index + 1] if index + 1 < len(scopes) else None
+        scope_inputs.append(
+            {
+                "scope_id": scope_id,
+                "source_critical_sha256": scopes_by_id[scope_id][
+                    "source_critical_sha256"
+                ],
+                "previous_scope": (
+                    {
+                        "scope_id": previous_scope["scope_id"],
+                        "source_critical_sha256": previous_scope[
+                            "source_critical_sha256"
+                        ],
+                    }
+                    if previous_scope is not None
+                    else None
+                ),
+                "following_scope": (
+                    {
+                        "scope_id": following_scope["scope_id"],
+                        "source_critical_sha256": following_scope[
+                            "source_critical_sha256"
+                        ],
+                    }
+                    if following_scope is not None
+                    else None
+                ),
+                "paragraphs": evidence[scope_id]["paragraphs"],
+                "patch_ids": evidence[scope_id]["patch_ids"],
+            }
+        )
+    locked_inputs = [
+        {
+            "path": relative_path,
+            "sha256": sha256_bytes((ROOT / relative_path).read_bytes()),
+        }
+        for relative_path in M1_ALIGNMENT_INPUT_PATHS
+    ]
+    return {
+        "schema_version": 1,
+        "stage": "M1",
+        "batch_id": batch["batch_id"],
+        "scope_inputs": scope_inputs,
+        "locked_inputs": locked_inputs,
+    }
+
+
+def chinese_alignment_batch_input_manifest_sha256(
+    corpus: Corpus, batch: dict[str, Any]
+) -> str:
+    return canonical_payload_sha256(chinese_alignment_batch_input_manifest(corpus, batch))
+
+
 def _is_timezone_aware_iso8601(value: Any) -> bool:
     if not isinstance(value, str) or not value.strip():
         return False
@@ -4400,6 +4818,364 @@ def _is_timezone_aware_iso8601(value: Any) -> bool:
     except ValueError:
         return False
     return parsed.tzinfo is not None and parsed.utcoffset() is not None
+
+
+def _read_m1_json_artifact(
+    relative_path: str, *, label: str
+) -> tuple[dict[str, Any] | None, list[str]]:
+    errors: list[str] = []
+    if (
+        not relative_path
+        or "\\" in relative_path
+        or Path(relative_path).is_absolute()
+        or Path(relative_path).suffix.lower() != ".json"
+    ):
+        return None, [f"{label} must be a workspace-relative JSON artifact"]
+    path = (ROOT / relative_path).resolve()
+    try:
+        path.relative_to(ROOT.resolve())
+    except ValueError:
+        return None, [f"{label} path escapes the workspace"]
+    try:
+        document = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None, [f"{label} is missing"]
+    except UnicodeDecodeError:
+        return None, [f"{label} must be readable UTF-8"]
+    except json.JSONDecodeError as exc:
+        return None, [f"{label} is invalid JSON: {exc}"]
+    if not isinstance(document, dict):
+        errors.append(f"{label} root must be an object")
+        return None, errors
+    return document, errors
+
+
+def _exact_object_keys(
+    value: Any, expected_keys: set[str], *, label: str
+) -> list[str]:
+    if not isinstance(value, dict):
+        return [f"{label} must be an object"]
+    actual = set(value)
+    if actual == expected_keys:
+        return []
+    missing = sorted(expected_keys - actual)
+    extra = sorted(actual - expected_keys)
+    return [f"{label} keys mismatch; missing={missing}, extra={extra}"]
+
+
+def _m1_readable_prose_errors(value: Any, *, label: str) -> list[str]:
+    """Reject unmistakable encoding loss in governed literary dossiers."""
+    if not isinstance(value, str) or not value.strip():
+        return [f"{label} must be non-empty"]
+    if (
+        "\ufffd" in value
+        or "???" in value
+        or re.search(r"(?:[\u3400-\u9fff]\?|\?[\u3400-\u9fff])", value)
+    ):
+        return [f"{label} contains an encoding-loss marker"]
+    return []
+
+
+def validate_m1_alignment_batch_artifacts(
+    corpus: Corpus,
+    *,
+    batch: dict[str, Any],
+    rows_by_scope: dict[str, dict[str, str]],
+    receipts: dict[str, Any],
+    producer_receipt_id: str,
+    review_receipt_id: str,
+    adjudication_receipt_id: str,
+    dossier_path: str,
+    subject_sha256: str,
+) -> list[str]:
+    """Validate all three hash-locked M1 artifacts without judging their prose."""
+    errors: list[str] = []
+    by_id = receipts.get("by_id", {})
+    producer_receipt = by_id.get(producer_receipt_id)
+    review_receipt = by_id.get(review_receipt_id)
+    adjudication_receipt = by_id.get(adjudication_receipt_id)
+    if any(
+        receipt is None
+        for receipt in (producer_receipt, review_receipt, adjudication_receipt)
+    ):
+        return ["M1 batch artifacts cannot resolve the complete receipt chain"]
+    assert producer_receipt is not None
+    assert review_receipt is not None
+    assert adjudication_receipt is not None
+
+    try:
+        input_manifest_sha256 = chinese_alignment_batch_input_manifest_sha256(
+            corpus, batch
+        )
+    except OSError as exc:
+        return [f"M1 batch locked input is unavailable: {exc}"]
+    if producer_receipt.get("input_sha256") != input_manifest_sha256:
+        errors.append("producer receipt input_sha256 does not match the current M1 input manifest")
+
+    producer, producer_errors = _read_m1_json_artifact(
+        dossier_path, label="M1 producer dossier"
+    )
+    errors.extend(producer_errors)
+    if producer is not None:
+        errors.extend(
+            _exact_object_keys(
+                producer,
+                M1_ALIGNMENT_BATCH_DOSSIER_KEYS,
+                label="M1 producer dossier",
+            )
+        )
+        expected_root = {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch",
+            "stage": "M1",
+            "batch_id": batch["batch_id"],
+            "input_manifest_sha256": input_manifest_sha256,
+            "subject_sha256": subject_sha256,
+        }
+        for field_name, expected_value in expected_root.items():
+            if producer.get(field_name) != expected_value:
+                errors.append(
+                    f"M1 producer dossier {field_name} must be {expected_value!r}"
+                )
+        scope_records = producer.get("scope_records")
+        if not isinstance(scope_records, list):
+            errors.append("M1 producer dossier scope_records must be a list")
+        else:
+            expected_scope_ids = list(batch["scope_ids"])
+            actual_scope_ids = [
+                record.get("scope_id") if isinstance(record, dict) else None
+                for record in scope_records
+            ]
+            if actual_scope_ids != expected_scope_ids:
+                errors.append(
+                    "M1 producer dossier scope_records must exactly cover the ordered batch"
+                )
+            evidence = chinese_alignment_scope_evidence(corpus)
+            for index, scope_id in enumerate(expected_scope_ids):
+                if index >= len(scope_records):
+                    break
+                record = scope_records[index]
+                label = f"M1 producer scope_records[{index}]"
+                key_errors = _exact_object_keys(
+                    record, M1_ALIGNMENT_SCOPE_RECORD_KEYS, label=label
+                )
+                errors.extend(key_errors)
+                if not isinstance(record, dict):
+                    continue
+                row = rows_by_scope[scope_id]
+                expected_values = {
+                    "scope_id": scope_id,
+                    "scope_subject_sha256": governed_subject_sha256(
+                        row, exclude_status=False
+                    ),
+                    "source_critical_sha256": row["source_critical_sha256"],
+                    "review_status": row["review_status"],
+                    "issue_ids": [
+                        value.strip()
+                        for value in row.get("issue_ids", "").split(";")
+                        if value.strip()
+                    ],
+                    "paragraph_count": evidence[scope_id]["paragraph_count"],
+                    "source_line_start": evidence[scope_id]["source_line_start"],
+                    "source_line_end": evidence[scope_id]["source_line_end"],
+                    "patch_ids": evidence[scope_id]["patch_ids"],
+                }
+                for field_name, expected_value in expected_values.items():
+                    if record.get(field_name) != expected_value:
+                        errors.append(
+                            f"{label}.{field_name} does not match current ledger/source evidence"
+                        )
+                checks = record.get("checks")
+                errors.extend(
+                    _exact_object_keys(
+                        checks, M1_ALIGNMENT_CHECK_KEYS, label=f"{label}.checks"
+                    )
+                )
+                if isinstance(checks, dict) and any(
+                    checks.get(field_name) is not True
+                    for field_name in M1_ALIGNMENT_CHECK_KEYS
+                ):
+                    errors.append(f"{label}.checks must contain four literal true values")
+                for field_name in ("findings", "disposition_rationale"):
+                    errors.extend(
+                        _m1_readable_prose_errors(
+                            record.get(field_name), label=f"{label}.{field_name}"
+                        )
+                    )
+                if not isinstance(record.get("notes"), str):
+                    errors.append(f"{label}.notes must be a string")
+                elif record.get("notes") != row.get("notes", ""):
+                    errors.append(f"{label}.notes does not match the governed ledger row")
+                else:
+                    errors.extend(
+                        _m1_readable_prose_errors(
+                            record.get("notes"), label=f"{label}.notes"
+                        )
+                    )
+
+    review, review_errors = _read_m1_json_artifact(
+        review_receipt.get("output_path", ""), label="M1 counter-review artifact"
+    )
+    errors.extend(review_errors)
+    if review is not None:
+        errors.extend(
+            _exact_object_keys(
+                review,
+                M1_ALIGNMENT_REVIEW_KEYS,
+                label="M1 counter-review artifact",
+            )
+        )
+        expected_review_root = {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch-counter-review",
+            "stage": "M1",
+            "batch_id": batch["batch_id"],
+            "producer_receipt_id": producer_receipt_id,
+            "producer_output_sha256": producer_receipt["output_sha256"],
+            "subject_sha256": subject_sha256,
+        }
+        for field_name, expected_value in expected_review_root.items():
+            if review.get(field_name) != expected_value:
+                errors.append(
+                    f"M1 counter-review {field_name} must be {expected_value!r}"
+                )
+        scope_reviews = review.get("scope_reviews")
+        if not isinstance(scope_reviews, list):
+            errors.append("M1 counter-review scope_reviews must be a list")
+        else:
+            expected_scope_ids = list(batch["scope_ids"])
+            actual_scope_ids = [
+                record.get("scope_id") if isinstance(record, dict) else None
+                for record in scope_reviews
+            ]
+            if actual_scope_ids != expected_scope_ids:
+                errors.append(
+                    "M1 counter-review scope_reviews must exactly cover the ordered batch"
+                )
+            for index, scope_id in enumerate(expected_scope_ids):
+                if index >= len(scope_reviews):
+                    break
+                record = scope_reviews[index]
+                label = f"M1 counter-review scope_reviews[{index}]"
+                errors.extend(
+                    _exact_object_keys(
+                        record, M1_ALIGNMENT_SCOPE_REVIEW_KEYS, label=label
+                    )
+                )
+                if not isinstance(record, dict):
+                    continue
+                row = rows_by_scope[scope_id]
+                expected_values = {
+                    "scope_id": scope_id,
+                    "scope_subject_sha256": governed_subject_sha256(
+                        row, exclude_status=False
+                    ),
+                    "recommendation": row["review_status"],
+                }
+                for field_name, expected_value in expected_values.items():
+                    if record.get(field_name) != expected_value:
+                        errors.append(
+                            f"{label}.{field_name} does not match the governed ledger row"
+                        )
+                for field_name in ("findings", "rationale"):
+                    errors.extend(
+                        _m1_readable_prose_errors(
+                            record.get(field_name), label=f"{label}.{field_name}"
+                        )
+                    )
+
+    adjudication, adjudication_errors = _read_m1_json_artifact(
+        adjudication_receipt.get("output_path", ""),
+        label="M1 adjudication artifact",
+    )
+    errors.extend(adjudication_errors)
+    if adjudication is not None:
+        errors.extend(
+            _exact_object_keys(
+                adjudication,
+                M1_ALIGNMENT_ADJUDICATION_KEYS,
+                label="M1 adjudication artifact",
+            )
+        )
+        expected_adjudication_root = {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch-adjudication",
+            "stage": "M1",
+            "batch_id": batch["batch_id"],
+            "producer_receipt_id": producer_receipt_id,
+            "review_receipt_id": review_receipt_id,
+            "review_output_sha256": review_receipt["output_sha256"],
+            "subject_sha256": subject_sha256,
+            "disposition": "accepted",
+        }
+        for field_name, expected_value in expected_adjudication_root.items():
+            if adjudication.get(field_name) != expected_value:
+                errors.append(
+                    f"M1 adjudication {field_name} must be {expected_value!r}"
+                )
+        scope_adjudications = adjudication.get("scope_adjudications")
+        if not isinstance(scope_adjudications, list):
+            errors.append("M1 adjudication scope_adjudications must be a list")
+        else:
+            expected_scope_ids = list(batch["scope_ids"])
+            actual_scope_ids = [
+                record.get("scope_id") if isinstance(record, dict) else None
+                for record in scope_adjudications
+            ]
+            if actual_scope_ids != expected_scope_ids:
+                errors.append(
+                    "M1 adjudication scope_adjudications must exactly cover the ordered batch"
+                )
+            for index, scope_id in enumerate(expected_scope_ids):
+                if index >= len(scope_adjudications):
+                    break
+                record = scope_adjudications[index]
+                label = f"M1 adjudication scope_adjudications[{index}]"
+                errors.extend(
+                    _exact_object_keys(
+                        record,
+                        M1_ALIGNMENT_SCOPE_ADJUDICATION_KEYS,
+                        label=label,
+                    )
+                )
+                if not isinstance(record, dict):
+                    continue
+                row = rows_by_scope[scope_id]
+                expected_values = {
+                    "scope_id": scope_id,
+                    "scope_subject_sha256": governed_subject_sha256(
+                        row, exclude_status=False
+                    ),
+                    "disposition": row["review_status"],
+                }
+                for field_name, expected_value in expected_values.items():
+                    if record.get(field_name) != expected_value:
+                        errors.append(
+                            f"{label}.{field_name} does not match the governed ledger row"
+                        )
+                errors.extend(
+                    _m1_readable_prose_errors(
+                        record.get("rationale"), label=f"{label}.rationale"
+                    )
+                )
+    return errors
+
+
+def m1_unresolved_typo_candidate_ids() -> list[str]:
+    """Return candidate IDs that must be researched or formally routed before M1."""
+    typo_path = ROOT / "data" / "editorial" / "typo-candidates.tsv"
+    try:
+        with typo_path.open("r", encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+    except FileNotFoundError as exc:
+        raise PipelineError(
+            "M1 completion requires data/editorial/typo-candidates.tsv"
+        ) from exc
+    return [
+        row.get("candidate_id", "<unknown>")
+        for row in rows
+        if row.get("status", "").startswith("needs-")
+    ]
 
 
 def validate_chinese_alignment(
@@ -4417,6 +5193,7 @@ def validate_chinese_alignment(
         )
     scopes = chinese_alignment_scopes(corpus)
     expected = {scope["scope_id"]: scope for scope in scopes}
+    batches = chinese_alignment_batches(corpus)
     known_issue_ids: set[str] = set()
     issue_metadata: dict[str, dict[str, str]] = {}
     issues_path = ROOT / "data" / "editorial" / "issues.tsv"
@@ -4497,6 +5274,7 @@ def validate_chinese_alignment(
         errors.append(f"required Chinese alignment ledger is missing: {status_path}")
 
     seen: set[str] = set()
+    rows_by_scope: dict[str, dict[str, str]] = {}
     row_status_by_scope: dict[str, str] = {}
     row_issue_ids_by_scope: dict[str, set[str]] = {}
     status_counts: Counter[str] = Counter()
@@ -4529,6 +5307,7 @@ def validate_chinese_alignment(
             errors.append(f"{prefix}: invalid review_status {status!r}")
             continue
         row_status_by_scope[scope_id] = status
+        rows_by_scope[scope_id] = row
         status_counts[status] += 1
         if status != "unreviewed":
             reviewed_count += 1
@@ -4541,35 +5320,22 @@ def validate_chinese_alignment(
         if status != "unreviewed":
             if source_hash != scope["source_critical_sha256"]:
                 errors.append(f"{prefix}: reviewed row requires the current source hash")
-            for message in validate_producer_receipt(
-                receipts,
-                producer_receipt_id=row.get("producer_receipt_id", "").strip(),
-                stage="M1",
-                scope_id=scope_id,
-                dossier_path=row.get("dossier_path", "").strip(),
-                subject_sha256=subject_sha256,
-            ):
-                errors.append(f"{prefix}: {message}")
+            if status not in CHINESE_REVIEW_FINAL_STATUSES:
+                for message in validate_producer_receipt(
+                    receipts,
+                    producer_receipt_id=row.get("producer_receipt_id", "").strip(),
+                    stage="M1",
+                    scope_id=scope_id,
+                    dossier_path=row.get("dossier_path", "").strip(),
+                    subject_sha256=subject_sha256,
+                ):
+                    errors.append(f"{prefix}: {message}")
             if not _is_timezone_aware_iso8601(row.get("updated_at", "")):
                 errors.append(
                     f"{prefix}: reviewed row requires timezone-aware ISO-8601 updated_at"
                 )
         if status == "repaired" and not row.get("issue_ids", "").strip():
             errors.append(f"{prefix}: repaired row requires issue_ids")
-        if status in CHINESE_REVIEW_FINAL_STATUSES:
-            for message in validate_receipt_chain(
-                receipts,
-                producer_receipt_id=row.get("producer_receipt_id", "").strip(),
-                review_receipt_id=row.get("review_receipt_id", "").strip(),
-                adjudication_receipt_id=row.get(
-                    "adjudication_receipt_id", ""
-                ).strip(),
-                stage="M1",
-                scope_id=scope_id,
-                dossier_path=row.get("dossier_path", "").strip(),
-                subject_sha256=subject_sha256,
-            ):
-                errors.append(f"{prefix}: {message}")
         if status == "unresolvable":
             if not row.get("issue_ids", "").strip():
                 errors.append(f"{prefix}: unresolvable row requires issue_ids")
@@ -4604,6 +5370,84 @@ def validate_chinese_alignment(
             if any(character in value for character in ("\t", "\r", "\n")):
                 errors.append(f"{prefix}: {field_name} contains a TSV control character")
 
+    final_batch_count = 0
+    for batch in batches:
+        batch_id = batch["batch_id"]
+        batch_scope_ids = list(batch["scope_ids"])
+        present_rows = [
+            rows_by_scope[scope_id]
+            for scope_id in batch_scope_ids
+            if scope_id in rows_by_scope
+        ]
+        if not any(
+            row["review_status"] in CHINESE_REVIEW_FINAL_STATUSES
+            for row in present_rows
+        ):
+            continue
+        nonfinal_or_missing = [
+            scope_id
+            for scope_id in batch_scope_ids
+            if scope_id not in rows_by_scope
+            or rows_by_scope[scope_id]["review_status"]
+            not in CHINESE_REVIEW_FINAL_STATUSES
+        ]
+        if nonfinal_or_missing:
+            errors.append(
+                f"{batch_id}: final status is batch-atomic; nonfinal or missing scopes "
+                f"{nonfinal_or_missing}"
+            )
+            continue
+        final_batch_count += 1
+        governance_tuples = {
+            (
+                rows_by_scope[scope_id].get("producer_receipt_id", "").strip(),
+                rows_by_scope[scope_id].get("review_receipt_id", "").strip(),
+                rows_by_scope[scope_id].get("adjudication_receipt_id", "").strip(),
+                rows_by_scope[scope_id].get("dossier_path", "").strip(),
+            )
+            for scope_id in batch_scope_ids
+        }
+        if len(governance_tuples) != 1:
+            errors.append(
+                f"{batch_id}: every final ledger row must share one receipt chain and producer dossier"
+            )
+            continue
+        (
+            producer_receipt_id,
+            review_receipt_id,
+            adjudication_receipt_id,
+            dossier_path,
+        ) = next(iter(governance_tuples))
+        subject_sha256 = chinese_alignment_batch_subject_sha256(
+            batch_scope_ids, rows_by_scope
+        )
+        chain_errors = validate_receipt_chain(
+            receipts,
+            producer_receipt_id=producer_receipt_id,
+            review_receipt_id=review_receipt_id,
+            adjudication_receipt_id=adjudication_receipt_id,
+            stage="M1",
+            scope_id=batch_id,
+            dossier_path=dossier_path,
+            subject_sha256=subject_sha256,
+        )
+        errors.extend(f"{batch_id}: {message}" for message in chain_errors)
+        if not chain_errors:
+            errors.extend(
+                f"{batch_id}: {message}"
+                for message in validate_m1_alignment_batch_artifacts(
+                    corpus,
+                    batch=batch,
+                    rows_by_scope=rows_by_scope,
+                    receipts=receipts,
+                    producer_receipt_id=producer_receipt_id,
+                    review_receipt_id=review_receipt_id,
+                    adjudication_receipt_id=adjudication_receipt_id,
+                    dossier_path=dossier_path,
+                    subject_sha256=subject_sha256,
+                )
+            )
+
     for issue_id, scope_id, relation in sorted(issue_scope_links):
         if relation != "unresolved-source-condition":
             continue
@@ -4632,6 +5476,18 @@ def validate_chinese_alignment(
             f"{implicit_unreviewed} review scopes have no row and remain implicitly unreviewed"
         )
     total = len(scopes)
+    if final_count == total and len(seen & set(expected)) == total:
+        try:
+            unresolved_candidates = m1_unresolved_typo_candidate_ids()
+        except PipelineError as exc:
+            errors.append(str(exc))
+        else:
+            if unresolved_candidates:
+                errors.append(
+                    "M1 completion is blocked by unresolved typo candidates with "
+                    "needs-* status: "
+                    + ", ".join(unresolved_candidates)
+                )
     complete = not errors and final_count == total
     return {
         "valid": not errors,
@@ -4640,6 +5496,8 @@ def validate_chinese_alignment(
         "row_count": len(rows),
         "reviewed_scope_count": reviewed_count,
         "final_scope_count": final_count,
+        "batch_total": len(batches),
+        "final_batch_count": final_batch_count,
         "implicit_unreviewed": implicit_unreviewed,
         "status_counts": {
             status: status_counts.get(status, 0)
@@ -9313,6 +10171,210 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
     return audit, corpus
 
 
+def assemble_m1_alignment_ledger(
+    corpus: Corpus,
+    *,
+    output_path: Path = CHINESE_REVIEW_STATUS_PATH,
+) -> dict[str, Any]:
+    """Assemble the final M1 ledger only from complete, accepted batch chains.
+
+    No formal ledger write occurs until every deterministic batch has passed
+    its exact producer, counter-review, adjudication, subject, and locked-input
+    checks and the assembled candidate itself passes the normal M1 validator.
+    """
+    receipts = validate_task_receipts()
+    if not receipts["valid"]:
+        raise PipelineError(
+            "Cannot assemble M1 from an invalid receipt registry: "
+            + "; ".join(receipts["errors"][:5])
+        )
+    by_id = receipts["by_id"]
+    scopes_by_id = {
+        scope["scope_id"]: scope for scope in chinese_alignment_scopes(corpus)
+    }
+    batches = chinese_alignment_batches(corpus)
+    assembled_rows: list[dict[str, str]] = []
+    batch_errors: list[str] = []
+    for batch in batches:
+        batch_id = batch["batch_id"]
+        adjudication_ids = [
+            receipt_id
+            for receipt_id, receipt in by_id.items()
+            if receipt.get("role") == "adjudicator"
+            and receipt.get("stage") == "M1"
+            and receipt.get("scope_id") == batch_id
+            and receipt.get("status") == "accepted"
+        ]
+        if len(adjudication_ids) != 1:
+            batch_errors.append(
+                f"{batch_id}: expected exactly one accepted adjudication, found {len(adjudication_ids)}"
+            )
+            continue
+        adjudication_id = adjudication_ids[0]
+        adjudication_receipt = by_id[adjudication_id]
+        review_id = adjudication_receipt.get("review_of_receipt_id", "")
+        review_receipt = by_id.get(review_id)
+        producer_id = (
+            review_receipt.get("review_of_receipt_id", "")
+            if review_receipt is not None
+            else ""
+        )
+        producer_receipt = by_id.get(producer_id)
+        if review_receipt is None or producer_receipt is None:
+            batch_errors.append(f"{batch_id}: accepted receipt does not resolve a full chain")
+            continue
+        dossier_path = producer_receipt.get("output_path", "")
+        producer, producer_errors = _read_m1_json_artifact(
+            dossier_path, label=f"{batch_id} producer dossier"
+        )
+        if producer_errors or producer is None:
+            batch_errors.extend(f"{batch_id}: {error}" for error in producer_errors)
+            continue
+        scope_records = producer.get("scope_records")
+        expected_scope_ids = list(batch["scope_ids"])
+        if not isinstance(scope_records, list) or [
+            record.get("scope_id") if isinstance(record, dict) else None
+            for record in scope_records
+        ] != expected_scope_ids:
+            batch_errors.append(
+                f"{batch_id}: producer scope_records do not exactly cover the deterministic batch"
+            )
+            continue
+        candidate_batch_rows: dict[str, dict[str, str]] = {}
+        malformed_record = False
+        for record, scope_id in zip(scope_records, expected_scope_ids, strict=True):
+            if not isinstance(record, dict):
+                malformed_record = True
+                break
+            review_status = record.get("review_status")
+            issue_ids = record.get("issue_ids")
+            notes = record.get("notes")
+            if review_status not in CHINESE_REVIEW_FINAL_STATUSES:
+                batch_errors.append(
+                    f"{batch_id}/{scope_id}: producer status must be final before assembly"
+                )
+                malformed_record = True
+                break
+            if not isinstance(issue_ids, list) or not all(
+                isinstance(issue_id, str) and issue_id.strip()
+                for issue_id in issue_ids
+            ):
+                batch_errors.append(
+                    f"{batch_id}/{scope_id}: producer issue_ids must be a list of non-empty strings"
+                )
+                malformed_record = True
+                break
+            if len(issue_ids) != len(set(issue_ids)):
+                batch_errors.append(
+                    f"{batch_id}/{scope_id}: producer issue_ids contain duplicates"
+                )
+                malformed_record = True
+                break
+            if not isinstance(notes, str):
+                batch_errors.append(f"{batch_id}/{scope_id}: producer notes must be a string")
+                malformed_record = True
+                break
+            scope = scopes_by_id[scope_id]
+            candidate_batch_rows[scope_id] = {
+                **scope,
+                "review_status": review_status,
+                "producer_receipt_id": producer_id,
+                "review_receipt_id": review_id,
+                "adjudication_receipt_id": adjudication_id,
+                "dossier_path": dossier_path,
+                "updated_at": adjudication_receipt["created_at"],
+                "issue_ids": ";".join(issue_ids),
+                "notes": notes,
+            }
+        if malformed_record:
+            continue
+        subject_sha256 = chinese_alignment_batch_subject_sha256(
+            expected_scope_ids, candidate_batch_rows
+        )
+        errors = validate_receipt_chain(
+            receipts,
+            producer_receipt_id=producer_id,
+            review_receipt_id=review_id,
+            adjudication_receipt_id=adjudication_id,
+            stage="M1",
+            scope_id=batch_id,
+            dossier_path=dossier_path,
+            subject_sha256=subject_sha256,
+        )
+        if not errors:
+            errors.extend(
+                validate_m1_alignment_batch_artifacts(
+                    corpus,
+                    batch=batch,
+                    rows_by_scope=candidate_batch_rows,
+                    receipts=receipts,
+                    producer_receipt_id=producer_id,
+                    review_receipt_id=review_id,
+                    adjudication_receipt_id=adjudication_id,
+                    dossier_path=dossier_path,
+                    subject_sha256=subject_sha256,
+                )
+            )
+        if errors:
+            batch_errors.extend(f"{batch_id}: {error}" for error in errors)
+            continue
+        assembled_rows.extend(candidate_batch_rows[scope_id] for scope_id in expected_scope_ids)
+    if batch_errors:
+        raise PipelineError(
+            "M1 assembly failed before ledger write: " + "; ".join(batch_errors[:12])
+        )
+    expected_scope_count = len(scopes_by_id)
+    if len(assembled_rows) != expected_scope_count:
+        raise PipelineError(
+            f"M1 assembly produced {len(assembled_rows)} rows, expected {expected_scope_count}"
+        )
+    text_lines = ["\t".join(CHINESE_REVIEW_HEADER)]
+    text_lines.extend(
+        "\t".join(row[field_name] for field_name in CHINESE_REVIEW_HEADER)
+        for row in assembled_rows
+    )
+    candidate_text = "\n".join(text_lines) + "\n"
+    staging_dir = ROOT / "build" / "staging"
+    staging_dir.mkdir(parents=True, exist_ok=True)
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            newline="",
+            suffix=".tsv",
+            prefix="m1-assembled-",
+            dir=staging_dir,
+            delete=False,
+        ) as handle:
+            handle.write(candidate_text)
+            temporary_path = Path(handle.name)
+        report = validate_chinese_alignment(corpus, status_path=temporary_path)
+        if not report["valid"] or not report["complete_for_translation"]:
+            raise PipelineError(
+                "Assembled M1 candidate failed final validation: "
+                + "; ".join(report["errors"][:12])
+            )
+        atomic_write_text(output_path, candidate_text)
+        return report
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+
+
+def command_m1_assemble(_: argparse.Namespace) -> int:
+    config = load_config()
+    _, _, lines, _ = read_and_validate_baseline(config)
+    records, _ = apply_patches(lines, config)
+    corpus = segment_corpus(records, lines, config)
+    report = assemble_m1_alignment_ledger(corpus)
+    print(
+        f"M1 ledger assembled atomically: {report['final_scope_count']} scopes / "
+        f"{report['final_batch_count']} batches"
+    )
+    return 0
+
+
 def command_doctor(_: argparse.Namespace) -> int:
     config = load_config()
     checks: list[tuple[str, bool, str]] = []
@@ -9860,6 +10922,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Validate full-text Chinese alignment and proofreading coverage",
     )
     chinese_qa.set_defaults(func=command_chinese_qa)
+    m1_assemble = subparsers.add_parser(
+        "m1-assemble",
+        help="Atomically assemble the final M1 ledger from accepted batch chains",
+    )
+    m1_assemble.set_defaults(func=command_m1_assemble)
     nomenclature_qa = subparsers.add_parser(
         "nomenclature-qa",
         help="Validate Chinese provenance research and later English naming design",
