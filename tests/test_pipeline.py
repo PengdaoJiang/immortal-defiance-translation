@@ -6,6 +6,9 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
+
+from tests.receipt_helpers import ReceiptWorkspace
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -157,8 +160,10 @@ class IntegrationTests(unittest.TestCase):
             "metadata_translation_id": "META-EN-0001",
             "source_metadata_sha256": source["source_metadata_sha256"],
             "status": "approved",
-            "translator": "same reviewer",
-            "editor": "same reviewer",
+            "producer_receipt_id": None,
+            "review_receipt_id": None,
+            "adjudication_receipt_id": None,
+            "dossier_path": None,
             "segments": [
                 {
                     "target_segment_id": "META-EN-T0001",
@@ -167,17 +172,32 @@ class IntegrationTests(unittest.TestCase):
                     "notes": 7,
                 }
             ],
+            "notes": "",
         }
         with tempfile.TemporaryDirectory() as temporary:
-            path = Path(temporary) / "metadata.json"
-            path.write_text(json.dumps(document), encoding="utf-8")
-            report = pipeline.validate_metadata_translation(
-                source, translation_path=path
+            temporary_path = Path(temporary)
+            receipts = ReceiptWorkspace(pipeline, temporary_path)
+            chain = receipts.add_accepted_chain(
+                stage="M6",
+                scope_id="META-EN-0001",
+                subject_sha256=pipeline.governed_subject_sha256(document),
+                label="metadata_incomplete",
             )
+            document.update(chain.artifact_fields())
+            path = temporary_path / "metadata.json"
+            path.write_text(json.dumps(document), encoding="utf-8")
+            with (
+                mock.patch.object(pipeline, "ROOT", temporary_path),
+                mock.patch.object(
+                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
+                ),
+            ):
+                report = pipeline.validate_metadata_translation(
+                    source, translation_path=path
+                )
         self.assertFalse(report["valid"])
         joined = "\n".join(report["errors"])
         self.assertIn("omits", joined)
-        self.assertIn("distinct translator and editor", joined)
         self.assertIn("notes must be a string", joined)
 
     def test_translation_validator_rejects_schema_and_review_bypasses(self) -> None:
@@ -203,13 +223,25 @@ class IntegrationTests(unittest.TestCase):
             "source_unit_id": unit.source_unit_id,
             "source_critical_sha256": unit.critical_sha256,
             "status": "approved",
-            "translator": "same reviewer",
-            "editor": "same reviewer",
+            "producer_receipt_id": None,
+            "review_receipt_id": None,
+            "adjudication_receipt_id": None,
+            "dossier_path": None,
+            "chapter_title_en": "Synthetic chapter title",
+            "notes": "",
             "segments": segments,
             "unexpected": True,
         }
         with tempfile.TemporaryDirectory() as temporary:
             temporary_path = Path(temporary)
+            receipts = ReceiptWorkspace(pipeline, temporary_path)
+            chain = receipts.add_accepted_chain(
+                stage="M6",
+                scope_id=unit.source_unit_id,
+                subject_sha256=pipeline.governed_subject_sha256(document),
+                label="invalid_translation_schema",
+            )
+            document.update(chain.artifact_fields())
             units_path = temporary_path / "units"
             units_path.mkdir()
             (units_path / f"{unit.source_unit_id}.json").write_text(
@@ -218,25 +250,225 @@ class IntegrationTests(unittest.TestCase):
             status_path = temporary_path / "status.tsv"
             status_path.write_text(
                 "source_unit_id\tvolume_id\tdeclared_chapter\ttranslation_status\t"
-                "source_critical_sha256\ttranslator\teditor\tupdated_at\tnotes\n"
+                "source_critical_sha256\tproducer_receipt_id\treview_receipt_id\t"
+                "adjudication_receipt_id\tdossier_path\tupdated_at\tnotes\n"
                 f"{unit.source_unit_id}\t{unit.volume_id}\t{unit.declared_start}\t"
-                f"approved\t{unit.critical_sha256}\tsame reviewer\t"
-                "same reviewer\t2026-08-08T00:00:00+08:00\t\n",
+                f"approved\t{unit.critical_sha256}\t{chain.producer_receipt_id}\t"
+                f"{chain.review_receipt_id}\t{chain.adjudication_receipt_id}\t"
+                f"{chain.dossier_path}\t2026-08-08T00:00:00+08:00\t\n",
                 encoding="utf-8",
             )
-            report = pipeline.validate_translation_units(
-                self.corpus,
-                translation_dir=units_path,
-                status_path=status_path,
-            )
+            with (
+                mock.patch.object(pipeline, "ROOT", temporary_path),
+                mock.patch.object(
+                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
+                ),
+            ):
+                report = pipeline.validate_translation_units(
+                    self.corpus,
+                    translation_dir=units_path,
+                    status_path=status_path,
+                )
         self.assertFalse(report["valid"])
         joined = "\n".join(report["errors"])
         self.assertIn("additional top-level properties", joined)
         self.assertIn("target_segment_id must be", joined)
-        self.assertIn("distinct translator and editor", joined)
         self.assertIn("source alignment moves backward", joined)
         self.assertIn("missing required properties ['en']", joined)
         self.assertIn("notes must be a string", joined)
+
+    def test_approved_translation_rejects_missing_receipt_chain(self) -> None:
+        unit = self.corpus.units[0]
+        paragraph_ids = [
+            paragraph.paragraph_id
+            for paragraph in self.corpus.paragraphs
+            if paragraph.source_unit_id == unit.source_unit_id
+        ]
+        document = {
+            "schema_version": 1,
+            "source_unit_id": unit.source_unit_id,
+            "source_critical_sha256": unit.critical_sha256,
+            "status": "approved",
+            "producer_receipt_id": None,
+            "review_receipt_id": None,
+            "adjudication_receipt_id": None,
+            "dossier_path": None,
+            "chapter_title_en": "Synthetic chapter title",
+            "notes": "",
+            "segments": [
+                {
+                    "target_segment_id": f"{unit.source_unit_id}-T0001",
+                    "source_paragraph_ids": paragraph_ids,
+                    "en": "A complete but unreviewed synthetic translation.",
+                    "notes": "",
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary_path = Path(temporary)
+            receipts = ReceiptWorkspace(pipeline, temporary_path)
+            units_path = temporary_path / "units"
+            units_path.mkdir()
+            (units_path / f"{unit.source_unit_id}.json").write_text(
+                json.dumps(document), encoding="utf-8"
+            )
+            status_path = temporary_path / "status.tsv"
+            status_path.write_text(
+                "\t".join(
+                    (
+                        "source_unit_id",
+                        "volume_id",
+                        "declared_chapter",
+                        "translation_status",
+                        "source_critical_sha256",
+                        "producer_receipt_id",
+                        "review_receipt_id",
+                        "adjudication_receipt_id",
+                        "dossier_path",
+                        "updated_at",
+                        "notes",
+                    )
+                )
+                + "\n"
+                + "\t".join(
+                    (
+                        unit.source_unit_id,
+                        unit.volume_id,
+                        str(unit.declared_start),
+                        "approved",
+                        unit.critical_sha256,
+                        "",
+                        "",
+                        "",
+                        "",
+                        "2026-08-09T00:00:00Z",
+                        "",
+                    )
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            with (
+                mock.patch.object(pipeline, "ROOT", temporary_path),
+                mock.patch.object(
+                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
+                ),
+            ):
+                report = pipeline.validate_translation_units(
+                    self.corpus,
+                    translation_dir=units_path,
+                    status_path=status_path,
+                )
+        self.assertFalse(report["valid"])
+        errors = "\n".join(report["errors"])
+        self.assertIn("producer_receipt_id is required", errors)
+        self.assertIn("adjudication_receipt_id is required", errors)
+
+    def test_translation_subject_drift_invalidates_receipt_chain(self) -> None:
+        unit = self.corpus.units[0]
+        paragraph_ids = [
+            paragraph.paragraph_id
+            for paragraph in self.corpus.paragraphs
+            if paragraph.source_unit_id == unit.source_unit_id
+        ]
+        document = {
+            "schema_version": 1,
+            "source_unit_id": unit.source_unit_id,
+            "source_critical_sha256": unit.critical_sha256,
+            "status": "approved",
+            "producer_receipt_id": None,
+            "review_receipt_id": None,
+            "adjudication_receipt_id": None,
+            "dossier_path": None,
+            "chapter_title_en": "Synthetic chapter title",
+            "notes": "",
+            "segments": [
+                {
+                    "target_segment_id": f"{unit.source_unit_id}-T0001",
+                    "source_paragraph_ids": paragraph_ids,
+                    "en": "The wording accepted by the synthetic review chain.",
+                    "notes": "",
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary_path = Path(temporary)
+            receipts = ReceiptWorkspace(pipeline, temporary_path)
+            chain = receipts.add_accepted_chain(
+                stage="M6",
+                scope_id=unit.source_unit_id,
+                subject_sha256=pipeline.governed_subject_sha256(document),
+                label="translation_subject_drift",
+            )
+            document.update(chain.artifact_fields())
+            units_path = temporary_path / "units"
+            units_path.mkdir()
+            unit_path = units_path / f"{unit.source_unit_id}.json"
+            unit_path.write_text(json.dumps(document), encoding="utf-8")
+            status_path = temporary_path / "status.tsv"
+            status_path.write_text(
+                "\t".join(
+                    (
+                        "source_unit_id",
+                        "volume_id",
+                        "declared_chapter",
+                        "translation_status",
+                        "source_critical_sha256",
+                        "producer_receipt_id",
+                        "review_receipt_id",
+                        "adjudication_receipt_id",
+                        "dossier_path",
+                        "updated_at",
+                        "notes",
+                    )
+                )
+                + "\n"
+                + "\t".join(
+                    (
+                        unit.source_unit_id,
+                        unit.volume_id,
+                        str(unit.declared_start),
+                        "approved",
+                        unit.critical_sha256,
+                        chain.producer_receipt_id,
+                        chain.review_receipt_id,
+                        chain.adjudication_receipt_id,
+                        chain.dossier_path,
+                        "2026-08-09T00:00:00Z",
+                        "",
+                    )
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            with (
+                mock.patch.object(pipeline, "ROOT", temporary_path),
+                mock.patch.object(
+                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
+                ),
+            ):
+                accepted = pipeline.validate_translation_units(
+                    self.corpus,
+                    translation_dir=units_path,
+                    status_path=status_path,
+                )
+                changed = json.loads(unit_path.read_text(encoding="utf-8"))
+                changed["segments"][0]["en"] = (
+                    "The wording changed after the accepted receipt was issued."
+                )
+                unit_path.write_text(json.dumps(changed), encoding="utf-8")
+                drifted = pipeline.validate_translation_units(
+                    self.corpus,
+                    translation_dir=units_path,
+                    status_path=status_path,
+                )
+        self.assertTrue(accepted["valid"], accepted["errors"])
+        self.assertTrue(accepted["files"][0]["receipt_chain_accepted"])
+        self.assertFalse(drifted["valid"])
+        self.assertIn(
+            "subject_sha256 does not match the governed payload",
+            "\n".join(drifted["errors"]),
+        )
 
     def test_gate_decisions_cannot_be_deleted_or_stringified(self) -> None:
         with self.assertRaises(pipeline.PipelineError):

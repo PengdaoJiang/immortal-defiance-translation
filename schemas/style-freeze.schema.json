@@ -12,8 +12,10 @@
     "termbase_manifest_sha256",
     "style_guide_sha256",
     "taste_profile_sha256",
-    "approved_by",
-    "independent_reviewer",
+    "producer_receipt_id",
+    "review_receipt_id",
+    "adjudication_receipt_id",
+    "dossier_path",
     "updated_at",
     "notes"
   ],
@@ -27,8 +29,10 @@
     "termbase_manifest_sha256": { "$ref": "#/$defs/nullableSha256" },
     "style_guide_sha256": { "$ref": "#/$defs/nullableSha256" },
     "taste_profile_sha256": { "$ref": "#/$defs/nullableSha256" },
-    "approved_by": { "type": "string" },
-    "independent_reviewer": { "type": "string" },
+    "producer_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "review_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "adjudication_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "dossier_path": { "$ref": "#/$defs/nullableDossierPath" },
     "updated_at": {
       "anyOf": [
         { "type": "null" },
@@ -42,6 +46,18 @@
       "anyOf": [
         { "type": "null" },
         { "type": "string", "pattern": "^[A-F0-9]{64}$" }
+      ]
+    },
+    "nullableReceiptId": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^RCP-[0-9]{8}-[0-9]{4}$" }
+      ]
+    },
+    "nullableDossierPath": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^(?:data|docs)/.+" }
       ]
     }
   },
@@ -58,8 +74,10 @@
           "termbase_manifest_sha256": { "type": "null" },
           "style_guide_sha256": { "type": "null" },
           "taste_profile_sha256": { "type": "null" },
-          "approved_by": { "maxLength": 0 },
-          "independent_reviewer": { "maxLength": 0 },
+          "producer_receipt_id": { "type": "null" },
+          "review_receipt_id": { "type": "null" },
+          "adjudication_receipt_id": { "type": "null" },
+          "dossier_path": { "type": "null" },
           "updated_at": { "type": "null" }
         }
       }
@@ -91,8 +109,10 @@
             "type": "string",
             "pattern": "^[A-F0-9]{64}$"
           },
-          "approved_by": { "minLength": 1 },
-          "independent_reviewer": { "minLength": 1 },
+          "producer_receipt_id": { "type": "string", "minLength": 1 },
+          "review_receipt_id": { "type": "string", "minLength": 1 },
+          "adjudication_receipt_id": { "type": "string", "minLength": 1 },
+          "dossier_path": { "type": "string", "minLength": 1 },
           "updated_at": { "type": "string", "format": "date-time" }
         }
       }

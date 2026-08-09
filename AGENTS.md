@@ -2,6 +2,15 @@
 
 This repository is a traceable literary translation project for 《仙逆》. English is the user-confirmed target language. Do not start pilot translation until the complete Chinese alignment and Chinese nomenclature-research stages pass their separate gates.
 
+## Codex-only editorial responsibility
+
+- Codex performs all project work: corpus preparation, alignment, textual criticism, research, literary analysis, translation, counter-review, adjudication, QA, and artifact maintenance.
+- The user supplies goals, taste, constraints, and any genuinely necessary direction. Never assign the user production work, form filling, textual review, bilingual editing, sign-off, or workflow completion.
+- Do not simulate human personnel. Editorial accountability uses real canonical Codex `task_id` values and the receipt contract in `data/governance/schema.md`, never invented names or role labels placed in free text.
+- A literary artifact can be accepted only through a producer → counter-reviewer → adjudicator chain with three distinct Codex task IDs. The counter-reviewer must examine the producer's locked output; the adjudicator must examine the locked review chain and record an explicit disposition.
+- Deterministic code may verify identity, hashes, anchors, coverage, linkage, staleness, and reproducibility. Codex literary reasoning decides meaning, provenance, correction, voice, naming, and translation quality, and records those judgments in readable dossiers.
+- Do not create a gate that waits for human editorial labor. If a new user decision is genuinely required because it changes scope, authority, or intended taste, request direction without treating the user as a reviewer or project worker.
+
 ## Non-negotiable source rules
 
 - `仙逆.txt` is the immutable, user-approved clean baseline. Never edit, reformat, rename, or overwrite it.
@@ -18,11 +27,12 @@ This repository is a traceable literary translation project for 《仙逆》. En
 - Existing English editions and platform catalogs are entirely out of scope: do not consult, import, paraphrase, cite, compare, or use them for metadata, structure, nomenclature precedent, translation memory, or rights evidence.
 - Complete N0 inventory and N1 Chinese-internal provenance research without relying on English candidates. Only then may N2-N4 research professional English correspondences and design literary renderings.
 - Confirmed Chinese surname-given-name structures default to standard pinyin with surname first. Nicknames and non-surname names follow the documented literary naming route.
-- No unit is `approved` without bilingual review and automated QA.
+- No unit is `approved` without a distinct Codex bilingual counter-review, Codex adjudication, and automated QA.
 
 ## Operational rules
 
 - Generated files belong under `build/` and must be reproducible from tracked inputs.
 - Prefer the standard-library pipeline in `scripts/novel_pipeline.py`; do not create one-off transformations that bypass its validation.
 - Keep research claims linked to a URL/source ID and an access date.
+- Record Codex production, counter-review, and adjudication in `data/governance/task-receipts.tsv`; keep the substantive reasoning in readable, hash-locked artifacts rather than reducing literary judgment to booleans.
 - Do not publish, upload, push, or create a remote repository without explicit user authorization.

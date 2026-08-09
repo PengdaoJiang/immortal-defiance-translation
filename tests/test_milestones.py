@@ -12,6 +12,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+from tests.receipt_helpers import ReceiptWorkspace
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_PATH = ROOT / "scripts" / "novel_pipeline.py"
@@ -78,18 +80,35 @@ class MilestoneTests(unittest.TestCase):
             "chinese_projection_sha256": projection,
             "scope_count": 2093,
             "item_count": 1,
-            "captured_by": "Researcher A",
-            "independent_reviewer": "Editor B",
+            "producer_receipt_id": None,
+            "review_receipt_id": None,
+            "adjudication_receipt_id": None,
+            "dossier_path": None,
             "captured_at": "2026-08-08T00:00:00+08:00",
             "notes": "Chinese-only projection.",
         }
         with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
-            path = Path(temporary) / "m2.json"
+            temp = Path(temporary)
+            receipts = ReceiptWorkspace(pipeline, temp)
+            chain = receipts.add_accepted_chain(
+                stage="M2",
+                scope_id="PROJECT",
+                subject_sha256=pipeline.governed_subject_sha256(document),
+                label="m2_snapshot",
+            )
+            document.update(chain.artifact_fields())
+            path = temp / "m2.json"
             path.write_text(
                 json.dumps(document, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
-            with mock.patch.object(pipeline, "M2_NOMENCLATURE_SNAPSHOT_PATH", path):
+            with (
+                mock.patch.object(pipeline, "ROOT", temp),
+                mock.patch.object(
+                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
+                ),
+                mock.patch.object(pipeline, "M2_NOMENCLATURE_SNAPSHOT_PATH", path),
+            ):
                 initial = pipeline.validate_m2_nomenclature_snapshot(
                     report, self.critical_sha256
                 )
@@ -122,8 +141,10 @@ class MilestoneTests(unittest.TestCase):
             "source_unit_id": unit.source_unit_id,
             "source_critical_sha256": unit.critical_sha256,
             "status": "draft",
-            "translator": "Translator A",
-            "editor": "",
+            "producer_receipt_id": None,
+            "review_receipt_id": None,
+            "adjudication_receipt_id": None,
+            "dossier_path": None,
             "chapter_title_en": "Test title" if unit.title_zh else "",
             "notes": "",
             "segments": [
@@ -144,6 +165,14 @@ class MilestoneTests(unittest.TestCase):
             declared += f"#{unit.declared_occurrence}"
         with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
             temp = Path(temporary)
+            receipts = ReceiptWorkspace(pipeline, temp)
+            unit_chain = receipts.add_accepted_chain(
+                stage="M5",
+                scope_id=unit.source_unit_id,
+                subject_sha256=pipeline.governed_subject_sha256(document),
+                label="premature_unit_draft",
+            )
+            document.update(unit_chain.producer_fields())
             units = temp / "units"
             units.mkdir()
             (units / f"{unit.source_unit_id}.json").write_text(
@@ -159,8 +188,10 @@ class MilestoneTests(unittest.TestCase):
                         "declared_chapter",
                         "translation_status",
                         "source_critical_sha256",
-                        "translator",
-                        "editor",
+                        "producer_receipt_id",
+                        "review_receipt_id",
+                        "adjudication_receipt_id",
+                        "dossier_path",
                         "updated_at",
                         "notes",
                     )
@@ -173,8 +204,10 @@ class MilestoneTests(unittest.TestCase):
                         declared,
                         "draft",
                         unit.critical_sha256,
-                        "Translator A",
+                        unit_chain.producer_receipt_id,
                         "",
+                        "",
+                        unit_chain.dossier_path,
                         "",
                         "",
                     )
@@ -182,55 +215,72 @@ class MilestoneTests(unittest.TestCase):
                 + "\n",
                 encoding="utf-8",
             )
-            report = pipeline.validate_translation_units(
-                self.corpus,
-                translation_dir=units,
-                status_path=status_path,
-                pilot_entry_authorized=True,
-                formal_entry_authorized=False,
-            )
-            self.assertFalse(report["valid"])
-            self.assertIn(
-                "formal translation is forbidden before M4 acceptance",
-                "\n".join(report["errors"]),
-            )
-
             metadata_source = pipeline.build_metadata_source(self.corpus)
             metadata_path = temp / "metadata.json"
+            metadata_document = {
+                "schema_version": 1,
+                "metadata_translation_id": "META-EN-0001",
+                "source_metadata_sha256": metadata_source[
+                    "source_metadata_sha256"
+                ],
+                "status": "draft",
+                "producer_receipt_id": None,
+                "review_receipt_id": None,
+                "adjudication_receipt_id": None,
+                "dossier_path": None,
+                "segments": [
+                    {
+                        "target_segment_id": "META-EN-T0001",
+                        "source_ids": [
+                            item["source_id"]
+                            for item in metadata_source["items"]
+                        ],
+                        "en": "Complete metadata translation.",
+                    }
+                ],
+                "notes": "",
+            }
+            metadata_chain = receipts.add_accepted_chain(
+                stage="M5",
+                scope_id="META-EN-0001",
+                subject_sha256=pipeline.governed_subject_sha256(
+                    metadata_document
+                ),
+                label="premature_metadata_draft",
+            )
+            metadata_document.update(metadata_chain.producer_fields())
             metadata_path.write_text(
                 json.dumps(
-                    {
-                        "schema_version": 1,
-                        "metadata_translation_id": "META-EN-0001",
-                        "source_metadata_sha256": metadata_source[
-                            "source_metadata_sha256"
-                        ],
-                        "status": "draft",
-                        "translator": "Translator A",
-                        "editor": "",
-                        "segments": [
-                            {
-                                "target_segment_id": "META-EN-T0001",
-                                "source_ids": [
-                                    item["source_id"]
-                                    for item in metadata_source["items"]
-                                ],
-                                "en": "Complete metadata translation.",
-                            }
-                        ],
-                        "notes": "",
-                    },
+                    metadata_document,
                     ensure_ascii=False,
                     indent=2,
                 )
                 + "\n",
                 encoding="utf-8",
             )
-            metadata_report = pipeline.validate_metadata_translation(
-                metadata_source,
-                translation_path=metadata_path,
-                pilot_entry_authorized=True,
-                formal_entry_authorized=False,
+            with (
+                mock.patch.object(pipeline, "ROOT", temp),
+                mock.patch.object(
+                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
+                ),
+            ):
+                report = pipeline.validate_translation_units(
+                    self.corpus,
+                    translation_dir=units,
+                    status_path=status_path,
+                    pilot_entry_authorized=True,
+                    formal_entry_authorized=False,
+                )
+                metadata_report = pipeline.validate_metadata_translation(
+                    metadata_source,
+                    translation_path=metadata_path,
+                    pilot_entry_authorized=True,
+                    formal_entry_authorized=False,
+                )
+            self.assertFalse(report["valid"])
+            self.assertIn(
+                "formal translation is forbidden before M4 acceptance",
+                "\n".join(report["errors"]),
             )
             self.assertFalse(metadata_report["valid"])
             self.assertIn(
@@ -404,11 +454,76 @@ class MilestoneTests(unittest.TestCase):
                 paratext_paragraphs=[paratext],
                 coverage={},
             )
+            receipts = ReceiptWorkspace(pipeline, temp)
+            unit_document = {
+                "schema_version": 1,
+                "source_unit_id": "SU-000001",
+                "source_critical_sha256": unit_hash,
+                "status": "draft",
+                "producer_receipt_id": None,
+                "review_receipt_id": None,
+                "adjudication_receipt_id": None,
+                "dossier_path": None,
+                "chapter_title_en": "Chapter Title",
+                "notes": "",
+                "segments": [
+                    {
+                        "target_segment_id": "SU-000001-T0001",
+                        "source_paragraph_ids": ["SU-000001-P0001"],
+                        "en": "Body.",
+                        "notes": "",
+                    }
+                ],
+            }
+            unit_chain = receipts.add_accepted_chain(
+                stage="M5",
+                scope_id="SU-000001",
+                subject_sha256=pipeline.governed_subject_sha256(unit_document),
+                label="historical_m5_unit",
+            )
+            unit_document.update(unit_chain.producer_fields())
+            metadata_source = pipeline.build_metadata_source(corpus)
+            metadata_document = {
+                "schema_version": 1,
+                "metadata_translation_id": "META-EN-0001",
+                "source_metadata_sha256": metadata_source[
+                    "source_metadata_sha256"
+                ],
+                "status": "draft",
+                "producer_receipt_id": None,
+                "review_receipt_id": None,
+                "adjudication_receipt_id": None,
+                "dossier_path": None,
+                "segments": [
+                    {
+                        "target_segment_id": "META-EN-T0001",
+                        "source_ids": ["PT-000001-P0001"],
+                        "en": "Book Title",
+                    },
+                    {
+                        "target_segment_id": "META-EN-T0002",
+                        "source_ids": ["V01-H"],
+                        "en": "Volume Title",
+                    },
+                ],
+                "notes": "",
+            }
+            metadata_chain = receipts.add_accepted_chain(
+                stage="M5",
+                scope_id="META-EN-0001",
+                subject_sha256=pipeline.governed_subject_sha256(
+                    metadata_document
+                ),
+                label="historical_m5_metadata",
+            )
+            metadata_document.update(metadata_chain.producer_fields())
             status_path.write_text(
                 "source_unit_id\tvolume_id\tdeclared_chapter\ttranslation_status\t"
-                "source_critical_sha256\ttranslator\teditor\tupdated_at\tnotes\n"
-                f"SU-000001\tV01\t1\tdraft\t{unit_hash}\tTranslator A\t\t"
-                "2026-08-08T00:00:00+08:00\t\n",
+                "source_critical_sha256\tproducer_receipt_id\treview_receipt_id\t"
+                "adjudication_receipt_id\tdossier_path\tupdated_at\tnotes\n"
+                f"SU-000001\tV01\t1\tdraft\t{unit_hash}\t"
+                f"{unit_chain.producer_receipt_id}\t\t\t"
+                f"{unit_chain.dossier_path}\t2026-08-08T00:00:00+08:00\t\n",
                 encoding="utf-8",
             )
             issues_path.write_text(
@@ -418,56 +533,16 @@ class MilestoneTests(unittest.TestCase):
             unit_path = translation_dir / "SU-000001.json"
             unit_path.write_text(
                 json.dumps(
-                    {
-                        "schema_version": 1,
-                        "source_unit_id": "SU-000001",
-                        "source_critical_sha256": unit_hash,
-                        "status": "draft",
-                        "translator": "Translator A",
-                        "editor": "",
-                        "chapter_title_en": "Chapter Title",
-                        "notes": "",
-                        "segments": [
-                            {
-                                "target_segment_id": "SU-000001-T0001",
-                                "source_paragraph_ids": ["SU-000001-P0001"],
-                                "en": "Body.",
-                                "notes": "",
-                            }
-                        ],
-                    },
+                    unit_document,
                     ensure_ascii=False,
                     indent=2,
                 )
                 + "\n",
                 encoding="utf-8",
             )
-            metadata_source = pipeline.build_metadata_source(corpus)
             metadata_path.write_text(
                 json.dumps(
-                    {
-                        "schema_version": 1,
-                        "metadata_translation_id": "META-EN-0001",
-                        "source_metadata_sha256": metadata_source[
-                            "source_metadata_sha256"
-                        ],
-                        "status": "draft",
-                        "translator": "Translator A",
-                        "editor": "",
-                        "segments": [
-                            {
-                                "target_segment_id": "META-EN-T0001",
-                                "source_ids": ["PT-000001-P0001"],
-                                "en": "Book Title",
-                            },
-                            {
-                                "target_segment_id": "META-EN-T0002",
-                                "source_ids": ["V01-H"],
-                                "en": "Volume Title",
-                            },
-                        ],
-                        "notes": "",
-                    },
+                    metadata_document,
                     ensure_ascii=False,
                     indent=2,
                 )
@@ -482,6 +557,9 @@ class MilestoneTests(unittest.TestCase):
                 mock.patch.object(pipeline, "METADATA_TRANSLATION_PATH", metadata_path),
                 mock.patch.object(pipeline, "TRANSLATION_DIR", translation_dir),
                 mock.patch.object(pipeline, "M5_TARGET_ARCHIVE_PATH", archive_path),
+                mock.patch.object(
+                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
+                ),
             ):
                 translation_report = pipeline.validate_translation_units(
                     corpus,
@@ -585,27 +663,40 @@ class MilestoneTests(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
             temp = Path(temporary)
+            receipts = ReceiptWorkspace(pipeline, temp)
+            final_qa_document = {
+                "schema_version": 1,
+                "status": "approved",
+                "source_critical_sha256": source_hash,
+                "translation_snapshot_sha256": snapshot_hash,
+                "checks": [
+                    {
+                        "check_id": check_id,
+                        "passed": True,
+                        "evidence": "synthetic evidence",
+                    }
+                    for check_id in required_checks
+                ],
+                "producer_receipt_id": None,
+                "review_receipt_id": None,
+                "adjudication_receipt_id": None,
+                "dossier_path": None,
+                "updated_at": "2026-08-08T00:00:00+08:00",
+                "notes": "",
+            }
+            qa_chain = receipts.add_accepted_chain(
+                stage="M7",
+                scope_id="MASTER",
+                subject_sha256=pipeline.governed_subject_sha256(
+                    final_qa_document
+                ),
+                label="final_qa",
+            )
+            final_qa_document.update(qa_chain.artifact_fields())
             final_qa_path = temp / "final-qa.json"
             final_qa_path.write_text(
                 json.dumps(
-                    {
-                        "schema_version": 1,
-                        "status": "approved",
-                        "source_critical_sha256": source_hash,
-                        "translation_snapshot_sha256": snapshot_hash,
-                        "checks": [
-                            {
-                                "check_id": check_id,
-                                "passed": True,
-                                "evidence": "synthetic evidence",
-                            }
-                            for check_id in required_checks
-                        ],
-                        "approved_by": "Editor A",
-                        "independent_reviewer": "Editor B",
-                        "updated_at": "2026-08-08T00:00:00+08:00",
-                        "notes": "",
-                    },
+                    final_qa_document,
                     indent=2,
                 )
                 + "\n",
@@ -652,6 +743,9 @@ class MilestoneTests(unittest.TestCase):
                             pipeline, "LOCAL_MASTER_CHECKSUMS_PATH", checksum_path
                         ),
                         mock.patch.object(pipeline, "FINAL_QA_PATH", final_qa_path),
+                        mock.patch.object(
+                            pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
+                        ),
                     ):
                         report = pipeline.validate_local_master_artifacts(
                             corpus=self.corpus,
@@ -706,6 +800,9 @@ class MilestoneTests(unittest.TestCase):
                 mock.patch.object(pipeline, "ROOT", temp),
                 mock.patch.object(pipeline, "LOCAL_MASTER_CHECKSUMS_PATH", checksum_path),
                 mock.patch.object(pipeline, "FINAL_QA_PATH", final_qa_path),
+                mock.patch.object(
+                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
+                ),
             ):
                 report = pipeline.validate_local_master_artifacts(
                     corpus=self.corpus,
@@ -803,7 +900,7 @@ class MilestoneTests(unittest.TestCase):
                 "\t".join(pipeline.TRANSLATION_ISSUE_HEADER)
                 + "\n"
                 + "TGT-000001\tbook\tBOOK\thigh\tcontinuity\topen\t"
-                "A recurring image is inconsistent.\tEditor A\t\t"
+                "A recurring image is inconsistent.\t/root/test_issue_reviewer\t\t"
                 "2026-08-08T00:00:00+08:00\twhole-book review\n",
                 encoding="utf-8",
             )

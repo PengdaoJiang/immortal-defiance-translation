@@ -27,6 +27,7 @@ from typing import Any, Iterable, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "project.json"
+TASK_RECEIPTS_PATH = ROOT / "data" / "governance" / "task-receipts.tsv"
 GATE_PATH = ROOT / "data" / "editorial" / "gate.json"
 MILESTONE_CONTRACT_PATH = ROOT / "data" / "editorial" / "milestones.json"
 TRANSLATION_VOLUME_PLAN_PATH = (
@@ -93,8 +94,10 @@ CHINESE_REVIEW_HEADER = (
     "declared_occurrence",
     "review_status",
     "source_critical_sha256",
-    "reviewer",
-    "editor",
+    "producer_receipt_id",
+    "review_receipt_id",
+    "adjudication_receipt_id",
+    "dossier_path",
     "updated_at",
     "issue_ids",
     "notes",
@@ -113,12 +116,43 @@ N0_INVENTORY_HEADER = (
     "volume_id",
     "inventory_status",
     "source_critical_sha256",
-    "reviewer",
-    "editor",
+    "producer_receipt_id",
+    "review_receipt_id",
+    "adjudication_receipt_id",
+    "dossier_path",
     "updated_at",
     "item_ids",
     "notes",
 )
+TASK_RECEIPT_HEADER = (
+    "receipt_id",
+    "task_id",
+    "role",
+    "stage",
+    "scope_id",
+    "input_sha256",
+    "output_path",
+    "output_sha256",
+    "review_of_receipt_id",
+    "context_policy",
+    "status",
+    "created_at",
+    "notes",
+)
+TASK_RECEIPT_ROLES = {"producer", "counter-reviewer", "adjudicator"}
+TASK_RECEIPT_CONTEXT_POLICIES = {
+    "full-context",
+    "isolated-context",
+    "blind-review",
+}
+TASK_RECEIPT_STATUSES = {
+    "completed",
+    "accepted",
+    "rework-required",
+    "unresolved",
+    "superseded",
+    "stale",
+}
 PILOT_REQUIRED_CATEGORIES = (
     "normal-narrative",
     "combat-spatial",
@@ -282,7 +316,7 @@ NOMENCLATURE_TABLE_SCHEMAS = {
         "locator",
         "evidence_excerpt_or_fact",
         "accessed_at",
-        "reviewer",
+        "evidence_receipt_id",
         "status",
         "notes",
     ),
@@ -324,7 +358,7 @@ NOMENCLATURE_TABLE_SCHEMAS = {
         "false_association_review",
         "derivatives",
         "status",
-        "reviewer",
+        "review_receipt_id",
         "notes",
     ),
     "name-analysis": (
@@ -340,7 +374,18 @@ NOMENCLATURE_TABLE_SCHEMAS = {
         "disclosure_constraint",
         "recommended_strategy",
         "status",
-        "reviewer",
+        "review_receipt_id",
+        "notes",
+    ),
+    "dossiers": (
+        "dossier_id",
+        "item_id",
+        "stage",
+        "dossier_path",
+        "producer_receipt_id",
+        "review_receipt_id",
+        "adjudication_receipt_id",
+        "status",
         "notes",
     ),
 }
@@ -693,8 +738,10 @@ TRANSLATION_TOP_LEVEL_KEYS = {
     "source_unit_id",
     "source_critical_sha256",
     "status",
-    "translator",
-    "editor",
+    "producer_receipt_id",
+    "review_receipt_id",
+    "adjudication_receipt_id",
+    "dossier_path",
     "chapter_title_en",
     "notes",
     "segments",
@@ -710,8 +757,10 @@ TRANSLATION_REQUIRED_KEYS = {
     "source_unit_id",
     "source_critical_sha256",
     "status",
-    "translator",
-    "editor",
+    "producer_receipt_id",
+    "review_receipt_id",
+    "adjudication_receipt_id",
+    "dossier_path",
     "segments",
 }
 TRANSLATION_SEGMENT_REQUIRED_KEYS = {
@@ -863,11 +912,83 @@ def sha256_text(text: str) -> str:
     return sha256_bytes(text.encode("utf-8"))
 
 
+def canonical_payload_sha256(value: Any) -> str:
+    return sha256_text(
+        json.dumps(
+            value,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+    )
+
+
+SUBJECT_EXCLUDED_KEYS = {
+    "producer_receipt_id",
+    "review_receipt_id",
+    "adjudication_receipt_id",
+    "dossier_path",
+    "evidence_receipt_id",
+    "updated_at",
+    "captured_at",
+    "frozen_at",
+}
+
+
+def governed_subject_payload(value: Any, *, exclude_status: bool = True) -> Any:
+    """Strip governance metadata while retaining the governed literary payload."""
+    if isinstance(value, dict):
+        excluded = SUBJECT_EXCLUDED_KEYS | ({"status"} if exclude_status else set())
+        return {
+            key: governed_subject_payload(item, exclude_status=exclude_status)
+            for key, item in value.items()
+            if key not in excluded
+        }
+    if isinstance(value, list):
+        return [
+            governed_subject_payload(item, exclude_status=exclude_status)
+            for item in value
+        ]
+    return value
+
+
+def governed_subject_sha256(value: Any, *, exclude_status: bool = True) -> str:
+    return canonical_payload_sha256(
+        governed_subject_payload(value, exclude_status=exclude_status)
+    )
+
+
+def read_dossier_subject_sha256(path: Path) -> str | None:
+    """Read the governed subject digest declared by a producer dossier."""
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except (FileNotFoundError, UnicodeDecodeError, OSError):
+        return None
+    value: Any = None
+    if path.suffix.lower() == ".json":
+        try:
+            document = json.loads(raw)
+        except json.JSONDecodeError:
+            return None
+        if isinstance(document, dict):
+            value = document.get("subject_sha256")
+    else:
+        matches = re.findall(
+            r"(?m)^subject_sha256:\s*`?([A-F0-9]{64})`?\s*$", raw
+        )
+        if len(matches) == 1:
+            value = matches[0]
+    return value if isinstance(value, str) and re.fullmatch(r"[A-F0-9]{64}", value) else None
+
+
 def build_input_fingerprint(config: dict[str, Any]) -> str:
     """Hash every tracked input that can change a generated report or index."""
     paths = [
         CONFIG_PATH,
         Path(__file__).resolve(),
+        TASK_RECEIPTS_PATH,
+        ROOT / "data" / "governance" / "schema.md",
+        ROOT / "docs" / "editorial" / "codex-governance.md",
         ROOT / "schemas" / "translation-unit.schema.json",
         ROOT / "schemas" / "metadata-translation.schema.json",
         ROOT / "schemas" / "chinese-alignment-record.schema.json",
@@ -880,6 +1001,7 @@ def build_input_fingerprint(config: dict[str, Any]) -> str:
         ROOT / config["source_path"],
         ROOT / config["patches_path"],
         ROOT / "data" / "editorial" / "issues.tsv",
+        ROOT / "data" / "editorial" / "typo-candidates.tsv",
         ISSUE_SCOPES_PATH,
         RESEARCH_SOURCES_PATH,
         GATE_PATH,
@@ -916,6 +1038,25 @@ def build_input_fingerprint(config: dict[str, Any]) -> str:
     )
     paths.extend(sorted(TRANSLATION_DIR.glob("*.json")))
     paths.append(METADATA_TRANSLATION_PATH)
+    if TASK_RECEIPTS_PATH.exists():
+        try:
+            with TASK_RECEIPTS_PATH.open(
+                "r", encoding="utf-8", newline=""
+            ) as handle:
+                receipt_reader = csv.DictReader(handle, delimiter="\t")
+                if tuple(receipt_reader.fieldnames or ()) == TASK_RECEIPT_HEADER:
+                    for row in receipt_reader:
+                        output_value = row.get("output_path", "")
+                        if not output_value or Path(output_value).is_absolute():
+                            continue
+                        candidate = (ROOT / output_value).resolve()
+                        try:
+                            candidate.relative_to(ROOT.resolve())
+                        except ValueError:
+                            continue
+                        paths.append(candidate)
+        except (OSError, csv.Error):
+            pass
     master_root = ROOT / "build" / "master"
     if master_root.exists():
         paths.extend(sorted(path for path in master_root.rglob("*") if path.is_file()))
@@ -1047,6 +1188,539 @@ def load_json(path: Path) -> dict[str, Any]:
         raise PipelineError(f"Required file is missing: {path}") from exc
     except json.JSONDecodeError as exc:
         raise PipelineError(f"Invalid JSON in {path}: {exc}") from exc
+
+
+def validate_task_receipts(
+    receipt_path: Path | None = None,
+) -> dict[str, Any]:
+    """Validate Codex production -> counter-review -> adjudication receipts."""
+    path = receipt_path or TASK_RECEIPTS_PATH
+    errors: list[str] = []
+    try:
+        with path.open("r", encoding="utf-8", newline="") as handle:
+            raw_rows = list(csv.reader(handle, delimiter="\t"))
+    except FileNotFoundError:
+        return {
+            "valid": False,
+            "receipt_count": 0,
+            "accepted_chains": 0,
+            "by_id": {},
+            "errors": [f"required Codex task receipt registry is missing: {path}"],
+        }
+    if not raw_rows or tuple(raw_rows[0]) != TASK_RECEIPT_HEADER:
+        return {
+            "valid": False,
+            "receipt_count": 0,
+            "accepted_chains": 0,
+            "by_id": {},
+            "errors": [
+                f"{path.name}: header must be {list(TASK_RECEIPT_HEADER)}"
+            ],
+        }
+    by_id: dict[str, dict[str, str]] = {}
+    output_owners: dict[str, str] = {}
+    for row_number, values in enumerate(raw_rows[1:], start=2):
+        prefix = f"{path.name}:{row_number}"
+        if len(values) != len(TASK_RECEIPT_HEADER):
+            errors.append(f"{prefix}: expected {len(TASK_RECEIPT_HEADER)} fields")
+            continue
+        row = dict(zip(TASK_RECEIPT_HEADER, values, strict=True))
+        receipt_id = row["receipt_id"]
+        if not re.fullmatch(r"RCP-[0-9]{8}-[0-9]{4}", receipt_id):
+            errors.append(f"{prefix}: invalid receipt_id {receipt_id!r}")
+        elif receipt_id in by_id:
+            errors.append(f"{prefix}: duplicate receipt_id {receipt_id}")
+        by_id[receipt_id] = row
+        if not re.fullmatch(r"/root(?:/[a-z0-9_]+)*", row["task_id"]):
+            errors.append(f"{prefix}: task_id must be a canonical /root Codex task path")
+        if row["role"] not in TASK_RECEIPT_ROLES:
+            errors.append(f"{prefix}: invalid role {row['role']!r}")
+        if not re.fullmatch(r"M[0-7]", row["stage"]):
+            errors.append(f"{prefix}: stage must be a canonical milestone ID M0-M7")
+        if not row["scope_id"].strip():
+            errors.append(f"{prefix}: scope_id is required")
+        for field_name in ("input_sha256", "output_sha256"):
+            if not re.fullmatch(r"[A-F0-9]{64}", row[field_name]):
+                errors.append(f"{prefix}: invalid {field_name}")
+        output_value = row["output_path"]
+        if (
+            not output_value
+            or "\\" in output_value
+            or Path(output_value).is_absolute()
+        ):
+            errors.append(f"{prefix}: output_path must be workspace-relative")
+        else:
+            output_path = (ROOT / output_value).resolve()
+            try:
+                output_path.relative_to(ROOT.resolve())
+            except ValueError:
+                errors.append(f"{prefix}: output_path escapes the workspace")
+            else:
+                if output_path.suffix.lower() not in {".md", ".json"}:
+                    errors.append(f"{prefix}: output_path must be a readable dossier")
+                relative_output = output_path.relative_to(ROOT.resolve()).as_posix()
+                if not relative_output.startswith(("data/", "docs/")):
+                    errors.append(f"{prefix}: output dossier must be under data/ or docs/")
+                if output_path == path.resolve():
+                    errors.append(f"{prefix}: receipt registry cannot be its own output")
+                prior_owner = output_owners.get(relative_output)
+                if prior_owner is not None and prior_owner != receipt_id:
+                    errors.append(
+                        f"{prefix}: output_path is already owned by receipt {prior_owner}"
+                    )
+                output_owners[relative_output] = receipt_id
+                actual_hash = (
+                    sha256_bytes(output_path.read_bytes()) if output_path.exists() else None
+                )
+                if actual_hash != row["output_sha256"]:
+                    errors.append(f"{prefix}: output dossier is missing or has drifted")
+                if output_path.exists():
+                    try:
+                        readable_text = output_path.read_text(encoding="utf-8")
+                    except (UnicodeDecodeError, OSError):
+                        errors.append(f"{prefix}: output dossier must be readable UTF-8")
+                    else:
+                        if len(readable_text.strip()) < 100:
+                            errors.append(f"{prefix}: output dossier is not substantive")
+        if row["context_policy"] not in TASK_RECEIPT_CONTEXT_POLICIES:
+            errors.append(
+                f"{prefix}: invalid context_policy {row['context_policy']!r}"
+            )
+        if row["status"] not in TASK_RECEIPT_STATUSES:
+            errors.append(f"{prefix}: invalid status {row['status']!r}")
+        if not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z",
+            row["created_at"],
+        ):
+            errors.append(f"{prefix}: created_at must be UTC RFC-3339 with seconds")
+        role = row["role"]
+        if role == "producer":
+            subject_path = (
+                (ROOT / output_value).resolve()
+                if output_value and not Path(output_value).is_absolute()
+                else None
+            )
+            subject_digest = (
+                read_dossier_subject_sha256(subject_path)
+                if subject_path is not None
+                else None
+            )
+            if subject_digest is None:
+                errors.append(
+                    f"{prefix}: producer dossier must declare exactly one subject_sha256"
+                )
+            row["_subject_sha256"] = subject_digest or ""
+        if role == "producer":
+            if row["review_of_receipt_id"]:
+                errors.append(f"{prefix}: producer cannot review another receipt")
+            if row["context_policy"] != "full-context":
+                errors.append(f"{prefix}: producer must use full-context")
+            if row["status"] not in {"completed", "superseded", "stale"}:
+                errors.append(f"{prefix}: invalid producer status")
+        elif role == "counter-reviewer":
+            if not row["review_of_receipt_id"]:
+                errors.append(f"{prefix}: counter-reviewer must name the producer receipt")
+            if row["context_policy"] not in {"isolated-context", "blind-review"}:
+                errors.append(f"{prefix}: counter-review must isolate its context")
+            if row["status"] not in {"completed", "superseded", "stale"}:
+                errors.append(f"{prefix}: invalid counter-reviewer status")
+        elif role == "adjudicator":
+            if not row["review_of_receipt_id"]:
+                errors.append(f"{prefix}: adjudicator must name the counter-review receipt")
+            if row["context_policy"] != "full-context":
+                errors.append(f"{prefix}: adjudicator must reconcile with full-context")
+            if row["status"] not in {
+                "accepted",
+                "rework-required",
+                "unresolved",
+                "superseded",
+                "stale",
+            }:
+                errors.append(f"{prefix}: invalid adjudicator status")
+    children_by_parent: defaultdict[str, list[str]] = defaultdict(list)
+    for receipt_id, row in by_id.items():
+        parent_id = row["review_of_receipt_id"]
+        if not parent_id:
+            continue
+        children_by_parent[parent_id].append(receipt_id)
+        parent = by_id.get(parent_id)
+        if parent is None:
+            errors.append(f"{path.name}: {receipt_id} reviews unknown {parent_id}")
+            continue
+        expected_parent_role = (
+            "producer" if row["role"] == "counter-reviewer" else "counter-reviewer"
+        )
+        if parent["role"] != expected_parent_role:
+            errors.append(f"{path.name}: {receipt_id} reviews the wrong role")
+        if (row["stage"], row["scope_id"]) != (
+            parent["stage"],
+            parent["scope_id"],
+        ):
+            errors.append(f"{path.name}: {receipt_id} changes stage or scope")
+        if row["input_sha256"] != parent["output_sha256"]:
+            errors.append(f"{path.name}: {receipt_id} input hash breaks the chain")
+        child_path = (ROOT / row["output_path"]).resolve()
+        try:
+            child_text = child_path.read_text(encoding="utf-8")
+        except (FileNotFoundError, UnicodeDecodeError, OSError):
+            child_text = ""
+        if parent_id not in child_text:
+            errors.append(
+                f"{path.name}: {receipt_id} output does not identify upstream receipt {parent_id}"
+            )
+        if row["role"] == "adjudicator":
+            producer_id = parent.get("review_of_receipt_id", "")
+            if producer_id and producer_id not in child_text:
+                errors.append(
+                    f"{path.name}: {receipt_id} adjudication does not identify producer receipt {producer_id}"
+                )
+            if row["status"] not in child_text:
+                errors.append(
+                    f"{path.name}: {receipt_id} output does not record disposition {row['status']}"
+                )
+    for parent_id, child_ids in sorted(children_by_parent.items()):
+        if len(child_ids) > 1:
+            errors.append(
+                f"{path.name}: {parent_id} has multiple downstream review children {child_ids}; rework requires a new producer and a new chain"
+            )
+    accepted_chains = sum(
+        row["role"] == "adjudicator" and row["status"] == "accepted"
+        for row in by_id.values()
+    )
+    return {
+        "valid": not errors,
+        "receipt_count": len(by_id),
+        "accepted_chains": accepted_chains,
+        "by_id": by_id,
+        "errors": errors,
+    }
+
+
+def validate_receipt_chain(
+    receipts: dict[str, Any],
+    *,
+    producer_receipt_id: str,
+    review_receipt_id: str,
+    adjudication_receipt_id: str,
+    stage: str,
+    scope_id: str,
+    dossier_path: str,
+    adjudication_status: str = "accepted",
+    subject_sha256: str | None = None,
+) -> list[str]:
+    """Return chain errors without pretending to evaluate the literary judgment."""
+    errors: list[str] = []
+    if not receipts.get("valid"):
+        return ["task receipt registry is invalid"]
+    by_id = receipts.get("by_id", {})
+    ids = (producer_receipt_id, review_receipt_id, adjudication_receipt_id)
+    if not all(isinstance(value, str) and value for value in ids):
+        return ["producer, counter-review, and adjudication receipts are required"]
+    rows = [by_id.get(value) for value in ids]
+    if any(row is None for row in rows):
+        return ["one or more task receipt IDs are unknown"]
+    producer, reviewer, adjudicator = rows
+    assert producer is not None and reviewer is not None and adjudicator is not None
+    if [producer["role"], reviewer["role"], adjudicator["role"]] != [
+        "producer",
+        "counter-reviewer",
+        "adjudicator",
+    ]:
+        errors.append("receipt roles must be producer -> counter-reviewer -> adjudicator")
+    if len({producer["task_id"], reviewer["task_id"], adjudicator["task_id"]}) != 3:
+        errors.append("production, counter-review, and adjudication require distinct Codex tasks")
+    if any(row["stage"] != stage or row["scope_id"] != scope_id for row in rows):
+        errors.append("receipt chain stage or scope does not match the governed artifact")
+    if reviewer["review_of_receipt_id"] != producer_receipt_id:
+        errors.append("counter-review receipt does not review the producer receipt")
+    if adjudicator["review_of_receipt_id"] != review_receipt_id:
+        errors.append("adjudication receipt does not review the counter-review receipt")
+    if producer["status"] != "completed" or reviewer["status"] != "completed":
+        errors.append("producer and counter-review receipts must be completed")
+    if adjudicator["status"] != adjudication_status:
+        errors.append(
+            f"adjudicator disposition must be {adjudication_status}, "
+            f"not {adjudicator['status']}"
+        )
+    if len({producer["output_path"], reviewer["output_path"], adjudicator["output_path"]}) != 3:
+        errors.append("production, counter-review, and adjudication outputs must be distinct")
+    if producer["output_path"] != dossier_path:
+        errors.append("dossier_path must identify the producer's literary dossier")
+    if subject_sha256 is not None and producer.get("_subject_sha256") != subject_sha256:
+        errors.append("producer dossier subject_sha256 does not match the governed payload")
+    return errors
+
+
+def validate_producer_receipt(
+    receipts: dict[str, Any],
+    *,
+    producer_receipt_id: str,
+    stage: str,
+    scope_id: str,
+    dossier_path: str,
+    subject_sha256: str | None = None,
+) -> list[str]:
+    row = receipts.get("by_id", {}).get(producer_receipt_id)
+    if row is None:
+        return ["producer receipt is missing or unknown"]
+    errors: list[str] = []
+    if row["role"] != "producer" or row["status"] != "completed":
+        errors.append("producer receipt is not a completed production task")
+    if row["stage"] != stage or row["scope_id"] != scope_id:
+        errors.append("producer receipt stage or scope does not match")
+    if row["output_path"] != dossier_path:
+        errors.append("dossier_path must identify the producer's output")
+    if subject_sha256 is not None and row.get("_subject_sha256") != subject_sha256:
+        errors.append("producer dossier subject_sha256 does not match the governed payload")
+    return errors
+
+
+def validate_task_receipt_role(
+    receipts: dict[str, Any],
+    *,
+    receipt_id: str,
+    role: str,
+    stage: str,
+    scope_id: str,
+    allowed_statuses: set[str],
+) -> list[str]:
+    """Validate a single receipt reference without treating it as acceptance."""
+    row = receipts.get("by_id", {}).get(receipt_id)
+    if row is None:
+        return ["task receipt is missing or unknown"]
+    errors: list[str] = []
+    if row["role"] != role:
+        errors.append(f"task receipt must have role {role}")
+    if row["status"] not in allowed_statuses:
+        errors.append(
+            "task receipt status must be one of " + ", ".join(sorted(allowed_statuses))
+        )
+    if row["stage"] != stage or row["scope_id"] != scope_id:
+        errors.append("task receipt stage or scope does not match")
+    return errors
+
+
+def validate_adjudication_receipt(
+    receipts: dict[str, Any],
+    *,
+    adjudication_receipt_id: str,
+    stage: str,
+    scope_id: str,
+    subject_sha256: str | None = None,
+) -> list[str]:
+    """Resolve and validate the full chain behind one accepted adjudication ID."""
+    by_id = receipts.get("by_id", {})
+    adjudicator = by_id.get(adjudication_receipt_id)
+    if adjudicator is None:
+        return ["adjudication receipt is missing or unknown"]
+    review_receipt_id = adjudicator.get("review_of_receipt_id", "")
+    reviewer = by_id.get(review_receipt_id)
+    if reviewer is None:
+        return ["adjudication receipt does not resolve to a counter-review receipt"]
+    producer_receipt_id = reviewer.get("review_of_receipt_id", "")
+    producer = by_id.get(producer_receipt_id)
+    if producer is None:
+        return ["counter-review receipt does not resolve to a producer receipt"]
+    return validate_receipt_chain(
+        receipts,
+        producer_receipt_id=producer_receipt_id,
+        review_receipt_id=review_receipt_id,
+        adjudication_receipt_id=adjudication_receipt_id,
+        stage=stage,
+        scope_id=scope_id,
+        dossier_path=producer.get("output_path", ""),
+        subject_sha256=subject_sha256,
+    )
+
+
+def resolve_accepted_receipt_scope(
+    receipts: dict[str, Any], *, stage: str, scope_id: str, subject_sha256: str | None = None
+) -> dict[str, Any]:
+    """Resolve the one current accepted chain for a milestone scope."""
+    candidates = [
+        receipt_id
+        for receipt_id, row in receipts.get("by_id", {}).items()
+        if row.get("role") == "adjudicator"
+        and row.get("status") == "accepted"
+        and row.get("stage") == stage
+        and row.get("scope_id") == scope_id
+    ]
+    errors: list[str] = []
+    if len(candidates) != 1:
+        errors.append(
+            f"expected exactly one accepted adjudication for {stage}/{scope_id}, found {len(candidates)}"
+        )
+    elif receipts.get("valid"):
+        errors.extend(
+            validate_adjudication_receipt(
+                receipts,
+                adjudication_receipt_id=candidates[0],
+                stage=stage,
+                scope_id=scope_id,
+                subject_sha256=subject_sha256,
+            )
+        )
+    else:
+        errors.append("task receipt registry is invalid")
+    return {
+        "valid": not errors,
+        "adjudication_receipt_id": candidates[0] if len(candidates) == 1 else None,
+        "errors": errors,
+    }
+
+
+def validate_codex_artifact_receipts(
+    document: dict[str, Any],
+    receipts: dict[str, Any],
+    *,
+    stage: str,
+    scope_id: str,
+    producer_required: bool = False,
+    review_required: bool = False,
+    acceptance_required: bool = False,
+    validate_references: bool = True,
+    subject_sha256: str | None = None,
+) -> dict[str, Any]:
+    """Validate the uniform receipt fields for one literary artifact.
+
+    A partial workflow may legitimately lack downstream receipts.  Once a
+    reference is present, however, it must resolve to the expected role,
+    stage, scope, and predecessor.  Final acceptance always requires the full
+    producer -> counter-reviewer -> adjudicator chain.
+    """
+    errors: list[str] = []
+    receipt_ids: dict[str, str] = {}
+    roles = {
+        "producer_receipt_id": "producer",
+        "review_receipt_id": "counter-reviewer",
+        "adjudication_receipt_id": "adjudicator",
+    }
+    for field_name in roles:
+        value = document.get(field_name)
+        if value is None:
+            receipt_ids[field_name] = ""
+        elif not isinstance(value, str):
+            errors.append(f"{field_name} must be null or a Codex receipt ID")
+            receipt_ids[field_name] = ""
+        else:
+            normalized = value.strip()
+            receipt_ids[field_name] = normalized
+            if value != normalized:
+                errors.append(f"{field_name} must not contain surrounding whitespace")
+            if not re.fullmatch(r"RCP-[0-9]{8}-[0-9]{4}", normalized):
+                errors.append(f"{field_name} must match RCP-YYYYMMDD-NNNN")
+
+    dossier_value = document.get("dossier_path")
+    if dossier_value is None:
+        dossier_path = ""
+    elif not isinstance(dossier_value, str):
+        errors.append("dossier_path must be null or a repository-relative path")
+        dossier_path = ""
+    else:
+        dossier_path = dossier_value.strip()
+        if dossier_value != dossier_path:
+            errors.append("dossier_path must not contain surrounding whitespace")
+        if not re.fullmatch(r"(?:data|docs)/.+", dossier_path):
+            errors.append("dossier_path must be a non-empty data/ or docs/ path")
+
+    producer_id = receipt_ids["producer_receipt_id"]
+    review_id = receipt_ids["review_receipt_id"]
+    adjudication_id = receipt_ids["adjudication_receipt_id"]
+    if (review_id or adjudication_id) and not producer_id:
+        errors.append("downstream receipts require producer_receipt_id")
+    if adjudication_id and not review_id:
+        errors.append("adjudication_receipt_id requires review_receipt_id")
+    if (producer_id or review_id or adjudication_id) and not dossier_path:
+        errors.append("receipt references require dossier_path")
+    if dossier_path and not producer_id:
+        errors.append("dossier_path requires producer_receipt_id")
+
+    if producer_required and not producer_id:
+        errors.append("producer_receipt_id is required at this workflow stage")
+    if review_required and not review_id:
+        errors.append("review_receipt_id is required at this workflow stage")
+    if acceptance_required and not adjudication_id:
+        errors.append("adjudication_receipt_id is required for acceptance")
+
+    if (
+        validate_references
+        and not acceptance_required
+        and producer_id
+        and dossier_path
+    ):
+        errors.extend(
+            validate_producer_receipt(
+                receipts,
+                producer_receipt_id=producer_id,
+                stage=stage,
+                scope_id=scope_id,
+                dossier_path=dossier_path,
+                subject_sha256=subject_sha256,
+            )
+        )
+    if validate_references and not acceptance_required and review_id:
+        errors.extend(
+            validate_task_receipt_role(
+                receipts,
+                receipt_id=review_id,
+                role="counter-reviewer",
+                stage=stage,
+                scope_id=scope_id,
+                allowed_statuses={"completed"},
+            )
+        )
+        review_row = receipts.get("by_id", {}).get(review_id)
+        if (
+            review_row is not None
+            and review_row.get("review_of_receipt_id") != producer_id
+        ):
+            errors.append("review_receipt_id does not review producer_receipt_id")
+    if validate_references and adjudication_id and not acceptance_required:
+        errors.extend(
+            validate_task_receipt_role(
+                receipts,
+                receipt_id=adjudication_id,
+                role="adjudicator",
+                stage=stage,
+                scope_id=scope_id,
+                allowed_statuses={"accepted", "rework-required", "unresolved"},
+            )
+        )
+        adjudication_row = receipts.get("by_id", {}).get(adjudication_id)
+        if (
+            adjudication_row is not None
+            and adjudication_row.get("review_of_receipt_id") != review_id
+        ):
+            errors.append(
+                "adjudication_receipt_id does not review review_receipt_id"
+            )
+
+    chain_errors: list[str] = []
+    if acceptance_required:
+        chain_errors = validate_receipt_chain(
+            receipts,
+            producer_receipt_id=producer_id,
+            review_receipt_id=review_id,
+            adjudication_receipt_id=adjudication_id,
+            stage=stage,
+            scope_id=scope_id,
+            dossier_path=dossier_path,
+            subject_sha256=subject_sha256,
+        )
+        errors.extend(chain_errors)
+    return {
+        "valid": not errors,
+        "producer_receipt_present": bool(producer_id),
+        "review_receipt_present": bool(review_id),
+        "adjudication_receipt_present": bool(adjudication_id),
+        "receipt_chain_accepted": bool(
+            acceptance_required
+            and receipts.get("valid")
+            and not chain_errors
+            and not errors
+        ),
+        "errors": errors,
+    }
 
 
 def _load_termbase_table(
@@ -2532,13 +3206,20 @@ def duplicate_paragraph_stats(paragraphs: Sequence[Paragraph]) -> dict[str, Any]
 
 
 def unresolved_pattern_counts(critical_text: str) -> dict[str, int]:
-    patterns = [
-        "传飘而出",
-        "粘呼呼",
-        "一年多年的岁月",
-        "被其撕杀",
-    ]
-    return {pattern: critical_text.count(pattern) for pattern in patterns}
+    """Count ledger-routed query strings without embedding literary suspicions in code."""
+    ledger_path = ROOT / "data" / "editorial" / "typo-candidates.tsv"
+    try:
+        with ledger_path.open("r", encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+    except FileNotFoundError as exc:
+        raise PipelineError(f"Required typo candidate ledger is missing: {ledger_path}") from exc
+    patterns = {
+        row.get("pattern", "").strip()
+        for row in rows
+        if row.get("status") in {"needs-context", "needs-version"}
+        and row.get("pattern", "").strip()
+    }
+    return {pattern: critical_text.count(pattern) for pattern in sorted(patterns)}
 
 
 def build_audit(
@@ -2633,6 +3314,39 @@ def build_audit(
     return audit
 
 
+def m0_foundation_subject_sha256(audit: dict[str, Any]) -> str:
+    """Stable semantic payload governed by the project-level M0 Codex chain."""
+    config = load_config()
+    payload = {
+        "source_sha256": audit["source"]["sha256"],
+        "critical_sha256": audit["critical"]["sha256"],
+        "structure": {
+            "volumes": audit["structure"]["volumes"],
+            "source_units": audit["structure"]["source_units"],
+            "paragraphs": audit["structure"]["paragraphs"],
+            "paratext_paragraphs": audit["structure"]["paratext_paragraphs"],
+            "signature_sha256": audit["structure"]["coverage"][
+                "structure_signature_sha256"
+            ],
+        },
+        "source_language": config.get("source_language"),
+        "target_language": config.get("target_language"),
+        "use_scope": load_json(ROOT / "data" / "editorial" / "use-scope.json"),
+        "source_policy_sha256": sha256_bytes(
+            (ROOT / "docs" / "editorial" / "source-policy.md").read_bytes()
+        ),
+        "codex_governance_sha256": sha256_bytes(
+            (ROOT / "docs" / "editorial" / "codex-governance.md").read_bytes()
+        ),
+        "receipt_contract_sha256": sha256_bytes(
+            (ROOT / "data" / "governance" / "schema.md").read_bytes()
+        ),
+        "milestone_contract_sha256": sha256_bytes(MILESTONE_CONTRACT_PATH.read_bytes()),
+        "volume_plan_sha256": sha256_bytes(TRANSLATION_VOLUME_PLAN_PATH.read_bytes()),
+    }
+    return canonical_payload_sha256(payload)
+
+
 def audit_markdown(audit: dict[str, Any]) -> str:
     source = audit["source"]
     critical = audit["critical"]
@@ -2693,8 +3407,8 @@ def audit_markdown(audit: dict[str, Any]) -> str:
           f"- 账本结构：{'有效' if chinese_alignment.get('valid') else '无效'}。",
           f"- 翻译前覆盖："
           f"{chinese_alignment.get('final_scope_count', 0):,}/"
-          f"{chinese_alignment.get('scope_total', 0):,} 个范围完成双人终审或留疑裁定。",
-          f"- 已进入人工流程："
+          f"{chinese_alignment.get('scope_total', 0):,} 个范围完成 Codex 三任务裁定或留疑裁定。",
+          f"- 已进入 Codex 校勘流程："
           f"{chinese_alignment.get('reviewed_scope_count', 0):,}。",
           f"- 完整阶段状态："
           f"{'完成' if chinese_alignment.get('complete_for_translation') else '未完成'}。",
@@ -2708,7 +3422,7 @@ def audit_markdown(audit: dict[str, Any]) -> str:
           f"- N2–N4 英译命名设计："
           f"{'完成' if nomenclature.get('english_naming_complete') else '未完成'}。",
           "",
-          "## 重复与待人工核验",
+          "## 重复与待 Codex 复核",
         "",
         f"长度不少于 20 字的完全重复段落：{duplicate['groups']} 组、"
         f"{duplicate['extra_occurrences']} 个额外出现；仅报告，不自动去重。",
@@ -3090,6 +3804,11 @@ def validate_translation_units(
 
     errors: list[str] = []
     warnings: list[str] = []
+    receipts = validate_task_receipts()
+    if not receipts["valid"]:
+        errors.extend(
+            f"Codex task receipts: {message}" for message in receipts["errors"]
+        )
     file_summaries: list[dict[str, Any]] = []
     seen_units: set[str] = set()
     file_documents: dict[str, dict[str, Any]] = {}
@@ -3111,7 +3830,7 @@ def validate_translation_units(
             errors.append(f"{prefix}: missing required properties {missing_keys}")
         if extra_keys:
             errors.append(f"{prefix}: additional top-level properties {extra_keys}")
-        for string_key in ("translator", "editor", "chapter_title_en", "notes"):
+        for string_key in ("chapter_title_en", "notes"):
             if string_key in document and not isinstance(document[string_key], str):
                 errors.append(f"{prefix}: {string_key} must be a string")
         if document.get("schema_version") != 1:
@@ -3137,6 +3856,31 @@ def validate_translation_units(
             errors.append(f"{prefix}: pilot translation is forbidden before M3 acceptance")
         elif status in {"draft", "review", "approved"} and not formal_entry_authorized:
             errors.append(f"{prefix}: formal translation is forbidden before M4 acceptance")
+        receipt_stage = {
+            "pilot-draft": "M4",
+            "draft": "M5",
+            "review": "M6",
+            "approved": "M6",
+        }.get(status, "M6")
+        receipt_report = validate_codex_artifact_receipts(
+            document,
+            receipts,
+            stage=receipt_stage,
+            scope_id=source_unit_id,
+            producer_required=status in {
+                "pilot-draft",
+                "draft",
+                "review",
+                "approved",
+            },
+            review_required=status in {"review", "approved"},
+            acceptance_required=status == "approved",
+            validate_references=status != "stale",
+            subject_sha256=governed_subject_sha256(document),
+        )
+        errors.extend(
+            f"{prefix}: {message}" for message in receipt_report["errors"]
+        )
         if not isinstance(segments, list):
             errors.append(f"{prefix}: segments must be an array")
             continue
@@ -3223,13 +3967,6 @@ def validate_translation_units(
             )
         elif status in {"pilot-draft", "draft"} and missing:
             warnings.append(f"{prefix}: partial draft; {len(missing)} paragraphs remain")
-        if status == "approved" and (
-            not str(document.get("translator", "")).strip()
-            or not str(document.get("editor", "")).strip()
-        ):
-            errors.append(f"{prefix}: approved unit requires translator and editor")
-        if status == "approved" and document.get("translator") == document.get("editor"):
-            errors.append(f"{prefix}: approved unit requires distinct translator and editor")
         if status in {"review", "approved"} and unit.title_zh and not str(
             document.get("chapter_title_en", "")
         ).strip():
@@ -3246,13 +3983,18 @@ def validate_translation_units(
                 "complete_source_coverage": not missing,
                 "nonempty_english_segments": nonempty_english_segments,
                 "empty_english_segments": empty_english_segments,
-                "translator_present": bool(str(document.get("translator", "")).strip()),
-                "editor_present": bool(str(document.get("editor", "")).strip()),
-                "translator_editor_distinct": bool(
-                    str(document.get("translator", "")).strip()
-                    and str(document.get("editor", "")).strip()
-                    and document.get("translator") != document.get("editor")
-                ),
+                "producer_receipt_present": receipt_report[
+                    "producer_receipt_present"
+                ],
+                "review_receipt_present": receipt_report[
+                    "review_receipt_present"
+                ],
+                "adjudication_receipt_present": receipt_report[
+                    "adjudication_receipt_present"
+                ],
+                "receipt_chain_accepted": receipt_report[
+                    "receipt_chain_accepted"
+                ],
                 "title_translated": bool(
                     not unit.title_zh
                     or str(document.get("chapter_title_en", "")).strip()
@@ -3263,21 +4005,24 @@ def validate_translation_units(
     if status_path.exists():
         with status_path.open(encoding="utf-8", newline="") as handle:
             reader = csv.DictReader(handle, delimiter="\t")
-            required = {
+            expected_header = (
                 "source_unit_id",
                 "volume_id",
                 "declared_chapter",
                 "translation_status",
                 "source_critical_sha256",
-                "translator",
-                "editor",
+                "producer_receipt_id",
+                "review_receipt_id",
+                "adjudication_receipt_id",
+                "dossier_path",
                 "updated_at",
                 "notes",
-            }
-            missing_columns = sorted(required - set(reader.fieldnames or []))
-            if missing_columns:
+            )
+            actual_header = tuple(reader.fieldnames or ())
+            if actual_header != expected_header:
                 errors.append(
-                    f"{status_path.name}: missing columns {missing_columns}"
+                    f"{status_path.name}: header mismatch; expected "
+                    f"{list(expected_header)}, got {list(actual_header)}"
                 )
             else:
                 status_units: set[str] = set()
@@ -3335,14 +4080,23 @@ def validate_translation_units(
                             errors.append(
                                 f"{status_path.name}:{row_number}: declared_chapter disagrees with source unit"
                             )
-                        if row["translator"] != str(document.get("translator", "")):
-                            errors.append(
-                                f"{status_path.name}:{row_number}: translator disagrees with translation file"
+                        for field_name in (
+                            "producer_receipt_id",
+                            "review_receipt_id",
+                            "adjudication_receipt_id",
+                            "dossier_path",
+                        ):
+                            document_value = document.get(field_name)
+                            expected_value = (
+                                document_value
+                                if isinstance(document_value, str)
+                                else ""
                             )
-                        if row["editor"] != str(document.get("editor", "")):
-                            errors.append(
-                                f"{status_path.name}:{row_number}: editor disagrees with translation file"
-                            )
+                            if row[field_name] != expected_value:
+                                errors.append(
+                                    f"{status_path.name}:{row_number}: "
+                                    f"{field_name} disagrees with translation file"
+                                )
                         if row["updated_at"]:
                             try:
                                 datetime.fromisoformat(
@@ -3420,22 +4174,30 @@ def validate_metadata_translation(
             "source_items_total": len(metadata_source["items"]),
             "complete_source_coverage": False,
             "empty_english_segments": 0,
-            "translator_present": False,
-            "editor_present": False,
-            "translator_editor_distinct": False,
+            "producer_receipt_present": False,
+            "review_receipt_present": False,
+            "adjudication_receipt_present": False,
+            "receipt_chain_accepted": False,
             "errors": [],
             "warnings": [],
         }
     errors: list[str] = []
     warnings: list[str] = []
+    receipts = validate_task_receipts()
+    if not receipts["valid"]:
+        errors.extend(
+            f"Codex task receipts: {message}" for message in receipts["errors"]
+        )
     document = load_json(translation_path)
     allowed_keys = {
         "schema_version",
         "metadata_translation_id",
         "source_metadata_sha256",
         "status",
-        "translator",
-        "editor",
+        "producer_receipt_id",
+        "review_receipt_id",
+        "adjudication_receipt_id",
+        "dossier_path",
         "segments",
         "notes",
     }
@@ -3459,9 +4221,34 @@ def validate_metadata_translation(
         errors.append("metadata.json: pilot translation is forbidden before M3 acceptance")
     elif status in {"draft", "review", "approved"} and not formal_entry_authorized:
         errors.append("metadata.json: formal translation is forbidden before M4 acceptance")
-    for key in ("translator", "editor", "notes"):
+    for key in ("notes",):
         if key in document and not isinstance(document[key], str):
             errors.append(f"metadata.json: {key} must be a string")
+    receipt_stage = {
+        "pilot-draft": "M4",
+        "draft": "M5",
+        "review": "M6",
+        "approved": "M6",
+    }.get(status, "M6")
+    receipt_report = validate_codex_artifact_receipts(
+        document,
+        receipts,
+        stage=receipt_stage,
+        scope_id="META-EN-0001",
+        producer_required=status in {
+            "pilot-draft",
+            "draft",
+            "review",
+            "approved",
+        },
+        review_required=status in {"review", "approved"},
+        acceptance_required=status == "approved",
+        validate_references=status != "stale",
+        subject_sha256=governed_subject_sha256(document),
+    )
+    errors.extend(
+        f"metadata.json: {message}" for message in receipt_report["errors"]
+    )
     segments = document.get("segments")
     if not isinstance(segments, list):
         errors.append("metadata.json: segments must be an array")
@@ -3523,12 +4310,6 @@ def validate_metadata_translation(
         errors.append(f"metadata.json: {status} metadata omits {len(omitted)} source items")
     elif status in {"pilot-draft", "draft"} and omitted:
         warnings.append(f"metadata.json: partial draft; {len(omitted)} source items remain")
-    if status == "approved" and (
-        not str(document.get("translator", "")).strip()
-        or not str(document.get("editor", "")).strip()
-        or document.get("translator") == document.get("editor")
-    ):
-        errors.append("metadata.json: approved metadata requires distinct translator and editor")
     return {
         "valid": not errors,
         "present": True,
@@ -3537,13 +4318,12 @@ def validate_metadata_translation(
         "source_items_total": len(expected_ids),
         "complete_source_coverage": not omitted,
         "empty_english_segments": empty_english_segments,
-        "translator_present": bool(str(document.get("translator", "")).strip()),
-        "editor_present": bool(str(document.get("editor", "")).strip()),
-        "translator_editor_distinct": bool(
-            str(document.get("translator", "")).strip()
-            and str(document.get("editor", "")).strip()
-            and document.get("translator") != document.get("editor")
-        ),
+        "producer_receipt_present": receipt_report["producer_receipt_present"],
+        "review_receipt_present": receipt_report["review_receipt_present"],
+        "adjudication_receipt_present": receipt_report[
+            "adjudication_receipt_present"
+        ],
+        "receipt_chain_accepted": receipt_report["receipt_chain_accepted"],
         "errors": errors,
         "warnings": warnings,
     }
@@ -3630,6 +4410,11 @@ def validate_chinese_alignment(
     """Validate the coverage ledger for systematic Chinese-source review."""
     errors: list[str] = []
     warnings: list[str] = []
+    receipts = validate_task_receipts()
+    if not receipts["valid"]:
+        errors.extend(
+            f"Codex task receipts: {message}" for message in receipts["errors"]
+        )
     scopes = chinese_alignment_scopes(corpus)
     expected = {scope["scope_id"]: scope for scope in scopes}
     known_issue_ids: set[str] = set()
@@ -3750,13 +4535,21 @@ def validate_chinese_alignment(
         if status in CHINESE_REVIEW_FINAL_STATUSES:
             final_count += 1
         source_hash = row.get("source_critical_sha256", "")
+        subject_sha256 = governed_subject_sha256(row, exclude_status=False)
         if source_hash and source_hash != scope["source_critical_sha256"]:
             errors.append(f"{prefix}: stale source_critical_sha256")
         if status != "unreviewed":
             if source_hash != scope["source_critical_sha256"]:
                 errors.append(f"{prefix}: reviewed row requires the current source hash")
-            if not row.get("reviewer", "").strip():
-                errors.append(f"{prefix}: reviewed row requires reviewer")
+            for message in validate_producer_receipt(
+                receipts,
+                producer_receipt_id=row.get("producer_receipt_id", "").strip(),
+                stage="M1",
+                scope_id=scope_id,
+                dossier_path=row.get("dossier_path", "").strip(),
+                subject_sha256=subject_sha256,
+            ):
+                errors.append(f"{prefix}: {message}")
             if not _is_timezone_aware_iso8601(row.get("updated_at", "")):
                 errors.append(
                     f"{prefix}: reviewed row requires timezone-aware ISO-8601 updated_at"
@@ -3764,12 +4557,19 @@ def validate_chinese_alignment(
         if status == "repaired" and not row.get("issue_ids", "").strip():
             errors.append(f"{prefix}: repaired row requires issue_ids")
         if status in CHINESE_REVIEW_FINAL_STATUSES:
-            reviewer = row.get("reviewer", "").strip()
-            editor = row.get("editor", "").strip()
-            if not editor:
-                errors.append(f"{prefix}: final row requires editor")
-            elif editor == reviewer:
-                errors.append(f"{prefix}: reviewer and editor must be distinct")
+            for message in validate_receipt_chain(
+                receipts,
+                producer_receipt_id=row.get("producer_receipt_id", "").strip(),
+                review_receipt_id=row.get("review_receipt_id", "").strip(),
+                adjudication_receipt_id=row.get(
+                    "adjudication_receipt_id", ""
+                ).strip(),
+                stage="M1",
+                scope_id=scope_id,
+                dossier_path=row.get("dossier_path", "").strip(),
+                subject_sha256=subject_sha256,
+            ):
+                errors.append(f"{prefix}: {message}")
         if status == "unresolvable":
             if not row.get("issue_ids", "").strip():
                 errors.append(f"{prefix}: unresolvable row requires issue_ids")
@@ -3857,8 +4657,10 @@ def chinese_alignment_template(report: dict[str, Any]) -> str:
         row = {
             **scope,
             "review_status": "unreviewed",
-            "reviewer": "",
-            "editor": "",
+            "producer_receipt_id": "",
+            "review_receipt_id": "",
+            "adjudication_receipt_id": "",
+            "dossier_path": "",
             "updated_at": "",
             "issue_ids": "",
             "notes": "",
@@ -3876,8 +4678,8 @@ def chinese_alignment_markdown(report: dict[str, Any]) -> str:
             f"翻译前覆盖完成：{'是' if report['complete_for_translation'] else '否'}。",
             f"审查范围：{report['scope_total']:,}（前置文本 1 + 卷题 13 + "
             f"正文物理单元 {report['scope_total'] - 14:,}）。",
-            f"已进入人工流程：{report['reviewed_scope_count']:,}；"
-            f"双人终审或留疑裁定：{report['final_scope_count']:,}。",
+            f"已进入 Codex 校勘流程：{report['reviewed_scope_count']:,}；"
+            f"三任务终审或留疑裁定：{report['final_scope_count']:,}。",
             f"未登记而视为未审：{report['implicit_unreviewed']:,}。",
             "",
             "状态计数：",
@@ -3906,6 +4708,11 @@ def validate_n0_inventory_coverage(
     path = coverage_path or (NOMENCLATURE_DIR / "n0-inventory-coverage.tsv")
     errors: list[str] = []
     warnings: list[str] = []
+    receipts = validate_task_receipts()
+    if not receipts["valid"]:
+        errors.extend(
+            f"Codex task receipts: {message}" for message in receipts["errors"]
+        )
     scopes = chinese_alignment_scopes(corpus)
     expected = {scope["scope_id"]: scope for scope in scopes}
     rows: list[dict[str, str]] = []
@@ -3967,12 +4774,20 @@ def validate_n0_inventory_coverage(
             errors.append(f"{prefix}: invalid inventory_status {status!r}")
             continue
         status_counts[status] += 1
+        subject_sha256 = governed_subject_sha256(row, exclude_status=False)
         if status != "unreviewed":
             reviewed_count += 1
             if row["source_critical_sha256"] != scope["source_critical_sha256"]:
                 errors.append(f"{prefix}: reviewed row requires the current source hash")
-            if not row["reviewer"].strip():
-                errors.append(f"{prefix}: reviewed row requires reviewer")
+            for message in validate_producer_receipt(
+                receipts,
+                producer_receipt_id=row["producer_receipt_id"].strip(),
+                stage="M2",
+                scope_id=scope_id,
+                dossier_path=row["dossier_path"].strip(),
+                subject_sha256=subject_sha256,
+            ):
+                errors.append(f"{prefix}: {message}")
             if not _is_timezone_aware_iso8601(row["updated_at"]):
                 errors.append(
                     f"{prefix}: reviewed row requires timezone-aware ISO-8601 updated_at"
@@ -3983,12 +4798,17 @@ def validate_n0_inventory_coverage(
             errors.append(f"{prefix}: stale source_critical_sha256")
         if status in N0_INVENTORY_FINAL_STATUSES:
             final_count += 1
-            if not row["editor"].strip():
-                errors.append(f"{prefix}: final inventory row requires editor")
-            elif row["editor"].strip() == row["reviewer"].strip():
-                errors.append(
-                    f"{prefix}: inventory reviewer and editor must be distinct"
-                )
+            for message in validate_receipt_chain(
+                receipts,
+                producer_receipt_id=row["producer_receipt_id"].strip(),
+                review_receipt_id=row["review_receipt_id"].strip(),
+                adjudication_receipt_id=row["adjudication_receipt_id"].strip(),
+                stage="M2",
+                scope_id=scope_id,
+                dossier_path=row["dossier_path"].strip(),
+                subject_sha256=subject_sha256,
+            ):
+                errors.append(f"{prefix}: {message}")
         if status == "needs-review" and not row["notes"].strip():
             errors.append(f"{prefix}: needs-review requires notes")
 
@@ -4062,8 +4882,10 @@ def n0_inventory_template(report: dict[str, Any]) -> str:
             "volume_id": scope["volume_id"],
             "inventory_status": "unreviewed",
             "source_critical_sha256": scope["source_critical_sha256"],
-            "reviewer": "",
-            "editor": "",
+            "producer_receipt_id": "",
+            "review_receipt_id": "",
+            "adjudication_receipt_id": "",
+            "dossier_path": "",
             "updated_at": "",
             "item_ids": "",
             "notes": "",
@@ -4141,6 +4963,11 @@ def validate_nomenclature(
     """Validate Chinese provenance research separately from English naming."""
     errors: list[str] = []
     warnings: list[str] = []
+    receipts = validate_task_receipts()
+    if not receipts["valid"]:
+        errors.extend(
+            f"Codex task receipts: {message}" for message in receipts["errors"]
+        )
 
     def is_english_script_form(value: str) -> bool:
         has_latin_letter = bool(
@@ -4279,7 +5106,151 @@ def validate_nomenclature(
         pattern=r"NAME-[0-9]{6}",
         errors=errors,
     )
+    dossier_owners = _unique_nomenclature_ids(
+        tables["dossiers"],
+        table_name="dossiers",
+        id_field="dossier_id",
+        pattern=r"DOS-[0-9]{6}",
+        errors=errors,
+    )
     del origin_owners, precedent_owners, rendering_owners, name_analysis_owners
+
+    def nomenclature_item_subject_sha256(item_id: str, stage: str) -> str:
+        item = item_owners.get(item_id, {})
+        common_item_fields = (
+            "item_id",
+            "zh_form",
+            "kind",
+            "first_source_unit",
+            "context_anchor",
+            "depth",
+            "cultural_density",
+            "recurrence_scope",
+            "mistranslation_risk",
+            "source_status",
+            "canonical_owner_id",
+            "notes",
+        )
+        payload: dict[str, Any] = {
+            "item": {field: item.get(field, "") for field in common_item_fields},
+        }
+        if stage == "M2":
+            payload["forms"] = sorted(
+                (
+                    governed_subject_payload(
+                        {key: value for key, value in row.items() if key != "_line_number"},
+                        exclude_status=True,
+                    )
+                    for row in tables["forms"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["form_id"],
+            )
+            payload["chinese_origins"] = sorted(
+                (
+                    governed_subject_payload(
+                        {key: value for key, value in row.items() if key != "_line_number"},
+                        exclude_status=True,
+                    )
+                    for row in tables["chinese-origins"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["claim_id"],
+            )
+            chinese_name_fields = (
+                "name_analysis_id",
+                "item_id",
+                "structure_type",
+                "surname_zh",
+                "given_name_zh",
+                "literal_elements",
+                "allusion_or_resonance",
+                "relationship_scope",
+                "disclosure_constraint",
+                "notes",
+            )
+            payload["name_analysis"] = sorted(
+                (
+                    {field: row[field] for field in chinese_name_fields}
+                    for row in tables["name-analysis"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["name_analysis_id"],
+            )
+        else:
+            payload["english_precedents"] = sorted(
+                (
+                    governed_subject_payload(
+                        {key: value for key, value in row.items() if key != "_line_number"}
+                    )
+                    for row in tables["english-precedents"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["precedent_id"],
+            )
+            payload["rendering_candidates"] = sorted(
+                (
+                    governed_subject_payload(
+                        {key: value for key, value in row.items() if key != "_line_number"}
+                    )
+                    for row in tables["rendering-candidates"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["rendering_id"],
+            )
+            english_name_fields = (
+                "name_analysis_id",
+                "item_id",
+                "pinyin_form",
+                "recommended_strategy",
+                "notes",
+            )
+            payload["name_analysis"] = sorted(
+                (
+                    {field: row[field] for field in english_name_fields}
+                    for row in tables["name-analysis"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["name_analysis_id"],
+            )
+        return canonical_payload_sha256(payload)
+
+    accepted_chinese_dossiers: Counter[str] = Counter()
+    accepted_english_dossiers: Counter[str] = Counter()
+    active_dossier_keys: set[tuple[str, str]] = set()
+    for row in dossier_owners.values():
+        prefix = f"data/nomenclature/dossiers.tsv:{row['_line_number']}"
+        item_id = row["item_id"]
+        stage = row["stage"]
+        status = row["status"]
+        if item_id not in item_owners:
+            errors.append(f"{prefix}: unknown item_id {item_id!r}")
+        if stage not in {"M2", "M3"}:
+            errors.append(f"{prefix}: stage must be M2 or M3")
+        if status not in {"accepted", "rework-required", "unresolved", "superseded"}:
+            errors.append(f"{prefix}: invalid dossier status {status!r}")
+        if status != "superseded":
+            dossier_key = (item_id, stage)
+            if dossier_key in active_dossier_keys:
+                errors.append(f"{prefix}: duplicate active item/stage dossier")
+            active_dossier_keys.add(dossier_key)
+        if status in {"accepted", "rework-required", "unresolved"}:
+            for message in validate_receipt_chain(
+                receipts,
+                producer_receipt_id=row["producer_receipt_id"].strip(),
+                review_receipt_id=row["review_receipt_id"].strip(),
+                adjudication_receipt_id=row["adjudication_receipt_id"].strip(),
+                stage=stage,
+                scope_id=item_id,
+                dossier_path=row["dossier_path"].strip(),
+                adjudication_status=status,
+                subject_sha256=nomenclature_item_subject_sha256(item_id, stage),
+            ):
+                errors.append(f"{prefix}: {message}")
+        if status == "accepted" and stage == "M2":
+            accepted_chinese_dossiers[item_id] += 1
+        if status == "accepted" and stage == "M3":
+            accepted_english_dossiers[item_id] += 1
     known_units = {
         "PT-000001",
         *(volume.volume_id for volume in corpus.volumes),
@@ -4677,10 +5648,20 @@ def validate_nomenclature(
                 "locator",
                 "evidence_excerpt_or_fact",
                 "accessed_at",
-                "reviewer",
+                "evidence_receipt_id",
             ):
                 if not row[field_name].strip():
                     errors.append(f"{prefix}: supported claim requires {field_name}")
+            if row["evidence_receipt_id"].strip():
+                for message in validate_task_receipt_role(
+                    receipts,
+                    receipt_id=row["evidence_receipt_id"].strip(),
+                    role="producer",
+                    stage="M2",
+                    scope_id=row["item_id"],
+                    allowed_statuses={"completed"},
+                ):
+                    errors.append(f"{prefix}: {message}")
             if row["source_id"] and row["source_id"] not in known_research_sources:
                 errors.append(
                     f"{prefix}: unknown source_id {row['source_id']!r}"
@@ -4750,12 +5731,23 @@ def validate_nomenclature(
                 "allusion_or_resonance",
                 "relationship_scope",
                 "disclosure_constraint",
-                "reviewer",
+                "review_receipt_id",
             ):
                 if not row[field_name].strip():
                     errors.append(
                         f"{prefix}: reviewed name analysis requires {field_name}"
                     )
+            if row["review_receipt_id"].strip():
+                receipt_stage = "M3" if row["status"] == "approved" else "M2"
+                for message in validate_task_receipt_role(
+                    receipts,
+                    receipt_id=row["review_receipt_id"].strip(),
+                    role="counter-reviewer",
+                    stage=receipt_stage,
+                    scope_id=row["item_id"],
+                    allowed_statuses={"completed"},
+                ):
+                    errors.append(f"{prefix}: {message}")
             if row["structure_type"] in {
                 "han-surname-given",
                 "compound-surname-given",
@@ -4899,12 +5891,22 @@ def validate_nomenclature(
                 "morphology_review",
                 "false_association_review",
                 "register",
-                "reviewer",
+                "review_receipt_id",
             ):
                 if not row[field_name].strip():
                     errors.append(
                         f"{prefix}: approved rendering requires {field_name}"
                     )
+            if row["review_receipt_id"].strip():
+                for message in validate_task_receipt_role(
+                    receipts,
+                    receipt_id=row["review_receipt_id"].strip(),
+                    role="counter-reviewer",
+                    stage="M3",
+                    scope_id=row["item_id"],
+                    allowed_statuses={"completed"},
+                ):
+                    errors.append(f"{prefix}: {message}")
             if row["english_form"].strip() and not is_english_script_form(
                 row["english_form"]
             ):
@@ -5014,12 +6016,7 @@ def validate_nomenclature(
             row["research_status"] in NOMENCLATURE_ZH_COMPLETE_STATUSES
             and row["source_status"] != "source-question"
             and bool(row["canonical_owner_id"])
-            and supported_origins[row["item_id"]] >= 1
-            and supported_novel_usage[row["item_id"]] >= 1
-            and (
-                row["depth"] not in {"A", "B"}
-                or supported_upstream_origins[row["item_id"]] >= 1
-            )
+            and accepted_chinese_dossiers[row["item_id"]] == 1
             and all(
                 form["source_status"] != "source-question"
                 for form in form_rows_by_item[row["item_id"]]
@@ -5043,12 +6040,31 @@ def validate_nomenclature(
         row["research_status"] == "approved"
         and approved_renderings[row["item_id"]] == 1
         and precedent_decisions[row["item_id"]] >= 1
-        and (
-            row["depth"] == "D"
-            or qualified_professional_research[row["item_id"]] >= 1
-        )
+        and accepted_english_dossiers[row["item_id"]] == 1
         for row in active_items
     )
+    for row in active_items:
+        item_id = row["item_id"]
+        if supported_origins[item_id] == 0:
+            warnings.append(
+                f"{item_id}: no structured Chinese-origin claim is recorded; the accepted M2 dossier must explain the search and disposition"
+            )
+        elif supported_novel_usage[item_id] == 0:
+            warnings.append(
+                f"{item_id}: no supported local novel-usage claim is recorded; verify the dossier against its stable context anchor"
+            )
+        if row["depth"] in {"A", "B"} and supported_upstream_origins[item_id] == 0:
+            warnings.append(
+                f"{item_id}: no qualified upstream Chinese source is recorded; this is a research-risk warning, not a machine literary verdict"
+            )
+        if (
+            row["research_status"] == "approved"
+            and row["depth"] != "D"
+            and qualified_professional_research[item_id] == 0
+        ):
+            warnings.append(
+                f"{item_id}: no qualified professional English correspondence is recorded; the accepted M3 dossier must justify the naming route"
+            )
     canonical_promotion_complete = bool(active_items) and (
         required_seed_forms is not None
         or all(canonical_promotions.get(row["item_id"], False) for row in active_items)
@@ -5061,7 +6077,7 @@ def validate_nomenclature(
     )
     if manifest.get("chinese_research_complete") and not chinese_rows_complete:
         errors.append(
-            "nomenclature manifest declares Chinese research complete but item evidence is incomplete"
+            "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
         )
         chinese_complete = False
         english_complete = False
@@ -5080,7 +6096,7 @@ def validate_nomenclature(
         english_complete = False
     if manifest.get("english_naming_complete") and not english_rows_complete:
         errors.append(
-            "nomenclature manifest declares English naming complete but approvals are incomplete"
+            "nomenclature manifest declares English naming complete but one or more items lack an approved rendering, a documented precedent disposition, or an accepted M3 Codex dossier"
         )
         english_complete = False
     if manifest.get("english_naming_complete") and not canonical_promotion_complete:
@@ -5119,7 +6135,6 @@ def validate_nomenclature(
         "allusion_or_resonance",
         "relationship_scope",
         "disclosure_constraint",
-        "reviewer",
     )
     chinese_projection = {
         "schema_version": 1,
@@ -5180,6 +6195,18 @@ def validate_nomenclature(
             ),
             key=lambda row: row["name_analysis_id"],
         ),
+        "m2_dossiers": sorted(
+            (
+                {
+                    key: value
+                    for key, value in row.items()
+                    if key not in {"_line_number", "notes"}
+                }
+                for row in tables["dossiers"]
+                if row["stage"] == "M2" and row["status"] != "superseded"
+            ),
+            key=lambda row: row["dossier_id"],
+        ),
         "research_sources": sorted(
             (
                 research_source_metadata[source_id]
@@ -5238,6 +6265,9 @@ def validate_nomenclature(
         "reviewed_name_analyses": sum(reviewed_name_analyses.values()),
         "approved_name_analyses": sum(final_name_analyses.values()),
         "approved_renderings": sum(approved_renderings.values()),
+        "accepted_m2_dossiers": sum(accepted_chinese_dossiers.values()),
+        "accepted_m3_dossiers": sum(accepted_english_dossiers.values()),
+        "task_receipts_valid": bool(receipts["valid"]),
         "canonical_promotions": sum(canonical_promotions.values()),
         "canonical_promotion_complete": canonical_promotion_complete,
         "chinese_projection_sha256": chinese_projection_sha256,
@@ -5315,8 +6345,10 @@ def validate_m2_nomenclature_snapshot(
         "chinese_projection_sha256",
         "scope_count",
         "item_count",
-        "captured_by",
-        "independent_reviewer",
+        "producer_receipt_id",
+        "review_receipt_id",
+        "adjudication_receipt_id",
+        "dossier_path",
         "captured_at",
         "notes",
     }
@@ -5328,9 +6360,8 @@ def validate_m2_nomenclature_snapshot(
     status = document.get("status")
     if status not in {"not-started", "captured", "stale"}:
         errors.append(f"M2 snapshot invalid status {status!r}")
-    for field_name in ("captured_by", "independent_reviewer", "notes"):
-        if not isinstance(document.get(field_name), str):
-            errors.append(f"M2 snapshot {field_name} must be a string")
+    if not isinstance(document.get("notes"), str):
+        errors.append("M2 snapshot notes must be a string")
     for field_name in ("scope_count", "item_count"):
         if not isinstance(document.get(field_name), int) or document.get(field_name) < 0:
             errors.append(f"M2 snapshot {field_name} must be a non-negative integer")
@@ -5346,9 +6377,36 @@ def validate_m2_nomenclature_snapshot(
         or document.get("chinese_projection_sha256") is not None
         or document.get("scope_count")
         or document.get("item_count")
-        or str(document.get("captured_by", "")).strip()
-        or str(document.get("independent_reviewer", "")).strip()
+        or any(
+            document.get(field_name) is not None
+            for field_name in (
+                "producer_receipt_id",
+                "review_receipt_id",
+                "adjudication_receipt_id",
+                "dossier_path",
+            )
+        )
         or document.get("captured_at") is not None
+    )
+    receipts = validate_task_receipts()
+    if not receipts["valid"]:
+        errors.extend(
+            f"Codex task receipts: {message}" for message in receipts["errors"]
+        )
+    receipt_validation = validate_codex_artifact_receipts(
+        document,
+        receipts,
+        stage="M2",
+        scope_id="PROJECT",
+        producer_required=status == "captured",
+        review_required=status == "captured",
+        acceptance_required=status == "captured",
+        validate_references=status != "stale",
+        subject_sha256=governed_subject_sha256(document),
+    )
+    errors.extend(
+        f"M2 snapshot receipts: {message}"
+        for message in receipt_validation["errors"]
     )
     if status == "not-started" and has_work:
         errors.append("not-started M2 snapshot must not contain captured evidence")
@@ -5368,19 +6426,18 @@ def validate_m2_nomenclature_snapshot(
             errors.append("M2 snapshot scope_count differs from the N0 census")
         if document.get("item_count") != nomenclature_report.get("item_count"):
             errors.append("M2 snapshot item_count differs from the N0 inventory")
-        capturer = str(document.get("captured_by", "")).strip()
-        reviewer = str(document.get("independent_reviewer", "")).strip()
-        if not capturer or not reviewer:
-            errors.append("captured M2 snapshot requires two named reviewers")
-        elif capturer == reviewer:
-            errors.append("M2 snapshot reviewers must be distinct")
         if not _is_timezone_aware_iso8601(document.get("captured_at")):
             errors.append("captured M2 snapshot requires timezone-aware captured_at")
     return {
         "valid": not errors,
         "status": status,
         "has_work": has_work,
-        "complete": bool(status == "captured" and not errors),
+        "complete": bool(
+            status == "captured"
+            and receipt_validation["receipt_chain_accepted"]
+            and not errors
+        ),
+        "receipt_chain_accepted": receipt_validation["receipt_chain_accepted"],
         "errors": errors,
     }
 
@@ -5420,6 +6477,11 @@ def validate_pilot_approval(
     path: Path = PILOT_APPROVAL_PATH,
 ) -> dict[str, Any]:
     errors: list[str] = []
+    receipts = validate_task_receipts()
+    if not receipts["valid"]:
+        errors.extend(
+            f"Codex task receipts: {message}" for message in receipts["errors"]
+        )
     document = load_json(path)
     expected_keys = {
         "schema_version",
@@ -5429,7 +6491,10 @@ def validate_pilot_approval(
         "style_guide_sha256",
         "required_categories",
         "samples",
-        "approved_by",
+        "producer_receipt_id",
+        "review_receipt_id",
+        "adjudication_receipt_id",
+        "dossier_path",
         "updated_at",
         "notes",
     }
@@ -5451,8 +6516,6 @@ def validate_pilot_approval(
     if not isinstance(samples, list):
         errors.append("pilot-approval.json samples must be an array")
         samples = []
-    if not isinstance(document.get("approved_by"), str):
-        errors.append("pilot-approval.json approved_by must be a string")
     if not isinstance(document.get("notes"), str):
         errors.append("pilot-approval.json notes must be a string")
     for field_name in (
@@ -5469,6 +6532,21 @@ def validate_pilot_approval(
     has_work = status != "not-started" or bool(samples)
     if has_work and not entry_authorized:
         errors.append("pilot work is forbidden before M3 English naming is accepted")
+    top_receipt_report = validate_codex_artifact_receipts(
+        document,
+        receipts,
+        stage="M4",
+        scope_id="PROJECT-M4-PILOT",
+        producer_required=status in {"in-review", "approved"},
+        review_required=status == "approved",
+        acceptance_required=status == "approved",
+        validate_references=status != "stale",
+        subject_sha256=governed_subject_sha256(document),
+    )
+    errors.extend(
+        f"pilot-approval.json: {message}"
+        for message in top_receipt_report["errors"]
+    )
     unit_by_id = {unit.source_unit_id: unit for unit in corpus.units}
     paragraphs_by_unit: defaultdict[str, set[str]] = defaultdict(set)
     for paragraph in corpus.paragraphs:
@@ -5483,8 +6561,10 @@ def validate_pilot_approval(
         "source_paragraph_ids",
         "source_unit_critical_sha256",
         "target_segments",
-        "translator",
-        "editor",
+        "producer_receipt_id",
+        "review_receipt_id",
+        "adjudication_receipt_id",
+        "dossier_path",
         "status",
         "notes",
     }
@@ -5514,8 +6594,6 @@ def validate_pilot_approval(
             "stale",
         }:
             errors.append(f"{prefix}: invalid status {sample_status!r}")
-        if sample_status == "approved" and category in PILOT_REQUIRED_CATEGORIES:
-            approved_categories.add(category)
         source_unit_id = sample["source_unit_id"]
         source_key = source_unit_id if isinstance(source_unit_id, str) else ""
         unit = unit_by_id.get(source_key)
@@ -5587,16 +6665,33 @@ def validate_pilot_approval(
             errors.append(
                 f"{prefix}: target snapshot does not cover every pilot source paragraph"
             )
-        for field_name in ("translator", "editor", "notes"):
-            if not isinstance(sample[field_name], str):
-                errors.append(f"{prefix}: {field_name} must be a string")
-        if sample_status == "approved":
-            translator = sample["translator"].strip()
-            editor = sample["editor"].strip()
-            if not translator or not editor:
-                errors.append(f"{prefix}: approved sample requires translator and editor")
-            elif translator == editor:
-                errors.append(f"{prefix}: translator and editor must be distinct")
+        if not isinstance(sample["notes"], str):
+            errors.append(f"{prefix}: notes must be a string")
+        sample_receipt_report = validate_codex_artifact_receipts(
+            sample,
+            receipts,
+            stage="M4",
+            scope_id=sample_id if isinstance(sample_id, str) else "",
+            producer_required=sample_status in {
+                "draft",
+                "in-review",
+                "approved",
+            },
+            review_required=sample_status == "approved",
+            acceptance_required=sample_status == "approved",
+            validate_references=sample_status != "stale",
+            subject_sha256=governed_subject_sha256(sample),
+        )
+        errors.extend(
+            f"{prefix}: {message}"
+            for message in sample_receipt_report["errors"]
+        )
+        if (
+            sample_status == "approved"
+            and category in PILOT_REQUIRED_CATEGORIES
+            and sample_receipt_report["receipt_chain_accepted"]
+        ):
+            approved_categories.add(category)
 
 
     current_hashes = {
@@ -5611,7 +6706,18 @@ def validate_pilot_approval(
     if status == "not-started":
         if samples or any(document.get(field) is not None for field in current_hashes):
             errors.append("not-started pilot approval must not contain samples or artifact hashes")
-        if document.get("approved_by") or document.get("updated_at") is not None:
+        if (
+            any(
+                document.get(field_name) is not None
+                for field_name in (
+                    "producer_receipt_id",
+                    "review_receipt_id",
+                    "adjudication_receipt_id",
+                    "dossier_path",
+                )
+            )
+            or document.get("updated_at") is not None
+        ):
             errors.append("not-started pilot approval must not contain approval fields")
     if status == "approved":
         for field_name, current_hash in current_hashes.items():
@@ -5621,8 +6727,6 @@ def validate_pilot_approval(
             errors.append(
                 "pilot approval does not contain an approved sample for every required category"
             )
-        if not str(document.get("approved_by", "")).strip():
-            errors.append("approved pilot requires approved_by")
         if not _is_timezone_aware_iso8601(document.get("updated_at")):
             errors.append("approved pilot requires timezone-aware ISO-8601 updated_at")
     return {
@@ -5633,6 +6737,16 @@ def validate_pilot_approval(
         "sample_count": len(samples),
         "approved_categories": sorted(approved_categories),
         "required_categories": list(PILOT_REQUIRED_CATEGORIES),
+        "producer_receipt_present": top_receipt_report[
+            "producer_receipt_present"
+        ],
+        "review_receipt_present": top_receipt_report["review_receipt_present"],
+        "adjudication_receipt_present": top_receipt_report[
+            "adjudication_receipt_present"
+        ],
+        "receipt_chain_accepted": top_receipt_report[
+            "receipt_chain_accepted"
+        ],
         "errors": errors,
     }
 
@@ -5644,6 +6758,11 @@ def validate_style_freeze(
     path: Path = STYLE_FREEZE_PATH,
 ) -> dict[str, Any]:
     errors: list[str] = []
+    receipts = validate_task_receipts()
+    if not receipts["valid"]:
+        errors.extend(
+            f"Codex task receipts: {message}" for message in receipts["errors"]
+        )
     document = load_json(path)
     expected_keys = {
         "schema_version",
@@ -5653,8 +6772,10 @@ def validate_style_freeze(
         "termbase_manifest_sha256",
         "style_guide_sha256",
         "taste_profile_sha256",
-        "approved_by",
-        "independent_reviewer",
+        "producer_receipt_id",
+        "review_receipt_id",
+        "adjudication_receipt_id",
+        "dossier_path",
         "updated_at",
         "notes",
     }
@@ -5681,15 +6802,36 @@ def validate_style_freeze(
             not isinstance(value, str) or not re.fullmatch(r"[A-F0-9]{64}", value)
         ):
             errors.append(f"style-freeze.json {field_name} must be null or SHA-256")
-    for field_name in ("approved_by", "independent_reviewer", "notes"):
-        if not isinstance(document.get(field_name), str):
-            errors.append(f"style-freeze.json {field_name} must be a string")
+    if not isinstance(document.get("notes"), str):
+        errors.append("style-freeze.json notes must be a string")
+    receipt_report = validate_codex_artifact_receipts(
+        document,
+        receipts,
+        stage="M4",
+        scope_id="PROJECT-M4-STYLE",
+        producer_required=status in {"in-review", "frozen"},
+        review_required=status == "frozen",
+        acceptance_required=status == "frozen",
+        validate_references=status != "stale",
+        subject_sha256=governed_subject_sha256(document),
+    )
+    errors.extend(
+        f"style-freeze.json: {message}"
+        for message in receipt_report["errors"]
+    )
     if status == "not-started":
         if any(document.get(field_name) is not None for field_name in hash_paths):
             errors.append("not-started style freeze must not contain artifact hashes")
         if (
-            document.get("approved_by")
-            or document.get("independent_reviewer")
+            any(
+                document.get(field_name) is not None
+                for field_name in (
+                    "producer_receipt_id",
+                    "review_receipt_id",
+                    "adjudication_receipt_id",
+                    "dossier_path",
+                )
+            )
             or document.get("updated_at") is not None
         ):
             errors.append("not-started style freeze must not contain approval fields")
@@ -5700,12 +6842,6 @@ def validate_style_freeze(
             current_hash = sha256_bytes(artifact_path.read_bytes())
             if document.get(field_name) != current_hash:
                 errors.append(f"style-freeze.json {field_name} is stale")
-        approver = str(document.get("approved_by", "")).strip()
-        reviewer = str(document.get("independent_reviewer", "")).strip()
-        if not approver or not reviewer:
-            errors.append("frozen style requires approver and independent reviewer")
-        elif approver == reviewer:
-            errors.append("style approver and independent reviewer must be distinct")
         if not _is_timezone_aware_iso8601(document.get("updated_at")):
             errors.append("frozen style requires timezone-aware ISO-8601 updated_at")
     return {
@@ -5713,6 +6849,12 @@ def validate_style_freeze(
         "status": status,
         "has_work": has_work,
         "complete": bool(status == "frozen" and not errors),
+        "producer_receipt_present": receipt_report["producer_receipt_present"],
+        "review_receipt_present": receipt_report["review_receipt_present"],
+        "adjudication_receipt_present": receipt_report[
+            "adjudication_receipt_present"
+        ],
+        "receipt_chain_accepted": receipt_report["receipt_chain_accepted"],
         "errors": errors,
     }
 
@@ -5986,7 +7128,7 @@ def _stage_machine_facts(
             and row.get("status") in {"draft", "review", "approved"}
             and row.get("complete_source_coverage")
             and row.get("empty_english_segments") == 0
-            and row.get("translator_present")
+            and row.get("producer_receipt_present")
             and row.get("title_translated")
         )
         for row in unit_rows
@@ -5997,9 +7139,7 @@ def _stage_machine_facts(
             and row.get("status") == "approved"
             and row.get("complete_source_coverage")
             and row.get("empty_english_segments") == 0
-            and row.get("translator_present")
-            and row.get("editor_present")
-            and row.get("translator_editor_distinct")
+            and row.get("receipt_chain_accepted")
             and row.get("title_translated")
         )
         for row in unit_rows
@@ -6015,7 +7155,7 @@ def _stage_machine_facts(
                 and metadata_report.get("status") in {"draft", "review", "approved"}
                 and metadata_report.get("complete_source_coverage")
                 and metadata_report.get("empty_english_segments") == 0
-                and metadata_report.get("translator_present")
+                and metadata_report.get("producer_receipt_present")
             ),
         }
     if quality_profile == "bilingual-approved-v1":
@@ -6027,7 +7167,7 @@ def _stage_machine_facts(
                 and metadata_report.get("status") == "approved"
                 and metadata_report.get("complete_source_coverage")
                 and metadata_report.get("empty_english_segments") == 0
-                and metadata_report.get("translator_editor_distinct")
+                and metadata_report.get("receipt_chain_accepted")
             ),
             "translation_issue_ledger_valid": bool(translation_issues.get("valid")),
             "no_unresolved_high_severity_translation_issues": (
@@ -6481,16 +7621,26 @@ def validate_delivery_approval(
     translation_snapshot: str | None,
     historical_acceptance: bool = False,
 ) -> dict[str, Any]:
-    """Validate a signed post-entry acceptance record without trusting its status."""
+    """Validate a receipt-backed post-entry acceptance without trusting its status."""
     document = load_json(path)
     label = path.name
+    stage_scope = {
+        FULL_DRAFT_APPROVAL_PATH.name: ("M5", "PROJECT"),
+        BILINGUAL_EDIT_APPROVAL_PATH.name: ("M6", "PROJECT"),
+        BOOK_MASTER_APPROVAL_PATH.name: ("M7", "MASTER"),
+    }.get(label)
+    if stage_scope is None:
+        raise PipelineError(f"unsupported delivery approval control: {path}")
+    receipt_stage, receipt_scope = stage_scope
     expected_keys = {
         "schema_version",
         "status",
         "source_critical_sha256",
         "translation_snapshot_sha256",
-        "approved_by",
-        "independent_reviewer",
+        "producer_receipt_id",
+        "review_receipt_id",
+        "adjudication_receipt_id",
+        "dossier_path",
         "updated_at",
         "notes",
     }
@@ -6505,9 +7655,8 @@ def validate_delivery_approval(
     status = document.get("status")
     if status not in {"not-started", "in-review", "approved", "stale"}:
         errors.append(f"{label} invalid status {status!r}")
-    for field_name in ("approved_by", "independent_reviewer", "notes"):
-        if not isinstance(document.get(field_name), str):
-            errors.append(f"{label} {field_name} must be a string")
+    if not isinstance(document.get("notes"), str):
+        errors.append(f"{label} notes must be a string")
     for field_name in ("source_critical_sha256", "translation_snapshot_sha256"):
         value = document.get(field_name)
         if value is not None and (
@@ -6518,9 +7667,36 @@ def validate_delivery_approval(
         status != "not-started"
         or document.get("source_critical_sha256") is not None
         or document.get("translation_snapshot_sha256") is not None
-        or str(document.get("approved_by", "")).strip()
-        or str(document.get("independent_reviewer", "")).strip()
+        or any(
+            document.get(field_name) is not None
+            for field_name in (
+                "producer_receipt_id",
+                "review_receipt_id",
+                "adjudication_receipt_id",
+                "dossier_path",
+            )
+        )
         or document.get("updated_at") is not None
+    )
+    receipts = validate_task_receipts()
+    if not receipts["valid"]:
+        errors.extend(
+            f"Codex task receipts: {message}" for message in receipts["errors"]
+        )
+    receipt_validation = validate_codex_artifact_receipts(
+        document,
+        receipts,
+        stage=receipt_stage,
+        scope_id=receipt_scope,
+        producer_required=status in {"in-review", "approved"},
+        review_required=status == "approved",
+        acceptance_required=status == "approved",
+        validate_references=status != "stale",
+        subject_sha256=governed_subject_sha256(document),
+    )
+    errors.extend(
+        f"{label} receipts: {message}"
+        for message in receipt_validation["errors"]
     )
     if has_work and not entry_authorized and not historical_acceptance:
         errors.append(f"{label} work is forbidden before its upstream milestone is accepted")
@@ -6538,19 +7714,18 @@ def validate_delivery_approval(
     if status == "approved":
         if not historical_acceptance and not machine_evidence_complete:
             errors.append(f"{label} cannot approve incomplete machine evidence")
-        approver = str(document.get("approved_by", "")).strip()
-        reviewer = str(document.get("independent_reviewer", "")).strip()
-        if not approver or not reviewer:
-            errors.append(f"{label} approved status requires two named reviewers")
-        elif approver == reviewer:
-            errors.append(f"{label} approver and independent reviewer must be distinct")
         if not _is_timezone_aware_iso8601(document.get("updated_at")):
             errors.append(f"{label} approved status requires timezone-aware updated_at")
     return {
         "valid": not errors,
         "status": status,
         "has_work": has_work,
-        "complete": bool(status == "approved" and not errors),
+        "complete": bool(
+            status == "approved"
+            and receipt_validation["receipt_chain_accepted"]
+            and not errors
+        ),
+        "receipt_chain_accepted": receipt_validation["receipt_chain_accepted"],
         "errors": errors,
     }
 
@@ -6992,8 +8167,10 @@ def validate_local_master_artifacts(
         "source_critical_sha256",
         "translation_snapshot_sha256",
         "checks",
-        "approved_by",
-        "independent_reviewer",
+        "producer_receipt_id",
+        "review_receipt_id",
+        "adjudication_receipt_id",
+        "dossier_path",
         "updated_at",
         "notes",
     }
@@ -7004,9 +8181,8 @@ def validate_local_master_artifacts(
     qa_status = qa_document.get("status")
     if qa_status not in {"not-started", "in-review", "approved", "stale"}:
         errors.append(f"final-qa.json invalid status {qa_status!r}")
-    for field_name in ("approved_by", "independent_reviewer", "notes"):
-        if not isinstance(qa_document.get(field_name), str):
-            errors.append(f"final-qa.json {field_name} must be a string")
+    if not isinstance(qa_document.get("notes"), str):
+        errors.append("final-qa.json notes must be a string")
     checks = qa_document.get("checks")
     if not isinstance(checks, list):
         errors.append("final-qa.json checks must be an array")
@@ -7016,9 +8192,36 @@ def validate_local_master_artifacts(
         or checks
         or qa_document.get("source_critical_sha256") is not None
         or qa_document.get("translation_snapshot_sha256") is not None
-        or str(qa_document.get("approved_by", "")).strip()
-        or str(qa_document.get("independent_reviewer", "")).strip()
+        or any(
+            qa_document.get(field_name) is not None
+            for field_name in (
+                "producer_receipt_id",
+                "review_receipt_id",
+                "adjudication_receipt_id",
+                "dossier_path",
+            )
+        )
         or qa_document.get("updated_at") is not None
+    )
+    qa_receipts = validate_task_receipts()
+    if not qa_receipts["valid"]:
+        errors.extend(
+            f"Codex task receipts: {message}" for message in qa_receipts["errors"]
+        )
+    qa_receipt_validation = validate_codex_artifact_receipts(
+        qa_document,
+        qa_receipts,
+        stage="M7",
+        scope_id="MASTER",
+        producer_required=qa_status in {"in-review", "approved"},
+        review_required=qa_status == "approved",
+        acceptance_required=qa_status == "approved",
+        validate_references=qa_status != "stale",
+        subject_sha256=governed_subject_sha256(qa_document),
+    )
+    errors.extend(
+        f"final-qa.json receipts: {message}"
+        for message in qa_receipt_validation["errors"]
     )
     if qa_has_work and not entry_authorized:
         errors.append("final QA is forbidden before M6 acceptance")
@@ -7076,16 +8279,13 @@ def validate_local_master_artifacts(
             errors.append("final-qa.json translation snapshot is stale")
         if seen_checks != required_checks or not all_checks_pass:
             errors.append("approved final QA requires every locked check to pass")
-        approver = str(qa_document.get("approved_by", "")).strip()
-        reviewer = str(qa_document.get("independent_reviewer", "")).strip()
-        if not approver or not reviewer:
-            errors.append("approved final QA requires two named reviewers")
-        elif approver == reviewer:
-            errors.append("final QA approver and reviewer must be distinct")
         if not _is_timezone_aware_iso8601(qa_document.get("updated_at")):
             errors.append("approved final QA requires timezone-aware updated_at")
     complete = bool(
-        checksum_status == "frozen" and qa_status == "approved" and not errors
+        checksum_status == "frozen"
+        and qa_status == "approved"
+        and qa_receipt_validation["receipt_chain_accepted"]
+        and not errors
     )
     return {
         "valid": not errors,
@@ -7093,6 +8293,9 @@ def validate_local_master_artifacts(
         "has_work": checksum_has_work or qa_has_work,
         "checksum_status": checksum_status,
         "qa_status": qa_status,
+        "receipt_chain_accepted": qa_receipt_validation[
+            "receipt_chain_accepted"
+        ],
         "checks_passed": len(passed_checks),
         "checks_total": len(required_checks),
         "errors": errors,
@@ -7118,7 +8321,7 @@ def build_translation_volume_rollup(
                 and row.get("status") in {"draft", "review", "approved"}
                 and row.get("complete_source_coverage")
                 and row.get("empty_english_segments") == 0
-                and row.get("translator_present")
+                and row.get("producer_receipt_present")
                 and row.get("title_translated")
             )
             for row in unit_rows
@@ -7129,9 +8332,8 @@ def build_translation_volume_rollup(
                 and row.get("status") in {"review", "approved"}
                 and row.get("complete_source_coverage")
                 and row.get("empty_english_segments") == 0
-                and row.get("translator_present")
-                and row.get("editor_present")
-                and row.get("translator_editor_distinct")
+                and row.get("producer_receipt_present")
+                and row.get("review_receipt_present")
                 and row.get("title_translated")
             )
             for row in unit_rows
@@ -7142,9 +8344,7 @@ def build_translation_volume_rollup(
                 and row.get("status") == "approved"
                 and row.get("complete_source_coverage")
                 and row.get("empty_english_segments") == 0
-                and row.get("translator_present")
-                and row.get("editor_present")
-                and row.get("translator_editor_distinct")
+                and row.get("receipt_chain_accepted")
                 and row.get("title_translated")
             )
             for row in unit_rows
@@ -7325,6 +8525,12 @@ def compute_pretranslation_milestones(
         ),
         "search_index_verified": audit.get("search_index", {}).get("valid", False),
         "termbase_valid": audit.get("termbase", {}).get("valid", False),
+        "codex_task_receipts_valid": audit.get("task_receipts", {}).get(
+            "valid", False
+        ),
+        "m0_codex_governance_chain_accepted": audit.get(
+            "task_receipts", {}
+        ).get("m0_project_chain", {}).get("valid", False),
     }
     rows["M0"] = _milestone_row(
         definitions["M0"],
@@ -7592,7 +8798,7 @@ def evaluate_milestones(
             and metadata.get("status") == "approved"
             and metadata.get("complete_source_coverage")
             and metadata.get("empty_english_segments") == 0
-            and metadata.get("translator_editor_distinct")
+            and metadata.get("receipt_chain_accepted")
         ),
         "translation_issue_ledger_valid": bool(translation_issues.get("valid")),
         "no_unresolved_high_severity_target_text_blockers": (
@@ -7683,7 +8889,7 @@ def milestones_markdown(report: dict[str, Any]) -> str:
         [
             "",
             "`not_started` 表示上游已满足但尚无工作记录；`blocked` 表示上游尚未接受；"
-            "`awaiting_acceptance` 表示机器退出条件已满足而人工决定尚未签署；"
+            "`awaiting_acceptance` 表示机器退出条件已满足而 Codex 反审、裁定或锁定尚未齐全；"
             "`stale` 表示曾作出决定但证据、依赖或机器条件已经失效。",
             "",
         ]
@@ -7721,6 +8927,12 @@ def evaluate_gate(
         == 0,
         "search_index_verified": audit.get("search_index", {}).get("valid", False),
         "termbase_valid": audit.get("termbase", {}).get("valid", False),
+        "codex_task_receipts_valid": audit.get("task_receipts", {}).get(
+            "valid", False
+        ),
+        "m0_codex_governance_chain_accepted": audit.get(
+            "task_receipts", {}
+        ).get("m0_project_chain", {}).get("valid", False),
         "chinese_alignment_ledger_valid": audit.get("chinese_alignment", {}).get(
             "valid", False
         ),
@@ -7820,6 +9032,21 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         )
     audit = build_audit(source_stats, critical_bytes, critical_text, corpus, patch_log)
     audit["termbase"] = termbase_report
+    task_receipts = validate_task_receipts()
+    foundation_subject_sha256 = m0_foundation_subject_sha256(audit)
+    audit["task_receipts"] = {
+        "valid": bool(task_receipts["valid"]),
+        "receipt_count": int(task_receipts["receipt_count"]),
+        "accepted_chains": int(task_receipts["accepted_chains"]),
+        "m0_project_chain": resolve_accepted_receipt_scope(
+            task_receipts,
+            stage="M0",
+            scope_id="PROJECT",
+            subject_sha256=foundation_subject_sha256,
+        ),
+        "m0_subject_sha256": foundation_subject_sha256,
+        "errors": task_receipts["errors"],
+    }
     chinese_alignment = validate_chinese_alignment(corpus)
     audit["chinese_alignment"] = {
         key: value for key, value in chinese_alignment.items() if key != "scopes"
@@ -8112,6 +9339,17 @@ def command_doctor(_: argparse.Namespace) -> int:
         checks.append(("patch-ledger", True, f"{len(approved)} approved records"))
     except Exception as exc:
         checks.append(("patch-ledger", False, str(exc)))
+    try:
+        receipt_report = validate_task_receipts()
+        detail = (
+            f"{receipt_report['receipt_count']} receipts / "
+            f"{receipt_report['accepted_chains']} accepted adjudications"
+        )
+        if not receipt_report["valid"]:
+            detail += "; " + "; ".join(receipt_report["errors"][:3])
+        checks.append(("codex-task-receipts", receipt_report["valid"], detail))
+    except Exception as exc:
+        checks.append(("codex-task-receipts", False, str(exc)))
     try:
         _, diplomatic_text, lines, _ = read_and_validate_baseline(config)
         records, _ = apply_patches(lines, config)
@@ -8495,7 +9733,7 @@ def command_freeze_stage(args: argparse.Namespace) -> int:
         "files": sorted(entries, key=lambda row: str(row["path"])),
         "machine_facts": machine_facts,
         "captured_at": datetime.now(timezone.utc).isoformat(),
-        "notes": f"Reproducible {stage} target-stage archive awaiting human acceptance.",
+        "notes": f"Reproducible {stage} target-stage archive awaiting Codex counter-review and adjudication.",
     }
     write_json(snapshot_path, snapshot_document)
     validated = validate_target_stage_snapshot(
@@ -8516,7 +9754,7 @@ def command_freeze_stage(args: argparse.Namespace) -> int:
         f"{stage} stage frozen: {len(entries)} files / "
         f"archive SHA-256 {snapshot_document['archive_sha256']}"
     )
-    print("The approval record, editorial decision, and all required artifact locks remain separate human acceptance steps.")
+    print("The stage record, Codex counter-review/adjudication receipts, and required artifact locks remain separate acceptance evidence.")
     return 0
 
 
@@ -8546,7 +9784,7 @@ def command_master(_: argparse.Namespace) -> int:
             and metadata.get("status") == "approved"
             and metadata.get("complete_source_coverage")
             and metadata.get("empty_english_segments") == 0
-            and metadata.get("translator_editor_distinct")
+            and metadata.get("receipt_chain_accepted")
         ),
         "translation_issue_ledger_valid": bool(issue_report.get("valid")),
         "no_unresolved_high_severity_target_text_blockers": (
@@ -8588,7 +9826,7 @@ def command_master(_: argparse.Namespace) -> int:
             )
         ),
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "notes": "Deterministically rendered local master awaiting final QA and human acceptance.",
+        "notes": "Deterministically rendered local master awaiting final QA, Codex counter-review, and adjudication.",
     }
     write_json(LOCAL_MASTER_CHECKSUMS_PATH, checksum_document)
     print(f"Local master rendered: {len(files)} checksummed files")

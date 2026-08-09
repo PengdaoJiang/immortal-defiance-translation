@@ -12,7 +12,9 @@
 - `data/nomenclature/items.tsv` 与 `chinese-origins.tsv`：正式翻译前 N0–N1 的全量对象盘点和中文内部溯源账本；不是第二套 canonical 词库。
 - `name-analysis.tsv` 的姓名结构、构词、关系与披露限制字段属于 N1；其 `pinyin_form`、`recommended_strategy` 与 `approved` 状态属于 N2–N4。`english-precedents.tsv`、`rendering-candidates.tsv` 也只能在整本 N0–N1 完成后启用，获批结果再晋升到本目录。
 
-同一中文项只能有一个 canonical owner。频次是检索证据，不是语义证明；单字、同形词和复合词命中必须人工校对。`first_source_unit` 指该语义的首见，不是任意子串首见。
+同一中文项只能有一个 canonical owner。频次是检索证据，不是语义证明；单字、同形词和复合词命中必须由 Codex 在完整语境中核对。`first_source_unit` 指该语义的首见，不是任意子串首见。
+
+种类枚举、状态枚举、频次阈值与研究深度只承担稳定索引、检索和风险路由，不是封闭的文学本体，也不得由程序据此裁定词义、源流、身份关系或英文优劣。文学结论必须来自可读 dossier，并经未参与生产的 Codex 任务独立反审；有实质分歧时交第三个裁定任务。程序只验证锚点、引用、哈希、覆盖与收据完整性。
 
 ## 状态
 
@@ -34,8 +36,8 @@
 `candidates.tsv` 的 `corpus_count` 永远指向不可变 diplomatic baseline，而不是应用补丁后的 critical text。口径、源路径和源 SHA-256 锁在 `data/termbase/corpus-manifest.json`：
 
 - 默认规则是对解码后的全书进行非重叠 Unicode 字面子串计数。
-- 同形词过滤必须在 manifest 中声明确定性规则，不能靠人工改数。目前 `清水` 从其语义首见行起计数；`李元` 排除紧随其后的 `封`。
-- critical text 的当前计数由流水线每次动态计算，只作为差异报告，不回写 `corpus_count`，也不因错字修复要求人工漂移候选表。
+- 同形词过滤必须在 manifest 中声明确定性规则，不能靠手工改数。目前 `清水` 从其语义首见行起计数；`李元` 排除紧随其后的 `封`。
+- critical text 的当前计数由流水线每次动态计算，只作为差异报告，不回写 `corpus_count`，也不因错字修复要求手工漂移候选表。
 - 任何频次口径变更都必须升级 manifest schema 或显式规则，不得无痕改数。
 
 ## 机器校验
@@ -43,6 +45,8 @@
 `python -X utf8 scripts/novel_pipeline.py doctor` 会校验 termbase；`build` 会在写出其余生成物前执行同一严格校验，并生成：
 
 - `build/reports/termbase-audit.json`：完整逐候选 diplomatic/critical 计数与结构化错误。
-- `build/reports/termbase-audit.md`：便于编辑复核的摘要。
+- `build/reports/termbase-audit.md`：便于 Codex 研究与反审任务复核的摘要。
 
 校验覆盖精确 TSV schema、枚举、ID 与中文所有权唯一性、alias/relation 外键、关系时间区间、SU/首见行证据、候选晋升链接、基线 SHA 和 diplomatic 频次。critical 频次差异为 informational；diplomatic 频次或外键漂移会使 doctor/build 失败。
+
+机器校验通过仅说明数据结构和追溯链成立，不说明某个词义、谱系或译名已在文学层面成立。充分检索后无可考上游、或确认作者性生造／重组的结论，必须在 nomenclature dossier 中写明检索范围、内部构词证据、反例与不确定性，并由独立 Codex 任务复核后方可进入 canonical 层。

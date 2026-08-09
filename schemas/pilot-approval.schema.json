@@ -12,7 +12,10 @@
     "style_guide_sha256",
     "required_categories",
     "samples",
-    "approved_by",
+    "producer_receipt_id",
+    "review_receipt_id",
+    "adjudication_receipt_id",
+    "dossier_path",
     "updated_at",
     "notes"
   ],
@@ -39,7 +42,10 @@
       "type": "array",
       "items": { "$ref": "#/$defs/sample" }
     },
-    "approved_by": { "type": "string" },
+    "producer_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "review_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "adjudication_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "dossier_path": { "$ref": "#/$defs/nullableDossierPath" },
     "updated_at": {
       "anyOf": [
         { "type": "null" },
@@ -55,6 +61,18 @@
         { "type": "string", "pattern": "^[A-F0-9]{64}$" }
       ]
     },
+    "nullableReceiptId": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^RCP-[0-9]{8}-[0-9]{4}$" }
+      ]
+    },
+    "nullableDossierPath": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^(?:data|docs)/.+" }
+      ]
+    },
     "sample": {
       "type": "object",
       "additionalProperties": false,
@@ -65,8 +83,10 @@
         "source_paragraph_ids",
         "source_unit_critical_sha256",
         "target_segments",
-        "translator",
-        "editor",
+        "producer_receipt_id",
+        "review_receipt_id",
+        "adjudication_receipt_id",
+        "dossier_path",
         "status",
         "notes"
       ],
@@ -128,8 +148,10 @@
             }
           }
         },
-        "translator": { "type": "string" },
-        "editor": { "type": "string" },
+        "producer_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+        "review_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+        "adjudication_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+        "dossier_path": { "$ref": "#/$defs/nullableDossierPath" },
         "status": {
           "enum": ["draft", "in-review", "approved", "stale"]
         },
@@ -143,8 +165,10 @@
           },
           "then": {
             "properties": {
-              "translator": { "minLength": 1 },
-              "editor": { "minLength": 1 }
+              "producer_receipt_id": { "type": "string", "minLength": 1 },
+              "review_receipt_id": { "type": "string", "minLength": 1 },
+              "adjudication_receipt_id": { "type": "string", "minLength": 1 },
+              "dossier_path": { "type": "string", "minLength": 1 }
             }
           }
         }
@@ -163,7 +187,10 @@
           "nomenclature_manifest_sha256": { "type": "null" },
           "style_guide_sha256": { "type": "null" },
           "samples": { "maxItems": 0 },
-          "approved_by": { "maxLength": 0 },
+          "producer_receipt_id": { "type": "null" },
+          "review_receipt_id": { "type": "null" },
+          "adjudication_receipt_id": { "type": "null" },
+          "dossier_path": { "type": "null" },
           "updated_at": { "type": "null" }
         }
       }
@@ -205,7 +232,10 @@
               { "contains": { "properties": { "category": { "const": "name-types" } }, "required": ["category"] }, "minContains": 1 }
             ]
           },
-          "approved_by": { "minLength": 1 },
+          "producer_receipt_id": { "type": "string", "minLength": 1 },
+          "review_receipt_id": { "type": "string", "minLength": 1 },
+          "adjudication_receipt_id": { "type": "string", "minLength": 1 },
+          "dossier_path": { "type": "string", "minLength": 1 },
           "updated_at": { "type": "string", "format": "date-time" }
         }
       }

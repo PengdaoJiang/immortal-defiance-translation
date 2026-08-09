@@ -31,7 +31,13 @@ python -X utf8 scripts/novel_pipeline.py master
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-`build` 会校验基线哈希、应用补丁、切分卷章、生成中文审查模板、建立 SQLite FTS5 检索库和审计报告。`chinese-qa` 核验 2,093 个中文审查范围（前置文本、13 个卷题、2,079 个物理单元）的覆盖与双人终审；`nomenclature-qa` 分开报告 N0–N1 中文名词考据和 N2–N4 英译命名设计；`translation-qa` 留给将来的译文单元；`milestones` 显示完全由证据计算的 M0–M7 状态、进度与锁状态。达到 M5/M6 机器条件后，`freeze-stage` 生成可离线重放 QA 的完整阶段归档；M6 接受后，`master` 才能从当前全量获批目标树确定性生成三项本地主母版。冻结与生成命令都不会代替后续双人批准、人工决定或 artifact lock。任何源哈希失配都会使依赖记录失效。
+`build` 会校验基线哈希、应用补丁、切分卷章、生成中文审查模板、建立 SQLite FTS5 检索库和审计报告。`chinese-qa` 核验 2,093 个中文审查范围（前置文本、13 个卷题、2,079 个物理单元）的覆盖与 Codex 三任务裁定链；`nomenclature-qa` 分开报告 N0–N1 中文名词考据和 N2–N4 英译命名设计；`translation-qa` 留给将来的译文单元；`milestones` 显示完全由证据计算的 M0–M7 状态、进度与锁状态。达到 M5/M6 机器条件后，`freeze-stage` 生成可离线重放 QA 的完整阶段归档；M6 接受后，`master` 才能从当前全量获批目标树确定性生成三项本地主母版。冻结与生成命令不能替代 producer 的文学档案、独立 counter-review、adjudication 或 artifact lock。任何源哈希失配都会使依赖记录失效。
+
+## 文学工作与代码边界
+
+项目的权威文学成果是可读的中文校勘／考据档案、译稿、反审意见与裁定；代码只负责不可变身份、精确锚点、稳定 ID、覆盖、引用、哈希、阶段顺序、失效传播和可重建导出。它不裁定错字、词义源流、人物声音、英语措辞或译文优劣。所有文学接受均由三个真实且不同的 Codex 任务形成 producer → counter-reviewer → adjudicator 收据链，用户不承担生产、审核或签字工作。
+
+SQLite 值得保留，但只作为可删除并从受控输入重建的中文语料检索／concordance 缓存：它关联卷、物理单元、稳定段落和全文命中，不是原文、考据结论、译名或审批的权威存储，也不得把查询频次回写成文学判断。当前治理迁移完成后停止预先扩建远期工程，代码只随 M1/M2 的真实工作出现明确完整性需求时增补。
 
 ## 关键入口
 
@@ -39,6 +45,7 @@ python -X utf8 -m unittest discover -s tests -v
 - 中文全文对齐：`docs/workflow/full-text-alignment.md`
 - 英译风格基线：`docs/editorial/translation-style-guide.md`
 - 项目品味档案：`docs/editorial/taste-profile.md`
+- Codex-only 文学治理与机器边界：`docs/editorial/codex-governance.md`
 - 中文名词考据与英译命名设计：`docs/workflow/nomenclature-research.md`
 - 术语与身份建模政策：`docs/editorial/termbase-policy.md`
 - 前置工作闸门：`docs/workflow/pretranslation-gate.md`

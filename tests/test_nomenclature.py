@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import importlib.util
 import json
 import sys
@@ -79,7 +80,7 @@ class NomenclatureTests(unittest.TestCase):
             "locator": "仙逆.txt",
             "evidence_excerpt_or_fact": "Attested in the locked Chinese source.",
             "accessed_at": "2026-08-08",
-            "reviewer": "Reviewer A",
+            "evidence_receipt_id": "",
             "status": "supported",
             "notes": "",
         }
@@ -133,7 +134,7 @@ class NomenclatureTests(unittest.TestCase):
             "false_association_review": "complete",
             "derivatives": "",
             "status": "proposed",
-            "reviewer": "Reviewer A",
+            "review_receipt_id": "",
             "notes": "",
         }
         row.update(updates)
@@ -153,11 +154,230 @@ class NomenclatureTests(unittest.TestCase):
             "disclosure_constraint": "none",
             "recommended_strategy": "pinyin",
             "status": "proposed",
-            "reviewer": "Reviewer A",
+            "review_receipt_id": "",
             "notes": "",
         }
         row.update(updates)
         return row
+
+    def _receipt_chain(
+        self,
+        directory: Path,
+        *,
+        serial: int,
+        stage: str,
+        scope_id: str,
+        subject_sha256: str,
+    ) -> tuple[dict[str, str], list[dict[str, str]]]:
+        producer_id = f"RCP-20260809-{serial * 3 - 2:04d}"
+        reviewer_id = f"RCP-20260809-{serial * 3 - 1:04d}"
+        adjudicator_id = f"RCP-20260809-{serial * 3:04d}"
+        stem = f"governance-{serial:04d}-{stage.lower()}"
+        producer_path = directory / f"{stem}-producer.md"
+        reviewer_path = directory / f"{stem}-counter-review.md"
+        adjudicator_path = directory / f"{stem}-adjudication.md"
+        producer_path.write_text(
+            "\n".join(
+                (
+                    "# Nomenclature production dossier",
+                    f"subject_sha256: `{subject_sha256}`",
+                    f"Governed stage and scope: {stage} / {scope_id}",
+                    "The producer records the evidence, provenance search, literary "
+                    "analysis, and explicit disposition in this locked artifact.",
+                )
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        reviewer_path.write_text(
+            "\n".join(
+                (
+                    "# Isolated nomenclature counter-review",
+                    f"Upstream producer receipt: {producer_id}",
+                    "The counter-review independently challenges the locked dossier's "
+                    "sources, semantic distinctions, and literary reasoning.",
+                )
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        adjudicator_path.write_text(
+            "\n".join(
+                (
+                    "# Nomenclature adjudication",
+                    f"Producer receipt: {producer_id}",
+                    f"Counter-review receipt: {reviewer_id}",
+                    "Disposition: accepted. The adjudicator reconciles both locked "
+                    "artifacts and records why the evidence is sufficient.",
+                )
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        output_paths = (
+            producer_path.relative_to(ROOT).as_posix(),
+            reviewer_path.relative_to(ROOT).as_posix(),
+            adjudicator_path.relative_to(ROOT).as_posix(),
+        )
+        output_hashes = (
+            pipeline.sha256_bytes(producer_path.read_bytes()),
+            pipeline.sha256_bytes(reviewer_path.read_bytes()),
+            pipeline.sha256_bytes(adjudicator_path.read_bytes()),
+        )
+        receipts = [
+            {
+                "receipt_id": producer_id,
+                "task_id": f"/root/nomenclature_{serial:04d}_producer",
+                "role": "producer",
+                "stage": stage,
+                "scope_id": scope_id,
+                "input_sha256": "A" * 64,
+                "output_path": output_paths[0],
+                "output_sha256": output_hashes[0],
+                "review_of_receipt_id": "",
+                "context_policy": "full-context",
+                "status": "completed",
+                "created_at": "2026-08-09T00:00:00Z",
+                "notes": "fixture producer",
+            },
+            {
+                "receipt_id": reviewer_id,
+                "task_id": f"/root/nomenclature_{serial:04d}_counter_review",
+                "role": "counter-reviewer",
+                "stage": stage,
+                "scope_id": scope_id,
+                "input_sha256": output_hashes[0],
+                "output_path": output_paths[1],
+                "output_sha256": output_hashes[1],
+                "review_of_receipt_id": producer_id,
+                "context_policy": "isolated-context",
+                "status": "completed",
+                "created_at": "2026-08-09T00:01:00Z",
+                "notes": "fixture counter-review",
+            },
+            {
+                "receipt_id": adjudicator_id,
+                "task_id": f"/root/nomenclature_{serial:04d}_adjudicator",
+                "role": "adjudicator",
+                "stage": stage,
+                "scope_id": scope_id,
+                "input_sha256": output_hashes[1],
+                "output_path": output_paths[2],
+                "output_sha256": output_hashes[2],
+                "review_of_receipt_id": reviewer_id,
+                "context_policy": "full-context",
+                "status": "accepted",
+                "created_at": "2026-08-09T00:02:00Z",
+                "notes": "fixture adjudication",
+            },
+        ]
+        return (
+            {
+                "producer_receipt_id": producer_id,
+                "review_receipt_id": reviewer_id,
+                "adjudication_receipt_id": adjudicator_id,
+                "dossier_path": output_paths[0],
+            },
+            receipts,
+        )
+
+    def _item_subject_sha256(
+        self,
+        table_rows: dict[str, list[dict[str, str]]],
+        item_id: str,
+        stage: str,
+    ) -> str:
+        item = next(
+            (row for row in table_rows["items"] if row["item_id"] == item_id),
+            {},
+        )
+        common_item_fields = (
+            "item_id",
+            "zh_form",
+            "kind",
+            "first_source_unit",
+            "context_anchor",
+            "depth",
+            "cultural_density",
+            "recurrence_scope",
+            "mistranslation_risk",
+            "source_status",
+            "canonical_owner_id",
+            "notes",
+        )
+        payload: dict[str, object] = {
+            "item": {field: item.get(field, "") for field in common_item_fields}
+        }
+        if stage == "M2":
+            payload["forms"] = sorted(
+                (
+                    pipeline.governed_subject_payload(row, exclude_status=True)
+                    for row in table_rows["forms"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["form_id"],
+            )
+            payload["chinese_origins"] = sorted(
+                (
+                    pipeline.governed_subject_payload(row, exclude_status=True)
+                    for row in table_rows["chinese-origins"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["claim_id"],
+            )
+            fields = (
+                "name_analysis_id",
+                "item_id",
+                "structure_type",
+                "surname_zh",
+                "given_name_zh",
+                "literal_elements",
+                "allusion_or_resonance",
+                "relationship_scope",
+                "disclosure_constraint",
+                "notes",
+            )
+            payload["name_analysis"] = sorted(
+                (
+                    {field: row[field] for field in fields}
+                    for row in table_rows["name-analysis"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["name_analysis_id"],
+            )
+        else:
+            payload["english_precedents"] = sorted(
+                (
+                    pipeline.governed_subject_payload(row)
+                    for row in table_rows["english-precedents"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["precedent_id"],
+            )
+            payload["rendering_candidates"] = sorted(
+                (
+                    pipeline.governed_subject_payload(row)
+                    for row in table_rows["rendering-candidates"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["rendering_id"],
+            )
+            fields = (
+                "name_analysis_id",
+                "item_id",
+                "pinyin_form",
+                "recommended_strategy",
+                "notes",
+            )
+            payload["name_analysis"] = sorted(
+                (
+                    {field: row[field] for field in fields}
+                    for row in table_rows["name-analysis"]
+                    if row["item_id"] == item_id
+                ),
+                key=lambda row: row["name_analysis_id"],
+            )
+        return pipeline.canonical_payload_sha256(payload)
 
     def _validate(
         self,
@@ -167,13 +387,106 @@ class NomenclatureTests(unittest.TestCase):
         use_production_seeds: bool = False,
         research_sources_text: str | None = None,
         complete_inventory_coverage: bool = False,
+        accepted_dossier_stages: tuple[str, ...] = (),
     ) -> dict[str, object]:
-        table_rows = tables or {}
+        supplied_rows = copy.deepcopy(tables or {})
+        table_rows = {
+            table_name: [
+                {field: row.get(field, "") for field in header}
+                for row in supplied_rows.get(table_name, [])
+            ]
+            for table_name, header in pipeline.NOMENCLATURE_TABLE_SCHEMAS.items()
+        }
         with tempfile.TemporaryDirectory(
             prefix=".test-nomenclature-",
-            dir=ROOT,
+            dir=ROOT / "data",
         ) as temporary:
             nomenclature_dir = Path(temporary)
+            all_scopes = pipeline.chinese_alignment_scopes(self.corpus)
+            scopes_by_id = {scope["scope_id"]: scope for scope in all_scopes}
+            active_first_units = sorted(
+                {
+                    row["first_source_unit"]
+                    for row in table_rows["items"]
+                    if row["research_status"] != "deprecated"
+                    and row["first_source_unit"] in scopes_by_id
+                }
+            )
+            fixture_scopes = (
+                [scopes_by_id[scope_id] for scope_id in active_first_units]
+                if active_first_units
+                else [all_scopes[0]]
+            )
+            receipt_rows: list[dict[str, str]] = []
+            chain_serial = 0
+            dossier_serial = len(table_rows["dossiers"])
+            for stage in accepted_dossier_stages:
+                for item in table_rows["items"]:
+                    if item["research_status"] == "deprecated":
+                        continue
+                    chain_serial += 1
+                    dossier_serial += 1
+                    chain, new_receipts = self._receipt_chain(
+                        nomenclature_dir,
+                        serial=chain_serial,
+                        stage=stage,
+                        scope_id=item["item_id"],
+                        subject_sha256=self._item_subject_sha256(
+                            table_rows,
+                            item["item_id"],
+                            stage,
+                        ),
+                    )
+                    receipt_rows.extend(new_receipts)
+                    table_rows["dossiers"].append(
+                        {
+                            "dossier_id": f"DOS-{dossier_serial:06d}",
+                            "item_id": item["item_id"],
+                            "stage": stage,
+                            "dossier_path": chain["dossier_path"],
+                            "producer_receipt_id": chain["producer_receipt_id"],
+                            "review_receipt_id": chain["review_receipt_id"],
+                            "adjudication_receipt_id": chain[
+                                "adjudication_receipt_id"
+                            ],
+                            "status": "accepted",
+                            "notes": "accepted fixture dossier",
+                        }
+                    )
+                    if stage == "M2":
+                        for origin in table_rows["chinese-origins"]:
+                            if (
+                                origin["item_id"] == item["item_id"]
+                                and origin["status"] == "supported"
+                            ):
+                                origin["evidence_receipt_id"] = chain[
+                                    "producer_receipt_id"
+                                ]
+                        for analysis in table_rows["name-analysis"]:
+                            if (
+                                analysis["item_id"] == item["item_id"]
+                                and analysis["status"] == "reviewed"
+                            ):
+                                analysis["review_receipt_id"] = chain[
+                                    "review_receipt_id"
+                                ]
+                    if stage == "M3":
+                        for analysis in table_rows["name-analysis"]:
+                            if (
+                                analysis["item_id"] == item["item_id"]
+                                and analysis["status"] == "approved"
+                            ):
+                                analysis["review_receipt_id"] = chain[
+                                    "review_receipt_id"
+                                ]
+                        for rendering in table_rows["rendering-candidates"]:
+                            if (
+                                rendering["item_id"] == item["item_id"]
+                                and rendering["status"] == "approved"
+                            ):
+                                rendering["review_receipt_id"] = chain[
+                                    "review_receipt_id"
+                                ]
             manifest_path = nomenclature_dir / "manifest.json"
             manifest_path.write_text(
                 json.dumps(manifest or self._manifest(), ensure_ascii=False, indent=2)
@@ -193,12 +506,12 @@ class NomenclatureTests(unittest.TestCase):
             coverage_lines = ["\t".join(pipeline.N0_INVENTORY_HEADER)]
             if complete_inventory_coverage:
                 items_by_scope: dict[str, list[str]] = {}
-                for item in table_rows.get("items", []):
+                for item in table_rows["items"]:
                     if item.get("research_status") != "deprecated":
                         items_by_scope.setdefault(item["first_source_unit"], []).append(
                             item["item_id"]
                         )
-                for scope in pipeline.chinese_alignment_scopes(self.corpus):
+                for scope in fixture_scopes:
                     item_ids = sorted(items_by_scope.get(scope["scope_id"], []))
                     row = {
                         "scope_id": scope["scope_id"],
@@ -208,17 +521,42 @@ class NomenclatureTests(unittest.TestCase):
                             "inventoried" if item_ids else "no-new-items"
                         ),
                         "source_critical_sha256": scope["source_critical_sha256"],
-                        "reviewer": "Reviewer A",
-                        "editor": "Editor B",
+                        "producer_receipt_id": "",
+                        "review_receipt_id": "",
+                        "adjudication_receipt_id": "",
+                        "dossier_path": "",
                         "updated_at": "2026-08-08T00:00:00+08:00",
                         "item_ids": ";".join(item_ids),
                         "notes": "complete synthetic census",
                     }
+                    chain_serial += 1
+                    chain, new_receipts = self._receipt_chain(
+                        nomenclature_dir,
+                        serial=chain_serial,
+                        stage="M2",
+                        scope_id=scope["scope_id"],
+                        subject_sha256=pipeline.governed_subject_sha256(
+                            row,
+                            exclude_status=False,
+                        ),
+                    )
+                    receipt_rows.extend(new_receipts)
+                    row.update(chain)
                     coverage_lines.append(
                         "\t".join(row[field] for field in pipeline.N0_INVENTORY_HEADER)
                     )
             (nomenclature_dir / "n0-inventory-coverage.tsv").write_text(
                 "\n".join(coverage_lines) + "\n",
+                encoding="utf-8",
+            )
+            receipt_path = nomenclature_dir / "task-receipts.tsv"
+            receipt_lines = ["\t".join(pipeline.TASK_RECEIPT_HEADER)]
+            receipt_lines.extend(
+                "\t".join(row[field] for field in pipeline.TASK_RECEIPT_HEADER)
+                for row in receipt_rows
+            )
+            receipt_path.write_text(
+                "\n".join(receipt_lines) + "\n",
                 encoding="utf-8",
             )
             with (
@@ -227,6 +565,12 @@ class NomenclatureTests(unittest.TestCase):
                     pipeline,
                     "NOMENCLATURE_MANIFEST_PATH",
                     manifest_path,
+                ),
+                mock.patch.object(pipeline, "TASK_RECEIPTS_PATH", receipt_path),
+                mock.patch.object(
+                    pipeline,
+                    "chinese_alignment_scopes",
+                    return_value=copy.deepcopy(fixture_scopes),
                 ),
                 mock.patch.object(
                     pipeline,
@@ -323,11 +667,11 @@ class NomenclatureTests(unittest.TestCase):
         self.assertFalse(report["english_naming_complete"])
         joined = "\n".join(report["errors"])
         self.assertIn(
-            "declares Chinese research complete but item evidence is incomplete",
+            "declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier",
             joined,
         )
         self.assertIn(
-            "declares English naming complete but approvals are incomplete",
+            "declares English naming complete but one or more items lack an approved rendering, a documented precedent disposition, or an accepted M3 Codex dossier",
             joined,
         )
 
@@ -355,6 +699,7 @@ class NomenclatureTests(unittest.TestCase):
                 ],
             },
             complete_inventory_coverage=True,
+            accepted_dossier_stages=("M2",),
         )
 
         self.assertTrue(report["valid"], report["errors"])
@@ -363,6 +708,33 @@ class NomenclatureTests(unittest.TestCase):
         self.assertFalse(report["english_naming_complete"])
         self.assertEqual(report["item_count"], 1)
         self.assertEqual(report["supported_chinese_origin_claims"], 1)
+
+    def test_m2_completion_requires_an_accepted_item_dossier(self) -> None:
+        report = self._validate(
+            manifest=self._manifest(
+                source_critical_sha256=self.critical_sha256,
+                inventory_frozen=True,
+                chinese_research_complete=True,
+            ),
+            tables={
+                "items": [
+                    self._item(
+                        research_status="zh-reviewed",
+                        depth="D",
+                        canonical_owner_id="TERM-0001",
+                    )
+                ],
+                "chinese-origins": [self._origin(status="proposed")],
+            },
+            complete_inventory_coverage=True,
+        )
+
+        self.assertFalse(report["valid"])
+        self.assertFalse(report["chinese_research_complete"])
+        self.assertIn(
+            "accepted M2 Codex dossier",
+            "\n".join(report["errors"]),
+        )
 
     def test_deprecated_item_cannot_satisfy_inventory_coverage(self) -> None:
         report = self._validate(
@@ -506,7 +878,8 @@ class NomenclatureTests(unittest.TestCase):
                         recommended_strategy="",
                     )
                 ],
-            }
+            },
+            accepted_dossier_stages=("M2",),
         )
         self.assertTrue(report["valid"], report["errors"])
 
@@ -598,7 +971,7 @@ class NomenclatureTests(unittest.TestCase):
         self.assertTrue(report["valid"], report["errors"])
         self.assertIn("PERS-0002", report["missing_seed_obligations"])
 
-    def test_depth_a_requires_nonlocal_upstream_chinese_evidence(self) -> None:
+    def test_depth_a_without_upstream_record_can_close_with_accepted_dossier(self) -> None:
         report = self._validate(
             manifest=self._manifest(
                 source_critical_sha256=self.critical_sha256,
@@ -606,19 +979,22 @@ class NomenclatureTests(unittest.TestCase):
                 chinese_research_complete=True,
             ),
             tables={
-                "items": [self._item(research_status="zh-reviewed", depth="A")],
-                "chinese-origins": [
-                    self._origin(
-                        claim_type="novel-sense",
-                        lineage="uncertain",
+                "items": [
+                    self._item(
+                        research_status="zh-reviewed",
+                        depth="A",
+                        canonical_owner_id="TERM-0001",
                     )
                 ],
             },
+            complete_inventory_coverage=True,
+            accepted_dossier_stages=("M2",),
         )
-        self.assertFalse(report["chinese_research_complete"])
+        self.assertTrue(report["valid"], report["errors"])
+        self.assertTrue(report["chinese_research_complete"])
         self.assertIn(
-            "item evidence is incomplete",
-            "\n".join(report["errors"]),
+            "no qualified upstream Chinese source is recorded; this is a research-risk warning",
+            "\n".join(report["warnings"]),
         )
 
     def test_research_source_registry_has_an_exact_schema(self) -> None:
