@@ -43,8 +43,11 @@ class MilestoneTests(unittest.TestCase):
         }
         self.assertEqual(states["M0"], "accepted")
         self.assertEqual(states["M1"], "accepted")
-        self.assertEqual(states["M2"], "not_started")
-        self.assertTrue(all(states[key] == "blocked" for key in ("M3", "M4", "M5", "M6", "M7")))
+        self.assertEqual(states["M2"], "accepted")
+        self.assertEqual(states["M3"], "not_started")
+        self.assertTrue(
+            all(states[key] == "blocked" for key in ("M4", "M5", "M6", "M7"))
+        )
         config = pipeline.load_config()
         self.assertTrue(pipeline.build_is_fresh(config))
         with contextlib.redirect_stdout(io.StringIO()):
