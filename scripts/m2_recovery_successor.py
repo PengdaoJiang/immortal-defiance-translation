@@ -342,6 +342,9 @@ def _legacy_live_target_matches(path: str, reviewed_after: bytes, live: bytes) -
             "F7BFAC6D768D1E8A4BB10FC0DE45C91FD0CC117682955C7961867C4B771B3D9A",
             "68D65327F7B1600D34AFD80BA55469C57191C9C64DA4D8A28A92509F03A07E66",
             "BA0C2ADEC5B97B7E117DE69FF13FD537B9F92A804ED4C5DFE3153928B8BDD930",
+            # Current authorized M5 route plus accepted rules-v2 operation 2;
+            # the obsolete operation 1 is deliberately not installed.
+            "4F7C7677616F395B6A268CCD30A958CD4582DE78BCD12061C70C69D91613CFB5",
         }
     )
 

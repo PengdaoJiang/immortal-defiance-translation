@@ -1,0 +1,114 @@
+{
+  "responsibility": "/root/m3_install_compatibility_independent_sol",
+  "unittest_methods": 11,
+  "failures": 0,
+  "errors": 0,
+  "log": "test_drifted_predecessor_rejected (existing_route_tests.AuthorizedM4RouteTests.test_drifted_predecessor_rejected) ... ok\ntest_exact_authorized_route_and_prior_versions (existing_route_tests.AuthorizedM4RouteTests.test_exact_authorized_route_and_prior_versions) ... ok\ntest_extra_edits_or_unrelated_path_rejected (existing_route_tests.AuthorizedM4RouteTests.test_extra_edits_or_unrelated_path_rejected) ... ok\ntest_exact_accepted_cultural_rules (existing_route_tests.AuthorizedCulturalRulesTests.test_exact_accepted_cultural_rules) ... ok\ntest_extra_or_unauthorized_changes_rejected (existing_route_tests.AuthorizedCulturalRulesTests.test_extra_or_unauthorized_changes_rejected) ... ok\ntest_wrong_path_or_predecessor_rejected (existing_route_tests.AuthorizedCulturalRulesTests.test_wrong_path_or_predecessor_rejected) ... ok\ntest_dispatch_digest_boundary_retained (existing_route_tests.AuthorizedM5CulturalRulesTests.test_dispatch_digest_boundary_retained) ... ok\ntest_exact_m5_predecessor_and_cultural_successor (existing_route_tests.AuthorizedM5CulturalRulesTests.test_exact_m5_predecessor_and_cultural_successor) ... ok\ntest_extra_or_unreviewed_permission_rejected (existing_route_tests.AuthorizedM5CulturalRulesTests.test_extra_or_unreviewed_permission_rejected) ... ok\ntest_obsolete_operation1_route_not_installed (existing_route_tests.AuthorizedM5CulturalRulesTests.test_obsolete_operation1_route_not_installed) ... ok\ntest_wrong_paths_and_predecessors_rejected (existing_route_tests.AuthorizedM5CulturalRulesTests.test_wrong_paths_and_predecessors_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.074s\n\nOK\n",
+  "old_code_sha256": "9FD1396A78CE179C7462ED61DB953AF452F804AFDB20C057550472F8B01D92AA",
+  "new_code_sha256": "F9762395BA90BC56BD2BDF2D9C37DD4BC692C7C828D2D2490DF931B2D562A7FD",
+  "ast_delta": "one added exact hash constant only",
+  "agents_exact_identity": {
+    "git_ref": "5331bf188c111c2c5f731dbe54a7e522887b2ed8:AGENTS.md",
+    "before_sha256": "BA0C2ADEC5B97B7E117DE69FF13FD537B9F92A804ED4C5DFE3153928B8BDD930",
+    "after_sha256": "4F7C7677616F395B6A268CCD30A958CD4582DE78BCD12061C70C69D91613CFB5",
+    "applied_operations": [
+      2
+    ],
+    "operation1_applied": false
+  },
+  "old_direct_m0_error": "legacy asset live target differs from the exact reviewed successor: AGENTS.md",
+  "current_direct_m0": {
+    "valid": true,
+    "adjudication_receipt_id": "RCP-20260919-0003",
+    "errors": [],
+    "binding": "exact-seven-reviewed-legacy-asset-transition-and-three-M3-list-deletions",
+    "compatibility_path": "data/governance/incidents/M0-M2-LEGACY-ASSETS-COMPATIBILITY-20261004.json",
+    "compatibility_sha256": "2D632F3B3AECED562E16214B0519ED969B76738C9778E5338B852DE49DB3E1E7",
+    "current_subject_sha256": "09E5B87FEE9A4D1B0E8438672D62F14DE5B2D9E54D27794C43F7B52D2BBEC7CC",
+    "accepted_historical_subject_sha256": "45EE706D0484A8BEC13B29C8079AB3FA3EB16DF80781FFADA1D24FAB604764C7",
+    "new_literary_acceptance": false,
+    "m1_re_signed": false,
+    "receipt_input_rewritten": false,
+    "transitions": [
+      {
+        "path": "AGENTS.md",
+        "before_copy": "build/cli-construction/legacy-assets-core-compat-20261004-a/job-01/candidate/before/AGENTS.md",
+        "candidate_copy": "build/cli-construction/legacy-assets-core-compat-20261004-a/job-01/candidate/after/AGENTS.md",
+        "before_sha256": "628ABD831B83B236DC84E54F94244D55B75E656C85B1A5C4D3C3910DE49CBA48",
+        "after_sha256": "8DE8BF93BDF59AEE9A98BFC83B8EF8EB185C1EC67D4BBA843FFE98D274411FB5"
+      },
+      {
+        "path": "docs/editorial/codex-governance.md",
+        "before_copy": "build/cli-construction/legacy-assets-core-compat-20261004-a/job-01/candidate/before/codex-governance.md",
+        "candidate_copy": "build/cli-construction/legacy-assets-core-compat-20261004-a/job-01/candidate/after/codex-governance.md",
+        "before_sha256": "6C95D5EFD5368E1D7A50548F227FA3E40F84B26B9975CACFACD7565CB44D9242",
+        "after_sha256": "449BA75277B684A09263BD1F4E24962170D8B163022FE56326A04D8D87253500"
+      },
+      {
+        "path": "data/editorial/milestones.json",
+        "before_copy": "build/cli-construction/legacy-assets-core-compat-20261004-a/job-01/candidate/before/milestones.json",
+        "candidate_copy": "build/cli-construction/legacy-assets-core-compat-20261004-a/job-01/candidate/after/milestones.json",
+        "before_sha256": "03DDB6FC687453802C1C2180253EAE58F3D26EB42C10B9DAA2B5B9CC2DC32E56",
+        "after_sha256": "02FB84EECA8E66A5D1DF557BFDB89D310086F77E5E2379C27BDA66E79CD54B1E"
+      }
+    ]
+  },
+  "m0_receipt_byte_coverage": [
+    "RCP-20260919-0001",
+    "RCP-20260919-0002",
+    "RCP-20260919-0003"
+  ],
+  "gate_decisions_unmodified": {
+    "local_source_structure_policy_accepted": true,
+    "target_language_confirmed": true,
+    "full_text_alignment_completed": true,
+    "chinese_nomenclature_research_completed": true,
+    "english_naming_system_approved": true,
+    "pilot_translation_approved": false,
+    "style_guide_frozen": false,
+    "intended_use_confirmed": true
+  },
+  "old_gate_states": {
+    "local_source_structure_policy_accepted": "drifted",
+    "target_language_confirmed": "verified",
+    "full_text_alignment_completed": "verified",
+    "chinese_nomenclature_research_completed": "verified",
+    "english_naming_system_approved": "verified",
+    "pilot_translation_approved": "inactive",
+    "style_guide_frozen": "inactive",
+    "intended_use_confirmed": "verified"
+  },
+  "new_gate_states": {
+    "local_source_structure_policy_accepted": "verified",
+    "target_language_confirmed": "verified",
+    "full_text_alignment_completed": "verified",
+    "chinese_nomenclature_research_completed": "verified",
+    "english_naming_system_approved": "verified",
+    "pilot_translation_approved": "inactive",
+    "style_guide_frozen": "inactive",
+    "intended_use_confirmed": "verified"
+  },
+  "receipt_validation_scope": "all registry structure, only three actual M0 outputs; same real report supplied to gate dependency",
+  "source_audit": "one actual existing _legacy_rebuild_audit, cached unchanged for gate; no build or QA",
+  "protected_formal_bytes": {
+    "AGENTS.md": "4F7C7677616F395B6A268CCD30A958CD4582DE78BCD12061C70C69D91613CFB5",
+    "scripts/novel_pipeline.py": "4946CF6ECA18C65097FB166A4CC338B7FF5697F56C6074AC3F4AE304C88603A8",
+    "scripts/m2_recovery_successor.py": "F9762395BA90BC56BD2BDF2D9C37DD4BC692C7C828D2D2490DF931B2D562A7FD",
+    "tests/test_m2_recovery_successor.py": "F403D5BB24A44D6608EC01EBC25BB2FDF243093C204B77F7E4934A45AAD42A69",
+    "data/editorial/gate.json": "D43B430C0AE2540A9425EC06BC06B1B297F3DEAA3BF266EBA09926D9E74DAF56",
+    "data/editorial/patches.json": "EDEE72D5AE94D31E4DEF6242BD83AC677088E9AA59F22135D3B976ED4B653586",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "2698C00313C7FBA44CC646A846BA541380FDD22816B2DC13B24024F66DBE23CA",
+    "data/editorial/m3-english-naming-snapshot.json": "A90B52DC4788C0CD169ABB43C737D422CBE049D9FD96B4AA68EFA07E966B68ED",
+    "data/governance/task-receipts.tsv": "8DA6988DAB54B5C767466DE765C78F2DFEC9E013A51C11422954DF8241E6AD61",
+    "data/editorial/pilot-approval.json": "1B72341BD3D48390CE4F871C94C06E864915025494763D6E1FD0708DA5EEDE1E",
+    "data/editorial/style-freeze.json": "D5287537E5FD45627D6511E0A63CC6417FA528EFEAAACBA34373AE5D5B622B79",
+    "仙逆.txt": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+  },
+  "not_run": [
+    "nomenclature QA",
+    "guard",
+    "assembler",
+    "full English permission evaluation",
+    "new acceptance"
+  ]
+}
