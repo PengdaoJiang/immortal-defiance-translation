@@ -11181,8 +11181,15 @@ def validate_nomenclature(
     m2_snapshot_path: Path | None = None,
     _chinese_only: bool = False,
     _m2_successor_candidate: bool = False,
+    current_view: Any | None = None,
 ) -> dict[str, Any]:
-    """Validate Chinese provenance research separately from English naming."""
+    """Validate provenance; an explicit view supplies only the logical TSV tables.
+
+    Manifest, research-source and coverage paths remain explicit inputs. The
+    assembly owner verifies the complete pinned set before and after use.
+    """
+    if current_view is not None and _m2_successor_candidate:
+        raise PipelineError("M3 table bindings cannot be used for an M2 source successor")
     effective_nomenclature_dir = nomenclature_dir or NOMENCLATURE_DIR
     effective_manifest_path = manifest_path or (
         effective_nomenclature_dir / "manifest.json"
@@ -11271,7 +11278,8 @@ def validate_nomenclature(
 
     tables = {
         name: _load_nomenclature_table(
-            name, errors, nomenclature_dir=effective_nomenclature_dir
+            name, errors, nomenclature_dir=effective_nomenclature_dir,
+            **({"current_view": current_view} if current_view is not None else {}),
         )
         for name in NOMENCLATURE_TABLE_SCHEMAS
     }
@@ -11292,7 +11300,10 @@ def validate_nomenclature(
         history_hashes = M2_EXTERNAL_ENGLISH_HISTORY_HASHES
         for name in ("english-precedents", "rendering-candidates"):
             rows = tables[name]
-            if rows and sha256_bytes((effective_nomenclature_dir / f"{name}.tsv").read_bytes()) != history_hashes[name]:
+            table_bytes = (current_view.read_bytes(f"data/nomenclature/{name}.tsv")
+                           if current_view is not None else
+                           (effective_nomenclature_dir / f"{name}.tsv").read_bytes()) if rows else b""
+            if rows and sha256_bytes(table_bytes) != history_hashes[name]:
                 if not successor_english_preserved and not _m2_external_english_permission(effective_m2_snapshot_path, receipt_path):
                     errors.append("M2 v2 forbids new English candidates before formal M1/M2 acceptance")
         english_names = [{field: row[field] for field in ("name_analysis_id", "pinyin_form", "recommended_strategy")} for row in tables["name-analysis"] if row["pinyin_form"] or row["recommended_strategy"]]
@@ -11644,7 +11655,8 @@ def validate_nomenclature(
     )
     loaded_seed_tables = {
         table_name: _load_termbase_table(
-            effective_termbase_dir, table_name, errors
+            effective_termbase_dir, table_name, errors,
+            **({"current_view": current_view} if current_view is not None else {}),
         )
         for table_name in seed_table_names
     }
@@ -21007,33 +21019,79 @@ def _current_corpus_for_assembly() -> tuple[
     return config, source_text, lines, records, corpus, critical_sha256
 
 
+def _m3_candidate_file_bindings(bindings: Sequence[dict[str, str]]):
+    """Resolve all fifteen logical inputs explicitly, without copies or fallback.
+
+    This is only a physical input adapter. It does not publish an effective
+    version, change a literary subject, or waive any existing assembly check.
+    """
+    if __package__:
+        from . import editorial_delta as editorial
+    else:
+        import editorial_delta as editorial
+    expected = {"data/nomenclature/manifest.json",
+                "data/nomenclature/n0-inventory-coverage.tsv",
+                "data/research/sources.tsv"}
+    expected.update(f"data/nomenclature/{name}.tsv" for name in NOMENCLATURE_TABLE_SCHEMAS)
+    expected.update(f"data/termbase/{name}.tsv" for name in TERMBASE_TABLE_SCHEMAS)
+    try:
+        view = editorial.PinnedEditorialView(ROOT, bindings)
+        if set(view.paths) != expected:
+            raise PipelineError("M3 bindings must declare the complete exact candidate file set")
+        paths = {editorial._relative(row["path"]).as_posix(): editorial._inside(ROOT, row["storage_path"])
+                 for row in bindings}
+        view.verify()
+    except editorial.EditorialDeltaError as exc:
+        raise PipelineError(f"Invalid M3 candidate bindings: {exc}") from exc
+    return view, paths
+
+
 def assemble_m3_naming_system(
     candidate_root: Path = M3_CANDIDATE_ROOT,
     *,
     candidate_receipts_path: Path | None = None,
     successor_registry_path: Path | None = None,
     registry_path: Path = TASK_RECEIPTS_PATH,
+    candidate_bindings: Sequence[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     """Atomically promote one complete M3 package/table candidate.
 
-    The candidate is a full-file transaction.  Its M2 Chinese projection and
+    The logical candidate remains a complete file transaction. Explicit
+    bindings can reuse exact existing inputs; only different target bytes are
+    physically replaced. No unchanged input is inferred from the live tree.
+    Its M2 Chinese projection and
     N0 census must remain byte/subject stable, every declared M3 package
     must have exactly one accepted chain, and PROJECT receipts are deliberately
     excluded until after the final formal projection exists.
     """
+    if __package__:
+        from . import editorial_delta as editorial
+    else:
+        import editorial_delta as editorial
+    if editorial._ACTIVE_READ_SCOPE.get() is not None:
+        raise PipelineError("cannot assemble M3 inside a deferred read-only scope")
     root = candidate_root.resolve()
     if root in {NOMENCLATURE_DIR.resolve(), TERMBASE_DIR.resolve()}:
         raise PipelineError("M3 candidate root must differ from the formal data roots")
+    candidate_view, bound_paths = (None, {}) if candidate_bindings is None else _m3_candidate_file_bindings(candidate_bindings)
+
+    def candidate_file(logical: str) -> Path:
+        return bound_paths[logical] if candidate_view is not None else root / logical.removeprefix("data/")
+
+    def candidate_bytes(logical: str) -> bytes:
+        return candidate_view.read_bytes(logical) if candidate_view is not None else candidate_file(logical).read_bytes()
+
+    view_options = {"current_view": candidate_view} if candidate_view is not None else {}
     candidate_nomenclature_dir = root / "nomenclature"
     candidate_termbase_dir = root / "termbase"
-    candidate_sources_path = root / "research" / "sources.tsv"
+    candidate_sources_path = candidate_file("data/research/sources.tsv")
     candidate_receipts = (
         candidate_receipts_path.resolve()
         if candidate_receipts_path is not None
         else root / "receipts.tsv"
     )
-    candidate_manifest_path = candidate_nomenclature_dir / "manifest.json"
-    candidate_coverage_path = candidate_nomenclature_dir / "n0-inventory-coverage.tsv"
+    candidate_manifest_path = candidate_file("data/nomenclature/manifest.json")
+    candidate_coverage_path = candidate_file("data/nomenclature/n0-inventory-coverage.tsv")
     if successor_registry_path is not None and candidate_receipts_path is not None:
         raise PipelineError("Choose either initial package receipts or a full successor registry")
     successor_originals: dict[Path, bytes] = {}
@@ -21048,8 +21106,8 @@ def assemble_m3_naming_system(
         successor_originals = {path: path.read_bytes() for path in formal_paths}
         candidate_paths = [successor_registry_path, candidate_manifest_path,
                            candidate_coverage_path, candidate_sources_path]
-        candidate_paths.extend(candidate_nomenclature_dir / f"{name}.tsv" for name in NOMENCLATURE_TABLE_SCHEMAS)
-        candidate_paths.extend(candidate_termbase_dir / f"{name}.tsv" for name in TERMBASE_TABLE_SCHEMAS)
+        candidate_paths.extend(candidate_file(f"data/nomenclature/{name}.tsv") for name in NOMENCLATURE_TABLE_SCHEMAS)
+        candidate_paths.extend(candidate_file(f"data/termbase/{name}.tsv") for name in TERMBASE_TABLE_SCHEMAS)
         successor_inputs = {path: path.read_bytes() for path in candidate_paths}
         if json.loads(successor_originals[M3_NAMING_SNAPSHOT_PATH]).get("status") == "stale":
             _m3_post_m2_successor_prestate()
@@ -21126,7 +21184,8 @@ def assemble_m3_naming_system(
         table_errors: list[str] = []
         candidate_tables = {
             name: _load_nomenclature_table(
-                name, table_errors, nomenclature_dir=candidate_nomenclature_dir
+                name, table_errors, nomenclature_dir=candidate_nomenclature_dir,
+                **view_options,
             )
             for name in NOMENCLATURE_TABLE_SCHEMAS
         }
@@ -21208,6 +21267,7 @@ def assemble_m3_naming_system(
             lines,
             records,
             termbase_dir=candidate_termbase_dir,
+            **view_options,
         )
         if not termbase_report["valid"]:
             raise PipelineError(
@@ -21225,6 +21285,7 @@ def assemble_m3_naming_system(
             termbase_dir=candidate_termbase_dir,
             m2_seed_path=M2_SEED_OBLIGATIONS_PATH,
             m2_snapshot_path=M2_NOMENCLATURE_SNAPSHOT_PATH,
+            **view_options,
         )
         if (
             not candidate_report["valid"]
@@ -21245,26 +21306,36 @@ def assemble_m3_naming_system(
 
         payloads: dict[Path, bytes] = {
             registry_path: combined_text.encode("utf-8"),
-            NOMENCLATURE_MANIFEST_PATH: candidate_manifest_path.read_bytes(),
-            RESEARCH_SOURCES_PATH: candidate_sources_path.read_bytes(),
+            NOMENCLATURE_MANIFEST_PATH: candidate_bytes("data/nomenclature/manifest.json"),
+            RESEARCH_SOURCES_PATH: candidate_bytes("data/research/sources.tsv"),
         }
         for table_name in NOMENCLATURE_TABLE_SCHEMAS:
-            payloads[NOMENCLATURE_DIR / f"{table_name}.tsv"] = (
-                candidate_nomenclature_dir / f"{table_name}.tsv"
-            ).read_bytes()
+            payloads[NOMENCLATURE_DIR / f"{table_name}.tsv"] = candidate_bytes(
+                f"data/nomenclature/{table_name}.tsv"
+            )
         for table_name in TERMBASE_TABLE_SCHEMAS:
-            payloads[TERMBASE_DIR / f"{table_name}.tsv"] = (
-                candidate_termbase_dir / f"{table_name}.tsv"
-            ).read_bytes()
+            payloads[TERMBASE_DIR / f"{table_name}.tsv"] = candidate_bytes(
+                f"data/termbase/{table_name}.tsv"
+            )
         if successor_registry_path is not None:
             if not after_m2_successor:
                 payloads.update(_m3_successor_control_payloads(successor_originals))
             for path, expected in {**successor_originals, **successor_inputs}.items():
                 if path.read_bytes() != expected:
                     raise PipelineError(f"M3 successor input changed during preflight: {path}")
+        if candidate_view is not None:
+            candidate_view.verify()
+        # Keep the logical full-file contract, but do not rewrite identical bytes.
+        inherited_payloads = {path: raw for path, raw in payloads.items()
+                              if path.exists() and path.read_bytes() == raw}
+        payloads = {path: raw for path, raw in payloads.items() if path not in inherited_payloads}
         post_write: dict[str, Any] = {}
 
         def verify_formal_projection() -> None:
+            if candidate_view is not None:
+                candidate_view.verify()
+            if any(path.read_bytes() != raw for path, raw in inherited_payloads.items()):
+                raise PipelineError("M3 unchanged formal input changed during installation")
             final_report = validate_nomenclature(
                 corpus, critical_sha256, receipt_path=registry_path
             )
@@ -22626,6 +22697,8 @@ def command_m3_assemble(args: argparse.Namespace) -> int:
         args.candidate_root,
         candidate_receipts_path=args.receipts,
         successor_registry_path=args.successor_registry,
+        **({"candidate_bindings": load_json(args.candidate_bindings)["bindings"]}
+           if getattr(args, "candidate_bindings", None) is not None else {}),
     )
     print(
         "M3 naming system assembled atomically: "
@@ -23720,6 +23793,10 @@ def build_parser() -> argparse.ArgumentParser:
     m3_assemble.add_argument(
         "--successor-registry", type=Path, default=None,
         help="full lifecycle-and-append registry for an authorized local M3 successor; preserves unchanged chains",
+    )
+    m3_assemble.add_argument(
+        "--candidate-bindings", type=Path, default=None,
+        help="existing locked JSON containing the complete path/storage_path/sha256 bindings; no fallback",
     )
     m3_assemble.set_defaults(func=command_m3_assemble)
     m3_receipts_assemble = subparsers.add_parser(
