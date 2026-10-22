@@ -130,11 +130,14 @@ M4_CONSOLIDATED_RECEIPTS_PATH = (
 
 def validate_task_receipts(
     receipt_path: Path | None = None,
+    *,
+    byte_reader: Callable[[str], bytes] | None = None,
 ) -> dict[str, Any]:
     """Re-export governance validation while honoring patched workspace globals."""
     return _governance_validate_task_receipts(
         receipt_path or TASK_RECEIPTS_PATH,
         workspace_root=ROOT,
+        **({"byte_reader": byte_reader} if byte_reader is not None else {}),
     )
 
 

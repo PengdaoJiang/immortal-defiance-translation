@@ -217,8 +217,20 @@ def validate_task_receipts(
     receipt_path: Path | None = None,
     *,
     workspace_root: Path | None = None,
+    byte_reader: Callable[[str], bytes] | None = None,
 ) -> dict[str, Any]:
-    """Run the full validator, or reuse its private fixed-input scope result."""
+    """Run full output validation, optionally from exact frozen bindings.
+
+    A byte_reader is the sole source for the registry and every output. Its
+    owner must verify the frozen bindings before exposing the result. It never
+    shares the live-file context cache; the default live behavior is unchanged.
+    """
+    if byte_reader is not None:
+        if not callable(byte_reader):
+            raise ValueError("receipt byte_reader must be callable")
+        return _validate_task_receipts_uncached(
+            receipt_path, workspace_root=workspace_root, byte_reader=byte_reader,
+        )
     scope = _active_receipt_context()
     if scope is None:
         return _validate_task_receipts_uncached(receipt_path, workspace_root=workspace_root)

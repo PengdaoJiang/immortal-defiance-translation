@@ -6,19 +6,19 @@
 
 ### 当前待办
 
-1. **文化组合正式安装优先。** 十五个变化包的真正A于08:01:19 UTC冻结为accepted、无新增必修；另三包313项继承。唯一组合出口正在据真实P/C/A生成必要的install-ready表和完整后继注册表，主任务按标准流程安装。之后完成实际M3 PROJECT与M4 pilot/style后继责任链和快照；不得提前签未来接受。M4八字段和两处指南实例已获内容A，直接接入，不重审未变49段或重跑TP5。
+1. **文化组合正式安装优先。** 十五个变化包的真正A已accepted、无新增必修；另三包313项继承。[install-ready准确交接](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/final-combination-20261022/install-ready/handoff.md)及新增治理差分已获独立Sol核验。实际标准安装在前置检查退回，报继承C理由读取问题，尚未正式写入；29受保护文件及21正式前态原字节无变。[实际退回记录](../../build/native-construction/root-cultural-transfer-correction-20261018/cultural-m3-standard-install-attempt-20261022.json)保范围；只核准确兼容接口，不重审继承文学。成功后再办实际M3 PROJECT与M4 pilot/style后继链和快照，不预签。M4八字段和两处指南实例直接接已裁内容，不重审未变49段或重跑TP5。
 2. **M5继续按实际依赖逐单元推进。** 已保存23份完整draft、774源段：SU2—4、8、11—19、21—25、27—28、36、39—40。作者已全文读至SU40；31—40安全交接为三稿100段、七单元238段具体hold，读源不计译稿完成。单元检查除当前M4控制待后继的入口错误外无其他错误／警告，不能称当前正式QA全通过。目标仍为2,079正文单元及23项元数据的完整英文初稿，draft不是approved。
-3. **局部缺口沿独立链补齐。** 开篇六项中文和2791主殿准确英语后继已获A，尚未安装；英语C已冻结，五项支持，格言仅须补专业英语对应比较，当前主句未判错。SU26／29／30六项中文P/C已冻结，真正A进行中。SU31—40新增化形化声丹、张狂、SU32灵符／仙符当地同指及2792完整组织头接口由原生产者在本批安全点合成有界补稿；不借同姓合并人物，不将当地符面差异扩成全书统一结论。既有2791与驱物术缺口直接引用原链，不重复研究。SU5P23指代疑点仍保留。
+3. **局部缺口沿独立链补齐。** 开篇六项中文和2791主殿后继已获A，尚未安装；开篇英语五项已accepted，格言补证后继已过C、交真正A，主句与唯一用法未改。SU26／29／30六项中文A已全部accepted，原作者正作英语，不提前释放hold。SU31—40局部P/C已冻结，交真正A逐项处分；C仅要求原作者收窄张狂35P26两处心理概括，不影响化形化声丹、当地符同指及2792独立处分。不借同姓合并人物，不将当地符面差异扩成全书统一结论。既有2791与驱物术缺口直接引用原链，不重复研究。SU5P23指代疑点仍保留。
 4. **继续收轻实际交付。** 未变锁定证据引用现有原件，修改只带实质差异与必要依赖，不递归复制完整技术载荷或为小改复制整树。必要自包含正式文件仅在唯一出口生成。安全点把稳定成果与必要证据纳入现有本地Git，核原字节，不整仓add、不推送；不改写锁定历史、不删除当前依赖、不新增管理体系。已完成细节回查下列原记录，不再累加进本入口。
 
 ### 当前角色与交接
 
 主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` 唯一派发、正式写入和操作Git index；只核范围、版本与跨包接口，不成为自己生产或审过内容的终裁者。助手累计上限16，当前同时槽位4含主任务，复用既有助手，不自派助手、不互发消息或建立持久协调任务。
 
-- 唯一组合及ID分配：`/root/m3_final_combination_astra`，正在准备install-ready。
-- 正文及局部P：`/root/m3_final_four_repairs_c_20261018`，正补SU31—40已明确局部缺口，随后补开篇英语必修。
+- 唯一组合及ID分配：`/root/m3_final_combination_astra`，install-ready已冻结，待实际安装后接PROJECT。
+- 正文及局部P：`/root/m3_final_four_repairs_c_20261018`，正作SU26／29／30英语，随后修张狂两处心理概括。
 - 独立C：`/root/m4_bilingual_counter_astra`，前件已交，待准确局部后继。
-- 真正A：`/root/m3_final_places_wanglin_a_20261018`，正在处理SU26／29／30中文，后续英语只接完整有效P/C。
+- 真正A：`/root/m3_final_places_wanglin_a_20261018`，依次处理格言补证及SU31—40准确P/C，逐项处分、继承有效结论。
 - 必要技术整理／独立核验复用既有Sol角色。文学为Astra／xhigh，技术为GPT-6.1 Sol／xhigh；普通速率，不启用Fast／Ultrafast。
 
 各角色只接本职准确有效输入；历史按具体依赖读取。实际最终审裁者须读完整有效锁定P/C并明确处分，三方保真实不同身份。未变已裁内容沿原链继承。机械整理不取得文学作者身份，最终输出须由真正生产者确认冻结。
@@ -29,8 +29,8 @@
 - **十五包准确输入。** [组合交接](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/final-combination-20261022/handoff.md)及同目录`M3-output-locks.json`（90ABE9A58EFCA858…）、`confirmed-package-index.json`为有效P；用confirmed P，不用prepared旧稿。[独立C](../../build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/final-combination-20261022/counter-review.md)及其output-locks（8C7C23A1…E9C4）、[真正A](../../build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/final-combination-20261022/adjudication.md)及其output-locks（2223BF51…A5F19）为有效后继。根核A59输入／19输出零差。81项实质文学变化加2路由不扩范围；2959项与三包313项按继承记录。
 - **安装依据。** [独立技术实果](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/final-combination-20261022/review.md)和[已完成390份原字节归档](../../build/native-construction/root-cultural-transfer-correction-20261018/cultural-m3-archive-20261022.json)直接复用，不再复制。一次public M2绑定已完成，不为绑定重跑guard。受影响十五包全部approved REND绑定真实新C；完整后继registry保3572行前态，只关闭准确旧链并追加真实45条，不覆盖M2新增责任或改三继承包。使用标准`m3-assemble --candidate-root … --successor-registry …`，不把十五条P补充当完整注册表。
 - **M4已裁内容。** [八字段A](../../build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/m4-eight-field-successor-20261022/adjudication.md)、[两实例A](../../build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/style-example-successor-20261022/adjudication.md)、[rules-v2 A](../../build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/rules-v2/rules-adjudication.md)；接准确后继，不覆盖今日整份AGENTS。
-- **正文和局部稿。** [正式初稿台账](../../data/alignment/status.tsv)、[作者生产说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v01-20261022/production-notes.md)；[开篇中文及2791 A](../../build/native-construction/m4-final-adjudicator-20261018/m5-opening-local-interfaces-20261022/adjudication.md)、[开篇英语C及单项必修](../../build/native-construction/m4-bilingual-counter-20261018/m5-opening-english-20261022/counter-review.md)、[SU26／29／30中文C](../../build/native-construction/m4-bilingual-counter-20261018/m5-su26-local-interfaces-20261022/counter-review.md)。各目录原锁保准确版本，不在入口复制逐项哈希或文学论证。
-- **本地保存与既有基础。** 部分checkpoint为`7403152`、`126a15c`、`acf8be2`；第三份保存23稿状态、作者说明与收轻后的入口，准确7文件原字节核合、暂存区清空。均非整项目快照／接受，也未推送；390归档正文尚未纳入这三份提交。[此前M4正式实果](../../build/native-construction/root-m4-final-install-20261018/final-m4-build-result.json)与[更早接续记录](history/continuation-20261018-before-cultural-closeout-convergence.md)按需查询，不列为每次必读。窄修已落地并获独立核验，记录在既有技术目录，不重跑历史测试。
+- **正文和局部稿。** [正式初稿台账](../../data/alignment/status.tsv)、[作者生产说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v01-20261022/production-notes.md)；[开篇中文及2791 A](../../build/native-construction/m4-final-adjudicator-20261018/m5-opening-local-interfaces-20261022/adjudication.md)、[开篇英语C及单项必修](../../build/native-construction/m4-bilingual-counter-20261018/m5-opening-english-20261022/counter-review.md)、[SU26／29／30中文A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su26-local-interfaces-20261022/adjudication.md)。各目录原锁保准确版本，不在入口复制逐项哈希或文学论证。
+- **本地保存与既有基础。** 部分checkpoint为`7403152`、`126a15c`、`acf8be2`；第三份保存23稿状态与收轻入口。`4b0eb54`另保存21个正式表／控制前态和当时入口，共22文件原字节核合；供旧输入准确追溯，不另造before目录。均非整项目快照／接受，也未推送，暂存区清空；390归档正文尚未纳入这些提交。[此前M4正式实果](../../build/native-construction/root-m4-final-install-20261018/final-m4-build-result.json)与[更早接续记录](history/continuation-20261018-before-cultural-closeout-convergence.md)按需查询，不列为每次必读。窄修已落地并获独立核验，记录在既有技术目录，不重跑历史测试。
 
 ### 文学边界
 
