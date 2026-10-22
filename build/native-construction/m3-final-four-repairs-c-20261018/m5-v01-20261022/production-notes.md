@@ -159,3 +159,33 @@ SU21作者显式后继说明：后续精查TITLES2047发现原稿P6/P7/P9误用c
 SU29的33段、SU30的34段均已全文阅读，尚未产出可交完整英语稿。29P1—4赵小二／赵小三在本次正式items/forms/entities/aliases/terms精确定位未见当前独立路由，旧M2-N0 SU29只说已经由正式项或候选治理，不代替确切英语许可；P3大义灭亲的当场适用是兄弟互揭短、声称公义同时求轻活，不能先判真的大公无私。30P14“千里冰封，万里雪飘”有显式诗句复现，当前准确词形来源/ALLUSIONS/TP定位未得适用背景；未自造英文引句或扩做诗词研究。根已接收精确接口并交唯一出口核现成输入。30的NOM-001806 Blackheart Wang、NOM-002787 Registered Disciples' Advancement Contest及2047 Inner Disciples' Tournament已有正式准形；前者是私下讥称不是王权，后两赛不同，十年赛前三只有童子资格，不提前升内门。
 
 本批实际读完SU21—30的337段；其中已自读冻结七个就绪单元SU21—25/27/28共237段，SU21以作者显式后继E121稿为当前；SU26/29/30共100段仅已读、未交完整英文。全1—30源实际阅读1060段；有效就绪草稿累计20单元674段，SU1旧hold100段不并入此数，已交作者后继不重复计单元。所有仍是draft，正式存储/安装由根掌握。根随后限定派SU26两缺口的中文-only P，另存本人新局部目录；不把这次提案当正式接受或提前填26英语。
+
+## SU31—40 续派
+
+先后完成并冻结了本人 `m5-su26-local-interfaces-20261022/` 六项中文-only P（producer-zh SHA5166AF54F0D900CCA1B59B87299F730A340AE911F22CF0CC389A77B1EE3D7732）和 `m5-opening-english-20261022/` 六项英语P（producer SHA C10D7B64F0BED98BEDE2D32EE620BA57BD2CD25F8BF811215B29DA6C51767286）。此为私有提案交接，不是安装或M5放行；不提前消费其候选。本批已全文读SU31—40全部338段critical及必要前接SU30末段，源阅读累计SU1—40共1398段，不能以此代替英语完成数。
+
+根的81待变目标／当前实际用法资产交集作为导航：31/33/34/40的一般法宝不消费器阶候选；34/40的“虚”和36“冥冥”依全文当地意思，不消费虚境或冥兽。本人另核具体称名和既准用法。当前未变前驱继续按授权继承；不把新cultural路径存在当正式接受，不改全局gate。
+
+已明确的局部hold：31P10化形化声丹、33P18和35P21复现，32P12—14为同药化身黑雾及改声，不能只以交易会1993背景引用当独立命名许可；其作用限制源于31P10王浩“除非筑基”的说法，35P21不被认出只是王林的判断。32P18卖家索500灵符，P19支付500仙符，本地同指／称面与NOM45有限定义需局部承接，不将207玉简所称灵符套入，也不新造万能符实体。33P15张狂二师兄及35/37/38明名与黑衣张师兄不同，不以一个张姓合并；当前表内没有精确的独立姓名许可。34P35、38P13恒岳派大殿仍等待2791已裁School后继正式安装；35P16 NOM2792／ENT1362当前完整名仍含Hengyue Sect，不能自行从2791类推改头。38P27驱物术仍承此前明确未决。这些只hold实际受影响单元，不阻塞36等已就绪单元。到本批安全点，新增真实接口按根限定形成一个有界中文P／既有英语接口说明，不在正文临造名称。
+
+### SU-000036
+
+32段critical与32段英语完整实读／自读，SU35、37全文作承接。NOM2794尺璧寸阴当前ALLUSIONS P、actual-use-current行142/316及真实A的U101／G25完整使用处分支持正文 `A moment was worth more than jade, yet time flew`，保玉与短促光阴对举、当地两年，不伪称精确古句英译或换算秒钱。NOM2793孙浩按0080当前P和exact-P-scope-handoffs完整原选择／NAME000720继承Sun Hao；旧items.notes“姓氏未证”不是当前已裁NAME结构的覆盖。P21先白衣青年，P28由张师兄点名才落全名；不并孙大柱或黑衣张师兄。
+
+Drawing Art、spiritual consciousness、spiritual power、Qi Condensation各层、the dream space、the Rear Mountain与newcomers' champion均沿已准相同对象及语法实现。P6冥冥是未知阻力，不命名；太阳从西边出为王卓反讽不认天象，前车之鉴只就自身险死经历作一般警戒，如火纯青只写技艺熟练，不宣称本书借用炼丹原典。这些非专名普通句法不另设逐词登记门槛。P25“指定”据索水／指教语境译give pointers，不改中文。P5“六年前”与P6“之后的七年”均保原时数及先后，不以总近十三年私自修成第六年。王林感到第三层无上限与看透高阶仍是本地疑问，P31故意问第一层不被译者校成其真实第三层；同门欺侮、张师兄训斥和强者决定一切的声源保留。
+
+### SU-000039
+
+36段critical与36段英语完整实读／自读，SU38、40全文作承接。NOM78 Great Wealth沿当前ARTIFACTS P和W/job03/artifact-naming.md完整早期剑名条；普通财富意义与门板剑的俗气、反差保留，不补后期魂承身份。NOM2051沿当前SPECIES及decisions-inherited.md完整该行，thousand-legged centipede不改millipede，不保证实数千足；当地SU39P34/P36与40P3/P7记录的历史n4_complete=false不是我补签全书完成，后续有效完整采驳仍按当前链继承。NOM76 sword qi与534 sword intent经ABILITIES当前P和完整C两行区分：择徒时外散剑气，不把该机制归剑意。NOM75 formation及禁制沿当前许可同处区分，不由共享阵法容器消费待变243。NOM77 chi、已准zhang保3尺/5到1丈/三丈神识范围及约百丈体长；两掌宽不换厘米或手臂跨度。School of the Profound Way依当前ORGANIZATIONS71的完整原P理由，不以学校名暗添真实宗教谱系。
+
+叙述反复牛B的直白夸张以damned impressive保持，不新增网络梗；P22/P23向读者解释金光的突转和P27/P28牌文跨段引号保留。P25写外观压倒性冲击，不认证真的爆破效能；P27鬼神难测仍是牌文“据说”，与反复断剑并置。镀金、普通生铁、钻石、金丝均按critical普通材质说明，不用items摘要“大晶石”替换原文明称，不增新材料专名。胖子以为阵坏、试闯吐血及王林在内未察觉分明；末尾一人一剑必死是红脸老者高声挑衅，不作为物种弱点旁白认证。P33大殿只是当场短称main hall，未消费2791未安装的完整组织头后继。
+
+### SU-000040
+
+32段critical与32段英语完整实读／自读，SU39全文承接。NOM79 Purple Peak Immortal Sword及2043 dragon soul沿完整W/BP理由：剑中有龙魂仍由来客见显威后确认传闻，不另加龙魂来历。TITLES82/86/2048/2056/2058完整exact-P-scope-handoffs与86当前完整后继确认Perfected Daoxu、Perfected Huanglong、Fellow Daoist Huanglong／Ouyang／Song、the old man surnamed Ouyang、old Ouyang、Junior Martial Uncle Song、Perfected Wuwei；早期黄龙不消耗554后期Huang Long例外，不补欧阳或宋的未知名。0080秦古雷／柳眉完整原选择及现行条件按Qin Gulei、Liu Mei，不提前写柳眉后期同指。无为的太上长老按原P要求另写职位说明supreme elder，不用大长老259 Grand Elder替代。
+
+CULTURE80、2031、2037当前主形及完整原用法采用the five elements、a pure water spiritual root、a mountain-guardian spirit beast；pure为单一元素而非德性纯洁，两人各有不合成一根。TECHNIQUES2045当前有效A完整用法保beguiling arts与天生innate beguiling power的差别：长辈指控修炼、秦否认及柳眉自信各自落位，不能删掉争辩或替任何声源全书定论。法宝在赌约仅普通magical treasures，不涉及待装器阶。玄道／飘渺／天道门／合欢／无锋谷完整原P与C共享组1—3沿已准名，School of Shared Joy保当场情色暗示，不补现实宗派。
+
+二十年、137法宝／200飞剑、三日与双方胜负条件原数保留。凤眼樱唇是当地美貌意象，不附特定神体/古源主张；九流是轻蔑等级而非第九品法术制度；天才地宝按当前普通珍物句意不建新器名；隐匿术在王林比较中写其concealment spell，不将对方更高明能力并入同一具名功法。两宗闲谈的怀孕、叛门与寿宴均保转述，女弟子不改掌门女儿、与无为交好不偷换成仅与其宗交好。末段中年人尚未具名，不补后知身份。
+
+本批SU31—40安全交接：338源段已实读；SU36/39/40三个就绪draft共100段完成全稿自读与局部source/schema/coverage核。SU31/32/33/34/35/37/38七单元共238段因前述具体接口hold，未记完成；不扩至SU41。连此前20单元674段，当前本人累计就绪23单元774段，仍非M6接受。下一步仅按根派发汇合本批真实局部中文P与2792英语组织头接口，并等待开篇英语EN-04的真实锁定C后继要求，不凭预告改旧冻结P。
