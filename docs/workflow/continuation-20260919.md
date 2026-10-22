@@ -6,19 +6,19 @@
 
 ### 当前待办
 
-1. **文化组合已正式安装，继续准确后继。** 标准事务于09:51:04Z成功，[实际安装及写后结果](../../build/native-construction/root-cultural-transfer-correction-20261018/cultural-m3-standard-install-success-20261022.json)确认18／18包、3355采用译名与规范归属有效，15正式文件与候选原字节相同，34受保护文件无变。十五变化包沿真正P/C/A，三包313项继承；首次退回及[48例兼容落点复验](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/inherited-interface-review-compatibility-20261022/actual-landing-check/review.md)保原记录。唯一出口现生产实际PROJECT P，随后独立C/A、M3 snapshot及M4 pilot/style后继，不预签、不重审未变49段或重跑TP5。新M5局部缺口不并入本文化PROJECT拖延已有成果，也不被它自动接受。
+1. **文化组合已正式安装，继续准确后继。** 标准事务于09:51:04Z成功，[实际安装及写后结果](../../build/native-construction/root-cultural-transfer-correction-20261018/cultural-m3-standard-install-success-20261022.json)确认18／18包、3355采用译名与规范归属有效，15正式文件与候选原字节相同，34受保护文件无变。十五变化包沿真正P/C/A，三包313项继承；首次退回及[48例兼容落点复验](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/inherited-interface-review-compatibility-20261022/actual-landing-check/review.md)保原记录。实际PROJECT [P](../../data/nomenclature/batches/attempts/M3-PROJECT.cultural-20261022/producer.md)与[C](../../data/nomenclature/batches/attempts/M3-PROJECT.cultural-20261022/counter-review.md)已冻结归档，正交不同身份真正A；后接M3 snapshot及M4 pilot/style，不预签、不重审未变49段或重跑TP5。新M5局部缺口不并入本文化PROJECT拖延已有成果，也不被它自动接受。
 2. **M5继续按实际依赖逐单元推进。** 已保存32份完整draft、1078源段：第一卷31份SU2—4、8、11—19、21—25、27—28、36、39—44、46、50、52—53；第二卷SU58的38段中30新写、8逐字继承原批准试译。第一卷56单元原文已全读，但hold和读源不计译稿完成；合并章号和单元序号照源区分，不补造章节。SU57P11历海、SU59P15缤红楼为两项具体命名漏接，短批已安全停。32正式稿单元检查除当前M4控制待后继的入口错误外无其他错误／警告，不能称当前正式QA全通过。目标仍为2,079正文单元及23项元数据的完整英文初稿，draft不是approved。
-3. **局部缺口沿独立链补齐。** 开篇六项中文、六项英语及2791后继均已获A，尚未安装；格言补证只闭合原必修，其他五项不重签。SU26／29／30六项中英语现均获A；SU31—40化形化声丹中文、SU32当地符同指中文及2792英语已获A，张狂两处35P26概括亦获准确后继A。各条等待唯一组合安装，不提前释放hold。SU45新符同指两锚需中文局部补件；SU47P21“敝派”、SU48P12“莲花捡起”及P20格言、SU5P23指代疑点只保具体受影响单元，不改原文或扩查全史。
+3. **局部缺口沿独立链补齐。** 开篇六项中文、六项英语及2791后继均已获A，尚未安装；格言补证只闭合原必修，其他五项不重签。SU26／29／30六项中英语均获A；SU31—40化形化声丹中文、SU32当地符同指中文及2792英语已获A，张狂两处35P26概括亦获准确后继A。SU45新符两锚、刘文举、小六中文P/C已冻，待真正A；化形化声丹／张狂英语P正写。SU5P23、47P21、48P12、55P13四处最小源修及48P20保原格言背景已获[真正A](../../build/native-construction/m4-final-adjudicator-20261018/m5-local-source-repairs-20261022/adjudication.md)，原四候选仍未编号、未安装；基线不动。各条等待唯一组合安装，不提前释放hold、不扩查全史。
 4. **继续收轻实际交付。** 未变证据引用原件，修改只带实质差异与必要依赖，不递归复制完整载荷。历史读取三处小修已实际接入，56项生产代码回归通过；固定本地提交已保存旧PROJECT三方原件，并用现有治理读者在禁止旧路径字节读取时准确读回，[实际结果](../../build/native-construction/root-cultural-transfer-correction-20261018/storage-reader-integration-20261022.json)。未迁移直读者仍保物理路径，不能据此批量删当前依赖。安全点按准确范围保存原字节，不整仓add、不推送、不重写锁稿、不新增管理体系。完成细节留原记录，不累加进入口。
 
 ### 当前角色与交接
 
 主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` 唯一派发、正式写入和操作Git index；只核范围、版本与跨包接口，不成为自己生产或审过内容的终裁者。助手累计上限16，当前同时槽位4含主任务，复用既有助手，不自派助手、不互发消息或建立持久协调任务。
 
-- 唯一组合及ID分配：`/root/m3_final_combination_astra`，当前标准安装成功，正生产准确PROJECT P。
-- 第一卷正文及局部P：`/root/m3_final_four_repairs_c_20261018`，45两锚同指、54刘文举、55小六三项中文P已冻，14输入／5输出根核零差；现独立C另一作者五项源／背景P，随后做已获中文A的化形化声丹／张狂两英语P。
-- 局部源件P／独立C：`/root/m4_bilingual_counter_astra`，五项源／背景P已冻并交不同C，四处最小源修仍仅提案；本人现反审第一卷P的三项新中文，不自审自己源件。文化PROJECT准确P交出后优先承接其独立C。55P46时间只保原文，未列校勘。
-- 真正A／第二卷短批P：`/root/m3_final_places_wanglin_a_20261018`，SU57—59短批已交SU58一稿及两个具体hold，安全停待准确新P/C；不得审裁自己SU58新译稿，其他已裁局部链不变。
+- 唯一组合及ID分配：`/root/m3_final_combination_astra`，准确PROJECT P已冻，待真实C/A后接实际M4绑定，不预造将来输入。
+- 第一卷正文及局部P：`/root/m3_final_four_repairs_c_20261018`，三项新中文P、另一作者五项源／背景C均已冻，现做已获中文A的化形化声丹／张狂两英语P。
+- 局部源件P／独立C：`/root/m4_bilingual_counter_astra`，三项中文C和文化PROJECT C已冻；现生产SU57历海／SU59缤红楼的两项限定中文P，不做英语或重开N0。55P46时间只保原文，未列校勘。
+- 真正A／第二卷短批P：`/root/m3_final_places_wanglin_a_20261018`，五项源／背景A已冻；现优先真正文化PROJECT A，后接三项中文A。SU58一稿已正式保存；不得审裁自己SU58新译稿，其他已裁局部链不变。
 - 必要技术整理／独立核验复用既有Sol角色。文学为Astra／xhigh，技术为GPT-6.1 Sol／xhigh；普通速率，不启用Fast／Ultrafast。
 
 各角色只接本职准确有效输入；历史按具体依赖读取。实际最终审裁者须读完整有效锁定P/C并明确处分，三方保真实不同身份。未变已裁内容沿原链继承。机械整理不取得文学作者身份，最终输出须由真正生产者确认冻结。
