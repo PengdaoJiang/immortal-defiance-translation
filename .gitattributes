@@ -1,6 +1,8 @@
 .gitattributes text eol=lf
 .gitignore text eol=lf
 仙逆.txt -text -whitespace
+# Content-addressed editorial evidence retains its exact locked bytes.
+*.blob -text !eol
 translation/en/units/.gitkeep -text
 *.md text eol=lf
 *.py text eol=lf
@@ -11,3 +13,30 @@ data/nomenclature/discovery/m2-high-depth-source-resolution-literary-v1.jsonl -t
 *.toml text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
+
+# Preserve the exact bytes of selected, hash-locked construction evidence.
+/build/native-construction/m3-install-compatibility-independent-sol-20261018/m0-exact-route-20261022/input-locks.json -text !eol
+/build/native-construction/m3-install-compatibility-independent-sol-20261018/m0-exact-route-20261022/m2_recovery_successor.py -text !eol
+/build/native-construction/m3-install-compatibility-independent-sol-20261018/m0-exact-route-20261022/output-locks.json -text !eol
+/build/native-construction/m3-install-compatibility-independent-sol-20261018/m0-exact-route-20261022/results.json -text !eol
+/build/native-construction/m3-install-compatibility-independent-sol-20261018/source-tier-compatibility-20261022/input-locks.json -text !eol
+/build/native-construction/m3-install-compatibility-independent-sol-20261018/source-tier-compatibility-20261022/output-locks.json -text !eol
+/build/native-construction/m3-install-compatibility-independent-sol-20261018/source-tier-compatibility-20261022/results.json -text !eol
+/build/native-construction/m3-install-compatibility-independent-sol-20261018/source-tier-compatibility-20261022/selected-tests.log -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/m2_recovery_successor.before.py -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/m2_recovery_successor.py -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/targeted-results.json -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/targeted-tests.log -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/initial-targeted-results.json -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/initial-targeted-tests.log -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/metadata-fixture.tsv -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/novel_pipeline.before.py -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/novel_pipeline.py -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/targeted-results.json -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/targeted-tests.log -text !eol
+/scripts/m2_recovery_successor.py -text !eol
+/scripts/novel_pipeline.py -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/m0-exact-route.patch -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/milestones-existing-transition.diff -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/pipeline.patch -text !eol
+/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/tests.patch -text !eol

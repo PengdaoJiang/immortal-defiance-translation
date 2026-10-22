@@ -29,6 +29,20 @@ class ReceiptChain:
         }
 
 
+@dataclass(frozen=True)
+class ProducerReceipt:
+    producer_receipt_id: str
+    dossier_path: str
+
+    def artifact_fields(self) -> dict[str, str | None]:
+        return {
+            "producer_receipt_id": self.producer_receipt_id,
+            "review_receipt_id": None,
+            "adjudication_receipt_id": None,
+            "dossier_path": self.dossier_path,
+        }
+
+
 class ReceiptWorkspace:
     """Build real, hash-bound Codex receipt chains below a temporary ROOT."""
 
@@ -151,6 +165,54 @@ class ReceiptWorkspace:
             adjudication_receipt_id=adjudication_id,
             dossier_path=producer_relative,
         )
+
+    def add_producer(
+        self,
+        *,
+        stage: str,
+        scope_id: str,
+        subject_sha256: str,
+        label: str,
+    ) -> ProducerReceipt:
+        receipt_id = self._new_receipt_id()
+        safe_label = "".join(
+            character.lower()
+            if character.isascii() and character.isalnum()
+            else "_"
+            for character in label
+        ).strip("_")
+        dossier_dir = self.root / "data" / "governance" / "dossiers"
+        dossier_dir.mkdir(parents=True, exist_ok=True)
+        producer_path = dossier_dir / f"{safe_label}_producer.md"
+        producer_path.write_text(
+            "# Producer dossier\n\n"
+            f"subject_sha256: {subject_sha256}\n\n"
+            "This substantive synthetic dossier records the continuous literary "
+            "work package, exact source coverage, and production judgments.\n",
+            encoding="utf-8",
+        )
+        producer_relative = producer_path.relative_to(self.root).as_posix()
+        self._rows.append(
+            {
+                "receipt_id": receipt_id,
+                "task_id": f"/root/test_{safe_label}_producer",
+                "role": "producer",
+                "stage": stage,
+                "scope_id": scope_id,
+                "input_sha256": "A" * 64,
+                "output_path": producer_relative,
+                "output_sha256": self.pipeline.sha256_bytes(
+                    producer_path.read_bytes()
+                ),
+                "review_of_receipt_id": "",
+                "context_policy": "full-context",
+                "status": "completed",
+                "created_at": "2026-08-09T00:00:00Z",
+                "notes": "synthetic package producer evidence",
+            }
+        )
+        self._write_registry()
+        return ProducerReceipt(receipt_id, producer_relative)
 
     def _new_receipt_id(self) -> str:
         receipt_id = f"RCP-20260809-{self._next_receipt:04d}"

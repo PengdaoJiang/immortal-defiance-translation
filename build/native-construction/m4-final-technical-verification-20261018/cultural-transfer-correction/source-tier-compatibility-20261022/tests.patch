@@ -1,0 +1,61 @@
+--- a/tests/test_nomenclature.py
++++ b/tests/test_nomenclature.py
+@@ -2336,6 +2336,58 @@
+             "\n".join(bad_report["errors"]),
+         )
+ 
++    def test_scholarly_journal_reference_need_not_assert_peer_review(self) -> None:
++        source_text = pipeline.RESEARCH_SOURCES_PATH.read_text(encoding="utf-8")
++        source_text += (
++            "SRC-SCHOLARLY-JOURNAL-TEST\tauthoritative-reference\ten\tjournal-article\tscholarly\t"
++            "Scholarly journal reference\tTest journal\tarticle or review locator\t2026-10-18\t"
++            "Bounded wording evidence only\tNo verified peer-review or full-book claim.\n"
++        )
++        report = self._validate(research_sources_text=source_text)
++        self.assertTrue(report["valid"], report["errors"])
++        self.assertFalse(report["chinese_research_complete"])
++        self.assertFalse(report["english_naming_complete"])
++
++    def test_scholarly_journal_reference_does_not_relax_authority_or_scripture(self) -> None:
++        base = pipeline.RESEARCH_SOURCES_PATH.read_text(encoding="utf-8")
++        for tier, kind, authority in (
++            ("authoritative-reference", "journal-article", "institutional"),
++            ("authoritative-reference", "journal-article", "primary"),
++            ("authoritative-reference", "journal-article", "project-only"),
++            ("primary-source", "journal-article", "primary"),
++            ("authoritative-reference", "scripture-edition", "scholarly"),
++        ):
++            source_text = base + (
++                f"SRC-BAD-JOURNAL-TEST\t{tier}\ten\t{kind}\t{authority}\t"
++                "Test reference\tTest publisher\tlocator\t2026-10-18\t"
++                "test only\tNo literary approval.\n"
++            )
++            with self.subTest(tier=tier, kind=kind, authority=authority):
++                report = self._validate(research_sources_text=source_text)
++                self.assertIn("tier/source_kind/authority_level combination is invalid", "\n".join(report["errors"]))
++
++    def test_scholarly_journal_metadata_does_not_complete_literary_acceptance(self) -> None:
++        source_text = pipeline.RESEARCH_SOURCES_PATH.read_text(encoding="utf-8")
++        source_text += (
++            "SRC-SCHOLARLY-JOURNAL-TEST\tauthoritative-reference\ten\tjournal-article\tscholarly\t"
++            "Scholarly journal reference\tTest journal\tarticle locator\t2026-10-18\t"
++            "Bounded evidence only\tNo automatic naming approval.\n"
++        )
++        report = self._validate(
++            manifest=self._manifest(inventory_frozen=True, chinese_research_complete=True, english_naming_complete=True),
++            tables={
++                "items": [self._item(research_status="approved")],
++                "chinese-origins": [self._origin()],
++                "english-precedents": [self._precedent(source_id="SRC-SCHOLARLY-JOURNAL-TEST", status="verified", evidence_type="attested")],
++                "rendering-candidates": [self._rendering(status="approved")],
++            },
++            research_sources_text=source_text,
++        )
++        self.assertFalse(report["valid"])
++        self.assertFalse(report["english_naming_complete"])
++        self.assertIn("accepted M3 Codex dossier", "\n".join(report["errors"]))
++        self.assertNotIn("tier/source_kind/authority_level combination is invalid", "\n".join(report["errors"]))
++
+     def test_m2_receipt_assembler_validates_then_merges_a_complete_chain(self) -> None:
+         with tempfile.TemporaryDirectory(
+             prefix=".test-m2-receipts-", dir=ROOT / "data"

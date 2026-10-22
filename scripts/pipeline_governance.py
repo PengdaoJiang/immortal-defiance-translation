@@ -1,0 +1,921 @@
+"""Mechanical Codex receipt and artifact-link governance.
+
+This module validates machine-verifiable facts only: canonical task identity,
+receipt syntax, file hashes, chain linkage, lifecycle status, chronology, and
+artifact references.  It deliberately does not judge literary reasoning or
+require protocol phrases, receipt IDs, dispositions, or minimum word counts in
+free-form dossiers.
+"""
+
+from __future__ import annotations
+
+import copy
+import csv
+import hashlib
+import io
+import json
+import os
+import re
+import threading
+from collections import defaultdict
+from contextlib import contextmanager
+from contextvars import ContextVar
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable, Iterable
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+TASK_RECEIPT_HEADER = (
+    "receipt_id",
+    "task_id",
+    "role",
+    "stage",
+    "scope_id",
+    "input_sha256",
+    "output_path",
+    "output_sha256",
+    "review_of_receipt_id",
+    "context_policy",
+    "status",
+    "created_at",
+    "notes",
+)
+TASK_RECEIPT_ROLES = {"producer", "counter-reviewer", "adjudicator"}
+CANONICAL_CODEX_TASK_ID_PATTERN = re.compile(
+    r"(?:/root(?:/[a-z0-9_]+)*|"
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+)
+
+
+def is_canonical_codex_task_id(value: str) -> bool:
+    """Check exact task-path or lowercase UUID syntax, not identity authenticity."""
+
+    return bool(CANONICAL_CODEX_TASK_ID_PATTERN.fullmatch(value))
+
+
+TASK_RECEIPT_CONTEXT_POLICIES = {
+    "full-context",
+    "isolated-context",
+    "blind-review",
+}
+TASK_RECEIPT_STATUSES = {
+    "completed",
+    "accepted",
+    "rework-required",
+    "unresolved",
+    "superseded",
+    "stale",
+}
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest().upper()
+
+
+def _parse_timezone_aware_iso8601(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        return None
+    return parsed
+
+
+def read_dossier_subject_sha256(path: Path) -> str | None:
+    """Read the governed subject digest declared by a producer dossier."""
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except (FileNotFoundError, UnicodeDecodeError, OSError):
+        return None
+    return _parse_dossier_subject_sha256(raw, suffix=path.suffix)
+
+
+def _parse_dossier_subject_sha256(raw: str, *, suffix: str) -> str | None:
+    """Parse a digest from already-read text without reopening its dossier."""
+    value: Any = None
+    if suffix.lower() == ".json":
+        try:
+            document = json.loads(raw)
+        except json.JSONDecodeError:
+            return None
+        if isinstance(document, dict):
+            value = document.get("subject_sha256")
+    else:
+        matches = re.findall(
+            r"(?m)^subject_sha256:\s*`?([A-F0-9]{64})`?\s*$", raw
+        )
+        if len(matches) == 1:
+            value = matches[0]
+    return (
+        value
+        if isinstance(value, str) and re.fullmatch(r"[A-F0-9]{64}", value)
+        else None
+    )
+
+
+def receipt_output_path_is_staging(
+    output_path: str, *, workspace_root: Path | None = None
+) -> bool:
+    """Reject staging paths after case-folded, junction-aware normalization."""
+    root = workspace_root or ROOT
+    try:
+        candidate = (root / Path(output_path)).resolve()
+    except (OSError, RuntimeError, ValueError):
+        return True
+    candidate_key = os.path.normcase(str(candidate))
+    for staging_root in (
+        root / "data" / "nomenclature" / "staging",
+        root / "data" / "editorial" / "staging",
+        root / "build" / "staging",
+    ):
+        staging_key = os.path.normcase(str(staging_root.resolve()))
+        if candidate_key == staging_key or candidate_key.startswith(
+            staging_key + os.sep
+        ):
+            return True
+    return False
+
+
+class ReceiptValidationDriftError(RuntimeError):
+    """A read-only receipt-validation scope no longer has fixed inputs."""
+
+
+class _ReceiptValidationContext:
+    def __init__(self) -> None:
+        self.owner = threading.get_ident()
+        self.active = True
+        self.results: dict[tuple[Path, Path], dict[str, Any]] = {}
+        self.locks: dict[Path, tuple[Path, str | None]] = {}
+        self.failure: str | None = None
+
+    def reject(self, message: str) -> None:
+        self.failure = message
+        raise ReceiptValidationDriftError(message)
+
+    def observe(self, path: Path, digest: str | None, *, resolved: Path | None = None) -> None:
+        path = path.absolute()
+        binding = (resolved or path.resolve(), digest)
+        if path in self.locks and self.locks[path] != binding:
+            self.reject(f"receipt input changed during read-only validation: {path}")
+        self.locks[path] = binding
+
+    def verify(self) -> None:
+        if self.failure:
+            raise ReceiptValidationDriftError(self.failure)
+        for path, (resolved, expected) in self.locks.items():
+            try:
+                if path.resolve() != resolved:
+                    self.reject(f"receipt input path changed during read-only validation: {path}")
+                try:
+                    actual = _sha256_bytes(path.read_bytes())
+                except FileNotFoundError:
+                    actual = None
+                if actual != expected:
+                    self.reject(f"receipt input bytes changed during read-only validation: {path}")
+            except OSError as exc:
+                self.reject(f"cannot recheck receipt input {path}: {exc}")
+
+
+_RECEIPT_VALIDATION_CONTEXT: ContextVar[_ReceiptValidationContext | None] = ContextVar(
+    "receipt_validation_context", default=None
+)
+
+
+def _active_receipt_context() -> _ReceiptValidationContext | None:
+    scope = _RECEIPT_VALIDATION_CONTEXT.get()
+    return scope if scope is not None and scope.active and scope.owner == threading.get_ident() else None
+
+
+@contextmanager
+def receipt_validation_context():
+    """Reuse full receipt checks only in one synchronous, read-only call tree.
+
+    The outer exit rehashes every observed registry/output, including historical
+    outputs. Never surround installation or any other input-changing operation.
+    """
+    if _active_receipt_context() is not None:
+        yield
+        return
+    scope = _ReceiptValidationContext()
+    token = _RECEIPT_VALIDATION_CONTEXT.set(scope)
+    try:
+        yield
+        scope.verify()
+    finally:
+        scope.active = False
+        scope.results.clear()
+        scope.locks.clear()
+        _RECEIPT_VALIDATION_CONTEXT.reset(token)
+
+
+def validate_task_receipts(
+    receipt_path: Path | None = None,
+    *,
+    workspace_root: Path | None = None,
+) -> dict[str, Any]:
+    """Run the full validator, or reuse its private fixed-input scope result."""
+    scope = _active_receipt_context()
+    if scope is None:
+        return _validate_task_receipts_uncached(receipt_path, workspace_root=workspace_root)
+    root = workspace_root or ROOT
+    path = receipt_path or (root / "data" / "governance" / "task-receipts.tsv")
+    key = (root.resolve(), path.absolute())
+    if key not in scope.results:
+        scope.results[key] = _validate_task_receipts_uncached(path, workspace_root=root)
+    # No caller can modify the private validated result used by another consumer.
+    return copy.deepcopy(scope.results[key])
+
+
+def validate_selected_task_receipts(
+    receipt_ids: Iterable[str],
+    receipt_path: Path | None = None,
+    *,
+    workspace_root: Path | None = None,
+    byte_reader: Callable[[str], bytes] | None = None,
+) -> dict[str, Any]:
+    """Check all registry structure, but read only explicitly selected outputs.
+
+    This is not full-registry output validation. The report names its exact
+    byte-validation coverage; receipt consumers must reject uncovered IDs.
+    Selection is not cached and never grants acceptance by itself.
+    An explicit byte_reader receives project-relative logical paths for the
+    registry and selected dossiers. It is the sole byte source, not a fallback;
+    its owner must recheck the frozen bindings before exposing the result.
+    """
+    if isinstance(receipt_ids, (str, bytes)):
+        raise ValueError("selected receipt IDs must be a collection, not a string")
+    if byte_reader is not None and not callable(byte_reader):
+        raise ValueError("selected receipt byte_reader must be callable")
+    selected = tuple(receipt_ids)
+    if any(not isinstance(value, str) or not re.fullmatch(r"RCP-[0-9]{8}-[0-9]{4}", value)
+           for value in selected):
+        raise ValueError("selected receipt IDs must be canonical receipt IDs")
+    return _validate_task_receipts_uncached(
+        receipt_path, workspace_root=workspace_root,
+        selected_receipt_ids=frozenset(selected),
+        byte_reader=byte_reader,
+    )
+
+
+def _validate_task_receipts_uncached(
+    receipt_path: Path | None = None,
+    *,
+    workspace_root: Path | None = None,
+    selected_receipt_ids: frozenset[str] | None = None,
+    byte_reader: Callable[[str], bytes] | None = None,
+) -> dict[str, Any]:
+    """Validate Codex production -> counter-review -> adjudication receipts."""
+    root = workspace_root or ROOT
+    path = receipt_path or (root / "data" / "governance" / "task-receipts.tsv")
+    # Frozen logical paths are not live files. Their owner verifies the chosen
+    # physical bindings; do not add old paths to a surrounding live-read scope.
+    scope = _active_receipt_context() if byte_reader is None else None
+    errors: list[str] = []
+    validated_outputs: set[str] = set()
+    registry_sha256: str | None = None
+
+    def resolve_input(candidate: Path) -> Path:
+        return candidate.resolve() if byte_reader is None else Path(os.path.abspath(candidate))
+
+    def read_bound(candidate: Path) -> bytes:
+        relative = resolve_input(candidate).relative_to(root.resolve()).as_posix()
+        raw = byte_reader(relative)
+        if not isinstance(raw, bytes):
+            raise ValueError("selected receipt byte_reader must return bytes")
+        return raw
+
+    def report(result: dict[str, Any]) -> dict[str, Any]:
+        if selected_receipt_ids is not None:
+            result["output_scope"] = "selected"
+            result["validated_output_receipt_ids"] = sorted(validated_outputs)
+            result["registry_sha256"] = registry_sha256
+        return result
+
+    try:
+        if scope is None and selected_receipt_ids is None and byte_reader is None:
+            with path.open("r", encoding="utf-8", newline="") as handle:
+                raw_rows = list(csv.reader(handle, delimiter="\t"))
+        else:
+            resolved = resolve_input(path)
+            raw_registry = path.read_bytes() if byte_reader is None else read_bound(path)
+            registry_sha256 = _sha256_bytes(raw_registry)
+            if scope is not None:
+                scope.observe(path, registry_sha256, resolved=resolved)
+            raw_rows = list(csv.reader(io.StringIO(raw_registry.decode("utf-8"), newline=""), delimiter="\t"))
+    except FileNotFoundError:
+        if scope is not None:
+            scope.observe(path, None)
+        return report({
+            "valid": False,
+            "receipt_count": 0,
+            "accepted_chains": 0,
+            "by_id": {},
+            "errors": [f"required Codex task receipt registry is missing: {path}"],
+        })
+    if not raw_rows or tuple(raw_rows[0]) != TASK_RECEIPT_HEADER:
+        return report({
+            "valid": False,
+            "receipt_count": 0,
+            "accepted_chains": 0,
+            "by_id": {},
+            "errors": [f"{path.name}: header must be {list(TASK_RECEIPT_HEADER)}"],
+        })
+    by_id: dict[str, dict[str, Any]] = {}
+    output_owners: dict[str, str] = {}
+    dossier_reads: dict[Path, tuple[str | None, str | None]] = {}
+
+    def read_dossier_once(output_path: Path) -> tuple[str | None, str | None]:
+        # This cache belongs only to this validation call. Hash, readability,
+        # and subject parsing must describe the same bytes, even if a file
+        # changes after that read; the next validation always reads it anew.
+        if output_path not in dossier_reads:
+            actual_hash = None
+            readable_text = None
+            raw = None
+            if byte_reader is not None:
+                try:
+                    raw = read_bound(output_path)
+                except FileNotFoundError:
+                    pass
+            elif output_path.exists():
+                raw = output_path.read_bytes()
+            if raw is not None:
+                actual_hash = _sha256_bytes(raw)
+                try:
+                    readable_text = raw.decode("utf-8")
+                except UnicodeDecodeError:
+                    pass
+                else:
+                    # Match Path.read_text's universal-newline handling.
+                    readable_text = readable_text.replace("\r\n", "\n").replace("\r", "\n")
+            dossier_reads[output_path] = (actual_hash, readable_text)
+            if scope is not None:
+                scope.observe(output_path, actual_hash)
+        return dossier_reads[output_path]
+
+    validation_now = datetime.now(timezone.utc)
+    maximum_clock_skew = timedelta(minutes=5)
+    for row_number, values in enumerate(raw_rows[1:], start=2):
+        prefix = f"{path.name}:{row_number}"
+        if len(values) != len(TASK_RECEIPT_HEADER):
+            errors.append(f"{prefix}: expected {len(TASK_RECEIPT_HEADER)} fields")
+            continue
+        row: dict[str, Any] = dict(
+            zip(TASK_RECEIPT_HEADER, values, strict=True)
+        )
+        receipt_id = row["receipt_id"]
+        row_error_start = len(errors)
+        check_output = selected_receipt_ids is None or receipt_id in selected_receipt_ids
+        selected_subject_path: Path | None = None
+        if not re.fullmatch(r"RCP-[0-9]{8}-[0-9]{4}", receipt_id):
+            errors.append(f"{prefix}: invalid receipt_id {receipt_id!r}")
+        elif receipt_id in by_id:
+            errors.append(f"{prefix}: duplicate receipt_id {receipt_id}")
+        by_id[receipt_id] = row
+        if not is_canonical_codex_task_id(row["task_id"]):
+            errors.append(
+                f"{prefix}: task_id must be a canonical /root Codex task path "
+                "or lowercase UUID"
+            )
+        if row["role"] not in TASK_RECEIPT_ROLES:
+            errors.append(f"{prefix}: invalid role {row['role']!r}")
+        if not re.fullmatch(r"M[0-7]", row["stage"]):
+            errors.append(f"{prefix}: stage must be a canonical milestone ID M0-M7")
+        if not row["scope_id"].strip():
+            errors.append(f"{prefix}: scope_id is required")
+        for field_name in ("input_sha256", "output_sha256"):
+            if not re.fullmatch(r"[A-F0-9]{64}", row[field_name]):
+                errors.append(f"{prefix}: invalid {field_name}")
+        output_value = row["output_path"]
+        path_error_start = len(errors)
+        if (
+            not output_value
+            or "\\" in output_value
+            or Path(output_value).is_absolute()
+        ):
+            errors.append(f"{prefix}: output_path must be workspace-relative")
+        else:
+            output_path = resolve_input(root / output_value)
+            try:
+                output_path.relative_to(root.resolve())
+            except ValueError:
+                errors.append(f"{prefix}: output_path escapes the workspace")
+            else:
+                if output_path.suffix.lower() not in {".md", ".json"}:
+                    errors.append(f"{prefix}: output_path must be a readable dossier")
+                relative_output = output_path.relative_to(root.resolve()).as_posix()
+                if not relative_output.startswith(("data/", "docs/")):
+                    errors.append(
+                        f"{prefix}: output dossier must be under data/ or docs/"
+                    )
+                if output_path == resolve_input(path):
+                    errors.append(f"{prefix}: receipt registry cannot be its own output")
+                prior_owner = output_owners.get(relative_output)
+                if prior_owner is not None and prior_owner != receipt_id:
+                    errors.append(
+                        f"{prefix}: output_path is already owned by receipt {prior_owner}"
+                    )
+                output_owners[relative_output] = receipt_id
+                if check_output and (selected_receipt_ids is None or len(errors) == path_error_start):
+                    selected_subject_path = output_path
+                    actual_hash, readable_text = read_dossier_once(output_path)
+                    if scope is not None:
+                        scope.observe(root / output_value, actual_hash, resolved=output_path)
+                    if actual_hash != row["output_sha256"]:
+                        errors.append(f"{prefix}: output dossier is missing or has drifted")
+                    if actual_hash is not None:
+                        if readable_text is None:
+                            errors.append(
+                                f"{prefix}: output dossier must be readable UTF-8"
+                            )
+                        elif not readable_text.strip():
+                            errors.append(f"{prefix}: output dossier must not be empty")
+        if row["context_policy"] not in TASK_RECEIPT_CONTEXT_POLICIES:
+            errors.append(
+                f"{prefix}: invalid context_policy {row['context_policy']!r}"
+            )
+        if row["status"] not in TASK_RECEIPT_STATUSES:
+            errors.append(f"{prefix}: invalid status {row['status']!r}")
+        if not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z",
+            row["created_at"],
+        ):
+            errors.append(f"{prefix}: created_at must be UTC RFC-3339 with seconds")
+        else:
+            created_at = _parse_timezone_aware_iso8601(row["created_at"])
+            if created_at is None:
+                errors.append(f"{prefix}: created_at is not a real UTC timestamp")
+            else:
+                row["_created_at_datetime"] = created_at
+                if created_at > validation_now + maximum_clock_skew:
+                    errors.append(f"{prefix}: created_at is implausibly in the future")
+        role = row["role"]
+        if role == "producer" and check_output:
+            subject_path = (
+                resolve_input(root / output_value)
+                if output_value and not Path(output_value).is_absolute()
+                else None
+            )
+            if selected_receipt_ids is not None:
+                subject_path = selected_subject_path
+            subject_digest = None
+            if subject_path is not None:
+                try:
+                    _, subject_text = read_dossier_once(subject_path)
+                except OSError:
+                    subject_text = None
+                if subject_text is not None:
+                    subject_digest = _parse_dossier_subject_sha256(
+                        subject_text, suffix=subject_path.suffix
+                    )
+            if subject_digest is None:
+                errors.append(
+                    f"{prefix}: producer dossier must declare exactly one subject_sha256"
+                )
+            row["_subject_sha256"] = subject_digest or ""
+        if role == "producer":
+            if row["review_of_receipt_id"]:
+                errors.append(f"{prefix}: producer cannot review another receipt")
+            # A bounded producer may receive controlled inputs without the
+            # dispatcher's conversation. Preserve that actual context instead
+            # of forcing a false full-context declaration into its receipt.
+            if row["context_policy"] not in {"full-context", "isolated-context"}:
+                errors.append(f"{prefix}: producer must use full or isolated context")
+            if row["status"] not in {"completed", "superseded", "stale"}:
+                errors.append(f"{prefix}: invalid producer status")
+        elif role == "counter-reviewer":
+            if not row["review_of_receipt_id"]:
+                errors.append(
+                    f"{prefix}: counter-reviewer must name the producer receipt"
+                )
+            # Independence is proven by task identity and the hash-locked edge.
+            # The declared context policy records actual context, not a prose test.
+            if row["context_policy"] not in TASK_RECEIPT_CONTEXT_POLICIES:
+                errors.append(f"{prefix}: counter-review has invalid context policy")
+            if row["status"] not in {"completed", "superseded", "stale"}:
+                errors.append(f"{prefix}: invalid counter-reviewer status")
+        elif role == "adjudicator":
+            if not row["review_of_receipt_id"]:
+                errors.append(
+                    f"{prefix}: adjudicator must name the counter-review receipt"
+                )
+            if row["context_policy"] != "full-context":
+                errors.append(f"{prefix}: adjudicator must reconcile with full-context")
+            if row["status"] not in {
+                "accepted",
+                "rework-required",
+                "unresolved",
+                "superseded",
+                "stale",
+            }:
+                errors.append(f"{prefix}: invalid adjudicator status")
+        if check_output and len(errors) == row_error_start:
+            validated_outputs.add(receipt_id)
+    children_by_parent: defaultdict[str, list[str]] = defaultdict(list)
+    for receipt_id, row in by_id.items():
+        parent_id = row["review_of_receipt_id"]
+        if not parent_id:
+            continue
+        children_by_parent[parent_id].append(receipt_id)
+        parent = by_id.get(parent_id)
+        if parent is None:
+            errors.append(f"{path.name}: {receipt_id} reviews unknown {parent_id}")
+            continue
+        expected_parent_role = (
+            "producer" if row["role"] == "counter-reviewer" else "counter-reviewer"
+        )
+        if parent["role"] != expected_parent_role:
+            errors.append(f"{path.name}: {receipt_id} reviews the wrong role")
+        if (row["stage"], row["scope_id"]) != (
+            parent["stage"],
+            parent["scope_id"],
+        ):
+            errors.append(f"{path.name}: {receipt_id} changes stage or scope")
+        if row["input_sha256"] != parent["output_sha256"]:
+            errors.append(f"{path.name}: {receipt_id} input hash breaks the chain")
+        child_created_at = row.get("_created_at_datetime")
+        parent_created_at = parent.get("_created_at_datetime")
+        if (
+            isinstance(child_created_at, datetime)
+            and isinstance(parent_created_at, datetime)
+            and child_created_at < parent_created_at
+        ):
+            errors.append(
+                f"{path.name}: {receipt_id} predates upstream receipt {parent_id}"
+            )
+        lifecycle_statuses = {"stale", "superseded"}
+        if (
+            row["status"] in lifecycle_statuses
+            or parent["status"] in lifecycle_statuses
+        ) and row["status"] != parent["status"]:
+            errors.append(
+                f"{path.name}: lifecycle status must agree across receipt edge "
+                f"{parent_id} -> {receipt_id}"
+            )
+        # Registry edge + input hash bind the exact upstream bytes; free prose is
+        # not parsed for receipt IDs, lifecycle words, or adjudication language.
+    for parent_id, child_ids in sorted(children_by_parent.items()):
+        if len(child_ids) > 1:
+            errors.append(
+                f"{path.name}: {parent_id} has multiple downstream review children "
+                f"{child_ids}; rework requires a new producer and a new chain"
+            )
+    accepted_chains = sum(
+        row["role"] == "adjudicator" and row["status"] == "accepted"
+        for row in by_id.values()
+    )
+    if selected_receipt_ids is not None:
+        for receipt_id in sorted(selected_receipt_ids - by_id.keys()):
+            errors.append(f"{path.name}: selected receipt ID is unknown: {receipt_id}")
+    return report({
+        "valid": not errors,
+        "receipt_count": len(by_id),
+        "accepted_chains": accepted_chains,
+        "by_id": by_id,
+        "errors": errors,
+    })
+
+
+def _uncovered_receipt_outputs(receipts: dict[str, Any], receipt_ids: Iterable[str]) -> list[str]:
+    """A scoped report cannot stand in for verification of other dossiers."""
+    if receipts.get("output_scope") != "selected":
+        return []
+    if not receipts.get("valid"):
+        return ["selected receipt validation is invalid"]
+    covered = set(receipts.get("validated_output_receipt_ids", ()))
+    missing = sorted(set(receipt_ids) - covered)
+    return ["receipt outputs were not validated in this selection: " + ", ".join(missing)] if missing else []
+
+
+def validate_receipt_chain(
+    receipts: dict[str, Any],
+    *,
+    producer_receipt_id: str,
+    review_receipt_id: str,
+    adjudication_receipt_id: str,
+    stage: str,
+    scope_id: str,
+    dossier_path: str,
+    adjudication_status: str = "accepted",
+    subject_sha256: str | None = None,
+) -> list[str]:
+    """Return chain errors without pretending to evaluate literary judgment."""
+    errors: list[str] = []
+    if not receipts.get("valid"):
+        return ["task receipt registry is invalid"]
+    by_id = receipts.get("by_id", {})
+    ids = (producer_receipt_id, review_receipt_id, adjudication_receipt_id)
+    if not all(isinstance(value, str) and value for value in ids):
+        return ["producer, counter-review, and adjudication receipts are required"]
+    coverage_errors = _uncovered_receipt_outputs(receipts, ids)
+    if coverage_errors:
+        return coverage_errors
+    rows = [by_id.get(value) for value in ids]
+    if any(row is None for row in rows):
+        return ["one or more task receipt IDs are unknown"]
+    producer, reviewer, adjudicator = rows
+    assert producer is not None and reviewer is not None and adjudicator is not None
+    if [producer["role"], reviewer["role"], adjudicator["role"]] != [
+        "producer",
+        "counter-reviewer",
+        "adjudicator",
+    ]:
+        errors.append("receipt roles must be producer -> counter-reviewer -> adjudicator")
+    if len({producer["task_id"], reviewer["task_id"], adjudicator["task_id"]}) != 3:
+        errors.append(
+            "production, counter-review, and adjudication require distinct Codex tasks"
+        )
+    if any(row["stage"] != stage or row["scope_id"] != scope_id for row in rows):
+        errors.append("receipt chain stage or scope does not match the governed artifact")
+    if reviewer["review_of_receipt_id"] != producer_receipt_id:
+        errors.append("counter-review receipt does not review the producer receipt")
+    if adjudicator["review_of_receipt_id"] != review_receipt_id:
+        errors.append("adjudication receipt does not review the counter-review receipt")
+    if producer["status"] != "completed" or reviewer["status"] != "completed":
+        errors.append("producer and counter-review receipts must be completed")
+    if adjudicator["status"] != adjudication_status:
+        errors.append(
+            f"adjudicator disposition must be {adjudication_status}, "
+            f"not {adjudicator['status']}"
+        )
+    if len(
+        {producer["output_path"], reviewer["output_path"], adjudicator["output_path"]}
+    ) != 3:
+        errors.append("production, counter-review, and adjudication outputs must be distinct")
+    if producer["output_path"] != dossier_path:
+        errors.append("dossier_path must identify the producer's literary dossier")
+    if subject_sha256 is not None and producer.get("_subject_sha256") != subject_sha256:
+        errors.append("producer dossier subject_sha256 does not match the governed payload")
+    return errors
+
+
+def validate_producer_receipt(
+    receipts: dict[str, Any],
+    *,
+    producer_receipt_id: str,
+    stage: str,
+    scope_id: str,
+    dossier_path: str,
+    subject_sha256: str | None = None,
+) -> list[str]:
+    coverage_errors = _uncovered_receipt_outputs(receipts, (producer_receipt_id,))
+    if coverage_errors:
+        return coverage_errors
+    row = receipts.get("by_id", {}).get(producer_receipt_id)
+    if row is None:
+        return ["producer receipt is missing or unknown"]
+    errors: list[str] = []
+    if row["role"] != "producer" or row["status"] != "completed":
+        errors.append("producer receipt is not a completed production task")
+    if row["stage"] != stage or row["scope_id"] != scope_id:
+        errors.append("producer receipt stage or scope does not match")
+    if row["output_path"] != dossier_path:
+        errors.append("dossier_path must identify the producer's output")
+    if subject_sha256 is not None and row.get("_subject_sha256") != subject_sha256:
+        errors.append("producer dossier subject_sha256 does not match the governed payload")
+    return errors
+
+
+def validate_task_receipt_role(
+    receipts: dict[str, Any],
+    *,
+    receipt_id: str,
+    role: str,
+    stage: str,
+    scope_id: str,
+    allowed_statuses: set[str],
+) -> list[str]:
+    """Validate a single receipt reference without treating it as acceptance."""
+    coverage_errors = _uncovered_receipt_outputs(receipts, (receipt_id,))
+    if coverage_errors:
+        return coverage_errors
+    row = receipts.get("by_id", {}).get(receipt_id)
+    if row is None:
+        return ["task receipt is missing or unknown"]
+    errors: list[str] = []
+    if row["role"] != role:
+        errors.append(f"task receipt must have role {role}")
+    if row["status"] not in allowed_statuses:
+        errors.append(
+            "task receipt status must be one of " + ", ".join(sorted(allowed_statuses))
+        )
+    if row["stage"] != stage or row["scope_id"] != scope_id:
+        errors.append("task receipt stage or scope does not match")
+    return errors
+
+
+def validate_adjudication_receipt(
+    receipts: dict[str, Any],
+    *,
+    adjudication_receipt_id: str,
+    stage: str,
+    scope_id: str,
+    subject_sha256: str | None = None,
+) -> list[str]:
+    """Resolve and validate the full chain behind one accepted adjudication ID."""
+    by_id = receipts.get("by_id", {})
+    adjudicator = by_id.get(adjudication_receipt_id)
+    if adjudicator is None:
+        return ["adjudication receipt is missing or unknown"]
+    review_receipt_id = adjudicator.get("review_of_receipt_id", "")
+    reviewer = by_id.get(review_receipt_id)
+    if reviewer is None:
+        return ["adjudication receipt does not resolve to a counter-review receipt"]
+    producer_receipt_id = reviewer.get("review_of_receipt_id", "")
+    producer = by_id.get(producer_receipt_id)
+    if producer is None:
+        return ["counter-review receipt does not resolve to a producer receipt"]
+    return validate_receipt_chain(
+        receipts,
+        producer_receipt_id=producer_receipt_id,
+        review_receipt_id=review_receipt_id,
+        adjudication_receipt_id=adjudication_receipt_id,
+        stage=stage,
+        scope_id=scope_id,
+        dossier_path=producer.get("output_path", ""),
+        subject_sha256=subject_sha256,
+    )
+
+
+def resolve_accepted_receipt_scope(
+    receipts: dict[str, Any],
+    *,
+    stage: str,
+    scope_id: str,
+    subject_sha256: str | None = None,
+) -> dict[str, Any]:
+    """Resolve the one current accepted chain for a milestone scope."""
+    candidates = [
+        receipt_id
+        for receipt_id, row in receipts.get("by_id", {}).items()
+        if row.get("role") == "adjudicator"
+        and row.get("status") == "accepted"
+        and row.get("stage") == stage
+        and row.get("scope_id") == scope_id
+    ]
+    errors: list[str] = []
+    if len(candidates) != 1:
+        errors.append(
+            f"expected exactly one accepted adjudication for {stage}/{scope_id}, "
+            f"found {len(candidates)}"
+        )
+    elif receipts.get("valid"):
+        errors.extend(
+            validate_adjudication_receipt(
+                receipts,
+                adjudication_receipt_id=candidates[0],
+                stage=stage,
+                scope_id=scope_id,
+                subject_sha256=subject_sha256,
+            )
+        )
+    else:
+        errors.append("task receipt registry is invalid")
+    return {
+        "valid": not errors,
+        "adjudication_receipt_id": candidates[0] if len(candidates) == 1 else None,
+        "errors": errors,
+    }
+
+
+def validate_codex_artifact_receipts(
+    document: dict[str, Any],
+    receipts: dict[str, Any],
+    *,
+    stage: str,
+    scope_id: str,
+    producer_required: bool = False,
+    review_required: bool = False,
+    acceptance_required: bool = False,
+    validate_references: bool = True,
+    subject_sha256: str | None = None,
+) -> dict[str, Any]:
+    """Validate receipt references without evaluating the literary artifact."""
+    errors: list[str] = []
+    receipt_ids: dict[str, str] = {}
+    roles = {
+        "producer_receipt_id": "producer",
+        "review_receipt_id": "counter-reviewer",
+        "adjudication_receipt_id": "adjudicator",
+    }
+    for field_name in roles:
+        value = document.get(field_name)
+        if value is None:
+            receipt_ids[field_name] = ""
+        elif not isinstance(value, str):
+            errors.append(f"{field_name} must be null or a Codex receipt ID")
+            receipt_ids[field_name] = ""
+        else:
+            normalized = value.strip()
+            receipt_ids[field_name] = normalized
+            if value != normalized:
+                errors.append(f"{field_name} must not contain surrounding whitespace")
+            if not re.fullmatch(r"RCP-[0-9]{8}-[0-9]{4}", normalized):
+                errors.append(f"{field_name} must match RCP-YYYYMMDD-NNNN")
+
+    dossier_value = document.get("dossier_path")
+    if dossier_value is None:
+        dossier_path = ""
+    elif not isinstance(dossier_value, str):
+        errors.append("dossier_path must be null or a repository-relative path")
+        dossier_path = ""
+    else:
+        dossier_path = dossier_value.strip()
+        if dossier_value != dossier_path:
+            errors.append("dossier_path must not contain surrounding whitespace")
+        if not re.fullmatch(r"(?:data|docs)/.+", dossier_path):
+            errors.append("dossier_path must be a non-empty data/ or docs/ path")
+
+    producer_id = receipt_ids["producer_receipt_id"]
+    review_id = receipt_ids["review_receipt_id"]
+    adjudication_id = receipt_ids["adjudication_receipt_id"]
+    if (review_id or adjudication_id) and not producer_id:
+        errors.append("downstream receipts require producer_receipt_id")
+    if adjudication_id and not review_id:
+        errors.append("adjudication_receipt_id requires review_receipt_id")
+    if (producer_id or review_id or adjudication_id) and not dossier_path:
+        errors.append("receipt references require dossier_path")
+    if dossier_path and not producer_id:
+        errors.append("dossier_path requires producer_receipt_id")
+
+    if producer_required and not producer_id:
+        errors.append("producer_receipt_id is required at this workflow stage")
+    if review_required and not review_id:
+        errors.append("review_receipt_id is required at this workflow stage")
+    if acceptance_required and not adjudication_id:
+        errors.append("adjudication_receipt_id is required for acceptance")
+
+    if validate_references and not acceptance_required and producer_id and dossier_path:
+        errors.extend(
+            validate_producer_receipt(
+                receipts,
+                producer_receipt_id=producer_id,
+                stage=stage,
+                scope_id=scope_id,
+                dossier_path=dossier_path,
+                subject_sha256=subject_sha256,
+            )
+        )
+    if validate_references and not acceptance_required and review_id:
+        errors.extend(
+            validate_task_receipt_role(
+                receipts,
+                receipt_id=review_id,
+                role="counter-reviewer",
+                stage=stage,
+                scope_id=scope_id,
+                allowed_statuses={"completed"},
+            )
+        )
+        review_row = receipts.get("by_id", {}).get(review_id)
+        if review_row is not None and review_row.get("review_of_receipt_id") != producer_id:
+            errors.append("review_receipt_id does not review producer_receipt_id")
+    if validate_references and adjudication_id and not acceptance_required:
+        errors.extend(
+            validate_task_receipt_role(
+                receipts,
+                receipt_id=adjudication_id,
+                role="adjudicator",
+                stage=stage,
+                scope_id=scope_id,
+                allowed_statuses={"accepted", "rework-required", "unresolved"},
+            )
+        )
+        adjudication_row = receipts.get("by_id", {}).get(adjudication_id)
+        if (
+            adjudication_row is not None
+            and adjudication_row.get("review_of_receipt_id") != review_id
+        ):
+            errors.append("adjudication_receipt_id does not review review_receipt_id")
+
+    chain_errors: list[str] = []
+    if acceptance_required:
+        chain_errors = validate_receipt_chain(
+            receipts,
+            producer_receipt_id=producer_id,
+            review_receipt_id=review_id,
+            adjudication_receipt_id=adjudication_id,
+            stage=stage,
+            scope_id=scope_id,
+            dossier_path=dossier_path,
+            subject_sha256=subject_sha256,
+        )
+        errors.extend(chain_errors)
+    return {
+        "valid": not errors,
+        "producer_receipt_present": bool(producer_id),
+        "review_receipt_present": bool(review_id),
+        "adjudication_receipt_present": bool(adjudication_id),
+        "receipt_chain_accepted": bool(
+            acceptance_required
+            and receipts.get("valid")
+            and not chain_errors
+            and not errors
+        ),
+        "errors": errors,
+    }

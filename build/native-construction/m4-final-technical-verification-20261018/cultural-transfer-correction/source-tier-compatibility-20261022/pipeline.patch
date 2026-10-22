@@ -1,0 +1,15 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -11685,6 +11685,12 @@
+                     ),
+                 }
+                 tier_contract = tier_contracts.get(source_row["tier"])
++                # Scholarly journal references need not assert verified peer review.
++                # This metadata combination alone approves no claim or rendering.
++                if (source_row["tier"], source_row["source_kind"]) == (
++                    "authoritative-reference", "journal-article"
++                ):
++                    tier_contract = ({"journal-article"}, {"scholarly"})
+                 if tier_contract and (
+                     source_row["source_kind"] not in tier_contract[0]
+                     or source_row["authority_level"] not in tier_contract[1]

@@ -1,0 +1,37 @@
+test_all_type_combinations_add_exactly_one_and_remove_none (__main__.MetadataChecks.test_all_type_combinations_add_exactly_one_and_remove_none) ... ok
+test_language_dates_required_fields_and_shape_stay_strict (__main__.MetadataChecks.test_language_dates_required_fields_and_shape_stay_strict) ... ok
+test_three_actual_rows_are_unchanged_and_only_old_type_error_is_removed (__main__.MetadataChecks.test_three_actual_rows_are_unchanged_and_only_old_type_error_is_removed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.372s
+
+OK
+test_header_only_templates_are_valid_but_incomplete (private_source_tier_nomenclature_tests.NomenclatureTests.test_header_only_templates_are_valid_but_incomplete) ... FAIL
+test_research_source_registry_has_an_exact_schema (private_source_tier_nomenclature_tests.NomenclatureTests.test_research_source_registry_has_an_exact_schema) ... ok
+test_chinese_scripture_edition_is_an_honest_primary_source_kind (private_source_tier_nomenclature_tests.NomenclatureTests.test_chinese_scripture_edition_is_an_honest_primary_source_kind) ... ok
+test_supported_m2_claim_rejects_an_english_language_source (private_source_tier_nomenclature_tests.NomenclatureTests.test_supported_m2_claim_rejects_an_english_language_source) ... ok
+test_scholarly_journal_reference_need_not_assert_peer_review (private_source_tier_nomenclature_tests.NomenclatureTests.test_scholarly_journal_reference_need_not_assert_peer_review) ... FAIL
+test_scholarly_journal_reference_does_not_relax_authority_or_scripture (private_source_tier_nomenclature_tests.NomenclatureTests.test_scholarly_journal_reference_does_not_relax_authority_or_scripture) ... ok
+test_scholarly_journal_metadata_does_not_complete_literary_acceptance (private_source_tier_nomenclature_tests.NomenclatureTests.test_scholarly_journal_metadata_does_not_complete_literary_acceptance) ... ok
+
+======================================================================
+FAIL: test_header_only_templates_are_valid_but_incomplete (private_source_tier_nomenclature_tests.NomenclatureTests.test_header_only_templates_are_valid_but_incomplete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_nomenclature.py", line 957, in test_header_only_templates_are_valid_but_incomplete
+    self.assertTrue(report["valid"], report["errors"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['data/editorial/issues.tsv is missing']
+
+======================================================================
+FAIL: test_scholarly_journal_reference_need_not_assert_peer_review (private_source_tier_nomenclature_tests.NomenclatureTests.test_scholarly_journal_reference_need_not_assert_peer_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_nomenclature.py", line 2347, in test_scholarly_journal_reference_need_not_assert_peer_review
+    stage="M2",
+AssertionError: False is not true : ['data/editorial/issues.tsv is missing']
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.414s
+
+FAILED (failures=2)

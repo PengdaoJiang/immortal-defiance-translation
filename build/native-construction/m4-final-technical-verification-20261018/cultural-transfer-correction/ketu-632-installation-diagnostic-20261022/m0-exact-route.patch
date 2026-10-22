@@ -1,0 +1,16 @@
+--- a/scripts/m2_recovery_successor.py
++++ b/scripts/m2_recovery_successor.py
+@@ -334,11 +334,14 @@
+     # 01a14dea-b63e-7e11-863e-b2585949bc57 authorized cultural-transfer
+     # correction; the rules-v2 P/C/A locks the second exact successor.
+     # These are complete byte versions, not a waiver for arbitrary route edits.
++    # The 2026-10-22 authorized M5/resumption and portability successor retains
++    # its exact current bytes; do not restore either older AGENTS version.
+     return (
+         _legacy_sha256(dispatch) == "94026F6BECFB6150A1D9569C35EB06D28E7B05BB70D47D13F924BCD940012EB1"
+         and _legacy_sha256(live) in {
+             "F7BFAC6D768D1E8A4BB10FC0DE45C91FD0CC117682955C7961867C4B771B3D9A",
+             "68D65327F7B1600D34AFD80BA55469C57191C9C64DA4D8A28A92509F03A07E66",
++            "BA0C2ADEC5B97B7E117DE69FF13FD537B9F92A804ED4C5DFE3153928B8BDD930",
+         }
+     )
