@@ -1,0 +1,31 @@
+{
+  "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "status": "integrated-and-used-for-an-exact-historical-chain",
+  "completed_at_utc": "2026-10-22T08:48:41.1739844Z",
+  "local_commit": "a50c39dcbc19824e6520f704b7b486f45b825968",
+  "patch_sources": ["build/storage-cleanup-20261022/full-receipt-reader.patch", "build/storage-cleanup-20261022/public-receipt-reader.patch", "build/storage-cleanup-20261022/git-pinned-view.patch"],
+  "production_files": {
+    "scripts/novel_pipeline.py": "B10E9EC58FB69001788E4318DD661B70FA661CC805F8BB24D5DC8E4EDB1255B1",
+    "scripts/pipeline_governance.py": "977BD7ADA6441ECA1B5D4C67A7057B76C162853BD90D52A840170A5D68C8E454",
+    "scripts/editorial_delta.py": "38BCEE75A2FDEE4FF9F9AC238F844762760FAF56C93154996B22D4EC975D77BA"
+  },
+  "actual_production_regressions": {"full_reader": 9, "public_wrapper": 3, "git_reader": 8, "existing_governance": 36, "total": 56, "failures": 0, "errors": 0, "note": "Existing candidate test cases were run against the imported actual production functions/classes; four tests that only compare candidate patch text were not counted."},
+  "historical_archive": {
+    "registry_path": "data/governance/task-receipts.tsv",
+    "registry_sha256": "BD9ACB1A0BCA31DE2E5709D9EA1ED989DD4F200F4BA93B7A05BF8382E07BB409",
+    "receipt_ids": ["RCP-20261018-7231", "RCP-20261018-7232", "RCP-20261018-7233"],
+    "statuses_preserved": ["stale", "stale", "stale"],
+    "original_output_paths_and_hashes_preserved": true,
+    "commit_index_raw_byte_checks": {"selected_files": 8, "mismatches": 0},
+    "actual_consumer": "scripts.pipeline_governance.validate_selected_task_receipts, supplied the integrated GitPinnedEditorialView.read_bytes at the fixed full commit",
+    "locked_files_read": 4,
+    "selected_outputs_checked": 3,
+    "worktree_read_bytes_forbidden_during_readback": true,
+    "identical_to_live_selected_validation": true,
+    "errors": [],
+    "whole_registry_output_validation": false
+  },
+  "acceptance_changed": false,
+  "files_deleted_by_this_integration": 0,
+  "limits": "This is actual integration and a real historical readback, not permission to delete other receipt outputs. Unmigrated direct readers still require their physical paths. Current installation inputs and M5 drafts remain untouched. No new database, service, effective-view publication or remote operation was created."
+}
