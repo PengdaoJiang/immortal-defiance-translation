@@ -1,0 +1,134 @@
+{
+  "task_id": "/root/m4_bilingual_counter_astra",
+  "role": "producer",
+  "scope": "SU5P23、SU47P21、SU48P12、SU48P20、SU55P13局部中文；四条未编号校勘候选，一项保原及有界中文背景",
+  "checked_at": "2026-10-22T09:50:51Z",
+  "note": "直接准确输入身份与实际读域；不递归复制旧技术叶值。第五项沿同一未变manifest及控制文件增读。外源页面访问另记reading-scope，非本地快照hash。",
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "BA0C2ADEC5B97B7E117DE69FF13FD537B9F92A804ED4C5DFE3153928B8BDD930",
+      "read_scope": "完整规则阅读。"
+    },
+    {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "read_scope": "只核不可变baseline hash；小说正文未从此文件读取。"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204",
+      "read_scope": "113完整段及五目标完整对象；范围见reading-scope。"
+    },
+    {
+      "path": "data/editorial/patches.json",
+      "sha256": "EDEE72D5AE94D31E4DEF6242BD83AC677088E9AA59F22135D3B976ED4B653586",
+      "read_scope": "检查五目标行和全局expected是否适用；读取兼容补丁结构。"
+    },
+    {
+      "path": "data/editorial/typo-candidates.tsv",
+      "sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3",
+      "read_scope": "现行54条及五目标匹配核查。"
+    },
+    {
+      "path": "data/editorial/translation-issues.tsv",
+      "sha256": "CB2F53873C64FDA819DA239187C24CE1ACBDD43B1AC895B542AEE2E9762B52E5",
+      "read_scope": "现行仅表头，无数据条目。"
+    },
+    {
+      "path": "data/nomenclature/dossiers.tsv",
+      "sha256": "2DEB7578A9E7D375A167EC75B6088E0B31E54AEDD259AF4B8C92712251000464",
+      "read_scope": "初读旧导航后，冻结前实际重读NOM103/2029全部对应行；当前accepted M3指针已转至本锁已读的cultural两份生产稿。原有效对象内容/条件不变，不审无关行。"
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "sha256": "9A5F0B681DA551D98ED6E7163CFD1A0445F0F86913BEBACDC641E1D7554CE968",
+      "read_scope": "完整目标NOM103/2029行；无关显示行不产生本次结论。"
+    },
+    {
+      "path": "data/nomenclature/forms.tsv",
+      "sha256": "AA5A2C7EF4E87F1E62E8FD155F89575D59E01933189143B4A4E7D152CE965D3E",
+      "read_scope": "完整FORM266及其与NOM103关系。"
+    },
+    {
+      "path": "build/native-construction/m3-final-four-repairs-c-20261018/m5-opening-local-interfaces-20261022/producer-zh.md",
+      "sha256": "4DD43BF3B4E186C28639505C46B9908E395235F9AD5471A5229A404FE28DF6C7",
+      "read_scope": "适用王天水/王天山论证与SU5P23未决；未变既有阅读继承。"
+    },
+    {
+      "path": "build/native-construction/m4-bilingual-counter-20261018/m5-opening-local-interfaces-20261022/counter-review.md",
+      "sha256": "27F8E836D47C30880489D8846439D02172198F0684ED607FECC7A1C045551CFD",
+      "read_scope": "本人旧C对应姓名/关系和未决；旧判断未变继承，不作为新源修预批。"
+    },
+    {
+      "path": "build/native-construction/m4-final-adjudicator-20261018/m5-opening-local-interfaces-20261022/adjudication.md",
+      "sha256": "ADE71DE4AA4E82847E106BFBB35A47795238762D1CC3BA6434309456BEB1DD5C",
+      "read_scope": "真正A对应王天山/未决与源修边界；未变既裁继承。"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-ARTIFACTS.final-m2-20261015.producer.json",
+      "sha256": "0C9194CF957487F24C84B2248A481E1568044B101E0FF32A9D5358A9FAD2931F",
+      "read_scope": "NOM2029目标选择/完整reasoning_chain/实际用法元数据。"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-ARTIFACTS.cultural-20261022.producer.json",
+      "sha256": "875C17D1076845D150B0592C7BE22B54C8026C4C7BE845A6BED6BF210CCC8FC2",
+      "read_scope": "NOM2029相同目标/链有界核对；不预签安装。"
+    },
+    {
+      "path": "build/cli-construction/m3-resume-natural-producers-20261007-ay/job-03/artifact-naming.md",
+      "sha256": "5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6",
+      "read_scope": "第265完整适用行，八块、百丈/非弟子、黄龙所说祖师等条件。"
+    },
+    {
+      "path": "build/cli-construction/m3-three-local-and-artifacts-counters-20261007-br/job-04/review.md",
+      "sha256": "5F771756D05415414F04FC8072FC966793EEDC9B5033C5284966037DA9D3A72C",
+      "read_scope": "完整适用第十四批评审及其源范围；不重新审整器物包。"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-artifacts-20261007-complete/adjudication.md",
+      "sha256": "B97E6888523DBF6D60B1280D069FF2EB9371D8CF78C63A47F2FB42FD632A560B",
+      "read_scope": "责任/承接及适用器物处分和源修边界；未重读316项。"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-TECHNIQUES.final-m2-20261015.producer.json",
+      "sha256": "10A946DB255A489BAC8334CB99CDCFDED80B7C737D4F2E47302E163C3757CA54",
+      "read_scope": "NOM103目标选择/完整reasoning_chain/实际用法元数据。"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-TECHNIQUES.cultural-20261022.producer.json",
+      "sha256": "BAC782D78D10E8799ABC00A3136B3B6A200B8EBEAED87FABDB2492FFF1B37683",
+      "read_scope": "NOM103相同目标/链有界核对；不预签安装。"
+    },
+    {
+      "path": "build/cli-construction/m3-techniques-cultural-producers-20261007-bl/job-01/producer.md",
+      "sha256": "81529D7AA4A5B6E9F7928485E5697B39F1DAE17F2A0788B5AA1EE4BA5E921685",
+      "read_scope": "第33完整适用段及近邻，气/意两层。"
+    },
+    {
+      "path": "build/cli-construction/m3-local-final-and-long-resume-20261007-bz/job-03/selections.tsv",
+      "sha256": "8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92",
+      "read_scope": "第9完整NOM103选择与用途。"
+    },
+    {
+      "path": "build/cli-construction/m3-techniques-changzun-counters-20261007-cg/job-01/item-review.tsv",
+      "sha256": "F50942681BA0BCAE539634520E817D5D45289CE0D4C6A5D0E77C7CF29E2D7115",
+      "read_scope": "第9完整NOM103独立反审。"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-techniques-20261011-delegated-final/adjudication.md",
+      "sha256": "7C4313198B3431E229A969D097ACF803B271142E86B1464A3F6D2D323D5AE2D6",
+      "read_scope": "责任/继承及G1完整适用处分；非445项新全文阅读。"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-techniques-20261011-delegated-final/dispositions.tsv",
+      "sha256": "12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F",
+      "read_scope": "第9 NOM103和第522 FORM266完整处分。"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-TECHNIQUES.final-20261013/actual-use-current.jsonl",
+      "sha256": "BF96F844707F2CE21718020A26877FEEAEE38C328E62739B3842D6FB9BC2B327",
+      "read_scope": "两条完整实际用法载体，source_key见reading-scope。"
+    }
+  ]
+}
