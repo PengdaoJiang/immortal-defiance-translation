@@ -1,0 +1,31 @@
+{
+  "scope": "negative-only invalid historical chain/current A fixtures",
+  "negatives": [
+    {
+      "case": "historical-M2-A-not-accepted",
+      "rejected": true,
+      "error": "Accepted successor requires one exact current chain: M2/PROJECT"
+    },
+    {
+      "case": "historical-M2-identities-collide",
+      "rejected": true,
+      "error": "Accepted successor requires one exact current chain: M2/PROJECT"
+    },
+    {
+      "case": "historical-M3-receipt-immutability",
+      "rejected": true,
+      "error": "M3 M2-input inheritance requires the exact unchanged old package chain"
+    },
+    {
+      "case": "statement-missing-current-A:TECHNIQUES",
+      "rejected": true,
+      "error": "current statement requires this exact actual accepted M3 P/C/A"
+    },
+    {
+      "case": "statement-missing-current-A:ARTIFACTS",
+      "rejected": true,
+      "error": "current statement requires this exact actual accepted M3 P/C/A"
+    }
+  ],
+  "all_rejected": true
+}

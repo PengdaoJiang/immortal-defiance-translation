@@ -9093,25 +9093,51 @@ def _m3_locked_package_predecessor_context(
             or confirmation.get("context_policy") != producer_receipt.get("context_policy")
             or confirmation.get("context_policy") not in {"full-context", "isolated-context", "blind-review"}):
         raise PipelineError("current package P confirmation identity/context differs from its receipt")
-    unsigned_path = _m2_locked_reference({
-        "path": confirmation.get("exact_unsigned_input_path"),
-        "sha256": confirmation.get("exact_unsigned_input_sha256"),
-    })
-    unsigned = load_json(unsigned_path)
-    def payload(value: Any) -> dict[str, Any]:
-        if not isinstance(value, dict):
-            raise PipelineError("confirmed unsigned package P must be an object")
-        result = {key: val for key, val in value.items()
-                  if key not in {"candidate_state", "limits", "current_producer_confirmation"}}
-        binding = result.get("final_binding_and_inheritance")
-        if not isinstance(binding, dict):
-            raise PipelineError("confirmed package P must retain its inheritance binding")
-        result["final_binding_and_inheritance"] = {
-            key: val for key, val in binding.items() if key != "pending_actual_responsibility"
-        }
-        return result
-    if payload(producer) != payload(unsigned):
-        raise PipelineError("current package P differs from its exact confirmed unsigned payload")
+    if "exact_unsigned_input_path" in confirmation or "exact_unsigned_input_sha256" in confirmation:
+        unsigned_path = _m2_locked_reference({
+            "path": confirmation.get("exact_unsigned_input_path"),
+            "sha256": confirmation.get("exact_unsigned_input_sha256"),
+        })
+        unsigned = load_json(unsigned_path)
+        def payload(value: Any) -> dict[str, Any]:
+            if not isinstance(value, dict):
+                raise PipelineError("confirmed unsigned package P must be an object")
+            result = {key: val for key, val in value.items()
+                      if key not in {"candidate_state", "limits", "current_producer_confirmation"}}
+            binding = result.get("final_binding_and_inheritance")
+            if not isinstance(binding, dict):
+                raise PipelineError("confirmed package P must retain its inheritance binding")
+            result["final_binding_and_inheritance"] = {
+                key: val for key, val in binding.items() if key != "pending_actual_responsibility"
+            }
+            return result
+        if payload(producer) != payload(unsigned):
+            raise PipelineError("current package P differs from its exact confirmed unsigned payload")
+    else:
+        # This layout is itself signed by the actual accepted current P/C/A,
+        # not an unsigned mechanical draft or a non-empty-text authorization.
+        reference = confirmation.get("statement")
+        statement_path = _m2_locked_reference({key: reference.get(key) for key in ("path", "sha256")}
+            if isinstance(reference, dict) else reference)
+        if not statement_path.read_text(encoding="utf-8").strip():
+            raise PipelineError("current P statement must remain readable")
+        actual = load_json(_m2_locked_reference({"path": producer_receipt.get("output_path"),
+            "sha256": producer_receipt.get("output_sha256")}))
+        if actual != producer:
+            raise PipelineError("current confirmed P differs from its actual receipt bytes")
+        chain = resolve_accepted_receipt_scope(receipts, stage="M3", scope_id=producer.get("batch_id"),
+            subject_sha256=producer.get("subject_sha256"))
+        aid = chain.get("adjudication_receipt_id")
+        c = receipts.get("by_id", {}).get(aid, {}).get("review_of_receipt_id")
+        if (not chain.get("valid") or receipts["by_id"].get(c, {}).get("review_of_receipt_id")
+                != producer_receipt.get("receipt_id")):
+            raise PipelineError("current statement requires this exact actual accepted M3 P/C/A")
+        manifest = _m3_locked_input_manifest(producer, producer_receipt, producer["batch_id"])
+        current_m2 = producer.get("final_binding_and_inheritance", {}).get("current_M2_snapshot", {})
+        snapshot = load_json(_m2_locked_reference({key: current_m2.get(key) for key in ("path", "sha256")}))
+        if (snapshot.get("status") != "captured" or manifest.get("m2_snapshot_sha256") != current_m2.get("sha256")
+                or manifest.get("m2_chinese_projection_sha256") != snapshot.get("chinese_projection_sha256")):
+            raise PipelineError("current statement M2 binding differs from its canonical input")
     inherited = producer["final_binding_and_inheritance"]
     reference = inherited.get("actual_package_predecessor")
     prior_path = _m2_locked_reference({key: reference.get(key) for key in ("path", "sha256")}
@@ -9151,6 +9177,14 @@ def _m3_locked_package_predecessor_context(
         raise PipelineError("package successor must retain the exact predecessor item set")
     changed = {key for key in current_records if current_records[key] != prior_records[key]}
     declared = inherited.get("current_literary_change_item_ids")
+    if declared is None:
+        scope = producer.get("current_source_successor_scope")
+        declared = scope.get("item_ids") if isinstance(scope, dict) else None
+        if (not isinstance(declared, list)
+                or any(not isinstance(value, str) for value in declared)
+                or any(not isinstance(inherited.get(key), list) or set(inherited[key]) != set(declared)
+                    for key in ("M2_subject_changed_item_ids", "M3_subject_changed_item_ids"))):
+            raise PipelineError("source successor does not declare its exact changed literary items")
     if (not isinstance(declared, list) or any(not isinstance(key, str) for key in declared)
             or len(declared) != len(set(declared)) or set(declared) != changed
             or type(inherited.get("inherited_unchanged_item_count")) is not int
@@ -9454,6 +9488,7 @@ def validate_m3_n2n4_batch_artifacts(
                     review_receipt=review_receipt, adjudication_receipt=adjudication_receipt,
                     batch_id=batch["batch_id"], receipts=receipts, snapshot_path=m2_snapshot_path,
                     tables=tables, research_source_metadata=research_source_metadata,
+                    _m2_acceptance_reuse=_m2_acceptance_reuse,
                     item_inputs=[{"item_id": item_id, "m2_item_subject_sha256": m2_item_subjects[item_id]}
                                  for item_id in sorted(set(item_ids))],
                 )
@@ -11687,6 +11722,7 @@ def _m2_validate_accepted_predecessor(
 
 def _m2_accepted_successor_evidence(
     snapshot: dict[str, Any], receipts: dict[str, Any],
+    *, _m2_acceptance_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None,
 ) -> tuple[dict[Path, bytes], dict[Path, bytes]]:
     """Use the accepted new M2 P's exact old state, not an arbitrary stale file."""
     chain = validate_codex_artifact_receipts(
@@ -11714,9 +11750,26 @@ def _m2_accepted_successor_evidence(
             or old.get("status") != "captured"):
         raise PipelineError("M2 successor evidence does not identify its exact captured predecessor")
     if old.get("source_critical_sha256") != snapshot.get("source_critical_sha256"):
-        *_, current_corpus, current_critical = _current_corpus_for_assembly()
-        _m2_source_old_read_bindings(current_corpus, current_critical, snapshot, receipts,
-            candidate_root=candidate_root, originals=originals)
+        if _m2_acceptance_reuse is None:
+            *_, current_corpus, current_critical = _current_corpus_for_assembly()
+            _m2_source_old_read_bindings(current_corpus, current_critical, snapshot, receipts,
+                candidate_root=candidate_root, originals=originals)
+        else:
+            proof, scope = _m2_acceptance_reuse
+            try:
+                require_current_m3_m2_reuse(proof, scope=scope,
+                    snapshot_path=M2_NOMENCLATURE_SNAPSHOT_PATH,
+                    current_critical_sha256=snapshot["source_critical_sha256"],
+                    code_paths=(Path(__file__), Path(_pipeline_governance.__file__),
+                        Path(_m2_recall_projection.__file__), Path(__file__).with_name("m2_recovery_successor.py")))
+            except M3M2AcceptanceReuseError as exc:
+                raise PipelineError("M3 source inheritance cannot reuse the current guard: " + str(exc)) from exc
+            inputs = load_json(_m2_locked_reference(producer["input_manifest"]))
+            paths = _m1_source_input_references(inputs.get("accepted_successor"), snapshot["source_critical_sha256"])
+            witness = load_json(paths[0]) if paths is not None else {}
+            if (witness.get("before_critical_sha256") != old.get("source_critical_sha256")
+                    or witness.get("after_critical_sha256") != snapshot.get("source_critical_sha256")):
+                raise PipelineError("M3 source inheritance does not bind the same guard-validated source/M1 delta")
     old_rows = list(csv.DictReader(io.StringIO(originals[TASK_RECEIPTS_PATH].decode("utf-8-sig")), delimiter="\t"))
     closed = _m2_successor_closure_ids(old_rows, originals)
     for before in old_rows:
@@ -11729,42 +11782,116 @@ def _m2_accepted_successor_evidence(
     return originals, candidates
 
 
+def _m3_locked_input_manifest(
+    producer: dict[str, Any], producer_receipt: dict[str, str], batch_id: str,
+) -> dict[str, Any]:
+    """Read the P's exact canonical input across its existing locked layouts."""
+    digest = producer_receipt.get("input_sha256")
+    if (producer.get("producer_task_id") != producer_receipt.get("task_id")
+            or producer.get("stage") != "M3" or producer.get("batch_id") != batch_id
+            or producer_receipt.get("stage") != "M3" or producer_receipt.get("scope_id") != batch_id
+            or producer.get("input_manifest_sha256") != digest):
+        raise PipelineError("M3 inherited manifest author/scope/input binding differs")
+    references = []
+    direct = producer.get("input_manifest")
+    canonical = producer.get("final_binding_and_inheritance", {}).get("canonical_input_manifest")
+    for ref in (direct, canonical):
+        if ref is not None:
+            if not isinstance(ref, dict):
+                raise PipelineError("M3 canonical input reference must be an object")
+            references.append((ref, True))
+    references.extend((ref, False) for ref in producer.get("attachments", [])
+        if isinstance(ref, dict) and isinstance(ref.get("formal_target_path"), str)
+        and Path(ref["formal_target_path"]).name == "input-manifest.json")
+    matches = {}
+    for ref, explicit in references:
+        logical = ref.get("formal_target_path") or ref.get("path")
+        raw_sha = ref.get("raw_sha256", ref.get("sha256"))
+        path = _m2_locked_reference({"path": logical, "sha256": raw_sha})
+        manifest = load_json(path)
+        actual = canonical_payload_sha256(manifest)
+        declared = ref.get("canonical_sha256", ref.get("canonical_payload_sha256", digest))
+        if explicit and (actual != digest or declared != digest):
+            raise PipelineError("M3 explicit canonical input differs from the actual P receipt")
+        if actual == digest:
+            if (manifest.get("stage") != "M3" or manifest.get("batch_id") != batch_id
+                    or manifest.get("schema_version") != 1):
+                raise PipelineError("M3 canonical input stage/package differs")
+            matches[(logical, raw_sha)] = manifest
+    if len(matches) != 1:
+        raise PipelineError("M3 requires one exact hash-locked canonical input for this P")
+    return next(iter(matches.values()))
+
+
 def _m3_inherited_m2_input_sha256(
     *, producer: dict[str, Any], producer_receipt: dict[str, str],
     review_receipt: dict[str, str], adjudication_receipt: dict[str, str],
     batch_id: str, item_inputs: list[dict[str, str]], receipts: dict[str, Any],
     snapshot_path: Path, tables: dict[str, list[dict[str, str]]],
     research_source_metadata: dict[str, dict[str, str]],
+    _m2_acceptance_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None,
 ) -> str:
-    """Retain an unchanged package's signed manifest across a local M2 repair.
-
-    The caller has already checked current M2 acceptance. Full current item
-    subjects, source metadata, owners, renderings and uses are still checked by
-    the ordinary package validator below; no global hash field is dropped.
-    """
+    """Keep exact old M2 inputs through actual signed successor snapshots."""
+    manifest = _m3_locked_input_manifest(producer, producer_receipt, batch_id)
     snapshot = load_json(snapshot_path)
-    originals, _ = _m2_accepted_successor_evidence(snapshot, receipts)
-    _m3_verify_unchanged_m2_dependencies(
-        originals, {row["item_id"] for row in item_inputs}, tables, research_source_metadata)
-    old_snapshot = json.loads(originals[M2_NOMENCLATURE_SNAPSHOT_PATH])
-    old_registry = {row["receipt_id"]: row for row in csv.DictReader(
-        io.StringIO(originals[TASK_RECEIPTS_PATH].decode("utf-8-sig")), delimiter="\t")}
-    for row in (producer_receipt, review_receipt, adjudication_receipt):
-        if old_registry.get(row["receipt_id"]) != {field: row[field] for field in TASK_RECEIPT_HEADER}:
-            raise PipelineError("M3 M2-input inheritance requires the exact unchanged old package chain")
-    ref = producer.get("input_manifest", {})
-    path = ref.get("formal_target_path") or ref.get("path")
-    manifest = load_json(_m2_locked_reference({"path": path, "sha256": ref.get("sha256")}))
+    originals, _ = _m2_accepted_successor_evidence(snapshot, receipts,
+        _m2_acceptance_reuse=_m2_acceptance_reuse)
+    seen = set()
+    while True:
+        _m3_verify_unchanged_m2_dependencies(
+            originals, {row["item_id"] for row in item_inputs}, tables, research_source_metadata)
+        old_raw = originals[M2_NOMENCLATURE_SNAPSHOT_PATH]
+        old = json.loads(old_raw)
+        old_hash = sha256_bytes(old_raw)
+        old_rows = list(csv.DictReader(io.StringIO(
+            originals[TASK_RECEIPTS_PATH].decode("utf-8-sig")), delimiter="\t"))
+        old_by_id = {row["receipt_id"]: row for row in old_rows}
+        for row in (producer_receipt, review_receipt, adjudication_receipt):
+            if old_by_id.get(row["receipt_id"]) != {field: row[field] for field in TASK_RECEIPT_HEADER}:
+                raise PipelineError("M3 M2-input inheritance requires the exact unchanged old package chain")
+        if old_hash == manifest.get("m2_snapshot_sha256"):
+            break
+        if old_hash in seen:
+            raise PipelineError("cyclic M2 predecessor input inheritance")
+        seen.add(old_hash)
+        # Only a real earlier M2 P's exact signed 24 may supply another hop.
+        # Historical statuses come from those immutable bytes, never revived
+        # in the current registry or treated as a new acceptance.
+        selected_ids = _accepted_control_chain_ids(old_rows, old, "M2", "PROJECT")
+        registry_raw = originals[TASK_RECEIPTS_PATH]
+        def historical_reader(logical: str) -> bytes:
+            return registry_raw if logical == TASK_RECEIPTS_PATH.relative_to(ROOT).as_posix() else (ROOT / logical).read_bytes()
+        history = _pipeline_governance.validate_selected_task_receipts(selected_ids,
+            workspace_root=ROOT, byte_reader=historical_reader)
+        binding = validate_codex_artifact_receipts(old, history, stage="M2", scope_id="PROJECT",
+            producer_required=True, review_required=True, acceptance_required=True,
+            subject_sha256=governed_subject_sha256(old))
+        if not history.get("valid") or binding["errors"] or not binding["receipt_chain_accepted"]:
+            raise PipelineError("M3 older M2 input lacks the exact historical accepted chain")
+        row = history["by_id"][old["producer_receipt_id"]]
+        prior_p = load_json(_m2_locked_reference({"path": row["output_path"], "sha256": row["output_sha256"]}))
+        root = prior_p.get("candidate_root")
+        if not isinstance(root, str) or Path(root).is_absolute():
+            raise PipelineError("M3 older M2 input lacks its exact signed candidate root")
+        earlier, _ = _m2_signed_successor_inputs(row, old, (ROOT / root).resolve())
+        earlier_doc = json.loads(earlier[M2_NOMENCLATURE_SNAPSHOT_PATH])
+        prior_path = _m2_locked_reference(old.get("prior_snapshot"))
+        if (prior_path.read_bytes() != earlier[M2_NOMENCLATURE_SNAPSHOT_PATH]
+                or earlier_doc.get("status") != "captured"
+                or earlier_doc.get("source_critical_sha256") != old.get("source_critical_sha256")):
+            raise PipelineError("M3 older M2 input is not the exact same-source signed predecessor")
+        originals = earlier
     expected = {"schema_version": 1, "stage": "M3", "batch_id": batch_id,
-                "m2_snapshot_sha256": sha256_bytes(originals[M2_NOMENCLATURE_SNAPSHOT_PATH]),
-                "m2_chinese_projection_sha256": old_snapshot["chinese_projection_sha256"],
-                "item_inputs": item_inputs}
-    digest = canonical_payload_sha256(manifest)
-    if (manifest != expected or producer_receipt.get("input_sha256") != digest
-            or producer.get("input_manifest_sha256") != digest
-            or ref.get("canonical_payload_sha256", digest) != digest):
+        "m2_snapshot_sha256": old_hash, "m2_chinese_projection_sha256": old["chinese_projection_sha256"],
+        "item_inputs": item_inputs}
+    if manifest != expected:
         raise PipelineError("M3 inherited manifest must retain exact old M2 and unchanged complete item inputs")
-    return digest
+    if _m2_acceptance_reuse is not None:
+        # Recheck the same sealed snapshot/code/readset and signed source
+        # endpoints before this inheritance result leaves its owning call.
+        _m2_accepted_successor_evidence(snapshot, receipts,
+            _m2_acceptance_reuse=_m2_acceptance_reuse)
+    return canonical_payload_sha256(manifest)
 
 
 def _m3_verify_unchanged_m2_dependencies(
