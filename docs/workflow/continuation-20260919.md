@@ -29,7 +29,7 @@
 
 - 16新增命名／用法已完成相应真实链及作者确认，尚未安装；三既有项已经安装，不能再混列待办。原唯一分号及组合资产继续复用。
 - SU57历海／SU59缤红楼中英语P/C/A已闭，Lihai与House of Crimson Splendor的准确当地用途待安装。
-- 四品质完整英语P/C/A已闭、待安装；[四品质A](../../build/native-construction/m4-final-adjudicator-20261018/m5-seven-components-20261023/four-qualities/adjudication.md)保范围。[三窍中文A](../../build/native-construction/m4-final-adjudicator-20261018/m5-seven-components-20261023/three-apertures/adjudication.md)已accepted、无必修，三提案与36用途明确处分；源修前后36用途／77必要记录同值。三窍英语P及独立C均已冻结，支持三提案／36完整用途、无必修，真正A已接续，不重开旧六项／TP过程，不将中文通过当英语采用或hold解除。
+- 四品质及三窍中英语局部链均已完成，待唯一组合出口安装；[四品质A](../../build/native-construction/m4-final-adjudicator-20261018/m5-seven-components-20261023/four-qualities/adjudication.md)、[三窍中文A](../../build/native-construction/m4-final-adjudicator-20261018/m5-seven-components-20261023/three-apertures/adjudication.md)、[三窍英语A](../../build/native-construction/m4-final-adjudicator-20261018/m5-seven-components-20261023/three-apertures-english/adjudication.md)保准确范围。三窍三提案及36完整用途accepted、无必修；ancestral aperture仅按专业ancestral opening的文学衍生，不冒精确串实见。全部位置、成败、声源与未知继承，不把局部裁定当安装或整章放行。
 - 其余当地hold沿各原作者说明处理，不传邻章。SU79不再等待2791安装，但枯茫／林弈／鲁国／正道联盟等真实待定依赖仍保留；SU80的声源／当地类别问题不触发Flying Rakshasa全局重选。准确76—80读域见[原交接](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02c-20261022/production-notes.md)；它关于2791的等待理由已由当前安装事实解除，锁稿不改。
 - SU95马姓称面、SU96独立紫府处所见[当地交接](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v02k-20261023/production-notes.md)。紫府已有后处Purple Palace正面路线，不冒称全项目无证，也不提前搬入后处并称解释。SU89亲称、SU90题名构件接口分别沿[SU89](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02l-20261023/production-notes-SU89.md)、[SU90](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02l-20261023/production-notes-SU90.md)原读域。
 - SU102已全读62段，P55“厉儿”亲称待定；[交接](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02o-20261023/production-notes-SU102.md)。SU103已全读67段，P41“马良没追多年”存在当地时间／距离措辞疑义，未擅改；[交接](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02p-20261023/production-notes-SU103.md)。后文“第三天”不被冒称与否定句构成形式矛盾。这两处均0draft，不加入冻结八源批次。
@@ -48,7 +48,7 @@
 
 - `/root/m3_final_combination_astra`：唯一最终组合／ID出口。新M2 P/C/A及[完整标准registry候选](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m2-install-ready/handoff.md)已冻结，根执行实际标准事务，不再重复dry-run。两M3四subject已准备，最终包输入等实际M2 captured raw，不预填未来快照。
 - `/root/m3_final_four_repairs_c_20261018`：新M2 PROJECT独立C、三窍英语P及SU110准确当地hold已冻结；已停，待两M3必要绑定按其准确原责任接续。不自审三窍英语。
-- `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A及三窍中文A已accepted并冻结；当前只接三窍英语最终A。两M3必要绑定仍按原责任接续，不审裁自己的SU58新稿。
+- `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A、三窍中文及英语A均已accepted并冻结；当前已停，待两M3必要绑定沿原责任接续，不审裁自己的SU58新稿。
 - `/root/m4_bilingual_counter_astra`：[三窍英语独立C](../../build/native-construction/m4-bilingual-counter-20261018/m5-seven-components-20261023/three-apertures-english/counter-review.md)已冻、无必修；当前恢复一路M5，只续SU112，不将待A提案当正式采用。八源原作者、中文消费P及其他真实C责任沿原件继承。
 - `/root/m3_install_compatibility_independent_sol`：critical历史证据窄修已独立通过并接入；当前只补第二次真实事务暴露的同类生成源证据读域。先核本批实际漂移类别，再做最小后继，不重开文学或重复完整事务试错。
 - `/root/m3_final_delivery_verification_sol`：[首窄修独立结果](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-eight-source-m2-historical-evidence-independent-20261023/REPORT.md)完整保留，真实旧critical写前／拟写后读点通过，不冒称覆盖paragraphs或整库verify。已停，待后继增量只核必要新读域，不重复既有整套结果。
