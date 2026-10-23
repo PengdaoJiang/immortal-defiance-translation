@@ -17,7 +17,7 @@
 
 范围固定为8行／8段／5单元，见[物化交接](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-materialization-20261023/HANDOFF.md)。不把SU103或后续新疑点塞入此冻结批次。SU5 L264、SU55复合题头、SU60P25剩余疑义等原hold保留。
 
-1. **完成真正新M2 PROJECT链。** [生产稿及交接](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m2-project/handoff.md)已冻结；P7631、subject129D4767…3215、input7B60FBAF…D672，准确24拟前态与11文件已锁。现交不同C，再交真正A；7632／7633仍只是预留，未实际完成前不能登记。两items.notes变化及13 origin／106 NAME责任接续之外的文学结论、2156组和有限checked边界直接继承。NAME英语字段由现成splice保留。
+1. **完成真正新M2 PROJECT链。** [生产稿及交接](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m2-project/handoff.md)已冻结；P7631、subject129D4767…3215、input7B60FBAF…D672，准确24拟前态与11文件已锁。[真正独立C7632](../../data/nomenclature/discovery/attempts/m2-eight-source-successor-20261023/counter-review.md)已冻结、无必修并归档；现由不同身份A审准确P/C，7633仍仅预留，未实际完成前不能登记。两items.notes变化及13 origin／106 NAME责任接续之外的文学结论、2156组和有限checked边界直接继承。NAME英语字段由现成splice保留。
 2. **落地已裁M1后态及跨源事务。** 四链7601—7612已正式登记，八条源修于10:05:23 UTC完成[源/M1原子安装](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-install-20261023-attempt2/result.json)。标准私有M1目标A3BA／gate2740已装配并由独立标准检查确认2093范围／182批valid、complete；41未变scope文学和其余2047整行保持。[整体代码候选](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-m2m3-transaction-20261023/integration-candidate/REPORT.md)已获[独立有界通过](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-eight-source-m2m3-transaction-independent-20261023/REPORT.md)，根已准确接入正式代码，10项实际安装目标及标准M1写后校验通过，真正24前态已核同；真正新M2 P/C/A齐全后做实际跨源正向，不重复已完成的物化／回归检查。
 3. **接两M3包及必要后继。** [两项与完整英语用途资产](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m3-two-package-assets/handoff.md)已冻；只缺真正M2后继的标准subject／包级绑定及正式安装收口。已有两用途[英语A](../../build/native-construction/m4-final-adjudicator-20261018/m5-eight-source-english-consumers-20261023/adjudication.md)直接继承；三中文镜像、旧主键及原追加用途全部保留，未变759项与其它16包不重审。M4与M5只同步实际受影响依赖，不把技术通过当新源下全部阶段已批准。
 
@@ -42,9 +42,9 @@
 
 文学均用GPT-6 Astra／xhigh／ordinary；技术均用GPT-6.1 Sol／xhigh。每人只接本职准确有效输入，历史只为具体依赖读取。
 
-- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。新M2 P已冻；等准确C/A接真实登记增量与两M3包绑定，不发未来收据。
-- `/root/m3_final_four_repairs_c_20261018`：当前新M2 PROJECT独立C。完整检查有效锁定P链，明确106 NAME当前独立责任；既有局部中文／英语裁定直接继承，不扩正文。
-- `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A接准确P/C后执行；目前待件。三窍中文A顺延，不审裁自己的SU58新稿。
+- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。新M2 P/C已冻；准备实际P/C登记增量与两M3包必要绑定，等真正A再形成最终组合，不发未来收据。
+- `/root/m3_final_four_repairs_c_20261018`：新M2 PROJECT独立C已完成，明确承担106 NAME当前独立责任，保原1566／590读域和全部继承限制；已停写，待两M3必要后继，不扩正文。
+- `/root/m3_final_places_wanglin_a_20261018`：当前执行真正M2 PROJECT A，准确P/C已齐。三窍中文A顺延，不审裁自己的SU58新稿。
 - `/root/m4_bilingual_counter_astra`：一路M5，当前SU105。八源原作者、中文消费P及其他真实C责任沿原件继承。
 - `/root/m3_install_compatibility_independent_sol`：整体技术候选已冻；仅实际跨源落地暴露新问题时定点接续。
 - `/root/m3_final_delivery_verification_sol`：整体技术与真实私有M1独立核验已冻；新M2实际链到齐后只补必要真实跨源检查，不重复既有有界结论。
