@@ -1,0 +1,142 @@
+{
+  "task_id": "/root/m3_final_delivery_verification_sol",
+  "author_replay_passed": 25,
+  "independent_checks": [
+    {
+      "name": "real-selected-readers-retain-full-registry-physical-order-and-M1-header-range",
+      "passed": true,
+      "detail": {
+        "current_registry_rows": 3665,
+        "old_registry_rows": 3647,
+        "M1_rows": 2241,
+        "old_selected_outputs": [
+          "RCP-20261018-7404",
+          "RCP-20261018-7405",
+          "RCP-20261018-7406"
+        ],
+        "not_an_accepted_same_source_hop": true
+      }
+    },
+    {
+      "name": "exact-candidate-predicates-accept-real-existing-12-row-lifecycle-transition",
+      "passed": true,
+      "detail": {
+        "closed": [
+          "RCP-20261018-7404",
+          "RCP-20261018-7405",
+          "RCP-20261018-7406",
+          "RCP-20261022-7561",
+          "RCP-20261022-7562",
+          "RCP-20261022-7563",
+          "RCP-20261022-7571",
+          "RCP-20261022-7572",
+          "RCP-20261022-7573",
+          "RCP-20261023-7621",
+          "RCP-20261023-7622",
+          "RCP-20261023-7623"
+        ],
+        "whole_new16_chain_run": false
+      }
+    },
+    {
+      "name": "predicate-rejects-M1-physical-order-change",
+      "passed": true,
+      "detail": "M2 same-source evidence inheritance cannot change the actual M1 chains"
+    },
+    {
+      "name": "predicate-rejects-M1-range-loss",
+      "passed": true,
+      "detail": "M2 same-source evidence inheritance cannot change the actual M1 chains"
+    },
+    {
+      "name": "predicate-rejects-M1-notes-provenance-drift",
+      "passed": true,
+      "detail": "M2 same-source evidence inheritance cannot change the actual M1 chains"
+    },
+    {
+      "name": "predicate-rejects-missing-closed-row",
+      "passed": true,
+      "detail": "M2 source evidence lacks the exact closed predecessor chains"
+    },
+    {
+      "name": "predicate-rejects-closed-status-drift",
+      "passed": true,
+      "detail": "M2 source evidence lacks the exact closed predecessor chains"
+    },
+    {
+      "name": "predicate-rejects-closed-task_id-drift",
+      "passed": true,
+      "detail": "M2 source evidence lacks the exact closed predecessor chains"
+    },
+    {
+      "name": "predicate-rejects-closed-input_sha256-drift",
+      "passed": true,
+      "detail": "M2 source evidence lacks the exact closed predecessor chains"
+    },
+    {
+      "name": "predicate-rejects-closed-output_sha256-drift",
+      "passed": true,
+      "detail": "M2 source evidence lacks the exact closed predecessor chains"
+    },
+    {
+      "name": "predicate-rejects-closed-review_of_receipt_id-drift",
+      "passed": true,
+      "detail": "M2 source evidence lacks the exact closed predecessor chains"
+    },
+    {
+      "name": "unchanged-selected-validator-rejects-mixed-lifecycle-with-full-by-id",
+      "passed": true,
+      "detail": [
+        "task-receipts.tsv: lifecycle status must agree across receipt edge RCP-20261018-7404 -> RCP-20261018-7405"
+      ]
+    },
+    {
+      "name": "whole-real-endpoint-rejects-uncovered-current-C-output",
+      "passed": true,
+      "detail": "M2 source evidence requires each exact accepted same-source PROJECT"
+    },
+    {
+      "name": "real-endpoint-restored-after-independent-negative-tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "complete-module-AST-only-two-readers-and-one-locator",
+      "passed": true,
+      "detail": {
+        "changed": [
+          "_m1_registered_source_inputs",
+          "_m2_screening_evidence_reader"
+        ],
+        "added": [
+          "_m2_source_evidence_endpoint"
+        ]
+      }
+    }
+  ],
+  "independent_passed": 15,
+  "author_lock_entries_verified": {
+    "input-locks.json": 75,
+    "output-locks.json": 6
+  },
+  "actual_same_source_new16_PCA": false,
+  "actual_same_source_hop_positive_run": false,
+  "full_source_M1_metadata_guard_QA_assemble_capture_calls": 0,
+  "formal_files_written": false,
+  "protected_after": {
+    "scripts/novel_pipeline.py": "7DE6D8D8C2BB9BA40A0202DAF73C6D8E0F59F0CCDD782BEF0DB203F2618307B8",
+    "data/governance/task-receipts.tsv": "7E2F5E98241E18DB91603A90A86E2858E73B3B28AF3E4DF0400009DB6500A182",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "FE2190EE37CEE873F9EBF95ADDF9E302C22E53A84192B98EE54D2C97BF854829",
+    "data/editorial/m3-english-naming-snapshot.json": "EB2EFB0F92F3952654C7D24ECE073951D523A4C23410E172DEC1B173E0D59DAD",
+    "data/editorial/pilot-approval.json": "F08B65518773F55BA7AFC3C7F38FA2BA45D4B2B4D4A33D466DA7D7CFD5717178",
+    "data/editorial/style-freeze.json": "C87FB5C6DB22635CEA9E8846B55C72022012FCD871B35E026F1A63AEE9FEF4DC",
+    "data/editorial/gate.json": "BFB8E6AC4B4D7CC54E93ED049C67BBCB249CC16B6E67BC74EFB41B113FE65B46",
+    "data/alignment/zh-review.tsv": "A3BA1062D2D94031A264F63C85BEA4F00C2FE2609D17D7CFDBE3B997A5B8F7AD",
+    "仙逆.txt": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "data/editorial/patches.json": "CDF90672DFD571B45CC2343DF85C199446D38F3B8C7B49487DAFE507CA1FD08E",
+    "data/editorial/issues.tsv": "C6ECCF169A05D0840549F08473E2C8C0AF474A006CE358162634D5D8D67F52DB",
+    "data/editorial/issue-scopes.tsv": "841C2D404FCC6543F7BB4CA2565C913C4932174094EDB0A95D839D261F3FFD63",
+    "data/editorial/typo-candidates.tsv": "62CB8FCC23E99CABE740B36A3166ED8E35F3A0ABD58BA1E050F5C3BC7BE6673D"
+  },
+  "predicate_boundary": "Exact candidate AST predicates tested on existing real 7631 transition; no new16 accepted fixture or whole-hop positive is claimed."
+}
