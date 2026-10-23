@@ -1,0 +1,72 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -4476,9 +4476,6 @@
+     return digest
+ 
+ 
+-_M1_SOURCE_RECONSTRUCTOR_CAPABILITY = object()
+-
+-
+ def _m1_source_successor_reconstructor(
+     corpus: Corpus, receipts: dict[str, Any], inputs: tuple[Path, Path, Path],
+ ) -> Any:
+@@ -4630,10 +4627,41 @@
+         predecessor = {**current, "locked_inputs": prior_locks}
+         return _m1_reconstruct_unchanged_input_sha256(current=current, predecessor=predecessor,
+             producer=producer, receipts=receipts, producer_receipt_id=ids[0], review_receipt_id=ids[1], adjudication_receipt_id=ids[2])
+-    # An internal, invocation-local reconstruction capability, not an input
+-    # boolean or caller-supplied validator callback. The ordinary no-delta path
+-    # never creates or consumes it; current C/A remain independently mandatory.
+-    return reconstruct, _M1_SOURCE_RECONSTRUCTOR_CAPABILITY
++    return reconstruct
++
++
++def _m1_bind_source_reconstructor_issuer(precheck: Any) -> tuple[Any, Any]:
++    """Bind consumption to the exact closure issued by this real precheck.
++
++    Issuance is private to the wrapper; there is no public token or registrar
++    that can authorize an arbitrary callback. Weak keys keep this invocation's
++    evidence alive only while its issued reconstructor is still held.
++    """
++    from weakref import WeakKeyDictionary, ref
++    issued: Any = WeakKeyDictionary()
++    missing = object()
++    def checked_precheck(corpus: Corpus, receipts: dict[str, Any], inputs: tuple[Path, Path, Path]) -> Any:
++        reconstruct = precheck(corpus, receipts, inputs)
++        credential = object()
++        issued[reconstruct] = (ref(reconstruct), credential)
++        return reconstruct, credential
++    def consume(value: Any, current: dict[str, Any], producer: dict[str, Any], ids: tuple[str, str, str]) -> str:
++        if not isinstance(value, tuple) or len(value) != 2 or not callable(value[0]):
++            raise PipelineError("M1 source inheritance lacks actual verified source/M1 evidence")
++        try:
++            binding = issued.get(value[0], missing)
++        except TypeError:
++            binding = missing
++        if binding is missing or binding[0]() is not value[0] or binding[1] is not value[1]:
++            raise PipelineError("M1 source inheritance reconstructor was not issued by this real precheck")
++        return value[0](current, producer, ids)
++    return checked_precheck, consume
++
++
++_m1_source_successor_reconstructor, _m1_use_source_reconstructor = _m1_bind_source_reconstructor_issuer(
++    _m1_source_successor_reconstructor,
++)
++del _m1_bind_source_reconstructor_issuer
+ 
+ 
+ def _is_timezone_aware_iso8601(value: Any) -> bool:
+@@ -4849,11 +4877,8 @@
+         producer_input = producer.get("input_manifest_sha256")
+         if producer_input != input_manifest_sha256 and _input_reconstructor is not None:
+             try:
+-                if (not isinstance(_input_reconstructor, tuple) or len(_input_reconstructor) != 2
+-                        or _input_reconstructor[1] is not _M1_SOURCE_RECONSTRUCTOR_CAPABILITY
+-                        or not callable(_input_reconstructor[0])):
+-                    raise PipelineError("M1 source inheritance lacks actual verified source/M1 evidence")
+-                input_manifest_sha256 = _input_reconstructor[0](input_manifest, producer,
++                input_manifest_sha256 = _m1_use_source_reconstructor(
++                    _input_reconstructor, input_manifest, producer,
+                     (producer_receipt_id, review_receipt_id, adjudication_receipt_id))
+             except (PipelineError, OSError, ValueError) as exc:
+                 errors.append(f"M1 exact source inheritance rejected: {exc}")

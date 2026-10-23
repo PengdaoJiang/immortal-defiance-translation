@@ -1,0 +1,17 @@
+{
+  "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "kind": "standard PROJECT receipt merge completed; subsequent observation assertion failed",
+  "observed_at_utc": "2026-10-23 07:56:41 UTC",
+  "standard_entry": "novel_pipeline.assemble_m3_task_receipts",
+  "candidate": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-three-existing-project-receipts-20261023/receipts.tsv",
+  "candidate_sha256": "0AE99ED410B46A06070F343829D2BA4D10AD109DE51A9240126AA59398A7A76F",
+  "completed_standard_write": "data/governance/task-receipts.tsv",
+  "registry_before_sha256": "8F40D7A68D78C7110D48D6DBFF0321A53251EA44F8117BB771092CFC8E3F3446",
+  "registry_after_sha256": "4EC3FA60925C7C06F7607B86AF2A1879728A72C1AE98D8FD765153F0AE39B2B1",
+  "wrapper_failure": "After the standard assembler returned, the observation wrapper asserted len(observed)==1. It was 2. No validation result was changed or bypassed; the full report objects were not retained after process exit.",
+  "snapshot_not_captured": true,
+  "snapshot_sha256": "F9C7E2FD84E9662241405892702CCA2A1CEE695B0067547789642C3C900BE399",
+  "standard_code_identity": "1FE6718045DB56B89AFBC4A75BAE386A8780EC3CC2C035CB2FB68EF20375F94C",
+  "terminal_output": "Traceback (most recent call last):\r\n  File \"<string>\", line 26, in <module>\r\n    assert len(observed) == 1, len(observed)\r\n           ^^^^^^^^^^^^^^^^^^\r\nAssertionError: 2\r\n{\"status\": \"failed\", \"stage\": \"standard PROJECT receipt merge\", \"error\": \"2\", \"registry_sha256\": \"4EC3FA60925C7C06F7607B86AF2A1879728A72C1AE98D8FD765153F0AE39B2B1\", \"snapshot_sha256\": \"F9C7E2FD84E9662241405892702CCA2A1CEE695B0067547789642C3C900BE399\"}\r\n",
+  "recovery_boundary": "Do not rerun receipt merge, roll back accepted receipts, or invent full validator output. Verify exact old rows plus the actual three-row increment and unchanged projection inputs, then reuse the exact governed PROJECT subject that the successful standard preflight just validated. Snapshot-only continuation must state any reduced view's provenance explicitly."
+}

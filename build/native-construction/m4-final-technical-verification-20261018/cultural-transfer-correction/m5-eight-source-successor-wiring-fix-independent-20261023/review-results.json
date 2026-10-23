@@ -1,0 +1,95 @@
+{
+  "reviewer_task_id": "/root/m3_final_delivery_verification_sol",
+  "candidate_LF_sha256": "5A26EC2E61986C60452BB27ACF7388790322DA8483692FD801E5393853C6E70B",
+  "author_output_lock_count_verified": 13,
+  "exact_patches_reconstructed": true,
+  "changed_existing_definitions": [
+    "_m1_source_successor_reconstructor",
+    "validate_m1_alignment_batch_artifacts"
+  ],
+  "added_definition": [
+    "_m1_bind_source_reconstructor_issuer"
+  ],
+  "other_old_candidate_definitions_AST_unchanged": true,
+  "old_exploit": {
+    "reproduced": true,
+    "ordinary_errors": [
+      "M1 producer dossier input_manifest_sha256 must equal the current M1 manifest",
+      "M1 producer receipt input_sha256 must equal the current M1 manifest"
+    ],
+    "attack_errors": [],
+    "callback_calls": 1
+  },
+  "fixed_old_exploit": {
+    "rejected": true,
+    "errors": [
+      "M1 exact source inheritance rejected: M1 source inheritance reconstructor was not issued by this real precheck",
+      "M1 producer dossier input_manifest_sha256 must equal the current M1 manifest",
+      "M1 producer receipt input_sha256 must equal the current M1 manifest"
+    ],
+    "callback_calls": 0
+  },
+  "ordinary_no_delta_errors": [],
+  "real_full_source_precheck_count": 1,
+  "real_four_new_chains_positive": true,
+  "selected_actual_outputs": 27,
+  "issued_pair_mutations": [
+    {
+      "case": "stolen real credential with arbitrary callback",
+      "rejected": true,
+      "callback_calls": 0,
+      "errors": [
+        "M1 exact source inheritance rejected: M1 source inheritance reconstructor was not issued by this real precheck",
+        "M1 producer dossier input_manifest_sha256 must equal the current M1 manifest",
+        "M1 producer receipt input_sha256 must equal the current M1 manifest"
+      ]
+    },
+    {
+      "case": "equal/hash-matching but not identical callback",
+      "rejected": true,
+      "callback_calls": 0,
+      "errors": [
+        "M1 exact source inheritance rejected: M1 source inheritance reconstructor was not issued by this real precheck",
+        "M1 producer dossier input_manifest_sha256 must equal the current M1 manifest",
+        "M1 producer receipt input_sha256 must equal the current M1 manifest"
+      ]
+    },
+    {
+      "case": "genuine callback with different credential",
+      "rejected": true,
+      "callback_calls": 0,
+      "errors": [
+        "M1 exact source inheritance rejected: M1 source inheritance reconstructor was not issued by this real precheck",
+        "M1 producer dossier input_manifest_sha256 must equal the current M1 manifest",
+        "M1 producer receipt input_sha256 must equal the current M1 manifest"
+      ]
+    },
+    {
+      "case": "bare callback",
+      "rejected": true,
+      "callback_calls": 0,
+      "errors": [
+        "M1 exact source inheritance rejected: M1 source inheritance lacks actual verified source/M1 evidence",
+        "M1 producer dossier input_manifest_sha256 must equal the current M1 manifest",
+        "M1 producer receipt input_sha256 must equal the current M1 manifest"
+      ]
+    },
+    {
+      "case": "non-weakref callable with real credential",
+      "rejected": true,
+      "callback_calls": 0,
+      "errors": [
+        "M1 exact source inheritance rejected: M1 source inheritance reconstructor was not issued by this real precheck",
+        "M1 producer dossier input_manifest_sha256 must equal the current M1 manifest",
+        "M1 producer receipt input_sha256 must equal the current M1 manifest"
+      ]
+    }
+  ],
+  "genuine_pair_after_mutations_errors": [],
+  "formal_registry_observed_rows": 3635,
+  "formal_registry_observed_sha256": "4EC3FA60925C7C06F7607B86AF2A1879728A72C1AE98D8FD765153F0AE39B2B1",
+  "original_frozen_review_retained": true,
+  "no_full_QA_guard_build_or_assembly": true,
+  "formal_writes": false,
+  "no_literary_verdict": true
+}
