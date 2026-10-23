@@ -20,6 +20,8 @@ NOM3399[最小源形索引后继](../../build/native-construction/m3-final-combi
 
 ### 已完成并直接继承
 
+- SU190已完整读106段／6053字，根全文读[安全说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su190-draft-20261024/production-notes.md)，24输入／2输出核同。0draft／0英文段是优先转天魔英语C时的工作暂停，**不是文学hold**；本章未消费朵目／天魔洞，Qiu Siping、inward dormancy及云妃当地称面等正面路线已取回。首名披露、墨姓说话人与条件／推想边界保留，未读191。之后从此安全件续写，不把暂停变为新增门槛。
+
 - 天魔散人[英语P](../../build/native-construction/m4-bilingual-counter-20261018/m5-tianmo-sanren-local-english-20261024/producer-en.md)已于21:46:35Z冻结D98E479C…91D5，主选the Heavenly Demon Recluse；准确71载体／74称面，作者已逐段对回／连续顺读。根全文读P／来源读域，29输入／4输出核同。DILA专业构件与Met号式个例分层，Deva-Māra/Māra及Idler、Devil、拼音竞争路线合法性保留；原CN最终纠误和全部声源未知继承。四段五类范围外中文标记不冒旁名批准／整章draft，不扩178后锚。P2已接准确锁P作不同英语C，在190当前安全点保存后转接；尚无EN C/A、正式ID或安装。
 
 - SU189完整读109段／6017字、0draft／0QA；根全文读[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su187-189-draft-20261024/production-notes-SU189.md)，12输入／2输出核同。仅P28/P31“朵目”实际消费181—183未闭称面，不能把十人中的老者并为朵目；不重复阴性全查、不补镜名或改时间／制作条件。187—189合229段／13112字实读，仅188成53段完整稿。作者已安全交批，根另限派190单元，准确新M3 canonical或天魔英语锁P到件优先转接，不自动扩191。
@@ -164,9 +166,9 @@ SU169全读104段、0draft；[说明](../../build/native-construction/m3-final-f
 文学均用GPT-6 Astra／xhigh／ordinary；技术均用GPT-6.1 Sol／xhigh。每人只接本职准确有效输入，历史只为具体依赖读取。
 
 - `/root/m3_final_combination_astra`：唯一最终组合／ID出口。NOM3399索引后继436D／50AE、真正P4E005／C1156／A166C均已到齐并核存；现仅组合完整candidate registry、准确关闭12当前旧行并接3真实行，实际新A号此时才查重分配。原11候选／18输出不改；三窍静态件已完成并存be14777，不混入。未来16项M3一个新增局部包仍须实际新M2 captured。
-- `/root/m3_final_four_repairs_c_20261018`：索引真正P7684已完成并获不同C/A。SU187—189已安全交批，188完整53段入库且标准检查通过，187/189各当地hold。等待实际新M2／M3或天魔锁P期间仅限另派SU190，不扩191；准确优先输入到件在当前单元安全点保存后转接，不自派后续。
+- `/root/m3_final_four_repairs_c_20261018`：索引真正P7684已完成并获不同C/A。SU187—189交批、188完整53段入库；SU190完整读源而尚未起稿，真实安全件已保存、不是hold。现优先审天魔英语D98E／6B827的完整71用途，保持原CN最终A纠误及局部旁名未决边界；不扩191。真实新M3 canonical尚未生成。
 - `/root/m3_final_places_wanglin_a_20261018`：索引后继真正A166C已accepted、无必修，根全文读／25输入4输出核同并归档；9E994预读和原2E615／天魔中文E1DE保原。现安全停；未分号、登记或预签未来M3，不得自审本人SU58／173译稿。
-- `/root/m4_bilingual_counter_astra`：索引不同C7685已实际完成1156，根22＋11/4核同并归档。现从天魔71段可恢复英语WIP继续逐段对回／连续顺读及主名取舍，核完才冻结最终P；不扩旁名或178以后新锚，不改已冻中文／C，未决旁名显式标注、不自造全英语许可。
+- `/root/m4_bilingual_counter_astra`：索引C1156及天魔英语P D98E／6B827均已完成并核存。等待不同英语C时，仅做另派天魔洞中文最小当地P（186P44／187P15两用途）；复用已成有限词族背景和当地查询，区分人物号与所属名称、不先定门派／实物洞府。私域m5-tianmodong-local-chinese-20261024，暂不选英语；原天魔英语C若有必修优先安全转回，不改旧锁，不自派。
 - `/root/m3_install_compatibility_independent_sol`：历史源及PROJECT bytes兼容已实际获不同核验并由根接入5C4810／C894；[M3新增第19包精确补丁](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-new16-m3-new-package-20261024/REPORT.md)8337亦已获独立核验，但未安装。现安全停；不再派重复技术研究或完整QA。
 - `/root/m3_final_delivery_verification_sol`：历史源、PROJECT bytes、新M3包的独立窄核均完成并核存，分别保实际范围与未测边界。现安全停；根在真实新M2闭合后才接无重叠的新M3包补丁，不拿合成责任行冒真实19包验收。
 
