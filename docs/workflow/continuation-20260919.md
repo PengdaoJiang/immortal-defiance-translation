@@ -110,9 +110,11 @@ SU167全读102段、0draft；[说明](../../build/native-construction/m3-final-f
 
 STYLE[真正最终A7673](../../build/native-construction/m4-final-adjudicator-20261018/m5-eight-source-m4-current-controls-20261024/style-adjudication.md)已接受准确完整控制及全部notes、无必修，根全文读A／读域及24输入／4输出零差，三件准确归档；原49／指南品味／TP5按完整原责任继承。唯一出口现接真实7673原行，与实际7661—63／7671—72合为最终六行及固定控制；未提前登记或恢复门禁。
 
-唯一出口[最终M4组合](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-m4-current-controls-20261024/final-combination/handoff.md)已冻，根全文读及25输入／4输出核同、六条原行78字段不变；固定pilot F08B、最终style C87FB5C6…EF4DC、六行7F4DF521…DAA8A。仅style六治理字段完成，受管主体／全部notes不变，标准事务尚未运行。
+唯一出口[最终M4组合](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-m4-current-controls-20261024/final-combination/handoff.md)已冻，根全文读及25输入／4输出核同、六条原行78字段不变；固定pilot F08B、最终style C87FB5C6…EF4DC、六行7F4DF521…DAA8A。仅style六治理字段完成，受管主体／全部notes不变。根已启动[标准事务执行稿](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-m4-standard-closeout-20261024.py)，运行session19201；检查期间准确两控制暂挂、两M4 gate仍false，不把运行中当成功。接续必须先检查该session与同名实际JSON，不能重跑未明结果。
 
 SU168全读92段、0draft；[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v03k-20261024/production-notes-SU168.md)，根全文读及18输入／2输出核同。三段四次寂灭界消费沿已准中文分层，只待英语；P88“一饮一啄，自有天定”与后续反事实及“没有定数”的叙述张力另待最小俗语承接，不统一成全书宿命论。魂类、复活条件和界律等原正面实际用途继承，宝塔阁称面不擅校字或仅凭索引缺项立门槛。169继续。
+
+SU169全读104段、0draft；[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v03k-20261024/production-notes-SU169.md)，根全文读及25输入／2输出核同。P1／9／65再用寂灭界只承接准确英语缺口，另P51—54赤火魔君／南狂吴败／天魔散人三个称面待当地许可；相关术法背景不代人物名称。妖神血海／妖神涂司已有正面采用，九幽有限背景可共享，不另开hold。167—169共298段实读、0draft，正文停在169；P2转画龙点睛中文C，原A依次天罡国英语A／冰风罩中文A，P3寂灭界英语P增加169三个实际锚为8段9称面，均非M4前置，不自行扩170。
 
 根已将现有stale pilot A874／style A711原字节另存history；原批准档案照旧保留。当前正式控制未换，standard-closeout执行稿只作语法解析、尚未运行；真正A与唯一出口最终六行及固定控制到齐后才执行一次标准登记，完整返回先落盘，再更新两M4必要门禁。C的input档案已由根准确补归档，不改变原C锁或文学结论。
 
