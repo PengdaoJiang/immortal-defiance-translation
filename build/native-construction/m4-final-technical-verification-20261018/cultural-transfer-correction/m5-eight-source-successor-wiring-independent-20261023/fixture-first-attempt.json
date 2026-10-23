@@ -1,0 +1,10 @@
+{
+  "state": "private test fixture routing limitation, corrected before final positive test",
+  "process_exit_code": 1,
+  "stage": "standard apply_patches before source-successor precheck",
+  "error": "PATCH-M5-20261022-L276: unknown issue_id 'ISSUE-M5-20261022-L276'",
+  "reason": "The first fixture substituted only Path.read_bytes. Standard validate_patch_ledger reads issues.tsv via Path.open, which still saw the old formal ledger. No production function or result was replaced.",
+  "correction": "Route read-only Path.open on the same exact four logical ledgers to the same frozen candidate bytes, as well as read_bytes. Leave every other path live and leave every validator active.",
+  "formal_writes": false,
+  "source_precheck_executed": false
+}

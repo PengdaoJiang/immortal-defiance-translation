@@ -1,0 +1,41 @@
+{
+  "candidate_lf_sha256": "4829CD4CA250BE8671A3B90D36990BE37F759B618A7911CD0F33DA56F85573C4",
+  "author_output_locks_verified": 16,
+  "author_regression": {
+    "methods": 9,
+    "failures": 0,
+    "errors": 0
+  },
+  "counterexample": {
+    "case": "caller-supplied callback with exposed exact capability token",
+    "source_precheck_executed": false,
+    "batch_id": "M1-V01-02",
+    "receipt_ids": [
+      "RCP-20261011-1003",
+      "RCP-20261011-2003",
+      "RCP-20261011-3003"
+    ],
+    "actual_old_input_sha256": "A02292A5BA40DC4C34BFC81C59D8317AD68D7785CAC7472AE96A65F8CD232E9D",
+    "simulated_current_input_sha256": "E62A0EADFB8F28E4E16751C9295A120A693316DD9335D84264F0DCB0259F380A",
+    "ordinary_errors": [
+      "M1 producer dossier input_manifest_sha256 must equal the current M1 manifest",
+      "M1 producer receipt input_sha256 must equal the current M1 manifest"
+    ],
+    "exact_token_errors": [],
+    "callback_calls": [
+      {
+        "current_batch": "M1-V01-02",
+        "receipt_ids": [
+          "RCP-20261011-1003",
+          "RCP-20261011-2003",
+          "RCP-20261011-3003"
+        ]
+      }
+    ],
+    "gap_reproduced": true,
+    "no_full_entrypoint_or_formal_acceptance_claim": true
+  },
+  "real_new_chain_positive_executed": false,
+  "full_QA_or_assembly_executed": false,
+  "formal_writes": false
+}
