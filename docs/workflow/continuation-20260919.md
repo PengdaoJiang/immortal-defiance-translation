@@ -28,6 +28,8 @@ NOM3399[最小源形索引后继](../../build/native-construction/m3-final-combi
 
 ### 已完成并直接继承
 
+- 残云果[中文最小P](../../build/native-construction/m4-bilingual-counter-20261018/m5-canyunguo-local-chinese-20261024/producer-zh.md)已冻B24B43D8…9FEA；根全文读P／来源、8输入／4输出核同。仅191P24／193P28，作者回读26必要段，提[残云]+[果]具名酿酒原料、介词以不入名；同原料名不定同酒坛／批次。旧raw长窗producer-curated拒收保史，不冒最小果名结论。新实访MOE殘条仅提一条普通余云意象支持，不冒原诗亲读、借诗、现实果类、形态／产地／药效；人物品评／闻酒／邀徒层次保原。待不同中文C/A，无英语、正式ID或整章放行。
+
 - 天魔洞[两段英语P](../../build/native-construction/m4-bilingual-counter-20261018/m5-tianmodong-local-english-20261024/producer-en.md)已冻456A5DB6…BCFE，提Heavenly Demon Cave；根全文读P／来源，29输入／4输出核同。作者回读17完整源段并中英对回／顺读，天魔专业构件原证据有限继承，另三普通头词页只判语感，未冒整名实见或以Cave补定实体类别。两处所属、无洞主职位、300／200、跨段引语和钱昆心理保原，七梅集合与古帝称面沿准确既准用法。不同P1现作完整英语C，尚无英语A／正式安装或整章放行。
 
 - SU190的106段完整英文draft已原作者对回／连续顺读冻结6349E7B8…F11F；根全文读[续写说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su190-draft-20261024/production-notes-resumed.md)，29输入／3输出核同、106稳定一对一非空段完整，原字节入[单元稿](../../translation/en/units/SU-000190.json)。台账只新增该行，所有旧行不改；[实际标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su190-validation-20261024.json)67ABEA3B…9F6BA通过：71稿／3022段，0错／0警告。邱四平首名、归息、上官墨存活、人物话语与末三句求生条件均按准确原许可；旧4E0B暂停件保原。本稿未获独立译文批准，不消费未装new16／三窍等变化。
@@ -192,7 +194,7 @@ SU169全读104段、0draft；[说明](../../build/native-construction/m3-final-f
 - `/root/m3_final_combination_astra`：唯一最终组合／ID出口。new16 M3准确机械件已冻并交原P，scope M3-N2N4-M5-NEW16-20261024、DOS11364—379、7691/7692仅预留，无A。等真链期间另派其作天魔洞英语独立C，准确P456A／5E49、CN A50DB，只有186P44／187P15两完整用途；私域cultural-transfer-correction/m5-tianmodong-local-english-counter-20261024。其非此件作者、最终A仍不同原A；共享文化根不重审71人物用途。新16真P/C/A齐需最终组合时在安全点优先转接；不改机械旧锁或自派。
 - `/root/m3_final_four_repairs_c_20261018`：SU190已完成106段draft并接入。现接原16项真正M3 P：机械5A921／input DDF95／subject BFAB0，真实0CE4 M2，scope M3-N2N4-M5-NEW16-20261024；确认准确16记录／完整既裁载荷和67用途、0CE4绑定及表表示，不重造名或重审18旧包。私域m5-new16-m3-project-20261024，7691仅预留，原本人实际冻结后才成P，不改机械准备件。
 - `/root/m3_final_places_wanglin_a_20261018`：索引A166C、天魔英语A8C89、天魔洞中文A50DB均完成核存。现安全停，等待真实准确新M3 P/C或天魔洞英语P/C；不预签未来载荷，不得自审本人SU58／173译稿。
-- `/root/m4_bilingual_counter_astra`：天魔洞两用途英语P456A／5E49已冻，根全文读／29输入4输出核同；改由不同P1在等待期间作C，最终A仍不同原A。现另限派残云果中文最小P，仅191P24／193P28；继承实际有限查域，不重做阴性全史、不预选英文或强找古源。私域m5-canyunguo-local-chinese-20261024。真实new16 M3 P到件需C时在当前安全点优先转接；不扩194。
+- `/root/m4_bilingual_counter_astra`：天魔洞英语P456A／5E49、残云果中文P B24B／9293均完成核存，分别待不同C/A；没有整章放行。现安全停待真实new16 M3原P到件后另派准确C，不读未锁P当完成反审、不扩194或自选英语。
 - `/root/m3_install_compatibility_independent_sol`：历史源、PROJECT bytes及新M3包精确兼容均已获不同核验并由根接入，当前raw2799／LF2132。现安全停；不再派重复技术研究或完整QA。
 - `/root/m3_final_delivery_verification_sol`：历史源、PROJECT bytes、新M3包的独立窄核均完成并核存，分别保实际范围与未测边界。根在真实新M2闭合后已接无重叠的新M3包补丁，不拿合成责任行冒真实19包验收；助手安全停。
 
