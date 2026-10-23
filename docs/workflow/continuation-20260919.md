@@ -47,8 +47,8 @@
 - `/root/m3_final_four_repairs_c_20261018`：新M2 PROJECT独立C已完成，明确承担106 NAME当前独立责任，保原1566／590读域和全部继承限制；当前只产三窍英语，后续两M3必要绑定按准确原责任接续，不扩正文。
 - `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A及三窍中文A均已accepted、无必修并冻结；已停写，后续两M3必要绑定按原责任接续。不审裁自己的SU58新稿。
 - `/root/m4_bilingual_counter_astra`：一路M5，当前SU108。八源原作者、中文消费P及其他真实C责任沿原件继承。
-- `/root/m3_install_compatibility_independent_sol`：整体技术候选已冻；当前只修首次真实M2事务暴露的旧证据读取接口，保持历史锁与真正新源检查，不重做整套回归。
-- `/root/m3_final_delivery_verification_sol`：整体技术与真实私有M1独立核验已冻；新M2实际链到齐后只补必要真实跨源检查，不重复既有有界结论。
+- `/root/m3_install_compatibility_independent_sol`：首次真实M2失败的[历史源证据窄修候选](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-m2-historical-evidence-20261023/REPORT.md)已冻结，根核82输入／11输出零差；正式代码尚未接入。仅解决443旧源引用及其提前退出级联，不改文学表或历史锁。
+- `/root/m3_final_delivery_verification_sol`：正独立核验该窄修的必要真实正负例及写前／写后读域。既有整体技术、真实私有M1和29项回归不重复；技术通过不能冒新M2事务成功。
 
 真正最终审裁者须读完整有效锁定P/C并明确处分，保三方真实不同身份。机械准备不取得文学作者身份；生产者确认冻结准确输出。未变已裁成果不因包装、物理顺序、旧字段名或可再生缓存变化而失效。
 
