@@ -1,0 +1,386 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -4544,7 +4544,7 @@
+                       and value.get("scope_id") == batch_id
+                       and value.get("output_path") == prior_ref["path"]
+                       and value.get("output_sha256") == prior_ref["sha256"]]
+-        if (len(historical) != 1 or historical[0].get("status") not in {"completed", "superseded"}
++        if (len(historical) != 1 or historical[0].get("status") not in {"completed", "superseded", "stale"}
+                 or prior.get("batch_id") != batch_id or prior.get("stage") != "M1"
+                 or prior_producer.get("batch_id") != batch_id
+                 or prior_producer.get("input_manifest_sha256") != canonical_payload_sha256(prior)
+@@ -5161,6 +5161,7 @@
+             f"Codex task receipts: {message}" for message in receipts["errors"]
+         )
+     input_reconstructor = _m1_alignment_reconstructor(corpus, receipts, source_inputs)
++    final_statuses = CHINESE_REVIEW_FINAL_STATUSES | ({"repaired"} if input_reconstructor is not None else set())
+     scopes = chinese_alignment_scopes(corpus)
+     expected = {scope["scope_id"]: scope for scope in scopes}
+     batches = chinese_alignment_batches(corpus)
+@@ -5281,7 +5282,7 @@
+         status_counts[status] += 1
+         if status != "unreviewed":
+             reviewed_count += 1
+-        if status in CHINESE_REVIEW_FINAL_STATUSES:
++        if status in final_statuses:
+             final_count += 1
+         source_hash = row.get("source_critical_sha256", "")
+         subject_sha256 = governed_subject_sha256(row, exclude_status=False)
+@@ -5290,7 +5291,7 @@
+         if status != "unreviewed":
+             if source_hash != scope["source_critical_sha256"]:
+                 errors.append(f"{prefix}: reviewed row requires the current source hash")
+-            if status not in CHINESE_REVIEW_FINAL_STATUSES:
++            if status not in final_statuses:
+                 for message in validate_producer_receipt(
+                     receipts,
+                     producer_receipt_id=row.get("producer_receipt_id", "").strip(),
+@@ -5350,7 +5351,7 @@
+             if scope_id in rows_by_scope
+         ]
+         if not any(
+-            row["review_status"] in CHINESE_REVIEW_FINAL_STATUSES
++            row["review_status"] in final_statuses
+             for row in present_rows
+         ):
+             continue
+@@ -5359,7 +5360,7 @@
+             for scope_id in batch_scope_ids
+             if scope_id not in rows_by_scope
+             or rows_by_scope[scope_id]["review_status"]
+-            not in CHINESE_REVIEW_FINAL_STATUSES
++            not in final_statuses
+         ]
+         if nonfinal_or_missing:
+             errors.append(
+@@ -5429,9 +5430,9 @@
+         }:
+             continue
+         scope_status = row_status_by_scope.get(scope_id, "unreviewed")
+-        if scope_status == "approved":
++        if scope_status == "approved" or (scope_status == "repaired" and input_reconstructor is not None):
+             errors.append(
+-                f"{scope_id}: cannot be approved while active unresolved issue {issue_id} is linked"
++                f"{scope_id}: cannot be {scope_status} while active unresolved issue {issue_id} is linked"
+             )
+         elif scope_status == "unresolvable" and issue_id not in row_issue_ids_by_scope.get(
+             scope_id, set()
+@@ -11346,6 +11347,228 @@
+     return originals, candidates
+ 
+ 
++def _m2_source_predecessor_corpus(
++    corpus: Corpus, critical_sha256: str, receipts: dict[str, Any],
++    source_inputs: tuple[Path, Path, Path], *, prior_critical_sha256: str,
++) -> tuple[Corpus, str]:
++    """Select the exact old source only after the actual source/M1 precheck.
++
++    This returns data for historical validation, not a guard result or a new
++    M2/M3/M4 acceptance. Callers must still validate all signed old controls.
++    """
++    if (not isinstance(source_inputs, tuple) or len(source_inputs) != 3
++            or any(not isinstance(path, Path) or not path.resolve().is_relative_to(ROOT.resolve())
++                   or not path.is_file() for path in source_inputs)):
++        raise PipelineError("M2 source predecessor requires the exact three source evidence paths")
++    witness = load_json(source_inputs[0])
++    if (witness.get("before_critical_sha256") != prior_critical_sha256
++            or witness.get("after_critical_sha256") != critical_sha256
++            or prior_critical_sha256 == critical_sha256):
++        raise PipelineError("M2 source predecessor old/new critical binding differs")
++    # Never replace this real precheck with a boolean or validator callback.
++    _m1_source_successor_reconstructor(corpus, receipts, source_inputs)
++    config = load_config()
++    _, _, lines, _ = read_and_validate_baseline(config)
++    before_ref = witness["before_ledgers"]["data/editorial/patches.json"]
++    before_path = _m2_locked_reference(before_ref)
++    records, _ = apply_patches(lines, {**config, "patches_path": before_path.relative_to(ROOT).as_posix()})
++    raw = ("\r\n".join(record.text for record in records) + "\r\n").encode("utf-8")
++    if (sha256_bytes(raw) != prior_critical_sha256 or source_inputs[2].read_bytes() != raw):
++        raise PipelineError("M2 source predecessor standard reconstruction differs from the exact old critical")
++    return segment_corpus(records, lines, config), prior_critical_sha256
++
++
++def _m2_signed_source_transaction_context(
++    corpus: Corpus, critical_sha256: str, document: dict[str, Any], receipts: dict[str, Any],
++    *, candidate_root: Path, originals: dict[Path, bytes],
++) -> tuple[Corpus, str, tuple[Path, Path, Path], dict[str, Any]]:
++    """Bind pre-snapshot M1 validation to the real new PROJECT's signed input.
++
++    This is a preflight component only. It neither replaces the existing
++    accepted-successor transaction nor bypasses its old M2/M3/M4 validators.
++    """
++    chain = validate_codex_artifact_receipts(document, receipts, stage="M2", scope_id="PROJECT",
++        producer_required=True, review_required=True, acceptance_required=True,
++        subject_sha256=governed_subject_sha256(document))
++    if (not receipts.get("valid") or document.get("status") != "captured"
++            or document.get("schema_version") != 2 or chain["errors"]
++            or not chain["receipt_chain_accepted"]
++            or document.get("source_critical_sha256") != critical_sha256
++            or set(originals) != set(_m2_successor_formal_paths())):
++        raise PipelineError("M2 source transaction requires the actual new PROJECT chain and exact 24 predecessors")
++    row = receipts["by_id"][document["producer_receipt_id"]]
++    signed_originals, _ = _m2_signed_successor_inputs(row, document, candidate_root)
++    if signed_originals != originals:
++        raise PipelineError("M2 source transaction does not match its actual signed complete predecessor bytes")
++    producer = load_json(_m2_locked_reference({"path": row["output_path"], "sha256": row["output_sha256"]}))
++    manifest = load_json(_m2_locked_reference(producer["input_manifest"]))
++    source_inputs = _m1_source_input_references(manifest.get("accepted_successor"), critical_sha256)
++    if source_inputs is None:
++        raise PipelineError("M2 cross-source transaction lacks the real new P's signed three source references")
++    old_snapshot = json.loads(originals[M2_NOMENCLATURE_SNAPSHOT_PATH])
++    old_corpus, old_critical = _m2_source_predecessor_corpus(corpus, critical_sha256, receipts,
++        source_inputs, prior_critical_sha256=old_snapshot.get("source_critical_sha256"))
++    # The new snapshot is not formal yet: ordinary discovery would find the old
++    # PROJECT. Explicitly consume this real new P's exact references instead.
++    alignment = validate_chinese_alignment(corpus, source_inputs=source_inputs)
++    if not alignment.get("valid") or not alignment.get("complete_for_translation"):
++        raise PipelineError("M2 source transaction requires complete actual current M1 with the signed source inputs")
++    return old_corpus, old_critical, source_inputs, alignment
++
++
++def _m2_source_old_read_bindings(
++    corpus: Corpus, critical_sha256: str, document: dict[str, Any], receipts: dict[str, Any],
++    *, candidate_root: Path, originals: dict[Path, bytes],
++) -> tuple[dict[Path, bytes], Corpus, str, tuple[Path, Path, Path], dict[str, Any], list[dict[str, str]]]:
++    """Bind eight historical reads to actual pre-source bytes, never new rows."""
++    old_corpus, old_critical, source_inputs, alignment = _m2_signed_source_transaction_context(
++        corpus, critical_sha256, document, receipts, candidate_root=candidate_root, originals=originals)
++    row = receipts["by_id"][document["producer_receipt_id"]]
++    producer = load_json(_m2_locked_reference({"path": row["output_path"], "sha256": row["output_sha256"]}))
++    manifest = load_json(_m2_locked_reference(producer["input_manifest"]))
++    prior = manifest["accepted_successor"].get("source_predecessor")
++    if not isinstance(prior, dict) or set(prior) != {"registry", "gate", "alignment"}:
++        raise PipelineError("M2 cross-source input must lock the actual pre-source registry/gate/alignment")
++    paths = {key: _m2_locked_reference(ref) for key, ref in prior.items()}
++    targets = {"registry": TASK_RECEIPTS_PATH, "gate": GATE_PATH, "alignment": CHINESE_REVIEW_STATUS_PATH}
++    if any(paths[key] == targets[key].resolve() for key in paths) or len(set(paths.values())) != 3:
++        raise PipelineError("M2 pre-source witnesses must survive their formal replacement")
++    old_raw = {key: path.read_bytes() for key, path in paths.items()}
++    parse = lambda raw: list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter="\t"))
++    before, after = parse(old_raw["registry"]), parse(originals[TASK_RECEIPTS_PATH])
++    new_m1_ids: set[str] = set()
++    old_m1_ids: set[str] = set()
++    witness = load_json(source_inputs[0])
++    for package in witness["m1_packages"]:
++        chain = resolve_accepted_receipt_scope(receipts, stage="M1", scope_id=package["batch_id"],
++            subject_sha256=package["subject_sha256"])
++        if not chain.get("valid"):
++            raise PipelineError("M2 pre-source comparison lacks the actual current M1 chain")
++        aid = chain["adjudication_receipt_id"]
++        cid = receipts["by_id"][aid]["review_of_receipt_id"]
++        pid = receipts["by_id"][cid]["review_of_receipt_id"]
++        new_m1_ids.update((pid, cid, aid))
++        p_row = receipts["by_id"][pid]
++        p_doc = load_json(_m2_locked_reference({"path": p_row["output_path"], "sha256": p_row["output_sha256"]}))
++        ids = p_doc.get("inheritance", {}).get("actual_prior_chain_ids")
++        if not isinstance(ids, list) or len(ids) != 3 or any(not isinstance(value, str) for value in ids):
++            raise PipelineError("M2 pre-source comparison lacks the exact old three M1 receipts")
++        control = dict(zip(("producer_receipt_id", "review_receipt_id", "adjudication_receipt_id"), ids, strict=True))
++        old_m1_ids.update(_accepted_control_chain_ids(before, control, "M1", package["batch_id"]))
++    if len(old_m1_ids) != 12 or len(new_m1_ids) != 12 or len(after) != len(before) + 12:
++        raise PipelineError("M2 pre-source registry differs beyond the exact four old/new M1 chains")
++    if ([value["receipt_id"] for value in after[:len(before)]] != [value["receipt_id"] for value in before]
++            or {value["receipt_id"] for value in after[len(before):]} != new_m1_ids):
++        raise PipelineError("M2 pre-source registry order or actual twelve appended IDs differ")
++    changed = set()
++    for original, current in zip(before, after[:len(before)], strict=True):
++        if original == current:
++            continue
++        if (original["receipt_id"] not in old_m1_ids or current["status"] not in {"stale", "superseded"}
++                or not current["notes"].strip() or current["notes"] == original["notes"]
++                or any(original[key] != current[key] for key in TASK_RECEIPT_HEADER if key not in {"status", "notes"})):
++            raise PipelineError("M2 pre-source registry cannot rewrite provenance or unrelated lifecycle")
++        changed.add(original["receipt_id"])
++    if changed != old_m1_ids:
++        raise PipelineError("M2 pre-source registry must close exactly the four old M1 chains")
++    for value in after[len(before):]:
++        if any(value[key] != receipts["by_id"][value["receipt_id"]].get(key) for key in TASK_RECEIPT_HEADER):
++            raise PipelineError("M2 pre-source append is not the exact real current M1 output")
++    def history_reader(logical: str) -> bytes:
++        return old_raw["registry"] if logical == TASK_RECEIPTS_PATH.relative_to(ROOT).as_posix() else (ROOT / logical).read_bytes()
++    selected = _pipeline_governance.validate_selected_task_receipts(sorted(old_m1_ids), workspace_root=ROOT,
++        byte_reader=history_reader)
++    if not selected["valid"]:
++        raise PipelineError("M2 pre-source witness does not retain the actual old M1 outputs: " + "; ".join(selected["errors"][:3]))
++    old_gate, new_gate = json.loads(old_raw["gate"]), json.loads(originals[GATE_PATH])
++    for gate in (old_gate, new_gate):
++        if gate.get("editorial_decisions", {}).get("full_text_alignment_completed") is not True:
++            raise PipelineError("M2 source transition cannot invent old or current M1 completion")
++    old_gate.pop("notes", None)
++    new_gate.pop("notes", None)
++    for gate in (old_gate, new_gate):
++        gate["artifact_locks"].pop("full_text_alignment_completed", None)
++    if old_gate != new_gate:
++        raise PipelineError("M2 source transition gate differs beyond the actual M1 lock and notes")
++    bindings = {targets[key]: raw for key, raw in old_raw.items()}
++    bindings[ROOT / "build/zh-critical.txt"] = source_inputs[2].read_bytes()
++    for logical, ref in witness["before_ledgers"].items():
++        bindings[ROOT / logical] = _m2_locked_reference(ref).read_bytes()
++    expected = {TASK_RECEIPTS_PATH, GATE_PATH, CHINESE_REVIEW_STATUS_PATH, ROOT / "build/zh-critical.txt",
++        *(ROOT / logical for logical in M1_ALIGNMENT_INPUT_PATHS)}
++    if set(bindings) != expected or len(bindings) != 8:
++        raise PipelineError("M2 pre-source read domain must be exactly eight bound inputs")
++    watched = [{"path": row["output_path"], "sha256": row["output_sha256"]}, producer["input_manifest"],
++        *manifest["accepted_successor"]["source_inputs"], *prior.values(), *witness["before_ledgers"].values()]
++    return bindings, old_corpus, old_critical, source_inputs, alignment, watched
++
++
++def _m2_source_predecessor_reads(
++    corpus: Corpus, critical_sha256: str, document: dict[str, Any], receipts: dict[str, Any],
++    *, candidate_root: Path, originals: dict[Path, bytes],
++) -> Any:
++    """Route exactly eight locked old reads for one synchronous old-state check.
++
++    Existing validators and their nested current-source guard run unchanged.
++    No callback, result, receipt status or persistent current view is accepted.
++    """
++    from contextlib import contextmanager
++    from threading import get_ident
++    bindings, old_corpus, old_critical, source_inputs, alignment, watched = _m2_source_old_read_bindings(
++        corpus, critical_sha256, document, receipts, candidate_root=candidate_root, originals=originals)
++    view = {path.resolve(): raw for path, raw in bindings.items()}
++    @contextmanager
++    def old_reads():
++        for path, raw in originals.items():
++            if path.read_bytes() != raw:
++                raise PipelineError("M2 source predecessor changed before old-state validation")
++        original_open = Path.open
++        thread_id = get_ident()
++        def read_old(path: Path, mode: str = "r", buffering: int = -1, encoding: str | None = None,
++                     errors: str | None = None, newline: str | None = None):
++            raw = view.get(path.resolve()) if get_ident() == thread_id else None
++            if raw is None:
++                return original_open(path, mode, buffering=buffering, encoding=encoding, errors=errors, newline=newline)
++            if mode not in {"r", "rt", "rb"}:
++                raise PipelineError("M2 historical source read domain is read-only")
++            return io.BytesIO(raw) if "b" in mode else io.StringIO(raw.decode(encoding or "utf-8", errors=errors or "strict"), newline=newline)
++        Path.open = read_old
++        try:
++            yield old_corpus, old_critical, source_inputs, alignment
++        finally:
++            Path.open = original_open
++            for path, raw in originals.items():
++                if path.read_bytes() != raw:
++                    raise PipelineError("M2 source predecessor changed during old-state validation")
++            for reference in watched:
++                _m2_locked_reference(reference)
++    return old_reads()
++
++
++def _m2_validate_accepted_predecessor(
++    corpus: Corpus, critical: str, official: list[dict[str, str]], proposed: list[dict[str, str]],
++    originals: dict[Path, bytes],
++) -> None:
++    current = validate_nomenclature(corpus, critical)
++    old_m2 = validate_m2_nomenclature_snapshot(current, critical)
++    old_m3 = validate_m3_naming_snapshot(current, critical)
++    pilot = validate_pilot_approval(corpus, critical, entry_authorized=True, path=PILOT_APPROVAL_PATH)
++    style = validate_style_freeze(entry_authorized=True, pilot_report=pilot, path=STYLE_FREEZE_PATH)
++    gate_doc = load_json(GATE_PATH)
++    gate_decisions = validate_editorial_decisions(gate_doc)
++    gate_locks = validate_gate_artifact_locks(gate_doc, gate_decisions)
++    needed = ["chinese_nomenclature_research_completed", "english_naming_system_approved"]
++    for control, decision in ((pilot, "pilot_translation_approved"), (style, "style_guide_frozen")):
++        if not control["valid"] or (control["status"] != "not-started" and not control["complete"]):
++            raise PipelineError("M2 accepted successor requires valid completed or absent M4 controls")
++        if control["complete"]:
++            needed.append(decision)
++    if (not current["valid"] or not old_m2["complete"] or not old_m3["complete"]
++            or not all(gate_decisions[key] and gate_locks["verified"].get(key) for key in needed)):
++        raise PipelineError("M2 accepted successor requires the actual accepted M2/M3 predecessor")
++    _prepare_m2_accepted_successor_registry(official, proposed, originals)
++
++
+ def _m2_accepted_successor_evidence(
+     snapshot: dict[str, Any], receipts: dict[str, Any],
+ ) -> tuple[dict[Path, bytes], dict[Path, bytes]]:
+@@ -11372,9 +11595,12 @@
+     expected = M2_NOMENCLATURE_SNAPSHOT_PATH.parent / "history" / (
+         f"{M2_NOMENCLATURE_SNAPSHOT_PATH.stem}-{sha256_bytes(originals[M2_NOMENCLATURE_SNAPSHOT_PATH])}.json")
+     if (prior_path != expected.resolve() or prior_path.read_bytes() != originals[M2_NOMENCLATURE_SNAPSHOT_PATH]
+-            or old.get("status") != "captured"
+-            or old.get("source_critical_sha256") != snapshot.get("source_critical_sha256")):
++            or old.get("status") != "captured"):
+         raise PipelineError("M2 successor evidence does not identify its exact captured predecessor")
++    if old.get("source_critical_sha256") != snapshot.get("source_critical_sha256"):
++        *_, current_corpus, current_critical = _current_corpus_for_assembly()
++        _m2_source_old_read_bindings(current_corpus, current_critical, snapshot, receipts,
++            candidate_root=candidate_root, originals=originals)
+     old_rows = list(csv.DictReader(io.StringIO(originals[TASK_RECEIPTS_PATH].decode("utf-8-sig")), delimiter="\t"))
+     closed = _m2_successor_closure_ids(old_rows, originals)
+     for before in old_rows:
+@@ -11526,25 +11752,6 @@
+     _, _, _, _, corpus, critical = _current_corpus_for_assembly()
+     official = _read_exact_tsv_rows(TASK_RECEIPTS_PATH, TASK_RECEIPT_HEADER, label="official registry")
+     proposed = _read_exact_tsv_rows(candidate_registry, TASK_RECEIPT_HEADER, label="v2 registry")
+-    if accepted_successor:
+-        current = validate_nomenclature(corpus, critical)
+-        old_m2 = validate_m2_nomenclature_snapshot(current, critical)
+-        old_m3 = validate_m3_naming_snapshot(current, critical)
+-        pilot = validate_pilot_approval(corpus, critical, entry_authorized=True, path=PILOT_APPROVAL_PATH)
+-        style = validate_style_freeze(entry_authorized=True, pilot_report=pilot, path=STYLE_FREEZE_PATH)
+-        gate_doc = load_json(GATE_PATH)
+-        gate_decisions = validate_editorial_decisions(gate_doc)
+-        gate_locks = validate_gate_artifact_locks(gate_doc, gate_decisions)
+-        needed = ["chinese_nomenclature_research_completed", "english_naming_system_approved"]
+-        for control, decision in ((pilot, "pilot_translation_approved"), (style, "style_guide_frozen")):
+-            if not control["valid"] or (control["status"] != "not-started" and not control["complete"]):
+-                raise PipelineError("M2 accepted successor requires valid completed or absent M4 controls")
+-            if control["complete"]:
+-                needed.append(decision)
+-        if (not current["valid"] or not old_m2["complete"] or not old_m3["complete"]
+-                or not all(gate_decisions[key] and gate_locks["verified"].get(key) for key in needed)):
+-            raise PipelineError("M2 accepted successor requires the actual accepted M2/M3 predecessor")
+-        _prepare_m2_accepted_successor_registry(official, proposed, originals)
+     by_id = {row["receipt_id"]: row for row in proposed}
+     if len(by_id) != len(proposed) or not {row["receipt_id"] for row in official} <= set(by_id):
+         raise PipelineError("M2 v2 transaction removes or duplicates historical receipt identity")
+@@ -11582,13 +11789,10 @@
+     except ModuleNotFoundError:
+         from m2_recovery_successor import m0_external_route_compatibility
+     foundation = m0_external_route_compatibility(sys.modules[__name__], None, receipts)
+-    alignment = validate_chinese_alignment(corpus)
+     gate = load_json(GATE_PATH)
+     decisions = validate_editorial_decisions(gate)
+     locks = validate_gate_artifact_locks(gate, decisions)
+     core_decisions = ("local_source_structure_policy_accepted", "target_language_confirmed", "intended_use_confirmed", "full_text_alignment_completed")
+-    if not foundation.get("valid") or not alignment.get("valid") or not alignment.get("complete_for_translation") or not all(decisions[key] and locks["verified"].get(key) for key in core_decisions):
+-        raise PipelineError("M2 v2 transaction cannot weaken M0 or relabel incomplete M1")
+     if not accepted_successor and (decisions["chinese_nomenclature_research_completed"] or decisions["english_naming_system_approved"]):
+         raise PipelineError("M2 v2 transaction requires the old M2 decision reopened and no accepted M3")
+     prior = report["external_screening"]["prior_snapshot"]
+@@ -11611,6 +11815,17 @@
+     doc.update(producer_receipt_id=producer["receipt_id"], review_receipt_id=review["receipt_id"],
+         adjudication_receipt_id=adjudication["receipt_id"], dossier_path=producer["output_path"],
+         captured_at=captured_at or datetime.now(timezone.utc).replace(microsecond=0).isoformat())
++    if accepted_successor and json.loads(originals[M2_NOMENCLATURE_SNAPSHOT_PATH]).get("source_critical_sha256") not in {None, critical}:
++        with _m2_source_predecessor_reads(corpus, critical, doc, receipts,
++                candidate_root=candidate_root, originals=originals) as source_context:
++            prior_corpus, prior_critical, source_inputs, alignment = source_context
++            _m2_validate_accepted_predecessor(prior_corpus, prior_critical, official, proposed, originals)
++    else:
++        alignment = validate_chinese_alignment(corpus)
++        if accepted_successor:
++            _m2_validate_accepted_predecessor(corpus, critical, official, proposed, originals)
++    if not foundation.get("valid") or not alignment.get("valid") or not alignment.get("complete_for_translation") or not all(decisions[key] and locks["verified"].get(key) for key in core_decisions):
++        raise PipelineError("M2 v2 transaction cannot weaken M0 or relabel incomplete M1")
+     with tempfile.TemporaryDirectory(prefix="m2-v2-transaction-", dir=candidate_root) as name:
+         snapshot_path = Path(name) / "snapshot.json"
+         write_json(snapshot_path, doc)
+@@ -17771,6 +17986,7 @@
+             + "; ".join(receipts["errors"][:5])
+         )
+     input_reconstructor = _m1_alignment_reconstructor(corpus, receipts, source_inputs)
++    final_statuses = CHINESE_REVIEW_FINAL_STATUSES | ({"repaired"} if input_reconstructor is not None else set())
+     by_id = receipts["by_id"]
+     prior_notes_by_scope: dict[str, str] = {}
+     if output_path.exists():
+@@ -17839,7 +18055,7 @@
+             _, record = indexed_records[scope_id]
+             review_status = record.get("review_status")
+             issue_ids = record.get("issue_ids")
+-            if review_status not in CHINESE_REVIEW_FINAL_STATUSES:
++            if review_status not in final_statuses:
+                 batch_errors.append(
+                     f"{batch_id}/{scope_id}: producer status must be final before assembly"
+                 )
