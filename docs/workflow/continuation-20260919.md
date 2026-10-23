@@ -16,6 +16,8 @@
 
 ### 已完成并直接继承
 
+- SU185的97段完整英文draft已原作者逐段对回／连续顺读冻结，根全文读[生产说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su184-186-draft-20261024/production-notes-SU185.md)，30输入／3输出核同，97稳定段完整非空；原字节E5581A1B…3D2E晋入[草稿](../../translation/en/units/SU-000185.json)及台账，标准单元检查69稿／2863段零错误／警告。Qian Kun／三处Qian Feng、Yunfei／Moyun及题名、Hunchback Meng等按真实正面许可承接，威胁／推测／距离张力保原，不消费184三窍或新16／天魔待装变化；未获独立译文批准。186仍在各自读源安全边界，未读187。
+
 - 天魔散人[中文最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-tianmo-sanren-local-chinese-20261024/adjudication.md)已accepted、无P必修，E1DE6EBD…B206；根全文读裁定／读域，24输入／3输出核同。71段／74称面、两有限背景及全部声源／未知一起接受。A明确不采用C摘要两误写：174P3为三分之一冰晶，夺晶在P17而P25是被强力带走；准确P正确，旧锁不回改、不重产。C3原P现接同71用途的英语N2—N4及完整当地英文段，须消费完整最终中文链；专业文化对应可转用，不能因非同教义自动排除或回拼音，旁名／新锚不扩签。该局部中文接受不是正式安装或整章放行。
 
 - PROJECT引用bytes[私有技术修复](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-new16-project-reference-bytes-20261024/REPORT.md)已由作者冻结：patch685393F9…E202、候选LF C8944675…4858；根全文读报告／精确补丁／26项实际窄结果，并按该锁真实files结构核96输入／5输出同值。只适配同一PROJECT两引用的可选bytes、七函数13调用点，通用lock严规则和原后验不变；真正7681—83签24/11及同源到7631已窄核，哨兵不冒完整source/M1证明。不同技术身份正独立核查，正式代码仍86F0，未安装或重跑。第二次单次记录器仅已写语法核验，未执行。
@@ -30,7 +32,7 @@
 - 三既有修订（2791、2792、45的六用途）已[包级安装](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-three-existing-standard-install-success-20261023.json)并[正式PROJECT闭合](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-three-existing-project-closeout-20261023.json)。18包3355采用名的已接受文学结论继续有效；三既有PROJECT已闭合，不再列为inactive待办。未变682＋2670项、原M4 pilot/style及其限制沿原链继承。本批已完成，不再派发或重装。
 - 八源修四份M1 P/C/A、两处中文消费及两处完整英语用途P/C/A均已获真实独立裁定；保留其准确字节、实际用途、声源、条件、未决及责任。后续绑定不重新裁这些未变结论。
 - 八条源修于10:05:23 UTC完成[源/M1原子安装](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-install-20261023-attempt2/result.json)。7601—7612已登记，标准M1确认2093范围／182批valid、complete；41未变scope文学及其余2047整行继承。此步已完成，不重装或再派发。
-- M5已保存68份完整draft／2766源段：占2079正文单元3.27%，占120697源段2.29%。[正式台账](../../data/alignment/status.tsv)及[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su163-validation-20261024.json)为当前依据；零错误／警告；新源M1—M4正式后继已完成。draft不等于批准译文。SU102、SU103只有完整读源与当地hold，不计译稿。
+- M5已保存69份完整draft／2863源段：占2079正文单元3.32%，占120697源段2.37%。[正式台账](../../data/alignment/status.tsv)及[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su185-validation-20261024.json)为当前依据；零错误／警告；八源修订M1—M4正式后继已完成，新16安装仍未成功。draft不等于批准译文。SU102、SU103等只有完整读源与当地hold，不计译稿。
 - 根已只读核对：原47稿unit hash在八源后态均不变，8个变化paragraph_id与原1656稿段无交集；新增SU104—106、SU109、SU112、SU116—118、SU124、SU132、SU137、SU142、SU143、SU145、SU146、SU152、SU154、SU156、SU159、SU161、SU163同在未变源范围，新源下68稿2766段标准单元检查通过。这支持未变稿继承，不替代未来独立译文审裁。
 - 本批16新增已裁67用途／64直接锚与现存68份完整draft的实际单元ID、M4固定49样本段均零交集；根只核精确用途集及68个非空互异ID，不把这一有限比较冒作全书穷尽无影响或新文学审裁。当前P/C/A及后续完整标准事务要求不变。
 
