@@ -11,8 +11,8 @@
 - 三既有修订（2791、2792、45的六用途）已[包级安装](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-three-existing-standard-install-success-20261023.json)并[正式PROJECT闭合](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-three-existing-project-closeout-20261023.json)。18包3355采用名的已接受文学结论继续有效；三既有PROJECT已闭合，不再列为inactive待办。未变682＋2670项、原M4 pilot/style及其限制沿原链继承。本批已完成，不再派发或重装。
 - 八源修四份M1 P/C/A、两处中文消费及两处完整英语用途P/C/A均已获真实独立裁定；保留其准确字节、实际用途、声源、条件、未决及责任。后续绑定不重新裁这些未变结论。
 - 八条源修于10:05:23 UTC完成[源/M1原子安装](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-install-20261023-attempt2/result.json)。7601—7612已登记，标准M1确认2093范围／182批valid、complete；41未变scope文学及其余2047整行继承。此步已完成，不重装或再派发。
-- M5已保存57份完整draft／2213源段：占2079正文单元2.74%，占120697源段1.83%。[正式台账](../../data/alignment/status.tsv)及[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su132-validation-20261023.json)为当前依据；零错误／警告；新源M3/M4后继仍按下方实际待办进行。draft不等于批准译文。SU102、SU103只有完整读源与当地hold，不计译稿。
-- 根已只读核对：原47稿unit hash在八源后态均不变，8个变化paragraph_id与原1656稿段无交集；新增SU104—106、SU109、SU112、SU116—118、SU124、SU132同在未变源范围，新源下57稿2213段标准单元检查通过。这支持未变稿继承，不替代未来独立译文审裁。
+- M5已保存58份完整draft／2262源段：占2079正文单元2.79%，占120697源段1.87%。[正式台账](../../data/alignment/status.tsv)及[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su137-validation-20261023.json)为当前依据；零错误／警告；新源M3/M4后继仍按下方实际待办进行。draft不等于批准译文。SU102、SU103只有完整读源与当地hold，不计译稿。
+- 根已只读核对：原47稿unit hash在八源后态均不变，8个变化paragraph_id与原1656稿段无交集；新增SU104—106、SU109、SU112、SU116—118、SU124、SU132、SU137同在未变源范围，新源下58稿2262段标准单元检查通过。这支持未变稿继承，不替代未来独立译文审裁。
 
 ### 当前优先待办：两M3包与必要M4后继
 
@@ -59,6 +59,8 @@
 - SU131完整读源48段、0draft，P17青罡岩／玄雾晶／青玄丹炉及P27复名待准确当地承接；[有限读域](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v02aq-20261023/production-notes-SU131.md)不冒全史无证，也不因缺独立表行单独设门禁。根全文读说明及23输入／2输出核同；卫三、百兽灵炉等正面既准路线保留。SU132完整53段draft已由作者对回／顺读冻结，根22输入／3输出核同、原字节晋入草稿区及台账；标准单元检查零错误／警告，不等于独立批准。SU133已完整读49段、0draft，[当地说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v02aq-20261023/production-notes-SU133.md)记录钱坤／昆桑、万峰印—黑石印及大灭绝符的准确命名接口，根58输入／2输出核同；40资产仅精确导航，不冒全文新读。原作者已转16项表示确认，P3接134—136。
 
 - SU134完整读46段、0draft，[当地说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-v03a-20261023/production-notes-SU134.md)只承接魔血藤／诗赋意象旧接口并记录本章人物异文及困仙网称面；根20输入／2输出核同。百兽丹炉／灵炉已有正面同物异形许可，不列缺口；困仙网不借后处捆仙网的不同对象许可，SU135已完整读45段、0draft，[原说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-v03a-20261023/production-notes-SU135.md)只续当地人物锚并记陈海／五丁峰新接口，根21输入／2输出核同；Mubei／Munan及原令牌／修丹许可保留。SU136完整读46段、0draft，[当地说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-v03a-20261023/production-notes-SU136.md)只续钱坤／五丁峰，根23输入／2输出核同；上官墨及Black-Clad称号沿0078真实许可，不因旧摘要“一指击杀”覆盖当处存活行动。134—136共137源段，均不计稿件；作者已转16项独立C。
+
+- SU137完整49段英文draft已由原作者双语对回／连续顺读冻结，根读[生产说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v03b-20261023/production-notes-SU137.md)并核28输入／3输出同值，原字节晋入草稿区及台账，标准单元检查零错误／警告。保死咒术误认、魂血条件、三息警告后一息攻击及人物伦理声源；上官墨旧摘要失准不改源／姓名或另立hold。继续138—139，不计尚未交件的单元。
 
 SU125已全读106段，仅P26/P31/P32周安姓名接口当地hold，0draft；[准确说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02al-20261023/production-notes-SU125.md)，根22输入／2输出核对零差，不猜改周瑾或传入邻章hold。原M4有界C已冻、根35输入／3输出核对零差，P2已完成16项表示作者确认并接SU137—139正文，P3已收SU136并转16项独立C，丹宝独立C/A已真正完成；SU124完整96段draft已保存，其中91段新写及5段原PILOT-002英文字串／源映射准确继承，根核50输入／3输出零差；每单元独立冻结、可先交接，某单元hold不停止其它单元：完整读生成源，核当章实际消费的待定变化，完成整稿或准确当地hold后交根。不要仅凭章序推定不受影响；只改研究理由而名称、含义、实际用法未变的工作照常继承。缺题保持空题，复合章号照源；读源、hold和部分片段不计完整draft。作者说明只保实际读域、新问题、重要声音边界及有效继承指针，不逐段重述剧情或反复列禁令；完整读源与稿件对回顺读责任不减。后续安全空槽继续一路M5，不因机械装配等待停全线。 SU124P32—36五段不因控制迁移重译；P35原丹宝准确当地许可不解除122／123等新用途的未决构件。
 
