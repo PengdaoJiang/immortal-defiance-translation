@@ -1,0 +1,375 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -4366,6 +4366,276 @@
+     return canonical_payload_sha256(chinese_alignment_batch_input_manifest(corpus, batch))
+ 
+ 
++def _source_anchored_patch_delta(
++    before: dict[str, Any], after: dict[str, Any],
++    reviewed: dict[str, Any], config: dict[str, Any],
++) -> list[dict[str, Any]]:
++    """Check an exact approved append, not its literary acceptance.
++
++    The caller must resolve reviewed bytes through the actual locked P/C/A and
++    signed before/after witnesses. This pure comparison confers no acceptance,
++    allocates no IDs and is deliberately not an active source-successor route.
++    """
++    header = {key: value for key, value in before.items() if key != "patches"}
++    reviewed_header = {key: value for key, value in reviewed.items() if key != "patches"}
++    if (header != {key: value for key, value in after.items() if key != "patches"}
++            or not {"schema_version", "baseline_sha256", "application_model"} <= reviewed_header.keys()
++            or any(key not in header or value != header[key] for key, value in reviewed_header.items())):
++        raise PipelineError("Source delta must retain the exact ledger baseline and format")
++    validate_patch_ledger(before, config)
++    validate_patch_ledger(after, config)
++    prior = before["patches"]
++    additions = after["patches"][len(prior):]
++    expected = reviewed.get("patches")
++    if (after["patches"][:len(prior)] != prior
++            or not isinstance(expected, list) or not expected
++            or len(additions) != len(expected)):
++        raise PipelineError("Source delta must preserve every old record and append exactly the reviewed edits")
++    fields = {"kind", "source_line", "expected", "replacement", "reason"}
++    review_keys = fields | {"patch_id", "issue_id", "status", "depends_on"}
++    anchors: set[int] = set()
++    for actual, original in zip(additions, expected, strict=True):
++        if (not isinstance(original, dict) or set(original) - review_keys
++                or not fields <= set(original)
++                or original.get("kind") != "replace_line"
++                or original.get("status") not in {"proposed", "approved"}
++                or not isinstance(original.get("source_line"), int)
++                or isinstance(original["source_line"], bool)
++                or original.get("depends_on", []) != []
++                or actual.get("depends_on", []) != []
++                or actual["status"] != "approved"
++                or any(actual.get(key) != original[key] for key in fields)
++                or not isinstance(actual["replacement"], list)
++                or len(actual["replacement"]) != 1
++                or actual["replacement"][0] == actual["expected"]):
++            raise PipelineError("Source delta differs from the exact reviewed single-line edit")
++        # IDs are assigned only by the combination outlet. If a reviewed
++        # artifact already assigned them, the installation cannot rename them.
++        if any(original.get(key) is not None and original.get(key) != actual[key]
++               for key in ("patch_id", "issue_id")):
++            raise PipelineError("Source delta cannot replace reviewed assigned identifiers")
++        line = actual["source_line"]
++        if line in anchors:
++            raise PipelineError("Source delta has a duplicate anchor")
++        anchors.add(line)
++    return additions
++
++
++def _m1_reconstruct_unchanged_input_sha256(
++    *, current: dict[str, Any], predecessor: dict[str, Any],
++    producer: dict[str, Any], receipts: dict[str, Any],
++    producer_receipt_id: str, review_receipt_id: str, adjudication_receipt_id: str,
++) -> str:
++    """Reconstruct a signed old input, changing only four ledger byte locks.
++
++    No scope, paragraph, neighbor, patch ID, subject or original P/C/A may be
++    substituted. This is a necessary equality check, NOT an inheritance grant:
++    a future caller still needs the accepted exact source/ledger-delta witness.
++    In particular, affected M1 packages cannot use this to avoid new chains.
++    """
++    for manifest in (current, predecessor):
++        locks = manifest.get("locked_inputs")
++        if (manifest.get("schema_version") != 1 or manifest.get("stage") != "M1"
++                or not isinstance(manifest.get("batch_id"), str)
++                or not manifest["batch_id"]
++                or not isinstance(locks, list) or len(locks) != len(M1_ALIGNMENT_INPUT_PATHS)
++                or any(not isinstance(lock, dict) or set(lock) != {"path", "sha256"}
++                       or not isinstance(lock.get("path"), str)
++                       or not isinstance(lock.get("sha256"), str)
++                       or not re.fullmatch(r"[0-9A-F]{64}", lock["sha256"])
++                       for lock in locks)
++                or {lock["path"] for lock in locks} != set(M1_ALIGNMENT_INPUT_PATHS)):
++            raise PipelineError("M1 source inheritance requires the exact canonical ledger-lock set")
++    reconstructed = {**current, "locked_inputs": predecessor["locked_inputs"]}
++    if reconstructed != predecessor:
++        raise PipelineError("M1 source inheritance cannot conceal changed scope or neighboring evidence")
++    digest = canonical_payload_sha256(reconstructed)
++    row = receipts.get("by_id", {}).get(producer_receipt_id, {})
++    if (producer.get("schema_version") != 1
++            or producer.get("dossier_type") != "m1-alignment-batch"
++            or producer.get("stage") != "M1"
++            or producer.get("batch_id") != predecessor["batch_id"]
++            or producer.get("input_manifest_sha256") != digest
++            or row.get("input_sha256") != digest
++            or not isinstance(producer.get("subject_sha256"), str)
++            or not re.fullmatch(r"[0-9A-F]{64}", producer["subject_sha256"])):
++        raise PipelineError("M1 reconstructed input must equal the actual old P and receipt input")
++    errors = validate_receipt_chain(
++        receipts, producer_receipt_id=producer_receipt_id,
++        review_receipt_id=review_receipt_id, adjudication_receipt_id=adjudication_receipt_id,
++        stage="M1", scope_id=predecessor["batch_id"],
++        dossier_path=row.get("output_path", ""), subject_sha256=producer["subject_sha256"],
++    )
++    if errors:
++        raise PipelineError("M1 source inheritance requires the unchanged accepted old chain: " + "; ".join(errors))
++    signed_producer = load_json(_m2_locked_reference({
++        "path": row["output_path"], "sha256": row["output_sha256"],
++    }))
++    if producer != signed_producer:
++        raise PipelineError("M1 source inheritance cannot substitute the locked old producer dossier")
++    return digest
++
++
++_M1_SOURCE_RECONSTRUCTOR_CAPABILITY = object()
++
++
++def _m1_source_successor_reconstructor(
++    corpus: Corpus, receipts: dict[str, Any], inputs: tuple[Path, Path, Path],
++) -> Any:
++    """Check the real source/M1 successor once, then reconstruct only old locks.
++
++    inputs are existing materialization results, reviewed patch append, and an
++    immutable old critical file. They locate evidence, not grant acceptance.
++    The four actual accepted M1 chains and their current canonical inputs are
++    mandatory. No M2/M3 permission or acceptance is produced here.
++    """
++    if (not receipts.get("valid") or not isinstance(inputs, tuple) or len(inputs) != 3
++            or any(not isinstance(path, Path) or not path.resolve().is_relative_to(ROOT.resolve())
++                   or not path.is_file() for path in inputs)):
++        raise PipelineError("M1 source successor requires its exact three evidence paths")
++    witness = load_json(inputs[0])
++    packages = witness.get("m1_packages")
++    if (not isinstance(packages, list) or len(packages) != 4
++            or len({row.get("batch_id") for row in packages if isinstance(row, dict)}) != 4):
++        raise PipelineError("M1 source successor requires the four real changed packages")
++    batches = {row["batch_id"]: row for row in chinese_alignment_batches(corpus)}
++    prior_locks: list[dict[str, str]] | None = None
++    after_locks: list[dict[str, str]] | None = None
++    expected_changed: set[str] = set()
++    for package in packages:
++        batch_id = package.get("batch_id")
++        batch = batches.get(batch_id)
++        if batch is None:
++            raise PipelineError("M1 source successor changed package is not current")
++        chain = resolve_accepted_receipt_scope(receipts, stage="M1", scope_id=batch_id,
++            subject_sha256=package.get("subject_sha256", ""))
++        if not chain.get("valid"):
++            raise PipelineError(f"M1 source successor lacks actual accepted new chain: {batch_id}")
++        adjudication_id = chain["adjudication_receipt_id"]
++        review_id = receipts["by_id"][adjudication_id]["review_of_receipt_id"]
++        producer_id = receipts["by_id"][review_id]["review_of_receipt_id"]
++        ids = [producer_id, review_id, adjudication_id]
++        row = receipts["by_id"][ids[0]]
++        producer = load_json(_m2_locked_reference({"path": row["output_path"], "sha256": row["output_sha256"]}))
++        canonical = chinese_alignment_batch_input_manifest(corpus, batch)
++        signed_input = load_json(_m2_locked_reference(package["canonical_input"]))
++        digest = canonical_payload_sha256(canonical)
++        if (canonical != signed_input or digest != package.get("input_manifest_sha256")
++                or producer.get("input_manifest_sha256") != digest or row.get("input_sha256") != digest
++                or producer.get("input_manifest_path") != package["canonical_input"]["path"]
++                or producer.get("producer_task_id") != row["task_id"]
++                or producer.get("context_policy") != row["context_policy"]):
++            raise PipelineError("M1 source successor canonical input/real P binding differs")
++        # The existing complete validator checks actual C/A, every scope subject,
++        # source hash, issue set and disposition. No synthetic accepted fallback.
++        scope_rows = _read_exact_tsv_rows(_m2_locked_reference(package["blank_governance_rows"]),
++            CHINESE_REVIEW_HEADER, label="M1 source successor governed rows", require_rows=True)
++        rows_by_scope = {value["scope_id"]: value for value in scope_rows}
++        if (len(rows_by_scope) != len(scope_rows) or set(rows_by_scope) != set(batch["scope_ids"])
++                or chinese_alignment_batch_subject_sha256(batch["scope_ids"], rows_by_scope) != package["subject_sha256"]):
++            raise PipelineError("M1 source successor complete governed scope differs")
++        errors = validate_m1_alignment_batch_artifacts(corpus, batch=batch, rows_by_scope=rows_by_scope,
++            receipts=receipts, producer_receipt_id=ids[0], review_receipt_id=ids[1], adjudication_receipt_id=ids[2],
++            dossier_path=row["output_path"], subject_sha256=package["subject_sha256"])
++        if errors:
++            raise PipelineError("M1 source successor actual P/C/A artifacts differ: " + "; ".join(errors[:4]))
++        prior = load_json(_m2_locked_reference(producer.get("inheritance", {}).get("actual_prior_input")))
++        prior_ref = producer.get("inheritance", {}).get("actual_prior_P")
++        prior_producer = load_json(_m2_locked_reference(prior_ref))
++        historical = [value for value in receipts.get("by_id", {}).values()
++                      if value.get("role") == "producer" and value.get("stage") == "M1"
++                      and value.get("scope_id") == batch_id
++                      and value.get("output_path") == prior_ref["path"]
++                      and value.get("output_sha256") == prior_ref["sha256"]]
++        if (len(historical) != 1 or historical[0].get("status") not in {"completed", "superseded"}
++                or prior.get("batch_id") != batch_id or prior.get("stage") != "M1"
++                or prior_producer.get("batch_id") != batch_id
++                or prior_producer.get("input_manifest_sha256") != canonical_payload_sha256(prior)
++                or historical[0].get("input_sha256") != canonical_payload_sha256(prior)):
++            raise PipelineError("M1 source successor does not identify its exact real predecessor P/input")
++        current_locks, old_locks = canonical.get("locked_inputs"), prior.get("locked_inputs")
++        if prior_locks is not None and (prior_locks != old_locks or after_locks != current_locks):
++            raise PipelineError("M1 source successor packages disagree on old/new ledger locks")
++        prior_locks, after_locks = old_locks, current_locks
++        expected_changed.update(package.get("changed_scopes", []))
++    assert prior_locks is not None and after_locks is not None
++    for key, locks in (("before_ledgers", prior_locks), ("candidate_ledgers", after_locks)):
++        refs = witness.get(key, {})
++        if (set(refs) != set(M1_ALIGNMENT_INPUT_PATHS)
++                or len(locks) != len(M1_ALIGNMENT_INPUT_PATHS)
++                or {lock["path"] for lock in locks} != set(M1_ALIGNMENT_INPUT_PATHS)):
++            raise PipelineError("M1 source successor ledger witness set differs")
++        for lock in locks:
++            ref = refs[lock["path"]]
++            if ref.get("sha256") != lock["sha256"]:
++                raise PipelineError("M1 source successor ledger witness is not signed by the real M1 input")
++            _m2_locked_reference(ref)
++    config = load_config()
++    before_patch_ref = witness["before_ledgers"]["data/editorial/patches.json"]
++    after_patch_ref = witness["candidate_ledgers"]["data/editorial/patches.json"]
++    before_patch, after_patch = [load_json(_m2_locked_reference(ref)) for ref in (before_patch_ref, after_patch_ref)]
++    delta = _source_anchored_patch_delta(before_patch, after_patch, load_json(inputs[1]), config)
++    if (len(delta) != 8 or sorted(row["source_line"] for row in delta) != witness.get("changed_source_lines")
++            or len(expected_changed) != 5):
++        raise PipelineError("M1 source successor is not the exact eight-line/five-unit delta")
++    appended: dict[str, list[dict[str, str]]] = {}
++    for logical in M1_ALIGNMENT_INPUT_PATHS:
++        if not logical.endswith(".tsv"):
++            continue
++        before_raw, after_raw = [_m2_locked_reference(witness[key][logical]).read_bytes()
++                                 for key in ("before_ledgers", "candidate_ledgers")]
++        prior_rows = list(csv.DictReader(io.StringIO(before_raw.decode("utf-8-sig")), delimiter="\t"))
++        current_rows = list(csv.DictReader(io.StringIO(after_raw.decode("utf-8-sig")), delimiter="\t"))
++        if (not before_raw.endswith(b"\n") or not after_raw.startswith(before_raw)
++                or current_rows[:len(prior_rows)] != prior_rows or len(current_rows) != len(prior_rows) + len(delta)):
++            raise PipelineError("M1 source successor must preserve every old ledger byte and append exactly eight rows")
++        appended[logical] = current_rows[len(prior_rows):]
++    issue_ids = {row["issue_id"] for row in delta}
++    for logical in ("data/editorial/issues.tsv", "data/editorial/issue-scopes.tsv"):
++        if {row["issue_id"] for row in appended[logical]} != issue_ids:
++            raise PipelineError("M1 source successor issue/scope append does not bind the exact eight patches")
++    if ({row["scope_id"] for row in appended["data/editorial/issue-scopes.tsv"]} != expected_changed
++            or {row["sample_lines"] for row in appended["data/editorial/typo-candidates.tsv"]} != {str(row["source_line"]) for row in delta}
++            or len({row["candidate_id"] for row in appended["data/editorial/typo-candidates.tsv"]}) != len(delta)):
++        raise PipelineError("M1 source successor typo/scope append exceeds the exact changed lines/units")
++    # Standard source processing only. No run_build, QA, gate or receipt writes.
++    baseline_raw, _, original_lines, _ = read_and_validate_baseline(config)
++    if _m2_locked_reference(witness.get("baseline")).read_bytes() != baseline_raw:
++        raise PipelineError("M1 source successor immutable baseline differs")
++    corpora = []
++    for ref in (before_patch_ref, after_patch_ref):
++        records, _ = apply_patches(original_lines, {**config, "patches_path": ref["path"]})
++        raw = ("\r\n".join(record.text for record in records) + "\r\n").encode("utf-8")
++        if ref is before_patch_ref:
++            if (sha256_bytes(raw) != witness.get("before_critical_sha256")
++                    or inputs[2].read_bytes() != raw):
++                raise PipelineError("M1 source successor exact old critical reproduction differs")
++        else:
++            critical_ref = witness["source_generated_outputs"]["critical"]
++            if (sha256_bytes(raw) != witness.get("after_critical_sha256")
++                    or _m2_locked_reference(critical_ref).read_bytes() != raw):
++                raise PipelineError("M1 source successor exact new critical reproduction differs")
++        corpora.append(segment_corpus(records, original_lines, config))
++    if corpora[1] != corpus or chinese_alignment_batches(corpora[0]) != chinese_alignment_batches(corpus):
++        raise PipelineError("M1 source successor current corpus or partition differs")
++    before_scopes = {row["scope_id"]: row for row in chinese_alignment_scopes(corpora[0])}
++    current_scopes = {row["scope_id"]: row for row in chinese_alignment_scopes(corpus)}
++    if (before_scopes.keys() != current_scopes.keys()
++            or {key for key in current_scopes if current_scopes[key] != before_scopes[key]} != expected_changed):
++        raise PipelineError("M1 source successor changed scopes exceed the accepted four packages")
++    changed_batches = {row["batch_id"] for row in packages}
++    def reconstruct(current: dict[str, Any], producer: dict[str, Any], ids: tuple[str, str, str]) -> str:
++        if current.get("batch_id") in changed_batches or current.get("locked_inputs") != after_locks:
++            raise PipelineError("M1 source inheritance cannot replace a changed package or unbound ledger")
++        predecessor = {**current, "locked_inputs": prior_locks}
++        return _m1_reconstruct_unchanged_input_sha256(current=current, predecessor=predecessor,
++            producer=producer, receipts=receipts, producer_receipt_id=ids[0], review_receipt_id=ids[1], adjudication_receipt_id=ids[2])
++    # An internal, invocation-local reconstruction capability, not an input
++    # boolean or caller-supplied validator callback. The ordinary no-delta path
++    # never creates or consumes it; current C/A remain independently mandatory.
++    return reconstruct, _M1_SOURCE_RECONSTRUCTOR_CAPABILITY
++
++
+ def _is_timezone_aware_iso8601(value: Any) -> bool:
+     if not isinstance(value, str) or not value.strip():
+         return False
+@@ -4525,6 +4795,7 @@
+     adjudication_receipt_id: str,
+     dossier_path: str,
+     subject_sha256: str,
++    _input_reconstructor: Any = None,
+ ) -> list[str]:
+     """Validate M1 artifacts against the current governed scopes and input manifest.
+ 
+@@ -4547,9 +4818,8 @@
+     assert adjudication_receipt is not None
+ 
+     try:
+-        input_manifest_sha256 = chinese_alignment_batch_input_manifest_sha256(
+-            corpus, batch
+-        )
++        input_manifest = chinese_alignment_batch_input_manifest(corpus, batch)
++        input_manifest_sha256 = canonical_payload_sha256(input_manifest)
+     except OSError as exc:
+         return [f"M1 batch locked input is unavailable: {exc}"]
+     producer, producer_errors = _read_m1_json_artifact(
+@@ -4577,6 +4847,16 @@
+                     f"M1 producer dossier {field_name} must be {expected_value!r}"
+                 )
+         producer_input = producer.get("input_manifest_sha256")
++        if producer_input != input_manifest_sha256 and _input_reconstructor is not None:
++            try:
++                if (not isinstance(_input_reconstructor, tuple) or len(_input_reconstructor) != 2
++                        or _input_reconstructor[1] is not _M1_SOURCE_RECONSTRUCTOR_CAPABILITY
++                        or not callable(_input_reconstructor[0])):
++                    raise PipelineError("M1 source inheritance lacks actual verified source/M1 evidence")
++                input_manifest_sha256 = _input_reconstructor[0](input_manifest, producer,
++                    (producer_receipt_id, review_receipt_id, adjudication_receipt_id))
++            except (PipelineError, OSError, ValueError) as exc:
++                errors.append(f"M1 exact source inheritance rejected: {exc}")
+         if producer_input != producer_receipt.get("input_sha256"):
+             errors.append(
+                 "M1 producer dossier input_manifest_sha256 must equal its producer receipt input_sha256"
+@@ -4777,6 +5057,7 @@
+     corpus: Corpus,
+     *,
+     status_path: Path = CHINESE_REVIEW_STATUS_PATH,
++    source_inputs: tuple[Path, Path, Path] | None = None,
+ ) -> dict[str, Any]:
+     """Validate the coverage ledger for systematic Chinese-source review."""
+     errors: list[str] = []
+@@ -4786,6 +5067,8 @@
+         errors.extend(
+             f"Codex task receipts: {message}" for message in receipts["errors"]
+         )
++    input_reconstructor = (_m1_source_successor_reconstructor(corpus, receipts, source_inputs)
++                           if source_inputs is not None else None)
+     scopes = chinese_alignment_scopes(corpus)
+     expected = {scope["scope_id"]: scope for scope in scopes}
+     batches = chinese_alignment_batches(corpus)
+@@ -5040,6 +5323,7 @@
+                     adjudication_receipt_id=adjudication_receipt_id,
+                     dossier_path=dossier_path,
+                     subject_sha256=subject_sha256,
++                    _input_reconstructor=input_reconstructor,
+                 )
+             )
+ 
+@@ -17380,6 +17664,7 @@
+     corpus: Corpus,
+     *,
+     output_path: Path = CHINESE_REVIEW_STATUS_PATH,
++    source_inputs: tuple[Path, Path, Path] | None = None,
+ ) -> dict[str, Any]:
+     """Assemble the final M1 ledger only from complete, accepted batch chains.
+ 
+@@ -17393,6 +17678,8 @@
+             "Cannot assemble M1 from an invalid receipt registry: "
+             + "; ".join(receipts["errors"][:5])
+         )
++    input_reconstructor = (_m1_source_successor_reconstructor(corpus, receipts, source_inputs)
++                           if source_inputs is not None else None)
+     by_id = receipts["by_id"]
+     prior_notes_by_scope: dict[str, str] = {}
+     if output_path.exists():
+@@ -17540,6 +17827,7 @@
+                     adjudication_receipt_id=adjudication_id,
+                     dossier_path=dossier_path,
+                     subject_sha256=subject_sha256,
++                    _input_reconstructor=input_reconstructor,
+                 )
+             )
+         if errors:
+@@ -17576,7 +17864,7 @@
+         ) as handle:
+             handle.write(candidate_text)
+             temporary_path = Path(handle.name)
+-        report = validate_chinese_alignment(corpus, status_path=temporary_path)
++        report = validate_chinese_alignment(corpus, status_path=temporary_path, source_inputs=source_inputs)
+         if not report["valid"] or not report["complete_for_translation"]:
+             raise PipelineError(
+                 "Assembled M1 candidate failed final validation: "
