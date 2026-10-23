@@ -37,8 +37,9 @@
 - SU108已全读55段，P9/P13“杨、张二人”与同场周紫虹的称面接口待局部处分，0draft；[准确读域及当地hold](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02u-20261023/production-notes-SU108.md)。不强改张→周、不另造人物；谁先察觉的说法差异等可照源保留，未另设阻断；既有P15补丁沿生成值继承。
 - SU110已全读58段，P33—34泰山压剑比喻的当地文化／英语承接未在有限查读中定位，0draft；[准确说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v02w-20261023/production-notes-SU110.md)。NOM211的Extreme consciousness已有完整有效P/C/A许可，不列第二缺口；不称全项目无泰山证据、不扩大阴性查找。
 - SU111已全读52段，P11“匪记三年，贼贪十载”文化表达及P31“鸾凤始祖”与既准凤栾的称面承接待局部处分，0draft；[准确说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02x-20261023/production-notes-SU111.md)。不强并人物、不预定源修；P35表面异常不自动加成第三补丁前置。
+- SU113已全读46段，周刚及周师兄／周姓青年的当地命名许可未在有限有效输入中定位，0draft；[准确说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02z-20261023/production-notes-SU113.md)。源义与局部身份线索明确，不预定源修；只补正面既有原件或本名／当地称呼承接，不并入许立国、不要求人物传记。
 
-正文作者现只续SU113：完整读生成源，核当章实际消费的待定变化，完成整稿或准确当地hold后交根。不要仅凭章序推定不受影响；只改研究理由而名称、含义、实际用法未变的工作照常继承。缺题保持空题，复合章号照源；读源、hold和部分片段不计完整draft。作者说明只保实际读域、新问题、重要声音边界及有效继承指针，不逐段重述剧情或反复列禁令；完整读源与稿件对回顺读责任不减。后续安全空槽继续一路M5，不因机械装配等待停全线。
+正文作者现只续SU114：完整读生成源，核当章实际消费的待定变化，完成整稿或准确当地hold后交根。不要仅凭章序推定不受影响；只改研究理由而名称、含义、实际用法未变的工作照常继承。缺题保持空题，复合章号照源；读源、hold和部分片段不计完整draft。作者说明只保实际读域、新问题、重要声音边界及有效继承指针，不逐段重述剧情或反复列禁令；完整读源与稿件对回顺读责任不减。后续安全空槽继续一路M5，不因机械装配等待停全线。
 
 ### 当前角色与交接
 
@@ -49,7 +50,7 @@
 - `/root/m3_final_combination_astra`：唯一最终组合／ID出口。新M2 P/C/A及[完整标准registry候选](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m2-install-ready/handoff.md)已冻结，根执行实际标准事务，不再重复dry-run。两M3四subject已准备，最终包输入等实际M2 captured raw，不预填未来快照。
 - `/root/m3_final_four_repairs_c_20261018`：新M2 PROJECT独立C、三窍英语P及SU110准确当地hold已冻结；已停，待两M3必要绑定按其准确原责任接续。不自审三窍英语。
 - `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A、三窍中文及英语A均已accepted并冻结；当前已停，待两M3必要绑定沿原责任接续，不审裁自己的SU58新稿。
-- `/root/m4_bilingual_counter_astra`：[三窍英语独立C](../../build/native-construction/m4-bilingual-counter-20261018/m5-seven-components-20261023/three-apertures-english/counter-review.md)已冻、无必修；当前恢复一路M5，只续SU113；SU112的55段draft已保存，不将已裁未装提案当正式采用。八源原作者、中文消费P及其他真实C责任沿原件继承。
+- `/root/m4_bilingual_counter_astra`：[三窍英语独立C](../../build/native-construction/m4-bilingual-counter-20261018/m5-seven-components-20261023/three-apertures-english/counter-review.md)已冻、无必修；当前恢复一路M5，只续SU114；SU112的55段draft已保存，不将已裁未装提案当正式采用。八源原作者、中文消费P及其他真实C责任沿原件继承。
 - `/root/m3_install_compatibility_independent_sol`：[三类生成源证据完整窄修](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-m2-generated-evidence-20261023/REPORT.md)已冻结，357输入／15输出核对零差。只改critical、paragraphs与source-units三类实际读域及旧前态上下文，不改文学结论；当前已停，待独立增量核验。
 - `/root/m3_final_delivery_verification_sol`：当前按固定7124补丁及完整冻结锁核必要新增读域、真正旧7404上下文和拟写后读取；[首窄修独立结果](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-eight-source-m2-historical-evidence-independent-20261023/REPORT.md)直接继承，不重复既有整套结果或完整事务。
 
