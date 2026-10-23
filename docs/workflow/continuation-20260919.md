@@ -20,6 +20,8 @@ NOM3399[最小源形索引后继](../../build/native-construction/m3-final-combi
 
 ### 已完成并直接继承
 
+- SU187已完整读67段／4009字、0draft／0QA；根全文读[生产说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su187-189-draft-20261024/production-notes-SU187.md)，11输入／2输出核同。P15确实再用“天魔洞”，只承186当地所属名缺口，不重复阴性全史；P22紫府识海承NOM216正面并称许可，不误套NOM96独立处所hold。各人物推想／误认／威胁与实际事件保原，不为普通修辞新增门槛；188—189独立继续。
+
 - 已裁三窍[只读静态交接](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-three-apertures-static-preparation-20261024/handoff.md)已冻1B6DAD49…776B，根全文读、44输入／2输出核同。三新增词项丹田／气海／祖窍无正式独立owner，既有TECHNIQUES1758/1828、OTHER145及其他正面依赖不因关联自动重签；原36完整CN/EN用途、源同值、有限外证和后出新用未签边界均保留。未分号、改表、生成未来subject或安装；不是new16前置，也不混入已冻候选。
 
 - SU186完整读48段、0draft／0QA，根全文读[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su184-186-draft-20261024/production-notes-SU186.md)并核26输入／2输出同值。仅P44“天魔洞”的当地命名许可暂缓；古帝／孟清凡及P43修罗阴风已有准确正面责任，不重列问题。叙述三百年与人物二百年说辞保持原文张力，不新增源修门槛。184—186合191段实读、仅185的97段成稿；作者安全停于186，未读187，优先转接NOM3399准确源形索引后继P。
