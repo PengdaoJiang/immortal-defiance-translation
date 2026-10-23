@@ -84,6 +84,8 @@ SU125已全读106段，仅P26/P31/P32周安姓名接口当地hold，0draft；[�
 - SU161完整49段draft已保存；[作者说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v03i-20261024/production-notes-SU161.md)，根全文读及20输入／3输出核同，标准单元检查67稿2712段零错误／警告。未消费160具名缺口；八成主观把握、五十丈／两息／四十二、金骨触眉心悬念及融合／分离动作保原。162／163继续。
 - 八源M4完整[pilot P7661](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-m4-current-controls-20261024/pilot-producer.md)已本人冻结，candidate EB43E82B…82B9、subject A6C4ACF6…C6A75；根全文P／handoff、36实际输入／5输出零差及四件原字节归档。49目标／七notes／guide-taste不改，仅实际全局绑定、top notes、状态／治理后继；[P3真正C7662](../../build/native-construction/m4-bilingual-counter-20261018/m5-eight-source-m4-current-controls-counter-20261024/pilot-counter-review.md)已完成、无必修，根全文读及29输入／3输出零差、准确正文已归档；原真正A已接完整链，style无P、不预签批准pilot raw。准备件留原历史，不混作冻结P。
 
+- SU162全读102段、0draft；[作者说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v03i-20261024/production-notes-SU162.md)，根全文读及25输入／2输出核同。P57“出师未捷身先死”成句转用的背景在实际有限定位中未取得，P43“冥毒”的已有中文构件语境与尚未明示当地英语分别保留；不称全项目无证，不扩整术包或另造N1。药王鼎／毒王鼎真仿与条件、材料、黄泉冰焰等正面路线继承；163继续，冻结后另批顺接164—166，不等M4机械后继。
+
 ### 当前角色与交接
 
 主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` 唯一派发、正式写入和操作Git index；核范围、版本与跨包接口，不重裁完整文学包，也不审裁本人生产或反审的结论。助手累计上限16，同时4槽含主任务；复用既有助手，不自派助手、不互发消息、不建持久协调任务。
