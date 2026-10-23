@@ -11,8 +11,8 @@
 - 三既有修订（2791、2792、45的六用途）已[包级安装](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-three-existing-standard-install-success-20261023.json)并[正式PROJECT闭合](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-three-existing-project-closeout-20261023.json)。18包3355采用名的已接受文学结论继续有效；三既有PROJECT已闭合，不再列为inactive待办。未变682＋2670项、原M4 pilot/style及其限制沿原链继承。本批已完成，不再派发或重装。
 - 八源修四份M1 P/C/A、两处中文消费及两处完整英语用途P/C/A均已获真实独立裁定；保留其准确字节、实际用途、声源、条件、未决及责任。后续绑定不重新裁这些未变结论。
 - 八条源修于10:05:23 UTC完成[源/M1原子安装](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-install-20261023-attempt2/result.json)。7601—7612已登记，标准M1确认2093范围／182批valid、complete；41未变scope文学及其余2047整行继承。此步已完成，不重装或再派发。
-- M5已保存52份完整draft／1923源段：占2079正文单元2.50%，占120697源段1.59%。[正式台账](../../data/alignment/status.tsv)及[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su112-validation-20261023.json)为当前依据；零错误／警告；新源M2/M3收口仍按下方实际待办进行。draft不等于批准译文。SU102、SU103只有完整读源与当地hold，不计译稿。
-- 根已只读核对：原47稿unit hash在八源后态均不变，8个变化paragraph_id与原1656稿段无交集；新增SU104—106、SU109及SU112同在未变源范围，新源下52稿1923段标准单元检查通过。这支持未变稿继承，不替代未来独立译文审裁。
+- M5已保存53份完整draft／1968源段：占2079正文单元2.55%，占120697源段1.63%。[正式台账](../../data/alignment/status.tsv)及[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su116-validation-20261023.json)为当前依据；零错误／警告；新源M2/M3收口仍按下方实际待办进行。draft不等于批准译文。SU102、SU103只有完整读源与当地hold，不计译稿。
+- 根已只读核对：原47稿unit hash在八源后态均不变，8个变化paragraph_id与原1656稿段无交集；新增SU104—106、SU109、SU112及SU116同在未变源范围，新源下53稿1968段标准单元检查通过。这支持未变稿继承，不替代未来独立译文审裁。
 
 ### 当前优先待办：八源修的M2/M3后继安装
 
@@ -40,7 +40,7 @@
 - SU113已全读46段，周刚及周师兄／周姓青年的当地命名许可未在有限有效输入中定位，0draft；[准确说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02z-20261023/production-notes-SU113.md)。源义与局部身份线索明确，不预定源修；只补正面既有原件或本名／当地称呼承接，不并入许立国、不要求人物传记。SU114已全读103段，P1实际再用周刚，沿[同一接口](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02aa-20261023/production-notes-SU114.md)暂缓；不重复阴性检索，也没有新增第二个阻断。
 - SU115已全读49段，P11/P28成组诗赋式美人描写及P24虹儿亲称的当地承接待处置，0draft；[准确说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02ab-20261023/production-notes-SU115.md)。周紫薇误称→周紫虹／周师姐与Wan'er已有许可，不另设阻断；不补血亲、不重审全名或要求最早出处。
 
-正文作者现只续SU116：完整读生成源，核当章实际消费的待定变化，完成整稿或准确当地hold后交根。不要仅凭章序推定不受影响；只改研究理由而名称、含义、实际用法未变的工作照常继承。缺题保持空题，复合章号照源；读源、hold和部分片段不计完整draft。作者说明只保实际读域、新问题、重要声音边界及有效继承指针，不逐段重述剧情或反复列禁令；完整读源与稿件对回顺读责任不减。后续安全空槽继续一路M5，不因机械装配等待停全线。
+正文作者现只续SU117：完整读生成源，核当章实际消费的待定变化，完成整稿或准确当地hold后交根。不要仅凭章序推定不受影响；只改研究理由而名称、含义、实际用法未变的工作照常继承。缺题保持空题，复合章号照源；读源、hold和部分片段不计完整draft。作者说明只保实际读域、新问题、重要声音边界及有效继承指针，不逐段重述剧情或反复列禁令；完整读源与稿件对回顺读责任不减。后续安全空槽继续一路M5，不因机械装配等待停全线。
 
 ### 当前角色与交接
 
@@ -51,8 +51,8 @@
 - `/root/m3_final_combination_astra`：唯一最终组合／ID出口。新M2 P/C/A及[完整标准registry候选](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m2-install-ready/handoff.md)已冻结，根执行实际标准事务，不再重复dry-run。两M3四subject已准备，最终包输入等实际M2 captured raw，不预填未来快照。
 - `/root/m3_final_four_repairs_c_20261018`：新M2 PROJECT独立C、三窍英语P及SU110准确当地hold已冻结；已停，待两M3必要绑定按其准确原责任接续。不自审三窍英语。
 - `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A、三窍中文及英语A均已accepted并冻结；当前已停，待两M3必要绑定沿原责任接续，不审裁自己的SU58新稿。
-- `/root/m4_bilingual_counter_astra`：[三窍英语独立C](../../build/native-construction/m4-bilingual-counter-20261018/m5-seven-components-20261023/three-apertures-english/counter-review.md)已冻、无必修；当前恢复一路M5，只续SU116；SU112的55段draft已保存，不将已裁未装提案当正式采用。八源原作者、中文消费P及其他真实C责任沿原件继承。
-- `/root/m3_install_compatibility_independent_sol`：[三类生成源证据完整窄修](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-m2-generated-evidence-20261023/REPORT.md)已冻结，357输入／15输出核对零差。只改critical、paragraphs与source-units三类实际读域及旧前态上下文，不改文学结论；独立增量核验已通过并由根接入，M4只读准备已安全停下、未作文学结论；当前仅诊断第三轮真实失败的旧M1/M2 guard子条件，先核最便宜的实际M0/M1/gate锁，不重跑装配或猜加开关。
+- `/root/m4_bilingual_counter_astra`：[三窍英语独立C](../../build/native-construction/m4-bilingual-counter-20261018/m5-seven-components-20261023/three-apertures-english/counter-review.md)已冻、无必修；当前恢复一路M5，只续SU117；SU116的45段draft已保存，不将已裁未装提案当正式采用。八源原作者、中文消费P及其他真实C责任沿原件继承。
+- `/root/m3_install_compatibility_independent_sol`：[三类生成源证据完整窄修](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-m2-generated-evidence-20261023/REPORT.md)已冻结，357输入／15输出核对零差。只改critical、paragraphs与source-units三类实际读域及旧前态上下文，不改文学结论；独立增量核验已通过并由根接入，M4只读准备已安全停下、未作文学结论；第三轮六类独立部件均真通过，已极小复现metadata旧Path句柄与外层observer逻辑文件stat不符；现仅做一处分支后继，让两metadata沿既有虚拟旧字节读取且仍监测真实旧物理path，不改observer/validator/接受合同，不重跑装配。
 - `/root/m3_final_delivery_verification_sol`：[三类增量独立核验](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-eight-source-m2-generated-evidence-independent-20261023/REPORT.md)已冻结通过，374输入／9输出核对零差；1251引用、旧7404十文件读域、拟后态registry及27负例通过。当前已停，不冒称真实M2事务成功；第三轮后续guard失败不抹去已核三类读取的准确边界。
 
 真正最终审裁者须读完整有效锁定P/C并明确处分，保三方真实不同身份。机械准备不取得文学作者身份；生产者确认冻结准确输出。未变已裁成果不因包装、物理顺序、旧字段名或可再生缓存变化而失效。
