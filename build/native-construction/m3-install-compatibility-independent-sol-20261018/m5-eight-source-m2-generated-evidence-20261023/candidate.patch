@@ -1,0 +1,168 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -10867,30 +10867,30 @@
+     screening: dict[str, Any], receipts: dict[str, Any] | None,
+     *, input_count: int, item_count: int,
+ ) -> tuple[Any, Any]:
+-    """Resolve only old critical group evidence through the real signed source.
+-
+-    One screening invocation owns this lazy proof. Current source/anchors are
+-    not routed; no persistent cache or caller-supplied permission is accepted.
+-    The provisional document binds the actual accepted P/input only. The
+-    caller still recomputes the complete current projection and validates it.
++    """Resolve the three generated-source evidence classes, not arbitrary files.
++
++    A single invocation owns the real signed source/M1 proof and exact old/new
++    JSONL projection checks. Current source and anchor reads are never routed.
+     """
+-    historical_ref: dict[str, str] | None = None
+-    historical_path: Path | None = None
++    classes = {"build/zh-critical.txt", "build/manifests/paragraphs.jsonl", "build/manifests/source-units.jsonl"}
++    historical: dict[str, tuple[dict[str, str], Path]] = {}
++    source_inputs: tuple[Path, Path, Path] | None = None
+     watched: list[dict[str, str]] = []
+     def read_evidence(ref: Any) -> Path:
+-        nonlocal historical_ref, historical_path, watched
+-        if historical_ref is not None and ref == historical_ref:
+-            assert historical_path is not None
+-            return historical_path
++        nonlocal source_inputs, watched
++        logical = ref.get("path") if isinstance(ref, dict) else None
++        if isinstance(logical, str) and logical in historical and ref == historical[logical][0]:
++            return historical[logical][1]
+         try:
+             return _m2_locked_reference(ref)
+         except PipelineError:
+             if (corpus is None or not isinstance(ref, dict) or set(ref) != {"path", "sha256"}
+-                    or ref.get("path") != "build/zh-critical.txt"):
++                    or not isinstance(logical, str) or logical not in classes):
+                 raise
+-            if historical_ref is None:
+-                # Never use a historical witness to waive the live new source.
+-                _m2_locked_reference({"path": "build/zh-critical.txt", "sha256": critical_sha256})
++            if source_inputs is None:
++                # Never use historical evidence to waive the live new source.
++                live = {"path": "build/zh-critical.txt", "sha256": critical_sha256}
++                _m2_locked_reference(live)
+                 chain = resolve_accepted_receipt_scope(receipts or {}, stage="M2", scope_id="PROJECT")
+                 if not chain["valid"]:
+                     raise PipelineError("M2 historical source evidence lacks the actual accepted PROJECT chain")
+@@ -10908,18 +10908,23 @@
+                     "chinese_projection_sha256": producer.get("chinese_projection_sha256"), "item_count": item_count}, critical_sha256,
+                     producer_receipt_id=pid, review_receipt_id=cid, adjudication_receipt_id=aid, dossier_path=by_id[pid]["output_path"])
+                 originals, _ = _m2_signed_successor_inputs(by_id[pid], document, (ROOT / root).resolve())
+-                _, _, old_critical, source_inputs, _, checked = _m2_source_old_read_bindings(
++                bindings, _, old_critical, source_inputs, _, checked = _m2_source_old_read_bindings(
+                     corpus, critical_sha256, document, receipts or {}, candidate_root=(ROOT / root).resolve(), originals=originals)
+-                historical_path = source_inputs[2]
+-                historical_ref = {"path": "build/zh-critical.txt", "sha256": old_critical}
+                 input_manifest = load_json(_m2_locked_reference(producer["input_manifest"]))
+-                watched = [*checked, *({"path": entry["path"], "sha256": entry["sha256"]}
++                watched = [live, *checked, *({"path": entry["path"], "sha256": entry["sha256"]}
+                     for entry in input_manifest["accepted_successor"]["predecessor_files"])]
+-                _m2_locked_reference({"path": historical_path.relative_to(ROOT).as_posix(), "sha256": old_critical})
+-            if ref != historical_ref:
+-                raise  # A different hash/path still fails the original reader.
+-            assert historical_path is not None
+-            return historical_path
++                historical["build/zh-critical.txt"] = ({"path": "build/zh-critical.txt", "sha256": old_critical}, source_inputs[2])
++                for target in classes - {"build/zh-critical.txt"}:
++                    path = bindings[ROOT / target]
++                    if not isinstance(path, Path):
++                        raise PipelineError("M2 generated-source binding is not the verified immutable original")
++                    locked = [ref for ref in checked if ref["path"] == path.relative_to(ROOT).as_posix()]
++                    if len(locked) != 1:
++                        raise PipelineError("M2 generated-source binding lacks its exact projection lock")
++                    historical[target] = ({"path": target, "sha256": locked[0]["sha256"]}, path)
++            if ref != historical[logical][0]:
++                raise  # A different old hash/path still fails the strict reader.
++            return historical[logical][1]
+     def verify_evidence() -> None:
+         for ref in watched:
+             _m2_locked_reference(ref)
+@@ -11484,11 +11489,44 @@
+     return old_corpus, old_critical, source_inputs, alignment
+ 
+ 
++def _m2_source_generated_metadata(
++    old_corpus: Corpus, corpus: Corpus, old_critical_path: Path,
++) -> list[dict[str, str]]:
++    """Check exactly the two standard metadata projections; write nothing."""
++    def projection(path: Path, records: Any) -> str:
++        path = path.resolve()
++        if not path.is_relative_to(ROOT.resolve()) or not path.is_file():
++            raise PipelineError("M2 generated-source witness path is missing or outside the workspace")
++        digest = hashlib.sha256()
++        with path.open("rb") as handle:
++            for record in records:
++                # Exact existing write_jsonl(asdict(record)) format, streamed
++                # against the original file instead of copying an 80MB tree.
++                expected = (json.dumps(asdict(record), ensure_ascii=False) + "\n").encode("utf-8")
++                if handle.readline() != expected:
++                    raise PipelineError("M2 generated-source witness is not its exact standard corpus projection: " + path.relative_to(ROOT).as_posix())
++                digest.update(expected)
++            if handle.read(1):
++                raise PipelineError("M2 generated-source witness has extra projection rows")
++        return digest.hexdigest().upper()
++    result = []
++    for logical, attribute in (("build/manifests/paragraphs.jsonl", "paragraphs"),
++                               ("build/manifests/source-units.jsonl", "units")):
++        # This is the known standard build layout rooted at the signed old
++        # critical; no directory search or arbitrary sibling alias is accepted.
++        old_path = old_critical_path.parent / Path(logical).relative_to("build")
++        old_sha = projection(old_path, getattr(old_corpus, attribute))
++        current_sha = projection(ROOT / logical, getattr(corpus, attribute))
++        result.append({"logical": logical, "path": old_path.relative_to(ROOT).as_posix(),
++            "sha256": old_sha, "current_sha256": current_sha})
++    return result
++
++
+ def _m2_source_old_read_bindings(
+     corpus: Corpus, critical_sha256: str, document: dict[str, Any], receipts: dict[str, Any],
+     *, candidate_root: Path, originals: dict[Path, bytes],
+-) -> tuple[dict[Path, bytes], Corpus, str, tuple[Path, Path, Path], dict[str, Any], list[dict[str, str]]]:
+-    """Bind eight historical reads to actual pre-source bytes, never new rows."""
++) -> tuple[dict[Path, bytes | Path], Corpus, str, tuple[Path, Path, Path], dict[str, Any], list[dict[str, str]]]:
++    """Bind ten exact old reads, including checked metadata original paths."""
+     old_corpus, old_critical, source_inputs, alignment = _m2_signed_source_transaction_context(
+         corpus, critical_sha256, document, receipts, candidate_root=candidate_root, originals=originals)
+     row = receipts["by_id"][document["producer_receipt_id"]]
+@@ -11562,12 +11600,17 @@
+     bindings[ROOT / "build/zh-critical.txt"] = source_inputs[2].read_bytes()
+     for logical, ref in witness["before_ledgers"].items():
+         bindings[ROOT / logical] = _m2_locked_reference(ref).read_bytes()
++    metadata = _m2_source_generated_metadata(old_corpus, corpus, source_inputs[2])
++    for ref in metadata:
++        bindings[ROOT / ref["logical"]] = ROOT / ref["path"]
+     expected = {TASK_RECEIPTS_PATH, GATE_PATH, CHINESE_REVIEW_STATUS_PATH, ROOT / "build/zh-critical.txt",
+-        *(ROOT / logical for logical in M1_ALIGNMENT_INPUT_PATHS)}
+-    if set(bindings) != expected or len(bindings) != 8:
+-        raise PipelineError("M2 pre-source read domain must be exactly eight bound inputs")
++        *(ROOT / logical for logical in M1_ALIGNMENT_INPUT_PATHS), *(ROOT / ref["logical"] for ref in metadata)}
++    if set(bindings) != expected or len(bindings) != 10:
++        raise PipelineError("M2 pre-source read domain must be exactly ten bound inputs")
+     watched = [{"path": row["output_path"], "sha256": row["output_sha256"]}, producer["input_manifest"],
+         *manifest["accepted_successor"]["source_inputs"], *prior.values(), *witness["before_ledgers"].values()]
++    watched.extend({"path": ref["path"], "sha256": ref["sha256"]} for ref in metadata)
++    watched.extend({"path": ref["logical"], "sha256": ref["current_sha256"]} for ref in metadata)
+     return bindings, old_corpus, old_critical, source_inputs, alignment, watched
+ 
+ 
+@@ -11575,7 +11618,7 @@
+     corpus: Corpus, critical_sha256: str, document: dict[str, Any], receipts: dict[str, Any],
+     *, candidate_root: Path, originals: dict[Path, bytes],
+ ) -> Any:
+-    """Route exactly eight locked old reads for one synchronous old-state check.
++    """Route exactly ten locked old reads for one synchronous old-state check.
+ 
+     Existing validators and their nested current-source guard run unchanged.
+     No callback, result, receipt status or persistent current view is accepted.
+@@ -11599,6 +11642,8 @@
+                 return original_open(path, mode, buffering=buffering, encoding=encoding, errors=errors, newline=newline)
+             if mode not in {"r", "rt", "rb"}:
+                 raise PipelineError("M2 historical source read domain is read-only")
++            if isinstance(raw, Path):
++                return original_open(raw, mode, buffering=buffering, encoding=encoding, errors=errors, newline=newline)
+             return io.BytesIO(raw) if "b" in mode else io.StringIO(raw.decode(encoding or "utf-8", errors=errors or "strict"), newline=newline)
+         Path.open = read_old
+         try:
