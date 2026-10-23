@@ -14,14 +14,14 @@
 - M5已保存55份完整draft／2064源段：占2079正文单元2.65%，占120697源段1.71%。[正式台账](../../data/alignment/status.tsv)及[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su118-validation-20261023.json)为当前依据；零错误／警告；新源M2/M3收口仍按下方实际待办进行。draft不等于批准译文。SU102、SU103只有完整读源与当地hold，不计译稿。
 - 根已只读核对：原47稿unit hash在八源后态均不变，8个变化paragraph_id与原1656稿段无交集；新增SU104—106、SU109、SU112、SU116—118同在未变源范围，新源下55稿2064段标准单元检查通过。这支持未变稿继承，不替代未来独立译文审裁。
 
-### 当前优先待办：八源修的M2/M3后继安装
+### 当前优先待办：两M3包与必要M4后继
 
 范围固定为8行／8段／5单元，见[物化交接](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-materialization-20261023/HANDOFF.md)。不把SU103或后续新疑点塞入此冻结批次。SU5 L264、SU55复合题头、SU60P25剩余疑义等原hold保留。
 
-1. **完成真正新M2 PROJECT标准事务。** [P7631](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m2-project/handoff.md)、[C7632](../../data/nomenclature/discovery/attempts/m2-eight-source-successor-20261023/counter-review.md)、[A7633](../../data/nomenclature/discovery/attempts/m2-eight-source-successor-20261023/adjudication/adjudication.md)及[3650行候选](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m2-install-ready/handoff.md)均已冻结；subject129D4767…3215、24签定前态、11候选文件不变。三次实际事务均在正式写前停止：[首轮](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-m2-standard-install-20261023.json)旧critical引用已由独立窄修解决，[第二轮](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-m2-standard-install-20261023-attempt2.json)继续暴露旧paragraphs引用。三类生成源证据读域已获[有限独立通过](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-eight-source-m2-generated-evidence-independent-20261023/REPORT.md)并准确接入；[第三轮](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-m2-standard-install-20261023-attempt3.json)于11:56:24 UTC在旧M1/M2接受状态guard停止。[定点诊断](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-m2-predecessor-guard-diagnostic-20261023/REPORT.md)已确认六类独立部件均通过，失败来自旧metadata句柄与外层observer统计身份不符；[一处分支后继已独立通过并接入](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-eight-source-m2-guard-read-domain-independent-20261023/REPORT.md)，第四次正式事务已进入写后验证，尚待最终结果（失败仍会回滚），不重复预演。不改旧锁、不把兼容失败当新文学欠账。三行尚未正式登记；两items.notes及13 origin／106 NAME责任之外的文学、2156组和有限checked边界直接继承。
+1. **真正新M2 PROJECT已安装完成，不再重跑。** [第四次标准事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-m2-standard-install-20261023-attempt4.json)于12:43:44 UTC真实成功；7631—7633已登记，3650行registry，valid／Chinese complete／formal acceptance／snapshot complete均通过，0错误、2856警告仅保实际计数，不冒全部已消除。完整原始返回保留，根只核落盘字节，不另跑完整QA。两items.notes、13 origin／106 NAME责任及准确源绑定接入；2156组与有限checked边界沿原链继承，未增文学范围。前三次失败及准确兼容修复保历史，不再列待办。
 2. **接两M3包及必要后继。** [两项与完整英语用途资产](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m3-two-package-assets/handoff.md)已冻；只缺真正M2后继的标准subject／包级绑定及正式安装收口。已有两用途[英语A](../../build/native-construction/m4-final-adjudicator-20261018/m5-eight-source-english-consumers-20261023/adjudication.md)直接继承；三中文镜像、旧主键及原追加用途全部保留，未变759项与其它16包不重审。M4与M5只同步实际受影响依赖，不把技术通过当新源下全部阶段已批准。
 
-当前正式已为B180源、C70E registry（3647行）、A3BA ledger、2740 gate，与M2锁定24前态相同。source_predecessor三引用保真正旧4EC3／DFD／7A9D，不得混用或反向覆盖后态。源/M1安装为8／8；真实跨源M2正向及两M3包收口尚未完成，不把源安装等同全部阶段接受。
+当前正式为B180源、A56B registry（3650行）、A3BA ledger、29C0 gate、FE219 M2 captured。八源/M1及真正跨源M2均已安装；两M3包及PROJECT、必要M4绑定尚待完成。原M3/M4控制已由标准事务归档并标stale，这是后继依赖状态，不取消未变文学结论或要求重审全阶段。source_predecessor三引用仍保准确旧4EC3／DFD／7A9D。
 
 ### 下一批局部缺口与正文线
 
@@ -50,11 +50,11 @@
 
 文学均用GPT-6 Astra／xhigh／ordinary；技术均用GPT-6.1 Sol／xhigh。每人只接本职准确有效输入，历史只为具体依赖读取。
 
-- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。新M2 P/C/A及[完整标准registry候选](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m2-install-ready/handoff.md)已冻结，根执行实际标准事务，不再重复dry-run。两M3四subject已准备，最终包输入等实际M2 captured raw，不预填未来快照；等待期间仅独立反审SU115两处中文P，真实M2返回后优先两包绑定。
+- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。新M2实际已安装，准确captured raw FE2190EE…4829已交；优先完成两M3包最终标准绑定，继承已有两用途P/C/A，不重裁未变759项和16包。SU115两处中文独立C在最近安全边界收束，明确已完/未完，不与M3作者责任混淆。
 - `/root/m3_final_four_repairs_c_20261018`：新M2 PROJECT独立C、三窍英语P及SU110当地hold已冻结。SU115 P11/P28诗赋式描写的中文P已冻结，仅17段实际读域，待独立C/A；不处理虹儿、不出英语候选、不新立研究体系。八源两M3必要C仍优先，按准确原责任接续；不自审自己新产结论。
 - `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A、三窍中文及英语A均已accepted并冻结；当前已停，待两M3必要绑定沿原责任接续，不审裁自己的SU58新稿。
 - `/root/m4_bilingual_counter_astra`：[三窍英语独立C](../../build/native-construction/m4-bilingual-counter-20261018/m5-seven-components-20261023/three-apertures-english/counter-review.md)已冻、无必修；当前恢复一路M5，只续SU120；SU118的47段draft已保存，不将已裁未装提案当正式采用。八源原作者、中文消费P及其他真实C责任沿原件继承。
-- `/root/m3_install_compatibility_independent_sol`：[BB132一处分支候选](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-m2-guard-read-domain-20261023/REPORT.md)已冻结，75输入／9输出核对零差。原guard与原observer在真实旧域组合通过，3991依赖含四条旧/当前metadata路径，14反例拒绝；observer/validator/合同不变。根已接入独立通过的准确候选，尚未完成M2装配；每次旧paragraphs读取增加约77MiB临时内存，代价保留说明。当前只读核八源/两用途与M4实际依赖范围，给最小后继方案，不改代码/正式文件或重跑全QA。
+- `/root/m3_install_compatibility_independent_sol`：BB132窄修已独立通过并接入，第四次M2事务现已真实成功；每次旧paragraphs读取约77MiB临时内存的代价保留。当前只读核八源/两用途与M4实际依赖范围，给最小后继方案，不改代码/正式文件或重跑全QA。
 - `/root/m3_final_delivery_verification_sol`：[BB132独立窄核](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-eight-source-m2-guard-read-domain-independent-20261023/REPORT.md)已冻结，88输入／10输出根核零差；本人隔离复现与一次真实guard/observer组合通过，四端监测、14反例及24前态保全通过。当前已停，不代表M2事务成功；旧已核结果按原范围继承。
 
 真正最终审裁者须读完整有效锁定P/C并明确处分，保三方真实不同身份。机械准备不取得文学作者身份；生产者确认冻结准确输出。未变已裁成果不因包装、物理顺序、旧字段名或可再生缓存变化而失效。
@@ -63,9 +63,9 @@
 
 - critical：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。
 - pipeline raw：`84EF108A098A4CFE5C5777C7F98434060462B4A08BFCA291DF50A4AC66CC27DB`。已接独立通过的跨源增量、三类历史源证据及嵌套读取窄修，并保[架构收口小修](../../build/native-construction/root-cultural-transfer-correction-20261018/architecture-closeout-reuse-integration-20261023.json)：保真实当前源与完整验证，复用同态真实M3报告并合并特定重复M2预检，不新增体系或跨版本跳验。
-- registry：`C70E2E1959A47F7BB1AA6BB18633A561555E875A40FF27E8FBADCDBA5E0D9517`；M2 snapshot：`2698C00313C7FBA44CC646A846BA541380FDD22816B2DC13B24024F66DBE23CA`，实际7404—7406。
-- M3 snapshot：`FDEF87FBF791511BE0C78CAB7C3516F913DCFDD5AA20165DA46E7C714DBC8916`，实际7621—7623；gate：`27408AD641EAEC4A0711C6BAD07173F989DD19A98B939A212B9247673AEF447F`。
-- M4 pilot/style实际7561—7563、7571—7573及原字节不变。[文化M3闭合](../../build/native-construction/root-cultural-transfer-correction-20261018/cultural-m3-project-closeout-20261022.json)、[文化M4闭合](../../build/native-construction/root-cultural-transfer-correction-20261018/cultural-m4-project-closeout-20261022.json)、三既有实际闭合和各原锁保完整接受范围；无需每次重读其历史。
+- registry：`A56B06DF713FF0EFFE6A5527AD37A947C564682875C4D355E13E81F1EFCAA999`；M2 captured snapshot：`FE2190EE37CEE873F9EBF95ADDF9E302C22E53A84192B98EE54D2C97BF854829`，实际7631—7633。
+- M3 current stale snapshot：`B445AC0C87A61E2B263CB9AB9E11F767CEE710AAA4FA8394244D3541DA162A54`；原accepted FDEF87…8916及7621—7623准确归档。gate：`29C03E77DAA7BD3C36F4642443B86CCF411207EDF6F3B093CCAABCCC8428EB5B`。
+- M4实际7561—7563、7571—7573文学结论与限制继承；原1B723 pilot／D528 style已准确归档，当前控制分别A874127B…8CB1／A7117E91…9888并标stale，等实际后继绑定，不冒当前正式接受。[文化M4闭合](../../build/native-construction/root-cultural-transfer-correction-20261018/cultural-m4-project-closeout-20261022.json)及各原锁保完整历史范围，style-guide／taste正文未改。
 - 本入口精简前完整记录已在本地Git `737be0a` 保存，历史失败、检查计数与读域不抹去。正式证据保原件；安全点只保存准确本批文件，不整仓add、不推送。
 
 ### 文学边界
