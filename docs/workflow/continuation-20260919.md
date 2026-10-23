@@ -52,8 +52,8 @@
 - `/root/m3_final_four_repairs_c_20261018`：新M2 PROJECT独立C、三窍英语P及SU110准确当地hold已冻结；已停，待两M3必要绑定按其准确原责任接续。不自审三窍英语。
 - `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A、三窍中文及英语A均已accepted并冻结；当前已停，待两M3必要绑定沿原责任接续，不审裁自己的SU58新稿。
 - `/root/m4_bilingual_counter_astra`：[三窍英语独立C](../../build/native-construction/m4-bilingual-counter-20261018/m5-seven-components-20261023/three-apertures-english/counter-review.md)已冻、无必修；当前恢复一路M5，只续SU117；SU116的45段draft已保存，不将已裁未装提案当正式采用。八源原作者、中文消费P及其他真实C责任沿原件继承。
-- `/root/m3_install_compatibility_independent_sol`：[三类生成源证据完整窄修](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-m2-generated-evidence-20261023/REPORT.md)已冻结，357输入／15输出核对零差。只改critical、paragraphs与source-units三类实际读域及旧前态上下文，不改文学结论；独立增量核验已通过并由根接入，M4只读准备已安全停下、未作文学结论；第三轮六类独立部件均真通过，已极小复现metadata旧Path句柄与外层observer逻辑文件stat不符；现仅做一处分支后继，让两metadata沿既有虚拟旧字节读取且仍监测真实旧物理path，不改observer/validator/接受合同，不重跑装配。
-- `/root/m3_final_delivery_verification_sol`：[三类增量独立核验](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-eight-source-m2-generated-evidence-independent-20261023/REPORT.md)已冻结通过，374输入／9输出核对零差；1251引用、旧7404十文件读域、拟后态registry及27负例通过。当前接固定BB132候选的安全部分交接，先读冻结诊断与一处分支差分；完整候选锁到齐后只核必要observer嵌套增量。既有三类读取结果直接继承，不冒称真实M2事务成功。
+- `/root/m3_install_compatibility_independent_sol`：[BB132一处分支候选](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-m2-guard-read-domain-20261023/REPORT.md)已冻结，75输入／9输出核对零差。原guard与原observer在真实旧域组合通过，3991依赖含四条旧/当前metadata路径，14反例拒绝；observer/validator/合同不变。当前已停，未装配或正式写；每次旧paragraphs读取增加约77MiB临时内存，代价保留说明。
+- `/root/m3_final_delivery_verification_sol`：[三类增量独立核验](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-eight-source-m2-generated-evidence-independent-20261023/REPORT.md)已冻结通过，374输入／9输出核对零差；1251引用、旧7404十文件读域、拟后态registry及27负例通过。当前已收到固定BB132完整候选锁，只核必要observer嵌套增量。既有三类读取结果直接继承，不冒称真实M2事务成功。
 
 真正最终审裁者须读完整有效锁定P/C并明确处分，保三方真实不同身份。机械准备不取得文学作者身份；生产者确认冻结准确输出。未变已裁成果不因包装、物理顺序、旧字段名或可再生缓存变化而失效。
 
