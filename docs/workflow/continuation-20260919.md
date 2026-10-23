@@ -95,7 +95,12 @@ SU125已全读106段，仅P26/P31/P32周安姓名接口当地hold，0draft；[�
 
 - 冰风罩三处[最小中文P](../../build/native-construction/m4-bilingual-counter-20261018/m5-bingfengzhao-local-chinese-20261024/producer-zh.md)已冻结，根全文读P／来源读域及17输入／4输出核同；33段实际窗口支持153P14／157P48／164P64当地同指、预计／推断／另有准备分层。仅[冰风]＋[罩]词面与具体法宝所指，不补形制、材质、机制、持有史或全书同名唯一；有限定位与有界本书义判断不当作无源证明，无新增外部文化主张。待不同C/A，无英语候选、编号或整章放行，P3等待真实style P优先C。
 
-- 固定批准pilot raw为F08B65518773F55BA7AFC3C7F38FA2BA45D4B2B4D4A33D466DA7D7CFD5717178；仅真实7661—63治理与status，根标准纯函数核完整受管载荷同值、subject仍A6C4，三行39字段同各实际原行；尚未正式登记。[style真正P7671](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-m4-current-controls-20261024/style-producer.md)已冻，根全文P／交接及29输入／7输出零差、四件准确归档；候选09BEA411…B45C、subject66D5018A…4D5C准确绑定F08B，完整guide/taste和旧有效结论继承。P3正在真正style C；P1等待窗口接冰风罩中文独立C，不将该新局部作为M4前置。完整M4仍待真实style C/A与一次标准登记，不预签门禁。
+- 固定批准pilot raw为F08B65518773F55BA7AFC3C7F38FA2BA45D4B2B4D4A33D466DA7D7CFD5717178；仅真实7661—63治理与status，根标准纯函数核完整受管载荷同值、subject仍A6C4，三行39字段同各实际原行；尚未正式登记。[style真正P7671](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-m4-current-controls-20261024/style-producer.md)已冻，根全文P／交接及29输入／7输出零差、四件准确归档；候选09BEA411…B45C、subject66D5018A…4D5C准确绑定F08B，完整guide/taste和旧有效结论继承。[真正C7672](../../build/native-construction/m4-bilingual-counter-20261018/m5-eight-source-m4-current-controls-counter-20261024/style-counter-review.md)已冻、无必修，根全文读及27输入／3输出零差、正文准确归档，已交原真正A7673。完整M4仍待实际style A与一次标准登记，不预签门禁。
+
+- SU166全读143段、0draft；[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v03j-20261024/production-notes-SU166.md)，根全文读及30输入／2输出核同。仅P54天魔散人所指六欲之师的当地称名许可未在实际有限查域取得；1764／1766／1569等背景提及不自动批准该名。腹欲、内魔誓及六欲短称等有效许可沿用，人物误推、未知青年与物件、四变八及永久降阶均保声源／数量／条件。164—166合计384段已读、0draft；167—169已另批交正文线。
+
+- 天罡国[五段英语真正C](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-tiangang-country-local-english-counter-20261024/counter-review.md)已冻、无必修，根全文读及26输入／2输出核同；31段读域、专业来源实见与文学整名的区分、国／宗同形呼应取舍及五段声源条件均明确保留。待原真正A，不将C当正式采用或整章放行。
+- 冰风罩[三处中文真正C](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-bingfengzhao-local-chinese-counter-20261024/counter-review.md)已冻、无必修，根全文读C／读域及17输入／3输出核同；33段语境与三个声源层次明确处分，无英语候选或固定文化来源断言。待不同真正A，不作为M4前置。P3另接SU165P11画龙点睛最小中文承接，沿实际成句和所需外证，不扩大整章或最早出处研究。
 
 ### 当前角色与交接
 
