@@ -12,6 +12,9 @@
 
 ### 已完成并直接继承
 
+- PROJECT引用bytes[私有技术修复](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-new16-project-reference-bytes-20261024/REPORT.md)已由作者冻结：patch685393F9…E202、候选LF C8944675…4858；根全文读报告／精确补丁／26项实际窄结果，并按该锁真实files结构核96输入／5输出同值。只适配同一PROJECT两引用的可选bytes、七函数13调用点，通用lock严规则和原后验不变；真正7681—83签24/11及同源到7631已窄核，哨兵不冒完整source/M1证明。不同技术身份正独立核查，正式代码仍86F0，未安装或重跑。第二次单次记录器仅已写语法核验，未执行。
+- SU184全读46段及183末6段、0draft／0QA，根全文读[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su184-186-draft-20261024/production-notes-SU184.md)并核9输入／2输出同值。P37两处丹田实际待三窍已裁路线正式安装，不把金丹本体替处所，不传朵目／天魔hold；P2继续185—186，最多186。
+
 - 天魔散人中文[独立C](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-tianmo-sanren-local-chinese-counter-20261024/counter-review.md)已冻1A7F03AD…0252，支持完整71目标段74称面及其限制、无实质必修。根全文读C／实读范围，29输入／2输出核同；C本人新读105段，不冒P的206段，两个中文词条及必要旧链按实际责任处分。不同A已收到准确C，最终裁定尚待；不选英语、不改旧源或放行整章。
 - SU182／183分别完整读79／98段，均0draft／0QA；根全文读[182说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-su181-183-draft-20261024/production-notes-SU182.md)、[183说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-su181-183-draft-20261024/production-notes-SU183.md)，分别核8/2、12/2同值。182只承P30朵目，183实际P2天魔散人／P66朵目；不扩旧中文71段提案、不重复同一阴性查询、不把generated表面异常另立源修前置。181—183合232段／14207字新读，未成稿；C3在183安全停，未读184。
 
