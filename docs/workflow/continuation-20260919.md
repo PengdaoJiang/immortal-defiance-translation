@@ -122,9 +122,9 @@ SU169全读104段、0draft；[说明](../../build/native-construction/m3-final-f
 
 文学均用GPT-6 Astra／xhigh／ordinary；技术均用GPT-6.1 Sol／xhigh。每人只接本职准确有效输入，历史只为具体依赖读取。
 
-- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。真实M4六行与F08B／C87F控制已冻，根25输入／4输出核同并保存；标准安装已成功，本人停写。下一16项标准物化、作者确认、独立C/A及602C证据后继均按上文已完成原件继承，待M4安全闭合后接实际治理与标准安装，不重复文学审裁。
-- `/root/m3_final_four_repairs_c_20261018`：唯一当前M5正文线已完成167—169整批298段实读／0draft，全部真实当地说明已保存；此前完整稿与未变责任沿原件。天罡国英语C已冻、根26/2核同；SU165P11[画龙点睛中文C](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-hualongdianjing-local-chinese-counter-20261024/counter-review.md)已冻、无必修，根全文读及18输入／2输出核同，待不同A。现另批接SU170—172正文，逐单元冻结，不自派173，不自用未装提案。
-- `/root/m3_final_places_wanglin_a_20261018`：原真正最终A，已完成八源M3、完整pilot7663和style7673，根按各真实链核读归档，未变完整文学责任不重审。天罡国[五完整段英语A](../../build/native-construction/m4-final-adjudicator-20261018/m5-tiangang-country-local-english-20261024/adjudication.md)已真实accepted、无必修，根全文读A／读域及18输入／3输出核同；Celestial Dipper Country及全部用途、专业构件非整名实见、国宗同形呼应损失和条件／声源／未知明确接受，尚未安装。当前转冰风罩三完整段中文A。不得自裁本人生产／反审件，不审裁自己的SU58新稿。
+- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。M4真实最终控制和六行已正常安装，本件不再重跑。现派已裁16新增NOM3396—3411的最小实际治理／标准安装准备，继承B756物化、EEB214作者确认、3E57 C、2826 A及602C证据后继；原P2作者身份、67用途与全部结论不变，准备到需真实责任的准确subject／载荷边界即安全交根，不预签未来收据、supported状态或PROJECT，不并其他局部件。
+- `/root/m3_final_four_repairs_c_20261018`：正文已独立读完170—172共222段、0draft，根按99／50／73段和24／15／23输入、各2输出核同，均有准确当地说明，不自派173。天罡国英语C及画龙点睛中文C已冻保存，后者待不同A；此前完整稿与全部未变责任继承。当前安全停，等根下一具体派发。
+- `/root/m3_final_places_wanglin_a_20261018`：原真正最终A，已完成八源M3、完整pilot7663和style7673，根按各真实链核读归档，未变完整文学责任不重审。天罡国[五完整段英语A](../../build/native-construction/m4-final-adjudicator-20261018/m5-tiangang-country-local-english-20261024/adjudication.md)已真实accepted、无必修，根全文读A／读域及18输入／3输出核同；Celestial Dipper Country及全部用途、专业构件非整名实见、国宗同形呼应损失和条件／声源／未知明确接受，尚未安装。冰风罩中文A亦accepted，根14输入／3输出核同；当前另接画龙点睛单完整段中文真正A。不得自裁本人生产／反审件，不审裁自己的SU58新稿。
 - `/root/m4_bilingual_counter_astra`：真实M4完整pilot/style C已冻并正式登记，中文生产不能自审。寂灭界八完整段九称面英语P已冻、根43/4核同，待不同C/A。冰风罩中文真A已接受，现接三完整段英语P，保原33段中文责任及全部声源/未知，不照已撤目录标签预定译名。画龙点睛中文P/C已冻，另由真正A处置。
 - `/root/m3_install_compatibility_independent_sol`：当前安全停。新16单reader私有patch与作者48输入／5输出核验沿原锁；M4完成后根已准确接入raw7BF/LF25FE，未重做测试或全QA，实际proposed资格仍不能由技术兼容提升。
 - `/root/m3_final_delivery_verification_sol`：当前安全停。新16兼容独立54输入／7输出及17＋1反例沿真实原结果；根已接同LF候选。M4完整实际返回用明确datetime编码成功保存，未用default=str、未丢失本次报告或重跑登记。
@@ -148,6 +148,8 @@ SU170全读99段、0draft；[说明](../../build/native-construction/m3-final-fo
 - 本入口精简前完整记录已在本地Git `737be0a` 保存，历史失败、检查计数与读域不抹去。正式证据保原件；安全点只保存准确本批文件，不整仓add、不推送。
 
 SU171全读50段、0draft；[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v03l-20261024/production-notes-SU171.md)，根全文读及15输入／2输出核同。气海／气海穴题头和P16/P27/P29实际依赖既有三窍待装根，但地点是古神体内、且在气海之外；不把原36用途的王林功法条件整套移用，也不重做背景。领悟者许可继承；手诀危险与仍可能逃离两面保留，不武断改成伪诀。172独立继续。
+
+SU172全读73段、0draft；[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v03l-20261024/production-notes-SU172.md)，根全文读及23输入／2输出核同。仅本章天魔散人、气海／祖窍未装依赖；P53紫府识海已有原BL269及当前完整用途许可，不沿96独立处所再造hold，P27神识不误换整片识海或元婴。题头沿现行Ancient God Inheritance，手骨与两路传承分开，师父后出暗助／阻逃与欲念列举不前移或静默统一。170—172共222段实读、0稿，173尚未派。
 
 ### 文学边界
 
