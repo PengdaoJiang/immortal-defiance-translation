@@ -1,0 +1,43 @@
+2026-10-23 本对话负责的收口机制小修（不是新的效率实验）
+
+责任：架构和里程碑优化任务 01a0b8c1-7ced-7c41-b368-e277ca11bdab。
+施工主任务只负责安全接入及唯一正式写入，不需重新设计本差分。
+正式源修/文学成果、注册表、快照和Git index均未由本任务修改。
+
+候选：candidate.patch，仅三个现有函数，未增加模块、CLI、缓存、开关或管理体系。
+补丁SHA256：AF75D93DE87E993522F2FA97C0C3595EFCFFA97C12302505DCB656FA922BCE0E。
+针对正式脚本CRLF/-text属性，检查补丁用 git apply --check --ignore-space-change；不得覆盖当前整份源码。
+
+一、实际问题与改动
+
+1. 运行记录 m5-three-existing-project-observer-stop-20261023.json 表明：标准登记已成功，外围观察器因断言 observed==1 而停止。两份报告可分别是中文guard和英文全视图，不是证明可删一次内部校验。
+现有 _preflight_m3_project_receipts 丢弃已通过的完整命名报告，导致调用者为取回结果临时观察或另跑全验。现在直接返回该实际报告及准确源hash，assemble_m3_task_receipts 随原有收据报告字段一并返回；结果对象在正式写入前构造，避免返回值装配错误发生在成功登记之后。
+同次有效状态下，现有 capture_m3_naming_snapshot 可接 result['nomenclature_report'] 与 result['source_critical_sha256']；不需要observer、不需要重新生成精简报告。原中文guard、英文全验、M2快照和PROJECT责任链检查全部保留。该完整返回只在内存供程序承接，不应重复写入模型上下文或再生成多份报告。
+这不是持久证明：不得把返回值跨运行/跨输入版本当跳验凭据。新补丁没有自动capture、额外漂移保护或失败恢复；现有独立snapshot CLI仍会全验，未声称所有CLI调用已去重。外部依赖有实际变化时仍按原规则检查。登记已经成功但后续失败时不得重复追加三行。
+
+2. assemble_m2_task_receipts 在同一正式候选同时有batch与PROJECT接受时，会先后调用v2的同一中文全验；project=True完整包含batch检查，再检查PROJECT链。本补丁仅在“正式registry＋external v2＋两类同时存在”时不再调用前一次batch预检。旧v1、仅batch、仅PROJECT、私有registry保持原分支；PROJECT拒绝时仍不写登记。
+这是静态及离线条件分支验证，不宣称本次8源已走过此分支或节约了具体分钟/额度。
+
+二、验证
+
+test_closeout_reuse.py 在一次性目录仅复制并应用单个源码文件，随后在独立测试进程装载三个候选函数；不复制项目、不改正式脚本、不作文学接受。命令：
+python -X utf8 build/native-construction/architecture-closeout-reuse-20261023/test_closeout_reuse.py
+python -X utf8 build/native-construction/architecture-closeout-reuse-20261023/test_closeout_reuse.py --baseline
+
+新增8项针对性测试通过，涵盖v2去重、legacy/单独/私有分支保持、PROJECT拒绝不写、实际报告对象及警告完整传递、原报告字段保持。旧测试选用M3后继与快照、M2外源路线及收据合并现成测试。无全书验证或真实安装。
+旧53项有5项已有失败；候选加8项后61项仍是同5项失败。不可声称整套测试全绿。未改变这些旧测试、文学校验器或绕开失败。
+基底552FD…3A07上的53项与候选61项已对照。施工继续接入其源修事务后，候选在F0F12…2F970基底再次运行61项，仍是同5项失败；具体最终复核数据见results.json。
+
+独立辅助 optimization_status_check 已只读审查原最小差分并独立运行新增8项通过：仅证明上述窄边界，不是跨源真实安装通过。之后的唯一调整是把结果字典构造移到atomic_write之前，返回内容和校验顺序未变。
+
+三、接入边界及入口核对
+
+本补丁不碰正在施工的8源跨阶段事务。原态全验、新候选验证、写后回滚验证消费不同状态，不删除或合并；不要求重做既有文学P/C/A。由主任务在最近代码安全点局部应用，保留其当前更改，按实际差分确认即可，不把本小修变成当前安装的新增门禁。
+
+主任务已于17:56将当前入口由28170字节收至11578字节，减58.9%，并清除旧42稿/M3 inactive/2791未装等待理由。本任务不再重复生成整份入口。逐链接核对发现两个失效地址，须仅改当前入口指针，锁稿原件不改：
+build/native-construction/m4-bilingual-counter-20261018/m5-v02o-20261023/production-notes.md
+  -> 同目录 production-notes-SU102.md
+build/native-construction/m4-bilingual-counter-20261018/m5-v02p-20261023/production-notes.md
+  -> 同目录 production-notes-SU103.md
+
+已裁未变直接继承；必要独立审裁、一路M5正文和唯一正式出口保持。未新启文学模型批次，未使用外部资料、增加管理系统或重启30/60秒研究。

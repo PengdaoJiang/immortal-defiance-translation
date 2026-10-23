@@ -1,0 +1,58 @@
+diff --git a/scripts/novel_pipeline.py b/scripts/novel_pipeline.py
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -21290,6 +21290,10 @@
+         if (
+             incoming_accepted_batch
+             and registry_path.resolve() == TASK_RECEIPTS_PATH.resolve()
++            and not (
++                incoming_accepted_project
++                and _m2_external_route(load_json(NOMENCLATURE_MANIFEST_PATH))
++            )
+         ):
+             _preflight_m2_accepted_batch_bundle(temporary_path)
+         if (
+@@ -22230,8 +22234,12 @@
+-def _preflight_m3_project_receipts(receipt_path: Path) -> None:
+-    """Bind the final M3 PROJECT chain to the current naming projection."""
++def _preflight_m3_project_receipts(receipt_path: Path) -> dict[str, Any]:
++    """Bind PROJECT and return the actual validated inputs for its next step.
++
++    This result is not a persistent proof or permission to ignore later drift.
++    Keep both the Chinese guard and the complete English validation intact.
++    """
+     _, _, _, _, corpus, critical_sha256 = _current_corpus_for_assembly()
+     report = validate_nomenclature(corpus, critical_sha256, receipt_path=receipt_path)
+     m2_snapshot = validate_m2_nomenclature_snapshot(
+         report, critical_sha256, receipt_path=receipt_path
+     )
+     if (
+@@ -22294,6 +22302,10 @@
+         raise PipelineError(
+             "M3 PROJECT receipt preflight failed: " + "; ".join(errors[:12])
+         )
++    return {
++        "nomenclature_report": report,
++        "source_critical_sha256": critical_sha256,
++    }
+ 
+ 
+ def assemble_m3_task_receipts(
+@@ -22350,9 +22362,14 @@
+-        _preflight_m3_project_receipts(temporary_path)
++        preflight = _preflight_m3_project_receipts(temporary_path)
+-        atomic_write_text(registry_path, combined_text)
+-        return combined_report
++        result = {
++            **combined_report,
++            "nomenclature_report": preflight["nomenclature_report"],
++            "source_critical_sha256": preflight["source_critical_sha256"],
++        }
++        atomic_write_text(registry_path, combined_text)
++        return result
+     finally:
+         temporary_path.unlink(missing_ok=True)
+ 
+ 
+ def _m4_entry_is_authorized(
+     nomenclature_report: dict[str, Any],

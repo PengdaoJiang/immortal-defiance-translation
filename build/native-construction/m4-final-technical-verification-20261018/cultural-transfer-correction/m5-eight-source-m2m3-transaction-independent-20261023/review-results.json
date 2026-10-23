@@ -1,0 +1,47 @@
+{
+  "author_outputs_verified": 19,
+  "exact_candidate_patch": true,
+  "candidate_LF_sha256": "3AB6A2544DA45433BB36AF78737A6F0EA882247EEFB23529D1346EF05146BFB4",
+  "contracts": {
+    "tests": 29,
+    "failures": 0,
+    "errors": 0,
+    "synthetic_contract_fixtures_only": true,
+    "new_PROJECT_real_positive": false,
+    "formal_writes_or_fullQA_guard_assembly": false
+  },
+  "actual_M1": {
+    "valid": true,
+    "complete": true,
+    "scopes": 2093,
+    "batches": 182,
+    "changed_rows": 46,
+    "content_changed_scope_ids": [
+      "SU-000005",
+      "SU-000047",
+      "SU-000048",
+      "SU-000055",
+      "SU-000060"
+    ],
+    "unchanged_package_rows": 2047,
+    "inherited_content_records": 41,
+    "actual_full_source_precheck_calls": 1
+  },
+  "unrelated_repaired_mutation": {
+    "scope_id": "SU-000013",
+    "errors": [
+      "M1 producer scope_records[0].scope_subject_sha256 does not match current ledger/source evidence",
+      "M1 producer scope_records[0].review_status does not match current ledger/source evidence",
+      "M1 counter-review scope_reviews[0].scope_subject_sha256 does not match the governed ledger row",
+      "M1 adjudication scope_adjudications[0].scope_subject_sha256 does not match the governed ledger row",
+      "M1 adjudication scope_adjudications[0].disposition does not match the governed ledger row"
+    ]
+  },
+  "old_actual_M2_not_new_authority": "M2 source transaction requires the actual new PROJECT chain and exact 24 predecessors",
+  "gate_only_M1_five_locks_and_all_other_fields_unchanged": true,
+  "extra_thread_read_is_current": true,
+  "extra_watched_drift_rejected_with_open_restored": true,
+  "real_new_M2_cross_source_positive": false,
+  "no_new_PCA_or_receipts": true,
+  "no_formal_writes_or_Git_full_QA_guard_build_or_actual_assembly": true
+}
