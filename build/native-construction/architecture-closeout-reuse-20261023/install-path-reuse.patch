@@ -1,0 +1,158 @@
+diff --git a/scripts/novel_pipeline.py b/scripts/novel_pipeline.py
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -22304,10 +22304,22 @@ def assemble_m3_naming_system(
+     config, source_text, lines, records, corpus, critical_sha256 = (
+         _current_corpus_for_assembly()
+     )
+-    current_report = validate_nomenclature(
+-        corpus, critical_sha256, receipt_path=registry_path,
+-        _chinese_only=successor_registry_path is None or after_m2_successor,
++    # The formal v2 guard already returns this exact current Chinese view.
++    # Consume that result once; candidate and post-write checks remain separate.
++    current_m2_guard_used = (
++        after_m2_successor
++        and registry_path.resolve() == TASK_RECEIPTS_PATH.resolve()
++        and load_json(M2_NOMENCLATURE_SNAPSHOT_PATH).get("schema_version") == 2
+     )
++    if current_m2_guard_used:
++        current_report = require_m2_external_acceptance_for_m3(
++            M2_NOMENCLATURE_SNAPSHOT_PATH
++        )
++    else:
++        current_report = validate_nomenclature(
++            corpus, critical_sha256, receipt_path=registry_path,
++            _chinese_only=successor_registry_path is None or after_m2_successor,
++        )
+     if successor_registry_path is not None and not after_m2_successor:
+         prior_m3 = validate_m3_naming_snapshot(
+             current_report, critical_sha256, receipt_path=registry_path
+@@ -22323,7 +22335,7 @@ def assemble_m3_naming_system(
+             + "; ".join(current_snapshot["errors"][:8])
+         )
+     frozen_m2 = load_json(M2_NOMENCLATURE_SNAPSHOT_PATH)
+-    if frozen_m2.get("schema_version") == 2:
++    if frozen_m2.get("schema_version") == 2 and not current_m2_guard_used:
+         require_m2_external_acceptance_for_m3(M2_NOMENCLATURE_SNAPSHOT_PATH)
+     frozen_projection_sha256 = frozen_m2.get("chinese_projection_sha256")
+     if current_report.get("chinese_projection_sha256") != frozen_projection_sha256:
+@@ -22872,5 +22884,7 @@ def assemble_m4_task_receipts(
+     pilot and style controls.
+     """
++    if _pipeline_governance._active_receipt_context() is not None:
++        raise PipelineError("cannot assemble M4 inside a read-only receipt context")
+     combined_text, _candidate_rows, official_registry_sha256 = _prepare_task_receipt_merge(
+         candidate_path, registry_path=registry_path
+     )
+@@ -22880,46 +22892,49 @@ def assemble_m4_task_receipts(
+     try:
+-        combined_report = validate_task_receipts(temporary_path)
+-        if not combined_report["valid"]:
+-            raise PipelineError(
+-                "Combined M4 receipt candidate failed validation: "
+-                + "; ".join(combined_report["errors"][:12])
+-            )
+-        pilot_document = load_json(PILOT_APPROVAL_PATH)
+-        style_document = load_json(STYLE_FREEZE_PATH)
+-        current_ids = _m4_control_receipt_ids(pilot_document, style_document)
+-        missing_current_ids = current_ids - set(combined_report["by_id"])
+-        if missing_current_ids:
+-            raise PipelineError(
+-                "Combined M4 receipt registry is missing current control references: "
+-                + ", ".join(sorted(missing_current_ids))
+-            )
+-
+-        _, _, _, _, corpus, critical_sha256 = _current_corpus_for_assembly()
+-        nomenclature_report = validate_nomenclature(
+-            corpus, critical_sha256, receipt_path=temporary_path
+-        )
+-        if not _m4_entry_is_authorized(
+-            nomenclature_report,
+-            critical_sha256,
+-            receipt_path=temporary_path,
+-        ):
+-            raise PipelineError("M4 receipt assembly requires the accepted locked M3 gate")
+-        pilot_report = validate_pilot_approval(
+-            corpus,
+-            critical_sha256,
+-            entry_authorized=True,
+-            receipt_path=temporary_path,
+-        )
+-        style_report = validate_style_freeze(
+-            entry_authorized=True,
+-            pilot_report=pilot_report,
+-            receipt_path=temporary_path,
+-        )
+-        if not pilot_report["complete"] or not style_report["complete"]:
+-            raise PipelineError(
+-                "M4 controls failed final receipt preflight: "
+-                + "; ".join(
+-                    [*pilot_report["errors"], *style_report["errors"]][:16]
+-                )
+-            )
++        # Reuse the existing read-only receipt context, then rehash and exit
++        # before any formal write. Distinct registry paths remain distinct.
++        with _pipeline_governance.receipt_validation_context():
++            combined_report = validate_task_receipts(temporary_path)
++            if not combined_report["valid"]:
++                raise PipelineError(
++                    "Combined M4 receipt candidate failed validation: "
++                    + "; ".join(combined_report["errors"][:12])
++                )
++            pilot_document = load_json(PILOT_APPROVAL_PATH)
++            style_document = load_json(STYLE_FREEZE_PATH)
++            current_ids = _m4_control_receipt_ids(pilot_document, style_document)
++            missing_current_ids = current_ids - set(combined_report["by_id"])
++            if missing_current_ids:
++                raise PipelineError(
++                    "Combined M4 receipt registry is missing current control references: "
++                    + ", ".join(sorted(missing_current_ids))
++                )
++
++            _, _, _, _, corpus, critical_sha256 = _current_corpus_for_assembly()
++            nomenclature_report = validate_nomenclature(
++                corpus, critical_sha256, receipt_path=temporary_path
++            )
++            if not _m4_entry_is_authorized(
++                nomenclature_report,
++                critical_sha256,
++                receipt_path=temporary_path,
++            ):
++                raise PipelineError("M4 receipt assembly requires the accepted locked M3 gate")
++            pilot_report = validate_pilot_approval(
++                corpus,
++                critical_sha256,
++                entry_authorized=True,
++                receipt_path=temporary_path,
++            )
++            style_report = validate_style_freeze(
++                entry_authorized=True,
++                pilot_report=pilot_report,
++                receipt_path=temporary_path,
++            )
++            if not pilot_report["complete"] or not style_report["complete"]:
++                raise PipelineError(
++                    "M4 controls failed final receipt preflight: "
++                    + "; ".join(
++                        [*pilot_report["errors"], *style_report["errors"]][:16]
++                    )
++                )
+         try:
+@@ -22933,6 +22948,17 @@ def assemble_m4_task_receipts(
+                 "Official receipt registry changed during M4 preflight; aborting to "
+                 "avoid losing a concurrent append"
+             )
++        # Preserve the existing receipt result and the actual complete checks.
++        # Same-call consumers need not rebuild them; this is not a durable proof
++        # or permission to reuse them after any effective input changes.
++        combined_report.update(
++            nomenclature_report=nomenclature_report,
++            source_critical_sha256=critical_sha256,
++            pilot_report=pilot_report,
++            style_report=style_report,
++        )
+         atomic_write_text(registry_path, combined_text)
+         return combined_report
++    except _pipeline_governance.ReceiptValidationDriftError as exc:
++        raise PipelineError(str(exc)) from exc
+     finally:
