@@ -124,12 +124,12 @@ SU169全读104段、0draft；[说明](../../build/native-construction/m3-final-f
 
 文学均用GPT-6 Astra／xhigh／ordinary；技术均用GPT-6.1 Sol／xhigh。每人只接本职准确有效输入，历史只为具体依赖读取。
 
-- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。16项完整M2实体与prepared输入已冻，根67引用／24正式前态／22输出核同，准确FE219历史已原字节归档。原P2现接真正PROJECT生产；本角色安全停待其真实P/C后最终119治理格与准确锁续接，不虚填未来收据。不重做已裁16文学，不并其它局部件，M3包尚未选。
+- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。16项完整M2实体与prepared输入已冻，根67引用／24正式前态／22输出核同，准确FE219历史已原字节归档。原P2现接真正PROJECT生产；本角色安全停待真实P/C后最终119治理格及准确锁续接，不虚填未来收据。根已读实际M3协议并采纳其只读方案：16项／67用途归原P2一份新增局部包，旧18包3355项直接继承，不按类别拆回；新包canonical输入须待实际新M2 captured。现有successor对新scope强索旧链的窄兼容另留后续技术派单，未运行或改变代码、不假造前驱。
 - `/root/m3_final_four_repairs_c_20261018`：正文170—172共222段／0draft的准确当地说明已冻；不自派173。天罡国、寂灭界、冰风罩、画龙点睛英语C均完成并已获不同A；画龙点睛C根29/2核同。原16作者12格确认25E2已冻、根27/2核同；当前本人接完整new16 M2真正PROJECT生产／准确候选确认，继承未变2156组和16文学链，不预签未来C/A或119格治理，不重研既裁结论、不扩170用法。
-- `/root/m3_final_places_wanglin_a_20261018`：真正最终A。八源M3、完整pilot7663／style7673以及天罡国、寂灭界、冰风罩中文／英语局部A均已完成并按真实链核读；未变文学责任继承。画龙点睛英语完整两句现已真正accepted、无必修，根全文读A／读域及23输入／3输出核同，全部备选、文化图像、声音／条件和未知明确处分。当前安全停，不扩170以后、不开整章许可，不自裁本人生产／反审件。
+- `/root/m3_final_places_wanglin_a_20261018`：真正最终A，八源／M4及天罡国、寂灭界、冰风罩、画龙点睛各局部链已完成、未变责任继承。画龙点睛英语accepted、无必修，根全文读及23/3核同。当前利用等待段临时接SU173单单元producer工作，先完整读源与实际依赖核对，可交完整draft或准确当地hold，不自派174；今后不得自裁本稿（同SU58）。完成安全交接后才回真正A角色，审不同作者的new16 PROJECT，不自审本人生产／反审件。
 - `/root/m4_bilingual_counter_astra`：真实M4完整pilot/style C已冻并正式登记；中文生产不能自审。寂灭界八段、冰风罩三段、画龙点睛单段英语P均已获不同真正C/A，准确局部责任继承，尚未安装。当前安全停，待完整新16 M2真实P冻结后接该PROJECT独立C，不自审本人生产件。
-- `/root/m3_install_compatibility_independent_sol`：纯中文追加私有补丁102/5及不同技术者108/7已核，根正式接入7DE/LF2E4B；原真实测试与失败历史照存，不复跑。当前定点处理同源新M2 PROJECT沿准确旧7631读取历史D9源证据；根已实际读M1 source locator，允许同一严格前驱定位供两处既有消费者使用，避M1/M2递归，原端点源／M1／metadata检查不删。新PROJECT真实P/C/A未有，不造未来接受正例；真7631读取与负例可窄测，完整新路线留实际链，不跑全QA。
-- `/root/m3_final_delivery_verification_sol`：纯中文append独立窄核已通过，[完整实际报告](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-new16-chinese-append-independent-20261024/REPORT.md)由根全文读及108输入／7输出核同；实际permission／witness各一次、准确16/8和旧路线通过、31原＋2新反例全拒，未造新接受。根已接同LF候选，不重跑本测试；当前安全停。此前共冻reader54/7与M4完整报告责任继承。
+- `/root/m3_install_compatibility_independent_sol`：纯中文append两reader已安装7DE/LF2E4B，原102/5和不同108/7责任继承。新[历史源定位私有候选](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-new16-inherited-source-reader-20261024/REPORT.md)现已冻，根全文读报告／patch／实际结果及75输入／6输出核同；只改M1 locator／M2 evidence reader并共用一个严格前驱定位器，125增22减，候选LF6B08。25窄检查／18拒绝通过，真7631的15输出／24前态／11锁定文件／三源ref核通；只抛异常的哨兵证明派发，不冒完整源重构。新同源P/C/A尚无，跳转分支真实正向未跑，不能代完整QA。两初次测试断言错误保史，13正式保护件未变；当前安全停，交不同技术者。
+- `/root/m3_final_delivery_verification_sol`：此前纯中文append108/7、共冻reader54/7及M4完整报告责任继承，不重复全QA。当前独立窄核历史源定位私有候选DF578报告／D727patch，重点是每跳真正签定P/C/A／24前态／历史registry与M1不变、闭链／循环／退出漂移、当前三类源证据边界和不递归。可复核真实窄测，不造未来new16已接受链，不运行完整source/M1/metadata、guard或安装。
 
 角色段仅列本轮实际派单；被替换的流水重复叙述完整保存在Git `1ac98d5`。原P/C/A、原锁、准确实读域和所有文学限制仍由原件承担，本次入口整理不改变接受状态或内容。
 
