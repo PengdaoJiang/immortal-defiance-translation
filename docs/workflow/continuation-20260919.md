@@ -52,11 +52,11 @@
 
 文学均用GPT-6 Astra／xhigh／ordinary；技术均用GPT-6.1 Sol／xhigh。每人只接本职准确有效输入，历史只为具体依赖读取。
 
-- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。新M2实际已安装，准确captured raw FE2190EE…4829已交；优先完成两M3包最终标准绑定，继承已有两用途P/C/A，不重裁未变759项和16包。SU115两处中文独立C在最近安全边界收束，明确已完/未完，不与M3作者责任混淆。
-- `/root/m3_final_four_repairs_c_20261018`：新M2 PROJECT独立C、三窍英语P及SU110当地hold已冻结。SU115 P11/P28诗赋式描写的中文P已冻结，仅17段实际读域，待独立C/A；不处理虹儿、不出英语候选、不新立研究体系。八源两M3必要C仍优先，按准确原责任接续；不自审自己新产结论。
-- `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A、三窍中文及英语A均已accepted并冻结；当前已停，待两M3必要绑定沿原责任接续，不审裁自己的SU58新稿。
+- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。新M2实际已安装，准确captured raw FE2190EE…4829已交；优先完成两M3包最终标准绑定，继承已有两用途P/C/A，不重裁未变759项和16包。SU115两处中文独立C已完整冻结、无必须返修；真实独立A另行处理，不与M3作者责任混淆。
+- `/root/m3_final_four_repairs_c_20261018`：新M2 PROJECT独立C、三窍英语P及SU110当地hold已冻结。SU115 P11/P28诗赋式描写中文P已冻结，独立C支持原P、无必须返修，当前待A；仅17段实际读域；不处理虹儿、不出英语候选、不新立研究体系。八源两M3必要C仍优先，按准确原责任接续；不自审自己新产结论。
+- `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A、三窍中文及英语A均已accepted并冻结。当前只作SU115两处中文P/C的独立最终A，不处理虹儿/英语；两M3必要绑定仍沿原责任优先接续，不审裁自己的SU58新稿。
 - `/root/m4_bilingual_counter_astra`：[三窍英语独立C](../../build/native-construction/m4-bilingual-counter-20261018/m5-seven-components-20261023/three-apertures-english/counter-review.md)已冻、无必修；当前恢复一路M5，只续SU121；SU118的47段draft已保存，不将已裁未装提案当正式采用。八源原作者、中文消费P及其他真实C责任沿原件继承。
-- `/root/m3_install_compatibility_independent_sol`：BB132窄修已独立通过并接入，第四次M2事务现已真实成功；每次旧paragraphs读取约77MiB临时内存的代价保留。当前只读核八源/两用途与M4实际依赖范围，给最小后继方案，不改代码/正式文件或重跑全QA。
+- `/root/m3_install_compatibility_independent_sol`：[M4实际依赖范围](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-eight-source-m4-dependency-scope-20261023/REPORT.md)已冻结，根全文读及30输入／2输出核对零差；八变段/两用途不交pilot49锚，49段与七unit完整记录未变，既有指南通则仍有适用关系。报告只定位最小后继，不代文学判断。当前已停，不改代码或重跑QA；BB132窄修支持的真正M2事务已成功。
 - `/root/m3_final_delivery_verification_sol`：[BB132独立窄核](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-eight-source-m2-guard-read-domain-independent-20261023/REPORT.md)已冻结，88输入／10输出根核零差；本人隔离复现与一次真实guard/observer组合通过，四端监测、14反例及24前态保全通过。当前已停，不代表M2事务成功；旧已核结果按原范围继承。
 
 真正最终审裁者须读完整有效锁定P/C并明确处分，保三方真实不同身份。机械准备不取得文学作者身份；生产者确认冻结准确输出。未变已裁成果不因包装、物理顺序、旧字段名或可再生缓存变化而失效。
