@@ -28,6 +28,8 @@ NOM3399[最小源形索引后继](../../build/native-construction/m3-final-combi
 
 ### 已完成并直接继承
 
+- 残云果[中文真正最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-canyunguo-local-chinese-20261024/adjudication.md)已accepted、无必修，792F8FBA…1D0D9；根全文读裁定／读域，18输入／3输出核同。两完整用途、最小词界／原料角色、同名非同坛批及唯一字书背景逐项处分，A实际26源段／两raw记录／一官方字书页；人物自抿、仅闻新酒、邀徒与未知均保原。中文局部链闭合，仍无英语选择、安装或整章放行。
+
 - 天魔洞[英语真正最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-tianmodong-local-english-20261024/adjudication.md)已accepted、无必修，59E2AEAA…1EEC3；根全文读裁定／读域，29输入／3输出核同。两完整用途、全部备选／构式、Cave意象与kind null、300／200、跨段引语和钱昆听闻层次均明处分；A实际17源段／两英语及三普通词典页，原中文／天魔构件按真实责任继承。不扩大到整章或正式安装。
 
 - 残云果[中文独立C](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-canyunguo-local-chinese-counter-20261024/counter-review.md)已冻9EEB0195…15E19，支持准确P、无必修；根全文读C／读域，14输入／3输出核同。C实读26源段、两raw准确记录并独立访问MOE殘条；仅普通余云意象，不冒古果／原诗／借诗或果物药效。191介绍者邱四平、193旧葫芦酒非新坛已尝，同原料名非同坛批。已交不同原A，尚无中文最终接受／英语或安装。
@@ -199,7 +201,7 @@ SU169全读104段、0draft；[说明](../../build/native-construction/m3-final-f
 
 - `/root/m3_final_combination_astra`：唯一最终组合／ID出口。new16 M3机械件已冻，真实P8DA与不同C/A按顺序承接；7691/7692未登记、无A，不改旧锁。天魔洞英语C3331、残云果中文C9EEB均已完成核存。现安全停等new16真链所需的准确最终组合，不自派或预签未来责任。
 - `/root/m3_final_four_repairs_c_20261018`：SU190已完成接入；new16真正P8DA已原作者冻结并归档。现恢复M5仅SU194—196，逐单元保存、最多196，不自派197；私域m5-su194-196-draft-20261024。只按实际使用比对正面许可与待变依赖，不平移邻章hold；原191—193他人读域不移署本人。new16必要作者澄清优先安全转接，不改旧锁或消费未装新名。
-- `/root/m3_final_places_wanglin_a_20261018`：天魔洞英语A59E2已完成accepted并核存。现接残云果中文真正最终A：准确P B24B／9293、不同P1的C9EEB，仅191P24／193P28及唯一有限MOE背景、全部声源／未知；私域m5-canyunguo-local-chinese-20261024。new16真C到件后优先接其真实A，不扩英语、果史／两整章或预签。
+- `/root/m3_final_places_wanglin_a_20261018`：天魔洞英语A59E2、残云果中文A792F均已accepted并核存。现安全停待new16真C到件后准确派发其真实A；不自派英语、扩果史／两整章或预签未来责任。
 - `/root/m4_bilingual_counter_astra`：现接new16新增局部M3真正C7692，准确原作者P8DA、input DDF95／subject BFAB0、实际0CE4 M2；本人读完整有效链并明确承接原16项／67用途、范围口径与必要版本接口，未变既裁文学不重审。私域m5-new16-m3-project-counter-20261024；原7692仅预留，实际冻结才成C，不改候选表／旧锁、登记或跑全QA。
 - `/root/m3_install_compatibility_independent_sol`：历史源、PROJECT bytes及新M3包精确兼容均已获不同核验并由根接入，当前raw2799／LF2132。现安全停；不再派重复技术研究或完整QA。
 - `/root/m3_final_delivery_verification_sol`：历史源、PROJECT bytes、新M3包的独立窄核均完成并核存，分别保实际范围与未测边界。根在真实新M2闭合后已接无重叠的新M3包补丁，不拿合成责任行冒真实19包验收；助手安全停。
