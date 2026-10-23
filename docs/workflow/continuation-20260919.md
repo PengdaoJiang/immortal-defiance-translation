@@ -124,7 +124,7 @@ SU169全读104段、0draft；[说明](../../build/native-construction/m3-final-f
 
 - `/root/m3_final_combination_astra`：唯一最终组合／ID出口。真实M4六行与F08B／C87F控制已冻，根25输入／4输出核同并保存；标准安装运行中，本人停写。下一16项标准物化、作者确认、独立C/A及602C证据后继均按上文已完成原件继承，待M4安全闭合后接实际治理与标准安装，不重复文学审裁。
 - `/root/m3_final_four_repairs_c_20261018`：唯一当前M5正文线已完成167—169整批298段实读／0draft，全部真实当地说明已保存；此前完整稿与未变责任沿原件。天罡国英语C已冻、根26/2核同；SU165P11[画龙点睛中文C](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-hualongdianjing-local-chinese-counter-20261024/counter-review.md)已冻、无必修，根全文读及18输入／2输出核同，待不同A。现另批接SU170—172正文，逐单元冻结，不自派173，不自用未装提案。
-- `/root/m3_final_places_wanglin_a_20261018`：原真正最终A，已完成八源M3、完整pilot7663和style7673，根按各真实链核读归档，未变完整文学责任不重审。当前依次接天罡国五完整段英语A、冰风罩三完整段中文A，各自独立冻结交根。不得自裁本人生产／反审件，不审裁自己的SU58新稿。
+- `/root/m3_final_places_wanglin_a_20261018`：原真正最终A，已完成八源M3、完整pilot7663和style7673，根按各真实链核读归档，未变完整文学责任不重审。天罡国[五完整段英语A](../../build/native-construction/m4-final-adjudicator-20261018/m5-tiangang-country-local-english-20261024/adjudication.md)已真实accepted、无必修，根全文读A／读域及18输入／3输出核同；Celestial Dipper Country及全部用途、专业构件非整名实见、国宗同形呼应损失和条件／声源／未知明确接受，尚未安装。当前转冰风罩三完整段中文A。不得自裁本人生产／反审件，不审裁自己的SU58新稿。
 - `/root/m4_bilingual_counter_astra`：真实M4完整pilot/style C已冻并归档；冰风罩／画龙点睛中文P已本人冻结，等待不同C/A，不自审。当前接寂灭界8完整段9称面的英语P：153P72、167P85、168P1/P7/P87、169P1/P9/P65；完整TP022中文责任直接继承，保旁白非本体／人物续称等分层，不吸入邻近俗语或人物称名缺口。
 - `/root/m3_install_compatibility_independent_sol`：既有M2/M3最小兼容修复和真实标准成功已继承，当前安全停。新16共冻C输入reader私有patch已冻结、根48输入／5输出核同；9包装错误消除而12proposed拒绝与17反例保持，正式8C未改。待M4事务确实结束才由根接入，不制造新文学门槛或运行重复大QA。
 - `/root/m3_final_delivery_verification_sol`：既有技术独立核验与实际结果已继承，当前安全停。新16共冻输入patch独立核验已冻，根54输入／7输出核同，17既有＋1二次读取漂移反例保持；完整实际报告的datetime明确编码已纯内存核验，不使用泛化default=str，也不改原报告。无正式修改或追加全QA。
