@@ -1,0 +1,62 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -10316,15 +10316,27 @@
+ ) -> list[dict[str, str]]:
+     """Install signed Chinese fields without erasing later M3-owned values."""
+     ids = lambda rows: [row["name_analysis_id"] for row in rows]
+-    current_ids = ids(current)
+-    if (len(set(current_ids)) != len(current_ids)
+-            or ids(candidate) != current_ids or ids(witness) != current_ids):
+-        raise PipelineError("M2 successor NAME membership/order must remain unchanged")
++    current_ids, candidate_ids, witness_ids = ids(current), ids(candidate), ids(witness)
++    count = len(current)
++    if (any(len(values) != len(set(values)) for values in (current_ids, candidate_ids, witness_ids))
++            or candidate_ids[:count] != current_ids
++            or witness_ids not in (current_ids, candidate_ids)):
++        raise PipelineError("M2 successor NAME membership/order requires the exact old prefix")
+     result = []
+-    for now, old, new in zip(current, witness, candidate, strict=True):
++    for now, old, new in zip(current, witness[:count], candidate[:count], strict=True):
++        if new.get("item_id") != now.get("item_id") or old.get("item_id") != now.get("item_id"):
++            raise PipelineError("M2 successor cannot redirect an existing NAME item identity")
+         if any(new[field] != old[field] for field in M2_NAME_ENGLISH_FIELDS):
+             raise PipelineError("M2 successor cannot introduce English NAME values or membership changes")
+         result.append({**new, **{field: now[field] for field in M2_NAME_ENGLISH_FIELDS}})
++    additions = candidate[count:]
++    if witness_ids == candidate_ids and witness[count:] != additions:
++        raise PipelineError("M2 successor appended NAME differs from its exact signed witness")
++    for new in additions:
++        if (new.get("pinyin_form") != "" or new.get("recommended_strategy") != ""
++                or new.get("status") != "proposed" or new.get("review_receipt_id") != ""):
++            raise PipelineError("M2 successor appended NAME must remain Chinese-only proposed with no review receipt")
++        result.append(dict(new))
+     return result
+ 
+ 
+@@ -10349,11 +10361,23 @@
+     _m2_successor_name_splice(current, witness, tables["name-analysis"])
+     current_items = _read_exact_tsv_rows(
+         NOMENCLATURE_DIR / "items.tsv", NOMENCLATURE_TABLE_SCHEMAS["items"], label="current items")
+-    if ([row["item_id"] for row in current_items] != [row["item_id"] for row in tables["items"]]
++    candidate_items = tables["items"]
++    current_ids = [row["item_id"] for row in current_items]
++    candidate_ids = [row["item_id"] for row in candidate_items]
++    count = len(current_items)
++    if (len(current_ids) != len(set(current_ids)) or len(candidate_ids) != len(set(candidate_ids))
++            or candidate_ids[:count] != current_ids
+             or any(before[field] != after[field]
+-                   for before, after in zip(current_items, tables["items"], strict=True)
++                   for before, after in zip(current_items, candidate_items[:count], strict=True)
+                    for field in ("canonical_owner_id", "research_status"))):
+-        raise PipelineError("M2 successor cannot change current item membership or M3-owned item fields")
++        raise PipelineError("M2 successor cannot change old item membership/order or M3-owned item fields")
++    added_ids = set(candidate_ids[count:])
++    if any(row.get("canonical_owner_id") != ""
++            or row.get("research_status") not in {"inventoried", "zh-researching", "zh-reviewed"}
++            for row in candidate_items[count:]):
++        raise PipelineError("M2 successor appended items must remain Chinese-only without an owner")
++    if any(row.get("item_id") not in added_ids for row in tables["name-analysis"][len(current):]):
++        raise PipelineError("M2 successor appended NAME must attach to a newly appended item")
+     old_dossiers = _read_exact_tsv_rows(
+         NOMENCLATURE_DIR / "dossiers.tsv", NOMENCLATURE_TABLE_SCHEMAS["dossiers"], label="current dossiers")
+     if ([row for row in old_dossiers if row["stage"] == "M3"]

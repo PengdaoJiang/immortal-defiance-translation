@@ -126,8 +126,8 @@ SU169全读104段、0draft；[说明](../../build/native-construction/m3-final-f
 - `/root/m3_final_four_repairs_c_20261018`：正文已独立读完170—172共222段、0draft，根按99／50／73段和24／15／23输入、各2输出核同，均有准确当地说明，不自派173。天罡国英语C及画龙点睛中文C已冻保存，后者已获不同A接受；此前完整稿与全部未变责任继承。寂灭界8完整段／9称面英语C已冻，根全文读并35输入／2输出核同，已交真正A。冰风罩三段英语C也已冻，根全文读及38输入／2输出核同，支持无必修、交不同A；原16作者12格准确确认现已冻，根27输入／2输出核同；当前安全停，等完整准确候选所需P绑定，不重研既裁结论；不自派173或扩170用法。
 - `/root/m3_final_places_wanglin_a_20261018`：原真正最终A，已完成八源M3、完整pilot7663和style7673，根按各真实链核读归档，未变完整文学责任不重审。天罡国[五完整段英语A](../../build/native-construction/m4-final-adjudicator-20261018/m5-tiangang-country-local-english-20261024/adjudication.md)已真实accepted、无必修，根全文读A／读域及18输入／3输出核同；Celestial Dipper Country及全部用途、专业构件非整名实见、国宗同形呼应损失和条件／声源／未知明确接受，尚未安装。冰风罩中文A亦accepted，根14输入／3输出核同；画龙点睛中文真正A亦accepted，根14输入／3输出核同；寂灭界八段九称面英语A已accepted，无必修，根全文读A／读域及39输入／3输出核同；当前继续冰风罩三段完整P/C最终英语A，各自冻结交接，不扩170以后或整章放行。不得自裁本人生产／反审件，不审裁自己的SU58新稿。
 - `/root/m4_bilingual_counter_astra`：真实M4完整pilot/style C已冻并正式登记，中文生产不能自审。寂灭界八完整段九称面英语P已冻、根43/4核同，待不同C/A。冰风罩中文真A已接受，三完整段英语P现已冻结，根全文读及37输入／4输出核同；Icewind Cover是作者本轮选择，待不同C/A。画龙点睛单完整段英语P也已冻，根26输入／4输出核同，待不同C/A；当前安全停，不自审前件。
-- `/root/m3_install_compatibility_independent_sol`：当前接既有标准M2纯中文追加的私有窄兼容／测试；实际items16／NAME8新成员需接，保护已有M3字段、历史与真实资格，兼顾M3后续NAME预态的同一splice调用。不改正式脚本，不跑全QA，不扩尚未定包的M3接口。新16单reader私有patch与作者48输入／5输出核验沿原锁；M4完成后根已准确接入raw7BF/LF25FE，未重做测试或全QA，实际proposed资格仍不能由技术兼容提升。
-- `/root/m3_final_delivery_verification_sol`：当前安全停。新16兼容独立54输入／7输出及17＋1反例沿真实原结果；根已接同LF候选。M4完整实际返回用明确datetime编码成功保存，未用default=str、未丢失本次报告或重跑登记。
+- `/root/m3_install_compatibility_independent_sol`：纯中文追加私有候选已冻，[两reader补丁](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-new16-chinese-append-compatibility-20261024/REPORT.md)由根全文读报告／patch／实际结果并核102输入／5输出零差。3375＋16 items／1299＋8 NAME准确追加、旧路线与写后重建通过，31反例拒；真实permission三调用2真1假及负例脚本修正如实保史，测试复用不入正式代码。仅两函数，不扩M3新包、未完整QA/安装；当前安全停，正式仍7BF。
+- `/root/m3_final_delivery_verification_sol`：当前独立窄核上述纯中文追加私有patch A884、候选LF2E4B及实际测试边界，保护原责任／subject／旧M3字段。只有限复现与必要反例，不启动完整QA或新体系。此前新16共冻reader独立54/7和17＋1反例、M4明确datetime完整报告责任仍直接继承。
 
 角色段仅列本轮实际派单；被替换的流水重复叙述完整保存在Git `1ac98d5`。原P/C/A、原锁、准确实读域和所有文学限制仍由原件承担，本次入口整理不改变接受状态或内容。
 
