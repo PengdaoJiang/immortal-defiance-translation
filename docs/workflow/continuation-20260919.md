@@ -125,9 +125,9 @@ SU169全读104段、0draft；[说明](../../build/native-construction/m3-final-f
 - `/root/m3_final_combination_astra`：唯一最终组合／ID出口。真实M4六行与F08B／C87F控制已冻，根25输入／4输出核同并保存；标准安装已成功，本人停写。下一16项标准物化、作者确认、独立C/A及602C证据后继均按上文已完成原件继承，待M4安全闭合后接实际治理与标准安装，不重复文学审裁。
 - `/root/m3_final_four_repairs_c_20261018`：唯一当前M5正文线已完成167—169整批298段实读／0draft，全部真实当地说明已保存；此前完整稿与未变责任沿原件。天罡国英语C已冻、根26/2核同；SU165P11[画龙点睛中文C](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-hualongdianjing-local-chinese-counter-20261024/counter-review.md)已冻、无必修，根全文读及18输入／2输出核同，待不同A。现另批接SU170—172正文，逐单元冻结，不自派173，不自用未装提案。
 - `/root/m3_final_places_wanglin_a_20261018`：原真正最终A，已完成八源M3、完整pilot7663和style7673，根按各真实链核读归档，未变完整文学责任不重审。天罡国[五完整段英语A](../../build/native-construction/m4-final-adjudicator-20261018/m5-tiangang-country-local-english-20261024/adjudication.md)已真实accepted、无必修，根全文读A／读域及18输入／3输出核同；Celestial Dipper Country及全部用途、专业构件非整名实见、国宗同形呼应损失和条件／声源／未知明确接受，尚未安装。当前转冰风罩三完整段中文A。不得自裁本人生产／反审件，不审裁自己的SU58新稿。
-- `/root/m4_bilingual_counter_astra`：真实M4完整pilot/style C已冻并归档；冰风罩／画龙点睛中文P已本人冻结，等待不同C/A，不自审。当前接寂灭界8完整段9称面的英语P：153P72、167P85、168P1/P7/P87、169P1/P9/P65；完整TP022中文责任直接继承，保旁白非本体／人物续称等分层，不吸入邻近俗语或人物称名缺口。
-- `/root/m3_install_compatibility_independent_sol`：既有M2/M3最小兼容修复和真实标准成功已继承，当前安全停。新16共冻C输入reader私有patch已冻结、根48输入／5输出核同；9包装错误消除而12proposed拒绝与17反例保持，正式8C未改。待M4事务确实结束才由根接入，不制造新文学门槛或运行重复大QA。
-- `/root/m3_final_delivery_verification_sol`：既有技术独立核验与实际结果已继承，当前安全停。新16共冻输入patch独立核验已冻，根54输入／7输出核同，17既有＋1二次读取漂移反例保持；完整实际报告的datetime明确编码已纯内存核验，不使用泛化default=str，也不改原报告。无正式修改或追加全QA。
+- `/root/m4_bilingual_counter_astra`：真实M4完整pilot/style C已冻并正式登记，中文生产不能自审。寂灭界八完整段九称面英语P已冻、根43/4核同，待不同C/A。冰风罩中文真A已接受，现接三完整段英语P，保原33段中文责任及全部声源/未知，不照已撤目录标签预定译名。画龙点睛中文P/C已冻，另由真正A处置。
+- `/root/m3_install_compatibility_independent_sol`：当前安全停。新16单reader私有patch与作者48输入／5输出核验沿原锁；M4完成后根已准确接入raw7BF/LF25FE，未重做测试或全QA，实际proposed资格仍不能由技术兼容提升。
+- `/root/m3_final_delivery_verification_sol`：当前安全停。新16兼容独立54输入／7输出及17＋1反例沿真实原结果；根已接同LF候选。M4完整实际返回用明确datetime编码成功保存，未用default=str、未丢失本次报告或重跑登记。
 
 角色段仅列本轮实际派单；被替换的流水重复叙述完整保存在Git `1ac98d5`。原P/C/A、原锁、准确实读域和所有文学限制仍由原件承担，本次入口整理不改变接受状态或内容。
 
@@ -141,11 +141,13 @@ SU170全读99段、0draft；[说明](../../build/native-construction/m3-final-fo
 ### 当前正式版本与必要证据
 
 - critical：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。
-- pipeline raw：`8C3ADC8CC4E3CFA53156A652F93C1064C046410BB6EB50967A4F1EA2A18E2F4B`。在AC65基底接[单helper有界兼容修复](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-m3-review-scope-integration-20261023.json)，准确LF AF38D537…18B，syntax/import通过；根对作者46／5、独立52／7锁核同。只处理缺旧route槽而实际source变化集合准确相同的表示，已有C理由不变，其他保护未减，不新增文学规则。在1DBB基底上接[有界继承修复](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-m3-inheritance-repair-integration-20261023.json)，准确LF F5CE1174…4AD3；四原函数＋一纯布局reader，不更改文学锁或放宽真实变化检查，[第二次标准事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-eight-source-m3-standard-install-20261023-attempt2.json)于15:34:30 UTC写前拒绝，16／18包已过；771错为8项当前C继承理由接口、761项两包REND级联及2总体，2591警告保实数。21前／后／现值全同，零正式写。现成proof／manifest／历史输入旧错未再出现；仍不等整笔成功，8接口现已独立核清，第三次真实标准事务15:58:59—16:23:55 UTC已成功，18／18包、3355采用、0错／2591警告；21后态根核同，准确四目标写入。已接既有跨源／历史源证据窄修及[实际安装路径收轻](../../build/native-construction/root-cultural-transfer-correction-20261018/architecture-install-path-reuse-integration-20261023.json)：当前M3失败进程结束后才接入，AST仅两原函数、syntax/import通过；架构原作者50例和独立三例沿实际结果继承，不冒实测生产节省。M3复用现有guard真实完整报告，M4同态只读receipt上下文退出重核后写并返回实际报告；必要gate锁与正文检查保留，不为摘要调用会触发run_build的command_gate。它不被冒称修复本次继承报错，后者另作有界独立核验。
+- pipeline raw：`7BF5A368D0C0A5D560C8638D9A820217B3335F84E80CC4E8D011DF6D84E7118E`，LF `25FEA2A4298F8403EEDA06467FC07A045AF787F8C162C08637A058C3C6FCCAFF`。M4实际exit0保存后，根从准确8C基底接[新16单reader兼容](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-cofrozen-reader-integration-20261024.json)，只改既有`_validate_m2_external_inherited_chain`、41增／1减，syntax/import通过；作者48/5和不同技术身份54/7原核验及17＋1反例沿准确冻结结果继承，不冒本轮复跑。原full-P-hash优先、固定同伴锁／A直接父边／三身份／组内资格与proposed拒绝均保留，没有新文学规则。根核M4其余七正式后态均未变；原M2/M3兼容及实际报告复用路径仍沿已安装代码和原报告，不重复安装。
 - registry：`7E2F5E98241E18DB91603A90A86E2858E73B3B28AF3E4DF0400009DB6500A182`（3665行）；M2 captured snapshot：`FE2190EE37CEE873F9EBF95ADDF9E302C22E53A84192B98EE54D2C97BF854829`，实际7631—7633。
 - M3 current captured snapshot：`EB2EFB0F92F3952654C7D24ECE073951D523A4C23410E172DEC1B173E0D59DAD`，实际7651—7653；旧stale B445与原captured FDEF准确保史，7621—7623旧责任不改。当前gate：`BFB8E6AC4B4D7CC54E93ED049C67BBCB249CC16B6E67BC74EFB41B113FE65B46`，八项decisions与必要锁均真实verified。
 - M4当前实际7661—7663及7671—7673已登记，pilot `F08B65518773F55BA7AFC3C7F38FA2BA45D4B2B4D4A33D466DA7D7CFD5717178`、style `C87FB5C6DB22635CEA9E8846B55C72022012FCD871B35E026F1A63AEE9FEF4DC`正常安装。旧7561—63／7571—73及其原1B723／D528控制完整保史；原stale A874／A711亦已原字节归档。原完整49目标、七notes、style-guide／taste正文未变；新top notes承接八源实际适用，沿完整独立链接受。
 - 本入口精简前完整记录已在本地Git `737be0a` 保存，历史失败、检查计数与读域不抹去。正式证据保原件；安全点只保存准确本批文件，不整仓add、不推送。
+
+SU171全读50段、0draft；[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v03l-20261024/production-notes-SU171.md)，根全文读及15输入／2输出核同。气海／气海穴题头和P16/P27/P29实际依赖既有三窍待装根，但地点是古神体内、且在气海之外；不把原36用途的王林功法条件整套移用，也不重做背景。领悟者许可继承；手诀危险与仍可能逃离两面保留，不武断改成伪诀。172独立继续。
 
 ### 文学边界
 

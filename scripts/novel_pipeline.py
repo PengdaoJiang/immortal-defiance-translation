@@ -10621,7 +10621,47 @@ def _validate_m2_external_inherited_chain(
     review_text = role_text.get("counter_review", "")
     adjudication_text = role_text.get("adjudication", "")
     if producer_hash and not re.search(r"(?<![A-F0-9])" + producer_hash + r"(?![A-F0-9])", review_text.upper()):
-        errors.append(f"{gid}: counter-review output does not cite the producer output hash")
+        try:
+            # This older readable C abbreviates hashes. Its fixed sibling
+            # co-frozen manifest must be locked directly by the actual A;
+            # an arbitrary evidence file containing a P hash is not a C.
+            c_ref = role_values["counter_review"]["artifact"]
+            output_ref_path = Path(c_ref["path"]).with_name("output-locks.json").as_posix()
+            output_path = (ROOT / output_ref_path).resolve()
+            output_path.relative_to(ROOT.resolve())
+            output_hash = sha256_bytes(output_path.read_bytes())
+            if not re.search(r"(?<![A-F0-9])" + output_hash + r"(?![A-F0-9])", adjudication_text.upper()):
+                raise PipelineError("C co-frozen output manifest is not locked by this A")
+            output_manifest = load_json(_m2_locked_reference({"path": output_ref_path, "sha256": output_hash}))
+            input_ref_path = Path(c_ref["path"]).with_name("input-locks.json").as_posix()
+            outputs = output_manifest.get("outputs")
+            if (output_manifest.get("schema_version") != 1
+                    or output_manifest.get("task_id") != review_task
+                    or not isinstance(outputs, list)):
+                raise PipelineError("C co-frozen output manifest identity/shape differs")
+            c_rows = [row for row in outputs if isinstance(row, dict) and row.get("path") == c_ref["path"]]
+            input_rows = [row for row in outputs if isinstance(row, dict) and row.get("path") == input_ref_path]
+            if len(c_rows) != 1 or c_rows[0].get("sha256") != review_hash or len(input_rows) != 1:
+                raise PipelineError("C co-frozen report/input relationship is not unique and exact")
+            input_ref = {key: input_rows[0].get(key) for key in ("path", "sha256")}
+            if (input_ref["path"], input_ref["sha256"]) not in evidence_refs:
+                raise PipelineError("C co-frozen input manifest is outside this group's evidence")
+            input_manifest = load_json(_m2_locked_reference(input_ref))
+            policy = output_manifest.get("context_policy")
+            inputs = input_manifest.get("inputs")
+            if (input_manifest.get("schema_version") != 1
+                    or input_manifest.get("task_id") != review_task
+                    or policy not in {"full-context", "isolated-context", "blind-review"}
+                    or input_manifest.get("context_policy") != policy
+                    or not re.search(r"(?<![A-Za-z0-9_-])" + re.escape(policy) + r"(?![A-Za-z0-9_-])", review_text)
+                    or not isinstance(inputs, list)):
+                raise PipelineError("C co-frozen input identity/context differs from its report")
+            p_ref = role_values["producer"]["artifact"]
+            p_rows = [row for row in inputs if isinstance(row, dict) and row.get("path") == p_ref["path"]]
+            if len(p_rows) != 1 or p_rows[0].get("sha256") != producer_hash:
+                raise PipelineError("C co-frozen input does not lock the one exact P path/hash")
+        except (PipelineError, OSError, UnicodeError, ValueError, KeyError, TypeError, AttributeError):
+            errors.append(f"{gid}: counter-review output does not cite the producer output hash")
     if review_hash and not re.search(r"(?<![A-F0-9])" + review_hash + r"(?![A-F0-9])", adjudication_text.upper()):
         errors.append(f"{gid}: adjudication output does not cite the locked C output")
     if producer_task and producer_task not in review_text:
