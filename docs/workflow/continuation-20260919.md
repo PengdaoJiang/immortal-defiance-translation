@@ -33,8 +33,9 @@
 - 其余当地hold沿各原作者说明处理，不传邻章。SU79不再等待2791安装，但枯茫／林弈／鲁国／正道联盟等真实待定依赖仍保留；SU80的声源／当地类别问题不触发Flying Rakshasa全局重选。准确76—80读域见[原交接](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02c-20261022/production-notes.md)；它关于2791的等待理由已由当前安装事实解除，锁稿不改。
 - SU95马姓称面、SU96独立紫府处所见[当地交接](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v02k-20261023/production-notes.md)。紫府已有后处Purple Palace正面路线，不冒称全项目无证，也不提前搬入后处并称解释。SU89亲称、SU90题名构件接口分别沿[SU89](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02l-20261023/production-notes-SU89.md)、[SU90](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02l-20261023/production-notes-SU90.md)原读域。
 - SU102已全读62段，P55“厉儿”亲称待定；[交接](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02o-20261023/production-notes-SU102.md)。SU103已全读67段，P41“马良没追多年”存在当地时间／距离措辞疑义，未擅改；[交接](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02p-20261023/production-notes-SU103.md)。后文“第三天”不被冒称与否定句构成形式矛盾。这两处均0draft，不加入冻结八源批次。
+- SU107已全读55段，P2“彤师妹”当前有效称面未在所查范围定位，0draft；[准确读域及当地hold](../../build/native-construction/m4-bilingual-counter-20261018/m5-v02t-20261023/production-notes-SU107.md)。不补姓界或并周若彤；资格玉符已有NOM70实际用途许可，不另立新器物缺口；罡风仅保有限定位边界，不增第二个必修gate。
 
-正文作者现只续SU107：完整读生成源，核当章实际消费的待定变化，完成整稿或准确当地hold后交根。不要仅凭章序推定不受影响；只改研究理由而名称、含义、实际用法未变的工作照常继承。缺题保持空题，复合章号照源；读源、hold和部分片段不计完整draft。后续安全空槽继续一路M5，不因机械装配等待停全线。
+正文作者现只续SU108：完整读生成源，核当章实际消费的待定变化，完成整稿或准确当地hold后交根。不要仅凭章序推定不受影响；只改研究理由而名称、含义、实际用法未变的工作照常继承。缺题保持空题，复合章号照源；读源、hold和部分片段不计完整draft。后续安全空槽继续一路M5，不因机械装配等待停全线。
 
 ### 当前角色与交接
 
@@ -45,7 +46,7 @@
 - `/root/m3_final_combination_astra`：唯一最终组合／ID出口。新M2 P/C/A及[完整标准registry候选](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-eight-source-successor-combination-20261023/m2-install-ready/handoff.md)已冻结，根执行实际标准事务，不再重复dry-run。两M3四subject已准备，最终包输入等实际M2 captured raw，不预填未来快照。
 - `/root/m3_final_four_repairs_c_20261018`：新M2 PROJECT独立C已完成，明确承担106 NAME当前独立责任，保原1566／590读域和全部继承限制；已停写，待两M3必要后继，不扩正文。
 - `/root/m3_final_places_wanglin_a_20261018`：真正M2 PROJECT A已accepted、无必修并冻结；当前接三窍中文A，后续两M3必要绑定按原责任接续。不审裁自己的SU58新稿。
-- `/root/m4_bilingual_counter_astra`：一路M5，当前SU107。八源原作者、中文消费P及其他真实C责任沿原件继承。
+- `/root/m4_bilingual_counter_astra`：一路M5，当前SU108。八源原作者、中文消费P及其他真实C责任沿原件继承。
 - `/root/m3_install_compatibility_independent_sol`：整体技术候选已冻；当前只修首次真实M2事务暴露的旧证据读取接口，保持历史锁与真正新源检查，不重做整套回归。
 - `/root/m3_final_delivery_verification_sol`：整体技术与真实私有M1独立核验已冻；新M2实际链到齐后只补必要真实跨源检查，不重复既有有界结论。
 
