@@ -2,6 +2,8 @@
 
 ## 当前执行入口
 
+最新实际停点：[第二次new16 M2标准事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m2-standard-install-20261024-attempt2.json)于21:00:58—21:03:42 UTC在候选前检拒绝，仅返回NOM-003399的两条字面锚点错误；根核24正式文件前／后／现值全部相同，零正式写。该项冻结索引为“匹夫无罪，怀璧其罪”，SU10P21生成源为无逗号“匹夫无罪怀璧其罪”，位置和整段正确；schema要求正式canonical面字面实见。不是据此重开典故或英译，也不放宽全局substring规则、更不改源。P1唯一出口正准备不回改旧锁的最小源形索引后继，原P及不同C/A随后仅确认准确差异和必要版本绑定，未变16项／2156组及全部原文学判断继承。原7681—83尚未正式登记，编号方案由唯一出口准确处理，不预签新接受。第二次记录器不再运行。
+
 最新技术接入：PROJECT两引用可选bytes兼容已获不同技术身份[独立核查](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-new16-project-reference-bytes-independent-20261024/REPORT.md)通过（26复跑＋21独立窄检查）。根核作者96/5、独立103/5，按精确补丁正式接入：raw5C4810D8…7975／LF C8944675…4858，31增14减；完整候选LF、准确七函数与新helper、syntax/import均相符，24非代码正式文件仍与首次失败前态完全相同。详见[接入记录](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-project-reference-bytes-integration-20261024.json)。通用锁和原完整后验不变，不改任何文学锁稿，不合新M3包补丁；接下来运行另留记录的第二次标准M2事务，不重复首个记录器。
 
 最新实际结果：新16项[首次标准事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m2-standard-install-20261024.json)于20:45:22—20:46:26 UTC运行，在候选中文证据前检拒绝；完整实际异常和traceback已保存，未伪造未返回的全量QA报告。根核24正式文件的前态／后态／当前值完全相同，零正式写入。首错是锁引用键形不匹配，随后为未形成继承映射的旧N1覆盖／收据报错；先定位新增历史源reader对已签引用中bytes元数据的读取，不重做文学、不改P/C/A或自动解除其余检查。原单次记录器不再运行；技术修复经不同身份窄核后才另记新尝试。P1静态M3准备到安全点停，P2做天魔散人中文C，C3正文仅SU181—183。
