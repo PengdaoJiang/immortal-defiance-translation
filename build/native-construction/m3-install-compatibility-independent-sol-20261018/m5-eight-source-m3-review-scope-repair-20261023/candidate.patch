@@ -1,0 +1,25 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -9211,9 +9211,21 @@
+     if not isinstance(scope, dict):
+         return None
+     changed = scope.get("current_literary_successor_items")
++    route_only = scope.get("current_route_only_items")
++    if "current_route_only_items" not in scope:
++        # Source-only successors omit this older cultural-route slot. Only
++        # their exact already-validated changed-item set permits that layout.
++        source_scope = producer.get("current_source_successor_scope")
++        source_ids = source_scope.get("item_ids") if isinstance(source_scope, dict) else None
++        if (not isinstance(source_ids, list) or not source_ids
++                or any(not isinstance(key, str) or not key for key in source_ids)
++                or len(source_ids) != len(set(source_ids))
++                or set(source_ids) != context["changed_item_ids"]):
++            return None
++        route_only = []
+     if (not isinstance(changed, list) or any(not isinstance(key, str) for key in changed)
+             or len(changed) != len(set(changed)) or set(changed) != context["changed_item_ids"]
+-            or scope.get("current_route_only_items") != []
++            or route_only != []
+             or scope.get("complete_package_item_count") != len(context["records"])
+             or scope.get("unchanged_item_count") != len(context["records"]) - len(changed)
+             or item_id in context["changed_item_ids"]
