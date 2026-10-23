@@ -1,0 +1,207 @@
+{
+  "base_raw_sha256": "7BF5A368D0C0A5D560C8638D9A820217B3335F84E80CC4E8D011DF6D84E7118E",
+  "candidate_LF_sha256": "2E4BF17F2354DFDD23DB31C64989BA57F7DE28A15910DFF8ABC17D3EF18B1B3A",
+  "modified_functions": [
+    "_m2_successor_name_splice",
+    "_m2_successor_candidate_english"
+  ],
+  "current_items": 3375,
+  "current_NAME": 1299,
+  "exact_append_items": 16,
+  "exact_append_NAME": 8,
+  "actual_old_M2_receipt_ids": [
+    "RCP-20261023-7631",
+    "RCP-20261023-7632",
+    "RCP-20261023-7633"
+  ],
+  "selected_real_M0_M2_receipt_ids": [
+    "RCP-20260919-0001",
+    "RCP-20260919-0002",
+    "RCP-20260919-0003",
+    "RCP-20261023-7631",
+    "RCP-20261023-7632",
+    "RCP-20261023-7633"
+  ],
+  "actual_predecessor_permission": true,
+  "permission_real_calls_this_completed_run": 1,
+  "witness_real_calls_this_completed_run": 1,
+  "repeated_consumer_tests": "reuse the one actual same-state old permission/NAME return in each run; original M2 receipt-chain reader rechecks each supplied responsibility; production patch has no reuse/skip",
+  "old_NAME_route": true,
+  "append_install_splice": true,
+  "post_M2_full_candidate_witness_same_result": true,
+  "actual_candidate_english_reader": true,
+  "legacy_unit_method": "SuccessorContractTests.test_name_splice_preserves_current_english_and_new_chinese",
+  "negatives": [
+    {
+      "name": "delete-old-NAME",
+      "rejected": true,
+      "error": "M2 successor NAME membership/order requires the exact old prefix"
+    },
+    {
+      "name": "insert-new-NAME-before-old-prefix",
+      "rejected": true,
+      "error": "M2 successor NAME membership/order requires the exact old prefix"
+    },
+    {
+      "name": "duplicate-NAME",
+      "rejected": true,
+      "error": "M2 successor NAME membership/order requires the exact old prefix"
+    },
+    {
+      "name": "replace-old-NAME-ID",
+      "rejected": true,
+      "error": "M2 successor NAME membership/order requires the exact old prefix"
+    },
+    {
+      "name": "redirect-old-NAME-item",
+      "rejected": true,
+      "error": "M2 successor cannot redirect an existing NAME item identity"
+    },
+    {
+      "name": "append-NAME-to-old-item",
+      "rejected": true,
+      "error": "M2 successor appended NAME must attach to a newly appended item"
+    },
+    {
+      "name": "append-NAME-to-unknown-item",
+      "rejected": true,
+      "error": "M2 successor appended NAME must attach to a newly appended item"
+    },
+    {
+      "name": "new-NAME-pinyin",
+      "rejected": true,
+      "error": "M2 successor appended NAME must remain Chinese-only proposed with no review receipt"
+    },
+    {
+      "name": "new-NAME-English-strategy",
+      "rejected": true,
+      "error": "M2 successor appended NAME must remain Chinese-only proposed with no review receipt"
+    },
+    {
+      "name": "new-NAME-approved",
+      "rejected": true,
+      "error": "M2 successor appended NAME must remain Chinese-only proposed with no review receipt"
+    },
+    {
+      "name": "new-NAME-reviewed-without-responsibility",
+      "rejected": true,
+      "error": "M2 successor appended NAME must remain Chinese-only proposed with no review receipt"
+    },
+    {
+      "name": "new-NAME-future-review-receipt",
+      "rejected": true,
+      "error": "M2 successor appended NAME must remain Chinese-only proposed with no review receipt"
+    },
+    {
+      "name": "old-NAME-English-change",
+      "rejected": true,
+      "error": "M2 successor cannot introduce English NAME values or membership changes"
+    },
+    {
+      "name": "delete-old-item",
+      "rejected": true,
+      "error": "M2 successor cannot change old item membership/order or M3-owned item fields"
+    },
+    {
+      "name": "insert-new-item-before-old-prefix",
+      "rejected": true,
+      "error": "M2 successor cannot change old item membership/order or M3-owned item fields"
+    },
+    {
+      "name": "duplicate-item",
+      "rejected": true,
+      "error": "M2 successor cannot change old item membership/order or M3-owned item fields"
+    },
+    {
+      "name": "replace-old-item-ID",
+      "rejected": true,
+      "error": "M2 successor cannot change old item membership/order or M3-owned item fields"
+    },
+    {
+      "name": "old-item-owner-change",
+      "rejected": true,
+      "error": "M2 successor cannot change old item membership/order or M3-owned item fields"
+    },
+    {
+      "name": "old-item-status-change",
+      "rejected": true,
+      "error": "M2 successor cannot change old item membership/order or M3-owned item fields"
+    },
+    {
+      "name": "new-item-owner",
+      "rejected": true,
+      "error": "M2 successor appended items must remain Chinese-only without an owner"
+    },
+    {
+      "name": "new-item-English-status",
+      "rejected": true,
+      "error": "M2 successor appended items must remain Chinese-only without an owner"
+    },
+    {
+      "name": "new-item-approved",
+      "rejected": true,
+      "error": "M2 successor appended items must remain Chinese-only without an owner"
+    },
+    {
+      "name": "old-M3-dossier-change",
+      "rejected": true,
+      "error": "M2 successor cannot change the current M3 package declarations"
+    },
+    {
+      "name": "full-candidate-witness-new-pinyin_form",
+      "rejected": true,
+      "error": "M2 successor appended NAME must remain Chinese-only proposed with no review receipt"
+    },
+    {
+      "name": "full-candidate-witness-new-recommended_strategy",
+      "rejected": true,
+      "error": "M2 successor appended NAME must remain Chinese-only proposed with no review receipt"
+    },
+    {
+      "name": "full-candidate-witness-new-status",
+      "rejected": true,
+      "error": "M2 successor appended NAME must remain Chinese-only proposed with no review receipt"
+    },
+    {
+      "name": "reordered-old-witness",
+      "rejected": true,
+      "error": "M2 successor NAME membership/order requires the exact old prefix"
+    },
+    {
+      "name": "no-actual-current-accepted-M2-A",
+      "rejected": true,
+      "error": "M2 successor candidate requires the actual accepted formal predecessor"
+    },
+    {
+      "name": "old-P-cannot-authorize-unsigned-new16-root",
+      "rejected": true,
+      "error": "M2 successor exact literary P/input/root binding mismatch"
+    },
+    {
+      "name": "new-English-candidate-bytes",
+      "rejected": true,
+      "error": "M2 successor candidate cannot introduce English research or renderings"
+    },
+    {
+      "name": "English-manifest-relabeled",
+      "rejected": true,
+      "error": "M2 successor cannot relabel the English manifest"
+    }
+  ],
+  "no_new_acceptance_fixture": true,
+  "new_claim_or_NAME_status_changes": 0,
+  "source_prechecks": 0,
+  "guards": 0,
+  "full_QA": 0,
+  "assemblies": 0,
+  "formal_writes": 0,
+  "author_prior_attempt_record_not_repeated_here": {
+    "prior_runs": "one M2-only selected3 permission returned false for omitted M0 coverage; one corrected six-output permission/witness passed and reached all positive readers, but a negative harness no-op set an already superseded DOS to superseded; final run fixes that mutation to a genuinely different dossier path",
+    "total_real_permission_calls_including_prior_runs": 3,
+    "total_true_permission_calls": 2
+  },
+  "independent_real_calls": {
+    "permission": 1,
+    "witness": 1
+  }
+}
