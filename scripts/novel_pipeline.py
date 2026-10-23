@@ -4704,7 +4704,7 @@ def _m1_registered_source_inputs(receipts: dict[str, Any]) -> tuple[Path, Path, 
     ref = producer.get("input_manifest")
     if not isinstance(ref, dict):
         return None
-    manifest = load_json(_m2_locked_reference(ref))
+    manifest = load_json(_m2_locked_reference(_m2_project_reference(ref)))
     declaration = manifest.get("accepted_successor")
     if not isinstance(declaration, dict) or not {"source_inputs", "predecessor_files"} & set(declaration):
         return None
@@ -4725,7 +4725,7 @@ def _m1_registered_source_inputs(receipts: dict[str, Any]) -> tuple[Path, Path, 
             snapshot, receipts, snapshot.get("source_critical_sha256"))
         row = history["by_id"][endpoint["producer_receipt_id"]]
         producer = load_json(_m2_locked_reference({"path": row["output_path"], "sha256": row["output_sha256"]}))
-        declaration = load_json(_m2_locked_reference(producer["input_manifest"]))["accepted_successor"]
+        declaration = load_json(_m2_locked_reference(_m2_project_reference(producer["input_manifest"])))["accepted_successor"]
         for watched_ref in watched:
             _m2_locked_reference(watched_ref)
     return _m1_source_input_references(declaration, snapshot.get("source_critical_sha256"))
@@ -10121,6 +10121,25 @@ def _m2_locked_reference(ref: Any) -> Path:
     return path
 
 
+def _m2_project_reference(ref: Any) -> dict[str, str]:
+    """Normalize only signed PROJECT input/output-lock references.
+
+    Optional byte counts are checked, not silently discarded. Once checked,
+    the exact hash also preserves that size for existing watched rechecks.
+    """
+    if not isinstance(ref, dict) or set(ref) not in ({"path", "sha256"}, {"path", "sha256", "bytes"}):
+        raise PipelineError("M2 PROJECT reference keys mismatch")
+    locked = {key: ref[key] for key in ("path", "sha256")}
+    path = _m2_locked_reference(locked)
+    if "bytes" in ref:
+        if type(ref["bytes"]) is not int or ref["bytes"] < 0:
+            raise PipelineError("M2 PROJECT reference bytes must be a nonnegative integer")
+        raw = path.read_bytes()
+        if len(raw) != ref["bytes"] or sha256_bytes(raw) != ref["sha256"]:
+            raise PipelineError("M2 PROJECT reference size or bytes drifted")
+    return locked
+
+
 def m2_external_tp_anchor(entry: dict[str, Any]) -> str:
     """Read a declared TP use anchor, never infer a literary first attestation.
 
@@ -10212,13 +10231,11 @@ def _m2_external_name_witness(
     if (not isinstance(input_ref, dict)
             or input_ref.get("sha256") != producer_row["input_sha256"]):
         raise PipelineError("M2 NAME witness input manifest lacks the accepted P receipt binding")
-    input_manifest = load_json(_m2_locked_reference({
-        key: input_ref.get(key) for key in ("path", "sha256")
-    }))
+    input_manifest = load_json(_m2_locked_reference(_m2_project_reference(input_ref)))
     ref = producer.get("candidate_output_locks", {})
     if not isinstance(ref, dict):
         raise PipelineError("M2 NAME witness output locks reference must be an object")
-    locks = load_json(_m2_locked_reference({key: ref.get(key) for key in ("path", "sha256")}))
+    locks = load_json(_m2_locked_reference(_m2_project_reference(ref)))
     root_ref = producer.get("candidate_root")
     candidate_root = root_ref.get("path") if isinstance(root_ref, dict) else root_ref
     if (not isinstance(candidate_root, str) or not candidate_root
@@ -11010,12 +11027,12 @@ def _m2_source_evidence_endpoint(
             raise PipelineError("M2 source evidence lacks the exact signed relative candidate root")
         candidate_root = (ROOT / root).resolve()
         originals, _ = _m2_signed_successor_inputs(row, document, candidate_root)
-        manifest = load_json(_m2_locked_reference(producer["input_manifest"]))
+        manifest = load_json(_m2_locked_reference(_m2_project_reference(producer["input_manifest"])))
         declaration = manifest["accepted_successor"]
         watched.extend({"path": receipts["by_id"][document[key]]["output_path"],
             "sha256": receipts["by_id"][document[key]]["output_sha256"]}
             for key in ("producer_receipt_id", "review_receipt_id", "adjudication_receipt_id"))
-        watched.extend([producer["input_manifest"], producer["candidate_output_locks"],
+        watched.extend([_m2_project_reference(producer["input_manifest"]), _m2_project_reference(producer["candidate_output_locks"]),
             *({"path": ref["path"], "sha256": ref["sha256"]} for ref in declaration["predecessor_files"]),
             *({"path": ref["path"], "sha256": ref["sha256"]} for ref in manifest["candidate_files"])])
         old_raw = originals[M2_NOMENCLATURE_SNAPSHOT_PATH]
@@ -11587,7 +11604,7 @@ def _m2_signed_successor_inputs(
             or ref.get("sha256") != producer["input_sha256"]
             or dossier.get("candidate_root") != candidate_root.relative_to(ROOT).as_posix()):
         raise PipelineError("M2 successor exact literary P/input/root binding mismatch")
-    manifest = load_json(_m2_locked_reference(ref))
+    manifest = load_json(_m2_locked_reference(_m2_project_reference(ref)))
     for key, value in {"stage": "M2", "scope_id": "PROJECT",
                        "subject_sha256": governed_subject_sha256(document),
                        "chinese_projection_sha256": document["chinese_projection_sha256"],
@@ -11616,7 +11633,7 @@ def _m2_signed_successor_inputs(
     if set(originals) != set(_m2_successor_formal_paths()):
         raise PipelineError("M2 successor exact predecessor set is incomplete")
     files = manifest.get("candidate_files", [])
-    locks = load_json(_m2_locked_reference(dossier.get("candidate_output_locks")))
+    locks = load_json(_m2_locked_reference(_m2_project_reference(dossier.get("candidate_output_locks"))))
     outputs = locks.get("files", [])
     expected = [candidate_root / "nomenclature/manifest.json",
                 candidate_root / "nomenclature/n0-inventory-coverage.tsv",
@@ -11688,7 +11705,7 @@ def _m2_signed_source_transaction_context(
     if signed_originals != originals:
         raise PipelineError("M2 source transaction does not match its actual signed complete predecessor bytes")
     producer = load_json(_m2_locked_reference({"path": row["output_path"], "sha256": row["output_sha256"]}))
-    manifest = load_json(_m2_locked_reference(producer["input_manifest"]))
+    manifest = load_json(_m2_locked_reference(_m2_project_reference(producer["input_manifest"])))
     source_inputs = _m1_source_input_references(manifest.get("accepted_successor"), critical_sha256)
     if source_inputs is None:
         raise PipelineError("M2 cross-source transaction lacks the real new P's signed three source references")
@@ -11745,7 +11762,7 @@ def _m2_source_old_read_bindings(
         corpus, critical_sha256, document, receipts, candidate_root=candidate_root, originals=originals)
     row = receipts["by_id"][document["producer_receipt_id"]]
     producer = load_json(_m2_locked_reference({"path": row["output_path"], "sha256": row["output_sha256"]}))
-    manifest = load_json(_m2_locked_reference(producer["input_manifest"]))
+    manifest = load_json(_m2_locked_reference(_m2_project_reference(producer["input_manifest"])))
     prior = manifest["accepted_successor"].get("source_predecessor")
     if not isinstance(prior, dict) or set(prior) != {"registry", "gate", "alignment"}:
         raise PipelineError("M2 cross-source input must lock the actual pre-source registry/gate/alignment")
@@ -11821,7 +11838,7 @@ def _m2_source_old_read_bindings(
         *(ROOT / logical for logical in M1_ALIGNMENT_INPUT_PATHS), *(ROOT / ref["logical"] for ref in metadata)}
     if set(bindings) != expected or len(bindings) != 10:
         raise PipelineError("M2 pre-source read domain must be exactly ten bound inputs")
-    watched = [{"path": row["output_path"], "sha256": row["output_sha256"]}, producer["input_manifest"],
+    watched = [{"path": row["output_path"], "sha256": row["output_sha256"]}, _m2_project_reference(producer["input_manifest"]),
         *manifest["accepted_successor"]["source_inputs"], *prior.values(), *witness["before_ledgers"].values()]
     watched.extend({"path": ref["path"], "sha256": ref["sha256"]} for ref in metadata)
     watched.extend({"path": ref["logical"], "sha256": ref["current_sha256"]} for ref in metadata)
@@ -11943,7 +11960,7 @@ def _m2_accepted_successor_evidence(
                         Path(_m2_recall_projection.__file__), Path(__file__).with_name("m2_recovery_successor.py")))
             except M3M2AcceptanceReuseError as exc:
                 raise PipelineError("M3 source inheritance cannot reuse the current guard: " + str(exc)) from exc
-            inputs = load_json(_m2_locked_reference(producer["input_manifest"]))
+            inputs = load_json(_m2_locked_reference(_m2_project_reference(producer["input_manifest"])))
             paths = _m1_source_input_references(inputs.get("accepted_successor"), snapshot["source_critical_sha256"])
             witness = load_json(paths[0]) if paths is not None else {}
             if (witness.get("before_critical_sha256") != old.get("source_critical_sha256")

@@ -2,6 +2,8 @@
 
 ## 当前执行入口
 
+最新技术接入：PROJECT两引用可选bytes兼容已获不同技术身份[独立核查](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-new16-project-reference-bytes-independent-20261024/REPORT.md)通过（26复跑＋21独立窄检查）。根核作者96/5、独立103/5，按精确补丁正式接入：raw5C4810D8…7975／LF C8944675…4858，31增14减；完整候选LF、准确七函数与新helper、syntax/import均相符，24非代码正式文件仍与首次失败前态完全相同。详见[接入记录](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-project-reference-bytes-integration-20261024.json)。通用锁和原完整后验不变，不改任何文学锁稿，不合新M3包补丁；接下来运行另留记录的第二次标准M2事务，不重复首个记录器。
+
 最新实际结果：新16项[首次标准事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m2-standard-install-20261024.json)于20:45:22—20:46:26 UTC运行，在候选中文证据前检拒绝；完整实际异常和traceback已保存，未伪造未返回的全量QA报告。根核24正式文件的前态／后态／当前值完全相同，零正式写入。首错是锁引用键形不匹配，随后为未形成继承映射的旧N1覆盖／收据报错；先定位新增历史源reader对已签引用中bytes元数据的读取，不重做文学、不改P/C/A或自动解除其余检查。原单次记录器不再运行；技术修复经不同身份窄核后才另记新尝试。P1静态M3准备到安全点停，P2做天魔散人中文C，C3正文仅SU181—183。
 
 2026-10-24最新接续：新16项最终P9658／C66D9／A2E615与[唯一正式安装组合](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-new16-m2-final-bound-20261024/final-combination/handoff.md)均已冻结；候选registry为6E4B5F2B…DE0A、3668行，实际7681—7683，仅准确12旧行改变生命周期，其余旧行及18包54责任行不动。根核43直接输入、24不可变及当前正式前态、7新输出和原17输出均相符，并逐列核3665旧行／3新增行。接下来仅执行一次现有标准M2后继事务，完整结果由[单次记录器](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m2-standard-install-20261024.py)保存；现在尚未运行，不把候选当安装成功。P1组合已停；P2在SU180停点转天魔散人中文C，C3的[中文P](../../build/native-construction/m4-bilingual-counter-20261018/m5-tianmo-sanren-local-chinese-20261024/producer-zh.md)已冻A548E238…17FC7，根全文读生产稿／来源读域及24输入／4输出核同，71目标段74称面含172P66；独立C/A未完，不选英语、不并入冻结16项批。旧档案本轮可读，未实施ACL或内容改动。
