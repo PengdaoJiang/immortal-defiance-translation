@@ -22420,8 +22420,16 @@ def _prepare_m3_successor_registry(
         if {snapshot.get(f) for f in fields} != project_ids:
             raise PipelineError("M3 successor snapshot does not identify the current PROJECT chain")
         required_closed = set(project_ids)
+    # Only a never-issued, undeclared package has no predecessor to close.
+    # Read the official DOS, never the candidate's new package declaration.
+    declared_scopes = {row["research_batch_id"].strip()
+        for row in _read_exact_tsv_rows(
+            NOMENCLATURE_DIR / "dossiers.tsv", NOMENCLATURE_TABLE_SCHEMAS["dossiers"],
+            label="official M3 package declarations", require_rows=True)
+        if row["stage"] == "M3" and row["research_batch_id"].strip()}
     for scope in changed_scopes:
-        required_closed.update(accepted_chain("M3", scope))
+        if scope in declared_scopes or any(r["stage"] == "M3" and r["scope_id"] == scope for r in official):
+            required_closed.update(accepted_chain("M3", scope))
     for control, status, scope in (
         (pilot, "approved", "PROJECT-M4-PILOT"),
         (style, "frozen", "PROJECT-M4-STYLE"),
