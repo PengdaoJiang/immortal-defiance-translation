@@ -1,0 +1,99 @@
+{
+  "base_raw_sha256": "86F0FDA4EF273B89346283294B95C06654C4433EAC7BD89A208ABE06CB143AFF",
+  "candidate_lf_sha256": "C8E729BDD85E24D495751A4938FF26558C0E66D297ED67D53820576F5CDB756B",
+  "AST_changed": [
+    "_prepare_m3_successor_registry"
+  ],
+  "patch_exact_replay": true,
+  "legacy_methods_run": 10,
+  "legacy_success": true,
+  "legacy_log": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.910s\n\nOK\n",
+  "checks": [
+    {
+      "name": "real-eight-source-two-package-replacement-old-new-return-identical",
+      "passed": true,
+      "incoming_receipt_ids": [
+        "RCP-20261023-7641",
+        "RCP-20261023-7642",
+        "RCP-20261023-7643",
+        "RCP-20261023-7644",
+        "RCP-20261023-7645",
+        "RCP-20261023-7646"
+      ],
+      "scopes": [
+        "M3-N2N4-20261011-ARTIFACTS",
+        "M3-N2N4-20261011-TECHNIQUES"
+      ]
+    },
+    {
+      "name": "known-official-scope-remove-all-history",
+      "passed": true,
+      "error": "M3 successor requires one current accepted M3/M3-N2N4-20261011-ARTIFACTS chain"
+    },
+    {
+      "name": "known-official-scope-only-producer-residue",
+      "passed": true,
+      "error": "M3 successor requires one current accepted M3/M3-N2N4-20261011-ARTIFACTS chain"
+    },
+    {
+      "name": "known-official-scope-history-all-stale",
+      "passed": true,
+      "error": "M3 successor requires one current accepted M3/M3-N2N4-20261011-ARTIFACTS chain"
+    },
+    {
+      "name": "known-official-scope-broken-current-scope",
+      "passed": true,
+      "error": "M3 successor predecessor chain is incomplete: M3-N2N4-20261011-ARTIFACTS"
+    },
+    {
+      "name": "historical-scope-residue-no-DOS-still-not-new",
+      "passed": true,
+      "error": "M3 successor requires one current accepted M3/M3-N2N4-20261011-ARTIFACTS chain"
+    },
+    {
+      "name": "old-chain-provenance-change",
+      "passed": true,
+      "error": "M3 successor may not mutate receipt provenance: RCP-20260809-0001"
+    },
+    {
+      "name": "partial-old-chain-closure",
+      "passed": true,
+      "error": "M3 successor must close exactly the affected package, PROJECT and M4 chains"
+    },
+    {
+      "name": "offline-preparer-only-never-issued-undeclared-scope-no-old-chain",
+      "passed": true,
+      "literary_or_new19_acceptance": false
+    }
+  ],
+  "narrow_checks_passed": 9,
+  "current_structure_only": {
+    "packages": 18,
+    "item_ids": 3355,
+    "responsibility_rows": 54
+  },
+  "protected_before": {
+    "scripts/novel_pipeline.py": "86F0FDA4EF273B89346283294B95C06654C4433EAC7BD89A208ABE06CB143AFF",
+    "data/governance/task-receipts.tsv": "7E2F5E98241E18DB91603A90A86E2858E73B3B28AF3E4DF0400009DB6500A182",
+    "data/nomenclature/dossiers.tsv": "1271E6C05E79A1EBFA92A91AC8CB08E05601309C1393A52F600A34D20374D8EA",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "FE2190EE37CEE873F9EBF95ADDF9E302C22E53A84192B98EE54D2C97BF854829",
+    "data/editorial/m3-english-naming-snapshot.json": "EB2EFB0F92F3952654C7D24ECE073951D523A4C23410E172DEC1B173E0D59DAD",
+    "data/editorial/pilot-approval.json": "F08B65518773F55BA7AFC3C7F38FA2BA45D4B2B4D4A33D466DA7D7CFD5717178",
+    "data/editorial/style-freeze.json": "C87FB5C6DB22635CEA9E8846B55C72022012FCD871B35E026F1A63AEE9FEF4DC",
+    "data/editorial/gate.json": "BFB8E6AC4B4D7CC54E93ED049C67BBCB249CC16B6E67BC74EFB41B113FE65B46"
+  },
+  "protected_after": {
+    "scripts/novel_pipeline.py": "86F0FDA4EF273B89346283294B95C06654C4433EAC7BD89A208ABE06CB143AFF",
+    "data/governance/task-receipts.tsv": "7E2F5E98241E18DB91603A90A86E2858E73B3B28AF3E4DF0400009DB6500A182",
+    "data/nomenclature/dossiers.tsv": "1271E6C05E79A1EBFA92A91AC8CB08E05601309C1393A52F600A34D20374D8EA",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "FE2190EE37CEE873F9EBF95ADDF9E302C22E53A84192B98EE54D2C97BF854829",
+    "data/editorial/m3-english-naming-snapshot.json": "EB2EFB0F92F3952654C7D24ECE073951D523A4C23410E172DEC1B173E0D59DAD",
+    "data/editorial/pilot-approval.json": "F08B65518773F55BA7AFC3C7F38FA2BA45D4B2B4D4A33D466DA7D7CFD5717178",
+    "data/editorial/style-freeze.json": "C87FB5C6DB22635CEA9E8846B55C72022012FCD871B35E026F1A63AEE9FEF4DC",
+    "data/editorial/gate.json": "BFB8E6AC4B4D7CC54E93ED049C67BBCB249CC16B6E67BC74EFB41B113FE65B46"
+  },
+  "actual_new19_PCA_or_canonical_available": false,
+  "full19_or_stage_QA_run": false,
+  "full_QA_guard_source_M1_assemble_capture_runs": 0,
+  "formal_files_written": false
+}

@@ -1,0 +1,116 @@
+{
+  "task_id": "/root/m3_final_delivery_verification_sol",
+  "author_locks_verified": {
+    "input-locks.json": 19,
+    "output-locks.json": 5
+  },
+  "author_legacy_methods_passed": 10,
+  "author_narrow_checks_passed": 9,
+  "independent_passed": 16,
+  "checks": [
+    {
+      "name": "preparer-fixture-reads-only-formal-DOS-new-undeclared-scope-keeps-old-package",
+      "passed": true,
+      "detail": {
+        "not_new19_acceptance": true
+      }
+    },
+    {
+      "name": "formal-DOS-only-accepted-declaration-not-never-issued",
+      "passed": true,
+      "detail": "M3 successor requires one current accepted M3/M3-N2N4-A chain"
+    },
+    {
+      "name": "formal-DOS-only-superseded-declaration-not-never-issued",
+      "passed": true,
+      "detail": "M3 successor requires one current accepted M3/M3-N2N4-A chain"
+    },
+    {
+      "name": "formal-DOS-only-proposed-declaration-not-never-issued",
+      "passed": true,
+      "detail": "M3 successor requires one current accepted M3/M3-N2N4-A chain"
+    },
+    {
+      "name": "historical-rework-required-without-DOS-not-never-issued",
+      "passed": true,
+      "detail": "M3 successor requires one current accepted M3/M3-N2N4-A chain"
+    },
+    {
+      "name": "historical-unresolved-without-DOS-not-never-issued",
+      "passed": true,
+      "detail": "M3 successor requires one current accepted M3/M3-N2N4-A chain"
+    },
+    {
+      "name": "single-history-producer-residue-not-never-issued",
+      "passed": true,
+      "detail": "M3 successor requires one current accepted M3/M3-N2N4-A chain"
+    },
+    {
+      "name": "single-history-counter-reviewer-residue-not-never-issued",
+      "passed": true,
+      "detail": "M3 successor requires one current accepted M3/M3-N2N4-A chain"
+    },
+    {
+      "name": "single-history-adjudicator-residue-not-never-issued",
+      "passed": true,
+      "detail": "M3 successor requires one current accepted M3/M3-N2N4-A chain"
+    },
+    {
+      "name": "new-scope-does-not-waive-current-M3-PROJECT-closure",
+      "passed": true,
+      "detail": "M3 successor must close exactly the affected package, PROJECT and M4 chains"
+    },
+    {
+      "name": "new-scope-cannot-close-unaffected-existing-package",
+      "passed": true,
+      "detail": "M3 successor permits only documented dependent-chain closure: RCP-20261018-0720"
+    },
+    {
+      "name": "formal-DOS-missing-has-no-empty-fallback",
+      "passed": true,
+      "detail": "official M3 package declarations is missing: .\\data\\nomenclature\\dossiers.tsv"
+    },
+    {
+      "name": "formal-DOS-bad-header-has-no-empty-fallback",
+      "passed": true,
+      "detail": "official M3 package declarations header must be ['dossier_id', 'item_id', 'stage', 'research_batch_id', 'dossier_path', 'producer_receipt_id', 'review_receipt_id', 'adjudication_receipt_id', 'status', 'notes']"
+    },
+    {
+      "name": "formal-DOS-header-only-has-no-empty-fallback",
+      "passed": true,
+      "detail": "official M3 package declarations must contain at least one receipt row"
+    },
+    {
+      "name": "formal-DOS-bad-row-shape-has-no-empty-fallback",
+      "passed": true,
+      "detail": "official M3 package declarations:2 expected 10 fields"
+    },
+    {
+      "name": "unchanged-caller-retains-complete-declared-set-three-row-chains-current-M2-and-inherited-responsibility",
+      "passed": true,
+      "detail": {
+        "AST_functions": [
+          "assemble_m3_naming_system",
+          "_m3_candidate_file_bindings",
+          "_prepare_m3_receipt_merge",
+          "m3_n2n4_batches"
+        ],
+        "not_full_assembly": true
+      }
+    }
+  ],
+  "fixture_boundary": "Existing offline A/B registry-preparer fixtures only; no actual new19 scope or P/C/A acceptance tested.",
+  "new_M2_capture_or_new_M3_canonical_used": false,
+  "full_QA_guard_source_M1_assemble_capture_runs": 0,
+  "formal_files_written": false,
+  "protected_after": {
+    "scripts/novel_pipeline.py": "86F0FDA4EF273B89346283294B95C06654C4433EAC7BD89A208ABE06CB143AFF",
+    "data/governance/task-receipts.tsv": "7E2F5E98241E18DB91603A90A86E2858E73B3B28AF3E4DF0400009DB6500A182",
+    "data/nomenclature/dossiers.tsv": "1271E6C05E79A1EBFA92A91AC8CB08E05601309C1393A52F600A34D20374D8EA",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "FE2190EE37CEE873F9EBF95ADDF9E302C22E53A84192B98EE54D2C97BF854829",
+    "data/editorial/m3-english-naming-snapshot.json": "EB2EFB0F92F3952654C7D24ECE073951D523A4C23410E172DEC1B173E0D59DAD",
+    "data/editorial/pilot-approval.json": "F08B65518773F55BA7AFC3C7F38FA2BA45D4B2B4D4A33D466DA7D7CFD5717178",
+    "data/editorial/style-freeze.json": "C87FB5C6DB22635CEA9E8846B55C72022012FCD871B35E026F1A63AEE9FEF4DC",
+    "data/editorial/gate.json": "BFB8E6AC4B4D7CC54E93ED049C67BBCB249CC16B6E67BC74EFB41B113FE65B46"
+  }
+}

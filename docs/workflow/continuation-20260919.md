@@ -145,6 +145,10 @@ SU174全读题头及51段并承读173末5段、0draft／0QA；[说明](../../bui
 
 ### 当前正式版本与必要证据
 
+new16 最新准确接续：初始F127 P／7151 C已实际完成；唯一出口[最终119治理候选](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-new16-m2-final-bound-20261024/handoff.md)已冻结，input manifest 76585596…BCC3、output 6D1383FE…1EAD。根全文读交接／分号／纯算边界并核53直接、24不可变前态及24当前正式、11候选、17输出零差。仅13 origin→7681及106 NAME→7682，另外9标准文件原字节、subject／中文projection不变；两号只为真实已完成P/C的准确后继分配，无收据或未来A。原P2现确认最终bytes，随后原C3准确确认；A已并行完整读初始有效链，但不在最终P/C到件前冻结accepted。正式24文件未变。
+
+M3新包兼容的[不同技术身份窄核](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-new16-m3-new-package-independent-20261024/REPORT.md)已通过，根全文读报告／结果及26输入／5输出核同。十个旧回归＋九作者检查＋十六独立检查实过，官方DOS与任何历史scope残留不会误算全新包，完整调用／覆盖检查未改。只支持精确preparer补丁，不代表未来19包验收；正式脚本仍86F，待真实new16 M2闭合后再接，不再列为进行中的技术研究。
+
 - critical：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。
 - pipeline raw：`86F0FDA4EF273B89346283294B95C06654C4433EAC7BD89A208ABE06CB143AFF`，LF `6B08DA4C3D6893991691F139AAA4C35002E76D7E879948B8AC2C454931ABA86C`。根在作者75/6及不同技术身份86/5窄核后接[历史源定位兼容](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-inherited-source-integration-20261024.json)：仅M1 locator／M2 evidence reader及一个私有严格前驱定位器，实际Git差分124增21减（作者patch行计数含两个文件头），whole-file LF／AST／syntax／import核同；12非代码保护文件完全未变，不重跑测试或完整QA。新16真实P已到但C/A／119最终绑定未完成，完整新同源跳转尚未实际运行，不能冒接受。原7DE／2E4B的[纯中文追加兼容](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-chinese-append-integration-20261024.json)及102/5、108/7；原7BF／25FE的[共冻C输入读取修复](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-cofrozen-reader-integration-20261024.json)及48/5、54/7均保准确历史身份。P2和prepared原锁中的7DE脚本可由Git2537459准确核证，包装兼容继任不改文学候选／24正式前态，不重写旧锁。
 - registry：`7E2F5E98241E18DB91603A90A86E2858E73B3B28AF3E4DF0400009DB6500A182`（3665行）；M2 captured snapshot：`FE2190EE37CEE873F9EBF95ADDF9E302C22E53A84192B98EE54D2C97BF854829`，实际7631—7633。
