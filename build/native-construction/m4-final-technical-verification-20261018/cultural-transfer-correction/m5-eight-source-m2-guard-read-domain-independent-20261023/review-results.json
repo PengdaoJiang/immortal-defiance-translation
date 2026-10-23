@@ -1,0 +1,70 @@
+{
+  "reviewer_task_id": "/root/m3_final_delivery_verification_sol",
+  "exact_patch_reconstructed": true,
+  "candidate_LF_sha256": "64B7D656E78F3435D53BB6788EB7856A262ED52032C0318F0376A22FF4E76DC6",
+  "author_input_hashes_checked": 75,
+  "author_output_hashes_checked": 9,
+  "real_proof_calls": [
+    {
+      "bound_inputs": 10,
+      "old_critical": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A"
+    }
+  ],
+  "real_original_guard_calls": [
+    {
+      "valid": true,
+      "chinese_research_complete": true,
+      "errors": [],
+      "projection": "F757B30DBBD0E50B8EC399FB507973D3BEE32F7EB00CBFC68075F59F47958D6C"
+    }
+  ],
+  "actual_nested_guard_readset_dependencies": 3991,
+  "actual_guard_negatives": 14,
+  "independent_branch_fixture": {
+    "scope": "Isolated read-branch fixture using exact four actual metadata files; not source proof or guard acceptance",
+    "baseline_alias_rejections": 2,
+    "fixed_alias_reads": 2,
+    "both_logical_and_physical_monitored": true,
+    "writes_rejected": 2,
+    "four_endpoint_drift_rejections": 4,
+    "forced_exception_restored": true,
+    "other_functions_AST_equal": true,
+    "candidate_LF_sha256": "64B7D656E78F3435D53BB6788EB7856A262ED52032C0318F0376A22FF4E76DC6",
+    "negatives": [
+      {
+        "case": "before-real-alias:paragraphs.jsonl",
+        "error": "M2 guard dependency changed while opening: .\\build\\manifests\\paragraphs.jsonl before=(1445183803022826740, 844424934132719, 33206, 1, 80836528, 1792749839511104300, 1792749839447931200) opened=(1445183803022826740, 562949955783241, 33206, 1, 80836323, 1791698635019830200, 1791698635029255900) after=(1445183803022826740, 844424934132719, 33206, 1, 80836528, 1792749839511104300, 1792749839447931200)"
+      },
+      {
+        "case": "before-real-alias:source-units.jsonl",
+        "error": "M2 guard dependency changed while opening: .\\build\\manifests\\source-units.jsonl before=(1445183803022826740, 844424934132718, 33206, 1, 1370066, 1792749839445552200, 1792749839444544200) opened=(1445183803022826740, 562949955783240, 33206, 1, 1370066, 1791698634004216800, 1791698634007216300) after=(1445183803022826740, 844424934132718, 33206, 1, 1370066, 1792749839445552200, 1792749839444544200)"
+      },
+      {
+        "case": "write:paragraphs.jsonl",
+        "error": "M2 historical source read domain is read-only"
+      },
+      {
+        "case": "write:source-units.jsonl",
+        "error": "M2 historical source read domain is read-only"
+      },
+      {
+        "case": "dependency-drift:.\\build\\cli-construction\\m3-frozen-delivery-and-source-20261011-do\\job-02\\candidate\\candidate-build\\manifests\\paragraphs.jsonl",
+        "error": "a file read by the current M2 guard has drifted: .\\build\\cli-construction\\m3-frozen-delivery-and-source-20261011-do\\job-02\\candidate\\candidate-build\\manifests\\paragraphs.jsonl"
+      },
+      {
+        "case": "dependency-drift:.\\build\\cli-construction\\m3-frozen-delivery-and-source-20261011-do\\job-02\\candidate\\candidate-build\\manifests\\source-units.jsonl",
+        "error": "a file read by the current M2 guard has drifted: .\\build\\cli-construction\\m3-frozen-delivery-and-source-20261011-do\\job-02\\candidate\\candidate-build\\manifests\\source-units.jsonl"
+      },
+      {
+        "case": "dependency-drift:.\\build\\manifests\\paragraphs.jsonl",
+        "error": "a file read by the current M2 guard has drifted: .\\build\\manifests\\paragraphs.jsonl"
+      },
+      {
+        "case": "dependency-drift:.\\build\\manifests\\source-units.jsonl",
+        "error": "a file read by the current M2 guard has drifted: .\\build\\manifests\\source-units.jsonl"
+      }
+    ]
+  },
+  "formal_writes_Git_outer_QA_or_assembly": false,
+  "real_M2_transaction_success_not_claimed": true
+}

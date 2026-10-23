@@ -1,0 +1,45 @@
+{
+  "scope": "Isolated read-branch fixture using exact four actual metadata files; not source proof or guard acceptance",
+  "baseline_alias_rejections": 2,
+  "fixed_alias_reads": 2,
+  "both_logical_and_physical_monitored": true,
+  "writes_rejected": 2,
+  "four_endpoint_drift_rejections": 4,
+  "forced_exception_restored": true,
+  "other_functions_AST_equal": true,
+  "candidate_LF_sha256": "64B7D656E78F3435D53BB6788EB7856A262ED52032C0318F0376A22FF4E76DC6",
+  "negatives": [
+    {
+      "case": "before-real-alias:paragraphs.jsonl",
+      "error": "M2 guard dependency changed while opening: .\\build\\manifests\\paragraphs.jsonl before=(1445183803022826740, 844424934132719, 33206, 1, 80836528, 1792749839511104300, 1792749839447931200) opened=(1445183803022826740, 562949955783241, 33206, 1, 80836323, 1791698635019830200, 1791698635029255900) after=(1445183803022826740, 844424934132719, 33206, 1, 80836528, 1792749839511104300, 1792749839447931200)"
+    },
+    {
+      "case": "before-real-alias:source-units.jsonl",
+      "error": "M2 guard dependency changed while opening: .\\build\\manifests\\source-units.jsonl before=(1445183803022826740, 844424934132718, 33206, 1, 1370066, 1792749839445552200, 1792749839444544200) opened=(1445183803022826740, 562949955783240, 33206, 1, 1370066, 1791698634004216800, 1791698634007216300) after=(1445183803022826740, 844424934132718, 33206, 1, 1370066, 1792749839445552200, 1792749839444544200)"
+    },
+    {
+      "case": "write:paragraphs.jsonl",
+      "error": "M2 historical source read domain is read-only"
+    },
+    {
+      "case": "write:source-units.jsonl",
+      "error": "M2 historical source read domain is read-only"
+    },
+    {
+      "case": "dependency-drift:.\\build\\cli-construction\\m3-frozen-delivery-and-source-20261011-do\\job-02\\candidate\\candidate-build\\manifests\\paragraphs.jsonl",
+      "error": "a file read by the current M2 guard has drifted: .\\build\\cli-construction\\m3-frozen-delivery-and-source-20261011-do\\job-02\\candidate\\candidate-build\\manifests\\paragraphs.jsonl"
+    },
+    {
+      "case": "dependency-drift:.\\build\\cli-construction\\m3-frozen-delivery-and-source-20261011-do\\job-02\\candidate\\candidate-build\\manifests\\source-units.jsonl",
+      "error": "a file read by the current M2 guard has drifted: .\\build\\cli-construction\\m3-frozen-delivery-and-source-20261011-do\\job-02\\candidate\\candidate-build\\manifests\\source-units.jsonl"
+    },
+    {
+      "case": "dependency-drift:.\\build\\manifests\\paragraphs.jsonl",
+      "error": "a file read by the current M2 guard has drifted: .\\build\\manifests\\paragraphs.jsonl"
+    },
+    {
+      "case": "dependency-drift:.\\build\\manifests\\source-units.jsonl",
+      "error": "a file read by the current M2 guard has drifted: .\\build\\manifests\\source-units.jsonl"
+    }
+  ]
+}

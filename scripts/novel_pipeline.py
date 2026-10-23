@@ -11643,7 +11643,10 @@ def _m2_source_predecessor_reads(
             if mode not in {"r", "rt", "rb"}:
                 raise PipelineError("M2 historical source read domain is read-only")
             if isinstance(raw, Path):
-                return original_open(raw, mode, buffering=buffering, encoding=encoding, errors=errors, newline=newline)
+                # Re-enter the observer on the exact physical old path,
+                # then expose the same read-only memory domain as the
+                # other bound inputs, not a foreign-path descriptor.
+                raw = raw.read_bytes()
             return io.BytesIO(raw) if "b" in mode else io.StringIO(raw.decode(encoding or "utf-8", errors=errors or "strict"), newline=newline)
         Path.open = read_old
         try:
