@@ -2,6 +2,8 @@
 
 ## 当前执行入口
 
+最新可执行组合：真实7684／7685／7686的[唯一完整registry](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-new16-m2-index-successor-20261024/final-combination/handoff.md)已冻C0780C8A…304A／3668行，输出锁880CFCD7…EC0B。根全文读交接／三实际行，17输入／7输出及原18输出同值，24不可变及24当前前态同值；逐列核3665旧行只有准确12行status/notes改变、3准确新行，其他列／顺序不变。原436D／6E1B／11候选不改。现在按[第三单次记录器](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m2-standard-install-20261024-attempt3.py)执行正常事务；不得再append三行或重跑前两记录器。执行结果未到前不称安装成功。
+
 源形索引后继的真正[P7684](../../data/nomenclature/discovery/attempts/m2-new16-index-successor-20261024/producer.md)4E005、[C7685](../../data/nomenclature/discovery/attempts/m2-new16-index-successor-20261024/counter-review.md)1156及[独立最终A](../../data/nomenclature/discovery/attempts/m2-new16-index-successor-20261024/adjudication/adjudication.md)166C5BA2…F649已闭合：accepted，无新增文学必修。根全文读各可读稿／读域，核P23＋11/3、C22＋11/4、A25/4同值；1582原C组逐值同，590未查不扩。四P／两C／五A原字节已归档，9E994预读记录不改。唯一出口现在据真实完成分新A号、组合完整3668行candidate registry，仅12当前旧行status/notes生命周期＋3新行，原18包54行与其余旧行不动；尚未正式安装，不重签文学。原P另做SU187—189，188已新增完整53段；C3继续71段天魔英语初稿对回／顺读，未冻最终英语P。实际新M2 captured后才接M3准确canonical。
 
 NOM3399[最小源形索引后继](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-new16-m2-index-successor-20261024/handoff.md)已一次冻结，436D3909…F3CA清单／50AEE6D4…3448输出。根全文读差异及纯算说明，核27直接输入、24不可变及24当前前态、18输出同值，并逐列确认只有1个源形索引格＋13 origin／106 NAME责任格变化，其他字段／行序不变。原P现一次确认准确最终bytes；预留7684／7685不是已完成收据，无新A号。新subject6E1BB36A…53EF1，projectionA77EDDE2…33B5A；原带逗号文学展示、EN04、67用途和全部限制不动，未来TERM1996同一正式索引接口仅明确、不预签M3。旧7681—83／765855和所有原锁保史，不重审未变全池。
