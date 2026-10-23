@@ -106,6 +106,10 @@ SU125已全读106段，仅P26/P31/P32周安姓名接口当地hold，0draft；[�
 
 SU165P11画龙点睛[最小中文P](../../build/native-construction/m4-bilingual-counter-20261018/m5-hualongdianjing-local-chinese-20261024/producer-zh.md)已本人冻结，根全文读P／来源读域及13输入／4输出核同；10段语境与两页官方中文辞书支持关键一笔的比喻，不补龙形、阵眼名、施术者或添加先后。两辞书同机构、古籍仅读其所引，不冒独立原典或最早直借。待不同C/A，无英语／正式编号／整章放行。
 
+SU167全读102段、0draft；[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-v03k-20261024/production-notes-SU167.md)，根全文读及28输入／2输出核同。P85寂灭界有TP022完整中文责任与分层限制，只缺准确英语承接，不重报中文无证；P99与虎谋皮另保当地有限背景缺口。Tusi／restriction banner／Comprehender／Mojian Stone正面许可沿用，宝阁塔与宝光皮相不因空索引自动添门槛。P3已接153P72、167P85、168三段的寂灭界当地英语P，先继承完整已准中文链，不将相关寂灭宗／指直接拼为新地名；不作为M4前置。
+
+STYLE[真正最终A7673](../../build/native-construction/m4-final-adjudicator-20261018/m5-eight-source-m4-current-controls-20261024/style-adjudication.md)已接受准确完整控制及全部notes、无必修，根全文读A／读域及24输入／4输出零差，三件准确归档；原49／指南品味／TP5按完整原责任继承。唯一出口现接真实7673原行，与实际7661—63／7671—72合为最终六行及固定控制；未提前登记或恢复门禁。
+
 根已将现有stale pilot A874／style A711原字节另存history；原批准档案照旧保留。当前正式控制未换，standard-closeout执行稿只作语法解析、尚未运行；真正A与唯一出口最终六行及固定控制到齐后才执行一次标准登记，完整返回先落盘，再更新两M4必要门禁。C的input档案已由根准确补归档，不改变原C锁或文学结论。
 
 主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` 唯一派发、正式写入和操作Git index；核范围、版本与跨包接口，不重裁完整文学包，也不审裁本人生产或反审的结论。助手累计上限16，同时4槽含主任务；复用既有助手，不自派助手、不互发消息、不建持久协调任务。
