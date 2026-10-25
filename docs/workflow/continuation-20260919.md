@@ -6,11 +6,11 @@
 
 依最新额度恢复指示，解除2026-10-24预算暂停，从已保存提交`bd0833d`接续。根复工时核当前七个正式／代码文件、准确new16 P/C及三份未完稿共12个身份，均与保存停点相同；入口原字节也与该提交一致。没有重跑M2、完整QA或重签未变文学。暂停原记录保于`bd0833d`及各未改停点文件。
 
-**当前执行：** new16标准M3安装及PROJECT登记／capture均已完成，19包、3371采用，准确实际结果见下；两个完成session95421／12760不重放。完整M4 pilot P/C已归档，原A已收准确C作最终裁定，未变49样本及规范不重审。正文原P2已交SU29，SU30到完整安全交点后先转SU6两句中文不同C，31暂后置；最新完整draft为80单元／3450段。丹田14新用中英各真实链已闭合，三窍等已裁局部件仍待唯一出口正式组装。主任务只核范围、版本和跨包接口并正式写入，不代三方文学判断。
+**当前执行：** new16标准M3安装及PROJECT登记／capture均已完成，19包、3371采用；两个完成session95421／12760不重放。完整M4 pilot真实P/C/A已齐，批准raw已固定，完整style P已归档并交原不同C，未变49样本及规范不重审。正文最新为81完整draft／3484段；原P2已完成SU6两俗语中文C，现仅续SU31，原A接准确中文链作最终裁定。丹田14新用中英各真实链已闭合，三窍等已裁局部件仍待唯一出口正式组装。主任务只核范围、版本和跨包接口并正式写入，不代三方文学判断。
 
 丹田14新用中文链已闭合；[完整英语P](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-dantian-later-uses-english-20261025/producer-en.md)670B7915…2BBE／唯一载荷ACD50188…CCF0已冻结，根全文读生产与来源说明、41输入／4输出核同，原C3接不同英语反审。只延伸207／210／211的14段16称面，原主名与36用途继承；不扩174／184或把用途段计整章稿。SU213—214未读后置。七范围／三窍／天罡国表示及假婴五处各独立链已闭合，尚未组装。
 
-M5现为**80完整draft／3450段**，单元3.85%、段数2.86%，不是批准译文。SU1原100段稿由本人核当前源与已装姓名后继承，SU7／10／20／26／29分别新译34／29／32／33／33段，均完成逐段双语对回及连续英文顺读。根全文读各作者说明、核准确输入输出和完整稳定一对一段后入台账；最新SU29十八输入／三输出同值，稿A14F01EB…C9068。[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su029-validation-20261025.json)32B2A013…FA364，80稿均完整、零错零警告。SU29四new16用途保称名结构未知、人物指控／自辩和求轻差反差；SU26动作先后及其他稿件原声源、条件与作者修正均保留。以前失败、修复、停点与锁稿保留；以下较早派单和状态由此处及后续实际结果覆盖。
+M5现为**81完整draft／3484段**，单元3.90%、段数2.89%，不是批准译文。SU1原100段稿由本人核当前源与已装姓名后继承，SU7／10／20／26／29／30分别新译34／29／32／33／33／34段，均完成逐段双语对回及连续英文顺读。根全文读各作者说明、核准确输入输出和完整稳定一对一段后入台账；最新SU30十九输入／三输出同值，稿B37CE2A9…9ACB6。[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su030-validation-20261025.json)22ECE743…EE589，81稿均完整、零错零警告。SU30保冰静雪动的对偶、两场比试的不同资格、私下绰号与思乡；SU29人物指控／自辩、SU26动作先后及其他稿件的声源、条件与作者修正均保留。SU31已读34段但尚无草稿，现从原停点续作。以前失败、修复、停点与锁稿保留；以下较早派单和状态由此处及后续实际结果覆盖。
 
 当前PROJECT已完成[标准登记／capture与M3门禁更新](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-project-standard-closeout-20261025.json)，08:06:07—08:16:53 UTC实际通过，**session12760已exit0结束，不重放**。完整同次登记返回先保存，再实际capture；报告DCD8BE71…044F7／23,225,357字节，valid、0错／2625警告，capture complete及真实链接受均true。根21正式后态核同，7701—03已登记，registry E3342A5A…D13B1／3674行；当前M3快照5CF857F5…37999，gate00E70130…16EEC5的M3十二锁verified，M1/M2与B180源不改，pilot/style仍inactive。旧A463快照原字节保history。P1已接这些真实后态，先完成必要pilot后继P，再经不同C/A固定准确批准raw后接style；未变49目标、七notes、guide/taste沿完整责任继承。
 
@@ -24,7 +24,11 @@ M4[完整pilot P](../../data/editorial/pilots/attempts/M4-new16-20261025/pilot-p
 
 M4[完整pilot不同C](../../data/editorial/pilots/attempts/M4-new16-20261025/pilot-counter-review.md)F47D3AF3…3A89A于08:37:28Z完成、08:39:57Z冻结，支持准确控制及其继承、无必修。根全文读C／读域、27输入／3输出核同并原字节归档；原A从97E46C预读接准确C作真正最终裁定，未预签style。C3的SU6[中文WIP](../../build/native-construction/m4-bilingual-counter-20261018/m5-su6-two-sayings-chinese-20261025/work-in-progress.md)3ACC7EEC…E9B19及DE8E输入锁已保留，根全文读、两件身份与五输入核同；31源段与四同一教育部系统页面是实际已读，不是已完成P。C3现从此续唯一两用途中文P，不为恢复重复外访；下一份完整style C到时优先。P2新派仅29／30／31，逐章实际核依赖，不自行33／213，必要SU6不同中文C到后按完整单元安全点切换。
 
-SU6两俗语[真正中文P](../../build/native-construction/m4-bilingual-counter-20261018/m5-su6-two-sayings-chinese-20261025/producer-zh.md)D97982DD…2AE97于08:46:16Z确认冻结，唯一两完整用途76F2ADAD…30624。根全文读P／提案／来源说明，7输入／4输出及两完整当前源段／hash／行号核同；四教育部页面的释义、图像、登记层级与同源限制分开，31源段阅读沿真实WIP继承，恢复后零新外访。中文接受尚待不同C/A，无英语候选、强制N1或实体新增。原P2在SU30完整安全点后接不同中文C，31暂后置；C3停等必要style C。原WIP原字节不改。
+SU6两俗语[真正中文P](../../build/native-construction/m4-bilingual-counter-20261018/m5-su6-two-sayings-chinese-20261025/producer-zh.md)D97982DD…2AE97及唯一两完整用途76F2ADAD…30624不改；根已全文读并核7输入／4输出及两当前源段。[不同中文C](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su6-two-sayings-chinese-counter-20261025/counter-review.md)A3ADCE98…D4E87于08:58:00Z冻结，支持两项、无必修；根全文读并按实际files／outputs核12输入／2输出同值。C明确撤回的是议亲之意，不采用旧hold“婚约”的过强简称；P15讥辱、P21父子恶骂及四教育部页面的释义／图像／登记与同源限制保留。原A从187075A7…BF2059真实31段／四页预读接准确C作最终裁定，尚无英语采用或整章放行；旧WIP和停点不改。
+
+M4[真正pilot最终A](../../data/editorial/pilots/attempts/M4-new16-20261025/pilot-adjudication.md)E16A1F9A…C24EF已accepted、无必修；根全文读并核30输入／3输出，原字节归档。唯一出口的[批准交接](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-new16-m4-current-controls-20261025/pilot-approval-handoff.md)8A40BB31…9A343及18输入／4输出核同，固定raw75C8F70F…E0CC、真实7711—7713三行3262492F…546；候选文学payload／subject不变，原P行原字节保留。该raw仍待统一正式安装。
+
+M4[完整style P](../../data/editorial/pilots/attempts/M4-new16-20261025/style-producer.md)5AC6AE57…E300于08:56:50Z完成、08:58:41Z冻结，候选1DE08581…7F2FB、subject CE8E68C2…2E81E5，真实P7721。根全文读P／读域与候选，核36输入／5输出和四件正式归档；旧notes精确前缀、仅必要绑定与适用说明及治理变化核同。原不同C现审完整style，原A须收准确C后最终裁定；未预签C/A或执行标准M4记录器。原49目标／七notes、guide／taste及TP5责任继承，未装局部及M5草稿不因此获得接受。
 
 SU5已完整回读37段，姓名三用与P23源修均承接；[作者说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-early-new16-resumption-20261025/production-notes-SU005.md)B66041D3…3ED80只保既有P11／L264“人头怂恿”的明确未决，0draft。根全文读说明、21输入／2输出核同，不把未决改成确定动作或删略；原P继续6／7。原M4 stale pilot653E／style466A已原字节归入hash命名history，正式控制未改；P1现可作必要M4安全准备，但须真实capture到后才冻结最终P。
 
