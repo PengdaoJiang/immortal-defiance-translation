@@ -1,0 +1,23 @@
+# 本次 PROJECT C 实际读域
+
+审读者 /root/m4_bilingual_counter_astra；实质完成 2026-10-25T07:45:58Z。本文件说明本轮新增实读与原责任继承，不把输入锁清单当全文阅读清单。
+
+## 本轮全文实读
+
+- 当前PROJECT F9D3 producer、8084完整input-manifest、5BA9读域、68C3输入锁、D3E9输出锁和FE9C实际7701单行。首次合并输出截断的manifest随后按effective_package_bindings、evidence_reading_manifest、limited_checks、actual_lifecycle_boundary全部补读。
+- 原八源PROJECT C253 P、665B本人C、738C真正A三个完整可读正文；其F781完整包索引的原实读责任继承，经当前manifest精确引用，不重展18包。
+- new16原P可读52389D、本人C375E7A、真正AC574CD全文。8DA／ECA／A72标准三件继承已完成真实责任，不冒本轮重新审全16或67条。8DA本轮定点读取顶层、投影结构、3397用途引用、3399完整投影，用于当前版本对接。
+- 当前候选15绑定表全文、M2和stale M3控制全文；安装回执只读操作、时间、actual_result有关计数／状态／投影、21after_files，不读2625警告全文或18MB嵌套研究。
+
+## 本轮原文与正式字段
+
+实际重读generated critical完整五段：SU5P23、SU10P21、SU47P21、SU48P12、SU55P13。对应critical SHA依次ECD8D064BA3DD854164493BAD84C4EF8101BB078F2643FEE4130EC380B552912、6941100D6F750085C46A26B833EF5308D501D2BF605F8017437EE3CA060764DE、E60B50C0AA55D94E50AD89A2A12AD15DFB445FABC983C116A610ED9DDABC7646、8782E5F8516AB65F190A7F08068D3FF2A218E7159D1B9F8C4AE40F255F1979E7、90553ECFE0AF189D858825BC73A83BA02652FECCA53F426D097C3EEC3C2F4726。
+
+定点读现行103.notes、2029.notes、ENT1158.description，3397／3399 REND语义说明及当前责任，3399源索引／owner。56行只做已准投影与实际表字段的有限对合，不把整表读入内存算全表文学审读。一次临时只读诊断误用NAME主键name_id，产生无效全数组伪差；改为实际name_analysis_id并强制单行匹配后56行无非治理差异，未据伪差改稿或提返修。P输出锁实际键outputs已按该键核5件。
+
+## 完整继承与未做事项
+
+本人原7652完整PROJECT C、new16 ECA及3E57等实际已读工作和真正不同A的处分直接继承；原67用途／64段、四字段后继、完整32中英文载荷及各原专业材料不重读、不新外访。current-use-additions只核不可变身份，未重新全文读或纳入68—73行。未穷读3371项、119旧窗口、原全池研究、49试译段或TP5；未重复外部小说输入、全QA、guard、assemble、capture或subject计算。
+
+当前21表／控制身份保在8084/current_formal_after及F4B6/after_files，已核读时同值；不递归复制技术叶值。其余原件通过已锁P输入与完整有效前驱索引继承。动态治理若以后改变，不回写本次真实读时锁。没有正式写入或新收据。
+
