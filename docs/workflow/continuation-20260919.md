@@ -44,6 +44,8 @@ NOM3399[最小源形索引后继](../../build/native-construction/m3-final-combi
 
 ### 已完成并直接继承
 
+- SU197完整读47段／3093字，0draft；根全文读[说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-su197-199-draft-20261025/production-notes-SU197.md)，24输入／2输出核同。仅P31“子鼎，这是龙子鼎”实际具名接口待准确承接，有限当前查域不冒全项目无证，不由黑龙雕纹补封龙事实。已知三件与人物说四件、内外态度、条件判断、后出姓名保原；未产英语或另立普通表达／源面修补门槛，198独立继续。
+
 - 假婴境界[中文真正P](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-jiaying-local-chinese-20261024/producer-zh.md)于2026-10-25T05:26:53Z冻B95F9A80…58A7，提案97AFE33A…DCA2；根全文读P／来源，30输入／4输出核同。仅192P182／194P4／195P52，临界修为仍属结丹而未入真元婴，各叙述／恢复／徐离条件诊断与否定对象分开；0091完整有效背景及原129／29责任继承。两教育部页只提一般构件义，另一作品类型评论有界不用，不添研究欠账。旧partial原样，未增源窗／外访；待不同中文C/A，无英语、正式编号或正文放行。
 
 - 残云果[英语真正P](../../build/native-construction/m4-bilingual-counter-20261018/m5-canyunguo-local-english-20261024/producer-en.md)于2026-10-25T05:25:10Z冻结E6A71013…64CF，提案69DB5F9D…8DF0。根全文读P／来源读域，11直接输入／4输出及两原WIP核同。主选Lingering-Cloud Fruit、Remnant-Cloud Fruit合法备选及两段完整载荷已作者对回／顺读；合胃口直说的意象损益明确，不冒无损等值。原26源段继承、恢复只重读两目标，无新外访；声源／酒器／未饮新酒／邀徒未成均保原。真实P完成不等于不同C/A、安装或整章放行。
