@@ -6,7 +6,9 @@
 
 依最新额度恢复指示，解除2026-10-24预算暂停，从已保存提交`bd0833d`接续。根复工时核当前七个正式／代码文件、准确new16 P/C及三份未完稿共12个身份，均与保存停点相同；入口原字节也与该提交一致。没有重跑M2、完整QA或重签未变文学。暂停原记录保于`bd0833d`及各未改停点文件。
 
-**当前执行：** new16标准M3安装、PROJECT登记／capture及M4正式后继安装均已完成，19包、3371采用；三个完成session95421／12760／23785均exit0，不重放。已入台账正文93完整draft／3934段；215两个具体hold已收，原P2仅续216—218。下一批11件候选不改，两原作者exact稿及不同P1的两件C均已接收，现由原真正A逐件最终裁定，尚未安装。SU206一个完整段英语P已冻结接收，P1利用等待窗口作不同双语C；不把WIP或单段提案计完整draft。四旧规划格保空，窄兼容已独立复核接入。主任务只核范围、版本和跨包接口并正式写入，不代三方文学判断。
+**当前执行：** new16标准M3安装、PROJECT登记／capture及M4正式后继安装均已完成，19包、3371采用；三个完成session95421／12760／23785均exit0，不重放。已入台账正文94完整draft／4045段；215两个具体hold已收，216完整111段已入，原P2仅续217—218。下一批11件候选不改，两原作者exact稿及不同P1的两件C均已接收，现由原真正A逐件最终裁定，尚未安装。SU206一个完整段英语P已冻结接收，P1利用等待窗口作不同双语C；不把WIP或单段提案计完整draft。四旧规划格保空，窄兼容已独立复核接入。主任务只核范围、版本和跨包接口并正式写入，不代三方文学判断。
+
+SU216[完整作者稿](../../translation/en/units/SU-000216.json)2DE0A8D1…86C0AD已11:08:33Z冻结，111段逐段对回／顺读完成；根全文读[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su216-218-draft-20261025/production-notes-SU216.md)，28输入／3输出、当前完整源单元及111有序稳定段核同，原字节晋入，原93台账行逐行保原。作者准确取回W165—187和原A许可，P68宣武大陆、P28商店类别比较及题名不冒改215实物店owner；地图差异、赵国先猜后见字、同名试探与六人阵条件保原。[标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su216-validation-20261025.json)实际exit0、94完整draft／4045段、零错零警告；单元4.52%、段数3.35%，不等于独立批准。215hold不回改，217—218独立按实际依赖继续。
 
 两组准确中文表示的不同C已收：三窍[反审](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m2-three-apertures-counter-20261025/counter-review.md)C0F516FD…B64B／读域9791EBA8…1A8E、36输入／3输出；五范围[反审](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m2-five-scopes-counter-20261025/counter-review.md)2B01B2AD…ED9EA／读域1D46D067…F40B4、40输入／3输出。根全文读四件及锁逐项核同，两件均支持准确表示、无必修，不冒安装接受。前者本次回读八必要源窗，原36＋后14分别继承；后者无新增完整源窗／外访，原84段89面与五旧真正A责任继承。supported／lineage／日期／来源资格均由新P真实承担再受C判断；other保null限定、199仅105→104及174旧A纠正保原。已分别交不同原A，无全PROJECT／119后继预签、未动D23B候选。
 
