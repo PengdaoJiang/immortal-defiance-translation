@@ -13210,11 +13210,11 @@ def validate_nomenclature(
             errors.append(f"{prefix}: zh_form is required")
         if row["kind"] not in NOMENCLATURE_ITEM_KINDS:
             errors.append(f"{prefix}: invalid kind {row['kind']!r}")
-        if row["depth"] not in {"A", "B", "C", "D"}:
+        if (not external_route or row["depth"] != "") and row["depth"] not in {"A", "B", "C", "D"}:
             errors.append(f"{prefix}: depth must be A, B, C, or D")
-        if row["cultural_density"] not in {"low", "medium", "high"}:
+        if (not external_route or row["cultural_density"] != "") and row["cultural_density"] not in {"low", "medium", "high"}:
             errors.append(f"{prefix}: invalid cultural_density")
-        if row["recurrence_scope"] not in {
+        if (not external_route or row["recurrence_scope"] != "") and row["recurrence_scope"] not in {
             "single",
             "chapter",
             "volume",
@@ -13222,7 +13222,7 @@ def validate_nomenclature(
             "whole-book",
         }:
             errors.append(f"{prefix}: invalid recurrence_scope")
-        if row["mistranslation_risk"] not in {
+        if (not external_route or row["mistranslation_risk"] != "") and row["mistranslation_risk"] not in {
             "low",
             "medium",
             "high",

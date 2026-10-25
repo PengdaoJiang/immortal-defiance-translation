@@ -19,6 +19,8 @@ IDs are stable and never recycled. `item_id` points to exactly one conceptual ow
 
 ## Controlled values
 
+Only the current `schema_version=2` / `acceptance_profile=zh-external-screening-v2` route permits an empty cell in `items.depth`, `items.cultural_density`, `items.recurrence_scope`, or `items.mistranslation_risk` when no planning rating was established. Populated cells must still use the enumerations below; historical v1 requires them. Empty is not `D`, `low`, approval, a no-upstream conclusion, or a waiver of screening, required N1 research, source qualification, name analysis, source anchors, or independent P/C/A. Keep all four columns and previously established values unchanged. The exact empty or populated values remain in the governed item subjects and Chinese projection; this compatibility rule neither fills nor erases ratings. Existing seed coverage and the historical v1 completion rules are unchanged.
+
 - `items.kind`: `person-name`, `nickname`, `alias`, `title`, `epithet`, `place`, `organization`, `realm`, `technique`, `ability`, `formation`, `artifact`, `material`, `species`, `institution`, `measure`, `time-expression`, `scripture-or-text`, `allusion`, `cultural-concept`, `poetic-compound`, `ordinary-noun`, `other`
 - `items.depth`: `A`, `B`, `C`, `D`
 - `items.cultural_density`: `low`, `medium`, `high`
