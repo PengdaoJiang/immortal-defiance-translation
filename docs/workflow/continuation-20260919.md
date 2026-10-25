@@ -14,6 +14,10 @@ new16最终候选及各交接已保存`7730f05`。[本次正常M3事务](../../b
 
 音写空值[单行技术候选](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-new16-owner-pinyin-optional-20261025/REPORT.md)已获[不同技术复核](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-new16-owner-pinyin-optional-independent-20261025/REPORT.md)通过：19项复跑＋22项独立边界检查。根全文读报告／补丁／实际结果，作者23／5及独立30／5锁核同，按精确一行接入；raw01E28051…8486／LF730EB8FC…77D0，原45文学输入与15bindings及P/C/A均不变。八owner的原空值保持，列及其它必填不删，所选拼音NAME／REND规则不改。根反向单行差分的整模块AST、syntax/import及21正式后态同值已核，见[接入记录](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-owner-pinyin-optional-integration-20261025.json)D9DC6D39…3C9A。第二次单次记录器仅允许这一个已独立核准的代码后继，旧2799输入锁保历史，其余精确输入照核；不重跑第一记录器。接正常第二次标准事务，不以小fixture／分支通过冒完整阶段通过。正文C3仅续203—205，不自动206；P2正做假婴原三锚英语。
 
+接入与第二次记录器已保存`ca3e58a`；[第二次标准M3事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-standard-install-20261025-attempt2.json)于2026-10-25T06:05:59Z实际启动，尚待完整返回，不预报安装成功或PROJECT/M4恢复。第一次3758记录不重放。
+
+假婴原三锚[英语P](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-jiaying-local-english-20261025/producer-en.md)6B901887…6097／完整提案AD594561…A995已冻，主选quasi-Primordial Infant state；根全文读P／来源、35输入／4输出核同，已交C3在205安全点转不同英语C。继承已准Primordial Infant根，False／pseudo合法性及语域取舍保留，三完整英文分别表达达到／恢复／徐离条件判断；尚未接受。原P另接202P5与203P55两个真实新中文用途的有限延伸，原三锚中文A与英语P不改、不扩签；新增反事实等声源由新P/C/A显式处置，不重开已准词义。
+
 复工基线：B180源／A3BA M1；new16中文M2已安装，真实7684—7686、快照0CE4A1F2…9D904、registry C078…304A／3668行。M3 A463、pilot653E、style466A仍为本批M2后的stale控制，未变原文学接受继承；代码现为上述01E28051…8486。M5从71稿／3022段推进到**72完整draft／3074段**（单元3.46%、段数2.55%），不等于批准。最新[SU201标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su201-validation-20261025.json)4D932962…5834，零错误／警告；读源hold不计译稿。继续不受实际变化影响的正文，只因实际使用依赖未决名称／意义／用法而局部暂缓。
 
 下一批已裁局部沿482642／三窍1B6D静态交接收口，不重审未变成果、不混入new16锁定包。30／60秒效率研究仍暂停；不建新任务、邮箱、自动化或管理体系。完成已授权修订与M5后停止，M6—M7、发布／上传／远程操作仍未授权。
