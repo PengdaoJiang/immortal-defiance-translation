@@ -10,9 +10,11 @@
 
 丹田14新用中文链已闭合；[完整英语P](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-dantian-later-uses-english-20261025/producer-en.md)670B7915…2BBE／唯一载荷ACD50188…CCF0已冻结，根全文读生产与来源说明、41输入／4输出核同，原C3接不同英语反审。只延伸207／210／211的14段16称面，原主名与36用途继承；不扩174／184或把用途段计整章稿。SU213—214未读后置。七范围／三窍／天罡国表示及假婴五处各独立链已闭合，尚未组装。
 
-M5现为**74完整draft／3189段**，单元3.56%、段数2.64%，不是批准译文。SU212已接原作者四处storage pouch后继，旧稿保留；[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su212-storage-pouch-successor-validation-20261025.json)7002D202…341A，零错零警告。以前失败、修复、停点与锁稿保留；以下较早派单和状态由此处及后续实际结果覆盖。
+M5现为**75完整draft／3289段**，单元3.61%、段数2.73%，不是批准译文。SU1原100段稿已由本人对当前完整源文和已装姓名逐段核回、连续顺读，英文与标题原样继承，仅notes指针更新；根全文读说明、17输入／3输出及100稳定一对一段核同后原字节08ECB9FA…F13A2入草稿与台账。[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su001-resumption-validation-20261025.json)0EF7D833…B7650，零错零警告。SU212四处storage pouch作者后继与旧稿均保留。以前失败、修复、停点与锁稿保留；以下较早派单和状态由此处及后续实际结果覆盖。
 
 当前PROJECT接件与记录器已保存`19bacf4`。[标准登记／capture事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-project-standard-closeout-20261025.json)于08:06:07 UTC启动，**session12760运行中**；每一步完整实际返回先保存再写下一步，重启后先读此报告和正式态，不重放记录器。原C3正在审丹田14段英语，原A只安全预读、等准确C后才终裁。原P2接前部SU1／5／6／7：先核SU1旧100段私稿与当前源及实际依赖，有效部分沿原责任继承；逐章交付，真实当地缺口不平移邻章，最多到7。SU5必须使用当前P23源修，不把旧L264等疑点默认解除。P1等实际PROJECT闭合后接必要M4，不预签未来版本。
+
+SU5已完整回读37段，姓名三用与P23源修均承接；[作者说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-early-new16-resumption-20261025/production-notes-SU005.md)B66041D3…3ED80只保既有P11／L264“人头怂恿”的明确未决，0draft。根全文读说明、21输入／2输出核同，不把未决改成确定动作或删略；原P继续6／7。原M4 stale pilot653E／style466A已原字节归入hash命名history，正式控制未改；P1现可作必要M4安全准备，但须真实capture到后才冻结最终P。
 
 new16局部M3的[真正最终A](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEW16-20261024/adjudication.md)已于2026-10-25T05:28:13Z冻结A72EE73C…92DB4，准确16项／67对象用途accepted、无新增必修。根全文读裁定／读域，26输入／4输出、16项subject及三方身份核同，标准A与可读稿原字节归档；50E922暂停记录未改。原A继承已读完整链，只补13必要源段和版本／表示接口，不重审18旧包。[唯一最终组合](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-new16-m3-install-ready-20261025/handoff.md)已冻结88AB1DDC…5A8E4，实际A号7693；根核46输入／9输出、15bindings及原16输出同值，逐列核三表40行104格治理差分，原3668行registry逐字节前缀不变，仅真实三行候选。现已随上述实际事务安装并登记7691—7693，registry E177…6810／3671行。DOS／items／NAME／REND／sources／ENT／TERMS及registry共八文件实写；中文投影A77、M2 0CE与源B180未改，英文投影45B6732A…919C。继续PROJECT／必要M4后继，不混下一批局部件；2625警告按完整报告原样保留，不声称逐条新审或已解决。
 
