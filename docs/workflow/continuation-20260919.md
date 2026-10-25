@@ -6,9 +6,9 @@
 
 依最新额度恢复指示，解除2026-10-24预算暂停，从已保存提交`bd0833d`接续。根复工时核当前七个正式／代码文件、准确new16 P/C及三份未完稿共12个身份，均与保存停点相同；入口原字节也与该提交一致。没有重跑M2、完整QA或重签未变文学。暂停原记录保于`bd0833d`及各未改停点文件。
 
-优先由原A从[50E922阅读停点](../../build/native-construction/m4-final-adjudicator-20261018/m5-new16-m3-project-20261024/paused-reading.md)接完new16局部M3终裁：准确P8DA／C ECA、16项／67用途，已完成的真实阅读直接继承，仅补必要锁／canonical／当前支持源接口与最终明确处分。A实际通过后，才交唯一出口组合、根执行正常M3事务及必要PROJECT/M4后继。7691／7692尚未登记、A未完成／分号；本批不混下一批局部件。
+new16局部M3的[真正最终A](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEW16-20261024/adjudication.md)已于2026-10-25T05:28:13Z冻结A72EE73C…92DB4，准确16项／67对象用途accepted、无新增必修。根全文读裁定／读域，26输入／4输出、16项subject及三方身份核同，标准A与可读稿原字节归档；50E922暂停记录未改。原A继承已读完整链，只补13必要源段和版本／表示接口，不重审18旧包。唯一出口现据真实P7691／C7692／本A作最终治理组合；尚未分新A号、登记或安装，不混下一批局部件。之后根执行正常M3事务及必要PROJECT/M4后继。
 
-残云果已从[FEB0英语WIP](../../build/native-construction/m4-bilingual-counter-20261018/m5-canyunguo-local-english-20261024/work-in-progress.md)完成真正两段作者稿E6A／69DB，根11输入／4输出和两旧WIP核同，待不同C/A；原作者现续M5仅197—199。假婴境界仍从[A840中文部分稿](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-jiaying-local-chinese-20261024/partial-work.md)接背景承接、外证取舍与作者定稿，目标仅192P182／194P4／195P52。旧WIP、partial及其锁保持，不将暂拟结论升格为采用。复用现有助手和已验证模型，文学GPT-6 Astra／xhigh／ordinary、技术GPT-6.1 Sol／xhigh，最多16名辅助；主任务唯一派工／正式写入，四并发槽不变。
+残云果真正两段英语P E6A／69DB已核存，现由不同P2做英语C，原作者续M5仅197—199。假婴境界中文P B95F／97AF也已完成核存，目标仅192P182／194P4／195P52，待不同中文C/A。旧WIP、partial及其锁保持，未将暂拟结论升格为采用。复用现有助手和已验证模型，文学GPT-6 Astra／xhigh／ordinary、技术GPT-6.1 Sol／xhigh，最多16名辅助；主任务唯一派工／正式写入，四并发槽不变。
 
 复工基线：B180源／A3BA M1；new16中文M2已安装，真实7684—7686、快照0CE4A1F2…9D904、registry C078…304A／3668行。M3 A463、pilot653E、style466A仍为本批M2后的stale控制，未变原文学接受继承；代码2799AB9A…10EA2。M5已有71完整draft／3022段（单元3.42%、段数2.50%），不等于批准；194—196的250段读源不计译稿。现先接这三条保存工作，助手释放后继续不受实际变化影响的M5正文；只因实际使用依赖未决名称／意义／用法而局部暂缓。
 
@@ -227,9 +227,9 @@ SU169全读104段、0draft；[说明](../../build/native-construction/m3-final-f
 
 文学均用GPT-6 Astra／xhigh／ordinary；技术均用GPT-6.1 Sol／xhigh。每人只接本职准确有效输入，历史只为具体依赖读取。
 
-- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。new16 P8DA／C ECA已真实完成，A正处理，7691/7692未登记、无A号。下一批已裁局部静态件482642已冻核存，不改旧锁、不扩用途／新ID／canonical。现安全停等new16真实A后最终治理组合，不自派。
+- `/root/m3_final_combination_astra`：唯一最终组合／ID出口。现按真P8DA／C ECA／A A72E组合new16准确最终15bindings、完整successor registry和必要实际治理；7691／7692保真实完成事实，A号只在现在实际完成后无碰撞分配。私域m5-new16-m3-install-ready-20261025；旧18包3355／54责任不动，M3 PROJECT／M4真实stale保留，不跑全QA／正式安装或混下一批482642。
 - `/root/m3_final_four_repairs_c_20261018`：new16 P8DA及假婴中文P B95F／97AF均完成核存。现接不同作者残云果英语C：准确P E6A／69DB及完整CN P/C/A，两完整用途，主选与合法竞争、饮食意象损益、动作／声源／未知须本人独立判断。私域m5-canyunguo-local-english-counter-20261025；不改原P／旧WIP、不扩整章或正式／ID／QA，不审自己的假婴P。new16必要作者澄清优先。
-- `/root/m3_final_places_wanglin_a_20261018`：天魔洞英语A59E2、残云果中文A792F均已accepted并核存。现接new16新增局部M3真正最终A：准确原P8DA／不同C ECA，input DDF95／subject BFAB0／真实0CE4 M2；完整有效链、16项／67用途及所有必要版本接口须本人明确处分，原2826等未变判断继承，不重审18旧包。私域m5-new16-m3-project-20261024；不是PROJECT，不预签A号／登记或安装。
+- `/root/m3_final_places_wanglin_a_20261018`：new16局部M3真正A A72E已accepted、核存并原字节归档；16项／67用途／64直接段，完整原限制继承，暂停文件不改。现安全停等后续准确范围，不把局部A冒PROJECT／M4／安装或自派任务。
 - `/root/m4_bilingual_counter_astra`：new16 C ECA、残云果EN P E6A／69DB均完成核存。现续M5仅197—199，逐单元保存，私域m5-su197-199-draft-20261025；只按本章实际消费检查有效正面许可／待变依赖，不平移194—196等hold或把控制stale当全局停令。可写则完整draft及作者对回／顺读；真实缺口普通说明，不自派200／正式／ID／QA，必要new16 C澄清优先。
 - `/root/m3_install_compatibility_independent_sol`：历史源、PROJECT bytes及新M3包精确兼容均已获不同核验并由根接入，当前raw2799／LF2132。现安全停；不再派重复技术研究或完整QA。
 - `/root/m3_final_delivery_verification_sol`：历史源、PROJECT bytes、新M3包的独立窄核均完成并核存，分别保实际范围与未测边界。根在真实新M2闭合后已接无重叠的新M3包补丁，不拿合成责任行冒真实19包验收；助手安全停。
