@@ -12,7 +12,7 @@
 3. **M5 与安装并行，回收局部阻塞。**
    - SU217 已接回完整 57 段 draft：[作者说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su217-resumed-draft-20261025/production-notes.md)。P2 精确继承其英语最终 A；33 输入／3 输出及 57 有序源锚已核，单段接受不冒整章接受，不扩到 SU220。
    - SU70P32／SU219P94／SU221P79的[三个亲称完整英语载体最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-li-xun-addresses-english-20261025/adjudication.md)已接受，SU70完整48段已入账。219[新当地hold](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-li-xun-resumed-drafts-20261025/production-notes-SU219.md)和221[新当地hold](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-li-xun-resumed-drafts-20261025/production-notes-SU221.md)已核收，分别24输入／2输出／109源锚、18／2／131；仍0draft。C3现接三处真实接口：219P62及221P86元奎派旧明示不得直接并元兲派；219P5搜身术／P6行程；219P86预灵之术。只做有界中文接续，不扩大阴性搜索或先立N1；Purple Cloud等正面许可不连坐。
-   - SU220P81紫府[完整英语最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su220-purple-palace-english-20261025/adjudication.md)已接受，根核收19输入／3输出；P2现恢复完整152段draft。P82点名召魂／P88明示手持魂等全部限度保留；只继承准确四句，不冒整章接受，未交完整稿不计数。
+   - SU220P81紫府[完整英语最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su220-purple-palace-english-20261025/adjudication.md)已接受，根核收19输入／3输出；准确载荷已由P2取回，不再阻塞。恢复后的[当地hold](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su220-resumed-draft-20261025/production-notes.md)28输入／2输出、152有序源锚已核，仍0draft；仅六称形七目标段尚需接续：周英素、李伯、王云飞、王天土、王虎、翠儿。P2另作有界中文P，不穷尽阴性或先立六份N1；藤玄／藤幽等正面许可保留，不重开P81或旧内容门槛。
    - 219—221 已读 392 段，不能计作已交稿。其他已读待接单元沿各自已存 production-notes 和上述局部包恢复；不因本入口删去历史叙述而遗失旧 hold，也不重新扫描全文。完整稿以[现行台账](../../data/alignment/status.tsv)及真实单元校验为准。
 
 ### 有效版本与完成证据
