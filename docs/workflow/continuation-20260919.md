@@ -13,7 +13,7 @@
 2. **接续必要英语落地和 M4 后继。** [最小 M3 partial](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m3-materialization-20261025/handoff.md)已保存；等真实 M2 后态后继续，不预填未来 snapshot／收据。三窍两条有效用法链继承；虹儿接既有 0080 受限后继，不双挂有效成员；未变 279 项、原 Zhou Zihong 主名及旧用途保留。仅补实际表示、必要独立链和安装，不重开整阶段。
 3. **M5 与安装并行，回收局部阻塞。**
    - SU217 已接回完整 57 段 draft：[作者说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su217-resumed-draft-20261025/production-notes.md)。P2 精确继承其英语最终 A；33 输入／3 输出及 57 有序源锚已核，单段接受不冒整章接受，不扩到 SU220。
-   - SU70P32／SU219P94 厉儿、SU221P79 讯儿的中文最终 A 已保存；[三个完整英语载体](../../build/native-construction/m4-bilingual-counter-20261018/m5-li-xun-addresses-english-20261025/producer-en.md)及不同C已冻结，无必修，正由原独立A终裁。两厉儿同指藤厉，讯儿身份未知不补全名或亲属；原中文链与儿尾有效背景继承。
+   - SU70P32／SU219P94 厉儿、SU221P79 讯儿的[三个完整英语载体最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-li-xun-addresses-english-20261025/adjudication.md)已accepted、无必修；P2按70→219→221逐章恢复完整draft，未交稿不计数。三段精确沿用受裁英文，两厉儿同指藤厉，讯儿全名／亲属／音值未知不补；原中文链与儿尾背景继承。
    - SU220P81 紫府的[中文最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su220-purple-palace-chinese-20261025/adjudication.md)已接受，C3接单段英语生产。P82点名召魂、P88明示手持魂的区别及其余全部限度保留；不把 SU217 的单段结论自动扩用，原整章hold尚未解除。
    - 219—221 已读 392 段，不能计作已交稿。其他已读待接单元沿各自已存 production-notes 和上述局部包恢复；不因本入口删去历史叙述而遗失旧 hold，也不重新扫描全文。完整稿以[现行台账](../../data/alignment/status.tsv)及真实单元校验为准。
 
