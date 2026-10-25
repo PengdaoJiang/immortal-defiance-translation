@@ -1802,7 +1802,7 @@ def validate_termbase(
             require_fields(
                 table_name,
                 row,
-                (id_field, zh_field, "pinyin", "category", "en_preferred", "status"),
+                (id_field, zh_field, "category", "en_preferred", "status"),
             )
             prefix = table_prefix(table_name, row)
             if row["category"] not in categories:

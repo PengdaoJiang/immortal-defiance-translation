@@ -12,9 +12,9 @@ new16局部M3的[真正最终A](../../data/nomenclature/batches/attempts/M3-N2N4
 
 new16最终候选及各交接已保存`7730f05`。[本次正常M3事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-standard-install-20261025.json)于2026-10-25T05:43:22—05:48:51Z实际运行，在候选termbase前检拒绝：ENT1564火院与TERM1996—2002共八条的pinyin空值不满足通用必填。完整异常／traceback／前后态3758F52F…78AF，8935字节；根核21正式前／后／当前身份全部相同，零正式写，已保存`ea94864`。P1只读定位与根实核真实P8DA八条exact_current_projection一致：空值是已裁表示，不是漏装；强填读音会改变八项M3 subject。现有termbase不持已选NAME／REND策略，技术作者仅准备去除其无条件音写必填，仍保该列、其它必填和已有拼音路线／英文一致约束，待不同技术复核；不新造跨层门禁或改文学。原16项P/C/A与候选不动，未撤回接受、未重跑本记录器，尚无PROJECT/M4恢复。必要文件可读，包括此前报拒的M2-N1-0001.counter-review.json（43266CB4…3B75），未执行ACL变更。
 
-音写空值[单行技术候选](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-new16-owner-pinyin-optional-20261025/REPORT.md)已冻结：patch2E9E514A…D8EA，候选LF730EB8FC…77D0。根全文读报告／补丁／19项实际窄结果，23输入／5输出核同；八已签owner不改、其它必填及pinyin列仍受schema约束，实际所选拼音的NAME／REND规则未动。不同技术身份已接独立复核，尚未接入；小fixture／分支通过不冒完整阶段QA。正文C3仅续203—205，不自动206；P2正做假婴原三锚英语。
+音写空值[单行技术候选](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-new16-owner-pinyin-optional-20261025/REPORT.md)已获[不同技术复核](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-new16-owner-pinyin-optional-independent-20261025/REPORT.md)通过：19项复跑＋22项独立边界检查。根全文读报告／补丁／实际结果，作者23／5及独立30／5锁核同，按精确一行接入；raw01E28051…8486／LF730EB8FC…77D0，原45文学输入与15bindings及P/C/A均不变。八owner的原空值保持，列及其它必填不删，所选拼音NAME／REND规则不改。根反向单行差分的整模块AST、syntax/import及21正式后态同值已核，见[接入记录](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-owner-pinyin-optional-integration-20261025.json)D9DC6D39…3C9A。第二次单次记录器仅允许这一个已独立核准的代码后继，旧2799输入锁保历史，其余精确输入照核；不重跑第一记录器。接正常第二次标准事务，不以小fixture／分支通过冒完整阶段通过。正文C3仅续203—205，不自动206；P2正做假婴原三锚英语。
 
-复工基线：B180源／A3BA M1；new16中文M2已安装，真实7684—7686、快照0CE4A1F2…9D904、registry C078…304A／3668行。M3 A463、pilot653E、style466A仍为本批M2后的stale控制，未变原文学接受继承；正式代码仍2799AB9A…10EA2。M5从71稿／3022段推进到**72完整draft／3074段**（单元3.46%、段数2.55%），不等于批准。最新[SU201标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su201-validation-20261025.json)4D932962…5834，零错误／警告；读源hold不计译稿。继续不受实际变化影响的正文，只因实际使用依赖未决名称／意义／用法而局部暂缓。
+复工基线：B180源／A3BA M1；new16中文M2已安装，真实7684—7686、快照0CE4A1F2…9D904、registry C078…304A／3668行。M3 A463、pilot653E、style466A仍为本批M2后的stale控制，未变原文学接受继承；代码现为上述01E28051…8486。M5从71稿／3022段推进到**72完整draft／3074段**（单元3.46%、段数2.55%），不等于批准。最新[SU201标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su201-validation-20261025.json)4D932962…5834，零错误／警告；读源hold不计译稿。继续不受实际变化影响的正文，只因实际使用依赖未决名称／意义／用法而局部暂缓。
 
 下一批已裁局部沿482642／三窍1B6D静态交接收口，不重审未变成果、不混入new16锁定包。30／60秒效率研究仍暂停；不建新任务、邮箱、自动化或管理体系。完成已授权修订与M5后停止，M6—M7、发布／上传／远程操作仍未授权。
 
@@ -29,6 +29,8 @@ SU201的52段完整[英文draft](../../translation/en/units/SU-000201.json)8D94D
 SU202完整读31段／2028字、0draft，根全文读[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su200-202-draft-20261025/production-notes-SU202.md)2A8A38C0…604C，12输入／2输出按实际键核同。仅P5假婴境界是新实际用途，原三锚中文接受不扩签；infant-forming qi已有准确NOM340／TERM1326正面许可。原时间张力、人物推测与条件不擅改。200—202合184段实读，其中仅201的52段计完整稿；其余132段保hold，未读203。
 
 SU203完整读69段／4022字、0draft；根全文读[说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-su203-205-draft-20261025/production-notes-SU203.md)5C3566BA…A5B2，15输入／2输出核同。P55假婴为李慕婉本可达到的反事实状态，不得改成已达；原三锚不扩签。公孙彤／吕松仅有限当前定位，不擅并王彤／吕嵩／吕松义，不宣其余姓名已核尽。204—205独立继续。
+
+SU204完整读67段／4036字、0draft；根全文读[说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-su203-205-draft-20261025/production-notes-SU204.md)5DB16265…48A1，22输入／2输出核同。公孙彤／彤姐、程灵／灵儿、吕松当地接口待取回；PERSONS排除较早程灵、0080异主边界与当前源不能被同字套译。孙镇伟正面许可保留，不传203假婴hold、不另建人物全史门槛。205独立继续。
 
 new16新增局部M3的[真正不同C7692](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEW16-20261024/counter-review.md)已冻结ECA92CB7…B1C06，16项建议接受、无新增必修；根全文读反审／读域，23输入／4输出核同、16逐项subject／选项与准确P一致，标准C及可读稿已原字节归档。不同原A现接完整8DA P／ECA C及其真实有效链作最终处分；未变原文学判断继承，仍未分新A号、未登记收据或安装。当前准确范围67用途／64直接段及原疑点时态优先关系均保留。
 

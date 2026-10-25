@@ -1,0 +1,145 @@
+{
+  "base_raw_sha256": "2799AB9A732A754378FE1B8BFDCEBF3AF1F143FADC5AAAC49FD1B645AC310EA2",
+  "candidate_lf_sha256": "730EB8FC370427D63CCBC8A299A4D37DD305E349EA21413DB45F0A1C0F8377D0",
+  "AST_changed_only": "validate_termbase",
+  "patch_size": "one required-field tuple element removed",
+  "selected_NAME_REND_AST_unchanged": true,
+  "checks": [
+    {
+      "name": "actual-eight-owner-original-error-class-reproduced",
+      "passed": true,
+      "detail": [
+        "data/termbase/entities.tsv:2: pinyin must not be empty",
+        "data/termbase/terms.tsv:2: pinyin must not be empty",
+        "data/termbase/terms.tsv:3: pinyin must not be empty",
+        "data/termbase/terms.tsv:4: pinyin must not be empty",
+        "data/termbase/terms.tsv:5: pinyin must not be empty",
+        "data/termbase/terms.tsv:6: pinyin must not be empty",
+        "data/termbase/terms.tsv:7: pinyin must not be empty",
+        "data/termbase/terms.tsv:8: pinyin must not be empty"
+      ]
+    },
+    {
+      "name": "actual-eight-locked-empty-pinyin-owners-pass-small-termbase",
+      "passed": true,
+      "detail": [
+        "ENT-1564",
+        "TERM-1996",
+        "TERM-1997",
+        "TERM-1998",
+        "TERM-1999",
+        "TERM-2000",
+        "TERM-2001",
+        "TERM-2002"
+      ]
+    },
+    {
+      "name": "entities-required-entity_id-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "entities-required-zh_canonical-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "entities-required-en_preferred-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "entities-required-status-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "entities-required-category-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "terms-required-term_id-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "terms-required-zh-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "terms-required-en_preferred-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "terms-required-status-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "terms-required-category-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "nonempty-pinyin-owner-old-route-unchanged",
+      "passed": true
+    },
+    {
+      "name": "pinyin-column-still-required-by-schema",
+      "passed": true
+    },
+    {
+      "name": "actual-selected-pinyin-NAME-REND-positive-exact-production-branches",
+      "passed": true
+    },
+    {
+      "name": "selected-pinyin-empty-pinyin_form-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "selected-pinyin-en-mismatch-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "approved-NAME-missing-strategy-still-rejected",
+      "passed": true
+    },
+    {
+      "name": "recorded-standard-failure-remains-before-write",
+      "passed": true,
+      "detail": 21
+    }
+  ],
+  "passed": 19,
+  "actual_PCA": [
+    "RCP-20261024-7691",
+    "RCP-20261024-7692",
+    "RCP-20261025-7693"
+  ],
+  "small_source_scope": {
+    "unit_ids": [
+      "SU-000001",
+      "SU-000010",
+      "SU-000020",
+      "SU-000026",
+      "SU-000029",
+      "SU-000030",
+      "SU-000031"
+    ],
+    "paragraph_records": 295
+  },
+  "protected_before": {
+    "scripts/novel_pipeline.py": "2799AB9A732A754378FE1B8BFDCEBF3AF1F143FADC5AAAC49FD1B645AC310EA2",
+    "data/governance/task-receipts.tsv": "C0780C8AE103F39A8DB88B585C11F5ED532F21BBF72D0CD11C0F8DAD4CA2304A",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "0CE4A1F2561273CBC0F1C30F889A66FAF8FB988F21463E6FF6995BA9AA49D904",
+    "data/editorial/m3-english-naming-snapshot.json": "A4636904631F0E3B0FFF233C4FFE28E9D2E10C71455FA85F46B79ACA98B7E1A3",
+    "data/editorial/pilot-approval.json": "653E32E342D998ECFDE551BD4E28A830C371DEBBC5F7CF080983FEC0C47E09AD",
+    "data/editorial/style-freeze.json": "466A9F2BA21C0B169713CA39F1007402B7499E13867A659B0493E84547D0C98F",
+    "data/editorial/gate.json": "77B1147F763D9B6711DB47E61E8EF0F44CAA5E74616DB3723FCC208174DBDACF"
+  },
+  "protected_after": {
+    "scripts/novel_pipeline.py": "2799AB9A732A754378FE1B8BFDCEBF3AF1F143FADC5AAAC49FD1B645AC310EA2",
+    "data/governance/task-receipts.tsv": "C0780C8AE103F39A8DB88B585C11F5ED532F21BBF72D0CD11C0F8DAD4CA2304A",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "0CE4A1F2561273CBC0F1C30F889A66FAF8FB988F21463E6FF6995BA9AA49D904",
+    "data/editorial/m3-english-naming-snapshot.json": "A4636904631F0E3B0FFF233C4FFE28E9D2E10C71455FA85F46B79ACA98B7E1A3",
+    "data/editorial/pilot-approval.json": "653E32E342D998ECFDE551BD4E28A830C371DEBBC5F7CF080983FEC0C47E09AD",
+    "data/editorial/style-freeze.json": "466A9F2BA21C0B169713CA39F1007402B7499E13867A659B0493E84547D0C98F",
+    "data/editorial/gate.json": "77B1147F763D9B6711DB47E61E8EF0F44CAA5E74616DB3723FCC208174DBDACF"
+  },
+  "full_QA_guard_source_M1_assemble_capture_runs": 0,
+  "formal_files_written": false,
+  "full_candidate_or_stage_QA": false
+}

@@ -1,0 +1,189 @@
+{
+  "task_id": "/root/m3_final_delivery_verification_sol",
+  "author_locks_verified": {
+    "input-locks.json": 23,
+    "output-locks.json": 5
+  },
+  "author_checks_passed": 19,
+  "independent_checks_passed": 22,
+  "checks": [
+    {
+      "name": "exact-patch-and-whole-module-AST-one-owner-required-tuple-element-only",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "entities-duplicate-ID-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/entities.tsv:3: duplicate entity_id 'ENT-1564'; first at data/termbase/entities.tsv:2"
+      ]
+    },
+    {
+      "name": "entities-invalid-ID-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/entities.tsv:2: invalid entity_id 'invalid'"
+      ]
+    },
+    {
+      "name": "entities-invalid-category-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/entities.tsv:2: unsupported category 'not-an-allowed-category'"
+      ]
+    },
+    {
+      "name": "entities-invalid-status-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/entities.tsv:2: unsupported status 'accepted'"
+      ]
+    },
+    {
+      "name": "entities-unknown-first-source-unit-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/entities.tsv:2: unknown first_source_unit 'SU-999999'"
+      ]
+    },
+    {
+      "name": "entities-actual-source-anchor-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/entities.tsv:2: '独立负例并不存在于此原文' does not occur in recorded first unit SU-000020"
+      ]
+    },
+    {
+      "name": "terms-duplicate-ID-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/terms.tsv:9: duplicate term_id 'TERM-1996'; first at data/termbase/terms.tsv:2"
+      ]
+    },
+    {
+      "name": "terms-invalid-ID-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/terms.tsv:2: invalid term_id 'invalid'"
+      ]
+    },
+    {
+      "name": "terms-invalid-category-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/terms.tsv:2: unsupported category 'not-an-allowed-category'"
+      ]
+    },
+    {
+      "name": "terms-invalid-status-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/terms.tsv:2: unsupported status 'accepted'"
+      ]
+    },
+    {
+      "name": "terms-unknown-first-source-unit-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/terms.tsv:2: unknown first_source_unit 'SU-999999'"
+      ]
+    },
+    {
+      "name": "terms-actual-source-anchor-still-rejected",
+      "passed": true,
+      "detail": [
+        "data/termbase/terms.tsv:2: '独立负例并不存在于此原文' does not occur in recorded first unit SU-000010"
+      ]
+    },
+    {
+      "name": "empty-owner-pinyin-does-not-waive-alias-FK",
+      "passed": true,
+      "detail": [
+        "data/termbase/aliases.tsv:2: unknown entity_id 'ENT-9999'"
+      ]
+    },
+    {
+      "name": "empty-owner-pinyin-does-not-waive-term-variant-FK",
+      "passed": true,
+      "detail": [
+        "data/termbase/term-variants.tsv:2: unknown term_id 'TERM-9999'"
+      ]
+    },
+    {
+      "name": "empty-owner-pinyin-does-not-waive-relation-FK",
+      "passed": true,
+      "detail": [
+        "data/termbase/relations.tsv:2: unknown object_entity_id 'ENT-9999'"
+      ]
+    },
+    {
+      "name": "actual-eight-owner-fixture-restores-after-every-negative-with-no-PCA-change",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected-pinyin-whitespace-only-form-still-rejected",
+      "passed": true,
+      "detail": [
+        "actual-selected-pinyin-fixture: pinyin strategy requires pinyin_form",
+        "actual-selected-pinyin-fixture: pinyin rendering must equal the approved pinyin_form"
+      ]
+    },
+    {
+      "name": "selected-pinyin-REND-strategy-mismatch-still-rejected",
+      "passed": true,
+      "detail": [
+        "actual-selected-pinyin-fixture: rendering strategy disagrees with approved name analysis"
+      ]
+    },
+    {
+      "name": "selected-pinyin-approved-NAME-count-0-still-rejected",
+      "passed": true,
+      "detail": [
+        "independent-selected-branch-only: approved name rendering requires exactly one approved name analysis"
+      ]
+    },
+    {
+      "name": "selected-pinyin-approved-NAME-count-2-still-rejected",
+      "passed": true,
+      "detail": [
+        "independent-selected-branch-only: approved name rendering requires exactly one approved name analysis"
+      ]
+    },
+    {
+      "name": "actual-selected-pinyin-branch-restores-and-remains-independent-of-owner-metadata",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "actual_PCA": [
+    "RCP-20261024-7691",
+    "RCP-20261024-7692",
+    "RCP-20261025-7693"
+  ],
+  "small_source_scope": {
+    "unit_ids": [
+      "SU-000001",
+      "SU-000010",
+      "SU-000020",
+      "SU-000026",
+      "SU-000029",
+      "SU-000030",
+      "SU-000031"
+    ],
+    "paragraph_records": 295
+  },
+  "protected_after": {
+    "scripts/novel_pipeline.py": "2799AB9A732A754378FE1B8BFDCEBF3AF1F143FADC5AAAC49FD1B645AC310EA2",
+    "data/governance/task-receipts.tsv": "C0780C8AE103F39A8DB88B585C11F5ED532F21BBF72D0CD11C0F8DAD4CA2304A",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "0CE4A1F2561273CBC0F1C30F889A66FAF8FB988F21463E6FF6995BA9AA49D904",
+    "data/editorial/m3-english-naming-snapshot.json": "A4636904631F0E3B0FFF233C4FFE28E9D2E10C71455FA85F46B79ACA98B7E1A3",
+    "data/editorial/pilot-approval.json": "653E32E342D998ECFDE551BD4E28A830C371DEBBC5F7CF080983FEC0C47E09AD",
+    "data/editorial/style-freeze.json": "466A9F2BA21C0B169713CA39F1007402B7499E13867A659B0493E84547D0C98F",
+    "data/editorial/gate.json": "77B1147F763D9B6711DB47E61E8EF0F44CAA5E74616DB3723FCC208174DBDACF"
+  },
+  "full_QA_guard_source_M1_assemble_capture_runs": 0,
+  "formal_files_written": false,
+  "boundary": "Eight exact owners only in small five-table fixture; selected NAME/REND production AST branches, not complete nomenclature QA or permission."
+}
