@@ -21,7 +21,7 @@ from collections import defaultdict
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Callable, Iterable
 
 
@@ -116,6 +116,139 @@ def _parse_dossier_subject_sha256(raw: str, *, suffix: str) -> str | None:
         if isinstance(value, str) and re.fullmatch(r"[A-F0-9]{64}", value)
         else None
     )
+
+
+def handoff_file_refs(document: dict[str, Any], *, kind: str) -> list[dict[str, Any]]:
+    """Read observed handoff spellings; this is not literary/receipt validation.
+
+    Select inputs or outputs explicitly, never the first truthy array. Unknown
+    layouts and conflicting aliases fail visibly. Known supplementary inputs
+    are included; separate output history (e.g. preserved_wip) is not output.
+    """
+    aliases = {"inputs": ("files", "inputs"),
+               "outputs": ("files", "outputs", "output_files")}
+    if kind not in aliases or not isinstance(document, dict):
+        raise ValueError("handoff needs an object and explicit inputs/outputs kind")
+    def index(rows):
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("handoff collection must be a nonempty reference array")
+        indexed = {}
+        for row in rows:
+            if not isinstance(row, dict):
+                raise ValueError("handoff reference must be an object")
+            for field in ("path", "storage_path"):
+                if field not in row and field == "storage_path":
+                    continue
+                path = row.get(field)
+                if (not isinstance(path, str) or not path
+                        or PureWindowsPath(path).drive or PureWindowsPath(path).root
+                        or ".." in PurePosixPath(path.replace("\\", "/")).parts
+                        or any(":" in part or part.rstrip(" .") != part
+                               or re.fullmatch(r"(?i:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?", part)
+                               for part in PureWindowsPath(path).parts)):
+                    raise ValueError(f"handoff {field} must be project-relative")
+            name = PurePosixPath(row["path"].replace("\\", "/")).as_posix().casefold()
+            if name in indexed:
+                raise ValueError("handoff contains duplicate file references")
+            if not isinstance(row.get("sha256"), str) or not re.fullmatch(r"[A-Fa-f0-9]{64}", row["sha256"]):
+                raise ValueError("handoff reference needs exact SHA256")
+            if "bytes" in row and (type(row["bytes"]) is not int or row["bytes"] < 0):
+                raise ValueError("handoff byte count must be a nonnegative integer")
+            indexed[name] = row
+        return indexed
+    collections = [index(document[key]) for key in aliases[kind] if key in document]
+    if not collections or any(value != collections[0] for value in collections[1:]):
+        raise ValueError(f"handoff has missing/conflicting {kind} aliases")
+    selected = list(collections[0].values())
+    if kind == "inputs":
+        if "producer_output_lock" in document or "producer_outputs" in document:
+            raise ValueError("special producer-edge layout needs its existing pinned reader")
+        for key in ("additional_inputs", "effective_inputs"):
+            if key in document:
+                selected.extend(index(document[key]).values())
+        index(selected)  # Supplementary duplicates/conflicts must not disappear.
+    return copy.deepcopy(selected)
+
+
+def verify_handoff_files(document: dict[str, Any], *, kind: str,
+                         workspace_root: Path) -> dict[str, Any]:
+    """Check exactly the selected current references, without QA or rewriting.
+
+    Historical accepted inputs must use their existing pinned reader, not a
+    comparison against today's mutable files. No acceptance or cache is made.
+    """
+    root = workspace_root.resolve(strict=True)
+    refs = handoff_file_refs(document, kind=kind)
+    for ref in refs:
+        path = (root / ref.get("storage_path", ref["path"]).replace("\\", "/")).resolve(strict=True)
+        if not path.is_relative_to(root):
+            raise ValueError("handoff reference resolves outside checkout")
+        raw = path.read_bytes()
+        if _sha256_bytes(raw) != ref["sha256"].upper():
+            raise ValueError(f"handoff hash mismatch: {ref['path']}")
+        if "bytes" in ref and len(raw) != ref["bytes"]:
+            raise ValueError(f"handoff byte count mismatch: {ref['path']}")
+    return {"kind": kind, "checked_files": len(refs)}
+
+
+def declared_metadata_differences(declared: dict[str, Any], actual: dict[str, Any],
+                                  *, required_fields: Iterable[str] = ()) -> list[str]:
+    """Compare every declared summary field, not summary vs. a larger wrapper.
+
+    Callers keep the existing required field set. This does not compare or
+    authorize literary payloads; added source metadata is not a missing claim.
+    """
+    if not isinstance(declared, dict) or not declared or not isinstance(actual, dict):
+        raise ValueError("metadata comparison needs a nonempty summary and an object")
+    if not set(required_fields) <= declared.keys():
+        raise ValueError("metadata summary omits required fields")
+    def exact(value):
+        return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False)
+    return sorted(key for key, value in declared.items()
+                  if key not in actual or exact(value) != exact(actual[key]))
+
+
+def stored_translation_summary(report: dict[str, Any]) -> dict[str, Any]:
+    """Summarize an already saved raw translation report; never run a validator.
+
+    A recorder wrapper must be explicitly selected by its caller. In particular
+    `files` is the existing report field; absence never means zero units.
+    """
+    required = {"valid", "translation_files", "status_counts", "files", "errors", "warnings"}
+    if not isinstance(report, dict) or not required <= report.keys():
+        raise ValueError("expected saved raw translation report (files, not units)")
+    rows = report["files"]
+    if (not isinstance(rows, list) or type(report["translation_files"]) is not int
+            or report["translation_files"] != len(rows) or type(report["valid"]) is not bool
+            or not isinstance(report["status_counts"], dict)
+            or not isinstance(report["errors"], list) or not isinstance(report["warnings"], list)):
+        raise ValueError("translation report has inconsistent structure/counts")
+    ids, statuses = set(), defaultdict(int)
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("translation report file must be an object")
+        for key in ("segments", "source_paragraphs_covered", "source_paragraphs_total"):
+            if type(row.get(key)) is not int or row[key] < 0:
+                raise ValueError(f"translation report has invalid {key}")
+        identity, status = row.get("source_unit_id"), row.get("status")
+        covered, total = row["source_paragraphs_covered"], row["source_paragraphs_total"]
+        if (not isinstance(identity, str) or not identity or identity in ids
+                or not isinstance(status, str) or not status or covered > total
+                or type(row.get("complete_source_coverage")) is not bool
+                or row["complete_source_coverage"] != (covered == total)):
+            raise ValueError("translation report has inconsistent identity/coverage")
+        ids.add(identity)
+        statuses[status] += 1
+    if (any(type(count) is not int for count in report["status_counts"].values())
+            or dict(statuses) != report["status_counts"] or (report["valid"] and report["errors"])):
+        raise ValueError("translation report has contradictory status/error counts")
+    return {"valid": report["valid"], "translation_files": len(rows),
+            "segments": sum(row["segments"] for row in rows),
+            "source_paragraphs_covered": sum(row["source_paragraphs_covered"] for row in rows),
+            "complete_units": sum(row["complete_source_coverage"] for row in rows),
+            "partial_units": sum(not row["complete_source_coverage"] for row in rows),
+            "status_counts": copy.deepcopy(report["status_counts"]),
+            "errors": len(report["errors"]), "warnings": len(report["warnings"])}
 
 
 def receipt_output_path_is_staging(
