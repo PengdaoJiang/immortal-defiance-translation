@@ -64,6 +64,8 @@ new16最终候选及各交接已保存`7730f05`。[本次正常M3事务](../../b
 
 天罡国[真正英语表示A](../../build/native-construction/m4-final-adjudicator-20261018/m5-tiangang-country-english-author-representation-20261025/adjudication.md)已07:32:26Z冻B612CD23…A233，accepted、无必修；根全文读A／读域，12输入／3输出核同。仅接受一处semantic-calque新增，五段六面、原主选／空pinyin及全部构式与证据层级继承，未提升整名实见或确认计划ID。至此七范围／三窍／天罡国英语三组最小表示各自真实链已闭合，尚未正式物化；P1当前PROJECT P优先，下一组装窗口须另以这些准确后值承接。
 
+安装后[真正PROJECT P](../../data/nomenclature/batches/attempts/M3-PROJECT.m5-new16-20261025/producer.md)已07:36:01Z冻F9D3E1C3…E534，manifest8084DB01…0CD9；根全文读P／读域及组合接口，32输入／5输出、21实际后态核同，并将准确P与manifest原字节归档。主体019D84F6…31C15与根从真实F4B6报告所得标准纯函数结果一致；仅实际P号7701，尚未登记、未预分C/A。19包3371项、旧18包54链不变及新16全部声源／用途边界明确承接，未把机械通过替文学判断。原C3已接当前PROJECT C，原A随后；原7651—53的stale生命周期不否定原文学，当前capture及M4仍待真实后继。
+
 ### 已完成证据与历史交接（不作当前派单）
 
 SU209完整读103段／6056字、0draft；根全文读[说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-su209-211-draft-20261025/production-notes-SU209.md)E9D58110…46EA，30输入／2输出核同。青云丹P7两面、罗月派P95当地英语采用待准确承接；已取回M2-SCREEN-L115-0089／TP032完整有效中文声源，不误记中文无证。NOM353现行Six Companions Spirit Pill及原用途责任保留，不拿旧ENT残形替换；其它全部称面未核尽不冒通过。推测／传闻／成功未定与源字保原，210／211独立继续，不传播邻章hold。
