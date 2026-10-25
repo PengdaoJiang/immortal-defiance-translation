@@ -6,7 +6,13 @@
 
 依最新额度恢复指示，解除2026-10-24预算暂停，从已保存提交`bd0833d`接续。根复工时核当前七个正式／代码文件、准确new16 P/C及三份未完稿共12个身份，均与保存停点相同；入口原字节也与该提交一致。没有重跑M2、完整QA或重签未变文学。暂停原记录保于`bd0833d`及各未改停点文件。
 
-**当前执行：** new16标准M3安装、PROJECT登记／capture及M4正式后继安装均已完成，19包、3371采用；三个完成session95421／12760／23785均exit0，不重放。已入台账正文96完整draft／4163段；206恢复51段已入，216／218两稿178段保原，217仅紫府实际新用途hold，未读219／220。下一批完整PROJECT P已冻结归档，C3现作真正不同PROJECT C；原A的整体P预读已保存，待准确C优先终裁，新整体A／安装未发生。SU215P37英语P已接收，原P2作不同英语C，原A可预读该英语但主批M2 C到优先；P1当前停写。四旧规划格保空，窄兼容已独立复核接入。主任务只核范围、版本和跨包接口并正式写入，不代三方文学判断。
+**当前执行：** new16标准M3安装、PROJECT登记／capture及M4正式后继安装均已完成，19包、3371采用；三个完成session95421／12760／23785均exit0，不重放。已入台账正文96完整draft／4163段；206恢复51段已入，216／218两稿178段保原，217仅紫府实际新用途hold，未读219／220。下一批完整PROJECT P/C已冻结归档，原A从E82预读接准确C优先最终裁定，新整体A／安装未发生。SU215P37英语真正C/A已完成无必修，原P2现恢复215全103段草拟并核其它实际依赖；P1已冻217P2中文P，C3现作不同中文C，P1停写等主批最终组合。四旧规划格保空，窄兼容已独立复核接入。主任务只核范围、版本和跨包接口并正式写入，不代三方文学判断。
+
+下一批[完整PROJECT C](../../data/nomenclature/discovery/attempts/m2-next-locals-successor-20261025/counter-review.md)076D4E4E…16C28／JSON DF9CF0F6…5C18A已11:59:10Z冻结，支持准确8A79完整P、无必修；根全文读可读稿／读域及新九组、119责任与版本接口，53输入／4输出核同，1582旧组逐值不变，追加九当前组而590未查未知保原。106NAME当前7732责任由真正不同C本人明确承担，13origin真实P7731支持；199的N01余104项不冒新阴性审查。两正式C原字节归档，读域7A3F4BDB…99503保私域；原A已接准确完整链，从既存E82预读继续，不重做已读50／84／8用途或原外访。没有A号、正式收据、安装或英语接受。
+
+SU215P37[不同英语C](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su215-saying-english-counter-20261025/counter-review.md)9B69E708…9D326与[真正最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su215-saying-english-20261025/adjudication.md)94FA5599…C462D已闭合，A于12:02:37Z冻、accepted无必修。根全文读C/A及读域，C24输入／3输出、A18输入／3输出核同；A输出实际outputs键，首轮误读files被明确拒绝后据实际键核同，不计空循环通过。A沿475C真实预读8段／两MW亲访，明确处分bold heart／gall图像损益、粗话和自抬辈分、动作与指控声源及未知；原中文A对小兽摘要的不采用继续优先。只接受准确823724一整段，不自动批准整章；现交原P2接全章草拟及其它实际依赖核对，旧hold与pending原字节保留。
+
+SU217P2[局部中文P](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-su217-purple-palace-chinese-20261025/producer-zh.md)272EF8E2…6E8C2／唯一提案A26270B3…CC3F3已冻，根全文读三正文、25输入／4输出及当前完整目标核同。P实际18必要段，旧NOM216／BL269等正面链继承；两key原hold叙述顺序倒置只作导航纠正，不回改旧稿或把112P11识海首锚冒直接紫府并称证据。只补217P2的老者领属、毁伤与困婴并存、未遂离体和取吞顺序，不补解剖坐标、碎裂封困或感知机制。C3现作不同中文C，尚无接受／英语／全章放行；未扩96或全词族。
 
 SU215P37[完整英语P](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-su215-saying-english-20261025/producer-en.md)A5952F1B…38EE6／唯一提案823724B9…39205已冻结；根全文读三正文、19输入／4输出和完整源目标核同。主形swallowed a bold heart and a leopard’s gall为明确文学实现，MW gall身体／胆量资源不冒整串实见；粗口与自抬辈分／指控声源、吃／心／豹胆损益均待不同双语C/A，不补熊或前移紫晶识别。仅P37一完整段，P22旧英语不重做，P23原中文A纠正优先。P2已接准确EN C；不是整215稿或已批准英语。
 
