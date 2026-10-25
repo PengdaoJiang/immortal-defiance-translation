@@ -6,25 +6,23 @@
 
 ### 当前待办
 
-1. **优先安装 next-locals 已裁中文包。** 完整 PROJECT P/C/A 与真实 7731—7733 已闭合；[最终组合](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m2-final-bound-20261025/final-combination/handoff.md)是唯一候选入口。8 新对象、3 词形、1 NAME、19 claims／1 source 的实际范围及 9 组研究按该组合，不把 11 个载荷文件当 11 个词条。
-   - [首次实际事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-next-locals-m2-standard-install-20261025.json)已失败退出，24 正式文件未变；**不是安装完成，也没有运行中的原 session**。
-   - 只处理已定位的三处消费者兼容：三窍已签 P/C 附件路径传播、寂灭界准确中文 token 边界、199 已签未变 NAME 的状态占位过滤。依据：[技术定位](../../build/native-construction/m3-install-compatibility-independent-sol-20261018/m5-next-locals-m2-consumer-20261025/REPORT.md)、[作者表示澄清](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m2-metadata-clarification-20261025/author-clarification.md)。
-   - 三处窄修已获[不同技术身份复核](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-next-locals-m2-consumer-review-20261025/REPORT.md)并接入；43项复跑及15项独立检查通过。根已启动[第二次真实标准事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-next-locals-m2-standard-install-20261025-attempt2.json)，**session97307 正在运行，尚无完成结果**；只续原session，不重放记录器。代码raw3480D9B9…C37E4，仅额外同步独立建议的CJK注释，功能AST与受审候选相同。保留准确身份、hash、原审范围与责任；不补造证据号、不改锁稿、不重签未变文学。旧失败记录只保存首12错，不推算全量错误数。
-2. **接续必要英语落地和 M4 后继。** [最小 M3 partial](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m3-materialization-20261025/handoff.md)已保存；等真实 M2 后态后继续，不预填未来 snapshot／收据。三窍两条有效用法链继承；虹儿接既有 0080 受限后继，不双挂有效成员；未变 279 项、原 Zhou Zihong 主名及旧用途保留。仅补实际表示、必要独立链和安装，不重开整阶段。
+1. **next-locals 中文已正式安装，不重放。** [标准事务结果](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-next-locals-m2-standard-install-20261025-attempt2.json)已完成，session97307 exit0，13:39:21—13:58:09 UTC；valid／formal_acceptance／snapshot_complete均真，0错误、2897警告按实保留，24正式后态核同。报告SHA4251C62C…F4807。3399项／3826输入，真实7731—7733已正式入册，不另append。[唯一组合](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m2-final-bound-20261025/final-combination/handoff.md)及全部原文学责任保持。
+   - 三处消费者兼容已经[不同技术身份窄核](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-next-locals-m2-consumer-review-20261025/REPORT.md)后接入，代码raw3480D9B9…C37E4；未改锁稿或补造证据号。原失败、作者澄清和技术证据保留，不重启已结束的session或重验未变全池。
+2. **优先接续必要英语落地和 M4 后继。** 从[已存 M3 partial](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m3-materialization-20261025/handoff.md)接真实3AD84C M2后态；P1冻完SU220英语C后继续唯一组合。只八新对象局部包及虹儿接既有0080的受限后继，不双挂有效成员；未变279项、原Zhou Zihong主名及旧用途保留。三窍两条有效用法链继承，仅补实际表示、必要独立链和安装，不重开整阶段。
 3. **M5 与安装并行，回收局部阻塞。**
    - SU217 已接回完整 57 段 draft：[作者说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su217-resumed-draft-20261025/production-notes.md)。P2 精确继承其英语最终 A；33 输入／3 输出及 57 有序源锚已核，单段接受不冒整章接受，不扩到 SU220。
-   - SU70P32／SU219P94 厉儿、SU221P79 讯儿的[三个完整英语载体最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-li-xun-addresses-english-20261025/adjudication.md)已accepted、无必修；P2按70→219→221逐章恢复完整draft，未交稿不计数。三段精确沿用受裁英文，两厉儿同指藤厉，讯儿全名／亲属／音值未知不补；原中文链与儿尾背景继承。
-   - SU220P81 紫府的[中文最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su220-purple-palace-chinese-20261025/adjudication.md)已接受，C3接单段英语生产。P82点名召魂、P88明示手持魂的区别及其余全部限度保留；不把 SU217 的单段结论自动扩用，原整章hold尚未解除。
+   - SU70P32／SU219P94／SU221P79的[三个亲称完整英语载体最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-li-xun-addresses-english-20261025/adjudication.md)已接受。SU70完整48段已入账；219恢复时核到元奎派不得直接并元兲派的旧未闭接口，原P2仅核必要当地依据、冻新hold后继续221。亲称段精确沿用受裁英文，不补讯儿全名／亲属／音值；未交整稿不计数。
+   - SU220P81紫府中文已接受，[完整英语P](../../build/native-construction/m4-bilingual-counter-20261018/m5-su220-purple-palace-english-20261025/producer-en.md)已冻，现P1作不同英语C、之后交原A。P82点名召魂／P88明示手持魂等全部限度保留；不把217单段结论自动扩用，原整章hold尚未解除。
    - 219—221 已读 392 段，不能计作已交稿。其他已读待接单元沿各自已存 production-notes 和上述局部包恢复；不因本入口删去历史叙述而遗失旧 hold，也不重新扫描全文。完整稿以[现行台账](../../data/alignment/status.tsv)及真实单元校验为准。
 
 ### 有效版本与完成证据
 
 - **new16 已正式闭合，不重做：** M3 19 包／3371 采用及 PROJECT、M4 后继均实际成功。[M3 安装](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-standard-install-20261025-attempt3.json)、[PROJECT](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-project-standard-closeout-20261025.json)、[M4](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m4-standard-closeout-20261025.json)保留完整返回及前后身份。
-- **最近已核正文：98 draft／4323 段**；[已存校验](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su217-validation-20261025.json)零错误／警告、全部完整覆盖。SU206、SU215、SU217 已恢复入账；稿件仍非 approved。新稿交付后替换此摘要，不累加历史流水。
+- **最近已核正文：99 draft／4371 段**；[已存校验](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su070-validation-20261025.json)零错误／警告、全部完整覆盖。SU70、SU206、SU215、SU217已恢复入账；稿件仍非approved。新稿交付后替换此摘要，不累加历史流水。
 - 当前生成 critical 身份：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。
-- 当前 M2 snapshot `0CE4A1F2561273CBC0F1C30F889A66FAF8FB988F21463E6FF6995BA9AA49D904`；M3 snapshot `5CF857F5379A1CDD0D59DE7A44B72F33D686AD6AB8BAB9FB48D2578CC8C37999`。
-- 当前 registry `20F236435EE0775D21904A4A382DA7BAEBD774B277210E4A343DAC733C1891C9`（3680 行）；gate `1E6194B631A239DFD3B22F50AF14745ACF111717CBD64215723B8818B5E7AC9F`。pilot/style 准确身份与上述 M4 实际记录后态一致。
-- next-locals 候选 registry `84E70AE52EC9FF3128EA8E11C446D8B11E2D6C5ACA959681FC14A0BA754A078A`（3683 行）**尚非正式**；完整 3 新行已内含，不另 append。
+- 当前M2 captured snapshot `3AD84CABB444662D56D9FD4D6172D5955666739DFB6DF954CAB6429BF5FA6CB9`；CN projection `84F06D09736BB8462EF19CF85316CACCAD33940AE61035A4A87A2E05FFA51B08`。
+- 当前registry `84E70AE52EC9FF3128EA8E11C446D8B11E2D6C5ACA959681FC14A0BA754A078A`（3683行，已正式）；gate `5EC54F5570AB827812F67CC45A15BA2C7F65329B0B04E9E47F6DDC678A88258A`。
+- M3 snapshot `BD51FC5E5510779D32F7A1A63CBD0F9A82DB306324CB6980F0507F3036E9BABC`、pilot `7CC3E381D1C95AD4D1F5DE5629D4F94AA240BD3BF50017F39B22E0589FB85DF6`、style `F5EB5C8597F47D9EC351F39D7D8FD64C16A74875CCBA86A929D861AE205D5AA8`现按新M2依赖标stale，待必要后继；旧三份准稿已按原hash归档，未变文学判断不撤销或重审。
 
 ### 角色与输入
 
