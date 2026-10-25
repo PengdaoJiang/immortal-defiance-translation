@@ -6,7 +6,13 @@
 
 依最新额度恢复指示，解除2026-10-24预算暂停，从已保存提交`bd0833d`接续。根复工时核当前七个正式／代码文件、准确new16 P/C及三份未完稿共12个身份，均与保存停点相同；入口原字节也与该提交一致。没有重跑M2、完整QA或重签未变文学。暂停原记录保于`bd0833d`及各未改停点文件。
 
-**当前执行：** new16标准M3安装、PROJECT登记／capture及M4正式后继安装均已完成，19包、3371采用；三个完成session95421／12760／23785均exit0，不重放。已入台账正文97完整draft／4266段，215恢复103段已入。下一批完整PROJECT P/C/A及真正7731—7733组合已闭合保存；唯一正常M2事务在session55238运行，须续该session，不重放。219—221共392段读源／0稿已逐件核存；原P2只接70／219厉儿与221讯儿三实际亲称的最小中文P，止后章。217P2中文真正A已accepted；C3现仅作同段完整英语P，原A停写待准确不同英语C后再裁，不自动全章。P1只在等待实际M2后态期间准备八新对象及199FORM的最小M3标准表示，机械件不作未来P/C/A或快照。四旧规划格保空，窄兼容已独立复核接入。主任务只核范围、版本和跨包接口并正式写入，不代三方文学判断。
+**当前执行：** new16标准M3安装、PROJECT登记／capture及M4正式后继安装均已完成，19包、3371采用；三个完成session95421／12760／23785均exit0，不重放。已入台账正文97完整draft／4266段，215恢复103段已入。下一批完整PROJECT P/C/A及7731—7733组合已闭合保存，但正常M2事务55238已失败exit1，24正式前／后／当前均同，不重放；原技术作者Sol在定位准确消费者与真实引用差异，尚无代码修复或独立技术结论。P1收到失败后正将M3准备保到最小安全partial，不能预填未来M2后态。219—221共392段读源／0稿已核存；原P2已冻三亲称中文P，现只作217完整英语不同C。C3的217英语P已核收、尚未接受；三亲称待不同C，原A停写待准确链，不自动全章。四旧规划格保空，主任务只核范围、版本和跨包接口并正式写入，不代三方文学判断。
+
+本批[正常M2事务失败记录](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-next-locals-m2-standard-install-20261025.json)已实际返回：**session55238 exit1**，12:37:11.988878—12:40:23.334958 UTC，SHA1DC50C5F…26B31／9201字节。根核全部24正式before／after／current相同，零正式写；原完整P/C/A、11候选和registry不改。异常来自当前中文前检：3412—14原审范围映射、3417准确成员范围、199姓名成员关系、四项selected研究关联、M2-N1-0010收据关系及部分新supported claim责任空格。标准调用抛出的只有前12错误及traceback，无完整validation result，不能冒总错误数。原技术作者`/root/m3_install_compatibility_independent_sol`仅定位已裁继承兼容、实际字段关联缺口或具体实质冲突，后者交文学角色，不先假定全属代码；不重跑全QA/guard/事务，不硬编码豁免或补默认责任，任何候选代码仍须不同技术复核。现行M20CE4／M35CF857／gate1E619／registry20F236及源B180保持。
+
+SU217P2[完整英语P](../../build/native-construction/m4-bilingual-counter-20261018/m5-su217-purple-palace-english-20261025/producer-en.md)A545A0E4…718D2／唯一提案A4A35A20…A1E31于12:41:21Z冻；根全文读三正文、32输入／4输出核同。一段单称the man's Purple Palace承旧名，整段保极境神识全称、元婴实体／未遂离体、碎裂困婴及取吞领属，感知／坐标／机制未知不补。新外访0，旧专业责任完整继承；仍须不同英语C/A，原P2现接该C，不审自己的三亲称中文P。事务失败不倒退本段中文A或旧名许可。
+
+三实际亲称[中文P](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-li-xun-addresses-chinese-20261025/producer-zh.md)ECE251DB…CC073／两记录66E7D379…40F06于12:42:47Z冻；根全文读P／两提案／来源读域，实际inputs键的24引用及4输出核同，三个完整载体逐字／行／hash核当前源。70P32与219P94厉儿同指既准藤厉，复仇誓言及悼亡反事实分立；221P79讯儿只锁受命念简青年，不补全名／父子／年龄／发音。18必要回读与刚读221的15段窗分开，33不同窗不是新全章；仅复用虹儿已裁〈兒〉一般分义与真实旧访问，不移具体人际关系，0新外访。未选英语／新N1或owner、未正式写，待不同C/A。首轮根误按files取锁明确拒绝后改按实际inputs核同，不改作者包装。
 
 根在保存`b64f035`后，于**2026-10-25T12:37:11.988878+00:00**启动[本批唯一正常M2事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-next-locals-m2-standard-install-20261025.json)，**unified session55238**。实际调用`assemble_m2_repair(accepted_successor=True, dry_run=False)`，原final-bound candidate-root／registry84E70、代码45570；最初10秒返回仍running、无结果。当前文件是真实运行记录，不是完成报告；只续原session获取完成，不重新执行记录器、dry-run或额外guard。两文学作者已获可变总表版本提醒，实际读时身份／不可变前态须保持，源B180不变。P1新增机械准备只可用已裁静态局部及现有消费者，不填未来capture／收据，不扩大19旧包重审。
 
