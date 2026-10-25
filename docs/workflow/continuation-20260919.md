@@ -46,6 +46,8 @@ new16最终候选及各交接已保存`7730f05`。[本次正常M3事务](../../b
 
 ### 已完成证据与历史交接（不作当前派单）
 
+SU209完整读103段／6056字、0draft；根全文读[说明](../../build/native-construction/m4-bilingual-counter-20261018/m5-su209-211-draft-20261025/production-notes-SU209.md)E9D58110…46EA，30输入／2输出核同。青云丹P7两面、罗月派P95当地英语采用待准确承接；已取回M2-SCREEN-L115-0089／TP032完整有效中文声源，不误记中文无证。NOM353现行Six Companions Spirit Pill及原用途责任保留，不拿旧ENT残形替换；其它全部称面未核尽不冒通过。推测／传闻／成功未定与源字保原，210／211独立继续，不传播邻章hold。
+
 SU206完整读51段／3029字、0draft；根全文读[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su206-208-draft-20261025/production-notes-SU206.md)92739DB7…E6B5，21输入／2输出核同。唯一已确认当地接口为P35九转十八丹；Qizuo Pill及药性已有NOM343准确正面许可，不因同段完整组称待承接而撤销。有限当前查域不冒全史无证或全章其他名称悉数核定，不强制新N1；源面、人物推测及药效条件保原。207／208独立继续，不传播206hold。
 
 SU207完整读100段／6054字、0draft；根全文读[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su206-208-draft-20261025/production-notes-SU207.md)7DB43FF3…7D22，10输入／2输出核同。丹田11段13称面实际再用未装三窍，P24碎裂／P25融金液成丹是原36用途外的具体适用，不把部位径并金丹或默扩旧批准；未重研词族。其余名称未核尽不冒通过，源面／条件／人物确信保原，不传播206组称hold，208独立继续。
