@@ -6,7 +6,7 @@
 
 依最新额度恢复指示，解除2026-10-24预算暂停，从已保存提交`bd0833d`接续。根复工时核当前七个正式／代码文件、准确new16 P/C及三份未完稿共12个身份，均与保存停点相同；入口原字节也与该提交一致。没有重跑M2、完整QA或重签未变文学。暂停原记录保于`bd0833d`及各未改停点文件。
 
-**当前实际派单／运行：** [第三次标准M3事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-standard-install-20261025-attempt3.json)已于2026-10-25T07:21:39.338226Z真正成功返回，session **95421已exit0结束**，不能重放。完整报告F4B6ABCF…C7A9B／18,866,803字节；19/19包、3371采用与promotions、valid／English complete／canonical complete／termbase valid均true，0错／2625警告，实际写8文件。根核21 after／current同值，旧18包及新16准确P/C/A不改。P1已安全冻本人天罡国EN表示，现优先实际后态PROJECT P；待原C3／原A及正常登记／capture后才恢复必要M4。七范围表示A已闭合，三窍表示在原A；丹田14新用中文P／C已交，待根签收转原A。C3源读止于211、未读212。假婴五处中文／英语各链闭合但未组装；当前73完整draft／3121段不变。旧两次零正式写失败、两次代码后继及全部历史锁保留，不重放安装记录器或已完技术guard／checks。以下较早派单句均由本段及后续实际结果覆盖。
+**当前实际派单／运行：** [第三次标准M3事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-standard-install-20261025-attempt3.json)已于2026-10-25T07:21:39.338226Z真正成功返回，session **95421已exit0结束**，不能重放。完整报告F4B6ABCF…C7A9B／18,866,803字节；19/19包、3371采用与promotions、valid／English complete／canonical complete／termbase valid均true，0错／2625警告，实际写8文件。根核21 after／current同值，旧18包及新16准确P/C/A不改。当前PROJECT P已原字节归档，原C3正在反审；原A已完成P安全预读，须准确新C到后才裁。正常登记／capture后才恢复必要M4。七范围／三窍／天罡国EN三组表示A及丹田14新用中文A均闭合，尚未物化；P2已完成SU212并转丹田14完整英语，213—214未读后置。假婴五处中文／英语各链闭合但未组装；当前**74完整draft／3189段**，最新SU212检查零错零警告。旧两次零正式写失败、两次代码后继及全部历史锁保留，不重放安装记录器或已完技术guard／checks。以下较早派单句均由本段及后续实际结果覆盖。
 
 new16局部M3的[真正最终A](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEW16-20261024/adjudication.md)已于2026-10-25T05:28:13Z冻结A72EE73C…92DB4，准确16项／67对象用途accepted、无新增必修。根全文读裁定／读域，26输入／4输出、16项subject及三方身份核同，标准A与可读稿原字节归档；50E922暂停记录未改。原A继承已读完整链，只补13必要源段和版本／表示接口，不重审18旧包。[唯一最终组合](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-new16-m3-install-ready-20261025/handoff.md)已冻结88AB1DDC…5A8E4，实际A号7693；根核46输入／9输出、15bindings及原16输出同值，逐列核三表40行104格治理差分，原3668行registry逐字节前缀不变，仅真实三行候选。现已随上述实际事务安装并登记7691—7693，registry E177…6810／3671行。DOS／items／NAME／REND／sources／ENT／TERMS及registry共八文件实写；中文投影A77、M2 0CE与源B180未改，英文投影45B6732A…919C。继续PROJECT／必要M4后继，不混下一批局部件；2625警告按完整报告原样保留，不声称逐条新审或已解决。
 
@@ -50,7 +50,7 @@ new16最终候选及各交接已保存`7730f05`。[本次正常M3事务](../../b
 
 天罡国[原英语作者表示P](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-tiangang-country-english-author-representation-20261025/author-confirmation.md)已07:23:23Z冻B46FECB7…BDE8／差分3CBC48D2…23DB；根全文读两件，19输入／3输出核同。仅新增semantic-calque标准策略表示，Celestial Dipper Country、空辅助pinyin及原五段六称面零改；构件支持不冒整名实见，原不同根呼应损失与声源条件保留。交原P2作不同C，原P1现转实际后态PROJECT P；不代他人中文或七局部英语签定。
 
-复工源基线仍为B180／A3BA M1；new16中文M2快照0CE4A1F2…9D904不变。新16M3包已按上述事务安装，registry E177…6810／3671行；M3 A463、pilot653E、style466A仍待当前PROJECT及必要M4后继，未变原文学接受继承。代码81634765…5436F。M5从71稿／3022段推进到**73完整draft／3121段**（单元3.51%、段数2.59%），不等于批准。最新[SU205标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su205-validation-20261025.json)E65E6C12…7BCA，零错误／警告；读源hold不计译稿。继续不受实际变化影响的正文，只因实际使用依赖未决名称／意义／用法而局部暂缓。
+复工源基线仍为B180／A3BA M1；new16中文M2快照0CE4A1F2…9D904不变。新16M3包已按上述事务安装，registry E177…6810／3671行；M3 A463、pilot653E、style466A仍待当前PROJECT及必要M4后继，未变原文学接受继承。代码81634765…5436F。M5现为**74完整draft／3189段**（单元3.56%、段数2.64%），不等于批准。最新[SU212标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su212-validation-20261025.json)B55C5EE2…76E3，零错误／警告；读源hold不计译稿。继续不受实际变化影响的正文，只因实际使用依赖未决名称／意义／用法而局部暂缓。
 
 下一批已裁局部沿482642／三窍1B6D静态交接收口；唯一出口已冻[最小标准表示方案](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-standard-fields-20261025/handoff.md)D21327FF…5E59／字段71A061C2…3CAF，根全文读交接及必要类别／边界字段、46输入／3输出核同。八新对象3412—3419、虹儿FORM及三窍四表面只是待确认方案，不是已发行ID或正式后继。天魔洞原kind null保留，other只是需原P确认的一般索引备选；画龙点睛直接继承非词条指导，不强建N1。未重审93／36用途、未写全表candidate或混new16；待原作者确认确切最小表示。P1现停写，收到真正new16成功后态才优先PROJECT/M4。30／60秒效率研究仍暂停；不建新任务、邮箱、自动化或管理体系。完成已授权修订与M5后停止，M6—M7、发布／上传／远程操作仍未授权。
 
@@ -66,7 +66,9 @@ new16最终候选及各交接已保存`7730f05`。[本次正常M3事务](../../b
 
 安装后[真正PROJECT P](../../data/nomenclature/batches/attempts/M3-PROJECT.m5-new16-20261025/producer.md)已07:36:01Z冻F9D3E1C3…E534，manifest8084DB01…0CD9；根全文读P／读域及组合接口，32输入／5输出、21实际后态核同，并将准确P与manifest原字节归档。主体019D84F6…31C15与根从真实F4B6报告所得标准纯函数结果一致；仅实际P号7701，尚未登记、未预分C/A。19包3371项、旧18包54链不变及新16全部声源／用途边界明确承接，未把机械通过替文学判断。原C3已接当前PROJECT C，原A随后；原7651—53的stale生命周期不否定原文学，当前capture及M4仍待真实后继。
 
-根已有限定位new16实际carrier前67行的64段，共20个单元；与现存73完整draft单元零交集。前部18个为SU1／5／6／7／10／20／26／29／30／31／33／35／37／38／49／51／54／55，另220／1395两处属后出实际用途。待当前PROJECT／M4闭合后优先让原生产者核前部续写；这只是准确依赖导航，不表示20单元已全无其他hold。旧SU1的100段私稿仍须原作者核当前源及完整依赖后继承，不凭文件存在计稿。读取旧长生产说明曾截断，不冒全文重读；首次分组取item碰到PowerShell索引属性，随后改用逐行route_id取得准确20单元映射，不采错误展示。
+根已有限定位new16实际carrier前67行的64段，共20个单元；与当时73完整draft单元零交集，新SU212也不在这20单元内。前部18个为SU1／5／6／7／10／20／26／29／30／31／33／35／37／38／49／51／54／55，另220／1395两处属后出实际用途。待当前PROJECT／M4闭合后优先让原生产者核前部续写；这只是准确依赖导航，不表示20单元已全无其他hold。旧SU1的100段私稿仍须原作者核当前源及完整依赖后继承，不凭文件存在计稿。
+
+SU212的68段完整英文draft已07:42:24Z经原作者对回／顺读冻结，根全文读[说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su212-214-draft-20261025/production-notes-SU212.md)FBD05E71…B50D，29输入／3输出及68稳定一对一非空源段核同，原字节13531922…340D晋入[单元稿](../../translation/en/units/SU-000212.json)。台账仅新增该行，原73行逐列不变；实际标准单元检查74稿／3189段、0错0警告，报告B55C5EE2…76E3，session37917已exit0勿重跑。三兽／Darkearth City／Corrosive Powder正面许可、P50才示octopus、邱姓至全名及误判／毒例外均保原，不消费待装丹田等修订；未独立批准。原P新增实读78源段（本章68＋211末十段），已转14用途英语，213—214未读。
 
 ### 已完成证据与历史交接（不作当前派单）
 
