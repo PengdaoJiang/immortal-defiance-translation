@@ -1,0 +1,51 @@
+Provenance: this is a verbatim transcription of the actual unittest detail printed from first-failure.json in the private 2026-10-25 run. The initial two runs used the unchanged selected 19 original methods and the Windows default Python text encoding. The intermediate first-failure.json was subsequently overwritten by a separate seed-fixture failure before failure-log rotation was added. This transcription preserves the actual observed suite detail, not a fresh run or a passing result.
+
+test_positive_no_additional_external_uses_project_chain_with_old_n0_incomplete (optional_planning_fixture.ExternalRouteTests.test_positive_no_additional_external_uses_project_chain_with_old_n0_incomplete) ... ERROR
+test_positive_reuse_and_new_research_require_real_package_links (optional_planning_fixture.ExternalRouteTests.test_positive_reuse_and_new_research_require_real_package_links) ... 
+  test_positive_reuse_and_new_research_require_real_package_links (optional_planning_fixture.ExternalRouteTests.test_positive_reuse_and_new_research_require_real_package_links) (mode='new-research') ... FAIL
+test_missing_duplicate_and_unknown_inputs_are_rejected (optional_planning_fixture.ExternalRouteTests.test_missing_duplicate_and_unknown_inputs_are_rejected) ... ok
+test_locked_universe_cannot_be_redefined (optional_planning_fixture.ExternalRouteTests.test_locked_universe_cannot_be_redefined) ... ok
+test_actual_addition_cannot_be_omitted (optional_planning_fixture.ExternalRouteTests.test_actual_addition_cannot_be_omitted) ... ok
+test_known_required_cultural_source_missing_cannot_complete (optional_planning_fixture.ExternalRouteTests.test_known_required_cultural_source_missing_cannot_complete) ... ok
+test_required_package_without_acceptance_is_rejected (optional_planning_fixture.ExternalRouteTests.test_required_package_without_acceptance_is_rejected) ... ok
+test_no_extra_needs_locked_evidence_not_fixed_prose_slots (optional_planning_fixture.ExternalRouteTests.test_no_extra_needs_locked_evidence_not_fixed_prose_slots) ... ok
+test_bounded_research_requires_accepted_negative_conclusion (optional_planning_fixture.ExternalRouteTests.test_bounded_research_requires_accepted_negative_conclusion) ... ok
+test_empty_external_claims_without_researched_chain_are_rejected (optional_planning_fixture.ExternalRouteTests.test_empty_external_claims_without_researched_chain_are_rejected) ... ok
+test_same_person_project_or_n1_chain_is_rejected (optional_planning_fixture.ExternalRouteTests.test_same_person_project_or_n1_chain_is_rejected) ... ok
+test_tp_and_current_source_text_drift_are_rejected (optional_planning_fixture.ExternalRouteTests.test_tp_and_current_source_text_drift_are_rejected) ... ok
+test_external_source_metadata_drift_invalidates_projection (optional_planning_fixture.ExternalRouteTests.test_external_source_metadata_drift_invalidates_projection) ... ok
+test_english_and_platform_sources_and_candidate_structure_are_rejected (optional_planning_fixture.ExternalRouteTests.test_english_and_platform_sources_and_candidate_structure_are_rejected) ... ok
+test_project_coverage_structure_cannot_be_forged (optional_planning_fixture.ExternalRouteTests.test_project_coverage_structure_cannot_be_forged) ... ok
+test_old_v1_remains_fail_closed_even_with_v2_dispositions_present (optional_planning_fixture.ExternalRouteTests.test_old_v1_remains_fail_closed_even_with_v2_dispositions_present) ... ok
+test_new_english_candidate_table_before_acceptance_is_rejected (optional_planning_fixture.ExternalRouteTests.test_new_english_candidate_table_before_acceptance_is_rejected) ... ok
+test_chinese_projection_survives_later_english_completion_flag (optional_planning_fixture.ExternalRouteTests.test_chinese_projection_survives_later_english_completion_flag) ... ok
+test_used_evidence_file_drift_is_rejected (optional_planning_fixture.ExternalRouteTests.test_used_evidence_file_drift_is_rejected) ... ok
+
+======================================================================
+ERROR: test_positive_no_additional_external_uses_project_chain_with_old_n0_incomplete (optional_planning_fixture.ExternalRouteTests.test_positive_no_additional_external_uses_project_chain_with_old_n0_incomplete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_m2_external_route.py", line 209, in test_positive_no_additional_external_uses_project_chain_with_old_n0_incomplete
+    self.assertEqual(json.loads((self.fx.root/'report.json').read_text())['external_screening']['input_total'],2)
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "[local-profile]\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[local-profile]\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py", line 633, in read_text
+    return f.read()
+           ~~~~~~^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xac in position 637: illegal multibyte sequence
+
+======================================================================
+FAIL: test_positive_reuse_and_new_research_require_real_package_links (optional_planning_fixture.ExternalRouteTests.test_positive_reuse_and_new_research_require_real_package_links) (mode='new-research')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_m2_external_route.py", line 222, in test_positive_reuse_and_new_research_require_real_package_links
+    self.assertTrue(report['valid'],report['errors'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME view requires the current accepted PROJECT P/C/A']
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.089s
+
+FAILED (failures=1, errors=1)

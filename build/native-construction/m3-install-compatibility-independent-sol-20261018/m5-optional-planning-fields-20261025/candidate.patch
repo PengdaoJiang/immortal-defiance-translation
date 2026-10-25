@@ -1,0 +1,37 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -13210,11 +13210,11 @@
+             errors.append(f"{prefix}: zh_form is required")
+         if row["kind"] not in NOMENCLATURE_ITEM_KINDS:
+             errors.append(f"{prefix}: invalid kind {row['kind']!r}")
+-        if row["depth"] not in {"A", "B", "C", "D"}:
++        if (not external_route or row["depth"] != "") and row["depth"] not in {"A", "B", "C", "D"}:
+             errors.append(f"{prefix}: depth must be A, B, C, or D")
+-        if row["cultural_density"] not in {"low", "medium", "high"}:
++        if (not external_route or row["cultural_density"] != "") and row["cultural_density"] not in {"low", "medium", "high"}:
+             errors.append(f"{prefix}: invalid cultural_density")
+-        if row["recurrence_scope"] not in {
++        if (not external_route or row["recurrence_scope"] != "") and row["recurrence_scope"] not in {
+             "single",
+             "chapter",
+             "volume",
+@@ -13222,7 +13222,7 @@
+             "whole-book",
+         }:
+             errors.append(f"{prefix}: invalid recurrence_scope")
+-        if row["mistranslation_risk"] not in {
++        if (not external_route or row["mistranslation_risk"] != "") and row["mistranslation_risk"] not in {
+             "low",
+             "medium",
+             "high",
+--- a/data/nomenclature/schema.md
++++ b/data/nomenclature/schema.md
+@@ -20,6 +20,8 @@
+ `items.first_source_unit` and `items.context_anchor` identify the earliest current-critical passage that **literally attests the row's canonical `zh_form` as the governed lexical or naming unit**. A byte substring inside a different longer word, title, place, organization, or ordinary phrase is not an attestation merely because the characters match. Chinese word boundaries remain a Codex literary judgment recorded in the dossier and independently counter-reviewed; code verifies only the selected text and anchor. A concept, unnamed object, descriptive phrase, or competing surface may appear earlier; that earlier semantic precursor remains part of the governed N0/N1 dossier and form analysis, but it must not be misreported as a literal occurrence of the canonical form. This distinction preserves literary chronology while keeping the formal surface index independently verifiable. The N0 coverage owner follows the formal canonical-form attestation; the producer, counter-review, and adjudication artifacts retain any earlier semantic precursor and explain the relationship.
+ 
+ ## Controlled values
++
++Only the current `schema_version=2` / `acceptance_profile=zh-external-screening-v2` route permits an empty cell in `items.depth`, `items.cultural_density`, `items.recurrence_scope`, or `items.mistranslation_risk` when no planning rating was established. Populated cells must still use the enumerations below; historical v1 requires them. Empty is not `D`, `low`, approval, a no-upstream conclusion, or a waiver of screening, required N1 research, source qualification, name analysis, source anchors, or independent P/C/A. Keep all four columns and previously established values unchanged. The exact empty or populated values remain in the governed item subjects and Chinese projection; this compatibility rule neither fills nor erases ratings. Existing seed coverage and the historical v1 completion rules are unchanged.
+ 
+ - `items.kind`: `person-name`, `nickname`, `alias`, `title`, `epithet`, `place`, `organization`, `realm`, `technique`, `ability`, `formation`, `artifact`, `material`, `species`, `institution`, `measure`, `time-expression`, `scripture-or-text`, `allusion`, `cultural-concept`, `poetic-compound`, `ordinary-noun`, `other`
+ - `items.depth`: `A`, `B`, `C`, `D`

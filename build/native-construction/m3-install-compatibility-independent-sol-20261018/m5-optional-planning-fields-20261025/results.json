@@ -1,0 +1,441 @@
+{
+  "started_at": "2026-10-25T09:43:00.043901+00:00",
+  "finished_at": "2026-10-25T09:43:11.870039+00:00",
+  "scope": "one-paragraph synthetic existing consumers and enumerated current cells only; no real guard/QA/acceptance",
+  "base_raw": "81634765813850C7223C2E324AB7BDD183EF89A9F971CEF8166C02CC4525436F",
+  "base_LF": "AB08E787272D8C9E7CB87A32B0F5B9FA0616878D0A8A2C7FA5B54E6429A861F8",
+  "candidate_LF": "22BDEA7229F552C79F3CC19873B31C92B8B7AC55DFE2A1DC516800AA1EA0EBD5",
+  "schema_before_raw": "66285F31A15D89EF29B58ECF9555B90022CA97DE3DBAC02CA6B8E09A2AE06E1A",
+  "schema_candidate_LF": "52645CF5830AAF41A3E743FE73BC58F36AABD9C96AC634B8699F8B9AB101E47A",
+  "passed_checks": 85,
+  "failed_checks": 0,
+  "checks": [
+    {
+      "name": "whole_module_AST_after_reversing_only_four_predicates",
+      "passed": true
+    },
+    {
+      "name": "only_validate_nomenclature_changed",
+      "passed": true,
+      "detail": [
+        "validate_nomenclature"
+      ]
+    },
+    {
+      "name": "all_current_populated_planning_values_remain_valid",
+      "passed": true,
+      "detail": {
+        "rows": 3391,
+        "cells": 13564
+      }
+    },
+    {
+      "name": "original_reproduces_four_empty_field_rejections",
+      "passed": true,
+      "detail": [
+        "data/nomenclature/items.tsv:2: depth must be A, B, C, or D",
+        "data/nomenclature/items.tsv:2: invalid cultural_density",
+        "data/nomenclature/items.tsv:2: invalid recurrence_scope",
+        "data/nomenclature/items.tsv:2: invalid mistranslation_risk"
+      ]
+    },
+    {
+      "name": "v2_exact_empty_cells_no_additional_external_valid",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "v2_no_default_projection_hash_matches_original_bytes",
+      "passed": true
+    },
+    {
+      "name": "input_row_empty_cells_unchanged",
+      "passed": true
+    },
+    {
+      "name": "v2_does_not_create_N1_or_adopt_claims",
+      "passed": true
+    },
+    {
+      "name": "production_v2_seed_route_unchanged",
+      "passed": true
+    },
+    {
+      "name": "explicit_seed_depth_protection_unchanged",
+      "passed": true
+    },
+    {
+      "name": "v2_depth_'invalid'_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_depth_' '_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_depth_'a'_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_cultural_density_'invalid'_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_cultural_density_' '_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_cultural_density_'a'_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_recurrence_scope_'invalid'_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_recurrence_scope_' '_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_recurrence_scope_'a'_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_mistranslation_risk_'invalid'_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_mistranslation_risk_' '_reject",
+      "passed": true
+    },
+    {
+      "name": "v2_mistranslation_risk_'a'_reject",
+      "passed": true
+    },
+    {
+      "name": "M2_subject_retains_depth_empty_vs_populated",
+      "passed": true
+    },
+    {
+      "name": "M2_subject_retains_cultural_density_empty_vs_populated",
+      "passed": true
+    },
+    {
+      "name": "M2_subject_retains_recurrence_scope_empty_vs_populated",
+      "passed": true
+    },
+    {
+      "name": "M2_subject_retains_mistranslation_risk_empty_vs_populated",
+      "passed": true
+    },
+    {
+      "name": "M3_subject_retains_depth_empty_vs_populated",
+      "passed": true
+    },
+    {
+      "name": "M3_subject_retains_cultural_density_empty_vs_populated",
+      "passed": true
+    },
+    {
+      "name": "M3_subject_retains_recurrence_scope_empty_vs_populated",
+      "passed": true
+    },
+    {
+      "name": "M3_subject_retains_mistranslation_risk_empty_vs_populated",
+      "passed": true
+    },
+    {
+      "name": "v1_empty_cells_exact_old_report_and_four_rejections",
+      "passed": true
+    },
+    {
+      "name": "v2_empty_planning_synthetic_PROJECT_subject_contract_positive",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "column_depth_still_required",
+      "passed": true
+    },
+    {
+      "name": "column_cultural_density_still_required",
+      "passed": true
+    },
+    {
+      "name": "column_recurrence_scope_still_required",
+      "passed": true
+    },
+    {
+      "name": "column_mistranslation_risk_still_required",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_depth_A_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_depth_B_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_depth_C_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_depth_D_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_cultural_density_high_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_cultural_density_low_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_cultural_density_medium_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_recurrence_scope_chapter_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_recurrence_scope_cross-volume_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_recurrence_scope_single_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_recurrence_scope_volume_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_recurrence_scope_whole-book_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_mistranslation_risk_critical_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_mistranslation_risk_high_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_mistranslation_risk_low_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v1_nonempty_mistranslation_risk_medium_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_depth_A_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_depth_B_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_depth_C_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_depth_D_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_cultural_density_high_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_cultural_density_low_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_cultural_density_medium_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_recurrence_scope_chapter_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_recurrence_scope_cross-volume_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_recurrence_scope_single_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_recurrence_scope_volume_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_recurrence_scope_whole-book_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_mistranslation_risk_critical_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_mistranslation_risk_high_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_mistranslation_risk_low_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "v2_nonempty_mistranslation_risk_medium_full_report_identical",
+      "passed": true
+    },
+    {
+      "name": "empty_planning_with_synthetic_locked_N1_contract_positive",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "empty_planning_missing_accepted_N1_reject",
+      "passed": true
+    },
+    {
+      "name": "empty_planning_empty_claims_without_N1_reject",
+      "passed": true
+    },
+    {
+      "name": "empty_planning_preserves_invalid kind_reject",
+      "passed": true,
+      "detail": [
+        "data/nomenclature/items.tsv:2: invalid kind 'nonsense'"
+      ]
+    },
+    {
+      "name": "empty_planning_preserves_alignment_issue_ids_reject",
+      "passed": true,
+      "detail": [
+        "M2-SCREEN-001: unresolved meaning/source conflict blocks acceptance",
+        "data/nomenclature/items.tsv:2: source-question requires alignment_issue_ids",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "name": "empty_planning_preserves_context_anchor_reject",
+      "passed": true,
+      "detail": [
+        "M2-SCREEN-001: attached item lacks current local anchor evidence",
+        "data/nomenclature/items.tsv:2: unknown context_anchor 'SU-999999-P0001'",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "name": "empty_planning_preserves_first_source_unit_reject",
+      "passed": true,
+      "detail": [
+        "data/nomenclature/items.tsv:2: unknown first_source_unit 'SU-999999'"
+      ]
+    },
+    {
+      "name": "empty_planning_preserves_attested_reject",
+      "passed": true,
+      "detail": [
+        "data/nomenclature/items.tsv:2: zh_form is not attested in first_source_unit",
+        "data/nomenclature/items.tsv:2: context_anchor does not attest zh_form"
+      ]
+    },
+    {
+      "name": "empty_planning_preserves_Chinese name structure_reject",
+      "passed": true,
+      "detail": [
+        "NOM-000001: M2 v2 requires the inherited/established Chinese name structure before M3"
+      ]
+    },
+    {
+      "name": "empty_planning_source_language_reject",
+      "passed": true,
+      "detail": [
+        "data/nomenclature/chinese-origins.tsv:2: M2 Chinese-origin claims must not use an English-language source",
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "name": "empty_planning_source_locator_reject",
+      "passed": true,
+      "detail": [
+        "ZHOR-000001: excluded novel translation/platform source"
+      ]
+    },
+    {
+      "name": "empty_planning_source_authority_level_reject",
+      "passed": true,
+      "detail": [
+        "data/research/sources.tsv:2: tier/source_kind/authority_level combination is invalid",
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "name": "empty_planning_same_P_C_identity_reject",
+      "passed": true
+    },
+    {
+      "name": "populated_N1_subject_baseline_positive",
+      "passed": true
+    },
+    {
+      "name": "erasing_old_scores_does_not_reuse_signed_N1_subject",
+      "passed": true,
+      "detail": [
+        "M2-N1-TEST: producer dossier subject_sha256 does not match the governed payload",
+        "data/nomenclature/chinese-origins.tsv:2: task receipt stage or scope does not match",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "name": "17_existing_small_external_route_regressions",
+      "passed": true,
+      "detail": "test_missing_duplicate_and_unknown_inputs_are_rejected (optional_planning_fixture.ExternalRouteTests.test_missing_duplicate_and_unknown_inputs_are_rejected) ... ok\ntest_locked_universe_cannot_be_redefined (optional_planning_fixture.ExternalRouteTests.test_locked_universe_cannot_be_redefined) ... ok\ntest_actual_addition_cannot_be_omitted (optional_planning_fixture.ExternalRouteTests.test_actual_addition_cannot_be_omitted) ... ok\ntest_known_required_cultural_source_missing_cannot_complete (optional_planning_fixture.ExternalRouteTests.test_known_required_cultural_source_missing_cannot_complete) ... ok\ntest_required_package_without_acceptance_is_rejected (optional_planning_fixture.ExternalRouteTests.test_required_package_without_acceptance_is_rejected) ... ok\ntest_no_extra_needs_locked_evidence_not_fixed_prose_slots (optional_planning_fixture.ExternalRouteTests.test_no_extra_needs_locked_evidence_not_fixed_prose_slots) ... ok\ntest_bounded_research_requires_accepted_negative_conclusion (optional_planning_fixture.ExternalRouteTests.test_bounded_research_requires_accepted_negative_conclusion) ... ok\ntest_empty_external_claims_without_researched_chain_are_rejected (optional_planning_fixture.ExternalRouteTests.test_empty_external_claims_without_researched_chain_are_rejected) ... ok\ntest_same_person_project_or_n1_chain_is_rejected (optional_planning_fixture.ExternalRouteTests.test_same_person_project_or_n1_chain_is_rejected) ... ok\ntest_tp_and_current_source_text_drift_are_rejected (optional_planning_fixture.ExternalRouteTests.test_tp_and_current_source_text_drift_are_rejected) ... ok\ntest_external_source_metadata_drift_invalidates_projection (optional_planning_fixture.ExternalRouteTests.test_external_source_metadata_drift_invalidates_projection) ... ok\ntest_english_and_platform_sources_and_candidate_structure_are_rejected (optional_planning_fixture.ExternalRouteTests.test_english_and_platform_sources_and_candidate_structure_are_rejected) ... ok\ntest_project_coverage_structure_cannot_be_forged (optional_planning_fixture.ExternalRouteTests.test_project_coverage_structure_cannot_be_forged) ... ok\ntest_old_v1_remains_fail_closed_even_with_v2_dispositions_present (optional_planning_fixture.ExternalRouteTests.test_old_v1_remains_fail_closed_even_with_v2_dispositions_present) ... ok\ntest_new_english_candidate_table_before_acceptance_is_rejected (optional_planning_fixture.ExternalRouteTests.test_new_english_candidate_table_before_acceptance_is_rejected) ... ok\ntest_chinese_projection_survives_later_english_completion_flag (optional_planning_fixture.ExternalRouteTests.test_chinese_projection_survives_later_english_completion_flag) ... ok\ntest_used_evidence_file_drift_is_rejected (optional_planning_fixture.ExternalRouteTests.test_used_evidence_file_drift_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 1.062s\n\nOK\n"
+    },
+    {
+      "name": "protected_formal_code_schema_and_control_bytes_unchanged",
+      "passed": true,
+      "detail": {
+        "count": 19,
+        "paths": {
+          "scripts/novel_pipeline.py": "81634765813850C7223C2E324AB7BDD183EF89A9F971CEF8166C02CC4525436F",
+          "data/nomenclature/schema.md": "66285F31A15D89EF29B58ECF9555B90022CA97DE3DBAC02CA6B8E09A2AE06E1A",
+          "AGENTS.md": "4F7C7677616F395B6A268CCD30A958CD4582DE78BCD12061C70C69D91613CFB5",
+          "data/nomenclature/manifest.json": "9FDDAD005010CD1F899884045B610CD1DF091D9746698E2CA6C18BB2C53FD1B7",
+          "data/governance/task-receipts.tsv": "20F236435EE0775D21904A4A382DA7BAEBD774B277210E4A343DAC733C1891C9",
+          "data/editorial/gate.json": "1E6194B631A239DFD3B22F50AF14745ACF111717CBD64215723B8818B5E7AC9F",
+          "data/editorial/m2-chinese-nomenclature-snapshot.json": "0CE4A1F2561273CBC0F1C30F889A66FAF8FB988F21463E6FF6995BA9AA49D904",
+          "data/editorial/m3-english-naming-snapshot.json": "5CF857F5379A1CDD0D59DE7A44B72F33D686AD6AB8BAB9FB48D2578CC8C37999",
+          "data/editorial/pilot-approval.json": "75C8F70F68C37F0E3D842020DC9532B0540223BACF03604CDE71800CA927E0CC",
+          "data/editorial/style-freeze.json": "068CB36271921F37C5B2E33DF4372F8E85C2BD6C27FA367B8BA563E95B626237",
+          "data/nomenclature/m2-seed-obligations.tsv": "0E94F394990F73016A37874B207883A52E945E5C9762A0AA31B85DAA1964D0F8",
+          "data/nomenclature/items.tsv": "02B6B6718F76FC9DD7150992D1D4B610B15B191D7B97D0E89F45235005FDB3F8",
+          "data/nomenclature/chinese-origins.tsv": "5E32D0ED17E5B9EB1EAFB8EDE8FB27E46C5B971C9CAE0A7D4094999CC6224FE1",
+          "data/nomenclature/forms.tsv": "424A05A9003F9828C9F0CE9281468DEED189FA1D907301E8BC2D0662D6A2AFC1",
+          "data/nomenclature/name-analysis.tsv": "5B8ADC8149FA224BADDD03A299099B3EDD22AA168D1FD33606DBA09FED9790D7",
+          "data/nomenclature/dossiers.tsv": "78D1A9BB10BAE34B2BBA1C5D6DF00F7B50A2404FF3920F46EDB497500BB1C047",
+          "data/nomenclature/english-precedents.tsv": "E2C810CEE6046711D5420929F4E5167E61B6320BD8AC9E720878CBE98293245F",
+          "data/nomenclature/rendering-candidates.tsv": "3754DE8D38F1D1A96F621B6EEF308ABE6B8E0E7680582F84CF39C37C29BCBB5F",
+          "data/nomenclature/n0-inventory-coverage.tsv": "B93C2175CA90613D30191767C1403BE0E9CA6C7A1E4E324A9EE021DBBC91083A"
+        }
+      }
+    }
+  ]
+}
