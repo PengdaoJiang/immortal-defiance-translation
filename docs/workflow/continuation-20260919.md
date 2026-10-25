@@ -6,15 +6,17 @@
 
 依最新额度恢复指示，解除2026-10-24预算暂停，从已保存提交`bd0833d`接续。根复工时核当前七个正式／代码文件、准确new16 P/C及三份未完稿共12个身份，均与保存停点相同；入口原字节也与该提交一致。没有重跑M2、完整QA或重签未变文学。暂停原记录保于`bd0833d`及各未改停点文件。
 
-new16局部M3的[真正最终A](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEW16-20261024/adjudication.md)已于2026-10-25T05:28:13Z冻结A72EE73C…92DB4，准确16项／67对象用途accepted、无新增必修。根全文读裁定／读域，26输入／4输出、16项subject及三方身份核同，标准A与可读稿原字节归档；50E922暂停记录未改。原A继承已读完整链，只补13必要源段和版本／表示接口，不重审18旧包。唯一出口现据真实P7691／C7692／本A作最终治理组合；尚未分新A号、登记或安装，不混下一批局部件。之后根执行正常M3事务及必要PROJECT/M4后继。
+new16局部M3的[真正最终A](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEW16-20261024/adjudication.md)已于2026-10-25T05:28:13Z冻结A72EE73C…92DB4，准确16项／67对象用途accepted、无新增必修。根全文读裁定／读域，26输入／4输出、16项subject及三方身份核同，标准A与可读稿原字节归档；50E922暂停记录未改。原A继承已读完整链，只补13必要源段和版本／表示接口，不重审18旧包。[唯一最终组合](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-new16-m3-install-ready-20261025/handoff.md)已冻结88AB1DDC…5A8E4，实际A号7693；根核46输入／9输出、15bindings及原16输出同值，逐列核三表40行104格治理差分，原3668行registry逐字节前缀不变，仅真实三行候选。尚未登记或安装；接正常M3事务及必要PROJECT/M4后继，不混下一批局部件。
 
-残云果真正两段英语P E6A／69DB已核存，现由不同P2做英语C，原作者续M5仅197—199。假婴境界中文P B95F／97AF也已完成核存，目标仅192P182／194P4／195P52，待不同中文C/A。旧WIP、partial及其锁保持，未将暂拟结论升格为采用。复用现有助手和已验证模型，文学GPT-6 Astra／xhigh／ordinary、技术GPT-6.1 Sol／xhigh，最多16名辅助；主任务唯一派工／正式写入，四并发槽不变。
+残云果真正两段英语P E6A／69DB及不同[C](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-canyunguo-local-english-counter-20261025/counter-review.md)A5938D17…41BD均已完成；根全文读C，26输入／2输出核同（输出实际为outputs键，错误files读法未计通过），无必修，已交不同原A。假婴境界中文P B95F／97AF目标仍仅192P182／194P4／195P52，C3正作不同中文C。P2续M5仅200—202，完成或遇实际依赖逐单元交接，不自动203。旧WIP、partial及其锁保持。复用现有助手和已验证模型，文学GPT-6 Astra／xhigh／ordinary、技术GPT-6.1 Sol／xhigh，最多16名辅助；主任务唯一派工／正式写入，四并发槽不变。
 
 复工基线：B180源／A3BA M1；new16中文M2已安装，真实7684—7686、快照0CE4A1F2…9D904、registry C078…304A／3668行。M3 A463、pilot653E、style466A仍为本批M2后的stale控制，未变原文学接受继承；代码2799AB9A…10EA2。M5已有71完整draft／3022段（单元3.42%、段数2.50%），不等于批准；194—196的250段读源不计译稿。现先接这三条保存工作，助手释放后继续不受实际变化影响的M5正文；只因实际使用依赖未决名称／意义／用法而局部暂缓。
 
 下一批已裁局部沿482642／三窍1B6D静态交接收口，不重审未变成果、不混入new16锁定包。30／60秒效率研究仍暂停；不建新任务、邮箱、自动化或管理体系。完成已授权修订与M5后停止，M6—M7、发布／上传／远程操作仍未授权。
 
 ### 已完成证据与历史交接（不作当前派单）
+
+SU197—199均完成读源，共288段／17196字，0draft。197已核存；根全文读[198](../../build/native-construction/m4-bilingual-counter-20261018/m5-su197-199-draft-20261025/production-notes-SU198.md)FC102EA5…C946及[199](../../build/native-construction/m4-bilingual-counter-20261018/m5-su197-199-draft-20261025/production-notes-SU199.md)B4B3598D…7FC3，分别26／2与19／2输入输出核同。198的王彤师姐、199的龙岩芝为准确当地称名缺口，不冒全项目无证；原P106俗语及Demonic Cultivation Pill正面许可继承，方向／声源差异保原，不增源修门槛。C3已安全交批并转假婴中文C。
 
 new16新增局部M3的[真正不同C7692](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEW16-20261024/counter-review.md)已冻结ECA92CB7…B1C06，16项建议接受、无新增必修；根全文读反审／读域，23输入／4输出核同、16逐项subject／选项与准确P一致，标准C及可读稿已原字节归档。不同原A现接完整8DA P／ECA C及其真实有效链作最终处分；未变原文学判断继承，仍未分新A号、未登记收据或安装。当前准确范围67用途／64直接段及原疑点时态优先关系均保留。
 
