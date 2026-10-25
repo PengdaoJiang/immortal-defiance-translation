@@ -1,0 +1,82 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -10769,6 +10769,24 @@
+             locked_texts[key] = path.read_text(encoding="utf-8")
+             if parent_key in scope_refs:
+                 scope_refs.add(key)
++            else:
++                # An A may directly lock an attachment also present in the
++                # producer output manifest that C already locked. Only that
++                # exact declared P/C path, not arbitrary A evidence, is scope.
++                for scope_key in tuple(scope_refs):
++                    try:
++                        output_lock = json.loads(locked_texts[scope_key])
++                    except (ValueError, TypeError):
++                        continue
++                    if (not isinstance(output_lock, dict)
++                            or output_lock.get("producer_task_id", output_lock.get("task_id")) != producer_task
++                            or not isinstance(output_lock.get("outputs"), list)):
++                        continue
++                    entries = [entry for entry in output_lock["outputs"]
++                               if isinstance(entry, dict) and entry.get("path") == ref["path"]]
++                    if len(entries) == 1 and entries[0].get("sha256") == ref["sha256"]:
++                        scope_refs.add(key)
++                        break
+         except (PipelineError, OSError, UnicodeError, KeyError, TypeError) as exc:
+             errors.append(f"{gid}: invalid inherited attachment: {exc}")
+ 
+@@ -10815,7 +10833,38 @@
+             errors.append(f"{gid}/{item_id}: inherited claim membership differs from required claims")
+         item_name_ids = sorted(row["name_analysis_id"] for row in names_by_item[item_id]
+                                if row["status"] in {"reviewed", "approved"})
+-        if member["name_analysis_ids"] != item_name_ids:
++        declared_names = member["name_analysis_ids"]
++        if (isinstance(declared_names, list)
++                and all(isinstance(name_id, str) for name_id in declared_names)):
++            extra_names = set(declared_names) - set(item_name_ids)
++            proposed_names = {row["name_analysis_id"]: row for row in names_by_item[item_id]
++                              if row["status"] == "proposed"}
++            if (extra_names and extra_names <= set(proposed_names)
++                    and declared_names == sorted(set(item_name_ids) | extra_names)):
++                try:
++                    # Candidate receipts may already close the old PROJECT.
++                    # Read only the genuinely current formal snapshot/chain;
++                    # never restore an old registry row to an active status.
++                    snapshot = load_json(M2_NOMENCLATURE_SNAPSHOT_PATH)
++                    current_project_ids = [snapshot[field] for field in
++                           ("producer_receipt_id", "review_receipt_id", "adjudication_receipt_id")]
++                    current_receipts = _pipeline_governance.validate_selected_task_receipts(
++                        current_project_ids, receipt_path=TASK_RECEIPTS_PATH, workspace_root=ROOT)
++                    historical_names = _m2_external_name_witness(
++                        snapshot_path=M2_NOMENCLATURE_SNAPSHOT_PATH, receipts=current_receipts)
++                    by_name = {row["name_analysis_id"]: row for row in historical_names}
++                    unchanged_fields = set(NOMENCLATURE_TABLE_SCHEMAS["name-analysis"]) - set(M2_NAME_ENGLISH_FIELDS)
++                    if (len(by_name) != len(historical_names) or any(
++                            name_id not in by_name
++                            or by_name[name_id]["status"] not in {"proposed", "reviewed", "approved"}
++                            or any(proposed_names[name_id][field] != by_name[name_id][field]
++                                   for field in unchanged_fields)
++                            for name_id in extra_names)):
++                        raise PipelineError("proposed NAME relation differs from the exact accepted M2 witness")
++                    item_name_ids = sorted(set(item_name_ids) | extra_names)
++                except (PipelineError, OSError, ValueError, KeyError, TypeError) as exc:
++                    errors.append(f"{gid}/{item_id}: inherited NAME witness: {exc}")
++        if declared_names != item_name_ids:
+             errors.append(f"{gid}/{item_id}: inherited name-analysis membership differs")
+         external_claims = member["external_claims"]
+         tp_claim_keys = {"claim_type", "lineage", "claim_text", "source_id", "locator",
+@@ -10914,7 +10963,13 @@
+                     raise PipelineError("original member token maps to multiple actual additions")
+                 original_member_keys.add(original_member_key)
+             for token in tokens:
+-                if not re.search(r"(?<!" + boundary + ")" + re.escape(token) + r"(?!" + boundary + ")", selected):
++                # CJK is continuous text. This is exact literal navigation,
++                # not a machine verdict on word boundaries or referent identity.
++                cjk_literal = "original_member_token" in scope and re.search(
++                    r"[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]", token)
++                found = token in selected if cjk_literal else re.search(
++                    r"(?<!" + boundary + ")" + re.escape(token) + r"(?!" + boundary + ")", selected)
++                if not found:
+                     raise PipelineError("member is absent from the exact reviewed scope")
+         except (PipelineError, KeyError, TypeError) as exc:
+             errors.append(f"{gid}/{item_id}: {exc}")
