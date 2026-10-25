@@ -12,15 +12,15 @@
    - 技术作者窄修、不同技术身份窄核后，由主任务接入真实安装路径。保留准确身份、hash、原审范围与责任；不补造证据号、不改锁稿、不重签未变文学。失败记录只保存首 12 错，不推算全量错误数。
 2. **接续必要英语落地和 M4 后继。** [最小 M3 partial](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m3-materialization-20261025/handoff.md)已保存；等真实 M2 后态后继续，不预填未来 snapshot／收据。三窍两条有效用法链继承；虹儿接既有 0080 受限后继，不双挂有效成员；未变 279 项、原 Zhou Zihong 主名及旧用途保留。仅补实际表示、必要独立链和安装，不重开整阶段。
 3. **M5 与安装并行，回收局部阻塞。**
-   - SU217P2 紫府完整英语[最终 A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su217-purple-palace-english-20261025/adjudication.md)已接受；原正文作者接回 SU217 完整稿，不再重复该局部审裁。单段接受不冒整章接受，不扩到 SU220。
+   - SU217 已接回完整 57 段 draft：[作者说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su217-resumed-draft-20261025/production-notes.md)。P2 精确继承其英语最终 A；33 输入／3 输出及 57 有序源锚已核，单段接受不冒整章接受，不扩到 SU220。
    - SU70P32／SU219P94 厉儿、SU221P79 讯儿的[中文最终 A](../../build/native-construction/m4-final-adjudicator-20261018/m5-li-xun-addresses-chinese-20261025/adjudication.md)已保存，接准确英语用法；两厉儿同指藤厉，讯儿身份未知不补全名或亲属。原中文链与儿尾有效背景继承。
-   - SU220P81 紫府为另一当地用法，仍按[原作者 hold](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su219-221-draft-20261025/production-notes-SU220.md)处理，不把 SU217 的单段结论自动扩用。
+   - SU220P81 紫府为另一当地用法，原 P1 已接中文有限生产，按[原作者 hold](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su219-221-draft-20261025/production-notes-SU220.md)闭合；不把 SU217 的单段结论自动扩用。
    - 219—221 已读 392 段，不能计作已交稿。其他已读待接单元沿各自已存 production-notes 和上述局部包恢复；不因本入口删去历史叙述而遗失旧 hold，也不重新扫描全文。完整稿以[现行台账](../../data/alignment/status.tsv)及真实单元校验为准。
 
 ### 有效版本与完成证据
 
 - **new16 已正式闭合，不重做：** M3 19 包／3371 采用及 PROJECT、M4 后继均实际成功。[M3 安装](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-standard-install-20261025-attempt3.json)、[PROJECT](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-project-standard-closeout-20261025.json)、[M4](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m4-standard-closeout-20261025.json)保留完整返回及前后身份。
-- **最近已核正文：97 draft／4266 段**；[已存校验](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su215-validation-20261025.json)零错误／警告。SU206、SU215 已恢复入账；稿件仍非 approved。新稿交付后替换此摘要，不累加历史流水。
+- **最近已核正文：98 draft／4323 段**；[已存校验](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su217-validation-20261025.json)零错误／警告、全部完整覆盖。SU206、SU215、SU217 已恢复入账；稿件仍非 approved。新稿交付后替换此摘要，不累加历史流水。
 - 当前生成 critical 身份：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。
 - 当前 M2 snapshot `0CE4A1F2561273CBC0F1C30F889A66FAF8FB988F21463E6FF6995BA9AA49D904`；M3 snapshot `5CF857F5379A1CDD0D59DE7A44B72F33D686AD6AB8BAB9FB48D2578CC8C37999`。
 - 当前 registry `20F236435EE0775D21904A4A382DA7BAEBD774B277210E4A343DAC733C1891C9`（3680 行）；gate `1E6194B631A239DFD3B22F50AF14745ACF111717CBD64215723B8818B5E7AC9F`。pilot/style 准确身份与上述 M4 实际记录后态一致。
