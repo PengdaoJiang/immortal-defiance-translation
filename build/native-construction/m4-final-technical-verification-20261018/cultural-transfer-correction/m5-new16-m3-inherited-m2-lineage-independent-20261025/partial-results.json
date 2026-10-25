@@ -1,0 +1,129 @@
+{
+  "task_id": "/root/m3_final_delivery_verification_sol",
+  "status": "partial-not-final",
+  "author_static_lock_counts": {
+    "preliminary-input-locks.json": 9,
+    "preliminary-output-locks.json": 5
+  },
+  "checks": [
+    {
+      "name": "exact-patch-syntax-and-full-module-AST-only-two-functions",
+      "passed": true,
+      "detail": [
+        "_m3_inherited_m2_input_sha256",
+        "_m3_locked_package_predecessor_context"
+      ]
+    },
+    {
+      "name": "real-current-P-immediate-prior-and-signed-source-endpoint-locators-only",
+      "passed": true,
+      "detail": {
+        "current_P": "RCP-20261024-7684",
+        "immediate_P": "RCP-20261023-7631",
+        "current_sha256": "0CE4A1F2561273CBC0F1C30F889A66FAF8FB988F21463E6FF6995BA9AA49D904",
+        "prior_sha256": "FE2190EE37CEE873F9EBF95ADDF9E302C22E53A84192B98EE54D2C97BF854829",
+        "source_original_count": 24,
+        "full_source_check_run": false
+      }
+    },
+    {
+      "name": "actual-statement-snapshot-block-resolves-only-current-P-immediate-FE",
+      "passed": true,
+      "detail": {
+        "scope": "M3-N2N4-20261011-ARTIFACTS",
+        "not_full_carrier_validation": true
+      }
+    },
+    {
+      "name": "statement-rejects-wrong-logical-path",
+      "passed": true,
+      "detail": "M2 evidence missing or drifted: data/editorial/not-the-M2-snapshot.json"
+    },
+    {
+      "name": "statement-rejects-wrong-hash",
+      "passed": true,
+      "detail": "current statement is not bound to the exact accepted M2 predecessor"
+    },
+    {
+      "name": "statement-cannot-search-older-D9-hash",
+      "passed": true,
+      "detail": "current statement is not bound to the exact accepted M2 predecessor"
+    },
+    {
+      "name": "statement-preserves-canonical-M2-manifest-hash-binding",
+      "passed": true,
+      "detail": "current statement M2 binding differs from its canonical input"
+    },
+    {
+      "name": "statement-preserves-canonical-Chinese-projection-binding",
+      "passed": true,
+      "detail": "current statement M2 binding differs from its canonical input"
+    },
+    {
+      "name": "cross-source-rejects-noncaptured-predecessor",
+      "passed": true,
+      "detail": "M3 older M2 input is not the exact signed predecessor"
+    },
+    {
+      "name": "cross-source-rejects-wrong-prior-archive-bytes",
+      "passed": true,
+      "detail": "M3 older M2 input is not the exact signed predecessor"
+    },
+    {
+      "name": "cross-source-rejects-mismatched-endpoint",
+      "passed": true,
+      "detail": "M3 older M2 input does not match the signed source endpoint"
+    },
+    {
+      "name": "cross-source-rejects-mismatched-24-originals",
+      "passed": true,
+      "detail": "M3 older M2 input does not match the signed source endpoint"
+    },
+    {
+      "name": "cross-source-rejects-mismatched-root",
+      "passed": true,
+      "detail": "M3 older M2 input does not match the signed source endpoint"
+    },
+    {
+      "name": "no-proof-cross-source-route-must-dispatch-original-evidence-before-continuing",
+      "passed": true,
+      "detail": "throwing sentinel only"
+    },
+    {
+      "name": "real-source-endpoint-rejects-bogus-proof-without-running-guard",
+      "passed": true,
+      "detail": "M3 source inheritance cannot reuse the current guard: M3 M2 reuse requires the pipeline's current-guard proof"
+    },
+    {
+      "name": "original-source-validator-reuse-proof-and-watched-exit-code-AST-unchanged",
+      "passed": true,
+      "detail": "No valid proof minted or source-success result returned in this process"
+    }
+  ],
+  "passed": 16,
+  "candidate_lf_sha256": "AB08E787272D8C9E7CB87A32B0F5B9FA0616878D0A8A2C7FA5B54E6429A861F8",
+  "protected_before": {
+    "scripts/novel_pipeline.py": "01E28051AE44EB6F5556AABFE0F45BF98F1448FA646CBD1DEB262EE8ECB18486",
+    "data/governance/task-receipts.tsv": "C0780C8AE103F39A8DB88B585C11F5ED532F21BBF72D0CD11C0F8DAD4CA2304A",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "0CE4A1F2561273CBC0F1C30F889A66FAF8FB988F21463E6FF6995BA9AA49D904",
+    "data/editorial/m3-english-naming-snapshot.json": "A4636904631F0E3B0FFF233C4FFE28E9D2E10C71455FA85F46B79ACA98B7E1A3",
+    "data/editorial/pilot-approval.json": "653E32E342D998ECFDE551BD4E28A830C371DEBBC5F7CF080983FEC0C47E09AD",
+    "data/editorial/style-freeze.json": "466A9F2BA21C0B169713CA39F1007402B7499E13867A659B0493E84547D0C98F",
+    "data/editorial/gate.json": "77B1147F763D9B6711DB47E61E8EF0F44CAA5E74616DB3723FCC208174DBDACF"
+  },
+  "protected_after": {
+    "scripts/novel_pipeline.py": "01E28051AE44EB6F5556AABFE0F45BF98F1448FA646CBD1DEB262EE8ECB18486",
+    "data/governance/task-receipts.tsv": "C0780C8AE103F39A8DB88B585C11F5ED532F21BBF72D0CD11C0F8DAD4CA2304A",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "0CE4A1F2561273CBC0F1C30F889A66FAF8FB988F21463E6FF6995BA9AA49D904",
+    "data/editorial/m3-english-naming-snapshot.json": "A4636904631F0E3B0FFF233C4FFE28E9D2E10C71455FA85F46B79ACA98B7E1A3",
+    "data/editorial/pilot-approval.json": "653E32E342D998ECFDE551BD4E28A830C371DEBBC5F7CF080983FEC0C47E09AD",
+    "data/editorial/style-freeze.json": "466A9F2BA21C0B169713CA39F1007402B7499E13867A659B0493E84547D0C98F",
+    "data/editorial/gate.json": "77B1147F763D9B6711DB47E61E8EF0F44CAA5E74616DB3723FCC208174DBDACF"
+  },
+  "source_M1_metadata_or_real_guard_calls": 0,
+  "full_QA_assemble_capture_calls": 0,
+  "author_checks_py_executed": false,
+  "valid_proof_minted": false,
+  "full_manifest_or_carrier_positive": false,
+  "formal_files_written": false
+}

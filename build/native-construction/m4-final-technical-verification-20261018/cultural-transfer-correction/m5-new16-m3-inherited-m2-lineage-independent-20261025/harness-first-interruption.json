@@ -1,0 +1,12 @@
+{
+  "scope": "independent partial-check harness only, not a production failure",
+  "session_id": 75498,
+  "exit_code": 1,
+  "last_check": "statement-rejects-wrong-logical-path",
+  "actual_rejection": "private_independent_lineage_partial.PipelineError: M2 evidence missing or drifted: data/editorial/not-the-M2-snapshot.json",
+  "harness_issue": "reject() caught only base.PipelineError, but the in-memory candidate defines its own PipelineError class; the intended negative was correctly rejected and escaped the harness",
+  "correction": "Catch both real base and candidate PipelineError classes; no production/candidate patch or fixture content change",
+  "author_checks_py_executed": false,
+  "guard_or_source_M1_metadata_precheck_calls": 0,
+  "formal_files_written": false
+}
