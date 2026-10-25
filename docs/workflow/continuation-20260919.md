@@ -12,7 +12,9 @@
 
 M5现为**75完整draft／3289段**，单元3.61%、段数2.73%，不是批准译文。SU1原100段稿已由本人对当前完整源文和已装姓名逐段核回、连续顺读，英文与标题原样继承，仅notes指针更新；根全文读说明、17输入／3输出及100稳定一对一段核同后原字节08ECB9FA…F13A2入草稿与台账。[最新标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su001-resumption-validation-20261025.json)0EF7D833…B7650，零错零警告。SU212四处storage pouch作者后继与旧稿均保留。以前失败、修复、停点与锁稿保留；以下较早派单和状态由此处及后续实际结果覆盖。
 
-当前PROJECT接件与记录器已保存`19bacf4`。[标准登记／capture事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-project-standard-closeout-20261025.json)于08:06:07 UTC启动，**session12760运行中**；每一步完整实际返回先保存再写下一步，重启后先读此报告和正式态，不重放记录器。原C3正在审丹田14段英语，原A只安全预读、等准确C后才终裁。原P2接前部SU1／5／6／7：先核SU1旧100段私稿与当前源及实际依赖，有效部分沿原责任继承；逐章交付，真实当地缺口不平移邻章，最多到7。SU5必须使用当前P23源修，不把旧L264等疑点默认解除。P1等实际PROJECT闭合后接必要M4，不预签未来版本。
+当前PROJECT已完成[标准登记／capture与M3门禁更新](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-project-standard-closeout-20261025.json)，08:06:07—08:16:53 UTC实际通过，**session12760已exit0结束，不重放**。完整同次登记返回先保存，再实际capture；报告DCD8BE71…044F7／23,225,357字节，valid、0错／2625警告，capture complete及真实链接受均true。根21正式后态核同，7701—03已登记，registry E3342A5A…D13B1／3674行；当前M3快照5CF857F5…37999，gate00E70130…16EEC5的M3十二锁verified，M1/M2与B180源不改，pilot/style仍inactive。旧A463快照原字节保history。P1已接这些真实后态，先完成必要pilot后继P，再经不同C/A固定准确批准raw后接style；未变49目标、七notes、guide/taste沿完整责任继承。
+
+丹田14英语[不同C](../../build/native-construction/m4-bilingual-counter-20261018/m5-dantian-later-uses-english-counter-20261025/counter-review.md)78420A79…68041已支持全部用途、无必修；根全文读C／读域、30输入／3输出核同，原真正A已收到准确冻结C作最终处分。原P2继续前部SU6／7，最多到7；SU1已成稿核存，SU5仅当地既有源疑未决，不传递邻章。当前M4安全准备58670C44…BC2F6及34输入／2输出已核同，仅待准确完整后继，不预签。
 
 SU5已完整回读37段，姓名三用与P23源修均承接；[作者说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-early-new16-resumption-20261025/production-notes-SU005.md)B66041D3…3ED80只保既有P11／L264“人头怂恿”的明确未决，0draft。根全文读说明、21输入／2输出核同，不把未决改成确定动作或删略；原P继续6／7。原M4 stale pilot653E／style466A已原字节归入hash命名history，正式控制未改；P1现可作必要M4安全准备，但须真实capture到后才冻结最终P。
 
