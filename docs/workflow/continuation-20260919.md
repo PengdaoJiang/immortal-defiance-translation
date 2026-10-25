@@ -16,7 +16,7 @@ new16最终候选及各交接已保存`7730f05`。[本次正常M3事务](../../b
 
 接入与第二次记录器已保存`ca3e58a`；[第二次标准M3事务](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-standard-install-20261025-attempt2.json)于2026-10-25T06:05:59Z实际启动，尚待完整返回，不预报安装成功或PROJECT/M4恢复。第一次3758记录不重放。
 
-假婴原三锚[英语P](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-jiaying-local-english-20261025/producer-en.md)6B901887…6097／完整提案AD594561…A995已冻，主选quasi-Primordial Infant state；根全文读P／来源、35输入／4输出核同，已交C3在205安全点转不同英语C。继承已准Primordial Infant根，False／pseudo合法性及语域取舍保留，三完整英文分别表达达到／恢复／徐离条件判断；尚未接受。原P另接202P5与203P55两个真实新中文用途的有限延伸，原三锚中文A与英语P不改、不扩签；新增反事实等声源由新P/C/A显式处置，不重开已准词义。
+假婴原三锚[英语P](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-jiaying-local-english-20261025/producer-en.md)6B901887…6097／完整提案AD594561…A995已冻，主选quasi-Primordial Infant state；根全文读P／来源、35输入／4输出核同，已交C3在205安全点转不同英语C。继承已准Primordial Infant根，False／pseudo合法性及语域取舍保留，三完整英文分别表达达到／恢复／徐离条件判断；尚未接受。原P的[两处新中文用途延伸](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-jiaying-two-use-chinese-extension-20261025/producer-zh.md)3E082A21…6866／提案4E9E9F82…6279也已冻；根全文读P／读域、24输入／4输出核同。仅202P5未成婴的进一步进展、203P55反事实下限，保后者原句无大圆满、不把让步变成必定不能达元婴。C3完成三锚EN C后再做本两锚中文C，严格分件；两件各自完成即交不同A。旧三锚中文A／英语P不改、不扩签，不重开已准词义。
 
 复工基线：B180源／A3BA M1；new16中文M2已安装，真实7684—7686、快照0CE4A1F2…9D904、registry C078…304A／3668行。M3 A463、pilot653E、style466A仍为本批M2后的stale控制，未变原文学接受继承；代码现为上述01E28051…8486。M5从71稿／3022段推进到**72完整draft／3074段**（单元3.46%、段数2.55%），不等于批准。最新[SU201标准单元检查](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su201-validation-20261025.json)4D932962…5834，零错误／警告；读源hold不计译稿。继续不受实际变化影响的正文，只因实际使用依赖未决名称／意义／用法而局部暂缓。
 
