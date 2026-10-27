@@ -97,7 +97,7 @@ python -X utf8 -B -m unittest tests.test_project_paths tests.test_git_evidence_b
 
 缺席的已锁 M3 附件由调用者明确传 `--m3-evidence-commit 242df26b1efe6139c420bf3d34b7f1e602ccaccb` 读取原字节；该选项已接入 M3 安装／PROJECT／快照、M4 接收，以及 build、audit、nomenclature-qa、translation-qa 的 `--full-stage`、chinese-qa、gate、milestones、freeze-stage、master 的既有读取路径。命令列出不构成施工授权。它不替换 `--m2-predecessor-commit ce592febedd70fd88947b8b4da36a708eea02119` 的前态用途；不自动选HEAD、不搜索历史、不恢复旧树。错误版本／SHA／长度及仍在工作区却漂移的原件均拒绝。没有显式版本，不能假定缺件已从Git读取。暂停M5的特定旧输入用既有 `GitPinnedEditorialView` 与 `verify_handoff_files(byte_reader=view.read_bytes)`；可运行的六条边示例见 `tests/test_m5_git_carrier_inputs.py`，只核选择范围、不冒充整锁接受。
 
-本批30件（四份成功报告、两份退役清点、一个暂停实验结果及23份当前附件）均已核对上述Git完整原件，禁止物理附件读取的实际消费测试通过。删除动作被工具策略拦截，**目前30件仍在、实际释放0字节**；已另提供一次性PowerShell脚本供用户精确删除，完成后再核实实际缺席和消费。范围及删除前293.60 MiB逻辑量／240.53 MiB磁盘分配量见已有[收尾记录](data/governance/incidents/build-storage-closeout-20261027.json)，它不是运行时寻址表。
+本批30件（四份成功报告、两份退役清点、一个暂停实验结果及23份当前附件）已由用户精确删除，随后核实全部缺席；完整原件仍在上述Git提交，重新读取后逐字节及原SHA／长度核对均通过。实际缺席后的3项当前消费测试及99份正文只读检查通过，新鲜度指纹与删除前一致。撤下307,866,881字节逻辑内容（293.60 MiB），按删除前NTFS分配量释放252,211,200字节文件占用（240.53 MiB，非含提交开销的全仓净减量）；空目录未动。范围与验证见已有[收尾记录](data/governance/incidents/build-storage-closeout-20261027.json)，它不是运行时寻址表。
 
 M0 那次有限规则修订默认继承已锁裁定中的宿主身份核验；`verify_declared_milestones_inheritance(..., audit_identity_logs=True)` 才重读原始调用。三份旧日志已由用户精确删除，随后核实全部缺席；完整原字节仍在 `4eaa775bbaabd3e0e2be3fa1816f5569009d1d87`，已重新读取并核对SHA-256。历史审计测试直接读取该版本并在隔离夹具中复核，未建运行时兜底。删除后当前消费及历史证明11项测试通过；撤下803,533字节逻辑内容，按删除前NTFS分配量释放434,176字节文件占用（非全仓含提交开销的净减少量）。具体范围与实测见已有[收尾记录](data/governance/incidents/build-storage-closeout-20261027.json)。其他锁稿、暂停输入和整载体未因本次减负自动退役。
 
