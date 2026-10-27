@@ -33,6 +33,8 @@
 
 2026-10-27 已将75件确认退役的旧版本／副本退出当前目录：36件旧源文及生成记录、36件旧安装树中的重复用法附件、3件已由成功后继闭合的失败安装报告。完整原字节仍在可达提交 `d87ca7881adb59d9269a7d08a58112b113168153` 的原相对路径中。当前三件源文／段表／单元表、附件的领域原件、成功安装结果及 P／C／A 锁稿不变。原 `archive-index-v35.json` 保留原字节，但其已退役条目供历史取证时应明确读取上述 Git 版本，不再假定旧实体全部常驻；没有新增自动转接。
 
+同日后续又将1,058件确认退出当前消费链的材料转入历史：856件旧命名镜像、182件重复对齐清单、2件暂停实验大文件，以及18件旧展开视图／全量报告。恢复版本为 `2086aea325e38b3742f28a72c90a4cabd75e4961` 的原相对路径；其中3件大文件必须同时使用下述历史 LFS 正文，不能只取 Git 指针。历史引用和旧失败结论原样保留，不自动转接、不用新成功摘要替代原报告。当前角色原件、四份当前成功报告、三件当前中文源文件及实际使用的 `m3-thirty` 清单保留；本轮没有改生产读取器或重做文学判断。
+
 同一材料的后续修订使用正常 Git 提交保留旧版本；关闭且退出当前消费链的全量副本不再长期并排展开。P／C／A 是独立论证与责任，仍各自完整保留，不能折叠为最终稿的差分。历史取证使用 `git show <完整提交>:<原相对路径>` 或已有的显式 Git 读取器；需恢复实体时用 `git restore --source=<完整提交> --worktree -- <原相对路径>`，先确认目标没有需要保留的新改动。此处只改变存储生命周期，不恢复施工或批准新文学结论。
 
 **新工作锁前归位；安装只管真实新增依赖。** 新 P／C／A 原件及必要输入／用法附件在冻结前使用领域地址，不只移动外层报告。安装出口拒绝新增直接 `build/`／`data/archive/` 正式依赖，`--evidence-bindings` 已移除；保持唯一原子写入、实际验证与回滚。必要的候选表仍可用既有 `--candidate-bindings` 显式免复制读取；它是本次有限输入，不是全局历史迁址表。已接受未变的 M2 和 M3 分包按实际内容与责任链继承，不因全局快照换版重演旧研究、旧 M0 工作流环境或每一代候选树。
@@ -61,12 +63,15 @@
 git clone -c core.longpaths=true <已授权仓库地址> immortal-defiance-translation
 cd immortal-defiance-translation
 git lfs install --local
-git lfs pull
+git lfs fetch --all origin
+git lfs checkout
 python -X utf8 -B scripts/novel_pipeline.py --help
 python -X utf8 -B -m unittest tests.test_project_paths tests.test_git_evidence_bytes tests.test_handoff_readers
 ```
 
 不要用浅克隆、单独下载源码ZIP或只复制当前表代替完整迁移：当前安装前态仍明确依赖 `ce592febedd70fd88947b8b4da36a708eea02119` 等可达历史对象。完整Git历史、LFS原件与领域文件共同构成可接续仓库；缺历史或只拿到LFS指针应明确报错，不能当作证据通过。旧日志中的本机绝对路径只作历史来源说明，不要求在新机器重建。
+
+三件 LFS 大文件现在只在历史版本展开：暂停实验的 `model-inputs.json`，以及旧 PLACES／FORMATIONS 的 `lossless-view-map.json`。本地 `.git/lfs/objects/` 中的三份完整正文共362,913,008字节已逐件核对；不可因它们不在新 HEAD 而清理掉。未来远端迁移还须已获授权地备齐这些历史 LFS 对象，上述 `fetch --all` 用于取齐可达历史，不只是当前版本；离线迁移也必须携带它们。普通 `git show` 对这三件只返回指针；正文齐备后，可用固定历史提交的 `git restore --source=<完整提交> --worktree -- <原相对路径>` 按需取回，确认目标没有新改动且未禁用 LFS smudge。已有普通 Git 原件读取器不冒充 LFS 正文解析器，不增加项目自建兼容表。
 
 只验证本次2026-10-25暂停态的迁移时，可显式设置环境变量 `IMMORTAL_CURRENT_READ_INTEGRATION=1`，再运行 `python -X utf8 -B -m unittest tests.test_m3_recent_scope_inheritance.Paused20261025CloneReadTests -v`。它只读必要角色原件、实际M2和安装前态，不启动模型、不安装、不授予文学接受；默认跳过，也不是未来每次施工的新门禁。
 

@@ -1,9 +1,0 @@
-# 本次标准转写约束
-
-使用现有 scripts/novel_pipeline.py 的M3_N2N4_REVIEW_REQUIRED_KEYS、M3_N2N4_ITEM_REVIEW_REQUIRED_KEYS及集合核验。根必需：schema_version=1、dossier_type=m3-n2-n4-naming-counter-review、stage=M3、batch_id、producer_receipt_id、producer_output_sha256、subject_sha256、item_reviews。逐项必需：item_id、item_subject_sha256、recommendation（accepted/rework-required/unresolved）。额外reason为本C可读判断，accepted只为建议；旧A行完整嵌入且标注其原身份。
-
-先写opinions-authored.tsv和decisions-authored.json，再转写。accepted_item_suffixes是本人显式逐项集合，不允许代码补入默认决定。差分34/3条必须各有已写理由；其余172/126条必须与旧P原记录相等、旧A原处分accepted，才可按本人明确授权继承原理由。程序不判断哪种英语更好，也不猜未列item的意见。
-
-OTHER使用已读的五包format_review.py既有CLI及C-format-predecessor、原完整继承资产；准确P与其已准备内容比较后只成形本C意见。CULTURE不在该CLI的scope choices中，不能硬调用；只复用同文件encode函数作UTF-8 JSON纯编码、同样根/逐项合同和旧A逐项原行。没有新增读取、拼装工具或scope兼容工程，无新全书读稿。输入和标准输出的决定/理由逐项核同，历史行逐项核同后由本人确认实际SHA。后续主任务可直接收此标准JSON，不需要编造新的C身份或让旧签名代新字节。
-
-输入锁、有限QA和输出锁仅证明版本、对应关系、完整承入和再现，不作文学判定或A接受。本job不写正式registry；P的6128/6122引用来源是真实completed准备收据，C6129/6123待主任务正式登记，A6130/6124不使用为已发生证据。

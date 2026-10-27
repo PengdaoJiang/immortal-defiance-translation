@@ -1,9 +1,0 @@
-# C 交付格式与纯转写界限
-
-采用scripts/novel_pipeline.py现有M3_N2N4_REVIEW_REQUIRED_KEYS：schema_version、dossier_type、stage、batch_id、producer_receipt_id、producer_output_sha256、subject_sha256、item_reviews。每项按现有M3_N2N4_ITEM_REVIEW_REQUIRED_KEYS含item_id、item_subject_sha256、recommendation；枚举accepted／rework-required／unresolved。这里accepted仅为C的recommendation，C本身status=completed；不能当A或正式接受。
-
-额外保counter_reviewer_task_id、reviewer_task_id、producer_task_id、input_manifest_sha256、context_policy、真实读域、每项reason、review_mode、准确旧A/C原记录和完整链引用。旧A的reason／adjudicator_reason保持原字，不冒作新C话语。两包分别绑定真实P6131／6110的准备收据，不把C/A预留当已完成收据。
-
-现成format_review.py的CLI只支持ARTIFACTS／SPECIES／ABILITIES／MATERIALS／OTHER，freeze入口也限这五包；本次没有硬传ALLUSIONS／TECHNIQUES。只取该文件已有encode函数作JSON纯转写，并沿同类A成形范式逐字承入既有记录；没有新增读取框架、scope命令选项、持续服务或拼装工程。本人先写两篇正文及36项具体意见，然后按正文明确的142／441未变继承决定展开现有item清单。没有从程序获得文学意见或默认accepted。
-
-读稿、逐项意见及JSON均为本job产物。本人随后核对准确字节并给SHA确认；有限QA只验证原键、真实启动身份、已派P/SHA、旧A绑定、item集合、subject/manifest、逐字继承、差异边界及附件哈希。不运行要求正式表／registry已安装的总验收，不因此新增接受层。此处不存在等待用户填表或审签的步骤。
