@@ -18,8 +18,8 @@
 
 ### 已完成与有效版本：只读继承，不再派工
 
-- **next-locals M2已正式安装**：[真实结果](../../data/editorial/history/m5-local-successors-20261025/m5-next-locals-m2-standard-install-20261025-attempt2.json)，3399项／3826输入、0错误／2897警告；7731—7733已入册。已完成的兼容窄修及该事务不重放，收据不重复append。
-- **new16已正式闭合**：M3 19包／3371采用及[安装](../../data/editorial/history/m5-local-successors-20261025/m5-new16-m3-standard-install-20261025-attempt3.json)、[PROJECT](../../data/editorial/history/m5-local-successors-20261025/m5-new16-m3-project-standard-closeout-20261025.json)、[M4](../../data/editorial/history/m5-local-successors-20261025/m5-new16-m4-standard-closeout-20261025.json)均成功，不重做。
+- **next-locals M2已正式安装**：3399项／3826输入、0错误／2897警告；[当前快照](../../data/editorial/m2-chinese-nomenclature-snapshot.json)及7731—7733收据已入册。已完成的兼容窄修及该事务不重放，收据不重复append。
+- **new16已正式闭合**：M3 19包／3371采用，安装、PROJECT与必要M4后继均成功，不重做。上述四份完整事务报告只供追溯，明确读Git `242df26b1efe6139c420bf3d34b7f1e602ccaccb` 中 `data/editorial/history/m5-local-successors-20261025/` 下的原文件名；精确文件范围见[本次清理记录](../../data/governance/incidents/build-storage-closeout-20261027.json)，该记录不参与运行时寻址。
 - **M5最近已核：99完整draft／4371段，0错误／警告**：[已存结果](../../data/editorial/history/m5-local-successors-20261025/m5-su070-validation-20261025.json)。SU70／206／215／217已入账，仍非approved；[SU217作者记录](../../data/editorial/m5/local-20261025/su217/production-notes.md)及[亲称英语A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/li-xun-addresses/english/adjudication/adjudication.md)按需要取。
 - 当前生成中文hash：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。M2 [snapshot](../../data/editorial/m2-chinese-nomenclature-snapshot.json)、[registry](../../data/governance/task-receipts.tsv)、[gate](../../data/editorial/gate.json)沿上述正式后态；准确hash／前后身份取原结果及锁单，不另抄一份易漂移总表。
 - M3 snapshot、pilot、style按新M2依赖为stale，待必要后继；旧准稿已归档，未变文学判断不撤销或重审。云端交接暂不推进；本机目录减负不恢复施工。
@@ -44,6 +44,8 @@
 复核已锁定 SU221／Li-Xun 的旧 NAME 输入时，使用 [5B8ADC…准确历史原件](../../data/nomenclature/discovery/attempts/m2-source-version-history/locked-inputs/name-analysis-5B8ADC8149FA.tsv)，不把根目录的现行 NAME 表当作该旧版本；这不回滚当前正式表，也不改变既有稿件的接受状态。历史规则阅读记录同理按保存的领域原件取证，不要求重建当时整棵根工作区。
 
 接收／存储：`--evidence-bindings` 已移除。安装只查新增直接正式地址，不递归重演冻结稿的全部历史路径；必要依赖由实际锁稿读取器检查，原子写入、核验及回滚不变。`--candidate-bindings` 仍供本次完整候选表免复制读取。当前已接受M2直接核领域原件、源与真实P／C／A后继承；后M2的M3安装前态使用 `--m2-predecessor-commit ce592febedd70fd88947b8b4da36a708eea02119`，24份原锁逐件相合。它只读本地Git，不checkout、不复制前态；不把工作流说明改版变成重验M0前置。两包缺A／完整候选仍是实际待办，[存储收尾记录](../../data/governance/incidents/build-storage-closeout-20261027.json)不是恢复施工指令。
+
+当前 M3 历史附件单独使用 `--m3-evidence-commit 242df26b1efe6139c420bf3d34b7f1e602ccaccb`，接到安装、PROJECT及必要M4接收；它不是上述M2前态版本。219—221原锁中的6条 `current-assets` 输入（TECHNIQUES／CULTURE／TITLES，3份原件）由既有 `GitPinnedEditorialView` 固定该提交，按原path／SHA／bytes消费；[现成六条边读取示例](../../tests/test_m5_git_carrier_inputs.py)同时使用 `verify_handoff_files(byte_reader=...)`。其余输入仍沿各自领域读者，不把这6条通过算整锁审完，不恢复旧树。日常检查已有正文只用 `translation-qa`；全局验收另显式 `--full-stage`，不以QA解除暂停或当地hold。
 
 ### 轻量接收
 

@@ -124,7 +124,7 @@ class BoundedReviewTests(unittest.TestCase):
         result = self.project([])
         self.assertTrue(result['complete'], result['errors'])
 
-    def test_fingerprint_tracks_screening_witness_and_compatibility_chain(self):
+    def test_fingerprint_tracks_current_screening_not_historical_compatibility_tree(self):
         # Keep every read and generated test file under the fixture root.
         empty = self.fx.root/'empty.json'
         self.fx.write(empty, {})
@@ -136,7 +136,7 @@ class BoundedReviewTests(unittest.TestCase):
         self.fx.write(technical, {'readable_evidence': self.fx.ref(readable)})
         self.fx.write(compatibility, {'technical_evidence':[{'artifact':self.fx.ref(technical)}]})
         with mock.patch.object(p,'GATE_PATH',empty), mock.patch.object(p,'DELIVERY_GATE_PATH',empty), mock.patch.object(p,'LOCAL_MASTER_CHECKSUMS_PATH',empty):
-            for target in (self.fx.nom/'input-dispositions.json', self.fx.root/'tp.json', readable, technical, compatibility):
+            for target in (self.fx.nom/'input-dispositions.json', self.fx.root/'tp.json'):
                 with self.subTest(path=target.name):
                     before = p.build_input_fingerprint(config)
                     original = target.read_bytes()
@@ -145,6 +145,14 @@ class BoundedReviewTests(unittest.TestCase):
                     target.unlink()
                     self.assertNotEqual(before, p.build_input_fingerprint(config))
                     target.write_bytes(original)
+            before = p.build_input_fingerprint(config)
+            for target in (readable, technical, compatibility):
+                original = target.read_bytes()
+                target.write_bytes(original + b' ')
+                self.assertEqual(before, p.build_input_fingerprint(config))
+                target.unlink()
+                self.assertEqual(before, p.build_input_fingerprint(config))
+                target.write_bytes(original)
 
 
 class PolicyCompatibilityTests(unittest.TestCase):
