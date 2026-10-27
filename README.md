@@ -93,7 +93,7 @@ python -X utf8 -B -m unittest tests.test_project_paths tests.test_git_evidence_b
 
 2026-10-27 已收窄实际安装与控制读取：同源 M3 前态只核当前 M2 的明确 P／C／A；M2／M3 snapshot、M4 控制和候选收据分别核实际引用，完整注册表结构仍检查，未选输出不能借局部结果获得接受。完整历史审计仍可显式执行，`run_build` 也仍包含全局检查，不宣称所有历史依赖已消除。现存 draft 的机械 QA 与新生产许可分开，QA 合格不解除当地 hold、不批准新稿；当前暂停不变。
 
-M0 那次有限规则修订默认继承已锁裁定中的宿主身份核验；`verify_declared_milestones_inheritance(..., audit_identity_logs=True)` 才重读原始调用。三份已核可退日志的原字节在 `4eaa775bbaabd3e0e2be3fa1816f5569009d1d87`，历史审计测试直接读取该版本并在隔离夹具中复核，未建运行时兜底。物理删除本轮被工具拦截，仍保留在目录中；具体范围与实测见已有[收尾记录](data/governance/incidents/build-storage-closeout-20261027.json)。其他锁稿、暂停输入和整载体未因本次减负自动退役。
+M0 那次有限规则修订默认继承已锁裁定中的宿主身份核验；`verify_declared_milestones_inheritance(..., audit_identity_logs=True)` 才重读原始调用。三份旧日志已由用户精确删除，随后核实全部缺席；完整原字节仍在 `4eaa775bbaabd3e0e2be3fa1816f5569009d1d87`，已重新读取并核对SHA-256。历史审计测试直接读取该版本并在隔离夹具中复核，未建运行时兜底。删除后当前消费及历史证明11项测试通过；撤下803,533字节逻辑内容，按删除前NTFS分配量释放434,176字节文件占用（非全仓含提交开销的净减少量）。具体范围与实测见已有[收尾记录](data/governance/incidents/build-storage-closeout-20261027.json)。其他锁稿、暂停输入和整载体未因本次减负自动退役。
 
 询问进度、接收未变成果或核对停点，先读当前入口和它指向的已存准确结果；使用 `scripts/pipeline_governance.py` 已有的 `stored_translation_summary`、`handoff_file_refs`、`verify_handoff_files`。完整证据可按需取回，不把整份运行结果和全池历史默认交给每名文学任务。
 

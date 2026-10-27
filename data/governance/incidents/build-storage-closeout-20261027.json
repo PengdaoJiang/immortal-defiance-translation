@@ -20,9 +20,11 @@
       "not_claimed": "An earlier broad revision suite was stopped, not counted as passed. No full-book literary QA, formal installation, new acceptance or production was performed. Existing whole-carrier locks and future full-book ZIP implementation were not silently relaxed."
     },
     "retirement": {
-      "status": "verified-but-removal-blocked-by-tool-policy",
-      "removed_files": 0,
-      "released_bytes": 0,
+      "status": "retired-from-worktree-original-bytes-retained-in-reachable-git",
+      "removed_files": 3,
+      "removed_logical_bytes": 803533,
+      "released_bytes": 434176,
+      "release_measurement": "File allocation released, based on the recorded pre-deletion NTFS allocation of three single-link files, now all absent. This is not the whole repository net change after documentation/Git commit overhead.",
       "selected_logical_bytes": 803533,
       "selected_allocated_bytes": 434176,
       "recovery_commit": "4eaa775bbaabd3e0e2be3fa1816f5569009d1d87",
@@ -31,7 +33,14 @@
         "data/nomenclature/discovery/attempts/resume-m2-four-retained-and-m3-list-20261004-i/raw-calls/job-02/request.json",
         "data/nomenclature/discovery/attempts/resume-m2-two-finite-technical-counter-20261004-j/raw-calls/job-02/stdout.jsonl"
       ],
-      "boundary": "All three current ordinary files match their exact reachable Git blobs. Removal was not executed. This is a cleanup record, not a runtime path map. Other raw calls, P/C/A and paused M5 inputs remain in place. Explicit historical identity audit may restore these exact paths from the recovery commit before running."
+      "after_retirement_verification": {
+        "physical_files_absent": 3,
+        "complete_git_blobs_reread": 3,
+        "git_original_bytes": 803533,
+        "git_originals": "All three ordinary blobs match their pre-deletion full-file sizes and SHA-256 values; no LFS pointers. The exact recovery commit remains an ancestor of HEAD.",
+        "current_consumption": "11 tests passed in 37.927 seconds with all three files physically absent: Paused20261025CloneReadTests and DeclaredMilestoneInheritanceTests. Current reads retain 20 role packages/81 locked outputs, 106 unchanged evidence/input paths, the accepted-current M2 guard and all 24 signed M3 predecessor inputs. No installation or construction was run."
+      },
+      "boundary": "The user performed the exact three-file deletion; this follow-up confirmed absence, full Git recovery bytes and unaffected current consumption. This is a cleanup record, not a runtime path map. Other raw calls, P/C/A and paused M5 inputs remain unchanged. Explicit historical identity audit may restore these exact paths from the recovery commit before running."
     }
   },
   "git_history_retirement_20261027": {
