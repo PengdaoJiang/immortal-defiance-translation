@@ -24421,7 +24421,9 @@ def assemble_m3_naming_system(
         combined_text, prefix="m3-batch-receipts-"
     )
     try:
-        combined_receipts = _validate_document_receipts(candidate_receipt_rows, temporary_receipts)
+        combined_receipts = _validate_document_receipts(candidate_receipt_rows, temporary_receipts,
+            **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
+               if m3_evidence_commit_oid is not None else {}))
         if not combined_receipts["valid"]:
             raise PipelineError(
                 "Combined M3 package receipts failed validation: "
@@ -24748,7 +24750,9 @@ def assemble_m3_task_receipts(
         combined_text, prefix="m3-project-receipts-"
     )
     try:
-        combined_report = _validate_document_receipts(candidate_rows, temporary_path)
+        combined_report = _validate_document_receipts(candidate_rows, temporary_path,
+            **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
+               if m3_evidence_commit_oid is not None else {}))
         if not combined_report["valid"]:
             raise PipelineError(
                 "Combined M3 receipt candidate failed validation: "
@@ -24982,7 +24986,9 @@ def assemble_m4_task_receipts(
             pilot_document = load_json(PILOT_APPROVAL_PATH)
             style_document = load_json(STYLE_FREEZE_PATH)
             combined_report = _validate_document_receipts(
-                [_candidate_rows, pilot_document, style_document], temporary_path)
+                [_candidate_rows, pilot_document, style_document], temporary_path,
+                **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
+                   if m3_evidence_commit_oid is not None else {}))
             if not combined_report["valid"]:
                 raise PipelineError(
                     "Combined M4 receipt candidate failed validation: "
