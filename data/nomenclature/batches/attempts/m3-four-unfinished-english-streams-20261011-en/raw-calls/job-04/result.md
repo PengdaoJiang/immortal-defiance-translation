@@ -1,8 +1,0 @@
-已完成 job-04 的机械准备，交付均位于本 job 的 `build/candidate-delivery`。本路没有分配标准 ID、创建收据或写入接受状态。
-
-- [交接说明](./build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-04/build/candidate-delivery/handoff.md)与[局部 rendering 候选](./build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-04/build/candidate-delivery/candidate/rendering-additions.local.jsonl)：644 项中继承 135 条现有链接，为 509 个缺口准备了局部候选及 P/A 回指。
-- [实际用法 after 载荷](./build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-04/build/candidate-delivery/candidate/effective-use-after)：含 places 175 条、formations 3,175 条、measures 18 条行覆盖、Wang Lin 51 条及 0078 的 2,041 条用法；materials 的 10 条有效替换和完整用法材料也已附入。
-- [交根的差异与接口](./build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-04/build/candidate-delivery/candidate/projection-mismatches-for-root.jsonl)：NOM-003126 的 ED 主选与锁定 P 行存在词组差异；另附 [0079 共享词头接口](./build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-04/build/candidate-delivery/candidate/cross-package-interfaces-for-root.jsonl)，记录 NOM-001389 从旧词头到既裁 Heavenly Venerable 词头的变化。两项均留根协调。
-- [NOM-000813 owner 接口](./build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-04/build/candidate-delivery/candidate/owner-interface-for-root.json)已整理供根引用；1518、1537 的源版本绑定也已记录，当前 M2 仍为 stale。
-
-[定向早检](./build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-04/build/candidate-delivery/early-focused-check.json)通过本路结构、差分与载荷检查；最终锁核对了 120 个输出和 73 个输入，未发现哈希错误。完整候选验证和正式接受仍待根处理。
