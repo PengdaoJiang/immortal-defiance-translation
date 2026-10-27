@@ -46,3 +46,50 @@ Shopkeeper Li本人已实读Git242 TITLES DFC8…handoff L190完整strategy_P与
 六年后衰老外观明确由法术造成，大牛眼中的老去是其感受；完全成为凡人保化凡体验叙述，不加修为废除。十七岁与六年均照源，不改年龄年表；末颗红雾凝尽与上一章余雾／三珠连续。戏子拉琴不擅定琵琶或二胡，水袖以long, flowing sleeves保舞动衣饰，不编剧种／乐曲。东首靠窗保座位方位，不多立一扇东窗。二十金抵押未还而店归王林是源叙事实，不替人物补法律程序。老头面部淤青／衣襟脚印、威胁碰瓷、咬铜钱又用所得买茶均保喜剧，未添致伤者；P51未认出、只选单人桌与P55认出分开，不提前揭身份。全文仍为draft，无新增意义hold。
 
 schema、55段源hash／单映射／非空完整核过，现成只读validator 0 errors、0 warnings；临时fixture自动删除，不写正式状态。
+
+
+## SU243 — Challenging a Sect：完成56段
+
+源SHA `386A3C82DE451449AFBBFC26717F84675FEDF1DE14B0F393D5B2C72AFEE3DCE3`。56段／题名完整制作、逐段对回、连续英语顺读完成，P4／6指涉与P26术力根词末次再核。此前三章及说明前缀不变。
+
+本章实际补读SPECIES `decisions-inherited.md` L66／85／91—93（SHA `51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984`）完整条及该包A；当前SPECIES A `3CBE25BA5BE93CBF831334B6912045769D6CAC559289F252AED653529F4DA9D3` item50／69—72明确继承。六兽列名为jiao dragon、fire spider、Tianyin beast、Zhonggu、eight-clawed blade beast、Tilun；蛟龙沿实际读器物原P L290／315共享根（SHA5340299…已前记），不以雕像称兽就写活物；不擅加火蛛喷火、天音声攻，不把刀数改成八或把Tilun解释山岳。Zhonggu整体名及零复数沿原P。
+
+Domain of Frenzy：本人实际重看能力原`producer-inherited.md` L235／455（SHA `F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412`）、counter-item-review L69及已读包A，当前ABILITIES A `11E33E1183839C29697B297ED07A91F00F7464AA6BB316D93889CA052232BB75` item62核继承。不是临床失智或境阶Realm；侵入灵力与元婴属王林当场感觉，老头控制一切是他的域内宣称。婴变催动与普通化神只能带域意的差别不抹；化凡必要性仍留老头本处说法。老头尚未实名／明定境界，王林对其高境猜测和畏惧不升旁白认证。
+
+MEASURES c1 L598、c2 L536—541已完整实读（准确域与SHA前记）。P29几息保短时；千里、十万里粗估、十万多的夸耀及将来百万里承诺各保声源与约限。**旧c2 L536将P46“京都十万里之外的云层半空中”投成above the capital，并误记垂直距。** 本人对当前完整源发现后已报根；集中技术限定核未取到本锚后继。新draft按源写“in midair among the clouds, a hundred thousand li from the capital”，云层半空为落点、十万里为距城，不凭之外造垂直轴。旧map不改、不称新句已经命名A批准，也不重开全包。
+
+踢宗按去对方宗门挑战的当处动作写题，末句pick a fight，不硬添踢门实体或洗劫目的。百尊裸体雕像、送美女留念及青楼吃奶的粗俗笑话照原有声源保留，不增具体性行为场景、不净化成纯学术观察；先脸红后激动、费力瞬移却等夸奖的笑点保全。七年招呼／六年化凡按各自话语，不替源统一。
+
+56段schema、源hash、完整单映射、非空与现成只读validator通过，0 errors／0 warnings。仍为draft；245两新宗名局部P另走真实不同C/A，不连坐本章。
+
+
+## SU244 — Domain：完成51段
+
+源SHA `414F5AE5001D33C41F3CBCDC3EEBFBAC64BE0CF23AD542D750D800F14D5EEFCA`。51段／题名完整制作，逐段对回及连续英语顺读完成，末次数量／方位／法宝根词再对。前四章及说明前缀原样保留。
+
+Goldie：实际读PERSONS原`inherited-decisions.md` L38（SHA `C2DE3DDC8296CB157CA9E59E9B847524E38FC3D3D1A548D377E371E06578F966`）及既读包A，当前PERSONS A `6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9` item135核继承。按原例“Goldie, smash it!”；金甲巨人昵称不写Jinzi或金钱，不凭昵称定生物种属／性别。草帽实际读器物AY原P L147／206（SHA5340299…前记）及完整旧器物A（`M3-artifacts-20261007-complete/adjudication.md`，SHA `B97E6888523DBF6D60B1280D069FF2EB9371D8CF78C63A47F2FB42FD632A560B`）；现行ARTIFACTS eight-source A `32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6` item183接受继承。straw hat只当处普通称面，不早揭Liming专名；需归还和高两阶可识条件照保，王林想私留是他的决定，不写已获赠。
+
+restriction banner：不是未准的Restriction Flag。本人实际读W原器物`three-natural-packages/artifact-naming.md` L298／300／343（SHA `E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7`），并通过现成read-evidence核当前ARTIFACTS P item31/effective_inherited_literary_chain的完整准确原边；原A及final A item-opinions／a-notes L33、当前eight-source A item31已读。可数小写类称、攻防寻困不只防御，不混魂幡／阵旗，不由品质补唯一百万门槛。此章并未祭出：先作应急打算，后为体悟而不用，过去惯用与当场不用明确分开。
+
+Zhonggu与Domain of Severed Feeling继续243已读的SPECIES L66、ABILITIES原P L235／456及C L70／A；中年文士和后来的另一持有者不并人。本章绝情为域中感受，不改成天生无情／残酷人格。神识被金光消融、二紫龙分裂、一被捏碎／一入体、老者抽走紫气的顺序保全；后说弟子是文士的判断，不据此把王林正式登记为老者弟子。
+
+金翅大鹏按本处形象组句“the phantom of a great, golden-winged peng”，保翼色、鹏形和虚影，不擅换成活兽、不认证某一书外神格／西方鸟种或另建owner；相关限定域未取到独立已裁整串不构成本句普通形象措辞hold。大阵只great formation，不添源无护山名。P2“多个／带子头上”、P14“在看”、P24“墨兰色”、P30“久违……众多”等据可明的取帽戴帽、转看、墨蓝衣色、久闻对方修士众多之语写自然英语；源不改，不声称安装了新补丁。
+
+schema、51段源hash／完整单映射／非空与现成只读validator通过，0 errors／0 warnings；仍为draft，不预签245。
+
+
+## SU245 — The Ancestral-Spirit Token：完成52段；本批六章闭合
+
+源SHA `3D7981E5B13B29EB57488D3FBC0BF5FCD97733AD118128211CE98E4B6539B8AD`。52段及完整题名制作、逐段中文对回、连续英语顺读完成；P38最后将无依据的听距改成源内的未走远。此前240—244正文及本说明v5全部字节保持，不把本章新增判断倒灌旧稿。真实作者仍为 `/root/complete_su220_draft`。
+
+两新宗名及P39完整载体已闭合：本人实际读本域`local-issues/producer/proposals.jsonl`（5394B，SHA `577318AAE253180FB3D82CB7BD3D96278F6B3748C29721D1BDD46BBF2DF77E9E`）、不同C `/root/review_m5_local_names` 的`counter-review/counter-review.md`（5415B，SHA `40AD120A2719684FE6E8708C86D772F7EB9F558E0C2D4D025FBC45BA887EE9F2`）及不同A `/root/adjudicate_m5_local_names` 的完整`adjudication/adjudication.md`（7727B，SHA `B492B602B58428AFB65A62083A1021CC2FC7BCCDAA1BA62CAEF7019AB88DA226`）。A accepted、无必修；Tiandun Order／Spirit Mist School及P39全句按已接受P原字回接并核同。只处置本处称面，天遁词源未知、组织同一性不扩推，门／宗不机械推广；令牌来源为老头自称，不认证全真／全假，C的“卖假牌”概括不成为叙事事实。第四级只限定本处巨魔族所在修真国；一大推按可明堆量译，不改源字。
+
+Ancestral-Spirit Token本人实读AY器物原P L259（完整path／SHA5340299…见前文），旧器物A及现行ARTIFACTS A item158；凭信验证／兑承诺，不是祭坛神主牌。restriction banner、借还草帽及旧根沿244已读边。白云老道作本处普通称呼“old Daoist White Cloud”，不由White Cloud School强定另一已知人物／宗主身份。安逸之境用普通小写“domain of ease”，不另设专号或虚构统一能力名册。
+
+文化实际补读`M3-cultural-20261011-complete/P-BZ-producer.md` L75—82（SHA `16596B0CB965E5DC203183CBB178064FB729C4FE20CE4A480D69A80D00E2AAD9`）及`P-BZ-use-decisions.md` L247—251（SHA `9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D`），当前CULTURE A `EDA46B39BBF684565392E57376C1EE9CBFAB107E56A5C342B3B4949DB72D206C` item35／39核继承：the filament of heavenly-tribulation lightning为所藏威慑，不写当场已放天劫；Passing Years是青衣修士具名意境，普通岁月仍time／years。P25灵力衰竭为实，P26寿元效果仍if，不写已夺寿。浩然之气复核P-BL-producer L235—243（SHA `7A73C0747FC0142E010EAE0790D6D082E80BFDDBA0EFE0FC39B9702556E784F4`），此处an air of noble uprightness是人格外观而非术法vast upright qi。
+
+问鼎：实际读`M3-N2N4-0079-20261006/original-evidence/01a10fdf-e94e-7403-927e-84db37866721/naming.md` L20—25／68—80（SHA `B2E4BECBEE7274639B3FD005B273BFB1BB6534DD9A66FF3D311C0DF6FC6A3856`）及完整后继`M3-N2N4-0079-20261011-remaining/adjudication.md`（SHA `66A59021EB6C4E111836AAA862177DC67C7C3CA134B1F9F61E593E7A1E698CBC`）。现行0079 cultural producer `A8FB247C0A65C171992640A70AF2271A1B2372702AF3D19B1AFFDF54E43A088B` item28/effective_inherited_literary_chain通过现成读取器核所选名和有效A边；最新A `485A43C101921E58CCE3E09941E9F477160824601B32E34DE677650C840C7203` item28实际核继承。采用Tripod-Questioning Stage，旧Tripod Quest已退役；保询鼎图像而非寻找器物任务，不认证现实政治身份／全书顶点。P31仍是假如今生达到，不变成已经到达；未以现行条目的大批source-key结构数组冒称全用途重读。
+
+本人已读MEASURES c2 L542／543的完整本章锚：三cun为逼近王林前的距离，非雾球直径；一zhang为杀气来临前距身，未换算或造轴。Giant Demon Clan沿SPECIES原L16，Domain of Severed Feeling沿能力原P L235／456及A，不把三位的域全部写成王林自有力量。老者弟子之认定保本地修士推断；草帽想占为己有不是已获赠；半成木雕的刀尖落在木架，不改落进雕像，末句仍未足，不写悟透化神。
+
+六份候选共338段：每章均完整逐段对回及连续英语自读，前后章接点亦已连续检查。各自schema、当前源hash、稳定段ID／单源映射、完整非空正文及现成只读validator通过，合计0 errors／0 warnings；验证临时fixture自动删除，不变更正式台账。240—244已交且作者核准安装，245本次交付；本批无剩余局部意义／命名hold。全部仍是M5 draft，不冒已独立接受的整章译本。

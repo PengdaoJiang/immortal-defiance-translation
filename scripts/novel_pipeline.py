@@ -24785,12 +24785,29 @@ def assemble_m3_naming_system(
 def _preflight_m3_project_receipts(
     receipt_path: Path, *, m3_evidence_commit_oid: str | None = None,
     m2_evidence_commit_oid: str | None = None,
+    accepted_m3_predecessor: dict[Path, bytes] | None = None,
+    changed_scopes: set[str] | None = None,
+    predecessor_commit_oid: str | None = None,
 ) -> dict[str, Any]:
     """Bind PROJECT and return the actual validated inputs for its next step.
 
     This result is not a persistent proof or permission to ignore later drift.
     Keep both the Chinese guard and the complete English validation intact.
     """
+    inheritance_options = {}
+    if any(value is not None for value in
+           (accepted_m3_predecessor, changed_scopes, predecessor_commit_oid)):
+        if any(value is None for value in
+               (accepted_m3_predecessor, changed_scopes, predecessor_commit_oid)):
+            raise PipelineError("PROJECT inheritance requires exact predecessor bytes, changed scopes and explicit M2 predecessor commit together")
+        # These existing validator inputs retain the exact signed old state;
+        # the existing latest-scope consumer still proves every unchanged
+        # package's real chain, scope, Chinese facts and English projection.
+        inheritance_options = {
+            "accepted_m3_predecessor": accepted_m3_predecessor,
+            "changed_scopes": changed_scopes,
+            "predecessor_commit_oid": predecessor_commit_oid,
+        }
     _, _, _, _, corpus, critical_sha256 = _current_corpus_for_assembly()
     report = validate_nomenclature(
         corpus, critical_sha256, receipt_path=receipt_path,
@@ -24798,7 +24815,8 @@ def _preflight_m3_project_receipts(
         **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
            if m3_evidence_commit_oid is not None else {}),
         **({"m2_evidence_commit_oid": m2_evidence_commit_oid}
-           if m2_evidence_commit_oid is not None else {}))
+           if m2_evidence_commit_oid is not None else {}),
+        **inheritance_options)
     m2_snapshot = validate_m2_nomenclature_snapshot(
         report, critical_sha256, receipt_path=receipt_path
     )
@@ -24883,6 +24901,9 @@ def assemble_m3_task_receipts(
     evidence_bindings: Sequence[dict[str, str]] | None = None,
     m3_evidence_commit_oid: str | None = None,
     m2_evidence_commit_oid: str | None = None,
+    accepted_m3_predecessor: dict[Path, bytes] | None = None,
+    changed_scopes: set[str] | None = None,
+    predecessor_commit_oid: str | None = None,
 ) -> dict[str, Any]:
     """Atomically append an exact M3 PROJECT receipt chain.
 
@@ -24932,7 +24953,16 @@ def assemble_m3_task_receipts(
             raise PipelineError(
                 "M3 PROJECT receipt candidate must contain exactly its three-row chain"
             )
+        inheritance_options = {}
+        if any(value is not None for value in
+               (accepted_m3_predecessor, changed_scopes, predecessor_commit_oid)):
+            inheritance_options = {
+                "accepted_m3_predecessor": accepted_m3_predecessor,
+                "changed_scopes": changed_scopes,
+                "predecessor_commit_oid": predecessor_commit_oid,
+            }
         preflight = _preflight_m3_project_receipts(temporary_path,
+            **inheritance_options,
             **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
                if m3_evidence_commit_oid is not None else {}),
             **({"m2_evidence_commit_oid": m2_evidence_commit_oid}

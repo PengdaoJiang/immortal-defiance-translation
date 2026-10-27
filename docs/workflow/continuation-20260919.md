@@ -2,15 +2,16 @@
 
 ## 当前执行入口
 
-更新：2026-10-28（Asia/Shanghai）。用户明确授权 dot 从私有 Drive 完整恢复并接管既有局部修订与 M5；真实主任务 `/root` 为唯一派工、正式组合、ID分配、写入及Git提交出口。本机原主任务与辅助继续暂停，不唤醒、不双写。已恢复 main `e237f01bb8ce60911514b29dbae5487f9e495177`（352提交、基线标签与3份历史LFS齐全）；接收窄检已通过：基础三组26测试、99份正文只读QA；旧0080路径失败已复现并窄修，同一显式暂停态测试通过，另3项M5历史输入读取测试通过，不等于全部锁或文学接受。本轮SU219—239二十一份完整draft已交付，当前126完整draft／6263段；两个next-locals真正A已冻接收且包级组合安装已完成，PROJECT及必要M4后继仍待接续。允许本地提交及同一私有Drive目录的可恢复增量备份，禁止GitHub推送、扩大共享和公开。旧云端暂停与原主任务独占限制仅对本次dot接管被覆盖，局部hold及接受条件不变。继承有效 M1—M4、TP1—TP5，只完成既有局部修订与 M5；M6—M7未授权，效率研究仍暂停且不是前置。权限及文学规则见 [AGENTS](../../AGENTS.md)。
+更新：2026-10-28（Asia/Shanghai）。用户明确授权 dot 从私有 Drive 完整恢复并接管既有局部修订与 M5；真实主任务 `/root` 为唯一派工、正式组合、ID分配、写入及Git提交出口。本机原主任务与辅助继续暂停，不唤醒、不双写。已恢复 main `e237f01bb8ce60911514b29dbae5487f9e495177`（352提交、基线标签与3份历史LFS齐全）；接收窄检已通过：基础三组26测试、99份正文只读QA；旧0080路径失败已复现并窄修，同一显式暂停态测试通过，另3项M5历史输入读取测试通过，不等于全部锁或文学接受。本轮SU219—239二十一份完整draft已交付，当前144完整draft／7226段；两个next-locals真正A已冻接收且包级组合安装已完成，PROJECT真P/C/A及正式登记、snapshot和M3 gate已完成；必要M4后继仍待接续。允许本地提交及同一私有Drive目录的可恢复增量备份，禁止GitHub推送、扩大共享和公开。旧云端暂停与原主任务独占限制仅对本次dot接管被覆盖，局部hold及接受条件不变。继承有效 M1—M4、TP1—TP5，只完成既有局部修订与 M5；M6—M7未授权，效率研究仍暂停且不是前置。权限及文学规则见 [AGENTS](../../AGENTS.md)。
 
 施工内优化：普通修辞、已许可构件内的新组句不因找不到旧整句英语而增设名词审裁；仅真实新称名／源义缺口局部审理。技术集中供准确读者入口，文学作者不各建工具。
+准确字节交接：作者在交付时确认并冻结完整自核稿及SHA；root逐字节核合后安装，无字节变化不再要求作者重复安装cmp。只有实际修改或hash冲突才回请原作者确认。独立P/C/A及实际本职阅读不减，冻结原件不覆盖。
 
 用户进一步授权持续优化架构及施工／审查制度，必要时更新实际受影响的历史里程碑部分，以全书信、达、雅为目标，不把既有流程视为不可挑战；改进须有实际质量或交付依据，不虚报审读、接受及完成，不自动重开全部历史。
 
 ### 当前待办
 
-1. **next-locals 英语落地与必要 M4 后继优先。** [两包完整当前P](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/handoff/handoff.md)及[八新C](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/counter-review/counter-review.md)、[0080 C](../../data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.next-locals-20261025/counter-review/counter-review.md)已冻、无已发现必修；0080 C的JSON逐项接口已核接收。两包不同真实A已完成并冻接收：八新 `/root/adjudicate_next_locals_eight`（42输入／4输出）、0080 `/root/adjudicate_next_locals_0080`（47输入／5输出），分别见本范围 `adjudication/dot-20261028/`；均accepted、无必修。15 bindings／registry已按标准原子事务正式安装：20包／3379采用、0错误、2459警告，7份正式文件更新（6表＋registry），见[实际安装返回摘要](../../data/editorial/history/m5-local-successors-20261025/dot-next-locals-m3-install-20261028.json)。原P7741／7744与C/A0001—0004已登记；PROJECT及必要M4后继尚未完成，不把包安装冒作全阶段接受。
+1. **next-locals 英语落地与必要 M4 后继优先。** [两包完整当前P](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/handoff/handoff.md)及[八新C](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/counter-review/counter-review.md)、[0080 C](../../data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.next-locals-20261025/counter-review/counter-review.md)已冻、无已发现必修；0080 C的JSON逐项接口已核接收。两包不同真实A已完成并冻接收：八新 `/root/adjudicate_next_locals_eight`（42输入／4输出）、0080 `/root/adjudicate_next_locals_0080`（47输入／5输出），分别见本范围 `adjudication/dot-20261028/`；均accepted、无必修。15 bindings／registry已按标准原子事务正式安装：20包／3379采用、0错误、2459警告，7份正式文件更新（6表＋registry），见[实际安装返回摘要](../../data/editorial/history/m5-local-successors-20261025/dot-next-locals-m3-install-20261028.json)。原P7741／7744与C/A0001—0004已登记；PROJECT新三真实角色已冻、0005—0007收据已登记，snapshot 7DE1C622…/A0007与M3 gate实际完成；必要M4后继尚未完成。首轮记录器set序列化失败发生在登记后，只读preflight恢复后capture成功，未重登收据，见本域dot-next-locals-project-capture-recovery-20261028.json。
    - [八新A停点](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/adjudication/paused-reading.md)仅为已存实质审理，当时尚无正式A JSON／可读裁定／读域及双锁，本次已由上述新A闭合。旧停点仅保历史；本次新A各用真实身份完成本职实读，不继承旧“本人已读”。0080的新A同样已完成。
    - 未变文学不重裁；八项与199旧主名不双挂，九键／exact projection、原作者和后14真链及寂灭中文责任沿P的准确交接继承。NAME996旧proposed表示不回退现行approved／pinyin／Zhou Zihong。包级A及唯一组合安装已完成，接续PROJECT与必要M4后继，不以派单冒完成。
 
