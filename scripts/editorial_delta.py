@@ -7748,6 +7748,41 @@ def expand_exact_operations(factored: dict | str | bytes) -> list[dict]:
     return rows
 
 
+def read_evidence_selection(
+    root: Path, path: str, sha256: str, *, commit_oid: str | None = None,
+    line_1_based: int | None = None, pointer: str | None = None,
+) -> dict:
+    """Read one exact original or an exact excerpt, without copying a bundle.
+
+    The original file is verified before selection. A Git revision is explicit,
+    never HEAD or a fallback search. Selecting an excerpt neither changes the
+    locked original nor claims that its whole literary scope has been reviewed.
+    """
+    name = _relative(path).as_posix()
+    binding = [{"path": name, "storage_path": name, "sha256": sha256}]
+    view = (GitPinnedEditorialView(root, binding, commit_oid=commit_oid)
+            if commit_oid is not None else PinnedEditorialView(root, binding))
+    raw = view.read_bytes(name)
+    selected = raw
+    if line_1_based is not None:
+        lines = raw.splitlines()
+        if type(line_1_based) is not int or not 1 <= line_1_based <= len(lines):
+            raise EditorialDeltaError("evidence line must identify an existing one-based line")
+        selected = lines[line_1_based - 1]
+    if pointer is not None:
+        content = _json(selected)
+        if pointer != "":
+            for token in _tokens(pointer):
+                content = _member(content, token)
+    else:
+        content = selected.decode("utf-8-sig")
+    source = {"path": name, "sha256": _sha(raw)}
+    if commit_oid is not None:
+        source["commit"] = commit_oid
+    return {"source": source, "selection": {"line_1_based": line_1_based, "pointer": pointer},
+            "content": content}
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -7755,10 +7790,28 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--use-deltas", type=Path, action="append", default=[])
     parser.add_argument("--baseline-hashes", type=Path, help="JSON object mapping repository-relative targets to SHA256")
     parser.add_argument("--normalize-bundle", type=Path, help="Losslessly normalize a frozen bundle; no delta application or acceptance")
-    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--read-evidence", help="Read one repository-relative original without writing or granting acceptance")
+    parser.add_argument("--evidence-sha256", help="Exact original SHA256, required with --read-evidence")
+    parser.add_argument("--evidence-commit", help="Full immutable Git commit for the selected historical original")
+    parser.add_argument("--line", type=int, help="Read this one-based line of the verified original")
+    parser.add_argument("--json-pointer", help="Read this exact JSON value, optionally within --line; empty means the root")
     args = parser.parse_args(argv)
     try:
         root = args.root.resolve(strict=True)
+        if args.read_evidence is not None:
+            if args.output or args.field_deltas or args.use_deltas or args.baseline_hashes or args.normalize_bundle:
+                raise EditorialDeltaError("read-evidence cannot be combined with preparation or output options")
+            result = read_evidence_selection(
+                root, args.read_evidence, args.evidence_sha256,
+                commit_oid=args.evidence_commit, line_1_based=args.line, pointer=args.json_pointer,
+            )
+            print(json.dumps(result, ensure_ascii=False))
+            return 0
+        if any(value is not None for value in (args.evidence_sha256, args.evidence_commit, args.line, args.json_pointer)):
+            raise EditorialDeltaError("evidence selection options require --read-evidence")
+        if args.output is None:
+            raise EditorialDeltaError("preparation requires --output")
         if args.normalize_bundle:
             if args.field_deltas or args.use_deltas or args.baseline_hashes:
                 raise EditorialDeltaError("normalize-bundle cannot be combined with delta preparation options")

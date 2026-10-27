@@ -51,6 +51,7 @@ class CliParallelTests(unittest.TestCase):
             "禁止使用《仙逆》既有英译及小说平台目录；M3允许合格专业英文文献。\n\n"
             "### 本职小节\n\n子标题内容保留。"
         )
+        self.current_boundary = self.current_entry.split("\n\n### ", 1)[0]
         self.continuation.write_text("# Fixture\n前言历史不纳入。\n\n" + self.current_entry +
                                      "\n\n## 历史断点\n后续历史不纳入。\n", encoding="utf-8")
         for name, value in (("ROOT", self.root), ("OUTPUT_ROOT", self.tp),
@@ -247,27 +248,48 @@ class CliParallelTests(unittest.TestCase):
         self.login.assert_not_called()
         self.popen.assert_not_called()
 
-    def test_construction_embeds_only_the_exact_current_section(self):
-        self.assertEqual(cli.construction_entry(), self.current_entry)
+    def test_construction_embeds_exact_status_not_the_whole_current_section(self):
+        self.assertEqual(cli.construction_entry(), self.current_boundary)
         prompt = self.prompts("construction")[0]
         text = cli.job_prompt(self.args("construction"), prompt, self.construction / "job")
-        self.assertIn(self.current_entry, text)
-        self.assertEqual(text.count(self.current_entry), 1)
+        self.assertIn(self.current_boundary, text)
+        self.assertEqual(text.count(self.current_boundary), 1)
+        self.assertNotIn(self.current_entry, text)
         self.assertEqual(text.count("M4/TP5不启动"), 1)  # Boundary is inherited, not duplicated.
-        self.assertIn("### 本职小节", text)
-        self.assertIn("无需重读整页或主任务接续记录", text)
+        self.assertNotIn("### 本职小节", text)
+        self.assertNotIn("子标题内容保留", text)
+        self.assertIn("不默认读取整页、其他角色待办或历史流水", text)
         self.assertIn("禁止使用《仙逆》既有英译及小说平台目录；M3允许合格专业英文文献", text)
         self.assertNotIn("前言历史不纳入", text)
         self.assertNotIn("后续历史不纳入", text)
         self.assertNotIn("## 历史断点", text)
         self.assertTrue(text.endswith(prompt.read_text(encoding="utf-8")))
-        # A current section at EOF is also valid, including its nested headings.
+        # The leading status is unchanged at EOF; nested details remain scoped inputs.
         self.continuation.write_text(self.current_entry, encoding="utf-8")
-        self.assertEqual(cli.construction_entry(), self.current_entry)
+        self.assertEqual(cli.construction_entry(), self.current_boundary)
+
+    def test_pause_boundary_and_local_hold_survive_lightweight_prompt(self):
+        status = "## 当前执行入口\n\n当前安全暂停；须用户明确恢复；M6—M7未授权。"
+        self.continuation.write_text(status + "\n\n### 其他角色\n不得群发的全池待办。\n",
+                                     encoding="utf-8")
+        prompt = self.prompts("construction")[0]
+        assigned = "本职只核SU219；输入 data/editorial/exact-P.json SHA fixture-v2；当地hold未解除。"
+        prompt.write_text(assigned, encoding="utf-8")
+        text = cli.job_prompt(self.args("construction"), prompt, self.construction / "job")
+        self.assertIn(status, text)
+        self.assertIn("派工不解除现行暂停或局部hold，不自动恢复施工", text)
+        self.assertIn("主任务唯一派工及正式写入，最多16名辅助", text)
+        self.assertIn("P→C→A保留三个真实不同任务身份", text)
+        self.assertNotIn("不得群发的全池待办", text)
+        self.assertTrue(text.endswith(assigned))
+        # This is a prompt test, not an authorization or production invocation.
+        self.login.assert_not_called()
+        self.popen.assert_not_called()
 
     def test_missing_or_duplicate_current_heading_rejected_before_dry_run_or_execute(self):
         invalid = ("# No current section\n", "### 当前执行入口\n",
-                   "## 当前执行入口（旧版）\n", self.current_entry + "\n## 当前执行入口\n重复。\n")
+                   "## 当前执行入口（旧版）\n", "## 当前执行入口\n\n### 当前待办\n缺少状态。\n",
+                   self.current_entry + "\n## 当前执行入口\n重复。\n")
         for source in invalid:
             self.continuation.write_text(source, encoding="utf-8")
             for execute in (False, True):
@@ -281,7 +303,7 @@ class CliParallelTests(unittest.TestCase):
     def test_construction_allows_only_own_unsubmitted_unfrozen_draft_edits(self):
         prompt = self.prompts("construction")[0]
         text = cli.job_prompt(self.args("construction"), prompt, self.construction / "job")
-        prefix = text.split("【宿主摘入的现行入口】", 1)[0]
+        prefix = text.split("【当前状态／权限边界】", 1)[0]
         self.assertIn("允许修改本job中本人尚未交审且未冻结的草稿", prefix)
         self.assertIn("输入、他人稿、已交审稿和已冻结稿不得改写", prefix)
         self.assertIn("prompt.txt、request.json及其.tmp、stdout.jsonl、stderr.log、result.md由宿主维护，禁止改写", prefix)
@@ -289,9 +311,17 @@ class CliParallelTests(unittest.TestCase):
         tp_text = cli.job_prompt(self.args(), self.prompts()[0], self.tp / "job")
         self.assertIn("主任务另行受控整理；不得覆盖已有文件", tp_text)
         self.assertNotIn("允许修改本job中本人", tp_text)
-        lifecycle = "本轮按锁定版本交接；正式接收前由主任务归位必要证据，完成不自动接受。"
+        lifecycle = "首次冻结、交审前使用现有领域原件及准确引用"
         self.assertIn(lifecycle, prefix)
         self.assertIn(lifecycle, tp_text)
+        for generated in (prefix, tp_text):
+            self.assertIn("未获领域位置时先交未冻结稿", generated)
+            self.assertIn("不先锁临时地址", generated)
+            self.assertIn("完成不自动接受", generated)
+            self.assertNotIn("正式接收前由主任务归位必要证据", generated)
+        self.assertIn("职责范围、完整处置、独立新增判断和未决", prefix)
+        self.assertIn("未变正文、旧P/C/A意见及整表引用已存准确原件", prefix)
+        self.assertIn("仍按本职完整读有效锁链及相关实际用法", prefix)
         self.login.assert_not_called()
         self.popen.assert_not_called()
 
@@ -324,11 +354,13 @@ class CliParallelTests(unittest.TestCase):
         with mock.patch.object(cli, "ROOT", real_root):
             current = cli.construction_entry()
         self.assertIn("安全暂停", current)
-        self.assertIn("最多16", current)
-        self.assertIn("P→C→A", current)
+        self.assertIn("须明确恢复后才继续", current)
+        self.assertIn("M6—M7未授权", current)
+        self.assertNotIn("### 当前待办", current)
+        self.assertNotIn("### 角色与输入", current)
         self.assertNotIn("18:53核准各pid", current)
         self.assertNotIn("### 暂停前施工记录", current)
-        self.assertLess(len(current.encode("utf-8")), 12000)
+        self.assertLess(len(current.encode("utf-8")), 2000)
 
     def test_domain_prompt_is_read_without_restoring_build_or_launching(self):
         from scripts import project_paths

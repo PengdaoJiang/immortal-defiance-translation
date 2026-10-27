@@ -9501,12 +9501,18 @@ def _m3_locked_package_predecessor_context(
             or confirmation.get("context_policy") != producer_receipt.get("context_policy")
             or confirmation.get("context_policy") not in {"full-context", "isolated-context", "blind-review"}):
         raise PipelineError("current package P confirmation identity/context differs from its receipt")
+    # The receipt's role directory is the bounded home of its retained originals;
+    # an old build address remains provenance, never an alternate live root.
+    producer_path = ROOT / producer_receipt["output_path"]
+    role_owner = (producer_path.with_name(producer_path.name.removesuffix(".producer.json"))
+                  / producer_path.name if producer_path.name.endswith(".producer.json") else producer_path)
     if "exact_unsigned_input_path" in confirmation or "exact_unsigned_input_sha256" in confirmation:
-        unsigned_path = _m2_locked_reference({
+        _, unsigned_raw = _m3_selected_domain_evidence({
             "path": confirmation.get("exact_unsigned_input_path"),
             "sha256": confirmation.get("exact_unsigned_input_sha256"),
-        })
-        unsigned = load_json(unsigned_path)
+        }, attachments=producer.get("attachments", ()), owner_path=role_owner,
+            evidence_commit_oid=m3_evidence_commit_oid)
+        unsigned = json.loads(unsigned_raw)
         def payload(value: Any) -> dict[str, Any]:
             if not isinstance(value, dict):
                 raise PipelineError("confirmed unsigned package P must be an object")
@@ -9525,9 +9531,10 @@ def _m3_locked_package_predecessor_context(
         # This layout is itself signed by the actual accepted current P/C/A,
         # not an unsigned mechanical draft or a non-empty-text authorization.
         reference = confirmation.get("statement")
-        statement_path = _m2_locked_reference({key: reference.get(key) for key in ("path", "sha256")}
-            if isinstance(reference, dict) else reference)
-        if not statement_path.read_text(encoding="utf-8").strip():
+        _, statement_raw = _m3_selected_domain_evidence(reference,
+            attachments=producer.get("attachments", ()), owner_path=role_owner,
+            evidence_commit_oid=m3_evidence_commit_oid)
+        if not statement_raw.decode("utf-8").strip():
             raise PipelineError("current P statement must remain readable")
         actual = load_json(_m2_locked_reference({"path": producer_receipt.get("output_path"),
             "sha256": producer_receipt.get("output_sha256")}))
@@ -9540,7 +9547,8 @@ def _m3_locked_package_predecessor_context(
         if (not chain.get("valid") or receipts["by_id"].get(c, {}).get("review_of_receipt_id")
                 != producer_receipt.get("receipt_id")):
             raise PipelineError("current statement requires this exact actual accepted M3 P/C/A")
-        manifest = _m3_locked_input_manifest(producer, producer_receipt, producer["batch_id"])
+        manifest = _m3_locked_input_manifest(producer, producer_receipt, producer["batch_id"],
+            m3_evidence_commit_oid=m3_evidence_commit_oid)
         current_m2 = producer.get("final_binding_and_inheritance", {}).get("current_M2_snapshot", {})
         snapshot_ref = {key: current_m2.get(key) for key in ("path", "sha256")}
         try:
@@ -13125,6 +13133,7 @@ def _m2_accepted_successor_evidence(
 
 def _m3_locked_input_manifest(
     producer: dict[str, Any], producer_receipt: dict[str, str], batch_id: str,
+    *, m3_evidence_commit_oid: str | None = None,
 ) -> dict[str, Any]:
     """Read the P's exact canonical input across its existing locked layouts."""
     digest = producer_receipt.get("input_sha256")
@@ -13144,12 +13153,19 @@ def _m3_locked_input_manifest(
     references.extend((ref, False) for ref in producer.get("attachments", [])
         if isinstance(ref, dict) and isinstance(ref.get("formal_target_path"), str)
         and Path(ref["formal_target_path"]).name == "input-manifest.json")
+    producer_path = ROOT / producer_receipt["output_path"]
+    role_owner = (producer_path.with_name(producer_path.name.removesuffix(".producer.json"))
+                  / producer_path.name if producer_path.name.endswith(".producer.json") else producer_path)
     matches = {}
     for ref, explicit in references:
         logical = ref.get("formal_target_path") or ref.get("path")
         raw_sha = ref.get("raw_sha256", ref.get("sha256"))
-        path = _m2_locked_reference({"path": logical, "sha256": raw_sha})
-        manifest = load_json(path)
+        _, manifest_raw = _m3_selected_domain_evidence(
+            {"path": logical, "sha256": raw_sha,
+             **({"bytes": ref["bytes"]} if "bytes" in ref else {})},
+            attachments=producer.get("attachments", ()), owner_path=role_owner,
+            evidence_commit_oid=m3_evidence_commit_oid)
+        manifest = json.loads(manifest_raw)
         actual = canonical_payload_sha256(manifest)
         declared = ref.get("canonical_sha256", ref.get("canonical_payload_sha256", digest))
         if explicit and (actual != digest or declared != digest):

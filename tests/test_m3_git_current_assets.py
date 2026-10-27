@@ -211,6 +211,121 @@ class M3GitRefreshCliTests(unittest.TestCase):
 @unittest.skipUnless(os.environ.get("IMMORTAL_CURRENT_READ_INTEGRATION") == "1",
                      "opt-in read-only current project evidence check")
 class CurrentM3GitStorageIntegration(unittest.TestCase):
+    @staticmethod
+    def duplicate_carrier_selection():
+        """Bounded test inputs, not a runtime relocation/compatibility table."""
+        root = Path(p.ROOT).resolve()
+        with (root / "data/nomenclature/dossiers.tsv").open(encoding="utf-8-sig", newline="") as handle:
+            paths = sorted({row["dossier_path"] for row in csv.DictReader(handle, delimiter="\t")
+                            if row["stage"] == "M3" and row["status"] == "accepted"})
+        producers = [json.loads((root / name).read_text(encoding="utf-8-sig")) for name in paths]
+        selected = {}
+        def select(value, locks):
+            if isinstance(value, str) and value in locks:
+                selected[value] = locks[value]
+            elif isinstance(value, dict):
+                for child in value.values():
+                    select(child, locks)
+            elif isinstance(value, list):
+                for child in value:
+                    select(child, locks)
+        for producer in producers:
+            locks = {ref["formal_target_path"]: ref for ref in producer["attachments"]
+                     if "formal_target_path" in ref}
+            for item in producer["item_records"]:
+                select(item["actual_uses"], locks)
+        base = "data/nomenclature/batches/attempts/"
+        keepers = [base + name for name in (
+            "M3-N2N4-20261011-0078.final-20261013/shared-additional-source-records.jsonl",
+            "M3-N2N4-20261011-0078.final-20261013/shared-package-bounded-records.jsonl",
+            "M3-N2N4-20261011-0079.final-20261013/shared-package-bounded-records.jsonl",
+            "M3-N2N4-20261011-MEASURES.final-m2-20261015/current-map-overrides.jsonl",
+            "M3-N2N4-20261011-MEASURES.final-20261013/current-source-bindings-and-limits.json",
+        )]
+        candidates = {}
+        for retained in keepers:
+            for name, lock in selected.items():
+                if name != retained and lock["sha256"] == selected[retained]["sha256"]:
+                    candidates[name] = {"bytes": lock["bytes"], "sha256": lock["sha256"],
+                                        "retained_identical_copy": retained}
+        cultural = base + ("M3-N2N4-20261011-PLACES.cultural-20261022/current-assets/"
+                           "M3-N2N4-20261011-PLACES.final-20261013/exact-P-scope-handoffs.jsonl")
+        candidates[cultural] = {"bytes": selected[cultural]["bytes"],
+                               "sha256": selected[cultural]["sha256"],
+                               "retained_current_successor": base + "M5-local-naming-20261022/PLACES-exact-P-scope-handoffs.jsonl"}
+        return producers, selected, candidates
+
+    def test_35_duplicate_carriers_use_242_from_current_P_and_paused_SU215_locks(self):
+        root = Path(p.ROOT).resolve()
+        revision = "242df26b1efe6139c420bf3d34b7f1e602ccaccb"
+        producers, selected, candidates = self.duplicate_carrier_selection()
+        self.assertEqual((len(producers), len(selected), len(candidates)), (19, 151, 35))
+        self.assertEqual(sum(ref["bytes"] for ref in candidates.values()), 13005353)
+        view = editorial.GitPinnedEditorialView(root, [
+            {"path": name, "storage_path": name, "sha256": ref["sha256"]}
+            for name, ref in candidates.items()
+        ], commit_oid=revision)
+        for name, ref in candidates.items():
+            raw = view.read_bytes(name)
+            self.assertEqual(len(raw), ref["bytes"])
+            if (root / name).is_file():
+                self.assertEqual(raw, (root / name).read_bytes())
+            if "retained_identical_copy" in ref:
+                self.assertEqual(raw, (root / ref["retained_identical_copy"]).read_bytes())
+        view.verify()
+        def arguments(producer):
+            records = producer["item_records"]
+            return dict(item_ids=[row["item_id"] for row in records],
+                item_subjects={row["item_id"]: row["item_subject_sha256"] for row in records},
+                m2_item_subjects={row["item_id"]: row["m2_item_subject_sha256"] for row in records},
+                renderings_by_item={row["item_id"]: [{"status": "approved", "rendering_id": row["selected_rendering_id"]}] for row in records},
+                precedents_by_item={row["item_id"]: [] for row in records}, source_metadata={},
+                m3_evidence_commit_oid=revision)
+        expected = [p._m3_inherited_scope_metadata(producer, **arguments(producer)) for producer in producers]
+        absolute = {root / name for name in candidates}
+        native_is_file, pinned_read = Path.is_file, editorial.GitPinnedEditorialView._read_bound
+        observed = set()
+        def is_file(path):
+            return False if Path(path) in absolute else native_is_file(path)
+        def read_git(bound, name):
+            self.assertEqual(bound._commit_oid, revision)
+            observed.add(name)
+            return pinned_read(bound, name)
+        with mock.patch.object(Path, "is_file", is_file), \
+             mock.patch.object(editorial.GitPinnedEditorialView, "_read_bound", read_git), \
+             _deny_physical_reads(absolute) as physical:
+            actual = [p._m3_inherited_scope_metadata(producer, **arguments(producer)) for producer in producers]
+            self.assertEqual(physical, [])
+        self.assertEqual(actual, expected)
+        self.assertEqual(observed, set(candidates))
+
+        cultural = next(name for name, ref in candidates.items() if "retained_current_successor" in ref)
+        successor = candidates[cultural]["retained_current_successor"]
+        old_rows = {row["item_id"]: row for row in map(json.loads, view.read_bytes(cultural).decode("utf-8-sig").splitlines())}
+        new_rows = {row["item_id"]: row for row in map(json.loads, (root / successor).read_text(encoding="utf-8-sig").splitlines())}
+        self.assertEqual(set(old_rows), set(new_rows))
+        self.assertEqual({key for key in old_rows if old_rows[key] != new_rows[key]}, {"NOM-002791", "NOM-002792"})
+        places = next(producer for producer in producers if any(
+            row["actual_uses"].get("exact_scope_handoff_asset") == successor for row in producer["item_records"]))
+        self.assertEqual({row["item_id"] for row in places["item_records"]
+                          if row["actual_uses"].get("exact_scope_handoff_asset") == successor}, {"NOM-002791", "NOM-002792"})
+        locks = (
+            "data/editorial/m5/local-20261025/su215-local-chinese/original-evidence/m4-bilingual-counter-20261018/input-locks.json",
+            "data/editorial/m5/local-20261025/su213-215-draft/original-evidence/m3-final-four-repairs-c-20261018/input-locks-SU215.json",
+        )
+        before = {name: (root / name).read_bytes() for name in locks}
+        with _deny_physical_reads(absolute) as physical:
+            for name, raw in before.items():
+                refs = [ref for ref in governance.handoff_file_refs(json.loads(raw), kind="inputs")
+                        if ref["path"] == cultural]
+                self.assertEqual(len(refs), 1, name)
+                report = governance.verify_handoff_files(
+                    {"inputs": refs}, kind="inputs", workspace_root=root, byte_reader=view.read_bytes)
+                self.assertEqual(report, {"kind": "inputs", "checked_files": 1})
+            view.verify()
+            self.assertEqual(physical, [])
+        self.assertEqual(before, {name: (root / name).read_bytes() for name in locks})
+
     def test_current_0080_actual_prior_P_retains_280_records_through_exact_git(self):
         root = Path(p.ROOT).resolve()
         revision = "242df26b1efe6139c420bf3d34b7f1e602ccaccb"

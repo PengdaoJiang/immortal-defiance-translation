@@ -54,6 +54,8 @@ Retained historical locked records preserve their exact bytes and provenance. Le
 
 A downstream author consumes the accepted conclusions and complete relevant usage conditions, not a fresh adjudication of the upstream chain. Reception checks exact versions and responsibility links; counter-review and adjudication examine their assigned effective locked work and actual changes. ID allocation, formatting and inheritance preparation belong to mechanical support using existing tools, not to each literary role rebuilding that machinery. Literary authors still confirm their exact outputs.
 
+Keep each exact original once and record each role's own scope, complete dispositions, new reasoning and unresolved qualifications. An exact reference to an existing original (including its immutable Git version when historical) carries unchanged text and previous judgments; a new output need not embed a whole upstream P/C/A, table or expanded chain again. Existing locked originals are not compacted in place. A selected line or JSON value is a reading view of that original, not a new literary artifact or evidence that the reader completed the whole assigned scope. This changes storage and delivery, not independent editorial responsibility.
+
 Every producer dossier declares exactly one uppercase SHA-256 named `subject_sha256`:
 
 - Markdown: one standalone line `subject_sha256: HASH` (backticks around `HASH` are allowed).

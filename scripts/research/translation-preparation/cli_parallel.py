@@ -84,6 +84,7 @@ def command(args, job):
 
 
 def construction_entry():
+    """Pass the entry's leading status/pause block, not every role's backlog."""
     path = ROOT / "docs/workflow/continuation-20260919.md"
     lines = path.read_text(encoding="utf-8-sig").splitlines(keepends=True)
     heading = "## 当前执行入口"
@@ -91,7 +92,10 @@ def construction_entry():
     if len(starts) != 1:
         raise ValueError(f"{path}: expected exactly one {heading!r}; found {len(starts)}")
     start = starts[0]
-    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    end = next((i for i in range(start + 1, len(lines))
+                if lines[i].startswith(("## ", "### "))), len(lines))
+    if not any(line.strip() for line in lines[start + 1:end]):
+        raise ValueError(f"{path}: current status/pause boundary must precede task subsections")
     return "".join(lines[start:end]).rstrip()
 
 
@@ -102,14 +106,21 @@ def job_prompt(args, prompt_path, job):
             entry = construction_entry()
         prefix = (
             f"先读并遵守 {ROOT / 'AGENTS.md'}；本任务已完整读过且同版的不重复全文读取，更新时核差异及相关条款。"
-            f"下方摘入 {ROOT / 'docs/workflow/continuation-20260919.md'} 的“当前执行入口”，无需重读整页或主任务接续记录；"
-            "其中相对链接按该页目录解析。只执行末尾本份任务，按其明确输入和受审版本直达材料。\n"
+            f"下方只摘入 {ROOT / 'docs/workflow/continuation-20260919.md'} 的现行状态／暂停边界，"
+            "其中相对链接按该页目录解析；不默认读取整页、其他角色待办或历史流水。"
+            "只执行末尾本份任务，按其明确范围、准确输入版本及局部hold直达原件；"
+            "输入或授权不明确时报告缺口，不自行扩大读取或施工。派工不解除现行暂停或局部hold，不自动恢复施工。\n"
+            "主任务唯一派工及正式写入，最多16名辅助；辅助不派生、不互投prompt、不创建自动化。"
+            "P→C→A保留三个真实不同任务身份，机械准备不赋予文学作者或审裁身份。\n"
             f"产物只写当前job目录 {job}；允许修改本job中本人尚未交审且未冻结的草稿。"
             "输入、他人稿、已交审稿和已冻结稿不得改写。"
             "prompt.txt、request.json及其.tmp、stdout.jsonl、stderr.log、result.md由宿主维护，禁止改写。\n"
             "不要用owner或继承环境ID代签；宿主只从thread.started记录本次真实身份。\n"
-            "本轮按锁定版本交接；正式接收前由主任务归位必要证据，完成不自动接受。\n\n"
-            f"【宿主摘入的现行入口】\n{entry}\n\n【本份短任务】\n"
+            "首次冻结、交审前使用现有领域原件及准确引用；build可起草，但未获领域位置时先交未冻结稿，"
+            "由主任务归位、原作者确认后再冻结，不先锁临时地址。完成不自动接受。\n"
+            "本次保留职责范围、完整处置、独立新增判断和未决；未变正文、旧P/C/A意见及整表引用已存准确原件，"
+            "不逐层重嵌或另造全链展开副本。引用不代替实际阅读与审裁：仍按本职完整读有效锁链及相关实际用法。\n\n"
+            f"【当前状态／权限边界】\n{entry}\n\n【本份短任务】\n"
         )
     else:
         prefix = (
@@ -122,7 +133,10 @@ def job_prompt(args, prompt_path, job):
             "不要把owner或继承的环境ID当成自身身份；真实任务ID由宿主从thread.started事件记录。"
             "这是职责约束，不是全权限下的沙箱保证。允许为职责内查证读取其他已授权中文输入。"
             "不要发布、上传、推送、改全机/项目配置、创建或使用独立API key、购买额度或消费重置券。\n"
-            "本轮按锁定版本交接；正式接收前由主任务归位必要证据，完成不自动接受。\n"
+            "首次冻结、交审前使用现有领域原件及准确引用；build可起草，但未获领域位置时先交未冻结稿，"
+            "由主任务归位、原作者确认后再冻结，不先锁临时地址。完成不自动接受。\n"
+            "保留本次职责范围、完整处置、独立新增判断和未决；未变正文及旧意见引用已存准确原件，"
+            "不机械重嵌整份P/C/旧A或整表，引用不减少应读应审范围。\n"
             "只有确实展示并阅读的原文才可计为实读；截断须补齐，缺证如实保留，不用退出码代替文学核查。\n\n"
         )
     return prefix + prompt_path.read_text(encoding="utf-8-sig")
@@ -278,7 +292,7 @@ def main():
             ap.error(f"prompts must be explicit {args.workflow} input files")
     if args.workflow == "construction":
         try:
-            # Freeze the exact current section once, before dry-run or any login/job creation.
+            # Freeze the leading current status/pause block before login or job creation.
             args.construction_entry = construction_entry()
         except (OSError, ValueError) as exc:
             ap.error(str(exc))
