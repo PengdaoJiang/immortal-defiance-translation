@@ -6,6 +6,7 @@ version and original signed identity. It never searches for another source.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import io
 import json
@@ -21,6 +22,12 @@ except ImportError:
 
 SCHEMA = "exact-jsonl-record-versions/v1"
 PROFILES = ("raw", "default-space", "compact")
+ROW_SCHEMA = "exact-jsonl-row-templates/v1"
+# Lexical, not semantic: original escaping, numeric spelling and whitespace
+# survive. Short scalars stay inline; only profitable long complete strings
+# enter the local one-hop dictionary.
+_SCALAR = re.compile(r'"(?:[^"\\\x00-\x1f]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?|true|false|null')
+_COLON = re.compile(r"\s*:")
 
 
 class RecordVersionError(ValueError):
@@ -104,6 +111,17 @@ def _identity(ref):
     _integer(ref["records"])
 
 
+def _source_identity(ref):
+    _fields(ref, ("path", "sha256", "bytes", "records"), ("representation",))
+    _identity(ref)
+    if "representation" in ref:
+        representation = ref["representation"]
+        _fields(representation, ("path", "sha256", "bytes"))
+        _identity({**representation, "records": 0})
+        if representation["path"] == ref["path"]:
+            raise RecordVersionError("representation cannot replace its original address")
+
+
 def _check(raw: bytes, ref):
     if len(raw) != ref["bytes"] or _sha(raw) != ref["sha256"].upper():
         raise RecordVersionError("signed original bytes differ")
@@ -130,6 +148,143 @@ def _rows(raw: bytes, count: int) -> list[bytes]:
     return rows
 
 
+def _compact_json(value) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def _row_parts(raw: bytes):
+    text = raw.decode("utf-8")
+    _json(raw)  # A row is one JSON value, not arbitrary macro source text.
+    pieces, values, start = [], [], 0
+    for token in _SCALAR.finditer(text):
+        value = token.group()
+        if value.startswith('"') and _COLON.match(text, token.end()):
+            continue  # Object keys and all their punctuation remain in template.
+        pieces.append(text[start:token.start()])
+        values.append(value)
+        start = token.end()
+    pieces.append(text[start:])
+    return tuple(pieces), values
+
+
+def _encode_rows(raw: bytes) -> bytes:
+    """One file-local row template and long-string dictionary, never a DAG."""
+    parsed = []
+    templates, words = Counter(), Counter()
+    for line in io.BytesIO(raw):
+        try:
+            template, values = _row_parts(line)
+        except (UnicodeError, RecordVersionError):
+            # Rare nonstandard raw rows retain their exact text, not a guessed
+            # serialization profile. UTF-8 is required by this readable codec.
+            parsed.append(line.decode("utf-8"))
+            continue
+        parsed.append((template, values))
+        templates[template] += 1
+        words.update(value for value in values
+                     if value.startswith('"') and len(value.encode("utf-8")) >= 64)
+    # IDs are positional, local, one-hop references. No scalar hashes or
+    # reference-to-reference entries; short words and numbers remain inline.
+    dictionary = [value for value, count in words.items()
+                  if count >= 2 and (count - 1) * len(_compact_json(value).encode("utf-8")) > count * 12 + 2]
+    word_ids = {value: index for index, value in enumerate(dictionary)}
+    selected = [template for template, count in templates.items()
+                if count >= 2 and (count - 1) * len(_compact_json(template).encode("utf-8")) > count * 12 + 2]
+    template_ids = {template: index for index, template in enumerate(selected)}
+    header = {"schema": ROW_SCHEMA, "templates": selected, "dictionary": dictionary}
+    result = [(_compact_json(header) + "\n").encode("utf-8")]
+    for row in parsed:
+        if isinstance(row, str):
+            encoded = row
+        else:
+            template, values = row
+            literal = "".join(part + value for part, value in zip(template, values)) + template[-1]
+            # Irregular one-off rows may still share long sources/rules. Their
+            # literal structure stays inline instead of creating a template node.
+            encoded = [template_ids.get(template, template), [word_ids.get(value, value) for value in values]]
+            if len(_compact_json(encoded).encode("utf-8")) >= len(_compact_json(literal).encode("utf-8")):
+                encoded = literal
+        result.append((_compact_json(encoded) + "\n").encode("utf-8"))
+    return b"".join(result)
+
+
+def _decode_rows(raw: bytes, ref) -> bytes:
+    stream = io.BytesIO(raw)
+    header = _json(stream.readline())
+    _fields(header, ("schema", "templates", "dictionary"))
+    if header["schema"] != ROW_SCHEMA:
+        raise RecordVersionError("unsupported row representation")
+    templates, dictionary = header["templates"], header["dictionary"]
+    if not isinstance(templates, list) or not isinstance(dictionary, list):
+        raise RecordVersionError("invalid row template or dictionary list")
+    for template in templates:
+        if (not isinstance(template, list) or not template
+                or any(not isinstance(piece, str) for piece in template)):
+            raise RecordVersionError("invalid literal row template")
+    if len({tuple(template) for template in templates}) != len(templates):
+        raise RecordVersionError("duplicate row template")
+    for value in dictionary:
+        if (not isinstance(value, str) or not value.startswith('"')
+                or len(value.encode("utf-8")) < 64 or not _SCALAR.fullmatch(value)):
+            raise RecordVersionError("dictionary requires a long complete literal string")
+    if len(set(dictionary)) != len(dictionary):
+        raise RecordVersionError("duplicate dictionary literal")
+    result = bytearray()
+    count = 0
+    for line in stream:
+        row = _json(line)
+        if isinstance(row, str):
+            rendered = row
+        else:
+            if not isinstance(row, list) or len(row) != 2 or not isinstance(row[1], list):
+                raise RecordVersionError("invalid represented row")
+            if isinstance(row[0], list):
+                template = row[0]
+                if not template or any(not isinstance(piece, str) for piece in template):
+                    raise RecordVersionError("invalid inline literal row template")
+            else:
+                index = _integer(row[0])
+                if index >= len(templates):
+                    raise RecordVersionError("row template reference out of bounds")
+                template = templates[index]
+            values = row[1]
+            if len(values) != len(template) - 1:
+                raise RecordVersionError("row template value count differs")
+            rendered_values = []
+            for value in values:
+                if type(value) is int:
+                    if value < 0 or value >= len(dictionary):
+                        raise RecordVersionError("dictionary reference out of bounds")
+                    value = dictionary[value]
+                elif not isinstance(value, str) or not _SCALAR.fullmatch(value):
+                    raise RecordVersionError("row value must be an exact literal or one-hop reference")
+                rendered_values.append(value)
+            rendered = "".join(part + value for part, value in zip(template, rendered_values)) + template[-1]
+        encoded = rendered.encode("utf-8")
+        if len(list(io.BytesIO(encoded))) != 1:
+            raise RecordVersionError("represented row must be exactly one original line")
+        result.extend(encoded)
+        count += 1
+        if len(result) > ref["bytes"] or count > ref["records"]:
+            raise RecordVersionError("represented source exceeds signed size")
+    output = bytes(result)
+    if count != ref["records"]:
+        raise RecordVersionError("represented record count differs")
+    _check(output, ref)
+    return output
+
+
+def _read_source(root: Path, ref) -> bytes:
+    if "representation" not in ref:
+        return _read(root, ref)
+    original = _path(root, ref["path"])
+    if original.exists():
+        _read(root, ref)  # Never hide drift of a still-present original.
+    elif (scope := editorial._ACTIVE_READ_SCOPE.get()) is not None:
+        scope.register_absent(root, ref["path"])
+    return _decode_rows(_read(root, ref["representation"]), ref)
+
+
 def _render(raw: bytes, profile: str) -> bytes:
     if profile == "raw":
         return raw
@@ -143,8 +298,7 @@ def _validate(bundle):
     _fields(bundle, ("schema", "base", "versions"))
     if bundle["schema"] != SCHEMA:
         raise RecordVersionError("unsupported record bundle schema")
-    _fields(bundle["base"], ("path", "sha256", "bytes", "records"))
-    _identity(bundle["base"])
+    _source_identity(bundle["base"])
     if not isinstance(bundle["versions"], list) or not bundle["versions"]:
         raise RecordVersionError("explicit versions required")
     ids, sources = set(), set()
@@ -159,8 +313,7 @@ def _validate(bundle):
         ids.add(ident)
         sources.add(version["source_path"])
         if "delta" in version:
-            _fields(version["delta"], ("path", "sha256", "bytes", "records"))
-            _identity(version["delta"])
+            _source_identity(version["delta"])
         if not isinstance(version["operations"], list):
             raise RecordVersionError("operations must be a list")
         count = 0
@@ -234,8 +387,10 @@ def read_record_bundle(root, bundle_path, version_id, expected_path, expected_sh
     original = _path(root, expected_path)
     if original.exists():
         _read(root, {"path": expected_path, "sha256": version["sha256"], "bytes": version["bytes"]})
-    base_raw = _read(root, bundle["base"])
-    delta_raw = _read(root, version["delta"]) if "delta" in version else b""
+    elif (scope := editorial._ACTIVE_READ_SCOPE.get()) is not None:
+        scope.register_absent(root, expected_path)
+    base_raw = _read_source(root, bundle["base"])
+    delta_raw = _read_source(root, version["delta"]) if "delta" in version else b""
     return _reconstruct(bundle, version, base_raw, delta_raw)
 
 
@@ -336,15 +491,84 @@ def build_record_bundle(root, bundle_path, versions, output_root, *, base_versio
             "exact_versions_verified": list(versions), "candidate_files": list(artifacts)}
 
 
+def build_record_representation(root, bundle_path, output_root):
+    """Stage smaller base/delta representations for one explicit existing bundle.
+
+    All original identities and version operations stay unchanged. This only
+    writes candidates outside the checkout and never installs or removes data.
+    """
+    root = _root(root)
+    bundle_path = _relative(bundle_path)
+    header = _path(root, bundle_path).read_bytes()
+    header = _read(root, {"path": bundle_path, "sha256": _sha(header), "bytes": len(header)})
+    bundle = _json(header)
+    _validate(bundle)
+    sources = [("base", bundle["base"])] + [
+        (f"{version['id']}.changed", version["delta"])
+        for version in bundle["versions"] if "delta" in version]
+    source_bytes, artifacts, reports = {}, {}, []
+    for label, ref in sources:
+        raw = _read_source(root, ref)
+        source_bytes[ref["path"]] = raw
+        representation = _encode_rows(raw)
+        if _decode_rows(representation, ref) != raw:
+            raise RecordVersionError("row representation is not byte-exact")
+        existing_bytes = ref.get("representation", ref)["bytes"]
+        if len(representation) >= existing_bytes:
+            reports.append({"path": ref["path"], "original_bytes": len(raw),
+                            "stored_bytes": existing_bytes, "changed": False})
+            continue
+        name = str(PurePosixPath(bundle_path).parent / f"{label}.rows.jsonl")
+        if name == ref["path"]:
+            raise RecordVersionError("candidate overlaps an original")
+        artifacts[name] = representation
+        ref["representation"] = {"path": name, "sha256": _sha(representation), "bytes": len(representation)}
+        reports.append({"path": ref["path"], "original_bytes": len(raw),
+                        "previous_stored_bytes": existing_bytes, "stored_bytes": len(representation), "changed": True})
+    _validate(bundle)
+    for version in bundle["versions"]:
+        _reconstruct(bundle, version, source_bytes[bundle["base"]["path"]],
+                     source_bytes[version["delta"]["path"]] if "delta" in version else b"")
+    artifacts[bundle_path] = (json.dumps(bundle, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    output = Path(output_root).absolute()
+    if output.resolve().is_relative_to(root):
+        raise RecordVersionError("candidate output must be outside the checkout")
+    for component in (output, *output.parents):
+        if _linked(component):
+            raise RecordVersionError("symlink/reparse output is not permitted")
+    output.mkdir(parents=True, exist_ok=True)
+    output = _root(output)
+    destinations = {name: _path(output, name) for name in artifacts}
+    if set(artifacts) & {ref["path"] for _, ref in sources}:
+        raise RecordVersionError("candidate overlaps an original")
+    if any(path.exists() for path in destinations.values()):
+        raise RecordVersionError("candidate output already exists; refusing overwrite")
+    for name, raw in artifacts.items():
+        path = destinations[name]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as handle:
+            handle.write(raw)
+    return {"bundle_path": bundle_path, "output_root": str(output), "sources": reports,
+            "previous_bundle_bytes": len(header), "candidate_bundle_bytes": len(artifacts[bundle_path]),
+            "candidate_files": list(artifacts), "exact_versions_verified": [v["id"] for v in bundle["versions"]]}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("build",))
+    parser.add_argument("command", choices=("build", "represent"))
     parser.add_argument("--root", required=True)
     parser.add_argument("--bundle-path", required=True)
     parser.add_argument("--output-root", required=True)
-    parser.add_argument("--version", action="append", required=True, metavar="ID=RELATIVE_ORIGINAL")
+    parser.add_argument("--version", action="append", metavar="ID=RELATIVE_ORIGINAL")
     parser.add_argument("--base-version")
     args = parser.parse_args(argv)
+    if args.command == "represent":
+        if args.version or args.base_version:
+            raise RecordVersionError("represent uses the explicit existing bundle only")
+        print(json.dumps(build_record_representation(args.root, args.bundle_path, args.output_root), ensure_ascii=False))
+        return 0
+    if not args.version:
+        raise RecordVersionError("build requires explicit version inputs")
     versions = {}
     for declaration in args.version:
         ident, separator, path = declaration.partition("=")

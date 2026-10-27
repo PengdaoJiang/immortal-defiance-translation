@@ -109,6 +109,25 @@ class JudgmentReferenceTests(unittest.TestCase):
                 self.assertEqual(self.read(), self.original)
                 self.view_path.write_bytes(self.view_path.read_bytes() + b"\n")
 
+    def test_root_record_list_is_preserved_and_reordering_fails(self):
+        self.original = copy.deepcopy(self.source["items"])
+        self.original_raw = (json.dumps(self.original, indent=2) + "\n").encode()
+        self.sha = d._sha(self.original_raw)
+        (self.root / self.original_name).write_bytes(self.original_raw)
+        self.git("add", self.original_name)
+        self.git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                 "commit", "-qm", "exact record list")
+        self.revision = self.git("rev-parse", "HEAD").decode().strip()
+        self.view["source_git_commit"] = self.revision
+        self.view["original"] = {"path": self.original_name, "sha256": self.sha, "bytes": len(self.original_raw)}
+        self.view["document"] = [self.ref("/items/0"), self.ref("/items/1")]
+        self.save()
+        self.assertEqual(self.read(), self.original)
+        self.view["document"].reverse()
+        self.save()
+        with self.assertRaises(j.JudgmentReferenceError):
+            self.read()
+
     def test_full_equivalence_not_just_required_machine_fields(self):
         for mutate in (
             lambda: self.document.pop("unknown_literary_field"),

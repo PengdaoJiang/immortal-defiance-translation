@@ -67,6 +67,7 @@ class _EditorialReadScope:
         self.root = Path(root).resolve(strict=True)
         self.bindings = {}
         self.bytes = {}
+        self.absent = set()
         self.closed = False
         self.thread = threading.get_ident()
         try:
@@ -97,12 +98,25 @@ class _EditorialReadScope:
             self.bytes[key] = view._read_bound(logical)
         return self.bytes[key]
 
+    def register_absent(self, root, logical):
+        """Observe one explicitly selected absent input for this request only."""
+        self._check_owner()
+        if Path(root).resolve(strict=True) != self.root:
+            raise EditorialDeltaError("current read scope cannot cross repository roots")
+        name = _relative(logical).as_posix()
+        if _inside(self.root, name).exists():
+            raise EditorialDeltaError(f"selected absent input reappeared: {name}")
+        self.absent.add(name)
+
     def verify(self):
         self._check_owner()
         # Deliberately call the actual physical reader, not read_bytes/verify.
         # This also checks declared members no selector needed to decode.
         for view, logical in self.bindings.values():
             view._read_bound(logical)
+        for name in self.absent:
+            if _inside(self.root, name).exists():
+                raise EditorialDeltaError(f"selected absent input reappeared: {name}")
 
 
 @contextmanager
@@ -125,6 +139,7 @@ def _editorial_read_scope(root: Path):
         _ACTIVE_READ_SCOPE.reset(token)
         scope.bytes.clear()
         scope.bindings.clear()
+        scope.absent.clear()
 
 
 def _check_extensions(packet: dict) -> None:

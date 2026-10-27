@@ -74,8 +74,8 @@ def _load_header(root, view_path, expected_path, expected_sha256, expected_bytes
             or type(original["bytes"]) is not int or original["bytes"] != expected_bytes):
         raise JudgmentReferenceError("judgment reading representation does not match the selected original")
     revision = _commit(document["source_git_commit"])
-    if not isinstance(document["document"], dict):
-        raise JudgmentReferenceError("judgment document must be an object")
+    if not isinstance(document["document"], (dict, list)):
+        raise JudgmentReferenceError("judgment document must be an object or record list")
     view = _editorial.GitPinnedEditorialView(
         root, _binding(expected_path, expected_sha256), commit_oid=revision)
     original_raw = view.read_bytes(expected_path)
@@ -100,7 +100,7 @@ def read_judgment_original_bytes(
 def read_judgment_view(
     root: Path, view_path: Path | str, expected_path: str,
     expected_sha256: str, expected_bytes: int,
-) -> dict:
+) -> dict | list:
     """Expand one explicit reading file and prove complete object equivalence.
 
     References are one-hop original-file/JSON-pointer selections, not references
@@ -112,8 +112,8 @@ def read_judgment_view(
     root, view_path, view_raw, view, original_raw = _load_header(
         root, view_path, expected_path, expected_sha256, expected_bytes)
     original = _editorial._json(original_raw)
-    if not isinstance(original, dict):
-        raise JudgmentReferenceError("signed judgment original must be a JSON object")
+    if not isinstance(original, (dict, list)):
+        raise JudgmentReferenceError("signed judgment original must be a JSON object or record list")
     sources, physical, absent = {}, [], []
     original_path = _editorial._inside(root, expected_path)
     if original_path.exists():
