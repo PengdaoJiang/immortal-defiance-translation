@@ -21,7 +21,7 @@ import sys
 import tempfile
 import zipfile
 from collections import Counter, defaultdict
-from contextlib import closing
+from contextlib import closing, contextmanager, nullcontext
 from contextvars import ContextVar
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
@@ -139,6 +139,70 @@ M4_CONSOLIDATED_RECEIPTS_PATH = (
 _m3_receipt_evidence_revision: ContextVar[str | None] = ContextVar(
     "m3_receipt_evidence_revision", default=None)
 
+_m3_evidence_views: ContextVar[Any] = ContextVar("m3_evidence_views", default=None)
+
+
+@contextmanager
+def m3_evidence_storage(*, record_bundles=(), judgment_views=(), read_only=True):
+    """Use only explicitly selected domain representations for this call."""
+    try:
+        from scripts.evidence_views import SelectedEvidenceViews
+        from scripts import editorial_delta as editorial
+    except ModuleNotFoundError:
+        from evidence_views import SelectedEvidenceViews
+        import editorial_delta as editorial
+    token = None
+    try:
+        active = editorial._ACTIVE_READ_SCOPE.get()
+        if active is not None and active.root != _NativePath(ROOT).resolve():
+            raise PipelineError("M3 evidence read scope belongs to a different workspace")
+        boundary = (nullcontext() if active is not None or not read_only
+                    else editorial._editorial_read_scope(_NativePath(ROOT)))
+        with boundary:
+            selected = SelectedEvidenceViews(ROOT, record_bundles=record_bundles,
+                                             judgment_views=judgment_views)
+            token = _m3_evidence_views.set(selected)
+            yield selected
+    except (ValueError, OSError) as exc:
+        raise PipelineError(f"M3 selected evidence representation: {exc}") from exc
+    finally:
+        if token is not None:
+            _m3_evidence_views.reset(token)
+
+
+def _m3_selected_reading_document(reference):
+    selected = _m3_evidence_views.get()
+    if selected is None:
+        return None
+    try:
+        return selected.read_document(reference)
+    except (ValueError, OSError) as exc:
+        raise PipelineError(f"M3 selected judgment: {exc}") from exc
+
+
+def _m3_has_selected_evidence(path: str) -> bool:
+    selected = _m3_evidence_views.get()
+    return selected is not None and path in selected.selected
+
+
+def _with_m3_evidence_storage(function):
+    @wraps(function)
+    def checked(args):
+        bundles = getattr(args, "m3_record_bundle", ())
+        views = getattr(args, "m3_judgment_view", ())
+        if not bundles and not views:
+            return function(args)
+        if getattr(args, "editorial_store", None) is not None:
+            raise PipelineError("M3 evidence representations cannot override an isolated editorial store")
+        if args.command == "translation-qa" and not getattr(args, "full_stage", False):
+            raise PipelineError("daily translation QA does not consume M3 evidence; use --full-stage explicitly")
+        # Commands may install/write. Each evidence read completes its existing
+        # read-scope verification before returning to that command's preflight;
+        # never introduce a new post-install failure outside its rollback.
+        with m3_evidence_storage(record_bundles=bundles, judgment_views=views, read_only=False):
+            return function(args)
+    return checked
+
 
 def _with_m3_receipt_evidence(function):
     """Limit an explicitly selected historical M3 byte source to one call."""
@@ -147,9 +211,10 @@ def _with_m3_receipt_evidence(function):
         revision = kwargs.get("m3_evidence_commit_oid")
         if revision is None and args and isinstance(args[0], argparse.Namespace):
             revision = getattr(args[0], "m3_evidence_commit", None)
-        if revision is None:
+        if revision is None and _m3_evidence_views.get() is None:
             return function(*args, **kwargs)
-        if not isinstance(revision, str) or not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", revision):
+        if (revision is not None and (not isinstance(revision, str)
+                or not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", revision))):
             raise PipelineError("M3 evidence requires one explicit full lowercase Git commit OID")
         token = _m3_receipt_evidence_revision.set(revision)
         try:
@@ -171,7 +236,7 @@ def _m3_receipt_evidence_reader(receipt_path: Path) -> Callable[[str], bytes] | 
     The ordinary governance validator still verifies all identities and bytes.
     """
     revision = _m3_receipt_evidence_revision.get()
-    if revision is None:
+    if revision is None and _m3_evidence_views.get() is None:
         return None
     root = _NativePath(ROOT).resolve()
     registry = _NativePath(receipt_path).resolve()
@@ -1753,6 +1818,7 @@ def build_input_fingerprint(
                             current_m2_evidence[(name, identity)] = "<missing-current-m2-original>"
 
     current_m3_evidence: dict[tuple[str, str, int], str] = {}
+    current_m3_originals: dict[Path, dict[str, str]] = {}
     if TASK_RECEIPTS_PATH.is_file():
         with TASK_RECEIPTS_PATH.open("r", encoding="utf-8-sig", newline="") as handle:
             rows = {row.get("receipt_id"): row for row in csv.DictReader(handle, delimiter="\t")}
@@ -1764,7 +1830,17 @@ def build_input_fingerprint(
                 continue
             selected.add(receipt_id)
             row = rows.get(receipt_id, {})
-            add_path(row.get("output_path"))
+            output = add_path(row.get("output_path"))
+            if (output is not None and row.get("stage") == "M3"
+                    and row.get("role") in {"counter-reviewer", "adjudicator"}
+                    and not output.exists()
+                    and (m3_evidence_commit_oid is not None
+                         or _m3_has_selected_evidence(row["output_path"]))):
+                # Only this already-selected responsibility chain may obtain
+                # absent C/A bytes from an explicit original source. A live
+                # file keeps the ordinary fingerprint's content-drift meaning.
+                current_m3_originals[resolved(output)] = {
+                    "path": row["output_path"], "sha256": row.get("output_sha256", "")}
             if row.get("review_of_receipt_id"):
                 pending.append(row["review_of_receipt_id"])
         # Select only attachments actually named by current M3 use declarations.
@@ -1775,9 +1851,21 @@ def build_input_fingerprint(
             if row.get("stage") != "M3" or row.get("role") != "producer":
                 continue
             producer_path = add_path(row.get("output_path"))
-            if producer_path is None or producer_path.suffix != ".json" or not producer_path.is_file():
+            if producer_path is None or producer_path.suffix != ".json":
                 continue
-            producer = load_json(producer_path)
+            if (not producer_path.is_file() and m3_evidence_commit_oid is None
+                    and not _m3_has_selected_evidence(row["output_path"])):
+                # Its ordinary missing-path marker must invalidate the cache;
+                # absence does not silently authorize another evidence source.
+                continue
+            producer, producer_errors = _read_m3_json_artifact(row["output_path"],
+                label="Current M3 producer fingerprint", receipt=row,
+                m3_evidence_commit_oid=m3_evidence_commit_oid)
+            if producer_errors:
+                raise PipelineError("; ".join(producer_errors))
+            assert producer is not None
+            current_m3_originals[resolved(producer_path)] = {
+                "path": row["output_path"], "sha256": row["output_sha256"]}
             locks: dict[str, list[dict[str, Any]]] = defaultdict(list)
             for reference in producer.get("attachments", []):
                 if isinstance(reference, dict) and isinstance(reference.get("formal_target_path"), str):
@@ -1859,7 +1947,11 @@ def build_input_fingerprint(
             relative = path.as_posix()
         digest.update(relative.encode("utf-8"))
         digest.update(b"\0")
-        if path.exists():
+        if path in current_m3_originals:
+            _, raw = _m3_selected_domain_evidence(current_m3_originals[path],
+                evidence_commit_oid=m3_evidence_commit_oid)
+            digest.update(raw)
+        elif path.exists():
             digest.update(path.read_bytes())
         else:
             digest.update(b"<missing>")
@@ -9274,6 +9366,21 @@ def _m3_selected_domain_evidence(
             choices.append(ROOT / attachment["formal_target_path"])
     if owner_path is not None:
         choices.append(Path(owner_path).parent / PurePosixPath(name).name)
+    selected = _m3_evidence_views.get()
+    if selected is not None:
+        try:
+            # Only the caller's signed reference or its already-signed formal
+            # attachment address may select a representation. No hash search.
+            selected_refs = [ref]
+            for choice in choices:
+                if choice.resolve().is_relative_to(ROOT.resolve()):
+                    selected_refs.append({**ref, "path": choice.relative_to(ROOT).as_posix()})
+            for candidate in selected_refs:
+                raw = selected.read_bytes(candidate)
+                if raw is not None:
+                    return ROOT / candidate["path"], raw
+        except (ValueError, OSError) as exc:
+            raise PipelineError(f"M3 selected evidence representation: {exc}") from exc
     git_revision = evidence_commit_oid if evidence_commit_oid is not None else predecessor_commit_oid
     try:
         return _m2_domain_original_bytes(ref, list(dict.fromkeys(choices)))
@@ -9301,6 +9408,41 @@ def _m3_selected_domain_evidence(
         return ROOT / name, raw
     except editorial.EditorialDeltaError as exc:
         raise PipelineError(f"M3 selected historical evidence is unreadable: {exc}") from exc
+
+
+def _read_m3_json_artifact(
+    relative_path: str, *, label: str, receipt: dict[str, Any],
+    m3_evidence_commit_oid: str | None = None,
+) -> tuple[dict[str, Any] | None, list[str]]:
+    """Read only the selected M3 receipt's exact original, not a general fallback."""
+    if (not isinstance(relative_path, str) or not relative_path or "\\" in relative_path
+            or Path(relative_path).is_absolute() or Path(relative_path).suffix.lower() != ".json"):
+        return None, [f"{label} must be a workspace-relative JSON artifact"]
+    if not (ROOT / relative_path).resolve().is_relative_to(ROOT.resolve()):
+        return None, [f"{label} path escapes the workspace"]
+    if (receipt.get("stage") != "M3"
+            or receipt.get("role") not in {"producer", "counter-reviewer", "adjudicator"}
+            or receipt.get("output_path") != relative_path
+            or not re.fullmatch(r"[A-F0-9]{64}", str(receipt.get("output_sha256", "")))):
+        return None, [f"{label} does not match its selected M3 receipt original"]
+    reference = {"path": relative_path, "sha256": receipt["output_sha256"]}
+    try:
+        document = _m3_selected_reading_document(reference)
+        if document is None:
+            _, raw = _m3_selected_domain_evidence(reference,
+                evidence_commit_oid=m3_evidence_commit_oid)
+            document = json.loads(raw.decode("utf-8"))
+    except FileNotFoundError:
+        return None, [f"{label} is missing"]
+    except UnicodeDecodeError:
+        return None, [f"{label} must be readable UTF-8"]
+    except json.JSONDecodeError as exc:
+        return None, [f"{label} is invalid JSON: {exc}"]
+    except PipelineError as exc:
+        return None, [f"{label}: {exc}"]
+    if not isinstance(document, dict):
+        return None, [f"{label} root must be an object"]
+    return document, []
 
 
 def _validate_m3_promotion_representation(
@@ -9536,8 +9678,11 @@ def _m3_locked_package_predecessor_context(
             evidence_commit_oid=m3_evidence_commit_oid)
         if not statement_raw.decode("utf-8").strip():
             raise PipelineError("current P statement must remain readable")
-        actual = load_json(_m2_locked_reference({"path": producer_receipt.get("output_path"),
-            "sha256": producer_receipt.get("output_sha256")}))
+        actual, actual_errors = _read_m3_json_artifact(producer_receipt.get("output_path"),
+            label="M3 current confirmed producer", receipt=producer_receipt,
+            m3_evidence_commit_oid=m3_evidence_commit_oid)
+        if actual_errors:
+            raise PipelineError("; ".join(actual_errors))
         if actual != producer:
             raise PipelineError("current confirmed P differs from its actual receipt bytes")
         chain = resolve_accepted_receipt_scope(receipts, stage="M3", scope_id=producer.get("batch_id"),
@@ -10005,8 +10150,9 @@ def validate_m3_n2n4_batch_artifacts(
     inherited_context: dict[str, Any] | None = None
     review_records: dict[str, tuple[int, dict[str, Any]]] = {}
     adjudication_records: dict[str, tuple[int, dict[str, Any]]] = {}
-    producer, artifact_errors = _read_m1_json_artifact(
-        dossier_path, label="M3 N2-N4 producer dossier"
+    producer, artifact_errors = _read_m3_json_artifact(
+        dossier_path, label="M3 N2-N4 producer dossier", receipt=producer_receipt,
+        m3_evidence_commit_oid=m3_evidence_commit_oid,
     )
     errors.extend(artifact_errors)
     if producer is not None:
@@ -10021,6 +10167,7 @@ def validate_m3_n2n4_batch_artifacts(
                     _m2_acceptance_reuse=_m2_acceptance_reuse,
                     accepted_m3_predecessor=accepted_m3_predecessor, changed_scopes=changed_scopes,
                     termbase_tables=termbase_tables, predecessor_commit_oid=predecessor_commit_oid,
+                    m3_evidence_commit_oid=m3_evidence_commit_oid,
                     item_inputs=[{"item_id": item_id, "m2_item_subject_sha256": m2_item_subjects[item_id]}
                                  for item_id in sorted(set(item_ids))],
                 )
@@ -10049,6 +10196,7 @@ def validate_m3_n2n4_batch_artifacts(
                     batch_id=batch["batch_id"], receipts=receipts, snapshot_path=m2_snapshot_path,
                     tables=tables, research_source_metadata=research_source_metadata,
                     _m2_acceptance_reuse=_m2_acceptance_reuse,
+                    m3_evidence_commit_oid=m3_evidence_commit_oid,
                     **({
                         "accepted_m3_predecessor": accepted_m3_predecessor,
                         "changed_scopes": changed_scopes,
@@ -10330,8 +10478,9 @@ def validate_m3_n2n4_batch_artifacts(
                                 f"{label}.n4_system_review.{field_name} does not match final ledgers"
                             )
 
-    review, artifact_errors = _read_m1_json_artifact(
-        review_receipt["output_path"], label="M3 N2-N4 counter-review"
+    review, artifact_errors = _read_m3_json_artifact(
+        review_receipt["output_path"], label="M3 N2-N4 counter-review", receipt=review_receipt,
+        m3_evidence_commit_oid=m3_evidence_commit_oid,
     )
     errors.extend(artifact_errors)
     if review is not None:
@@ -10384,8 +10533,9 @@ def validate_m3_n2n4_batch_artifacts(
                     f"{label}.recommendation must record an independent review disposition"
                 )
 
-    adjudication, artifact_errors = _read_m1_json_artifact(
-        adjudication_receipt["output_path"], label="M3 N2-N4 adjudication"
+    adjudication, artifact_errors = _read_m3_json_artifact(
+        adjudication_receipt["output_path"], label="M3 N2-N4 adjudication", receipt=adjudication_receipt,
+        m3_evidence_commit_oid=m3_evidence_commit_oid,
     )
     errors.extend(artifact_errors)
     if adjudication is not None:
@@ -13357,6 +13507,7 @@ def _m3_inherited_m2_input_sha256(
     changed_scopes: set[str] | frozenset[str] | None = None,
     termbase_tables: dict[str, list[dict[str, str]]] | None = None,
     predecessor_commit_oid: str | None = None,
+    m3_evidence_commit_oid: str | None = None,
 ) -> str:
     """Keep exact old M2 inputs through actual signed successor snapshots."""
     if accepted_m3_predecessor is not None:
@@ -13368,7 +13519,8 @@ def _m3_inherited_m2_input_sha256(
             adjudication_receipt=adjudication_receipt, batch_id=batch_id, item_inputs=item_inputs,
             snapshot=load_json(snapshot_path), tables=tables, termbase_tables=termbase_tables,
             research_source_metadata=research_source_metadata)
-    manifest = _m3_locked_input_manifest(producer, producer_receipt, batch_id)
+    manifest = _m3_locked_input_manifest(producer, producer_receipt, batch_id,
+        m3_evidence_commit_oid=m3_evidence_commit_oid)
     snapshot = load_json(snapshot_path)
     originals, _ = _m2_accepted_successor_evidence(snapshot, receipts,
         _m2_acceptance_reuse=_m2_acceptance_reuse)
@@ -27231,6 +27383,17 @@ def build_parser() -> argparse.ArgumentParser:
     master.add_argument("--m3-evidence-commit", default=None,
                         help="exact local Git revision for absent locked M3 attachment originals; no change to master prerequisites")
     master.set_defaults(func=command_master)
+    for name in ("build", "doctor", "audit", "gate", "translation-qa", "chinese-qa",
+                 "m3-assemble", "m3-receipts-assemble", "m3-snapshot-capture",
+                 "receipts-assemble", "m4-receipts-assemble", "nomenclature-qa", "milestones"):
+        command = subparsers.choices.get(name)
+        if command is None:
+            continue
+        command.add_argument("--m3-record-bundle", action="append", default=[],
+                             help="explicit domain base/change bundle for selected M3 originals; repeat as needed")
+        command.add_argument("--m3-judgment-view", action="append", default=[],
+                             help="explicit complete-equivalent judgment reading file; original receipt bytes remain in Git")
+        command.set_defaults(func=_with_m3_evidence_storage(command.get_default("func")))
     return parser
 
 

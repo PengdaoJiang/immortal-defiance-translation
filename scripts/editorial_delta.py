@@ -7751,6 +7751,8 @@ def expand_exact_operations(factored: dict | str | bytes) -> list[dict]:
 def read_evidence_selection(
     root: Path, path: str, sha256: str, *, commit_oid: str | None = None,
     line_1_based: int | None = None, pointer: str | None = None,
+    record_bundle: str | None = None, record_version: str | None = None,
+    judgment_view: str | None = None,
 ) -> dict:
     """Read one exact original or an exact excerpt, without copying a bundle.
 
@@ -7760,9 +7762,30 @@ def read_evidence_selection(
     """
     name = _relative(path).as_posix()
     binding = [{"path": name, "storage_path": name, "sha256": sha256}]
-    view = (GitPinnedEditorialView(root, binding, commit_oid=commit_oid)
-            if commit_oid is not None else PinnedEditorialView(root, binding))
-    raw = view.read_bytes(name)
+    if sum(value is not None for value in (commit_oid, record_bundle, judgment_view)) > 1:
+        raise EditorialDeltaError("choose one explicit evidence storage representation")
+    if (record_bundle is None) != (record_version is None):
+        raise EditorialDeltaError("record bundle and version must be selected together")
+    document = None
+    if record_bundle is not None or judgment_view is not None:
+        try:
+            from .evidence_views import SelectedEvidenceViews
+        except ImportError:
+            from evidence_views import SelectedEvidenceViews
+        view = SelectedEvidenceViews(root,
+            record_bundles=[record_bundle] if record_bundle else (),
+            judgment_views=[judgment_view] if judgment_view else ())
+        selection = view.selected.get(name)
+        if selection is None or (record_bundle and selection[3] != record_version):
+            raise EditorialDeltaError("explicit representation/version does not contain the selected original")
+        reference = {"path": name, "sha256": sha256}
+        raw = view.read_bytes(reference)
+        if judgment_view is not None and pointer is not None and line_1_based is None:
+            document = view.read_document(reference)
+    else:
+        view = (GitPinnedEditorialView(root, binding, commit_oid=commit_oid)
+                if commit_oid is not None else PinnedEditorialView(root, binding))
+        raw = view.read_bytes(name)
     selected = raw
     if line_1_based is not None:
         lines = raw.splitlines()
@@ -7770,7 +7793,7 @@ def read_evidence_selection(
             raise EditorialDeltaError("evidence line must identify an existing one-based line")
         selected = lines[line_1_based - 1]
     if pointer is not None:
-        content = _json(selected)
+        content = document if document is not None else _json(selected)
         if pointer != "":
             for token in _tokens(pointer):
                 content = _member(content, token)
@@ -7779,6 +7802,10 @@ def read_evidence_selection(
     source = {"path": name, "sha256": _sha(raw)}
     if commit_oid is not None:
         source["commit"] = commit_oid
+    if record_bundle is not None:
+        source.update(record_bundle=record_bundle, record_version=record_version)
+    if judgment_view is not None:
+        source["judgment_view"] = judgment_view
     return {"source": source, "selection": {"line_1_based": line_1_based, "pointer": pointer},
             "content": content}
 
@@ -7794,6 +7821,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--read-evidence", help="Read one repository-relative original without writing or granting acceptance")
     parser.add_argument("--evidence-sha256", help="Exact original SHA256, required with --read-evidence")
     parser.add_argument("--evidence-commit", help="Full immutable Git commit for the selected historical original")
+    parser.add_argument("--record-bundle", help="Explicit base/changes representation of the selected JSONL original")
+    parser.add_argument("--record-version", help="Exact version ID within --record-bundle")
+    parser.add_argument("--judgment-view", help="Complete-equivalent reading representation; signature still uses the original Git bytes")
     parser.add_argument("--line", type=int, help="Read this one-based line of the verified original")
     parser.add_argument("--json-pointer", help="Read this exact JSON value, optionally within --line; empty means the root")
     args = parser.parse_args(argv)
@@ -7805,10 +7835,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = read_evidence_selection(
                 root, args.read_evidence, args.evidence_sha256,
                 commit_oid=args.evidence_commit, line_1_based=args.line, pointer=args.json_pointer,
+                record_bundle=args.record_bundle, record_version=args.record_version,
+                judgment_view=args.judgment_view,
             )
             print(json.dumps(result, ensure_ascii=False))
             return 0
-        if any(value is not None for value in (args.evidence_sha256, args.evidence_commit, args.line, args.json_pointer)):
+        if any(value is not None for value in (args.evidence_sha256, args.evidence_commit, args.line,
+                args.json_pointer, args.record_bundle, args.record_version, args.judgment_view)):
             raise EditorialDeltaError("evidence selection options require --read-evidence")
         if args.output is None:
             raise EditorialDeltaError("preparation requires --output")

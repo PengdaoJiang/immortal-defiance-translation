@@ -110,7 +110,7 @@ class M3GitCurrentAssetTests(unittest.TestCase):
                   "english-precedents": []}
         with mock.patch.object(p, "m3_n2n4_batch_input_manifest_sha256", return_value="INPUT"), \
              mock.patch.object(p, "nomenclature_item_subject_sha256", side_effect=lambda item, stage, **_: item + "-" + stage), \
-             mock.patch.object(p, "_read_m1_json_artifact", return_value=(self.producer, [])), \
+             mock.patch.object(p, "_read_m3_json_artifact", return_value=(self.producer, [])), \
              mock.patch.object(p, "_m3_inherited_m2_input_sha256", return_value="INPUT") as inherited:
             result = p.validate_m3_n2n4_batch_artifacts(
                 batch={"batch_id": "M3-N2N4-FIXTURE", "item_ids": ["one"]}, item_owners={},
@@ -211,14 +211,41 @@ class M3GitRefreshCliTests(unittest.TestCase):
 @unittest.skipUnless(os.environ.get("IMMORTAL_CURRENT_READ_INTEGRATION") == "1",
                      "opt-in read-only current project evidence check")
 class CurrentM3GitStorageIntegration(unittest.TestCase):
+    EVIDENCE_COMMIT = "242df26b1efe6139c420bf3d34b7f1e602ccaccb"
+
+    @staticmethod
+    def _producer_original(name, rows):
+        matches = [row for row in rows if row["output_path"] == name
+                   and row["stage"] == "M3" and row["role"] == "producer"]
+        if len(matches) != 1:
+            raise AssertionError(f"expected one exact registered M3 producer: {name}")
+        receipt = matches[0]
+        _, raw = p._m3_selected_domain_evidence(
+            {"path": name, "sha256": receipt["output_sha256"]},
+            evidence_commit_oid=CurrentM3GitStorageIntegration.EVIDENCE_COMMIT)
+        return receipt, raw, json.loads(raw.decode("utf-8-sig"))
+
+    @staticmethod
+    def _current_producers():
+        root = Path(p.ROOT).resolve()
+        with (root / "data/nomenclature/dossiers.tsv").open(encoding="utf-8-sig", newline="") as handle:
+            current = [row for row in csv.DictReader(handle, delimiter="\t")
+                       if row["stage"] == "M3" and row["status"] == "accepted"]
+        with (root / "data/governance/task-receipts.tsv").open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        producers = []
+        for name in sorted({row["dossier_path"] for row in current}):
+            receipt, _, producer = CurrentM3GitStorageIntegration._producer_original(name, rows)
+            if {row["producer_receipt_id"] for row in current if row["dossier_path"] == name} != {receipt["receipt_id"]}:
+                raise AssertionError(f"current dossier differs from its registered producer: {name}")
+            producers.append(producer)
+        return producers
+
     @staticmethod
     def duplicate_carrier_selection():
         """Bounded test inputs, not a runtime relocation/compatibility table."""
         root = Path(p.ROOT).resolve()
-        with (root / "data/nomenclature/dossiers.tsv").open(encoding="utf-8-sig", newline="") as handle:
-            paths = sorted({row["dossier_path"] for row in csv.DictReader(handle, delimiter="\t")
-                            if row["stage"] == "M3" and row["status"] == "accepted"})
-        producers = [json.loads((root / name).read_text(encoding="utf-8-sig")) for name in paths]
+        producers = CurrentM3GitStorageIntegration._current_producers()
         selected = {}
         def select(value, locks):
             if isinstance(value, str) and value in locks:
@@ -271,7 +298,12 @@ class CurrentM3GitStorageIntegration(unittest.TestCase):
             if (root / name).is_file():
                 self.assertEqual(raw, (root / name).read_bytes())
             if "retained_identical_copy" in ref:
-                self.assertEqual(raw, (root / ref["retained_identical_copy"]).read_bytes())
+                retained = ref["retained_identical_copy"]
+                lock = selected[retained]
+                _, retained_raw = p._m3_selected_domain_evidence(
+                    {"path": retained, "sha256": lock["sha256"], "bytes": lock["bytes"]},
+                    evidence_commit_oid=revision)
+                self.assertEqual(raw, retained_raw)
         view.verify()
         def arguments(producer):
             records = producer["item_records"]
@@ -283,6 +315,7 @@ class CurrentM3GitStorageIntegration(unittest.TestCase):
                 m3_evidence_commit_oid=revision)
         expected = [p._m3_inherited_scope_metadata(producer, **arguments(producer)) for producer in producers]
         absolute = {root / name for name in candidates}
+        expected_git_reads = set(candidates) | {name for name in selected if not (root / name).is_file()}
         native_is_file, pinned_read = Path.is_file, editorial.GitPinnedEditorialView._read_bound
         observed = set()
         def is_file(path):
@@ -297,12 +330,16 @@ class CurrentM3GitStorageIntegration(unittest.TestCase):
             actual = [p._m3_inherited_scope_metadata(producer, **arguments(producer)) for producer in producers]
             self.assertEqual(physical, [])
         self.assertEqual(actual, expected)
-        self.assertEqual(observed, set(candidates))
+        self.assertEqual(observed, expected_git_reads)
 
         cultural = next(name for name, ref in candidates.items() if "retained_current_successor" in ref)
         successor = candidates[cultural]["retained_current_successor"]
         old_rows = {row["item_id"]: row for row in map(json.loads, view.read_bytes(cultural).decode("utf-8-sig").splitlines())}
-        new_rows = {row["item_id"]: row for row in map(json.loads, (root / successor).read_text(encoding="utf-8-sig").splitlines())}
+        successor_lock = selected[successor]
+        _, successor_raw = p._m3_selected_domain_evidence(
+            {"path": successor, "sha256": successor_lock["sha256"], "bytes": successor_lock["bytes"]},
+            evidence_commit_oid=revision)
+        new_rows = {row["item_id"]: row for row in map(json.loads, successor_raw.decode("utf-8-sig").splitlines())}
         self.assertEqual(set(old_rows), set(new_rows))
         self.assertEqual({key for key in old_rows if old_rows[key] != new_rows[key]}, {"NOM-002791", "NOM-002792"})
         places = next(producer for producer in producers if any(
@@ -330,17 +367,14 @@ class CurrentM3GitStorageIntegration(unittest.TestCase):
         root = Path(p.ROOT).resolve()
         revision = "242df26b1efe6139c420bf3d34b7f1e602ccaccb"
         name = "data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.final-m2-20261015.producer.json"
-        original = (root / name).read_bytes()
-        producer = json.loads(original)
+        with (root / "data/governance/task-receipts.tsv").open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        receipt, original, producer = self._producer_original(name, rows)
         prior = producer["final_binding_and_inheritance"]["actual_prior_P"]
         self.assertEqual(prior["path"], "data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.rework-01-20261015.producer.json")
         self.assertEqual(prior["bytes"], 7111022)
-        with (root / "data/governance/task-receipts.tsv").open(encoding="utf-8-sig", newline="") as handle:
-            rows = list(csv.DictReader(handle, delimiter="\t"))
-        matches = [row for row in rows if row["output_path"] == name and row["role"] == "producer"]
-        self.assertEqual(len(matches), 1)
         receipts = {"by_id": {row["receipt_id"]: row for row in rows}}
-        args = (producer, matches[0], receipts, None)
+        args = (producer, receipt, receipts, None)
         options = {"m3_evidence_commit_oid": revision}
         expected = p._m3_locked_inherited_item_context(*args, **options)
         target = root / prior["path"]
@@ -353,16 +387,13 @@ class CurrentM3GitStorageIntegration(unittest.TestCase):
         self.assertEqual(actual, expected)
         self.assertEqual(actual["author"], "/root/m3_p_names_titles")
         self.assertEqual(len(actual["records"]), 280)
-        self.assertEqual((root / name).read_bytes(), original)
+        self.assertEqual(self._producer_original(name, rows)[1], original)
 
     def test_all_151_current_attachments_read_git_including_remaining_128_without_physical_reads(self):
         root = Path(p.ROOT).resolve()
         revision = "242df26b1efe6139c420bf3d34b7f1e602ccaccb"
-        with (root / "data/nomenclature/dossiers.tsv").open(encoding="utf-8-sig", newline="") as handle:
-            paths = sorted({row["dossier_path"] for row in csv.DictReader(handle, delimiter="\t")
-                            if row["stage"] == "M3" and row["status"] == "accepted"})
-        self.assertEqual(len(paths), 19)
-        producers = [json.loads((root / path).read_text(encoding="utf-8-sig")) for path in paths]
+        producers = self._current_producers()
+        self.assertEqual(len(producers), 19)
         selected = {}
         def select(value, locks):
             if isinstance(value, str) and value in locks:
@@ -420,7 +451,9 @@ class CurrentM3GitStorageIntegration(unittest.TestCase):
         root = Path(p.ROOT).resolve()
         revision = "242df26b1efe6139c420bf3d34b7f1e602ccaccb"
         base = "data/nomenclature/batches/attempts/"
-        producer = json.loads((root / (base + "M3-N2N4-20261011-TITLES.final-m2-20261015.producer.json")).read_text(encoding="utf-8-sig"))
+        with (root / "data/governance/task-receipts.tsv").open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        _, _, producer = self._producer_original(base + "M3-N2N4-20261011-TITLES.final-m2-20261015.producer.json", rows)
         titles = [base + f"M3-N2N4-20261011-TITLES.{version}/actual-use-current.jsonl"
                   for version in ("final-20261013", "final-m2-20261015")]
         bindings, sizes = [], {}

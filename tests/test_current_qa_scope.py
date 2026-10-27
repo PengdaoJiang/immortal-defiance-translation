@@ -215,7 +215,8 @@ class CurrentInputFingerprintTests(unittest.TestCase):
         asset = self.current_asset()
         with mock.patch.object(p, "_m3_selected_domain_evidence", wraps=p._m3_selected_domain_evidence) as read:
             before = self.fingerprint()
-        self.assertEqual(read.call_count, 1)  # Unselected historical attachment is untouched.
+        self.assertEqual({call.args[0]["path"] for call in read.call_args_list},
+                         {asset.relative_to(self.root).as_posix(), self.workspace._rows[0]["output_path"]})
         raw = asset.read_bytes()
         asset.write_bytes(raw + b"changed")
         with self.assertRaises(p.PipelineError):
@@ -239,8 +240,8 @@ class CurrentInputFingerprintTests(unittest.TestCase):
             "retained_history": {"adjudication_receipt_id": self.old.adjudication_receipt_id}})
         with mock.patch.object(p, "_m3_selected_domain_evidence", wraps=p._m3_selected_domain_evidence) as read:
             self.fingerprint()
-        self.assertEqual(read.call_count, 1)
-        self.assertNotIn("absent-old-use", str(read.call_args))
+        self.assertNotIn("absent-old-use", str(read.call_args_list))
+        self.assertNotIn("old-producer", str(read.call_args_list))
 
     def test_explicit_git_reads_missing_selected_bytes_without_restoring_or_masking_drift(self):
         asset = self.current_asset()

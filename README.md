@@ -29,13 +29,17 @@ TP晶体核读、实验语义复核及现行校勘理由原已在各自领域，
 
 **2026-10-27 单份原件与明确引用：**上述恢复件中的34份同字节副本只保留各组一份领域原件；1份PLACES旧完整展开包转为明确Git读取，当前369项完整后继仍在领域目录。旧锁的准确字节继续由既有 `242df26b1efe6139c420bf3d34b7f1e602ccaccb` 提供，不把旧引用偷偷改指新版。0079两个仍各有当前受选差异的大包、独立研究／P/C/A意见不撤；历史锁稿不原地压缩。另把PLACES实际仍需的准确unsigned原件从其明确历史版本归入该角色领域，修通确认书及输入清单的实际读取。未来各角色保存自己的范围、完整处置和新增判断，未变依据引用原件，不再逐层嵌入整份上游包。
 
-只读原件／选区可直接使用现有 `editorial_delta.py --read-evidence`，无需另抄整包。例如：
+**结构去重已接入，物理清退待执行：**18个用法／交接系列的40版现以一个领域基底及明确变化保存，逐版可还原原字节；104份大审裁／生产载体另有相邻 `.reading.json`，引用45份独立原件中的完整记录，展开后与原锁稿的全部JSON内容相同。0079两版的真实差异仍分别保留，不把旧版当新版。原锁、完整原字节和责任仍在Git `340d9c4e502b9ae3a60f0f9593f50b4d82941674`；引用表示不是新裁定，不能将其字节冒充旧签名。当前M2的两份C/A原件仍实体保留，不因这次存储改造放宽其守卫。126份展开文件的删除被执行工具拦截，尚未撤下；预计逻辑净减少313,053,868字节，不能据此宣称空间已经释放。
+
+只读原件／选区使用现有 `editorial_delta.py --read-evidence`，显式选择基底／变化版本，无需另抄整包。例如：
 
 ```powershell
-python -B scripts/editorial_delta.py --read-evidence data/nomenclature/batches/attempts/M5-local-naming-20261022/PLACES-exact-P-scope-handoffs.jsonl --evidence-sha256 3582A67871ABF497F5AAF730749C4440E550B50D3DCA46BBC9E92E5CF1AEE48D --line 1 --json-pointer /item_id
+python -B scripts/editorial_delta.py --read-evidence data/nomenclature/batches/attempts/M5-local-naming-20261022/PLACES-exact-P-scope-handoffs.jsonl --evidence-sha256 3582A67871ABF497F5AAF730749C4440E550B50D3DCA46BBC9E92E5CF1AEE48D --record-bundle data/nomenclature/history/record-versions/places-scope/bundle.json --record-version m5-existing --line 1 --json-pointer /item_id
 ```
 
-历史原件另显式传 `--evidence-commit <完整提交号>`；不传时只读当前指定实体，缺件不暗查Git。可省去行号／指针读取完整原件，或按准确行及JSON指针读取完整相关判断；输出保留原件身份与选区，不写文件、不授予接受，也不把局部读取冒称整链核读。旧版本的全部原字节仍保留在Git，不重写历史或删除LFS原体。
+历史原件另显式传 `--evidence-commit <完整提交号>`；引用表示可显式传 `--judgment-view <相邻reading.json>`，仍须给原path/SHA，引用源不递归指向其他reading表示。三种来源不能混选；均不传时只读当前指定实体，缺件不暗查Git。可省去行号／指针读取完整原件，或按准确行及JSON指针读取完整相关判断；输出保留原件身份与选区，不写文件、不授予接受，也不把局部读取冒称整链核读。旧版本的全部原字节仍保留在Git，不重写历史或删除LFS原体。
+
+实际M3读取及接收命令可按本包需要明确追加 `--m3-record-bundle <bundle.json>`／`--m3-judgment-view <reading.json>`（均可重复），只选择本次要读的表示，不扫描目录、不建立全局兼容表。未选的必要旧附件继续使用既有242版本。收据验证仍读原字节；语义读者验证完整展开对象。各次读取在回到既有安装预检之前完成检查，不在原子安装写完后新加失败点。只读API为 `m3_evidence_storage(...)`；此处列出安装参数不解除施工暂停。变更自己的结论仍需原独立P→C→A，不以引用表示绕过审读。
 
 2026-10-26 的存量清空及领域归位已完成，9,193 个已退役副产物也已实际删除。正文、锁稿和必要证据在其所属领域；`build` 仍可用于本轮工作和可重建缓存。这不恢复施工或改变文学接受状态。完成事实、两份必须保留的旧输入及恢复边界见 [存储收尾记录](data/governance/incidents/build-storage-closeout-20261027.json)。
 
