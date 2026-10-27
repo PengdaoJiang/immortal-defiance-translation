@@ -2,7 +2,7 @@
 
 ## 当前执行入口
 
-更新：2026-10-27（证据及读取元数据已归位；不改变2026-10-25安全暂停）。运行辅助 0、项目命令／安装事务 0；须明确恢复后才继续，不自动接下一件。继承有效 M1—M4、TP1—TP5，只完成既有局部修订与 M5；M6—M7未授权，效率研究仍暂停且不是前置。权限及文学规则见 [AGENTS](../../AGENTS.md)。
+更新：2026-10-28（Asia/Shanghai）。用户明确授权 dot 从私有 Drive 完整恢复并接管既有局部修订与 M5；真实主任务 `/root` 为唯一派工、正式组合、ID分配、写入及Git提交出口。本机原主任务与辅助继续暂停，不唤醒、不双写。已恢复 main `e237f01bb8ce60911514b29dbae5487f9e495177`（352提交、基线标签与3份历史LFS齐全）；接收窄检及旧路径测试修复进行中，尚无新增文学交付。允许本地提交及同一私有Drive目录的可恢复增量备份，禁止GitHub推送、扩大共享和公开。旧云端暂停与原主任务独占限制仅对本次dot接管被覆盖，局部hold及接受条件不变。继承有效 M1—M4、TP1—TP5，只完成既有局部修订与 M5；M6—M7未授权，效率研究仍暂停且不是前置。权限及文学规则见 [AGENTS](../../AGENTS.md)。
 
 ### 当前待办
 
@@ -22,11 +22,11 @@
 - **new16已正式闭合**：M3 19包／3371采用，安装、PROJECT与必要M4后继均成功，不重做。上述四份完整事务报告只供追溯，明确读Git `242df26b1efe6139c420bf3d34b7f1e602ccaccb` 中 `data/editorial/history/m5-local-successors-20261025/` 下的原文件名；精确文件范围见[本次清理记录](../../data/governance/incidents/build-storage-closeout-20261027.json)，该记录不参与运行时寻址。
 - **M5最近已核：99完整draft／4371段，0错误／警告**：[已存结果](../../data/editorial/history/m5-local-successors-20261025/m5-su070-validation-20261025.json)。SU70／206／215／217已入账，仍非approved；[SU217作者记录](../../data/editorial/m5/local-20261025/su217/production-notes.md)及[亲称英语A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/li-xun-addresses/english/adjudication/adjudication.md)按需要取。
 - 当前生成中文hash：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。M2 [snapshot](../../data/editorial/m2-chinese-nomenclature-snapshot.json)、[registry](../../data/governance/task-receipts.tsv)、[gate](../../data/editorial/gate.json)沿上述正式后态；准确hash／前后身份取原结果及锁单，不另抄一份易漂移总表。
-- M3 snapshot、pilot、style按新M2依赖为stale，待必要后继；旧准稿已归档，未变文学判断不撤销或重审。云端交接暂不推进；本机目录减负不恢复施工。
+- M3 snapshot、pilot、style按新M2依赖为stale，待必要后继；旧准稿已归档，未变文学判断不撤销或重审。旧云端暂停由本次明确接管授权覆盖；本机继续暂停，既有局部hold不变。
 
 ### 角色与输入
 
-主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` 唯一派工、正式写入及操作Git index；只核范围、版本与跨包接口。最多16名辅助；最后本地运行时同时4槽含主任务，不据此宣称当前运行。辅助不再生辅助、不互投prompt；唯一提交不要求独立准备工作全串行。
+当前dot主任务 `/root` 唯一派工、正式写入及操作Git index；只核范围、版本与跨包接口。原主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` 保持暂停。最多16名辅助；当前原生工具上限为含主任务7槽，不据此宣称文学模型已运行。下表是既有角色历史，不能冒用其身份或本人已读声明；新任务须使用自身真实身份。辅助不再生辅助、不互投prompt；唯一提交不要求独立准备工作全串行。
 
 | 既有角色 | 模型／effort | 职责 |
 | --- | --- | --- |
@@ -41,7 +41,7 @@
 
 CLI派工现在只摘本页开头的状态／暂停边界，再附本份准确输入与局部hold，不广播其他角色待办。新稿保留本次范围、完整处置及独立新增判断；未变正文、旧P/C/A及整表引用已存原件，不逐层重嵌。只读完整原件或准确选区可用README中的 `editorial_delta.py --read-evidence`，不另造展开包；选区读取不减少本职完整审读责任。
 
-存储接续：新P／C／A可在 `build` 起草，但原件及必要输入／附件在首次冻结、交审前直接使用[领域位置](../../README.md#文本与证据)，复用已有原件，不复制整棵任务树。既有冻稿保持原字节和旧锁，未闭合唯一稿件必须保留。全局旧址兜底及旧兼容表已清退；当前角色显式选择领域目录／原已锁定附件声明，必要历史版本只用明确Git版本，不恢复旧build树、不新建兼容表。迁移须完整携带这些原件及可达Git历史，见[克隆与运行](../../README.md#克隆与运行)。施工仍暂停。
+存储接续：新P／C／A可在 `build` 起草，但原件及必要输入／附件在首次冻结、交审前直接使用[领域位置](../../README.md#文本与证据)，复用已有原件，不复制整棵任务树。既有冻稿保持原字节和旧锁，未闭合唯一稿件必须保留。全局旧址兜底及旧兼容表已清退；当前角色显式选择领域目录／原已锁定附件声明，必要历史版本只用明确Git版本，不恢复旧build树、不新建兼容表。迁移须完整携带这些原件及可达Git历史，见[克隆与运行](../../README.md#克隆与运行)。dot按本次授权续作，本机仍暂停；模型普通档尚待实际执行验证。
 
 复核已锁定 SU221／Li-Xun 的旧 NAME 输入时，使用 [5B8ADC…准确历史原件](../../data/nomenclature/discovery/attempts/m2-source-version-history/locked-inputs/name-analysis-5B8ADC8149FA.tsv)，不把根目录的现行 NAME 表当作该旧版本；这不回滚当前正式表，也不改变既有稿件的接受状态。历史规则阅读记录同理按保存的领域原件取证，不要求重建当时整棵根工作区。
 
