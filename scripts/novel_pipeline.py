@@ -25151,6 +25151,9 @@ def assemble_m4_task_receipts(
     evidence_bindings: Sequence[dict[str, str]] | None = None,
     m3_evidence_commit_oid: str | None = None,
     m2_evidence_commit_oid: str | None = None,
+    accepted_m3_predecessor: dict[Path, bytes] | None = None,
+    changed_scopes: set[str] | None = None,
+    predecessor_commit_oid: str | None = None,
 ) -> dict[str, Any]:
     """Atomically append M4 history after validating the current controls.
 
@@ -25158,6 +25161,17 @@ def assemble_m4_task_receipts(
     Acceptance is determined solely by the chains referenced by the current
     pilot and style controls.
     """
+    inheritance_options = {}
+    if any(value is not None for value in
+           (accepted_m3_predecessor, changed_scopes, predecessor_commit_oid)):
+        if any(value is None for value in
+               (accepted_m3_predecessor, changed_scopes, predecessor_commit_oid)):
+            raise PipelineError("M4 inheritance requires exact predecessor bytes, changed scopes and explicit M2 predecessor commit together")
+        inheritance_options = {
+            "accepted_m3_predecessor": accepted_m3_predecessor,
+            "changed_scopes": changed_scopes,
+            "predecessor_commit_oid": predecessor_commit_oid,
+        }
     if _pipeline_governance._active_receipt_context() is not None:
         raise PipelineError("cannot assemble M4 inside a read-only receipt context")
     combined_text, _candidate_rows, official_registry_sha256 = _prepare_task_receipt_merge(
@@ -25193,6 +25207,7 @@ def assemble_m4_task_receipts(
             nomenclature_report = validate_nomenclature(
                 corpus, critical_sha256, receipt_path=temporary_path,
                 inherit_current_m2=_m2_external_route(load_json(NOMENCLATURE_MANIFEST_PATH)),
+                **inheritance_options,
                 **({"m2_evidence_commit_oid": m2_evidence_commit_oid}
                    if m2_evidence_commit_oid is not None else {}),
                 **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
