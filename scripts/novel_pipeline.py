@@ -245,14 +245,17 @@ def _with_nomenclature_receipt_context(function):
     return validate
 
 
+@_with_m3_receipt_evidence
 def _validate_document_receipts(
     document: Any, receipt_path: Path | None = None,
+    *, m3_evidence_commit_oid: str | None = None,
 ) -> dict[str, Any]:
     """Check the registry, but open only this consumer's explicit receipt chains.
 
     Nested sample chains are included. This selects evidence, not acceptance:
     the caller must still check its scope, subject, status and independent roles.
-    No path search, lifecycle-status exclusion or historical-output fallback.
+    No path search or lifecycle-status exclusion. An explicit M3 Git revision
+    supplies only absent required originals, never unrelated historical outputs.
     """
     ids: set[str] = set()
     def collect(value: Any) -> None:
@@ -24697,16 +24700,22 @@ def assemble_task_receipts(
     *,
     registry_path: Path = TASK_RECEIPTS_PATH,
     evidence_bindings: Sequence[dict[str, str]] | None = None,
+    m3_evidence_commit_oid: str | None = None,
 ) -> dict[str, Any]:
-    """Validate and atomically append receipt history from any milestone."""
-    combined_text, _candidate_rows, official_registry_sha256 = (
+    """Append actual incoming chains, without replaying unrelated old outputs."""
+    combined_text, candidate_rows, official_registry_sha256 = (
         _prepare_task_receipt_merge(candidate_path, registry_path=registry_path)
     )
     temporary_path = _temporary_receipt_registry(
         combined_text, prefix="receipts-assembled-"
     )
     try:
-        combined_report = validate_task_receipts(temporary_path)
+        # Registry structure stays global; only incoming outputs and their real
+        # review ancestors need byte validation. The read-only evidence scope
+        # ends before the existing atomic writer changes the registry.
+        combined_report = _validate_document_receipts(candidate_rows, temporary_path,
+            **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
+               if m3_evidence_commit_oid is not None else {}))
         if not combined_report["valid"]:
             raise PipelineError(
                 "Combined receipt candidate failed validation: "
@@ -25898,11 +25907,15 @@ def command_m3_receipts_assemble(args: argparse.Namespace) -> int:
 
 
 def command_receipts_assemble(args: argparse.Namespace) -> int:
-    report = assemble_task_receipts(args.candidate, **_cli_evidence_binding_args(args))
+    report = assemble_task_receipts(args.candidate, **_cli_evidence_binding_args(args),
+        **({"m3_evidence_commit_oid": args.m3_evidence_commit}
+           if getattr(args, "m3_evidence_commit", None) is not None else {}))
     _print_evidence_handoff(report)
     print(
-        f"Receipts assembled atomically: {report['receipt_count']} total / "
-        f"{report['accepted_chains']} accepted chains"
+        f"Receipts assembled atomically: {report['receipt_count']} registered / "
+        f"{report['accepted_chains']} accepted-chain records; "
+        f"{len(report.get('validated_output_receipt_ids', []))} incoming/ancestor "
+        "outputs byte-checked (not a full-history audit)"
     )
     return 0
 
@@ -27108,8 +27121,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--candidate",
         type=Path,
         required=True,
-        help="receipt TSV to append after full hash, lineage, and ID validation",
+        help="receipt TSV to append after registry structure and incoming-chain byte validation",
     )
+    receipts_assemble.add_argument("--m3-evidence-commit", default=None,
+                                  help="exact local Git revision only for absent M3 originals in the incoming chains")
     receipts_assemble.set_defaults(func=command_receipts_assemble)
     m4_receipts_assemble = subparsers.add_parser(
         "m4-receipts-assemble",
