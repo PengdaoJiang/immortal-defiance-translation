@@ -9282,6 +9282,7 @@ def m3_n2n4_batch_input_manifest_sha256(
     item_owners: dict[str, dict[str, str]],
     tables: dict[str, list[dict[str, str]]],
     m2_snapshot_path: Path = M2_NOMENCLATURE_SNAPSHOT_PATH,
+    m2_evidence_commit_oid: str | None = None,
     _m2_acceptance_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None,
     _current_critical_sha256: str | None = None,
 ) -> str:
@@ -9305,7 +9306,9 @@ def m3_n2n4_batch_input_manifest_sha256(
         except M3M2AcceptanceReuseError as exc:
             raise PipelineError(f"M3 M2 acceptance reuse rejected: {exc}") from exc
     elif snapshot.get("schema_version") == 2:
-        require_m2_external_acceptance_for_m3(m2_snapshot_path)
+        require_m2_external_acceptance_for_m3(m2_snapshot_path,
+            **({"m2_evidence_commit_oid": m2_evidence_commit_oid}
+               if m2_evidence_commit_oid is not None else {}))
     if snapshot.get("status") != "captured":
         raise PipelineError("M3 input manifest requires the captured M2 snapshot")
     return canonical_payload_sha256(
@@ -10728,9 +10731,9 @@ def validate_m3_n2n4_batch_artifacts(
         ))
         for receipt in (producer_receipt, review_receipt, adjudication_receipt):
             try:
-                _m2_locked_reference({
+                _m3_selected_domain_evidence({
                     "path": receipt["output_path"], "sha256": receipt["output_sha256"],
-                })
+                }, evidence_commit_oid=m3_evidence_commit_oid)
             except (PipelineError, OSError) as exc:
                 errors.append(f"M3 promotion representation chain output: {exc}")
         for child, parent in (
@@ -12440,7 +12443,9 @@ def _m2_inherited_current_rows(
     return result
 
 
-def require_m2_external_acceptance_for_m3(snapshot_path: Path) -> dict[str, Any]:
+def require_m2_external_acceptance_for_m3(
+    snapshot_path: Path, *, m2_evidence_commit_oid: str | None = None,
+) -> dict[str, Any]:
     """Verify unchanged, actually accepted current M2 without replaying old jobs.
 
     This is a narrow prerequisite result, not a validate_nomenclature report.
@@ -12448,6 +12453,10 @@ def require_m2_external_acceptance_for_m3(snapshot_path: Path) -> dict[str, Any]
     """
     if snapshot_path.resolve() != M2_NOMENCLATURE_SNAPSHOT_PATH.resolve():
         raise PipelineError("M3 v2 requires the formally accepted M2 snapshot path")
+    if (m2_evidence_commit_oid is not None and
+            (not isinstance(m2_evidence_commit_oid, str) or
+             not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", m2_evidence_commit_oid))):
+        raise PipelineError("Current M2 originals require one explicit full lowercase Git commit OID")
     watched: dict[Path, tuple[int, ...]] = {}
     def read(path: Path) -> bytes:
         path = Path(path)
@@ -12504,6 +12513,36 @@ def require_m2_external_acceptance_for_m3(snapshot_path: Path) -> dict[str, Any]
             if read(path) != raw:
                 raise PipelineError("Accepted M2 retained original changed")
             return raw
+        def table_original(ref: dict[str, Any], retained: Path, formal: Path) -> bytes:
+            # Retained signed originals are immutable. A present but drifted
+            # one must not be hidden by the mutable formal slot or Git.
+            if retained.exists():
+                return attached(ref, [retained])
+            try:
+                return attached(ref, [formal])
+            except PipelineError as exc:
+                if (m2_evidence_commit_oid is None or not str(exc).startswith(
+                        "M2 exact domain original missing or drifted:")):
+                    raise
+            if __package__:
+                from . import editorial_delta as editorial
+            else:
+                import editorial_delta as editorial
+            try:
+                # This exact formal slot belongs to the selected current M2
+                # P's identical input/output lock, checked by the caller. It
+                # is not the old build spelling or the earlier M2 predecessor.
+                logical = formal.relative_to(ROOT).as_posix()
+                view = editorial.GitPinnedEditorialView(ROOT, [{
+                    "path": logical, "storage_path": logical, "sha256": ref["sha256"],
+                }], commit_oid=m2_evidence_commit_oid)
+                raw = view.read_bytes(logical)
+                if "bytes" in ref and len(raw) != ref["bytes"]:
+                    raise PipelineError("Accepted M2 Git original signed byte count differs")
+                view.verify()
+                return raw
+            except editorial.EditorialDeltaError as exc:
+                raise PipelineError(f"Accepted current M2 exact Git original cannot be read: {exc}") from exc
         def package_json(ref: dict[str, Any]) -> dict[str, Any]:
             return json.loads(attached(ref, [producer_path.parent / PurePosixPath(ref["path"]).name]))
         input_ref = producer.get("input_manifest", {})
@@ -12556,7 +12595,7 @@ def require_m2_external_acceptance_for_m3(snapshot_path: Path) -> dict[str, Any]
             ref = selected[0]
             formal = NOMENCLATURE_DIR / f"{name}.tsv"
             retained = producer_path.parent / "locked-inputs" / f"{name}-{ref['sha256'][:12]}.tsv"
-            signed_tables[name] = rows(attached(ref, [retained, formal]), NOMENCLATURE_TABLE_SCHEMAS[name], name)
+            signed_tables[name] = rows(table_original(ref, retained, formal), NOMENCLATURE_TABLE_SCHEMAS[name], name)
             current_tables[name] = rows(read(formal), NOMENCLATURE_TABLE_SCHEMAS[name], name)
         tables = _m2_inherited_current_rows(current_tables, signed_tables)
         groups = screening["dispositions"]
@@ -12592,8 +12631,8 @@ def require_m2_external_acceptance_for_m3(snapshot_path: Path) -> dict[str, Any]
         if len(source_inputs) != 1 or len(source_outputs) != 1 or source_inputs[0] != source_outputs[0]:
             raise PipelineError("Accepted M2 sources lack identical P input/output locks")
         source_ref = source_inputs[0]
-        signed_source_rows = rows(attached(source_ref, [producer_path.parent / "locked-inputs" /
-            f"sources-{source_ref['sha256'][:12]}.tsv", RESEARCH_SOURCES_PATH]), RESEARCH_SOURCE_HEADER, "signed sources")
+        signed_source_rows = rows(table_original(source_ref, producer_path.parent / "locked-inputs" /
+            f"sources-{source_ref['sha256'][:12]}.tsv", RESEARCH_SOURCES_PATH), RESEARCH_SOURCE_HEADER, "signed sources")
         signed_sources = {row["source_id"]: row for row in signed_source_rows}
         if len(signed_sources) != len(signed_source_rows):
             raise PipelineError("Accepted M2 signed source IDs are duplicated")
@@ -13342,6 +13381,8 @@ def _m3_recent_accepted_scope_input_sha256(
     item_inputs: list[dict[str, str]], snapshot: dict[str, Any],
     tables: dict[str, list[dict[str, str]]], termbase_tables: dict[str, list[dict[str, str]]],
     research_source_metadata: dict[str, dict[str, str]],
+    m3_evidence_commit_oid: str | None = None,
+    current_m2_receipts: dict[str, Any] | None = None,
 ) -> str:
     """Inherit an unchanged scope from the latest accepted M3, not its old job.
 
@@ -13423,8 +13464,9 @@ def _m3_recent_accepted_scope_input_sha256(
         if logical not in selected_outputs:
             raise PipelineError("Latest M3 receipt reader was asked for an unselected output")
         if logical not in raw_outputs:
-            _, raw_outputs[logical] = _m2_domain_original_bytes(
-                {"path": logical, "sha256": selected_outputs[logical]}, [ROOT / logical])
+            _, raw_outputs[logical] = _m3_selected_domain_evidence(
+                {"path": logical, "sha256": selected_outputs[logical]},
+                evidence_commit_oid=m3_evidence_commit_oid)
         return raw_outputs[logical]
 
     selected = _pipeline_governance.validate_selected_task_receipts(
@@ -13492,7 +13534,8 @@ def _m3_recent_accepted_scope_input_sha256(
         _, current_screening = _m2_domain_original_bytes(current_ref, [current_p.parent / "inputs" /
             f"input-dispositions-{current_ref['sha256'][:12]}.json"])
         _m3_verify_unchanged_m2_dependencies(originals, set(item_ids), tables, research_source_metadata,
-            screening_documents=(old_screening, current_screening))
+            screening_documents=(old_screening, current_screening),
+            current_m2_receipts=current_m2_receipts)
         screening_view.verify()
     except editorial.EditorialDeltaError as exc:
         raise PipelineError(f"Latest M3 Chinese dependency original is unreadable: {exc}") from exc
@@ -13523,7 +13566,8 @@ def _m3_inherited_m2_input_sha256(
             producer=producer, producer_receipt=producer_receipt, review_receipt=review_receipt,
             adjudication_receipt=adjudication_receipt, batch_id=batch_id, item_inputs=item_inputs,
             snapshot=load_json(snapshot_path), tables=tables, termbase_tables=termbase_tables,
-            research_source_metadata=research_source_metadata)
+            research_source_metadata=research_source_metadata,
+            m3_evidence_commit_oid=m3_evidence_commit_oid, current_m2_receipts=receipts)
     manifest = _m3_locked_input_manifest(producer, producer_receipt, batch_id,
         m3_evidence_commit_oid=m3_evidence_commit_oid)
     snapshot = load_json(snapshot_path)
@@ -13604,11 +13648,13 @@ def _m3_verify_unchanged_m2_dependencies(
     originals: dict[Path, bytes], item_ids: set[str],
     tables: dict[str, list[dict[str, str]]], source_metadata: dict[str, dict[str, str]],
     *, screening_documents: tuple[bytes, bytes] | None = None,
+    current_m2_receipts: dict[str, Any] | None = None,
 ) -> None:
     """Unchanged item hashes alone do not cover shared Chinese source facts."""
     old_manifest = json.loads(originals[NOMENCLATURE_MANIFEST_PATH])
     new_manifest = load_json(NOMENCLATURE_MANIFEST_PATH)
     groups = []
+    screenings = []
     if screening_documents is not None and (not isinstance(screening_documents, tuple)
                                             or len(screening_documents) != 2):
         raise PipelineError("M3 inheritance needs both exact screening originals")
@@ -13620,10 +13666,70 @@ def _m3_verify_unchanged_m2_dependencies(
             if not isinstance(raw, bytes) or sha256_bytes(raw) != manifest["screening_evidence"]["sha256"]:
                 raise PipelineError("M3 inherited screening original differs from its signed byte identity")
             screening = json.loads(raw)
+        screenings.append(screening)
         groups.append({group["group_id"]: group for group in screening["dispositions"]
                        if item_ids & set(group["item_ids"])})
     if groups[0] != groups[1]:
-        raise PipelineError("M3 input inheritance cannot conceal changed Chinese screening dependencies")
+        # An accepted M2 may withdraw independent negative-screening members
+        # into their own positive research groups. No remaining package member
+        # acquires a dependency on that withdrawn case merely by sharing the
+        # old screening bucket. This is NOT general group intersection: every
+        # other field, claim, source, anchor and qualification stays exact.
+        def withdrawn_local_members(before: dict[str, Any], after: dict[str, Any]) -> bool:
+            mutable = {"item_ids", "input_ids"}
+            if (before.get("mode") != "no-additional-external"
+                    or before.get("required_claim_ids") != [] or before.get("inherited_chain")
+                    or {k: v for k, v in before.items() if k not in mutable}
+                    != {k: v for k, v in after.items() if k not in mutable}):
+                return False
+            old_ids, old_inputs = before.get("item_ids"), before.get("input_ids")
+            new_ids, new_inputs = after.get("item_ids"), after.get("input_ids")
+            if (not all(isinstance(value, list) for value in (old_ids, old_inputs, new_ids, new_inputs))
+                    or any(not isinstance(value, str) or not value for value in old_ids + old_inputs + new_ids + new_inputs)
+                    or len(old_ids) != len(set(old_ids)) or len(new_ids) != len(set(new_ids))
+                    or not set(new_ids) < set(old_ids)
+                    or set(old_inputs) != {"item:" + value for value in old_ids}
+                    or len(old_inputs) != len(old_ids)):
+                return False
+            removed = set(old_ids) - set(new_ids)
+            removed_inputs = {"item:" + value for value in removed}
+            if (removed & item_ids or new_ids != [value for value in old_ids if value not in removed]
+                    or new_inputs != [value for value in old_inputs if value not in removed_inputs]):
+                return False
+            for member in removed:
+                key = "item:" + member
+                destinations = [group for group in screenings[1]["dispositions"]
+                                if member in group.get("item_ids", []) or key in group.get("input_ids", [])]
+                if len(destinations) != 1:
+                    return False
+                destination = destinations[0]
+                claims = destination.get("required_claim_ids")
+                if (destination.get("group_id") == before["group_id"]
+                        or destination.get("item_ids") != [member] or destination.get("input_ids") != [key]
+                        or destination.get("mode") not in {"reuse", "new-research"}
+                        or not isinstance(claims, list) or not claims
+                        or any(not isinstance(claim, str) or not claim for claim in claims)
+                        or len(claims) != len(set(claims))):
+                    return False
+            return True
+        changed = {key for key in groups[0].keys() | groups[1].keys()
+                   if groups[0].get(key) != groups[1].get(key)}
+        if (groups[0].keys() != groups[1].keys() or any(
+                not withdrawn_local_members(groups[0][key], groups[1][key]) for key in changed)):
+            raise PipelineError("M3 input inheritance cannot conceal changed Chinese screening dependencies")
+        # Require the actual CURRENT accepted M2 chain which signed this exact
+        # screening, rather than a caller flag or a new inferred acceptance.
+        snapshot = load_json(M2_NOMENCLATURE_SNAPSHOT_PATH)
+        binding = validate_codex_artifact_receipts(snapshot, current_m2_receipts or {},
+            stage="M2", scope_id="PROJECT", producer_required=True, review_required=True,
+            acceptance_required=True, subject_sha256=governed_subject_sha256(snapshot))
+        if (snapshot.get("schema_version") != 2 or snapshot.get("status") != "captured"
+                or not (current_m2_receipts or {}).get("valid")
+                or binding["errors"] or not binding["receipt_chain_accepted"]
+                or snapshot.get("screening_sha256") != new_manifest["screening_evidence"]["sha256"]
+                or snapshot.get("source_critical_sha256") != new_manifest.get("source_critical_sha256")
+                or new_manifest.get("source_critical_sha256") != old_manifest.get("source_critical_sha256")):
+            raise PipelineError("M3 screening withdrawal requires its exact actually accepted current M2")
     # Retained, unselected historical origins are protected by the ordinary
     # complete item subject. They need not have a currently registered source.
     # Conversely, a shared group's OTHER members are genuine dependencies even
@@ -14012,6 +14118,7 @@ def validate_nomenclature(
     changed_scopes: set[str] | None = None,
     predecessor_commit_oid: str | None = None,
     m3_evidence_commit_oid: str | None = None,
+    m2_evidence_commit_oid: str | None = None,
     inherit_current_m2: bool = False,
 ) -> dict[str, Any]:
     """Validate provenance; an explicit view supplies only the logical TSV tables.
@@ -14126,7 +14233,9 @@ def validate_nomenclature(
         guard_reads = M3M2GuardReadSet()
         try:
             with guard_reads:
-                guard_report = require_m2_external_acceptance_for_m3(effective_m2_snapshot_path)
+                guard_report = require_m2_external_acceptance_for_m3(effective_m2_snapshot_path,
+                    **({"m2_evidence_commit_oid": m2_evidence_commit_oid}
+                       if m2_evidence_commit_oid is not None else {}))
             snapshot_after = m3_m2_snapshot_binding(effective_m2_snapshot_path)
             code_after = m3_m2_reuse_code_sha256s(code_paths)
             dependency_signatures = guard_reads.freeze()
@@ -24295,6 +24404,7 @@ def assemble_m3_naming_system(
     evidence_bindings: Sequence[dict[str, str]] | None = None,
     predecessor_commit_oid: str | None = None,
     m3_evidence_commit_oid: str | None = None,
+    m2_evidence_commit_oid: str | None = None,
 ) -> dict[str, Any]:
     """Atomically promote one complete M3 package/table candidate.
 
@@ -24370,12 +24480,16 @@ def assemble_m3_naming_system(
     )
     if current_m2_guard_used:
         current_report = require_m2_external_acceptance_for_m3(
-            M2_NOMENCLATURE_SNAPSHOT_PATH
+            M2_NOMENCLATURE_SNAPSHOT_PATH,
+            **({"m2_evidence_commit_oid": m2_evidence_commit_oid}
+               if m2_evidence_commit_oid is not None else {}),
         )
     else:
         current_report = validate_nomenclature(
             corpus, critical_sha256, receipt_path=registry_path,
             _chinese_only=successor_registry_path is None or after_m2_successor,
+            **({"m2_evidence_commit_oid": m2_evidence_commit_oid}
+               if m2_evidence_commit_oid is not None else {}),
             **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
                if m3_evidence_commit_oid is not None else {}),
         )
@@ -24399,7 +24513,9 @@ def assemble_m3_naming_system(
         )
     frozen_m2 = load_json(M2_NOMENCLATURE_SNAPSHOT_PATH)
     if frozen_m2.get("schema_version") == 2 and not current_m2_guard_used:
-        require_m2_external_acceptance_for_m3(M2_NOMENCLATURE_SNAPSHOT_PATH)
+        require_m2_external_acceptance_for_m3(M2_NOMENCLATURE_SNAPSHOT_PATH,
+            **({"m2_evidence_commit_oid": m2_evidence_commit_oid}
+               if m2_evidence_commit_oid is not None else {}))
     frozen_projection_sha256 = frozen_m2.get("chinese_projection_sha256")
     if current_report.get("chinese_projection_sha256") != frozen_projection_sha256:
         raise PipelineError("Current M2 Chinese projection is stale before M3 assembly")
@@ -24565,6 +24681,8 @@ def assemble_m3_naming_system(
             inheritance_options["inherit_current_m2"] = True
         if m3_evidence_commit_oid is not None:
             inheritance_options["m3_evidence_commit_oid"] = m3_evidence_commit_oid
+        if m2_evidence_commit_oid is not None:
+            inheritance_options["m2_evidence_commit_oid"] = m2_evidence_commit_oid
         candidate_report = validate_nomenclature(
             corpus,
             critical_sha256,
@@ -24666,6 +24784,7 @@ def assemble_m3_naming_system(
 
 def _preflight_m3_project_receipts(
     receipt_path: Path, *, m3_evidence_commit_oid: str | None = None,
+    m2_evidence_commit_oid: str | None = None,
 ) -> dict[str, Any]:
     """Bind PROJECT and return the actual validated inputs for its next step.
 
@@ -24677,7 +24796,9 @@ def _preflight_m3_project_receipts(
         corpus, critical_sha256, receipt_path=receipt_path,
         inherit_current_m2=_m2_external_route(load_json(NOMENCLATURE_MANIFEST_PATH)),
         **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
-           if m3_evidence_commit_oid is not None else {}))
+           if m3_evidence_commit_oid is not None else {}),
+        **({"m2_evidence_commit_oid": m2_evidence_commit_oid}
+           if m2_evidence_commit_oid is not None else {}))
     m2_snapshot = validate_m2_nomenclature_snapshot(
         report, critical_sha256, receipt_path=receipt_path
     )
@@ -24761,6 +24882,7 @@ def assemble_m3_task_receipts(
     registry_path: Path = TASK_RECEIPTS_PATH,
     evidence_bindings: Sequence[dict[str, str]] | None = None,
     m3_evidence_commit_oid: str | None = None,
+    m2_evidence_commit_oid: str | None = None,
 ) -> dict[str, Any]:
     """Atomically append an exact M3 PROJECT receipt chain.
 
@@ -24812,7 +24934,9 @@ def assemble_m3_task_receipts(
             )
         preflight = _preflight_m3_project_receipts(temporary_path,
             **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
-               if m3_evidence_commit_oid is not None else {}))
+               if m3_evidence_commit_oid is not None else {}),
+            **({"m2_evidence_commit_oid": m2_evidence_commit_oid}
+               if m2_evidence_commit_oid is not None else {}))
         result = {
             **combined_report,
             "nomenclature_report": preflight["nomenclature_report"],
@@ -24996,6 +25120,7 @@ def assemble_m4_task_receipts(
     registry_path: Path = TASK_RECEIPTS_PATH,
     evidence_bindings: Sequence[dict[str, str]] | None = None,
     m3_evidence_commit_oid: str | None = None,
+    m2_evidence_commit_oid: str | None = None,
 ) -> dict[str, Any]:
     """Atomically append M4 history after validating the current controls.
 
@@ -25038,6 +25163,8 @@ def assemble_m4_task_receipts(
             nomenclature_report = validate_nomenclature(
                 corpus, critical_sha256, receipt_path=temporary_path,
                 inherit_current_m2=_m2_external_route(load_json(NOMENCLATURE_MANIFEST_PATH)),
+                **({"m2_evidence_commit_oid": m2_evidence_commit_oid}
+                   if m2_evidence_commit_oid is not None else {}),
                 **({"m3_evidence_commit_oid": m3_evidence_commit_oid}
                    if m3_evidence_commit_oid is not None else {}),
             )
@@ -26088,6 +26215,8 @@ def command_m3_assemble(args: argparse.Namespace) -> int:
            if getattr(args, "m2_predecessor_commit", None) is not None else {}),
         **({"m3_evidence_commit_oid": args.m3_evidence_commit}
            if getattr(args, "m3_evidence_commit", None) is not None else {}),
+        **({"m2_evidence_commit_oid": args.m2_evidence_commit}
+           if getattr(args, "m2_evidence_commit", None) is not None else {}),
         **_cli_evidence_binding_args(args),
     )
     _print_evidence_handoff(report)
@@ -26102,6 +26231,8 @@ def command_m3_assemble(args: argparse.Namespace) -> int:
 
 def command_m3_receipts_assemble(args: argparse.Namespace) -> int:
     report = assemble_m3_task_receipts(args.candidate, **_cli_evidence_binding_args(args),
+        **({"m2_evidence_commit_oid": args.m2_evidence_commit}
+           if getattr(args, "m2_evidence_commit", None) is not None else {}),
         **({"m3_evidence_commit_oid": args.m3_evidence_commit}
            if getattr(args, "m3_evidence_commit", None) is not None else {}))
     _print_evidence_handoff(report)
@@ -26128,6 +26259,8 @@ def command_receipts_assemble(args: argparse.Namespace) -> int:
 
 def command_m4_receipts_assemble(args: argparse.Namespace) -> int:
     report = assemble_m4_task_receipts(args.candidate, **_cli_evidence_binding_args(args),
+        **({"m2_evidence_commit_oid": args.m2_evidence_commit}
+           if getattr(args, "m2_evidence_commit", None) is not None else {}),
         **({"m3_evidence_commit_oid": args.m3_evidence_commit}
            if getattr(args, "m3_evidence_commit", None) is not None else {}))
     _print_evidence_handoff(report)
@@ -26142,6 +26275,8 @@ def command_m3_snapshot_capture(args: argparse.Namespace) -> int:
     _, _, _, _, corpus, critical_sha256 = _current_corpus_for_assembly()
     nomenclature_report = validate_nomenclature(corpus, critical_sha256,
         inherit_current_m2=_m2_external_route(load_json(NOMENCLATURE_MANIFEST_PATH)),
+        **({"m2_evidence_commit_oid": args.m2_evidence_commit}
+           if getattr(args, "m2_evidence_commit", None) is not None else {}),
         **({"m3_evidence_commit_oid": args.m3_evidence_commit}
            if getattr(args, "m3_evidence_commit", None) is not None else {}))
     report = capture_m3_naming_snapshot(
@@ -27289,6 +27424,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--m3-evidence-commit", default=None,
         help="exact full local Git commit supplying absent locked M3 attachments; independent of the M2 predecessor, with no checkout or historical search",
     )
+    m3_assemble.add_argument("--m2-evidence-commit", default=None,
+        help="exact local Git revision supplying current accepted M2 signed table originals; independent of its predecessor and M3 evidence")
     m3_assemble.set_defaults(func=command_m3_assemble)
     m3_receipts_assemble = subparsers.add_parser(
         "m3-receipts-assemble",
@@ -27305,6 +27442,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     m3_receipts_assemble.add_argument("--m3-evidence-commit", default=None,
                                     help="exact local Git revision for absent locked M3 attachment originals")
+    m3_receipts_assemble.add_argument("--m2-evidence-commit", default=None,
+        help="exact local Git revision supplying current accepted M2 signed table originals; independent of its predecessor and M3 evidence")
     m3_receipts_assemble.set_defaults(func=command_m3_receipts_assemble)
     m3_snapshot_capture = subparsers.add_parser(
         "m3-snapshot-capture",
@@ -27316,6 +27455,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     m3_snapshot_capture.add_argument("--m3-evidence-commit", default=None,
                                     help="exact local Git revision for absent locked M3 attachment originals")
+    m3_snapshot_capture.add_argument("--m2-evidence-commit", default=None,
+        help="exact local Git revision supplying current accepted M2 signed table originals; independent of its predecessor and M3 evidence")
     m3_snapshot_capture.set_defaults(func=command_m3_snapshot_capture)
     receipts_assemble = subparsers.add_parser(
         "receipts-assemble",
@@ -27347,6 +27488,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     m4_receipts_assemble.add_argument("--m3-evidence-commit", default=None,
                                     help="exact local Git revision for absent locked M3 attachment originals")
+    m4_receipts_assemble.add_argument("--m2-evidence-commit", default=None,
+        help="exact local Git revision supplying current accepted M2 signed table originals; independent of its predecessor and M3 evidence")
     m4_receipts_assemble.set_defaults(func=command_m4_receipts_assemble)
     nomenclature_qa = subparsers.add_parser(
         "nomenclature-qa",

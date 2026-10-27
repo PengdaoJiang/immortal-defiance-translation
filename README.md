@@ -161,3 +161,5 @@ M0 那次有限规则修订默认继承已锁裁定中的宿主身份核验；`v
 - [责任与机器边界](docs/editorial/codex-governance.md)、[卷级生产合同](docs/workflow/translation-production.md)
 
 退役入口、旧候选三表及暂停研究只按明确引用取证；`.ignore` 仅收轻默认检索，不删除原件。不要从旧记录里的“下一步”重新派工，不新增邮箱、服务或重复台账。
+
+当前M2签定原件的后继读取：M3安装、PROJECT收据、snapshot capture及M4收据可显式传 `--m2-evidence-commit e237f01bb8ce60911514b29dbae5487f9e495177`。仅在保留领域原件缺席且可变正式槽已更新时，以既有Git读者在准确正式路径按原P锁SHA／长度读回；现存保留原件漂移、当前Chinese事实／责任／source／接受漂移仍拒绝。该版本不是ce592 M2前态，也不是242 M3原件；不可删除已保留的精确M2 NAME原件。它不回滚工作树、不复制旧表，不授予新文学接受。

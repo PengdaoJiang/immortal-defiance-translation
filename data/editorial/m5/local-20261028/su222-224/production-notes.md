@@ -6,8 +6,8 @@
 
 - SU223：63 段完整，**Core Members of the Clan**；源 SHA `C883C362EBDDA40EA875009C95F86C203B790142BE2126ACA19D4D50BFE9FDEE`。
 - SU224：88 段完整，**The Great Tree Is About to Fall**；源 SHA `14B1197EA2BF88C9C92224A858E99CC0E642629BD6C184E651D2A86C26E2ED0D`。
-- 两稿均逐段一一映射、合计151段，本人已逐段对回并连续英文顺读；候选 notes 已直接指向本说明正式领域路径，不需安装时改写。
-- SU222：102 段已起草，源 SHA `791281F9135FADD463B84F2FF0E9B5E965D0E43B6998023EB897DDA7842D38DE`；三点当地问题待独立处分，尚不计本轮完整交付，不影响上述两稿。
+- SU222：102 段完整，**Wang… Wang Lin?**；源 SHA `791281F9135FADD463B84F2FF0E9B5E965D0E43B6998023EB897DDA7842D38DE`。三点局部真 A 已接受，完整载体及不可拆段注已回接。
+- 三稿均逐段一一映射、合计253段，本人已逐段对回并连续英文顺读；候选 notes 直接指向本说明正式领域路径。SU223／224 已先交并核同；本次仅追加 SU222，不改两篇已交正文。
 
 ## 实际阅读与来源
 
@@ -33,4 +33,17 @@ SU224 藤一的可怕程度保藤八视角，不造权力排名；藤六名号�
 
 自核已修正未来魔头／已成者区别、P224-54 元婴与魂归属的代词歧义、P224-85 “四百年来”不误作确切年龄等。两稿源段hash、源序、非空全文、schema与现成 `validate_translation_units(validation_only=True)` 均过：63/63、88/88，0 errors、0 warnings。仅使用随后删除的临时候选 status fixture；正式台账未读写，entry_authorized 与 production_authorized 均false，不将机械检查当准入裁定。
 
-SU222 三点P已安放 `data/editorial/m5/local-20261028/su222-224/local-issues/producer/proposals.jsonl`，由本人核同 `B5B812B7DD3C9A93B86264702DCE6895D6766273B03D4F6E29400BCA94C4ECE3` 后交独立角色：阴阳老人／老者、黄大山、P79“七窍留下”残句。这里不预签接受；特别不以惯例补血或改中文。后续只按准确处分回接 SU222。
+## SU222 回接完成
+
+本人完整消费本批原 C、最终 C-v3 与真 A；最终 P v3 的三记录、15个完整载体记录（14个独立源段）均与当前正文精确对同，P55 双记录一致。准确领域均在 `data/editorial/m5/local-20261028/su222-224/local-issues/`：
+
+- `producer/proposals-v3.jsonl`：`0A4EA17B826DE5A5D6D00C50E7E504297EC05C55C2E2BEEF961E514D336BA2C5`，19169B。
+- `counter-review/counter-review.md`：`D5E41272906B0672B53DDDFF24BF4174D3AD8E377E9F631D8A4F7C41DF86FF9B`；`counter-review-v3.md`：`60F7F4570758B59AD364E7B81D0A3B5A6F3146E8F5E210C56FE40D5B40D74295`，6799B。
+- `adjudication/adjudication.md`：`1C4DD1E57ABB39328C267323F4FE32C3B3949629C12D38C56C86FA9A316D0581`，12091B；实际不同 A `/root/adjudicate_su222_local_issues`、C `/root/review_su222_local_issues`。接受只覆盖三点及完整载体，不伪称整章 M6 或全书许可。
+
+Old Man Yin-Yang 不生造老人职位、阴阳家身份或本名；Huang Dashan 的常规姓名分析不升格世系事实。P55 沉声、P59 阴沉缓说、P78 惊怔、P93 捏汗成语均按完整已接受载体保留。P79 确定死亡及光圈亮灭入正文，残缺原字／seven orifices／未知放入该段正式 `notes`；这不是恢复全部正文源义，不补血、不改中文、不授权无注输出。姓名缘由、年龄／教派及 P79 缺失谓宾继续未知，不以局部接受抹除。
+
+另实际完整读取 FORMATIONS 当前原件 NOM-000114 `/item_records/1`：`data/nomenclature/batches/attempts/M3-N2N4-20261011-FORMATIONS.cultural-20261022.producer.json`，SHA `4B966005B42AFFB5C3AA978A81526D11F53FECA07288B95F30979192F8F0602B`，1382977B；通过既有 reading view 所声明的 Git `340d9c4e502b9ae3a60f0f9593f50b4d82941674`。选择与 promotion conditions 规定小写类称、冠复数随当地，有大才带 great：P59 为 `every great mountain-guarding formation`，P73 无大为 `mountain-guarding formation`，不另裁名。
+
+SU222 本人102段逐段对回及连续顺读完成；完整源段映射、源hash、非空正文、schema、现成只读 validator 均通过，0 errors／0 warnings。A 后再核14个已接受完整段及P79 notes精确相同，正文无需改字。原P/C历史保留，未正式写入或登记；根负责唯一安装出口。
+
