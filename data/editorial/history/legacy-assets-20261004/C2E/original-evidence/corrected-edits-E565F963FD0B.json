@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "status": "counter-reviewed-corrections-for-adjudication-not-merged",
+  "target": "scripts/novel_pipeline.py",
+  "source_sha256_at_review": "3DB91D5A904DC1CF00655EF8EC4A12D74A75C9B1FDF2D529A1626EB6DC8B0E71",
+  "producer_task_id": "01a10436-765f-7fe3-baae-50b84bc870c8",
+  "locked_proposal_sha256": "558A2CC8D0B239942289DD623EE7692F4D4BED495BD916580E8EE38251396530",
+  "locked_edits_sha256": "911761CA6D014EBAA2D3666BBA51D43B89BB45CB634DE4BA3E00F4C2F4B53991",
+  "counter_identity_binding": "Host must bind this artifact to this invocation's thread.started; no inherited identity is asserted here.",
+  "application": "Apply all four exact old/new replacements to the declared base only after adjudication. These replace, rather than supplement, the four code fragments in P. Require each old fragment to match exactly once. Any later source change requires conflict-aware main-task integration, not a claim that this review examined that later code.",
+  "changes": [
+    {
+      "id": "E-N0-V2-SKIP-REVALIDATION",
+      "locator": "validate_nomenclature; base lines 8683-8691",
+      "disposition": "P code accepted unchanged",
+      "old_lines": [
+        "    inventory_coverage = validate_n0_inventory_coverage(",
+        "        corpus,",
+        "        item_owners,",
+        "        coverage_path=effective_coverage_path,",
+        "        receipt_path=receipt_path,",
+        "    )",
+        "    if not external_route:",
+        "        errors.extend(inventory_coverage[\"errors\"])",
+        "        warnings.extend(inventory_coverage[\"warnings\"])"
+      ],
+      "new_lines": [
+        "    if external_route:",
+        "        # Keep the legacy ledger byte-preserved; v2 does not rerun the",
+        "        # retired whole-book N0 rereview/recovery validation.",
+        "        inventory_coverage = {",
+        "            \"valid\": None,",
+        "            \"complete\": None,",
+        "            \"not_revalidated\": True,",
+        "            \"errors\": [],",
+        "            \"warnings\": [],",
+        "        }",
+        "    else:",
+        "        inventory_coverage = validate_n0_inventory_coverage(",
+        "            corpus,",
+        "            item_owners,",
+        "            coverage_path=effective_coverage_path,",
+        "            receipt_path=receipt_path,",
+        "        )",
+        "        errors.extend(inventory_coverage[\"errors\"])",
+        "        warnings.extend(inventory_coverage[\"warnings\"])"
+      ]
+    },
+    {
+      "id": "E-N0-REPORT-METADATA",
+      "locator": "validate_nomenclature; base line 9031",
+      "disposition": "P code accepted unchanged",
+      "old_lines": [
+        "            \"historical_n0\": {\"valid\": inventory_coverage[\"valid\"], \"complete\": inventory_coverage[\"complete\"], \"errors\": inventory_coverage[\"errors\"], \"warnings\": inventory_coverage[\"warnings\"]}} if external_route else {}),"
+      ],
+      "new_lines": [
+        "            \"historical_n0\": {\"status\": \"retained-not-revalidated\"}} if external_route else {}),"
+      ]
+    },
+    {
+      "id": "E-N0-REMOVE-UNUSED-HISTORY-LOCAL",
+      "locator": "nomenclature_markdown; base line 9097",
+      "disposition": "P code accepted unchanged",
+      "old_lines": [
+        "        history = report[\"historical_n0\"]"
+      ],
+      "new_lines": []
+    },
+    {
+      "id": "E-N0-REPORT-NOT-COMPLETE-CLAIM",
+      "locator": "nomenclature_markdown; base line 9104",
+      "disposition": "C corrects P's new string to retain the existing historical N0 report label without a completion claim",
+      "old_lines": [
+        "            f\"历史 N0 诊断有效：{'是' if history['valid'] else '否'}；历史义务完成：{'是' if history['complete'] else '否'}；不纳入 v2 完成配额。\","
+      ],
+      "new_lines": [
+        "            \"历史 N0 台账保留，本报告不重验；旧2093范围N0复审/恢复义务已退役且未记为完成。\","
+      ],
+      "reason": "The existing route smoke test asserts the historical N0 label. Preserve that label while retaining all of P's intended retirement/not-revalidated/not-completed semantics; no production test weakening is required."
+    }
+  ],
+  "screening_claim_corrections": [
+    {
+      "path": "data/nomenclature/m2-seed-obligations.tsv",
+      "also_applies_to_identical_copy": "build/staging/m2-repair-20260828-candidate/nomenclature/m2-seed-obligations.tsv",
+      "locked_input_sha256": "0E94F394990F73016A37874B207883A52E945E5C9762A0AA31B85DAA1964D0F8",
+      "P_claim": "15 kinds / distinct_allowed_kinds=15",
+      "C_corrected_claim": "15 distinct allowed_kinds field combinations; 14 distinct atomic kinds after splitting on semicolons",
+      "distinct_allowed_kinds_field_values": 15,
+      "distinct_atomic_kinds": 14,
+      "atomic_kinds": ["ability", "alias", "artifact", "cultural-concept", "epithet", "formation", "material", "nickname", "organization", "person-name", "place", "realm", "technique", "title"],
+      "effect": "Correct the adopted screening summary only. Do not rewrite P or either TSV. Counts of 135 records, 115 forms and 100 blank owner slots remain correct."
+    }
+  ],
+  "table_edits": [],
+  "not_reviewed": "The separate in-progress inherited dossier-chain compatibility proposal; no opinion or signature for its present or future code.",
+  "acceptance": "Requires the main adjudicator's explicit disposition and controlled integration; does not accept M2 or complete the separate dossier-consumer cleanup."
+}

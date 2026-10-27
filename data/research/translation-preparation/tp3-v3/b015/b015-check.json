@@ -1,0 +1,113 @@
+{
+  "record": "TP3 B015 independent fact check",
+  "status": "frozen",
+  "frozen_utc": "2026-10-02T21:40:26Z",
+  "checker_task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "producer_task_id": "01a0fe68-a86e-7081-8b27-fc83c66df2cc",
+  "producer_model": {"requested": "Luna/max", "server_route_independently_verified": false},
+  "continuous_context": {
+    "new_blind_context_claimed": false,
+    "b015_blind_completed_before_production_read": true,
+    "prior_b013_exposure": {"unit_id": "SU-000453", "paragraphs_read": 68, "disclosure_note": "Prior check read the entire source; the B013 report's P0050-P0058 range is only its cited span."}
+  },
+  "frozen_inputs": {
+    "production_md": {"path": "docs/research/translation-preparation/tp3-b015-production.md", "sha256": "768666A35EA4839C98A80FA16D92695659A3EC849D20AA9C86F8C93D8DFE4768"},
+    "production_json": {"path": "build/translation-preparation/tp3-v3/b015-production.json", "sha256": "AED0FDC589BA3E468CB5929763CE48D39D3BCEEC755353640D0B9C69BEF3DB38"},
+    "cli_ingestion_mapping": {"path": "build/translation-preparation/tp3-v3/b015-cli-ingestion.json", "sha256": "678B44320A93A719D721659D911FB51D360033E2C9D255C7528570707277C84D"},
+    "blind_md": {"path": "docs/research/translation-preparation/tp3-b015-blind.md", "sha256": "199402A8DD548B77AF60140F58D5D53E69560B203A9F0FC2F8E1484C90E430B4"},
+    "blind_json": {"path": "build/translation-preparation/tp3-v3/b015-blind.json", "sha256": "8FE224C17BD8E9DF71567B6C61850461393E624FDF412FD65EDECE8E83179CE4"},
+    "source_scope": {"path": "data/research/translation-preparation/tp3-source-scope-v3.json", "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"},
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "read_registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+    "source_read_py_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+  },
+  "method_and_scope": {
+    "reader": "python -B -X utf8 scripts/research/translation-preparation/source_read.py",
+    "production_scope": {"units": 32, "paragraphs": 2013, "characters": 100037},
+    "checker_did_not_independently_read_entire_batch": true,
+    "complete_full_sources_phase1": [
+      {"unit_id": "SU-000449", "paragraphs": 70, "characters": 3211},
+      {"unit_id": "SU-000464", "paragraphs": 67, "characters": 3165},
+      {"unit_id": "SU-000480", "paragraphs": 63, "characters": 3152}
+    ],
+    "complete_full_sources_phase2": [
+      {"unit_id": "SU-000459", "paragraphs": 58, "characters": 3142},
+      {"unit_id": "SU-000460", "paragraphs": 58, "characters": 3109},
+      {"unit_id": "SU-000461", "paragraphs": 67, "characters": 3177},
+      {"unit_id": "SU-000462", "paragraphs": 73, "characters": 3236, "count_basis": "combined 459-462 window total minus separately read 459-461"},
+      {"unit_id": "SU-000463", "paragraphs": 50, "characters": 2096},
+      {"unit_id": "SU-000465", "paragraphs": 69, "characters": 3148},
+      {"unit_id": "SU-000467", "paragraphs": 59, "characters": 3139},
+      {"unit_id": "SU-000468", "paragraphs": 60, "characters": 3120},
+      {"unit_id": "SU-000469", "paragraphs": 60, "characters": 3132},
+      {"unit_id": "SU-000470", "paragraphs": 55, "characters": 3153},
+      {"unit_id": "SU-000471", "paragraphs": 62, "characters": 3213},
+      {"unit_id": "SU-000472", "paragraphs": 55, "characters": 3121},
+      {"unit_id": "SU-000477", "paragraphs": 56, "characters": 3151},
+      {"unit_id": "SU-000478", "paragraphs": 64, "characters": 3200},
+      {"unit_id": "SU-000479", "paragraphs": 63, "characters": 3185},
+      {"unit_id": "SU-000481", "paragraphs": 64, "characters": 3163},
+      {"unit_id": "SU-000485", "paragraphs": 81, "characters": 4214},
+      {"unit_id": "SU-000528", "paragraphs": 60, "characters": 3228}
+    ],
+    "unique_phase2_full_source_totals": {"units": 18, "paragraphs": 1114, "characters": 56927},
+    "phase1_plus_phase2_unique_batch_totals": {"units": 21, "paragraphs": 1314, "characters": 66455},
+    "extra_read_paragraph": {"paragraph_id": "SU-001476-P0039", "complete": true, "outside_batch": true, "text_sha256": "BB50E69855C7A751630BA77EF6E5DAE1D67C0BC74D68724EF590AF8A103DB441"},
+    "extra_reference_calls": {"used": 24, "reference_budget": 24, "source_window_calls": 18, "exact_query_calls": 5, "paragraph_calls": 1, "external_sources": 0}
+  },
+  "call_log": [
+    {"n": 1, "kind": "window", "range": [459, 462], "reported_totals": {"paragraphs": 256, "characters": 12664}, "display_complete": false, "truncation": "tool output truncated within the combined window; 459 and 462 were displayed; 460 and 461 required full single-source restoration"},
+    {"n": 2, "kind": "window_restore", "range": [460, 460], "paragraphs": 58, "characters": 3109, "display_complete": true},
+    {"n": 3, "kind": "window_restore", "range": [461, 461], "paragraphs": 67, "characters": 3177, "display_complete": true},
+    {"n": 4, "kind": "window", "range": [467, 467], "paragraphs": 59, "characters": 3139, "display_complete": true},
+    {"n": 5, "kind": "window", "range": [469, 469], "paragraphs": 60, "characters": 3132, "display_complete": true},
+    {"n": 6, "kind": "window", "range": [471, 471], "paragraphs": 62, "characters": 3213, "display_complete": true},
+    {"n": 7, "kind": "window", "range": [472, 472], "paragraphs": 55, "characters": 3121, "display_complete": true},
+    {"n": 8, "kind": "window", "range": [479, 479], "paragraphs": 63, "characters": 3185, "display_complete": true},
+    {"n": 9, "kind": "window", "range": [463, 463], "paragraphs": 50, "characters": 2096, "display_complete": true},
+    {"n": 10, "kind": "window", "range": [465, 465], "paragraphs": 69, "characters": 3148, "display_complete": true},
+    {"n": 11, "kind": "window", "range": [470, 470], "paragraphs": 55, "characters": 3153, "display_complete": true},
+    {"n": 12, "kind": "window", "range": [478, 478], "paragraphs": 64, "characters": 3200, "display_complete": true},
+    {"n": 13, "kind": "window", "range": [485, 485], "paragraphs": 81, "characters": 4214, "display_complete": true},
+    {"n": 14, "kind": "window", "range": [528, 528], "paragraphs": 60, "characters": 3228, "display_complete": true},
+    {"n": 15, "kind": "window", "range": [481, 481], "paragraphs": 64, "characters": 3163, "display_complete": true},
+    {"n": 16, "kind": "paragraph", "anchor": "SU-001476-P0039", "display_complete": true},
+    {"n": 17, "kind": "window", "range": [477, 477], "paragraphs": 56, "characters": 3151, "display_complete": true},
+    {"n": 18, "kind": "window", "range": [468, 468], "paragraphs": 60, "characters": 3120, "display_complete": true},
+    {"n": 19, "kind": "query", "query": "秋壑", "hits": 2, "complete": true},
+    {"n": 20, "kind": "query", "query": "山有木兮木有枝", "hits": 1, "complete": true},
+    {"n": 21, "kind": "query", "query": "朝问道", "hits": 1, "complete": true},
+    {"n": 22, "kind": "query", "query": "踏入了第三步", "hits": 3, "complete": true},
+    {"n": 23, "kind": "query", "query": "紫系一脉第七子", "hits": 1, "complete": true},
+    {"n": 24, "kind": "window_repeat", "range": [459, 459], "paragraphs": 58, "characters": 3142, "display_complete": true, "reason": "确认截断的合并窗口中 SU-000459 的首末段和分源计数"}
+  ],
+  "candidate_dispositions": [
+    {"id": "B015-C01", "disposition": "retain", "anchor": "SU-000459-P0008; SU-000461-P0058-P0065; SU-000462-P0007-P0011", "note": "materials, modeled shape, blood condition, speed ceiling and full-book 秋壑 search supported"},
+    {"id": "B015-C02", "disposition": "retain_with_major_correction", "anchor": "SU-000467-P0007-P0013; SU-000469-P0055-P0057; SU-000471-P0003-P0039; SU-000472-P0029-P0052; SU-000479-P0003-P0007; SU-000485-P0068-P0074", "note": "separate disciple/line rank/title; distinguish ordinary monthly quota from title benefit; three Purple disciples present; Chen Tao, not Wang Lin, wins title before batch end"},
+    {"id": "B015-C03", "disposition": "retain", "anchor": "SU-000463-P0012-P0016; SU-000464-P0028-P0067; SU-000465-P0006-P0015; SU-000465-P0031-P0042", "note": "tests, cycle attribution and voluntary exits verified"},
+    {"id": "B015-C04", "disposition": "retain_with_scope_note", "anchor": "SU-000467-P0050-P0052; SU-000468-P0059-P0060; SU-000470-P0018-P0020; SU-000478-P0003; SU-000478-P0038-P0052; SU-000485-P0040-P0059; SU-000528-P0001-P0009", "note": "three imitated killer moves are not complete immortal art; thresholds and separate unnamed restriction art verified; source term appears as 九转炼仙诀 and later 九转炼仙术"},
+    {"id": "B015-C05", "disposition": "retain", "anchor": "SU-000460-P0035-P0042; SU-000471-P0028", "note": "male identity and attributed sung/quoted lines verified; each exact query has one hit; external provenance remains unverified"},
+    {"id": "B015-C06", "disposition": "retain_role_attribution", "anchor": "SU-000480-P0022-P0056", "note": "Tian Yunzi's distinctions and admitted uncertainty are local speech, not universal canon"},
+    {"id": "B015-C07", "disposition": "retain_with_sequence_correction", "anchor": "SU-000480-P0055-P0063; SU-000481-P0001-P0005; SU-001476-P0039", "note": "Sun Elder first objects then allows disclosure; identity remains withheld; half-step reference does not establish co-reference"},
+    {"id": "B015-C08", "disposition": "retain", "anchor": "SU-000477-P0008-P0016; SU-000477-P0039; SU-000477-P0046-P0048", "note": "observer's 古妖 guess, Chi Lie's 妖灵 assertion and Wang Lin's 古神 analogy remain separate"}
+  ],
+  "blind_unselected_review": [
+    {"anchor": "SU-000449-P0027-P0045", "decision": "no_new_candidate", "reason": "transmission episode and refusal of Suzaku title/vow are explicit locally; no production candidate misstates acceptance; the two life-soul paths and Wang Lin's conclusion about the crystal/極境 need no extra cultural or cross-chapter dossier here"},
+    {"anchor": "SU-000464-P0028-P0056", "decision": "covered_by_B015-C03", "reason": "carved woman remains unnamed; no identity inference"},
+    {"anchor": "SU-000480-P0022-P0056", "decision": "covered_by_B015-C06", "reason": "speaker-level explanation and limits retained"},
+    {"anchor": "SU-000480-P0004-P0019", "decision": "ordinary_unselected", "reason": "local memory-based animal description does not warrant a custody/material/effect history"}
+  ],
+  "scope_boundaries": {
+    "production_report_read": true,
+    "production_run_record_read": true,
+    "cli_ingestion_mapping_read": true,
+    "root_notes_or_other_check_reports_read": false,
+    "english_text_or_external_sources_consulted": false,
+    "new_candidate_proposed": false,
+    "formal_acceptance": false,
+    "production_or_blind_artifacts_modified": false
+  },
+  "output_sha256": {
+    "docs/research/translation-preparation/tp3-b015-check.md": "0CE3BC0F3BAA34A405AEC012A1C82FC11E294FA41C37551DB74D4DB58B66641D"
+  }
+}

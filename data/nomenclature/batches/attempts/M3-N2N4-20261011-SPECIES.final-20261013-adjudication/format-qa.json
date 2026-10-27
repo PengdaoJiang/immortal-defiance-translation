@@ -1,0 +1,2011 @@
+{
+  "scope": "Local rework adjudication format, exact P/C/subjects/attachments and read-view fidelity only",
+  "pipeline_sha256": "C1C084B790F4A75990EFA5B9AAC39B3918BD85D989605A63E6317FBB35F87750",
+  "pipeline_functions_used": [
+    "M3_N2N4_ADJUDICATION_REQUIRED_KEYS",
+    "M3_N2N4_ITEM_ADJUDICATION_REQUIRED_KEYS",
+    "_required_object_keys",
+    "_records_by_declared_item_set",
+    "nomenclature_item_subject_sha256",
+    "m3_n2n4_batch_subject_sha256",
+    "canonical_payload_sha256"
+  ],
+  "full_validate_m3_n2n4_batch_artifacts_executed": false,
+  "reason_full_acceptance_path_not_run": "Current pipeline acceptance path requires all accepted and registered formal chain. This artifact closes a rework attempt; no formal rows or receipt identities were fabricated to make that path pass.",
+  "literary_judgment_by_code": false,
+  "formal_acceptance": false,
+  "M2_guard_or_31_technical_tests_claimed": false,
+  "end_to_end_delivery_pass_claimed": false,
+  "checks": [
+    {
+      "check": "exact P and C byte locks",
+      "passed": true
+    },
+    {
+      "check": "C complete output lock",
+      "passed": true
+    },
+    {
+      "check": "same original P v10 output lock",
+      "passed": true
+    },
+    {
+      "check": "C frozen output identity.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output counter-review.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output item-reviews.md",
+      "passed": true
+    },
+    {
+      "check": "C frozen output judgments.tsv",
+      "passed": true
+    },
+    {
+      "check": "C frozen output review.md",
+      "passed": true
+    },
+    {
+      "check": "C frozen output reading-scope.md",
+      "passed": true
+    },
+    {
+      "check": "C frozen output findings.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output interface-observations.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output input-locks.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-inputs.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output qa.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output input-integrity-qa.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output reading-view-qa.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output new-chinese-windows.jsonl",
+      "passed": true
+    },
+    {
+      "check": "C frozen output navigation-map.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output projection-value-map.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output navigation-value-map.json",
+      "passed": true
+    },
+    {
+      "check": "C frozen output review_reader.py",
+      "passed": true
+    },
+    {
+      "check": "C frozen output verify_inputs.py",
+      "passed": true
+    },
+    {
+      "check": "C frozen output audit_views.py",
+      "passed": true
+    },
+    {
+      "check": "C frozen output finalize_review.py",
+      "passed": true
+    },
+    {
+      "check": "C frozen output handoff.md",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/002.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/003.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/004.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/005.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/006.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/007.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/008.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/009.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/010.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/011.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/012.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/013.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/014.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/projection-values/015.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/nav-prose/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/nav-prose/002.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/nav-prose/003.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/local-current/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/local-current/002.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/new-chinese/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-counter-review/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-decisions-final/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-decisions-inherited/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-decisions-inherited/002.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-form-review/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-item-review/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-producer/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-producer/002.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-producer-inherited/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-producer-inherited/002.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-producer-inherited/003.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-producer-inherited/004.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-producer-inherited/005.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-reading-notes/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-source-review/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/complete-sources-inherited/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/local-final-counter-review/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/local-final-external-notes/001.txt",
+      "passed": true
+    },
+    {
+      "check": "C frozen output read-views/local-final-producer/001.txt",
+      "passed": true
+    },
+    {
+      "check": "P confirmation frozen output confirmation.md",
+      "passed": true
+    },
+    {
+      "check": "P confirmation frozen output final-metadata-verification.json",
+      "passed": true
+    },
+    {
+      "check": "P confirmation frozen output input-locks.json",
+      "passed": true
+    },
+    {
+      "check": "P confirmation frozen output M3-N2N4-20261011-SPECIES.final-20261013.producer.json",
+      "passed": true
+    },
+    {
+      "check": "P confirmation frozen output verification.json",
+      "passed": true
+    },
+    {
+      "check": "exact standard adjudication root fields with truthful rework disposition",
+      "passed": true
+    },
+    {
+      "check": "exact 106 declared item set",
+      "passed": true
+    },
+    {
+      "check": "consistent linked source SRC-M3-SEP-RELDAO",
+      "passed": true
+    },
+    {
+      "check": "NOM-000018 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000018 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000018 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000025 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000025 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000025 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000117 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000117 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000117 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000133 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000133 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000133 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000135 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000135 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000135 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000168 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000168 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000168 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000172 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000172 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000172 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000186 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000186 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000186 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000190 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000190 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000190 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000203 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000203 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000203 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000228 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000228 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000228 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000316 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000316 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000316 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000357 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000357 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000357 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000358 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000358 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000358 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000386 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000386 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000386 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000414 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000414 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000414 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000415 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000415 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000415 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000426 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000426 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000426 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000457 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000457 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000457 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000458 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000458 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000458 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000543 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000543 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000543 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000567 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000567 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000567 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000612 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000612 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000612 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000631 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000631 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000631 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000641 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000641 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000641 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000673 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000673 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000673 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000694 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000694 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000694 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000756 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000756 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000756 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000757 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000757 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000757 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000759 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000759 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000759 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000887 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000887 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000887 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000928 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000928 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000928 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000934 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000934 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000934 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000959 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000959 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000959 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-000985 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-000985 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-000985 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001033 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001033 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001033 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001067 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001067 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001067 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001171 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001171 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001171 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001428 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001428 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001428 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001432 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001432 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001432 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001464 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001464 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001464 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001477 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001477 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001477 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001523 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001523 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001523 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001541 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001541 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001541 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001569 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001569 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001569 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001675 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001675 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001675 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001715 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001715 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001715 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001727 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001727 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001727 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001782 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001782 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001782 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001788 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001788 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001788 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001792 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001792 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001792 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001864 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001864 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001864 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001878 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001878 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001878 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001883 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001883 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001883 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001894 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001894 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001894 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001937 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001937 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001937 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001947 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001947 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001947 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001975 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001975 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001975 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001978 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001978 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001978 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001983 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001983 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001983 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-001992 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-001992 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-001992 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002017 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002017 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002017 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002051 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002051 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002051 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002078 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002078 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002078 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002081 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002081 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002081 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002093 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002093 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002093 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002102 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002102 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002102 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002103 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002103 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002103 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002105 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002105 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002105 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002129 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002129 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002129 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002130 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002130 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002130 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002131 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002131 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002131 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002132 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002132 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002132 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002190 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002190 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002190 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002231 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002231 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002231 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002233 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002233 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002233 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002278 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002278 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002278 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002314 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002314 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002314 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002386 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002386 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002386 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002488 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002488 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002488 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002498 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002498 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002498 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002542 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002542 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002542 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002602 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002602 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002602 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002618 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002618 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002618 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002630 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002630 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002630 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002697 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002697 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002697 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002707 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002707 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002707 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002710 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002710 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002710 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002720 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002720 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002720 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002760 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002760 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002760 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002882 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002882 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002882 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002927 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002927 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002927 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002949 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002949 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002949 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002958 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002958 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002958 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-002961 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-002961 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-002961 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003018 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003018 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003018 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003193 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003193 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003193 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003195 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003195 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003195 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003205 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003205 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003205 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003252 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003252 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003252 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003300 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003300 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003300 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003311 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003311 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003311 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003323 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003323 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003323 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003324 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003324 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003324 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003327 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003327 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003327 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "NOM-003331 recomputed M3 subject / P-C-A binding",
+      "passed": true
+    },
+    {
+      "check": "NOM-003331 selected rendering, strategy and owner",
+      "passed": true
+    },
+    {
+      "check": "NOM-003331 authored A reason present, not copied C reason",
+      "passed": true
+    },
+    {
+      "check": "recomputed exact batch subject",
+      "passed": true
+    },
+    {
+      "check": "attachment actual-use-current.jsonl",
+      "passed": true
+    },
+    {
+      "check": "attachment additional-current-use-projections.jsonl",
+      "passed": true
+    },
+    {
+      "check": "attachment conditional-forms-and-local-limits.jsonl",
+      "passed": true
+    },
+    {
+      "check": "attachment exact-P-promotion-representations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "attachment input-manifest.json",
+      "passed": true
+    },
+    {
+      "check": "attachment shared-additional-source-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "attachment shared-package-bounded-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "canonical M2 input manifest",
+      "passed": true
+    },
+    {
+      "check": "real item disposition counts",
+      "passed": true
+    },
+    {
+      "check": "attempt closed, no conditional/future signature",
+      "passed": true
+    },
+    {
+      "check": "full-context independent A identity",
+      "passed": true
+    },
+    {
+      "check": "25 existing forms, no duplicate allocation",
+      "passed": true
+    },
+    {
+      "check": "23 full-read local views exactly preserve P current payloads",
+      "passed": true
+    },
+    {
+      "check": "shared species projections equal scoped U4 local payloads; routing wrappers remain distinct",
+      "passed": true
+    },
+    {
+      "check": "49 directly read Chinese paragraph text hashes",
+      "passed": true
+    },
+    {
+      "check": "current critical file lock (not a full-book read claim)",
+      "passed": true
+    },
+    {
+      "check": "input unchanged AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/cli-construction/m3-five-ready-adjudications-spirit-counter-20261011-dz/job-06/reading-scope.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/cli-construction/m3-four-local-closures-20261007-bq/job-04/literary-delta.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/cli-construction/m3-realm-counter-spirit-interfaces-20261011-du/job-02/reading-scope.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/manifests/paragraphs.jsonl",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/evidence-archive-v9/installation-root/data/nomenclature/batches/attempts/M3-final-20261013-evidence/archive-index-v8.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-culture-species-v2/installation-root/data/nomenclature/batches/attempts/M3-final-20261013-evidence/lifecycle-successor-clarification/current-row-status-delta.jsonl",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-culture-species-v2/installation-root/data/nomenclature/batches/attempts/M3-final-20261013-evidence/lifecycle-successor-clarification/input-locks.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-culture-species-v2/installation-root/data/nomenclature/batches/attempts/M3-final-20261013-evidence/lifecycle-successor-clarification/output-locks.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-culture-species-v2/installation-root/data/nomenclature/batches/attempts/M3-final-20261013-evidence/lifecycle-successor-clarification/producer-clarification.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-species-archive-v10/installation-root/data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013/actual-use-current.jsonl",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-species-archive-v10/installation-root/data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013/additional-current-use-projections.jsonl",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-species-archive-v10/installation-root/data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013/conditional-forms-and-local-limits.jsonl",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-species-archive-v10/installation-root/data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013/exact-P-promotion-representations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-species-archive-v10/installation-root/data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013/input-manifest.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-species-archive-v10/installation-root/data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013/shared-additional-source-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-final-combination-astra-20261013/standard-packages-species-archive-v10/installation-root/data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013/shared-package-bounded-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-p-species-artifacts-20261013/final-standard-bounded-followup-20261013/handoff.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-p-species-artifacts-20261013/final-standard-species-v10-20261013/confirmation.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-p-species-artifacts-20261013/final-standard-species-v10-20261013/output-locks.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-p-species-artifacts-20261013/final-standard-v7-check-20261013/handoff.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-p-species-artifacts-20261013/producer-preparation.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/native-construction/m3-p-species-artifacts-20261013/strategy-supplement-20261013/producer-supplement.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged build/zh-critical.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/governance/schema.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/counter-review.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/findings.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/identity.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/input-locks.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/interface-observations.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/item-reviews.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/navigation-map.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/navigation-value-map.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/output-locks.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/projection-value-map.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/local-current/001.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/local-current/002.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/nav-prose/001.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/nav-prose/002.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/nav-prose/003.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/001.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/002.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/003.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/004.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/005.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/006.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/007.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/008.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/009.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/010.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/011.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/012.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/013.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/014.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/read-views/projection-values/015.txt",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/reading-scope.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013-counter/review.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.final-20261013.producer.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/adjudication.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/counter-review.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/decisions-final.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/decisions-inherited.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/form-review.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/item-review.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/producer-inherited.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/producer.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/reading-notes.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/source-review.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-complete/sources-inherited.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-local-final/adjudication.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-local-final/counter-review.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-local-final/external-notes.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-species-20261007-local-final/producer.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/C-operation-dispositions.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/C-review.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/C-use-review.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/P-effective-previews.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/P-precise-deltas.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/P-producer.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/P-use-decisions.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/adjudication.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/adoption-index.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/handoff-locks.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/input-locks.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/read-anchors.json",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/reading-scope.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged data/nomenclature/batches/attempts/M3-spirit-interfaces-20261011-final/use-adjudication.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged docs/editorial/codex-governance.md",
+      "passed": true
+    },
+    {
+      "check": "input unchanged scripts/novel_pipeline.py",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "status": "passed-applicable-format-checks"
+}

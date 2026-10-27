@@ -1,0 +1,342 @@
+{
+  "identity": "/root/m3_final_delivery_verification_sol",
+  "model": "GPT-6.1 Sol",
+  "reasoning_effort": "xhigh",
+  "scope": "Independent exact M4 AGENTS matcher patch and present M0 compatibility; no literary review/full QA/assembly/build.",
+  "at": "2026-10-18T06:22:16.608803+00:00",
+  "code_before_sha256": "492507A2793DD322DAE475E8350B421056D253AD902A5910B4DC1DE73DB66CEB",
+  "code_after_sha256": "DAADAEB2CDAFE0FE6A3112D713F6C8B1BA43FB26827C2D18251D996314B8B780",
+  "code_full_diff": "--- before\n+++ after\n@@ -316,7 +316,7 @@\n \r\n \r\n def _legacy_live_target_matches(path: str, reviewed_after: bytes, live: bytes) -> bool:\n-    \"\"\"Accept locked bytes or either exact, authorized AGENTS operations successor.\"\"\"\r\n+    \"\"\"Accept locked bytes or an exact, authorized AGENTS operations successor.\"\"\"\r\n     if live == reviewed_after:\n         return True\n     if path != \"AGENTS.md\":\n@@ -325,7 +325,16 @@\n     if operational is not None and live == operational:\r\n         return True\r\n     dispatch = _legacy_authorized_agents_dispatch_successor(reviewed_after)\r\n-    return dispatch is not None and live == dispatch\r\n+    if dispatch is None:\r\n+        return False\r\n+    if live == dispatch:\r\n+        return True\r\n+    # Human turn 01a14d38-6c90-74e2-b063-c81021736dd5 authorized M4/TP5,\r\n+    # stopping after M4. Bind both complete versions, not an arbitrary route edit.\r\n+    return (\r\n+        _legacy_sha256(dispatch) == \"94026F6BECFB6150A1D9569C35EB06D28E7B05BB70D47D13F924BCD940012EB1\"\r\n+        and _legacy_sha256(live) == \"F7BFAC6D768D1E8A4BB10FC0DE45C91FD0CC117682955C7961867C4B771B3D9A\"\r\n+    )\r\n \n \n def _legacy_canonical_sha256(value: Any) -> str:\n",
+  "AST_except_matcher_unchanged": true,
+  "independent_local_cases": [
+    {
+      "name": "exact-reviewed",
+      "target": "AGENTS.md",
+      "expected": true,
+      "actual": true,
+      "old_actual": true,
+      "pass": true
+    },
+    {
+      "name": "prior-operational",
+      "target": "AGENTS.md",
+      "expected": true,
+      "actual": true,
+      "old_actual": true,
+      "pass": true
+    },
+    {
+      "name": "prior-dispatch",
+      "target": "AGENTS.md",
+      "expected": true,
+      "actual": true,
+      "old_actual": true,
+      "pass": true
+    },
+    {
+      "name": "exact-authorized-M4",
+      "target": "AGENTS.md",
+      "expected": true,
+      "actual": true,
+      "old_actual": false,
+      "pass": true
+    },
+    {
+      "name": "wrong-main-canonical-task",
+      "target": "AGENTS.md",
+      "expected": false,
+      "actual": false,
+      "old_actual": false,
+      "pass": true
+    },
+    {
+      "name": "allow-old-English-editions",
+      "target": "AGENTS.md",
+      "expected": false,
+      "actual": false,
+      "old_actual": false,
+      "pass": true
+    },
+    {
+      "name": "weaken-independent-chain",
+      "target": "AGENTS.md",
+      "expected": false,
+      "actual": false,
+      "old_actual": false,
+      "pass": true
+    },
+    {
+      "name": "wrong-TP5-stage",
+      "target": "AGENTS.md",
+      "expected": false,
+      "actual": false,
+      "old_actual": false,
+      "pass": true
+    },
+    {
+      "name": "extra-BOM",
+      "target": "AGENTS.md",
+      "expected": false,
+      "actual": false,
+      "old_actual": false,
+      "pass": true
+    },
+    {
+      "name": "line-ending-byte-drift",
+      "target": "AGENTS.md",
+      "expected": false,
+      "actual": false,
+      "old_actual": false,
+      "pass": true
+    },
+    {
+      "name": "wrong-target-path",
+      "target": "docs/editorial/codex-governance.md",
+      "expected": false,
+      "actual": false,
+      "old_actual": false,
+      "pass": true
+    },
+    {
+      "name": "wrong-predecessor-outside-anchor",
+      "target": "AGENTS.md",
+      "expected": false,
+      "actual": false,
+      "old_actual": false,
+      "pass": true
+    },
+    {
+      "name": "missing-dispatch-anchor",
+      "target": "AGENTS.md",
+      "expected": false,
+      "actual": false,
+      "old_actual": false,
+      "pass": true
+    }
+  ],
+  "AGENTS_sha256": "F7BFAC6D768D1E8A4BB10FC0DE45C91FD0CC117682955C7961867C4B771B3D9A",
+  "recognized_dispatch_sha256": "94026F6BECFB6150A1D9569C35EB06D28E7B05BB70D47D13F924BCD940012EB1",
+  "direct_M0_compatibility": {
+    "valid": true,
+    "binding": "exact-seven-reviewed-legacy-asset-transition-and-three-M3-list-deletions",
+    "current_subject_sha256": "09E5B87FEE9A4D1B0E8438672D62F14DE5B2D9E54D27794C43F7B52D2BBEC7CC",
+    "accepted_historical_subject_sha256": "45EE706D0484A8BEC13B29C8079AB3FA3EB16DF80781FFADA1D24FAB604764C7",
+    "new_literary_acceptance": false,
+    "m1_re_signed": false,
+    "receipt_input_rewritten": false
+  },
+  "official_receipts": {
+    "valid": true,
+    "receipt_count": 3563,
+    "errors": [],
+    "sha256": "23283E984E3E74F6D0773BF7E8C2C5E264D84FDCB17D54240FAEBA8D8A82D9FF"
+  },
+  "M0_seconds": 11.207614600018132,
+  "pipeline_full_QA_executed": false,
+  "full_test_module_reexecuted_by_this_agent": false,
+  "unchanged_guard_and_proof_contract": "Only the matcher function differs; M2 actual guard, in-call reuse seal/scope/dependency validation and M3/M4 acceptance functions unchanged.",
+  "root_full_module_and_baseline_results": {
+    "before": {
+      "path": "build/native-construction/root-m4-final-install-20261018/m4-route-before-regression.log",
+      "sha256": "C080A5B0661127508E243B5729ED203A61A3DFA9678C8C2CE8DF4A9A29E3FFAE",
+      "tests_run": 15,
+      "seconds": 16.733,
+      "failure_count": 9,
+      "error_count": 2,
+      "failing_cases": [
+        {
+          "kind": "ERROR",
+          "test": "test_exact_prior_registry_bytes_reconstructed",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_exact_prior_registry_bytes_reconstructed"
+        },
+        {
+          "kind": "ERROR",
+          "test": "test_only_governance_prestate_is_composed",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_only_governance_prestate_is_composed"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_invalid_receipts_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_invalid_receipts_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_lifecycle_cannot_alter_provenance",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_lifecycle_cannot_alter_provenance"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_lifecycle_value_mismatch_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_lifecycle_value_mismatch_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_m0_evidence_and_snapshot_remain_bound",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_m0_evidence_and_snapshot_remain_bound"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_nonindependent_or_wrong_status_chain_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_nonindependent_or_wrong_status_chain_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_nonindependent_or_wrong_status_chain_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_silent_m1_relock_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_silent_m1_relock_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_undeclared_historical_registry_change_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_undeclared_historical_registry_change_rejected"
+        }
+      ],
+      "new_M4_test_ok_lines": []
+    },
+    "after": {
+      "path": "build/native-construction/root-m4-final-install-20261018/m4-route-regression.log",
+      "sha256": "AAED9C1B4FF6146AE90F52CBDFBE9D08A5EF8AE187AA53A0F0DAF063A28FBBAC",
+      "tests_run": 18,
+      "seconds": 16.723,
+      "failure_count": 9,
+      "error_count": 2,
+      "failing_cases": [
+        {
+          "kind": "ERROR",
+          "test": "test_exact_prior_registry_bytes_reconstructed",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_exact_prior_registry_bytes_reconstructed"
+        },
+        {
+          "kind": "ERROR",
+          "test": "test_only_governance_prestate_is_composed",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_only_governance_prestate_is_composed"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_invalid_receipts_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_invalid_receipts_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_lifecycle_cannot_alter_provenance",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_lifecycle_cannot_alter_provenance"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_lifecycle_value_mismatch_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_lifecycle_value_mismatch_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_m0_evidence_and_snapshot_remain_bound",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_m0_evidence_and_snapshot_remain_bound"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_nonindependent_or_wrong_status_chain_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_nonindependent_or_wrong_status_chain_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_nonindependent_or_wrong_status_chain_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_silent_m1_relock_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_silent_m1_relock_rejected"
+        },
+        {
+          "kind": "FAIL",
+          "test": "test_undeclared_historical_registry_change_rejected",
+          "class": "tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_undeclared_historical_registry_change_rejected"
+        }
+      ],
+      "new_M4_test_ok_lines": [
+        "test_drifted_predecessor_rejected (tests.test_m2_recovery_successor.AuthorizedM4RouteTests.test_drifted_predecessor_rejected) ... ok",
+        "test_exact_authorized_route_and_prior_versions (tests.test_m2_recovery_successor.AuthorizedM4RouteTests.test_exact_authorized_route_and_prior_versions) ... ok",
+        "test_extra_edits_or_unrelated_path_rejected (tests.test_m2_recovery_successor.AuthorizedM4RouteTests.test_extra_edits_or_unrelated_path_rejected) ... ok"
+      ]
+    },
+    "exact_failure_case_list_equal": true,
+    "new_M4_tests_passed": 3,
+    "full_module_all_passed": false,
+    "meaning": "The old 15 tests assert the historic M2 recovery-time registry boundary; both original and patched modules retain the same nine failures/two errors with the expanded current registry. This patch neither repairs those historical tests nor alters official state."
+  },
+  "actual_pre_patch_current_report": {
+    "path": "build/native-construction/root-m4-final-install-20261018/m4-entry-nomenclature-current.json",
+    "sha256": "D5D4158A6B1ECB18CD34850313EB1D47EC730A1889C03BB2C2F9110A38C33AC1",
+    "flags": {
+      "valid": false,
+      "english_naming_complete": false,
+      "canonical_promotion_complete": false,
+      "active_item_count": 3355,
+      "accepted_m3_batches": 0,
+      "canonical_promotions": 0,
+      "english_projection_sha256": "1C1ACB6972CBE2D6005F803A1C926F1F9A28AAB23D94C8D050E7F1780CC2172C"
+    },
+    "error_summaries": [
+      {
+        "index": 0,
+        "length": 67,
+        "prefix": "M2 v2 forbids new English candidates before formal M1/M2 acceptance",
+        "sha256": "8134ED2F3516EF508097C38704AC4072D9265A5232E7C89FFB05231D601F1CE8"
+      },
+      {
+        "index": 1,
+        "length": 67,
+        "prefix": "M2 v2 forbids new English candidates before formal M1/M2 acceptance",
+        "sha256": "8134ED2F3516EF508097C38704AC4072D9265A5232E7C89FFB05231D601F1CE8"
+      },
+      {
+        "index": 2,
+        "length": 50,
+        "prefix": "M2 v2 forbids new English name-analysis candidates",
+        "sha256": "D0150297DB53FBBAB19699F9820FFB28789E280EF494E30ECC370758895F73E3"
+      },
+      {
+        "index": 3,
+        "length": 47052,
+        "prefix": "M3 active dossiers must cover the active item set exactly once; missing=['NOM-000001', 'NOM-000002', 'NOM-000003', 'NOM-000004', 'NOM-000005', 'NOM-000006', 'NOM-000007', 'NOM-000008', 'NOM-000009', '",
+        "sha256": "CCBB7718CBB344364565CB13F650BBC1FEA35AEBD3E7F21BFF925FA5ECD0D277"
+      },
+      {
+        "index": 4,
+        "length": 188,
+        "prefix": "nomenclature manifest declares English naming complete but one or more active items lack approved status, a canonical owner, exactly one approved rendering, or an accepted M3 Codex dossier",
+        "sha256": "6ABF0F04F6B202E65DEB2E8D355D4AC896ADDCDF8F0454D828C468EC1FBA56AB"
+      },
+      {
+        "index": 5,
+        "length": 137,
+        "prefix": "nomenclature manifest declares English naming complete before every active approved rendering is promoted to its canonical termbase owner",
+        "sha256": "F900C4EE312C548424E6FF16D64B146F2D73D9B7BA86E288B518C2EFBD0CEB3F"
+      }
+    ],
+    "all_six_match_root_branch_diagnostic": true,
+    "meaning": "Actual report confirms the permission-false view that hid English/M3 rows; it is retained as pre-patch failure, not reinterpreted as changed formal nomenclature."
+  },
+  "other_prior_diagnostic_inputs_unchanged": true,
+  "prior_frozen_outputs_unchanged": true,
+  "technical_review_pass": true,
+  "limitations": [
+    "No new full nomenclature QA, M2 guard, assembly or build was executed by this verifier. The main task standard operation must validate the actual whole current state.",
+    "The complete test module is not all-passing: old-registry baseline failures are explicitly retained and identical before/after.",
+    "No source/naming/literary acceptance or formal table/receipt/snapshot/gate mutation was made by this verifier."
+  ],
+  "frozen_at": "2026-10-18T06:23:18.351979+00:00"
+}

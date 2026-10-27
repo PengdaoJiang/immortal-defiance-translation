@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "dossier_type": "m1-bounded-six-source-questions-counter-review-difference",
+  "date": "2026-10-03",
+  "stage": "M1",
+  "status": "counter-review-completed-proposal-unaccepted",
+  "producer_task_id": "01a10160-6fc7-7db3-a970-36daeb05affb",
+  "counter_reviewer_task_id": null,
+  "identity_binding": "本次真实C由宿主thread.started绑定；不以owner、环境ID或P身份代签。",
+  "producer_md_path": "data/nomenclature/discovery/r1-20261003-six-source-questions.producer.md",
+  "producer_md_sha256": "D9A969ECC5B1EC966C367C4D9B7AD5FC14509A1A822046E9ABE5C65FF38D51E2",
+  "producer_json_path": "data/nomenclature/discovery/r1-20261003-six-source-questions.producer.json",
+  "producer_json_sha256": "E894B092946558379C79EDFB2F16BCE13B4FDFA1ADA7E39A4FD85F062AE19C6E",
+  "subject_sha256": "1D147273A663DE1EBD13D8A1E0EE54660FC6FDD388E9E36296DDFFB2BED7C3E9",
+  "source_critical_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+  "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+  "patch_ledger_sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE",
+  "latest_five_n1_adjudication_sha256": "E56B744B60351D6E829D8FD3223D7BE4D6DB4536B23484561BB8DF6CE4399CA6",
+  "read_anchor_projection_sha256": "8C33D4A2C8FF2D057AB960016799DA3172DE2632E7C1121A16539FAB6E41DD20",
+  "read_range_definition": "counter-review.md实读表各窗口的并集；物理SU编号；不作全书覆盖指标。",
+  "recommendations": [
+    {
+      "question_number": 1,
+      "anchor": "SU-000997-P0013",
+      "recommendation": "支持修复",
+      "producer_component": "/payload/questions/0/patch_proposal",
+      "proposed_patch": "继承受审P该组件，限baseline L62704一次空虚子→虚空子。",
+      "reasoning_locator": "counter-review.md第1节"
+    },
+    {
+      "question_number": 2,
+      "anchor": "SU-000998-P0027",
+      "recommendation": "需调整",
+      "producer_component": "/payload/questions/1",
+      "producer_decision": "retain-literal-source-question",
+      "counter_review_proposed_decision": "propose-local-patch",
+      "reasoning_locator": "counter-review.md第2节",
+      "replacement": "孙姓紫袍男子",
+      "patch_proposal": {
+        "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+        "kind": "replace_text",
+        "source_line": 62780,
+        "expected": "赵姓紫袍男子",
+        "replacement": "孙姓紫袍男子",
+        "expected_occurrences": 1,
+        "baseline_exact_line": "　　阵法外，此刻天空一阵扭曲，却是有三人幻化而出，正是凌天候与赵姓紫袍男子，在二人中间，虚空子神色平静，但双目开阖中却有精光一闪而过。",
+        "baseline_line_sha256": "E7389EDFA8D96A2F75BA05320B78BEC886CEC255CC0E862BE73F151FDC673B66",
+        "replacement_exact_line": "　　阵法外，此刻天空一阵扭曲，却是有三人幻化而出，正是凌天候与孙姓紫袍男子，在二人中间，虚空子神色平静，但双目开阖中却有精光一闪而过。",
+        "replacement_line_sha256": "033B35492C52D8570166F344865A588AAE6C68B717F0DA16E91393ABCE9A76E0",
+        "existing_anchored_patches_any_status": [],
+        "global_literal_matches_before_or_after_any_status": [],
+        "patch_id": null,
+        "issue_id": null,
+        "status": "counter-review-proposal-only",
+        "application_scope": "仅baseline L62780，不做replace_global；须第三裁明确处置。"
+      },
+      "effective_note_if_adjudicator_adopts": "SU-000998-P0027赵姓紫袍男子建议最小修复为孙姓紫袍男子；依据981–983的姓氏自报与同行、997–998同一开启事件的三人承接及1009宠兽和入府集合回接。本提案未经裁定和补丁生成，现行赵字不变；原赵形与历史留疑保留，不登记为确定别名或另一个稳定人物。正式修复后只将本锚有效称形接孙善，其他赵姓、紫袍和孙姓用例不批量变更。",
+      "current_evidence_policy": "冻结P的current_evidence原样保存；不得把拟改整行冒充现行源文。",
+      "formal_status_policy": "不自动删除source_question，不置clean、approved、accepted或unresolvable；依第三裁与正式补丁实际链办理。",
+      "alternative_if_adjudicator_rejects": "沿P原字留疑方案；如实保留C异议。"
+    },
+    {
+      "question_number": 3,
+      "anchor": "SU-001006-P0037",
+      "recommendation": "支持修复",
+      "producer_component": "/payload/questions/2/patch_proposal",
+      "proposed_patch": "继承受审P该组件，限baseline L63312一次火中取粟→火中取栗。",
+      "reasoning_locator": "counter-review.md第3节",
+      "consumption_limit": "保王林自取元力语用；黄豆大小火苗已检验，不作有意改典的正证；147不寒而栗为已校critical反例。"
+    },
+    {
+      "question_number": 4,
+      "anchor": "SU-001006#heading",
+      "recommendation": "支持留疑",
+      "producer_component": "/payload/questions/3",
+      "patch_proposal": null,
+      "reasoning_locator": "counter-review.md第4节",
+      "consumption_limit": "青霜？题字问号全保，正文猜青霖及1016赠晶者桥不自动校题；保字不证作者有意如此。"
+    },
+    {
+      "question_number": 5,
+      "anchor": "SU-001008-P0006",
+      "recommendation": "支持留疑",
+      "producer_component": "/payload/questions/4",
+      "patch_proposal": null,
+      "reasoning_locator": "counter-review.md第5节",
+      "effective_consumption_text": "原句“不祥”保留；功能资料及本书相近转折结构使“不详”成为较强拟校方向，但“不祥”的负面评价让步读法尚不能排除。前段杀夺仅属取得经过的传闻，不证明功效有害。虚空子的识别推测、典籍记录和传闻各守声源与确定程度；本处不认证灾祸功效，也不无声释成确定未知。"
+    },
+    {
+      "question_number": 6,
+      "anchor": "SU-001009-P0038",
+      "recommendation": "支持修复",
+      "producer_component": "/payload/questions/5/patch_proposal",
+      "proposed_patch": "继承受审P该组件，限baseline L63550一次从气馁→从其内。",
+      "reasoning_locator": "counter-review.md第6节",
+      "consumption_limit": "器内亦可组空间短语，不能仅以原句未先出现器字绝对排除；其内有本地代词方位连续回指和同瓶后继支持，器内只为较弱重写。保瓶／火山比拟及其他合法气馁。"
+    }
+  ],
+  "difference_application_policy": "此JSON只为文学反审差分，不是JSON Patch、不改冻结producer.json、不供自动正式晋升。第三裁应审全部六项及第2项分歧；正式写入由宿主办理。",
+  "boundary": "本job交稿冻结停止；不进入M2全组复审、M3、M4或TP5，不新增审批层。"
+}

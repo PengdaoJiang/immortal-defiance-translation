@@ -1,0 +1,23 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "未完成，未冻结，未创建本次P收据",
+      "completed_before_failure": "182批旧链核验、标准候选源文及清单、30段差分核验",
+      "failure": "首批继承映射序列化时，验证器运行态收据含datetime，不能直接JSON化",
+      "repair": "改为从正式TSV原字段取继承收据，验证仍使用标准函数；不修改协议、根文件或旧记录",
+      "acceptance_failure": false
+    },
+    {
+      "attempt": 2,
+      "result": "成功生成完整候选，尚未正式接受",
+      "candidate_batches": 182,
+      "changed_source_units": 29,
+      "changed_paragraphs": 30,
+      "standard_candidate_critical_sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+      "producer_receipts": 182,
+      "accepted_chains": 0,
+      "evidence": "build/pipeline-trial.json"
+    }
+  ]
+}

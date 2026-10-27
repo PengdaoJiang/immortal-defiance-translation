@@ -1,0 +1,23 @@
+# TITLES 当前三字段后继独立双语复核
+
+本C建议采用当前343项：两项三字段返修已准确落实，341项未变有效判断与全部实际用途继承；新增命名选择0，额外要求返修0。status=completed、recommendation=accepted只表示本C完成并建议采用。旧A的341采用/两项返修及旧尝试rework-required原样保留，本次不能由旧签名直接获得接受。
+
+真实C为01a14c1d-93f7-73b1-9b93-58ee9478bff9，依据当前job首条thread.started；isolated-context。本人与当前P /root/m3_p_names_titles、旧C /root/m3_titles_final_counter及旧A互异，不冒旧暂停C读域。派单指定GPT-6 Astra/xhigh，不冒称后端遥测。7149/7150/7151只沿派单预留，本job不发行收据。
+
+受审P为build/native-construction/m3-p-names-titles-20261013/final-M2-v32-20261015/titles/M3-N2N4-20261011-TITLES.final-m2-20261015.producer.json，SHA256 0EF6E6F9B6A1DC2E612D0E69FB486548686D7C3C159993AC1E2CC9CA5226FD5D；subject 58DB174ACC48CD84ECAD71B9F9BA9D3A4D0E6F54F9534E10EE80B08FF132FFED；canonical input 5BB573679CFD0A0135BA1218A990E1F6998893CB0AB74A9CF8CF5306BB107594。四输出及output-locks A442383685C71E86DF7955836C12116D2FE0D5259AC4AB932258A6DA38523938核同。冻结build与candidate_local_path是实际读本，不声明formal_target安装。
+
+本轮实读当前P确认、changes-and-inheritance、三字段原P返修说明及426B05C6D1A40706F8AB0AD3EE8B1BBD0C334C58017F3F5D7A999580DE0CEE94操作、旧准确C完整review/最终addendum/字节确认及两项具体意见、旧A完整报告和两项处分、当前两项projection与必要handoff。原链EA11D49C3AF4732309F9CA08A7BF593F8EEBC8542FA8E52E09C437D4B5752C0C → F78AB1FE60CA0C1BB38D8B678C94A43A2803CB750997A93CBFDEC6D5A2D9F3A0 → 111E61DE5B7B51692C80C896FACCC6D1B3B0EDFCFD02CF7F5F68D2CDC464E443保持；真实旧A为01a13ef5-27c7-7b23-bf3a-bf165cd84a3d。本次当前P另有真实作者确认，不沿原C/A签名预批新字段。
+
+NOM-003161/ENT-1475：支持仅把description中的“1291让姚家长老寻找他”改成“1291让妖宗太上长老寻找他”。1291P20呼玄炳，P21明示妖宗太上长老，P22发令，P23同一人遵命，P24命其寻找南云子等三人，P25—26命令与遵命连续。受令组织错接会误导实际叙事关系，当前after恢复该关系，并与已经正确的item.notes和NAME-000816一致。Nanyunzi为被寻者，不是受令者；不能改成王林受其命。现行/item_records/324/exact_current_projection/promotion/owner_rows/0/description与handoff第325行current_owner_row完全采用原P准确after，其余说明保留。整体道号、pinyin路线、无南姓证据及后史不倒灌均继承，旧AY259及owner_row_before不改。该项当前subject为DC3C81E54358DEBA5544720C3C6454910CC7954AB78DD12D5037E1EC7B3F6C3E。
+
+NOM-000927/ENT-0417：支持first_source_unit由SU-001082接SU-001697，description准确为“Canonical M3 owner for NOM-000927; bounded to the accepted M2 title sense at SU-001697-P0047.”。1082P1的女子说“圣皇／尊下神识烙印所化”，且未见真尸；“皇尊”不能跨这个词界独立成立。1697P47明称道古一脉皇尊，P48的族叔是另一个称呼关系；1699P1分别说皇尊统治和大天尊庇护，不能混成一个修为阶头。本次只把已有效item/NAME所绑实际称号锚承入owner，不重做首次出现研究。/item_records/66与handoff第67行新增current_owner_row均已准确接入两after；历史owner_row_before仍保1082，不全局替换。当前subject为B599A504D7DE5919A49D00E587820E08671C09920E1E27D530B15BE135EC9DE7。
+
+927的Imperial Venerable、REND-004934、NAME-001152和FORM-000297的the Imperial Venerable of Daogu不变；政治归属、女性持号者、潜在继承与实际在位时序、2028原称疑点继续按有效旧链。三脉、跨时代持号者不合并；NAME-000190、excluded ENPR-001068和旧锁原字只作历史。空actual-use索引或null条件载体不抹去完整原P行的用法。两项受审完整handoff中的AY原行与有效A原行已读，原名选择的其余未变理由直接继承。
+
+三操作逐值与当前P及两handoff核同。当前四条current_actual_A_disposition（1360/2005/2765/3127）与真实旧A逐值相等，其handoff96/177/274/323同值；全包condition-carrier及current-actual-TITLES-A-dispositions的完整处分已读。六个handoff承接的是准确两修与四条旧裁，未生成新选择。80个NAME治理镜像仅5011→7005，名单在当前绑定与逐项C准确承入；M2 subject全343不变、M3 subject只两项变化。M2 snapshot 4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418与v32正常结果复用。
+
+完整继承旧A已经真实采用的attendant of the Celestial Bull、Celestial Bull emissary、chief servant of the Five-Element Water Sanmo；不再把它们当本次新选。普通/敬呼/复数、attendant to的office构式、魂认可/魂铠/临时借力、chief修servant、of划主人、Sanmo未释类别和冥海后揭时序全部保留。旧A驳旧C的两错继续优先：1868P39为绿魔使者说话，1873P33三死四守。当前P原值正确，不按旧C错误返修；道义/恩泽泛语不增神职、世袭、免战或永久天尊制度。
+
+49形、十四接口/五说明、CE/CG等全部未变有效链连完整实际用法和真实责任继承。1497不因927局部错锚连坐；2005继续sect leader/Sect Leader。I1只属原0078精确接口及其责任，本C不签0078后继，不作全局Sect Master替换。source/voice、短称、未知关系、null/false和形成时pending原义保留；当前效力由准确后继说明，不改历史字节。
+
+本次直接新读中文16段：1291P20—26、1082P1—3、1697P45—49、1699P1；未新读341项逐项全文、天牛/五行全部源窗、全书或外源。旧C报告全文已读不等于其原阅读对象全被本C重读。标准逐项以准确hash与指针承入原C/A完整判断，两个返修项另写本轮完整支持理由与历史处分优先关系。外源URL、访问日和实际接触限度沿原链，不新增外部主张。本人确认标准C与本报告，仅交下一独立A；没有正式写入、重跑全池guard或进入M4。

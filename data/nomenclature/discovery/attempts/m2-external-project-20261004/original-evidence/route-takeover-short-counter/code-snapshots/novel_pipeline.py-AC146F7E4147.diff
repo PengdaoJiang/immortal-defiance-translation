@@ -1,0 +1,976 @@
+--- before/scripts/novel_pipeline.py
++++ candidate/scripts/novel_pipeline.py
+@@ -3318,7 +3318,16 @@
+             from scripts.m2_recovery_successor import m0_operational_compatibility
+         except ModuleNotFoundError:
+             from m2_recovery_successor import m0_operational_compatibility
+-        return m0_operational_compatibility(sys.modules[__name__], audit, receipts)
++        try:
++            return m0_operational_compatibility(sys.modules[__name__], audit, receipts)
++        except (PipelineError, OSError, KeyError, ValueError):
++            if validate_milestone_contract()["milestones"][2]["machine_profile"] != "zh-nomenclature-external-screening-final-v2":
++                raise
++            try:
++                from scripts.m2_recovery_successor import m0_external_route_compatibility
++            except ModuleNotFoundError:
++                from m2_recovery_successor import m0_external_route_compatibility
++            return m0_external_route_compatibility(sys.modules[__name__], audit, receipts)
+     except (PipelineError, OSError, KeyError, ValueError) as exc:
+         return {**current, "errors": [*current["errors"], str(exc)]}
+ 
+@@ -6536,6 +6545,8 @@
+     m2_snapshot_path: Path = M2_NOMENCLATURE_SNAPSHOT_PATH,
+ ) -> str:
+     snapshot = load_json(m2_snapshot_path)
++    if snapshot.get("schema_version") == 2:
++        require_m2_external_acceptance_for_m3(m2_snapshot_path)
+     if snapshot.get("status") != "captured":
+         raise PipelineError("M3 input manifest requires the captured M2 snapshot")
+     return canonical_payload_sha256(
+@@ -6988,6 +6999,429 @@
+     )
+ 
+ 
++# Version 2 is opt-in. Frozen input witnesses are stage evidence, never a queue.
++M2_EXTERNAL_PROFILE = "zh-external-screening-v2"
++M2_EXTERNAL_INPUT_LOCKS = (
++    {"path": "data/nomenclature/history/m2-external-input-items-72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F.tsv", "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F"},
++    {"path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv", "sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048"},
++    {"path": "build/translation-preparation/tp4-v2/materials-v2.json", "sha256": "63F8DE753FA0C0A5712690B37E68D6F939BDC94499AC5735198A8FC1319C5805"},
++    {"path": "docs/research/translation-preparation/tp4-materials-v2.md", "sha256": "2D6E648355D54C5C0E4A5FCBD32E350E6BFD27077868D9CB48089AED1CCF71E6"},
++    {"path": "docs/research/translation-preparation/tp4-outcome-v2-20261003.md", "sha256": "1F8D6FADB5EA9486B32C602D08FBD4151C560FEC289FC50726FABE4ACFBDD7D0"},
++)
++M2_EXTERNAL_TP_COUNT = 427
++M2_EXTERNAL_TP_CRITICAL = "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
++
++
++M2_EXTERNAL_ENGLISH_HISTORY_HASHES = {'english-precedents': 'B66591E90649C03F2C84DC4CFB71D2BE6BE654D16989A7A172FD982DD846B424', 'rendering-candidates': '8985BB0B40B2CA38FA0DED49E22AF106DE4513D964E7B9EA0F11B55CABB0FF00', 'name-analysis-english': '736877F7F46DF1C918B01C559BAE29DBC9E4D7CAE79544C3F0E7D5ED57096E32'}
++
++
++def _m2_external_english_permission(snapshot_path: Path, receipt_path: Path | None) -> bool:
++    try:
++        if snapshot_path.resolve() != M2_NOMENCLATURE_SNAPSHOT_PATH.resolve():
++            return False
++        doc = load_json(snapshot_path)
++        if doc.get("schema_version") != 2 or doc.get("acceptance_profile") != M2_EXTERNAL_PROFILE or doc.get("status") != "captured":
++            return False
++        receipts = validate_task_receipts(receipt_path)
++        chain = validate_codex_artifact_receipts(doc, receipts, stage="M2", scope_id="PROJECT",
++            producer_required=True, review_required=True, acceptance_required=True,
++            subject_sha256=governed_subject_sha256(doc))
++        gate = load_json(GATE_PATH)
++        decisions = validate_editorial_decisions(gate)
++        locks = validate_gate_artifact_locks(gate, decisions)
++        return bool(receipts["valid"] and not chain["errors"] and chain["receipt_chain_accepted"]
++            and all(decisions.get(key) and locks["verified"].get(key) for key in
++                ("local_source_structure_policy_accepted", "target_language_confirmed", "intended_use_confirmed",
++                 "full_text_alignment_completed", "chinese_nomenclature_research_completed")))
++    except (PipelineError, OSError, KeyError, ValueError, TypeError):
++        return False
++
++
++def _m2_external_route(manifest: dict[str, Any]) -> bool:
++    return manifest.get("schema_version") == 2 and manifest.get("acceptance_profile") == M2_EXTERNAL_PROFILE
++
++
++def _m2_locked_reference(ref: Any) -> Path:
++    if not isinstance(ref, dict) or set(ref) != {"path", "sha256"}:
++        raise PipelineError("M2 locked reference keys mismatch")
++    if not isinstance(ref["path"], str) or not ref["path"] or Path(ref["path"]).is_absolute():
++        raise PipelineError("M2 evidence path must be workspace relative")
++    path = (ROOT / ref["path"]).resolve()
++    try:
++        path.relative_to(ROOT.resolve())
++    except ValueError as exc:
++        raise PipelineError("M2 evidence escapes the workspace") from exc
++    if not isinstance(ref["sha256"], str) or not re.fullmatch(r"[A-F0-9]{64}", ref["sha256"]):
++        raise PipelineError("M2 evidence has invalid SHA-256")
++    if not path.is_file() or sha256_bytes(path.read_bytes()) != ref["sha256"]:
++        raise PipelineError(f"M2 evidence missing or drifted: {ref['path']}")
++    return path
++
++
++def m2_external_input_census(item_owners: dict[str, dict[str, str]]) -> dict[str, dict[str, Any]]:
++    """Derive the exact universe from fixed witnesses plus actual formal additions."""
++    paths = [_m2_locked_reference(ref) for ref in M2_EXTERNAL_INPUT_LOCKS]
++    inputs: dict[str, dict[str, Any]] = {}
++    inherited_ids: set[str] = set()
++    for label, path in zip(("formal", "repair"), paths[:2], strict=True):
++        rows = _read_exact_tsv_rows(path, NOMENCLATURE_TABLE_SCHEMAS["items"], label=f"M2 {label} input", require_rows=True)
++        seen: set[str] = set()
++        for row in rows:
++            item_id = row["item_id"]
++            if not re.fullmatch(r"NOM-[0-9]{6}", item_id) or item_id in seen:
++                raise PipelineError(f"M2 frozen {label} input has unknown/duplicate identity")
++            seen.add(item_id)
++            inherited_ids.add(item_id)
++            entry = inputs.setdefault(f"item:{item_id}", {"item_id": item_id, "variants": []})
++            entry["variants"].append({"source": label, "record_sha256": canonical_payload_sha256(row),
++                                      "anchor": row["context_anchor"], "historical_status": row["research_status"]})
++    tp = load_json(paths[2])
++    entries = tp.get("entries")
++    if not isinstance(entries, list) or len(entries) != M2_EXTERNAL_TP_COUNT:
++        raise PipelineError("M2 TP input census differs from the locked completed preparation")
++    for entry in entries:
++        key = entry.get("id", "")
++        if not re.fullmatch(r"TP-[0-9]{3}", key) or key in inputs or not entry.get("body"):
++            raise PipelineError("M2 TP input has unknown/duplicate identity or absent text")
++        inputs[key] = {"record_sha256": canonical_payload_sha256(entry), "anchor": entry.get("first_anchor"), "tp": True}
++    for item_id, row in item_owners.items():
++        if item_id not in inherited_ids:
++            inputs[f"item:{item_id}"] = {"item_id": item_id, "variants": [{"source": "actual-addition", "record_sha256": nomenclature_item_subject_sha256(item_id, "M2", item_owners=item_owners, tables={"forms": [], "chinese-origins": [], "name-analysis": []}), "anchor": row["context_anchor"]}]}
++    return inputs
++
++
++def validate_m2_external_screening(manifest: dict[str, Any], critical_sha256: str, *,
++                                   item_owners: dict[str, dict[str, str]],
++                                   tables: dict[str, list[dict[str, str]]],
++                                   context_anchors: dict[str, str]) -> dict[str, Any]:
++    """Check dispositions and links, never infer literary need from spelling."""
++    errors: list[str] = []
++    result: dict[str, Any] = {"valid": False, "complete": False, "input_total": 0,
++        "disposed_inputs": 0, "external_required_inputs": 0, "external_satisfied_inputs": 0,
++        "required_item_ids": set(), "covered_item_ids": set(), "groups": [],
++        "input_census_sha256": None, "screening_sha256": None, "prior_snapshot": None, "errors": errors}
++    try:
++        path = _m2_locked_reference(manifest.get("screening_evidence"))
++        document = load_json(path)
++        if set(document) != {"schema_version", "source_critical_sha256", "input_locks", "tp_source_migration", "prior_snapshot", "dispositions", "notes"} or document["schema_version"] != 2:
++            raise PipelineError("M2 screening payload keys/version mismatch")
++        prior = document["prior_snapshot"]
++        if prior is not None:
++            prior_path = _m2_locked_reference(prior)
++            required_prior_path = f"data/editorial/history/m2-chinese-nomenclature-snapshot-{prior['sha256']}.json"
++            if prior["path"] != required_prior_path or load_json(prior_path).get("status") not in {"captured", "stale"}:
++                raise PipelineError("M2 prior snapshot must be an exact immutable historical witness")
++            result["prior_snapshot"] = prior
++        if document["source_critical_sha256"] != critical_sha256 or manifest["source_critical_sha256"] != critical_sha256:
++            raise PipelineError("M2 screening source critical text has drifted")
++        if document["input_locks"] != list(M2_EXTERNAL_INPUT_LOCKS):
++            raise PipelineError("M2 screening cannot redefine the locked input universe")
++        inputs = m2_external_input_census(item_owners)
++        result.update(input_total=len(inputs), input_census_sha256=canonical_payload_sha256(inputs), screening_sha256=manifest["screening_evidence"]["sha256"])
++        migration = document["tp_source_migration"]
++        if critical_sha256 != M2_EXTERNAL_TP_CRITICAL:
++            if not isinstance(migration, dict) or not {"from_critical_sha256", "to_critical_sha256", "evidence"} <= set(migration) or set(migration) - {"from_critical_sha256", "to_critical_sha256", "rationale", "evidence"}:
++                raise PipelineError("M2 TP snapshot requires an explicit local migration argument")
++            if migration["from_critical_sha256"] != M2_EXTERNAL_TP_CRITICAL or migration["to_critical_sha256"] != critical_sha256 or not isinstance(migration["evidence"], list) or not migration["evidence"]:
++                raise PipelineError("M2 TP migration identity/evidence differs")
++            for ref in migration["evidence"]:
++                _m2_locked_reference(ref)
++        elif migration is not None:
++            raise PipelineError("M2 unchanged TP source must not invent a migration")
++        groups = document["dispositions"]
++        if not isinstance(groups, list) or not groups:
++            raise PipelineError("M2 screening dispositions must be a nonempty array")
++        seen: set[str] = set()
++        group_ids: set[str] = set()
++        origins = {row["claim_id"]: row for row in tables["chinese-origins"]}
++        group_keys = {"group_id", "input_ids", "mode", "item_ids", "required_claim_ids", "rationale", "in_book_interpretation", "limits", "evidence", "local_anchors", "destination", "later_translation_guidance"}
++        prose_keys = {"rationale", "in_book_interpretation", "limits", "later_translation_guidance"}
++        for group in groups:
++            if not isinstance(group, dict) or not group_keys - prose_keys <= set(group) or set(group) - group_keys:
++                raise PipelineError("M2 disposition keys mismatch (English candidates are not allowed)")
++            gid = group["group_id"]
++            if not isinstance(gid, str) or not re.fullmatch(r"M2-SCREEN-[A-Z0-9-]+", gid) or gid in group_ids:
++                raise PipelineError("M2 disposition group identity is invalid/duplicate")
++            group_ids.add(gid)
++            for field in ("input_ids", "item_ids", "required_claim_ids", "evidence", "local_anchors"):
++                if not isinstance(group[field], list):
++                    raise PipelineError(f"{gid}: {field} must be an array")
++            ids = group["input_ids"]
++            if not ids or any(not isinstance(key, str) or key not in inputs or key in seen for key in ids) or len(ids) != len(set(ids)):
++                raise PipelineError(f"{gid}: missing, unknown or duplicate screening input")
++            seen.update(ids)
++            targets = group["item_ids"]
++            if any(not isinstance(key, str) or key not in item_owners for key in targets) or len(targets) != len(set(targets)):
++                raise PipelineError(f"{gid}: unknown/duplicate item attachment")
++            # Readable locked evidence and PROJECT review carry literary reasoning.
++            # Optional summary slots are not a substitute for that judgment.
++            for field in prose_keys & set(group):
++                if not isinstance(group[field], str):
++                    raise PipelineError(f"{gid}: optional summary {field} must be text")
++            if not group["evidence"]:
++                raise PipelineError(f"{gid}: no-external is not an unsupported rejection; evidence is required")
++            for ref in group["evidence"]:
++                evidence_path = _m2_locked_reference(ref)
++                if evidence_path == path or evidence_path.name == "source-cleaning-log.md" or evidence_path.name in {"english-precedents.tsv", "rendering-candidates.tsv"}:
++                    raise PipelineError(f"{gid}: inadmissible/self-referential Chinese evidence")
++            anchors: dict[str, str] = {}
++            for lock in group["local_anchors"]:
++                if not isinstance(lock, dict) or set(lock) != {"anchor", "sha256"}:
++                    raise PipelineError(f"{gid}: local anchor keys mismatch")
++                anchor = lock["anchor"]
++                if anchor in anchors or anchor not in context_anchors or sha256_text(context_anchors[anchor]) != lock["sha256"]:
++                    raise PipelineError(f"{gid}: local source anchor is unknown, duplicate or drifted")
++                anchors[anchor] = lock["sha256"]
++            mode = group["mode"]
++            claims = group["required_claim_ids"]
++            if len(claims) != len(set(claims)) or any(key not in origins for key in claims):
++                raise PipelineError(f"{gid}: required external claim missing/duplicate")
++            if mode not in {"reuse", "new-research", "no-additional-external", "historical-exit"}:
++                raise PipelineError(f"{gid}: unknown disposition mode")
++            if mode == "historical-exit":
++                if claims or targets or group["destination"] not in {"retained-history", "out-of-scope-internal"} | set(item_owners):
++                    raise PipelineError(f"{gid}: historical exit needs a real destination, not completion")
++            elif group["destination"] is not None:
++                raise PipelineError(f"{gid}: active disposition cannot carry an exit destination")
++            for key in ids:
++                original = inputs[key].get("item_id")
++                active = original in item_owners and item_owners[original]["research_status"] != "deprecated"
++                if active and original not in targets:
++                    raise PipelineError(f"{gid}: an active inventory input cannot silently exit/merge")
++                if not active and original and mode != "historical-exit" and not targets:
++                    raise PipelineError(f"{gid}: historical inventory input has no retained attachment/destination")
++                if mode != "historical-exit" and inputs[key].get("tp") and inputs[key]["anchor"] not in anchors:
++                    raise PipelineError(f"{gid}: TP use needs its current local anchor and migration limits")
++            for key in targets:
++                if item_owners[key]["context_anchor"] not in anchors:
++                    raise PipelineError(f"{gid}: attached item lacks current local anchor evidence")
++                if item_owners[key]["source_status"] == "source-question":
++                    raise PipelineError(f"{gid}: unresolved meaning/source conflict blocks acceptance")
++            if mode in {"reuse", "new-research"}:
++                if not targets:
++                    raise PipelineError(f"{gid}: known required external research is incomplete")
++                for claim_id in claims:
++                    claim = origins[claim_id]
++                    if claim["item_id"] not in targets or claim["status"] != "supported" or claim["claim_type"] in {"novel-sense"}:
++                        raise PipelineError(f"{gid}: required cultural evidence is absent or not attached")
++                # An empty positive-claim list can close only through the existing
++                # independently accepted N1 no-upstream/unresolvable disposition.
++                result["required_item_ids"].update(origins[c]["item_id"] for c in claims) if claims else result["required_item_ids"].update(targets)
++                result["external_required_inputs"] += len(ids)
++            elif claims:
++                raise PipelineError(f"{gid}: no-extra/exit cannot waive a declared required external claim")
++            result["covered_item_ids"].update(targets)
++            result["groups"].append(group)
++            result["disposed_inputs"] += len(ids)
++        if seen != set(inputs):
++            raise PipelineError(f"M2 screening missing inputs: {sorted(set(inputs) - seen)[:12]}")
++        active_ids = {key for key,row in item_owners.items() if row["research_status"] != "deprecated"}
++        if not active_ids <= result["covered_item_ids"]:
++            raise PipelineError("M2 screening omits actual formal additions/active attachments")
++        result.update(valid=True, complete=True, disposed_inputs=len(seen), groups=groups)
++    except (PipelineError, OSError, ValueError, KeyError, TypeError) as exc:
++        errors.append(str(exc))
++    result["required_item_ids"] = sorted(result["required_item_ids"])
++    result["covered_item_ids"] = sorted(result["covered_item_ids"])
++    return result
++
++
++def validate_m2_external_project_artifacts(report: dict[str, Any], receipts: dict[str, Any], document: dict[str, Any]) -> list[str]:
++    """The existing PROJECT P/C/A chain reviews all screening groups, not each TP."""
++    errors: list[str] = []
++    try:
++        rows = [receipts["by_id"][document[key]] for key in ("producer_receipt_id", "review_receipt_id", "adjudication_receipt_id")]
++        artifacts = [load_json(ROOT / row["output_path"]) for row in rows]
++        common = {"schema_version", "stage", "scope_id", "task_id"}
++        specifics = [{"subject_sha256", "screening_sha256"}, {"producer_output_sha256", "group_reviews"}, {"review_output_sha256", "group_adjudications"}]
++        for art,row,extra in zip(artifacts,rows,specifics,strict=True):
++            if not common | extra <= set(art) or art["schema_version"] != 2 or art["stage"] != "M2" or art["scope_id"] != "PROJECT" or art["task_id"] != row["task_id"]:
++                raise PipelineError("M2 v2 PROJECT artifact structure/real task identity differs")
++            if _receipt_output_path_is_staging(row["output_path"]):
++                raise PipelineError("M2 v2 PROJECT evidence is still in staging")
++        producer, review, adjudication = artifacts
++        if producer["subject_sha256"] != governed_subject_sha256(document) or producer["screening_sha256"] != report["external_screening"]["screening_sha256"]:
++            raise PipelineError("M2 v2 PROJECT producer does not bind the complete screening")
++        if review["producer_output_sha256"] != rows[0]["output_sha256"] or adjudication["review_output_sha256"] != rows[1]["output_sha256"]:
++            raise PipelineError("M2 v2 PROJECT artifacts do not examine the locked review chain")
++        groups = {g["group_id"]: canonical_payload_sha256(g) for g in report["external_screening"]["groups"]}
++        for art, field, disposition in ((review,"group_reviews","pass"),(adjudication,"group_adjudications","accepted")):
++            judgments = art[field]
++            if not isinstance(judgments, list) or len(judgments) != len(groups):
++                raise PipelineError("M2 v2 PROJECT judgment coverage differs")
++            seen = set()
++            for judgment in judgments:
++                if not isinstance(judgment, dict) or not {"group_id", "record_sha256", "disposition"} <= set(judgment):
++                    raise PipelineError("M2 v2 PROJECT judgment structure differs")
++                gid = judgment["group_id"]
++                if gid not in groups or gid in seen or judgment["record_sha256"] != groups[gid] or judgment["disposition"] != disposition:
++                    raise PipelineError("M2 v2 PROJECT missing, duplicate, changed or unaccepted judgment")
++                seen.add(gid)
++    except (PipelineError, KeyError, TypeError, OSError, ValueError) as exc:
++        errors.append(str(exc))
++    return errors
++
++
++def require_m2_external_acceptance_for_m3(snapshot_path: Path) -> dict[str, Any]:
++    """Read the formal current projection; a captured flag alone never authorizes M3."""
++    if snapshot_path.resolve() != M2_NOMENCLATURE_SNAPSHOT_PATH.resolve():
++        raise PipelineError("M3 v2 requires the formally accepted M2 snapshot path")
++    *_, corpus, critical_sha256 = _current_corpus_for_assembly()
++    report = validate_nomenclature(corpus, critical_sha256, _chinese_only=True)
++    snapshot = validate_m2_nomenclature_snapshot(report, critical_sha256, snapshot_path=snapshot_path)
++    gate = load_json(GATE_PATH)
++    decisions = validate_editorial_decisions(gate)
++    locks = validate_gate_artifact_locks(gate, decisions)
++    alignment = validate_chinese_alignment(corpus)
++    try:
++        from scripts.m2_recovery_successor import m0_external_route_compatibility
++    except ModuleNotFoundError:
++        from m2_recovery_successor import m0_external_route_compatibility
++    try:
++        foundation = m0_external_route_compatibility(sys.modules[__name__], None, validate_task_receipts())
++    except (PipelineError, OSError, ValueError, KeyError, TypeError) as exc:
++        raise PipelineError("M3 v2 requires the exact accepted M0 technical inheritance: " + str(exc)) from exc
++    if not foundation.get("valid") or not report.get("valid") or not snapshot.get("complete") or not alignment.get("complete_for_translation") or not alignment.get("valid") or not all(decisions.get(key) and locks["verified"].get(key) for key in ("local_source_structure_policy_accepted", "target_language_confirmed", "intended_use_confirmed", "full_text_alignment_completed", "chinese_nomenclature_research_completed")):
++        raise PipelineError("M3 v2 requires independently accepted current M1 and M2, with locked formal projection")
++    return report
++
++
++def _preflight_m2_external_receipts(receipt_path: Path, *, project: bool) -> None:
++    *_, corpus, critical_sha256 = _current_corpus_for_assembly()
++    report = validate_nomenclature(corpus, critical_sha256, receipt_path=receipt_path, _chinese_only=True)
++    if not report.get("valid") or not report.get("chinese_research_complete"):
++        raise PipelineError("M2 v2 receipt preflight requires complete argued screening and valid required N1 evidence: " + "; ".join(report["errors"][:12]))
++    if project:
++        receipts = validate_task_receipts(receipt_path)
++        doc = m2_nomenclature_snapshot_document(report, critical_sha256)
++        chain = resolve_accepted_receipt_scope(receipts, stage="M2", scope_id="PROJECT", subject_sha256=governed_subject_sha256(doc))
++        if not chain["valid"]:
++            raise PipelineError("M2 v2 PROJECT receipt preflight: " + "; ".join(chain["errors"]))
++        adjudication = receipts["by_id"][chain["adjudication_receipt_id"]]
++        review = receipts["by_id"][adjudication["review_of_receipt_id"]]
++        producer = receipts["by_id"][review["review_of_receipt_id"]]
++        doc.update(producer_receipt_id=producer["receipt_id"], review_receipt_id=review["receipt_id"], adjudication_receipt_id=adjudication["receipt_id"], dossier_path=producer["output_path"])
++        errors = validate_m2_external_project_artifacts(report, receipts, doc)
++        if errors:
++            raise PipelineError("M2 v2 PROJECT receipt preflight: " + "; ".join(errors))
++
++
++def assemble_m2_external_ledgers(corpus: Corpus, critical_sha256: str, *, nomenclature_dir: Path,
++                                 manifest_path: Path, research_sources_path: Path,
++                                 receipt_path: Path, coverage_path: Path | None = None) -> dict[str, Any]:
++    """Assemble only the ready v2 manifest; preserve old N0 and item histories."""
++    report = validate_nomenclature(corpus, critical_sha256, nomenclature_dir=nomenclature_dir,
++        manifest_path=manifest_path, research_sources_path=research_sources_path,
++        receipt_path=receipt_path, coverage_path=coverage_path, _chinese_only=True)
++    if not report["valid"] or not report["external_screening"]["complete"] or not report["required_external_research_complete"]:
++        raise PipelineError("M2 v2 assembly failed before any write: " + "; ".join(report["errors"][:12]))
++    manifest = load_json(manifest_path)
++    proposed = {**manifest, "inventory_frozen": True, "chinese_research_complete": True}
++    with tempfile.TemporaryDirectory(prefix="m2-v2-assembly-", dir=manifest_path.parent) as name:
++        candidate = Path(name) / "manifest.json"
++        write_json(candidate, proposed)
++        check = validate_nomenclature(corpus, critical_sha256, nomenclature_dir=nomenclature_dir,
++            manifest_path=candidate, research_sources_path=research_sources_path,
++            receipt_path=receipt_path, coverage_path=coverage_path, _chinese_only=True)
++        if not check["valid"] or not check["chinese_research_complete"]:
++            raise PipelineError("M2 v2 assembled candidate failed final validation")
++        atomic_write_bytes(manifest_path, candidate.read_bytes())
++    return check
++
++
++def _assemble_m2_external_repair(candidate_root: Path, *, captured_at: str | None,
++                                 dry_run: bool) -> dict[str, Any]:
++    """Use the existing repair transaction for v2, without v1 recovery quotas."""
++    candidate_nom = candidate_root / "nomenclature"
++    candidate_registry = candidate_root / "task-receipts.tsv"
++    candidate_sources = candidate_root / "research/sources.tsv"
++    _, _, _, _, corpus, critical = _current_corpus_for_assembly()
++    official = _read_exact_tsv_rows(TASK_RECEIPTS_PATH, TASK_RECEIPT_HEADER, label="official registry")
++    proposed = _read_exact_tsv_rows(candidate_registry, TASK_RECEIPT_HEADER, label="v2 registry")
++    by_id = {row["receipt_id"]: row for row in proposed}
++    if len(by_id) != len(proposed) or not {row["receipt_id"] for row in official} <= set(by_id):
++        raise PipelineError("M2 v2 transaction removes or duplicates historical receipt identity")
++    for row in official:
++        after = by_id[row["receipt_id"]]
++        immutable = set(TASK_RECEIPT_HEADER) - {"status", "notes"}
++        if any(row[key] != after[key] for key in immutable):
++            raise PipelineError("M2 v2 transaction rewrites task identity or historical chain evidence")
++        if row != after and (row["stage"] != "M2" or after["status"] not in {"stale", "superseded"}):
++            raise PipelineError("M2 v2 transaction may only lifecycle-close old M2 rows; M0/M1 remain unchanged")
++    incoming = set(by_id) - {row["receipt_id"] for row in official}
++    if any(by_id[rid]["stage"] != "M2" or by_id[rid]["scope_id"].startswith("M2-N0-") for rid in incoming):
++        raise PipelineError("M2 v2 transaction cannot append old N0 approvals or non-M2 receipts")
++    receipts = validate_task_receipts(candidate_registry)
++    if not receipts["valid"]:
++        raise PipelineError("M2 v2 transaction has invalid receipts: " + "; ".join(receipts["errors"][:8]))
++    _validate_m2_repair_source_registry(candidate_sources)
++    if (candidate_nom / "n0-inventory-coverage.tsv").read_bytes() != N0_INVENTORY_COVERAGE_PATH.read_bytes():
++        raise PipelineError("M2 v2 transaction must retain the historical N0 ledger unchanged")
++    for name in ("english-precedents", "rendering-candidates"):
++        if (candidate_nom / f"{name}.tsv").read_bytes() != (NOMENCLATURE_DIR / f"{name}.tsv").read_bytes():
++            raise PipelineError("M2 v2 transaction cannot modify historical English candidates")
++    report = validate_nomenclature(corpus, critical, nomenclature_dir=candidate_nom,
++        research_sources_path=candidate_sources, receipt_path=candidate_registry,
++        coverage_path=candidate_nom / "n0-inventory-coverage.tsv", _chinese_only=True)
++    if not report["valid"] or not report["chinese_research_complete"]:
++        raise PipelineError("M2 v2 transaction requires complete current Chinese evidence: " + "; ".join(report["errors"][:12]))
++    try:
++        from scripts.m2_recovery_successor import m0_external_route_compatibility
++    except ModuleNotFoundError:
++        from m2_recovery_successor import m0_external_route_compatibility
++    foundation = m0_external_route_compatibility(sys.modules[__name__], None, receipts)
++    alignment = validate_chinese_alignment(corpus)
++    gate = load_json(GATE_PATH)
++    decisions = validate_editorial_decisions(gate)
++    locks = validate_gate_artifact_locks(gate, decisions)
++    core_decisions = ("local_source_structure_policy_accepted", "target_language_confirmed", "intended_use_confirmed", "full_text_alignment_completed")
++    if not foundation.get("valid") or not alignment.get("valid") or not alignment.get("complete_for_translation") or not all(decisions[key] and locks["verified"].get(key) for key in core_decisions):
++        raise PipelineError("M2 v2 transaction cannot weaken M0 or relabel incomplete M1")
++    if decisions["chinese_nomenclature_research_completed"] or decisions["english_naming_system_approved"]:
++        raise PipelineError("M2 v2 transaction requires the old M2 decision reopened and no accepted M3")
++    prior = report["external_screening"]["prior_snapshot"]
++    if load_json(M2_NOMENCLATURE_SNAPSHOT_PATH).get("status") != "stale" or prior is None or prior["sha256"] != sha256_bytes(M2_NOMENCLATURE_SNAPSHOT_PATH.read_bytes()):
++        raise PipelineError("M2 v2 transaction requires the exact archived stale predecessor")
++    _m2_locked_reference(prior)
++    doc = m2_nomenclature_snapshot_document(report, critical)
++    chain = resolve_accepted_receipt_scope(receipts, stage="M2", scope_id="PROJECT", subject_sha256=governed_subject_sha256(doc))
++    if not chain["valid"]:
++        raise PipelineError("M2 v2 transaction PROJECT chain is invalid: " + "; ".join(chain["errors"]))
++    adjudication = receipts["by_id"][chain["adjudication_receipt_id"]]
++    review = receipts["by_id"][adjudication["review_of_receipt_id"]]
++    producer = receipts["by_id"][review["review_of_receipt_id"]]
++    doc.update(producer_receipt_id=producer["receipt_id"], review_receipt_id=review["receipt_id"],
++        adjudication_receipt_id=adjudication["receipt_id"], dossier_path=producer["output_path"],
++        captured_at=captured_at or datetime.now(timezone.utc).replace(microsecond=0).isoformat())
++    with tempfile.TemporaryDirectory(prefix="m2-v2-transaction-", dir=candidate_root) as name:
++        snapshot_path = Path(name) / "snapshot.json"
++        write_json(snapshot_path, doc)
++        snapshot = validate_m2_nomenclature_snapshot(report, critical, snapshot_path=snapshot_path, receipt_path=candidate_registry)
++        if not snapshot["complete"]:
++            raise PipelineError("M2 v2 transaction snapshot invalid: " + "; ".join(snapshot["errors"]))
++        gate["editorial_decisions"]["chinese_nomenclature_research_completed"] = True
++        gate["artifact_locks"]["chinese_nomenclature_research_completed"] = [
++            {"path": M2_NOMENCLATURE_SNAPSHOT_PATH.relative_to(ROOT).as_posix(), "sha256": sha256_bytes(snapshot_path.read_bytes())}, prior]
++        payloads = {NOMENCLATURE_DIR / f"{table}.tsv": (candidate_nom / f"{table}.tsv").read_bytes() for table in NOMENCLATURE_TABLE_SCHEMAS}
++        payloads.update({NOMENCLATURE_MANIFEST_PATH: (candidate_nom / "manifest.json").read_bytes(),
++            RESEARCH_SOURCES_PATH: candidate_sources.read_bytes(), TASK_RECEIPTS_PATH: candidate_registry.read_bytes(),
++            M2_NOMENCLATURE_SNAPSHOT_PATH: snapshot_path.read_bytes(),
++            GATE_PATH: (json.dumps(gate, ensure_ascii=False, indent=2) + "\n").encode("utf-8")})
++        if dry_run:
++            return {**report, "dry_run": True, "formal_acceptance": False, "formal_write_count": len(payloads), "snapshot_complete": True}
++        def verify() -> None:
++            current = validate_nomenclature(corpus, critical, _chinese_only=True)
++            snap = validate_m2_nomenclature_snapshot(current, critical)
++            after_gate = load_json(GATE_PATH)
++            after_decisions = validate_editorial_decisions(after_gate)
++            after_locks = validate_gate_artifact_locks(after_gate, after_decisions)
++            if not current["valid"] or current["chinese_projection_sha256"] != report["chinese_projection_sha256"] or not snap["complete"] or not after_locks["verified"]["chinese_nomenclature_research_completed"] or not after_locks["verified"]["full_text_alignment_completed"]:
++                raise PipelineError("M2 v2 formal transaction verification failed")
++        _atomic_replace_file_set(payloads, verify=verify)
++    return {**report, "dry_run": False, "formal_acceptance": True, "snapshot_complete": True}
++
++
++
+ def validate_nomenclature(
+     corpus: Corpus,
+     critical_sha256: str,
+@@ -7001,6 +7435,7 @@
+     termbase_dir: Path | None = None,
+     m2_seed_path: Path | None = None,
+     m2_snapshot_path: Path | None = None,
++    _chinese_only: bool = False,
+ ) -> dict[str, Any]:
+     """Validate Chinese provenance research separately from English naming."""
+     effective_nomenclature_dir = nomenclature_dir or NOMENCLATURE_DIR
+@@ -7035,6 +7470,11 @@
+         )
+         return has_latin_letter and not has_cjk_script
+     manifest = load_json(effective_manifest_path)
++    external_route = _m2_external_route(manifest)
++    if external_route and _chinese_only:
++        # This is the Chinese view used after later English-only promotion.
++        # The original on-disk manifest and every English artifact stay unchanged.
++        manifest = {**manifest, "english_naming_complete": False}
+     allowed_manifest_keys = {
+         "schema_version",
+         "source_layer",
+@@ -7045,14 +7485,16 @@
+         "external_novel_translations",
+         "notes",
+     }
++    if external_route:
++        allowed_manifest_keys |= {"acceptance_profile", "screening_evidence"}
+     if set(manifest) != allowed_manifest_keys:
+         errors.append(
+             "data/nomenclature/manifest.json: keys mismatch; "
+             f"missing={sorted(allowed_manifest_keys - set(manifest))}, "
+             f"unknown={sorted(set(manifest) - allowed_manifest_keys)}"
+         )
+-    if manifest.get("schema_version") != 1:
+-        errors.append("data/nomenclature/manifest.json: schema_version must be 1")
++    if manifest.get("schema_version") != 1 and not external_route:
++        errors.append("data/nomenclature/manifest.json: unsupported version/profile")
+     if manifest.get("source_layer") != "zh-critical":
+         errors.append("data/nomenclature/manifest.json: source_layer must be zh-critical")
+     for field_name in (
+@@ -7099,6 +7541,23 @@
+         )
+         for name in NOMENCLATURE_TABLE_SCHEMAS
+     }
++    v2_english_history = False
++    if external_route:
++        history_hashes = M2_EXTERNAL_ENGLISH_HISTORY_HASHES
++        for name in ("english-precedents", "rendering-candidates"):
++            rows = tables[name]
++            if rows and sha256_bytes((effective_nomenclature_dir / f"{name}.tsv").read_bytes()) != history_hashes[name]:
++                if not _m2_external_english_permission(effective_m2_snapshot_path, receipt_path):
++                    errors.append("M2 v2 forbids new English candidates before formal M1/M2 acceptance")
++        english_names = [{field: row[field] for field in ("name_analysis_id", "pinyin_form", "recommended_strategy")} for row in tables["name-analysis"] if row["pinyin_form"] or row["recommended_strategy"]]
++        if english_names and canonical_payload_sha256(english_names) != history_hashes["name-analysis-english"]:
++            if not _m2_external_english_permission(effective_m2_snapshot_path, receipt_path):
++                errors.append("M2 v2 forbids new English name-analysis candidates")
++        v2_english_history = _chinese_only or not _m2_external_english_permission(effective_m2_snapshot_path, receipt_path)
++        if v2_english_history:
++            tables["english-precedents"] = []
++            tables["rendering-candidates"] = []
++            tables["dossiers"] = [row for row in tables["dossiers"] if row["stage"] != "M3"]
+     early_english_name_analysis = any(
+         row["status"] == "approved"
+         or bool(row["pinyin_form"].strip())
+@@ -7110,6 +7569,8 @@
+         in {"en-researching", "en-reviewed", "rendering-review", "approved"}
+         for row in tables["items"]
+     )
++    if v2_english_history:
++        early_english_name_analysis = early_english_item_status = False
+     try:
+         prior_m2_snapshot_status = load_json(effective_m2_snapshot_path).get("status")
+     except PipelineError:
+@@ -7181,6 +7642,14 @@
+         errors=errors,
+     )
+     del origin_owners, precedent_owners, rendering_owners, name_analysis_owners
++    external_screening = None
++    if external_route:
++        screening_anchors = {p.paragraph_id: p.zh_critical for p in [*corpus.paratext_paragraphs, *corpus.paragraphs]}
++        screening_anchors.update({f"{v.volume_id}#heading": v.heading_critical for v in corpus.volumes})
++        screening_anchors.update({f"{u.source_unit_id}#heading": u.heading_critical for u in corpus.units})
++        external_screening = validate_m2_external_screening(manifest, critical_sha256,
++            item_owners=item_owners, tables=tables, context_anchors=screening_anchors)
++        errors.extend(external_screening["errors"])
+ 
+     accepted_chinese_dossiers: Counter[str] = Counter()
+     accepted_english_dossiers: Counter[str] = Counter()
+@@ -7225,7 +7694,8 @@
+         if row["research_status"] != "deprecated"
+     }
+     if manifest.get("chinese_research_complete"):
+-        missing = sorted(active_item_ids - set(m2_rows_by_item))
++        dossier_required = set(external_screening["required_item_ids"]) if external_route else active_item_ids
++        missing = sorted(dossier_required - set(m2_rows_by_item))
+         extra = sorted(set(m2_rows_by_item) - active_item_ids)
+         if missing or extra:
+             errors.append(
+@@ -7350,11 +7820,11 @@
+     known_canonical_owner_ids.update(entity_categories)
+     known_canonical_owner_ids.update(term_categories)
+     canonical_owner_categories = {**entity_categories, **term_categories}
+-    if required_seed_forms is None:
++    if required_seed_forms is None and not external_route:
+         seed_obligations.extend(
+             _load_m2_seed_obligations(effective_m2_seed_path, errors)
+         )
+-    else:
++    elif required_seed_forms is not None:
+         seed_obligations.extend(
+             {
+                 "obligation_id": f"TEST-SEED-{index:04d}",
+@@ -7754,7 +8224,7 @@
+                     errors.append(f"{prefix}: supported claim requires {field_name}")
+             if row["evidence_receipt_id"].strip():
+                 membership = accepted_m2_membership.get(row["item_id"])
+-                expected_batch_id = membership.get("batch_id", "") if membership else ""
++                expected_batch_id = membership.get("batch_id", "") if membership else ("PROJECT" if external_route and row["claim_type"] == "novel-sense" else "")
+                 for message in validate_task_receipt_role(
+                     receipts,
+                     receipt_id=row["evidence_receipt_id"].strip(),
+@@ -7835,7 +8305,7 @@
+             )
+         if row["status"] not in NOMENCLATURE_NAME_ANALYSIS_STATUSES:
+             errors.append(f"{prefix}: invalid status {row['status']!r}")
+-        if row["status"] in {"reviewed", "approved"}:
++        if row["status"] in {"reviewed", "approved"} and not external_route:
+             reviewed_name_analyses[row["item_id"]] += 1
+             if not row["review_receipt_id"].strip():
+                 errors.append(
+@@ -7848,7 +8318,7 @@
+                     if receipt_stage == "M3"
+                     else accepted_m2_membership.get(row["item_id"])
+                 )
+-                expected_scope_id = membership.get("batch_id", "") if membership else ""
++                expected_scope_id = membership.get("batch_id", "") if membership else ("PROJECT" if external_route and receipt_stage == "M2" else "")
+                 for message in validate_task_receipt_role(
+                     receipts,
+                     receipt_id=row["review_receipt_id"].strip(),
+@@ -8120,8 +8590,9 @@
+         coverage_path=effective_coverage_path,
+         receipt_path=receipt_path,
+     )
+-    errors.extend(inventory_coverage["errors"])
+-    warnings.extend(inventory_coverage["warnings"])
++    if not external_route:
++        errors.extend(inventory_coverage["errors"])
++        warnings.extend(inventory_coverage["warnings"])
+     active_primary_surface_owners: defaultdict[str, set[str]] = defaultdict(set)
+     for row in active_items:
+         if row["source_status"] != "source-question":
+@@ -8169,13 +8640,41 @@
+         )
+         for row in item_owners.values()
+     )
++    if external_route:
++        origins_by_id = {row["claim_id"]: row for row in tables["chinese-origins"]}
++        for group in external_screening["groups"]:
++            for key in group["required_claim_ids"]:
++                claim = origins_by_id[key]
++                source = research_source_metadata.get(claim["source_id"], {})
++                if claim["lineage"] == "uncertain" or source.get("tier") not in UPSTREAM_CHINESE_SOURCE_TIERS or source.get("authority_level") not in {"primary", "scholarly", "institutional"} or source.get("language", "").split("-", 1)[0] not in {"zh", "sa", "pi", "multilingual"}:
++                    errors.append(f"{key}: required external evidence is not a qualified Chinese cultural source")
++                locator = source.get("locator", "").lower()
++                if any(host in locator for host in ("webnovel.com", "wuxiaworld.com", "novelupdates.com", "qidian.com", "zongheng.com", "17k.com", "jjwxc.net")):
++                    errors.append(f"{key}: excluded novel translation/platform source")
++            for item_id in group["item_ids"]:
++                if item_owners[item_id]["kind"] in NOMENCLATURE_NAME_KINDS:
++                    analyses = [row for row in tables["name-analysis"] if row["item_id"] == item_id]
++                    if len(analyses) != 1:
++                        errors.append(f"{item_id}: M2 v2 requires the inherited/established Chinese name structure before M3")
++    required_external_complete = False
++    if external_route:
++        required_external_complete = bool(external_screening["complete"] and all(
++            accepted_chinese_dossiers[key] == 1 and (supported_upstream_origins[key] >= 1 or key in dossier_no_upstream_items)
++            for key in external_screening["required_item_ids"]))
++        chinese_rows_complete = bool(active_items) and external_screening["complete"] and required_external_complete
++        external_screening["external_satisfied_inputs"] = sum(len(g["input_ids"]) for g in external_screening["groups"]
++            if g["mode"] in {"reuse", "new-research"} and (
++                all(accepted_chinese_dossiers[origins_by_id[c]["item_id"]] == 1 and supported_upstream_origins[origins_by_id[c]["item_id"]] >= 1 for c in g["required_claim_ids"])
++                if g["required_claim_ids"] else all(accepted_chinese_dossiers[key] == 1 and key in dossier_no_upstream_items for key in g["item_ids"])))
++        if not required_external_complete:
++            errors.append("M2 v2 required external research lacks current independent N1 evidence")
+     chinese_complete = bool(
+         not errors
+         and manifest.get("inventory_frozen")
+         and manifest.get("chinese_research_complete")
+         and chinese_rows_complete
+         and not missing_seed_obligations
+-        and inventory_coverage["complete"]
++        and (external_screening["complete"] if external_route else inventory_coverage["complete"])
+     )
+     english_rows_complete = bool(active_items) and all(
+         row["research_status"] == "approved"
+@@ -8234,7 +8733,7 @@
+         )
+         chinese_complete = False
+         english_complete = False
+-    if manifest.get("inventory_frozen") and not inventory_coverage["complete"]:
++    if not external_route and manifest.get("inventory_frozen") and not inventory_coverage["complete"]:
+         errors.append(
+             "nomenclature manifest freezes N0 inventory before whole-corpus scope coverage is complete"
+         )
+@@ -8304,7 +8803,7 @@
+                         else (
+                             "complete"
+                             if row["research_status"]
+-                            in NOMENCLATURE_ZH_COMPLETE_STATUSES
++                            in NOMENCLATURE_ZH_COMPLETE_STATUSES or (external_route and row["item_id"] in external_screening["covered_item_ids"])
+                             else row["research_status"]
+                         )
+                     ),
+@@ -8333,7 +8832,7 @@
+                     **{field: row[field] for field in name_projection_fields},
+                     "chinese_stage_status": (
+                         "reviewed"
+-                        if row["status"] in {"reviewed", "approved"}
++                        if row["status"] in {"reviewed", "approved"} or (external_route and row["item_id"] in external_screening["covered_item_ids"])
+                         else row["status"]
+                     ),
+                 }
+@@ -8380,6 +8879,17 @@
+             else None
+         ),
+     }
++    if external_route:
++        chinese_projection["schema_version"] = 2
++        chinese_projection["acceptance_profile"] = M2_EXTERNAL_PROFILE
++        chinese_projection["manifest"]["acceptance_profile"] = M2_EXTERNAL_PROFILE
++        chinese_projection.pop("n0_inventory_coverage_sha256")
++        chinese_projection.pop("seed_obligations")
++        chinese_projection["external_screening"] = {
++            "input_census_sha256": external_screening["input_census_sha256"],
++            "screening_sha256": external_screening["screening_sha256"],
++            "groups": external_screening["groups"],
++        }
+     chinese_projection_sha256 = sha256_text(
+         json.dumps(
+             chinese_projection,
+@@ -8420,15 +8930,18 @@
+     english_projection_sha256 = canonical_payload_sha256(english_projection)
+     return {
+         "valid": not errors,
++        **({"acceptance_profile": M2_EXTERNAL_PROFILE, "external_screening": external_screening,
++            "required_external_research_complete": required_external_complete,
++            "historical_n0": {"valid": inventory_coverage["valid"], "complete": inventory_coverage["complete"], "errors": inventory_coverage["errors"], "warnings": inventory_coverage["warnings"]}} if external_route else {}),
+         "inventory_frozen": bool(manifest.get("inventory_frozen")),
+         "chinese_research_complete": chinese_complete,
+         "english_naming_complete": english_complete,
+         "english_work_started": bool(
+-            tables["english-precedents"]
++            not v2_english_history and (tables["english-precedents"]
+             or tables["rendering-candidates"]
+             or early_english_name_analysis
+             or early_english_item_status
+-            or bool(m3_rows_by_item)
++            or bool(m3_rows_by_item))
+         ),
+         "item_count": len(item_owners),
+         "active_item_count": len(active_items),
+@@ -8483,6 +8996,19 @@
+ 
+ 
+ def nomenclature_markdown(report: dict[str, Any]) -> str:
++    if report.get("acceptance_profile") == M2_EXTERNAL_PROFILE:
++        screening = report["external_screening"]
++        history = report["historical_n0"]
++        return "\n".join([
++            "# 中文书外依据筛选与挂接阶段报告", "",
++            f"路径：{M2_EXTERNAL_PROFILE}；数据契约：{'有效' if report['valid'] else '无效'}。",
++            f"输入需求处置：{screening['disposed_inputs']:,}/{screening['input_total']:,}；同一条目的锁定版本合并计数并保留全部来源。",
++            f"需书外研究的输入：{screening['external_required_inputs']:,}；所挂 N1 外证已具有效独立链的输入：{screening['external_satisfied_inputs']:,}。",
++            f"中文结构准备完整：{'是' if report['chinese_research_complete'] else '否'}；正式接受另须 PROJECT 审裁、snapshot 和 gate 锁。",
++            f"历史 N0 诊断有效：{'是' if history['valid'] else '否'}；历史义务完成：{'是' if history['complete'] else '否'}；不纳入 v2 完成配额。",
++            "TP 已完成的书内层及其限制直接继承；无需额外外源不等于穷尽考源。", "",
++            "既有本书英译和小说平台目录仍在全部依据路径中排除。", "",
++        ])
+     return "\n".join(
+         [
+             "# 名词研究阶段报告",
+@@ -8536,10 +9062,13 @@
+         "notes",
+     }
+     errors: list[str] = []
++    external_route = nomenclature_report.get("acceptance_profile") == M2_EXTERNAL_PROFILE
++    if external_route:
++        expected_keys |= {"acceptance_profile", "input_count", "tp_count", "screening_sha256", "prior_snapshot"}
+     if set(document) != expected_keys:
+         errors.append("m2-chinese-nomenclature-snapshot.json keys mismatch")
+-    if document.get("schema_version") != 1:
+-        errors.append("M2 snapshot schema_version must be 1")
++    if document.get("schema_version") != (2 if external_route else 1):
++        errors.append("M2 snapshot schema/profile differs from the current route")
+     status = document.get("status")
+     if status not in {"not-started", "captured", "stale"}:
+         errors.append(f"M2 snapshot invalid status {status!r}")
+@@ -8602,13 +9131,22 @@
+             "chinese_projection_sha256"
+         ):
+             errors.append("M2 snapshot Chinese-only projection has drifted")
+-        expected_scope_count = int(
++        expected_scope_count = 0 if external_route else int(
+             nomenclature_report.get("inventory_coverage", {}).get("scope_total", 0)
+         )
++        if external_route:
++            screening = nomenclature_report["external_screening"]
++            if document.get("acceptance_profile") != M2_EXTERNAL_PROFILE or document.get("input_count") != screening["input_total"] or document.get("tp_count") != M2_EXTERNAL_TP_COUNT or document.get("screening_sha256") != screening["screening_sha256"]:
++                errors.append("M2 v2 snapshot input/profile/screening binding differs")
++            if document.get("prior_snapshot") != screening["prior_snapshot"]:
++                errors.append("M2 v2 snapshot historical predecessor differs")
++            errors.extend(validate_m2_external_project_artifacts(nomenclature_report, receipts, document))
+         if document.get("scope_count") != expected_scope_count:
+             errors.append("M2 snapshot scope_count differs from the N0 census")
+         if document.get("item_count") != nomenclature_report.get("item_count"):
+             errors.append("M2 snapshot item_count differs from the N0 inventory")
++        if external_route and any(type(document.get(field)) is not int or document[field] < 0 for field in ("scope_count", "item_count", "input_count", "tp_count")):
++            errors.append("M2 v2 snapshot counts must be actual non-negative integers")
+         adjudication_row = receipts.get("by_id", {}).get(
+             document.get("adjudication_receipt_id"), {}
+         )
+@@ -9605,9 +10143,10 @@
+             raise PipelineError(f"{prefix}: unknown milestone_id {milestone_id!r}")
+         if milestone["depends_on"] != expected_dependencies[milestone_id]:
+             raise PipelineError(f"{prefix}: dependencies differ from the adopted DAG")
+-        if milestone["machine_profile"] != expected_machine_profiles[milestone_id]:
++        v2_m2 = milestone_id == "M2" and milestone["machine_profile"] == "zh-nomenclature-external-screening-final-v2" and milestone["progress_profile"] == "nomenclature-input-dispositions-v2"
++        if not v2_m2 and milestone["machine_profile"] != expected_machine_profiles[milestone_id]:
+             raise PipelineError(f"{prefix}: unsupported machine_profile")
+-        if milestone["progress_profile"] != expected_progress_profiles[milestone_id]:
++        if not v2_m2 and milestone["progress_profile"] != expected_progress_profiles[milestone_id]:
+             raise PipelineError(f"{prefix}: unsupported progress_profile")
+         if milestone["decision_names"] != expected_decisions[milestone_id]:
+             raise PipelineError(f"{prefix}: decision_names differ from the adopted contract")
+@@ -10577,6 +11116,18 @@
+                     else sha256_bytes(path.read_bytes())
+                 )
+             matches = actual_hash == expected_hash
++            if not matches and document_label == "gate.json" and decision_name == "local_source_structure_policy_accepted" and path == MILESTONE_CONTRACT_PATH.resolve() and projection is None:
++                try:
++                    if validate_milestone_contract()["milestones"][2]["machine_profile"] == "zh-nomenclature-external-screening-final-v2":
++                        try:
++                            from scripts.m2_recovery_successor import m0_external_route_compatibility
++                        except ModuleNotFoundError:
++                            from m2_recovery_successor import m0_external_route_compatibility
++                        m0_external_route_compatibility(sys.modules[__name__], None, validate_task_receipts())
++                        compatibility = load_json(ROOT / "data/governance/incidents/M0-M2-EXTERNAL-COMPATIBILITY-20261003.json")
++                        matches = expected_hash == compatibility["before_milestones"]["sha256"]
++                except (PipelineError, OSError, KeyError, ValueError):
++                    matches = False
+             group_valid = group_valid and matches
+             group_details.append(
+                 {
+@@ -11638,12 +12189,15 @@
+         has_work=bool(alignment.get("reviewed_scope_count", 0)),
+     )
+     nomenclature = audit.get("nomenclature", {})
+-    coverage = nomenclature.get("inventory_coverage", {})
++    external_route = nomenclature.get("acceptance_profile") == M2_EXTERNAL_PROFILE
++    profile_matches = (definitions["M2"]["machine_profile"] == "zh-nomenclature-external-screening-final-v2") == external_route
++    coverage = nomenclature.get("external_screening" if external_route else "inventory_coverage", {})
+     rows["M2"] = _milestone_row(
+         definitions["M2"],
+         machine_checks={
+             "nomenclature_ledger_valid": bool(nomenclature.get("valid")),
+-            "whole_corpus_inventory_complete": bool(coverage.get("complete")),
++            **({"route_profile_matches": profile_matches} if external_route or definitions["M2"]["machine_profile"] == "zh-nomenclature-external-screening-final-v2" else {}),
++            ("all_input_dispositions_complete" if external_route else "whole_corpus_inventory_complete"): bool(coverage.get("complete")),
+             "chinese_research_complete": bool(
+                 nomenclature.get("chinese_research_complete")
+             ),
+@@ -11655,15 +12209,18 @@
+             ),
+         },
+         progress={
+-            "current": int(coverage.get("final_scope_count", 0)),
+-            "total": int(coverage.get("scope_total", 0)),
+-            "unit": "N0 inventory scopes",
++            "current": int(coverage.get("disposed_inputs" if external_route else "final_scope_count", 0)),
++            "total": int(coverage.get("input_total" if external_route else "scope_total", 0)),
++            "unit": "M2 locked input dispositions" if external_route else "N0 inventory scopes",
++            **({"external_required": coverage.get("external_required_inputs", 0),
++                "external_satisfied": coverage.get("external_satisfied_inputs", 0),
++                "project_screening_accepted": bool(audit.get("m2_nomenclature_snapshot", {}).get("complete"))} if external_route else {}),
+         },
+         dependency_rows=rows,
+         decisions=decisions,
+         artifact_locks=locks,
+         has_work=bool(
+-            coverage.get("reviewed_scope_count", 0)
++            coverage.get("disposed_inputs" if external_route else "reviewed_scope_count", 0)
+             or audit.get("m2_nomenclature_snapshot", {}).get("has_work")
+         ),
+     )
+@@ -15258,6 +15815,11 @@
+     candidate_receipt_path = root / "task-receipts.tsv"
+     candidate_sources_path = root / "research" / "sources.tsv"
+ 
++    if _m2_external_route(load_json(candidate_manifest_path)):
++        if accidental_prewrite_recovery_manifest is not None:
++            raise PipelineError("M2 v2 uses its exact stage evidence, not the historical v1 recovery authority")
++        return _assemble_m2_external_repair(root, captured_at=captured_at, dry_run=dry_run)
++
+     _, _, _, _, corpus, critical_sha256 = _current_corpus_for_assembly()
+     current_report = validate_nomenclature(corpus, critical_sha256)
+     resolved_prestate = _resolve_m2_repair_prestate(
+@@ -16031,6 +16593,8 @@
+             + "; ".join(current_snapshot["errors"][:8])
+         )
+     frozen_m2 = load_json(M2_NOMENCLATURE_SNAPSHOT_PATH)
++    if frozen_m2.get("schema_version") == 2:
++        require_m2_external_acceptance_for_m3(M2_NOMENCLATURE_SNAPSHOT_PATH)
+     frozen_projection_sha256 = frozen_m2.get("chinese_projection_sha256")
+     if current_report.get("chinese_projection_sha256") != frozen_projection_sha256:
+         raise PipelineError("Current M2 Chinese projection is stale before M3 assembly")
+@@ -16596,6 +17160,10 @@
+ ) -> dict[str, Any]:
+     """Promote a complete set of exact accepted N1 batch chains transactionally."""
+     effective_manifest_path = manifest_path or (nomenclature_dir / "manifest.json")
++    if _m2_external_route(load_json(effective_manifest_path)):
++        return assemble_m2_external_ledgers(corpus, critical_sha256, nomenclature_dir=nomenclature_dir,
++            manifest_path=effective_manifest_path, research_sources_path=research_sources_path,
++            receipt_path=receipt_path, coverage_path=coverage_path)
+     effective_coverage_path = coverage_path or (
+         nomenclature_dir / "n0-inventory-coverage.tsv"
+     )
+@@ -16889,14 +17457,20 @@
+     captured_at: str | None = None,
+ ) -> dict[str, Any]:
+     """Build the exact snapshot payload; governance metadata is subject-excluded."""
++    external_route = nomenclature_report.get("acceptance_profile") == M2_EXTERNAL_PROFILE
+     return {
+-        "schema_version": 1,
++        "schema_version": 2 if external_route else 1,
++        **({"acceptance_profile": M2_EXTERNAL_PROFILE,
++            "input_count": nomenclature_report["external_screening"]["input_total"],
++            "tp_count": M2_EXTERNAL_TP_COUNT,
++            "screening_sha256": nomenclature_report["external_screening"]["screening_sha256"],
++            "prior_snapshot": nomenclature_report["external_screening"]["prior_snapshot"]} if external_route else {}),
+         "status": "captured",
+         "source_critical_sha256": critical_sha256,
+         "chinese_projection_sha256": nomenclature_report.get(
+             "chinese_projection_sha256"
+         ),
+-        "scope_count": int(
++        "scope_count": 0 if external_route else int(
+             nomenclature_report.get("inventory_coverage", {}).get("scope_total", 0)
+         ),
+         "item_count": nomenclature_report.get("item_count"),
+@@ -16905,7 +17479,12 @@
+         "adjudication_receipt_id": adjudication_receipt_id,
+         "dossier_path": dossier_path,
+         "captured_at": captured_at,
+-        "notes": M2_NOMENCLATURE_SNAPSHOT_NOTES,
++        "notes": (
++            "Captured from the complete v2 Chinese external-input screening and required N1 evidence, "
++            "with independent PROJECT production, counter-review and adjudication. Completed TP is inherited "
++            "with its limits; historical N0 obligations are not declared complete. English-stage choices remain excluded."
++            if external_route else M2_NOMENCLATURE_SNAPSHOT_NOTES
++        ),
+     }
+ 
+ 
+@@ -16927,7 +17506,8 @@
+     captured_at: str | None = None,
+ ) -> dict[str, Any]:
+     """Capture an already-governed M2 PROJECT snapshot after candidate validation."""
+-    coverage = nomenclature_report.get("inventory_coverage", {})
++    external_route = nomenclature_report.get("acceptance_profile") == M2_EXTERNAL_PROFILE
++    coverage = nomenclature_report.get("external_screening" if external_route else "inventory_coverage", {})
+     if (
+         not nomenclature_report.get("valid")
+         or not nomenclature_report.get("chinese_research_complete")
+@@ -17027,7 +17607,16 @@
+             if existing_report["complete"]:
+                 return existing_report
+             raise PipelineError("Refusing to overwrite an invalid or stale captured M2 snapshot")
+-        if existing.get("status") != "not-started":
++        replacing_stale = False
++        if external_route and existing.get("status") == "stale":
++            prior = nomenclature_report["external_screening"]["prior_snapshot"]
++            if prior is None or prior["sha256"] != sha256_bytes(output_path.read_bytes()) or _m2_locked_reference(prior).resolve() == output_path.resolve():
++                raise PipelineError("M2 v2 stale snapshot replacement requires its exact immutable archive")
++            gate = load_json(GATE_PATH)
++            if validate_editorial_decisions(gate).get("chinese_nomenclature_research_completed"):
++                raise PipelineError("M2 v2 stale snapshot replacement requires the old M2 decision reopened")
++            replacing_stale = True
++        if existing.get("status") != "not-started" and not replacing_stale:
+             raise PipelineError(
+                 f"Refusing to overwrite M2 snapshot status {existing.get('status')!r}"
+             )
+@@ -17256,6 +17845,8 @@
+ 
+ def _preflight_m2_accepted_batch_bundle(receipt_path: Path) -> None:
+     """Replay every exact M2 N0/N1 artifact before receipts become official."""
++    if _m2_external_route(load_json(NOMENCLATURE_MANIFEST_PATH)):
++        return _preflight_m2_external_receipts(receipt_path, project=False)
+     config = load_config()
+     _, _, lines, _ = read_and_validate_baseline(config)
+     records, _ = apply_patches(lines, config)
+@@ -17341,6 +17932,8 @@
+ 
+ def _preflight_m2_project_receipts(receipt_path: Path) -> None:
+     """Bind a PROJECT receipt chain to the final Chinese-only snapshot subject."""
++    if _m2_external_route(load_json(NOMENCLATURE_MANIFEST_PATH)):
++        return _preflight_m2_external_receipts(receipt_path, project=True)
+     config = load_config()
+     _, _, lines, _ = read_and_validate_baseline(config)
+     records, _ = apply_patches(lines, config)
+@@ -17350,7 +17943,8 @@
+     nomenclature_report = validate_nomenclature(
+         corpus, critical_sha256, receipt_path=receipt_path
+     )
+-    coverage = nomenclature_report.get("inventory_coverage", {})
++    external_route = nomenclature_report.get("acceptance_profile") == M2_EXTERNAL_PROFILE
++    coverage = nomenclature_report.get("external_screening" if external_route else "inventory_coverage", {})
+     if (
+         not nomenclature_report.get("valid")
+         or not nomenclature_report.get("chinese_research_complete")

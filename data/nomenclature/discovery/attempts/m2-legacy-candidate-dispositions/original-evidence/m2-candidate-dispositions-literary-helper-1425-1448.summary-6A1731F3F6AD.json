@@ -1,0 +1,349 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-1425-1448.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence-summary",
+  "frozen_input": {
+    "frozen_at": "2026-08-30T20:55:25.5447322+08:00",
+    "authority_scan": {
+      "file_count": 118,
+      "raw_rows": 1529,
+      "unique_candidate_keys": 1521,
+      "prior_unique_covered_candidate_keys": 1480,
+      "global_unhandled_unique_keys_before_freeze": 42,
+      "selected_v09_03_unique_keys": 24,
+      "known_deferred_v09_26_unique_keys": 18,
+      "selected_group_remaining_after_ledger": 0,
+      "global_frozen_remaining_after_ledger": 18
+    },
+    "position_accounting": {
+      "prior_continuous_ledger_rows": 1424,
+      "prior_outside_scope_ledger_rows": 56,
+      "this_continuous_positions": "1425-1448",
+      "drift_note": "请求时live为V09-03的24条；冻结时V09-26又落18条。父任务确认本组只锁V09-03，V09-26不倒灌。"
+    },
+    "selected_input": {
+      "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-03.jsonl",
+      "raw_rows": 24,
+      "frozen_rows": 24,
+      "sha256": "f2161d466759e8273db3c992e5ef34638ca18f7e9f67595b65bd5803532cd1c2"
+    },
+    "known_at_freeze_but_deferred": [
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-26.jsonl",
+        "raw_rows": 18,
+        "sha256": "54dec4e931769a3bcf4c5c258731f4a58d68796b2ddd93c855399325741bd4b6"
+      }
+    ],
+    "runtime_batch_scopes_definition": {
+      "batch_count": 101,
+      "scope_count": 1172,
+      "definition": "实际导入全部extension后的runtime BATCH_SCOPES；按final_first_anchor所属scope判断。",
+      "coverage_path": "build/staging/m2-repair-20260828-candidate/nomenclature/n0-inventory-coverage.tsv"
+    },
+    "post_freeze_authority_files_deferred": []
+  },
+  "row_count": 24,
+  "disposition_distribution": {
+    "existing-form": 1,
+    "form-of-new-item": 4,
+    "new-item": 19
+  },
+  "final_kind_distribution": {
+    "ability": 1,
+    "artifact": 5,
+    "material": 5,
+    "other": 3,
+    "person-name": 2,
+    "place": 1,
+    "poetic-compound": 1,
+    "species": 2,
+    "technique": 4
+  },
+  "first_scope_review_batch_distribution": {
+    "M2-N0-V07-15": 1,
+    "M2-N0-V09-01": 1,
+    "M2-N0-V09-02": 1,
+    "M2-N0-V09-03": 21
+  },
+  "requires_batch_reopen_distribution": {
+    "true": 23,
+    "false": 1
+  },
+  "requires_new_natural_batch_reopen_by_batch": {
+    "M2-N0-V09-01": 1,
+    "M2-N0-V09-02": 1,
+    "M2-N0-V09-03": 21
+  },
+  "requires_new_natural_batch_reopen": [
+    {
+      "review_batch_id": "M2-N0-V09-01",
+      "row_count": 1,
+      "candidate_keys": [
+        "八阶离魂丹|SU-001129-P0046|SU-001129"
+      ],
+      "discovery_candidate_keys": [
+        "八阶离魂丹|SU-001129-P0046|SU-001147"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V09-01.jsonl",
+          "exists": false,
+          "rows": 0,
+          "sha256": ""
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V09-01.jsonl",
+          "exists": false,
+          "rows": 0,
+          "sha256": ""
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-01.jsonl",
+          "exists": false,
+          "rows": 0,
+          "sha256": ""
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "八阶离魂丹|SU-001129-P0046|SU-001129": false
+        }
+      },
+      "action_required": true,
+      "status": "自然批三账或真实首见键未齐；须补齐对应自然批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V09-02",
+      "row_count": 1,
+      "candidate_keys": [
+        "剑狮兽|SU-001145-P0035|SU-001145"
+      ],
+      "discovery_candidate_keys": [
+        "剑狮兽|SU-001145-P0035|SU-001158"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V09-02.jsonl",
+          "exists": false,
+          "rows": 0,
+          "sha256": ""
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V09-02.jsonl",
+          "exists": false,
+          "rows": 0,
+          "sha256": ""
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-02.jsonl",
+          "exists": false,
+          "rows": 0,
+          "sha256": ""
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "剑狮兽|SU-001145-P0035|SU-001145": false
+        }
+      },
+      "action_required": true,
+      "status": "自然批三账或真实首见键未齐；须补齐对应自然批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V09-03",
+      "row_count": 21,
+      "candidate_keys": [
+        "吞丹茫道|SU-001147#heading|SU-001147",
+        "星变木|SU-001147-P0003|SU-001147",
+        "龙腥草|SU-001147-P0003|SU-001147",
+        "碎灭花|SU-001147-P0003|SU-001147",
+        "司马令牌|SU-001147-P0019|SU-001147",
+        "变异炼兽之法|SU-001147-P0030|SU-001147",
+        "炼兽之术|SU-001149-P0055|SU-001149",
+        "紫蓝毒攻|SU-001148-P0003|SU-001148",
+        "鱼腥毒草|SU-001148-P0043|SU-001148",
+        "鱼腥草|SU-001148-P0043|SU-001148",
+        "道随身动|SU-001149-P0013|SU-001149",
+        "极才丹|SU-001152-P0059|SU-001152",
+        "蓬莱坊市|SU-001154-P0008|SU-001154",
+        "蓬莱乱法|SU-001154-P0010|SU-001154",
+        "第一次凶兽之乱|SU-001154-P0042|SU-001154",
+        "凶兽之乱|SU-001154-P0042|SU-001154",
+        "元兽|SU-001155-P0043|SU-001155",
+        "杨玉|SU-001155-P0061|SU-001155",
+        "血晶剑|SU-001158-P0032|SU-001158",
+        "道冶子|SU-001158-P0032|SU-001158",
+        "朱雀之羽|SU-001158-P0051|SU-001158"
+      ],
+      "discovery_candidate_keys": [
+        "吞丹茫道|SU-001147#heading|SU-001147",
+        "星变木|SU-001147-P0003|SU-001147",
+        "龙腥草|SU-001147-P0003|SU-001147",
+        "碎灭花|SU-001147-P0003|SU-001147",
+        "司马令牌|SU-001147-P0019|SU-001147",
+        "变异炼兽之法|SU-001147-P0030|SU-001147",
+        "炼兽之术|SU-001149-P0055|SU-001149",
+        "紫蓝毒攻|SU-001148-P0003|SU-001148",
+        "鱼腥毒草|SU-001148-P0043|SU-001148",
+        "鱼腥草|SU-001148-P0043|SU-001148",
+        "道随身动|SU-001149-P0013|SU-001149",
+        "极才丹|SU-001152-P0059|SU-001152",
+        "蓬莱坊市|SU-001154-P0008|SU-001154",
+        "蓬莱乱法|SU-001154-P0010|SU-001154",
+        "第一次凶兽之乱|SU-001154-P0042|SU-001154",
+        "凶兽之乱|SU-001154-P0042|SU-001154",
+        "元兽|SU-001155-P0043|SU-001155",
+        "杨玉|SU-001155-P0061|SU-001155",
+        "血晶剑|SU-001158-P0032|SU-001158",
+        "道冶子|SU-001158-P0032|SU-001158",
+        "朱雀之羽|SU-001158-P0051|SU-001158"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V09-03.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "21cafb7a55cefe7ea66b45cb8da7aadbfefaea2d996023b344ff0a1c450a4eb2"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V09-03.jsonl",
+          "exists": true,
+          "rows": 6,
+          "sha256": "29d8343f45cea457bb488d48304f142db1393c42c69f06bdefd8f6728bbc2a2b"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-03.jsonl",
+          "exists": true,
+          "rows": 24,
+          "sha256": "f2161d466759e8273db3c992e5ef34638ca18f7e9f67595b65bd5803532cd1c2"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "吞丹茫道|SU-001147#heading|SU-001147": true,
+          "星变木|SU-001147-P0003|SU-001147": true,
+          "龙腥草|SU-001147-P0003|SU-001147": true,
+          "碎灭花|SU-001147-P0003|SU-001147": true,
+          "司马令牌|SU-001147-P0019|SU-001147": true,
+          "变异炼兽之法|SU-001147-P0030|SU-001147": true,
+          "炼兽之术|SU-001149-P0055|SU-001149": true,
+          "紫蓝毒攻|SU-001148-P0003|SU-001148": true,
+          "鱼腥毒草|SU-001148-P0043|SU-001148": true,
+          "鱼腥草|SU-001148-P0043|SU-001148": true,
+          "道随身动|SU-001149-P0013|SU-001149": true,
+          "极才丹|SU-001152-P0059|SU-001152": true,
+          "蓬莱坊市|SU-001154-P0008|SU-001154": true,
+          "蓬莱乱法|SU-001154-P0010|SU-001154": true,
+          "第一次凶兽之乱|SU-001154-P0042|SU-001154": true,
+          "凶兽之乱|SU-001154-P0042|SU-001154": true,
+          "元兽|SU-001155-P0043|SU-001155": true,
+          "杨玉|SU-001155-P0061|SU-001155": true,
+          "血晶剑|SU-001158-P0032|SU-001158": true,
+          "道冶子|SU-001158-P0032|SU-001158": true,
+          "朱雀之羽|SU-001158-P0051|SU-001158": true
+        }
+      },
+      "action_required": false,
+      "status": "三账齐备且自然键已覆盖；无需重复造批。"
+    }
+  ],
+  "dynamic_natural_reopen_increment_pending": [
+    {
+      "review_batch_id": "M2-N0-V09-01",
+      "candidate_keys": [
+        "八阶离魂丹|SU-001129-P0046|SU-001129"
+      ],
+      "status": "自然批三账或真实首见键未齐；须补齐对应自然批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V09-02",
+      "candidate_keys": [
+        "剑狮兽|SU-001145-P0035|SU-001145"
+      ],
+      "status": "自然批三账或真实首见键未齐；须补齐对应自然批。"
+    }
+  ],
+  "outside_runtime_but_no_new_batch": [],
+  "target_relations": [
+    {
+      "target": "candidate:变异炼兽之法|SU-001147-P0030|SU-001147",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "炼兽之术"
+      ]
+    },
+    {
+      "target": "candidate:离魂丹|SU-001161-P0006|SU-001161",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "八阶离魂丹"
+      ]
+    },
+    {
+      "target": "candidate:第一次凶兽之乱|SU-001154-P0042|SU-001154",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "凶兽之乱"
+      ]
+    },
+    {
+      "target": "candidate:鱼腥毒草|SU-001148-P0043|SU-001148",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "鱼腥草"
+      ]
+    },
+    {
+      "target": "item:NOM-000382",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "意境之道"
+      ]
+    }
+  ],
+  "live_authority_state_at_summary_write": {
+    "file_count": 118,
+    "raw_rows": 1529,
+    "unique_candidate_keys": 1521,
+    "duplicate_raw_rows_after_key_dedup": 8,
+    "manifest_sha256": "7ae7220ebd1ee2d5928c009a9ee6201bc4ee29e5c8627be8de58eb0f803afd14",
+    "covered_candidate_key_universe_after_this_ledger": 1504,
+    "remaining_unhandled_unique_keys": 18,
+    "remaining_candidate_keys": [
+      "万禁破诀|SU-001434-P0037|SU-001434",
+      "三杯吐然诺，五岳倒为轻|SU-001429-P0048|SU-001429",
+      "二阶墓台|SU-001434-P0011|SU-001434",
+      "人形凶兽|SU-001430-P0045|SU-001430",
+      "入墓考验|SU-001430-P0048|SU-001430",
+      "八方极狼道|SU-001425-P0052|SU-001425",
+      "古之文字|SU-001426-P0023|SU-001426",
+      "古墓标示|SU-001427-P0027|SU-001427",
+      "天门道圣女|SU-001427-P0045|SU-001427",
+      "太古追杀令|SU-001422-P0045|SU-001422",
+      "封幻之术|SU-001433-P0039|SU-001433",
+      "封幻族|SU-001433-P0033|SU-001433",
+      "数字标示|SU-001425-P0019|SU-001425",
+      "狐媚子|SU-001427-P0044|SU-001427",
+      "狐猸子老四|SU-001427-P0033|SU-001427",
+      "萧靖|SU-001434-P0035|SU-001434",
+      "虚火修士|SU-001397-P0008|SU-001397",
+      "许福|SU-001434-P0045|SU-001434"
+    ],
+    "note": "V09-26及冻结后自然账递延；不生成全局final manifest。"
+  },
+  "qa": {
+    "expected_rows": 24,
+    "actual_rows": 24,
+    "unique_original_candidate_keys": 24,
+    "original_fields_preserved": true,
+    "target_item_ids_resolve": true,
+    "target_candidate_keys_resolve_against_prior_or_current": true,
+    "anchors_exist_and_contain_exact_surface": true,
+    "coverage_batch_ids_resolve": true,
+    "runtime_scope_flags_recomputed": true,
+    "jsonl_parse": true,
+    "utf8_no_bom": true,
+    "lf_only": true,
+    "no_cr": true,
+    "terminal_lf": true,
+    "forbidden_placeholders_absent": true,
+    "no_new_nom_id_allocated": true
+  },
+  "hashes": {
+    "artifact_sha256": "b67bff7dd1c1c8bd5a940f193d81bd74e747f887fb653281c0b9ce4a925b8d4f"
+  }
+}

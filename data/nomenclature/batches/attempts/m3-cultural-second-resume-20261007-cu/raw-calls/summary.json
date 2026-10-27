@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-07T13:41:26.453886+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-07T12:57:00.673810+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m3-cultural-concepts-second-resume-producer-20261007.txt",
+      "prompt_sha256": "d69e14114de53e5ec253316e5923f1a0e4bebd32238d072c57d27b8edec51885",
+      "task_id": "01a11670-4c74-7da1-9579-3be75e0a4013",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\5ea220ae823df3d7\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\m3-cultural-second-resume-20261007-cu\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\m3-cultural-second-resume-20261007-cu\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 7927453,
+          "cached_input_tokens": 7421056,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 45362,
+          "reasoning_output_tokens": 8894
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 42328,
+      "exit_code": 0,
+      "result_sha256": "0f275252616bd31117579e371ef24de471501635cd5c536aa57cbbc38da9de3c",
+      "finished_at": "2026-10-07T13:41:26.451772+00:00",
+      "elapsed_seconds": 2665.791
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

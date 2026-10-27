@@ -1,0 +1,776 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-1530-1571.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence",
+  "frozen_input": {
+    "frozen_at": "2026-08-30T21:33:07.1871556+08:00",
+    "freeze_reconstruction_note": "冻结时权威池由上一检查点122文件/raw1599/unique1583，加V09-02、V09-09、V10-11三份终态post组成。冻结后V09-25原路径追加梦道之术、V07-16原路径追加逆道，故重建时分别按冻结版10行与9行/旧SHA复原；V08-21、V09-01等冻结后新文件排除。",
+    "authority_scan": {
+      "file_count": 125,
+      "raw_rows": 1642,
+      "unique_candidate_keys": 1625,
+      "duplicate_raw_rows_after_key_dedup": 17,
+      "prior_unique_covered_candidate_keys": 1585,
+      "prior_keys_present_in_frozen_authority": 1583,
+      "prior_historical_keys_absent_from_frozen_authority": [
+        "二阶墓台|SU-001434-P0011|SU-001434",
+        "第二分身|SU-000987#heading|SU-000988"
+      ],
+      "global_unhandled_unique_keys_before_freeze": 42,
+      "selected_unique_keys": 42,
+      "global_frozen_remaining_after_ledger": 0,
+      "manifest_sha256": "c10771f942b630394cfcf591722f3b9b40056de43ae6952dcb24848b7e35d830"
+    },
+    "position_accounting": {
+      "prior_continuous_ledger_rows": 1529,
+      "prior_outside_scope_ledger_rows": 56,
+      "prior_unique_covered_candidate_keys_total": 1585,
+      "this_continuous_positions": "1530-1571"
+    },
+    "selection_order": "冻结点全部42个未处置键；依V09-02、V09-09、V10-11文件顺序及各文件原始行序，按原始三元键排除prior。V10-11海谣原始键已由outside drift-2裁决，故排除。",
+    "contributing_input_files": [
+      {
+        "review_batch_id": "M2-N0-V09-02",
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-02.jsonl",
+        "raw_rows": 10,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "frozen_rows": 10,
+        "excluded_as_prior_keys": [],
+        "sha256": "321a0003805d8aca0aac46a7cfc1df43c988128ff5365058e557ed9081df9cf2"
+      },
+      {
+        "review_batch_id": "M2-N0-V09-09",
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-09.jsonl",
+        "raw_rows": 11,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "frozen_rows": 11,
+        "excluded_as_prior_keys": [],
+        "sha256": "8a6ccd0ef4b5b507ad438477dae189e9a036a4f1154dc9d08063a6e0482396bf"
+      },
+      {
+        "review_batch_id": "M2-N0-V10-11",
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V10-11.jsonl",
+        "raw_rows": 22,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22
+        ],
+        "frozen_rows": 21,
+        "excluded_as_prior_keys": [
+          {
+            "input_line": 19,
+            "candidate_key": "海谣|SU-001598-P0020|SU-001598",
+            "prior_ledger": "m2-candidate-dispositions-literary-helper-outside-batch-scopes-drift-2.jsonl"
+          }
+        ],
+        "sha256": "73e1707e63e62ddc26af3ec0466a8cd27368e68e2f60c6efd2b1c44c59e1fd53"
+      }
+    ],
+    "runtime_batch_scopes_definition": {
+      "batch_count": 101,
+      "scope_count": 1172,
+      "definition": "实际导入全部extension后的runtime BATCH_SCOPES并集；仅按final_first_anchor所属scope判断。",
+      "coverage_path": "build/staging/m2-repair-20260828-candidate/nomenclature/n0-inventory-coverage.tsv"
+    },
+    "post_freeze_authority_changes_deferred": [
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-16.jsonl",
+        "change_type": "in-place-natural-key-correction",
+        "rows": 9,
+        "sha256": "7a3afc25bdde7d7c2e3dbad7b5b7e6e2f11df0cb0752658e4f8fc63c65255755",
+        "mtime": "2026-08-30T21:48:36.290598+08:00",
+        "unhandled_candidate_keys_deferred": [
+          "逆道|SU-000833-P0006|SU-000833"
+        ],
+        "status": "deferred_after_freeze",
+        "frozen_version": {
+          "rows": 9,
+          "sha256": "dec49328046c57e8ba457137f2c6936543e70ce916abe4ffc33ff81c36d5ebc5"
+        },
+        "removed_frozen_candidate_key": "姚家祠堂|SU-000821-P0038|SU-000834",
+        "added_corrected_candidate_key": "逆道|SU-000833-P0006|SU-000833"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-21.jsonl",
+        "change_type": "new-authority-file",
+        "rows": 21,
+        "sha256": "5906487074beacdd3144456399450f013ee55a792027cba5e5e1f8ac34478d6d",
+        "mtime": "2026-08-30T21:36:32.411348+08:00",
+        "unhandled_candidate_keys_deferred": [
+          "伴灵之子|SU-001124-P0025|SU-001124",
+          "入死离魂丹|SU-001126-P0039|SU-001126",
+          "北水酒|SU-001125-P0023|SU-001125",
+          "卢迪|SU-001126-P0018|SU-001126",
+          "宾谷丛林|SU-001125-P0011|SU-001125",
+          "尸阴宗八王|SU-001116-P0028|SU-001116",
+          "尸阴第三阵|SU-001116-P0048|SU-001116",
+          "尸阴第二阵|SU-001119-P0036|SU-001119",
+          "尸阴第四阵|SU-001116-P0034|SU-001116",
+          "择灵大法|SU-001124-P0025|SU-001124",
+          "末之规则|SU-001120-P0006|SU-001120",
+          "水蛤|SU-001125-P0012|SU-001125",
+          "泽灵大法|SU-001124-P0026|SU-001124",
+          "湮空炼星|SU-001121-P0038|SU-001121",
+          "紫目蟒|SU-001124-P0024|SU-001124",
+          "缩寸成空|SU-001118-P0028|SU-001118",
+          "肉之劫|SU-001126-P0051|SU-001126",
+          "肉劫|SU-001126-P0055|SU-001126",
+          "许芸|SU-001126-P0009|SU-001126",
+          "赵玉|SU-001125-P0033|SU-001125",
+          "骨之劫|SU-001126-P0051|SU-001126"
+        ],
+        "status": "deferred_after_freeze"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-01.jsonl",
+        "change_type": "new-authority-file",
+        "rows": 16,
+        "sha256": "b9c678e448868c7efed1d4ebae8f7bf6c5f7df191cd12546287460c5a4a59a42",
+        "mtime": "2026-08-30T21:44:57.060679+08:00",
+        "unhandled_candidate_keys_deferred": [
+          "八阶离魂丹|SU-001129-P0046|SU-001129",
+          "六目红狐|SU-001127-P0034|SU-001127",
+          "凝碎草|SU-001133-P0018|SU-001133",
+          "墨云芝|SU-001133-P0020|SU-001133",
+          "天阴幡|SU-001132-P0017|SU-001132",
+          "宋五德|SU-001130-P0012|SU-001130",
+          "星虎兽|SU-001131-P0052|SU-001131",
+          "李向东|SU-001130-P0009|SU-001130",
+          "灵元宗|SU-001124-P0015|SU-001124",
+          "瞒天丹|SU-001127-P0033|SU-001127",
+          "紫云海|SU-001132-P0017|SU-001132",
+          "缺云丹|SU-001133-P0020|SU-001133",
+          "虎骨魂刀|SU-001131-P0052|SU-001131",
+          "金眼黑猿|SU-001128-P0018|SU-001128",
+          "阴仙|SU-001132-P0017|SU-001132",
+          "雾中花|SU-001133-P0022|SU-001133"
+        ],
+        "status": "deferred_after_freeze"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-25.jsonl",
+        "change_type": "in-place-appended-natural-candidate",
+        "rows": 11,
+        "sha256": "a12837c4fde4f4821d52e27f6a010e3c4adda6231d8b085c397634fdbf6372a7",
+        "mtime": "2026-08-30T21:40:25.939716+08:00",
+        "unhandled_candidate_keys_deferred": [
+          "梦道之术|SU-001413-P0011|SU-001413"
+        ],
+        "status": "deferred_after_freeze",
+        "frozen_version": {
+          "rows": 10,
+          "sha256": "250ab51af1d11e33f852f3e976f47424a905f819575687b1b773091765bc2a74"
+        },
+        "added_candidate_key": "梦道之术|SU-001413-P0011|SU-001413"
+      }
+    ]
+  },
+  "row_count": 42,
+  "disposition_distribution": {
+    "existing-form": 6,
+    "form-of-new-item": 1,
+    "new-item": 35
+  },
+  "final_kind_distribution": {
+    "ability": 1,
+    "allusion": 4,
+    "artifact": 2,
+    "cultural-concept": 1,
+    "epithet": 1,
+    "material": 1,
+    "person-name": 7,
+    "place": 5,
+    "poetic-compound": 3,
+    "realm": 6,
+    "species": 6,
+    "technique": 2,
+    "title": 3
+  },
+  "natural_batch_action_reconciliation": {
+    "M2-N0-V09-02": {
+      "candidate_keys": [
+        "控灵印|SU-001135-P0054|SU-001135",
+        "凝魂成神|SU-001135-P0050|SU-001135",
+        "施洛刑|SU-001136-P0039|SU-001136",
+        "毒灵印|SU-001137-P0054|SU-001137",
+        "千紫虫线毒|SU-001138-P0045|SU-001138",
+        "神之始境|SU-001139-P0031|SU-001139",
+        "骨劫|SU-001143-P0022|SU-001143",
+        "一损二劫|SU-001145-P0012|SU-001145",
+        "剑狮兽|SU-001145-P0035|SU-001145",
+        "第一损二劫|SU-001146-P0018|SU-001146"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V09-02.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "820757e425485559ad5de1446adda97486075377a93d8e7133a7ecbe9d054c9d"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V09-02.jsonl",
+          "exists": true,
+          "rows": 1,
+          "sha256": "43e122ea3a8bd3bda0050fef7bebe3e6e098d48cf88261757f91aed1e5861485"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-02.jsonl",
+          "exists": true,
+          "rows": 10,
+          "sha256": "321a0003805d8aca0aac46a7cfc1df43c988128ff5365058e557ed9081df9cf2"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "控灵印|SU-001135-P0054|SU-001135": true,
+          "凝魂成神|SU-001135-P0050|SU-001135": true,
+          "施洛刑|SU-001136-P0039|SU-001136": true,
+          "毒灵印|SU-001137-P0054|SU-001137": true,
+          "千紫虫线毒|SU-001138-P0045|SU-001138": true,
+          "神之始境|SU-001139-P0031|SU-001139": true,
+          "骨劫|SU-001143-P0022|SU-001143": true,
+          "一损二劫|SU-001145-P0012|SU-001145": true,
+          "剑狮兽|SU-001145-P0035|SU-001145": true,
+          "第一损二劫|SU-001146-P0018|SU-001146": true
+        }
+      },
+      "action_required": false,
+      "status": "三账齐备且自然post以surface+真实首锚+真实首见scope逐项覆盖；无需重复造批。"
+    },
+    "M2-N0-V09-09": {
+      "candidate_keys": [
+        "祭天香|SU-001220-P0034|SU-001220",
+        "赤红蚊兽|SU-001220-P0041|SU-001220",
+        "蓝色蚊兽|SU-001222-P0017|SU-001222",
+        "白色蚊兽|SU-001222-P0018|SU-001222",
+        "宋洛海|SU-001223-P0010|SU-001223",
+        "紫色蚊王|SU-001224-P0002|SU-001224",
+        "吕英杰|SU-001225-P0040|SU-001225",
+        "赵龙|SU-001226-P0024|SU-001226",
+        "通仙门|SU-001229-P0008|SU-001229",
+        "远古真仙|SU-001229-P0005|SU-001229",
+        "海日升残夜|SU-001230-P0026|SU-001230"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V09-09.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "4b9090e36ad3dfa5d7bd52d14255b2ee4f3d07f4e9da9bcb2e8fe5d07ab97887"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V09-09.jsonl",
+          "exists": true,
+          "rows": 1,
+          "sha256": "08602d4cf52ace59b78ee0118eccc36ec4b655783e6f49f12d1d3fa74c985dc1"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-09.jsonl",
+          "exists": true,
+          "rows": 11,
+          "sha256": "8a6ccd0ef4b5b507ad438477dae189e9a036a4f1154dc9d08063a6e0482396bf"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "祭天香|SU-001220-P0034|SU-001220": true,
+          "赤红蚊兽|SU-001220-P0041|SU-001220": true,
+          "蓝色蚊兽|SU-001222-P0017|SU-001222": true,
+          "白色蚊兽|SU-001222-P0018|SU-001222": true,
+          "宋洛海|SU-001223-P0010|SU-001223": true,
+          "紫色蚊王|SU-001224-P0002|SU-001224": true,
+          "吕英杰|SU-001225-P0040|SU-001225": true,
+          "赵龙|SU-001226-P0024|SU-001226": true,
+          "通仙门|SU-001229-P0008|SU-001229": true,
+          "远古真仙|SU-001229-P0005|SU-001229": true,
+          "海日升残夜|SU-001230-P0026|SU-001230": true
+        }
+      },
+      "action_required": false,
+      "status": "三账齐备且自然post以surface+真实首锚+真实首见scope逐项覆盖；无需重复造批。"
+    },
+    "M2-N0-V10-11": {
+      "candidate_keys": [
+        "千金散去还复来|SU-001588-P0026|SU-001588",
+        "看山是山，看山不是山，看山还是山|SU-001588-P0018|SU-001588",
+        "苏三|SU-001589-P0039|SU-001589",
+        "君师|SU-001590-P0026|SU-001590",
+        "化思如神|SU-001590-P0022|SU-001590",
+        "苏山寺|SU-001591-P0006|SU-001591",
+        "苏山|SU-001591-P0014|SU-001591",
+        "帝师|SU-001591-P0036|SU-001591",
+        "苏一|SU-001592-P0011|SU-001592",
+        "董云|SU-001592-P0017|SU-001592",
+        "惊仙大儒|SU-001593-P0026|SU-001593",
+        "怀中老父瞑|SU-001594#heading|SU-001594",
+        "吴国|SU-001596-P0012|SU-001596",
+        "孙国|SU-001596-P0014|SU-001596",
+        "天狗国|SU-001596-P0015|SU-001596",
+        "客从雪域来|SU-001596#heading|SU-001596",
+        "蜃|SU-001597-P0049|SU-001597",
+        "海灵|SU-001597-P0050|SU-001597",
+        "顺生顺死|SU-001598-P0033|SU-001598",
+        "生亦何欢，死亦何惧|SU-001598-P0036|SU-001598",
+        "梦问己|SU-001599#heading|SU-001599"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V10-11.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "a1f007d2735f50594e8ed3f610fa7596886100d4d5bbb2ee73e1d029bae2a99e"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V10-11.jsonl",
+          "exists": true,
+          "rows": 2,
+          "sha256": "66aeb59a80157f75816f70c5571b04a6de9f5a82d0b37d7a0d91640cb0f00f2c"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V10-11.jsonl",
+          "exists": true,
+          "rows": 22,
+          "sha256": "73e1707e63e62ddc26af3ec0466a8cd27368e68e2f60c6efd2b1c44c59e1fd53"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "千金散去还复来|SU-001588-P0026|SU-001588": true,
+          "看山是山，看山不是山，看山还是山|SU-001588-P0018|SU-001588": true,
+          "苏三|SU-001589-P0039|SU-001589": true,
+          "君师|SU-001590-P0026|SU-001590": true,
+          "化思如神|SU-001590-P0022|SU-001590": true,
+          "苏山寺|SU-001591-P0006|SU-001591": true,
+          "苏山|SU-001591-P0014|SU-001591": true,
+          "帝师|SU-001591-P0036|SU-001591": true,
+          "苏一|SU-001592-P0011|SU-001592": true,
+          "董云|SU-001592-P0017|SU-001592": true,
+          "惊仙大儒|SU-001593-P0026|SU-001593": true,
+          "怀中老父瞑|SU-001594#heading|SU-001594": true,
+          "吴国|SU-001596-P0012|SU-001596": true,
+          "孙国|SU-001596-P0014|SU-001596": true,
+          "天狗国|SU-001596-P0015|SU-001596": true,
+          "客从雪域来|SU-001596#heading|SU-001596": true,
+          "蜃|SU-001597-P0049|SU-001597": true,
+          "海灵|SU-001597-P0050|SU-001597": true,
+          "顺生顺死|SU-001598-P0033|SU-001598": true,
+          "生亦何欢，死亦何惧|SU-001598-P0036|SU-001598": true,
+          "梦问己|SU-001599#heading|SU-001599": true
+        }
+      },
+      "action_required": false,
+      "status": "三账齐备且自然post以surface+真实首锚+真实首见scope逐项覆盖；无需重复造批。"
+    }
+  },
+  "special_first_scope_audit_not_added_to_frozen_ledger": [
+    {
+      "surface": "桂花酒",
+      "true_first_anchor": "SU-001584-P0064",
+      "exact_paragraph_occurrence_count": 12,
+      "first_scope_review_batch_id": "M2-N0-V10-10",
+      "first_scope_in_runtime_batch_scopes": true,
+      "disposition": "new-item",
+      "target_item_id": "",
+      "final_kind": "material",
+      "literary_reasoning": "苏城地域酒名在酒铺、外销、苏道等待、梦中人生与携李慕婉重返的多处情节反复承接，已成为地域物质文化与人生记忆母题，不作普通酒类generic驳回。",
+      "frozen_42_row_ledger_action": "not-added-outside-frozen-candidate-key-set",
+      "followup": "runtime-covered-owner-addition-needed"
+    },
+    {
+      "surface": "浩然正气",
+      "true_first_anchor": "SU-001587-P0020",
+      "exact_paragraph_occurrence_count": 3,
+      "first_scope_review_batch_id": "M2-N0-V10-10",
+      "first_scope_in_runtime_batch_scopes": true,
+      "disposition": "existing-form",
+      "target_item_id": "NOM-000369",
+      "final_kind": "cultural-concept",
+      "literary_reasoning": "梦中大儒线的精神力量与浩然之气在连续施放、威压及抗梦场景中同owner；V10-11纠错账已要求作为NOM-000369受限同义形，不另造项。",
+      "frozen_42_row_ledger_action": "not-added-outside-frozen-candidate-key-set",
+      "followup": "existing-item-correction-ledger-covers-form-projection"
+    },
+    {
+      "surface": "梦道之术",
+      "true_first_anchor": "SU-001413-P0011",
+      "exact_paragraph_occurrence_count": 20,
+      "first_scope_review_batch_id": "M2-N0-V09-25",
+      "first_scope_in_runtime_batch_scopes": false,
+      "disposition": "existing-form",
+      "target_item_id": "NOM-001169",
+      "final_kind": "technique",
+      "literary_reasoning": "王林把梦回远古与散道之术融合后创出的完整术名，机制正是NOM-001169梦道种魔；与SU-000831第二步悟道异象“梦道”同形异义。",
+      "frozen_42_row_ledger_action": "not-added-outside-frozen-candidate-key-set",
+      "followup": "post-freeze-natural-candidate-added-and-deferred"
+    }
+  ],
+  "runtime_covered_candidate_followup": {
+    "M2-N0-V10-10": [
+      {
+        "candidate_key": "桂花酒|SU-001584-P0064|SU-001584",
+        "disposition": "new-item",
+        "final_kind": "material",
+        "reason": "真实首见批已在101批runtime集合内，不触发新的自然批；需在正式投影前补入该runtime批的候选/owner处置。"
+      }
+    ]
+  },
+  "requires_new_natural_batch_reopen_at_freeze": {
+    "M2-N0-V09-25": [
+      "梦道之术|SU-001413-P0011|SU-001413"
+    ]
+  },
+  "requires_new_natural_batch_reopen": {
+    "M2-N0-V09-25": {
+      "candidate_keys": [
+        "梦道之术|SU-001413-P0011|SU-001413"
+      ],
+      "freeze_status": "required-because-true-first-scope-outside-runtime-and-natural-post-lacked-key",
+      "summary_write_status": "resolved-post-freeze-candidate-deferred-for-next-disposition-ledger",
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V09-25.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "72bac960a853a75a5d7c98dbcf7467a30ee51be088c7c3c2fb5236f714f9aeb0"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V09-25.jsonl",
+          "exists": true,
+          "rows": 3,
+          "sha256": "1ac30e4524425537e8a56ff574bc7183e6bce92723da120d3be24af1d64c2532"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-25.jsonl",
+          "exists": true,
+          "rows": 11,
+          "sha256": "a12837c4fde4f4821d52e27f6a010e3c4adda6231d8b085c397634fdbf6372a7"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "梦道之术|SU-001413-P0011|SU-001413": true
+        }
+      }
+    }
+  },
+  "carried_dynamic_natural_reopen_actions": {
+    "M2-N0-V09-01": {
+      "candidate_keys": [
+        "八阶离魂丹|SU-001129-P0046|SU-001129"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V09-01.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "e9200c8f6d1d32efa907292f4b72b733d5308694939d0dd4ea3d22f8c87786dd"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V09-01.jsonl",
+          "exists": true,
+          "rows": 3,
+          "sha256": "2ee694d3fda41b658d11bc8c07c547b0a3aa140446fa6894f1ff43fa2faf2c8d"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-01.jsonl",
+          "exists": true,
+          "rows": 16,
+          "sha256": "b9c678e448868c7efed1d4ebae8f7bf6c5f7df191cd12546287460c5a4a59a42"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "八阶离魂丹|SU-001129-P0046|SU-001129": true
+        }
+      },
+      "action_required": false
+    },
+    "M2-N0-V08-21": {
+      "candidate_keys": [
+        "末之规则|SU-001120-P0006|SU-001120"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V08-21.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "95f4fc39345490500f1b188ced605f1607a0103e212a422d75f17ab84f927dd8"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V08-21.jsonl",
+          "exists": true,
+          "rows": 0,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-21.jsonl",
+          "exists": true,
+          "rows": 21,
+          "sha256": "5906487074beacdd3144456399450f013ee55a792027cba5e5e1f8ac34478d6d"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "末之规则|SU-001120-P0006|SU-001120": true
+        }
+      },
+      "action_required": false,
+      "status": "冻结后自然post已含末之规则真实首见键；该旧动作已覆盖，post其余新键递延下一组。"
+    }
+  },
+  "dynamic_natural_reopen_increment_pending_at_summary_write": {},
+  "retirement_increment": [
+    {
+      "retire_item_id": "NOM-000968",
+      "merge_redirect_to_item_id": "NOM-000952",
+      "reason": "NOM-000968二劫的锚只在完整词一损二劫内部出现；独立截词无小说义。NOM-000952承载古神第一损及骨、肉两劫总层级。",
+      "restricted_forms_to_target": [
+        "一损二劫",
+        "第一损二劫"
+      ],
+      "preserved_lower_items": [
+        "骨劫",
+        "肉劫"
+      ],
+      "correction_ledger": {
+        "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V09-02.jsonl",
+        "rows": 1,
+        "sha256": "43e122ea3a8bd3bda0050fef7bebe3e6e098d48cf88261757f91aed1e5861485"
+      },
+      "formal_data_mutated": false
+    }
+  ],
+  "existing_item_correction_evidence": {
+    "浩然正气_to_NOM-000369": {
+      "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V10-11.jsonl",
+      "rows": 2,
+      "sha256": "66aeb59a80157f75816f70c5571b04a6de9f5a82d0b37d7a0d91640cb0f00f2c"
+    }
+  },
+  "target_relations": [
+    {
+      "source_candidate_key": "一损二劫|SU-001145-P0012|SU-001145",
+      "target_item_id": "NOM-000952",
+      "target_candidate_key": "",
+      "target_origin": "formal-item"
+    },
+    {
+      "source_candidate_key": "剑狮兽|SU-001145-P0035|SU-001145",
+      "target_item_id": "",
+      "target_candidate_key": "剑狮兽|SU-001145-P0035|SU-001158",
+      "target_origin": "prior"
+    },
+    {
+      "source_candidate_key": "第一损二劫|SU-001146-P0018|SU-001146",
+      "target_item_id": "NOM-000952",
+      "target_candidate_key": "",
+      "target_origin": "formal-item"
+    },
+    {
+      "source_candidate_key": "赤红蚊兽|SU-001220-P0041|SU-001220",
+      "target_item_id": "NOM-000358",
+      "target_candidate_key": "",
+      "target_origin": "formal-item"
+    },
+    {
+      "source_candidate_key": "蓝色蚊兽|SU-001222-P0017|SU-001222",
+      "target_item_id": "NOM-000358",
+      "target_candidate_key": "",
+      "target_origin": "formal-item"
+    },
+    {
+      "source_candidate_key": "白色蚊兽|SU-001222-P0018|SU-001222",
+      "target_item_id": "NOM-000358",
+      "target_candidate_key": "",
+      "target_origin": "formal-item"
+    },
+    {
+      "source_candidate_key": "紫色蚊王|SU-001224-P0002|SU-001224",
+      "target_item_id": "NOM-000929",
+      "target_candidate_key": "",
+      "target_origin": "formal-item"
+    }
+  ],
+  "same_surface_and_owner_checks": [
+    {
+      "surface": "赵龙",
+      "earlier_candidate_key": "赵龙|SU-000047-P0032|SU-000047",
+      "current_candidate_key": "赵龙|SU-001226-P0024|SU-001226",
+      "result": "same-surface-different-owner-new-item"
+    },
+    {
+      "surface": "剑狮兽",
+      "prior_candidate_key": "剑狮兽|SU-001145-P0035|SU-001158",
+      "current_natural_candidate_key": "剑狮兽|SU-001145-P0035|SU-001145",
+      "result": "same-owner-repeat-discovery-form-of-new-item"
+    },
+    {
+      "surface": "孙国",
+      "formal_longer_item": "NOM-000416 公孙国",
+      "result": "longer-form-substring-different-place-new-item"
+    }
+  ],
+  "earlier_literal_hit_literary_boundary_review": [
+    {
+      "surface": "赵龙",
+      "earlier_literal_anchor": "SU-000047-P0032",
+      "final_first_anchor": "SU-001226-P0024",
+      "result": "earlier-hit-is-different-person-owner",
+      "reason": "恒岳派凝气弟子与寻栾宗外事长老的宗门、时代、修为和行动链分离。"
+    },
+    {
+      "surface": "君师",
+      "earlier_literal_anchor": "SU-000782-P0021",
+      "final_first_anchor": "SU-001590-P0026",
+      "result": "earlier-hit-crosses-word-boundary",
+      "reason": "早句为本君/师尊相邻；当前锚才在儒生—大儒—君师序列中独立成词。"
+    },
+    {
+      "surface": "苏山",
+      "earlier_literal_anchor": "SU-001591-P0006",
+      "final_first_anchor": "SU-001591-P0014",
+      "result": "earlier-hit-inside-longer-place-name",
+      "reason": "P0006只见苏山寺长名；P0014才以城外苏山独立指山。"
+    },
+    {
+      "surface": "孙国",
+      "earlier_literal_anchor": "SU-000276-P0056",
+      "final_first_anchor": "SU-001596-P0014",
+      "result": "earlier-hit-inside-different-longer-place-name",
+      "reason": "早处只在公孙国中成子串；当前锚由孙皇与臣属锁定另一梦中国家。"
+    },
+    {
+      "surface": "蜃",
+      "earlier_literal_anchor": "SU-000677-P0023",
+      "final_first_anchor": "SU-001597-P0049",
+      "result": "earlier-hit-inside-longer-expression",
+      "reason": "早处在蜃幻等复合表达中；当前锚首次以名为蜃独立定义海中灵类。"
+    },
+    {
+      "surface": "海灵",
+      "earlier_literal_anchor": "SU-000143-P0027",
+      "final_first_anchor": "SU-001597-P0050",
+      "result": "earlier-hit-crosses-word-boundary",
+      "reason": "早处为内海/灵兽相邻；当前船员呼告、祭祀与责罚传说才建立海灵信仰。"
+    }
+  ],
+  "live_authority_state_at_summary_write": {
+    "file_count": 127,
+    "raw_rows": 1680,
+    "unique_candidate_keys": 1663,
+    "duplicate_raw_rows_after_key_dedup": 17,
+    "manifest_sha256": "afe0e94d081c7a9db718ce4c21a954e56a11771e68fba944d2047b0c51e911b7",
+    "covered_candidate_key_universe_after_this_ledger": 1627,
+    "covered_keys_present_in_live_authority": 1624,
+    "historical_covered_keys_absent_from_live_authority": [
+      "二阶墓台|SU-001434-P0011|SU-001434",
+      "姚家祠堂|SU-000821-P0038|SU-000834",
+      "第二分身|SU-000987#heading|SU-000988"
+    ],
+    "remaining_unhandled_unique_keys": 39,
+    "remaining_candidate_keys": [
+      "伴灵之子|SU-001124-P0025|SU-001124",
+      "入死离魂丹|SU-001126-P0039|SU-001126",
+      "八阶离魂丹|SU-001129-P0046|SU-001129",
+      "六目红狐|SU-001127-P0034|SU-001127",
+      "凝碎草|SU-001133-P0018|SU-001133",
+      "北水酒|SU-001125-P0023|SU-001125",
+      "卢迪|SU-001126-P0018|SU-001126",
+      "墨云芝|SU-001133-P0020|SU-001133",
+      "天阴幡|SU-001132-P0017|SU-001132",
+      "宋五德|SU-001130-P0012|SU-001130",
+      "宾谷丛林|SU-001125-P0011|SU-001125",
+      "尸阴宗八王|SU-001116-P0028|SU-001116",
+      "尸阴第三阵|SU-001116-P0048|SU-001116",
+      "尸阴第二阵|SU-001119-P0036|SU-001119",
+      "尸阴第四阵|SU-001116-P0034|SU-001116",
+      "择灵大法|SU-001124-P0025|SU-001124",
+      "星虎兽|SU-001131-P0052|SU-001131",
+      "末之规则|SU-001120-P0006|SU-001120",
+      "李向东|SU-001130-P0009|SU-001130",
+      "梦道之术|SU-001413-P0011|SU-001413",
+      "水蛤|SU-001125-P0012|SU-001125",
+      "泽灵大法|SU-001124-P0026|SU-001124",
+      "湮空炼星|SU-001121-P0038|SU-001121",
+      "灵元宗|SU-001124-P0015|SU-001124",
+      "瞒天丹|SU-001127-P0033|SU-001127",
+      "紫云海|SU-001132-P0017|SU-001132",
+      "紫目蟒|SU-001124-P0024|SU-001124",
+      "缩寸成空|SU-001118-P0028|SU-001118",
+      "缺云丹|SU-001133-P0020|SU-001133",
+      "肉之劫|SU-001126-P0051|SU-001126",
+      "肉劫|SU-001126-P0055|SU-001126",
+      "虎骨魂刀|SU-001131-P0052|SU-001131",
+      "许芸|SU-001126-P0009|SU-001126",
+      "赵玉|SU-001125-P0033|SU-001125",
+      "逆道|SU-000833-P0006|SU-000833",
+      "金眼黑猿|SU-001128-P0018|SU-001128",
+      "阴仙|SU-001132-P0017|SU-001132",
+      "雾中花|SU-001133-P0022|SU-001133",
+      "骨之劫|SU-001126-P0051|SU-001126"
+    ],
+    "note": "冻结后新账及原路径追加只列deferred；自然reopen仍在产出，不生成global final manifest。"
+  },
+  "qa": {
+    "expected_rows": 42,
+    "actual_rows": 42,
+    "unique_original_candidate_keys": 42,
+    "original_fields_preserved": true,
+    "input_order_preserved": true,
+    "target_item_ids_resolve": true,
+    "target_candidate_keys_resolve_against_prior_or_current": true,
+    "anchors_exist_and_contain_exact_surface": true,
+    "coverage_batch_ids_resolve": true,
+    "runtime_scope_flags_recomputed": true,
+    "special_first_anchors_fulltext_verified": true,
+    "jsonl_parse": true,
+    "utf8_no_bom": true,
+    "lf_only": true,
+    "no_cr": true,
+    "terminal_lf": true,
+    "forbidden_placeholders_absent": true,
+    "no_new_nom_id_allocated": true,
+    "formal_data_not_mutated": true,
+    "global_final_manifest_not_generated": true
+  },
+  "hashes": {
+    "artifact_sha256": "14237311868002f5c8d1ffe3e15266148a395c2cbf45b565a21304fd23668bc3",
+    "selected_input_sha256": {
+      "M2-N0-V09-02": "321a0003805d8aca0aac46a7cfc1df43c988128ff5365058e557ed9081df9cf2",
+      "M2-N0-V09-09": "8a6ccd0ef4b5b507ad438477dae189e9a036a4f1154dc9d08063a6e0482396bf",
+      "M2-N0-V10-11": "73e1707e63e62ddc26af3ec0466a8cd27368e68e2f60c6efd2b1c44c59e1fd53"
+    },
+    "frozen_V09-25_version_sha256": "250ab51af1d11e33f852f3e976f47424a905f819575687b1b773091765bc2a74",
+    "post_freeze_V09-25_version_sha256": "a12837c4fde4f4821d52e27f6a010e3c4adda6231d8b085c397634fdbf6372a7",
+    "post_freeze_V08-21_sha256": "5906487074beacdd3144456399450f013ee55a792027cba5e5e1f8ac34478d6d"
+  }
+}

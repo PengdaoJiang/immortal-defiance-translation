@@ -1,0 +1,41 @@
+{
+  "files": {
+    "scripts/novel_pipeline.py": "8B401C7657FE1E7680124586EA18DFAB0E18E8D4CB0B91988B31EAFC585C559E",
+    "scripts/m2_recovery_successor.py": "D41B5B025F0F6C1CFF9E7624CC90A9CAC31F36AA48194A31F4BC66180B2A8F16",
+    "data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json": "6CA0201A92993A439F05ED3D4C4A776D82BD4EC770CBE08AC0B4B6F676FEF48D",
+    "docs/workflow/m0-operational-compatibility-20261003.md": "33DA8D5216C249120418B1601986576B6B4FC33D1C4463FF25D3E7D0D603BFBA",
+    "compatibility.patch": "5F4DA93C800BA35FAB0A1C4E6F28F361CDEFB6A101D631C4D517DD22F2D5521E"
+  },
+  "patch_application": [
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "--check",
+        ".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\compatibility.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        ".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\compatibility.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "./build/cli-construction/resume-m0-compatibility-20261003-a/job-01/compatibility.patch:18268: trailing whitespace.\n#!/usr/bin/env python3\n./build/cli-construction/resume-m0-compatibility-20261003-a/job-01/compatibility.patch:18269: trailing whitespace.\n\"\"\"Deterministic source preparation, segmentation, audit, and search.\n./build/cli-construction/resume-m0-compatibility-20261003-a/job-01/compatibility.patch:18270: trailing whitespace.\n\n./build/cli-construction/resume-m0-compatibility-20261003-a/job-01/compatibility.patch:18271: trailing whitespace.\nThe immutable baseline is never written. Every critical-text change must be\n./build/cli-construction/resume-m0-compatibility-20261003-a/job-01/compatibility.patch:18272: trailing whitespace.\ndeclared in data/editorial/patches.json and anchored to the locked source hash.\nwarning: squelched 18507 whitespace errors\nwarning: 18512 lines add whitespace errors.\n"
+    }
+  ],
+  "verified_root": ".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\verified",
+  "superseded_trials": [
+    "minimal.patch: 修正前内部字段误比较",
+    "validated/: 未禁用本机 autocrlf，新文件 raw 锁不符；未作通过证据"
+  ]
+}

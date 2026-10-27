@@ -1,0 +1,111 @@
+{
+  "schema": "tp3-b021-independent-check-v3",
+  "status": "experimental_candidates_only; not approved or formally accepted",
+  "task": {
+    "task_id": "01a0fecb-2da5-7260-921e-947c3d990cf5",
+    "identity_source": "This job stdout.jsonl first thread.started event, thread_id field",
+    "role": "B021 independent routine checker; not the selector",
+    "requested_model": "Luna",
+    "requested_effort": "max",
+    "request_evidence": "explicit user instruction",
+    "server_model_independently_verified": false,
+    "overall_reading_started_at": "2026-10-03T06:48:26.053+08:00",
+    "phase1_reading_completed_at": "2026-10-03T06:49:09.311+08:00",
+    "phase1_frozen_at": "2026-10-03T06:56:43.368+08:00",
+    "phase2_opened_after_phase1_freeze": true,
+    "phase2_open_time_sampled": false,
+    "review_reads_closed_at": "2026-10-03T07:30:33.862+08:00",
+    "timezone": "Asia/Shanghai"
+  },
+  "source_version": {
+    "snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_v3_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "reader_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "reader": "./scripts/research/translation-preparation/source_read.py",
+    "python": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8"
+  },
+  "reviewed_inputs": [
+    {"path": "./docs/research/translation-preparation/tp3-b021-production.md", "expected_sha256": "971A5BD0CF4DA50F7E5982B5288D346B0BDEDA5D2279D5D4A4EF1E94BE3D0096", "pre_open_match": true, "final_match": true},
+    {"path": "./build/translation-preparation/tp3-v3/b021-production.json", "expected_sha256": "11682F8D06248506C4886741BF30996CFB9DBD89C009405B059859A5CE3F531E", "pre_open_match": true, "final_match": true},
+    {"path": "./build/translation-preparation/tp3-v3/b021-cli-ingestion.json", "expected_sha256": "FB9229FDF763C2C82A11AA2FFE60C772549D8DD5A1CFA241A09B09000D8C1F6C", "pre_open_match": true, "final_match": true}
+  ],
+  "phase1_blind": {
+    "blind_md_sha256": "8427165B171CBBB2C5DC6D918C9DF9184D43E8A0DA00D558BDAED23CFBB76D86",
+    "blind_json_sha256": "22C30B2E90803F7C409B66B0984ED3D1B02D2A0F4B0575AEBFBAE1F2314FF2C0",
+    "freeze_recheck_unchanged": true,
+    "window_calls": 3,
+    "paragraphs": 174,
+    "characters": 8508,
+    "output_tokens": 7384,
+    "truncated": 0,
+    "restoration_calls": 0,
+    "sources": [
+      {"unit": "SU-000641", "ordinals": "641-641", "anchors": "SU-000641-P0001..P0048", "paragraphs": 48, "characters": 2192, "full_display": true, "output_tokens": 1934},
+      {"unit": "SU-000656", "ordinals": "656-656", "anchors": "SU-000656-P0001..P0063", "paragraphs": 63, "characters": 3152, "full_display": true, "output_tokens": 2723},
+      {"unit": "SU-000672", "ordinals": "672-672", "anchors": "SU-000672-P0001..P0063", "paragraphs": 63, "characters": 3164, "full_display": true, "output_tokens": 2727}
+    ]
+  },
+  "phase2_read_audit": {
+    "production_opened_only_after_all_three_hashes_matched": true,
+    "paragraph_mode_calls": 287,
+    "query_mode_calls": 14,
+    "additional_reader_invocations": 301,
+    "query_hit_records_displayed": 355,
+    "query_result_complete_true_count": 14,
+    "window_calls": 0,
+    "truncation_count": 0,
+    "restoration_calls": 0,
+    "failed_reader_launch_attempts": 1,
+    "failed_attempt_details": "Incorrect python executable path for query 眉儿; source_read.py never started and no novel text was returned; corrected query then completed.",
+    "output_tokens": 59488,
+    "output_token_basis": "sum of tool original_token_count; includes metadata/wrappers and the failed launch output; not billing",
+    "repeated_display_note": "Queries re-displayed some directly read paragraphs and four SU-000672 paragraphs already fully read in phase1 (P0048, P0049, P0051, P0052). Query hits are reported as display records, not added unique coverage; a deduplicated paragraph-ID union was not computed.",
+    "candidate_reads": [
+      {"candidate": "B021-C01", "paragraph_calls": 70, "ranges": ["SU-000646:P0012,P0049-P0058", "SU-000652:P0005-P0012", "SU-000659:P0041-P0051", "SU-000661:P0009-P0035", "SU-000662:P0051-P0059", "SU-000669:P0005-P0008"], "queries": [{"term": "幻眉", "hits": 15, "complete": true}, {"term": "眉儿", "hits": 4, "complete": true}], "output_tokens": 9465},
+      {"candidate": "B021-C02", "paragraph_calls": 4, "ranges": ["SU-000454:P0004", "SU-000663:P0018", "SU-000673:P0001,P0030"], "phase1_full_read_used": ["SU-000672:P0048-P0055"], "queries": [{"term": "万幻天魔道", "hits": 13, "complete": true}, {"term": "无相天魔道", "hits": 6, "complete": true}, {"term": "千幻无情道", "hits": 17, "complete": true}, {"term": "万幻无相道", "hits": 3, "complete": true}], "output_tokens": 3796},
+      {"candidate": "B021-C03", "paragraph_calls": 71, "ranges": ["SU-000664:P0032-P0067", "SU-000665:P0001-P0005,P0022-P0037,P0051", "SU-000666:P0050-P0054", "SU-000667:P0001-P0006", "SU-000674:P0047", "SU-000980:P0034"], "queries": [{"term": "厉儿", "hits": 8, "complete": true}, {"term": "怨婴", "hits": 14, "complete": true}], "output_tokens": 9523},
+      {"candidate": "B021-C04", "paragraph_calls": 42, "ranges": ["SU-000645:P0056-P0057", "SU-000646:P0001-P0004", "SU-000647:P0010-P0015", "SU-000651:P0032", "SU-000659:P0033-P0035", "SU-000664:P0014-P0023", "SU-000668:P0037-P0046,P0053", "SU-000669:P0007-P0010", "SU-000695:P0024"], "queries": [{"term": "雷仙使者", "hits": 6, "complete": true}], "output_tokens": 5313},
+      {"candidate": "B021-C05", "paragraph_calls": 18, "ranges": ["SU-000642:P0018-P0024,P0053,P0056", "SU-000655:P0028-P0029", "SU-000768:P0010", "SU-000805:P0037,P0039", "SU-000846:P0013", "SU-000890:P0015", "SU-000873:P0036", "SU-001473:P0009"], "queries": [{"term": "向家", "hits": 109, "complete": true}, {"term": "向家女子", "hits": 2, "complete": true}], "output_tokens": 10544},
+      {"candidate": "B021-C06", "paragraph_calls": 58, "ranges": ["SU-000658:P0018-P0023", "SU-000660:P0032-P0047", "SU-000661:P0041-P0056", "SU-000662:P0013-P0028", "SU-000697:P0018,P0021,P0024,P0037"], "queries": [{"term": "望月之骨", "hits": 45, "complete": true}], "output_tokens": 10198},
+      {"candidate": "B021-C07", "paragraph_calls": 24, "ranges": ["SU-000669:P0061-P0065", "SU-000670:P0001-P0012,P0025-P0028", "SU-000039:P0027", "SU-000626:P0052,P0055"], "queries": [{"term": "巨富", "hits": 38, "complete": true}, {"term": "斩罗诀", "hits": 75, "complete": true}], "output_tokens": 10649}
+    ]
+  },
+  "findings": [
+    {"candidate": "B021-C01", "disposition": "retain_with_narrowing", "reason": "称谓先后、换血完成点及王林搜魂后得知旧名均有原句；‘家族称幻眉’限于相关家族话语，叙述仍称柳眉。"},
+    {"candidate": "B021-C02", "disposition": "retain", "reason": "柳眉进阶、幻家老祖道名及无相天魔道构想主体不同，且柳眉意境尚未大成；保留分支与条件。"},
+    {"candidate": "B021-C03", "disposition": "retain_core; supplemental_anchor_and_wording_proposal_pending_independent_check", "reason": "幻象与怨婴实体动作分层有证；SU-000665-P0051直接支持柳眉呼‘厉儿’，漏列锚；王林在P0054问后改王平，SU-000667-P0005封入天逆。建议收窄‘真实孩子’并保持当时亲子认知未完全确证；SU-000980-P0034是后文确认。"},
+    {"candidate": "B021-C04", "disposition": "retain_with_identity_limits", "reason": "许木化名、柳眉认出后王林承认、旁人凭雷兽误认与后文九十九人体系分属不同发话层。"},
+    {"candidate": "B021-C05", "disposition": "revise_temporal_scope; later_evidence_proposal_pending_independent_check", "reason": "截至SU-000805关系仍未明；SU-000846-P0013与SU-000890-P0015后文明确称其为向家女子；SU-001473-P0009回顾向家老祖无能力复活。精确对应承诺先祖与后段老祖仍待核。"},
+    {"candidate": "B021-C06", "disposition": "retain_with_modality_and_scope_limits", "reason": "识别、取骨风险及升仙果／印诀均为王林记忆、推测或计划；未明修士为条件可能。完整字面查询支持SU-000672前未取骨，但核查者未重读32源全段。"},
+    {"candidate": "B021-C07", "disposition": "retain", "reason": "巨富首剑、雨之仙剑、一道剑魂技的分类、‘仙剑起！／落！’及无实质接触破阵均对回原句。"}
+  ],
+  "new_proposals_not_self_adjudicated": [
+    {"scope": "B021-C03", "proposal": "补列SU-000665-P0051并收窄‘真实孩子’为怨婴的实体行动；后文SU-000980-P0034仅作晚出确认。", "status": "awaiting a different executor's verification"},
+    {"scope": "B021-C05", "proposal": "限定关系未明的时间至SU-000805；分别记录SU-000846/890的向家女子称谓与SU-001473对向家老祖的后见判断，不预先等同所承诺先祖。", "status": "awaiting a different executor's verification"}
+  ],
+  "ordinary_blind_followup": {
+    "SU-000641": "ordinary local reading sufficient; no forced candidate",
+    "SU-000656": "ordinary local reading sufficient; no forced candidate",
+    "SU-000672": "blind observation on related Dao-name distinction later checked in B021-C02"
+  },
+  "context_exposure": {
+    "before_blind_freeze": "Required AGENTS and TP3 v3 methodology docs, reader source and user prompt paths/hashes/criteria; no production body or candidate findings, no other batch/job/main-task notes opened.",
+    "after_blind_freeze": "The three hash-locked B021 reviewed inputs, seven candidate statements and their recorded read history; no English edition/platform/catalog or external novel version.",
+    "host_maintained_files": "No writes. stdout.jsonl first line only was read for identity; prompt.txt/request.json/stdout.jsonl/stderr.log/result.md not rewritten."
+  },
+  "limitations": [
+    "Requested Luna/max is not independent server-side verification.",
+    "Query hit records overlap direct reads and are not counted as unique paragraph coverage; exact deduplicated ID union not computed.",
+    "B021-C06 absence of extraction through SU-000672 is supported by full exact-term query, not by checker full reread of all 32 source units.",
+    "C03 and C05 additions remain proposals for another executor; no new finding is self-adjudicated.",
+    "No English translation or efficiency benefit was tested; no formal acceptance or approval follows."
+  ],
+  "artifact_hashes": {
+    "blind_md_sha256": "8427165B171CBBB2C5DC6D918C9DF9184D43E8A0DA00D558BDAED23CFBB76D86",
+    "blind_json_sha256": "22C30B2E90803F7C409B66B0984ED3D1B02D2A0F4B0575AEBFBAE1F2314FF2C0",
+    "check_md_sha256": "A1AB45A9A16C34384DC2A0481F1ED7CA621080BB92C72D80DE0312BE4F7CC4D0",
+    "check_json_sha256": "computed after write and reported externally; not self-embedded"
+  },
+  "writes": ["blind.md", "blind.json", "check.md", "check.json"],
+  "formal_acceptance": false
+}

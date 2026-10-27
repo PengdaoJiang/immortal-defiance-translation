@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "task": "legacy-assets-E-screening-proposal",
+  "status": "proposal-for-independent-review",
+  "input_root": "build/cli-construction/legacy-assets-20261004-inputs",
+  "scope": {
+    "declared_paths": 6,
+    "distinct_file_contents": 5,
+    "record_occurrences": 17413,
+    "record_occurrences_after_identical_file_dedup": 17278,
+    "all_rows_parsed": true,
+    "literary_research_performed": false,
+    "external_research_performed": false
+  },
+  "input_dispositions": [
+    {
+      "path": "data/nomenclature/dossiers.tsv",
+      "sha256": "2EE8478B4D99057F0B972BE71E1ED942C036A4E4E9B729F522B87482D70A9EFC",
+      "bytes": 1904493,
+      "data_rows": 4949,
+      "decision": "retain-byte-identical; use as an index for applicable current literary chains; do not restore superseded packages",
+      "screening": {
+        "stage_counts": {"M2": 3423, "M3": 1526},
+        "status_counts": {"accepted": 1970, "superseded": 2979},
+        "distinct_notes": 632,
+        "note_families_by_rows": {
+          "historical_earlier_M2_producer_lifecycle_relink_addendum": 1498,
+          "replacement_M2_chain_or_pointer_relink": 286,
+          "M3_global_reopen_historical_note": 1526,
+          "planned_M2_package_pointer_with_possible_item_specific_guidance": 1171,
+          "final_recall_replacement_history": 459,
+          "dated_M2_lifecycle_or_pointer_history": 9
+        }
+      },
+      "table_edits": []
+    },
+    {
+      "path": "data/nomenclature/n0-inventory-coverage.tsv",
+      "sha256": "B93C2175CA90613D30191767C1403BE0E9CA6C7A1E4E324A9EE021DBBC91083A",
+      "bytes": 780322,
+      "data_rows": 2093,
+      "decision": "retain-byte-identical as historical N0 evidence; retire the full-scope rereview/recovery obligation without marking it complete",
+      "screening": {
+        "unique_scope_ids": 2093,
+        "inventory_status_counts": {"inventoried": 1016, "no-new-items": 1077},
+        "distinct_notes": 1046,
+        "note_families_by_rows": {
+          "named_item_inventory_or_lock_notes": 875,
+          "six_route_no_new_item_claims_and_local_correction_annotations": 1218
+        }
+      },
+      "table_edits": []
+    },
+    {
+      "path": "data/nomenclature/m2-seed-obligations.tsv",
+      "sha256": "0E94F394990F73016A37874B207883A52E945E5C9762A0AA31B85DAA1964D0F8",
+      "bytes": 5620,
+      "data_rows": 135,
+      "decision": "retain-byte-identical as historical frozen census; no per-seed item or owner completion obligation on v2",
+      "screening": {
+        "unique_obligation_ids": 135,
+        "distinct_zh_forms": 115,
+        "distinct_allowed_kinds": 15,
+        "allowed_depths": ["A", "B", "C", "D"],
+        "blank_canonical_owner_slots": 100
+      },
+      "table_edits": []
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+      "sha256": "C06343A60DA85CFDA157609ACC7686E20DC2B053C752407D5ABE83235F4C3BAC",
+      "bytes": 3301806,
+      "data_rows": 8008,
+      "decision": "retain-byte-identical as candidate and historical dossier index; keep identity/relationship/source/condition notes; no status or chain revival",
+      "screening": {
+        "stage_counts": {"M2": 6482, "M3": 1526},
+        "status_counts": {"accepted": 3298, "superseded": 4710},
+        "distinct_notes": 2387,
+        "note_families_by_rows": {
+          "historical_earlier_M2_producer_lifecycle_relink_addendum": 1737,
+          "replacement_M2_chain_or_pointer_relink": 386,
+          "M3_global_reopen_historical_note": 1526,
+          "planned_M2_package_pointer_with_possible_item_specific_guidance": 2221,
+          "final_recall_replacement_history": 782,
+          "later_full_text_inventory_addition_history": 1338,
+          "dated_M2_lifecycle_or_pointer_history": 9,
+          "explicit_same_reference_merge_history": 9
+        }
+      },
+      "table_edits": []
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/n0-inventory-coverage.tsv",
+      "sha256": "4C02DDE139E8383A6EADE33ECF666D329B1EE01D5F8DB4650EC2AF43D4EE5CAB",
+      "bytes": 816442,
+      "data_rows": 2093,
+      "decision": "retain-byte-identical as candidate historical N0 evidence; no full-scope rereview/recovery",
+      "screening": {
+        "unique_scope_ids": 2093,
+        "inventory_status_counts": {"inventoried": 1337, "no-new-items": 756},
+        "distinct_notes": 2093,
+        "note_families_by_rows": {
+          "named_item_inventory_with_item_ids": 1337,
+          "scope_note_no_independent_designation_found": 756
+        }
+      },
+      "table_edits": []
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/m2-seed-obligations.tsv",
+      "sha256": "0E94F394990F73016A37874B207883A52E945E5C9762A0AA31B85DAA1964D0F8",
+      "bytes": 5620,
+      "data_rows": 135,
+      "decision": "same bytes as formal seed table; read once and map to both paths; retain unchanged",
+      "identical_to": "data/nomenclature/m2-seed-obligations.tsv",
+      "table_edits": []
+    }
+  ],
+  "proposed_consumer_diffs": [
+    {
+      "id": "E-N0-V2-SKIP-REVALIDATION",
+      "target": "scripts/novel_pipeline.py",
+      "source_sha256_at_review": "3DB91D5A904DC1CF00655EF8EC4A12D74A75C9B1FDF2D529A1626EB6DC8B0E71",
+      "locator": "validate_nomenclature, approximately lines 8683-8691",
+      "scope": "Only manifest profiles for which _m2_external_route(manifest) is true; preserve legacy v1 validation unchanged.",
+      "old_lines": [
+        "    inventory_coverage = validate_n0_inventory_coverage(",
+        "        corpus,",
+        "        item_owners,",
+        "        coverage_path=effective_coverage_path,",
+        "        receipt_path=receipt_path,",
+        "    )",
+        "    if not external_route:",
+        "        errors.extend(inventory_coverage[\"errors\"])",
+        "        warnings.extend(inventory_coverage[\"warnings\"])"
+      ],
+      "new_lines": [
+        "    if external_route:",
+        "        # Keep the legacy ledger byte-preserved; v2 does not rerun the",
+        "        # retired whole-book N0 rereview/recovery validation.",
+        "        inventory_coverage = {",
+        "            \"valid\": None,",
+        "            \"complete\": None,",
+        "            \"not_revalidated\": True,",
+        "            \"errors\": [],",
+        "            \"warnings\": [],",
+        "        }",
+        "    else:",
+        "        inventory_coverage = validate_n0_inventory_coverage(",
+        "            corpus,",
+        "            item_owners,",
+        "            coverage_path=effective_coverage_path,",
+        "            receipt_path=receipt_path,",
+        "        )",
+        "        errors.extend(inventory_coverage[\"errors\"])",
+        "        warnings.extend(inventory_coverage[\"warnings\"])"
+      ],
+      "reason": "The current v2 path runs validation over all old scopes and batch evidence even though it discards the validator errors. This keeps the historical file in place without rescanning its old review chain.",
+      "preserves": [
+        "N0 file bytes and all row statuses/notes/receipt pointers",
+        "legacy v1 N0 validation",
+        "independent M1 alignment validation",
+        "v2 external screening and selected required N1 evidence"
+      ]
+    },
+    {
+      "id": "E-N0-REPORT-NOT-COMPLETE-CLAIM",
+      "target": "scripts/novel_pipeline.py",
+      "source_sha256_at_review": "3DB91D5A904DC1CF00655EF8EC4A12D74A75C9B1FDF2D529A1626EB6DC8B0E71",
+      "scope": "v2 report metadata and nomenclature_markdown only; no manifest, snapshot, receipt, gate, or TSV content change.",
+      "changes": [
+        {
+          "locator": "validate_nomenclature report construction, approximately line 9031",
+          "old_lines": [
+            "            \"historical_n0\": {\"valid\": inventory_coverage[\"valid\"], \"complete\": inventory_coverage[\"complete\"], \"errors\": inventory_coverage[\"errors\"], \"warnings\": inventory_coverage[\"warnings\"]}} if external_route else {}),"
+          ],
+          "new_lines": [
+            "            \"historical_n0\": {\"status\": \"retained-not-revalidated\"}} if external_route else {}),"
+          ]
+        },
+        {
+          "locator": "nomenclature_markdown, approximately line 9097",
+          "old_lines": [
+            "        history = report[\"historical_n0\"]"
+          ],
+          "new_lines": []
+        },
+        {
+          "locator": "nomenclature_markdown v2 summary, approximately line 9104",
+          "old_lines": [
+            "            f\"历史 N0 诊断有效：{'是' if history['valid'] else '否'}；历史义务完成：{'是' if history['complete'] else '否'}；不纳入 v2 完成配额。\","
+          ],
+          "new_lines": [
+            "            \"旧2093范围N0复审/恢复义务：已退役且未记为完成；现存N0台账保留，本报告不重验。\","
+          ]
+        }
+      ],
+      "reason": "The current complete flag describes the historical ledger validator result, but the report calls it completion of the retired review/recovery obligation. Explicit not-revalidated metadata avoids conflating ledger history with completion of that obligation."
+    }
+  ],
+  "explicitly_not_proposed": [
+    "No edits to any of the six input tables or their notes/status/receipt/source anchors.",
+    "No change to the v2 seed bypass: _load_m2_seed_obligations is already called only when not external_route, and v2 projection already removes seed_obligations.",
+    "No change to v2 byte-equality preservation of the old N0 table in M2 repair or M3 candidate assembly.",
+    "No change to dossier validation, active-row decoupling, or adjudicated P/C/A attachment; those call sites are in the separate in-progress compatibility proposal.",
+    "No recovery or completion credit for the superseded full-scope N0 rereview obligation."
+  ],
+  "acceptance": "Not accepted automatically. Astra must review the exact proposed code text and scope before any main-task merge."
+}

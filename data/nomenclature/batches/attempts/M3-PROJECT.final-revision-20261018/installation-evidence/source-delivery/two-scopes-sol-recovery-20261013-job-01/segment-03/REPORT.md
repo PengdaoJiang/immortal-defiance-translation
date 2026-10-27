@@ -1,0 +1,13 @@
+# A域容量恢复：继承边界及两包真实P差分
+
+2026-10-13；本次真实 task_id `01a1344b-4628-74a2-9cfe-baf6555ec829`，取本job第一条thread.started。旧任务 `01a1342b-842b-73c3-991b-4ffb0bdd8b6b` 的failed状态不变。本段仅核交付传递，不是文学P/C/A或接受。
+
+旧observed-input-locks中的925个实际输入字节全部仍相同，旧segment-01 REPORT锁16CF4AA37895E9904B9B0ADCC1210CA5E71F19291F507C7FB425FEBCEFA62B32相符。原机械脚本与逐字段、逐源payload、逐包实际投影、共享组件结果已在recovery-inheritance.json记录当前哈希，复用其实际机械证据，不重跑全池。继承原报告准确边界：1666字段、37完整R1/R2组件与完整原源payload的机械一致；不扩大成十包完整文学反查完成，也不把旧任务阅读署成本次新读。
+
+0080最终真实P 8CE1A825687F30A12D67B23DB7477116E8903647340882B9642A72F960DEF0F4与ORGANIZATIONS最终真实P 61FFC1672077FE94288E7B9EAF353A188D84E82748D3B5957BDB326FAE01BD58的item_records、subject、input_manifest均逐结构相同原准确v8。原全部附件数组前缀未变，新增各自P-final-confirmation.md；其余变化仅候选状态、确认metadata、role/status/context_policy与final_producer_confirmed。完整差分在signed-P-deltas.json，原P确认说明已全文读。新P没有改名表或内层用法；这只证明原已核范围可接到准确P字节，尚不证明余下实际用法反查完成或本轮C/A通过。
+
+完整读既有inheritance-priority-v1报告（ACC9F6D4B008072B321410463D769CCFCDAA3E58AE1C6C1C743A88313B229D34），继承其实际AO→AX→A及BZ/CC/old-man-final完整阅读边界；487全部用法及组织其它完整链仍接续。本次签P确认不会自动消除独立核验尚未完成的范围。
+
+已读旧segment-02及其evidence-label-erratum。MEASURES五槽、1969P3当前roughly净句、986 would plummet，PERSONS Qian Feng及0078十owner缺23件作为准确未闭合依赖保留；不重复派发现，不代原P选英语。WANGLIN错置MEASURES旁件不表示王林自己的representation丢失。无技术guard、无输入/正式表/代码/registry写入，无另一最终根。
+
+后续按旧REPORT逐包未完范围继续。正式安装及未来原P实质差分需核准确后继；本段不预称M3或18包通过。

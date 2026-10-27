@@ -1,0 +1,1425 @@
+{
+  "batch": "B053",
+  "phase": "独立有界中文核查，知情阶段二",
+  "status": "冻结研究核查；不构成正式接受",
+  "frozen_utc": "2026-10-03T05:00:21.106889Z",
+  "identity": {
+    "task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+    "parent_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+    "agent_path": "/root/tp3_sol_routine_c",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "rollout_path": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-47-14-01a0ff03-ccf5-7812-a488-b035249ca131.jsonl",
+    "session_meta_line": 1,
+    "session_meta_utc": "2026-10-02T23:47:14.894Z",
+    "turn_context_line": 2324,
+    "turn_context_utc": "2026-10-03T04:50:58.963Z",
+    "turn_id": "private-call-2356fa69f2cf808f6e",
+    "basis": "本任务公开session_meta与最新turn_context直接核实；实际gpt-6.1-sol/xhigh，非根任务、旧Luna或初选者身份。"
+  },
+  "producer_identity": {
+    "task_id": "01a0ffc8-c4c0-78b3-a0d5-198dbb75caa9",
+    "distinct_from_checker": true,
+    "requested_model": "gpt-6-luna",
+    "requested_effort": "max",
+    "server_model_independently_verified": false,
+    "host_status": "completed",
+    "host_exit_code": 0,
+    "host_completed_utc": "2026-10-03T04:39:23.718187Z",
+    "basis": "父任务精确终态与原job宿主/公开thread.started及turn.completed经既有audit绑定；不把模型请求冒充服务端实测。"
+  },
+  "scope": {
+    "units": [
+      1665,
+      1696
+    ],
+    "total_units": 32,
+    "paragraphs": 1808,
+    "characters": 99628,
+    "first_anchor": "SU-001665-P0001",
+    "last_anchor": "SU-001696-P0062"
+  },
+  "input_hashes": {
+    "baseline": {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    "critical": {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    "scope": {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "reader": {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    "criteria": {
+      "path": "docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "execution_adjustment": {
+      "path": "docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    }
+  },
+  "rules_hashes": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+  },
+  "blind_binding": {
+    "md": "docs/research/translation-preparation/tp3-b053-blind.md",
+    "md_sha256": "7E0D433C3CAB3FBA5E87F12010FF181FEFF82C1F9ECC83EB2F7599A75B2962E3",
+    "json": "build/translation-preparation/tp3-v3/b053-blind.json",
+    "json_sha256": "47551C0CBCEEF4AFA6818DA4D29862B01F36F43D80A186562021F4BD59373606",
+    "frozen_utc": "2026-10-03T04:25:41.941844Z",
+    "unchanged": true
+  },
+  "prior_exposure": {
+    "phase_claim": "相对于未接触B053初选的先行；不是全书零曝光，也不是全新盲上下文。固定源均由本人本轮完整读，不继承他人盲稿。",
+    "explicit_prior_1665": "1665已在本人B052阶段二完整显示并阅读，chunk 9b349c、公开第2079行、2026-10-03T04:06:26.114Z，59段3144字。本轮按固定名单再读，明确是源重读，不换样本。",
+    "prior_complete_1665_evidence": {
+      "chunk_id": "9b349c",
+      "public_event_line": 2079,
+      "display_utc": "2026-10-03T04:06:26.114Z",
+      "units": [
+        1665
+      ],
+      "paragraphs": 59,
+      "characters": 3144,
+      "first_anchor": "SU-001665-P0001",
+      "last_anchor": "SU-001665-P0059",
+      "full_body_including_unselected_displayed_and_read": true,
+      "exact_display_vs_readonly_registry": true
+    },
+    "existing_work": "B028/B029/B035/B037/B043/B045/B052先行和阶段二；B036/B032/B034新增补核及B047-N01补核已有跨批曝光。",
+    "related_context": "B052已读1633—1665内必要多源及1605，含因果、梦道、青光盾、烨寞之子、李广弓、掌尊、无名转轮阵、温酒等，1665多数观察已有近前背景；B045更早梦道与不灭相关称语也已遇。",
+    "scattered_future_exposure": "既有中文全书窄查曾见1668及更后分散命中，不称本组三源或全相邻范围为零曝光，也不以散后见填正文未知。",
+    "this_batch_candidate_exposure": "冻结前未打开B053初选稿、production/request/日志、其它任务答案或root统合；只收固定范围与先读名单。",
+    "gap_boundary": "只本轮1665→1680→1696三完整普通源，未此次重读1666—1679及1681—1695，也未自行初选B053全32源。",
+    "phase2_disclosure": "本阶段已接候选，为知情核查，不称补读盲查。1413已在本人B045完整实读，此次为必要整源重读；1665本批先行又是已读B052源重读。保此前跨批散查曝光，不用后见回填已冻先行。",
+    "candidate_first_open_chunk": "fd44e9",
+    "candidate_first_open_utc": "2026-10-03T04:44:02.976Z"
+  },
+  "reception": {
+    "raw_relative_base": "build/translation-preparation/tp3-cli-b053-20261003/job-01",
+    "raw_sha256": {
+      "production.md": "AED8B00ABA28F27C090BF0B54F351FEE0AE2BD360464E661E036AABA9FFE8B8A",
+      "production.json": "3E5628D5A2B5608461F6E968D51D7CD736CB6F8F505F3985FD6542D63DD2B2F9",
+      "request.json": "0FDEB11B8E229F38F116D8EEE774135FF766316B8E98B0CE6447B4E3075D38CE"
+    },
+    "canonical_original_byte_mapping": {
+      "production.md": "docs/research/translation-preparation/tp3-b053-production.md",
+      "production.json": "build/translation-preparation/tp3-v3/b053-production.json"
+    },
+    "canonical_bytes_equal_raw": true,
+    "serial_hash_gate_before_open": {
+      "public_event_line": 2245,
+      "display_utc": "2026-10-03T04:43:19.302Z"
+    },
+    "audit": {
+      "path": "build/translation-preparation/tp3-v3/b053-initial-coverage-audit.json",
+      "sha256": "498AB7B7EC997EE56BBF020FCA3AAE4CFDBB50E14FCFC28B1A275FE4484058A9",
+      "run_count": 1,
+      "summary": {
+        "exact_complete_display": true,
+        "displayed_paragraphs": 1808,
+        "displayed_characters": 99628,
+        "missing_or_partial_ids": [],
+        "actual_thread_started_ids": [
+          "01a0ffc8-c4c0-78b3-a0d5-198dbb75caa9"
+        ],
+        "turn_completed": true,
+        "failure_event_types": [],
+        "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+        "public_log_sha256": "780AC0C5C926EEB52C9E5D7843B8BEEC79289B6D4190C937C284A212ABCAC7A7",
+        "host_record_sha256": "0FDEB11B8E229F38F116D8EEE774135FF766316B8E98B0CE6447B4E3075D38CE",
+        "audit_helper_sha256": "FFF4540444E5818A32628330EB5C782F6CEBADBF4A99DC3BFF0E80F6A0E2BF38"
+      },
+      "limitation": "仅程序完整显示/身份/版本/终态核验，初选文学由初选者负责；不是本人重读32源，也不代替独立文学判断。"
+    },
+    "incidental_note": "宿主完成时间与生产者自报完成时刻、初始日期精度及非实质查询恢复口径只按各自来源保留，不追全日志细数。宽贪婪查询截显不冒115段实读；本核查用1693—1694完整亲读核必要当地事实。"
+  },
+  "candidate_results": [
+    {
+      "candidate_id": "B053-C01",
+      "disposition": "保留有限候选",
+      "merge_ready_chinese_text": "梦回远古与梦道之术有生成和融合关系，不能并作一个未变化的术名。1413-P10—11已写借道境融合而创梦道；1665-P5—8是王林以梦道融合旧盾之梦，死主留下的梦原不能继续变化，现由活着的王林主宰。1690-P56—58初次梦入七彩之幻受其修为和外部禁制阻挡，并非术法一般必须触体；1691-P6—17用血携一缕元神穿阻碰到眉心后进入，P28—33再借鬼脸帆进入幻中幻。",
+      "actual_semantic_use": "保术名关系、本次主宰变化、先失败后有条件进入的次序；避免把1665写成首次创梦道，或把1690失败写成永不可入。",
+      "uptake_and_disclosure_limit": "一梦不朽照存现场引语，不另造已规范的通用术名；只需当地及1413必要来源，不追旧盾完整能力史。",
+      "key_quotes": [
+        {
+          "paragraph_id": "SU-001413-P0010",
+          "text": "梦回远古是古神神通"
+        },
+        {
+          "paragraph_id": "SU-001413-P0011",
+          "text": "创出了梦道之术"
+        },
+        {
+          "paragraph_id": "SU-001665-P0007",
+          "text": "他的梦，也是死的"
+        },
+        {
+          "paragraph_id": "SU-001665-P0008",
+          "text": "他的思想，可以改变这梦的一切"
+        },
+        {
+          "paragraph_id": "SU-001690-P0058",
+          "text": "并非是需要身体有直接的碰触"
+        },
+        {
+          "paragraph_id": "SU-001691-P0014",
+          "text": "碰到了七彩道人的身体"
+        },
+        {
+          "paragraph_id": "SU-001691-P0031",
+          "text": "王林元神离开了身体"
+        },
+        {
+          "paragraph_id": "SU-001691-P0033",
+          "text": "进去了"
+        }
+      ],
+      "measured_benefit": "未作TP4消费实测；这里只核中文事实与用途，未证明必须预制或净效率收益。"
+    },
+    {
+      "candidate_id": "B053-C02",
+      "disposition": "修正后保留有限候选",
+      "merge_ready_chinese_text": "1667-P11—12是红蝶转述师尊的话：王姓大儒曾指点师尊留下阵法，并赐红蝶之名。P13—19紧接王林震撼，回想自己以骗道编织、原以为虚假的梦，因红蝶的话而难辨真假。这里仍未直接具名确认大儒就是王林，却已有强烈的当地关联，不能写成只有孤立姓氏、毫无身份线索。",
+      "actual_semantic_use": "保师尊→红蝶→王林的传述层和赐名信息；梦中所知与现实转述抵触时，防提前坐实身份，也防删掉已经给出的提示。",
+      "uptake_and_disclosure_limit": "当前停在人物震撼与疑问，不以此组织完整大儒身份史，也不把未具名升为全书完成阻塞。",
+      "key_quotes": [
+        {
+          "paragraph_id": "SU-001667-P0011",
+          "text": "师尊曾说"
+        },
+        {
+          "paragraph_id": "SU-001667-P0011",
+          "text": "一个王姓大儒"
+        },
+        {
+          "paragraph_id": "SU-001667-P0012",
+          "text": "赐我红蝶之名"
+        },
+        {
+          "paragraph_id": "SU-001667-P0016",
+          "text": "自己编织的一场梦"
+        },
+        {
+          "paragraph_id": "SU-001667-P0017",
+          "text": "但红蝶的话，却是将这一切轰碎"
+        }
+      ],
+      "measured_benefit": "未作TP4消费实测；这里只核中文事实与用途，未证明必须预制或净效率收益。"
+    },
+    {
+      "candidate_id": "B053-C03",
+      "disposition": "撤为普通查读提醒；修正原卡声源",
+      "merge_ready_chinese_text": "1666-P33的谈不上是情是叙述对红蝶心绪的描述，并非红蝶自述。1668-P53的恩，不是情才是李倩梅对白；其后王林拒她取走画卷、毁画，P57说从今以后她是他的女人，P58保婉儿是妻子及等她苏醒后我们一起成亲的原句，P60明写接受李倩梅。",
+      "actual_semantic_use": "声源与动作次序已能从完整相邻段直接读清；不合并两位女子的情感标签，也不把我们擅改成二人等确定数量。",
+      "uptake_and_disclosure_limit": "不扩关系全史，保苏醒后的条件；本项修正应并入普通阅读提示，未显示需要另备一张关系卡。",
+      "key_quotes": [
+        {
+          "paragraph_id": "SU-001666-P0033",
+          "text": "二人之间，谈不上是情"
+        },
+        {
+          "paragraph_id": "SU-001668-P0053",
+          "text": "王林，恩，不是情"
+        },
+        {
+          "paragraph_id": "SU-001668-P0057",
+          "text": "从今以后，你是我王林的女人"
+        },
+        {
+          "paragraph_id": "SU-001668-P0058",
+          "text": "婉儿，是我的妻子，等她苏醒后，我们一起成亲"
+        }
+      ],
+      "measured_benefit": "未作TP4消费实测；这里只核中文事实与用途，未证明必须预制或净效率收益。"
+    },
+    {
+      "candidate_id": "B053-C04",
+      "disposition": "并注C05，不另立独立卡",
+      "merge_ready_chinese_text": "仙龙显道／威武是门徒群呼，炎龙另唱家乡曲乐；嚼灵石、尾击灵石与歌喉各有声源。1675-P11的多股神识原已聚在王林四周，是随他侧目移向龙；P31—36逃远后再起群呼才引来后方一股强神识，炎龙喝止，叙述说明口号是它自己发明。P38自降一条蛇是受惊讨饶的自称，不是旁白改定物种。",
+      "actual_semantic_use": "保两次神识聚来各自的因果、群呼和歌声分工，防把仙龙当叙述确认的本名；与C05公开作戏、私下答话接起来即可。",
+      "uptake_and_disclosure_limit": "复现群呼时取用，不能据仙龙宗公开说辞自动写成真实授位、可靠来历或正式宗门身份。",
+      "key_quotes": [
+        {
+          "paragraph_id": "SU-001675-P0007",
+          "text": "随着哼声"
+        },
+        {
+          "paragraph_id": "SU-001675-P0007",
+          "text": "抵消那可怕的歌喉"
+        },
+        {
+          "paragraph_id": "SU-001675-P0011",
+          "text": "随着王林侧目看去的动作"
+        },
+        {
+          "paragraph_id": "SU-001675-P0034",
+          "text": "一股强悍的神识突然就从这群人的后方"
+        },
+        {
+          "paragraph_id": "SU-001675-P0036",
+          "text": "那一番话语是它自己发明"
+        },
+        {
+          "paragraph_id": "SU-001675-P0038",
+          "text": "我就是一条蛇"
+        }
+      ],
+      "measured_benefit": "未作TP4消费实测；这里只核中文事实与用途，未证明必须预制或净效率收益。"
+    },
+    {
+      "candidate_id": "B053-C05",
+      "disposition": "修正并吸收C04后保留有限候选",
+      "merge_ready_chinese_text": "1676-P24王林先以神念问炎龙故乡，龙顾忌门徒求面子；P37—41在门徒面前演出入仙龙宗、任副宗主和指点修炼的说辞。P42—44门徒全部走远后，它传神念承认来自仙罡；忠心护主随来又在P49修正成被旧主骑来。P51报小名小红，P52—55引起王林回想疯子三句旧语，再以神念问连道非；P59龙承认连道非是旧主，P60王林说果然如此。小红的当地共指链已有明确回应，不能全部悬作未识别；旧主死亡却仍是龙的说法。",
+      "actual_semantic_use": "保公开作戏与神念、旧语回想与新问答、主动随来与被骑来的修正；避免将门徒听见的称位当旁白授位，或把已连上的小红线索抹掉。",
+      "uptake_and_disclosure_limit": "到当段才取用小红及旧主关联。1685-P5幻中转述另称连道非应不会死亡，两种声源不自动互相裁定；保1676-P55原字告诉我，不自行修成他或哥。不建旧主生死及龙全史。",
+      "key_quotes": [
+        {
+          "paragraph_id": "SU-001676-P0024",
+          "text": "突然传出神念"
+        },
+        {
+          "paragraph_id": "SU-001676-P0033",
+          "text": "能不能给点面子"
+        },
+        {
+          "paragraph_id": "SU-001676-P0041",
+          "text": "指点一下你们副宗主的修炼"
+        },
+        {
+          "paragraph_id": "SU-001676-P0043",
+          "text": "直至这些修士全部都走远"
+        },
+        {
+          "paragraph_id": "SU-001676-P0049",
+          "text": "而是被以前的主人骑着来的"
+        },
+        {
+          "paragraph_id": "SU-001676-P0051",
+          "text": "我小名就叫小红"
+        },
+        {
+          "paragraph_id": "SU-001676-P0055",
+          "text": "告诉我，我被欺负了"
+        },
+        {
+          "paragraph_id": "SU-001676-P0057",
+          "text": "连道非，是你什么人"
+        },
+        {
+          "paragraph_id": "SU-001676-P0059",
+          "text": "连道非就是我以前的主子啊"
+        },
+        {
+          "paragraph_id": "SU-001676-P0060",
+          "text": "果然如此"
+        },
+        {
+          "paragraph_id": "SU-001685-P0005",
+          "text": "应不会死亡"
+        }
+      ],
+      "measured_benefit": "未作TP4消费实测；这里只核中文事实与用途，未证明必须预制或净效率收益。"
+    },
+    {
+      "candidate_id": "B053-C06",
+      "disposition": "修正后保留有限候选",
+      "merge_ready_chinese_text": "1682-P39自报矾姗璐，后文作矾珊璐，保各段字形而不另引女子。1688-P47—56先由王林辨说话者不是矾珊梦，并揭第二、第三、第四层场景皆幻；1689-P9—17消幻回第一层甲板，叙述明确醒后女子正是矾珊璐，她自己也中了姐姐幻术。P24—25双重幻指幻中幻，不能按甲板层数计幻境重数；1690-P2明示仙罡的矾珊梦借帆遥遥施术，并非姐姐实体到船上。1690-P24—25又明示幻内感悟、研究和伤势醒后仍在。",
+      "actual_semantic_use": "保妹妹原字、姐姐远施与妹妹受术、揭示先后和幻觉不等于后果全消的边界；防全姐妹并名、全船层数当幻境重数或把醒后确认仍写成仅王林猜。",
+      "uptake_and_disclosure_limit": "幻中人物与说辞按当时所见读；醒后明示身份不能倒灌成幻中每句都旁白证实。1690-P12实际璐承认幻中说过的吞第三魂法术，亦不能把全部幻内信息一律作废。",
+      "key_quotes": [
+        {
+          "paragraph_id": "SU-001682-P0039",
+          "text": "矾姗璐"
+        },
+        {
+          "paragraph_id": "SU-001688-P0047",
+          "text": "你，不是矾珊梦"
+        },
+        {
+          "paragraph_id": "SU-001688-P0055",
+          "text": "这第二层、第三层、第四层，全部都是假的"
+        },
+        {
+          "paragraph_id": "SU-001689-P0017",
+          "text": "这女子，正是矾珊璐"
+        },
+        {
+          "paragraph_id": "SU-001689-P0024",
+          "text": "已然修炼到了双重幻的境界"
+        },
+        {
+          "paragraph_id": "SU-001690-P0002",
+          "text": "遥遥施展其大魂真幻术"
+        },
+        {
+          "paragraph_id": "SU-001690-P0012",
+          "text": "之前幻界中我曾说的"
+        },
+        {
+          "paragraph_id": "SU-001690-P0024",
+          "text": "即便是走出了幻术，也依旧存在"
+        },
+        {
+          "paragraph_id": "SU-001690-P0025",
+          "text": "破开了幻术后伤势依旧一样"
+        }
+      ],
+      "measured_benefit": "未作TP4消费实测；这里只核中文事实与用途，未证明必须预制或净效率收益。"
+    },
+    {
+      "candidate_id": "B053-C07",
+      "disposition": "收窄并修正来源后保留有限候选",
+      "merge_ready_chinese_text": "1685-P1—18是幻中讲者称据妹妹记忆所述的战史；王林随后明确细节未亲见、画面由自己编造，事实或有出入，战老鬼与第二魂、清水及七魄等判断仍保其推想声源。1689-P17只直接确认醒后女子是矾珊璐，不能据此把幻内每段话无条件改为她在真实场景作的可靠自述。1691-P34—57确有王林入幻看见旧战及分魂场景，1692-P1—7为他的解读；七彩顺幻追第三魂的路线在1693-P5仍由叙述明说连他也不知是想象还是实迹。",
+      "actual_semantic_use": "保转述、角色推想、当前幻内所见和幻迹不确定四层。当地已明讲三魂／七魄、寻找第三魂的动机及吞噬条件，不需全部悬空或强建全身份网络；引用这些信息时标明来源。",
+      "uptake_and_disclosure_limit": "如同时光倒转不等于客观时间倒流；不能把第三魂路线变成已证实坐标，亦不把王林的清水等判断改成旁白最终判定。这里只保复述和追迹所需限制，不编完整战史。",
+      "key_quotes": [
+        {
+          "paragraph_id": "SU-001685-P0001",
+          "text": "我并未亲眼看到，一切都是我妹妹的记忆"
+        },
+        {
+          "paragraph_id": "SU-001685-P0024",
+          "text": "自己编造的画面"
+        },
+        {
+          "paragraph_id": "SU-001685-P0025",
+          "text": "事实，或许与这些有所出入"
+        },
+        {
+          "paragraph_id": "SU-001685-P0029",
+          "text": "亦或者说，在那战老鬼的身体内，还有一魂"
+        },
+        {
+          "paragraph_id": "SU-001685-P0034",
+          "text": "我王林，是还是不是"
+        },
+        {
+          "paragraph_id": "SU-001691-P0055",
+          "text": "其粉碎的身子化作了三份"
+        },
+        {
+          "paragraph_id": "SU-001692-P0002",
+          "text": "如同时光倒转"
+        },
+        {
+          "paragraph_id": "SU-001692-P0007",
+          "text": "很有可能，真的找到第三魂"
+        },
+        {
+          "paragraph_id": "SU-001693-P0005",
+          "text": "尽管就连他也不清楚，这痕迹是自己想象出来的，亦或者是真实的"
+        }
+      ],
+      "measured_benefit": "未作TP4消费实测；这里只核中文事实与用途，未证明必须预制或净效率收益。"
+    }
+  ],
+  "candidate_disposition_counts": {
+    "original_all_examined": 7,
+    "retained_limited_cards": 5,
+    "merged_into_other_card": 1,
+    "ordinary_reading": 1
+  },
+  "own_blind_observation_results": [
+    {
+      "observation_id": "B053-O01",
+      "disposition": "并入C01",
+      "reason_and_use": "旧盾死梦与活主宰的关系明确；只保当段变化，不补全术史。",
+      "anchors": [
+        "SU-001665-P0005",
+        "SU-001665-P0006",
+        "SU-001665-P0007",
+        "SU-001665-P0008"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O02",
+      "disposition": "C01的现场边界并注",
+      "reason_and_use": "1665梦内对手所见巨像与外部修士所見分开；不写成众人目见实体，不预制空间网络。",
+      "anchors": [
+        "SU-001665-P0009",
+        "SU-001665-P0011",
+        "SU-001665-P0013",
+        "SU-001665-P0014",
+        "SU-001665-P0021",
+        "SU-001665-P0026",
+        "SU-001665-P0027",
+        "SU-001665-P0028",
+        "SU-001665-P0029"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O03",
+      "disposition": "普通查读",
+      "reason_and_use": "1665醒后才剑杀，八滴紫血吸收而未即融合；动作邻文已明，不另备血史。",
+      "anchors": [
+        "SU-001665-P0024",
+        "SU-001665-P0026",
+        "SU-001665-P0030",
+        "SU-001665-P0031",
+        "SU-001665-P0032",
+        "SU-001665-P0033",
+        "SU-001665-P0034"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O04",
+      "disposition": "与C06并注比较边界",
+      "reason_and_use": "1665梦中伤在王林身上真实，1690幻内伤与感悟仍在；两例可提醒醒后不清零，不能推出一切梦幻恒同效。",
+      "anchors": [
+        "SU-001665-P0001",
+        "SU-001665-P0034",
+        "SU-001665-P0035",
+        "SU-001665-P0036",
+        "SU-001665-P0037"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O05",
+      "disposition": "普通查读",
+      "reason_and_use": "敌人喊阵不能完整运转是判断，随后实际滚三圈；只保声源与负伤仍能施用。",
+      "anchors": [
+        "SU-001665-P0039",
+        "SU-001665-P0040",
+        "SU-001665-P0041",
+        "SU-001665-P0045",
+        "SU-001665-P0047",
+        "SU-001665-P0048",
+        "SU-001665-P0051",
+        "SU-001665-P0056"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O06",
+      "disposition": "普通原字提示",
+      "reason_and_use": "转乱／转轮在连续受攻施阵中同一当地指向；不判讹，不另造阵，不需新整项材料。",
+      "anchors": [
+        "SU-001665-P0043",
+        "SU-001665-P0044",
+        "SU-001665-P0045",
+        "SU-001665-P0048"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O07",
+      "disposition": "普通查读",
+      "reason_and_use": "1665张弓威慑未明射出，温酒未饮、一年后交接照存；不与间隔的第二弓自动并次，不补完整弓史。",
+      "anchors": [
+        "SU-001665-P0052",
+        "SU-001665-P0053",
+        "SU-001665-P0054",
+        "SU-001665-P0055",
+        "SU-001665-P0056",
+        "SU-001665-P0057",
+        "SU-001665-P0058",
+        "SU-001665-P0059"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O08",
+      "disposition": "普通查读，阶段二补足结局条件",
+      "reason_and_use": "1680掌尊绝不会错与担忧、试探并存；1683-P26—28明确原有两弓计算本不错误，但多一滴仙人血导致失算并射箭。已明的例外条件不全悬。",
+      "anchors": [
+        "SU-001680-P0001",
+        "SU-001680-P0026",
+        "SU-001680-P0029",
+        "SU-001680-P0032",
+        "SU-001680-P0033",
+        "SU-001680-P0035",
+        "SU-001680-P0036",
+        "SU-001680-P0037",
+        "SU-001680-P0051"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O09",
+      "disposition": "普通查读",
+      "reason_and_use": "如同不死是比较；自创不灭指只述指部反复重组，身体仍受伤。不立全局不死能力。",
+      "anchors": [
+        "SU-001680-P0030",
+        "SU-001680-P0031",
+        "SU-001680-P0042",
+        "SU-001680-P0047",
+        "SU-001680-P0048"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O10",
+      "disposition": "普通查读",
+      "reason_and_use": "青光盾、光影盾与蝶分别出场与受击；本段位置动作足够，不追器物全史。",
+      "anchors": [
+        "SU-001680-P0043",
+        "SU-001680-P0044",
+        "SU-001680-P0049",
+        "SU-001680-P0050",
+        "SU-001680-P0051"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O11",
+      "disposition": "普通查读",
+      "reason_and_use": "奴才、外人眼中王侯门下、本地五尊首及玄劫分维度，长尊会原字照存。",
+      "anchors": [
+        "SU-001680-P0002",
+        "SU-001680-P0003",
+        "SU-001680-P0004",
+        "SU-001680-P0032"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O12",
+      "disposition": "普通查读",
+      "reason_and_use": "遇王林前三次狼狈与王林相关五次是两范围；一箭死后以三命术重生，不强核生平总次数。",
+      "anchors": [
+        "SU-001680-P0008",
+        "SU-001680-P0009",
+        "SU-001680-P0010",
+        "SU-001680-P0011",
+        "SU-001680-P0012",
+        "SU-001680-P0014",
+        "SU-001680-P0017",
+        "SU-001680-P0019",
+        "SU-001680-P0023"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O13",
+      "disposition": "普通查读",
+      "reason_and_use": "妖魔共八劫同时来临但一一渡过；妖五／十天、魔七／十三天及第三损来临按源保序，不制劫史。",
+      "anchors": [
+        "SU-001696-P0002",
+        "SU-001696-P0003",
+        "SU-001696-P0004",
+        "SU-001696-P0005",
+        "SU-001696-P0012",
+        "SU-001696-P0013",
+        "SU-001696-P0017",
+        "SU-001696-P0020",
+        "SU-001696-P0021",
+        "SU-001696-P0023",
+        "SU-001696-P0030",
+        "SU-001696-P0033",
+        "SU-001696-P0034",
+        "SU-001696-P0041"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O14",
+      "disposition": "普通查读",
+      "reason_and_use": "妖魔表相与真魔意志为不同当地维度，主体古神已明，不扩文化魔义或全身份史。",
+      "anchors": [
+        "SU-001696-P0008",
+        "SU-001696-P0025",
+        "SU-001696-P0026",
+        "SU-001696-P0027",
+        "SU-001696-P0028",
+        "SU-001696-P0029"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O15",
+      "disposition": "普通查读",
+      "reason_and_use": "显星随阶段变化后共二十四星；已报八星与渡首劫后真正八星的限定均保，不强判矛盾。",
+      "anchors": [
+        "SU-001696-P0018",
+        "SU-001696-P0023",
+        "SU-001696-P0035",
+        "SU-001696-P0036",
+        "SU-001696-P0038",
+        "SU-001696-P0039",
+        "SU-001696-P0049"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O16",
+      "disposition": "普通查读",
+      "reason_and_use": "第三损三劫名及末两劫的古国古庙条件依源；当前只迎首劫，不强追他劫全解。",
+      "anchors": [
+        "SU-001696-P0041",
+        "SU-001696-P0042",
+        "SU-001696-P0043",
+        "SU-001696-P0044",
+        "SU-001696-P0045",
+        "SU-001696-P0046",
+        "SU-001696-P0049",
+        "SU-001696-P0060"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O17",
+      "disposition": "普通查读",
+      "reason_and_use": "自己凝血、古祖认可及回应血分开，回应滴数可变；当前才首步，不提前写获八滴。",
+      "anchors": [
+        "SU-001696-P0051",
+        "SU-001696-P0052",
+        "SU-001696-P0053",
+        "SU-001696-P0054",
+        "SU-001696-P0056",
+        "SU-001696-P0057",
+        "SU-001696-P0058",
+        "SU-001696-P0059",
+        "SU-001696-P0060",
+        "SU-001665-P0032"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O18",
+      "disposition": "普通查读",
+      "reason_and_use": "有信心／自忖及第七本源等未来条件保留，不作已战胜或全书排名。",
+      "anchors": [
+        "SU-001696-P0040",
+        "SU-001696-P0049",
+        "SU-001696-P0050"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O19",
+      "disposition": "普通查读",
+      "reason_and_use": "修士分身与纯古族本尊已由叙述明确；不同动作不并为一体，不建完整分身网络。",
+      "anchors": [
+        "SU-001696-P0060",
+        "SU-001696-P0061",
+        "SU-001696-P0062"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    },
+    {
+      "observation_id": "B053-O20",
+      "disposition": "普通原字提示，不作校勘提议",
+      "reason_and_use": "双手食指／十根指甲各照原字；无异文不足裁数量或删字，未显示需要单独提前材料。",
+      "anchors": [
+        "SU-001696-P0007",
+        "SU-001696-P0008"
+      ],
+      "benefit_limit": "事实与用途判断已分开；未测TP4消费或净效率收益。"
+    }
+  ],
+  "new_proposals": [
+    {
+      "proposal_id": "B053-N01",
+      "status": "新增最低同指提议，待不同执行者核实；不是本任务自证取舍",
+      "proposer_task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+      "origin": "初选未决中贪婪／贪狼的当地问题，经本任务完整亲读1693—1694后转为最短用途提议。",
+      "merge_ready_chinese_text": "1693-P51门徒直接叫被拽回去讲故事者贪狼，P52/P54接称贪婪；1694-P1续同人的绝望与回想，P2—5又作贪狼。连续动作、同一听话对象及未引入第二人，足以支持这几处当地同指。保贪婪／贪狼各段原字，不先判讹误，也不把贪婪读成另一个人或仅情绪名词。",
+      "actual_semantic_use": "最低姓名／普通名词边界与近距回指补注；只在这组原字会影响中文文字选择或共指时取用，不证明必须全书预制。",
+      "uptake_limit": "只1693-P51—55与1694-P1—5；不作全书替换、规范姓名或贪狼经历史。是否另存卡、并注或降为普通查读由异人判断。",
+      "key_quotes": [
+        {
+          "paragraph_id": "SU-001693-P0051",
+          "text": "贪狼，你快把刚才的故事将完"
+        },
+        {
+          "paragraph_id": "SU-001693-P0052",
+          "text": "看着贪婪"
+        },
+        {
+          "paragraph_id": "SU-001693-P0054",
+          "text": "贪婪哀嚎一声"
+        },
+        {
+          "paragraph_id": "SU-001694-P0001",
+          "text": "贪婪眼中露出绝望"
+        },
+        {
+          "paragraph_id": "SU-001694-P0002",
+          "text": "这一场大战，让贪狼极为兴奋"
+        }
+      ],
+      "measured_benefit": "未作TP4消费实测；当地判断不等于预备材料净收益或正式校勘。"
+    }
+  ],
+  "true_pending": [
+    "B053-N01须不同真实执行者补核最低同指与是否值得单独/并注保存；本任务不自证新整项。"
+  ],
+  "not_completion_blockers": [
+    "王姓大儒当地未直接具名，但关联线索已明，不设完整身份史。",
+    "炎龙旧主死讯与后幻中应不死的说法各保声源，不裁全生死史。",
+    "第三魂幻迹未证真实，取用时保限定，不追全部魂魄身份。",
+    "姗／珊及贪婪／贪狼保源字，不作校勘或全书替换。"
+  ],
+  "reading": {
+    "fixed_blind_records_reused": [
+      {
+        "chunk_id": "ef99e3",
+        "public_event_line": 2177,
+        "display_utc": "2026-10-03T04:18:42.139Z",
+        "phase": "先行",
+        "units": [
+          1665
+        ],
+        "paragraphs": 59,
+        "characters": 3144,
+        "first_anchor": "SU-001665-P0001",
+        "last_anchor": "SU-001665-P0059",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": true
+      },
+      {
+        "chunk_id": "313747",
+        "public_event_line": 2184,
+        "display_utc": "2026-10-03T04:19:04.843Z",
+        "phase": "先行",
+        "units": [
+          1680
+        ],
+        "paragraphs": 51,
+        "characters": 3142,
+        "first_anchor": "SU-001680-P0001",
+        "last_anchor": "SU-001680-P0051",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "c372a6",
+        "public_event_line": 2191,
+        "display_utc": "2026-10-03T04:19:22.518Z",
+        "phase": "先行",
+        "units": [
+          1696
+        ],
+        "paragraphs": 62,
+        "characters": 3140,
+        "first_anchor": "SU-001696-P0001",
+        "last_anchor": "SU-001696-P0062",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      }
+    ],
+    "phase2_records": [
+      {
+        "chunk_id": "6fcd53",
+        "public_event_line": 2271,
+        "display_utc": "2026-10-03T04:44:45.190Z",
+        "phase": "知情阶段二",
+        "units": [
+          1666,
+          1667
+        ],
+        "paragraphs": 133,
+        "characters": 6278,
+        "first_anchor": "SU-001666-P0001",
+        "last_anchor": "SU-001667-P0068",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "ae37c1",
+        "public_event_line": 2271,
+        "display_utc": "2026-10-03T04:44:45.190Z",
+        "phase": "知情阶段二",
+        "units": [
+          1668
+        ],
+        "paragraphs": 66,
+        "characters": 3147,
+        "first_anchor": "SU-001668-P0001",
+        "last_anchor": "SU-001668-P0066",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "2f80ee",
+        "public_event_line": 2281,
+        "display_utc": "2026-10-03T04:45:23.391Z",
+        "phase": "知情阶段二",
+        "units": [
+          1674,
+          1675
+        ],
+        "paragraphs": 109,
+        "characters": 6324,
+        "first_anchor": "SU-001674-P0001",
+        "last_anchor": "SU-001675-P0047",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "f196b2",
+        "public_event_line": 2281,
+        "display_utc": "2026-10-03T04:45:23.391Z",
+        "phase": "知情阶段二",
+        "units": [
+          1676
+        ],
+        "paragraphs": 64,
+        "characters": 3105,
+        "first_anchor": "SU-001676-P0001",
+        "last_anchor": "SU-001676-P0064",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "c476b4",
+        "public_event_line": 2291,
+        "display_utc": "2026-10-03T04:45:58.470Z",
+        "phase": "知情阶段二",
+        "units": [
+          1682,
+          1683
+        ],
+        "paragraphs": 113,
+        "characters": 6307,
+        "first_anchor": "SU-001682-P0001",
+        "last_anchor": "SU-001683-P0053",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "e0c97e",
+        "public_event_line": 2291,
+        "display_utc": "2026-10-03T04:45:58.470Z",
+        "phase": "知情阶段二",
+        "units": [
+          1684,
+          1685
+        ],
+        "paragraphs": 114,
+        "characters": 6226,
+        "first_anchor": "SU-001684-P0001",
+        "last_anchor": "SU-001685-P0060",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "4aec9f",
+        "public_event_line": 2299,
+        "display_utc": "2026-10-03T04:46:09.681Z",
+        "phase": "知情阶段二",
+        "units": [
+          1688,
+          1689
+        ],
+        "paragraphs": 94,
+        "characters": 5161,
+        "first_anchor": "SU-001688-P0001",
+        "last_anchor": "SU-001689-P0034",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "4606ae",
+        "public_event_line": 2299,
+        "display_utc": "2026-10-03T04:46:09.681Z",
+        "phase": "知情阶段二",
+        "units": [
+          1690
+        ],
+        "paragraphs": 59,
+        "characters": 3243,
+        "first_anchor": "SU-001690-P0001",
+        "last_anchor": "SU-001690-P0059",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "b06e27",
+        "public_event_line": 2309,
+        "display_utc": "2026-10-03T04:46:54.918Z",
+        "phase": "知情阶段二",
+        "units": [
+          1692,
+          1693
+        ],
+        "paragraphs": 104,
+        "characters": 6222,
+        "first_anchor": "SU-001692-P0001",
+        "last_anchor": "SU-001693-P0055",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "492155",
+        "public_event_line": 2309,
+        "display_utc": "2026-10-03T04:46:54.918Z",
+        "phase": "知情阶段二",
+        "units": [
+          1694
+        ],
+        "paragraphs": 54,
+        "characters": 3086,
+        "first_anchor": "SU-001694-P0001",
+        "last_anchor": "SU-001694-P0054",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      },
+      {
+        "chunk_id": "8a7717",
+        "public_event_line": 2319,
+        "display_utc": "2026-10-03T04:47:36.993Z",
+        "phase": "知情阶段二",
+        "units": [
+          1413
+        ],
+        "paragraphs": 58,
+        "characters": 3097,
+        "first_anchor": "SU-001413-P0001",
+        "last_anchor": "SU-001413-P0058",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": true
+      },
+      {
+        "chunk_id": "d216f3",
+        "public_event_line": 2319,
+        "display_utc": "2026-10-03T04:47:36.993Z",
+        "phase": "知情阶段二",
+        "units": [
+          1691
+        ],
+        "paragraphs": 57,
+        "characters": 3132,
+        "first_anchor": "SU-001691-P0001",
+        "last_anchor": "SU-001691-P0057",
+        "full_body_including_unselected_actually_displayed_and_read": true,
+        "exact_display_vs_readonly_registry": true,
+        "prior_known_full_repeat": false
+      }
+    ],
+    "phase2_reader_window_calls": 12,
+    "phase2_full_source_occurrences": 18,
+    "phase2_paragraph_occurrences": 1025,
+    "phase2_character_occurrences": 55328,
+    "phase2_query_calls": 0,
+    "phase2_paragraph_calls": 0,
+    "phase2_recovery_reader_calls": 0,
+    "phase2_truncated_reader_results": 0,
+    "phase2_nonzero_reader_calls": 0,
+    "phase2_known_prior_full_repeat_calls": 1,
+    "known_repeat_detail": "1413来自更早B045的本人整源曝光；本批1665先行已另标B052已读固定重读。",
+    "all_personally_displayed_full_sources": [
+      1413,
+      1665,
+      1666,
+      1667,
+      1668,
+      1674,
+      1675,
+      1676,
+      1680,
+      1682,
+      1683,
+      1684,
+      1685,
+      1688,
+      1689,
+      1690,
+      1691,
+      1692,
+      1693,
+      1694,
+      1696
+    ],
+    "all_full_source_occurrences_including_blind": 21,
+    "all_unique_paragraphs": 1197,
+    "all_unique_characters": 64754,
+    "current_whole_batch_sources_personally_read": 20,
+    "out_of_batch_source": 1413,
+    "compact_reextract_after_compaction": {
+      "public_output_chunks": [
+        "227088",
+        "dc3cc2",
+        "b8e0c2"
+      ],
+      "paragraph_excerpt_occurrences": 260,
+      "basis": "恢复后从自身已经全文显示的输出重复摘显关键邻文和引句；非新增reader调用、非初读、不重跑初选日志。"
+    },
+    "cost_note": "12次必要窗口补读，额外参考24非硬限；没有补读全32源或全书身份/术史。初选接收只一次现有audit，附属计数不追平。"
+  },
+  "key_quotes": [
+    {
+      "paragraph_id": "SU-001413-P0010",
+      "text": "梦回远古是古神神通"
+    },
+    {
+      "paragraph_id": "SU-001413-P0011",
+      "text": "创出了梦道之术"
+    },
+    {
+      "paragraph_id": "SU-001665-P0007",
+      "text": "他的梦，也是死的"
+    },
+    {
+      "paragraph_id": "SU-001665-P0008",
+      "text": "他的思想，可以改变这梦的一切"
+    },
+    {
+      "paragraph_id": "SU-001690-P0058",
+      "text": "并非是需要身体有直接的碰触"
+    },
+    {
+      "paragraph_id": "SU-001691-P0014",
+      "text": "碰到了七彩道人的身体"
+    },
+    {
+      "paragraph_id": "SU-001691-P0031",
+      "text": "王林元神离开了身体"
+    },
+    {
+      "paragraph_id": "SU-001691-P0033",
+      "text": "进去了"
+    },
+    {
+      "paragraph_id": "SU-001667-P0011",
+      "text": "师尊曾说"
+    },
+    {
+      "paragraph_id": "SU-001667-P0011",
+      "text": "一个王姓大儒"
+    },
+    {
+      "paragraph_id": "SU-001667-P0012",
+      "text": "赐我红蝶之名"
+    },
+    {
+      "paragraph_id": "SU-001667-P0016",
+      "text": "自己编织的一场梦"
+    },
+    {
+      "paragraph_id": "SU-001667-P0017",
+      "text": "但红蝶的话，却是将这一切轰碎"
+    },
+    {
+      "paragraph_id": "SU-001666-P0033",
+      "text": "二人之间，谈不上是情"
+    },
+    {
+      "paragraph_id": "SU-001668-P0053",
+      "text": "王林，恩，不是情"
+    },
+    {
+      "paragraph_id": "SU-001668-P0057",
+      "text": "从今以后，你是我王林的女人"
+    },
+    {
+      "paragraph_id": "SU-001668-P0058",
+      "text": "婉儿，是我的妻子，等她苏醒后，我们一起成亲"
+    },
+    {
+      "paragraph_id": "SU-001675-P0007",
+      "text": "随着哼声"
+    },
+    {
+      "paragraph_id": "SU-001675-P0007",
+      "text": "抵消那可怕的歌喉"
+    },
+    {
+      "paragraph_id": "SU-001675-P0011",
+      "text": "随着王林侧目看去的动作"
+    },
+    {
+      "paragraph_id": "SU-001675-P0034",
+      "text": "一股强悍的神识突然就从这群人的后方"
+    },
+    {
+      "paragraph_id": "SU-001675-P0036",
+      "text": "那一番话语是它自己发明"
+    },
+    {
+      "paragraph_id": "SU-001675-P0038",
+      "text": "我就是一条蛇"
+    },
+    {
+      "paragraph_id": "SU-001676-P0024",
+      "text": "突然传出神念"
+    },
+    {
+      "paragraph_id": "SU-001676-P0033",
+      "text": "能不能给点面子"
+    },
+    {
+      "paragraph_id": "SU-001676-P0041",
+      "text": "指点一下你们副宗主的修炼"
+    },
+    {
+      "paragraph_id": "SU-001676-P0043",
+      "text": "直至这些修士全部都走远"
+    },
+    {
+      "paragraph_id": "SU-001676-P0049",
+      "text": "而是被以前的主人骑着来的"
+    },
+    {
+      "paragraph_id": "SU-001676-P0051",
+      "text": "我小名就叫小红"
+    },
+    {
+      "paragraph_id": "SU-001676-P0055",
+      "text": "告诉我，我被欺负了"
+    },
+    {
+      "paragraph_id": "SU-001676-P0057",
+      "text": "连道非，是你什么人"
+    },
+    {
+      "paragraph_id": "SU-001676-P0059",
+      "text": "连道非就是我以前的主子啊"
+    },
+    {
+      "paragraph_id": "SU-001676-P0060",
+      "text": "果然如此"
+    },
+    {
+      "paragraph_id": "SU-001685-P0005",
+      "text": "应不会死亡"
+    },
+    {
+      "paragraph_id": "SU-001682-P0039",
+      "text": "矾姗璐"
+    },
+    {
+      "paragraph_id": "SU-001688-P0047",
+      "text": "你，不是矾珊梦"
+    },
+    {
+      "paragraph_id": "SU-001688-P0055",
+      "text": "这第二层、第三层、第四层，全部都是假的"
+    },
+    {
+      "paragraph_id": "SU-001689-P0017",
+      "text": "这女子，正是矾珊璐"
+    },
+    {
+      "paragraph_id": "SU-001689-P0024",
+      "text": "已然修炼到了双重幻的境界"
+    },
+    {
+      "paragraph_id": "SU-001690-P0002",
+      "text": "遥遥施展其大魂真幻术"
+    },
+    {
+      "paragraph_id": "SU-001690-P0012",
+      "text": "之前幻界中我曾说的"
+    },
+    {
+      "paragraph_id": "SU-001690-P0024",
+      "text": "即便是走出了幻术，也依旧存在"
+    },
+    {
+      "paragraph_id": "SU-001690-P0025",
+      "text": "破开了幻术后伤势依旧一样"
+    },
+    {
+      "paragraph_id": "SU-001685-P0001",
+      "text": "我并未亲眼看到，一切都是我妹妹的记忆"
+    },
+    {
+      "paragraph_id": "SU-001685-P0024",
+      "text": "自己编造的画面"
+    },
+    {
+      "paragraph_id": "SU-001685-P0025",
+      "text": "事实，或许与这些有所出入"
+    },
+    {
+      "paragraph_id": "SU-001685-P0029",
+      "text": "亦或者说，在那战老鬼的身体内，还有一魂"
+    },
+    {
+      "paragraph_id": "SU-001685-P0034",
+      "text": "我王林，是还是不是"
+    },
+    {
+      "paragraph_id": "SU-001691-P0055",
+      "text": "其粉碎的身子化作了三份"
+    },
+    {
+      "paragraph_id": "SU-001692-P0002",
+      "text": "如同时光倒转"
+    },
+    {
+      "paragraph_id": "SU-001692-P0007",
+      "text": "很有可能，真的找到第三魂"
+    },
+    {
+      "paragraph_id": "SU-001693-P0005",
+      "text": "尽管就连他也不清楚，这痕迹是自己想象出来的，亦或者是真实的"
+    },
+    {
+      "paragraph_id": "SU-001693-P0051",
+      "text": "贪狼，你快把刚才的故事将完"
+    },
+    {
+      "paragraph_id": "SU-001693-P0052",
+      "text": "看着贪婪"
+    },
+    {
+      "paragraph_id": "SU-001693-P0054",
+      "text": "贪婪哀嚎一声"
+    },
+    {
+      "paragraph_id": "SU-001694-P0001",
+      "text": "贪婪眼中露出绝望"
+    },
+    {
+      "paragraph_id": "SU-001694-P0002",
+      "text": "这一场大战，让贪狼极为兴奋"
+    },
+    {
+      "paragraph_id": "SU-001683-P0026",
+      "text": "那掌尊的算计本不会错"
+    },
+    {
+      "paragraph_id": "SU-001683-P0026",
+      "text": "他还有一滴仙人血脉之血"
+    },
+    {
+      "paragraph_id": "SU-001683-P0027",
+      "text": "正是这一滴多出的鲜血"
+    },
+    {
+      "paragraph_id": "SU-001683-P0028",
+      "text": "弓弦猛地弹回，震动那箭呼啸而出"
+    }
+  ],
+  "ordinary_extra_quotes": [
+    {
+      "paragraph_id": "SU-001683-P0026",
+      "text": "那掌尊的算计本不会错"
+    },
+    {
+      "paragraph_id": "SU-001683-P0026",
+      "text": "他还有一滴仙人血脉之血"
+    },
+    {
+      "paragraph_id": "SU-001683-P0027",
+      "text": "正是这一滴多出的鲜血"
+    },
+    {
+      "paragraph_id": "SU-001683-P0028",
+      "text": "弓弦猛地弹回，震动那箭呼啸而出"
+    }
+  ],
+  "blind_quote_binding": {
+    "count": 55,
+    "source": "b053-blind.json quoted_anchors",
+    "all_reused_quotes_verified_exact_against_own_public_display": true
+  },
+  "self_check": {
+    "label": "本人公开证据机械自检，不是另一人文学审查或正式验收",
+    "all_personal_full_displays_exact_against_readonly_registry": true,
+    "all_key_quotes_exact_substrings_of_personally_displayed_anchors": true,
+    "phase2_key_quote_count": 61,
+    "fixed_blind_quote_count": 55,
+    "identity_and_model_publicly_verified": true,
+    "source_and_rules_versions_match": true,
+    "blind_before_candidates": true,
+    "order_events": {
+      "9474eb": {
+        "public_event_line": 2245,
+        "display_utc": "2026-10-03T04:43:19.302Z"
+      },
+      "af8629": {
+        "public_event_line": 2250,
+        "display_utc": "2026-10-03T04:43:26.983Z"
+      },
+      "01bde1": {
+        "public_event_line": 2255,
+        "display_utc": "2026-10-03T04:43:50.798Z"
+      },
+      "fd44e9": {
+        "public_event_line": 2261,
+        "display_utc": "2026-10-03T04:44:02.976Z"
+      }
+    },
+    "old_locks_sha256": {
+      "docs/research/translation-preparation/tp3-b028-blind.md": "3D09CE71F78CB3E0D3AB2F92844A8574A1F70AF5EC8CFDB8658EC571F2293F4B",
+      "build/translation-preparation/tp3-v3/b028-blind.json": "CEE953C70326D312C53F060A488A9A608A427BE0EC38F8666FC3323A78E281B0",
+      "docs/research/translation-preparation/tp3-b028-check.md": "8BD5EC2061974E0673BA32526D6B0CC20CF6CA315A176A2371E4BE7C590D8CE1",
+      "build/translation-preparation/tp3-v3/b028-check.json": "643C00063EE0B4000EF2752587EEFF427025DA2220B05E557962FF395AFC115F",
+      "docs/research/translation-preparation/tp3-b029-blind.md": "769452F189AFC66C54DCBF63693DEF2EC6AECF58AF03D8F80CE7EF7F15B2206B",
+      "build/translation-preparation/tp3-v3/b029-blind.json": "EBFCAC9D34C989AD76B6BEBA6AC01E1826DDFE817FD3B7CB925076CDEF728452",
+      "docs/research/translation-preparation/tp3-b029-check.md": "3DB2CE0EB110725F333DBB47136BB03CA2528887CFBBACE19D69FAA004740000",
+      "build/translation-preparation/tp3-v3/b029-check.json": "8426C3CE4D25975F444C00140E8E6B05D1F49DB1D38805948045F51BD68DE9BF",
+      "docs/research/translation-preparation/tp3-b035-blind.md": "C8EE9EECB0D3F340DD266E42A006EFDAFA5353E6069FEB66A481B1CDAACAE0BD",
+      "build/translation-preparation/tp3-v3/b035-blind.json": "CFF4CA6B86CFD0E44553FBF8DE7024951EB451C4A74260678070963C8448C9E1",
+      "docs/research/translation-preparation/tp3-b035-check.md": "B69EC31D375551B55AEE7A252C5F902AEF1571DD5E440BE70904E2394D2F950A",
+      "build/translation-preparation/tp3-v3/b035-check.json": "F14C92F5F912CD0F2651597FF1A9F0CEE5CCFB0C8EEEF13622BD8A940512965C",
+      "docs/research/translation-preparation/tp3-b037-blind.md": "0500C3CF3B0C7402872DADFD864531CE246A8750398AA3E78EE3E9F32C873714",
+      "build/translation-preparation/tp3-v3/b037-blind.json": "0A1F91AC0DAE49E78B9E07184106A669377D96B9D624AA4D89A454F76344D858",
+      "docs/research/translation-preparation/tp3-b037-check.md": "D60C6832C03B5F8B106990028654F771061C95F794486290F32C4C25BAF877C5",
+      "build/translation-preparation/tp3-v3/b037-check.json": "756487989241CBD4C7BAEEB1847FA731CE7F202D2980268F032CE158367B465F",
+      "docs/research/translation-preparation/tp3-b036-additions-check.md": "76B227514B9387C8540A309BAF344DB15BC69F3414186FB79CE3B3A921A00E18",
+      "build/translation-preparation/tp3-v3/b036-additions-check.json": "F11B2777B51251EBF8D1A0A62563B31DF95CD6868B456D8B9E25B220A19724BE",
+      "docs/research/translation-preparation/tp3-b032-additions-check.md": "440346FA7080BAF5F37C28BCD43427403D44C583C1BBCBA36126876117789FAC",
+      "build/translation-preparation/tp3-v3/b032-additions-check.json": "B20472CAA4133749CCFA56962C99638EF0041FCBE675D9B85DEAF7854B10A9CF",
+      "docs/research/translation-preparation/tp3-b034-additions-check.md": "494EFBF7C2AC6FB7980F50ACA6BC8F7469C876337D61A50C187C0FBC1432EA5C",
+      "build/translation-preparation/tp3-v3/b034-additions-check.json": "638AF54E108463C45FF01AAA40D7593303FB55B9C6B472B2384147289AE523C1",
+      "docs/research/translation-preparation/tp3-b043-blind.md": "A6A942162ED1ACB1B4F2C63BE743404AE1A74BB23DB199555DC66BEFE0FCB60F",
+      "build/translation-preparation/tp3-v3/b043-blind.json": "36ED3AB17D0E0FC770E4B049A37AF5503EC6702FA913BD7159865BE2F9AE98C7",
+      "docs/research/translation-preparation/tp3-b045-blind.md": "CE47C99513995C8E87E22C733C3541B6E0724E13DD0FF3D757AA633DB0B77FFA",
+      "build/translation-preparation/tp3-v3/b045-blind.json": "EF8EEF8919531996306F136769CB25F353817DF923FF5C1815F734E1033CF47F",
+      "docs/research/translation-preparation/tp3-b043-check.md": "9142DE2E3079D82DE2E4BA9E80E21CC0A566FC8A48405DEADD7F8B9F71DC5EA2",
+      "build/translation-preparation/tp3-v3/b043-check.json": "204CD4FA93D1F87D8109B6B82E2E8CA9261C48430B8D7948F23EDB3D2AD9C4CA",
+      "docs/research/translation-preparation/tp3-b045-check.md": "8D63D8E74E90EB74FBE83DD58CB24C28D5557A7E5FF7832298288BDE3BA40BEC",
+      "build/translation-preparation/tp3-v3/b045-check.json": "1D4AAA1FDE44AC94C98806A2D1DDFD015E3F5A4A959098732D51948FCB707DF8",
+      "docs/research/translation-preparation/tp3-b047-additions-check.md": "88267CE4934985E7C3A2005A72EC61F18062C33E8A330F77E7CFE458B0D16674",
+      "build/translation-preparation/tp3-v3/b047-additions-check.json": "88E9427676A15C053C56D51C6328DC3589701E3884EC7E8FBB7B543593822F9D",
+      "docs/research/translation-preparation/tp3-b052-blind.md": "590C9A3061584180244CA9D5F70449C4C8E32CC4E359A221246214D33D48DDA1",
+      "build/translation-preparation/tp3-v3/b052-blind.json": "AC8B2E9E3D03ADE2AE011C2A2E2DE952940E5B84631B2461C81B06C9DFB965C8",
+      "docs/research/translation-preparation/tp3-b052-check.md": "81CE18B6DCCDF62F5BE9E019397F462D4F750D04AEF7A0DB8CFBDFAEF89F73CB",
+      "build/translation-preparation/tp3-v3/b052-check.json": "7CC83BC3C6EDE1B504772D46A20401631CCC7779C3D12CB8DA6DE2751BA38240",
+      "docs/research/translation-preparation/tp3-b052-production.md": "B50B60CA741DB251B20CD3CA8618F06D87209EA6C6BA2A4E09A52F153CE9E532",
+      "build/translation-preparation/tp3-v3/b052-production.json": "9D16E88476288C33B424822ED232C877FBEE20CF7D8637CA87506685F0537289",
+      "build/translation-preparation/tp3-v3/b052-initial-coverage-audit.json": "2F5C17C0FAB64CF8FBB2883A74DA252356D563BEE811604F3FD38F3A3BFCB97C",
+      "docs/research/translation-preparation/tp3-b053-blind.md": "7E0D433C3CAB3FBA5E87F12010FF181FEFF82C1F9ECC83EB2F7599A75B2962E3",
+      "build/translation-preparation/tp3-v3/b053-blind.json": "47551C0CBCEEF4AFA6818DA4D29862B01F36F43D80A186562021F4BD59373606"
+    },
+    "old_lock_count": 41,
+    "old_locks_unchanged": true,
+    "canonical_and_raw_and_audit_unchanged": true,
+    "source_reader_tools_not_modified": true,
+    "new_outputs_creation": "两目标先确认不存在；exclusive x新建；发布SHA后不回写。"
+  },
+  "experimental_limit": "仅TP1—TP4中文研究；全部用途仍是候选或普通提醒，无TP4实测、英文命名/翻译、正式approved/M0—M7接受。",
+  "safe_stop": "完成后只报父任务精确SHA与N01，安全停候；不自行续批、不派任务。",
+  "check_md_sha256": "31F4F5C4FC2F7B88040CFDC5B46E4B98263E099B65A47668494C03E7FE8A5C96"
+}

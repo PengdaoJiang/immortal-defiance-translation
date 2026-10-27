@@ -1,0 +1,142 @@
+{
+  "original_chain_receipts_P_C_A": [
+    {
+      "receipt_id": "RCP-20260810-1133",
+      "task_id": "/root/m1_prod_c",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V10-06",
+      "input_sha256": "83E1E2B4D243B4EF378404C919C35E631A02412207D36F2C6266CA48ED99D7F5",
+      "output_path": "data/alignment/batches/M1-V10-06.production.json",
+      "output_sha256": "9982E8A7E4B3C2A3B5319224D0D28CB7906A4CE7B64BCE89AD3319E66B61C7B7",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:21:02Z",
+      "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+    },
+    {
+      "receipt_id": "RCP-20260810-2133",
+      "task_id": "/root/m1_review_c",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V10-06",
+      "input_sha256": "9982E8A7E4B3C2A3B5319224D0D28CB7906A4CE7B64BCE89AD3319E66B61C7B7",
+      "output_path": "data/alignment/batches/M1-V10-06.counter-review.json",
+      "output_sha256": "4AA85E48E70B64DB1485B8DC6359926223278BA018430AC62B828CD17867BEE3",
+      "review_of_receipt_id": "RCP-20260810-1133",
+      "context_policy": "isolated-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:48:18Z",
+      "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+    },
+    {
+      "receipt_id": "RCP-20260810-3133",
+      "task_id": "/root/m1_adjud_c",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V10-06",
+      "input_sha256": "4AA85E48E70B64DB1485B8DC6359926223278BA018430AC62B828CD17867BEE3",
+      "output_path": "data/alignment/batches/M1-V10-06.adjudication.json",
+      "output_sha256": "52EAF816528BC2F9ACE65FD10CE37615FD1BA82B7BFB64A19EDB56C040CF1ADF",
+      "review_of_receipt_id": "RCP-20260810-2133",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-08-09T19:13:02Z",
+      "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+    }
+  ],
+  "original_output_locks_P_C_A": [
+    {
+      "path": "data/alignment/batches/M1-V10-06.production.json",
+      "length": 21505,
+      "sha256": "9982E8A7E4B3C2A3B5319224D0D28CB7906A4CE7B64BCE89AD3319E66B61C7B7"
+    },
+    {
+      "path": "data/alignment/batches/M1-V10-06.counter-review.json",
+      "length": 21053,
+      "sha256": "4AA85E48E70B64DB1485B8DC6359926223278BA018430AC62B828CD17867BEE3"
+    },
+    {
+      "path": "data/alignment/batches/M1-V10-06.adjudication.json",
+      "length": 15434,
+      "sha256": "52EAF816528BC2F9ACE65FD10CE37615FD1BA82B7BFB64A19EDB56C040CF1ADF"
+    }
+  ],
+  "original_subject_sha256": "E9F5E2C7830CB760BD5D506B3215F48C97F587A96F932AA2E64123868F6B283E",
+  "original_manifest": {
+    "availability": "missing-body-in-locked-producer",
+    "sha256": "83E1E2B4D243B4EF378404C919C35E631A02412207D36F2C6266CA48ED99D7F5",
+    "not_reconstructed_from_today": true
+  },
+  "batch_id": "M1-V10-06",
+  "scope_ids": [
+    "SU-001528",
+    "SU-001529",
+    "SU-001530",
+    "SU-001531",
+    "SU-001532",
+    "SU-001533",
+    "SU-001534",
+    "SU-001535",
+    "SU-001536",
+    "SU-001537",
+    "SU-001538",
+    "SU-001539"
+  ],
+  "manifests": {
+    "actual-formal-prestate": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V10-06.actual-formal-prestate.json",
+      "canonical_sha256": "F14955E8C0BAF93B8E7438D877D62D65527B00E07BDA536BD927B1561B974846"
+    },
+    "candidate-29": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V10-06.candidate-29.json",
+      "canonical_sha256": "78E8C8E7224DC8249EE4E698008896C2ED86EB41D7061B533E1ACAB631827A4E"
+    },
+    "final-30": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V10-06.final-30.json",
+      "canonical_sha256": "F5EF94E0C0597C6E66A54DEB5DA3FDE802309ECBEA92201C4E3EAF89D3D57EE2"
+    }
+  },
+  "frozen_29_mapping_lock": {
+    "path": "build/cli-construction/resume-m1-dependency-two-counter-20261003-a/job-02/package/delivery/data/alignment/carryover/r1-source-merge-29-20261003/batches/M1-V10-06.json",
+    "length": 5296,
+    "sha256": "7B4C228F2DCDAEEA0507CF12203EC6BB7804B8505FFD21E93E5715EE778B0040"
+  },
+  "frozen_29_producer_lock": {
+    "path": "build/cli-construction/resume-m1-dependency-two-counter-20261003-a/job-02/package/delivery/data/alignment/batches/M1-V10-06.r1-source-merge-29-20261003.production.json",
+    "length": 5499,
+    "sha256": "5D91BCDCC9F20E690933E0F7872B5943221564851C0CB7463D9D9D9175826DE9"
+  },
+  "frozen_29_producer_task_id": "01a101be-2d5a-7551-8a6d-35d71ad08425",
+  "frozen_29_producer_has_issued_receipt": false,
+  "frozen_29_subject_sha256": "E9F5E2C7830CB760BD5D506B3215F48C97F587A96F932AA2E64123868F6B283E",
+  "final_subject_sha256": "E9F5E2C7830CB760BD5D506B3215F48C97F587A96F932AA2E64123868F6B283E",
+  "formal_to_final_scope_payload_changes": [],
+  "candidate29_to_final_scope_payload_changes": [],
+  "candidate29_to_final_scope_input_differences": [],
+  "new_two_question_issue_scope_links": [],
+  "six_question_historical_note_edits": [],
+  "bounded_authority_groups_inherited": [],
+  "authority_path": "data/alignment/carryover/r1-source-merge-30-20261003/authority-inheritance.json",
+  "inherited_scope_ids_identical_to_29": [
+    "SU-001528",
+    "SU-001529",
+    "SU-001530",
+    "SU-001531",
+    "SU-001532",
+    "SU-001533",
+    "SU-001534",
+    "SU-001535",
+    "SU-001536",
+    "SU-001537",
+    "SU-001538",
+    "SU-001539"
+  ],
+  "successor_producer_path": "data/alignment/batches/M1-V10-06.r1-source-merge-30-20261003.production.json",
+  "producer_receipt_id_reserved": "RCP-20261003-4133",
+  "supersedes_unissued_29_proposal_only": "data/alignment/batches/M1-V10-06.r1-source-merge-29-20261003.production.json",
+  "final_producer_task_id": null,
+  "no_new_full_scope_reading": true,
+  "formal_acceptance": false
+}

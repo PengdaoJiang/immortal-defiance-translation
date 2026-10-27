@@ -1,0 +1,95 @@
+{
+  "checked_utc": "2026-10-02T16:48:44.255711+00:00",
+  "reviewer_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "scope": "Actual recorded exec commands and runtime metadata inspected; instruction-based access separation, not an OS sandbox. No hidden reasoning read. Hash-only reads distinguished from content reads.",
+  "actual_models": {
+    "alpha": [
+      {
+        "model": "gpt-6-astra",
+        "effort": "xhigh"
+      },
+      {
+        "model": "gpt-6-astra",
+        "effort": "xhigh"
+      }
+    ],
+    "beta": [
+      {
+        "model": "gpt-6-astra",
+        "effort": "xhigh"
+      },
+      {
+        "model": "gpt-6-astra",
+        "effort": "xhigh"
+      }
+    ]
+  },
+  "all_exec_commands_parsed": true,
+  "read_disposition": {
+    "alpha": "Common instructions/resources/helper; four assigned packets; SU-001910 full in phase1; own run records and hash-only own outputs. No card, other TP answer, production/review or reserved design read.",
+    "beta": "Same common instructions/resources/helper and four packets; assigned index phase1; ordinary query 道魔宗宗主 and full SU-001909; corresponding assigned cards only after respective full phase2 packet; own run records and hash-only own outputs. No unassigned TP answer/production/review read.",
+    "normal_table_reads": "Neither consumer opened nomenclature tables/dossiers.",
+    "phase1_index_limit": "B saw future card titles and paths; card content was not read until phase2. Do not assign first-phase differences to card content."
+  },
+  "extra_source_calls_both_phases": {
+    "alpha": {
+      "E07": 0,
+      "E08": 1
+    },
+    "beta": {
+      "E07": 0,
+      "E08": 2
+    }
+  },
+  "phase2_extra_source_calls_all": 0,
+  "17_frozen_inputs_unchanged": true,
+  "8_exact_anonymous_copies_unchanged": true,
+  "phase1_outputs_unchanged": true,
+  "outputs": [
+    {
+      "path": "docs/research/translation-preparation/v3-reserved-alpha-E07-p1.md",
+      "sha256": "632CB6EAA432C42DB9D83DF85E9ED32CBEF30878D312316F064A63B62D7F0BB7",
+      "body_han_characters": 376
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-reserved-alpha-E07-p2.md",
+      "sha256": "761962CF9D674BF5B2EC8D7CF15E7DDB9218D25ECD023ED3E26780BD0C60FD69",
+      "body_han_characters": 467
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-reserved-alpha-E08-p1.md",
+      "sha256": "6DA32C5EAC7A2F004B396B013E93EA0F06B8825394F6D8D89266FB47A419ECAF",
+      "body_han_characters": 419
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-reserved-alpha-E08-p2.md",
+      "sha256": "E549E5C5779BE46116DDD24AF5E101769775D382705042F6E31A97E8D57A0200",
+      "body_han_characters": 489
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-reserved-beta-E07-p1.md",
+      "sha256": "AC71740494DBBE7A29EDD7274F8CE1CD327620F9E18B3A4527ECF74DA410D42B",
+      "body_han_characters": 420
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-reserved-beta-E07-p2.md",
+      "sha256": "C1D1317E12C2BB7CA83C51A7414F58D215D4D103A00C710C799B8AB2FE35D2B7",
+      "body_han_characters": 477
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-reserved-beta-E08-p1.md",
+      "sha256": "0702560E6FC0DE093469DBAE85F0CFD22348F08801A8F46C655CD097BD2EE9EA",
+      "body_han_characters": 487
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-reserved-beta-E08-p2.md",
+      "sha256": "A28F8699BE1D93E9FE53D15BA690111E8FEE87D869DD8E44D10E6F31AD76B4DE",
+      "body_han_characters": 513
+    }
+  ],
+  "metadata_evidence": {
+    "path": "build/translation-preparation/paired-v3/reserved-access-observation-final.json",
+    "sha256": "64E914E56409C75AD8B02EF0EAD0326666E8573C750669DAFBD436F11C1155CD"
+  },
+  "literary_quality": "Independent anonymous check pending; no quality or causal gain inferred by this audit."
+}

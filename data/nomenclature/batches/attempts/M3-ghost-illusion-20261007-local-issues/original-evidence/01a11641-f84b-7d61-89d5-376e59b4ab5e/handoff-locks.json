@@ -1,0 +1,288 @@
+{
+  "artifact_type": "independent-chinese-counter-review-handoff",
+  "counter_reviewer_task_id": "01a11641-f84b-7d61-89d5-376e59b4ab5e",
+  "producer_task_id": "01a11632-fe31-7911-8745-c30b5f2dabb2",
+  "identity_evidence": [
+    {
+      "path": "build/cli-construction/m3-ghost-illusion-chinese-local-20261007-ch/job-01/stdout.jsonl",
+      "record": "first line, thread.started",
+      "event": {
+        "type": "thread.started",
+        "thread_id": "01a11632-fe31-7911-8745-c30b5f2dabb2"
+      },
+      "first_line_sha256": "4DC811E7E836DBEF46CB969FAA62494BCE57968BCFE7BE521F50996B9331602C",
+      "matches": true
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-04/stdout.jsonl",
+      "record": "first line, thread.started",
+      "event": {
+        "type": "thread.started",
+        "thread_id": "01a11641-f84b-7d61-89d5-376e59b4ab5e"
+      },
+      "first_line_sha256": "E4FD7B814D79128D952D7D47BE4857F93596D1CE60396708F7DDB9066EC8D83C",
+      "matches": true
+    }
+  ],
+  "model": "gpt-6-astra",
+  "reasoning_effort": "xhigh",
+  "model_claim_basis": "host-requested assignment",
+  "context_policy": "full-context",
+  "stage": "M3",
+  "scope_id": "NOM-003122",
+  "status": "completed-counter-review",
+  "recommendation": "targeted-rework",
+  "accepted": false,
+  "adjudication_performed": false,
+  "formal_writes_applied": false,
+  "frozen": true,
+  "frozen_at": "2026-10-07T12:15:53Z",
+  "path_base": ".",
+  "reviewed_producer_handoff": {
+    "path": "build/cli-construction/m3-ghost-illusion-chinese-local-20261007-ch/job-01/handoff-locks.json",
+    "sha256": "198BD157BA2A8B9A3FA2BB4753592CAEEC3D7201121AF4D7EEB9DAF517CD4AE6"
+  },
+  "reviewed_producer_output_sha256": "F7D42DAFD36DCC6BABE43AFAA0B16DDF6DEB1FA9BF264FBD77AC2077737F2D71",
+  "reviewed_delta_sha256": "6C1C82E11E8F666861FC5EC4FBDB90CE100594F99F57E52AAFAFA48F836015DD",
+  "source_binding": {
+    "critical": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+    "paragraphs": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD",
+    "m2_snapshot": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+    "chinese_projection": "F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C"
+  },
+  "projection_verification": "D82B snapshot binding equals P and predecessor bindings; full projection was not independently recomputed.",
+  "inputs": [
+    {
+      "path": "build/cli-construction/m3-ghost-illusion-chinese-local-20261007-ch/job-01/handoff-locks.json",
+      "sha256": "198BD157BA2A8B9A3FA2BB4753592CAEEC3D7201121AF4D7EEB9DAF517CD4AE6",
+      "bytes": 6075,
+      "read_scope": "full-read-locked-current-P"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F",
+      "bytes": 9177,
+      "read_scope": "full-read"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+      "bytes": 20375172,
+      "read_scope": "31-paragraph-continuous-independent-read-and-full-file-hash"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD",
+      "bytes": 80835297,
+      "read_scope": "31-paragraph-continuous-independent-read-and-full-file-hash"
+    },
+    {
+      "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+      "sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+      "bytes": 1308,
+      "read_scope": "root-binding-read-and-full-file-hash"
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "sha256": "79EAC255A448A7C89413F83FFC1D2EAD75B05B4D21AA9602951AA2F04ED317E6",
+      "bytes": 2236130,
+      "read_scope": "exact-target-complete-rows-read-and-full-file-hash"
+    },
+    {
+      "path": "data/nomenclature/dossiers.tsv",
+      "sha256": "24F8C439675267F21C81D0469A3DC532AE084E93DBD67902D7EF7B24917AF4C9",
+      "bytes": 3302155,
+      "read_scope": "exact-target-complete-rows-read-and-full-file-hash"
+    },
+    {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "sha256": "5AF334BC91D8590EECC456420B7B13BAE9634D3C38D40078108DD3C0478ABC21",
+      "bytes": 8085256,
+      "read_scope": "exact-target-complete-rows-read-and-full-file-hash"
+    },
+    {
+      "path": "data/nomenclature/batches/M2-N1-0157.m2-repair-20260828.producer.json",
+      "sha256": "EDEFFB69BF3A71400A3150421B0B6C4880E3A505F1F12CF2FD4B5F921403CB15",
+      "bytes": 29876,
+      "read_scope": "root-metadata-and-complete-NOM-003122-record-read-and-full-file-hash"
+    },
+    {
+      "path": "data/nomenclature/batches/M2-N1-0157.m2-repair-20260828.counter-review.json",
+      "sha256": "953C59828E2D8F124402B91CEDF07B60C5D56761FDD60DA43BD810D07708146A",
+      "bytes": 27634,
+      "read_scope": "root-metadata-and-complete-NOM-003122-record-read-and-full-file-hash"
+    },
+    {
+      "path": "build/cli-construction/m3-local-final-and-long-resume-20261007-bz/job-03/handoff-locks.json",
+      "sha256": "A54706D15CFACE098A2CD5255BB5C853B21D4B34C3B6C95CCAE94210B64D50A3",
+      "bytes": 7290,
+      "read_scope": "binding-read-and-full-file-hash"
+    },
+    {
+      "path": "build/cli-construction/m3-local-final-and-long-resume-20261007-bz/job-03/local-chinese-needs.md",
+      "sha256": "581F702D9D44150EBC82FEC1645E2E2E52EFA209546345015A1E74B41A65B7AD",
+      "bytes": 2717,
+      "read_scope": "full-read-dependency"
+    },
+    {
+      "path": "build/cli-construction/m3-local-final-and-long-resume-20261007-bz/job-03/producer.md",
+      "sha256": "E48DB7434C5AF790B5633EC12181F5E586BDFA4D5EECBD8E66AC49C627EF6276",
+      "bytes": 12128,
+      "read_scope": "checksum-only-inherited-reference"
+    },
+    {
+      "path": "build/cli-construction/m3-local-final-and-long-resume-20261007-bz/job-03/local-source-evidence.json",
+      "sha256": "83247A2F7A1F58C6695F73866F488D158C5DDC55BEAEE720250207402223CA47",
+      "bytes": 130859,
+      "read_scope": "checksum-only-inherited-reference"
+    },
+    {
+      "path": "build/cli-construction/m3-ghost-illusion-chinese-local-20261007-ch/job-01/producer.md",
+      "sha256": "F7D42DAFD36DCC6BABE43AFAA0B16DDF6DEB1FA9BF264FBD77AC2077737F2D71",
+      "bytes": 5900,
+      "read_scope": "full-read-locked-current-P"
+    },
+    {
+      "path": "build/cli-construction/m3-ghost-illusion-chinese-local-20261007-ch/job-01/precise-delta.json",
+      "sha256": "6C1C82E11E8F666861FC5EC4FBDB90CE100594F99F57E52AAFAFA48F836015DD",
+      "bytes": 7670,
+      "read_scope": "full-read-locked-current-P"
+    },
+    {
+      "path": "build/cli-construction/m3-ghost-illusion-chinese-local-20261007-ch/job-01/source-context.md",
+      "sha256": "440306C4132B60E6F354A5D89E11F3F32A68850C5175E061488168473E6C5B23",
+      "bytes": 7124,
+      "read_scope": "full-read-locked-current-P"
+    },
+    {
+      "path": "build/cli-construction/m3-ghost-illusion-chinese-local-20261007-ch/job-01/limited-qa.json",
+      "sha256": "A591E94D2062DF44C22BA7587EB3056076AD1483274C795CA1CF5CC735804D3E",
+      "bytes": 8591,
+      "read_scope": "full-read-locked-current-P"
+    },
+    {
+      "path": "data/governance/schema.md",
+      "sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
+      "bytes": 7742,
+      "read_scope": "full-read"
+    },
+    {
+      "path": "data/governance/task-receipts.tsv",
+      "sha256": "5DCE6C7B54644F84F6F428B317549E92C8652B0158B233AC29C53A74366C8FC9",
+      "bytes": 1474147,
+      "read_scope": "exact-three-receipt-ID-lookup-only-and-full-file-hash"
+    },
+    {
+      "path": "data/research/sources.tsv",
+      "sha256": "BC698099FC9AED4E8542CE54A0CABEEE89404852DF096FC16C6345489628EBD7",
+      "bytes": 882591,
+      "read_scope": "SRC-LOCAL-CRITICAL-and-SRC-M2-L499A-035-complete-rows-read-and-full-file-hash"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20261004-late-soul.producer.md",
+      "sha256": "1562BEC180FB30232380129B46D6728CB81DADA50E211CFA91C992B9765842E2",
+      "bytes": 25222,
+      "read_scope": "version-H-definition-and-NOM-003122-member-read-and-full-file-hash"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20261004-late-soul.counter-review.md",
+      "sha256": "2F7449B7C56B0B2340414074FC5ED05D2D8B73D3F39D87441637297F8A2C0F5C",
+      "bytes": 32802,
+      "read_scope": "version-H-definition-and-NOM-003122-member-read-and-full-file-hash"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20261004-late-soul.adjudication.md",
+      "sha256": "1B3AC0B327E361945CCF0E8C96FC89FAB57DE3E610B01A9139F59B21033C7F73",
+      "bytes": 5417,
+      "read_scope": "full-read-chain-dependency-not-reaudit-of-74-members"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20261004-middle-positive-three.counter-review.md",
+      "sha256": "C1C3F1072F4EA962F540F50969CB213892DFF870D1301C9DA2A6989C3A19FEB3",
+      "bytes": 51900,
+      "read_scope": "H-source-qualification-access-date-and-adjudication-sections-read-and-full-file-hash"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20261004-middle-positive-three.adjudication.md",
+      "sha256": "6A81C7D032415C16EBE1637239EDE0CB51DD62B4B943A34E2AC96C7230C55353",
+      "bytes": 5993,
+      "read_scope": "H-source-qualification-access-date-and-adjudication-sections-read-and-full-file-hash"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-04/counter-review.md",
+      "sha256": "86B2DDC643B0CB7E7551311855AA7F654110AC1189656A22A29D2453B04BB7B3",
+      "bytes": 9580
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-04/delta-review.json",
+      "sha256": "62105702E20A6BD39FD41CCB1D3463C6CE383A6CAA517C64CCB1FBA9DB534A83",
+      "bytes": 12236
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-04/source-reading.json",
+      "sha256": "341E74173E67FFBCA2724571EF256CF43126C08D2451D8796924E4EAC9AEE74C",
+      "bytes": 18013
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-04/limited-qa.json",
+      "sha256": "C0368999FEE455B41002EBDD5D8288BD00682C7AAC629A6A0E376C5B74E38828",
+      "bytes": 19651
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-04/verify_readonly.py",
+      "sha256": "3DBB3CE0D5944D633A8B6842A6313A36CB852CB7D312DBEAA08CBBEB1B4F023B",
+      "bytes": 10722
+    }
+  ],
+  "actual_independent_read_scope": {
+    "continuous_source_windows": [
+      "SU-001844-P0044—P0057",
+      "SU-001857-P0013—P0029"
+    ],
+    "source_paragraph_count": 31,
+    "all_current_P_outputs_read": true,
+    "exact_old_new_deltas_read": 7,
+    "proposed_m3_fields_reviewed": 6,
+    "current_records": [
+      "NOM-003122",
+      "DOS-006077",
+      "ZHOR-005113",
+      "ZHOR-011502",
+      "SRC-LOCAL-CRITICAL",
+      "SRC-M2-L499A-035"
+    ],
+    "claim_chain_read": "Old M2 P/C complete target records; SOUL74 H and target P/C member, its A; middle H source/qualification/date and A sections.",
+    "inherited_not_revisited": "Dictionary webpage and cited ancient material; old access dates and evidence hierarchy remain unchanged.",
+    "external_visits": 0,
+    "whole_book_literary_reread": false,
+    "old_receipt_limit": "Exact IDs RCP-20260828-0877/0878/0879 absent from read registry version; no legacy reconstruction or M2 reacceptance claim."
+  },
+  "counter_findings": [
+    "F1: Retain the core morphology and local facts, revise bodily-only-looking delimitation so the reported freezing of mind/thought in P0017 is not erased.",
+    "F2: Do not overwrite ZHOR-005113 original accessed_at; record the actual 2026-10-07 local reread separately."
+  ],
+  "qa": {
+    "producer_reference_hashes_checked": 17,
+    "producer_handoff_separately_checked": true,
+    "old_values_matching": 7,
+    "continuous_source_paragraphs_matching_generated_text": 31,
+    "bounded_mechanical_checks_pass": true,
+    "tests_run": false,
+    "project_acceptance_validation_run": false,
+    "reproduction": "python -B verify_readonly.py prints read-only checks; stdout reports current state and does not overwrite frozen files."
+  },
+  "scope_limits": [
+    "No source repair",
+    "No kind/owner/identity change",
+    "No new formal ID",
+    "No English design or approval",
+    "No external historical claim",
+    "No formal receipt or A signature",
+    "No automatic acceptance",
+    "No M4/TP5 or translation"
+  ],
+  "handoff_rule": "A distinct qualified real adjudicator must inspect these locked P/C bytes and explicitly dispose of the findings. Revised P bytes require a separate locked successor and the applicable real review chain; this C does not pre-approve them.",
+  "lock_note": "All authored outputs are listed above. This handoff does not self-hash. Host-maintained prompt/request/stdout/stderr/result and tmp files are excluded; only the immutable first identity events are recorded. No output edits after this lock."
+}

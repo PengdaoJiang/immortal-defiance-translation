@@ -1,0 +1,541 @@
+{
+  "batch_id": "B051",
+  "stage": "固定普通先行，候选接触前",
+  "status": "frozen_source_first_observations_only",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "root_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "identity_evidence": {
+    "rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "session_meta_ordinal": 1,
+    "turn_context": {
+      "ordinal": 2101,
+      "timestamp": "2026-10-03T03:35:00.999Z",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "turn_id": "private-call-6cae9958cf9d535d7b"
+    }
+  },
+  "frozen_at_utc": "2026-10-03T03:42:54Z",
+  "time_quality": "公开UTC时钟取样后独占新建；非亚秒实际落盘精确时间",
+  "fixed_read_order": [
+    1601,
+    1616,
+    1632
+  ],
+  "all_unselected_text_in_three_windows_read": true,
+  "no_sources_reselected_after_exposure_or_future_overlap": true,
+  "overall_batch_metadata": {
+    "range": [
+      1601,
+      1632
+    ],
+    "paragraphs": 1732,
+    "body_characters": 97989,
+    "last_paragraph": "SU-001632-P0048",
+    "source": "根任务分派范围；不冒称本任务已完整亲读该32源"
+  },
+  "inputs": [
+    {
+      "role": "baseline",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "role": "critical",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "reader_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest_receive_rules",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "workspace_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    }
+  ],
+  "prior_exposure": {
+    "previous_tasks": [
+      "B027常规",
+      "B023-C11缺读补核",
+      "B025/B028/B031新增补核",
+      "B032常规",
+      "B037新增补核",
+      "B040/B042常规",
+      "B043新增补核",
+      "B047常规"
+    ],
+    "description": "保有王林、李慕婉、天逆、古神／本源、命兽及人物称呼等旧跨批上下文，不称全新书内上下文，不继承他人盲读。",
+    "identifiable_prior_actual_anchors_in_B051": [],
+    "public_check_chunk": "f9edf8",
+    "check_limitation": "仅从本任务可解析的实际工具源文输出查旧曝光；不是全书记忆清零证明，不读取其他人的稿／日志。",
+    "old_locked_files": [
+      {
+        "path": "./docs/research/translation-preparation/tp3-b047-blind.md",
+        "sha256": "AE72C026B7699D488C28534EF7FC67015EA1C31210C2E323192912BBA2B5602E"
+      },
+      {
+        "path": "./build/translation-preparation/tp3-v3/b047-blind.json",
+        "sha256": "F2B090894D810A7CAA6FC909B207DDF40183E682C412EA85AC0639FDFA167F9F"
+      },
+      {
+        "role": "post_blind_B043_additions_md",
+        "path": "./docs/research/translation-preparation/tp3-b043-additions-check.md",
+        "sha256": "65126F7C6E6F0D631F2A29B7077B435263C717ABFF3C08B8EAE36E0578D69244"
+      },
+      {
+        "role": "post_blind_B043_additions_json",
+        "path": "./build/translation-preparation/tp3-v3/b043-additions-check.json",
+        "sha256": "C50C7128276596708D1A18FDCB9A58B9A2F9781C039C675588EC20D47C0E6CAA"
+      },
+      {
+        "role": "old_B047_check_md",
+        "path": "./docs/research/translation-preparation/tp3-b047-check.md",
+        "sha256": "66EE30A7BCABF0041981C1E577BD8593AAAE91F87F93565636D7468DC5F0FABB"
+      },
+      {
+        "role": "old_B047_check_json",
+        "path": "./build/translation-preparation/tp3-v3/b047-check.json",
+        "sha256": "D59BA8F7398C387C88EEF4F5851816E5D012E0172ECD7CA8ED6EB867A90428DA"
+      }
+    ]
+  },
+  "candidate_contact": {
+    "B051_production_or_log_opened": false,
+    "B051_root_judgments_or_other_review_answers_read": false,
+    "basis": "本任务实际动作仅只读准则版本、三个固定源、自己的公开运行凭据与旧锁哈希；尚未收到精确初选接稿输入"
+  },
+  "observations": [
+    {
+      "id": "O1",
+      "anchors": [
+        "SU-001601-P0002",
+        "SU-001601-P0005",
+        "SU-001601-P0020",
+        "SU-001601-P0033",
+        "SU-001601-P0045",
+        "SU-001601-P0046",
+        "SU-001601-P0057",
+        "SU-001601-P0064",
+        "SU-001601-P0065",
+        "SU-001601-P0069"
+      ],
+      "fact_observation": "本窗分别写王林梦中旧人生／回忆、眼下此梦中的凡人暮年与梦外战争。李慕婉当前老妇容颜明确由法术神通造成，与王林一同老去的心意不可写成两人同样自然衰老。P0064旁白说此梦由王林神通借道果所致，梦中几十年与梦外时间一样；清水化作王林坐镇属于随后梦外战争叙述，不是梦中眼前李慕婉场景。",
+      "use_hypothesis": "若准备梦段与现实段文字，保叙述层、术致外貌与自然寿限、梦内外同流时点，勿据重逢场景宣称现实复活已成；本窗未重建入梦全史。"
+    },
+    {
+      "id": "O2",
+      "anchors": [
+        "SU-001601-P0006",
+        "SU-001601-P0007",
+        "SU-001601-P0008",
+        "SU-001601-P0009",
+        "SU-001601-P0010",
+        "SU-001601-P0015",
+        "SU-001601-P0016",
+        "SU-001601-P0019",
+        "SU-001601-P0024",
+        "SU-001601-P0061",
+        "SU-001601-P0062"
+      ],
+      "fact_observation": "抢回来一语是王林记起抱尸仰天呐喊的声音，在脑海回荡，不是本刻李慕婉发话。直至天荒由李慕婉当前轻声喃喃反复说，三次一遍并不点定只说三遍，紧接她说不清多少遍。斩断二问为王林轻轻自问；P0015未引号的一生寻找她不另配公开声音。缘起性空／此为因果是王林对修士说的判断；最后与自己约会之他一定会来也是王林话，不提前写成赴约已发生。",
+      "use_hypothesis": "声源、回忆／当前、重复节奏与许诺强度均可由当地查读保持；若另取缘起性空作文化词族研究，应保存四字词界与人物解释，不凭此断为完整宗教教义或直接借典。"
+    },
+    {
+      "id": "O3",
+      "anchors": [
+        "SU-001616-P0013",
+        "SU-001616-P0014",
+        "SU-001616-P0015",
+        "SU-001616-P0016",
+        "SU-001616-P0017",
+        "SU-001616-P0018",
+        "SU-001616-P0038",
+        "SU-001616-P0039",
+        "SU-001616-P0040",
+        "SU-001616-P0041",
+        "SU-001616-P0042",
+        "SU-001616-P0043"
+      ],
+      "fact_observation": "旁白于P0016明确王林此刻真正进入第三步空灵中期；不能因旧段称大能、对抗大能而回填此前已进第三步。当前三竖痕位置中因果、左生死、右真假，杀戮本源入魂；右手心是此前轰开的第六门万空骨门图腾。战老鬼手心同门由旁白确认，难道他就是第三个仍是战老鬼提问，不等于第三个身份已被旁白证实。",
+      "use_hypothesis": "保持本源称名、位置、当前境界与第六门／第三个人两种数量所指，不补全此前门序或人物身份网络。"
+    },
+    {
+      "id": "O4",
+      "anchors": [
+        "SU-001616-P0008",
+        "SU-001616-P0009",
+        "SU-001616-P0010",
+        "SU-001616-P0011",
+        "SU-001616-P0012"
+      ],
+      "fact_observation": "空门之力先使护腕碎片恢复，王林随后取残破十亿尊魂幡修复。P0011说明早年获赠遁天且分出一部分留十三，眼下手中只有残破之物；这里修复当前持有部分，不叙述十三所持也收回合并。十亿尊魂幡是称名，本窗没有点数现存十亿魂。",
+      "use_hypothesis": "器物称名与数量、修复受事最小区分；不扩幡的完整分持或效果史，普通邻文已足。"
+    },
+    {
+      "id": "O5",
+      "anchors": [
+        "SU-001616-P0001",
+        "SU-001616-P0004",
+        "SU-001616-P0005",
+        "SU-001616-P0006",
+        "SU-001616-P0007",
+        "SU-001616-P0024",
+        "SU-001616-P0025",
+        "SU-001616-P0035",
+        "SU-001616-P0046",
+        "SU-001616-P0048",
+        "SU-001616-P0049",
+        "SU-001616-P0050",
+        "SU-001616-P0051",
+        "SU-001616-P0054",
+        "SU-001616-P0055"
+      ],
+      "fact_observation": "意志收回时王林耳边沧桑声说万物皆吾所化；本窗没有实名此声音，不配王林独白或凭后知添名。逆修降劫在此先由司徒南疑问、南云子援传闻与曾见解释，若过则巩固为条件语，P0035又写似自语似对众人。掌尊在无人殿内喃喃／低咆主子及弓箭血脉，也定是是他带强断定的说法；天运子身份由后句旁白明确，其大计开始是人物意图陈述，不是大计已完成。",
+      "use_hypothesis": "保未实名局部声源、人物所知／猜断、条件与意图，避免把这些跨场声句当同一公开传音或全知旁白；不追主子身份全史。"
+    },
+    {
+      "id": "O6",
+      "anchors": [
+        "SU-001632-P0008",
+        "SU-001632-P0009",
+        "SU-001632-P0010",
+        "SU-001632-P0011",
+        "SU-001632-P0015",
+        "SU-001632-P0032",
+        "SU-001632-P0036",
+        "SU-001632-P0044",
+        "SU-001632-P0045",
+        "SU-001632-P0046",
+        "SU-001632-P0047"
+      ],
+      "fact_observation": "白虎老者提出接下三式才有资格详谈；本窗点名第一式虎啸山河，不能把随后的数百上千刀次数直接记为三式已完成。其言语回音听来仿佛无数人怒吼，是一人发话的放大；白虎虚影随后实际张口吼。王林还礼则写王林、道古头颅、古之三族虚影均开口咆哮，有具体并发声源，不能全折成一人回声，也不借旧古墓之吼补此时外来神念代吼。",
+      "use_hypothesis": "声音的源、回音／实写多源与计数所指，尽量保两场吼声的不同组织方式；资格条件仍为老者提出。"
+    },
+    {
+      "id": "O7",
+      "anchors": [
+        "SU-001632-P0018",
+        "SU-001632-P0019",
+        "SU-001632-P0022",
+        "SU-001632-P0023",
+        "SU-001632-P0024",
+        "SU-001632-P0025",
+        "SU-001632-P0026",
+        "SU-001632-P0027",
+        "SU-001632-P0028",
+        "SU-001632-P0029",
+        "SU-001632-P0033",
+        "SU-001632-P0034",
+        "SU-001632-P0035",
+        "SU-001632-P0036"
+      ],
+      "fact_observation": "王林闭目以真假本源认外界为假，P0023明确其心中所思虚假并非真正；头发衣衫平缓，外部狂风虎吼却实际更烈。开天之刀穿身而王林无伤，仿若斩虚影是外观比喻，不另造替身或写他肉身已被斩碎。虚之本源类别由旁白说明；仙尊七法则的历史解释在P0035白虎老者惊呼中，不转作此窗独立核实的全知史实。",
+      "use_hypothesis": "保由心认假／外部实在、穿身／无伤以及虚之本源词类，避免把虚处理成天地攻击已经消失；不展开法则全史。"
+    },
+    {
+      "id": "O8",
+      "anchors": [
+        "SU-001632-P0001",
+        "SU-001632-P0005",
+        "SU-001632-P0006",
+        "SU-001632-P0038",
+        "SU-001632-P0039",
+        "SU-001632-P0040",
+        "SU-001632-P0041",
+        "SU-001632-P0042",
+        "SU-001632-P0043",
+        "SU-001632-P0048"
+      ],
+      "fact_observation": "白虎老者仅能发挥空玄初期来自疗伤功法与当前关键期，不是旁白裁他的永久修为等级；蝼修、因自己恐惧而怒在他视角里。王林拍胸扣指拽出白芒并捏碎，老者吐血后退；因果、两道虚之本源为老者惊呼，本段没说抽走其全魂或杀死。最终白虎虚影与老者融合，远望只见白虎咆哮后退，动作承接同一老者，不添被替换的新兽。",
+      "use_hypothesis": "主受、光芒与元神类别、当前可发挥程度、伤退与死亡区别，就充分邻段处理，不建境界排名或兽体来历档案。"
+    }
+  ],
+  "ordinary_unselected_range_note": [
+    {
+      "source": "SU-001601-P0001—P0071",
+      "note": "完整读了琴音相伴、山谷家园、季节流逝、梦末行路及转入梦外战争的全部正文；未把感情重要性自动变为人物生平／复活史卡。普通取用保当地声音和时点。"
+    },
+    {
+      "source": "SU-001616-P0001—P0059",
+      "note": "完整读了意志收回、修复器物、当前第三步与本源痕、护法退避、天劫及战老鬼／掌尊／天运子的跨场叙述；未制作实力表或前后人物身份网络。"
+    },
+    {
+      "source": "SU-001632-P0001—P0048",
+      "note": "完整读了老者视角、虎啸天地、闭目真假本源、刀穿身、抽芒受伤及还礼吼声与白虎融合；不把战斗重要性当选卡理由，不制作神通全效果史。"
+    }
+  ],
+  "observations_not_candidate_count": 8,
+  "observations_status": "自然语言事实与取用假设分列；不等于8个已接受候选，无TP4收益实测",
+  "actual_displays": [
+    {
+      "chunk_id": "f847be",
+      "public_output_ordinal": 2110,
+      "timestamp": "2026-10-03T03:35:14.404Z",
+      "range": [
+        "SU-001601-P0001",
+        "SU-001601-P0071"
+      ],
+      "paragraphs": 71,
+      "body_characters": 3220,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "chunk_id": "86e67e",
+      "public_output_ordinal": 2117,
+      "timestamp": "2026-10-03T03:35:47.405Z",
+      "range": [
+        "SU-001616-P0001",
+        "SU-001616-P0059"
+      ],
+      "paragraphs": 59,
+      "body_characters": 3274,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "chunk_id": "3d85fc",
+      "public_output_ordinal": 2124,
+      "timestamp": "2026-10-03T03:35:53.386Z",
+      "range": [
+        "SU-001632-P0001",
+        "SU-001632-P0048"
+      ],
+      "paragraphs": 48,
+      "body_characters": 3093,
+      "complete_actual_display_matches_registry": true
+    }
+  ],
+  "cost": {
+    "fixed_source_calls": 3,
+    "fixed_paragraphs": 178,
+    "fixed_characters": 9587,
+    "extra_source_calls": 0,
+    "repeat_source_calls": 0,
+    "recovery_source_calls": 0,
+    "query_calls": 0,
+    "failed_source_calls": 0
+  },
+  "quoted_anchors": [
+    {
+      "anchor": "SU-001601-P0008",
+      "quote": "它从梦中来"
+    },
+    {
+      "anchor": "SU-001601-P0009",
+      "quote": "说着一遍，一遍，一遍"
+    },
+    {
+      "anchor": "SU-001601-P0010",
+      "quote": "她说不清自己说了多少遍"
+    },
+    {
+      "anchor": "SU-001601-P0019",
+      "quote": "缘起性空，此为因果"
+    },
+    {
+      "anchor": "SU-001601-P0046",
+      "quote": "这是李慕婉以法术神通造成"
+    },
+    {
+      "anchor": "SU-001601-P0064",
+      "quote": "梦中的几十年，与梦外的时间一样"
+    },
+    {
+      "anchor": "SU-001616-P0010",
+      "quote": "十亿尊魂幡"
+    },
+    {
+      "anchor": "SU-001616-P0011",
+      "quote": "在手中的，只有这残破之物"
+    },
+    {
+      "anchor": "SU-001616-P0014",
+      "quote": "中为因果，左为生死，右为真假"
+    },
+    {
+      "anchor": "SU-001616-P0016",
+      "quote": "真正的踏入到了第三步空灵中期"
+    },
+    {
+      "anchor": "SU-001616-P0043",
+      "quote": "难道他，就是第三个么"
+    },
+    {
+      "anchor": "SU-001616-P0035",
+      "quote": "似自语，又似对司徒等人去说"
+    },
+    {
+      "anchor": "SU-001616-P0050",
+      "quote": "也定是主子以血脉"
+    },
+    {
+      "anchor": "SU-001632-P0001",
+      "quote": "此刻能发挥出来的，只有空玄初期的程度"
+    },
+    {
+      "anchor": "SU-001632-P0009",
+      "quote": "仿佛并非是这老者一人在咆哮"
+    },
+    {
+      "anchor": "SU-001632-P0023",
+      "quote": "所想的虚假，并非真正"
+    },
+    {
+      "anchor": "SU-001632-P0028",
+      "quote": "可实际上，那狂风的呼啸"
+    },
+    {
+      "anchor": "SU-001632-P0034",
+      "quote": "没有丝毫的伤痕"
+    },
+    {
+      "anchor": "SU-001632-P0046",
+      "quote": "古神、古魔、古妖虚影"
+    },
+    {
+      "anchor": "SU-001632-P0048",
+      "quote": "与那老者融合在一起"
+    }
+  ],
+  "self_audit": {
+    "kind": "自身机械自检，不是独立文学复审，数据库／计数不能代替实际亲读",
+    "all_three_complete_actual_displays_match_registry": true,
+    "fixed_read_order_confirmed_by_public_output_ordinals": true,
+    "quotes_checked": 20,
+    "quote_failed": [],
+    "anchors_checked": 87,
+    "anchors_not_displayed": [],
+    "bindings": [
+      {
+        "path": "./仙逆.txt",
+        "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+        "pass": true
+      },
+      {
+        "path": "./build/zh-critical.txt",
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "pass": true
+      },
+      {
+        "path": "[historical staging path omitted]",
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "pass": true
+      },
+      {
+        "path": "[historical staging path omitted]",
+        "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/criteria-v3.md",
+        "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+        "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+        "pass": true
+      },
+      {
+        "path": "./scripts/research/translation-preparation/source_read.py",
+        "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+        "pass": true
+      },
+      {
+        "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+        "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+        "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+        "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52",
+        "pass": true
+      },
+      {
+        "path": "./AGENTS.md",
+        "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-b047-blind.md",
+        "sha256": "AE72C026B7699D488C28534EF7FC67015EA1C31210C2E323192912BBA2B5602E",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-v3/b047-blind.json",
+        "sha256": "F2B090894D810A7CAA6FC909B207DDF40183E682C412EA85AC0639FDFA167F9F",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-b043-additions-check.md",
+        "sha256": "65126F7C6E6F0D631F2A29B7077B435263C717ABFF3C08B8EAE36E0578D69244",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-v3/b043-additions-check.json",
+        "sha256": "C50C7128276596708D1A18FDCB9A58B9A2F9781C039C675588EC20D47C0E6CAA",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-b047-check.md",
+        "sha256": "66EE30A7BCABF0041981C1E577BD8593AAAE91F87F93565636D7468DC5F0FABB",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-v3/b047-check.json",
+        "sha256": "D59BA8F7398C387C88EEF4F5851816E5D012E0172ECD7CA8ED6EB867A90428DA",
+        "pass": true
+      }
+    ],
+    "old_locked_bytes_preserved": true
+  },
+  "report": {
+    "path": "docs/research/translation-preparation/tp3-b051-blind.md",
+    "sha256": "C0C558990F7D33178D98D79B290BD62FEC815F44F817AC7526A2FF50B3179145"
+  },
+  "safe_stop": "冻结后只候B051精确初选输入；不自行续批、不读候选、不改旧锁、不加代码配置／架构、不恢复施工／TP5／English"
+}

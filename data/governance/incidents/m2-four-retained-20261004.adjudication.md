@@ -1,0 +1,15 @@
+# 四项有限文化背景补挂裁定
+
+2026-10-04。A为01a0b8cd-4168-7bb2-a7fd-afa33b150d85，当前P为01a1052f-682d-7c23-bc78-dd369746dbf1，C为01a10558-5c1f-7841-be0f-f818370bb5fd；真实host均已核，三任务不同。本A已读P交接、四条新增claim全文、C完整反审、差分与验证范围，核C交付全部锁并运行只读verify。采用P的确切四项恢复及C完整限界，不采用原198包装的四项no-additional误挂；其余194组和原120正向采用不重新审理。
+
+P目录build/cli-construction/resume-m2-four-retained-and-m3-list-20261004-i/job-01：handoff锁AA8AB347A9405C467AC31EECEC80EFF3A8A1F0BBAAF8CE469BB7A58D26ECEC4D；origins锁961F6FF6DAB15F7C3D2D5191E257858E377342EC4BB41F853BF7BFC70755904C；sources锁0995B31B2499BA22446B79EE8A0287A584F38A2DFF0FD4F9306B7D6A01AF191A；fragment锁96359817EEDE422FA99076265CB09E04EA5DCC837EEECBEAE71139F9B2C62D04。C目录build/cli-construction/resume-m2-four-retained-counter-20261004-j/job-01：counter-review锁918FAA7F0494C3723C77E6457D00564E24B62909A8B56E25E49660029C9FF1DE；field-diff锁9EEDE6725B4C17DD8631D7F3077DF414ABEB27D884B6431DF02BA1D3BBF8E69B；verification锁DC4F50FB139C675E66572F30022F8DF0858D8D9E2BB63C39F988CA0484F3B4FA。C无替换载荷，实际采用上述锁定P三件。
+
+- 459大罗星及640名震罗天：采用16892／16893和EXT01的有限构件语域。资料在醮仪释名中联系罗天／大罗天，不支持一切语境恒同，不把小说星体／星域变成天界、醮仪对象或物理震击。当地归返设想、卷题、称名与旧生命周期限制保留；不据此扩查星体史。
+- 3191蓬莱乱法：采用16894的蓬莱神山名形背景，不解释赛事制度或乱法机制。原访问仅取到辞书检索释义及带省略号的史记摘引，未读全篇校本；本P/C/A均未重新访网，不提升资格。
+- 1309昆鹏：采用16895的大鹏辞书所支持“鹏”构件回声。不能校昆为鲲，不能判鲲化鹏、神禽／金翅身份、姓名结构、得名因果或作者动机。现有总辞书来源登记日与精确40573词条的2026-10-03原访问日分层，不重写正式source或另造重复行。
+
+四项只把mode恢复reuse、补required_claim_ids和明确rationale及原有真实继承链。原133claim字段及字节前缀、74source整文件、其余194组字段与原JSON对象切片均不变；四新claim保16892—16895真实分配。四组中文解释、限界、定位和身份类别未变，不让旧任务签本次编号／未来合并稿。C实际checked仅四项，机械比对194不冒充新文学通读。
+
+只读复现两个C载体逐字节相同。P夹具198局部仍valid=false，原10个其他称名member错误before/after完全相同，四目标无新增错，不能称局部通过。根全池-l已3765覆盖，其实际姓名与最终PROJECT另核；C/P中的旧根进度只作历史时点，不当当前缺额或再派工依据。
+
+本裁定解除原m2-four198-payload-20261004.adjudication.md对这四挂接的暂不采用，其余原裁保留。将完整替换198载荷代替原198片段，不能追加成重复输入；只有四组增加本P/C/A证据，其余194不冒署本C。正式表、receipt、底本、patch和阶段状态仍未晋升；M2需最终独立PROJECT及受控装配，M3尚未启动。

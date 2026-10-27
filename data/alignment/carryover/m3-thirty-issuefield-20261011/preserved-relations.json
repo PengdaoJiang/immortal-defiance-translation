@@ -1,0 +1,262 @@
+{
+  "scope_id": "SU-001103",
+  "issues": [
+    {
+      "issue_id": "ISSUE-TITLE-0001",
+      "severity": "medium",
+      "category": "missing-title",
+      "status": "detected",
+      "source_location": "chapters 109,111-116,537,763-764,1117; second 1373; second 1389",
+      "observed": "十三个物理章头无题",
+      "proposal": "在全文内部对齐中核查语篇与编号；未裁定前保留空题",
+      "confidence": "medium",
+      "evidence_or_next_action": "Corpus-wide local heading audit",
+      "notes": "Do not generate titles."
+    },
+    {
+      "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-06",
+      "severity": "medium",
+      "category": "wrong-character",
+      "status": "approved",
+      "source_location": "68937",
+      "observed": "　　周佚的苦涩，落在青霖的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+      "proposal": "　　周佚的苦涩，落在青霜的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+      "confidence": "high",
+      "evidence_or_next_action": "本段痛楚承接青霜与周佚的对话；青霖另在随后出场，保人物当下感受而不解释记忆机制。 完整裁定：data/nomenclature/batches/attempts/M3-persons-20261007-chinese-local-final/adjudication.md",
+      "notes": "SU-001103-P0001；既有源字A已裁，本次为M1后继候选；approved仅目标表示，待本次真实C/A及根受控安装。"
+    },
+    {
+      "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-07",
+      "severity": "medium",
+      "category": "wrong-character",
+      "status": "approved",
+      "source_location": "68962",
+      "observed": "　　“通通融入进来！”随着青霜的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+      "proposal": "　　“通通融入进来！”随着青霖的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+      "confidence": "high",
+      "evidence_or_next_action": "只将发令者改为已融入王林的青霖；被命令融入的青霜姓名保持原字。 完整裁定：data/nomenclature/batches/attempts/M3-persons-20261007-chinese-local-final/adjudication.md",
+      "notes": "SU-001103-P0026；既有源字A已裁，本次为M1后继候选；approved仅目标表示，待本次真实C/A及根受控安装。"
+    }
+  ],
+  "issue_scopes": [
+    {
+      "issue_id": "ISSUE-TITLE-0001",
+      "scope_id": "SU-001103",
+      "relation": "unresolved-source-condition",
+      "notes": "本地第1117章题头无题。"
+    },
+    {
+      "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-06",
+      "scope_id": "SU-001103",
+      "relation": "repair-applied",
+      "notes": "SU-001103-P0001，底本L68937：霖→霜；仅本锚，候选未安装；完整理由见data/alignment/carryover/m3-thirty-20261011/inheritance.md。"
+    },
+    {
+      "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-07",
+      "scope_id": "SU-001103",
+      "relation": "repair-applied",
+      "notes": "SU-001103-P0026，底本L68962：霜→霖；仅本锚，候选未安装；完整理由见data/alignment/carryover/m3-thirty-20261011/inheritance.md。"
+    }
+  ],
+  "candidate_patches": [
+    {
+      "patch_id": "PATCH-M3-PERSONS-ZH-20261007-BT-06",
+      "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-06",
+      "status": "approved",
+      "kind": "replace_line",
+      "source_line": 68937,
+      "expected": "　　周佚的苦涩，落在青霖的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+      "replacement": [
+        "　　周佚的苦涩，落在青霜的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。"
+      ],
+      "reason": "本段痛楚承接青霜与周佚的对话；青霖另在随后出场，保人物当下感受而不解释记忆机制。"
+    },
+    {
+      "patch_id": "PATCH-M3-PERSONS-ZH-20261007-BT-07",
+      "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-07",
+      "status": "approved",
+      "kind": "replace_line",
+      "source_line": 68962,
+      "expected": "　　“通通融入进来！”随着青霜的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+      "replacement": [
+        "　　“通通融入进来！”随着青霖的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。"
+      ],
+      "reason": "只将发令者改为已融入王林的青霖；被命令融入的青霜姓名保持原字。"
+    }
+  ],
+  "source_patch_lineage": [
+    {
+      "package": "persons",
+      "patch_id": "PATCH-M3-PERSONS-ZH-20261007-BT-06",
+      "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-06",
+      "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "baseline_source_line": 68937,
+      "stable_source_unit_id": "SU-001103",
+      "stable_paragraph_id": "SU-001103-P0001",
+      "expected_occurrences": 1,
+      "full_baseline_line": "　　周佚的苦涩，落在青霖的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+      "full_baseline_line_sha256_utf8_without_eol": "A7EB23C1C0177912C932BD783AF47E353D4D3C2A5436CDE092D0FE521BA2EC07",
+      "old_critical_line": "　　周佚的苦涩，落在青霖的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+      "old_critical_line_sha256_utf8_without_eol": "A7EB23C1C0177912C932BD783AF47E353D4D3C2A5436CDE092D0FE521BA2EC07",
+      "new_critical_line": "　　周佚的苦涩，落在青霜的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+      "new_critical_line_sha256_utf8_without_eol": "AF7A70AECCEED1A0F858F440E1AA0D32A09E71DE56E7CDC42654532753EF0B0A",
+      "old_paragraph_sha256": "A7EB23C1C0177912C932BD783AF47E353D4D3C2A5436CDE092D0FE521BA2EC07",
+      "new_paragraph_sha256": "AF7A70AECCEED1A0F858F440E1AA0D32A09E71DE56E7CDC42654532753EF0B0A",
+      "old_source_unit_critical_sha256": "B8CF3B6A5C61166D1B19530F7CF7FB0D95C52E084CE711FF4502834C30E3DD68",
+      "new_source_unit_critical_sha256": "637E3F4D42062D85726B3FB51FF2875ABE19C91C3520B06A357285D9ECBA5F60",
+      "candidate_patch_record": {
+        "patch_id": "PATCH-M3-PERSONS-ZH-20261007-BT-06",
+        "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-06",
+        "status": "approved",
+        "kind": "replace_line",
+        "source_line": 68937,
+        "expected": "　　周佚的苦涩，落在青霖的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+        "replacement": [
+          "　　周佚的苦涩，落在青霜的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。"
+        ],
+        "reason": "本段痛楚承接青霜与周佚的对话；青霖另在随后出场，保人物当下感受而不解释记忆机制。"
+      },
+      "original_producer_proposal_record": {
+        "patch_id": "PATCH-M3-PERSONS-ZH-20261007-BT-06",
+        "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-06",
+        "status": "proposed",
+        "kind": "replace_line",
+        "source_line": 68937,
+        "expected": "　　周佚的苦涩，落在青霖的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+        "replacement": [
+          "　　周佚的苦涩，落在青霜的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。"
+        ],
+        "reason": "她的痛楚接青霜与周佚的对话；青霖另于P9-P12出现。"
+      },
+      "adjudicated_reason_used": "本段痛楚承接青霜与周佚的对话；青霖另在随后出场，保人物当下感受而不解释记忆机制。",
+      "producer_task_id": "01a115c7-af16-7ce0-b046-33cf272f36c6",
+      "counter_task_id": "01a115e5-73f0-76d3-87d2-8068531631d8",
+      "adjudicator_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "proposal_path": "build/cli-construction/m3-persons-chinese-local-producer-20261007-bt/job-01/patches.proposed.json",
+      "proposal_sha256": "3EE1199AD1969A0623CD4E3B337EE5ABF083D176D23E685B0724150F2A43E393",
+      "anchor_path": "build/cli-construction/m3-persons-chinese-local-producer-20261007-bt/job-01/patch-anchors.json",
+      "anchor_sha256": "358790A92E5121E5819ED706A38CEE9CB9593D0577AEBA54023109606B0749EA",
+      "counter_review_path": "data/nomenclature/batches/attempts/M3-persons-20261007-chinese-local-final/counter-review.md",
+      "counter_review_sha256": "588A5850D8041AD7EB3CAB5E32AEA943C645AD48E7BA5EA6720533F9983E9DD1",
+      "adjudication_path": "data/nomenclature/batches/attempts/M3-persons-20261007-chinese-local-final/adjudication.md",
+      "adjudication_sha256": "225ED5EB75A36AB500DDCE0CAFF199893589EFC2E0B28E0BEE22C8ED51E227E1",
+      "p_anchor_record": {
+        "point": 6,
+        "paragraph_id": "SU-001103-P0001",
+        "source_line": 68937,
+        "disposition": "局部纠正提案",
+        "patch_id": "PATCH-M3-PERSONS-ZH-20261007-BT-06",
+        "baseline_full_line": "　　周佚的苦涩，落在青霖的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+        "current_critical_full_line": "　　周佚的苦涩，落在青霖的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+        "proposed_full_line": "　　周佚的苦涩，落在青霜的眼中，她自己也不知为何，起了一丝丝的痛楚，但很快，这莫名的痛楚就被她压下，再不去看周佚一眼。",
+        "baseline_line_sha256_utf8_without_eol": "A7EB23C1C0177912C932BD783AF47E353D4D3C2A5436CDE092D0FE521BA2EC07",
+        "current_critical_paragraph_sha256": "A7EB23C1C0177912C932BD783AF47E353D4D3C2A5436CDE092D0FE521BA2EC07",
+        "proposed_line_sha256_utf8_without_eol": "AF7A70AECCEED1A0F858F440E1AA0D32A09E71DE56E7CDC42654532753EF0B0A",
+        "edit": {
+          "old": "霖",
+          "new": "霜",
+          "old_start_0based": 11,
+          "old_end_exclusive": 12,
+          "new_start_0based": 11,
+          "new_end_exclusive": 12,
+          "old_start_1based": 12,
+          "old_end_inclusive_1based": 12,
+          "baseline_utf8_byte_start": 33,
+          "baseline_utf8_byte_end_exclusive": 36
+        },
+        "existing_line_patches": [],
+        "current_paragraph_patch_ids": [],
+        "composite_source_line": false
+      },
+      "candidate_activation": "approved status is local to this candidate materialization",
+      "formal_installation": false
+    },
+    {
+      "package": "persons",
+      "patch_id": "PATCH-M3-PERSONS-ZH-20261007-BT-07",
+      "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-07",
+      "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "baseline_source_line": 68962,
+      "stable_source_unit_id": "SU-001103",
+      "stable_paragraph_id": "SU-001103-P0026",
+      "expected_occurrences": 1,
+      "full_baseline_line": "　　“通通融入进来！”随着青霜的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+      "full_baseline_line_sha256_utf8_without_eol": "9B4403839DBFE08915337CC6E830B2C6F5E5459FA4296706A560C077BDD435EB",
+      "old_critical_line": "　　“通通融入进来！”随着青霜的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+      "old_critical_line_sha256_utf8_without_eol": "9B4403839DBFE08915337CC6E830B2C6F5E5459FA4296706A560C077BDD435EB",
+      "new_critical_line": "　　“通通融入进来！”随着青霖的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+      "new_critical_line_sha256_utf8_without_eol": "688A2CDC5D222B1C659934729B3CB410FB2CA7AA18E752F00E7449E8F5B3E178",
+      "old_paragraph_sha256": "9B4403839DBFE08915337CC6E830B2C6F5E5459FA4296706A560C077BDD435EB",
+      "new_paragraph_sha256": "688A2CDC5D222B1C659934729B3CB410FB2CA7AA18E752F00E7449E8F5B3E178",
+      "old_source_unit_critical_sha256": "B8CF3B6A5C61166D1B19530F7CF7FB0D95C52E084CE711FF4502834C30E3DD68",
+      "new_source_unit_critical_sha256": "637E3F4D42062D85726B3FB51FF2875ABE19C91C3520B06A357285D9ECBA5F60",
+      "candidate_patch_record": {
+        "patch_id": "PATCH-M3-PERSONS-ZH-20261007-BT-07",
+        "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-07",
+        "status": "approved",
+        "kind": "replace_line",
+        "source_line": 68962,
+        "expected": "　　“通通融入进来！”随着青霜的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+        "replacement": [
+          "　　“通通融入进来！”随着青霖的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。"
+        ],
+        "reason": "只将发令者改为已融入王林的青霖；被命令融入的青霜姓名保持原字。"
+      },
+      "original_producer_proposal_record": {
+        "patch_id": "PATCH-M3-PERSONS-ZH-20261007-BT-07",
+        "issue_id": "ISSUE-M3-PERSONS-ZH-20261007-BT-07",
+        "status": "proposed",
+        "kind": "replace_line",
+        "source_line": 68962,
+        "expected": "　　“通通融入进来！”随着青霜的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+        "replacement": [
+          "　　“通通融入进来！”随着青霖的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。"
+        ],
+        "reason": "发令者为已融入王林的青霖；被命令融入的青霜姓名保留。"
+      },
+      "adjudicated_reason_used": "只将发令者改为已融入王林的青霖；被命令融入的青霜姓名保持原字。",
+      "producer_task_id": "01a115c7-af16-7ce0-b046-33cf272f36c6",
+      "counter_task_id": "01a115e5-73f0-76d3-87d2-8068531631d8",
+      "adjudicator_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "proposal_path": "build/cli-construction/m3-persons-chinese-local-producer-20261007-bt/job-01/patches.proposed.json",
+      "proposal_sha256": "3EE1199AD1969A0623CD4E3B337EE5ABF083D176D23E685B0724150F2A43E393",
+      "anchor_path": "build/cli-construction/m3-persons-chinese-local-producer-20261007-bt/job-01/patch-anchors.json",
+      "anchor_sha256": "358790A92E5121E5819ED706A38CEE9CB9593D0577AEBA54023109606B0749EA",
+      "counter_review_path": "data/nomenclature/batches/attempts/M3-persons-20261007-chinese-local-final/counter-review.md",
+      "counter_review_sha256": "588A5850D8041AD7EB3CAB5E32AEA943C645AD48E7BA5EA6720533F9983E9DD1",
+      "adjudication_path": "data/nomenclature/batches/attempts/M3-persons-20261007-chinese-local-final/adjudication.md",
+      "adjudication_sha256": "225ED5EB75A36AB500DDCE0CAFF199893589EFC2E0B28E0BEE22C8ED51E227E1",
+      "p_anchor_record": {
+        "point": 7,
+        "paragraph_id": "SU-001103-P0026",
+        "source_line": 68962,
+        "disposition": "局部纠正提案",
+        "patch_id": "PATCH-M3-PERSONS-ZH-20261007-BT-07",
+        "baseline_full_line": "　　“通通融入进来！”随着青霜的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+        "current_critical_full_line": "　　“通通融入进来！”随着青霜的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+        "proposed_full_line": "　　“通通融入进来！”随着青霖的声音回荡，胡娟、青霜、周佚没有任何停滞，齐齐飞起，化作三道长虹刹那就冲入王林体内。",
+        "baseline_line_sha256_utf8_without_eol": "9B4403839DBFE08915337CC6E830B2C6F5E5459FA4296706A560C077BDD435EB",
+        "current_critical_paragraph_sha256": "9B4403839DBFE08915337CC6E830B2C6F5E5459FA4296706A560C077BDD435EB",
+        "proposed_line_sha256_utf8_without_eol": "688A2CDC5D222B1C659934729B3CB410FB2CA7AA18E752F00E7449E8F5B3E178",
+        "edit": {
+          "old": "霜",
+          "new": "霖",
+          "old_start_0based": 14,
+          "old_end_exclusive": 15,
+          "new_start_0based": 14,
+          "new_end_exclusive": 15,
+          "old_start_1based": 15,
+          "old_end_inclusive_1based": 15,
+          "baseline_utf8_byte_start": 42,
+          "baseline_utf8_byte_end_exclusive": 45
+        },
+        "existing_line_patches": [],
+        "current_paragraph_patch_ids": [],
+        "composite_source_line": false
+      },
+      "candidate_activation": "approved status is local to this candidate materialization",
+      "formal_installation": false
+    }
+  ],
+  "note": "仅有限摘录，原完整四表、30patch及追溯文件继续按输入锁继承，零修改。"
+}

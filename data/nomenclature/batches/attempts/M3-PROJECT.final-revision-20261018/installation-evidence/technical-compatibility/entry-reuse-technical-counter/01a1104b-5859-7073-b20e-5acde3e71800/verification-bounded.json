@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "task_id": "01a1104b-5859-7073-b20e-5acde3e71800",
+  "recommendation": "rework-required",
+  "real_full_M2_guard_executions": 0,
+  "formal_assembly_executions": 0,
+  "file_writes": 0,
+  "candidate_source_normalized_lf_sha256": "AC515AEDDE0E2517CE00CCCC7ACD17E534F9D55241BF3EFF5DFD7033F5BAF77A",
+  "P_declared_inputs_and_outputs_verified": 14,
+  "results": [
+    {
+      "name": "01_full_candidate_import_and_diff_boundary",
+      "assertions_passed": true,
+      "hunk_count": 7,
+      "changed_functions": [
+        "m3_n2n4_batch_input_manifest_sha256",
+        "validate_m3_n2n4_batch_artifacts",
+        "validate_nomenclature"
+      ],
+      "whole_module_imported": true,
+      "tables_loaded": 7,
+      "items_loaded": 3338,
+      "subject_functions_unchanged": true,
+      "formal_assembly_ast_unchanged": true,
+      "guard_report_keys_match": true
+    },
+    {
+      "name": "02_default_manifest_strict_and_hash_compatibility",
+      "assertions_passed": true,
+      "manifest_sha256": "63648718ECC7502D24F048A57700820DEFEDA75E9C85408162C99166C296D268",
+      "guard_calls": 1,
+      "guard": "synthetic replacement at real guard symbol",
+      "failure_propagated": true
+    },
+    {
+      "name": "03_four_integrated_manifests_reuse_once",
+      "assertions_passed": true,
+      "synthetic_capture_guard_calls": 1,
+      "integrated_manifest_guard_calls": 0,
+      "manifest_protocol_equal_to_base": true
+    },
+    {
+      "name": "04_factory_accepts_self_asserted_report",
+      "assertions_passed": true,
+      "blocking_finding": "F1",
+      "direct_dictionary_rejected": "M3 M2 acceptance reuse rejected: M2 reuse requires an internally minted proof",
+      "public_factory_lambda_accepted": true,
+      "actual_guard_calls": 0,
+      "manifest_sha256": "63648718ECC7502D24F048A57700820DEFEDA75E9C85408162C99166C296D268"
+    },
+    {
+      "name": "05_omitted_dependency_and_loaded_table_drift",
+      "assertions_passed": true,
+      "blocking_finding": "F2",
+      "simulated_changed_paths": [
+        "data/editorial/gate.json",
+        "data/governance/task-receipts.tsv",
+        "data/research/sources.tsv",
+        "data/editorial/patches.json",
+        "data/nomenclature/items.tsv",
+        "data/nomenclature/manifest.json",
+        "data/nomenclature/dossiers.tsv"
+      ],
+      "reused_manifests_accepted": 7,
+      "strict_manifests_rejected": 7,
+      "mode": "real input bytes with in-memory read overlays; dependency-check guard double, NOT real full M2 guard"
+    },
+    {
+      "name": "06_projection_omits_M2_dossiers_and_manifest_uses_snapshot_critical",
+      "assertions_passed": true,
+      "blocking_finding": "F2",
+      "M2_dossier_changed_without_witness_change": "DOS-003510",
+      "forwarded_critical": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+      "current_corpus_rebuilt": false,
+      "live_dependency_provider_available": false
+    },
+    {
+      "name": "07_schema_downgrade_skips_existing_proof_check",
+      "assertions_passed": true,
+      "blocking_finding": "F3",
+      "integrated_manifest_accepted": true,
+      "helper_called_directly_rejects": true,
+      "changed_manifest_sha256": "62B5207913A68A9FE82332F0FBBF75D5A6A471EFF6CE419E57F4D3AA87FA21EC",
+      "proof_was_minted_against_schema_2": true
+    },
+    {
+      "name": "08_existing_fail_closed_controls",
+      "assertions_passed": true,
+      "live_passed_rows_changed_rejected": true,
+      "other_scope_rejected": true,
+      "schema_2_snapshot_content_drift_rejected": true,
+      "failed_guard_rejected": true
+    },
+    {
+      "name": "09_prepared_english_candidate_not_rejected_by_reuse",
+      "assertions_passed": true,
+      "scope": "prepared before capture, one synchronous scope",
+      "no_full_candidate_acceptance": true,
+      "input_manifest_equal_to_base": true
+    }
+  ],
+  "protected_before_after": [
+    {
+      "path": "AGENTS.md",
+      "before_sha256": "8DE8BF93BDF59AEE9A98BFC83B8EF8EB185C1EC67D4BBA843FFE98D274411FB5",
+      "after_sha256": "8DE8BF93BDF59AEE9A98BFC83B8EF8EB185C1EC67D4BBA843FFE98D274411FB5",
+      "unchanged": true
+    },
+    {
+      "path": "build/cli-construction/m3-entry-reuse-technical-producer-20261006-k/job-01/handoff-locks.json",
+      "before_sha256": "5C632CBE59F34E56F7C39B76AF62036BDBF74CDD131FCC6FEA19AD268AF0CF19",
+      "after_sha256": "5C632CBE59F34E56F7C39B76AF62036BDBF74CDD131FCC6FEA19AD268AF0CF19",
+      "unchanged": true
+    },
+    {
+      "path": "build/cli-construction/m3-entry-reuse-technical-producer-20261006-k/job-01/m3-entry-reuse.patch",
+      "before_sha256": "EED26EF70053F0A56C26818171C607839AB1FF9B9072EF7DD5B7CC7268220715",
+      "after_sha256": "EED26EF70053F0A56C26818171C607839AB1FF9B9072EF7DD5B7CC7268220715",
+      "unchanged": true
+    },
+    {
+      "path": "build/cli-construction/m3-entry-reuse-technical-producer-20261006-k/job-01/m3_m2_validation_reuse.py",
+      "before_sha256": "0017C572E3BECC7C97092A417D8D2468C7754658749379F76F370A94218B4AFE",
+      "after_sha256": "0017C572E3BECC7C97092A417D8D2468C7754658749379F76F370A94218B4AFE",
+      "unchanged": true
+    },
+    {
+      "path": "build/cli-construction/m3-entry-reuse-technical-producer-20261006-k/job-01/producer.md",
+      "before_sha256": "D2B3E3F1E5CB6458A6B17103CBBAD63AD0E8FF06F42FB2F01F9473F16BFED94B",
+      "after_sha256": "D2B3E3F1E5CB6458A6B17103CBBAD63AD0E8FF06F42FB2F01F9473F16BFED94B",
+      "unchanged": true
+    },
+    {
+      "path": "build/cli-construction/m3-entry-reuse-technical-producer-20261006-k/job-01/test_m3_m2_validation_reuse.py",
+      "before_sha256": "B3ED758B43A38742049913F67024F3721752FBC014830F1465250BB549097BFD",
+      "after_sha256": "B3ED758B43A38742049913F67024F3721752FBC014830F1465250BB549097BFD",
+      "unchanged": true
+    },
+    {
+      "path": "build/cli-construction/m3-mechanical-handoff-20261006-j/job-01/m3-0079-mechanical-preparation.md",
+      "before_sha256": "E29E6C944801799BD754D5C01612698F0B600EEE3C4D3BAAED4E766AD91B9896",
+      "after_sha256": "E29E6C944801799BD754D5C01612698F0B600EEE3C4D3BAAED4E766AD91B9896",
+      "unchanged": true
+    },
+    {
+      "path": "data/editorial/gate.json",
+      "before_sha256": "DEB800E2C48A6D43B7C7B6FDABC23526973AA69F865631A2C3724D1A0EF9A92D",
+      "after_sha256": "DEB800E2C48A6D43B7C7B6FDABC23526973AA69F865631A2C3724D1A0EF9A92D",
+      "unchanged": true
+    },
+    {
+      "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+      "before_sha256": "104BB46B31D62A64D2AAC727DB822A62C08563DDC6D4506C3D2FB6739B9BD29B",
+      "after_sha256": "104BB46B31D62A64D2AAC727DB822A62C08563DDC6D4506C3D2FB6739B9BD29B",
+      "unchanged": true
+    },
+    {
+      "path": "data/editorial/patches.json",
+      "before_sha256": "CCF4550029DC1DA158FC13C296035D728D94B4C7A119D321596EF99F6D19B5ED",
+      "after_sha256": "CCF4550029DC1DA158FC13C296035D728D94B4C7A119D321596EF99F6D19B5ED",
+      "unchanged": true
+    },
+    {
+      "path": "data/governance/incidents/m2-m3-stage-view-20261006.adjudication.md",
+      "before_sha256": "70DAD889069C9F07128C67829F97BDCB628EA5EB1BC17FCF35599FDDF3FAA198",
+      "after_sha256": "70DAD889069C9F07128C67829F97BDCB628EA5EB1BC17FCF35599FDDF3FAA198",
+      "unchanged": true
+    },
+    {
+      "path": "data/governance/task-receipts.tsv",
+      "before_sha256": "85C65096BD40C9983221D26401CF57317CD679F5B7F2B9DA3183F5DE33290C56",
+      "after_sha256": "85C65096BD40C9983221D26401CF57317CD679F5B7F2B9DA3183F5DE33290C56",
+      "unchanged": true
+    },
+    {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "before_sha256": "950897BCE5CE873C9B4621FD5A6AB0A9310327FCB1329171D4F23D761446E41F",
+      "after_sha256": "950897BCE5CE873C9B4621FD5A6AB0A9310327FCB1329171D4F23D761446E41F",
+      "unchanged": true
+    },
+    {
+      "path": "data/nomenclature/dossiers.tsv",
+      "before_sha256": "24F8C439675267F21C81D0469A3DC532AE084E93DBD67902D7EF7B24917AF4C9",
+      "after_sha256": "24F8C439675267F21C81D0469A3DC532AE084E93DBD67902D7EF7B24917AF4C9",
+      "unchanged": true
+    },
+    {
+      "path": "data/nomenclature/english-precedents.tsv",
+      "before_sha256": "B66591E90649C03F2C84DC4CFB71D2BE6BE654D16989A7A172FD982DD846B424",
+      "after_sha256": "B66591E90649C03F2C84DC4CFB71D2BE6BE654D16989A7A172FD982DD846B424",
+      "unchanged": true
+    },
+    {
+      "path": "data/nomenclature/forms.tsv",
+      "before_sha256": "02088EB4C6F2899CB583C83066A01D74D4D78005CF6E7F433C35D0433AEC65D4",
+      "after_sha256": "02088EB4C6F2899CB583C83066A01D74D4D78005CF6E7F433C35D0433AEC65D4",
+      "unchanged": true
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "before_sha256": "79EAC255A448A7C89413F83FFC1D2EAD75B05B4D21AA9602951AA2F04ED317E6",
+      "after_sha256": "79EAC255A448A7C89413F83FFC1D2EAD75B05B4D21AA9602951AA2F04ED317E6",
+      "unchanged": true
+    },
+    {
+      "path": "data/nomenclature/m2-seed-obligations.tsv",
+      "before_sha256": "0E94F394990F73016A37874B207883A52E945E5C9762A0AA31B85DAA1964D0F8",
+      "after_sha256": "0E94F394990F73016A37874B207883A52E945E5C9762A0AA31B85DAA1964D0F8",
+      "unchanged": true
+    },
+    {
+      "path": "data/nomenclature/manifest.json",
+      "before_sha256": "67190F42CE67818068B6D5BA9FFD55078C0EB7D5E4FDC5A1148C9E92A8885533",
+      "after_sha256": "67190F42CE67818068B6D5BA9FFD55078C0EB7D5E4FDC5A1148C9E92A8885533",
+      "unchanged": true
+    },
+    {
+      "path": "data/nomenclature/n0-inventory-coverage.tsv",
+      "before_sha256": "B93C2175CA90613D30191767C1403BE0E9CA6C7A1E4E324A9EE021DBBC91083A",
+      "after_sha256": "B93C2175CA90613D30191767C1403BE0E9CA6C7A1E4E324A9EE021DBBC91083A",
+      "unchanged": true
+    },
+    {
+      "path": "data/nomenclature/name-analysis.tsv",
+      "before_sha256": "8C9BC1EE2238ACD57FF86CC2823AC05B630EB0EA3F5DFA1EA419C51C42ADD209",
+      "after_sha256": "8C9BC1EE2238ACD57FF86CC2823AC05B630EB0EA3F5DFA1EA419C51C42ADD209",
+      "unchanged": true
+    },
+    {
+      "path": "data/nomenclature/rendering-candidates.tsv",
+      "before_sha256": "8985BB0B40B2CA38FA0DED49E22AF106DE4513D964E7B9EA0F11B55CABB0FF00",
+      "after_sha256": "8985BB0B40B2CA38FA0DED49E22AF106DE4513D964E7B9EA0F11B55CABB0FF00",
+      "unchanged": true
+    },
+    {
+      "path": "data/research/sources.tsv",
+      "before_sha256": "BC698099FC9AED4E8542CE54A0CABEEE89404852DF096FC16C6345489628EBD7",
+      "after_sha256": "BC698099FC9AED4E8542CE54A0CABEEE89404852DF096FC16C6345489628EBD7",
+      "unchanged": true
+    },
+    {
+      "path": "data/termbase/aliases.tsv",
+      "before_sha256": "543E5BF264E7CFE2F80B1BE546418E0097766133A4DFAC98DD4B1691F6C201EC",
+      "after_sha256": "543E5BF264E7CFE2F80B1BE546418E0097766133A4DFAC98DD4B1691F6C201EC",
+      "unchanged": true
+    },
+    {
+      "path": "data/termbase/candidate-links.tsv",
+      "before_sha256": "0D28C108D062DC7CF49262CF1CBCC39AACACA7842F438C25D66ED5464E793445",
+      "after_sha256": "0D28C108D062DC7CF49262CF1CBCC39AACACA7842F438C25D66ED5464E793445",
+      "unchanged": true
+    },
+    {
+      "path": "data/termbase/candidates.tsv",
+      "before_sha256": "D52A56FC11EC24282F56DBFD6697B1532804E608B5B033053943DEF5A881A6F4",
+      "after_sha256": "D52A56FC11EC24282F56DBFD6697B1532804E608B5B033053943DEF5A881A6F4",
+      "unchanged": true
+    },
+    {
+      "path": "data/termbase/entities.tsv",
+      "before_sha256": "2B40215F0696C129ACE97D48DB10D18AC3531831A876B0A27C5F050958D2DA0E",
+      "after_sha256": "2B40215F0696C129ACE97D48DB10D18AC3531831A876B0A27C5F050958D2DA0E",
+      "unchanged": true
+    },
+    {
+      "path": "data/termbase/relations.tsv",
+      "before_sha256": "8138E6C5E42E50F6AD658FC99F3219FB942DC1DA5EFAEB403011C723AEAD8F90",
+      "after_sha256": "8138E6C5E42E50F6AD658FC99F3219FB942DC1DA5EFAEB403011C723AEAD8F90",
+      "unchanged": true
+    },
+    {
+      "path": "data/termbase/term-variants.tsv",
+      "before_sha256": "52F0AFDFD6CBC8615416F8F3DBE50CC2BF298D06DC2C797B2974ABD1B0482FA7",
+      "after_sha256": "52F0AFDFD6CBC8615416F8F3DBE50CC2BF298D06DC2C797B2974ABD1B0482FA7",
+      "unchanged": true
+    },
+    {
+      "path": "data/termbase/terms.tsv",
+      "before_sha256": "83FBCAF2FC37692FD85215C7A607EC9A983FD60CD2721F92E01130F8772D2BB6",
+      "after_sha256": "83FBCAF2FC37692FD85215C7A607EC9A983FD60CD2721F92E01130F8772D2BB6",
+      "unchanged": true
+    },
+    {
+      "path": "project.json",
+      "before_sha256": "6E3B3BE4B76D47D8553424644CB859CA0B44EB1C0301CF0807354A7C407F2C63",
+      "after_sha256": "6E3B3BE4B76D47D8553424644CB859CA0B44EB1C0301CF0807354A7C407F2C63",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/m2_recall_projection.py",
+      "before_sha256": "BE4A0F11186A5F2E89D4AC2F9E91B11CBF03BFFE34D279656FC33CC825BE5775",
+      "after_sha256": "BE4A0F11186A5F2E89D4AC2F9E91B11CBF03BFFE34D279656FC33CC825BE5775",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/m2_recovery_successor.py",
+      "before_sha256": "6B88C81286804E0BF92C2FAA82D33EB5C98ACB4EEB7B2C8DA10727D68701BEF6",
+      "after_sha256": "6B88C81286804E0BF92C2FAA82D33EB5C98ACB4EEB7B2C8DA10727D68701BEF6",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "before_sha256": "E5162A5ABACFB8EA2B7CC0B9EDA42935030DD0651584B45ABF4CD18C0B6D156C",
+      "after_sha256": "E5162A5ABACFB8EA2B7CC0B9EDA42935030DD0651584B45ABF4CD18C0B6D156C",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/pipeline_governance.py",
+      "before_sha256": "29B559D8D9FB5022A5B62986FAEA0AF25A8AB0039FE5F4D097386F96D09D14AC",
+      "after_sha256": "29B559D8D9FB5022A5B62986FAEA0AF25A8AB0039FE5F4D097386F96D09D14AC",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_g_compat.py",
+      "before_sha256": "5D860B65FA03F187249522363B7093F7D00AA03786D2A19BBA11A3AA8F3FC11D",
+      "after_sha256": "5D860B65FA03F187249522363B7093F7D00AA03786D2A19BBA11A3AA8F3FC11D",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_m2_external_route.py",
+      "before_sha256": "80C92584A3668065D8B70506A062D6C3063B64B161A0DD8330B8C60105C1BBE6",
+      "after_sha256": "80C92584A3668065D8B70506A062D6C3063B64B161A0DD8330B8C60105C1BBE6",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_nomenclature.py",
+      "before_sha256": "7F14F2CF90EEFFD38748CE2C230105B3C31B9507513C173D1F587580E36E5E90",
+      "after_sha256": "7F14F2CF90EEFFD38748CE2C230105B3C31B9507513C173D1F587580E36E5E90",
+      "unchanged": true
+    },
+    {
+      "path": "仙逆.txt",
+      "before_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "after_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "unchanged": true
+    }
+  ]
+}

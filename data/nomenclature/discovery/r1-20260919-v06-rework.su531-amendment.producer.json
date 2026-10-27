@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "artifact_type": "r1-v06-su531-single-field-producer-amendment",
+  "producer_task_id": "/root/r1_v06_rework_producer",
+  "context_policy": "full-context",
+  "created_at": "2026-09-19",
+  "review_state": "ready-for-independent-counter-review",
+  "input_manifest_sha256": "4A6E23ADBD5B1E62820B3DBBD070F325A1041018F14F5976A9086F3B76F0C2F1",
+  "subject_sha256": "E16C39246E247B5EA571169E2AB83BFEDBD3A6B0570F5F95C9D32469B6F21351",
+  "subject_definition": "canonical amendment payload; projected_payload_sha256 names the original V06 payload after only the specified one-field replacement",
+  "input_manifest": {
+    "file_locks": [
+      {
+        "path": "data/nomenclature/discovery/r1-20260919-v06-rework.producer.json",
+        "bytes": 215937,
+        "sha256": "3BB175F4E4A8D090997315D4EB9268BB76D4BAD09C3A25D0A15C619074D60B46"
+      },
+      {
+        "path": "data/nomenclature/discovery/r1-20260919-v06-rework.producer.md",
+        "bytes": 62370,
+        "sha256": "78F3027E660CFF8584E67ECE90F0E7AD93FA6105EF59D1541AD81B3CB20915A0"
+      },
+      {
+        "path": "data/nomenclature/discovery/r1-20260919-v06-rework.counter-review.md",
+        "bytes": 30345,
+        "sha256": "FDD63721EDDD75AD35E512BA4BBF5F1BD3116DC463D23973C078DB695B8224CA"
+      },
+      {
+        "path": "build/manifests/paragraphs.jsonl",
+        "bytes": 80834594,
+        "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+      },
+      {
+        "path": "build/manifests/source-units.jsonl",
+        "bytes": 1370066,
+        "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+      }
+    ],
+    "read_window": {
+      "scope_id": "SU-000531",
+      "first": 27,
+      "last": 38,
+      "paragraph_count": 12,
+      "paragraph_record_set_sha256": "3B8BA8AE17E80926B1796456638CC6889AC07954FC7A20D3C77A8F012A3EFFED"
+    },
+    "evidence_anchor_locks": {
+      "SU-000531-P0029": "DDFBA1FE77B55E545A6C217971DA21264A4FCD87B61F0D74835AC5F773658A47",
+      "SU-000531-P0036": "7809E7724E055CA192BD18DF82B68FDA9B065ABC143D6A3E76765202E0EF01D8",
+      "SU-000531-P0037": "D174E5650FED86251352ED9DCC1B9DEA44B6D0C9402916ADCEC9AE905AB80FD0"
+    },
+    "canonicalization": "scripts.novel_pipeline.canonical_payload_sha256; UTF-8 JSON ensure_ascii=False, sort_keys=True, separators=(',',':'), SHA256 uppercase."
+  },
+  "payload": {
+    "scope_id": "SU-000531",
+    "batch_id": "M2-N0-V06-07",
+    "change_kind": "one-literary-field-with-readable-mirror",
+    "literary_rationale": "重新逐段读取SU-000531-P0027–P0038。P0029阴沉统领扬言用诛仙阵；P0036明指身边一名妖兵发言，复指该阵并顾虑责罚；P0037统领承诺担责但未再说阵名。旧findings把两个阵名用例都算为统领发言，采纳反审并纠正。阵名候选自身已正确区分两人，不改其N0/N1、claim或其他字段。",
+    "json_patch": [
+      {
+        "op": "test",
+        "path": "/payload/scope_replacements/1/scope_id",
+        "value": "SU-000531"
+      },
+      {
+        "op": "test",
+        "path": "/payload/scope_replacements/1/findings",
+        "value": "饮酒追忆诱发魔念，酒楼妖兵以扔坛、出手挑衅；阴沉统领两次提到诛仙阵而部下惧内用受罚。王林借妖力恢复清明，场末未揭统领姓名。"
+      },
+      {
+        "op": "replace",
+        "path": "/payload/scope_replacements/1/findings",
+        "value": "饮酒追忆诱发魔念，酒楼妖兵以扔坛、出手挑衅；阴沉统领扬言施展诛仙阵，部下复指此阵并担心对内使用受罚。王林借妖力恢复清明，场末未揭统领姓名。"
+      }
+    ],
+    "readable_mirror": {
+      "file": "data/nomenclature/discovery/r1-20260919-v06-rework.producer.md",
+      "section": "SU-000531（inventoried）",
+      "operation": "replace-exact-single-line-in-composed-view-only",
+      "expected_match_count": 1,
+      "old_line": "实读判断：饮酒追忆诱发魔念，酒楼妖兵以扔坛、出手挑衅；阴沉统领两次提到诛仙阵而部下惧内用受罚。王林借妖力恢复清明，场末未揭统领姓名。",
+      "new_line": "实读判断：饮酒追忆诱发魔念，酒楼妖兵以扔坛、出手挑衅；阴沉统领扬言施展诛仙阵，部下复指此阵并担心对内使用受罚。王林借妖力恢复清明，场末未揭统领姓名。"
+    },
+    "mechanical_invariants": {
+      "changed_json_paths": [
+        "/payload/scope_replacements/1/findings"
+      ],
+      "original_scope_record_sha256": "824E02A54C3CF805D438385C24DF44E0FEF61DDB06F337A8B4164E6A193C0AB9",
+      "projected_scope_record_sha256": "0D08E6B9E9C4203C060A629760E4329BB97F21A2E73E36C6388B2C24E526BBB8",
+      "original_payload_sha256": "765F6922249B717636A086A6982778F69AE57CCBDC6A0B11E55E9F16E49FD5CC",
+      "projected_payload_sha256": "27CEC76FEA4BE09907DA33E50A7BED17BE4DA029CE52359DC3A022BE70821006",
+      "both_payloads_without_changed_field_sha256": "E76FF236AADCE23349F83FF86CB4B2A5543BD333E468BB6F784CD75B14F92A45",
+      "projected_readable_bytes_sha256": "5D2DED73F28A933BC7A600AE914925BB10DD713248A5CD3337552391AA51DA80"
+    },
+    "boundaries": [
+      "只新增本附件MD/JSON；原两producer文件和counter原字节冻结。",
+      "其余11范围、20候选、4完整N1、1984有限字段、称形、关系、外部source及原input_manifest无文学变化。",
+      "本附件当前full-context不改原producer实际isolated-context声明。",
+      "没有源文/补丁/ledger/表/receipt/gate修改；需不同task_id再次counter及裁定，不给通过状态。"
+    ]
+  }
+}

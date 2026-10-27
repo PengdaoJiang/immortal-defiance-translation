@@ -1,0 +1,454 @@
+{
+  "batch_id": "B042",
+  "stage": "fixed_normal_reading_before_candidate",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "root_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "identity_evidence": {
+    "rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "task_id_field": "first session_meta.payload.id",
+    "actual_model_effort_fields": "turn_context.payload.model / effort",
+    "context_ordinal": 1216,
+    "context_timestamp": "2026-10-03T01:59:14.065Z",
+    "turn_id": "private-call-4bd24c89cb07484960",
+    "agent_path": "/root/tp3_sol_routine_a",
+    "not_inferred_from_inherited_fields": true
+  },
+  "frozen_at_utc": "2026-10-03T02:06:12Z",
+  "time_quality": "最终观察固定后写入前的UTC时钟观测，两份保存及hash核验随后完成",
+  "inputs": [
+    {
+      "role": "baseline",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "role": "critical",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "reader_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest_receive_rules",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "workspace_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    }
+  ],
+  "fixed_read_order": [
+    1313,
+    1328,
+    1344
+  ],
+  "complete_unselected_body_read": true,
+  "fixed_sources_not_reselected": true,
+  "prior_exposure": {
+    "context": "已做B027、B023-C11、B025/B028/B031新增补核、B032先行及独立核查、B040三源先行。银尸桥接及B040水道子战、血剑/道术背景可影响本次理解；不是全新上下文。",
+    "actual_source_in_this_batch": [
+      {
+        "chunk": "04f543",
+        "output_ordinal": 919,
+        "display_utc": "2026-10-03T01:18:26.365Z",
+        "query": "大漠孤烟",
+        "paragraph_ids": [
+          "SU-001341-P0037"
+        ]
+      }
+    ],
+    "prior_public_anchor_mentions": [
+      {
+        "chunk": "04f543",
+        "output_ordinal": 919,
+        "display_utc": "2026-10-03T01:18:26.365Z",
+        "anchor_mentions": [
+          "SU-001341-P0037"
+        ]
+      },
+      {
+        "chunk": "20ed26",
+        "output_ordinal": 1042,
+        "display_utc": "2026-10-03T01:27:52.548Z",
+        "anchor_mentions": [
+          "SU-001341-P0037"
+        ]
+      }
+    ],
+    "scope": "本任务已有公开工具输出；完整源段曝光由与registry逐字一致的正文判别，锚点提及不冒充新实读。不是从未见过其他相关全书背景的声明。"
+  },
+  "candidate_contact": {
+    "B042_production_or_logs_read_before_freeze": false,
+    "B042_candidate_or_other_task_answers_read_before_freeze": false,
+    "not_inherited_blind_draft": true,
+    "precise_B042_producer_input": "本阶段尚未接稿",
+    "B040_check_completed_by_this_reading": false
+  },
+  "observations": [
+    {
+      "id": "O1",
+      "anchors": [
+        "SU-001313-P0004",
+        "SU-001313-P0005",
+        "SU-001313-P0006",
+        "SU-001313-P0007",
+        "SU-001313-P0022",
+        "SU-001313-P0023",
+        "SU-001313-P0024",
+        "SU-001313-P0025",
+        "SU-001313-P0026",
+        "SU-001313-P0027",
+        "SU-001313-P0030",
+        "SU-001313-P0031",
+        "SU-001313-P0032",
+        "SU-001313-P0033",
+        "SU-001313-P0034",
+        "SU-001313-P0035"
+      ],
+      "fact_observation": "白衣宿主之魂进入呼风唤雨界；兰妃投影金线从尸体出，后被银尸抓碎吞入；似时光倒流不等于确认逆时术",
+      "use_hypothesis": "主体受事/名称动作最小对应，不追人物或血剑全史。",
+      "status": "先行普通观察，非新增候选或已核结论；价值尚未经消费验证"
+    },
+    {
+      "id": "O2",
+      "anchors": [
+        "SU-001313-P0036",
+        "SU-001313-P0037",
+        "SU-001313-P0038",
+        "SU-001313-P0039",
+        "SU-001313-P0040",
+        "SU-001313-P0041",
+        "SU-001313-P0042",
+        "SU-001313-P0044",
+        "SU-001313-P0046",
+        "SU-001313-P0047",
+        "SU-001313-P0049",
+        "SU-001313-P0050",
+        "SU-001313-P0054",
+        "SU-001313-P0055",
+        "SU-001313-P0056",
+        "SU-001313-P0057"
+      ],
+      "fact_observation": "银尸身份与八妃是王林此时猜测；香火毒骗局说带断续记忆限定，与王林以前认识相反未裁真；不偷换从未依靠为从未吸收",
+      "use_hypothesis": "保声源、认知强度和揭示顺序，不称全书未知。",
+      "status": "先行普通观察，非新增候选或已核结论；价值尚未经消费验证"
+    },
+    {
+      "id": "O3",
+      "anchors": [
+        "SU-001328-P0004",
+        "SU-001328-P0005",
+        "SU-001328-P0008",
+        "SU-001328-P0012",
+        "SU-001328-P0013",
+        "SU-001328-P0014",
+        "SU-001328-P0015",
+        "SU-001328-P0016",
+        "SU-001328-P0018",
+        "SU-001328-P0021",
+        "SU-001328-P0022",
+        "SU-001328-P0023",
+        "SU-001328-P0026",
+        "SU-001328-P0027",
+        "SU-001328-P0028",
+        "SU-001328-P0045",
+        "SU-001328-P0046"
+      ],
+      "fact_observation": "本源居中加九种伴随为十；灵念是一种，仍差八；后得四道同种念雷非四种新的伴随，本源图仍未完整",
+      "use_hypothesis": "按数量/类别现身处取最小束，不立雷法百科或提前三步突破。",
+      "status": "先行普通观察，非新增候选或已核结论；价值尚未经消费验证"
+    },
+    {
+      "id": "O4",
+      "anchors": [
+        "SU-001328-P0001",
+        "SU-001328-P0010",
+        "SU-001328-P0011",
+        "SU-001328-P0012",
+        "SU-001328-P0016",
+        "SU-001328-P0017",
+        "SU-001328-P0028",
+        "SU-001328-P0030",
+        "SU-001328-P0031",
+        "SU-001328-P0032",
+        "SU-001328-P0038",
+        "SU-001328-P0039"
+      ],
+      "fact_observation": "古画和雷声在王林元神记忆展开；持符闪雷族修士化身天道执行搜集；王林受害对象选择与杀族人行动各保出处",
+      "use_hypothesis": "可能普通查读足够，不把内见当外界全崩或天道角色当本体，不追世界建制。",
+      "status": "先行普通观察，非新增候选或已核结论；价值尚未经消费验证"
+    },
+    {
+      "id": "O5",
+      "anchors": [
+        "SU-001344-P0014",
+        "SU-001344-P0016",
+        "SU-001344-P0017",
+        "SU-001344-P0018",
+        "SU-001344-P0019",
+        "SU-001344-P0020",
+        "SU-001344-P0021",
+        "SU-001344-P0023",
+        "SU-001344-P0024",
+        "SU-001344-P0025",
+        "SU-001344-P0026",
+        "SU-001344-P0027",
+        "SU-001344-P0028",
+        "SU-001344-P0029",
+        "SU-001344-P0051"
+      ],
+      "fact_observation": "族印自爆后暂活凝雷身，再用三息道术以死换命；一息中王林运岁月并出剑，结尾长老元神仍濒死供鞭卷",
+      "use_hypothesis": "保来源、单位、完成状态；不把3息机械改3秒，不提前死尽，不追道术全谱。",
+      "status": "先行普通观察，非新增候选或已核结论；价值尚未经消费验证"
+    },
+    {
+      "id": "O6",
+      "anchors": [
+        "SU-001344-P0005",
+        "SU-001344-P0006",
+        "SU-001344-P0007",
+        "SU-001344-P0008",
+        "SU-001344-P0009",
+        "SU-001344-P0010",
+        "SU-001344-P0029",
+        "SU-001344-P0030",
+        "SU-001344-P0031",
+        "SU-001344-P0032",
+        "SU-001344-P0033",
+        "SU-001344-P0034",
+        "SU-001344-P0035",
+        "SU-001344-P0045",
+        "SU-001344-P0046"
+      ],
+      "fact_observation": "第六怨仙剑与第七长剑集众生力不同；水道子面临必死是反事实，非在场死亡；这次天地集力非王林常态",
+      "use_hypothesis": "保存术名序数与临时力量来源，不编常态战力。",
+      "status": "先行普通观察，非新增候选或已核结论；价值尚未经消费验证"
+    },
+    {
+      "id": "O7",
+      "anchors": [
+        "SU-001344-P0037",
+        "SU-001344-P0038",
+        "SU-001344-P0039",
+        "SU-001344-P0040",
+        "SU-001344-P0041",
+        "SU-001344-P0042",
+        "SU-001344-P0044",
+        "SU-001344-P0045",
+        "SU-001344-P0046",
+        "SU-001344-P0047",
+        "SU-001344-P0048",
+        "SU-001344-P0049",
+        "SU-001344-P0050",
+        "SU-001344-P0051"
+      ],
+      "fact_observation": "圣雷名称不取消似重创退去，长剑已碎；散灵呼喊仙界来源、存活奉献与残存者脱困不混成全灭",
+      "use_hypothesis": "最小声源及存活/退走束，不自动确定全书空间层级，不做结构施工。",
+      "status": "先行普通观察，非新增候选或已核结论；价值尚未经消费验证"
+    }
+  ],
+  "actual_displays": [
+    {
+      "chunk": "237823",
+      "output_ordinal": 1227,
+      "display_utc": "2026-10-03T01:59:47.402Z",
+      "first": "SU-001313-P0001",
+      "last": "SU-001313-P0057",
+      "paragraphs": 57,
+      "characters": 3179,
+      "mismatches": [],
+      "truncated": false,
+      "exit_code": 0,
+      "read_sequence": 1,
+      "source_ordinal": 1313,
+      "call_ordinal": 1223,
+      "call_id": "call_m6nqZ9z2iKtpCO1Qgd7qI0wU",
+      "call_utc": "2026-10-03T01:59:46.499Z",
+      "expected_paragraph_sequence_matched": true
+    },
+    {
+      "chunk": "65771d",
+      "output_ordinal": 1234,
+      "display_utc": "2026-10-03T02:00:09.701Z",
+      "first": "SU-001328-P0001",
+      "last": "SU-001328-P0048",
+      "paragraphs": 48,
+      "characters": 3129,
+      "mismatches": [],
+      "truncated": false,
+      "exit_code": 0,
+      "read_sequence": 2,
+      "source_ordinal": 1328,
+      "call_ordinal": 1231,
+      "call_id": "call_JYLDupRW8O1LUvKRWAzhHxLZ",
+      "call_utc": "2026-10-03T02:00:09.244Z",
+      "expected_paragraph_sequence_matched": true
+    },
+    {
+      "chunk": "800b41",
+      "output_ordinal": 1241,
+      "display_utc": "2026-10-03T02:00:30.336Z",
+      "first": "SU-001344-P0001",
+      "last": "SU-001344-P0051",
+      "paragraphs": 51,
+      "characters": 3133,
+      "mismatches": [],
+      "truncated": false,
+      "exit_code": 0,
+      "read_sequence": 3,
+      "source_ordinal": 1344,
+      "call_ordinal": 1238,
+      "call_id": "call_g9YaffPGKv1wtyyFhrAmDJKi",
+      "call_utc": "2026-10-03T02:00:29.837Z",
+      "expected_paragraph_sequence_matched": true
+    }
+  ],
+  "cost": {
+    "full_source_initial_reads": 3,
+    "paragraph_occurrences": 156,
+    "body_characters": 9441,
+    "extra_novel_queries": 0,
+    "extra_source_reads": 0,
+    "repeated_current_source_reads": 0,
+    "truncated_novel_displays": 0,
+    "recovery_source_reads": 0,
+    "failed_source_reads": 0,
+    "count_basis": "实际完整显示的正文，含源原有全角缩进，不含锚点/包装；不是全批初选覆盖。"
+  },
+  "self_audit": {
+    "scope": "本任务必要显示、版本、引用和身份的机械自检，非不同task_id文学审查",
+    "actual_public_outputs_checked": true,
+    "all_fixed_sources_complete": true,
+    "text_mismatches": [],
+    "fixed_sequence_verified": true,
+    "missing_observation_anchors": [],
+    "quote_checks": [
+      {
+        "anchor": "SU-001313-P0027",
+        "quote": "投影分身所化",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001313-P0033",
+        "quote": "好似时光倒流一般",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001313-P0042",
+        "quote": "你不会是远古八妃之一吧",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001313-P0047",
+        "quote": "香火是一种毒",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001328-P0016",
+        "quote": "九之上为十，十为圆满",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001328-P0023",
+        "quote": "还差八道",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001328-P0045",
+        "quote": "四道完整的念雷",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001344-P0017",
+        "quote": "并不会马上死亡",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001344-P0020",
+        "quote": "不是闪雷族神通",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001344-P0049",
+        "quote": "似也受到了重创",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001344-P0050",
+        "quote": "残存的族人",
+        "exact_substring": true,
+        "in_actual_complete_display": true
+      }
+    ],
+    "quote_check_public_chunk": "941f65",
+    "input_hash_bindings_checked": true,
+    "no_long_audit_file": true,
+    "nonmaterial_exception": "无新增小说阅读异常；不追旧上下文附属计数字段。"
+  },
+  "B040_locks": [
+    {
+      "path": "./docs/research/translation-preparation/tp3-b040-blind.md",
+      "sha256": "557EC0798C2A15D63974C405740A9DFDFEBEB7BEA9E490B001C6A478C88E670C",
+      "unchanged": true
+    },
+    {
+      "path": "./build/translation-preparation/tp3-v3/b040-blind.json",
+      "sha256": "6837E0BF564559C30EC37FAFC764AFA20BDBE4CD581F9C2EF9366B1E38CC0B91",
+      "unchanged": true
+    }
+  ],
+  "report": {
+    "path": "./docs/research/translation-preparation/tp3-b042-blind.md",
+    "sha256": "EE1AD4B05C152E02E0241BCF51929CCC10A8757D557601BE8E1AC3FD864FCADD"
+  },
+  "safe_stop": true,
+  "next_authorized_dependency": "结束后等待根任务精确B040初选输入，不自行开其他批，不将B042先行计作B040独立核查。",
+  "status": "冻结的普通观察；未接触B042候选；非approved，施工/TP5/英文暂停"
+}

@@ -1,0 +1,26 @@
+{
+  "experiment": "same-prestate-objection-continuity",
+  "date": "2026-10-20",
+  "new_model_calls": 0,
+  "formal_acceptance": false,
+  "construction_resumed": false,
+  "input_evidence": [
+    {"path": "build/editorial-subspace-development-v1-20261020/R02/prestate.json", "sha256": "B8829B49078A6D54C7248BD633D3D537039305AE508CFCD55381ABE60CC7E603"},
+    {"path": "build/editorial-subspace-development-v1-20261020/R02/parallel/arm-summary.json", "sha256": "6371A5D529AE56648BE67667945F583B68EB48BA8526242ADDC1F4F98EF1053E"},
+    {"path": "build/editorial-subspace-development-v2-20261020/R02/prestate.json", "sha256": "B8829B49078A6D54C7248BD633D3D537039305AE508CFCD55381ABE60CC7E603"},
+    {"path": "build/editorial-subspace-development-v2-20261020/R02/parallel/arm-summary.json", "sha256": "CC231D08A37999600866B14AC8006C2ECAC73873F628954BF27A3DDD731B89A9"}
+  ],
+  "implementation": {"path": "tests/editorial_subspace_fusion.py", "sha256": "B2C8864BF231C027556EA2B75043E4644DC398B870AEE519C5BE3D56FD3A0195", "function": "check_observation_continuity"},
+  "reproduction": "Read each packet and its arm-summary fusion; assert both packets are equal. Call check_observation_continuity on the v1 packet/fusion, then call it on the v2 packet/fusion with the first call's observations as prior_observations. Supply no dispositions.",
+  "prior_observation_task_id": "01a1570a-b9ef-7f52-966c-b88a1cb16181",
+  "same_prestate": true,
+  "prior_observations": 1,
+  "packet_binding": "1d6b1ddffbf8e0b277f94bfa28b908adb88b85585e9bed62d1b6bf891f7fa1f8",
+  "observation_ids": ["3c7f2ad2350384349fb5b309c96bdcce8aa9c9b611fb42b0e814f7bb2bece47c"],
+  "new_current_only_stop": "ready",
+  "continuity_stop": "need_evidence",
+  "research_auto_stop_allowed": false,
+  "pending": [{"observation_id": "3c7f2ad2350384349fb5b309c96bdcce8aa9c9b611fb42b0e814f7bb2bece47c", "reason": "unresolved-same-packet-observation"}],
+  "interpretation": "The original scope objection remains an unresolved observation, not a proven defect. A fresh model was not given the old objection; the failure mode concerns a continuous system silently replacing prior state with a new ready output, not intentional omission by that model.",
+  "limits": ["No new literary adjudication or publication.", "Targeted dispositions and exact citations do not by themselves prove semantic resolution.", "The original A/B outputs and stops are unchanged.", "This replay establishes state continuity for the supplied local packet, not general literary accuracy or the 30/60-second target."]
+}

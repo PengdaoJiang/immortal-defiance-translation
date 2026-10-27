@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-03T12:50:27.692986+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-03T12:46:41.020816+00:00",
+      "prompt_path": ".\\data\\cli-construction\\20261003-two-source-questions-adjudication.txt",
+      "prompt_sha256": "8562e68a8a90ea4790dd5c3d066b4bca2e394d8daa7b12c4de059f914787f968",
+      "task_id": "01a101cd-67fc-7220-b458-deab3c219b11",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\8aaf1547b825b104\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\resume-two-source-adjudication-20261003-a\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\resume-two-source-adjudication-20261003-a\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 529801,
+          "cached_input_tokens": 466432,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8969,
+          "reasoning_output_tokens": 1950
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 32260,
+      "exit_code": 0,
+      "result_sha256": "f79716d1e5f873ebdc94beb7de7939426b4b8e2befbb1f87817ff1fa7da7525c",
+      "finished_at": "2026-10-03T12:50:27.691779+00:00",
+      "elapsed_seconds": 226.671
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

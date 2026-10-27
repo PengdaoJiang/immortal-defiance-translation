@@ -21,8 +21,13 @@ from collections import defaultdict
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime, timedelta, timezone
-from pathlib import Path, PurePosixPath, PureWindowsPath
+from pathlib import Path as NativePath, PurePosixPath, PureWindowsPath
 from typing import Any, Callable, Iterable
+
+try:
+    from scripts.project_paths import Path, pinned_path
+except ModuleNotFoundError:
+    from project_paths import Path, pinned_path
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -171,19 +176,108 @@ def handoff_file_refs(document: dict[str, Any], *, kind: str) -> list[dict[str, 
 
 
 def verify_handoff_files(document: dict[str, Any], *, kind: str,
-                         workspace_root: Path) -> dict[str, Any]:
+                         workspace_root: Path,
+                         byte_reader: Callable[[str], bytes] | None = None,
+                         domain_directory: Path | None = None,
+                         archive_mapping: str | None = None) -> dict[str, Any]:
     """Check exactly the selected current references, without QA or rewriting.
 
     Historical accepted inputs must use their existing pinned reader, not a
-    comparison against today's mutable files. No acceptance or cache is made.
+    comparison against today's mutable files. An explicit byte_reader is the
+    sole source for the original logical references; its owner supplies and
+    verifies exact declared domain bindings, as for receipt readers. Missing
+    declarations never fall back to the live path or a relocation index. The
+    original handoff is not rewritten. Alternatively, an explicitly selected
+    domain_directory reads outputs in their original relative layout. A signed
+    archive-mapping output may name their already declared domain targets.
+    This does not search for files or replay historical input trees, and cannot
+    be used to claim that all input references have been read. No acceptance or
+    cache is made.
     """
-    root = workspace_root.resolve(strict=True)
+    root = Path(workspace_root).resolve(strict=True)
+    if byte_reader is not None and not callable(byte_reader):
+        raise ValueError("handoff byte_reader must be callable")
     refs = handoff_file_refs(document, kind=kind)
+    if archive_mapping is not None and domain_directory is None:
+        raise ValueError("archive mapping requires an explicit domain directory")
+    if domain_directory is not None:
+        if kind != "outputs" or byte_reader is not None:
+            raise ValueError("domain-directory handoff reads outputs only, without another reader")
+        native_root = NativePath(root)
+        supplied_root = NativePath(os.path.abspath(workspace_root))
+
+        def domain_path(value):
+            candidate = NativePath(value)
+            if not candidate.is_absolute():
+                candidate = native_root / candidate
+            elif candidate.is_relative_to(supplied_root):
+                # The selected checkout may have a Windows short-name spelling.
+                candidate = native_root / candidate.relative_to(supplied_root)
+            candidate = NativePath(os.path.abspath(candidate))
+            if not candidate.is_relative_to(native_root):
+                raise ValueError("handoff domain path escapes checkout")
+            relative = candidate.relative_to(native_root)
+            name = relative.as_posix().casefold()
+            if (not relative.parts or relative.parts[0].casefold() not in {"data", "docs", "translation"}
+                    or name == "data/archive" or name.startswith("data/archive/")):
+                raise ValueError("handoff domain path must select retained subject originals")
+            handoff_file_refs({"files": [{"path": relative.as_posix(), "sha256": "0" * 64}]}, kind="outputs")
+            cursor = native_root
+            for part in relative.parts:
+                cursor /= part
+                if cursor.is_symlink() or getattr(cursor, "is_junction", lambda: False)():
+                    raise ValueError("handoff domain path cannot use symlinks or junctions")
+            return candidate
+
+        directory = domain_path(domain_directory)
+        names = [PurePosixPath(ref["path"].replace("\\", "/")) for ref in refs]
+        common = names[0].parent
+        while any(not name.is_relative_to(common) for name in names):
+            common = common.parent
+        if common == PurePosixPath("."):
+            raise ValueError("domain outputs need one original package directory")
+        selected = {str(name): domain_path(directory / str(name.relative_to(common))) for name in names}
+        if archive_mapping is not None:
+            mapping_names = [str(name) for name in names if name.name == archive_mapping]
+            if len(mapping_names) != 1 or PurePosixPath(archive_mapping).name != archive_mapping:
+                raise ValueError("archive mapping must be one exact signed output basename")
+            mapping_name = mapping_names[0]
+            mapping_ref = refs[names.index(PurePosixPath(mapping_name))]
+            mapping_raw = selected[mapping_name].read_bytes()
+            verify_handoff_files({"files": [mapping_ref]}, kind="outputs", workspace_root=root,
+                                 byte_reader=lambda _: mapping_raw)
+            mapping = json.loads(mapping_raw.decode("utf-8-sig"))
+            rows = mapping.get("mapping") if isinstance(mapping, dict) else None
+            if not isinstance(rows, list) or not rows:
+                raise ValueError("signed archive mapping needs a nonempty mapping list")
+            by_name = {str(name): ref for name, ref in zip(names, refs)}
+            mapped = set()
+            for row in rows:
+                if not isinstance(row, dict) or not isinstance(row.get("source"), dict):
+                    raise ValueError("signed archive mapping needs exact source references")
+                source = handoff_file_refs({"files": [row["source"]]}, kind="outputs")[0]
+                logical = str(PurePosixPath(source["path"].replace("\\", "/")))
+                locked = by_name.get(logical)
+                if (logical in mapped or locked is None or logical == mapping_name
+                        or source["sha256"].upper() != locked["sha256"].upper()
+                        or ("bytes" in source and "bytes" in locked and source["bytes"] != locked["bytes"])):
+                    raise ValueError("signed archive mapping differs from the original output lock")
+                target = row.get("target_path")
+                handoff_file_refs({"files": [{"path": target, "sha256": source["sha256"]}]}, kind="outputs")
+                selected[logical] = domain_path(target)
+                mapped.add(logical)
+        byte_reader = lambda name: selected[name].read_bytes()
     for ref in refs:
-        path = (root / ref.get("storage_path", ref["path"]).replace("\\", "/")).resolve(strict=True)
-        if not path.is_relative_to(root):
-            raise ValueError("handoff reference resolves outside checkout")
-        raw = path.read_bytes()
+        if byte_reader is None:
+            path = pinned_path(root / ref.get("storage_path", ref["path"]).replace("\\", "/"),
+                               ref["sha256"].upper()).resolve(strict=True)
+            if not path.is_relative_to(root):
+                raise ValueError("handoff reference resolves outside checkout")
+            raw = path.read_bytes()
+        else:
+            raw = byte_reader(ref["path"].replace("\\", "/"))
+            if not isinstance(raw, bytes):
+                raise ValueError("handoff byte_reader must return bytes")
         if _sha256_bytes(raw) != ref["sha256"].upper():
             raise ValueError(f"handoff hash mismatch: {ref['path']}")
         if "bytes" in ref and len(raw) != ref["bytes"]:

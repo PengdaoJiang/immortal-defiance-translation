@@ -1,0 +1,131 @@
+{
+  "schema": "m3-wanglin-use-shard-handoff-v1",
+  "task_id": "01a11069-3096-77d2-892c-ef7a9ab14717",
+  "identity_source": "This job host stdout.jsonl thread.started; owner/inherited IDs not used.",
+  "scope": {
+    "slice": 2,
+    "source_unit_id_inclusive": [
+      "SU-000303",
+      "SU-000453"
+    ],
+    "checkpoint": "build/cli-construction/m3-wanglin-safe-checkpoint-20261006-s",
+    "selection_read_states": [
+      "unread",
+      "title-string-read-context-pending"
+    ]
+  },
+  "status": "completed-and-frozen-internal-proposal; not accepted",
+  "counts": {
+    "target_body_paragraphs_distinct": 4040,
+    "body_candidate_rows": 4644,
+    "title_candidate_rows": 3,
+    "candidate_rows_total": 4647,
+    "title_context_only_paragraphs": 130,
+    "read_sequence_entries": 4173,
+    "nested_contextual_name_uses": 188,
+    "emphatic_我王林_candidate_uses": 18,
+    "top_level_route_counts": {
+      "王林/WL-CANONICAL-NAME": 4357,
+      "本尊/WL-FORM-000284": 154,
+      "本尊/EXCLUDE-OTHER-BENZUN": 6,
+      "大牛/EXCLUDE-OTHER-DANIU": 9,
+      "王林/WL-SELF-NAME": 18,
+      "王林/WL-TITLE-329": 1,
+      "分身/EXCLUDE-OTHER-CLONE": 5,
+      "王林/WL-TITLE-330": 1,
+      "王林/WL-SELF-DECLARATION": 1,
+      "分身/EXCLUDE-RED-BUTTERFLY-CLONE": 20,
+      "煞星/WL-FORM-000272": 4,
+      "分身/WL-FORM-000285": 18,
+      "王林/WL-TITLE-394": 1,
+      "王林/WL-POSSESSION-VOICE": 40,
+      "分身/WL-WOODEN-DUPLICATE": 6,
+      "大牛/WL-FORM-000234": 6
+    }
+  },
+  "coverage_integrity": {
+    "selected_rows_linked_to_exact_candidate_index_row": 4647,
+    "candidate_id_and_span_mismatches": 0,
+    "critical_paragraph_and_heading_span_mismatches": 0,
+    "actual_heading_anchor_checks": 3,
+    "unread_rows_remaining_inside_slice": 0,
+    "candidate_rows_read_exactly_once": 4647
+  },
+  "input_locks": [
+    {
+      "path": "data/cli-construction/m3-wanglin-shard-common-20261006.txt",
+      "sha256": "DAB9CF56938975C35D533C3785D41A979A0774D659323571BFDB020314F4DAC1",
+      "use": "本片短任务、范围与交付约束"
+    },
+    {
+      "path": "build/cli-construction/m3-wanglin-safe-checkpoint-20261006-s/handoff-locks.json",
+      "sha256": "D1FE2828DF1B4E4ED947C6BE05900D0DF99DB744C06B98518A7D29B090B79B8E",
+      "use": "一致检查点身份与源锁"
+    },
+    {
+      "path": "build/cli-construction/m3-wanglin-safe-checkpoint-20261006-s/wanglin-use-map.jsonl",
+      "sha256": "B00BEC4A8C792EB1042CEB505EC2FFEE061B63659885ED3A3183344B1F425D84",
+      "use": "按行读取状态选定本片候选"
+    },
+    {
+      "path": "build/cli-construction/m3-wanglin-safe-checkpoint-20261006-s/reading-progress.json",
+      "sha256": "F18DA8E54C29281B99D972509399AB979C89AB4C292F3821A57CC58C43A53E9A",
+      "use": "检查点进度版本核对"
+    },
+    {
+      "path": "build/cli-construction/m3-han-names-uses-20261006-b/job-01/use-candidates.jsonl",
+      "sha256": "04E026158FD7F7195102CB83FC7A987F4602757A1471C35C64316A1E3E6D7E03",
+      "use": "source_candidate_row 原始命中链接"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB",
+      "use": "当前生成定本文段与精确锚点"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "sha256": "8DCBAE75A03321343D21F290B8DA3E9B5262866D620DCB47FC9A3C8D095E9E20",
+      "use": "标题原文与 source-unit 元数据"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+      "use": "当前生成中文定本版本"
+    },
+    {
+      "path": "build/cli-construction/m3-han-names-naming-20261006-c/job-01/naming.jsonl",
+      "sha256": "AEBD20AD35EC62451E163E2E140D3BA4375F3809E3E893A311F4CFF7749BBAAD",
+      "use": "NOM-000005 锁定 N3 与已有 form 边界"
+    },
+    {
+      "path": "build/cli-construction/m3-person-appellations-20261006-i/job-01/naming.md",
+      "sha256": "EC3EAFCAA69110888CB991681F7EC365F7E89AFF74A4C1206FAE7E1ECDBA3CD7",
+      "use": "已有相关称呼提案"
+    },
+    {
+      "path": "build/cli-construction/m3-person-appellations-20261006-i/job-01/use-map.tsv",
+      "sha256": "18414905357A7E03BA962BAE92E725870ABEE511F7A027CF6171DFC287174CAA",
+      "use": "已有称呼的精确用法和异形排除"
+    },
+    {
+      "path": "build/cli-construction/m3-realms-naming-20261006-f/job-01/naming.md",
+      "sha256": "B2E4BECBEE7274639B3FD005B273BFB1BB6534DD9A66FF3D311C0DF6FC6A3856",
+      "use": "SU-000379 标题所用婴变 realm N3"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "use-review.md",
+      "sha256": "2B95FA06BB4CEF96B31ED2473D2DD9D6DE454FC5AD5EDB5393FDACA963EFF615",
+      "top_level_rows": null,
+      "nested_contextual_name_uses": null
+    },
+    {
+      "path": "wanglin-use-map.jsonl",
+      "sha256": "AAAC5B58C4E66F3DABDE1B150E40CBDAF6D234F25B4A83D75F13EB456AB0ACB8",
+      "top_level_rows": 4647,
+      "nested_contextual_name_uses": 188
+    }
+  ],
+  "self_lock_note": "handoff-locks.json is not self-hashed; it records hashes for the substantive outputs."
+}

@@ -1,0 +1,181 @@
+{
+  "observed_utc": "2026-10-02T17:44:41.375616+00:00",
+  "producer_task_id": "01a0fd9d-ad9d-7e22-aa35-3ee05cd6bec5",
+  "before_cut_utc": "2026-10-02T17:41:22.392383+00:00",
+  "actual_model_contexts": [
+    {
+      "model": "gpt-6-luna",
+      "effort": "max"
+    }
+  ],
+  "commands": [
+    {
+      "line": 13,
+      "at": "2026-10-02T17:16:24.560Z",
+      "command": "Get-Content -Raw AGENTS.md; Get-Content -Raw docs/research/translation-preparation/tp3-reading-instructions-v3.md; Get-Content -Raw docs/research/translation-preparation/criteria-v3.md; Get-Content -Raw docs/research/translation-preparation/v3-normal-resource-entrypoints.md"
+    },
+    {
+      "line": 30,
+      "at": "2026-10-02T17:16:52.809Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 1 2"
+    },
+    {
+      "line": 39,
+      "at": "2026-10-02T17:17:16.631Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 3 4"
+    },
+    {
+      "line": 46,
+      "at": "2026-10-02T17:17:24.618Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 5 6"
+    },
+    {
+      "line": 55,
+      "at": "2026-10-02T17:17:47.258Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 7 8"
+    },
+    {
+      "line": 64,
+      "at": "2026-10-02T17:18:17.091Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 9 10"
+    },
+    {
+      "line": 73,
+      "at": "2026-10-02T17:18:42.958Z",
+      "command": "Select-String -Path scripts/research/translation-preparation/source_read.py -Pattern 'def query|args.query|matched|limit|--query' -Context 2,4"
+    },
+    {
+      "line": 80,
+      "at": "2026-10-02T17:18:46.744Z",
+      "command": "Get-Content scripts/research/translation-preparation/source_read.py | Select-Object -Skip 40 -First 40"
+    },
+    {
+      "line": 89,
+      "at": "2026-10-02T17:19:14.642Z",
+      "command": "$x = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --query '石珠' | ConvertFrom-Json; $h = @($x.paragraphs | Where-Object { [int]($_.unit_id.Substring(3)) -gt 10 }); $g = $h | Group-Object unit_id | Sort-Object { [int]($_.Name.Substring(3)) }; \"query=$($x.query) total=$($x.hits) later_than_B001=$($h.Count)\"; $g | ForEach-Object { \"$($_.Name):$($_.Count)\" }; \"first_later=$($h[0].paragraph_id)\"; \"last=$($h[-1].paragraph_id)\""
+    },
+    {
+      "line": 96,
+      "at": "2026-10-02T17:19:32.989Z",
+      "command": "$x = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --query '五朵白云' | ConvertFrom-Json; \"query=$($x.query) hits=$($x.hits)\"; $x.paragraphs | ForEach-Object { \"$($_.paragraph_id) $($_.text)\" }"
+    },
+    {
+      "line": 108,
+      "at": "2026-10-02T17:19:52.288Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 11 12"
+    },
+    {
+      "line": 117,
+      "at": "2026-10-02T17:20:18.597Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 13 14"
+    },
+    {
+      "line": 128,
+      "at": "2026-10-02T17:21:01.526Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 15 16"
+    },
+    {
+      "line": 141,
+      "at": "2026-10-02T17:22:06.852Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 17 18"
+    },
+    {
+      "line": 148,
+      "at": "2026-10-02T17:22:20.333Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 19 20"
+    },
+    {
+      "line": 161,
+      "at": "2026-10-02T17:23:18.484Z",
+      "command": "$x = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --query '石珠' | ConvertFrom-Json; $x.paragraphs | Where-Object { $_.unit_id -in @('SU-001183','SU-001234') } | ForEach-Object { \"$($_.paragraph_id) $($_.text)\" }"
+    },
+    {
+      "line": 170,
+      "at": "2026-10-02T17:23:41.902Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 21 22"
+    },
+    {
+      "line": 177,
+      "at": "2026-10-02T17:23:53.918Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 23 24"
+    },
+    {
+      "line": 184,
+      "at": "2026-10-02T17:24:11.464Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 25 26"
+    },
+    {
+      "line": 191,
+      "at": "2026-10-02T17:24:17.800Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 27 28"
+    },
+    {
+      "line": 200,
+      "at": "2026-10-02T17:24:40.668Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 29 30"
+    },
+    {
+      "line": 207,
+      "at": "2026-10-02T17:24:50.588Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 31 32"
+    },
+    {
+      "line": 214,
+      "at": "2026-10-02T17:25:10.051Z",
+      "command": "Get-Content scripts/research/translation-preparation/source_read.py -TotalCount 1"
+    },
+    {
+      "line": 221,
+      "at": "2026-10-02T17:25:14.412Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 25 26"
+    },
+    {
+      "line": 228,
+      "at": "2026-10-02T17:25:28.296Z",
+      "command": "$env:CODEX_THREAD_ID; Get-Date -AsUTC -Format o"
+    },
+    {
+      "line": 258,
+      "at": "2026-10-02T17:26:34.663Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 -c \"import json; p=json.load(open('data/research/translation-preparation/tp3-source-scope-v3.json',encoding='utf-8')); print(json.dumps({'frozen_utc':p['frozen_utc'],'owner_task_id':p['owner_task_id'],'TP2_gate':p['TP2_gate'],'source_sha256':p['source_sha256'],'registry_sha256':p['registry_sha256'],'helper_sha256':p['helper_sha256'],'body_units':p['body_units'],'body_paragraphs':p['body_paragraphs'],'body_characters':p['body_characters'],'files':p.get('files')},ensure_ascii=False,indent=2))\"; Get-Content scripts/research/translation-preparation/source_read.py -TotalCount 36"
+    },
+    {
+      "line": 279,
+      "at": "2026-10-02T17:28:49.410Z",
+      "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 -c \"import hashlib, json, pathlib; docs=['AGENTS.md','docs/research/translation-preparation/tp3-reading-instructions-v3.md','docs/research/translation-preparation/criteria-v3.md','docs/research/translation-preparation/v3-normal-resource-entrypoints.md','data/research/translation-preparation/tp3-source-scope-v3.json','scripts/research/translation-preparation/source_read.py','build/zh-critical.txt','[historical staging]/data/source/zh-critical.snapshot.txt','[historical staging]/data/book-registry-v1/registry.sqlite3']; print(json.dumps({p:(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest().upper() if pathlib.Path(p).exists() else None) for p in docs},ensure_ascii=False,indent=2)); w=[(140,7738),(82,4187),(63,4067),(64,4200),(57,4202),(68,4054),(67,4067),(55,3957),(61,3939),(66,4127),(64,4022),(74,4263),(66,4030),(66,4088),(67,3756),(71,3983)]; print('window sums',sum(x[0] for x in w),sum(x[1] for x in w))\"; Get-Date -AsUTC -Format o; Get-ChildItem Env: | Where-Object { $_.Name -match 'CODEX|MODEL' } | Select-Object -ExpandProperty Name"
+    },
+    {
+      "line": 302,
+      "at": "2026-10-02T17:30:58.877Z",
+      "command": "$q = @('探亲仙符','黄纸','千里符'); foreach ($term in $q) { $x = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --query $term | ConvertFrom-Json; $h = @($x.paragraphs | Where-Object { [int]($_.unit_id.Substring(3)) -gt 32 }); $g = $h | Group-Object unit_id | Sort-Object { [int]($_.Name.Substring(3)) }; \"query=$term hits=$($x.hits) later=$($h.Count) units=$((($g | ForEach-Object { $_.Name + ':' + $_.Count }) -join ','))\" }"
+    },
+    {
+      "line": 321,
+      "at": "2026-10-02T17:32:52.174Z",
+      "command": "Test-Path docs/research/translation-preparation/tp3-b001-production.md; Test-Path build/translation-preparation/tp3-v3/b001-production.json; Test-Path build/translation-preparation/tp3-v3; Get-Date -AsUTC -Format o"
+    },
+    {
+      "line": 403,
+      "at": "2026-10-02T17:40:13.051Z",
+      "command": "Get-Content -Raw docs/research/translation-preparation/tp3-b001-production.md; Get-Content -Raw build/translation-preparation/tp3-v3/b001-production.json"
+    },
+    {
+      "line": 438,
+      "at": "2026-10-02T17:41:05.183Z",
+      "command": "Get-Content build/translation-preparation/tp3-v3/b001-production.json | Select-Object -Skip 218 -First 24"
+    }
+  ],
+  "query_count_verification_metadata_only": {
+    "total": 63,
+    "after32": 41,
+    "first_after32": {
+      "paragraph_id": "SU-000046-P0010",
+      "ordinal": 46
+    },
+    "last_after32": {
+      "paragraph_id": "SU-001234-P0041",
+      "ordinal": 1234
+    }
+  },
+  "reading_note": "Only call/source metadata counted here; no claim to have read query paragraphs."
+}

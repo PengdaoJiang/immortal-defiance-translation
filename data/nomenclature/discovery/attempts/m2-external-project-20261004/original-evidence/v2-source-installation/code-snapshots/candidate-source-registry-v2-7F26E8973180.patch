@@ -1,0 +1,104 @@
+diff --git a/scripts/novel_pipeline.py b/scripts/novel_pipeline.py
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -7580,17 +7580,21 @@ def _assemble_m2_external_repair(candidate_root: Path, *, captured_at: str | None,
+     receipts = validate_task_receipts(candidate_registry)
+     if not receipts["valid"]:
+         raise PipelineError("M2 v2 transaction has invalid receipts: " + "; ".join(receipts["errors"][:8]))
+-    _validate_m2_repair_source_registry(candidate_sources)
+     if (candidate_nom / "n0-inventory-coverage.tsv").read_bytes() != N0_INVENTORY_COVERAGE_PATH.read_bytes():
+         raise PipelineError("M2 v2 transaction must retain the historical N0 ledger unchanged")
+     for name in ("english-precedents", "rendering-candidates"):
+         if (candidate_nom / f"{name}.tsv").read_bytes() != (NOMENCLATURE_DIR / f"{name}.tsv").read_bytes():
+             raise PipelineError("M2 v2 transaction cannot modify historical English candidates")
+     report = validate_nomenclature(corpus, critical, nomenclature_dir=candidate_nom,
+         research_sources_path=candidate_sources, receipt_path=candidate_registry,
+         coverage_path=candidate_nom / "n0-inventory-coverage.tsv", _chinese_only=True)
+     if not report["valid"] or not report["chinese_research_complete"]:
+         raise PipelineError("M2 v2 transaction requires complete current Chinese evidence: " + "; ".join(report["errors"][:12]))
++    _validate_m2_external_v2_source_registry(
++        candidate_sources,
++        candidate_origin_path=candidate_nom / "chinese-origins.tsv",
++        candidate_report=report,
++    )
+     try:
+         from scripts.m2_recovery_successor import m0_external_route_compatibility
+     except ModuleNotFoundError:
+@@ -16098,7 +16102,77 @@ def _validate_m2_repair_source_registry(
+             + ", ".join(english_stage_ids[:8])
+         )
+ 
+ 
++def _validate_m2_external_v2_source_registry(
++    candidate_path: Path,
++    *,
++    candidate_origin_path: Path,
++    candidate_report: dict[str, Any],
++) -> None:
++    """Select v2 additions only from the current validated evidence graph."""
++    if not isinstance(candidate_report, dict) or candidate_report.get("valid") is not True:
++        raise PipelineError("M2 v2 source additions require a valid current nomenclature report")
++    screening = candidate_report.get("external_screening")
++    if (not isinstance(screening, dict) or screening.get("valid") is not True
++            or screening.get("complete") is not True):
++        raise PipelineError("M2 v2 source additions require complete validated screening")
++    groups = screening.get("groups")
++    inherited_group_ids = screening.get("inherited_group_ids")
++    if (not isinstance(groups, list) or not isinstance(inherited_group_ids, list)
++            or any(not isinstance(gid, str) for gid in inherited_group_ids)):
++        raise PipelineError("M2 v2 validated screening source links are malformed")
++
++    current_rows = _read_exact_tsv_rows(
++        RESEARCH_SOURCES_PATH, RESEARCH_SOURCE_HEADER, label="formal research source registry"
++    )
++    candidate_rows = _read_exact_tsv_rows(
++        candidate_path, RESEARCH_SOURCE_HEADER, label="M2 v2 research source registry candidate"
++    )
++    if len(candidate_rows) < len(current_rows) or candidate_rows[:len(current_rows)] != current_rows:
++        raise PipelineError("M2 v2 source registry must preserve every formal row exactly and in order")
++    appended_rows = candidate_rows[len(current_rows):]
++    if not appended_rows:
++        return
++
++    origin_rows = _read_exact_tsv_rows(
++        candidate_origin_path,
++        NOMENCLATURE_TABLE_SCHEMAS["chinese-origins"],
++        label="M2 v2 Chinese-origin candidate",
++    )
++    origins_by_id = {row["claim_id"]: row for row in origin_rows}
++    if len(origins_by_id) != len(origin_rows):
++        raise PipelineError("M2 v2 Chinese-origin claims contain duplicate IDs")
++    selected_claim_ids = {
++        claim_id for group in groups if group["mode"] in {"reuse", "new-research"}
++        for claim_id in group["required_claim_ids"]
++    }
++    if any(claim_id not in origins_by_id or origins_by_id[claim_id]["status"] != "supported"
++           or not origins_by_id[claim_id]["source_id"] for claim_id in selected_claim_ids):
++        raise PipelineError("M2 v2 selected external claim lacks a supported registered source")
++    selected_source_ids = {
++        origins_by_id[claim_id]["source_id"] for claim_id in selected_claim_ids
++    }
++    for group in groups:
++        if group["group_id"] not in inherited_group_ids:
++            continue
++        chain = group.get("inherited_chain")
++        members = chain.get("members") if isinstance(chain, dict) else None
++        if not isinstance(members, list) or not members:
++            raise PipelineError("M2 v2 inherited source chain has no validated members")
++        for member in members:
++            source_ids = member.get("source_ids") if isinstance(member, dict) else None
++            if not isinstance(source_ids, list) or not source_ids or any(not isinstance(value, str) for value in source_ids):
++                raise PipelineError("M2 v2 inherited member source selection is malformed")
++            selected_source_ids.update(source_ids)
++
++    # validate_nomenclature has already checked metadata, language, platform and each cited chain.
++    # Here every new registry row must actually be selected by those validated claims or members.
++    unselected_ids = sorted({row["source_id"] for row in appended_rows} - selected_source_ids)
++    if unselected_ids:
++        raise PipelineError("M2 v2 may append only sources selected by validated claims or inherited members: "
++                            + ", ".join(unselected_ids[:8]))
++
++
+ def _validate_m2_repair_scope_topology(
+     new_scopes: set[str],
+     *,

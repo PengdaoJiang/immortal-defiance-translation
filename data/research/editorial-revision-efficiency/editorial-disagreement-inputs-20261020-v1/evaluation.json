@@ -1,0 +1,86 @@
+{
+  "kind": "frozen-local-use-mechanism-evaluation",
+  "experimental_only": true,
+  "model_calls": 4,
+  "retries_after_model_call": 0,
+  "formal_acceptance": false,
+  "formal_installation": false,
+  "propagation_tested": false,
+  "global_30_60_proven": false,
+  "runtime_sha256_observed_after_runs": "ED3E29D6F2534DB6BEDF84D2E08EF5D9B7D93AE5FFCC589105BFE44FB821592B",
+  "pre_model_failure": {
+    "path": "build/editorial-disagreement-use-a-20261020-v1/summary.json",
+    "sha256": "4E8CA9E7CA8623EC14659CB1845595D862991FA9DA903FC4ADF27F44F98867A1",
+    "model_calls": 0,
+    "cause": "Direct Python script invocation could not import the repository scripts package.",
+    "resolution": "Direct entry now resolves imports relative to its own checkout; a real isolated Python subprocess regression was added.",
+    "first_failure_to_case_a_archive_seconds": 168.68998759999602
+  },
+  "runs": [
+    {
+      "case": "use-a",
+      "summary_path": "build/editorial-disagreement-use-a-20261020-v2/summary.json",
+      "summary_sha256": "E277F165058B9561228EB6AFBE699858E3499BE0C146A9B3F42F102B6F52556E",
+      "replay_seconds": 31.99357059999602,
+      "observed_verdicts": ["reject", "reject"],
+      "observation": "Both independently identified the change from a conjecture about the third soul's location to an attribution of action to Kunxu."
+    },
+    {
+      "case": "use-b",
+      "summary_path": "build/editorial-disagreement-use-b-20261020-v1/summary.json",
+      "summary_sha256": "B2FE98D9CBA8551DA93A46F295F28D06B135D69B1E71C2F5AE82CC239899EB64",
+      "replay_seconds": 38.57520040002419,
+      "observed_verdicts": ["accept", "accept"],
+      "observation": "Both accepted the exact supplied use-policy scope; neither required additional premises or rewrote the candidate. This is not formal acceptance of the item."
+    }
+  ],
+  "local_turn_context_verification": {
+    "method": "For each exact new task ID, the single turn_context and task_complete were read; the actual user-message text and final event text hashes matched the archived prompt/output hashes, and output file bytes matched the same hash.",
+    "model": "gpt-6-astra",
+    "effort": "xhigh",
+    "mode_reasoning_effort": "xhigh",
+    "all_four_prompt_and_result_hashes_matched": true,
+    "service_tier": "default requested; server-resolved tier not independently verified",
+    "turns": [
+      {
+        "case": "use-a", "role": "S",
+        "task_id": "01a15577-9545-7123-b6f0-f00bf58ef585",
+        "turn_id": "01a15577-98fe-75f2-b47f-4ddeee1f76e4",
+        "duration_ms": 29207, "time_to_first_token_ms": 25977
+      },
+      {
+        "case": "use-a", "role": "U",
+        "task_id": "01a15577-9545-7682-a540-5c9d92492e22",
+        "turn_id": "01a15577-98e7-76f2-b1e5-0d1d02c1f566",
+        "duration_ms": 25606, "time_to_first_token_ms": 22068
+      },
+      {
+        "case": "use-b", "role": "S",
+        "task_id": "01a15578-393b-7851-88d2-2de2024c1f61",
+        "turn_id": "01a15578-3bb9-7e63-921a-f6ddec67a3fd",
+        "duration_ms": 36220, "time_to_first_token_ms": 32599
+      },
+      {
+        "case": "use-b", "role": "U",
+        "task_id": "01a15578-393a-7893-b854-907d2b3aa844",
+        "turn_id": "01a15578-3b22-7f93-8619-a9cae586b2c1",
+        "duration_ms": 33959, "time_to_first_token_ms": 29140
+      }
+    ]
+  },
+  "reported_cli_usage": {
+    "input_tokens": 31742,
+    "output_tokens": 4458,
+    "reasoning_output_tokens_included_in_output": 3687,
+    "note": "Four distinct fresh sessions. CLI counters are not credits or weekly-budget consumption."
+  },
+  "limits": [
+    "Only one known historical error and its existing correction, under an explicit local use-policy scope; no general precision or recall estimate.",
+    "The correction had prior counter-review support but no final adjudication; the reference is not an unquestionable gold answer.",
+    "Both full pairs exceeded 30 seconds even in the bounded replay. Input preparation and research preceding replay are not included; this is not original user-request latency.",
+    "Case input counters and cache hits differed; timing differences are not a controlled causal comparison.",
+    "Turn duration and time-to-first-token are composite runtime observations, not separately measured queueing or pure reasoning durations.",
+    "No vote, synthesized verdict, producer-counterreview-adjudicator replacement, propagation, default switch or construction resumption occurred.",
+    "The shared-miss wing-detachment example and erroneous-counterargument example were not tested in these four calls."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-13",
+  "scope": "isolated naming experiment; not formal M3 acceptance",
+  "requested_model": "gpt-6-astra",
+  "requested_reasoning_effort": "xhigh",
+  "model_control": "explicit collaboration.spawn_agent parameters; no silent model substitution requested",
+  "fork_turns": "none",
+  "root_task_id": "01a0b8c1-7ced-7c41-b368-e277ca11bdab",
+  "common_input_sha256": "04856D818E1B86B17F85545F9117492704B486ED7EB805B47ACD92EE2B4AAA30",
+  "guidance_sha256": "9BDEA7865A7FFB426F21E310BCE91F8EC59770864686C41EDE421A579B9B7E41",
+  "protocol_sha256": "77EF91858B48D09DA3FCC318D3EE64BEFFE85CC4F0110A34D6951DE694AC25E9",
+  "groups": 5,
+  "naming_objects": 17,
+  "source_paragraphs": 17,
+  "runs": [
+    {"run": "a", "native_task": "/root/naming_exp_run_a", "condition": "ordinary literary naming", "output": "build/research/naming-guidance-experiment-20261013/run-a.md"},
+    {"run": "b", "native_task": "/root/naming_exp_run_b", "condition": "four principles", "output": "build/research/naming-guidance-experiment-20261013/run-b.md"},
+    {"run": "c", "native_task": "/root/naming_exp_run_c", "condition": "four principles independent repeat", "output": "build/research/naming-guidance-experiment-20261013/run-c.md"}
+  ],
+  "review_labels_fixed_before_outputs": {"甲": "b", "乙": "a", "丙": "c"},
+  "identity_note": "Native task paths are tool-returned execution identities, not invented canonical task UUIDs or formal receipt identities. No formal acceptance chain is claimed.",
+  "experiment_status": "completed; no formal names or construction rules changed",
+  "output_sha256": {
+    "a": "296732B700A6631D634B893AFA3EEEEE0BF6891725676CF76C2A4CD829D095A9",
+    "b": "AF76712043ACBCE626D12B9A6437E5EAFA1F2CDFAF865F9ADDFF9A0BF86D248A",
+    "c": "56419B3DF594328A2B3045A19BC18868B52C0756F8A47698AD78E50D7DDD5AFB"
+  },
+  "root_rules_sha256": "94026F6BECFB6150A1D9569C35EB06D28E7B05BB70D47D13F924BCD940012EB1",
+  "comparison_criteria_sha256": "8DAC75B4003A54EDD5296EFCFB610ADF6C9962A3B0636DCEC76D0D0E56017359",
+  "blinded_candidates_sha256": "9FD14C39960F052CE59A84451D9AF1F66D7CEB196F2FC1613BC161F5FF529E9E",
+  "anonymization_check": "The five substantive sections of every candidate were preserved verbatim in the preassigned label order; only headers and condition/input metadata were omitted.",
+  "independent_comparison": {
+    "native_task": "/root/naming_exp_blind_review",
+    "requested_model": "gpt-6-astra",
+    "requested_reasoning_effort": "xhigh",
+    "fork_turns": "none",
+    "output": "build/research/naming-guidance-experiment-20261013/independent-comparison.md",
+    "sha256": "CAA2FA11AE98DEF6704147696033B594B9BF7B3FF4AEA4A48CA324084A4763DE",
+    "limitations": "Condition labels concealed, not a fully blinded study; same model family as producers; no formal acceptance."
+  },
+  "summary_report": "docs/research/naming-guidance-experiment-20261013.md"
+}

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/immortal-defiance/pilot-approval.schema.json",
+  "title": "Representative pilot translation approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "source_critical_sha256",
+    "nomenclature_manifest_sha256",
+    "style_guide_sha256",
+    "required_categories",
+    "samples",
+    "producer_receipt_id",
+    "review_receipt_id",
+    "adjudication_receipt_id",
+    "dossier_path",
+    "updated_at",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "status": {
+      "enum": ["not-started", "in-progress", "in-review", "approved", "stale"]
+    },
+    "source_critical_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "nomenclature_manifest_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "style_guide_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "required_categories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "samples": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sample" }
+    },
+    "producer_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "review_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "adjudication_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "dossier_path": { "$ref": "#/$defs/nullableDossierPath" },
+    "updated_at": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "format": "date-time" }
+      ]
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "nullableSha256": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[A-F0-9]{64}$" }
+      ]
+    },
+    "nullableReceiptId": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^RCP-[0-9]{8}-[0-9]{4}$" }
+      ]
+    },
+    "nullableDossierPath": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^(?:data|docs)/.+" }
+      ]
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_id",
+        "category",
+        "source_unit_id",
+        "source_paragraph_ids",
+        "source_unit_critical_sha256",
+        "target_segments",
+        "status",
+        "notes"
+      ],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "pattern": "^PILOT-[0-9]{3}$"
+        },
+        "category": { "type": "string", "minLength": 1 },
+        "source_unit_id": {
+          "type": "string",
+          "pattern": "^SU-[0-9]{6}$"
+        },
+        "source_paragraph_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^SU-[0-9]{6}-P[0-9]{4}$"
+          }
+        },
+        "source_unit_critical_sha256": {
+          "type": "string",
+          "pattern": "^[A-F0-9]{64}$"
+        },
+        "target_segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target_segment_id", "source_paragraph_ids", "en"],
+            "properties": {
+              "target_segment_id": {
+                "type": "string",
+                "pattern": "^SU-[0-9]{6}-T[0-9]{4}$"
+              },
+              "source_paragraph_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "description": "Source IDs are unique within one target segment. The same declared source paragraph may appear in multiple target segments of this sample for one-to-many literary alignment.",
+                "items": {
+                  "type": "string",
+                  "pattern": "^SU-[0-9]{6}-P[0-9]{4}$"
+                }
+              },
+              "en": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "status": {
+          "enum": ["draft", "in-review", "approved", "stale"]
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "not-started" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "source_critical_sha256": { "type": "null" },
+          "nomenclature_manifest_sha256": { "type": "null" },
+          "style_guide_sha256": { "type": "null" },
+          "samples": { "maxItems": 0 },
+          "producer_receipt_id": { "type": "null" },
+          "review_receipt_id": { "type": "null" },
+          "adjudication_receipt_id": { "type": "null" },
+          "dossier_path": { "type": "null" },
+          "updated_at": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "approved" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "source_critical_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "nomenclature_manifest_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "style_guide_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "samples": {
+            "minItems": 1,
+            "items": {
+              "allOf": [
+                { "$ref": "#/$defs/sample" },
+                { "properties": { "status": { "const": "approved" } } }
+              ]
+            }
+          },
+          "producer_receipt_id": { "type": "string", "minLength": 1 },
+          "review_receipt_id": { "type": "string", "minLength": 1 },
+          "adjudication_receipt_id": { "type": "string", "minLength": 1 },
+          "dossier_path": { "type": "string", "minLength": 1 },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  ]
+}

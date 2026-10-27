@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "artifact": "identity-attachments.json",
+  "status": "implementation-proposal-not-PROJECT-acceptance",
+  "current_candidate": {
+    "items_path": "build/staging/m2-external-20261004-current-candidate/nomenclature/items.tsv",
+    "items_sha256": "BF0942E4B7C7D2ACEC4215A6F96B0D8F0615310C2527A2FA10C9FC68AE27B7FF",
+    "forms_path": "build/staging/m2-external-20261004-current-candidate/nomenclature/forms.tsv",
+    "forms_sha256": "4045C849B5422AE3CA057F01C1ADFC196D0CBF6CD379D58FF6811EECD09DCB04",
+    "item_record_hash_convention": "novel_pipeline.canonical_payload_sha256 over the selected TSV row as a string-valued mapping"
+  },
+  "decision_chains": {
+    "dawn_five_rework": {
+      "producer": {
+        "task_id": "/root/r1_v06_rework_producer",
+        "md": {
+          "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.md",
+          "sha256": "3F05E1D1413A353AB240E8BAF79B42B489DE274B57EDAAB931301116C409E15B"
+        },
+        "json": {
+          "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+          "sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+          "payload_sha256": "117E0AA63BB93DC2E7ADD6E24F00AFB269CC861386FCAA700C8E7790BDFF9866"
+        }
+      },
+      "counter": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudicator": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      }
+    },
+    "retirements_1189_1199": {
+      "producer": {
+        "task_id": "/root/m2_178_200_close_read",
+        "path": "data/nomenclature/discovery/m2-final-producer-retirement-literary-ledger.jsonl",
+        "sha256": "69052F0C9793D992B0659C122CE825895B8AD613CDAD67D9F33832D46E3C9293"
+      },
+      "counter": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-retirements.counter-review.md",
+        "sha256": "5FAF0372EF0631E75351303FB1F486B6468C1333C0FAB6877DB83C3309100554"
+      },
+      "adjudicator": {
+        "task_id": "/root/r1_n1_seven_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-retirements.adjudication.md",
+        "sha256": "27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB"
+      },
+      "producer_records": [
+        {
+          "item_id": "NOM-001189",
+          "line": 17,
+          "record_c": "1FDDA94EB0B365412541E8E99D910FBE2A03DC838BFE4EE021090D32CE53DB67"
+        },
+        {
+          "item_id": "NOM-001199",
+          "line": 18,
+          "record_c": "EDC6D179585DE8879C2D3BAC185A2E83F501D57E10E08FB56D6151B1A6272728"
+        }
+      ],
+      "scope": "既裁受限归并链；这里只核当前字段并补溯源附件，不再批准归并或改写当前字段。"
+    }
+  },
+  "attachments": [
+    {
+      "item_id": "NOM-000875",
+      "attachment_kind": "adjudicated-Chinese-item-field-provenance",
+      "current_item_anchor": "SU-000973#heading",
+      "producer_component": {
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+        "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+        "key": "DR5-ITEM-C-875",
+        "canonical_sha256": "5DDE7357AEB987C1E58381DDAF9143F3B4CC8C3CF20895E42721F0F61F7555B4"
+      },
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "action": "按item-fields.patch.json所列字段挂接已裁定的中文说明；不改变canonical_owner_id、英文关系、NAME/M3、claims或receipt。"
+    },
+    {
+      "item_id": "NOM-000877",
+      "attachment_kind": "adjudicated-Chinese-item-field-provenance",
+      "current_item_anchor": "SU-000979-P0047",
+      "producer_component": {
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+        "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+        "key": "DR5-ITEM-C-877",
+        "canonical_sha256": "B922A1F1B4CD2B963A260A0247105B454B7ADC523B07207FADA8490285BEE291"
+      },
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "action": "按item-fields.patch.json所列字段挂接已裁定的中文说明；不改变canonical_owner_id、英文关系、NAME/M3、claims或receipt。"
+    },
+    {
+      "item_id": "NOM-000880",
+      "attachment_kind": "adjudicated-Chinese-item-field-provenance",
+      "current_item_anchor": "SU-000983-P0035",
+      "producer_component": {
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+        "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+        "key": "DR5-ITEM-C-880",
+        "canonical_sha256": "7AABACF0D03F0C08FBAA1ADCA15D2FD43FEAD22B1209A2BF6261BA94B9DD3AA1"
+      },
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "action": "按item-fields.patch.json所列字段挂接已裁定的中文说明；不改变canonical_owner_id、英文关系、NAME/M3、claims或receipt。"
+    },
+    {
+      "item_id": "NOM-000881",
+      "attachment_kind": "adjudicated-Chinese-item-field-provenance",
+      "current_item_anchor": "SU-000983-P0039",
+      "producer_component": {
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+        "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+        "key": "DR5-ITEM-C-881",
+        "canonical_sha256": "3FAFEB1708519DD4D4605A370F9E09DACBEB14FA98C077BCD6BA617DAFC076FE"
+      },
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "action": "按item-fields.patch.json所列字段挂接已裁定的中文说明；不改变canonical_owner_id、英文关系、NAME/M3、claims或receipt。"
+    },
+    {
+      "item_id": "NOM-000878",
+      "attachment_kind": "single-active-Chinese-organization-owner-and-limited-forms",
+      "current_item_anchor": "SU-000981-P0052",
+      "proposed_item_anchor": "SU-000524-P0006",
+      "producer_component": {
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+        "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+        "key": "DR5-ITEM-C-878",
+        "canonical_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+      },
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "form_appends": [
+        {
+          "form_id": "FORM-000546",
+          "item_id": "NOM-000878",
+          "zh_form": "炼魂部落",
+          "component_key": "DR5-FORM-878-LONG",
+          "component_sha256": "7D7236028E4738D1D171D88B5601C8B5E59711A28DC6EE429E6784B709E4927B",
+          "anchor": "SU-000524-P0007",
+          "producer_file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+          "counter_review": {
+            "task_id": "/root",
+            "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+            "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+          },
+          "adjudication": {
+            "task_id": "/root/r1_n0_530_541_counter",
+            "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+            "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+          },
+          "prior_same_item_surface_matches": 0,
+          "form_id_previously_used": false
+        },
+        {
+          "form_id": "FORM-000547",
+          "item_id": "NOM-000878",
+          "zh_form": "炼魂宗",
+          "component_key": "DR5-FORM-878-RENAMED",
+          "component_sha256": "4FB5000064D9840AE12C14EDF87A8C45B23447B1C1B9E0AE697ED8B0EC4B9F5E",
+          "anchor": "SU-000986-P0001",
+          "producer_file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+          "counter_review": {
+            "task_id": "/root",
+            "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+            "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+          },
+          "adjudication": {
+            "task_id": "/root/r1_n0_530_541_counter",
+            "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+            "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+          },
+          "prior_same_item_surface_matches": 0,
+          "form_id_previously_used": false
+        }
+      ],
+      "identity_boundary": {
+        "narrative": "妖灵组织沿524所命短名“炼魂”→受限长式“炼魂部落”→986改制称名“炼魂宗”连续；不把跨时段称名登记为自由替换。",
+        "NOM_001729": "同一部落阶段长式的历史条目，保留旧ID/N1/batch/claims/dossiers/receipts/M3历史，不再保留为第二活动owner。",
+        "NOM_000189": "毗卢旧宗保持独立；传承不等于组织同一。",
+        "NOM_000188": "术法保持独立；共同体和术法不合并。",
+        "m3": "当前canonical_owner_id字段原值保持，既不清空878现有值，也不给1729新指向；不生成英文名称或关系。"
+      },
+      "action": "按已裁定的新中文owner与字段/形式提案准确挂接；本附件不构成新的身份裁定或PROJECT验收。"
+    },
+    {
+      "item_id": "NOM-001729",
+      "attachment_kind": "historical-duplicate-activity-exit",
+      "current_item_anchor": "SU-000524-P0007",
+      "producer_component": {
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+        "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+        "key": "DR5-ITEM-C-1729-HISTORY",
+        "canonical_sha256": "5ECA346E977AE41A0C2D696A7AB92C9CDFDD122C2DEFD1BD73CFBA5F5116995F"
+      },
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "original_history": {
+        "n1_ledger": {
+          "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+          "line": 1706,
+          "raw_sha256": "333D2288EED96588B4C176180965D0B9A7B7F962AE06540D1A630412F6E52955",
+          "record_c": "561F7EE1CC53C9ED5A1ADC13A9796350E3F33DA57510B70454AAC08819B79ADD"
+        },
+        "package_record": {
+          "path": "data/nomenclature/batches/M2-N1-0087.m2-repair-20260828.producer.json",
+          "pointer": "/item_records/8",
+          "record_c": "9004E3E96945BF575DD11077F517D08EDFC97AA1F2D929C45515FBF1B1DF56A4"
+        },
+        "exit_component": {
+          "proposal_key": "DR5-RETIRE-1729-TO-878",
+          "canonical_sha256": "DBA15D15B181A2BF47685EF3C6B722C5156E29D568BACE891748DE57C3561AAB",
+          "proposal_record_c": "0CB83A909E96A7723A65949B2A78A1528B7F9875F198F8CC73DE2E60D3B0167F"
+        }
+      },
+      "preserved": {
+        "historical_item_id": "NOM-001729",
+        "historical_batch_id": "M2-N1-0087",
+        "original_N1_author_and_receipt_history": true,
+        "correct_novel_sense_and_uncertainty": true,
+        "canonical_owner_id": "(current candidate value is empty; leave empty and do not redirect)",
+        "original_forms_11_12": "not re-added",
+        "english_term_relations_and_NAME_M3": "not changed"
+      },
+      "action": "仅把候选项状态/说明投影为退出重复活动owner的历史记录；不删旧N1，不重署，不改旧receipt、canonical_owner_id或M3历史指针。"
+    },
+    {
+      "item_id": "NOM-001189",
+      "attachment_kind": "link-existing-retirement-adjudication-only",
+      "current_candidate_record_sha256": "92CE7C53F742D63AEB95594089D52F3631E1F6DFF99360A7B8B4D16BF6F1661E",
+      "verified_current_fields": {
+        "research_status": "deprecated",
+        "first_source_unit": "SU-001450",
+        "context_anchor": "SU-001450-P0039",
+        "canonical_owner_id": "",
+        "adjudicated_target_item": "NOM-001289",
+        "notes_sha256": "B7D433EFB6F49FAB059816310F28C8E51710A9733CC138F78224F3C11CD780FF"
+      },
+      "producer_record": {
+        "path": "data/nomenclature/discovery/m2-final-producer-retirement-literary-ledger.jsonl",
+        "line": 17,
+        "record_c": "1FDDA94EB0B365412541E8E99D910FBE2A03DC838BFE4EE021090D32CE53DB67",
+        "task_id": "/root/m2_178_200_close_read"
+      },
+      "counter_evidence": {
+        "path": "data/nomenclature/discovery/r1-20260919-retirements.counter-review.md",
+        "line": 37,
+        "file_sha256": "5FAF0372EF0631E75351303FB1F486B6468C1333C0FAB6877DB83C3309100554",
+        "task_id": "/root"
+      },
+      "adjudication": {
+        "path": "data/nomenclature/discovery/r1-20260919-retirements.adjudication.md",
+        "line": 58,
+        "file_sha256": "27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB",
+        "task_id": "/root/r1_n1_seven_counter",
+        "disposition": "采纳"
+      },
+      "action": "current fields match the locked bounded adjudication; no item-field patch. Attach the exact existing P/C/A chain only; do not re-approve or rewrite the merge."
+    },
+    {
+      "item_id": "NOM-001199",
+      "attachment_kind": "link-existing-retirement-adjudication-only",
+      "current_candidate_record_sha256": "2C8208D70B9900A70EBEDEEF2E8A7479ED2A576CCDC9A8C117F13ECBC25D4F40",
+      "verified_current_fields": {
+        "research_status": "deprecated",
+        "first_source_unit": "SU-001487",
+        "context_anchor": "SU-001487-P0055",
+        "canonical_owner_id": "",
+        "adjudicated_target_item": "NOM-001289",
+        "notes_sha256": "024110F64CB909314E8F5404C9138D3D7D59A4AB9B0CD8FE9112F708D774256E"
+      },
+      "producer_record": {
+        "path": "data/nomenclature/discovery/m2-final-producer-retirement-literary-ledger.jsonl",
+        "line": 18,
+        "record_c": "EDC6D179585DE8879C2D3BAC185A2E83F501D57E10E08FB56D6151B1A6272728",
+        "task_id": "/root/m2_178_200_close_read"
+      },
+      "counter_evidence": {
+        "path": "data/nomenclature/discovery/r1-20260919-retirements.counter-review.md",
+        "line": 38,
+        "file_sha256": "5FAF0372EF0631E75351303FB1F486B6468C1333C0FAB6877DB83C3309100554",
+        "task_id": "/root"
+      },
+      "adjudication": {
+        "path": "data/nomenclature/discovery/r1-20260919-retirements.adjudication.md",
+        "line": 59,
+        "file_sha256": "27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB",
+        "task_id": "/root/r1_n1_seven_counter",
+        "disposition": "采纳"
+      },
+      "action": "current fields match the locked bounded adjudication; no item-field patch. Attach the exact existing P/C/A chain only; do not re-approve or rewrite the merge."
+    }
+  ],
+  "proposed_form_appends": [
+    {
+      "form_id": "FORM-000546",
+      "item_id": "NOM-000878",
+      "zh_form": "炼魂部落",
+      "component_key": "DR5-FORM-878-LONG",
+      "component_sha256": "7D7236028E4738D1D171D88B5601C8B5E59711A28DC6EE429E6784B709E4927B",
+      "anchor": "SU-000524-P0007",
+      "producer_file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "prior_same_item_surface_matches": 0,
+      "form_id_previously_used": false
+    },
+    {
+      "form_id": "FORM-000547",
+      "item_id": "NOM-000878",
+      "zh_form": "炼魂宗",
+      "component_key": "DR5-FORM-878-RENAMED",
+      "component_sha256": "4FB5000064D9840AE12C14EDF87A8C45B23447B1C1B9E0AE697ED8B0EC4B9F5E",
+      "anchor": "SU-000986-P0001",
+      "producer_file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "prior_same_item_surface_matches": 0,
+      "form_id_previously_used": false
+    },
+    {
+      "form_id": "FORM-000548",
+      "item_id": "NOM-000881",
+      "zh_form": "黑石像",
+      "component_key": "DR5-FORM-881-PRECURSOR",
+      "component_sha256": "561FD223D8DCD08EB261CCB71DF0D3AB5C414CF2DEFD7F1E3718C79C4E3EEE97",
+      "anchor": "SU-000981-P0063",
+      "producer_file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "prior_same_item_surface_matches": 0,
+      "form_id_previously_used": false
+    },
+    {
+      "form_id": "FORM-000549",
+      "item_id": "NOM-000881",
+      "zh_form": "老祖石像",
+      "component_key": "DR5-FORM-881-ELDER",
+      "component_sha256": "6F16EA8E5C1E2354B81B035478FDE9B2016EE9A3E0901D62C3359CA5B0D1D9E5",
+      "anchor": "SU-000983-P0039",
+      "producer_file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "prior_same_item_surface_matches": 0,
+      "form_id_previously_used": false
+    },
+    {
+      "form_id": "FORM-000550",
+      "item_id": "NOM-000881",
+      "zh_form": "黑石石像",
+      "component_key": "DR5-FORM-881-COMPETING",
+      "component_sha256": "CE27244C473C837BD1339F973BCB68F64EE37B52ECC1F17B13DFA6E81E30AFBD",
+      "anchor": "SU-000989-P0012",
+      "producer_file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+      "counter_review": {
+        "task_id": "/root",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+        "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+      },
+      "adjudication": {
+        "task_id": "/root/r1_n0_530_541_counter",
+        "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+        "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+      },
+      "prior_same_item_surface_matches": 0,
+      "form_id_previously_used": false
+    }
+  ],
+  "source_anchor_checks": {
+    "current_critical_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+    "paragraphs_manifest_sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB",
+    "dawn_P_locked_78_paragraph_anchors": "all current critical hashes and source_line values equal P locks",
+    "dawn_headings": {
+      "SU-000973#heading": "FA6B315F53B069C68A8972E16A0B9469E9A25983D88A92EC8ECAAE32374F5F98",
+      "SU-000986#heading": "F02F54DC0B72CF82A78143CCAC8BA2677C09A9D78141ABD545C100F8B3E2FBC9"
+    },
+    "retirement_1189_1199_anchor_hashes": {
+      "SU-001450-P0039": "88A7356BE8AE8156D621E7835425963A504468C5988B40AF111774A8D6C029AD",
+      "SU-001450-P0040": "4B1E8FB2F6657D312D781A9D282E4CB7B0763ECCCAAC94FF191BF9F88FBCB45B",
+      "SU-001702#heading": "E98A91311EA2E60E3DD3108D5D68E7BE7D044AF75777B392F8F04651C7E92862",
+      "SU-001702-P0037": "CD0476250B1B10679A40C03930B82B473765F9D5FF157667527DD4C19BEF2BEA",
+      "SU-001702-P0038": "63F2819373AFCF7A345F92FC97B31411854DF40D99771024D0459564BF057CE3",
+      "SU-001702-P0039": "5FA6EDE1F5D7BABD4BF107D8794CD0987522A72B1CCCB1CA211091D626CFC04B",
+      "SU-001487-P0055": "62389827E2146AC5AB99F99354FCAC65A92F5944977EE51EA0AE1664A64EB931",
+      "SU-001711-P0005": "914AEA597FD42200640D7D3245316D705B2CF7F2D33393DAE1541916B851EE5D"
+    },
+    "retirement_historical_per_anchor_lock_limit": "The retirement chain records AF047 global locks and an aggregate selected-reading-set digest, not per-anchor historic critical hashes for these IDs. Current D758 hashes are recorded above; all cited paragraphs and the SU-001702 heading have no patch_ids."
+  },
+  "prohibitions_observed": [
+    "No claims or sources were added or duplicated.",
+    "No new task_id, producer identity, or receipt was created for this implementation proposal.",
+    "No M3/English terminology, relationship, NAME field, gate, or formal ledger was changed."
+  ]
+}

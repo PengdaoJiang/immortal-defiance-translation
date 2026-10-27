@@ -1,0 +1,65 @@
+{
+  "artifact": "m3-measures-time-naming",
+  "status": "internal-handoff-draft",
+  "created_local_date": "2026-10-06",
+  "identity": {
+    "source": "first stdout.jsonl event",
+    "event_type": "thread.started",
+    "thread_id": "01a10ff5-2333-7a00-82fe-a46c98611439",
+    "task_id": null,
+    "owner_or_inherited_environment_id_used_as_signer": false
+  },
+  "scope": {
+    "objects": [
+      "NOM-000026", "NOM-000028", "NOM-000034", "NOM-000038",
+      "NOM-000077", "NOM-000090", "NOM-000109", "NOM-000116",
+      "NOM-000275", "NOM-000381", "NOM-000434", "NOM-000993",
+      "NOM-001094", "NOM-001042", "NOM-001262", "NOM-002476",
+      "NOM-002493", "NOM-002825"
+    ],
+    "provisional_package": "M3-N2N4-0081",
+    "n2_n3": "all 18 items covered provisionally",
+    "n4": "11 natural subfamilies closed; 7 high-frequency subfamilies explicitly incomplete in use-review.md",
+    "formal_acceptance": false,
+    "formal_receipt": false,
+    "formal_identifier_allocation": false
+  },
+  "boundary_locks": {
+    "accepted_chinese_critical_text_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+    "m2_snapshot_sha256": "104BB46B31D62A64D2AAC727DB822A62C08563DDC6D4506C3D2FB6739B9BD29B",
+    "m2_chinese_projection_sha256": "56072854BB15CEA239D9CB3F9671E4F62B0CACD1DFDD9838F4A3DD4F44238247",
+    "pipeline_sha256": "E5162A5ABACFB8EA2B7CC0B9EDA42935030DD0651584B45ABF4CD18C0B6D156C",
+    "note": "M2/pipeline locks are supplied by the host task context; this helper did not rerun the entry gate."
+  },
+  "inputs": [
+    {"path": "./docs/workflow/nomenclature-research.md", "sha256": "2F4A55DC6B71AA423E0592572BEBEE28697B982BA03F38D316ACF4994F1FB2F3"},
+    {"path": "./data/nomenclature/items.tsv", "sha256": "79EAC255A448A7C89413F83FFC1D2EAD75B05B4D21AA9602951AA2F04ED317E6"},
+    {"path": "./data/nomenclature/forms.tsv", "sha256": "02088EB4C6F2899CB583C83066A01D74D4D78005CF6E7F433C35D0433AEC65D4"},
+    {"path": "./data/nomenclature/name-analysis.tsv", "sha256": "8C9BC1EE2238ACD57FF86CC2823AC05B630EB0EA3F5DFA1EA419C51C42ADD209"},
+    {"path": "./data/nomenclature/manifest.json", "sha256": "67190F42CE67818068B6D5BA9FFD55078C0EB7D5E4FDC5A1148C9E92A8885533"},
+    {"path": "./build/cli-construction/m3-first-production-20261006-a/job-01/m3-active-index.jsonl", "sha256": "31DE4F3324EB534FB247B7DAB32F3F09AE9C8490D48DE76B6123B56AAB186131"},
+    {"path": "./build/cli-construction/root-m2-combined-20261004-p/nomenclature/input-dispositions.json", "sha256": "F7D0D2DB4D4141A8189C909598767CDDB975546F1747D20E899E42CA7D9B02CC"},
+    {"path": "./build/cli-construction/root-m2-combined-20261004-p/nomenclature/chinese-origins.tsv", "sha256": "D4B3F5C41374C77EFF236446F29CECCB241D849056ED71CC534AE0C4D0D2AD6B"},
+    {"path": "./build/zh-critical.txt", "sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00"},
+    {"path": "./build/manifests/paragraphs.jsonl", "sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB"},
+    {"path": "./build/manifests/source-units.jsonl", "sha256": "8DCBAE75A03321343D21F290B8DA3E9B5262866D620DCB47FC9A3C8D095E9E20"}
+  ],
+  "external_research": {
+    "access_date": "2026-10-06",
+    "local_reference_ids": ["N2-E01", "N2-E02", "N2-E03", "N2-E04", "N2-E05", "N2-E06", "N2-E07", "N2-E08", "N2-E09", "N2-E10", "N2-E11"],
+    "full_bibliographic_locators_and_limits": "naming.md#n2来源与适用边界"
+  },
+  "outputs": {
+    "naming.md": {"sha256": "065966DB3D81B9AC1E091ABD1F4EB8F7491E61E6B3720624C3F41DF82C07AF9C"},
+    "use-review.md": {"sha256": "BBDAC14E96150718A749868B6211FB03A7E763ABB8F7A72528731157C797C19D"},
+    "handoff-locks.json": {"sha256": null, "note": "Self-hash omitted; final digest can be checked externally."}
+  },
+  "host_owned_files_not_locked_or_modified": [
+    "prompt.txt",
+    "request.json",
+    "stdout.jsonl",
+    "stderr.log",
+    "result.md"
+  ],
+  "scope_note": "Only this job's draft artifacts are written. Input and other-job artifacts remain unchanged. Helper produced no formal receipt and did not accept an M3 package."
+}

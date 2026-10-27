@@ -1,0 +1,535 @@
+{
+  "schema": "tp3-b020-independent-check-v1",
+  "task": {
+    "task_id": "01a0fec5-e542-7090-86df-d2383386c3cb",
+    "identity_source": "current job stdout.jsonl first line, thread.started.thread_id",
+    "owner_or_inherited_id_used_as_identity": false,
+    "producer_task_id": "01a0fe91-ebe8-70c0-b3de-f803d59d9bfa",
+    "producer_id_source": "reviewed b020-production.json",
+    "distinct_from_producer": true,
+    "requested_model": "Luna",
+    "requested_effort": "max",
+    "request_source": "user instruction",
+    "server_model_or_effort_independently_verified": false
+  },
+  "chronology": {
+    "blind_read_start_utc": "2026-10-02T22:40:49Z",
+    "blind_read_end_utc": "2026-10-02T22:42:06Z",
+    "phase2_started_after_reviewed_hashes_matched": true,
+    "phase2_start_clock_sampled": false,
+    "phase2_source_reading_completed_utc": "2026-10-02T23:01:20Z"
+  },
+  "inputs": {
+    "reviewed_files": [
+      {
+        "path": "docs/research/translation-preparation/tp3-b020-production.md",
+        "sha256": "607DE9B4D4F6EFC8CFC7E31E240278BC8D236D1918C56EF213D1795AA914CA7B",
+        "expected_sha256_matched": true
+      },
+      {
+        "path": "build/translation-preparation/tp3-v3/b020-production.json",
+        "sha256": "F6BF702326FAF32EF1239E5DCB1C5EC242BC82191CC14AC7112331031C6DBDF6",
+        "expected_sha256_matched": true
+      },
+      {
+        "path": "build/translation-preparation/tp3-v3/b020-cli-ingestion.json",
+        "sha256": "C3CA0B3206C981528D059DD8AE27171898184B6CB873D9092E169172BAF5D754",
+        "expected_sha256_matched": true
+      }
+    ],
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "reader_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "method_inputs_sha256": {
+      "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+      "tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+      "v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "execution-adjustment-20261003.md": "C8C4ACF531D4CFD3347A9DC5663D2CAE55C3FBDA308522E89455B9DC7E784635"
+    }
+  },
+  "freeze": {
+    "blind_md_sha256_at_phase1": "41C6175DB28BEB7CFDFFAFF535D64F1857832EE538088166EF2CF6AD5637E7A4",
+    "blind_json_sha256_at_phase1": "BA071B4D4305E6C2CB2451AC8D52330FD2F6104DBCA924DDC5C966AB20027F94",
+    "final_rehash_matches_phase1": true,
+    "check_md_sha256": "4ECA1A8F482A9C771CEB890426A51FC366BBB1BB4C49D3BDB534A4F2C35349C2",
+    "check_json_self_hash_embedded": false
+  },
+  "reading": {
+    "tool": "scripts/research/translation-preparation/source_read.py",
+    "python": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "allowed_modes_used": [
+      "--window",
+      "--paragraph"
+    ],
+    "query_calls": 0,
+    "phase1_windows": [
+      {
+        "unit_id": "SU-000609",
+        "first_anchor": "SU-000609-P0001",
+        "last_anchor": "SU-000609-P0054",
+        "paragraphs": 54,
+        "characters": 3153,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2659,
+        "wall_seconds": 0.286,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000624",
+        "first_anchor": "SU-000624-P0001",
+        "last_anchor": "SU-000624-P0065",
+        "paragraphs": 65,
+        "characters": 3181,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2732,
+        "wall_seconds": 0.291,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000640",
+        "first_anchor": "SU-000640-P0001",
+        "last_anchor": "SU-000640-P0076",
+        "paragraphs": 76,
+        "characters": 4230,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 3565,
+        "wall_seconds": 0.28,
+        "process_exit_code": 0
+      }
+    ],
+    "phase2_windows": [
+      {
+        "unit_id": "SU-000605",
+        "read_type": "new",
+        "first_anchor": "SU-000605-P0001",
+        "last_anchor": "SU-000605-P0052",
+        "paragraphs": 52,
+        "characters": 3138,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2639,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000610",
+        "read_type": "new",
+        "first_anchor": "SU-000610-P0001",
+        "last_anchor": "SU-000610-P0056",
+        "paragraphs": 56,
+        "characters": 3176,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2684,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000611",
+        "read_type": "new",
+        "first_anchor": "SU-000611-P0001",
+        "last_anchor": "SU-000611-P0060",
+        "paragraphs": 60,
+        "characters": 3169,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2701,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000612",
+        "read_type": "new",
+        "first_anchor": "SU-000612-P0001",
+        "last_anchor": "SU-000612-P0077",
+        "paragraphs": 77,
+        "characters": 4115,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 3483,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000614",
+        "read_type": "new",
+        "first_anchor": "SU-000614-P0001",
+        "last_anchor": "SU-000614-P0052",
+        "paragraphs": 52,
+        "characters": 3116,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2623,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000623",
+        "read_type": "new",
+        "first_anchor": "SU-000623-P0001",
+        "last_anchor": "SU-000623-P0055",
+        "paragraphs": 55,
+        "characters": 3115,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2634,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000625",
+        "read_type": "new",
+        "first_anchor": "SU-000625-P0001",
+        "last_anchor": "SU-000625-P0041",
+        "paragraphs": 41,
+        "characters": 2089,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 1800,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000626",
+        "read_type": "new",
+        "first_anchor": "SU-000626-P0001",
+        "last_anchor": "SU-000626-P0086",
+        "paragraphs": 86,
+        "characters": 4274,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 3649,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000629",
+        "read_type": "new",
+        "first_anchor": "SU-000629-P0001",
+        "last_anchor": "SU-000629-P0086",
+        "paragraphs": 86,
+        "characters": 4222,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 3605,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000630",
+        "read_type": "new",
+        "first_anchor": "SU-000630-P0001",
+        "last_anchor": "SU-000630-P0062",
+        "paragraphs": 62,
+        "characters": 3248,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2766,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000631",
+        "read_type": "new",
+        "first_anchor": "SU-000631-P0001",
+        "last_anchor": "SU-000631-P0061",
+        "paragraphs": 61,
+        "characters": 3222,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2743,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000632",
+        "read_type": "new",
+        "first_anchor": "SU-000632-P0001",
+        "last_anchor": "SU-000632-P0057",
+        "paragraphs": 57,
+        "characters": 3144,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2664,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000633",
+        "read_type": "new",
+        "first_anchor": "SU-000633-P0001",
+        "last_anchor": "SU-000633-P0080",
+        "paragraphs": 80,
+        "characters": 4179,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 3546,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000634",
+        "read_type": "new",
+        "first_anchor": "SU-000634-P0001",
+        "last_anchor": "SU-000634-P0054",
+        "paragraphs": 54,
+        "characters": 3154,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2666,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000637",
+        "read_type": "new",
+        "first_anchor": "SU-000637-P0001",
+        "last_anchor": "SU-000637-P0059",
+        "paragraphs": 59,
+        "characters": 3156,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2684,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000638",
+        "read_type": "new",
+        "first_anchor": "SU-000638-P0001",
+        "last_anchor": "SU-000638-P0062",
+        "paragraphs": 62,
+        "characters": 3126,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2676,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000639",
+        "read_type": "new",
+        "first_anchor": "SU-000639-P0001",
+        "last_anchor": "SU-000639-P0069",
+        "paragraphs": 69,
+        "characters": 3242,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2796,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000609",
+        "read_type": "post-review-repeat",
+        "first_anchor": "SU-000609-P0001",
+        "last_anchor": "SU-000609-P0054",
+        "paragraphs": 54,
+        "characters": 3153,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2659,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000624",
+        "read_type": "post-review-repeat",
+        "first_anchor": "SU-000624-P0001",
+        "last_anchor": "SU-000624-P0065",
+        "paragraphs": 65,
+        "characters": 3181,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 2732,
+        "process_exit_code": 0
+      },
+      {
+        "unit_id": "SU-000640",
+        "read_type": "post-review-repeat",
+        "first_anchor": "SU-000640-P0001",
+        "last_anchor": "SU-000640-P0076",
+        "paragraphs": 76,
+        "characters": 4230,
+        "full_output_displayed_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 3565,
+        "process_exit_code": 0
+      }
+    ],
+    "phase2_paragraph_reads": [
+      {
+        "anchor": "SU-001038-P0024",
+        "complete_display_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 87,
+        "process_exit_code": 0
+      },
+      {
+        "anchor": "SU-001038-P0023",
+        "complete_display_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 120,
+        "process_exit_code": 0
+      },
+      {
+        "anchor": "SU-001038-P0025",
+        "complete_display_and_read": true,
+        "truncated": false,
+        "recovery_calls": 0,
+        "calls": 1,
+        "output_original_token_count_approx": 108,
+        "process_exit_code": 0
+      }
+    ],
+    "phase1_totals": {
+      "window_calls": 3,
+      "paragraphs": 195,
+      "characters": 10564,
+      "output_original_token_count_approx": 8956,
+      "display_gaps": 0,
+      "recovery_calls": 0
+    },
+    "phase2_totals": {
+      "window_calls": 20,
+      "new_unique_windows": 17,
+      "repeated_windows": 3,
+      "window_paragraphs": 1264,
+      "window_characters": 67449,
+      "paragraph_calls": 3,
+      "query_calls": 0,
+      "output_original_token_count_approx": 57630,
+      "display_gaps": 0,
+      "recovery_calls": 0
+    },
+    "all_window_totals": {
+      "window_calls": 23,
+      "paragraph_occurrences": 1459,
+      "characters": 78013
+    },
+    "all_read_calls": 26,
+    "all_output_original_token_count_approx": 66586,
+    "billing_or_server_usage_reported": false,
+    "notes": "All listed complete windows and paragraphs were displayed and actually read; source metadata counts and first/last anchors matched. Output token figures are tool-reported size estimates, not API billing."
+  },
+  "exposure": {
+    "candidate_body_opened_before_blind_freeze": false,
+    "other_batch_or_other_job_production_check_or_merge_body_opened": false,
+    "main_task_notes_opened": false,
+    "existing_english_editions_or_catalogs_or_english_naming_used": false,
+    "producer_record_reports_two_failed_full_window_invocations_recovered": true
+  },
+  "dispositions": [
+    {
+      "candidate_id": "B020-C01",
+      "disposition": "narrow; retain only as an experimental candidate; additional anchor proposal pending independent check",
+      "reasons": "The corpse is identified as Qing Shuang after blood unlocks the jade slip; Zhou Yi's Ting'er label, Wang Lin's hedge linking them, and uncertainty about Qinglin's location must remain distinct. Later SU-001038 text is Zhou Yi's recollection in dialogue.",
+      "follow_up": "Propose adding SU-000624-P0039 to preserve narrator's remnant-soul/disappearance boundary; a different executor must verify this new support before incorporation. Keep Qinglin's location unresolved."
+    },
+    {
+      "candidate_id": "B020-C02",
+      "disposition": "retain as a bounded experimental candidate",
+      "reasons": "The same one-word technique varies in internal/quiet/loud delivery, target and duration under distinct conditions; all cited uses were checked against full sources.",
+      "follow_up": "Do not generalize to permanent whole-body restraint; no translation or measured benefit claim."
+    },
+    {
+      "candidate_id": "B020-C03",
+      "disposition": "retain narrowly; added bridge-anchor proposal pending independent check",
+      "reasons": "The two narrated similes differ in timing and affect; neither proves literal kinship or speech. The same unit sequence supports the proposed cross-chapter reading.",
+      "follow_up": "Propose SU-000630-P0062 as an explicit identity bridge; different executor to verify before adding."
+    },
+    {
+      "candidate_id": "B020-C04",
+      "disposition": "correct source anchor, then retain as bounded experimental candidate",
+      "reasons": "The passage range 0064-0076 is absent from SU-000639, which ends at P0069. The renewed voice and first emotional plea are in SU-000640-P0064 and P0076.",
+      "follow_up": "Replace SU-000639-P0064–0076 with SU-000640-P0064–0076; keep the woman's identity and referent unknown."
+    },
+    {
+      "candidate_id": "B020-C05",
+      "disposition": "narrow; retain as a bounded experimental candidate",
+      "reasons": "仙卫 is a designation/class for an unnamed individual, the creation steps and failure conditions are explicit, and Du Jian's consent is constrained by mortal danger.",
+      "follow_up": "State directly that 神识 is erased while 灵智 remains. If preserving the old-memory limitation, propose SU-000605-P0043 for a different executor to verify; treat it as an example's memory boundary, not universal biography."
+    },
+    {
+      "candidate_id": "B020-C06",
+      "disposition": "retain narrowly as an experimental candidate",
+      "reasons": "The cited scenes distinguish stroke counts from object counts and relate seven/five strokes to yuan-shen shares.",
+      "follow_up": "Limit the claim to cited depictions; do not infer a universal rune system."
+    }
+  ],
+  "blind_observation_followup": [
+    {
+      "unit_id": "SU-000609",
+      "disposition": "ordinary local reading; no separate material",
+      "reason": "The net's reversal and comic repetition are explicit in one passage; no recurring or cross-source handling constraint is established."
+    },
+    {
+      "unit_id": "SU-000624",
+      "disposition": "count sequence understood locally; no separate material",
+      "reason": "The release history and the current remaining count can be read in event order; no candidate depends on it."
+    },
+    {
+      "unit_id": "SU-000640",
+      "disposition": "ordinary chronology; voice material handled by C04",
+      "reason": "The year progression and thirteen-year stillness are internally compatible; remaining ordinary material needs no standalone preparation."
+    }
+  ],
+  "unresolved": [
+    "C01 additional P0039 anchor proposal awaits a different executor; Qinglin's location remains explicitly unconfirmed.",
+    "C03 SU-000630-P0062 bridge anchor proposal awaits a different executor.",
+    "C04 source anchor correction is required.",
+    "C05 old-memory caveat requires distinct confirmation of SU-000605-P0043 if retained."
+  ],
+  "acceptance": {
+    "candidate_count": 6,
+    "all_experimental_candidates": true,
+    "approved_count": 0,
+    "formally_accepted": false,
+    "self_review_or_formal_merge_performed": false,
+    "measured_english_benefit": false,
+    "measured_efficiency_benefit": false
+  },
+  "artifacts_authored_in_job": [
+    "blind.md",
+    "blind.json",
+    "check.md",
+    "check.json"
+  ]
+}
+

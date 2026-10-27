@@ -1,0 +1,120 @@
+{
+  "record_type": "TP3 bounded addition check",
+  "batch_id": "B012-N01",
+  "checker_task_id": "01a0fd9d-ad9d-7e22-aa35-3ee05cd6bec5",
+  "proposal_task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+  "model": "not independently verifiable in this record",
+  "prior_context_disclosure": "This task previously completed B012 initial screening of four other items and has extensive TP3 work history; the checker did not propose N01. This is a bounded addition check, not a context-free blind read.",
+  "phase_order": [
+    "Read only the requested B012-N01 section from the Markdown check report.",
+    "Read the 19 listed Chinese source paragraphs directly and completely.",
+    "Write and freeze the addition-check report."
+  ],
+  "inputs": [
+    {
+      "path": "docs/research/translation-preparation/tp3-b012-check.md",
+      "sha256": "85FE2930CE63074361F798C241B654B0D51307CF76F479D9838DEBE4658294D8",
+      "opened_scope": "Only lines 58-65, from ### B012-N01 until before ## 普通观察."
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b012-check.json",
+      "sha256": "6619B4C397D91F102C61A07A27D53CBA9482B49EAC0622BC9C99D94CA486C3A1",
+      "opened": false,
+      "note": "Hash supplied by the parent task to identify the related execution record; its contents were not opened."
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "path": "docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "path": "docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "DF51C84DF93D5080829A60165C9D8B70E15B0C9E098A38B5884D8112DB582327"
+    },
+    {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    }
+  ],
+  "source_version": {
+    "scope_file_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "b012_scope": {
+      "units": "SU-000353-SU-000384",
+      "source_count": 32,
+      "paragraph_count": 2165,
+      "body_characters": 103175,
+      "first_paragraph": "SU-000353-P0001",
+      "last_paragraph": "SU-000384-P0059"
+    }
+  },
+  "actual_source_reads": {
+    "tool": "scripts/research/translation-preparation/source_read.py --paragraph",
+    "requested_paragraphs": 19,
+    "fully_displayed_paragraphs": 19,
+    "truncated_paragraphs": [],
+    "recovery_reads": 0,
+    "additional_calls_counted_for_this_addition_check": 19,
+    "anchors_in_read_order": [
+      "SU-000353-P0047",
+      "SU-000353-P0052",
+      "SU-000353-P0063",
+      "SU-000353-P0064",
+      "SU-000353-P0065",
+      "SU-000353-P0066",
+      "SU-000353-P0067",
+      "SU-000353-P0068",
+      "SU-000353-P0069",
+      "SU-000353-P0070",
+      "SU-000353-P0071",
+      "SU-000354-P0001",
+      "SU-000354-P0002",
+      "SU-000354-P0003",
+      "SU-000354-P0004",
+      "SU-000354-P0005",
+      "SU-000305-P0038",
+      "SU-000305-P0039",
+      "SU-000305-P0040"
+    ],
+    "notes": "All paragraphs were directly displayed and read; the SU-000305 gift scene was deliberately reread as the minimum evidence needed for the accusation/gift distinction. These calls are separate from B014 accounting."
+  },
+  "disposition": {
+    "status": "retain_with_narrowing",
+    "basis": [
+      "The SU-000353 accusation that Wang took the compass from Chihu is attributed speech, while SU-000305-P0038-P0040 directly depicts Chihu gifting it to Wang.",
+      "The earlier gift scene does not resolve the elder's separate claim that the compass was a clan object or establish Chihu's broader authority over it.",
+      "SU-000353-P0069-P0071 and SU-000354-P0001-P0005 support distinguishing the public threat from the subsequent non-attacking spirit-energy aid and escape assistance."
+    ],
+    "use": "Preserve speaker attribution, the gift-versus-taking distinction, and the sequence contrasting the public threat with non-attacking aid when making local Chinese wording decisions.",
+    "limits": "No complete ownership history, motive, or friendship history is inferred. The unresolved earlier provenance and Chihu's authority over the item do not block this local wording judgment. The original four B012 candidates are out of scope."
+  },
+  "outputs": [
+    {
+      "path": "docs/research/translation-preparation/tp3-b012-addition-check.md",
+      "sha256": "01A6DD24C84646E6126C4DA8161C55C08478A3F317132BCD0CBBBAE4E85BE8B0"
+    }
+  ],
+  "timing": {
+    "source_read_completed_utc": "2026-10-02 21:09:30 UTC",
+    "artifact_frozen_utc": "2026-10-02 21:10:46 UTC"
+  }
+}

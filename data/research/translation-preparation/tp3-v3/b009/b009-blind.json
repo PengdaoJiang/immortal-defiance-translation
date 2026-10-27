@@ -1,0 +1,66 @@
+{
+  "schema": "tp3-b009-blind-v1",
+  "status": "frozen",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "task_id_source": "当前运行环境 CODEX_THREAD_ID",
+  "frozen_at_utc": "2026-10-02T19:25:11Z",
+  "checker_continuity": "同一检查线程已完成 B001、B002、B003、B005、B007 盲读和生产稿核对；B005 阶段还仅读过 B004 检查稿 C05 段。不是全新独立上下文。",
+  "phase_order": "先按 257→272→288 顺序完整阅读固定样源；本稿冻结前未读取 B009 生产稿、记录、根任务札记或其他核查答案。",
+  "batch_metadata_only": {
+    "batch_id": "B009",
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "ordinal_range": [257, 288],
+    "sources": 32,
+    "paragraphs_expected_for_batch": 1921,
+    "characters_expected_for_batch": 103577,
+    "first_anchor": "SU-000257-P0001",
+    "last_anchor": "SU-000288-P0060",
+    "preselected_sample_ordinals": [257, 272, 288],
+    "metadata_method": "仅用代码从范围 JSON 提取 B009 元数据，未读其他批次产物。"
+  },
+  "reader": {
+    "path": "scripts/research/translation-preparation/source_read.py",
+    "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "python_flag": "-B",
+    "output_encoding_for_readable_windows": "UTF-8"
+  },
+  "instruction_hashes": [
+    {"path": "AGENTS.md", "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"},
+    {"path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md", "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"},
+    {"path": "docs/research/translation-preparation/criteria-v3.md", "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"},
+    {"path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md", "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"}
+  ],
+  "blind_stage_reads": [
+    {"order": 1, "source": "SU-000257", "heading": "第272章 大牛", "paragraphs": 58, "characters": 3189, "first": "SU-000257-P0001", "last": "SU-000257-P0058", "complete_display_verified": true, "truncation_recovery": null, "encoding_recovery": {"attempts": 2, "first_attempt": "默认 GBK 解码导致汉字不可读，未据此作文学判断。", "second_attempt": "设定 PYTHONIOENCODING=utf-8 后完整输出并阅读。"}},
+    {"order": 2, "source": "SU-000272", "heading": "第287章 转世", "paragraphs": 63, "characters": 3176, "first": "SU-000272-P0001", "last": "SU-000272-P0063", "complete_display_verified": true, "truncation_recovery": null},
+    {"order": 3, "source": "SU-000288", "heading": "第303章 各怀心思", "paragraphs": 60, "characters": 3283, "first": "SU-000288-P0001", "last": "SU-000288-P0060", "complete_display_verified": true, "truncation_recovery": null}
+  ],
+  "actual_totals": {
+    "sources_read_completely": 3,
+    "paragraphs": 181,
+    "characters": 9648,
+    "readable_complete_source_windows": 3,
+    "source_reader_invocations_including_encoding_recovery": 4,
+    "additional_reference_calls": 0,
+    "additional_reference_budget": 24
+  },
+  "independent_observations": [
+    {"anchors": ["SU-000257-P0001", "SU-000257-P0042", "SU-000257-P0045", "SU-000257-P0055"], "assessment": "大牛的主观经历与读者所见王林救援分层；醒后从妻子、通道与包袱判断非梦，但不拥有完整救援记忆。若候选涉及重逢确认，应保留视角差。"},
+    {"anchors": ["SU-000272-P0001", "SU-000272-P0009", "SU-000272-P0013", "SU-000272-P0016"], "assessment": "本地修炼解释区分化神之神与典籍神灵、元婴与元神、意境与天地之力；若候选概述此关系，保留顺序与局部解释范围。"},
+    {"anchors": ["SU-000288-P0004", "SU-000288-P0006", "SU-000288-P0026", "SU-000288-P0035", "SU-000288-P0059", "SU-000288-P0060"], "assessment": "黑线成因和繁衍是孙雷带猜测语气的说法；王林基于观察推断追击对象，结尾行动与口头承诺有张力。需区分说话者、观察和推断。"}
+  ],
+  "ordinary_content_assessment": "其余为段落内明示的处境、动作和因果，按稳定锚点普通核对即可；不因专名或单个剧情事实新建卡。未发现必须先于候选核验的全批关系问题。",
+  "limits": [
+    "完整阅读仅覆盖 SU-000257、SU-000272、SU-000288，不声称独立读完 B009 其余 29 源或全批 32 源。",
+    "未读 B009 初选生产稿或记录，没有全书查询或外部检索。",
+    "观察限于中文局部处理约束和候选核查用途；未生成英文，未改正式文件、源文或锁稿。"
+  ],
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b009-blind.md",
+    "report_sha256": "29D32689C44F6D2B40455766DE49531B7EFEB7DDEFA901CCD3178683D9C7E917",
+    "record_path": "build/translation-preparation/tp3-v3/b009-blind.json",
+    "record_self_sha256": null
+  }
+}

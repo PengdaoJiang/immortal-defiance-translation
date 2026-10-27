@@ -1,0 +1,393 @@
+{
+  "schema": "tp3-v3-bounded-source-first-observations-1",
+  "batch": "B019",
+  "phase": "阶段一：候选前固定原文先行",
+  "status": "冻结，等待精确生产指纹",
+  "task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+  "task_id_verified_from": "本阶段环境CODEX_THREAD_ID",
+  "runtime": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh",
+    "verification_source": "沿用主任务已核验；没有另查配置",
+    "evidence_path": "build/translation-preparation/tp3-v3/runtime-handoff-verification-20261003.json",
+    "evidence_sha256": "06812442D93AF7CAD9D2C469597C07E3DC5797D9991BD5887BA9AB7C0559AE4E"
+  },
+  "context": {
+    "fresh_context": false,
+    "prior_batches": [
+      {
+        "batch": "B010",
+        "exposure": "固定先行、受审生产稿、本人核查与记录所载额外原文"
+      },
+      {
+        "batch": "B012",
+        "exposure": "固定先行、受审生产稿、本人核查与记录所载额外原文"
+      },
+      {
+        "batch": "B016",
+        "exposure": "仅固定五源先行及本人先行产物；候选尚未打开"
+      }
+    ],
+    "current_batch_candidate_or_production_opened": false,
+    "current_batch_production_job_opened": false,
+    "parent_notes_opened": false,
+    "other_checks_or_synthesis_opened": false,
+    "new_calibration_started": false,
+    "root_remains_only_dispatcher": true
+  },
+  "scope": {
+    "batch_start": 577,
+    "batch_end": 608,
+    "batch_source_count": 32,
+    "batch_paragraphs": 1951,
+    "batch_characters": 101210,
+    "batch_counts_source": "只读库按固定577—608范围计数；未显示其他源正文",
+    "fixed_source_order": [
+      577,
+      582,
+      592,
+      599,
+      608
+    ],
+    "full_sources_actually_read": 5,
+    "paragraphs_actually_read": 336,
+    "characters_actually_read": 16169,
+    "other_batch_sources_read_in_full": 0,
+    "remaining_unread_full_source_count": 27,
+    "whole_batch_read_claimed": false
+  },
+  "inputs": [
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    }
+  ],
+  "report": {
+    "path": "docs/research/translation-preparation/tp3-b019-blind.md",
+    "sha256": "134B135819A97D5D78B492F2EDEC533123653399B673452722AA6666206673B0"
+  },
+  "timing": {
+    "first_clock_utc": "2026-10-02 21:43:44 UTC",
+    "freeze_clock_utc": "2026-10-02 21:57:20 UTC"
+  },
+  "reading": {
+    "helper": "scripts/research/translation-preparation/source_read.py",
+    "runtime_command": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "calls": [
+      {
+        "sequence": 1,
+        "operation": "window",
+        "start": 577,
+        "end": 577,
+        "paragraphs": 77,
+        "characters": 3266,
+        "first": "SU-000577-P0001",
+        "last": "SU-000577-P0077",
+        "truncated": false
+      },
+      {
+        "sequence": 2,
+        "operation": "window",
+        "start": 582,
+        "end": 582,
+        "paragraphs": 69,
+        "characters": 3149,
+        "first": "SU-000582-P0001",
+        "last": "SU-000582-P0069",
+        "truncated": false
+      },
+      {
+        "sequence": 3,
+        "operation": "window",
+        "start": 592,
+        "end": 592,
+        "paragraphs": 72,
+        "characters": 3152,
+        "first": "SU-000592-P0001",
+        "last": "SU-000592-P0072",
+        "truncated": false
+      },
+      {
+        "sequence": 4,
+        "operation": "window",
+        "start": 599,
+        "end": 599,
+        "paragraphs": 61,
+        "characters": 3304,
+        "first": "SU-000599-P0001",
+        "last": "SU-000599-P0061",
+        "truncated": false
+      },
+      {
+        "sequence": 5,
+        "operation": "window",
+        "start": 608,
+        "end": 608,
+        "paragraphs": 57,
+        "characters": 3298,
+        "first": "SU-000608-P0001",
+        "last": "SU-000608-P0057",
+        "truncated": false
+      }
+    ],
+    "all_body_actually_displayed_and_read": true,
+    "first_fixed_read": {
+      "calls": 5,
+      "paragraphs": 336,
+      "characters": 16169
+    },
+    "repeat_calls": {
+      "calls": 0,
+      "paragraphs": 0,
+      "characters": 0
+    },
+    "display_recovery": {
+      "calls": 0,
+      "paragraphs": 0,
+      "characters": 0
+    },
+    "extra_content_calls": {
+      "calls": 0,
+      "queries": 0,
+      "windows": 0,
+      "paragraph_calls": 0,
+      "reference_allowance": 24,
+      "reference_is_hard_cap": false
+    },
+    "stage2_content_calls": 0,
+    "unique_paragraphs": 336,
+    "unique_characters": 16169,
+    "truncated": false,
+    "encoding_problems": false,
+    "failed_source_read_retries": 0,
+    "old_source_windows_reopened": false,
+    "token_usage": "未取得本阶段可核token统计，不以估计代替实读成本。",
+    "mechanical_read_note": "一次输入哈希与ID核验、一次全批段数字符计数、一次报告锚点及长度核验。最后一次同时在已读段中机械匹配6个原字串（祖名古云沌、碎涅三境、锁神笔、仙麒麟、一万个魂魄，全部融入、生物）；未新增显示正文，不计额外文学核读。没有新增持久脚本或缓存。"
+  },
+  "preparation_hypotheses": [
+    {
+      "id": "B019-O01",
+      "title": "琴鼓、百年与遗忘选择的时序和声音层次",
+      "anchors": [
+        "SU-000577-P0005",
+        "SU-000577-P0014",
+        "SU-000577-P0072",
+        "SU-000577-P0077",
+        "SU-000599-P0033"
+      ],
+      "minimum_judgment": "天运幻象百年、假设再听琴百年、借鼓仿佛经历百年并非实际累加时间；577源止于是否遗忘的自问。古云沌以琴音认同路是其内心判断。",
+      "proposed_use": "保留声响回返、悲念及未完成选择，避免消悲被改写成已经遗忘、圆满问鼎或实过百年。",
+      "limit": "未读选择及迈入问鼎的中间段，不补完整感情史。",
+      "status": "用途假设，待阶段二"
+    },
+    {
+      "id": "B019-O02",
+      "title": "古及其分支与逆修三类的名称层次、声源",
+      "anchors": [
+        "SU-000582-P0023",
+        "SU-000582-P0034",
+        "SU-000582-P0048",
+        "SU-000582-P0054"
+      ],
+      "minimum_judgment": "幽声将原初古称第一类、分裂出的古神古魔古妖称第二类；第三类不等于第三支古妖。其自认不完整、吞噬或许使完整及其他八个类似存在均保留声源，不直接确立九个同一人碎片。",
+      "proposed_use": "名称及类字出现时避免平行列表、过早合指及把自述推成已独立验证的全史。",
+      "limit": "不重建古族起源、全书族属或身份网；老者后代自称与幽声不一族表述不强行合一。",
+      "status": "用途假设，待阶段二"
+    },
+    {
+      "id": "B019-O03",
+      "title": "帝剑少女亲属称谓与许立国冒称的恋人关系",
+      "anchors": [
+        "SU-000599-P0009",
+        "SU-000599-P0011",
+        "SU-000599-P0015",
+        "SU-000599-P0025",
+        "SU-000599-P0028"
+      ],
+      "minimum_judgment": "许立国的恋人娘子话语与对方怒攻、古云沌反对调戏并存，不记录为双方相许。古云沌的侄女是其至交好友之女，变为灵体，对他如子女；内心句称双儿，姓名原字古云沌。",
+      "proposed_use": "保留亲属称谓性质与人物声调，不改成血缘侄女、亲生女儿、天生剑灵或既成婚姻。",
+      "limit": "只记当地指称与关系，不追完整身世或器物史。",
+      "status": "用途假设，待阶段二"
+    },
+    {
+      "id": "B019-O04",
+      "title": "擒杀墨非的喊话与实际被杀者、玉简授权分开",
+      "anchors": [
+        "SU-000599-P0027",
+        "SU-000599-P0030",
+        "SU-000599-P0048",
+        "SU-000599-P0060"
+      ],
+      "minimum_judgment": "妖帝本场授的是一般玉简权限；王林喊擒杀墨非，实际该轮突袭击杀其身后中年男子。指风中途消失、食指点眉心、割首收剑的动作按原文顺序保留。",
+      "proposed_use": "不把喊话目标写成已杀者，不反填妖帝点名命杀墨非，也不直接断言假传命令。",
+      "limit": "未读中年男子姓名及其剑气后续；本源未写第三道剑气已归王林。不整理军权史或剑气沿革。",
+      "status": "用途假设，待阶段二"
+    }
+  ],
+  "normal_observations": [
+    {
+      "source": 577,
+      "anchors": [
+        "SU-000577-P0019",
+        "SU-000577-P0020",
+        "SU-000577-P0029",
+        "SU-000577-P0035",
+        "SU-000577-P0047",
+        "SU-000577-P0077"
+      ],
+      "judgment": "鼓声计数、手未动而鸣、十五下尚待落手及洗髓者/听者效果分别保留；玄副帅或许的判断不升级为旁白事实。"
+    },
+    {
+      "source": 582,
+      "anchors": [
+        "SU-000582-P0013",
+        "SU-000582-P0030",
+        "SU-000582-P0050",
+        "SU-000582-P0069"
+      ],
+      "judgment": "五老祖训争执和反复被压保留；交易、修身与获妖力按时序，不提前完成取圣物或断为永久取得完整修为。"
+    },
+    {
+      "source": 592,
+      "anchors": [
+        "SU-000592-P0003",
+        "SU-000592-P0005",
+        "SU-000592-P0037",
+        "SU-000592-P0045",
+        "SU-000592-P0046"
+      ],
+      "judgment": "自身黄泉、凌天候剑气和铠甲之道分清；碎涅三境为对剑气来源强者的估量，不归给问鼎初期王林。升仙果癫狂被压制不写成永久消除所有影响；黄泉变化与多种组成保持动作。"
+    },
+    {
+      "source": 599,
+      "anchors": [
+        "SU-000599-P0011",
+        "SU-000599-P0019",
+        "SU-000599-P0029"
+      ],
+      "judgment": "墨非已晋副帅，不静态沿用妖将；许立国离剑以灵体出现未带剑。祖名古云沌与古之一族不按古字直接合指。"
+    },
+    {
+      "source": 608,
+      "anchors": [
+        "SU-000608-P0001",
+        "SU-000608-P0007",
+        "SU-000608-P0022",
+        "SU-000608-P0027",
+        "SU-000608-P0047",
+        "SU-000608-P0057"
+      ],
+      "judgment": "仙麒麟与身如麒麟的雷兽同场分体；毛笔/仙笔/锁神笔在追逐中同指一笔，捆仙网另为一物。许立国黑刀追笔、王林追老者。捆仙网未对敌不等于未私试，三次试用结果按原文保留。"
+    },
+    {
+      "source": 608,
+      "anchors": [
+        "SU-000608-P0012",
+        "SU-000608-P0014",
+        "SU-000608-P0030",
+        "SU-000608-P0039"
+      ],
+      "judgment": "老者的仙界身份自述与奇遇、特殊提升、掌握法宝有限的旁白并读；不凭自报定身份，也不在未核时宣布全句虚构。"
+    }
+  ],
+  "exact_unknowns_and_wording_limits": [
+    {
+      "id": "B019-U01",
+      "anchors": [
+        "SU-000577-P0038",
+        "SU-000577-P0039"
+      ],
+      "type": "总括与例外、名单范围未核",
+      "known": "前列六人含玄，一一避过后转唯有一人，后段明说玄副帅对望。",
+      "handling": "保留总括转例外及明确动作；未核完整名单，不据熟悉字序校名补人，不判必有文字错误。"
+    },
+    {
+      "id": "B019-U02",
+      "anchors": [
+        "SU-000577-P0060"
+      ],
+      "type": "字面生物",
+      "known": "妖鼓被写为仅次龙潭的生物。",
+      "handling": "保留原字，不改近音字，也不据单词确定鼓的独立生物身份。"
+    },
+    {
+      "id": "B019-U03",
+      "anchors": [
+        "SU-000592-P0047",
+        "SU-000592-P0048",
+        "SU-000592-P0050",
+        "SU-000592-P0054"
+      ],
+      "type": "一亿与一万数量字面差异",
+      "known": "三个位置一亿，中间一句一万个魂魄全部融入。",
+      "handling": "不默改数字，不虚构分批次序，待具体消费需要再核。"
+    },
+    {
+      "id": "B019-U04",
+      "anchors": [
+        "SU-000592-P0062",
+        "SU-000592-P0070"
+      ],
+      "type": "风云雷电与风雨雷电的表层差异",
+      "known": "对话与施术叙述写法不同。",
+      "handling": "保留差异，不先决定别名概括或误写。"
+    },
+    {
+      "id": "B019-U05",
+      "anchors": [
+        "SU-000577-P0077",
+        "SU-000582-P0038",
+        "SU-000582-P0048",
+        "SU-000599-P0058",
+        "SU-000599-P0060",
+        "SU-000608-P0012",
+        "SU-000608-P0023"
+      ],
+      "type": "未读过渡或来历",
+      "handling": "琴女名、遗忘选择、古妖历史独立印证、中年男子姓名与剑气后续、老者和双兽来历未补核；不是全书没有，不由此开完整身份物史。"
+    }
+  ],
+  "mechanical_validation": {
+    "status": "pass",
+    "source_range_anchor_ids_including_interiors": 336,
+    "all_report_anchors_exist_and_in_actual_read_scope": true,
+    "window_lengths_and_batch_counts_verified": true,
+    "selected_names_and_wording_matched": true,
+    "input_hashes_matched_initial": true,
+    "validation_attempts": 1
+  },
+  "constraints": {
+    "chinese_only": true,
+    "no_external_or_english_sources": true,
+    "no_formal_work": true,
+    "only_assigned_outputs_written": true,
+    "prior_locked_artifacts_unchanged": true,
+    "source_unchanged": true,
+    "db_writes_or_cache": false,
+    "new_helpers_written": false,
+    "delegation": false,
+    "auxiliary_contact": false,
+    "codex_cli_started": false,
+    "configuration_changed": false
+  },
+  "disposition": {
+    "candidate_comparison_not_started": true,
+    "preparation_hypotheses": 4,
+    "formal_acceptance": 0,
+    "benefit_measured": false,
+    "tp3_complete_claimed": false
+  },
+  "next_action": "安全停等：仅在根任务提供B016或B019受审生产稿及记录的精确指纹后，按对应分派进入阶段二。"
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/immortal-defiance/style-freeze.schema.json",
+  "title": "Translation style freeze record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "pilot_approval_sha256",
+    "nomenclature_manifest_sha256",
+    "termbase_manifest_sha256",
+    "style_guide_sha256",
+    "taste_profile_sha256",
+    "producer_receipt_id",
+    "review_receipt_id",
+    "adjudication_receipt_id",
+    "dossier_path",
+    "updated_at",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "status": {
+      "enum": ["not-started", "in-progress", "in-review", "frozen", "stale"]
+    },
+    "pilot_approval_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "nomenclature_manifest_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "termbase_manifest_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "style_guide_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "taste_profile_sha256": { "$ref": "#/$defs/nullableSha256" },
+    "producer_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "review_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "adjudication_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+    "dossier_path": { "$ref": "#/$defs/nullableDossierPath" },
+    "updated_at": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "format": "date-time" }
+      ]
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "nullableSha256": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[A-F0-9]{64}$" }
+      ]
+    },
+    "nullableReceiptId": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^RCP-[0-9]{8}-[0-9]{4}$" }
+      ]
+    },
+    "nullableDossierPath": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^(?:data|docs)/.+" }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "not-started" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "pilot_approval_sha256": { "type": "null" },
+          "nomenclature_manifest_sha256": { "type": "null" },
+          "termbase_manifest_sha256": { "type": "null" },
+          "style_guide_sha256": { "type": "null" },
+          "taste_profile_sha256": { "type": "null" },
+          "producer_receipt_id": { "type": "null" },
+          "review_receipt_id": { "type": "null" },
+          "adjudication_receipt_id": { "type": "null" },
+          "dossier_path": { "type": "null" },
+          "updated_at": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "frozen" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "pilot_approval_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "nomenclature_manifest_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "termbase_manifest_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "style_guide_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "taste_profile_sha256": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{64}$"
+          },
+          "producer_receipt_id": { "type": "string", "minLength": 1 },
+          "review_receipt_id": { "type": "string", "minLength": 1 },
+          "adjudication_receipt_id": { "type": "string", "minLength": 1 },
+          "dossier_path": { "type": "string", "minLength": 1 },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  ]
+}

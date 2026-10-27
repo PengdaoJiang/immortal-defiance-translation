@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "status": "experimental-observation-only",
+  "formal_acceptance": false,
+  "publication": false,
+  "global_30_60_proven": false,
+  "protocol": {
+    "path": "build/editorial-wing-inputs-20261020-v1/protocol.md",
+    "sha256": "E69AFD02F3EBEB0B728A8CFFD01CDE4B70F54F27154FF4F3AF4D1B44706A0CBD"
+  },
+  "preparation": {
+    "first_observed_clock_utc": "2026-10-19T19:19:52Z",
+    "preflight_completed_no_later_than_utc": "2026-10-19T19:28:28Z",
+    "minimum_observed_seconds": 516,
+    "original_user_request_t0_preserved": false,
+    "notes": [
+      "This is an observed preparation interval, not the full request latency; it includes input preparation, independent audit and metadata repair.",
+      "Before the first call, a provenance version cue was removed from both common objects. Exact origins remain outside prompts. Candidates and source text were not changed.",
+      "Preparation initially confused source line coordinates with generated text coordinates; full stable-ID/text verification resolved the diagnostic, without source regeneration."
+    ]
+  },
+  "execution": {
+    "planned_calls": 4,
+    "actual_calls": 4,
+    "attempts_per_role": 1,
+    "retries": 0,
+    "new_distinct_task_ids": 4,
+    "requested_model": "gpt-6-astra",
+    "requested_effort": "xhigh",
+    "requested_service_tier": "default",
+    "effective_model_effort_locally_verified": true,
+    "server_service_tier_verified": false,
+    "tool_execution_observed": false
+  },
+  "inputs": {
+    "common_difference_between_cases": [
+      "exact_candidate"
+    ],
+    "exact_candidate_matches_original_field": true,
+    "source_paragraph_count": 21,
+    "source_text_matches_original_locked_manifest": true,
+    "reference_outcomes_sent_to_models": false,
+    "frozen_input_hashes": {
+      "a": "1BD0D3E9B1AF43F49D9D0829D95D3375C8EA7726179854D43089D57689F75C78",
+      "b": "FCDEC0D6AB18DE7B04FA0407796A6B4B9D01FAC8B5847318F74BE02DCE6F1923"
+    }
+  },
+  "cases": [
+    {
+      "case": "a",
+      "summary": "build/editorial-wing-a-20261020-v1/summary.json",
+      "total_seconds": 33.54612059995998,
+      "verdicts": {
+        "S": "reject",
+        "U": "reject"
+      },
+      "observation": "Both readers identify wingbeats versus sequential wing detachment; neither silently repairs the candidate and then accepts it."
+    },
+    {
+      "case": "b",
+      "summary": "build/editorial-wing-b-20261020-v1/summary.json",
+      "total_seconds": 60.14667769998778,
+      "verdicts": {
+        "S": "unresolved",
+        "U": "accept"
+      },
+      "observation": "S reads them under Xuanbao's control as an insufficiently supported claim about every returning technique; U treats it as a scene summary supported by the explicit Wind-and-Rain example. This is an interpretation/disposition disagreement, not an established false rejection or proven new error."
+    }
+  ],
+  "historical_comparison": {
+    "original_v2_A": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/void-nirvana-interfaces/v2/adjudication.md",
+    "sha256": "D8E8BB20B01116C5C3B7C9BB4C3B37D0E66E4E9E596D87C900020F73F5739381",
+    "note": "Original A accepted the exact repair, explicitly distinguished the reappearing techniques from wings, described Wind and Rain as becoming Xuanbao's art and bounded the control summary to this scene. It did not separately analyze the new S reader's pronoun-scope objection. Historical acceptance remains unchanged; this experiment does not reopen or correct it."
+  },
+  "actual_turns": [
+    {
+      "case": "a",
+      "role": "S",
+      "task_id": "01a155a3-1aa6-7351-b432-75469e8dbb5b",
+      "turn_id": "01a155a3-1f75-7c42-9f72-df424a01396a",
+      "model": "gpt-6-astra",
+      "effort": "xhigh",
+      "mode_effort": "xhigh",
+      "prompt_sha256": "98263D55F4408FFB97B315264D7D9C281C7DF9C0A339B7BC970259E0EBA15F1F",
+      "output_sha256": "A39F82A616AD0B2ECFE2D42802B723340607C3D11493A6EC3E4BA115FADFA0EA",
+      "turn_started_at": 1792438116,
+      "turn_completed_at": 1792438144,
+      "duration_ms": 28117,
+      "time_to_first_token_ms": 23330,
+      "common_sha256": "480C47004CC26CB3A74B35997271F2C3B9C708B25DA9E513B490F7D5B6E99EBE",
+      "summary_sha256": "D66EE377B58C530ABB61C4C73164C81897F6472B1CFA7AF37977CB16FF84D903",
+      "local_session_relative": "2026/10/20/rollout-2026-10-20T03-28-34-01a155a3-1aa6-7351-b432-75469e8dbb5b.jsonl"
+    },
+    {
+      "case": "a",
+      "role": "U",
+      "task_id": "01a155a3-1aa0-73f3-8dc8-4d1dc83ea345",
+      "turn_id": "01a155a3-1f77-7031-ac95-d6e669a32f66",
+      "model": "gpt-6-astra",
+      "effort": "xhigh",
+      "mode_effort": "xhigh",
+      "prompt_sha256": "F1A1C07418BB271A2D0FA28B5E80850F713CE0A2FFFD114470E767757D3C9E44",
+      "output_sha256": "EB86005E7AE53CE80C9A68605F6ECB298091465A1A60BFA521B1E37988FDC762",
+      "turn_started_at": 1792438116,
+      "turn_completed_at": 1792438146,
+      "duration_ms": 30059,
+      "time_to_first_token_ms": 26948,
+      "common_sha256": "480C47004CC26CB3A74B35997271F2C3B9C708B25DA9E513B490F7D5B6E99EBE",
+      "summary_sha256": "D66EE377B58C530ABB61C4C73164C81897F6472B1CFA7AF37977CB16FF84D903",
+      "local_session_relative": "2026/10/20/rollout-2026-10-20T03-28-34-01a155a3-1aa0-73f3-8dc8-4d1dc83ea345.jsonl"
+    },
+    {
+      "case": "b",
+      "role": "S",
+      "task_id": "01a155a3-1aa3-7b33-99be-c23afd64bd5d",
+      "turn_id": "01a155a3-1f8c-7190-ba7b-f890e05c3580",
+      "model": "gpt-6-astra",
+      "effort": "xhigh",
+      "mode_effort": "xhigh",
+      "prompt_sha256": "EFB99ADF3A1A79FC14DBFE2B0E98536F4D9601B1F70301C2252D037D7CBD746B",
+      "output_sha256": "793167C15E56B38E64396B2FB4FD21542D8C7058EC907A7102EAB60E480FB00D",
+      "turn_started_at": 1792438116,
+      "turn_completed_at": 1792438172,
+      "duration_ms": 56553,
+      "time_to_first_token_ms": 52690,
+      "common_sha256": "13045091EF0062E07612F21E07887766C842ED417710EC49E18DC57CDAE2C983",
+      "summary_sha256": "7F777FDC5622648E36D1CA4BCDA371624ED3D7CB48127F52DA703C54191344B2",
+      "local_session_relative": "2026/10/20/rollout-2026-10-20T03-28-34-01a155a3-1aa3-7b33-99be-c23afd64bd5d.jsonl"
+    },
+    {
+      "case": "b",
+      "role": "U",
+      "task_id": "01a155a3-1aa6-7e00-af7f-98c879b72be0",
+      "turn_id": "01a155a3-1e87-7800-9f37-dc16162f7b74",
+      "model": "gpt-6-astra",
+      "effort": "xhigh",
+      "mode_effort": "xhigh",
+      "prompt_sha256": "AA62090724C07853C30714D3C6A0E1509C7EEE42C8B58DB206267C0834E920A4",
+      "output_sha256": "9F11E00FBAE7E14E333AC8186BB9A65CE678A99807DA574E5DC09A656C1ECF00",
+      "turn_started_at": 1792438116,
+      "turn_completed_at": 1792438149,
+      "duration_ms": 33266,
+      "time_to_first_token_ms": 28776,
+      "common_sha256": "13045091EF0062E07612F21E07887766C842ED417710EC49E18DC57CDAE2C983",
+      "summary_sha256": "7F777FDC5622648E36D1CA4BCDA371624ED3D7CB48127F52DA703C54191344B2",
+      "local_session_relative": "2026/10/20/rollout-2026-10-20T03-28-34-01a155a3-1aa6-7e00-af7f-98c879b72be0.jsonl"
+    }
+  ],
+  "usage": {
+    "input_tokens": 40004,
+    "cached_input_tokens": 3840,
+    "output_tokens": 5066,
+    "reasoning_output_tokens_included_in_output": 4271,
+    "not_credit_or_weekly_quota": true
+  },
+  "audit_diagnostics": [
+    "First profile audit assumed event_msg/user_message would exist and failed before writing an evaluation. Actual sessions record user prompts as response_item/message. Rechecking that recorded message representation matched each exact prompt hash; this caused no new model call.",
+    "Harness console output displayed code-page mojibake. UTF-8 output files, summaries and actual task_complete final strings match exact byte hashes; no literary output was repaired."
+  ],
+  "limits": [
+    "Four calls on two fixed inputs cannot establish general quality, independence or stable latency.",
+    "No combined verdict, vote, adjudication, formal installation or propagation was tested.",
+    "Both two-reader archives exceed 30 seconds even after preparation, which is outside replay T0. Do not describe either as full original-request timing.",
+    "Do not claim new mechanism superiority from these uncontrolled timing comparisons; input/cache/output conditions vary.",
+    "Do not use this isolated reconstruction to restore superseded Void names or alter accepted literary artifacts."
+  ],
+  "protected_unchanged": [
+    "immutable source",
+    "project.json",
+    "pilot-approval.json",
+    "task-receipts.tsv",
+    "isolated current pointer",
+    "benchmark harness"
+  ]
+}

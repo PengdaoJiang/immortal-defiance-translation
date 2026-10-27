@@ -1,0 +1,566 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-final-global.reconciled.manifest.json",
+  "manifest_role": "M2 candidate literary disposition authoritative reconciliation overlay",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "reconciled-helper-evidence",
+  "generated_at": "2026-08-30T22:24:09.0099951+08:00",
+  "reconciled_at": "2026-08-30T22:34:21.6895154+08:00",
+  "overlay_for": {
+    "raw_global_jsonl": {
+      "path": "build/staging/m2-candidate-dispositions-literary-helper-final-global.jsonl",
+      "sha256": "2bd61c3452d9de30ad2bc8d6f6debd677dc93b7fa57579446c8a7a8942de5f09",
+      "rows": 1667,
+      "raw_candidate_keys": 1667,
+      "mutated_by_reconciliation": false
+    },
+    "raw_provisional_manifest": {
+      "path": "build/staging/m2-candidate-dispositions-literary-helper-final-global.manifest.json",
+      "sha256": "ca73edbf2da349202c37ca635ce2e1352ad01bc74eee814704685b6aa9c3fd91",
+      "mutated_by_reconciliation": false
+    },
+    "raw_provisional_summary": {
+      "path": "build/staging/m2-candidate-dispositions-literary-helper-final-global.summary.json",
+      "sha256": "2c50c5bc5a53e3e617c74fa2a5fcd22d5111c62ad65c5a81ac79cebd37d79c6",
+      "mutated_by_reconciliation": false
+    },
+    "auditor_difference_table": {
+      "path": "build/staging/m2-global-final-auditor-difference-table-helper.md",
+      "sha256": "96553692d63817b900e390ecb70452e24809271443d72d952ab235fe97cc6fa"
+    },
+    "producer_terminal_disposition_ledger": {
+      "path": "build/staging/m2-post-n0-candidate-dispositions-literary-ledger-final-producer-reviewed.jsonl",
+      "sha256": "d6e23bbf2c53199e930bc93b371b6da809cc36fcb039cc172d554a4074217abf",
+      "rows": 1667
+    }
+  },
+  "reconciliation_policy": [
+    "35个自然批的105份原始三账、29份原始disposition账及raw global JSONL全部只读保留。",
+    "raw candidate key继续承担发现史审计；authoritative key由真实逐字首锚与该首锚所属scope构成。",
+    "raw键迁移只改变正式投影身份，不回写原作者helper证据；旧键不产生第二owner或重复formal form。",
+    "跨发出批发现按自然首见批归源；发现批只作provenance，不改变candidate key尾部。",
+    "本overlay不写data/、不分配新NOM ID；所有正式owner合并与表层迁移由后续正式producer执行。"
+  ],
+  "metrics": {
+    "raw_authority_files": 128,
+    "raw_authority_rows": 1695,
+    "raw_authority_candidate_keys": 1664,
+    "raw_authority_remaining": 0,
+    "raw_disposition_rows": 1667,
+    "raw_disposition_candidate_keys": 1667,
+    "raw_historical_keys_absent_from_authority": 3,
+    "source_scope_migration_count": 21,
+    "source_scope_rename_count": 15,
+    "source_scope_existing_natural_key_collapse_count": 6,
+    "heading_anchor_migration_count": 3,
+    "authoritative_projection_candidate_keys": 1658,
+    "authoritative_projection_remaining": 0,
+    "authoritative_projection_unresolved": 0,
+    "cross_emitting_batch_exact_duplicate_groups": 8,
+    "unique_emitting_to_natural_batch_mappings": 7,
+    "correction_record_id_groups_reconciled": 4,
+    "formal_owner_redirects_added": 1
+  },
+  "identity_reconciliation": {
+    "source_scope_migrations": [
+      {
+        "surface": "资格令牌",
+        "raw_key": "资格令牌|SU-000087-P0056|SU-000093",
+        "authoritative_key": "资格令牌|SU-000087-P0056|SU-000087",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "new-item",
+        "projection_kind": "artifact",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V02-04.jsonl:1"
+      },
+      {
+        "surface": "陈欢",
+        "raw_key": "陈欢|SU-000083-P0022|SU-000099",
+        "authoritative_key": "陈欢|SU-000083-P0022|SU-000083",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "new-item",
+        "projection_kind": "person-name",
+        "boundary_note": "只迁移SU-000083人物键；SU-000267另一个同表层人物候选保持分立。",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V02-04.jsonl:10"
+      },
+      {
+        "surface": "黄泉一指",
+        "raw_key": "黄泉一指|SU-000548-P0105|SU-000665",
+        "authoritative_key": "黄泉一指|SU-000548-P0105|SU-000548",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "form-of-new-item",
+        "projection_kind": "technique",
+        "projection_target_candidate_key": "一指黄泉|SU-000548-P0103|SU-000548",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-02.jsonl:1"
+      },
+      {
+        "surface": "一指黄泉",
+        "raw_key": "一指黄泉|SU-000548-P0103|SU-000665",
+        "authoritative_key": "一指黄泉|SU-000548-P0103|SU-000548",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "new-item",
+        "projection_kind": "technique",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-02.jsonl:2"
+      },
+      {
+        "surface": "帝王之魂",
+        "raw_key": "帝王之魂|SU-000702-P0027|SU-000706",
+        "authoritative_key": "帝王之魂|SU-000702-P0027|SU-000702",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "new-item",
+        "projection_kind": "cultural-concept",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-06.jsonl:5"
+      },
+      {
+        "surface": "禁眼",
+        "raw_key": "禁眼|SU-000731-P0046|SU-000741",
+        "authoritative_key": "禁眼|SU-000731-P0046|SU-000731",
+        "mode": "collapse-existing-natural-key",
+        "projection_disposition": "new-item",
+        "projection_kind": "cultural-concept",
+        "authoritative_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-08.jsonl:3",
+        "raw_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-09.jsonl:3"
+      },
+      {
+        "surface": "古神之体",
+        "raw_key": "古神之体|SU-000186-P0015|SU-000750",
+        "authoritative_key": "古神之体|SU-000186-P0015|SU-000186",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "new-item",
+        "projection_kind": "other",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-09.jsonl:5"
+      },
+      {
+        "surface": "血奴",
+        "raw_key": "血奴|SU-000693-P0021|SU-000751",
+        "authoritative_key": "血奴|SU-000693-P0021|SU-000693",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "new-item",
+        "projection_kind": "title",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-09.jsonl:7"
+      },
+      {
+        "surface": "血阁",
+        "raw_key": "血阁|SU-000580-P0012|SU-000751",
+        "authoritative_key": "血阁|SU-000580-P0012|SU-000580",
+        "mode": "collapse-existing-natural-key",
+        "raw_literary_disposition": "new-item",
+        "natural_key_history_disposition": "form-of-new-item",
+        "projection_disposition": "new-item",
+        "projection_kind": "artifact",
+        "projection_relationship": {
+          "relation": "member-of-system",
+          "target_item_id": "NOM-001190"
+        },
+        "authoritative_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V06-11.jsonl:4",
+        "raw_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-09.jsonl:9",
+        "producer_adjudication": "空间用法不压过后文可抓持、封印缩小、吞入口中携走、收起、取出与毁灭的决定性物性；参照系统与成员双层owner先例，血阁保留独立artifact owner，并以member-of-system连接NOM-001190。"
+      },
+      {
+        "surface": "王家祖宅",
+        "raw_key": "王家祖宅|SU-000088-P0017|SU-000879",
+        "authoritative_key": "王家祖宅|SU-000088-P0017|SU-000088",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "new-item",
+        "projection_kind": "place",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-01.jsonl:3"
+      },
+      {
+        "surface": "妖泉",
+        "raw_key": "妖泉|SU-000597-P0037|SU-000983",
+        "authoritative_key": "妖泉|SU-000597-P0037|SU-000597",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "new-item",
+        "projection_kind": "place",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-10.jsonl:4"
+      },
+      {
+        "surface": "仙府令牌",
+        "raw_key": "仙府令牌|SU-000942-P0024|SU-000985",
+        "authoritative_key": "仙府令牌|SU-000942-P0024|SU-000942",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "existing-form",
+        "projection_kind": "artifact",
+        "projection_target_item_id": "NOM-000844",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-10.jsonl:13"
+      },
+      {
+        "surface": "仙府钥匙",
+        "raw_key": "仙府钥匙|SU-000965-P0040|SU-000985",
+        "authoritative_key": "仙府钥匙|SU-000965-P0040|SU-000965",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "existing-form",
+        "projection_kind": "artifact",
+        "projection_target_item_id": "NOM-000844",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-10.jsonl:14"
+      },
+      {
+        "surface": "洞府钥匙",
+        "raw_key": "洞府钥匙|SU-000965-P0043|SU-000985",
+        "authoritative_key": "洞府钥匙|SU-000965-P0043|SU-000965",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "existing-form",
+        "projection_kind": "artifact",
+        "projection_target_item_id": "NOM-000844",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-10.jsonl:15"
+      },
+      {
+        "surface": "花仙",
+        "raw_key": "花仙|SU-000991#heading|SU-000996",
+        "authoritative_key": "花仙|SU-000991#heading|SU-000991",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "new-item",
+        "projection_kind": "species",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl:3"
+      },
+      {
+        "surface": "逆道",
+        "raw_key": "逆道|SU-000833-P0006|SU-001075",
+        "authoritative_key": "逆道|SU-000833-P0006|SU-000833",
+        "mode": "collapse-existing-natural-key",
+        "projection_disposition": "new-item",
+        "projection_kind": "cultural-concept",
+        "authoritative_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-16.jsonl:7",
+        "raw_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-17.jsonl:26"
+      },
+      {
+        "surface": "八阶离魂丹",
+        "raw_key": "八阶离魂丹|SU-001129-P0046|SU-001147",
+        "authoritative_key": "八阶离魂丹|SU-001129-P0046|SU-001129",
+        "mode": "collapse-existing-natural-key",
+        "projection_disposition": "form-of-new-item",
+        "projection_kind": "artifact",
+        "projection_target_candidate_key": "离魂丹|SU-001161-P0006|SU-001161",
+        "authoritative_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-01.jsonl:5",
+        "raw_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-03.jsonl:6"
+      },
+      {
+        "surface": "意境之道",
+        "raw_key": "意境之道|SU-000812-P0011|SU-001149",
+        "authoritative_key": "意境之道|SU-000812-P0011|SU-000812",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "existing-form",
+        "projection_kind": "technique",
+        "projection_target_item_id": "NOM-000382",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-03.jsonl:12"
+      },
+      {
+        "surface": "剑狮兽",
+        "raw_key": "剑狮兽|SU-001145-P0035|SU-001158",
+        "authoritative_key": "剑狮兽|SU-001145-P0035|SU-001145",
+        "mode": "collapse-existing-natural-key",
+        "projection_disposition": "new-item",
+        "projection_kind": "species",
+        "authoritative_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-02.jsonl:9",
+        "raw_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-03.jsonl:21"
+      },
+      {
+        "surface": "九宫",
+        "raw_key": "九宫|SU-001290-P0022|SU-001291",
+        "authoritative_key": "九宫|SU-001290-P0022|SU-001290",
+        "mode": "raw-to-authoritative-rename",
+        "projection_disposition": "new-item",
+        "projection_kind": "cultural-concept",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-15.jsonl:5"
+      },
+      {
+        "surface": "末之规则",
+        "raw_key": "末之规则|SU-001120-P0006|SU-001292",
+        "authoritative_key": "末之规则|SU-001120-P0006|SU-001120",
+        "mode": "collapse-existing-natural-key",
+        "projection_disposition": "new-item",
+        "projection_kind": "ability",
+        "authoritative_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-21.jsonl:6",
+        "raw_source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-15.jsonl:12"
+      }
+    ],
+    "heading_anchor_migrations": [
+      {
+        "surface": "福佑",
+        "raw_key": "福佑|SU-001213-P0052|SU-001213",
+        "authoritative_key": "福佑|SU-001213#heading|SU-001213",
+        "projection_disposition": "new-item",
+        "projection_kind": "ability",
+        "critical_heading": "第1227章 百年前的福佑",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-08.jsonl:4"
+      },
+      {
+        "surface": "云海荣耀",
+        "raw_key": "云海荣耀|SU-001500-P0028|SU-001500",
+        "authoritative_key": "云海荣耀|SU-001500#heading|SU-001500",
+        "projection_disposition": "new-item",
+        "projection_kind": "cultural-concept",
+        "critical_heading": "第1510章 云海荣耀！",
+        "sources": [
+          "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V10-03.jsonl:5",
+          "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V10-04.jsonl:25"
+        ]
+      },
+      {
+        "surface": "问天下，谁能掌缘生灭",
+        "raw_key": "问天下，谁能掌缘生灭|SU-001539-P0039|SU-001539",
+        "authoritative_key": "问天下，谁能掌缘生灭|SU-001539#heading|SU-001539",
+        "projection_disposition": "new-item",
+        "projection_kind": "cultural-concept",
+        "critical_heading": "第1549章 问天下，谁能掌缘生灭",
+        "source": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V10-06.jsonl:19"
+      }
+    ],
+    "preexisting_historical_key_migrations_inherited": [
+      {
+        "historical_key": "第二分身|SU-000987#heading|SU-000988",
+        "authoritative_key": "第二分身|SU-000987#heading|SU-000987"
+      },
+      {
+        "historical_key": "二阶墓台|SU-001434-P0011|SU-001434",
+        "authoritative_key": "二阶墓台|SU-001434#heading|SU-001434"
+      },
+      {
+        "historical_key": "姚家祠堂|SU-000821-P0038|SU-000834",
+        "authoritative_key": "姚家祠堂|SU-000821-P0038|SU-000821"
+      }
+    ]
+  },
+  "batch_coverage_reconciliation": {
+    "overlap_scope_ids": [
+      "SU-001123",
+      "SU-001124",
+      "SU-001125",
+      "SU-001126"
+    ],
+    "raw_v08_21_main_scopes": "SU-001115..SU-001126",
+    "raw_v09_01_main_scopes": "SU-001123..SU-001134",
+    "authoritative_v08_21_main_scopes": "SU-001115..SU-001122",
+    "authoritative_v09_01_main_scopes": "SU-001123..SU-001134",
+    "projection_rule": "main coverage归V09-01；V08-21在四个重叠scope中发现的候选仍保留，并按候选真实scope自然键去重。SU-001126许芸/孙芸采用V09-01同人纠错。",
+    "overlap_candidate_note": "SU-001123没有新增候选；SU-001124..SU-001126共有14个V08-21发现候选，均已在raw global裁决。",
+    "raw_main_sources": [
+      {
+        "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V08-21.jsonl",
+        "sha256": "95f4fc39345490500f1b188ced605f1607a0103e212a422d75f17ab84f927dd8"
+      },
+      {
+        "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V09-01.jsonl",
+        "sha256": "e9200c8f6d1d32efa907292f4b72b733d5308694939d0dd4ea3d22f8c87786dd"
+      }
+    ]
+  },
+  "cross_emitting_batch_exact_duplicate_groups": [
+    {
+      "candidate_key": "南云子|SU-001291-P0024|SU-001291",
+      "emitting_batches": ["M2-N0-V09-15", "M2-N0-V10-04"],
+      "projection_count": 1
+    },
+    {
+      "candidate_key": "太古追杀令|SU-001422-P0045|SU-001422",
+      "emitting_batches": ["M2-N0-V09-25", "M2-N0-V09-26"],
+      "projection_count": 1
+    },
+    {
+      "candidate_key": "香火之民|SU-001445-P0020|SU-001445",
+      "emitting_batches": ["M2-N0-V09-27", "M2-N0-V10-04"],
+      "projection_count": 1
+    },
+    {
+      "candidate_key": "周德|SU-001498-P0054|SU-001498",
+      "emitting_batches": ["M2-N0-V10-03", "M2-N0-V10-04"],
+      "projection_count": 1
+    },
+    {
+      "candidate_key": "云锋子|SU-001498-P0065|SU-001498",
+      "emitting_batches": ["M2-N0-V10-03", "M2-N0-V10-04"],
+      "projection_count": 1
+    },
+    {
+      "raw_candidate_key": "云海荣耀|SU-001500-P0028|SU-001500",
+      "authoritative_candidate_key": "云海荣耀|SU-001500#heading|SU-001500",
+      "emitting_batches": ["M2-N0-V10-03", "M2-N0-V10-04"],
+      "projection_count": 1
+    },
+    {
+      "candidate_key": "云烽子|SU-001503-P0014|SU-001503",
+      "emitting_batches": ["M2-N0-V10-03", "M2-N0-V10-04"],
+      "projection_count": 1
+    },
+    {
+      "candidate_key": "太古星辰必杀榜|SU-001510-P0057|SU-001510",
+      "emitting_batches": ["M2-N0-V10-04", "M2-N0-V10-06"],
+      "projection_count": 1
+    }
+  ],
+  "unique_emitting_to_natural_batch_mappings": [
+    {
+      "candidate_key": "虚火修士|SU-001397-P0008|SU-001397",
+      "emitting_batch_id": "M2-N0-V09-26",
+      "natural_first_scope_batch_id": "M2-N0-V09-23"
+    },
+    {
+      "candidate_key": "虚化芥子|SU-001491-P0016|SU-001491",
+      "emitting_batch_id": "M2-N0-V10-03",
+      "natural_first_scope_batch_id": "M2-N0-V10-02"
+    },
+    {
+      "candidate_key": "红杉子|SU-001291-P0024|SU-001291",
+      "emitting_batch_id": "M2-N0-V10-04",
+      "natural_first_scope_batch_id": "M2-N0-V09-15"
+    },
+    {
+      "candidate_key": "云落大司|SU-001353-P0037|SU-001353",
+      "emitting_batch_id": "M2-N0-V10-04",
+      "natural_first_scope_batch_id": "M2-N0-V09-20"
+    },
+    {
+      "candidate_key": "神宗宗主|SU-001279-P0015|SU-001279",
+      "emitting_batch_id": "M2-N0-V10-04",
+      "natural_first_scope_batch_id": "M2-N0-V09-14"
+    },
+    {
+      "candidate_key": "封灭族封印之术|SU-001450-P0031|SU-001450",
+      "emitting_batch_id": "M2-N0-V10-04",
+      "natural_first_scope_batch_id": "M2-N0-V09-28"
+    },
+    {
+      "candidate_key": "香火门徒|SU-001313-P0006|SU-001313",
+      "emitting_batch_id": "M2-N0-V10-06",
+      "natural_first_scope_batch_id": "M2-N0-V09-16"
+    }
+  ],
+  "correction_record_reconciliation": [
+    {
+      "record_id": "NOM-001590",
+      "sources": ["M2-N0-V07-15", "M2-N0-V07-16"],
+      "resolution": "merge-complementary",
+      "authoritative_action": "保留闭目、闭耳、闭息三个受限阶段称形，并补闭神仙诀为同一闭神仙术的完整称形；不得覆盖普通合眼、失聪、屏息。"
+    },
+    {
+      "record_id": "NOM-000932",
+      "sources": ["M2-N0-V08-19", "M2-N0-V09-05", "M2-N0-V09-08"],
+      "resolution": "merge-concordant-with-later-boundary",
+      "authoritative_action": "kind由artifact改为technique；保留SU-001093-P0023名称首锚，并以SU-001218-P0047锁定王林掌印只形似、绝非真正役灵印。"
+    },
+    {
+      "record_id": "NOM-000781",
+      "sources": ["M2-N0-V07-16", "M2-N0-V09-25"],
+      "resolution": "producer-adjudicated-evolution-chain",
+      "decision_relay_task_id": "/root",
+      "authoritative_action": "保留NOM-000781梦道为technique及从入梦悟道状态发展成主动梦道之术的两阶段演化链；NOM-001169梦道种魔退役并重定向至NOM-000781，梦道之术改挂NOM-000781。",
+      "formal_redirect": "NOM-001169 -> NOM-000781"
+    },
+    {
+      "record_id": "NOM-000921",
+      "sources": ["M2-N0-V08-17", "M2-N0-V09-05"],
+      "resolution": "merge-overlapping-use-earliest-anchor",
+      "authoritative_action": "九玄神通受限称形首锚SU-001072-P0007；九玄变受限短称首锚采用较早SU-001072-P0009，不采用后出的SU-001077-P0043。"
+    }
+  ],
+  "formal_projection_overrides": {
+    "item_redirects": [
+      {
+        "retire_item_id": "NOM-001169",
+        "redirect_to_item_id": "NOM-000781",
+        "reason": "producer裁为同一梦道演化链"
+      }
+    ],
+    "candidate_target_item_remaps": [
+      {
+        "candidate_key": "梦道之术|SU-001413-P0011|SU-001413",
+        "raw_target_item_id": "NOM-001169",
+        "authoritative_target_item_id": "NOM-000781"
+      }
+    ],
+    "blood_pavilion": {
+      "authoritative_candidate_key": "血阁|SU-000580-P0012|SU-000580",
+      "raw_literary_disposition": "new-item",
+      "natural_key_history_disposition": "form-of-new-item",
+      "projection_disposition": "new-item",
+      "final_kind": "artifact",
+      "decision_relay_task_id": "/root",
+      "evidence_anchors": [
+        "SU-000580-P0012",
+        "SU-000751-P0068",
+        "SU-000751-P0075",
+        "SU-000751-P0076",
+        "SU-000752-P0002",
+        "SU-000752-P0003",
+        "SU-001497-P0055",
+        "SU-001497-P0056",
+        "SU-001497-P0057",
+        "SU-001702-P0030",
+        "SU-001702-P0034",
+        "SU-001703-P0013"
+      ],
+      "reasoning": "SU-000580先以可进入空间出现；SU-000751手印开启其通道，却又可连百丈地整体拔出并抓持；SU-000752可封印缩小、吞入口中携走和研究；SU-001497称其为“此物”并可收起；SU-001702至SU-001703把它作为三份封灭族祭坛之一取出并毁灭。决定性可持有物性压过空间用途，故裁artifact。",
+      "owner_relationship_to_nom_001190": "independent-member-owner",
+      "relationship": {
+        "relation": "member-of-system",
+        "target_item_id": "NOM-001190"
+      },
+      "nom_001190_current_kind": "place",
+      "nom_001190_proposed_kind": "artifact",
+      "producer_owner_decision": "血阁保留独立new-item artifact owner；原发现键承担历史根，自然键保留form-of-new-item回接同一候选owner；另建member-of-system→NOM-001190关系。",
+      "nom_001190_notes_rule": "三份以不同形制存在/呈现；上位系统owner不消灭血阁成员owner。",
+      "additional_bounded_form": {
+        "surface": "血池",
+        "target_item_id": "NOM-001190",
+        "first_anchor": "SU-001702-P0027",
+        "boundary": "SU-001702-P0026仅作比拟，P0027起实指该血池；P0032把血池、血阁与另一祭坛并列为同一三份祭坛系统。"
+      }
+    }
+  },
+  "account_contract_reconciliation": {
+    "natural_batch_count": 35,
+    "raw_three_account_files": 105,
+    "all_three_account_files_physically_present": true,
+    "empty_correction_ledgers": [
+      {
+        "batch_id": "M2-N0-V08-21",
+        "rows": 0,
+        "bytes": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "batch_id": "M2-N0-V09-27",
+        "rows": 0,
+        "bytes": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      }
+    ],
+    "correction_status_counts": {
+      "producer-reviewed-correction": 148,
+      "producer-reviewed": 15
+    },
+    "producer_reviewed_status_normalization_count": 15,
+    "status_normalization_rule": "正式合并时把15条producer-reviewed correction记录归一到项目correction状态契约；不回写本helper overlay。",
+    "main_inventory_rows": 420,
+    "main_inventoried_rows_with_empty_item_ids": 143,
+    "physical_three_account_completeness_is_not_formal_inventory_completion": true,
+    "su_000102_item_ids": ["NOM-000135", "NOM-000191"],
+    "su_000102_status": "already-resolved-no-additional-action"
+  },
+  "locked_input_hashes": {
+    "raw_authority_snapshot_manifest_sha256": "a770ba130187cede1c7bd5f664d7d3de80bb02f90b0adefe3dc6471b0137da43",
+    "natural_three_account_snapshot_manifest_sha256": "1f4fe1550239c605ea773edb637f5d9e2c461598f9382dd6ff87fc241052c30a",
+    "items_tsv_sha256": "72aceac00a61c131b08edc2e6a11d80f6fb79bf9706dc5ceb0732b663cc3db7f",
+    "forms_tsv_sha256": "f3b0e4c186266d3dd126d66b13389c687141492fa9c7358efb5deacb00bb75ec"
+  },
+  "qa": {
+    "json_parse": true,
+    "utf8_no_bom": true,
+    "lf_only": true,
+    "no_cr": true,
+    "terminal_lf": true,
+    "raw_global_unchanged": true,
+    "raw_authority_files_unchanged": true,
+    "raw_three_account_files_unchanged": true,
+    "source_scope_migrations_equal_21": true,
+    "source_scope_existing_natural_key_collapses_equal_6": true,
+    "heading_migrations_equal_3": true,
+    "cross_batch_exact_duplicate_groups_equal_8": true,
+    "unique_emitting_to_natural_mappings_equal_7": true,
+    "correction_record_groups_equal_4": true,
+    "raw_authority_remaining_zero": true,
+    "authoritative_projection_remaining_zero": true,
+    "authoritative_projection_unresolved_count": 0,
+    "authoritative_projection_unresolved_zero": true,
+    "no_new_nom_id_allocated": true,
+    "formal_data_not_mutated": true
+  }
+}

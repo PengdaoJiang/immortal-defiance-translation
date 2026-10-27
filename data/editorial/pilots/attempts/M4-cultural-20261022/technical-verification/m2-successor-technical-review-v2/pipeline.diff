@@ -1,0 +1,48 @@
+--- before-v2/novel_pipeline.py [6F9F9631]
++++ pipeline-reviewed.py [A4DC01E8]
+@@ -8524,21 +8524,32 @@
+                        if item_ids & set(group["item_ids"])})
+     if groups[0] != groups[1]:
+         raise PipelineError("M3 input inheritance cannot conceal changed Chinese screening dependencies")
+-    source_ids = {row["source_id"] for row in tables["chinese-origins"]
+-                  if row["item_id"] in item_ids and row.get("source_id")}
+-    def collect(value: Any) -> None:
+-        if isinstance(value, dict):
+-            if isinstance(value.get("source_id"), str) and value["source_id"]:
+-                source_ids.add(value["source_id"])
+-            for child in value.values():
+-                collect(child)
+-        elif isinstance(value, list):
+-            for child in value:
+-                collect(child)
+-    collect(groups[0])
++    # Retained, unselected historical origins are protected by the ordinary
++    # complete item subject. They need not have a currently registered source.
++    # Conversely, a shared group's OTHER members are genuine dependencies even
++    # when their item IDs are outside this M3 package.
++    claim_ids: set[str] = set()
++    source_ids: set[str] = set()
++    for group in groups[0].values():
++        claim_ids.update(group["required_claim_ids"])
++        for member in group.get("inherited_chain", {}).get("members", []):
++            claim_ids.update(member["claim_ids"])
++            source_ids.update(member["source_ids"])
++            source_ids.update(claim["source_id"] for claim in member["external_claims"])
++    old_claims = {row["claim_id"]: row for row in csv.DictReader(io.StringIO(
++        originals[NOMENCLATURE_DIR / "chinese-origins.tsv"].decode("utf-8-sig")), delimiter="\t")}
++    current_claims = {row["claim_id"]: row for row in tables["chinese-origins"]}
++    claim_fields = set(NOMENCLATURE_TABLE_SCHEMAS["chinese-origins"]) - {"evidence_receipt_id"}
++    for claim_id in sorted(claim_ids):
++        before, after = old_claims.get(claim_id), current_claims.get(claim_id)
++        if (before is None or after is None
++                or any(before.get(field) != after.get(field) for field in claim_fields)):
++            raise PipelineError(f"M3 input inheritance cannot conceal a changed Chinese claim: {claim_id}")
++        if before["source_id"]:
++            source_ids.add(before["source_id"])
+     old_sources = {row["source_id"]: row for row in csv.DictReader(
+         io.StringIO(originals[RESEARCH_SOURCES_PATH].decode("utf-8-sig")), delimiter="\t")}
+-    for source_id in source_ids:
++    for source_id in sorted(source_ids):
+         current = source_metadata.get(source_id, {})
+         if source_id not in old_sources or old_sources[source_id] != {
+                 field: current.get(field) for field in RESEARCH_SOURCE_HEADER}:

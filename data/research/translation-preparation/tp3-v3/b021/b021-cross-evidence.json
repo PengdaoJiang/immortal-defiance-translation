@@ -1,0 +1,874 @@
+{
+  "schema": "tp3-b021-informed-cross-evidence-v1",
+  "status": "frozen_experimental_evidence_no_formal_acceptance",
+  "task": {
+    "task_id": "01a0ff08-c48d-7e21-ab72-c70d2b2c2a3c",
+    "identity_source": "current job stdout.jsonl first thread.started event only",
+    "observed_thread_started": {
+      "type": "thread.started",
+      "thread_id": "01a0ff08-c48d-7e21-ab72-c70d2b2c2a3c"
+    },
+    "proposer_task_id": "01a0fecb-2da5-7260-921e-947c3d990cf5",
+    "distinct_from_proposer": true,
+    "requested_model": "gpt-6-astra",
+    "requested_effort": "xhigh",
+    "request_evidence": "current job request.json: requested_model/requested_effort and CLI args",
+    "server_model_or_effort_independently_verified": false,
+    "host_invocation_started_at": "2026-10-02T23:52:39.706110+00:00",
+    "record_prepared_at_utc": "2026-10-03 00:06:29 UTC",
+    "access_date_local": "2026-10-03",
+    "timezone": "Asia/Shanghai",
+    "scope": "仅B021原checker新增/修订C03/C05的知情跨批具体取证；不重审全七项、其他已结案批或B022的689结论。",
+    "exposure": "用户任务已给出新增/修订提议及锚点，后读锁定check.md/json的相关部分；不是盲查。不同任务身份不等于未曝光或独立错误。",
+    "production_coverage_claim": false,
+    "blind_review_claim": false,
+    "final_selection_owner": "existing main task; no shared merge made",
+    "actual_token_usage": "宿主request.json在读取时usage为空；不读取后续stdout以取私有内容，不杜撰本次模型用量。结束后由宿主记录。"
+  },
+  "source_inputs": [
+    {
+      "label": "中文原文快照",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "pre_open_expected_match": true,
+      "pre_freeze_expected_match": true
+    },
+    {
+      "label": "只读registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "pre_open_expected_match": true,
+      "pre_freeze_expected_match": true
+    },
+    {
+      "label": "scope-v3",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "pre_open_expected_match": true,
+      "pre_freeze_expected_match": true
+    },
+    {
+      "label": "受审check.md",
+      "path": "./build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-01/check.md",
+      "sha256": "A1AB45A9A16C34384DC2A0481F1ED7CA621080BB92C72D80DE0312BE4F7CC4D0",
+      "pre_open_expected_match": true,
+      "pre_freeze_expected_match": true
+    },
+    {
+      "label": "受审check.json",
+      "path": "./build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-01/check.json",
+      "sha256": "DEEEAB7978B4C8037FD92C4C97E9D14E26F81CE03707EDD5E1CCA64AAF1E0410",
+      "pre_open_expected_match": true,
+      "pre_freeze_expected_match": true
+    }
+  ],
+  "instructions_and_reader_hashes": {
+    ".\\AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    ".\\docs\\research\\translation-preparation\\execution-adjustment-20261003.md": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4",
+    ".\\docs\\research\\translation-preparation\\criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    ".\\docs\\research\\translation-preparation\\tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    ".\\scripts\\research\\translation-preparation\\source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+  },
+  "instructions_read": {
+    "files": [
+      "AGENTS.md",
+      "execution-adjustment-20261003.md latest responsibility/model sections",
+      "criteria-v3.md",
+      "tp3-reading-instructions-v3.md"
+    ],
+    "initial_combined_instruction_output_truncated": true,
+    "recovery": "最新职责与模型段、criteria-v3另次完整显示；AGENTS和tp3-reading-instructions在原结果可见部分完整。说明文件截断不计源文覆盖。",
+    "read_before_novel": true
+  },
+  "reviewed_excerpt_scope": {
+    "md_lines": [
+      [
+        5,
+        22
+      ],
+      [
+        55,
+        58
+      ],
+      [
+        63,
+        68
+      ]
+    ],
+    "json_fields": [
+      "task",
+      "source_version",
+      "reviewed_inputs (metadata only)",
+      "artifact_hashes",
+      "findings matching C03/C05",
+      "new_proposals_not_self_adjudicated matching C03/C05"
+    ],
+    "input_hash_checked_before_excerpt_open": true,
+    "other_job_files_opened": [],
+    "source_production_files_opened": false,
+    "root_integration_or_notes_opened": false,
+    "deviation": "为定位小节机械显示过所有check.md标题，因此暴露其他五项题名；未显示其正文或读取其他核查答案，不把此曝光称为盲读。JSON在内存解析而仅输出授权字段。",
+    "self_stdout_access": "只读第一行thread.started；未读后续日志或私有推理",
+    "request_json_read": "本job公开请求元数据；owner未当作自身身份"
+  },
+  "reading_audit": {
+    "method": "existing source_read.py --window/--query only; no prepare; Python -B -X utf8",
+    "python": "[historical staging]/nlp-py313/Scripts/python.exe",
+    "reader": "./scripts/research/translation-preparation/source_read.py",
+    "order_basis": "结果公开展示顺序；不是并行工具完成时间",
+    "parallel_read_groups": [
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        15,
+        16
+      ]
+    ],
+    "per_read_timestamps_sampled": false,
+    "events": [
+      {
+        "display_order": 1,
+        "reader_operation": "--window 664 664",
+        "category": "initial",
+        "displayed_ranges": [
+          "SU-000664-P0001..SU-000664-P0067"
+        ],
+        "paragraphs": 67,
+        "characters": 3165,
+        "first_display_paragraphs": 67,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "整源完整显示",
+        "trigger": "C03形影、声源和术法作用的连续上下文"
+      },
+      {
+        "display_order": 2,
+        "reader_operation": "--window 665 665",
+        "category": "initial",
+        "displayed_ranges": [
+          "SU-000665-P0001..SU-000665-P0061"
+        ],
+        "paragraphs": 61,
+        "characters": 3187,
+        "first_display_paragraphs": 61,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "整源完整显示",
+        "trigger": "C03怨婴释放、亲缘感应和柳眉呼名"
+      },
+      {
+        "display_order": 3,
+        "reader_operation": "--window 666 666",
+        "category": "initial",
+        "displayed_ranges": [
+          "SU-000666-P0001..SU-000666-P0054"
+        ],
+        "paragraphs": 54,
+        "characters": 3082,
+        "first_display_paragraphs": 54,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "整源完整显示",
+        "trigger": "C03王林问句、咬伤、改名"
+      },
+      {
+        "display_order": 4,
+        "reader_operation": "--window 667 667",
+        "category": "initial",
+        "displayed_ranges": [
+          "SU-000667-P0001..SU-000667-P0061"
+        ],
+        "paragraphs": 61,
+        "characters": 3154,
+        "first_display_paragraphs": 61,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "整源完整显示",
+        "trigger": "C03听闻、封存、自称为父"
+      },
+      {
+        "display_order": 5,
+        "reader_operation": "--window 980 980",
+        "category": "additional",
+        "displayed_ranges": [
+          "SU-000980-P0030..SU-000980-P0037"
+        ],
+        "paragraphs": 8,
+        "characters": 413,
+        "first_display_paragraphs": 8,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "仅计Select-Object完整显示的连续段；未显示其余源文不计实读",
+        "trigger": "检验原checker将980当后文确认的声源和时序"
+      },
+      {
+        "display_order": 6,
+        "reader_operation": "--window 642 642",
+        "category": "additional",
+        "displayed_ranges": [
+          "SU-000642-P0001..SU-000642-P0080"
+        ],
+        "paragraphs": 80,
+        "characters": 4165,
+        "first_display_paragraphs": 80,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "仅计Select-Object完整显示的连续段；未显示其余源文不计实读",
+        "trigger": "C05自述、条件性引介与王林内心存疑"
+      },
+      {
+        "display_order": 7,
+        "reader_operation": "--window 655 655",
+        "category": "additional",
+        "displayed_ranges": [
+          "SU-000655-P0024..SU-000655-P0034"
+        ],
+        "paragraphs": 11,
+        "characters": 671,
+        "first_display_paragraphs": 11,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "仅计Select-Object完整显示的连续段；未显示其余源文不计实读",
+        "trigger": "C05孙泰未闻的知识限度"
+      },
+      {
+        "display_order": 8,
+        "reader_operation": "--window 768 768",
+        "category": "additional",
+        "displayed_ranges": [
+          "SU-000768-P0006..SU-000768-P0016"
+        ],
+        "paragraphs": 11,
+        "characters": 616,
+        "first_display_paragraphs": 11,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "仅计Select-Object完整显示的连续段；未显示其余源文不计实读",
+        "trigger": "C05向家存在信息及李元信息来源"
+      },
+      {
+        "display_order": 9,
+        "reader_operation": "--window 805 805",
+        "category": "additional",
+        "displayed_ranges": [
+          "SU-000805-P0032..SU-000805-P0043"
+        ],
+        "paragraphs": 12,
+        "characters": 701,
+        "first_display_paragraphs": 12,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "仅计Select-Object完整显示的连续段；未显示其余源文不计实读",
+        "trigger": "C05赴寻动机与未确证的真假限度"
+      },
+      {
+        "display_order": 10,
+        "reader_operation": "--window 846 846",
+        "category": "additional",
+        "displayed_ranges": [
+          "SU-000846-P0008..SU-000846-P0018"
+        ],
+        "paragraphs": 11,
+        "characters": 511,
+        "first_display_paragraphs": 11,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "仅计Select-Object完整显示的连续段；未显示其余源文不计实读",
+        "trigger": "新增846称谓的叙述层次"
+      },
+      {
+        "display_order": 11,
+        "reader_operation": "--window 890 890",
+        "category": "additional",
+        "displayed_ranges": [
+          "SU-000890-P0009..SU-000890-P0020"
+        ],
+        "paragraphs": 12,
+        "characters": 627,
+        "first_display_paragraphs": 12,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "仅计Select-Object完整显示的连续段；未显示其余源文不计实读",
+        "trigger": "新增890称谓与王林回忆的层次"
+      },
+      {
+        "display_order": 12,
+        "reader_operation": "--window 1473 1473",
+        "category": "additional",
+        "displayed_ranges": [
+          "SU-001473-P0001..SU-001473-P0016"
+        ],
+        "paragraphs": 16,
+        "characters": 775,
+        "first_display_paragraphs": 16,
+        "repeated_paragraphs": 0,
+        "repeated_characters": 0,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "仅计Select-Object完整显示的连续段；未显示其余源文不计实读",
+        "trigger": "新增1473后见揭露的声源、所指与邻段"
+      },
+      {
+        "display_order": 13,
+        "reader_operation": "--query 七夕之术",
+        "category": "additional_query",
+        "displayed_ranges": [
+          "SU-000870-P0005",
+          "SU-000870-P0037",
+          "SU-000870-P0052",
+          "SU-000871-P0002",
+          "SU-000871-P0008",
+          "SU-001469-P0019",
+          "SU-001471-P0050",
+          "SU-001473-P0009",
+          "SU-001473-P0010",
+          "SU-001476-P0010",
+          "SU-001476-P0011"
+        ],
+        "paragraphs": 11,
+        "characters": 779,
+        "first_display_paragraphs": 9,
+        "repeated_paragraphs": 2,
+        "repeated_characters": 168,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "全部命中段完整显示；不计命中所在源全文",
+        "trigger": "定位1473七夕承诺所指当年事件；命中全部显示，非目标事件不拓展"
+      },
+      {
+        "display_order": 14,
+        "reader_operation": "--query 向家女子",
+        "category": "additional_query",
+        "displayed_ranges": [
+          "SU-000846-P0013",
+          "SU-000890-P0015"
+        ],
+        "paragraphs": 2,
+        "characters": 167,
+        "first_display_paragraphs": 0,
+        "repeated_paragraphs": 2,
+        "repeated_characters": 167,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "全部命中段完整显示；不计命中所在源全文",
+        "trigger": "限定新增向家女子称谓的命中范围；两段已读，全部为重复"
+      },
+      {
+        "display_order": 15,
+        "reader_operation": "--window 870 870",
+        "category": "additional",
+        "displayed_ranges": [
+          "SU-000870-P0001..SU-000870-P0062"
+        ],
+        "paragraphs": 62,
+        "characters": 3107,
+        "first_display_paragraphs": 59,
+        "repeated_paragraphs": 3,
+        "repeated_characters": 184,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "整源完整显示",
+        "trigger": "明确870实际承诺主体、条件、三成把握和半数生机，避免与女子引介混同"
+      },
+      {
+        "display_order": 16,
+        "reader_operation": "--window 871 871",
+        "category": "additional",
+        "displayed_ranges": [
+          "SU-000871-P0001..SU-000871-P0024"
+        ],
+        "paragraphs": 24,
+        "characters": 1417,
+        "first_display_paragraphs": 22,
+        "repeated_paragraphs": 2,
+        "repeated_characters": 233,
+        "full_requested_display": true,
+        "tool_truncated": false,
+        "scope_note": "仅计Select-Object完整显示的连续段；未显示其余源文不计实读",
+        "trigger": "明确871七天条件及实际危及元婴，止于足够局部，不建术法史"
+      }
+    ],
+    "costs": {
+      "reader_invocations": 16,
+      "window_invocations": 14,
+      "query_invocations": 2,
+      "assigned_context_initial_invocations": 4,
+      "additional_invocations": 12,
+      "reference_additional_budget": 24,
+      "initial_paragraphs": 243,
+      "initial_characters": 12588,
+      "source_paragraph_displays": 503,
+      "source_character_displays": 26537,
+      "unique_source_paragraphs": 494,
+      "repeat_paragraphs_in_reader": 9,
+      "repeat_characters_in_reader": 752,
+      "self_review_redisplayed_paragraphs": 30,
+      "self_review_redisplayed_characters": 1913,
+      "source_truncations": 0,
+      "source_recovery_calls": 0,
+      "uncompleted_requested_source_ranges": [],
+      "notebook": "仅按实际完整显示计数；机械执行window读到而未显示的段不计实读。书内查询出现的非目标命中仅记曝光，不扩展议题。",
+      "unique_source_characters": 25785,
+      "total_paragraph_displays_including_self_review": 533,
+      "total_character_displays_including_self_review": 28450
+    },
+    "query_exposure_not_expanded": [
+      "SU-001469-P0019",
+      "SU-001471-P0050",
+      "SU-001476-P0010",
+      "SU-001476-P0011"
+    ],
+    "full_window_units": [
+      664,
+      665,
+      666,
+      667,
+      642,
+      870
+    ],
+    "coverage_limit": "上述六源实际整源展示只计本次取证上下文成本；不作TP3新增生产覆盖、独立全批审读或新批结案。",
+    "read_completeness": "无源文输出截断；连续局部均完整显示；未显示的window其余段不计实读。"
+  },
+  "findings": [
+    {
+      "id": "B021-C03",
+      "disposition": "补665-P0051并采用行动分层；修正原checker对早段父子披露和980声源的说明",
+      "title": "术法形影、怨婴行动与认子时序",
+      "adopted_text": "万幻天魔道所现形影与话语按术法场景处理；“有假有真”是柳眉之言，不等于被显现者本人均亲临，也不抹去术法的攻击效果。随后从柳眉储物袋释出的怨婴会咬伤、吸血、听见王林并被封存，应与前述形影分层。柳眉呼“厉儿”（665-P0051），王林询名后改为“王平”（666-P0054）。早段已通过血缘感应、柳眉指认其父、王林认子并自称“为父”揭出父子关系；666-P0050的惊痛问句仍须保留。980-P0034是王林后来的回述，不能据此将早段父子关系悬置。",
+      "evidence": [
+        {
+          "anchor": "SU-000664-P0032",
+          "quote": "红芒凝化成形，赫然化作了一个女子的样子。",
+          "voice": "叙述术法显形；结合已实读P0035—0039，形似红蝶并有攻击，不能据称名断为本人到场。"
+        },
+        {
+          "anchor": "SU-000664-P0058",
+          "quote": "王林，我万幻天魔道下，有假有真！",
+          "voice": "柳眉的声音从四面八方传来；是她的说法。P0059—0067续写幻化、青烟与入体。"
+        },
+        {
+          "anchor": "SU-000665-P0012",
+          "quote": "柳眉右手从储物袋上抬起，储物袋打开，一道黑雾从其内冲出",
+          "voice": "叙述随后另一次释放；此前术法青烟已在P0002—0005被王林捏碎并使柳眉显形。"
+        },
+        {
+          "anchor": "SU-000665-P0018",
+          "quote": "一种水乳交融的感觉，蓦然间涌现全身。",
+          "voice": "叙述王林见怨婴双眼后的亲缘感受；连同P0024、P0034及667-P0006阅读，不能单独充作技术鉴亲。"
+        },
+        {
+          "anchor": "SU-000665-P0024",
+          "quote": "他的父亲，叫做，王林！",
+          "voice": "柳眉有声自述；同段炼化百年及向孩子灌输被弃之说也属于她的叙说。"
+        },
+        {
+          "anchor": "SU-000665-P0034",
+          "quote": "谢谢你，把他送还给我……",
+          "voice": "王林轻声认领，并在同段表示要使其恢复。"
+        },
+        {
+          "anchor": "SU-000665-P0051",
+          "quote": "“厉儿！”柳眉撕声道。",
+          "voice": "柳眉当场呼名；只证明此刻如此称呼，不据此补造最初命名史。"
+        },
+        {
+          "anchor": "SU-000666-P0050",
+          "quote": "这，便是我的孩子么……我王林在这世间的……嫡亲……",
+          "voice": "王林带问意的引号内话语；该段未另标传音或内心。原checker误写为665-P0050，实际665-P0050是柳眉面临死亡。"
+        },
+        {
+          "anchor": "SU-000666-P0052",
+          "quote": "锋利的牙齿咬破了王林的皮肤",
+          "voice": "叙述怨婴咬王林手指；P0053续写孩子吸食其血液，主客体不能倒置。"
+        },
+        {
+          "anchor": "SU-000666-P0054",
+          "quote": "厉这个字，不好，换成……平吧，从今以后，你的名字，叫做王平……",
+          "voice": "王林询名后对孩子改名；667-P0001明写怨婴听得到，支持此为对孩子说的话。"
+        },
+        {
+          "anchor": "SU-000667-P0005",
+          "quote": "王林右手轻轻拿起被禁制封印的孩子，按在了眉心，放在了天逆之中。",
+          "voice": "王林先以禁制封印，再放入天逆；不把天逆写成主动实施封印者。"
+        },
+        {
+          "anchor": "SU-000667-P0006",
+          "quote": "待为父把琐事处理完，便闭关为你驱散怨气，平儿，不要着急。",
+          "voice": "王林轻声道；早段已经明确自称父亲并称平儿。"
+        },
+        {
+          "anchor": "SU-000980-P0034",
+          "quote": "那柳眉与我阴差阳错，怀上我的骨肉",
+          "voice": "王林后来向司徒南的有声追述，P0031、P0036—0037落实听者和叙说情境；不是新出现的全知旁白鉴定。"
+        }
+      ],
+      "scope": "按664形影出现、665怨婴释放与呼名、666改名、667照护分别取用。早段亲缘感应与认亲已有明示，不能写成仅有柳眉一面之词或直到980才揭露；同时不把柳眉自述的每个炼化细节、‘有假有真’之言升级为旁白全量担保。‘真实孩子’宜去除会暗示正常活体的‘真实’限定，保留原文的‘孩子’与父子叙写；‘有实体行动’仅指实际作用，不作肉身存活判断。B022已结案的689层次本次不读取、不重开。",
+      "unresolved": "664-P0058没有逐一交代各形影中‘真／假’成分，本次不补判具体本体。柳眉的‘百年’与980追述的‘数百年’各依原句保留，不据此建立完整炼化史。上述限度不妨碍认子与改名结论，父子关系本身不列为待查。",
+      "preparation_value": "值得并入原C03：补呼名锚、纠正665/666错位、保护认子时序，且避免把术法形影、实际作用、正常肉身生命混为一类。980只作检查稿的声源纠错依据，不必另加常备后文卡；不新建候选，也不声称实测译效。"
+    },
+    {
+      "id": "B021-C05",
+      "disposition": "采用后文称谓补证并收窄其证明力；并入一个限后段取用的骗局披露提示",
+      "title": "向家自述、后文称谓与复活承诺的分层",
+      "adopted_text": "642画轴女子自称东临向家，承诺送她归家便求先祖复活残魂；王林存疑，655孙泰未闻仅限其见识。768叙述交代向家存在，805仍为复活而赴寻，均不替女子全部所言背书。846、890随王林动机与回忆展开的叙述已称她为“向家女子”，可据此保持同指及后文归属称谓，不能连带确证复活能力。另设限后段取用的提示：870—871向家先祖实际提出取一半生机并行七夕之术，称当时三成把握、须坚持七天；1473以王林后见认识叙写其欺骗，明确对方无力使李慕婉复活且夺取生机、危及残婴。此揭露不可永远悬置，也不得前移642／805。",
+      "evidence": [
+        {
+          "anchor": "SU-000642-P0018",
+          "quote": "并把我送回家，我定会求先祖帮你把那残魂复活！",
+          "voice": "画轴女子对王林的条件性承诺：她承诺求先祖帮助，不是先祖当场发言。"
+        },
+        {
+          "anchor": "SU-000642-P0021",
+          "quote": "我的家族，便是在东临星上向家。",
+          "voice": "女子自述家族归属，不能以此担保其全部说法。"
+        },
+        {
+          "anchor": "SU-000642-P0056",
+          "quote": "即便这个家族与这女子没有什么关联",
+          "voice": "王林内心思量，承接P0052‘脑中默默的想到’及P0053‘十分里只能听三分’；不是真正查出无关联。"
+        },
+        {
+          "anchor": "SU-000655-P0029",
+          "quote": "当然也有可能是我身份太低，无法知晓一些隐秘之事的缘故。",
+          "voice": "孙泰开口答王林；前句‘据我所知’限定其不知有向家的判断。"
+        },
+        {
+          "anchor": "SU-000768-P0010",
+          "quote": "东临星那神秘的向家",
+          "voice": "家族概况叙述中的存在与类别信息；P0016交代王林从李元处知悉相关家族情况，不是画轴女子身份核验。"
+        },
+        {
+          "anchor": "SU-000805-P0039",
+          "quote": "无论如何，无论真假，也要去一趟！！",
+          "voice": "叙述王林回忆当时震撼与脑中信念，不是此刻已证复活之术有效。"
+        },
+        {
+          "anchor": "SU-000846-P0013",
+          "quote": "当年那画轴封印内向家女子的话语",
+          "voice": "第三人称叙述随王林复活婉儿的动机及记忆展开，沿用归属称谓；不是女子又一次自称，也未描写独立身份查验。"
+        },
+        {
+          "anchor": "SU-000890-P0015",
+          "quote": "他最终拿出封印向家女子的画轴，这才逃过此劫。",
+          "voice": "明确由‘王林记得’统领的回忆叙述；与846共同支持画轴女子的后文称谓同指。"
+        },
+        {
+          "anchor": "SU-000870-P0005",
+          "quote": "获得我向家承诺一事",
+          "voice": "向姓老者恭敬开口，P0006确认为向云东，求先祖施术；是封仙所得家族承诺，不等于642女子已替先祖直接许诺。"
+        },
+        {
+          "anchor": "SU-000870-P0039",
+          "quote": "老夫可以帮你，不过，仅仅向家对你的承诺，不够，我要你一半的生机！",
+          "voice": "棺材内沧桑声音；P0040明确音化神念，P0046称向家先祖。主张半数生机的是先祖，不是向云东。"
+        },
+        {
+          "anchor": "SU-000870-P0056",
+          "quote": "只是，现在，老夫只有三成把握！",
+          "voice": "先祖对恢复／苏醒能力的当时声称，不能转写成无条件保证。"
+        },
+        {
+          "anchor": "SU-000871-P0002",
+          "quote": "这元婴若是可以坚持七天，自然可以恢复苏醒。",
+          "voice": "向家先祖缓缓说道；条件性说法，后文已揭其对此个案的误导。"
+        },
+        {
+          "anchor": "SU-000871-P0010",
+          "quote": "这一次消散的速度，比之以往更快，更为剧烈",
+          "voice": "叙述李慕婉元婴在停止生机注入后的恶化，提供1473回顾所指实际事件的局部背景。"
+        },
+        {
+          "anchor": "SU-001473-P0007",
+          "quote": "第一次来到了这东临星，拜见了那向家老祖",
+          "voice": "承接P0005封仙所得承诺，由向云东引路的回顾，锁定870—871所述事件。"
+        },
+        {
+          "anchor": "SU-001473-P0009",
+          "quote": "对方根本就没有能力让李慕婉复活，哪怕是依靠七夕之术，也根本就无法做到！",
+          "voice": "由‘他回忆当年之事’引入的叙述性后见判断；不是老祖在1473开口自认，也不是此时王林向他人公开指控。"
+        },
+        {
+          "anchor": "SU-001473-P0010",
+          "quote": "实际上在王林事后看去",
+          "voice": "明确限制为王林事后认识；P0012—0013肯定注生机思路未错，问题在向家的险恶操作，不能泛化为一切注生机必有害。"
+        },
+        {
+          "anchor": "SU-001473-P0013",
+          "quote": "当时的王林碍于修为，并未完全懂得",
+          "voice": "同段续言千年之后回首已看清，叙述以确定语气呈示后见揭露；不削弱成永无定论的猜测。"
+        }
+      ],
+      "scope": "642保留自述、条件与怀疑；655只保留有限未闻；768可交代向家存在；805保留仍须赴寻的信念。846／890可取用‘后文叙述称画轴女子为向家女子’，不写成全部身份与承诺经客观验明，也不继续声称全书无归属称谓。1473的‘所言一切虚假’在本项仅归到这次为李慕婉施七夕之术的能力／救治承诺，不能扩成老祖平生每句话都假或七夕之术根本不存在。1473-P0001—0003承接的苍老之声不是P0009的声源。该揭露不倒填642、805或870当时王林的知识。",
+      "unresolved": "仅凭所核段落未落实画轴女子确切姓名、亲缘细目，以及她所称先祖与870老者的完整谱系同一；本项用‘女子的引介之言／后来实际施术的向家先祖’即可准确表述，无须追全身份。未取得她预知或共谋七夕骗局的证据，不据后果补造动机；不将已经明说的向家老祖误导继续列为未决。",
+      "preparation_value": "846／890单独只是普通称谓查读，作为原C05中防止无限期悬置归属的一句补证值得并入。870—871与1473共同支持一个有限后续披露提示，值得合并在原项并按时点取用，防止把误导永远写成未知；不独立成卡、不扩展术法或关系史。"
+    }
+  ],
+  "self_check": {
+    "literary_self_review": "草稿形成后，将30个完整原段从已展示reader输出复显；自行核专名、动作方向、叙述/内心/有声/神念、疑问与数量条件。此为自身检查，不是第三任务文学审查。",
+    "redisplayed_anchors": [
+      "SU-000664-P0058",
+      "SU-000665-P0024",
+      "SU-000665-P0051",
+      "SU-000666-P0050",
+      "SU-000666-P0054",
+      "SU-000667-P0001",
+      "SU-000667-P0005",
+      "SU-000667-P0006",
+      "SU-000980-P0034",
+      "SU-000980-P0036",
+      "SU-000642-P0018",
+      "SU-000642-P0052",
+      "SU-000642-P0056",
+      "SU-000655-P0029",
+      "SU-000768-P0016",
+      "SU-000846-P0013",
+      "SU-000890-P0015",
+      "SU-000870-P0005",
+      "SU-000870-P0006",
+      "SU-000870-P0039",
+      "SU-000870-P0040",
+      "SU-000870-P0046",
+      "SU-000870-P0056",
+      "SU-000871-P0002",
+      "SU-001473-P0005",
+      "SU-001473-P0007",
+      "SU-001473-P0009",
+      "SU-001473-P0010",
+      "SU-001473-P0012",
+      "SU-001473-P0013"
+    ],
+    "redisplayed_paragraphs": 30,
+    "redisplayed_characters": 1913,
+    "additional_reader_invocations": 0,
+    "mechanical_quote_substring_checks": [
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000664-P0032",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000664-P0058",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000665-P0012",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000665-P0018",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000665-P0024",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000665-P0034",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000665-P0051",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000666-P0050",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000666-P0052",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000666-P0054",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000667-P0005",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000667-P0006",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C03",
+        "anchor": "SU-000980-P0034",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000642-P0018",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000642-P0021",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000642-P0056",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000655-P0029",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000768-P0010",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000805-P0039",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000846-P0013",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000890-P0015",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000870-P0005",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000870-P0039",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000870-P0056",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000871-P0002",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-000871-P0010",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-001473-P0007",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-001473-P0009",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-001473-P0010",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      },
+      {
+        "candidate": "B021-C05",
+        "anchor": "SU-001473-P0013",
+        "exact_quote_found_in_fully_displayed_reader_paragraph": true
+      }
+    ],
+    "all_bound_source_and_review_hashes_rechecked": true,
+    "bound_source_and_review_final_hash_check_at": "2026-10-03T00:04:33.082115+00:00",
+    "resolved_in_this_draft": [
+      "C03王林问句锚从误记665-P0050纠正为666-P0050",
+      "C03不以980人物追述作为早段关系未揭的根据",
+      "C03呼名/询名后改名分人分时",
+      "C03实际作用与正常肉身生命状态分层",
+      "C05向家女子为后文记忆/动机叙述称谓，非所有自述和能力均验明",
+      "C05具体七夕救治承诺与642女子引介区别，后见骗局不无限悬置",
+      "C05保留一半生机、当时三成把握、须七天的说法及条件，不写无条件保证"
+    ],
+    "no_unresolved_factual_block_to_proposed_wording": true,
+    "remaining_limits_are_in_each_finding": true,
+    "self_check_is_independent_literary_review": false,
+    "formal_acceptance": false
+  },
+  "artifacts": {
+    "markdown": "cross-evidence.md",
+    "markdown_sha256": "0D85DFC6D548F16260D7E7FCBFED0AD9F93D1844FBB29536B4E4059F1EE55434",
+    "json": "cross-evidence.json",
+    "json_sha256": "computed after creation; reported in final response, not self-embedded",
+    "only_new_files": [
+      "cross-evidence.md",
+      "cross-evidence.json"
+    ],
+    "existing_files_overwritten": false,
+    "host_files_modified": false,
+    "no_shared_progress_or_canonical_output": true,
+    "freeze_policy": "Only creation of two new artifacts in exclusive current job; no revisions to either after freeze."
+  },
+  "restrictions_observed": {
+    "no_english_novel_or_naming_precedent": true,
+    "no_translation": true,
+    "no_platform_sources": true,
+    "no_helper_tasks_or_prompt_exchange": true,
+    "no_new_scripts_services_automation": true,
+    "no_source_registry_formal_tables_receipts_gates_patches_edits": true,
+    "no_config_changes": true,
+    "no_external_send_or_publish": true,
+    "no_api_keys_purchases_or_resets": true,
+    "construction_tp5_and_formal_pipeline_remain_paused": true
+  }
+}
+

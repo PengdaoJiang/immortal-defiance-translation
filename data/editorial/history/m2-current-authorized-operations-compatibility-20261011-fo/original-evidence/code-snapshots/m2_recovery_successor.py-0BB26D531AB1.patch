@@ -1,0 +1,76 @@
+diff --git a/scripts/m2_recovery_successor.py b/scripts/m2_recovery_successor.py
+--- a/scripts/m2_recovery_successor.py
++++ b/scripts/m2_recovery_successor.py
+@@ -261,6 +261,42 @@
+     return hashlib.sha256(raw).hexdigest().upper()
+ 
+ 
++_LEGACY_AUTHORIZED_AGENTS_DISPATCH_OLD = (
++    "Use only the [current execution entry](docs/workflow/continuation-20260919.md#当前执行入口) for "
++    "current dispatch; read historical material only for a specific dependency. The main task "
++    "alone dispatches and formally writes. At most eight temporary helpers may run across "
++    "invocations, including native helpers; create no persistent coordination tasks, mailboxes, "
++    "services or automation. M2 screening and focused research use GPT-6 Luna/max; independent "
++    "review of proposed external conclusions uses GPT-6 Astra/xhigh. Reuse valid completed "
++    "screening, research and review. The main task reads locked P/C, explicitly adjudicates and "
++    "merges without becoming a fourth researcher; if it produced or reviewed a conclusion, "
++    "another real task adjudicates it."
++).encode("utf-8")
++_LEGACY_AUTHORIZED_AGENTS_DISPATCH_NEW = (
++    "Use the [current execution entry](docs/workflow/continuation-20260919.md#当前执行入口) for current "
++    "dispatch; the main task also uses its following construction snapshot. Other roles receive "
++    "only their assigned scope and exact effective inputs; history is read for a specific "
++    "dependency, not as a prerequisite. The main task alone dispatches and formally writes. At "
++    "most sixteen construction helpers may run across invocations, including native helpers; the "
++    "main task is not counted. Helpers do not spawn helpers or message one another. Create no "
++    "persistent coordination tasks, mailboxes, services or automation. Completed TP permissions "
++    "and limits are unchanged."
++    "\n\n"
++    "M2 screening and focused research use GPT-6 Luna/max; independent review of proposed "
++    "external conclusions uses GPT-6 Astra/xhigh. Reuse valid completed work. Current M3 "
++    "role/model allocation and safe handoffs are in the main-task snapshot, not repeated in every "
++    "helper prompt. Delegated adjudicators are actual final adjudicators for their assigned "
++    "scope: they read the complete effective locked P/C chain, explicitly dispose of its "
++    "conclusions and actual uses, and retain real distinct identities. Inherit unchanged valid "
++    "adjudications without reopening or branching them. The main task checks scope, versions and "
++    "cross-package interfaces without repeating whole-package literary adjudication; it must not "
++    "adjudicate a conclusion it produced or reviewed. Mechanical preparation does not confer "
++    "literary authorship: the literary producer confirms and freezes the exact output. Keep one "
++    "final candidate combination/ID-allocation outlet and one formal writer. Safe partial "
++    "handoffs may precede complete validation but never confer acceptance or remove final "
++    "independent checks."
++).encode("utf-8")
++
+ def _legacy_authorized_agents_operational_successor(reviewed_after: bytes) -> bytes | None:
+     """Apply only the exact 2026-10-07 authorized operations sentence to locked bytes."""
+     old = _LEGACY_AUTHORIZED_AGENTS_OPERATIONAL_OLD
+@@ -270,14 +306,26 @@
+     return reviewed_after.replace(old, new, 1)
+ 
+ 
++def _legacy_authorized_agents_dispatch_successor(reviewed_after: bytes) -> bytes | None:
++    """Apply only the unique, exact current execution-entry change to locked bytes."""
++    old = _LEGACY_AUTHORIZED_AGENTS_DISPATCH_OLD
++    new = _LEGACY_AUTHORIZED_AGENTS_DISPATCH_NEW
++    if reviewed_after.count(old) != 1 or new in reviewed_after:
++        return None
++    return reviewed_after.replace(old, new, 1)
++
++
+ def _legacy_live_target_matches(path: str, reviewed_after: bytes, live: bytes) -> bool:
+-    """Accept a locked successor or its one exact, authorized AGENTS successor."""
++    """Accept locked bytes or either exact, authorized AGENTS operations successor."""
+     if live == reviewed_after:
+         return True
+     if path != "AGENTS.md":
+         return False
+-    authorized = _legacy_authorized_agents_operational_successor(reviewed_after)
+-    return authorized is not None and live == authorized
++    operational = _legacy_authorized_agents_operational_successor(reviewed_after)
++    if operational is not None and live == operational:
++        return True
++    dispatch = _legacy_authorized_agents_dispatch_successor(reviewed_after)
++    return dispatch is not None and live == dispatch
+ 
+ 
+ def _legacy_canonical_sha256(value: Any) -> str:

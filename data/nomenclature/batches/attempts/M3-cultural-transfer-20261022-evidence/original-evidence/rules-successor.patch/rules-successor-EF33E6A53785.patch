@@ -1,0 +1,158 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -4,7 +4,7 @@
+ 
+ ## Current construction route — 2026-10-18
+ 
+-Construction main task `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` is authorized to inherit accepted M1–M3 and completed TP1–TP4, then complete M4 representative pilot translation, integrated TP5, independent review, adjudication, style freeze and formal acceptance. This supersedes the previous stop-after-M3 instruction. Do not reopen M1–M3 or redo valid work. If an actual upstream error blocks a pilot, preserve the evidence and affected scope and request direction; do not silently alter accepted upstream conclusions. Stop after M4. M5–M7 production, full translation, publishing and uploading are not authorized. Technical readiness for full translation does not authorize starting it. Resumption or route changes do not change acceptance states.
++Construction main task `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` is authorized to complete the project-wide correction of literary adaptations of culturally sourced terms, inheriting accepted M1–M4 and completed TP1–TP5 wherever their conclusions remain valid. The authorized scope screens all 3,355 active nomenclature items and their effective N2–N4 grounds and exclusions, together with affected rules, pilot uses and style guidance; it repairs affected word families and their actual downstream uses, not the entire translation or all prior research. Affected M3/M4 conclusions require local successors through the existing independent literary chains and formal acceptance; M1/M2 are revisited only for a concrete Chinese factual conflict. Preserve old locked artifacts and the original TP5 experiment unchanged. Stop after the correction is formally delivered. M5–M7 production, full translation, publishing, uploading and push are not authorized. Technical readiness for full translation does not authorize starting it. Resumption or route changes do not change acceptance states.
+ 
+ Use the [current execution entry](docs/workflow/continuation-20260919.md#当前执行入口) for current dispatch and role/model allocation. Other roles receive only their assigned scope and exact effective inputs; history is read for a specific dependency, not as a prerequisite. The main task alone dispatches and formally writes. At most sixteen construction helpers may run across invocations, including native helpers; the main task is not counted. Helpers do not spawn helpers or message one another. Create no persistent coordination tasks, mailboxes, services or automation. Historical TP1–TP4 experiment limits remain attached to those experiments; current TP5 follows the M4 authorization, not their old pause or task-specific role cap.
+ 
+@@ -49,6 +49,7 @@
+ - M2 investigates needed Chinese religious, historical, literary, folk, modern and internet/genre background, not merely novel-internal evidence. Images and phrases may need research; fictional referents and transparent compounds do not automatically waive it. Distinguish attested background, novel adaptation and uncertain association without forcing an ancient source, earliest attestation or direct borrowing. Retain the minimum local sense, word boundary, name structure, necessary co-reference and disclosure limits.
+ - Preserve locked research and review history unchanged. Removing out-of-scope internal-history follow-ups does not complete their research or approve their claims, and creates no new backlog. Complete biographies, object histories, power rankings and plot networks are not routine M2 work.
+ - Confirmed Chinese surname–given-name structures default to standard pinyin, surname first; nicknames and non-surname structures follow the documented literary route.
++- An evidenced religious, mythological, historical or literary source term may be adapted into a fictional character, realm, power or image through its professional English correspondence, a derivative or literary coinage. The novel need not share the source tradition's complete doctrine, identity or mechanism. Non-equivalence, religious associations or non-doctrinal use alone do not justify exclusion or an automatic fallback to pinyin. Distinguish supported cultural correspondence from a claim of direct authorial borrowing or identical referents; preserve concrete semantic conflicts, voice, ambiguity and disclosure limits. Established choices are versioned literary judgments, not permanent bans on a cultural route. An authorized correction must reach the affected actual uses through the existing independent chain; it is not permission for unreviewed global replacement.
+ - No English name or translated unit is approved without distinct Codex bilingual counter-review, adjudication and automated QA. M1/M2 use Chinese-only review and adjudication.
+ 
+ ## Operational rules
+--- a/docs/editorial/termbase-policy.md
++++ b/docs/editorial/termbase-policy.md
+@@ -20,7 +20,7 @@
+ 
+ - `provisional`：历史工作占位，只可用于检索和发现冲突，不得作为考据证据，也不得直接进入代表性试译。
+ - `freeze-candidate`：内部证据充分但尚未完成 N2–N4 英语对应、文学设计与三任务链验收；不得作为代表性试译的 canonical。
+-- `approved`：已经完成 N2–N4 并由 producer、独立 counter-reviewer 与 adjudicator 验收的 canonical。M4 必须按其概念 owner、词族、大小写、派生和称谓有效区间使用；连续文本若暴露问题，应提交上游变更请求，不得静默换译。
++- `approved`：已经完成 N2–N4 并由 producer、独立 counter-reviewer 与 adjudicator 验收的 canonical。M4 按其概念 owner、词族、大小写、派生和称谓有效区间使用；连续文本暴露具体问题或用户授权专项纠偏时，按受影响范围形成明确后继，不得静默换译。旧正式值不能抹掉新授权的方向，新授权本身也不等于新候选已经接受。
+ - `deprecated`：保留历史记录，但不得新用。
+ 
+ 表中英文字符串的权威性由该行状态和有效 M3 治理链共同决定；旧表中的 `promoted` 或历史 `approved` 字样不能恢复已失效的接受。任何英文都不得倒灌成中文源流结论，未经当前 N2–N4 接受的值不得进入试译。
+@@ -32,6 +32,14 @@
+ `proper-name-pinyin-route` 可在本 item 当前完整有效 P/C/A 中，通过既有 `n2_correspondence.disposition`、`source_ids` 及 `justification` 使用中文机构正字法参考。来源保持真实语言、类型、访问日期和限制；仅支持已定姓名结构的转写规则，不证明个体读音、身份或完整英语名称的外部出现。对应 ENPR 继续是 `analytical-equivalent`；中文正字法支持不计入 qualified professional English 或 attested 数量。普通 analytical-equivalent 与 attested 的英语专业来源资格保持原约束，草稿、旧链、错版本及跨 item／source 借用不能授权。
+ 
+ 对会影响命名或使用的共享词族，应在相关成员间协调构词、派生、大小写与概念边界，保留有证据的词义区别。修真/修仙/修道，神/元神/神识，朱雀，星/星域，逆/逆天，涅，道，尊，以及人物姓名/道号格式，可作为既有检查线索；范围按实际证据和使用影响确定，不按预列清单逐格补研，也不逐章临时决定。“核心术语冻结”仍只是 N4 的验收结果，不是脱离中文考据的另一个阶段。
++
++## 文化源词的文学转用
++
++有据的宗教、神话、历史或文学源词可以转用为小说的人物、境界、力量和意象，并采用其专业英语对应、派生或文学构词。不要求小说对象与原型具有完整相同的教义、神体身份或机制；仅因书内外不完全等义、带有宗教联想或并非教义术语，不能排除这一路线或自动退回拼音。需要排除时，应指出具体语境中会造成的关键误读，而不是把所有文化联想都算成错误。
++
++词根的专业对应、小说的新组合、作者是否直接取材，是不同主张。书外材料可以支持构件的文化对应而不曾出现整条虚构名称；文学构词不因此冒称整名已有外部书证，也不因缺少整名书证就失去成立的可能。保留来源的真实语言、访问情况和支持限度，不把分析性对应改标为整名 attested。
++
++共用文化词根不合并人物、族类、地名等不同 owner，也不自动披露其同指或血缘。已确认姓—名仍依规范拼音；其他命名结构按实际文化依据与小说用法比较。旧 rejected、禁用或拼音选择须连同其理由和版本理解：若理由只是上述过度排除，应修正相应结论和受影响用法，不能把旧选择当成永久语义禁令。未变有效判断与真正未决完整继承，获裁后再由唯一正式写入者接入现有表和控制。
+ 
+ ## 境界模型
+ 
+--- a/docs/workflow/nomenclature-research.md
++++ b/docs/workflow/nomenclature-research.md
+@@ -86,14 +86,14 @@
+ 
+ ### N2　专业英语对应研究
+ 
+-只有阶段 II 已独立完成，N2 才进入英语语境。它寻找概念边界相近的专业表达，而不是寻找“别人怎样翻这本小说”。
++只有阶段 II 已独立完成，N2 才进入英语语境。它寻找可支持本书用义及文化源词转用的专业对应，而不是寻找“别人怎样翻这本小说”。专业对应可以服务于小说对原有词汇的重组或改造，不以小说承接完整教义、原型身份和机制为条件。
+ 
+ 1. 检索可靠汉英工具书、相关学科英文研究、经典的学术译本和宗教／哲学术语库。
+ 2. 并列记录不同学术传统的译法、适用义项、时代、隐含立场和常见误读。
+-3. 检查候选在当代英语、神学、游戏和类型文学中的既有联想，避免无意改换文化系统。
++3. 检查候选在当代英语、宗教、游戏和类型文学中的既有联想，区分可保留的文化回声与实际造成错义的关键误读。不能只因有宗教联想、并非教义用法或书内外不完全等义而排除专业对应；有据的文学转用并不等于把原型的整套文化系统导入小说。
+ 4. 既有《仙逆》英文译本、其衍生词表和小说站一律排除；不得以“已有读者熟悉”为定名理由。
+ 
+-N2 的产物是可比较的专业对应，不直接等于小说定名。
++N2 的产物是可比较的专业对应，不直接等于小说定名。记录时分清来源支持的是词根／构件的专业对应、完整表达的书外出现，还是文化背景。构件有据而整条小说名称未经外部使用，可以在 N3 形成文学构词；不能冒称整名 attested，也不能仅因整名没有书证而排除其构件。相近文化背景不自动证明直接借用，同字不自动证明同源。
+ 
+ ### N3　文学性定名
+ 
+@@ -106,9 +106,9 @@
+ 3. **声音：** 重音、节奏、可读性及与同族名称的辨识度；
+ 4. **形态：** 能否自然形成复数、形容词、施事者、阶段名和缩略称呼；
+ 5. **语域：** 是否与人物、时代感和场景显著度相称；
+-6. **误联想：** 是否把道佛儒概念误写成基督教、桌游、电子游戏或另一奇幻体系的概念。
++6. **误联想：** 是否在实际语境中造成关键事实、身份、机制或披露的误读。指出具体影响，不以词的宗教或类型联想代替判断；文化源词被小说改造或超越其原义，本身不构成错译。
+ 
+-若直译准确但平庸，可以在不破坏核心义的前提下改造；若事物低显著、只出现一次，则不应为了显示功夫而制造阅读障碍。
++这六项用于可读的文学比较，不是逐格评分或强制填槽。若直译准确但平庸，可以在不破坏核心义的前提下改造；若事物低显著、只出现一次，则不应为了显示功夫而制造阅读障碍。文化对应、拼音和文学新造都须说明在这个词族与语境中为何成立，不以陌生程度或与原型的距离自动分出优劣。
+ 
+ ### N4　词族复核与冻结
+ 
+@@ -136,7 +136,7 @@
+ 1. 阶段 II 先判定 `han_surname_given`、`compound_surname_given`、`nickname`、`courtesy_or_style`、`daoist_name`、`title`、`meaning_name`、`non_han_or_uncertain` 等结构，厘清姓氏边界、文字义及避免错名／提前揭露所必需的关系范围；不要求全人物生平或完整身份链。
+ 2. 阶段 III 才决定英语形式。`han_surname_given` 与 `compound_surname_given` 默认规范拼音，姓在前、名在后；多音字和复姓需阶段 II 证据，不凭英语习惯倒序。
+ 3. `nickname` 在阶段 II 分析谁在何时怎样称呼；阶段 III 可保留音译，也可文学性达意，重点是亲疏、年龄与情感色彩。
+-4. 其他类型在阶段 III 比较音译、意译、混合和新造，保留阶段 II 确立的意义与韵味，但避免提前泄露原文后期才揭示的信息。
++4. 其他类型在阶段 III 比较音译、专业文化对应、意译、混合和新造，保留阶段 II 确立的意义与韵味，但避免提前泄露原文后期才揭示的信息。有据文化名称用于小说角色，不要求其就是原型神体；采用同一文化词根也不证明两个小说对象同指。
+ 5. 已建立且与定名有关的人物实体、称谓和本体／化身／夺舍区别分别保留，禁止通过一个字符串全局替换；不由此派生穷尽所有身份关系的 M2 任务。
+ 
+ ## 数据与审计
+--- a/docs/editorial/translation-style-guide.md
++++ b/docs/editorial/translation-style-guide.md
+@@ -6,7 +6,7 @@
+ 
+ ## 从什么出发，哪些事不能悄悄改变
+ 
+-只从仓库生成的中文 critical text 翻译，保留稳定的源段落对应。当前已接受的 M3 命名、适用用法、声源和限制共同构成命名起点；不能只抄一个英文词头而略过它的条件。已接受的上游结论直接继承，不因写一句译文重新研究全套命名。若发现具体冲突，保留证据并回报其影响，不静默校源或改名。
++只从仓库生成的中文 critical text 翻译，保留稳定的源段落对应。当前有效的 M3 命名、适用用法、声源和限制共同构成命名起点；不能只抄一个英文词头而略过它的条件。未受影响的已裁结论直接继承，不因写一句译文重新研究全套命名。用户已授权的纠偏方向须随相关输入传递，不能被旧正式词头抵消；它也不直接赋予未审候选正式效力。具体冲突与获授权变更均保留证据和影响范围，经适用独立链形成后继，不静默校源或改名。
+ 
+ 事件、因果、人物关系、程度、时间、视点及信息揭示不能被译者偷换。传闻仍是传闻，比拟仍是比拟，人物判断不自动成为叙述事实。英文可以明确原文省略而语境唯一的语法关系，不能替原文作尚未作出的事实选择。中文的批准修订如改变了所译内容，按实际依赖处理译文失效；全局文件或单位 hash 变化本身不证明所选正文已经改字。
+ 
+@@ -41,7 +41,7 @@
+ 
+ PILOT-005 的命名宣告采用 `From this day on, this treasure I, Wang Lin, have made shall bear the name Immortal-Sealing Seal!`（SU-000799-P0045）。自署、前置时间和宣告句法已经有分量；随后的条件性威压仍用清楚的叙述。这里不需要 `hence / mine own / thou`，也未提供 R3 的正面试验。没有 R3 例句不等于能力缺口，更不授权补造例句。未来若确有古体需求，按那一处实际声音比较，不设置先完成 R3 库存的门槛。
+ 
+-可以借英语古典修辞的功能，不能偷渡原文没有的创造、罪、救赎或唯一神体系。`sacred statue`（SU-000268-P0045）在这里保留宗教像的性质而不另定神格；这个选择来自具体上下文，不是所有“神像”一律如此译的词条。
++可以借英语古典修辞的功能，也可以把有据的文化源词用于小说的改造性表达；不能因此替原文补出创造、罪、救赎或唯一神体系。词语带有宗教回声，不等于句子宣称整套教义或原型身份。`sacred statue`（SU-000268-P0045）在这里保留宗教像的性质而不另定神格；这个选择来自具体上下文，不是所有“神像”一律如此译的词条，也不是排除其他宗教词汇的通则。
+ 
+ ## 对白与称谓
+ 
+@@ -57,13 +57,15 @@
+ 
+ 当前 M3 的对象、主名、许可表层、条件和实际用法一起使用。全称、短形、冠词、复数、所有格与大小写并非可任意互换；已许可的语法实现不必每次把完整主名硬塞进句子，也不能据相似字面把不同对象合并。
+ 
+-PILOT-003 使用 `Three Nie Realms` 与 `Glimpse-Nie / Pure Nie / Shattered Nie`（SU-000425-P0008–13），而不是沿用历史试译的 Nirvana 词族；Nie 的陌生性由授法语境安置，不临场补成宗教术语。`full attainment in Shattered Nie` 与突破该境分开。PILOT-007 的 `Liu Yuelong / Yilongzi`、`Zhenxinghan / Yixingzi` 分别保本名和整体道号，叙述中的 `the Demonic Adept` 与直接报号 `Demonic Adept` 则承接同一名字的有效用法（SU-000951-P0039–47）。这些是实际应用，不授予跨对象类推权。
++PILOT-003 的 2026-10-18 初版按当时 M3 使用 `Three Nie Realms` 与 `Glimpse-Nie / Pure Nie / Shattered Nie`（SU-000425-P0008–13）；这是旧版选择，不是 Nirvana 路线有事实错误的证据，也不是用户偏好陌生残根的证明。本轮用户已指定三境以 Nirvana 为底词、按“感知 → 澄明 → 跨越规则”成组设计，确切词形与实际用法由相应后继文学链确定。小说对涅槃的改造、包括超越的表达，不因偏离宗教原义自动失效；仍须保住三境次序、境内圆满与突破该境的区别，以及当前说话者的传闻和认知边界。这个方向不授权替换所有含“涅”的名称。
++
++PILOT-007 的 `Liu Yuelong / Yilongzi`、`Zhenxinghan / Yixingzi` 分别保本名和整体道号，叙述中的 `the Demonic Adept` 与直接报号 `Demonic Adept` 则承接同一名字的有效用法（SU-000951-P0039–47）。这些是实际应用，不授予跨对象类推权。
+ 
+ 心神、肉身、元神等在一句中相邻时，尤其不能只为顺口压成一个 `spirit`。PILOT-005 保留 `minds`、`physical bodies`、`original spirits` 的区别，以及高修为者只有“被封印之感”。名字的封印意味不把这种感觉变成已经成功封印。
+ 
+ 数字与度量也要读具体用法。SU-000799-P0047 的“金光万丈”依当前明确用法写作光芒盛放；P0045、P0049 的 `three cun` 与 `hundred zhang` 则保真实尺度关系。不能从前者推出删掉所有数词，也不擅自换算公制或英制。
+ 
+-M3 已处理的命名论证可继承，不要求 M4 再填造词六项测试。只有真实连续文本暴露了具体上游问题，才提出有源锚、有影响说明的局部请求；未获适用独立接受前，不自行改主名。
++M3 已处理且仍有效的命名论证可继承，不要求 M4 再填造词六项测试。真实连续文本暴露的问题与用户授权的类别级纠偏，都按具体词族、源锚和实际影响处理；不能只修规则而漏掉当前用法，也不因局部修订推倒未变已裁成果。未获适用独立接受前，不自行把候选当作正式主名。
+ 
+ ## 注释及阅读方式
+ 
+--- a/docs/editorial/taste-profile.md
++++ b/docs/editorial/taste-profile.md
+@@ -28,17 +28,19 @@
+ 
+ ## 保留概念的棱角，别把词表念给读者
+ 
+-当前 `Three Nie Realms` 有陌生的残根，`Immortal-Sealing Seal` 有同根回声；二者都不能为了顺口临场换成更熟悉的词。我的工作是用授法、取名和动作把它们放进句子，而不是一面声称继承 M3，一面恢复历史英文。
++初版为 `Three Nie Realms` 的陌生残根作过辩护；我撤回将这种旧版取舍提升为排除 Nirvana 的原则。文化词的熟悉回声并不必然磨平小说，拼音的陌生性也不天然更忠实。有据的文化源词可以被作品转用、改造乃至超越，而不承诺原型的整套教义和身份。三境依用户给定的 Nirvana 路线成组处理，确切形式与连续文本由相应后继文学链负责，不能靠一句“更顺口”直接替换所有同形名称。
++
++`Immortal-Sealing Seal` 的同根回声另有当前有效依据；不因修正涅族便顺手改掉它。我的工作仍是用授法、取名和动作让名称进入句子，同时诚实区分未变继承与获授权的实际修订。
+ 
+ 拼音不代表失败，意译也不自动更文学。`Liu Yuelong` 的姓—名结构、`Zhenxinghan` 的整体本名、`Yilongzi / Yixingzi` 的道号各有既定理由。SU-000951-P0046–47 先由叙述说明别人送予的名号，再让王林平静自报 `Demonic Adept`；社会分量来自这个先后，而非添加异域音效。
+ 
+-我倾向保留具体差别：心神不是元神，肉身不只是随手替换的躯壳词，封纹不是整件印。无需每遇一次便解释全套系统，也不能把这些都揉成 `power / spirit / magic`。既有 M3 论证和限制直接继承，连续文本中新暴露的问题才需要局部追究。
++我倾向保留具体差别：心神不是元神，肉身不只是随手替换的躯壳词，封纹不是整件印。无需每遇一次便解释全套系统，也不能把这些都揉成 `power / spirit / magic`。仍有效的 M3 论证和限制直接继承；连续文本的新问题或已授权纠偏所揭示的过度排除，按实际受影响范围追究，不以旧选择阻止有据后继。
+ 
+ ## 庄重不等于仿古，留白不等于含混
+ 
+ PILOT-005 的 `I, Wang Lin` 与 `shall bear the name` 已让宣告成立。我不需要用 `mine own` 或 `thou` 证明它是仪式类别。宣告之后回到物体、力量与条件，也不算语域“降级”。R0–R3 是描述资源的便签，不是可跨几格的量尺；声源和功能可以让同一段明显转调。
+ 
+-R3 尚没有本轮正面样本。我不为补齐档案造一个，也不把这种未用视为失败。以后若文本确有需要，应比较那个具体场景；此处不能预宣所有未来古体都不可能成立。借英语古典节奏也不借它的宗教归属：一个称“神像”的物件，不因单词顺手就被指定为某神的像。
++R3 尚没有本轮正面样本。我不为补齐档案造一个，也不把这种未用视为失败。以后若文本确有需要，应比较那个具体场景；此处不能预宣所有未来古体都不可能成立。借英语古典节奏或有据文化词，不等于认领它们的完整宗教归属；反过来，也不能替原文指定尚未确定的神体。一个称“神像”的物件，不因单词顺手就被指定为某神的像。这是具体指称的责任，不是宗教词汇不得文学转用的禁令。
+ 
+ SU-000268-P0045 改用 `sacred statue`，是因为回读前文“庙内无佛”后，`statue of a god` 的分类显得多余；`sacred` 在这里承担宗教像的功能，不是添加神秘气氛。`petal-shaped pedestal` 保住视觉而不擅补莲座身份。这个修订也提醒我：不应为了辩护已写句子而把一个可撤的解释说成不可少。
+ 
+@@ -48,7 +50,7 @@
+ 
+ 真正帮助修改的是可取路线之间的差别。`eyes grew vacant` 与 `a blank look` 都能表示空茫；当前更取前者，是为了和墨智此章的状态连续，不因后者违反某条表格。命名宣告的旧句保了信息，却把 `from this day on` 紧接已经完成的制作；新句把其落点放回公开命名，郑重而少一点语法阻力。对这种改进不必追认原稿“错译”。
+ 
+-有些备选则实际改变信息，应清楚指出：把“刺穿”写成“粉碎”，把神似写成转世认出，把传闻写成事实，或把当前 Nie 词族换回历史 Nirvana，不能只以“风格各异”带过。审美判断与语义责任并不互相排斥。
++有些备选则实际改变信息，应清楚指出：把“刺穿”写成“粉碎”，把神似写成转世认出，把传闻写成事实，不能只以“风格各异”带过。我撤回初版把采用 Nirvana 与这三种事实改变并列的判断：从旧 Nie 选择改走有据的文化对应，需要明确的后继与实际用法审理，但不能仅凭它偏离旧表便称其语义错误。审美判断、文化转用与事实责任应各据实际理由处理。
+ 
+ ## 保留和不迁移的偏好
+ 

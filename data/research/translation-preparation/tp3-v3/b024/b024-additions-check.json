@@ -1,0 +1,964 @@
+{
+  "batch_id": "B024",
+  "artifact": "N01/N02知情提议补核",
+  "status": "补核完成；建议由主任务作最终取舍",
+  "task_id": "01a0fefb-c110-7fb2-aded-45e0c88e7a43",
+  "identity_source": "本job stdout.jsonl首个thread.started事件；event全文仅{\"type\":\"thread.started\",\"thread_id\":\"01a0fefb-c110-7fb2-aded-45e0c88e7a43\"}",
+  "proposer_task_id": "01a0fecb-5578-76e3-b29d-86e906809371",
+  "different_executor": true,
+  "requested_model": "gpt-6.1-sol",
+  "requested_effort": "xhigh",
+  "requested_model_source": "用户明确指令及本job request.json的requested_model/requested_effort；读取仅筛出的公共字段",
+  "actual_server_route": null,
+  "actual_server_route_note": "未取得独立服务端路由／推理档位证明；请求值不等于实际模型证明。本任务工具可用，未见模型拒绝；未降级、未另接API。",
+  "started_at_utc": "2026-10-02T23:38:26.832168+00:00",
+  "start_time_source": "本job request.json.started_at，为宿主启动请求时间；thread.started首行没有时戳。",
+  "earliest_observed_clock_utc": "2026-10-02 23:38:53 UTC",
+  "access_date_local": "2026-10-03",
+  "scope": "仅核B024-N01、B024-N02；明确知情提议补核，非盲读、非全批核查；七项原候选未重审，已完批未重开。",
+  "write_scope": "只以排他新建方式写当前job additions-check.md、additions-check.json；宿主文件及外部canonical/进度、源库与配置不改写。",
+  "reviewed_inputs": [
+    {
+      "path": "./build/translation-preparation/tp3-cli-b024-check-20261003/job-01/check.md",
+      "sha256": "B48122D0C972FC81F960319EFF837B4B36088A6455B158DAE3BA10238361BC98",
+      "displayed_selection": "主体仅行200—214；此前精确N01/N02定位匹配另显示行128、189、195、219、223，仅必要关联／状态说明。未查看其七项原候选全文或其他答案。"
+    },
+    {
+      "path": "./build/translation-preparation/tp3-cli-b024-check-20261003/job-01/check.json",
+      "sha256": "5132FB380B4EAACC415C422DFF6BD45CA05A1CDD6151C02D5BD52F2703D90BC8",
+      "displayed_selection": "仅顶层字段的类型／键结构，以及batch_id、task_id、identity_source、requested_model、requested_effort、model_verification_limit、completed_at、report、new_proposals。findings/ordinary_checks/unresolved内容未显示。"
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    }
+  ],
+  "instructions_read": [
+    "./AGENTS.md",
+    "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+    "./docs/research/translation-preparation/criteria-v3.md",
+    "./docs/research/translation-preparation/tp3-reading-instructions-v3.md"
+  ],
+  "input_sequence": "先读规则，再核受审输入及源hash；只显示新增提议及必要元数据，再由当前执行者实际亲读锚点／邻段。不是先行盲读流程，不冒称盲查。",
+  "reader": {
+    "python": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "path": "./scripts/research/translation-preparation/source_read.py",
+    "modes_used": [
+      "--window",
+      "--query",
+      "--paragraph"
+    ],
+    "prepare_executed": false
+  },
+  "read_ledger": [
+    {
+      "call_id": "R01",
+      "kind": "window",
+      "argument": [
+        758,
+        759
+      ],
+      "event_chunk": "7b0d1a",
+      "first": "SU-000758-P0001",
+      "last": "SU-000759-P0060",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_occurrences": 107,
+      "character_occurrences": 5891,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.2547202,
+      "tool_reported_output_tokens": 4988,
+      "exit_code": 0,
+      "full_display_ranges": [
+        {
+          "unit_id": "SU-000758",
+          "first": "SU-000758-P0001",
+          "last": "SU-000758-P0047",
+          "paragraphs": 47,
+          "characters": 2756
+        },
+        {
+          "unit_id": "SU-000759",
+          "first": "SU-000759-P0001",
+          "last": "SU-000759-P0060",
+          "paragraphs": 60,
+          "characters": 3135
+        }
+      ]
+    },
+    {
+      "call_id": "R02",
+      "kind": "window",
+      "argument": [
+        769,
+        769
+      ],
+      "event_chunk": "12b9b4",
+      "first": "SU-000769-P0001",
+      "last": "SU-000769-P0083",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_occurrences": 83,
+      "character_occurrences": 4412,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.274743,
+      "tool_reported_output_tokens": 3735,
+      "exit_code": 0,
+      "full_display_ranges": [
+        {
+          "unit_id": "SU-000769",
+          "first": "SU-000769-P0001",
+          "last": "SU-000769-P0083",
+          "paragraphs": 83,
+          "characters": 4412
+        }
+      ]
+    },
+    {
+      "call_id": "R03",
+      "kind": "query",
+      "argument": "藏品仙阁",
+      "event_chunk": "3d88c7",
+      "first": "SU-000769-P0062",
+      "last": "SU-000770-P0034",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000769-P0062",
+        "SU-000769-P0067",
+        "SU-000770-P0034"
+      ],
+      "paragraph_occurrences": 3,
+      "character_occurrences": 231,
+      "repeated_paragraph_occurrences": 2,
+      "repeated_characters": 187,
+      "source_reader_wall_seconds": 0.3156405,
+      "tool_reported_output_tokens": 276,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R04",
+      "kind": "query",
+      "argument": "藏诀阁",
+      "event_chunk": "66734a",
+      "first": "SU-000760-P0048",
+      "last": "SU-000760-P0055",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000760-P0048",
+        "SU-000760-P0050",
+        "SU-000760-P0051",
+        "SU-000760-P0053",
+        "SU-000760-P0055"
+      ],
+      "paragraph_occurrences": 5,
+      "character_occurrences": 248,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3370263,
+      "tool_reported_output_tokens": 341,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R05",
+      "kind": "paragraph",
+      "argument": "SU-000760-P0049",
+      "event_chunk": "e0357c",
+      "first": "SU-000760-P0049",
+      "last": "SU-000760-P0049",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000760-P0049"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 58,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.4462606,
+      "tool_reported_output_tokens": 111,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R06",
+      "kind": "paragraph",
+      "argument": "SU-000765-P0054",
+      "event_chunk": "7d0a4c",
+      "first": "SU-000765-P0054",
+      "last": "SU-000765-P0054",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000765-P0054"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 51,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3985116,
+      "tool_reported_output_tokens": 105,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R07",
+      "kind": "paragraph",
+      "argument": "SU-000765-P0055",
+      "event_chunk": "9def84",
+      "first": "SU-000765-P0055",
+      "last": "SU-000765-P0055",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000765-P0055"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 40,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3995787,
+      "tool_reported_output_tokens": 97,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R08",
+      "kind": "paragraph",
+      "argument": "SU-000765-P0056",
+      "event_chunk": "1b423d",
+      "first": "SU-000765-P0056",
+      "last": "SU-000765-P0056",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000765-P0056"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 66,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.4652254,
+      "tool_reported_output_tokens": 117,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R09",
+      "kind": "paragraph",
+      "argument": "SU-000765-P0057",
+      "event_chunk": "6bb794",
+      "first": "SU-000765-P0057",
+      "last": "SU-000765-P0057",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000765-P0057"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 31,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.390066,
+      "tool_reported_output_tokens": 90,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R10",
+      "kind": "paragraph",
+      "argument": "SU-000765-P0058",
+      "event_chunk": "8dc779",
+      "first": "SU-000765-P0058",
+      "last": "SU-000765-P0058",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000765-P0058"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 62,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.4191153,
+      "tool_reported_output_tokens": 114,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R11",
+      "kind": "paragraph",
+      "argument": "SU-000765-P0059",
+      "event_chunk": "46a794",
+      "first": "SU-000765-P0059",
+      "last": "SU-000765-P0059",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000765-P0059"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 65,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3929546,
+      "tool_reported_output_tokens": 116,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R12",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0025",
+      "event_chunk": "83bce2",
+      "first": "SU-000768-P0025",
+      "last": "SU-000768-P0025",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0025"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 61,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3627535,
+      "tool_reported_output_tokens": 113,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R13",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0026",
+      "event_chunk": "2272bc",
+      "first": "SU-000768-P0026",
+      "last": "SU-000768-P0026",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0026"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 52,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3603854,
+      "tool_reported_output_tokens": 106,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R14",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0027",
+      "event_chunk": "6a606b",
+      "first": "SU-000768-P0027",
+      "last": "SU-000768-P0027",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0027"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 45,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3577347,
+      "tool_reported_output_tokens": 101,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R15",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0055",
+      "event_chunk": "8d5b39",
+      "first": "SU-000768-P0055",
+      "last": "SU-000768-P0055",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0055"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 21,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3388475,
+      "tool_reported_output_tokens": 83,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R16",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0056",
+      "event_chunk": "d8413f",
+      "first": "SU-000768-P0056",
+      "last": "SU-000768-P0056",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0056"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 71,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.4168431,
+      "tool_reported_output_tokens": 120,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R17",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0057",
+      "event_chunk": "ab27af",
+      "first": "SU-000768-P0057",
+      "last": "SU-000768-P0057",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0057"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 35,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3619636,
+      "tool_reported_output_tokens": 93,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R18",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0058",
+      "event_chunk": "f667a5",
+      "first": null,
+      "last": null,
+      "complete_display": true,
+      "result": "null；ID不存在，未计实读",
+      "paragraph_ids": [],
+      "paragraph_occurrences": 0,
+      "character_occurrences": 0,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3358369,
+      "tool_reported_output_tokens": 2,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R19",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0059",
+      "event_chunk": "6ac41a",
+      "first": null,
+      "last": null,
+      "complete_display": true,
+      "result": "null；ID不存在，未计实读",
+      "paragraph_ids": [],
+      "paragraph_occurrences": 0,
+      "character_occurrences": 0,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3422768,
+      "tool_reported_output_tokens": 2,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R20",
+      "kind": "paragraph",
+      "argument": "SU-000767-P0051",
+      "event_chunk": "bd0c48",
+      "first": "SU-000767-P0051",
+      "last": "SU-000767-P0051",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000767-P0051"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 61,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.2940178,
+      "tool_reported_output_tokens": 113,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R21",
+      "kind": "paragraph",
+      "argument": "SU-000767-P0052",
+      "event_chunk": "acce63",
+      "first": "SU-000767-P0052",
+      "last": "SU-000767-P0052",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000767-P0052"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 95,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.275604,
+      "tool_reported_output_tokens": 138,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R22",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0034",
+      "event_chunk": "cf8d31",
+      "first": "SU-000768-P0034",
+      "last": "SU-000768-P0034",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0034"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 94,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3375976,
+      "tool_reported_output_tokens": 138,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R23",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0054",
+      "event_chunk": "4a0b24",
+      "first": "SU-000768-P0054",
+      "last": "SU-000768-P0054",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0054"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 46,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.2646965,
+      "tool_reported_output_tokens": 102,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R24",
+      "kind": "paragraph",
+      "argument": "SU-000767-P0038",
+      "event_chunk": "a411b8",
+      "first": "SU-000767-P0038",
+      "last": "SU-000767-P0038",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000767-P0038"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 100,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.2834797,
+      "tool_reported_output_tokens": 142,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R25",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0028",
+      "event_chunk": "581ca6",
+      "first": "SU-000768-P0028",
+      "last": "SU-000768-P0028",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0028"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 59,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.2780518,
+      "tool_reported_output_tokens": 111,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R26",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0029",
+      "event_chunk": "d0a279",
+      "first": "SU-000768-P0029",
+      "last": "SU-000768-P0029",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0029"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 33,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.281783,
+      "tool_reported_output_tokens": 92,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R27",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0030",
+      "event_chunk": "c73321",
+      "first": "SU-000768-P0030",
+      "last": "SU-000768-P0030",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0030"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 133,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.3314805,
+      "tool_reported_output_tokens": 167,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R28",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0031",
+      "event_chunk": "79e98d",
+      "first": "SU-000768-P0031",
+      "last": "SU-000768-P0031",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0031"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 47,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.2842428,
+      "tool_reported_output_tokens": 102,
+      "exit_code": 0
+    },
+    {
+      "call_id": "R29",
+      "kind": "paragraph",
+      "argument": "SU-000768-P0032",
+      "event_chunk": "c531b9",
+      "first": "SU-000768-P0032",
+      "last": "SU-000768-P0032",
+      "complete_display": true,
+      "result": "完整显示",
+      "paragraph_ids": [
+        "SU-000768-P0032"
+      ],
+      "paragraph_occurrences": 1,
+      "character_occurrences": 65,
+      "repeated_paragraph_occurrences": 0,
+      "repeated_characters": 0,
+      "source_reader_wall_seconds": 0.284224,
+      "tool_reported_output_tokens": 116,
+      "exit_code": 0
+    }
+  ],
+  "cost_summary": {
+    "source_calls": 29,
+    "windows": 2,
+    "queries": 2,
+    "paragraph_attempts": 25,
+    "paragraph_nonempty_calls": 23,
+    "null_paragraph_calls": 2,
+    "fully_displayed_paragraph_occurrences": 221,
+    "fully_displayed_character_occurrences": 12173,
+    "unique_paragraphs": 219,
+    "unique_characters": 11986,
+    "repeated_paragraph_occurrences": 2,
+    "repeated_characters": 187,
+    "source_reader_wall_seconds_sum": 9.885661,
+    "tool_reported_output_tokens_sum": 11931,
+    "source_truncation_recoveries": 0,
+    "novel_display_gaps": [],
+    "billing_token_usage": null,
+    "billing_usage_note": "当前任务未完成，且只读自身stdout首个thread.started事件；无逐请求最终用量，不以输出token估算冒充账户计费。",
+    "reference_extra_calls": 24,
+    "reference_is_hard_limit": false,
+    "over_reference_reason": "两项局部补核使用窄paragraph补足称名、入门与九层连接；另有两次null请求，均计调用成本，不计实读。",
+    "measured_consumption_or_translation_benefit": false
+  },
+  "coverage": {
+    "full_units": [
+      "SU-000758",
+      "SU-000759",
+      "SU-000769"
+    ],
+    "full_units_paragraphs": 190,
+    "full_units_characters": 10303,
+    "additional_unique_paragraphs": 29,
+    "additional_unique_characters": 1683,
+    "incidental_query_hit": "R03的SU-000770-P0034完整显示且计成本；未由这一命中扩大核读770或立新提议。",
+    "coverage_claim": "仅本列实际阅读范围，不算B024整批覆盖。"
+  },
+  "truncation_and_recovery": {
+    "novel_output_truncated": false,
+    "source_recovery_calls": 0,
+    "remaining_novel_display_gaps": [],
+    "non_novel_recovery": "首个functions汇总输出截断；execution-adjustment、criteria-v3、tp3-reading-instructions-v3随后完整重显示。非原文，不计原文实读。",
+    "null_requests": [
+      "R18: SU-000768-P0058",
+      "R19: SU-000768-P0059"
+    ],
+    "null_rule": "返回null且机械库中不存在，按失败定位计成本；没有原文，不计阅读、不作锚点。"
+  },
+  "metadata_locator": {
+    "event_chunk": "af41b6",
+    "scope": "仅在765—768定位藏品阁／藏品仙阁段落ID；未显示文本，不计实读或文学结论。"
+  },
+  "findings": [
+    {
+      "id": "B024-N01",
+      "recommendation": "收窄表述后保留",
+      "merge_ready_text": "758王林令姚姓青年体内发出“砰砰”声；759先写女子耳边先前的余音，再写她被王林指按眉心、元力入体后体内同声，且身子未被抛出。758王林实际说“是谁，给你们资格，伤我之友！”；759老者脑中回响作“是谁，给你资格，伤我之友！”。保留声源递接、实际口语／脑中回响和原有单复差异，不把女子的耳边余音确定为脑内记忆，也不解释单复差异的成因。",
+      "use_at": [
+        "SU-000758-P0029",
+        "SU-000758-P0041",
+        "SU-000759-P0004",
+        "SU-000759-P0012",
+        "SU-000759-P0043"
+      ],
+      "anchors": [
+        "SU-000758-P0029",
+        "SU-000758-P0031",
+        "SU-000758-P0032",
+        "SU-000758-P0033",
+        "SU-000758-P0041",
+        "SU-000759-P0004",
+        "SU-000759-P0012",
+        "SU-000759-P0013",
+        "SU-000759-P0043",
+        "SU-000759-P0044",
+        "SU-000759-P0045"
+      ],
+      "minimal_excerpts": [
+        {
+          "paragraph_id": "SU-000758-P0033",
+          "exact_excerpt": "起身体内仍然还有砰砰之声出现"
+        },
+        {
+          "paragraph_id": "SU-000758-P0041",
+          "exact_excerpt": "是谁，给你们资格，伤我之友！"
+        },
+        {
+          "paragraph_id": "SU-000759-P0004",
+          "exact_excerpt": "一直到现在仍然在这女子耳边余音环绕"
+        },
+        {
+          "paragraph_id": "SU-000759-P0012",
+          "exact_excerpt": "她的身子没有被抛出"
+        },
+        {
+          "paragraph_id": "SU-000759-P0013",
+          "exact_excerpt": "从其体内，一阵阵砰砰之声不断地回荡"
+        },
+        {
+          "paragraph_id": "SU-000759-P0043",
+          "exact_excerpt": "回荡起眼前之人刚刚出现时，说出的那句话"
+        },
+        {
+          "paragraph_id": "SU-000759-P0044",
+          "exact_excerpt": "是谁，给你资格，伤我之友！"
+        },
+        {
+          "paragraph_id": "SU-000759-P0045",
+          "exact_excerpt": "这句话，如同奔雷在他脑中轰隆隆的回荡"
+        }
+      ],
+      "factual_reasoning": "青年声音来自王林冲入其体内的元力，青年身体被抛出；女子先以耳边余音感受此前事件，随后自己受击且停在原地，体内实际发出一模一样的声音。758-P0041旁白明指王林口中声音；759-P0043和P0045明指老者回想及脑中回荡，P0044的引号不是王林第二次实际说话。源文的“你们”与“你”不能静默统一。",
+      "correction_to_proposal": "将“先成女子耳边记忆”收窄为“女子耳边先前的余音”；原文没有在P0004明确把其定为脑内记忆。保留原提议的跨源形式联系。十三天和省略报数属正常阅读即可，不加入最小材料，也不造十三动作表。",
+      "preparation_value": "同一对相邻源中，声音由青年身体转为女子所感余音，再转到女子身体；质问由王林实际话语转成老者脑内变体。短提示可提醒按受击者、认知层次及原字形处理复现，具体避免两类声源混并和单复称呼统一。相邻正常阅读能够查清，但这不否定按锚点保存形式约束的准备价值。仅用途假设，尚未测得消费或翻译收益。",
+      "source_and_knowledge_boundary": "女子耳边余音的物理余响／记忆性质不强判；青年并非一直继续实际发声。老者脑内回响已经明确，不再悬置；不解释为何由复数变单数。保留“砰砰”原字。仅在758—759相应节点取用。",
+      "genuine_unresolved": [
+        "耳边余音被叙述为何种心理／听觉机制未明确，不影响原文形式保留。",
+        "单复数变化成因未证；不能据此断言作者刻意心理转化或讹误。",
+        "本提示的净准备收益尚未实测。"
+      ],
+      "evidence_display_calls": [
+        "R01"
+      ],
+      "final_selection_authority": "主任务"
+    },
+    {
+      "id": "B024-N02",
+      "recommendation": "并入既有称名提示；不单列新卡",
+      "target_existing_item": "提议稿指向B024-C04；仅建议增加N02已核事实，不读取或重审该原候选正文。",
+      "merge_ready_text": "769第九层的画内，两处话语原写“藏品仙阁”：模糊讲道者说“首次开启”，另一清朗声音说“此画收入藏品仙阁第九层”。它与当前进入的“藏品阁”在这段局部共指；此前760“藏诀阁”与765“藏品阁”又以同一姚家老者记忆相接。三种原字形按各自锚点保留；画内较早场景不能据作历史改名证据。此增补在769首次出现时取用，不另制阁楼史。",
+      "use_at": [
+        "SU-000769-P0062",
+        "SU-000769-P0067"
+      ],
+      "anchors": [
+        "SU-000760-P0048",
+        "SU-000760-P0049",
+        "SU-000760-P0050",
+        "SU-000765-P0054",
+        "SU-000765-P0055",
+        "SU-000765-P0058",
+        "SU-000765-P0059",
+        "SU-000768-P0028",
+        "SU-000768-P0029",
+        "SU-000768-P0030",
+        "SU-000768-P0031",
+        "SU-000768-P0032",
+        "SU-000768-P0054",
+        "SU-000768-P0055",
+        "SU-000769-P0023",
+        "SU-000769-P0025",
+        "SU-000769-P0061",
+        "SU-000769-P0062",
+        "SU-000769-P0067",
+        "SU-000769-P0070",
+        "SU-000769-P0077",
+        "SU-000769-P0080"
+      ],
+      "minimal_excerpts": [
+        {
+          "paragraph_id": "SU-000760-P0048",
+          "exact_excerpt": "去这雷之仙界的藏诀阁，获取仙术"
+        },
+        {
+          "paragraph_id": "SU-000765-P0055",
+          "exact_excerpt": "不如直接去那姚家老者记忆中的藏品阁"
+        },
+        {
+          "paragraph_id": "SU-000768-P0028",
+          "exact_excerpt": "三人联手之下，开启了藏品阁"
+        },
+        {
+          "paragraph_id": "SU-000769-P0025",
+          "exact_excerpt": "在正前方的壁上，还挂着一幅画"
+        },
+        {
+          "paragraph_id": "SU-000769-P0062",
+          "exact_excerpt": "今日逍遥子为藏品仙阁首次开启作画"
+        },
+        {
+          "paragraph_id": "SU-000769-P0067",
+          "exact_excerpt": "此画收入藏品仙阁第九层"
+        },
+        {
+          "paragraph_id": "SU-000769-P0070",
+          "exact_excerpt": "从那画中飞出，回到了阁楼房间倒在地上的肉身内"
+        },
+        {
+          "paragraph_id": "SU-000769-P0080",
+          "exact_excerpt": "藏品阁上光门闪烁，王林的身影从其内走出"
+        }
+      ],
+      "factual_reasoning": "760以姚家老者记忆及四家封印介绍藏诀阁，765明写直接去该老者记忆中的藏品阁。768三人开阁、王林经同一光门进入，雾气人影话语给出藏品阁九层。769接续阶梯、进入第九层房间及其画；画内P0062说首次开启，P0067说将此画收入藏品仙阁第九层；王林从画返原房间，再经藏品阁光门回外部。同一行程、同一画与第九层在叙述中闭合，足以判此处藏品仙阁／藏品阁局部共指，已可交准确结论。最小共指不要求补成全书阁楼史。",
+      "source_and_knowledge_boundary": "P0062是画内半空盘坐的模糊讲道者清晰发声；P0067是另一个清朗声音，自称“本君”，称前术为“仙帝之术”；王林在画内听见，P0073归纳仙帝、仙君和作画的逍遥子。本新增无需给两声音臆配实名，也不把画内自述自动升成经过独立历史查证的建造史。现实叙述用藏品阁，画内用藏品仙阁，原文未宣告正式别名、改名或讹字。首次画内取名处前，不据研究预添新称形；不声称本批之前未知即全书无人知道。",
+      "preparation_value": "已有称名提示只需增添第三种原字形和最小局部共指锚点，避免把画内地点另造为独立阁楼，或按现实段称名把画内原字抹平；比另开条目更省取用与维护成本。没有宣称查询不可达或已测净收益。",
+      "genuine_unresolved": [
+        "三种字形差异的成因、是否正式长称／简称或抄录变化未证；最小材料无需替其定性。",
+        "未据本局部证据建立全书所有同字阁名的永久等同；本任务没有此项全书证明义务。",
+        "书外词族及文化背景仍由M2承担，本次未豁免亦未执行。",
+        "增补的净准备收益尚未实测。"
+      ],
+      "evidence_display_calls": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R10",
+        "R11",
+        "R15",
+        "R23",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29"
+      ],
+      "final_selection_authority": "主任务"
+    }
+  ],
+  "recommendation_counts": {
+    "retain_after_narrowing": 1,
+    "append_existing_item": 1,
+    "withdraw_to_normal_reading": 0
+  },
+  "genuine_unresolved_policy": "局部共指、原说话者／脑内回响和单双数已核清，不再转作根任务问题清单；只保留字形变化成因、余音机制及未实测准备收益的边界。",
+  "mechanical_self_check": {
+    "checked_occurrences": 221,
+    "checked_unique_ids": 219,
+    "id_text_hash_snapshot_line_mismatches": [],
+    "method": "own displayed full text vs read-only registry text/text_sha256 and fixed snapshot line; mechanical self-check only",
+    "event_chunk": "794fc9",
+    "mechanical_command_wall_seconds": 0.3687044,
+    "exact_excerpt_checks": 16,
+    "all_factual_anchors_in_actual_full_display": true,
+    "other_executor_literary_review": false,
+    "semantic_draft_selfcheck": "写完逐项对回R01/R02及相邻称名段：王林施力至青年／女子；女子未抛出；青年体内实声、女子耳边余音和体内实声；王林原话复数／老者脑内单数；画内两声音与同一第九层画及出入光门。该自检属本补核者自身写稿核对。",
+    "full_window_id_sequence_contiguous": true
+  },
+  "restrictions_observed": "无辅助派生、互投prompt、消息发送、服务、邮箱、自动化、新代码文件或配置；未读取其他job，除明确受审job两文件；未读取主任务稿、私有推理、既有英文小说／命名或平台资料；旧施工、TP5和正式M0—M7未恢复；书外文化仍属M2。",
+  "hash_contract": "JSON绑定冻结MD的SHA256；JSON自身SHA256由写入后外部只读核验与最终回复提供，避免自指。冻结后不修改。",
+  "stop_condition": "当前补核两文件冻结后终止，不自行接下一批。",
+  "execution_notes": [
+    {
+      "action": "首次排他保存命令",
+      "outcome": "创建进程前失败；尚未写入产物",
+      "exact_error": "CreateProcess { message: \"Rejected(\\\"Failed to create unified exec process: 文件名或扩展名太长。 (os error 206)\\\")\" }",
+      "recovery": "六次短命令仅在内存压缩既有保存载荷；最终改用文件编辑工具直接新建两份产物，规避shell命令行长度。未重新读取小说、未另起模型请求或API、未改配置。"
+    }
+  ],
+  "frozen_at_utc": "2026-10-02T23:52:09Z",
+  "freeze_time_source": "clock.curr_time immediately before final integrity check and native file creation",
+  "save_overhead": {
+    "failed_process_creations": 1,
+    "compression_commands": 6,
+    "compression_wall_seconds_sum": 1.9001689,
+    "compression_created_files": 0,
+    "final_method": "native apply_patch Add File, with prior existence check; no shell-sized payload"
+  },
+  "instruction_hashes_at_freeze": [
+    {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4"
+    },
+    {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    }
+  ],
+  "freeze_audit": {
+    "identity_rechecked": true,
+    "task_distinct_from_proposer": true,
+    "all_bound_input_hashes_rechecked": true,
+    "targets_absent_before_native_create": true,
+    "factual_anchors_valid": true,
+    "quotes_match_registry": true,
+    "own_mechanical_selfcheck_only": true,
+    "output_no_overwrite": true
+  },
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b024-additions-sol-20261003/job-01/additions-check.md",
+    "sha256": "394D0E29F27EAA90B9F88537A9F4F965F02FBBEB0F5B661742C63272B4C53888"
+  }
+}

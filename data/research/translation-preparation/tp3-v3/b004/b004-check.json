@@ -1,0 +1,169 @@
+{
+  "schema": "tp3-v3-batch-countercheck-run",
+  "batch": "B004",
+  "task_id": "01a0fd9d-ad9d-7e22-aa35-3ee05cd6bec5",
+  "model": {
+    "value": null,
+    "note": "本人无法核实精确型号；由主任务核实。"
+  },
+  "context": {
+    "prior_batches_fully_read_in_this_thread": ["B001", "B003", "B005"],
+    "B004_fully_read_before_this_check": false,
+    "B002_or_B004_producer_sources_claimed_as_read": false,
+    "checker_read_entire_B004_scope": false
+  },
+  "scope": {
+    "source_units": "SU-000097–SU-000128",
+    "unit_count": 32,
+    "paragraph_count": 1801,
+    "body_characters": 112342,
+    "tp3_source_hash": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_source_file": "data/research/translation-preparation/tp3-source-scope-v3.json"
+  },
+  "phase_order": {
+    "blind_before_production_open": true,
+    "production_inputs_opened_after_blind_artifacts_frozen_and_hash_checked": true,
+    "other_b004_check_or_root_notes_opened": false,
+    "blind_report_last_write_utc": "2026-10-02T18:20:23Z",
+    "blind_run_record_last_write_utc": "2026-10-02T18:21:26Z",
+    "phase2_started_after_blind_freeze": true,
+    "exact_phase2_start_time_captured": false,
+    "check_report_last_write_utc": "2026-10-02T18:37:27Z"
+  },
+  "blind_phase": {
+    "order": ["SU-000097", "SU-000112", "SU-000128"],
+    "full_source_reads": [
+      {"source": "SU-000097", "paragraphs": 29, "body_characters": 2000, "complete_first_to_last": true},
+      {"source": "SU-000112", "paragraphs": 55, "body_characters": 3137, "complete_first_to_last": true},
+      {"source": "SU-000128", "paragraphs": 46, "body_characters": 3163, "complete_first_to_last": true}
+    ],
+    "totals": {"sources": 3, "paragraphs": 130, "body_characters": 8300},
+    "truncation_or_recovery": "none",
+    "frozen_artifacts": [
+      {
+        "path": "docs/research/translation-preparation/tp3-b004-blind.md",
+        "sha256": "E18C0597BC2A6CECC3E957D46E30E6FDDC8B603D52A7B7A96AE8FF064A04BD0A"
+      },
+      {
+        "path": "build/translation-preparation/tp3-v3/b004-blind.json",
+        "sha256": "763AB40B4FEBD86F26664B13B37374322FFA1F0A5C62AA4F0D2880D328A32862"
+      }
+    ]
+  },
+  "production_inputs_checked_only_after_blind_freeze": [
+    {
+      "path": "docs/research/translation-preparation/tp3-b004-production.md",
+      "expected_and_verified_sha256": "C711BD170C4B380B51E8FBCD3D19E2F558D8349B576A0F5AE49031272510865A"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b004-production.json",
+      "expected_and_verified_sha256": "0D2DCA779AC182CCC66073236A2E9E3146B9271E744E491FF1009C5746562983"
+    }
+  ],
+  "phase2_read_order": [
+    {"source": "SU-000110", "paragraphs": 58, "body_characters": 3200, "complete_first_to_last": true},
+    {"source": "SU-000111", "paragraphs": 52, "body_characters": 3098, "complete_first_to_last": true},
+    {"source": "SU-000116", "paragraphs": 45, "body_characters": 3089, "complete_first_to_last": true},
+    {"source": "SU-000120", "paragraphs": 53, "body_characters": 3235, "complete_first_to_last": true},
+    {"source": "SU-000124", "paragraphs": 96, "body_characters": 6304, "complete_first_to_last": true},
+    {"source": "SU-000106", "paragraphs": 57, "body_characters": 3140, "complete_first_to_last": true},
+    {"source": "SU-000108", "paragraphs": 55, "body_characters": 3113, "complete_first_to_last": true},
+    {"source": "SU-000109", "paragraphs": 50, "body_characters": 3117, "complete_first_to_last": true},
+    {"source": "SU-000113", "paragraphs": 46, "body_characters": 3144, "complete_first_to_last": true},
+    {"source": "SU-000114", "paragraphs": 103, "body_characters": 6239, "complete_first_to_last": true},
+    {"source": "SU-000127", "paragraphs": 52, "body_characters": 3125, "complete_first_to_last": true},
+    {"source": "SU-000125", "paragraphs": 106, "body_characters": 6268, "complete_first_to_last": true},
+    {"source": "SU-000126", "paragraphs": 87, "body_characters": 6188, "complete_first_to_last": true},
+    {"source": "SU-000367", "paragraphs": 59, "body_characters": 3039, "complete_first_to_last": true},
+    {"source": "SU-000368", "paragraphs": 73, "body_characters": 3198, "complete_first_to_last": true}
+  ],
+  "phase2_totals": {
+    "full_sources": 15,
+    "paragraphs": 992,
+    "body_characters": 59497,
+    "all_full_source_commands_exit_code_0": true,
+    "truncation_recovery": "none"
+  },
+  "extra_query": {
+    "query": "死咒术",
+    "source_reader_result_hits": 55,
+    "complete": true,
+    "displayed_hits": 55,
+    "output_truncated": false,
+    "reason": "核对SU-000126人物推断的后续确认程度；结果引出SU-000367和SU-000368，遂完整阅读两源。",
+    "inspected_cross_chapter_anchors": [
+      "SU-000367-P0026–P0030",
+      "SU-000368-P0001",
+      "SU-000368-P0017–P0022"
+    ]
+  },
+  "extra_call_reference": {
+    "count": 16,
+    "composition": "15个完整源读取 + 1次全书查询",
+    "reference_limit": 24,
+    "excludes": "阶段一指定的3个完整盲读源及截断恢复；本次没有截断恢复。"
+  },
+  "decisions": {
+    "production_candidates_reviewed": 4,
+    "candidate_dispositions": [
+      {
+        "id": "B004-C01",
+        "status": "保留并收窄",
+        "reason": "极识是品质更高的一种神识，极境和极识的文本层次要分开；后文明确死咒术模仿极境。不能把极境统一定成神识上的压力/炼化标记。"
+      },
+      {
+        "id": "B004-C02",
+        "status": "保留并收窄",
+        "reason": "吞魂邻居的分类说法须保留声音归属；许立国元神被迫吞噬后被称为魔头，但是否成为游魂先以疑问表达。限定为局部用法，不推为共同来历或全书本体分类。SU-000127-P0001/P0009不作核心分类锚点。"
+      },
+      {
+        "id": "B004-C03",
+        "status": "收窄并补入后文辨误",
+        "reason": "SU-000126是李慕婉根据所见和传闻作出的误认，不是王林承认；SU-000367-P0029回指修魔海一役的极境被误认成死咒术，SU-000368-P0001/P0017–P0022明确区分二者。"
+      },
+      {
+        "id": "B004-C04",
+        "status": "保留并限于局部地图叙述",
+        "reason": "SU-000125–126直接支持古海蒸干、现时冷雾/盆地及每年一月雾化水的写法；只保留局部现状与周期，不断言全书地理范围或无例外。"
+      }
+    ],
+    "checker_added_candidates": [
+      {
+        "id": "B004-C05",
+        "status": "新增局部候选，非正式接受",
+        "anchors": [
+          "SU-000128-P0009–P0011",
+          "SU-000128-P0025–P0027",
+          "SU-000128-P0044"
+        ],
+        "reason": "本次炼制语境区分未取得的熔炉、已有小巧丹炉与成品所需的较好炉鼎；保留需求/品级关系，但不把三个词定成不同器具类别或建立全书同义词表。"
+      }
+    ],
+    "screening_candidate_count_after_check": 5,
+    "formal_acceptance_or_translation_output": false
+  },
+  "unresolved_scope": [
+    "未核全书其他章节中熔炉、丹炉、炉鼎的对应关系；仅影响未来是否制定全书器具词表，不影响B004-C05局部判断。",
+    "B004-C02只确认已读段落中不同说话者的类别和用法，不提出全书魔头/游魂本体分类。",
+    "B004-C04不作全书完整地图史或无例外主张。"
+  ],
+  "input_sha256": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "data/research/translation-preparation/tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "仙逆.txt": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+  },
+  "generated_outputs": {
+    "report": {
+      "path": "docs/research/translation-preparation/tp3-b004-check.md",
+      "sha256": "CC7EE0E9D9B00A49F6B1F740CF065CB8E9C413D35516874F21AA429698C56DA1"
+    },
+    "run_record": {
+      "path": "build/translation-preparation/tp3-v3/b004-check.json",
+      "self_hash_is_reported_in_parent_completion_to_avoid_recursive_hashing": true
+    }
+  }
+}

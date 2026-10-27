@@ -1,0 +1,674 @@
+{
+  "batch_id": "B062",
+  "task_id": "01a10017-9663-7f50-bd33-17bb2b633410",
+  "task_id_source": {
+    "path": "./build/translation-preparation/tp3-cli-b062-20261003/job-01/stdout.jsonl",
+    "evidence": "仅读取首条 thread.started 事件中的 thread_id；未以 owner 或继承环境变量代替。"
+  },
+  "assignment": "TP3中文全书候选初选；有界辅助，不承担独立核查。",
+  "requested_model": "Luna",
+  "requested_effort": "max",
+  "model_verification_limit": "Luna/max为本次请求设置；无法据此独立核实服务端实际提供的模型或推理档位。",
+  "started_at": "2026-10-03T04:48:28.1268296Z",
+  "started_at_basis": "宿主 prompt.txt 文件创建时间元数据；thread.started 事件本身未提供时间戳。",
+  "completed_at": "2026-10-03T05:15:43Z",
+  "scope": {
+    "source_units": 32,
+    "source_unit_range": [
+      1953,
+      1984
+    ],
+    "expected_paragraphs": 1849,
+    "expected_body_characters": 102593,
+    "first_anchor": "SU-001953-P0001",
+    "last_anchor": "SU-001984-P0054",
+    "reading_tool_invocations": 31,
+    "actual_paragraphs_sum": 1849,
+    "actual_body_characters_sum": 102593
+  },
+  "inputs": [
+    {
+      "role": "Chinese critical-text snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "TP3 source scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "AGENTS",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "role": "TP3 reading instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687C6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "TP3 criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "TP3 normal resource entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "current CLI execution adjustment",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    }
+  ],
+  "reader_command_template": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window <from> <to>",
+  "windows": [
+    {
+      "requested_window": [
+        1953,
+        1954
+      ],
+      "segments": 131,
+      "body_characters": 6443,
+      "first_anchor": "SU-001953-P0001",
+      "last_anchor": "SU-001954-P0060",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1955,
+        1955
+      ],
+      "segments": 62,
+      "body_characters": 3195,
+      "first_anchor": "SU-001955-P0001",
+      "last_anchor": "SU-001955-P0062",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1956,
+        1956
+      ],
+      "segments": 63,
+      "body_characters": 3355,
+      "first_anchor": "SU-001956-P0001",
+      "last_anchor": "SU-001956-P0063",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1957,
+        1957
+      ],
+      "segments": 57,
+      "body_characters": 3153,
+      "first_anchor": "SU-001957-P0001",
+      "last_anchor": "SU-001957-P0057",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1958,
+        1958
+      ],
+      "segments": 64,
+      "body_characters": 3155,
+      "first_anchor": "SU-001958-P0001",
+      "last_anchor": "SU-001958-P0064",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1959,
+        1959
+      ],
+      "segments": 65,
+      "body_characters": 3159,
+      "first_anchor": "SU-001959-P0001",
+      "last_anchor": "SU-001959-P0065",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1960,
+        1960
+      ],
+      "segments": 65,
+      "body_characters": 3187,
+      "first_anchor": "SU-001960-P0001",
+      "last_anchor": "SU-001960-P0065",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1961,
+        1961
+      ],
+      "segments": 58,
+      "body_characters": 3176,
+      "first_anchor": "SU-001961-P0001",
+      "last_anchor": "SU-001961-P0058",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1962,
+        1962
+      ],
+      "segments": 60,
+      "body_characters": 3179,
+      "first_anchor": "SU-001962-P0001",
+      "last_anchor": "SU-001962-P0060",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1963,
+        1963
+      ],
+      "segments": 55,
+      "body_characters": 3184,
+      "first_anchor": "SU-001963-P0001",
+      "last_anchor": "SU-001963-P0055",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1964,
+        1964
+      ],
+      "segments": 59,
+      "body_characters": 3224,
+      "first_anchor": "SU-001964-P0001",
+      "last_anchor": "SU-001964-P0059",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1965,
+        1965
+      ],
+      "segments": 52,
+      "body_characters": 3237,
+      "first_anchor": "SU-001965-P0001",
+      "last_anchor": "SU-001965-P0052",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1966,
+        1966
+      ],
+      "segments": 62,
+      "body_characters": 3155,
+      "first_anchor": "SU-001966-P0001",
+      "last_anchor": "SU-001966-P0062",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1967,
+        1967
+      ],
+      "segments": 59,
+      "body_characters": 3210,
+      "first_anchor": "SU-001967-P0001",
+      "last_anchor": "SU-001967-P0059",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1968,
+        1968
+      ],
+      "segments": 59,
+      "body_characters": 3186,
+      "first_anchor": "SU-001968-P0001",
+      "last_anchor": "SU-001968-P0059",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1969,
+        1969
+      ],
+      "segments": 53,
+      "body_characters": 3104,
+      "first_anchor": "SU-001969-P0001",
+      "last_anchor": "SU-001969-P0053",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1970,
+        1970
+      ],
+      "segments": 55,
+      "body_characters": 3172,
+      "first_anchor": "SU-001970-P0001",
+      "last_anchor": "SU-001970-P0055",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1971,
+        1971
+      ],
+      "segments": 56,
+      "body_characters": 3191,
+      "first_anchor": "SU-001971-P0001",
+      "last_anchor": "SU-001971-P0056",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1972,
+        1972
+      ],
+      "segments": 63,
+      "body_characters": 3396,
+      "first_anchor": "SU-001972-P0001",
+      "last_anchor": "SU-001972-P0063",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1973,
+        1973
+      ],
+      "segments": 60,
+      "body_characters": 3210,
+      "first_anchor": "SU-001973-P0001",
+      "last_anchor": "SU-001973-P0060",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1974,
+        1974
+      ],
+      "segments": 60,
+      "body_characters": 3187,
+      "first_anchor": "SU-001974-P0001",
+      "last_anchor": "SU-001974-P0060",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1975,
+        1975
+      ],
+      "segments": 56,
+      "body_characters": 3128,
+      "first_anchor": "SU-001975-P0001",
+      "last_anchor": "SU-001975-P0056",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1976,
+        1976
+      ],
+      "segments": 56,
+      "body_characters": 3208,
+      "first_anchor": "SU-001976-P0001",
+      "last_anchor": "SU-001976-P0056",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1977,
+        1977
+      ],
+      "segments": 52,
+      "body_characters": 3313,
+      "first_anchor": "SU-001977-P0001",
+      "last_anchor": "SU-001977-P0052",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1978,
+        1978
+      ],
+      "segments": 49,
+      "body_characters": 3231,
+      "first_anchor": "SU-001978-P0001",
+      "last_anchor": "SU-001978-P0049",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1979,
+        1979
+      ],
+      "segments": 51,
+      "body_characters": 3147,
+      "first_anchor": "SU-001979-P0001",
+      "last_anchor": "SU-001979-P0051",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1980,
+        1980
+      ],
+      "segments": 51,
+      "body_characters": 3096,
+      "first_anchor": "SU-001980-P0001",
+      "last_anchor": "SU-001980-P0051",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1981,
+        1981
+      ],
+      "segments": 52,
+      "body_characters": 3182,
+      "first_anchor": "SU-001981-P0001",
+      "last_anchor": "SU-001981-P0052",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1982,
+        1982
+      ],
+      "segments": 56,
+      "body_characters": 3363,
+      "first_anchor": "SU-001982-P0001",
+      "last_anchor": "SU-001982-P0056",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1983,
+        1983
+      ],
+      "segments": 54,
+      "body_characters": 3192,
+      "first_anchor": "SU-001983-P0001",
+      "last_anchor": "SU-001983-P0054",
+      "complete_after_display_recovery": true
+    },
+    {
+      "requested_window": [
+        1984,
+        1984
+      ],
+      "segments": 54,
+      "body_characters": 3275,
+      "first_anchor": "SU-001984-P0001",
+      "last_anchor": "SU-001984-P0054",
+      "complete_after_display_recovery": true
+    }
+  ],
+  "display_gaps": [
+    {
+      "initial_window": [
+        1975,
+        1975
+      ],
+      "initially_visible": [
+        "SU-001975-P0001",
+        "SU-001975-P0052"
+      ],
+      "expected_paragraph_count": 56,
+      "recovered_by": "--paragraph",
+      "recovery_anchors": [
+        "SU-001975-P0053",
+        "SU-001975-P0054",
+        "SU-001975-P0055",
+        "SU-001975-P0056"
+      ],
+      "recovery_text_fully_displayed_and_read": true,
+      "remaining_gap": null
+    }
+  ],
+  "extra_queries": [
+    {
+      "query": "我有伤人么",
+      "hits": 1,
+      "display": "complete",
+      "paragraphs": [
+        "SU-001954-P0052"
+      ],
+      "trigger": "核对仙皇回指措辞。"
+    },
+    {
+      "query": "既没有损伤",
+      "hits": 1,
+      "display": "complete",
+      "paragraphs": [
+        "SU-001954-P0052"
+      ],
+      "trigger": "查找前文可能复现的字面措辞；未找到能确认的原句。"
+    },
+    {
+      "query": "连道非",
+      "hits": 80,
+      "display": "complete",
+      "relevant_paragraphs": [
+        "SU-001907-P0007",
+        "SU-001713-P0038",
+        "SU-001713-P0043"
+      ],
+      "trigger": "确认“疯子”名称关联和全书用字语境。"
+    },
+    {
+      "query": "因存在，故而失去后",
+      "hits": 1,
+      "display": "complete",
+      "paragraphs": [
+        "SU-001967-P0028"
+      ],
+      "trigger": "核实“无”句式的前段表述。"
+    },
+    {
+      "query": "方可称之为无",
+      "hits": 1,
+      "display": "complete",
+      "paragraphs": [
+        "SU-001969-P0023"
+      ],
+      "trigger": "核对三种“无／有／空”条件句。"
+    },
+    {
+      "query": "因有了失去",
+      "hits": 1,
+      "display": "complete",
+      "paragraphs": [
+        "SU-001971-P0015"
+      ],
+      "trigger": "核对“空”句式中的条件和主体。"
+    },
+    {
+      "query": "因有了存在",
+      "hits": 2,
+      "display": "complete",
+      "paragraphs": [
+        "SU-001969-P0023",
+        "SU-001971-P0017"
+      ],
+      "trigger": "辨别“无／有／空”措辞是否复现。"
+    },
+    {
+      "query": "老祖之弓",
+      "hits": 5,
+      "display": "complete",
+      "paragraphs": [
+        "SU-001962-P0015",
+        "SU-001962-P0016",
+        "SU-001964-P0027",
+        "SU-001964-P0031",
+        "SU-001964-P0038"
+      ],
+      "trigger": "核对弓的称呼及同件物上下文。"
+    },
+    {
+      "query": "李广弓",
+      "hits": 82,
+      "display": "truncated",
+      "visible_relevant_paragraphs": [
+        "SU-001962-P0047",
+        "SU-001964-P0006",
+        "SU-001964-P0040"
+      ],
+      "omitted_hit_interval": "工具输出截断；省略区间不能确定。",
+      "trigger": "核对弓的另一称呼及全书复现；候选关键关系另由完整窗口原文支持。"
+    },
+    {
+      "query": "连云决",
+      "hits": 7,
+      "display": "complete",
+      "paragraphs": [
+        "SU-001939-P0037",
+        "SU-001939-P0043",
+        "SU-001948-P0008",
+        "SU-001948-P0029",
+        "SU-001953-P0008",
+        "SU-001980-P0030",
+        "SU-001980-P0031"
+      ],
+      "trigger": "核对仙祖称呼及此前猜测的跨章语境。"
+    },
+    {
+      "query": "上道玄",
+      "hits": 4,
+      "display": "complete",
+      "paragraphs": [
+        "SU-001818-P0038",
+        "SU-001961-P0019",
+        "SU-001961-P0021",
+        "SU-001961-P0022"
+      ],
+      "trigger": "写稿前发现师名用字差异，回查全书。"
+    },
+    {
+      "query": "上玄道",
+      "hits": 14,
+      "display": "complete",
+      "paragraphs": [
+        "SU-000093-P0007",
+        "SU-000221-P0003",
+        "SU-001828-P0039",
+        "SU-001966-P0015",
+        "SU-001966-P0022",
+        "SU-001966-P0040",
+        "SU-001966-P0041",
+        "SU-001966-P0054",
+        "SU-001967-P0007",
+        "SU-001967-P0025",
+        "SU-001967-P0026",
+        "SU-001967-P0028",
+        "SU-001969-P0024",
+        "SU-001978-P0041"
+      ],
+      "trigger": "与“上道玄”交叉回查；前两条为“加上玄道宗”子串误命中，其余涉及国师称名。"
+    }
+  ],
+  "extra_window_reads": [],
+  "extra_paragraph_reads": [
+    {
+      "anchor": "SU-001963-P0031",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001964-P0027",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001975-P0049",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001971-P0015",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001971-P0017",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001973-P0047",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001974-P0047",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001974-P0051",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001984-P0017",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001984-P0049",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001978-P0018",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001980-P0030",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001967-P0004",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    },
+    {
+      "anchor": "SU-001968-P0030",
+      "displayed_and_read_complete": true,
+      "purpose": "候选摘要冻结前逐句回对专名、物件关系、动作、声源及条件语气。"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "attempted_trigger": "因存在，故而失去后",
+      "outcome": "命令因工作目录路径拼写错误，在Python启动前失败；没有读取原文。",
+      "corrected_successful_query": "因存在，故而失去后",
+      "corrected_hit": "SU-001967-P0028"
+    }
+  ],
+  "candidate_count": 11,
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b062-20261003/job-01/production.md",
+    "sha256": "124A4260CC3AE15764537FC5F3231470139C5ED7070066CFF8D2D410603C3AE0"
+  },
+  "unresolved": [
+    "SU-001954-P0052明说回声来自“之前仙皇之言”，但两次精确短语查询未定位可确认的前文逐字原句；只保留文本明示回指。",
+    "皇帝赠白发的熟悉缘由未见明确说明。",
+    "连云决与连道非是否有祖孙或其他身份关系未获确认；先前“仙祖或为连道非祖上”只是人物疑问。",
+    "国师姓名在“上道玄／上玄道”之间存在原文用字差异；本初选不归一。",
+    "“李广弓”查询82条的工具输出被截断，具体省略命中范围未知；候选所据相关段落已在完整初读窗口中实际阅读。",
+    "统计口径或展示的附属差异按本次接收要求仅作此处记录；不影响覆盖、结论或身份版本，未作历史统计追平。"
+  ],
+  "frozen_after_write": true
+}

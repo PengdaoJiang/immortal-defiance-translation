@@ -1,0 +1,357 @@
+{
+  "schema": "m3-final-independent-channel-mechanical-checks/v1",
+  "canonical_task_path": "/root/m3_final_independent_channel",
+  "date": "2026-10-13",
+  "status": "mechanical-only; no literary C/A, candidate confirmation, acceptance, formal receipt, or whole-stage QA",
+  "lock_summary": {
+    "culture": {
+      "input_lock_sha256": "B16D6102CBAAD33F8DB93C5B54FF19DEF39626DA1E3E17EA581F31852A2CC026",
+      "output_lock_sha256": "DA9F0DA7A4B369C831CA9347A576049BA2B95D4F9B2D36A0D92C8C709A813711",
+      "input_entries": 54,
+      "output_entries": 10,
+      "input_mismatches": [],
+      "output_mismatches": []
+    },
+    "species": {
+      "input_lock_sha256": "158E715DFA27B6140650652D59BA436B26D67B1F2556C591E0604AF4E2AA0A24",
+      "output_lock_sha256": "B4F2DB28B73B6F4DCD03CCF1A5292908742430A2E65C1CE9B5C52F528BAEB30B",
+      "input_entries": 68,
+      "output_entries": 9,
+      "input_mismatches": [],
+      "output_mismatches": []
+    },
+    "places": {
+      "input_lock_sha256": "E2554A3D2DBDFC727705240E69C57CD49EFCA233F69B9B129BF0FCA96F9C967A",
+      "output_lock_sha256": "42C2DE0A0C4020F0A5E89E4A2169D00BCD8C9E0BAF567943560A4249B9F35767",
+      "input_entries": 61,
+      "output_entries": 8,
+      "input_mismatches": [
+        {
+          "path": "docs/workflow/continuation-20260919.md",
+          "status": "missing or hash/size mismatch",
+          "expected_sha256": "8E2FB51FFD7C0804CC520D46F33CDE9FF77F3BB648A3AC443726747724022642",
+          "actual_sha256": "9C0E1078017F96B37F1703FDABB044A6534A7141FE855235D06FC553651A90CB",
+          "expected_bytes": 13962,
+          "actual_bytes": 14249
+        }
+      ],
+      "output_mismatches": []
+    },
+    "names_titles": {
+      "input_lock_sha256": "B354A333DFB52BFA5D000EE06706C438661B50F48566F7BC4CEFCB539A09754F",
+      "output_lock_sha256": "606AA7A72933B6BC9D79E1945C19815A51D74636868A08B660210CE3118157EC",
+      "input_entries": 44,
+      "output_entries": 13,
+      "input_mismatches": [],
+      "output_mismatches": []
+    }
+  },
+  "package_results": {
+    "culture_techniques": {
+      "deltas": 7,
+      "representation_confirmations": 606,
+      "members": 954,
+      "groups": {
+        "allusions": 174,
+        "culture": 206,
+        "other": 129,
+        "techniques": 445
+      },
+      "existing_TERM_rows": 521,
+      "new_local_owner_routes": 85,
+      "pinyin_retained": 520,
+      "pinyin_changes": 1,
+      "category_fills": 132,
+      "category_inheritances": 389,
+      "old_EY_draft_fields": 652
+    },
+    "species_artifacts": {
+      "deltas": 27,
+      "field_counts": {
+        "pinyin": 2,
+        "en_preferred": 4,
+        "description": 3,
+        "definition_or_scope": 4,
+        "notes": 14
+      },
+      "representation_confirmations": 399,
+      "lifecycle_noops": 28,
+      "FGS_changed_fields": [
+        "source_kind"
+      ],
+      "ENPR_records": 21,
+      "ENPR_types": {
+        "attested|excluded": 5,
+        "analytical-equivalent|verified": 16
+      }
+    },
+    "places_materials": {
+      "deltas": 15,
+      "inherited_FN02": 11,
+      "new_heads": 4,
+      "owner_confirmations": 326,
+      "members": 644,
+      "package_counts": {
+        "formations": 78,
+        "materials": 146,
+        "measures": 18,
+        "places": 369,
+        "wanglin": 15,
+        "0078": 18
+      },
+      "green_demon_current_values": {
+        "NOM-001335": "Green Demon Province",
+        "NOM-003126": "the Temple of the Green Demon Scorpion"
+      },
+      "0078_scope_rows": 18
+    },
+    "names_titles": {
+      "owner_proposals": 426,
+      "field_deltas": 104,
+      "field_counts": {
+        "category": 4,
+        "definition_or_scope": 6,
+        "en_preferred": 14,
+        "description": 79,
+        "en_forbidden": 1
+      },
+      "constructions": 15,
+      "description_repairs": 70,
+      "members": 1070,
+      "package_counts": {
+        "persons": 199,
+        "titles": 343,
+        "organizations": 248,
+        "0080": 280
+      },
+      "retired_owner_changed_fields": [
+        "first_source_unit",
+        "notes"
+      ],
+      "term_0503_reuse": true,
+      "named_individual_records": 3,
+      "cross_package_interfaces": 4
+    }
+  },
+  "checks": [
+    {
+      "check": "culture: exact frozen output-lock SHA",
+      "passed": true,
+      "detail": "DA9F0DA7A4B369C831CA9347A576049BA2B95D4F9B2D36A0D92C8C709A813711"
+    },
+    {
+      "check": "culture: declared input/output counts",
+      "passed": true,
+      "detail": "inputs=54 outputs=10"
+    },
+    {
+      "check": "species: exact frozen output-lock SHA",
+      "passed": true,
+      "detail": "B4F2DB28B73B6F4DCD03CCF1A5292908742430A2E65C1CE9B5C52F528BAEB30B"
+    },
+    {
+      "check": "species: declared input/output counts",
+      "passed": true,
+      "detail": "inputs=68 outputs=9"
+    },
+    {
+      "check": "places: exact frozen output-lock SHA",
+      "passed": true,
+      "detail": "42C2DE0A0C4020F0A5E89E4A2169D00BCD8C9E0BAF567943560A4249B9F35767"
+    },
+    {
+      "check": "places: declared input/output counts",
+      "passed": true,
+      "detail": "inputs=61 outputs=8"
+    },
+    {
+      "check": "names_titles: exact frozen output-lock SHA",
+      "passed": true,
+      "detail": "606AA7A72933B6BC9D79E1945C19815A51D74636868A08B660210CE3118157EC"
+    },
+    {
+      "check": "names_titles: declared input/output counts",
+      "passed": true,
+      "detail": "inputs=44 outputs=13"
+    },
+    {
+      "check": "all four P input locks: current source hashes and sizes",
+      "passed": false,
+      "detail": "mismatches=1"
+    },
+    {
+      "check": "all four P output locks: current frozen output hashes and sizes",
+      "passed": true,
+      "detail": "mismatches=0"
+    },
+    {
+      "check": "unfrozen job-01 combination output not inspected",
+      "passed": true,
+      "detail": "No job-01 path was opened; checks use the fixed FB base and completed FN02 output only."
+    },
+    {
+      "check": "culture: seven exact existing-carrier before values",
+      "passed": true,
+      "detail": "rows=7 before_mismatches=[]"
+    },
+    {
+      "check": "culture: only the seven scoped carrier operations, no new IDs",
+      "passed": true,
+      "detail": "items=['NOM-001765', 'NOM-002662', 'NOM-003284']"
+    },
+    {
+      "check": "culture: inherited English corrections propagate identically across main, REND, and TERM carriers",
+      "passed": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "check": "culture: 954 inherited members / 606 unique representation confirmations",
+      "passed": true,
+      "detail": "members=954 unique=954; representations=606 unique=606; groups={'allusions': 174, 'culture': 206, 'other': 129, 'techniques': 445}"
+    },
+    {
+      "check": "culture: M2 Chinese anchor, kind, text, and source unit unchanged in all 606 confirmations",
+      "passed": true,
+      "detail": "pinyin_changes=1; formal M2 rows=3375"
+    },
+    {
+      "check": "culture: 85 new routes + 521 existing TERM rows; 132 fills / 389 inherited categories; 520 pinyin no-ops + 1 reading change",
+      "passed": true,
+      "detail": "new_routes=85; existing_terms=521; category_fill=132; category_inherit=389; pinyin_same=520; pinyin_change=1"
+    },
+    {
+      "check": "culture: inherited EY draft contains exactly 652 field proposals (520 pinyin + 132 categories)",
+      "passed": true,
+      "detail": "existing_draft_rows=521; new_owner_rows=85; pinyin_fields=520; category_fills=132; category_retained=389"
+    },
+    {
+      "check": "culture: FN02 overlap after values exactly agree for copied fields",
+      "passed": true,
+      "detail": "overlap_rows=2 mismatches=[]"
+    },
+    {
+      "check": "species: 27 unique owner field operations; exact FB before values",
+      "passed": true,
+      "detail": "fields={'pinyin': 2, 'en_preferred': 4, 'description': 3, 'definition_or_scope': 4, 'notes': 14} before_mismatches=[] duplicate_ops=[]"
+    },
+    {
+      "check": "species: deltas do not alter Chinese identity/category/IDs",
+      "passed": true,
+      "detail": "fields={'pinyin': 2, 'en_preferred': 4, 'description': 3, 'definition_or_scope': 4, 'notes': 14}"
+    },
+    {
+      "check": "species: 399 distinct representation confirmations match current FB kind/pinyin",
+      "passed": true,
+      "detail": "owner_counts={'terms|ability': 136, 'entities|artifact': 104, 'terms|species': 65, 'terms|artifact-class': 87, 'terms|cultivated-object': 7} mismatches=[]"
+    },
+    {
+      "check": "species: 28 lifecycle entries are actual provisional-to-provisional no-ops",
+      "passed": true,
+      "detail": "count=28 mismatches=[]"
+    },
+    {
+      "check": "species: FGS row has one source_kind-only proposed delta; source/date/limits unchanged",
+      "passed": true,
+      "detail": "changed_fields=['source_kind']; access_date=2026-10-06"
+    },
+    {
+      "check": "species: NOM-003125 keeps TERM-1924 identity/status while proposing only the local roar root",
+      "passed": true,
+      "detail": "status=provisional; fields=['en_preferred', 'notes']"
+    },
+    {
+      "check": "species: 21 ENPR records match source rows and retain bounded dispositions",
+      "passed": true,
+      "detail": "records=21 types={'attested|excluded': 5, 'analytical-equivalent|verified': 16} mismatches=[]"
+    },
+    {
+      "check": "places: 15 exact FB selection and owner before carriers",
+      "passed": true,
+      "detail": "selection_before_mismatches=[]; owner_before_mismatches=[]"
+    },
+    {
+      "check": "places: 11 FN02 afters exactly inherited; four new heads are separately marked",
+      "passed": true,
+      "detail": "kinds={'exact-inheritance-of-adjudicated-FN02-after': 11, 'new-representative-headword-with-inherited-constructions': 4} FN02_mismatches=[]"
+    },
+    {
+      "check": "places: four new main heads carry distinct actual conditions and local limits",
+      "passed": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "check": "places: 644 inherited members, six package counts, no duplicate item IDs",
+      "passed": true,
+      "detail": "packages={'formations': 78, 'materials': 146, 'measures': 18, 'places': 369, 'wanglin': 15, '0078': 18}"
+    },
+    {
+      "check": "places: 326 owner before records match FB; Chinese/category/pinyin and IDs are carrier-preserved",
+      "passed": true,
+      "detail": "owner_mismatches=[]"
+    },
+    {
+      "check": "places: local Green Demon place/interface rows remain unchanged",
+      "passed": true,
+      "detail": "FB={'NOM-001335': 'Green Demon Province', 'NOM-003126': 'the Temple of the Green Demon Scorpion'}; changed_rows=[]"
+    },
+    {
+      "check": "places: 0078 18-member inherited scope retained without local delta",
+      "passed": true,
+      "detail": "members=18 changed=[]"
+    },
+    {
+      "check": "names/titles: 104 unique field deltas; bound before values match FB",
+      "passed": true,
+      "detail": "fields={'category': 4, 'definition_or_scope': 6, 'en_preferred': 14, 'description': 79, 'en_forbidden': 1} mismatches=[] duplicate_ops=0"
+    },
+    {
+      "check": "names/titles: unassigned-owner deltas agree with the same local owner proposal",
+      "passed": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "check": "names/titles: 15 main/condition records map to exact FB before and stored conditions",
+      "passed": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "check": "names/titles: 70 description repairs exactly match M2 notes and field delta",
+      "passed": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "check": "names/titles: ENT-0348 exact before; only first_source_unit and notes proposed",
+      "passed": true,
+      "detail": "changed_fields=['first_source_unit', 'notes']"
+    },
+    {
+      "check": "names/titles: 426 unique owner proposals and 1,070 inherited members",
+      "passed": true,
+      "detail": "owners=426 members=1070 packages={'persons': 199, 'titles': 343, 'organizations': 248, '0080': 280}"
+    },
+    {
+      "check": "names/titles: NOM-000929 explicitly reuses existing TERM-0503; no new ID",
+      "passed": true,
+      "detail": "candidate_before={'category': 'species', 'en_preferred': 'Mosquito-Beast King'}; delta_fields=['category', 'definition_or_scope', 'en_preferred']"
+    },
+    {
+      "check": "names/titles: three individual-name records use unallocated named-individual proposals",
+      "passed": true,
+      "detail": "records=3"
+    },
+    {
+      "check": "names/titles: four new cross-package roots remain explicit P proposals with conditions",
+      "passed": true,
+      "detail": "mismatches=[]"
+    }
+  ],
+  "failed_check_count": 1,
+  "failed_checks": [
+    {
+      "check": "all four P input locks: current source hashes and sizes",
+      "passed": false,
+      "detail": "mismatches=1"
+    }
+  ],
+  "scope_boundary": "No access to the running combination outlet job-01. The only candidate base read is the fixed FB job-01 snapshot; FN02 is the completed job-02 output."
+}

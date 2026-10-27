@@ -1,0 +1,116 @@
+{
+  "record_version": "tp3-v3-batch-blind-1",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "codex_thread_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "role": "Assigned B013 source-first ordinary sample; exact runtime model is not self-verified.",
+  "status": "frozen",
+  "completed_at_utc": "2026-10-02 20:48:42 UTC",
+  "context_disclosure": {
+    "same_checker_thread": true,
+    "prior_work": ["B001", "B002", "B003", "B005", "B007", "B009", "B010", "B011"],
+    "fresh_blind_context": false,
+    "b011_related_term_context": "Prior B011 checking considered 无情／绝情; the current SU-000416-P0004 mentions 千幻无情道. This report does not infer a cross-batch relation from the shared context.",
+    "b013_production_or_record_read_before_freeze": false,
+    "root_notes_or_other_b013_checks_read": false
+  },
+  "scope": {
+    "batch_id": "B013",
+    "batch_first_source": "SU-000385",
+    "batch_last_source": "SU-000416",
+    "batch_source_count": 32,
+    "batch_paragraphs": 2118,
+    "batch_body_characters": 102498,
+    "preselected_source_ordinals": [385, 400, 416],
+    "preselected_sources": ["SU-000385", "SU-000400", "SU-000416"],
+    "only_these_sources_read": true,
+    "claims_full_batch_read": false
+  },
+  "inputs_sha256": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "reading_instructions": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "criteria": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "normal_resource_entrypoints": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "scope_file": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_reader": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "zh_critical_snapshot": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "reader": {
+    "tool": "scripts/research/translation-preparation/source_read.py --window",
+    "invocation": "python -B -X utf8",
+    "ordered_calls": ["SU-000385", "SU-000400", "SU-000416"],
+    "assigned_source_window_calls": 3,
+    "extra_reference_calls_used": 0,
+    "extra_reference_limit": 24,
+    "extra_reference_calls_remaining": 24,
+    "truncations": [],
+    "recoveries": [],
+    "per_source": [
+      {
+        "unit_id": "SU-000385",
+        "first_paragraph": "SU-000385-P0001",
+        "last_paragraph": "SU-000385-P0058",
+        "paragraphs_displayed": 58,
+        "body_characters": 3227,
+        "full_first_to_last_display": true,
+        "truncated": false,
+        "recovery": null
+      },
+      {
+        "unit_id": "SU-000400",
+        "first_paragraph": "SU-000400-P0001",
+        "last_paragraph": "SU-000400-P0060",
+        "paragraphs_displayed": 60,
+        "body_characters": 3156,
+        "full_first_to_last_display": true,
+        "truncated": false,
+        "recovery": null
+      },
+      {
+        "unit_id": "SU-000416",
+        "first_paragraph": "SU-000416-P0001",
+        "last_paragraph": "SU-000416-P0068",
+        "paragraphs_displayed": 68,
+        "body_characters": 3265,
+        "full_first_to_last_display": true,
+        "truncated": false,
+        "recovery": null
+      }
+    ],
+    "unique_paragraphs_displayed": 186,
+    "unique_body_characters_displayed": 9648
+  },
+  "anchor_presence_check": {
+    "method": "Read-only exact paragraph-ID lookups against registry.sqlite3; checked IDs extracted only from this report.",
+    "explicit_ids": 9,
+    "missing": [],
+    "literary_judgment": false
+  },
+  "initial_observations": {
+    "candidate_directions_issued": false,
+    "observations": [
+      {
+        "source": "SU-000385",
+        "anchors": ["SU-000385-P0017", "SU-000385-P0029"],
+        "use": "Preserve Xu Liguo's comic self-praise, fear/calculation, and the separate promise to rescue Fengluan as distinct local voices and motives."
+      },
+      {
+        "source": "SU-000400",
+        "anchors": ["SU-000400-P0020", "SU-000400-P0028", "SU-000400-P0040", "SU-000400-P0059"],
+        "use": "Keep Dutian's sect/banner/building demands as future terms accepted by Wang Lin, and retain the text's qualified distinction between spiritual- and immortal-power artifacts."
+      },
+      {
+        "source": "SU-000416",
+        "anchors": ["SU-000416-P0001", "SU-000416-P0004", "SU-000416-P0021", "SU-000416-P0048", "SU-000416-P0065", "SU-000416-P0068"],
+        "use": "Attribute the jade-slip interpretation and risk predictions to Wang Lin; preserve the local barrier tests and their observed results; do not infer the identity or history of the newly shown eight-leaf figure."
+      }
+    ],
+    "ordinary_unselected_scope": "Remaining combat, travel, scene-setting, and named techniques/artifacts are local narrative in these three sources; no additional cross-source constraint is proposed in this blind stage."
+  },
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b013-blind.md",
+    "report_sha256": "2EE366A99DA15A1499398DFB99DE7D4DFBD9A7CC0EA4D92B3B565ED3EDB9A606",
+    "record_path": "build/translation-preparation/tp3-v3/b013-blind.json",
+    "record_sha256": "self-hash omitted"
+  }
+}

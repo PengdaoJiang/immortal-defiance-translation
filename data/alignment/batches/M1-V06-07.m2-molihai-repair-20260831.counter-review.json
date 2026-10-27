@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "dossier_type": "m1-alignment-batch-counter-review",
+  "stage": "M1",
+  "batch_id": "M1-V06-07",
+  "producer_receipt_id": "RCP-20260831-1839",
+  "producer_output_path": "data/alignment/batches/M1-V06-07.m2-molihai-repair-20260831.production.json",
+  "producer_output_sha256": "370D6D5C5D95D42938C4F7EB87714CDCF7917CFAE0828665407D8262ED2A138D",
+  "subject_sha256": "9E0A4E4B938661EA51584ECE6960C06F22D9D7E3694F29002E51BEA18C563BDA",
+  "counter_reviewer_task_id": "/root/m2_m1_counter_refresh",
+  "review_date": "2026-08-31",
+  "source_critical_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+  "input_manifest_sha256": "D2793FBBCDC3139DF451D317B00B65E7AE20241E5507D7F39A84A80426545F36",
+  "repair_adjudication": {
+    "path": "data/editorial/m1-v06-07-residual-repair-20260831.adjudication.md",
+    "sha256": "5D65ACC770EB787210A3442E55D9BFA2C09B882B8FFA619467199452E0CA8BC7"
+  },
+  "overall_recommendation": "accepted-with-four-unresolvable-scopes",
+  "lock_validation": {
+    "producer_bytes_verified": true,
+    "critical_bytes_verified": true,
+    "input_manifest_recomputed": true,
+    "scope_subjects_recomputed": true,
+    "batch_subject_recomputed": true,
+    "adjudication_bytes_verified": true,
+    "unresolved_issue_projection_verified": true,
+    "resolved_repair_evidence_retained_at_batch_root": true,
+    "approved_scope_count": 8,
+    "unresolvable_scope_count": 4
+  },
+  "repair_audit": {
+    "adjudicated_repair_count": 50,
+    "new_physical_patch_object_count": 49,
+    "active_residual_repair_carrier_count": 50,
+    "preserve_count": 6,
+    "unresolved_count": 4,
+    "accounting_finding": "五十项获准残余修复均在当前校勘本中命中且各有有效承载：其中四十九个补丁对象为本轮新建，余下一项复用并扩展既有原子补丁PATCH-M1-M2-XSR-021；该补丁同一锚同时承载莫厉海校名与‘多出一枚’修复。因此producer所谓‘四十九个物理补丁承载五十处修复’只在统计本轮新建对象时成立；按当前补丁台账逐个数载体则为五十个。此口径差异没有漏修、重修或越界改文。",
+    "preserved_readings_verified": [
+      "SU-000531-P0050：嘴角留下鲜血",
+      "SU-000537-P0025：他父女二人",
+      "SU-000539-P0044：这石像成人型",
+      "SU-000540-P0051：却而代之",
+      "SU-000541-P0017：略过王林",
+      "SU-000541-P0021：摇摇在目"
+    ],
+    "unresolved_conditions_verified": [
+      "SU-000531-P0019：有一人，坐在上首之人",
+      "SU-000536-P0055：耗费了四粒极为珍贵，她父亲血祖九死一生下获得的血魂丹",
+      "SU-000538-P0038：被一紫色覆盖",
+      "SU-000540-P0004：行走间，在其抬起右手"
+    ]
+  },
+  "scope_reviews": [
+    {
+      "scope_id": "SU-000530",
+      "scope_subject_sha256": "33BFF711B92BB0BBFF4CBDC96FBA40C4321F6BFD2EE0DC6FDFE32C4780F418B9",
+      "recommendation": "approved",
+      "independent_counter_reading": "逐段追踪第545章任命、领令与竹青楼回忆：P0012、P0014、P0026所指始终是左翼妖将莫厉海；朱雀墓莫力海的履历与场景均不相接，‘云厉海’也没有别名引入。令牌、实力、洞府居民、店小二动作及时代变迁六处修复均由近邻受事或复称锁定。",
+      "overreach_challenge": "特别检查PATCH-M1-M2-XSR-021的同锚双改：它只把既判姓名和‘多出一枚’同时落在一条原子锚内，未扩展到莫力海或其他‘厉海’字串；其余补丁也未做全局措辞润色。"
+    },
+    {
+      "scope_id": "SU-000531",
+      "scope_subject_sha256": "2E85709F577882ECD77E29AEE795CEDBE65B981BF0E448C09ED325B4872CDD14",
+      "recommendation": "unresolvable",
+      "independent_counter_reading": "第546章酒楼冲突的七项修复分别恢复拿杯、实力比较、降职、椅子受事、第二坛酒、推物方向和厌恶判断，动作链逐项可排他。‘嘴角留下鲜血’在伤后状态中可成立，保留不构成漏修。",
+      "overreach_challenge": "P0019‘有一人，坐在上首之人’既可能删复词，也可能改造领属或停顿；现有底本不能唯一选择。正式issues.tsv仍将U001记为detected，issue-scopes.tsv以unresolved-source-condition唯一投影到本范围；七项已修复证据保留在批件根级repair_issue_ids与补丁清单中，未被此次投影修正抹去。拒绝为求顺口而重写，故范围必须保持unresolvable。"
+    },
+    {
+      "scope_id": "SU-000532",
+      "scope_subject_sha256": "97927B65DDC5FD3E212B3D4F5CFA171C90E1C5F5CC9FD283E54778758130B03D",
+      "recommendation": "approved",
+      "independent_counter_reading": "第547章从清除魔念、验令到万人军营下马威连续无断裂；十三人抢先出阵使‘当先走出’成立，法术加持的‘其上’唯一回指城墙。",
+      "overreach_challenge": "两处均是局部缺换字修复，没有改动十三人的身份、军阵人数或城墙设定；未见为统一文风而扩写。"
+    },
+    {
+      "scope_id": "SU-000533",
+      "scope_subject_sha256": "A3D2E4E5AFA800BDD0E43F2D336B5806AB900C5A64054160626CB193C5596980",
+      "recommendation": "approved",
+      "independent_counter_reading": "第548章司马炎抗命与王林静候军规机会的主线清楚。退开、闭眼、古井不波、毫无缘由、不听号令及侍从条件六处都有主谓、成语复称或军规逻辑支持；‘古井’又由后文静水意象复证。",
+      "overreach_challenge": "没有把‘微不可查’等可成立作者字面现代化，也没有借‘毫无缘由’补写出手动机；修复限于机械损伤。"
+    },
+    {
+      "scope_id": "SU-000534",
+      "scope_subject_sha256": "587C3A3B4D4BC60A2285EECDFBEEFDB6F998D75850C39FAB6735FE6086667C3D",
+      "recommendation": "approved",
+      "independent_counter_reading": "第549章由辱骂触发军规，继而斩统队、镇冲阵、倒数逼散阵，五处修复分别受即时动作和全书稳定表达约束。‘发生的极快’虽不合现代编辑偏好，但属于原作可辨句法，当前补丁正确保留‘的’。",
+      "overreach_challenge": "复核未发现补丁提高杀伐程度、改写军规或把作者语法一律改成现代规范；修复边界合格。"
+    },
+    {
+      "scope_id": "SU-000535",
+      "scope_subject_sha256": "1A7EFD4B79C42C8F3AA7BFE3F3988DF966394289424F2649CC54031F7FF685B5",
+      "recommendation": "approved",
+      "independent_counter_reading": "第550章先收束军营立威，再切换姚惜雪探秘；唯一新增修复‘从根本上’恢复固定介词结构，并准确修饰王林所造的不败局面。",
+      "overreach_challenge": "补丁没有跨越换景，也没有增补姚惜雪动机、血魂丹信息或任何连接句。"
+    },
+    {
+      "scope_id": "SU-000536",
+      "scope_subject_sha256": "F216289DA1287F0049B561B1A79FF9717CE2CB368D07F2F150CC58756BB0CC06",
+      "recommendation": "unresolvable",
+      "independent_counter_reading": "第551章交易双方、仙玉条件与破阵生死对举可读；山顶、密语、诚如所说、麾下、破阵则生及‘她父亲’六处窄修都有性别、领属或条件内证。",
+      "overreach_challenge": "P0055只允许排他修正姚惜雪的性别代词；‘四粒极为珍贵’与‘血祖九死一生下获得’之间仍可有多种缺字和重组。正式issues.tsv中的U002仍为detected，且issue-scopes.tsv仅以unresolved-source-condition投影到本范围；六项确定修复仍由根级repair_issue_ids和本范围patch_ids留证。producer没有借已确定代词重写整句，unresolvable边界正确。"
+    },
+    {
+      "scope_id": "SU-000537",
+      "scope_subject_sha256": "3655240CD7B85288699F5D10F1E5B9548DC68B7D6542C287526E4D4BF20ABE7E",
+      "recommendation": "approved",
+      "independent_counter_reading": "第552章假丹交易、曹一斗辨伪与血祖排名互相扣合；报酬、姚惜雪姓名、此丹、她父亲及‘继……之后的第三人’五处均有明确回指。‘他父女二人’以血祖为中心指父女组合，原字面成立。",
+      "overreach_challenge": "补丁没有把血祖与姚惜雪合并为同一人，也没有擅改天运子、凌天候的排序；保留项阻止了按表面性别误修。"
+    },
+    {
+      "scope_id": "SU-000538",
+      "scope_subject_sha256": "8BC950A1AD6418F129ED0477534DF66F2B9DF92EA4D04CE069FF7AF6BB527F4F",
+      "recommendation": "unresolvable",
+      "independent_counter_reading": "第553章仙晶凝成、血阵传送及尊兽之路的空间顺序完整；鼓山处所、血符同物、四周范围、道路延伸和设法判断五处可由近邻排他恢复。",
+      "overreach_challenge": "P0038只能确定紫色覆盖地面，删‘一’、补‘片’或补‘层’均能成句；正式issues.tsv保持U003为detected，issue-scopes.tsv以unresolved-source-condition准确投影，五项已完成修复则继续由根级repair证据与patch_ids承载。任何单选都会发明底本字面；维持未决并未妨碍事件理解。"
+    },
+    {
+      "scope_id": "SU-000539",
+      "scope_subject_sha256": "26737B21AEEF584BA978C471AD04B6EC05C62A3D717E767B8D0BB0B995407941",
+      "recommendation": "approved",
+      "independent_counter_reading": "第554章生死意境、青霖自报、六笔金符与首层石像连续；从储物袋取物后‘多出一枚玉符’是唯一合乎动作数量的恢复。‘这石像成人型’可解释为成人形体类别，并非排他错字。",
+      "overreach_challenge": "仅修新增物件，不把‘成人型’按现代习惯强改为‘呈人形’，因而没有风格性越界。"
+    },
+    {
+      "scope_id": "SU-000540",
+      "scope_subject_sha256": "A2397FE119C800965294CDFDBAE77790AF25074B8142B0E46B2ECABE4D822082",
+      "recommendation": "unresolvable",
+      "independent_counter_reading": "第555章拆解石像、吸收二笔符文并续成三笔的技术链清楚；‘九百九十九组禁制’由同一禁幡数量与后续九千九百九十九目标锁定。‘却而代之’是本书稳定连接式，保留合理。",
+      "overreach_challenge": "P0004‘行走间，在其抬起右手’可删‘在’也可补时间连接词，证据不足以二选一。正式issues.tsv保持U004为detected，issue-scopes.tsv以unresolved-source-condition唯一投影；已确定的禁制数量修复仍在根级repair证据及patch_ids中。不得以现代顺句法越权补字。"
+    },
+    {
+      "scope_id": "SU-000541",
+      "scope_subject_sha256": "38AFD2A7E9036C516E6DF9CE5A91B7992945E7885DA256959A985F4918F293DD",
+      "recommendation": "approved",
+      "independent_counter_reading": "第556章从三笔金符成形至第十二层石门连续。黑气、石像中的三笔、血功介词、脸色补语及生命之忧五处均有近邻对象或固定结构支持；全文中‘三笔符文’多次出现是同一术式复称，不是重复误补。",
+      "overreach_challenge": "PATCH-M1-M2-XSR-081只命中原锚‘三个符文’并改为笔画计数，不改其他既有‘三笔符文’；‘略过王林’和‘摇摇在目’按作者稳定用法保留，未作审美现代化。"
+    }
+  ]
+}

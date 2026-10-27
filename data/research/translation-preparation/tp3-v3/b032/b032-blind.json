@@ -1,0 +1,265 @@
+{
+  "schema": "tp3-b032-blind/v1",
+  "status": "phase1_frozen_before_candidates",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "root_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "runtime_identity": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "public_rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "session_id": "private-call-1401d3166eba404f98",
+    "turn_context_ordinal": 637,
+    "turn_context_utc": "2026-10-03T00:38:42.319Z",
+    "turn_id": "private-call-6aed8fa370d9e55caf"
+  },
+  "fixed_ordinary_sources": [
+    993,
+    1008,
+    1024
+  ],
+  "actual_read_order": [
+    993,
+    1008,
+    1024
+  ],
+  "source_selection": "根任务在接触B032候选前固定；完整读所有正文，不因后来是否与候选重合换源。",
+  "inputs": [
+    {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "path": "docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  ],
+  "reading_rule_inherited": {
+    "path": "docs/research/translation-preparation/execution-adjustment-20261003.md",
+    "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52",
+    "scope": "沿用已读最新接收要求：必要身份、版本、完整显示与独立性；附属差异不追平。"
+  },
+  "candidate_contact": {
+    "B032_production_read": false,
+    "B032_logs_read": false,
+    "B032_candidates_read": false,
+    "root_integration_or_other_answers_read": false,
+    "first_candidate_contact_utc": null,
+    "prior_blind_observations_inherited": false
+  },
+  "frozen_at_utc": "2026-10-03T00:48:09Z",
+  "ordinary_observations": [
+    {
+      "id": "B032-O01",
+      "source": 993,
+      "anchors": [
+        "SU-000993-P0005",
+        "SU-000993-P0010",
+        "SU-000993-P0018",
+        "SU-000993-P0019",
+        "SU-000993-P0034",
+        "SU-000993-P0053"
+      ],
+      "facts": "暗处幽叹、浮风子惊呼“花仙”、王林把目光理解为警告及末尾“我已经警告过你”的发声分层。P0034四魂是残余分魂而非本体，是王林当场对话，不自动变为叙述者确认。",
+      "use_hypothesis": "若处理这些称名或告警，可用最小声源提示保留非言语动作与末尾言语的次序；普通查读已能看清，尚不据此单列准备候选。",
+      "limits": "只说本源表现的次序，不判断全书首次称名，也不补四魂完整身份/死亡史。"
+    },
+    {
+      "id": "B032-O02",
+      "source": 1008,
+      "anchors": [
+        "SU-001008-P0001",
+        "SU-001008-P0004",
+        "SU-001008-P0005",
+        "SU-001008-P0006",
+        "SU-001008-P0008",
+        "SU-001008-P0021",
+        "SU-001008-P0026",
+        "SU-001008-P0027",
+        "SU-001008-P0033",
+        "SU-001008-P0035",
+        "SU-001008-P0039",
+        "SU-001008-P0040",
+        "SU-001008-P0044",
+        "SU-001008-P0109",
+        "SU-001008-P0110"
+      ],
+      "facts": "开段六人为虚空子、美妇及四弟子。吸魔气的黑衣男子与其后司徒南分为不同切景；再转贝罗，P0040以后转瓶外魔雾中人。虚空子关于瓶中界来历用猜测、传闻、典籍记录等不同限定。叙述称朱雀之音，司徒南先说鸟音、小林子，后又骂修行受阻。",
+      "use_hypothesis": "多场同时闻声时，短声源/内外位置串接可能帮助保留各人的认识和口气，不把同样吸魔气的两人合并，也不把传闻全升级为客观史实。",
+      "limits": "不为黑衣男子追身份传记，不把本源未直称名字改成全书未知；用途未测。"
+    },
+    {
+      "id": "B032-O03",
+      "source": 1008,
+      "anchors": [
+        "SU-001008-P0055",
+        "SU-001008-P0056",
+        "SU-001008-P0057",
+        "SU-001008-P0058",
+        "SU-001008-P0059",
+        "SU-001008-P0061",
+        "SU-001008-P0062",
+        "SU-001008-P0063",
+        "SU-001008-P0064",
+        "SU-001008-P0065",
+        "SU-001008-P0066",
+        "SU-001008-P0089"
+      ],
+      "facts": "四圣宗古语分别说玄武最先、白虎最凶、青龙最强、朱雀最难，后文分别说明觉醒特点。外力朱雀觉醒历史无人最终成功，随后又说古神承受觉醒没有先例；王林正属外力觉醒的古神，至P0066已适应高温。P0089是“如同朱雀圣皇”。",
+      "use_hypothesis": "可能值得按觉醒段取用的最小条件束：保留古语不同维度及历史/无先例的限制，避免把王林判为必死或把如同圣皇改为正式称位。",
+      "limits": "不作四圣力量总排名、全宗史或未见后文的结果断言；不因本源事实正确便声称准备收益已证。"
+    },
+    {
+      "id": "B032-O04",
+      "source": 1008,
+      "anchors": [
+        "SU-001008-P0044",
+        "SU-001008-P0080",
+        "SU-001008-P0094",
+        "SU-001008-P0097",
+        "SU-001008-P0106",
+        "SU-001008-P0115",
+        "SU-001008-P0117",
+        "SU-001008-P0118"
+      ],
+      "facts": "瓶外魔雾中人派出魔影；P0097尚有一丝残存逃遁，P0106在火焰崩溃十三界后才彻底灭亡的是该魔影。九十九界内所有人感受崩溃之力，不等于九十九界已全毁；末段冲向最后一界，P0118仍为毁掉此界即可冲出瓶的条件。",
+      "use_hypothesis": "名称与动作结果的最小提示可能防止把魔影之死移给瓶外本人，或把波及全部世界/尚待最后突破写成完成破瓶。",
+      "limits": "只限定本源终点，不声称全书瓶从未破或本人存亡未知，不追瓶/魔影全史。"
+    },
+    {
+      "id": "B032-O05",
+      "source": 1024,
+      "anchors": [
+        "SU-001024-P0032",
+        "SU-001024-P0033",
+        "SU-001024-P0040",
+        "SU-001024-P0043",
+        "SU-001024-P0044",
+        "SU-001024-P0045",
+        "SU-001024-P0048",
+        "SU-001024-P0049",
+        "SU-001024-P0050",
+        "SU-001024-P0051",
+        "SU-001024-P0052"
+      ],
+      "facts": "P0040—P0045确认窥涅后期突破，P0044仍以似乎、若有足够元力写冲击大圆满；P0048说差了一些。标题“窥涅巅峰？”有问号，不能取代正文完成状态。P0049分身出肉身，本尊留坐；P0050外出者是分身，此后的王林指称与其施术衔接。",
+      "use_hypothesis": "阶段名与主体的局部对应可能帮助保留后期/大圆满的条件及本尊、分身的动作指向，适合在突破和分离处按锚点取用。",
+      "limits": "不预测下一源已达巅峰，不展开本尊/分身全史或完整境界排行。"
+    },
+    {
+      "id": "B032-O06",
+      "source": 1024,
+      "anchors": [
+        "SU-001024-P0014",
+        "SU-001024-P0017"
+      ],
+      "facts": "战争叙述P0014用朱雀圣皇，P0017原字用朱雀圣祖；这是一处实际异称。",
+      "use_hypothesis": "若该称名进入核查，先保原字并用这两锚点最小查证；当前只记普通观察，不由异字直接判两人或自动统一。",
+      "limits": "未核字形意图，不改源、正式表或补丁，不形成全宗身份史待办。"
+    }
+  ],
+  "new_candidates_selected": [],
+  "observations_status": "自然语言普通观察；事实、用途假设与限制分开。尚未与B032候选对照，不追数量，不将观察自动算新候选或已证实准备收益。",
+  "actual_display": {
+    "read_order": [
+      993,
+      1008,
+      1024
+    ],
+    "reads": [
+      {
+        "source": 993,
+        "actual_first": "SU-000993-P0001",
+        "actual_last": "SU-000993-P0053",
+        "paragraphs": 53,
+        "reader_reported_characters": 3114,
+        "actual_body_characters": 3114,
+        "body_characters_after_stripping_indentation": 3008,
+        "call_id": "call_uM0TO7vJSCO0719jksWyRDB4",
+        "call_ordinal": 649,
+        "call_utc": "2026-10-03T00:39:02.331Z",
+        "output_ordinal": 652,
+        "display_utc": "2026-10-03T00:39:02.829Z",
+        "public_output_chunk": "6047a3",
+        "full_consecutive_source_display": true,
+        "truncated": false
+      },
+      {
+        "source": 1008,
+        "actual_first": "SU-001008-P0001",
+        "actual_last": "SU-001008-P0118",
+        "paragraphs": 118,
+        "reader_reported_characters": 6411,
+        "actual_body_characters": 6411,
+        "body_characters_after_stripping_indentation": 6175,
+        "call_id": "call_7wsoN3L7zZ5TQeyDYQ3qLXp7",
+        "call_ordinal": 656,
+        "call_utc": "2026-10-03T00:39:36.341Z",
+        "output_ordinal": 659,
+        "display_utc": "2026-10-03T00:39:36.773Z",
+        "public_output_chunk": "d34d51",
+        "full_consecutive_source_display": true,
+        "truncated": false
+      },
+      {
+        "source": 1024,
+        "actual_first": "SU-001024-P0001",
+        "actual_last": "SU-001024-P0052",
+        "paragraphs": 52,
+        "reader_reported_characters": 3142,
+        "actual_body_characters": 3142,
+        "body_characters_after_stripping_indentation": 3038,
+        "call_id": "call_TzZJ5AVfMQdm7hzKu11rfE7v",
+        "call_ordinal": 667,
+        "call_utc": "2026-10-03T00:40:31.944Z",
+        "output_ordinal": 670,
+        "display_utc": "2026-10-03T00:40:32.446Z",
+        "public_output_chunk": "ab0a3f",
+        "full_consecutive_source_display": true,
+        "truncated": false
+      }
+    ],
+    "all_three_complete": true,
+    "scope": "own public-display mechanical self-check, not independent literary review"
+  },
+  "cost": {
+    "full_source_initial_display_calls": 3,
+    "additional_source_or_query_calls": 0,
+    "repeated_source_display_calls": 0,
+    "recovery_calls": 0,
+    "failed_source_calls": 0,
+    "actual_paragraphs": 223,
+    "actual_body_characters": 12667,
+    "character_definition": "实际显示源正文 Unicode 字符，含原有两格全角缩进，不含锚点、换行及工具包装。与reader报数一致；不另追历史附属统计。"
+  },
+  "self_check": {
+    "actual_public_output_parsed": true,
+    "all_three_entire_units_consecutive_and_complete": true,
+    "all_observation_anchors_in_actual_display": true,
+    "input_hashes_match_authorized_versions": true,
+    "true_task_model_effort_verified": true,
+    "fixed_read_order_verified": true,
+    "frozen_before_B032_candidate_contact": true,
+    "scope": "本任务必要显示/身份/版本/锚点自检；不冒称异人文学审查。"
+  },
+  "safe_stop": "冻结后停在候选接触前，等待根任务提供精确受审输入；施工、TP5、英语及新增代码/架构均未启动。"
+}

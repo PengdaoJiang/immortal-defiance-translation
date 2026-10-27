@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-03T10:01:55.384354+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-03T09:50:52.047967+00:00",
+      "prompt_path": ".\\data\\cli-construction\\20261003-resume-social-adjudication.txt",
+      "prompt_sha256": "af19c95b54af9ba6a2836bb583bcb7d1f4465ce3d3a58e56c270f950dcfa044c",
+      "task_id": "01a1012c-710c-72e2-8fe3-efebbfe8ef65",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\8aaf1547b825b104\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\resume-astra-20261003-a\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\resume-astra-20261003-a\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 1724571,
+          "cached_input_tokens": 1589760,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 14087,
+          "reasoning_output_tokens": 2040
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 3644,
+      "exit_code": 0,
+      "result_sha256": "ebce2c124a9c043342735bdf56dad1623055af5afcdd9bb5e1624a51b9cb6649",
+      "finished_at": "2026-10-03T10:01:55.383128+00:00",
+      "elapsed_seconds": 663.337
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

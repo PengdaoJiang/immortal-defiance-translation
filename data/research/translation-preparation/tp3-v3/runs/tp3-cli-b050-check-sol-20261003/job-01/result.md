@@ -1,0 +1,14 @@
+B050已核11项：10项继续作为实验候选，1项转普通查读。新增N01待异人核实；肝招式序号保留原字，校勘未定。
+
+**冻结后更正：** check.md/json的C09“对遁天预告”应改为“儒生王林看着遁天背影说出预告；念天记下，并在自身坐化之日印证”。原冻结文件未回改。
+
+[核查稿](./build/translation-preparation/tp3-cli-b050-check-sol-20261003/job-01/check.md)及[记录](./build/translation-preparation/tp3-cli-b050-check-sol-20261003/job-01/check.json)已保存。SHA256：
+
+```text
+blind.md   35F67F3A8DBC9EB6CDD88387F73DEF1B5B9CE9236C646CAFA0B17C903ED0D850
+blind.json 7D6F1B060BA4B37614F0DFF17E416A081674606772DD7A53F11C2913B9EBFE14
+check.md   72ECF5A57CCB4713D1B8848968266995521A568E67188A6AE015274B0F562AFD
+check.json 01F74FE394C0FCDA39BA2A0085A4CA7DB2773E5E3EC64A7FD01174E37687479D
+initial-coverage-audit.json
+946EFD8F283662B39CA98DB67E0E4A06CDA526BE7B3DE1583843CFF62C814AF7
+```

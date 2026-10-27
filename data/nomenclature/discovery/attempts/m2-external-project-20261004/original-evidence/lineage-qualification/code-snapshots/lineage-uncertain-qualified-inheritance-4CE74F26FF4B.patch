@@ -1,0 +1,32 @@
+diff --git a/scripts/novel_pipeline.py b/scripts/novel_pipeline.py
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -8574,6 +8574,6 @@
+                         "authorial-formation",
+                     }
+-                    and row["lineage"] != "uncertain"
++                    and (row["lineage"] != "uncertain" or inherited_claim)
+                     and source_metadata["tier"] in UPSTREAM_CHINESE_SOURCE_TIERS
+                     and source_metadata["authority_level"]
+                     in {"primary", "scholarly", "institutional"}
+@@ -8972,8 +8972,19 @@
+     if external_route:
+         origins_by_id = {row["claim_id"]: row for row in tables["chinese-origins"]}
++        inherited_claim_ids = {
++            claim_id
++            for membership in external_screening["inherited_membership"].values()
++            for claim_id in membership.get("claim_ids", [])
++        }
+         for group in external_screening["groups"]:
+             for key in group["required_claim_ids"]:
+                 claim = origins_by_id[key]
+                 source = research_source_metadata.get(claim["source_id"], {})
+-                if claim["lineage"] == "uncertain" or source.get("tier") not in UPSTREAM_CHINESE_SOURCE_TIERS or source.get("authority_level") not in {"primary", "scholarly", "institutional"} or source.get("language", "").split("-", 1)[0] not in {"zh", "sa", "pi", "multilingual"}:
++                if (
++                    (claim["lineage"] == "uncertain" and key not in inherited_claim_ids)
++                    or source.get("tier") not in UPSTREAM_CHINESE_SOURCE_TIERS
++                    or source.get("authority_level") not in {"primary", "scholarly", "institutional"}
++                    or source.get("language", "").split("-", 1)[0]
++                    not in {"zh", "sa", "pi", "multilingual"}
++                ):
+                     errors.append(f"{key}: required external evidence is not a qualified Chinese cultural source")

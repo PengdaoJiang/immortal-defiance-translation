@@ -1,0 +1,68 @@
+{
+  "artifact_type": "read-only scoped QA",
+  "producer_task_id": "01a1168c-5a6a-7ef1-81a9-b9bac646f783",
+  "read_only": true,
+  "tests_run": false,
+  "accepted": false,
+  "checks": [
+    {
+      "check": "own identity uses first host thread.started",
+      "passed": true,
+      "observed": "01a1168c-5a6a-7ef1-81a9-b9bac646f783"
+    },
+    {
+      "check": "P handoff hash",
+      "passed": true,
+      "observed": "36C80EBC4919E4DB71E10C3559979F9261821B8C20BC4377614C5EE8ECAAE2F7"
+    },
+    {
+      "check": "C handoff hash",
+      "passed": true,
+      "observed": "CDFF356ED267959E44E4CF642D8038C786CED6D377F3C5A0B133CCA564E842E2"
+    },
+    {
+      "check": "locked critical hash",
+      "passed": true,
+      "observed": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0"
+    },
+    {
+      "check": "locked immutable baseline hash",
+      "passed": true,
+      "observed": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "check": "directly read source paragraphs reconcile",
+      "passed": true,
+      "paragraph_count": 20,
+      "mismatches": 0
+    },
+    {
+      "check": "full patch anchor matches baseline and critical",
+      "passed": true,
+      "baseline_source_line": 43243,
+      "critical_physical_line": 43244,
+      "expected_line_sha256": "5BC808D519C4C0122F23A5A478BF6DD8C3113F067B7D02C0A2BB7610CACD8FDC"
+    },
+    {
+      "check": "patch is one-character narrow replacement",
+      "passed": true,
+      "old": "　　想起仙逆内那怨婴，王林的心便一阵绞痛。",
+      "new": "　　想起天逆内那怨婴，王林的心便一阵绞痛。"
+    },
+    {
+      "check": "existing item endpoints present",
+      "passed": true,
+      "items": [
+        "NOM-000001 title",
+        "NOM-000091 owner ENT-0006",
+        "NOM-000676 owner ENT-0267"
+      ]
+    },
+    {
+      "check": "outside-job acceptance artifacts remain unmodified by this P",
+      "passed": true,
+      "note": "No source, patch ledger, formal table, M2 snapshot, projection, receipt, prior P/C, or old lock was written."
+    }
+  ],
+  "scope": "Identity, locked input hashes, exact source anchors, selected use endpoints and output boundaries only; no literary chain acceptance."
+}

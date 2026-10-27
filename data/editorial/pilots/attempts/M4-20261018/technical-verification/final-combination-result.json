@@ -1,0 +1,865 @@
+{
+  "identity": "/root/m3_final_delivery_verification_sol",
+  "scope": "Actual final six receipts and two installed controls, standard narrow combination QA; not total M4/build acceptance.",
+  "inherited_safe_precheck": {
+    "path": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+    "sha256": "EF5AEB4DE197F0C2126D1E5ED6D982942AC95208D2448FA7CEC06621D9771CF9",
+    "historical_path_mappings": [
+      {
+        "historical_formal_path": "data/editorial/pilot-approval.json",
+        "historical_sha256": "E5E27EC5A62CC5357829A22537811ABF5979148424505FA52F2C5D1AF160B270",
+        "preserved_path": "data/editorial/history/pilot-declared-matrix-20261018.json",
+        "pass": true
+      },
+      {
+        "historical_formal_path": "docs/editorial/translation-style-guide.md",
+        "historical_sha256": "0FF930DA15EEC068CD6A677CA741475A3DF07F6F3FE3AE9DF32AC67C23D48B1B",
+        "preserved_path": "data/editorial/history/m4-before-restart-20261018/translation-style-guide.md",
+        "pass": true
+      },
+      {
+        "historical_formal_path": "docs/editorial/taste-profile.md",
+        "historical_sha256": "A06D7D3C4B4A36161B1D2A220B9F7DE5FB89FE1FC03B42462A3A8E6BB380F2BD",
+        "preserved_path": "data/editorial/history/m4-before-restart-20261018/taste-profile.md",
+        "pass": true
+      }
+    ]
+  },
+  "new_style_CA_copy_checks": [
+    {
+      "source": "build/native-construction/m4-bilingual-counter-20261018/style-counter-review.md",
+      "archive": "data/editorial/pilots/attempts/M4-20261018/style-counter-review.md",
+      "sha256": "38ABAA7A3BC3539CB3FE7D88A5F49D08765FFE5AF6F3CDAAA02E224E795E79F8",
+      "pass": true
+    },
+    {
+      "source": "build/native-construction/m4-bilingual-counter-20261018/style-counter-input-locks.json",
+      "archive": "data/editorial/pilots/attempts/M4-20261018/style-counter-input-locks.json",
+      "sha256": "B1ACC6E05E1488B63F3817BFD944C2B9510DE0DE24ED5A9831E0347A4610D019",
+      "pass": true
+    },
+    {
+      "source": "build/native-construction/m4-bilingual-counter-20261018/style-counter-output-locks.json",
+      "archive": "data/editorial/pilots/attempts/M4-20261018/style-counter-output-locks.json",
+      "sha256": "72A7D57DD72FA9F07A81B849FD811D9992FF47DAF8D7AE9D1C5AAC56355A026F",
+      "pass": true
+    },
+    {
+      "source": "build/native-construction/m4-final-adjudicator-20261018/style-adjudication.md",
+      "archive": "data/editorial/pilots/attempts/M4-20261018/style-adjudication.md",
+      "sha256": "6455DF5DDD9DD6235E7E8880504E41479E9B3D8E1747EDF4863190B6F5F443D6",
+      "pass": true
+    },
+    {
+      "source": "build/native-construction/m4-final-adjudicator-20261018/style-adjudication-input-locks.json",
+      "archive": "data/editorial/pilots/attempts/M4-20261018/style-adjudication-input-locks.json",
+      "sha256": "8E61E153B2B45232799211E3CB3BEB8DE5BCC40F506D95B5F4813ECE6D0DB74E",
+      "pass": true
+    },
+    {
+      "source": "build/native-construction/m4-final-adjudicator-20261018/style-pending-reading.md",
+      "archive": "data/editorial/pilots/attempts/M4-20261018/style-pending-reading.md",
+      "sha256": "5141B16C27D67136FEE163A534B4D760814A2B3465F44B569E230E42082F326B",
+      "pass": true
+    },
+    {
+      "source": "build/native-construction/m4-final-adjudicator-20261018/style-adjudication-output-locks.json",
+      "archive": "data/editorial/pilots/attempts/M4-20261018/style-adjudication-output-locks.json",
+      "sha256": "B14E85B5430AC15AF094766D99379648B7BB71BBCC4C8EA8BF1B08364A0B7C56",
+      "pass": true
+    }
+  ],
+  "new_style_CA_inputs": {
+    "style-counter-input-locks.json": [
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-freeze-candidate.json",
+        "sha256": "DE2E5A312F9F7A8E964B309F6770B58806ACE7975555B60371CDEFF558E3374A",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-producer.md",
+        "sha256": "126B6D5F6503E0372EE5F1B527EAB8EDE816F25ADAACC6305BD8E051FF5A332B",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-input-locks.json",
+        "sha256": "378090D51AD42C2BF892B1A932F082BCEFD531AA2B78B6EBA4FC049CF615F5D1",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-output-locks.json",
+        "sha256": "57AB74B95454AB7765DD3CC395CF5696B0E2D0BD03DE5FF3DDD70DB99D61EC2E",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilot-approval.json",
+        "sha256": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/nomenclature/manifest.json",
+        "sha256": "4C25394932D77FC8B7D347E90F90E63ED7EE96E4B7E0A118ED03458DE5D8AEB9",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/termbase/corpus-manifest.json",
+        "sha256": "6F0F66319A5177453D072795E1ACF0AB33FA527BE33806F4E3132027FB71ED3B",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "docs/editorial/translation-style-guide.md",
+        "sha256": "65207270EF97D15AB23AB07C844AD6CE8982BF1A2368AF3AA5B01A11A695F81C",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "docs/editorial/taste-profile.md",
+        "sha256": "0C7885293C984B3591359429A453401BB3321A97587487C11E40FAA48220F01A",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "docs/research/translation-preparation/tp5-outcome-20261018.md",
+        "sha256": "CAFB43ED222C7F3187C48C4CE898A64370A305AFFDE019ADFDE67928FD4F348B",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/pilot-candidate.json",
+        "sha256": "F7FEB0D16F64F54AC13D74072FD9E115F6F1F308E91392B34E289B131D0C4C72",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/pilot-producer.md",
+        "sha256": "E41C92580B8613F9A445CB6E942E8DFEB1DBEF02251186E8EAD168736FB5BF9E",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/pilot-input-locks.json",
+        "sha256": "E5BB67CB460235198AB1CF6CA309FFA8B3CB1224AF5B98735C5BE5124C8F00AF",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/producer-output-locks.json",
+        "sha256": "33E5F0FA029AEB41F192C6DD6013D33FE1EE83D1ED2DD3E699C65D54E3109FAE",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/draft-reasoning.md",
+        "sha256": "D9292F0E1537AE9D31F7CFA7D0112B721E242956CE10492C728624A8DA95E82F",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/draft-all-reasoning.md",
+        "sha256": "DC9AB3C14F64A69456B0ECA45A3561799A575277BBF070323C4D35167C057CCD",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/counter-disposition.md",
+        "sha256": "861B8F13DBB4D3BDF3A63E181362D36246D3E983E09CC2F51DEC2AAC6E9F863C",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/pilot-counter-review.md",
+        "sha256": "B6A6B5308E8AB853D327C9C5D3ABAA5934815AD3A74DCF590D7B52862CE8C136",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/pilot-counter-input-locks.json",
+        "sha256": "4E7BD11831CCE9FD6B60494FCD716E40B180C57BDB5EDB8FBC6914BB4E1C60B3",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/pilot-counter-output-locks.json",
+        "sha256": "3B744FA52B962EC1C792377B34EB071048EBB55FE3329A6B784C1AC7B1644FE2",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/pilot-adjudication.md",
+        "sha256": "BF2DC994043C08B9526E44B0183C7232753DE4AC3EC376E39868BE2AF6F985E0",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/pilot-adjudication-input-locks.json",
+        "sha256": "30BBD9E21C63B314A61D6890A13DF852B94D447AF15C4D7E698A94DBFD5A44FC",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/pilot-adjudication-output-locks.json",
+        "sha256": "2DBC092E2C76C63686C84512C5FA18D83F81EB9D86CC9E1B24D0715E006EB30A",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/root-m4-final-install-20261018/accepted-pilot-preflight.json",
+        "sha256": "BE3C2BF45303696163FF6E7A09A32E22A715D8C769349F6425031F8379CB3BF7",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "schemas/style-freeze.schema.json",
+        "sha256": "FBC1F9D1FBE79A7C393DA0DB2072503746EF4C0E093215F931B38FA93F4953E4",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/governance/schema.md",
+        "sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "scripts/novel_pipeline.py",
+        "sha256": "2526FE92FD5F579853DB60B540CE0DCE04670D93724D5871C09F9BC05D8796A1",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/m4-bilingual-counter-20261018/comparison.md",
+        "sha256": "B610B7802EC7B2D38EA0993C5A4C555B5D09072B02E6BD9BFF5375FBCB182045",
+        "expected": "B610B7802EC7B2D38EA0993C5A4C555B5D09072B02E6BD9BFF5375FBCB182045",
+        "mode": "new-byte-check",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/m4-bilingual-counter-20261018/comparison-locks.json",
+        "sha256": "C30076687891BC879D06F741C8BC2F67B38FBC8A12B77471CAB3F1CE32B79BBE",
+        "expected": "C30076687891BC879D06F741C8BC2F67B38FBC8A12B77471CAB3F1CE32B79BBE",
+        "mode": "new-byte-check",
+        "pass": true
+      }
+    ],
+    "style-adjudication-input-locks.json": [
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-freeze-candidate.json",
+        "sha256": "DE2E5A312F9F7A8E964B309F6770B58806ACE7975555B60371CDEFF558E3374A",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-producer.md",
+        "sha256": "126B6D5F6503E0372EE5F1B527EAB8EDE816F25ADAACC6305BD8E051FF5A332B",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-input-locks.json",
+        "sha256": "378090D51AD42C2BF892B1A932F082BCEFD531AA2B78B6EBA4FC049CF615F5D1",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-output-locks.json",
+        "sha256": "57AB74B95454AB7765DD3CC395CF5696B0E2D0BD03DE5FF3DDD70DB99D61EC2E",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-counter-review.md",
+        "sha256": "38ABAA7A3BC3539CB3FE7D88A5F49D08765FFE5AF6F3CDAAA02E224E795E79F8",
+        "expected": "38ABAA7A3BC3539CB3FE7D88A5F49D08765FFE5AF6F3CDAAA02E224E795E79F8",
+        "mode": "new-byte-check",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-counter-input-locks.json",
+        "sha256": "B1ACC6E05E1488B63F3817BFD944C2B9510DE0DE24ED5A9831E0347A4610D019",
+        "expected": "B1ACC6E05E1488B63F3817BFD944C2B9510DE0DE24ED5A9831E0347A4610D019",
+        "mode": "new-byte-check",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilots/attempts/M4-20261018/style-counter-output-locks.json",
+        "sha256": "72A7D57DD72FA9F07A81B849FD811D9992FF47DAF8D7AE9D1C5AAC56355A026F",
+        "expected": "72A7D57DD72FA9F07A81B849FD811D9992FF47DAF8D7AE9D1C5AAC56355A026F",
+        "mode": "new-byte-check",
+        "pass": true
+      },
+      {
+        "path": "data/editorial/pilot-approval.json",
+        "sha256": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/nomenclature/manifest.json",
+        "sha256": "4C25394932D77FC8B7D347E90F90E63ED7EE96E4B7E0A118ED03458DE5D8AEB9",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/termbase/corpus-manifest.json",
+        "sha256": "6F0F66319A5177453D072795E1ACF0AB33FA527BE33806F4E3132027FB71ED3B",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "docs/editorial/translation-style-guide.md",
+        "sha256": "65207270EF97D15AB23AB07C844AD6CE8982BF1A2368AF3AA5B01A11A695F81C",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "docs/editorial/taste-profile.md",
+        "sha256": "0C7885293C984B3591359429A453401BB3321A97587487C11E40FAA48220F01A",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "docs/research/translation-preparation/tp5-outcome-20261018.md",
+        "sha256": "CAFB43ED222C7F3187C48C4CE898A64370A305AFFDE019ADFDE67928FD4F348B",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/root-m4-final-install-20261018/accepted-pilot-preflight.json",
+        "sha256": "BE3C2BF45303696163FF6E7A09A32E22A715D8C769349F6425031F8379CB3BF7",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "schemas/style-freeze.schema.json",
+        "sha256": "FBC1F9D1FBE79A7C393DA0DB2072503746EF4C0E093215F931B38FA93F4953E4",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "data/governance/schema.md",
+        "sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/m4-collection-producer-20261018/style-producer-draft.md",
+        "sha256": "5B0274552A576FE449DE54EA4F105B01E7C295DD4A3F72C7F8DFC8EFDDA6E79B",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/m4-final-adjudicator-20261018/style-pending-reading.md",
+        "sha256": "5141B16C27D67136FEE163A534B4D760814A2B3465F44B569E230E42082F326B",
+        "expected": "5141B16C27D67136FEE163A534B4D760814A2B3465F44B569E230E42082F326B",
+        "mode": "new-byte-check",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/m4-final-adjudicator-20261018/pilot-adjudication.md",
+        "sha256": "BF2DC994043C08B9526E44B0183C7232753DE4AC3EC376E39868BE2AF6F985E0",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/m4-final-adjudicator-20261018/pilot-adjudication-input-locks.json",
+        "sha256": "30BBD9E21C63B314A61D6890A13DF852B94D447AF15C4D7E698A94DBFD5A44FC",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/m4-final-adjudicator-20261018/pilot-adjudication-output-locks.json",
+        "sha256": "2DBC092E2C76C63686C84512C5FA18D83F81EB9D86CC9E1B24D0715E006EB30A",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck-input-locks.json",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/m4-final-adjudicator-20261018/prereading-scope.md",
+        "sha256": "3382BCEE3094315D60D6CABC1877F19118DC2ED074C9C5290168F789ED2F4BE7",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      },
+      {
+        "path": "build/native-construction/m4-final-adjudicator-20261018/pending-p-reading.md",
+        "sha256": "20DD66A294967CF0773C4D7527B977D6B3FFFB1393AC567FAE9C1F045FE785B6",
+        "mode": "inherited",
+        "proof": "build/native-construction/m4-final-technical-verification-20261018/final-combination-precheck.json",
+        "pass": true
+      }
+    ]
+  },
+  "metadata_only_promotions": {
+    "pilot": {
+      "delta_paths": [
+        "/adjudication_receipt_id",
+        "/dossier_path",
+        "/producer_receipt_id",
+        "/review_receipt_id",
+        "/samples/0/status",
+        "/samples/1/status",
+        "/samples/2/status",
+        "/samples/3/status",
+        "/samples/4/status",
+        "/samples/5/status",
+        "/samples/6/status",
+        "/status",
+        "/updated_at"
+      ],
+      "metadata_only": true,
+      "governed_equal": true,
+      "subject": "5C9CAACE96C9D36DAA8A3FC000682302233F762FD7E1F68C00F60A622FE5AAB8"
+    },
+    "style": {
+      "delta_paths": [
+        "/adjudication_receipt_id",
+        "/dossier_path",
+        "/producer_receipt_id",
+        "/review_receipt_id",
+        "/status",
+        "/updated_at"
+      ],
+      "metadata_only": true,
+      "governed_equal": true,
+      "subject": "137F2FBF4215ED1A108BC99DE3E005B7C824AAA7B1E2C56718DBF3B9B14806C6"
+    }
+  },
+  "five_raw_bindings": [
+    {
+      "field": "pilot_approval_sha256",
+      "path": "data/editorial/pilot-approval.json",
+      "sha256": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+      "pass": true
+    },
+    {
+      "field": "nomenclature_manifest_sha256",
+      "path": "data/nomenclature/manifest.json",
+      "sha256": "4C25394932D77FC8B7D347E90F90E63ED7EE96E4B7E0A118ED03458DE5D8AEB9",
+      "pass": true
+    },
+    {
+      "field": "termbase_manifest_sha256",
+      "path": "data/termbase/corpus-manifest.json",
+      "sha256": "6F0F66319A5177453D072795E1ACF0AB33FA527BE33806F4E3132027FB71ED3B",
+      "pass": true
+    },
+    {
+      "field": "style_guide_sha256",
+      "path": "docs/editorial/translation-style-guide.md",
+      "sha256": "65207270EF97D15AB23AB07C844AD6CE8982BF1A2368AF3AA5B01A11A695F81C",
+      "pass": true
+    },
+    {
+      "field": "taste_profile_sha256",
+      "path": "docs/editorial/taste-profile.md",
+      "sha256": "0C7885293C984B3591359429A453401BB3321A97587487C11E40FAA48220F01A",
+      "pass": true
+    }
+  ],
+  "guide_taste_TP5_copies": [
+    {
+      "source": "data/editorial/pilots/attempts/M4-20261018/translation-style-guide.candidate.md",
+      "installed": "docs/editorial/translation-style-guide.md",
+      "sha256": "65207270EF97D15AB23AB07C844AD6CE8982BF1A2368AF3AA5B01A11A695F81C",
+      "pass": true
+    },
+    {
+      "source": "data/editorial/pilots/attempts/M4-20261018/taste-profile.candidate.md",
+      "installed": "docs/editorial/taste-profile.md",
+      "sha256": "0C7885293C984B3591359429A453401BB3321A97587487C11E40FAA48220F01A",
+      "pass": true
+    },
+    {
+      "source": "data/editorial/pilots/attempts/M4-20261018/tp5-outcome.md",
+      "installed": "docs/research/translation-preparation/tp5-outcome-20261018.md",
+      "sha256": "CAFB43ED222C7F3187C48C4CE898A64370A305AFFDE019ADFDE67928FD4F348B",
+      "pass": true
+    }
+  ],
+  "two_receipt_chains": [
+    {
+      "scope": "PROJECT-M4-PILOT",
+      "rows": [
+        {
+          "receipt_id": "RCP-20261018-7301",
+          "task_id": "/root/m3_final_combination_astra",
+          "role": "producer",
+          "stage": "M4",
+          "scope_id": "PROJECT-M4-PILOT",
+          "input_sha256": "E5BB67CB460235198AB1CF6CA309FFA8B3CB1224AF5B98735C5BE5124C8F00AF",
+          "output_path": "data/editorial/pilots/attempts/M4-20261018/pilot-producer.md",
+          "output_sha256": "E41C92580B8613F9A445CB6E942E8DFEB1DBEF02251186E8EAD168736FB5BF9E",
+          "review_of_receipt_id": "",
+          "context_policy": "full-context",
+          "status": "completed",
+          "created_at": "2026-10-18T05:21:11Z",
+          "notes": "Actual collection producer confirmed the complete seven-sample 49-paragraph payload, precise style inputs and bounded TP5 disposition; independent C/A and formal M4 QA remain separate."
+        },
+        {
+          "receipt_id": "RCP-20261018-7302",
+          "task_id": "/root/m4_bilingual_counter_astra",
+          "role": "counter-reviewer",
+          "stage": "M4",
+          "scope_id": "PROJECT-M4-PILOT",
+          "input_sha256": "E41C92580B8613F9A445CB6E942E8DFEB1DBEF02251186E8EAD168736FB5BF9E",
+          "output_path": "data/editorial/pilots/attempts/M4-20261018/pilot-counter-review.md",
+          "output_sha256": "B6A6B5308E8AB853D327C9C5D3ABAA5934815AD3A74DCF590D7B52862CE8C136",
+          "review_of_receipt_id": "RCP-20261018-7301",
+          "context_policy": "isolated-context",
+          "status": "completed",
+          "created_at": "2026-10-18T05:33:38Z",
+          "notes": "Actual complete seven-sample bilingual counter-review of locked P, including current naming uses and bounded TP5 disposition; recommends unchanged acceptance to independent A, not self-acceptance."
+        },
+        {
+          "receipt_id": "RCP-20261018-7303",
+          "task_id": "/root/m3_final_places_wanglin_a_20261018",
+          "role": "adjudicator",
+          "stage": "M4",
+          "scope_id": "PROJECT-M4-PILOT",
+          "input_sha256": "B6A6B5308E8AB853D327C9C5D3ABAA5934815AD3A74DCF590D7B52862CE8C136",
+          "output_path": "data/editorial/pilots/attempts/M4-20261018/pilot-adjudication.md",
+          "output_sha256": "BF2DC994043C08B9526E44B0183C7232753DE4AC3EC376E39868BE2AF6F985E0",
+          "review_of_receipt_id": "RCP-20261018-7302",
+          "context_policy": "full-context",
+          "status": "accepted",
+          "created_at": "2026-10-18T05:41:05Z",
+          "notes": "Actual final adjudicator accepts all seven samples and three bounded TP5 comparisons after complete locked P/C review; no mandatory rework or upstream blocker. Style acceptance and final M4 registration remain separate."
+        }
+      ],
+      "subject": "5C9CAACE96C9D36DAA8A3FC000682302233F762FD7E1F68C00F60A622FE5AAB8",
+      "checks": {
+        "distinct_three_task_ids": true,
+        "exact_role_scope_context_status": true,
+        "P_input_exact_manifest": true,
+        "C_P_link": true,
+        "A_C_link": true,
+        "control_receipts_and_P_path": true
+      },
+      "dossiers": [
+        {
+          "receipt_id": "RCP-20261018-7301",
+          "hash_match": true,
+          "subject_match": true
+        },
+        {
+          "receipt_id": "RCP-20261018-7302",
+          "hash_match": true,
+          "subject_match": true
+        },
+        {
+          "receipt_id": "RCP-20261018-7303",
+          "hash_match": true,
+          "subject_match": true
+        }
+      ]
+    },
+    {
+      "scope": "PROJECT-M4-STYLE",
+      "rows": [
+        {
+          "receipt_id": "RCP-20261018-7311",
+          "task_id": "/root/m3_final_combination_astra",
+          "role": "producer",
+          "stage": "M4",
+          "scope_id": "PROJECT-M4-STYLE",
+          "input_sha256": "378090D51AD42C2BF892B1A932F082BCEFD531AA2B78B6EBA4FC049CF615F5D1",
+          "output_path": "data/editorial/pilots/attempts/M4-20261018/style-producer.md",
+          "output_sha256": "126B6D5F6503E0372EE5F1B527EAB8EDE816F25ADAACC6305BD8E051FF5A332B",
+          "review_of_receipt_id": "",
+          "context_policy": "full-context",
+          "status": "completed",
+          "created_at": "2026-10-18T05:47:23Z",
+          "notes": "Actual style producer freezes exact guide/taste adoption and current five raw dependencies after reading the accepted complete pilot chain; independent style C/A remain separate."
+        },
+        {
+          "receipt_id": "RCP-20261018-7312",
+          "task_id": "/root/m4_bilingual_counter_astra",
+          "role": "counter-reviewer",
+          "stage": "M4",
+          "scope_id": "PROJECT-M4-STYLE",
+          "input_sha256": "126B6D5F6503E0372EE5F1B527EAB8EDE816F25ADAACC6305BD8E051FF5A332B",
+          "output_path": "data/editorial/pilots/attempts/M4-20261018/style-counter-review.md",
+          "output_sha256": "38ABAA7A3BC3539CB3FE7D88A5F49D08765FFE5AF6F3CDAAA02E224E795E79F8",
+          "review_of_receipt_id": "RCP-20261018-7311",
+          "context_policy": "full-context",
+          "status": "completed",
+          "created_at": "2026-10-18T05:52:38Z",
+          "notes": "Actual independent style counter-review of the complete locked P and five raw bindings, inheriting unchanged firsthand pilot reading; recommends unchanged adoption without substituting for final A."
+        },
+        {
+          "receipt_id": "RCP-20261018-7313",
+          "task_id": "/root/m3_final_places_wanglin_a_20261018",
+          "role": "adjudicator",
+          "stage": "M4",
+          "scope_id": "PROJECT-M4-STYLE",
+          "input_sha256": "38ABAA7A3BC3539CB3FE7D88A5F49D08765FFE5AF6F3CDAAA02E224E795E79F8",
+          "output_path": "data/editorial/pilots/attempts/M4-20261018/style-adjudication.md",
+          "output_sha256": "6455DF5DDD9DD6235E7E8880504E41479E9B3D8E1747EDF4863190B6F5F443D6",
+          "review_of_receipt_id": "RCP-20261018-7312",
+          "context_policy": "full-context",
+          "status": "accepted",
+          "created_at": "2026-10-18T05:59:17Z",
+          "notes": "Actual final style adjudicator explicitly accepts all seven review conclusions, exact guide/taste, five raw dependencies and complete notes; no mandatory rework or current-scope unresolved matter."
+        }
+      ],
+      "subject": "137F2FBF4215ED1A108BC99DE3E005B7C824AAA7B1E2C56718DBF3B9B14806C6",
+      "checks": {
+        "distinct_three_task_ids": true,
+        "exact_role_scope_context_status": true,
+        "P_input_exact_manifest": true,
+        "C_P_link": true,
+        "A_C_link": true,
+        "control_receipts_and_P_path": true
+      },
+      "dossiers": [
+        {
+          "receipt_id": "RCP-20261018-7311",
+          "hash_match": true,
+          "subject_match": true
+        },
+        {
+          "receipt_id": "RCP-20261018-7312",
+          "hash_match": true,
+          "subject_match": true
+        },
+        {
+          "receipt_id": "RCP-20261018-7313",
+          "hash_match": true,
+          "subject_match": true
+        }
+      ]
+    }
+  ],
+  "M4_gate_lock_update_plan": {
+    "pilot_translation_approved": {
+      "current_decision": false,
+      "path_set_matches": true,
+      "entries": [
+        {
+          "path": "data/editorial/pilot-approval.json",
+          "old_sha256": "85831030E5F19A05D9AFAB61C1275FA8D4093D5ED45C0BE24B11BEFBF196B772",
+          "required_current_sha256": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+          "update_needed": true
+        },
+        {
+          "path": "schemas/pilot-approval.schema.json",
+          "old_sha256": "3E6CFA648AC50DABBE20A41B4242CBE02B67723F8E4048D323D18DE3DAB3D80D",
+          "required_current_sha256": "DA5FF11875FF92D0C9D5705DDC1BADC304DB4E2D989BD7EF72B947498138EEB0",
+          "update_needed": true
+        }
+      ]
+    },
+    "style_guide_frozen": {
+      "current_decision": false,
+      "path_set_matches": true,
+      "entries": [
+        {
+          "path": "data/editorial/style-freeze.json",
+          "old_sha256": "422409E084122D71D61E23104608FB30BC4FD78CC9913500E3C4276DD15ABF3C",
+          "required_current_sha256": "693B7C92869313488B1B415434BCC38FA9FC7BB6CAFCF6A55BD04DA28DA1BC80",
+          "update_needed": true
+        },
+        {
+          "path": "docs/editorial/translation-style-guide.md",
+          "old_sha256": "01988A79F701C202DECD41AB2BD4F4C4D6596D2D1DC218E2C9B1C714FF8ECEC5",
+          "required_current_sha256": "65207270EF97D15AB23AB07C844AD6CE8982BF1A2368AF3AA5B01A11A695F81C",
+          "update_needed": true
+        },
+        {
+          "path": "docs/editorial/taste-profile.md",
+          "old_sha256": "97FD63C364191D705D94C8999FF87B9CAAF8CBFB9D136C00EA2B5EFC81748B7C",
+          "required_current_sha256": "0C7885293C984B3591359429A453401BB3321A97587487C11E40FAA48220F01A",
+          "update_needed": true
+        },
+        {
+          "path": "schemas/style-freeze.schema.json",
+          "old_sha256": "FBC1F9D1FBE79A7C393DA0DB2072503746EF4C0E093215F931B38FA93F4953E4",
+          "required_current_sha256": "FBC1F9D1FBE79A7C393DA0DB2072503746EF4C0E093215F931B38FA93F4953E4",
+          "update_needed": false
+        }
+      ]
+    }
+  },
+  "stage_path": "build/staging/editorial/m4-consolidated-receipts-20261018.tsv",
+  "stage_sha256": "C0CA55E4837A16765F56986DDDDA47F4C69C73B3AABD9F5E1460C39BF2625042",
+  "official_registry_before_sha256": "23283E984E3E74F6D0773BF7E8C2C5E264D84FDCB17D54240FAEBA8D8A82D9FF",
+  "standard_errors": [],
+  "standard_functions_executed": [
+    "_prepare_task_receipt_merge",
+    "_temporary_receipt_registry",
+    "_temporary_receipt_registry (resume using preserved merge)",
+    "_current_corpus_for_assembly",
+    "validate_pilot_approval",
+    "validate_style_freeze"
+  ],
+  "started_at": "2026-10-18T06:06:03.665157+00:00",
+  "input_drift_before": [],
+  "receipt_merge": {
+    "candidate_count": 6,
+    "candidate_receipt_ids": [
+      "RCP-20261018-7301",
+      "RCP-20261018-7302",
+      "RCP-20261018-7303",
+      "RCP-20261018-7311",
+      "RCP-20261018-7312",
+      "RCP-20261018-7313"
+    ],
+    "official_sha256": "23283E984E3E74F6D0773BF7E8C2C5E264D84FDCB17D54240FAEBA8D8A82D9FF",
+    "seconds": 6.099227500031702,
+    "temporary_path": ".\\build\\staging\\m4-sol-final-combo-gm14nmnz.tsv",
+    "preserved_path": "build/native-construction/m4-final-technical-verification-20261018/final-combination-receipts-merged.tsv",
+    "merged_sha256": "BD351A6B65189A4A4894EAEA2FC52B55F189F9096E5D9600A6EEFDD1B1F5699A",
+    "official_rows": 3563,
+    "temporary_rows": 3569,
+    "resumed_temporary_path": ".\\build\\staging\\m4-sol-final-combo-resumed-3ahe6s52.tsv"
+  },
+  "temporary_registry_removed": true,
+  "official_registry_after_sha256": "23283E984E3E74F6D0773BF7E8C2C5E264D84FDCB17D54240FAEBA8D8A82D9FF",
+  "official_registry_unchanged": true,
+  "input_drift_after": [],
+  "local_execution_interruptions": [
+    {
+      "phase": "inline runner entry-authorization lookup, before corpus or pilot/style validators",
+      "exception": {
+        "type": "KeyError",
+        "message": "'decisions'",
+        "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 40, in <module>\nKeyError: 'decisions'\n"
+      },
+      "resolution": "Use the actual gate.editorial_decisions.english_naming_system_approved key; reuse the preserved completed receipt merge without rerunning it.",
+      "input_changes": false
+    }
+  ],
+  "entry_authorized": true,
+  "corpus": {
+    "critical_sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+    "source_line_count": 126983,
+    "record_count": 126984,
+    "seconds": 9.367749000026379
+  },
+  "pilot_report": {
+    "valid": true,
+    "status": "approved",
+    "has_work": true,
+    "complete": true,
+    "sample_count": 7,
+    "target_segment_count": 49,
+    "approved_categories": [
+      "classical-ritual",
+      "combat-spatial",
+      "cultivation-exposition",
+      "dialogue",
+      "name-types",
+      "normal-narrative",
+      "poetic-philosophical"
+    ],
+    "required_categories": [
+      "normal-narrative",
+      "combat-spatial",
+      "cultivation-exposition",
+      "poetic-philosophical",
+      "classical-ritual",
+      "dialogue",
+      "name-types"
+    ],
+    "producer_receipt_present": true,
+    "review_receipt_present": true,
+    "adjudication_receipt_present": true,
+    "receipt_chain_accepted": true,
+    "errors": []
+  },
+  "pilot_seconds": 6.006346500013024,
+  "style_report": {
+    "valid": true,
+    "status": "frozen",
+    "has_work": true,
+    "complete": true,
+    "producer_receipt_present": true,
+    "review_receipt_present": true,
+    "adjudication_receipt_present": true,
+    "receipt_chain_accepted": true,
+    "errors": []
+  },
+  "style_seconds": 6.234359199996106,
+  "resumed_temporary_registry_removed": true,
+  "finished_at": "2026-10-18T06:07:05.685132+00:00",
+  "final_standard_narrow_QA_pass": true,
+  "additional_archive_alias": {
+    "source": "build/native-construction/root-m4-final-install-20261018/accepted-pilot-preflight.json",
+    "archive": "data/editorial/pilots/attempts/M4-20261018/inputs/accepted-pilot-preflight.json",
+    "sha256": "BE3C2BF45303696163FF6E7A09A32E22A715D8C769349F6425031F8379CB3BF7",
+    "pass": true,
+    "meaning": "Byte-preserving archive alias only; original input manifests remain unchanged."
+  },
+  "final_checks": {
+    "standard_final_combo": true,
+    "new_style_CA_copies": true,
+    "new_style_CA_declared_inputs": true,
+    "metadata_only_control_promotions": true,
+    "five_raw_bindings": true,
+    "guide_taste_TP5_installed_bytes": true,
+    "six_receipt_identity_version_subject_links": true,
+    "only_exact_two_M4_lock_path_sets": true,
+    "official_registry_unchanged": true,
+    "no_locked_input_drift": true,
+    "additional_archive_alias": true
+  },
+  "final_verification_pass": true,
+  "input_count": 49,
+  "final_boundaries": [
+    "No literary re-adjudication or reopening of accepted M1-M3/TP5.",
+    "No official receipt append, gate update, control edit, code edit, assemble, full build or nomenclature QA.",
+    "Only actual final M4 pilot/style combination narrow QA and exact incremental archive/binding checks; total M4 acceptance awaits the main task standard registration/gate/build.",
+    "Prior valid frozen TP5 and earlier archive checks are inherited with their exact scopes; not rerun."
+  ],
+  "frozen_at": "2026-10-18T06:07:46.343443+00:00"
+}

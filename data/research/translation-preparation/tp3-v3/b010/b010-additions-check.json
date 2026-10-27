@@ -1,0 +1,61 @@
+{
+  "schema": "tp3-v3-bounded-cross-batch-addendum-check-v1",
+  "batch_id": "B010",
+  "addendum_candidate_ids": ["B010-C05", "B010-C06"],
+  "checker_task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "independent_checker_task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+  "frozen_at_utc": "2026-10-02T20:13:07Z",
+  "state": "frozen",
+  "context_disclosure": [
+    "同一检查线程已做B001、B002、B003、B005、B007、B009核查及B011盲读；本补核不是全新上下文。",
+    "B011先行盲稿在本补核前已冻结，保持不变；未读取B011生产稿或根任务观察。"
+  ],
+  "inputs": {
+    "docs/research/translation-preparation/tp3-b010-check.md": "47A5C92BF2E8DDBD7A8EA7E2A626EB2EB785ECC4B7F5ED7A32539118EB23B1F5",
+    "data/research/translation-preparation/tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "reviewed_report_scope": {
+    "intended_sections": ["### B010-C05", "### B010-C06"],
+    "source_report_sha256_verified": true,
+    "scope_deviation": "提取器只在下一个三级标题停止，实际还输出并读到后续‘## 展空／展白与其他未选观察’及其后至文件末尾。该部分越出授权范围；未用于本补核判断、扩查或增项。根任务已即时知悉并同意继续。"
+  },
+  "source_read": {
+    "method": "source_read.py --paragraph；Python -B；每次显示一个完整指定段。",
+    "c05_ranges": [
+      {"unit_id":"SU-000290","paragraph_ranges":[[38,41]],"calls":4,"paragraphs":4,"characters":214},
+      {"unit_id":"SU-000294","paragraph_ranges":[[43,43]],"calls":1,"paragraphs":1,"characters":128},
+      {"unit_id":"SU-000311","paragraph_ranges":[[48,55],[65,65]],"calls":9,"paragraphs":9,"characters":398},
+      {"unit_id":"SU-000313","paragraph_ranges":[[49,52]],"calls":4,"paragraphs":4,"characters":233},
+      {"unit_id":"SU-000315","paragraph_ranges":[[51,53]],"calls":3,"paragraphs":3,"characters":218},
+      {"unit_id":"SU-000316","paragraph_ranges":[[13,21]],"calls":9,"paragraphs":9,"characters":305}
+    ],
+    "c06_ranges": [
+      {"unit_id":"SU-000304","paragraph_ranges":[[47,47],[52,67]],"calls":17,"paragraphs":17,"characters":898},
+      {"unit_id":"SU-000305","paragraph_ranges":[[5,18],[55,56]],"calls":16,"paragraphs":16,"characters":960}
+    ],
+    "totals": {"c05_calls":30,"c06_calls":33,"source_read_invocations":63,"paragraphs":63,"characters":3354,"full_book_queries":0,"truncated_outputs":0,"recovery_calls":0},
+    "metadata_anchor_validation": {"all_requested_paragraphs_present":true,"all_character_counts_match_registry":true},
+    "budget_note": "本补核成本单独记录，不计入B011先行抽查预算。"
+  },
+  "dispositions": [
+    {
+      "id":"B010-C05",
+      "disposition":"retain_narrow",
+      "judgment":"保留王林自称曾牛、叱虎族属猜测与真实同名族人的区分，以及315—316由王林自报王林到展白喊曾牛、云天宗群体得知两名相连的局部顺序。311-P0065仅属他人关于父名的说法；不建完整化名史。"
+    },
+    {
+      "id":"B010-C06",
+      "disposition":"retain_narrow",
+      "judgment":"保留304中孙泰公开声称第四魂并威胁、王林心里不确定而当面作势，以及305-P0018孙泰离开后私下承认四魂确存且未成熟的时点和说话者。没有据此确认公开威胁的所有能力或扩写完整魂魄机制。"
+    }
+  ],
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b010-additions-check.md",
+    "report_sha256": "C380ED567125457A4ED8BD944FAA1D0984A224138B14957D42531D94F8D15C2B",
+    "record_path": "build/translation-preparation/tp3-v3/b010-additions-check.json",
+    "record_sha256": null
+  }
+}

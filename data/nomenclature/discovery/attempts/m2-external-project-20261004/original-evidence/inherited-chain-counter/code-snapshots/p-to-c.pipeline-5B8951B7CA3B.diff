@@ -1,0 +1,439 @@
+diff --git a/./build/cli-construction/resume-m2-inherited-chain-decouple-20261004-c/job-01/candidate/scripts/novel_pipeline.py "b/.\\candidate\\scripts\\novel_pipeline.py"
+index 3a06e09..56cd1af 100644
+--- a/./build/cli-construction/resume-m2-inherited-chain-decouple-20261004-c/job-01/candidate/scripts/novel_pipeline.py
++++ "b/.\\candidate\\scripts\\novel_pipeline.py"
+@@ -7158,7 +7158,7 @@ def _m2_external_inherited_member_projection(
+         row["name_analysis_id"]: {key: row[key] for key in NOMENCLATURE_TABLE_SCHEMAS["name-analysis"]}
+         for row in tables["name-analysis"]
+     }
+-    selected_claims = [claims[key] for key in sorted(member["claim_ids"])]
++    selected_claims = [claims[key] for key in sorted(member["claim_ids"])] + member["external_claims"]
+     source_ids = sorted({row["source_id"] for row in selected_claims})
+     selected_sources = [
+         {key: source_metadata[source_id][key] for key in RESEARCH_SOURCE_HEADER}
+@@ -7166,7 +7166,7 @@ def _m2_external_inherited_member_projection(
+     ]
+     return {
+         "item_id": member["item_id"],
+-        "input_ids": [f"item:{member['item_id']}"],
++        "input_ids": sorted(member["input_ids"]),
+         "claim_ids": sorted(member["claim_ids"]),
+         "claims": selected_claims,
+         "source_ids": source_ids,
+@@ -7175,6 +7175,7 @@ def _m2_external_inherited_member_projection(
+         "name_analysis": [names[key] for key in sorted(member["name_analysis_ids"])],
+         "local_anchors": sorted(member["local_anchors"], key=lambda row: (row["anchor"], row["sha256"])),
+         "adjudication_excerpt": member["adjudication_excerpt"],
++        "reviewed_scope": member["reviewed_scope"],
+         "in_book_interpretation": group.get("in_book_interpretation", ""),
+         "limits": group.get("limits", ""),
+         "later_translation_guidance": group.get("later_translation_guidance", ""),
+@@ -7189,15 +7190,18 @@ def _validate_m2_external_inherited_chain(
+     source_metadata: dict[str, dict[str, str]],
+     evidence_refs: set[tuple[str, str]],
+     group_anchors: dict[str, str],
++    input_anchors: dict[str, str] | None = None,
++    receipts: dict[str, Any] | None = None,
+ ) -> tuple[dict[str, dict[str, Any]], list[str]]:
+     errors: list[str] = []
+     memberships: dict[str, dict[str, Any]] = {}
+     gid = group.get("group_id", "unknown group")
+     chain = group.get("inherited_chain")
+     chain_keys = {"schema_version", "producer", "counter_review", "adjudication", "members"}
+-    if not isinstance(chain, dict) or set(chain) != chain_keys or chain.get("schema_version") != 1:
++    if (not isinstance(chain, dict) or set(chain) - {"attachments"} != chain_keys
++            or chain.get("schema_version") != 2):
+         return memberships, [f"{gid}: inherited chain keys/version mismatch"]
+-    if group.get("mode") not in {"reuse", "new-research"} or not group.get("required_claim_ids"):
++    if group.get("mode") not in {"reuse", "new-research"}:
+         errors.append(f"{gid}: inherited chain is only valid for adopted external claims")
+ 
+     specs = (
+@@ -7236,6 +7240,22 @@ def _validate_m2_external_inherited_chain(
+ 
+     if len(task_ids) != 3 or len(set(task_ids)) != 3:
+         errors.append(f"{gid}: inherited P/C/A require three distinct task_id values")
++    # Existing receipts retain their real lifecycle. Omitting a receipt ID in
++    # the new projection cannot revive an originally rejected/stale chain.
++    for role, value in role_values.items():
++        ref = value["artifact"]
++        for row in (receipts or {}).get("by_id", {}).values():
++            if row.get("output_path") != ref["path"] and row.get("output_sha256") != ref["sha256"]:
++                continue
++            expected_role = "counter-reviewer" if role == "counter_review" else ("adjudicator" if role == "adjudication" else role)
++            expected_status = "accepted" if role == "adjudication" else "completed"
++            if (row.get("task_id") != value["task_id"] or row.get("output_sha256") != ref["sha256"]
++                    or row.get("stage") != "M2" or row.get("role") != expected_role
++                    or row.get("status") != expected_status):
++                errors.append(f"{gid}: referenced inherited {role} receipt is failed, stale or mismatched")
++            predecessor = {"counter_review": "producer", "adjudication": "counter_review"}.get(role)
++            if predecessor and row.get("input_sha256") != role_hashes.get(predecessor):
++                errors.append(f"{gid}: registered inherited receipt does not lock its actual predecessor")
+     producer_hash = role_hashes.get("producer")
+     review_hash = role_hashes.get("counter_review")
+     producer_task = role_values.get("producer", {}).get("task_id", "")
+@@ -7264,18 +7284,48 @@ def _validate_m2_external_inherited_chain(
+     producer_text = role_text.get("producer", "")
+     review_text = role_text.get("counter_review", "")
+     adjudication_text = role_text.get("adjudication", "")
+-    if producer_hash and producer_hash not in review_text.upper():
++    if producer_hash and not re.search(r"(?<![A-F0-9])" + producer_hash + r"(?![A-F0-9])", review_text.upper()):
+         errors.append(f"{gid}: counter-review output does not cite the producer output hash")
+-    if review_hash and (
+-        review_hash not in adjudication_text.upper()
+-        or (producer_hash and producer_hash not in adjudication_text.upper())
+-    ):
+-        errors.append(f"{gid}: adjudication output does not cite the locked P/C outputs")
++    if review_hash and not re.search(r"(?<![A-F0-9])" + review_hash + r"(?![A-F0-9])", adjudication_text.upper()):
++        errors.append(f"{gid}: adjudication output does not cite the locked C output")
+     if producer_task and producer_task not in review_text:
+         errors.append(f"{gid}: counter-review does not identify the producer task")
+     if any(task and task not in adjudication_text for task in (producer_task, review_task, adjudicator_task)):
+         errors.append(f"{gid}: adjudication does not identify all three task identities")
+ 
++    # Old C may lock a member table rather than repeat it. These are original
++    # attachments, never a future projection signed on behalf of an old task.
++    locked_texts = {
++        (value["artifact"]["path"], value["artifact"]["sha256"]): role_text[role]
++        for role, value in role_values.items()
++    }
++    scope_refs = {
++        (role_values[role]["artifact"]["path"], role_values[role]["artifact"]["sha256"])
++        for role in ("producer", "counter_review") if role in role_values
++    }
++    attachments = chain.get("attachments", [])
++    if not isinstance(attachments, list):
++        return {}, errors + [f"{gid}: inherited attachments must be an array"]
++    for attachment in attachments:
++        try:
++            if not isinstance(attachment, dict) or set(attachment) != {"artifact", "locked_by"}:
++                raise PipelineError("attachment keys mismatch")
++            ref, parent = attachment["artifact"], attachment["locked_by"]
++            if not isinstance(parent, dict) or set(parent) != {"path", "sha256"}:
++                raise PipelineError("attachment parent keys mismatch")
++            parent_key = (parent["path"], parent["sha256"])
++            path = _m2_locked_reference(ref)
++            key = (ref["path"], ref["sha256"])
++            if key in locked_texts or key not in evidence_refs or parent_key not in locked_texts:
++                raise PipelineError("attachment is duplicate, undeclared or lacks a locked predecessor")
++            if not re.search(r"(?<![A-F0-9])" + ref["sha256"] + r"(?![A-F0-9])", locked_texts[parent_key].upper()):
++                raise PipelineError("attachment hash is absent from its original predecessor")
++            locked_texts[key] = path.read_text(encoding="utf-8")
++            if parent_key in scope_refs:
++                scope_refs.add(key)
++        except (PipelineError, OSError, UnicodeError, KeyError, TypeError) as exc:
++            errors.append(f"{gid}: invalid inherited attachment: {exc}")
++
+     if not isinstance(chain.get("members"), list) or not chain["members"]:
+         errors.append(f"{gid}: inherited chain members must be a nonempty array")
+         return memberships, errors
+@@ -7291,25 +7341,61 @@ def _validate_m2_external_inherited_chain(
+         member_keys = {
+             "item_id", "claim_ids", "source_ids", "name_analysis_ids",
+             "local_anchors", "adjudication_excerpt", "projection_sha256",
++            "input_ids", "external_claims", "reviewed_scope",
+         }
+         if not isinstance(member, dict) or set(member) != member_keys:
+             errors.append(f"{gid}: inherited member structure differs")
+             continue
+         item_id = member["item_id"]
+-        if not isinstance(item_id, str) or item_id not in item_owners or item_id in member_ids:
++        ids = member["input_ids"]
++        if (not isinstance(ids, list) or not ids
++                or any(not isinstance(key, str) or key not in group.get("input_ids", []) or key in member_input_ids for key in ids)
++                or len(ids) != len(set(ids))):
++            errors.append(f"{gid}: inherited input membership differs or is duplicated")
++            continue
++        if not isinstance(item_id, str) or (item_id and (item_id not in item_owners or item_id in member_ids)):
+             errors.append(f"{gid}: inherited member item is unknown or duplicated")
+             continue
+-        member_ids.add(item_id)
++        if item_id:
++            member_ids.add(item_id)
++        if ((item_id and any(key.startswith("item:") and key != f"item:{item_id}" for key in ids))
++                or (not item_id and any(not re.fullmatch(r"TP-[0-9]{3}", key) for key in ids))):
++            errors.append(f"{gid}: inherited member cannot redirect inventory inputs or invent TP IDs")
+         item_claim_ids = sorted(
+             key for key in group_claim_ids if claims_by_id.get(key, {}).get("item_id") == item_id
+         )
+-        if member["claim_ids"] != item_claim_ids or not item_claim_ids:
++        if member["claim_ids"] != item_claim_ids or (item_id and not item_claim_ids):
+             errors.append(f"{gid}/{item_id}: inherited claim membership differs from required claims")
+-        item_name_ids = sorted(row["name_analysis_id"] for row in names_by_item[item_id])
++        item_name_ids = sorted(row["name_analysis_id"] for row in names_by_item[item_id]
++                               if row["status"] in {"reviewed", "approved"})
+         if member["name_analysis_ids"] != item_name_ids:
+             errors.append(f"{gid}/{item_id}: inherited name-analysis membership differs")
++        external_claims = member["external_claims"]
++        tp_claim_keys = {"claim_type", "lineage", "claim_text", "source_id", "locator",
++                         "evidence_excerpt_or_fact", "accessed_at", "notes"}
++        if (not isinstance(external_claims, list) or (item_id and external_claims)
++                or (not item_id and not external_claims)
++                or any(not isinstance(row, dict) or set(row) != tp_claim_keys
++                       or any(not isinstance(value, str) for value in row.values()) for row in external_claims)):
++            errors.append(f"{gid}: inherited TP external claims have invalid structure")
++            continue
++        for claim in external_claims:
++            source = source_metadata.get(claim["source_id"], {})
++            if (claim["claim_type"] not in {"form", "historical-sense", "established-sense", "allusion", "name-structure", "authorial-formation"}
++                    or claim["lineage"] not in NOMENCLATURE_ORIGIN_LINEAGES or claim["lineage"] == "uncertain"
++                    or any(not claim[key].strip() for key in tp_claim_keys - {"notes"})
++                    or source.get("tier") not in UPSTREAM_CHINESE_SOURCE_TIERS
++                    or source.get("authority_level") not in {"primary", "scholarly", "institutional"}
++                    or source.get("language", "").split("-", 1)[0] not in {"zh", "sa", "pi", "multilingual"}):
++                errors.append(f"{gid}: TP external evidence is not a qualified Chinese cultural claim/source")
++            try:
++                datetime.strptime(claim["accessed_at"], "%Y-%m-%d")
++            except ValueError:
++                errors.append(f"{gid}: TP external claim accessed_at must be YYYY-MM-DD")
++            if any(host in source.get("locator", "").lower() for host in ("webnovel.com", "wuxiaworld.com", "novelupdates.com", "qidian.com", "zongheng.com", "17k.com", "jjwxc.net")):
++                errors.append(f"{gid}: excluded novel translation/platform source")
+         expected_source_ids = sorted({
+-            claims_by_id[key]["source_id"] for key in item_claim_ids if key in claims_by_id
++            row["source_id"] for row in [claims_by_id[key] for key in item_claim_ids] + external_claims
+         })
+         if member["source_ids"] != expected_source_ids or not expected_source_ids:
+             errors.append(f"{gid}/{item_id}: inherited source membership differs from current claims")
+@@ -7327,32 +7413,59 @@ def _validate_m2_external_inherited_chain(
+                 errors.append(f"{gid}/{item_id}: inherited member anchor differs from the screened anchor")
+                 continue
+             anchor_ids.add(lock["anchor"])
+-        if item_owners[item_id].get("context_anchor") not in anchor_ids:
++        if item_id and item_owners[item_id].get("context_anchor") not in anchor_ids:
+             errors.append(f"{gid}/{item_id}: inherited member omits the item's current context anchor")
++        for key in ids:
++            if key.startswith("TP-") and input_anchors is not None and input_anchors.get(key) not in anchor_ids:
++                errors.append(f"{gid}/{key}: inherited member omits the TP input's current anchor")
+         excerpt = member.get("adjudication_excerpt")
+         if not isinstance(excerpt, str) or not excerpt or excerpt not in adjudication_text:
+             errors.append(f"{gid}/{item_id}: member disposition is not locatable in the locked A output")
+-        for artifact_text in (producer_text, review_text, adjudication_text):
+-            if item_id not in artifact_text:
+-                errors.append(f"{gid}/{item_id}: inherited member is outside the original P/C/A scope")
++        # A can adopt all of a locked C with explicit differences. Locate the
++        # member in the actual reviewed section/table; do not make A reprint C
++        # or infer semantic equivalence from claim-text substrings.
++        try:
++            scope = member["reviewed_scope"]
++            if not isinstance(scope, dict) or set(scope) != {"artifact", "start_line", "end_line", "sha256"}:
++                raise PipelineError("reviewed scope keys mismatch")
++            ref = scope["artifact"]
++            if not isinstance(ref, dict) or set(ref) != {"path", "sha256"}:
++                raise PipelineError("reviewed scope artifact keys mismatch")
++            key = (ref["path"], ref["sha256"])
++            if key not in scope_refs:
++                raise PipelineError("member scope is outside the original reviewed chain")
++            lines = locked_texts[key].splitlines(keepends=True)
++            first, last = scope["start_line"], scope["end_line"]
++            if type(first) is not int or type(last) is not int or not 1 <= first <= last <= len(lines):
++                raise PipelineError("reviewed scope line range is invalid")
++            selected = "".join(lines[first - 1:last])
++            if sha256_text(selected) != scope["sha256"]:
++                raise PipelineError("reviewed scope text hash has drifted")
++            for token in ([item_id] if item_id else []) + [key for key in ids if key.startswith("TP-")]:
++                if not re.search(r"(?<![A-Za-z0-9_-])" + re.escape(token) + r"(?![A-Za-z0-9_-])", selected):
++                    raise PipelineError("member is absent from the exact reviewed scope")
++        except (PipelineError, KeyError, TypeError) as exc:
++            errors.append(f"{gid}/{item_id}: {exc}")
+         for claim_id in item_claim_ids:
+             claim = claims_by_id[claim_id]
+             if claim["status"] != "supported":
+                 errors.append(f"{gid}/{claim_id}: inherited claim is not currently supported")
+-            if claim["claim_text"] not in (excerpt or ""):
+-                errors.append(f"{gid}/{claim_id}: current claim text is absent from its adjudicated excerpt")
+             member_claim_ids.add(claim_id)
+         for source_id in expected_source_ids:
+             source = source_metadata.get(source_id)
+             if source is None:
+                 errors.append(f"{gid}/{item_id}: inherited source metadata is missing for {source_id}")
+-            elif source.get("locator") and source["locator"] not in (
+-                producer_text + review_text + adjudication_text
+-            ):
+-                errors.append(f"{gid}/{item_id}: inherited source locator is outside the original P/C/A evidence")
+-        for anchor in anchor_ids:
+-            if anchor.split("#", 1)[0] not in adjudication_text:
+-                errors.append(f"{gid}/{item_id}: local anchor is outside the locked A output")
++            else:
++                locator = source.get("locator", "")
++                # A registry may identify a collection root (e.g. the MOE
++                # dictionary). In that case an actual page URL beneath that
++                # slash-terminated root locates the source. It does not prove
++                # the claim: exact claim locators/meaning remain PROJECT work.
++                suffix = r"[^\s\])`<>]*" if locator.endswith("/") else ""
++                if not locator or not re.search(
++                    re.escape(locator) + suffix + r"(?=$|[\s\])`<>，。；.])", "\n".join(locked_texts.values())
++                ):
++                    errors.append(f"{gid}/{item_id}: inherited source locator is outside the original P/C/A evidence")
+         projection_hash = member.get("projection_sha256")
+         if not isinstance(projection_hash, str) or not re.fullmatch(r"[A-F0-9]{64}", projection_hash):
+             errors.append(f"{gid}/{item_id}: inherited current projection hash is invalid")
+@@ -7365,8 +7478,8 @@ def _validate_m2_external_inherited_chain(
+                     errors.append(f"{gid}/{item_id}: inherited claim/source/limit projection has drifted")
+             except (KeyError, TypeError) as exc:
+                 errors.append(f"{gid}/{item_id}: inherited projection cannot be computed: {exc}")
+-        member_input_ids.add(f"item:{item_id}")
+-        memberships[item_id] = {
++        member_input_ids.update(ids)
++        memberships[item_id or ids[0]] = {
+             "group_id": gid,
+             "claim_ids": item_claim_ids,
+             "name_analysis_ids": item_name_ids,
+@@ -7428,13 +7541,14 @@ def validate_m2_external_screening(manifest: dict[str, Any], critical_sha256: st
+                                     item_owners: dict[str, dict[str, str]],
+                                     tables: dict[str, list[dict[str, str]]],
+                                     context_anchors: dict[str, str],
+-                                    research_sources_path: Path | None = None) -> dict[str, Any]:
++                                    research_sources_path: Path | None = None,
++                                    receipts: dict[str, Any] | None = None) -> dict[str, Any]:
+     """Check dispositions and links, never infer literary need from spelling."""
+     errors: list[str] = []
+     result: dict[str, Any] = {"valid": False, "complete": False, "input_total": 0,
+         "disposed_inputs": 0, "external_required_inputs": 0, "external_satisfied_inputs": 0,
+         "required_item_ids": set(), "covered_item_ids": set(), "groups": [], "identity_review_group_ids": [],
+-        "inherited_item_ids": [], "inherited_membership": {},
++        "inherited_item_ids": [], "inherited_membership": {}, "inherited_group_ids": [],
+         "input_census_sha256": None, "screening_sha256": None, "prior_snapshot": None, "errors": errors}
+     try:
+         path = _m2_locked_reference(manifest.get("screening_evidence"))
+@@ -7569,7 +7683,7 @@ def validate_m2_external_screening(manifest: dict[str, Any], critical_sha256: st
+                 if item_owners[key]["source_status"] == "source-question":
+                     raise PipelineError(f"{gid}: unresolved meaning/source conflict blocks acceptance")
+             if mode in {"reuse", "new-research"}:
+-                if not targets:
++                if not targets and not ("inherited_chain" in group and all(inputs[key].get("tp") for key in ids)):
+                     raise PipelineError(f"{gid}: known required external research is incomplete")
+                 for claim_id in claims:
+                     claim = origins[claim_id]
+@@ -7593,9 +7707,15 @@ def validate_m2_external_screening(manifest: dict[str, Any], critical_sha256: st
+                         if isinstance(ref, dict) and set(ref) == {"path", "sha256"}
+                     },
+                     group_anchors=anchors,
++                    input_anchors={key: value["anchor"] for key, value in inputs.items() if value.get("tp")},
++                    receipts=receipts,
+                 )
+                 errors.extend(inherited_errors)
++                if not inherited_errors:
++                    result["inherited_group_ids"].append(gid)
+                 for item_id, membership in inherited.items():
++                    if item_id not in item_owners:
++                        continue  # TP-only guidance is governed by the group, not a NOM dossier.
+                     if item_id in inherited_membership:
+                         errors.append(f"{gid}/{item_id}: item is assigned to multiple inherited chains")
+                     inherited_membership[item_id] = membership
+@@ -7643,7 +7763,12 @@ def validate_m2_external_project_artifacts(report: dict[str, Any], receipts: dic
+         screening = report["external_screening"]
+         group_records = {g["group_id"]: g for g in screening["groups"]}
+         groups = {gid: canonical_payload_sha256(g) for gid, g in group_records.items()}
+-        required = set(screening["identity_review_group_ids"])
++        # For inherited groups these records review the exact current projection
++        # against old P/C/A, not a new round of source/novel research. They must
++        # still bind every positive member; an omitted review is not approval.
++        required = {gid for gid, g in group_records.items()
++                    if g["mode"] in {"reuse", "new-research"} or g.get("identity_change")}
++        required.update(screening["identity_review_group_ids"])
+         checked: dict[str, set[str]] = {}
+         for art, field, disposition in ((review,"group_reviews","pass"),(adjudication,"group_adjudications","accepted")):
+             judgments = art[field]
+@@ -8056,15 +8181,25 @@ def validate_nomenclature(
+         screening_anchors.update({f"{u.source_unit_id}#heading": u.heading_critical for u in corpus.units})
+         external_screening = validate_m2_external_screening(manifest, critical_sha256,
+             item_owners=item_owners, tables=tables, context_anchors=screening_anchors,
+-            research_sources_path=effective_research_sources_path)
++            research_sources_path=effective_research_sources_path, receipts=receipts)
+         errors.extend(external_screening["errors"])
+         inherited_item_ids = set(external_screening["inherited_item_ids"])
+         n1_required_item_ids = set(external_screening["required_item_ids"]) - inherited_item_ids
+         all_m2_batches = m2_n1_research_batches(item_owners, tables["dossiers"])
++        referenced_paths = {ref["path"] for group in external_screening["groups"] for ref in group["evidence"]}
++        referenced_m2_batches = {
++            row["research_batch_id"] for row in tables["dossiers"] if row["stage"] == "M2" and (
++                row["dossier_path"] in referenced_paths or any(
++                    receipts["by_id"].get(row[field], {}).get("output_path") in referenced_paths
++                    for field in ("producer_receipt_id", "review_receipt_id", "adjudication_receipt_id")))
++        }
+         relevant_m2_batches = [
+             batch for batch in all_m2_batches
+-            if set(batch["item_ids"]) & n1_required_item_ids
++            if set(batch["item_ids"]) & n1_required_item_ids or batch["batch_id"] in referenced_m2_batches
+         ]
++        for row in tables["dossiers"]:
++            if row["stage"] == "M2" and row["research_batch_id"] in referenced_m2_batches and row["status"] != "accepted":
++                errors.append(f"{row['dossier_id']}: referenced historical M2 chain is not accepted")
+         relevant_m2_batch_items = {
+             item_id for batch in relevant_m2_batches for item_id in batch["item_ids"]
+         }
+@@ -8072,6 +8207,14 @@ def validate_nomenclature(
+             row for row in tables["dossiers"]
+             if row["stage"] != "M2" or row["item_id"] in relevant_m2_batch_items
+         ]
++        external_screening["historical_m2_dossiers_not_adopted"] = [
++            {key: row[key] for key in ("dossier_id", "item_id", "research_batch_id", "dossier_path", "status")}
++            for row in tables["dossiers"] if row["stage"] == "M2" and row not in dossier_rows_for_validation
++        ]
++        required_claim_ids_v2 = {key for group in external_screening["groups"] for key in group["required_claim_ids"]}
++        external_screening["historical_claim_receipts_not_revalidated"] = [
++            row["claim_id"] for row in tables["chinese-origins"] if row["claim_id"] not in required_claim_ids_v2
++        ]
+     else:
+         inherited_item_ids = set()
+         n1_required_item_ids = set()
+@@ -8679,13 +8822,14 @@ def validate_nomenclature(
+                 and item_membership.get("inherited")
+                 and row["claim_id"] in item_membership.get("claim_ids", [])
+             )
++            current_claim_receipt = not external_route or row["claim_id"] in required_claim_ids_v2
+             for field_name in (
+                 "claim_text",
+                 "source_id",
+                 "locator",
+                 "evidence_excerpt_or_fact",
+                 "accessed_at",
+-                *(() if inherited_claim else ("evidence_receipt_id",)),
++                *(() if inherited_claim or not current_claim_receipt else ("evidence_receipt_id",)),
+             ):
+                 if not row[field_name].strip():
+                     errors.append(f"{prefix}: supported claim requires {field_name}")
+@@ -8694,7 +8838,7 @@ def validate_nomenclature(
+                     receipts, row["evidence_receipt_id"].strip(), item_membership, role="producer"
+                 ):
+                     errors.append(f"{prefix}: evidence receipt is not the inherited producer output")
+-            elif row["evidence_receipt_id"].strip():
++            elif current_claim_receipt and row["evidence_receipt_id"].strip():
+                 membership = item_membership
+                 expected_batch_id = membership.get("batch_id", "") if membership else ("PROJECT" if external_route and row["claim_type"] == "novel-sense" else "")
+                 for message in validate_task_receipt_role(
+@@ -9139,19 +9283,28 @@ def validate_nomenclature(
+                     errors.append(f"{key}: excluded novel translation/platform source")
+             for item_id in group["item_ids"]:
+                 if item_owners[item_id]["kind"] in NOMENCLATURE_NAME_KINDS:
+-                    analyses = [row for row in tables["name-analysis"] if row["item_id"] == item_id]
++                    analyses = [row for row in tables["name-analysis"] if row["item_id"] == item_id and row["status"] != "superseded"]
+                     if len(analyses) != 1:
+                         errors.append(f"{item_id}: M2 v2 requires the inherited/established Chinese name structure before M3")
+     required_external_complete = False
+     if external_route:
+-        required_external_complete = bool(external_screening["complete"] and all(
++        required_external_complete = bool(external_screening["valid"] and external_screening["complete"] and all(
+             accepted_chinese_dossiers[key] == 1 and (supported_upstream_origins[key] >= 1 or key in dossier_no_upstream_items)
+             for key in external_screening["required_item_ids"]))
+         chinese_rows_complete = bool(active_items) and external_screening["complete"] and required_external_complete
+-        external_screening["external_satisfied_inputs"] = sum(len(g["input_ids"]) for g in external_screening["groups"]
+-            if g["mode"] in {"reuse", "new-research"} and (
+-                all(accepted_chinese_dossiers[origins_by_id[c]["item_id"]] == 1 and supported_upstream_origins[origins_by_id[c]["item_id"]] >= 1 for c in g["required_claim_ids"])
+-                if g["required_claim_ids"] else all(accepted_chinese_dossiers[key] == 1 and key in dossier_no_upstream_items for key in g["item_ids"])))
++        for group in external_screening["groups"]:
++            if group["mode"] not in {"reuse", "new-research"}:
++                continue
++            if group["group_id"] in external_screening["inherited_group_ids"]:
++                satisfied = True
++            elif group["required_claim_ids"]:
++                satisfied = all(accepted_chinese_dossiers[origins_by_id[key]["item_id"]] == 1
++                    and supported_upstream_origins[origins_by_id[key]["item_id"]] >= 1 for key in group["required_claim_ids"])
++            else:
++                satisfied = bool(group["item_ids"]) and all(accepted_chinese_dossiers[key] == 1
++                    and key in dossier_no_upstream_items for key in group["item_ids"])
++            if satisfied:
++                external_screening["external_satisfied_inputs"] += len(group["input_ids"])
+         if not required_external_complete:
+             errors.append("M2 v2 required external research lacks current independent N1 evidence")
+     chinese_complete = bool(

@@ -1,0 +1,65 @@
+{
+  "owner_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-03T06:22:17.165637+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+      "started_at": "2026-10-03T05:36:10.219647+00:00",
+      "prompt_path": ".\\data\\research\\translation-preparation\\cli-tp3-handoff-consolidation-astra-20261003.txt",
+      "prompt_sha256": "1e27852c79839949381ec449bcd090f010f737b3ffc4b17f315a29aaa6bf7060",
+      "task_id": "01a10043-4275-79d2-89c8-e1230598febf",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "source_scope_sha256": "f1fc1e7bc0ff9ee30997e50b36ce7b2897eed688b699964fd665f3dace1ae037",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\be3fd7e5c1969ff6\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "--cd",
+        ".\\build\\translation-preparation\\tp3-cli-handoff-consolidation-astra-20261003\\job-01",
+        "--output-last-message",
+        ".\\build\\translation-preparation\\tp3-cli-handoff-consolidation-astra-20261003\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 7167754,
+          "cached_input_tokens": 6875264,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 56948,
+          "reasoning_output_tokens": 18187
+        }
+      ],
+      "literary_status": "unaccepted experimental output",
+      "pid": 2276,
+      "exit_code": 0,
+      "result_sha256": "31c83ba5dea772ac459a1af5e5b30eb5cb5ddb89a8cc4cde36a48bf0058cbca3",
+      "finished_at": "2026-10-03T06:22:17.163243+00:00",
+      "elapsed_seconds": 2766.956
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

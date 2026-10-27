@@ -1,0 +1,70 @@
+--- build/cli-construction/m3-places-reading-titles-format-sol-20261015/job-01/prepare_titles_format.py
++++ build/cli-construction/m3-titles-native-format-sol-20261015/job-01/prepare_titles_format.py
+@@ -13,6 +13,7 @@
+ JOB = Path(__file__).resolve().parent
+ SOURCE_JOB = ROOT / 'build/cli-construction/m3-next-reading-format-two-scopes-sol-20261013/job-02'
+ C_OUTPUT_ROOT = ROOT / 'build/native-construction/m3-titles-final-counter-20261015'
++NATIVE_C_TASK_ID = '/root/m3_titles_final_counter'
+ SIGNED_P_SHA = 'EA11D49C3AF4732309F9CA08A7BF593F8EEBC8542FA8E52E09C437D4B5752C0C'
+ CONFIRMATION_SHA = '5161BAE8C180763CBB99F14D3763CE3BD75B03D601D2863EA06DBE4CE07F3733'
+ 
+@@ -401,15 +402,24 @@
+ 
+ def format_review(args):
+     # Existing schema only; mechanical names formatter consumes actual C opinions.
++    c_log = getattr(args, 'c_log', None)
++    native_c = getattr(args, 'native_c_task_id', None)
++    assert bool(c_log) != bool(native_c), 'choose exactly one of --c-log or --native-c-task-id'
+     target=format_target(args.out_dir)
+     p,old=checked_producer(args.signed_producer)
+     assert p['subject_sha256']==SUBJECT and p['input_manifest_sha256']==MANIFEST
+-    ev=json.loads(Path(args.c_log).open('rb').readline());assert ev['type']=='thread.started'
+-    assert ev['thread_id'] not in {p['producer_task_id'],json.loads((JOB/'stdout.jsonl').open('rb').readline())['thread_id']}
++    if native_c:
++        assert native_c == NATIVE_C_TASK_ID, 'only the explicitly dispatched native C is authorized'
++        assert target.parent == C_OUTPUT_ROOT.resolve(), 'native mode requires a new direct child of the authorized C directory'
++        c_task_id, ev = native_c, None
++    else:
++        ev=json.loads(Path(c_log).open('rb').readline());assert ev['type']=='thread.started'
++        c_task_id=ev['thread_id']
++    assert c_task_id not in {p['producer_task_id'],json.loads((JOB/'stdout.jsonl').open('rb').readline())['thread_id']}
+     if target.parent == C_OUTPUT_ROOT.resolve():
+-        assert ev['thread_id'] == '/root/m3_titles_final_counter', 'authorized real C only'
++        assert c_task_id == NATIVE_C_TASK_ID, 'authorized real C only'
+     src=Path(args.format_existing_review).read_bytes();r=json.loads(src)
+-    assert r.get('counter_reviewer_task_id')==ev['thread_id']
++    assert r.get('counter_reviewer_task_id')==c_task_id
+     assert r['producer_output_sha256']==digest(Path(args.signed_producer).read_bytes())
+     assert r['subject_sha256']==SUBJECT and r['batch_id']==old['batch_id']
+     assert r['schema_version']==1 and r['dossier_type']=='m3-n2-n4-naming-counter-review' and r['stage']=='M3'
+@@ -434,17 +444,27 @@
+         else:r[k]=predecessor[k]
+     target.mkdir(parents=True, exist_ok=False)
+     (target/'counter-review.candidate.json').write_bytes(encode(r))
+-    (target/'format-qa.json').write_bytes(encode({'status':'mechanically formatted actual C candidate; awaits same real C exact-byte confirmation','actual_C_event':ev,'input_opinions_sha256':digest(src),'producer_sha256':r['producer_output_sha256'],'candidate_sha256':digest(encode(r)),'errors':errors,'registry_written':False,'literary_recommendations_added_by_formatter':False}))
++    qa={'status':'mechanically formatted actual C candidate; awaits same real C exact-byte confirmation','actual_C_event':ev,'input_opinions_sha256':digest(src),'producer_sha256':r['producer_output_sha256'],'candidate_sha256':digest(encode(r)),'errors':errors,'registry_written':False,'literary_recommendations_added_by_formatter':False}
++    if native_c:
++        qa['actual_C_identity_source']={
++            'mode':'native', 'canonical_task_name':c_task_id,
++            'dispatch_source':'Main-task instruction reports actual collaboration.spawn_agent return with this canonical task_name.',
++            'existence_verified_by_formatter':False, 'cli_thread_started_verified':False,
++            'required_confirmation':'Same native C confirms the exact final counter-review.json; main task verifies actual identity and delivery before archiving or receipt registration.'}
++    (target/'format-qa.json').write_bytes(encode(qa))
+     print(json.dumps({'candidate':str(target/'counter-review.candidate.json'),'sha256':digest(encode(r)),'status':'not signed by this mechanical task'}))
+ 
+ def main():
+     ap=argparse.ArgumentParser();g=ap.add_mutually_exclusive_group(required=True)
+     for flag in ['draft','verify','freeze']:g.add_argument('--'+flag,action='store_true')
+     g.add_argument('--read-chunk',type=int);g.add_argument('--item');g.add_argument('--format-existing-review')
+-    ap.add_argument('--signed-producer');ap.add_argument('--c-log');ap.add_argument('--out-dir')
++    ap.add_argument('--signed-producer');ap.add_argument('--out-dir')
++    identity=ap.add_mutually_exclusive_group(required=True)
++    identity.add_argument('--c-log',help='Actual CLI C stdout.jsonl; first record must be thread.started.')
++    identity.add_argument('--native-c-task-id',help='Only the explicitly dispatched native canonical task_name is allowed; not proof of existence.')
+     a=ap.parse_args()
+     assert a.format_existing_review, 'this compatibility copy exposes only --format-existing-review; original reader stays at SOURCE_JOB'
+-    assert a.signed_producer and a.c_log and a.out_dir
++    assert a.signed_producer and a.out_dir
+     if a.read_chunk is not None:print((JOB/f'reading/read-chunk-{a.read_chunk:03d}.txt').read_text(encoding='utf8'));return
+     if a.item:
+         p=json.loads((ROOT/PRODUCER).read_bytes());x=next(x for x in p['item_records'] if x['item_id']==a.item)

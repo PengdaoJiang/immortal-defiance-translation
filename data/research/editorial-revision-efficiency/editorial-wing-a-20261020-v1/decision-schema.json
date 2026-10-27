@@ -1,0 +1,32 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "conditions": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "verdict": {
+      "enum": [
+        "accept",
+        "reject",
+        "unresolved"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "verdict",
+    "reasons",
+    "conditions"
+  ],
+  "type": "object"
+}

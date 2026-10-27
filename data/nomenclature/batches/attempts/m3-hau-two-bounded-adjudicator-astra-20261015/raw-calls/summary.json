@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-15T10:36:49.567847+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-15T10:15:21.453689+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m3-hau-two-bounded-adjudication-astra-20261015.txt",
+      "prompt_sha256": "5a788b2ebeb26ae61e09a63a36ac5370b6f571b025d20b452d342051cfe434a6",
+      "task_id": "01a13f0f-2e61-71d2-a38a-5849970a462b",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\9614f1d9b40d9c4f\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\m3-hau-two-bounded-adjudicator-astra-20261015\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\m3-hau-two-bounded-adjudicator-astra-20261015\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 5994522,
+          "cached_input_tokens": 5693952,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 32819,
+          "reasoning_output_tokens": 3668
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 34264,
+      "exit_code": 0,
+      "result_sha256": "5b76bc04d8ae374199d8a262afeabef2c9915ad168e4d931c24a91eef412f97b",
+      "finished_at": "2026-10-15T10:36:49.566406+00:00",
+      "elapsed_seconds": 1288.109
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

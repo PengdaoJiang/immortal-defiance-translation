@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/immortal-defiance/translation-work-packages.schema.json",
+  "title": "Volume-level translation literary work packages",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "packages", "notes"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scope_id", "kind", "m5", "m6", "notes"],
+        "properties": {
+          "scope_id": { "type": "string", "pattern": "^TR-(?:V[0-9]{2}|META)$" },
+          "kind": { "enum": ["volume", "metadata"] },
+          "m5": { "$ref": "#/$defs/stageRecord" },
+          "m6": { "$ref": "#/$defs/stageRecord" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "stageRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "producer_receipt_id",
+        "review_receipt_id",
+        "adjudication_receipt_id",
+        "dossier_path",
+        "updated_at",
+        "notes"
+      ],
+      "properties": {
+        "status": {
+          "enum": ["not-started", "produced", "in-review", "approved", "stale"]
+        },
+        "producer_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+        "review_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+        "adjudication_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
+        "dossier_path": { "$ref": "#/$defs/nullableDossierPath" },
+        "updated_at": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "format": "date-time" }
+          ]
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "nullableReceiptId": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^RCP-[0-9]{8}-[0-9]{4}$" }
+      ]
+    },
+    "nullableDossierPath": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^(?:data|docs)/.+" }
+      ]
+    }
+  }
+}

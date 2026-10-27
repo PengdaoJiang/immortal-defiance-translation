@@ -1,0 +1,5 @@
+Luna/max，有限技术候选P，只写本人job，用apply_patch；不派辅助、不外查、不读已退正文或英文候选、不改主线、正式表、receipt/gate、旧锁。
+确切问题已实跑：当前3765全池root-m2-combined-20261004-l的screening valid/complete=true；根只读调用 novel_pipeline._validate_m2_repair_source_registry(candidate/research/sources.tsv) 在16056抛“source addition differs from its trusted producer projection: SRC-CPC-12371-XINGHUO-LIAOYUAN”。现行v2 _assemble_m2_external_repair直接调用仍属旧route的该函数，强行加载_m2_recall_projection并比较旧追加来源，同时后部只认chinese-origins cited sources、不认现v2已审TP-only成员external_claims。这会把已退出默认消费的旧投影及非命名TP限制带回新M2。当前正式74来源与候选前74逐字段/顺序完全相同，非旧formal数据被改。
+pipeline31DF739E561D6E9020823F5BB3420B4BC43AA6475F787B2FB797CB5015480294冻结。只核这个实际装配调用是否使用了错误route，给最小修正候选与实际函数正负测试：v2应保正式来源前缀逐字、无重号、禁英语/平台、真实已选source及合格登记、PROJECT独立接受；来源采用沿已有validated当前screening/claims/TP-only三任务链，不由旧recall来源投影签新字节。旧非v2路线原严格行为保持。不得广泛跳过源检查、任意allow unused、放行无链TP、以宽松参数成为绕过口，不删旧函数/历史，不增加注册表/新验收层。
+当前91来源标签与121谱系、旧name/13TPclaims其他错误在别的有限任务，不能改它们。这里只提出v2受控安装前来源选择与实际已有v2验证器的正确衔接，等待根统一合并后完整实跑。调用当前全池失败只证明这个首阻断，TP-only后续问题须由代码事实或小夹具独立验证，不冒称已跑到。
+交可读handoff、精确最小diff/候选、测试结果与hash；保持输入主文件锁，供独立技术C。不得写receipt或改变接受状态。完成即停。

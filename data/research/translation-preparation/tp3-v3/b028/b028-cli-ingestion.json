@@ -1,0 +1,86 @@
+{
+  "saved_local": "2026-10-03T07:26:57.2711053+08:00",
+  "batch": "B028",
+  "producer_task_id": "01a0fed0-aa49-70e2-83ba-a64a916d61bc",
+  "producer_identity_evidence": "Matches request.json task_id and the first public stdout.jsonl thread.started identity, as summarized by the completed CLI reading audit; no owner or inherited environment identity substituted.",
+  "host_request": "build/translation-preparation/tp3-cli-b028-20261003/job-01/request.json",
+  "host_request_sha256": "34DDBA847518EB05E4A0754DEFDA7AC45C4D9445B1FD45C35C57F1800AE81B38",
+  "host_execution_status": {
+    "request_status": "completed",
+    "exit_code": 0,
+    "request_task_id_matches_public_identity": true,
+    "owner_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+    "finished_at": "2026-10-03T07:14:17.593025+08:00"
+  },
+  "public_log_sha256": "F2D0DF278517C00B2A16F97574366D7432B854A8F1DF7B8B116B10B6CC11E07C",
+  "requested_model": "gpt-6-luna",
+  "requested_effort": "max",
+  "server_model_independently_verified": false,
+  "job_directory": "build/translation-preparation/tp3-cli-b028-20261003/job-01",
+  "job_files": [
+    {"name": "prompt.txt", "bytes": 5652, "sha256": "A4D857BE9AA147F14C4031552C1102AC3DAC51B7C6F5B26175E2756EDEA7998A"},
+    {"name": "request.json", "bytes": 1952, "sha256": "34DDBA847518EB05E4A0754DEFDA7AC45C4D9445B1FD45C35C57F1800AE81B38"},
+    {"name": "stdout.jsonl", "bytes": 765879, "sha256": "F2D0DF278517C00B2A16F97574366D7432B854A8F1DF7B8B116B10B6CC11E07C"},
+    {"name": "production.md", "bytes": 6382, "sha256": "1773DC929D6FDEE8555B6A85695DAD362F59AB4D027C5A5582ABFD51BB2690B9"},
+    {"name": "production.json", "bytes": 15239, "sha256": "72268F3DE4C2B3C7C288A77216156B71B829536C9CE5105CEBA038E7E719CD85"},
+    {"name": "result.md", "bytes": 954, "sha256": "56E402DEF95E628C21D4E25532C5FF3330FC3472A39E7C3482B66566AC88039D"},
+    {"name": "stderr.log", "bytes": 459, "sha256": "7D7470490E208C08D60C0B2C112349888D9D8346BE81C0CA4E4903BEDF8CA852"}
+  ],
+  "paths": [
+    {
+      "raw": "build/translation-preparation/tp3-cli-b028-20261003/job-01/production.md",
+      "canonical": "docs/research/translation-preparation/tp3-b028-production.md",
+      "sha256": "1773DC929D6FDEE8555B6A85695DAD362F59AB4D027C5A5582ABFD51BB2690B9",
+      "bytes": 6382,
+      "byte_identical": true
+    },
+    {
+      "raw": "build/translation-preparation/tp3-cli-b028-20261003/job-01/production.json",
+      "canonical": "build/translation-preparation/tp3-v3/b028-production.json",
+      "sha256": "72268F3DE4C2B3C7C288A77216156B71B829536C9CE5105CEBA038E7E719CD85",
+      "bytes": 15239,
+      "byte_identical": true
+    }
+  ],
+  "original_report_path": "./build/translation-preparation/tp3-cli-b028-20261003/job-01/production.md",
+  "original_report_relative_reference_note": "Copied production.json is byte-identical. Its self-reported absolute report.path and the job-relative production.md filename still resolve to the original job; no reference was rewritten. The raw job remains unchanged.",
+  "input_checks": [
+    {"label": "source_snapshot", "path": "[historical staging path omitted]", "expected": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46", "actual": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46", "matches": true},
+    {"label": "source_scope", "path": "./data/research/translation-preparation/tp3-source-scope-v3.json", "expected": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037", "actual": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037", "matches": true},
+    {"label": "source_reader", "path": "./scripts/research/translation-preparation/source_read.py", "expected": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE398E6CA88", "actual": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88", "expected_hex_length": 63, "actual_hex_length": 64, "matches": false, "deviation": "The producer JSON's reader digest is malformed/short by one hex character. Public command metadata shows source_read.py at this same repository path was invoked; actual current path digest is recorded above. This is a self-report transcription discrepancy, not evidence that the source text or scope changed."},
+    {"label": "AGENTS", "path": "./AGENTS.md", "expected": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737", "actual": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737", "matches": true},
+    {"label": "reading_instructions", "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md", "expected": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C", "actual": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C", "matches": true},
+    {"label": "criteria", "path": "./docs/research/translation-preparation/criteria-v3.md", "expected": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20", "actual": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20", "matches": true},
+    {"label": "normal_resource_entrypoints", "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md", "expected": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB", "actual": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB", "matches": true},
+    {"label": "execution_adjustment", "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md", "expected": "DA1790CEDCC0E352D3E7FAFBCB988EFAF6696E6EBCFF5246B28224907F59B54D", "actual": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4", "matches": false, "deviation": "Current file includes a later user-authorized model/duty append; record preserves the producer-declared version without treating this change as source corruption."}
+  ],
+  "coverage_audit": "build/translation-preparation/tp3-v3/b028-initial-coverage-audit.json",
+  "coverage_audit_sha256": "4413D66ADD3F25E2643BE829289B400010EDE93DBFD57CE8D964B103B0B95EDB",
+  "coverage_result": {
+    "fixed_scope_windows_complete": true,
+    "source_count": 32,
+    "paragraphs": 1778,
+    "body_characters": 100460,
+    "displayed_paragraphs": 1778,
+    "displayed_characters": 100460,
+    "missing_or_partial_ids": [],
+    "assigned_window_gaps": [],
+    "assigned_window_recoveries": [],
+    "public_log_command_events": 104,
+    "public_log_reader_path_mentions": 88,
+    "public_log_all_reader_calls_use_repo_source_read_py_path": true,
+    "supplemental_reader_calls_reported": 23,
+    "supplemental_query_outputs_truncated": 2,
+    "truncated_query_results_used_for_absence_claims": false,
+    "production_json_failed_command_attempts": 1,
+    "public_log_nonzero_command_events": [
+      {"item_id": "item_6", "exit_code": 1, "reader_path_mentioned": true, "source_mode_flag_present": false, "command_sha256": "4B77624A4BB4CC3DCCCBF52802E16878C9A4C167AC48491B21A528C677E751EF", "output_characters": 26538, "output_sha256": "508245A648EB5B9B8F1C3EE12A0BC4A7E8A2D8CA3134255FDA9DDF568CC2B44"},
+      {"item_id": "item_40", "exit_code": 1, "reader_path_mentioned": true, "source_mode_flag_present": true, "command_sha256": "FDF45C92D0AA5FD709A679E3A55CD97FDE951A87F544434A8D335A1B5FBEFA25", "output_characters": 193, "output_sha256": "A37584F503097E58086994E9279D6687CAC5E54015B2BEBE6227179FAB893FDE"},
+      {"item_id": "item_54", "exit_code": 1, "reader_path_mentioned": false, "source_mode_flag_present": false, "command_sha256": "801029D7CDB9ECFEDAA22600E021CD27B7BEDF01BD0D5C7F653FB57DC452E56D5", "output_characters": 227, "output_sha256": "E0C30B4EA7C7F68A8D0D6AC18C8E0DED6D661B14B51E79FA5F2823E901E298D"}
+    ],
+    "note": "Public job event status is completed/exit 0 and fixed-scope source display is complete. The additional command failures and truncated broad queries are retained as provenance facts; they are not a literary or acceptance decision."
+  },
+  "candidate_count": 5,
+  "formal_acceptance": false,
+  "limitations": "Mechanical receipt only. No B028 literary review, independent review, blind reading or formal acceptance was performed here."
+}

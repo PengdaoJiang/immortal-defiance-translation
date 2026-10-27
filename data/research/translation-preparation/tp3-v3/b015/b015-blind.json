@@ -1,0 +1,47 @@
+{
+  "record": "TP3 B015 blind stage 1",
+  "status": "frozen",
+  "frozen_utc": "2026-10-02T21:10:17Z",
+  "checker_task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "context_disclosure": {
+    "continuous_checker_context": true,
+    "prior_batches": ["B001", "B002", "B003", "B005", "B007", "B009", "B011", "B013"],
+    "known_prior_exposure_in_this_batch": [{"unit_id": "SU-000453", "paragraphs": "P0050-P0058", "occasion": "B013 cross-chapter fact check"}],
+    "fresh_blind_context_claimed": false
+  },
+  "scope": {
+    "batch_id": "B015",
+    "batch_units": [449, 480],
+    "batch_counts": {"units": 32, "paragraphs": 2013, "characters": 100037},
+    "batch_first_paragraph": "SU-000449-P0001",
+    "batch_last_paragraph": "SU-000480-P0063",
+    "fixed_sample_order": ["SU-000449", "SU-000464", "SU-000480"],
+    "source_scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "reads": [
+    {"unit_id": "SU-000449", "heading": "第464章 朱雀传承", "paragraphs": 70, "characters": 3211, "first": "SU-000449-P0001", "last": "SU-000449-P0070", "complete": true, "truncated": false, "recovery": false, "tool_call": "python -B -X utf8 scripts/research/translation-preparation/source_read.py --window 449 449"},
+    {"unit_id": "SU-000464", "heading": "第479章 道", "paragraphs": 67, "characters": 3165, "first": "SU-000464-P0001", "last": "SU-000464-P0067", "complete": true, "truncated": false, "recovery": false, "tool_call": "python -B -X utf8 scripts/research/translation-preparation/source_read.py --window 464 464"},
+    {"unit_id": "SU-000480", "heading": "第495章 他！", "paragraphs": 63, "characters": 3152, "first": "SU-000480-P0001", "last": "SU-000480-P0063", "complete": true, "truncated": false, "recovery": false, "tool_call": "python -B -X utf8 scripts/research/translation-preparation/source_read.py --window 480 480"}
+  ],
+  "actual_sample_totals": {"units": 3, "paragraphs": 200, "characters": 9528},
+  "extra_reference_calls": {"used": 0, "reference_budget": 24, "trigger_and_range": "none"},
+  "restricted_artifacts": {"b015_production_read": false, "other_task_checks_or_root_notes_read": false},
+  "input_sha256": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+  },
+  "output_sha256": {
+    "docs/research/translation-preparation/tp3-b015-blind.md": "199402A8DD548B77AF60140F58D5D53E69560B203A9F0FC2F8E1484C90E430B4"
+  },
+  "observations": [
+    {"paragraph_range": ["SU-000449-P0020", "SU-000449-P0048"], "use": "Separate the narrated transmission episode from Wang Lin's refusal of the Suzaku title and vow; preserve the life-soul alternatives and his explicit conclusion about the crystal/極境 only if a later claim depends on them."},
+    {"paragraph_range": ["SU-000464-P0028", "SU-000464-P0056"], "use": "Keep the 83rd/84th repetitions within the Human Trial; the carved woman is unnamed, and no identity follow-up is warranted from this sample."},
+    {"paragraph_range": ["SU-000480-P0022", "SU-000480-P0056"], "use": "Potential limited lexical check for 修仙/修真/修道 and 道/天道, attributed to Tian Yunzi's lecture rather than generalized as settled cosmology."}
+  ]
+}

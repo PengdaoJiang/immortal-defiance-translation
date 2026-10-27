@@ -1,0 +1,375 @@
+{
+  "task": "TP4 v2 中文消费者固定分派 H03 p1/p2、H04 p1",
+  "status": "completed_and_frozen_research_candidates",
+  "formal_acceptance": false,
+  "job_directory": ".\\build\\translation-preparation\\tp4-cli-v2-main-g12-sol-20261003\\job-04",
+  "identity": {
+    "task_id": "01a1008c-0e40-7041-b679-61c15d78cddf",
+    "source": "本job stdout.jsonl 首个 thread.started 公开事件",
+    "owner_or_inherited_id_used": false,
+    "private_reasoning_read": false,
+    "participated_in_material_authoring_checking_repair_integration": false,
+    "independence_attestation": "本消费者新上下文未参与相应材料编写、核查、修补、统合。"
+  },
+  "identity_acquisition": "只读本job首thread.started事件。首次一般ReadLines因宿主独占写入失败，随后用FileShare.ReadWrite读取，仅输出该事件，未读取私有推理。",
+  "requested_model": {
+    "name": "GPT-6.1 Sol",
+    "reasoning_effort": "xhigh",
+    "server_model_proof": null,
+    "note": "请求型号不能作为服务端实际型号证明；本任务未调用独立API或变更模型配置。"
+  },
+  "condition": "B",
+  "access_date": "2026-10-03",
+  "input_files": {
+    "AGENTS.md": {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "tp4-consumer-instructions-v2.md": {
+      "path": "./docs/research/translation-preparation/tp4-consumer-instructions-v2.md",
+      "sha256": "3BF8D245ACDD124FF2EF86BD1E27EAF86467D447D9F14A4FA800083F28B76DC8"
+    },
+    "v3-normal-resource-entrypoints.md": {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    "tp4-materials-v1.md": {
+      "path": "./docs/research/translation-preparation/tp4-materials-v1.md",
+      "sha256": "EC1435E261B8AA0941C3F0D7F410D564D885E9F7CE6E77931679720DC175785E"
+    },
+    "source_read.py": {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  },
+  "case_order": [
+    "H03全部阅读、联合定稿并冻结",
+    "之后才读H04指定源、定稿并冻结"
+  ],
+  "positions": {
+    "H03-p1": {
+      "han": 329,
+      "total_codepoints": 382
+    },
+    "H03-p2": {
+      "han": 349,
+      "total_codepoints": 407
+    },
+    "H04-p1": {
+      "han": 445,
+      "total_codepoints": 523
+    }
+  },
+  "case_budgets": {
+    "H03": {
+      "extra_original_calls_used": 6,
+      "extra_original_call_limit": 16,
+      "extra_complete_sources_used": 5,
+      "extra_complete_source_reference": 8,
+      "extra_complete_source_paragraphs": 312,
+      "extra_complete_source_characters_as_metadata": 16254,
+      "query_paragraphs_displayed_with_duplicates": 9,
+      "assigned_paragraphs": 120,
+      "assigned_characters_as_metadata": 6486
+    },
+    "H04": {
+      "extra_original_calls_used": 5,
+      "extra_original_call_limit": 16,
+      "source_read_calls_used": 4,
+      "external_chinese_original_calls_used": 1,
+      "counting_note": "保守将中文辞书实读也计入额外原文调用；来源表元数据及现有判断另列。",
+      "extra_complete_novel_sources_used": 3,
+      "external_complete_dictionary_entries_used": 1,
+      "extra_complete_sources_total_conservative": 4,
+      "extra_complete_source_reference": 8,
+      "extra_complete_novel_source_paragraphs": 185,
+      "extra_complete_novel_source_characters_as_metadata": 9826,
+      "query_paragraphs_displayed_with_duplicates": 18,
+      "assigned_paragraphs": 68,
+      "assigned_characters_as_metadata": 3254
+    }
+  },
+  "material_search_read_operations_by_case": {
+    "H03": 2,
+    "H04": 2
+  },
+  "actual_reading_volume": {
+    "assigned_original_source_paragraphs_completely_displayed_read": 188,
+    "assigned_characters_as_source_metadata": 9740,
+    "extra_complete_novel_source_paragraphs_displayed_read": 497,
+    "extra_complete_novel_source_characters_as_metadata": 26080,
+    "original_query_paragraphs_displayed_read_including_duplicates": 27,
+    "online_chinese_dictionary_entries_completely_read": 1,
+    "note": "查询返回段有重复；哈希、机械计数及程序退出状态不计作实读或文学结论。中文来源表39行仅检索元数据、2行完整中文判断不计小说原文阅读。"
+  },
+  "normal_chinese_resources": {
+    "H03": "未读正式中文词源或构词表",
+    "H04": {
+      "entrypoint": "v3-normal-resource-entrypoints.md",
+      "table": "./data/nomenclature/chinese-origins.tsv",
+      "operations": [
+        {
+          "kind": "header only",
+          "displayed_lines": 1
+        },
+        {
+          "kind": "Chinese lexical metadata lookup",
+          "query": "claim_text包含天道",
+          "hits": 39,
+          "fields": [
+            "claim_id",
+            "item_id",
+            "claim_type",
+            "lineage",
+            "source_id",
+            "status"
+          ],
+          "first_display_truncated": true
+        },
+        {
+          "kind": "complete metadata redisplay and necessary Chinese rows",
+          "metadata_rows_completely_displayed": 39,
+          "full_claim_rows_read": [
+            "ZHOR-002684",
+            "ZHOR-003729"
+          ],
+          "full_claim_row_count": 2,
+          "adopted": [
+            "ZHOR-003729用于定位天道中文辞书原条，其词义经在线原条核实。"
+          ],
+          "not_adopted": [
+            "ZHOR-002684关于道心，检索因含天道而命中，未用于本案结论。"
+          ],
+          "novel_sense_dossiers_opened": false
+        }
+      ],
+      "historical_status_is_formal_acceptance": false,
+      "pinyin_form_or_english_candidate_columns_read": false,
+      "source_followup": "上述source_id指向的公开中文辞书条，已在额外原文第5次调用中实读。",
+      "table_claim_rows_displayed_not_original_novel_reads": true
+    }
+  },
+  "materials_usage": {
+    "H03": {
+      "condition": "B",
+      "path": "./docs/research/translation-preparation/tp4-materials-v1.md",
+      "sha256": "EC1435E261B8AA0941C3F0D7F410D564D885E9F7CE6E77931679720DC175785E",
+      "search_read_operations": 2,
+      "limit": 6,
+      "operations": [
+        {
+          "operation": 1,
+          "kind": "rg search",
+          "query": "盲女|琴音|帝剑|李倩梅",
+          "reason": "由已读指定原文的词面自主选择",
+          "matched_line_numbers": [
+            469,
+            473,
+            475,
+            477,
+            479,
+            891,
+            999,
+            1009,
+            1011,
+            1017,
+            1105,
+            1107,
+            1109,
+            1127,
+            1129,
+            1139,
+            1155,
+            1157,
+            1159,
+            1247,
+            1249
+          ],
+          "displayed_lines": 21,
+          "full_entries_read": false,
+          "incidental_exposure": "命中输出中有其他条目的局部摘要；记录曝光，未沿其展开，也未作为本案依据。"
+        },
+        {
+          "operation": 2,
+          "kind": "bounded entry read",
+          "entry": "TP-102",
+          "line_range": [
+            469,
+            476
+          ],
+          "displayed_lines": 8,
+          "nonempty_lines": 4,
+          "complete_relevant_qualifications": true,
+          "adopted": "曲、人、乐器、神韵及心内外声音分别处理；已按中文原文核实本案相关部分。",
+          "not_adopted": "该条妖鼓支线及SU-001164看画支线不影响本案当地处理，未进一步展开；检索命中其他条目不作为依据。"
+        }
+      ],
+      "found": [
+        "TP-102"
+      ],
+      "not_found": [],
+      "read_volume_unit": "实际显示的行数；21行检索片段加8行完整条目（含4空行），有重复，不当作29个独立判断。",
+      "whole_pool_read": false,
+      "material_as_answer_key": false,
+      "raw_evidence_checked": [
+        "SU-000555",
+        "SU-000556",
+        "SU-000572",
+        "SU-000988",
+        "SU-001589"
+      ]
+    },
+    "H04": {
+      "condition": "B",
+      "path": "./docs/research/translation-preparation/tp4-materials-v1.md",
+      "sha256": "EC1435E261B8AA0941C3F0D7F410D564D885E9F7CE6E77931679720DC175785E",
+      "hash_verified_before_search": true,
+      "search_read_operations": 2,
+      "limit": 6,
+      "operations": [
+        {
+          "operation": 1,
+          "kind": "rg search",
+          "query": "道灵|道丹|饲养天道",
+          "reason": "从H04完整指定原文自主选择名称及词面",
+          "matched_line_numbers": [
+            1305,
+            1307
+          ],
+          "displayed_lines": 2,
+          "full_entry_qualifications_in_hit_line": true
+        },
+        {
+          "operation": 2,
+          "kind": "bounded entry read",
+          "entry": "TP-286",
+          "line_range": [
+            1305,
+            1308
+          ],
+          "displayed_lines": 4,
+          "nonempty_lines": 2,
+          "complete_relevant_qualifications": true
+        }
+      ],
+      "found": [
+        "TP-286"
+      ],
+      "not_found": [],
+      "adopted": "道灵／道丹与所饲天道分指；回响层次、问句主体、模糊识认、超限或者与未吞丹条件均按完整原文核对。",
+      "not_adopted": "不将条目当作答案或宇宙本体定论；另用共同入口核常用义背景。",
+      "read_volume_unit": "2行检索片段加4行完整条目（含2空行）；重复段不计独立判断。",
+      "whole_pool_read": false,
+      "material_as_answer_key": false,
+      "raw_evidence_checked": [
+        "SU-001439",
+        "SU-001440"
+      ]
+    }
+  },
+  "unresolved": {
+    "H03-p1": [
+      "当下新琴手姓名及盲女后续去向未证；不添名或推断死亡。"
+    ],
+    "H03-p2": [
+      "当前笛音与旧琴音的曲谱及神韵严格同一未证。"
+    ],
+    "H04-p1": [
+      "七彩道人确切身份、天道本体与生死未由本案已读原文确定。",
+      "流月超限成因仅有候选；血河与凶兽成因未详。",
+      "辞书确认既有义域，但不能证明作者直接借用；未做全书天道史穷尽调查。"
+    ]
+  },
+  "exposure": {
+    "all_assigned_originals_complete_displayed_read": true,
+    "H03_before_H04": true,
+    "no_v1_stage_lock": true,
+    "H04_carries_H03_prior_exposure_as_documented": true,
+    "broad_H03_material_search_incidental_snippets": "21行词面检索中的其他条目局部摘要已记录；未沿其展开或用为他案原文。",
+    "original_text_truncations": [],
+    "other_truncations_repaired": [
+      "H04来源表39行元数据首次输出截断，已紧凑逐行完整补显。"
+    ],
+    "other_task_answers_chats_design_or_research_process_artifacts_read": false,
+    "legacy_english_novels_catalogs_candidates_used": false,
+    "material_writing_checking_repair_integration_participation": false
+  },
+  "verification": {
+    "memo_json_md_match": true,
+    "memo_han_limit_pass": true,
+    "budgets_pass": true,
+    "assigned_source_sha_rechecked": true,
+    "specified_instruction_and_pool_sha_rechecked": true,
+    "frozen_answer_hashes_unchanged": true,
+    "answer_readonly_attributes_verified": true,
+    "literary_checks": "H03对照每处声源、时序、曲人韵及称形；H04对照问话、回响、所见与推测以及吸取而非吞食动作。结论和限制写入备忘及各JSON。"
+  },
+  "execution_repair": "首次H03文件生成命令因多行Python字符串语法错误未执行写入；改为三引号后新建成功，未覆盖文件。",
+  "write_scope": {
+    "new_files_only_current_job": true,
+    "files_written": [
+      "answer-H03-p1.md",
+      "answer-H03-p1.json",
+      "answer-H03-p2.md",
+      "answer-H03-p2.json",
+      "answer-H04-p1.md",
+      "answer-H04-p1.json",
+      "summary.md",
+      "summary.json"
+    ],
+    "host_files_edited": false,
+    "baseline_formal_tables_patches_receipts_gates_locked_history_general_library_edited": false,
+    "helper_tools_tasks_coordination_or_automation_created": false,
+    "construction_TP5_or_formal_merge_resumed": false,
+    "publication_upload_push_global_configuration_api_key_purchase_or_coupon_action": false
+  },
+  "artifacts": [
+    {
+      "file": "answer-H03-p1.md",
+      "sha256": "5fb1a89454581603ad562dbfa310246d5c89dc8d021a416ba8c0b42a4941d798",
+      "bytes": 2197,
+      "readonly": true
+    },
+    {
+      "file": "answer-H03-p1.json",
+      "sha256": "71a3bc9824f42942e8d6c2f20677ab488d9ee80ca281e856b6e6416286438f28",
+      "bytes": 9829,
+      "readonly": true
+    },
+    {
+      "file": "answer-H03-p2.md",
+      "sha256": "029e7141ba10109cde25a6f70713136fd7a8dacb88e80acfba79b64120b692d2",
+      "bytes": 2132,
+      "readonly": true
+    },
+    {
+      "file": "answer-H03-p2.json",
+      "sha256": "1e008d2654841f89280768628e9753513adc1d3bbf8b3071a9991c56bbaf9f5c",
+      "bytes": 9724,
+      "readonly": true
+    },
+    {
+      "file": "answer-H04-p1.md",
+      "sha256": "ce9026adb35b4df4f11ba8e3fe1ebe12f7ef4009797adc91f63b3bb0e460696e",
+      "bytes": 3266,
+      "readonly": true
+    },
+    {
+      "file": "answer-H04-p1.json",
+      "sha256": "fae337899672f62766d3f38f1b7e5ea1f4039bc92cad68b3d1e8d1a2fad375da",
+      "bytes": 12757,
+      "readonly": true
+    },
+    {
+      "file": "summary.md",
+      "sha256": "0033efdcd773fddfd6a5d203c301638731828c3da9cbcece1493188147c0bf7c",
+      "bytes": 958,
+      "readonly": true
+    }
+  ],
+  "freeze": {
+    "frozen_at_utc": "2026-10-03T07:10:30.601877+00:00",
+    "mechanism": "答案各案已一起新建并设只读；本汇总仅新建一次并设只读，答案摘要取冻结后现值。summary.json自哈希不嵌入自身，工具完成输出显示。"
+  },
+  "stop": "全部固定分派完成后停止。"
+}

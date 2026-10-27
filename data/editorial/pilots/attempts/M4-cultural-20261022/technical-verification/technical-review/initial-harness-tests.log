@@ -1,0 +1,70 @@
+test_changed_stale_prestate_is_rejected (__main__.SnapshotBoundary.test_changed_stale_prestate_is_rejected) ... FAIL
+test_explicit_option_is_required (__main__.SnapshotBoundary.test_explicit_option_is_required) ... ok
+test_invalid_captured_output_cannot_be_overwritten (__main__.SnapshotBoundary.test_invalid_captured_output_cannot_be_overwritten) ... ok
+test_missing_captured_archive_is_rejected (__main__.SnapshotBoundary.test_missing_captured_archive_is_rejected) ... ok
+test_new_project_subject_validator_is_real_and_complete (__main__.SnapshotBoundary.test_new_project_subject_validator_is_real_and_complete) ... ERROR
+test_non_m3_closed_chain_cannot_authorize_stale_replacement (__main__.SnapshotBoundary.test_non_m3_closed_chain_cannot_authorize_stale_replacement) ... ok
+test_required_exact_stale_bytes_are_preserved_before_replace (__main__.SnapshotBoundary.test_required_exact_stale_bytes_are_preserved_before_replace) ... ERROR
+test_reversed_old_roles_cannot_authorize_stale_replacement (__main__.SnapshotBoundary.test_reversed_old_roles_cannot_authorize_stale_replacement) ... ok
+test_control_transaction_rolls_back_archives_and_three_controls (__main__.TransactionAndInheritance.test_control_transaction_rolls_back_archives_and_three_controls) ... ok
+test_real_0079_carrier_origin_can_remain_explicit_not_immediate (__main__.TransactionAndInheritance.test_real_0079_carrier_origin_can_remain_explicit_not_immediate) ... ok
+
+======================================================================
+ERROR: test_new_project_subject_validator_is_real_and_complete (__main__.SnapshotBoundary.test_new_project_subject_validator_is_real_and_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\technical-review\independent_checks.py", line 79, in test_new_project_subject_validator_is_real_and_complete
+    result = self.capture(replace_stale=True)
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\technical-review\independent_checks.py", line 72, in capture
+    return p.capture_m3_naming_snapshot(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        REPORT, CRITICAL, output_path=self.path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        m2_snapshot_path=p.M2_NOMENCLATURE_SNAPSHOT_PATH,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        captured_at="2026-10-18T08:00:00Z", **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\scripts\novel_pipeline.py", line 10706, in capture_m3_naming_snapshot
+    raise PipelineError(
+    ...<2 lines>...
+    )
+scripts.novel_pipeline.PipelineError: M3 snapshot candidate failed validation: captured M3 snapshot captured_at is implausibly in the future
+
+======================================================================
+ERROR: test_required_exact_stale_bytes_are_preserved_before_replace (__main__.SnapshotBoundary.test_required_exact_stale_bytes_are_preserved_before_replace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\technical-review\independent_checks.py", line 118, in test_required_exact_stale_bytes_are_preserved_before_replace
+    result = self.capture(replace_stale=True)
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\technical-review\independent_checks.py", line 72, in capture
+    return p.capture_m3_naming_snapshot(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        REPORT, CRITICAL, output_path=self.path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        m2_snapshot_path=p.M2_NOMENCLATURE_SNAPSHOT_PATH,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        captured_at="2026-10-18T08:00:00Z", **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\scripts\novel_pipeline.py", line 10706, in capture_m3_naming_snapshot
+    raise PipelineError(
+    ...<2 lines>...
+    )
+scripts.novel_pipeline.PipelineError: M3 snapshot candidate failed validation: captured M3 snapshot captured_at is implausibly in the future
+
+======================================================================
+FAIL: test_changed_stale_prestate_is_rejected (__main__.SnapshotBoundary.test_changed_stale_prestate_is_rejected)
+----------------------------------------------------------------------
+scripts.novel_pipeline.PipelineError: M3 snapshot candidate failed validation: captured M3 snapshot captured_at is implausibly in the future
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\technical-review\independent_checks.py", line 112, in test_changed_stale_prestate_is_rejected
+    with self.assertRaisesRegex(p.PipelineError, "changed during capture"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "changed during capture" does not match "M3 snapshot candidate failed validation: captured M3 snapshot captured_at is implausibly in the future"
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.301s
+
+FAILED (failures=1, errors=2)

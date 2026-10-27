@@ -1,0 +1,17 @@
+# N2构件、结构与复用限度
+
+本 P `01a1297d-1162-70e3-b7ba-21fb1825e04c`于2026-10-11读本地锁稿，**未新增网页访问**。以下源文取得、页段和访问日继承真实W P `01a1146c-1b1a-7370-b96d-711e435754fe`、AY完整P `01a1154b-0619-7b21-9068-17975ec2f440`及BM C `01a11594-d8fa-7712-8fcf-db32db5b1009`；均由组织211 A在所述限度内采用。原详细记录为AY/build/inherited/n2-sources.md、AY/n2-sources.md与BM/source-checks.md，字节见input-locks。这里是本案适用对应，不冒成本 P 外访或外部整名先例。
+
+|本稿键|原来源、实际层级／定位与原访问日期|本案翻译价值与限制|
+|---|---|---|
+|O|EN-DAO：Fabrizio Pregadio，[Religious Daoism, SEP](https://plato.stanford.edu/entries/daoism-religion/)，导论school/lineage/Way、§3.7 order；2026-10-07原P与C所列正文局部，非整篇。EN-SECT [MW sect](https://www.merriam-webster.com/dictionary/sect)主释义；EN-ORDER [MW order](https://www.merriam-webster.com/dictionary/order)共同规制组织义，本C旧实读133–141行。|School可承修行师承，Order可承组织化团体，Way可承宗派名形；Sect较强宗教／分裂回声是比较而非禁词。R001—019依各自生态选择，不从源资料认证其为历史道教组织、誓愿修会或现代学校。源文不裁天一道教切分、豸魔词源、禁魔论元及休生释义。|
+|P|EN-PINYIN：[LoC 2012 Chinese romanization table](https://www.loc.gov/catdir/cpso/romanization/chinese.pdf)，PDF1一般分词、3姓／复姓及虚构人物、4姓名入组织／地名、7群名；2026-10-07原P与C实读这些局部，非21页全文。|支持汉语拼音及已证姓界：Lü、Liu、Li、Zhao、Xu、Sun、Qian、Yun、Gongsun、Song。Gongsun不拆两姓；Lü保ü不作Lu。保音宗根连写是本P英语编辑设计，目录标准不直接授权Tianyidaojiao/Zhimodao/Huoshi虚构整名。不是音义词典，不能借此定中文词源。|
+|C|EN-CLAN [MW clan](https://www.merriam-webster.com/dictionary/clan)祖源与共同特征／利益群体义1b/2，EN-LINEAGE [MW lineage](https://www.merriam-webster.com/dictionary/lineage)1a/1b/2；2026-10-07原P与C释义正文。|姓族clan、父层一脉lineage可分；Clan也不强制每人出生血亲，适合自命幸存共同体和孙家外姓成员。词典不证明任何一项小说家谱、祖先或地域。R035用lineage仍由中文父层说明支持，不把全体宋氏合一。|
+|A|EN-ALLIANCE [MW alliance](https://www.merriam-webster.com/dictionary/alliance)1b/2，2026-10-07原P/C定义48–59行。|联合体词件，和已裁Alliance of Five Schools平行。非条约国制度证明，不能解决四／五关系或以地点居民替机构成员。|
+|S|EN-SOUL [MW soul](https://www.merriam-webster.com/dictionary/soul)1/2a及定义区，EN-HUNPO Pregadio [Taoist Views of the Human Body](https://www.goldenelixir.com/taoism/views_of_the_body.html)“The Body as Residence of Gods and Spirits”57–65行；2026-10-07原P/C正文。|魂可用soul，灵在虎灵处用spirit；不用现代心理术语抹玄幻实体，也不导入魂魄数量／器官图。R002、011的魂只是名象，R040-U02灵类须明示，不由soul/spirit证明其为同族。|
+|D|O中Way用例＋本地M3-cultural-20261011-complete A（0C955D9F…）对Dao与普通道义的范围。|R010的道法及重点道字用Dao Arts；R013/016的Way是已具理由的组织名形，可与技术Dao并存。Zhimodao全根保音不把道当独立哲学断言。不是全局替换Way。|
+|F|原EN-FIVE-PHASES：学术[SEP Metaphysics in Chinese Philosophy](https://plato.stanford.edu/entries/chinese-metaphysics/)，§3.4、§5，2026-10-07原P/C局部正文；本地文化A的five elements优先。|Five Phases是有价值专业比较，不曲解为必按时间推进；本书强调五种物性，采用Five Elements组合。R022不造“五行水”术语或五支制度。文化A支持最终英语词根，仍不认证本族外部存在。|
+|B|EN-FOUR-SYMBOLS：Heng Wu，[AGGV Four Symbols](https://emagazine.aggv.ca/asian-art-spotlight-brazier-set-with-the-four-symbols-mythical-creatures/)，2026-10-07原P读作者及19–37，C当日打开失败；赵乐，[Henan Museum Four Spirits Pattern](https://www.chnmus.net/sitesources/hnbwy/page_pc/WeeklySelection/CoveredPaintedPotteryPotwithFourSpiritsPattern/list1.html)，原P/C同日读作者及45–50正文。|Vermilion Bird、Black Tortoise、White Tiger、Azure Dragon为博物馆英语构件。Black Warrior为可比路线但此包沿已裁四兽名根取Black Tortoise。这里新增用途仅构件复用，不重新提出星象源流挂接，更不借馆藏说明认证小说谱系或圣宗同指。|
+|E|EN-COUNCIL-ELDER [MW council](https://www.merriam-webster.com/dictionary/council)1/2/3a与[elder](https://www.merriam-webster.com/dictionary/elder)名词1/2及教会义作排异，2026-10-07原P/C释义正文。assembly旧P仅元数据无正文，仍保失败范围。|R037 Council of Elders可承组织称名，不能补选举／平权。R044 Assembly为既有工作英语和本P比较设计，不借未读词条举证，也不由英语头词裁掌／长身份。|
+
+普通透明构件heaven、slay、extinguish、mountain、cloud、pine、tower及动词/所有格由本P文学选择，不伪造额外词书先例。不存在“完整虚构专名已获权威英译”的主张。中文F01—F09原作者及DD于2026-10-11的10页核读只作已裁中文输入，本P不重新扩写其中文文化结论。未用既有《仙逆》英译、衍生表、小说网站或平台目录；本案无新外源正面主张，新的小说适用和全部英语设计仍待独立双语C。

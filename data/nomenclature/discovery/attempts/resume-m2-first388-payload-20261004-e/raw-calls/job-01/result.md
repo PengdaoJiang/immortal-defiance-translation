@@ -1,0 +1,5 @@
+已生成首388项的v2 payload：388条输入去向，其中336条采用或转接、52条撤挂；含368条claims和122条来源记录。产物在 [handoff.md](./build/cli-construction/resume-m2-first388-payload-20261004-e/job-01/handoff.md)、[input-dispositions.fragment.json](./build/cli-construction/resume-m2-first388-payload-20261004-e/job-01/payload/input-dispositions.fragment.json)、[chinese-origins.tsv](./build/cli-construction/resume-m2-first388-payload-20261004-e/job-01/payload/chinese-origins.tsv)、[sources.tsv](./build/cli-construction/resume-m2-first388-payload-20261004-e/job-01/payload/sources.tsv)；可复现脚本为 [generate_payload.py](./build/cli-construction/resume-m2-first388-payload-20261004-e/job-01/generate_payload.py)。
+
+标准验证器在限定的388项夹具中通过。全池验证按预期未通过：片段缺少其余3377项，不能代表全池通过或正式接受。生成器还注明主任务合并现有name表后须重算projection。
+
+共享工作区的主线脚本当前哈希为 `AF88D8…C14067E`，与任务声明的 `8A68D1…C6951` 不同；本批按当前脚本做了局部验证，合并前仍需用最终主线版本复验。我没有修改主线脚本，也未替本批签署任务身份或receipt。另观察到 job 外的 `scripts/__pycache__/novel_pipeline.cpython-313.pyc` 存在，因无法确认其归属而未改动。

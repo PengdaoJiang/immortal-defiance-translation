@@ -1,0 +1,179 @@
+{
+  "original_chain_receipts_P_C_A": [
+    {
+      "receipt_id": "RCP-20260810-1085",
+      "task_id": "/root/m1_prod_b",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V08-08",
+      "input_sha256": "CD4B6F7FD2B43E9A0068238E9DC06456B90789BDC1AE6394D29D1EDFD7646D2A",
+      "output_path": "data/alignment/batches/M1-V08-08.production.json",
+      "output_sha256": "482AB9A2E3917CDF5AA01AB984573CACEE13F43F3877EA909D8039228652D86A",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:21:02Z",
+      "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+    },
+    {
+      "receipt_id": "RCP-20260810-2085",
+      "task_id": "/root/m1_review_b",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V08-08",
+      "input_sha256": "482AB9A2E3917CDF5AA01AB984573CACEE13F43F3877EA909D8039228652D86A",
+      "output_path": "data/alignment/batches/M1-V08-08.counter-review.json",
+      "output_sha256": "4FF181C723B687691B107F50736F2DB25F28BBE54684C8AF7368D1720C5E4500",
+      "review_of_receipt_id": "RCP-20260810-1085",
+      "context_policy": "isolated-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:48:18Z",
+      "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+    },
+    {
+      "receipt_id": "RCP-20260810-3085",
+      "task_id": "/root/m1_adjud_b",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V08-08",
+      "input_sha256": "4FF181C723B687691B107F50736F2DB25F28BBE54684C8AF7368D1720C5E4500",
+      "output_path": "data/alignment/batches/M1-V08-08.adjudication.json",
+      "output_sha256": "077CDD086301E642A92F33D1BCCAC64D6AAD66161BC4DF8E2D3E38D72BA5BE54",
+      "review_of_receipt_id": "RCP-20260810-2085",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-08-09T19:13:02Z",
+      "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+    }
+  ],
+  "original_output_locks_P_C_A": [
+    {
+      "path": "data/alignment/batches/M1-V08-08.production.json",
+      "length": 24742,
+      "sha256": "482AB9A2E3917CDF5AA01AB984573CACEE13F43F3877EA909D8039228652D86A"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-08.counter-review.json",
+      "length": 24057,
+      "sha256": "4FF181C723B687691B107F50736F2DB25F28BBE54684C8AF7368D1720C5E4500"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-08.adjudication.json",
+      "length": 10442,
+      "sha256": "077CDD086301E642A92F33D1BCCAC64D6AAD66161BC4DF8E2D3E38D72BA5BE54"
+    }
+  ],
+  "original_subject_sha256": "347FAE662AA9B74E139A1222C3D98EF782E5C92BAA0FF5911482196EE9DA5B5D",
+  "original_manifest": {
+    "availability": "missing-body-in-locked-producer",
+    "sha256": "CD4B6F7FD2B43E9A0068238E9DC06456B90789BDC1AE6394D29D1EDFD7646D2A",
+    "not_reconstructed_from_today": true
+  },
+  "batch_id": "M1-V08-08",
+  "scope_ids": [
+    "SU-000959",
+    "SU-000960",
+    "SU-000961",
+    "SU-000962",
+    "SU-000963",
+    "SU-000964",
+    "SU-000965",
+    "SU-000966",
+    "SU-000967",
+    "SU-000968",
+    "SU-000969",
+    "SU-000970"
+  ],
+  "manifests": {
+    "actual-formal-prestate": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-08.actual-formal-prestate.json",
+      "canonical_sha256": "9C93466CB5A875AED9DB2A4427C03181E7051832755EDB74411ED2B647762763"
+    },
+    "candidate-29": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-08.candidate-29.json",
+      "canonical_sha256": "2A80CA1A25865A2FDB5FD76150146F7BF1890158554EBAE4772A99D26CA20C6B"
+    },
+    "final-30": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-08.final-30.json",
+      "canonical_sha256": "E062BCABC5EC09CFAC1AA457AAA1641F26DC13C8E981BDFD8630AF64AA8F8779"
+    }
+  },
+  "frozen_29_mapping_lock": {
+    "path": "build/cli-construction/resume-m1-dependency-two-counter-20261003-a/job-02/package/delivery/data/alignment/carryover/r1-source-merge-29-20261003/batches/M1-V08-08.json",
+    "length": 8232,
+    "sha256": "DD74BB7B1FDAC8AE8846D2B43917A2FCC0F008201E639323F258D3C4602D897B"
+  },
+  "frozen_29_producer_lock": {
+    "path": "build/cli-construction/resume-m1-dependency-two-counter-20261003-a/job-02/package/delivery/data/alignment/batches/M1-V08-08.r1-source-merge-29-20261003.production.json",
+    "length": 5777,
+    "sha256": "3D1726CA54AC113663E408FC7AE43CCE23386F853F13FC03135365A8A062FC15"
+  },
+  "frozen_29_producer_task_id": "01a101be-2d5a-7551-8a6d-35d71ad08425",
+  "frozen_29_producer_has_issued_receipt": false,
+  "frozen_29_subject_sha256": "858F0935603211DE371B255221D3AC96CCD6BF55D19E312FF9FD44FC917B4AD0",
+  "final_subject_sha256": "858F0935603211DE371B255221D3AC96CCD6BF55D19E312FF9FD44FC917B4AD0",
+  "formal_to_final_scope_payload_changes": [
+    {
+      "scope_id": "SU-000961",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "628FED265997F39B8EAEBC4E04A99CCC21D8E9A1935993784572C0FF4EE7AF6B",
+          "after": "29BCB744B360D7B878B34451894D2D855C0BA79A51CBDFED69330659A7350181"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-M1-NAME-TIANYUN"
+        },
+        "notes": {
+          "before": "Full alignment reading complete; no active unresolved source condition.",
+          "after": "原scope札记（历史）：Full alignment reading complete; no active unresolved source condition. 本次承接：ISSUE-M1-R1-M1-NAME-TIANYUN：逐锚将六个云改为运；不作全局替换。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-000962",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "F47ED2D153375C09A29B068D6D6C021C1B072C3AAF4D93EF894EF729640C8283",
+          "after": "ED44396246F8CBB66F0AAB50DB4A61CBC852B279E5E1A3B178FA50B56489BCCE"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-M1-NAME-TIANYUN"
+        },
+        "notes": {
+          "before": "Verified patches PATCH-NUM-0005.",
+          "after": "原scope札记（历史）：Verified patches PATCH-NUM-0005. 本次承接：ISSUE-M1-R1-M1-NAME-TIANYUN：逐锚将六个云改为运；不作全局替换。"
+        }
+      }
+    }
+  ],
+  "candidate29_to_final_scope_payload_changes": [],
+  "candidate29_to_final_scope_input_differences": [],
+  "new_two_question_issue_scope_links": [],
+  "six_question_historical_note_edits": [],
+  "bounded_authority_groups_inherited": [
+    "r1-20260919-naming-three-m1"
+  ],
+  "authority_path": "data/alignment/carryover/r1-source-merge-30-20261003/authority-inheritance.json",
+  "inherited_scope_ids_identical_to_29": [
+    "SU-000959",
+    "SU-000960",
+    "SU-000961",
+    "SU-000962",
+    "SU-000963",
+    "SU-000964",
+    "SU-000965",
+    "SU-000966",
+    "SU-000967",
+    "SU-000968",
+    "SU-000969",
+    "SU-000970"
+  ],
+  "successor_producer_path": "data/alignment/batches/M1-V08-08.r1-source-merge-30-20261003.production.json",
+  "producer_receipt_id_reserved": "RCP-20261003-4085",
+  "supersedes_unissued_29_proposal_only": "data/alignment/batches/M1-V08-08.r1-source-merge-29-20261003.production.json",
+  "final_producer_task_id": null,
+  "no_new_full_scope_reading": true,
+  "formal_acceptance": false
+}

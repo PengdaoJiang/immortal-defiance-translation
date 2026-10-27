@@ -1,0 +1,422 @@
+{
+  "schema": "tp3-b021-check-display-audit-v1",
+  "audit_type": "mechanical intake only; no new literary judgment, no claim of blind reading",
+  "performed_by": {
+    "requested_model": "gpt-6-luna",
+    "requested_effort": "max",
+    "request_evidence": "this job request.json fields/args",
+    "server_model_or_route_independently_verified": false,
+    "execution_access": "user-authorized invocation-local danger-full-access; approval=never; scope remains instruction-enforced",
+    "service_tier": "default",
+    "agents_enabled": false,
+    "actual_task_id_source": "this job stdout.jsonl first thread.started event thread_id",
+    "actual_task_id": "01a0ff04-f926-7e43-9b2c-eb3780d28b71"
+  },
+  "authorized_scope": "Read-only mechanical verification of the locked B021 checker job, its actual public command_execution aggregated_output, the linked existing B021 initial-coverage-audit artifact, and authorized Chinese source registry for byte/text comparison. No production, formal data, or source files were written.",
+  "source_job": {
+    "absolute_directory": "./build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-01",
+    "host_managed_files_read_only": true,
+    "files": {
+      "request.json": {
+        "bytes": 1990,
+        "sha256": "DD881F89422E51BD4BD370D78F61151236E403120E0C7897BF6359D6D5FB0024"
+      },
+      "blind.md": {
+        "bytes": 5700,
+        "sha256": "8427165B171CBBB2C5DC6D918C9DF9184D43E8A0DA00D558BDAED23CFBB76D86"
+      },
+      "blind.json": {
+        "bytes": 4586,
+        "sha256": "22C30B2E90803F7C409B66B0984ED3D1B02D2A0F4B0575AEBFBAE1F2314FF2C0"
+      },
+      "check.md": {
+        "bytes": 13269,
+        "sha256": "A1AB45A9A16C34384DC2A0481F1ED7CA621080BB92C72D80DE0312BE4F7CC4D0"
+      },
+      "check.json": {
+        "bytes": 11071,
+        "sha256": "DEEEAB7978B4C8037FD92C4C97E9D14E26F81CE03707EDD5E1CCA64AAF1E0410"
+      },
+      "prompt.txt": {
+        "bytes": 5700,
+        "sha256": "D43BF64B64C7C5C6CB935CF3EF8CCF30E31B186089DD9B07EAF16356B994819C"
+      },
+      "stdout.jsonl": {
+        "bytes": 555696,
+        "sha256": "86E0FCEC4CAE8486167323E88362568CAA039EF7F418BF18BE2640806DEEDCFA"
+      },
+      "stderr.log": {
+        "bytes": 459,
+        "sha256": "14908C7C499291BF62D06EB538963902E5428CF237AED6F3A79E1B20CE09B835"
+      },
+      "result.md": {
+        "bytes": 2371,
+        "sha256": "F82884EAF85F02FC090E624CFCBA4488C298EED8D4BFFD0F30A73A237E198736"
+      }
+    },
+    "request": {
+      "task_id": "01a0fecb-2da5-7260-921e-947c3d990cf5",
+      "status": "completed",
+      "exit_code": 0,
+      "requested_model": "gpt-6-luna",
+      "requested_effort": "max",
+      "elapsed_seconds": 3501.552,
+      "turn_completed_count": 1,
+      "turn_completed_event_line": 79,
+      "turn_usage_matches_request": true,
+      "usage": {
+        "input_tokens": 3975094,
+        "cached_input_tokens": 3729920,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 97233,
+        "reasoning_output_tokens": 71871
+      },
+      "result_sha256_matches_result_md": true
+    },
+    "identity": {
+      "thread_started_count": 1,
+      "first_event_line": 1,
+      "thread_id": "01a0fecb-2da5-7260-921e-947c3d990cf5",
+      "matches_request_and_check_json": true,
+      "producer_task_id": "01a0fea1-2eab-74a1-b0ef-ec534c78a44c",
+      "distinct_from_producer": true
+    },
+    "public_log": {
+      "path": "stdout.jsonl",
+      "sha256": "86E0FCEC4CAE8486167323E88362568CAA039EF7F418BF18BE2640806DEEDCFA",
+      "event_count": 79,
+      "command_execution_started": 33,
+      "command_execution_completed": 33,
+      "nonzero_reader_wrapper_events": [
+        {
+          "event_line": 31,
+          "exit_code": 1,
+          "meaning": "One nested source_read launch for query 眉儿 used an incorrect Python executable path; no reader text was returned by that failed launch."
+        }
+      ],
+      "turn_completed_event_line": 79,
+      "ordering_basis": "1-based physical JSONL event line order; no unlogged wall-clock time inferred."
+    }
+  },
+  "source_versions": {
+    "snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "matches_supplied_fingerprint": true
+    },
+    "registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "matches_supplied_fingerprint": true,
+      "comparison_access": "SQLite read-only URI and PRAGMA query_only; no writes"
+    },
+    "scope": {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "matches_supplied_fingerprint": true
+    },
+    "reader": {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "matches_recorded_version": true,
+      "prepare_mode_used": false
+    }
+  },
+  "reviewed_input_chain": {
+    "production_markdown": {
+      "path": "docs/research/translation-preparation/tp3-b021-production.md",
+      "sha256": "971A5BD0CF4DA50F7E5982B5288D346B0BDEDA5D2279D5D4A4EF1E94BE3D0096",
+      "current_hash_matches": true
+    },
+    "production_record": {
+      "path": "build/translation-preparation/tp3-v3/b021-production.json",
+      "sha256": "11682F8D06248506C4886741BF30996CFB9DBD89C009405B059859A5CE3F531E",
+      "current_hash_matches": true,
+      "producer_task_id": "01a0fea1-2eab-74a1-b0ef-ec534c78a44c"
+    },
+    "ingestion_record": {
+      "path": "build/translation-preparation/tp3-v3/b021-cli-ingestion.json",
+      "sha256": "FB9229FDF763C2C82A11AA2FFE60C772549D8DD5A1CFA241A09B09000D8C1F6C",
+      "current_hash_matches": true
+    },
+    "checker_preopen_hash_verification_event_line": 24,
+    "checker_first_candidate_content_open_event_line": 26,
+    "all_three_preopen_hashes_matched": true,
+    "checker_reviewed_inputs_listed_in_check_json": [
+      "tp3-b021-production.md",
+      "b021-production.json",
+      "b021-cli-ingestion.json"
+    ]
+  },
+  "existing_initial_coverage_audit": {
+    "path": "build/translation-preparation/tp3-v3/b021-initial-coverage-audit.json",
+    "sha256_expected_from_ingestion_json": "B1FC5056DC89728E1FAA700B57BE13B74AE0AF4B381687DFD7E0A3051AA13975",
+    "sha256_actual": "B1FC5056DC89728E1FAA700B57BE13B74AE0AF4B381687DFD7E0A3051AA13975",
+    "hash_match": true,
+    "existing_audit_metadata_reused": true,
+    "selection_job_logs_reparsed": false,
+    "metadata": {
+      "exact_complete_display": true,
+      "displayed_paragraphs": 1872,
+      "displayed_characters": 99080,
+      "missing_or_partial_ids": [],
+      "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "checker_directly_listed_audit_as_reviewed_input": false,
+    "scope_note": "The checker opened production markdown, production JSON and ingestion JSON after their three hashes matched. The initial coverage audit is separately bound by the ingestion record and independently hash-verified here; this does not claim the checker read the audit body."
+  },
+  "sequence_audit": {
+    "line_numbering": "1-based physical JSONL order",
+    "phase1_window_completed_event_lines": [
+      14,
+      16,
+      18
+    ],
+    "phase1_blind_freeze_command_started_line": 20,
+    "phase1_blind_freeze_command_completed_line": 21,
+    "blind_md_sha256_at_freeze": "8427165B171CBBB2C5DC6D918C9DF9184D43E8A0DA00D558BDAED23CFBB76D86",
+    "blind_json_sha256_at_freeze": "22C30B2E90803F7C409B66B0984ED3D1B02D2A0F4B0575AEBFBAE1F2314FF2C0",
+    "preopen_hash_check_completed_line": 24,
+    "first_candidate_content_open_completed_line": 26,
+    "blind_freeze_and_all_preopen_hash_checks_precede_candidate_content": true,
+    "first_candidate_open_wall_time": null,
+    "wall_time_note": "No wall-clock timestamp for the first candidate-content open was sampled; only public event order is asserted."
+  },
+  "phase1_display_audit": {
+    "declared_windows": 3,
+    "actual_windows": 3,
+    "paragraphs_displayed": 174,
+    "characters_displayed": 8508,
+    "windows": [
+      {
+        "unit": "SU-000641",
+        "window": [
+          641,
+          641
+        ],
+        "event_line": 14,
+        "paragraphs": 48,
+        "characters": 2192,
+        "first": "SU-000641-P0001",
+        "last": "SU-000641-P0048",
+        "ordered_ids_exact_against_registry": true,
+        "text_exact_against_registry": true,
+        "complete_display": true
+      },
+      {
+        "unit": "SU-000656",
+        "window": [
+          656,
+          656
+        ],
+        "event_line": 16,
+        "paragraphs": 63,
+        "characters": 3152,
+        "first": "SU-000656-P0001",
+        "last": "SU-000656-P0063",
+        "ordered_ids_exact_against_registry": true,
+        "text_exact_against_registry": true,
+        "complete_display": true
+      },
+      {
+        "unit": "SU-000672",
+        "window": [
+          672,
+          672
+        ],
+        "event_line": 18,
+        "paragraphs": 63,
+        "characters": 3164,
+        "first": "SU-000672-P0001",
+        "last": "SU-000672-P0063",
+        "ordered_ids_exact_against_registry": true,
+        "text_exact_against_registry": true,
+        "complete_display": true
+      }
+    ],
+    "output_truncation_found": false,
+    "restoration_calls": 0,
+    "claim_basis": "Actual public command outputs: paragraph IDs, order and exact text compared mechanically with the hash-locked read-only registry; metadata counts and characters also match."
+  },
+  "phase2_display_audit": {
+    "candidate_direct_paragraph_records": 287,
+    "unique_direct_paragraph_ids": 285,
+    "declared_ranges_total": 287,
+    "declared_per_candidate_counts_match_expansion": true,
+    "displayed_direct_id_multiset_exactly_matches_declared_ranges": true,
+    "repeated_direct_paragraph_ids": {
+      "SU-000669-P0007": 2,
+      "SU-000669-P0008": 2
+    },
+    "queries_successful": 14,
+    "query_hit_records": 355,
+    "unique_query_hit_ids": 349,
+    "duplicate_query_hit_records": 6,
+    "all_query_outputs_flagged_complete": true,
+    "all_query_hit_lists_and_text_exact_against_registry": true,
+    "declared_query_inventory_matches_public_outputs": true,
+    "query_results": [
+      {
+        "term": "幻眉",
+        "hits": 15
+      },
+      {
+        "term": "眉儿",
+        "hits": 4
+      },
+      {
+        "term": "万幻天魔道",
+        "hits": 13
+      },
+      {
+        "term": "无相天魔道",
+        "hits": 6
+      },
+      {
+        "term": "千幻无情道",
+        "hits": 17
+      },
+      {
+        "term": "万幻无相道",
+        "hits": 3
+      },
+      {
+        "term": "厉儿",
+        "hits": 8
+      },
+      {
+        "term": "怨婴",
+        "hits": 14
+      },
+      {
+        "term": "雷仙使者",
+        "hits": 6
+      },
+      {
+        "term": "向家",
+        "hits": 109
+      },
+      {
+        "term": "向家女子",
+        "hits": 2
+      },
+      {
+        "term": "望月之骨",
+        "hits": 45
+      },
+      {
+        "term": "巨富",
+        "hits": 38
+      },
+      {
+        "term": "斩罗诀",
+        "hits": 75
+      }
+    ],
+    "duplicate_query_hit_ids": [
+      {
+        "paragraph_id": "SU-000454-P0004",
+        "query_terms": [
+          "万幻天魔道",
+          "千幻无情道"
+        ]
+      },
+      {
+        "paragraph_id": "SU-000646-P0054",
+        "query_terms": [
+          "万幻天魔道",
+          "千幻无情道"
+        ]
+      },
+      {
+        "paragraph_id": "SU-000673-P0030",
+        "query_terms": [
+          "万幻天魔道",
+          "无相天魔道"
+        ]
+      },
+      {
+        "paragraph_id": "SU-001251-P0006",
+        "query_terms": [
+          "万幻天魔道",
+          "千幻无情道"
+        ]
+      },
+      {
+        "paragraph_id": "SU-000846-P0013",
+        "query_terms": [
+          "向家",
+          "向家女子"
+        ]
+      },
+      {
+        "paragraph_id": "SU-000890-P0015",
+        "query_terms": [
+          "向家",
+          "向家女子"
+        ]
+      }
+    ],
+    "query_hits_overlapping_direct_phase2_paragraph_reads": {
+      "records": 60,
+      "unique_ids": 60
+    },
+    "query_hits_repeating_phase1_full_read_ids": [
+      "SU-000672-P0048",
+      "SU-000672-P0049",
+      "SU-000672-P0051",
+      "SU-000672-P0052"
+    ],
+    "failed_launch": {
+      "event_line": 31,
+      "command_rc": 1,
+      "query_at_issue": "眉儿",
+      "cause": "Incorrect Python executable path; source_read.py did not start; no novel text returned.",
+      "recovery_event_line": 33,
+      "recovery_query": "眉儿",
+      "recovery_hits": 4,
+      "recovery_complete": true
+    },
+    "output_truncation_found": false,
+    "restoration_calls": 0,
+    "actual_source_reader_successful_output_counts": {
+      "phase1_window": 3,
+      "phase2_paragraph": 287,
+      "phase2_query": 14,
+      "total": 304
+    },
+    "reader_attempts_including_failed_launch": 305,
+    "claim_basis": "Every displayed paragraph object ID/text and every query response hit list was compared to the authorized read-only registry. Counts describe output records; overlaps are not extra unique coverage."
+  },
+  "cost_and_usage": {
+    "request_usage": {
+      "input_tokens": 3975094,
+      "cached_input_tokens": 3729920,
+      "output_tokens": 97233,
+      "reasoning_output_tokens": 71871
+    },
+    "reported_source_read_output_tokens": {
+      "phase1_blind": 7384,
+      "phase2": 59488,
+      "sum": 66872,
+      "phase2_basis": "sum of tool original_token_count; includes metadata/wrappers and the failed-launch output; not billing"
+    },
+    "elapsed_seconds_from_request_record": 3501.552,
+    "financial_cost_or_per-request_credit_delta": "not available from these records; no inference made"
+  },
+  "mechanical_result": {
+    "status": "mechanically_intact_with_one_recovered_reader_launch_failure",
+    "source_output_id_text_or_query_mismatches": 0,
+    "range_count_mismatches": 0,
+    "source_display_gaps_found": 0,
+    "does_not_assess": "Chinese meaning, candidate value, provenance judgments, literary quality, or formal acceptance"
+  },
+  "actual_gaps_and_limits": [
+    "Requested model/effort are invocation fields only; server-side route is not independently verified.",
+    "The initial coverage audit is hash-bound through ingestion and its existing summary metadata reused; its selection logs were not re-parsed.",
+    "The original checker did not list the audit artifact itself among its three reviewed_inputs; this intake therefore makes no claim that it read the audit body.",
+    "No literary judgment or new blind read was performed by this mechanical intake.",
+    "Command exit status is reported separately and was not used as a substitute for output-content verification."
+  ]
+}

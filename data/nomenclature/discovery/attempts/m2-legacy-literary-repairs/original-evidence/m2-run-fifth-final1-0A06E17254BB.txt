@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File ".\build\staging\m2-repair-20260828-candidate\prepare_candidate.py", line 4209, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File ".\build\staging\m2-repair-20260828-candidate\prepare_candidate.py", line 4192, in main
+    result = self_check(
+        corpus,
+    ...<8 lines>...
+        already_applied_pointer_repairs=already_applied_pointer_repairs,
+    )
+  File ".\build\staging\m2-repair-20260828-candidate\prepare_candidate.py", line 4039, in self_check
+    fail("NOM-000502 producer record did not close P0011 owner / P0008 system boundary")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\build\staging\m2-repair-20260828-candidate\prepare_candidate.py", line 555, in fail
+    raise RuntimeError(message)
+RuntimeError: NOM-000502 producer record did not close P0011 owner / P0008 system boundary

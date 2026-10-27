@@ -1,0 +1,102 @@
+{
+  "schema": "tp3-b021-mechanical-intake-v1",
+  "intake_task_id": "01a0ff04-f926-7e43-9b2c-eb3780d28b71",
+  "intake_task_id_source": "this job stdout.jsonl first thread.started event thread_id; no owner or inherited environment ID used",
+  "intake_request_configuration": {
+    "requested_model": "gpt-6-luna",
+    "requested_effort": "max",
+    "request_evidence": "this job request.json fields/args",
+    "server_model_or_route_independently_verified": false,
+    "execution_access": "user-authorized invocation-local danger-full-access; approval=never; scope remains instruction-enforced",
+    "service_tier": "default",
+    "agents_enabled": false,
+    "actual_task_id_source": "this job stdout.jsonl first thread.started event thread_id",
+    "actual_task_id": "01a0ff04-f926-7e43-9b2c-eb3780d28b71"
+  },
+  "status": "mechanical_intake_complete_with_one_recovered_reader_launch_failure",
+  "source_checker_job": "./build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-01",
+  "source_job_artifact_hashes": {
+    "request.json": {
+      "bytes": 1990,
+      "sha256": "DD881F89422E51BD4BD370D78F61151236E403120E0C7897BF6359D6D5FB0024"
+    },
+    "blind.md": {
+      "bytes": 5700,
+      "sha256": "8427165B171CBBB2C5DC6D918C9DF9184D43E8A0DA00D558BDAED23CFBB76D86"
+    },
+    "blind.json": {
+      "bytes": 4586,
+      "sha256": "22C30B2E90803F7C409B66B0984ED3D1B02D2A0F4B0575AEBFBAE1F2314FF2C0"
+    },
+    "check.md": {
+      "bytes": 13269,
+      "sha256": "A1AB45A9A16C34384DC2A0481F1ED7CA621080BB92C72D80DE0312BE4F7CC4D0"
+    },
+    "check.json": {
+      "bytes": 11071,
+      "sha256": "DEEEAB7978B4C8037FD92C4C97E9D14E26F81CE03707EDD5E1CCA64AAF1E0410"
+    },
+    "prompt.txt": {
+      "bytes": 5700,
+      "sha256": "D43BF64B64C7C5C6CB935CF3EF8CCF30E31B186089DD9B07EAF16356B994819C"
+    },
+    "stdout.jsonl": {
+      "bytes": 555696,
+      "sha256": "86E0FCEC4CAE8486167323E88362568CAA039EF7F418BF18BE2640806DEEDCFA"
+    },
+    "stderr.log": {
+      "bytes": 459,
+      "sha256": "14908C7C499291BF62D06EB538963902E5428CF237AED6F3A79E1B20CE09B835"
+    },
+    "result.md": {
+      "bytes": 2371,
+      "sha256": "F82884EAF85F02FC090E624CFCBA4488C298EED8D4BFFD0F30A73A237E198736"
+    }
+  },
+  "mechanical_audit_json": "b021-check-display-audit.json",
+  "mechanical_audit_json_sha256": "DA1311194AA416AED032A8408226B484CE71EF02C5DC95E9381DCE062A26C454",
+  "human_summary_md": "mechanical-intake.md",
+  "human_summary_md_sha256": "5E0A7C02EDA2EFF63FC06C75F8CA5DA81080FD38217148467CB99E5A10C234E1",
+  "canonical_mapping_suggestions": [
+    {
+      "source": "blind.md",
+      "source_sha256": "8427165B171CBBB2C5DC6D918C9DF9184D43E8A0DA00D558BDAED23CFBB76D86",
+      "target": "docs/research/translation-preparation/tp3-b021-blind.md",
+      "operation": "byte-for-byte copy suggestion only"
+    },
+    {
+      "source": "check.md",
+      "source_sha256": "A1AB45A9A16C34384DC2A0481F1ED7CA621080BB92C72D80DE0312BE4F7CC4D0",
+      "target": "docs/research/translation-preparation/tp3-b021-check.md",
+      "operation": "byte-for-byte copy suggestion only"
+    },
+    {
+      "source": "blind.json",
+      "source_sha256": "22C30B2E90803F7C409B66B0984ED3D1B02D2A0F4B0575AEBFBAE1F2314FF2C0",
+      "target": "build/translation-preparation/tp3-v3/b021-blind.json",
+      "operation": "byte-for-byte copy suggestion only"
+    },
+    {
+      "source": "check.json",
+      "source_sha256": "DEEEAB7978B4C8037FD92C4C97E9D14E26F81CE03707EDD5E1CCA64AAF1E0410",
+      "target": "build/translation-preparation/tp3-v3/b021-check.json",
+      "operation": "byte-for-byte copy suggestion only"
+    }
+  ],
+  "path_resolution": {
+    "original_base": "./build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-01",
+    "source_artifacts_edited": false,
+    "preserve_original_job_as_reference_base": true,
+    "canonical_files_copied_by_this_job": false,
+    "rewrite_relative_paths": false
+  },
+  "exceptions_and_limits": [
+    "Requested model/effort are invocation fields only; server-side route is not independently verified.",
+    "The initial coverage audit is hash-bound through ingestion and its existing summary metadata reused; its selection logs were not re-parsed.",
+    "The original checker did not list the audit artifact itself among its three reviewed_inputs; this intake therefore makes no claim that it read the audit body.",
+    "No literary judgment or new blind read was performed by this mechanical intake.",
+    "Command exit status is reported separately and was not used as a substitute for output-content verification."
+  ],
+  "no_formal_acceptance": true,
+  "no_production_or_external_writes": true
+}

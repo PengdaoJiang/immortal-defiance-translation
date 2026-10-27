@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "result": "candidate_materialized_with_inherited_source_unit_manifest_discrepancy",
+  "accepted": false,
+  "formal_write_performed": false,
+  "task_id": "01a12995-0033-79f0-908c-11f7f7f5b094",
+  "pipeline_module_sha256": "B614575A80AB01119019D0C228A26513F5DC1909D8489F4886DADA2D937E761A",
+  "checks": [
+    {
+      "name": "host identity",
+      "passed": true,
+      "detail": "first stdout.jsonl thread.started matches this job task ID"
+    },
+    {
+      "name": "immutable baseline",
+      "passed": true,
+      "detail": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3; 126983 CRLF physical lines; strict UTF-8; unchanged bytes"
+    },
+    {
+      "name": "current base rebuild",
+      "passed": true,
+      "detail": "standard pipeline rebuilt B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0"
+    },
+    {
+      "name": "current paragraph manifest exact comparison",
+      "passed": true,
+      "detail": "120697 rows compared object-by-object against current pipeline segmentation"
+    },
+    {
+      "name": "current source-unit manifest structural comparison",
+      "passed": true,
+      "detail": "2079 rows; all IDs, order, and non-hash fields match current pipeline segmentation"
+    },
+    {
+      "name": "pre-existing source-unit critical hash comparison",
+      "passed": false,
+      "detail": "[{\"existing_values\": {\"critical_sha256\": \"EF7EF061AA5962412124EB02106E502B06D987EF5821CC8D18FE8A369FEFB588\"}, \"fields\": [\"critical_sha256\"], \"pipeline_values\": {\"critical_sha256\": \"1EB4A3664FFA5AC3C5D724C5342BF002065B30923CB826E3352BCE0662AD6F61\"}, \"record_id\": \"SU-000169\", \"row\": 169}, {\"existing_values\": {\"critical_sha256\": \"9B05BC67B73F501942D37E76D8634F9B5E33C33057749E7DEED371641BE74A16\"}, \"fields\": [\"critical_sha256\"], \"pipeline_values\": {\"critical_sha256\": \"FF2B5889E54B2810906D519E8C9819F068E040411508C75248DE1AEC6B1602F7\"}, \"record_id\": \"SU-000289\", \"row\": 289}, {\"existing_values\": {\"critical_sha256\": \"FCABD3BD2BBE194D4311A9E669A85294815591D825A068D302926DB96466A3C4\"}, \"fields\": [\"critical_sha256\"], \"pipeline_values\": {\"critical_sha256\": \"044814F5DAA5B01170A218E9A7E752C58BD3DB14C843C371E8F93D11AF1174EA\"}, \"record_id\": \"SU-000298\", \"row\": 298}]"
+    },
+    {
+      "name": "candidate patch contract",
+      "passed": true,
+      "detail": "standard validate_patch_ledger accepted candidate with 30 adopted additions"
+    },
+    {
+      "name": "full-line anchors and expected occurrences",
+      "passed": true,
+      "detail": "all 30 immutable source lines, full-line hashes, P anchor payloads, and exact per-anchor occurrence counts matched"
+    },
+    {
+      "name": "patch application",
+      "passed": true,
+      "detail": "pipeline apply_patches applied exactly one occurrence for each of the 30 adopted patch IDs"
+    },
+    {
+      "name": "diff containment",
+      "passed": true,
+      "detail": "the only critical physical lines changed are the 30 adopted baseline source lines"
+    },
+    {
+      "name": "stable source structure",
+      "passed": true,
+      "detail": "all source-unit and paragraph IDs/order and chapter topology retained; structure signature 3737E5097E6FC8F0DC0A88CBB16F9B378F55E742155B4BD8BF4C42EF894C39CE"
+    },
+    {
+      "name": "M2 boundary",
+      "passed": true,
+      "detail": "old snapshot/projection only recorded as prior locks; neither regenerated nor edited"
+    },
+    {
+      "name": "write boundary",
+      "passed": true,
+      "detail": "all generated files and source copies are contained in the new job child directory"
+    }
+  ],
+  "base": {
+    "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "patches_sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA",
+    "critical_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+    "paragraph_manifest_sha256": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD",
+    "source_unit_manifest_sha256": "8DCBAE75A03321343D21F290B8DA3E9B5262866D620DCB47FC9A3C8D095E9E20",
+    "source_unit_manifest_comparison": {
+      "rows_checked": 2079,
+      "exact_match": false,
+      "allowed_differences": [
+        {
+          "row": 169,
+          "record_id": "SU-000169",
+          "fields": [
+            "critical_sha256"
+          ],
+          "existing_values": {
+            "critical_sha256": "EF7EF061AA5962412124EB02106E502B06D987EF5821CC8D18FE8A369FEFB588"
+          },
+          "pipeline_values": {
+            "critical_sha256": "1EB4A3664FFA5AC3C5D724C5342BF002065B30923CB826E3352BCE0662AD6F61"
+          }
+        },
+        {
+          "row": 289,
+          "record_id": "SU-000289",
+          "fields": [
+            "critical_sha256"
+          ],
+          "existing_values": {
+            "critical_sha256": "9B05BC67B73F501942D37E76D8634F9B5E33C33057749E7DEED371641BE74A16"
+          },
+          "pipeline_values": {
+            "critical_sha256": "FF2B5889E54B2810906D519E8C9819F068E040411508C75248DE1AEC6B1602F7"
+          }
+        },
+        {
+          "row": 298,
+          "record_id": "SU-000298",
+          "fields": [
+            "critical_sha256"
+          ],
+          "existing_values": {
+            "critical_sha256": "FCABD3BD2BBE194D4311A9E669A85294815591D825A068D302926DB96466A3C4"
+          },
+          "pipeline_values": {
+            "critical_sha256": "044814F5DAA5B01170A218E9A7E752C58BD3DB14C843C371E8F93D11AF1174EA"
+          }
+        }
+      ]
+    },
+    "m2_snapshot_sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+    "m2_projection_sha256": "F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C"
+  },
+  "candidate": {
+    "patches_sha256": "EDEE72D5AE94D31E4DEF6242BD83AC677088E9AA59F22135D3B976ED4B653586",
+    "critical_sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+    "paragraph_manifest_sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204",
+    "source_unit_manifest_sha256": "EA5035101542553EB03324434E023E7B57A21A11868B577740519E84A03FAB64",
+    "patch_count_added": 30,
+    "changed_paragraphs": 30,
+    "changed_source_units": 29
+  }
+}

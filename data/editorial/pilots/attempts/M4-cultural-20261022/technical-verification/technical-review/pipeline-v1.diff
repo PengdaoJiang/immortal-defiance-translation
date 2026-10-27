@@ -1,0 +1,330 @@
+--- build\native-construction\root-cultural-transfer-correction-20261018\before\scripts\novel_pipeline.py
++++ pipeline-reviewed-v1.py
+@@ -10571,6 +10571,7 @@
+     receipt_path: Path | None = None,
+     m2_snapshot_path: Path = M2_NOMENCLATURE_SNAPSHOT_PATH,
+     captured_at: str | None = None,
++    replace_stale: bool = False,
+ ) -> dict[str, Any]:
+     if (
+         not nomenclature_report.get("valid")
+@@ -10648,7 +10649,9 @@
+             "M3 PROJECT receipt chain does not govern the current snapshot: "
+             + "; ".join(chain_errors)
+         )
++    replaced_raw: bytes | None = None
+     if output_path.exists():
++        replaced_raw = output_path.read_bytes()
+         existing = load_json(output_path)
+         if existing.get("status") == "captured":
+             existing_report = validate_m3_naming_snapshot(
+@@ -10661,7 +10664,24 @@
+             if existing_report["complete"]:
+                 return existing_report
+             raise PipelineError("Refusing to overwrite an invalid or stale captured M3 snapshot")
+-        if existing.get("status") != "not-started":
++        if existing.get("status") == "stale" and replace_stale:
++            old_ids = {existing.get(f) for f in (
++                "producer_receipt_id", "review_receipt_id", "adjudication_receipt_id"
++            )}
++            if (len(old_ids) != 3 or old_ids & {producer_id, review_id, adjudication_id}
++                    or any(by_id.get(r, {}).get("status") not in {"stale", "superseded"} for r in old_ids)):
++                raise PipelineError("M3 stale replacement requires the closed old chain and a new PROJECT chain")
++            expected_predecessor = {**existing, "status": "captured"}
++            archived = False
++            for witness in (output_path.parent / "history").glob(f"{output_path.stem}-*.json"):
++                witness_raw = witness.read_bytes()
++                if (witness.name == f"{output_path.stem}-{sha256_bytes(witness_raw)}.json"
++                        and json.loads(witness_raw) == expected_predecessor):
++                    archived = True
++                    break
++            if not archived:
++                raise PipelineError("M3 stale replacement requires its exact hash-named captured predecessor archive")
++        elif existing.get("status") != "not-started":
+             raise PipelineError(
+                 f"Refusing to overwrite M3 snapshot status {existing.get('status')!r}"
+             )
+@@ -10687,6 +10707,8 @@
+                 "M3 snapshot candidate failed validation: "
+                 + "; ".join(report["errors"][:12])
+             )
++        if replaced_raw is not None and output_path.read_bytes() != replaced_raw:
++            raise PipelineError("M3 snapshot changed during capture preflight")
+         atomic_write_bytes(output_path, temporary_path.read_bytes())
+         return report
+     finally:
+@@ -17782,6 +17804,122 @@
+         return Path(handle.name)
+ 
+ 
++def _prepare_m3_successor_registry(
++    candidate_path: Path,
++    *,
++    registry_path: Path,
++    snapshot: dict[str, Any],
++    pilot: dict[str, Any],
++    style: dict[str, Any],
++) -> tuple[str, list[dict[str, str]], set[str]]:
++    """Preserve history while replacing only declared, accepted M3 packages.
++
++    This is the existing receipt lifecycle contract, not literary authority.
++    The caller still validates every current package and its exact payload.
++    PROJECT acceptance remains downstream of the formal package transaction.
++    """
++    if candidate_path.resolve() == registry_path.resolve():
++        raise PipelineError("M3 successor registry must differ from the official registry")
++    official = _read_exact_tsv_rows(
++        registry_path, TASK_RECEIPT_HEADER, label="official receipt registry"
++    )
++    candidate = _read_exact_tsv_rows(
++        candidate_path, TASK_RECEIPT_HEADER, label="M3 successor registry", require_rows=True
++    )
++    prefix, incoming = candidate[:len(official)], candidate[len(official):]
++    if not incoming or [r["receipt_id"] for r in prefix] != [r["receipt_id"] for r in official]:
++        raise PipelineError("M3 successor must preserve official row order and append new chains")
++    old_by_id = {r["receipt_id"]: r for r in official}
++    new_ids = [r["receipt_id"] for r in incoming]
++    if len(set(new_ids)) != len(new_ids) or set(new_ids) & set(old_by_id):
++        raise PipelineError("M3 successor refuses duplicate or recycled receipt IDs")
++    if any(r["stage"] != "M3" or not r["scope_id"].startswith("M3-N2N4-") for r in incoming):
++        raise PipelineError("M3 successor appends only package chains; PROJECT follows assembly")
++    changed_scopes = {r["scope_id"] for r in incoming}
++
++    def accepted_chain(stage: str, scope: str) -> set[str]:
++        matches = [r for r in official if r["stage"] == stage and r["scope_id"] == scope
++                   and r["role"] == "adjudicator" and r["status"] == "accepted"]
++        if len(matches) != 1:
++            raise PipelineError(f"M3 successor requires one current accepted {stage}/{scope} chain")
++        adjudicator = matches[0]
++        reviewer = old_by_id.get(adjudicator["review_of_receipt_id"], {})
++        producer = old_by_id.get(reviewer.get("review_of_receipt_id", ""), {})
++        rows = [producer, reviewer, adjudicator]
++        if ([r.get("role") for r in rows] != ["producer", "counter-reviewer", "adjudicator"]
++                or [r.get("status") for r in rows] != ["completed", "completed", "accepted"]
++                or any(r.get("stage") != stage or r.get("scope_id") != scope for r in rows)):
++            raise PipelineError(f"M3 successor predecessor chain is incomplete: {scope}")
++        return {r["receipt_id"] for r in rows}
++
++    fields = ("producer_receipt_id", "review_receipt_id", "adjudication_receipt_id")
++    if snapshot.get("status") != "captured":
++        raise PipelineError("M3 successor requires the current captured predecessor snapshot")
++    project_ids = accepted_chain("M3", "PROJECT")
++    if {snapshot.get(f) for f in fields} != project_ids:
++        raise PipelineError("M3 successor snapshot does not identify the current PROJECT chain")
++    required_closed = set(project_ids)
++    for scope in changed_scopes:
++        required_closed.update(accepted_chain("M3", scope))
++    for control, status, scope in (
++        (pilot, "approved", "PROJECT-M4-PILOT"),
++        (style, "frozen", "PROJECT-M4-STYLE"),
++    ):
++        if control.get("status") == "not-started":
++            continue
++        if control.get("status") != status:
++            raise PipelineError("M3 successor requires completed or not-started M4 controls")
++        chain = accepted_chain("M4", scope)
++        if {control.get(f) for f in fields} != chain:
++            raise PipelineError(f"M3 successor control does not identify its current chain: {scope}")
++        required_closed.update(chain)
++
++    changed_ids: set[str] = set()
++    immutable = [f for f in TASK_RECEIPT_HEADER if f not in {"status", "notes"}]
++    for before, after in zip(official, prefix, strict=True):
++        receipt_id = before["receipt_id"]
++        if any(before[f] != after[f] for f in immutable):
++            raise PipelineError(f"M3 successor may not mutate receipt provenance: {receipt_id}")
++        if before == after:
++            continue
++        if (receipt_id not in required_closed
++                or before["status"] in {"stale", "superseded"}
++                or after["status"] not in {"stale", "superseded"}
++                or not after["notes"].strip() or before["notes"] == after["notes"]):
++            raise PipelineError(f"M3 successor permits only documented dependent-chain closure: {receipt_id}")
++        changed_ids.add(receipt_id)
++    if changed_ids != required_closed:
++        raise PipelineError("M3 successor must close exactly the affected package, PROJECT and M4 chains")
++    # validate_task_receipts in the caller checks whole-chain lifecycle agreement,
++    # actual identities, timestamps, hashes and links, including historical rows.
++    return _tsv_rows_text(TASK_RECEIPT_HEADER, candidate), incoming, changed_scopes
++
++
++def _m3_successor_control_payloads(
++    originals: dict[Path, bytes],
++) -> dict[Path, bytes]:
++    """Archive exact controls and invalidate dependencies in the same transaction."""
++    payloads: dict[Path, bytes] = {}
++    for path in (M3_NAMING_SNAPSHOT_PATH, PILOT_APPROVAL_PATH, STYLE_FREEZE_PATH):
++        raw = originals[path]
++        document = json.loads(raw)
++        if document["status"] == "not-started":
++            continue
++        archive = path.parent / "history" / f"{path.stem}-{sha256_bytes(raw)}{path.suffix}"
++        if archive.exists():
++            if archive.read_bytes() != raw:
++                raise PipelineError(f"M3 successor historical archive collision: {archive}")
++        else:
++            payloads[archive] = raw
++        document["status"] = "stale"
++        payloads[path] = (json.dumps(document, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
++    gate = json.loads(originals[GATE_PATH])
++    for decision in ("english_naming_system_approved", "pilot_translation_approved", "style_guide_frozen"):
++        gate["editorial_decisions"][decision] = False
++    payloads[GATE_PATH] = (json.dumps(gate, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
++    return payloads
++
++
+ def _validate_m3_accepted_scope_uniqueness(receipts: dict[str, Any]) -> None:
+     accepted_by_scope: defaultdict[str, list[str]] = defaultdict(list)
+     for receipt_id, receipt in receipts["by_id"].items():
+@@ -17823,6 +17961,7 @@
+     candidate_root: Path = M3_CANDIDATE_ROOT,
+     *,
+     candidate_receipts_path: Path | None = None,
++    successor_registry_path: Path | None = None,
+     registry_path: Path = TASK_RECEIPTS_PATH,
+ ) -> dict[str, Any]:
+     """Atomically promote one complete M3 package/table candidate.
+@@ -17845,13 +17984,36 @@
+     )
+     candidate_manifest_path = candidate_nomenclature_dir / "manifest.json"
+     candidate_coverage_path = candidate_nomenclature_dir / "n0-inventory-coverage.tsv"
++    if successor_registry_path is not None and candidate_receipts_path is not None:
++        raise PipelineError("Choose either initial package receipts or a full successor registry")
++    successor_originals: dict[Path, bytes] = {}
++    successor_inputs: dict[Path, bytes] = {}
++    if successor_registry_path is not None:
++        formal_paths = [registry_path, RESEARCH_SOURCES_PATH, NOMENCLATURE_MANIFEST_PATH,
++                        M2_NOMENCLATURE_SNAPSHOT_PATH, M3_NAMING_SNAPSHOT_PATH,
++                        PILOT_APPROVAL_PATH, STYLE_FREEZE_PATH, GATE_PATH]
++        formal_paths.extend(NOMENCLATURE_DIR / f"{name}.tsv" for name in NOMENCLATURE_TABLE_SCHEMAS)
++        formal_paths.extend(TERMBASE_DIR / f"{name}.tsv" for name in TERMBASE_TABLE_SCHEMAS)
++        successor_originals = {path: path.read_bytes() for path in formal_paths}
++        candidate_paths = [successor_registry_path, candidate_manifest_path,
++                           candidate_coverage_path, candidate_sources_path]
++        candidate_paths.extend(candidate_nomenclature_dir / f"{name}.tsv" for name in NOMENCLATURE_TABLE_SCHEMAS)
++        candidate_paths.extend(candidate_termbase_dir / f"{name}.tsv" for name in TERMBASE_TABLE_SCHEMAS)
++        successor_inputs = {path: path.read_bytes() for path in candidate_paths}
+ 
+     config, source_text, lines, records, corpus, critical_sha256 = (
+         _current_corpus_for_assembly()
+     )
+     current_report = validate_nomenclature(
+-        corpus, critical_sha256, receipt_path=registry_path, _chinese_only=True
+-    )
++        corpus, critical_sha256, receipt_path=registry_path,
++        _chinese_only=successor_registry_path is None,
++    )
++    if successor_registry_path is not None:
++        prior_m3 = validate_m3_naming_snapshot(
++            current_report, critical_sha256, receipt_path=registry_path
++        )
++        if not current_report["valid"] or not prior_m3["complete"]:
++            raise PipelineError("M3 successor requires the exact accepted predecessor naming projection")
+     current_snapshot = validate_m2_nomenclature_snapshot(
+         current_report, critical_sha256, receipt_path=registry_path
+     )
+@@ -17874,9 +18036,21 @@
+     if candidate_coverage_bytes != current_coverage_bytes:
+         raise PipelineError("M3 candidate may not alter the frozen N0 coverage ledger")
+ 
+-    combined_text, candidate_receipt_rows = _prepare_m3_receipt_merge(
+-        candidate_receipts, registry_path=registry_path
+-    )
++    changed_scopes: set[str] | None = None
++    if successor_registry_path is None:
++        combined_text, candidate_receipt_rows = _prepare_m3_receipt_merge(
++            candidate_receipts, registry_path=registry_path
++        )
++    else:
++        official_receipts = validate_task_receipts(registry_path)
++        if not official_receipts["valid"]:
++            raise PipelineError("M3 successor requires a valid official receipt registry")
++        combined_text, candidate_receipt_rows, changed_scopes = _prepare_m3_successor_registry(
++            successor_registry_path, registry_path=registry_path,
++            snapshot=json.loads(successor_originals[M3_NAMING_SNAPSHOT_PATH]),
++            pilot=json.loads(successor_originals[PILOT_APPROVAL_PATH]),
++            style=json.loads(successor_originals[STYLE_FREEZE_PATH]),
++        )
+     if any(row["scope_id"] == "PROJECT" for row in candidate_receipt_rows):
+         raise PipelineError(
+             "M3 package assembly refuses PROJECT receipts; merge the PROJECT chain "
+@@ -17957,13 +18131,19 @@
+             review_id = adjudication["review_of_receipt_id"]
+             review = combined_receipts["by_id"].get(review_id, {})
+             producer_id = review.get("review_of_receipt_id", "")
+-            exact_batch_chain_ids.update(
+-                {producer_id, review_id, adjudication_id}
+-            )
++            if changed_scopes is None or batch_id in changed_scopes:
++                exact_batch_chain_ids.update({producer_id, review_id, adjudication_id})
++            else:
++                # Unchanged packages retain the exact existing accepted chain.
++                for receipt_id in (producer_id, review_id, adjudication_id):
++                    old = official_receipts["by_id"].get(receipt_id, {})
++                    new = combined_receipts["by_id"][receipt_id]
++                    if any(old.get(f) != new.get(f) for f in TASK_RECEIPT_HEADER):
++                        raise PipelineError(f"M3 successor changed an inherited package chain: {batch_id}")
+         if incoming_receipt_ids != exact_batch_chain_ids:
+             raise PipelineError(
+                 "M3 package receipt candidate must contain exactly the three-row "
+-                "chain for every declared package"
++                "chain for every new or replaced package"
+             )
+ 
+         termbase_report = validate_termbase(
+@@ -18021,6 +18201,11 @@
+             payloads[TERMBASE_DIR / f"{table_name}.tsv"] = (
+                 candidate_termbase_dir / f"{table_name}.tsv"
+             ).read_bytes()
++        if successor_registry_path is not None:
++            payloads.update(_m3_successor_control_payloads(successor_originals))
++            for path, expected in {**successor_originals, **successor_inputs}.items():
++                if path.read_bytes() != expected:
++                    raise PipelineError(f"M3 successor input changed during preflight: {path}")
+         post_write: dict[str, Any] = {}
+ 
+         def verify_formal_projection() -> None:
+@@ -19383,6 +19568,7 @@
+     report = assemble_m3_naming_system(
+         args.candidate_root,
+         candidate_receipts_path=args.receipts,
++        successor_registry_path=args.successor_registry,
+     )
+     print(
+         "M3 naming system assembled atomically: "
+@@ -19420,11 +19606,11 @@
+     return 0
+ 
+ 
+-def command_m3_snapshot_capture(_: argparse.Namespace) -> int:
++def command_m3_snapshot_capture(args: argparse.Namespace) -> int:
+     _, _, _, _, corpus, critical_sha256 = _current_corpus_for_assembly()
+     nomenclature_report = validate_nomenclature(corpus, critical_sha256)
+     report = capture_m3_naming_snapshot(
+-        nomenclature_report, critical_sha256
++        nomenclature_report, critical_sha256, replace_stale=args.replace_stale
+     )
+     print(
+         "M3 English naming snapshot captured atomically"
+@@ -20079,6 +20265,10 @@
+         default=None,
+         help="batch receipt TSV override (default: <candidate-root>/receipts.tsv)",
+     )
++    m3_assemble.add_argument(
++        "--successor-registry", type=Path, default=None,
++        help="full lifecycle-and-append registry for an authorized local M3 successor; preserves unchanged chains",
++    )
+     m3_assemble.set_defaults(func=command_m3_assemble)
+     m3_receipts_assemble = subparsers.add_parser(
+         "m3-receipts-assemble",
+@@ -20097,6 +20287,10 @@
+     m3_snapshot_capture = subparsers.add_parser(
+         "m3-snapshot-capture",
+         help="Capture the accepted M3 English naming PROJECT snapshot atomically",
++    )
++    m3_snapshot_capture.add_argument(
++        "--replace-stale", action="store_true",
++        help="replace only a stale snapshot with an exact archived predecessor and a new accepted PROJECT chain",
+     )
+     m3_snapshot_capture.set_defaults(func=command_m3_snapshot_capture)
+     receipts_assemble = subparsers.add_parser(

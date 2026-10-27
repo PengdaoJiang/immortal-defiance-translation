@@ -1,0 +1,246 @@
+diff --git a/scripts/m2_recovery_successor.py b/scripts/m2_recovery_successor.py
+--- a/scripts/m2_recovery_successor.py
++++ b/scripts/m2_recovery_successor.py
+@@ -226,6 +226,18 @@
+     "path": "data/governance/incidents/M0-M2-EXTERNAL-COMPATIBILITY-20261003.json",
+     "sha256": "6625A7810B50E6BB4AA2FECB789DC8826AA6B67D27A65BBBF30C8E6B9CA846A1",
+ }
++LEGACY_ASSET_DELIVERABLES_SUCCESSOR_PATH = (
++    "data/governance/incidents/M0-M2-LEGACY-ASSETS-DELIVERABLES-COMPATIBILITY-20261004.json"
++)
++LEGACY_ASSET_DELIVERABLES_PREDECESSOR = {
++    "path": "data/governance/incidents/M0-M2-LEGACY-ASSETS-COMPATIBILITY-20261004.json",
++    "sha256": "2D632F3B3AECED562E16214B0519ED969B76738C9778E5338B852DE49DB3E1E7",
++}
++LEGACY_ASSET_RETIRED_M3_DELIVERABLES = (
++    "data/termbase/corpus-manifest.json",
++    "data/termbase/candidates.tsv",
++    "data/termbase/candidate-links.tsv",
++)
+ LEGACY_ASSET_CORRECTIONS = {
+     "A": ("build/cli-construction/legacy-A-jisi-counter-20261004-a/job-01/corrected-edits.json",
+           "01824C06749A98DBFE0F3B525459B3DE3FFF6DB42DE47257A77CF5BEEF0C61FA"),
+@@ -634,6 +646,11 @@
+ def m0_external_route_compatibility(p: Any, audit: dict[str, Any] | None,
+                                    receipts: dict[str, Any]) -> dict[str, Any]:
+     """Exact reviewed technical inheritance; never relabel M0 or M1 authorship."""
++    deliverables_path = p.ROOT / LEGACY_ASSET_DELIVERABLES_SUCCESSOR_PATH
++    if deliverables_path.is_file():
++        return validate_legacy_asset_deliverables_successor(
++            p, deliverables_path, receipts, audit=audit, verify_live=True
++        )
+     successor_path = p.ROOT / "data/governance/incidents/M0-M2-LEGACY-ASSETS-COMPATIBILITY-20261004.json"
+     if successor_path.is_file():
+         return validate_legacy_asset_successor(p, successor_path, receipts, audit=audit, verify_live=True)
+@@ -772,6 +789,211 @@
+             'new_literary_acceptance': False, 'm1_re_signed': False, 'receipt_input_rewritten': False}
+ 
+ 
++def _validate_legacy_deliverables_technical_evidence(
++    p: Any, root: Path, evidence: dict[str, Any], transition: dict[str, Any]
++) -> None:
++    technical = evidence["technical_evidence"]
++    if not isinstance(technical, list) or len(technical) != 2:
++        raise p.PipelineError("deliverables successor requires one technical P/C pair")
++    for row in technical:
++        if (not isinstance(row, dict) or set(row) != {"task_id", "artifact"}
++            or not p._pipeline_governance.is_canonical_codex_task_id(row["task_id"])):
++            raise p.PipelineError("deliverables successor technical identity differs")
++    if technical[0]["task_id"] == technical[1]["task_id"]:
++        raise p.PipelineError("deliverables successor technical review is not independent")
++
++    producer_path = _legacy_locked_ref(p, root, technical[0]["artifact"])
++    review_path = _legacy_locked_ref(p, root, technical[1]["artifact"])
++    producer = json.loads(producer_path.read_text(encoding="utf-8"))
++    review = json.loads(review_path.read_text(encoding="utf-8"))
++    subject = _legacy_canonical_sha256(
++        {key: value for key, value in evidence.items() if key not in {"technical_evidence", "notes"}}
++    )
++    producer_keys = {"schema_version", "task_id", "subject_sha256", "candidate_sha256", "candidate_diff_sha256", "readable_evidence"}
++    if (set(producer) != producer_keys or producer["schema_version"] != 1
++        or producer["task_id"] != technical[0]["task_id"]
++        or producer["task_id"] != _legacy_thread_id(p, producer_path.parent.parent)
++        or producer["subject_sha256"] != subject
++        or producer["candidate_sha256"] != evidence["milestone_candidate"]["sha256"]
++        or producer["candidate_diff_sha256"] != evidence["milestone_diff"]["sha256"]):
++        raise p.PipelineError("deliverables successor producer manifest differs")
++    producer_readable = _legacy_locked_ref(p, root, producer["readable_evidence"])
++    if producer_readable != producer_path.parent / "handoff.md":
++        raise p.PipelineError("deliverables successor producer handoff path differs")
++
++    review_keys = {
++        "schema_version", "task_id", "subject_sha256", "producer_output_sha256",
++        "producer_candidate", "disposition", "readable_evidence", "reviewed_files",
++        "new_literary_acceptance",
++    }
++    if (set(review) != review_keys or review["schema_version"] != 1
++        or review["task_id"] != technical[1]["task_id"]
++        or review["task_id"] != _legacy_thread_id(p, review_path.parent.parent)
++        or review["subject_sha256"] != subject
++        or review["producer_output_sha256"] != technical[0]["artifact"]["sha256"]
++        or review["producer_candidate"] != technical[0]["artifact"]
++        or review["disposition"] != "verified-technical-only"
++        or review["new_literary_acceptance"] is not False):
++        raise p.PipelineError("deliverables successor independent review differs")
++    readable = _legacy_locked_ref(p, root, review["readable_evidence"])
++    if readable != review_path.parent / "counter-review.md":
++        raise p.PipelineError("deliverables successor C report path differs")
++
++    before_ref = {"path": transition["before_copy"], "sha256": transition["before_sha256"]}
++    after_ref = {"path": transition["candidate_copy"], "sha256": transition["after_sha256"]}
++    required_reviewed = [
++        before_ref, after_ref, evidence["milestone_candidate"], evidence["milestone_diff"],
++        evidence["technical_patch"],
++        evidence["pipeline_snapshot"], evidence["recovery_snapshot"], evidence["installed_code"],
++    ]
++    reviewed = review["reviewed_files"]
++    if not isinstance(reviewed, list) or reviewed != required_reviewed:
++        raise p.PipelineError("deliverables successor C reviewed-file scope differs")
++    for ref in reviewed:
++        _legacy_locked_ref(p, root, ref)
++
++
++def _legacy_exact_m3_deliverables_after(raw: bytes) -> bytes:
++    text = raw.decode("utf-8")
++    document = json.loads(text)
++    expected = copy.deepcopy(document)
++    m3 = next(row for row in expected["milestones"] if row["milestone_id"] == "M3")
++    newline = "\r\n" if "\r\n" in text else "\n"
++    for deliverable in LEGACY_ASSET_RETIRED_M3_DELIVERABLES:
++        if m3["deliverables"].count(deliverable) != 1:
++            raise ValueError("retired M3 deliverable is not unique in the locked before file")
++        m3["deliverables"].remove(deliverable)
++        line = "        " + json.dumps(deliverable, ensure_ascii=False) + "," + newline
++        if text.count(line) != 1:
++            raise ValueError("retired M3 deliverable byte line is not unique")
++        text = text.replace(line, "", 1)
++    if json.loads(text) != expected:
++        raise ValueError("exact M3 byte removal changes another JSON field")
++    return text.encode("utf-8")
++
++
++def validate_legacy_asset_deliverables_successor(
++    p: Any, candidate_path: Path, receipts: dict[str, Any], *,
++    audit: dict[str, Any] | None = None, verify_live: bool = False,
++) -> dict[str, Any]:
++    """Allow only the exact three retired M3 display entries over the locked parent."""
++    root = Path(p.ROOT).resolve()
++    candidate_path = Path(candidate_path).resolve()
++    expected_path = (root / LEGACY_ASSET_DELIVERABLES_SUCCESSOR_PATH).resolve()
++    if candidate_path != expected_path:
++        raise p.PipelineError("deliverables successor path differs")
++    evidence = json.loads(candidate_path.read_text(encoding="utf-8"))
++    required = {
++        "schema_version", "compatibility_id", "predecessor", "previous_current_payload_sha256",
++        "milestone_transition", "current_payload", "stable_projection_sha256",
++        "milestone_candidate", "milestone_diff", "technical_patch",
++        "pipeline_snapshot", "recovery_snapshot", "installed_code",
++        "new_literary_acceptance", "technical_evidence", "notes",
++    }
++    if (set(evidence) != required or evidence["schema_version"] != 1
++        or evidence["compatibility_id"] != "M0-M2-LEGACY-ASSETS-DELIVERABLES-COMPATIBILITY-20261004"
++        or evidence["new_literary_acceptance"] is not False):
++        raise p.PipelineError("deliverables successor structure/identity differs")
++    if evidence["predecessor"] != LEGACY_ASSET_DELIVERABLES_PREDECESSOR:
++        raise p.PipelineError("deliverables successor predecessor differs")
++    parent_path = _legacy_locked_ref(p, root, evidence["predecessor"])
++    parent = json.loads(parent_path.read_text(encoding="utf-8"))
++    parent_result = validate_legacy_asset_successor(
++        p, parent_path, receipts, audit=audit, verify_live=False
++    )
++    if not parent_result.get("valid"):
++        raise p.PipelineError("deliverables successor parent is not valid")
++    if evidence["previous_current_payload_sha256"] != _legacy_canonical_sha256(parent["current_payload"]):
++        raise p.PipelineError("deliverables successor prior payload digest differs")
++
++    transition = evidence["milestone_transition"]
++    if (not isinstance(transition, dict)
++        or set(transition) != {"path", "before_copy", "candidate_copy", "before_sha256", "after_sha256"}
++        or transition["path"] != "data/editorial/milestones.json"):
++        raise p.PipelineError("deliverables successor must have exactly one milestone transition")
++    prior_row = next((row for row in parent["file_transitions"] if row["path"] == transition["path"]), None)
++    if (prior_row is None or transition["before_copy"] != prior_row["candidate_copy"]
++        or transition["before_sha256"] != prior_row["after_sha256"]):
++        raise p.PipelineError("deliverables successor before-state does not follow its parent")
++    before_path = _legacy_locked_ref(
++        p, root, {"path": transition["before_copy"], "sha256": transition["before_sha256"]}
++    )
++    after_path = _legacy_locked_ref(
++        p, root, {"path": transition["candidate_copy"], "sha256": transition["after_sha256"]}
++    )
++    if not after_path.is_relative_to(root / "build/cli-construction"):
++        raise p.PipelineError("deliverables successor candidate escapes the construction workspace")
++    before_raw = before_path.read_bytes()
++    after_raw = after_path.read_bytes()
++    if after_raw != _legacy_exact_m3_deliverables_after(before_raw):
++        raise p.PipelineError("deliverables successor contains bytes beyond the exact three entry deletions")
++    milestone_candidate_path = _legacy_locked_ref(p, root, evidence["milestone_candidate"])
++    milestone_diff_path = _legacy_locked_ref(p, root, evidence["milestone_diff"])
++    if (milestone_candidate_path.suffix != ".json" or milestone_diff_path.suffix != ".diff"):
++        raise p.PipelineError("deliverables successor milestone candidate/diff paths differ")
++    before = p.validate_milestone_contract(before_path)
++    after = p.validate_milestone_contract(after_path)
++    if p.validate_milestone_contract(milestone_candidate_path) != after:
++        raise p.PipelineError("full producer milestone candidate differs from the reviewed after projection")
++    expected_after = copy.deepcopy(before)
++    m3 = next(row for row in expected_after["milestones"] if row["milestone_id"] == "M3")
++    for deliverable in LEGACY_ASSET_RETIRED_M3_DELIVERABLES:
++        if m3["deliverables"].count(deliverable) != 1:
++            raise p.PipelineError("retired M3 deliverable is not present exactly once in the parent")
++        m3["deliverables"].remove(deliverable)
++    if after != expected_after:
++        raise p.PipelineError("deliverables successor changes fields beyond the exact three M3 entries")
++    if verify_live:
++        live = (root / transition["path"]).resolve()
++        if not live.is_file() or _legacy_sha256(live.read_bytes()) != transition["after_sha256"]:
++            raise p.PipelineError("live milestones differ from the exact reviewed deliverables successor")
++
++    current_payload = copy.deepcopy(parent["current_payload"])
++    current_payload["milestone_contract_sha256"] = transition["after_sha256"]
++    stable = {key: value for key, value in current_payload.items() if key != "milestone_contract_sha256"}
++    if (evidence["current_payload"] != current_payload
++        or evidence["stable_projection_sha256"] != _legacy_canonical_sha256(stable)
++        or evidence["stable_projection_sha256"] != parent["stable_projection_sha256"]):
++        raise p.PipelineError("deliverables successor changes stable M0 foundation fields")
++
++    technical_patch = _legacy_locked_ref(p, root, evidence["technical_patch"])
++    pipeline_snapshot = _legacy_locked_ref(p, root, evidence["pipeline_snapshot"])
++    recovery_snapshot = _legacy_locked_ref(p, root, evidence["recovery_snapshot"])
++    review_snapshot_path = _legacy_locked_ref(p, root, evidence["technical_evidence"][1]["artifact"])
++    installed_code = _legacy_locked_ref(p, root, evidence["installed_code"])
++    if (pipeline_snapshot != review_snapshot_path.parent / "novel_pipeline.py"
++        or recovery_snapshot != review_snapshot_path.parent / "m2_recovery_successor.before.py"
++        or installed_code != review_snapshot_path.parent / "m2_recovery_successor.py"):
++        raise p.PipelineError("deliverables successor C source snapshots are outside its locked candidate")
++    if (technical_patch.suffix != ".patch"
++        or _legacy_sha256(pipeline_snapshot.read_bytes()) != "31DF739E561D6E9020823F5BB3420B4BC43AA6475F787B2FB797CB5015480294"
++        or _legacy_sha256(recovery_snapshot.read_bytes()) != "FF7A7BA093B6A19129E753EE58FC23574F4F60D924242CB111146CDB9E08DC81"):
++        raise p.PipelineError("deliverables successor technical source locks differ")
++    if _legacy_sha256(installed_code.read_bytes()) != _legacy_sha256((root / "scripts/m2_recovery_successor.py").read_bytes()):
++        raise p.PipelineError("installed successor code differs from the C-reviewed candidate")
++    _validate_legacy_deliverables_technical_evidence(p, root, evidence, transition)
++
++    if verify_live:
++        live_payload = p.m0_foundation_payload(audit if audit is not None else _legacy_rebuild_audit(p))
++        if live_payload != current_payload:
++            raise p.PipelineError("deliverables successor live M0 foundation differs")
++    return {
++        **parent_result,
++        "valid": True,
++        "binding": "exact-three-retired-m3-deliverables-transition",
++        "compatibility_path": candidate_path.relative_to(root).as_posix(),
++        "compatibility_sha256": _legacy_sha256(candidate_path.read_bytes()),
++        "current_subject_sha256": _legacy_canonical_sha256(current_payload),
++        "new_literary_acceptance": False,
++        "m1_re_signed": False,
++        "receipt_input_rewritten": False,
++        "transition": transition,
++        "retained_m3_term_base_tables": [
++            "data/termbase/entities.tsv", "data/termbase/terms.tsv",
++            "data/termbase/aliases.tsv", "data/termbase/relations.tsv",
++            "data/termbase/term-variants.tsv",
++        ],
++    }
+ if __name__ == "__main__":
+     import novel_pipeline as pipeline
+ 

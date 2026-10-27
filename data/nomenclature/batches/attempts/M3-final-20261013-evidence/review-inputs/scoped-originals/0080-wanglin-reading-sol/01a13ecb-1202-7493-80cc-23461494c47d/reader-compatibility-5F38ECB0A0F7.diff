@@ -1,0 +1,175 @@
+--- build/cli-construction/m3-places-reading-titles-format-sol-20261015/job-01/prepare_places.py
++++ prepare_reading.py
+@@ -37,9 +37,10 @@
+ sys.path.insert(0, str(ROOT / 'scripts'))
+ import novel_pipeline as pipeline
+ 
+-from places_scope import prepare_scope, scoped_checks, PRODUCER, P_SHA
+-SPECS = {'PLACES': ('standard-package-places-v20', P_SHA)}
++SOURCE_READER = ROOT / 'build/cli-construction/m3-places-reading-titles-format-sol-20261015/job-01/prepare_places.py'
++from task_scopes import prepare_scope, scoped_checks, SPECS, CONFIG, walk, make_inherited
+ SCOPED_VIEWS = {}
++leaf_walk = walk
+ 
+ def file_ref(path):
+     p = Path(path)
+@@ -49,7 +50,7 @@
+ 
+ def emit(name, value, kind='json'):
+     p = (JOB / name).resolve()
+-    assert p.is_relative_to(JOB) and p.name not in HOST and not p.name.startswith('request.json.')
++    assert p.is_relative_to(JOB) and p.name not in HOST and not p.name.startswith(('request.json.', 'prompt.txt.'))
+     p.parent.mkdir(parents=True, exist_ok=True)
+     p.write_text(serialize(value, kind), 'utf-8', newline='')
+ 
+@@ -93,7 +94,7 @@
+             if not v: yield pointer,v
+             else:
+                 members = v.items() if isinstance(v,dict) else enumerate(v)
+-                for k,x in members: yield from empty(x,pointer+'/'+str(k))
++                for k,x in members: yield from empty(x,pointer+'/'+str(k).replace('~','~0').replace('/','~1'))
+     yield from empty(obj)
+ 
+ def safe_pieces(s, limit=6000):
+@@ -109,6 +110,7 @@
+ def verify():
+     locks = json.loads((JOB / 'input-locks.json').read_text('utf-8'))
+     for r in locks['files']: assert file_ref(r['path']) == r, r['path']
++    from verify_handoff import verify_structures
+     for scope in SPECS:
+         SCOPED_VIEWS.update(json.loads((JOB/scope/'scoped-source-views.json').read_bytes()))
+         for path,selected in SCOPED_VIEWS.items():
+@@ -118,6 +120,7 @@
+         m = json.loads((JOB / scope / 'lossless-view-map.json').read_text('utf-8'))
+         paths = json.loads((JOB / scope / 'direct-reading-paths.json').read_text('utf-8'))
+         for r in m['chunks']+paths['field_context_segments']: assert file_ref(r['path']) == r
++        verify_structures(scope, m, read_object, at)
+         units = m['values']
+         cache = {}
+         for source in m['sources']:
+@@ -131,6 +134,7 @@
+         for expansion in m['embedded_expansions']:
+             raw = at(cache[expansion['source']], expansion['pointer'])
+             parsed = helpers['embedded'](raw)[0]
++            cache[expansion['parsed_source']] = parsed
+             for row in expansion['mapping']:
+                 assert at(parsed, row['pointer']) == (row['value'] if 'value' in row else units[row['reference']])
+         covered = collections.defaultdict(list)
+@@ -165,7 +169,8 @@
+             assert row['item_subject_sha256'] == item['item_subject_sha256']
+             assert row['recommendation'] is None and row['reason'] is None
+             assert not pipeline._required_object_keys(row, pipeline.M3_N2N4_ITEM_REVIEW_REQUIRED_KEYS, label=item['item_id'])
+-        assert skeleton['counter_reviewer_task_id'] is None and skeleton['producer_receipt_id'] is None
++        assert skeleton['counter_reviewer_task_id'] is None
++        assert skeleton['producer_receipt_id'] == next(x['reserved_receipt_id'] for x in p['reserved_receipts_only'] if x['role']=='producer')
+         inherited = [json.loads(x) for x in (JOB / scope / 'inherited-records.jsonl').read_text('utf-8').splitlines()]
+         assert [x['item_id'] for x in inherited] == [x['item_id'] for x in p['item_records']]
+         for row, item in zip(inherited, p['item_records']):
+@@ -196,13 +201,13 @@
+         input_refs[r['path']] = r
+         return r
+     for path in [ROOT/'AGENTS.md', ROOT/'scripts/novel_pipeline.py', ASSEMBLY/'prepare_handoff.py',
+-                 ASSEMBLY/'verify_handoff.py', ASSEMBLY/'freeze_handoff.py', ASSEMBLY/'output-locks.json',
++                 ASSEMBLY/'verify_handoff.py', ASSEMBLY/'freeze_handoff.py', ASSEMBLY/'output-locks.json', ROOT/'data/governance/schema.md', SOURCE_READER,
+                  LOSSLESS/'prepare_lossless_view.py', LOSSLESS/'read_evidence.py']:
+         lock(path)
+     summaries = {}
+     for scope, (version, expected) in SPECS.items():
+         (JOB / scope).mkdir(exist_ok=True)
+-        pref,p,prefix,archive_ref,sources,chains,technical,exceptions,scoped_views = prepare_scope(lock, read_object, file_ref)
++        pref,p,prefix,archive_ref,sources,chains,technical,exceptions,scoped_views = prepare_scope(scope, lock, read_object, file_ref)
+         pp = pref['path']
+         SCOPED_VIEWS.update(scoped_views)
+         emit(scope+'/scoped-source-views.json', scoped_views)
+@@ -216,12 +221,14 @@
+                 if isinstance(value, str) and not mechanical(value):
+                     number = add(value, source+'#'+pointer)
+                     rows.append({'source': source, 'pointer': pointer, 'reference': number})
+-                    if not embedded and len(value) > 2000 and value.lstrip().startswith(('{', '[')):
++                    if value.lstrip().startswith(('{', '[')):
+                         try: parsed, kind = helpers['embedded'](value)
+                         except (ValueError, TypeError): continue
+                         if isinstance(parsed, (dict, list)):
+-                            exrows = mapped(parsed, source+'#'+pointer+'@embedded', True)
+-                            expansions.append({'source': source, 'pointer': pointer, 'kind': kind, 'mapping': exrows})
++                            expansion_source = source+'#'+pointer+'@embedded'
++                            expansions.append({'source': source, 'pointer': pointer, 'kind': kind, 'parsed_source': expansion_source, 'mapping': []})
++                            ex = expansions[-1]
++                            ex['mapping'] = mapped(parsed, expansion_source, True)
+                             expanded_values.add(number)
+                 else: rows.append({'source': source, 'pointer': pointer, 'value': value})
+             return rows
+@@ -259,6 +266,14 @@
+             'display_segments': segments, 'chunks': chunks,
+             'folding': 'Only identical complete string values are folded; every original pointer is retained. Embedded JSON/JSONL is displayed by complete leaves and verified against the original whole string.',
+             'reading_claim': 'Prepared full display, not a claim that this mechanical task or a future C read or adopted it.'}
++        from task_scopes import container_shapes
++        view['containers'] = {x['path']:container_shapes(read_object(x['path'])) for x in sources}
++        view['embedded_containers'] = {}
++        parsed_cache = {x['path']:read_object(x['path']) for x in sources}
++        for ex in expansions:
++            parsed = helpers['embedded'](at(parsed_cache[ex['source']],ex['pointer']))[0]
++            parsed_cache[ex['parsed_source']] = parsed
++            view['embedded_containers'][ex['parsed_source']] = container_shapes(parsed)
+         emit(scope+'/lossless-view-map.json', view)
+         unit_files = collections.defaultdict(list)
+         for segment in segments:
+@@ -268,14 +283,14 @@
+         for source in sources:
+             rows = [r for r in mapping if r['source'] == source['path']]
+             for ex in expansions:
+-                if ex['source'] == source['path']:
+-                    rows += [{**r,'pointer':ex['pointer']+'@embedded'+r['pointer']} for r in ex['mapping']]
++                if ex['source'].split('#',1)[0] == source['path']:
++                    rows += [{**r,'pointer':ex['source'].removeprefix(source['path'])+'#'+ex['pointer']+'@embedded'+r['pointer']} for r in ex['mapping']]
+             body = ''; part = 0
+             for row in rows:
+-                if technical_pointer(row['pointer']): continue
++                # Every source/path/pointer and scalar remains directly navigable.
+                 if 'value' in row:
+                     v = row['value']
+-                    if isinstance(v,str) and mechanical(v) and not context_only(v): continue
++                    # Exact paths and hashes are retained in field context.
+                     rendered = json.dumps(v,ensure_ascii=False)
+                 else:
+                     n = row['reference']; value = env['vals'][n]
+@@ -305,28 +320,10 @@
+         lines += ['\n完整全文值段：\n\n']
+         lines += ['- ['+Path(x['path']).name+']('+Path(x['path']).name+')\n' for x in chunks]
+         (JOB/scope/'reading-index.md').write_text(''.join(lines),'utf8',newline='')
+-        handoff = read_object(prefix+'/exact-P-scope-handoffs.jsonl')
+-        by_item = {x['item_id']:x for x in handoff}
+-        crows = {}
+-        arows = {x['id']:x for x in read_object('data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/item-form-adjudication.tsv')}
+-        if scope == 'FORMATIONS':
+-            crows = {x['item_id']:x for x in read_object(ATTEMPTS+'M3-formations-20261007-complete/item-review.tsv')}
+-        inherited = []
+-        for i, item in enumerate(p['item_records']):
+-            h = by_item[item['item_id']]
+-            inherited.append({'item_id':item['item_id'], 'current_item_subject_sha256':item['item_subject_sha256'],
+-                'current_full_record_pointer':f'/item_records/{i}',
+-                'full_current_effective_chain':item['effective_inherited_literary_chain'],
+-                'old_P_exact_line':h.get('full_inherited_P_line'),
+-                'old_C_exact_item_row':crows.get(item['item_id']),
+-                'original_complete_chain':chains[0], 'effective_local_successor_chains':chains[1:],
+-                'full_historical_A_row_exact':arows.get(item['item_id']),
+-                'full_current_scope_handoff_pointer':'/'+str(i),
+-                'current_actual_uses_exact':item['actual_uses'],
+-                'inheritance_limit':'Inherit only the unchanged valid scoped conclusions and all full original reasons/common limits at the exact linked sources. Preserve rework-required and unresolved dispositions and explicit successor priority. This mapping makes no new C recommendation or reading/adoption claim.'})
++        inherited = make_inherited(scope, p, prefix, sources, read_object)
+         emit(scope+'/inherited-records.jsonl', inherited, 'jsonl')
+         skeleton = {'schema_version':1, 'dossier_type':'m3-n2-n4-naming-counter-review', 'stage':'M3',
+-            'batch_id':p['batch_id'], 'producer_receipt_id':None, 'producer_output_sha256':expected,
++            'batch_id':p['batch_id'], 'producer_receipt_id':next(x['reserved_receipt_id'] for x in p['reserved_receipts_only'] if x['role']=='producer'), 'producer_output_sha256':expected,
+             'subject_sha256':p['subject_sha256'], 'input_manifest_sha256':p['input_manifest_sha256'],
+             'counter_reviewer_task_id':None, 'role':'counter-reviewer', 'status':'unfilled mechanical predecessor bound to exact signed original P; awaiting real independent C',
+             'recommendation':None, 'report':None,
+@@ -334,7 +331,7 @@
+                              'recommendation':None,'reason':None} for x in p['item_records']],
+             'reserved_receipts_only_exact':p['reserved_receipts_only'],
+             'inherited_records_asset':file_ref(JOB/scope/'inherited-records.jsonl'),
+-            'preparation_limit':'Exact signed-original-P format predecessor only. All new C identity/reason/recommendation and actual receipt remain null. C6041/A6042 are existing reservations only; no allocation or signature is generated.'}
++            'preparation_limit':'Exact signed-original-P format predecessor only. All new C identity/reason/recommendation remain null. producer_receipt_id is the existing P reservation binding only; no receipt allocation, issuance, adoption or signature is generated.'}
+         emit(scope+'/C-format-predecessor.json', skeleton)
+         emit(scope+'/reuse-boundary.json', {'exact_signed_P':pref,
+             'exact_item_records_canonical_sha256':pipeline.canonical_payload_sha256(p['item_records']),

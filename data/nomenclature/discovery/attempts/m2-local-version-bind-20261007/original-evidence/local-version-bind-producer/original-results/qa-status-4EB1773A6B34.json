@@ -1,0 +1,58 @@
+{
+  "artifact_type": "m2-local-version-bind-candidate-qa-status",
+  "schema_version": 1,
+  "status": "candidate-only; formal acceptance not tested",
+  "check": {
+    "name": "scripts.novel_pipeline.validate_nomenclature",
+    "mode": "_chinese_only=True",
+    "report_path": "build/pre-review-validation.json",
+    "report_sha256": "752F2055B1BA76BB8DB64FC8AB1AE3B8AD151A1B679BAB7ACE4605E5873F477F",
+    "run_stage": "after current source/global lock rebinding and before adding 13 P receipt governance links"
+  },
+  "observed": {
+    "screening_valid": true,
+    "screening_complete": true,
+    "input_total": 3765,
+    "disposed_inputs": 3765,
+    "groups": 2118,
+    "external_required_inputs": 1457,
+    "external_satisfied_inputs": 1457,
+    "input_census_sha256": "650702AFA1682B46EDBE20E44194426B49D4EBC765F7672EE7AABF6624B7C6BB",
+    "screening_sha256": "83ACC5C2193ED3A6F25DF305BA013CA8EBEB9FEBE67AAF61BA3EF12B07CC53D4",
+    "chinese_projection_sha256": "F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C",
+    "subject_sha256": "4A1F772882D4D5C5844B26DF26FD3839AB34AD23051476BD87528C8D11EB297B",
+    "errors_at_check_time": 119,
+    "warnings_at_check_time": 24,
+    "error_breakdown_at_check_time": {
+      "missing_p_receipt_for_supported_tp_claims": 13,
+      "missing_or_unknown_independent_name_review_receipt": 106
+    }
+  },
+  "after_check_candidate_delta": {
+    "p_receipt_governance_links_added": 13,
+    "claim_ids": [
+      "ZHOR-019252",
+      "ZHOR-019253",
+      "ZHOR-019254",
+      "ZHOR-019255",
+      "ZHOR-019256",
+      "ZHOR-019257",
+      "ZHOR-019258",
+      "ZHOR-019259",
+      "ZHOR-019260",
+      "ZHOR-019261",
+      "ZHOR-019262",
+      "ZHOR-019263",
+      "ZHOR-019266"
+    ],
+    "remaining_known_real_c_gaps": 106,
+    "semantic_claim_text_or_status_changed": false
+  },
+  "not_run": [
+    "formal acceptance QA",
+    "m2-repair-assemble --dry-run"
+  ],
+  "reason": "尚无真实独立C及第三任务A；P dossier/receipt仅为job内候选，正式输出路径尚未由主任务归档。不得造接收行令validator转绿。",
+  "no_synthetic_c_or_a": true,
+  "formal_m2_acceptance": false
+}

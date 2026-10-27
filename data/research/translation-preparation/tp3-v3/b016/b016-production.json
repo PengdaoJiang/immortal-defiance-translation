@@ -1,0 +1,691 @@
+{
+  "batch_id": "B016",
+  "task_id": "01a0fe83-381e-7121-83b5-8b13032d3ece",
+  "task_identity_source": "当前job stdout.jsonl首条thread.started事件的thread_id；只读首行取得。",
+  "requested_model": "Luna",
+  "requested_effort": "max",
+  "model_verification_limit": "记录用户请求；未独立核实服务端实际模型或effort。",
+  "started_at": "2026-10-03T05:26:47+08:00",
+  "started_at_basis": "stdout.jsonl文件创建时间元数据；thread.started事件无时间戳，故为估值。",
+  "completed_at": "2026-10-03T05:57:15.402+08:00",
+  "completed_at_timezone": "Asia/Shanghai",
+  "source": {
+    "critical_snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "project_critical_copy": {
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    }
+  },
+  "scope": {
+    "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+    "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_units": 32,
+    "start_source": 481,
+    "end_source": 512,
+    "paragraphs": 1913,
+    "body_characters": 101095,
+    "first_anchor": "SU-000481-P0001",
+    "last_anchor": "SU-000512-P0055"
+  },
+  "instructions": {
+    "AGENTS": {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "reading_instructions": {
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    "criteria": {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "normal_resource_entrypoints": {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    "execution_adjustment": {
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "initial_read_sha256": "DF51C84DF93D5080829A60165C9D8B70E15B0C9E098A38B5884D8112DB582327",
+      "reread_current_sha256": "C8C4ACF531D4CFD3347A9DC5663D2CAE55C3FBDA308522E89455B9DC7E784635",
+      "note": "本次执行中哈希改变；重读当前版本。新增内容调整整体角色分配，不改变本调用限定的B016初选范围。"
+    },
+    "reader": {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  },
+  "reader_method": "使用指定Python 3.13解释器与source_read.py --window逐窗读取，依序每次1—2源；未运行prepare，未写数据库或缓存。",
+  "full_read_windows": [
+    {
+      "sources": "481-482",
+      "paragraphs": 121,
+      "body_characters": 6298,
+      "first_anchor": "SU-000481-P0001",
+      "last_anchor": "SU-000482-P0057"
+    },
+    {
+      "sources": "483-484",
+      "paragraphs": 120,
+      "body_characters": 6276,
+      "first_anchor": "SU-000483-P0001",
+      "last_anchor": "SU-000484-P0061"
+    },
+    {
+      "sources": "485-486",
+      "paragraphs": 138,
+      "body_characters": 7344,
+      "first_anchor": "SU-000485-P0001",
+      "last_anchor": "SU-000486-P0057"
+    },
+    {
+      "sources": "487-488",
+      "paragraphs": 139,
+      "body_characters": 6536,
+      "first_anchor": "SU-000487-P0001",
+      "last_anchor": "SU-000488-P0074"
+    },
+    {
+      "sources": "489-490",
+      "paragraphs": 127,
+      "body_characters": 6280,
+      "first_anchor": "SU-000489-P0001",
+      "last_anchor": "SU-000490-P0059"
+    },
+    {
+      "sources": "491-492",
+      "paragraphs": 121,
+      "body_characters": 6291,
+      "first_anchor": "SU-000491-P0001",
+      "last_anchor": "SU-000492-P0060"
+    },
+    {
+      "sources": "493-494",
+      "paragraphs": 113,
+      "body_characters": 6324,
+      "first_anchor": "SU-000493-P0001",
+      "last_anchor": "SU-000494-P0052"
+    },
+    {
+      "sources": "495-496",
+      "paragraphs": 112,
+      "body_characters": 6347,
+      "first_anchor": "SU-000495-P0001",
+      "last_anchor": "SU-000496-P0057"
+    },
+    {
+      "sources": "497-498",
+      "paragraphs": 117,
+      "body_characters": 6295,
+      "first_anchor": "SU-000497-P0001",
+      "last_anchor": "SU-000498-P0058"
+    },
+    {
+      "sources": "499-500",
+      "paragraphs": 112,
+      "body_characters": 6282,
+      "first_anchor": "SU-000499-P0001",
+      "last_anchor": "SU-000500-P0056"
+    },
+    {
+      "sources": "501-502",
+      "paragraphs": 127,
+      "body_characters": 6277,
+      "first_anchor": "SU-000501-P0001",
+      "last_anchor": "SU-000502-P0060"
+    },
+    {
+      "sources": "503-504",
+      "paragraphs": 95,
+      "body_characters": 5260,
+      "first_anchor": "SU-000503-P0001",
+      "last_anchor": "SU-000504-P0057"
+    },
+    {
+      "sources": "505-506",
+      "paragraphs": 108,
+      "body_characters": 6232,
+      "first_anchor": "SU-000505-P0001",
+      "last_anchor": "SU-000506-P0055"
+    },
+    {
+      "sources": "507-508",
+      "paragraphs": 125,
+      "body_characters": 6441,
+      "first_anchor": "SU-000507-P0001",
+      "last_anchor": "SU-000508-P0065"
+    },
+    {
+      "sources": "509-510",
+      "paragraphs": 123,
+      "body_characters": 6313,
+      "first_anchor": "SU-000509-P0001",
+      "last_anchor": "SU-000510-P0057"
+    },
+    {
+      "sources": "511-512",
+      "paragraphs": 115,
+      "body_characters": 6299,
+      "first_anchor": "SU-000511-P0001",
+      "last_anchor": "SU-000512-P0055"
+    }
+  ],
+  "full_read_totals": {
+    "windows": 16,
+    "sources": 32,
+    "paragraphs": 1913,
+    "body_characters": 101095,
+    "initial_window_display_gaps": []
+  },
+  "extra_full_windows": [
+    {
+      "source": 306,
+      "paragraphs": 73,
+      "body_characters": 3158,
+      "first_anchor": "SU-000306-P0001",
+      "last_anchor": "SU-000306-P0073",
+      "trigger": "核对战神车用例"
+    },
+    {
+      "source": 379,
+      "paragraphs": 72,
+      "body_characters": 3200,
+      "first_anchor": "SU-000379-P0001",
+      "last_anchor": "SU-000379-P0072",
+      "trigger": "核对仙力结晶既有用例"
+    },
+    {
+      "source": 381,
+      "paragraphs": 70,
+      "body_characters": 3291,
+      "first_anchor": "SU-000381-P0001",
+      "last_anchor": "SU-000381-P0070",
+      "trigger": "比较战神车与射神车"
+    },
+    {
+      "source": 528,
+      "paragraphs": 60,
+      "body_characters": 3228,
+      "first_anchor": "SU-000528-P0001",
+      "last_anchor": "SU-000528-P0060",
+      "trigger": "核对杀戮仙诀与杀戮剑诀并现"
+    }
+  ],
+  "query_log": [
+    {
+      "query": "战神车",
+      "hits": 3,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs": [
+        "SU-000306-P0017",
+        "SU-000381-P0066",
+        "SU-000488-P0006"
+      ],
+      "full_context_windows": [
+        306,
+        381,
+        "481-512"
+      ]
+    },
+    {
+      "query": "射神车",
+      "hits": 199,
+      "reader_complete": true,
+      "display_truncated": true,
+      "rendered_refs_read": [
+        "SU-000485-P0015",
+        "SU-000485-P0018—P0022",
+        "SU-000381-P0064—P0067"
+      ],
+      "note": "199条结果未逐条阅读；B016段在初始完整窗口内，SU381另完整阅读。"
+    },
+    {
+      "query": "第五封印",
+      "hits": 2,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000485-P0015",
+        "SU-001257-P0010"
+      ]
+    },
+    {
+      "query": "五道封印",
+      "hits": 5,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000485-P0020—P0021",
+        "SU-000602-P0013",
+        "SU-001005-P0014",
+        "SU-001257-P0015"
+      ]
+    },
+    {
+      "query": "杀戮剑诀",
+      "hits": 6,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000491-P0037",
+        "SU-000491-P0038",
+        "SU-000491-P0046",
+        "SU-000491-P0047",
+        "SU-000528-P0054",
+        "SU-000901-P0032"
+      ],
+      "full_context_windows": [
+        "481-512",
+        528
+      ]
+    },
+    {
+      "query": "杀戮仙诀",
+      "hits": 81,
+      "reader_complete": true,
+      "display_truncated": true,
+      "rendered_refs_read": "检索显示有截断；本批完整窗口及SU528整窗已读",
+      "full_context_windows": [
+        "481-512",
+        528
+      ]
+    },
+    {
+      "query": "引仙术",
+      "hits": 4,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000481-P0040",
+        "SU-000481-P0044",
+        "SU-000482-P0004",
+        "SU-000482-P0028"
+      ]
+    },
+    {
+      "query": "接引术",
+      "hits": 1,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000482-P0013"
+      ]
+    },
+    {
+      "query": "接引法术",
+      "hits": 1,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000482-P0010"
+      ]
+    },
+    {
+      "query": "燿金果",
+      "hits": 46,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": "全部检索命中片段显示；完整上下文限B016初读窗口",
+      "full_context_windows": [
+        "481-512"
+      ]
+    },
+    {
+      "query": "金灵根",
+      "hits": 17,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": "本批SU494/SU498命中及窗口外SU526-P0010检索片段",
+      "full_context_windows": [
+        "481-512"
+      ]
+    },
+    {
+      "query": "仙力结晶",
+      "hits": 2,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000379-P0055",
+        "SU-000510-P0049"
+      ],
+      "full_context_windows": [
+        379,
+        "481-512"
+      ]
+    },
+    {
+      "query": "妖灵玉",
+      "hits": 3,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000510-P0049—P0051"
+      ],
+      "full_context_windows": [
+        "481-512"
+      ]
+    },
+    {
+      "query": "妖力结晶",
+      "hits": 6,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000511 (命中段均在此源)"
+      ],
+      "full_context_windows": [
+        "481-512"
+      ]
+    },
+    {
+      "query": "妖晶",
+      "hits": 34,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000511-P0037",
+        "SU-000511-P0039",
+        "SU-000513",
+        "SU-000516",
+        "SU-000518",
+        "SU-000520等检索片段"
+      ],
+      "full_context_windows": [
+        "481-512"
+      ]
+    },
+    {
+      "query": "第三块令牌",
+      "hits": 0,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [],
+      "related_full_read_refs": [
+        "SU-000504-P0051—P0054",
+        "SU-000505-P0021—P0022"
+      ]
+    },
+    {
+      "query": "第三千六百零一个",
+      "hits": 1,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000488-P0073"
+      ],
+      "full_context_windows": [
+        "481-512"
+      ]
+    },
+    {
+      "query": "黄龙真人",
+      "hits": 36,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": "检索结果片段已显示并作定位；包括本批及若干窗口外命中，窗口外未作整源阅读",
+      "full_context_windows": [
+        "481-512"
+      ]
+    },
+    {
+      "query": "黄龙上仙",
+      "hits": 2,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000509-P0054",
+        "SU-000509-P0061"
+      ],
+      "full_context_windows": [
+        "481-512"
+      ]
+    },
+    {
+      "query": "天玉宗",
+      "hits": 18,
+      "reader_complete": true,
+      "display_truncated": false,
+      "rendered_refs_read": [
+        "SU-000502-P0043",
+        "SU-000346等检索片段"
+      ],
+      "full_context_windows": [
+        "481-512"
+      ]
+    }
+  ],
+  "display_gaps_and_recovery": {
+    "initial_full_windows": "无显示缺口；16个窗口均完整显示并阅读，未需补齐。",
+    "extra_full_windows": "四个窗口均完整显示并阅读，未需补齐。",
+    "query_output_gaps": [
+      {
+        "query": "射神车",
+        "hits": 199,
+        "gap": "搜索结果显示被截断；仅核读可见片段及记录的完整窗口。"
+      },
+      {
+        "query": "杀戮仙诀",
+        "hits": 81,
+        "gap": "搜索结果显示被截断；仅核读本批完整窗口及SU528完整窗口。"
+      }
+    ]
+  },
+  "unselected_range_summaries": [
+    "481-484：比试铺陈、对手交锋及术法说明；一般动作与应答未另立候选。",
+    "485-488：比试、认输、封印口令及分身计数；仅封印和计数问题制卡。",
+    "489-492：诀法修习、对话和交锋；保留诀名异文，未扩成术法百科。",
+    "493-496：屠司、姚惜雪交锋及果实议论；剧情动作未另制卡。",
+    "497-500：冲突、消息转述及局部揭示；已列传闻和果实边界外未另制卡。",
+    "501-504：天运子门下、天玉宗字样、红潮与令牌；普通移动交谈未另制卡。",
+    "505-508：洞内探索和人物出入；除声源延迟揭示外未另制卡。",
+    "509-512：画像辨认、晶体称谓及交涉；除身份判断和名词归属外未另制卡。"
+  ],
+  "candidate_count": 11,
+  "candidate_ids": [
+    "B016-C01",
+    "B016-C02",
+    "B016-C03",
+    "B016-C04",
+    "B016-C05",
+    "B016-C06",
+    "B016-C07",
+    "B016-C08",
+    "B016-C09",
+    "B016-C10",
+    "B016-C11"
+  ],
+  "status_limit": "候选初选；不标approved，不声称已证明英译成立或净效率收益。",
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b016-b017-20261003/job-01/production.md",
+    "sha256": "1E82927A6C54A994FE20146656B28DF20C7171F5899AF13185E40619836B1EC9",
+    "bytes": 11778
+  },
+  "unresolved": [
+    "SU-000502-P0043天玉宗与邻近天运子门下语境冲突；无法判定笔误或有意所指，不擅改。",
+    "第五封印口令与首次开启第一道的叙述不一致，作者意图未明。",
+    "杀戮剑诀／杀戮仙诀关系未定。",
+    "第三块令牌的其余令牌、用途和序列关系未核。",
+    "王林关于两位黄龙真人非同一人的当下判断未与后文身份关系核合。",
+    "射神车199条、杀戮仙诀81条检索显示截断，未逐条读；B016全范围初读完整。",
+    "服务端模型及effort未核；开始时间为日志创建时间估值。"
+  ],
+  "paragraph_rechecks": [
+    {
+      "source": "SU-000381",
+      "anchors": [
+        "P0064—P0067"
+      ],
+      "trigger": "核对战神车与射神车名称及机制差别"
+    },
+    {
+      "source": "SU-000488",
+      "anchors": [
+        "P0006",
+        "P0022—P0024",
+        "P0072—P0074"
+      ],
+      "trigger": "核对战神车封印句、分身计数与揭示"
+    },
+    {
+      "source": "SU-000485",
+      "anchors": [
+        "P0015",
+        "P0020—P0021",
+        "P0068",
+        "P0075"
+      ],
+      "trigger": "核对封印口令/叙述序数及弃权动作"
+    },
+    {
+      "source": "SU-000489",
+      "anchors": [
+        "P0029",
+        "P0031",
+        "P0039",
+        "P0046",
+        "P0048"
+      ],
+      "trigger": "核对杀戮仙诀传授及称名声源"
+    },
+    {
+      "source": "SU-000491",
+      "anchors": [
+        "P0013",
+        "P0037—P0038",
+        "P0046—P0047",
+        "P0054"
+      ],
+      "trigger": "核对修习称呼、玉简题名和内容"
+    },
+    {
+      "source": "SU-000528",
+      "anchors": [
+        "P0054"
+      ],
+      "trigger": "核对两种诀名在同句中的关系"
+    },
+    {
+      "source": "SU-000481",
+      "anchors": [
+        "P0040",
+        "P0044"
+      ],
+      "trigger": "核对引仙术名称及公开施术声源"
+    },
+    {
+      "source": "SU-000482",
+      "anchors": [
+        "P0008",
+        "P0010",
+        "P0013"
+      ],
+      "trigger": "核对接引使者自称、听者术语与目的地猜测"
+    },
+    {
+      "source": "SU-000490",
+      "anchors": [
+        "P0024—P0030"
+      ],
+      "trigger": "核对赵四听闻、紫系老四胜负及后续老六一战"
+    },
+    {
+      "source": "SU-000484",
+      "anchors": [
+        "P0001—P0002"
+      ],
+      "trigger": "核对赵心梦弃权的原句边界"
+    },
+    {
+      "source": "SU-000494",
+      "anchors": [
+        "P0024—P0025",
+        "P0047—P0049"
+      ],
+      "trigger": "核对燿金果形成条件、提前采摘后果及王林记忆来源"
+    },
+    {
+      "source": "SU-000498",
+      "anchors": [
+        "P0010—P0012",
+        "P0031—P0039"
+      ],
+      "trigger": "核对形成周期、折中取法、金灵根呈现及关键动作"
+    },
+    {
+      "source": "SU-000510",
+      "anchors": [
+        "P0001—P0003",
+        "P0046—P0057"
+      ],
+      "trigger": "核对黄龙内心判断、白晶名称与入体结晶动作"
+    },
+    {
+      "source": "SU-000511",
+      "anchors": [
+        "P0001—P0007",
+        "P0010—P0014",
+        "P0037",
+        "P0039"
+      ],
+      "trigger": "核对妖力结晶的叙述称名及另一说话者索要妖晶"
+    },
+    {
+      "source": "SU-000512",
+      "anchors": [
+        "P0011",
+        "P0015"
+      ],
+      "trigger": "核对“结晶”后续对白指代"
+    },
+    {
+      "source": "SU-000379",
+      "anchors": [
+        "P0055"
+      ],
+      "trigger": "核对仙力结晶的另一独立用例"
+    },
+    {
+      "source": "SU-000507",
+      "anchors": [
+        "P0017—P0021",
+        "P0035—P0040"
+      ],
+      "trigger": "核对老者出现、虚幻之身明文及谷内传声切换"
+    },
+    {
+      "source": "SU-000509",
+      "anchors": [
+        "P0002—P0003",
+        "P0051—P0065"
+      ],
+      "trigger": "核对欧阳华现身、黄龙称名的口传来源"
+    },
+    {
+      "source": "SU-000504",
+      "anchors": [
+        "P0051—P0054"
+      ],
+      "trigger": "核对红潮中令牌的所见与消失"
+    },
+    {
+      "source": "SU-000505",
+      "anchors": [
+        "P0021—P0022"
+      ],
+      "trigger": "核对“第三块”令牌发话者与原句"
+    },
+    {
+      "source": "SU-000502",
+      "anchors": [
+        "P0040",
+        "P0042—P0044"
+      ],
+      "trigger": "核对腰带紫牌、天玉宗字样及上下文"
+    }
+  ]
+}

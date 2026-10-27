@@ -1,0 +1,23 @@
+2026-10-11T08:56:13.493041Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell
+2026-10-11T08:56:14.388173Z  WARN codex_mcp::rmcp_client: MCP server startup failed server_name="openai-api-key-local-confirmation" error=program not found
+2026-10-11T09:15:42.473087Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in .\build\cli-construction\m3-four-unfinished-english-streams-20261011-en\job-01\build\prepare_stream.py:
+    for choice in org_choices:
+        if choice["scope_type"] != "adopted-Chinese-object":
+            continue
+        for source_use in parse_choice_source(choice, n2_rows):
+            if not source_use["source_record"]:
+                raise ValueError(f"missing exact source-key evidence for {choice['local_key']}:{source_use['source_key']}")
+            new_org_n2.append({"local_precedent_key": f"local-precedent::{choice['local_key']}::{source_use['source_key']}", "local_key": choice["local_key"], "reserved_item_id": reserved[choice["local_key"]], "english_form": org_item_a_by_key[choice["local_key"]]["P_selected_rendering_adopted"], **source_use})
+2026-10-11T09:17:13.817572Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in .\build\cli-construction\m3-four-unfinished-english-streams-20261011-en\job-01\build\prepare_stream.py:
+    (OUT / "handoff.md").write_text(handoff, encoding="utf-8", newline="\n")
+    # Refresh the lock to include handoff and the final report, but keep it non-self-referential.
+    output_locks = []
+    for p in sorted([x for x in OUT.iterdir() if p.is_file() and x.name != "handoff-locks.json"], key=lambda x: x.name):
+        output_locks.append({"path": rel(p), "sha256": file_sha(p), "bytes": p.stat().st_size})
+    write_json(OUT / "handoff-locks.json", {"input_locks": input_locks, "output_locks": output_locks, "lock_contract": "No task identity or editorial role is asserted here; source Codex IDs remain exactly those in the locked P/C/A inputs."})
+2026-10-11T09:27:31.898544Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in .\build\cli-construction\m3-four-unfinished-english-streams-20261011-en\job-01\build\prepare_stream.py:
+    blank_owner_by_package = {
+        pkg: sum(1 for x in owner_rows if x["item_id"] in gap_by_id and x.get("package") == pkg and not x.get("canonical_owner_id"))
+        for pkg in sorted(scope)
+    }
+2026-10-11T09:33:42.213627Z  WARN codex_mcp::rmcp_client: failed to initialize MCP client during shutdown: MCP startup failed: program not found

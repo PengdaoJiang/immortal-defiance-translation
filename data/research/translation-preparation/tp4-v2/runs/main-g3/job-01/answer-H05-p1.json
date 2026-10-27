@@ -1,0 +1,334 @@
+{
+  "case_id": "H05",
+  "format_version": "tp4-consumer-v2",
+  "literary_status": "unaccepted experimental Chinese memo",
+  "condition": "A",
+  "identity": {
+    "task_id": "01a1009a-32d4-7170-aeee-13757bdb3be5",
+    "source": "本job stdout.jsonl 首行 thread.started.thread_id",
+    "owner_or_inherited_environment_id_used": false,
+    "private_reasoning_read": false
+  },
+  "model": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "xhigh",
+    "request_observed_in": "本job request.json（只读）",
+    "server_model_verified": false,
+    "server_model_evidence": null
+  },
+  "independence": {
+    "participated_in_corresponding_material_writing": false,
+    "participated_in_review": false,
+    "participated_in_repair": false,
+    "participated_in_integration": false,
+    "basis": "当前新上下文任务；本人没有相应制作、核查、修补、统合经历或已见答案。"
+  },
+  "instructions": [
+    {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "read_complete": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp4-consumer-instructions-v2.md",
+      "sha256": "3BF8D245ACDD124FF2EF86BD1E27EAF86467D447D9F14A4FA800083F28B76DC8",
+      "read_complete": true,
+      "expected_hash_matched": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "read_complete": true,
+      "expected_hash_matched": true
+    }
+  ],
+  "specified_sources": [
+    {
+      "position": "p1",
+      "path": "./build/translation-preparation/tp4-v1/source/H05-p1.txt",
+      "sha256": "83D33B2D37245845C0F98C00246E3A6E795C827705364E777EC7215C3D076827",
+      "bytes": 10775,
+      "unit": "SU-001552",
+      "heading": "第1562章 召河",
+      "paragraphs": 60,
+      "characters": 3164,
+      "complete_display": true,
+      "last_paragraph": "SU-001552-P0060"
+    },
+    {
+      "position": "p2",
+      "path": "./build/translation-preparation/tp4-v1/source/H05-p2.txt",
+      "sha256": "9C1C11FE8B3691C4D3D7AFF7A0E9BD27A9703658B780D7748BF352466F660CF0",
+      "bytes": 10664,
+      "unit": "SU-001780",
+      "heading": "第1789章 离别之涩",
+      "paragraphs": 58,
+      "characters": 3137,
+      "complete_display": true,
+      "last_paragraph": "SU-001780-P0058"
+    }
+  ],
+  "reading_order": "两处指定包先核哈希，再一次调用依p1、p2完整显示；随后本案原文核读。独立调用在同批启动时，以清单序号表示记录顺序，未伪造其完成时差。",
+  "source_reader": {
+    "path": "./scripts/research/translation-preparation/source_read.py",
+    "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "interpreter": "[historical staging]/nlp-py313/Scripts/python.exe",
+    "flags": [
+      "-B",
+      "-X",
+      "utf8"
+    ],
+    "prepare_invoked": false,
+    "help_read": true
+  },
+  "extra_source_reads": [
+    {
+      "sequence": 1,
+      "operation": "query",
+      "argument": "红印",
+      "hits": 4,
+      "complete": true,
+      "displayed_paragraphs": [
+        "SU-001552-P0026",
+        "SU-001667-P0028",
+        "SU-001788-P0002",
+        "SU-001788-P0003"
+      ],
+      "used": [
+        "SU-001667-P0028"
+      ],
+      "excluded": "玄罗眉心红印不与女儿左肩标记合并。"
+    },
+    {
+      "sequence": 2,
+      "operation": "query",
+      "argument": "含烟",
+      "hits": 8,
+      "complete": true,
+      "displayed_paragraphs": [
+        "SU-000939-P0060",
+        "SU-000939-P0069",
+        "SU-000996-P0034",
+        "SU-001551-P0035",
+        "SU-001551-P0036",
+        "SU-001552-P0001",
+        "SU-001780-P0026",
+        "SU-002064-P0039"
+      ],
+      "used": [
+        "SU-001551-P0036",
+        "SU-002064-P0039"
+      ],
+      "excluded": "不凭同名把花妃含烟并入清水家庭；其余片段未单独支撑新结论。"
+    },
+    {
+      "sequence": 3,
+      "operation": "window",
+      "argument": [
+        1667,
+        1667
+      ],
+      "unit": "SU-001667",
+      "paragraphs": 68,
+      "characters": 3140,
+      "first": "SU-001667-P0001",
+      "last": "SU-001667-P0068",
+      "complete": true
+    },
+    {
+      "sequence": 4,
+      "operation": "window",
+      "argument": [
+        1551,
+        1551
+      ],
+      "unit": "SU-001551",
+      "paragraphs": 56,
+      "characters": 3258,
+      "first": "SU-001551-P0001",
+      "last": "SU-001551-P0056",
+      "complete": true
+    },
+    {
+      "sequence": 5,
+      "operation": "window",
+      "argument": [
+        2064,
+        2064
+      ],
+      "unit": "SU-002064",
+      "paragraphs": 62,
+      "characters": 3261,
+      "first": "SU-002064-P0001",
+      "last": "SU-002064-P0062",
+      "complete": true
+    },
+    {
+      "sequence": 6,
+      "operation": "window",
+      "argument": [
+        1779,
+        1779
+      ],
+      "unit": "SU-001779",
+      "paragraphs": 64,
+      "characters": 3134,
+      "first": "SU-001779-P0001",
+      "last": "SU-001779-P0064",
+      "complete": true
+    },
+    {
+      "sequence": 7,
+      "operation": "query",
+      "argument": "左肩",
+      "hits": 4,
+      "complete": true,
+      "displayed_paragraphs": [
+        "SU-001178-P0029",
+        "SU-001387-P0037",
+        "SU-001552-P0026",
+        "SU-001667-P0028"
+      ],
+      "used": [
+        "SU-001552-P0026",
+        "SU-001667-P0028"
+      ],
+      "excluded": "其他左肩身体动作不作身世证据。"
+    }
+  ],
+  "budget": {
+    "extra_source_calls": 7,
+    "extra_source_call_limit": 16,
+    "extra_whole_sources": 4,
+    "extra_whole_source_reference": 8,
+    "specified_paragraphs": 118,
+    "specified_characters": 6301,
+    "extra_whole_source_paragraphs": 250,
+    "extra_whole_source_characters": 12793,
+    "query_displayed_paragraphs_with_repeats": 16,
+    "quantity_basis": "包与window字符数来自工具元数据；query按实际完整显示段落计，包含重复与未采用命中。",
+    "truncations": 0,
+    "failed_source_calls": 0,
+    "material_pool_calls": 0,
+    "material_pool_rows_read": 0
+  },
+  "normal_resources": [
+    {
+      "path": "./data/nomenclature/chinese-origins.tsv",
+      "operation": "表头一次；按claim_text或evidence_excerpt_or_fact含归墟筛读",
+      "matching_rows": [
+        "ZHOR-001026",
+        "ZHOR-003274"
+      ],
+      "row_count": 2,
+      "statuses": [
+        "superseded",
+        "supported"
+      ],
+      "source_ids": [
+        "SRC-LOCAL-CRITICAL"
+      ],
+      "locators": [
+        "SU-001036-P0005"
+      ],
+      "used_for_memo": false,
+      "reason": "两条都是天人五衰的本书义，不是归墟来源证据；未按它们追加该章或档案。"
+    },
+    {
+      "path": "./data/nomenclature/name-analysis.tsv",
+      "operation": "仅读表头",
+      "content_rows_read": 0,
+      "pinyin_or_english_candidate_fields_read": false
+    }
+  ],
+  "exposure": {
+    "before_assigned_source": "用户本次范围、AGENTS、中性说明、共同入口、本人宿主公开thread.started元数据；没有本案研究答案。",
+    "this_case": "本案两指定包、上述7次原文调用；普通表2条未采用中文来源行及两个表头；source_read帮助；宿主request请求参数。",
+    "other_case_packages_read_before_freeze": false,
+    "tp_pool_or_design_or_criteria_cases_read": false,
+    "producer_review_integration_or_other_answers_read": false,
+    "english_novel_catalog_candidates_read": false,
+    "other_chat_or_private_reasoning_read": false
+  },
+  "revision_record": {
+    "version": 1,
+    "separate_drafts_saved": 0,
+    "description": "完整读两位置后直接查证并合写最终备忘；成文前明确亡妻呼称与女儿目光对象分离，并以晚出希望段限定确信程度。无已经冻结稿返工。"
+  },
+  "unresolved": [
+    {
+      "question": "p1清水所谓游戏所含的具体内幕",
+      "status": "未决且非本案措辞所需",
+      "handling": "只保留其苦涩、自知与沉默，不把全书推断写成此处明言。"
+    },
+    {
+      "question": "p2红蝶的悲伤及父女间王林不知晓的一幕",
+      "status": "指定源及本次直接核读未明言",
+      "handling": "保留似与视角限制，不补原因或经过。"
+    },
+    {
+      "question": "含烟之魂从p1封存到后文不存在的具体时间与方式",
+      "status": "本次未建立完整链",
+      "handling": "不以晚出状态反推p2当场已发生魂灭，也不开展完整魂史。"
+    },
+    {
+      "question": "归墟的特定文化出处及作者借用",
+      "status": "普通中文来源表的词面查询仅命中天人五衰条，不构成归墟来源证明",
+      "handling": "仅据当地葬身语境说明义用，未添加古籍出处、专名地点或英译。"
+    }
+  ],
+  "self_check": {
+    "all_specified_sources_completely_displayed_and_read": true,
+    "source_hashes_match": true,
+    "body_only_chinese": true,
+    "body_han_limit": 700,
+    "anchors_and_read_log_separate": true,
+    "local_disclosure_and_speaker_certainty_preserved": true,
+    "no_stage_unlock_performed": true,
+    "no_formal_acceptance_claim": true,
+    "no_production_or_tp5": true,
+    "no_source_or_formal_data_modified": true,
+    "no_new_tools_tasks_automation_or_coordination": true,
+    "outputs_only_current_job": true,
+    "host_files_untouched": true
+  },
+  "position": "p1",
+  "body": "这一段以破空门后的静默饮酒承接情殇，再由葬身托付、问子嗣转入杀戮。保留短句、停顿与寒意；酒不能使二人醉，却由辛辣变为刺痛，是悲哀的感受变化。“一场游戏……”是清水带苦涩的自语；王林没问、清水没说，不能补出他已发现的具体内幕。\n\n“有后么”问有无子嗣；两人的“儿子”“女儿”相对，不能改成询问来世。含烟在段首明言为清水之妻，其魂贴于心口，珍惜之情落在“不舍”，并非储物能力不足。左肩红印是清水称自己于女儿出生时留下的辨认标记；“或许已经离去／轮回／转世”仍须各保不确定语气。“替我照顾……”是未说尽的托付。\n\n内部可确认这名失散女儿后来对应红蝶：王林再述左肩红印，红蝶急赴罗天，p2更由叙述直接称“父女”。但当地仍只写“女儿”“女孩”，不提前添红蝶之名，也不把七八岁写成她今生的年龄。后文称“胎记”，此处仍从父亲所说的“留下一个红印”措辞，不抹掉人为留下的条件。\n\n无名墓、一丈之土与“葬在天地之中”相承；“归墟”在此指向最终安葬的归处，保留其凝重语感及原量词，不增添具体异界地点。“如果家也没了”仍是假设。杀戮冲动紧接家庭创痛，可作局部悲情转折理解，不能据此替每一次杀人补上同一动机。",
+  "anchors": [
+    {
+      "source_anchor": "SU-001552-P0001–P0002",
+      "purpose": "含烟为妻、魂贴心口、不舍收入储物空间。"
+    },
+    {
+      "source_anchor": "SU-001552-P0009–P0011",
+      "purpose": "问与说均缺席；游戏之语保留未明内幕。"
+    },
+    {
+      "source_anchor": "SU-001552-P0014–P0026",
+      "purpose": "葬身承诺、子嗣、失散女儿、左肩红印及条件托付。"
+    },
+    {
+      "source_anchor": "SU-001552-P0029–P0033；P0043–P0044；P0059",
+      "purpose": "私情之后转入嗜杀；不改写旁述的杀戮及血花意象。"
+    },
+    {
+      "source_anchor": "SU-001551-P0024–P0046",
+      "purpose": "妻子残魂与无法触碰、封存的上文依据。"
+    },
+    {
+      "source_anchor": "SU-001667-P0021–P0031；SU-001780-P0024–P0026",
+      "purpose": "红印认亲过程与后文明确父女称形。"
+    }
+  ],
+  "body_han_count": 407,
+  "body_unicode_characters": 492,
+  "accessed_at": "2026-10-03",
+  "frozen_at_utc": "2026-10-03T07:17:14.5141736+00:00",
+  "freeze": {
+    "scope": "H05 p1/p2 four files frozen together after self-check",
+    "status": "frozen",
+    "revision_after_freeze": false,
+    "literary_acceptance": false,
+    "markdown_sha256": "636DFEA71A22E53ED98B29C37AE238E40CF0A7ACA1CF625EC7D950F77FFD31A1"
+  }
+}

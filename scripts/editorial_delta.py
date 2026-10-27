@@ -28,7 +28,7 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path, PureWindowsPath
+from pathlib import PureWindowsPath
 import re
 import subprocess
 import sys
@@ -36,6 +36,11 @@ import tempfile
 import threading
 from types import MappingProxyType
 from typing import Any, Mapping, Sequence
+
+try:
+    from scripts.project_paths import Path, pinned_path, ProjectPathError
+except ModuleNotFoundError:
+    from project_paths import Path, pinned_path, ProjectPathError
 
 if __package__:
     from . import pipeline_governance as _governance
@@ -274,10 +279,10 @@ class PinnedEditorialView:
 
     def _read_bound(self, logical: str) -> bytes:
         storage, expected = self._entries[logical]
-        path = _inside(self._root, storage)
+        path = pinned_path(_inside(self._root, storage), expected)
         try:
             raw = path.read_bytes()
-        except OSError as exc:
+        except (OSError, ProjectPathError) as exc:
             raise EditorialDeltaError(f"cannot read bound current consumer: {logical}") from exc
         # Recheck physical path binding after opening, not just the byte hash.
         if _inside(self._root, storage) != path or _sha(raw) != expected:
@@ -4642,7 +4647,9 @@ def normalize_bundle(root: Path, bundle_dir: Path, output_dir: Path) -> dict:
     if any(not path.is_relative_to(bundle) for path in output_paths):
         raise EditorialDeltaError("output lock refers outside frozen bundle")
     package_paths = output_paths | {output_lock_path}
-    present = {_inside(root, path) for path in bundle.rglob("*") if path.is_file()}
+    # This optional bundle conversion accepts only an actual complete directory.
+    # Retired virtual build trees are not reconstructed from historical aliases.
+    present = {_inside(root, path) for path in bundle.glob("**/*") if path.is_file()}
     if present != package_paths:
         raise EditorialDeltaError("frozen bundle contains missing or unlocked files")
 

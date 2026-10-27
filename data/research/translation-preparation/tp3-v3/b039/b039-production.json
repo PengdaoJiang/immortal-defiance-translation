@@ -1,0 +1,778 @@
+{
+  "batch_id": "B039",
+  "task_id": "01a0ff4b-263a-7dc1-b733-d0ac4c682583",
+  "task_id_source": {
+    "path": "./build/translation-preparation/tp3-cli-b037-b039-20261003/job-03/stdout.jsonl",
+    "event": "first line; type=thread.started",
+    "thread_id": "01a0ff4b-263a-7dc1-b733-d0ac4c682583"
+  },
+  "requested_model": "Luna",
+  "requested_effort": "max",
+  "model_verification_limit": "记录用户请求；未独立核实服务端最终模型或实际effort。",
+  "started_at": "2026-10-03T01:05:57Z",
+  "completed_at": "2026-10-03T01:38:07Z",
+  "input_files": [
+    {
+      "role": "source_snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "reading_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "normal_resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "execution_adjustment",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "AGENTS",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    }
+  ],
+  "scope": {
+    "scope_file": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_snapshot": "[historical staging]/data/source/zh-critical.snapshot.txt",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "first_source": 1217,
+    "last_source": 1248,
+    "source_count": 32,
+    "paragraph_count": 1693,
+    "character_count": 103971,
+    "first_paragraph_id": "SU-001217-P0001",
+    "last_paragraph_id": "SU-001248-P0053"
+  },
+  "reader": {
+    "path": "./scripts/research/translation-preparation/source_read.py",
+    "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "command_pattern": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window n n",
+    "prepare_run": false,
+    "cache_or_database_write": false
+  },
+  "initial_read": {
+    "method": "32次单源 --window n n 调用；每源单独显示并实读全文。",
+    "windows": [
+      {
+        "source_id": "SU-001217",
+        "invocation": "--window 1217 1217",
+        "complete_display_and_read": true,
+        "paragraph_count": 46,
+        "character_count": 3135,
+        "first_paragraph_id": "SU-001217-P0001",
+        "last_paragraph_id": "SU-001217-P0046",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001218",
+        "invocation": "--window 1218 1218",
+        "complete_display_and_read": true,
+        "paragraph_count": 51,
+        "character_count": 3216,
+        "first_paragraph_id": "SU-001218-P0001",
+        "last_paragraph_id": "SU-001218-P0051",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001219",
+        "invocation": "--window 1219 1219",
+        "complete_display_and_read": true,
+        "paragraph_count": 64,
+        "character_count": 3189,
+        "first_paragraph_id": "SU-001219-P0001",
+        "last_paragraph_id": "SU-001219-P0064",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001220",
+        "invocation": "--window 1220 1220",
+        "complete_display_and_read": true,
+        "paragraph_count": 53,
+        "character_count": 3106,
+        "first_paragraph_id": "SU-001220-P0001",
+        "last_paragraph_id": "SU-001220-P0053",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001221",
+        "invocation": "--window 1221 1221",
+        "complete_display_and_read": true,
+        "paragraph_count": 44,
+        "character_count": 3069,
+        "first_paragraph_id": "SU-001221-P0001",
+        "last_paragraph_id": "SU-001221-P0044",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001222",
+        "invocation": "--window 1222 1222",
+        "complete_display_and_read": true,
+        "paragraph_count": 63,
+        "character_count": 4135,
+        "first_paragraph_id": "SU-001222-P0001",
+        "last_paragraph_id": "SU-001222-P0063",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001223",
+        "invocation": "--window 1223 1223",
+        "complete_display_and_read": true,
+        "paragraph_count": 45,
+        "character_count": 3106,
+        "first_paragraph_id": "SU-001223-P0001",
+        "last_paragraph_id": "SU-001223-P0045",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001224",
+        "invocation": "--window 1224 1224",
+        "complete_display_and_read": true,
+        "paragraph_count": 54,
+        "character_count": 3092,
+        "first_paragraph_id": "SU-001224-P0001",
+        "last_paragraph_id": "SU-001224-P0054",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001225",
+        "invocation": "--window 1225 1225",
+        "complete_display_and_read": true,
+        "paragraph_count": 51,
+        "character_count": 3256,
+        "first_paragraph_id": "SU-001225-P0001",
+        "last_paragraph_id": "SU-001225-P0051",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001226",
+        "invocation": "--window 1226 1226",
+        "complete_display_and_read": true,
+        "paragraph_count": 56,
+        "character_count": 3154,
+        "first_paragraph_id": "SU-001226-P0001",
+        "last_paragraph_id": "SU-001226-P0056",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001227",
+        "invocation": "--window 1227 1227",
+        "complete_display_and_read": true,
+        "paragraph_count": 52,
+        "character_count": 3183,
+        "first_paragraph_id": "SU-001227-P0001",
+        "last_paragraph_id": "SU-001227-P0052",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001228",
+        "invocation": "--window 1228 1228",
+        "complete_display_and_read": true,
+        "paragraph_count": 49,
+        "character_count": 3100,
+        "first_paragraph_id": "SU-001228-P0001",
+        "last_paragraph_id": "SU-001228-P0049",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001229",
+        "invocation": "--window 1229 1229",
+        "complete_display_and_read": true,
+        "paragraph_count": 61,
+        "character_count": 3237,
+        "first_paragraph_id": "SU-001229-P0001",
+        "last_paragraph_id": "SU-001229-P0061",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001230",
+        "invocation": "--window 1230 1230",
+        "complete_display_and_read": true,
+        "paragraph_count": 55,
+        "character_count": 3154,
+        "first_paragraph_id": "SU-001230-P0001",
+        "last_paragraph_id": "SU-001230-P0055",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001231",
+        "invocation": "--window 1231 1231",
+        "complete_display_and_read": true,
+        "paragraph_count": 49,
+        "character_count": 3165,
+        "first_paragraph_id": "SU-001231-P0001",
+        "last_paragraph_id": "SU-001231-P0049",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001232",
+        "invocation": "--window 1232 1232",
+        "complete_display_and_read": true,
+        "paragraph_count": 50,
+        "character_count": 3284,
+        "first_paragraph_id": "SU-001232-P0001",
+        "last_paragraph_id": "SU-001232-P0050",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001233",
+        "invocation": "--window 1233 1233",
+        "complete_display_and_read": true,
+        "paragraph_count": 51,
+        "character_count": 3178,
+        "first_paragraph_id": "SU-001233-P0001",
+        "last_paragraph_id": "SU-001233-P0051",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001234",
+        "invocation": "--window 1234 1234",
+        "complete_display_and_read": true,
+        "paragraph_count": 51,
+        "character_count": 3139,
+        "first_paragraph_id": "SU-001234-P0001",
+        "last_paragraph_id": "SU-001234-P0051",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001235",
+        "invocation": "--window 1235 1235",
+        "complete_display_and_read": true,
+        "paragraph_count": 53,
+        "character_count": 3440,
+        "first_paragraph_id": "SU-001235-P0001",
+        "last_paragraph_id": "SU-001235-P0053",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001236",
+        "invocation": "--window 1236 1236",
+        "complete_display_and_read": true,
+        "paragraph_count": 52,
+        "character_count": 3239,
+        "first_paragraph_id": "SU-001236-P0001",
+        "last_paragraph_id": "SU-001236-P0052",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001237",
+        "invocation": "--window 1237 1237",
+        "complete_display_and_read": true,
+        "paragraph_count": 49,
+        "character_count": 3158,
+        "first_paragraph_id": "SU-001237-P0001",
+        "last_paragraph_id": "SU-001237-P0049",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001238",
+        "invocation": "--window 1238 1238",
+        "complete_display_and_read": true,
+        "paragraph_count": 58,
+        "character_count": 3204,
+        "first_paragraph_id": "SU-001238-P0001",
+        "last_paragraph_id": "SU-001238-P0058",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001239",
+        "invocation": "--window 1239 1239",
+        "complete_display_and_read": true,
+        "paragraph_count": 59,
+        "character_count": 3586,
+        "first_paragraph_id": "SU-001239-P0001",
+        "last_paragraph_id": "SU-001239-P0059",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001240",
+        "invocation": "--window 1240 1240",
+        "complete_display_and_read": true,
+        "paragraph_count": 55,
+        "character_count": 3204,
+        "first_paragraph_id": "SU-001240-P0001",
+        "last_paragraph_id": "SU-001240-P0055",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001241",
+        "invocation": "--window 1241 1241",
+        "complete_display_and_read": true,
+        "paragraph_count": 55,
+        "character_count": 3286,
+        "first_paragraph_id": "SU-001241-P0001",
+        "last_paragraph_id": "SU-001241-P0055",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001242",
+        "invocation": "--window 1242 1242",
+        "complete_display_and_read": true,
+        "paragraph_count": 49,
+        "character_count": 3353,
+        "first_paragraph_id": "SU-001242-P0001",
+        "last_paragraph_id": "SU-001242-P0049",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001243",
+        "invocation": "--window 1243 1243",
+        "complete_display_and_read": true,
+        "paragraph_count": 50,
+        "character_count": 3392,
+        "first_paragraph_id": "SU-001243-P0001",
+        "last_paragraph_id": "SU-001243-P0050",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001244",
+        "invocation": "--window 1244 1244",
+        "complete_display_and_read": true,
+        "paragraph_count": 57,
+        "character_count": 3222,
+        "first_paragraph_id": "SU-001244-P0001",
+        "last_paragraph_id": "SU-001244-P0057",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001245",
+        "invocation": "--window 1245 1245",
+        "complete_display_and_read": true,
+        "paragraph_count": 49,
+        "character_count": 3247,
+        "first_paragraph_id": "SU-001245-P0001",
+        "last_paragraph_id": "SU-001245-P0049",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001246",
+        "invocation": "--window 1246 1246",
+        "complete_display_and_read": true,
+        "paragraph_count": 59,
+        "character_count": 3483,
+        "first_paragraph_id": "SU-001246-P0001",
+        "last_paragraph_id": "SU-001246-P0059",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001247",
+        "invocation": "--window 1247 1247",
+        "complete_display_and_read": true,
+        "paragraph_count": 50,
+        "character_count": 3111,
+        "first_paragraph_id": "SU-001247-P0001",
+        "last_paragraph_id": "SU-001247-P0050",
+        "display_gap": null
+      },
+      {
+        "source_id": "SU-001248",
+        "invocation": "--window 1248 1248",
+        "complete_display_and_read": true,
+        "paragraph_count": 53,
+        "character_count": 3148,
+        "first_paragraph_id": "SU-001248-P0001",
+        "last_paragraph_id": "SU-001248-P0053",
+        "display_gap": null
+      }
+    ],
+    "totals": {
+      "sources": 32,
+      "paragraphs": 1693,
+      "characters": 103971
+    },
+    "initial_window_repeat_count": 0,
+    "displayed_source_window_gaps": [],
+    "displayed_source_window_truncations": [],
+    "all_window_first_paragraph_number": 1
+  },
+  "supplemental_read": {
+    "extra_window_calls": [],
+    "paragraph_trigger_groups": [
+      {
+        "trigger": "--paragraph",
+        "purpose": "吕子浩身份及前文用法的精确补读",
+        "ids": [
+          "SU-001132-P0027",
+          "SU-001132-P0028",
+          "SU-001132-P0038"
+        ]
+      },
+      {
+        "trigger": "--paragraph",
+        "purpose": "柳眉宽检索后的精确补读",
+        "ids": [
+          "SU-001250-P0012"
+        ]
+      },
+      {
+        "trigger": "--paragraph",
+        "purpose": "候选锚点复核组A",
+        "ids": [
+          "SU-001199-P0001",
+          "SU-001199-P0002",
+          "SU-001199-P0003",
+          "SU-001199-P0004",
+          "SU-001221-P0001",
+          "SU-001221-P0004",
+          "SU-001233-P0005",
+          "SU-001233-P0042",
+          "SU-001234-P0005",
+          "SU-001219-P0052",
+          "SU-001250-P0012",
+          "SU-001228-P0048",
+          "SU-001229-P0058",
+          "SU-001230-P0029",
+          "SU-001231-P0044",
+          "SU-001245-P0032",
+          "SU-001247-P0005",
+          "SU-001247-P0007",
+          "SU-001242-P0001",
+          "SU-001238-P0043"
+        ]
+      },
+      {
+        "trigger": "--paragraph",
+        "purpose": "候选锚点复核组B",
+        "ids": [
+          "SU-001220-P0051",
+          "SU-001220-P0052",
+          "SU-001233-P0001",
+          "SU-001233-P0008",
+          "SU-001233-P0030",
+          "SU-001233-P0049",
+          "SU-001234-P0001",
+          "SU-001234-P0006",
+          "SU-001236-P0019",
+          "SU-001236-P0023",
+          "SU-001237-P0007",
+          "SU-001237-P0015",
+          "SU-001239-P0005",
+          "SU-001240-P0052",
+          "SU-001230-P0018",
+          "SU-001230-P0026",
+          "SU-001245-P0048",
+          "SU-001242-P0014"
+        ]
+      },
+      {
+        "trigger": "--paragraph",
+        "purpose": "候选锚点复核组C",
+        "ids": [
+          "SU-001218-P0047",
+          "SU-001220-P0047",
+          "SU-001233-P0002",
+          "SU-001233-P0003",
+          "SU-001230-P0020",
+          "SU-001230-P0027"
+        ]
+      }
+    ],
+    "paragraph_call_count": 48,
+    "assigned_scope_paragraph_calls": 39,
+    "assigned_scope_distinct_paragraphs_repeated": 39,
+    "assigned_scope_duplicate_direct_reads": 0,
+    "outside_scope_direct_paragraph_calls": 9,
+    "query_calls": [
+      {
+        "query": "王姗姗",
+        "reported_hits": 2,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001219-P0059",
+          "SU-001240-P0015"
+        ],
+        "note": "全命中显示；与王珊珊写法对照"
+      },
+      {
+        "query": "王珊珊",
+        "reported_hits": 27,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001219-P0059",
+          "SU-001238-P0004",
+          "SU-001240-P0015"
+        ],
+        "note": "全命中显示；局部与王姗姗对照"
+      },
+      {
+        "query": "吕云从",
+        "reported_hits": 1,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001238-P0043"
+        ],
+        "note": "唯一全书精确写法命中"
+      },
+      {
+        "query": "卢云从",
+        "reported_hits": 174,
+        "display_status": "truncated",
+        "relevant_read_scope": [
+          "SU-001237-P0007",
+          "SU-001237-P0015",
+          "SU-001238-P0043"
+        ],
+        "note": "匹配列表被输出截断；只把完整初读和列明锚点计为相关实读，未读全书全部匹配"
+      },
+      {
+        "query": "吕子浩",
+        "reported_hits": 48,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001132-P0027",
+          "SU-001132-P0028",
+          "SU-001132-P0038",
+          "SU-001236-P0019",
+          "SU-001237-P0007"
+        ],
+        "note": "完整结果显示；用于身份称名的场面层次"
+      },
+      {
+        "query": "流月之门",
+        "reported_hits": 1,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001245-P0010"
+        ],
+        "note": "命中全文显示"
+      },
+      {
+        "query": "通仙之门",
+        "reported_hits": 3,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001228",
+          "SU-001229"
+        ],
+        "note": "命中全文显示；在固定范围内检查门的称名"
+      },
+      {
+        "query": "海日升残夜",
+        "reported_hits": 1,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001230-P0026"
+        ],
+        "note": "命中全文显示"
+      },
+      {
+        "query": "海日生残夜",
+        "reported_hits": 9,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001058",
+          "SU-001244-P0049"
+        ],
+        "note": "命中全文显示；保留小说内不同字形，不推定校改"
+      },
+      {
+        "query": "九种规则",
+        "display_status": "status_not_retained",
+        "relevant_read_scope": [
+          "SU-001228",
+          "SU-001229"
+        ],
+        "note": "查询已执行；精确命中数和完整显示边界未保存在当前记录中，结论以初读窗口为准"
+      },
+      {
+        "query": "第九种规则",
+        "display_status": "status_not_retained",
+        "relevant_read_scope": [
+          "SU-001230"
+        ],
+        "note": "查询已执行；精确命中数和完整显示边界未保存在当前记录中，结论以初读窗口为准"
+      },
+      {
+        "query": "抽星魂",
+        "reported_hits": 16,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-000833",
+          "SU-000889",
+          "SU-001241",
+          "SU-001242",
+          "SU-001243"
+        ],
+        "note": "用于术语出现与语境定位；本稿不据此推演能力体系"
+      },
+      {
+        "query": "抽取星魂",
+        "reported_hits": 6,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001003-P0058",
+          "SU-001243-P0002",
+          "SU-001243-P0013",
+          "SU-001243-P0016",
+          "SU-001246-P0015",
+          "SU-001296-P0010"
+        ],
+        "note": "本次新增精确查询，6段全文实际显示；3段在指定范围"
+      },
+      {
+        "query": "裂缝内的蚊王",
+        "reported_hits": 2,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001234-P0005",
+          "SU-001234-P0006"
+        ],
+        "note": "命中全文显示"
+      },
+      {
+        "query": "巨大的蚊王",
+        "reported_hits": 7,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001233",
+          "SU-001234",
+          "SU-001286-P0022"
+        ],
+        "note": "命中全文显示；不据此推定亲缘"
+      },
+      {
+        "query": "通仙门",
+        "reported_hits": 5,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001228",
+          "SU-001229"
+        ],
+        "note": "命中全文显示"
+      },
+      {
+        "query": "鲁肃山",
+        "display_status": "status_not_retained",
+        "relevant_read_scope": [
+          "SU-001247"
+        ],
+        "note": "查询已执行；精确命中数未保存在当前记录中，候选只依指定窗口"
+      },
+      {
+        "query": "役灵印",
+        "reported_hits": 153,
+        "display_status": "truncated",
+        "relevant_read_scope": [
+          "SU-001199-P0001",
+          "SU-001199-P0002",
+          "SU-001199-P0003",
+          "SU-001199-P0004",
+          "SU-001218-P0047"
+        ],
+        "note": "匹配列表被输出截断；候选相关范围由精确段落及完整B039窗口补足，不声称其余命中已读"
+      },
+      {
+        "query": "箓窣",
+        "reported_hits": 2,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001247-P0005",
+          "SU-001247-P0006"
+        ],
+        "note": "命中全文显示"
+      },
+      {
+        "query": "鲁肃",
+        "reported_hits": 8,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001247-P0001",
+          "SU-001247-P0004",
+          "SU-001247-P0005"
+        ],
+        "note": "命中全文显示；不扩写成历史人物身份"
+      },
+      {
+        "query": "一息百年",
+        "reported_hits": 1,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001245-P0032"
+        ],
+        "note": "命中全文显示"
+      },
+      {
+        "query": "以假乱真",
+        "reported_hits": 2,
+        "display_status": "complete_display",
+        "relevant_read_scope": [
+          "SU-001199-P0004"
+        ],
+        "note": "命中全文显示"
+      },
+      {
+        "query": "王林的役灵印",
+        "display_status": "status_not_retained",
+        "relevant_read_scope": [
+          "SU-001199-P0003",
+          "SU-001199-P0004"
+        ],
+        "note": "查询已执行；精确命中数未保存在当前记录中，相关段落另有精确补读"
+      },
+      {
+        "query": "柳眉",
+        "reported_hits": 506,
+        "display_status": "truncated",
+        "relevant_read_scope": [
+          "SU-001219-P0051",
+          "SU-001219-P0052",
+          "SU-001219-P0053",
+          "SU-001250-P0012"
+        ],
+        "note": "匹配列表被输出截断；只记录可确认的显示内容，相关锚点由固定窗口和精确段落补读"
+      }
+    ],
+    "truncation_recovery": {
+      "source_windows": "无显示缺口，无需补窗。",
+      "relevant_役灵印": "SU-001199-P0001—P0004及SU-001218-P0047逐段完整补读；SU-001217、SU-001237、SU-001238相关指定范围已完整初读。",
+      "relevant_柳眉": "SU-001219-P0051—P0053在完整指定窗口覆盖，P0052精确重读；SU-001250-P0012精确补读。",
+      "relevant_卢云从": "全书宽检索不补齐全部174项；B039的SU-001237、SU-001238窗口完整初读，相关锚点精确重读。"
+    },
+    "repeated_reading_note": "初读窗口为唯一一次连续全范围初读；指定范围内精确段落重读39次，涉及39个不同锚点（每个一次）。范围外SU-001250-P0012精确段落调用两次；范围外直接段落共9次。查询结果中其他重复显示另按各query记录，因宽查询重叠且有截断，不把命中总数相加当作复读段数。"
+  },
+  "candidate_count": 9,
+  "candidate_ids": [
+    "B039-C01",
+    "B039-C02",
+    "B039-C03",
+    "B039-C04",
+    "B039-C05",
+    "B039-C06",
+    "B039-C07",
+    "B039-C08",
+    "B039-C09"
+  ],
+  "report_path": "./build/translation-preparation/tp3-cli-b037-b039-20261003/job-03/production.md",
+  "report_sha256": "6CC27DEB456A8D5FCDC633689C2C3EC65C1C8CD48BC4531EE4ECE716A6756E68",
+  "disposition": "中文候选初选稿；未赋予approved或正式接受状态，未独立核查。",
+  "unresolved": [
+    "石门规则引语声源及开眼石像与后文发言雕像是否同一者未锁定。",
+    "石门、天逆珠子所显之门及流月之门心像之间的物件关系保留限度。",
+    "流月的叙述年数与外界实际经过时间关系未定；海日升/生字形是否构成有意呼应未裁定。",
+    "SU-001238-P0043吕/卢异字是否源文笔误未裁断。",
+    "役灵印、卢云从、柳眉三项宽检索结果被输出截断；未声称可见范围外匹配已读。",
+    "Luna/max为请求值，服务端实际模型与effort未独立验证。"
+  ]
+}

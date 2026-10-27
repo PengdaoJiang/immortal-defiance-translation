@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "plan_id": "immortal-defiance-translation-milestones-v1",
+  "definition_status": "accepted",
+  "adopted_at": "2026-08-08",
+  "status_policy": "computed-from-artifacts",
+  "formal_translation_entry": "M4",
+  "milestones": [
+    {
+      "milestone_id": "M0",
+      "title_zh": "基线、治理与工作区基础",
+      "depends_on": [],
+      "machine_profile": "foundation-integrity-v1",
+      "decision_names": [
+        "local_source_structure_policy_accepted",
+        "target_language_confirmed",
+        "intended_use_confirmed"
+      ],
+      "lock_groups": [
+        "local_source_structure_policy_accepted",
+        "target_language_confirmed",
+        "intended_use_confirmed"
+      ],
+      "progress_profile": "foundation-checks-v1",
+      "deliverables": [
+        "project.json",
+        "data/source/baseline.json",
+        "data/editorial/patches.json",
+        "data/editorial/translation-volume-plan.tsv",
+        "data/editorial/use-scope.json",
+        "data/governance/task-receipts.tsv",
+        "data/governance/dossiers/",
+        "docs/editorial/source-policy.md",
+        "build/reports/source-audit.json"
+      ],
+      "exit_criteria": [
+        "The immutable Chinese baseline matches its recorded byte-level identity and is never modified by the build.",
+        "The critical text, source-unit structure, paragraph identifiers, search index and audit reports are reproducible from tracked inputs.",
+        "The local-source structure policy, English target language and local-workspace-only use scope are accepted through a valid Codex producer-counter-reviewer-adjudicator chain and artifact-locked.",
+        "Existing English editions and external platform catalogs remain excluded from every evidence path."
+      ]
+    },
+    {
+      "milestone_id": "M1",
+      "title_zh": "中文全文对齐与校勘",
+      "depends_on": [
+        "M0"
+      ],
+      "machine_profile": "zh-alignment-final-v1",
+      "decision_names": [
+        "full_text_alignment_completed"
+      ],
+      "lock_groups": [
+        "full_text_alignment_completed"
+      ],
+      "progress_profile": "alignment-scopes-v1",
+      "deliverables": [
+        "data/alignment/zh-review.tsv",
+        "data/editorial/issues.tsv",
+        "data/editorial/issue-scopes.tsv",
+        "data/editorial/patches.json",
+        "data/governance/task-receipts.tsv",
+        "data/governance/dossiers/",
+        "build/reports/chinese-alignment-qa.json"
+      ],
+      "exit_criteria": [
+        "All 2,093 Chinese review scopes are final as approved or unresolvable against their current critical-text hashes.",
+        "Every final scope records a real three-task Codex production, counter-review and adjudication chain; every retained uncertainty is linked to its active issue identifiers and readable rationale.",
+        "Source reading may be shared with M2 discovery, but alignment findings, complete scope coverage and acceptance remain independent of nomenclature acceptance.",
+        "Every accepted repair is reproducible through the patch ledger; no missing prose or chapter boundary is invented.",
+        "The Chinese alignment QA report is valid and complete_for_translation is true.",
+        "The full_text_alignment_completed stage flag is true only after the accepted Codex chains and their semantic artifacts are locked without drift."
+      ]
+    },
+    {
+      "milestone_id": "M2",
+      "title_zh": "中文书外依据筛选与挂接（既有条目＋TP）",
+      "depends_on": [
+        "M0"
+      ],
+      "machine_profile": "zh-nomenclature-external-screening-final-v2",
+      "decision_names": [
+        "chinese_nomenclature_research_completed"
+      ],
+      "lock_groups": [
+        "chinese_nomenclature_research_completed"
+      ],
+      "progress_profile": "nomenclature-input-dispositions-v2",
+      "deliverables": [
+        "data/nomenclature/manifest.json",
+        "data/nomenclature/items.tsv",
+        "data/nomenclature/forms.tsv",
+        "data/nomenclature/chinese-origins.tsv",
+        "data/nomenclature/name-analysis.tsv",
+        "data/nomenclature/dossiers.tsv",
+        "data/governance/task-receipts.tsv",
+        "data/editorial/m2-chinese-nomenclature-snapshot.json",
+        "data/research/sources.tsv",
+        "build/reports/nomenclature-qa.json",
+        "data/nomenclature/input-dispositions.json"
+      ],
+      "exit_criteria": [
+        "继承完成的TP书内准备；对锁定既有正式条目、修复候选和真实新增及427条TP材料全部作有据需求处置，不另开全书N0或逐TP批准链。",
+        "复用与新增书外中文结论均附来源、访问日期、本书采用义和限制，经有效独立N1包链接受；无需额外外源是有据有限结论，不声称穷尽检索。",
+        "历史退出项保留真实去向；旧N0和旧恢复诊断照存，不能冒称旧2093/3298义务完成。",
+        "新PROJECT由生产、独立反审和裁定三项互不相同的真实任务身份组成，并如实绑定全输入及实际检查范围；首筛覆盖全部输入，反审覆盖所有拟采用外源结论和实质身份／词形／类别变化，对排除项按风险有限抽查，记录实际查核范围及剩余不确定性，仅在发现具体系统性问题时扩查受影响类别。漏输入、结构伪造、自审、文本或来源漂移、缺少必要外源证据及引入英语候选不得通过。",
+        "正式v2中文投影与snapshot有效锁定后M2才可接受；M1独立通过后M3消费该投影。定义迁移和测试夹具不产生实际文学通过。"
+      ]
+    },
+    {
+      "milestone_id": "M3",
+      "title_zh": "英译命名系统（N2–N4）",
+      "depends_on": [
+        "M1",
+        "M2"
+      ],
+      "machine_profile": "en-naming-n2-n4-final-v1",
+      "decision_names": [
+        "english_naming_system_approved"
+      ],
+      "lock_groups": [
+        "english_naming_system_approved"
+      ],
+      "progress_profile": "naming-renderings-v1",
+      "deliverables": [
+        "data/nomenclature/items.tsv",
+        "data/nomenclature/english-precedents.tsv",
+        "data/nomenclature/rendering-candidates.tsv",
+        "data/nomenclature/name-analysis.tsv",
+        "data/nomenclature/dossiers.tsv",
+        "data/governance/task-receipts.tsv",
+        "data/nomenclature/manifest.json",
+        "data/editorial/m3-english-naming-snapshot.json",
+        "data/research/sources.tsv",
+        "data/termbase/entities.tsv",
+        "data/termbase/terms.tsv",
+        "data/termbase/aliases.tsv",
+        "data/termbase/relations.tsv",
+        "data/termbase/term-variants.tsv",
+        "build/reports/nomenclature-qa.json"
+      ],
+      "exit_criteria": [
+        "N2 records qualified professional English correspondences for the already established Chinese concepts without consulting an existing translation of this novel.",
+        "N3 evaluates pinyin, professional terminology, semantic rendering, hybrid forms and literary coinage according to meaning, ecological role, sound, morphology, register and false association.",
+        "N4 reviews complete word families, aliases, name relationships and early-to-late usage before approving one canonical rendering for every active item.",
+        "Each coherent naming family may proceed through N2, N3 and N4 as one work package after both Chinese gates pass; whole-stage acceptance still covers all active items and cross-family consistency.",
+        "Confirmed Chinese surname-given names use standard pinyin with surname first unless the Chinese research establishes a different name structure.",
+        "The nomenclature QA report is valid and english_naming_complete is true, with approved results promoted to the canonical termbase.",
+        "Every active item has an accepted M3 naming dossier, and the english_naming_system_approved stage flag and semantic artifacts are locked without drift."
+      ]
+    },
+    {
+      "milestone_id": "M4",
+      "title_zh": "代表性试译、风格冻结与全面翻译放行",
+      "depends_on": [
+        "M3"
+      ],
+      "machine_profile": "pretranslation-release-v1",
+      "decision_names": [
+        "pilot_translation_approved",
+        "style_guide_frozen"
+      ],
+      "lock_groups": [
+        "pilot_translation_approved",
+        "style_guide_frozen"
+      ],
+      "progress_profile": "pilot-matrix-v1",
+      "deliverables": [
+        "data/editorial/pilot-approval.json",
+        "data/editorial/style-freeze.json",
+        "docs/editorial/translation-style-guide.md",
+        "docs/editorial/taste-profile.md",
+        "build/reports/pretranslation-gate.json"
+      ],
+      "exit_criteria": [
+        "The pilot control declares a representative matrix chosen from the novel's actual literary demands; the locked collection dossier explains why its categories, registers, voices, naming pressures and structural risks are sufficient for pretranslation review.",
+        "Every pilot passage is bound to current source paragraph identifiers; the declared pilot collection passes one distinct Codex production, isolated counter-review and full-context adjudication chain, with a separate chain for the governed style freeze.",
+        "The pilot validates R0–R3 register, syntax and cadence, forms of address, literary coinage and annotation boundaries through approved examples and counterexamples.",
+        "Any context-memory or localized-edit method is tested in the representative pilot against the Chinese source, with source anchors and narrative reveal boundaries; a fluent target-only revision is not bilingual acceptance.",
+        "The pilot dossier, counter-review, adjudication, translation style guide and taste profile are artifact-locked; reopening them invalidates dependent translation for review.",
+        "The intended-use decision remains valid and local-workspace-only unless separately reopened by the user.",
+        "The pretranslation gate reports ready_for_full_translation as true; only passage of M4 authorizes entry into full-book production."
+      ]
+    },
+    {
+      "milestone_id": "M5",
+      "title_zh": "全书完整英文初稿",
+      "depends_on": [
+        "M4"
+      ],
+      "machine_profile": "en-full-draft-final-v1",
+      "decision_names": [
+        "full_draft_accepted"
+      ],
+      "lock_groups": [
+        "full_draft_accepted"
+      ],
+      "progress_profile": "draft-source-units-v1",
+      "deliverables": [
+        "data/editorial/translation-volume-plan.tsv",
+        "data/editorial/delivery-gate.json",
+        "data/editorial/m5-full-draft-snapshot.json",
+        "build/stage-snapshots/M5-full-draft.zip",
+        "data/editorial/full-draft-approval.json",
+        "data/editorial/translation-issues.tsv",
+        "translation/en/units/",
+        "translation/en/metadata.json",
+        "data/alignment/status.tsv",
+        "build/reports/translation-qa.json",
+        "build/reports/translation-issues-qa.json"
+      ],
+      "exit_criteria": [
+        "All 2,079 source units have complete, non-empty English coverage and are in draft, review or approved state against current source-unit hashes.",
+        "All 23 metadata and volume-title source items have complete, non-empty English coverage and are in draft, review or approved state.",
+        "Every translation file has a matching status-ledger row and stable source paragraph alignment; no unit is pilot-draft or stale.",
+        "The target-text issue ledger is structurally valid and ready to carry cross-unit editorial findings.",
+        "Terminology and naming use approved canonical records, and every intentional source-to-target merge or split remains explicitly aligned.",
+        "The complete target tree is captured in the M5 full-draft snapshot before acceptance; later authorized bilingual editing does not erase this historical checkpoint.",
+        "After M4, a complete locked volume draft may enter package-level M6 counter-review while other volumes are drafted; this does not claim that the whole-book M5 milestone has passed or replace its historical evidence.",
+        "The full-draft literary dossier and its three-task Codex acceptance chain are captured; the full_draft_accepted stage flag and defined evidence are locked without drift."
+      ]
+    },
+    {
+      "milestone_id": "M6",
+      "title_zh": "全书双语编辑批准",
+      "depends_on": [
+        "M5"
+      ],
+      "machine_profile": "en-bilingual-approval-final-v1",
+      "decision_names": [
+        "bilingual_edit_approved"
+      ],
+      "lock_groups": [
+        "bilingual_edit_approved"
+      ],
+      "progress_profile": "approved-source-units-v1",
+      "deliverables": [
+        "data/editorial/delivery-gate.json",
+        "data/editorial/m6-bilingual-approved-snapshot.json",
+        "build/stage-snapshots/M6-bilingual-approved.zip",
+        "data/editorial/bilingual-edit-approval.json",
+        "data/editorial/translation-issues.tsv",
+        "translation/en/units/",
+        "translation/en/metadata.json",
+        "data/alignment/status.tsv",
+        "build/reports/translation-qa.json",
+        "build/reports/translation-issues-qa.json"
+      ],
+      "exit_criteria": [
+        "All 2,079 source units and the complete metadata translation are approved against current source hashes.",
+        "Every approved unit belongs to exactly one declared volume-level package whose producer, independent counter-reviewer and adjudicator assess the complete bilingual volume; metadata uses its own declared package, while unit rows retain source coverage and translated chapter titles where required.",
+        "No translation unit is stale or remains in pilot-draft, draft or review state.",
+        "The translation issue ledger is valid and contains no unresolved high-severity or critical target-text issue.",
+        "Cross-unit terminology, names, register and narrative continuity have received documented Codex bilingual counter-review and adjudication.",
+        "Early package-level review does not relax this milestone's M5 dependency: whole-book M6 acceptance requires accepted whole-book M5 and complete current bilingual coverage, with immutable upstream outputs preserved during editing.",
+        "The complete approved target tree is captured in the M6 bilingual snapshot before acceptance; final-master work proceeds from this immutable historical receipt.",
+        "The bilingual_edit_approved stage flag is backed by the accepted Codex chain and its defined evidence, all locked without drift."
+      ]
+    },
+    {
+      "milestone_id": "M7",
+      "title_zh": "全书总校与本地主母版冻结",
+      "depends_on": [
+        "M6"
+      ],
+      "machine_profile": "local-master-freeze-v1",
+      "decision_names": [
+        "local_master_accepted"
+      ],
+      "lock_groups": [
+        "local_master_accepted"
+      ],
+      "progress_profile": "master-checklist-v1",
+      "deliverables": [
+        "build/master/",
+        "data/editorial/local-master-checksums.json",
+        "data/editorial/final-qa.json",
+        "data/editorial/book-master-approval.json",
+        "data/editorial/delivery-gate.json",
+        "data/editorial/translation-issues.tsv",
+        "build/reports/translation-qa.json",
+        "build/reports/translation-issues-qa.json"
+      ],
+      "exit_criteria": [
+        "Whole-book proofreading covers character voice, recurring imagery, early-to-late semantic development, terminology, typography and narrative continuity.",
+        "All source, nomenclature and translation QA reports pass with no stale or unapproved target unit and no unresolved high-severity target-text blocker.",
+        "The canonical English text, bilingual alignment JSONL and master manifest exist under build/master; the checksum inventory exactly covers every recursive master file and is reproducible from locked source, research, style and translation inputs.",
+        "Final literary acceptance is recorded in a readable dossier and a distinct Codex production-counter-review-adjudication chain, all locked without drift.",
+        "M7 creates a local master only and does not authorize upload, publication, distribution, printing or commercial use."
+      ]
+    }
+  ]
+}
+

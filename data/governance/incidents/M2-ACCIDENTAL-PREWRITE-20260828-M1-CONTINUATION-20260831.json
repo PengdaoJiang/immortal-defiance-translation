@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "continuation_id": "M2-ACCIDENTAL-PREWRITE-20260828-M1-CONTINUATION-20260831",
+  "recovery_kind": "m2-accidental-prewrite-governance-continuation",
+  "recorded_at": "2026-08-31T09:00:00Z",
+  "responsible_task_id": "/root/m2_transition_data_migration",
+  "predecessor_incident": {
+    "incident_id": "M2-ACCIDENTAL-PREWRITE-20260828",
+    "path": "data/governance/incidents/M2-ACCIDENTAL-PREWRITE-20260828.json",
+    "sha256": "BDE455BFF0834BC5A4A02A3F49B35542063EEDD59D003AF677B8323C20650FDF"
+  },
+  "critical_transition": {
+    "from_sha256": "852BFEA85BF31A74B95AC0E07D4322770B6046363FD6AB59607ADCBC2A60B835",
+    "to_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "authority_path": "data/editorial/m1-m2-cross-stage-repair.adjudication.md",
+    "authority_sha256": "57C1FB6C26C42465C8BE47D7B794BF80C02BE8726349A93197FCD1D7B84F5A5F"
+  },
+  "current_governance_prestate": {
+    "task_receipts": {
+      "path": "data/governance/task-receipts.tsv",
+      "length": 838209,
+      "sha256": "5D6D8E30C737084B96F8631F0B9C49CFEC0EB34681C38F0539C4DA5745F77109"
+    },
+    "m2_snapshot": {
+      "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+      "length": 863,
+      "sha256": "E32D51DD6AABAD758811C1184CD7CFA0253AC7C8406CC56917D1B3D4AF4F7504"
+    },
+    "gate": {
+      "path": "data/editorial/gate.json",
+      "length": 7153,
+      "sha256": "851085C5C881CB28EA3C3F8ECEC512BEF83F4E3F8F3459339A787A4864487C94"
+    }
+  },
+  "m1_relock_authority": {
+    "decision": "full_text_alignment_completed",
+    "allowed_active_lock_drift": [
+      "full_text_alignment_completed"
+    ],
+    "required_qa": {
+      "valid": true,
+      "complete_for_translation": true,
+      "scope_total": 2093,
+      "final_scope_count": 2093,
+      "batch_total": 182,
+      "final_batch_count": 182
+    },
+    "artifact_lock_transitions": [
+      {
+        "path": "data/alignment/zh-review.tsv",
+        "from_sha256": "901E6DA2B28519BC83119B137CE569B899297FE3D7509792C0A1B9C0BF287B14",
+        "to_sha256": "3BE1B8C7D8D9FA4BEF887D89329E237493EA2B9470DD6F156CDC60E9EECC6582"
+      },
+      {
+        "path": "data/editorial/issues.tsv",
+        "from_sha256": "0F1F5ABC3A0F067D70F35E7A40B5F2A15C8FBAE0E61CF9F8F4968CEF90C643DF",
+        "to_sha256": "534A7677D37F1C25AABA7D58D1C07B260E02EEFA68482FA5B52BCA29E076B56B"
+      },
+      {
+        "path": "data/editorial/issue-scopes.tsv",
+        "from_sha256": "1B996DD8F5496DD5E8C267C2A8C9AA46238C695DE78DCE639468F6AE13415C8D",
+        "to_sha256": "CC00DB4D12F9995660B2F2D3118E6DB2BEA35D0DB3985A242A6E789782D5A6F5"
+      },
+      {
+        "path": "data/editorial/patches.json",
+        "from_sha256": "B8EFBD0437C6BB1FCF9E53DD82ABF07E2F2479FE5AC19DECB9E037CB068CA26B",
+        "to_sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+      },
+      {
+        "path": "data/editorial/typo-candidates.tsv",
+        "from_sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3",
+        "to_sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3"
+      }
+    ],
+    "accepted_batch_chains": [
+      {"scope_id": "M1-V03-02", "receipt_ids": ["RCP-20260831-1800", "RCP-20260831-1813", "RCP-20260831-1826"]},
+      {"scope_id": "M1-V05-01", "receipt_ids": ["RCP-20260831-1801", "RCP-20260831-1814", "RCP-20260831-1827"]},
+      {"scope_id": "M1-V05-03", "receipt_ids": ["RCP-20260831-1802", "RCP-20260831-1815", "RCP-20260831-1828"]},
+      {"scope_id": "M1-V06-05", "receipt_ids": ["RCP-20260831-1803", "RCP-20260831-1816", "RCP-20260831-1829"]},
+      {"scope_id": "M1-V06-10", "receipt_ids": ["RCP-20260831-1804", "RCP-20260831-1817", "RCP-20260831-1830"]},
+      {"scope_id": "M1-V06-15", "receipt_ids": ["RCP-20260831-1805", "RCP-20260831-1818", "RCP-20260831-1831"]},
+      {"scope_id": "M1-V07-04", "receipt_ids": ["RCP-20260831-1806", "RCP-20260831-1819", "RCP-20260831-1832"]},
+      {"scope_id": "M1-V07-05", "receipt_ids": ["RCP-20260831-1807", "RCP-20260831-1820", "RCP-20260831-1833"]},
+      {"scope_id": "M1-V08-06", "receipt_ids": ["RCP-20260831-1808", "RCP-20260831-1821", "RCP-20260831-1834"]},
+      {"scope_id": "M1-V08-17", "receipt_ids": ["RCP-20260831-1809", "RCP-20260831-1822", "RCP-20260831-1835"]},
+      {"scope_id": "M1-V09-01", "receipt_ids": ["RCP-20260831-1810", "RCP-20260831-1823", "RCP-20260831-1836"]},
+      {"scope_id": "M1-V09-09", "receipt_ids": ["RCP-20260831-1811", "RCP-20260831-1824", "RCP-20260831-1837"]},
+      {"scope_id": "M1-V09-10", "receipt_ids": ["RCP-20260831-1812", "RCP-20260831-1825", "RCP-20260831-1838"]},
+      {"scope_id": "M1-V06-07", "receipt_ids": ["RCP-20260831-1839", "RCP-20260831-1840", "RCP-20260831-1841"]}
+    ],
+    "stale_predecessor_receipt_ids": [
+      "RCP-20260810-1013", "RCP-20260810-2013", "RCP-20260810-3013",
+      "RCP-20260810-1036", "RCP-20260810-2036", "RCP-20260810-3036",
+      "RCP-20260810-1038", "RCP-20260810-2038", "RCP-20260810-3038",
+      "RCP-20260810-1046", "RCP-20260810-2046", "RCP-20260810-3046",
+      "RCP-20260810-1051", "RCP-20260810-2051", "RCP-20260810-3051",
+      "RCP-20260810-1056", "RCP-20260810-2056", "RCP-20260810-3056",
+      "RCP-20260810-1061", "RCP-20260810-2061", "RCP-20260810-3061",
+      "RCP-20260810-1062", "RCP-20260810-2062", "RCP-20260810-3062",
+      "RCP-20260810-1083", "RCP-20260810-2083", "RCP-20260810-3083",
+      "RCP-20260810-1094", "RCP-20260810-2094", "RCP-20260810-3094",
+      "RCP-20260810-1099", "RCP-20260810-2099", "RCP-20260810-3099",
+      "RCP-20260810-1107", "RCP-20260810-2107", "RCP-20260810-3107",
+      "RCP-20260810-1108", "RCP-20260810-2108", "RCP-20260810-3108",
+      "RCP-20260810-1048", "RCP-20260810-2048", "RCP-20260810-3048"
+    ]
+  },
+  "current_invalid_report": {
+    "must_be_invalid": true,
+    "item_count": 1979,
+    "chinese_projection_sha256": "2623E2C345F2331C29750FEF53337065CBD997463030C89D211F48F495527F01",
+    "error_count": 2190,
+    "sorted_errors_sha256": "078F30C44144B60849FA1030AAC8B50E2C8738169737D4A5E4B12E1984926D74"
+  },
+  "frozen_recovery_plan": {
+    "n0_batch_count": 139,
+    "n1_batch_count": 167,
+    "batch_count": 306,
+    "scope_count_including_project": 307,
+    "new_receipt_count": 921,
+    "project_receipt_ids": [
+      "RCP-20260828-0910",
+      "RCP-20260828-0911",
+      "RCP-20260828-0912"
+    ]
+  },
+  "inherited_recovery_evidence": {
+    "leaked_formal_bundle_aggregate_sha256": "4C22C0860AC257428ACDE26A1287BB5A3C5D3DD7E75AFB0C6E4A69D605CB2BFA",
+    "items_continuation_boundary": {
+      "length": 1705292,
+      "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F"
+    },
+    "transition_exceptions_source": {
+      "path": "data/governance/incidents/M2-ACCIDENTAL-PREWRITE-20260828.json",
+      "sha256": "BDE455BFF0834BC5A4A02A3F49B35542063EEDD59D003AF677B8323C20650FDF"
+    }
+  }
+}

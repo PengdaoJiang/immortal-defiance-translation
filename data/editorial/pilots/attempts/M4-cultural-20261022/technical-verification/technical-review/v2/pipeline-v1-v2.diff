@@ -1,0 +1,61 @@
+--- pipeline-reviewed-v1.py
++++ pipeline-reviewed-v2.py
+@@ -10650,6 +10650,7 @@
+             + "; ".join(chain_errors)
+         )
+     replaced_raw: bytes | None = None
++    replacing_stale = False
+     if output_path.exists():
+         replaced_raw = output_path.read_bytes()
+         existing = load_json(output_path)
+@@ -10665,11 +10666,21 @@
+                 return existing_report
+             raise PipelineError("Refusing to overwrite an invalid or stale captured M3 snapshot")
+         if existing.get("status") == "stale" and replace_stale:
+-            old_ids = {existing.get(f) for f in (
++            old_ids_ordered = [existing.get(f) for f in (
+                 "producer_receipt_id", "review_receipt_id", "adjudication_receipt_id"
+-            )}
++            )]
++            old_ids = set(old_ids_ordered)
++            old_rows = [by_id.get(r, {}) for r in old_ids_ordered]
++            old_statuses = {r.get("status") for r in old_rows}
+             if (len(old_ids) != 3 or old_ids & {producer_id, review_id, adjudication_id}
+-                    or any(by_id.get(r, {}).get("status") not in {"stale", "superseded"} for r in old_ids)):
++                    or len(old_statuses) != 1 or not old_statuses <= {"stale", "superseded"}
++                    or [r.get("role") for r in old_rows] != ["producer", "counter-reviewer", "adjudicator"]
++                    or any(r.get("stage") != "M3" or r.get("scope_id") != "PROJECT" for r in old_rows)
++                    or old_rows[0].get("review_of_receipt_id") != ""
++                    or old_rows[1].get("review_of_receipt_id") != old_ids_ordered[0]
++                    or old_rows[2].get("review_of_receipt_id") != old_ids_ordered[1]
++                    or old_rows[1].get("input_sha256") != old_rows[0].get("output_sha256")
++                    or old_rows[2].get("input_sha256") != old_rows[1].get("output_sha256")):
+                 raise PipelineError("M3 stale replacement requires the closed old chain and a new PROJECT chain")
+             expected_predecessor = {**existing, "status": "captured"}
+             archived = False
+@@ -10681,6 +10692,7 @@
+                     break
+             if not archived:
+                 raise PipelineError("M3 stale replacement requires its exact hash-named captured predecessor archive")
++            replacing_stale = True
+         elif existing.get("status") != "not-started":
+             raise PipelineError(
+                 f"Refusing to overwrite M3 snapshot status {existing.get('status')!r}"
+@@ -10709,7 +10721,16 @@
+             )
+         if replaced_raw is not None and output_path.read_bytes() != replaced_raw:
+             raise PipelineError("M3 snapshot changed during capture preflight")
+-        atomic_write_bytes(output_path, temporary_path.read_bytes())
++        if replacing_stale:
++            assert replaced_raw is not None
++            stale_archive = output_path.parent / "history" / f"{output_path.stem}-{sha256_bytes(replaced_raw)}.json"
++            if stale_archive.exists() and stale_archive.read_bytes() != replaced_raw:
++                raise PipelineError("M3 stale snapshot archive collision")
++            _atomic_replace_file_set({
++                stale_archive: replaced_raw, output_path: temporary_path.read_bytes()
++            })
++        else:
++            atomic_write_bytes(output_path, temporary_path.read_bytes())
+         return report
+     finally:
+         if temporary_path is not None:

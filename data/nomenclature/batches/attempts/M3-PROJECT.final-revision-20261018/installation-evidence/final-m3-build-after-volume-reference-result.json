@@ -1,0 +1,201 @@
+{
+  "completed_at": "2026-10-18T03:44:56.661021+00:00",
+  "standard_pipeline_build_completed": true,
+  "milestone_states": {
+    "M0": "accepted",
+    "M1": "accepted",
+    "M2": "accepted",
+    "M3": "accepted",
+    "M4": "in_progress",
+    "M5": "blocked",
+    "M6": "blocked",
+    "M7": "blocked"
+  },
+  "m0_through_m3": [
+    {
+      "milestone_id": "M0",
+      "title_zh": "基线、治理与工作区基础",
+      "state": "accepted",
+      "dependencies": {},
+      "machine_profile": "foundation-integrity-v1",
+      "machine_checks": {
+        "milestone_contract_valid": true,
+        "translation_volume_plan_valid": true,
+        "baseline_verified": true,
+        "volume_count_verified": true,
+        "source_unit_count_verified": true,
+        "structure_coverage_verified": true,
+        "expected_repeated_numbers_only": true,
+        "critical_text_clean": true,
+        "search_index_verified": true,
+        "termbase_valid": true,
+        "codex_task_receipts_valid": true,
+        "m0_codex_governance_chain_accepted": true
+      },
+      "machine_pass": true,
+      "decisions": {
+        "local_source_structure_policy_accepted": true,
+        "target_language_confirmed": true,
+        "intended_use_confirmed": true
+      },
+      "lock_state": "verified",
+      "lock_groups": {
+        "local_source_structure_policy_accepted": "verified",
+        "target_language_confirmed": "verified",
+        "intended_use_confirmed": "verified"
+      },
+      "progress": {
+        "current": 12,
+        "total": 12,
+        "unit": "foundation checks"
+      },
+      "blockers": [],
+      "evidence_digest": "7050AC12F20A82529B885DADB15AA3F2E5128939683744DF7C4F7094A28FB0C4"
+    },
+    {
+      "milestone_id": "M1",
+      "title_zh": "中文全文对齐与校勘",
+      "state": "accepted",
+      "dependencies": {
+        "M0": "accepted"
+      },
+      "machine_profile": "zh-alignment-final-v1",
+      "machine_checks": {
+        "ledger_valid": true,
+        "all_scopes_final": true
+      },
+      "machine_pass": true,
+      "decisions": {
+        "full_text_alignment_completed": true
+      },
+      "lock_state": "verified",
+      "lock_groups": {
+        "full_text_alignment_completed": "verified"
+      },
+      "progress": {
+        "current": 2093,
+        "total": 2093,
+        "unit": "Chinese review scopes"
+      },
+      "blockers": [],
+      "evidence_digest": "81C64F4898884854B3EECD29ED578DA1BA86C31D4D6B941F668EE829E36CF053"
+    },
+    {
+      "milestone_id": "M2",
+      "title_zh": "中文书外依据筛选与挂接（既有条目＋TP）",
+      "state": "accepted",
+      "dependencies": {
+        "M0": "accepted"
+      },
+      "machine_profile": "zh-nomenclature-external-screening-final-v2",
+      "machine_checks": {
+        "nomenclature_ledger_valid": true,
+        "route_profile_matches": true,
+        "all_input_dispositions_complete": true,
+        "chinese_research_complete": true,
+        "chinese_stage_snapshot_valid": true,
+        "chinese_stage_snapshot_captured": true
+      },
+      "machine_pass": true,
+      "decisions": {
+        "chinese_nomenclature_research_completed": true
+      },
+      "lock_state": "verified",
+      "lock_groups": {
+        "chinese_nomenclature_research_completed": "verified"
+      },
+      "progress": {
+        "current": 3802,
+        "total": 3802,
+        "unit": "M2 locked input dispositions",
+        "external_required": 1457,
+        "external_satisfied": 1457,
+        "project_screening_accepted": true
+      },
+      "blockers": [],
+      "evidence_digest": "8190F0CA3C389C5E120DF92A0CF0E9DDF59F8115DF39916DF6DC3FF0F9AD5CAC"
+    },
+    {
+      "milestone_id": "M3",
+      "title_zh": "英译命名系统（N2–N4）",
+      "state": "accepted",
+      "dependencies": {
+        "M1": "accepted",
+        "M2": "accepted"
+      },
+      "machine_profile": "en-naming-n2-n4-final-v1",
+      "machine_checks": {
+        "termbase_valid": true,
+        "nomenclature_ledger_valid": true,
+        "english_naming_complete": true,
+        "english_naming_snapshot_valid": true,
+        "english_naming_snapshot_captured": true
+      },
+      "machine_pass": true,
+      "decisions": {
+        "english_naming_system_approved": true
+      },
+      "lock_state": "verified",
+      "lock_groups": {
+        "english_naming_system_approved": "verified"
+      },
+      "progress": {
+        "current": 3355,
+        "total": 3355,
+        "unit": "approved English renderings"
+      },
+      "blockers": [],
+      "evidence_digest": "849FEF785DFC6AC9F8CD8B4C9D1FD29CB49208A20CD67C5685CDB1F84A070D56"
+    }
+  ],
+  "ready_for_full_translation": false,
+  "formal_translation_entry_authorized": false,
+  "project_complete": false,
+  "m3_snapshot": {
+    "valid": true,
+    "status": "captured",
+    "has_work": true,
+    "complete": true,
+    "receipt_chain_accepted": true,
+    "errors": []
+  },
+  "m2_snapshot": {
+    "valid": true,
+    "status": "captured",
+    "has_work": true,
+    "complete": true,
+    "receipt_chain_accepted": true,
+    "errors": []
+  },
+  "nomenclature": {
+    "valid": true,
+    "english_naming_complete": true,
+    "active_item_count": 3355,
+    "m3_batch_total": 18,
+    "m3_accepted_batches": null,
+    "approved_renderings": 3355,
+    "canonical_promotions": 3355,
+    "canonical_promotion_complete": true,
+    "english_projection_sha256": "51670A8AD6DB08BF43B10626C08887E7F206E434B77DDBAA59A154E869A6FBA1",
+    "chinese_projection_sha256": "4A03BAC55B9A15BEF702AAFE49FC6C35BE1CE98300937D24DC2FFAB03E81BC48",
+    "errors": []
+  },
+  "nomenclature_warning_count": 2588,
+  "task_receipts": {
+    "valid": true,
+    "receipt_count": 3563,
+    "errors": []
+  },
+  "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+  "critical_sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+  "protected_files_unchanged": true,
+  "protected_file_hashes": {
+    "data/editorial/gate.json": "162264B8666E06357877305C12EA0627302CCEB10ADD05436C55CD9B3E25888C",
+    "data/editorial/m3-english-naming-snapshot.json": "7B2F5B84A5A0041F13EDBBB6D93DF170180FD63E6FC3E20D3E82333572B24CE8",
+    "data/editorial/m2-chinese-nomenclature-snapshot.json": "4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418",
+    "data/governance/task-receipts.tsv": "23283E984E3E74F6D0773BF7E8C2C5E264D84FDCB17D54240FAEBA8D8A82D9FF",
+    "仙逆.txt": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "data/editorial/translation-volume-plan.tsv": "CE22FCE3EE308EC62FB358945832874B067641452746AC37E6AE99B84FC895F9"
+  },
+  "scope": "Final M3 audit only. M4/TP5, pilot and full translation remain unauthorized and were not produced in this closeout."
+}

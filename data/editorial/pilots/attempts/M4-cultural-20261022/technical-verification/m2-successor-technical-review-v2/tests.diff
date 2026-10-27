@@ -1,0 +1,89 @@
+--- before-v2/test_m2_accepted_successor.py [CB7F7A47]
++++ candidate-tests-reviewed.py [CBC13EA7]
+@@ -148,7 +148,8 @@
+     def test_shared_chinese_dependencies_must_really_be_unchanged(self):
+         manifest_path = self.root / "manifest.json"
+         old_screen, new_screen = self.root / "old-screen.json", self.root / "new-screen.json"
+-        group = dict(group_id="GROUP", item_ids=["NOM-000001"], meaning="unchanged")
++        group = dict(group_id="GROUP", item_ids=["NOM-000001"],
++                     required_claim_ids=["CLAIM"], meaning="unchanged")
+         screen = dict(dispositions=[group])
+         for path in (old_screen, new_screen):
+             path.write_text(json.dumps(screen), encoding="utf-8")
+@@ -157,9 +158,13 @@
+         manifest_path.write_text(json.dumps(dict(screening_evidence=ref(new_screen))), encoding="utf-8")
+         source = dict.fromkeys(p.RESEARCH_SOURCE_HEADER, "")
+         source.update(source_id="SOURCE", title="original source")
++        claim = dict.fromkeys(p.NOMENCLATURE_TABLE_SCHEMAS["chinese-origins"], "")
++        claim.update(claim_id="CLAIM", item_id="NOM-000001", source_id="SOURCE")
+         originals = {manifest_path: json.dumps(old_manifest).encode(),
+-                     p.RESEARCH_SOURCES_PATH: p._tsv_rows_text(p.RESEARCH_SOURCE_HEADER, [source]).encode()}
+-        tables = {"chinese-origins": [dict(item_id="NOM-000001", source_id="SOURCE")]}
++                     p.RESEARCH_SOURCES_PATH: p._tsv_rows_text(p.RESEARCH_SOURCE_HEADER, [source]).encode(),
++                     p.NOMENCLATURE_DIR / "chinese-origins.tsv": p._tsv_rows_text(
++                         p.NOMENCLATURE_TABLE_SCHEMAS["chinese-origins"], [claim]).encode()}
++        tables = {"chinese-origins": [claim]}
+         with mock.patch.object(p, "ROOT", self.root), mock.patch.object(p, "NOMENCLATURE_MANIFEST_PATH", manifest_path):
+             p._m3_verify_unchanged_m2_dependencies(originals, {"NOM-000001"}, tables, {"SOURCE": source})
+             with self.assertRaisesRegex(p.PipelineError, "changed Chinese source"):
+@@ -169,6 +174,60 @@
+             manifest_path.write_text(json.dumps(dict(screening_evidence=ref(new_screen))), encoding="utf-8")
+             with self.assertRaisesRegex(p.PipelineError, "screening dependencies"):
+                 p._m3_verify_unchanged_m2_dependencies(originals, {"NOM-000001"}, tables, {"SOURCE": source})
++
++    def test_shared_other_member_claim_is_checked_but_unused_history_is_not_a_source(self):
++        manifest_path, screen_path = self.root / "manifest.json", self.root / "screen.json"
++        group = dict(group_id="SHARED", item_ids=["NOM-000001", "NOM-000002"],
++                     required_claim_ids=["CLAIM-OTHER"])
++        screen_path.write_text(json.dumps(dict(dispositions=[group])), encoding="utf-8")
++        manifest = dict(screening_evidence=dict(path=screen_path.name,
++                                               sha256=p.sha256_bytes(screen_path.read_bytes())))
++        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
++        claim = dict.fromkeys(p.NOMENCLATURE_TABLE_SCHEMAS["chinese-origins"], "")
++        claim.update(claim_id="CLAIM-OTHER", item_id="NOM-000002", source_id="SOURCE",
++                     claim_text="actual shared claim", status="supported", notes="original limit")
++        historical = {**claim, "claim_id": "HISTORY", "item_id": "NOM-000001", "source_id": "NOT-REGISTERED"}
++        source = dict.fromkeys(p.RESEARCH_SOURCE_HEADER, "")
++        source.update(source_id="SOURCE", title="shared source")
++        tables = {"chinese-origins": [claim, historical]}
++        originals = {manifest_path: manifest_path.read_bytes(),
++                     p.RESEARCH_SOURCES_PATH: p._tsv_rows_text(p.RESEARCH_SOURCE_HEADER, [source]).encode(),
++                     p.NOMENCLATURE_DIR / "chinese-origins.tsv": p._tsv_rows_text(
++                         p.NOMENCLATURE_TABLE_SCHEMAS["chinese-origins"], tables["chinese-origins"]).encode()}
++        with mock.patch.object(p, "ROOT", self.root), mock.patch.object(p, "NOMENCLATURE_MANIFEST_PATH", manifest_path):
++            check = lambda values, sources: p._m3_verify_unchanged_m2_dependencies(
++                originals, {"NOM-000001"}, values, sources)
++            check(tables, {"SOURCE": source})
++            # Governance succession alone does not rewrite the claim's sense.
++            check({"chinese-origins": [{**claim, "evidence_receipt_id": "actual-new-P"}, historical]}, {"SOURCE": source})
++            for field in ("claim_text", "source_id", "status", "notes"):
++                with self.subTest(field=field), self.assertRaisesRegex(p.PipelineError, "changed Chinese claim"):
++                    check({"chinese-origins": [{**claim, field: "changed"}, historical]},
++                          {"SOURCE": source, "changed": {**source, "source_id": "changed"}})
++            with self.assertRaisesRegex(p.PipelineError, "changed Chinese claim"):
++                check({"chinese-origins": [historical]}, {"SOURCE": source})
++
++    def test_inherited_virtual_claim_sources_are_complete_shared_dependencies(self):
++        manifest_path, screen_path = self.root / "manifest.json", self.root / "screen.json"
++        group = dict(group_id="SHARED", item_ids=["NOM-000001", "NOM-000002"], required_claim_ids=[],
++                     inherited_chain=dict(members=[dict(item_id="NOM-000002", claim_ids=[],
++                         source_ids=["EXPLICIT"], external_claims=[dict(source_id="VIRTUAL", claim_text="fixed")])]))
++        screen_path.write_text(json.dumps(dict(dispositions=[group])), encoding="utf-8")
++        manifest = dict(screening_evidence=dict(path=screen_path.name,
++                                               sha256=p.sha256_bytes(screen_path.read_bytes())))
++        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
++        sources = {key: {**dict.fromkeys(p.RESEARCH_SOURCE_HEADER, ""), "source_id": key}
++                   for key in ("EXPLICIT", "VIRTUAL")}
++        originals = {manifest_path: manifest_path.read_bytes(),
++                     p.RESEARCH_SOURCES_PATH: p._tsv_rows_text(p.RESEARCH_SOURCE_HEADER, list(sources.values())).encode(),
++                     p.NOMENCLATURE_DIR / "chinese-origins.tsv": p._tsv_rows_text(
++                         p.NOMENCLATURE_TABLE_SCHEMAS["chinese-origins"], []).encode()}
++        with mock.patch.object(p, "ROOT", self.root), mock.patch.object(p, "NOMENCLATURE_MANIFEST_PATH", manifest_path):
++            p._m3_verify_unchanged_m2_dependencies(originals, {"NOM-000001"}, {"chinese-origins": []}, sources)
++            for key in sources:
++                changed = {**sources, key: {**sources[key], "notes": "new qualification"}}
++                with self.subTest(source=key), self.assertRaisesRegex(p.PipelineError, "changed Chinese source"):
++                    p._m3_verify_unchanged_m2_dependencies(originals, {"NOM-000001"}, {"chinese-origins": []}, changed)
+ 
+ 
+ class AcceptedTransactionTests(unittest.TestCase):

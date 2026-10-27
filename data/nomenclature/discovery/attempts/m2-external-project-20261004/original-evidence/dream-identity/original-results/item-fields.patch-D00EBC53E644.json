@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "artifact": "item-fields.patch.json",
+  "status": "implementation-proposal-not-PROJECT-acceptance",
+  "validation_pipeline_fingerprint": "31DF739E561D6E9020823F5BB3420B4BC43AA6475F787B2FB797CB5015480294",
+  "base": {
+    "items_path": "build/staging/m2-external-20261004-current-candidate/nomenclature/items.tsv",
+    "items_sha256": "BF0942E4B7C7D2ACEC4215A6F96B0D8F0615310C2527A2FA10C9FC68AE27B7FF",
+    "record_hash_convention": "novel_pipeline.canonical_payload_sha256 over the selected TSV row as a string-valued mapping"
+  },
+  "decision_chain": {
+    "producer_task_id": "/root/r1_v06_rework_producer",
+    "producer_md": {
+      "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.producer.md",
+      "sha256": "4AA7B4826FF2CB2B1FE86F03CCDA07050C40366C5952AC0FD3E0D6762C2A75A5"
+    },
+    "producer_json": {
+      "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.producer.json",
+      "sha256": "793E1EB01A94BEB8316D0DE7C23F00CBACDDDF26D22E601792D8EED71966DD56",
+      "payload_sha256": "A1D3297046AB40564AA86A692F2A8072CE8E8F6368C8C3EA9D2160C49607956D"
+    },
+    "counter_review": {
+      "task_id": "/root",
+      "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.counter-review.md",
+      "sha256": "2DBDC1A957B928BC4CA51B224DAB36034C2B4781F394377B4DEA00F753E849C0"
+    },
+    "adjudication": {
+      "task_id": "/root/r1_n1_seven_counter",
+      "path": "data/nomenclature/discovery/r1-20260919-retirements.adjudication.md",
+      "sha256": "27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB"
+    },
+    "projection_scope": "Consume only the independently adjudicated RET3-1169, RET3-N1-781 and RET3-N1-1169 values. This field patch does not create an N1 receipt or formal acceptance."
+  },
+  "source_anchor_checks": {
+    "locked_baseline": {
+      "critical_text_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "paragraph_manifest_sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C",
+      "source_units_manifest_sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+    },
+    "current_D758": {
+      "critical_text_path": "build/zh-critical.txt",
+      "critical_text_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+      "paragraph_manifest_path": "build/manifests/paragraphs.jsonl",
+      "paragraph_manifest_sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB",
+      "source_units_manifest_path": "build/manifests/source-units.jsonl",
+      "source_units_manifest_sha256": "8DCBAE75A03321343D21F290B8DA3E9B5262866D620DCB47FC9A3C8D095E9E20"
+    },
+    "paragraph_anchor_count": 20,
+    "paragraph_anchor_matches": 20,
+    "paragraph_anchor_mismatches": [],
+    "paragraph_anchors": [
+      { "anchor": "SU-000831-P0033", "P_lock_sha256": "2F34F49A44805A00121D4B5DF69332978114D9E03774AE49564EE131D3108AC2", "D758_critical_sha256": "2F34F49A44805A00121D4B5DF69332978114D9E03774AE49564EE131D3108AC2", "patch_ids": [] },
+      { "anchor": "SU-000831-P0034", "P_lock_sha256": "E855239CD0AF96016A99FEBE362030092FE517CC82CF7D96CE44F5FDAB71B4EA", "D758_critical_sha256": "E855239CD0AF96016A99FEBE362030092FE517CC82CF7D96CE44F5FDAB71B4EA", "patch_ids": [] },
+      { "anchor": "SU-000831-P0035", "P_lock_sha256": "E299CE8C4248A981455B222DCEFC8FA37572A36303329446C1DDA7338E114E02", "D758_critical_sha256": "E299CE8C4248A981455B222DCEFC8FA37572A36303329446C1DDA7338E114E02", "patch_ids": [] },
+      { "anchor": "SU-000831-P0036", "P_lock_sha256": "AE2E479E8AA5714A8F61687D545E93F86B758867ED899EDA3357CB679EC81B3A", "D758_critical_sha256": "AE2E479E8AA5714A8F61687D545E93F86B758867ED899EDA3357CB679EC81B3A", "patch_ids": [] },
+      { "anchor": "SU-000833-P0014", "P_lock_sha256": "A730F872C9646545B7B96B471A96DC859D00FD18DA86FF888896F80BE65C5281", "D758_critical_sha256": "A730F872C9646545B7B96B471A96DC859D00FD18DA86FF888896F80BE65C5281", "patch_ids": [] },
+      { "anchor": "SU-000833-P0015", "P_lock_sha256": "04E856E551B37F5F7A0E24E4AB6B1A676842FD9534D3D1DA06A5AC4497A5A53B", "D758_critical_sha256": "04E856E551B37F5F7A0E24E4AB6B1A676842FD9534D3D1DA06A5AC4497A5A53B", "patch_ids": [] },
+      { "anchor": "SU-001281-P0019", "P_lock_sha256": "E7FC2B4EF78778CE013B4EC35A2FDB05A137F1840E25A131373FFE30E35A61B3", "D758_critical_sha256": "E7FC2B4EF78778CE013B4EC35A2FDB05A137F1840E25A131373FFE30E35A61B3", "patch_ids": [] },
+      { "anchor": "SU-001281-P0020", "P_lock_sha256": "6A93E0F18D8A704DF75DDA80F90AE1836F4FFC89D163A0D1D93E67BE82ACF96F", "D758_critical_sha256": "6A93E0F18D8A704DF75DDA80F90AE1836F4FFC89D163A0D1D93E67BE82ACF96F", "patch_ids": [] },
+      { "anchor": "SU-001412-P0067", "P_lock_sha256": "AEC860780B967929A9DF2C9DCC7442596A8F48596637008A5B8C4D3D6AF5F4E0", "D758_critical_sha256": "AEC860780B967929A9DF2C9DCC7442596A8F48596637008A5B8C4D3D6AF5F4E0", "patch_ids": [] },
+      { "anchor": "SU-001413-P0011", "P_lock_sha256": "873D8DD4ED924201112632DCEC652134425922358EB4DFB873C0BFF54AE4DAD7", "D758_critical_sha256": "873D8DD4ED924201112632DCEC652134425922358EB4DFB873C0BFF54AE4DAD7", "patch_ids": [] },
+      { "anchor": "SU-001413-P0013", "P_lock_sha256": "328EEBCBAC72F94C8D1ED755040519FA9DAAACAFC292297A270174B8ED01872B", "D758_critical_sha256": "328EEBCBAC72F94C8D1ED755040519FA9DAAACAFC292297A270174B8ED01872B", "patch_ids": [] },
+      { "anchor": "SU-001413-P0014", "P_lock_sha256": "EED1D6B81019D606D13610AF95888265C0F63A039B0977787AC8C77018C34395", "D758_critical_sha256": "EED1D6B81019D606D13610AF95888265C0F63A039B0977787AC8C77018C34395", "patch_ids": [] },
+      { "anchor": "SU-001413-P0016", "P_lock_sha256": "A624DAF7B978DB09879EBA549F203E81CB23C8C9D48093F88202947754E12954", "D758_critical_sha256": "A624DAF7B978DB09879EBA549F203E81CB23C8C9D48093F88202947754E12954", "patch_ids": [] },
+      { "anchor": "SU-001413-P0017", "P_lock_sha256": "9AA5A7E57EF3C85CC690E37FC686E11D27BEC62EBB38FAD1112F86E8FAD96FA5", "D758_critical_sha256": "9AA5A7E57EF3C85CC690E37FC686E11D27BEC62EBB38FAD1112F86E8FAD96FA5", "patch_ids": [] },
+      { "anchor": "SU-001414-P0068", "P_lock_sha256": "61714A0CFC36141240423619BF77A81E462080597634F3842CB24B74B904431E", "D758_critical_sha256": "61714A0CFC36141240423619BF77A81E462080597634F3842CB24B74B904431E", "patch_ids": [] },
+      { "anchor": "SU-001579-P0038", "P_lock_sha256": "B552647D6022268C5BF5822C1080599BCB884583985FD35D9315E2D0AFBADD74", "D758_critical_sha256": "B552647D6022268C5BF5822C1080599BCB884583985FD35D9315E2D0AFBADD74", "patch_ids": [] },
+      { "anchor": "SU-001579-P0039", "P_lock_sha256": "8FB63987264DD613020C89ED512535578B7E811710F4AC55279228A5D7B63433", "D758_critical_sha256": "8FB63987264DD613020C89ED512535578B7E811710F4AC55279228A5D7B63433", "patch_ids": [] },
+      { "anchor": "SU-001664-P0023", "P_lock_sha256": "8A1EACA3D204713D9EB1FBCCEB5911815B056FB423143AEFC85A33EF735F7616", "D758_critical_sha256": "8A1EACA3D204713D9EB1FBCCEB5911815B056FB423143AEFC85A33EF735F7616", "patch_ids": [] },
+      { "anchor": "SU-001665-P0005", "P_lock_sha256": "CC51E1B2DC2EED150BEC188AF8F3E6A8424421428E6BB5350311E796BC951BB5", "D758_critical_sha256": "CC51E1B2DC2EED150BEC188AF8F3E6A8424421428E6BB5350311E796BC951BB5", "patch_ids": [] },
+      { "anchor": "SU-001665-P0007", "P_lock_sha256": "432D54A7D24FFA66FB53FCE18E5F1F033FBCA07DA69F43E0E3228FD6DB457E28", "D758_critical_sha256": "432D54A7D24FFA66FB53FCE18E5F1F033FBCA07DA69F43E0E3228FD6DB457E28", "patch_ids": [] }
+    ],
+    "heading_unit_record_checks": [
+      { "anchor": "SU-000831#heading", "P_unit_record_sha256": "64AC237E7E1F7B4E07FA9E1EF1E54DC22508FC0846E46212076C7C9A4662A75D", "D758_unit_record_sha256": "64AC237E7E1F7B4E07FA9E1EF1E54DC22508FC0846E46212076C7C9A4662A75D", "patch_ids": [] },
+      { "anchor": "SU-001413#heading", "P_unit_record_sha256": "33FBDFB43E78123B8C6021A8F4462A0D27E103884F4891F5B56F018916AF7AE0", "D758_unit_record_sha256": "33FBDFB43E78123B8C6021A8F4462A0D27E103884F4891F5B56F018916AF7AE0", "patch_ids": [] }
+    ],
+    "comparison_limit": "The AF047-to-D758 global hashes differ, but every listed adjudication-locked paragraph hash and both whole-unit heading hashes match. Only these cited anchors were checked; no whole-book re-read is claimed."
+  },
+  "updates": [
+    {
+      "item_id": "NOM-000781",
+      "current_item_anchor": "SU-000831#heading",
+      "before_record_sha256": "247BF40C08075D323AFCB286A12749B11015B287E9B46F6420F02C8268C963C1",
+      "after_record_sha256": "24A5FFD2B56F53173AC44B93C139F70B1AA4AF0B84A708421F1A8376A4B3B3BF",
+      "operation": "replace_only_listed_fields",
+      "preserved_fields": {
+        "item_id": "NOM-000781",
+        "zh_form": "梦道",
+        "first_source_unit": "SU-000831",
+        "context_anchor": "SU-000831#heading",
+        "canonical_owner_id": "TERM-0446"
+      },
+      "fields": [
+        {
+          "field": "kind",
+          "original_value": "technique",
+          "adopted_value": "other",
+          "authority": {
+            "proposal_key": "RET3-N1-781",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.producer.json",
+              "file_sha256": "793E1EB01A94BEB8316D0DE7C23F00CBACDDDF26D22E601792D8EED71966DD56",
+              "pointer": "/payload/n1_revisions/2/revised_record",
+              "canonical_sha256": "5FACE0C8368DCB7C500AE9C593156C1557E8C705DDAE9601A4673CDD6FED890F"
+            },
+            "counter_review": { "task_id": "/root", "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.counter-review.md", "sha256": "2DBDC1A957B928BC4CA51B224DAB36034C2B4781F394377B4DEA00F753E849C0" },
+            "adjudication": { "task_id": "/root/r1_n1_seven_counter", "path": "data/nomenclature/discovery/r1-20260919-retirements.adjudication.md", "sha256": "27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB" },
+            "current_anchor_check": "SU-000831#heading whole-unit hash matches the P lock; see source_anchor_checks.heading_unit_record_checks"
+          }
+        },
+        {
+          "field": "notes",
+          "original_value": "本书义：‘梦道’是修道第二步者对王林当时状态的称呼：他在追寻何为道、是否吞噬他人意境的迷茫中沉入超越肉身与元神出窍的梦境，呼应彭祖一梦得道。它是梦中求道的深层悟境，不是一门催眠术。SU-000831-P0033先写入梦悟道状态，SU-001281-P0020由王林自称第三神通，SU-001413-P0011起又说明它融合梦回远古与散道、以种下心魔为机制；梦道由悟道状态演化成可施展的术法，“梦道之术”“梦道种魔”是其受限长称。；构形：“梦道”（章题术名整体）。；义界：不把梦道当催眠术、普通做梦或所有梦中悟道的泛称；它指王林在道途迷惘中沉入、超越肉身与元神出窍并与青灵星相融的深层求道状态。；不确定性：第二步修士称名、王林状态和彭祖一梦得道的呼应为高置信；王林是否能主动进入、其完整术式边界及后期同形用例的阶段差异仍需随文区分。；证据锚：SU-000831#heading。",
+          "adopted_value": "本书义：第二步修士所称的深层梦中悟道状态。本次王林追问何为道，感到自身脱离肉身而元神尚在、与青灵星相融；SU833继续写其融星明道及灵力变化。叙述以彭祖一梦得道的传闻作呼应，这是文本内关联，不据此认定一项传授秘术。 边界：普通梦境、催眠、元神出窍、蓝梦道尊人名均不入本义。SU1281后创的具名道术及SU1413种魔机制另归1169；后创术能使自身入梦悟道不反证早期状态原本就是该术。",
+          "authority": {
+            "proposal_key": "RET3-N1-781",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.producer.json",
+              "file_sha256": "793E1EB01A94BEB8316D0DE7C23F00CBACDDDF26D22E601792D8EED71966DD56",
+              "pointer": "/payload/n1_revisions/2/revised_record/items_notes",
+              "canonical_sha256": "5FACE0C8368DCB7C500AE9C593156C1557E8C705DDAE9601A4673CDD6FED890F"
+            },
+            "counter_review": { "task_id": "/root", "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.counter-review.md", "sha256": "2DBDC1A957B928BC4CA51B224DAB36034C2B4781F394377B4DEA00F753E849C0" },
+            "adjudication": { "task_id": "/root/r1_n1_seven_counter", "path": "data/nomenclature/discovery/r1-20260919-retirements.adjudication.md", "sha256": "27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB" },
+            "current_anchor_check": "All linked paragraph locks match current D758; see source_anchor_checks"
+          }
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-001169",
+      "current_item_anchor": "SU-001413#heading",
+      "before_record_sha256": "C4870F1D9CBCF260D0D30ECE3C0D9C5E968E3680736EFD28D528CB5F4823EAAC",
+      "after_record_sha256": "97FB978E1FB2687C9CE2DE725BF574915250DF8C73708659BA79FC7B3651FDD8",
+      "operation": "replace_only_listed_fields",
+      "preserved_fields": {
+        "item_id": "NOM-001169",
+        "zh_form": "梦道种魔",
+        "kind": "technique",
+        "first_source_unit": "SU-001413",
+        "context_anchor": "SU-001413#heading",
+        "canonical_owner_id": ""
+      },
+      "fields": [
+        {
+          "field": "research_status",
+          "original_value": "deprecated",
+          "adopted_value": "zh-researching",
+          "authority": {
+            "proposal_key": "RET3-N1-1169",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.producer.json",
+              "file_sha256": "793E1EB01A94BEB8316D0DE7C23F00CBACDDDF26D22E601792D8EED71966DD56",
+              "pointer": "/payload/n1_revisions/3/revised_record",
+              "canonical_sha256": "AD96E7F464623CD4038696C7C49D949B262EC021F9850B7EE03CD95594EFFE39"
+            },
+            "counter_review": { "task_id": "/root", "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.counter-review.md", "sha256": "2DBDC1A957B928BC4CA51B224DAB36034C2B4781F394377B4DEA00F753E849C0" },
+            "adjudication": { "task_id": "/root/r1_n1_seven_counter", "path": "data/nomenclature/discovery/r1-20260919-retirements.adjudication.md", "sha256": "27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB" },
+            "current_anchor_check": "SU-001413#heading whole-unit hash matches the P lock; this status means research restoration, not M2 acceptance"
+          }
+        },
+        {
+          "field": "recurrence_scope",
+          "original_value": "single",
+          "adopted_value": "cross-volume",
+          "authority": {
+            "proposal_key": "RET3-N1-1169",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.producer.json",
+              "file_sha256": "793E1EB01A94BEB8316D0DE7C23F00CBACDDDF26D22E601792D8EED71966DD56",
+              "pointer": "/payload/n1_revisions/3/revised_record",
+              "canonical_sha256": "AD96E7F464623CD4038696C7C49D949B262EC021F9850B7EE03CD95594EFFE39"
+            },
+            "counter_review": { "task_id": "/root", "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.counter-review.md", "sha256": "2DBDC1A957B928BC4CA51B224DAB36034C2B4781F394377B4DEA00F753E849C0" },
+            "adjudication": { "task_id": "/root/r1_n1_seven_counter", "path": "data/nomenclature/discovery/r1-20260919-retirements.adjudication.md", "sha256": "27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB" },
+            "current_anchor_check": "Later uses at the listed SU-001579 and SU-001664/SU-001665 anchors support this bounded range"
+          }
+        },
+        {
+          "field": "notes",
+          "original_value": "历史词项保留；中文全文同指链将其并入梦道（NOM-000781），不再承担独立指称。证据：梦道先指第二步修士共知的入梦悟道状态，王林后来明确称其为自己第三个神通和道术，再解释为于道境融合梦回远古、散道之术而创并以种心魔为机制，形成同一演化链。；义界：梦道种魔是同术机制性章题长称，梦道之术是正文完整称形；梦回远古、散道之术、一般梦境和蓝梦道尊姓名均不并入。；历史保留：旧编号保留机制性长称曾被单立的历史；合并后由NOM-000781承载状态到可施展道术的演化，两个长称作为受限表层。",
+          "adopted_value": "本书义：王林在重伤后获助进入道境，将梦回远古与散道感悟融合创出的道术，正文称梦道/梦道之术，是残夜、流月后第三个自创神通、其第一个道术。SU1413对敌用法可在记忆中种入虚幻记忆、使之成为心魔而动摇道基；此章题梦道种魔概括该机制，不是本术全部可能用途。 边界：不等于SU831已有的悟道状态，不等于梦回远古或散道两个来源术。SU1414-P0068王林没有刻意留下什么而放弃炼化，不能把每次用术都写成已种魔杀敌。SU1579-P0038–0039同一第三自创术施于己身以悟本源；SU1664–1665又用它改变/融合梦回远古，这是后续应用发展，不据此把所有梦境或关联术都并为此术。",
+          "authority": {
+            "proposal_key": "RET3-N1-1169",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.producer.json",
+              "file_sha256": "793E1EB01A94BEB8316D0DE7C23F00CBACDDDF26D22E601792D8EED71966DD56",
+              "pointer": "/payload/n1_revisions/3/revised_record/items_notes",
+              "canonical_sha256": "AD96E7F464623CD4038696C7C49D949B262EC021F9850B7EE03CD95594EFFE39"
+            },
+            "counter_review": { "task_id": "/root", "path": "data/nomenclature/discovery/r1-20260919-retirement-three-rework.counter-review.md", "sha256": "2DBDC1A957B928BC4CA51B224DAB36034C2B4781F394377B4DEA00F753E849C0" },
+            "adjudication": { "task_id": "/root/r1_n1_seven_counter", "path": "data/nomenclature/discovery/r1-20260919-retirements.adjudication.md", "sha256": "27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB" },
+            "current_anchor_check": "All linked paragraph locks match current D758; see source_anchor_checks"
+          }
+        }
+      ]
+    }
+  ]
+}

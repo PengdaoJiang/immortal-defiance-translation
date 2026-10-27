@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "M4 pilot producer exact input manifest",
+  "producer_task_id": "/root/m3_final_combination_astra",
+  "context_policy": "full-context",
+  "governed_candidate": {
+    "candidate_local_path": "build/native-construction/m4-collection-producer-20261018/pilot-candidate.json",
+    "formal_target": "data/editorial/pilots/attempts/M4-20261018/pilot-candidate.json",
+    "sha256": "F7FEB0D16F64F54AC13D74072FD9E115F6F1F308E91392B34E289B131D0C4C72",
+    "subject_sha256": "5C9CAACE96C9D36DAA8A3FC000682302233F762FD7E1F68C00F60A622FE5AAB8"
+  },
+  "inputs": [
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+      "bytes": 20375178,
+      "read_scope": "Hash only; translation text read from the current paragraph manifest."
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204",
+      "bytes": 80836323,
+      "read_scope": "279 distinct Chinese paragraphs in the ranges declared below; all 49 final selected source paragraphs reread. Whole-file parsing/hashing is not whole-book reading."
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "sha256": "EA5035101542553EB03324434E023E7B57A21A11868B577740519E84A03FAB64",
+      "bytes": 1370066,
+      "read_scope": "Seven selected unit records and exact hashes."
+    },
+    {
+      "path": "data/editorial/m3-english-naming-snapshot.json",
+      "sha256": "7B2F5B84A5A0041F13EDBBB6D93DF170180FD63E6FC3E20D3E82333572B24CE8",
+      "bytes": 980,
+      "read_scope": "Current accepted M3 binding, inherited; not re-adjudicated."
+    },
+    {
+      "path": "data/nomenclature/manifest.json",
+      "sha256": "4C25394932D77FC8B7D347E90F90E63ED7EE96E4B7E0A118ED03458DE5D8AEB9",
+      "bytes": 857,
+      "read_scope": "Current accepted naming input routing."
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "sha256": "F78F8B0977C000CD198A5904BFC1239EBBC43617B88EF6B1CC9408C3ED268364",
+      "bytes": 2302903,
+      "read_scope": "Relevant current items only; full-file hash is not whole-table literary reading."
+    },
+    {
+      "path": "data/nomenclature/rendering-candidates.tsv",
+      "sha256": "FD4CEC7DB937CBFCE90A9C945BA8A5126C384FC6DB035361D7CE2CCCA0680F9E",
+      "bytes": 5731117,
+      "read_scope": "Relevant approved current renderings; actual scoped uses and conditions also read."
+    },
+    {
+      "path": "data/nomenclature/dossiers.tsv",
+      "sha256": "C6BE672ECA30D74B433BD2EE68B0A8040A521F6D1A15628F0DA7B86D0489677F",
+      "bytes": 5607118,
+      "read_scope": "Current relevant accepted dossier locators."
+    },
+    {
+      "path": "data/nomenclature/forms.tsv",
+      "sha256": "AA5A2C7EF4E87F1E62E8FD155F89575D59E01933189143B4A4E7D152CE965D3E",
+      "bytes": 124147,
+      "read_scope": "Relevant form interfaces/navigation, not complete literary reading."
+    },
+    {
+      "path": "data/termbase/terms.tsv",
+      "sha256": "03D8CAD2DF9ABF5463A1D8E35F5B9C7B81B5E7CA0FEAD906A165BC38F0D60D25",
+      "bytes": 1375616,
+      "read_scope": "Relevant owner rows only."
+    },
+    {
+      "path": "data/termbase/aliases.tsv",
+      "sha256": "F07524886FAA9B3236B567CEF674EA75893D920AE29E731726F6AA320819590A",
+      "bytes": 3492,
+      "read_scope": "Relevant alias/name relations only."
+    },
+    {
+      "path": "schemas/pilot-approval.schema.json",
+      "sha256": "DA5FF11875FF92D0C9D5705DDC1BADC304DB4E2D989BD7EF72B947498138EEB0",
+      "bytes": 6028,
+      "read_scope": "Complete schema; used for exact control structure."
+    },
+    {
+      "path": "schemas/style-freeze.schema.json",
+      "sha256": "FBC1F9D1FBE79A7C393DA0DB2072503746EF4C0E093215F931B38FA93F4953E4",
+      "bytes": 3855,
+      "read_scope": "Complete schema; no style control or style receipt issued."
+    },
+    {
+      "path": "data/governance/schema.md",
+      "sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
+      "bytes": 7742,
+      "read_scope": "Complete contract."
+    },
+    {
+      "path": "data/editorial/pilot-approval.json",
+      "sha256": "E5E27EC5A62CC5357829A22537811ABF5979148424505FA52F2C5D1AF160B270",
+      "bytes": 26020,
+      "read_scope": "Complete predeclared matrix notes and selection; historical English is not current approval."
+    },
+    {
+      "path": "docs/editorial/translation-style-guide.md",
+      "sha256": "0FF930DA15EEC068CD6A677CA741475A3DF07F6F3FE3AE9DF32AC67C23D48B1B",
+      "bytes": 14217,
+      "read_scope": "Complete historical input, revised in separate candidate."
+    },
+    {
+      "path": "docs/editorial/taste-profile.md",
+      "sha256": "A06D7D3C4B4A36161B1D2A220B9F7DE5FB89FE1FC03B42462A3A8E6BB380F2BD",
+      "bytes": 11501,
+      "read_scope": "Complete historical input, revised in separate candidate."
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "sha256": "2526FE92FD5F579853DB60B540CE0DCE04670D93724D5871C09F9BC05D8796A1",
+      "bytes": 887710,
+      "read_scope": "Governed-subject functions and relevant pilot validator sections only; standard governed_subject_sha256 actually invoked, no monkeypatch/public guard."
+    },
+    {
+      "path": "build/native-construction/m4-input-inventory-20261018/inventory.md",
+      "sha256": "D7A08CD4D2E2128CD01D07EE2C6CC333A5809A83D9AE35E3F41C4CFD04F3FF2F",
+      "bytes": 7013,
+      "read_scope": "Complete short report; source recovery inherited, not rerun."
+    },
+    {
+      "path": "build/native-construction/m4-input-inventory-20261018/naming-seven-current-records.json",
+      "sha256": "9D46B84D9118D4B2F65F11AE1F858FA222207695838A9647700EC1D1E53860E3",
+      "bytes": 1416978,
+      "read_scope": "Only relevant item records, current use/conditions and inherited locators, as specified in the locked reasoning."
+    },
+    {
+      "path": "build/native-construction/m4-input-inventory-20261018/naming-supplement-for-main.json",
+      "sha256": "481536726CDD5F2A184FABDC76DE5AF71AD53331629295B2AADA4ACB6EC751DD",
+      "bytes": 53408,
+      "read_scope": "Relevant entries 1987/2054/2162/2492; no full-pool research."
+    },
+    {
+      "path": "build/native-construction/m4-input-inventory-20261018/source-paired.md",
+      "sha256": "C8F4CD7DACCEA41FCAAD9476E7F7BE82E9C8C26E3ECC58BC2DBEE5B0954E2F64",
+      "bytes": 34766,
+      "read_scope": "Complete three source units 268/799/237, 165 paragraphs.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/shared/source-paired.md",
+      "archive_index_sha256": "C8F4CD7DACCEA41FCAAD9476E7F7BE82E9C8C26E3ECC58BC2DBEE5B0954E2F64"
+    },
+    {
+      "path": "build/native-construction/m4-tp5-anonymous-20261018/anonymous-translations.json",
+      "sha256": "BDA6229E4B62362E8BB8424A34F32BFF7C3C7B6DD8DC4C29C164B09C40BC156F",
+      "bytes": 17668,
+      "read_scope": "Complete three pairs, 42 target segments, before unblinding.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/anonymous/anonymous-translations.json",
+      "archive_index_sha256": "BDA6229E4B62362E8BB8424A34F32BFF7C3C7B6DD8DC4C29C164B09C40BC156F"
+    },
+    {
+      "path": "build/native-construction/m4-tp5-anonymous-20261018/unblinding.json",
+      "sha256": "07B64B54544F7E7C3140BB77525F6DC00C4AE4105AE2BED3698D3D92D810CE2D",
+      "bytes": 1466,
+      "read_scope": "Complete, after anonymous C disposition.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/anonymous/unblinding.json",
+      "archive_index_sha256": "07B64B54544F7E7C3140BB77525F6DC00C4AE4105AE2BED3698D3D92D810CE2D"
+    },
+    {
+      "path": "build/native-construction/m4-bilingual-counter-20261018/anonymous-content-review.md",
+      "sha256": "EEA5F3FFD5913C8325FDCD0E40D9D308B63B0C9730BAFCCDBDF7074783C053E2",
+      "bytes": 17212,
+      "read_scope": "Complete; two optional edits and all relevant local observations disposed of.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/c-reviews/anonymous-content-review.md",
+      "archive_index_sha256": "EEA5F3FFD5913C8325FDCD0E40D9D308B63B0C9730BAFCCDBDF7074783C053E2"
+    },
+    {
+      "path": "build/native-construction/m4-bilingual-counter-20261018/anonymous-content-input-locks.json",
+      "sha256": "F547168536864A52DC343708319F069643B3473B340A9AD701EFAFACC44BDB6B",
+      "bytes": 15623,
+      "read_scope": "Complete lock document; not a claim to reread all its listed literature.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/c-reviews/anonymous-content-input-locks.json",
+      "archive_index_sha256": "F547168536864A52DC343708319F069643B3473B340A9AD701EFAFACC44BDB6B"
+    },
+    {
+      "path": "build/native-construction/m4-bilingual-counter-20261018/input-locks.json",
+      "sha256": "005E9A2B553740B1511F90B6F8AA11288FDE59DF3F4FE164C202FC7D97C2137E",
+      "bytes": 8447,
+      "read_scope": "Complete lock document; source-first C observations inherited from its actual report.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/c-reviews/input-locks.json",
+      "archive_index_sha256": "005E9A2B553740B1511F90B6F8AA11288FDE59DF3F4FE164C202FC7D97C2137E"
+    },
+    {
+      "path": "build/native-construction/m4-bilingual-counter-20261018/comparison.md",
+      "sha256": "B610B7802EC7B2D38EA0993C5A4C555B5D09072B02E6BD9BFF5375FBCB182045",
+      "bytes": 15132,
+      "read_scope": "Complete after authorized reveal.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/c-reviews/comparison.md"
+    },
+    {
+      "path": "build/native-construction/m4-bilingual-counter-20261018/comparison-locks.json",
+      "sha256": "C30076687891BC879D06F741C8BC2F67B38FBC8A12B77471CAB3F1CE32B79BBE",
+      "bytes": 16941,
+      "read_scope": "Complete; no raw-log or all-dependency reread claimed.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/c-reviews/comparison-locks.json"
+    },
+    {
+      "path": "build/cli-construction/m4-tp5-consumers-20261018/job-01/notes.md",
+      "sha256": "DCA675694E5FEF97E02347358A8C77EA2BC5F43AF60F64C20E7D22FDD73CBBA7",
+      "bytes": 8075,
+      "read_scope": "Complete after reveal.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/consumers/job-01/notes.md",
+      "archive_index_sha256": "DCA675694E5FEF97E02347358A8C77EA2BC5F43AF60F64C20E7D22FDD73CBBA7"
+    },
+    {
+      "path": "build/cli-construction/m4-tp5-consumers-20261018/job-01/access.md",
+      "sha256": "C8D345C48BAF6E0415DBAE640CB5172FC604F04D750C3638AC2F6FD539EB2E84",
+      "bytes": 8382,
+      "read_scope": "Complete after reveal.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/consumers/job-01/access.md",
+      "archive_index_sha256": "C8D345C48BAF6E0415DBAE640CB5172FC604F04D750C3638AC2F6FD539EB2E84"
+    },
+    {
+      "path": "build/cli-construction/m4-tp5-consumers-20261018/job-02/notes.md",
+      "sha256": "25DC60F5AFA8CCD59C69E54AB1503492B80880658ED3F85CDBFC302562FA88FE",
+      "bytes": 7413,
+      "read_scope": "Complete after reveal.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/consumers/job-02/notes.md",
+      "archive_index_sha256": "25DC60F5AFA8CCD59C69E54AB1503492B80880658ED3F85CDBFC302562FA88FE"
+    },
+    {
+      "path": "build/cli-construction/m4-tp5-consumers-20261018/job-02/access.md",
+      "sha256": "6727A209E90BC8445B814C9A9400A0CC34968D53275661249A780D2EF1B6AE4E",
+      "bytes": 11236,
+      "read_scope": "Complete after reveal.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/consumers/job-02/access.md",
+      "archive_index_sha256": "6727A209E90BC8445B814C9A9400A0CC34968D53275661249A780D2EF1B6AE4E"
+    },
+    {
+      "path": "build/native-construction/m4-tp5-technical-verification-20261018/verification.md",
+      "sha256": "B9D250C582A05E997AD34AAAFDFF51FCF994FC99A324411F771D646932B26F3E",
+      "bytes": 4706,
+      "read_scope": "Complete report; identity/configuration/count/cost checks inherited, raw logs not independently re-audited.",
+      "existing_archive_path": "data/research/translation-preparation/tp5-20261018/technical/verification.md",
+      "archive_index_sha256": "B9D250C582A05E997AD34AAAFDFF51FCF994FC99A324411F771D646932B26F3E"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp4-materials-v2.md",
+      "sha256": "2D6E648355D54C5C0E4A5FCBD32E350E6BFD27077868D9CB48089AED1CCF71E6",
+      "bytes": 242492,
+      "read_scope": "Usage preamble plus complete TP-042, TP-155, TP-423 to next same-level heading; TP-208 not opened, not whole 427 pool."
+    },
+    {
+      "path": "data/research/translation-preparation/tp5-20261018/archive-index.json",
+      "sha256": "ADDC39ECD00DA702630192A14E86EC4DA840AEC94058D375438287B97277D49B",
+      "bytes": 11038,
+      "read_scope": "Complete path/hash index only; not literary reading of all archived files."
+    },
+    {
+      "path": "build/native-construction/m4-collection-producer-20261018/draft-four-samples.json",
+      "sha256": "B3B11FAAAEFB917A0B8292DF961045914BF75EB6A39F188DF05ADB577B175AD3",
+      "bytes": 14454,
+      "read_scope": "Original four-sample production, complete, intermediate source of final four English arrays."
+    },
+    {
+      "path": "build/native-construction/m4-collection-producer-20261018/draft-reasoning.md",
+      "sha256": "D9292F0E1537AE9D31F7CFA7D0112B721E242956CE10492C728624A8DA95E82F",
+      "bytes": 20134,
+      "read_scope": "Complete authored first-four substantive reasoning and bounded upstream input/hash/selectors."
+    },
+    {
+      "path": "build/native-construction/m4-collection-producer-20261018/draft-all-samples.json",
+      "sha256": "BB034310A73555970F8421F34ABFCF203C28D8B72288C29848263919E197880A",
+      "bytes": 28364,
+      "read_scope": "Intermediate complete collection after anonymous-C local edits, before final control notes/style/TP binding; not final P control."
+    },
+    {
+      "path": "build/native-construction/m4-collection-producer-20261018/draft-all-reasoning.md",
+      "sha256": "DC9AB3C14F64A69456B0ECA45A3561799A575277BBF070323C4D35167C057CCD",
+      "bytes": 18350,
+      "read_scope": "Complete authored three-pair comparison, current naming use and inherited evidence locators, updated with actual chronology."
+    },
+    {
+      "path": "build/native-construction/m4-collection-producer-20261018/counter-disposition.md",
+      "sha256": "861B8F13DBB4D3BDF3A63E181362D36246D3E983E09CC2F51DEC2AAC6E9F863C",
+      "bytes": 9778,
+      "read_scope": "Complete authored disposition of frozen anonymous C, before reveal."
+    },
+    {
+      "path": "build/native-construction/m4-collection-producer-20261018/translation-style-guide.candidate.md",
+      "sha256": "65207270EF97D15AB23AB07C844AD6CE8982BF1A2368AF3AA5B01A11A695F81C",
+      "bytes": 10219,
+      "read_scope": "Complete authored guide; exact bytes used by final pilot control. Not style-freeze acceptance."
+    },
+    {
+      "path": "build/native-construction/m4-collection-producer-20261018/taste-profile.candidate.md",
+      "sha256": "0C7885293C984B3591359429A453401BB3321A97587487C11E40FAA48220F01A",
+      "bytes": 8023,
+      "read_scope": "Complete authored taste revision; not style-freeze acceptance."
+    },
+    {
+      "path": "build/native-construction/m4-collection-producer-20261018/tp5-outcome.md",
+      "sha256": "CAFB43ED222C7F3187C48C4CE898A64370A305AFFDE019ADFDE67928FD4F348B",
+      "bytes": 6220,
+      "read_scope": "Complete authored post-reveal conclusions and limitations."
+    },
+    {
+      "path": "build/native-construction/m4-collection-producer-20261018/pilot-limited-qa.json",
+      "sha256": "2B561B58B36B3CC600866198036A1A5417BF5E4C3299D7A7AC5C21B825D9A425",
+      "bytes": 10845,
+      "read_scope": "Deterministic limited structure/hash/coverage and English delta record, not literary C/A."
+    }
+  ],
+  "reading_scope": {
+    "unique_chinese_paragraphs": 279,
+    "initial_four_ranges": [
+      "SU-000058-P0001–P0014",
+      "SU-000124-P0028–P0039",
+      "SU-000425-P0001–P0016",
+      "SU-000951-P0034–P0050"
+    ],
+    "complete_three_units": [
+      "SU-000268-P0001–P0071",
+      "SU-000799-P0001–P0052",
+      "SU-000237-P0001–P0042"
+    ],
+    "anonymous_C_followup_range": "SU-000267-P0050–P0056",
+    "post_reveal_ranges": [
+      "SU-000800-P0001–P0007",
+      "SU-000865-P0001–P0007",
+      "SU-000866-P0044–P0050",
+      "SU-000899-P0049–P0054",
+      "SU-000900-P0001–P0006",
+      "SU-002063-P0028–P0037",
+      "SU-002071-P0032–P0036"
+    ],
+    "final_reread": "All seven complete samples, all 49 Chinese paragraphs and corresponding final English segments; included in prior unique count.",
+    "complete_TP_entries": [
+      "TP-042",
+      "TP-155",
+      "TP-423"
+    ],
+    "TP_208": "Only read reports of the consumer's search hit; this producer did not open the full entry or its source windows.",
+    "naming_scope": "Exact relevant M3 choices/current uses/conditions and retained evidence selectors are recorded in the two locked reasoning documents; not 3355-item or 18-package rereview."
+  },
+  "boundaries": [
+    "This manifest freezes actual inputs and exact candidate bytes; it is not receipt issuance, acceptance, or a new governance gate.",
+    "Earlier instruction/read hashes and historical/current M3 evidence selectors remain in draft-reasoning.md and draft-all-reasoning.md; their stage-specific states are history, not final control status.",
+    "Original anonymous consumer/C artifacts remain immutable. No new experiment, helper, source edit, upstream change, full public guard or formal write was performed.",
+    "Formal targets for local outputs are destinations for the main writer, not claims of installation."
+  ]
+}

@@ -1,0 +1,44 @@
+..............................FFFF.......................................
+candidate=.\build\cli-construction\resume-m2-inherited-chain-counter-20261004-d\job-01\candidate\scripts\novel_pipeline.py
+existing_targeted_tests=57
+new_inheritance_tests=13
+======================================================================
+FAIL: test_every_positive_group_and_input_needs_review (test_m2_bounded_review.BoundedReviewTests.test_every_positive_group_and_input_needs_review) (mode='reuse', records=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_m2_bounded_review.py", line 53, in test_every_positive_group_and_input_needs_review
+    self.assertFalse(result['complete'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_every_positive_group_and_input_needs_review (test_m2_bounded_review.BoundedReviewTests.test_every_positive_group_and_input_needs_review) (mode='reuse', records=[{'group_id': 'M2-SCREEN-001', 'record_sha256': '066E12C7CF1B530E9C7D6DC39CD1B4635BD42F57DC176771B629B17ED4F4C639', 'disposition': 'pass', 'checked_input_ids': ['TP-001']}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_m2_bounded_review.py", line 53, in test_every_positive_group_and_input_needs_review
+    self.assertFalse(result['complete'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_every_positive_group_and_input_needs_review (test_m2_bounded_review.BoundedReviewTests.test_every_positive_group_and_input_needs_review) (mode='new-research', records=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_m2_bounded_review.py", line 53, in test_every_positive_group_and_input_needs_review
+    self.assertFalse(result['complete'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_every_positive_group_and_input_needs_review (test_m2_bounded_review.BoundedReviewTests.test_every_positive_group_and_input_needs_review) (mode='new-research', records=[{'group_id': 'M2-SCREEN-001', 'record_sha256': '38824D088CFA6A9F3FDFBFD5B6D441875F31DBECE4E9077C7CBD738D24FA33DB', 'disposition': 'pass', 'checked_input_ids': ['TP-001']}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_m2_bounded_review.py", line 53, in test_every_positive_group_and_input_needs_review
+    self.assertFalse(result['complete'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 70 tests in 5.089s
+
+FAILED (failures=4)

@@ -1,0 +1,99 @@
+{
+  "status": "counter_review_evidence_not_acceptance",
+  "identity": {
+    "producer": "01a10560-0714-7593-9b54-2d55bbd23c96",
+    "counter_reviewer": "01a10586-4a0e-7623-a4b7-2aa97b56a726",
+    "producer_request": {
+      "path": "build/cli-construction/resume-m2-fullpool-finite-repairs-20261004-j/job-01/request.json",
+      "sha256": "635B5B5ACEEE9328F8262565B40BC694CA9689B10BB45B61EAD152DB5C063059"
+    },
+    "producer_thread_started": {
+      "type": "thread.started",
+      "thread_id": "01a10560-0714-7593-9b54-2d55bbd23c96"
+    },
+    "reviewer_thread_started": {
+      "type": "thread.started",
+      "thread_id": "01a10586-4a0e-7623-a4b7-2aa97b56a726"
+    },
+    "producer_artifacts": [
+      {
+        "path": "build/cli-construction/resume-m2-fullpool-finite-repairs-20261004-j/job-01/source-fields-projection.producer.md",
+        "sha256": "799244A583E868A42451B7AB020C3B3ECA6F451A8FF105E72F856FBACAC14DE0"
+      },
+      {
+        "path": "build/cli-construction/resume-m2-fullpool-finite-repairs-20261004-j/job-01/source-fields.patch.json",
+        "sha256": "097826E9ECADDC92135BF32B84F27016D1B93C5F517B8681A0F0EBD3B22268F2"
+      },
+      {
+        "path": "build/cli-construction/resume-m2-fullpool-finite-repairs-20261004-j/job-01/sources.candidate.tsv",
+        "sha256": "386AFD366DF6FDB747A9A1C35EEFDB29ED8EAAA0E598E9AA839F0CAD3292DF19"
+      },
+      {
+        "path": "build/cli-construction/resume-m2-fullpool-finite-repairs-20261004-j/job-01/materialize_source_fields_patch.py",
+        "sha256": "F61D0CB5712D6F33062D76FB2B58C21F400729D230374D3F9FE20555089F92B0"
+      }
+    ]
+  },
+  "boundary_checks": {
+    "p_changed_rows": 91,
+    "p_tier_changes": 74,
+    "p_kind_changes": 18,
+    "authority_changes": 0,
+    "counter_table": {
+      "path": "build/cli-construction/resume-m2-fullpool-source-fields-counter-20261004-k/job-01/sources.counter-proposed.tsv",
+      "sha256": "AA17F7070E76F09DC7E9304832DA6319D0D8CC5B36EFC62510381C1F64B5EC3B"
+    },
+    "formal_74_prefix": {
+      "path": "data/research/sources.tsv",
+      "sha256": "E546C05DE99EA08F48C4BF4BAA974474D565754E0E9A4E2A577AF5DCAB41CE66"
+    }
+  },
+  "critical_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+  "source_l_equals_m": true,
+  "selected_links_l_equals_m": true,
+  "unused_dictionary_ids": [
+    "SRC-M2-L499B-008",
+    "SRC-M2-L499B-009"
+  ],
+  "affected_projection_counts": {
+    "l_p": 141,
+    "m_p": 141,
+    "m_c": 141
+  },
+  "validation": {
+    "l_before": {
+      "total_errors": 388,
+      "source_error_count": 106,
+      "projection_drift_count": 0,
+      "valid": false
+    },
+    "l_p_direct": {
+      "total_errors": 609,
+      "source_error_count": 0,
+      "projection_drift_count": 141,
+      "valid": false
+    },
+    "m_c_direct": {
+      "total_errors": 611,
+      "source_error_count": 2,
+      "projection_drift_count": 141,
+      "valid": false
+    },
+    "l_p_reprojected": {
+      "total_errors": 282,
+      "source_error_count": 0,
+      "projection_drift_count": 0,
+      "valid": false
+    },
+    "m_c_reprojected": {
+      "total_errors": 284,
+      "source_error_count": 2,
+      "projection_drift_count": 0,
+      "valid": false
+    }
+  },
+  "protected_after": {
+    "verified_unchanged_file_count": 1928,
+    "changed_paths": []
+  }
+}

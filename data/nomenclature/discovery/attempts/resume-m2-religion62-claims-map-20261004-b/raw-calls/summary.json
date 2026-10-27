@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-03T22:33:49.579941+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-03T22:03:55.849326+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m2-20261004-religion62-claims-map.txt",
+      "prompt_sha256": "be4accf520deb82ee19fa9b73296a88fcdf5d13de767dde245de85138875ca51",
+      "task_id": "01a103cb-94c3-7933-b021-a1f3cb795e83",
+      "requested_model": "gpt-6-luna",
+      "requested_effort": "max",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\8aaf1547b825b104\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-luna",
+        "-c",
+        "model_reasoning_effort=\"max\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\resume-m2-religion62-claims-map-20261004-b\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\resume-m2-religion62-claims-map-20261004-b\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 936745,
+          "cached_input_tokens": 817408,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 56864,
+          "reasoning_output_tokens": 40532
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 27916,
+      "exit_code": 0,
+      "result_sha256": "3d0ad44d7998f0cda25b0aba8fbeeea06e794636c2e016d9712ddb793d07e613",
+      "finished_at": "2026-10-03T22:33:49.578136+00:00",
+      "elapsed_seconds": 1793.737
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

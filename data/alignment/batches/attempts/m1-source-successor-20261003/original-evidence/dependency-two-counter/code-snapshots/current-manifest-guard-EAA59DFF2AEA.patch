@@ -1,0 +1,42 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -4730,15 +4730,11 @@
+     dossier_path: str,
+     subject_sha256: str,
+ ) -> list[str]:
+-    """Validate the three M1 artifacts against their own governed scope evidence.
+-
+-    Older dossiers locked whole editorial files into ``input_manifest_sha256``.
+-    A change concerning another batch therefore changed that opaque manifest even
+-    when every scope, adjacent hand-off, issue link, patch result, and disposition
+-    in this batch remained byte-identical.  The scope records below are the
+-    authoritative staleness boundary: a legacy manifest may remain historical,
+-    but it must still equal its producer receipt and every governed scope field
+-    must match the current corpus and ledger rows.
++    """Validate M1 artifacts against the current governed scopes and input manifest.
++
++    The existing contract locks global editorial ledgers, ordered scopes,
++    neighboring source hashes, paragraph hashes, and patch IDs. Historical
++    manifests remain evidence; a current chain must bind the recomputed manifest.
+     """
+     errors: list[str] = []
+     by_id = receipts.get("by_id", {})
+@@ -4789,10 +4785,14 @@
+             errors.append(
+                 "M1 producer dossier input_manifest_sha256 must equal its producer receipt input_sha256"
+             )
+-        # A current manifest match is the ordinary case.  A legacy mismatch is
+-        # accepted only through the exhaustive per-scope comparisons below;
+-        # any relevant critical text, status, issue link, or scope subject drift
+-        # still fails those comparisons and therefore invalidates the chain.
++        if producer_input != input_manifest_sha256:
++            errors.append(
++                "M1 producer dossier input_manifest_sha256 must equal the current M1 manifest"
++            )
++        if producer_receipt.get("input_sha256") != input_manifest_sha256:
++            errors.append(
++                "M1 producer receipt input_sha256 must equal the current M1 manifest"
++            )
+         expected_scope_ids = list(batch["scope_ids"])
+         indexed_records = _records_by_declared_scope_set(
+             producer.get("scope_records"),

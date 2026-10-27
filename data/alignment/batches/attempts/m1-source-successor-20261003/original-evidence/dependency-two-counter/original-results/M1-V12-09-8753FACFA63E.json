@@ -1,0 +1,244 @@
+{
+  "batch_id": "M1-V12-09",
+  "scope_ids": [
+    "SU-001881",
+    "SU-001882",
+    "SU-001883",
+    "SU-001884",
+    "SU-001885",
+    "SU-001886",
+    "SU-001887",
+    "SU-001888",
+    "SU-001889",
+    "SU-001890",
+    "SU-001891",
+    "SU-001892"
+  ],
+  "original_chain_receipts_P_C_A": [
+    {
+      "receipt_id": "RCP-20260810-1164",
+      "task_id": "/root/m1_prod_c",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V12-09",
+      "input_sha256": "793D05C6F3C9E2E55E5DFB2CA8E32C742FCE001C6D784ACACE67A4784507FCAE",
+      "output_path": "data/alignment/batches/M1-V12-09.production.json",
+      "output_sha256": "D1BE995156F15C59F5D4D533D8FB58D7F51D5D4ABAFF18FA024B09EA09747C4B",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:21:02Z",
+      "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+    },
+    {
+      "receipt_id": "RCP-20260810-2164",
+      "task_id": "/root/m1_review_c",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V12-09",
+      "input_sha256": "D1BE995156F15C59F5D4D533D8FB58D7F51D5D4ABAFF18FA024B09EA09747C4B",
+      "output_path": "data/alignment/batches/M1-V12-09.counter-review.json",
+      "output_sha256": "C8C851BACFDFFCFAB47F2C43725FF5A8DF1625CF2F640F66B65D35EA216BE7F1",
+      "review_of_receipt_id": "RCP-20260810-1164",
+      "context_policy": "isolated-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:48:18Z",
+      "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+    },
+    {
+      "receipt_id": "RCP-20260810-3164",
+      "task_id": "/root/m1_adjud_c",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V12-09",
+      "input_sha256": "C8C851BACFDFFCFAB47F2C43725FF5A8DF1625CF2F640F66B65D35EA216BE7F1",
+      "output_path": "data/alignment/batches/M1-V12-09.adjudication.json",
+      "output_sha256": "CE3AC87701B47BF7BDB3B973EEFFCC47425B6B36FEB0AB1263306CF6F5A231BA",
+      "review_of_receipt_id": "RCP-20260810-2164",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-08-09T19:13:02Z",
+      "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+    }
+  ],
+  "original_output_locks_P_C_A": [
+    {
+      "path": "data/alignment/batches/M1-V12-09.production.json",
+      "length": 22625,
+      "sha256": "D1BE995156F15C59F5D4D533D8FB58D7F51D5D4ABAFF18FA024B09EA09747C4B"
+    },
+    {
+      "path": "data/alignment/batches/M1-V12-09.counter-review.json",
+      "length": 24171,
+      "sha256": "C8C851BACFDFFCFAB47F2C43725FF5A8DF1625CF2F640F66B65D35EA216BE7F1"
+    },
+    {
+      "path": "data/alignment/batches/M1-V12-09.adjudication.json",
+      "length": 16747,
+      "sha256": "CE3AC87701B47BF7BDB3B973EEFFCC47425B6B36FEB0AB1263306CF6F5A231BA"
+    }
+  ],
+  "original_subject_sha256": "1DCF328AA7FAFA98FD62BCF35C7FAA9B5F55BBEE446AA5088928074660E8C021",
+  "original_manifest": {
+    "availability": "missing-body-in-locked-producer",
+    "sha256": "793D05C6F3C9E2E55E5DFB2CA8E32C742FCE001C6D784ACACE67A4784507FCAE",
+    "not_reconstructed_from_today": true
+  },
+  "actual_formal_prestate_manifest": "data/alignment/carryover/r1-source-merge-29-20261003/manifests/M1-V12-09.actual-formal-prestate.json",
+  "actual_formal_prestate_manifest_sha256": "C1FB5089B62029DF9D278234632870E230A14E31FEF334EB0A4DD11B2CBBF81B",
+  "candidate_29_manifest": "data/alignment/carryover/r1-source-merge-29-20261003/manifests/M1-V12-09.candidate-29.json",
+  "candidate_29_manifest_sha256": "683FF167D1DFA4317FBF886B40D1701CA6039ABD619E9E3D55B8B99C50BE351A",
+  "candidate_subject_sha256": "690596A50B10ECE9E3C96ABA77A31533C2B0930E82B18F36C45B15AB28FF1CFD",
+  "global_ledger_changes": [
+    {
+      "path": "data/editorial/patches.json",
+      "before_sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE",
+      "after_sha256": "6F5A9CF3A831212BEE590684309E9520D91F63397A1C73B7B7A58A03A329A197"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "before_sha256": "534A7677D37F1C25AABA7D58D1C07B260E02EEFA68482FA5B52BCA29E076B56B",
+      "after_sha256": "1EF643D44DB29D2C8A85AEDA15424F3983C367CA5664D2BF31EBB2FA578549E9"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "before_sha256": "CC00DB4D12F9995660B2F2D3118E6DB2BEA35D0DB3985A242A6E789782D5A6F5",
+      "after_sha256": "524F13D318EFDB588BCAB0AE10D151E8F9585A3DE544D00B7CCE075159CC0A4F"
+    }
+  ],
+  "scope_payload_changes": [
+    {
+      "scope_id": "SU-001887",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "6A47D0B921A161E808C882F673B8AD273419870D719F95AC403BC326DFE6F588",
+          "after": "1A4106452D775B1C336147A0160E2B1BEE98C4762E771AA16C72AA037A919E62"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-TERMINAL-SOURCE-KNIFE-COUNT"
+        },
+        "notes": {
+          "before": "第1896章 疯狂的造化！; L115198-L115226; no new repair or unresolved condition.",
+          "after": "原scope札记（历史）：第1896章 疯狂的造化！; L115198-L115226; no new repair or unresolved condition. 本次承接：ISSUE-M1-R1-TERMINAL-SOURCE-KNIFE-COUNT：限定 L115220 删『二十个九洲』中的『个』，读作『二十九洲』；L115234 保留。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-001891",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "135F3C0912ADD5D3111F7837894D00248639F71295261694C1425BAA66D9CB7C",
+          "after": "8F6DEFFB7CDC700E7A4BA244452346145C0CE1D94F9269766F06C0994AA8B012"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-TERMINAL-SOURCE-ELEMENT-LIST"
+        },
+        "notes": {
+          "before": "第1900章 修为暴增！！; L115408-L115451; no new repair or unresolved condition.",
+          "after": "原scope札记（历史）：第1900章 修为暴增！！; L115408-L115451; no new repair or unresolved condition. 本次承接：ISSUE-M1-R1-TERMINAL-SOURCE-ELEMENT-LIST：只将 L115435『蕴含了雷、火、土三大本源』中的『雷』改『水』，得『水、火、土』；不重新排列、补入金木或改动下文雷身。"
+        }
+      }
+    }
+  ],
+  "scope_input_differences": [
+    {
+      "scope_id": "SU-001886",
+      "changed_fields": [
+        "following_scope"
+      ],
+      "changed_paragraph_ids": []
+    },
+    {
+      "scope_id": "SU-001887",
+      "changed_fields": [
+        "source_critical_sha256",
+        "paragraphs",
+        "patch_ids"
+      ],
+      "changed_paragraph_ids": [
+        "SU-001887-P0022"
+      ]
+    },
+    {
+      "scope_id": "SU-001888",
+      "changed_fields": [
+        "previous_scope"
+      ],
+      "changed_paragraph_ids": []
+    },
+    {
+      "scope_id": "SU-001890",
+      "changed_fields": [
+        "following_scope"
+      ],
+      "changed_paragraph_ids": []
+    },
+    {
+      "scope_id": "SU-001891",
+      "changed_fields": [
+        "source_critical_sha256",
+        "paragraphs",
+        "patch_ids"
+      ],
+      "changed_paragraph_ids": [
+        "SU-001891-P0027"
+      ]
+    },
+    {
+      "scope_id": "SU-001892",
+      "changed_fields": [
+        "previous_scope"
+      ],
+      "changed_paragraph_ids": []
+    }
+  ],
+  "new_issue_scope_links": [
+    {
+      "issue_id": "ISSUE-M1-R1-TERMINAL-SOURCE-KNIFE-COUNT",
+      "scope_id": "SU-001887",
+      "relation": "repair-applied",
+      "notes": "候选后继沿 data/nomenclature/discovery/r1-20260919-terminal-two-m1.adjudication.md 的局部键 terminal-source-knife-count；原文学责任与未决限定不变。"
+    },
+    {
+      "issue_id": "ISSUE-M1-R1-TERMINAL-SOURCE-KNIFE-COUNT",
+      "scope_id": "SU-001888",
+      "relation": "review-context",
+      "notes": "候选后继沿 data/nomenclature/discovery/r1-20260919-terminal-two-m1.adjudication.md 的局部键 terminal-source-knife-count；原文学责任与未决限定不变。"
+    },
+    {
+      "issue_id": "ISSUE-M1-R1-TERMINAL-SOURCE-ELEMENT-LIST",
+      "scope_id": "SU-001891",
+      "relation": "repair-applied",
+      "notes": "候选后继沿 data/nomenclature/discovery/r1-20260919-terminal-two-m1.adjudication.md 的局部键 terminal-source-element-list；原文学责任与未决限定不变。"
+    },
+    {
+      "issue_id": "ISSUE-M1-R1-TERMINAL-SOURCE-ELEMENT-LIST",
+      "scope_id": "SU-001892",
+      "relation": "review-context",
+      "notes": "候选后继沿 data/nomenclature/discovery/r1-20260919-terminal-two-m1.adjudication.md 的局部键 terminal-source-element-list；原文学责任与未决限定不变。"
+    }
+  ],
+  "bounded_authority_groups": [
+    "r1-20260919-terminal-two-m1"
+  ],
+  "inherited_scope_ids_with_identical_governed_payload": [
+    "SU-001881",
+    "SU-001882",
+    "SU-001883",
+    "SU-001884",
+    "SU-001885",
+    "SU-001886",
+    "SU-001888",
+    "SU-001889",
+    "SU-001890",
+    "SU-001892"
+  ],
+  "no_new_full_scope_reading": true,
+  "producer_receipt_id_reserved": "RCP-20261003-4164",
+  "successor_producer_path": "data/alignment/batches/M1-V12-09.r1-source-merge-29-20261003.production.json",
+  "counter_review_task_id": null,
+  "adjudicator_task_id": null,
+  "formal_acceptance": false
+}

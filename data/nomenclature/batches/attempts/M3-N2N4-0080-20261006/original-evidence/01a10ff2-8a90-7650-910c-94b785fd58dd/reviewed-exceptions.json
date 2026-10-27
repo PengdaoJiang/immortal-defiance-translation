@@ -1,0 +1,139 @@
+{
+  "schema": "m3-han-use-continuation-exceptions-v1",
+  "task_id": "01a10ff2-8a90-7650-910c-94b785fd58dd",
+  "purpose": "Human literary decisions for exact exceptional candidate rows. The materializer only resolves the stated item/surface/anchor selectors and this explicit read judgment to locked candidate IDs; it does not infer meanings from text patterns.",
+  "default_dispositions": {
+    "human_read_judgment": "After reading every complete fresh candidate paragraph or heading, I judge each non-exception item-canonical row to be a personal-name reference to that exact selected item. Every fresh canonical row that is lexical, a longer-name substring, another person, or an otherwise material identity exception is listed individually below. Registered rows follow the locked item-specific form note and the actual local voice/boundary read at that anchor.",
+    "item-canonical": "direct-person-name-use",
+    "registered-title-surface": "registered-title-reference",
+    "registered-alias-or-abbreviation-surface": "registered-alias-or-short-name-reference",
+    "registered-other-surface": "registered-local-form-reference",
+    "english_effect": "Use the locked N3 proposal at its actual source boundary only. Preserve source disclosure, surname/given-name shortening, titles, vocatives, and first-person voice; do not translate name characters or force the canonical full name into a shorter local use."
+  },
+  "exceptions": [
+    {
+      "exception_id": "EX-NOM-002603-LEXICAL-ZHOUYOU",
+      "item_id": "NOM-002603",
+      "selector": {"anchors": ["SU-000158-P0020", "SU-000169-P0037", "SU-000178-P0085", "SU-000306-P0004", "SU-000368-P0040", "SU-000400-P0032", "SU-000404-P0027", "SU-000404-P0032", "SU-000736-P0031", "SU-000743-P0029", "SU-000959-P0020", "SU-001337-P0015", "SU-001596-P0003", "SU-001597-P0036", "SU-001598-P0051", "SU-001600-P0004", "SU-001653-P0033", "SU-001760-P0046"]},
+      "expected_candidate_rows": 18,
+      "disposition": "ordinary-word-or-boundary-not-person-name",
+      "local_reading": "These exact spans are 周游/四周游走、四周游荡、周游列国 and related travel prose; SU-000169-P0037 crosses 四周／游魂. They describe roaming or motion, not the Piao-miao Sect person Zhou You. The one personal-name use in this item is SU-000098-P0024.",
+      "english_use_effect": "Do not insert the person's English name into these clauses; translate the ordinary verb or phrase at its local word boundary."
+    },
+    {
+      "exception_id": "EX-NOM-001924-XUYUNSHAN-PREFIX",
+      "item_id": "NOM-001924",
+      "selector": {"anchors": ["SU-000490-P0049", "SU-000490-P0051", "SU-000490-P0054", "SU-000490-P0056", "SU-000491-P0001", "SU-000491-P0002", "SU-000491-P0004", "SU-000491-P0005", "SU-000491-P0007", "SU-000491-P0008", "SU-000491-P0016", "SU-000491-P0017", "SU-000491-P0019", "SU-000491-P0025", "SU-000491-P0026", "SU-000500-P0043"]},
+      "expected_candidate_rows": 19,
+      "disposition": "longer-person-name-substring-not-this-item",
+      "local_reading": "Every selected 许云 span in these paragraphs is the prefix of 许云山, the male Xuan-yuan Sect leader in the continuous scene. It is not the female Lianhun Sect disciple NOM-001924, whose own explanation and name occur elsewhere.",
+      "english_use_effect": "Keep the full name/item boundary of 许云山; do not render this prefix as the separate person's name."
+    },
+    {
+      "exception_id": "EX-NOM-001594-YAOYUNHAI-PREFIX",
+      "item_id": "NOM-001594",
+      "selector": {"anchors": ["SU-000817-P0016", "SU-000817-P0018", "SU-000817-P0024", "SU-000817-P0030", "SU-000817-P0033", "SU-000817-P0034", "SU-000817-P0035", "SU-000817-P0036", "SU-000818-P0001"]},
+      "expected_candidate_rows": 14,
+      "disposition": "longer-person-name-substring-not-this-item",
+      "local_reading": "The mapped 姚云 spans are prefixes of the different full person name 姚云海 in this continuous scene. NOM-001594 姚云 enters later as the Yao-family father sent toward Luotian; do not create identity or name shortening from shared characters.",
+      "english_use_effect": "Keep 姚云海 whole at these rows; reserve the shorter candidate for actual references to 姚云."
+    },
+    {
+      "exception_id": "EX-NOM-002807-SUNQIMING-HOMONYM",
+      "item_id": "NOM-002807",
+      "selector": {"anchors": ["SU-000651-P0031", "SU-000653-P0018", "SU-000653-P0024", "SU-000653-P0026", "SU-000653-P0027", "SU-000653-P0031", "SU-000654-P0025", "SU-000680-P0041", "SU-000680-P0042", "SU-000681-P0002", "SU-000681-P0003", "SU-000681-P0005", "SU-000681-P0006", "SU-000681-P0008", "SU-000681-P0013", "SU-000681-P0014", "SU-000681-P0016", "SU-000681-P0018", "SU-000681-P0019", "SU-000681-P0021", "SU-000681-P0022", "SU-000681-P0024", "SU-000681-P0025", "SU-000681-P0026", "SU-000681-P0027", "SU-000681-P0029", "SU-000685-P0025"]},
+      "expected_candidate_rows": 32,
+      "disposition": "same-given-name-different-person",
+      "local_reading": "The selected surface 启明 belongs throughout this later sequence to 孙启明, not to the earlier mirror diviner NOM-002807, first addressed as 启明道友 and later disclosed as 高启明. The two characters shared by their given names do not identify one person.",
+      "english_use_effect": "Use the local source identity; do not substitute the earlier candidate Gao Qiming into Sun Qiming's scenes or disclose Gao's surname before its source disclosure."
+    },
+    {
+      "exception_id": "EX-NOM-000625-XUXU-FEI-LEXICAL",
+      "item_id": "NOM-000625",
+      "selector": {"anchors": ["SU-000347-P0048", "SU-000484-P0021", "SU-000493-P0024", "SU-000611-P0015", "SU-000617-P0037", "SU-001408-P0012", "SU-001433-P0046"]},
+      "expected_candidate_rows": 7,
+      "disposition": "ordinary-motion-phrase-not-person-name",
+      "local_reading": "All seven spans are 徐徐飞／徐徐飞来／飞向／飞行／飞出 prose, including the feather at SU-001408-P0012 and the rising platform at SU-001433-P0046. The woman Xu Fei is introduced as a person in the neighboring later sequence beginning SU-000618.",
+      "english_use_effect": "Translate the motion phrase; do not name the woman in these rows."
+    },
+    {
+      "exception_id": "EX-NOM-002645-WUXIANG-TECHNIQUE",
+      "item_id": "NOM-002645",
+      "selector": {"anchors": ["SU-000661-P0023", "SU-000666-P0030", "SU-000673-P0023"]},
+      "expected_candidate_rows": 3,
+      "disposition": "embedded-technique-phrase-not-person-name",
+      "local_reading": "Each span is embedded in the technique/path phrase 万幻无相道. The separate SU-000670-P0038 occurrence refers to ancestor Huan Wuxiang. The selected M2 Buddhist 無相 claim is only lexical background; these uses do not establish faith, invisibility, borrowing, or naming motive.",
+      "english_use_effect": "Keep the technique/path phrase separate from the person's name and retain the limited M2 claim boundary."
+    },
+    {
+      "exception_id": "EX-NOM-002064-OTHER-MASTERSENIOR-TITLES",
+      "item_id": "NOM-002064",
+      "selector": {"surface": "大师兄", "exclude_candidate_ids": ["USE-3BCAC5E8342FE8D724EAD2DD", "USE-057CF40A7C3214B35DEB48BE"]},
+      "expected_candidate_rows": 59,
+      "disposition": "same-generic-title-other-or-unidentified-local-person",
+      "local_reading": "The two excluded exact rows are Zhou Peng's title in his Xuandao Sect arc. Every other mapped 大师兄 here belongs to a different local disciple group or remains an unidentified local senior: the eight survivors' lost senior at SU-000098; Wang Peng and other disciples; Qiu Siping's sect; Tianyun's purple line (explicitly Zhao Xingsha), its Huang-line Senior Brother Yundaozi, and its other locally addressed seniors; the woman naming Guo Xingyi; Daluo Sword Sect senior Chen Long; Xianyin Sect's dead senior; Zhou Li's lineage; the Green Demon Sect's Yun Kong and other local references. No title occurrence is transferable to Zhou Peng solely by wording.",
+      "english_use_effect": "Translate the local rank/address in that group. Use a personal name only where the local text identifies that other person; do not substitute Zhou Peng."
+    },
+    {
+      "exception_id": "EX-NOM-000554-HENGYUE-SAME-NAME-LEADER",
+      "item_id": "NOM-000554",
+      "selector": {"anchors": ["SU-000040-P0004", "SU-000040-P0006", "SU-000040-P0016", "SU-000041-P0007", "SU-000041-P0008", "SU-000047-P0021", "SU-000047-P0023", "SU-000047-P0032", "SU-000048-P0008", "SU-000049-P0003", "SU-000049-P0007", "SU-000049-P0008", "SU-000049-P0009", "SU-000049-P0013", "SU-000049-P0028", "SU-000049-P0029", "SU-000049-P0030", "SU-000049-P0033", "SU-000049-P0039", "SU-000049-P0040", "SU-000050-P0004", "SU-000050-P0010", "SU-000050-P0011", "SU-000050-P0012", "SU-000050-P0013", "SU-000050-P0014", "SU-000050-P0015", "SU-000050-P0019", "SU-000050-P0035", "SU-000051-P0014", "SU-000051-P0015", "SU-000051-P0016", "SU-000051-P0023", "SU-000051-P0029", "SU-000053-P0012", "SU-000053-P0023", "SU-000053-P0024", "SU-000054-P0008", "SU-000054-P0031", "SU-000054-P0032", "SU-000055-P0009", "SU-000874-P0017", "SU-001585-P0048", "SU-001600-P0032", "SU-001603-P0042"]},
+      "disposition": "homonymous-Hengyue-leader-not-ancient-settler-item",
+      "local_reading": "These references in the early contest, the Hengyue disciple aftermath, and later recollection name the contemporary Hengyue Sect leader also called Huang Long Zhenren. SU-000510-P0001–P0002 explicitly contrasts him with the ancient figure in the portrait: the Hengyue leader is only at Foundation Establishment and is not the person in the old image. The target NOM-000554 is the ancient figure said to have brought the ancestors and clan to settle.",
+      "english_use_effect": "Preserve the same Chinese name/title but keep the two characters and their time-bound roles distinct. Do not let repeated spelling merge their owner records."
+    },
+    {
+      "exception_id": "EX-NOM-000554-YELLOW-DRAGON-IMAGERY",
+      "item_id": "NOM-000554",
+      "selector": {"anchors": ["SU-000592-P0033", "SU-000592-P0052", "SU-000592-P0053", "SU-000607-P0031", "SU-000664-P0040", "SU-000665-P0039", "SU-000698-P0056"]},
+      "expected_candidate_rows": 7,
+      "disposition": "yellow-dragon-shape-or-force-not-person-name",
+      "local_reading": "The spans compare Huangquan, a technique/force, or an extending shape to a yellow dragon. None names a person or the ancient settler.",
+      "english_use_effect": "Translate the image or force in its sentence; do not capitalize or insert the person's name."
+    },
+    {
+      "exception_id": "EX-NOM-000554-LIKENESS-COMPARISON",
+      "item_id": "NOM-000554",
+      "selector": {"anchors": ["SU-000889-P0034", "SU-000891-P0006", "SU-000892-P0056", "SU-000893-P0007", "SU-000942-P0029"]},
+      "disposition": "explicit-likeness-reference-do-not-turn-into-alias",
+      "local_reading": "These passages describe or recall a distinct present figure by likeness to Huang Long/the old portrait (一模一样、酷似、酷似黄龙之人). The comparative phrase refers back to the named image/person but is not itself a new name form or proof that the compared figure is an alias. Later source text separately calls the old Vermilion Bird's manifestation Huang Long; keep each explicit naming and likeness relation at its source strength.",
+      "english_use_effect": "Retain the comparison ('resembles/is like Huang Long') at these spans; do not normalize it to a direct personal-name mention or collapse manifestations without the source's explicit relation."
+    },
+    {
+      "exception_id": "EX-NOM-000554-LATER-MANIFESTATION-HEADING",
+      "item_id": "NOM-000554",
+      "selector": {"anchors": ["SU-000892#heading"]},
+      "expected_candidate_rows": 1,
+      "disposition": "later-name-bearing-manifestation-identity-limit",
+      "local_reading": "The chapter heading calls the arriving figure 黄龙. The following local account identifies a Daoist explicitly as 酷似黄龙; later source text calls the old Vermilion Bird's manifestation 黄龙真人. Retain the heading's direct name for that arriving figure and the source's later likeness/manifestation relations, without asserting a stronger identity between body, avatar, portrait, and ancient settler than the locked Chinese chain establishes.",
+      "english_use_effect": "Keep the heading as a named figure reference rather than an ordinary yellow-dragon image; leave the manifestation/co-reference boundary explicit for package P."
+    },
+    {
+      "exception_id": "EX-NOM-000771-HEADING-BODY-CHARACTER-CONFLICT",
+      "item_id": "NOM-000771",
+      "selector": {"anchors": ["SU-000809#heading"]},
+      "expected_candidate_rows": 1,
+      "disposition": "same-scene-heading-body-spelling-competition-unresolved",
+      "local_reading": "The heading has 姚长空; the continuous body introduces and repeatedly calls the Yao-family opponent 姚长东. The item link follows the locked constrained Chinese relationship but does not decide which graph is intended or repair either surface.",
+      "english_use_effect": "Keep heading and body forms traceable and flag the conflict for package P; do not silently normalize, invent a second person, or claim the spelling question resolved."
+    },
+    {
+      "exception_id": "EX-NOM-002609-CHENYAN-CHENYAN-SPELLING",
+      "item_id": "NOM-002609",
+      "selector": {"anchors": ["SU-000083-P0023"]},
+      "expected_candidate_rows": 1,
+      "disposition": "source-spelling-variant-preserved-identity-link-conditional",
+      "local_reading": "The female Hehuan Sect cultivator self-identifies at this exact row as 陈研. The locked current form associates that spelling with the woman in Chen Huan's group, but explicitly bars silently interchanging 研 and 妍; the local introduction alone does not erase the competing source spellings.",
+      "english_use_effect": "Retain 陈研 at this location and keep its mapping conditional/visible for package P; do not silently respell it as 陈妍 or claim the Chinese identity question has been adjudicated here."
+    },
+    {
+      "exception_id": "EX-NOM-001845-QIANFENG-SPELLING",
+      "item_id": "NOM-001845",
+      "selector": {"anchors": ["SU-000185-P0017", "SU-000185-P0037", "SU-000185-P0042"]},
+      "expected_candidate_rows": 3,
+      "disposition": "same-scene-competing-source-name-form-preserve",
+      "local_reading": "The continuous pursuit scene names the same person 钱昆 in surrounding prose and uses 钱锋 at these three anchors. Existing FORM-000206 records 钱锋 as a competing local spelling without deciding a correction direction.",
+      "english_use_effect": "Keep the source spelling difference visible to package P. Do not alter the Chinese, invent a second owner, or normalize each occurrence automatically."
+    }
+  ]
+}

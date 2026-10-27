@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-13T09:03:49.649568+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-13T08:27:23.939907+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m3-final-species-adjudication-astra-20261013.txt",
+      "prompt_sha256": "964a40f2bbb4002eb0c78903020ba8cfbff61602340b58b98f31e044c1e87be5",
+      "task_id": "01a1345f-9f6c-7b93-bca6-d642d3616565",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\2e5e00daee91c61d\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\m3-final-species-adjudication-astra-20261013\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\m3-final-species-adjudication-astra-20261013\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 8171793,
+          "cached_input_tokens": 7737984,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 37198,
+          "reasoning_output_tokens": 4470
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 28280,
+      "exit_code": 0,
+      "result_sha256": "77b0b22d2d89da35ff479e2f7e88ac2d1a1913869aab541d11a85f3d6fcfe78b",
+      "finished_at": "2026-10-13T09:03:49.647962+00:00",
+      "elapsed_seconds": 2185.708
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

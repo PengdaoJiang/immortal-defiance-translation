@@ -1,0 +1,137 @@
+{
+  "schema": "tp3-b023-public-display-self-audit/v1",
+  "status": "frozen",
+  "audit_kind": "Same-checker mechanical comparison against this task's public tool outputs only; no literary re-review and no new source reads.",
+  "checker_task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "audited_at_utc": "2026-10-02T23:53:48Z",
+  "scope_and_inputs": {
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "source_scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "production_report_sha256": "1ADDD132E4F5F5F2D1410FFF477B8AD5735E02BD2895671A9885AC9F85E07484",
+    "production_json_sha256": "0B22B3527479A3510E296E5355325FA03CC89CCE378B3A5BAD51EB1A48BA40EA",
+    "blind_report_sha256": "644092AE35C648FEDF40FA58905104B49ECA41193223B7A588968D05CA78F891",
+    "blind_json_sha256": "68E7464ECC015FD7BC62AEA9C77ACFAAC3537438175AD16467B0933073D2B3FF",
+    "check_report_sha256": "B34A9EFF38374D73008B46188B81B70179F9BA097F2CD4E7A370C379C2DD0818",
+    "check_json_sha256": "5832A88775A82AABA74407A74DB29156B51BA34B8EA0A520DDA503C263723628",
+    "ingestion_original_sha256": "F71F46A6DC9AF8888F9CF172A20D49FD8FA6980FCC76FB8BF1FAE3497F936A89",
+    "ingestion_current_sha256": "11DE82E38A92B683D04595C491280C36184E68C81E94276EA602BA5535D9D914",
+    "coverage_audit_sha256": "C398DCBC9ABF18164EF8824063BC33C21EB48441A64CED3E296028AC2ADBBDD9"
+  },
+  "public_sequence": {
+    "blind_turn_id": "01a0fec3-73ed-7161-9f03-9b9e14367727",
+    "blind_turn_started_utc": "2026-10-02T22:36:57Z",
+    "blind_turn_completed_utc": "2026-10-02T22:41:52Z",
+    "blind_source_event_order": [
+      {"event_index": 6, "source": "SU-000705", "paragraphs": 65, "characters": 3183, "first": "SU-000705-P0001", "last": "SU-000705-P0065", "output_truncated": false, "all_rows_and_counts_match": true},
+      {"event_index": 9, "source": "SU-000720", "paragraphs": 57, "characters": 3233, "first": "SU-000720-P0001", "last": "SU-000720-P0057", "output_truncated": false, "all_rows_and_counts_match": true},
+      {"event_index": 11, "source": "SU-000736", "paragraphs": 50, "characters": 3227, "first": "SU-000736-P0001", "last": "SU-000736-P0050", "output_truncated": false, "all_rows_and_counts_match": true}
+    ],
+    "blind_totals": {"full_paragraph_occurrences": 172, "characters": 9643, "recovery_calls": 0},
+    "blind_lock_evidence": [
+      {"event_index": 26, "action": "SHA256 of blind Markdown", "sha256": "644092AE35C648FEDF40FA58905104B49ECA41193223B7A588968D05CA78F891"},
+      {"event_index": 30, "action": "Validate blind JSON, report-hash match, sample sequence and task ID", "json_sha256": "68E7464ECC015FD7BC62AEA9C77ACFAAC3537438175AD16467B0933073D2B3FF"},
+      {"event_index": 34, "action": "Public frozen-stage message"}
+    ],
+    "candidate_access_order": {
+      "phase_two_turn_id": "01a0fed4-2b60-7a63-a016-d40fe6e5bcc0",
+      "phase_two_started_utc": "2026-10-02T22:55:12Z",
+      "blind_lock_preceded_phase_two": true,
+      "raw_output_copy_event_index": 41,
+      "first_candidate_text_read_event_index": 187,
+      "first_candidate_text_read_command": "Get-Content docs/research/translation-preparation/tp3-b023-production.md -TotalCount 240",
+      "candidate_opened_before_blind_freeze": false
+    }
+  },
+  "phase_two_calls": {
+    "extra_reference_budget_guideline": 24,
+    "actual_extra_reference_calls": 28,
+    "call_count_definition": "10 --window calls + 11 individual --paragraph invocations (grouped in two public command outputs) + 7 --query calls. The fixed three blind windows and recovery calls are excluded.",
+    "windows": [
+      {"event_index": 83, "range": [706, 706], "paragraphs": 70, "characters": 3179, "shown_rows": 70, "shown_characters": 3179, "first": "SU-000706-P0001", "last": "SU-000706-P0070", "complete": true},
+      {"event_index": 99, "range": [707, 708], "paragraphs": 127, "characters": 6447, "shown_rows": 127, "shown_characters": 6447, "first": "SU-000707-P0001", "last": "SU-000708-P0062", "complete": true},
+      {"event_index": 102, "range": [709, 710], "paragraphs": 108, "characters": 5397, "shown_rows": 108, "shown_characters": 5397, "first": "SU-000709-P0001", "last": "SU-000710-P0063", "complete": true},
+      {"event_index": 104, "range": [715, 715], "paragraphs": 59, "characters": 3272, "shown_rows": 59, "shown_characters": 3272, "first": "SU-000715-P0001", "last": "SU-000715-P0059", "complete": true},
+      {"event_index": 106, "range": [716, 716], "paragraphs": 53, "characters": 3151, "shown_rows": 53, "shown_characters": 3151, "first": "SU-000716-P0001", "last": "SU-000716-P0053", "complete": true},
+      {"event_index": 108, "range": [723, 724], "paragraphs": 112, "characters": 6439, "shown_rows": 112, "shown_characters": 6439, "first": "SU-000723-P0001", "last": "SU-000724-P0058", "complete": true},
+      {"event_index": 110, "range": [732, 732], "paragraphs": 35, "characters": 2102, "shown_rows": 35, "shown_characters": 2102, "first": "SU-000732-P0001", "last": "SU-000732-P0035", "complete": true},
+      {"event_index": 112, "range": [734, 735], "paragraphs": 108, "characters": 5548, "shown_rows": 108, "shown_characters": 5548, "first": "SU-000734-P0001", "last": "SU-000735-P0067", "complete": true},
+      {"event_index": 117, "range": [711, 711], "paragraphs": 56, "characters": 3198, "shown_rows": 56, "shown_characters": 3198, "first": "SU-000711-P0001", "last": "SU-000711-P0056", "complete": true},
+      {"event_index": 126, "range": [717, 717], "paragraphs": 57, "characters": 3171, "shown_rows": 57, "shown_characters": 3171, "first": "SU-000717-P0001", "last": "SU-000717-P0057", "complete": true}
+    ],
+    "window_totals": {"calls": 10, "paragraph_occurrences": 785, "characters": 41904, "truncated": 0, "recoveries": 0},
+    "targeted_paragraph_outputs": [
+      {"event_index": 147, "invocations": 4, "ids": ["SU-000736-P0007", "SU-000736-P0014", "SU-000736-P0016", "SU-000736-P0028"], "full_objects": 4, "characters": 314, "output_truncated": false},
+      {"event_index": 150, "invocations": 7, "ids": ["SU-000736-P0008", "SU-000736-P0009", "SU-000736-P0010", "SU-000736-P0011", "SU-000736-P0012", "SU-000736-P0013", "SU-000736-P0015"], "full_objects": 7, "characters": 351, "output_truncated": false}
+    ],
+    "queries": [
+      {"event_index": 84, "query": "紫门", "reader_hits": 0, "complete_bodies_displayed": 0, "output_truncated": false, "complete": true, "duplicates_with_windows": 0, "new_unique_full_paragraphs": 0, "used_for_judgment": true},
+      {"event_index": 85, "query": "朝生夕死", "reader_hits": 12, "complete_bodies_displayed": 12, "output_truncated": false, "complete": true, "duplicates_with_windows": 2, "new_unique_full_paragraphs": 10, "used_for_judgment": true},
+      {"event_index": 86, "query": "道魇", "reader_hits": 6, "complete_bodies_displayed": 6, "output_truncated": false, "complete": true, "duplicates_with_windows": 4, "new_unique_full_paragraphs": 2, "used_for_judgment": true},
+      {"event_index": 120, "query": "王兄知道", "reader_hits": 1, "complete_bodies_displayed": 1, "output_truncated": false, "complete": true, "duplicates_with_windows": 1, "new_unique_full_paragraphs": 0, "used_for_judgment": true},
+      {"event_index": 121, "query": "张海新", "reader_hits": 1, "complete_bodies_displayed": 1, "output_truncated": false, "complete": true, "duplicates_with_windows": 1, "new_unique_full_paragraphs": 0, "used_for_judgment": true},
+      {"event_index": 122, "query": "昆极鞭", "reader_hits": 150, "reader_reported_complete": true, "terminal_output_char_limit": 18000, "complete_bodies_displayed": 107, "partial_id_without_complete_body": "SU-001092-P0039", "results_not_displayed": 42, "output_truncated": true, "duplicates_with_windows": 11, "new_unique_full_paragraphs": 96, "used_for_judgment": false, "note": "The 107 visible complete hit bodies were counted mechanically only. The partial final ID and 42 unseen hits do not count as read paragraphs and none was used as semantic evidence."},
+      {"event_index": 123, "query": "因果之鞭", "reader_hits": 15, "complete_bodies_displayed": 15, "output_truncated": false, "complete": true, "duplicates_with_windows": 0, "new_unique_full_paragraphs": 15, "used_for_judgment": true, "anchors": ["SU-000726-P0050", "SU-000726-P0054", "SU-000729-P0041", "SU-000729-P0042", "SU-000738-P0028", "SU-000738-P0043", "SU-000738-P0044", "SU-000738-P0047", "SU-000738-P0057", "SU-000738-P0059", "SU-000739-P0014", "SU-000739-P0015", "SU-000739-P0019", "SU-000739-P0020", "SU-000739-P0038"]}
+    ],
+    "query_totals": {"calls": 7, "fully_displayed_hits": 35, "truncated_query_full_bodies_visible": 107, "truncated_query_partial_ids": 1, "hit_bodies_not_displayed": 42, "duplicate_occurrences_against_windows": 19, "new_unique_full_paragraphs_from_queries": 123, "repeated_query_strings": 0}
+  },
+  "unique_and_duplicate_paragraph_accounting": {
+    "blind_phase_full_body_occurrences": 172,
+    "phase_two_full_body_occurrences": 938,
+    "phase_two_unique_full_paragraph_ids": 919,
+    "duplicate_occurrences_within_phase_two": 19,
+    "duplicate_ids_within_phase_two": [
+      "SU-000709-P0018",
+      "SU-000710-P0019",
+      "SU-000711-P0004",
+      "SU-000711-P0005",
+      "SU-000711-P0006",
+      "SU-000711-P0009",
+      "SU-000716-P0025",
+      "SU-000734-P0031",
+      "SU-000717-P0011",
+      "SU-000717-P0012",
+      "SU-000717-P0013",
+      "SU-000717-P0018",
+      "SU-000717-P0020",
+      "SU-000717-P0022",
+      "SU-000717-P0033",
+      "SU-000717-P0044",
+      "SU-000717-P0048",
+      "SU-000717-P0049",
+      "SU-000717-P0053"
+    ],
+    "cross_phase_repeated_paragraph_ids": ["SU-000736-P0007", "SU-000736-P0008", "SU-000736-P0009", "SU-000736-P0010", "SU-000736-P0011", "SU-000736-P0012", "SU-000736-P0013", "SU-000736-P0014", "SU-000736-P0015", "SU-000736-P0016", "SU-000736-P0028"],
+    "combined_unique_fully_displayed_paragraph_ids": 1080,
+    "combined_full_body_occurrences": 1110,
+    "combined_duplicate_occurrences": 30,
+    "partial_paragraph_id_not_counted_as_read": "SU-001092-P0039",
+    "text_mismatches_between_repeat_outputs": 0,
+    "count_scope_note": "These counts cover only the 3 blind sources and this checker's phase-two public source/query outputs. They do not represent a reread of all 32 B023 sources or all 150 results of the clipped query."
+  },
+  "check_report_anchor_matching": {
+    "method": "Compare exact SU-######-P#### IDs explicitly written in the frozen check report against IDs with complete body text in the public blind/phase-two outputs; range interiors are assessed separately when specifically cited.",
+    "explicit_anchor_count": 23,
+    "explicit_anchors_with_complete_public_output": 23,
+    "explicit_anchors_missing_from_public_output": [],
+    "specific_c11_interval_coverage": {
+      "SU-000726-P0050": "complete body displayed via complete 因果之鞭 query result",
+      "SU-000726-P0051": "not present in this checker's public source output; not read in this mechanical pass",
+      "SU-000726-P0052": "not present in this checker's public source output; not read in this mechanical pass",
+      "SU-000726-P0053": "not present in this checker's public source output; not read in this mechanical pass",
+      "SU-000726-P0054": "complete body displayed via complete 因果之鞭 query result",
+      "SU-000729-P0041": "complete body displayed via complete 因果之鞭 query result",
+      "SU-000729-P0042": "complete body displayed via complete 因果之鞭 query result"
+    },
+    "coverage_conclusion": "The report's explicit anchor IDs all match complete public outputs. Its cited 726-P0050—P0054 span is not fully displayed by this independent checker: only P0050 and P0054 appeared as complete query hits; P0051—P0053 were not shown/read. Both 729-P0041—P0042 were complete query hits. This is a display-coverage statement, not a new literary disposition."
+  },
+  "limits": {
+    "no_new_source_reader_calls": true,
+    "no_production_or_blind_artifact_changed": true,
+    "no_semantic_re_review": true,
+    "producer_full_coverage_audit_is_not_substituted_for_this_checkers_display": true,
+    "not_a_claim_of_full_32_source_independent_reading": true
+  },
+  "output": {
+    "path": "build/translation-preparation/tp3-v3/b023-check-self-audit.json"
+  }
+}

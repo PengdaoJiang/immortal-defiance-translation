@@ -1,0 +1,145 @@
+{
+  "label": "C-corrected",
+  "base_sha256": "3DB91D5A904DC1CF00655EF8EC4A12D74A75C9B1FDF2D529A1626EB6DC8B0E71",
+  "proposal_sha256": "558A2CC8D0B239942289DD623EE7692F4D4BED495BD916580E8EE38251396530",
+  "edits_sha256": "911761CA6D014EBAA2D3666BBA51D43B89BB45CB634DE4BA3E00F4C2F4B53991",
+  "candidate_lf_sha256": "03AFE15A96F97B9AED39176C12781806089BE5DB620F81AA3B921C0322CD43CA",
+  "changed_functions": [
+    "validate_nomenclature",
+    "nomenclature_markdown"
+  ],
+  "other_top_level_definitions_ast_unchanged": true,
+  "unchanged_function_count": 195,
+  "input_scan": [
+    {
+      "path": "data/nomenclature/dossiers.tsv",
+      "sha256": "2EE8478B4D99057F0B972BE71E1ED942C036A4E4E9B729F522B87482D70A9EFC",
+      "bytes": 1904493,
+      "rows": 4949,
+      "stats": {
+        "stage_counts": {
+          "M2": 3423,
+          "M3": 1526
+        },
+        "status_counts": {
+          "superseded": 2979,
+          "accepted": 1970
+        },
+        "distinct_notes": 632,
+        "note_families_by_rows": {
+          "historical_earlier_M2_producer_lifecycle_relink_addendum": 1498,
+          "replacement_M2_chain_or_pointer_relink": 286,
+          "M3_global_reopen_historical_note": 1526,
+          "planned_M2_package_pointer_with_possible_item_specific_guidance": 1171,
+          "dated_M2_lifecycle_or_pointer_history": 9,
+          "final_recall_replacement_history": 459
+        }
+      }
+    },
+    {
+      "path": "data/nomenclature/n0-inventory-coverage.tsv",
+      "sha256": "B93C2175CA90613D30191767C1403BE0E9CA6C7A1E4E324A9EE021DBBC91083A",
+      "bytes": 780322,
+      "rows": 2093,
+      "stats": {
+        "unique_scope_ids": 2093,
+        "inventory_status_counts": {
+          "inventoried": 1016,
+          "no-new-items": 1077
+        },
+        "distinct_notes": 1046,
+        "note_families_by_rows": {
+          "named_item_inventory_or_lock_notes": 875,
+          "six_route_no_new_item_claims_and_local_correction_annotations": 1218
+        }
+      }
+    },
+    {
+      "path": "data/nomenclature/m2-seed-obligations.tsv",
+      "sha256": "0E94F394990F73016A37874B207883A52E945E5C9762A0AA31B85DAA1964D0F8",
+      "bytes": 5620,
+      "rows": 135,
+      "stats": {
+        "unique_obligation_ids": 135,
+        "distinct_zh_forms": 115,
+        "distinct_allowed_kinds": 14,
+        "allowed_depths": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "blank_canonical_owner_slots": 100
+      }
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+      "sha256": "C06343A60DA85CFDA157609ACC7686E20DC2B053C752407D5ABE83235F4C3BAC",
+      "bytes": 3301806,
+      "rows": 8008,
+      "stats": {
+        "stage_counts": {
+          "M2": 6482,
+          "M3": 1526
+        },
+        "status_counts": {
+          "superseded": 4710,
+          "accepted": 3298
+        },
+        "distinct_notes": 2387,
+        "note_families_by_rows": {
+          "historical_earlier_M2_producer_lifecycle_relink_addendum": 1737,
+          "replacement_M2_chain_or_pointer_relink": 386,
+          "M3_global_reopen_historical_note": 1526,
+          "planned_M2_package_pointer_with_possible_item_specific_guidance": 2221,
+          "dated_M2_lifecycle_or_pointer_history": 9,
+          "final_recall_replacement_history": 782,
+          "later_full_text_inventory_addition_history": 1338,
+          "explicit_same_reference_merge_history": 9
+        }
+      }
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/n0-inventory-coverage.tsv",
+      "sha256": "4C02DDE139E8383A6EADE33ECF666D329B1EE01D5F8DB4650EC2AF43D4EE5CAB",
+      "bytes": 816442,
+      "rows": 2093,
+      "stats": {
+        "unique_scope_ids": 2093,
+        "inventory_status_counts": {
+          "inventoried": 1337,
+          "no-new-items": 756
+        },
+        "distinct_notes": 2093,
+        "note_families_by_rows": {
+          "named_item_inventory_with_item_ids": 1337,
+          "scope_note_no_independent_designation_found": 756
+        }
+      }
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/m2-seed-obligations.tsv",
+      "sha256": "0E94F394990F73016A37874B207883A52E945E5C9762A0AA31B85DAA1964D0F8",
+      "bytes": 5620,
+      "rows": 135,
+      "stats": {
+        "unique_obligation_ids": 135,
+        "distinct_zh_forms": 115,
+        "distinct_allowed_kinds": 14,
+        "allowed_depths": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "blank_canonical_owner_slots": 100
+      }
+    }
+  ],
+  "record_occurrences": 17413,
+  "record_occurrences_after_identical_file_dedup": 17278,
+  "tests_run": 16,
+  "failures": 0,
+  "errors": 0,
+  "limits": "Mechanical scope/statistics and synthetic consumer checks only; no row-by-row literary re-review or formal acceptance."
+}

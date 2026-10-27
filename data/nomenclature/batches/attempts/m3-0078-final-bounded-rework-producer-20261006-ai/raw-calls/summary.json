@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-06T10:28:15.688750+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-06T10:19:50.120106+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m3-0078-final-bounded-rework-producer-20261006.txt",
+      "prompt_sha256": "9bf9bf1c7b00e7e0e547498c4474bf8852ee4377ea3a5109465d97c43b088690",
+      "task_id": "01a110ba-0a73-7672-8614-ef7ffcbc0194",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\f544b3844e0f14e9\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\m3-0078-final-bounded-rework-producer-20261006-ai\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\m3-0078-final-bounded-rework-producer-20261006-ai\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 1708796,
+          "cached_input_tokens": 1576320,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15365,
+          "reasoning_output_tokens": 3690
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 43792,
+      "exit_code": 0,
+      "result_sha256": "7ff0b8d58414b7fc06b7a6020053eb5ec2bc800c0fba8020253ab8f077ad1b89",
+      "finished_at": "2026-10-06T10:28:15.687417+00:00",
+      "elapsed_seconds": 505.569
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

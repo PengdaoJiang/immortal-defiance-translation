@@ -1,0 +1,149 @@
+{
+  "document_type": "legacy_asset_redundancy_proposal",
+  "group": "C",
+  "status": "proposal_not_accepted_not_applied",
+  "local_draft_frozen": true,
+  "freeze_date": "2026-10-04",
+  "snapshot_root": "build/cli-construction/legacy-assets-20261004-inputs",
+  "input_locks": [
+    {
+      "path": "data/nomenclature/items.tsv",
+      "bytes": 1705292,
+      "physical_lines": 1980,
+      "records": 1979,
+      "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F"
+    },
+    {
+      "path": "data/nomenclature/forms.tsv",
+      "bytes": 61453,
+      "physical_lines": 245,
+      "records": 244,
+      "sha256": "F3B0E4C186266D3DD126D66B13389C687141492FA9C7358EFB5DEACB00BB75EC"
+    }
+  ],
+  "id_range_encoding": {
+    "prefix": "NOM-",
+    "width": 6,
+    "start_and_end_inclusive": true,
+    "meaning": "Every integer in each listed interval forms one exact row ID."
+  },
+  "coverage": {
+    "items.tsv": {
+      "total_records": 1979,
+      "exactly_mapped_records": 496,
+      "retained_verbatim_records": 1483,
+      "minimum_resulting_notes_characters_for_edited_rows": 69,
+      "all_fields_except_listed_notes_spans_unchanged": true,
+      "all_notes_text_outside_listed_spans_unchanged": true,
+      "retention_rule": "Retain every item_id not listed by an operation below, and retain every field and notes character outside the exact old_text span for listed IDs."
+    },
+    "forms.tsv": {
+      "total_records": 244,
+      "retained_verbatim_records": 244,
+      "retained_form_id_range": {
+        "prefix": "FORM-",
+        "width": 6,
+        "start": 1,
+        "end": 244,
+        "inclusive": true
+      }
+    }
+  },
+  "operations": [
+    {
+      "operation_id": "C-items-notes-retire-old-m2-batch-constraint",
+      "path": "data/nomenclature/items.tsv",
+      "input_sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F",
+      "row_key": "item_id",
+      "field": "notes",
+      "old_text": "；本次M2重开只修中文owner、构形、分类、形式和小说义；不生成或暗示英文定名。",
+      "new_text": "",
+      "matching_ids": [
+        "NOM-000466",
+        "NOM-000669",
+        "NOM-000754",
+        "NOM-000807",
+        "NOM-000892",
+        "NOM-000894",
+        "NOM-001102",
+        "NOM-001157",
+        "NOM-001160",
+        "NOM-001162",
+        "NOM-001242",
+        "NOM-001272",
+        "NOM-001283",
+        "NOM-001348",
+        "NOM-001361",
+        "NOM-001500",
+        "NOM-001501",
+        "NOM-001502",
+        "NOM-001503",
+        "NOM-001504",
+        "NOM-001505",
+        "NOM-001506",
+        "NOM-001507",
+        "NOM-001508",
+        "NOM-001509",
+        "NOM-001510",
+        "NOM-001511",
+        "NOM-001512",
+        "NOM-001513",
+        "NOM-001514",
+        "NOM-001515",
+        "NOM-001516",
+        "NOM-001517",
+        "NOM-001518",
+        "NOM-001519",
+        "NOM-001520",
+        "NOM-001521",
+        "NOM-001522",
+        "NOM-001523",
+        "NOM-001524",
+        "NOM-001525",
+        "NOM-001526",
+        "NOM-001527"
+      ],
+      "expected_matching_rows": 43,
+      "expected_occurrences_per_listed_row": 1,
+      "reason": "Retires a previous task's temporary M2-only work boundary and English-stage prohibition from durable item notes. The active stage rules remain governed by the current workflow entry; no literary claim, citation, or preceding punctuation is removed."
+    },
+    {
+      "operation_id": "C-items-notes-retire-chinese-only-stage-tail",
+      "path": "data/nomenclature/items.tsv",
+      "input_sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F",
+      "row_key": "item_id",
+      "field": "notes",
+      "old_text": "；中文-only，不生成英文形式或 canonical owner。",
+      "new_text": "。",
+      "matching_id_ranges": [
+        {"start": 1528, "end": 1605},
+        {"start": 1607, "end": 1610},
+        {"start": 1612, "end": 1614},
+        {"start": 1616, "end": 1983}
+      ],
+      "expected_matching_rows": 453,
+      "expected_occurrences_per_listed_row": 1,
+      "reason": "Removes a repeated, phase-bound execution note that could be misread as a permanent per-item prohibition during M3. This does not relax the current M1/M2 Chinese-only rule or the M3 stage gate. The terminating full stop replaces the deleted terminal instruction."
+    }
+  ],
+  "retained_repeated_text": [
+    {
+      "path": "data/nomenclature/forms.tsv",
+      "field": "notes",
+      "disposition": "retain_all_244_rows_verbatim",
+      "reason": "Repeated clean-source and non-inference language preserves critical-specific surface fidelity, ambiguity, non-correction, and restricted relation scope. Relation anchors, canonical links, and local applicability differ and remain useful."
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "field": "notes",
+      "disposition": "retain_all_other_text_verbatim",
+      "reason": "Repeated anchor-route labels and sense-boundary language may carry provenance or prevent false matches; this bounded task does not reopen their source chains or remove evidence pointers."
+    }
+  ],
+  "execution_dependency_review": {
+    "read_only_code_path": "scripts/novel_pipeline.py",
+    "code_points": ["8153-8157", "8175-8248", "8258-8285"],
+    "finding": "The two exact legacy strings are not code-dispatched. The notes validator requires nonempty notes for unresolved source statuses; all 496 target rows have source_status=clean and remain nonempty after the proposed replacements. Structured source anchors, statuses, form relations, IDs, and owners are untouched.",
+    "compatibility_change_proposed": false
+  }
+}

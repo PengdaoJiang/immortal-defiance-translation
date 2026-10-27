@@ -1,0 +1,169 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-outside-batch-scopes-drift-2.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence-summary",
+  "frozen_scan": {
+    "frozen_at": "2026-08-30T17:45:12+08:00",
+    "set_definition": "按实际导入 recall_specs.py 后合并 early/middle/late extension 的 runtime BATCH_SCOPES 并集筛选；只读三类权威候选文件，候选 recorded first_anchor 所属 scope 不在 runtime 并集、且原始 candidate key 不在 outside-batch-scopes.jsonl 的25键与 drift-1.jsonl 的3键中，才进入 drift-2。source_scope_id 仅表示发现或记录位置，不参与 scope 筛选。",
+    "authority_patterns": [
+      "m2-n0-post-inventory-new-item-candidates-helper-authoritative-*",
+      "m2-n0-post-candidates-producer-*",
+      "m2-n0-post-candidates-expected-order-authoritative-helper-*"
+    ],
+    "excluded_prior_candidate_key_count": 28,
+    "runtime_batch_count": 101,
+    "runtime_scope_entry_count": 1172,
+    "runtime_source_unit_scope_count": 1163,
+    "runtime_non_source_scope_count": 9,
+    "pre_scan_expected_candidate_count": 16,
+    "pre_scan_expected_first_scope_count": 9,
+    "frozen_candidate_count": 21,
+    "frozen_first_scope_count": 13,
+    "frozen_natural_review_batch_count": 9,
+    "pre_scan_drift_explanation": "预扫16条/9首锚scope完成后，m2-n0-post-candidates-expected-order-authoritative-helper-807-816.jsonl 于2026-08-30T17:33:56+08:00落盘；它新增5个合法批次外候选与4个首锚scope，故17:45:12正式冻结时集合为21条/13 scope。主任务已确认这5条无排除依据。",
+    "pre_scan_added_candidate_keys": [
+      "雨界大门|SU-001096-P0056|SU-001107",
+      "圣器之血|SU-001076-P0052|SU-001110",
+      "朱雀圣灵|SU-001076-P0046|SU-001111",
+      "吉|SU-001098-P0041|SU-001114",
+      "七彩钉子|SU-001179-P0046|SU-001195"
+    ],
+    "source_files": [
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-797-806.jsonl",
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-807-816.jsonl",
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl",
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1117-1126.jsonl",
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1127-1136.jsonl"
+    ],
+    "recorded_first_scopes": [
+      "SU-001024",
+      "SU-001069",
+      "SU-001074",
+      "SU-001076",
+      "SU-001096",
+      "SU-001098",
+      "SU-001179",
+      "SU-001213",
+      "SU-001292",
+      "SU-001297",
+      "SU-001323",
+      "SU-001528",
+      "SU-001598"
+    ],
+    "candidate_keys": [
+      "朱雀铠甲|SU-001074-P0016|SU-001061",
+      "太古四圣器|SU-001024-P0007|SU-001064",
+      "日，月，星，三葬之术|SU-001069-P0030|SU-001065",
+      "三葬之术|SU-001069-P0032|SU-001065",
+      "葬日|SU-001069-P0032|SU-001065",
+      "日葬|SU-001069-P0033|SU-001065",
+      "雨界大门|SU-001096-P0056|SU-001107",
+      "圣器之血|SU-001076-P0052|SU-001110",
+      "朱雀圣灵|SU-001076-P0046|SU-001111",
+      "吉|SU-001098-P0041|SU-001114",
+      "七彩钉子|SU-001179-P0046|SU-001195",
+      "天酝之雷|SU-001323-P0012|SU-001323",
+      "地融之雷|SU-001323-P0012|SU-001323",
+      "元化之雷|SU-001323-P0012|SU-001323",
+      "磁含之雷|SU-001323-P0012|SU-001323",
+      "道意之雷|SU-001323-P0012|SU-001323",
+      "六品道灵|SU-001297-P0037|SU-001297",
+      "太古五尊|SU-001213-P0050|SU-001213",
+      "实火|SU-001292-P0031|SU-001292",
+      "仙人不灭体|SU-001528-P0022|SU-001528",
+      "海谣|SU-001598-P0020|SU-001598"
+    ],
+    "post_freeze_drift": {
+      "detected": true,
+      "source_file": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1167-1172.jsonl",
+      "source_file_mtime": "2026-08-30T17:47:14+08:00",
+      "candidate_keys_not_merged_into_this_frozen_set": [
+        "天牛之吼|SU-001820-P0031|SU-001866"
+      ],
+      "note": "该权威文件在17:45:12冻结后落盘；依冻结协议不并入drift-2，须留给下一次全池重扫。"
+    }
+  },
+  "disposition_distribution": {
+    "new-item": 15,
+    "existing-form": 4,
+    "form-of-new-item": 2,
+    "merge-existing": 0,
+    "reject-generic": 0
+  },
+  "target_relations": [
+    {
+      "surface": "太古四圣器",
+      "disposition": "existing-form",
+      "target_item_id": "NOM-000910",
+      "target_candidate_key": ""
+    },
+    {
+      "surface": "日，月，星，三葬之术",
+      "disposition": "form-of-new-item",
+      "target_item_id": "",
+      "target_candidate_key": "三葬之术|SU-001069-P0032|SU-001065",
+      "projection_note": "正式producer为三葬之术分配新NOM ID后，投影层回填target_item_id；当前不得杜撰编号。"
+    },
+    {
+      "surface": "日葬",
+      "disposition": "form-of-new-item",
+      "target_item_id": "",
+      "target_candidate_key": "葬日|SU-001069-P0032|SU-001065",
+      "projection_note": "正式producer为葬日分配新NOM ID后，投影层回填target_item_id；当前不得杜撰编号。"
+    },
+    {
+      "surface": "雨界大门",
+      "disposition": "existing-form",
+      "target_item_id": "NOM-000398",
+      "target_candidate_key": ""
+    },
+    {
+      "surface": "七彩钉子",
+      "disposition": "existing-form",
+      "target_item_id": "NOM-001001",
+      "target_candidate_key": ""
+    },
+    {
+      "surface": "仙人不灭体",
+      "disposition": "existing-form",
+      "target_item_id": "NOM-001222",
+      "target_candidate_key": ""
+    }
+  ],
+  "anchor_corrections": [],
+  "reopen_policy": "new-item与form-of-new-item均标requires_batch_reopen=true：前者改变N0 canonical item分母，后者须在同一重开批次内投影到新owner；existing-form只补正式owner的受限表层，不改变N0 item分母，故本轮标false。",
+  "requires_batch_reopen_row_count": 17,
+  "natural_review_batches_to_reopen": [
+    "M2-N0-V08-17",
+    "M2-N0-V08-19",
+    "M2-N0-V09-08",
+    "M2-N0-V09-15",
+    "M2-N0-V09-17",
+    "M2-N0-V10-11"
+  ],
+  "literary_boundary_notes": [
+    "三葬之术作为总系新owner；日、月、星展开喝名为同批表层，葬日为独立分式，日葬只作同一次施展中的倒序表层。",
+    "雷之六道总系NOM-001103不能吞并五个具独立来源、炼化和效能的成员；五雷均新建ability，磁罕之雷留作磁含之雷的后续竞争表层核证。",
+    "仙人不灭体与NOM-001222仙族不灭体共享仙祖三印、皇族血脉和再生机制，只补一字竞争表层。",
+    "单字吉只在名为吉的显式命名句成立，与吉穷的尸生后代关系证明二者异主。"
+  ],
+  "qa": {
+    "jsonl_rows": 21,
+    "unique_candidate_keys": 21,
+    "recorded_first_scope_count": 13,
+    "natural_review_batch_count": 9,
+    "frozen_source_order_preserved": true,
+    "original_identity_fields_preserved": true,
+    "lf_only": true,
+    "utf8_bom": false,
+    "terminal_lf": true,
+    "forbidden_stub_count": 0,
+    "target_item_ids_exist_and_kinds_match": true,
+    "target_candidate_keys_resolve_within_drift_batch": true,
+    "final_anchors_resolve_in_corpus_and_contain_surface": true,
+    "all_recorded_first_scopes_outside_runtime_batch_scopes": true,
+    "review_batch_ids_match_n0_inventory_coverage": true,
+    "new_nom_ids_created": false
+  },
+  "artifact_sha256": "bb0dea12c56e896e22ed4812b43b25c8c82ab5c1c6fee493e29a06e068177062"
+}

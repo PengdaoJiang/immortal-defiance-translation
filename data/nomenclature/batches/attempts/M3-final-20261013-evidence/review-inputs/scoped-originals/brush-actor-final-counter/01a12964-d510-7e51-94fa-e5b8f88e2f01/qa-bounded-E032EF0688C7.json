@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "task_id": "01a12964-d510-7e51-94fa-e5b8f88e2f01",
+  "role": "counter-reviewer",
+  "passed": true,
+  "checks": [
+    {
+      "check": "direct-input-locks",
+      "passed": true,
+      "count": 21,
+      "governance_exception": [
+        {
+          "path": "AGENTS.md",
+          "sha256": "B4B7989FB8779EFD3008A0B6DFD43093FEB78C8E7F6A5B01F3CF648EC6D4DB8E",
+          "bytes": 9805,
+          "declared_sha256": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F",
+          "declared_bytes": 9177,
+          "comparison": "authorized-governance-update",
+          "reason": "本份用户明确：10/11仅改授权分工，不作为源文或文学证据漂移；旧锁保留。"
+        }
+      ]
+    },
+    {
+      "check": "first-thread-events-and-independent-identities",
+      "passed": true,
+      "helper_events": 4,
+      "distinct_including_root": 5
+    },
+    {
+      "check": "single-field-full-old-new-and-five-exhaustive-replacements",
+      "passed": true,
+      "changes": 5
+    },
+    {
+      "check": "direct-source-text-line-and-hashes",
+      "passed": true,
+      "independent_C_paragraphs": 48,
+      "P_anchors_included": 23
+    },
+    {
+      "check": "two-direct-carrier-rows-unchanged",
+      "passed": true
+    },
+    {
+      "check": "snapshot-binding-only-no-projection-recomputation",
+      "passed": true
+    }
+  ],
+  "writes_performed": 0,
+  "project_gate_run": false,
+  "literary_acceptance_inferred": false,
+  "limit": "文学判断见review.md；只读机械核验不作A或accepted。"
+}

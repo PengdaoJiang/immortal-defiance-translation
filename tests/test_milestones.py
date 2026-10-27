@@ -1,16 +1,13 @@
 from __future__ import annotations
 
-import argparse
 import copy
-import contextlib
 import importlib.util
-import io
 import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
-from types import SimpleNamespace
 from unittest import mock
 
 from tests.receipt_helpers import ReceiptWorkspace
@@ -24,6 +21,60 @@ pipeline = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = pipeline
 SPEC.loader.exec_module(pipeline)
 
+FIXTURE_PILOT_CATEGORIES = (
+    "normal-narrative",
+    "combat-spatial",
+    "cultivation-exposition",
+    "poetic-philosophical",
+    "classical-ritual",
+    "dialogue",
+    "name-types",
+)
+
+
+class TargetArchiveStorageTests(unittest.TestCase):
+    def test_target_archives_and_delivery_locks_use_editorial_history(self) -> None:
+        stages = (
+            ("M5_TARGET_ARCHIVE_PATH", "full_draft_accepted", "M5-full-draft.zip"),
+            (
+                "M6_TARGET_ARCHIVE_PATH",
+                "bilingual_edit_approved",
+                "M6-bilingual-approved.zip",
+            ),
+        )
+        for attribute, decision, filename in stages:
+            with self.subTest(stage=attribute):
+                relative = getattr(pipeline, attribute).relative_to(pipeline.ROOT)
+                self.assertEqual(
+                    relative.as_posix(), f"data/editorial/history/{filename}"
+                )
+                self.assertIn(
+                    relative.as_posix(), pipeline.DELIVERY_REQUIRED_LOCK_PATHS[decision]
+                )
+                self.assertFalse(
+                    any(
+                        path.startswith("build/")
+                        for path in pipeline.DELIVERY_REQUIRED_LOCK_PATHS[decision]
+                    )
+                )
+                with tempfile.TemporaryDirectory() as temporary:
+                    temp = Path(temporary)
+                    source = temp / "translation" / "en" / "fixture.json"
+                    source.parent.mkdir(parents=True)
+                    source.write_bytes(b'{"fixture": true}\n')
+                    archive = temp / relative
+                    with mock.patch.object(pipeline, "ROOT", temp):
+                        pipeline._write_deterministic_target_archive(
+                            archive,
+                            [{"path": source.relative_to(temp).as_posix()}],
+                        )
+                    with pipeline.zipfile.ZipFile(archive, "r") as frozen:
+                        self.assertEqual(
+                            frozen.read("translation/en/fixture.json"),
+                            source.read_bytes(),
+                        )
+                    self.assertFalse((temp / "build").exists())
+
 
 class MilestoneTests(unittest.TestCase):
     @classmethod
@@ -35,25 +86,633 @@ class MilestoneTests(unittest.TestCase):
         critical_text = "\r\n".join(record.text for record in records) + "\r\n"
         cls.critical_sha256 = pipeline.sha256_bytes(critical_text.encode("utf-8"))
 
-    def test_current_states_and_gate_roundtrip_remain_fresh(self) -> None:
-        pipeline.run_build(quiet=True)
-        report = pipeline.load_json(ROOT / "build" / "reports" / "milestones.json")
-        states = {
-            row["milestone_id"]: row["state"] for row in report["milestones"]
+    def _approved_pilot_fixture(self) -> dict[str, object]:
+        paragraphs_by_unit: dict[str, list[object]] = {}
+        for paragraph in self.corpus.paragraphs:
+            paragraphs_by_unit.setdefault(paragraph.source_unit_id, []).append(
+                paragraph
+            )
+        required_segment_counts = (2,) * len(FIXTURE_PILOT_CATEGORIES)
+        units = []
+        used_unit_ids: set[str] = set()
+        for required_count in required_segment_counts:
+            unit = next(
+                candidate
+                for candidate in self.corpus.units
+                if candidate.source_unit_id not in used_unit_ids
+                and len(paragraphs_by_unit.get(candidate.source_unit_id, []))
+                >= required_count
+            )
+            units.append(unit)
+            used_unit_ids.add(unit.source_unit_id)
+        self.assertEqual(len(units), len(FIXTURE_PILOT_CATEGORIES))
+        samples: list[dict[str, object]] = []
+        for index, (category, unit, segment_count) in enumerate(
+            zip(
+                FIXTURE_PILOT_CATEGORIES,
+                units,
+                required_segment_counts,
+                strict=True,
+            ),
+            start=1,
+        ):
+            paragraphs = paragraphs_by_unit[unit.source_unit_id][:segment_count]
+            samples.append(
+                {
+                    "sample_id": f"PILOT-{index:03d}",
+                    "category": category,
+                    "source_unit_id": unit.source_unit_id,
+                    "source_paragraph_ids": [
+                        paragraph.paragraph_id for paragraph in paragraphs
+                    ],
+                    "source_unit_critical_sha256": unit.critical_sha256,
+                    "target_segments": [
+                        {
+                            "target_segment_id": (
+                                f"{unit.source_unit_id}-T{target_index:04d}"
+                            ),
+                            "source_paragraph_ids": [paragraph.paragraph_id],
+                            "en": (
+                                f"Approved representative snapshot {index}, "
+                                f"segment {target_index}."
+                            ),
+                        }
+                        for target_index, paragraph in enumerate(paragraphs, start=1)
+                    ],
+                    "status": "approved",
+                    "notes": "Fixture member of the governed pilot collection.",
+                }
+            )
+        return {
+            "schema_version": 1,
+            "status": "approved",
+            "source_critical_sha256": self.critical_sha256,
+            "nomenclature_manifest_sha256": pipeline.sha256_bytes(
+                b'{"fixture":true}\n'
+            ),
+            "style_guide_sha256": pipeline.sha256_bytes(
+                b"# Fixture translation style guide\n"
+            ),
+            "required_categories": list(FIXTURE_PILOT_CATEGORIES),
+            "samples": samples,
+            "producer_receipt_id": "RCP-20260827-8021",
+            "review_receipt_id": "RCP-20260827-8022",
+            "adjudication_receipt_id": "RCP-20260827-8023",
+            "dossier_path": "data/editorial/pilots/PROJECT-M4-PILOT.producer.md",
+            "updated_at": "2026-08-27T00:00:00Z",
+            "notes": "Fixture for a control-declared representative pilot matrix.",
         }
-        self.assertEqual(states["M0"], "accepted")
-        self.assertEqual(states["M1"], "accepted")
-        self.assertEqual(states["M2"], "accepted")
-        self.assertEqual(states["M3"], "not_started")
-        self.assertTrue(
-            all(states[key] == "blocked" for key in ("M4", "M5", "M6", "M7"))
+
+    def _validate_pilot_fixture(
+        self, document: dict[str, object]
+    ) -> dict[str, object]:
+        accepted_receipts = {
+            "valid": True,
+            "producer_receipt_present": True,
+            "review_receipt_present": True,
+            "adjudication_receipt_present": True,
+            "receipt_chain_accepted": True,
+            "errors": [],
+        }
+        adjudication_ids = [document["adjudication_receipt_id"]]
+        receipt_registry = {
+            "valid": True,
+            "errors": [],
+            "by_id": {
+                receipt_id: {
+                    "_created_at_datetime": datetime(
+                        2026, 8, 27, 0, 0, tzinfo=timezone.utc
+                    )
+                }
+                for receipt_id in adjudication_ids
+            },
+        }
+        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+            fixture_root = Path(temporary)
+            path = fixture_root / "pilot-approval.json"
+            manifest_path = fixture_root / "data" / "nomenclature" / "manifest.json"
+            guide_path = (
+                fixture_root
+                / "docs"
+                / "editorial"
+                / "translation-style-guide.md"
+            )
+            manifest_path.parent.mkdir(parents=True)
+            guide_path.parent.mkdir(parents=True)
+            manifest_path.write_bytes(b'{"fixture":true}\n')
+            guide_path.write_bytes(b"# Fixture translation style guide\n")
+            path.write_text(
+                json.dumps(document, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            with (
+                mock.patch.object(
+                    pipeline,
+                    "validate_task_receipts",
+                    return_value=receipt_registry,
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "validate_codex_artifact_receipts",
+                    return_value=accepted_receipts,
+                ),
+                mock.patch.object(pipeline, "ROOT", fixture_root),
+                mock.patch.object(
+                    pipeline, "NOMENCLATURE_MANIFEST_PATH", manifest_path
+                ),
+            ):
+                return pipeline.validate_pilot_approval(
+                    self.corpus,
+                    self.critical_sha256,
+                    entry_authorized=True,
+                    path=path,
+                )
+
+    def test_approved_pilot_uses_control_declared_minimum_coverage(self) -> None:
+        valid_document = self._approved_pilot_fixture()
+        self.assertTrue(self._validate_pilot_fixture(valid_document)["complete"])
+
+        reordered = copy.deepcopy(valid_document)
+        reordered["samples"].reverse()  # type: ignore[union-attr]
+        for index, sample in enumerate(reordered["samples"], start=1):  # type: ignore[union-attr]
+            sample["sample_id"] = f"PILOT-{700 + index:03d}"
+        self.assertTrue(self._validate_pilot_fixture(reordered)["complete"])
+
+        repeated_category = copy.deepcopy(valid_document)
+        repeated_category["required_categories"] = list(
+            FIXTURE_PILOT_CATEGORIES[:-1]
         )
-        config = pipeline.load_config()
-        self.assertTrue(pipeline.build_is_fresh(config))
-        with contextlib.redirect_stdout(io.StringIO()):
-            exit_code = pipeline.command_gate(argparse.Namespace())
-        self.assertEqual(exit_code, 1)
-        self.assertTrue(pipeline.build_is_fresh(config))
+        repeated_category["samples"][-1]["category"] = (  # type: ignore[index]
+            FIXTURE_PILOT_CATEGORIES[0]
+        )
+        self.assertTrue(self._validate_pilot_fixture(repeated_category)["complete"])
+
+        missing_category = copy.deepcopy(valid_document)
+        missing_category["samples"][-1]["category"] = (  # type: ignore[index]
+            FIXTURE_PILOT_CATEGORIES[0]
+        )
+        missing_report = self._validate_pilot_fixture(missing_category)
+        self.assertFalse(missing_report["valid"])
+        self.assertIn(
+            "approved sample for every declared required category",
+            "\n".join(missing_report["errors"]),
+        )
+
+    def test_pilot_target_source_coverage_requires_exact_equality(self) -> None:
+        document = self._approved_pilot_fixture()
+        sample = document["samples"][0]  # type: ignore[index]
+        del sample["target_segments"][-1]  # type: ignore[index]
+        report = self._validate_pilot_fixture(document)
+        self.assertFalse(report["valid"])
+        self.assertIn(
+            "target snapshot source coverage must exactly equal the pilot source paragraph set",
+            "\n".join(report["errors"]),
+        )
+
+    def test_pilot_unknown_and_cross_sample_sources_still_fail(self) -> None:
+        unknown = self._approved_pilot_fixture()
+        unknown_sample = unknown["samples"][0]  # type: ignore[index]
+        unknown_sample["target_segments"][-1]["source_paragraph_ids"] = [  # type: ignore[index]
+            "SU-999999-P0001"
+        ]
+        unknown_report = self._validate_pilot_fixture(unknown)
+        self.assertFalse(unknown_report["valid"])
+        self.assertIn("unknown source paragraphs", "\n".join(unknown_report["errors"]))
+
+        cross_sample = self._approved_pilot_fixture()
+        first_sample = cross_sample["samples"][0]  # type: ignore[index]
+        second_sample = cross_sample["samples"][1]  # type: ignore[index]
+        other_sample_source = second_sample["source_paragraph_ids"][0]  # type: ignore[index]
+        first_sample["target_segments"][0]["source_paragraph_ids"] = [  # type: ignore[index]
+            other_sample_source
+        ]
+        cross_sample_report = self._validate_pilot_fixture(cross_sample)
+        self.assertFalse(cross_sample_report["valid"])
+        self.assertIn(
+            "source paragraphs belong to another pilot sample",
+            "\n".join(cross_sample_report["errors"]),
+        )
+
+    def test_approved_pilot_allows_literary_segment_merging(self) -> None:
+        document = self._approved_pilot_fixture()
+        sample = document["samples"][0]  # type: ignore[index]
+        first, second = sample["target_segments"][:2]
+        first["source_paragraph_ids"].extend(second["source_paragraph_ids"])
+        first["en"] = f"{first['en']} {second['en']}"
+        del sample["target_segments"][1]
+        report = self._validate_pilot_fixture(document)
+        self.assertTrue(report["complete"])
+        self.assertEqual(report["target_segment_count"], 13)
+
+    def test_approved_pilot_allows_literary_segment_splitting(self) -> None:
+        document = self._approved_pilot_fixture()
+        sample = document["samples"][0]  # type: ignore[index]
+        first = sample["target_segments"][0]  # type: ignore[index]
+        source_unit_id = sample["source_unit_id"]  # type: ignore[index]
+        sample["target_segments"].insert(  # type: ignore[union-attr]
+            1,
+            {
+                "target_segment_id": f"{source_unit_id}-T9000",
+                "source_paragraph_ids": list(first["source_paragraph_ids"]),
+                "en": "A second target sentence carries the same source paragraph.",
+            },
+        )
+        report = self._validate_pilot_fixture(document)
+        self.assertTrue(report["complete"], report["errors"])
+        self.assertEqual(report["target_segment_count"], 15)
+
+    def test_pilot_source_mapping_must_remain_ordered_and_nonbacktracking(self) -> None:
+        reversed_within_segment = self._approved_pilot_fixture()
+        sample = reversed_within_segment["samples"][0]  # type: ignore[index]
+        first, second = sample["target_segments"][:2]  # type: ignore[index]
+        first["source_paragraph_ids"].extend(second["source_paragraph_ids"])
+        first["source_paragraph_ids"].reverse()
+        del sample["target_segments"][1]  # type: ignore[index]
+        reversed_report = self._validate_pilot_fixture(reversed_within_segment)
+        self.assertFalse(reversed_report["valid"])
+        self.assertIn(
+            "source_paragraph_ids are out of source order",
+            "\n".join(reversed_report["errors"]),
+        )
+
+        backward = self._approved_pilot_fixture()
+        backward_sample = backward["samples"][0]  # type: ignore[index]
+        backward_sample["target_segments"].reverse()  # type: ignore[union-attr]
+        backward_report = self._validate_pilot_fixture(backward)
+        self.assertFalse(backward_report["valid"])
+        self.assertIn(
+            "source alignment moves backward across target segments",
+            "\n".join(backward_report["errors"]),
+        )
+
+    def test_pilot_schema_validates_structure_without_freezing_the_matrix(self) -> None:
+        schema = json.loads(
+            (ROOT / "schemas" / "pilot-approval.schema.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        category_declaration = schema["properties"]["required_categories"]
+        self.assertEqual(category_declaration["type"], "array")
+        self.assertEqual(category_declaration["minItems"], 1)
+        self.assertTrue(category_declaration["uniqueItems"])
+        self.assertNotIn("const", category_declaration)
+
+        sample_category = schema["$defs"]["sample"]["properties"]["category"]
+        self.assertEqual(sample_category["type"], "string")
+        self.assertNotIn("enum", sample_category)
+        sample_properties = schema["$defs"]["sample"]["properties"]
+        for governance_field in (
+            "producer_receipt_id",
+            "review_receipt_id",
+            "adjudication_receipt_id",
+            "dossier_path",
+        ):
+            self.assertNotIn(governance_field, sample_properties)
+        segment_source_ids = sample_properties["target_segments"]["items"][
+            "properties"
+        ]["source_paragraph_ids"]
+        self.assertTrue(segment_source_ids["uniqueItems"])
+        self.assertIn("one-to-many", segment_source_ids["description"])
+
+        approved_samples = schema["allOf"][1]["then"]["properties"]["samples"]
+        self.assertEqual(approved_samples["minItems"], 1)
+        self.assertNotIn("maxItems", approved_samples)
+        self.assertNotIn("prefixItems", approved_samples)
+
+    def test_m4_control_timestamps_must_follow_adjudication(self) -> None:
+        pilot = self._approved_pilot_fixture()
+        pilot["updated_at"] = "2026-08-26T23:59:59Z"
+        pilot_report = self._validate_pilot_fixture(pilot)
+        self.assertFalse(pilot_report["valid"])
+        self.assertIn(
+            "predates its accepted adjudication", "\n".join(pilot_report["errors"])
+        )
+
+        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+            fixture_root = Path(temporary)
+            paths = {
+                "pilot_approval_sha256": fixture_root / "pilot-approval.json",
+                "nomenclature_manifest_sha256": fixture_root / "manifest.json",
+                "termbase_manifest_sha256": fixture_root / "termbase-manifest.json",
+                "style_guide_sha256": fixture_root
+                / "docs"
+                / "editorial"
+                / "translation-style-guide.md",
+                "taste_profile_sha256": fixture_root
+                / "docs"
+                / "editorial"
+                / "taste-profile.md",
+            }
+            for path in paths.values():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(f"fixture: {path.name}\n", encoding="utf-8")
+            style_path = fixture_root / "style-freeze.json"
+            style = {
+                "schema_version": 1,
+                "status": "frozen",
+                **{
+                    field_name: pipeline.sha256_bytes(path.read_bytes())
+                    for field_name, path in paths.items()
+                },
+                "producer_receipt_id": "RCP-20260827-8024",
+                "review_receipt_id": "RCP-20260827-8025",
+                "adjudication_receipt_id": "RCP-20260827-8026",
+                "dossier_path": "data/editorial/pilots/PROJECT-M4-STYLE.producer.md",
+                "updated_at": "2026-08-26T23:59:59Z",
+                "notes": "Frozen fixture.",
+            }
+            style_path.write_text(json.dumps(style), encoding="utf-8")
+            receipt_registry = {
+                "valid": True,
+                "errors": [],
+                "by_id": {
+                    "RCP-20260827-8026": {
+                        "_created_at_datetime": datetime(
+                            2026, 8, 27, 0, 0, tzinfo=timezone.utc
+                        )
+                    }
+                },
+            }
+            accepted_receipts = {
+                "producer_receipt_present": True,
+                "review_receipt_present": True,
+                "adjudication_receipt_present": True,
+                "receipt_chain_accepted": True,
+                "errors": [],
+            }
+            with (
+                mock.patch.object(
+                    pipeline, "validate_task_receipts", return_value=receipt_registry
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "validate_codex_artifact_receipts",
+                    return_value=accepted_receipts,
+                ),
+                mock.patch.object(pipeline, "PILOT_APPROVAL_PATH", paths["pilot_approval_sha256"]),
+                mock.patch.object(
+                    pipeline,
+                    "NOMENCLATURE_MANIFEST_PATH",
+                    paths["nomenclature_manifest_sha256"],
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "TERMBASE_MANIFEST_PATH",
+                    paths["termbase_manifest_sha256"],
+                ),
+                mock.patch.object(pipeline, "ROOT", fixture_root),
+            ):
+                style_report = pipeline.validate_style_freeze(
+                    entry_authorized=True,
+                    pilot_report={"complete": True},
+                    path=style_path,
+                )
+            self.assertFalse(style_report["valid"])
+            self.assertIn(
+                "frozen style updated_at predates its accepted adjudication",
+                "\n".join(style_report["errors"]),
+            )
+
+    def test_m4_receipt_assembler_allows_history_around_current_chains(self) -> None:
+        pilot = self._approved_pilot_fixture()
+        style = {
+            "producer_receipt_id": "RCP-20260827-8024",
+            "review_receipt_id": "RCP-20260827-8025",
+            "adjudication_receipt_id": "RCP-20260827-8026",
+        }
+        current_ids = pipeline._m4_control_receipt_ids(pilot, style)
+        self.assertEqual(len(current_ids), 6)
+        historical_id = "RCP-20260827-8999"
+        candidate_rows = [
+            {"receipt_id": receipt_id}
+            for receipt_id in [*sorted(current_ids), historical_id]
+        ]
+        combined_report = {
+            "valid": True,
+            "by_id": {
+                **{receipt_id: {} for receipt_id in current_ids},
+                historical_id: {
+                    "stage": "M4",
+                    "status": "superseded",
+                },
+            },
+            "errors": [],
+        }
+        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+            fixture_root = Path(temporary)
+            registry_path = fixture_root / "task-receipts.tsv"
+            registry_path.write_bytes(b"official registry\n")
+            temporary_registry = fixture_root / "temporary-receipts.tsv"
+            temporary_registry.write_text("combined registry\n", encoding="utf-8")
+            with (
+                mock.patch.object(
+                    pipeline,
+                    "_prepare_task_receipt_merge",
+                    return_value=(
+                        "combined registry\n",
+                        candidate_rows,
+                        pipeline.sha256_bytes(b"official registry\n"),
+                    ),
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "_temporary_receipt_registry",
+                    return_value=temporary_registry,
+                ),
+                mock.patch.object(
+                    pipeline, "validate_task_receipts", return_value=combined_report
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "load_json",
+                    side_effect=lambda path: (
+                        pilot if path == pipeline.PILOT_APPROVAL_PATH else style
+                    ),
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "_current_corpus_for_assembly",
+                    return_value=(
+                        None,
+                        None,
+                        None,
+                        None,
+                        self.corpus,
+                        self.critical_sha256,
+                    ),
+                ),
+                mock.patch.object(
+                    pipeline, "validate_nomenclature", return_value={"valid": True}
+                ),
+                mock.patch.object(
+                    pipeline, "_m4_entry_is_authorized", return_value=True
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "validate_pilot_approval",
+                    return_value={"complete": True, "errors": []},
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "validate_style_freeze",
+                    return_value={"complete": True, "errors": []},
+                ),
+                mock.patch.object(pipeline, "_install_receipt_registry", wraps=pipeline._install_receipt_registry) as registry_write,
+            ):
+                report = pipeline.assemble_m4_task_receipts(
+                    fixture_root / "candidate.tsv", registry_path=registry_path
+                )
+            self.assertIs(report, combined_report)
+            registry_write.assert_called_once_with(registry_path, "combined registry\n", None)
+
+    def test_m4_receipt_assembler_requires_every_current_reference(self) -> None:
+        pilot = self._approved_pilot_fixture()
+        style = {
+            "producer_receipt_id": "RCP-20260827-8024",
+            "review_receipt_id": "RCP-20260827-8025",
+            "adjudication_receipt_id": "RCP-20260827-8026",
+        }
+        current_ids = pipeline._m4_control_receipt_ids(pilot, style)
+        missing_id = sorted(current_ids)[0]
+        combined_report = {
+            "valid": True,
+            "by_id": {
+                receipt_id: {}
+                for receipt_id in current_ids
+                if receipt_id != missing_id
+            },
+            "errors": [],
+        }
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", delete=False, dir=ROOT
+        ) as handle:
+            temporary_registry = Path(handle.name)
+        try:
+            with (
+                mock.patch.object(
+                    pipeline,
+                    "_prepare_task_receipt_merge",
+                    return_value=(
+                        "combined registry\n",
+                        [],
+                        pipeline.sha256_bytes(b"official registry\n"),
+                    ),
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "_temporary_receipt_registry",
+                    return_value=temporary_registry,
+                ),
+                mock.patch.object(
+                    pipeline, "validate_task_receipts", return_value=combined_report
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "load_json",
+                    side_effect=lambda path: (
+                        pilot if path == pipeline.PILOT_APPROVAL_PATH else style
+                    ),
+                ),
+            ):
+                with self.assertRaisesRegex(
+                    pipeline.PipelineError,
+                    "missing current control references",
+                ):
+                    pipeline.assemble_m4_task_receipts(
+                        ROOT / "unused-candidate.tsv"
+                    )
+        finally:
+            temporary_registry.unlink(missing_ok=True)
+
+    def test_m4_receipt_assembler_aborts_if_official_registry_drifts(self) -> None:
+        pilot = self._approved_pilot_fixture()
+        style = {
+            "producer_receipt_id": "RCP-20260827-8024",
+            "review_receipt_id": "RCP-20260827-8025",
+            "adjudication_receipt_id": "RCP-20260827-8026",
+        }
+        expected_ids = pipeline._m4_control_receipt_ids(pilot, style)
+        candidate_rows = [{"receipt_id": receipt_id} for receipt_id in expected_ids]
+        combined_report = {
+            "valid": True,
+            "by_id": {receipt_id: {} for receipt_id in expected_ids},
+            "errors": [],
+        }
+        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+            fixture_root = Path(temporary)
+            registry_path = fixture_root / "task-receipts.tsv"
+            registry_path.write_bytes(b"official registry\n")
+            temporary_registry = fixture_root / "temporary-receipts.tsv"
+            temporary_registry.write_text("combined registry\n", encoding="utf-8")
+
+            def drift_registry(**_: object) -> dict[str, object]:
+                registry_path.write_bytes(b"concurrent append\n")
+                return {"complete": True, "errors": []}
+
+            with (
+                mock.patch.object(
+                    pipeline,
+                    "_prepare_task_receipt_merge",
+                    return_value=(
+                        "combined registry\n",
+                        candidate_rows,
+                        pipeline.sha256_bytes(b"official registry\n"),
+                    ),
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "_temporary_receipt_registry",
+                    return_value=temporary_registry,
+                ),
+                mock.patch.object(
+                    pipeline, "validate_task_receipts", return_value=combined_report
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "load_json",
+                    side_effect=lambda path: (
+                        pilot if path == pipeline.PILOT_APPROVAL_PATH else style
+                    ),
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "_current_corpus_for_assembly",
+                    return_value=(None, None, None, None, self.corpus, self.critical_sha256),
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "validate_nomenclature",
+                    return_value={"valid": True},
+                ),
+                mock.patch.object(
+                    pipeline, "_m4_entry_is_authorized", return_value=True
+                ),
+                mock.patch.object(
+                    pipeline,
+                    "validate_pilot_approval",
+                    return_value={"complete": True, "errors": []},
+                ),
+                mock.patch.object(
+                    pipeline, "validate_style_freeze", side_effect=drift_registry
+                ),
+                mock.patch.object(pipeline, "atomic_write_text") as atomic_write,
+            ):
+                with self.assertRaisesRegex(
+                    pipeline.PipelineError,
+                    "changed during M4 preflight",
+                ):
+                    pipeline.assemble_m4_task_receipts(
+                        fixture_root / "candidate.tsv", registry_path=registry_path
+                    )
+            atomic_write.assert_not_called()
+            self.assertEqual(registry_path.read_bytes(), b"concurrent append\n")
+
+    def test_generic_receipt_merge_is_exposed_without_a_stage_contract(self) -> None:
+        args = pipeline.build_parser().parse_args(
+            ["receipts-assemble", "--candidate", "history.tsv"]
+        )
+        self.assertIs(args.func, pipeline.command_receipts_assemble)
+        self.assertEqual(args.candidate, Path("history.tsv"))
 
     def _m0_subject_fixture(
         self, temporary: Path
@@ -284,6 +943,8 @@ class MilestoneTests(unittest.TestCase):
                 changed_content = (
                     '{"scope":"private","changed":true}'
                     if label == "use_scope"
+                    else original.replace("SU-000002", "SU-000003")
+                    if label == "volume_plan"
                     else original + "changed\n"
                 )
                 path.write_text(changed_content, encoding="utf-8")
@@ -327,7 +988,7 @@ class MilestoneTests(unittest.TestCase):
             "review_receipt_id": None,
             "adjudication_receipt_id": None,
             "dossier_path": None,
-            "captured_at": "2026-08-08T00:00:00+08:00",
+            "captured_at": "2026-08-09T00:02:00Z",
             "notes": "Chinese-only projection.",
         }
         with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
@@ -384,10 +1045,6 @@ class MilestoneTests(unittest.TestCase):
             "source_unit_id": unit.source_unit_id,
             "source_critical_sha256": unit.critical_sha256,
             "status": "draft",
-            "producer_receipt_id": None,
-            "review_receipt_id": None,
-            "adjudication_receipt_id": None,
-            "dossier_path": None,
             "chapter_title_en": "Test title" if unit.title_zh else "",
             "notes": "",
             "segments": [
@@ -408,14 +1065,6 @@ class MilestoneTests(unittest.TestCase):
             declared += f"#{unit.declared_occurrence}"
         with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
             temp = Path(temporary)
-            receipts = ReceiptWorkspace(pipeline, temp)
-            unit_chain = receipts.add_accepted_chain(
-                stage="M5",
-                scope_id=unit.source_unit_id,
-                subject_sha256=pipeline.governed_subject_sha256(document),
-                label="premature_unit_draft",
-            )
-            document.update(unit_chain.producer_fields())
             units = temp / "units"
             units.mkdir()
             (units / f"{unit.source_unit_id}.json").write_text(
@@ -431,10 +1080,6 @@ class MilestoneTests(unittest.TestCase):
                         "declared_chapter",
                         "translation_status",
                         "source_critical_sha256",
-                        "producer_receipt_id",
-                        "review_receipt_id",
-                        "adjudication_receipt_id",
-                        "dossier_path",
                         "updated_at",
                         "notes",
                     )
@@ -447,10 +1092,6 @@ class MilestoneTests(unittest.TestCase):
                         declared,
                         "draft",
                         unit.critical_sha256,
-                        unit_chain.producer_receipt_id,
-                        "",
-                        "",
-                        unit_chain.dossier_path,
                         "",
                         "",
                     )
@@ -467,10 +1108,6 @@ class MilestoneTests(unittest.TestCase):
                     "source_metadata_sha256"
                 ],
                 "status": "draft",
-                "producer_receipt_id": None,
-                "review_receipt_id": None,
-                "adjudication_receipt_id": None,
-                "dossier_path": None,
                 "segments": [
                     {
                         "target_segment_id": "META-EN-T0001",
@@ -483,15 +1120,6 @@ class MilestoneTests(unittest.TestCase):
                 ],
                 "notes": "",
             }
-            metadata_chain = receipts.add_accepted_chain(
-                stage="M5",
-                scope_id="META-EN-0001",
-                subject_sha256=pipeline.governed_subject_sha256(
-                    metadata_document
-                ),
-                label="premature_metadata_draft",
-            )
-            metadata_document.update(metadata_chain.producer_fields())
             metadata_path.write_text(
                 json.dumps(
                     metadata_document,
@@ -501,25 +1129,19 @@ class MilestoneTests(unittest.TestCase):
                 + "\n",
                 encoding="utf-8",
             )
-            with (
-                mock.patch.object(pipeline, "ROOT", temp),
-                mock.patch.object(
-                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
-                ),
-            ):
-                report = pipeline.validate_translation_units(
-                    self.corpus,
-                    translation_dir=units,
-                    status_path=status_path,
-                    pilot_entry_authorized=True,
-                    formal_entry_authorized=False,
-                )
-                metadata_report = pipeline.validate_metadata_translation(
-                    metadata_source,
-                    translation_path=metadata_path,
-                    pilot_entry_authorized=True,
-                    formal_entry_authorized=False,
-                )
+            report = pipeline.validate_translation_units(
+                self.corpus,
+                translation_dir=units,
+                status_path=status_path,
+                pilot_entry_authorized=True,
+                formal_entry_authorized=False,
+            )
+            metadata_report = pipeline.validate_metadata_translation(
+                metadata_source,
+                translation_path=metadata_path,
+                pilot_entry_authorized=True,
+                formal_entry_authorized=False,
+            )
             self.assertFalse(report["valid"])
             self.assertIn(
                 "formal translation is forbidden before M4 acceptance",
@@ -629,6 +1251,9 @@ class MilestoneTests(unittest.TestCase):
             temp = Path(temporary)
             status_path = temp / "data" / "alignment" / "status.tsv"
             issues_path = temp / "data" / "editorial" / "translation-issues.tsv"
+            work_packages_path = (
+                temp / "data" / "editorial" / "translation-work-packages.json"
+            )
             metadata_path = temp / "translation" / "en" / "metadata.json"
             translation_dir = temp / "translation" / "en" / "units"
             archive_path = temp / "build" / "stage-snapshots" / "M5-full-draft.zip"
@@ -703,10 +1328,6 @@ class MilestoneTests(unittest.TestCase):
                 "source_unit_id": "SU-000001",
                 "source_critical_sha256": unit_hash,
                 "status": "draft",
-                "producer_receipt_id": None,
-                "review_receipt_id": None,
-                "adjudication_receipt_id": None,
-                "dossier_path": None,
                 "chapter_title_en": "Chapter Title",
                 "notes": "",
                 "segments": [
@@ -718,13 +1339,6 @@ class MilestoneTests(unittest.TestCase):
                     }
                 ],
             }
-            unit_chain = receipts.add_accepted_chain(
-                stage="M5",
-                scope_id="SU-000001",
-                subject_sha256=pipeline.governed_subject_sha256(unit_document),
-                label="historical_m5_unit",
-            )
-            unit_document.update(unit_chain.producer_fields())
             metadata_source = pipeline.build_metadata_source(corpus)
             metadata_document = {
                 "schema_version": 1,
@@ -733,10 +1347,6 @@ class MilestoneTests(unittest.TestCase):
                     "source_metadata_sha256"
                 ],
                 "status": "draft",
-                "producer_receipt_id": None,
-                "review_receipt_id": None,
-                "adjudication_receipt_id": None,
-                "dossier_path": None,
                 "segments": [
                     {
                         "target_segment_id": "META-EN-T0001",
@@ -751,22 +1361,88 @@ class MilestoneTests(unittest.TestCase):
                 ],
                 "notes": "",
             }
-            metadata_chain = receipts.add_accepted_chain(
+            volume_plan = {
+                "rows": [
+                    {
+                        "checkpoint_id": "TR-V01",
+                        "volume_id": "V01",
+                        "source_unit_ids": ["SU-000001"],
+                    }
+                ]
+            }
+            scopes = pipeline.translation_work_package_scopes(
+                volume_plan, metadata_source
+            )
+            unit_producer = receipts.add_producer(
                 stage="M5",
-                scope_id="META-EN-0001",
-                subject_sha256=pipeline.governed_subject_sha256(
-                    metadata_document
+                scope_id="TR-V01",
+                subject_sha256=pipeline.translation_work_package_subject_sha256(
+                    milestone_id="M5", scope=scopes[0], documents=[unit_document]
+                ),
+                label="historical_m5_volume",
+            )
+            metadata_producer = receipts.add_producer(
+                stage="M5",
+                scope_id="TR-META",
+                subject_sha256=pipeline.translation_work_package_subject_sha256(
+                    milestone_id="M5",
+                    scope=scopes[1],
+                    documents=[metadata_document],
                 ),
                 label="historical_m5_metadata",
             )
-            metadata_document.update(metadata_chain.producer_fields())
+            blank_m6 = {
+                "status": "not-started",
+                "producer_receipt_id": None,
+                "review_receipt_id": None,
+                "adjudication_receipt_id": None,
+                "dossier_path": None,
+                "updated_at": None,
+                "notes": "",
+            }
+            work_packages_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "packages": [
+                            {
+                                "scope_id": "TR-V01",
+                                "kind": "volume",
+                                "m5": {
+                                    "status": "produced",
+                                    **unit_producer.artifact_fields(),
+                                    "updated_at": "2026-08-08T00:00:00+08:00",
+                                    "notes": "",
+                                },
+                                "m6": blank_m6,
+                                "notes": "",
+                            },
+                            {
+                                "scope_id": "TR-META",
+                                "kind": "metadata",
+                                "m5": {
+                                    "status": "produced",
+                                    **metadata_producer.artifact_fields(),
+                                    "updated_at": "2026-08-08T00:00:00+08:00",
+                                    "notes": "",
+                                },
+                                "m6": blank_m6,
+                                "notes": "",
+                            },
+                        ],
+                        "notes": "synthetic package control",
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
             status_path.write_text(
                 "source_unit_id\tvolume_id\tdeclared_chapter\ttranslation_status\t"
-                "source_critical_sha256\tproducer_receipt_id\treview_receipt_id\t"
-                "adjudication_receipt_id\tdossier_path\tupdated_at\tnotes\n"
+                "source_critical_sha256\tupdated_at\tnotes\n"
                 f"SU-000001\tV01\t1\tdraft\t{unit_hash}\t"
-                f"{unit_chain.producer_receipt_id}\t\t\t"
-                f"{unit_chain.dossier_path}\t2026-08-08T00:00:00+08:00\t\n",
+                "2026-08-08T00:00:00+08:00\t\n",
                 encoding="utf-8",
             )
             issues_path.write_text(
@@ -812,9 +1488,22 @@ class MilestoneTests(unittest.TestCase):
                 metadata_report = pipeline.validate_metadata_translation(
                     metadata_source, translation_path=metadata_path
                 )
+                package_report = pipeline.validate_translation_work_packages(
+                    corpus,
+                    volume_plan,
+                    metadata_source,
+                    translation_report,
+                    metadata_report,
+                    path=work_packages_path,
+                    translation_dir=translation_dir,
+                    metadata_path=metadata_path,
+                )
                 translation_report["metadata"] = metadata_report
+                translation_report["work_packages"] = package_report
                 translation_report["valid"] = bool(
-                    translation_report["valid"] and metadata_report["valid"]
+                    translation_report["valid"]
+                    and metadata_report["valid"]
+                    and package_report["valid"]
                 )
                 issue_report = pipeline.validate_translation_issues(
                     corpus,
@@ -844,7 +1533,7 @@ class MilestoneTests(unittest.TestCase):
                     ),
                     "archive_path": archive_path.relative_to(temp).as_posix(),
                     "archive_sha256": pipeline.sha256_bytes(archive_path.read_bytes()),
-                    "file_count": 4,
+                    "file_count": len(entries),
                     "files": entries,
                     "machine_facts": facts,
                     "captured_at": "2026-08-08T00:00:00+08:00",
@@ -862,6 +1551,7 @@ class MilestoneTests(unittest.TestCase):
                     upstream_acceptance_digest="C" * 64,
                     current_machine_facts=facts,
                     historical_acceptance=False,
+                    volume_plan=volume_plan,
                 )
                 self.assertTrue(before["complete"], before["errors"])
                 changed = json.loads(unit_path.read_text(encoding="utf-8"))
@@ -879,6 +1569,7 @@ class MilestoneTests(unittest.TestCase):
                     upstream_acceptance_digest="C" * 64,
                     current_machine_facts=facts,
                     historical_acceptance=False,
+                    volume_plan=volume_plan,
                 )
                 self.assertFalse(preaccept["complete"])
                 historical = pipeline.validate_target_stage_snapshot(
@@ -890,6 +1581,7 @@ class MilestoneTests(unittest.TestCase):
                     upstream_acceptance_digest="C" * 64,
                     current_machine_facts=facts,
                     historical_acceptance=True,
+                    volume_plan=volume_plan,
                 )
                 self.assertTrue(historical["complete"], historical["errors"])
 
@@ -1077,10 +1769,18 @@ class MilestoneTests(unittest.TestCase):
             temp = Path(temporary)
             status_path = temp / "data" / "alignment" / "status.tsv"
             issues_path = temp / "data" / "editorial" / "translation-issues.tsv"
+            work_packages_path = (
+                temp / "data" / "editorial" / "translation-work-packages.json"
+            )
             metadata_path = temp / "translation" / "en" / "metadata.json"
             translation_dir = temp / "translation" / "en" / "units"
             archive_path = temp / "build" / "stage-snapshots" / "M5-full-draft.zip"
-            for path in (status_path, issues_path, metadata_path):
+            for path in (
+                status_path,
+                issues_path,
+                work_packages_path,
+                metadata_path,
+            ):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("fabricated", encoding="utf-8")
             translation_dir.mkdir(parents=True, exist_ok=True)
@@ -1155,6 +1855,30 @@ class MilestoneTests(unittest.TestCase):
             )
         self.assertTrue(report["valid"], report["errors"])
         self.assertEqual(report["unresolved_high_severity_count"], 1)
+
+    def test_translation_issue_owner_requires_canonical_codex_task_id(self) -> None:
+        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+            temp = Path(temporary)
+            issues_path = temp / "translation-issues.tsv"
+            issues_path.write_text(
+                "\t".join(pipeline.TRANSLATION_ISSUE_HEADER)
+                + "\n"
+                + "TGT-000001\tbook\tBOOK\tmedium\tstyle\topen\t"
+                "Voice drift.\tlead editor\t\t"
+                "2026-08-08T00:00:00+08:00\tfixture\n",
+                encoding="utf-8",
+            )
+            report = pipeline.validate_translation_issues(
+                self.corpus,
+                issues_path=issues_path,
+                translation_dir=temp / "units",
+                metadata_path=temp / "metadata.json",
+            )
+        self.assertFalse(report["valid"])
+        self.assertIn(
+            "owner_task_id must be a canonical Codex task path or runtime UUID",
+            "\n".join(report["errors"]),
+        )
 
     def test_any_extra_master_file_changes_the_input_fingerprint(self) -> None:
         config = pipeline.load_config()

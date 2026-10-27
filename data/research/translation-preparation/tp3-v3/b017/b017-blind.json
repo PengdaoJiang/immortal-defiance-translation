@@ -1,0 +1,152 @@
+{
+  "record_type": "TP3 bounded source-first blind check",
+  "batch_id": "B017",
+  "checker_task_id": "01a0fd9d-ad9d-7e22-aa35-3ee05cd6bec5",
+  "model": "not independently verifiable in this record",
+  "prior_context_disclosure": "This task has prior TP3 full-screen and bounded-check context: B001/B003/B005 and B010-B013 screens; B004/B006/B008 checks; the B007 tripod addition check; B012-N01 addition check; and B014 three-source first-stage reading. The visible task record contains no direct prior query of the three B017 anchors, but the task is not a context-free blind read.",
+  "stage_scope": {
+    "required_order": [
+      "SU-000513",
+      "SU-000528",
+      "SU-000544"
+    ],
+    "production_or_check_materials_opened": false,
+    "root_notes_opened": false,
+    "other_candidates_opened": false
+  },
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "path": "docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    }
+  ],
+  "source_version": {
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_batch": {
+      "batch_id": "B017",
+      "source_range": "SU-000513-SU-000544",
+      "sources": 32,
+      "paragraphs": 1957,
+      "body_characters": 102470,
+      "first_paragraph": "SU-000513-P0001",
+      "last_paragraph": "SU-000544-P0059"
+    }
+  },
+  "actual_reads": {
+    "tool": "scripts/research/translation-preparation/source_read.py --window",
+    "source_window_calls_total": 4,
+    "required_sources_first_read": 3,
+    "readable_full_source_displays": 3,
+    "extra_full_source_recovery_reads": 1,
+    "unreadable_attempts": [
+      {
+        "source": "SU-000513",
+        "command": "python scripts/research/translation-preparation/source_read.py --window 513 513",
+        "result": "All 52 paragraphs were emitted, but terminal encoding rendered the Chinese unreadable. This attempt was not counted as literary reading; the source was restarted in UTF-8."
+      }
+    ],
+    "truncation": [],
+    "paragraph_query_calls": 0,
+    "extra_reference_queries": 0,
+    "sources": [
+      {
+        "source_id": "SU-000513",
+        "heading": "第528章 魔禁",
+        "first_paragraph": "SU-000513-P0001",
+        "last_paragraph": "SU-000513-P0052",
+        "paragraphs_fully_displayed_and_read": 52,
+        "body_characters": 3164,
+        "method": "Full --window retry with python -B, PYTHONIOENCODING=utf-8, and UTF-8 console output."
+      },
+      {
+        "source_id": "SU-000528",
+        "heading": "第543章 战斗中的明悟",
+        "first_paragraph": "SU-000528-P0001",
+        "last_paragraph": "SU-000528-P0060",
+        "paragraphs_fully_displayed_and_read": 60,
+        "body_characters": 3228,
+        "method": "Full --window with python -B and UTF-8 console output."
+      },
+      {
+        "source_id": "SU-000544",
+        "heading": "第559章 厅榭",
+        "first_paragraph": "SU-000544-P0001",
+        "last_paragraph": "SU-000544-P0059",
+        "paragraphs_fully_displayed_and_read": 59,
+        "body_characters": 3116,
+        "method": "Full --window with python -B and UTF-8 console output."
+      }
+    ],
+    "totals": {
+      "readable_paragraphs": 171,
+      "body_characters": 9508
+    }
+  },
+  "blind_observations": [
+    {
+      "anchors": [
+        "SU-000513-P0047",
+        "SU-000513-P0048"
+      ],
+      "observation": "The ghost image's roar produces no transmitted sound; the following sentence distinguishes what physical ears cannot hear from what the primordial spirit can perceive.",
+      "local_use": "Keep inaudibility and primordial-spirit perception distinct if these lines are selected."
+    },
+    {
+      "anchors": [
+        "SU-000528-P0001",
+        "SU-000528-P0005",
+        "SU-000528-P0007",
+        "SU-000528-P0008",
+        "SU-000528-P0009"
+      ],
+      "observation": "The passage distinguishes the first two of three named techniques from the final Huangquan Finger in follow-up transmission and effect; repeated use of the final technique carries a stated Dao-heart risk.",
+      "local_use": "Preserve the local three-part distinction, transmission condition, and stated risk. No English names or cross-book conclusion are proposed."
+    },
+    {
+      "anchors": [
+        "SU-000544-P0003",
+        "SU-000544-P0006",
+        "SU-000544-P0014",
+        "SU-000544-P0023",
+        "SU-000544-P0027"
+      ],
+      "observation": "Wang Lin's account of earlier visitors and their route is built as inference from traces and retains uncertainty markers.",
+      "local_use": "Keep the deduction attributed to his observation and preserve its modal limits; do not promote it into confirmed history."
+    }
+  ],
+  "timing": {
+    "read_complete_utc": "2026-10-02 21:28:09 UTC",
+    "report_frozen_utc": "2026-10-02 21:29:11 UTC",
+    "record_initial_write_utc": "2026-10-02 21:30:01 UTC"
+  },
+  "outputs": [
+    {
+      "path": "docs/research/translation-preparation/tp3-b017-blind.md",
+      "sha256": "3D2665777C83578FD26678D7737689E9092B81FB991FA476BDC428547AEAFA48"
+    }
+  ]
+}

@@ -1,0 +1,1672 @@
+{
+  "addition_id": "B065-N01",
+  "check_kind": "知情局部异人核实；不称盲审",
+  "status": "冻结；建议采用当地近名提示；待主任务取舍；非正式approved或合并",
+  "identity": {
+    "task_id": "01a1007c-006d-76d0-87fc-f2c8932cbf7a",
+    "source": {
+      "path": "./build/translation-preparation/tp3-cli-b065-addition-sol-20261003/job-01/stdout.jsonl",
+      "line": 1,
+      "event": {
+        "type": "thread.started",
+        "thread_id": "01a1007c-006d-76d0-87fc-f2c8932cbf7a"
+      },
+      "raw_event_line": "{\"type\":\"thread.started\",\"thread_id\":\"01a1007c-006d-76d0-87fc-f2c8932cbf7a\"}"
+    },
+    "proposer_task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+    "distinct_from_proposer": true,
+    "requested_configuration": {
+      "model": "GPT-6.1 Sol",
+      "reasoning_effort": "xhigh",
+      "basis": "本次用户派工；request.json未读取",
+      "server_verified": false
+    },
+    "owner_or_inherited_environment_id_used": false
+  },
+  "scope": {
+    "sole_question": "2077杀戮分身解释中的戮墨与2078、2079的戮默是否支持最低当地近名同指提示",
+    "original_nine_items_reviewed": false,
+    "2071_allocation_not_determined": true,
+    "no_character_or_reincarnation_history_expansion": true,
+    "main_construction_TP5_and_formal_merge_remain_paused": true
+  },
+  "access_date": "2026-10-03",
+  "inputs": [
+    {
+      "source_id": "project_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "expected_sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "match": true,
+      "content_access_scope": "完整阅读"
+    },
+    {
+      "source_id": "criteria_v3_assigned",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+      "expected_sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+      "match": true,
+      "content_access_scope": "完整阅读；按本次明确派工及在途原输入交稿"
+    },
+    {
+      "source_id": "execution_adjustment_current",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "0372589B5E1ECAB8435A3CF99BE5B45564D659A243C7CAC4FE4ABDDDBFC393E8",
+      "expected_sha256": "0372589B5E1ECAB8435A3CF99BE5B45564D659A243C7CAC4FE4ABDDDBFC393E8",
+      "match": true,
+      "content_access_scope": "仅显示阅读第3—21行：现行执行要点、接续与按职取用；不读历史执行记录"
+    },
+    {
+      "source_id": "proposal_md",
+      "path": "./docs/research/translation-preparation/tp3-b065-check.md",
+      "sha256": "408E708079B6C91AFA8F661DD6440218E65BD42980A6EE8CC568D109E7CE9928",
+      "expected_sha256": "408E708079B6C91AFA8F661DD6440218E65BD42980A6EE8CC568D109E7CE9928",
+      "match": true,
+      "content_access_scope": "核SHA后仅显示新提议，待另一执行者下B065-N01，第150—161行"
+    },
+    {
+      "source_id": "proposal_json",
+      "path": "./build/translation-preparation/tp3-v3/b065-check.json",
+      "sha256": "92545D205E3EF51B289215581D130D0DD2B5D6B9D03EEBC4CC3B26C85EDFE3DC",
+      "expected_sha256": "92545D205E3EF51B289215581D130D0DD2B5D6B9D03EEBC4CC3B26C85EDFE3DC",
+      "match": true,
+      "content_access_scope": "核SHA后显示B065-N01对象与顶层元数据；九原项正文未显示"
+    },
+    {
+      "source_id": "baseline_hash_only",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "expected_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "match": true,
+      "content_access_scope": "仅哈希，不计实读"
+    },
+    {
+      "source_id": "critical_source",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "expected_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "match": true,
+      "content_access_scope": "已显示116段逐行绑定；程序全文件载入不计实读"
+    },
+    {
+      "source_id": "snapshot_readonly",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "expected_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "match": true,
+      "content_access_scope": "只读复用，已显示116段逐行绑定；不计全书实读"
+    },
+    {
+      "source_id": "registry_readonly",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "expected_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "match": true,
+      "content_access_scope": "mode=ro、query_only=ON，取指定中文段及元数据"
+    },
+    {
+      "source_id": "existing_reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "expected_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "match": true,
+      "content_access_scope": "代码完整阅读；调用window和paragraph，不prepare"
+    }
+  ],
+  "input_verification": {
+    "first_fixed_hash_check_chunk": "7f138b",
+    "proposal_read_chunk": "fb1818",
+    "source_hashes_and_reader_chunk": "9ceb3b",
+    "source_anchor_binding_chunk": "82854c",
+    "hashes_rechecked_before_freeze": true
+  },
+  "execution_version_transition": {
+    "initial_read_sha256": "DAF1287F191FC57AF9CE16BFF010758E990D0C9A99F7091DB9A8998F2AEB73F4",
+    "initial_read_chunk": "7f138b",
+    "prewrite_mismatch_chunk": "675541",
+    "prewrite_mismatch_result": "尚未生成或写入任何两稿；现行说明发生并发变动",
+    "reread_sha256": "0372589B5E1ECAB8435A3CF99BE5B45564D659A243C7CAC4FE4ABDDDBFC393E8",
+    "reread_chunk": "314bb3",
+    "reread_scope": "只读现行执行要点与接续与按职取用，第3—21行",
+    "inflight_rule": "在途委托按原输入自然交稿，不改提示、不重启、不追溯重做。",
+    "effect_on_this_check": "仍按用户明确指定v3与原受审输入交稿；据新版当前说明区分内部备忘可明写后文与当地文字处理不能提前披露，未读取或冒称适用v4全套；不重核九原项或扩阅读。"
+  },
+  "exposure": {
+    "order": [
+      "读AGENTS与stdout首事件",
+      "核两指定SHA并读准则v3和执行说明现行两节",
+      "显示B065-N01及JSON元数据",
+      "核中文源与工具SHA",
+      "完整显示并亲读必要中文段落",
+      "形成文学判断并逐段绑定",
+      "冻结前发现执行说明更新，未写稿",
+      "复读执行说明现行两节并补明内部备忘与当地文字处理区别",
+      "复核输入并冻结两稿"
+    ],
+    "candidate_known_before_source_read": true,
+    "blind_review_claimed": false,
+    "incidental_metadata_display": "JSON顶层元数据提取附带显示receiving、independence_and_order等既有身份和阅读历史，超出本项最低元数据需要；九原项正文未打开，旧实读未继承，旧判断不作本项证据。执行说明历史执行记录未显示未读。",
+    "own_log_access": "真实ID仅取stdout首条事件；另在本job只读查找本人写入前失败命令以期复用，未找到可复用命令，未计文学实读。",
+    "not_accessed": [
+      "九原项正文",
+      "B065原初选正文",
+      "执行说明历史执行记录正文",
+      "2071原文",
+      "既有英文小说／英文命名先例／英版目录",
+      "通用研究源库历史或配置"
+    ],
+    "literary_evidence_basis": "本任务实际完整显示并阅读的中文上下文"
+  },
+  "decision": {
+    "disposition": "建议保留：值得提前整理的当地近名提示",
+    "factual_strength": "当地连续语境支持同指推断；无两字形直接等同句；不校字，不宣告全书永久等同",
+    "adoptable_text": "2077-P0021—0037中，王林向天运子解释自己让杀戮分身大成后回到过去、展开梦道；P0035“认出了戮墨”仍是王林对天运子所说。2078-P0003接续写“那戮默的道”。这些当地语境支持把“戮墨／戮默”作为指向王林杀戮分身的近名提示；这是同指推断，并无两字形直接等同的明文。保留原字，不定讹字、不全书替换，不由此倒填2071本体／分身分配。\n\n2079-P0070、0073—0074另明确：归来的黑衣杀戮分身（“这戮默”）抹去自身灵智、融入王林，王林体内再凝聚杀戮真身。内部备忘可明写这一后文依据；处理2077、2078文字时仍保当地披露，不提前写入抹去灵智、归融等后文事实。",
+    "minimum_use": "当地近名核对与关联检索；内部备忘可列后文依据，处理对应文字时保其当地已披露程度",
+    "purpose_hypothesis": "避免把当地对应杀戮分身的近字形无依据地割裂成两个人物。",
+    "measured_benefit": "未做消费对照，未宣称已测得质量或效率收益",
+    "revision_to_proposal": "明示2077-P0035为王林声源；分别列2078命名衔接和2079归融依据；保大成之后、可不来、自抹灵智与当地披露程度。",
+    "unresolved": [
+      "戮墨／戮默字形差异的成因",
+      "哪一种字形是否有误",
+      "全书其他各处字形是否都同指",
+      "2071本体／分身分配不在本核查范围，不由近名倒填",
+      "不补齐分身过去经历或完整轮回模型"
+    ]
+  },
+  "quotes_and_anchors": [
+    {
+      "paragraph_id": "SU-002077-P0021",
+      "quotation": "我让我的杀戮分身，在大成之后，逆转流月",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "8FA2A98901C9C8CB6D8572D50C34E3A957CD56C6D536245032978B2EA12FF2EA",
+      "interpretation_and_voice": "王林自述；大成之后是条件，分身为送回过去的主体。"
+    },
+    {
+      "paragraph_id": "SU-002077-P0022",
+      "quotation": "模仿今生，展开属于他的梦道",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "65A90B714934F24EC9612896A2C59DCA0BDA6554EDD064CE0B7F928E263ECBFC",
+      "interpretation_and_voice": "他承接杀戮分身，仍在王林的连续解释中。"
+    },
+    {
+      "paragraph_id": "SU-002077-P0023",
+      "quotation": "我给了他自主的意识，给了这分身一切自由！",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "8A20D021854C8A4AC221F35EE90C5BFBF73AB24F12D851A480A01FD1BCCFEBD5",
+      "interpretation_and_voice": "王林自述给予自主意识与自由，不改写成始终强制服从。"
+    },
+    {
+      "paragraph_id": "SU-002077-P0027",
+      "quotation": "我不知道我的这具杀戮分身，在过去的岁月都做了什么，也不知道他如今在了何处",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "9E2B185F43416703D87FFAB2F7822D7E7A11BA297F7613BBE53BA5CFCDB60E64",
+      "interpretation_and_voice": "王林明示未知，不据近名提示补全经历或当时所在。"
+    },
+    {
+      "paragraph_id": "SU-002077-P0035",
+      "quotation": "如墨智的话语，如红蝶的记忆，如你在道古荒山，认出了戮墨。",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "A81EB25CC70FD3AE0E9E3547C485EB197A573E39F05F68E46B7399C27926306C",
+      "interpretation_and_voice": "P0034—0037连续话语出自王林；你指天运子，不是旁白独立断言。"
+    },
+    {
+      "paragraph_id": "SU-002077-P0039",
+      "quotation": "不可能，这一切不可能是这样！！",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "03267D61E163B09F719B15BE99D17E54ECD9921B221FC5FE97EF63CA80BB0072",
+      "interpretation_and_voice": "保留天运子对王林解释的反驳及声源差别。"
+    },
+    {
+      "paragraph_id": "SU-002078-P0003",
+      "quotation": "王林骗过了所有人，即便是他天运子，也从未想到，一切，原来不是王林的梦，而是那戮默的道。",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "E69FD591BE3887E8B49C5ED229DAE983FBFEF2E0EB0040D77881BD2335C74583",
+      "interpretation_and_voice": "叙述承接天运子的震惊，称那戮默的道；本段未叙述归融或灵智消除。"
+    },
+    {
+      "paragraph_id": "SU-002079-P0070",
+      "quotation": "“你本可以不来。”王林看着眼前这个黑衣杀戮分身。",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "B342CFB745D875A6F1F9E0D43E71541A93E3253627E638DA7131DD5D26E7837D",
+      "interpretation_and_voice": "直接当地称黑衣男子为杀戮分身，并保留可不来的条件。"
+    },
+    {
+      "paragraph_id": "SU-002079-P0073",
+      "quotation": "黑衣男子再次看了一眼李慕婉，闭上了眼，化作了一片黑气，抹去了自身的灵智，融入到了王林的体内。",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "0AE11CA23EF16CB87AE024B3DA5B716FD1BF0C10C6487B7584F7D90F81A672B8",
+      "interpretation_and_voice": "自抹灵智、化气、融入的主体是黑衣男子，受入者为王林。"
+    },
+    {
+      "paragraph_id": "SU-002079-P0074",
+      "quotation": "王林吸收了全部的黑气，体内再次凝聚出了杀戮真身，他回头看着李慕婉，忽然明白了，为何这戮默在拥有了灵智后，依旧选择散去，选择与自己重新融合。",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "5A743A70A9C3C32F097E7338D7C41A146901535EE00877AC03986D6DD878B65F",
+      "interpretation_and_voice": "这戮默紧接回指黑衣杀戮分身；动作和王林的原因理解层次分开。"
+    },
+    {
+      "paragraph_id": "SU-002079-P0075",
+      "quotation": "“对我来说，是五百年……对他来说，是无数次的轮回……”",
+      "source_id": "critical_source",
+      "access_date": "2026-10-03",
+      "text_sha256": "37D9A98D9CF95393CB8C000A4B32D374EF56228B093AD2A22B122C08F7A4EA79",
+      "interpretation_and_voice": "承接王林看着李慕婉的当地语境，本段未另标说话者，不作全轮回年代证明。"
+    }
+  ],
+  "preservation_checks": [
+    {
+      "dimension": "主体与受事",
+      "reasoning": "2077回到过去、展开梦道的是王林所述杀戮分身；2079黑衣分身自抹灵智并融入王林，王林吸收黑气后体内再凝聚真身；不改抹去灵智的主体为王林。"
+    },
+    {
+      "dimension": "声源",
+      "reasoning": "2077解释及认出了戮墨均出自王林，天运子在对话中反驳；2078是承接天运子震惊的叙述；2079归融动作由叙述写出，原因理解落于王林视点。"
+    },
+    {
+      "dimension": "条件",
+      "reasoning": "王林说大成后施术，给予自主意识和自由；可不来及依旧选择不能删成必须受命归融。"
+    },
+    {
+      "dimension": "确认强度",
+      "reasoning": "戮默与黑衣杀戮分身的当地回指明确；戮墨与该分身的关联是连续语境推断，无直接字形等式或校勘结论。"
+    },
+    {
+      "dimension": "适用时点",
+      "reasoning": "内部研究备忘可明写2079依据；对应文字处理仍保2077、2078、2079各处披露程度，不倒灌归融或倒填2071，不把其解释成研究者禁止先读后文。"
+    },
+    {
+      "dimension": "未知",
+      "reasoning": "2077-P0027王林不知道分身过去全部所作及当时所在；不补人物、动机、轮回全史。"
+    }
+  ],
+  "reading": {
+    "python": "[historical staging]/nlp-py313/Scripts/python.exe",
+    "python_flags": [
+      "-B",
+      "-X",
+      "utf8"
+    ],
+    "existing_readonly_tool": "./scripts/research/translation-preparation/source_read.py",
+    "prepare_called": false,
+    "fullbook_text_query_calls": 0,
+    "window_cli_calls": 1,
+    "paragraph_cli_calls": 13,
+    "unique_fully_displayed_and_read_paragraphs": 116,
+    "original_characters_including_leading_spaces": 5890,
+    "required_core": {
+      "paragraphs": 24,
+      "characters": 1203,
+      "ranges": [
+        "SU-002077-P0021—0037",
+        "SU-002078-P0003",
+        "SU-002079-P0070—0075"
+      ]
+    },
+    "additional_context": {
+      "paragraphs": 92,
+      "characters": 4687,
+      "ranges": [
+        "SU-002077-P0001—0020",
+        "SU-002077-P0038—0043",
+        "SU-002078-P0001—0002",
+        "SU-002078-P0004—0060",
+        "SU-002079-P0066—0069",
+        "SU-002079-P0076—0078"
+      ],
+      "reason": "采用2077、2078整源及2079当地段落显示确认声源、承接和归融上下文；其余已显示正文如实计量，不称每段都是必要结论证据。"
+    },
+    "display_records": [
+      {
+        "tool_chunk": "2ae0be",
+        "command": [
+          "[historical staging]/nlp-py313/Scripts/python.exe",
+          "-B",
+          "-X",
+          "utf8",
+          "./scripts/research/translation-preparation/source_read.py",
+          "--window",
+          "2077",
+          "2078"
+        ],
+        "paragraphs": 103,
+        "characters": 5367,
+        "complete_display": true,
+        "truncated": false,
+        "ranges": [
+          "SU-002077-P0001—0043",
+          "SU-002078-P0001—0060"
+        ]
+      },
+      {
+        "tool_chunk": "a14d0f",
+        "commands": [
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0066"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0067"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0068"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0069"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0070"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0071"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0072"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0073"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0074"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0075"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0076"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0077"
+          ],
+          [
+            "[historical staging]/nlp-py313/Scripts/python.exe",
+            "-B",
+            "-X",
+            "utf8",
+            "./scripts/research/translation-preparation/source_read.py",
+            "--paragraph",
+            "SU-002079-P0078"
+          ]
+        ],
+        "paragraphs": 13,
+        "characters": 523,
+        "complete_display": true,
+        "truncated": false,
+        "range": "SU-002079-P0066—0078"
+      }
+    ],
+    "verification_reload": "重取原已显示116段用于绑定与嵌入JSON，不增加实读段数；哈希或splitlines全文件载入不计全书实读。",
+    "complete_displayed_source_text": [
+      {
+        "paragraph_id": "SU-002077-P0001",
+        "unit_id": "SU-002077",
+        "ordinal": 1,
+        "source_line": 126787,
+        "snapshot_line": 126788,
+        "char_start": 6957679,
+        "text": "　　“我本迟疑这一切，直至在始古祖庙内，当我第二次去看到了那飘着七彩雪花的山峰上，那抱着尸体的身影时，我的内心，有了不妙的同时，也升起了一个疯狂的念头！”王林没有去看那天运子，而是望着其后那座桥，缓缓说道。",
+        "text_sha256": "FDB9633F5FE8886EEC81D9EF012AF05933B9E0CB81A5BB4029959B14CDA7A353"
+      },
+      {
+        "paragraph_id": "SU-002077-P0002",
+        "unit_id": "SU-002077",
+        "ordinal": 2,
+        "source_line": 126788,
+        "snapshot_line": 126789,
+        "char_start": 6957784,
+        "text": "　　“我害怕那一幕是真，害怕复活婉儿失败，我害怕这一切真的是我在某一世，相识了婉儿，可却用尽全力也没有将她复活，直至让自己沉浸在梦道中，想要在改变轮回，梦想成真！",
+        "text_sha256": "79766D8CD1C5E2EB5E67ACD7641D80B981C0943F2E5B46328C9ED7F00CB1F3F6"
+      },
+      {
+        "paragraph_id": "SU-002077-P0003",
+        "unit_id": "SU-002077",
+        "ordinal": 3,
+        "source_line": 126789,
+        "snapshot_line": 126790,
+        "char_start": 6957867,
+        "text": "　　只是，真的是前世么……我不这么认为！我害怕这一切成为真相，所以，我要去验证，要去改变！”王林双眼一闪，露出明亮之芒。",
+        "text_sha256": "1045AE87D8A29AB22251000CE3C19D55CCAC3244BFD3FD43C860D6076E66C289"
+      },
+      {
+        "paragraph_id": "SU-002077-P0004",
+        "unit_id": "SU-002077",
+        "ordinal": 4,
+        "source_line": 126790,
+        "snapshot_line": 126791,
+        "char_start": 6957929,
+        "text": "　　“我当年在天逆珠子内，曾听到那里面有一个声音，这声音在不断地告诉我，缺了一个……缺了一个……",
+        "text_sha256": "D99BF2D69C715A17DE9158C4B275209DD3D45B12F520204BA911B83E7B9500D9"
+      },
+      {
+        "paragraph_id": "SU-002077-P0005",
+        "unit_id": "SU-002077",
+        "ordinal": 5,
+        "source_line": 126791,
+        "snapshot_line": 126792,
+        "char_start": 6957979,
+        "text": "　　我始终不解，到底缺了一个什么……",
+        "text_sha256": "C2701E02F39EE04AB74D695BA98C5584DCAF8CB1E47C6E0AB0F189D0E499B462"
+      },
+      {
+        "paragraph_id": "SU-002077-P0006",
+        "unit_id": "SU-002077",
+        "ordinal": 6,
+        "source_line": 126792,
+        "snapshot_line": 126793,
+        "char_start": 6957999,
+        "text": "　　我在洞府界，曾看到一幕虚幻，看到仙帝白凡指天癫狂，后来我知道，他应是无意中看到了自己存在的世界，竟是一座洞府，故而他接受不了，疯癫了。",
+        "text_sha256": "1CFA5F72E92CE4C2A54A874D2AFD03574002BA20F79E1ED1AA23BFB0FB98AAA3"
+      },
+      {
+        "paragraph_id": "SU-002077-P0007",
+        "unit_id": "SU-002077",
+        "ordinal": 7,
+        "source_line": 126793,
+        "snapshot_line": 126794,
+        "char_start": 6958070,
+        "text": "　　如散灵上人一样，只是他没有散灵的勇气与毅力。",
+        "text_sha256": "01E2D1968F00C96983EFB57EA36ED92FF4CEC26138BAC3AB2F80495040F9FAF9"
+      },
+      {
+        "paragraph_id": "SU-002077-P0008",
+        "unit_id": "SU-002077",
+        "ordinal": 8,
+        "source_line": 126794,
+        "snapshot_line": 126795,
+        "char_start": 6958096,
+        "text": "　　这一幕，给我了启发，也给了我更深的害怕。",
+        "text_sha256": "1E8F8A85D4BBD232F9BCF7A09FEFEC00AD6002D71A9144A99FDE3832D7D0CB74"
+      },
+      {
+        "paragraph_id": "SU-002077-P0009",
+        "unit_id": "SU-002077",
+        "ordinal": 9,
+        "source_line": 126795,
+        "snapshot_line": 126796,
+        "char_start": 6958120,
+        "text": "　　还有在那洞府界，我冲击第三步时，出现的万古空门……还有那门后的声音，这声音，在后来我感受出，与那天逆珠子内，说出了缺了一个之音，很相似。",
+        "text_sha256": "B9A435708F8A5B1492826396DCA1207C1C31A476057D041D44B8DA9509549BDC"
+      },
+      {
+        "paragraph_id": "SU-002077-P0010",
+        "unit_id": "SU-002077",
+        "ordinal": 10,
+        "source_line": 126796,
+        "snapshot_line": 126797,
+        "char_start": 6958192,
+        "text": "　　直至我展开了那疯狂的念头，直至我在洞府界看到了吉穷死后的头颅，那头颅上留着一道神念。”王林话语间，右手抬起虚空一抓，立刻在其手中出现了那吉穷的头骨。",
+        "text_sha256": "6D675A6F892EE1BAF71E37E8A3449D66A3489BC25FD7273DBD8BFFC4BC319696"
+      },
+      {
+        "paragraph_id": "SU-002077-P0011",
+        "unit_id": "SU-002077",
+        "ordinal": 11,
+        "source_line": 126797,
+        "snapshot_line": 126798,
+        "char_start": 6958270,
+        "text": "　　头骨上，有印记符文一闪一闪，散发出冷冽的幽光与一股杀戮的气息。",
+        "text_sha256": "C9634A1D21D45AB25761963019A097D27733C7AFFEE19CC5F5F35A11E3CDD65D"
+      },
+      {
+        "paragraph_id": "SU-002077-P0012",
+        "unit_id": "SU-002077",
+        "ordinal": 12,
+        "source_line": 126798,
+        "snapshot_line": 126799,
+        "char_start": 6958305,
+        "text": "　　“一切，我有了答案！”王林看着手中的头骨，目中露出了复杂。",
+        "text_sha256": "9B6F97BA31B3C8B28F85250AE9ACD3816F04388CA0A7899CF445594C95DCD772"
+      },
+      {
+        "paragraph_id": "SU-002077-P0013",
+        "unit_id": "SU-002077",
+        "ordinal": 13,
+        "source_line": 126799,
+        "snapshot_line": 126800,
+        "char_start": 6958338,
+        "text": "　　“天逆珠子内，那缺少的一个，就是你！你不是所谓的守护者，而是这定界罗盘的器灵！”王林猛的抬头，目光炯炯，他的目光，让那天运子身子轻颤起来。",
+        "text_sha256": "B8B62E6354E316A13E6CAFF54B76F0D309D6BE73D0B9494F9C7D3C36D1BF9A1A"
+      },
+      {
+        "paragraph_id": "SU-002077-P0014",
+        "unit_id": "SU-002077",
+        "ordinal": 14,
+        "source_line": 126800,
+        "snapshot_line": 126801,
+        "char_start": 6958411,
+        "text": "　　“原本，我对于复活婉儿的方法，很模糊，甚至我不知道该怎么才能去让其复活，直至在道古荒山上，你的出现。",
+        "text_sha256": "716476C65595FFA53130695E905A2BA129E037148D3B42AD51402D515989F970"
+      },
+      {
+        "paragraph_id": "SU-002077-P0015",
+        "unit_id": "SU-002077",
+        "ordinal": 15,
+        "source_line": 126801,
+        "snapshot_line": 126802,
+        "char_start": 6958465,
+        "text": "　　你所说的那些话语，被我记在了心中，随着此后我的经历，直至在始古祖庙内我看到了那凄吼的身影，我终于想到了一个方法！",
+        "text_sha256": "A94917778F21CD373CBBA0AA6BE9DDFB52CA9702330F1422E45424E4CBE0E385"
+      },
+      {
+        "paragraph_id": "SU-002077-P0016",
+        "unit_id": "SU-002077",
+        "ordinal": 16,
+        "source_line": 126802,
+        "snapshot_line": 126803,
+        "char_start": 6958525,
+        "text": "　　在我这个念头与方法施行之时，我也一直迟疑，我的存在，到底是真实的，还是一场梦，这仙罡大陆，又到底是否真实存在。",
+        "text_sha256": "E71CF6496F3CC3AB0C00BC44578ACD12A6ACF9A69DF7FF85C709AD1C3C309A07"
+      },
+      {
+        "paragraph_id": "SU-002077-P0017",
+        "unit_id": "SU-002077",
+        "ordinal": 17,
+        "source_line": 126803,
+        "snapshot_line": 126804,
+        "char_start": 6958584,
+        "text": "　　直至我看到了这个头骨……”王林喃喃。",
+        "text_sha256": "F549947E1B76A8BBE53885298530226D037F0E6CB07FBDB92BF3EA5343B7CF06"
+      },
+      {
+        "paragraph_id": "SU-002077-P0018",
+        "unit_id": "SU-002077",
+        "ordinal": 18,
+        "source_line": 126804,
+        "snapshot_line": 126805,
+        "char_start": 6958606,
+        "text": "　　“你……你想到了什么方法……”天运子那庞大的身躯，此刻黑气不断地翻滚，他看着如此平静的王林，听着其冷静的话语，内心被一股恐惧弥漫。",
+        "text_sha256": "68D87D755875AD660B894646E9D601F321BE5185BE30E61E6EB9694420CD43A8"
+      },
+      {
+        "paragraph_id": "SU-002077-P0019",
+        "unit_id": "SU-002077",
+        "ordinal": 19,
+        "source_line": 126805,
+        "snapshot_line": 126806,
+        "char_start": 6958675,
+        "text": "　　他发现，自己所了解的一切，竟与如今出现了极大地差异，这让他对于往里所说的那疯狂的念头与方法，有了一种大祸临头之感。",
+        "text_sha256": "68106C336F420D73BCC1B29791804D55D86E88FBC4785ADB9523DCBE49455C67"
+      },
+      {
+        "paragraph_id": "SU-002077-P0020",
+        "unit_id": "SU-002077",
+        "ordinal": 20,
+        "source_line": 126806,
+        "snapshot_line": 126807,
+        "char_start": 6958736,
+        "text": "　　王林看着天运子，神色如常。",
+        "text_sha256": "911F743E2895D0ABDBB495CC65B1F36B3CAFA51D50660EE5208B2EE6136972B9"
+      },
+      {
+        "paragraph_id": "SU-002077-P0021",
+        "unit_id": "SU-002077",
+        "ordinal": 21,
+        "source_line": 126807,
+        "snapshot_line": 126808,
+        "char_start": 6958753,
+        "text": "　　“我的方法很简单，我会流月之术，你知道的……我让我的杀戮分身，在大成之后，逆转流月，用我所用的修为之力，如逆转岁月一般，将杀戮分身，送回过去！",
+        "text_sha256": "8FA2A98901C9C8CB6D8572D50C34E3A957CD56C6D536245032978B2EA12FF2EA"
+      },
+      {
+        "paragraph_id": "SU-002077-P0022",
+        "unit_id": "SU-002077",
+        "ordinal": 22,
+        "source_line": 126808,
+        "snapshot_line": 126809,
+        "char_start": 6958828,
+        "text": "　　将他送到无数万年前，模仿今生，展开属于他的梦道，在那过去的岁月里，去推衍与进行，我今生所发生的一切事情！",
+        "text_sha256": "65A90B714934F24EC9612896A2C59DCA0BDA6554EDD064CE0B7F928E263ECBFC"
+      },
+      {
+        "paragraph_id": "SU-002077-P0023",
+        "unit_id": "SU-002077",
+        "ordinal": 23,
+        "source_line": 126809,
+        "snapshot_line": 126810,
+        "char_start": 6958884,
+        "text": "　　我给了他自主的意识，给了这分身一切自由！",
+        "text_sha256": "8A20D021854C8A4AC221F35EE90C5BFBF73AB24F12D851A480A01FD1BCCFEBD5"
+      },
+      {
+        "paragraph_id": "SU-002077-P0024",
+        "unit_id": "SU-002077",
+        "ordinal": 24,
+        "source_line": 126810,
+        "snapshot_line": 126811,
+        "char_start": 6958908,
+        "text": "　　在这么做了后，我忽然发现，一切都清晰了，前世么，你所说的前世，是我亲自送去的杀戮分身，你所说的这仙罡大陆是虚幻的，现在，我可以告诉你，仙罡大陆，不是一场梦，不是一场虚幻！",
+        "text_sha256": "F0F7AC5F64BC37D1FEC2274798468B0032782D01BD14BE92444EB7E823F6D957"
+      },
+      {
+        "paragraph_id": "SU-002077-P0025",
+        "unit_id": "SU-002077",
+        "ordinal": 25,
+        "source_line": 126811,
+        "snapshot_line": 126812,
+        "char_start": 6958997,
+        "text": "　　我王林，不是转世，我出生在朱雀星，走到如今，我，就是我！",
+        "text_sha256": "E95CF46D8D00F8BFB8EFC601060777B6CB9C65FD3E68168A16153312BAD06BA0"
+      },
+      {
+        "paragraph_id": "SU-002077-P0026",
+        "unit_id": "SU-002077",
+        "ordinal": 26,
+        "source_line": 126812,
+        "snapshot_line": 126813,
+        "char_start": 6959029,
+        "text": "　　你之所以会这么认为，甚至有一些人也如此认为，正是因为我的杀戮真身，在过去的岁月中，成功的改变了一些什么。",
+        "text_sha256": "4912728B97EDA34665A0A4C301B4E5F2E3F023B2B6A23450A58C9980D3B9B2DC"
+      },
+      {
+        "paragraph_id": "SU-002077-P0027",
+        "unit_id": "SU-002077",
+        "ordinal": 27,
+        "source_line": 126813,
+        "snapshot_line": 126814,
+        "char_start": 6959085,
+        "text": "　　我不知道我的这具杀戮分身，在过去的岁月都做了什么，也不知道他如今在了何处，但当我看到这吉穷的头骨时，我在那上面看到了他的杀戮神识，看到了他按照我当年的要求，留给我的一个让李慕婉苏醒的方法！",
+        "text_sha256": "9E2B185F43416703D87FFAB2F7822D7E7A11BA297F7613BBE53BA5CFCDB60E64"
+      },
+      {
+        "paragraph_id": "SU-002077-P0028",
+        "unit_id": "SU-002077",
+        "ordinal": 28,
+        "source_line": 126814,
+        "snapshot_line": 126815,
+        "char_start": 6959183,
+        "text": "　　那神识内，清晰的告诉了我，杀戮分身在过去的岁月里，逆转了天地，借来了一个罗盘，这个罗盘，是复活婉儿的关键。",
+        "text_sha256": "332A755F904D3B7155C234961166DAED37257BF7B991090703EAB3BB8D02E489"
+      },
+      {
+        "paragraph_id": "SU-002077-P0029",
+        "unit_id": "SU-002077",
+        "ordinal": 29,
+        "source_line": 126815,
+        "snapshot_line": 126816,
+        "char_start": 6959240,
+        "text": "　　他把那罗盘放在这仙罡大陆上，曾数次的进入其内，但每一次踏入，都会很快消散。",
+        "text_sha256": "5EC443005623522A69519C3E97DBEFCB39786311D47016410EDB4EB7FFC55ACA"
+      },
+      {
+        "paragraph_id": "SU-002077-P0030",
+        "unit_id": "SU-002077",
+        "ordinal": 30,
+        "source_line": 126816,
+        "snapshot_line": 126817,
+        "char_start": 6959281,
+        "text": "　　直至他最后一次如轮回般再次来到这太古神境，他在消散前，完成了我给予他的意志，轰开了此盘，让此盘不完整的同时，也释放出了这定界罗盘的器灵！",
+        "text_sha256": "53E785B70622E256B5DE241DB26182FFE8D6C095E9D75A40EA9DDB1FE9A44F73"
+      },
+      {
+        "paragraph_id": "SU-002077-P0031",
+        "unit_id": "SU-002077",
+        "ordinal": 31,
+        "source_line": 126817,
+        "snapshot_line": 126818,
+        "char_start": 6959353,
+        "text": "　　也就是你了。”王林看着天运子，对方在听到这一切后，身子剧烈的颤抖，眼中露出无法置信之色，更蕴含了难以形容的恐惧。",
+        "text_sha256": "8457BBE1448AAF1D2B4952FE1BFF2D0202E5C94E747E034CD65B97D20550649B"
+      },
+      {
+        "paragraph_id": "SU-002077-P0032",
+        "unit_id": "SU-002077",
+        "ordinal": 32,
+        "source_line": 126818,
+        "snapshot_line": 126819,
+        "char_start": 6959413,
+        "text": "　　“不可能，这不可能！！”",
+        "text_sha256": "A9AC28930B44DD4EAB45DCE6B3E88B525454CAA5FC3FC53F4ED3E94E0F91FD54"
+      },
+      {
+        "paragraph_id": "SU-002077-P0033",
+        "unit_id": "SU-002077",
+        "ordinal": 33,
+        "source_line": 126819,
+        "snapshot_line": 126820,
+        "char_start": 6959429,
+        "text": "　　“这就是我的方法了，把你释放出来，以你身为定界罗盘的此界本源，来复活我的妻子。”",
+        "text_sha256": "64A9C0A882206BD5A6230A6895053996C2130245F9EE15517873466D7AB2D78A"
+      },
+      {
+        "paragraph_id": "SU-002077-P0034",
+        "unit_id": "SU-002077",
+        "ordinal": 34,
+        "source_line": 126820,
+        "snapshot_line": 126821,
+        "char_start": 6959473,
+        "text": "　　“轮回就在那里，你参悟透彻，它便是因你意而动，你参悟不出，就说它是前生转世。它是一个圆圈，它本就存在，你能看到，能感受到。",
+        "text_sha256": "2BAA0A554258651BC481B291955E53D98EBA94DB245344B191212ED3E577DB8A"
+      },
+      {
+        "paragraph_id": "SU-002077-P0035",
+        "unit_id": "SU-002077",
+        "ordinal": 35,
+        "source_line": 126821,
+        "snapshot_line": 126822,
+        "char_start": 6959538,
+        "text": "　　如墨智的话语，如红蝶的记忆，如你在道古荒山，认出了戮墨。",
+        "text_sha256": "A81EB25CC70FD3AE0E9E3547C485EB197A573E39F05F68E46B7399C27926306C"
+      },
+      {
+        "paragraph_id": "SU-002077-P0036",
+        "unit_id": "SU-002077",
+        "ordinal": 36,
+        "source_line": 126822,
+        "snapshot_line": 126823,
+        "char_start": 6959570,
+        "text": "　　古祖与仙祖，他们参悟不透轮回，以为这一切是虚幻的，是虚假的，他们问道而亡……这就是轮回……",
+        "text_sha256": "4327E9AE62CE6C927D2730688C2F3BE54D08FB6B5EE67E4CBB739994745F11A2"
+      },
+      {
+        "paragraph_id": "SU-002077-P0037",
+        "unit_id": "SU-002077",
+        "ordinal": 37,
+        "source_line": 126823,
+        "snapshot_line": 126824,
+        "char_start": 6959619,
+        "text": "　　参悟透了，就是一个圆圈罢了，可以随意的走去，随意的选择一个点，信手捏来。”王林摇头，平静的看着天运子。",
+        "text_sha256": "9A0AA17BBD5AB865C5064F246A2D304EDEEB42985CC3CD9ABCAF997FC9B5D100"
+      },
+      {
+        "paragraph_id": "SU-002077-P0038",
+        "unit_id": "SU-002077",
+        "ordinal": 38,
+        "source_line": 126824,
+        "snapshot_line": 126825,
+        "char_start": 6959674,
+        "text": "　　“你在算计我，却不知，这一切，在结尾的时候，是我在算计你……如灯火阑珊处的蓦然回首。”",
+        "text_sha256": "7F9DCA0A2EF3D9762558ABE2AF0A963F597E3A9D4C6B91DE0A4045D09F083D26"
+      },
+      {
+        "paragraph_id": "SU-002077-P0039",
+        "unit_id": "SU-002077",
+        "ordinal": 39,
+        "source_line": 126825,
+        "snapshot_line": 126826,
+        "char_start": 6959721,
+        "text": "　　“不可能，这一切不可能是这样！！我亲眼看到你在前世的一幕幕，我亲眼看到你借来我所在的罗盘，亲眼看到你带着罗盘沉入梦道！！",
+        "text_sha256": "03267D61E163B09F719B15BE99D17E54ECD9921B221FC5FE97EF63CA80BB0072"
+      },
+      {
+        "paragraph_id": "SU-002077-P0040",
+        "unit_id": "SU-002077",
+        "ordinal": 40,
+        "source_line": 126826,
+        "snapshot_line": 126827,
+        "char_start": 6959785,
+        "text": "　　我更是亲眼看到你在一次次的轮回转世中走到了这一步，走入罗盘内消散！！！”天运子好似疯癫，他算计了一辈子，但依旧还是在这最后的关头，算错了。",
+        "text_sha256": "4254C54B873100020DD42185A8B8731A6EBDC23C0D627968D019B25C5BBBF746"
+      },
+      {
+        "paragraph_id": "SU-002077-P0041",
+        "unit_id": "SU-002077",
+        "ordinal": 41,
+        "source_line": 126827,
+        "snapshot_line": 126828,
+        "char_start": 6959858,
+        "text": "　　他从当年罗盘被轰开释放出来后，本以为这是一场意外，却没想到，这一切，是眼前这个王林的计划。",
+        "text_sha256": "699145E8A2BF0DAF931CF0A854EEEF40D07B478DDF45273AD0798C509C04485C"
+      },
+      {
+        "paragraph_id": "SU-002077-P0042",
+        "unit_id": "SU-002077",
+        "ordinal": 42,
+        "source_line": 126828,
+        "snapshot_line": 126829,
+        "char_start": 6959907,
+        "text": "　　“不可能，我不信！！”天运子凄吼，其庞大的身躯化作了一团遮盖天空的黑雾，狰狞的直奔王林而去，似要将其吞噬！",
+        "text_sha256": "5D5B39F799A2C46863DAF2EDA150A385A18C570F2021889F197FB3227092040F"
+      },
+      {
+        "paragraph_id": "SU-002077-P0043",
+        "unit_id": "SU-002077",
+        "ordinal": 43,
+        "source_line": 126829,
+        "snapshot_line": 126830,
+        "char_start": 6959964,
+        "text": "　　“亲眼看到的，不一定是真……因为你看不到轮回，它就在那里，你懂便是懂，不懂，永远也不会明白。”王林摇头。",
+        "text_sha256": "0A82DA7040C25C3D7451D275657618F4D54E93EAAEAEA4E32F487B8CC45390AE"
+      },
+      {
+        "paragraph_id": "SU-002078-P0001",
+        "unit_id": "SU-002078",
+        "ordinal": 1,
+        "source_line": 126833,
+        "snapshot_line": 126834,
+        "char_start": 6960039,
+        "text": "　　天运子的声音在这太古神境内回荡，从这飘着七彩雪花的山峰中向着八方散去，其庞大的身子，此刻化作滔天黑雾，带着其不甘，带着其疯狂，直奔王林而来。",
+        "text_sha256": "9DF76FE2B5A59C8EDE6F2F17623AFC1B13A9458357CA78C7C07A0FDECB67F3BF"
+      },
+      {
+        "paragraph_id": "SU-002078-P0002",
+        "unit_id": "SU-002078",
+        "ordinal": 2,
+        "source_line": 126834,
+        "snapshot_line": 126835,
+        "char_start": 6960113,
+        "text": "　　他不甘心，他等待了那么长的时间，等待了一次次的轮回，终于等到了这一天，可是却没想到，一切竟是这样。",
+        "text_sha256": "200345B7AB9168A0A368C7487D3D2D189C143A3475B396388B9C813C40CC525F"
+      },
+      {
+        "paragraph_id": "SU-002078-P0003",
+        "unit_id": "SU-002078",
+        "ordinal": 3,
+        "source_line": 126835,
+        "snapshot_line": 126836,
+        "char_start": 6960166,
+        "text": "　　王林骗过了所有人，即便是他天运子，也从未想到，一切，原来不是王林的梦，而是那戮默的道。",
+        "text_sha256": "E69FD591BE3887E8B49C5ED229DAE983FBFEF2E0EB0040D77881BD2335C74583"
+      },
+      {
+        "paragraph_id": "SU-002078-P0004",
+        "unit_id": "SU-002078",
+        "ordinal": 4,
+        "source_line": 126836,
+        "snapshot_line": 126837,
+        "char_start": 6960213,
+        "text": "　　天运子，此刻内心充满了一种荒诞的感觉，这种感觉足以让他发狂，他身为这定界罗盘的器灵，曾经在这定界罗盘中亲眼看到了王林一次次的轮回来到这里，一次次的消散。",
+        "text_sha256": "72B9733B8D40118CB1C488A23C41C3C20155B4104A2EB82C17CA1FD242DA2745"
+      },
+      {
+        "paragraph_id": "SU-002078-P0005",
+        "unit_id": "SU-002078",
+        "ordinal": 5,
+        "source_line": 126837,
+        "snapshot_line": 126838,
+        "char_start": 6960293,
+        "text": "　　直至那最后一次，他亲眼看到王林轰开了这罗盘，在其消散后，他天运子，从这罗盘内走出，在走出的那一刹那，他狂喜的仰天大笑。",
+        "text_sha256": "E06C1C093C94A91B2796C9574A04B993D6D3F9911F73FAD330BEA6FD3A3E7476"
+      },
+      {
+        "paragraph_id": "SU-002078-P0006",
+        "unit_id": "SU-002078",
+        "ordinal": 6,
+        "source_line": 126838,
+        "snapshot_line": 126839,
+        "char_start": 6960356,
+        "text": "　　他不知道自己的来历，在他的记忆中，他在无数岁月前，第一次苏醒时，就成为了定界罗盘的器灵。",
+        "text_sha256": "0F2232502E77450BC2C59FF575062D5E8339DB626069168B4C6B6554C52223DC"
+      },
+      {
+        "paragraph_id": "SU-002078-P0007",
+        "unit_id": "SU-002078",
+        "ordinal": 7,
+        "source_line": 126839,
+        "snapshot_line": 126840,
+        "char_start": 6960404,
+        "text": "　　他也不知道这定界罗盘是谁创造出来，没有记忆的他，在此盘内茫然了很久很久，直至看到了王林借此盘借来，看到了王林在那轮回中一次次的消散，直至他被释放出来。",
+        "text_sha256": "0247D60ED0D601DE02BBC91AA6F1050E39A21210DC4FF04135CD60536F99F30E"
+      },
+      {
+        "paragraph_id": "SU-002078-P0008",
+        "unit_id": "SU-002078",
+        "ordinal": 8,
+        "source_line": 126840,
+        "snapshot_line": 126841,
+        "char_start": 6960483,
+        "text": "　　在放出的一瞬，他被一种说不出的喜悦充斥了全身，他觉得自己即将要获得了自由，他不愿意在那罗盘内如囚禁一般继续存在下去。",
+        "text_sha256": "372580C09E35EC316962A7B346FBFBA7CC6277E340ED0AEBFAB7FC2C077B49B1"
+      },
+      {
+        "paragraph_id": "SU-002078-P0009",
+        "unit_id": "SU-002078",
+        "ordinal": 9,
+        "source_line": 126841,
+        "snapshot_line": 126842,
+        "char_start": 6960545,
+        "text": "　　所以，他想要夺舍，他要夺舍王林！",
+        "text_sha256": "16B302894902056BC7CD48FB7675490ABCC42429C3B2B6B1C553F03264E31677"
+      },
+      {
+        "paragraph_id": "SU-002078-P0010",
+        "unit_id": "SU-002078",
+        "ordinal": 10,
+        "source_line": 126842,
+        "snapshot_line": 126843,
+        "char_start": 6960565,
+        "text": "　　在他看来，这仙罡大陆一切众生都是虚假的，唯有王林是真实的，有真实的身躯，所以，他要夺舍，且在他分析，一旦自己夺舍成功，具备了王林的肉身，他将会完整的成为踏天境之修，到了那个时候，他就可以真正的自由。",
+        "text_sha256": "A93683EE84ABFCF2D73CBCFA3F50F9D301E2B437068B497946972C578619A354"
+      },
+      {
+        "paragraph_id": "SU-002078-P0011",
+        "unit_id": "SU-002078",
+        "ordinal": 11,
+        "source_line": 126843,
+        "snapshot_line": 126844,
+        "char_start": 6960668,
+        "text": "　　再也不用被困在这罗盘内成为器灵，虽然有时候，他觉得，自己除了是器灵外，似也还是此盘的守护者。",
+        "text_sha256": "31169BA48E45F4DE0D877FE555D399261E5B24394D8C425A04182F694DDAF212"
+      },
+      {
+        "paragraph_id": "SU-002078-P0012",
+        "unit_id": "SU-002078",
+        "ordinal": 12,
+        "source_line": 126844,
+        "snapshot_line": 126845,
+        "char_start": 6960718,
+        "text": "　　但无论如何，他所做的一切，都是为了自由！",
+        "text_sha256": "B9B7DCA43F88D8A0C7388593F90E22E8918077DEF5E79DE5FA8DBE428600B77F"
+      },
+      {
+        "paragraph_id": "SU-002078-P0013",
+        "unit_id": "SU-002078",
+        "ordinal": 13,
+        "source_line": 126845,
+        "snapshot_line": 126846,
+        "char_start": 6960742,
+        "text": "　　他甚至已经想好了，一旦自己获得了自由，一旦自己成功的夺舍，他要去寻找自己的来临，寻找到底是谁，让自己成为了这器灵。",
+        "text_sha256": "8C87D9F525A6F97E1ED95A832D1F86B6B323592987D98FE0225DE7C17F3C2EBA"
+      },
+      {
+        "paragraph_id": "SU-002078-P0014",
+        "unit_id": "SU-002078",
+        "ordinal": 14,
+        "source_line": 126846,
+        "snapshot_line": 126847,
+        "char_start": 6960803,
+        "text": "　　甚至在他看去，夺舍成功后，这定界罗盘也会成为他的至强法宝，此物，他身为器灵，比任何人都知晓其强大。",
+        "text_sha256": "BF97102743576E3B3265C0C232178407AF0B089A3B12B9BA84E113B424EFA8DE"
+      },
+      {
+        "paragraph_id": "SU-002078-P0015",
+        "unit_id": "SU-002078",
+        "ordinal": 15,
+        "source_line": 126847,
+        "snapshot_line": 126848,
+        "char_start": 6960856,
+        "text": "　　且此物除了其强大外，最重要的一个作用，就是可以让人离开逆尘界！",
+        "text_sha256": "A08348730D96F9EDBB8114FB995B0E286BDE6031FF047C037219F129A08CDDFC"
+      },
+      {
+        "paragraph_id": "SU-002078-P0016",
+        "unit_id": "SU-002078",
+        "ordinal": 16,
+        "source_line": 126848,
+        "snapshot_line": 126849,
+        "char_start": 6960891,
+        "text": "　　至于这定界罗盘的来历，他也曾想过，只是一片模糊，没有记忆。他不知道此物是谁创造出来，如不知道自己为何会在里面一样。",
+        "text_sha256": "AAB854251155B61E3C390DD1391F1C3B766EA2E97E2A61E3CB82E2651E023CD9"
+      },
+      {
+        "paragraph_id": "SU-002078-P0017",
+        "unit_id": "SU-002078",
+        "ordinal": 17,
+        "source_line": 126849,
+        "snapshot_line": 126850,
+        "char_start": 6960952,
+        "text": "　　他只知道，这一切，在自己成功的自由后，一定要去寻找一个答案。",
+        "text_sha256": "C7730A40F3E00D89952E2868EDD94B6E259A193424672C0789F579B85887073E"
+      },
+      {
+        "paragraph_id": "SU-002078-P0018",
+        "unit_id": "SU-002078",
+        "ordinal": 18,
+        "source_line": 126850,
+        "snapshot_line": 126851,
+        "char_start": 6960986,
+        "text": "　　可此刻，他的种种打算，却是在王林那一番话语中，完全崩溃，他没有了希望，只剩下了绝望与愤怒，还有恐惧与不甘。",
+        "text_sha256": "8F721793FF98F2313D69AA6187120C1ABB707EE61ADFB00852F2F8E935741867"
+      },
+      {
+        "paragraph_id": "SU-002078-P0019",
+        "unit_id": "SU-002078",
+        "ordinal": 19,
+        "source_line": 126851,
+        "snapshot_line": 126852,
+        "char_start": 6961043,
+        "text": "　　他疯狂的冲向王林，那滔天的黑雾发出尖锐的呼啸，在临近王林的一刹那，他看到了王林脸上，露出了淡淡的微笑。",
+        "text_sha256": "465A8FF613947F0BC7DA22A27DDE846981A8B79D0641A5E82C11E61432804976"
+      },
+      {
+        "paragraph_id": "SU-002078-P0020",
+        "unit_id": "SU-002078",
+        "ordinal": 20,
+        "source_line": 126852,
+        "snapshot_line": 126853,
+        "char_start": 6961098,
+        "text": "　　王林抬起了右手，看着笼罩在前方扑来的黑雾，轻轻一挥。",
+        "text_sha256": "00751C211803C5208C6B08438941117D13598A3E0C1A6F6D504A5DA48477DEBC"
+      },
+      {
+        "paragraph_id": "SU-002078-P0021",
+        "unit_id": "SU-002078",
+        "ordinal": 21,
+        "source_line": 126853,
+        "snapshot_line": 126854,
+        "char_start": 6961128,
+        "text": "　　“当我掌握了轮回时，我已然踏天。”王林平静开口，挥手间，却见那滔天的黑雾在其面前立刻发出磁磁的声音，以肉眼可见的速度大范围的消散。",
+        "text_sha256": "0D6433635380B90FF79838D2B0A32E349C3B5BBFC405C80187CEE488F53E4C15"
+      },
+      {
+        "paragraph_id": "SU-002078-P0022",
+        "unit_id": "SU-002078",
+        "ordinal": 22,
+        "source_line": 126854,
+        "snapshot_line": 126855,
+        "char_start": 6961197,
+        "text": "　　“我不甘心！！王林，我不甘心啊！！！”天运子凄厉的惨叫，那消散中的雾气翻滚，最终凝聚出了一个硕大的头颅，此头颅的样子，与天运子迥然，他相貌堂堂，看起来是一个中年男子，在他的眉心中，有一个五角星图案闪烁，隐隐的，似在那五角星图案内，有一只鹤的虚影挣扎。",
+        "text_sha256": "46BBBE762E5230E8FAF9B9B55AE50A17C5BA7F00CFF77BBF0B7354068C427C3E"
+      },
+      {
+        "paragraph_id": "SU-002078-P0023",
+        "unit_id": "SU-002078",
+        "ordinal": 23,
+        "source_line": 126855,
+        "snapshot_line": 126856,
+        "char_start": 6961326,
+        "text": "　　这一切只是刹那就散去，那中年男子的头骨散开，卷动了此刻残存的所有黑色雾气，于瞬息间，化作了一只巨大的黑鹤。",
+        "text_sha256": "B3F4142CB227ABD89D4F61DE72EE006BCF749F528DC537DB0D4E1C7C889B395E"
+      },
+      {
+        "paragraph_id": "SU-002078-P0024",
+        "unit_id": "SU-002078",
+        "ordinal": 24,
+        "source_line": 126856,
+        "snapshot_line": 126857,
+        "char_start": 6961383,
+        "text": "　　那黑鹤仰天凄嘶，直奔王林再次冲来！",
+        "text_sha256": "320D8366EF92D6B7FC47C7F6689F4E61A9698A65ECE301A9823618CFB836F18D"
+      },
+      {
+        "paragraph_id": "SU-002078-P0025",
+        "unit_id": "SU-002078",
+        "ordinal": 25,
+        "source_line": 126857,
+        "snapshot_line": 126858,
+        "char_start": 6961404,
+        "text": "　　在其临近的一瞬，王林双目露出寒光，他身子向前迈出一步，右手蓦然抬起，在那黑雾所化之鹤来临中，一把掐住了此鹤的脖子。",
+        "text_sha256": "37DA3A9532DD8886BA2533363CFB378ECBD1E1BA961D58332547126A6CEA7C6B"
+      },
+      {
+        "paragraph_id": "SU-002078-P0026",
+        "unit_id": "SU-002078",
+        "ordinal": 26,
+        "source_line": 126858,
+        "snapshot_line": 126859,
+        "char_start": 6961465,
+        "text": "　　那黑鹤不断地挣扎，嘶吼中，王林眼中精光一闪，右手狠狠的一握，只听轰的一声巨响，这整个太古神境大地剧烈一颤，天空更是浑浊起来。",
+        "text_sha256": "4E62FD8D0B9F18C5A872938A2CB18EE9DCA2FEC149261C74659DCC226ED4A7BB"
+      },
+      {
+        "paragraph_id": "SU-002078-P0027",
+        "unit_id": "SU-002078",
+        "ordinal": 27,
+        "source_line": 126859,
+        "snapshot_line": 126860,
+        "char_start": 6961531,
+        "text": "　　那黑鹤，全身崩溃。",
+        "text_sha256": "7FBF01B023442C83E0EBD6CCD99EC49A355F30A95850F290043D36759FA3A9FA"
+      },
+      {
+        "paragraph_id": "SU-002078-P0028",
+        "unit_id": "SU-002078",
+        "ordinal": 28,
+        "source_line": 126860,
+        "snapshot_line": 126861,
+        "char_start": 6961544,
+        "text": "　　天运子的神识混乱，随着那黑鹤的崩溃，就此瓦解，在其最后的一丝神智毁灭前，他似想起了一些往事，想起了一些在他的记忆内，他本以为不存在的思绪。",
+        "text_sha256": "2FC15725D6C35324E1BFFA3D23D8AE9DB6F4C3F3C3D693AA92D282393798136E"
+      },
+      {
+        "paragraph_id": "SU-002078-P0029",
+        "unit_id": "SU-002078",
+        "ordinal": 29,
+        "source_line": 126861,
+        "snapshot_line": 126862,
+        "char_start": 6961617,
+        "text": "　　“道晨界……我的家乡……”天运子喃喃，神识全部散去，彻底的死亡。其鹤身化作无数黑气散开，在那诸多的黑气内，有一道明显的灰气，一飞而出，直奔后方，在王林的目光下，他看到那灰气冲入那与天连接的桥，融入进桥后那虚幻之内，不见踪影。",
+        "text_sha256": "1AC10FD54DA77474EE755B1C1EA742D095ACB23582BA720032172F5AA5618125"
+      },
+      {
+        "paragraph_id": "SU-002078-P0030",
+        "unit_id": "SU-002078",
+        "ordinal": 30,
+        "source_line": 126862,
+        "snapshot_line": 126863,
+        "char_start": 6961733,
+        "text": "　　这灰气上，没有天运子的气息。",
+        "text_sha256": "DAB18C8B1663AB5003E19F95CC393E377E31C39EF5E153CB5444602895AE1FE7"
+      },
+      {
+        "paragraph_id": "SU-002078-P0031",
+        "unit_id": "SU-002078",
+        "ordinal": 31,
+        "source_line": 126863,
+        "snapshot_line": 126864,
+        "char_start": 6961751,
+        "text": "　　目光一闪，但王林却没有丝毫意外，仿若早就知晓这灰气的存在一样，只看一眼就没再去理会，而是右手手掌伸开后，向着那散开的黑气使劲一握。",
+        "text_sha256": "79D25C8FC001057FB66211B584603768FB5D57161600181D6860949B7AB464D5"
+      },
+      {
+        "paragraph_id": "SU-002078-P0032",
+        "unit_id": "SU-002078",
+        "ordinal": 32,
+        "source_line": 126864,
+        "snapshot_line": 126865,
+        "char_start": 6961820,
+        "text": "　　这一握之下，却见那黑气从扩散中蓦然倒卷凝聚，在这不断地凝聚下，于王林的手心内，缩成了一个拳头大小的气团。",
+        "text_sha256": "B08B2FC1738B6D8DB04EAB6341F1C8D17DE68180B4AD3D6A098A22A500B4EAB7"
+      },
+      {
+        "paragraph_id": "SU-002078-P0033",
+        "unit_id": "SU-002078",
+        "ordinal": 33,
+        "source_line": 126865,
+        "snapshot_line": 126866,
+        "char_start": 6961876,
+        "text": "　　这气团的颜色，不是黑，而是九色缭绕，极为美丽。",
+        "text_sha256": "C8656780068385CC5266CAD0D120AE3C21540A8F451987AE3743F65E7211B6E4"
+      },
+      {
+        "paragraph_id": "SU-002078-P0034",
+        "unit_id": "SU-002078",
+        "ordinal": 34,
+        "source_line": 126866,
+        "snapshot_line": 126867,
+        "char_start": 6961903,
+        "text": "　　“一界本源……”王林看着手心内的气团，目中不再平静，而是露出了激动，他深吸口气，左手虚空一挥，顿时一具棺木出现在了他的面前。",
+        "text_sha256": "BE301CC5E824776E298283E71EDCCCF4F058F603F3AC2BC4A7F297450971F1E9"
+      },
+      {
+        "paragraph_id": "SU-002078-P0035",
+        "unit_id": "SU-002078",
+        "ordinal": 35,
+        "source_line": 126867,
+        "snapshot_line": 126868,
+        "char_start": 6961969,
+        "text": "　　那棺木内沉睡着一个女子，相貌并非绝美，但却透出一股温柔，她闭着眼，一动不动。",
+        "text_sha256": "9E0C63C78E4D3F576DED717416F7E464F5B0AE6AC4A54C588C67641BD69055D9"
+      },
+      {
+        "paragraph_id": "SU-002078-P0036",
+        "unit_id": "SU-002078",
+        "ordinal": 36,
+        "source_line": 126868,
+        "snapshot_line": 126869,
+        "char_start": 6962011,
+        "text": "　　“婉儿……我曾说过，天让你死，我也要把你抢回来！”王林摸着那女子的脸，喃喃中眼内流下了泪水，那泪水滴落，滴在了女子的脸上，顺着其脸颊淌入其嘴角。",
+        "text_sha256": "14B9D6096270E2ACD6D2429D4E5E4B068B21E1806E082E0013151FCEEDD96464"
+      },
+      {
+        "paragraph_id": "SU-002078-P0037",
+        "unit_id": "SU-002078",
+        "ordinal": 37,
+        "source_line": 126869,
+        "snapshot_line": 126870,
+        "char_start": 6962087,
+        "text": "　　“我做到了！婉儿，数千年的时间，我做到了！！”王林神色柔和，把右手上的那九色气团，轻轻地按在了这女子的眉心，默默地看着那气团融入女子体内，静静的看着她，如时间成为了永恒。",
+        "text_sha256": "F66735A93980925B4CC506E628A728E45985E284EECFBC666D89A921B2247CA8"
+      },
+      {
+        "paragraph_id": "SU-002078-P0038",
+        "unit_id": "SU-002078",
+        "ordinal": 38,
+        "source_line": 126870,
+        "snapshot_line": 126871,
+        "char_start": 6962176,
+        "text": "　　只是他的神色，却是带着在他身上极为罕见的紧张，王林此刻很紧张，他咬着下唇，望着那女子。",
+        "text_sha256": "DE53837B7FB6BFB159E610129A02C6A4FA14372CED476E1287D0FBBEFE9BE13A"
+      },
+      {
+        "paragraph_id": "SU-002078-P0039",
+        "unit_id": "SU-002078",
+        "ordinal": 39,
+        "source_line": 126871,
+        "snapshot_line": 126872,
+        "char_start": 6962223,
+        "text": "　　“婉儿，活过来……活过来……睁开眼，睁开眼看看我……”王林轻抚着李慕婉的秀发，喃喃不断。",
+        "text_sha256": "8EAF59F413DA300FB5BA6D86CE08DE0F32D00BB05A146D507DF26CEB89384A1E"
+      },
+      {
+        "paragraph_id": "SU-002078-P0040",
+        "unit_id": "SU-002078",
+        "ordinal": 40,
+        "source_line": 126872,
+        "snapshot_line": 126873,
+        "char_start": 6962271,
+        "text": "　　修魔海外的一次相遇，如缘定了三生，不忘、不弃……",
+        "text_sha256": "C3F5B3B88562E4B3FC288B33C1CDB5F258ED35C0526BC896D57A7E634D599851"
+      },
+      {
+        "paragraph_id": "SU-002078-P0041",
+        "unit_id": "SU-002078",
+        "ordinal": 41,
+        "source_line": 126873,
+        "snapshot_line": 126874,
+        "char_start": 6962299,
+        "text": "　　那一次呼救的柔弱，那带着彷徨的双眸，在那一刻，让在那地底遁走发现不妙后隐藏身影的王林，犹豫了一下，抬起了头……",
+        "text_sha256": "3BA497271B60A2EC870B65FA8E879C11DDBBA355C0A1680761F574562D2FA52F"
+      },
+      {
+        "paragraph_id": "SU-002078-P0042",
+        "unit_id": "SU-002078",
+        "ordinal": 42,
+        "source_line": 126874,
+        "snapshot_line": 126875,
+        "char_start": 6962358,
+        "text": "　　如果，他没有抬头，或许，一切都将不一样了。",
+        "text_sha256": "05208949AFFA3822A110B5C0787E1B404A30DB3072F18E63CC974CCE3B0CB4BC"
+      },
+      {
+        "paragraph_id": "SU-002078-P0043",
+        "unit_id": "SU-002078",
+        "ordinal": 43,
+        "source_line": 126875,
+        "snapshot_line": 126876,
+        "char_start": 6962383,
+        "text": "　　修魔海中的数年，在睁开眼的一瞬，他看到的那在洞口处娇弱但却坚韧的身影，他的心，颤动了一下，那一句“不要怕，我带你去杀人……”他不知是如何说出，只是知道，在那一瞬，这话语，是自然而然的……",
+        "text_sha256": "94ABAB100FA30A4F91294FCE1E16102293E37E1032BD3317535393421E7F4287"
+      },
+      {
+        "paragraph_id": "SU-002078-P0044",
+        "unit_id": "SU-002078",
+        "ordinal": 44,
+        "source_line": 126876,
+        "snapshot_line": 126877,
+        "char_start": 6962480,
+        "text": "　　那青龙大阵上，以心血刻着鳞片，化作保命玉简的娇躯，那苍白的脸，让他心痛，但背负着血海深仇的他，却只能闭上眼，告诉自己，忘记。",
+        "text_sha256": "3DEC232D2B6F727C30F34DBB82F3E9C3A32F0A2E8195A9B08086DF3B3580DDE4"
+      },
+      {
+        "paragraph_id": "SU-002078-P0045",
+        "unit_id": "SU-002078",
+        "ordinal": 45,
+        "source_line": 126877,
+        "snapshot_line": 126878,
+        "char_start": 6962546,
+        "text": "　　云天宗内的一幕，当听着那琴音，看着那阁楼内的女子身影，看着那身影中蕴藏着萧瑟，王林知道，自己，忘不掉。",
+        "text_sha256": "6AAC89FA9AB8E5BA00FE1DA54BF576408B7E87D4EBFB18424CB412C7E3BFC079"
+      },
+      {
+        "paragraph_id": "SU-002078-P0046",
+        "unit_id": "SU-002078",
+        "ordinal": 46,
+        "source_line": 126878,
+        "snapshot_line": 126879,
+        "char_start": 6962601,
+        "text": "　　我左手是修魔海短暂的因果，右手一个百年寞长的打坐……",
+        "text_sha256": "DB18888523E6A6219A85906A5AB9B215B576F4321C2A9B580F5410EF993F1C71"
+      },
+      {
+        "paragraph_id": "SU-002078-P0047",
+        "unit_id": "SU-002078",
+        "ordinal": 47,
+        "source_line": 126879,
+        "snapshot_line": 126880,
+        "char_start": 6962631,
+        "text": "　　“婉儿，睁开眼，醒来吧……还有平儿，他也会苏醒，你会喜欢这孩子的……”王林流着泪，喃喃着。",
+        "text_sha256": "C7944D205A9761FB8812567D1539BE41E8F47613EA1D38DD1E366CA3F659B44C"
+      },
+      {
+        "paragraph_id": "SU-002078-P0048",
+        "unit_id": "SU-002078",
+        "ordinal": 48,
+        "source_line": 126880,
+        "snapshot_line": 126881,
+        "char_start": 6962680,
+        "text": "　　岁月亦没有等我，你……何时来带我走……",
+        "text_sha256": "BD8AC1368C78203A21CEF4EC4402CC0E3D6D4DAF1DD711F1829DD0F01463A10F"
+      },
+      {
+        "paragraph_id": "SU-002078-P0049",
+        "unit_id": "SU-002078",
+        "ordinal": 49,
+        "source_line": 126881,
+        "snapshot_line": 126882,
+        "char_start": 6962703,
+        "text": "　　“婉儿，我是王林，我们是夫妻，让我来带你走……”王林眼中的泪水，更多了，他望着李慕婉，他等了数千年，只为这一天。",
+        "text_sha256": "2D9A0EFFB9583D028C0AC5BC3352AD90C087D00CF67039ED50E2AD5CE644BD1E"
+      },
+      {
+        "paragraph_id": "SU-002078-P0050",
+        "unit_id": "SU-002078",
+        "ordinal": 50,
+        "source_line": 126882,
+        "snapshot_line": 126883,
+        "char_start": 6962763,
+        "text": "　　那山谷内的温馨，那回头时看到的身影，那一幕幕往事，在王林的脑海内永恒一样，他无法忘记，他不愿忘记，他不能忘记。",
+        "text_sha256": "082FDC08522861AB90B02026AA4B8EA7746E99A615DD7960C26A283F9DF6350E"
+      },
+      {
+        "paragraph_id": "SU-002078-P0051",
+        "unit_id": "SU-002078",
+        "ordinal": 51,
+        "source_line": 126883,
+        "snapshot_line": 126884,
+        "char_start": 6962822,
+        "text": "　　直至他看着李慕婉红颜白发，渐渐衰老，慢慢的走完了余生，在闭上双眼的那一瞬，王林的心，从未有过的痛，他如发狂一样，他不能让李慕婉就这样的离去，他要将其抢回来！！",
+        "text_sha256": "9E35ACEDD88504E9052897D4C5C7588199AE7CC00B9959FDB3D792DB0176EA8D"
+      },
+      {
+        "paragraph_id": "SU-002078-P0052",
+        "unit_id": "SU-002078",
+        "ordinal": 52,
+        "source_line": 126884,
+        "snapshot_line": 126885,
+        "char_start": 6962905,
+        "text": "　　在失去以后，想要再拥有，哪怕结果是一次次触动封尘的记忆，哪怕一次次走在那悲伤的深渊，也……无怨无悔。",
+        "text_sha256": "87BB1BA1D5026DB90EBE62411101B7F368D414DAEE5D13A5C088578DFCC1B4D1"
+      },
+      {
+        "paragraph_id": "SU-002078-P0053",
+        "unit_id": "SU-002078",
+        "ordinal": 53,
+        "source_line": 126885,
+        "snapshot_line": 126886,
+        "char_start": 6962959,
+        "text": "　　“婉儿……醒过来……婉儿……”王林看着那沉睡的女子，泪流不止。",
+        "text_sha256": "8E7D7FC5912297D76143577B755E4E2A25F5027AEE45EFB256D2812A985AEC22"
+      },
+      {
+        "paragraph_id": "SU-002078-P0054",
+        "unit_id": "SU-002078",
+        "ordinal": 54,
+        "source_line": 126886,
+        "snapshot_line": 126887,
+        "char_start": 6962994,
+        "text": "　　我颠覆了整个天地，只为了摆正你的倒影。",
+        "text_sha256": "9766A958A2D88BBCBB55E256AEE6A3063AEB6E0E7A605E3D9760100245B043DA"
+      },
+      {
+        "paragraph_id": "SU-002078-P0055",
+        "unit_id": "SU-002078",
+        "ordinal": 55,
+        "source_line": 126887,
+        "snapshot_line": 126888,
+        "char_start": 6963017,
+        "text": "　　我逆转了整个苍穹，只为了那天，遮不住你要睁开的双眼。",
+        "text_sha256": "8F955D16989C02F22E33BD3C7A1AA290E4127681B35736341532FEE40CFABCB5"
+      },
+      {
+        "paragraph_id": "SU-002078-P0056",
+        "unit_id": "SU-002078",
+        "ordinal": 56,
+        "source_line": 126888,
+        "snapshot_line": 126889,
+        "char_start": 6963047,
+        "text": "　　我轰开了无穷虚无，只为了打开一条路……让你找到回家的方向。",
+        "text_sha256": "881A0248F2BC7818A97CD490EB5E2C896224B3992B883F0CD676E70DE64E3BA6"
+      },
+      {
+        "paragraph_id": "SU-002078-P0057",
+        "unit_id": "SU-002078",
+        "ordinal": 57,
+        "source_line": 126889,
+        "snapshot_line": 126890,
+        "char_start": 6963080,
+        "text": "　　“婉儿，我是你的丈夫，我要你睁开眼，苏醒！！！”王林仰天凄吼，时间已经过了很久，但那棺木内的女子，却是依旧闭着眼，这让王林无法接受，也绝不能接受！！",
+        "text_sha256": "1FCDD8E3D0EB62237E11DE1DEBED136E388544E9CE695292AAF4B3564BB7BF93"
+      },
+      {
+        "paragraph_id": "SU-002078-P0058",
+        "unit_id": "SU-002078",
+        "ordinal": 58,
+        "source_line": 126890,
+        "snapshot_line": 126891,
+        "char_start": 6963158,
+        "text": "　　“……不要哭……”在王林抬头凄吼的一瞬，一只带着温暖的玉手，缓缓地抬起，摸到了王林的脸。",
+        "text_sha256": "E67AEC0F61AE7E3FCD037F90700027768F5E87805809BB00670A3733BACEBC57"
+      },
+      {
+        "paragraph_id": "SU-002078-P0059",
+        "unit_id": "SU-002078",
+        "ordinal": 59,
+        "source_line": 126891,
+        "snapshot_line": 126892,
+        "char_start": 6963206,
+        "text": "　　王林全身一震，低头中，他看到了睫毛轻颤，睁开了眼的李慕婉。",
+        "text_sha256": "01F3474EB49D38F931679119D245036499C36DADE9F20548D1F1D5CA340B7DB2"
+      },
+      {
+        "paragraph_id": "SU-002078-P0060",
+        "unit_id": "SU-002078",
+        "ordinal": 60,
+        "source_line": 126892,
+        "snapshot_line": 126893,
+        "char_start": 6963239,
+        "text": "　　那双眸内，蕴含了数千年依旧的温柔，还有那让人心疼的怜惜。",
+        "text_sha256": "D5A9655F07F73817D85666B80E758EFA16212976F43B4C5070EAD54E5DC791CC"
+      },
+      {
+        "paragraph_id": "SU-002079-P0066",
+        "unit_id": "SU-002079",
+        "ordinal": 66,
+        "source_line": 126961,
+        "snapshot_line": 126962,
+        "char_start": 6966433,
+        "text": "　　在那天空上，在那仙罡大陆外，此刻，出现了一个穿着黑衣，拥有一头长长黑发的男子，在他的身上，充满了一股杀戮与毁灭，他站在仙罡大陆外，目光透着冷漠，看到了那仙罡大陆上，在古族的大地内，望着自己的目光。",
+        "text_sha256": "52D6F26598C7926C7259145976FB310A43C1BAA4EAEF9BDBC69F93C9B848D9DA"
+      },
+      {
+        "paragraph_id": "SU-002079-P0067",
+        "unit_id": "SU-002079",
+        "ordinal": 67,
+        "source_line": 126962,
+        "snapshot_line": 126963,
+        "char_start": 6966535,
+        "text": "　　他的样子，与王林一模一样！",
+        "text_sha256": "D9036EA31927BFB703995C5FE1AE3EE72B0BCE2BBF5C3B105AF1EDE340274847"
+      },
+      {
+        "paragraph_id": "SU-002079-P0068",
+        "unit_id": "SU-002079",
+        "ordinal": 68,
+        "source_line": 126963,
+        "snapshot_line": 126964,
+        "char_start": 6966552,
+        "text": "　　沉默片刻，这黑衣男子身子一晃，冲入进了仙罡大陆，化作一道黑芒，直奔古族大地，来到了那王林所在的山峰，站在王林的身前。",
+        "text_sha256": "C5826AF4C8D866D749705CEC679E4770042ED5DAD883F11911057533BF7F5FC6"
+      },
+      {
+        "paragraph_id": "SU-002079-P0069",
+        "unit_id": "SU-002079",
+        "ordinal": 69,
+        "source_line": 126964,
+        "snapshot_line": 126965,
+        "char_start": 6966614,
+        "text": "　　他看到了李慕婉，冷漠的目光有了柔和。",
+        "text_sha256": "BD960F3F9AC497E5A44226C38629FB3813429BC6596299593FF678CA59D0586E"
+      },
+      {
+        "paragraph_id": "SU-002079-P0070",
+        "unit_id": "SU-002079",
+        "ordinal": 70,
+        "source_line": 126965,
+        "snapshot_line": 126966,
+        "char_start": 6966636,
+        "text": "　　“你本可以不来。”王林看着眼前这个黑衣杀戮分身。",
+        "text_sha256": "B342CFB745D875A6F1F9E0D43E71541A93E3253627E638DA7131DD5D26E7837D"
+      },
+      {
+        "paragraph_id": "SU-002079-P0071",
+        "unit_id": "SU-002079",
+        "ordinal": 71,
+        "source_line": 126966,
+        "snapshot_line": 126967,
+        "char_start": 6966664,
+        "text": "　　黑衣男子沉默，右手抬起，断了一丝自己的黑发，松开手，那黑发飘起，渐渐化作了白色。",
+        "text_sha256": "12498CAF29077FF1DEA0A8BF075998CEB48E544B3D5A246CF180C33828282FE5"
+      },
+      {
+        "paragraph_id": "SU-002079-P0072",
+        "unit_id": "SU-002079",
+        "ordinal": 72,
+        "source_line": 126967,
+        "snapshot_line": 126968,
+        "char_start": 6966708,
+        "text": "　　在这白色的发丝出现的瞬间，王林右手抬起，在他的手中，也出现了一根白发，只不过这白发在出现后，渐渐地散去了。",
+        "text_sha256": "88DB49E06302D48939CE8783E98CF626B1AD83BE666553954A04EF2E1436B439"
+      },
+      {
+        "paragraph_id": "SU-002079-P0073",
+        "unit_id": "SU-002079",
+        "ordinal": 73,
+        "source_line": 126968,
+        "snapshot_line": 126969,
+        "char_start": 6966765,
+        "text": "　　黑衣男子再次看了一眼李慕婉，闭上了眼，化作了一片黑气，抹去了自身的灵智，融入到了王林的体内。",
+        "text_sha256": "0AE11CA23EF16CB87AE024B3DA5B716FD1BF0C10C6487B7584F7D90F81A672B8"
+      },
+      {
+        "paragraph_id": "SU-002079-P0074",
+        "unit_id": "SU-002079",
+        "ordinal": 74,
+        "source_line": 126969,
+        "snapshot_line": 126970,
+        "char_start": 6966815,
+        "text": "　　王林吸收了全部的黑气，体内再次凝聚出了杀戮真身，他回头看着李慕婉，忽然明白了，为何这戮默在拥有了灵智后，依旧选择散去，选择与自己重新融合。",
+        "text_sha256": "5A743A70A9C3C32F097E7338D7C41A146901535EE00877AC03986D6DD878B65F"
+      },
+      {
+        "paragraph_id": "SU-002079-P0075",
+        "unit_id": "SU-002079",
+        "ordinal": 75,
+        "source_line": 126970,
+        "snapshot_line": 126971,
+        "char_start": 6966888,
+        "text": "　　“对我来说，是五百年……对他来说，是无数次的轮回……”",
+        "text_sha256": "37D9A98D9CF95393CB8C000A4B32D374EF56228B093AD2A22B122C08F7A4EA79"
+      },
+      {
+        "paragraph_id": "SU-002079-P0076",
+        "unit_id": "SU-002079",
+        "ordinal": 76,
+        "source_line": 126971,
+        "snapshot_line": 126972,
+        "char_start": 6966919,
+        "text": "　　“看我干什么。”李慕婉微笑。",
+        "text_sha256": "9C74EFD3E4A00669A42640ED61D3B08B9A98C362FEB6020CEC184ED88408256D"
+      },
+      {
+        "paragraph_id": "SU-002079-P0077",
+        "unit_id": "SU-002079",
+        "ordinal": 77,
+        "source_line": 126972,
+        "snapshot_line": 126973,
+        "char_start": 6966937,
+        "text": "　　“看到他了么？”王林忽然问道。",
+        "text_sha256": "ADDD27A05CF9C58777E91DD3884F6B70235D5DAB669173CB68C30892D51F6788"
+      },
+      {
+        "paragraph_id": "SU-002079-P0078",
+        "unit_id": "SU-002079",
+        "ordinal": 78,
+        "source_line": 126973,
+        "snapshot_line": 126974,
+        "char_start": 6966956,
+        "text": "　　“谁？”李慕婉一怔，她方才，什么也没有看到。",
+        "text_sha256": "EF80CEF79B304AB801632BE76F93DD205390F432A79B026D6957C1CE97BF0E74"
+      }
+    ]
+  },
+  "self_check": {
+    "identity_from_actual_thread_started": true,
+    "distinct_proposer": true,
+    "fixed_input_hashes_match": true,
+    "all_counted_paragraphs_actually_displayed_and_read": true,
+    "no_truncation_or_missing_core_evidence": true,
+    "critical_and_snapshot_lines_match_all_116": true,
+    "paragraph_hashes_match_all_116": true,
+    "quotes_exact_at_anchors": true,
+    "original_characters_preserved": true,
+    "informed_not_blind": true,
+    "incidental_metadata_overdisplay_disclosed": true,
+    "nine_original_items_not_reviewed": true,
+    "no_2071_allocation_inferred": true,
+    "no_english_sources_or_translation": true,
+    "no_new_scripts_tasks_ledgers_config_or_automation": true,
+    "no_external_transmission_publication_or_paid_API": true,
+    "only_two_new_job_artifacts_written": true,
+    "existing_sources_formal_files_locked_artifacts_unchanged_by_this_task": true,
+    "safe_stop_after_freeze": true
+  },
+  "freeze": {
+    "frozen_utc": "2026-10-03T06:49:51.668635Z",
+    "frozen_asia_shanghai": "2026-10-03T14:49:51.668635+08:00",
+    "markdown_path": "./build/translation-preparation/tp3-cli-b065-addition-sol-20261003/job-01/additions-check.md",
+    "markdown_sha256": "5FD5182681E0780338DEB6A4B427BB670C192EA0C04E1E1E850B605D200C2327",
+    "json_path": "./build/translation-preparation/tp3-cli-b065-addition-sol-20261003/job-01/additions-check.json",
+    "json_self_hash": "JSON自身SHA不可能嵌入自身；最终SHA在本job公开工具回执及交稿回复给出。",
+    "stop_condition": "两稿新建并输出最终SHA后停止，不续批、不合并、不修改锁稿。"
+  }
+}

@@ -1,0 +1,110 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -7182,6 +7182,80 @@
+     }
+ 
+ 
++def _validate_m2_inherited_adjudicator_runtime(
++    adjudication: dict[str, Any], evidence_refs: set[tuple[str, str]],
++) -> None:
++    """Bind a CLI A to its existing host record and already delivered bytes.
++
++    This is optional evidence in the current group, not a receipt or a new
++    signature by the old task. PROJECT still reviews its actual provenance.
++    """
++    runtime = adjudication["runtime_evidence"]
++    if not isinstance(runtime, dict) or set(runtime) != {"request", "stdout", "result", "artifact"}:
++        raise PipelineError("runtime evidence keys mismatch")
++    paths = {}
++    for key, ref in runtime.items():
++        paths[key] = _m2_locked_reference(ref)
++        if (ref["path"], ref["sha256"]) not in evidence_refs:
++            raise PipelineError("runtime evidence is absent from dispositions.evidence")
++    job = paths["request"].parent
++    if not re.fullmatch(r"build/cli-construction/[^/]+/job-[0-9]+", job.relative_to(ROOT.resolve()).as_posix()):
++        raise PipelineError("runtime evidence is not an original CLI job")
++    if (any(path.parent != job for path in paths.values())
++            or any(paths[key].name != name for key, name in
++                   (("request", "request.json"), ("stdout", "stdout.jsonl"), ("result", "result.md")))):
++        raise PipelineError("runtime evidence must belong to the same original job")
++    archived = _m2_locked_reference(adjudication["artifact"])
++    if (archived.relative_to(ROOT.resolve()).parts[0] not in {"data", "docs"}
++            or paths["artifact"].read_bytes() != archived.read_bytes()):
++        raise PipelineError("runtime output differs from its archived adjudication")
++    request = json.loads(paths["request"].read_text(encoding="utf-8"))
++    events = [json.loads(line) for line in paths["stdout"].read_text(encoding="utf-8").splitlines()]
++    if (not isinstance(request, dict) or request.get("status") != "completed"
++            or type(request.get("exit_code")) is not int or request["exit_code"] != 0):
++        raise PipelineError("runtime request is not completed with exit 0")
++    task = adjudication["task_id"]
++    if (not isinstance(task, str) or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", task)
++            or request.get("task_id") != task or not events
++            or any(not isinstance(event, dict) or not isinstance(event.get("item", {}), dict) for event in events)
++            or events[0].get("type") != "thread.started" or events[0].get("thread_id") != task
++            or sum(event.get("type") == "thread.started" for event in events) != 1
++            or events[-1].get("type") != "turn.completed"):
++        raise PipelineError("runtime task_id must match the same job's first thread.started and completed turn")
++    args = request.get("args")
++    if not isinstance(args, list) or any(not isinstance(arg, str) for arg in args):
++        raise PipelineError("runtime request has no original invocation")
++    for flag, expected in (("--cd", job), ("--output-last-message", paths["result"])):
++        if args.count(flag) != 1 or args.index(flag) + 1 == len(args):
++            raise PipelineError("runtime invocation does not identify its job/result")
++        declared = Path(args[args.index(flag) + 1])
++        if not declared.is_absolute() or declared.resolve() != expected:
++            raise PipelineError("runtime invocation job/result path differs")
++    result_hash = request.get("result_sha256")
++    if not isinstance(result_hash, str) or result_hash.upper() != runtime["result"]["sha256"]:
++        raise PipelineError("runtime request does not lock its completed result")
++    messages = [event["item"].get("text") for event in events
++                if event.get("type") == "item.completed" and event.get("item", {}).get("type") == "agent_message"]
++    result_text = paths["result"].read_text(encoding="utf-8").rstrip("\r\n")
++    if (not messages or not isinstance(messages[-1], str) or messages[-1].rstrip("\r\n") != result_text
++            or paths["artifact"].name not in result_text):
++        raise PipelineError("runtime result does not match its delivered artifact message")
++    # A file later copied into the old job cannot inherit its identity. Require
++    # the existing completed stdout to attest this output digest, not input
++    # command text, a future packaging lock, or an owner-supplied UUID.
++    output_hash = adjudication["artifact"]["sha256"]
++    hash_pattern = r"(?<![A-F0-9])" + output_hash + r"(?![A-F0-9])"
++    for event in events:
++        item = event.get("item", {})
++        command, output = item.get("command"), item.get("aggregated_output")
++        if (event.get("type") == "item.completed" and item.get("type") == "command_execution"
++                and item.get("status") == "completed" and type(item.get("exit_code")) is int
++                and item["exit_code"] == 0 and isinstance(command, str) and isinstance(output, str)
++                and paths["artifact"].name in command and re.search(hash_pattern, output.upper())):
++            return
++    raise PipelineError("runtime stdout does not attest the exact completed artifact hash")
++
++
+ def _validate_m2_external_inherited_chain(
+     group: dict[str, Any],
+     *,
+@@ -7217,7 +7291,8 @@
+     task_ids: list[str] = []
+     for role, keys in specs:
+         value = chain.get(role)
+-        if not isinstance(value, dict) or set(value) != keys:
++        optional_keys = {"runtime_evidence"} if role == "adjudication" else set()
++        if not isinstance(value, dict) or set(value) - optional_keys != keys:
+             errors.append(f"{gid}: inherited {role} structure differs")
+             continue
+         task_id = value.get("task_id")
+@@ -7291,7 +7366,15 @@
+         errors.append(f"{gid}: adjudication output does not cite the locked C output")
+     if producer_task and producer_task not in review_text:
+         errors.append(f"{gid}: counter-review does not identify the producer task")
+-    if any(task and task not in adjudication_text for task in (producer_task, review_task, adjudicator_task)):
++    runtime_bound = False
++    if "runtime_evidence" in adjudication:
++        try:
++            _validate_m2_inherited_adjudicator_runtime(adjudication, evidence_refs)
++            runtime_bound = True
++        except (PipelineError, OSError, UnicodeError, ValueError, KeyError, TypeError) as exc:
++            errors.append(f"{gid}: inherited adjudication runtime evidence is invalid: {exc}")
++    if (any(task and task not in adjudication_text for task in (producer_task, review_task))
++            or (adjudicator_task and adjudicator_task not in adjudication_text and not runtime_bound)):
+         errors.append(f"{gid}: adjudication does not identify all three task identities")
+ 
+     # Old C may lock a member table rather than repeat it. These are original

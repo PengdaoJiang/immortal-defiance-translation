@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/immortal-defiance/metadata-translation.schema.json",
+  "title": "Aligned English work metadata and paratext",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "metadata_translation_id",
+    "source_metadata_sha256",
+    "status",
+    "segments"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "metadata_translation_id": { "const": "META-EN-0001" },
+    "source_metadata_sha256": { "type": "string", "pattern": "^[A-F0-9]{64}$" },
+    "status": { "enum": ["pilot-draft", "draft", "review", "approved", "stale"] },
+    "notes": { "type": "string" },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_segment_id", "source_ids", "en"],
+        "properties": {
+          "target_segment_id": { "type": "string", "pattern": "^META-EN-T[0-9]{4}$" },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string" }
+          },
+          "en": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

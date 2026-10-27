@@ -1,0 +1,42 @@
+{
+  "schema": "tp3-supplemental-source-check/v1",
+  "check_id": "B014-C09-addition",
+  "status": "frozen",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "completed_at_utc": "2026-10-02T22:06:31Z",
+  "proposal_binding": {
+    "origin": "root task assignment in this conversation",
+    "scope": "Check only whether SU-000449-P0046 locally states that the little monkey concealed 拓森分识, while leaving the full elder/host relation unsettled.",
+    "b014_material_read": false,
+    "b018_candidate_material_read": false
+  },
+  "context_disclosure": {
+    "prior_full_source_exposure": "The checker previously read all of SU-000449 during B015 fixed source-first sampling.",
+    "fresh_blind_read": false,
+    "current_check_is_narrow_anchor_verification": true
+  },
+  "source": {
+    "baseline_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "read_helper": "scripts/research/translation-preparation/source_read.py",
+    "read_helper_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "method": "python -B -X utf8 source_read.py --paragraph <paragraph_id>",
+    "actual_reads": [
+      {"paragraph_id": "SU-000449-P0045", "text_sha256": "9FA84568FEF84528BCFBFB8C99ACF0E5DBB5454E0991F7E2D4AD4A5BEA716103"},
+      {"paragraph_id": "SU-000449-P0046", "text_sha256": "BA5DC476923BEC35E7A2D82548742D474B797F16AC36866ADCE436E2C61D117C"},
+      {"paragraph_id": "SU-000449-P0047", "text_sha256": "06B99E6576C6FB750E591AAF0B4E9CA9D6EAB7EEE7737BFFFCA526B3637BC4DB"}
+    ],
+    "paragraph_calls": 3,
+    "paragraphs_read": 3,
+    "helper_usage_call": 1,
+    "truncation": false,
+    "recovery_calls": 0,
+    "additional_reference_queries": 0
+  },
+  "judgment": {
+    "disposition": "Retain as a minimal local later-revealed fact; do not infer or complete the full elder/host relationship.",
+    "voice": "Narratorial statement at SU-000449-P0046, not a character's conjecture.",
+    "scope_limit": "SU-000449-P0045 discusses soul retrieval routes; P0047 records 王林's judgment about 纳多 and the object versus 极境. Neither supplies the full monkey/elder/host chain."
+  },
+  "report_path": "docs/research/translation-preparation/tp3-b014-c09-addition-check.md",
+  "report_sha256": "65C76EBAEEA003A1E3D8EC6A2623019A5B622D5F5212C62A5C8CD4E3D0D8BD4A"
+}

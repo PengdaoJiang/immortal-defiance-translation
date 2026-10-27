@@ -1,0 +1,11 @@
+--- a/scripts/editorial_delta.py
++++ b/scripts/editorial_delta.py
+@@ -81,7 +81,7 @@
+         if view._root != self.root:
+             raise EditorialDeltaError("current read scope cannot cross repository roots")
+         storage, expected = view._entries[logical]
+-        key = (self.root, storage, expected)
++        key = (self.root, storage, expected, getattr(view, "_storage_namespace", None))
+         self.bindings.setdefault(key, (view, logical))
+         return key
+ 

@@ -1,0 +1,1491 @@
+{
+  "schema_version": 1,
+  "artifact": "M3 frozen v2 partial-candidate independent mechanical verification handoff",
+  "status": "mechanical verification complete; v2 partial candidate only; not accepted",
+  "reviewer_task_id": "01a12980-7838-7bb0-a3c2-5fb70b19375c",
+  "reviewer_identity_source": {
+    "path": "stdout.jsonl",
+    "event": "first thread.started",
+    "thread_id": "01a12980-7838-7bb0-a3c2-5fb70b19375c",
+    "first_event_sha256": "C310615E913FA42A228067647F0734757244AB7CA6F2068BABFE88A1EBA048D5"
+  },
+  "reviewer_model_request": "GPT-6 Luna/max",
+  "candidate_preparation_task_id": "01a12964-d55d-7bc1-abac-cd18e6374d2a",
+  "reviewed_frozen_candidate": {
+    "path": "build/cli-construction/m3-adjudicated-delivery-20261011-dm/job-01/candidate-delivery-v2",
+    "handoff_locks_sha256": "02824AAC73657CF1705BE735B8180A53A98962864AB376799FEE4A37E8B7D2E4",
+    "expected_handoff_locks_sha256": "02824AAC73657CF1705BE735B8180A53A98962864AB376799FEE4A37E8B7D2E4",
+    "frozen_at_utc": "2026-10-11T05:35:51.479965+00:00",
+    "source_locks_sha256": "75DD634351E40C4084979700CFA7551E67442EF62D9E9486F68ECE0591A43FAF",
+    "source_lock_count": 200,
+    "output_lock_count": 100,
+    "all_source_and_output_locks_matched": true
+  },
+  "inherited_unchanged_prechecks": {
+    "task_id": "01a12964-d51d-7c00-bd8d-7d36dc399495",
+    "passed": 36,
+    "failed": 0,
+    "candidate_v2_visible_then": false,
+    "reuse_limit": "unchanged upstream and formal-before/after checks only; not independent review of frozen v2"
+  },
+  "verification_records": {
+    "json": {
+      "path": "verification.json",
+      "sha256": "49F667A989D2B704CCFAD2D647E2D2C0C10CC71F7F876BD2952C4BCDDC5D9184",
+      "bytes": 2736808
+    },
+    "readable_report": {
+      "path": "verification.md",
+      "sha256": "CACABEF1EDFE46D0DADFBF39CB127B3C626831DAAA970CC4F73D4F86EB318807",
+      "bytes": 5046
+    },
+    "verifier_script": {
+      "path": "verify_candidate.py",
+      "sha256": "3993578E02D7F6E083A0EB7C04EF1775F70897DDF7412A3855B06C0AFE2877BC",
+      "bytes": 78127
+    },
+    "check_count": 18,
+    "all_checks_passed": true,
+    "field_trace_entries": 1329,
+    "registered_mutations": 1309,
+    "nonmutating_owner_assertions": 20
+  },
+  "reproduction_execution": {
+    "scripts": [
+      {
+        "role": "P locked candidate preparer",
+        "path": "build/cli-construction/m3-adjudicated-delivery-20261011-dm/job-01/candidate-delivery-v2/reproduction/prepare_candidate.py",
+        "sha256": "CC8E56B080F0FCA3ED802CA6CE3E5114F83478FD75541084D546F6E28091F531"
+      },
+      {
+        "role": "isolated JOB-path adaptation",
+        "path": "build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-01/mechanical-reproduction/prepare_candidate.adapted.py",
+        "sha256": "B165973373D0511883781D750425A4EC680C6199137E6F195A5D2A6576D64B1C"
+      },
+      {
+        "role": "P locked V projection assembler",
+        "path": "build/cli-construction/m3-adjudicated-delivery-20261011-dm/job-01/assemble_v_projection.py",
+        "sha256": "B23D9FA45ED3480DCA129C93824E726D6EF714F57E4E11C991FF8470337BB174"
+      },
+      {
+        "role": "isolated V projection assembler copy",
+        "path": "build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-01/mechanical-reproduction/assemble_v_projection.py",
+        "sha256": "B23D9FA45ED3480DCA129C93824E726D6EF714F57E4E11C991FF8470337BB174"
+      }
+    ],
+    "commands": [
+      "python -B .\\assemble_v_projection.py --output-root .\\v-base-reproduced",
+      "python -B .\\assemble_v_projection.py --output-root .\\v-base",
+      "python -B .\\prepare_candidate.adapted.py --v-base-root .\\v-base-reproduced --output-root .\\candidate-delivery-reproduced-3"
+    ],
+    "generated_v_projection_0080_row_diffs": [
+      {
+        "path": "build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-01/mechanical-reproduction/v-base-reproduced/packages/0080/row-diff.jsonl",
+        "sha256": "B9A6AFC6F97BCD97FD433FB4A1863385B80400AA2B99A2C4AF7104F8704EDCB6",
+        "bytes": 1240609
+      },
+      {
+        "path": "build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-01/mechanical-reproduction/v-base/packages/0080/row-diff.jsonl",
+        "sha256": "B9A6AFC6F97BCD97FD433FB4A1863385B80400AA2B99A2C4AF7104F8704EDCB6",
+        "bytes": 1240609
+      }
+    ],
+    "successful_candidate_output": {
+      "path": "build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-01/mechanical-reproduction/candidate-delivery-reproduced-3",
+      "handoff_locks_sha256": "8E8E3FDD349B04544508AAF37454378CDE78D02300AD38451DDC8EC1E63805EB",
+      "output_lock_count": 100,
+      "candidate_row_changes_sha256": "1AE7B23884C1EFE9281414EAC7DAC2FF95C8C3C941F36DEFB81D275F57473065",
+      "source_locks_sha256": "F7C005CF99583F15AAC005B84D6798FC46629AA89B4D84A137E606F8E6816CF3"
+    },
+    "initial_isolated_attempt": {
+      "path": "build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-01/mechanical-reproduction/candidate-delivery-reproduced",
+      "result": "stopped when P script's fixed JOB/v-base lookup was absent; retained as a failed-run trace; P checks were not changed"
+    }
+  },
+  "unresolved_interfaces": [
+    "The locked prepare_candidate.py reads fixed JOB/v-base although the candidate instructions show v-base-reproduced. This clean-job interface was worked around by generating both V outputs under this job; no locked checks were relaxed.",
+    "source-version-impact records that 0080 F01-F05 P/C used D758 and the current B571 paragraph binding remains pending; this mechanical table verification does not rebind or accept those literary subjects."
+  ],
+  "scope_boundary": {
+    "partial_candidate": true,
+    "full_0079_package_included": false,
+    "all_other_M3_packages_included": false,
+    "future_adjudications_included": false,
+    "formal_tables_or_source_written": false,
+    "receipt_created": false,
+    "formal_M3_acceptance": false
+  },
+  "generated_output_locks": [
+    {
+      "path": "__pycache__/verify_candidate.cpython-313.pyc",
+      "sha256": "B56CB4F19BA98970E1E3FE67F69502488FF454056A5D95C5EB8B745A3DBFC1C6",
+      "bytes": 72719
+    },
+    {
+      "path": "mechanical-reproduction/assemble_v_projection.py",
+      "sha256": "B23D9FA45ED3480DCA129C93824E726D6EF714F57E4E11C991FF8470337BB174",
+      "bytes": 61458
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate-row-changes.jsonl",
+      "sha256": "A15626FF9D0F4E19E03F7E9A51E8CFCC747E333031390E2072DC4BF4F10CE2B4",
+      "bytes": 1333076
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/nomenclature/chinese-origins.tsv",
+      "sha256": "242E6F67D43F058554398AAC058B4D3CA8CD51455860DCFF44B30DA92C52EB19",
+      "bytes": 8085259
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/nomenclature/english-precedents.tsv",
+      "sha256": "E3D549F730F3156DC7CF11BEF598D083A54F5D014892AF27F26D90D8D386BF1E",
+      "bytes": 1572363
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/nomenclature/forms.tsv",
+      "sha256": "58E8FC4F3CBF8C519328C01947A0D940C5C9A7B67C5EFDBCEFC956D36DF584C2",
+      "bytes": 122947
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/nomenclature/items.tsv",
+      "sha256": "ADD4692851634D4CB8761964499B82683FF10DA40DC437D2D7593424AB60DC69",
+      "bytes": 2237983
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/nomenclature/name-analysis.tsv",
+      "sha256": "02C72D63D1088A7F1A7ECE5D2272C18FED13D3085906834EFDF36B0484A48542",
+      "bytes": 809326
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/nomenclature/rendering-candidates.tsv",
+      "sha256": "496DEA3AA7DFDDF85741625FD24EF19CC9051BFA630AB6A07448DA69B2D2C7F3",
+      "bytes": 5342495
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/packages/0078/effective-use-line-diff.jsonl",
+      "sha256": "A9F4A618AB9C9EA4F791F38C7C820E825829C8BE3BECEC49DA4B3AFFF9063FD8",
+      "bytes": 22859
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/packages/0078/effective-uses.jsonl",
+      "sha256": "4A15326CE0C142B1F749CC2BCC08A20B3B27EC73E32E2BF6D77310846EFBFDEA",
+      "bytes": 2681972
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/packages/0078/producer-candidate.json",
+      "sha256": "3B9B9304BF8DB2E126177CC4710D208BD3159C9AE9494BA22B15FBB760BEA4E8",
+      "bytes": 79515
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/packages/0078/row-diff.jsonl",
+      "sha256": "E4F88F3F1F89576956E68CA6547C6F237651DB6992AF7F9F56837885F933777F",
+      "bytes": 170053
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/packages/0080/coverage-map.jsonl",
+      "sha256": "9B91AC79CF2A581E3FE5FD69C52B7121B7FDA27A5829FE7F4DB5CF00457E4014",
+      "bytes": 137415
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/packages/0080/item-decisions.jsonl",
+      "sha256": "53F5ED65DA6BCFA8D7851CF03729618A5D5BA942E4C52A661AD78F7B0660B13A",
+      "bytes": 1250017
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/packages/0080/producer-candidate.json",
+      "sha256": "321696DEE074286791370012F411BAB01F94BCA221663D71051065060C6C9068",
+      "bytes": 2459588
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/packages/0080/row-diff.jsonl",
+      "sha256": "B9A6AFC6F97BCD97FD433FB4A1863385B80400AA2B99A2C4AF7104F8704EDCB6",
+      "bytes": 1240609
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/packages/0080/use-delta.jsonl",
+      "sha256": "69C5918C451591B4592E964FD49FC8E03295A296DEED8F930B66EDB874FA0CB5",
+      "bytes": 236974
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/research/sources.tsv",
+      "sha256": "850042E45A7C997AF10E781595328312DB77D1E0C5DD1FFA30125A470AC031A2",
+      "bytes": 892163
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/termbase/aliases.tsv",
+      "sha256": "64D8B391075704269222DD59C3ECD6B3AE6A6D8FCABB3C58FCD87D546910238C",
+      "bytes": 3487
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/termbase/entities.tsv",
+      "sha256": "55B8E1131F9E6D714AFE7847335C7DEF37A2F9243C7B618CD214C7F2B03B8896",
+      "bytes": 189196
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/termbase/relations.tsv",
+      "sha256": "D5FB34FA8486D9A505B4C55F9C0958EBA5F83FB66ECAA7EF14D1E5C0A75A4082",
+      "bytes": 883
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/termbase/term-variants.tsv",
+      "sha256": "6DB2385038B10A5323B321F6BB8893FDEA6F5C963B5E1FB1502B02932CD7FFA2",
+      "bytes": 156
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/termbase/terms.tsv",
+      "sha256": "B26834B023D1D6D5413D96B23AC2CE4BEFF21458E92B2E35021CF20DBE3CDFCD",
+      "bytes": 249635
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/0079-three-route/overlay-manifest.json",
+      "sha256": "23B55EC8DEC87A5025AE3AAC68762CD1944DF11798E74C6B4046955AF7A29A2A",
+      "bytes": 1075
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/0079-three-route/precise-delta.json",
+      "sha256": "CB4D6C84234AB20E98481D80778CC848066D4018B2C1D85265394D3B223980A3",
+      "bytes": 19502
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/adjudication.md",
+      "sha256": "CB757758A1F588D1187B50B2E7487F248F5BE858CEC6CD760F604016495E16B2",
+      "bytes": 7765
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/ck-exact-deltas.json",
+      "sha256": "DA8DEDE82A88FAAA16F11BFA675F3EFA6B7E8D6839B12DB16D8EEC54E2AE3D7E",
+      "bytes": 16943
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/ck-handoff-locks.json",
+      "sha256": "65C4C9EB85CA59B0423A9C7F5D66B7F856E7DF59B923D1433A0D9911CD9986CE",
+      "bytes": 15549
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/ck-producer.md",
+      "sha256": "915C502C9E8E70225132C2631DBB4068226D4EBA23A38AF65082933E5EDA1FF0",
+      "bytes": 12318
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/ck-usage-map.json",
+      "sha256": "6BA545223EB93C40D657CEB5AE852D3F6AA4296AABD55A5BF0F960D6EC2B963C",
+      "bytes": 18652
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/cq-counter-review.md",
+      "sha256": "C30F97D6D17A97728CC06B91CABF58046A16A33FCDC68466661558A027E470D9",
+      "bytes": 14828
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/cq-handoff-locks.json",
+      "sha256": "2BB9FD1C890C40435347905086DB2572A57D62ED996C76D3112D7699590E6FD4",
+      "bytes": 19515
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/cy-exact-deltas.json",
+      "sha256": "DAC864FF3E3CBB4823456499EC7F4A1385A41C30C9B7E42FB920115BA64F09EE",
+      "bytes": 16929
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/cy-handoff-locks.json",
+      "sha256": "EF8E05922F4101F9153A40E7F881B4F4E7A8CDDB0004597A500DAF89D2BA2D89",
+      "bytes": 18553
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/cy-producer-successor.md",
+      "sha256": "785DE3AE87FB27362A33B9526904D861A0DFD62FF65BEAC4DA362F311DDA1162",
+      "bytes": 12667
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/cy-producer.md",
+      "sha256": "463A07CD56C355AE4704554F50B89CCBF303A646FB5D46E0B1EF0098BAA6259A",
+      "bytes": 6758
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/cy-rework-deltas.json",
+      "sha256": "3828A4FB8E4C8CBECEDDEDE910A2A09C32BB8B691FBF2E810FED0527038DE90E",
+      "bytes": 15833
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/cy-usage-map.json",
+      "sha256": "DCE698F965E7C10B05771A6593E2561139B36B345A6721BFDC2940D672A6AA2C",
+      "bytes": 18667
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/da-counter-review.md",
+      "sha256": "5D2277167F72EC919149FD82DDEB1DF8E525D5BC361CBB22CDAF58D5507CB9D7",
+      "bytes": 12194
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/da-handoff-locks.json",
+      "sha256": "F34B541E179A930466C23CF13CE10ED55D700AB5EB63199C12E4E2059967AECA",
+      "bytes": 22415
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/counterwalker/overlay-manifest.json",
+      "sha256": "2EE61002B741EA8261332EB4C0F40C93093475D49A3AB6911B3FAEF5DF9F132E",
+      "bytes": 6597
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/C-decisions.json",
+      "sha256": "175F4C899F32DEA0506BB950610B348A238A92B225F161130B81DC0741227359",
+      "bytes": 5361
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/C-handoff-locks.json",
+      "sha256": "D707783BC3DFB80968B97F83167441E449C73A7249C6334995182781BE3DD243",
+      "bytes": 5702
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/C-review.md",
+      "sha256": "42CAFB84BBC72343925E34CEBBD7E52CB4C484C0C7A96F7C29FA7805D0A7486C",
+      "bytes": 7306
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/P-handoff-locks.json",
+      "sha256": "6EB4ACFAD2EB2C7106BEEA67C82DB41F1E940B2D4CBD57B5FF894034810AFC98",
+      "bytes": 6653
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/P-overlay.json",
+      "sha256": "E8A8CB3310587D9B53AEAFF433CE98C0A0BF0D72C47EE93CE9612FE63BF917CD",
+      "bytes": 5518
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/P-producer.md",
+      "sha256": "ADF7C950A67B836915378064FA3576D6467C85EB5D0175AF9E41DE45F360E06C",
+      "bytes": 3924
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/Q1-BL-producer293.new.txt",
+      "sha256": "57CEF56CC58ABF9E471458105CA9A326D70A213C65866F407FE271D574EF6862",
+      "bytes": 885
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/Q1-BL-producer293.old.txt",
+      "sha256": "8A6CC7351AECB79F71853316F932B6AA0FD4EEAD3BC2E08CEB650C86CF1D9625",
+      "bytes": 885
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/Q1-CU-index45.new.txt",
+      "sha256": "1D6812A0F4627D1BC0EDA1B638F4439D7B59F5DC23CD677DE9D84CBFB3C9EEDC",
+      "bytes": 1805
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/Q1-CU-index45.old.txt",
+      "sha256": "330BF6FAF65BA037F1929477640F6FC38EDA2ECE02E6CDD3AD4D8AE4D271E051",
+      "bytes": 1805
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/Q1-CU-producer46.new.txt",
+      "sha256": "821FEF5CEAE23CB0172E50A07DA062DF0D38D5C748A1454AE6AE779C595CE431",
+      "bytes": 516
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/Q1-CU-producer46.old.txt",
+      "sha256": "D199850165730B4FC048661CA403B38E0A67FEC9EEF7025012BB082CA65999B9",
+      "bytes": 516
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/R1-CU-use43.new.txt",
+      "sha256": "11CABD432CD4535866670441B8389F26F595D22AEB60D6EE26E592A7567317F2",
+      "bytes": 1442
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/R1-CU-use43.old.txt",
+      "sha256": "66BD7F2BDE678B559189FE3AF9A0476E4FE7F0997AF2E289D891D36E4D7EF1CB",
+      "bytes": 902
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/adjudication.md",
+      "sha256": "F9EEE54B005A2979A503BBD2A11283FC8965E9FD69BB06C8F93C7DEC70090E81",
+      "bytes": 3947
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/cultural/overlay-manifest.json",
+      "sha256": "2CCDF4B7D738AD2BDA3C4E10A32C963861F57F104865CA9A778EC5F5F7D5E50A",
+      "bytes": 6371
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/east-sea/C-counter-review.md",
+      "sha256": "67E6C833AD9A926DFF2AADBED2D1C458A9D4DA73AA14918DF3AC1B4F701EDA9A",
+      "bytes": 9217
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/east-sea/C-handoff-locks.json",
+      "sha256": "60934694D46A03D9D8A600DC3E0DE04F6953E1092E38F04976D3A4336B570F32",
+      "bytes": 15916
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/east-sea/C-reviewed-field.json",
+      "sha256": "C8596B1F549D3969C2FC71B1C2F959A18CC7E1B24FB014C6A962C4F20F3CAA22",
+      "bytes": 8572
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/east-sea/P-field-successors.json",
+      "sha256": "949750C5232770152D524E941C78734FCFBA4AA735196C8A7DDA9BD1125B6D31",
+      "bytes": 9328
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/east-sea/P-handoff-locks.json",
+      "sha256": "90D8A439AD47B359BF90CD1E70A2FD587FF86EA278EF43EFA16C6B28D6CD43B7",
+      "bytes": 9647
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/east-sea/P-producer.md",
+      "sha256": "A231E24E9B6900B096465FC1CA48FA4E4A2A1699DB8CAE23A0BE880A43F2DEAA",
+      "bytes": 6727
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/east-sea/adjudication.md",
+      "sha256": "83D69002BF42A05ED7021C99ED95F298D197A9DC2203738C5C19E9DC9833BB3B",
+      "bytes": 2944
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/east-sea/overlay-manifest.json",
+      "sha256": "23F1A43F89A87BBA7FB3294CB7FE75B65BA647EA75E82517E5A5AD0E4A97E068",
+      "bytes": 3480
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/adjudication.md",
+      "sha256": "7CDD4CB9E9B85475E0CAC84068ED56C320A02723E9147861150F400B33E3EFFB",
+      "bytes": 8390
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/counter-handoff-locks.json",
+      "sha256": "CF79961D994BA9BA8543D8C0853AF37BFBD83A84F9126B3231586C94759AAAFA",
+      "bytes": 7787
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/counter-review.md",
+      "sha256": "0A704F480CB288E479AA061C039325E8A4FE3986689E9052D23178C0475440FB",
+      "bytes": 12270
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/counter-route-review.json",
+      "sha256": "843E81B607CC8B52D0937A1D275B8B6C5B72965595FD954F8E4860921C974CAF",
+      "bytes": 245763
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/overlay-manifest.json",
+      "sha256": "E1A6D18C4036E46A8E18CDED9991A1F6FC6D735F55AB7E142A3BB3281673C427",
+      "bytes": 5780
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/precise-delta.json",
+      "sha256": "70C68366828BE9D16607CB499B03B8ED4BA6C3311A07022FE066F2911524DFF0",
+      "bytes": 99670
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/producer-handoff-locks.json",
+      "sha256": "E12D9AE751AF5FE71C5E9FE3D252E8E5A2AE997B110EE5F3EFBDFE6C39D220E9",
+      "bytes": 8260
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/producer.md",
+      "sha256": "A909D0C183E77309AA62172687740C8EEDEA6D7E6871C695553B69F2F063FB70",
+      "bytes": 11883
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/route-successor-counter-handoff-locks.json",
+      "sha256": "6C017EFEF1B3B40420681AC0E680023FF00144C7C987EBBDBF783434CD761C83",
+      "bytes": 6067
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/route-successor-counter-review.md",
+      "sha256": "E6F506ACB47D2AA5639B26E7A29D6C4FE77A761222E54E016F9A7386226B57A9",
+      "bytes": 8909
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/route-successor-delta.json",
+      "sha256": "B5ADDE3A1C6729666D8E91990210AB0D88793DFFCEB6D111B60F810AA5C34113",
+      "bytes": 4561
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/route-successor-handoff-locks.json",
+      "sha256": "7F1EED245258ED2C7279F7CB1F13AFFD84A8735E5A1778057091D4B6DDAAB157",
+      "bytes": 5906
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/route-successor-producer.md",
+      "sha256": "9D874279118118136B6ED16598DBA275CDB684DD50F663355333B13C1645BCB3",
+      "bytes": 4680
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/other/usage-routing.md",
+      "sha256": "7CCB0373880DF37493D1EB166C4C2CAFB1CAEC486D48048575596230B061C028",
+      "bytes": 5082
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/C-counter-review.md",
+      "sha256": "EB91A23F2339A19B55F536A8A4E35A0FAD0E773999F82D3A3EA3E75A889DF526",
+      "bytes": 14219
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/C-delta-review.tsv",
+      "sha256": "8B23C51C0C9EFDC3CCFB8CCA7EA42F60C369F99844C1B87F50DC86FFFDFFA5D9",
+      "bytes": 8829
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/C-handoff-locks.json",
+      "sha256": "346E47813382944E8AA23EA6BD174367C02AE8028A5407D180B05793B3F95996",
+      "bytes": 6510
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/C-reading-log.md",
+      "sha256": "4489BF9AD5C9FA4B9DFE0E954DB3F07223C266DC7CF7DB810ABCBB69B93CE483",
+      "bytes": 4998
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/C-usage-review.json",
+      "sha256": "B36692840BF393CA655C168F84DA31A54827798CBD55ED9357E6A7751AE62564",
+      "bytes": 120938
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/P-exact-deltas.json",
+      "sha256": "41F97173E92F95CA3E2FD213AD594B90B171F64B636B532D0098732001012F0C",
+      "bytes": 51580
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/P-handoff-locks.json",
+      "sha256": "424A4C34E093AEB61AE3108BD8296B27A0C1A17424DEF6DD7C381B72367AAB58",
+      "bytes": 5711
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/P-producer.md",
+      "sha256": "5B0E63325D7A0FD8A54D4FA5E6F201928A31D38966F39E779C9C96C37AECF42C",
+      "bytes": 21230
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/P-usage-map.json",
+      "sha256": "B5D96B5245445CA6AE6E1533BA2A76B978BA11B5DE64977745D9B9117968B95E",
+      "bytes": 19113
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/adjudication.md",
+      "sha256": "D92BD8FACA09E617CD233AF852B270F0441B3071633CDE70DAFEEFE14612B9C5",
+      "bytes": 9776
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/candidate/use-overlays/approved-local-20261011/techniques/overlay-manifest.json",
+      "sha256": "98ED1653CBE505EBF5CA7AF7830092FB46EDB181A3908E2EF73430C4E37C17F3",
+      "bytes": 4585
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/delivery.md",
+      "sha256": "691A1E63D503AAE0C04DD16739A074FEAF2B0F8528F20A96615E67527B92EBB6",
+      "bytes": 4439
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/evidence/0080-producer-delta.json",
+      "sha256": "59DA73D0628E842A4AD56FEEF444FC01BDAD40209AB532CAA1475784F5CDAC00",
+      "bytes": 306758
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/evidence/east-sea-field-successors.json",
+      "sha256": "949750C5232770152D524E941C78734FCFBA4AA735196C8A7DDA9BD1125B6D31",
+      "bytes": 9328
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/evidence/owner-promotion.json",
+      "sha256": "11B39B6D61D78A6A305AB2B54F13D6C46A73CC252C131CB9BD60AAADFF896AC1",
+      "bytes": 291835
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/evidence/retired-combination-result.json",
+      "sha256": "D4D3E62D3332C0FDEBE0CA6F9FE373752291A131702B891E47C9B623EC725102",
+      "bytes": 13024
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/handoff-locks.json",
+      "sha256": "55DF76A68115333EC6278ADBE636317F339D19C9CC68661FC1C3B13273F37ABD",
+      "bytes": 23029
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/owner-application.jsonl",
+      "sha256": "48A2150A8670D9F7D88A60D709ACA1825955ED38858FB3B276CC7015144F1062",
+      "bytes": 105589
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/projection-summary.json",
+      "sha256": "C8664CFD2A6BDC039DE925856EABC22D5B720474163A6054CA99D1D4C1CE8986",
+      "bytes": 2653
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/reproduction/prepare_candidate.py",
+      "sha256": "B165973373D0511883781D750425A4EC680C6199137E6F195A5D2A6576D64B1C",
+      "bytes": 63746
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/retired-application.jsonl",
+      "sha256": "CF25FA24080E29388AA08C74691A8309F489D10ABEB4D864B6F83B793D6EE406",
+      "bytes": 22669
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/source-locks.json",
+      "sha256": "BC72BD74CA22A593D1FA84EAAB7C28CAA6A57CAB7E8FDD2BD912681F9DB82E91",
+      "bytes": 52022
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-2/source-version-impact.json",
+      "sha256": "01C43B4F6B44E658D6A00CF550DAB29170F8C23E5ACBD3E33039DD06CC3392A5",
+      "bytes": 8733
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate-row-changes.jsonl",
+      "sha256": "1AE7B23884C1EFE9281414EAC7DAC2FF95C8C3C941F36DEFB81D275F57473065",
+      "bytes": 1342525
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/nomenclature/chinese-origins.tsv",
+      "sha256": "242E6F67D43F058554398AAC058B4D3CA8CD51455860DCFF44B30DA92C52EB19",
+      "bytes": 8085259
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/nomenclature/english-precedents.tsv",
+      "sha256": "E3D549F730F3156DC7CF11BEF598D083A54F5D014892AF27F26D90D8D386BF1E",
+      "bytes": 1572363
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/nomenclature/forms.tsv",
+      "sha256": "58E8FC4F3CBF8C519328C01947A0D940C5C9A7B67C5EFDBCEFC956D36DF584C2",
+      "bytes": 122947
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/nomenclature/items.tsv",
+      "sha256": "ADD4692851634D4CB8761964499B82683FF10DA40DC437D2D7593424AB60DC69",
+      "bytes": 2237983
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/nomenclature/name-analysis.tsv",
+      "sha256": "02C72D63D1088A7F1A7ECE5D2272C18FED13D3085906834EFDF36B0484A48542",
+      "bytes": 809326
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/nomenclature/rendering-candidates.tsv",
+      "sha256": "496DEA3AA7DFDDF85741625FD24EF19CC9051BFA630AB6A07448DA69B2D2C7F3",
+      "bytes": 5342495
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/packages/0078/effective-use-line-diff.jsonl",
+      "sha256": "A9F4A618AB9C9EA4F791F38C7C820E825829C8BE3BECEC49DA4B3AFFF9063FD8",
+      "bytes": 22859
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/packages/0078/effective-uses.jsonl",
+      "sha256": "4A15326CE0C142B1F749CC2BCC08A20B3B27EC73E32E2BF6D77310846EFBFDEA",
+      "bytes": 2681972
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/packages/0078/producer-candidate.json",
+      "sha256": "3B9B9304BF8DB2E126177CC4710D208BD3159C9AE9494BA22B15FBB760BEA4E8",
+      "bytes": 79515
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/packages/0078/row-diff.jsonl",
+      "sha256": "E4F88F3F1F89576956E68CA6547C6F237651DB6992AF7F9F56837885F933777F",
+      "bytes": 170053
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/packages/0080/coverage-map.jsonl",
+      "sha256": "9B91AC79CF2A581E3FE5FD69C52B7121B7FDA27A5829FE7F4DB5CF00457E4014",
+      "bytes": 137415
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/packages/0080/item-decisions.jsonl",
+      "sha256": "53F5ED65DA6BCFA8D7851CF03729618A5D5BA942E4C52A661AD78F7B0660B13A",
+      "bytes": 1250017
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/packages/0080/producer-candidate.json",
+      "sha256": "321696DEE074286791370012F411BAB01F94BCA221663D71051065060C6C9068",
+      "bytes": 2459588
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/packages/0080/row-diff.jsonl",
+      "sha256": "B9A6AFC6F97BCD97FD433FB4A1863385B80400AA2B99A2C4AF7104F8704EDCB6",
+      "bytes": 1240609
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/packages/0080/use-delta.jsonl",
+      "sha256": "69C5918C451591B4592E964FD49FC8E03295A296DEED8F930B66EDB874FA0CB5",
+      "bytes": 236974
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/research/sources.tsv",
+      "sha256": "850042E45A7C997AF10E781595328312DB77D1E0C5DD1FFA30125A470AC031A2",
+      "bytes": 892163
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/termbase/aliases.tsv",
+      "sha256": "64D8B391075704269222DD59C3ECD6B3AE6A6D8FCABB3C58FCD87D546910238C",
+      "bytes": 3487
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/termbase/entities.tsv",
+      "sha256": "55B8E1131F9E6D714AFE7847335C7DEF37A2F9243C7B618CD214C7F2B03B8896",
+      "bytes": 189196
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/termbase/relations.tsv",
+      "sha256": "D5FB34FA8486D9A505B4C55F9C0958EBA5F83FB66ECAA7EF14D1E5C0A75A4082",
+      "bytes": 883
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/termbase/term-variants.tsv",
+      "sha256": "6DB2385038B10A5323B321F6BB8893FDEA6F5C963B5E1FB1502B02932CD7FFA2",
+      "bytes": 156
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/termbase/terms.tsv",
+      "sha256": "B26834B023D1D6D5413D96B23AC2CE4BEFF21458E92B2E35021CF20DBE3CDFCD",
+      "bytes": 249635
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/0079-three-route/overlay-manifest.json",
+      "sha256": "23B55EC8DEC87A5025AE3AAC68762CD1944DF11798E74C6B4046955AF7A29A2A",
+      "bytes": 1075
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/0079-three-route/precise-delta.json",
+      "sha256": "CB4D6C84234AB20E98481D80778CC848066D4018B2C1D85265394D3B223980A3",
+      "bytes": 19502
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/adjudication.md",
+      "sha256": "CB757758A1F588D1187B50B2E7487F248F5BE858CEC6CD760F604016495E16B2",
+      "bytes": 7765
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/ck-exact-deltas.json",
+      "sha256": "DA8DEDE82A88FAAA16F11BFA675F3EFA6B7E8D6839B12DB16D8EEC54E2AE3D7E",
+      "bytes": 16943
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/ck-handoff-locks.json",
+      "sha256": "65C4C9EB85CA59B0423A9C7F5D66B7F856E7DF59B923D1433A0D9911CD9986CE",
+      "bytes": 15549
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/ck-producer.md",
+      "sha256": "915C502C9E8E70225132C2631DBB4068226D4EBA23A38AF65082933E5EDA1FF0",
+      "bytes": 12318
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/ck-usage-map.json",
+      "sha256": "6BA545223EB93C40D657CEB5AE852D3F6AA4296AABD55A5BF0F960D6EC2B963C",
+      "bytes": 18652
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/cq-counter-review.md",
+      "sha256": "C30F97D6D17A97728CC06B91CABF58046A16A33FCDC68466661558A027E470D9",
+      "bytes": 14828
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/cq-handoff-locks.json",
+      "sha256": "2BB9FD1C890C40435347905086DB2572A57D62ED996C76D3112D7699590E6FD4",
+      "bytes": 19515
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/cy-exact-deltas.json",
+      "sha256": "DAC864FF3E3CBB4823456499EC7F4A1385A41C30C9B7E42FB920115BA64F09EE",
+      "bytes": 16929
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/cy-handoff-locks.json",
+      "sha256": "EF8E05922F4101F9153A40E7F881B4F4E7A8CDDB0004597A500DAF89D2BA2D89",
+      "bytes": 18553
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/cy-producer-successor.md",
+      "sha256": "785DE3AE87FB27362A33B9526904D861A0DFD62FF65BEAC4DA362F311DDA1162",
+      "bytes": 12667
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/cy-producer.md",
+      "sha256": "463A07CD56C355AE4704554F50B89CCBF303A646FB5D46E0B1EF0098BAA6259A",
+      "bytes": 6758
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/cy-rework-deltas.json",
+      "sha256": "3828A4FB8E4C8CBECEDDEDE910A2A09C32BB8B691FBF2E810FED0527038DE90E",
+      "bytes": 15833
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/cy-usage-map.json",
+      "sha256": "DCE698F965E7C10B05771A6593E2561139B36B345A6721BFDC2940D672A6AA2C",
+      "bytes": 18667
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/da-counter-review.md",
+      "sha256": "5D2277167F72EC919149FD82DDEB1DF8E525D5BC361CBB22CDAF58D5507CB9D7",
+      "bytes": 12194
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/da-handoff-locks.json",
+      "sha256": "F34B541E179A930466C23CF13CE10ED55D700AB5EB63199C12E4E2059967AECA",
+      "bytes": 22415
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/counterwalker/overlay-manifest.json",
+      "sha256": "24A56DCCB738D74F0CCB5A1FEAFECE2AF650DE79E11E613F5AC582626B267FFB",
+      "bytes": 6597
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/C-decisions.json",
+      "sha256": "175F4C899F32DEA0506BB950610B348A238A92B225F161130B81DC0741227359",
+      "bytes": 5361
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/C-handoff-locks.json",
+      "sha256": "D707783BC3DFB80968B97F83167441E449C73A7249C6334995182781BE3DD243",
+      "bytes": 5702
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/C-review.md",
+      "sha256": "42CAFB84BBC72343925E34CEBBD7E52CB4C484C0C7A96F7C29FA7805D0A7486C",
+      "bytes": 7306
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/P-handoff-locks.json",
+      "sha256": "6EB4ACFAD2EB2C7106BEEA67C82DB41F1E940B2D4CBD57B5FF894034810AFC98",
+      "bytes": 6653
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/P-overlay.json",
+      "sha256": "E8A8CB3310587D9B53AEAFF433CE98C0A0BF0D72C47EE93CE9612FE63BF917CD",
+      "bytes": 5518
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/P-producer.md",
+      "sha256": "ADF7C950A67B836915378064FA3576D6467C85EB5D0175AF9E41DE45F360E06C",
+      "bytes": 3924
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/Q1-BL-producer293.new.txt",
+      "sha256": "57CEF56CC58ABF9E471458105CA9A326D70A213C65866F407FE271D574EF6862",
+      "bytes": 885
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/Q1-BL-producer293.old.txt",
+      "sha256": "8A6CC7351AECB79F71853316F932B6AA0FD4EEAD3BC2E08CEB650C86CF1D9625",
+      "bytes": 885
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/Q1-CU-index45.new.txt",
+      "sha256": "1D6812A0F4627D1BC0EDA1B638F4439D7B59F5DC23CD677DE9D84CBFB3C9EEDC",
+      "bytes": 1805
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/Q1-CU-index45.old.txt",
+      "sha256": "330BF6FAF65BA037F1929477640F6FC38EDA2ECE02E6CDD3AD4D8AE4D271E051",
+      "bytes": 1805
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/Q1-CU-producer46.new.txt",
+      "sha256": "821FEF5CEAE23CB0172E50A07DA062DF0D38D5C748A1454AE6AE779C595CE431",
+      "bytes": 516
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/Q1-CU-producer46.old.txt",
+      "sha256": "D199850165730B4FC048661CA403B38E0A67FEC9EEF7025012BB082CA65999B9",
+      "bytes": 516
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/R1-CU-use43.new.txt",
+      "sha256": "11CABD432CD4535866670441B8389F26F595D22AEB60D6EE26E592A7567317F2",
+      "bytes": 1442
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/R1-CU-use43.old.txt",
+      "sha256": "66BD7F2BDE678B559189FE3AF9A0476E4FE7F0997AF2E289D891D36E4D7EF1CB",
+      "bytes": 902
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/adjudication.md",
+      "sha256": "F9EEE54B005A2979A503BBD2A11283FC8965E9FD69BB06C8F93C7DEC70090E81",
+      "bytes": 3947
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/cultural/overlay-manifest.json",
+      "sha256": "0919A4AD22C2FDD4AD6A0DA91ED59ECC03A32572EFDE451D185D14B6CD4731E1",
+      "bytes": 6371
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/east-sea/C-counter-review.md",
+      "sha256": "67E6C833AD9A926DFF2AADBED2D1C458A9D4DA73AA14918DF3AC1B4F701EDA9A",
+      "bytes": 9217
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/east-sea/C-handoff-locks.json",
+      "sha256": "60934694D46A03D9D8A600DC3E0DE04F6953E1092E38F04976D3A4336B570F32",
+      "bytes": 15916
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/east-sea/C-reviewed-field.json",
+      "sha256": "C8596B1F549D3969C2FC71B1C2F959A18CC7E1B24FB014C6A962C4F20F3CAA22",
+      "bytes": 8572
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/east-sea/P-field-successors.json",
+      "sha256": "949750C5232770152D524E941C78734FCFBA4AA735196C8A7DDA9BD1125B6D31",
+      "bytes": 9328
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/east-sea/P-handoff-locks.json",
+      "sha256": "90D8A439AD47B359BF90CD1E70A2FD587FF86EA278EF43EFA16C6B28D6CD43B7",
+      "bytes": 9647
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/east-sea/P-producer.md",
+      "sha256": "A231E24E9B6900B096465FC1CA48FA4E4A2A1699DB8CAE23A0BE880A43F2DEAA",
+      "bytes": 6727
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/east-sea/adjudication.md",
+      "sha256": "83D69002BF42A05ED7021C99ED95F298D197A9DC2203738C5C19E9DC9833BB3B",
+      "bytes": 2944
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/east-sea/overlay-manifest.json",
+      "sha256": "F6263A800092B2FA911125D9AA6A90D8EABBC3B9DA63CFAD3B0BE06A49D8B7B7",
+      "bytes": 3480
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/adjudication.md",
+      "sha256": "7CDD4CB9E9B85475E0CAC84068ED56C320A02723E9147861150F400B33E3EFFB",
+      "bytes": 8390
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/counter-handoff-locks.json",
+      "sha256": "CF79961D994BA9BA8543D8C0853AF37BFBD83A84F9126B3231586C94759AAAFA",
+      "bytes": 7787
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/counter-review.md",
+      "sha256": "0A704F480CB288E479AA061C039325E8A4FE3986689E9052D23178C0475440FB",
+      "bytes": 12270
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/counter-route-review.json",
+      "sha256": "843E81B607CC8B52D0937A1D275B8B6C5B72965595FD954F8E4860921C974CAF",
+      "bytes": 245763
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/overlay-manifest.json",
+      "sha256": "C1410AAEAF4F3CC61947D3DEEB3ED48CFC38D1B55B2CB9B76D3E4200E3A9FD58",
+      "bytes": 5780
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/precise-delta.json",
+      "sha256": "70C68366828BE9D16607CB499B03B8ED4BA6C3311A07022FE066F2911524DFF0",
+      "bytes": 99670
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/producer-handoff-locks.json",
+      "sha256": "E12D9AE751AF5FE71C5E9FE3D252E8E5A2AE997B110EE5F3EFBDFE6C39D220E9",
+      "bytes": 8260
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/producer.md",
+      "sha256": "A909D0C183E77309AA62172687740C8EEDEA6D7E6871C695553B69F2F063FB70",
+      "bytes": 11883
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/route-successor-counter-handoff-locks.json",
+      "sha256": "6C017EFEF1B3B40420681AC0E680023FF00144C7C987EBBDBF783434CD761C83",
+      "bytes": 6067
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/route-successor-counter-review.md",
+      "sha256": "E6F506ACB47D2AA5639B26E7A29D6C4FE77A761222E54E016F9A7386226B57A9",
+      "bytes": 8909
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/route-successor-delta.json",
+      "sha256": "B5ADDE3A1C6729666D8E91990210AB0D88793DFFCEB6D111B60F810AA5C34113",
+      "bytes": 4561
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/route-successor-handoff-locks.json",
+      "sha256": "7F1EED245258ED2C7279F7CB1F13AFFD84A8735E5A1778057091D4B6DDAAB157",
+      "bytes": 5906
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/route-successor-producer.md",
+      "sha256": "9D874279118118136B6ED16598DBA275CDB684DD50F663355333B13C1645BCB3",
+      "bytes": 4680
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/other/usage-routing.md",
+      "sha256": "7CCB0373880DF37493D1EB166C4C2CAFB1CAEC486D48048575596230B061C028",
+      "bytes": 5082
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/C-counter-review.md",
+      "sha256": "EB91A23F2339A19B55F536A8A4E35A0FAD0E773999F82D3A3EA3E75A889DF526",
+      "bytes": 14219
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/C-delta-review.tsv",
+      "sha256": "8B23C51C0C9EFDC3CCFB8CCA7EA42F60C369F99844C1B87F50DC86FFFDFFA5D9",
+      "bytes": 8829
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/C-handoff-locks.json",
+      "sha256": "346E47813382944E8AA23EA6BD174367C02AE8028A5407D180B05793B3F95996",
+      "bytes": 6510
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/C-reading-log.md",
+      "sha256": "4489BF9AD5C9FA4B9DFE0E954DB3F07223C266DC7CF7DB810ABCBB69B93CE483",
+      "bytes": 4998
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/C-usage-review.json",
+      "sha256": "B36692840BF393CA655C168F84DA31A54827798CBD55ED9357E6A7751AE62564",
+      "bytes": 120938
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/P-exact-deltas.json",
+      "sha256": "41F97173E92F95CA3E2FD213AD594B90B171F64B636B532D0098732001012F0C",
+      "bytes": 51580
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/P-handoff-locks.json",
+      "sha256": "424A4C34E093AEB61AE3108BD8296B27A0C1A17424DEF6DD7C381B72367AAB58",
+      "bytes": 5711
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/P-producer.md",
+      "sha256": "5B0E63325D7A0FD8A54D4FA5E6F201928A31D38966F39E779C9C96C37AECF42C",
+      "bytes": 21230
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/P-usage-map.json",
+      "sha256": "B5D96B5245445CA6AE6E1533BA2A76B978BA11B5DE64977745D9B9117968B95E",
+      "bytes": 19113
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/adjudication.md",
+      "sha256": "D92BD8FACA09E617CD233AF852B270F0441B3071633CDE70DAFEEFE14612B9C5",
+      "bytes": 9776
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/candidate/use-overlays/approved-local-20261011/techniques/overlay-manifest.json",
+      "sha256": "FA8C02D3C983F583C3654A5096619DB12AB31E458E5A75411F01E14A831DD519",
+      "bytes": 4585
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/delivery.md",
+      "sha256": "1EE2E70093CB0B8C89CC82920BB0855E2573FD48BA43B56ACB9808BF739B10A0",
+      "bytes": 4439
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/evidence/0080-producer-delta.json",
+      "sha256": "59DA73D0628E842A4AD56FEEF444FC01BDAD40209AB532CAA1475784F5CDAC00",
+      "bytes": 306758
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/evidence/east-sea-field-successors.json",
+      "sha256": "949750C5232770152D524E941C78734FCFBA4AA735196C8A7DDA9BD1125B6D31",
+      "bytes": 9328
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/evidence/owner-promotion.json",
+      "sha256": "11B39B6D61D78A6A305AB2B54F13D6C46A73CC252C131CB9BD60AAADFF896AC1",
+      "bytes": 291835
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/evidence/retired-combination-result.json",
+      "sha256": "D4D3E62D3332C0FDEBE0CA6F9FE373752291A131702B891E47C9B623EC725102",
+      "bytes": 13024
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/handoff-locks.json",
+      "sha256": "8E8E3FDD349B04544508AAF37454378CDE78D02300AD38451DDC8EC1E63805EB",
+      "bytes": 23029
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/owner-application.jsonl",
+      "sha256": "48A2150A8670D9F7D88A60D709ACA1825955ED38858FB3B276CC7015144F1062",
+      "bytes": 105589
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/projection-summary.json",
+      "sha256": "C8664CFD2A6BDC039DE925856EABC22D5B720474163A6054CA99D1D4C1CE8986",
+      "bytes": 2653
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/reproduction/prepare_candidate.py",
+      "sha256": "B165973373D0511883781D750425A4EC680C6199137E6F195A5D2A6576D64B1C",
+      "bytes": 63746
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/retired-application.jsonl",
+      "sha256": "CF25FA24080E29388AA08C74691A8309F489D10ABEB4D864B6F83B793D6EE406",
+      "bytes": 22669
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/source-locks.json",
+      "sha256": "F7C005CF99583F15AAC005B84D6798FC46629AA89B4D84A137E606F8E6816CF3",
+      "bytes": 52033
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced-3/source-version-impact.json",
+      "sha256": "01C43B4F6B44E658D6A00CF550DAB29170F8C23E5ACBD3E33039DD06CC3392A5",
+      "bytes": 8733
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/nomenclature/chinese-origins.tsv",
+      "sha256": "242E6F67D43F058554398AAC058B4D3CA8CD51455860DCFF44B30DA92C52EB19",
+      "bytes": 8085259
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/nomenclature/english-precedents.tsv",
+      "sha256": "E3D549F730F3156DC7CF11BEF598D083A54F5D014892AF27F26D90D8D386BF1E",
+      "bytes": 1572363
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/nomenclature/forms.tsv",
+      "sha256": "58E8FC4F3CBF8C519328C01947A0D940C5C9A7B67C5EFDBCEFC956D36DF584C2",
+      "bytes": 122947
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/nomenclature/items.tsv",
+      "sha256": "ADD4692851634D4CB8761964499B82683FF10DA40DC437D2D7593424AB60DC69",
+      "bytes": 2237983
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/nomenclature/name-analysis.tsv",
+      "sha256": "02C72D63D1088A7F1A7ECE5D2272C18FED13D3085906834EFDF36B0484A48542",
+      "bytes": 809326
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/nomenclature/rendering-candidates.tsv",
+      "sha256": "496DEA3AA7DFDDF85741625FD24EF19CC9051BFA630AB6A07448DA69B2D2C7F3",
+      "bytes": 5342495
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/packages/0078/effective-use-line-diff.jsonl",
+      "sha256": "A9F4A618AB9C9EA4F791F38C7C820E825829C8BE3BECEC49DA4B3AFFF9063FD8",
+      "bytes": 22859
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/packages/0078/effective-uses.jsonl",
+      "sha256": "4A15326CE0C142B1F749CC2BCC08A20B3B27EC73E32E2BF6D77310846EFBFDEA",
+      "bytes": 2681972
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/packages/0078/producer-candidate.json",
+      "sha256": "3B9B9304BF8DB2E126177CC4710D208BD3159C9AE9494BA22B15FBB760BEA4E8",
+      "bytes": 79515
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/packages/0078/row-diff.jsonl",
+      "sha256": "E4F88F3F1F89576956E68CA6547C6F237651DB6992AF7F9F56837885F933777F",
+      "bytes": 170053
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/research/sources.tsv",
+      "sha256": "850042E45A7C997AF10E781595328312DB77D1E0C5DD1FFA30125A470AC031A2",
+      "bytes": 892163
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/termbase/aliases.tsv",
+      "sha256": "64D8B391075704269222DD59C3ECD6B3AE6A6D8FCABB3C58FCD87D546910238C",
+      "bytes": 3487
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/termbase/entities.tsv",
+      "sha256": "55B8E1131F9E6D714AFE7847335C7DEF37A2F9243C7B618CD214C7F2B03B8896",
+      "bytes": 189196
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/termbase/relations.tsv",
+      "sha256": "D5FB34FA8486D9A505B4C55F9C0958EBA5F83FB66ECAA7EF14D1E5C0A75A4082",
+      "bytes": 883
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/termbase/term-variants.tsv",
+      "sha256": "6DB2385038B10A5323B321F6BB8893FDEA6F5C963B5E1FB1502B02932CD7FFA2",
+      "bytes": 156
+    },
+    {
+      "path": "mechanical-reproduction/candidate-delivery-reproduced/candidate/termbase/terms.tsv",
+      "sha256": "B26834B023D1D6D5413D96B23AC2CE4BEFF21458E92B2E35021CF20DBE3CDFCD",
+      "bytes": 249635
+    },
+    {
+      "path": "mechanical-reproduction/prepare_candidate.adapted.py",
+      "sha256": "B165973373D0511883781D750425A4EC680C6199137E6F195A5D2A6576D64B1C",
+      "bytes": 63746
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/nomenclature/chinese-origins.tsv",
+      "sha256": "242E6F67D43F058554398AAC058B4D3CA8CD51455860DCFF44B30DA92C52EB19",
+      "bytes": 8085259
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/nomenclature/english-precedents.tsv",
+      "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609",
+      "bytes": 1563307
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/nomenclature/forms.tsv",
+      "sha256": "58E8FC4F3CBF8C519328C01947A0D940C5C9A7B67C5EFDBCEFC956D36DF584C2",
+      "bytes": 122947
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/nomenclature/items.tsv",
+      "sha256": "AE5F5F4BB7A6D769074A8DDD94ED416AE2E27ECD1509D1FA658915A27723D41B",
+      "bytes": 2236143
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/nomenclature/name-analysis.tsv",
+      "sha256": "02C72D63D1088A7F1A7ECE5D2272C18FED13D3085906834EFDF36B0484A48542",
+      "bytes": 809326
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/nomenclature/rendering-candidates.tsv",
+      "sha256": "AC4B30BD207BE537C241B66B5D2D6C9B26695D8D5C6D186C5990CFADC671C165",
+      "bytes": 5339511
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/research/sources.tsv",
+      "sha256": "E31C3E8F8D6D7D6DCC349872299DC0594A94F09F78AA38D09A9D9106E221DCB5",
+      "bytes": 891443
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/termbase/aliases.tsv",
+      "sha256": "64D8B391075704269222DD59C3ECD6B3AE6A6D8FCABB3C58FCD87D546910238C",
+      "bytes": 3487
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/termbase/entities.tsv",
+      "sha256": "9F3287DFD5BB2F0A4490ECAD73F73C7422D4B4E73393C4CD56868BC909D65C16",
+      "bytes": 130918
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/termbase/relations.tsv",
+      "sha256": "D5FB34FA8486D9A505B4C55F9C0958EBA5F83FB66ECAA7EF14D1E5C0A75A4082",
+      "bytes": 883
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/termbase/term-variants.tsv",
+      "sha256": "6DB2385038B10A5323B321F6BB8893FDEA6F5C963B5E1FB1502B02932CD7FFA2",
+      "bytes": 156
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/candidate/termbase/terms.tsv",
+      "sha256": "C3D75716B45750F24A00E18DB27DCAF0527701354261C68A2921599A97B0E17F",
+      "bytes": 249607
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/handoff-locks.json",
+      "sha256": "F024975C7FF5600C6228858C826976FCBC11DB5F259E66CE503085DAF66154F4",
+      "bytes": 84884
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/owner-projection-inventory.jsonl",
+      "sha256": "ACAC1560DDB0647BAF3ADF8468D872772576DEC7E37EABEC5ED83DB9196DDE37",
+      "bytes": 62184
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/packages/0078/producer-candidate.json",
+      "sha256": "04BFAD2A97ECDCD5F300E3C7B74EC20513AB9E316B6B160694B347D21DA0CE5C",
+      "bytes": 81770
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/packages/0078/row-diff.jsonl",
+      "sha256": "31D4608CA0D709599E64DEB21A796F283B9824279ED5AD522E6C1E3C7B10F9E6",
+      "bytes": 141887
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/packages/0079/producer-candidate.json",
+      "sha256": "B12D9BEC5F404CB750659DF347FE0C37C495EBCB683CAB832B69A71A6A2232B5",
+      "bytes": 645122
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/packages/0079/row-diff.jsonl",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "bytes": 0
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/packages/0080/producer-candidate.json",
+      "sha256": "321696DEE074286791370012F411BAB01F94BCA221663D71051065060C6C9068",
+      "bytes": 2459588
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/packages/0080/row-diff.jsonl",
+      "sha256": "B9A6AFC6F97BCD97FD433FB4A1863385B80400AA2B99A2C4AF7104F8704EDCB6",
+      "bytes": 1240609
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/projection-gaps.json",
+      "sha256": "B0A178A9DD8190F419A98250055110C4F3A3ABF0D937AFDB9905FC641AC3F1DD",
+      "bytes": 72097
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/projection.md",
+      "sha256": "DE7441DCDE63595B29C358DCEE9CF9D7FF68BA8D63A4B0947D7CC47EAC88767A",
+      "bytes": 3551
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/source-binding-overrides.jsonl",
+      "sha256": "9C6D26B87C9C2A1BC51AACD25C1550DC668707BC3D02FF6B4818C8920BADBCFF",
+      "bytes": 4707
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/source-version-impact.json",
+      "sha256": "514C1F9AC0D6BF9DAD143F873C73A4FE66FBE0EF6CB5D2F5A0E0D13F9C4BD698",
+      "bytes": 7181
+    },
+    {
+      "path": "mechanical-reproduction/v-base-reproduced/standard-function-checks.json",
+      "sha256": "E3769FCFF31585A163B0D15C998DBB1FA9DFA54D517CBCACA9E625716164CF53",
+      "bytes": 70736
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/nomenclature/chinese-origins.tsv",
+      "sha256": "242E6F67D43F058554398AAC058B4D3CA8CD51455860DCFF44B30DA92C52EB19",
+      "bytes": 8085259
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/nomenclature/english-precedents.tsv",
+      "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609",
+      "bytes": 1563307
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/nomenclature/forms.tsv",
+      "sha256": "58E8FC4F3CBF8C519328C01947A0D940C5C9A7B67C5EFDBCEFC956D36DF584C2",
+      "bytes": 122947
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/nomenclature/items.tsv",
+      "sha256": "AE5F5F4BB7A6D769074A8DDD94ED416AE2E27ECD1509D1FA658915A27723D41B",
+      "bytes": 2236143
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/nomenclature/name-analysis.tsv",
+      "sha256": "02C72D63D1088A7F1A7ECE5D2272C18FED13D3085906834EFDF36B0484A48542",
+      "bytes": 809326
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/nomenclature/rendering-candidates.tsv",
+      "sha256": "AC4B30BD207BE537C241B66B5D2D6C9B26695D8D5C6D186C5990CFADC671C165",
+      "bytes": 5339511
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/research/sources.tsv",
+      "sha256": "E31C3E8F8D6D7D6DCC349872299DC0594A94F09F78AA38D09A9D9106E221DCB5",
+      "bytes": 891443
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/termbase/aliases.tsv",
+      "sha256": "64D8B391075704269222DD59C3ECD6B3AE6A6D8FCABB3C58FCD87D546910238C",
+      "bytes": 3487
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/termbase/entities.tsv",
+      "sha256": "9F3287DFD5BB2F0A4490ECAD73F73C7422D4B4E73393C4CD56868BC909D65C16",
+      "bytes": 130918
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/termbase/relations.tsv",
+      "sha256": "D5FB34FA8486D9A505B4C55F9C0958EBA5F83FB66ECAA7EF14D1E5C0A75A4082",
+      "bytes": 883
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/termbase/term-variants.tsv",
+      "sha256": "6DB2385038B10A5323B321F6BB8893FDEA6F5C963B5E1FB1502B02932CD7FFA2",
+      "bytes": 156
+    },
+    {
+      "path": "mechanical-reproduction/v-base/candidate/termbase/terms.tsv",
+      "sha256": "C3D75716B45750F24A00E18DB27DCAF0527701354261C68A2921599A97B0E17F",
+      "bytes": 249607
+    },
+    {
+      "path": "mechanical-reproduction/v-base/handoff-locks.json",
+      "sha256": "54899F677B283D208C8C4C4F1F480532E04213BBC807AAFF2AB51986DB930B01",
+      "bytes": 84873
+    },
+    {
+      "path": "mechanical-reproduction/v-base/owner-projection-inventory.jsonl",
+      "sha256": "ACAC1560DDB0647BAF3ADF8468D872772576DEC7E37EABEC5ED83DB9196DDE37",
+      "bytes": 62184
+    },
+    {
+      "path": "mechanical-reproduction/v-base/packages/0078/producer-candidate.json",
+      "sha256": "04BFAD2A97ECDCD5F300E3C7B74EC20513AB9E316B6B160694B347D21DA0CE5C",
+      "bytes": 81770
+    },
+    {
+      "path": "mechanical-reproduction/v-base/packages/0078/row-diff.jsonl",
+      "sha256": "31D4608CA0D709599E64DEB21A796F283B9824279ED5AD522E6C1E3C7B10F9E6",
+      "bytes": 141887
+    },
+    {
+      "path": "mechanical-reproduction/v-base/packages/0079/producer-candidate.json",
+      "sha256": "B12D9BEC5F404CB750659DF347FE0C37C495EBCB683CAB832B69A71A6A2232B5",
+      "bytes": 645122
+    },
+    {
+      "path": "mechanical-reproduction/v-base/packages/0079/row-diff.jsonl",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "bytes": 0
+    },
+    {
+      "path": "mechanical-reproduction/v-base/packages/0080/producer-candidate.json",
+      "sha256": "321696DEE074286791370012F411BAB01F94BCA221663D71051065060C6C9068",
+      "bytes": 2459588
+    },
+    {
+      "path": "mechanical-reproduction/v-base/packages/0080/row-diff.jsonl",
+      "sha256": "B9A6AFC6F97BCD97FD433FB4A1863385B80400AA2B99A2C4AF7104F8704EDCB6",
+      "bytes": 1240609
+    },
+    {
+      "path": "mechanical-reproduction/v-base/projection-gaps.json",
+      "sha256": "B0A178A9DD8190F419A98250055110C4F3A3ABF0D937AFDB9905FC641AC3F1DD",
+      "bytes": 72097
+    },
+    {
+      "path": "mechanical-reproduction/v-base/projection.md",
+      "sha256": "DE7441DCDE63595B29C358DCEE9CF9D7FF68BA8D63A4B0947D7CC47EAC88767A",
+      "bytes": 3551
+    },
+    {
+      "path": "mechanical-reproduction/v-base/source-binding-overrides.jsonl",
+      "sha256": "9C6D26B87C9C2A1BC51AACD25C1550DC668707BC3D02FF6B4818C8920BADBCFF",
+      "bytes": 4707
+    },
+    {
+      "path": "mechanical-reproduction/v-base/source-version-impact.json",
+      "sha256": "514C1F9AC0D6BF9DAD143F873C73A4FE66FBE0EF6CB5D2F5A0E0D13F9C4BD698",
+      "bytes": 7181
+    },
+    {
+      "path": "mechanical-reproduction/v-base/standard-function-checks.json",
+      "sha256": "E3769FCFF31585A163B0D15C998DBB1FA9DFA54D517CBCACA9E625716164CF53",
+      "bytes": 70736
+    },
+    {
+      "path": "verification.json",
+      "sha256": "49F667A989D2B704CCFAD2D647E2D2C0C10CC71F7F876BD2952C4BCDDC5D9184",
+      "bytes": 2736808
+    },
+    {
+      "path": "verification.md",
+      "sha256": "CACABEF1EDFE46D0DADFBF39CB127B3C626831DAAA970CC4F73D4F86EB318807",
+      "bytes": 5046
+    },
+    {
+      "path": "verify_candidate.py",
+      "sha256": "3993578E02D7F6E083A0EB7C04EF1775F70897DDF7412A3855B06C0AFE2877BC",
+      "bytes": 78127
+    }
+  ],
+  "self_hash_policy": "handoff-locks.json does not hash itself; host-managed prompt/request/stdout/stderr/result files are excluded"
+}

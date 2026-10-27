@@ -1,0 +1,176 @@
+{
+  "record_type": "tp3_b001_independent_fact_check",
+  "state": "frozen",
+  "codex_thread_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "timing": {
+    "started_utc": "2026-10-02T17:51:37Z",
+    "frozen_utc": "2026-10-02T18:06:36Z",
+    "local_work_date": "2026-10-03"
+  },
+  "scope": {
+    "batch_id": "B001",
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "production": {
+      "path": "docs/research/translation-preparation/tp3-b001-production.md",
+      "sha256": "12D020D5366B4F9C606E1DBCF85967FBF202C828712672EC17CB747E8FCBC113"
+    },
+    "production_record": {
+      "path": "build/translation-preparation/tp3-v3/b001-production.json",
+      "sha256": "16462E10AB074D4534909AF1C0E24A33AEC3CCEC76F34AD04603FFA266430168"
+    },
+    "blind": {
+      "path": "docs/research/translation-preparation/tp3-b001-blind.md",
+      "sha256": "1D3A91050E108554E564BC0CC189D38180B545BB9EEC191505272A4CA5C3ED9B"
+    },
+    "blind_record": {
+      "path": "build/translation-preparation/tp3-v3/b001-blind.json",
+      "sha256": "362CB858084C27836B18C9F3323D711A5D1246F409FC46B19594EA3A2E497197"
+    },
+    "production_and_blind_unchanged": true,
+    "independent_full_batch_read": false
+  },
+  "full_source_reads": [
+    {
+      "source": "SU-000008",
+      "paragraphs": 30,
+      "characters": 2085,
+      "first": "SU-000008-P0001",
+      "last": "SU-000008-P0030",
+      "complete": true,
+      "truncation_supplemented": false
+    },
+    {
+      "source": "SU-000014",
+      "paragraphs": 33,
+      "characters": 2023,
+      "first": "SU-000014-P0001",
+      "last": "SU-000014-P0033",
+      "complete": true,
+      "truncation_supplemented": false
+    },
+    {
+      "source": "SU-000020",
+      "paragraphs": 32,
+      "characters": 2045,
+      "first": "SU-000020-P0001",
+      "last": "SU-000020-P0032",
+      "complete": true,
+      "truncation_supplemented": false
+    },
+    {
+      "source": "SU-000023",
+      "paragraphs": 35,
+      "characters": 1964,
+      "first": "SU-000023-P0001",
+      "last": "SU-000023-P0035",
+      "complete": true,
+      "truncation_supplemented": false
+    },
+    {
+      "source": "SU-000031",
+      "paragraphs": 34,
+      "characters": 1938,
+      "first": "SU-000031-P0001",
+      "last": "SU-000031-P0034",
+      "complete": true,
+      "truncation_supplemented": false
+    },
+    {
+      "source": "SU-000032",
+      "paragraphs": 37,
+      "characters": 2045,
+      "first": "SU-000032-P0001",
+      "last": "SU-000032-P0037",
+      "complete": true,
+      "truncation_supplemented": false
+    }
+  ],
+  "additional_read": [
+    "SU-000052-P0042"
+  ],
+  "total_full_source_read": {
+    "sources": 6,
+    "paragraphs": 201,
+    "characters": 12100
+  },
+  "extra_calls": {
+    "budget": 24,
+    "B001_blind": 2,
+    "B001_check": 9,
+    "B001_total": 11,
+    "remaining": 13,
+    "check_calls": [
+      "windows SU-000008, 014, 020, 023, 031, 032",
+      "石珠 query ×2 (63 hits; latter recomputed post32 count)",
+      "SU-000052-P0042 paragraph"
+    ]
+  },
+  "candidate": {
+    "id": "B001-C01",
+    "disposition": "retain_as_candidate_with_narrowed_wording",
+    "facts": "Local identity and reveal sequence supported; 内丹, inscription, and timing remain character conjecture/conclusion.",
+    "use": "Avoid converting conjecture to fact, changing cloud counts, or overstating the inscription/time evidence.",
+    "scope": "The B001 bead only; later 石珠 lexical hits do not establish identity.",
+    "weight": "Proportionate when origin, manufacture, full mechanism, and global identity are excluded.",
+    "caution": "SU-000023-P0013 literally has 上面的十多云全部消失不见; do not normalize to a definite ten-cloud threshold."
+  },
+  "metadata_correction": {
+    "frozen_report_claim": {
+      "total": 63,
+      "after_B001": 54
+    },
+    "correct": {
+      "total": 63,
+      "after_ordinal_32": 41,
+      "first": "SU-000046-P0010",
+      "last": "SU-001234-P0041"
+    },
+    "cause": "Original filter was ordinal >10, not >32; independently recomputed.",
+    "does_not_prove_same_referent": true
+  },
+  "unselected_blind_finding": {
+    "disposition": "minimum_supplement_recommended",
+    "anchors": [
+      "SU-000031-P0029",
+      "SU-000031-P0031",
+      "SU-000031-P0033",
+      "SU-000031-P0034",
+      "SU-000032-P0001",
+      "SU-000032-P0002",
+      "SU-000032-P0003",
+      "SU-000052-P0042"
+    ],
+    "use": "Preserve 雪水/泉水 wording and speaker attribution; SU-000032 referent remains unresolved.",
+    "object_history_or_emendation_required": false
+  },
+  "coverage_audit": {
+    "path": "build/translation-preparation/tp3-v3/b001-initial-coverage-audit.json",
+    "sha256": "4D5E4450101D63FB985E799BAC2891D11D6DEAD926A33D41426A2C8F802DE240",
+    "root_observation_path": "build/translation-preparation/tp3-v3/b001-root-command-observation.json",
+    "root_observation_sha256": "4C5D90DDF947E14BFEAA7A27387FDC0BC261D9CFD3C281E205772D49C49C14F5",
+    "reported": "Sixteen full display windows cover the assigned 32 sources; this checker did not independently reread them all."
+  },
+  "input_sha256": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "data/research/translation-preparation/tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "[historical staging]/data/source/zh-critical.snapshot.txt": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "[historical staging]/data/book-registry-v1/registry.sqlite3": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+    "docs/research/translation-preparation/tp3-b001-production.md": "12D020D5366B4F9C606E1DBCF85967FBF202C828712672EC17CB747E8FCBC113",
+    "build/translation-preparation/tp3-v3/b001-production.json": "16462E10AB074D4534909AF1C0E24A33AEC3CCEC76F34AD04603FFA266430168",
+    "docs/research/translation-preparation/tp3-b001-blind.md": "1D3A91050E108554E564BC0CC189D38180B545BB9EEC191505272A4CA5C3ED9B",
+    "build/translation-preparation/tp3-v3/b001-blind.json": "362CB858084C27836B18C9F3323D711A5D1246F409FC46B19594EA3A2E497197",
+    "build/translation-preparation/tp3-v3/b001-initial-coverage-audit.json": "4D5E4450101D63FB985E799BAC2891D11D6DEAD926A33D41426A2C8F802DE240",
+    "build/translation-preparation/tp3-v3/b001-root-command-observation.json": "4C5D90DDF947E14BFEAA7A27387FDC0BC261D9CFD3C281E205772D49C49C14F5",
+    "build/zh-critical.txt": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+  },
+  "output": {
+    "report_path": "docs/research/translation-preparation/tp3-b001-check.md",
+    "report_sha256": "0169B503CF1154BEFD10E942C302DF1199A1269002AB936DB2168AAB2F7F29E0",
+    "record_path": "build/translation-preparation/tp3-v3/b001-check.json",
+    "record_hash_reported_in_closeout": true
+  }
+}

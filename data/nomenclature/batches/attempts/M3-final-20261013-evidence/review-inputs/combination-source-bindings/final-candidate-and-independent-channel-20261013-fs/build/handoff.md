@@ -1,0 +1,7 @@
+# Handoff
+
+The complete, nonaccepted candidate is `build/candidate-combination/`. Its internal output lock covers 608 files and hashes to `A51D3C849C3670B37E3AB725FCA1532E5BE13B086E76AB5B9D0E74FCB2182911`. The main task can consume the package member JSONLs, current M2 binding, FN02 applied surfaces, ENPR allocation map, and exact 6,459-row route index directly.
+
+M1/M2 remain accepted; M3 remains false. The standard-library pipeline read-only validation found that the candidate Chinese projection matches accepted M2, but returned `valid=false`: all 757 nomenclature errors are preserved candidate `canonical_owner_id` references absent from the current termbase, and the snapshot validator consequently reports `complete=false`. The complete error list is `build/candidate-validator-errors.jsonl`; no accepted M2 field, formal gate, or termbase entry was changed. No literary P/C/A work, receipts, acceptance, formal writes, or M3 assembly occurred. The 270 NAME proposals remain a separate unaccepted overlay; 21 ENPR rows use the single allocation range `ENPR-002741`–`ENPR-002761`; all 6459 original use rows remain preserved.
+
+See `build/reconciliation-report.md`, `build/candidate-diff.tsv`, `build/input-locks.json`, and `build/output-locks.json`. FN02 independent verification is not claimed. The exact thread identity recorded for this work is `01a1330a-b992-7250-bba3-a493a41dc162` from `stdout.jsonl`'s `thread.started` event; no receipt or signature was made.

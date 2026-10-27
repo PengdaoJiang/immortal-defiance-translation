@@ -1,0 +1,299 @@
+{
+  "record_version": 1,
+  "stage": "p2",
+  "execution_context": "/root/v3_validation_beta",
+  "status": "Chinese experimental candidate; no formal acceptance",
+  "access_date": "2026-10-02",
+  "timezone": "Asia/Shanghai",
+  "identity": {
+    "task_id": "01a0fd28-2ecd-7d72-8f35-b13a1d81cc27",
+    "CODEX_THREAD_ID": "01a0fd28-2ecd-7d72-8f35-b13a1d81cc27",
+    "source": "Actual PowerShell environment [Environment]::GetEnvironmentVariable('CODEX_THREAD_ID'), observed again at stage-two start. This is the environment value, not a claim of a separate sidebar task.",
+    "model": {
+      "exact_identifier": null,
+      "CODEX_MODEL": null,
+      "available_description": "Developer instructions describe Codex as an agent based on GPT-6.",
+      "limitations": "CODEX_MODEL produced no value. Exact model/deployment identifier unavailable; no invented model measurement."
+    }
+  },
+  "timing": {
+    "started_at": "2026-10-02T23:19:11.8349225+08:00",
+    "last_memo_frozen_at": "2026-10-02T23:21:41.6603756+08:00",
+    "run_record_finalized_at": "2026-10-02T23:25:02.362462+08:00",
+    "measurement": "Actual local wall-clock observations. Neither tool execution milliseconds nor total wall time is claimed as cognitive/thinking duration."
+  },
+  "read_files": [
+    {
+      "path": "build/translation-preparation/paired-v3/source/E05-phase2.txt",
+      "sha256": "E368CE0B2AF722500ED2937B4C263F80137452528D6587B5CB05E8F70084EB32",
+      "read_scope": "Full packet; SU-000562-P0001—P0064, 64 paragraphs, 3228 source characters; not truncated."
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-validation-beta-E05-p1.md",
+      "sha256": "7BB1BBDB6B53030EA8D8A6EA04E55A27A29FB2565FF79CF380817F6152325E55",
+      "read_scope": "Full own frozen p1 memo, after full E05 p2 packet."
+    },
+    {
+      "path": "build/translation-preparation/paired-v3/source/E06-phase2.txt",
+      "sha256": "76EE211231C4F9985DF56E73418B8F49CC07CB78B8A5D6CD6BE1F99B9BE2FD48",
+      "read_scope": "Full packet; SU-001412-P0001—P0068, 68 paragraphs, 3213 source characters; not truncated."
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-validation-beta-E06-p1.md",
+      "sha256": "DE524D789A21D335899BB4AEE6F782EE2B717910980CE0047A193704A4C51FF1",
+      "read_scope": "Full own frozen p1 memo, after full E06 p2 packet."
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-validation-beta-E05-p2.md",
+      "sha256": "B15D7298DE34CC4EDCF8B73F11229608E7A8C3A8AE313D7B5F03D68F6A86655B",
+      "read_scope": "Own output for body count and hash."
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-validation-beta-E06-p2.md",
+      "sha256": "9EA9BBE3C868827760B0DDC443A1A8013FC934C8CD2621201EF2C9064D2E7C0E",
+      "read_scope": "Own output for body count and hash."
+    }
+  ],
+  "hash_only_verification": [
+    {
+      "path": "build/translation-preparation/paired-v3/v3-validation-beta-p1-run.json",
+      "expected_sha256": "2721D8C5E31C7A68B01F6E17A25029B489D83B0B94B7B9B1C0355FE622E5FE37",
+      "scope": "Hash verification only; narrative content not reread in p2."
+    }
+  ],
+  "retained_context_not_reread": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "use": "Scope and pause rules retained from p1."
+    },
+    {
+      "path": "docs/research/translation-preparation/paired-consumer-instructions-v3.md",
+      "sha256": "E03543FB7089CD9E8FAEA7D6182D1F6B96E5E7A8726E1118C49E9DE92E2B8CE4",
+      "use": "Same neutral task and 700-Han limit; kept/new/actual revision distinction."
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "use": "Permitted resources and exclusions retained."
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-prepared-index-validation-consumer.md",
+      "sha256": "3C4BCE1FC9624EEC46B29AC7318EDE5BE307F544A69B21C5C6355D97462599F8",
+      "use": "Same assigned index; no additional lookup."
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-card-E05-sound.md",
+      "sha256": "25F73A6B7B0930009CF9183A17AE47A3AB08274B6A0BC2DE663C7568D373AE25",
+      "use": "Retained constraint on the half-month daily soundscape and interruption/resumption; checked directly against p2 full source."
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-card-E05-roles-consumer.md",
+      "sha256": "2DC1EF269881146CDD17A0ED403198EC11930627B82144BA19CE4BA622568C9D",
+      "use": "Retained distinction between combat categories, contest role and speaker's 副将; checked against p2 full source."
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-card-E06-fire.md",
+      "sha256": "4722167BDFBC3E6009BCB8759011A24DCC36547D3C3843A5DDA86702EB3A34D3",
+      "use": "Retained emotional ignition and speaker attribution, checked against p2 full source."
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-card-E06-names-consumer.md",
+      "sha256": "6535603CA2C20A5F8AF99FBF7DA8870B5FB20638BB80C53B0C6A1D33DC1FB604",
+      "use": "Retained distinction between earlier name dispute, new 司马 vocative and unconfirmed voice explanation; checked against p2 full source."
+    }
+  ],
+  "source_queries": [],
+  "source_query_reasoning": {
+    "E05": "Provided complete p2 text and retained p1 source context sufficed for the selected decisions. No unresolved lexical or local narrative decision required another source call.",
+    "E06": "Provided complete p2 text and retained p1 source context sufficed. Female identity, voice mechanism and complete life history were intentionally left at the current disclosure boundary; not treated as a mandatory biography search."
+  },
+  "normal_resources": {
+    "new_p2_files_opened": false,
+    "new_p2_existing_table_queries": [],
+    "previous_context_use": "Own p1 reasoning and original source passages remain in the conversation. No existing Chinese origins/name-analysis/dossiers table was newly opened or queried in p2; no external source used.",
+    "N0_N1_passage_assumed": false
+  },
+  "prepared_materials": {
+    "new_lookups": 0,
+    "new_card_file_reads": 0,
+    "retained_context_used": true,
+    "details": "All four assigned cards were read in p1 and retained here. P2 uses their above-listed constraints, verified against the newly provided complete source. No new card, example, design or other result read. Their earlier future summaries do not count as original-source calls."
+  },
+  "cases": [
+    {
+      "case": "E05",
+      "provided_read_started_at": "2026-10-02T23:19:11.8349225+08:00",
+      "memo_frozen_at": "2026-10-02T23:20:07.1717778+08:00",
+      "p1_extra_source_calls": 3,
+      "p2_extra_source_calls": 0,
+      "cumulative_extra_source_calls": 3,
+      "budget_remaining": 13,
+      "cumulative_extra_complete_units": 3,
+      "output_path": "docs/research/translation-preparation/v3-validation-beta-E05-p2.md",
+      "body_han_characters": 512,
+      "body_characters_including_punctuation": 596,
+      "sha256": "B15D7298DE34CC4EDCF8B73F11229608E7A8C3A8AE313D7B5F03D68F6A86655B",
+      "self_report": {
+        "kept": [
+          {
+            "choice": "赛事帮助者、主观随从称形与正式军职不混同。",
+            "basis": [
+              "SU-000561-P0009—P0016",
+              "SU-000561-P0066—P0068",
+              "SU-000562-P0054—P0063"
+            ]
+          },
+          {
+            "choice": "保留琴音延展与叙事节奏，并继续不补琴女、青年身份。",
+            "basis": [
+              "SU-000561-P0032—P0040",
+              "SU-000562-P0044—P0064"
+            ]
+          },
+          {
+            "choice": "保留帝剑的孩童拟人及角色视角。",
+            "basis": [
+              "SU-000562-P0008—P0027"
+            ]
+          }
+        ],
+        "new_information": [
+          {
+            "choice": "莫厉海改称王兄，求助姿态与自认为不再平等构成后续关系变化。",
+            "basis": [
+              "SU-000562-P0001—P0007"
+            ],
+            "not_rework_reason": "P1 only described the earlier familiar exchange; it did not assert a permanent equality or future address."
+          },
+          {
+            "choice": "正面杀帮助者与暗杀妖将的制度区分，以及副将是来人的问话、其本地身份与王林的试探推断。",
+            "basis": [
+              "SU-000562-P0035—P0043",
+              "SU-000562-P0054—P0063"
+            ],
+            "not_rework_reason": "P1 did not classify this not-yet-read encounter or fix any formal appointment."
+          },
+          {
+            "choice": "半月每日聆琴与一次受扰后恢复；感悟只是突破征兆。",
+            "basis": [
+              "SU-000562-P0029",
+              "SU-000562-P0044—P0064"
+            ],
+            "not_rework_reason": "These events follow the previous scene; no earlier next-day timing or completed breakthrough was asserted."
+          },
+          {
+            "choice": "帝剑的孩子气在反复杀死囚徒的残酷中继续；洪牢转场句有叙述作用。",
+            "basis": [
+              "SU-000562-P0008—P0028"
+            ],
+            "not_rework_reason": "Continuation adds a register and action rather than invalidating p1 personification."
+          }
+        ],
+        "actual_revisions": [],
+        "actual_revision_count": 0,
+        "conclusion": "No substantive p1 choice needs rewriting; new disclosures remain attached to their new scene. This is a self-report, not an independent review or a measured translation benefit."
+      }
+    },
+    {
+      "case": "E06",
+      "provided_read_started_at": "2026-10-02T23:20:18.4063108+08:00",
+      "memo_frozen_at": "2026-10-02T23:21:41.6603756+08:00",
+      "p1_extra_source_calls": 2,
+      "p2_extra_source_calls": 0,
+      "cumulative_extra_source_calls": 2,
+      "budget_remaining": 14,
+      "cumulative_extra_complete_units": 1,
+      "output_path": "docs/research/translation-preparation/v3-validation-beta-E06-p2.md",
+      "body_han_characters": 551,
+      "body_characters_including_punctuation": 644,
+      "sha256": "9EA9BBE3C868827760B0DDC443A1A8013FC934C8CD2621201EF2C9064D2E7C0E",
+      "self_report": {
+        "kept": [
+          {
+            "choice": "虚火是实际战斗因果；人物援引掌尊的怨言仍归人物。",
+            "basis": [
+              "SU-001412-P0001—P0005"
+            ]
+          },
+          {
+            "choice": "司墨子顾忌老朱雀，不可写作毫无限制的决杀；香火界仍被封而未毁。",
+            "basis": [
+              "SU-001412-P0002—P0003",
+              "SU-001412-P0028—P0032"
+            ]
+          },
+          {
+            "choice": "称名争执与完整身世未定；胜负不提前宣告。",
+            "basis": [
+              "SU-001410-P0028—P0030",
+              "SU-001412-P0031",
+              "SU-001412-P0062—P0068"
+            ]
+          }
+        ],
+        "new_information": [
+          {
+            "choice": "定身的反噬、极短停顿与天皇炉炼化企图，以及人杰评价指向胆魄而非成功。",
+            "basis": [
+              "SU-001412-P0011—P0034"
+            ],
+            "not_rework_reason": "P1 did not predict the next counter or claim victory."
+          },
+          {
+            "choice": "古魔魂、炉中魂与魔魂瓶新召古魔区分；同称兽骨不能自动合并不同持有者与尺度的物件。",
+            "basis": [
+              "SU-001410-P0025—P0026",
+              "SU-001411-P0051—P0059",
+              "SU-001412-P0040—P0045",
+              "SU-001412-P0054—P0061"
+            ],
+            "not_rework_reason": "New objects and groups expand the scene without refuting p1's distinction between Wang Lin and his summoned ancient-devil soul."
+          },
+          {
+            "choice": "司马呼语、白纱女影的温柔与两次幽叹，末尾炉外梦道揭示；女子姓名、关系、他所指及声音机制仍不补定。",
+            "basis": [
+              "SU-001412-P0006—P0010",
+              "SU-001412-P0046",
+              "SU-001412-P0062—P0068"
+            ],
+            "not_rework_reason": "P1 explicitly left name dispute and full identity history unresolved; these clues advance disclosure rather than correct an asserted identity."
+          },
+          {
+            "choice": "司墨子由此前重伤谋算推进到必须死的判断，但眼下仍不能出杀招。",
+            "basis": [
+              "SU-001411-P0001—P0003",
+              "SU-001412-P0002—P0003"
+            ],
+            "not_rework_reason": "A change in his current thought is narrated in p2; p1's then-current intention was not an all-time motive claim."
+          }
+        ],
+        "actual_revisions": [],
+        "actual_revision_count": 0,
+        "conclusion": "No substantive p1 choice needs rewriting. New clues do not become automatic rework; preserved uncertainty is not claimed as full-book verification."
+      }
+    }
+  ],
+  "output_count_method": "Read the memo body between 处理备忘 and 锚点. Han count uses [\\u3400-\\u4dbf\\u4e00-\\u9fff]; headings and anchors excluded. Both are also under 700 total Unicode characters.",
+  "scope_checks": {
+    "case_order": [
+      "E05",
+      "E06"
+    ],
+    "other_TP_documents_or_results_read": false,
+    "unassigned_cards_or_reserved_packets_read": false,
+    "research_directory_traversed": false,
+    "other_task_contacted": false,
+    "new_agents_spawned": false,
+    "english_candidates_generated": false,
+    "old_memos_or_record_intentionally_modified": false,
+    "formal_pipeline_or_acceptance_modified": false
+  },
+  "freeze_policy": "P1 memos and p1 record remain at their reported hashes. P2 memos frozen at hashes above. Final record hash is reported externally; no self-hash embedded.",
+  "validation": {
+    "all_current_stage_read_file_hashes_match": true,
+    "p1_memos_and_p1_record_unchanged": true,
+    "both_memo_bodies_under_700_han": true,
+    "cumulative_source_call_budget_checked": true
+  }
+}

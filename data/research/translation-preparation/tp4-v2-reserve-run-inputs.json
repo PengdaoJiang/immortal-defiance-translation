@@ -1,0 +1,123 @@
+{
+  "frozen_utc": "2026-10-03T08:12:24.801476+00:00",
+  "root_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "design_version": "tp4-v2",
+  "inputs": [
+    {
+      "path": "data/research/translation-preparation/tp4-design-v2.json",
+      "sha256": "D92DD975EFBEBD0DD9F9D9D55EA6C3D8368B7009CF7A1242349A8B75243F3A24"
+    },
+    {
+      "path": "data/research/translation-preparation/tp4-v2-repair-20261003.json",
+      "sha256": "FB1402403FAEC72F4A090625AA29AB82736ACB59854AFA1BBFD447137CAC4DEA"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp4-materials-v2.md",
+      "sha256": "2D6E648355D54C5C0E4A5FCBD32E350E6BFD27077868D9CB48089AED1CCF71E6"
+    },
+    {
+      "path": "build/translation-preparation/tp4-v2/materials-v2.json",
+      "sha256": "63F8DE753FA0C0A5712690B37E68D6F939BDC94499AC5735198A8FC1319C5805"
+    },
+    {
+      "path": "build/translation-preparation/tp4-v2/main-review/comparison.md",
+      "sha256": "8DA9C44AA85823AFA0125D006820DE2A92667A8304E756D8283D58736269C1C6"
+    },
+    {
+      "path": "build/translation-preparation/tp4-v2/main-review/comparison.json",
+      "sha256": "427A3429F155DA5525FC18E148AF9AD15BC4CFE7E95559450DF93B179613A23F"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp4-reserve-review-source-first.md",
+      "sha256": "EB7C96C053D5F78072F9991D3567F438C92963084E2CDACB6EFC1EC01C02EE4F"
+    },
+    {
+      "path": "build/translation-preparation/tp4-v1/reserve-review/source-first.json",
+      "sha256": "A8EE4A153946E125C353D74AA54F66580F0E6E3307FC29E750149DC558BBCA3B"
+    },
+    {
+      "path": "build/translation-preparation/tp4-v2/reserve-review/source-first-v2-note.md",
+      "sha256": "260EDE955A781B6F5D1E23C372CCB8A1DD71B5A5A5AC08AAE5BD11A0354612A3"
+    },
+    {
+      "path": "build/translation-preparation/tp4-v2/reserve-review/source-first-v2-note.json",
+      "sha256": "7B6EB0470DC0F2B28D5540A2A1EA16A84621335286AB1DA48FB37039C99E3598"
+    }
+  ],
+  "source_packets": [
+    {
+      "case": "H07",
+      "phase": 1,
+      "source_units": [
+        1787,
+        1787
+      ],
+      "path": "build/translation-preparation/tp4-v1/source/H07-p1.txt",
+      "sha256": "27C7B472BA5542067C70E0A119F8895872B55E4573573524BBB9E75961FBB30E",
+      "bytes": 10562
+    },
+    {
+      "case": "H07",
+      "phase": 2,
+      "source_units": [
+        1791,
+        1791
+      ],
+      "path": "build/translation-preparation/tp4-v1/source/H07-p2.txt",
+      "sha256": "626F54EBB59C48B6F11141D3914791F729F5B5AF40E36978E907E4F3AF033D2D",
+      "bytes": 10538
+    },
+    {
+      "case": "H08",
+      "phase": 1,
+      "source_units": [
+        2064,
+        2064
+      ],
+      "path": "build/translation-preparation/tp4-v1/source/H08-p1.txt",
+      "sha256": "C4B3A10BBA528978A48FDAD76F8E002C929EF79E00903A85BC6A2ECDCFE3F8AB",
+      "bytes": 11105
+    }
+  ],
+  "reserve_jobs": [
+    {
+      "cases": [
+        "H07",
+        "H08"
+      ],
+      "arm": "A",
+      "prompt_path": "data/research/translation-preparation/cli-tp4-v2-reserve-h07-h08-a-20261003.txt",
+      "prompt_sha256": "7697DCAF8CB83F0E7D330253119702BAECB6F617C8D37D40FF981D2DB24D7F9F",
+      "planned_job_path": "build/translation-preparation/tp4-cli-v2-reserve-sol-20261003/job-01"
+    },
+    {
+      "cases": [
+        "H07",
+        "H08"
+      ],
+      "arm": "B",
+      "prompt_path": "data/research/translation-preparation/cli-tp4-v2-reserve-h07-h08-b-20261003.txt",
+      "prompt_sha256": "D0042DDFC87A467BF7FDEC7F3B8CDA1CE5FFF2B21449873EBFBA3C797D421CE8",
+      "planned_job_path": "build/translation-preparation/tp4-cli-v2-reserve-sol-20261003/job-02"
+    }
+  ],
+  "anonymous_labels_chosen_before_consumers": {
+    "H07": {
+      "X": "A",
+      "Y": "B"
+    },
+    "H08": {
+      "X": "B",
+      "Y": "A"
+    }
+  },
+  "independent_reviewer_task_id": "01a10074-8759-7c02-b51d-a02760b9356f",
+  "main_decision": "Six main comparisons frozen; no unresolved serious misleading content found. One packaging/reading-boundary repair for TP-348, all 427 substantive entry bodies unchanged. Run exactly the original two reserve cases once.",
+  "repair_rounds_used": 1,
+  "implicated_entry_count": 1,
+  "source_task_budget_unchanged": true,
+  "prompt_hash_scope": "Frozen hashes here bind data input files; runner prepends common execution scope and request.prompt_sha256 binds the full host job/prompt.txt. Existing wrapper code and all body inputs are kept; no silent replacement.",
+  "concurrency": "Exactly two fresh Sol/xhigh CLI consumers, both launched together; no other CLI jobs active.",
+  "no_additional_cases_after_reserve": true,
+  "consumer_outcomes_not_yet_known": true
+}

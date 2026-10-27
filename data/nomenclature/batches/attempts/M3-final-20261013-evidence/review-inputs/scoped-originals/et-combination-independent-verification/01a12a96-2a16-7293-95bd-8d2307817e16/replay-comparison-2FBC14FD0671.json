@@ -1,0 +1,442 @@
+{
+  "status": "PASS_WITH_TWO_BOUNDED_ARTIFACT_NOTES",
+  "failures": [],
+  "observations": [
+    "Generator-authored manifest/handoff digest note is a 63-character typo; both prompts, generator lock constant, and actual EN04 lock carry the same correct 64-character SHA-256.",
+    "FGS source metadata remains unchanged despite the tier/kind incompatibility; the locked source row says PDF text was read, while screenshot/visual page verification and the original online entry were not obtained.",
+    "43,723 is the aggregate count of heterogeneous payload records, not a deduplicated count of distinct novel uses.",
+    "EN04 report is a separate EN04-scope verification; it does not substitute for this combination check.",
+    "No literary adjudication, formal write, or acceptance was performed; replay reused the frozen mapping and this verifier allocated no IDs."
+  ],
+  "replay": {
+    "target_candidate_root": ".\\build\\cli-construction\\m3-final-combination-and-en04-verification-20261011-et\\job-02\\build\\candidate-combination",
+    "replay_candidate_root": ".\\build\\cli-construction\\m3-et-combination-independent-verification-20261011-ev\\job-01\\build\\candidate-combination",
+    "target_output_lock_sha256": "5E757C0464B0E950708E9815C4D67BB44B9205312E689283145B3557ED6D25E1",
+    "replay_output_lock_sha256": "5E757C0464B0E950708E9815C4D67BB44B9205312E689283145B3557ED6D25E1",
+    "file_count": 500,
+    "target_files_verified": 500,
+    "replay_files_verified": 500,
+    "target_bad_files": [],
+    "replay_bad_files": [],
+    "target_unlisted_files": [],
+    "replay_unlisted_files": [],
+    "handoff_byte_identical": true,
+    "handoff_sha256": "9A9639B2BE7C9A6161737C48C5448212C7F58C99324EDA2BD8D49AC6E53ABD0E",
+    "manifest_byte_identical": true,
+    "manifest_sha256": "36375F75EA45D20D2F8339541837820B0D0CF1BA8236AD12F635E7600FF08C38",
+    "generator_sha256": "E61CA8D64C9C7265363C0934DEEF0539AE8A1C73C28320289E6725D9E114089A"
+  },
+  "inputs_validated_by_reproducer": {
+    "EN01": 135,
+    "EN02": 147,
+    "EN03": 97,
+    "EN04_lock_digest_note": {
+      "dispatch_digest": "BCF9E968BA72FB041C25BE7A23AC4A51EC238F19AFD861C0129CD9591A3A89C",
+      "dispatch_digest_length": 63,
+      "computed_lock_file_sha256": "BCF9E968BA72FB041C25BE7A23AC4A51EC238F19AFD861C0129DCD9591A3A89C",
+      "validation_basis": "The handoff lock file's actual 64-character SHA-256 plus every embedded base/input/output record hash and the separate handoff/focused-check hashes."
+    },
+    "EN04": 197,
+    "M2 input manifest": 34,
+    "M2 producer input locks": 18,
+    "M2 candidate root": 68,
+    "37 reserved NOM IDs": 37
+  },
+  "selection_and_ids": {
+    "selection_rows": 3355,
+    "linked_main_rows": 3348,
+    "single_field_holds_without_REND": 7,
+    "standard_owner_id_blank_rows": 1236,
+    "blank_owner_by_route_package": [
+      {
+        "route": "ED03-base",
+        "package": "materials",
+        "count": 11
+      },
+      {
+        "route": "ED03-base",
+        "package": "measures",
+        "count": 1
+      },
+      {
+        "route": "ED03-base",
+        "package": "places",
+        "count": 1
+      },
+      {
+        "route": "EN01-effective-main-override",
+        "package": "titles",
+        "count": 11
+      },
+      {
+        "route": "EN01-local-rendering-projection",
+        "package": "organizations",
+        "count": 72
+      },
+      {
+        "route": "EN01-local-rendering-projection",
+        "package": "persons",
+        "count": 97
+      },
+      {
+        "route": "EN01-local-rendering-projection",
+        "package": "titles",
+        "count": 208
+      },
+      {
+        "route": "EN01-organizations-37-main-form",
+        "package": "organizations",
+        "count": 37
+      },
+      {
+        "route": "EN01-single-field-hold",
+        "package": "titles",
+        "count": 1
+      },
+      {
+        "route": "EN02-selected-main",
+        "package": "abilities",
+        "count": 136
+      },
+      {
+        "route": "EN02-selected-main",
+        "package": "artifacts",
+        "count": 198
+      },
+      {
+        "route": "EN02-selected-main",
+        "package": "species",
+        "count": 65
+      },
+      {
+        "route": "EN03-selected-rendering-use",
+        "package": "other",
+        "count": 85
+      },
+      {
+        "route": "EN04-effective-rendering-addition",
+        "package": "formations",
+        "count": 36
+      },
+      {
+        "route": "EN04-effective-rendering-addition",
+        "package": "materials",
+        "count": 99
+      },
+      {
+        "route": "EN04-effective-rendering-addition",
+        "package": "measures",
+        "count": 4
+      },
+      {
+        "route": "EN04-effective-rendering-addition",
+        "package": "places",
+        "count": 172
+      },
+      {
+        "route": "EN04-single-field-hold",
+        "package": "places",
+        "count": 2
+      }
+    ],
+    "selected_rendering_link_mismatches": 0,
+    "existing_REND_row_differences": 0,
+    "new_REND_count": 2621,
+    "term_rows": 1309,
+    "new_TERM_count": 521,
+    "new_TERM_pinyin_blank": 521,
+    "new_TERM_category_blank": 132,
+    "inherited_TERM_status_only_changes": 28,
+    "unresolved_owner_table_routes": 85,
+    "pending_term_field_rows": 521,
+    "owner_category_hold_rows": 132,
+    "single_expression_hold_rows": 7,
+    "owner_source_reconciliation": [
+      {
+        "route": "EN01",
+        "rows": 673,
+        "owner_value_mismatches": 0
+      },
+      {
+        "route": "EN02",
+        "rows": 687,
+        "owner_value_mismatches": 0
+      },
+      {
+        "route": "EN04",
+        "rows": 644,
+        "owner_value_mismatches": 0
+      },
+      {
+        "route": "EN03",
+        "rows": 954,
+        "owner_value_mismatches": 0
+      }
+    ],
+    "items_table_rows": 3338,
+    "membership_rows": 3355,
+    "reserved_ids_only_in_membership": 37,
+    "retired_ids_only_in_items_table": 20
+  },
+  "actual_use_payloads": {
+    "aggregate_records": 43723,
+    "records_by_route": {
+      "EN01": 3750,
+      "EN02": 31300,
+      "EN03": 1956,
+      "EN04": 6717
+    },
+    "records_with_primary_item": 36009,
+    "records_without_single_primary_item": 7714,
+    "associated_item_slots": 39019,
+    "primary_link_misses": 0,
+    "primary_english_mismatches": 0,
+    "primary_REND_mismatches": 0,
+    "associated_link_misses": 0,
+    "associated_english_or_REND_mismatches": 0,
+    "0079_effective_use_rows": 9666,
+    "0079_after_value_mismatches": 0,
+    "EN04_BX_after_fields": 7,
+    "Nie_trial_use_rows": 175,
+    "Nie_trial_use_items": {
+      "NOM-001389": 98,
+      "NOM-001390": 77
+    },
+    "EN02_local_A_after_source_rows": 222,
+    "EN02_local_A_after_aggregate_rows": 222,
+    "EN02_local_A_after_payloads_exactly_reconciled": true,
+    "EN02_exact_after_carrier_span_operations": 9,
+    "EN02_after_operation_ids": [
+      "S1",
+      "S2",
+      "F1",
+      "H1",
+      "H2",
+      "R1",
+      "R2",
+      "C2",
+      "C1"
+    ],
+    "EN02_after_operation_values": [
+      {
+        "operation_id": "S1",
+        "new_after_A": "his original spirit in the form of a primordial thunder dragon"
+      },
+      {
+        "operation_id": "S2",
+        "new_after_A": "his original spirit, now a primordial thunder dragon"
+      },
+      {
+        "operation_id": "F1",
+        "new_after_A": "his original spirit"
+      },
+      {
+        "operation_id": "H1",
+        "new_after_A": "their original spirits"
+      },
+      {
+        "operation_id": "H2",
+        "new_after_A": "original spirit母根沿文化A；本完整构式仍待独立C/A"
+      },
+      {
+        "operation_id": "R1",
+        "new_after_A": "天劫裂缝飞出的金环封住王林，后被王林收服"
+      },
+      {
+        "operation_id": "R2",
+        "new_after_A": "had sealed his body, original spirit, and soul"
+      },
+      {
+        "operation_id": "C2",
+        "new_after_A": "his spiritual consciousness condensed into his original spirit"
+      },
+      {
+        "operation_id": "C1",
+        "new_after_A": "a strand of spiritual consciousness formed from a wisp of her original spirit"
+      }
+    ],
+    "package_after_row_counts": {
+      "packages/0079/realm-operations-after.jsonl": 138,
+      "packages/0079/derived-use-routing-after-realms-A.jsonl": 1638,
+      "packages/0080/name-analysis-after.jsonl": 252,
+      "packages/0080/use-delta-after.jsonl": 487,
+      "packages/0080/use-coverage-after.jsonl": 553,
+      "packages/organizations/actual-use-after.jsonl": 1239,
+      "packages/organizations/five-span-adoption-after.jsonl": 1,
+      "packages/organizations/use-units-after.jsonl": 4,
+      "packages/titles/inherited-use-delta-after.jsonl": 425,
+      "packages/titles/daomo-use-after.jsonl": 260,
+      "packages/titles/interface-use-after.jsonl": 287,
+      "packages/species/context-use-map-after.jsonl": 501,
+      "packages/species/linked-use-records-after.jsonl": 16231,
+      "packages/species/supplement-use-map-after.jsonl": 2810
+    }
+  },
+  "key_item_after_values": {
+    "NOM-001389": {
+      "english_main": "Heavenly Venerable’s Nie Trials",
+      "rendering_id": "REND-005235",
+      "standard_owner_id": "TERM-0713",
+      "selection_route": "EN04-retained-BX-cross-package-interface",
+      "selection_state": "seven exact BX fields carried; Heavenly Venerable’s Nie Trials is current main",
+      "conditional_constructions": "",
+      "conditional_limit": "Keep the nineteen-level trial system, generic participants, non-realm status, and source-bound spatial metonymy; no new Heavenly root decision."
+    },
+    "NOM-001390": {
+      "english_main": "the grounds of the Heavenly Venerable’s Nie Trials",
+      "rendering_id": "REND-005236",
+      "standard_owner_id": "ENT-0662",
+      "selection_route": "EN04-effective-rendering-addition",
+      "selection_state": "full places A form adopted; local short form retained conditionally",
+      "conditional_constructions": "the grounds of the Nie Trials",
+      "conditional_limit": "Use the short form only for the already identified trial grounds; preserve the nineteen-level system, source-bound spatial metonymy, and distinction from NOM-001389 governance records."
+    },
+    "NOM-003126": {
+      "english_main": "the Temple of the Green Demon Scorpion",
+      "rendering_id": "REND-006730",
+      "standard_owner_id": "",
+      "selection_route": "EN04-effective-rendering-addition",
+      "selection_state": "exact P line 441 adopted by places A; local short form remains conditional",
+      "conditional_constructions": "the Green Demon Temple",
+      "conditional_limit": "Local P/A short form only where the place has already been identified; it is not a global substitute for every generic temple."
+    },
+    "NOM-001452": {
+      "english_main": "Great Heavenly Venerable Song Tian",
+      "rendering_id": "REND-004264",
+      "standard_owner_id": "ENT-0700",
+      "selection_route": "EN01-existing-rendering-reuse",
+      "selection_state": "candidate selection",
+      "conditional_constructions": "",
+      "conditional_limit": ""
+    },
+    "NOM-001107": {
+      "english_main": "Mirror of Deadly Thunder",
+      "rendering_id": "REND-005043",
+      "standard_owner_id": "ENT-0514",
+      "selection_route": "EN02-selected-main",
+      "selection_state": "candidate selection",
+      "conditional_constructions": "",
+      "conditional_limit": ""
+    },
+    "NOM-003033": {
+      "english_main": "the Primordial Starfield's universal kill order",
+      "rendering_id": "REND-006644",
+      "standard_owner_id": "",
+      "selection_route": "EN03-selected-rendering-use",
+      "selection_state": "candidate selection",
+      "conditional_constructions": "",
+      "conditional_limit": ""
+    },
+    "NOM-003042": {
+      "english_main": "oath of clan allegiance in the Primordial Starfield",
+      "rendering_id": "REND-006653",
+      "standard_owner_id": "",
+      "selection_route": "EN03-selected-rendering-use",
+      "selection_state": "candidate selection",
+      "conditional_constructions": "",
+      "conditional_limit": ""
+    },
+    "NOM-000936": {
+      "english_main": "Ancient Demon star marks",
+      "rendering_id": "REND-004941",
+      "standard_owner_id": "TERM-0506",
+      "selection_route": "EN03-selected-rendering-use",
+      "selection_state": "candidate selection",
+      "conditional_constructions": "",
+      "conditional_limit": ""
+    }
+  },
+  "dispatch_digest_cross_check": {
+    "current_prompt_sha256": "8C6E2F7B841F1F25FEC64BB6AE5A96D1FC5C5C6784D2F5E29B6B425B3EF2D199",
+    "ET02_original_prompt_sha256": "C256E6BD54949A5A2C5C6BAD3A2D863CC13347A00CCB2A85536CCCEA98C0ECA7",
+    "current_prompt_has_correct_64": true,
+    "ET02_prompt_has_correct_64": true,
+    "EN04_actual_lock_sha256": "BCF9E968BA72FB041C25BE7A23AC4A51EC238F19AFD861C0129DCD9591A3A89C",
+    "generator_expected_lock_sha256": "BCF9E968BA72FB041C25BE7A23AC4A51EC238F19AFD861C0129DCD9591A3A89C",
+    "manifest_written_dispatch_digest": "BCF9E968BA72FB041C25BE7A23AC4A51EC238F19AFD861C0129CD9591A3A89C",
+    "manifest_written_digest_length": 63,
+    "manifest_written_length_field": 63,
+    "wrong_digest_is_input": false
+  },
+  "ENPR_and_organization_N2": {
+    "candidate_ENPR_rows": 2170,
+    "base_ENPR_rows": 2170,
+    "rows_unchanged": true,
+    "organization_N2_source_keys": 65
+  },
+  "standard_field_confirmation_rows": [
+    {
+      "object_scope": "all newly allocated REND candidates",
+      "fields": "strategy; register; semantic_review; ecological_review; phonology_review; morphology_review; false_association_review; derivatives",
+      "current_state": "typed N3 values are blank where the exact locked P/A payload does not state the standard field; the complete source payload and locator are attached to each candidate ID map row",
+      "required_action": "Literary P confirms exact fields from the locked P/C/A; do not infer from the English string or create repeated boilerplate reviews",
+      "count": "2621"
+    },
+    {
+      "object_scope": "new EN03 TERM owner candidates",
+      "fields": "pinyin (521); category (132 blank in the locked P/A candidate)",
+      "current_state": "candidate TERM IDs allocated; missing pinyin/category are blank and item owners are candidate-only",
+      "required_action": "Confirm only from the precise Chinese/P/A evidence; do not infer owner class from English",
+      "count": "521"
+    },
+    {
+      "object_scope": "EN03 owner table/category routes outside the 521 exact TERM rows",
+      "fields": "owner_table and owner_id",
+      "current_state": "85 routes remain unresolved; local evidence and exact item are in item-owner-projection-after.tsv",
+      "required_action": "Confirm whether the exact P/A supports an ENT or TERM owner; no ID assigned",
+      "count": "85"
+    },
+    {
+      "object_scope": "existing TERM-0761 through TERM-0788",
+      "fields": "termbase.terms.status",
+      "current_state": "source says proposed, which is not a termbase enum value",
+      "required_action": "Candidate-side proposal changes only status to provisional; P confirmation required; no approval implied",
+      "count": "28"
+    },
+    {
+      "object_scope": "SRC-M3-0079-FGS-GLOSSARY-2015",
+      "fields": "research.sources.source_kind",
+      "current_state": "tier institutional-terminology and source_kind dictionary are recorded; actual PDF page verification and screenshot were not received",
+      "required_action": "Preserve existing metadata and source limits; no authority increase or speculative source_kind change",
+      "count": "1"
+    },
+    {
+      "object_scope": "current M2 binding for the inherited English P/C/A",
+      "fields": "M2 subject/source version metadata",
+      "current_state": "all old English decisions retain B571/D82B witness; current D9A4 M2 producer subject is pending independent review",
+      "required_action": "Bind only after the root supplies the formally accepted M2 version; current candidate has no future M2 digest",
+      "count": "1"
+    }
+  ],
+  "FGS_source_record": {
+    "row_count": 1,
+    "explicit_EN02_binding_rows": 7,
+    "hold_rows": 1,
+    "tier": "institutional-terminology",
+    "source_kind": "dictionary",
+    "allowed_use": "C-S05 text of 五衰相現, printed pp.56–58 / zero-based PDF pages73–75, for traditional decay-sign background. Does not establish the novel's numbered Celestial Declines or their symptoms.",
+    "notes": "Original online entry was not obtained. Text was read; screenshot/visual page verification did not succeed. Preserve this actual access limit; no new visit or visual verification is claimed."
+  },
+  "M2_version_binding": {
+    "status": "not bound; M2 candidate has not passed independent review or formal acceptance",
+    "current_M1": {
+      "label": "D9A4",
+      "sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+      "role": "current installed Chinese critical text"
+    },
+    "current_M2_producer_candidate": {
+      "path": "data/nomenclature/discovery/m2-d9a4-chinese-successor-20261011.producer.json",
+      "sha256": "0C8AA6C367C75E16A5026E2D4EA02DA5989FC474B5F06AF64C9727A78BF3A6A6",
+      "status": "completed-production-awaiting-independent-review",
+      "candidate_subject_sha256": "2562A365325361EADD250003841B7C8A78A83B87C54F43CD86EA5F7C64AD25AC",
+      "candidate_root": "build/cli-construction/m2-d9a4-producer-and-chinese-verification-20261011-eo/job-01/build/candidate-root",
+      "formally_accepted": false
+    },
+    "inherited_English_witness": {
+      "critical_text_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+      "M2_snapshot_sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA"
+    },
+    "binding_rule": "Do not substitute the pending producer subject for a future M2 accepted snapshot. The English rows and actual uses retain their original witness, P/C/A chains, conditions, and limits.",
+    "Chinese_payload_policy": "No M2 Chinese projection, NAME Chinese fields, FORM-000554 successor, or N0 content was merged or edited in this candidate."
+  }
+}

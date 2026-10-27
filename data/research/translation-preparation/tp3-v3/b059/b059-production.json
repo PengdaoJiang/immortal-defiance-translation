@@ -1,0 +1,97 @@
+{
+  "batch_id": "B059",
+  "task_id": "01a0fff4-fe36-7102-9499-f6069258ffb9",
+  "identity_source": "本 job stdout.jsonl 首个 thread.started 事件的 thread_id；owner_task_id 与继承环境ID未用作身份。",
+  "requested_model": {
+    "model": "gpt-6-luna",
+    "effort": "max",
+    "source": "request.json 请求参数",
+    "server_side_independent_verification": false,
+    "limit": "只能确认请求配置，未独立核实服务端实际型号或档位。"
+  },
+  "started_at": "2026-10-03T04:10:40.948276+00:00",
+  "completed_at": "2026-10-03T04:58:18.0310667+00:00",
+  "inputs": [
+    {"role": "Chinese source snapshot", "path": "[historical staging path omitted]", "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"},
+    {"role": "scope", "path": "./data/research/translation-preparation/tp3-source-scope-v3.json", "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"},
+    {"role": "reader", "path": "./scripts/research/translation-preparation/source_read.py", "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"},
+    {"role": "reading instructions", "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md", "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"},
+    {"role": "criteria", "path": "./docs/research/translation-preparation/criteria-v3.md", "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"},
+    {"role": "normal resource entrypoints", "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md", "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"},
+    {"role": "execution adjustment", "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md", "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"},
+    {"role": "AGENTS", "path": "./AGENTS.md", "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"}
+  ],
+  "scope": {
+    "source_units": [1857, 1888],
+    "unit_count": 32,
+    "paragraph_count": 1757,
+    "body_characters": 99950,
+    "first_anchor": "SU-001857-P0001",
+    "last_anchor": "SU-001888-P0053",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+  },
+  "initial_full_read": {
+    "method": "source_read.py --window; 16 consecutive displays, two sources per call; full Chinese body actually displayed and read; first/last anchors checked per window.",
+    "display_gap_count": 0,
+    "truncated_window_count": 0,
+    "recovery": [],
+    "windows": [
+      {"sources": [1857, 1858], "paragraphs": 110, "characters": 6320, "first": "SU-001857-P0001", "last": "SU-001858-P0054", "truncated": false},
+      {"sources": [1859, 1860], "paragraphs": 108, "characters": 6325, "first": "SU-001859-P0001", "last": "SU-001860-P0055", "truncated": false},
+      {"sources": [1861, 1862], "paragraphs": 115, "characters": 6357, "first": "SU-001861-P0001", "last": "SU-001862-P0058", "truncated": false},
+      {"sources": [1863, 1864], "paragraphs": 125, "characters": 6342, "first": "SU-001863-P0001", "last": "SU-001864-P0057", "truncated": false},
+      {"sources": [1865, 1866], "paragraphs": 115, "characters": 6235, "first": "SU-001865-P0001", "last": "SU-001866-P0060", "truncated": false},
+      {"sources": [1867, 1868], "paragraphs": 105, "characters": 6332, "first": "SU-001867-P0001", "last": "SU-001868-P0052", "truncated": false},
+      {"sources": [1869, 1870], "paragraphs": 121, "characters": 6357, "first": "SU-001869-P0001", "last": "SU-001870-P0060", "truncated": false},
+      {"sources": [1871, 1872], "paragraphs": 115, "characters": 6390, "first": "SU-001871-P0001", "last": "SU-001872-P0057", "truncated": false},
+      {"sources": [1873, 1874], "paragraphs": 119, "characters": 6242, "first": "SU-001873-P0001", "last": "SU-001874-P0056", "truncated": false},
+      {"sources": [1875, 1876], "paragraphs": 105, "characters": 6328, "first": "SU-001875-P0001", "last": "SU-001876-P0059", "truncated": false},
+      {"sources": [1877, 1878], "paragraphs": 111, "characters": 6190, "first": "SU-001877-P0001", "last": "SU-001878-P0052", "truncated": false},
+      {"sources": [1879, 1880], "paragraphs": 122, "characters": 6508, "first": "SU-001879-P0001", "last": "SU-001880-P0060", "truncated": false},
+      {"sources": [1881, 1882], "paragraphs": 97, "characters": 6247, "first": "SU-001881-P0001", "last": "SU-001882-P0046", "truncated": false},
+      {"sources": [1883, 1884], "paragraphs": 95, "characters": 6222, "first": "SU-001883-P0001", "last": "SU-001884-P0049", "truncated": false},
+      {"sources": [1885, 1886], "paragraphs": 113, "characters": 6278, "first": "SU-001885-P0001", "last": "SU-001886-P0053", "truncated": false},
+      {"sources": [1887, 1888], "paragraphs": 81, "characters": 5277, "first": "SU-001887-P0001", "last": "SU-001888-P0053", "truncated": false}
+    ],
+    "totals": {"paragraphs": 1757, "characters": 99950}
+  },
+  "additional_windows": [
+    {"trigger": "为确认残夜的早期语义与限制，核读其起源段。", "sources": [974, 975], "paragraphs": 114, "characters": 6304, "first": "SU-000974-P0001", "last": "SU-000975-P0055", "truncated": false, "outside_initial_scope": true}
+  ],
+  "extra_queries": [
+    {"query": "天牛魂铠", "trigger": "跨章核对择主、魂铠复现及使用条件。", "hits": 44, "tool_complete": true, "display_truncated": false, "read": true, "visible_span": "SU-001861-P0053 through SU-001993-P0038; sparse matches"},
+    {"query": "信术", "trigger": "查明术类定义及失去魂铠后的条件变化。", "hits": 28, "tool_complete": true, "display_truncated": false, "read": true, "visible_span": "SU-001869-P0025 through SU-002062-P0022; sparse matches"},
+    {"query": "残夜", "trigger": "核对自创术起源及后续术类状态。", "hits": 128, "tool_complete": true, "display_truncated": false, "read": true, "visible_span": "sparse matches from SU-000973 through source unit SU-002022"},
+    {"query": "七彩三变", "trigger": "核对三变名复现与阶段顺序。", "hits": 3, "tool_complete": true, "display_truncated": false, "read": true, "anchors": ["SU-001867-P0050", "SU-001875-P0028", "SU-001875-P0036"]},
+    {"query": "道魔大手印", "trigger": "核对人物识别的手印称名。", "hits": 1, "tool_complete": true, "display_truncated": false, "read": true, "anchors": ["SU-001868-P0018"]},
+    {"query": "役灵印", "trigger": "查全书异名/复现以界定检索局限；输出截断后不作穷尽依据。", "hits": 153, "tool_complete": true, "display_truncated": true, "read": "visible output fragments only; not exhaustive", "visible_prefix_anchor": "SU-001093-P0023", "visible_tail_anchor": "SU-002016-P0024", "display_gap": "输出中段命中被截；具体漏项锚点与条数无法从显示文本恢复，未声称已读或补齐。", "restoration": "none; targeted six-finger query and paragraph rereads were used for local claims, not as a full-book frequency substitute"},
+    {"query": "灯笼", "trigger": "查较远复现以评估同件指称连续性。", "hits": 24, "tool_complete": true, "display_truncated": false, "read": true, "visible_span": "SU-000196-P0012 through SU-001865-P0050; sparse matches"},
+    {"query": "天牛珠", "trigger": "核清珠与魂铠的关系及跨洲条件。", "hits": 8, "tool_complete": true, "display_truncated": false, "read": true, "visible_span": "SU-001874-P0035 through SU-001877-P0038"},
+    {"query": "黑夜给了我黑色的眼睛", "trigger": "检视该确切句在本书的复现；外部出处未查。", "hits": 1, "tool_complete": true, "display_truncated": false, "read": true, "anchors": ["SU-001869-P0048"], "external_source_checked": false},
+    {"query": "六指魔印", "trigger": "核对六指形态的后文称名。", "hits": 4, "tool_complete": true, "display_truncated": false, "read": true, "anchors": ["SU-001874-P0032", "SU-001874-P0033", "SU-001875-P0037", "SU-001875-P0040"]},
+    {"query": "火系五行铠", "trigger": "将奖励铠与同范围其他铠甲区分。", "hits": 2, "tool_complete": true, "display_truncated": false, "read": true, "anchors": ["SU-001873-P0050", "SU-001874-P0035"]},
+    {"query": "人形土铠甲", "trigger": "核对土铠名称及其与魂铠并存。", "hits": 2, "tool_complete": true, "display_truncated": false, "read": true, "anchors": ["SU-001879-P0011", "SU-001880-P0054"]}
+  ],
+  "additional_paragraph_rereads": [
+    {"trigger": "message and title wording / cipher recheck", "anchors": ["SU-001874-P0006", "SU-001874-P0007", "SU-001876-P0035", "SU-001876-P0036", "SU-001876-P0039", "SU-001876-P0040", "SU-001876-P0041", "SU-001876-P0042", "SU-001876-P0043", "SU-001877-P0036", "SU-001877-P0037"]},
+    {"trigger": "lantern continuity and stated effect", "anchors": ["SU-001857-P0004", "SU-001858-P0016", "SU-001858-P0017", "SU-001858-P0019", "SU-001865-P0050"]},
+    {"trigger": "ox soul armor conditions and recurrence", "anchors": ["SU-001864-P0047", "SU-001865-P0054", "SU-001866-P0005", "SU-001870-P0049", "SU-001871-P0046", "SU-001874-P0040"]},
+    {"trigger": "distinguish armor names, attribution, recall and coexistence", "anchors": ["SU-001873-P0050", "SU-001874-P0003", "SU-001877-P0015", "SU-001877-P0038", "SU-001878-P0046", "SU-001878-P0051", "SU-001878-P0052", "SU-001879-P0001", "SU-001879-P0002", "SU-001880-P0054"]},
+    {"trigger": "Residual Night / 信术 conditions and voice source", "anchors": ["SU-001869-P0008", "SU-001869-P0010", "SU-001869-P0025", "SU-001869-P0026", "SU-001869-P0027", "SU-001869-P0028", "SU-001869-P0029", "SU-001869-P0030", "SU-001869-P0048", "SU-001869-P0049", "SU-001871-P0034", "SU-001880-P0024"]},
+    {"trigger": "three transformations, hand seal naming and recognition", "anchors": ["SU-001867-P0043", "SU-001867-P0044", "SU-001867-P0045", "SU-001867-P0046", "SU-001867-P0049", "SU-001867-P0050", "SU-001868-P0012", "SU-001868-P0018", "SU-001868-P0019", "SU-001868-P0027", "SU-001874-P0032"]},
+    {"trigger": "elder's test, viewpoint, elapsed time and conditional speech", "anchors": ["SU-001885-P0018", "SU-001885-P0023", "SU-001885-P0028", "SU-001885-P0029", "SU-001885-P0030", "SU-001885-P0041", "SU-001885-P0045", "SU-001885-P0047", "SU-001885-P0058", "SU-001885-P0060", "SU-001886-P0010", "SU-001886-P0017", "SU-001886-P0018", "SU-001886-P0019", "SU-001886-P0020", "SU-001886-P0025", "SU-001886-P0026", "SU-001886-P0027"]}
+  ],
+  "candidate_count": 8,
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b059-20261003/job-01/production.md",
+    "sha256": "131CB5FC63B662984EA2B7FC2B74A942B389D7C508B89DC41C0CF01F55C3DE69"
+  },
+  "unresolved": [
+    "SU-001876-P0036 青年老祖 与 SU-001874-P0006 / SU-001876-P0042–P0043 青牛老祖的源文差异未定。",
+    "役灵印 153 命中结果的显示被截断；未补齐，不作全书穷尽断言。",
+    "SU-001869-P0048 短句可能关联外部诗句；未查源、未定出处。",
+    "天牛魂铠助力的精确持续时间未在初选范围内确定。"
+  ],
+  "status": "experimental Chinese candidate screening; no approval or formal acceptance; no claim of English translation or net efficiency benefit"
+}

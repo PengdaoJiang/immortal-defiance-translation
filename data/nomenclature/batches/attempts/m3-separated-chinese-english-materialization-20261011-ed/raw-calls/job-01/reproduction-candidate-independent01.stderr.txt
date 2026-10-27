@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File ".\build\cli-construction\m3-separated-chinese-english-materialization-20261011-ed\job-01\candidate-reproduction-v2\prepare_candidate.py", line 859, in <module>
+    main()
+    ~~~~^^
+  File ".\build\cli-construction\m3-separated-chinese-english-materialization-20261011-ed\job-01\candidate-reproduction-v2\prepare_candidate.py", line 782, in main
+    source_locks[str(generated_script.relative_to(ROOT)).replace("\\", "/")] = {"path": str(generated_script.relative_to(ROOT)).replace("\\", "/"), "sha256": sha_file(generated_script), "role": "adapted, explicit-output V projection helper"}
+                                                                                                                                                              ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File ".\build\cli-construction\m3-separated-chinese-english-materialization-20261011-ed\job-01\candidate-reproduction-v2\prepare_candidate.py", line 212, in sha_file
+    return sha_bytes(path.read_bytes())
+                     ~~~~~~~~~~~~~~~^^
+  File "[local-profile]\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "[local-profile]\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '.\\build\\cli-construction\\m3-separated-chinese-english-materialization-20261011-ed\\job-01\\assemble_v_projection.py'

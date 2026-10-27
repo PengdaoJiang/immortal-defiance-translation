@@ -1,0 +1,131 @@
+{
+  "artifact": "TP3 v3 B004 blind check / phase 1 record",
+  "status": "frozen-before-production-access",
+  "task_id": "01a0fd9d-ad9d-7e22-aa35-3ee05cd6bec5",
+  "model": "unknown",
+  "model_note": "模型由根任务核实；本人无法核实精确型号，未追查长日志。",
+  "start_time_capture": "未在首次调用时记录精确时间；本阶段始于上项B005冻结之后（2026-10-02T18:13:06Z）。",
+  "blind_phase_frozen_at_utc": "2026-10-02T18:20:48Z",
+  "thread_reading_context": {
+    "fully_read_in_this_thread": [
+      "B001",
+      "B003",
+      "B005"
+    ],
+    "B004_status": "未完整读过；本阶段仅读指定三源，不是新上下文。"
+  },
+  "stage_order": {
+    "phase": "1/2 blind read frozen",
+    "read_order": [
+      "SU-000097",
+      "SU-000112",
+      "SU-000128"
+    ],
+    "B004_production_report_opened_before_freeze": false,
+    "B004_production_record_opened_before_freeze": false,
+    "root_task_notes_opened_before_freeze": false
+  },
+  "source_hash": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+  "actual_scope": {
+    "sources": [
+      97,
+      112,
+      128
+    ],
+    "source_count": 3,
+    "paragraphs": 130,
+    "body_characters": 8300,
+    "first_read_anchor": "SU-000097-P0001",
+    "last_read_anchor": "SU-000128-P0046",
+    "this_is_not_full_B004_coverage": true
+  },
+  "read_windows": [
+    {
+      "request": "--window 97 97",
+      "unit_id": "SU-000097",
+      "displayed_paragraph_count": 29,
+      "displayed_body_characters": 2000,
+      "first_paragraph": "SU-000097-P0001",
+      "last_paragraph": "SU-000097-P0029",
+      "full_output_observed": true,
+      "exit_code": 0,
+      "truncation_recovery": false
+    },
+    {
+      "request": "--window 112 112",
+      "unit_id": "SU-000112",
+      "displayed_paragraph_count": 55,
+      "displayed_body_characters": 3137,
+      "first_paragraph": "SU-000112-P0001",
+      "last_paragraph": "SU-000112-P0055",
+      "full_output_observed": true,
+      "exit_code": 0,
+      "truncation_recovery": false
+    },
+    {
+      "request": "--window 128 128",
+      "unit_id": "SU-000128",
+      "displayed_paragraph_count": 46,
+      "displayed_body_characters": 3163,
+      "first_paragraph": "SU-000128-P0001",
+      "last_paragraph": "SU-000128-P0046",
+      "full_output_observed": true,
+      "exit_code": 0,
+      "truncation_recovery": false
+    }
+  ],
+  "coverage_matches_manual_sum": true,
+  "truncation_events": [],
+  "extra_query_calls": 0,
+  "blind_observation_ids": [
+    "O01",
+    "O02",
+    "O03",
+    "O04",
+    "O05",
+    "O06",
+    "O07"
+  ],
+  "unresolved_questions": [
+    "梦境空间中的门形阵法是否有跨段稳定规则；本阶段未核。",
+    "外界一年与梦境近七年的比例是否固定；本阶段未核。",
+    "SU-000128中的熔炉、丹炉、炉鼎具体指称及品级关系；本阶段未核。"
+  ],
+  "inputs": {
+    "AGENTS.md": {
+      "bytes": 8121,
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": {
+      "bytes": 6934,
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    "docs/research/translation-preparation/criteria-v3.md": {
+      "bytes": 8454,
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": {
+      "bytes": 1535,
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    "data/research/translation-preparation/tp3-source-scope-v3.json": {
+      "bytes": 24029,
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "scripts/research/translation-preparation/source_read.py": {
+      "bytes": 5332,
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    "build/zh-critical.txt": {
+      "bytes": 20375175,
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    }
+  },
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b004-blind.md",
+    "report_bytes": 3512,
+    "report_sha256": "E18C0597BC2A6CECC3E957D46E30E6FDDC8B603D52A7B7A96AE8FF064A04BD0A",
+    "run_record_path": "build/translation-preparation/tp3-v3/b004-blind.json",
+    "run_record_self_hash_embedded": false
+  }
+}

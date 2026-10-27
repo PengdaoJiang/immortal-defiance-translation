@@ -1,0 +1,185 @@
+{
+  "batch_id": "M1-V09-07",
+  "scope_ids": [
+    "SU-001195",
+    "SU-001196",
+    "SU-001197",
+    "SU-001198",
+    "SU-001199",
+    "SU-001200",
+    "SU-001201",
+    "SU-001202",
+    "SU-001203",
+    "SU-001204",
+    "SU-001205",
+    "SU-001206"
+  ],
+  "original_chain_receipts_P_C_A": [
+    {
+      "receipt_id": "RCP-20260810-1105",
+      "task_id": "/root/m1_prod_b",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V09-07",
+      "input_sha256": "4B6D01CAC1627A4AD4966984B057C5E78BE9499C6EC8728C0F18B0E54D376638",
+      "output_path": "data/alignment/batches/M1-V09-07.production.json",
+      "output_sha256": "FEAA4E7FB212EE4B81E324C0DC72C24E672FAE439F4E8144BC57E7FEC2EBEFE5",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:21:02Z",
+      "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+    },
+    {
+      "receipt_id": "RCP-20260810-2105",
+      "task_id": "/root/m1_review_b",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V09-07",
+      "input_sha256": "FEAA4E7FB212EE4B81E324C0DC72C24E672FAE439F4E8144BC57E7FEC2EBEFE5",
+      "output_path": "data/alignment/batches/M1-V09-07.counter-review.json",
+      "output_sha256": "72DB34D50BF3822088CB2D21ACBB7C488D00E7A0E3EC336E10597671873ECC08",
+      "review_of_receipt_id": "RCP-20260810-1105",
+      "context_policy": "isolated-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:48:18Z",
+      "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+    },
+    {
+      "receipt_id": "RCP-20260810-3105",
+      "task_id": "/root/m1_adjud_b",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V09-07",
+      "input_sha256": "72DB34D50BF3822088CB2D21ACBB7C488D00E7A0E3EC336E10597671873ECC08",
+      "output_path": "data/alignment/batches/M1-V09-07.adjudication.json",
+      "output_sha256": "C885ED5D94BDE1411D69BBAFB27248DD52AF38DF0B157085BDBCAA7B6EC6DFA9",
+      "review_of_receipt_id": "RCP-20260810-2105",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-08-09T19:13:02Z",
+      "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+    }
+  ],
+  "original_output_locks_P_C_A": [
+    {
+      "path": "data/alignment/batches/M1-V09-07.production.json",
+      "length": 23707,
+      "sha256": "FEAA4E7FB212EE4B81E324C0DC72C24E672FAE439F4E8144BC57E7FEC2EBEFE5"
+    },
+    {
+      "path": "data/alignment/batches/M1-V09-07.counter-review.json",
+      "length": 23384,
+      "sha256": "72DB34D50BF3822088CB2D21ACBB7C488D00E7A0E3EC336E10597671873ECC08"
+    },
+    {
+      "path": "data/alignment/batches/M1-V09-07.adjudication.json",
+      "length": 9757,
+      "sha256": "C885ED5D94BDE1411D69BBAFB27248DD52AF38DF0B157085BDBCAA7B6EC6DFA9"
+    }
+  ],
+  "original_subject_sha256": "23EF508A2B9D8F064DC1E3D1CE1E1F46CD503CB8241AACAFE7BCA6ADF3B145DF",
+  "original_manifest": {
+    "availability": "missing-body-in-locked-producer",
+    "sha256": "4B6D01CAC1627A4AD4966984B057C5E78BE9499C6EC8728C0F18B0E54D376638",
+    "not_reconstructed_from_today": true
+  },
+  "actual_formal_prestate_manifest": "data/alignment/carryover/r1-source-merge-29-20261003/manifests/M1-V09-07.actual-formal-prestate.json",
+  "actual_formal_prestate_manifest_sha256": "29F058531CC9E669A3449873F09BC8883EE4C6918591E02025A4F9C147143C0F",
+  "candidate_29_manifest": "data/alignment/carryover/r1-source-merge-29-20261003/manifests/M1-V09-07.candidate-29.json",
+  "candidate_29_manifest_sha256": "3612A3DD0FB0E79ACC0E123B46ABFA504805DE1E84FE6335A9CA4511B073CE47",
+  "candidate_subject_sha256": "DCF5A01FA950A7753B1C9559879A59F0F14EF769DF03829012C5D8C6EFB14405",
+  "global_ledger_changes": [
+    {
+      "path": "data/editorial/patches.json",
+      "before_sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE",
+      "after_sha256": "6F5A9CF3A831212BEE590684309E9520D91F63397A1C73B7B7A58A03A329A197"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "before_sha256": "534A7677D37F1C25AABA7D58D1C07B260E02EEFA68482FA5B52BCA29E076B56B",
+      "after_sha256": "1EF643D44DB29D2C8A85AEDA15424F3983C367CA5664D2BF31EBB2FA578549E9"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "before_sha256": "CC00DB4D12F9995660B2F2D3118E6DB2BEA35D0DB3985A242A6E789782D5A6F5",
+      "after_sha256": "524F13D318EFDB588BCAB0AE10D151E8F9585A3DE544D00B7CCE075159CC0A4F"
+    }
+  ],
+  "scope_payload_changes": [
+    {
+      "scope_id": "SU-001198",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "5EC00C6198B721B09209C4E8461417C0F28A41724EF3F6EAF6659F0357C5042D",
+          "after": "3D59F786F9F1BE007947E5027E08D6101A1CC9C4A803F49FE9FEF511CFA9736F"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-HNT-M1-ZHAN-KONG-XING"
+        },
+        "notes": {
+          "before": "Preserved variants TYPO-CAND-0016.",
+          "after": "原scope札记（历史）：Preserved variants TYPO-CAND-0016. 本次承接：ISSUE-M1-R1-HNT-M1-ZHAN-KONG-XING：在两条精确原行将三处战空野改为战星野；每次只变第二字空→星，其余字、施受、引号与推测均不变。"
+        }
+      }
+    }
+  ],
+  "scope_input_differences": [
+    {
+      "scope_id": "SU-001197",
+      "changed_fields": [
+        "following_scope"
+      ],
+      "changed_paragraph_ids": []
+    },
+    {
+      "scope_id": "SU-001198",
+      "changed_fields": [
+        "source_critical_sha256",
+        "paragraphs",
+        "patch_ids"
+      ],
+      "changed_paragraph_ids": [
+        "SU-001198-P0002"
+      ]
+    },
+    {
+      "scope_id": "SU-001199",
+      "changed_fields": [
+        "previous_scope"
+      ],
+      "changed_paragraph_ids": []
+    }
+  ],
+  "new_issue_scope_links": [
+    {
+      "issue_id": "ISSUE-M1-R1-HNT-M1-ZHAN-KONG-XING",
+      "scope_id": "SU-001198",
+      "relation": "repair-applied",
+      "notes": "候选后继沿 data/nomenclature/discovery/r1-20260919-zhan-kong-xing-m1.adjudication.md 的局部键 HNT-M1-ZHAN-KONG-XING；原文学责任与未决限定不变。"
+    }
+  ],
+  "bounded_authority_groups": [
+    "r1-20260919-zhan-kong-xing-m1"
+  ],
+  "inherited_scope_ids_with_identical_governed_payload": [
+    "SU-001195",
+    "SU-001196",
+    "SU-001197",
+    "SU-001199",
+    "SU-001200",
+    "SU-001201",
+    "SU-001202",
+    "SU-001203",
+    "SU-001204",
+    "SU-001205",
+    "SU-001206"
+  ],
+  "no_new_full_scope_reading": true,
+  "producer_receipt_id_reserved": "RCP-20261003-4105",
+  "successor_producer_path": "data/alignment/batches/M1-V09-07.r1-source-merge-29-20261003.production.json",
+  "counter_review_task_id": null,
+  "adjudicator_task_id": null,
+  "formal_acceptance": false
+}

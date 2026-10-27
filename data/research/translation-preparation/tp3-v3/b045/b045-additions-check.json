@@ -1,0 +1,291 @@
+{
+  "artifact": "TP3-v3 B045-N01 additions independent check",
+  "status": "experimental_candidate_not_approved",
+  "frozen_utc": "2026-10-03T03:57:48Z",
+  "freeze_time_basis": "保存前公开UTC时钟；该时刻冻结内容决定，随后仅新建两个文件，不宣称为文件系统精确写入时刻。",
+  "identity": {
+    "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+    "parent_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "evidence": {
+      "own_rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+      "session_meta_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+      "turn_context": {
+        "ordinal": 2225,
+        "timestamp": "2026-10-03T03:53:38.800Z",
+        "model": "gpt-6.1-sol",
+        "effort": "xhigh",
+        "turn_id": "private-call-a3e45a3ff558d7e3a7"
+      }
+    },
+    "proposer_task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+    "distinct_from_proposer": true
+  },
+  "inputs": [
+    {
+      "role": "baseline",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "role": "critical",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "reader_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest_receive_rules",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "workspace_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "role": "reviewed_check_md",
+      "path": "./docs/research/translation-preparation/tp3-b045-check.md",
+      "sha256": "8D63D8E74E90EB74FBE83DD58CB24C28D5557A7E5FF7832298288BDE3BA40BEC"
+    },
+    {
+      "role": "reviewed_check_json",
+      "path": "./build/translation-preparation/tp3-v3/b045-check.json",
+      "sha256": "1D4AAA1FDE44AC94C98806A2D1DDFD015E3F5A4A959098732D51948FCB707DF8"
+    },
+    {
+      "role": "own_B051_frozen_blind_md",
+      "path": "./docs/research/translation-preparation/tp3-b051-blind.md",
+      "sha256": "C0C558990F7D33178D98D79B290BD62FEC815F44F817AC7526A2FF50B3179145"
+    },
+    {
+      "role": "own_B051_frozen_blind_json",
+      "path": "./build/translation-preparation/tp3-v3/b051-blind.json",
+      "sha256": "6C5E75046BF44879065C4364A86A69D617A94F3AB2D07651FBDCCB19BE82EC3E"
+    }
+  ],
+  "reception": {
+    "lock_hashes_checked_before_content": true,
+    "initial_hash_output_chunk": "68ac78",
+    "new_targets_absent_verified": true,
+    "reviewed_check_frozen_utc": "2026-10-03T03:36:35.666605Z",
+    "selected_proposal": "B045-N01",
+    "extraction_output_chunk": "96903a",
+    "scope": "仅新增N01；不重核八项原候选，不读root判断或B051生产与日志。"
+  },
+  "independence_and_exposure": {
+    "mode": "知情、有界、异人补核；非盲查",
+    "B051_own_blind_frozen_utc": "2026-10-03T03:42:54Z",
+    "post_B051_exposure": "本次B045-N01及必要元数据、1409—1410邻文。Markdown提取器遇到N01交叉提及，一并公开显示B045普通观察O05—O19的部分处置文字；这是额外曝光，未据此重核这些观察或八项原候选。",
+    "accidental_exposure_output_chunk": "96903a",
+    "B051_blind_not_backfilled": true,
+    "B051_blind_inputs_unchanged": true,
+    "prior_cross_batch_context": "既有B027、B023、B025、B028、B031、B032、B037、B040、B042、B043、B047及B051自身普通先行的上下文仍存在，不声称全新上下文。"
+  },
+  "actual_reading": {
+    "source_tool": "existing source_read.py, read-only",
+    "execution": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8; cwd .",
+    "display_order_note": "首批两个窗合并返回，公开显示顺序1409-P0020—P0055、1410-P0001—P0016；随后显示1409-P0056—P0061。不是叙事段号顺序完整通读两个源的声明。",
+    "displays": [
+      {
+        "chunk_id": "3fee9b",
+        "public_output_ordinal": 2213,
+        "timestamp": "2026-10-03T03:49:56.395Z",
+        "range": [
+          "SU-001409-P0020",
+          "SU-001409-P0055"
+        ],
+        "paragraphs": 36,
+        "body_characters": 1970,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "3b6196",
+        "public_output_ordinal": 2213,
+        "timestamp": "2026-10-03T03:49:56.395Z",
+        "range": [
+          "SU-001410-P0001",
+          "SU-001410-P0016"
+        ],
+        "paragraphs": 16,
+        "body_characters": 979,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "4e2bcc",
+        "public_output_ordinal": 2220,
+        "timestamp": "2026-10-03T03:50:21.703Z",
+        "range": [
+          "SU-001409-P0056",
+          "SU-001409-P0061"
+        ],
+        "paragraphs": 6,
+        "body_characters": 263,
+        "complete_actual_display_matches_registry": true
+      }
+    ],
+    "cost": {
+      "source_display_calls": 3,
+      "body_paragraphs": 58,
+      "body_characters": 3212,
+      "initial_windows": {
+        "calls": 2,
+        "paragraphs": 52,
+        "body_characters": 2949
+      },
+      "necessary_continuation_window": {
+        "calls": 1,
+        "paragraphs": 6,
+        "body_characters": 263,
+        "reason": "闭合1409碰撞后王林退伤、司墨子震惊和虚火再起链，接1410伤势回指；非截断恢复。"
+      },
+      "repeat_calls": 0,
+      "recovery_calls": 0,
+      "book_query_calls": 0,
+      "reader_failure_calls": 0
+    },
+    "coverage_limit": "亲读充分局部邻文，不声称全读1409或1410，也不声称重核B045整批。"
+  },
+  "verdicts": [
+    {
+      "proposal_id": "B045-N01",
+      "disposition": "retain_one_local_coreference_note",
+      "status": "experimental_candidate_not_approved",
+      "title": "破天九灭／破空九灭的当地攻击回指",
+      "merge_ready_zh": "1409司墨子先报“破天九灭”，逐灭逐步向王林逼近，最后“破天”二字出口，紧接同一掌又报“破空九灭，九步灭天”，九灭蓄势汇于这一掌。1410旁白以王林压下此前“破空九灭”所受伤势回指刚才的交锋。当地连续描写支持两种称语指向同一攻击链；两种原字均留存，不因天／空字差另添第二套攻击。",
+      "minimum_anchors": [
+        "SU-001409-P0026",
+        "SU-001409-P0042",
+        "SU-001409-P0044",
+        "SU-001409-P0048",
+        "SU-001409-P0049",
+        "SU-001409-P0052",
+        "SU-001410-P0009"
+      ],
+      "corroboration": [
+        "SU-001409-P0050",
+        "SU-001409-P0054",
+        "SU-001409-P0057",
+        "SU-001409-P0059",
+        "SU-001409-P0060",
+        "SU-001409-P0061",
+        "SU-001410-P0005",
+        "SU-001410-P0006"
+      ],
+      "agents_and_voices": "1409三处报号均为司墨子施术发话；司墨子为攻击施事，王林为受攻及伤势承受者。1410-P0009是旁白伤势回指。王林九条炎龙为应对此掌的虚火攻势，不能与司墨子的九灭同计。",
+      "certainty_and_disclosure": "两种称语在此连续攻击链中的同指有充分局部证据；不据此裁定哪字为讹，也不推及全书名称恒等。先按1409的发话次序保留破天，再保留破空；1410伤势回指不能前移为角色在1409预知的解释。",
+      "use_hypothesis": "保留一条原字并注可约束称名和攻击回指，避免因字差分造第二套神通；此用途假设尚未经过TP4消费试验。",
+      "boundary": "只限本次司墨子攻击及随后王林伤势回指；保留九灭的分阶段效果、逐步逼近和汇掌组织，不将其压成没有阶段的一击。不扩术史、不裁源、不提供英文。",
+      "substantive_new_proposals": []
+    }
+  ],
+  "quoted_source": [
+    {
+      "anchor": "SU-001409-P0026",
+      "quote": "破天九灭"
+    },
+    {
+      "anchor": "SU-001409-P0042",
+      "quote": "九灭……破天"
+    },
+    {
+      "anchor": "SU-001409-P0044",
+      "quote": "每说出一灭"
+    },
+    {
+      "anchor": "SU-001409-P0048",
+      "quote": "破天二字出口"
+    },
+    {
+      "anchor": "SU-001409-P0049",
+      "quote": "破空九灭，九步灭天"
+    },
+    {
+      "anchor": "SU-001409-P0052",
+      "quote": "借九灭气势"
+    },
+    {
+      "anchor": "SU-001409-P0054",
+      "quote": "双指与司墨子的手掌"
+    },
+    {
+      "anchor": "SU-001410-P0009",
+      "quote": "之前在那破空九灭下的伤势"
+    }
+  ],
+  "self_check": {
+    "kind": "same-task mechanical self-check only; not independent literary review",
+    "audit_output_chunk": "9de951",
+    "public_displays_match_registry": true,
+    "quotes_checked": 8,
+    "quote_failed": [],
+    "anchors_checked": 18,
+    "anchors_not_displayed": [],
+    "checked_anchors": [
+      "SU-001409-P0026",
+      "SU-001409-P0027",
+      "SU-001409-P0029",
+      "SU-001409-P0031",
+      "SU-001409-P0042",
+      "SU-001409-P0044",
+      "SU-001409-P0048",
+      "SU-001409-P0049",
+      "SU-001409-P0050",
+      "SU-001409-P0052",
+      "SU-001409-P0054",
+      "SU-001409-P0057",
+      "SU-001409-P0059",
+      "SU-001409-P0060",
+      "SU-001409-P0061",
+      "SU-001410-P0005",
+      "SU-001410-P0006",
+      "SU-001410-P0009"
+    ],
+    "input_bindings_checked": 15,
+    "input_binding_failures": [],
+    "old_B045_and_B051_bytes_unchanged": true,
+    "identity_confirmed_from_own_public_records": true,
+    "log_scope": "仅抽取本补核时段三个实际源显示块及自身身份；复用B051既有冻结证据，不重审旧批阅读日志。",
+    "note": "一处自检引文先漏“的”字，已回到本次实际显示P0054改为“双指与司墨子的手掌”，冻结前8处均匹配；没有重复源读取。"
+  },
+  "report": {
+    "path": "./docs/research/translation-preparation/tp3-b045-additions-check.md",
+    "sha256": "33FD0FA76BABCCB9846A18C19974A8A4B63B700D7ECAC42A52E1663BAE7AA9A1"
+  },
+  "next": "冻结交根后安全候B051精确初选输入；不自行续批。"
+}

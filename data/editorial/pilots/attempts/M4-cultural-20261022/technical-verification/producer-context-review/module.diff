@@ -1,0 +1,16 @@
+--- before/pipeline_governance.py [29B559D8]
++++ pipeline_governance.py [13B90C17]
+@@ -276,8 +276,11 @@
+         if role == "producer":
+             if row["review_of_receipt_id"]:
+                 errors.append(f"{prefix}: producer cannot review another receipt")
+-            if row["context_policy"] != "full-context":
+-                errors.append(f"{prefix}: producer must use full-context")
++            # A bounded producer may receive controlled inputs without the
++            # dispatcher's conversation. Preserve that actual context instead
++            # of forcing a false full-context declaration into its receipt.
++            if row["context_policy"] not in {"full-context", "isolated-context"}:
++                errors.append(f"{prefix}: producer must use full or isolated context")
+             if row["status"] not in {"completed", "superseded", "stale"}:
+                 errors.append(f"{prefix}: invalid producer status")
+         elif role == "counter-reviewer":

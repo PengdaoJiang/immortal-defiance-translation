@@ -1,0 +1,12 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -1468,7 +1468,8 @@
+     # v2 evidence is referenced through manifests rather than receipt output rows.
+     # Include referenced bytes as well as locks: witness drift must invalidate QA.
+     pending = [NOMENCLATURE_MANIFEST_PATH,
+-               ROOT / "data/governance/incidents/M0-M2-EXTERNAL-COMPATIBILITY-20261003.json"]
++               ROOT / "data/governance/incidents/M0-M2-EXTERNAL-COMPATIBILITY-20261003.json",
++               ROOT / "data/governance/incidents/M0-M2-LEGACY-ASSETS-COMPATIBILITY-20261004.json"]
+     visited: set[Path] = set()
+     while pending:
+         evidence_path = pending.pop().resolve()

@@ -1,0 +1,20 @@
+本次临时CLI全权限由用户于2026-10-03明确授权；技术权限不扩大文学任务范围。
+项目规则：.\AGENTS.md；必须遵守。现有主任务统一派工，不得再派生辅助、互投prompt或创建自动化。
+只执行下方指定的TP研究任务；旧施工、TP5及正式合并仍暂停。原文、正式表、补丁、收据、门禁、锁稿和通用研究源库不可修改，不读取或使用既有英文小说、英文命名先例。
+本次产物只写当前工作目录 .\build\translation-preparation\tp3-cli-b020-check-b025-20261003\job-01，主任务另行受控整理；不得覆盖已有文件。prompt.txt、request.json及其.tmp、stdout.jsonl、stderr.log、result.md由宿主维护，不得改写。不要把owner或继承的环境ID当成自身身份；真实任务ID由宿主从thread.started事件记录。这是职责约束，不是全权限下的沙箱保证。允许为职责内查证读取其他已授权中文输入。不要发布、上传、推送、改全机/项目配置、创建或使用独立API key、购买额度或消费重置券。
+只有确实展示并阅读的原文才可计为实读；截断须补齐，缺证如实保留，不用退出码代替文学核查。
+
+你是 TP3 B020 的独立常规核查者，非初选者。请求 Luna/max，不把请求配置冒称服务端核验。只做本批，现有主任务集中派工。必须在同一个真实临时任务中，严格先正文先行、冻结，再打开受审稿，两阶段不能同一次工具输出混读。
+
+项目 .。先读 AGENTS.md 与 docs/research/translation-preparation/ 下 criteria-v3.md、tp3-reading-instructions-v3.md、v3-normal-resource-entrypoints.md、execution-adjustment-20261003.md；按最新有限授权，不恢复旧施工或 TP5。源快照 SHA256 AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46，scope-v3 SHA256 F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037，reader SHA256 FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88。只读工具 ./scripts/research/translation-preparation/source_read.py；Python [historical staging]/nlp-py313/Scripts/python.exe -B -X utf8。只用 --window、--paragraph、--query，不 prepare，不写库缓存。
+
+阶段一：固定普通源 SU-000609、SU-000624、SU-000640。逐源完整实际阅读原文，包括未产候选的普通内容，输出预算足够，截断必须补齐。不要先读下列生产稿/记录/ingestion内容，只可核文件哈希。自主记录可能值得准备、普通查读即可、真实不确定的观察；不为凑卡重选源。在独占当前job新建 blind.md、blind.json，记录真实ID、开始/结束、源版本、每源首末锚点/段数/字符数、完整显示和成本、上下文曝光、观察及用途边界；计算并输出两文件SHA256后冻结。未完成这一冻结，禁止进入阶段二。不得读其他批生产/核查/统合、主任务札记或其他job。
+
+阶段二：仅在阶段一冻结后，核对以下三个指定受审输入的精确哈希；不符则停止本份并交代，不自行改稿或越过。核对吻合后再打开全部受审稿与记录：
+- ./docs/research/translation-preparation/tp3-b020-production.md SHA256 607DE9B4D4F6EFC8CFC7E31E240278BC8D236D1918C56EF213D1795AA914CA7B
+- ./build/translation-preparation/tp3-v3/b020-production.json SHA256 F6BF702326FAF32EF1239E5DCB1C5EC242BC82191CC14AC7112331031C6DBDF6
+- ./build/translation-preparation/tp3-v3/b020-cli-ingestion.json SHA256 C3CA0B3206C981528D059DD8AE27171898184B6CB873D9092E169172BAF5D754
+
+按 v3 对所有拟保留判断实际核必要原文及跨章证据，不只核段号或投票，逐项说明修正/收窄/保留/撤回普通查读的事实和准备价值。检查主体、动作、声源、数量条件、局部共指、确认程度和揭示顺序，既不消灭真正歧义，也不把局部已明之事全部悬置。对应先行观察补查未选内容；后见信息不可提前写成角色已知。需要时自主全书中文查询及完整跨源读取；24次额外查证为参考，不能为满足次数隐藏必要缺证。先行全文、阶段二新增、恢复和重复分开计实。新发现仅作提议待不同执行者核，不能自己核自己新增；不扩成完整身份/器物史，不加模型校准、英文候选或试译，不查英译、英文目录、外部小说版本。
+
+在当前独占job新建 check.md、check.json。报告中文、逐项短实质理由、普通查漏及未决；记录实际任务ID（只读本job stdout.jsonl第一条thread.started，不用继承环境owner当自己）、身份来源、请求模型/档位与未独立验证限制、精确输入/先行文件SHA、真实阅读调用与段落范围/显示缺口恢复/次数和成本、报告实算SHA。冻结前把摘要专名、关键动作、话语方式、条件与确定语气对回原句；复核 blind.md/json SHA 与先行冻结时完全一致。只写这四个新产物，禁止覆盖宿主 prompt.txt/request.json/stdout.jsonl/stderr.log/result.md，禁止修改源/正式表/收据/门禁/历史锁稿/项目或全机配置。无数据库写入，无发布上传、独立付费API、再派生辅助、其他聊天消息、队列/邮箱/定时器。最终报文件SHA、真实覆盖、处置和明确未决然后结束，不自行接下一批。成果为实验候选，非 approved 或正式接受；不得声称已证明效率或英译收益。

@@ -1,0 +1,103 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-final-global.reconciled.summary.json",
+  "manifest": "build/staging/m2-candidate-dispositions-literary-helper-final-global.reconciled.manifest.json",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "reconciled-helper-evidence",
+  "generated_at": "2026-08-30T22:24:09.0099951+08:00",
+  "reconciled_at": "2026-08-30T22:34:21.6895154+08:00",
+  "raw_evidence_preservation": {
+    "natural_batch_count": 35,
+    "raw_three_account_files": 105,
+    "raw_authority_files": 128,
+    "raw_authority_rows": 1695,
+    "raw_authority_candidate_keys": 1664,
+    "raw_global_rows": 1667,
+    "raw_global_candidate_keys": 1667,
+    "raw_global_disposition_distribution": {
+      "existing-form": 193,
+      "form-of-new-item": 108,
+      "merge-existing": 2,
+      "new-item": 1351,
+      "reject-generic": 13
+    },
+    "raw_files_mutated": false
+  },
+  "coverage_metrics": {
+    "raw_authority_remaining": 0,
+    "authoritative_projection_candidate_keys": 1658,
+    "authoritative_projection_remaining": 0,
+    "authoritative_projection_unresolved": 0
+  },
+  "reconciliation_counts": {
+    "source_scope_migrations": 21,
+    "source_scope_raw_to_authoritative_renames": 15,
+    "source_scope_existing_natural_key_collapses": 6,
+    "heading_anchor_migrations": 3,
+    "preexisting_historical_key_migrations_inherited": 3,
+    "cross_emitting_batch_exact_duplicate_groups": 8,
+    "unique_emitting_to_natural_batch_mappings": 7,
+    "correction_record_id_groups_reconciled": 4,
+    "formal_owner_redirects_added": 1
+  },
+  "batch_coverage_reconciliation": {
+    "overlap": "V08-21 / V09-01",
+    "overlap_scope_ids": ["SU-001123", "SU-001124", "SU-001125", "SU-001126"],
+    "authoritative_v08_21_scopes": "SU-001115..SU-001122",
+    "authoritative_v09_01_scopes": "SU-001123..SU-001134",
+    "candidate_rule": "V08-21在重叠scope发现的候选仍保留真实自然键；SU-001126许芸/孙芸采用V09-01同人纠错。"
+  },
+  "resolved_producer_decisions": {
+    "dream_dao": {
+      "decision": "NOM-001169 -> NOM-000781",
+      "projection": "同一梦道演化链；保留NOM-000781 technique与两阶段说明，梦道之术改挂NOM-000781。"
+    },
+    "blood_pavilion_system_relation": {
+      "authoritative_candidate_key": "血阁|SU-000580-P0012|SU-000580",
+      "final_kind": "artifact",
+      "raw_history_dispositions": ["new-item", "form-of-new-item"],
+      "projection_disposition": "new-item",
+      "relationship": "member-of-system -> NOM-001190",
+      "nom_001190_kind_change": "place -> artifact",
+      "additional_bounded_form": "血池|SU-001702-P0027 -> NOM-001190",
+      "nom_001190_notes_rule": "三份以不同形制存在/呈现",
+      "reason": "可抓持、封印缩小、携走、收起、取出和毁灭的物性压过空间用途；SU-001702与SU-001703明示血阁是三份封灭族祭坛之一。参照系统与成员双层owner先例，血阁保留独立owner，并以member-of-system连接上位系统。"
+    }
+  },
+  "authoritative_projection_unresolved_items": [],
+  "correction_record_reconciliation_summary": {
+    "NOM-001590": "合并互补：闭目/闭耳/闭息阶段称形 + 闭神仙诀完整称形。",
+    "NOM-000932": "合并同向：kind改technique，并保留形似但非真役灵印排异。",
+    "NOM-000781": "producer裁定同一演化链，NOM-001169重定向至NOM-000781。",
+    "NOM-000921": "合并重叠，九玄变首锚采用更早SU-001072-P0009。"
+  },
+  "formalization_followup": {
+    "correction_records_still_named_producer_reviewed_in_raw_files": 15,
+    "main_inventoried_rows_with_empty_item_ids": 143,
+    "empty_correction_ledgers": ["M2-N0-V08-21", "M2-N0-V09-27"],
+    "su_000102_item_ids": ["NOM-000135", "NOM-000191"],
+    "note": "三账物理齐全不等于正式inventory回填完成；本overlay只闭合候选身份与文学投影。"
+  },
+  "hashes": {
+    "raw_global_jsonl_sha256": "2bd61c3452d9de30ad2bc8d6f6debd677dc93b7fa57579446c8a7a8942de5f09",
+    "raw_provisional_manifest_sha256": "ca73edbf2da349202c37ca635ce2e1352ad01bc74eee814704685b6aa9c3fd91",
+    "raw_provisional_summary_sha256": "2c50c5bc5a53e3e617c74fa2a5fcd22d5111c62ad65c5a81ac79cebd37d79c6",
+    "reconciled_manifest_sha256": "e8adef74b4c1c8890b9d7f01e5158b5f75223aa1bd5a1a273e82d33e7b353a5c",
+    "producer_terminal_disposition_ledger_sha256": "d6e23bbf2c53199e930bc93b371b6da809cc36fcb039cc172d554a4074217abf",
+    "items_tsv_sha256": "72aceac00a61c131b08edc2e6a11d80f6fb79bf9706dc5ceb0732b663cc3db7f",
+    "forms_tsv_sha256": "f3b0e4c186266d3dd126d66b13389c687141492fa9c7358efb5deacb00bb75ec"
+  },
+  "qa": {
+    "json_parse": true,
+    "utf8_no_bom": true,
+    "lf_only": true,
+    "no_cr": true,
+    "terminal_lf": true,
+    "raw_global_hash_unchanged": true,
+    "raw_authority_remaining_zero": true,
+    "authoritative_projection_remaining_zero": true,
+    "authoritative_projection_unresolved_count": 0,
+    "no_new_nom_id_allocated": true,
+    "formal_data_not_mutated": true,
+    "temporary_build_scripts_deleted": true
+  }
+}

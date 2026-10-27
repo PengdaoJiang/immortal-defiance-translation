@@ -1,0 +1,15 @@
+你是两路交付中的已裁源文后继整理者，Luna/max；这是机械交付准备，不是新的文学研究/中文A。只写本job，不派生、不改正式源、patches、登记表、旧锁或收据。身份取本job stdout.jsonl首thread.started。根唯一正式合并者；生成后继候选不改变已接受M1/M2状态，不冒M3通过。
+
+先读AGENTS.md、data/editorial适用patch契约及scripts/novel_pipeline.py现有源生成接口，复用标准库管线。当前immutable仙逆.txt锁0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3，patches锁7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA，critical B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0，paragraphs4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD；当前M2快照D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA、projection F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C。冻结并保基底，不跟随在途任务变动切版本。
+
+目标是把已明确裁为采用的中文源patch忠实合成一个隔离候选patches.json，并在自己job下通过标准管线生成真实后继critical及段落/源单元manifest，供独立版本核验与根受控安装。不是只列待办。不得将notes改写、claim挂接、保原字/有界未决或英语最低读法误转成源patch，不用代码发明校字。
+
+直接A入口都在data/nomenclature/batches/attempts：M3-measures-20261007-chinese-local（四源字，1969保尽）、M3-persons-20261007-chinese-local-final（14窄修，506P2保涂司）、M3-species-20261007-chinese-local（依该A准许四patch，notes不是patch）、M3-organizations-20261007-chinese-final（四patch，2021道古三脉皇族保字）、M3-canglong-three-20261007-chinese-final（1265/1406两处苍龙→苍老，1253保未决）、M3-670-container-20261011-chinese-final（670P55仙→天）、M3-1518-camp-20261011-chinese-final（1518P10界外→界内，不及P30或1537）。逐个完整读adjudication.md及其指定的精确P载荷/底本锚/C范围；根裁定若与P理由有收窄，保A和C有效理由不重写旧P。
+
+另核同目录M3-qianfeng-20261007-chinese-local、M3-ji-20261007-chinese-final、M3-canglong-20261007-chinese-local、M3-hualing-20261007-chinese-local、M3-ghost-illusion-20261007-chinese-final、M3-brush-20261011-chinese-final、M3-places-20261007-chinese-partial等，区分它们是否实际有源patch；没有就记录非源后继，不把词界/义界修订自动改原文。不要重开旧研究、local-issues或暂停历史；只沿明确依赖读。当前组织新增中文A的七个未决不修字。
+
+每条源patch核immutable baseline hash、基线行号、整锚和精确replacement/expected_occurrences，保稳定段落ID、章界、原序和不可变源文件。已在当前patches安装的改字不重复追加；不同提案落同锚要按明确A组合，真冲突报告，不择义。为新增patch建立到真实P/C/A及原文件hash的可追索对应；正式编号如须暂保建议ID可以沿原proposal或用本job局部键，不抢治理收据编号，不伪造已签状态。existing patches生命周期字段严格按现有生成接口处理，候选状态不等正式接受。
+
+只允许在自己job最小适配已有管线以支持明确输入/输出目录或非正式预检，不写根scripts，不削校验、不造独立生成工具/框架。不要重跑root-m1-install-f/install.py、root-m2-install-q/assemble.py或任何写固定旧job的冻结程序。必要最小输入副本可置自己job，避免整仓镜像。实际运行前验证所有写目标在自己job内。M2新projection、快照和PROJECT责任不是本任务代签；可输出源版本影响/旧新锚hash与后续依赖清单供根接续，旧快照保原。
+
+交candidate-patches、实际生成critical/manifests、精确新增差分与受影响段落/依赖、可复現最小入口、只读验证结果及handoff-locks.json，另一份可读delivery.md解释采用范围、未修字范围、版本与后续边界。脚本编辑apply_patch，运行Python -B；只为真实受控交付，不为文学再添评分/门槛。无法安全隔离某接口时保已完成候选并报告具体写目标，不绕过校验或改正式源。冻结后停止，等待真正独立核验。

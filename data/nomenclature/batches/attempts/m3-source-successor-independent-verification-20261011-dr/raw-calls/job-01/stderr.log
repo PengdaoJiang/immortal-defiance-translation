@@ -1,0 +1,13 @@
+2026-10-11T06:09:53.207810Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell
+2026-10-11T06:09:53.948610Z  WARN codex_mcp::rmcp_client: MCP server startup failed server_name="openai-api-key-local-confirmation" error=program not found
+2026-10-11T06:31:36.350150Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: 文件名或扩展名太长。 (os error 206)\")" }
+2026-10-11T06:43:01.191081Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in .\build\cli-construction\m3-source-successor-independent-verification-20261011-dr\job-01\build\verify_candidate.py:
+    for old, new in zip(base_units, cand_units):
+        fields = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))
+        if fields:
+            unit_diffs_candidate.append({"source_unit_id": old["source_unit_id"], "fields": fields})
+    must({x["source_unit_id"] for x in unit_diffs_candidate} == {x["source_unit_id"] for x in diff_rows} and
+         all(x["fields"] == ["critical_sha256"] for x in unit_diffs_candidate),
+         "candidate source-unit diff changed unexpected fields")
+2026-10-11T06:44:23.596340Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (1/5 in 201ms)... turn_id=01a12995-00a4-7bd3-a0ee-4dac60937858 retries=1 max_retries=5 sampling_error=stream disconnected before completion: websocket closed by server before response.completed
+2026-10-11T06:55:52.612660Z  WARN codex_mcp::rmcp_client: failed to initialize MCP client during shutdown: MCP startup failed: program not found

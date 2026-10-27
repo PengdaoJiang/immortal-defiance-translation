@@ -14,9 +14,13 @@ from copy import deepcopy
 import hashlib
 import json
 from functools import lru_cache
-from pathlib import Path
 import re
 from typing import Any
+
+try:
+    from scripts.project_paths import Path
+except ModuleNotFoundError:
+    from project_paths import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -1,0 +1,806 @@
+{
+  "schema": "tp-v3-consumer-run-local-v1",
+  "phase": 1,
+  "cases": [
+    "E05",
+    "E06"
+  ],
+  "CODEX_THREAD_ID": "01a0fd27-877b-7f93-a7d8-bf7621d2cd0b",
+  "execution_context": "/root/v3_validation_alpha",
+  "model_information": {
+    "runtime_model_id": null,
+    "runtime_model_id_status": "not available in inspected named environment variables",
+    "inspected_environment_names": [
+      "CODEX_MODEL",
+      "OPENAI_MODEL",
+      "MODEL_NAME",
+      "MODEL",
+      "CODEX_REASONING_EFFORT"
+    ],
+    "source": "developer instructions label this agent Codex based on GPT-6; this is not an exact runtime model/version attestation",
+    "inherited_model_override": "no override requested or applied in this execution"
+  },
+  "access_date": "2026-10-02",
+  "timezone": "Asia/Shanghai",
+  "first_observed_time": "2026-10-02T23:07:24.4608647+08:00",
+  "start_time_limitation": "First recorded wall-clock timestamp was captured immediately after the initial AGENTS.md read. Dispatch and first-token times were not exposed; no earlier exact start time is invented.",
+  "finished_at": "2026-10-02T23:15:22.562019+08:00",
+  "duration_measurement_note": "Elapsed wall time contains instructions, tool calls, reasoning, writing and verification. No separate thinking/reading-time measurement is claimed; retrieval milliseconds are not thinking time.",
+  "provided_packets_read_in_order": [
+    "E05-phase1.txt",
+    "E06-phase1.txt"
+  ],
+  "file_accesses": [
+    {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "scope": "full text",
+      "use": "workspace rules"
+    },
+    {
+      "path": "./docs/research/translation-preparation/paired-consumer-instructions-v3.md",
+      "sha256": "E03543FB7089CD9E8FAEA7D6182D1F6B96E5E7A8726E1118C49E9DE92E2B8CE4",
+      "scope": "full text",
+      "use": "common task"
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "scope": "full text",
+      "use": "normal resource entrypoints"
+    },
+    {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "scope": "full text",
+      "use": "read-only usage inspection; prepare/audit modes not executed"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/source/E05-phase1.txt",
+      "sha256": "9F24BBB15293F691577AF87414FEE40E0EE9724757BBF9F20FDF45C88128C057",
+      "scope": "full text",
+      "use": "provided E05 source",
+      "actual_read_units": [
+        "SU-000561"
+      ],
+      "paragraph_count": 89,
+      "characters": 4351
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/source/E06-phase1.txt",
+      "sha256": "AE7F570C4A779FBFF9D095B699F4BACE087322F27D1EE530B16BCB8B01783AD1",
+      "scope": "full text",
+      "use": "provided E06 source",
+      "actual_read_units": [
+        "SU-001411"
+      ],
+      "paragraph_count": 59,
+      "characters": 3089
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "scope": "selected rows via read-only source_read.py; binary hash only for identity",
+      "use": "original-source database; not a full-book semantic read"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E05-read01.txt",
+      "sha256": "72E0AF1D6C5B7D4D60D0285367F6A729B804C0EE46CDE285A77CED370405F83B",
+      "scope": "full text as displayed and subsequently parsed for run accounting",
+      "use": "exact source call transcript"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E05-read01.json",
+      "sha256": "81367F1EB9C69F756E24444099337260B7D4DEBF87168C6538FF49F241578CDF",
+      "scope": "full JSON",
+      "use": "source call timestamp/reason metadata"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E05-read02.json",
+      "sha256": "57DC271E5CD2A1F56DA32FC0CBDBD5B37D21C6280BAE8A631B35D4854F8278F9",
+      "scope": "full text as displayed and subsequently parsed for run accounting",
+      "use": "exact source call transcript"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E05-read02-meta.json",
+      "sha256": "CDC6C0C88E2CE9DA081EF3FA85012AAEC5BCE311DE3B867DADC06FFF52F49EDF",
+      "scope": "full JSON",
+      "use": "source call timestamp/reason metadata"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E05-read03.txt",
+      "sha256": "0B9400CEB16D1FBBE1DDAD7BD1EC3E7B529CD6959EB6120AC4F5D5FC3C89B5D7",
+      "scope": "full text as displayed and subsequently parsed for run accounting",
+      "use": "exact source call transcript"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E05-read03.json",
+      "sha256": "0C23271B57584C6834D3B27694F9A8EC9C0C994F06F8228D953563FA9B911204",
+      "scope": "full JSON",
+      "use": "source call timestamp/reason metadata"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read01.txt",
+      "sha256": "2A5DA8AA4829C172FF935BE9D33342FDD8A577897BC5E2C6ADBAFF69918ADDED",
+      "scope": "full text as displayed and subsequently parsed for run accounting",
+      "use": "exact source call transcript"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read01.json",
+      "sha256": "EC11ECE442A00813E381FE5D332B82F8895E87964B01FEE4295294A7976306A0",
+      "scope": "full JSON",
+      "use": "source call timestamp/reason metadata"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read02.json",
+      "sha256": "49FF87093037B780B3163AB44FBA87411112757708977032079DE2AD0534A37F",
+      "scope": "full text as displayed and subsequently parsed for run accounting",
+      "use": "exact source call transcript"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read02-meta.json",
+      "sha256": "BA18B5874A4C588326D62AC23709D9EB91366FC495AE2601C611C4CE02E36346",
+      "scope": "full JSON",
+      "use": "source call timestamp/reason metadata"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read03-full.json",
+      "sha256": "905ABC428528B7BA54F20715D4209E02C92090A6AAEFBFD5EDFEA20ED2CCB7D2",
+      "scope": "full JSON parsed by machine only; 59 later hit texts not semantically read",
+      "use": "query transcript storage, not full-result reading"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read03-shown.json",
+      "sha256": "AFEA320FE5BD8CB7739C41E3102554E3B795AAAC7CA3BAC4E1D0961D400A7258",
+      "scope": "full text as displayed and subsequently parsed for run accounting",
+      "use": "exact source call transcript"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read03-meta.json",
+      "sha256": "9D93FF0EC446F9FBD4093C3EC1F2C41F8B13D4487FCF692D023C7AF999C67BEF",
+      "scope": "full JSON",
+      "use": "source call timestamp/reason metadata"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read04.txt",
+      "sha256": "8E179C5F0F2A4C04280934C7A7D4729DB46A60AC451005AE065E2400E7ECE582",
+      "scope": "full text as displayed and subsequently parsed for run accounting",
+      "use": "exact source call transcript"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read04.json",
+      "sha256": "AF72DF6C12038D0A61731DE139586902DE00F8F958B440D4E51E6BE76070F2DB",
+      "scope": "full JSON",
+      "use": "source call timestamp/reason metadata"
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E05-p1.md",
+      "sha256": "B53519BF9100FF4FD1D216DFED4FECAF8D0A9D5F0973ACC87F4787BD34384089",
+      "scope": "own completed memo text",
+      "use": "output verification and character count only"
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E06-p1.md",
+      "sha256": "C95244B616AB319986BCD600700F59BF9D719270E0ED79BBFEDB59E40CEEF29F",
+      "scope": "own completed memo text",
+      "use": "output verification and character count only"
+    }
+  ],
+  "source_calls": [
+    {
+      "case": "E05",
+      "call_index": 1,
+      "tool": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8 scripts/research/translation-preparation/source_read.py",
+      "metadata": {
+        "arguments": [
+          559,
+          560
+        ],
+        "started_at": "2026-10-02T23:08:34.5420165+08:00",
+        "mode": "window",
+        "reason": "核对每日听琴、快乐掩悲及心内封印的前文语境，避免把听者理解写成女子自述。",
+        "finished_at": "2026-10-02T23:08:34.6987515+08:00"
+      },
+      "actual_read": {
+        "full_units": [
+          "SU-000559",
+          "SU-000560"
+        ],
+        "paragraph_count": 121,
+        "paragraph_ids": [
+          "SU-000559-P0001",
+          "SU-000559-P0002",
+          "SU-000559-P0003",
+          "SU-000559-P0004",
+          "SU-000559-P0005",
+          "SU-000559-P0006",
+          "SU-000559-P0007",
+          "SU-000559-P0008",
+          "SU-000559-P0009",
+          "SU-000559-P0010",
+          "SU-000559-P0011",
+          "SU-000559-P0012",
+          "SU-000559-P0013",
+          "SU-000559-P0014",
+          "SU-000559-P0015",
+          "SU-000559-P0016",
+          "SU-000559-P0017",
+          "SU-000559-P0018",
+          "SU-000559-P0019",
+          "SU-000559-P0020",
+          "SU-000559-P0021",
+          "SU-000559-P0022",
+          "SU-000559-P0023",
+          "SU-000559-P0024",
+          "SU-000559-P0025",
+          "SU-000559-P0026",
+          "SU-000559-P0027",
+          "SU-000559-P0028",
+          "SU-000559-P0029",
+          "SU-000559-P0030",
+          "SU-000559-P0031",
+          "SU-000559-P0032",
+          "SU-000559-P0033",
+          "SU-000559-P0034",
+          "SU-000559-P0035",
+          "SU-000559-P0036",
+          "SU-000559-P0037",
+          "SU-000559-P0038",
+          "SU-000559-P0039",
+          "SU-000559-P0040",
+          "SU-000559-P0041",
+          "SU-000559-P0042",
+          "SU-000559-P0043",
+          "SU-000559-P0044",
+          "SU-000559-P0045",
+          "SU-000559-P0046",
+          "SU-000559-P0047",
+          "SU-000559-P0048",
+          "SU-000559-P0049",
+          "SU-000559-P0050",
+          "SU-000559-P0051",
+          "SU-000559-P0052",
+          "SU-000559-P0053",
+          "SU-000559-P0054",
+          "SU-000559-P0055",
+          "SU-000559-P0056",
+          "SU-000559-P0057",
+          "SU-000559-P0058",
+          "SU-000559-P0059",
+          "SU-000559-P0060",
+          "SU-000560-P0001",
+          "SU-000560-P0002",
+          "SU-000560-P0003",
+          "SU-000560-P0004",
+          "SU-000560-P0005",
+          "SU-000560-P0006",
+          "SU-000560-P0007",
+          "SU-000560-P0008",
+          "SU-000560-P0009",
+          "SU-000560-P0010",
+          "SU-000560-P0011",
+          "SU-000560-P0012",
+          "SU-000560-P0013",
+          "SU-000560-P0014",
+          "SU-000560-P0015",
+          "SU-000560-P0016",
+          "SU-000560-P0017",
+          "SU-000560-P0018",
+          "SU-000560-P0019",
+          "SU-000560-P0020",
+          "SU-000560-P0021",
+          "SU-000560-P0022",
+          "SU-000560-P0023",
+          "SU-000560-P0024",
+          "SU-000560-P0025",
+          "SU-000560-P0026",
+          "SU-000560-P0027",
+          "SU-000560-P0028",
+          "SU-000560-P0029",
+          "SU-000560-P0030",
+          "SU-000560-P0031",
+          "SU-000560-P0032",
+          "SU-000560-P0033",
+          "SU-000560-P0034",
+          "SU-000560-P0035",
+          "SU-000560-P0036",
+          "SU-000560-P0037",
+          "SU-000560-P0038",
+          "SU-000560-P0039",
+          "SU-000560-P0040",
+          "SU-000560-P0041",
+          "SU-000560-P0042",
+          "SU-000560-P0043",
+          "SU-000560-P0044",
+          "SU-000560-P0045",
+          "SU-000560-P0046",
+          "SU-000560-P0047",
+          "SU-000560-P0048",
+          "SU-000560-P0049",
+          "SU-000560-P0050",
+          "SU-000560-P0051",
+          "SU-000560-P0052",
+          "SU-000560-P0053",
+          "SU-000560-P0054",
+          "SU-000560-P0055",
+          "SU-000560-P0056",
+          "SU-000560-P0057",
+          "SU-000560-P0058",
+          "SU-000560-P0059",
+          "SU-000560-P0060",
+          "SU-000560-P0061"
+        ],
+        "source_characters": 6618,
+        "output_truncated": false
+      },
+      "result_path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E05-read01.txt",
+      "result_sha256": "72E0AF1D6C5B7D4D60D0285367F6A729B804C0EE46CDE285A77CED370405F83B",
+      "fetch_time_note": "started_at/finished_at are machine retrieval wall-clock timestamps only; not reasoning or reading time"
+    },
+    {
+      "case": "E05",
+      "call_index": 2,
+      "tool": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8 scripts/research/translation-preparation/source_read.py",
+      "metadata": {
+        "finished_at": "2026-10-02T23:09:02.5548082+08:00",
+        "arguments": [
+          "明萱"
+        ],
+        "mode": "query",
+        "started_at": "2026-10-02T23:09:02.3604545+08:00",
+        "reason": "由提供包中女子首次具名和黑色视野触发，定位此前对其眼疾、琴声与称呼的直接说明；并辨别后文能否影响当前披露。"
+      },
+      "actual_read": {
+        "full_units": [],
+        "paragraph_count": 5,
+        "paragraph_ids": [
+          "SU-000556-P0058",
+          "SU-000556-P0066",
+          "SU-000561-P0039",
+          "SU-000572-P0043",
+          "SU-000572-P0056"
+        ],
+        "source_characters": 186,
+        "output_truncated": false,
+        "total_query_hits": 5,
+        "complete_hit_text_read": true
+      },
+      "result_path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E05-read02.json",
+      "result_sha256": "57DC271E5CD2A1F56DA32FC0CBDBD5B37D21C6280BAE8A631B35D4854F8278F9",
+      "fetch_time_note": "started_at/finished_at are machine retrieval wall-clock timestamps only; not reasoning or reading time"
+    },
+    {
+      "case": "E05",
+      "call_index": 3,
+      "tool": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8 scripts/research/translation-preparation/source_read.py",
+      "metadata": {
+        "finished_at": "2026-10-02T23:09:22.2657738+08:00",
+        "arguments": [
+          556,
+          556
+        ],
+        "mode": "window",
+        "started_at": "2026-10-02T23:09:22.1060515+08:00",
+        "reason": "明萱查询命中此源，完整核读其听觉描写和琴声由悲转喜的实际语境。"
+      },
+      "actual_read": {
+        "full_units": [
+          "SU-000556"
+        ],
+        "paragraph_count": 67,
+        "paragraph_ids": [
+          "SU-000556-P0001",
+          "SU-000556-P0002",
+          "SU-000556-P0003",
+          "SU-000556-P0004",
+          "SU-000556-P0005",
+          "SU-000556-P0006",
+          "SU-000556-P0007",
+          "SU-000556-P0008",
+          "SU-000556-P0009",
+          "SU-000556-P0010",
+          "SU-000556-P0011",
+          "SU-000556-P0012",
+          "SU-000556-P0013",
+          "SU-000556-P0014",
+          "SU-000556-P0015",
+          "SU-000556-P0016",
+          "SU-000556-P0017",
+          "SU-000556-P0018",
+          "SU-000556-P0019",
+          "SU-000556-P0020",
+          "SU-000556-P0021",
+          "SU-000556-P0022",
+          "SU-000556-P0023",
+          "SU-000556-P0024",
+          "SU-000556-P0025",
+          "SU-000556-P0026",
+          "SU-000556-P0027",
+          "SU-000556-P0028",
+          "SU-000556-P0029",
+          "SU-000556-P0030",
+          "SU-000556-P0031",
+          "SU-000556-P0032",
+          "SU-000556-P0033",
+          "SU-000556-P0034",
+          "SU-000556-P0035",
+          "SU-000556-P0036",
+          "SU-000556-P0037",
+          "SU-000556-P0038",
+          "SU-000556-P0039",
+          "SU-000556-P0040",
+          "SU-000556-P0041",
+          "SU-000556-P0042",
+          "SU-000556-P0043",
+          "SU-000556-P0044",
+          "SU-000556-P0045",
+          "SU-000556-P0046",
+          "SU-000556-P0047",
+          "SU-000556-P0048",
+          "SU-000556-P0049",
+          "SU-000556-P0050",
+          "SU-000556-P0051",
+          "SU-000556-P0052",
+          "SU-000556-P0053",
+          "SU-000556-P0054",
+          "SU-000556-P0055",
+          "SU-000556-P0056",
+          "SU-000556-P0057",
+          "SU-000556-P0058",
+          "SU-000556-P0059",
+          "SU-000556-P0060",
+          "SU-000556-P0061",
+          "SU-000556-P0062",
+          "SU-000556-P0063",
+          "SU-000556-P0064",
+          "SU-000556-P0065",
+          "SU-000556-P0066",
+          "SU-000556-P0067"
+        ],
+        "source_characters": 3186,
+        "output_truncated": false
+      },
+      "result_path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E05-read03.txt",
+      "result_sha256": "0B9400CEB16D1FBBE1DDAD7BD1EC3E7B529CD6959EB6120AC4F5D5FC3C89B5D7",
+      "fetch_time_note": "started_at/finished_at are machine retrieval wall-clock timestamps only; not reasoning or reading time"
+    },
+    {
+      "case": "E06",
+      "call_index": 1,
+      "tool": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8 scripts/research/translation-preparation/source_read.py",
+      "metadata": {
+        "started_at": "2026-10-02T23:11:03.9368717+08:00",
+        "reason": "核对本段省略的焚香一拜、香火魂魄与虚火发动语境，避免把香火之魂误成香烟或把虚火当作虚假火焰。",
+        "finished_at": "2026-10-02T23:11:04.0989105+08:00",
+        "arguments": [
+          1410,
+          1410
+        ],
+        "mode": "window"
+      },
+      "actual_read": {
+        "full_units": [
+          "SU-001410"
+        ],
+        "paragraph_count": 59,
+        "paragraph_ids": [
+          "SU-001410-P0001",
+          "SU-001410-P0002",
+          "SU-001410-P0003",
+          "SU-001410-P0004",
+          "SU-001410-P0005",
+          "SU-001410-P0006",
+          "SU-001410-P0007",
+          "SU-001410-P0008",
+          "SU-001410-P0009",
+          "SU-001410-P0010",
+          "SU-001410-P0011",
+          "SU-001410-P0012",
+          "SU-001410-P0013",
+          "SU-001410-P0014",
+          "SU-001410-P0015",
+          "SU-001410-P0016",
+          "SU-001410-P0017",
+          "SU-001410-P0018",
+          "SU-001410-P0019",
+          "SU-001410-P0020",
+          "SU-001410-P0021",
+          "SU-001410-P0022",
+          "SU-001410-P0023",
+          "SU-001410-P0024",
+          "SU-001410-P0025",
+          "SU-001410-P0026",
+          "SU-001410-P0027",
+          "SU-001410-P0028",
+          "SU-001410-P0029",
+          "SU-001410-P0030",
+          "SU-001410-P0031",
+          "SU-001410-P0032",
+          "SU-001410-P0033",
+          "SU-001410-P0034",
+          "SU-001410-P0035",
+          "SU-001410-P0036",
+          "SU-001410-P0037",
+          "SU-001410-P0038",
+          "SU-001410-P0039",
+          "SU-001410-P0040",
+          "SU-001410-P0041",
+          "SU-001410-P0042",
+          "SU-001410-P0043",
+          "SU-001410-P0044",
+          "SU-001410-P0045",
+          "SU-001410-P0046",
+          "SU-001410-P0047",
+          "SU-001410-P0048",
+          "SU-001410-P0049",
+          "SU-001410-P0050",
+          "SU-001410-P0051",
+          "SU-001410-P0052",
+          "SU-001410-P0053",
+          "SU-001410-P0054",
+          "SU-001410-P0055",
+          "SU-001410-P0056",
+          "SU-001410-P0057",
+          "SU-001410-P0058",
+          "SU-001410-P0059"
+        ],
+        "source_characters": 3214,
+        "output_truncated": false
+      },
+      "result_path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read01.txt",
+      "result_sha256": "2A5DA8AA4829C172FF935BE9D33342FDD8A577897BC5E2C6ADBAFF69918ADDED",
+      "fetch_time_note": "started_at/finished_at are machine retrieval wall-clock timestamps only; not reasoning or reading time"
+    },
+    {
+      "case": "E06",
+      "call_index": 2,
+      "tool": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8 scripts/research/translation-preparation/source_read.py",
+      "metadata": {
+        "reason": "提供包中云落记得看见的画面可能被误作往事；以具体叶数定位画面来源与叙述层次，辨明当前一叶和画面内九十九叶。",
+        "started_at": "2026-10-02T23:11:29.3879232+08:00",
+        "mode": "query",
+        "arguments": [
+          "九十九片"
+        ],
+        "finished_at": "2026-10-02T23:11:29.5926244+08:00"
+      },
+      "actual_read": {
+        "full_units": [],
+        "paragraph_count": 2,
+        "paragraph_ids": [
+          "SU-001411-P0049",
+          "SU-001969-P0002"
+        ],
+        "source_characters": 222,
+        "output_truncated": false,
+        "total_query_hits": 2,
+        "complete_hit_text_read": true
+      },
+      "result_path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read02.json",
+      "result_sha256": "49FF87093037B780B3163AB44FBA87411112757708977032079DE2AD0534A37F",
+      "fetch_time_note": "started_at/finished_at are machine retrieval wall-clock timestamps only; not reasoning or reading time"
+    },
+    {
+      "case": "E06",
+      "call_index": 3,
+      "tool": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8 scripts/research/translation-preparation/source_read.py",
+      "metadata": {
+        "shown_count": 36,
+        "actual_display_filter": "unit_id <= SU-001411",
+        "total_hits": 95,
+        "reason": "九十九片查询未定位画面起因，按具名称形查找当前之前的相关叙述；只呈现并阅读当前及以前命中。",
+        "arguments": [
+          "云落大司"
+        ],
+        "started_at": "2026-10-02T23:12:00.9221521+08:00",
+        "finished_at": "2026-10-02T23:12:01.1215887+08:00",
+        "mode": "query"
+      },
+      "actual_read": {
+        "full_units": [],
+        "paragraph_count": 36,
+        "paragraph_ids": [
+          "SU-001353-P0037",
+          "SU-001353-P0050",
+          "SU-001362-P0050",
+          "SU-001363-P0025",
+          "SU-001385-P0051",
+          "SU-001389-P0037",
+          "SU-001392-P0050",
+          "SU-001393-P0015",
+          "SU-001393-P0019",
+          "SU-001393-P0023",
+          "SU-001393-P0024",
+          "SU-001393-P0025",
+          "SU-001393-P0040",
+          "SU-001394-P0016",
+          "SU-001395-P0055",
+          "SU-001398-P0028",
+          "SU-001398-P0056",
+          "SU-001399-P0030",
+          "SU-001399-P0065",
+          "SU-001400-P0038",
+          "SU-001402-P0012",
+          "SU-001402-P0013",
+          "SU-001402-P0023",
+          "SU-001402-P0038",
+          "SU-001403-P0018",
+          "SU-001404-P0004",
+          "SU-001404-P0006",
+          "SU-001404-P0016",
+          "SU-001405-P0029",
+          "SU-001405-P0033",
+          "SU-001405-P0056",
+          "SU-001408-P0023",
+          "SU-001408-P0040",
+          "SU-001408-P0060",
+          "SU-001409-P0018",
+          "SU-001411-P0049"
+        ],
+        "source_characters": 2136,
+        "output_truncated": false,
+        "total_query_hits": 95,
+        "complete_hit_text_read": false,
+        "unread_hit_count": 59,
+        "read_filter": "unit_id <= SU-001411; all 36 matching paragraphs read, later 59 not displayed or read"
+      },
+      "result_path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read03-shown.json",
+      "result_sha256": "AFEA320FE5BD8CB7739C41E3102554E3B795AAAC7CA3BAC4E1D0961D400A7258",
+      "fetch_time_note": "started_at/finished_at are machine retrieval wall-clock timestamps only; not reasoning or reading time"
+    },
+    {
+      "case": "E06",
+      "call_index": 4,
+      "tool": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8 scripts/research/translation-preparation/source_read.py",
+      "metadata": {
+        "finished_at": "2026-10-02T23:12:19.6241829+08:00",
+        "mode": "window",
+        "arguments": [
+          1402,
+          1402
+        ],
+        "started_at": "2026-10-02T23:12:19.4839089+08:00",
+        "reason": "云落大司检索定位推衍出画面的段落，完整核读以确定它是可能未来之景而非当前战斗或既成往事。"
+      },
+      "actual_read": {
+        "full_units": [
+          "SU-001402"
+        ],
+        "paragraph_count": 63,
+        "paragraph_ids": [
+          "SU-001402-P0001",
+          "SU-001402-P0002",
+          "SU-001402-P0003",
+          "SU-001402-P0004",
+          "SU-001402-P0005",
+          "SU-001402-P0006",
+          "SU-001402-P0007",
+          "SU-001402-P0008",
+          "SU-001402-P0009",
+          "SU-001402-P0010",
+          "SU-001402-P0011",
+          "SU-001402-P0012",
+          "SU-001402-P0013",
+          "SU-001402-P0014",
+          "SU-001402-P0015",
+          "SU-001402-P0016",
+          "SU-001402-P0017",
+          "SU-001402-P0018",
+          "SU-001402-P0019",
+          "SU-001402-P0020",
+          "SU-001402-P0021",
+          "SU-001402-P0022",
+          "SU-001402-P0023",
+          "SU-001402-P0024",
+          "SU-001402-P0025",
+          "SU-001402-P0026",
+          "SU-001402-P0027",
+          "SU-001402-P0028",
+          "SU-001402-P0029",
+          "SU-001402-P0030",
+          "SU-001402-P0031",
+          "SU-001402-P0032",
+          "SU-001402-P0033",
+          "SU-001402-P0034",
+          "SU-001402-P0035",
+          "SU-001402-P0036",
+          "SU-001402-P0037",
+          "SU-001402-P0038",
+          "SU-001402-P0039",
+          "SU-001402-P0040",
+          "SU-001402-P0041",
+          "SU-001402-P0042",
+          "SU-001402-P0043",
+          "SU-001402-P0044",
+          "SU-001402-P0045",
+          "SU-001402-P0046",
+          "SU-001402-P0047",
+          "SU-001402-P0048",
+          "SU-001402-P0049",
+          "SU-001402-P0050",
+          "SU-001402-P0051",
+          "SU-001402-P0052",
+          "SU-001402-P0053",
+          "SU-001402-P0054",
+          "SU-001402-P0055",
+          "SU-001402-P0056",
+          "SU-001402-P0057",
+          "SU-001402-P0058",
+          "SU-001402-P0059",
+          "SU-001402-P0060",
+          "SU-001402-P0061",
+          "SU-001402-P0062",
+          "SU-001402-P0063"
+        ],
+        "source_characters": 3184,
+        "output_truncated": false
+      },
+      "result_path": "./build/translation-preparation/paired-v3/v3-validation-alpha-E06-read04.txt",
+      "result_sha256": "8E179C5F0F2A4C04280934C7A7D4729DB46A60AC451005AE065E2400E7ECE582",
+      "fetch_time_note": "started_at/finished_at are machine retrieval wall-clock timestamps only; not reasoning or reading time"
+    }
+  ],
+  "normal_materials": {
+    "entrypoints_read": true,
+    "chinese_origins_tsv_used": false,
+    "name_analysis_tsv_used": false,
+    "dossiers_tsv_used": false,
+    "reason": "Needed local senses, forms and narrative distinctions could be checked directly in Chinese source. No formal cultural-origin conclusion or N0/N1 completion assumed."
+  },
+  "budget": {
+    "E05": {
+      "limit_p1_plus_p2": 16,
+      "p1_calls": 3,
+      "remaining": 13,
+      "additional_full_units": [
+        "SU-000559",
+        "SU-000560",
+        "SU-000556"
+      ]
+    },
+    "E06": {
+      "limit_p1_plus_p2": 16,
+      "p1_calls": 4,
+      "remaining": 12,
+      "additional_full_units": [
+        "SU-001410",
+        "SU-001402"
+      ]
+    }
+  },
+  "future_text_actually_seen": {
+    "E05": [
+      "SU-000572-P0043",
+      "SU-000572-P0056"
+    ],
+    "E06": [
+      "SU-001969-P0002"
+    ],
+    "note": "Seen as query-hit paragraphs only, not complete source units; E06 future snowflake match is irrelevant and not used in memo."
+  },
+  "outputs": [
+    {
+      "case": "E05",
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E05-p1.md",
+      "sha256": "B53519BF9100FF4FD1D216DFED4FECAF8D0A9D5F0973ACC87F4787BD34384089",
+      "han_characters": 481,
+      "nonwhitespace_characters": 563,
+      "count_scope": "处理备忘 only; headings and anchors excluded",
+      "first_save_observed_at": "2026-10-02T23:10:29.8604217+08:00",
+      "locked": true
+    },
+    {
+      "case": "E06",
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E06-p1.md",
+      "sha256": "C95244B616AB319986BCD600700F59BF9D719270E0ED79BBFEDB59E40CEEF29F",
+      "han_characters": 506,
+      "nonwhitespace_characters": 577,
+      "count_scope": "处理备忘 only; headings and anchors excluded",
+      "first_save_observed_at": "2026-10-02T23:13:28.4030410+08:00",
+      "locked": true
+    }
+  ],
+  "status": "phase1 frozen; awaiting assigned phase2",
+  "claims_scope": "Chinese experimental candidates only; no English candidate, no formal acceptance, no full-book consistency claim",
+  "prohibited_materials_accessed": false
+}

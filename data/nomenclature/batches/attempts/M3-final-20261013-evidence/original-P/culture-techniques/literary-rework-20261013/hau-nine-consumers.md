@@ -1,0 +1,46 @@
+# HAU：本域九个消费者的当前资格后继
+
+实际 P `/root/m3_p_culture_techniques`，2026-10-13。只治理 ALLUSIONS120/592、CULTURE94/112/141/221/296、OTHER1524/1526。基底是已签67711E…、123F900C…、382EBA…三包；ENPR完整before即相应签稿同ID记录，不能从后来机器摘要反造before。本稿是共享书目/正向总说明冲突的当前窄后继，未变主名、owner、策略和全部实际用法不改。不是将某包A推广为全源禁用。
+
+已全文读三份本轮正式A及reading-scope；再直接读CN effective/n2-evidence中120/592及E08关联、两项完整N3；BP/job02 n2-sources全文、literary的1524/1526完整行，BY/job01 n2-review的HAU责任；文化P-BZ-n2-sources全文、P-CU-n2-sources全文和DD external-review相关完整段。places的山海树灵稿仅作接口参考，没有拿它替本域作裁定。没有新外访。
+
+## 同一source可合并的真实书目与责任
+
+`SRC-M3-HAU-SOUL`只改下列字段；tier、language、source_kind、authority_level、abs locator及`accessed_at=2026-08-26`不变。旧误题及旧总说明保在原签稿/原记录，不能回写消失。
+
+| 字段 | 精确before | 精确after |
+| --- | --- | --- |
+| title | `Soul and the ancestral in Chinese thought` | `Governing the souls of Chinese modernity` |
+| publisher_or_owner | `HAU / University of Chicago Press` | `Andrew B. Kipnis / HAU: Journal of Ethnographic Theory` |
+| allowed_use | `Scholarly soul-vocabulary distinctions; blocks flattening all terms to one undifferentiated soul` | `Consumer-specific comparison only: limited linghun/soul and jingshen/spirit vocabulary and household-incense context where the locked reading supports them. No automatic attestation of a listed English string, novel soul taxonomy, fictional mechanism or whole compound; each consumer retains its own positive, analytical, negative or excluded disposition.` |
+| notes | `Formal M3 normalization of discovery source vocabulary. Original classification: tier=external-professional; kind=peer-reviewed-journal; authority=peer-reviewed. 精确证据定位：Abstract and article discussion of linghun, jing, shen, hun and po` | `Andrew B. Kipnis, HAU 7(2), 2017, pp.217–238, DOI 10.14318/hau7.2.023. The 2026-08-26 accessed_at is the original record, not a new visit or full-article claim. BZ (01a11600-c1a1-78e3-b136-47266de50bb6) on 2026-10-07 read abs lines50–58 and full-page lines59–99,165–186,215–222 at https://www.journals.uchicago.edu/doi/full/10.14318/hau7.2.023; not the whole article. CU/DD inherit that bounded responsibility without expanding it. OTHER BP/BY preserve an abstract-entry record and do not claim a fresh full-page reading; limited summary/metadata responsibility elsewhere is not upgraded to BZ's reading. abs/full are one article, not independent studies. The old title and blanket hun/po/jing/shen claim are superseded as current metadata, retained in history. No new visit is claimed by the current P or A. Other packages' consumer dispositions must come from their responsible P/C/A.` |
+
+这段共同说明能容纳141的有限正证与94/221无逐词支持，也能容纳BP/BY仅继承摘要入口。不得把species/材料摘要层级统一说成读过BZ正文，亦不得因它们未读正文就否定BZ确实读过的所列部分。12消费者中190、ABIL48、1525由各原P负责；本文不替其决定资格。
+
+## 九条ENPR的精确当前后继
+
+全部保`precedent_id/item_id/domain/english_form/source_id`不变；英文旧比较串不是另一个主名。除下面列出的字段外原值不动。每行`locator/sense_scope/strengths/risks`的after是表中原字；共同字段after在表后列明。`evidence_type/status`前后均明列，verified分析条目只表示本P准确限定了分析用途，不表示HAU逐词写过其english_form。
+
+| item / ENPR | evidence_type before→after；status before→after | locator after | sense_scope after | strengths after | risks after |
+| --- | --- | --- | --- | --- | --- |
+| 120 / ENPR-000168 | analytical-equivalent→analytical-equivalent；verified→excluded | `Legacy abstract-entry search-domain record only; no locked HAU wording or argument for 血光之灾.` | `Excluded HAU support for the portent/bloodshed expression; current naming follows the locked Chinese omen sense and CN's literary construction.` | `Retains the unsuccessful discovery-domain record without claiming professional wording.` | `Does not prove absence of an English precedent or a Western astrological identity; prediction, doubt and if-conditions remain local.` |
+| 592 / ENPR-000718 | analytical-equivalent→analytical-equivalent；verified→excluded | `Legacy abstract-entry search-domain record only; no locked HAU wording or argument for 尘归尘、土归土.` | `Excluded HAU support for the paired return expression; CN E08 is a separate cultural false-association control, not Chinese provenance.` | `Preserves the distinction between literary English and an unhelpful source-domain record.` | `No claim of Biblical borrowing, Christian resurrection or a professionally attested Chinese-source rendering; retain both dust/earth returns.` |
+| 94 / ENPR-000133 | attested→analytical-equivalent；verified→excluded | `BZ2026-10-07: abs50–58; full59–99,165–186,215–222. No locked occurrence of the listed string hun and po souls.` | `Withdraw exact HAU attestation for hun and po souls; ordinary soul/spirit comparison does not establish this dual formula.` | `Keeps the withdrawn comparison trace without substituting it for the separately supported hun/po history.` | `Do not force a fixed number or dual translation on ordinary whole-soul usage; the SEP hun/po evidence remains separately attributed.` |
+| 112 / ENPR-000157 | analytical-equivalent→analytical-equivalent；verified→verified | `BZ2026-10-07: abs50–58; full59–99,165–186,215–222, limited soul/spirit and household-ritual context only.` | `The netherworld is this P's analytical alternative for a death-domain sense, not a HAU translation of 黄泉.` | `Clarifies the lost spring imagery in the analytical alternative; Yellow Springs follows the separately locked Nickerson preview.` | `No exact HAU lexical witness for the netherworld or Yellow Springs; no proof of the novel's river or afterlife mechanism.` |
+| 141 / ENPR-000195 | attested→attested；verified→verified | `BZ2026-10-07: locked abs50–58 and full59–99,165–186,215–222 reading; the recorded lexical comparison is linghun commonly translated soul. No more precise line is asserted.` | `Limited positive linghun/soul vocabulary comparison only; not a classification of the novel's soul, spirit and consciousness.` | `The locked partial-text reading supports the ordinary soul correspondence for linghun.` | `Do not extend this word-level support to hun/po formulae, original spirit, tree souls or a fixed fictional soul ontology.` |
+| 221 / ENPR-000288 | attested→analytical-equivalent；verified→excluded | `BZ2026-10-07: abs50–58; full59–99,165–186,215–222. No locked occurrence of the listed string origin spirit.` | `Withdraw exact HAU attestation for origin spirit; the current original spirit root has its positive professional support in the separately locked Golden Elixir excerpt.` | `Retains an excluded comparison without crediting HAU for an unattested compound.` | `General spirit/soul discussion cannot certify yuanshen or the novel's numbered original spirits and mechanisms.` |
+| 296 / ENPR-000368 | analytical-equivalent→analytical-equivalent；verified→verified | `BZ2026-10-07: abs50–58; full59–99,165–186,215–222, bounded contextual comparison only; no miasma of resentment witness.` | `Miasma of resentment is an analytical false-association comparison, not HAU terminology or the selected main resentment.` | `Makes visible the misleading material atmosphere suggested by miasma.` | `This HAU contact does not attest qi in the novel's emotion-energy sense or the listed compound; ordinary resentment and fictional manifestation remain context-bound.` |
+| 1524 / ENPR-001704 | analytical-equivalent→analytical-equivalent；verified→excluded | `OTHER BP/BY: inherited 2026-08-26 abstract-entry record only; no checked HAU tree-soul passage or whole-name equivalent.` | `No positive HAU support for the old Soul of the Mountain-Sea Tree comparison; current soul of the Mountain-and-Sea Tree is the locked literary genitive.` | `Keeps the old comparison visible while the soul/tree/Tree Essence distinction remains grounded in BP/CL/CT/A.` | `The old Mountain-Sea spelling is not a parallel current head; do not infer a dryad, a completed extraction or interchangeable soul and Essence from HAU.` |
+| 1526 / ENPR-001710 | analytical-equivalent→analytical-equivalent；verified→excluded | `OTHER BP/BY: inherited 2026-08-26 abstract-entry record only; no checked HAU principal/sovereign-soul classification.` | `No positive HAU support for Sovereign Soul; the current principal soul and the separate chief soul owner follow the locked novel-specific literary chain.` | `Retains the rejected comparison without the stale claim that Sovereign Soul is the current name of NOM-000466.` | `Do not merge the soul-banner chief soul with the three principal souls or certify their functions through this article.` |
+
+九条共同`cultural_assumptions` after：
+
+> The corrected Kipnis article supplies only the consumer-specific scope stated here. No whole fictional English name, Chinese provenance or novel mechanism follows from its title or prestige; other sources and other tasks keep their separate responsibility.
+
+九条共同`notes` after：
+
+> Original discovery record and 2026-08-26 access history remain in the signed antecedent. This current P qualification replaces the old blanket article-discussion claim without claiming a new visit. Read the corrected shared HAU source history and this consumer's exact/analytical/excluded disposition together; verified analytical comparison is not a verbatim-attestation claim.
+
+共同before分别是当前行既有`cultural_assumptions/notes`，精确见三份签稿同ENPR；不是删除旧发现史。逐行独特的词义限度已在表中，旧主名和全部正确声源/实际用法随三份A完整继承。141的有限正证不能被其余六项excluded吞掉；112/296明确分析用途也不能重新升成逐词正证。
+
+本稿供唯一出口合并共享source、精确展开各ENPR字段及必要新锁。未产生标准候选、ID、subject或收据；我将再确认实际后继字节。其后仍须真实不同C/A，没有预先接受。

@@ -1,0 +1,1453 @@
+{
+  "schema_version": 1,
+  "scope": "One bounded read-only wiring check of existing gate/milestones on an isolated copy; not full-stage QA or a user-request latency benchmark.",
+  "preparation": {
+    "status": "prepared",
+    "source_pointer_sha256": "6BC62902694D7B038DF9296191413E100C4AF832950B3C54AA58D4BD1983C9EF",
+    "pointer_sha256": "B4E3CD30E9C543C91DD566DEA36D37259AFDA4013D717C4F0C9F4E5F74B80EA9",
+    "version_id": "DD1731617C70A1D8B42BA839FAA1C6A09F09B10874326EC1082C6E0C31F0C1F9",
+    "manifest_sha256": "204E7674227ACB2FBA0971BC4295B59728FE8BA2F2AACBBD9EF96384A73E0D74",
+    "copied_file_count": 665,
+    "copied_bytes": 888283624,
+    "elapsed_seconds": 43.95661439996911,
+    "started_utc": "2026-10-19T18:53:44.383391+00:00",
+    "finished_utc": "2026-10-19T18:54:28.340103+00:00",
+    "note": "Existing preparation froze the historical registry without new receipts; afterward one runtime-only scope-display patch was applied identically to source and isolated novel_pipeline.py before consumer testing."
+  },
+  "probe_failures": [
+    {
+      "phase": "direct-isolated-Python invocation",
+      "exit_code": 1,
+      "detail": "The direct script used Python -I, which omits its sibling import directory. The probe then attempted to parse empty stdout; a diagnostic invocation confirmed module-import failure before the status handler.",
+      "diagnostic": "Traceback (most recent call last):\r\n  File \".\\build\\editorial-status-consumers-20261020-v1\\scripts\\novel_pipeline.py\", line 32, in <module>\r\n    from scripts.m3_m2_validation_reuse import (\r\n    ...<7 lines>...\r\n    )\r\nModuleNotFoundError: No module named 'scripts'\r\n\r\nDuring handling of the above exception, another exception occurred:\r\n\r\nTraceback (most recent call last):\r\n  File \".\\build\\editorial-status-consumers-20261020-v1\\scripts\\novel_pipeline.py\", line 42, in <module>\r\n    from m3_m2_validation_reuse import (  # type: ignore[no-redef]\r\n    ...<4 lines>...\r\n    )\r\nModuleNotFoundError: No module named 'm3_m2_validation_reuse'\r\n"
+    },
+    {
+      "phase": "probe result comparison",
+      "exit_code": 1,
+      "detail": "The status process completed, but the probe keyed Windows relative paths with backslashes and compared a slash spelling, causing KeyError. The probe was corrected to use Path.as_posix; no project/runtime change or model retry."
+    }
+  ],
+  "verification": {
+    "kind": "isolated-current-status-consumer-check",
+    "runtime_sha256": "65432F0A2D667065D47AC395C699EDDBD20B4C585B5CD36F68C9DE9439C270D3",
+    "before": {
+      "project.json": "E186C75D75454E09C1EF12BD6BCC50E5B4F1B6D265FC7372D03222DDCCCBCD48",
+      "build/editorial-effective-version-20261019-v1/current.json": "B4E3CD30E9C543C91DD566DEA36D37259AFDA4013D717C4F0C9F4E5F74B80EA9"
+    },
+    "after": {
+      "project.json": "E186C75D75454E09C1EF12BD6BCC50E5B4F1B6D265FC7372D03222DDCCCBCD48",
+      "build/editorial-effective-version-20261019-v1/current.json": "B4E3CD30E9C543C91DD566DEA36D37259AFDA4013D717C4F0C9F4E5F74B80EA9"
+    },
+    "elapsed_seconds": 18.448190700029954,
+    "results": [
+      {
+        "command": "milestones",
+        "elapsed_seconds": 9.234937399975024,
+        "exit_code": 0,
+        "stdout_sha256": "F2442B7D7D12C38AA30249A18D46C4A836013CB548A0D26DA0FA0740F66070F7",
+        "stdout_bytes": 25631,
+        "stderr": "",
+        "report": {
+          "command": "milestones",
+          "content_source": "project-config-store",
+          "coverage_kind": "locked-historical-controls-and-successor-responsibility-only",
+          "current_stage_applicability": "unknown",
+          "exit_zero_means": "For milestones only: the bounded read-only report completed, not stage acceptance or permission.",
+          "formal_acceptance": false,
+          "grants_construction_authority": false,
+          "grants_full_translation_authority": false,
+          "historical_controls": [
+            {
+              "acceptance_scope": "original-locked-control-subject-only",
+              "current_control_bytes_match": true,
+              "current_stage_applicability": "unknown",
+              "historical_acceptance": "accepted",
+              "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+              "receipts": [
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-15T10:57:10Z",
+                  "input_sha256": "68C9A6883305B8374732A4F721707210DB293DE3E0D536CE4DC4D0BDEDE821BB",
+                  "notes": "Actual root P confirms exact v2 Chinese successor052621 and22 locked candidate outputs:2146 original8 operations,1565 unchanged reviewed groups and119 unchanged responsibility values retained. New independent C/A and119 current pointers pending; no extra legacy integrity gate; no formal acceptance.",
+                  "output_path": "data/nomenclature/discovery/m2-canglong-2146-successor-20261015.producer.json",
+                  "output_sha256": "15DA598EF6BAD6B3043761E7ECD0DB3A64AE9AAD9F23A522F25FC858E12D367B",
+                  "receipt_id": "RCP-20261015-7004",
+                  "review_of_receipt_id": "",
+                  "role": "producer",
+                  "scope_id": "PROJECT",
+                  "stage": "M2",
+                  "status": "completed",
+                  "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85"
+                },
+                {
+                  "context_policy": "isolated-context",
+                  "created_at": "2026-10-15T11:13:35Z",
+                  "input_sha256": "15DA598EF6BAD6B3043761E7ECD0DB3A64AE9AAD9F23A522F25FC858E12D367B",
+                  "notes": "Actual independent Chinese C: eight accepted local corrections accurately carried; 1565 unchanged checked groups inherited and2146 current hash reviewed. Supports13 origin responsibility and assumes106 NAME current review responsibility with original full limits. No new research or acceptance.",
+                  "output_path": "data/nomenclature/discovery/attempts/m2-canglong-2146-successor-20261015-counter/counter-review.json",
+                  "output_sha256": "DB2497FB41010C816A27E995903AD4F5E789D86014331914405B32897B4652A6",
+                  "receipt_id": "RCP-20261015-7005",
+                  "review_of_receipt_id": "RCP-20261015-7004",
+                  "role": "counter-reviewer",
+                  "scope_id": "PROJECT",
+                  "stage": "M2",
+                  "status": "completed",
+                  "task_id": "01a13f37-f7e1-7483-a78d-044b25985f62"
+                },
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-15T11:29:29Z",
+                  "input_sha256": "DB2497FB41010C816A27E995903AD4F5E789D86014331914405B32897B4652A6",
+                  "notes": "Actual distinct final A accepted exact eight local Chinese operations and current119 responsibility succession;1565 unchanged checked groups and original complete limitations inherited. Full-context reconciliation confirmed. Standard transaction and installed bytes remain required; no future M3 binding signed.",
+                  "output_path": "data/nomenclature/discovery/attempts/m2-canglong-2146-successor-20261015-adjudication/adjudication.json",
+                  "output_sha256": "2597E754C0A3F4E11D6D0A932054CA56193390D5A32A45F39CB50E510EC7D61E",
+                  "receipt_id": "RCP-20261015-7006",
+                  "review_of_receipt_id": "RCP-20261015-7005",
+                  "role": "adjudicator",
+                  "scope_id": "PROJECT",
+                  "stage": "M2",
+                  "status": "accepted",
+                  "task_id": "01a13f46-5e10-70f1-bfe7-bc38a42c3308"
+                }
+              ],
+              "scope_id": "PROJECT",
+              "sha256": "4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418",
+              "stage": "M2",
+              "subject_sha256": "052621B0DDB91F8A07424DD29C538AA868494348A83EF33D6EDEA3184FB4D6D4"
+            },
+            {
+              "acceptance_scope": "original-locked-control-subject-only",
+              "current_control_bytes_match": true,
+              "current_stage_applicability": "unknown",
+              "historical_acceptance": "accepted",
+              "path": "data/editorial/m3-english-naming-snapshot.json",
+              "receipts": [
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T02:54:06Z",
+                  "input_sha256": "6492EF0561B5589E391BAC0CB2CAE5455A9CEE6F2A17316086D1F4A50FFAA123",
+                  "notes": "Actual PROJECT revision after the 7201-7203 rework chain; installed nomenclature tables remain unchanged.",
+                  "output_path": "data/nomenclature/batches/attempts/M3-PROJECT.final-revision-20261018/producer.md",
+                  "output_sha256": "7CE0B2044856F12D99819E997C5A45E630E3735556F69C6DE035CC737C0B798A",
+                  "receipt_id": "RCP-20261018-7231",
+                  "review_of_receipt_id": "",
+                  "role": "producer",
+                  "scope_id": "PROJECT",
+                  "stage": "M3",
+                  "status": "completed",
+                  "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85"
+                },
+                {
+                  "context_policy": "isolated-context",
+                  "created_at": "2026-10-18T02:56:53Z",
+                  "input_sha256": "7CE0B2044856F12D99819E997C5A45E630E3735556F69C6DE035CC737C0B798A",
+                  "notes": "Actual revised PROJECT counter-review completed with its accepted recommendation preserved.",
+                  "output_path": "data/nomenclature/batches/attempts/M3-PROJECT.final-revision-20261018/counter-review/counter-review.md",
+                  "output_sha256": "2017B3489BDB5770C5DDE4E740C42CB02F4E3D6A5C8970CC1D2F7D30D12E1E30",
+                  "receipt_id": "RCP-20261018-7232",
+                  "review_of_receipt_id": "RCP-20261018-7231",
+                  "role": "counter-reviewer",
+                  "scope_id": "PROJECT",
+                  "stage": "M3",
+                  "status": "completed",
+                  "task_id": "/root/m3_final_four_repairs_c_20261018"
+                },
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T02:59:43Z",
+                  "input_sha256": "2017B3489BDB5770C5DDE4E740C42CB02F4E3D6A5C8970CC1D2F7D30D12E1E30",
+                  "notes": "Actual full-context accepted PROJECT revision; original 7203 rework-required history remains unchanged.",
+                  "output_path": "data/nomenclature/batches/attempts/M3-PROJECT.final-revision-20261018/adjudication/adjudication.md",
+                  "output_sha256": "AB7FDF4AA7F265C6AC209E8C4FCB50B5F210B0209C5F75F3261A5BD4B359104E",
+                  "receipt_id": "RCP-20261018-7233",
+                  "review_of_receipt_id": "RCP-20261018-7232",
+                  "role": "adjudicator",
+                  "scope_id": "PROJECT",
+                  "stage": "M3",
+                  "status": "accepted",
+                  "task_id": "/root/m3_final_places_wanglin_a_20261018"
+                }
+              ],
+              "scope_id": "PROJECT",
+              "sha256": "7B2F5B84A5A0041F13EDBBB6D93DF170180FD63E6FC3E20D3E82333572B24CE8",
+              "stage": "M3",
+              "subject_sha256": "63141DB674DE4B0B2588E9CE2ED0FBEFA65989E4F018B4B8C68C5A524B760BFC"
+            },
+            {
+              "acceptance_scope": "original-locked-control-subject-only",
+              "current_control_bytes_match": false,
+              "current_stage_applicability": "unknown",
+              "historical_acceptance": "accepted",
+              "path": "data/editorial/pilot-approval.json",
+              "receipts": [
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T05:21:11Z",
+                  "input_sha256": "E5BB67CB460235198AB1CF6CA309FFA8B3CB1224AF5B98735C5BE5124C8F00AF",
+                  "notes": "Actual collection producer confirmed the complete seven-sample 49-paragraph payload, precise style inputs and bounded TP5 disposition; independent C/A and formal M4 QA remain separate.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/pilot-producer.md",
+                  "output_sha256": "E41C92580B8613F9A445CB6E942E8DFEB1DBEF02251186E8EAD168736FB5BF9E",
+                  "receipt_id": "RCP-20261018-7301",
+                  "review_of_receipt_id": "",
+                  "role": "producer",
+                  "scope_id": "PROJECT-M4-PILOT",
+                  "stage": "M4",
+                  "status": "completed",
+                  "task_id": "/root/m3_final_combination_astra"
+                },
+                {
+                  "context_policy": "isolated-context",
+                  "created_at": "2026-10-18T05:33:38Z",
+                  "input_sha256": "E41C92580B8613F9A445CB6E942E8DFEB1DBEF02251186E8EAD168736FB5BF9E",
+                  "notes": "Actual complete seven-sample bilingual counter-review of locked P, including current naming uses and bounded TP5 disposition; recommends unchanged acceptance to independent A, not self-acceptance.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/pilot-counter-review.md",
+                  "output_sha256": "B6A6B5308E8AB853D327C9C5D3ABAA5934815AD3A74DCF590D7B52862CE8C136",
+                  "receipt_id": "RCP-20261018-7302",
+                  "review_of_receipt_id": "RCP-20261018-7301",
+                  "role": "counter-reviewer",
+                  "scope_id": "PROJECT-M4-PILOT",
+                  "stage": "M4",
+                  "status": "completed",
+                  "task_id": "/root/m4_bilingual_counter_astra"
+                },
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T05:41:05Z",
+                  "input_sha256": "B6A6B5308E8AB853D327C9C5D3ABAA5934815AD3A74DCF590D7B52862CE8C136",
+                  "notes": "Actual final adjudicator accepts all seven samples and three bounded TP5 comparisons after complete locked P/C review; no mandatory rework or upstream blocker. Style acceptance and final M4 registration remain separate.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/pilot-adjudication.md",
+                  "output_sha256": "BF2DC994043C08B9526E44B0183C7232753DE4AC3EC376E39868BE2AF6F985E0",
+                  "receipt_id": "RCP-20261018-7303",
+                  "review_of_receipt_id": "RCP-20261018-7302",
+                  "role": "adjudicator",
+                  "scope_id": "PROJECT-M4-PILOT",
+                  "stage": "M4",
+                  "status": "accepted",
+                  "task_id": "/root/m3_final_places_wanglin_a_20261018"
+                }
+              ],
+              "scope_id": "PROJECT-M4-PILOT",
+              "sha256": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+              "stage": "M4",
+              "subject_sha256": "5C9CAACE96C9D36DAA8A3FC000682302233F762FD7E1F68C00F60A622FE5AAB8"
+            },
+            {
+              "acceptance_scope": "original-locked-control-subject-only",
+              "current_control_bytes_match": true,
+              "current_stage_applicability": "unknown",
+              "historical_acceptance": "accepted",
+              "path": "data/editorial/style-freeze.json",
+              "receipts": [
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T05:47:23Z",
+                  "input_sha256": "378090D51AD42C2BF892B1A932F082BCEFD531AA2B78B6EBA4FC049CF615F5D1",
+                  "notes": "Actual style producer freezes exact guide/taste adoption and current five raw dependencies after reading the accepted complete pilot chain; independent style C/A remain separate.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/style-producer.md",
+                  "output_sha256": "126B6D5F6503E0372EE5F1B527EAB8EDE816F25ADAACC6305BD8E051FF5A332B",
+                  "receipt_id": "RCP-20261018-7311",
+                  "review_of_receipt_id": "",
+                  "role": "producer",
+                  "scope_id": "PROJECT-M4-STYLE",
+                  "stage": "M4",
+                  "status": "completed",
+                  "task_id": "/root/m3_final_combination_astra"
+                },
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T05:52:38Z",
+                  "input_sha256": "126B6D5F6503E0372EE5F1B527EAB8EDE816F25ADAACC6305BD8E051FF5A332B",
+                  "notes": "Actual independent style counter-review of the complete locked P and five raw bindings, inheriting unchanged firsthand pilot reading; recommends unchanged adoption without substituting for final A.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/style-counter-review.md",
+                  "output_sha256": "38ABAA7A3BC3539CB3FE7D88A5F49D08765FFE5AF6F3CDAAA02E224E795E79F8",
+                  "receipt_id": "RCP-20261018-7312",
+                  "review_of_receipt_id": "RCP-20261018-7311",
+                  "role": "counter-reviewer",
+                  "scope_id": "PROJECT-M4-STYLE",
+                  "stage": "M4",
+                  "status": "completed",
+                  "task_id": "/root/m4_bilingual_counter_astra"
+                },
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T05:59:17Z",
+                  "input_sha256": "38ABAA7A3BC3539CB3FE7D88A5F49D08765FFE5AF6F3CDAAA02E224E795E79F8",
+                  "notes": "Actual final style adjudicator explicitly accepts all seven review conclusions, exact guide/taste, five raw dependencies and complete notes; no mandatory rework or current-scope unresolved matter.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/style-adjudication.md",
+                  "output_sha256": "6455DF5DDD9DD6235E7E8880504E41479E9B3D8E1747EDF4863190B6F5F443D6",
+                  "receipt_id": "RCP-20261018-7313",
+                  "review_of_receipt_id": "RCP-20261018-7312",
+                  "role": "adjudicator",
+                  "scope_id": "PROJECT-M4-STYLE",
+                  "stage": "M4",
+                  "status": "accepted",
+                  "task_id": "/root/m3_final_places_wanglin_a_20261018"
+                }
+              ],
+              "scope_id": "PROJECT-M4-STYLE",
+              "sha256": "693B7C92869313488B1B415434BCC38FA9FC7BB6CAFCF6A55BD04DA28DA1BC80",
+              "stage": "M4",
+              "subject_sha256": "137F2FBF4215ED1A108BC99DE3E005B7C824AAA7B1E2C56718DBF3B9B14806C6"
+            }
+          ],
+          "kind": "editorial-current-status",
+          "limits": [
+            "Accepted controls attest only their exact historical subjects, not whole current stages.",
+            "Matching control bytes cannot prove unchanged applicability of conditions or dependencies.",
+            "not-bound means this view has no mapped acceptance proof; it does not mean unaccepted or unfinished.",
+            "Current whole-stage applicability and overall technical release remain unknown; no construction authority is granted."
+          ],
+          "milestones": [
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [],
+              "historical_evidence": "not-bound",
+              "stage": "M0"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [],
+              "historical_evidence": "not-bound",
+              "stage": "M1"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [
+                "data/editorial/m2-chinese-nomenclature-snapshot.json"
+              ],
+              "historical_evidence": "accepted-control-chains",
+              "stage": "M2"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [
+                "data/editorial/m3-english-naming-snapshot.json"
+              ],
+              "historical_evidence": "accepted-control-chains",
+              "stage": "M3"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [
+                "data/editorial/pilot-approval.json",
+                "data/editorial/style-freeze.json"
+              ],
+              "historical_evidence": "accepted-control-chains",
+              "stage": "M4"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [],
+              "historical_evidence": "not-bound",
+              "stage": "M5"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [],
+              "historical_evidence": "not-bound",
+              "stage": "M6"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [],
+              "historical_evidence": "not-bound",
+              "stage": "M7"
+            }
+          ],
+          "pointer_sha256": "B4E3CD30E9C543C91DD566DEA36D37259AFDA4013D717C4F0C9F4E5F74B80EA9",
+          "publication_manifest": {
+            "path": "build/editorial-effective-version-20261019-v1/versions/204E7674227ACB2FBA0971BC4295B59728FE8BA2F2AACBBD9EF96384A73E0D74/manifest.json",
+            "sha256": "204E7674227ACB2FBA0971BC4295B59728FE8BA2F2AACBBD9EF96384A73E0D74"
+          },
+          "ready_for_full_translation": false,
+          "status": "unknown",
+          "successor_responsibilities": [
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/bounded-proper-names-sixteen/producer.md",
+                  "sha256": "AC4563FA8B21CEFED453A40EFFA83CC1709FAE27B7F877B035F225D664AF5BF8"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/bounded-proper-names-sixteen/counter-review.md",
+                  "sha256": "861A0F5841F851B999B91FF3076C687E8EF917AE5AD5E78F38720744AB3FBD5E"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/bounded-proper-names-sixteen/adjudication.md",
+                  "sha256": "3C6C61942AB9AEA7186C4D56E5FD1CEB4EEE3C79ED9C500FFEBC3887956E8F7C"
+                }
+              ],
+              "scope": [
+                "NOM-000407",
+                "NOM-000426",
+                "NOM-000469",
+                "NOM-000522",
+                "NOM-000695",
+                "NOM-001101",
+                "NOM-001177",
+                "NOM-001309",
+                "NOM-001948",
+                "NOM-002778",
+                "NOM-002811",
+                "NOM-003148",
+                "NOM-003216",
+                "NOM-003361",
+                "NOM-003366",
+                "NOM-003374"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/cultural-personal-names-six/producer.md",
+                  "sha256": "96B69288AF141F65ABBC2EF4BC003ED5294BFFB82CF7B202BE966167B9D39F87"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/cultural-personal-names-six/counter-review.md",
+                  "sha256": "C0E41AABE37535083BBFE3347D5CADDBBE4752CA448E829BF92C2ADB9512FD5A"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/cultural-personal-names-six/adjudication.md",
+                  "sha256": "E30666AE4141E4A6BFDFC496535422712CFA1BAB4FEC5A53D1FCF9E3576B56F2"
+                }
+              ],
+              "scope": [
+                "NOM-000721",
+                "NOM-000925",
+                "NOM-001122",
+                "NOM-001153",
+                "NOM-001876",
+                "NOM-001932"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/rebirth-trees-and-mirrors/v2/producer.md",
+                  "sha256": "CB8928F52583AE6012C6F35CBEB03DB418AEC6C97C799CB857456A64EE3674B3"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/rebirth-trees-and-mirrors/v2/counter-review.md",
+                  "sha256": "E64592980478B7ABF3EA2B325A6C222E3AE503ACFD6691DB507370E8B8E670C8"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/rebirth-trees-and-mirrors/v2/adjudication.md",
+                  "sha256": "5D0A0A8EA771D26577F3A7F113788673699BEBB82B0B429B48009602C1AD8167"
+                },
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/rebirth-trees-and-mirrors/producer.md",
+                  "sha256": "E39E5FE36EE40B2BA46CC1AE2D914AB8C6CECA3898402F72DF4C68CA345D9783"
+                },
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/rebirth-trees-and-mirrors/v2/revision.md",
+                  "sha256": "3E398F35FECE5CEC5D5F07F04667353C5BCC51F273979C1A5FA22AF24BFE9A9E"
+                }
+              ],
+              "scope": [
+                "NOM-000458",
+                "NOM-001937",
+                "NOM-001947",
+                "NOM-003000"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/nirvana-power/producer.md",
+                  "sha256": "44738B0A758A5F3F938A980704E5F15B78FAF38AB258103E9BAAD67BC0678889"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/nirvana-power/counter-review.md",
+                  "sha256": "235AF547D032B9DCE75B3620F76FDC6D98691D14BE5D8DC5EB9B507D21A52F81"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/nirvana-power/adjudication.md",
+                  "sha256": "B346AABA983AF91C4F3150167EE8FDD868789672746B442D798F08B3A42914B7"
+                }
+              ],
+              "scope": [
+                "NOM-000923",
+                "NOM-001216"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/dao-void-six/producer.md",
+                  "sha256": "795798A87FA2D50A9B93D4BCD4A63B128DF070EF23FA393E76B1348FFA41BAA8"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/dao-void-six/v2/counter-review.md",
+                  "sha256": "DE10E281839225BEDFD1D7673110AA49B6668728EA4ED0306FF68B1C487D3B1B"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/dao-void-six/v2/adjudication.md",
+                  "sha256": "8CABDD6F592FB00286ACA3E1F35821757AA5FF726705198B18BA808BC2216C2E"
+                },
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/dao-void-six/v2/revision.md",
+                  "sha256": "650C057CEBA1F0580DBA110AE8DCA4F3E90E6FC95DFC7F50F1566EC160A72E00"
+                }
+              ],
+              "scope": [
+                "NOM-000214",
+                "NOM-000729",
+                "NOM-001009",
+                "NOM-001056",
+                "NOM-001120",
+                "NOM-002974"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/nirvana-three-realms/producer.md",
+                  "sha256": "AE7F542EF31FB622B6EE53FD5E7D3431447169D907FD66FEC81D8AF1B7CE43B5"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/nirvana-three-realms/counter-review.md",
+                  "sha256": "B422958AE778A05FB98DFDBEC25E306D2740BF37D384EBE46CEE1C1895BA9498"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/nirvana-three-realms/adjudication.md",
+                  "sha256": "530F41E06A9765F2E70E0347DDD7D42C121D874370809D44F3143D9DE982621B"
+                }
+              ],
+              "scope": [
+                "NOM-000502",
+                "NOM-000503",
+                "NOM-000504",
+                "NOM-000505",
+                "NOM-000506",
+                "NOM-000507"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/heavenly-nirvana-trials/producer.md",
+                  "sha256": "26CED54CE318A960A2514ED153D59A77683CF949943761020B1E9C9B97FD4125"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/heavenly-nirvana-trials/counter-review.md",
+                  "sha256": "E9C975675236467D343F7A548EF958D6A9EEBF33B430AEF7D3387F43EE182010"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/heavenly-nirvana-trials/adjudication.md",
+                  "sha256": "17392690CBBC386C198CF9B74E112C756F199FDBFEFD2AF68FCB63D22EE40C10"
+                }
+              ],
+              "scope": [
+                "NOM-001389",
+                "NOM-001390"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/void-nirvana-interfaces/v2/producer.md",
+                  "sha256": "881FF4D43CAA516F45F24A943D40E5B11FA1A5D922515DF8095D5F87E9F2B8E9"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/void-nirvana-interfaces/v2/counter-review.md",
+                  "sha256": "B09B3DA5B85D3E2F68A82C6DA9623AEE0F5F554F76B87514CC382A8F7544F553"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/void-nirvana-interfaces/v2/adjudication.md",
+                  "sha256": "D8E8BB20B01116C5C3B7C9BB4C3B37D0E66E4E9E596D87C900020F73F5739381"
+                },
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/void-nirvana-interfaces/producer.md",
+                  "sha256": "ED6B381C1E86D6ABE4554DF0710FF1D2D53B7862459F70DAAE3C995F5E4A06FD"
+                },
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/void-nirvana-interfaces/v2/revision.md",
+                  "sha256": "7528D55534FF9957CD9E810BD931C5E3693C5CF3149E7D954C02A6C75C55A712"
+                }
+              ],
+              "scope": [
+                "NOM-001055",
+                "NOM-002445",
+                "NOM-002446",
+                "NOM-000060",
+                "NOM-000143",
+                "NOM-001492",
+                "NOM-000825",
+                "NOM-000963"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/cultural-sacred-terms-seven/producer.md",
+                  "sha256": "B514F46F4A698DBED67A74C9C31BF96FF980AA3FF4FEA943BC04952F4F838E34"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/cultural-sacred-terms-seven/counter-review.md",
+                  "sha256": "CE8D3C37F9946F2DA86B42E9A3A22F0EA27716B71F3211C23151C128BDF292A1"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/cultural-sacred-terms-seven/adjudication.md",
+                  "sha256": "33ECBC81500981EA0E94FEA0699386EB4D6B2414BFE53400A9801991FB054CAE"
+                }
+              ],
+              "scope": [
+                "NOM-001113",
+                "NOM-002857",
+                "NOM-003014",
+                "NOM-000243",
+                "NOM-000718",
+                "NOM-002038",
+                "NOM-000993"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_four_repairs_c_20261018",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-four-repairs-c-20261018/cultural-transfer-correction/jidu-chinese-carryover-20261018/producer.md",
+                  "sha256": "CC47AC3AE2CDBE640BD058CFD354760AE9E4CD87456A2B0C25FE2A741EB8982C"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/jidu-chinese-carryover-20261018/counter-review.md",
+                  "sha256": "3CB1EA61A4EF046F23423C8E218EC16482C32B280D6C1122D3601A1EA123815E"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/jidu-chinese-carryover-20261018/adjudication.md",
+                  "sha256": "D54142A5245899EE1456911C3C8B589EBE570890527DA4BB7169EF74A14FFDEC"
+                }
+              ],
+              "scope": [
+                "NOM-001444",
+                "NOM-001445"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_four_repairs_c_20261018",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-four-repairs-c-20261018/cultural-transfer-correction/ketu-rahu-20261018/producer.md",
+                  "sha256": "05DDA08450D307F3B1F7473853C11ACE12CF005F66768FBDDB113A81AC23BF1A"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/astral-nine-20261018/counter-review.md",
+                  "sha256": "63916CA14F375579EA945C4FC3EF157BC311CC6FDE8762473ACAB0BD8CEAAEF0"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/astral-nine-20261018/adjudication.md",
+                  "sha256": "CE8B9261EAD32CB79356E3142ADC8EAFAB0B04A16600AB2034B3B1CA17AC8DDB"
+                },
+                {
+                  "path": "build/native-construction/m3-final-four-repairs-c-20261018/cultural-transfer-correction/southern-dipper-award-titles-20261018/producer.md",
+                  "sha256": "16C03C238386BB0D8CB2850EB856C3A0E2A0BE82E466E993C8BC107F00A2D52D"
+                }
+              ],
+              "scope": [
+                "NOM-000253",
+                "NOM-000256",
+                "NOM-000763",
+                "NOM-000764",
+                "NOM-000765",
+                "NOM-001444",
+                "NOM-001445",
+                "NOM-001464",
+                "NOM-001499"
+              ]
+            }
+          ],
+          "technical_release": "unknown",
+          "version_id": "DD1731617C70A1D8B42BA839FAA1C6A09F09B10874326EC1082C6E0C31F0C1F9"
+        }
+      },
+      {
+        "command": "gate",
+        "elapsed_seconds": 9.21006930002477,
+        "exit_code": 1,
+        "stdout_sha256": "41D08C4CDF7389B2B2DD8CF4D42CBDB60FF71D7D8DBE2F64DDD41183456E1FEC",
+        "stdout_bytes": 25625,
+        "stderr": "",
+        "report": {
+          "command": "gate",
+          "content_source": "project-config-store",
+          "coverage_kind": "locked-historical-controls-and-successor-responsibility-only",
+          "current_stage_applicability": "unknown",
+          "exit_zero_means": "For milestones only: the bounded read-only report completed, not stage acceptance or permission.",
+          "formal_acceptance": false,
+          "grants_construction_authority": false,
+          "grants_full_translation_authority": false,
+          "historical_controls": [
+            {
+              "acceptance_scope": "original-locked-control-subject-only",
+              "current_control_bytes_match": true,
+              "current_stage_applicability": "unknown",
+              "historical_acceptance": "accepted",
+              "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+              "receipts": [
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-15T10:57:10Z",
+                  "input_sha256": "68C9A6883305B8374732A4F721707210DB293DE3E0D536CE4DC4D0BDEDE821BB",
+                  "notes": "Actual root P confirms exact v2 Chinese successor052621 and22 locked candidate outputs:2146 original8 operations,1565 unchanged reviewed groups and119 unchanged responsibility values retained. New independent C/A and119 current pointers pending; no extra legacy integrity gate; no formal acceptance.",
+                  "output_path": "data/nomenclature/discovery/m2-canglong-2146-successor-20261015.producer.json",
+                  "output_sha256": "15DA598EF6BAD6B3043761E7ECD0DB3A64AE9AAD9F23A522F25FC858E12D367B",
+                  "receipt_id": "RCP-20261015-7004",
+                  "review_of_receipt_id": "",
+                  "role": "producer",
+                  "scope_id": "PROJECT",
+                  "stage": "M2",
+                  "status": "completed",
+                  "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85"
+                },
+                {
+                  "context_policy": "isolated-context",
+                  "created_at": "2026-10-15T11:13:35Z",
+                  "input_sha256": "15DA598EF6BAD6B3043761E7ECD0DB3A64AE9AAD9F23A522F25FC858E12D367B",
+                  "notes": "Actual independent Chinese C: eight accepted local corrections accurately carried; 1565 unchanged checked groups inherited and2146 current hash reviewed. Supports13 origin responsibility and assumes106 NAME current review responsibility with original full limits. No new research or acceptance.",
+                  "output_path": "data/nomenclature/discovery/attempts/m2-canglong-2146-successor-20261015-counter/counter-review.json",
+                  "output_sha256": "DB2497FB41010C816A27E995903AD4F5E789D86014331914405B32897B4652A6",
+                  "receipt_id": "RCP-20261015-7005",
+                  "review_of_receipt_id": "RCP-20261015-7004",
+                  "role": "counter-reviewer",
+                  "scope_id": "PROJECT",
+                  "stage": "M2",
+                  "status": "completed",
+                  "task_id": "01a13f37-f7e1-7483-a78d-044b25985f62"
+                },
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-15T11:29:29Z",
+                  "input_sha256": "DB2497FB41010C816A27E995903AD4F5E789D86014331914405B32897B4652A6",
+                  "notes": "Actual distinct final A accepted exact eight local Chinese operations and current119 responsibility succession;1565 unchanged checked groups and original complete limitations inherited. Full-context reconciliation confirmed. Standard transaction and installed bytes remain required; no future M3 binding signed.",
+                  "output_path": "data/nomenclature/discovery/attempts/m2-canglong-2146-successor-20261015-adjudication/adjudication.json",
+                  "output_sha256": "2597E754C0A3F4E11D6D0A932054CA56193390D5A32A45F39CB50E510EC7D61E",
+                  "receipt_id": "RCP-20261015-7006",
+                  "review_of_receipt_id": "RCP-20261015-7005",
+                  "role": "adjudicator",
+                  "scope_id": "PROJECT",
+                  "stage": "M2",
+                  "status": "accepted",
+                  "task_id": "01a13f46-5e10-70f1-bfe7-bc38a42c3308"
+                }
+              ],
+              "scope_id": "PROJECT",
+              "sha256": "4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418",
+              "stage": "M2",
+              "subject_sha256": "052621B0DDB91F8A07424DD29C538AA868494348A83EF33D6EDEA3184FB4D6D4"
+            },
+            {
+              "acceptance_scope": "original-locked-control-subject-only",
+              "current_control_bytes_match": true,
+              "current_stage_applicability": "unknown",
+              "historical_acceptance": "accepted",
+              "path": "data/editorial/m3-english-naming-snapshot.json",
+              "receipts": [
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T02:54:06Z",
+                  "input_sha256": "6492EF0561B5589E391BAC0CB2CAE5455A9CEE6F2A17316086D1F4A50FFAA123",
+                  "notes": "Actual PROJECT revision after the 7201-7203 rework chain; installed nomenclature tables remain unchanged.",
+                  "output_path": "data/nomenclature/batches/attempts/M3-PROJECT.final-revision-20261018/producer.md",
+                  "output_sha256": "7CE0B2044856F12D99819E997C5A45E630E3735556F69C6DE035CC737C0B798A",
+                  "receipt_id": "RCP-20261018-7231",
+                  "review_of_receipt_id": "",
+                  "role": "producer",
+                  "scope_id": "PROJECT",
+                  "stage": "M3",
+                  "status": "completed",
+                  "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85"
+                },
+                {
+                  "context_policy": "isolated-context",
+                  "created_at": "2026-10-18T02:56:53Z",
+                  "input_sha256": "7CE0B2044856F12D99819E997C5A45E630E3735556F69C6DE035CC737C0B798A",
+                  "notes": "Actual revised PROJECT counter-review completed with its accepted recommendation preserved.",
+                  "output_path": "data/nomenclature/batches/attempts/M3-PROJECT.final-revision-20261018/counter-review/counter-review.md",
+                  "output_sha256": "2017B3489BDB5770C5DDE4E740C42CB02F4E3D6A5C8970CC1D2F7D30D12E1E30",
+                  "receipt_id": "RCP-20261018-7232",
+                  "review_of_receipt_id": "RCP-20261018-7231",
+                  "role": "counter-reviewer",
+                  "scope_id": "PROJECT",
+                  "stage": "M3",
+                  "status": "completed",
+                  "task_id": "/root/m3_final_four_repairs_c_20261018"
+                },
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T02:59:43Z",
+                  "input_sha256": "2017B3489BDB5770C5DDE4E740C42CB02F4E3D6A5C8970CC1D2F7D30D12E1E30",
+                  "notes": "Actual full-context accepted PROJECT revision; original 7203 rework-required history remains unchanged.",
+                  "output_path": "data/nomenclature/batches/attempts/M3-PROJECT.final-revision-20261018/adjudication/adjudication.md",
+                  "output_sha256": "AB7FDF4AA7F265C6AC209E8C4FCB50B5F210B0209C5F75F3261A5BD4B359104E",
+                  "receipt_id": "RCP-20261018-7233",
+                  "review_of_receipt_id": "RCP-20261018-7232",
+                  "role": "adjudicator",
+                  "scope_id": "PROJECT",
+                  "stage": "M3",
+                  "status": "accepted",
+                  "task_id": "/root/m3_final_places_wanglin_a_20261018"
+                }
+              ],
+              "scope_id": "PROJECT",
+              "sha256": "7B2F5B84A5A0041F13EDBBB6D93DF170180FD63E6FC3E20D3E82333572B24CE8",
+              "stage": "M3",
+              "subject_sha256": "63141DB674DE4B0B2588E9CE2ED0FBEFA65989E4F018B4B8C68C5A524B760BFC"
+            },
+            {
+              "acceptance_scope": "original-locked-control-subject-only",
+              "current_control_bytes_match": false,
+              "current_stage_applicability": "unknown",
+              "historical_acceptance": "accepted",
+              "path": "data/editorial/pilot-approval.json",
+              "receipts": [
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T05:21:11Z",
+                  "input_sha256": "E5BB67CB460235198AB1CF6CA309FFA8B3CB1224AF5B98735C5BE5124C8F00AF",
+                  "notes": "Actual collection producer confirmed the complete seven-sample 49-paragraph payload, precise style inputs and bounded TP5 disposition; independent C/A and formal M4 QA remain separate.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/pilot-producer.md",
+                  "output_sha256": "E41C92580B8613F9A445CB6E942E8DFEB1DBEF02251186E8EAD168736FB5BF9E",
+                  "receipt_id": "RCP-20261018-7301",
+                  "review_of_receipt_id": "",
+                  "role": "producer",
+                  "scope_id": "PROJECT-M4-PILOT",
+                  "stage": "M4",
+                  "status": "completed",
+                  "task_id": "/root/m3_final_combination_astra"
+                },
+                {
+                  "context_policy": "isolated-context",
+                  "created_at": "2026-10-18T05:33:38Z",
+                  "input_sha256": "E41C92580B8613F9A445CB6E942E8DFEB1DBEF02251186E8EAD168736FB5BF9E",
+                  "notes": "Actual complete seven-sample bilingual counter-review of locked P, including current naming uses and bounded TP5 disposition; recommends unchanged acceptance to independent A, not self-acceptance.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/pilot-counter-review.md",
+                  "output_sha256": "B6A6B5308E8AB853D327C9C5D3ABAA5934815AD3A74DCF590D7B52862CE8C136",
+                  "receipt_id": "RCP-20261018-7302",
+                  "review_of_receipt_id": "RCP-20261018-7301",
+                  "role": "counter-reviewer",
+                  "scope_id": "PROJECT-M4-PILOT",
+                  "stage": "M4",
+                  "status": "completed",
+                  "task_id": "/root/m4_bilingual_counter_astra"
+                },
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T05:41:05Z",
+                  "input_sha256": "B6A6B5308E8AB853D327C9C5D3ABAA5934815AD3A74DCF590D7B52862CE8C136",
+                  "notes": "Actual final adjudicator accepts all seven samples and three bounded TP5 comparisons after complete locked P/C review; no mandatory rework or upstream blocker. Style acceptance and final M4 registration remain separate.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/pilot-adjudication.md",
+                  "output_sha256": "BF2DC994043C08B9526E44B0183C7232753DE4AC3EC376E39868BE2AF6F985E0",
+                  "receipt_id": "RCP-20261018-7303",
+                  "review_of_receipt_id": "RCP-20261018-7302",
+                  "role": "adjudicator",
+                  "scope_id": "PROJECT-M4-PILOT",
+                  "stage": "M4",
+                  "status": "accepted",
+                  "task_id": "/root/m3_final_places_wanglin_a_20261018"
+                }
+              ],
+              "scope_id": "PROJECT-M4-PILOT",
+              "sha256": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+              "stage": "M4",
+              "subject_sha256": "5C9CAACE96C9D36DAA8A3FC000682302233F762FD7E1F68C00F60A622FE5AAB8"
+            },
+            {
+              "acceptance_scope": "original-locked-control-subject-only",
+              "current_control_bytes_match": true,
+              "current_stage_applicability": "unknown",
+              "historical_acceptance": "accepted",
+              "path": "data/editorial/style-freeze.json",
+              "receipts": [
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T05:47:23Z",
+                  "input_sha256": "378090D51AD42C2BF892B1A932F082BCEFD531AA2B78B6EBA4FC049CF615F5D1",
+                  "notes": "Actual style producer freezes exact guide/taste adoption and current five raw dependencies after reading the accepted complete pilot chain; independent style C/A remain separate.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/style-producer.md",
+                  "output_sha256": "126B6D5F6503E0372EE5F1B527EAB8EDE816F25ADAACC6305BD8E051FF5A332B",
+                  "receipt_id": "RCP-20261018-7311",
+                  "review_of_receipt_id": "",
+                  "role": "producer",
+                  "scope_id": "PROJECT-M4-STYLE",
+                  "stage": "M4",
+                  "status": "completed",
+                  "task_id": "/root/m3_final_combination_astra"
+                },
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T05:52:38Z",
+                  "input_sha256": "126B6D5F6503E0372EE5F1B527EAB8EDE816F25ADAACC6305BD8E051FF5A332B",
+                  "notes": "Actual independent style counter-review of the complete locked P and five raw bindings, inheriting unchanged firsthand pilot reading; recommends unchanged adoption without substituting for final A.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/style-counter-review.md",
+                  "output_sha256": "38ABAA7A3BC3539CB3FE7D88A5F49D08765FFE5AF6F3CDAAA02E224E795E79F8",
+                  "receipt_id": "RCP-20261018-7312",
+                  "review_of_receipt_id": "RCP-20261018-7311",
+                  "role": "counter-reviewer",
+                  "scope_id": "PROJECT-M4-STYLE",
+                  "stage": "M4",
+                  "status": "completed",
+                  "task_id": "/root/m4_bilingual_counter_astra"
+                },
+                {
+                  "context_policy": "full-context",
+                  "created_at": "2026-10-18T05:59:17Z",
+                  "input_sha256": "38ABAA7A3BC3539CB3FE7D88A5F49D08765FFE5AF6F3CDAAA02E224E795E79F8",
+                  "notes": "Actual final style adjudicator explicitly accepts all seven review conclusions, exact guide/taste, five raw dependencies and complete notes; no mandatory rework or current-scope unresolved matter.",
+                  "output_path": "data/editorial/pilots/attempts/M4-20261018/style-adjudication.md",
+                  "output_sha256": "6455DF5DDD9DD6235E7E8880504E41479E9B3D8E1747EDF4863190B6F5F443D6",
+                  "receipt_id": "RCP-20261018-7313",
+                  "review_of_receipt_id": "RCP-20261018-7312",
+                  "role": "adjudicator",
+                  "scope_id": "PROJECT-M4-STYLE",
+                  "stage": "M4",
+                  "status": "accepted",
+                  "task_id": "/root/m3_final_places_wanglin_a_20261018"
+                }
+              ],
+              "scope_id": "PROJECT-M4-STYLE",
+              "sha256": "693B7C92869313488B1B415434BCC38FA9FC7BB6CAFCF6A55BD04DA28DA1BC80",
+              "stage": "M4",
+              "subject_sha256": "137F2FBF4215ED1A108BC99DE3E005B7C824AAA7B1E2C56718DBF3B9B14806C6"
+            }
+          ],
+          "kind": "editorial-current-status",
+          "limits": [
+            "Accepted controls attest only their exact historical subjects, not whole current stages.",
+            "Matching control bytes cannot prove unchanged applicability of conditions or dependencies.",
+            "not-bound means this view has no mapped acceptance proof; it does not mean unaccepted or unfinished.",
+            "Current whole-stage applicability and overall technical release remain unknown; no construction authority is granted."
+          ],
+          "milestones": [
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [],
+              "historical_evidence": "not-bound",
+              "stage": "M0"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [],
+              "historical_evidence": "not-bound",
+              "stage": "M1"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [
+                "data/editorial/m2-chinese-nomenclature-snapshot.json"
+              ],
+              "historical_evidence": "accepted-control-chains",
+              "stage": "M2"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [
+                "data/editorial/m3-english-naming-snapshot.json"
+              ],
+              "historical_evidence": "accepted-control-chains",
+              "stage": "M3"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [
+                "data/editorial/pilot-approval.json",
+                "data/editorial/style-freeze.json"
+              ],
+              "historical_evidence": "accepted-control-chains",
+              "stage": "M4"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [],
+              "historical_evidence": "not-bound",
+              "stage": "M5"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [],
+              "historical_evidence": "not-bound",
+              "stage": "M6"
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "historical_control_paths": [],
+              "historical_evidence": "not-bound",
+              "stage": "M7"
+            }
+          ],
+          "pointer_sha256": "B4E3CD30E9C543C91DD566DEA36D37259AFDA4013D717C4F0C9F4E5F74B80EA9",
+          "publication_manifest": {
+            "path": "build/editorial-effective-version-20261019-v1/versions/204E7674227ACB2FBA0971BC4295B59728FE8BA2F2AACBBD9EF96384A73E0D74/manifest.json",
+            "sha256": "204E7674227ACB2FBA0971BC4295B59728FE8BA2F2AACBBD9EF96384A73E0D74"
+          },
+          "ready_for_full_translation": false,
+          "status": "unknown",
+          "successor_responsibilities": [
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/bounded-proper-names-sixteen/producer.md",
+                  "sha256": "AC4563FA8B21CEFED453A40EFFA83CC1709FAE27B7F877B035F225D664AF5BF8"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/bounded-proper-names-sixteen/counter-review.md",
+                  "sha256": "861A0F5841F851B999B91FF3076C687E8EF917AE5AD5E78F38720744AB3FBD5E"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/bounded-proper-names-sixteen/adjudication.md",
+                  "sha256": "3C6C61942AB9AEA7186C4D56E5FD1CEB4EEE3C79ED9C500FFEBC3887956E8F7C"
+                }
+              ],
+              "scope": [
+                "NOM-000407",
+                "NOM-000426",
+                "NOM-000469",
+                "NOM-000522",
+                "NOM-000695",
+                "NOM-001101",
+                "NOM-001177",
+                "NOM-001309",
+                "NOM-001948",
+                "NOM-002778",
+                "NOM-002811",
+                "NOM-003148",
+                "NOM-003216",
+                "NOM-003361",
+                "NOM-003366",
+                "NOM-003374"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/cultural-personal-names-six/producer.md",
+                  "sha256": "96B69288AF141F65ABBC2EF4BC003ED5294BFFB82CF7B202BE966167B9D39F87"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/cultural-personal-names-six/counter-review.md",
+                  "sha256": "C0E41AABE37535083BBFE3347D5CADDBBE4752CA448E829BF92C2ADB9512FD5A"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/cultural-personal-names-six/adjudication.md",
+                  "sha256": "E30666AE4141E4A6BFDFC496535422712CFA1BAB4FEC5A53D1FCF9E3576B56F2"
+                }
+              ],
+              "scope": [
+                "NOM-000721",
+                "NOM-000925",
+                "NOM-001122",
+                "NOM-001153",
+                "NOM-001876",
+                "NOM-001932"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/rebirth-trees-and-mirrors/v2/producer.md",
+                  "sha256": "CB8928F52583AE6012C6F35CBEB03DB418AEC6C97C799CB857456A64EE3674B3"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/rebirth-trees-and-mirrors/v2/counter-review.md",
+                  "sha256": "E64592980478B7ABF3EA2B325A6C222E3AE503ACFD6691DB507370E8B8E670C8"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/rebirth-trees-and-mirrors/v2/adjudication.md",
+                  "sha256": "5D0A0A8EA771D26577F3A7F113788673699BEBB82B0B429B48009602C1AD8167"
+                },
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/rebirth-trees-and-mirrors/producer.md",
+                  "sha256": "E39E5FE36EE40B2BA46CC1AE2D914AB8C6CECA3898402F72DF4C68CA345D9783"
+                },
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/rebirth-trees-and-mirrors/v2/revision.md",
+                  "sha256": "3E398F35FECE5CEC5D5F07F04667353C5BCC51F273979C1A5FA22AF24BFE9A9E"
+                }
+              ],
+              "scope": [
+                "NOM-000458",
+                "NOM-001937",
+                "NOM-001947",
+                "NOM-003000"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/nirvana-power/producer.md",
+                  "sha256": "44738B0A758A5F3F938A980704E5F15B78FAF38AB258103E9BAAD67BC0678889"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/nirvana-power/counter-review.md",
+                  "sha256": "235AF547D032B9DCE75B3620F76FDC6D98691D14BE5D8DC5EB9B507D21A52F81"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/nirvana-power/adjudication.md",
+                  "sha256": "B346AABA983AF91C4F3150167EE8FDD868789672746B442D798F08B3A42914B7"
+                }
+              ],
+              "scope": [
+                "NOM-000923",
+                "NOM-001216"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/dao-void-six/producer.md",
+                  "sha256": "795798A87FA2D50A9B93D4BCD4A63B128DF070EF23FA393E76B1348FFA41BAA8"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/dao-void-six/v2/counter-review.md",
+                  "sha256": "DE10E281839225BEDFD1D7673110AA49B6668728EA4ED0306FF68B1C487D3B1B"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/dao-void-six/v2/adjudication.md",
+                  "sha256": "8CABDD6F592FB00286ACA3E1F35821757AA5FF726705198B18BA808BC2216C2E"
+                },
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/dao-void-six/v2/revision.md",
+                  "sha256": "650C057CEBA1F0580DBA110AE8DCA4F3E90E6FC95DFC7F50F1566EC160A72E00"
+                }
+              ],
+              "scope": [
+                "NOM-000214",
+                "NOM-000729",
+                "NOM-001009",
+                "NOM-001056",
+                "NOM-001120",
+                "NOM-002974"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/nirvana-three-realms/producer.md",
+                  "sha256": "AE7F542EF31FB622B6EE53FD5E7D3431447169D907FD66FEC81D8AF1B7CE43B5"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/nirvana-three-realms/counter-review.md",
+                  "sha256": "B422958AE778A05FB98DFDBEC25E306D2740BF37D384EBE46CEE1C1895BA9498"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/nirvana-three-realms/adjudication.md",
+                  "sha256": "530F41E06A9765F2E70E0347DDD7D42C121D874370809D44F3143D9DE982621B"
+                }
+              ],
+              "scope": [
+                "NOM-000502",
+                "NOM-000503",
+                "NOM-000504",
+                "NOM-000505",
+                "NOM-000506",
+                "NOM-000507"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/heavenly-nirvana-trials/producer.md",
+                  "sha256": "26CED54CE318A960A2514ED153D59A77683CF949943761020B1E9C9B97FD4125"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/heavenly-nirvana-trials/counter-review.md",
+                  "sha256": "E9C975675236467D343F7A548EF958D6A9EEBF33B430AEF7D3387F43EE182010"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/heavenly-nirvana-trials/adjudication.md",
+                  "sha256": "17392690CBBC386C198CF9B74E112C756F199FDBFEFD2AF68FCB63D22EE40C10"
+                }
+              ],
+              "scope": [
+                "NOM-001389",
+                "NOM-001390"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/void-nirvana-interfaces/v2/producer.md",
+                  "sha256": "881FF4D43CAA516F45F24A943D40E5B11FA1A5D922515DF8095D5F87E9F2B8E9"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/void-nirvana-interfaces/v2/counter-review.md",
+                  "sha256": "B09B3DA5B85D3E2F68A82C6DA9623AEE0F5F554F76B87514CC382A8F7544F553"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/void-nirvana-interfaces/v2/adjudication.md",
+                  "sha256": "D8E8BB20B01116C5C3B7C9BB4C3B37D0E66E4E9E596D87C900020F73F5739381"
+                },
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/void-nirvana-interfaces/producer.md",
+                  "sha256": "ED6B381C1E86D6ABE4554DF0710FF1D2D53B7862459F70DAAE3C995F5E4A06FD"
+                },
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/void-nirvana-interfaces/v2/revision.md",
+                  "sha256": "7528D55534FF9957CD9E810BD931C5E3693C5CF3149E7D954C02A6C75C55A712"
+                }
+              ],
+              "scope": [
+                "NOM-001055",
+                "NOM-002445",
+                "NOM-002446",
+                "NOM-000060",
+                "NOM-000143",
+                "NOM-001492",
+                "NOM-000825",
+                "NOM-000963"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_combination_astra",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/cultural-sacred-terms-seven/producer.md",
+                  "sha256": "B514F46F4A698DBED67A74C9C31BF96FF980AA3FF4FEA943BC04952F4F838E34"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/cultural-sacred-terms-seven/counter-review.md",
+                  "sha256": "CE8D3C37F9946F2DA86B42E9A3A22F0EA27716B71F3211C23151C128BDF292A1"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/cultural-sacred-terms-seven/adjudication.md",
+                  "sha256": "33ECBC81500981EA0E94FEA0699386EB4D6B2414BFE53400A9801991FB054CAE"
+                }
+              ],
+              "scope": [
+                "NOM-001113",
+                "NOM-002857",
+                "NOM-003014",
+                "NOM-000243",
+                "NOM-000718",
+                "NOM-002038",
+                "NOM-000993"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_four_repairs_c_20261018",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-four-repairs-c-20261018/cultural-transfer-correction/jidu-chinese-carryover-20261018/producer.md",
+                  "sha256": "CC47AC3AE2CDBE640BD058CFD354760AE9E4CD87456A2B0C25FE2A741EB8982C"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/jidu-chinese-carryover-20261018/counter-review.md",
+                  "sha256": "3CB1EA61A4EF046F23423C8E218EC16482C32B280D6C1122D3601A1EA123815E"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/jidu-chinese-carryover-20261018/adjudication.md",
+                  "sha256": "D54142A5245899EE1456911C3C8B589EBE570890527DA4BB7169EF74A14FFDEC"
+                }
+              ],
+              "scope": [
+                "NOM-001444",
+                "NOM-001445"
+              ]
+            },
+            {
+              "current_stage_applicability": "unknown",
+              "kind": "legacy",
+              "recorded_task_ids": [
+                "/root/m3_final_four_repairs_c_20261018",
+                "/root/m4_bilingual_counter_astra",
+                "/root/m3_final_places_wanglin_a_20261018"
+              ],
+              "reports": [
+                {
+                  "path": "build/native-construction/m3-final-four-repairs-c-20261018/cultural-transfer-correction/ketu-rahu-20261018/producer.md",
+                  "sha256": "05DDA08450D307F3B1F7473853C11ACE12CF005F66768FBDDB113A81AC23BF1A"
+                },
+                {
+                  "path": "build/native-construction/m4-bilingual-counter-20261018/cultural-transfer-correction/astral-nine-20261018/counter-review.md",
+                  "sha256": "63916CA14F375579EA945C4FC3EF157BC311CC6FDE8762473ACAB0BD8CEAAEF0"
+                },
+                {
+                  "path": "build/native-construction/m4-final-adjudicator-20261018/cultural-transfer-correction/astral-nine-20261018/adjudication.md",
+                  "sha256": "CE8B9261EAD32CB79356E3142ADC8EAFAB0B04A16600AB2034B3B1CA17AC8DDB"
+                },
+                {
+                  "path": "build/native-construction/m3-final-four-repairs-c-20261018/cultural-transfer-correction/southern-dipper-award-titles-20261018/producer.md",
+                  "sha256": "16C03C238386BB0D8CB2850EB856C3A0E2A0BE82E466E993C8BC107F00A2D52D"
+                }
+              ],
+              "scope": [
+                "NOM-000253",
+                "NOM-000256",
+                "NOM-000763",
+                "NOM-000764",
+                "NOM-000765",
+                "NOM-001444",
+                "NOM-001445",
+                "NOM-001464",
+                "NOM-001499"
+              ]
+            }
+          ],
+          "technical_release": "unknown",
+          "version_id": "DD1731617C70A1D8B42BA839FAA1C6A09F09B10874326EC1082C6E0C31F0C1F9"
+        }
+      }
+    ],
+    "formal_default_switched": false,
+    "new_literary_adjudication": false,
+    "all_current_stage_proof_complete": false
+  },
+  "regressions": {
+    "initial_status_and_parser_tests": 8,
+    "initial_elapsed_seconds": 12.945,
+    "existing_routing_tests": 2,
+    "existing_elapsed_seconds": 10.059,
+    "native_pilot_style_scope_test": 1,
+    "native_elapsed_seconds": 13.29,
+    "synthetic_fixtures": true,
+    "new_model_calls": 0
+  },
+  "limits": [
+    "Original project config, source, formal registry and current pointer remain unchanged.",
+    "M0/M1 historical proof is not bound in this isolated view; this does not retract their accepted historical state.",
+    "Document-principle semantic chains and full current-stage applicability are not established by this bounded status reader.",
+    "Neither 30-second final judgment nor 60-second full-project propagation is proven. Preparation and failed probes are not removed from an end-to-end clock.",
+    "Two command durations are observations of successful read-only invocations, not a stable latency guarantee or the complete workflow."
+  ]
+}

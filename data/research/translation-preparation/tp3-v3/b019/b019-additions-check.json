@@ -1,0 +1,1058 @@
+{
+  "schema": "tp3-b019-informed-additions-check-1",
+  "batch": "B019",
+  "status": "冻结；仅N01/N02知情补核完成",
+  "task_id": "01a0feea-cff3-73e1-976f-317cae4924bf",
+  "identity": {
+    "task_id": "01a0feea-cff3-73e1-976f-317cae4924bf",
+    "source": "本job stdout.jsonl首个thread.started事件，仅读取第一行",
+    "first_event": {
+      "type": "thread.started",
+      "thread_id": "01a0feea-cff3-73e1-976f-317cae4924bf"
+    },
+    "first_event_line_sha256": "EA8653987E55519324D48FA53111868B47AD933B978C5CE012CFE661EBDFE265",
+    "distinct_from_proposer": true
+  },
+  "runtime": {
+    "host_started_utc": "2026-10-02T23:19:56.432978Z",
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "xhigh",
+    "evidence": "宿主request.json公开请求字段与args中的--model及model_reasoning_effort",
+    "model_argument": "gpt-6.1-sol",
+    "reasoning_argument": "model_reasoning_effort=\"xhigh\"",
+    "server_model_routing_independently_verified": false,
+    "routing_limitation": "当前请求配置不是服务端实际路由证明；未查私有推理。",
+    "model_rejection_or_unavailability_observed": false,
+    "model_retry": false,
+    "downgrade": false,
+    "self_started_model_requests": 0,
+    "private_reasoning_read": false,
+    "technical_access_scope": "用户本次明确授权临时CLI danger-full-access / approval=never；职责边界仍只允许指定TP研究及当前job新产物。"
+  },
+  "timing": {
+    "host_start_utc": "2026-10-02T23:19:56.432978Z",
+    "first_clock_capture_utc": "2026-10-02T23:20:38Z",
+    "freeze_utc": "2026-10-02T23:30:52.736209Z",
+    "access_date_local": "2026-10-03",
+    "timezone": "Asia/Shanghai",
+    "per_source_call_absolute_utc_captured": false
+  },
+  "responsibility": {
+    "scope": "不同于提议者的N01/N02知情具体补核",
+    "blind_read": false,
+    "independent_whole_batch_check": false,
+    "original_seven_candidates_reopened": false,
+    "closed_batches_reopened": false,
+    "root_synthesis_or_notes_read": false,
+    "other_check_files_read": false,
+    "root_only_dispatcher": true,
+    "formal_acceptance": false
+  },
+  "proposal_binding": {
+    "task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+    "freeze_utc": "2026-10-02 22:55:21 UTC",
+    "report_binding_matches": true,
+    "selected_proposal_ids": [
+      "B019-N01",
+      "B019-N02"
+    ],
+    "batch_scope": {
+      "start": 577,
+      "end": 608
+    },
+    "markdown": {
+      "path": "./docs/research/translation-preparation/tp3-b019-check.md",
+      "sha256": "B8F61EAD75A26C7E0F4633D81294DE2A1C551655253677F26F6A921987AA25AE"
+    },
+    "json": {
+      "path": "./build/translation-preparation/tp3-v3/b019-check.json",
+      "sha256": "100BBF2745B53883442DA8C434F35D3B84950AC5ADFE059300007050E1F58A13"
+    }
+  },
+  "input_sha256": {
+    "[historical staging]/data\\source\\zh-critical.snapshot.txt": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "[historical staging]/data\\book-registry-v1\\registry.sqlite3": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+    ".\\data\\research\\translation-preparation\\tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    ".\\docs\\research\\translation-preparation\\tp3-b019-check.md": "B8F61EAD75A26C7E0F4633D81294DE2A1C551655253677F26F6A921987AA25AE",
+    ".\\build\\translation-preparation\\tp3-v3\\b019-check.json": "100BBF2745B53883442DA8C434F35D3B84950AC5ADFE059300007050E1F58A13"
+  },
+  "instruction_sha256": {
+    ".\\AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    ".\\docs\\research\\translation-preparation\\execution-adjustment-20261003.md": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4",
+    ".\\docs\\research\\translation-preparation\\criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    ".\\docs\\research\\translation-preparation\\tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    ".\\scripts\\research\\translation-preparation\\source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+  },
+  "reading": {
+    "reader": "./scripts/research/translation-preparation/source_read.py",
+    "runtime_command": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "operations_used": [
+      "--window 599 599",
+      "--window 600 600"
+    ],
+    "prepare_run": false,
+    "records": [
+      {
+        "id": "R01",
+        "mode": "window",
+        "args": [
+          599,
+          599
+        ],
+        "purpose": "N01及N02准确锚点、相邻语境；完整阅读599",
+        "tool_chunk_id": "02a58f",
+        "exit_code": 0,
+        "tool_reported_original_tokens": 2805,
+        "units": [
+          {
+            "unit_id": "SU-000599",
+            "ordinal": 599,
+            "heading": "第614章 第三道剑气",
+            "declared_start": 614,
+            "declared_end": 614,
+            "heading_kind": "normal"
+          }
+        ],
+        "paragraphs": 61,
+        "characters": 3304,
+        "han_characters": 2720,
+        "first": "SU-000599-P0001",
+        "last": "SU-000599-P0061",
+        "shown_anchor_ids": [
+          "SU-000599-P0001",
+          "SU-000599-P0002",
+          "SU-000599-P0003",
+          "SU-000599-P0004",
+          "SU-000599-P0005",
+          "SU-000599-P0006",
+          "SU-000599-P0007",
+          "SU-000599-P0008",
+          "SU-000599-P0009",
+          "SU-000599-P0010",
+          "SU-000599-P0011",
+          "SU-000599-P0012",
+          "SU-000599-P0013",
+          "SU-000599-P0014",
+          "SU-000599-P0015",
+          "SU-000599-P0016",
+          "SU-000599-P0017",
+          "SU-000599-P0018",
+          "SU-000599-P0019",
+          "SU-000599-P0020",
+          "SU-000599-P0021",
+          "SU-000599-P0022",
+          "SU-000599-P0023",
+          "SU-000599-P0024",
+          "SU-000599-P0025",
+          "SU-000599-P0026",
+          "SU-000599-P0027",
+          "SU-000599-P0028",
+          "SU-000599-P0029",
+          "SU-000599-P0030",
+          "SU-000599-P0031",
+          "SU-000599-P0032",
+          "SU-000599-P0033",
+          "SU-000599-P0034",
+          "SU-000599-P0035",
+          "SU-000599-P0036",
+          "SU-000599-P0037",
+          "SU-000599-P0038",
+          "SU-000599-P0039",
+          "SU-000599-P0040",
+          "SU-000599-P0041",
+          "SU-000599-P0042",
+          "SU-000599-P0043",
+          "SU-000599-P0044",
+          "SU-000599-P0045",
+          "SU-000599-P0046",
+          "SU-000599-P0047",
+          "SU-000599-P0048",
+          "SU-000599-P0049",
+          "SU-000599-P0050",
+          "SU-000599-P0051",
+          "SU-000599-P0052",
+          "SU-000599-P0053",
+          "SU-000599-P0054",
+          "SU-000599-P0055",
+          "SU-000599-P0056",
+          "SU-000599-P0057",
+          "SU-000599-P0058",
+          "SU-000599-P0059",
+          "SU-000599-P0060",
+          "SU-000599-P0061"
+        ],
+        "fully_displayed": true,
+        "full_display_evidence": "公开工具结果中全量段落连续显示；逐段对照只读登记库和快照一致；不是以退出码代替阅读。",
+        "tool_output_sha256": "1651029E40A2BB94BEF6FDFF68755E4D96CADD2E62A82B380FDB87DED200B18A",
+        "truncation": false,
+        "recovery_call": false,
+        "repeat_paragraphs": 0,
+        "repeat_characters": 0,
+        "extra_verification_call": true
+      },
+      {
+        "id": "R02",
+        "mode": "window",
+        "args": [
+          600,
+          600
+        ],
+        "purpose": "N02跨源身份披露、斩首与元神状态、剑气取得及墨非后续相邻语境",
+        "tool_chunk_id": "4e1fea",
+        "exit_code": 0,
+        "tool_reported_original_tokens": 2667,
+        "units": [
+          {
+            "unit_id": "SU-000600",
+            "ordinal": 600,
+            "heading": "第615章 贪狼的去向",
+            "declared_start": 615,
+            "declared_end": 615,
+            "heading_kind": "normal"
+          }
+        ],
+        "paragraphs": 55,
+        "characters": 3156,
+        "han_characters": 2642,
+        "first": "SU-000600-P0001",
+        "last": "SU-000600-P0055",
+        "shown_anchor_ids": [
+          "SU-000600-P0001",
+          "SU-000600-P0002",
+          "SU-000600-P0003",
+          "SU-000600-P0004",
+          "SU-000600-P0005",
+          "SU-000600-P0006",
+          "SU-000600-P0007",
+          "SU-000600-P0008",
+          "SU-000600-P0009",
+          "SU-000600-P0010",
+          "SU-000600-P0011",
+          "SU-000600-P0012",
+          "SU-000600-P0013",
+          "SU-000600-P0014",
+          "SU-000600-P0015",
+          "SU-000600-P0016",
+          "SU-000600-P0017",
+          "SU-000600-P0018",
+          "SU-000600-P0019",
+          "SU-000600-P0020",
+          "SU-000600-P0021",
+          "SU-000600-P0022",
+          "SU-000600-P0023",
+          "SU-000600-P0024",
+          "SU-000600-P0025",
+          "SU-000600-P0026",
+          "SU-000600-P0027",
+          "SU-000600-P0028",
+          "SU-000600-P0029",
+          "SU-000600-P0030",
+          "SU-000600-P0031",
+          "SU-000600-P0032",
+          "SU-000600-P0033",
+          "SU-000600-P0034",
+          "SU-000600-P0035",
+          "SU-000600-P0036",
+          "SU-000600-P0037",
+          "SU-000600-P0038",
+          "SU-000600-P0039",
+          "SU-000600-P0040",
+          "SU-000600-P0041",
+          "SU-000600-P0042",
+          "SU-000600-P0043",
+          "SU-000600-P0044",
+          "SU-000600-P0045",
+          "SU-000600-P0046",
+          "SU-000600-P0047",
+          "SU-000600-P0048",
+          "SU-000600-P0049",
+          "SU-000600-P0050",
+          "SU-000600-P0051",
+          "SU-000600-P0052",
+          "SU-000600-P0053",
+          "SU-000600-P0054",
+          "SU-000600-P0055"
+        ],
+        "fully_displayed": true,
+        "full_display_evidence": "公开工具结果中全量段落连续显示；逐段对照只读登记库和快照一致；不是以退出码代替阅读。",
+        "tool_output_sha256": "DC3E3526B3B96FE27D4F677BBEA42881B485AF595C44E943AF7D01624ADFFE32",
+        "truncation": false,
+        "recovery_call": false,
+        "repeat_paragraphs": 0,
+        "repeat_characters": 0,
+        "extra_verification_call": true
+      }
+    ],
+    "totals": {
+      "source_reader_calls": 2,
+      "extra_verification_calls": 2,
+      "window_calls": 2,
+      "paragraph_calls": 0,
+      "query_calls": 0,
+      "fully_displayed_paragraphs_including_repeats": 116,
+      "fully_displayed_characters_including_repeats": 6460,
+      "fully_displayed_han_characters_including_repeats": 5362,
+      "unique_paragraphs": 116,
+      "unique_characters": 6460,
+      "repeat_paragraphs": 0,
+      "repeat_characters": 0,
+      "source_truncations": 0,
+      "source_recovery_calls": 0,
+      "source_failed_calls": 0,
+      "tool_reported_source_output_tokens": 5472
+    },
+    "character_count_definition": "source_read.py 的 sum(len(text))，含段内缩进及标点；另列基本CJK汉字数，不包括输出锚点或元数据。",
+    "budget_reference": 24,
+    "reference_is_hard_cap": false,
+    "all_source_calls_counted_as_extra": true,
+    "over_reference": false,
+    "whole_batch_coverage_claimed": false,
+    "whole_book_search_used": false,
+    "whole_book_search_omission_reason": "两提议的必要人物、动作、权限及相邻揭示均由599/600明确原句支持；不作全书关系、命名首次、军令合法性或剑气史断言。",
+    "continuation_surplus": "600-P0006—P0055整窗余部已显示、阅读并计入成本；未据此追加研究。",
+    "manual_return_to_already_displayed_key_sentences_after_draft": true,
+    "manual_return_additional_source_calls": 0,
+    "manual_return_not_counted_as_new_unique_reading": true
+  },
+  "reading_exposure_and_deviations": [
+    {
+      "kind": "提议段提取边界偏差",
+      "source": "tp3-b019-check.md",
+      "tool_chunk_id": "caea93",
+      "detail": "N02后普通观察无新标题，抽取脚本连带显示577、582、592、599、608、603摘要及其中原候选交叉引用；未据此重审或扩展补核。本任务本即知情补核，不能称盲读。",
+      "counts_as_original_novel_reading": false,
+      "changed_scope": false
+    },
+    {
+      "kind": "说明文档汇总显示截断",
+      "first_display": "首轮functions.exec汇总输出，说明文档JSON包装内有截断标记",
+      "recovery_tool_chunk_id": "6e3140",
+      "detail": "execution-adjustment-20261003.md最新职责及模型节（103—124行）随后完整显示；准则与读取说明完整。",
+      "novel_source_truncation": false
+    }
+  ],
+  "decisions": [
+    {
+      "id": "B019-N01",
+      "decision": "收窄后按需保存",
+      "formal_acceptance": false,
+      "fact": "古云沌称侄女，并当场解释好友之女、因变故化灵体、如己子女；许立国称恋人、娘子属于单方话语。",
+      "wording_use": "保留侄女与娘子的实际称呼和人物口气，不添加血缘、亲生、认养名分或双方相许的客观关系。",
+      "take_at": [
+        "SU-000599-P0011",
+        "SU-000599-P0015",
+        "SU-000599-P0018",
+        "SU-000599-P0025",
+        "SU-000599-P0028"
+      ],
+      "disclosure": "P0015不提前添P0025解释；双儿仅在P0028妖帝内心的旁白语境出现，不作少女自称。",
+      "evidence": [
+        [
+          "SU-000599-P0009",
+          "祖名古云沌"
+        ],
+        [
+          "SU-000599-P0010",
+          "在他心神内不断地哀求"
+        ],
+        [
+          "SU-000599-P0011",
+          "一对生死相许的恋人"
+        ],
+        [
+          "SU-000599-P0015",
+          "我那侄女"
+        ],
+        [
+          "SU-000599-P0017",
+          "是你！！"
+        ],
+        [
+          "SU-000599-P0018",
+          "娘子，十年未见"
+        ],
+        [
+          "SU-000599-P0022",
+          "她气愤的瞪着王林与许立国"
+        ],
+        [
+          "SU-000599-P0025",
+          "我一位至交好友的女儿"
+        ],
+        [
+          "SU-000599-P0025",
+          "她，便是我的子女一般"
+        ],
+        [
+          "SU-000599-P0025",
+          "不容恶徒淫语调戏"
+        ],
+        [
+          "SU-000599-P0028",
+          "妖帝内心暗叹"
+        ],
+        [
+          "SU-000599-P0028",
+          "欺负双儿"
+        ]
+      ],
+      "speaker_level": "恋人说辞是传入王林心神的哀求；娘子是向帝剑说话；少女拒斥及古云沌说明分别保留。双儿为妖帝内心的叙述，不把人物身世说明升格为独立全书证明。",
+      "remaining_use_affecting_questions": [],
+      "unresearched_nonblockers": [
+        "好友身份",
+        "变故经过",
+        "全书感情史"
+      ],
+      "benefit_status": "局部称谓和声源压缩时避免层次损伤的合理假说；未实测英译收益"
+    },
+    {
+      "id": "B019-N02",
+      "decision": "保留；限定跨源受事与状态",
+      "formal_acceptance": false,
+      "fact": "王林喊擒杀墨非；指击并斩首墨非身后的中年男子。本场600开头名亥猪并补揭斩首时元神已封；搜魂后几乎崩溃，投入魂幡化主魂。",
+      "wording_use": "分开喊话对象、实际受事、人物授权与喊话、斩首和元神结果；保留599人亡语气，随600更新信息。夺剑与吞剑气不合并为同一时点。",
+      "take_at": [
+        "SU-000599-P0030",
+        "SU-000599-P0040",
+        "SU-000599-P0045",
+        "SU-000599-P0049",
+        "SU-000599-P0052",
+        "SU-000599-P0053",
+        "SU-000599-P0056",
+        "SU-000599-P0058",
+        "SU-000599-P0059",
+        "SU-000599-P0060",
+        "SU-000600-P0001",
+        "SU-000600-P0005"
+      ],
+      "disclosure": "599沿用中年男子、不前置亥猪或元神解释；600开头再用名和补揭状态；不作全书首次命名的断言。",
+      "evidence": [
+        [
+          "SU-000599-P0030",
+          "若有不敬者，可调动天帅杀之"
+        ],
+        [
+          "SU-000599-P0040",
+          "在他身后麟尾上，站着一人，此人中年"
+        ],
+        [
+          "SU-000599-P0049",
+          "奉妖帝之命，擒杀副帅墨非"
+        ],
+        [
+          "SU-000599-P0049",
+          "王林一声大喝"
+        ],
+        [
+          "SU-000599-P0052",
+          "寂灭指风电闪而出直奔墨非"
+        ],
+        [
+          "SU-000599-P0053",
+          "临近墨非之时突然崩溃"
+        ],
+        [
+          "SU-000599-P0056",
+          "王林的身影在那中年男子身边瞬间出现"
+        ],
+        [
+          "SU-000599-P0058",
+          "中年男子眉心金芒刚闪"
+        ],
+        [
+          "SU-000599-P0058",
+          "王林食指，已然点在其上"
+        ],
+        [
+          "SU-000599-P0059",
+          "指落，人亡！"
+        ],
+        [
+          "SU-000599-P0060",
+          "割下人头"
+        ],
+        [
+          "SU-000599-P0060",
+          "虚空抓住此人大剑"
+        ],
+        [
+          "SU-000600-P0001",
+          "中年男子名为亥猪"
+        ],
+        [
+          "SU-000600-P0001",
+          "王林砍下其头颅时，封印了此人的元神"
+        ],
+        [
+          "SU-000600-P0005",
+          "剑气吞入体内"
+        ],
+        [
+          "SU-000600-P0005",
+          "亥猪元神几乎崩溃"
+        ],
+        [
+          "SU-000600-P0005",
+          "化为一个主魂"
+        ]
+      ],
+      "speaker_level": "P0030古云沌带条件的授权；P0049王林公开大喝；599实际指击、斩首以及600身份和元神状态为叙述。不能据授权差异判假传，也不能证明妖帝点名本次杀令。",
+      "remaining_use_affecting_questions": [],
+      "unresearched_nonblockers": [
+        "完整军令权限",
+        "剑气沿革"
+      ],
+      "benefit_status": "跨源摘要及文字处理时避免对象和状态合并的合理用途；未实测英译收益"
+    }
+  ],
+  "literary_self_check": {
+    "executor": "01a0feea-cff3-73e1-976f-317cae4924bf",
+    "independent_reviewer": false,
+    "after_draft": true,
+    "checked_against": "本次两个已经完整显示的原文窗口及关键原句，未把提议摘要代替源文。",
+    "items": [
+      {
+        "focus": "专名原字与称名层次",
+        "result": "古云沌见599-P0009/P0025；双儿为599-P0028妖帝内心的旁白语境，不是少女自报姓名；亥猪是600-P0001本场揭名。"
+      },
+      {
+        "focus": "局部亲属称谓",
+        "result": "侄女并未授权新增血亲、亲生或认养名分；好友之女和如己子女保留为古云沌的当场说明。"
+      },
+      {
+        "focus": "许立国声源及确认强度",
+        "result": "599-P0011为神念在王林心神内哀求；P0018为向帝剑说话。恋人、娘子不提升为双方相许；也不以局部怒攻判全书没有感情。"
+      },
+      {
+        "focus": "动作受事",
+        "result": "王林先锁定／指风奔墨非，临近时指风崩溃；真正指击及斩首受事是其身后中年男子，600承接为亥猪。"
+      },
+      {
+        "focus": "权限与喊话",
+        "result": "599-P0030为古云沌带条件的授权并交玉简，P0049为王林公开大喝；不添妖帝点名杀令，也不判假传。"
+      },
+      {
+        "focus": "死亡措辞与元神时序",
+        "result": "保留599-P0059指落人亡的当段力度；600-P0001补揭斩首时已封元神，P0005写搜魂后几乎崩溃及化主魂，未当场形神俱灭。"
+      },
+      {
+        "focus": "夺剑与剑气吞入",
+        "result": "599-P0060夺大剑；600-P0005才明写剑气吞入体内，不将后文结果前置。"
+      },
+      {
+        "focus": "缺证与披露边界",
+        "result": "两项均无真正影响上述用途的未决问题；未追的全书关系、军令及剑气史不提升为未知事实或完成门槛。"
+      }
+    ]
+  },
+  "mechanical_self_check": {
+    "status": "通过；自身机械自检，不是异人文学复核",
+    "checked_utc": "2026-10-02T23:28:11.492835Z",
+    "identity": {
+      "task_id": "01a0feea-cff3-73e1-976f-317cae4924bf",
+      "source": "本job stdout.jsonl首个thread.started事件，仅读取第一行",
+      "first_event": {
+        "type": "thread.started",
+        "thread_id": "01a0feea-cff3-73e1-976f-317cae4924bf"
+      },
+      "first_event_line_sha256": "EA8653987E55519324D48FA53111868B47AD933B978C5CE012CFE661EBDFE265",
+      "distinct_from_proposer": true
+    },
+    "request": {
+      "host_started_utc": "2026-10-02T23:19:56.432978Z",
+      "requested_model": "gpt-6.1-sol",
+      "requested_effort": "xhigh",
+      "evidence": "宿主request.json公开请求字段与args中的--model及model_reasoning_effort",
+      "model_argument": "gpt-6.1-sol",
+      "reasoning_argument": "model_reasoning_effort=\"xhigh\"",
+      "server_model_routing_independently_verified": false,
+      "routing_limitation": "当前请求配置不是服务端实际路由证明；未查私有推理。"
+    },
+    "proposal_binding": {
+      "task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+      "freeze_utc": "2026-10-02 22:55:21 UTC",
+      "report_binding_matches": true,
+      "selected_proposal_ids": [
+        "B019-N01",
+        "B019-N02"
+      ],
+      "batch_scope": {
+        "start": 577,
+        "end": 608
+      }
+    },
+    "input_sha256": {
+      "[historical staging]/data\\source\\zh-critical.snapshot.txt": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "[historical staging]/data\\book-registry-v1\\registry.sqlite3": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      ".\\data\\research\\translation-preparation\\tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      ".\\docs\\research\\translation-preparation\\tp3-b019-check.md": "B8F61EAD75A26C7E0F4633D81294DE2A1C551655253677F26F6A921987AA25AE",
+      ".\\build\\translation-preparation\\tp3-v3\\b019-check.json": "100BBF2745B53883442DA8C434F35D3B84950AC5ADFE059300007050E1F58A13"
+    },
+    "instruction_sha256": {
+      ".\\AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      ".\\docs\\research\\translation-preparation\\execution-adjustment-20261003.md": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4",
+      ".\\docs\\research\\translation-preparation\\criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+      ".\\docs\\research\\translation-preparation\\tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+      ".\\scripts\\research\\translation-preparation\\source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    "reading_records": [
+      {
+        "id": "R01",
+        "mode": "window",
+        "args": [
+          599,
+          599
+        ],
+        "purpose": "N01及N02准确锚点、相邻语境；完整阅读599",
+        "tool_chunk_id": "02a58f",
+        "exit_code": 0,
+        "tool_reported_original_tokens": 2805,
+        "units": [
+          {
+            "unit_id": "SU-000599",
+            "ordinal": 599,
+            "heading": "第614章 第三道剑气",
+            "declared_start": 614,
+            "declared_end": 614,
+            "heading_kind": "normal"
+          }
+        ],
+        "paragraphs": 61,
+        "characters": 3304,
+        "han_characters": 2720,
+        "first": "SU-000599-P0001",
+        "last": "SU-000599-P0061",
+        "shown_anchor_ids": [
+          "SU-000599-P0001",
+          "SU-000599-P0002",
+          "SU-000599-P0003",
+          "SU-000599-P0004",
+          "SU-000599-P0005",
+          "SU-000599-P0006",
+          "SU-000599-P0007",
+          "SU-000599-P0008",
+          "SU-000599-P0009",
+          "SU-000599-P0010",
+          "SU-000599-P0011",
+          "SU-000599-P0012",
+          "SU-000599-P0013",
+          "SU-000599-P0014",
+          "SU-000599-P0015",
+          "SU-000599-P0016",
+          "SU-000599-P0017",
+          "SU-000599-P0018",
+          "SU-000599-P0019",
+          "SU-000599-P0020",
+          "SU-000599-P0021",
+          "SU-000599-P0022",
+          "SU-000599-P0023",
+          "SU-000599-P0024",
+          "SU-000599-P0025",
+          "SU-000599-P0026",
+          "SU-000599-P0027",
+          "SU-000599-P0028",
+          "SU-000599-P0029",
+          "SU-000599-P0030",
+          "SU-000599-P0031",
+          "SU-000599-P0032",
+          "SU-000599-P0033",
+          "SU-000599-P0034",
+          "SU-000599-P0035",
+          "SU-000599-P0036",
+          "SU-000599-P0037",
+          "SU-000599-P0038",
+          "SU-000599-P0039",
+          "SU-000599-P0040",
+          "SU-000599-P0041",
+          "SU-000599-P0042",
+          "SU-000599-P0043",
+          "SU-000599-P0044",
+          "SU-000599-P0045",
+          "SU-000599-P0046",
+          "SU-000599-P0047",
+          "SU-000599-P0048",
+          "SU-000599-P0049",
+          "SU-000599-P0050",
+          "SU-000599-P0051",
+          "SU-000599-P0052",
+          "SU-000599-P0053",
+          "SU-000599-P0054",
+          "SU-000599-P0055",
+          "SU-000599-P0056",
+          "SU-000599-P0057",
+          "SU-000599-P0058",
+          "SU-000599-P0059",
+          "SU-000599-P0060",
+          "SU-000599-P0061"
+        ],
+        "fully_displayed": true,
+        "full_display_evidence": "公开工具结果中全量段落连续显示；逐段对照只读登记库和快照一致；不是以退出码代替阅读。",
+        "tool_output_sha256": "1651029E40A2BB94BEF6FDFF68755E4D96CADD2E62A82B380FDB87DED200B18A",
+        "truncation": false,
+        "recovery_call": false,
+        "repeat_paragraphs": 0,
+        "repeat_characters": 0,
+        "extra_verification_call": true
+      },
+      {
+        "id": "R02",
+        "mode": "window",
+        "args": [
+          600,
+          600
+        ],
+        "purpose": "N02跨源身份披露、斩首与元神状态、剑气取得及墨非后续相邻语境",
+        "tool_chunk_id": "4e1fea",
+        "exit_code": 0,
+        "tool_reported_original_tokens": 2667,
+        "units": [
+          {
+            "unit_id": "SU-000600",
+            "ordinal": 600,
+            "heading": "第615章 贪狼的去向",
+            "declared_start": 615,
+            "declared_end": 615,
+            "heading_kind": "normal"
+          }
+        ],
+        "paragraphs": 55,
+        "characters": 3156,
+        "han_characters": 2642,
+        "first": "SU-000600-P0001",
+        "last": "SU-000600-P0055",
+        "shown_anchor_ids": [
+          "SU-000600-P0001",
+          "SU-000600-P0002",
+          "SU-000600-P0003",
+          "SU-000600-P0004",
+          "SU-000600-P0005",
+          "SU-000600-P0006",
+          "SU-000600-P0007",
+          "SU-000600-P0008",
+          "SU-000600-P0009",
+          "SU-000600-P0010",
+          "SU-000600-P0011",
+          "SU-000600-P0012",
+          "SU-000600-P0013",
+          "SU-000600-P0014",
+          "SU-000600-P0015",
+          "SU-000600-P0016",
+          "SU-000600-P0017",
+          "SU-000600-P0018",
+          "SU-000600-P0019",
+          "SU-000600-P0020",
+          "SU-000600-P0021",
+          "SU-000600-P0022",
+          "SU-000600-P0023",
+          "SU-000600-P0024",
+          "SU-000600-P0025",
+          "SU-000600-P0026",
+          "SU-000600-P0027",
+          "SU-000600-P0028",
+          "SU-000600-P0029",
+          "SU-000600-P0030",
+          "SU-000600-P0031",
+          "SU-000600-P0032",
+          "SU-000600-P0033",
+          "SU-000600-P0034",
+          "SU-000600-P0035",
+          "SU-000600-P0036",
+          "SU-000600-P0037",
+          "SU-000600-P0038",
+          "SU-000600-P0039",
+          "SU-000600-P0040",
+          "SU-000600-P0041",
+          "SU-000600-P0042",
+          "SU-000600-P0043",
+          "SU-000600-P0044",
+          "SU-000600-P0045",
+          "SU-000600-P0046",
+          "SU-000600-P0047",
+          "SU-000600-P0048",
+          "SU-000600-P0049",
+          "SU-000600-P0050",
+          "SU-000600-P0051",
+          "SU-000600-P0052",
+          "SU-000600-P0053",
+          "SU-000600-P0054",
+          "SU-000600-P0055"
+        ],
+        "fully_displayed": true,
+        "full_display_evidence": "公开工具结果中全量段落连续显示；逐段对照只读登记库和快照一致；不是以退出码代替阅读。",
+        "tool_output_sha256": "DC3E3526B3B96FE27D4F677BBEA42881B485AF595C44E943AF7D01624ADFFE32",
+        "truncation": false,
+        "recovery_call": false,
+        "repeat_paragraphs": 0,
+        "repeat_characters": 0,
+        "extra_verification_call": true
+      }
+    ],
+    "totals": {
+      "source_reader_calls": 2,
+      "extra_verification_calls": 2,
+      "window_calls": 2,
+      "paragraph_calls": 0,
+      "query_calls": 0,
+      "fully_displayed_paragraphs_including_repeats": 116,
+      "fully_displayed_characters_including_repeats": 6460,
+      "fully_displayed_han_characters_including_repeats": 5362,
+      "unique_paragraphs": 116,
+      "unique_characters": 6460,
+      "repeat_paragraphs": 0,
+      "repeat_characters": 0,
+      "source_truncations": 0,
+      "source_recovery_calls": 0,
+      "source_failed_calls": 0,
+      "tool_reported_source_output_tokens": 5472
+    },
+    "all_explicit_md_anchors_displayed": true,
+    "explicit_md_anchors": [
+      "SU-000599-P0009",
+      "SU-000599-P0010",
+      "SU-000599-P0011",
+      "SU-000599-P0015",
+      "SU-000599-P0017",
+      "SU-000599-P0018",
+      "SU-000599-P0022",
+      "SU-000599-P0025",
+      "SU-000599-P0028",
+      "SU-000599-P0030",
+      "SU-000599-P0045",
+      "SU-000599-P0049",
+      "SU-000599-P0052",
+      "SU-000599-P0053",
+      "SU-000599-P0056",
+      "SU-000599-P0058",
+      "SU-000599-P0059",
+      "SU-000599-P0060",
+      "SU-000600-P0001",
+      "SU-000600-P0005",
+      "SU-000600-P0006",
+      "SU-000600-P0055"
+    ],
+    "minimum_quote_checks": [
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0009",
+        "quote": "祖名古云沌",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0010",
+        "quote": "在他心神内不断地哀求",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0011",
+        "quote": "一对生死相许的恋人",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0015",
+        "quote": "我那侄女",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0017",
+        "quote": "是你！！",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0018",
+        "quote": "娘子，十年未见",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0022",
+        "quote": "她气愤的瞪着王林与许立国",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0025",
+        "quote": "我一位至交好友的女儿",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0025",
+        "quote": "她，便是我的子女一般",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0025",
+        "quote": "不容恶徒淫语调戏",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0028",
+        "quote": "妖帝内心暗叹",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N01",
+        "anchor": "SU-000599-P0028",
+        "quote": "欺负双儿",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0030",
+        "quote": "若有不敬者，可调动天帅杀之",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0040",
+        "quote": "在他身后麟尾上，站着一人，此人中年",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0049",
+        "quote": "奉妖帝之命，擒杀副帅墨非",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0049",
+        "quote": "王林一声大喝",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0052",
+        "quote": "寂灭指风电闪而出直奔墨非",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0053",
+        "quote": "临近墨非之时突然崩溃",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0056",
+        "quote": "王林的身影在那中年男子身边瞬间出现",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0058",
+        "quote": "中年男子眉心金芒刚闪",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0058",
+        "quote": "王林食指，已然点在其上",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0059",
+        "quote": "指落，人亡！",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0060",
+        "quote": "割下人头",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000599-P0060",
+        "quote": "虚空抓住此人大剑",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000600-P0001",
+        "quote": "中年男子名为亥猪",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000600-P0001",
+        "quote": "王林砍下其头颅时，封印了此人的元神",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000600-P0005",
+        "quote": "剑气吞入体内",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000600-P0005",
+        "quote": "亥猪元神几乎崩溃",
+        "exact_match": true
+      },
+      {
+        "proposal": "B019-N02",
+        "anchor": "SU-000600-P0005",
+        "quote": "化为一个主魂",
+        "exact_match": true
+      }
+    ],
+    "counts_registry_snapshot_and_public_display_agree": true,
+    "source_and_locked_inputs_unchanged": true,
+    "mechanical_only_no_new_novel_body_display": true,
+    "tool_success_is_not_literary_acceptance": true,
+    "public_validation_tool_chunk_id": "0a76e5",
+    "proof_limit": "核公开工具显示连续性、锚点、计数及引句一致性；不能证明文学事实价值、独立异人复核或模型实际服务端路由。",
+    "final_report_anchor_check_utc": "2026-10-02T23:30:52.736209Z",
+    "final_report_anchor_check_source": "本命令对最终MD全写锚点与已核公共显示锚点集合再比对；不新增正文阅读。"
+  },
+  "cost": {
+    "source_extra_calls": 2,
+    "source_windows": 2,
+    "source_paragraph_calls": 0,
+    "source_queries": 0,
+    "novel_truncation_recovery_calls": 0,
+    "repeat_source_calls": 0,
+    "novel_paragraphs": 116,
+    "novel_characters": 6460,
+    "novel_han_characters": 5362,
+    "metadata_only_checks": 2,
+    "documentation_recovery_calls": 1,
+    "additional_model_calls_by_this_task": 0,
+    "tool_output_token_estimate_for_source_reads": 5472,
+    "model_total_token_usage": null,
+    "usage_limitation": "终态模型用量由宿主turn.completed记录；本任务仅读stdout首行，无法取得终态用量，5472只是工具报告的原文输出token估计，不是账单或本次模型总用量。"
+  },
+  "constraints": {
+    "only_current_job_new_outputs": true,
+    "existing_file_overwritten": false,
+    "host_files_modified": false,
+    "baseline_or_formal_tables_or_patches_or_receipts_or_gates_or_locked_artifacts_modified": false,
+    "general_research_database_modified": false,
+    "db_connections_read_only": true,
+    "english_novel_or_platform_or_naming_precedent_read": false,
+    "english_translation_or_naming_generated": false,
+    "production_or_tp5_resumed": false,
+    "config_modified": false,
+    "persistent_script_service_mailbox_automation_created": false,
+    "delegation_or_auxiliary_prompt": false,
+    "api_key_used_or_created": false,
+    "purchase_or_reset_coupon": false,
+    "publication_upload_push": false,
+    "canonical_or_shared_progress_written": false
+  },
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b019-additions-sol-20261003/job-01/additions-check.md",
+    "sha256": "036C04E30093BD5B157492F8114D985D1CD407CD1DC21E25466A90FA92C5B650"
+  },
+  "next_action": "本次补核产物冻结后终止，交由现有主任务受控整理；不自动接续、合并或扩展范围。"
+}

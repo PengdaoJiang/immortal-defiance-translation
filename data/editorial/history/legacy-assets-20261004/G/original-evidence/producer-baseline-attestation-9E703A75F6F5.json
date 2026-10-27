@@ -1,0 +1,19 @@
+{
+  "source": "build/cli-construction/legacy-assets-G-consumer-compat-20261004-a/job-01/stdout.jsonl",
+  "sha256": "9E6D36E66394719F2C01326CC2E1987CA8FC431B6117450E6A58A0B13A5FD2CB",
+  "producer_thread_started": {
+    "type": "thread.started",
+    "thread_id": "01a10475-fe6a-7631-a421-a2630f4dc19d"
+  },
+  "completed_baseline_copy_event": {
+    "type": "item.completed",
+    "item": {
+      "id": "item_43",
+      "type": "command_execution",
+      "command": "\"[local-profile]\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"New-Item -ItemType Directory -Force candidate, candidate\\\\tests | Out-Null; Copy-Item -LiteralPath .\\\\scripts\\\\novel_pipeline.py -Destination candidate\\\\novel_pipeline.py; Copy-Item -LiteralPath .\\\\tests\\\\test_termbase.py -Destination candidate\\\\tests\\\\test_termbase.py; Get-FileHash -Algorithm SHA256 candidate\\\\novel_pipeline.py; Get-FileHash -Algorithm SHA256 candidate\\\\tests\\\\test_termbase.py\"",
+      "aggregated_output": "\r\nAlgorithm       Hash                                                                   Path\r\n---------       ----                                                                   ----\r\nSHA256          8A68D1C1BB4BFCB54CCF26177B80B47204363550564B6B3BF4053045AA5C6951       [historical staging path omitted]…\r\nSHA256          D95600076A6366A5EBF145EFACE154E28034F119D04AE7372AB6DDF4B531951C       [historical staging path omitted]…\r\n\r\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  }
+}

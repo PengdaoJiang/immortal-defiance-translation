@@ -9,10 +9,6 @@
     "source_unit_id",
     "source_critical_sha256",
     "status",
-    "producer_receipt_id",
-    "review_receipt_id",
-    "adjudication_receipt_id",
-    "dossier_path",
     "segments"
   ],
   "properties": {
@@ -22,10 +18,6 @@
     "status": {
       "enum": ["pilot-draft", "draft", "review", "approved", "stale"]
     },
-    "producer_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
-    "review_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
-    "adjudication_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
-    "dossier_path": { "$ref": "#/$defs/nullableDossierPath" },
     "chapter_title_en": { "type": "string" },
     "notes": { "type": "string" },
     "segments": {
@@ -50,35 +42,5 @@
         }
       }
     }
-  },
-  "$defs": {
-    "nullableReceiptId": {
-      "anyOf": [
-        { "type": "null" },
-        { "type": "string", "pattern": "^RCP-[0-9]{8}-[0-9]{4}$" }
-      ]
-    },
-    "nullableDossierPath": {
-      "anyOf": [
-        { "type": "null" },
-        { "type": "string", "pattern": "^(?:data|docs)/.+" }
-      ]
-    }
-  },
-  "allOf": [
-    {
-      "if": {
-        "properties": { "status": { "const": "approved" } },
-        "required": ["status"]
-      },
-      "then": {
-        "properties": {
-          "producer_receipt_id": { "type": "string", "minLength": 1 },
-          "review_receipt_id": { "type": "string", "minLength": 1 },
-          "adjudication_receipt_id": { "type": "string", "minLength": 1 },
-          "dossier_path": { "type": "string", "minLength": 1 }
-        }
-      }
-    }
-  ]
+  }
 }

@@ -1,0 +1,113 @@
+{
+  "artifact_type": "m1-local-patch-candidate-diff",
+  "schema_version": 1,
+  "status": "candidate-unaccepted",
+  "producer_task_id": "01a11081-55b4-7210-8c5e-21d6c1b70d6f",
+  "identity_source": "job stdout.jsonl first event: thread.started",
+  "authority": {
+    "path": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261006/adjudication.md",
+    "sha256": "5C27E552531DDA8797A605160365F250E365824C07BC2BA44ACB7EC0306E57A6"
+  },
+  "baseline": {
+    "path": "仙逆.txt",
+    "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+  },
+  "current_critical_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+  "candidate_projection_critical_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+  "record_contract": "Each patch_candidates entry uses the standard patch-ledger field set. IDs are proposals, recheck uniqueness at formal merge. Keep status proposed until independent M1 P/C/A acceptance.",
+  "patch_candidates": [
+    {
+      "patch_id": "PATCH-M1-M3-0079-L17889",
+      "issue_id": "ISSUE-M1-M3-0079-L17889",
+      "status": "proposed",
+      "kind": "replace_text",
+      "source_line": 17889,
+      "expected": "化身中期",
+      "replacement": "化神中期",
+      "expected_occurrences": 1,
+      "reason": "仅按锁定裁定校正此处一字；同段“成功化神”与修为回落为该处证据。"
+    },
+    {
+      "patch_id": "PATCH-M1-M3-0079-L9017",
+      "issue_id": "ISSUE-M1-M3-0079-L9017",
+      "status": "proposed",
+      "kind": "replace_text",
+      "source_line": 9017,
+      "expected": "化身后期",
+      "replacement": "化神后期",
+      "expected_occurrences": 1,
+      "reason": "仅按锁定裁定校正此处一字；保留六欲魔君对孟驼子的观察和“距离婴变显然只差一步”的当地判断。"
+    },
+    {
+      "patch_id": "PATCH-M1-M3-0079-L18517",
+      "issue_id": "ISSUE-M1-M3-0079-L18517",
+      "status": "proposed",
+      "kind": "replace_text",
+      "source_line": 18517,
+      "expected": "婴便期",
+      "replacement": "婴变期",
+      "expected_occurrences": 1,
+      "reason": "仅按锁定裁定校正此处一字；同段前文已写婴变期修士。"
+    }
+  ],
+  "affected_anchors": [
+    {
+      "paragraph_id": "SU-000289-P0026",
+      "source_unit_id": "SU-000289",
+      "baseline_line": 17889,
+      "before_paragraph_sha256": "D0ECFCC08FED319C9A11304FC45F995162A33595DDCE72AC31942085104075AA",
+      "candidate_paragraph_sha256": "47D38C1331E4AEA8270CE6CFA380B82B307ABA2E9B260364862FF3947FD8A9E9",
+      "before_scope_sha256": "9B05BC67B73F501942D37E76D8634F9B5E33C33057749E7DEED371641BE74A16",
+      "candidate_scope_sha256": "FF2B5889E54B2810906D519E8C9819F068E040411508C75248DE1AEC6B1602F7",
+      "batch_id": "M1-V04-09"
+    },
+    {
+      "paragraph_id": "SU-000169-P0097",
+      "source_unit_id": "SU-000169",
+      "baseline_line": 9017,
+      "before_paragraph_sha256": "AF675827719C75B0D156C485599B9631092ED0A73485E05243DAB36B13277AB0",
+      "candidate_paragraph_sha256": "9C9CE616BE25EFCCFA9988B34978580A343634AC86B8263A141B79270A2E1C97",
+      "before_scope_sha256": "EF7EF061AA5962412124EB02106E502B06D987EF5821CC8D18FE8A369FEFB588",
+      "candidate_scope_sha256": "1EB4A3664FFA5AC3C5D724C5342BF002065B30923CB826E3352BCE0662AD6F61",
+      "batch_id": "M1-V03-04"
+    },
+    {
+      "paragraph_id": "SU-000298-P0025",
+      "source_unit_id": "SU-000298",
+      "baseline_line": 18517,
+      "before_paragraph_sha256": "13CA997B02CC33B638711045FA636607316D8E225B37E8E97AF146498EE55A92",
+      "candidate_paragraph_sha256": "672767274F1C9F38B9A1D11322E2CA2D86E9D97F335ADA283E064FEDA1157354",
+      "before_scope_sha256": "FCABD3BD2BBE194D4311A9E669A85294815591D825A068D302926DB96466A3C4",
+      "candidate_scope_sha256": "044814F5DAA5B01170A218E9A7E752C58BD3DB14C843C371E8F93D11AF1174EA",
+      "batch_id": "M1-V04-10"
+    }
+  ],
+  "issue_and_scope_proposals": [
+    {
+      "issue_id": "ISSUE-M1-M3-0079-L17889",
+      "category_proposal": "wrong-character",
+      "source_location": "17889",
+      "scope_id": "SU-000289",
+      "relation_proposal": "repair-applied after M1 acceptance"
+    },
+    {
+      "issue_id": "ISSUE-M1-M3-0079-L9017",
+      "category_proposal": "wrong-character",
+      "source_location": "9017",
+      "scope_id": "SU-000169",
+      "relation_proposal": "repair-applied after M1 acceptance"
+    },
+    {
+      "issue_id": "ISSUE-M1-M3-0079-L18517",
+      "category_proposal": "wrong-character",
+      "source_location": "18517",
+      "scope_id": "SU-000298",
+      "relation_proposal": "repair-applied after M1 acceptance"
+    }
+  ],
+  "limits": [
+    "Only the three adjudicated single-character spans are proposed.",
+    "No 鼎期, 突破结期, or 十四层 edits.",
+    "No global replace; no baseline text or formal patch write."
+  ]
+}

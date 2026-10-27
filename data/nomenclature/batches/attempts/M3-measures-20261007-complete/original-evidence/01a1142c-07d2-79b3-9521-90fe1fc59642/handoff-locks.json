@@ -1,0 +1,116 @@
+{
+  "artifact_status": "locked-draft-for-parent-integration",
+  "acceptance": "not accepted; this is internal P reading material, not independent C/A review or formal acceptance",
+  "identity": {
+    "thread_id": "01a1142c-07d2-79b3-9521-90fe1fc59642",
+    "task_id": null,
+    "evidence": "The first host-maintained stdout.jsonl record with type=thread.started contains this thread_id and no task_id field. No owner or inherited task ID was used."
+  },
+  "task": {
+    "assignment": "Luna/max four-way length continuation, segment 3",
+    "job_directory": "build/cli-construction/m3-lengths-four-way-resume-20261007-k/job-03",
+    "scope": {
+      "paragraph_id_interval_inclusive": [
+        "SU-001085-P0022",
+        "SU-001534-P0039"
+      ],
+      "candidate_definition": "Paragraphs in the fixed D758 paragraphs.jsonl snapshot matching at least one of the four locked li/zhang/chi/cun numeral patterns.",
+      "candidate_paragraphs_before_prior_exclusion": 1057,
+      "prior_read_exclusion": "SU-001321-P0039",
+      "new_unique_paragraphs_read": 1056,
+      "completed": 1056,
+      "remaining_in_assigned_scope": 0,
+      "paragraph_membership_by_family_with_overlap": {
+        "li": 96,
+        "zhang": 903,
+        "chi": 27,
+        "cun": 42
+      },
+      "natural_reading_batches": 27,
+      "batch_sizes": "26 batches of 40 paragraphs, followed by 16 paragraphs"
+    },
+    "deterministic_coverage": {
+      "use_map_rows": 1094,
+      "unique_paragraph_ids": 1056,
+      "missing_candidate_ids": 0,
+      "unexpected_paragraph_ids": 0,
+      "prior_read_exclusion_present_in_map": false
+    }
+  },
+  "input_locks": [
+    {
+      "path": "data/cli-construction/m3-lengths-four-way-common-20261007.txt",
+      "sha256": "9706566B80A6F40BB6B606B56E4F1668FB1E06FE503A21860D0128A9EC07220A"
+    },
+    {
+      "path": "build/cli-construction/root-m3-read-source-20261007-a/build/manifests/paragraphs.jsonl",
+      "sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB"
+    },
+    {
+      "path": "build/cli-construction/root-m3-read-source-20261007-a/build/manifests/source-units.jsonl",
+      "sha256": "8DCBAE75A03321343D21F290B8DA3E9B5262866D620DCB47FC9A3C8D095E9E20"
+    },
+    {
+      "path": "build/cli-construction/m3-measures-uses-resume-20261007-c/job-02/use-review.md",
+      "sha256": "231CF702C5F7D39D427BA5439748D4FA730EFCCD304213AA01300DAE9811C536"
+    },
+    {
+      "path": "build/cli-construction/m3-measures-uses-resume-20261007-c/job-02/use-map.jsonl",
+      "sha256": "05F3638FDA11706FE319D8862D429B2F4BEF4282DF09DEB4A1FB921FCC6712A7",
+      "rows": 546,
+      "unique_paragraph_ids": 540,
+      "inherited_id_min_max": [
+        "SU-000004-P0028",
+        "SU-000250-P0041"
+      ],
+      "ownership_note": "Inherited reading/context only; none of these IDs is claimed as newly read in this job."
+    },
+    {
+      "path": "build/cli-construction/m3-measures-time-naming-20261006-h/job-01/naming.md",
+      "sha256": "065966DB3D81B9AC1E091ABD1F4EB8F7491E61E6B3720624C3F41DF82C07AF9C"
+    },
+    {
+      "path": "build/cli-construction/m3-measures-time-naming-20261006-h/job-01/use-review.md",
+      "sha256": "BBDAC14E96150718A749868B6211FB03A7E763ABB8F7A72528731157C797C19D"
+    },
+    {
+      "path": "build/cli-construction/m3-measures-time-naming-20261006-h/job-01/handoff-locks.json",
+      "sha256": "436D654CD26298FA09E3F7A86CF4A46F11F9E872086E2F98D1A53F95E3DB446F"
+    }
+  ],
+  "outputs": {
+    "use-review.md": {
+      "sha256": "5602476F7B0DC6D966FECF4A74DA69EB76553B095141EE27A4C184F12E5E946A",
+      "bytes": 28527,
+      "lines": 186
+    },
+    "use-map.jsonl": {
+      "sha256": "5FCEE5CB57F3D20908609D8512E7F0674D4D62E1615449483128DC598ABC8EB8",
+      "bytes": 301706,
+      "lines": 1094
+    }
+  },
+  "bounded_local_review": [
+    {
+      "issue": "Same seven-color chariot described at different sizes",
+      "checked_scope": "D758 snapshot SU-001258-P0039-P0045; targeted searches in SU-001259 for 射神车/战车/长矛/利刺; SU-001260-P0050-P0055.",
+      "observed": "SU-001258-P0042 gives several hundred zhang; SU-001260-P0055 gives one hundred zhang for the seven-color chariot. No size-change explanation was found in the checked scope, and the targeted terms did not occur in SU-001259.",
+      "limit": "Unresolved whether this reflects differing descriptive precision, an unobserved state change, or source inconsistency. Both local statements are preserved without Chinese correction; the complete P should adjudicate the reading."
+    },
+    {
+      "issue": "SU-001521 title contains ordinary locative 里",
+      "checked_scope": "Locked source-unit metadata title plus the assigned candidate paragraphs in SU-001521: P0002, P0004, P0006, P0012, P0013, P0033, P0039, P0044, P0046, P0049.",
+      "observed": "Title is 弓，就在这里. The assigned paragraphs concern arrow, formation-gap, and retreat distances; no concrete semantic contradiction with the ordinary deictic title was found.",
+      "limit": "The title's 里 remains excluded from length mapping. No unassigned paragraphs were reread for this historical exclusion."
+    }
+  ],
+  "unfinished_or_deferred": [
+    "No work remains within this segment's assigned reading scope.",
+    "Parent task integration, cross-segment reconciliation, independent counter-review/adjudication, and any formal acceptance remain outside this helper handoff."
+  ],
+  "constraints_observed": [
+    "Only this job's use-review.md, use-map.jsonl, and handoff-locks.json are authored here.",
+    "The immutable source baseline was not edited. No existing English edition, derivative glossary, or platform catalog was used.",
+    "No formal task receipt, subject, or acceptance claim was created."
+  ]
+}

@@ -1,0 +1,792 @@
+{
+  "batch_id": "B017",
+  "task_id": "01a0fe83-381e-7db1-94aa-f1c154baf7a9",
+  "task_id_identity_source": {
+    "path": "./build/translation-preparation/tp3-cli-b016-b017-20261003/job-02/stdout.jsonl",
+    "method": "read-only first line, thread.started event",
+    "line": "{\"type\":\"thread.started\",\"thread_id\":\"01a0fe83-381e-7db1-94aa-f1c154baf7a9\"}"
+  },
+  "requested_model": {
+    "model": "Luna",
+    "effort": "max",
+    "requested_by": "user instruction",
+    "server_side_independently_verified": false
+  },
+  "started_at": "2026-10-03T05:26:47+08:00",
+  "started_at_basis": "prompt.txt and request.json host-maintained artifact modification time; stdout.jsonl thread.started line has no timestamp, so this is an observed start marker, not an exact event time",
+  "completed_at": "2026-10-03T06:12:46+08:00",
+  "timezone": "Asia/Shanghai (UTC+08:00)",
+  "inputs": {
+    "project_agents": {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "tp3_reading_instructions": {
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    "tp3_criteria": {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "normal_resource_entrypoints": {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    "execution_adjustment_current": {
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C8C4ACF531D4CFD3347A9DC5663D2CAE55C3FBDA308522E89455B9DC7E784635"
+    },
+    "scope_file": {
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "reader": {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    "chinese_critical_snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    }
+  },
+  "execution_adjustment_hash_history": {
+    "initial_observed_sha256": "DF51C84DF93D5080829A60165C9D8B70E15B0C9E098A38B5884D8112DB582327",
+    "current_sha256": "C8C4ACF531D4CFD3347A9DC5663D2CAE55C3FBDA308522E89455B9DC7E784635",
+    "handling": "file hash changed during this call; current full file was reread before completing. The appended dispatch guidance did not change this bounded B017 assignment."
+  },
+  "scope": {
+    "scope_file_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_snapshot_sha256_declared": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "first_anchor": "SU-000513-P0001",
+    "last_anchor": "SU-000544-P0059",
+    "units": 32,
+    "paragraphs": 1957,
+    "body_characters": 102470,
+    "primary_windows": [
+      {
+        "unit_id": "SU-000513",
+        "source_count": 1,
+        "paragraph_count": 52,
+        "body_character_count": 3164,
+        "first_anchor": "SU-000513-P0001",
+        "last_anchor": "SU-000513-P0052",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 513 513"
+      },
+      {
+        "unit_id": "SU-000514",
+        "source_count": 1,
+        "paragraph_count": 62,
+        "body_character_count": 3190,
+        "first_anchor": "SU-000514-P0001",
+        "last_anchor": "SU-000514-P0062",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 514 514"
+      },
+      {
+        "unit_id": "SU-000515",
+        "source_count": 1,
+        "paragraph_count": 56,
+        "body_character_count": 3168,
+        "first_anchor": "SU-000515-P0001",
+        "last_anchor": "SU-000515-P0056",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 515 515"
+      },
+      {
+        "unit_id": "SU-000516",
+        "source_count": 1,
+        "paragraph_count": 58,
+        "body_character_count": 3158,
+        "first_anchor": "SU-000516-P0001",
+        "last_anchor": "SU-000516-P0058",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 516 516"
+      },
+      {
+        "unit_id": "SU-000517",
+        "source_count": 1,
+        "paragraph_count": 65,
+        "body_character_count": 3301,
+        "first_anchor": "SU-000517-P0001",
+        "last_anchor": "SU-000517-P0065",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 517 517"
+      },
+      {
+        "unit_id": "SU-000518",
+        "source_count": 1,
+        "paragraph_count": 64,
+        "body_character_count": 3195,
+        "first_anchor": "SU-000518-P0001",
+        "last_anchor": "SU-000518-P0064",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 518 518"
+      },
+      {
+        "unit_id": "SU-000519",
+        "source_count": 1,
+        "paragraph_count": 73,
+        "body_character_count": 3244,
+        "first_anchor": "SU-000519-P0001",
+        "last_anchor": "SU-000519-P0073",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 519 519"
+      },
+      {
+        "unit_id": "SU-000520",
+        "source_count": 1,
+        "paragraph_count": 59,
+        "body_character_count": 3057,
+        "first_anchor": "SU-000520-P0001",
+        "last_anchor": "SU-000520-P0059",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 520 520"
+      },
+      {
+        "unit_id": "SU-000521",
+        "source_count": 1,
+        "paragraph_count": 60,
+        "body_character_count": 3179,
+        "first_anchor": "SU-000521-P0001",
+        "last_anchor": "SU-000521-P0060",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 521 521"
+      },
+      {
+        "unit_id": "SU-000522",
+        "source_count": 1,
+        "paragraph_count": 66,
+        "body_character_count": 3174,
+        "first_anchor": "SU-000522-P0001",
+        "last_anchor": "SU-000522-P0066",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 522 522"
+      },
+      {
+        "unit_id": "SU-000523",
+        "source_count": 1,
+        "paragraph_count": 61,
+        "body_character_count": 3338,
+        "first_anchor": "SU-000523-P0001",
+        "last_anchor": "SU-000523-P0061",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 523 523"
+      },
+      {
+        "unit_id": "SU-000524",
+        "source_count": 1,
+        "paragraph_count": 64,
+        "body_character_count": 3137,
+        "first_anchor": "SU-000524-P0001",
+        "last_anchor": "SU-000524-P0064",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 524 524"
+      },
+      {
+        "unit_id": "SU-000525",
+        "source_count": 1,
+        "paragraph_count": 59,
+        "body_character_count": 3246,
+        "first_anchor": "SU-000525-P0001",
+        "last_anchor": "SU-000525-P0059",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 525 525"
+      },
+      {
+        "unit_id": "SU-000526",
+        "source_count": 1,
+        "paragraph_count": 60,
+        "body_character_count": 3185,
+        "first_anchor": "SU-000526-P0001",
+        "last_anchor": "SU-000526-P0060",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 526 526"
+      },
+      {
+        "unit_id": "SU-000527",
+        "source_count": 1,
+        "paragraph_count": 61,
+        "body_character_count": 3229,
+        "first_anchor": "SU-000527-P0001",
+        "last_anchor": "SU-000527-P0061",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 527 527"
+      },
+      {
+        "unit_id": "SU-000528",
+        "source_count": 1,
+        "paragraph_count": 60,
+        "body_character_count": 3228,
+        "first_anchor": "SU-000528-P0001",
+        "last_anchor": "SU-000528-P0060",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 528 528"
+      },
+      {
+        "unit_id": "SU-000529",
+        "source_count": 1,
+        "paragraph_count": 61,
+        "body_character_count": 3258,
+        "first_anchor": "SU-000529-P0001",
+        "last_anchor": "SU-000529-P0061",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 529 529"
+      },
+      {
+        "unit_id": "SU-000530",
+        "source_count": 1,
+        "paragraph_count": 59,
+        "body_character_count": 3188,
+        "first_anchor": "SU-000530-P0001",
+        "last_anchor": "SU-000530-P0059",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 530 530"
+      },
+      {
+        "unit_id": "SU-000531",
+        "source_count": 1,
+        "paragraph_count": 66,
+        "body_character_count": 3235,
+        "first_anchor": "SU-000531-P0001",
+        "last_anchor": "SU-000531-P0066",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 531 531"
+      },
+      {
+        "unit_id": "SU-000532",
+        "source_count": 1,
+        "paragraph_count": 59,
+        "body_character_count": 3139,
+        "first_anchor": "SU-000532-P0001",
+        "last_anchor": "SU-000532-P0059",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 532 532"
+      },
+      {
+        "unit_id": "SU-000533",
+        "source_count": 1,
+        "paragraph_count": 57,
+        "body_character_count": 3353,
+        "first_anchor": "SU-000533-P0001",
+        "last_anchor": "SU-000533-P0057",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 533 533"
+      },
+      {
+        "unit_id": "SU-000534",
+        "source_count": 1,
+        "paragraph_count": 60,
+        "body_character_count": 3163,
+        "first_anchor": "SU-000534-P0001",
+        "last_anchor": "SU-000534-P0060",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 534 534"
+      },
+      {
+        "unit_id": "SU-000535",
+        "source_count": 1,
+        "paragraph_count": 72,
+        "body_character_count": 3406,
+        "first_anchor": "SU-000535-P0001",
+        "last_anchor": "SU-000535-P0072",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 535 535"
+      },
+      {
+        "unit_id": "SU-000536",
+        "source_count": 1,
+        "paragraph_count": 60,
+        "body_character_count": 3134,
+        "first_anchor": "SU-000536-P0001",
+        "last_anchor": "SU-000536-P0060",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 536 536"
+      },
+      {
+        "unit_id": "SU-000537",
+        "source_count": 1,
+        "paragraph_count": 64,
+        "body_character_count": 3182,
+        "first_anchor": "SU-000537-P0001",
+        "last_anchor": "SU-000537-P0064",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 537 537"
+      },
+      {
+        "unit_id": "SU-000538",
+        "source_count": 1,
+        "paragraph_count": 60,
+        "body_character_count": 3126,
+        "first_anchor": "SU-000538-P0001",
+        "last_anchor": "SU-000538-P0060",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 538 538"
+      },
+      {
+        "unit_id": "SU-000539",
+        "source_count": 1,
+        "paragraph_count": 59,
+        "body_character_count": 3175,
+        "first_anchor": "SU-000539-P0001",
+        "last_anchor": "SU-000539-P0059",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 539 539"
+      },
+      {
+        "unit_id": "SU-000540",
+        "source_count": 1,
+        "paragraph_count": 56,
+        "body_character_count": 3170,
+        "first_anchor": "SU-000540-P0001",
+        "last_anchor": "SU-000540-P0056",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 540 540"
+      },
+      {
+        "unit_id": "SU-000541",
+        "source_count": 1,
+        "paragraph_count": 55,
+        "body_character_count": 3120,
+        "first_anchor": "SU-000541-P0001",
+        "last_anchor": "SU-000541-P0055",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 541 541"
+      },
+      {
+        "unit_id": "SU-000542",
+        "source_count": 1,
+        "paragraph_count": 62,
+        "body_character_count": 3291,
+        "first_anchor": "SU-000542-P0001",
+        "last_anchor": "SU-000542-P0062",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 542 542"
+      },
+      {
+        "unit_id": "SU-000543",
+        "source_count": 1,
+        "paragraph_count": 68,
+        "body_character_count": 3221,
+        "first_anchor": "SU-000543-P0001",
+        "last_anchor": "SU-000543-P0068",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 543 543"
+      },
+      {
+        "unit_id": "SU-000544",
+        "source_count": 1,
+        "paragraph_count": 59,
+        "body_character_count": 3116,
+        "first_anchor": "SU-000544-P0001",
+        "last_anchor": "SU-000544-P0059",
+        "display_complete": true,
+        "truncated": false,
+        "reader_call": "--window 544 544"
+      }
+    ],
+    "primary_window_totals": {
+      "window_count": 32,
+      "units": 32,
+      "paragraphs": 1957,
+      "body_characters": 102470,
+      "all_fully_displayed_and_read": true
+    }
+  },
+  "reader_activity": {
+    "reader_invocation": "& [historical staging]/nlp-py313/Scripts/python.exe -B -X utf8 ./scripts/research/translation-preparation/source_read.py",
+    "prepare_or_database_cache_write": false,
+    "successful_fixed_scope_windows": 32,
+    "window_attempts_not_counted_as_read": [
+      {
+        "requested_window": "514 514",
+        "outcome": "failed before reader launch because initial working-directory spelling was invalid",
+        "body_displayed": false,
+        "recovery": "rerun in correct job directory; the entire SU-000514 window then displayed and was read"
+      }
+    ],
+    "display_truncation": {
+      "primary_windows": "none",
+      "recovery_needed_for_primary_text": false,
+      "initial_叱虎_query_hit_id_list": "truncated; recovered with exact queries and paragraph reads recorded below"
+    },
+    "additional_complete_windows": [
+      {
+        "window": "546 546",
+        "source_count": 1,
+        "paragraph_count": 53,
+        "body_character_count": 3124,
+        "first_anchor": "SU-000546-P0001",
+        "last_anchor": "SU-000546-P0053",
+        "fully_displayed_and_read": true
+      }
+    ],
+    "direct_paragraph_reads": {
+      "fixed_scope_freeze_crosscheck_count": 45,
+      "fixed_scope_freeze_crosscheck_ids": [
+        "SU-000520-P0035",
+        "SU-000520-P0036",
+        "SU-000520-P0037",
+        "SU-000520-P0038",
+        "SU-000524-P0006",
+        "SU-000524-P0012",
+        "SU-000525-P0049",
+        "SU-000525-P0053",
+        "SU-000525-P0056",
+        "SU-000526-P0051",
+        "SU-000527-P0057",
+        "SU-000532-P0005",
+        "SU-000532-P0006",
+        "SU-000532-P0007",
+        "SU-000532-P0008",
+        "SU-000532-P0009",
+        "SU-000532-P0011",
+        "SU-000533-P0043",
+        "SU-000533-P0044",
+        "SU-000533-P0045",
+        "SU-000534-P0023",
+        "SU-000534-P0024",
+        "SU-000534-P0029",
+        "SU-000534-P0053",
+        "SU-000534-P0054",
+        "SU-000534-P0055",
+        "SU-000534-P0056",
+        "SU-000534-P0057",
+        "SU-000534-P0060",
+        "SU-000536-P0053",
+        "SU-000537-P0051",
+        "SU-000537-P0053",
+        "SU-000537-P0054",
+        "SU-000537-P0055",
+        "SU-000537-P0056",
+        "SU-000538-P0003",
+        "SU-000538-P0004",
+        "SU-000538-P0005",
+        "SU-000538-P0054",
+        "SU-000538-P0056",
+        "SU-000539-P0027",
+        "SU-000541-P0051",
+        "SU-000541-P0052",
+        "SU-000542-P0004",
+        "SU-000542-P0005"
+      ],
+      "outside_scope_direct_read_count": 11,
+      "outside_scope_direct_read_ids": [
+        "SU-000290-P0037",
+        "SU-000300-P0009",
+        "SU-000972-P0054",
+        "SU-000973-P0001",
+        "SU-000973-P0002",
+        "SU-001139-P0030",
+        "SU-001139-P0031",
+        "SU-001139-P0032",
+        "SU-000601-P0030",
+        "SU-000601-P0031",
+        "SU-000601-P0032"
+      ]
+    },
+    "queries": [
+      {
+        "term": "叱虎",
+        "runs": 2,
+        "hits": 327,
+        "matched_units": 38,
+        "unit_span": "SU-000290..SU-000888",
+        "read_note": "检索噪声含“叱虎咆哮”；已读 SU-000290-P0037、SU-000300-P0009，并以本批全文及精确检索复核名字。"
+      },
+      {
+        "term": "虎咆",
+        "runs": 2,
+        "hits": 117,
+        "matched_units": 24,
+        "unit_span": "SU-000300..SU-001749",
+        "read_note": "宽检索只作发现；相关本批窗口及 SU-000525-P0049/P0053/P0056 已实际阅读。"
+      },
+      {
+        "term": "十三与叱虎",
+        "runs": 1,
+        "hits": 1,
+        "matched_units": 1,
+        "unit_span": "SU-000526",
+        "read_note": "命中 SU-000526-P0051，段落全文实读。"
+      },
+      {
+        "term": "叫做虎咆",
+        "runs": 1,
+        "hits": 3,
+        "matched_units": 1,
+        "unit_span": "SU-000525",
+        "read_note": "命中 SU-000525-P0049/P0053/P0056，三段全文实读。"
+      },
+      {
+        "term": "十崩战意",
+        "runs": 1,
+        "hits": 3,
+        "matched_units": 1,
+        "unit_span": "SU-000527",
+        "read_note": "本批窗口全文已读；关键锚点 SU-000527-P0057 复读。"
+      },
+      {
+        "term": "尊兽之路",
+        "runs": 1,
+        "hits": 1,
+        "matched_units": 1,
+        "unit_span": "SU-000538",
+        "read_note": "命中在固定范围全文内；SU-000538-P0054/P0056 复读。"
+      },
+      {
+        "term": "吾为青霖",
+        "runs": 2,
+        "hits": 2,
+        "matched_units": 2,
+        "unit_span": "SU-000539, SU-000601",
+        "read_note": "两个命中及 SU-000601-P0030/P0031/P0032 均实读；后处为回忆。"
+      },
+      {
+        "term": "神之始",
+        "runs": 3,
+        "hits": 9,
+        "matched_units": 4,
+        "unit_span": "SU-000516, SU-000972, SU-000973, SU-001139",
+        "read_note": "最近一次完整显示并实读全部9段：SU-000516-P0001/P0002/P0028/P0036/P0039; SU-000972-P0054; SU-000973-P0001/P0002; SU-001139-P0031。"
+      },
+      {
+        "term": "十八道封印",
+        "runs": 1,
+        "hits": 1,
+        "matched_units": 1,
+        "unit_span": "SU-000536",
+        "read_note": "固定范围全文已读；SU-000536-P0053 复读。"
+      },
+      {
+        "term": "十二道封印",
+        "runs": 1,
+        "hits": 1,
+        "matched_units": 1,
+        "unit_span": "SU-000541",
+        "read_note": "固定范围全文已读；SU-000541-P0051 复读。"
+      },
+      {
+        "term": "十崩拳意",
+        "runs": 3,
+        "hits": 24,
+        "matched_units": 9,
+        "unit_span": "SU-000528, SU-000529, SU-000530, SU-000548, SU-000549, SU-000550, SU-000554, SU-000557, SU-000566",
+        "read_note": "最近一次完整显示并实读全部24个命中段：SU-000528-P0012/P0037/P0038/P0048; SU-000529-P0001/P0003/P0004/P0007/P0010/P0033/P0048; SU-000530-P0011; SU-000548-P0124/P0125; SU-000549-P0012/P0046; SU-000550-P0028/P0044; SU-000554-P0015/P0032; SU-000557-P0032/P0033; SU-000566-P0018/P0022。"
+      },
+      {
+        "term": "炼魂宗",
+        "runs": 1,
+        "hits": 272,
+        "matched_units": 70,
+        "unit_span": "SU-000101..SU-001603",
+        "read_note": "宽结果未逐条阅读；不据命中数推断人物、组织或传承关系。"
+      },
+      {
+        "term": "血魂丹",
+        "runs": 2,
+        "hits": 55,
+        "matched_units": 19,
+        "unit_span": "SU-000535..SU-001019",
+        "read_note": "宽结果未逐条阅读；本批相关全文与 SU-000537-P0051/P0053/P0054/P0055/P0056、SU-000538-P0003/P0004/P0005 实读。"
+      },
+      {
+        "term": "仙帝洞府",
+        "runs": 1,
+        "hits": 101,
+        "matched_units": 50,
+        "unit_span": "SU-000530..SU-001160",
+        "read_note": "宽结果未逐条阅读；本轮只记录本批局部猜测，不作全书结论。"
+      },
+      {
+        "term": "九字真言",
+        "runs": 2,
+        "hits": 2,
+        "matched_units": 1,
+        "unit_span": "SU-000514",
+        "read_note": "最近一次完整显示并实读 SU-000514-P0053/P0054；并复读相邻 P0052/P0055。"
+      },
+      {
+        "term": "尊龙之路",
+        "runs": 3,
+        "hits": 8,
+        "matched_units": 5,
+        "unit_span": "SU-000539, SU-000541, SU-000546, SU-000608, SU-000612",
+        "read_note": "最近一次完整显示并实读全部8段：SU-000539-P0034/P0058; SU-000541-P0017/P0030/P0031; SU-000546-P0003; SU-000608-P0018; SU-000612-P0067。"
+      },
+      {
+        "term": "射神车",
+        "runs": 1,
+        "hits": 199,
+        "matched_units": 72,
+        "unit_span": "SU-000291..SU-001615",
+        "read_note": "宽结果未逐条阅读；不据此扩展物史或全书关系。"
+      },
+      {
+        "term": "驱兽圈",
+        "runs": 1,
+        "hits": 87,
+        "matched_units": 37,
+        "unit_span": "SU-000177..SU-000602",
+        "read_note": "宽结果未逐条阅读；只使用本批已实读的明确原句。"
+      }
+    ],
+    "query_run_count": 29,
+    "unique_query_term_count": 18,
+    "complete_query_result_texts_displayed_and_read": {
+      "神之始": [
+        "SU-000516-P0001",
+        "SU-000516-P0002",
+        "SU-000516-P0028",
+        "SU-000516-P0036",
+        "SU-000516-P0039",
+        "SU-000972-P0054",
+        "SU-000973-P0001",
+        "SU-000973-P0002",
+        "SU-001139-P0031"
+      ],
+      "十崩拳意": [
+        "SU-000528-P0012",
+        "SU-000528-P0037",
+        "SU-000528-P0038",
+        "SU-000528-P0048",
+        "SU-000529-P0001",
+        "SU-000529-P0003",
+        "SU-000529-P0004",
+        "SU-000529-P0007",
+        "SU-000529-P0010",
+        "SU-000529-P0033",
+        "SU-000529-P0048",
+        "SU-000530-P0011",
+        "SU-000548-P0124",
+        "SU-000548-P0125",
+        "SU-000549-P0012",
+        "SU-000549-P0046",
+        "SU-000550-P0028",
+        "SU-000550-P0044",
+        "SU-000554-P0015",
+        "SU-000554-P0032",
+        "SU-000557-P0032",
+        "SU-000557-P0033",
+        "SU-000566-P0018",
+        "SU-000566-P0022"
+      ],
+      "尊龙之路": [
+        "SU-000539-P0034",
+        "SU-000539-P0058",
+        "SU-000541-P0017",
+        "SU-000541-P0030",
+        "SU-000541-P0031",
+        "SU-000546-P0003",
+        "SU-000608-P0018",
+        "SU-000612-P0067"
+      ],
+      "九字真言": [
+        "SU-000514-P0053",
+        "SU-000514-P0054"
+      ]
+    },
+    "outside_scope_paragraphs_displayed_in_complete_query_results": {
+      "神之始": [
+        "SU-000972-P0054",
+        "SU-000973-P0001",
+        "SU-000973-P0002",
+        "SU-001139-P0031"
+      ],
+      "十崩拳意": [
+        "SU-000548-P0124",
+        "SU-000548-P0125",
+        "SU-000549-P0012",
+        "SU-000549-P0046",
+        "SU-000550-P0028",
+        "SU-000550-P0044",
+        "SU-000554-P0015",
+        "SU-000554-P0032",
+        "SU-000557-P0032",
+        "SU-000557-P0033",
+        "SU-000566-P0018",
+        "SU-000566-P0022"
+      ],
+      "尊龙之路": [
+        "SU-000546-P0003",
+        "SU-000608-P0018",
+        "SU-000612-P0067"
+      ]
+    },
+    "query_audit_notes": [
+      "宽检索仅按本JSON中列出的实际段落计实读，不把命中数等同阅读数。",
+      "一次汇总脚本将段落ordinal误当全书单位序号过滤，产生的本批零命中假计数已弃用；所有固定范围窗口的实际阅读不受影响。"
+    ]
+  },
+  "candidate_count": 12,
+  "candidate_ids": [
+    "B017-C01",
+    "B017-C02",
+    "B017-C03",
+    "B017-C04",
+    "B017-C05",
+    "B017-C06",
+    "B017-C07",
+    "B017-C08",
+    "B017-C09",
+    "B017-C10",
+    "B017-C11",
+    "B017-C12"
+  ],
+  "report_path": "./build/translation-preparation/tp3-cli-b016-b017-20261003/job-02/production.md",
+  "report_sha256": "B83A1946B4B37126217426D11FF80749310599798C7FDA0774A4AB42BBEAD464",
+  "unresolved_items": [
+    "虎咆/叱虎的指称、别名或文本异写关系",
+    "十八道禁制与十二层封印的对应及试炼条件何时披露",
+    "吾为青霖的声源、身份及声音性质",
+    "神之始与始境是否同义或存在转换关系",
+    "血魂丹真假判断之间有无更高叙述裁定",
+    "十崩战意/十崩拳意是否有意换称",
+    "军规原文“哗军营”是否有异字或特定含义",
+    "炼魂部落与炼魂宗关系",
+    "尊兽之路/尊龙之路是否应统一",
+    "九字真言实际说出的字未显示",
+    "其余宽查询命中未逐条阅读，不能作全书排除结论"
+  ],
+  "limits_and_integrity": {
+    "prescreen_only": true,
+    "independent_self_review_performed": false,
+    "english_novel_or_english_naming_precedent_used": false,
+    "external_cultural_research_performed": false,
+    "formal_acceptance_or_approved_status_assigned": false,
+    "host_files_modified": false,
+    "other_files_created": false
+  }
+}

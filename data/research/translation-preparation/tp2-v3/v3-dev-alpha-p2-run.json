@@ -1,0 +1,559 @@
+{
+  "record_type": "TP v3 phase2 same-consumer Chinese continuation",
+  "actor": {
+    "task_id": "01a0fcf9-e6a1-76d1-bebb-f41847091195",
+    "task_id_source": "实际环境变量 CODEX_THREAD_ID，第二阶段起读和终检一致",
+    "execution_label": "v3-dev-alpha",
+    "model": {
+      "assignment": "Astra / xhigh，继承主任务设置",
+      "source": "主任务原分派消息；本阶段为同一任务续读",
+      "runtime_model_independently_verified": false,
+      "limitation": "无逐调用实际模型标识可独立核查，不将分派信息充当独立验证。"
+    }
+  },
+  "scope": {
+    "language": "Chinese only",
+    "phase": "phase2",
+    "case_order": [
+      "E01",
+      "E02",
+      "E03"
+    ],
+    "E04": "单阶段已结束，本阶段只做p1文件哈希不变核验，未重新读取其正文或做新处理",
+    "preparation_materials_provided": false,
+    "other_TP_materials_read": false,
+    "heldout_windows_read": false,
+    "external_browsing": false,
+    "contact_with_other_tasks": false,
+    "formal_production_or_acceptance": false,
+    "p1_files_modified": false
+  },
+  "timing": {
+    "timezone": "Asia/Shanghai",
+    "access_date": "2026-10-02",
+    "phase_started": "2026-10-02T22:32:48.0616246+08:00",
+    "first_p2_source_read_started": "2026-10-02T22:32:48.0935509+08:00",
+    "last_p2_source_read_finished": "2026-10-02T22:36:47.9505610+08:00",
+    "reading_and_memos_completed": "2026-10-02T22:38:12.0243775+08:00",
+    "verification_started": "2026-10-02T22:39:11.5989520+08:00",
+    "verification_finished": "2026-10-02T22:39:11.6514560+08:00"
+  },
+  "instructions": {
+    "already_read_in_p1_not_reread_here": [
+      {
+        "path": "./AGENTS.md",
+        "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+      },
+      {
+        "path": "./docs/research/translation-preparation/paired-consumer-instructions-v3.md",
+        "sha256": "E03543FB7089CD9E8FAEA7D6182D1F6B96E5E7A8726E1118C49E9DE92E2B8CE4"
+      },
+      {
+        "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+        "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+      }
+    ],
+    "continuation_authority": "主任务在本阶段分派消息明确授权同条件续读E01/E02/E03，p1保持冻结；两阶段每案16次额外调用。"
+  },
+  "cases": [
+    {
+      "case": "E01",
+      "own_p1_read": {
+        "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E01-p1.md",
+        "read_started": "2026-10-02T22:32:48.0670376+08:00",
+        "read_finished": "2026-10-02T22:32:48.0840573+08:00",
+        "sha256": "1BADFDADF1A8ADCDF183BABE904E0EBD6B622E62E25799B4A9768A1CDBFE99F4"
+      },
+      "p2_source_read": {
+        "path": ".\\build\\translation-preparation\\paired-v3\\source\\E01-phase2.txt",
+        "read_started": "2026-10-02T22:32:48.0935509+08:00",
+        "read_finished": "2026-10-02T22:32:48.0956767+08:00",
+        "sha256": "59FB376375FC04FB827439987332525372203B3BC06CF93936FEA9EE9042C086"
+      },
+      "source_read_complete": true,
+      "source_units": [
+        "SU-002014"
+      ],
+      "source_characters": 3265,
+      "source_paragraph_count": 63,
+      "source_paragraph_ids": [
+        "SU-002014-P0001",
+        "SU-002014-P0002",
+        "SU-002014-P0003",
+        "SU-002014-P0004",
+        "SU-002014-P0005",
+        "SU-002014-P0006",
+        "SU-002014-P0007",
+        "SU-002014-P0008",
+        "SU-002014-P0009",
+        "SU-002014-P0010",
+        "SU-002014-P0011",
+        "SU-002014-P0012",
+        "SU-002014-P0013",
+        "SU-002014-P0014",
+        "SU-002014-P0015",
+        "SU-002014-P0016",
+        "SU-002014-P0017",
+        "SU-002014-P0018",
+        "SU-002014-P0019",
+        "SU-002014-P0020",
+        "SU-002014-P0021",
+        "SU-002014-P0022",
+        "SU-002014-P0023",
+        "SU-002014-P0024",
+        "SU-002014-P0025",
+        "SU-002014-P0026",
+        "SU-002014-P0027",
+        "SU-002014-P0028",
+        "SU-002014-P0029",
+        "SU-002014-P0030",
+        "SU-002014-P0031",
+        "SU-002014-P0032",
+        "SU-002014-P0033",
+        "SU-002014-P0034",
+        "SU-002014-P0035",
+        "SU-002014-P0036",
+        "SU-002014-P0037",
+        "SU-002014-P0038",
+        "SU-002014-P0039",
+        "SU-002014-P0040",
+        "SU-002014-P0041",
+        "SU-002014-P0042",
+        "SU-002014-P0043",
+        "SU-002014-P0044",
+        "SU-002014-P0045",
+        "SU-002014-P0046",
+        "SU-002014-P0047",
+        "SU-002014-P0048",
+        "SU-002014-P0049",
+        "SU-002014-P0050",
+        "SU-002014-P0051",
+        "SU-002014-P0052",
+        "SU-002014-P0053",
+        "SU-002014-P0054",
+        "SU-002014-P0055",
+        "SU-002014-P0056",
+        "SU-002014-P0057",
+        "SU-002014-P0058",
+        "SU-002014-P0059",
+        "SU-002014-P0060",
+        "SU-002014-P0061",
+        "SU-002014-P0062",
+        "SU-002014-P0063"
+      ],
+      "known_overlap_with_own_p1_extra_reads": [],
+      "read_and_memo_completed": "2026-10-02T22:34:06.3659358+08:00",
+      "elapsed_from_first_case_read_seconds": 78.304,
+      "extra_source_calls": {
+        "p1": 0,
+        "p2": 0,
+        "total": 0,
+        "budget_total": 16
+      },
+      "extra_full_units_p2": [],
+      "ordinary_chinese_resources_p2": [],
+      "changes": {
+        "retained": [
+          "无引号抒情呼告及平行结构",
+          "睡着的情感表述与箱子比喻不补机制",
+          "人物认识与读者多知的层次"
+        ],
+        "supplemented": [
+          "复现诗句的婉儿呼告及冰冷／闭目变奏",
+          "宋致与李慕婉残魂融合的披露过程",
+          "古皇称形与玉简所见"
+        ],
+        "actual_prior_choice_rewrite": "无；新信息和新场景处理不倒灌先前段落。"
+      },
+      "output": {
+        "case": "E01",
+        "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E01-p2.md",
+        "read_started": "2026-10-02T22:39:11.6194265+08:00",
+        "read_finished": "2026-10-02T22:39:11.6271977+08:00",
+        "han_characters": 565,
+        "body_characters": 661,
+        "sha256": "E4BDF5237D0A06D234C60DBCE8A71187F2DCDD714E9A3E70B434FCC1DB57B2F7"
+      }
+    },
+    {
+      "case": "E02",
+      "own_p1_read": {
+        "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E02-p1.md",
+        "read_started": "2026-10-02T22:34:26.3020836+08:00",
+        "read_finished": "2026-10-02T22:34:26.3169163+08:00",
+        "sha256": "F20BF17E9F9130E56EB3B65CB52B5433D956E1C8B422B45CBD3ADE1253A56EA2"
+      },
+      "p2_source_read": {
+        "path": ".\\build\\translation-preparation\\paired-v3\\source\\E02-phase2.txt",
+        "read_started": "2026-10-02T22:34:26.3257703+08:00",
+        "read_finished": "2026-10-02T22:34:26.3278586+08:00",
+        "sha256": "083DEF8BEDEC2D094A47C9DE600D2E5451D04640EDDD5A71A64C4A99ECD62CF2"
+      },
+      "source_read_complete": true,
+      "source_units": [
+        "SU-002002"
+      ],
+      "source_characters": 3156,
+      "source_paragraph_count": 57,
+      "source_paragraph_ids": [
+        "SU-002002-P0001",
+        "SU-002002-P0002",
+        "SU-002002-P0003",
+        "SU-002002-P0004",
+        "SU-002002-P0005",
+        "SU-002002-P0006",
+        "SU-002002-P0007",
+        "SU-002002-P0008",
+        "SU-002002-P0009",
+        "SU-002002-P0010",
+        "SU-002002-P0011",
+        "SU-002002-P0012",
+        "SU-002002-P0013",
+        "SU-002002-P0014",
+        "SU-002002-P0015",
+        "SU-002002-P0016",
+        "SU-002002-P0017",
+        "SU-002002-P0018",
+        "SU-002002-P0019",
+        "SU-002002-P0020",
+        "SU-002002-P0021",
+        "SU-002002-P0022",
+        "SU-002002-P0023",
+        "SU-002002-P0024",
+        "SU-002002-P0025",
+        "SU-002002-P0026",
+        "SU-002002-P0027",
+        "SU-002002-P0028",
+        "SU-002002-P0029",
+        "SU-002002-P0030",
+        "SU-002002-P0031",
+        "SU-002002-P0032",
+        "SU-002002-P0033",
+        "SU-002002-P0034",
+        "SU-002002-P0035",
+        "SU-002002-P0036",
+        "SU-002002-P0037",
+        "SU-002002-P0038",
+        "SU-002002-P0039",
+        "SU-002002-P0040",
+        "SU-002002-P0041",
+        "SU-002002-P0042",
+        "SU-002002-P0043",
+        "SU-002002-P0044",
+        "SU-002002-P0045",
+        "SU-002002-P0046",
+        "SU-002002-P0047",
+        "SU-002002-P0048",
+        "SU-002002-P0049",
+        "SU-002002-P0050",
+        "SU-002002-P0051",
+        "SU-002002-P0052",
+        "SU-002002-P0053",
+        "SU-002002-P0054",
+        "SU-002002-P0055",
+        "SU-002002-P0056",
+        "SU-002002-P0057"
+      ],
+      "known_overlap_with_own_p1_extra_reads": [],
+      "read_and_memo_completed": "2026-10-02T22:36:47.9198997+08:00",
+      "elapsed_from_first_case_read_seconds": 141.622,
+      "extra_source_calls": {
+        "p1": 0,
+        "p2": 0,
+        "total": 0,
+        "budget_total": 16
+      },
+      "extra_full_units_p2": [],
+      "ordinary_chinese_resources_p2": [],
+      "changes": {
+        "retained": [
+          "先前交战中三族的具体对应",
+          "肉身与修士修为不混为单一尺度",
+          "人物所知与推测的归属"
+        ],
+        "supplemented": [
+          "本段道古、始古、极古三分",
+          "道古／古道称形与不同称位",
+          "铃声对本源、仙族修为与古族之力的不同效果"
+        ],
+        "actual_prior_choice_rewrite": "范围限定：先前三族释义须明确仅用于当时交战，防止把该说明作为跨段通用规则；未推翻早段具体所指。"
+      },
+      "output": {
+        "case": "E02",
+        "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E02-p2.md",
+        "read_started": "2026-10-02T22:39:11.6389356+08:00",
+        "read_finished": "2026-10-02T22:39:11.6394923+08:00",
+        "han_characters": 583,
+        "body_characters": 670,
+        "sha256": "F79CF600D631434757241919BEE5DE36ABADCEF5E15BD2A54AD119DE4EC0DC65"
+      }
+    },
+    {
+      "case": "E03",
+      "own_p1_read": {
+        "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E03-p1.md",
+        "read_started": "2026-10-02T22:36:47.9286176+08:00",
+        "read_finished": "2026-10-02T22:36:47.9455364+08:00",
+        "sha256": "D2AE5CC1C6FD8BC729088663E84681AB72259DA5C0160B9E086699E38E5F36FB"
+      },
+      "p2_source_read": {
+        "path": ".\\build\\translation-preparation\\paired-v3\\source\\E03-phase2.txt",
+        "read_started": "2026-10-02T22:36:47.9488984+08:00",
+        "read_finished": "2026-10-02T22:36:47.9505610+08:00",
+        "sha256": "C573E8E7693F11472A123EC2F1E6A0324B85127A984E9596D121401557ECE71C"
+      },
+      "source_read_complete": true,
+      "source_units": [
+        "SU-000952"
+      ],
+      "source_characters": 3135,
+      "source_paragraph_count": 57,
+      "source_paragraph_ids": [
+        "SU-000952-P0001",
+        "SU-000952-P0002",
+        "SU-000952-P0003",
+        "SU-000952-P0004",
+        "SU-000952-P0005",
+        "SU-000952-P0006",
+        "SU-000952-P0007",
+        "SU-000952-P0008",
+        "SU-000952-P0009",
+        "SU-000952-P0010",
+        "SU-000952-P0011",
+        "SU-000952-P0012",
+        "SU-000952-P0013",
+        "SU-000952-P0014",
+        "SU-000952-P0015",
+        "SU-000952-P0016",
+        "SU-000952-P0017",
+        "SU-000952-P0018",
+        "SU-000952-P0019",
+        "SU-000952-P0020",
+        "SU-000952-P0021",
+        "SU-000952-P0022",
+        "SU-000952-P0023",
+        "SU-000952-P0024",
+        "SU-000952-P0025",
+        "SU-000952-P0026",
+        "SU-000952-P0027",
+        "SU-000952-P0028",
+        "SU-000952-P0029",
+        "SU-000952-P0030",
+        "SU-000952-P0031",
+        "SU-000952-P0032",
+        "SU-000952-P0033",
+        "SU-000952-P0034",
+        "SU-000952-P0035",
+        "SU-000952-P0036",
+        "SU-000952-P0037",
+        "SU-000952-P0038",
+        "SU-000952-P0039",
+        "SU-000952-P0040",
+        "SU-000952-P0041",
+        "SU-000952-P0042",
+        "SU-000952-P0043",
+        "SU-000952-P0044",
+        "SU-000952-P0045",
+        "SU-000952-P0046",
+        "SU-000952-P0047",
+        "SU-000952-P0048",
+        "SU-000952-P0049",
+        "SU-000952-P0050",
+        "SU-000952-P0051",
+        "SU-000952-P0052",
+        "SU-000952-P0053",
+        "SU-000952-P0054",
+        "SU-000952-P0055",
+        "SU-000952-P0056",
+        "SU-000952-P0057"
+      ],
+      "known_overlap_with_own_p1_extra_reads": [
+        "SU-000952-P0030",
+        "SU-000952-P0031",
+        "SU-000952-P0040"
+      ],
+      "read_and_memo_completed": "2026-10-02T22:38:12.0243775+08:00",
+      "elapsed_from_first_case_read_seconds": 84.105,
+      "extra_source_calls": {
+        "p1": 3,
+        "p2": 0,
+        "total": 3,
+        "budget_total": 16
+      },
+      "extra_full_units_p2": [],
+      "ordinary_chinese_resources_p2": [],
+      "changes": {
+        "retained": [
+          "前段人物指称与性别表现分开",
+          "具体保留天气、花色、三息与救花话语",
+          "神通所示实力不取代人物判断归属"
+        ],
+        "supplemented": [
+          "王林的隐语解释与仍有很有可能的致因判断",
+          "新称形一龙子、一星子以及局部字形差异",
+          "唤雨提高搜索密度而不增范围"
+        ],
+        "actual_prior_choice_rewrite": "将先前误作嫌弃的确定性概括改成表面以受嫌弃回应；本段王林解释为借故提醒，仍保留其解释的叙述归属。"
+      },
+      "output": {
+        "case": "E03",
+        "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E03-p2.md",
+        "read_started": "2026-10-02T22:39:11.6491249+08:00",
+        "read_finished": "2026-10-02T22:39:11.6493264+08:00",
+        "han_characters": 601,
+        "body_characters": 692,
+        "sha256": "84C805C4E34B0FC8D787DE40168CF778B966E8D4B9B5251E9DDC0329D465B864"
+      }
+    }
+  ],
+  "source_read_totals": {
+    "p2_provided_full_units": 3,
+    "p2_provided_paragraphs": 177,
+    "p2_provided_characters": 9556,
+    "p2_extra_source_calls": 0,
+    "p2_extra_full_units": 0,
+    "p2_ordinary_chinese_resource_reads": 0,
+    "note": "全部当前包完整显示并逐段阅读，未将先前零散命中算成提前完整读过本包。E03有3段曾在p1尘道三查询中显示。"
+  },
+  "extra_source_accesses": [],
+  "source_and_own_p1_file_reads": [
+    {
+      "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E01-p1.md",
+      "read_started": "2026-10-02T22:32:48.0670376+08:00",
+      "read_finished": "2026-10-02T22:32:48.0840573+08:00",
+      "sha256": "1BADFDADF1A8ADCDF183BABE904E0EBD6B622E62E25799B4A9768A1CDBFE99F4"
+    },
+    {
+      "path": ".\\build\\translation-preparation\\paired-v3\\source\\E01-phase2.txt",
+      "read_started": "2026-10-02T22:32:48.0935509+08:00",
+      "read_finished": "2026-10-02T22:32:48.0956767+08:00",
+      "sha256": "59FB376375FC04FB827439987332525372203B3BC06CF93936FEA9EE9042C086"
+    },
+    {
+      "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E02-p1.md",
+      "read_started": "2026-10-02T22:34:26.3020836+08:00",
+      "read_finished": "2026-10-02T22:34:26.3169163+08:00",
+      "sha256": "F20BF17E9F9130E56EB3B65CB52B5433D956E1C8B422B45CBD3ADE1253A56EA2"
+    },
+    {
+      "path": ".\\build\\translation-preparation\\paired-v3\\source\\E02-phase2.txt",
+      "read_started": "2026-10-02T22:34:26.3257703+08:00",
+      "read_finished": "2026-10-02T22:34:26.3278586+08:00",
+      "sha256": "083DEF8BEDEC2D094A47C9DE600D2E5451D04640EDDD5A71A64C4A99ECD62CF2"
+    },
+    {
+      "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E03-p1.md",
+      "read_started": "2026-10-02T22:36:47.9286176+08:00",
+      "read_finished": "2026-10-02T22:36:47.9455364+08:00",
+      "sha256": "D2AE5CC1C6FD8BC729088663E84681AB72259DA5C0160B9E086699E38E5F36FB"
+    },
+    {
+      "path": ".\\build\\translation-preparation\\paired-v3\\source\\E03-phase2.txt",
+      "read_started": "2026-10-02T22:36:47.9488984+08:00",
+      "read_finished": "2026-10-02T22:36:47.9505610+08:00",
+      "sha256": "C573E8E7693F11472A123EC2F1E6A0324B85127A984E9596D121401557ECE71C"
+    }
+  ],
+  "output_writes": [
+    {
+      "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E01-p2.md",
+      "operation": "create",
+      "completed_observed_at": "2026-10-02T22:34:06.3659358+08:00",
+      "sha256": "E4BDF5237D0A06D234C60DBCE8A71187F2DCDD714E9A3E70B434FCC1DB57B2F7"
+    },
+    {
+      "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E02-p2.md",
+      "operation": "create",
+      "completed_observed_at": "2026-10-02T22:36:06.8922220+08:00",
+      "sha256": "1853512953CF974129BD466C195BC19273D19521AC113185F7BB095980AF2BF2"
+    },
+    {
+      "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E02-p2.md",
+      "operation": "pre-freeze correction",
+      "completed_observed_at": "2026-10-02T22:36:47.9198997+08:00",
+      "sha256": "F79CF600D631434757241919BEE5DE36ABADCEF5E15BD2A54AD119DE4EC0DC65",
+      "reason": "在开始E03前，把本案写作时误写的前半年余安稳经历改成此前一年半的安稳经历，符合本案当前原文。未修改任何p1输出。"
+    },
+    {
+      "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E03-p2.md",
+      "operation": "create",
+      "completed_observed_at": "2026-10-02T22:38:12.0243775+08:00",
+      "sha256": "84C805C4E34B0FC8D787DE40168CF778B966E8D4B9B5251E9DDC0329D465B864"
+    }
+  ],
+  "output_readback": [
+    {
+      "case": "E01",
+      "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E01-p2.md",
+      "read_started": "2026-10-02T22:39:11.6194265+08:00",
+      "read_finished": "2026-10-02T22:39:11.6271977+08:00",
+      "han_characters": 565,
+      "body_characters": 661,
+      "sha256": "E4BDF5237D0A06D234C60DBCE8A71187F2DCDD714E9A3E70B434FCC1DB57B2F7"
+    },
+    {
+      "case": "E02",
+      "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E02-p2.md",
+      "read_started": "2026-10-02T22:39:11.6389356+08:00",
+      "read_finished": "2026-10-02T22:39:11.6394923+08:00",
+      "han_characters": 583,
+      "body_characters": 670,
+      "sha256": "F79CF600D631434757241919BEE5DE36ABADCEF5E15BD2A54AD119DE4EC0DC65"
+    },
+    {
+      "case": "E03",
+      "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E03-p2.md",
+      "read_started": "2026-10-02T22:39:11.6491249+08:00",
+      "read_finished": "2026-10-02T22:39:11.6493264+08:00",
+      "han_characters": 601,
+      "body_characters": 692,
+      "sha256": "84C805C4E34B0FC8D787DE40168CF778B966E8D4B9B5251E9DDC0329D465B864"
+    }
+  ],
+  "frozen_p1_identity_verification": {
+    "time": "2026-10-02T22:39:11.6514560+08:00",
+    "all_match_previous_report": true,
+    "files": [
+      {
+        "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E01-p1.md",
+        "sha256": "1BADFDADF1A8ADCDF183BABE904E0EBD6B622E62E25799B4A9768A1CDBFE99F4",
+        "access": "hash only; no text displayed in this verification"
+      },
+      {
+        "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E02-p1.md",
+        "sha256": "F20BF17E9F9130E56EB3B65CB52B5433D956E1C8B422B45CBD3ADE1253A56EA2",
+        "access": "hash only; no text displayed in this verification"
+      },
+      {
+        "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E03-p1.md",
+        "sha256": "D2AE5CC1C6FD8BC729088663E84681AB72259DA5C0160B9E086699E38E5F36FB",
+        "access": "hash only; no text displayed in this verification"
+      },
+      {
+        "path": ".\\docs\\research\\translation-preparation\\v3-dev-alpha-E04-p1.md",
+        "sha256": "226A801C9673BB2FC66A5DEC9E2AF9670ADE494BC2387C0595E5AEEB002BF90D",
+        "access": "hash only; no text displayed in this verification"
+      },
+      {
+        "path": ".\\build\\translation-preparation\\paired-v3\\v3-dev-alpha-p1-run.json",
+        "sha256": "DB1E99CA531DA3ACBE00394CEB452539DA4A05F893DA81BDB1324DD8BA2B29F8",
+        "access": "hash only; no text displayed in this verification"
+      }
+    ],
+    "method": "仅重新计算既存冻结文件字节哈希；除每案开头明确列出的三个自身p1备忘外，未重新打开其他p1正文或运行记录文本。"
+  },
+  "ordinary_chinese_resources": {
+    "files_read": [],
+    "note": "本阶段未读名称表、中文出处档案或外部文献；不假定正式N0/N1已通过。"
+  },
+  "freeze": {
+    "frozen_at": "2026-10-02T22:39:11.6514560+08:00",
+    "status": "三份p2备忘冻结；四份p1及p1运行记录哈希保持不变",
+    "method": "以记录的SHA256约束，不改变文件权限，不追改p1"
+  },
+  "limitations": [
+    "本轮为中文候选处理备忘，不声称实际英译收益或全书一致性。",
+    "写入动作完成时间由紧随其后的实际系统取时记录；未伪造工具内部写入瞬间或缺失的写前时刻。"
+  ]
+}
+

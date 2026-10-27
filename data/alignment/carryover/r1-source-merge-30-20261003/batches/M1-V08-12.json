@@ -1,0 +1,196 @@
+{
+  "original_chain_receipts_P_C_A": [
+    {
+      "receipt_id": "RCP-20260810-1089",
+      "task_id": "/root/m1_prod_b",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V08-12",
+      "input_sha256": "8908F17BDC60CBEE81CC4EF8BBC395621BEDADD87CF9030F408510B3ABE6D012",
+      "output_path": "data/alignment/batches/M1-V08-12.production.json",
+      "output_sha256": "030581A57CA8C71DA098521224274287227C71E5C79A33A56497F189D11A6972",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:21:02Z",
+      "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+    },
+    {
+      "receipt_id": "RCP-20260810-2089",
+      "task_id": "/root/m1_review_b",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V08-12",
+      "input_sha256": "030581A57CA8C71DA098521224274287227C71E5C79A33A56497F189D11A6972",
+      "output_path": "data/alignment/batches/M1-V08-12.counter-review.json",
+      "output_sha256": "A57CE02C0BD5DDB706A2FEA441062D1B595E3706B0B1A2079DA49E1760C96CEB",
+      "review_of_receipt_id": "RCP-20260810-1089",
+      "context_policy": "isolated-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:48:18Z",
+      "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+    },
+    {
+      "receipt_id": "RCP-20260810-3089",
+      "task_id": "/root/m1_adjud_b",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V08-12",
+      "input_sha256": "A57CE02C0BD5DDB706A2FEA441062D1B595E3706B0B1A2079DA49E1760C96CEB",
+      "output_path": "data/alignment/batches/M1-V08-12.adjudication.json",
+      "output_sha256": "17673A2237724D39F26A6B698616ED22D2EEFB35CC70C42FEBC921DDB6C5527D",
+      "review_of_receipt_id": "RCP-20260810-2089",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-08-09T19:13:02Z",
+      "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+    }
+  ],
+  "original_output_locks_P_C_A": [
+    {
+      "path": "data/alignment/batches/M1-V08-12.production.json",
+      "length": 23898,
+      "sha256": "030581A57CA8C71DA098521224274287227C71E5C79A33A56497F189D11A6972"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-12.counter-review.json",
+      "length": 23283,
+      "sha256": "A57CE02C0BD5DDB706A2FEA441062D1B595E3706B0B1A2079DA49E1760C96CEB"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-12.adjudication.json",
+      "length": 9729,
+      "sha256": "17673A2237724D39F26A6B698616ED22D2EEFB35CC70C42FEBC921DDB6C5527D"
+    }
+  ],
+  "original_subject_sha256": "1971668CFE102B9858272A9D6BDAD8FA6C75941D7F9F646266902F3AC379D6AD",
+  "original_manifest": {
+    "availability": "missing-body-in-locked-producer",
+    "sha256": "8908F17BDC60CBEE81CC4EF8BBC395621BEDADD87CF9030F408510B3ABE6D012",
+    "not_reconstructed_from_today": true
+  },
+  "batch_id": "M1-V08-12",
+  "scope_ids": [
+    "SU-001007",
+    "SU-001008",
+    "SU-001009",
+    "SU-001010",
+    "SU-001011",
+    "SU-001012",
+    "SU-001013",
+    "SU-001014",
+    "SU-001015",
+    "SU-001016",
+    "SU-001017",
+    "SU-001018"
+  ],
+  "manifests": {
+    "actual-formal-prestate": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-12.actual-formal-prestate.json",
+      "canonical_sha256": "1323872CC669247CCF9916B214C4E37F229DD36922FAC58AEE682CEA697D728B"
+    },
+    "candidate-29": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-12.candidate-29.json",
+      "canonical_sha256": "C63455EFFB0FF2877CE52BD1A0DE7CCA2AE58A89F03842E19AEEF76073017F45"
+    },
+    "final-30": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-12.final-30.json",
+      "canonical_sha256": "79D052E200A94F900758CF955D2361CFC50EEFEA462CADFFBDA62D3A5A86EA4D"
+    }
+  },
+  "frozen_29_mapping_lock": {
+    "path": "build/cli-construction/resume-m1-dependency-two-counter-20261003-a/job-02/package/delivery/data/alignment/carryover/r1-source-merge-29-20261003/batches/M1-V08-12.json",
+    "length": 8394,
+    "sha256": "236B5EA21DDB7D64B0EB58E5F403F750035B172319660DB81BB95C81E650361C"
+  },
+  "frozen_29_producer_lock": {
+    "path": "build/cli-construction/resume-m1-dependency-two-counter-20261003-a/job-02/package/delivery/data/alignment/batches/M1-V08-12.r1-source-merge-29-20261003.production.json",
+    "length": 5843,
+    "sha256": "1BF63A3E68C64854FCED7BCB2C67F58C4D9780B918E74CCE620DB97F3E5E18D7"
+  },
+  "frozen_29_producer_task_id": "01a101be-2d5a-7551-8a6d-35d71ad08425",
+  "frozen_29_producer_has_issued_receipt": false,
+  "frozen_29_subject_sha256": "0736C19C8C98FE781752FB3FB0D318128915C61697FBAE36AE0ABECABBB4D3F7",
+  "final_subject_sha256": "0736C19C8C98FE781752FB3FB0D318128915C61697FBAE36AE0ABECABBB4D3F7",
+  "formal_to_final_scope_payload_changes": [
+    {
+      "scope_id": "SU-001008",
+      "fields": {
+        "review_status": {
+          "before": "approved",
+          "after": "unresolvable"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-SIX-Q05"
+        },
+        "notes": {
+          "before": "Verified patches PATCH-GLOBAL-0001.",
+          "after": "原scope札记（历史）：Verified patches PATCH-GLOBAL-0001. 本次承接：ISSUE-M1-R1-SIX-Q05：原句不祥保留；不详是较强拟校方向但负面评价让步读法未排除；杀夺仅取得经过传闻，不证明功效有害；虚空子推测、典籍和传闻分声源，不认证灾祸功效也不无声释成确定未知。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-001009",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "84767A289EA3C5263805BDCB8AF4A888EF6A939DE1377D9EFB0A71097041688F",
+          "after": "70F5EFCC3DA5439503D50D17E16F9A380645FB466E9A458A52EB32E5444C865F"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-SIX-Q06"
+        },
+        "notes": {
+          "before": "Full alignment reading complete; no active unresolved source condition.",
+          "after": "原scope札记（历史）：Full alignment reading complete; no active unresolved source condition. 本次承接：ISSUE-M1-R1-SIX-Q06：仅从气馁校从其内；器内能组成空间短语，但具体瓶／火山连续回指支持其内更强；保比拟，不造真实火山，不全局替换合法气馁。"
+        }
+      }
+    }
+  ],
+  "candidate29_to_final_scope_payload_changes": [],
+  "candidate29_to_final_scope_input_differences": [],
+  "new_two_question_issue_scope_links": [],
+  "six_question_historical_note_edits": [
+    {
+      "issue_id": "ISSUE-M1-R1-SIX-Q05",
+      "scope_id": "SU-001008",
+      "field": "notes",
+      "before": "限SU-001008-P0006；原句不祥保留；不详是较强拟校方向但负面评价让步读法未排除；杀夺仅取得经过传闻，不证明功效有害；虚空子推测、典籍和传闻分声源，不认证灾祸功效也不无声释成确定未知。 仅隔离候选，现行正式表与范围接受状态未改。",
+      "after": "限SU-001008-P0006；原句不祥保留；不详是较强拟校方向但负面评价让步读法未排除；杀夺仅取得经过传闻，不证明功效有害；虚空子推测、典籍和传闻分声源，不认证灾祸功效也不无声释成确定未知。 该提案形成时尚未实施；现行处置以本次锁定补丁、生成文本及收据为准。",
+      "semantic_change": false
+    },
+    {
+      "issue_id": "ISSUE-M1-R1-SIX-Q06",
+      "scope_id": "SU-001009",
+      "field": "notes",
+      "before": "限SU-001009-P0038；仅从气馁校从其内；器内能组成空间短语，但具体瓶／火山连续回指支持其内更强；保比拟，不造真实火山，不全局替换合法气馁。 仅隔离候选，现行正式表与范围接受状态未改。",
+      "after": "限SU-001009-P0038；仅从气馁校从其内；器内能组成空间短语，但具体瓶／火山连续回指支持其内更强；保比拟，不造真实火山，不全局替换合法气馁。 该提案形成时尚未实施；现行处置以本次锁定补丁、生成文本及收据为准。",
+      "semantic_change": false
+    }
+  ],
+  "bounded_authority_groups_inherited": [
+    "r1-20261003-six-source-questions"
+  ],
+  "authority_path": "data/alignment/carryover/r1-source-merge-30-20261003/authority-inheritance.json",
+  "inherited_scope_ids_identical_to_29": [
+    "SU-001007",
+    "SU-001008",
+    "SU-001009",
+    "SU-001010",
+    "SU-001011",
+    "SU-001012",
+    "SU-001013",
+    "SU-001014",
+    "SU-001015",
+    "SU-001016",
+    "SU-001017",
+    "SU-001018"
+  ],
+  "successor_producer_path": "data/alignment/batches/M1-V08-12.r1-source-merge-30-20261003.production.json",
+  "producer_receipt_id_reserved": "RCP-20261003-4089",
+  "supersedes_unissued_29_proposal_only": "data/alignment/batches/M1-V08-12.r1-source-merge-29-20261003.production.json",
+  "final_producer_task_id": null,
+  "no_new_full_scope_reading": true,
+  "formal_acceptance": false
+}

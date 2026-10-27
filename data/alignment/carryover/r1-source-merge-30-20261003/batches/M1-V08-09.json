@@ -1,0 +1,248 @@
+{
+  "original_chain_receipts_P_C_A": [
+    {
+      "receipt_id": "RCP-20260810-1086",
+      "task_id": "/root/m1_prod_b",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V08-09",
+      "input_sha256": "7AD3C554D94076E3BB96A28E6142313B5E4035E4AF0CC32CEA42289564BD9630",
+      "output_path": "data/alignment/batches/M1-V08-09.production.json",
+      "output_sha256": "369C069A0AD7C84BBF7AC74088964EB398A0D15463E41FE912DA1041DE6CCF41",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:21:02Z",
+      "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+    },
+    {
+      "receipt_id": "RCP-20260810-2086",
+      "task_id": "/root/m1_review_b",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V08-09",
+      "input_sha256": "369C069A0AD7C84BBF7AC74088964EB398A0D15463E41FE912DA1041DE6CCF41",
+      "output_path": "data/alignment/batches/M1-V08-09.counter-review.json",
+      "output_sha256": "DF0F7C31BA6B316E4855573B6B9FCA711E8A72F10496AA77A1B7DFCB8509136D",
+      "review_of_receipt_id": "RCP-20260810-1086",
+      "context_policy": "isolated-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:48:18Z",
+      "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+    },
+    {
+      "receipt_id": "RCP-20260810-3086",
+      "task_id": "/root/m1_adjud_b",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V08-09",
+      "input_sha256": "DF0F7C31BA6B316E4855573B6B9FCA711E8A72F10496AA77A1B7DFCB8509136D",
+      "output_path": "data/alignment/batches/M1-V08-09.adjudication.json",
+      "output_sha256": "B41C9D37F98DD1659DA0270E42AE0F7106C3BCCABE57B8B28FB0AF6C2E47B583",
+      "review_of_receipt_id": "RCP-20260810-2086",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-08-09T19:13:02Z",
+      "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+    }
+  ],
+  "original_output_locks_P_C_A": [
+    {
+      "path": "data/alignment/batches/M1-V08-09.production.json",
+      "length": 24452,
+      "sha256": "369C069A0AD7C84BBF7AC74088964EB398A0D15463E41FE912DA1041DE6CCF41"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-09.counter-review.json",
+      "length": 23150,
+      "sha256": "DF0F7C31BA6B316E4855573B6B9FCA711E8A72F10496AA77A1B7DFCB8509136D"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-09.adjudication.json",
+      "length": 10058,
+      "sha256": "B41C9D37F98DD1659DA0270E42AE0F7106C3BCCABE57B8B28FB0AF6C2E47B583"
+    }
+  ],
+  "original_subject_sha256": "4A56B8E987AE3B432F3A2EF912165F40501BA42AADC377086A78BD2FFE1C470C",
+  "original_manifest": {
+    "availability": "missing-body-in-locked-producer",
+    "sha256": "7AD3C554D94076E3BB96A28E6142313B5E4035E4AF0CC32CEA42289564BD9630",
+    "not_reconstructed_from_today": true
+  },
+  "batch_id": "M1-V08-09",
+  "scope_ids": [
+    "SU-000971",
+    "SU-000972",
+    "SU-000973",
+    "SU-000974",
+    "SU-000975",
+    "SU-000976",
+    "SU-000977",
+    "SU-000978",
+    "SU-000979",
+    "SU-000980",
+    "SU-000981",
+    "SU-000982"
+  ],
+  "manifests": {
+    "actual-formal-prestate": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-09.actual-formal-prestate.json",
+      "canonical_sha256": "2071B8A44CFFB2AB6728E70BA57ADF34B579B4CAB12E7B8E7D2E5B7DBA6E26A7"
+    },
+    "candidate-29": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-09.candidate-29.json",
+      "canonical_sha256": "9AA174D5F6D01EBDD4C99D2DD53545CC96ACCF5FA82063AB28EF2E77D19652B8"
+    },
+    "final-30": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-09.final-30.json",
+      "canonical_sha256": "CA3AAD3B9A3664EBA7C44660AA8D0C00357A5CAE8A212EE229372872ED7F7652"
+    }
+  },
+  "frozen_29_mapping_lock": {
+    "path": "build/cli-construction/resume-m1-dependency-two-counter-20261003-a/job-02/package/delivery/data/alignment/carryover/r1-source-merge-29-20261003/batches/M1-V08-09.json",
+    "length": 13845,
+    "sha256": "70142B1602D85CDD6E41C9515EC48729EF8E7AF95368AF316AE0712DDEE9F987"
+  },
+  "frozen_29_producer_lock": {
+    "path": "build/cli-construction/resume-m1-dependency-two-counter-20261003-a/job-02/package/delivery/data/alignment/batches/M1-V08-09.r1-source-merge-29-20261003.production.json",
+    "length": 6445,
+    "sha256": "BB7B36DB32DC82B61AAC247C9A5BA8872151DBAE3767076F7B10254C12ACDD12"
+  },
+  "frozen_29_producer_task_id": "01a101be-2d5a-7551-8a6d-35d71ad08425",
+  "frozen_29_producer_has_issued_receipt": false,
+  "frozen_29_subject_sha256": "44198831177E9FB6E2687BD8179BE05EA1A3F4A3413603215DBC77C98D9DEE03",
+  "final_subject_sha256": "44198831177E9FB6E2687BD8179BE05EA1A3F4A3413603215DBC77C98D9DEE03",
+  "formal_to_final_scope_payload_changes": [
+    {
+      "scope_id": "SU-000971",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "F793B98AF374DB5EFD22A91F05F761183252B1A7ED0D1923F703B546141FE867",
+          "after": "50DE84841C1A5AD49AA5002AE027AEABB075E71BAB6B07C1D66C4EE7CB6BEDC0"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-AZURE-M1-971"
+        },
+        "notes": {
+          "before": "Full alignment reading complete; no active unresolved source condition.",
+          "after": "原scope札记（历史）：Full alignment reading complete; no active unresolved source condition. 本次承接：ISSUE-M1-R1-AZURE-M1-971：只实施对应裁定与精确行补丁，不扩同名或全局替换。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-000974",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "11CCC7D0239F594D9DE98AB1942B1F99B99211AD974B6A91A2B37B27EE2E8DF1",
+          "after": "87998939D64134DD1F4280576CE91DA199A83550956A0F9FBD8BFBB677EF98AE"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-AZURE-M1-974"
+        },
+        "notes": {
+          "before": "Verified patches PATCH-GLOBAL-0100.",
+          "after": "原scope札记（历史）：Verified patches PATCH-GLOBAL-0100. 本次承接：ISSUE-M1-R1-AZURE-M1-974：只实施对应裁定与精确行补丁，不扩同名或全局替换。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-000976",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "8C148714F9963BE2F408C87E05AA064564021AF616E28323FA641CDEE2AFB7A0",
+          "after": "55BA9A0F9EB4757BE84751E1B3866FB0C58DB52A3F5414EF8B1AAC0E04A1F5AD"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-M1-NAME-TIANYUN"
+        },
+        "notes": {
+          "before": "Full alignment reading complete; no active unresolved source condition.",
+          "after": "原scope札记（历史）：Full alignment reading complete; no active unresolved source condition. 本次承接：ISSUE-M1-R1-M1-NAME-TIANYUN：逐锚将六个云改为运；不作全局替换。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-000979",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "C1A588C1BC66BD7AE0E8EE11CAF36F49BF5BC4F8B65A8B06292061140F24860A",
+          "after": "D1F88C5FA2EACCB364E02127266F170B350B5D65FB41C854E444ABD46183EB47"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-M1-NAME-FENGLUAN"
+        },
+        "notes": {
+          "before": "Verified patches PATCH-GLOBAL-0131,PATCH-GLOBAL-0103,PATCH-GLOBAL-0072.",
+          "after": "原scope札记（历史）：Verified patches PATCH-GLOBAL-0131,PATCH-GLOBAL-0103,PATCH-GLOBAL-0072. 本次承接：ISSUE-M1-R1-M1-NAME-FENGLUAN：979P38仅将风乱星的风、乱二字改凤、栾；同段后一个凤栾星原样保留。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-000981",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "4A9526F355241031A3338E82F247C77C1B74E3A71216497B48DDB23683429CDF",
+          "after": "4F9E5FBBD2290E6FF2B1C81F085C3DA501A9EB208CE324153D883D9F73595CD7"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-M1-NAME-TIANYUN"
+        },
+        "notes": {
+          "before": "Retained literary/narrative repeats G13,G14,G15.",
+          "after": "原scope札记（历史）：Retained literary/narrative repeats G13,G14,G15. 本次承接：ISSUE-M1-R1-M1-NAME-TIANYUN：逐锚将六个云改为运；不作全局替换。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-000982",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "497DA4754386053CA29CD47ABEEC6DC9334B626DE2183FBD46F3E7DFAF3E71B8",
+          "after": "AC1A3C8C5A45F1313B2C73E21401EFAD85D56BEA3AC15AAD81F719AED8BC148D"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-M1-NAME-BLACKCLOTH"
+        },
+        "notes": {
+          "before": "Verified patches PATCH-GLOBAL-0100; Preserved variants TYPO-CAND-0010.",
+          "after": "原scope札记（历史）：Verified patches PATCH-GLOBAL-0100; Preserved variants TYPO-CAND-0010. 本次承接：ISSUE-M1-R1-M1-NAME-BLACKCLOTH：只将P56黑夜男子中的夜改衣，保留其未具名状态。"
+        }
+      }
+    }
+  ],
+  "candidate29_to_final_scope_payload_changes": [],
+  "candidate29_to_final_scope_input_differences": [],
+  "new_two_question_issue_scope_links": [],
+  "six_question_historical_note_edits": [],
+  "bounded_authority_groups_inherited": [
+    "r1-20260919-azure-dragon-dream-two-m1",
+    "r1-20260919-naming-three-m1"
+  ],
+  "authority_path": "data/alignment/carryover/r1-source-merge-30-20261003/authority-inheritance.json",
+  "inherited_scope_ids_identical_to_29": [
+    "SU-000971",
+    "SU-000972",
+    "SU-000973",
+    "SU-000974",
+    "SU-000975",
+    "SU-000976",
+    "SU-000977",
+    "SU-000978",
+    "SU-000979",
+    "SU-000980",
+    "SU-000981",
+    "SU-000982"
+  ],
+  "successor_producer_path": "data/alignment/batches/M1-V08-09.r1-source-merge-30-20261003.production.json",
+  "producer_receipt_id_reserved": "RCP-20261003-4086",
+  "supersedes_unissued_29_proposal_only": "data/alignment/batches/M1-V08-09.r1-source-merge-29-20261003.production.json",
+  "final_producer_task_id": null,
+  "no_new_full_scope_reading": true,
+  "formal_acceptance": false
+}

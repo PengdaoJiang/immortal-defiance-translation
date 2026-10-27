@@ -1,0 +1,1854 @@
+{
+  "schema_version": 1,
+  "artifact": "M3 reviewed formal projection helper candidate",
+  "job_directory": ".\\build\\cli-construction\\m3-current-adjudications-consolidation-20261011-dv\\job-01\\candidate-reproduction-v2\\v-base-v5",
+  "role": "mechanical projection only; not literary P/C/A; no receipt signed",
+  "status": "frozen job-local candidate; not accepted",
+  "current_m2_gate": {
+    "gate": "PASS",
+    "valid": true,
+    "chinese_research_complete": true,
+    "snapshot": ".\\data\\editorial\\m2-chinese-nomenclature-snapshot.json",
+    "verification_count_this_invocation": 1,
+    "method": "scripts.novel_pipeline.require_m2_external_acceptance_for_m3"
+  },
+  "current_m2_snapshot_sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+  "current_m2_chinese_projection_sha256": "F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C",
+  "packages": {
+    "0078": {
+      "batch_id": "M3-N2N4-0078",
+      "item_count": 18,
+      "input_manifest_sha256": "38862CCDF4D2BBC7B54C93585B6F911133D19D554A516F188E86107E7EC6B7F2",
+      "subject_sha256": "7F4D827598ABFE2D70BE530C0FB0B5107CF45D930435E03E4B4CD3CDC3CE9588",
+      "selected_rendering_ids": 18,
+      "items_with_rendering_projection_gaps": 0,
+      "producer_candidate": "packages/0078/producer-candidate.json",
+      "row_diff": "packages/0078/row-diff.jsonl"
+    },
+    "0079": {
+      "batch_id": "M3-N2N4-0079",
+      "item_count": 94,
+      "input_manifest_sha256": "514278C9438428735A5FDD91B1249CC5F145DB827F4D7227D051688D6FEC15C1",
+      "subject_sha256": "4EE1AD546D9E225AF193BE347431F420F770227D74C2999B6E5678DB95C8AFF7",
+      "selected_rendering_ids": 9,
+      "items_with_rendering_projection_gaps": 85,
+      "producer_candidate": "packages/0079/producer-candidate.json",
+      "row_diff": "packages/0079/row-diff.jsonl"
+    },
+    "0080": {
+      "batch_id": "M3-N2N4-0080",
+      "item_count": 280,
+      "input_manifest_sha256": "1AFA3B0E56BBEF08A06C1B7ADFFD1EA6E32C3C9A7B148FF0D6BDB4AC12FB5C54",
+      "subject_sha256": "DCD8CB2A6C447890A8DB4F19217273BDE92D9134D8DF67E51C681181D956A1B8",
+      "selected_rendering_ids": 279,
+      "items_with_rendering_projection_gaps": 1,
+      "producer_candidate": "packages/0080/producer-candidate.json",
+      "row_diff": "packages/0080/row-diff.jsonl"
+    }
+  },
+  "inputs": {
+    "formal_tables_and_contracts": [
+      {
+        "path": "data/nomenclature/items.tsv",
+        "sha256": "79EAC255A448A7C89413F83FFC1D2EAD75B05B4D21AA9602951AA2F04ED317E6",
+        "table": "items"
+      },
+      {
+        "path": "data/nomenclature/forms.tsv",
+        "sha256": "6BE89A7A945582D473DE83CB9AD2C20D8635F38B2AA625EADBC357097390283D",
+        "table": "forms"
+      },
+      {
+        "path": "data/nomenclature/chinese-origins.tsv",
+        "sha256": "5AF334BC91D8590EECC456420B7B13BAE9634D3C38D40078108DD3C0478ABC21",
+        "table": "chinese-origins"
+      },
+      {
+        "path": "data/nomenclature/name-analysis.tsv",
+        "sha256": "337C366DE6C1BF3D775C4D7E14E97B359E0269AB3E23D957D38A22A297C4999D",
+        "table": "name-analysis"
+      },
+      {
+        "path": "data/nomenclature/english-precedents.tsv",
+        "sha256": "B66591E90649C03F2C84DC4CFB71D2BE6BE654D16989A7A172FD982DD846B424",
+        "table": "english-precedents"
+      },
+      {
+        "path": "data/nomenclature/rendering-candidates.tsv",
+        "sha256": "8985BB0B40B2CA38FA0DED49E22AF106DE4513D964E7B9EA0F11B55CABB0FF00",
+        "table": "rendering-candidates"
+      },
+      {
+        "path": "data/termbase/entities.tsv",
+        "sha256": "2B40215F0696C129ACE97D48DB10D18AC3531831A876B0A27C5F050958D2DA0E",
+        "table": "entities"
+      },
+      {
+        "path": "data/termbase/terms.tsv",
+        "sha256": "83FBCAF2FC37692FD85215C7A607EC9A983FD60CD2721F92E01130F8772D2BB6",
+        "table": "terms"
+      },
+      {
+        "path": "data/termbase/aliases.tsv",
+        "sha256": "543E5BF264E7CFE2F80B1BE546418E0097766133A4DFAC98DD4B1691F6C201EC",
+        "table": "aliases"
+      },
+      {
+        "path": "data/termbase/term-variants.tsv",
+        "sha256": "52F0AFDFD6CBC8615416F8F3DBE50CC2BF298D06DC2C797B2974ABD1B0482FA7",
+        "table": "term-variants"
+      },
+      {
+        "path": "data/termbase/relations.tsv",
+        "sha256": "8138E6C5E42E50F6AD658FC99F3219FB942DC1DA5EFAEB403011C723AEAD8F90",
+        "table": "relations"
+      },
+      {
+        "path": "data/research/sources.tsv",
+        "sha256": "BC698099FC9AED4E8542CE54A0CABEEE89404852DF096FC16C6345489628EBD7",
+        "table": "sources"
+      },
+      {
+        "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+        "sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+        "role": "current accepted M2 snapshot"
+      },
+      {
+        "path": "data/nomenclature/schema.md",
+        "sha256": "66285F31A15D89EF29B58ECF9555B90022CA97DE3DBAC02CA6B8E09A2AE06E1A",
+        "role": "M3 contract"
+      },
+      {
+        "path": "data/governance/schema.md",
+        "sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
+        "role": "governance contract"
+      }
+    ],
+    "representation_packages": {
+      "0078": {
+        "handoff_path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/handoff-locks.json",
+        "handoff_sha256": "A2D255D45F2F9341002129892CEB4DF9039E6DEB33E341AC91D953534059D80B",
+        "locked_inputs": [
+          {
+            "path": "data/cli-construction/m3-reviewed-representation-common-20261007.txt",
+            "sha256": "472CF3B90CB8BDC06427C0ED62280ADC5A2F69277EE80BC8AA578012E587D44F",
+            "expected_sha256": "472CF3B90CB8BDC06427C0ED62280ADC5A2F69277EE80BC8AA578012E587D44F",
+            "matches_lock": true,
+            "read_scope": "complete shared instructions read"
+          },
+          {
+            "path": "AGENTS.md",
+            "sha256": "BEEA3016B68396553EC7D3CEB39D5FDA505FA161B55B8870304EDF337D9D2D80",
+            "expected_sha256": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F",
+            "matches_lock": false,
+            "read_scope": "current workspace rules read and followed; predecessor P/C recorded an earlier digest"
+          },
+          {
+            "path": "data/nomenclature/batches/attempts/M3-N2N4-0078-20261006-final-rework/adjudication.md",
+            "sha256": "09E521B62650DB20D803D6ECED0ECB49BE0003724DD7DE95612D3C447E420495",
+            "expected_sha256": "09E521B62650DB20D803D6ECED0ECB49BE0003724DD7DE95612D3C447E420495",
+            "matches_lock": true,
+            "read_scope": "sole current adjudication entry"
+          },
+          {
+            "path": "data/nomenclature/batches/attempts/M3-N2N4-0078-20261006-second-rework/adjudication.md",
+            "sha256": "2567A7267BB0A1B852493D80CDE1368A1177A8A9228A026F5DF34A1D0B48ADAC",
+            "expected_sha256": "2567A7267BB0A1B852493D80CDE1368A1177A8A9228A026F5DF34A1D0B48ADAC",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-rework-producer-20261006-ai/job-01/handoff-locks.json",
+            "sha256": "B5637CB7881E0781C9D5A2318E9E390557CD4A50E83168F5BC9387BFD3A8F744",
+            "expected_sha256": "B5637CB7881E0781C9D5A2318E9E390557CD4A50E83168F5BC9387BFD3A8F744",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-counter-20261006-am/job-01/handoff-locks.json",
+            "sha256": "8E2C2F7EE11D3695E162E56A23CAF974AC5DF8EFBC91B4FA4EC24A76EC77443B",
+            "expected_sha256": "8E2C2F7EE11D3695E162E56A23CAF974AC5DF8EFBC91B4FA4EC24A76EC77443B",
+            "matches_lock": true,
+            "read_scope": "locked independent C and exact input chain"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-second-bounded-rework-20261006-x/job-01/handoff-locks.json",
+            "sha256": "B1D7E82B0DDB9CA0FBF23996EEC82CB4E4817881B334BF8A6F4D573A6E541CFC",
+            "expected_sha256": "B1D7E82B0DDB9CA0FBF23996EEC82CB4E4817881B334BF8A6F4D573A6E541CFC",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/handoff-locks.json",
+            "sha256": "26767F8120CBABC6C586BB9B7C4375C9A9823D33B62145A2A2CF3F9364EA78A6",
+            "expected_sha256": "26767F8120CBABC6C586BB9B7C4375C9A9823D33B62145A2A2CF3F9364EA78A6",
+            "matches_lock": true,
+            "read_scope": "locked predecessor producer inputs"
+          },
+          {
+            "path": "build/cli-construction/m3-literary-rework-and-persons-20261006-o/job-01/handoff-locks.json",
+            "sha256": "F582BD6A7D56923311B8B2306177FE185AAB3FB850E543FFA36B6CDB573EA355",
+            "expected_sha256": "F582BD6A7D56923311B8B2306177FE185AAB3FB850E543FFA36B6CDB573EA355",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-second-bounded-rework-20261006-x/job-01/M3-N2N4-0078-second-rework-producer.md",
+            "sha256": "2D035F8033DCB7D2B700738E629C003475836D15D6330F59B4619FDA54662468",
+            "expected_sha256": "2D035F8033DCB7D2B700738E629C003475836D15D6330F59B4619FDA54662468",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-second-bounded-rework-20261006-x/job-01/M3-N2N4-0078-second-rework-choices.json",
+            "sha256": "FA62E164B9AEC00C32295A084344FFC20A963B7CBE831FB1F6B3E33F8687F3F8",
+            "expected_sha256": "FA62E164B9AEC00C32295A084344FFC20A963B7CBE831FB1F6B3E33F8687F3F8",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-second-bounded-rework-20261006-x/job-01/M3-N2N4-0078-second-rework-use-delta.jsonl",
+            "sha256": "8B03CB86D2F953BA65ECF32B1E7B92FC3D80AD875C883CBDE2F6DFA04352C57C",
+            "expected_sha256": "8B03CB86D2F953BA65ECF32B1E7B92FC3D80AD875C883CBDE2F6DFA04352C57C",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-second-rework-counter-20261006-af/job-01/handoff-locks.json",
+            "sha256": "C0CCCF3DF5F475F6B8B95C6790930D34307401035D81C81C2C2776DC96483202",
+            "expected_sha256": "C0CCCF3DF5F475F6B8B95C6790930D34307401035D81C81C2C2776DC96483202",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-second-rework-counter-20261006-af/job-01/counter-review.md",
+            "sha256": "01A3EFDD10712D3C89C64783D92F2E1BFC7B71370AA4F7268C6FFA6BFB2ED326",
+            "expected_sha256": "01A3EFDD10712D3C89C64783D92F2E1BFC7B71370AA4F7268C6FFA6BFB2ED326",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-second-rework-counter-20261006-af/job-01/review-evidence.json",
+            "sha256": "FBF9A8885DEBC63DC313BAEFEFEBF9EFFA0B6C1DB965C94DB956D4B903011438",
+            "expected_sha256": "FBF9A8885DEBC63DC313BAEFEFEBF9EFFA0B6C1DB965C94DB956D4B903011438",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-second-rework-counter-20261006-af/job-01/reading-scope.json",
+            "sha256": "6CADAE9775822F35BC56B373E12D2D257EDE80B10DB6D0CCF1EBC5D187A03497",
+            "expected_sha256": "6CADAE9775822F35BC56B373E12D2D257EDE80B10DB6D0CCF1EBC5D187A03497",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-second-rework-counter-20261006-af/job-01/source-scope.json",
+            "sha256": "D275D61600E6646D4358FDDA4A02D66DC0A84761907D2875620F27C1DE8FEC4E",
+            "expected_sha256": "D275D61600E6646D4358FDDA4A02D66DC0A84761907D2875620F27C1DE8FEC4E",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-literary-rework-and-persons-20261006-o/job-01/M3-N2N4-0078-literary-choices.json",
+            "sha256": "E446F4DEB507FA03F26FA2005F2A2EE20FC89173C4E4AA139115676166988B09",
+            "expected_sha256": "E446F4DEB507FA03F26FA2005F2A2EE20FC89173C4E4AA139115676166988B09",
+            "matches_lock": true,
+            "read_scope": "inherited producer attribution and source layer"
+          },
+          {
+            "path": "build/cli-construction/m3-literary-rework-and-persons-20261006-o/job-01/M3-N2N4-0078-use-adaptation.jsonl",
+            "sha256": "BFD8F82DC5590444EEAE97412F4131E7D95072D310EF44D408CCE56C69DA57E7",
+            "expected_sha256": "BFD8F82DC5590444EEAE97412F4131E7D95072D310EF44D408CCE56C69DA57E7",
+            "matches_lock": true,
+            "read_scope": "393 source layer materialized by exact anchor"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-row-proposals.json",
+            "sha256": "CCF7C91AA1869481A1783CEF11F824C97569C5E28689CDFCFE0E40B7FC844318",
+            "expected_sha256": "CCF7C91AA1869481A1783CEF11F824C97569C5E28689CDFCFE0E40B7FC844318",
+            "matches_lock": true,
+            "read_scope": "old row proposals used only for reserved IDs/counts; no stale subject inherited"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-usage-adaptation-part-01.jsonl",
+            "sha256": "FCD6437F91B0C15EB39CCF48018F064A781EFCF62512F2673B870B13F3FB7230",
+            "expected_sha256": "FCD6437F91B0C15EB39CCF48018F064A781EFCF62512F2673B870B13F3FB7230",
+            "matches_lock": true,
+            "read_scope": "e locked positive-use part; exact handoff digest and byte count verified"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-usage-adaptation-part-02.jsonl",
+            "sha256": "0259CE3A58D67DF284DCA39F6C80D7FC6B9275827E7DADE21D69DEA141CB1ECD",
+            "expected_sha256": "0259CE3A58D67DF284DCA39F6C80D7FC6B9275827E7DADE21D69DEA141CB1ECD",
+            "matches_lock": true,
+            "read_scope": "e locked positive-use part; exact handoff digest and byte count verified"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-usage-adaptation-part-03.jsonl",
+            "sha256": "6529211E2C7FAB3D281BA97CE9EE8656BD1DC27DA7A049F35A977FDEA397381B",
+            "expected_sha256": "6529211E2C7FAB3D281BA97CE9EE8656BD1DC27DA7A049F35A977FDEA397381B",
+            "matches_lock": true,
+            "read_scope": "e locked positive-use part; exact handoff digest and byte count verified"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-usage-adaptation-part-04.jsonl",
+            "sha256": "D8F92260BF652D5287B0FB8CBFFD6A342075379D4FB98A6531E4EA3485D4BC3F",
+            "expected_sha256": "D8F92260BF652D5287B0FB8CBFFD6A342075379D4FB98A6531E4EA3485D4BC3F",
+            "matches_lock": true,
+            "read_scope": "e locked positive-use part; exact handoff digest and byte count verified"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-chapter-title-adaptation.jsonl",
+            "sha256": "4E523B7E4F9199F1DAE46D855E96481DA12682A88E1922F017614A8B94603A7B",
+            "expected_sha256": "4E523B7E4F9199F1DAE46D855E96481DA12682A88E1922F017614A8B94603A7B",
+            "matches_lock": true,
+            "read_scope": "e handoff-locked eight heading rows reconciled with o confirmations"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-rework-producer-20261006-ai/job-01/producer.md",
+            "sha256": "507211A2BEDB2063936EEEFAABF2DAFD8C824A2BF421BADDE5616AF027585418",
+            "expected_sha256": "507211A2BEDB2063936EEEFAABF2DAFD8C824A2BF421BADDE5616AF027585418",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-rework-producer-20261006-ai/job-01/prepare_final.py",
+            "sha256": "368153C1C4F70B864E646570FF40196D52FF5C7BCB8CE2A64A625D3192428F38",
+            "expected_sha256": "368153C1C4F70B864E646570FF40196D52FF5C7BCB8CE2A64A625D3192428F38",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-rework-producer-20261006-ai/job-01/build/choices.json",
+            "sha256": "7E988D831F9D94BB2F06B3F8427FBCE85266FC483587A81D4F3E90FC76FC2540",
+            "expected_sha256": "7E988D831F9D94BB2F06B3F8427FBCE85266FC483587A81D4F3E90FC76FC2540",
+            "matches_lock": true,
+            "read_scope": "locked final P item choices"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-rework-producer-20261006-ai/job-01/build/use-delta.jsonl",
+            "sha256": "E9EB3FB1B742C7250E79EEAAEFC6E4DF8CB43DCBE5BD36A217183ECEA498B017",
+            "expected_sha256": "E9EB3FB1B742C7250E79EEAAEFC6E4DF8CB43DCBE5BD36A217183ECEA498B017",
+            "matches_lock": true,
+            "read_scope": "locked 62-row delta replacing x delta as a whole"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-rework-producer-20261006-ai/job-01/build/final-diff.json",
+            "sha256": "BBCF17BE5A0FABA69D97F8515A65E536AD0704957B0D09E1CD5AD7F76FE130F4",
+            "expected_sha256": "BBCF17BE5A0FABA69D97F8515A65E536AD0704957B0D09E1CD5AD7F76FE130F4",
+            "matches_lock": true,
+            "read_scope": "locked exact 11-row alternative projection"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-rework-producer-20261006-ai/job-01/build/reading-scope.json",
+            "sha256": "72B38B5DD029090BDBC01D8889CAD119F29B04D98AA423A283C48F05CA74E6D2",
+            "expected_sha256": "72B38B5DD029090BDBC01D8889CAD119F29B04D98AA423A283C48F05CA74E6D2",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-rework-producer-20261006-ai/job-01/build/verification.json",
+            "sha256": "50225EA5963DC2C453AD9FD6CC583AA3B97DCCA7E94CC151B635DFC0BAF14E40",
+            "expected_sha256": "50225EA5963DC2C453AD9FD6CC583AA3B97DCCA7E94CC151B635DFC0BAF14E40",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-counter-20261006-am/job-01/counter-review.md",
+            "sha256": "4F9A1FAA7A3EB7185C27C052E92261E41C8EC36BE682AE10FD3EEADA966EDE93",
+            "expected_sha256": "4F9A1FAA7A3EB7185C27C052E92261E41C8EC36BE682AE10FD3EEADA966EDE93",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-counter-20261006-am/job-01/review-evidence.json",
+            "sha256": "1336487551B784641E0ED267952F5B9E8E792BBA15DC3256D03D53BC1588126B",
+            "expected_sha256": "1336487551B784641E0ED267952F5B9E8E792BBA15DC3256D03D53BC1588126B",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-counter-20261006-am/job-01/reading-scope.json",
+            "sha256": "7B45D46BA241B118AB768D46E7F211367CC49492AA154D20340D58B337CD510A",
+            "expected_sha256": "7B45D46BA241B118AB768D46E7F211367CC49492AA154D20340D58B337CD510A",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-counter-20261006-am/job-01/source-scope.json",
+            "sha256": "462BBDDE861FCDF942845AAD3DBF8AB3FE6A680F42CE572BD39378F1A9929E0A",
+            "expected_sha256": "462BBDDE861FCDF942845AAD3DBF8AB3FE6A680F42CE572BD39378F1A9929E0A",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-counter-20261006-am/job-01/verification.json",
+            "sha256": "338F01D153A3CCB524982F5FD2CEE41439829914BB0BCC6B65443ECA99663829",
+            "expected_sha256": "338F01D153A3CCB524982F5FD2CEE41439829914BB0BCC6B65443ECA99663829",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-counter-20261006-am/job-01/review-materials.json",
+            "sha256": "D4B3316B3F732D9B479E2F4980E5143F724C801136FD6222655C458653650C25",
+            "expected_sha256": "D4B3316B3F732D9B479E2F4980E5143F724C801136FD6222655C458653650C25",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-counter-20261006-am/job-01/prepare_review.py",
+            "sha256": "BF296DA81B009A755FD1DB169C2BAC94FDDB0CBCDC44F66EB2912D8408EF74C5",
+            "expected_sha256": "BF296DA81B009A755FD1DB169C2BAC94FDDB0CBCDC44F66EB2912D8408EF74C5",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-final-bounded-counter-20261006-am/job-01/package_review.py",
+            "sha256": "FFDC8197ED7226DD075AB94BE8F56A92A3E6B3186A0E67B83B544763724AB39D",
+            "expected_sha256": "FFDC8197ED7226DD075AB94BE8F56A92A3E6B3186A0E67B83B544763724AB39D",
+            "matches_lock": true,
+            "read_scope": "verified through locked P/C handoff"
+          },
+          {
+            "path": "build/cli-construction/root-m3-read-source-20261007-a/build/manifests/paragraphs.jsonl",
+            "sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB",
+            "expected_sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB",
+            "matches_lock": true,
+            "read_scope": "fixed D758 manifest read source"
+          },
+          {
+            "path": "build/cli-construction/root-m3-read-source-20261007-a/build/zh-critical.txt",
+            "sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+            "expected_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+            "matches_lock": true,
+            "read_scope": "fixed D758 generated critical text"
+          },
+          {
+            "path": "data/editorial/patches.json",
+            "sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA",
+            "expected_sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA",
+            "matches_lock": true,
+            "read_scope": "current approved M1 patch selectors used only for bounded impact comparison"
+          },
+          {
+            "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-screened-exclusions.jsonl",
+            "sha256": "22F2E2021E606FBF011E3C65EA8E43B8D4769353B7202196F316F05F1B835786",
+            "expected_sha256": "22F2E2021E606FBF011E3C65EA8E43B8D4769353B7202196F316F05F1B835786",
+            "matches_lock": true,
+            "read_scope": "e handoff-locked 115 exclusions; one has a later positive disposition"
+          }
+        ],
+        "representation_path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/items.json",
+        "representation_sha256": "A76764ED2658EE21C39F4E8D3BDF32EA1A2A765EE09CA07DCA6EF68B9A19E493",
+        "outputs": [
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/items.json",
+            "sha256": "A76764ED2658EE21C39F4E8D3BDF32EA1A2A765EE09CA07DCA6EF68B9A19E493"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/effective-uses.jsonl",
+            "sha256": "51DE8FE41B67AA239B52CF24F27C02B6F64E9B812444DD88725751E41FF0496E"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/effective-exclusion-dispositions.jsonl",
+            "sha256": "680B3729EB3CA15C2FDAFE322AB4FC1B68C5A158C731A0F736AD4CE3B6DFD073"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/chapter-title-adaptations.jsonl",
+            "sha256": "242D588F3DDCC62DB7A035EA64D012E793F411DFC8ECD1AB11D9320FAC638EF4"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/unresolved-title-references.jsonl",
+            "sha256": "03E31B9AD8ACC734CC499BED5E66DC5FC65A1ADE2ED06DE983F5101F9A6DD17C"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/context-notes.jsonl",
+            "sha256": "12F51EA359E140B500B0C432A68B3432E3DB00C1B4D59AFB9BD05A3FA4E89EDC"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/source-note-correction.json",
+            "sha256": "BEB42EEC6FE7DA2249A515CD7083BCEBCB4B21589A149CB791627CB6CB1E18FD"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/producer-reading-scope.json",
+            "sha256": "72B38B5DD029090BDBC01D8889CAD119F29B04D98AA423A283C48F05CA74E6D2"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/counter-reading-scope.json",
+            "sha256": "7B45D46BA241B118AB768D46E7F211367CC49492AA154D20340D58B337CD510A"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/counter-source-scope.json",
+            "sha256": "462BBDDE861FCDF942845AAD3DBF8AB3FE6A680F42CE572BD39378F1A9929E0A"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/compose_0078.py",
+            "sha256": "6E26989779269AB04578849CA1A1EE025FCE7051A0C4D8686A49C466527C65BA"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/mechanical-verification.json",
+            "sha256": "DC980E2767F2063E16EEA59A3E55CA8BED01465B31B732D0C8107B27DA959497"
+          },
+          {
+            "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/representation.md",
+            "sha256": "B1EE4DD2D47793094AE74B5E25BFC7DA76DC8F941D3021DFF73316A382737AC5"
+          }
+        ],
+        "scope": null,
+        "literary_chain": {
+          "inherited_positive_use_producer_task_id": "01a10fdb-c6af-7211-aa73-f048cea65be7",
+          "inherited_o_producer_task_id": "01a1104f-6785-7e80-a515-e16f4ef672c5",
+          "inherited_x_producer_task_id": "01a1107f-7614-70b2-95b9-6831ceec1e61",
+          "current_P_task_id": "01a110ba-0a73-7672-8614-ef7ffcbc0194",
+          "current_C_task_id": "01a110c4-d496-7b83-838c-7b7c40733173",
+          "current_A_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+          "current_representation_formal_subject": null,
+          "current_representation_formal_receipt": null,
+          "current_representation_accepted": false
+        },
+        "row_proposal": {
+          "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-row-proposals.json",
+          "sha256": "CCF7C91AA1869481A1783CEF11F824C97569C5E28689CDFCFE0E40B7FC844318"
+        }
+      },
+      "0079": {
+        "handoff_path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-02/handoff-locks.json",
+        "handoff_sha256": "9C4649C5B98FC885D9B3721FCD313F25915CA0D2CA821736EEE26B359389F537",
+        "locked_inputs": [
+          {
+            "path": "AGENTS.md",
+            "sha256": "BEEA3016B68396553EC7D3CEB39D5FDA505FA161B55B8870304EDF337D9D2D80",
+            "expected_sha256": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F",
+            "matches_lock": false,
+            "read_scope": "完整阅读并遵守。"
+          },
+          {
+            "path": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261007-bounded/adjudication.md",
+            "sha256": "9F6BAC19EBFD6EE8AFEC5364F0E21EF884CBA907844566A5FF17EFF06EC3FAEF",
+            "expected_sha256": "9F6BAC19EBFD6EE8AFEC5364F0E21EF884CBA907844566A5FF17EFF06EC3FAEF",
+            "matches_lock": true,
+            "read_scope": "完整阅读；当前有界 A 及责任链。"
+          },
+          {
+            "path": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261007-probability-final/adjudication.md",
+            "sha256": "7D98EE0400042FDBB4774E8DB972F39D679A56C1C5EA4260225F7986B194CF28",
+            "expected_sha256": "7D98EE0400042FDBB4774E8DB972F39D679A56C1C5EA4260225F7986B194CF28",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261006/adjudication.md",
+            "sha256": "5C27E552531DDA8797A605160365F250E365824C07BC2BA44ACB7EC0306E57A6",
+            "expected_sha256": "5C27E552531DDA8797A605160365F250E365824C07BC2BA44ACB7EC0306E57A6",
+            "matches_lock": true,
+            "read_scope": "仅读取本次继承所需的旧 P/C/A 责任与分流段。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-literary-producer-20261006-m/job-01/producer.md",
+            "sha256": "F9AEEA8A0F5902C26BC19C0131BED33A221106356AB5C8563FABECFC9B6B8955",
+            "expected_sha256": "F9AEEA8A0F5902C26BC19C0131BED33A221106356AB5C8563FABECFC9B6B8955",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-literary-counter-20261006-r/job-01/handoff-locks.json",
+            "sha256": "36CB632207B11136883AB75DA004FC46103F12867F04AA9BD9866481E6102B0D",
+            "expected_sha256": "36CB632207B11136883AB75DA004FC46103F12867F04AA9BD9866481E6102B0D",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-literary-counter-20261006-r/job-01/counter-review.md",
+            "sha256": "136B866AB41E0E28B6ABA42A7AC72E5C42F38FB49A93DD6C166414E99EEE0C11",
+            "expected_sha256": "136B866AB41E0E28B6ABA42A7AC72E5C42F38FB49A93DD6C166414E99EEE0C11",
+            "matches_lock": true,
+            "read_scope": "定向阅读六项测试结论，用于保留既有 C 范围；无新研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-literary-counter-20261006-r/job-01/counter-review.json",
+            "sha256": "AF10A243D52F1579D8007D250CE38DCE3E8D79886E70DCC713D26EF9F9B19954",
+            "expected_sha256": "AF10A243D52F1579D8007D250CE38DCE3E8D79886E70DCC713D26EF9F9B19954",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-bounded-rework-producer-20261006-w/job-01/producer.md",
+            "sha256": "1AEF13DE5B50364A826CBD0920B658AABD5676EC6282375B5EBC1A8E34370321",
+            "expected_sha256": "1AEF13DE5B50364A826CBD0920B658AABD5676EC6282375B5EBC1A8E34370321",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-bounded-rework-producer-20261006-w/job-01/handoff-locks.json",
+            "sha256": "7CBD03C42F6839CCFA69686990B14C0C95859AFBEA385C80008838AE9C930953",
+            "expected_sha256": "7CBD03C42F6839CCFA69686990B14C0C95859AFBEA385C80008838AE9C930953",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-bounded-rework-producer-20261006-w/job-01/item-choices.jsonl",
+            "sha256": "34C0109BE9938DA041B6011489E6B04EFEA4946BB6C6E2C3A00CFA1C27C393D0",
+            "expected_sha256": "34C0109BE9938DA041B6011489E6B04EFEA4946BB6C6E2C3A00CFA1C27C393D0",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-bounded-rework-producer-20261006-w/job-01/derived-use-routing.jsonl",
+            "sha256": "6A83CF975AFD14F0C88A23C701E876761299B3C01395BAEC641983D2CA27146E",
+            "expected_sha256": "6A83CF975AFD14F0C88A23C701E876761299B3C01395BAEC641983D2CA27146E",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-literary-resume-20261007-d/job-01/producer.md",
+            "sha256": "0C90591E46BB686781517766CB3E2CB3F902251181983F4D7D65263F6AA5071C",
+            "expected_sha256": "0C90591E46BB686781517766CB3E2CB3F902251181983F4D7D65263F6AA5071C",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-literary-resume-20261007-d/job-01/decisions.md",
+            "sha256": "15D61306BF09097F251CD88FA02313848E001927480727BF1EB36B437553E816",
+            "expected_sha256": "15D61306BF09097F251CD88FA02313848E001927480727BF1EB36B437553E816",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-literary-resume-20261007-d/job-01/handoff-locks.json",
+            "sha256": "61A0A367AD7BDB3C99BF7649AC9591AD00C4B64A0C9A7404510AEEF7F9345051",
+            "expected_sha256": "61A0A367AD7BDB3C99BF7649AC9591AD00C4B64A0C9A7404510AEEF7F9345051",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-bounded-literary-counters-20261007-i/job-01/counter-review.md",
+            "sha256": "B7609E6566ED90966CAFE5D5E3FD36C57BED1574460EEF8A1D851CD600C4ACEB",
+            "expected_sha256": "B7609E6566ED90966CAFE5D5E3FD36C57BED1574460EEF8A1D851CD600C4ACEB",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-bounded-literary-counters-20261007-i/job-01/case-review.md",
+            "sha256": "28A73E42648439959E922D1495D984F380505918C5EDE16B3B94605EC96B6EDA",
+            "expected_sha256": "28A73E42648439959E922D1495D984F380505918C5EDE16B3B94605EC96B6EDA",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-bounded-literary-counters-20261007-i/job-01/source-limits.md",
+            "sha256": "0A20153478B51A39A386C4C2D7F8AF7883D202FDD33672CD0B7249071911EB2E",
+            "expected_sha256": "0A20153478B51A39A386C4C2D7F8AF7883D202FDD33672CD0B7249071911EB2E",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-bounded-literary-counters-20261007-i/job-01/handoff-locks.json",
+            "sha256": "CA21C571B1EB779A0130ADF1D14F35D9F5C26F17CC42A692C4DC1A881F887C0F",
+            "expected_sha256": "CA21C571B1EB779A0130ADF1D14F35D9F5C26F17CC42A692C4DC1A881F887C0F",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-probability-followup-producer-20261007-j/job-01/producer.md",
+            "sha256": "5D2537364C9CB527AC29A2EFAB21BDFE1853006DE63822A7783196A57B3312D9",
+            "expected_sha256": "5D2537364C9CB527AC29A2EFAB21BDFE1853006DE63822A7783196A57B3312D9",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-probability-followup-producer-20261007-j/job-01/handoff-locks.json",
+            "sha256": "AD059AABA61525EC3F7E8EFF563EE291C314284CD47E7413E5097BB3782C6BA5",
+            "expected_sha256": "AD059AABA61525EC3F7E8EFF563EE291C314284CD47E7413E5097BB3782C6BA5",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-probability-followup-counter-20261007-l/job-01/counter-review.md",
+            "sha256": "0CCB036BE43F50EE5378BF9A9856316BF10ECB429415D4307E4193306F5F3F1A",
+            "expected_sha256": "0CCB036BE43F50EE5378BF9A9856316BF10ECB429415D4307E4193306F5F3F1A",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "build/cli-construction/m3-0079-probability-followup-counter-20261007-l/job-01/handoff-locks.json",
+            "sha256": "54FD9014EA1EF452A400E46E6B59896812303AD362D8942CECEB67C07EE3AB86",
+            "expected_sha256": "54FD9014EA1EF452A400E46E6B59896812303AD362D8942CECEB67C07EE3AB86",
+            "matches_lock": true,
+            "read_scope": "文件级版本锁；未作新文学研究。"
+          },
+          {
+            "path": "data/cli-construction/m3-reviewed-representation-common-20261007.txt",
+            "sha256": "472CF3B90CB8BDC06427C0ED62280ADC5A2F69277EE80BC8AA578012E587D44F",
+            "expected_sha256": "472CF3B90CB8BDC06427C0ED62280ADC5A2F69277EE80BC8AA578012E587D44F",
+            "matches_lock": true,
+            "read_scope": "完整阅读并执行。"
+          },
+          {
+            "path": "build/cli-construction/m3-mechanical-handoff-20261006-j/job-01/m3-0079-mechanical-preparation.md",
+            "sha256": "E29E6C944801799BD754D5C01612698F0B600EEE3C4D3BAAED4E766AD91B9896",
+            "expected_sha256": "E29E6C944801799BD754D5C01612698F0B600EEE3C4D3BAAED4E766AD91B9896",
+            "matches_lock": true,
+            "read_scope": "完整阅读现有投影接口、范围及预留编号说明。"
+          },
+          {
+            "path": "build/cli-construction/root-m3-read-source-20261007-a/build/zh-critical.txt",
+            "sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+            "expected_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+            "matches_lock": true,
+            "read_scope": "仅文件哈希锁定；锚点文本由固定段落清单核验。"
+          },
+          {
+            "path": "build/cli-construction/root-m3-read-source-20261007-a/build/manifests/paragraphs.jsonl",
+            "sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB",
+            "expected_sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB",
+            "matches_lock": true,
+            "read_scope": "机械读取相关稳定锚、跨度与段落哈希，不作新文学判断。"
+          },
+          {
+            "path": "build/cli-construction/root-m3-read-source-20261007-a/build/manifests/source-units.jsonl",
+            "sha256": "8DCBAE75A03321343D21F290B8DA3E9B5262866D620DCB47FC9A3C8D095E9E20",
+            "expected_sha256": "8DCBAE75A03321343D21F290B8DA3E9B5262866D620DCB47FC9A3C8D095E9E20",
+            "matches_lock": true,
+            "read_scope": "仅机械核验 U05 标题锚及标题跨度。"
+          }
+        ],
+        "representation_path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-02/item-choices.jsonl",
+        "representation_sha256": "71385459C112CF883708F83C6C5E6683AED6961B753DCEB72BE1A851C96A4563",
+        "outputs": [
+          {
+            "path": "item-choices.jsonl",
+            "sha256": "71385459C112CF883708F83C6C5E6683AED6961B753DCEB72BE1A851C96A4563",
+            "bytes": 215454,
+            "status": "job-local review candidate; not accepted"
+          },
+          {
+            "path": "derived-use-routing.jsonl",
+            "sha256": "2E037E112B5D7C761F751A795809E5DAA3213CFF703CC73169072462750004D9",
+            "bytes": 560475,
+            "status": "job-local review candidate; not accepted"
+          },
+          {
+            "path": "representation.md",
+            "sha256": "C575A247F93F4AC18CEC3C2D3754C6F690F14FA87C384AF390CC9BA4C8DB29C8",
+            "bytes": 6942,
+            "status": "job-local review candidate; not accepted"
+          },
+          {
+            "path": "assemble_representation.py",
+            "sha256": "E5D8FF6FEAF5C16FBA2ABBF1EB328F664563ABBCB984C93345712A9B7BE6862A",
+            "bytes": 65390,
+            "status": "job-local review candidate; not accepted"
+          }
+        ],
+        "scope": {
+          "items": 94,
+          "current_forms": 14,
+          "full_9666_rebuild": false
+        },
+        "literary_chain": {
+          "original_0079_chain": {
+            "scope": "The locked 94-item/14-form baseline; the prior A set the batch to rework-required and the C marked 59 item decisions as boundedly inheritable. This is provenance, not formal M3 acceptance.",
+            "producer": {
+              "task_id": "01a1102f-3c20-77b2-8ef1-d626a81d3e48",
+              "artifact": "build/cli-construction/m3-0079-literary-producer-20261006-m/job-01/producer.md",
+              "sha256": "F9AEEA8A0F5902C26BC19C0131BED33A221106356AB5C8563FABECFC9B6B8955"
+            },
+            "counter_reviewer": {
+              "task_id": "01a11058-3e2f-78f0-9133-bb4b26b7880e",
+              "artifact": "build/cli-construction/m3-0079-literary-counter-20261006-r/job-01/counter-review.md",
+              "sha256": "136B866AB41E0E28B6ABA42A7AC72E5C42F38FB49A93DD6C166414E99EEE0C11"
+            },
+            "adjudicator": {
+              "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+              "artifact": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261006/adjudication.md",
+              "sha256": "5C27E552531DDA8797A605160365F250E365824C07BC2BA44ACB7EC0306E57A6"
+            },
+            "item_ids": [
+              "NOM-000029",
+              "NOM-000052",
+              "NOM-000053",
+              "NOM-000054",
+              "NOM-000055",
+              "NOM-000056",
+              "NOM-000059",
+              "NOM-000067",
+              "NOM-000072",
+              "NOM-000095",
+              "NOM-000096",
+              "NOM-000097",
+              "NOM-000110",
+              "NOM-000129",
+              "NOM-000131",
+              "NOM-000132",
+              "NOM-000148",
+              "NOM-000150",
+              "NOM-000151",
+              "NOM-000152",
+              "NOM-000153",
+              "NOM-000167",
+              "NOM-000177",
+              "NOM-000181",
+              "NOM-000183",
+              "NOM-000185",
+              "NOM-000193",
+              "NOM-000292",
+              "NOM-000355",
+              "NOM-000374",
+              "NOM-000419",
+              "NOM-000435",
+              "NOM-000438",
+              "NOM-000502",
+              "NOM-000503",
+              "NOM-000504",
+              "NOM-000505",
+              "NOM-000506",
+              "NOM-000507",
+              "NOM-000599",
+              "NOM-000609",
+              "NOM-000900",
+              "NOM-000901",
+              "NOM-000911",
+              "NOM-000913",
+              "NOM-000935",
+              "NOM-000952",
+              "NOM-001009",
+              "NOM-001016",
+              "NOM-001051",
+              "NOM-001054",
+              "NOM-001055",
+              "NOM-001056",
+              "NOM-001078",
+              "NOM-001090",
+              "NOM-001120",
+              "NOM-001165",
+              "NOM-001244",
+              "NOM-001245",
+              "NOM-001247",
+              "NOM-001283",
+              "NOM-001375",
+              "NOM-001377",
+              "NOM-001389",
+              "NOM-001468",
+              "NOM-001469",
+              "NOM-001472",
+              "NOM-001473",
+              "NOM-001684",
+              "NOM-001962",
+              "NOM-001977",
+              "NOM-001981",
+              "NOM-001982",
+              "NOM-002039",
+              "NOM-002110",
+              "NOM-002410",
+              "NOM-002698",
+              "NOM-002699",
+              "NOM-002783",
+              "NOM-002786",
+              "NOM-002795",
+              "NOM-002810",
+              "NOM-002821",
+              "NOM-002865",
+              "NOM-002917",
+              "NOM-002930",
+              "NOM-002931",
+              "NOM-002974",
+              "NOM-003043",
+              "NOM-003275",
+              "NOM-003276",
+              "NOM-003288",
+              "NOM-003302",
+              "NOM-003320"
+            ]
+          },
+          "W_rework_base": {
+            "scope": "94 item rows and 1,630 existing route records are the unmodified input base. W's 32 rows were a frozen proposal waiting for their own distinct C/A; conflicting fields are superseded by D/J below.",
+            "producer": {
+              "task_id": "01a1107c-e2f1-7893-a3c4-f743a1d71429",
+              "artifact": "build/cli-construction/m3-0079-bounded-rework-producer-20261006-w/job-01/producer.md",
+              "sha256": "1AEF13DE5B50364A826CBD0920B658AABD5676EC6282375B5EBC1A8E34370321"
+            },
+            "input_locks": {
+              "handoff": "7CBD03C42F6839CCFA69686990B14C0C95859AFBEA385C80008838AE9C930953",
+              "item_choices": "34C0109BE9938DA041B6011489E6B04EFEA4946BB6C6E2C3A00CFA1C27C393D0",
+              "derived_use_routing": "6A83CF975AFD14F0C88A23C701E876761299B3C01395BAEC641983D2CA27146E"
+            },
+            "rework_item_ids": [
+              "NOM-000029",
+              "NOM-000053",
+              "NOM-000072",
+              "NOM-000095",
+              "NOM-000096",
+              "NOM-000110",
+              "NOM-000150",
+              "NOM-000152",
+              "NOM-000167",
+              "NOM-000355",
+              "NOM-000374",
+              "NOM-000419",
+              "NOM-000435",
+              "NOM-000438",
+              "NOM-001016",
+              "NOM-001054",
+              "NOM-001055",
+              "NOM-001684",
+              "NOM-001962",
+              "NOM-001981",
+              "NOM-002039",
+              "NOM-002110",
+              "NOM-002699",
+              "NOM-002783",
+              "NOM-002786",
+              "NOM-002795",
+              "NOM-002821",
+              "NOM-002865",
+              "NOM-002930",
+              "NOM-002931",
+              "NOM-002974",
+              "NOM-003275"
+            ],
+            "historical_source_disposition": {
+              "counts": {
+                "inherited": 59,
+                "rework_proposal": 32,
+                "conditional_proposal": 3
+              },
+              "inherited_item_ids": [
+                "NOM-000052",
+                "NOM-000054",
+                "NOM-000055",
+                "NOM-000056",
+                "NOM-000059",
+                "NOM-000067",
+                "NOM-000097",
+                "NOM-000129",
+                "NOM-000131",
+                "NOM-000132",
+                "NOM-000148",
+                "NOM-000151",
+                "NOM-000153",
+                "NOM-000181",
+                "NOM-000183",
+                "NOM-000185",
+                "NOM-000292",
+                "NOM-000502",
+                "NOM-000503",
+                "NOM-000504",
+                "NOM-000505",
+                "NOM-000506",
+                "NOM-000507",
+                "NOM-000599",
+                "NOM-000609",
+                "NOM-000900",
+                "NOM-000901",
+                "NOM-000911",
+                "NOM-000913",
+                "NOM-000935",
+                "NOM-000952",
+                "NOM-001051",
+                "NOM-001056",
+                "NOM-001078",
+                "NOM-001090",
+                "NOM-001120",
+                "NOM-001165",
+                "NOM-001244",
+                "NOM-001245",
+                "NOM-001247",
+                "NOM-001283",
+                "NOM-001375",
+                "NOM-001377",
+                "NOM-001389",
+                "NOM-001468",
+                "NOM-001469",
+                "NOM-001472",
+                "NOM-001473",
+                "NOM-001977",
+                "NOM-001982",
+                "NOM-002410",
+                "NOM-002698",
+                "NOM-002810",
+                "NOM-002917",
+                "NOM-003043",
+                "NOM-003276",
+                "NOM-003288",
+                "NOM-003302",
+                "NOM-003320"
+              ],
+              "rework_proposal_item_ids": [
+                "NOM-000029",
+                "NOM-000053",
+                "NOM-000072",
+                "NOM-000095",
+                "NOM-000096",
+                "NOM-000110",
+                "NOM-000150",
+                "NOM-000152",
+                "NOM-000167",
+                "NOM-000355",
+                "NOM-000374",
+                "NOM-000419",
+                "NOM-000435",
+                "NOM-000438",
+                "NOM-001016",
+                "NOM-001054",
+                "NOM-001055",
+                "NOM-001684",
+                "NOM-001962",
+                "NOM-001981",
+                "NOM-002039",
+                "NOM-002110",
+                "NOM-002699",
+                "NOM-002783",
+                "NOM-002786",
+                "NOM-002795",
+                "NOM-002821",
+                "NOM-002865",
+                "NOM-002930",
+                "NOM-002931",
+                "NOM-002974",
+                "NOM-003275"
+              ],
+              "conditional_proposal_item_ids": [
+                "NOM-000177",
+                "NOM-000193",
+                "NOM-001009"
+              ],
+              "note": "These are W's frozen source-row dispositions, retained as provenance. They are not the current D/J adjudication status; current decisions and the three corrected-source bindings are listed separately."
+            }
+          },
+          "D_current_chain": {
+            "scope": "Bounded P/C/A decisions in the 9F6 adjudication: rework choices; R01-R08 and U01-U06; 109 layer rows; 145 Profound-Ordeal uses; 77 grade uses; 69 Heaven-Treading uses; 42 inherited short forms plus bounded additions; 13 Nie uses; three conditional M1 bindings; and the local unresolved 383P77 unit.",
+            "producer": {
+              "task_id": "01a113fc-91f1-79c1-8d46-cfd0b047fc48",
+              "artifact": "build/cli-construction/m3-0079-literary-resume-20261007-d/job-01/producer.md",
+              "sha256": "0C90591E46BB686781517766CB3E2CB3F902251181983F4D7D65263F6AA5071C"
+            },
+            "decisions": {
+              "artifact": "build/cli-construction/m3-0079-literary-resume-20261007-d/job-01/decisions.md",
+              "sha256": "15D61306BF09097F251CD88FA02313848E001927480727BF1EB36B437553E816"
+            },
+            "counter_reviewer": {
+              "task_id": "01a11415-75be-7e03-99d4-52612ffa3241",
+              "artifacts": [
+                {
+                  "path": "build/cli-construction/m3-bounded-literary-counters-20261007-i/job-01/counter-review.md",
+                  "sha256": "B7609E6566ED90966CAFE5D5E3FD36C57BED1574460EEF8A1D851CD600C4ACEB"
+                },
+                {
+                  "path": "build/cli-construction/m3-bounded-literary-counters-20261007-i/job-01/case-review.md",
+                  "sha256": "28A73E42648439959E922D1495D984F380505918C5EDE16B3B94605EC96B6EDA"
+                },
+                {
+                  "path": "build/cli-construction/m3-bounded-literary-counters-20261007-i/job-01/source-limits.md",
+                  "sha256": "0A20153478B51A39A386C4C2D7F8AF7883D202FDD33672CD0B7249071911EB2E"
+                }
+              ]
+            },
+            "adjudicator": {
+              "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+              "artifact": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261007-bounded/adjudication.md",
+              "sha256": "9F6BAC19EBFD6EE8AFEC5364F0E21EF884CBA907844566A5FF17EFF06EC3FAEF"
+            },
+            "inherited_item_ids": [
+              "NOM-000052",
+              "NOM-000054",
+              "NOM-000055",
+              "NOM-000056",
+              "NOM-000059",
+              "NOM-000067",
+              "NOM-000097",
+              "NOM-000129",
+              "NOM-000131",
+              "NOM-000132",
+              "NOM-000148",
+              "NOM-000151",
+              "NOM-000153",
+              "NOM-000181",
+              "NOM-000183",
+              "NOM-000185",
+              "NOM-000292",
+              "NOM-000502",
+              "NOM-000503",
+              "NOM-000504",
+              "NOM-000505",
+              "NOM-000506",
+              "NOM-000507",
+              "NOM-000599",
+              "NOM-000609",
+              "NOM-000900",
+              "NOM-000901",
+              "NOM-000911",
+              "NOM-000913",
+              "NOM-000935",
+              "NOM-000952",
+              "NOM-001051",
+              "NOM-001056",
+              "NOM-001078",
+              "NOM-001090",
+              "NOM-001120",
+              "NOM-001165",
+              "NOM-001244",
+              "NOM-001245",
+              "NOM-001247",
+              "NOM-001283",
+              "NOM-001375",
+              "NOM-001377",
+              "NOM-001389",
+              "NOM-001468",
+              "NOM-001469",
+              "NOM-001472",
+              "NOM-001473",
+              "NOM-001977",
+              "NOM-001982",
+              "NOM-002410",
+              "NOM-002698",
+              "NOM-002810",
+              "NOM-002917",
+              "NOM-003043",
+              "NOM-003276",
+              "NOM-003288",
+              "NOM-003302",
+              "NOM-003320"
+            ],
+            "continued_rework_item_ids": [
+              "NOM-000029",
+              "NOM-000053",
+              "NOM-000072",
+              "NOM-000095",
+              "NOM-000096",
+              "NOM-000110",
+              "NOM-000150",
+              "NOM-000152",
+              "NOM-000167",
+              "NOM-000355",
+              "NOM-000374",
+              "NOM-000419",
+              "NOM-000435",
+              "NOM-000438",
+              "NOM-001016",
+              "NOM-001054",
+              "NOM-001055",
+              "NOM-001684",
+              "NOM-001962",
+              "NOM-001981",
+              "NOM-002039",
+              "NOM-002110",
+              "NOM-002699",
+              "NOM-002783",
+              "NOM-002786",
+              "NOM-002795",
+              "NOM-002821",
+              "NOM-002865",
+              "NOM-002930",
+              "NOM-002931",
+              "NOM-002974",
+              "NOM-003275"
+            ],
+            "conditional_item_ids": [
+              "NOM-000096",
+              "NOM-000177",
+              "NOM-000193"
+            ],
+            "current_source_binding_note": "Current corrected-segment bindings are NOM-000096, NOM-000177 and NOM-000193. W's historical conditional proposal list is NOM-000177, NOM-000193 and NOM-001009; D resolves the latter local image with an empty semantic target. The three corrected-source bindings still require current M2 pass and new exact segment locks.",
+            "route_overlay_selectors": [
+              "LOCAL-SHORT-01",
+              "R06-ORD-001",
+              "R06-ORD-002",
+              "R06-ORD-003",
+              "R06-ORD-004",
+              "R06-ORD-005",
+              "R06-ORD-006",
+              "R06-ORD-007",
+              "R06-ORD-008",
+              "R06-ORD-009",
+              "R06-ORD-010",
+              "R06-ORD-011",
+              "R06-ORD-012",
+              "R06-ORD-013",
+              "R06-ORD-014",
+              "R06-ORD-015",
+              "R06-ORD-016",
+              "R06-ORD-017",
+              "R06-ORD-018",
+              "R06-ORD-019",
+              "R06-ORD-020",
+              "R06-ORD-021",
+              "R06-ORD-022",
+              "R06-ORD-023",
+              "R06-ORD-024",
+              "R06-ORD-025",
+              "R06-ORD-026",
+              "R06-ORD-027",
+              "R06-ORD-028",
+              "R06-ORD-029",
+              "R06-ORD-030",
+              "R06-ORD-031",
+              "R06-ORD-032",
+              "R06-ORD-033",
+              "R06-ORD-034",
+              "R06-ORD-035",
+              "R06-ORD-036",
+              "R06-ORD-037",
+              "R06-ORD-038",
+              "R06-ORD-039",
+              "R06-ORD-040",
+              "R06-ORD-041",
+              "R06-ORD-042",
+              "R06-ORD-043",
+              "R06-ORD-044",
+              "R06-ORD-045",
+              "R06-ORD-046",
+              "R06-ORD-047",
+              "R06-ORD-048",
+              "R06-ORD-049",
+              "R06-ORD-050",
+              "R06-ORD-051",
+              "R06-ORD-052",
+              "R06-ORD-053",
+              "R06-ORD-054",
+              "R06-ORD-055",
+              "R06-ORD-056",
+              "R06-ORD-057",
+              "R06-ORD-058",
+              "R06-ORD-059",
+              "R06-ORD-060",
+              "R06-ORD-061",
+              "R06-ORD-062",
+              "R06-ORD-063",
+              "R06-ORD-064",
+              "R06-ORD-065",
+              "R06-ORD-066",
+              "R06-ORD-067",
+              "R06-ORD-068",
+              "R06-ORD-069",
+              "R06-ORD-070",
+              "R06-ORD-071",
+              "R06-ORD-072",
+              "R06-ORD-073",
+              "R06-ORD-074",
+              "R06-ORD-075",
+              "R06-ORD-076",
+              "R06-ORD-077",
+              "R06-ORD-078",
+              "R06-ORD-079",
+              "R06-ORD-080",
+              "R06-ORD-081",
+              "R06-ORD-082",
+              "R06-ORD-083",
+              "R06-ORD-084",
+              "R06-ORD-085",
+              "R06-ORD-086",
+              "R06-ORD-087",
+              "R06-ORD-088",
+              "R06-ORD-089",
+              "R06-ORD-090",
+              "R06-ORD-091",
+              "R06-ORD-092",
+              "R06-ORD-093",
+              "R06-ORD-094",
+              "R06-ORD-095",
+              "R06-ORD-096",
+              "R06-ORD-097",
+              "R06-ORD-098",
+              "R06-ORD-099",
+              "R06-ORD-100",
+              "R06-ORD-101",
+              "R06-ORD-102",
+              "R06-ORD-103",
+              "R06-ORD-104",
+              "R06-ORD-105",
+              "R06-ORD-106",
+              "R06-ORD-107",
+              "R06-ORD-108",
+              "R06-ORD-109",
+              "R06-ORD-110",
+              "R06-ORD-111",
+              "R06-ORD-112",
+              "R06-ORD-113",
+              "R06-ORD-114",
+              "R06-ORD-115",
+              "R06-ORD-116",
+              "R06-ORD-117",
+              "R06-ORD-118",
+              "R06-ORD-119",
+              "R06-ORD-120",
+              "R06-ORD-121",
+              "R06-ORD-122",
+              "R06-ORD-123",
+              "R06-ORD-124",
+              "R06-ORD-125",
+              "R06-ORD-126",
+              "R06-ORD-127",
+              "R06-ORD-128",
+              "R06-ORD-129",
+              "R06-ORD-130",
+              "R06-ORD-131",
+              "R06-ORD-132",
+              "R06-ORD-133",
+              "R06-ORD-134",
+              "R06-ORD-135",
+              "R06-ORD-136",
+              "R06-ORD-137",
+              "R06-ORD-138",
+              "R06-ORD-139",
+              "R06-ORD-140",
+              "R06-ORD-141",
+              "R06-ORD-142",
+              "R06-ORD-143",
+              "R06-ORD-144",
+              "R06-ORD-145",
+              "U03-NIE-01",
+              "U03-NIE-02",
+              "U03-NIE-03",
+              "U03-NIE-04",
+              "U03-NIE-05",
+              "U03-NIE-06",
+              "U03-NIE-07",
+              "U03-NIE-08",
+              "U03-NIE-09",
+              "U03-NIE-10",
+              "U03-NIE-11",
+              "U03-NIE-12",
+              "U03-NIE-13",
+              "U03-STEP-EXC-1935-19",
+              "U03-STEP-EXC-2006-32",
+              "U03-STEP-SET-480-36",
+              "U03-STEP-SET-694-15",
+              "U03-STEP-SET-836-10",
+              "U03-THIRD-01",
+              "U03-THIRD-02",
+              "U03-THIRD-03",
+              "U03-THIRD-04",
+              "U03-THIRD-05",
+              "U03-THIRD-06",
+              "U03-THIRD-07",
+              "U03-THIRD-08",
+              "U03-THIRD-09",
+              "U03-THIRD-10",
+              "U03-THIRD-11",
+              "U03-THIRD-12",
+              "U03-THIRD-13",
+              "U03-THIRD-14",
+              "U03-THIRD-15",
+              "U03-THIRD-16",
+              "U03-THIRD-17",
+              "U03-THIRD-18",
+              "U03-THIRD-19",
+              "U03-THIRD-20",
+              "U03-THIRD-21",
+              "U03-THIRD-22",
+              "U03-THIRD-23",
+              "U03-THIRD-24",
+              "U03-THIRD-25",
+              "U03-THIRD-26",
+              "U03-THIRD-27",
+              "U03-THIRD-28",
+              "U03-THIRD-29",
+              "U03-THIRD-30",
+              "U03-THIRD-31",
+              "U03-THIRD-32",
+              "U03-THIRD-33",
+              "U03-THIRD-34",
+              "U03-THIRD-35",
+              "U03-THIRD-36",
+              "U03-THIRD-37",
+              "U03-THIRD-38",
+              "U03-THIRD-39",
+              "U03-THIRD-40",
+              "U03-THIRD-41",
+              "U03-THIRD-42",
+              "U03-THIRD-SUP-001",
+              "U03-THIRD-SUP-002",
+              "U03-THIRD-SUP-003",
+              "U04-GRADE-01",
+              "U04-GRADE-02",
+              "U04-GRADE-03",
+              "U04-GRADE-04",
+              "U04-GRADE-05",
+              "U04-GRADE-06",
+              "U04-GRADE-07",
+              "U04-GRADE-08",
+              "U04-GRADE-09",
+              "U04-GRADE-10",
+              "U04-GRADE-11",
+              "U04-GRADE-12",
+              "U04-GRADE-13",
+              "U04-GRADE-14",
+              "U04-GRADE-15",
+              "U04-GRADE-16",
+              "U04-GRADE-17",
+              "U04-GRADE-18",
+              "U04-GRADE-19",
+              "U04-GRADE-20",
+              "U04-GRADE-21",
+              "U04-GRADE-22",
+              "U04-GRADE-23",
+              "U04-GRADE-24",
+              "U04-GRADE-25",
+              "U04-GRADE-26",
+              "U04-GRADE-27",
+              "U04-GRADE-28",
+              "U04-GRADE-29",
+              "U04-GRADE-30",
+              "U04-GRADE-31",
+              "U04-GRADE-32",
+              "U04-GRADE-33",
+              "U04-GRADE-34",
+              "U04-GRADE-35",
+              "U04-GRADE-36",
+              "U04-GRADE-37",
+              "U04-GRADE-38",
+              "U04-GRADE-39",
+              "U04-GRADE-41",
+              "U04-GRADE-42",
+              "U04-GRADE-43",
+              "U04-GRADE-44",
+              "U04-GRADE-45",
+              "U04-GRADE-46",
+              "U04-GRADE-47",
+              "U04-GRADE-48",
+              "U04-GRADE-49",
+              "U04-GRADE-50",
+              "U04-GRADE-51",
+              "U04-GRADE-52",
+              "U04-GRADE-53",
+              "U04-GRADE-54",
+              "U04-GRADE-55",
+              "U04-GRADE-56",
+              "U04-GRADE-57",
+              "U04-GRADE-58",
+              "U04-GRADE-59",
+              "U04-GRADE-60",
+              "U04-GRADE-61",
+              "U04-GRADE-62",
+              "U04-GRADE-63",
+              "U04-GRADE-64",
+              "U04-GRADE-65",
+              "U04-GRADE-66",
+              "U04-GRADE-67",
+              "U04-GRADE-68",
+              "U04-GRADE-69",
+              "U04-GRADE-70",
+              "U04-GRADE-71",
+              "U04-GRADE-72",
+              "U04-GRADE-73",
+              "U04-GRADE-74",
+              "U04-GRADE-75",
+              "U04-GRADE-76",
+              "U04-GRADE-77",
+              "U05-HEAVEN-01",
+              "U05-HEAVEN-02",
+              "U05-HEAVEN-03",
+              "U05-HEAVEN-04",
+              "U05-HEAVEN-05",
+              "U05-HEAVEN-06",
+              "U05-HEAVEN-07",
+              "U05-HEAVEN-08",
+              "U05-HEAVEN-09",
+              "U05-HEAVEN-10",
+              "U05-HEAVEN-11",
+              "U05-HEAVEN-12",
+              "U05-HEAVEN-13",
+              "U05-HEAVEN-14",
+              "U05-HEAVEN-15",
+              "U05-HEAVEN-16",
+              "U05-HEAVEN-17",
+              "U05-HEAVEN-18",
+              "U05-HEAVEN-19",
+              "U05-HEAVEN-20",
+              "U05-HEAVEN-21",
+              "U05-HEAVEN-22",
+              "U05-HEAVEN-23",
+              "U05-HEAVEN-24",
+              "U05-HEAVEN-25",
+              "U05-HEAVEN-26",
+              "U05-HEAVEN-27",
+              "U05-HEAVEN-28",
+              "U05-HEAVEN-29",
+              "U05-HEAVEN-30",
+              "U05-HEAVEN-31",
+              "U05-HEAVEN-32",
+              "U05-HEAVEN-33",
+              "U05-HEAVEN-34",
+              "U05-HEAVEN-35",
+              "U05-HEAVEN-36",
+              "U05-HEAVEN-37",
+              "U05-HEAVEN-38",
+              "U05-HEAVEN-39",
+              "U05-HEAVEN-40",
+              "U05-HEAVEN-41",
+              "U05-HEAVEN-42",
+              "U05-HEAVEN-43",
+              "U05-HEAVEN-44",
+              "U05-HEAVEN-45",
+              "U05-HEAVEN-46",
+              "U05-HEAVEN-47",
+              "U05-HEAVEN-48",
+              "U05-HEAVEN-49",
+              "U05-HEAVEN-50",
+              "U05-HEAVEN-51",
+              "U05-HEAVEN-52",
+              "U05-HEAVEN-53",
+              "U05-HEAVEN-54",
+              "U05-HEAVEN-55",
+              "U05-HEAVEN-56",
+              "U05-HEAVEN-57",
+              "U05-HEAVEN-58",
+              "U05-HEAVEN-59",
+              "U05-HEAVEN-60",
+              "U05-HEAVEN-61",
+              "U05-HEAVEN-62",
+              "U05-HEAVEN-63",
+              "U05-HEAVEN-64",
+              "U05-HEAVEN-65",
+              "U05-HEAVEN-66",
+              "U05-HEAVEN-67",
+              "U05-HEAVEN-68",
+              "U05-HEAVEN-69",
+              "U06-EMPTY-SPIRIT"
+            ],
+            "route_table_selectors": [
+              "d1/CL/n=1..109 (D's full 109-row read; four exact left-right updates)",
+              "d2/n=58 (Second Step of Cultivation)"
+            ]
+          },
+          "J_exact_override_chain": {
+            "scope": "Only U04-GRADE-40 / NOM-001055 / SU-001036-P0016 / D758 full source span [49,61); adjacent U04-GRADE-39 remains D's separate span [38,47).",
+            "producer": {
+              "task_id": "01a11424-66f0-7c53-b07b-a3719d9720e4",
+              "artifact": "build/cli-construction/m3-0079-probability-followup-producer-20261007-j/job-01/producer.md",
+              "sha256": "5D2537364C9CB527AC29A2EFAB21BDFE1853006DE63822A7783196A57B3312D9"
+            },
+            "counter_reviewer": {
+              "task_id": "01a1142d-0457-70e0-92de-e27f99461500",
+              "artifact": "build/cli-construction/m3-0079-probability-followup-counter-20261007-l/job-01/counter-review.md",
+              "sha256": "0CCB036BE43F50EE5378BF9A9856316BF10ECB429415D4307E4193306F5F3F1A"
+            },
+            "adjudicator": {
+              "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+              "artifact": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261007-probability-final/adjudication.md",
+              "sha256": "7D98EE0400042FDBB4774E8DB972F39D679A56C1C5EA4260225F7986B194CF28"
+            },
+            "selector": "U04-GRADE-40"
+          }
+        }
+      },
+      "0080": {
+        "handoff_path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-03/handoff-locks.json",
+        "handoff_sha256": "45D5C569B8240C9B50C3F8ED105FE9FEA652BCF40492EF1996EA928CD6650460",
+        "locked_inputs": [
+          {
+            "path": "AGENTS.md",
+            "sha256": "BEEA3016B68396553EC7D3CEB39D5FDA505FA161B55B8870304EDF337D9D2D80",
+            "expected_sha256": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F",
+            "matches_lock": false,
+            "read_scope": null
+          },
+          {
+            "path": "data/cli-construction/m3-reviewed-representation-common-20261007.txt",
+            "sha256": "472CF3B90CB8BDC06427C0ED62280ADC5A2F69277EE80BC8AA578012E587D44F",
+            "expected_sha256": "472CF3B90CB8BDC06427C0ED62280ADC5A2F69277EE80BC8AA578012E587D44F",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "data/nomenclature/batches/attempts/M3-N2N4-0080-20261007-local-final/adjudication.md",
+            "sha256": "DC0B6C04291D7D8ABC4117405247F8314FF0431D2C28A671AE0B4CAF13F17A41",
+            "expected_sha256": "DC0B6C04291D7D8ABC4117405247F8314FF0431D2C28A671AE0B4CAF13F17A41",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "build/cli-construction/m3-0080-bounded-rework-producer-20261006-ah/job-01/handoff-locks.json",
+            "sha256": "B0ABDBC2C7EE150EA85BB6012A82FCFF7AA25AD44D81AAD4CB5B0A379C2BAA5F",
+            "expected_sha256": "B0ABDBC2C7EE150EA85BB6012A82FCFF7AA25AD44D81AAD4CB5B0A379C2BAA5F",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "build/cli-construction/m3-0080-bounded-rework-producer-20261006-ah/job-01/producer.md",
+            "sha256": "97EC39DBED9654BD283FE1358DBC3860A15BEBF4FFD93991EC79C996A3105ED8",
+            "expected_sha256": "97EC39DBED9654BD283FE1358DBC3860A15BEBF4FFD93991EC79C996A3105ED8",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "build/cli-construction/m3-0080-bounded-rework-producer-20261006-ah/job-01/item-decisions.jsonl",
+            "sha256": "C8E7EE2E38DF71B88AA737DAB184913C44ADBB58ABF586B46EB11C55CD41EE86",
+            "expected_sha256": "C8E7EE2E38DF71B88AA737DAB184913C44ADBB58ABF586B46EB11C55CD41EE86",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "build/cli-construction/m3-0080-bounded-rework-producer-20261006-ah/job-01/use-delta.jsonl",
+            "sha256": "6F93E66E16361512751E3B9F5CC240ED7BD4CA34FBAC39576D09CB59F71406B4",
+            "expected_sha256": "6F93E66E16361512751E3B9F5CC240ED7BD4CA34FBAC39576D09CB59F71406B4",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "build/cli-construction/m3-0080-bounded-rework-producer-20261006-ah/job-01/coverage-map.jsonl",
+            "sha256": "9B91AC79CF2A581E3FE5FD69C52B7121B7FDA27A5829FE7F4DB5CF00457E4014",
+            "expected_sha256": "9B91AC79CF2A581E3FE5FD69C52B7121B7FDA27A5829FE7F4DB5CF00457E4014",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "build/cli-construction/m3-0080-bounded-rework-producer-20261006-ah/job-01/source-notes.md",
+            "sha256": "BFFA7747A204C6AF0832AAA03C5620455C3F2CBC70001905A4E72CAF74642EF6",
+            "expected_sha256": "BFFA7747A204C6AF0832AAA03C5620455C3F2CBC70001905A4E72CAF74642EF6",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "build/cli-construction/m3-0080-local-followup-producer-20261007-h/job-01/handoff-locks.json",
+            "sha256": "D68C595BFB8A06AA298F8DD01906DFD0725A885C0A4456A885942F89D17C1AEE",
+            "expected_sha256": "D68C595BFB8A06AA298F8DD01906DFD0725A885C0A4456A885942F89D17C1AEE",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "build/cli-construction/m3-0080-local-followup-producer-20261007-h/job-01/input-locks.json",
+            "sha256": "61DF4F948B52FBF620B9FD96511E218B77B30AC0520429BDD2BBC4BF5CA351CA",
+            "expected_sha256": "61DF4F948B52FBF620B9FD96511E218B77B30AC0520429BDD2BBC4BF5CA351CA",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "build/cli-construction/m3-0080-local-followup-producer-20261007-h/job-01/producer.md",
+            "sha256": "08DF1FBC9E7DFF78840145533151918A052322F24FFB33E69A59D1472F5A0888",
+            "expected_sha256": "08DF1FBC9E7DFF78840145533151918A052322F24FFB33E69A59D1472F5A0888",
+            "matches_lock": true,
+            "read_scope": null
+          },
+          {
+            "path": "build/cli-construction/m3-0080-local-followup-producer-20261007-h/job-01/precise-delta.json",
+            "sha256": "2311701D6C7DC9EA81D188717ED618E74AD4113FDCCD1668B91FE4C74099A508",
+            "expected_sha256": "2311701D6C7DC9EA81D188717ED618E74AD4113FDCCD1668B91FE4C74099A508",
+            "matches_lock": true,
+            "read_scope": null
+          }
+        ],
+        "representation_path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-03/item-decisions.jsonl",
+        "representation_sha256": "53F5ED65DA6BCFA8D7851CF03729618A5D5BA942E4C52A661AD78F7B0660B13A",
+        "outputs": [
+          {
+            "path": "assemble_representation.py",
+            "sha256": "6E95D40D8E2602D164367CEA2ADABC3797BCC8F42600FCF963478551D0A5F61E"
+          },
+          {
+            "path": "item-decisions.jsonl",
+            "sha256": "53F5ED65DA6BCFA8D7851CF03729618A5D5BA942E4C52A661AD78F7B0660B13A"
+          },
+          {
+            "path": "use-delta.jsonl",
+            "sha256": "69C5918C451591B4592E964FD49FC8E03295A296DEED8F930B66EDB874FA0CB5"
+          },
+          {
+            "path": "coverage-map.jsonl",
+            "sha256": "9B91AC79CF2A581E3FE5FD69C52B7121B7FDA27A5829FE7F4DB5CF00457E4014"
+          },
+          {
+            "path": "base-P-producer.md",
+            "sha256": "F469C3FCCD0DE156FF1F0EA8B0B91F972602E9BFC9B003A9077FAED17C9893B6"
+          },
+          {
+            "path": "source-notes.md",
+            "sha256": "BB361C5835AF08789360275EAB1119426F4C892EE23720E02483E51D52E73F15"
+          },
+          {
+            "path": "representation.md",
+            "sha256": "B50FC86547D0EECBC273D43AFB2FAEF61C94592804ECBD30E1727C412F339015"
+          },
+          {
+            "path": "local-validation.json",
+            "sha256": "794692F204DE938A7044F8F266E5A6CB9BBF66314602A3C3425925B4F8912B32"
+          }
+        ],
+        "scope": {
+          "active_item_count": 280,
+          "selected_use_count": 487,
+          "coverage_observation_count": 553,
+          "nested_observation_count": 67,
+          "R06_original_candidate_mapping_count": 52,
+          "R06_unique_original_candidate_id_count": 52,
+          "use_replacements": [
+            "D0012",
+            "D0337",
+            "D0424",
+            "D0503",
+            "D0504",
+            "D0505",
+            "D0532",
+            "D0041"
+          ],
+          "changed_item_records": [
+            "NOM-000220",
+            "NOM-000224",
+            "NOM-000454",
+            "NOM-002159"
+          ],
+          "unresolved": [
+            "1594P35 remains unresolved with its bounded Ping'er surface disposition.",
+            "The 1132P27/1144P29 original-name versus current-borrowed-name cross-package interface remains for the complete-person P."
+          ]
+        },
+        "literary_chain": {
+          "base_producer_task_id": "01a110b8-21ad-7fe1-92ef-641ea76943dd",
+          "base_counter_reviewer_task_id": "01a113fc-9250-7151-9187-8e063bd7aa6e",
+          "followup_producer_task_id": "01a1140d-01d5-7872-b896-d4a11a3e9f7e",
+          "followup_counter_reviewer_task_id": "01a11415-75be-72b0-b870-9898cc720330",
+          "current_bounded_adjudicator_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+          "current_adjudication_scope": "F01-F05 exact local overlay adopted; this does not formally accept the complete package or this assembled representation."
+        }
+      }
+    }
+  },
+  "supporting_script": {
+    "path": ".\\build\\cli-construction\\m3-current-adjudications-consolidation-20261011-dv\\job-01\\candidate-reproduction-v2\\assemble_v_projection.py",
+    "sha256": "B23D9FA45ED3480DCA129C93824E726D6EF714F57E4E11C991FF8470337BB174",
+    "role": "adapted inherited projection helper; explicit output root is constrained to a child of this job"
+  },
+  "outputs": [
+    {
+      "path": "candidate/nomenclature/chinese-origins.tsv",
+      "sha256": "242E6F67D43F058554398AAC058B4D3CA8CD51455860DCFF44B30DA92C52EB19",
+      "bytes": 8085259
+    },
+    {
+      "path": "candidate/nomenclature/english-precedents.tsv",
+      "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609",
+      "bytes": 1563307
+    },
+    {
+      "path": "candidate/nomenclature/forms.tsv",
+      "sha256": "58E8FC4F3CBF8C519328C01947A0D940C5C9A7B67C5EFDBCEFC956D36DF584C2",
+      "bytes": 122947
+    },
+    {
+      "path": "candidate/nomenclature/items.tsv",
+      "sha256": "AE5F5F4BB7A6D769074A8DDD94ED416AE2E27ECD1509D1FA658915A27723D41B",
+      "bytes": 2236143
+    },
+    {
+      "path": "candidate/nomenclature/name-analysis.tsv",
+      "sha256": "02C72D63D1088A7F1A7ECE5D2272C18FED13D3085906834EFDF36B0484A48542",
+      "bytes": 809326
+    },
+    {
+      "path": "candidate/nomenclature/rendering-candidates.tsv",
+      "sha256": "AC4B30BD207BE537C241B66B5D2D6C9B26695D8D5C6D186C5990CFADC671C165",
+      "bytes": 5339511
+    },
+    {
+      "path": "candidate/research/sources.tsv",
+      "sha256": "E31C3E8F8D6D7D6DCC349872299DC0594A94F09F78AA38D09A9D9106E221DCB5",
+      "bytes": 891443
+    },
+    {
+      "path": "candidate/termbase/aliases.tsv",
+      "sha256": "64D8B391075704269222DD59C3ECD6B3AE6A6D8FCABB3C58FCD87D546910238C",
+      "bytes": 3487
+    },
+    {
+      "path": "candidate/termbase/entities.tsv",
+      "sha256": "9F3287DFD5BB2F0A4490ECAD73F73C7422D4B4E73393C4CD56868BC909D65C16",
+      "bytes": 130918
+    },
+    {
+      "path": "candidate/termbase/relations.tsv",
+      "sha256": "D5FB34FA8486D9A505B4C55F9C0958EBA5F83FB66ECAA7EF14D1E5C0A75A4082",
+      "bytes": 883
+    },
+    {
+      "path": "candidate/termbase/term-variants.tsv",
+      "sha256": "6DB2385038B10A5323B321F6BB8893FDEA6F5C963B5E1FB1502B02932CD7FFA2",
+      "bytes": 156
+    },
+    {
+      "path": "candidate/termbase/terms.tsv",
+      "sha256": "C3D75716B45750F24A00E18DB27DCAF0527701354261C68A2921599A97B0E17F",
+      "bytes": 249607
+    },
+    {
+      "path": "owner-projection-inventory.jsonl",
+      "sha256": "ACAC1560DDB0647BAF3ADF8468D872772576DEC7E37EABEC5ED83DB9196DDE37",
+      "bytes": 62184
+    },
+    {
+      "path": "packages/0078/producer-candidate.json",
+      "sha256": "6A7C38C9C3E3968662F528E5B98F81040949D58D95EAEF9BD96B4DE430A56225",
+      "bytes": 81770
+    },
+    {
+      "path": "packages/0078/row-diff.jsonl",
+      "sha256": "31D4608CA0D709599E64DEB21A796F283B9824279ED5AD522E6C1E3C7B10F9E6",
+      "bytes": 141887
+    },
+    {
+      "path": "packages/0079/producer-candidate.json",
+      "sha256": "1ADCFA17FC5194974CD6623DDE33B383C14351A1CB4A29DDB7A46D5DD10D002E",
+      "bytes": 645122
+    },
+    {
+      "path": "packages/0079/row-diff.jsonl",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "bytes": 0
+    },
+    {
+      "path": "packages/0080/producer-candidate.json",
+      "sha256": "84DE4C81382C32C0C8B258E88FAA1FF43DE98512DE8E8874DB06CE4ECED26A61",
+      "bytes": 2459588
+    },
+    {
+      "path": "packages/0080/row-diff.jsonl",
+      "sha256": "B9A6AFC6F97BCD97FD433FB4A1863385B80400AA2B99A2C4AF7104F8704EDCB6",
+      "bytes": 1240609
+    },
+    {
+      "path": "projection-gaps.json",
+      "sha256": "B0A178A9DD8190F419A98250055110C4F3A3ABF0D937AFDB9905FC641AC3F1DD",
+      "bytes": 72097
+    },
+    {
+      "path": "projection.md",
+      "sha256": "DE7441DCDE63595B29C358DCEE9CF9D7FF68BA8D63A4B0947D7CC47EAC88767A",
+      "bytes": 3551
+    },
+    {
+      "path": "source-binding-overrides.jsonl",
+      "sha256": "9C6D26B87C9C2A1BC51AACD25C1550DC668707BC3D02FF6B4818C8920BADBCFF",
+      "bytes": 4707
+    },
+    {
+      "path": "source-version-impact.json",
+      "sha256": "514C1F9AC0D6BF9DAD143F873C73A4FE66FBE0EF6CB5D2F5A0E0D13F9C4BD698",
+      "bytes": 7181
+    },
+    {
+      "path": "standard-function-checks.json",
+      "sha256": "E3769FCFF31585A163B0D15C998DBB1FA9DFA54D517CBCACA9E625716164CF53",
+      "bytes": 70736
+    }
+  ],
+  "source_version_impact": {
+    "old_source_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+    "current_source_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+    "relocked_paragraphs": [
+      "SU-000169-P0097",
+      "SU-000289-P0026",
+      "SU-000298-P0025"
+    ]
+  },
+  "remaining_work": [
+    "Real P confirms these exact candidate bytes and resolves listed projection fields.",
+    "Distinct bilingual C reviews the locked representation and actual English use evidence.",
+    "Authorized adjudicator records an explicit disposition.",
+    "After all active M3 objects are covered, use the existing full formal M3 transaction and QA."
+  ],
+  "nonclaims": [
+    "No M3 acceptance or producer/counter-review/adjudication receipt.",
+    "No full 3318-object M3 completion or full M3 QA.",
+    "No M4, pilot translation, full translation, publication or remote write."
+  ],
+  "self_hash_policy": "This final lock manifest intentionally does not hash itself."
+}

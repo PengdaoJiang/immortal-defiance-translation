@@ -1,0 +1,41 @@
+# DV v7 独立机械核验收件边界
+
+2026-10-11。主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85`，仅核版本、覆盖与组合接口，不作文学第四审。
+
+ED/job-01 独立机械核验者 `01a129cb-1201-7b01-b93a-e9a52b15dfe0` 已完成。其 `verification-locks.json` 为 `334DA2FE556DE9E5A0A203E22F16E582FD33C11F16CE2CF2960BD22B24775327`，报告为 `8A5ED96167D302E4608FBFAEE29AD024D49AD72D6CC5C78529F63ECDD5101467`；主任务重算其9输出锁全部相符。原件在 `build/cli-construction/m3-separated-chinese-english-materialization-20261011-ed/job-01/`，原身份与冻结报告不改。
+
+收件范围：DV v7的104输入、138输出、DM200来源锁及隔离重放支持其分层候选的可复现性；12底表中11张同DM字节，sources只尾加5行，原832行不改。60份A索引不是3318对象实值完成；0079、器物和组织侧车也不等正式登记。核验不替P/C/A、全量实际用法或项目验收。
+
+报告“DG实际只有一条更新”检验的是DG/job-01东海，不是派单所指DG/job-02组织七行后继；因此该段不能作为组织七行覆盖已经验证的证据。主任务直接比较发现DV的 `candidate/chinese-successors/organizations-additions-source-dispositions.tsv`（`CA0B6D991836D457EA662F0D29DDB8BDD0A4907B65AA1D9614B480974279C75B`）仍为旧表，与实际已裁DG/job-02 `candidate-dispositions.tsv`（`9AC99DE435C88D0FCADFDDAC17504AAFB0E66829CE1218F4D5496A9D89034B23`）有七行十二字段差异：R006一、R009一、R016二、R037二、R043二、E006一、E018三。37份CX实体payload本身不因该表差异重新生产；有界接口与说明必须同时消费正确DG后继及原A。
+
+七行已由 `M3-organizations-additions-20261011-seven-final/adjudication.md`（`C5D174117369B7CB958AC37AA9E7CBE105937430077322FD5E4588D4B001A427`）裁定，完整中文A `M3-organizations-additions-20261011-chinese-final/adjudication.md`（`9401730D18118DF5B6C1B0DFC54B86E11D112503F75D2D3E491A59A6E0D733E3`）明确继承。这里没有新文学改义或新返审义务，只纠正有效版本的机械接入范围。正在执行的ED/job-02中文整理派单已明确要求该DG七行覆盖；其交稿后检查真实字节，不修改在途派单或DV旧锁。
+
+后续不能把DV旧组织表、“DG仅一条”或原P阶段pending字样当现行终裁。采用关系继续按确切P/C/A和真实后继，不复活旧道门、组织生态全异或无同指证据等已撤强断言。不把本收件变成新验收关卡或全库负审。
+
+## ED、EM安全交接后的准确继承
+
+ED03真实准备者`01a129cb-121f-7ab2-9271-874d26d35abd`已自然结束。其handoff `894274D28EA482D7E913612A67C625B6E81847A75F97CC269A033915B9F077B9`、物化manifest `059E932C53F1F4C5F43774BFA235548605A26CF9B7401DA0DAFEB4A98E55AB79`、主选投影 `F8F680D8C9FB65E39BD5D89375E04FF237600A9524007A3FF7A505014B7776D5`、缺口表 `FC4FEFFE381AA965991FB3183C14D39777FDF8AC941B192836A6AF69BFAA0165`和脚本`1759D2BCAE836FAF8EC82F87A07543D3C3E4153E47ECE7C049866F170BBEE1EC`均保原稿。主选3318的盘点可继承，727链接已有、2591链接未完成；这不是完整英语表交付或M3接受。其实际用法索引也必须继续追到完整有效载荷，不能只累计索引行。
+
+根按package机械分出四路互不相交的既有缺口636/548/898/509，合2591，与原缺口集一致；另有已裁37新增和晚到局部载荷由相应路承接，不计在原3318中。所有新标准编号留最终单一出口；准备者只给局部引用键。14个单字段限制不等于14个新文学待办，须保存已裁多构式、各自语法条件和实际用法，不能把斜线串擅自化成无条件主名。
+
+ED标准候选检查`B4D4AFE7AF7BD88892272D1AD0932CEF398B826939A57B2AD725F796BC125663`保留18项nomenclature和29项termbase错误。错误并不等于47项新文学问题：旧M2版本/三个NAME/旧证据链由当前中文后继处理；28个0079新增TERM使用了schema不支持的`proposed`，应在最终准确候选按实际生命周期处理，不能机械变approved；标准当前允许provisional/freeze-candidate/approved/deprecated。夜无忧SU899字面不见的具体owner锚接口交第四路定位已有裁定，若无已裁值须报告而非猜首锚。
+
+源登记错误准确限于新增`SRC-M3-0079-FGS-GLOSSARY-2015`的tier=`institutional-terminology`与source_kind=`dictionary`不满足现有枚举组合；不是声称其阅读未发生或取消原支持范围。原BA source-mapping及BF C明确为2015词表文本、印页56–58/PDF零起73–75，截图未成；不得伪改访问日、读过全书或抹去截图限度。最终候选的来源类别表示须由实际P确认并受C/A检查；本收件只定位契约冲突，不自行提高来源权威或更改原锁，绝不放宽validator。
+
+EM真实准备者`01a12a0c-dbfb-7b93-953e-c8ada7ff31aa`交接`F4E7FD837C61D254418C6E952A9CEF4F5C9B72DD025E1A7D2E16D5DA79239081`，67输出锁`39BFAE61223D803B311A6E70F14AF487BF76643EA0D9182164B3B0B2FA2C4D28`根全核相同。它接入正确DG69行/七行十二字段，完成37实际NOM行和ZHOR20256可逆表示；但37筛查输入仍须进入真正PROJECT处分、canonical与必要字段尚须真实中文P确认。新的EO01承担真实M2 P，EO02只核EM机械差分。不能把准备报告或根验hash变成文学接受。
+
+上述交接后M1已按既有独立链安装D9A4，安装记录`DEB695309E2754810DDA13DABC2B7AC48433CB9430A2E141079BEF4BE0504B31`，M2精确stale前件`BFBA13B4CB45886F0826C70F2175E8B247F8B7D82703F7534088AEC3DE3A6DEC`。历史稿里的B571/D82B“正式现版”保留形成时含义；新工作以明确只读旧见证和当前正式源区分，不重写旧input锁。
+
+EM独立复现EO02已收，真实任务`01a12a2f-6a3e-7663-91ee-ee87f1ee60fa`，报告`build/cli-construction/m2-d9a4-producer-and-chinese-verification-20261011-eo/job-02/build/verification-report.md`锁`900EC8648B056C282CA7CF2B70320AE18EA80EB410312D4DD1DF46F9D596A5AF`。根读全文、核17输入与67输出；65同EM字节，两项路径归一后相同。报告明确重放模板的旧版本语句不代表当前状态，37筛查sidecar也不冒正式处分。只接受这一机械核验范围，真实中文P/C/A仍另行完成。
+
+EN03部分准备已收，真实任务`01a12a2d-49de-7220-a7e3-5c18338ef17f`，交付根为`build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-03/build/candidate-delivery/`；handoff `555E5B6731CBCE1968E17A7905063D305C3786D6B5462F3B18BD5A0D7855683A`、input-output-locks `416DF05EE5EE61DF32916971C751DA69FACC57033339FA829C8092D9D1E43B4D`。根核60输入/16输出一致，并检查NOM002009的实际载荷确有G22和完整U084/U085条件、声源及有限适用范围，不只是索引。954条按对象组织的用法载荷不冒充954个独立实例或全书重读。85项owner表路由、132词类以及必要最终rendering字段待接，54先例链接仅字面重叠候选，不自动重新确认N2适用。
+
+EN03 scope-discrepancy所说NOM001344不属于本路，是根短单章号简写的歧义，不是文学冲突：原allusions A第21/55行的1344P8实际指SU-001344-P0008“魂飞破散”挂NOM-002009；第22行的670P55是另一单字源修及NOM-000091/ENT-0006、NOM-000676/ENT-0267回指。两者并非同一个NOM编号。NOM-001344仍是persons的Yunkong、锚1836P26，不迁包、不加待审、不重裁；该行政疑问已关闭。准确已裁用法与中文FORM553继续按各有效稿继承。
+
+EN03独立核验EP01已收：verification-report锁`14613B75CE6FD6ABC864B850413411741DD745A113A1C58F7351347A5355BCC2`、verification-locks `A9295D7D36F49E6AA8F8E318EC2A28049E0BBBDDC064195A6D95F6D301E3893B`。根读报告、核60输入及16对输出；22定向检查通过，三个晚到主选在候选/owner/实际用法一致，未完边界不变。报告写未能取到身份；宿主真实stdout首事件及completed request均证实任务`01a12a43-ec03-73a2-84d8-9ec28c3745f2`。这一宿主事实不改原报告、不给机械报告伪造文学收据。
+
+EN02部分准备已收：handoff-locks `0DED6DD9E9A74DFC524C43EC840BF9BB79419869B57E93313660D9803EDBB5BD`、handoff `2470052126E097494D766442E0A62394F7244D88707B18EC7EF899AF79FDFBF4`；根读说明并核72输入/74输出。548缺口已包含4条旧同形rejected行，不是再加4项；NOM1107使用已裁Mirror of Deadly Thunder。415没有ENPR行和399无owner值仅说明当前表示未齐，不证明缺乏专业先例或必须新研究。九共享根span、32/25境阶操作与81用法在锁定交付；EQ另做独立机械核验。handoff的D9A4“candidate”旧模板语句不改变当前M1已安装事实，M2版本接受仍待真实链。
+
+EN01部分准备已收：handoff-locks `B6B20DC07CEBF0B4B3C7E8CD31378732914F0712DC4D1E386A6ADC612BA1428A`、handoff `9C38751740277F6760026B60048E2BA49CE6B3B1EC01363D5FA5809BC3BEFBD0`；根读说明、核105输入/30输出。原636缺口准确为632单形局部键＋三多表达＋一个现有REND4264复用；根直接核ED现表有NOM1452的Great Heavenly Venerable Song Tian shortlisted原行，故旧ED称无精确行不作为新造行依据。NOM30/322/1996多表达留完整受审条件，非重选词；六同形rejected历史行不改。37新增、组织/道魔/称谓局部与0080的252NAME/487use/553coverage载荷均已有，389旧owner空值及37新增owner空值和必要最终字段仍未完成。ER只接独立机械核验，不把本轮准备当文学接受。
+
+EN04部分准备已收：handoff `26417B5F9BF5E36678707D12BDE24D772DFC962148658E3D763A7661713A2FA8`、handoff-locks `BCF9E968BA72FB041C25BE7A23AC4A51EC238F19AFD861C0129DCD9591A3A89C`；根核73输入/120输出，锁内ED03/明确映射冻结ED交付根。NOM3126的ED简写不是另一有效选择：places A逐项表（5696B33B…）明确采用AY/job-02/producer.md第441行（0B7B4B91…）`the Temple of the Green Demon Scorpion`及限定当地短式；根只恢复该确切有效载荷，不另裁词。NOM1389的七个BX精确field已由places A保留，词头为Heavenly Venerable’s Nie Trials，须接入0079所有当前消费者并与1390完整场所构式一致，旧REND4319不作为当前精确主选。两者交唯一组合出口ET02实际落地，不能以这份范围核对声称已完成合并。

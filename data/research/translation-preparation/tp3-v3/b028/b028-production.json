@@ -1,0 +1,402 @@
+{
+  "batch_id": "B028",
+  "task_id": "01a0fed0-aa49-70e2-83ba-a64a916d61bc",
+  "identity_source": {
+    "path": "./build/translation-preparation/tp3-cli-b028-20261003/job-01/stdout.jsonl",
+    "event": "首个thread.started事件；文件仅作只读身份核对",
+    "event_timestamp_present": false
+  },
+  "requested_model": {
+    "name": "Luna",
+    "effort": "max",
+    "source": "用户任务指令",
+    "server_verified": false,
+    "verification_limit": "请求值不等于服务端独立核实；未读取宿主request.json。"
+  },
+  "started_at": null,
+  "started_at_note": "允许读取的thread.started身份事件不含时间；未读取宿主维护的request.json。",
+  "completed_at": "2026-10-02T23:13:37Z",
+  "scope": {
+    "source_start": 865,
+    "source_end": 896,
+    "source_count": 32,
+    "paragraph_count": 1778,
+    "body_characters": 100460,
+    "first_anchor": "SU-000865-P0001",
+    "last_anchor": "SU-000896-P0052",
+    "scope_file": {
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "source_snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    }
+  },
+  "instruction_and_reader_files": [
+    {
+      "role": "AGENTS",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "role": "TP3 reading instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "TP3 criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "normal resource entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "CLI execution adjustment",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "DA1790CEDCC0E352D3E7FAFBCB988EFAF6696E6EBCFF5246B28224907F59B54D"
+    },
+    {
+      "role": "source reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE398E6CA88"
+    }
+  ],
+  "reading_method": {
+    "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window N N+1",
+    "primary_windows": [
+      {
+        "source_start": 865,
+        "source_end": 866,
+        "paragraphs": 128,
+        "characters": 6306,
+        "first_anchor": "SU-000865-P0001",
+        "last_anchor": "SU-000866-P0061",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 867,
+        "source_end": 868,
+        "paragraphs": 107,
+        "characters": 6211,
+        "first_anchor": "SU-000867-P0001",
+        "last_anchor": "SU-000868-P0055",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 869,
+        "source_end": 870,
+        "paragraphs": 124,
+        "characters": 6273,
+        "first_anchor": "SU-000869-P0001",
+        "last_anchor": "SU-000870-P0062",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 871,
+        "source_end": 872,
+        "paragraphs": 109,
+        "characters": 6182,
+        "first_anchor": "SU-000871-P0001",
+        "last_anchor": "SU-000872-P0053",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 873,
+        "source_end": 874,
+        "paragraphs": 112,
+        "characters": 6442,
+        "first_anchor": "SU-000873-P0001",
+        "last_anchor": "SU-000874-P0057",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 875,
+        "source_end": 876,
+        "paragraphs": 112,
+        "characters": 6549,
+        "first_anchor": "SU-000875-P0001",
+        "last_anchor": "SU-000876-P0046",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 877,
+        "source_end": 878,
+        "paragraphs": 115,
+        "characters": 6396,
+        "first_anchor": "SU-000877-P0001",
+        "last_anchor": "SU-000878-P0059",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 879,
+        "source_end": 880,
+        "paragraphs": 112,
+        "characters": 6400,
+        "first_anchor": "SU-000879-P0001",
+        "last_anchor": "SU-000880-P0055",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 881,
+        "source_end": 882,
+        "paragraphs": 108,
+        "characters": 6217,
+        "first_anchor": "SU-000881-P0001",
+        "last_anchor": "SU-000882-P0053",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 883,
+        "source_end": 884,
+        "paragraphs": 103,
+        "characters": 6434,
+        "first_anchor": "SU-000883-P0001",
+        "last_anchor": "SU-000884-P0051",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 885,
+        "source_end": 886,
+        "paragraphs": 101,
+        "characters": 6206,
+        "first_anchor": "SU-000885-P0001",
+        "last_anchor": "SU-000886-P0051",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 887,
+        "source_end": 888,
+        "paragraphs": 112,
+        "characters": 6241,
+        "first_anchor": "SU-000887-P0001",
+        "last_anchor": "SU-000888-P0055",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 889,
+        "source_end": 890,
+        "paragraphs": 96,
+        "characters": 5446,
+        "first_anchor": "SU-000889-P0001",
+        "last_anchor": "SU-000890-P0055",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 891,
+        "source_end": 892,
+        "paragraphs": 118,
+        "characters": 6466,
+        "first_anchor": "SU-000891-P0001",
+        "last_anchor": "SU-000892-P0057",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 893,
+        "source_end": 894,
+        "paragraphs": 113,
+        "characters": 6284,
+        "first_anchor": "SU-000893-P0001",
+        "last_anchor": "SU-000894-P0059",
+        "display": "complete; actually displayed and read"
+      },
+      {
+        "source_start": 895,
+        "source_end": 896,
+        "paragraphs": 108,
+        "characters": 6407,
+        "first_anchor": "SU-000895-P0001",
+        "last_anchor": "SU-000896-P0052",
+        "display": "complete; actually displayed and read"
+      }
+    ],
+    "primary_display_gaps": [],
+    "notes": "16个初读窗口全部实际展示并阅读；完整性计数与首末锚点吻合。未运行prepare，未写数据库或缓存。"
+  },
+  "additional_reader_calls": [
+    {
+      "kind": "query",
+      "argument": "封仙印",
+      "hits": 172,
+      "display": "truncated",
+      "read_scope": "可见前段至SU-000818-P0021；其后未显示部分，下一可见点为SU-001005-P0039；后续可见片段延至SU-001309附近。隐藏命中未读，不作不存在推断。"
+    },
+    {
+      "kind": "query",
+      "argument": "封仙石",
+      "hits": 19,
+      "display": "complete",
+      "read_scope": "19条返回记录均显示并阅读；相关证据包括SU-000852-P0050、SU-000853-P0002—0007、SU-000866-P0035及0040—0057。"
+    },
+    {
+      "kind": "window",
+      "argument": "852—853",
+      "paragraphs": 118,
+      "characters": 7213,
+      "first_anchor": "SU-000852-P0001",
+      "last_anchor": "SU-000853-P0065",
+      "display": "complete; actually displayed and read"
+    },
+    {
+      "kind": "query",
+      "argument": "一百一十人",
+      "hits": 1,
+      "display": "complete",
+      "read_scope": "唯一命中SU-000865-P0036全文。"
+    },
+    {
+      "kind": "query",
+      "argument": "一百零八仙",
+      "hits": 29,
+      "display": "complete",
+      "read_scope": "29条返回段落均显示并阅读；其中包括SU-000865-P0049、SU-000869-P0009、SU-000886-P0047等。"
+    },
+    {
+      "kind": "query",
+      "argument": "副品雷仙",
+      "hits": 4,
+      "display": "complete",
+      "read_scope": "4条返回段落均显示并阅读：SU-000865-P0062、SU-000886-P0047、SU-000912-P0049、SU-000933-P0050。"
+    },
+    {
+      "kind": "query",
+      "argument": "正品雷仙",
+      "hits": 31,
+      "display": "complete",
+      "read_scope": "31条返回段落均显示并阅读；本批相关命中含SU-000865-P0039、P0041、SU-000874-P0039—0045；检索中亦见后续职衔撤销表述。"
+    },
+    {
+      "kind": "query",
+      "argument": "仙选族",
+      "hits": 100,
+      "display": "truncated",
+      "read_scope": "可见前段至SU-000795-P0007；下一可见片段始于SU-000805-P0050，后续可见至SU-001566-P0047。中间隐藏命中未读，不作不存在推断。"
+    },
+    {
+      "kind": "window",
+      "argument": "790—791",
+      "paragraphs": 93,
+      "characters": 5172,
+      "first_anchor": "SU-000790-P0001",
+      "last_anchor": "SU-000791-P0053",
+      "display": "complete; actually displayed and read"
+    },
+    {
+      "kind": "window",
+      "argument": "792—793",
+      "paragraphs": 128,
+      "characters": 6384,
+      "first_anchor": "SU-000792-P0001",
+      "last_anchor": "SU-000793-P0066",
+      "display": "complete; actually displayed and read"
+    },
+    {
+      "kind": "query",
+      "argument": "七夕术",
+      "hits": 6,
+      "display": "complete",
+      "read_scope": "6条返回段落均显示并阅读；包含当前术法说明及SU-001277-P0011的后续回述。"
+    },
+    {
+      "kind": "query",
+      "argument": "七夕之术",
+      "hits": 11,
+      "display": "complete",
+      "read_scope": "11条返回段落均显示并阅读；含SU-000867-P0038、SU-000870-P0005/P0037/P0052、SU-000871-P0002/P0008及后续SU-001469、001471、001473相关段。"
+    },
+    {
+      "kind": "paragraph",
+      "argument": "SU-001473-P0009",
+      "display": "complete; full paragraph displayed and read",
+      "read_scope": "后文揭示祖师说辞为假，称其无力复苏李慕婉。"
+    },
+    {
+      "kind": "paragraph",
+      "argument": "SU-001473-P0010",
+      "display": "complete; full paragraph displayed and read",
+      "read_scope": "后文称所谓注入生机是李慕婉魂飞魄散的重要原因。"
+    },
+    {
+      "kind": "query",
+      "argument": "符族十八层",
+      "hits": 1,
+      "display": "complete",
+      "read_scope": "唯一命中SU-000893-P0035全文。"
+    },
+    {
+      "kind": "paragraph",
+      "argument": "SU-000866-P0048",
+      "display": "complete; full paragraph displayed and read",
+      "read_scope": "核对半丈封仙石及同段“眼下这封仙印”原句。"
+    },
+    {
+      "kind": "paragraph",
+      "argument": "SU-000865-P0036",
+      "display": "complete; full paragraph displayed and read",
+      "read_scope": "核对110、正副雷仙、余下108与36/72原句。"
+    },
+    {
+      "kind": "paragraph",
+      "argument": "SU-000865-P0039",
+      "display": "complete; full paragraph displayed and read",
+      "read_scope": "核对炎雷子授许木罗天星域正品雷仙。"
+    },
+    {
+      "kind": "paragraph",
+      "argument": "SU-000865-P0024",
+      "display": "complete; full paragraph displayed and read",
+      "read_scope": "核对整幕传送至罗天星域原句。"
+    },
+    {
+      "kind": "paragraph",
+      "argument": "SU-000871-P0008",
+      "display": "complete; full paragraph displayed and read",
+      "read_scope": "核对七日、逐日百倍、只够两日及即使不取一半仍不足三日。"
+    },
+    {
+      "kind": "paragraph",
+      "argument": "SU-000872-P0027",
+      "display": "complete; full paragraph displayed and read",
+      "read_scope": "核对李慕婉躺下后避天棺力量出现、其元婴现崩溃迹象；不据此推称已苏醒。"
+    },
+    {
+      "kind": "paragraph",
+      "argument": "SU-000890-P0021",
+      "display": "complete; full paragraph displayed and read",
+      "read_scope": "核对仙遗族与仙选族同族判断归于王林。"
+    },
+    {
+      "kind": "paragraph",
+      "argument": "SU-000878-P0013",
+      "display": "complete; full paragraph displayed and read",
+      "read_scope": "核对王林仅留神念传入周武泰、云雀子心神。"
+    }
+  ],
+  "failed_command_attempts": [
+    {
+      "intended_argument": "七夕之术",
+      "result": "调用命令重复了Python可执行文件，产生SyntaxError；source_read.py未运行、没有正文输出、没有新增阅读。"
+    }
+  ],
+  "candidate_count": 5,
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b028-20261003/job-01/production.md",
+    "sha256": "1773DC929D6FDEE8555B6A85695DAD362F59AB4D027C5A5582ABFD51BB2690B9"
+  },
+  "truncation_and_recovery": {
+    "primary_scope": "无窗口显示缺口。",
+    "broad_queries": "封仙印与仙选族两次广域检索输出截断；未补齐隐藏命中列表，也未将隐藏部分当作不存在。候选依据改由完整主窗口、完整交叉窗口及具体段落复核支撑。可见断点与实读范围逐项列于additional_reader_calls。",
+    "supplementary_reads": "查询后另有完整窗口与指定段落复读；这些只支持明确列出的候选，没有把命中数当成阅读数。"
+  },
+  "unresolved_questions": [
+    "任命段110人与此前选拔为108人的衔接过程未说明。",
+    "SU-000866-P0048将眼前半丈封仙石称作封仙印的用字意图未决。",
+    "仙选族/仙遗族的同族说是王林判断；符族与前两称谓的关系未证。",
+    "七夕术完整机制及李慕婉后续状态未在本批穷尽。",
+    "典礼中王林答语是否传至全域，所引原句未确认。"
+  ],
+  "status": "候选初选记录；不构成独立核查、正式接受或批准。"
+}

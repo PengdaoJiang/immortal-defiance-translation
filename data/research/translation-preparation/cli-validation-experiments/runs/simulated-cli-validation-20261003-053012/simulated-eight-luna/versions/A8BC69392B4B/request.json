@@ -1,0 +1,51 @@
+{
+  "status": "completed",
+  "owner_task_id": "00000000-0000-4000-8000-000000000001",
+  "started_at": "2026-10-02T21:34:29.429453+00:00",
+  "prompt_path": ".\\data\\research\\translation-preparation\\cli-full-access-probe-20261003-a.txt",
+  "prompt_sha256": "7fca76198b4b695a240a3c370b7a5b328cf902e778a899397ca0a1441ec8d0fc",
+  "task_id": "00000000-0000-4000-8000-000000000001",
+  "requested_model": "gpt-6-luna",
+  "requested_effort": "max",
+  "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+  "source_scope_sha256": "f1fc1e7bc0ff9ee30997e50b36ce7b2897eed688b699964fd665f3dace1ae037",
+  "args": [
+    "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\be3fd7e5c1969ff6\\codex.exe",
+    "--no-daemon",
+    "--ask-for-approval",
+    "never",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "danger-full-access",
+    "--model",
+    "gpt-6-luna",
+    "-c",
+    "model_reasoning_effort=\"max\"",
+    "-c",
+    "service_tier=\"default\"",
+    "-c",
+    "agents.enabled=false",
+    "--cd",
+    ".\\build\\translation-preparation\\simulated-cli-validation-20261003-053012\\simulated-eight-luna\\job-01",
+    "--output-last-message",
+    ".\\build\\translation-preparation\\simulated-cli-validation-20261003-053012\\simulated-eight-luna\\job-01\\result.md",
+    "--json",
+    "--color",
+    "never",
+    "-"
+  ],
+  "usage": [
+    {
+      "simulated": true
+    }
+  ],
+  "literary_status": "unaccepted experimental output",
+  "pid": 900001,
+  "exit_code": 0,
+  "result_sha256": "48fd9cb34abb484df2c0d29292ea746a8d31b95eb659abed88770dd2d83fb2a6",
+  "finished_at": "2026-10-02T21:34:29.443612+00:00",
+  "elapsed_seconds": 0.011
+}

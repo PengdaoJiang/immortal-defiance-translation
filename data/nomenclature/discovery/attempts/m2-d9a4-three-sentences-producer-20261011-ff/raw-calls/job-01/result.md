@@ -1,0 +1,8 @@
+已完成真实 producer **P5007**（task ID `01a12b28-ee61-7bd1-b763-1275131576a8`）。P 正文、JSON、68 文件候选副本及生成器均已锁定：
+
+- [生产稿](./build/cli-construction/m2-d9a4-three-sentences-producer-20261011-ff/job-01/data/nomenclature/discovery/m2-d9a4-three-sentences-20261011.producer.md) · [JSON](./build/cli-construction/m2-d9a4-three-sentences-producer-20261011-ff/job-01/data/nomenclature/discovery/m2-d9a4-three-sentences-20261011.producer.json)
+- [生成器](./build/cli-construction/m2-d9a4-three-sentences-producer-20261011-ff/job-01/build/prepare_candidate.py) · [输入锁](./build/cli-construction/m2-d9a4-three-sentences-producer-20261011-ff/job-01/build/input-locks.json) · [输出锁](./build/cli-construction/m2-d9a4-three-sentences-producer-20261011-ff/job-01/build/output-locks.json) · [交接锁](./build/cli-construction/m2-d9a4-three-sentences-producer-20261011-ff/job-01/build/handoff-locks.json)
+- 候选根：`build/cli-construction/m2-d9a4-three-sentences-producer-20261011-ff/job-01/build/candidate-root`，tree SHA-256 `2129F95C13D2BE549D1A0E0C21367D85F532B51B4B0E3E4BF6B1F0EFFFB19AEE`。仅 `nomenclature/items.tsv` 三句和本地 `task-receipts.tsv` 有变化。
+- 新 subject 为 `291E221095F8F04350F65CE67F67350CB7B6232887DA11BF87A0D942ADB312B8`。单次标准计算确认筛查覆盖 3,802 输入／2,156 组，valid/complete；完整 nomenclature 仍有 120 项未接受链与治理错误，本地 registry 有 2 项因 P 尚未根归档产生的诊断，详情见 [standard-check.json](./build/cli-construction/m2-d9a4-three-sentences-producer-20261011-ff/job-01/build/standard-check.json)。
+
+**产物不是 accepted，M2 尚未接受。** RCP-20261011-5008/5009 仅预留；未创建后续身份或输出。候选已可交下一位独立 C 审读。

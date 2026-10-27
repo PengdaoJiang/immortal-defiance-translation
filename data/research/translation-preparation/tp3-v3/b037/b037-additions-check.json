@@ -1,0 +1,248 @@
+{
+  "batch_id": "B037",
+  "scope": "唯一新增N01异人知情补核，未重核五原候选",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "proposer_task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+  "root_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "identity_evidence": {
+    "rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "task_id_field": "session_meta.payload.id",
+    "context_ordinal": 1301,
+    "context_timestamp": "2026-10-03T02:19:27.880Z",
+    "turn_id": "private-call-58bd1c643039284636",
+    "model_effort_fields": "turn_context.payload.model / effort",
+    "different_from_proposer": true
+  },
+  "frozen_at_utc": "2026-10-03T02:24:37Z",
+  "inputs": [
+    {
+      "role": "baseline",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "role": "critical",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "reader_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest_receive_rules",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "workspace_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    }
+  ],
+  "reviewed_inputs": [
+    {
+      "path": "./docs/research/translation-preparation/tp3-b037-check.md",
+      "sha256": "D60C6832C03B5F8B106990028654F771061C95F794486290F32C4C25BAF877C5"
+    },
+    {
+      "path": "./build/translation-preparation/tp3-v3/b037-check.json",
+      "sha256": "756487989241CBD4C7BAEEB1847FA731CE7F202D2980268F032CE158367B465F"
+    }
+  ],
+  "receipt_order": "两受审hash串行匹配后提取N01和元数据；随后实际核原句及充分邻段。",
+  "verdict": {
+    "id": "B037-N01",
+    "disposition": "保留最小短注候选",
+    "anchors": [
+      "SU-001183-P0022",
+      "SU-001183-P0039",
+      "SU-001183-P0041",
+      "SU-001183-P0042",
+      "SU-001183-P0043",
+      "SU-001183-P0045",
+      "SU-001183-P0046",
+      "SU-001184-P0001",
+      "SU-001184-P0002",
+      "SU-001184-P0003",
+      "SU-001184-P0004",
+      "SU-001184-P0005",
+      "SU-001184-P0006",
+      "SU-001184-P0007",
+      "SU-001184-P0008",
+      "SU-001184-P0009"
+    ],
+    "claim": "1183认出同类珠并感叹天逆，1184才判断仿造；称石珠/珠子，十为此洞收取数量；无五行图案而有模糊符文，石种炼料未由称名/灰光鉴定。",
+    "certainty": "司马墨玉简为祭炼记录；王林强判仿造、失败品及制作者亲见；掌握过很有可能、掌尊莫非、界外知己或许各保强度；现场十珠各封神通可确认。",
+    "use_hypothesis": "减少天逆专名与相似物强并、十珠误数和提前揭示；按1183/1184两阶段取用，未做TP4收益实测。",
+    "limits": "说明性简称非本段正式另立名；不裁掌尊制作、不追天逆全史、失败原因或每珠全部神通。",
+    "formal_status": "中文研究候选，不approved，不正式接受"
+  },
+  "actual_displays": [
+    {
+      "chunk": "1cec41",
+      "output_ordinal": 1326,
+      "display_utc": "2026-10-03T02:20:50.122Z",
+      "first": "SU-001183-P0016",
+      "last": "SU-001183-P0046",
+      "paragraphs": 31,
+      "characters": 2117,
+      "text_mismatches": [],
+      "truncated": false,
+      "exit_code": 0,
+      "contiguous_actual_sequence": true
+    },
+    {
+      "chunk": "2e7929",
+      "output_ordinal": 1326,
+      "display_utc": "2026-10-03T02:20:50.122Z",
+      "first": "SU-001184-P0001",
+      "last": "SU-001184-P0015",
+      "paragraphs": 15,
+      "characters": 914,
+      "text_mismatches": [],
+      "truncated": false,
+      "exit_code": 0,
+      "contiguous_actual_sequence": true
+    }
+  ],
+  "cost": {
+    "actual_source_calls": 2,
+    "selected_sufficient_context_reads": 2,
+    "paragraph_occurrences": 46,
+    "body_characters": 3031,
+    "novel_queries": 0,
+    "repeated_current_source_reads": 0,
+    "truncation": 0,
+    "recovery": 0,
+    "failed_source_reads": 0
+  },
+  "exposure": {
+    "informed_not_blind": true,
+    "root_or_other_N01_check_answers_not_read": true,
+    "incidental_proposal_extraction": "N01提取同时带出O08/O09普通药物观察、接稿成本及上下文元数据，未重核这些内容或原五候选，披露而非零曝光。",
+    "after_own_B040_B042_blind": "本次接触B037提议与1183-1184段落发生于B040/042先行冻结之后，后续阶段二须说明；两先行不回填。"
+  },
+  "self_audit": {
+    "scope": "自身机械显示、引用和版本自检；不冒称第三人文学审核",
+    "quote_checks": [
+      {
+        "anchor": "SU-001183-P0022",
+        "quote": "古怪的石珠",
+        "matches": true
+      },
+      {
+        "anchor": "SU-001183-P0041",
+        "quote": "十个婴儿拳头大小的珠子",
+        "matches": true
+      },
+      {
+        "anchor": "SU-001183-P0046",
+        "quote": "天逆",
+        "matches": true
+      },
+      {
+        "anchor": "SU-001184-P0002",
+        "quote": "并没有五行图案",
+        "matches": true
+      },
+      {
+        "anchor": "SU-001184-P0004",
+        "quote": "仿造天逆",
+        "matches": true
+      },
+      {
+        "anchor": "SU-001184-P0005",
+        "quote": "定然亲眼见过天逆",
+        "matches": true
+      },
+      {
+        "anchor": "SU-001184-P0005",
+        "quote": "很有可能掌握过天逆",
+        "matches": true
+      },
+      {
+        "anchor": "SU-001184-P0006",
+        "quote": "莫非也是那掌尊",
+        "matches": true
+      },
+      {
+        "anchor": "SU-001184-P0007",
+        "quote": "或许",
+        "matches": true
+      },
+      {
+        "anchor": "SU-001184-P0008",
+        "quote": "已经各自封印了神通",
+        "matches": true
+      },
+      {
+        "anchor": "SU-001184-P0009",
+        "quote": "均都是失败品",
+        "matches": true
+      }
+    ],
+    "all_actual_texts_match": true,
+    "all_necessary_displays_complete": true,
+    "missing_key_anchors": [],
+    "check_public_chunk": "e08497",
+    "input_binding_verified": true
+  },
+  "preserved_blinds": [
+    {
+      "path": "./docs/research/translation-preparation/tp3-b040-blind.md",
+      "sha256": "557EC0798C2A15D63974C405740A9DFDFEBEB7BEA9E490B001C6A478C88E670C"
+    },
+    {
+      "path": "./build/translation-preparation/tp3-v3/b040-blind.json",
+      "sha256": "6837E0BF564559C30EC37FAFC764AFA20BDBE4CD581F9C2EF9366B1E38CC0B91"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b042-blind.md",
+      "sha256": "EE1AD4B05C152E02E0241BCF51929CCC10A8757D557601BE8E1AC3FD864FCADD"
+    },
+    {
+      "path": "./build/translation-preparation/tp3-v3/b042-blind.json",
+      "sha256": "2649CC5BC665951B20F07B662B0F2065D983C9E0A4A85BEE46E45648D7B87E9D"
+    }
+  ],
+  "report": {
+    "path": "./docs/research/translation-preparation/tp3-b037-additions-check.md",
+    "sha256": "55F5B7D6B23521FDBE4B34C77ED078593F6964D4CCD4B76D8DF71EB8DE552C88"
+  },
+  "next_step": "按父任务已授权顺序完成本补核后接B040阶段二，再接B042，不自行派工。",
+  "status": "N01异人知情补核已完成，无额外实质新增或需阻塞的缺证；不代表任何正式门禁通过。"
+}

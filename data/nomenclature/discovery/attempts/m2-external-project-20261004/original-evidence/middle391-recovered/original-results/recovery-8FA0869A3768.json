@@ -1,0 +1,10 @@
+{
+  "failed_task_id": "01a10472-95da-7f70-8438-f8b0ee72542c",
+  "failed_job_unchanged": true,
+  "original_script": "build\\cli-construction\\resume-m2-middle391-payload-20261004-e\\job-01\\build_payload.py",
+  "sha256": "AEE9F930ADB80C6A92741B74EB385CCD7787BCFD7DA3975560BD372468598FA8",
+  "change": "Retain all existing inventory owners in the mapping input, including already-deprecated NOM-001189 and NOM-001199. Their status, identity and cultural conclusions do not change.",
+  "before": "owner_by_id = {row[\"item_id\"]: row for row in current_items if row[\"research_status\"] != \"deprecated\"}",
+  "after": "owner_by_id = {row[\"item_id\"]: row for row in current_items}",
+  "new_literary_acceptance": false
+}

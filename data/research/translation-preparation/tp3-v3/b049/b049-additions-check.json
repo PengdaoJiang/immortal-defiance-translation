@@ -1,0 +1,614 @@
+{
+  "artifact_type": "TP3 B049 新增三项知情异人补核",
+  "batch": "B049",
+  "status": "已冻结：N01、N03收窄后建议保留，N02转普通查证；中文实验建议，非正式接受",
+  "task_id": "01a0ffec-2a87-7d02-a8fe-9e5b03b8cb3b",
+  "proposer_task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+  "identity": {
+    "source": "本job stdout.jsonl首行",
+    "event": {
+      "type": "thread.started",
+      "thread_id": "01a0ffec-2a87-7d02-a8fe-9e5b03b8cb3b"
+    },
+    "distinct_from_proposer": true,
+    "proposer_identity_source": "用户派工及受审锁定b049-check.json的task_id；不把owner或继承环境ID作为本任务身份",
+    "owner_or_environment_id_used": false,
+    "started_at": "2026-10-03T04:01:02.478548+00:00",
+    "model": {
+      "requested": "gpt-6-astra",
+      "effort": "xhigh",
+      "evidence": "本job宿主request.json的requested_model/requested_effort字段",
+      "server_route_independently_verified": false
+    }
+  },
+  "access_date": "2026-10-03",
+  "frozen_utc": "2026-10-03 04:13:35 UTC",
+  "scope": {
+    "included": [
+      "B049-N01",
+      "B049-N02",
+      "B049-N03"
+    ],
+    "excluded": "不重核B049原九项，不读根统合或其他批答案，不续批、不派生、不联络、不合并；旧施工、TP5、正式M0—M7暂停",
+    "writes": [
+      "additions-check.md",
+      "additions-check.json"
+    ],
+    "authorization": "2026-10-03临时CLI全权限仅为技术权限；文学职责限本次TP中文补核",
+    "english_translation_or_naming": false,
+    "external_english_editions_or_catalogs_consulted": false,
+    "approved": false,
+    "net_benefit_demonstrated": false
+  },
+  "exposure": {
+    "mode": "知情有界补核；非盲查",
+    "before_source": "已见用户给定题目、锚点和待核关注点；先核受审MD哈希，再核JSON哈希，吻合后显示N01—N03",
+    "limited_exposure_deviation": "定位标题及读取开篇元数据时附带显示原九项标题和总体结论；未打开九项条目正文，不据此重核或给九项意见",
+    "root_integration_or_other_batch_answers_read": false,
+    "own_blind_artifact": false,
+    "inherited_reading_claimed_as_own": false
+  },
+  "bindings": {
+    "source_snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    "scope_v3": {
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "review_md": {
+      "path": "./docs/research/translation-preparation/tp3-b049-check.md",
+      "sha256": "E54E356311DF7F0553D3529B584EE240FE46ABC912B7B530CA0FA6E2F920E0F4"
+    },
+    "review_json": {
+      "path": "./build/translation-preparation/tp3-v3/b049-check.json",
+      "sha256": "E36D1AE95A986EDF2BAAD459D7C62222F3B4BEB038E819560733BD640BF00347"
+    },
+    "criteria": {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "reading_instructions": {
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    "execution_adjustment": {
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    "reader": {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    "agents": {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "prompt": {
+      "path": "./build/translation-preparation/tp3-cli-b049-additions-astra-20261003/job-01/prompt.txt",
+      "sha256": "EF10A8841FEA4D231BD52C38B5529541F4BB00BCFCCF95C69FBC8D41522B6D2B"
+    },
+    "report": {
+      "path": "./build/translation-preparation/tp3-cli-b049-additions-astra-20261003/job-01/additions-check.md",
+      "sha256": "13280D891DB12B56D963CC2BD2901BD56237372A86162B12B355E2A7E7E999A5"
+    }
+  },
+  "reception": {
+    "latest_rule": "execution-adjustment-20261003.md 最新接收要求：机械检查收轻",
+    "sequential_review_hash_check_order": [
+      "review_md",
+      "review_json"
+    ],
+    "expected_hashes_matched": true,
+    "source_snapshot_registry_scope_matched": true,
+    "rechecked_at_self_audit": true,
+    "claim_limit": "仅绑定此次所用版本与本任务必要证据，不复审原九项、不复核整批初选分母、不新增长审计文件"
+  },
+  "public_display": {
+    "evidence_location": "本job stdout.jsonl中的公开exec_command结果；下列范围由当前执行者实际显示并阅读",
+    "content_operations_in_order": [
+      {
+        "reader": "window 1552 1552",
+        "display": {
+          "first": "SU-001552-P0001",
+          "last": "SU-001552-P0060",
+          "paragraphs": 60,
+          "characters": 3164
+        },
+        "full_unit_display": true,
+        "purpose": "N01当前计数和意向；N02对话条件与归墟"
+      },
+      {
+        "reader": "window 1568 1568",
+        "display": {
+          "first": "SU-001568-P0001",
+          "last": "SU-001568-P0057",
+          "paragraphs": 57,
+          "characters": 3339
+        },
+        "full_unit_display": true,
+        "purpose": "N03空间揭示及认识强度；N01未来计划"
+      },
+      {
+        "reader": "window 1559 1559",
+        "display": {
+          "first": "SU-001559-P0001",
+          "last": "SU-001559-P0056",
+          "paragraphs": 56,
+          "characters": 3118
+        },
+        "full_unit_display": true,
+        "purpose": "N02熟语改写、朝圣语境与正门具体所指"
+      },
+      {
+        "reader": "window 1551 1551，定向显示P47—56",
+        "display": {
+          "first": "SU-001551-P0047",
+          "last": "SU-001551-P0056",
+          "paragraphs": 10,
+          "characters": 483
+        },
+        "full_unit_display": false,
+        "purpose": "核大成的是赠剑本身；未显示的其余段不计实读"
+      },
+      {
+        "reader": "window 1565 1565",
+        "display": {
+          "first": "SU-001565-P0001",
+          "last": "SU-001565-P0053",
+          "paragraphs": 53,
+          "characters": 3121
+        },
+        "full_unit_display": true,
+        "purpose": "N03石门、环圈通道、撞墙及此前空间感受"
+      },
+      {
+        "reader": "window 1567 1567",
+        "display": {
+          "first": "SU-001567-P0001",
+          "last": "SU-001567-P0055",
+          "paragraphs": 55,
+          "characters": 3110
+        },
+        "full_unit_display": true,
+        "purpose": "N03取箭返程、门墙分开及裂墙辨认"
+      },
+      {
+        "reader": "window 1566 1566，定向显示P1—13",
+        "display": {
+          "first": "SU-001566-P0001",
+          "last": "SU-001566-P0013",
+          "paragraphs": 13,
+          "characters": 637
+        },
+        "full_unit_display": false,
+        "purpose": "N03通道尽头天空、巨箭和大地；其余段不计实读"
+      },
+      {
+        "reader": "query 门不是我",
+        "hits": 3,
+        "displayed_anchors": [
+          "SU-001382-P0009",
+          "SU-001382-P0014",
+          "SU-001568-P0031"
+        ],
+        "complete_display": true,
+        "purpose": "自主窄查银衣女子声源，避免将1568回忆作再次现场发言"
+      },
+      {
+        "reader": "window 1382 1382，定向显示P1—18",
+        "display": {
+          "first": "SU-001382-P0001",
+          "last": "SU-001382-P0018",
+          "paragraphs": 18,
+          "characters": 979
+        },
+        "full_unit_display": false,
+        "purpose": "补足查询邻文，核银衣女子发声与王林安慰；其余段不计实读"
+      }
+    ],
+    "body_truncations": [],
+    "body_missing_evidence_affecting_conclusions": [],
+    "instruction_output_exception": "首次合并输出中execution-adjustment说明截断，已补读86行至末；最新职责、模型和收轻接收节完整显示；不涉及小说正文截断",
+    "no_keyword_only_or_exit_code_reading_claim": true,
+    "complete_B049_reread_claim": false
+  },
+  "checks": [
+    {
+      "id": "B049-N01",
+      "disposition": "收窄后建议保留",
+      "adopted_text": "王林原有微弱杀戮本源；收剑后旁白已计六道，并非待吸收才可计六道。赠剑本身是一道完整且大成的杀戮本源，王林却仍计划等因果、生死、真假三源全部大成，在轰空门一瞬炼化吸收；1568仍是未来计划。战之印记明说并非本源，不添为第七道。1552已破空门的是清水，不是王林。",
+      "evidence": [
+        {
+          "anchor": "SU-001551-P0051",
+          "quote": "你将之炼化感悟，便有了杀戮本源",
+          "voice": "清水当面赠剑说明",
+          "force": "人物言语；炼化感悟尚为受者行动"
+        },
+        {
+          "anchor": "SU-001551-P0053",
+          "quote": "此剑，便是一道完整且大成的杀戮本源！",
+          "voice": "旁白",
+          "force": "明确断言赠剑本身状态"
+        },
+        {
+          "anchor": "SU-001552-P0001",
+          "quote": "空门破，涅力流，清水一身青衣",
+          "voice": "旁白",
+          "force": "清水破门后的现场"
+        },
+        {
+          "anchor": "SU-001552-P0003",
+          "quote": "很微弱，仅仅是诞生而已",
+          "voice": "旁白",
+          "force": "王林本来已有少量杀戮本源"
+        },
+        {
+          "anchor": "SU-001552-P0004",
+          "quote": "王林的本源，便成为了六道",
+          "voice": "旁白",
+          "force": "本处已计六道"
+        },
+        {
+          "anchor": "SU-001552-P0004",
+          "quote": "并非本源的战之印记",
+          "voice": "旁白",
+          "force": "明示排除于本源名目"
+        },
+        {
+          "anchor": "SU-001552-P0005",
+          "quote": "等自己的因果、生死、真假三道本源全部大成后",
+          "voice": "旁白叙述王林意向",
+          "force": "三源大成为计划先决条件"
+        },
+        {
+          "anchor": "SU-001552-P0005",
+          "quote": "在轰空门的一瞬间，去吸收那杀戮本源",
+          "voice": "旁白叙述王林意向",
+          "force": "轰门瞬间吸收仍是将来计划"
+        },
+        {
+          "anchor": "SU-001568-P0048",
+          "quote": "他要去让自己的生死、因果、真假本源大成",
+          "voice": "旁白叙述王林意向",
+          "force": "此时仍待大成"
+        },
+        {
+          "anchor": "SU-001568-P0049",
+          "quote": "他要在大成之后，再炼化那清水所赠杀戮本源之剑",
+          "voice": "旁白叙述王林意向",
+          "force": "此时仍待炼化，不是已成第三步"
+        }
+      ],
+      "distinction": "旁白的已有数量、赠物状态、人物将来计划分别保留；清水与王林不能互换主体",
+      "use_at": [
+        "SU-001552-P0003—SU-001552-P0005",
+        "SU-001568-P0048—SU-001568-P0049"
+      ],
+      "value_hypothesis": "跨章保存名目计数与完成状态的短约束，有助防止拥有、大成、吸收、轰门相互替换；未测消费收益",
+      "disclosure_limit": "只写当地已然与计划；不追本源增长史，不补实际完成日期",
+      "local_fact_unresolved": []
+    },
+    {
+      "id": "B049-N02",
+      "disposition": "转普通查证，不新增独立TP卡片",
+      "adopted_text": "清水托付王林：如果将来死且尚有完整尸体，葬故乡、不留墓名；一丈之土是身后归处，家若无则葬天地。王林另以自己若先死为条件，请清水送回朱雀星赵国王家。归乡段在王林感受中把“物是人非”改为“物非人非”，不能把“人非”也全归因于朝圣安排；“从正门进去”指经星外阵法回乡，不是已进王家宅门。",
+      "evidence": [
+        {
+          "anchor": "SU-001552-P0014",
+          "quote": "如果有一天我死了，如果我还有完整的尸体",
+          "voice": "清水对王林说",
+          "force": "死亡及完整尸体双条件"
+        },
+        {
+          "anchor": "SU-001552-P0014",
+          "quote": "葬在我的家乡，墓碑上，不要留名，一丈之土，便是我最好的归墟",
+          "voice": "清水对王林说",
+          "force": "无名归葬；归墟为此处身后归处"
+        },
+        {
+          "anchor": "SU-001552-P0015",
+          "quote": "如果家也没了呢",
+          "voice": "王林问",
+          "force": "进一步假设；不证明家已毁"
+        },
+        {
+          "anchor": "SU-001552-P0016",
+          "quote": "那便葬在天地之中",
+          "voice": "清水答",
+          "force": "承接无家假设的备用安排"
+        },
+        {
+          "anchor": "SU-001552-P0018",
+          "quote": "若我死在你前面，送我回朱雀星，赵国，王家",
+          "voice": "王林对清水说",
+          "force": "另一个托付；条件不与清水的完整尸体条件混并"
+        },
+        {
+          "anchor": "SU-001552-P0020",
+          "quote": "这是承诺！",
+          "voice": "旁白",
+          "force": "承诺已经成立，未来事件未因此发生"
+        },
+        {
+          "anchor": "SU-001559-P0026",
+          "quote": "物是人非",
+          "voice": "贴近王林感受的旁白",
+          "force": "原熟语"
+        },
+        {
+          "anchor": "SU-001559-P0026",
+          "quote": "就连那恒古不变的物，似也有了改变",
+          "voice": "贴近王林感受的旁白",
+          "force": "物的改变保留似及主观感受"
+        },
+        {
+          "anchor": "SU-001559-P0026",
+          "quote": "而是成为了物非人非",
+          "voice": "贴近王林感受的旁白",
+          "force": "一字改写；不能改回熟语"
+        },
+        {
+          "anchor": "SU-001559-P0028",
+          "quote": "他当年临走时，没有这个阵法",
+          "voice": "旁白承接王林记忆",
+          "force": "眼前变化的具体依据"
+        },
+        {
+          "anchor": "SU-001559-P0043",
+          "quote": "没有直接迈入朱雀星，而是选择从阵法进入",
+          "voice": "旁白",
+          "force": "星外阵法作为归乡入口"
+        },
+        {
+          "anchor": "SU-001559-P0044",
+          "quote": "既然回家了，他便要从正门进去",
+          "voice": "旁白解释王林行动",
+          "force": "这里不是王家宅门"
+        }
+      ],
+      "corrections": [
+        "保留清水的双条件，不把完整尸体条件自动移给王林",
+        "两人承诺已成立；所托之死、葬及家毁均不能据假设写成已发生",
+        "不将人事变化全归因于朝圣安排",
+        "正门的当地所指为星外阵法入口；不是实际王家宅门",
+        "两片段并列不构成已证的直接跨章呼应"
+      ],
+      "use_at": [
+        "SU-001552-P0012—SU-001552-P0020",
+        "SU-001559-P0024—SU-001559-P0051"
+      ],
+      "preparation_value": "各自邻文已充分说明条件、意义、改写和动作；并作跨章卡缺乏额外必要互释作用，普通查证即可。此判断不以正常可查到自动否决所有准备价值",
+      "possible_reuse": "主任务若精简既有归乡材料可复用限定；本任务未读C05正文，未宣称与其已经合并",
+      "cultural_minimum_entry": [
+        {
+          "term": "归墟",
+          "local_sense": "无名归葬对话中的身后归处",
+          "existing_M2_entry": "核对该词族背景与此处用法的关系；不因当地义明确或小说虚构而豁免",
+          "external_research_performed": false
+        },
+        {
+          "term": "物是人非／物非人非",
+          "local_sense": "既有表达中的“是”被“非”替换，连物也变的归乡感受",
+          "existing_M2_entry": "保留固定表达背景及改写功能；不推定某篇典源、最早用例或直接借用",
+          "external_research_performed": false
+        }
+      ],
+      "local_fact_unresolved": [],
+      "disclosure_limit": "文化入口未研究不能冒充已完成M2；无需为本次当地判断建立家谱或考据任务"
+    },
+    {
+      "id": "B049-N03",
+      "disposition": "收窄后建议保留",
+      "adopted_text": "十九层石门后先是环圈通道，尽头才是十九层；取箭后循原路回十八层，另一面裂墙通域外战场。1568已明示十八层在域外战场、墙是凶兽头骨。神识先破隔膜再探尽边界，王林认出战场碎片为奇异之门一部分；朱雀星因它诞生仍带“似乎”。此门究竟是什么、与银衣女子所说之门是否同一，当地尚未确定。“两个门”不含十九层入口石门；“域外”也不能仅凭字面改称“界外”。",
+      "evidence": [
+        {
+          "anchor": "SU-001565-P0031",
+          "quote": "直接撞在那石室之壁上",
+          "voice": "旁白",
+          "force": "裂墙起因；与石门分开"
+        },
+        {
+          "anchor": "SU-001565-P0040",
+          "quote": "还不是真正的第十九层，而是一条奇异的通道",
+          "voice": "旁白",
+          "force": "石门后先通道"
+        },
+        {
+          "anchor": "SU-001565-P0040",
+          "quote": "这通道的尽头，方是十九层所在",
+          "voice": "旁白",
+          "force": "入口不等于目的空间"
+        },
+        {
+          "anchor": "SU-001565-P0047",
+          "quote": "他本就是在朱雀星地底深处",
+          "voice": "叙述连着王林关于泥土与异界的感受",
+          "force": "保留此前认知，不把1568后知前置"
+        },
+        {
+          "anchor": "SU-001566-P0005",
+          "quote": "露出部分就有数万丈之长的……箭",
+          "voice": "旁白描述王林所见",
+          "force": "十九层天空窟窿中实见巨箭"
+        },
+        {
+          "anchor": "SU-001567-P0049",
+          "quote": "回到了符文族，第十八层",
+          "voice": "旁白",
+          "force": "循通道过石门返回"
+        },
+        {
+          "anchor": "SU-001567-P0050",
+          "quote": "这石门再次闭合",
+          "voice": "旁白",
+          "force": "回十八层后再次关门"
+        },
+        {
+          "anchor": "SU-001567-P0055",
+          "quote": "域外战场！",
+          "voice": "王林喃喃",
+          "force": "裂墙外辨认，不是石门改名"
+        },
+        {
+          "anchor": "SU-001568-P0001",
+          "quote": "不是在朱雀星地底深处，而是建在了这域外战场中",
+          "voice": "王林引语",
+          "force": "当地位置明示；未标为向众人公开宣告"
+        },
+        {
+          "anchor": "SU-001568-P0006",
+          "quote": "这凶兽的一小片头骨",
+          "voice": "旁白描述所见",
+          "force": "墙的材料与所处位置已明"
+        },
+        {
+          "anchor": "SU-001568-P0018",
+          "quote": "还是域外战场，但其范围，却是更大",
+          "voice": "旁白",
+          "force": "隔膜外仍是域外战场，不另换界外"
+        },
+        {
+          "anchor": "SU-001568-P0023",
+          "quote": "他的神识，覆盖了这域外战场的全部范围",
+          "voice": "旁白",
+          "force": "到真正边缘，认识条件已达"
+        },
+        {
+          "anchor": "SU-001568-P0025",
+          "quote": "似乎朱雀星就是因为它而诞生",
+          "voice": "叙述王林发现并带似乎",
+          "force": "起源联系仍属推测强度"
+        },
+        {
+          "anchor": "SU-001568-P0027",
+          "quote": "朱雀星，是门的一部分",
+          "voice": "王林回想老朱雀临死传授",
+          "force": "记忆中言语；与P28发现的主体不能混同"
+        },
+        {
+          "anchor": "SU-001568-P0028",
+          "quote": "这由碎片化作的域外战场，赫然就是一个奇异之门的一部分",
+          "voice": "旁白记王林认出",
+          "force": "认识已明确，不再列为全部未知"
+        },
+        {
+          "anchor": "SU-001568-P0029",
+          "quote": "到底是什么门",
+          "voice": "王林引语",
+          "force": "进一步身份仍是疑问"
+        },
+        {
+          "anchor": "SU-001568-P0031",
+          "quote": "门不是我打开的……门不是我开的",
+          "voice": "王林心中回忆银衣女子之语",
+          "force": "不是女子在当地新发言"
+        },
+        {
+          "anchor": "SU-001568-P0032",
+          "quote": "他不知道这两个门，说的是否是同一个",
+          "voice": "旁白",
+          "force": "两门回指为碎片所系门与银衣女子所说门"
+        },
+        {
+          "anchor": "SU-001382-P0009",
+          "quote": "门不是我打开的……不是我",
+          "voice": "银衣女子恐惧哭泣中的言语",
+          "force": "否认不能自动升级为客观责任结论"
+        },
+        {
+          "anchor": "SU-001382-P0014",
+          "quote": "门不是我打开的……真的不是我",
+          "voice": "银衣女子喃喃",
+          "force": "既有原场景声源"
+        },
+        {
+          "anchor": "SU-001382-P0017",
+          "quote": "我知道不是你打开的门，不要去想了",
+          "voice": "王林安慰银衣女子",
+          "force": "安慰不是独立证实"
+        }
+      ],
+      "reference_constraints": [
+        "十九层入口石门、十八层裂墙、碎片所属奇异之门、银衣女子所说之门按各处指称处理，不因都有门字而合并",
+        "1565进入石门不等于已经抵达真正十九层；环圈通道尽头才是十九层",
+        "1568 P32两个门回指碎片所系门及银衣女子之门，不包括入口石门；这也不证明所有门终极绝不相同",
+        "1568 P27回想老朱雀说朱雀星是门的一部分，P28王林认出域外战场是门的一部分；不能因此径写朱雀星就是战场碎片",
+        "神识突破隔膜后仍是域外战场；不将隔膜外另称界外，也不追加全空间归属研究",
+        "1568 P30—31是王林心中回忆银衣女子之言；1382才是她实际发声的场景",
+        "银衣女子否认及王林安慰不是客观开门责任定案；不展开责任史"
+      ],
+      "use_at": [
+        {
+          "source": "SU-001565-P0031—SU-001565-P0053",
+          "release": "入口、通道及此前感受；不提前加入1568空间揭示"
+        },
+        {
+          "source": "SU-001567-P0048—SU-001567-P0055",
+          "release": "返程及门墙分开"
+        },
+        {
+          "source": "SU-001568-P0001—SU-001568-P0033",
+          "release": "按神识扩大次序取用位置、碎片认识、两门回指及其未知"
+        }
+      ],
+      "value_hypothesis": "短小空间与指称约束可减少同字强并、入口误写目的空间和后知前置；尚未测英译或净收益",
+      "local_fact_unresolved": [
+        {
+          "anchor": "SU-001568-P0029",
+          "question": "奇异之门进一步究竟是什么",
+          "status": "当地仍为王林疑问；不宣称全书未知"
+        },
+        {
+          "anchor": "SU-001568-P0032",
+          "question": "碎片所系门与银衣女子所说门是否同一个",
+          "status": "当地明确不知道"
+        },
+        {
+          "anchor": "SU-001568-P0025",
+          "question": "朱雀星是否因这碎片诞生",
+          "status": "保留似乎，不升级客观确证"
+        }
+      ],
+      "disclosure_limit": "十八层位置、头骨墙、隔膜外仍是域外战场、战场碎片被认出为门的一部分均已明；不永久悬置，不扩全门史或空间网络"
+    }
+  ],
+  "handoff_self_check": {
+    "performed_by": "01a0ffec-2a87-7d02-a8fe-9e5b03b8cb3b",
+    "independent_of_proposer": true,
+    "additional_independent_reviewer": false,
+    "label": "本执行者交稿自检；不能冒充另一任务的独立核验",
+    "mechanical_checked_utc": "2026-10-03T04:10:45.758609+00:00",
+    "checks": {
+      "exact_quote_anchor_pairs_checked": 43,
+      "quote_pairs_match_registry_and_displayed_scope": true,
+      "displayed_scope_rows_match_snapshot_line_and_recorded_text_hash": true,
+      "markdown_explicit_anchors_within_read_scope": true,
+      "markdown_source_quotes_match_actually_read_chinese": true,
+      "current_thread_started_read_directly": true,
+      "requested_model_source_read": true,
+      "source_and_review_hashes_match_dispatch": true
+    },
+    "literary_self_read": "将每项名词、动作主体、条件、声源、确认强度和揭示时点对回已完整显示原句；程序仅检查身份、版本与引用，不代替文学判断",
+    "material_exceptions": [],
+    "ancillary_note_reference": "additions-check.md末节一处备注：不追平继承稿附属次数字数，重复显示及部分窗口元数据不加覆盖",
+    "receipt_or_formal_gate_written": false
+  },
+  "unresolved": {
+    "blocking_local_evidence_gaps": [],
+    "preserved_textual_unknowns": "仅N03列明的当地门之身份／同一性及起源似乎；非全书未知声明",
+    "cultural_background": "N02最小入口留在既有M2职责，本次未做外部中文考据；当地语义核查不因此悬置",
+    "measured_benefit": "本次无消费对照、英译或净收益实测，不能记已证",
+    "final_disposition_authority": "建议交主任务取舍和受控整理；本任务不合并"
+  },
+  "report": {
+    "path": "additions-check.md",
+    "sha256": "13280D891DB12B56D963CC2BD2901BD56237372A86162B12B355E2A7E7E999A5"
+  },
+  "freeze_note": "JSON绑定已冻结MD；JSON自身SHA256在最终回复报告，不构造循环哈希，不改旧稿或宿主文件"
+}

@@ -1,0 +1,4088 @@
+{
+  "schema_version": 1,
+  "artifact_type": "r1-bounded-chinese-rework-producer-proposal",
+  "producer_task_id": "/root/r1_v06_rework_producer",
+  "context_policy": "isolated-context",
+  "context_statement": "实际启动fork_turns=none；未继承旧生产会话。本次先读既有反审再对当前critical逐段核读，是返工producer，不冒称blind-context counter。",
+  "created_at": "2026-09-19",
+  "review_state": "ready-for-independent-counter-review",
+  "stage": "M2",
+  "substage": "N0/N1",
+  "existing_batch_ids": [
+    "M2-N0-V06-07",
+    "M2-N1-0026",
+    "M2-N1-0029",
+    "M2-N1-0031",
+    "M2-N1-0100"
+  ],
+  "readable_dossier_path": "data/nomenclature/discovery/r1-20260919-v06-rework.producer.md",
+  "input_manifest_sha256": "78B1DC0DC9505EF1BC754776644E9B83CB94D68C5AE507D3D7A93F04E5E915E3",
+  "subject_sha256": "765F6922249B717636A086A6982778F69AE57CCBDC6A0B11E55E9F16E49FD5CC",
+  "subject_definition": "canonical payload only; excludes top-level metadata and input_manifest, which is separately hashed",
+  "input_manifest": {
+    "file_locks": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 4198,
+        "sha256": "1C8D9751F271246599209BAAAA296D7B91587C703DC548882500949A85947DA4"
+      },
+      {
+        "path": "docs/editorial/codex-governance.md",
+        "bytes": 8907,
+        "sha256": "6C95D5EFD5368E1D7A50548F227FA3E40F84B26B9975CACFACD7565CB44D9242"
+      },
+      {
+        "path": "docs/workflow/route-revision-20260919.md",
+        "bytes": 10960,
+        "sha256": "3F74A9FA42EA9517182B0B7467465B0404CBCF0E9C08AA5A73F1F07C732139F5"
+      },
+      {
+        "path": "data/nomenclature/schema.md",
+        "bytes": 21960,
+        "sha256": "3986359D71B47A58E52297E5F009717E61EA768500C394F596AB7B24280C0AC6"
+      },
+      {
+        "path": "data/governance/schema.md",
+        "bytes": 6927,
+        "sha256": "B4ACD1D60C2894F486653622486276CF27E973E7D3BE1BCF7FC5BF57E4F82440"
+      },
+      {
+        "path": "data/nomenclature/discovery/r1-20260919-n0-v06-07.counter-review.md",
+        "bytes": 28058,
+        "sha256": "A4BAA355E8F5B7E6CB0BC8137E2E9D9D5426528B62FD9150DB089868C8AFE116"
+      },
+      {
+        "path": "仙逆.txt",
+        "bytes": 20375366,
+        "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+      },
+      {
+        "path": "data/editorial/patches.json",
+        "bytes": 142020,
+        "sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+      },
+      {
+        "path": "build/zh-critical.txt",
+        "bytes": 20375175,
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+      },
+      {
+        "path": "build/manifests/paragraphs.jsonl",
+        "bytes": 80834594,
+        "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+      },
+      {
+        "path": "build/manifests/source-units.jsonl",
+        "bytes": 1370066,
+        "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+      },
+      {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "bytes": 2077560,
+        "sha256": "ACBAE9E17235ECDFDDFBE89FAE2F568567F31F76DF9FD53047C72B6E21B4FC5F"
+      },
+      {
+        "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+        "bytes": 3891292,
+        "sha256": "E64BF1F2423844B1D038F3DC4167D4D2675EEDB7DC5A0E44C4478BA118DF1E98"
+      },
+      {
+        "path": "data/nomenclature/discovery/m2-final-authority-refresh-20260831.producer.md",
+        "bytes": 10038,
+        "sha256": "360303160FF7B59BADF2DC195D9FF165BC2E4B89BAA43185D271732D7C3BBE71"
+      },
+      {
+        "path": "data/research/sources.tsv",
+        "bytes": 39929,
+        "sha256": "E546C05DE99EA08F48C4BF4BAA974474D565754E0E9A4E2A577AF5DCAB41CE66"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "bytes": 2261200,
+        "sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "bytes": 126633,
+        "sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "bytes": 5308184,
+        "sha256": "A90018740A2E475041C18C6D2AC60E1844398900F3E587443DF4CF5829EA9000"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "bytes": 543388,
+        "sha256": "FAA46258EA412F82A0651BF4C9D2702541B547ED0E4CD95E88F7E557E9623A8C"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "bytes": 3301806,
+        "sha256": "C06343A60DA85CFDA157609ACC7686E20DC2B053C752407D5ABE83235F4C3BAC"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N0-V06-07.m2-repair-20260828.producer.json",
+        "bytes": 15761,
+        "sha256": "6E07E7E7AB68EDD864FA9773A416D0D9A21F842282E5CDA943CFAA8F86BE72DA"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0026.m2-repair-20260828.producer.json",
+        "bytes": 29483,
+        "sha256": "F52639F1CC58A56A1C31B62F7C3471012D93D59B82BD4B872912549A04DA08C8"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0029.m2-repair-20260828.producer.json",
+        "bytes": 31327,
+        "sha256": "7A173254089D295D6E0C39881468098BACE04728A92CE92F5D0E61FC3FB1F670"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0031.m2-repair-20260828.producer.json",
+        "bytes": 31005,
+        "sha256": "2842ECFAF42503298214F6F66C836AEC6EB26D2A0ABD7D205FF0A4E612E1453E"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0100.m2-repair-20260828.producer.json",
+        "bytes": 30454,
+        "sha256": "9CEC0DD67F316CA5F09A8AE9A985B403FC93B1242751E9C1AE0BCA210CFE83E2"
+      }
+    ],
+    "scope_locks": [
+      {
+        "scope_id": "SU-000530",
+        "heading": "第545章 统领",
+        "paragraph_count": 59,
+        "critical_sha256": "BD1BEE4FB00BCB1AFB3641A98981CF1DB7C6660B785272D399551FEAAE1FD3D7",
+        "unit_record_sha256": "F3860E03B7EBC0EA4B973F770FE43FE98FB7812436AB9003833B4500B401A755",
+        "paragraph_record_set_sha256": "6FD1422EFD610DA6517EA894B2CAE2E7F8DC94DF1F3CC80C4A28733D896234D3",
+        "old_package_record_sha256": "4EF64A2CEEB6420010391B5F47836BCD8B50ED65571D681A85483517065421D8",
+        "old_ledger_record_sha256": "7EF215CDDF5AD996D7FC18C2F63302370C67465B3E857CC92AC72FBAABC9A1C9"
+      },
+      {
+        "scope_id": "SU-000531",
+        "heading": "第546章 妖兵",
+        "paragraph_count": 66,
+        "critical_sha256": "D59F6D20FBE33BA6D82B963F6EBA14A935152A8F775B5F0091B6EE177E2972E2",
+        "unit_record_sha256": "79C572FDF24922D922523356F54B20FD84AA3DA903E8CB865BBBDC288DB0535C",
+        "paragraph_record_set_sha256": "CAA92540AA84D3B55CB0E42BED0B24952B06619487B97A79F39FA5502B4D087F",
+        "old_package_record_sha256": "06C9BB294608EE0EC2A9DEFDEB6E9B9C119556F0ABA16D76400C4570D5F66714",
+        "old_ledger_record_sha256": "64BA496F6671A3B8645F92C1E751B79E9112E53085526BEDEFD319A35C78EAEC"
+      },
+      {
+        "scope_id": "SU-000532",
+        "heading": "第547章 黑甲军营",
+        "paragraph_count": 59,
+        "critical_sha256": "E9AF716F8028086871DCA43DF1D50DDC9A597239D32EF51B15388754511695BA",
+        "unit_record_sha256": "D91B77F327FC6352F325FC52AF011F16A9AB1E6559F26268EB4FB809FF6FF7F3",
+        "paragraph_record_set_sha256": "744E5950BEBBFA4A738C65CE2642603DE104167DB504E08132F0016CA6CDD409",
+        "old_package_record_sha256": "CEBF9387E36372394B9E0E0EFE50B804A11E2290CF567AEB72FCEC61BF6CD72F",
+        "old_ledger_record_sha256": "CFEA28BFB7ED5FF5218ADDA021AE20034C6B6727918917FA129725C82C1296FF"
+      },
+      {
+        "scope_id": "SU-000533",
+        "heading": "第548章 沉默的可怕",
+        "paragraph_count": 57,
+        "critical_sha256": "A95ECC31090288BFAA001A3F30873E00371DCC9E26F3BA2881E94DEE0767DB21",
+        "unit_record_sha256": "162F9F0F5942B8B0814004AFAB0324B2EFEBF6AC93B794A5B571EBE4C988FBB1",
+        "paragraph_record_set_sha256": "348698DC28B5792F69740E81303FC68A3DA32148207E78C58FFFD09283EAA1F0",
+        "old_package_record_sha256": "6A1DEF991F7FD4ADCF0FDFC07031CFF41F46B2D4C91740A16579034A77BC82DC",
+        "old_ledger_record_sha256": "781CFEF56E4BDD03A116AFE034DB3EDE97B6A5482CCE8736BE1F173ED3E3CA09"
+      },
+      {
+        "scope_id": "SU-000534",
+        "heading": "第549章 立威",
+        "paragraph_count": 60,
+        "critical_sha256": "A1038E77772D72EFF58F6B44AD1741FEFDCAF774927D65E73E505B36505BD9CA",
+        "unit_record_sha256": "7D0E14092DC51AFEA95D755C1172FD63BB59CCA3DDB27C43EE99A6B2F7D58952",
+        "paragraph_record_set_sha256": "5C7442834F804305A504A13BD9ED941F5A097B8EFC6CE7178058945C1115E58B",
+        "old_package_record_sha256": "7267D0A8723E2B953C238929E1852529F68D03D3355C4D06C9E60CBB2437CC0F",
+        "old_ledger_record_sha256": "81DFB8E917A9D4AD74575687E7529D67257116F8B1B684B8803A50481C994907"
+      },
+      {
+        "scope_id": "SU-000535",
+        "heading": "第550章 姚惜雪",
+        "paragraph_count": 72,
+        "critical_sha256": "EA38CDF99287FDBFCFBDD7AE8075394F35B91875CC21FF13A0552786978492F2",
+        "unit_record_sha256": "96B1EC6DA222F5A9582484083BE4F7DE892526356FE79794DA01E881A3B6BC2A",
+        "paragraph_record_set_sha256": "570AEFA83D7088BCD126CC6AD275E5CD102235122C8AB1890E29A35C79E40231",
+        "old_package_record_sha256": "06BD325DD732052C903D6E4527E888FD4CC32F92171CD1D39C70660604ABCEFB",
+        "old_ledger_record_sha256": "74A2BE8FACB4ADA288A2BF8FEA07C05F5BF6B26C1D7FAD8EBB331DF51D703690"
+      },
+      {
+        "scope_id": "SU-000536",
+        "heading": "第551章 交易",
+        "paragraph_count": 60,
+        "critical_sha256": "9B4D90A1ED4FC621283DF1B9DB5FEF4039D3786FC9D579DF1BCA5C3AD45F07FD",
+        "unit_record_sha256": "916A3CBC272263FE1CBEE140C3F8936498B5909A0FEC6EBCAA3AED8158A6328E",
+        "paragraph_record_set_sha256": "D0A63FCEFD207FC73070C7F078E9541936E7E81EE694D34311C7396F83D9D5C4",
+        "old_package_record_sha256": "4255F6DF733473D30C4EC123A7C9170F0F97E707FDEDDBB04D857F024744B1C1",
+        "old_ledger_record_sha256": "98FB1C652EC6A9C40CFCAF7FBA214677C4434FB99006A79C5F5FB23B5C95DDBD"
+      },
+      {
+        "scope_id": "SU-000537",
+        "heading": "第552章 血魂丹",
+        "paragraph_count": 64,
+        "critical_sha256": "F6E26C0D4EC98ED4D2C688BD58690E32E1172E0169305877B3C599883D144A7F",
+        "unit_record_sha256": "A42C469D358A49DE7F5EA3675E343F9A5937A7BFF3C1A2EFA19F1348A215822A",
+        "paragraph_record_set_sha256": "2EB5A3498D4216CD4EB10E0AB2B1AA235AD739B1A7136A0E23773E4C3209FE10",
+        "old_package_record_sha256": "6CC43D63AD4588F80178CD4FD782B6CFFC58A173B27C99292BB36AC4289A14EB",
+        "old_ledger_record_sha256": "810334802B8ABB9542A15BDBF7789CDEB403A0CF6F27CF49E6C2E1EE0023D458"
+      },
+      {
+        "scope_id": "SU-000538",
+        "heading": "第553章 仙晶",
+        "paragraph_count": 60,
+        "critical_sha256": "38FB75AB1D45B3DB176BA75EA879578C7E84567DAB0F0C47C48055A9A660B22B",
+        "unit_record_sha256": "78FA3FB251A288674F9982701F1DBC2CEDBC893B15532FBD0DE0483C3DA27492",
+        "paragraph_record_set_sha256": "5AF4FFEF9ACF1F99B41ECDDE64CE3EBF6DFA16FFC9B464518F3D0462357DD38A",
+        "old_package_record_sha256": "EF9D0BC36BC02B00FAD58572C633D72F18BCE073FC77B78F95E83C408E5EA1EA",
+        "old_ledger_record_sha256": "9634FB555DC75E86F2AF544D7230D273F106BAC0F12EBEB5B5B1B8E3D05FDD31"
+      },
+      {
+        "scope_id": "SU-000539",
+        "heading": "第554章 六笔金符",
+        "paragraph_count": 59,
+        "critical_sha256": "0F31B828B2ED78EBE601988C2129FA82602AE722FBF0815BABDAA0B52E38BB1E",
+        "unit_record_sha256": "BE72612D8AD0167B93F59C421F627EB26C47E2E2F62B9B78A4E682CE6FEAD79A",
+        "paragraph_record_set_sha256": "B0EBB382E486E3E114F202ED8ECB1E60446D261B16493042C1292C4A5747651F",
+        "old_package_record_sha256": "616BD7F82FB3AB2BFE7803BFF2C91B7B1ADEC4153B6046849557E95943174E7E",
+        "old_ledger_record_sha256": "D91EFAD3B03A16C09178F6CC873B9BE17B0EB165F89A785108C69531166D0AF4"
+      },
+      {
+        "scope_id": "SU-000540",
+        "heading": "第555章 三符归一",
+        "paragraph_count": 56,
+        "critical_sha256": "99372EF2B2827EB3268B08B143A72649F69BBB9A73EB66AE48FAB04E919BE8EE",
+        "unit_record_sha256": "E57BAB75A76215E46428C16866FC4F25670B7E89FA0F27FEF649A108EF6700F3",
+        "paragraph_record_set_sha256": "59F2C3158631669322E1C275B8BA12C36B641431C9DECB98BD65127FFA48CF78",
+        "old_package_record_sha256": "B4E73D5EBBA198DBF4056CA4A9B25ECD86F2E82C2B523BC58DCE60559F6CAFD6",
+        "old_ledger_record_sha256": "90141B74AA1176B2C01A55FAB4BBF9A92DA24B2DF2BDC1F52AECE5E6FACED5FE"
+      },
+      {
+        "scope_id": "SU-000541",
+        "heading": "第556章 扭转乾坤（1）",
+        "paragraph_count": 55,
+        "critical_sha256": "671D3987CF3EF9FD0F2FD7C0C064DE07F322E2723029EDDB6E9C4E7BB7941CDD",
+        "unit_record_sha256": "10FB32914D72344F393A9B814372CCCD4EFF12F940C45A06518757DE00280217",
+        "paragraph_record_set_sha256": "8729F7FAF5B24F795C6B86D682483DB03B5397DAD19F5EF46CA3AD505E365D70",
+        "old_package_record_sha256": "DA64FA1D40235D316D443899F503E13DD78FF0F46D08C386557A4B835555FAAE",
+        "old_ledger_record_sha256": "E2563634FE49C651AD62F23232BA0B80366D5B37BFEC7CABCF02A9A8C6DF272F"
+      }
+    ],
+    "n1_locks": [
+      {
+        "item_id": "NOM-000513",
+        "batch_id": "M2-N1-0026",
+        "old_ledger_record_sha256": "7C0B42C004F0E990F645A4FF888F028376ACFFA56D088FA8E35D877BEB2BB2B2"
+      },
+      {
+        "item_id": "NOM-000568",
+        "batch_id": "M2-N1-0029",
+        "old_ledger_record_sha256": "79E1000A4D525531FB7207F9A2A50AA68EC36CEF0BA64818269BCE2309D5E641"
+      },
+      {
+        "item_id": "NOM-000621",
+        "batch_id": "M2-N1-0031",
+        "old_ledger_record_sha256": "37EE3D27A80D28649B57F251E318756B69281DBB6AA3E2E871ADF5962FB98651"
+      },
+      {
+        "item_id": "NOM-000572",
+        "batch_id": "M2-N1-0029",
+        "old_ledger_record_sha256": "2FD6616D6A3F72C5FEFD7A83CC87195ADA30B84C3C4F94A3589455D85ED669D7"
+      },
+      {
+        "item_id": "NOM-001984",
+        "batch_id": "M2-N1-0100",
+        "old_ledger_record_sha256": "D1DE647467AC2C7FB4B628BEE22E561FBC94940B9E004094AE5C5584633AFF35"
+      },
+      {
+        "item_id": "NOM-000070",
+        "batch_id": "M2-N1-0004",
+        "old_ledger_record_sha256": "5B5EDED21A2233F57B0B8ED8298E2A1E3B1AD8CB880C99C3F7D4A29D9052FD42"
+      },
+      {
+        "item_id": "NOM-000569",
+        "batch_id": "M2-N1-0029",
+        "old_ledger_record_sha256": "716E5D49F116C9D45BFC8C5ECC7F49AE0715AE74F8A1EF601373850583994513"
+      },
+      {
+        "item_id": "NOM-000570",
+        "batch_id": "M2-N1-0029",
+        "old_ledger_record_sha256": "8385F6FA59E8BCFCCCE6CED37B1BF90D5F5EFBF0D64F60AAFE44A376970FB842"
+      },
+      {
+        "item_id": "NOM-000571",
+        "batch_id": "M2-N1-0029",
+        "old_ledger_record_sha256": "7D6F13B5DD11A66A3C62D3DFCCD916BCB5F477936C4199E5ECAC998C6A683D99"
+      },
+      {
+        "item_id": "NOM-000573",
+        "batch_id": "M2-N1-0029",
+        "old_ledger_record_sha256": "040C522DA847E40D0702CDBB1B837D55F26B982BDB4B87F3BFA4DF575C2BCEFD"
+      }
+    ],
+    "candidate_record_locks": [
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000513",
+        "record_count": 1,
+        "sha256": "7DF5E145420ED9C580D88CE5FF7A910E6C707861B159AFC4EE60B0018B75B887"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000568",
+        "record_count": 1,
+        "sha256": "8E0D58626EC058F3565EAC651A0F1B1A81ED11910B048264A8F230393FA16382"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000621",
+        "record_count": 1,
+        "sha256": "A16E3E3ED0DFF70312C1B61E6C5B05BF58BCF7DE4071FC3AAE38067FFFC5B676"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000572",
+        "record_count": 1,
+        "sha256": "72AF6C7528EBD6DDB4A9845A865232C78B4BD594DDCD5D337F3EA71D05D12485"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-001984",
+        "record_count": 1,
+        "sha256": "06FD096B0CEA365D8343925AEDB816839F143D91168EFE8E868B5119F6F16B88"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000070",
+        "record_count": 1,
+        "sha256": "96CB326222A7CAB786271ABE4DB7C55B922DADBB0B7FAE48846765DAFE29EBD7"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000569",
+        "record_count": 1,
+        "sha256": "6141CA4FE721219B04523F701EDAE7DDC09B3AC253EF7441416F2C66289B8B5A"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000570",
+        "record_count": 1,
+        "sha256": "08F90EE922B5475C736AF84071C23A166AF5D7A23C52BF34C6FDCDBE68B4F398"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000571",
+        "record_count": 1,
+        "sha256": "7C51ABA02D62C45EC984568A7B764962E2FC86A8A4F8DBE3835C62BBBA60AF8F"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000573",
+        "record_count": 1,
+        "sha256": "4B8AB236C71E0493E80839EBE3B879B51E903DA50E96B63A4DD2550EC30523CF"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000513",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000568",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000621",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000572",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-001984",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000070",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000569",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000570",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000571",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000573",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000513",
+        "record_count": 4,
+        "sha256": "3F9C61CBF4D4E5A1C8494943D64BA97C6CE13B44D7A49FAA3A7D2DDB8721DF58"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000568",
+        "record_count": 3,
+        "sha256": "E4DDD5FE69CDB44EC5C222CC34150A49C263707D0A7D7121A32F540F30446B82"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000621",
+        "record_count": 3,
+        "sha256": "47C4CE4510B6A402EE033D471E3A24BC33F17981055F047807D908D412F0DA1C"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000572",
+        "record_count": 3,
+        "sha256": "D902D0F0BE9219C5084DB270F736A05EDD045C4356036E4E6353515E5A45080C"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-001984",
+        "record_count": 1,
+        "sha256": "4355B049F330B507C095004D6D80E36618CB10ED1C259319DE1EC9A8FE80CDEC"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000070",
+        "record_count": 3,
+        "sha256": "4310C134E774FE68439E3F3A4C813D890B9A77B2BB00D1839254217E67772064"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000569",
+        "record_count": 3,
+        "sha256": "EE6945A5E9CC42CA574E6D578880235D4085B5F0D206C20864DA8A2EBC0D2827"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000570",
+        "record_count": 3,
+        "sha256": "44724F3804AAD68B9B59D4DBE85EAD1435DA82A5F0A27E80DA35A9194F927105"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000571",
+        "record_count": 3,
+        "sha256": "53D1B3095E3CBC025D2C8A025D56FB6CF59B517E3518027D57808281580F12C1"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000573",
+        "record_count": 7,
+        "sha256": "B5AF427E452ED2F8A739A5BBA40AA78271E7BFD6F8B78A6A466309C6C3D5FD4A"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "item_id": "NOM-000513",
+        "record_count": 2,
+        "sha256": "9144CBCFEA6BE37BD4429653FBCAA89DE0859FBCFA87B0D55196B2F037ED738E"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "item_id": "NOM-000568",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "item_id": "NOM-000621",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "item_id": "NOM-000572",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "item_id": "NOM-001984",
+        "record_count": 1,
+        "sha256": "34131C2E6C414C6D07F777065AADD871610BA55B311B5B77C2C00A44AB09158D"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "item_id": "NOM-000070",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "item_id": "NOM-000569",
+        "record_count": 1,
+        "sha256": "3AFDCF56E407541B95B1846D4B74FCC2F55FD5661B290E3FCA3A85C73A0A45CD"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "item_id": "NOM-000570",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "item_id": "NOM-000571",
+        "record_count": 1,
+        "sha256": "2A59AA265123260E5FF693EA069A689CC9E81890B11F059A74E15114C83B33E5"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "item_id": "NOM-000573",
+        "record_count": 0,
+        "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000513",
+        "record_count": 4,
+        "sha256": "8F33DAE1E9C0EECF7301CE2A8C992B5D754D0427CC010312D8DA8986023DD66C"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000568",
+        "record_count": 4,
+        "sha256": "9599CBD66B788FE501A9401D287A0BC7893226006530CE188F65E8EB429323D7"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000621",
+        "record_count": 4,
+        "sha256": "4D222F1B8FD9BB5F46B9796CBE00664734BE6760363D67491BB27CE9C9B3303D"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000572",
+        "record_count": 4,
+        "sha256": "108911A0A89CB2B501BBD20DAEA160EC3CE02146BA4DC76396CA0B9EEF7AB487"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-001984",
+        "record_count": 1,
+        "sha256": "71DD77E11B05751520C38487D7789B474DCF2FDEEF4707BCA903CAF75B828CCB"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000070",
+        "record_count": 4,
+        "sha256": "ABFCE83356107778CAA101476C32E8C947BE42925EA76B9BE6499A53B8402134"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000569",
+        "record_count": 4,
+        "sha256": "15F9F88A7498AAB7A2A5AF94E6929C3755B4EB13393AE79816B8FB68815253A9"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000570",
+        "record_count": 4,
+        "sha256": "092C28F96EA5649CFB78794B2EAC9BB90181C3C7C472449A8A4476AFAD530291"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000571",
+        "record_count": 4,
+        "sha256": "DE6674DC249ABBF53ED3FAB8D4A56D0D345C90DD405867A134BBD20F63E5156B"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000573",
+        "record_count": 4,
+        "sha256": "1E9302FB97DB102C0130DBAED00A9113A4A2C732E6B5A0361E7AFAC7C8A26CC0"
+      }
+    ],
+    "supplemental_range_locks": [
+      {
+        "scope_id": "SU-000191",
+        "first": 1,
+        "last": 5,
+        "paragraph_record_set_sha256": "C74DADC81F7D3E6A7F438D7564B04D401B58C4691A0EEC94671EADF9039E1954"
+      },
+      {
+        "scope_id": "SU-000443",
+        "first": 1,
+        "last": 30,
+        "paragraph_record_set_sha256": "A291D091CA6EE948CDA51C1855EF0AD3DFD32E50E8F2A22E2DAF1830567ABE95"
+      },
+      {
+        "scope_id": "SU-000500",
+        "first": 34,
+        "last": 37,
+        "paragraph_record_set_sha256": "D07D1A02469F4013D377D2A137B34730C34D21B65D3905E998B1E9C0EF14A3DC"
+      },
+      {
+        "scope_id": "SU-000527",
+        "first": 42,
+        "last": 61,
+        "paragraph_record_set_sha256": "301C7F6F88D77F068EDE1F430C477BE10EB8D709A4FE10D5E141F14576B44649"
+      },
+      {
+        "scope_id": "SU-000528",
+        "first": 1,
+        "last": 18,
+        "paragraph_record_set_sha256": "DBFB8E4171E3591E38F588308897FEC9D6B3C6E8111D377B81EF635041BB1DC1"
+      },
+      {
+        "scope_id": "SU-000542",
+        "first": 1,
+        "last": 62,
+        "paragraph_record_set_sha256": "04B69C02A47384F6D30A5980AF6999FA1CF7071EE3EAB8345C46227BBB89BFE8"
+      },
+      {
+        "scope_id": "SU-000549",
+        "first": 7,
+        "last": 13,
+        "paragraph_record_set_sha256": "C6623F181C776323AD1C5EC0E48540661D484A943C6E76157EB31288B2C75F17"
+      },
+      {
+        "scope_id": "SU-000550",
+        "first": 27,
+        "last": 35,
+        "paragraph_record_set_sha256": "4BB9DE0F7F27522E99DFEF9D39897BEAD8CE92CC346A8075CF32F62D60E858C8"
+      },
+      {
+        "scope_id": "SU-000552",
+        "first": 59,
+        "last": 61,
+        "paragraph_record_set_sha256": "FB07C93459EBD509308B10350DFE63AB3E01E806899131D9E89A5E0B15CA1300"
+      },
+      {
+        "scope_id": "SU-000554",
+        "first": 30,
+        "last": 33,
+        "paragraph_record_set_sha256": "764219BB4A3AEED0AFAA2C2474F3B05C4AAA2DB9640234D15DD8E7C6B232CC75"
+      },
+      {
+        "scope_id": "SU-000566",
+        "first": 18,
+        "last": 24,
+        "paragraph_record_set_sha256": "C624CF966D367B7EE6E4FC891CF8DF11F22A61D2FF1AE1E73B951FE7B9ACC67B"
+      },
+      {
+        "scope_id": "SU-000593",
+        "first": 40,
+        "last": 49,
+        "paragraph_record_set_sha256": "C3FCE0AF7A20CC4CB4605065394D62D19FD28E1AF61AA0CF7C80B2E1CF224F11"
+      },
+      {
+        "scope_id": "SU-000594",
+        "first": 1,
+        "last": 16,
+        "paragraph_record_set_sha256": "73C972AAA09F31BB9D46F7DDCDE908BFE84286658F385D2B11BF0D46D217E5F5"
+      },
+      {
+        "scope_id": "SU-000601",
+        "first": 47,
+        "last": 54,
+        "paragraph_record_set_sha256": "FD8AD989F84B8F9AFD6CEB59865EA20E4A193CF0DAFB972655AB569B46AE968A"
+      },
+      {
+        "scope_id": "SU-000616",
+        "first": 12,
+        "last": 27,
+        "paragraph_record_set_sha256": "DFD70636200BCC85CCF30A55C520ABCCEC3052729C4B3FFA79BF683B767031F2"
+      },
+      {
+        "scope_id": "SU-000616",
+        "first": 40,
+        "last": 43,
+        "paragraph_record_set_sha256": "AC92828628F5928DCE8928933805517EC2C5A1D070561C7247C5A4FF0CD78A7B"
+      },
+      {
+        "scope_id": "SU-000672",
+        "first": 45,
+        "last": 55,
+        "paragraph_record_set_sha256": "302C27FD0594936B997ED96842B9F99DB12EC9EDA4A9F70CB47916DDE91D4357"
+      },
+      {
+        "scope_id": "SU-000747",
+        "first": 40,
+        "last": 49,
+        "paragraph_record_set_sha256": "027FF9009777C2551FD280B074DD693373279DF1FE7B9A640F9FBE6B9023F433"
+      },
+      {
+        "scope_id": "SU-000748",
+        "first": 14,
+        "last": 27,
+        "paragraph_record_set_sha256": "0517C1DCCDF4148EBEA4244206AE6F5FC446BF4D9FEBB81C7526FE805DE5144E"
+      },
+      {
+        "scope_id": "SU-000748",
+        "first": 39,
+        "last": 43,
+        "paragraph_record_set_sha256": "2A6480A2145FF85D800BE6D51CDDE3FF6FEC8B04CB25D65C55C4A5AF0A8C6FC8"
+      },
+      {
+        "scope_id": "SU-000276",
+        "first": 2,
+        "last": 2,
+        "paragraph_record_set_sha256": "85B55D3D9EA040B5083F436CB5080C19A0D3708CBF853BBE500E6E7A83B05683"
+      },
+      {
+        "scope_id": "SU-000793",
+        "first": 53,
+        "last": 53,
+        "paragraph_record_set_sha256": "0348E91951AE8841DB34843048990497A6D76BC082051D70B5828B60CE54F89F"
+      }
+    ],
+    "anchor_hashes": {
+      "SU-000530-P0042": "482C5686B73C388904162F986B288ACC1A993BDD9BD36069C035B4A555A81D1E",
+      "SU-000530-P0041": "C199AB42445913CB1BAA0AA2D6BE864E31585732B0F90E523A5E4E8CDC9E2737",
+      "SU-000530-P0043": "EDEB00A1EC33F54A92A165D4E0079EC5BAFD8A1440B4738D2DBC00D978072EF1",
+      "SU-000530-P0044": "7F0011E7D4CFCC544D82259B5A2C41093F1FC5E511E0C99CCC57B47707C2F3FA",
+      "SU-000530-P0045": "1D0B2567970B15E5AC65C8851A974969804AA2D4013C78325DD9FF7EEEDAA5BC",
+      "SU-000530-P0046": "DD99F63DDA97533429364529E89BD657A05195D56031F71E21B96C38A0A5C156",
+      "SU-000530-P0054": "6D6F9A6A16F0E69AE4F2F3F881513D3D7D182A14BB4093E31CA4006AA95534C1",
+      "SU-000530-P0057": "7E76E9FFCCDE6E6B755B163D7C5F7762E0E6353390FB96052B019ADCAE631137",
+      "SU-000531-P0003": "E9732074A2FCCF6114CF8E772DF1C2595C5245F36256BCF3C468B5953BB1ACE1",
+      "SU-000531-P0029": "DDFBA1FE77B55E545A6C217971DA21264A4FCD87B61F0D74835AC5F773658A47",
+      "SU-000531-P0036": "7809E7724E055CA192BD18DF82B68FDA9B065ABC143D6A3E76765202E0EF01D8",
+      "SU-000534-P0045": "1AC0E1DE415C92234AC13C765282A5BC2941D15859FBEDD797CA638653B748CB",
+      "SU-000534-P0056": "F63A35AEDE89E5F8C828D27216738E6B6E9FC2B095F855798136668B2244139E",
+      "SU-000532-P0005": "E04C14EBE3F2B4DEA290DD07A69DB4DB233B767B4A920F4E44562BAAAFAD33F4",
+      "SU-000532-P0007": "156DEBF16F32777D78D0A58D196ED9515CDD6D4DE16DD2E7C3C64C643E15FEF1",
+      "SU-000532-P0008": "59E1772EEDC7AC9F595222C9A137581F4A26A11385D09A72EFCB7E9CA0D59AF9",
+      "SU-000532-P0009": "57399AB4DD144A01F46256025CDF9E34844DCDF0975144A57AA0D2501FEE2B16",
+      "SU-000672-P0051": "8204EDB0336DD39E5EA20658AE8BC608A3F603AD350107ACB879FCDE8822A310",
+      "SU-000532-P0010": "9A7A84CD08D17F8A8D45EAD0E54F3AB48CAD2032EF6726E2346AEE5032595152",
+      "SU-000191-P0001": "E42A062652F52B59C8E91CA88285F4F1BFAAB8B7D6BAE30F97E5D57E45DB78EC",
+      "SU-000191-P0003": "2DD898611039531B762860DBA49A9738A33D5D24EDF36AC0FDB13196D089600C",
+      "SU-000191-P0004": "87147B3994C8D05B295F8FE36DF203B14BD03B20572153F7779DE9B6A00A72A4",
+      "SU-000532-P0037": "2B9A3B5C3280A3B07CAFBC5A2FE28BCD0236DD629AD88396468AD8134A172B5B",
+      "SU-000532-P0036": "210289CC30E59C34CC52F020F41B9798B6DD2662117DB607166B14B435909E81",
+      "SU-000532-P0039": "5BBD9F1793D5D6113894FDB455DF7880165A27B42AB805EDA650178F556B70BC",
+      "SU-000533-P0011": "8DE14B7F49DF90202549A988E2FF0AE33137444E19BA5A564CD2452BD1FCC755",
+      "SU-000533-P0012": "107DF20B6C7CC331FD576A00526B9D586737E0B85CEE0F5B27AEFD4DABFE1D69",
+      "SU-000535-P0012": "164F75CFBCA1F66CC0C4E69265329F57EF0752BAACC151CAA25E1CB4D67F4FCD",
+      "SU-000535-P0016": "332358280DE8D327A4CDEEACBA67FD65687709C61E941380DB13303D097B4490",
+      "SU-000533-P0008": "ADDC5E118D1143D2050C19E9FA3FF3007E73FC86C7257C740B127320FE187614",
+      "SU-000531-P0019": "0EFA1F5256EF7A4CA108B4E5F0A93A02A7292A990C2255F360DD2C75A7EEA7D6",
+      "SU-000531-P0023": "3EBCD60004D8AE999724093FB4E36068661FE4A601816D376E569C750113B17A",
+      "SU-000533-P0002": "87D3110138451809F20975A223F2DCE99D11E7447111CC81D6F41BA9D4B8635D",
+      "SU-000533-P0007": "518BBD206F00ED42C5E6002AF2590DB14A5B2D40C299A81FA958DE35126EE79C",
+      "SU-000533-P0010": "06B5615FE56F4626C41DFB01937EB59C068895EC257A1927954EE5546E85A548",
+      "SU-000533-P0021": "683C54C571327571C95CA2810A7A57347A6ADC202DB4A46CDE0A1C93C709642E",
+      "SU-000533-P0054": "FBFA0183816CA7EDFF5B1139518C792BC08A9E87472A5B0AABA7C5D55CCB0D72",
+      "SU-000533-P0034": "3762B8BB95DB208960A6FCB1DD9C35624C70AD1D9E3FDF3F976F7AD604D2EC28",
+      "SU-000533-P0053": "11673A3DCB611A873989FDDE0F94295C947C801FBEA0FA0DA297F59B17FABB0F",
+      "SU-000533-P0057": "F78EB20AAD825A5DF3C516A6B45FE28ED54C92217A2D6F4A081CF03EFF636D58",
+      "SU-000534-P0012": "94B9958F52AFBCE09B0F17DB61B74F897800CAAB20266A3F88E5690CEF3B8D0D",
+      "SU-000535-P0062": "488E141D267CE45A9FA79CFA6D84F40C3AD36D8BD802FC7A1FC69395D6A13A1B",
+      "SU-000533-P0014": "0D81BA318A95537830D345D3EFC1925B2FC685DC2FD9F03F43F4BF57825662D2",
+      "SU-000532-P0052": "D1882656879B7BC8449064A6E2A1C859C0876A4703D5BA3957A6C7FE84751D7E",
+      "SU-000532-P0053": "9C5F7B3AA9BF7CDEF83CC2A84686F71A18467D61BB22559B910266AD1CB9C648",
+      "SU-000532-P0054": "481E40AF0E5CDDC0EB9E0A1A266BAF32930A633C2D543D62491DA756A21436A0",
+      "SU-000535-P0038": "E65AEE2F4B34C6B14B61B9FA632EEFCD7D2BF1E3FA69F14E45DC134F15B792E7",
+      "SU-000534-P0003": "16F4BC96DE98A7424154CE8B14A19DD74218A3F3B760157C35E5DFC36113821D",
+      "SU-000534-P0001": "FE58DF9AE9DF998833DE441CFCE0C2BBB861B12324FBC2C32BB565DDBC26416B",
+      "SU-000534-P0005": "B38C516896BF026D1BA765BC1591E65FC06A552B7E1F373260671EFB0455DA68",
+      "SU-000534-P0026": "8DC15C4ADFEDF25A7A1F67A7EFC0C4332FC382D3894696EFED35A45977F6713A",
+      "SU-000535-P0039": "308711A05C5A3C992E574FF8B7D5ABBCA5AA539FFF18E3689DF00911F6267474",
+      "SU-000535-P0040": "4A7BE003053C6188E3863B3E0F1AA341C180A964763A4D11288BC76E199F59FF",
+      "SU-000537-P0032": "C718142F1F06DFD0C8C52756CBF1E002D4D38420A92D6FA08EFE1222CC5A13B7",
+      "SU-000538-P0035": "F93F7459E6F8F2F49CF66BADA57BCA4C547DC22055C102BB8BBC309B28CA674D",
+      "SU-000538-P0038": "9A120CEBF76D7B6AC4982DC84F7505BE7D8772B663B747C4F771F351F19DE76F",
+      "SU-000538-P0044": "71C23C338AA8134654A54A4236D6A07B54B6099826276F4DC1F79EC6785D565A",
+      "SU-000536-P0007": "7D1C0D5ED09CD6A34C8440E30E418134D39E6C6129D466D1E9F9CE06F60844A3",
+      "SU-000536-P0010": "29B6A3BE583B148EC65E0302B5B6671D0201B6777D4D71DD5CB5914D9884F4B7",
+      "SU-000536-P0031": "9A11F84B8EBD4DB2477062F3C46518C2489D912BB6546A848CE98B6B28041550",
+      "SU-000538-P0019": "0A3925F88A0DB13864002B19050464EC77B4632710EE562CC1066AEA3BB136F3",
+      "SU-000538-P0026": "79ABF53210186BA5B34FB2EFEDF75C1AE3AFDA52D4E74E8274EA2539C1CD58B8",
+      "SU-000538-P0028": "4A3B7F2F5115B40CD85AA4584FD68FF13D0AA3ADAFE8D16BB8771A90A3BF69BA",
+      "SU-000537-P0008": "C53392FA4F09A3F0BD32591209CC35187F2E145DFDA79429665E219DD9CAE574",
+      "SU-000538-P0037": "D522F80EE10A3EEC9C473D922C5DCC9F27974BAD78549CB4DE28B1AAC6DCB9DF",
+      "SU-000532-P0038": "627B6CFEE172B1F43CD8FF9102D603290A9454288F04B64B1035B1573469841F",
+      "SU-000539-P0050": "947FE2BAA9B0AFD09965BCCDFD3F0A33A5E28ED1E84C9BAB099B8A2ED877F258",
+      "SU-000537-P0051": "86E4F345023675F7CB9BAC25ABED059F558447ECC7B09B07D2498DE3F1608933",
+      "SU-000537-P0024": "49F5949BE1ACACBC4A189E422FB6E56CF256F927D525587F38946B9018D6CBF3",
+      "SU-000537-P0025": "0382DAE8BF3EBDEAEF082B0D81A47D98971534CD6A82D66B4AE31EA9693CD897",
+      "SU-000537-P0055": "0F7D80F51F2CD711791742A900043C8F6ABFA86719E10AEF70B102195E79EB8C",
+      "SU-000537-P0061": "CBBE88933684E1A43087E719BEC9104CC5F4F2C74B7D63577587F726183A9BB6",
+      "SU-000538-P0056": "CEDC4562E3A16D2FC0D0F7ED801BF69548062435C4E6B799CBD94EA10C1A4849",
+      "SU-000538-P0054": "27E6A012D3952C97B0F442FBB6EB4D04E35C8349C73107BB1E4FE68E4C979124",
+      "SU-000538-P0057": "AB3F1F3FEE392792C10279576754EF2737953D44B6B1FE0635CFBEC4C3B8DB22",
+      "SU-000538-P0058": "CAE96A5DEB662B2FE9D28644AF4F86051E061CD050383BB2F895543F353CB066",
+      "SU-000539-P0034": "FAF7FF137C678ECCC3D71CB109E2ABBEAB6E1A1337015AABEF32C65CDD3F0C7E",
+      "SU-000539-P0054": "B2B5C406C8E05FC1C2B23FCB788ACBC40992B1A212A9AC1EB9B5FDC2470322BC",
+      "SU-000538-P0052": "8EDBC995E8893ABB45B6033C741515A49F689A925A84A361F05EB91B305EC59E",
+      "SU-000539-P0037": "7C641F1B98C839609B2E1A6D49EC6E009899DC1119E08261DA35EFAFEEEA492C",
+      "SU-000539-P0043": "1FAB70FD48C346F7CD73F09F8904A82080690303175AE17F23E69A39EB7EA556",
+      "SU-000539-P0010": "02A41ACA0DF527462FA7FBF482C252722A68CF35743ACC6948A336340CEDB911",
+      "SU-000539-P0031": "92C3404D678E097024EC7C0076D76F39DDB19D3F02F6FA51303010A75D834AA2",
+      "SU-000539-P0032": "1E736D511C62EC7963BC56B4519142815BF47838153C85C6200CC734C6C887B9",
+      "SU-000539-P0035": "E81F307DAD63B84029F88FE9332896765C1F25BBAAC09B1B09E4224594EECB31",
+      "SU-000540-P0005": "3EA9454101A9AC25B8F5127EABD1A6C78DACB3AB084D3F6C52494ED23FF580C5",
+      "SU-000541-P0052": "56AEE01270C57AB6ECC92DEDF6B48FBDFDDC3581788F353CABAF90DE4172A584",
+      "SU-000541-P0040": "4CA4578035575843ED6B652DB618724CF27FBE75D71B65182701E7CD24E7573F",
+      "SU-000541-P0043": "F436925BD97CEB61327C95B018A9D2BFE72DC67D6FF4BA550E77FD0B858DD30D",
+      "SU-000536-P0055": "06302A168D96C6ADD28FE157A97DF4C9D08DC533B8DF9CC4365BB3D1089F33CC",
+      "SU-000535-P0043": "9DD005C51C810E60685ED0E32DE44C977B4922BB6B34D9064DA2FBAED7F8638D",
+      "SU-000535-P0046": "FA1A94AB780C7607FFB334FC7567B4A3354BBCC3AA2BCBF380CDE5530F0F930D",
+      "SU-000535-P0050": "D21EF49B56E218324784B33FD0FA7B33DD117C191A894954792FE3C3CCCFE43A",
+      "SU-000535-P0052": "C0F0FC720A602197328F62B42B8487E5338AEC988AD7CC491216385D53840B9B",
+      "SU-000535-P0069": "A846D074810A4FA29EA3327D37A3CDE398E6B7D7DBB44BDBE91044DB686E5486",
+      "SU-000537-P0021": "25BE2D71830CAFBCA91F6068E87A395E07D9B9441F16D874AA273BB5B961AF74",
+      "SU-000537-P0048": "AF48E05FB98B7D938DAFFADFDCF0A475BE5C202E656D5B7F5DE0AA90DFF70558",
+      "SU-000537-P0057": "96C1C3BCE0499A3F2592113311EE992BAA9D2C5069BC716152304869F2554EAC",
+      "SU-000593-P0045": "1D206E73BC171821436F27C7206C8530B51D222DAA923881FD4FCB42A9457646",
+      "SU-000593-P0046": "06CFE98E4AE150CF20BE284DDEDA97D8C65822C5C1092F81A618B9871B6BBF7F",
+      "SU-000593-P0047": "E575072B4EAA8A27EA471464B20775C2952AF088017ACEE74970CAD65E43667C",
+      "SU-000594-P0003": "0A8A38A085CD0F1E1F4C95EB4C5E3B3CFEE48E4742A3F067C2744B4FDA905D8B",
+      "SU-000747-P0047": "6C412B6492588B62161A7D701BF5A007027944C202FF990B8243FE23F8CAC2B1",
+      "SU-000748-P0017": "0E2A364132836CA7294B9465F1410F03EC562CECFD2ACE93E049238F48A914B7",
+      "SU-000748-P0022": "D631145BE6682104A54132D39F97D596611A7402EBAC60FF778A9A138ABCEA73",
+      "SU-000748-P0025": "84B79A07C416D5EE254180E92C8E6E5AD3A9ABA4FB4C39AFF82E06EA66BC6A95",
+      "SU-000748-P0041": "422CE2C4E61127C73B3F9AD43AB01983E3AA375B337359019CFDE8BD6A38ED69",
+      "SU-000748-P0042": "FDDD10B3B9F4ED8F4ECE66224614E599276643C8981E8DC5C15A4A8881275EC0",
+      "SU-000535-P0045": "441C12C1EC760FFB5F3030602B9E4B8B2CC3D8D23702AD0B88ADAF72A4EE5A9D",
+      "SU-000542-P0002": "0E9E415B9F060732ACE073E148268A5EE3EBFD0727A36DC136D71B687BFC86C7",
+      "SU-000601-P0048": "31DB57DBBCF28EBBEED46CEC6C6FBC1FECE67567FEBB86C8BC4E2307B992BB3D",
+      "SU-000601-P0052": "2EC350C2DDC125184377D3A2F1A10ED0B58BB44F8A89DF04D285FCE2A13FBA21",
+      "SU-000601-P0053": "4ED5307D8A682B42DB4BC6BBFD64B81C4F89CAF92E9469A8B85D61DCFF2ED6B1",
+      "SU-000616-P0020": "068CE260D59FE75F5201D11AF9B53F32748C547B81E9C08EDEFD95C94D88A31D",
+      "SU-000616-P0022": "58348108721D4E504783ADE99229C3788FA257628936FB28376FE4FD979C0249",
+      "SU-000616-P0023": "3F43574160B286A8ACA25115BC3BCC72B0D12FC2F40F0D28DD67B89016774DC8",
+      "SU-000616-P0024": "1DA59AB9FE0EE6C7C5EBC58CBDD15B8375116E3ABFDA56342B717EB21F8F0B88",
+      "SU-000616-P0026": "D49801ECD1D300C0AEE7846E7DAC1D27D779D0A108DE51890E29166C01EA3FF5",
+      "SU-000616-P0040": "D80BB772AC4E89ACF980E82B24E9F2D6A91D9C15DCFE5D27A3585D6D42A365A6",
+      "SU-000539-P0033": "898B65D01397373ADBA9E753888771809764688CCCEF8C436793EF25A6E9545F",
+      "SU-000539-P0036": "2B8491EBD1037A48472479F6BD801E4A452F3B06BF32C5C8C42B2605C6E788F7",
+      "SU-000539-P0059": "E1BB48D4ED51B18A9FCBD636D9763B655D1B72B1498683FCDC738DF7052C440A",
+      "SU-000540-P0054": "78F301A01C5A2E7B13AE2D104D6C807AF9AFD245020464971C9FB3DDD6FA6AFB",
+      "SU-000540-P0056": "A88EA589D4635A512557A0731578C8305FFE4FDEC4A84402E647DF101CDB29FE",
+      "SU-000541-P0008": "3C32080181AE0CB9E2FB3AC2EDB4E6A9D81231B159C5D3234E48AD147683A832",
+      "SU-000443-P0010": "485D3D19C661B428C818338149869B2B8C7E2780683A03C72738A0826749856E",
+      "SU-000443-P0006": "AFAB427897515E83B2FC7AF7BD97B27E293FCE263B73580FF1F228C7E569CCB1",
+      "SU-000443-P0007": "7BF8FF957D49AF35C81B9DBBAB30249151DD20CEBCD79ACF58C672EC524C4AF9",
+      "SU-000443-P0008": "77353E4CDDEEDB6F9C1832548251E8A39B4EAA3B4E57752B4279FE28C11AF588",
+      "SU-000443-P0009": "027DD9C8D1C12CC72D00D108A683443C59BCE37D50C62081B927F07BB0EBECEF",
+      "SU-000443-P0012": "A70CAE0D568144458C8370BDEE8E3A7904DF443ABF8506E0EC824B8FDE997A9E",
+      "SU-000530-P0012": "A5FE6D71204B31F055F07F67659EF4E5ACFCC48186AA57056CEF2D826944AE9F",
+      "SU-000552-P0059": "74F3366EFE41302A8CE50C0795A636FAD5938B7A5161FFE079210B9CDC62E047",
+      "SU-000552-P0060": "E6AC9670A41C84BB4EF9F0224B69FFA3B5552063C4436E302B7F42EB311D4E00",
+      "SU-000530-P0014": "A8E69F73E10233111FF875E34810E2123A129A2EB373E0D8F3AF7E1FE1659A16",
+      "SU-000530-P0026": "7E47821CA278133CD330B5F7967C573747E3340484701F705DA508F835D2AA6F",
+      "SU-000550-P0032": "E7D14D0A5712F5AA72E13B010C3A7453919E46E53890E401EF1BDD832E85BA10",
+      "SU-000276-P0002": "9972D06F33018A3C8719BD41CAA2788576F52138058A1C9C294F3D22B8DEB780",
+      "SU-000540-P0004": "8220AACBD602BF0418340D6DFC79F8D56C2A58D47CD8A5CC3A27E176C257ABED",
+      "SU-000793-P0053": "4A5FA67748BDD391B79AB409CD16DD91BEBC8F2C205FEB8A3AC161ADACBB0B8F",
+      "SU-000539-P0057": "A52A777282833CF9C7EE97B4AC8E3F58A3D5A039423441E89B34F684601851DF",
+      "SU-000541-P0005": "17EBA61EA6A761A251BB3D34BD301CF0ED1B8385CEE63233F155E4BE13C2E36E",
+      "SU-000541-P0009": "C9E8FDAAEC870E426362644CE5FAE92A33EB9E19E12661174A0AA51EAD505395",
+      "SU-000542-P0026": "9396761B07594E932851FE46BA7FBEF6B4545B6F3F078F9EFA9416C1B1B49829",
+      "SU-000500-P0034": "3F3B73CD554311F9276E69E52B00F5527350629B488E825EDF1A73E064C58CD0",
+      "SU-000532-P0041": "375E043B949712DB3CD4DCEB3EADED5B6F405B868B6222ADC4117BE1875C3581",
+      "SU-000533-P0013": "160B3DA12878E0FD12D4C91453FFCB22F054897C9E74B405090D9E497942666E",
+      "SU-000534-P0051": "9D53857D04DA19268D55F89F3590A8BE4FCF59B77E3ECB25B1E2B833122F67A4",
+      "SU-000535-P0004": "6AE4022D3A3D483F3602BD78009682E3C7254F4115B7C0615E2C75D7A572D9E9",
+      "SU-000535-P0010": "3DCF9156B685AA7A45AC03F5FC5E5FA46DC1BB8587383EEAD3FC6DAFCE3B1967",
+      "SU-000535-P0011": "F15A0DF055D221CCF99681AF9BB21C6B6A10255DBCDD2EFB8EFCC1D29CD52603",
+      "SU-000535-P0013": "1F097C612ACF30482118181B3EB6999D2A9E790E4BC1C95E2E95257CA3C95E1B",
+      "SU-000535-P0015": "62A6AD12A4636B2D40B37878EE6D31A58756B8904B99B188C848E175F83A38F8",
+      "SU-000533-P0016": "12B3F43935C623D50BBEE22EDCBEB20A6603AD9234FAD81589D06C79B63F5DBC",
+      "SU-000533-P0017": "5EB8345C9D6688FD33E35A7F822838947D55AC0FD3758648F5A6A305E45B7E8F",
+      "SU-000533-P0019": "8B7211F52A380C50EE6466C3BDDA985FC5D024F9E8BC17AA7569BB27FA22E225",
+      "SU-000533-P0020": "E6A08E3668A5429D83C3EF954A949660F6CAD19E1CC9D50EC8890C017FDC3E30",
+      "SU-000533-P0022": "D6ABBB467DC455AF646ED3B05B2F899DE89CFF49BEB1D1621C1D2A02BE19D97F",
+      "SU-000533-P0051": "86DB027430175B69528733FDAEFC329B0112FD7A7E16FD73383F4527C4C2FEA2",
+      "SU-000533-P0052": "CF5D4ED0BE14D5ECBBDA88664C5527A26056754E027174968AED196B63D9E7D5",
+      "SU-000533-P0056": "39897C91197B071C3A87DDFD0882E31A4C4C153529BA3D9834A7C45DE95EC008",
+      "SU-000534-P0006": "DF328E700E1C5C111A2374DED573AF7A7614C83C276E958D67319C3766993EBD",
+      "SU-000534-P0050": "5EFEA9695A5D32F2F5833F75943CD6143347BEBB3390C4665F3DA44A9B6A9560",
+      "SU-000534-P0052": "CA54B0B10073126D58E04DD8481017E59DC938F7C95D275850D4FBB3FCEBA9EE",
+      "SU-000534-P0057": "AA5C323710E7CCF4EC9CC7B92F718B28D376EB69A4CD0B4C11F900D2E887D52D",
+      "SU-000534-P0059": "406E52CC7A87CD7940C709FC637CB11501D958B8403D18FDB14BB359865AC892",
+      "SU-000535-P0001": "3097B83C5370A0BAA648B48ACBE7934A3ACB1F248CF24F182AB7242B923C3F21",
+      "SU-000535-P0018": "714F4C1B8F1DE122AC26F4D3D0F5D84FE34539662749D5691390500D013C2766",
+      "SU-000535-P0023": "9DC2571F69AAB3A096F35342EEBC99C37CF67369E76366AA2248FCC1CF1800FA",
+      "SU-000535-P0029": "D97A701483967EF5B6C207572E122CFD35B39E622D2C0A5F1E0737A08B467540",
+      "SU-000535-P0033": "F819D884A9A086842663E938F5BCFF802B6D92F7ADCE67AA19C792709DBCEBF6",
+      "SU-000535-P0035": "40CC242B664AB8BB679FA27079EF2024A94C08BF3F8C6B40317B15E7CBEF9EF1",
+      "SU-000535-P0060": "5418DA3AD9D5C6634BBB04B1D83A89718C537D67C4F47B522204C8EA7E6E5908",
+      "SU-000534-P0013": "3A61FC0936AC4FC5F8D81BD4779A579D1FD07C2A01585E463D244AB43C6B6CB6",
+      "SU-000534-P0014": "A1598F0A7961DED65A4BCF248AB77249C0095C53F97CF362EFB59132864826ED",
+      "SU-000534-P0015": "ABE24B855C885178408E7569D75CCFCC32DA90023DD08466CA3BC453952A6F41",
+      "SU-000534-P0017": "EA877B285263D27B6F47183DADD34143759BAEB2E20DDD7D11CBC4E09A57990B",
+      "SU-000534-P0018": "D7BD42BF3CE424AE4186298ECD17F52384A29B63FAF3EF587BCD4454B8092237",
+      "SU-000534-P0022": "507F0CF1659D5C32DB18EF14402E5D4D9E0D5BD89DAFF63191C1FD91BC1D3D82",
+      "SU-000534-P0025": "78DCC14A76835C9405CB7CBC17DBF91D17312116B8FBDD3B1DCB35A620E8ABF1",
+      "SU-000534-P0027": "099C5C4A8CCACDE5D35C66629524F36152D12934866143815ABCC4373073783E",
+      "SU-000534-P0031": "C44D038AAC5A7F918F7E1ADBF51722D1B1D6456A9DDE94EB1AB22D54742B713E",
+      "SU-000534-P0032": "38069E372F150F6B9D7979EBA3B6B82AA6331E298F6908BB58D37B36E5B26BE5",
+      "SU-000534-P0033": "A2BE164044A7F4229DC8655395B77502409C65942E932CF4C3C41DD79EF54D57",
+      "SU-000534-P0038": "B64415A2E97A4F75CF8734BFCE6BE46BA626F4B18AADACCEF834724726CF217F",
+      "SU-000534-P0039": "A3B174E0F3D73893038E8208F1D1697BA33B310F1155D7A845E13A7F98F23581",
+      "SU-000534-P0043": "C0FC2378A9C540CA036B09C967BBB78CC1665187D9044164ECB3633A261ED5D9",
+      "SU-000534-P0044": "B84D025D41C55F23F8CC9CA12FA22E061C288D267AA605AF8AF316D2913E53E3",
+      "SU-000534-P0048": "E867CDAE0AE89EBA7D034E7A1F14F2B7CC5D40A6AA61C32FFE5C72BE8AF6A03C",
+      "SU-000534-P0058": "F4855916768EF32055F784CDDCA412DE5140B62906CA64AF0173EDF2196CF95C",
+      "SU-000535-P0019": "F3737F651C32B0C08459582E1012CC5271974E5E81813B6381823DC30A674402",
+      "SU-000535-P0020": "4EF08C3CEEFEC56783E5F0135EED93D2CBD23CBC46DF1FA70F25F00EE13E673B",
+      "SU-000535-P0022": "82C22881D2BF138DA01770041C02F7A0BFCA1FFAA7E3B0BA8A84507C62968CE0",
+      "SU-000535-P0034": "FD3B0089873CB10AC94002E3B0DE37A66E910B1A578DF696DE796CBBA1D7BB02",
+      "SU-000535-P0061": "DA84E8607305C607ED1BEBABF0EB08B905C892EAF741EA2ABB6681C73858D8DA",
+      "SU-000536-P0003": "EB1BA81815ACF99A02616E3AEF7F5A454485D19FA01BCB32A60B6FC893BB2B8C",
+      "SU-000536-P0012": "6625AB2455C954ED3D5C2310081E7C2689421F936DF2E980754321C807F832AD",
+      "SU-000536-P0017": "B34F9FE04D28D20E68BA4BD2F7B6088843B1286FF0CC98C54AF9EE3C77AFDD92",
+      "SU-000536-P0020": "82ECEBC7BEB87BFD5B56ACA3052E01EC292794F3D4C4A2A8AFE5AF454A101729",
+      "SU-000535-P0036": "75697A466AB16BF67B538DE05E3E0BF6395D46CF12A34D60A085F918B2FEEA7C",
+      "SU-000535-P0059": "CC29A839FB1492EAEACD188794B8207799B814E3653858D2F958AAF00FEF5AB4",
+      "SU-000538-P0031": "13824AA2BE7F51AD2D5ACC865EBF92F9A3F59E508E3348B1E9DAECF48DDADA2C",
+      "SU-000534-P0021": "001F48BD1773FD5334D9B9A5FCF91867D64B0A25E9268870C730C4CD919E2D60",
+      "SU-000539-P0038": "936E415A5F99CEB1409BFFF75D3F91320D46C2B0687E06E9705CB92F6F86B799",
+      "SU-000539-P0039": "6C1FE3E900E50990E1954EEDA4AE80C426C853A0D2997D2F963CA25CE9BDDB50",
+      "SU-000539-P0045": "BFBD91AE3C4E7876D46F3023B8551FB78EC6422751675D0213475F8747534E42",
+      "SU-000539-P0058": "9EE5A67A687BF10AEA921EA74B4842AB38899940BB83446B9C2787829F5338BF",
+      "SU-000540-P0009": "DD89C11200AA0A5F5D2E047DF40D2332B9A6EE85F3365B81FF0E2C19CFA1AB87",
+      "SU-000541-P0017": "5E3A04EF9A3DCE7E59F3E0CEFF364A099E341E9A99A4D71C15CA53A03EC13339",
+      "SU-000541-P0030": "36B4AA035E75CA3D3A9001B6FD5C65B2636A631F851B178A62E70361DA1D34A7",
+      "SU-000541-P0031": "C1B82189DA9CD35F2E53741DCBB24C6E59FFEBC75827EEB9C7377C4AEA7A5452",
+      "SU-000540-P0003": "26E5950398164C61E8CCF5EEC431B638DA17FAC6380A0E113C821ED4225505F3",
+      "SU-000541-P0025": "679C1E76A6441568A147C0B6D258FBF630B56613B0428E407DE5D0D4DBCCDCD0",
+      "SU-000541-P0028": "60D65F8BE1A588B4663520F96795F970215F3D12729A18453A78905C99FB7699",
+      "SU-000541-P0029": "92F86CB20812F75C503EABA0BBAB61536AFEBCF691DCB0A079A8BE2926BB92E6",
+      "SU-000535-P0070": "C3E6327D553F708F30E16B56C7CE506C39296FDDF13E084860A6C50562EBE387",
+      "SU-000537-P0018": "3E97BB3AC62F1950FEDA3A0F9E0819946E2A53D6024158CCA8F61353824128F0",
+      "SU-000537-P0019": "F652EC497EEA39DAC2407F079CAC9273722C484A5A96508EF3B2F482602F90FD",
+      "SU-000537-P0037": "08645C0A3FD0F48569AEC099FED35938EA1A7A59B57CA8F3A6B5098787D757BE",
+      "SU-000537-P0039": "0D7D53EA6E2732C7B4FEBC1AEA12AC43948E4FB5591B913C36190E9B9FE7F0CD",
+      "SU-000537-P0046": "E7A898AD6A6DEAFA1E0B025B4CE3473784C419252C9F30F6A040BB3E481B499B",
+      "SU-000537-P0047": "3EC48A3F81221B36536309C136ABBDB45DB2710F428DFBCE543B4097AB4C96F5",
+      "SU-000537-P0060": "76CAF3CF2108A810BB2CDBF7304D9389299FBABC8221202436C4711F6E58602A",
+      "SU-000537-P0062": "CCC68598C4CF183DFE786FC88A8A00A51EA1DB1A945E6DC1BD6DCEE1F4B4388C",
+      "SU-000538-P0001": "206397319DD9ED34C2D1519079CC4018AF649F5C933BA220AEE8AA11D36F480A",
+      "SU-000538-P0003": "D74565B72C4DF3A141D45E4478677703C80261FBD7B0095E38BAC443335B291E",
+      "SU-000540-P0008": "870204A736EC72247BED0CA1B0D1CE1B779F71AE71AD1DFAD52A9EFAE5E7D7D4",
+      "SU-000541-P0053": "956BAA653AA35F92F152A3DFF1490B0D1E6FB1D6C084E6EECA592544606082F0",
+      "SU-000542-P0004": "1D48BF4075160F67CB99263818ACC817DFD485CD1804A248976A562932F53E2B",
+      "SU-000593-P0043": "9434932EEF6E7809D269D368115D2FA15AB8FD2FC2CF7CEC3B9A523E0AF3B10F",
+      "SU-000594-P0006": "79C193DB9F918F0BEF1F39B9808219E55096C8081B97F9DE9FEBF4F52F343050",
+      "SU-000747-P0046": "B6DA16E59E4E4FAD93AA7E524E36FE594BAFA67CDABD8691418DFD2DAD99EBBC",
+      "SU-000748-P0026": "DEDC36FDBBD3397833B0AEA7334DE39B92FAF101BAE0625CB5693C9386A54AEA",
+      "SU-000542-P0023": "9422A165A305738FFBA9948853EC13D19B5B98AC99AC20ABA00B78FE2C579444",
+      "SU-000500-P0036": "E3ED96A687A38498D8D4D23A1CD9C979852EADC3384EF294A2D989FCC5456B7A",
+      "SU-000500-P0037": "2716703E3BF0832871F1924E37E996926B3ADD30ADB2BFD25BE155E65BF84581",
+      "SU-000541-P0013": "E0E32B2FF15D1FFA788063E24F3AD926779D2CD1CF0C8D0622E9AFA18EF81FD4",
+      "SU-000541-P0014": "B393AD0E21DEC2D9133D254F54DD7705FB69A0D77204F7FBC3FA5C2A037DA899",
+      "SU-000541-P0011": "66A3C4C17596A3D8A4762C4439E3A76112F1C54A6A4AD3ADE8549B6E40F12713",
+      "SU-000542-P0027": "40828356CDBF43C2A3579F45D524CF37B116D484869A412E80C6F3CC2501B046"
+    },
+    "headings": {
+      "SU-000530#heading": "第545章 统领",
+      "SU-000531#heading": "第546章 妖兵",
+      "SU-000532#heading": "第547章 黑甲军营",
+      "SU-000533#heading": "第548章 沉默的可怕",
+      "SU-000534#heading": "第549章 立威",
+      "SU-000535#heading": "第550章 姚惜雪",
+      "SU-000536#heading": "第551章 交易",
+      "SU-000537#heading": "第552章 血魂丹",
+      "SU-000538#heading": "第553章 仙晶",
+      "SU-000539#heading": "第554章 六笔金符",
+      "SU-000540#heading": "第555章 三符归一",
+      "SU-000541#heading": "第556章 扭转乾坤（1）"
+    },
+    "method_file_lock": {
+      "path": "scripts/novel_pipeline.py",
+      "bytes": 734961,
+      "sha256": "E8DB58A7A6A036D714A3B295635593287D2155FDF92CC0D7536E487811520DFB"
+    },
+    "n1_package_record_locks": [
+      {
+        "path": "data/nomenclature/batches/M2-N1-0026.m2-repair-20260828.producer.json",
+        "item_id": "NOM-000513",
+        "sha256": "F2B11743B35A26688BB3B84D1A9766078554121045014EBFAC3360F527871019",
+        "old_item_subject_sha256": "D807EAF04799A807E3A45D6E9B553413F4F1593D985D35802E38436621F3A8BD"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0029.m2-repair-20260828.producer.json",
+        "item_id": "NOM-000568",
+        "sha256": "7EBA387EB0F6BADDDD9D85E81049A755E079FF41804F97B1482C9AA9AA460BB6",
+        "old_item_subject_sha256": "F1D7DE7464910324B3243B92465034C00383A0CBD096C3D10D0D9FC89037A337"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0029.m2-repair-20260828.producer.json",
+        "item_id": "NOM-000572",
+        "sha256": "DAEA1BD57CB7E83368264F65070EFF94A5CF9D04F2879AEB5E49A38EE6FA88F3",
+        "old_item_subject_sha256": "9F5D089FD19168E493C98B89A56FE8CFEDADE40B64083899496488BC13E13DFD"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0031.m2-repair-20260828.producer.json",
+        "item_id": "NOM-000621",
+        "sha256": "BE61499F6ED0395F4E9D0969400269D31BDD647C9A70708E86425EE06FF0E1C2",
+        "old_item_subject_sha256": "4324F161496992C9AF41D4908DB5704887D9AC169BAB77FEF5162276837BB148"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0100.m2-repair-20260828.producer.json",
+        "item_id": "NOM-001984",
+        "sha256": "FB75B3769E5BEB1F7D8137356B86929C15D92FFEA27351EA81578C77BDCFAF7B",
+        "old_item_subject_sha256": "36A40B5CE4D6271665B6E13C36D4653FA3AED2AD9C4282915C7CCD6752F9BE54"
+      }
+    ],
+    "canonicalization": "scripts.novel_pipeline.canonical_payload_sha256: UTF-8 JSON, ensure_ascii=False, sort_keys=True, separators=(',',':'), SHA-256 upper case; all record-set hashes preserve original source order.",
+    "reading_declaration": {
+      "primary_scope_ids": [
+        "SU-000530",
+        "SU-000531",
+        "SU-000532",
+        "SU-000533",
+        "SU-000534",
+        "SU-000535",
+        "SU-000536",
+        "SU-000537",
+        "SU-000538",
+        "SU-000539",
+        "SU-000540",
+        "SU-000541"
+      ],
+      "complete_paragraph_count": 727,
+      "complete_heading_count": 12,
+      "supplemental_ranges": [
+        {
+          "scope_id": "SU-000191",
+          "first": 1,
+          "last": 5
+        },
+        {
+          "scope_id": "SU-000443",
+          "first": 1,
+          "last": 30
+        },
+        {
+          "scope_id": "SU-000500",
+          "first": 34,
+          "last": 37
+        },
+        {
+          "scope_id": "SU-000527",
+          "first": 42,
+          "last": 61
+        },
+        {
+          "scope_id": "SU-000528",
+          "first": 1,
+          "last": 18
+        },
+        {
+          "scope_id": "SU-000542",
+          "first": 1,
+          "last": 62
+        },
+        {
+          "scope_id": "SU-000549",
+          "first": 7,
+          "last": 13
+        },
+        {
+          "scope_id": "SU-000550",
+          "first": 27,
+          "last": 35
+        },
+        {
+          "scope_id": "SU-000552",
+          "first": 59,
+          "last": 61
+        },
+        {
+          "scope_id": "SU-000554",
+          "first": 30,
+          "last": 33
+        },
+        {
+          "scope_id": "SU-000566",
+          "first": 18,
+          "last": 24
+        },
+        {
+          "scope_id": "SU-000593",
+          "first": 40,
+          "last": 49
+        },
+        {
+          "scope_id": "SU-000594",
+          "first": 1,
+          "last": 16
+        },
+        {
+          "scope_id": "SU-000601",
+          "first": 47,
+          "last": 54
+        },
+        {
+          "scope_id": "SU-000616",
+          "first": 12,
+          "last": 27
+        },
+        {
+          "scope_id": "SU-000616",
+          "first": 40,
+          "last": 43
+        },
+        {
+          "scope_id": "SU-000672",
+          "first": 45,
+          "last": 55
+        },
+        {
+          "scope_id": "SU-000747",
+          "first": 40,
+          "last": 49
+        },
+        {
+          "scope_id": "SU-000748",
+          "first": 14,
+          "last": 27
+        },
+        {
+          "scope_id": "SU-000748",
+          "first": 39,
+          "last": 43
+        },
+        {
+          "scope_id": "SU-000276",
+          "first": 2,
+          "last": 2
+        },
+        {
+          "scope_id": "SU-000793",
+          "first": 53,
+          "last": 53
+        }
+      ],
+      "search_is_not_full_book_close_read": true
+    }
+  },
+  "payload": {
+    "scope_replacements": [
+      {
+        "scope_id": "SU-000530",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-001984"
+        ],
+        "proposal_keys": [
+          "V06-ZHUQINGLOU",
+          "V06-ZHUQINGJIU"
+        ],
+        "findings": "七至九崩的压力迫使王林为守住道心退避；P0012莫厉海以左翼妖将身份任其古妖城统领。后半场由竹青楼店名、知客荐竹青酒和门联转入故乡追忆。",
+        "candidate_boundaries": "莫厉海正式词头按当前critical在P0012首见；酒楼与酒品各有语法命名证据。门联首字竹/青与店号相应，存为店号文学证据。",
+        "exclusions": "不把任命者称为仙帝使者；王林P0031–0035的仙帝外府猜测不变成客观任命身份。七/八/九/十崩是同一十崩拳意递进，非四项新术。",
+        "rationale": "店名在看名字后独立列出，酒名由“小店…酒”与点酒复指支持，不能因背景商业物小而漏盘。",
+        "counterreview_response": "采纳补楼、酒和任命者纠错；保留莫厉海与莫力海分人及姓名首锚。",
+        "source_critical_sha256": "BD1BEE4FB00BCB1AFB3641A98981CF1DB7C6660B785272D399551FEAAE1FD3D7"
+      },
+      {
+        "scope_id": "SU-000531",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [],
+        "proposal_keys": [
+          "V06-ZHUXIANZHEN"
+        ],
+        "findings": "饮酒追忆诱发魔念，酒楼妖兵以扔坛、出手挑衅；阴沉统领两次提到诛仙阵而部下惧内用受罚。王林借妖力恢复清明，场末未揭统领姓名。",
+        "candidate_boundaries": "诛仙阵是可复指阵名；妖力破神在P0058是叫阵口令，后句仅见放出妖力逼魂，未稳定为另门术。",
+        "exclusions": "妖兵、妖力、魂幡不再造新项；不把SU533才揭司马炎的事实改写为本章读者已知全名。",
+        "rationale": "明确“施展…阵”“那…阵”的名词指称足以反驳空集；同场口令的排除不连带阵名。",
+        "counterreview_response": "采纳新增诛仙阵；保留妖力破神不独立立项的局部排除。",
+        "source_critical_sha256": "D59F6D20FBE33BA6D82B963F6EBA14A935152A8F775B5F0091B6EE177E2972E2"
+      },
+      {
+        "scope_id": "SU-000532",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [],
+        "proposal_keys": [
+          "V06-YUWAITIANMO",
+          "V06-WAIMORUTI",
+          "V06-GUANSHICANJUN"
+        ],
+        "findings": "开章把上古外魔论和修真联盟内生魔念论并置，解释上一章危机；后半管事参军奉妖将命来验令接引，带王林踏入万人黑甲军阵。",
+        "candidate_boundaries": "域外天魔是被争论的存在概念，外魔入体是受扰状态/解释，二者不可自由换名。管事参军是职衔并受限代指无名来人。",
+        "exclusions": "血色对点传送阵只是妖帝创制实例，无本章自报专名。黑甲军营章题不足单独证明一个唯一军团；黑甲军独立称呼正式首锚在下章P0014。",
+        "rationale": "正文理论段与自报职衔各提供新词；标题服色排除不能覆盖全章。较早SU191外魔致归息和后出SU672幻家先祖用例作为语义前后界，不吞并两者。",
+        "counterreview_response": "采纳三个遗漏候选；域外天魔保留争论时态，并补反审未展开的早期外魔前驱及后期肯定式叙述。",
+        "source_critical_sha256": "E9AF716F8028086871DCA43DF1D50DDC9A597239D32EF51B15388754511695BA"
+      },
+      {
+        "scope_id": "SU-000533",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000569"
+        ],
+        "proposal_keys": [
+          "V06-SIMAYAN",
+          "V06-ZHOUKAI",
+          "V06-TONGDUI",
+          "V06-HEIJIAJUN"
+        ],
+        "findings": "P0008自报司马炎，P0010以摘盔接回酒楼男子，P0021旗上司马证复姓。P0034说明千人一统队，P0054会议点名缺席的徐幽与周凯。",
+        "candidate_boundaries": "徐幽和周凯是两个人；司马炎不能并司马云南。黑甲军是司马炎自报部伍称呼，结合十六营黑甲标志作有限集合定义。",
+        "exclusions": "本章没有军法处刑倒数和跪伏场景；等待是王林等待对手犯军规，不是已启动时限。徐幽女性及虎咆关系延至SU535-P0062才揭。",
+        "rationale": "一连串职制与姓名在这次接掌军营中互相制约，空漏周凯而保徐幽无文学依据；即使一次人名也须追踪。",
+        "counterreview_response": "采纳新增司马炎、周凯、统队、黑甲军；保留徐幽首锚并纠正前生产的跨章移位。",
+        "source_critical_sha256": "A95ECC31090288BFAA001A3F30873E00371DCC9E26F3BA2881E94DEE0767DB21"
+      },
+      {
+        "scope_id": "SU-000534",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [],
+        "proposal_keys": [
+          "V06-SUNTONGDUI"
+        ],
+        "findings": "孙姓统队当众辱上被杀，所属妖兵攻来引发连锁杀戮，司马炎借参军欲治王林，王林让十三宣读军规并开始倒数。",
+        "candidate_boundaries": "孙统队与孙姓统队由同一会议—千人方队—死亡链锁一人；姓孙明示而名未知。诛仙级别是军规分类语言，不能等同阵名的所有外延。",
+        "exclusions": "军规第八/十三/二条及倒数数字保留为制度证据，不各自造名称。本章至计时，散阵是SU535-P0001–0003；不把数词都当新名物。",
+        "rationale": "姓职代称反复指向单一个体，应记受限人物称谓，不因没有全名遗漏。军规使王林的暴力具有剧情中的合法性论争，不只是随意武斗。",
+        "counterreview_response": "采纳孙称谓及章节终点纠错；保留军规条款不逐个新立的判断。",
+        "source_critical_sha256": "A1038E77772D72EFF58F6B44AD1741FEFDCAF774927D65E73E505B36505BD9CA"
+      },
+      {
+        "scope_id": "SU-000535",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000568",
+          "NOM-000621"
+        ],
+        "proposal_keys": [
+          "V06-ZIYAOSHENGYAO"
+        ],
+        "findings": "本章先完成军营散阵与参军验事，再转姚惜雪在紫妖升耀时进入未命名之地；蓝血复形完整展示血魂丹复活用法，章末才想到请王林相助。",
+        "candidate_boundaries": "血魂丹P0043、潮汐深渊P0045两个词形首锚保留。父亲来不及探查之地和转而去的潮汐深渊不是同一目的地；六成真实性修饰前者。",
+        "exclusions": "红罗盘有持续实例但无固定名，不据红色造名；第三军营为十六营中的序号位置，不另造唯一专名机构。冲击问鼎依吸妖力，不能接成血魂丹助境。",
+        "rationale": "“后进入那里”及P0046一次复活、P0064–0070复形互相限定丹义；紫妖升耀两次明示半年周期而连通天地仍为传闻。",
+        "counterreview_response": "采纳全部三处核心纠错与新异象；关联N1血魂丹/潮汐深渊逐条更新，不让N0正确而N1继续错接。",
+        "source_critical_sha256": "EA38CDF99287FDBFCFBDD7AE8075394F35B91875CC21FF13A0552786978492F2"
+      },
+      {
+        "scope_id": "SU-000536",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [],
+        "proposal_keys": [
+          "V06-GUSHAN"
+        ],
+        "findings": "姚惜雪约鼓山，王林未赴；她转到王林阁楼，以足够修行至问鼎初期的仙玉换其破阵助力，同时隐瞒失败即死。",
+        "candidate_boundaries": "鼓山是已命名山地和约见地点，既不在潮汐深渊内也不是从其复合词拆出。转轮之法只是她对未识名阵法的描述。",
+        "exclusions": "交易不是以玉简作报酬；本章未给阵法固定名字，不与墨非的转轮之术因同词素合并。",
+        "rationale": "邀约原句明确地点、距离与时刻；交易谈判在阁楼，不能把约见地误成已完成会谈地。四次死而耗四丹再次排除助境药误读。",
+        "counterreview_response": "采纳鼓山漏盘与仙玉报酬纠错；保留不新造转轮阵名。",
+        "source_critical_sha256": "9B4D90A1ED4FC621283DF1B9DB5FEF4039D3786FC9D579DF1BCA5C3AD45F07FD"
+      },
+      {
+        "scope_id": "SU-000537",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [],
+        "proposal_keys": [
+          "V06-XUEFULINGPAI",
+          "V06-BAIXISHOULA"
+        ],
+        "findings": "姚惜雪先许血符令牌后交废丹与仙玉，王林从其洒脱起疑，再召曹一斗询问；公开辨识外征准确却不能保证真丹。",
+        "candidate_boundaries": "血符令牌是离境后取仙玉的凭证；白蜥兽蜡与白蜥蜡为包覆层长短形。血魂丹仍承SU535首锚，废丹属于被仿冒/分化的同一丹名体系。",
+        "exclusions": "不从白蜥兽蜡拆立已知物种；不把曹一斗口中的魂体服丹传闻盖过P0021明确“不吞食”的当前机制；不把可通过辨识等同真药。",
+        "rationale": "命名物的功能分别是交易凭证、材料、代死药，不能以真假丹剧情遮蔽另外两项明文。",
+        "counterreview_response": "采纳两漏项；保留血魂丹不再首见、真假不另新丹种；后出吞服异文单独留给N1时序限定。",
+        "source_critical_sha256": "F6E26C0D4EC98ED4D2C688BD58690E32E1172E0169305877B3C599883D144A7F"
+      },
+      {
+        "scope_id": "SU-000538",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000570"
+        ],
+        "proposal_keys": [
+          "V06-ZUNSHOU",
+          "V06-ZUNSHOUZHILU",
+          "V06-TIANGOUTUNYUE",
+          "V06-ZIGELAOYIN"
+        ],
+        "findings": "王林确认废丹后在地底仿妖晶结构凝仙晶，随后赴鼓山经雕像隐匿阵及罗盘传送，抵达以巨兽为路的星空平台。姚惜雪明言须感悟取得资格烙印。",
+        "candidate_boundaries": "仙晶是体内压缩仙力的凝晶，标题首锚保留；兽与路径分概念并有材体关系；资格烙印是通行资格之印，不等同某一笔数或普通令牌。",
+        "exclusions": "本章未耗仙晶供传送，SU542才震碎抵剑气；七兽雕像阵、罗盘传送阵无固定名字。天狗吞月仅为凡人界文化比喻，不是真兽出场。",
+        "rationale": "路名P0054先出，独立尊兽名P0056才明确指兽，不能以路名字面子串取代兽项首锚；新增资格项以明言名词和后文三/六差异为据。",
+        "counterreview_response": "采纳仙晶用途纠错、兽路词族和天狗候选；对符文层级新增资格烙印上位候选，供独立反审核验是否确有稳定指称。",
+        "source_critical_sha256": "38FB75AB1D45B3DB176BA75EA879578C7E84567DAB0F0C47C48055A9A660B22B"
+      },
+      {
+        "scope_id": "SU-000539",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000571",
+          "NOM-000572"
+        ],
+        "proposal_keys": [],
+        "findings": "王林在将消散的感悟声音中听到青霖自报，继而在双目获得六笔符文；姚惜雪先有三笔。上路后她以血色玉符封第一石像，王林窥见其中一笔符文。",
+        "candidate_boundaries": "青霖在本章只知自报名；六笔金符为资格烙印的六画呈现，不是可收纳符器。金符资格回上位资格，尊龙系列回兽路，不把不同载体符文合为同一实体。",
+        "exclusions": "一笔石像符、姚三笔目中印、王六笔目中印和血色玉符是四种不同层面。血玉实例称形挂既有玉符类的受限实例关系，不让NOM000070接管坐乘血玉。",
+        "rationale": "声音、资格、路径、封印器具在同场景交织而并不同物，笔数是结构/层级限定，不能把“符”字一概实体化。",
+        "counterreview_response": "采纳六笔物类更正与关系补录；保留青霖/六笔首锚，当前N1六笔烙印义继承有效，新增上位关系另作本任务论证。",
+        "source_critical_sha256": "0F31B828B2ED78EBE601988C2129FA82602AE722FBF0815BABDAA0B52E38BB1E"
+      },
+      {
+        "scope_id": "SU-000540",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "no-new-items",
+        "item_ids": [],
+        "proposal_keys": [],
+        "findings": "王林识出一笔是三/六笔共有基础，击碎第二石像后看见两笔符，临摹一笔、续二笔并吸收逸符，再续第三笔。",
+        "candidate_boundaries": "这是构造与吸融合符的过程，不是把已有六笔目中资格降级/消耗为三笔。与资格烙印同属符文系统但不同载体。",
+        "exclusions": "章题三符归一未由人物作为固定神通自报；第三眼为石像部位、石刺为禁制所成；不另立三件符器或归一术。旧论证“三道光”删去。",
+        "rationale": "空集成立因无新的稳定命名，不因本章作用小；具体证据为P0005与P0053–0056的符文生成链，已有禁幡/生之烙印仍复现。",
+        "counterreview_response": "保留反审建议的no-new-items，重写旧不实证据；其成立依赖相邻兽路/资格/六笔关系受到治理，而非豁免它们。",
+        "source_critical_sha256": "99372EF2B2827EB3268B08B143A72649F69BBB9A73EB66AE48FAB04E919BE8EE"
+      },
+      {
+        "scope_id": "SU-000541",
+        "batch_id": "M2-N0-V06-07",
+        "operation": "replace-scope-literary-record",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000573"
+        ],
+        "proposal_keys": [
+          "V06-XUEJUN"
+        ],
+        "findings": "三笔符被弹向姚惜雪并耗其血玉，后来抵第十二封印石门；石门自行开启，守门者识出血君传承，要求接三剑。章末仍是被迫合作的谈判。",
+        "candidate_boundaries": "扭转乾坤为两章连题的转势评语，真正反制承SU542仙晶抵剑、草帽潜回；血君称号与姚惜雪先祖相接，不能并父亲血祖。",
+        "exclusions": "不虚写王林合符破门；血君功法是所属关系，不立新功法名。血玉/血色玉简在消耗封印物语境同血色玉符受限相联，SU500坐乘血玉另物。",
+        "rationale": "章题先设受制困局，下一章才揭筹算，保持悬念而不提前把反转结果搬入；先祖答语为血君人物候选提供强制回指。",
+        "counterreview_response": "采纳事件纠错、血君漏盘、血玉同形异用；保留成语题义与括号序号不入词头。",
+        "source_critical_sha256": "671D3987CF3EF9FD0F2FD7C0C064DE07F322E2723029EDDB6E9C4E7BB7941CDD"
+      }
+    ],
+    "new_item_proposals": [
+      {
+        "proposal_key": "V06-ZHUQINGLOU",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "竹青楼",
+          "kind": "place",
+          "first_source_unit": "SU-000530",
+          "context_anchor": "SU-000530-P0042",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "chapter",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "古妖城内王林饮酒的酒楼；P0041先说看名字，P0042直接给出店号，P0043的门联跟在其后。 边界：不是泛称青竹楼阁；竹青酒是该店推介的酒品，二者不是同一项。门联上、下句首字竹、青恰与店号相应，但未证楼名由门联而来。"
+        },
+        "n1": {
+          "morphology": "[竹青]＋[楼（店址、店号）]。",
+          "novel_sense": "古妖城内王林饮酒的酒楼；P0041先说看名字，P0042直接给出店号，P0043的门联跟在其后。",
+          "counterexamples": "不是泛称青竹楼阁；竹青酒是该店推介的酒品，二者不是同一项。门联上、下句首字竹、青恰与店号相应，但未证楼名由门联而来。",
+          "uncertainty_confidence": "店号与位置高置信；楼的具体所有者、商号历史、九郡分店均未交代。",
+          "evidence_anchors": [
+            "SU-000530-P0041",
+            "SU-000530-P0042",
+            "SU-000530-P0043",
+            "SU-000530-P0044",
+            "SU-000530-P0045"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "古妖城内王林饮酒的酒楼；P0041先说看名字，P0042直接给出店号，P0043的门联跟在其后。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000530-P0041;SU-000530-P0042;SU-000530-P0043;SU-000530-P0044;SU-000530-P0045",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-ZHUQINGJIU",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "竹青酒",
+          "kind": "material",
+          "first_source_unit": "SU-000530",
+          "context_anchor": "SU-000530-P0045",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "chapter",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "竹青楼知客推介并由王林点取的酒品；王林的品饮引出对朱雀星大牛家酒的追忆。 边界：“千世美酒”“九郡内出名”是知客营销话语，不据之计算酿造年代或认定超自然酒力；不等同大牛家祖传酒。"
+        },
+        "n1": {
+          "morphology": "[竹青]＋[酒（饮品类名）]。",
+          "novel_sense": "竹青楼知客推介并由王林点取的酒品；王林的品饮引出对朱雀星大牛家酒的追忆。",
+          "counterexamples": "“千世美酒”“九郡内出名”是知客营销话语，不据之计算酿造年代或认定超自然酒力；不等同大牛家祖传酒。",
+          "uncertainty_confidence": "酒品名高置信；原料、酒色、实际年份不明，不能由竹青补竹叶配方。",
+          "evidence_anchors": [
+            "SU-000530-P0045",
+            "SU-000530-P0046",
+            "SU-000530-P0054",
+            "SU-000530-P0057",
+            "SU-000531-P0003"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "竹青楼知客推介并由王林点取的酒品；王林的品饮引出对朱雀星大牛家酒的追忆。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000530-P0045;SU-000530-P0046;SU-000530-P0054;SU-000530-P0057;SU-000531-P0003",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-ZHUXIANZHEN",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "诛仙阵",
+          "kind": "formation",
+          "first_source_unit": "SU-000531",
+          "context_anchor": "SU-000531-P0029",
+          "depth": "B",
+          "cultural_density": "high",
+          "recurrence_scope": "chapter",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "酒楼中尚未揭名的统领扬言对新统领施展的阵法，部下随即复指并顾忌对内使用受罚；是阵名，不是单次呼喝。 边界：SU534-P0056的诛仙级别阵法是军规等级说法；与本阵有语境联系，但不把所有该级别阵法等同本阵，也不无证断言本阵已在酒楼实际发动。"
+        },
+        "n1": {
+          "morphology": "[诛仙]＋[阵]：以杀伤修士的强势语气限定军阵。",
+          "novel_sense": "酒楼中尚未揭名的统领扬言对新统领施展的阵法，部下随即复指并顾忌对内使用受罚；是阵名，不是单次呼喝。",
+          "counterexamples": "SU534-P0056的诛仙级别阵法是军规等级说法；与本阵有语境联系，但不把所有该级别阵法等同本阵，也不无证断言本阵已在酒楼实际发动。",
+          "uncertainty_confidence": "阵名高置信；军规与阵名的精确分类关系及布阵细则未展开。外部同名先例不证明本书沿用四剑机制。",
+          "evidence_anchors": [
+            "SU-000531-P0029",
+            "SU-000531-P0036",
+            "SU-000534-P0045",
+            "SU-000534-P0056"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "upstream-supported-with-bounded-link",
+            "source_key": "V06-SRC-FENGSHEN",
+            "rationale": "《封神演义》第76回及页面续载77回确有同名诛仙阵、四剑布置的中文先例；只能证同形既存及杀伐阵法语域，本书军阵并未说明四剑、截教或通天教主，不能据同名认同一阵法或直接借典。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "酒楼中尚未揭名的统领扬言对新统领施展的阵法，部下随即复指并顾忌对内使用受罚；是阵名，不是单次呼喝。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000531-P0029;SU-000531-P0036;SU-000534-P0045;SU-000534-P0056",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "established-sense",
+            "lineage": "classical",
+            "claim_text": "《封神演义》第76回及页面续载77回确有同名诛仙阵、四剑布置的中文先例；只能证同形既存及杀伐阵法语域，本书军阵并未说明四剑、截教或通天教主，不能据同名认同一阵法或直接借典。",
+            "source_proposal_key": "V06-SRC-FENGSHEN",
+            "locator": "https://www.shidianguji.com/book/HY0003/chapter/1k2goof20inn7",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-YUWAITIANMO",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "域外天魔",
+          "kind": "cultural-concept",
+          "first_source_unit": "SU-000532",
+          "context_anchor": "SU-000532-P0005",
+          "depth": "B",
+          "cultural_density": "high",
+          "recurrence_scope": "cross-volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "SU532将其作为上古修士解释修道受扰的存在：化身入体、毁坏道法；同段修真联盟否定其存在并以内生魔念解释。SU672-P0051另以叙述语态说明幻家先祖与域外天魔纠缠后悟道，须保留两个叙述层面。 边界：不是已获全书一致证明的物种，也不能因联盟意见写成全书证伪；不等同天魔散人、噬血天魔阵、幻家意境术名。外魔入体是事件/理论，不是天魔的另一个名字。"
+        },
+        "n1": {
+          "morphology": "[域外]＋[天魔]，外在侵扰者的称名。",
+          "novel_sense": "SU532将其作为上古修士解释修道受扰的存在：化身入体、毁坏道法；同段修真联盟否定其存在并以内生魔念解释。SU672-P0051另以叙述语态说明幻家先祖与域外天魔纠缠后悟道，须保留两个叙述层面。",
+          "counterexamples": "不是已获全书一致证明的物种，也不能因联盟意见写成全书证伪；不等同天魔散人、噬血天魔阵、幻家意境术名。外魔入体是事件/理论，不是天魔的另一个名字。",
+          "uncertainty_confidence": "完整词形首见高置信；SU532的理论争论与SU672的后出叙述存在张力。域外的精确宇宙位置、种族实体形态均未立。",
+          "evidence_anchors": [
+            "SU-000532-P0005",
+            "SU-000532-P0007",
+            "SU-000532-P0008",
+            "SU-000532-P0009",
+            "SU-000672-P0051"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "component-upstream-supported",
+            "source_key": "V06-SRC-LEBANG",
+            "rationale": "《乐邦文类》卷4“净土魔佛或对”列天魔、讨论魔入心及扰乱正法，可证天魔的佛教中文文化背景；该段无完整“域外天魔”，不证本书整词直接引经或其小说宇宙论。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "SU532将其作为上古修士解释修道受扰的存在：化身入体、毁坏道法；同段修真联盟否定其存在并以内生魔念解释。SU672-P0051另以叙述语态说明幻家先祖与域外天魔纠缠后悟道，须保留两个叙述层面。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000532-P0005;SU-000532-P0007;SU-000532-P0008;SU-000532-P0009;SU-000672-P0051",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "established-sense",
+            "lineage": "chinese-buddhist",
+            "claim_text": "《乐邦文类》卷4“净土魔佛或对”列天魔、讨论魔入心及扰乱正法，可证天魔的佛教中文文化背景；该段无完整“域外天魔”，不证本书整词直接引经或其小说宇宙论。",
+            "source_proposal_key": "V06-SRC-LEBANG",
+            "locator": "https://raw.githubusercontent.com/cbeta-org/xml-p5/master/T/T47/T47n1969A.xml",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-WAIMORUTI",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "外魔入体",
+          "kind": "cultural-concept",
+          "first_source_unit": "SU-000532",
+          "context_anchor": "SU-000532-P0005",
+          "depth": "B",
+          "cultural_density": "high",
+          "recurrence_scope": "chapter",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "本章明确称“外魔入体之说”，以外在魔入身与内生魔念失调两种解释交锋，接王林沉迷追忆的道心危机。 边界：较早SU191-P0001–0005已用外魔入侵解释归息，是语义前驱而不是四字词形首见；不把归息等同所有外魔入体，不把外魔入体当域外天魔的自由同义称形。"
+        },
+        "n1": {
+          "morphology": "[外魔]＋[入体]，名词性理论/状态称句，不是人物名。",
+          "novel_sense": "本章明确称“外魔入体之说”，以外在魔入身与内生魔念失调两种解释交锋，接王林沉迷追忆的道心危机。",
+          "counterexamples": "较早SU191-P0001–0005已用外魔入侵解释归息，是语义前驱而不是四字词形首见；不把归息等同所有外魔入体，不把外魔入体当域外天魔的自由同义称形。",
+          "uncertainty_confidence": "理论及本次王林经验联系高置信；是否所有早期归息都应按联盟理论重释，原文未说。",
+          "evidence_anchors": [
+            "SU-000532-P0005",
+            "SU-000532-P0007",
+            "SU-000532-P0009",
+            "SU-000532-P0010",
+            "SU-000191-P0001",
+            "SU-000191-P0003",
+            "SU-000191-P0004"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "component-upstream-supported",
+            "source_key": "V06-SRC-LEBANG",
+            "rationale": "同读《乐邦文类》天魔及魔入心段，支持外来魔扰心的中文宗教背景，不把小说联盟的理性反释或四字整词说成佛典原义。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "本章明确称“外魔入体之说”，以外在魔入身与内生魔念失调两种解释交锋，接王林沉迷追忆的道心危机。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000532-P0005;SU-000532-P0007;SU-000532-P0009;SU-000532-P0010;SU-000191-P0001;SU-000191-P0003;SU-000191-P0004",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "established-sense",
+            "lineage": "chinese-buddhist",
+            "claim_text": "同读《乐邦文类》天魔及魔入心段，支持外来魔扰心的中文宗教背景，不把小说联盟的理性反释或四字整词说成佛典原义。",
+            "source_proposal_key": "V06-SRC-LEBANG",
+            "locator": "https://raw.githubusercontent.com/cbeta-org/xml-p5/master/T/T47/T47n1969A.xml",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-GUANSHICANJUN",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "管事参军",
+          "kind": "title",
+          "first_source_unit": "SU-000532",
+          "context_anchor": "SU-000532-P0037",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "莫厉海派来验令、接引新统领并在军营纠纷中调查禀报的无名军官职称；本段叙事连续用此职代指同一消瘦中年男子。 边界：本项治理职衔及此场景的受限人物指称，不凭官名造真名；参军不是“参加军队”的动词，也不是戏剧角色。此官不等于司马炎或妖将本人。"
+        },
+        "n1": {
+          "morphology": "[管事]＋[参军（职官称谓）]。",
+          "novel_sense": "莫厉海派来验令、接引新统领并在军营纠纷中调查禀报的无名军官职称；本段叙事连续用此职代指同一消瘦中年男子。",
+          "counterexamples": "本项治理职衔及此场景的受限人物指称，不凭官名造真名；参军不是“参加军队”的动词，也不是戏剧角色。此官不等于司马炎或妖将本人。",
+          "uncertainty_confidence": "自报职衔及来去连续性高置信；官制完整等级、真实姓名不明。",
+          "evidence_anchors": [
+            "SU-000532-P0036",
+            "SU-000532-P0037",
+            "SU-000532-P0039",
+            "SU-000533-P0011",
+            "SU-000533-P0012",
+            "SU-000535-P0012",
+            "SU-000535-P0016"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "component-upstream-supported",
+            "source_id": "SRC-MOE-REVISED",
+            "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=141711&la=0&powerMode=0",
+            "rationale": "辞典参军义1为职官，足以支持名词义与军事背景；本书管事职责由原文验令、接引、查事证明，不把某一真实朝代官制搬入。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [
+          {
+            "zh_form": "管事大人",
+            "context_anchor": "SU-000533-P0012",
+            "relation_type": "title-surface",
+            "scope_note": "王林向同一接引参军致谢的受限敬称，不把全书其他管事合并。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          },
+          {
+            "zh_form": "参军大人",
+            "context_anchor": "SU-000535-P0012",
+            "relation_type": "title-surface",
+            "scope_note": "司马炎向处理本营事件的同一参军申诉。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          }
+        ],
+        "name_analysis": {
+          "structure_type": "title",
+          "surname_zh": "",
+          "given_name_zh": "",
+          "literal_elements": "无真名；由管事参军职衔作叙事代称。",
+          "relationship_scope": "无真名；由管事参军职衔作叙事代称。",
+          "disclosure_constraint": "不得补姓氏或把后来异地参军全合并。",
+          "status": "proposed",
+          "pinyin_form": "",
+          "recommended_strategy": ""
+        },
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "莫厉海派来验令、接引新统领并在军营纠纷中调查禀报的无名军官职称；本段叙事连续用此职代指同一消瘦中年男子。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000532-P0036;SU-000532-P0037;SU-000532-P0039;SU-000533-P0011;SU-000533-P0012;SU-000535-P0012;SU-000535-P0016",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "established-sense",
+            "lineage": "institutional",
+            "claim_text": "辞典参军义1为职官，足以支持名词义与军事背景；本书管事职责由原文验令、接引、查事证明，不把某一真实朝代官制搬入。",
+            "source_id": "SRC-MOE-REVISED",
+            "locator": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=141711&la=0&powerMode=0",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "name-structure",
+            "lineage": "authorial-recombination",
+            "claim_text": "无真名；由管事参军职衔作叙事代称。 不得补姓氏或把后来异地参军全合并。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000532-P0036;SU-000532-P0037;SU-000532-P0039;SU-000533-P0011;SU-000533-P0012;SU-000535-P0012;SU-000535-P0016",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-SIMAYAN",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "司马炎",
+          "kind": "person-name",
+          "first_source_unit": "SU-000533",
+          "context_anchor": "SU-000533-P0008",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "原黑甲军统领，被莫厉海改任副统领，反对新任王林；P0010摘盔明确他就是酒楼挑衅的阴沉男子。 边界：与司马云南不同；现实历史同名者不提供此人的身世证据。P533-P0002先用司马统领，P0008才有全名；P531不前填全名。"
+        },
+        "n1": {
+          "morphology": "[司马（复姓）]＋[炎（名）]。",
+          "novel_sense": "原黑甲军统领，被莫厉海改任副统领，反对新任王林；P0010摘盔明确他就是酒楼挑衅的阴沉男子。",
+          "counterexamples": "与司马云南不同；现实历史同名者不提供此人的身世证据。P533-P0002先用司马统领，P0008才有全名；P531不前填全名。",
+          "uncertainty_confidence": "姓名和复姓高置信：自报与P0021旗上司马二字互证；炎字命名动机未述。",
+          "evidence_anchors": [
+            "SU-000531-P0019",
+            "SU-000531-P0023",
+            "SU-000533-P0002",
+            "SU-000533-P0007",
+            "SU-000533-P0008",
+            "SU-000533-P0010",
+            "SU-000533-P0021"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [
+          {
+            "zh_form": "司马统领",
+            "context_anchor": "SU-000533-P0002",
+            "relation_type": "title-surface",
+            "scope_note": "管事参军召旧统领，复姓加原职。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          },
+          {
+            "zh_form": "司马副统领",
+            "context_anchor": "SU-000533-P0007",
+            "relation_type": "title-surface",
+            "scope_note": "同一人改任之职；不能删除副字造成权位误读。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          }
+        ],
+        "name_analysis": {
+          "structure_type": "compound-surname-given",
+          "surname_zh": "司马",
+          "given_name_zh": "炎",
+          "literal_elements": "自报全名与军旗司马相互锁定复姓。",
+          "relationship_scope": "自报全名与军旗司马相互锁定复姓。",
+          "disclosure_constraint": "酒楼阶段只按原文无名/统领称谓叙述，SU533才揭全名。",
+          "status": "proposed",
+          "pinyin_form": "",
+          "recommended_strategy": ""
+        },
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "原黑甲军统领，被莫厉海改任副统领，反对新任王林；P0010摘盔明确他就是酒楼挑衅的阴沉男子。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000531-P0019;SU-000531-P0023;SU-000533-P0002;SU-000533-P0007;SU-000533-P0008;SU-000533-P0010;SU-000533-P0021",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "name-structure",
+            "lineage": "authorial-recombination",
+            "claim_text": "自报全名与军旗司马相互锁定复姓。 酒楼阶段只按原文无名/统领称谓叙述，SU533才揭全名。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000531-P0019;SU-000531-P0023;SU-000533-P0002;SU-000533-P0007;SU-000533-P0008;SU-000533-P0010;SU-000533-P0021",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-ZHOUKAI",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "周凯",
+          "kind": "person-name",
+          "first_source_unit": "SU-000533",
+          "context_anchor": "SU-000533-P0054",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "single",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "司马炎会议中被点名的缺席统队，与徐幽并列，二人平日少与在座诸人往来。 边界：不能因为与徐幽同句就并人，也不能把徐幽后来女子身份或虎咆情节移给周凯；未到会不等于叛逃。"
+        },
+        "n1": {
+          "morphology": "周凯为完整人名；周／凯是常规汉式读法，但本书此一处未另给姓称互证。",
+          "novel_sense": "司马炎会议中被点名的缺席统队，与徐幽并列，二人平日少与在座诸人往来。",
+          "counterexamples": "不能因为与徐幽同句就并人，也不能把徐幽后来女子身份或虎咆情节移给周凯；未到会不等于叛逃。",
+          "uncertainty_confidence": "名字和统队身份高置信；姓—名拆分中等，缺独立姓称，性别、去向、缺席动机未述。",
+          "evidence_anchors": [
+            "SU-000533-P0034",
+            "SU-000533-P0053",
+            "SU-000533-P0054",
+            "SU-000533-P0057"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": {
+          "structure_type": "non-han-or-uncertain",
+          "surname_zh": "",
+          "given_name_zh": "",
+          "literal_elements": "完整姓名周凯已定，常规可读周姓凯名；本次不把常规推断写成中文明言确认。",
+          "relationship_scope": "完整姓名周凯已定，常规可读周姓凯名；本次不把常规推断写成中文明言确认。",
+          "disclosure_constraint": "不从徐幽后揭性别/关系推给周凯。",
+          "status": "proposed",
+          "pinyin_form": "",
+          "recommended_strategy": ""
+        },
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "司马炎会议中被点名的缺席统队，与徐幽并列，二人平日少与在座诸人往来。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000533-P0034;SU-000533-P0053;SU-000533-P0054;SU-000533-P0057",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "name-structure",
+            "lineage": "authorial-recombination",
+            "claim_text": "完整姓名周凯已定，常规可读周姓凯名；本次不把常规推断写成中文明言确认。 不从徐幽后揭性别/关系推给周凯。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000533-P0034;SU-000533-P0053;SU-000533-P0054;SU-000533-P0057",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-TONGDUI",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "统队",
+          "kind": "title",
+          "first_source_unit": "SU-000533",
+          "context_anchor": "SU-000533-P0034",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "黑甲军中每千人方队的主官，本营一万兵有十统队；群体称呼及徐幽、周凯、孙姓者都可回此制度词。 边界：不等于统领、副统领、都统；不把统队一词的每次出现视为同一人。P0034直接名词化，不只是临时“统率队伍”。"
+        },
+        "n1": {
+          "morphology": "[统]＋[队]，领导千人方队的职级名。",
+          "novel_sense": "黑甲军中每千人方队的主官，本营一万兵有十统队；群体称呼及徐幽、周凯、孙姓者都可回此制度词。",
+          "counterexamples": "不等于统领、副统领、都统；不把统队一词的每次出现视为同一人。P0034直接名词化，不只是临时“统率队伍”。",
+          "uncertainty_confidence": "本营员额和级差高置信；全九郡是否一律同编制未证。",
+          "evidence_anchors": [
+            "SU-000533-P0034",
+            "SU-000533-P0053",
+            "SU-000534-P0012",
+            "SU-000535-P0062"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "黑甲军中每千人方队的主官，本营一万兵有十统队；群体称呼及徐幽、周凯、孙姓者都可回此制度词。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000533-P0034;SU-000533-P0053;SU-000534-P0012;SU-000535-P0062",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-HEIJIAJUN",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "黑甲军",
+          "kind": "organization",
+          "first_source_unit": "SU-000533",
+          "context_anchor": "SU-000533-P0014",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "司马炎报告本营一万妖兵时采用的部伍称呼；古妖城十六军营以黑甲为共同标识，正文不保证这是唯一专名军团。 边界：SU532章题黑甲军营是场所复合称谓，不能将其子串提前作本词头独立首证；不因各营同着黑甲就合为一个独一组织实体。黑甲妖兵是该军士卒描写，不另列同义组织称形。"
+        },
+        "n1": {
+          "morphology": "[黑甲（服色标识）]＋[军（军队集合）]。",
+          "novel_sense": "司马炎报告本营一万妖兵时采用的部伍称呼；古妖城十六军营以黑甲为共同标识，正文不保证这是唯一专名军团。",
+          "counterexamples": "SU532章题黑甲军营是场所复合称谓，不能将其子串提前作本词头独立首证；不因各营同着黑甲就合为一个独一组织实体。黑甲妖兵是该军士卒描写，不另列同义组织称形。",
+          "uncertainty_confidence": "军队称呼确立；组织kind仅标军队集合层级，不暗含专名性或十六营统一指挥权。",
+          "evidence_anchors": [
+            "SU-000533-P0014",
+            "SU-000532-P0052",
+            "SU-000532-P0053",
+            "SU-000532-P0054",
+            "SU-000535-P0038"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "字面子串较早见SU-000532章题黑甲军营；独立黑甲军称谓首证为SU-000533-P0014，不能拿长词子串冒充独立用例。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "司马炎报告本营一万妖兵时采用的部伍称呼；古妖城十六军营以黑甲为共同标识，正文不保证这是唯一专名军团。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000533-P0014;SU-000532-P0052;SU-000532-P0053;SU-000532-P0054;SU-000535-P0038",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-SUNTONGDUI",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "孙统队",
+          "kind": "title",
+          "first_source_unit": "SU-000534",
+          "context_anchor": "SU-000534-P0003",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "chapter",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "司马炎麾下鄙薄王林、带千人方队出言侮辱、随后被王林按军规处死的中年统队，以姓职组合指人。 边界：不是姓名“孙统队”；不与孙云、孙涛或其他孙姓人物合并。其方队众兵与他是不同个体。"
+        },
+        "n1": {
+          "morphology": "[孙（姓）]＋[统队（职衔）]。",
+          "novel_sense": "司马炎麾下鄙薄王林、带千人方队出言侮辱、随后被王林按军规处死的中年统队，以姓职组合指人。",
+          "counterexamples": "不是姓名“孙统队”；不与孙云、孙涛或其他孙姓人物合并。其方队众兵与他是不同个体。",
+          "uncertainty_confidence": "姓孙由P0005孙姓统队明证，名字未披露；这条人物链高置信。",
+          "evidence_anchors": [
+            "SU-000534-P0001",
+            "SU-000534-P0003",
+            "SU-000534-P0005",
+            "SU-000534-P0012",
+            "SU-000534-P0026"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [
+          {
+            "zh_form": "孙姓统队",
+            "context_anchor": "SU-000534-P0005",
+            "relation_type": "other",
+            "scope_note": "同一中年军官的叙述性姓职描述。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          }
+        ],
+        "name_analysis": {
+          "structure_type": "title",
+          "surname_zh": "孙",
+          "given_name_zh": "",
+          "literal_elements": "孙姓由正文直接点明，统队是职衔而非给定名。",
+          "relationship_scope": "孙姓由正文直接点明，统队是职衔而非给定名。",
+          "disclosure_constraint": "不补名字；身亡发生在SU534，不提前。",
+          "status": "proposed",
+          "pinyin_form": "",
+          "recommended_strategy": ""
+        },
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "司马炎麾下鄙薄王林、带千人方队出言侮辱、随后被王林按军规处死的中年统队，以姓职组合指人。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000534-P0001;SU-000534-P0003;SU-000534-P0005;SU-000534-P0012;SU-000534-P0026",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "name-structure",
+            "lineage": "authorial-recombination",
+            "claim_text": "孙姓由正文直接点明，统队是职衔而非给定名。 不补名字；身亡发生在SU534，不提前。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000534-P0001;SU-000534-P0003;SU-000534-P0005;SU-000534-P0012;SU-000534-P0026",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-ZIYAOSHENGYAO",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "紫妖升耀",
+          "kind": "other",
+          "first_source_unit": "SU-000535",
+          "context_anchor": "SU-000535-P0039",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "妖灵之地每半年一次的妖月紫意大盛现象；姚惜雪以其最浓时一息作为红罗盘进入窗口。 边界：“天地相连接”属古老传闻，P0040明确无人说清；不能把现象改定普通月食、某个修炼境界或持续半年的季节。"
+        },
+        "n1": {
+          "morphology": "[紫]、[妖]、[升耀]组成对紫色妖月异象的整体称名；不拆成一位紫妖。",
+          "novel_sense": "妖灵之地每半年一次的妖月紫意大盛现象；姚惜雪以其最浓时一息作为红罗盘进入窗口。",
+          "counterexamples": "“天地相连接”属古老传闻，P0040明确无人说清；不能把现象改定普通月食、某个修炼境界或持续半年的季节。",
+          "uncertainty_confidence": "周期和可操作的传送时机高置信；天地方位、相连接原理未定。",
+          "evidence_anchors": [
+            "SU-000535-P0039",
+            "SU-000535-P0040",
+            "SU-000537-P0032",
+            "SU-000538-P0035",
+            "SU-000538-P0038",
+            "SU-000538-P0044"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "妖灵之地每半年一次的妖月紫意大盛现象；姚惜雪以其最浓时一息作为红罗盘进入窗口。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000535-P0039;SU-000535-P0040;SU-000537-P0032;SU-000538-P0035;SU-000538-P0038;SU-000538-P0044",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-GUSHAN",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "鼓山",
+          "kind": "place",
+          "first_source_unit": "SU-000536",
+          "context_anchor": "SU-000536-P0007",
+          "depth": "D",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "距军营千里、姚惜雪约王林相见并后来设雕像阵启罗盘的山。 边界：不是潮汐深渊内拆出的支地名，不因字形与现实鼓山相同便作地理对应。初次邀约王林未去，交易实际在王林阁楼谈。"
+        },
+        "n1": {
+          "morphology": "[鼓]＋[山]，山地名。",
+          "novel_sense": "距军营千里、姚惜雪约王林相见并后来设雕像阵启罗盘的山。",
+          "counterexamples": "不是潮汐深渊内拆出的支地名，不因字形与现实鼓山相同便作地理对应。初次邀约王林未去，交易实际在王林阁楼谈。",
+          "uncertainty_confidence": "地点名称与距离锚高置信；何以名鼓、山形似鼓均未明。",
+          "evidence_anchors": [
+            "SU-000536-P0007",
+            "SU-000536-P0010",
+            "SU-000536-P0031",
+            "SU-000538-P0019",
+            "SU-000538-P0026",
+            "SU-000538-P0028"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "距军营千里、姚惜雪约王林相见并后来设雕像阵启罗盘的山。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000536-P0007;SU-000536-P0010;SU-000536-P0031;SU-000538-P0019;SU-000538-P0026;SU-000538-P0028",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-XUEFULINGPAI",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "血符令牌",
+          "kind": "artifact",
+          "first_source_unit": "SU-000537",
+          "context_anchor": "SU-000537-P0008",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "姚惜雪许给王林的凭证，可离开妖灵之地后向父亲血祖洞府取仙玉；SU538再次说回来才交付。 边界：不是本次已经交到手中的报酬；不等于青铜统领令、复活丹、青霖仙令或姚惜雪捏碎的血色玉符。仅有共同血色词素不能合物。"
+        },
+        "n1": {
+          "morphology": "[血符]＋[令牌]，凭证器名。",
+          "novel_sense": "姚惜雪许给王林的凭证，可离开妖灵之地后向父亲血祖洞府取仙玉；SU538再次说回来才交付。",
+          "counterexamples": "不是本次已经交到手中的报酬；不等于青铜统领令、复活丹、青霖仙令或姚惜雪捏碎的血色玉符。仅有共同血色词素不能合物。",
+          "uncertainty_confidence": "许诺用途和暂未交付高置信；形制、发令方式及是否终于兑现不由这两次称名证明。",
+          "evidence_anchors": [
+            "SU-000537-P0008",
+            "SU-000538-P0037",
+            "SU-000532-P0038",
+            "SU-000539-P0050"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "姚惜雪许给王林的凭证，可离开妖灵之地后向父亲血祖洞府取仙玉；SU538再次说回来才交付。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000537-P0008;SU-000538-P0037;SU-000532-P0038;SU-000539-P0050",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-BAIXISHOULA",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "白蜥兽蜡",
+          "kind": "material",
+          "first_source_unit": "SU-000537",
+          "context_anchor": "SU-000537-P0051",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "chapter",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "包裹血魂丹的蜡质材料，曹一斗用长名描述蜡丸，又用白蜥蜡短式口诀指同一外层。 边界：不把通体粘入材料名；不从复合词机械生成独立白蜥兽物种条目，亦不根据蜥字想象分泌、捕猎或炼蜡工艺。材料外征能被废丹满足，不是真丹保证。"
+        },
+        "n1": {
+          "morphology": "[白蜥兽]＋[蜡（包裹材料）]；通体在词外。",
+          "novel_sense": "包裹血魂丹的蜡质材料，曹一斗用长名描述蜡丸，又用白蜥蜡短式口诀指同一外层。",
+          "counterexamples": "不把通体粘入材料名；不从复合词机械生成独立白蜥兽物种条目，亦不根据蜥字想象分泌、捕猎或炼蜡工艺。材料外征能被废丹满足，不是真丹保证。",
+          "uncertainty_confidence": "长短形共指包装层高置信；来源动物与制备方式未述。",
+          "evidence_anchors": [
+            "SU-000537-P0024",
+            "SU-000537-P0025",
+            "SU-000537-P0051",
+            "SU-000537-P0055",
+            "SU-000537-P0061"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [
+          {
+            "zh_form": "白蜥蜡",
+            "context_anchor": "SU-000537-P0055",
+            "relation_type": "abbreviation",
+            "scope_note": "曹一斗连续辨认同一蜡丸时省兽字；限本材料。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          }
+        ],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "包裹血魂丹的蜡质材料，曹一斗用长名描述蜡丸，又用白蜥蜡短式口诀指同一外层。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000537-P0024;SU-000537-P0025;SU-000537-P0051;SU-000537-P0055;SU-000537-P0061",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-ZUNSHOU",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "尊兽",
+          "kind": "species",
+          "first_source_unit": "SU-000538",
+          "context_anchor": "SU-000538-P0056",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "星空平台间身躯长得无法估算、呈蛟龙般形态而被用作路的巨兽；后文尊龙在同一次行路中回指，另一平台尽端又有一条。 边界：P0054尊兽之路是较早完整路名，并非独立兽名首证；不由兽/龙字差造两种互不相干生物，不修字统一为尊龙，不指普通龙族全类。"
+        },
+        "n1": {
+          "morphology": "[尊]＋[兽]，对构成路径的巨兽称名。",
+          "novel_sense": "星空平台间身躯长得无法估算、呈蛟龙般形态而被用作路的巨兽；后文尊龙在同一次行路中回指，另一平台尽端又有一条。",
+          "counterexamples": "P0054尊兽之路是较早完整路名，并非独立兽名首证；不由兽/龙字差造两种互不相干生物，不修字统一为尊龙，不指普通龙族全类。",
+          "uncertainty_confidence": "本地尊兽/尊龙同指链高置信；尊龙是否是尊兽下属种名或口头变称未定。kind species为命名巨兽类别的暂定分类，未建立生物学谱系。",
+          "evidence_anchors": [
+            "SU-000538-P0054",
+            "SU-000538-P0056",
+            "SU-000538-P0057",
+            "SU-000538-P0058",
+            "SU-000539-P0034",
+            "SU-000539-P0054"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "SU-000538-P0054较早出现尊兽之路子串，P0056才以尊兽明确指兽。"
+        },
+        "forms": [
+          {
+            "zh_form": "尊龙",
+            "context_anchor": "SU-000539-P0034",
+            "relation_type": "other",
+            "scope_note": "同一句后半踩在尊龙之上是明确独立指兽；只锁本场景竞争/层级称形，不宣布自由替换或全书龙族同种。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          }
+        ],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "星空平台间身躯长得无法估算、呈蛟龙般形态而被用作路的巨兽；后文尊龙在同一次行路中回指，另一平台尽端又有一条。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000538-P0054;SU-000538-P0056;SU-000538-P0057;SU-000538-P0058;SU-000539-P0034;SU-000539-P0054",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-ZUNSHOUZHILU",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "尊兽之路",
+          "kind": "place",
+          "first_source_unit": "SU-000538",
+          "context_anchor": "SU-000538-P0054",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "连接悬浮平台、必须取得资格烙印才能踏上的兽身道路；尊龙之路、尊龙小路、尊龙路延续同一行进和空间网络。 边界：路径与动物分概念但有以身为路关系；不是修炼人生道路的抽象比喻，也不凭多平台把所有尊龙都写成同一条生物。"
+        },
+        "n1": {
+          "morphology": "[尊兽]＋之＋[路]，兽身所成路径名。",
+          "novel_sense": "连接悬浮平台、必须取得资格烙印才能踏上的兽身道路；尊龙之路、尊龙小路、尊龙路延续同一行进和空间网络。",
+          "counterexamples": "路径与动物分概念但有以身为路关系；不是修炼人生道路的抽象比喻，也不凭多平台把所有尊龙都写成同一条生物。",
+          "uncertainty_confidence": "词族和空间功能高置信；网络究竟几兽几路、尊兽/尊龙类层未详。",
+          "evidence_anchors": [
+            "SU-000538-P0052",
+            "SU-000538-P0054",
+            "SU-000538-P0056",
+            "SU-000539-P0034",
+            "SU-000539-P0037",
+            "SU-000539-P0043",
+            "SU-000539-P0054"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [
+          {
+            "zh_form": "尊龙之路",
+            "context_anchor": "SU-000539-P0034",
+            "relation_type": "other",
+            "scope_note": "与尊兽之路承接同一进入路径，保留兽/龙竞争形。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          },
+          {
+            "zh_form": "尊龙小路",
+            "context_anchor": "SU-000539-P0037",
+            "relation_type": "other",
+            "scope_note": "行路描写中的受限空间称形。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          },
+          {
+            "zh_form": "尊龙路",
+            "context_anchor": "SU-000539-P0043",
+            "relation_type": "abbreviation",
+            "scope_note": "同一路径链的缩略。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          }
+        ],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "连接悬浮平台、必须取得资格烙印才能踏上的兽身道路；尊龙之路、尊龙小路、尊龙路延续同一行进和空间网络。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000538-P0052;SU-000538-P0054;SU-000538-P0056;SU-000539-P0034;SU-000539-P0037;SU-000539-P0043;SU-000539-P0054",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-TIANGOUTUNYUE",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "天狗吞月",
+          "kind": "allusion",
+          "first_source_unit": "SU-000538",
+          "context_anchor": "SU-000538-P0038",
+          "depth": "B",
+          "cultural_density": "high",
+          "recurrence_scope": "single",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "小说以凡人界天狗吞月作比，说明妖月紫意骤盛的视觉变化；不是一只天狗在此真实出场。 边界：不能把紫妖升耀等同科学月食，不把天狗自动并入尊兽；也不补后羿、嫦娥或张仙故事。"
+        },
+        "n1": {
+          "morphology": "[天狗]＋[吞]＋[月]，民俗叙事式主谓宾称句。",
+          "novel_sense": "小说以凡人界天狗吞月作比，说明妖月紫意骤盛的视觉变化；不是一只天狗在此真实出场。",
+          "counterexamples": "不能把紫妖升耀等同科学月食，不把天狗自动并入尊兽；也不补后羿、嫦娥或张仙故事。",
+          "uncertainty_confidence": "比喻用法高置信；具体民间版本与作者取材路径未示。",
+          "evidence_anchors": [
+            "SU-000538-P0038",
+            "SU-000535-P0039"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "upstream-supported",
+            "source_id": "SRC-MOE-REVISED",
+            "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=53012&la=0&powerMode=0",
+            "rationale": "官方辞典完整收录天狗吞月，释为民间用天狗吃月解释月蚀；支持文化称句，不证明小说天象的物理成因。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "小说以凡人界天狗吞月作比，说明妖月紫意骤盛的视觉变化；不是一只天狗在此真实出场。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000538-P0038;SU-000535-P0039",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "allusion",
+            "lineage": "folk",
+            "claim_text": "官方辞典完整收录天狗吞月，释为民间用天狗吃月解释月蚀；支持文化称句，不证明小说天象的物理成因。",
+            "source_id": "SRC-MOE-REVISED",
+            "locator": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=53012&la=0&powerMode=0",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-ZIGELAOYIN",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "资格烙印",
+          "kind": "other",
+          "first_source_unit": "SU-000538",
+          "context_anchor": "SU-000538-P0054",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "在平台感悟意境后所得、显现于双目的金色符文资格印记；姚惜雪为三笔、王林为六笔。后称金符烙印，取得者被告知须完成入府试炼。 边界：金符是宽泛符文词，本项只治理资格印记及明确回指；石像的一/两笔符、王林临时画出的三笔攻击符与其同系统，但不因此是同一资格实体。不是手持令牌。"
+        },
+        "n1": {
+          "morphology": "[资格]＋[烙印]，通行/入府试炼资格的印记。",
+          "novel_sense": "在平台感悟意境后所得、显现于双目的金色符文资格印记；姚惜雪为三笔、王林为六笔。后称金符烙印，取得者被告知须完成入府试炼。",
+          "counterexamples": "金符是宽泛符文词，本项只治理资格印记及明确回指；石像的一/两笔符、王林临时画出的三笔攻击符与其同系统，但不因此是同一资格实体。不是手持令牌。",
+          "uncertainty_confidence": "资格用途、双目显形及三/六笔差异高置信；完整层级与青霖的授予程序未知，SU541的死亡规则在该处才明告。",
+          "evidence_anchors": [
+            "SU-000538-P0054",
+            "SU-000539-P0010",
+            "SU-000539-P0031",
+            "SU-000539-P0032",
+            "SU-000539-P0034",
+            "SU-000539-P0035",
+            "SU-000540-P0005",
+            "SU-000541-P0052"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [
+          {
+            "zh_form": "金符烙印",
+            "context_anchor": "SU-000541-P0052",
+            "relation_type": "alias-surface",
+            "scope_note": "完整泛称首次独立出现；SU539-P0032六笔金符烙印是特定六笔复合称谓，不将子串当前移首锚。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          },
+          {
+            "zh_form": "金符资格",
+            "context_anchor": "SU-000539-P0034",
+            "relation_type": "other",
+            "scope_note": "指获印后的资格，不是烙印实体的自由同义名称。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          },
+          {
+            "zh_form": "金符",
+            "context_anchor": "SU-000539-P0035",
+            "relation_type": "abbreviation",
+            "scope_note": "仅该处姚惜雪目内三笔资格烙印的回指；不接管全书所有金符。",
+            "source_status": "clean",
+            "alignment_issue_ids": []
+          }
+        ],
+        "name_analysis": null,
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "在平台感悟意境后所得、显现于双目的金色符文资格印记；姚惜雪为三笔、王林为六笔。后称金符烙印，取得者被告知须完成入府试炼。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000538-P0054;SU-000539-P0010;SU-000539-P0031;SU-000539-P0032;SU-000539-P0034;SU-000539-P0035;SU-000540-P0005;SU-000541-P0052",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "proposal_key": "V06-XUEJUN",
+        "operation": "append-after-independent-review",
+        "item": {
+          "zh_form": "血君",
+          "kind": "title",
+          "first_source_unit": "SU-000541",
+          "context_anchor": "SU-000541-P0040",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "single",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": [],
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "洞府守门者谈及的前代功法传承人物；姚惜雪接言先祖，支持其为她的先祖/传承先人。 边界：不与父亲血祖无证合并；血君功法是所属关系短语，不能自动立名为一门固定功法。守门者自身并不叫血君。"
+        },
+        "n1": {
+          "morphology": "[血]＋[君（称号敬称）]，人物称号，不作汉式姓名拆分。",
+          "novel_sense": "洞府守门者谈及的前代功法传承人物；姚惜雪接言先祖，支持其为她的先祖/传承先人。",
+          "counterexamples": "不与父亲血祖无证合并；血君功法是所属关系短语，不能自动立名为一门固定功法。守门者自身并不叫血君。",
+          "uncertainty_confidence": "称号及传承联系高置信；真实姓名、世代、是否仅法脉意义或兼血缘未详。",
+          "evidence_anchors": [
+            "SU-000541-P0040",
+            "SU-000541-P0043",
+            "SU-000536-P0055"
+          ],
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只对所列中文构形、指称和小说用例作有限结论，不主张作者历史首创，也不声称外部检索穷尽。"
+          },
+          "search_scope": "SU-000530–SU-000541共727段及12章题完整近读；对本项词头及所列称形作全书当前critical字面检索。语义判定限所列已读锚与补读范围，检索命中不等于所在章全读。",
+          "first_occurrence_note": "全书字面检索最早完整词头用例即item.context_anchor；若受限别称有较早用例，则各自列forms，不倒置词头首见。"
+        },
+        "forms": [],
+        "name_analysis": {
+          "structure_type": "title",
+          "surname_zh": "",
+          "given_name_zh": "",
+          "literal_elements": "血君为前代人物称号；血字不作姓、君字不作给定名。",
+          "relationship_scope": "血君为前代人物称号；血字不作姓、君字不作给定名。",
+          "disclosure_constraint": "首见只知先祖与功法联系，不得补成父亲血祖。",
+          "status": "proposed",
+          "pinyin_form": "",
+          "recommended_strategy": ""
+        },
+        "claims": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "洞府守门者谈及的前代功法传承人物；姚惜雪接言先祖，支持其为她的先祖/传承先人。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000541-P0040;SU-000541-P0043;SU-000536-P0055",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "name-structure",
+            "lineage": "authorial-recombination",
+            "claim_text": "血君为前代人物称号；血字不作姓、君字不作给定名。 首见只知先祖与功法联系，不得补成父亲血祖。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000541-P0040;SU-000541-P0043;SU-000536-P0055",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      }
+    ],
+    "existing_item_corrections": [
+      {
+        "item_id": "NOM-000568",
+        "batch_id": "M2-N1-0029",
+        "operation": "replace-n1-literary-record-and-supersede-dependent-active-origin-claims",
+        "field_scope": [
+          "items.notes",
+          "n1.morphology_rationale",
+          "n1.novel_sense",
+          "n1.counterexamples",
+          "n1.uncertainty_confidence",
+          "chinese-origins.active-local-claims"
+        ],
+        "keep_fields": [
+          "zh_form",
+          "kind",
+          "first_source_unit",
+          "context_anchor",
+          "canonical_owner_id"
+        ],
+        "replacement": {
+          "zh_form": "血魂丹",
+          "kind": "material",
+          "context_anchor": "SU-000535-P0043",
+          "morphology": "[血魂]＋[丹（丹物类名）]。",
+          "morphology_rationale": "词头沿丹名成立，但SU535-P0043的问鼎是先吸妖力冲境、后入险地的条件，不是丹的药效；P0046与复形段已点明一粒对应一次复活。P537-P0021解释留元神与血肉烙印、互相牵引以代死，P593-P0045–0047重现捏蜡丸、蓝血合符、按眉心再放出的操作，P594-P0003补足牵引元神关联物的机制。",
+          "novel_sense": "血祖父女持有并严控真伪的代死复活丹物：真丹内蓝血留元神与血肉烙印，在死亡后牵引复形；也有血祖为防抢夺而分化、含杂质毒素的废丹。姚惜雪交给王林者是废丹，公开蜡壳/符文/蓝芒识别法无法排除它。",
+          "counterexamples": "不是助冲问鼎的药，不保证无限复活，也不是凡见蓝血蜡丸即为真。SU537-P0057魂体服下为曹一斗传闻；SU747-P0047、748-P0017/P0022/P0042的吞下/吃下/服下是后出表述，不能反抹SU537不吞食和535/593的操作，亦不能据早段宣称全书从无吞服。",
+          "uncertainty_confidence": "代死与蓝血烙印操作高置信。获得/炼制来源：SU535-P0046为姚惜雪内心称父亲炼制，SU536-P0055叙述称父亲九死一生获得，SU537-P0048为曹一斗说无人知如何得到；只确定控制真伪与分化废丹，不宣布血祖是原始创造者。后期服用措辞究竟简写还是另用法未能唯一判定。储物空间崩溃可使一粒失效，SU748父亲保护其复活、以三粒配姚家密术的特例，不外推普通每粒作用。",
+          "search_scope": "本任务十二单元完整近读；全书血魂丹字面检索；补读SU593-P0040–0049、SU594-P0001–0016、SU747-P0040–0049、SU748-P0014–0027/P0039–0043。未声称其余检索命中所在章全文近读。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本书自行演示的虚构丹物机制，不以传统丹字强附现实医学/炼丹配方；无外部完整表层来源断言。"
+          },
+          "items_notes": "血祖父女持有并严控真伪的代死复活丹物：真丹内蓝血留元神与血肉烙印，在死亡后牵引复形；也有血祖为防抢夺而分化、含杂质毒素的废丹。姚惜雪交给王林者是废丹，公开蜡壳/符文/蓝芒识别法无法排除它。 边界：不是助冲问鼎的药，不保证无限复活，也不是凡见蓝血蜡丸即为真。SU537-P0057魂体服下为曹一斗传闻；SU747-P0047、748-P0017/P0022/P0042的吞下/吃下/服下是后出表述，不能反抹SU537不吞食和535/593的操作，亦不能据早段宣称全书从无吞服。"
+        },
+        "evidence_anchors": [
+          "SU-000535-P0043",
+          "SU-000535-P0046",
+          "SU-000535-P0050",
+          "SU-000535-P0052",
+          "SU-000535-P0069",
+          "SU-000536-P0055",
+          "SU-000537-P0021",
+          "SU-000537-P0024",
+          "SU-000537-P0025",
+          "SU-000537-P0048",
+          "SU-000537-P0051",
+          "SU-000537-P0057",
+          "SU-000593-P0045",
+          "SU-000593-P0046",
+          "SU-000593-P0047",
+          "SU-000594-P0003",
+          "SU-000747-P0047",
+          "SU-000748-P0017",
+          "SU-000748-P0022",
+          "SU-000748-P0025",
+          "SU-000748-P0041",
+          "SU-000748-P0042"
+        ],
+        "counterreview_disposition": "采纳助境、服法、真假辨识纠错；增加全书反例，限缩任何绝对不服用断言。",
+        "origin_claim_proposals": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "血祖父女持有并严控真伪的代死复活丹物：真丹内蓝血留元神与血肉烙印，在死亡后牵引复形；也有血祖为防抢夺而分化、含杂质毒素的废丹。姚惜雪交给王林者是废丹，公开蜡壳/符文/蓝芒识别法无法排除它。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000535-P0043;SU-000535-P0046;SU-000535-P0050;SU-000535-P0052;SU-000535-P0069;SU-000536-P0055;SU-000537-P0021;SU-000537-P0024;SU-000537-P0025;SU-000537-P0048;SU-000537-P0051;SU-000537-P0057;SU-000593-P0045;SU-000593-P0046;SU-000593-P0047;SU-000594-P0003;SU-000747-P0047;SU-000748-P0017;SU-000748-P0022;SU-000748-P0025;SU-000748-P0041;SU-000748-P0042",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "authorial-formation",
+            "lineage": "authorial-recombination",
+            "claim_text": "词头沿丹名成立，但SU535-P0043的问鼎是先吸妖力冲境、后入险地的条件，不是丹的药效；P0046与复形段已点明一粒对应一次复活。P537-P0021解释留元神与血肉烙印、互相牵引以代死，P593-P0045–0047重现捏蜡丸、蓝血合符、按眉心再放出的操作，P594-P0003补足牵引元神关联物的机制。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000535-P0043;SU-000535-P0046;SU-000535-P0050;SU-000535-P0052;SU-000535-P0069;SU-000536-P0055;SU-000537-P0021;SU-000537-P0024;SU-000537-P0025;SU-000537-P0048;SU-000537-P0051;SU-000537-P0057;SU-000593-P0045;SU-000593-P0046;SU-000593-P0047;SU-000594-P0003;SU-000747-P0047;SU-000748-P0017;SU-000748-P0022;SU-000748-P0025;SU-000748-P0041;SU-000748-P0042",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "item_id": "NOM-000621",
+        "batch_id": "M2-N1-0031",
+        "operation": "replace-n1-literary-record-and-supersede-dependent-active-origin-claims",
+        "field_scope": [
+          "items.notes",
+          "n1.morphology_rationale",
+          "n1.novel_sense",
+          "n1.counterexamples",
+          "n1.uncertainty_confidence",
+          "chinese-origins.active-local-claims"
+        ],
+        "keep_fields": [
+          "zh_form",
+          "kind",
+          "first_source_unit",
+          "context_anchor",
+          "canonical_owner_id"
+        ],
+        "replacement": {
+          "zh_form": "潮汐深渊",
+          "kind": "place",
+          "context_anchor": "SU-000535-P0045",
+          "morphology": "[潮汐]＋[深渊]。",
+          "morphology_rationale": "首句以“来不及探查便…去了”把未探的洞府目标与潮汐深渊分开；六成真实性仍回前一个地方。潮汐的命名功能由SU616-P0040说明它是外界潮汐根源，而非首句已知的普通海潮。",
+          "novel_sense": "妖灵之地内与外界潮汐相接的深渊通道。SU616-P0020–0026贝罗说明其入口六处、水妖郡一处最近周佚气息、出口独在火妖郡，解释为反复空间坍塌形成、吸力巨大且不知通向何处的通道；叙述又称被吸入的法宝晶石灵兽流至此。SU535只提父亲与天运子曾赴此，不称姚惜雪当次闯洞府的目的地。",
+          "counterexamples": "不并尊兽路径、姚惜雪当次洞府试炼之地、普通海沟或单一地缝。SU601姚惜雪说令牌落入深渊，讨论的是令牌去处，不能据此倒改SU535那地方为深渊。六入口和一出口不能互相替写。",
+          "uncertainty_confidence": "首锚句法纠正与六入一出为高置信。空间形成说在SU616首先为贝罗解释，王林随即察觉他有所隐瞒，故不把该人物解说视为无保留穷尽全貌；深处完整去向仍不确定。",
+          "search_scope": "全书字面检索；本包SU535完整近读；补读SU601-P0047–0054与SU616-P0012–0027/P0040–0043，只对这些段支持的关系更新。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本书空间地理构词，潮汐与深渊常用部件不足以证明外部特定地点或神话源流。"
+          },
+          "items_notes": "妖灵之地内与外界潮汐相接的深渊通道。SU616-P0020–0026贝罗说明其入口六处、水妖郡一处最近周佚气息、出口独在火妖郡，解释为反复空间坍塌形成、吸力巨大且不知通向何处的通道；叙述又称被吸入的法宝晶石灵兽流至此。SU535只提父亲与天运子曾赴此，不称姚惜雪当次闯洞府的目的地。 边界：不并尊兽路径、姚惜雪当次洞府试炼之地、普通海沟或单一地缝。SU601姚惜雪说令牌落入深渊，讨论的是令牌去处，不能据此倒改SU535那地方为深渊。六入口和一出口不能互相替写。"
+        },
+        "evidence_anchors": [
+          "SU-000535-P0043",
+          "SU-000535-P0045",
+          "SU-000542-P0002",
+          "SU-000601-P0048",
+          "SU-000601-P0052",
+          "SU-000601-P0053",
+          "SU-000616-P0020",
+          "SU-000616-P0022",
+          "SU-000616-P0023",
+          "SU-000616-P0024",
+          "SU-000616-P0026",
+          "SU-000616-P0040"
+        ],
+        "counterreview_disposition": "采纳六成/当次探险地错接纠正；保留并补证后篇空间结构研究，新增一出口的边界。",
+        "origin_claim_proposals": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "妖灵之地内与外界潮汐相接的深渊通道。SU616-P0020–0026贝罗说明其入口六处、水妖郡一处最近周佚气息、出口独在火妖郡，解释为反复空间坍塌形成、吸力巨大且不知通向何处的通道；叙述又称被吸入的法宝晶石灵兽流至此。SU535只提父亲与天运子曾赴此，不称姚惜雪当次闯洞府的目的地。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000535-P0043;SU-000535-P0045;SU-000542-P0002;SU-000601-P0048;SU-000601-P0052;SU-000601-P0053;SU-000616-P0020;SU-000616-P0022;SU-000616-P0023;SU-000616-P0024;SU-000616-P0026;SU-000616-P0040",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "authorial-formation",
+            "lineage": "authorial-recombination",
+            "claim_text": "首句以“来不及探查便…去了”把未探的洞府目标与潮汐深渊分开；六成真实性仍回前一个地方。潮汐的命名功能由SU616-P0040说明它是外界潮汐根源，而非首句已知的普通海潮。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000535-P0043;SU-000535-P0045;SU-000542-P0002;SU-000601-P0048;SU-000601-P0052;SU-000601-P0053;SU-000616-P0020;SU-000616-P0022;SU-000616-P0023;SU-000616-P0024;SU-000616-P0026;SU-000616-P0040",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "item_id": "NOM-000572",
+        "batch_id": "M2-N1-0029",
+        "operation": "replace-n1-literary-record-and-add-bounded-relations",
+        "field_scope": [
+          "items.notes",
+          "n1.counterexamples",
+          "n1.uncertainty_confidence",
+          "n1.morphology_rationale",
+          "chinese-origins.active-local-claims",
+          "forms.new-bounded-forms",
+          "relations"
+        ],
+        "keep_fields": [
+          "zh_form",
+          "kind",
+          "first_source_unit",
+          "context_anchor",
+          "canonical_owner_id"
+        ],
+        "replacement": {
+          "zh_form": "六笔金符",
+          "kind": "other",
+          "context_anchor": "SU-000539#heading",
+          "morphology": "[六笔]＋[金符]。",
+          "morphology_rationale": "当前N1将其解释为双目六画烙印有原文支撑，予以保留；P0031具体六画、P0032六笔金符烙印与P0036掌心投影，均排除纸符或令牌。新补上位资格烙印关系：同一感悟程序使姚惜雪得三笔、王林得六笔，六笔不是所有资格的同义词。",
+          "novel_sense": "王林在洞府平台感悟所得的六画金色符文资格烙印，显于双目，能随目光投影，较姚惜雪三笔印显出威压优势；取得后可踏尊兽/尊龙路径。",
+          "counterexamples": "不是六张符纸或可收纳法宝；金符资格不专指六笔。石像内一/两笔符与其共享构造基础，但载体和所得过程不同。王林在SU540续画三笔术符不意味着已有六笔资格降级、拆成三张或被耗掉。",
+          "uncertainty_confidence": "形态、载体和相对三笔威压高置信；数目与全部权限的对应表未披露。SU541试炼死亡规则后揭，不倒写入王林初得六笔的即时知识。资格烙印独立治理建议尚需本次新反审核验。",
+          "search_scope": "全书六笔金符完整表层及标题检索；SU538–541逐段近读对照笔数、载体、通路规则。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "六画结构和试炼资格由小说操作定义；不强配外部符箓品级。"
+          },
+          "items_notes": "王林在洞府平台感悟所得的六画金色符文资格烙印，显于双目，能随目光投影，较姚惜雪三笔印显出威压优势；取得后可踏尊兽/尊龙路径。 边界：不是六张符纸或可收纳法宝；金符资格不专指六笔。石像内一/两笔符与其共享构造基础，但载体和所得过程不同。王林在SU540续画三笔术符不意味着已有六笔资格降级、拆成三张或被耗掉。"
+        },
+        "evidence_anchors": [
+          "SU-000538-P0054",
+          "SU-000539#heading",
+          "SU-000539-P0010",
+          "SU-000539-P0031",
+          "SU-000539-P0032",
+          "SU-000539-P0033",
+          "SU-000539-P0034",
+          "SU-000539-P0036",
+          "SU-000539-P0059",
+          "SU-000540-P0005",
+          "SU-000540-P0054",
+          "SU-000540-P0056",
+          "SU-000541-P0008",
+          "SU-000541-P0052"
+        ],
+        "counterreview_disposition": "采纳N0器物说纠错；继承当前N1已正确的烙印义，不冒称这是本次首次修正；新增上位、实例及同构关系。",
+        "origin_claim_proposals": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "王林在洞府平台感悟所得的六画金色符文资格烙印，显于双目，能随目光投影，较姚惜雪三笔印显出威压优势；取得后可踏尊兽/尊龙路径。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000538-P0054;SU-000539#heading;SU-000539-P0010;SU-000539-P0031;SU-000539-P0032;SU-000539-P0033;SU-000539-P0034;SU-000539-P0036;SU-000539-P0059;SU-000540-P0005;SU-000540-P0054;SU-000540-P0056;SU-000541-P0008;SU-000541-P0052",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "authorial-formation",
+            "lineage": "authorial-recombination",
+            "claim_text": "当前N1将其解释为双目六画烙印有原文支撑，予以保留；P0031具体六画、P0032六笔金符烙印与P0036掌心投影，均排除纸符或令牌。新补上位资格烙印关系：同一感悟程序使姚惜雪得三笔、王林得六笔，六笔不是所有资格的同义词。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000538-P0054;SU-000539#heading;SU-000539-P0010;SU-000539-P0031;SU-000539-P0032;SU-000539-P0033;SU-000539-P0034;SU-000539-P0036;SU-000539-P0059;SU-000540-P0005;SU-000540-P0054;SU-000540-P0056;SU-000541-P0008;SU-000541-P0052",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "item_id": "NOM-000513",
+        "batch_id": "M2-N1-0026",
+        "operation": "replace-n1-literary-record-and-supersede-dependent-active-origin-claims",
+        "field_scope": [
+          "items.notes",
+          "n1.morphology",
+          "n1.morphology_rationale",
+          "n1.counterexamples",
+          "n1.uncertainty_confidence",
+          "chinese-origins.active-local-claims"
+        ],
+        "keep_fields": [
+          "zh_form",
+          "kind",
+          "first_source_unit",
+          "context_anchor",
+          "canonical_owner_id",
+          "name-analysis.NAME-000854"
+        ],
+        "replacement": {
+          "zh_form": "莫力海",
+          "kind": "person-name",
+          "context_anchor": "SU-000443-P0010",
+          "morphology": "莫力海为完整自报名；姓—名结构仍未由内证单独锁定。",
+          "morphology_rationale": "在下莫力海明确全称，但全书只有这一处完整表层；朱雀墓老者、肩猴、红芒随猴鸣收敛的连续链不提供独立莫姓称呼。不能借古妖城莫厉海后来莫某/莫兄倒证此人的姓界。",
+          "novel_sense": "朱雀墓灵山上肩有小猴的老者所自报姓名；云雀子先疑夺舍，后看小猴称原来是具傀儡，指出其来历异常。此姓名属于眼前自报者的命名链，不据异常控制情节另补操纵者真名。",
+          "counterexamples": "与古妖城掌军、任王林统领的莫厉海分立；力/厉不是本任务待改的竞争表层，不造异体词形。云雀子的傀儡判断不是完整幕后身份揭示。",
+          "uncertainty_confidence": "完整自报与两人物链分立高置信；莫是否姓、力海是否名、傀儡/操纵者的精确身份仍未知。候选NAME-000854的保留不拆姓判断可继承，去掉N1旧稿“后文大量竞争表层”及待校勘说。",
+          "search_scope": "全书莫力海/莫厉海/云厉海/墨厉海检索；完整补读SU443-P0001–0030及古妖城对应首名、后续姓称、三式归属段。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "小说自报专名，无必要因近形而引入同音历史人名；不作历史首创论。"
+          },
+          "items_notes": "朱雀墓灵山上肩有小猴的老者所自报姓名；云雀子先疑夺舍，后看小猴称原来是具傀儡，指出其来历异常。此姓名属于眼前自报者的命名链，不据异常控制情节另补操纵者真名。 边界：与古妖城掌军、任王林统领的莫厉海分立；力/厉不是本任务待改的竞争表层，不造异体词形。云雀子的傀儡判断不是完整幕后身份揭示。"
+        },
+        "evidence_anchors": [
+          "SU-000443-P0006",
+          "SU-000443-P0007",
+          "SU-000443-P0008",
+          "SU-000443-P0009",
+          "SU-000443-P0010",
+          "SU-000443-P0012",
+          "SU-000530-P0012",
+          "SU-000552-P0059",
+          "SU-000552-P0060"
+        ],
+        "counterreview_disposition": "采纳分人且清除竞争表层的错误留疑；保留姓界未确定，不以另一个人的姓界倒填。",
+        "origin_claim_proposals": [
+          {
+            "claim_type": "novel-sense",
+            "lineage": "authorial-recombination",
+            "claim_text": "朱雀墓灵山上肩有小猴的老者所自报姓名；云雀子先疑夺舍，后看小猴称原来是具傀儡，指出其来历异常。此姓名属于眼前自报者的命名链，不据异常控制情节另补操纵者真名。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000443-P0006;SU-000443-P0007;SU-000443-P0008;SU-000443-P0009;SU-000443-P0010;SU-000443-P0012;SU-000530-P0012;SU-000552-P0059;SU-000552-P0060",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          },
+          {
+            "claim_type": "authorial-formation",
+            "lineage": "authorial-recombination",
+            "claim_text": "在下莫力海明确全称，但全书只有这一处完整表层；朱雀墓老者、肩猴、红芒随猴鸣收敛的连续链不提供独立莫姓称呼。不能借古妖城莫厉海后来莫某/莫兄倒证此人的姓界。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "locator": "SU-000443-P0006;SU-000443-P0007;SU-000443-P0008;SU-000443-P0009;SU-000443-P0010;SU-000443-P0012;SU-000530-P0012;SU-000552-P0059;SU-000552-P0060",
+            "accessed_at": "2026-09-19",
+            "status": "proposed"
+          }
+        ]
+      },
+      {
+        "item_id": "NOM-001984",
+        "batch_id": "M2-N1-0100",
+        "operation": "bounded-field-correction-proposal",
+        "field_scope": [
+          "items.notes.orthography-boundary",
+          "n1.counterexamples"
+        ],
+        "keep_fields": [
+          "zh_form",
+          "kind",
+          "first_source_unit",
+          "context_anchor",
+          "morphology",
+          "morphology_rationale",
+          "novel_sense",
+          "canonical_owner_id"
+        ],
+        "replacement_fields": {
+          "counterexamples": "朱雀墓莫力海是另一自报名人物，不同于古妖城莫厉海。云厉海是底本中同一妖将三处异文，当前受控补丁PATCH-M1-M2-XSR-021/022/023已生成莫厉海；墨厉海只出现在旧研究文案并在20260831文案修订中清理，本次基线/critical/补丁全文未检得，不建立原文称形。",
+          "notes_append": "仅纠正云/墨两种文字差异的证据层级；莫/厉海姓—名拆分、当前P0012首锚及三式体系保留。"
+        },
+        "evidence_anchors": [
+          "SU-000530-P0012",
+          "SU-000530-P0014",
+          "SU-000530-P0026",
+          "SU-000550-P0032",
+          "SU-000552-P0059",
+          "SU-000552-P0060"
+        ],
+        "source_paths": [
+          "data/editorial/patches.json",
+          "data/nomenclature/discovery/m2-final-authority-refresh-20260831.producer.md"
+        ],
+        "counterreview_disposition": "采纳原文补丁与研究档案清理须区分的提醒；root已允许此有限字段影响，不扩改该N1包其他条目。"
+      }
+    ],
+    "existing_owner_form_proposals": [
+      {
+        "owner": "NOM-000568",
+        "zh_form": "血魂",
+        "context_anchor": "SU-000537-P0021",
+        "relation_type": "abbreviation",
+        "scope_note": "此丹名为血魂为明确丹名省称，限本句代死丹，不接管全书普通血魂词。 全书更早SU-000276-P0002的兽魂炼成血魂是异义，明确排除。",
+        "counterexample_anchors": [
+          "SU-000276-P0002"
+        ]
+      },
+      {
+        "owner": "NOM-000572",
+        "zh_form": "六笔金符烙印",
+        "context_anchor": "SU-000539-P0032",
+        "relation_type": "other",
+        "scope_note": "六笔实例带烙印说明的完整称形；不使上位金符烙印等于六笔。"
+      },
+      {
+        "owner": "NOM-000572",
+        "zh_form": "六笔符文",
+        "context_anchor": "SU-000540-P0004",
+        "relation_type": "other",
+        "scope_note": "王林目光投影在掌心的同一六画资格印，不收所有六笔书写。 SU-000793-P0053仙笔新画攻击六笔符文是动作所造符，不扩为本资格印实体的自由别名。",
+        "counterexample_anchors": [
+          "SU-000793-P0053"
+        ]
+      },
+      {
+        "owner": "NOM-000070",
+        "instance_key": "V06-YAO-SEAL-JADE",
+        "zh_form": "血色玉符",
+        "context_anchor": "SU-000539-P0057",
+        "relation_type": "other",
+        "scope_note": "玉符类中姚惜雪用以封印石像的血色消耗实例族；实物描写前驱在P0050，不把P0057全文名首证移到不连写的P0050。"
+      },
+      {
+        "owner": "NOM-000070",
+        "instance_key": "V06-YAO-SEAL-JADE",
+        "zh_form": "血玉",
+        "context_anchor": "SU-000541-P0005",
+        "relation_type": "other",
+        "scope_note": "本段父亲所赠封印用玉符之省称，仅限539–542消耗封印器链；SU500-P0034更早同形是坐乘巨大玉石，不能借其首锚并物。"
+      },
+      {
+        "owner": "NOM-000070",
+        "instance_key": "V06-YAO-SEAL-JADE",
+        "zh_form": "血色玉简",
+        "context_anchor": "SU-000541-P0009",
+        "relation_type": "other",
+        "scope_note": "本次连续捏碎释放血光的消耗物与血玉同链；不同于一般记文玉简，保留本地竞争词形而不校改为玉符。"
+      },
+      {
+        "owner": "NOM-000070",
+        "instance_key": "V06-YAO-SEAL-JADE",
+        "zh_form": "血符",
+        "context_anchor": "SU-000542-P0026",
+        "relation_type": "abbreviation",
+        "scope_note": "承同章P0023血色玉符抵剑，限本件器类；SU537血符令牌中子串不是本器称形首证。"
+      }
+    ],
+    "relationship_proposals": [
+      {
+        "from": "V06-ZHUQINGLOU",
+        "type": "offers",
+        "to": "V06-ZHUQINGJIU",
+        "anchors": [
+          "SU-000530-P0045"
+        ],
+        "rationale": "店号和酒品分项，知客以小店荐酒说明商业关系。"
+      },
+      {
+        "from": "V06-WAIMORUTI",
+        "type": "hypothesized-agent",
+        "to": "V06-YUWAITIANMO",
+        "anchors": [
+          "SU-000532-P0005",
+          "SU-000532-P0009"
+        ],
+        "rationale": "上古解释以天魔为侵扰者，联盟反对；事件说法与存在称名不等价。"
+      },
+      {
+        "from": "V06-WAIMORUTI",
+        "type": "semantic-precursor-not-alias",
+        "to": "NOM-001848",
+        "anchors": [
+          "SU-000191-P0001",
+          "SU-000191-P0004"
+        ],
+        "rationale": "归息是早期外魔致病的一种状态，不能把所有入体说缩成归息，也不能把外魔表层首见后移。"
+      },
+      {
+        "from": "V06-SIMAYAN",
+        "type": "holds-previously-primary-now-deputy-command",
+        "to": "V06-HEIJIAJUN",
+        "anchors": [
+          "SU-000533-P0007",
+          "SU-000533-P0014"
+        ],
+        "rationale": "同一万人部伍的正副职权转变，不泛化到全十六营。"
+      },
+      {
+        "from": "V06-TONGDUI",
+        "type": "rank-below-command",
+        "to": "V06-HEIJIAJUN",
+        "anchors": [
+          "SU-000533-P0034"
+        ],
+        "rationale": "一千人方队一统队，十队共本营。"
+      },
+      {
+        "from": "V06-SUNTONGDUI",
+        "type": "holds-rank",
+        "to": "V06-TONGDUI",
+        "anchors": [
+          "SU-000534-P0003",
+          "SU-000534-P0012"
+        ],
+        "rationale": "个人姓职称谓与通用职级分开。"
+      },
+      {
+        "from": "V06-ZUNSHOUZHILU",
+        "type": "embodied-by",
+        "to": "V06-ZUNSHOU",
+        "anchors": [
+          "SU-000538-P0056",
+          "SU-000538-P0058",
+          "SU-000539-P0054"
+        ],
+        "rationale": "兽身作路；后平台另有一条，不能把整个网络说成单一个体。"
+      },
+      {
+        "from": "NOM-000572",
+        "type": "six-stroke-specialization-of",
+        "to": "V06-ZIGELAOYIN",
+        "anchors": [
+          "SU-000539-P0010",
+          "SU-000539-P0031",
+          "SU-000539-P0034"
+        ],
+        "rationale": "三笔同样有资格，六笔不能吞并上位。"
+      },
+      {
+        "from": "V06-ZIGELAOYIN",
+        "type": "required-for-access",
+        "to": "V06-ZUNSHOUZHILU",
+        "anchors": [
+          "SU-000538-P0054",
+          "SU-000539-P0034"
+        ],
+        "rationale": "显式通行条件，不是实物钥匙。"
+      },
+      {
+        "from": "V06-XUEJUN",
+        "type": "ancestral-transmission-to-Yao-Xixue-not-identity-with-Xuezu",
+        "to": "姚惜雪",
+        "anchors": [
+          "SU-000541-P0040",
+          "SU-000541-P0043"
+        ],
+        "rationale": "守门者称传承后人，姚称先祖；未指明世代，不与父亲同一化。"
+      },
+      {
+        "from": "NOM-000070",
+        "instance_key": "V06-YAO-SEAL-JADE",
+        "type": "not-same-object",
+        "to": "SU-000500-P0034血玉坐乘玉石",
+        "anchors": [
+          "SU-000500-P0034",
+          "SU-000539-P0050",
+          "SU-000541-P0005"
+        ],
+        "rationale": "同形但形制、动作和使用功能不同；不据同人物拥有就合物。"
+      }
+    ],
+    "external_source_proposals": [
+      {
+        "proposal_key": "V06-SRC-FENGSHEN",
+        "type": "primary-source",
+        "language": "zh",
+        "title": "《封神演义》第七十六回及续载第七十七回中文原文",
+        "author_or_owner": "识典古籍所载中文作品原文",
+        "url": "https://www.shidianguji.com/book/HY0003/chapter/1k2goof20inn7",
+        "accessed_at": "2026-09-19",
+        "source_role": "classical-text",
+        "authority_level": "primary",
+        "retrieval_scope": "实际读取返回页面全文；第76回请破诛仙阵及页面续载第77回四剑布阵段。",
+        "limits": "证明同名阵法的中文先例，不能证明本书直接借用或相同法术机制；所载作品年代/作者争议不作本次断言。"
+      },
+      {
+        "proposal_key": "V06-SRC-LEBANG",
+        "type": "primary-source",
+        "language": "zh",
+        "title": "《乐邦文类》卷四〈净土魔佛或对〉，CBETA T47n1969A，0206b20–0206c12",
+        "author_or_owner": "宗晓编；CBETA 官方 xml-p5 仓库",
+        "url": "https://raw.githubusercontent.com/cbeta-org/xml-p5/master/T/T47/T47n1969A.xml",
+        "accessed_at": "2026-09-19",
+        "source_role": "classical-text",
+        "authority_level": "primary",
+        "retrieval_scope": "实际读取官方XML中卷四0206b20–0206c12段；本篇署同前，前篇署樝菴法师有严。",
+        "limits": "只支持天魔与魔入心、扰法的中文佛教背景，不含完整域外天魔词形；非作者直接引文关系证据。"
+      },
+      {
+        "source_id": "SRC-MOE-REVISED",
+        "operation": "reuse-existing-source-with-new-locators",
+        "accessed_at": "2026-09-19",
+        "locators": [
+          {
+            "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=53012&la=0&powerMode=0",
+            "entry": "天狗吞月",
+            "scope": "实际读取词条释文，支持民间以天狗食月说明月蚀的文化称句。"
+          },
+          {
+            "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=141711&la=0&powerMode=0",
+            "entry": "參軍",
+            "scope": "实际读取义1职官及义2剧角；只采军事职官义作部件背景。"
+          }
+        ]
+      }
+    ],
+    "full_book_first_occurrence_search": [
+      {
+        "zh_form": "竹青楼",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000530-P0042",
+          "SU-000530-P0043"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "868F0E008BDFF2AA30A159D939B234CA774DF3A58223B7F8DC8A9C7AD6D16EA6",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "竹青酒",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000530-P0045",
+          "SU-000530-P0046",
+          "SU-000530-P0054"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "3206C7929A3B4F013AE68B6F9C59FE89D4A43DBAC8839C9E057E267F3E2DF626",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "诛仙阵",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000531-P0029",
+          "SU-000531-P0036"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "B4D96DE9482D097D621E711D859424D77C438326AD19FEB16B3FB538DA8C1918",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "域外天魔",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000532-P0005",
+          "SU-000532-P0007",
+          "SU-000532-P0008",
+          "SU-000532-P0009",
+          "SU-000672-P0051"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "A1BF329C67392DEAE5A19EE9A07557E77215EAEF25D1AE37E6FAFB4DF680B127",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "外魔入体",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000532-P0005",
+          "SU-000532-P0007",
+          "SU-000532-P0009"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "ACA3B5E94637AE88F747D762166DDD0155CCF52D2C93A51089AF0142B78E7342",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "管事参军",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000532-P0037",
+          "SU-000532-P0039",
+          "SU-000532-P0041",
+          "SU-000533-P0002",
+          "SU-000533-P0007",
+          "SU-000533-P0011",
+          "SU-000533-P0013",
+          "SU-000534-P0051",
+          "SU-000535-P0004",
+          "SU-000535-P0010",
+          "SU-000535-P0011",
+          "SU-000535-P0013",
+          "SU-000535-P0015",
+          "SU-000548-P0067"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "C0134064772D4DCE04F8CD1DD18BD4B4DA508BFCA0E8093ABA522C0F9ACC0043",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "司马炎",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000533-P0008",
+          "SU-000533-P0010",
+          "SU-000533-P0014",
+          "SU-000533-P0016",
+          "SU-000533-P0017",
+          "SU-000533-P0019",
+          "SU-000533-P0020",
+          "SU-000533-P0022",
+          "SU-000533-P0034",
+          "SU-000533-P0051",
+          "SU-000533-P0052",
+          "SU-000533-P0053",
+          "SU-000533-P0056",
+          "SU-000533-P0057",
+          "SU-000534-P0003",
+          "SU-000534-P0006",
+          "SU-000534-P0050",
+          "SU-000534-P0052",
+          "SU-000534-P0057",
+          "SU-000534-P0059",
+          "SU-000535-P0001",
+          "SU-000535-P0012",
+          "SU-000535-P0018",
+          "SU-000535-P0023",
+          "SU-000535-P0029",
+          "SU-000535-P0033",
+          "SU-000535-P0035",
+          "SU-000535-P0060",
+          "SU-000547-P0004",
+          "SU-000547-P0005",
+          "SU-000547-P0008",
+          "SU-000547-P0017",
+          "SU-000547-P0058",
+          "SU-000547-P0059",
+          "SU-000548-P0001",
+          "SU-000548-P0003",
+          "SU-000548-P0004",
+          "SU-000548-P0005",
+          "SU-000548-P0007",
+          "SU-000548-P0008",
+          "SU-000548-P0009",
+          "SU-000548-P0011",
+          "SU-000548-P0012",
+          "SU-000548-P0013",
+          "SU-000548-P0014",
+          "SU-000548-P0016",
+          "SU-000549-P0006",
+          "SU-000551-P0034",
+          "SU-000551-P0039",
+          "SU-000555-P0003"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "BB1ADB2056B7E0C0735F8499EE29DFA3D05D374DB4A5400379D6A9B126B040DA",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "周凯",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000533-P0054"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "8BF1D1C44B2496FD8FFB79CBEB1059AAADA361DFBBF8F60671F2FAEA0078D6A4",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "统队",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000533-P0034",
+          "SU-000533-P0053",
+          "SU-000534-P0003",
+          "SU-000534-P0005",
+          "SU-000534-P0012",
+          "SU-000534-P0013",
+          "SU-000534-P0014",
+          "SU-000534-P0015",
+          "SU-000534-P0017",
+          "SU-000534-P0018",
+          "SU-000534-P0022",
+          "SU-000534-P0025",
+          "SU-000534-P0026",
+          "SU-000534-P0027",
+          "SU-000534-P0031",
+          "SU-000534-P0032",
+          "SU-000534-P0033",
+          "SU-000534-P0038",
+          "SU-000534-P0039",
+          "SU-000534-P0043",
+          "SU-000534-P0044",
+          "SU-000534-P0048",
+          "SU-000534-P0052",
+          "SU-000534-P0058",
+          "SU-000535-P0012",
+          "SU-000535-P0019",
+          "SU-000535-P0020",
+          "SU-000535-P0022",
+          "SU-000535-P0034",
+          "SU-000535-P0035",
+          "SU-000535-P0061",
+          "SU-000535-P0062",
+          "SU-000536-P0003",
+          "SU-000536-P0012",
+          "SU-000536-P0017",
+          "SU-000536-P0020"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "524DD3F5496E5ED4B0B4B2B56F6ED62341EB496C8376D8C4CC17D55887A04843",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "黑甲军",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000533-P0014",
+          "SU-000535-P0036",
+          "SU-000535-P0059",
+          "SU-000536-P0003",
+          "SU-000547-P0001",
+          "SU-000548-P0067",
+          "SU-000553-P0052"
+        ],
+        "heading_hits": [
+          "SU-000532#heading"
+        ],
+        "hit_paragraph_record_set_sha256": "894D4A8ABCE39FC9C97087F99DF03DE9071DC1FE52C7D89360A4C825464D1BC6",
+        "heading_record_set_sha256": "89AB64A8EEA8A79118061F5AE8C0E29506CA17E7AC35523DBAD2A21D52A2680D"
+      },
+      {
+        "zh_form": "孙统队",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000534-P0003",
+          "SU-000534-P0014",
+          "SU-000534-P0052",
+          "SU-000535-P0012",
+          "SU-000535-P0022",
+          "SU-000536-P0003"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "383D44E936571694DC77F7E648EB838C051A16942D50DCE048B30A03087EA5EA",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "紫妖升耀",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000535-P0039",
+          "SU-000537-P0032",
+          "SU-000538-P0019",
+          "SU-000538-P0035",
+          "SU-000538-P0044"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "08AFC0181E3218DEDC0FF7CEA7AB400516FED97BD219C787AD011FD292FD5D42",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "鼓山",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000536-P0007",
+          "SU-000536-P0010",
+          "SU-000536-P0031",
+          "SU-000537-P0032",
+          "SU-000538-P0019",
+          "SU-000538-P0026",
+          "SU-000538-P0028",
+          "SU-000538-P0031",
+          "SU-000546-P0050"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "F1476D5EBBE235CE2F48F60EAACDE780A300CD6C53BD9471DEBA48136EA294DD",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "血符令牌",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000537-P0008",
+          "SU-000538-P0037"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "7C9CE44FD723F81109DDD3E415FF1ED755186EC93FDA8FF4255148919A52E3A8",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "白蜥兽蜡",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000537-P0051"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "2895671A897D16F2C4BD689611ABEFF63EF2836EAE327FA8B3D7B2A20E858847",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "尊兽",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000538-P0054",
+          "SU-000538-P0056",
+          "SU-000583-P0055"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "922CD3DFC331FC64D321A90E92058FECBFE1212882C9E9D78BC0D629932DBC6D",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "尊兽之路",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000538-P0054"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "058253D9442AB9F399990E430A997CE490A6EC76DC0B3FC8A80681C909B731D2",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "天狗吞月",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000538-P0038"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "00ED359C50EACB174ED9BC96FFB4D59A291F35E6ECAE31FA9AA06F70B547227A",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "资格烙印",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000538-P0054"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "058253D9442AB9F399990E430A997CE490A6EC76DC0B3FC8A80681C909B731D2",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      },
+      {
+        "zh_form": "血君",
+        "mode": "full-current-critical-literal-substring-discovery-not-lexical-adjudication",
+        "paragraph_hits": [
+          "SU-000541-P0040"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "45A4B24763F1377E4C94DA66D49D00D7AF74C08C30B7089871ABCA9E4AD9B141",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+      }
+    ],
+    "full_book_form_search": [
+      {
+        "owner": "V06-GUANSHICANJUN",
+        "zh_form": "管事大人",
+        "selected_anchor": "SU-000533-P0012",
+        "paragraph_hits": [
+          "SU-000533-P0012"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "1E26DBDF44986A78BDAAD2C2B96C6936AC01D1759036592F9987240DAC0A280B",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-GUANSHICANJUN",
+        "zh_form": "参军大人",
+        "selected_anchor": "SU-000535-P0012",
+        "paragraph_hits": [
+          "SU-000535-P0012"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "9F5F5ADE797C49E371BAD0FFE5D7CF322917FAA3E5286D88DF131E286E4C3E16",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-SIMAYAN",
+        "zh_form": "司马统领",
+        "selected_anchor": "SU-000533-P0002",
+        "paragraph_hits": [
+          "SU-000533-P0002",
+          "SU-000534-P0021"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "B4341D7DABE5FF185F5BF6D393086AC5C23578AD3A8D33BEF011767E8DEF5413",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-SIMAYAN",
+        "zh_form": "司马副统领",
+        "selected_anchor": "SU-000533-P0007",
+        "paragraph_hits": [
+          "SU-000533-P0007"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "0F1089344513A636CE559350D09171399A2666677173E3465DFA2849AE1C7CB4",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-SUNTONGDUI",
+        "zh_form": "孙姓统队",
+        "selected_anchor": "SU-000534-P0005",
+        "paragraph_hits": [
+          "SU-000534-P0005",
+          "SU-000534-P0012",
+          "SU-000534-P0015",
+          "SU-000534-P0017",
+          "SU-000534-P0018",
+          "SU-000534-P0025",
+          "SU-000534-P0026",
+          "SU-000534-P0027",
+          "SU-000534-P0031",
+          "SU-000534-P0032",
+          "SU-000534-P0043",
+          "SU-000534-P0044"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "E4A0A9347C55C1E0528164EB87585B4603959BDAFAEDFDAF12AA1414B81B60CA",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-BAIXISHOULA",
+        "zh_form": "白蜥蜡",
+        "selected_anchor": "SU-000537-P0055",
+        "paragraph_hits": [
+          "SU-000537-P0055"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "A311196D62637A55CE04F40143975C3D7D3636FFC09DB447DA15A226985B343A",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-ZUNSHOU",
+        "zh_form": "尊龙",
+        "selected_anchor": "SU-000539-P0034",
+        "paragraph_hits": [
+          "SU-000539-P0034",
+          "SU-000539-P0037",
+          "SU-000539-P0038",
+          "SU-000539-P0039",
+          "SU-000539-P0043",
+          "SU-000539-P0045",
+          "SU-000539-P0054",
+          "SU-000539-P0058",
+          "SU-000540-P0009",
+          "SU-000541-P0017",
+          "SU-000541-P0030",
+          "SU-000541-P0031",
+          "SU-000546-P0003",
+          "SU-000608-P0018",
+          "SU-000612-P0067"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "BAF95047233F1C9AD05402AAA11E788230B605AD8FFBE4024E42157621F051A2",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-ZUNSHOUZHILU",
+        "zh_form": "尊龙之路",
+        "selected_anchor": "SU-000539-P0034",
+        "paragraph_hits": [
+          "SU-000539-P0034",
+          "SU-000539-P0058",
+          "SU-000541-P0017",
+          "SU-000541-P0030",
+          "SU-000541-P0031",
+          "SU-000546-P0003",
+          "SU-000608-P0018",
+          "SU-000612-P0067"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "D4870856FC83D2AA83F785A60889D2DA6094363F90D65DAD3BE757E07CDF6933",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-ZUNSHOUZHILU",
+        "zh_form": "尊龙小路",
+        "selected_anchor": "SU-000539-P0037",
+        "paragraph_hits": [
+          "SU-000539-P0037",
+          "SU-000539-P0038",
+          "SU-000539-P0039",
+          "SU-000540-P0009"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "DFA1431FE89BE9748B6FF535A51139CF884F8BC653D658E3634274960256AAF3",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-ZUNSHOUZHILU",
+        "zh_form": "尊龙路",
+        "selected_anchor": "SU-000539-P0043",
+        "paragraph_hits": [
+          "SU-000539-P0043"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "C36DD5D228F7E49DB17BF89AA686F9C03CF022C073A88642E9D4EF6027124B71",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-ZIGELAOYIN",
+        "zh_form": "金符烙印",
+        "selected_anchor": "SU-000541-P0052",
+        "paragraph_hits": [
+          "SU-000539-P0032",
+          "SU-000541-P0052"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "49045E39F897E7EEC4A3FDC0702E8BEC2D12B7C98E4C68F840C96CDB56370FE5",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-ZIGELAOYIN",
+        "zh_form": "金符资格",
+        "selected_anchor": "SU-000539-P0034",
+        "paragraph_hits": [
+          "SU-000539-P0034"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "5C77F998D3AB8DAAC39A945A7D703EF95939C81D727224A0B798484DDFE9515D",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "V06-ZIGELAOYIN",
+        "zh_form": "金符",
+        "selected_anchor": "SU-000539-P0035",
+        "paragraph_hits": [
+          "SU-000539-P0032",
+          "SU-000539-P0034",
+          "SU-000539-P0035",
+          "SU-000540-P0003",
+          "SU-000541-P0025",
+          "SU-000541-P0028",
+          "SU-000541-P0029",
+          "SU-000541-P0052",
+          "SU-000549-P0026",
+          "SU-000620-P0020",
+          "SU-000620-P0021",
+          "SU-000620-P0039",
+          "SU-000620-P0041",
+          "SU-000620-P0044",
+          "SU-000621-P0052",
+          "SU-000622-P0020",
+          "SU-000622-P0021",
+          "SU-000803-P0046",
+          "SU-000809-P0012",
+          "SU-000809-P0013",
+          "SU-000809-P0014",
+          "SU-000810-P0041",
+          "SU-000810-P0048",
+          "SU-000810-P0051",
+          "SU-000811-P0010",
+          "SU-000838-P0021",
+          "SU-000863-P0007",
+          "SU-000863-P0024",
+          "SU-000864-P0027",
+          "SU-000865-P0005",
+          "SU-000877-P0014",
+          "SU-000884-P0048",
+          "SU-000885-P0001",
+          "SU-000901-P0041",
+          "SU-000901-P0042",
+          "SU-000901-P0048"
+        ],
+        "heading_hits": [
+          "SU-000539#heading"
+        ],
+        "hit_paragraph_record_set_sha256": "9669E68B8D3A0C41B4E85399621F6DBB4EAA00DCADE04ACE9BB46C5CD7386598",
+        "heading_record_set_sha256": "353431C8BB8236B120839E8327F6C26BAF5AB72BCED1B566511243A4E7F2461A",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "NOM-000568",
+        "zh_form": "血魂",
+        "selected_anchor": "SU-000537-P0021",
+        "paragraph_hits": [
+          "SU-000276-P0002",
+          "SU-000535-P0043",
+          "SU-000535-P0046",
+          "SU-000535-P0070",
+          "SU-000536-P0055",
+          "SU-000537-P0018",
+          "SU-000537-P0019",
+          "SU-000537-P0021",
+          "SU-000537-P0024",
+          "SU-000537-P0025",
+          "SU-000537-P0037",
+          "SU-000537-P0039",
+          "SU-000537-P0046",
+          "SU-000537-P0047",
+          "SU-000537-P0048",
+          "SU-000537-P0055",
+          "SU-000537-P0057",
+          "SU-000537-P0060",
+          "SU-000537-P0061",
+          "SU-000537-P0062",
+          "SU-000538-P0001",
+          "SU-000538-P0003",
+          "SU-000538-P0037",
+          "SU-000540-P0008",
+          "SU-000541-P0053",
+          "SU-000542-P0004",
+          "SU-000543-P0003",
+          "SU-000543-P0004",
+          "SU-000543-P0007",
+          "SU-000546-P0016",
+          "SU-000546-P0029",
+          "SU-000546-P0031",
+          "SU-000546-P0032",
+          "SU-000546-P0034",
+          "SU-000546-P0036",
+          "SU-000546-P0037",
+          "SU-000555-P0006",
+          "SU-000593-P0034",
+          "SU-000593-P0043",
+          "SU-000593-P0045",
+          "SU-000594-P0003",
+          "SU-000594-P0006",
+          "SU-000601-P0002",
+          "SU-000745-P0031",
+          "SU-000745-P0033",
+          "SU-000746-P0058",
+          "SU-000747-P0012",
+          "SU-000747-P0046",
+          "SU-000747-P0047",
+          "SU-000748-P0017",
+          "SU-000748-P0022",
+          "SU-000748-P0025",
+          "SU-000748-P0026",
+          "SU-000748-P0041",
+          "SU-000748-P0042",
+          "SU-000811-P0045",
+          "SU-000811-P0046",
+          "SU-000811-P0047",
+          "SU-000811-P0054",
+          "SU-001018-P0034",
+          "SU-001019-P0013"
+        ],
+        "heading_hits": [
+          "SU-000537#heading",
+          "SU-000593#heading",
+          "SU-001167#heading"
+        ],
+        "hit_paragraph_record_set_sha256": "D5D7D5F003CD8280E941DAC4F144BAC43869C8C79EC924E91F83BB818BDDE21C",
+        "heading_record_set_sha256": "AAFBCD441716A3442F4C54A66F462CB45548670AAA4D3A6D5161FECF5F0EAEBC",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "NOM-000572",
+        "zh_form": "六笔金符烙印",
+        "selected_anchor": "SU-000539-P0032",
+        "paragraph_hits": [
+          "SU-000539-P0032"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "5B46EF167E73E6B4A487A5A7F21BF8EA59B9C8F176D768F3428A30492E7CD406",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "NOM-000572",
+        "zh_form": "六笔符文",
+        "selected_anchor": "SU-000540-P0004",
+        "paragraph_hits": [
+          "SU-000540-P0004",
+          "SU-000540-P0005",
+          "SU-000793-P0053"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "39353043360B6D7ABAF0DBC522535FBC138313F1FF06129FC8F4F09C064F41FE",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "NOM-000070",
+        "zh_form": "血色玉符",
+        "selected_anchor": "SU-000539-P0057",
+        "paragraph_hits": [
+          "SU-000539-P0057",
+          "SU-000542-P0023",
+          "SU-000546-P0025",
+          "SU-000546-P0036",
+          "SU-000549-P0020",
+          "SU-000549-P0021",
+          "SU-000633-P0028",
+          "SU-000633-P0029"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "62BF09E38D7002C2B9A76D4DE8F47BA7BD27D1419D1471BD91C7592081387F63",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "NOM-000070",
+        "zh_form": "血玉",
+        "selected_anchor": "SU-000541-P0005",
+        "paragraph_hits": [
+          "SU-000500-P0034",
+          "SU-000500-P0036",
+          "SU-000500-P0037",
+          "SU-000504-P0056",
+          "SU-000505-P0014",
+          "SU-000541-P0005",
+          "SU-000541-P0013",
+          "SU-000541-P0014",
+          "SU-000541-P0029"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "48F3BEDD175CAAABBA01CB6CC308A5E3A339010DE865FCAEAE36F93ECE9AF29F",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "NOM-000070",
+        "zh_form": "血色玉简",
+        "selected_anchor": "SU-000541-P0009",
+        "paragraph_hits": [
+          "SU-000541-P0009",
+          "SU-000541-P0011",
+          "SU-000633-P0041",
+          "SU-000693-P0046"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "3DB2AE8FFDBA83BA67D9FAAFEE2A3E376BC2F2DC15FDE38A776CF9D2894EF6D3",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      },
+      {
+        "owner": "NOM-000070",
+        "zh_form": "血符",
+        "selected_anchor": "SU-000542-P0026",
+        "paragraph_hits": [
+          "SU-000537-P0008",
+          "SU-000538-P0037",
+          "SU-000542-P0026",
+          "SU-000542-P0027",
+          "SU-000602-P0033",
+          "SU-000602-P0034",
+          "SU-000602-P0035",
+          "SU-000602-P0044",
+          "SU-000602-P0047",
+          "SU-000603-P0001",
+          "SU-000603-P0004",
+          "SU-000603-P0022",
+          "SU-000603-P0025",
+          "SU-000603-P0026",
+          "SU-000661-P0008",
+          "SU-000661-P0021",
+          "SU-000661-P0022",
+          "SU-000661-P0029",
+          "SU-001984-P0008"
+        ],
+        "heading_hits": [],
+        "hit_paragraph_record_set_sha256": "8DF3F6C4363EE3392CB85DB73293AC5DF0DD5F2B842C8ED3DE974564005FFE27",
+        "heading_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "full-current-critical-literal-substring-not-global-alias"
+      }
+    ],
+    "review_dispositions": [
+      {
+        "issue": "SU530任命者与楼/酒/门联",
+        "disposition": "采纳",
+        "reason": "任命为左翼妖将莫厉海，楼酒分项；门联存文学证据，不造仙君人物或两条独立典故。"
+      },
+      {
+        "issue": "SU531诛仙阵；妖力破神及未揭名人",
+        "disposition": "部分采纳并排除过度拆项",
+        "reason": "阵名独立；妖力破神未获固定技法命名，未揭名统领回接下一章司马炎，不另造人物。"
+      },
+      {
+        "issue": "SU532域外天魔/外魔入体及管事参军",
+        "disposition": "采纳并说明分项",
+        "reason": "存在概念与侵入事件说法分项相连；联盟否定非全书判定，补后篇叙述反例。"
+      },
+      {
+        "issue": "SU533司马炎/周凯/统队/黑甲军、徐幽披露与计时",
+        "disposition": "采纳",
+        "reason": "补四项，保留徐幽旧锚及后揭身份；黑甲军为实际军中称呼，不无证宣称十六营为唯一组织。"
+      },
+      {
+        "issue": "SU534孙统队、军规、散阵边界",
+        "disposition": "采纳",
+        "reason": "补姓职人物称谓，姓名不补；条款号码不立项，散阵在下一单元。"
+      },
+      {
+        "issue": "SU535紫妖升耀/丹义/两地点/交易提前",
+        "disposition": "采纳",
+        "reason": "明分周期与传闻、复活与助境、深渊与未探洞府；红罗盘描述不强立项。"
+      },
+      {
+        "issue": "SU536鼓山/仙玉/转轮",
+        "disposition": "采纳",
+        "reason": "鼓山独立地名；酬劳仙玉；转轮之法在不知阵名的描述中，不与墨非术无证合并。"
+      },
+      {
+        "issue": "SU537令牌/蜡/假丹鉴别",
+        "disposition": "采纳",
+        "reason": "两项新候选；白蜥兽未独立获证；公开辨法可被废丹满足；后篇服用表述保留冲突。"
+      },
+      {
+        "issue": "SU538仙晶/兽与路/天狗/无名雕像阵",
+        "disposition": "采纳",
+        "reason": "仙晶不作传送耗材；分兽与路径并建立关系；文化比喻补项；无名阵与罗盘仍描述追踪。"
+      },
+      {
+        "issue": "SU539青霖/六笔物类/上位关系",
+        "disposition": "采纳并提出可反驳的上位方案",
+        "reason": "保留青霖声音自报与当前N1正确烙印义；资格烙印新增为上位，三笔/六笔印与石像符、术符区分。"
+      },
+      {
+        "issue": "SU540空集",
+        "disposition": "保留空集、修正论证",
+        "reason": "三符归一为章题过程，无命名神通；删除三道光说，保留三/六笔不同载体反例。"
+      },
+      {
+        "issue": "SU541反转/血君/血玉",
+        "disposition": "采纳",
+        "reason": "石门自开、三笔打姚、反制在下一单元；血君不并父亲血祖；玉符仅登记本地消耗实例族。"
+      },
+      {
+        "issue": "莫力海/莫厉海、云/墨证据层级与技法所有者",
+        "disposition": "采纳",
+        "reason": "两人分立；莫力海姓界未证；云为三处受控原文异文，墨为研究文案清理。莫厉海三式归属保留，不改其他技法项。"
+      }
+    ],
+    "unresolved_or_counterreview_focus": [
+      "资格烙印作为独立上位项、六笔作为其特定表现的建模需要独立反审；三笔攻击符、石像一/两笔和后来仙笔六笔攻击均为反例，不得一概合一。",
+      "尊兽/尊龙本地同指成立；物种与下属种的层级尚不能唯一判定。暂列species仅为命名兽类路由，不补全书谱系。",
+      "血魂丹的炼制/获得叙述与后期吞服措辞不完全一致；保留角色话语、内心、叙述层次，不修改中文源文，不宣称完整解决。",
+      "周凯仅一次完整称名，周/凯的常规拆分未由独立小说姓称支持；暂留non-han-or-uncertain是结构未定，不是族属判断。莫力海同样保留姓界未明。",
+      "域外天魔SU532联盟否定与SU672叙述正用并存；本提案不替小说建立确定宇宙本体论。",
+      "现有N1四项依赖的旧active本地来源断言需在未来装配中逐条有据supersede，保留历史；本任务未变更旧数据。",
+      "若独立反审认为某一新增上位/事件概念应由关系承载而非item，应保持其中文证据与边界，允许驳回建项，不以字段齐全强立项。"
+    ],
+    "explicit_exclusions": [
+      "不增加妖力破神、三符归一、当年血君功法为固定技法名。",
+      "不将未知名称的红罗盘、七血兽雕像阵、十八封印阵或守门男子强立新专名。",
+      "不单凭白蜥兽蜡拆出白蜥兽物种，不单凭长路名子串前移尊兽首锚。",
+      "不把所有金符、血魂、血符、血玉或玉简升级为全书自由同义词。",
+      "不改终末24范围、另组7个N1、全局表、正式ledger、receipt、gate、中文补丁和底本。",
+      "无英语候选，无N2–N4研究，无译文，无远程发布。"
+    ],
+    "assembly_contract": {
+      "status": "proposal-only",
+      "stable_ids": "仅proposal_key。root统一分配新NOM、来源和claim等稳定ID后方可装配，保留既有batch_id。",
+      "n0": "以scope_replacements精确替换同scope文学记录；item_ids是保留的既有项，proposal_keys分配后并入。不得重写旧producer身份。",
+      "n1": "4项完整replacement映射到对应旧ledger字段；items_notes映射items.notes，其余n1字段同名或规范目标名。NOM-001984仅replacement_fields指明字段。",
+      "forms": "称形均须保留scope_note、实例族及反例，不能装配成无界alias；关系type为本提案可读关系描述，装配若目标枚举不同须显式映射且不得弱化边界。",
+      "origins": "现有更正项origin_claim_proposals为新提案；定位旧失准active本地claim并有审链地supersede，保留旧记录。新项claims与外部source_proposal_key需映射，不得仅更新哈希延续错误内容。",
+      "verification": "本工件锁是发现/返工提案payload锁，不是M2正式阶段subject hash或放行结论。接收方先校验输入锁、payload锁，再安排不同task_id的counter和adjudicator。"
+    }
+  }
+}

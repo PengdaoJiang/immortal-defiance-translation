@@ -1,0 +1,347 @@
+{
+  "batch": "B043",
+  "phase": "限定新增异人补核，知情核查非盲读",
+  "experimental_status": "候选；非approved，未恢复施工",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "identity_evidence": {
+    "rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "session_meta_ordinal": 1,
+    "turn_context": {
+      "ordinal": 1818,
+      "timestamp": "2026-10-03T03:13:46.091Z",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "turn_id": "private-call-0c3e26e4abbf8b8fab"
+    }
+  },
+  "proposer": {
+    "task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+    "different_from_checker": true
+  },
+  "frozen_utc": "2026-10-03T03:15:36Z",
+  "time_quality": "公开UTC时钟取值，先取值后独占新建文件，不宣称亚秒落盘时间",
+  "inputs": [
+    {
+      "role": "baseline",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "role": "critical",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "reader_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest_receive_rules",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "workspace_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b043-check.md",
+      "sha256": "9142DE2E3079D82DE2E4BA9E80E21CC0A566FC8A48405DEADD7F8B9F71DC5EA2"
+    },
+    {
+      "path": "./build/translation-preparation/tp3-v3/b043-check.json",
+      "sha256": "204CD4FA93D1F87D8109B6B82E2E8CA9261C48430B8D7948F23EDB3D2AD9C4CA"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b047-blind.md",
+      "sha256": "AE72C026B7699D488C28534EF7FC67015EA1C31210C2E323192912BBA2B5602E"
+    },
+    {
+      "path": "./build/translation-preparation/tp3-v3/b047-blind.json",
+      "sha256": "F2B090894D810A7CAA6FC909B207DDF40183E682C412EA85AC0639FDFA167F9F"
+    }
+  ],
+  "reception": {
+    "serial_hash_before_open_chunk": "294b95",
+    "only_N01_N02_and_needed_metadata_opened_chunk": "e83595",
+    "original_nine_candidates_or_root_answers_read": false,
+    "own_output_absence_checked_before_new_write": true
+  },
+  "exposure": {
+    "previous_context": "沿用此前B027—B042与已冻结B047自身阅读曝光，不称全新上下文；这次只新增1375—1376两源及B043两N。",
+    "B047_blind_frozen_utc": "2026-10-03T03:07:27Z",
+    "B043_after_B047_blind": true,
+    "B047_blind_unchanged": true,
+    "B047_exact_production_input_received_during_supplement_but_not_opened": true
+  },
+  "verdicts": [
+    {
+      "id": "B043-N01",
+      "disposition": "保留为局部原字差异／共指短注",
+      "fact": "1375-P0036贪狼取出黑色玉瓶，P0037冰寒、魔气与古魔图案，P0038喷血并向瓶借三百魔魂、许封杀后奉还三万生灵之魄；P0039同句交替玉瓶／这玉佩，P0040称紫色玉瓶。1376-P0001贪狼抛右手紫色玉瓶，P0010王林转追瓶，P0014同句紫色玉瓶／这玉佩并收走，P0023贪狼失物引语称魔魂瓶。局部取出—供血—放魂—抛瓶—改向—收取承接强支持同一器物，未叙述换瓶、另取玉佩或颜色／形态变化。",
+      "merge_ready": "1375取物至1376收取承接同一玉瓶；源中黑／紫及瓶／佩原字并存，准备文字保留差异提示，勿另造玉佩、第二瓶或变色／变形。魔魂瓶之名至1376-P0023贪狼自述失物才在本链明确出现，不无标记前移至1375。",
+      "voices": "取物、供血及抛收链由旁白叙述；借三百／奉还三万为贪狼对瓶的言语与承诺，不是封杀已成或奉还已发生；魔魂瓶称名在贪狼引语中，后接越想、咆哮，不另断为旁白命名或单纯公开对白。",
+      "use": "防止物名差异造成额外器物和虚构变化；只提供局部共指与揭示边界。",
+      "limit": "这是有强局部依据的共指解释；黑／紫、玉佩是否源误及最终校改仍未裁定。未追器物全史，TP4收益未实测。",
+      "anchors": [
+        "SU-001375-P0036",
+        "SU-001375-P0037",
+        "SU-001375-P0038",
+        "SU-001375-P0039",
+        "SU-001375-P0040",
+        "SU-001376-P0001",
+        "SU-001376-P0010",
+        "SU-001376-P0014",
+        "SU-001376-P0023"
+      ]
+    },
+    {
+      "id": "B043-N02",
+      "disposition": "保留为局部受事／原字差异短注",
+      "fact": "1376-P0011—0013金色大幡绣如龙无爪、多翼凶兽，凶兽从幡幻出卷贪狼逃；P0016约百丈、近百对翅膀。P0025以后另起掐诀撕裂缝、古妖气、红雾入贪狼七窍、身后万丈狼形虚影的攻击链。P0039、P0044来袭大口属妖狼；P0045叙述来临的妖龙，P0046紧接剑芒落妖狼头正中，P0047—0049穿透、斩两半、两旁消散。局部连续受事强支持P0045承接正在来袭妖狼，不足以添出新妖龙或认定载行幡兽变成妖狼。",
+      "merge_ready": "1376载行幡兽与后来来袭妖狼按两段不同出场、动作保留：前者如龙无爪、多翼卷贪狼遁行，后者狼形万丈虚影吞噬王林。P0045原字妖龙夹在妖狼来袭与头部被斩之间，受事承接当前妖狼；勿添第三兽、与幡兽合并或补造变形。",
+      "voices": "兽形、载行和斩击为旁白；妖狼降世为贪狼施术引语，古妖为王林所识气息并说出；P0045妖龙为叙述原字。出剑者王林，斩击受事为来袭妖狼，不能改成贪狼肉身或先前幡兽；鞭子是血剑剑芒外观比喻。",
+      "use": "防止名称异字污染主体、动作和受事，以及把载行与攻击对象混为一体。",
+      "limit": "保留妖龙原字并提示局部共指，不裁改为妖狼；没有声明幡兽何时消失或发生变形，也不追妖物谱系。TP4收益未实测。",
+      "anchors": [
+        "SU-001376-P0011",
+        "SU-001376-P0012",
+        "SU-001376-P0013",
+        "SU-001376-P0016",
+        "SU-001376-P0025",
+        "SU-001376-P0026",
+        "SU-001376-P0027",
+        "SU-001376-P0028",
+        "SU-001376-P0030",
+        "SU-001376-P0036",
+        "SU-001376-P0039",
+        "SU-001376-P0044",
+        "SU-001376-P0045",
+        "SU-001376-P0046",
+        "SU-001376-P0047",
+        "SU-001376-P0048",
+        "SU-001376-P0049"
+      ]
+    }
+  ],
+  "actual_displays": [
+    {
+      "chunk_id": "d93ad8",
+      "public_output_ordinal": 1825,
+      "timestamp": "2026-10-03T03:13:51.708Z",
+      "range": [
+        "SU-001375-P0001",
+        "SU-001375-P0057"
+      ],
+      "paragraphs": 57,
+      "body_characters": 3234,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "chunk_id": "84e66c",
+      "public_output_ordinal": 1832,
+      "timestamp": "2026-10-03T03:13:57.704Z",
+      "range": [
+        "SU-001376-P0001",
+        "SU-001376-P0057"
+      ],
+      "paragraphs": 57,
+      "body_characters": 3118,
+      "complete_actual_display_matches_registry": true
+    }
+  ],
+  "cost": {
+    "source_calls": 2,
+    "paragraphs": 114,
+    "body_characters": 6352,
+    "extra_source_calls": 0,
+    "query_calls": 0,
+    "repeat_calls": 0,
+    "recovery_calls": 0,
+    "failed_source_calls": 0,
+    "note": "仅两完整源，含未选正文；一个机械检查构造字段名错误发生在exec编排层、未调用reader，随后改正，不影响亲读覆盖或完成声明。"
+  },
+  "quoted_anchors": [
+    {
+      "anchor": "SU-001375-P0036",
+      "quote": "一个黑色的玉瓶"
+    },
+    {
+      "anchor": "SU-001375-P0039",
+      "quote": "就立刻被这玉佩吸收"
+    },
+    {
+      "anchor": "SU-001375-P0040",
+      "quote": "那紫色玉瓶"
+    },
+    {
+      "anchor": "SU-001376-P0001",
+      "quote": "右手中的紫色玉瓶"
+    },
+    {
+      "anchor": "SU-001376-P0010",
+      "quote": "他便不再追寻对方"
+    },
+    {
+      "anchor": "SU-001376-P0014",
+      "quote": "直接就把这玉佩收走"
+    },
+    {
+      "anchor": "SU-001376-P0023",
+      "quote": "古息叶与魔魂瓶"
+    },
+    {
+      "anchor": "SU-001376-P0012",
+      "quote": "其身如龙，但却无爪"
+    },
+    {
+      "anchor": "SU-001376-P0016",
+      "quote": "翅膀近百对"
+    },
+    {
+      "anchor": "SU-001376-P0030",
+      "quote": "这虚影样子就是一头狼！"
+    },
+    {
+      "anchor": "SU-001376-P0045",
+      "quote": "来临的妖龙"
+    },
+    {
+      "anchor": "SU-001376-P0046",
+      "quote": "赤红剑芒落在妖狼头部正中"
+    },
+    {
+      "anchor": "SU-001376-P0048",
+      "quote": "一剑，将妖狼斩成两半！"
+    }
+  ],
+  "self_check": {
+    "kind": "同任务机械自检，不冒称独立文学复审",
+    "public_output_and_registry_exact_matches": true,
+    "quotes_checked": 13,
+    "quote_failed": [],
+    "anchors_checked": 37,
+    "anchors_not_displayed": [],
+    "bindings": [
+      {
+        "path": "./仙逆.txt",
+        "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+        "pass": true
+      },
+      {
+        "path": "./build/zh-critical.txt",
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "pass": true
+      },
+      {
+        "path": "[historical staging path omitted]",
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "pass": true
+      },
+      {
+        "path": "[historical staging path omitted]",
+        "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/criteria-v3.md",
+        "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+        "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+        "pass": true
+      },
+      {
+        "path": "./scripts/research/translation-preparation/source_read.py",
+        "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+        "pass": true
+      },
+      {
+        "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+        "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+        "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+        "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52",
+        "pass": true
+      },
+      {
+        "path": "./AGENTS.md",
+        "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-b043-check.md",
+        "sha256": "9142DE2E3079D82DE2E4BA9E80E21CC0A566FC8A48405DEADD7F8B9F71DC5EA2",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-v3/b043-check.json",
+        "sha256": "204CD4FA93D1F87D8109B6B82E2E8CA9261C48430B8D7948F23EDB3D2AD9C4CA",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-b047-blind.md",
+        "sha256": "AE72C026B7699D488C28534EF7FC67015EA1C31210C2E323192912BBA2B5602E",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-v3/b047-blind.json",
+        "sha256": "F2B090894D810A7CAA6FC909B207DDF40183E682C412EA85AC0639FDFA167F9F",
+        "pass": true
+      }
+    ]
+  },
+  "unresolved": [
+    "黑／紫、瓶／佩、妖龙的正式校改未裁定，不作为TP3完成阻塞。",
+    "本两短注的TP4准备收益尚未实测。"
+  ],
+  "new_substantive_proposals": [],
+  "next_authorized_work": "B043冻结报根后顺序接B047精确初选；不改B047先行，不开其他批。",
+  "report": {
+    "path": "docs/research/translation-preparation/tp3-b043-additions-check.md",
+    "sha256": "65126F7C6E6F0D631F2A29B7077B435263C717ABFF3C08B8EAE36E0578D69244"
+  }
+}

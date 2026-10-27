@@ -1,0 +1,257 @@
+{
+  "task_id": "/root/m3_final_places_wanglin_a_20261018",
+  "role": "actual final adjudicator",
+  "model": "GPT-6 Astra",
+  "reasoning_effort": "xhigh",
+  "rate": "ordinary",
+  "context_policy": "full-context",
+  "decision_at_utc": "2026-10-22T08:07:16Z",
+  "disposition": "accepted",
+  "completed_inputs": {
+    "producer": {
+      "task_id": "/root/m3_final_four_repairs_c_20261018",
+      "context_policy": "isolated-context",
+      "base": "build/native-construction/m3-final-four-repairs-c-20261018/m5-su26-local-interfaces-20261022",
+      "fully_read": [
+        "producer-zh.md",
+        "chinese-proposals.jsonl",
+        "source-evidence.jsonl",
+        "sources-zh.md",
+        "input-locks.json",
+        "output-locks.json"
+      ]
+    },
+    "counter": {
+      "task_id": "/root/m4_bilingual_counter_astra",
+      "context_policy": "isolated-context",
+      "base": "build/native-construction/m4-bilingual-counter-20261018/m5-su26-local-interfaces-20261022",
+      "fully_read": [
+        "counter-review.md",
+        "reading-scope.json",
+        "input-locks.json",
+        "output-locks.json"
+      ]
+    },
+    "statement": "These complete current literary inputs were read by A, not replaced with the parent's summary, C's acceptance title, or deterministic checks."
+  },
+  "critical_text": {
+    "source_ref": {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204"
+    },
+    "actual_unique_complete_paragraphs_read": 64,
+    "ranges": [
+      {
+        "source_unit_id": "SU-000026",
+        "first": "SU-000026-P0001",
+        "last": "SU-000026-P0033",
+        "count": 33
+      },
+      {
+        "source_unit_id": "SU-000028",
+        "first": "SU-000028-P0028",
+        "last": "SU-000028-P0033",
+        "count": 6
+      },
+      {
+        "source_unit_id": "SU-000029",
+        "first": "SU-000029-P0001",
+        "last": "SU-000029-P0007",
+        "count": 7
+      },
+      {
+        "source_unit_id": "SU-000030",
+        "first": "SU-000030-P0013",
+        "last": "SU-000030-P0022",
+        "count": 10
+      },
+      {
+        "source_unit_id": "SU-000038",
+        "first": "SU-000038-P0023",
+        "last": "SU-000038-P0030",
+        "count": 8
+      }
+    ],
+    "actual_method": "First read all 36 full critical paragraphs in P source-evidence.jsonl. Then compared all 36 zh_critical texts and critical_sha256 values to the current generated manifest, with zero differences. Read the remaining 28 complete paragraphs directly from that manifest. Total is 64 unique paragraphs, not 36+64.",
+    "existing_exact_anchor_index": {
+      "path": "build/native-construction/m4-bilingual-counter-20261018/m5-su26-local-interfaces-20261022/reading-scope.json",
+      "sha256": "E5F2547183270C5AE1B0A75D09EFFFC402A724B2766CA910D3DBAD83E056307D",
+      "use": "The same 64 anchors' immutable index; A actually read the ranges above. C's identity and reading responsibility are not reassigned."
+    },
+    "no_claim": "No whole-book, whole-M2, all-337/all-723 or previous-opening-140 new reading; no new negative exhaustiveness claim."
+  },
+  "bounded_prior_records": [
+    {
+      "path": "data/nomenclature/discovery/m2-curated-a-raw-dispositions-v1.jsonl",
+      "lines": [
+        600
+      ],
+      "read": "complete record M2RAW-3EBADC6BEA2B91F2",
+      "disposition": "Rejection of the action window 练习驱物术 is not rejection of its inner independently learnable technique name."
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+      "lines": [
+        644
+      ],
+      "read": "complete SU29 record",
+      "disposition": "Empty proposed additions expressly do not certify N0 completeness."
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+      "lines": [
+        27,
+        30,
+        31,
+        39
+      ],
+      "read": "complete SU26/SU29/SU30/SU38 records",
+      "disposition": "Old broad governed/already-listed statements do not replace exact present Chinese object and usage decisions; no whole-N0 reopening."
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "record_ids": [
+        "NOM-000063",
+        "NOM-002784"
+      ],
+      "read": "Chinese fields and notes only",
+      "disposition": "Retain 引力术 and 赵富贵 as distinct existing objects with original accepted responsibility; no English review."
+    }
+  ],
+  "bounded_locators": {
+    "terms": [
+      "驱物术",
+      "无毒不丈夫",
+      "赵小二",
+      "赵小三",
+      "大义灭亲",
+      "千里冰封",
+      "万里雪飘"
+    ],
+    "tables": [
+      "items.tsv",
+      "forms.tsv",
+      "name-analysis.tsv",
+      "chinese-origins.tsv",
+      "entities.tsv",
+      "terms.tsv",
+      "aliases.tsv"
+    ],
+    "result": "All seven exact strings returned zero hits in each checked current table. The existing exact table paths and identities remain in the original C/P input locks.",
+    "critical_name_hits": {
+      "赵小二": [
+        "SU-000029-P0001",
+        "SU-000029-P0002"
+      ],
+      "赵小三": [
+        "SU-000029-P0002"
+      ]
+    },
+    "limit": "Literal current-file location checks only, not all-coreference research, absence-of-cultural-origin proof, or exhaustive historical negatives."
+  },
+  "external_sources": [
+    {
+      "source_id": "SU26-MOE-6638",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=6638&la=0&powerMode=0",
+      "accessed_at": "2026-10-22",
+      "actual_read": "Complete 驱 entry, including verbal sense 5 驾驭、役使.",
+      "adopted": "Morpheme-level compatibility with control; not an externally attested complete technique or its mechanisms."
+    },
+    {
+      "source_id": "SU26-MOE-12585",
+      "url": "https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=12585&la=0&q=1&webMd=2",
+      "accessed_at": "2026-10-22",
+      "actual_read": "Complete short proverb entry and its cited 金瓶梅 example.",
+      "adopted": "Conventional ruthless-action sense; no earliest attestation or independent old-edition collation."
+    },
+    {
+      "source_id": "SU26-MOE-PEDIA-WD",
+      "url": "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%87%8F%E5%B0%8F%E9%9D%9E%E5%90%9B%E5%AD%90%EF%BC%8C%E7%84%A1%E6%AF%92%E4%B8%8D%E4%B8%88%E5%A4%AB",
+      "accessed_at": "2026-10-22",
+      "actual_read": "Initial partial result was continued to the complete entry, definition, examples and dictionary-source attribution.",
+      "adopted": "The full proverb's harsh-action/self-excusing usage; same dictionary system, not an independent ancient witness; do not append the unspoken first half."
+    },
+    {
+      "source_id": "SU29-MOE-175",
+      "url": "https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=175&la=0&webMd=2",
+      "accessed_at": "2026-10-22",
+      "actual_read": "Initial partial result was continued; full definition, cited 左传 passage, notes, story, book examples and usage examples read.",
+      "adopted": "Public justice over kinship and its usual commendatory force, enabling the local self-interested comic contrast. No independent textual collation or compulsory literal killing sense."
+    },
+    {
+      "source_id": "SU30-HUNAN-QYCX",
+      "url": "https://jtt.hunan.gov.cn/jtt/jjzdgz/xxds/dsgs/202203/t20220311_22507477.html",
+      "accessed_at": "2026-10-22",
+      "actual_read": "Complete introduction/reprint body and publisher/source information.",
+      "adopted": "Mao Zedong author, 沁园春·雪 title, exact target paired text only; not manuscript authentication, exact composition date, political narrative or an English version."
+    }
+  ],
+  "external_reading_limit": "A personally accessed these five Chinese pages. No local webpage snapshot/hash is fabricated. C's previous independent accesses retain their own responsibility. No existing English novel, translation or platform catalog was consulted.",
+  "inherited_not_newly_read": [
+    "Unchanged governing AGENTS.md and governance rules actually read in the immediately preceding work; current AGENTS hash verified, not a new full-history reading.",
+    "Accepted unchanged M1/M2 and previous final adjudications, including the frozen fifteen-package combination, retain their original authors, evidence, scope, speaker conditions and actual uses.",
+    "Source-unit manifest and all historical records not listed above were not newly read in full; file identities and reference verification do not assert such reading."
+  ],
+  "final_item_dispositions": [
+    {
+      "proposal": "PENDING:SU26-30-CN-01",
+      "term": "驱物术",
+      "disposition": "accepted",
+      "limits": "Independent technique; retain second-layer learning and specific fourth-layer sword contexts, limited gravity-control exception and local speaker."
+    },
+    {
+      "proposal": "PENDING:SU26-30-CN-02",
+      "term": "无毒不丈夫",
+      "disposition": "accepted",
+      "limits": "Character's self-justifying saying with exact rescue/control/axe sequence and moral ambiguity; no narrator endorsement."
+    },
+    {
+      "proposal": "PENDING:SU26-30-CN-03",
+      "term": "赵小二",
+      "disposition": "accepted",
+      "limits": "Independent local elder-brother referent; surname/given-name and birth-order structure remain unresolved."
+    },
+    {
+      "proposal": "PENDING:SU26-30-CN-04",
+      "term": "赵小三",
+      "disposition": "accepted",
+      "limits": "Independent local younger-brother referent; keep explicit-name vs inferred-speaker distinction and unresolved name structure."
+    },
+    {
+      "proposal": "PENDING:SU26-30-CN-05",
+      "term": "大义灭亲",
+      "disposition": "accepted",
+      "limits": "Usual public-justice meaning contrasted with local self-serving comic speech; not an actual kin-killing or narrator praise."
+    },
+    {
+      "proposal": "PENDING:SU26-30-CN-06",
+      "term": "千里冰封／万里雪飘",
+      "disposition": "accepted",
+      "limits": "One paired modern-poem correspondence in narrator's winter description, not character recitation, literal measurements or imported political/whole-poem content."
+    }
+  ],
+  "checks": {
+    "P_input_references": 15,
+    "P_output_references": 5,
+    "C_input_references": 19,
+    "C_output_references": 3,
+    "hash_mismatches": 0,
+    "critical_attachment_paragraphs_compared": 36,
+    "critical_text_or_hash_mismatches": 0
+  },
+  "mandatory_revisions": [],
+  "unresolved_retained": [
+    "Both Zhao surname/given-name/nickname or birth-order structures remain unknown.",
+    "No full external genealogy for 驱物术 is established by the cited morpheme evidence.",
+    "Dictionary citations are not independent ancient-text collation; the poem reprint supports only the bounded correspondence."
+  ],
+  "excluded_actions": [
+    "English proposals or translations",
+    "Formal IDs or receipts",
+    "Formal table editing",
+    "Hold release",
+    "Future M2/M3/PROJECT combination, snapshot, automated QA or installation acceptance",
+    "Whole-pool/history rereading",
+    "Helper or peer messaging"
+  ]
+}

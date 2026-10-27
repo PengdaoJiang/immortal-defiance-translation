@@ -1,0 +1,33 @@
+{
+  "artifact_type": "uninstalled schema-shaped source patch proposal",
+  "producer_task_id": "01a1168c-5a6a-7ef1-81a9-b9bac646f783",
+  "accepted": false,
+  "installed": false,
+  "schema_version": 1,
+  "application_model": "line-anchored-first-then-ordered-global",
+  "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+  "current_patches_sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA",
+  "anchor_attestation": {
+    "stable_paragraph_id": "SU-000670-P0055",
+    "paragraph_manifest_source_line": 43243,
+    "critical_physical_line": 43244,
+    "full_expected_line": "　　想起仙逆内那怨婴，王林的心便一阵绞痛。",
+    "expected_line_sha256": "5BC808D519C4C0122F23A5A478BF6DD8C3113F067B7D02C0A2BB7610CACD8FDC",
+    "baseline_and_critical_identical": true
+  },
+  "candidate_patch_record": {
+    "patch_id": "PATCH-PROPOSED-SU-000670-P0055",
+    "issue_id": "ISSUE-PROPOSED-SU-000670-P0055",
+    "status": "proposed",
+    "kind": "replace_line",
+    "source_line": 43243,
+    "expected": "　　想起仙逆内那怨婴，王林的心便一阵绞痛。",
+    "replacement": [
+      "　　想起天逆内那怨婴，王林的心便一阵绞痛。"
+    ],
+    "reason": "SU-000667-P0052—P0006 continuously identifies the resentful infant as the child Wang Lin names 王平; SU-000667-P0005 explicitly places that sealed child in 天逆 and says his primordial spirit enters 天逆内 to dispel resentment. SU-000670-P0055 recalls that same child as a container-bound referent; a single-character 仙→天 correction is the narrow reading supported by this local chain. The adjacent summons and later single-horn shadow do not establish identity with the child; do not merge them.",
+    "depends_on": []
+  },
+  "identifier_limits": "The two proposed identifiers are local suggestions only; the issue ID is not registered in data/editorial/issues.tsv and neither ID is allocated. Root must confirm or replace identifiers and register/link the issue before any installation. This artifact is not a valid append instruction.",
+  "schema_notes": "Candidate record follows the existing replace_line field shape. The enclosing baseline_sha256 asserts the immutable baseline; source_line plus the exact complete expected line (including indentation) asserts the anchor. No ledger file was edited."
+}

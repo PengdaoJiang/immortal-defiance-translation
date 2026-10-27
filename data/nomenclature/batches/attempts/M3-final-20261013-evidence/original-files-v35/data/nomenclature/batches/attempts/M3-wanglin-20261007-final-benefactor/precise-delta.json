@@ -1,0 +1,49 @@
+{
+  "task_id": "01a11577-a35a-7221-9dc5-cccbc6a1bcd0",
+  "role": "producer",
+  "stage": "M3",
+  "scope": "王林六组返修中恩公一条的关系方向与音节说明；仅两处覆盖",
+  "input_base": ".",
+  "application": "仅在后继受控组合的副本或内存中应用；不得改写锁定基底。本文件不是完整51条增量的替代品。",
+  "precedence_high_to_low": [
+    "本文件两处精确覆盖，与本job producer.md合读",
+    "ax/job-05 precise-delta.json及producer.md其余内容，沿bd/job-01 C及根A已支持范围和来源限度",
+    "aa未被覆盖的local-exceptions",
+    "aa representation与choices",
+    "原图未被覆盖的中文语义限制及阅读归属；旧图英语不复活，as草稿不并行输出"
+  ],
+  "edits": [
+    {
+      "file": "build/cli-construction/m3-resume-review-rework-20261007-ax/job-05/precise-delta.json",
+      "file_sha256": "FAB92B131F0200D56F737AEED33367B9BB1C7CF662944D1D7074106F1313BA94",
+      "selector": {
+        "kind": "json-pointer",
+        "pointer": "/deltas/3/uses/3/referent",
+        "anchor": "SU-001479-P0006",
+        "surface": "恩公！",
+        "occurrence": 1,
+        "expected_match_count": 1
+      },
+      "old": "王林是其受恩对象",
+      "new": "王林是施恩者；老者是受恩并向王林拜谢的人，正以“恩公”呼告他。",
+      "unchanged_assertions": {
+        "english": "Benefactor!",
+        "voice": "当年获救的老者颤声呼告",
+        "source_span_0_based_end_exclusive": [3, 6],
+        "source_text_sha256": "807687B4937E7F1B6760E636CB5A6CEF5C9939B64C724260E73B6CA89AA729AD"
+      }
+    },
+    {
+      "file": "build/cli-construction/m3-resume-review-rework-20261007-ax/job-05/producer.md",
+      "file_sha256": "8D2A71C67A8FF080C91FD0EC26A36F78D2B2C08C5E95918D62A703E8B44D7202",
+      "selector": {
+        "kind": "exact-markdown-line",
+        "line_1_based": 43,
+        "row_label": "1479恩公",
+        "expected_match_count": 1
+      },
+      "old": "| 1479恩公 | Benefactor!。保受恩者颤声、一次直接呼告。三音节在此可作完整郑重呼声；不取Master作宗门关系，也不用Saviour扩大成宗教身份。财产捐助不是当地受恩内容。 |",
+      "new": "| 1479恩公 | Benefactor!。保受恩者颤声、一次直接呼告。四音节在此可作完整郑重呼声；不取Master作宗门关系，也不用Saviour扩大成宗教身份。财产捐助不是当地受恩内容。 |"
+    }
+  ]
+}

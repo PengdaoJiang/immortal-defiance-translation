@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-07T12:00:57.056400+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-07T11:25:32.048564+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m3-organizations-actual-additions-chinese-producer-20261007.txt",
+      "prompt_sha256": "34806cee7634819d713d4568a0089a68bf237ec0745665b78db13db43fe234f8",
+      "task_id": "01a1161c-8c81-7593-ab63-c9ace63a7c94",
+      "requested_model": "gpt-6-luna",
+      "requested_effort": "max",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\5ea220ae823df3d7\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-luna",
+        "-c",
+        "model_reasoning_effort=\"max\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\m3-organizations-additions-chinese-20261007-cd\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\m3-organizations-additions-chinese-20261007-cd\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 15323293,
+          "cached_input_tokens": 14584832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 248757,
+          "reasoning_output_tokens": 164531
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 55052,
+      "exit_code": 0,
+      "result_sha256": "3251f2f081163423a290c7f1c64185555a75d752ad8a5a4304d9ea9427fcead1",
+      "finished_at": "2026-10-07T12:00:57.054699+00:00",
+      "elapsed_seconds": 2125.017
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

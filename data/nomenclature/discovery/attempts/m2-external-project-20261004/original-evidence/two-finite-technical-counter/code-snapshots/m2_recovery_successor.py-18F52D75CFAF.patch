@@ -1,0 +1,82 @@
+--- a/scripts/m2_recovery_successor.py
++++ b/scripts/m2_recovery_successor.py
+@@ -471,6 +471,40 @@
+     return p.build_audit(stats, text.encode("utf-8"), text, corpus, patch_log)
+ 
+ 
++def _legacy_m3_list_after(p: Any, root: Path, parent_path: Path, before: bytes) -> bytes:
++    """One fixed three-line successor, with this review's actual P/C evidence."""
++    parent = _legacy_locked_ref(p, root, {
++        "path": "data/governance/incidents/M0-M2-LEGACY-ASSETS-COMPATIBILITY-20261004.json",
++        "sha256": "2D632F3B3AECED562E16214B0519ED969B76738C9778E5338B852DE49DB3E1E7",
++    })
++    if parent != parent_path or _legacy_sha256(before) != "02FB84EECA8E66A5D1DF557BFDB89D310086F77E5E2379C27BDA66E79CD54B1E":
++        raise p.PipelineError("M3 list cleanup parent/before differs")
++    producer_job = root / "build/cli-construction/resume-m2-four-retained-and-m3-list-20261004-i/job-02"
++    reviewer_job = root / "build/cli-construction/resume-m2-two-finite-technical-counter-20261004-j/job-02"
++    for job, name, digest in (
++        (producer_job, "candidate/handoff.md", "BC56E5038EEE9FEA076F0BC5EDFCD7FD10547E90D2F8B9009229FDABD6BC72F0"),
++        (producer_job, "candidate/milestones.diff", "CF2062D35D46D2B964A2D32FD0FD96ECD3B159F9ADE95ECBCA6FC15C98434608"),
++        (reviewer_job, "technical-review.md", "C4B035EC0C73F5E55A7ACBF0C32ADF042E48A102D4D92D53EEA4BF9FB54B6C97"),
++    ):
++        _legacy_locked_ref(p, root, {"path": (job / name).relative_to(root).as_posix(), "sha256": digest})
++    producer_id = "01a1052f-6829-7372-8b01-6fa93db337a8"
++    if (_legacy_thread_id(p, producer_job) != producer_id
++        or _legacy_thread_id(p, reviewer_job) != "01a10554-e400-7440-8bca-b92be55b6848"):
++        raise p.PipelineError("M3 list cleanup actual P/C identities differ")
++    request = p.load_json(producer_job / "request.json")
++    if request.get("status") != "completed" or request.get("exit_code") != 0 or request.get("task_id") != producer_id:
++        raise p.PipelineError("M3 list cleanup producer is not the completed host task")
++    after = before
++    for name in ("corpus-manifest.json", "candidates.tsv", "candidate-links.tsv"):
++        line = ('        "data/termbase/' + name + '",\r\n').encode("utf-8")
++        if after.count(line) != 1:
++            raise p.PipelineError("M3 list cleanup exact line is not unique")
++        after = after.replace(line, b"", 1)
++    if _legacy_sha256(after) != "431772D89BB829A2677E6D07E2D11908C0DDEAA4568310F73B30C05B96FA4C72":
++        raise p.PipelineError("M3 list cleanup exact after differs")
++    return after
++
++
+ def validate_legacy_asset_successor(p: Any, candidate_path: Path, receipts: dict[str, Any], *,
+                                     audit: dict[str, Any] | None = None,
+                                     verify_live: bool = False,
+@@ -534,6 +568,7 @@
+         or [row.get("path") for row in transitions] != list(LEGACY_ASSET_INPUTS)):
+         raise p.PipelineError("legacy asset transition path boundary differs")
+     actual_after: dict[str, bytes] = {}
++    m3_list_after = None
+     for row in transitions:
+         if set(row) != {"path", "before_copy", "candidate_copy", "before_sha256", "after_sha256"}:
+             raise p.PipelineError("legacy asset transition fields differ")
+@@ -553,7 +588,11 @@
+             raise p.PipelineError(f"legacy asset candidate contains an unreviewed byte change: {path}")
+         if verify_live:
+             live_path = (root / path).resolve()
+-            if not live_path.is_file() or _legacy_sha256(live_path.read_bytes()) != row["after_sha256"]:
++            live_expected = after
++            if path == "data/editorial/milestones.json" and live_path.read_bytes() != after:
++                m3_list_after = _legacy_m3_list_after(p, root, candidate_path, after)
++                live_expected = m3_list_after
++            if not live_path.is_file() or live_path.read_bytes() != live_expected:
+                 raise p.PipelineError(f"legacy asset live target differs from the exact reviewed successor: {path}")
+         actual_after[path] = after
+ 
+@@ -610,6 +649,8 @@
+            for row in transitions):
+         raise p.PipelineError("legacy asset compatibility crosses a frozen source/receipt/gate boundary")
+     if verify_live:
++        if m3_list_after is not None:
++            expected_payload = {**expected_payload, "milestone_contract_sha256": _legacy_sha256(m3_list_after)}
+         live_payload = p.m0_foundation_payload(audit if audit is not None else _legacy_rebuild_audit(p))
+         if live_payload != expected_payload:
+             raise p.PipelineError("legacy asset live foundation differs from the exact reviewed projection")
+@@ -620,7 +661,7 @@
+                 "new_literary_acceptance": False, "transitions": transitions}
+ 
+     _validate_current_legacy_technical_proof(p, root, evidence)
+-    return {**historical, "valid": True, "binding": "exact-seven-reviewed-legacy-asset-transition",
++    return {**historical, "valid": True, "binding": "exact-seven-reviewed-legacy-asset-transition" + ("-and-three-M3-list-deletions" if m3_list_after is not None else ""),
+             "compatibility_path": candidate_path.relative_to(root).as_posix(),
+             "compatibility_sha256": _legacy_sha256(candidate_path.read_bytes()),
+             "current_subject_sha256": _legacy_canonical_sha256(expected_payload),

@@ -1,0 +1,64 @@
+{
+  "schema": "tp3-b003-independent-check-v1",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "task_id_source": "当前运行环境 CODEX_THREAD_ID",
+  "recorded_at_utc": "2026-10-02T18:42:43Z",
+  "continuity": "B001-B003 盲抽查与 B001、B002 核查由同一检查者在连续上下文完成；本项沿用 B003 盲稿背景，不是全新独立上下文。",
+  "inputs": [
+    {"path": "docs/research/translation-preparation/tp3-b003-production.md", "sha256": "D807F134A33BE507A1E28F4D867170CA5A748066B4A59EFB997E8C28D93046CD"},
+    {"path": "build/translation-preparation/tp3-v3/b003-production.json", "sha256": "2AB4F61DE778C63EEC5BA4C61702C87B474DE8553273573AB9679DE425806675"},
+    {"path": "docs/research/translation-preparation/tp3-b003-blind.md", "sha256": "6C9E195407CB71914E7875082846FD05EDB3D5F34E92493A4840A99755CF85ED"},
+    {"path": "build/translation-preparation/tp3-v3/b003-blind.json", "sha256": "452285D728554FF024CAFEDCB7855345ECB35D9AD810306649251D0EF1E8B60D"},
+    {"path": "build/zh-critical.txt", "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"},
+    {"path": "scripts/research/translation-preparation/source_read.py", "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"},
+    {"path": "data/research/translation-preparation/tp3-source-scope-v3.json", "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"},
+    {"path": "docs/research/translation-preparation/criteria-v3.md", "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"},
+    {"path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md", "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"},
+    {"path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md", "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"}
+  ],
+  "check_reads": {
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "source_reader_window_calls": 9,
+    "additional_whole_book_queries_this_phase": 0,
+    "complete_source_windows": [
+      {"source": "SU-000072", "paragraphs": 57, "characters": 3036, "first": "SU-000072-P0001", "last": "SU-000072-P0057", "truncation_recovery": false},
+      {"source": "SU-000076", "paragraphs": 96, "characters": 4749, "first": "SU-000076-P0001", "last": "SU-000076-P0096", "truncation_recovery": false},
+      {"source": "SU-000077", "paragraphs": 60, "characters": 3166, "first": "SU-000077-P0001", "last": "SU-000077-P0060", "truncation_recovery": false},
+      {"source": "SU-000080", "paragraphs": 63, "characters": 3243, "first": "SU-000080-P0001", "last": "SU-000080-P0063", "truncation_recovery": false},
+      {"source": "SU-000082", "paragraphs": 46, "characters": 3035, "first": "SU-000082-P0001", "last": "SU-000082-P0046", "truncation_recovery": false},
+      {"source": "SU-000085", "paragraphs": 40, "characters": 2907, "first": "SU-000085-P0001", "last": "SU-000085-P0040", "truncation_recovery": false},
+      {"source": "SU-000090", "paragraphs": 64, "characters": 3711, "first": "SU-000090-P0001", "last": "SU-000090-P0064", "truncation_recovery": false},
+      {"source": "SU-000092", "paragraphs": 46, "characters": 2718, "first": "SU-000092-P0001", "last": "SU-000092-P0046", "truncation_recovery": false},
+      {"source": "SU-000096", "paragraphs": 34, "characters": 2019, "first": "SU-000096-P0001", "last": "SU-000096-P0034", "truncation_recovery": false}
+    ],
+    "totals": {"complete_sources": 9, "paragraphs": 506, "characters": 28584}
+  },
+  "prior_blind_context": {
+    "complete_source_reads": [
+      {"source": "SU-000065", "paragraphs": 36, "characters": 2067, "first": "SU-000065-P0001", "last": "SU-000065-P0036"},
+      {"source": "SU-000080", "paragraphs": 63, "characters": 3243, "first": "SU-000080-P0001", "last": "SU-000080-P0063"},
+      {"source": "SU-000096", "paragraphs": 34, "characters": 2019, "first": "SU-000096-P0001", "last": "SU-000096-P0034"}
+    ],
+    "whole_book_queries": [
+      {"query": "灵器液体", "hits": 1, "relevant_anchor": "SU-000065-P0011"},
+      {"query": "灵气液体", "hits": 21, "relevant_anchors_seen": ["SU-000065-P0005", "SU-000065-P0013", "SU-000096-P0017", "SU-000096-P0024"]}
+    ],
+    "reference_call_budget": {"total": 24, "blind_queries_used": 2, "fact_check_window_calls_used": 9, "remaining": 13}
+  },
+  "candidate_dispositions": [
+    {"id": "B003-C01", "disposition": "保留为候选并作最小补充", "note": "分类/品阶两轴成立；补类型色映射、本地测值及 SU-000077-P0024–P0025 的功效比较，保持功效相当不等于类别等同。"},
+    {"id": "B003-C02", "disposition": "保留为候选并作最小词界补充", "note": "灵力三境、极阴灵力命名与后续极境叙述有据；补 SU-000080-P0056–P0060 的人物推断/叙述区分及两种阴寒力量的明示差异。"},
+    {"id": "B003-C03", "disposition": "保留为局部候选", "note": "寒丹与金丹差距、离体时间限制、每三层一枚均有本段依据；不扩成完整功法史。"}
+  ],
+  "unselected_review": [
+    {"finding": "SU-000065-P0011 灵器液体与灵气液体词面差异", "disposition": "建议最小异文提示；不校改、不判讹"},
+    {"finding": "SU-000080-P0002 光圈推断与 P0018 筑基期陈述并列", "disposition": "保留人物推断/叙述事实分层；不重建阵法机制"},
+    {"finding": "SU-000096-P0013–P0017 局部液体/血液次序", "disposition": "普通局部叙述即可；不另立器物机制卡"}
+  ],
+  "anchor_presence_check": {"method": "只读 registry 段落 ID 存在性查询；不读取正文、不代替文学判断", "report_unique_anchors": 14, "missing": []},
+  "limits": ["未独立重读 B003 全32源，不核实生产记录的全批连续阅读主张。", "未读取 B004 检查稿或根任务跨源札记。", "未查外部来源，未生成英文，未改动原文、锁稿或正式文件。"],
+  "outputs": [
+    {"path": "docs/research/translation-preparation/tp3-b003-check.md", "sha256": "1E3C966CA326A833EFF67FE4FCC6A943B8D2A239A153040FF8D87D1AB3254107"},
+    {"path": "build/translation-preparation/tp3-v3/b003-check.json", "self_sha256": null, "note": "本记录自身哈希在冻结回报中提供，避免自引用。"}
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "schema": "tp3-bounded-cross-batch-evidence-v1",
+  "task_id": "01a0fe9b-32a5-7553-b2e8-170e2271622b",
+  "identity": {
+    "source_path": "./build/translation-preparation/tp3-cli-crystal-cross-20261003/job-01/stdout.jsonl",
+    "selection_rule": "first event with type thread.started in this job stdout.jsonl; never owner or inherited environment ID",
+    "observed_event": {
+      "type": "thread.started",
+      "thread_id": "01a0fe9b-32a5-7553-b2e8-170e2271622b"
+    },
+    "line_number": 1,
+    "event_line_sha256": "75DA02F6B53ADD319C85F378ACE0613F607B152DB3534144A0DE6F4732DAD17F"
+  },
+  "model": {
+    "requested_model": "Astra",
+    "requested_reasoning_effort": "xhigh",
+    "request_source": "current user task instruction",
+    "server_verified": false,
+    "actual_model": null,
+    "actual_reasoning_effort": null
+  },
+  "started_at": "2026-10-03T05:53:10.3444710+08:00",
+  "started_at_definition": "first recorded local work timestamp; session startup may precede it",
+  "access_date": "2026-10-03",
+  "timezone": "Asia/Shanghai",
+  "status": "frozen_bounded_advisory_evidence",
+  "authorization_scope": "Only B013-C02 / B014-C11 handoff. No formal approval, merge, coverage credit, delegation, TP5, English research or production resumption.",
+  "independence": {
+    "blind": false,
+    "prior_viewpoint_exposure": [
+      "User-specified cross-batch issue and suggested anchors",
+      "B013 integration C02, line 7, including its previously stated opinions and references",
+      "B014 production C11, lines 43-45"
+    ],
+    "other_jobs_read": false,
+    "b014_in_flight_check_read": false,
+    "root_chat_read": false,
+    "other_batch_answers_read": false
+  },
+  "inputs": [
+    {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "bytes": 8121,
+      "access_date": "2026-10-03",
+      "text_scope_read": "full file displayed and read"
+    },
+    {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+      "bytes": 8454,
+      "access_date": "2026-10-03",
+      "text_scope_read": "full file displayed and read"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+      "bytes": 6934,
+      "access_date": "2026-10-03",
+      "text_scope_read": "full file displayed and read"
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "bytes": 1535,
+      "access_date": "2026-10-03",
+      "text_scope_read": "full file displayed and read"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b013-integration.md",
+      "sha256": "6B800438084D5D7F255DD9443D99B3055D01091CED041A3C7613C615F5E69865",
+      "bytes": 3792,
+      "access_date": "2026-10-03",
+      "expected_sha256": "6B800438084D5D7F255DD9443D99B3055D01091CED041A3C7613C615F5E69865",
+      "text_scope_read": "line 7: C02 only",
+      "matches_expected": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b014-production.md",
+      "sha256": "35806F6654B939A3121B085DDBC5A486D8C6F7A8D922B81DED2AC298709EBEF3",
+      "bytes": 8391,
+      "access_date": "2026-10-03",
+      "expected_sha256": "35806F6654B939A3121B085DDBC5A486D8C6F7A8D922B81DED2AC298709EBEF3",
+      "text_scope_read": "lines 43-45: C11 heading and entire candidate only",
+      "matches_expected": true
+    },
+    {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "bytes": 5332,
+      "access_date": "2026-10-03",
+      "text_scope_read": "full file displayed and read"
+    },
+    {
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "bytes": 24029,
+      "access_date": "2026-10-03",
+      "expected_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "text_scope_read": "hash only; scope contents not treated as literary reading",
+      "matches_expected": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "bytes": 20375175,
+      "access_date": "2026-10-03",
+      "expected_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "text_scope_read": "snapshot used to mechanically verify displayed paragraphs; other source text not counted as read",
+      "matches_expected": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "bytes": 47509504,
+      "access_date": "2026-10-03",
+      "text_scope_read": "read-only source_read.packet access; only displayed ranges count as reading"
+    }
+  ],
+  "source_reading": {
+    "python_executable": "[historical staging]/nlp-py313/Scripts/python.exe",
+    "python_flags": [
+      "-B",
+      "-X",
+      "utf8"
+    ],
+    "source_reader": "./scripts/research/translation-preparation/source_read.py",
+    "database_mode": "sqlite URI mode=ro plus PRAGMA query_only=ON",
+    "method": "User-authorized read-only packet module, selecting continuous paragraph ranges and displaying every selected paragraph in full; no prepare, DB writes or cache.",
+    "cli_window_calls": [],
+    "cli_paragraph_calls": [],
+    "cli_query_calls": [],
+    "packet_selection_calls": [
+      {
+        "method": "source_read.packet read-only; selected continuous paragraphs",
+        "source_unit": 233,
+        "first": "SU-000233-P0040",
+        "last": "SU-000233-P0043",
+        "paragraph_count": 4,
+        "characters": 274,
+        "started_at": "2026-10-03T05:54:35.371874+08:00",
+        "rendered_at": "2026-10-03T05:54:35.443611+08:00",
+        "source_text_and_paragraph_hash_verified": true,
+        "output_truncated": false,
+        "chunk_id": "93496a",
+        "sequence": 1,
+        "purpose": "核早期修星之晶催化极境说法的说者层级和概率限定",
+        "displayed_and_read_in_full": true,
+        "truncation_recovery": {
+          "required": false,
+          "performed": false,
+          "unrecovered_paragraphs": []
+        }
+      },
+      {
+        "method": "source_read.packet read-only; selected continuous paragraphs",
+        "source_unit": 420,
+        "first": "SU-000420-P0010",
+        "last": "SU-000420-P0026",
+        "paragraph_count": 17,
+        "characters": 1247,
+        "started_at": "2026-10-03T05:54:35.371843+08:00",
+        "rendered_at": "2026-10-03T05:54:35.444437+08:00",
+        "source_text_and_paragraph_hash_verified": true,
+        "output_truncated": false,
+        "chunk_id": "7bbeb0",
+        "sequence": 2,
+        "purpose": "核晶与心的叙述区分及朱雀子条件断言的连续语境",
+        "displayed_and_read_in_full": true,
+        "truncation_recovery": {
+          "required": false,
+          "performed": false,
+          "unrecovered_paragraphs": []
+        }
+      },
+      {
+        "method": "source_read.packet read-only; selected continuous paragraphs",
+        "source_unit": 447,
+        "first": "SU-000447-P0042",
+        "last": "SU-000447-P0063",
+        "paragraph_count": 22,
+        "characters": 977,
+        "started_at": "2026-10-03T05:54:48.730145+08:00",
+        "rendered_at": "2026-10-03T05:54:48.800714+08:00",
+        "source_text_and_paragraph_hash_verified": true,
+        "output_truncated": false,
+        "chunk_id": "1d1404",
+        "sequence": 3,
+        "purpose": "核紫光团被称修星之晶时的王林认知与疑点，以及云雀子诱取语境",
+        "displayed_and_read_in_full": true,
+        "truncation_recovery": {
+          "required": false,
+          "performed": false,
+          "unrecovered_paragraphs": []
+        }
+      },
+      {
+        "method": "source_read.packet read-only; selected continuous paragraphs",
+        "source_unit": 448,
+        "first": "SU-000448-P0001",
+        "last": "SU-000448-P0030",
+        "paragraph_count": 30,
+        "characters": 1729,
+        "started_at": "2026-10-03T05:54:48.730869+08:00",
+        "rendered_at": "2026-10-03T05:54:48.798498+08:00",
+        "source_text_and_paragraph_hash_verified": true,
+        "output_truncated": false,
+        "chunk_id": "f1da2d",
+        "sequence": 4,
+        "purpose": "核星引揭名、云雀子代价说法与王林以命换命猜测",
+        "displayed_and_read_in_full": true,
+        "truncation_recovery": {
+          "required": false,
+          "performed": false,
+          "unrecovered_paragraphs": []
+        }
+      },
+      {
+        "method": "source_read.packet read-only; selected continuous paragraphs",
+        "source_unit": 448,
+        "first": "SU-000448-P0031",
+        "last": "SU-000448-P0060",
+        "paragraph_count": 30,
+        "characters": 1461,
+        "started_at": "2026-10-03T05:54:58.772945+08:00",
+        "rendered_at": "2026-10-03T05:54:58.841779+08:00",
+        "source_text_and_paragraph_hash_verified": true,
+        "output_truncated": false,
+        "chunk_id": "b3c965",
+        "sequence": 5,
+        "purpose": "核白晶另行出现、局部接触后果与追逐，不将其移作星引代价证据",
+        "displayed_and_read_in_full": true,
+        "truncation_recovery": {
+          "required": false,
+          "performed": false,
+          "unrecovered_paragraphs": []
+        }
+      },
+      {
+        "method": "source_read.packet read-only; selected continuous paragraphs",
+        "source_unit": 449,
+        "first": "SU-000449-P0027",
+        "last": "SU-000449-P0047",
+        "paragraph_count": 21,
+        "characters": 1002,
+        "started_at": "2026-10-03T05:54:58.774000+08:00",
+        "rendered_at": "2026-10-03T05:54:58.840905+08:00",
+        "source_text_and_paragraph_hash_verified": true,
+        "output_truncated": false,
+        "chunk_id": "56f1bd",
+        "sequence": 6,
+        "purpose": "核白晶后续声音、明悟、取魂路径及极境作用的王林判断",
+        "displayed_and_read_in_full": true,
+        "truncation_recovery": {
+          "required": false,
+          "performed": false,
+          "unrecovered_paragraphs": []
+        }
+      },
+      {
+        "method": "source_read.packet read-only; selected continuous paragraphs",
+        "source_unit": 453,
+        "first": "SU-000453-P0050",
+        "last": "SU-000453-P0058",
+        "paragraph_count": 9,
+        "characters": 631,
+        "started_at": "2026-10-03T05:54:58.779340+08:00",
+        "rendered_at": "2026-10-03T05:54:58.843951+08:00",
+        "source_text_and_paragraph_hash_verified": true,
+        "output_truncated": false,
+        "chunk_id": "99b937",
+        "sequence": 7,
+        "purpose": "核后文极境判断语气并对接C02已有意见",
+        "displayed_and_read_in_full": true,
+        "truncation_recovery": {
+          "required": false,
+          "performed": false,
+          "unrecovered_paragraphs": []
+        }
+      },
+      {
+        "method": "source_read.packet read-only; selected continuous paragraphs",
+        "source_unit": 449,
+        "first": "SU-000449-P0001",
+        "last": "SU-000449-P0026",
+        "paragraph_count": 26,
+        "characters": 1144,
+        "started_at": "2026-10-03T05:55:51.833228+08:00",
+        "rendered_at": "2026-10-03T05:55:51.899971+08:00",
+        "source_text_and_paragraph_hash_verified": true,
+        "output_truncated": false,
+        "chunk_id": "310619",
+        "sequence": 8,
+        "purpose": "补读白晶接触至传承画面的连续桥段，核对象及接触后果适用范围",
+        "displayed_and_read_in_full": true,
+        "truncation_recovery": {
+          "required": false,
+          "performed": false,
+          "unrecovered_paragraphs": []
+        }
+      },
+      {
+        "method": "source_read.packet read-only; selected continuous paragraphs",
+        "source_unit": 420,
+        "first": "SU-000420-P0027",
+        "last": "SU-000420-P0029",
+        "paragraph_count": 3,
+        "characters": 163,
+        "started_at": "2026-10-03T05:55:51.847900+08:00",
+        "rendered_at": "2026-10-03T05:55:51.913897+08:00",
+        "source_text_and_paragraph_hash_verified": true,
+        "output_truncated": false,
+        "chunk_id": "6c544a",
+        "sequence": 9,
+        "purpose": "补齐朱雀子引语终止边界，不将条件话语误作旁白事实",
+        "displayed_and_read_in_full": true,
+        "truncation_recovery": {
+          "required": false,
+          "performed": false,
+          "unrecovered_paragraphs": []
+        }
+      }
+    ],
+    "calls_executed_in_parallel_groups": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "totals": {
+      "packet_selection_calls": 9,
+      "displayed_paragraphs": 162,
+      "unique_displayed_paragraphs": 162,
+      "displayed_characters": 8628,
+      "unique_displayed_characters": 8628,
+      "character_definition": "sum(len(paragraph text)); includes source leading ideographic spaces; excludes paragraph IDs and metadata",
+      "output_truncations": 0,
+      "unrecovered_paragraphs": []
+    },
+    "all_displayed_paragraphs_verified_against_snapshot_line_and_text_sha256": true,
+    "full_units_not_claimed": true,
+    "coverage_credit_requested": false,
+    "reproduction": {
+      "invocation": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 -c <code below, replacing RANGE with [source_unit, first paragraph number, last paragraph number]>",
+      "python_code_template": "import importlib.util,json,hashlib\nfrom pathlib import Path\nfrom datetime import datetime\nspec=importlib.util.spec_from_file_location('tp_source_read','./scripts/research/translation-preparation/source_read.py')\nm=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nunit,first,last=RANGE\nt0=datetime.now().astimezone().isoformat()\nwith m.connect() as c:\n    p=m.packet(c,unit,unit)\nrows=[r for r in p['paragraphs'] if first<=int(r['paragraph_id'].rsplit('P',1)[1])<=last]\nassert len(rows)==last-first+1\nsnapshot=m.SNAPSHOT.read_text(encoding='utf-8').splitlines()\nfor r in rows:\n    assert snapshot[r['snapshot_line']-1]==r['text'],r['paragraph_id']\n    assert hashlib.sha256(r['text'].encode('utf-8')).hexdigest().upper()==r['text_sha256'],r['paragraph_id']\nmeta={'method':'source_read.packet read-only; selected continuous paragraphs','source_unit':unit,'first':rows[0]['paragraph_id'],'last':rows[-1]['paragraph_id'],'paragraph_count':len(rows),'characters':sum(len(r['text']) for r in rows),'started_at':t0,'rendered_at':datetime.now().astimezone().isoformat(),'source_text_and_paragraph_hash_verified':True}\nprint(json.dumps(meta,ensure_ascii=False))\nfor r in rows: print(r['paragraph_id']+' '+r['text'])\n"
+    }
+  },
+  "recommendation": {
+    "local_entries_retained_as_advice": [
+      "B013-C02",
+      "B014-C11"
+    ],
+    "new_encyclopedic_entries": 0,
+    "common_reminder": "同词先辨对象；毁晶与取魂分事件；保留说者确定程度与揭示时点。",
+    "root_final_disposition_required": true,
+    "automatically_merged": false,
+    "approved": false
+  },
+  "unresolved": [
+    "本次未核到星引实际触用结果；不能据白晶事件补定星引代价。",
+    "未追查后续具体交换过程；不从本次材料断定只能付出操作者自己的命。"
+  ],
+  "not_reverified": [
+    "C02曝光中提到的411／414原段",
+    "B008原稿和其余批次候选"
+  ],
+  "root_core_reading": [
+    "SU-000420-P0013",
+    "SU-000420-P0025",
+    "SU-000448-P0003",
+    "SU-000448-P0028",
+    "SU-000448-P0039",
+    "SU-000448-P0040",
+    "SU-000448-P0041",
+    "SU-000449-P0042",
+    "SU-000449-P0043",
+    "SU-000449-P0044",
+    "SU-000449-P0045",
+    "SU-000449-P0046",
+    "SU-000449-P0047"
+  ],
+  "artifacts": {
+    "markdown": {
+      "path": "./build/translation-preparation/tp3-cli-crystal-cross-20261003/job-01/evidence.md",
+      "sha256": "411989ECCADA53528F2805CF6D46A3ED8D43220A3133C67E46A967227CF724C3",
+      "bytes": 3878
+    },
+    "json": {
+      "path": "./build/translation-preparation/tp3-cli-crystal-cross-20261003/job-01/evidence.json"
+    }
+  },
+  "write_policy": {
+    "create_new_only": true,
+    "allowed_outputs": [
+      "evidence.md",
+      "evidence.json"
+    ],
+    "host_files_modified": false,
+    "formal_or_locked_inputs_modified": false
+  },
+  "completed_at": "2026-10-03T06:01:20.583127+08:00",
+  "completion_time_definition": "Evidence markdown frozen and metadata ready for exclusive creation."
+}

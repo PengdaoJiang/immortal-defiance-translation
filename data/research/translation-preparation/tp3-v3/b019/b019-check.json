@@ -1,0 +1,1243 @@
+{
+  "schema": "tp3-v3-independent-bounded-check-1",
+  "batch": "B019",
+  "phase": "阶段二独立强核查",
+  "status": "冻结；七项原始候选核查完成，新增两项待另一执行者核实",
+  "task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+  "task_id_verified_from": "阶段二环境CODEX_THREAD_ID",
+  "runtime": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh",
+    "verification_source": "沿用主任务已核验；没有另查配置",
+    "evidence_path": "build/translation-preparation/tp3-v3/runtime-handoff-verification-20261003.json",
+    "evidence_sha256": "06812442D93AF7CAD9D2C469597C07E3DC5797D9991BD5887BA9AB7C0559AE4E"
+  },
+  "producer": {
+    "task_id": "01a0fe91-ebdb-7a32-a47a-4c6a9b99e4cd",
+    "requested_model": "Luna",
+    "requested_effort": "max",
+    "server_model_routing_independently_verified": false
+  },
+  "context": {
+    "fresh_context": false,
+    "prior_batches": [
+      "B010",
+      "B012",
+      "B016"
+    ],
+    "fixed_blind_read_completed_before_b016_production_opened": true,
+    "b016_stage2_completed_between_b019_blind_and_production_open": true,
+    "b016_stage2_record": {
+      "path": "build/translation-preparation/tp3-v3/b016-check.json",
+      "sha256": "04E774AC5C46F5E60D07D704FD9C623D11FEDCFEE6E930D7559D9E57C806454F"
+    },
+    "b016_stage2_full_sources": [
+      485,
+      488,
+      489,
+      491,
+      482,
+      490,
+      484,
+      494,
+      498,
+      510,
+      511,
+      507,
+      509,
+      504,
+      505,
+      502,
+      513,
+      492,
+      493
+    ],
+    "b016_stage2_queries": [
+      {
+        "query": "战神车",
+        "paragraph_ids": [
+          "SU-000306-P0017",
+          "SU-000381-P0066",
+          "SU-000488-P0006"
+        ]
+      },
+      {
+        "query": "杀戮剑诀",
+        "paragraph_ids": [
+          "SU-000491-P0037",
+          "SU-000491-P0038",
+          "SU-000491-P0046",
+          "SU-000491-P0047",
+          "SU-000528-P0054",
+          "SU-000901-P0032"
+        ]
+      },
+      {
+        "query": "仙力结晶",
+        "paragraph_ids": [
+          "SU-000379-P0055",
+          "SU-000510-P0049"
+        ]
+      },
+      {
+        "query": "妖晶",
+        "paragraph_ids": [
+          "SU-000511-P0037",
+          "SU-000511-P0039",
+          "SU-000513-P0036",
+          "SU-000515-P0042",
+          "SU-000516-P0023",
+          "SU-000516-P0024",
+          "SU-000518-P0049",
+          "SU-000518-P0050",
+          "SU-000518-P0051",
+          "SU-000518-P0056",
+          "SU-000520-P0026",
+          "SU-000520-P0028",
+          "SU-000520-P0029",
+          "SU-000520-P0031",
+          "SU-000520-P0032",
+          "SU-000520-P0034",
+          "SU-000520-P0048",
+          "SU-000520-P0052",
+          "SU-000520-P0057",
+          "SU-000521-P0028",
+          "SU-000523-P0025",
+          "SU-000524-P0024",
+          "SU-000524-P0031",
+          "SU-000524-P0051",
+          "SU-000532-P0012",
+          "SU-000536-P0003",
+          "SU-000536-P0004",
+          "SU-000538-P0013",
+          "SU-000538-P0014",
+          "SU-000538-P0016",
+          "SU-000545-P0042",
+          "SU-000588-P0016",
+          "SU-000599-P0008",
+          "SU-000599-P0026"
+        ]
+      }
+    ],
+    "b016_stage2_precise_paragraphs": [
+      "SU-000381-P0064",
+      "SU-000381-P0065",
+      "SU-000381-P0067",
+      "SU-000485-P0020",
+      "SU-000512-P0031",
+      "SU-000512-P0029",
+      "SU-000512-P0030",
+      "SU-000512-P0032"
+    ],
+    "current_batch_blind_fragments_seen_again_during_b016": [
+      "SU-000599-P0008",
+      "SU-000599-P0026"
+    ],
+    "known_old_batch_repeat_in_b019_stage2": [
+      "SU-000313-P0052"
+    ],
+    "whole_thread_unique_reading_claimed": false,
+    "current_batch_cli_jobs_opened": false,
+    "parent_notes_opened": false,
+    "other_checks_or_synthesis_opened": false,
+    "new_calibration_started": false,
+    "root_only_dispatcher": true
+  },
+  "inputs": [
+    {
+      "path": "docs/research/translation-preparation/tp3-b019-production.md",
+      "sha256": "13F0F989A7167E1A9ABBA2D630826FDE091910B80823BA7159E0166350557F7C"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b019-production.json",
+      "sha256": "06681A49F7D6DEB280E9E0697DD2D0E31C4E61B7CDD7E987115D76A716ADF9DC"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b019-cli-ingestion.json",
+      "sha256": "406226A9A6A1266326F4CA7F33DF62E7868A45BBB3B78F1E36CFFC325A0C98CB"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-b019-blind.md",
+      "sha256": "134B135819A97D5D78B492F2EDEC533123653399B673452722AA6666206673B0"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b019-blind.json",
+      "sha256": "7F8C9B6095B1E8721257EA05B7889D6504F42A8AF0CC812290F5C59B023C7CA0"
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    }
+  ],
+  "scope": {
+    "start": 577,
+    "end": 608,
+    "sources": 32,
+    "paragraphs": 1951,
+    "characters": 101210,
+    "first": "SU-000577-P0001",
+    "last": "SU-000608-P0057",
+    "whole_batch_independently_reread": false,
+    "fixed_source_order": [
+      577,
+      582,
+      592,
+      599,
+      608
+    ]
+  },
+  "timing": {
+    "stage2_first_clock_utc": "2026-10-02 22:31:43 UTC",
+    "freeze_clock_utc": "2026-10-02 22:55:21 UTC"
+  },
+  "disposition_summary": {
+    "original_candidates": 7,
+    "retained_with_correction_or_narrowing": 7,
+    "returned_to_normal_reading": 0,
+    "new_proposals_requiring_distinct_executor": 2,
+    "formal_acceptance": false,
+    "measured_benefit_claimed": false
+  },
+  "dispositions": [
+    {
+      "id": "B019-C01",
+      "decision": "修正并收窄后保留",
+      "title": "琴女实奏、王林私忆、心中琴鼓共鸣与后来回应",
+      "evidence": "SU-000555-P0033—SU-000555-P0059 有画舫女子实奏，王林由相似的悲伤想起婉儿；SU-000555-P0047 的明知是假限所感婉儿依怀的形象，不能把真实琴声也写成幻听。SU-000576-P0062—SU-000576-P0064、SU-000577-P0005—SU-000577-P0014 连接悲念、琴音回忆与鼓鸣。",
+      "minimum": "区分实奏、私忆及心中共鸣，不把琴女当作婉儿，也不添她在广场与王林合奏。SU-000578-P0018 明写她暂未弹琴；SU-000579-P0033 才写她感到鼓中悲念后再弹。SU-000599-P0033 是古云沌心内所想的你我同是一路之人，对象为他与王林，并非琴女对王林的承认，更不是古云沌知晓全部私忆。",
+      "use": "跨回响场景取用，保留音乐反复而不混同声源、感受者和知识来源；先行 O01 的百年不同语境一并附于这项，避免把幻象、假设与仿佛的经历累加为实际时间。",
+      "limits": "不补琴女全名、身世或双方完整情感史；同路的具体全义未核，不以此判断古云沌与王林道法完全相同。",
+      "anchors": [
+        "SU-000555-P0033",
+        "SU-000555-P0036",
+        "SU-000555-P0039",
+        "SU-000555-P0047",
+        "SU-000555-P0055",
+        "SU-000555-P0059",
+        "SU-000563-P0008",
+        "SU-000576-P0062",
+        "SU-000576-P0063",
+        "SU-000576-P0064",
+        "SU-000577-P0005",
+        "SU-000577-P0010",
+        "SU-000577-P0011",
+        "SU-000577-P0014",
+        "SU-000578-P0018",
+        "SU-000579-P0033",
+        "SU-000599-P0033"
+      ]
+    },
+    {
+      "id": "B019-C02",
+      "decision": "修正后保留",
+      "title": "合成声场中的台词主体、魂声和局部受声范围",
+      "evidence": "SU-000591-P0005—SU-000591-P0011 把一个人的大喝与上亿魂魄的呐喊写作同一强声，来者随后认作虎咆；此声使王林稍有清醒，但虎咆的目的明确是杀他，不是善意唤醒。SU-000604-P0046—SU-000604-P0053 又分王林发问、魔音迷惑、族人齐喝和魂魄呼啸相融。",
+      "minimum": "604 中逐字喝放肆的是炼魂部落族人；魂魄提供呼啸，并未写也逐字说同一句。仙卫因修为高深没有太过迷失，不能改为完全未受影响或天生免疫。合声使部分人受伤，也使来者清醒，不能只保留威吓效果。",
+      "use": "这两场都用融合声场，却有不同发声方式与效果；在改写对白归属和听觉场面时用短提示保留差别，不套统一多人台词。",
+      "limits": "不把虎咆的片刻唤醒写成升仙果影响已永久清除；SU-000591-P0068—SU-000591-P0069 仍有反扑与压制。591 部分段写虎跑，保留原字，不另造一个人。",
+      "anchors": [
+        "SU-000591-P0005",
+        "SU-000591-P0007",
+        "SU-000591-P0009",
+        "SU-000591-P0010",
+        "SU-000591-P0011",
+        "SU-000591-P0024",
+        "SU-000591-P0049",
+        "SU-000591-P0068",
+        "SU-000591-P0069",
+        "SU-000604-P0046",
+        "SU-000604-P0047",
+        "SU-000604-P0048",
+        "SU-000604-P0050",
+        "SU-000604-P0051",
+        "SU-000604-P0052",
+        "SU-000604-P0053"
+      ]
+    },
+    {
+      "id": "B019-C03",
+      "decision": "实质修正后保留",
+      "title": "数次改口的赌约、致伤双声与借人击鼓之死",
+      "evidence": "补读 SU-000574-P0025、SU-000574-P0035—SU-000574-P0037 可见最初赌约：从推荐妖将转为王林索手，金甲者说超过五下给一手、十下两手；SU-000575-P0033 又辩五下只算持平。SU-000576-P0001 才抬到十五下、自断一臂。故 SU-000579-P0017 的五下断一臂／十下断双臂／十五下断命回扣这一递进，不是五／十／十五必造成固定身体效果的鼓法。",
+      "minimum": "保留条件及改口，不能只剩一个平静履约规则。SU-000578-P0055—SU-000578-P0060 先有画舫青年怒喝和塔内神念冷哼；SU-000579-P0001—SU-000579-P0008 明确两次重伤、天帅并未落手、旁人却误认他打伤。随后王林抓人击鼓，把悲念经此人传入，回弹使身体和魂魄崩溃（SU-000579-P0009—SU-000579-P0019）。",
+      "use": "可防止把叙述递进误成术法定律、把自断誓言当鼓的作用，或把多人因果压成天帅一击／王林独力击败。动作上王林借人击鼓、评价上旁白把根因归给两道致伤声并补其报复手段，两层一起保留。",
+      "limits": "自断承诺未发生，不能把被杀算主动履誓；金乌旭先企图在十五下前杀王林，并非只是无意未能兑现。对未在该时点具名的远处声源，不提前塞入后来身份。",
+      "anchors": [
+        "SU-000574-P0025",
+        "SU-000574-P0035",
+        "SU-000574-P0037",
+        "SU-000575-P0033",
+        "SU-000575-P0045",
+        "SU-000576-P0001",
+        "SU-000577-P0035",
+        "SU-000578-P0033",
+        "SU-000578-P0048",
+        "SU-000578-P0055",
+        "SU-000578-P0057",
+        "SU-000578-P0059",
+        "SU-000578-P0060",
+        "SU-000579-P0001",
+        "SU-000579-P0002",
+        "SU-000579-P0003",
+        "SU-000579-P0007",
+        "SU-000579-P0009",
+        "SU-000579-P0013",
+        "SU-000579-P0015",
+        "SU-000579-P0016",
+        "SU-000579-P0017",
+        "SU-000579-P0018",
+        "SU-000579-P0019"
+      ]
+    },
+    {
+      "id": "B019-C04",
+      "decision": "修正后保留",
+      "title": "除悲与保留执着：自问、实践和结果有先后",
+      "evidence": "SU-000577-P0072—SU-000577-P0077、SU-000578-P0020—SU-000578-P0026 起初为担忧与选择，炉鼎是王林反思若如此遗忘会把婉儿变作修道工具，不是已发生的炉鼎关系。SU-000578-P0035—SU-000578-P0045 从反问转为凝悲于手，SU-000579-P0011—SU-000579-P0013 写实际传入鼓中。",
+      "minimum": "在自问时不前置成功；到 SU-000579-P0031，旁白已明确敲出圆满道心，SU-000579-P0034 由王林说我保留了执着；SU-000584-P0069 又明确已问鼎。撤去原稿末句把能否成功一直留作仅属人物判断的概括。",
+      "use": "按相应阶段取用悲、执着、遗忘和炉鼎的关系，避免把一次思想试探当已遗忘，也避免对后来明确的结果持续降格。与 C01 相邻但用途不同：此项约束选择与结果，C01 约束声源及形式。",
+      "limits": "道心圆满不等于当时一击已经完成所有问鼎过程，更不等于普遍保证每个修士都能如此选择或王林从此永久无悲。",
+      "anchors": [
+        "SU-000577-P0072",
+        "SU-000577-P0077",
+        "SU-000578-P0020",
+        "SU-000578-P0021",
+        "SU-000578-P0026",
+        "SU-000578-P0035",
+        "SU-000578-P0037",
+        "SU-000578-P0045",
+        "SU-000579-P0011",
+        "SU-000579-P0013",
+        "SU-000579-P0031",
+        "SU-000579-P0034",
+        "SU-000584-P0069"
+      ]
+    },
+    {
+      "id": "B019-C05",
+      "decision": "修正并收窄后保留",
+      "title": "真问鼎未稳固、碎玉所赐修为和矮老者缺元力分别定位",
+      "evidence": "SU-000584-P0065—SU-000584-P0069 明示王林真正问鼎；四十九天来自黑塔铠甲中声音的算计（SU-000585-P0002、SU-000585-P0011），不是无来源的旁白时间表；SU-000591-P0065 的半个月对应元神与肉身未全融。SU-000600-P0040—SU-000600-P0046 已明确又过十年、修为更稳固，不能把早期窗口持续套到 603—608。",
+      "minimum": "仙卫元神无元气、以碎玉代替，问鼎力量来自碎玉，真实修为婴变中期且无问鼎意境感悟（SU-000603-P0052、SU-000605-P0002—SU-000605-P0004、SU-000605-P0042）。不能把仙卫说成与王林一样只差半个月稳固；也不能因王林成晶曾得周佚相助就判他是假问鼎。矮老者则在 SU-000608-P0013 被王林以没有元力与仙卫类比，保留说话者与原词。",
+      "use": "三个对象、两个时期不可压成一张永久境界标签；在元气／元力及借力叙述出现时按局部动作、来源和时间取用。",
+      "limits": "不倒推出四十九天与半个月之间精确经过多少日；不称仙卫自己谎报，原段是叙述与王林的识别。608 的类比已明，不能说当地联系全未知；但不据它把全书元气／元力一律替换，后批 SU-000690-P0008 的元力处在另一境界讨论，只作未统一词族的提醒。老者的仙界来历仍区分其自称和旁白所述奇遇，不由称呼直接证实或全盘判伪。",
+      "anchors": [
+        "SU-000584-P0034",
+        "SU-000584-P0038",
+        "SU-000584-P0041",
+        "SU-000584-P0065",
+        "SU-000584-P0069",
+        "SU-000585-P0002",
+        "SU-000585-P0011",
+        "SU-000591-P0065",
+        "SU-000600-P0040",
+        "SU-000600-P0046",
+        "SU-000603-P0052",
+        "SU-000605-P0002",
+        "SU-000605-P0003",
+        "SU-000605-P0042",
+        "SU-000607-P0016",
+        "SU-000607-P0047",
+        "SU-000608-P0012",
+        "SU-000608-P0013",
+        "SU-000608-P0014",
+        "SU-000608-P0030",
+        "SU-000608-P0039",
+        "SU-000690-P0008"
+      ]
+    },
+    {
+      "id": "B019-C06",
+      "decision": "保留并收窄",
+      "title": "古妖贝罗、散魔与被寄身大汉的有限对应",
+      "evidence": "SU-000582-P0043—SU-000582-P0047 的心神声音自称古妖；SU-000594-P0036—SU-000594-P0041 中，其意志借王林血液形成血影，大汉眉心魔魂喊血影贝罗，血影称对方古魔座下九散魔之一。SU-000595-P0040—SU-000595-P0043 又把魔魂、铠甲和被抛弃的大汉肉身分开，SU-000595-P0052 明写大汉尚未死亡。",
+      "minimum": "贝罗指本场古妖血影的主体，散魔是寄身大汉、可转入铠甲的魔魂，不把三者混为同一说话者或同一死亡结果。后批 SU-000613-P0010 的古妖贝罗只作明称补核，不提前给 582 处加姓名。",
+      "use": "遇古妖、贝罗、散魔及血影／眉心声源时取用，保留灵体、载体和身体的最小指称区分。",
+      "limits": "原稿的当前魔魂本名未揭示限这些已核段落，不等于全书无名；没有复读 189 条贝罗宽查询，也不需要为局部对应补完整身份史。先行 O02 的逆修三类与古神／古魔／古妖三分支不作同层列表，该长段自述保留原层级，未另制古族起源材料。",
+      "anchors": [
+        "SU-000582-P0034",
+        "SU-000582-P0043",
+        "SU-000582-P0047",
+        "SU-000582-P0048",
+        "SU-000582-P0054",
+        "SU-000594-P0032",
+        "SU-000594-P0036",
+        "SU-000594-P0037",
+        "SU-000594-P0038",
+        "SU-000594-P0039",
+        "SU-000594-P0040",
+        "SU-000594-P0041",
+        "SU-000595-P0040",
+        "SU-000595-P0041",
+        "SU-000595-P0043",
+        "SU-000595-P0052",
+        "SU-000613-P0010"
+      ]
+    },
+    {
+      "id": "B019-C07",
+      "decision": "修正并收窄后保留",
+      "title": "四虚一实、四令同时与转述的确认层次",
+      "evidence": "SU-000601-P0013—SU-000601-P0026 为姚惜雪转述父亲的信息和猜测；她称五府四虚一实，四虚府是进入最后洞府的大门。SU-000601-P0034 中天运子、凌天候、云仙道侣四人占据的是三府，不能按人数写成四府。第四府与三虚一实的旧认识要保留差别。",
+      "minimum": "SU-000601-P0048—SU-000601-P0051 的四令同时、四虚府门同时、缺一不可，限完整开启真正洞府，不移给随便进入一处虚府的门槛。王林信七成是 SU-000601-P0029 所写内心程度，具体有此前听吾为青霖的回忆作判断根据，不能写成他口头宣告已独立证实七成事实。",
+      "use": "数量、计数对象、钥匙与门的对应一起取用，减少把四人／四府混算、把转述直接写成客观洞府说明的风险。",
+      "limits": "姚惜雪在 SU-000601-P0026 明说自己不知父亲等人如何查探，不仅是尚未向王林说明；保留她的自述，不增写她知情而故意隐瞒。父亲消息完全可靠与青霖现状均未独立核实，不作新的全域府图。",
+      "anchors": [
+        "SU-000601-P0013",
+        "SU-000601-P0015",
+        "SU-000601-P0017",
+        "SU-000601-P0022",
+        "SU-000601-P0024",
+        "SU-000601-P0025",
+        "SU-000601-P0026",
+        "SU-000601-P0029",
+        "SU-000601-P0030",
+        "SU-000601-P0031",
+        "SU-000601-P0034",
+        "SU-000601-P0036",
+        "SU-000601-P0048",
+        "SU-000601-P0049",
+        "SU-000601-P0050",
+        "SU-000601-P0051"
+      ]
+    }
+  ],
+  "new_proposals": [
+    {
+      "id": "B019-N01",
+      "from_blind": "B019-O03",
+      "status": "新增提议，待另一执行者核实",
+      "title": "帝剑少女的侄女称呼、如子女之情与许立国冒称",
+      "anchors": [
+        "SU-000599-P0009",
+        "SU-000599-P0011",
+        "SU-000599-P0015",
+        "SU-000599-P0025",
+        "SU-000599-P0028"
+      ],
+      "minimum_source": [
+        {
+          "anchor": "SU-000599-P0025",
+          "quote": "而是我一位至交好友的女儿"
+        },
+        {
+          "anchor": "SU-000599-P0025",
+          "quote": "她，便是我的子女一般"
+        }
+      ],
+      "judgment": "古云沌称少女侄女，同时解释是好友之女、因变故化灵体，如自己子女，不能改成血缘侄女或亲生女儿，也不是天生剑灵。许立国自说恋人、娘子，与少女怒攻和古云沌斥调戏并存，不能据他的单方话语写成双方相许。",
+      "use": "在侄女、子女、剑灵及恋人称谓取用时保留关系性质和人物口气；姓名原字为古云沌，少女在其心内称双儿。只制最小称谓说明，不发展完整身世。",
+      "limits": "好友身份、变故经过、全书感情史未核；关系解释首先是古云沌在该场的话。",
+      "verification_required": "须交另一真实执行者核最小语境及是否值得预存，本检查者不自证。"
+    },
+    {
+      "id": "B019-N02",
+      "from_blind": "B019-O04",
+      "status": "新增提议，待另一执行者核实",
+      "title": "宣称擒杀副帅墨非与实际斩首、封元神的对象",
+      "anchors": [
+        "SU-000599-P0027",
+        "SU-000599-P0030",
+        "SU-000599-P0045",
+        "SU-000599-P0046",
+        "SU-000599-P0048",
+        "SU-000599-P0049",
+        "SU-000599-P0058",
+        "SU-000599-P0060",
+        "SU-000600-P0001",
+        "SU-000600-P0005"
+      ],
+      "minimum_source": [
+        {
+          "anchor": "SU-000599-P0049",
+          "quote": "奉妖帝之命，擒杀副帅墨非"
+        },
+        {
+          "anchor": "SU-000600-P0001",
+          "quote": "中年男子名为亥猪"
+        },
+        {
+          "anchor": "SU-000600-P0001",
+          "quote": "王林砍下其头颅时，封印了此人的元神"
+        }
+      ],
+      "judgment": "喊话中的擒杀对象是墨非，此轮实际斩首的是其身后中年修士，下一源才名为亥猪。妖帝此前给的是一般玉简权限；不把王林当场宣称自动写成妖帝已明确点名这次杀令，也不因此直接判假传。先行粗称击杀需收窄：肉身被斩，元神被封，600 又写搜魂后化为主魂，不能写成当场形神俱灭。",
+      "use": "把命令声源、动作受事、姓名揭示和肉身／元神结果分别取用，避免把已杀者写成墨非或把中年人的剑气在 599 里提前写为已取得。",
+      "limits": "SU-000600-P0005 已明剑气随后吞入，不再把这个后续留作整批未知；未追完整军令权限或剑气沿革，姓名不前置到 599。",
+      "verification_required": "新增提议须由另一真实执行者核，不能由本核自证。"
+    }
+  ],
+  "blind_observation_disposition": [
+    {
+      "id": "B019-O01",
+      "destination": "并入C01和C04，分别保声源/时间语境与遗忘选择实际结果"
+    },
+    {
+      "id": "B019-O02",
+      "destination": "长段层级普通查读，必要声源称名由C06承接，不另建起源卡",
+      "updated_knowledge": "601中王林已概括古妖被分九份，非此前完全无人说明；独立起源印证未做"
+    },
+    {
+      "id": "B019-O03",
+      "destination": "N01，待不同执行者核"
+    },
+    {
+      "id": "B019-O04",
+      "destination": "N02，待不同执行者核",
+      "updated_knowledge": "600已名亥猪、明封元神与取剑气；先行粗称击杀须收窄为肉身斩首"
+    }
+  ],
+  "ordinary_observations": [
+    {
+      "source": 577,
+      "anchors": [
+        "SU-000577-P0005",
+        "SU-000577-P0014",
+        "SU-000577-P0019",
+        "SU-000577-P0020",
+        "SU-000577-P0029",
+        "SU-000577-P0035",
+        "SU-000577-P0047",
+        "SU-000577-P0077"
+      ],
+      "decision": "先行 O01 并入 C01/C04；其余普通查读",
+      "reason": "百年幻象、假设再听百年、仿佛历百年不累加为实际寿时。手未动而鸣、声中道念及听者变化分别保留，不把玄副帅的或许判断改成普遍定律。十五下赌约已由 C03 核至实际落声。"
+    },
+    {
+      "source": 582,
+      "anchors": [
+        "SU-000582-P0023",
+        "SU-000582-P0034",
+        "SU-000582-P0043",
+        "SU-000582-P0048",
+        "SU-000582-P0054",
+        "SU-000582-P0069",
+        "SU-000601-P0032"
+      ],
+      "decision": "先行 O02 的分类留普通查读；称名与声源由 C06 承接",
+      "reason": "古之一族与后来古神、古魔、古妖分支，和逆修三类不是同一层的三个名字；五老的古妖后代自述与心神中的古妖声音也分开。局部长段已按层级说明，未见需要另建起源材料的独立词义依赖，故不扩成古族资料。601 中王林已把古妖概括为被分九份，不能说本批从未提出此关系；其自述与主角概括仍不等于独立全史证明。"
+    },
+    {
+      "source": 592,
+      "anchors": [
+        "SU-000592-P0003",
+        "SU-000592-P0005",
+        "SU-000592-P0037",
+        "SU-000592-P0045",
+        "SU-000592-P0046",
+        "SU-000592-P0047",
+        "SU-000592-P0048",
+        "SU-000592-P0050",
+        "SU-000592-P0054",
+        "SU-000592-P0062",
+        "SU-000592-P0070"
+      ],
+      "decision": "普通查读，数字与措辞差异留明确未决",
+      "reason": "自身黄泉、凌天候剑气及铠甲之道分清，碎涅三境的估量不移给王林。591 可核初次清醒有限，594 又明言保留升仙果余威防万一；不能当永久消除。592 的一亿／一万原字差异不擅修、不补分批数量；风云雷电／风雨雷电同样不先校定。"
+    },
+    {
+      "source": 599,
+      "anchors": [
+        "SU-000599-P0011",
+        "SU-000599-P0019",
+        "SU-000599-P0025",
+        "SU-000599-P0029",
+        "SU-000599-P0049",
+        "SU-000600-P0001",
+        "SU-000600-P0005"
+      ],
+      "decision": "O03/O04 分为 N01/N02 待他核，其余普通查读",
+      "reason": "许立国以灵体离剑，未带剑；墨非在本场是副帅。古云沌名字中的古不当作古妖所属的证明。补读 600 后，中年者名亥猪、元神被封、剑气随后取得均已明示，不再留作本批未知。"
+    },
+    {
+      "source": 608,
+      "anchors": [
+        "SU-000607-P0051",
+        "SU-000607-P0052",
+        "SU-000603-P0020",
+        "SU-000603-P0021",
+        "SU-000608-P0001",
+        "SU-000608-P0007",
+        "SU-000608-P0022",
+        "SU-000608-P0027",
+        "SU-000608-P0047",
+        "SU-000608-P0057"
+      ],
+      "decision": "普通查读；真假境界部分并入 C05",
+      "reason": "麒麟魂与射神车雷兽分体；603 明说似麒麟却并非麒麟，607 又点明前者为炼魂宗所得麒麟魂。毛笔／仙笔／锁神笔在追逐中同指一笔，捆仙网另物，追逐者分开；未对敌不等于未私试。不追它们全书来历。"
+    },
+    {
+      "source": 603,
+      "anchors": [
+        "SU-000603-P0043",
+        "SU-000603-P0044",
+        "SU-000605-P0025"
+      ],
+      "decision": "补读中出现的局部异字，普通核对",
+      "reason": "相邻句前称许云山，叙述明指孙云山，当前局部指同一青年；不据字差另建人，也不在本轮统一改源或新开正式校勘。"
+    }
+  ],
+  "exact_unknowns": [
+    "琴女全名与完整身世、古云沌所说同路的完整涵义未专门追查；不把姓名未核写成全书未命名，也不把音乐意象当作私忆在人物间透明共享。",
+    "四十九天与后称半个月之间没有据本次核读建立精确逐日时表；但后来又十年闭关及修为更稳固已明示，不再以稳固结果未知概括整批。",
+    "本批没有元气／没有元力的局部类比已明，但全书词族的一一同义替换未定。后批查询只读命中段，不能借它冒充全书修炼体系通读。",
+    "古妖和散魔在所核场景的称名／载体关系已足；更早起源真伪、魔魂本名以及大汉全史未补完，不构成开全身份网的任务。",
+    "四虚一实及钥匙开启条件的完全可靠性仍来自姚惜雪转述，父亲如何查探按她自称不知保留；王林信七成及其青霖回忆不能换成独立证明。",
+    "先行原字与数量疑点保持：SU-000577-P0038—SU-000577-P0039 总括与玄副帅例外，SU-000577-P0060 生物，SU-000592-P0047—SU-000592-P0054 一亿／一万，SU-000592-P0062／SU-000592-P0070 风云雷电／风雨雷电。不因周边还有上亿就自动修正中间一万，也不虚构分批动作。",
+    "生产者贝罗 189 条宽查询有未恢复显示截断。本核用 594、595 全源与 613 的精确一段确定局部关系，没有宣称已补完其 189 条。新增 N01/N02 尚待另一执行者核实。",
+    "本批未安排独立消费对照，保留理由只是有事实支持的具体用途假设；未证明英译改善、净效率收益或正式接受。"
+  ],
+  "reading": {
+    "helper": "scripts/research/translation-preparation/source_read.py",
+    "runtime_command": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "first_fixed_read": {
+      "calls": 5,
+      "paragraphs": 336,
+      "characters": 16169,
+      "records": [
+        {
+          "sequence": 1,
+          "operation": "window",
+          "start": 577,
+          "end": 577,
+          "paragraphs": 77,
+          "characters": 3266,
+          "first": "SU-000577-P0001",
+          "last": "SU-000577-P0077",
+          "truncated": false
+        },
+        {
+          "sequence": 2,
+          "operation": "window",
+          "start": 582,
+          "end": 582,
+          "paragraphs": 69,
+          "characters": 3149,
+          "first": "SU-000582-P0001",
+          "last": "SU-000582-P0069",
+          "truncated": false
+        },
+        {
+          "sequence": 3,
+          "operation": "window",
+          "start": 592,
+          "end": 592,
+          "paragraphs": 72,
+          "characters": 3152,
+          "first": "SU-000592-P0001",
+          "last": "SU-000592-P0072",
+          "truncated": false
+        },
+        {
+          "sequence": 4,
+          "operation": "window",
+          "start": 599,
+          "end": 599,
+          "paragraphs": 61,
+          "characters": 3304,
+          "first": "SU-000599-P0001",
+          "last": "SU-000599-P0061",
+          "truncated": false
+        },
+        {
+          "sequence": 5,
+          "operation": "window",
+          "start": 608,
+          "end": 608,
+          "paragraphs": 57,
+          "characters": 3298,
+          "first": "SU-000608-P0001",
+          "last": "SU-000608-P0057",
+          "truncated": false
+        }
+      ],
+      "record_preserved": true,
+      "whole_fixed_sources_reopened": false
+    },
+    "stage2": {
+      "task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+      "call_count": 33,
+      "window_tool_calls": 18,
+      "query_calls": 5,
+      "paragraph_calls": 10,
+      "zero_hit_queries": 1,
+      "visible_content_results": 32,
+      "display_restore_calls": 0,
+      "unresolved_truncations": 0,
+      "explicit_fixed_paragraph_repeat_calls": 9,
+      "explicit_fixed_paragraph_repeat_characters": 589,
+      "reference_allowance": 24,
+      "above_reference": 9,
+      "stage2_read_events": 1064,
+      "stage2_characters": 57535,
+      "stage2_unique_paragraphs": 1059,
+      "stage2_unique_characters": 57289,
+      "stage2_repeat_events": 5,
+      "stage2_repeat_characters": 246,
+      "combined_events": 1400,
+      "combined_event_characters": 73704,
+      "combined_unique_paragraphs": 1382,
+      "combined_unique_characters": 72663,
+      "fixed_overlap_stage2": 13,
+      "fixed_overlap_stage2_characters": 795,
+      "combined_batch_unique_paragraphs": 1059,
+      "combined_batch_unique_characters": 56275,
+      "out_of_batch_unique_paragraphs": 323,
+      "out_of_batch_unique_characters": 16388,
+      "stage2_full_windows": [
+        555,
+        563,
+        576,
+        578,
+        579,
+        584,
+        585,
+        591,
+        575,
+        594,
+        574,
+        595,
+        601,
+        603,
+        604,
+        605,
+        600,
+        607
+      ],
+      "batch_full_sources_read": [
+        577,
+        578,
+        579,
+        582,
+        584,
+        585,
+        591,
+        592,
+        594,
+        595,
+        599,
+        600,
+        601,
+        603,
+        604,
+        605,
+        607,
+        608
+      ],
+      "batch_sources_not_read_in_full": [
+        580,
+        581,
+        583,
+        586,
+        587,
+        588,
+        589,
+        590,
+        593,
+        596,
+        597,
+        598,
+        602,
+        606
+      ],
+      "counts_verified": true,
+      "metadata_only_no_body_display": true
+    },
+    "calls": [
+      {
+        "sequence": 1,
+        "operation": "window",
+        "start": 555,
+        "end": 555,
+        "purpose": "C01及先行O01：琴音初次场景、奏者与王林私忆/幻象的声源",
+        "paragraphs": 59,
+        "characters": 3142,
+        "first": "SU-000555-P0001",
+        "last": "SU-000555-P0059",
+        "truncated": false,
+        "out_of_batch": true
+      },
+      {
+        "sequence": 2,
+        "operation": "window",
+        "start": 563,
+        "end": 563,
+        "purpose": "C01：此前琴音再现及与王林的关系，不从关键词补全女子身份",
+        "paragraphs": 64,
+        "characters": 3208,
+        "first": "SU-000563-P0001",
+        "last": "SU-000563-P0064",
+        "truncated": false,
+        "out_of_batch": true
+      },
+      {
+        "sequence": 3,
+        "operation": "window",
+        "start": 576,
+        "end": 576,
+        "purpose": "C03：金甲者十五下誓约、鼓声条件与干预时序",
+        "paragraphs": 66,
+        "characters": 3254,
+        "first": "SU-000576-P0001",
+        "last": "SU-000576-P0066",
+        "truncated": false,
+        "out_of_batch": true
+      },
+      {
+        "sequence": 4,
+        "operation": "window",
+        "start": 578,
+        "end": 578,
+        "purpose": "C03/C04及先行O01：第十五下尚未落、悲伤与执着的思考和实际选择",
+        "paragraphs": 60,
+        "characters": 3129,
+        "first": "SU-000578-P0001",
+        "last": "SU-000578-P0060",
+        "truncated": false,
+        "out_of_batch": false
+      },
+      {
+        "sequence": 5,
+        "operation": "window",
+        "start": 579,
+        "end": 579,
+        "purpose": "C03/C04：第十五声由谁如何敲成、金乌旭死亡与保留执着的实际叙述",
+        "paragraphs": 40,
+        "characters": 2173,
+        "first": "SU-000579-P0001",
+        "last": "SU-000579-P0040",
+        "truncated": false
+      },
+      {
+        "sequence": 6,
+        "operation": "window",
+        "start": 584,
+        "end": 584,
+        "purpose": "C04/C05：问鼎完成的原文、外助与未稳固是否混同",
+        "paragraphs": 71,
+        "characters": 3197,
+        "first": "SU-000584-P0001",
+        "last": "SU-000584-P0071",
+        "truncated": false
+      },
+      {
+        "sequence": 7,
+        "cmd": "--query '断双臂'",
+        "operation": "query",
+        "query": "断双臂",
+        "purpose": "C03：核五/十/十五断臂断命是此前约语回扣还是固定鼓法",
+        "hits": 1,
+        "paragraphs": 1,
+        "characters": 32,
+        "paragraph_ids": [
+          "SU-000579-P0017"
+        ],
+        "truncated": false
+      },
+      {
+        "sequence": 8,
+        "cmd": "--window 585 585",
+        "operation": "window",
+        "start": 585,
+        "end": 585,
+        "purpose": "C05：四十九天稳固及元气尚未完全融合的真实状态",
+        "paragraphs": 56,
+        "characters": 3181,
+        "first": "SU-000585-P0001",
+        "last": "SU-000585-P0056",
+        "truncated": false
+      },
+      {
+        "sequence": 9,
+        "cmd": "--query '断一臂'",
+        "operation": "query",
+        "query": "断一臂",
+        "purpose": "C03：找前述断臂约语的精确声源，不把结尾递进句当普遍规则",
+        "hits": 9,
+        "paragraphs": 9,
+        "characters": 635,
+        "paragraph_ids": [
+          "SU-000222-P0042",
+          "SU-000313-P0052",
+          "SU-000349-P0051",
+          "SU-000508-P0032",
+          "SU-000576-P0001",
+          "SU-000577-P0035",
+          "SU-000579-P0017",
+          "SU-000767-P0072",
+          "SU-001387-P0035"
+        ],
+        "truncated": false
+      },
+      {
+        "sequence": 10,
+        "cmd": "--window 591 591",
+        "operation": "window",
+        "start": 591,
+        "end": 591,
+        "purpose": "C02/C05：虎咆与亿魂合声的施受关系、半个月与元肉归一",
+        "paragraphs": 71,
+        "characters": 4163,
+        "first": "SU-000591-P0001",
+        "last": "SU-000591-P0071",
+        "truncated": false
+      },
+      {
+        "sequence": 11,
+        "operation": "window",
+        "start": 575,
+        "end": 575,
+        "purpose": "C03：核前批五下/十下与断臂挑战的实际前提",
+        "paragraphs": 64,
+        "characters": 3167,
+        "first": "SU-000575-P0001",
+        "last": "SU-000575-P0064",
+        "truncated": false,
+        "out_of_batch": true
+      },
+      {
+        "sequence": 12,
+        "operation": "window",
+        "start": 594,
+        "end": 594,
+        "purpose": "C06及先行O02：古妖血影、寄身大汉与眉心魔魂各自发话和称名",
+        "paragraphs": 42,
+        "characters": 2162,
+        "first": "SU-000594-P0001",
+        "last": "SU-000594-P0042",
+        "truncated": false,
+        "out_of_batch": false
+      },
+      {
+        "sequence": 13,
+        "operation": "window",
+        "start": 574,
+        "end": 574,
+        "purpose": "C03：五下条件的最初叫阵、奖惩声源及断臂措辞，核是否有固定鼓法",
+        "paragraphs": 56,
+        "characters": 2663,
+        "first": "SU-000574-P0001",
+        "last": "SU-000574-P0056",
+        "truncated": false,
+        "out_of_batch": true
+      },
+      {
+        "sequence": 14,
+        "operation": "window",
+        "start": 595,
+        "end": 595,
+        "purpose": "C06：贝罗称名的紧邻确认、散魔与附身载体的分离",
+        "paragraphs": 52,
+        "characters": 3193,
+        "first": "SU-000595-P0001",
+        "last": "SU-000595-P0052",
+        "truncated": false,
+        "out_of_batch": false
+      },
+      {
+        "sequence": 15,
+        "operation": "window",
+        "start": 601,
+        "end": 601,
+        "purpose": "C07：姚惜雪四虚一实、四令同时条件、血祖来源及王林七成判断",
+        "paragraphs": 54,
+        "characters": 3218,
+        "first": "SU-000601-P0001",
+        "last": "SU-000601-P0054",
+        "truncated": false
+      },
+      {
+        "sequence": 16,
+        "operation": "window",
+        "start": 603,
+        "end": 603,
+        "purpose": "C05：仙卫碎玉所借力量、境界自称及叙述层次",
+        "paragraphs": 54,
+        "characters": 3107,
+        "first": "SU-000603-P0001",
+        "last": "SU-000603-P0054",
+        "truncated": false
+      },
+      {
+        "sequence": 17,
+        "operation": "window",
+        "start": 604,
+        "end": 604,
+        "purpose": "C02/C05：天魔音施受范围、仙卫例外与放肆齐喝的真正声源",
+        "paragraphs": 63,
+        "characters": 3164,
+        "first": "SU-000604-P0001",
+        "last": "SU-000604-P0063",
+        "truncated": false
+      },
+      {
+        "sequence": 18,
+        "operation": "window",
+        "start": 605,
+        "end": 605,
+        "purpose": "C05：仙卫碎玉借力的条件、元气融合与对方自称层次",
+        "paragraphs": 52,
+        "characters": 3138,
+        "first": "SU-000605-P0001",
+        "last": "SU-000605-P0052",
+        "truncated": false
+      },
+      {
+        "sequence": 19,
+        "operation": "window",
+        "start": 600,
+        "end": 600,
+        "purpose": "C05及先行O04：问鼎之后十年闭关分段、所夺剑气与墨非是否死亡",
+        "paragraphs": 55,
+        "characters": 3156,
+        "first": "SU-000600-P0001",
+        "last": "SU-000600-P0055",
+        "truncated": false
+      },
+      {
+        "sequence": 20,
+        "operation": "window",
+        "start": 607,
+        "end": 607,
+        "purpose": "C05及先行608普通观察：矮老者自称、仙粮所得与法宝有限控制的来历",
+        "paragraphs": 53,
+        "characters": 3125,
+        "first": "SU-000607-P0001",
+        "last": "SU-000607-P0053",
+        "truncated": false
+      },
+      {
+        "sequence": 21,
+        "cmd": "--query '没有元力'",
+        "operation": "query",
+        "query": "没有元力",
+        "purpose": "C05：完整核没有元力用例，复核608对矮老者的当场判断与后文不同语境",
+        "hits": 8,
+        "paragraphs": 8,
+        "characters": 464,
+        "paragraph_ids": [
+          "SU-000608-P0013",
+          "SU-000690-P0008",
+          "SU-000714-P0050",
+          "SU-000780-P0037",
+          "SU-000925-P0015",
+          "SU-000973-P0031",
+          "SU-001224-P0047",
+          "SU-001269-P0026"
+        ],
+        "truncated": false
+      },
+      {
+        "sequence": 22,
+        "cmd": "--paragraph SU-000613-P0010",
+        "operation": "paragraph",
+        "paragraph_id": "SU-000613-P0010",
+        "purpose": "C06：精确核生产引用的后批古妖贝罗明称，不声称整源阅读",
+        "paragraphs": 1,
+        "characters": 68,
+        "paragraph_ids": [
+          "SU-000613-P0010"
+        ],
+        "truncated": false
+      },
+      {
+        "sequence": 23,
+        "cmd": "--query '琴音入耳'",
+        "operation": "query",
+        "query": "琴音入耳",
+        "purpose": "C01及先行O01：精确核琴音回响与古云沌同路判断的主语，既读段的必要重复",
+        "hits": 4,
+        "paragraphs": 4,
+        "characters": 207,
+        "paragraph_ids": [
+          "SU-000555-P0047",
+          "SU-000563-P0008",
+          "SU-000577-P0010",
+          "SU-000599-P0033"
+        ],
+        "truncated": false
+      },
+      {
+        "sequence": 24,
+        "operation": "paragraph",
+        "paragraph_id": "SU-000582-P0023",
+        "purpose": "本人先行发现的最小原文和声源精确复核；重复既读段，不重做五源先行",
+        "paragraphs": 1,
+        "characters": 40,
+        "paragraph_ids": [
+          "SU-000582-P0023"
+        ],
+        "truncated": false,
+        "repeat_of_fixed_source_first": true
+      },
+      {
+        "sequence": 25,
+        "operation": "paragraph",
+        "paragraph_id": "SU-000582-P0034",
+        "purpose": "本人先行发现的最小原文和声源精确复核；重复既读段，不重做五源先行",
+        "paragraphs": 1,
+        "characters": 57,
+        "paragraph_ids": [
+          "SU-000582-P0034"
+        ],
+        "truncated": false,
+        "repeat_of_fixed_source_first": true
+      },
+      {
+        "sequence": 26,
+        "operation": "paragraph",
+        "paragraph_id": "SU-000599-P0025",
+        "purpose": "本人先行发现的最小原文和声源精确复核；重复既读段，不重做五源先行",
+        "paragraphs": 1,
+        "characters": 144,
+        "paragraph_ids": [
+          "SU-000599-P0025"
+        ],
+        "truncated": false,
+        "repeat_of_fixed_source_first": true
+      },
+      {
+        "sequence": 27,
+        "operation": "paragraph",
+        "paragraph_id": "SU-000599-P0048",
+        "purpose": "本人先行发现的最小原文和声源精确复核；重复既读段，不重做五源先行",
+        "paragraphs": 1,
+        "characters": 97,
+        "paragraph_ids": [
+          "SU-000599-P0048"
+        ],
+        "truncated": false,
+        "repeat_of_fixed_source_first": true
+      },
+      {
+        "sequence": 28,
+        "operation": "query",
+        "query": "擒杀墨非",
+        "purpose": "先行O04：精确对回喊话原句与受事，不以摘要替代命令措辞",
+        "hits": 0,
+        "paragraphs": 0,
+        "characters": 0,
+        "paragraph_ids": [],
+        "truncated": false
+      },
+      {
+        "sequence": 29,
+        "operation": "paragraph",
+        "paragraph_id": "SU-000599-P0044",
+        "purpose": "先行O04：精确字串无命中后对回喊话上下文；重复先行已读段落",
+        "paragraphs": 1,
+        "characters": 46,
+        "paragraph_ids": [
+          "SU-000599-P0044"
+        ],
+        "truncated": false,
+        "repeat_of_fixed_source_first": true
+      },
+      {
+        "sequence": 30,
+        "operation": "paragraph",
+        "paragraph_id": "SU-000599-P0045",
+        "purpose": "先行O04：精确字串无命中后对回喊话上下文；重复先行已读段落",
+        "paragraphs": 1,
+        "characters": 49,
+        "paragraph_ids": [
+          "SU-000599-P0045"
+        ],
+        "truncated": false,
+        "repeat_of_fixed_source_first": true
+      },
+      {
+        "sequence": 31,
+        "operation": "paragraph",
+        "paragraph_id": "SU-000599-P0046",
+        "purpose": "先行O04：精确字串无命中后对回喊话上下文；重复先行已读段落",
+        "paragraphs": 1,
+        "characters": 32,
+        "paragraph_ids": [
+          "SU-000599-P0046"
+        ],
+        "truncated": false,
+        "repeat_of_fixed_source_first": true
+      },
+      {
+        "sequence": 32,
+        "operation": "paragraph",
+        "paragraph_id": "SU-000599-P0047",
+        "purpose": "先行O04：补齐已定位连续场面的喊话句；重复先行已读段落，不新增整源覆盖",
+        "paragraphs": 1,
+        "characters": 62,
+        "paragraph_ids": [
+          "SU-000599-P0047"
+        ],
+        "truncated": false,
+        "repeat_of_fixed_source_first": true
+      },
+      {
+        "sequence": 33,
+        "operation": "paragraph",
+        "paragraph_id": "SU-000599-P0049",
+        "purpose": "先行O04：补齐已定位连续场面的喊话句；重复先行已读段落，不新增整源覆盖",
+        "paragraphs": 1,
+        "characters": 62,
+        "paragraph_ids": [
+          "SU-000599-P0049"
+        ],
+        "truncated": false,
+        "repeat_of_fixed_source_first": true
+      }
+    ],
+    "reference_is_hard_cap": false,
+    "over_reference_reason": "33次含9次已读先行段的精确复核（589字）；初串擒杀墨非零命中后逐段对回原句擒杀副帅墨非。全部定位与重复计费，不以零命中证明没有该叙述，不为参考数留实质未决。",
+    "unresolved_source_truncation": false,
+    "encoding_problems": false,
+    "display_recoveries": 0,
+    "material_display_recoveries": 0,
+    "failed_source_read_requests": 0,
+    "metadata_checks_not_counted_as_novel_reading": true,
+    "token_usage": "无可核总量，未估填"
+  },
+  "report": {
+    "path": "docs/research/translation-preparation/tp3-b019-check.md",
+    "sha256": "B8F61EAD75A26C7E0F4633D81294DE2A1C551655253677F26F6A921987AA25AE"
+  },
+  "mechanical_validation": {
+    "status": "pass",
+    "actual_read_anchors_checked": 214,
+    "all_report_anchors_within_actual_displayed_scope": true,
+    "minimum_quotes_and_selected_key_wording_match": true,
+    "key_wording_checks": 18,
+    "counts_verified": true,
+    "frozen_input_hashes_unchanged": true,
+    "source_snapshot_helper_scope_hashes_verified": true,
+    "b016_record_unchanged": true,
+    "metadata_only_no_new_body_display": true
+  },
+  "constraints": {
+    "chinese_only": true,
+    "external_or_english_sources_used": false,
+    "prior_locked_files_modified": false,
+    "source_or_formal_outputs_modified": false,
+    "db_write_or_cache": false,
+    "only_assigned_outputs_written": true,
+    "no_codex_cli_started": true,
+    "no_config_changes": true,
+    "no_delegation_or_auxiliary_contact": true,
+    "formal_approval_claimed": false,
+    "tp3_complete_claimed": false
+  },
+  "next_action": "将本批冻结指纹及新增N01/N02交根任务，停等下一有界分派，不自动跨批。"
+}

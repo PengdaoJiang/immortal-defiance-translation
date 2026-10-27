@@ -1,0 +1,134 @@
+{
+  "actual_proof_calls": [
+    {
+      "old_critical": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+      "exact_old_read_domain": 8
+    }
+  ],
+  "exact_generated_evidence_reads": {
+    "build/zh-critical.txt": 443,
+    "build/manifests/paragraphs.jsonl": 480,
+    "build/manifests/source-units.jsonl": 328
+  },
+  "old_and_current_jsonl_standard_projections_checked": true,
+  "old_and_current_hashes": {
+    "build/manifests/paragraphs.jsonl": {
+      "path": "build/manifests/paragraphs.jsonl",
+      "signed_sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204",
+      "current_sha256": "BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD",
+      "same": false,
+      "uses": 480,
+      "first_use": "M2-SCREEN-M329-0001"
+    },
+    "build/manifests/source-units.jsonl": {
+      "path": "build/manifests/source-units.jsonl",
+      "signed_sha256": "EA5035101542553EB03324434E023E7B57A21A11868B577740519E84A03FAB64",
+      "current_sha256": "8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141",
+      "same": false,
+      "uses": 328,
+      "first_use": "M2-SCREEN-M329-0001"
+    },
+    "build/zh-critical.txt": {
+      "path": "build/zh-critical.txt",
+      "signed_sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+      "current_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+      "same": false,
+      "uses": 443,
+      "first_use": "M2-SCREEN-M329-0001"
+    }
+  },
+  "negatives": [
+    {
+      "case": "build/manifests/paragraphs.jsonl:wrong-old-projection",
+      "rejected": true,
+      "error": "M2 generated-source witness is not its exact standard corpus projection: build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-02/candidate/candidate-build/manifests/paragraphs.jsonl"
+    },
+    {
+      "case": "build/manifests/paragraphs.jsonl:wrong-current-projection",
+      "rejected": true,
+      "error": "M2 generated-source witness is not its exact standard corpus projection: build/manifests/paragraphs.jsonl"
+    },
+    {
+      "case": "build/manifests/source-units.jsonl:wrong-old-projection",
+      "rejected": true,
+      "error": "M2 generated-source witness is not its exact standard corpus projection: build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-02/candidate/candidate-build/manifests/source-units.jsonl"
+    },
+    {
+      "case": "build/manifests/source-units.jsonl:wrong-current-projection",
+      "rejected": true,
+      "error": "M2 generated-source witness is not its exact standard corpus projection: build/manifests/source-units.jsonl"
+    },
+    {
+      "case": "build/manifests/source-units.jsonl:extra-old-projection-row",
+      "rejected": true,
+      "error": "M2 generated-source witness has extra projection rows"
+    },
+    {
+      "case": "build/manifests/paragraphs.jsonl:wrong-old-hash",
+      "rejected": true,
+      "error": "M2 evidence missing or drifted: build/manifests/paragraphs.jsonl"
+    },
+    {
+      "case": "build/manifests/source-units.jsonl:wrong-old-hash",
+      "rejected": true,
+      "error": "M2 evidence missing or drifted: build/manifests/source-units.jsonl"
+    },
+    {
+      "case": "build/zh-critical.txt:wrong-old-hash",
+      "rejected": true,
+      "error": "M2 evidence missing or drifted: build/zh-critical.txt"
+    },
+    {
+      "case": "arbitrary-manifest-name",
+      "rejected": true,
+      "error": "M2 evidence missing or drifted: build/manifests/volumes.jsonl"
+    },
+    {
+      "case": "cross-file-old-hash",
+      "rejected": true,
+      "error": "M2 evidence missing or drifted: build/manifests/paragraphs.jsonl"
+    },
+    {
+      "case": "build/manifests/paragraphs.jsonl:old-drift-after-reuse",
+      "rejected": true,
+      "error": "M2 evidence missing or drifted: build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-02/candidate/candidate-build/manifests/paragraphs.jsonl"
+    },
+    {
+      "case": "build/manifests/paragraphs.jsonl:current-drift-after-reuse",
+      "rejected": true,
+      "error": "M2 evidence missing or drifted: build/manifests/paragraphs.jsonl"
+    },
+    {
+      "case": "build/manifests/source-units.jsonl:old-drift-after-reuse",
+      "rejected": true,
+      "error": "M2 evidence missing or drifted: build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-02/candidate/candidate-build/manifests/source-units.jsonl"
+    },
+    {
+      "case": "build/manifests/source-units.jsonl:current-drift-after-reuse",
+      "rejected": true,
+      "error": "M2 evidence missing or drifted: build/manifests/source-units.jsonl"
+    },
+    {
+      "case": "no-new-A-remains-rejected",
+      "rejected": true,
+      "error": "M2 historical source evidence lacks the actual accepted PROJECT chain"
+    }
+  ],
+  "all_negatives_rejected": true,
+  "post_registry_check": {
+    "actual_registry_sha256": "A56B06DF713FF0EFFE6A5527AD37A947C564682875C4D355E13E81F1EFCAA999",
+    "proof_calls": 1,
+    "exact_signed_24_immutable_predecessors": true,
+    "real_source_M1_precheck": true,
+    "proposed_accepted_registry_read_only_view": true,
+    "not_actual_M2_installation": true
+  },
+  "existing_functions_changed": [
+    "_m2_screening_evidence_reader"
+  ],
+  "formal_source_and_metadata_not_replaced": true,
+  "source_anchors_and_all_other_validators_AST_unchanged": true,
+  "whole_QA_guard_assembler_Git": false,
+  "formal_writes": false,
+  "no_new_research_or_acceptance": true
+}

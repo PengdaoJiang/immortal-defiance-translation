@@ -1,0 +1,798 @@
+{
+  "batch_id": "B025",
+  "role": "bounded Chinese full-book candidate screening; not an independent checker",
+  "task_id": "01a0fec5-e542-7ac0-927a-3ea018786853",
+  "identity_provenance": {
+    "source": "first thread.started event in this job's host-maintained stdout.jsonl",
+    "rule": "not inherited CODEX_THREAD_ID, owner, or environment identity",
+    "stdout_path": "./build/translation-preparation/tp3-cli-b020-check-b025-20261003/job-02/stdout.jsonl"
+  },
+  "request": {
+    "requested_model": "gpt-6-luna",
+    "requested_effort": "max",
+    "source": "host-maintained request.json read-only",
+    "validation_limit": "These record requested/configured values only; no independent server-side model or effort verification is claimed."
+  },
+  "started_at": "2026-10-03T06:39:37.132401+08:00",
+  "completed_at": "2026-10-03T07:34:46.781664+08:00",
+  "scope": {
+    "range_file": {
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "source_snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "limits": {
+      "source_units": 32,
+      "first_unit": 769,
+      "last_unit": 800,
+      "paragraphs": 1745,
+      "body_characters": 96523,
+      "first_anchor": "SU-000769-P0001",
+      "last_anchor": "SU-000800-P0063"
+    }
+  },
+  "inputs_read": [
+    {
+      "kind": "project instructions",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "kind": "TP3 reading instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "kind": "TP3 screening criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "kind": "normal resource entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "kind": "execution adjustment, current version reread before freeze",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4",
+      "note": "The file changed during this task. Its current version was reread at final check. The latest Sol/xhigh change applies to normal checking; this B025 producer remains the explicitly requested Luna/max initial-screener role. Earlier complete hash was not retained from the truncated first hash display."
+    },
+    {
+      "kind": "read-only reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "kind": "reader backing registry, read-only",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    }
+  ],
+  "reading": {
+    "method": "source_read.py via the specified Python runtime; complete displayed Chinese source was actually read, one or two source units per window; no prepare operation and no database/cache writes",
+    "full_window_count": 16,
+    "full_windows": [
+      {
+        "units": [
+          769,
+          770
+        ],
+        "paragraphs": 120,
+        "body_characters": 6619,
+        "first_anchor": "SU-000769-P0001",
+        "last_anchor": "SU-000770-P0037",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          771,
+          772
+        ],
+        "paragraphs": 116,
+        "body_characters": 6538,
+        "first_anchor": "SU-000771-P0001",
+        "last_anchor": "SU-000772-P0053",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          773,
+          774
+        ],
+        "paragraphs": 117,
+        "body_characters": 6276,
+        "first_anchor": "SU-000773-P0001",
+        "last_anchor": "SU-000774-P0043",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          775,
+          776
+        ],
+        "paragraphs": 106,
+        "body_characters": 6331,
+        "first_anchor": "SU-000775-P0001",
+        "last_anchor": "SU-000776-P0036",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          777,
+          778
+        ],
+        "paragraphs": 89,
+        "body_characters": 5190,
+        "first_anchor": "SU-000777-P0001",
+        "last_anchor": "SU-000778-P0033",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          779,
+          780
+        ],
+        "paragraphs": 112,
+        "body_characters": 6319,
+        "first_anchor": "SU-000779-P0001",
+        "last_anchor": "SU-000780-P0077",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          781,
+          782
+        ],
+        "paragraphs": 75,
+        "body_characters": 4202,
+        "first_anchor": "SU-000781-P0001",
+        "last_anchor": "SU-000782-P0036",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          783,
+          784
+        ],
+        "paragraphs": 102,
+        "body_characters": 5774,
+        "first_anchor": "SU-000783-P0001",
+        "last_anchor": "SU-000784-P0052",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          785,
+          786
+        ],
+        "paragraphs": 117,
+        "body_characters": 5881,
+        "first_anchor": "SU-000785-P0001",
+        "last_anchor": "SU-000786-P0070",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          787,
+          788
+        ],
+        "paragraphs": 133,
+        "body_characters": 7458,
+        "first_anchor": "SU-000787-P0001",
+        "last_anchor": "SU-000788-P0076",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          789,
+          790
+        ],
+        "paragraphs": 81,
+        "body_characters": 4100,
+        "first_anchor": "SU-000789-P0001",
+        "last_anchor": "SU-000790-P0040",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          791,
+          792
+        ],
+        "paragraphs": 115,
+        "body_characters": 6277,
+        "first_anchor": "SU-000791-P0001",
+        "last_anchor": "SU-000792-P0062",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          793,
+          794
+        ],
+        "paragraphs": 119,
+        "body_characters": 6381,
+        "first_anchor": "SU-000793-P0001",
+        "last_anchor": "SU-000794-P0053",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          795,
+          796
+        ],
+        "paragraphs": 127,
+        "body_characters": 6950,
+        "first_anchor": "SU-000795-P0001",
+        "last_anchor": "SU-000796-P0071",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          797,
+          798
+        ],
+        "paragraphs": 101,
+        "body_characters": 5823,
+        "first_anchor": "SU-000797-P0001",
+        "last_anchor": "SU-000798-P0053",
+        "complete_display_and_read": true
+      },
+      {
+        "units": [
+          799,
+          800
+        ],
+        "paragraphs": 115,
+        "body_characters": 6404,
+        "first_anchor": "SU-000799-P0001",
+        "last_anchor": "SU-000800-P0063",
+        "complete_display_and_read": true
+      }
+    ],
+    "totals_verified_against_scope": {
+      "paragraphs": 1745,
+      "body_characters": 96523
+    },
+    "display_gaps_and_recovery": [
+      {
+        "attempt": "window 785–786 with wrong working directory",
+        "source_body_displayed_or_read": false,
+        "recovery": "reran correct command and fully displayed/read window 785–786"
+      },
+      {
+        "attempt": "window 785–786 with duplicated Python executable in command",
+        "result": "syntax error before source reader ran",
+        "source_body_displayed_or_read": false,
+        "recovery": "reran correct command and fully displayed/read window 785–786"
+      }
+    ],
+    "repeated_full_windows": 0,
+    "extra_window_calls": 0,
+    "extra_paragraph_calls": 137,
+    "full_book_query_count": 19,
+    "queries": [
+      {
+        "query": "清风仙君",
+        "hits": 2,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000781-P0029",
+          "SU-000783-P0017"
+        ]
+      },
+      {
+        "query": "清水仙君",
+        "hits": 35,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000772-P0035",
+          "SU-000776-P0023",
+          "SU-000777-P0017",
+          "SU-000779-P0034",
+          "SU-000780-P0067",
+          "SU-000782-P0026",
+          "SU-000798-P0012",
+          "SU-000799-P0030",
+          "SU-000806-P0022",
+          "SU-000808-P0058",
+          "SU-000838-P0035",
+          "SU-000840-P0038",
+          "SU-000840-P0041",
+          "SU-000840-P0056",
+          "SU-000843-P0041",
+          "SU-000848-P0048",
+          "SU-000852-P0032",
+          "SU-000852-P0053",
+          "SU-000853-P0050",
+          "SU-000856-P0005",
+          "SU-000856-P0023",
+          "SU-000856-P0028",
+          "SU-000856-P0030",
+          "SU-000860-P0010",
+          "SU-000868-P0028",
+          "SU-000869-P0048",
+          "SU-000874-P0045",
+          "SU-000891-P0060",
+          "SU-000920-P0011",
+          "SU-001072-P0058",
+          "SU-001131-P0022",
+          "SU-001541-P0014",
+          "SU-001543-P0041",
+          "SU-001543-P0054",
+          "SU-001572-P0023"
+        ]
+      },
+      {
+        "query": "封仙印",
+        "hits": 172,
+        "display_complete": false,
+        "truncation": "host display truncated; unseen matches are not treated as read or absent",
+        "relevant_displayed_and_read_ids": [
+          "SU-000799-P0045",
+          "SU-000799-P0050",
+          "SU-000799-P0051",
+          "SU-000800-P0001",
+          "SU-000800-P0003"
+        ],
+        "other_visible_scope_note": "Visible output also showed matches in units 802–810 and a noncontiguous tail before truncation; the complete visible ID inventory was not retained, and no claim is made about unseen hits."
+      },
+      {
+        "query": "碎仙印",
+        "hits": 1,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000799-P0052"
+        ]
+      },
+      {
+        "query": "道融天地",
+        "hits": 2,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000774-P0015",
+          "SU-000774-P0016"
+        ]
+      },
+      {
+        "query": "缩地成寸",
+        "hits": 151,
+        "display_complete": false,
+        "truncation": "host display truncated; unseen matches are not treated as read or absent",
+        "relevant_displayed_and_read_ids": [
+          "SU-000778-P0008",
+          "SU-000778-P0009",
+          "SU-000778-P0010"
+        ],
+        "complete_hit_list_read": false
+      },
+      {
+        "query": "呼风唤雨撒豆成兵",
+        "hits": 13,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000769-P0027",
+          "SU-000769-P0056",
+          "SU-000842-P0008",
+          "SU-000849-P0024",
+          "SU-000871-P0046",
+          "SU-000901-P0001",
+          "SU-000991-P0035",
+          "SU-001014-P0046",
+          "SU-001087-P0001",
+          "SU-001534-P0031",
+          "SU-001572-P0015",
+          "SU-001572-P0026",
+          "SU-001803-P0024"
+        ]
+      },
+      {
+        "query": "仙选族也好，仙遗族也罢",
+        "hits": 1,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000796-P0039"
+        ]
+      },
+      {
+        "query": "奴符",
+        "hits": 9,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000796-P0023",
+          "SU-000796-P0042",
+          "SU-000796-P0043",
+          "SU-000796-P0048",
+          "SU-000796-P0055",
+          "SU-000797-P0024",
+          "SU-000800-P0032",
+          "SU-000800-P0042",
+          "SU-001460-P0051"
+        ]
+      },
+      {
+        "query": "人形雾兽",
+        "hits": 9,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000791-P0040",
+          "SU-000792-P0017",
+          "SU-000792-P0018",
+          "SU-000792-P0023",
+          "SU-000792-P0024",
+          "SU-000792-P0025",
+          "SU-000792-P0031",
+          "SU-000792-P0032",
+          "SU-000792-P0036"
+        ]
+      },
+      {
+        "query": "玄阴鼎灵",
+        "hits": 1,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000793-P0057"
+        ]
+      },
+      {
+        "query": "唯有右目",
+        "hits": 3,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000792-P0016",
+          "SU-000792-P0018",
+          "SU-001191-P0028"
+        ]
+      },
+      {
+        "query": "缺少了右眼",
+        "hits": 1,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000772-P0034"
+        ]
+      },
+      {
+        "query": "分成九份封印",
+        "hits": 1,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000780-P0073"
+        ]
+      },
+      {
+        "query": "仙剑大门",
+        "hits": 1,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000783-P0005"
+        ]
+      },
+      {
+        "query": "阴月有晴",
+        "hits": 23,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000769-P0027",
+          "SU-000769-P0029",
+          "SU-000769-P0056",
+          "SU-001014-P0046",
+          "SU-001087-P0001",
+          "SU-001262-P0016",
+          "SU-001554-P0007",
+          "SU-001572-P0022",
+          "SU-001572-P0023",
+          "SU-001572-P0024",
+          "SU-001572-P0028",
+          "SU-001572-P0036",
+          "SU-001572-P0045",
+          "SU-001573-P0039",
+          "SU-001648-P0044",
+          "SU-001648-P0046",
+          "SU-001803-P0025",
+          "SU-001803-P0051",
+          "SU-001857-P0038",
+          "SU-001857-P0041",
+          "SU-001865-P0022",
+          "SU-001880-P0033",
+          "SU-001880-P0037"
+        ]
+      },
+      {
+        "query": "焚仙火",
+        "hits": 1,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000776-P0002"
+        ]
+      },
+      {
+        "query": "“焱！”",
+        "hits": 1,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000776-P0011"
+        ]
+      },
+      {
+        "query": "“炎！”",
+        "hits": 1,
+        "display_complete": true,
+        "displayed_and_read_paragraph_ids": [
+          "SU-000776-P0006"
+        ]
+      }
+    ],
+    "extra_paragraphs_returned": 135,
+    "extra_paragraph_null_results": 2,
+    "freeze_recheck_paragraph_batches": [
+      {
+        "invocation": 1,
+        "paragraph_ids": [
+          "SU-000769-P0027",
+          "SU-000769-P0029",
+          "SU-000769-P0056",
+          "SU-000769-P0061",
+          "SU-000769-P0069",
+          "SU-000769-P0073",
+          "SU-000781-P0029",
+          "SU-000781-P0030",
+          "SU-000781-P0031",
+          "SU-000781-P0034",
+          "SU-000842-P0008",
+          "SU-000783-P0017",
+          "SU-000790-P0012",
+          "SU-000790-P0013",
+          "SU-000793-P0012",
+          "SU-000793-P0019",
+          "SU-000796-P0039"
+        ],
+        "complete_paragraphs_returned": 17,
+        "null_ids": []
+      },
+      {
+        "invocation": 2,
+        "paragraph_ids": [
+          "SU-000769-P0062",
+          "SU-000769-P0063",
+          "SU-000769-P0064",
+          "SU-000769-P0065",
+          "SU-000769-P0066",
+          "SU-000769-P0067",
+          "SU-000769-P0068",
+          "SU-000781-P0020",
+          "SU-000781-P0026",
+          "SU-000781-P0032",
+          "SU-000781-P0033",
+          "SU-000782-P0021",
+          "SU-000789-P0007",
+          "SU-000793-P0013",
+          "SU-000793-P0014",
+          "SU-000793-P0015",
+          "SU-000793-P0016",
+          "SU-000793-P0017",
+          "SU-000793-P0018",
+          "SU-000796-P0040",
+          "SU-000796-P0041",
+          "SU-000796-P0042",
+          "SU-000796-P0043",
+          "SU-000796-P0044",
+          "SU-000796-P0045"
+        ],
+        "complete_paragraphs_returned": 25,
+        "null_ids": []
+      },
+      {
+        "invocation": 3,
+        "paragraph_ids": [
+          "SU-000789-P0001",
+          "SU-000789-P0002",
+          "SU-000789-P0003",
+          "SU-000789-P0004",
+          "SU-000789-P0005",
+          "SU-000789-P0006",
+          "SU-000789-P0008",
+          "SU-000789-P0009",
+          "SU-000797-P0024",
+          "SU-000800-P0032",
+          "SU-000800-P0042",
+          "SU-000772-P0034",
+          "SU-000772-P0038",
+          "SU-000772-P0039",
+          "SU-000772-P0040",
+          "SU-000772-P0058",
+          "SU-000771-P0058",
+          "SU-000780-P0073",
+          "SU-000776-P0002",
+          "SU-000776-P0006",
+          "SU-000776-P0011",
+          "SU-000776-P0012",
+          "SU-000776-P0013",
+          "SU-000776-P0014"
+        ],
+        "complete_paragraphs_returned": 23,
+        "null_ids": [
+          "SU-000772-P0058"
+        ]
+      },
+      {
+        "invocation": 4,
+        "paragraph_ids": [
+          "SU-000772-P0031",
+          "SU-000772-P0032",
+          "SU-000772-P0033",
+          "SU-000772-P0058",
+          "SU-000771-P0058",
+          "SU-000792-P0016",
+          "SU-000792-P0017",
+          "SU-000792-P0018",
+          "SU-000792-P0023",
+          "SU-000792-P0024",
+          "SU-000792-P0025",
+          "SU-000792-P0031",
+          "SU-000792-P0032",
+          "SU-000793-P0006",
+          "SU-000793-P0038",
+          "SU-000793-P0055",
+          "SU-000793-P0056",
+          "SU-000793-P0057",
+          "SU-000799-P0045",
+          "SU-000799-P0050",
+          "SU-000799-P0051",
+          "SU-000799-P0052",
+          "SU-000786-P0061",
+          "SU-000786-P0064",
+          "SU-000786-P0067",
+          "SU-000787-P0001",
+          "SU-000787-P0008",
+          "SU-000774-P0015",
+          "SU-000774-P0016",
+          "SU-000778-P0008",
+          "SU-000778-P0009",
+          "SU-000778-P0010"
+        ],
+        "complete_paragraphs_returned": 31,
+        "null_ids": [
+          "SU-000772-P0058"
+        ]
+      },
+      {
+        "invocation": 5,
+        "paragraph_ids": [
+          "SU-000781-P0017",
+          "SU-000781-P0018",
+          "SU-000781-P0019",
+          "SU-000781-P0021",
+          "SU-000781-P0022",
+          "SU-000781-P0023",
+          "SU-000781-P0024",
+          "SU-000781-P0025",
+          "SU-000781-P0027",
+          "SU-000781-P0028"
+        ],
+        "complete_paragraphs_returned": 10,
+        "null_ids": []
+      },
+      {
+        "invocation": 6,
+        "paragraph_ids": [
+          "SU-000793-P0039",
+          "SU-000793-P0040",
+          "SU-000793-P0041",
+          "SU-000793-P0042",
+          "SU-000793-P0043",
+          "SU-000793-P0044",
+          "SU-000793-P0045",
+          "SU-000793-P0046",
+          "SU-000793-P0047",
+          "SU-000793-P0048",
+          "SU-000793-P0049",
+          "SU-000793-P0050",
+          "SU-000793-P0051",
+          "SU-000793-P0052",
+          "SU-000793-P0053",
+          "SU-000793-P0054"
+        ],
+        "complete_paragraphs_returned": 16,
+        "null_ids": []
+      },
+      {
+        "invocation": 7,
+        "paragraph_ids": [
+          "SU-000787-P0002",
+          "SU-000774-P0013",
+          "SU-000774-P0014"
+        ],
+        "complete_paragraphs_returned": 3,
+        "null_ids": []
+      },
+      {
+        "invocation": 8,
+        "paragraph_ids": [
+          "SU-000800-P0033",
+          "SU-000800-P0034",
+          "SU-000800-P0035",
+          "SU-000800-P0036",
+          "SU-000800-P0037",
+          "SU-000800-P0038",
+          "SU-000800-P0039",
+          "SU-000800-P0040",
+          "SU-000800-P0041",
+          "SU-000800-P0043"
+        ],
+        "complete_paragraphs_returned": 10,
+        "null_ids": []
+      }
+    ]
+  },
+  "candidate_count": 10,
+  "candidate_manifest": [
+    {
+      "id": "B025-C01",
+      "title": "画中字句、声源与术名词界"
+    },
+    {
+      "id": "B025-C02",
+      "title": "“清风仙君”／“清水仙君”异文"
+    },
+    {
+      "id": "B025-C03",
+      "title": "族名的选择／遗弃反差"
+    },
+    {
+      "id": "B025-C04",
+      "title": "“奴印”与“奴符”的效力、判断层级"
+    },
+    {
+      "id": "B025-C05",
+      "title": "八段身体残件与第九处眼封"
+    },
+    {
+      "id": "B025-C06",
+      "title": "“焚仙火—炎—焱”的逐级呼喝"
+    },
+    {
+      "id": "B025-C07",
+      "title": "鼎中灵体与人形雾兽不可并类"
+    },
+    {
+      "id": "B025-C08",
+      "title": "“封仙印”／“碎仙印”的同物异称疑问"
+    },
+    {
+      "id": "B025-C09",
+      "title": "“让道”从个人呼喊到声浪"
+    },
+    {
+      "id": "B025-C10",
+      "title": "“道融天地”与“缩地成寸”的说法边界"
+    }
+  ],
+  "concrete_unresolved": [
+    "“清风仙君”与“清水仙君”在同一人物指向中的字形差异，其意图或是否讹误未定。",
+    "“封仙印”与“碎仙印”对同一方印的关系，是否修辞异称或原文字形问题未定；封仙印宽查询显示截断。",
+    "SU-000783-P0005的“仙剑大门”在情境中指向仙界大门，但是否文本异字未定。",
+    "画中最初讲道者的场内身份没有当场直呼姓名；后续关联不等于当时已揭示。",
+    "清水缺右眼与仅见右目的雾兽是否构成有意回声，未见明示共指。",
+    "“阴月有晴”的文化来源及其首见时未解部分未作查证或结论。",
+    "“道融天地”与“缩地成寸”对应关系有叙述支持，但正式别名关系未定；缩地成寸宽查询显示截断。",
+    "雾兽元神在各封印中的分配未细查；鼎灵与雾兽是否有更深关系未证。",
+    "SU-000789-P0007 contains a quoted “仙遗族！” without a speaker tag; the utterance source is unresolved."
+  ],
+  "output": {
+    "report_path": "./build/translation-preparation/tp3-cli-b020-check-b025-20261003/job-02/production.md",
+    "report_sha256": "394A601E9A0F9E141B686FB36DC9C2BD80C3DE4608F0A7526CE6E628454AE23D",
+    "report_status": "frozen experimental candidate screen; no approved or formally accepted labels",
+    "metadata_path": "./build/translation-preparation/tp3-cli-b020-check-b025-20261003/job-02/production.json",
+    "metadata_status": "frozen experimental record; JSON parsed and count/hash consistency checked after write"
+  },
+  "pre_freeze_source_recheck": [
+    "B025-C02 wording refined: the continuous SU-000781 sequence shifts from 清水 to 清风 during the same action; preserve the variant without deciding intent.",
+    "B025-C03 wording corrected: SU-000789-P0007 is a quoted “仙遗族！” with no speaker tag, not narration.",
+    "B025-C05 anchor corrected: the eight-piece count is SU-000771-P0058; SU-000772-P0058 returned null on both attempts.",
+    "B025-C10 wording corrected: SU-000774-P0015 has no explicit dialogue tag for “道融天地！”, so the report does not assign that utterance to a named speaker."
+  ]
+}

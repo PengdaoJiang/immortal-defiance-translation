@@ -1,0 +1,1077 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-915-1004.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence-summary",
+  "frozen_input": {
+    "frozen_at": "2026-08-30T19:23:45.0311931+08:00",
+    "authority_classes": [
+      "inventory-authoritative",
+      "producer",
+      "expected-order-authoritative",
+      "reopen-authoritative-producer"
+    ],
+    "dedup_key_definition": "(surface, first_anchor, source_scope_id)；四类原始权威候选账以首个权威记录保留，排除此前连续1–914与outside/drift各账共970个唯一键；本输出不参与prior集合。",
+    "global_order_definition": "既有连续ledger位置锁定不倒改；本次先按自然source-unit／文件内行序吸收冻结点前新落盘的V07-02、V08-11、V08-19 post-reopen候选，再接续此前expected-order未处置流，取满90。",
+    "position_accounting": {
+      "prior_continuous_ledger_rows": 914,
+      "prior_outside_scope_ledger_rows": 56,
+      "prior_unique_covered_candidate_keys_total": 970,
+      "this_continuous_positions": "915-1004",
+      "numbering_explanation": "自然重开候选回填较早source unit，但旧ledger和连续处置序号已锁定；本组接续占915-1004，真实输入快照与行序由本summary保存。"
+    },
+    "authority_scan": {
+      "file_count": 103,
+      "class_file_counts": {
+        "expected-order-authoritative": 51,
+        "inventory-authoritative": 11,
+        "producer": 31,
+        "reopen-authoritative-producer": 10
+      },
+      "class_raw_row_counts": {
+        "expected-order-authoritative": 871,
+        "inventory-authoritative": 127,
+        "producer": 128,
+        "reopen-authoritative-producer": 128
+      },
+      "raw_rows": 1254,
+      "unique_candidate_keys": 1253,
+      "duplicate_raw_rows_after_key_dedup": 1,
+      "duplicate_keys": [
+        {
+          "candidate_key": "地帅|SU-000573-P0045|SU-000573",
+          "locations": [
+            "m2-n0-post-candidates-producer-431-450.jsonl:10",
+            "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V06-10.jsonl:20"
+          ]
+        }
+      ],
+      "manifest_sha256": "b0dfab0ff8881ff9c4380e9a24b2e02d6f4d1703edbb66045045359a1c74a883",
+      "covered_unique_keys_before_this_ledger": 970,
+      "unhandled_unique_keys_before_freeze": 283,
+      "frozen_rows": 90,
+      "remaining_unhandled_unique_keys_after_this_ledger": 193
+    },
+    "freeze_drift_note": {
+      "handling": "冻结点后的新权威候选账不改变本轮90项母集，逐文件递延到下一次全池重扫。",
+      "post_freeze_files_deferred_to_next_snapshot": [
+        {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-06.jsonl",
+          "authority_class": "reopen-authoritative-producer",
+          "raw_rows": 11,
+          "sha256": "65b76e4649e15c8e4e86bd6b217014b1af536c7e519bda5f4c75993d32ae6317",
+          "mtime": "2026-08-30T19:27:12.548510+08:00"
+        },
+        {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-08.jsonl",
+          "authority_class": "reopen-authoritative-producer",
+          "raw_rows": 13,
+          "sha256": "617fe0422f8a36054dbad94ecebe3f570f249e6264c48cc15dbfabee9dfe4721",
+          "mtime": "2026-08-30T19:28:39.012511+08:00"
+        },
+        {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl",
+          "authority_class": "reopen-authoritative-producer",
+          "raw_rows": 19,
+          "sha256": "e6da7bd2b6eb42818e7e88c8f7737f70e9f09e90b127892369d56bbfcce0ec15",
+          "mtime": "2026-08-30T19:39:27.698606+08:00"
+        }
+      ]
+    },
+    "contributing_input_files": [
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-02.jsonl",
+        "raw_rows": 2,
+        "frozen_input_lines": [
+          1,
+          2
+        ],
+        "frozen_rows": 2,
+        "carried_forward_rows": 0,
+        "sha256": "b70595ef682127b7e9323513df4d81234166b8b614d0a8a50f9e03cbf239da1e",
+        "mtime": "2026-08-30T19:08:11.141432+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "raw_rows": 10,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "frozen_rows": 10,
+        "carried_forward_rows": 0,
+        "sha256": "0a852954e607635f77c743b5a43347979f6686e893be2a3531f2570b797ce97d",
+        "mtime": "2026-08-30T19:10:35.892789+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-19.jsonl",
+        "raw_rows": 6,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "frozen_rows": 6,
+        "carried_forward_rows": 0,
+        "sha256": "622b308d9f34dedc0c13baf57be27709b8243003353c5252069a65d488663826",
+        "mtime": "2026-08-30T19:16:04.172898+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "raw_rows": 30,
+        "frozen_input_lines": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "frozen_rows": 16,
+        "carried_forward_rows": 14,
+        "sha256": "cc6d695bb7aa155b0bc48828304437c5b7480d27f5ccc97bd8e2931a79ad2416",
+        "mtime": "2026-08-30T14:48:09.812549+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "raw_rows": 15,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "frozen_rows": 15,
+        "carried_forward_rows": 0,
+        "sha256": "2adaecbbb2c60210bf2ba6d6ca3eb8025536d99980a73bc6d88d4aa6d3c683d4",
+        "mtime": "2026-08-30T14:54:43.627873+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "raw_rows": 20,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "frozen_rows": 20,
+        "carried_forward_rows": 0,
+        "sha256": "0396a57fd6c5c7eced423d1466291c0d2b2ff1946ec20a0825241021e36280f2",
+        "mtime": "2026-08-30T15:08:30.692170+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "raw_rows": 22,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "frozen_rows": 21,
+        "carried_forward_rows": 1,
+        "sha256": "01baf72b75009e3c27816022d82c9bdcd63e53895107fd230f31c1e13cd6c8b7",
+        "mtime": "2026-08-30T15:19:21.296043+08:00"
+      }
+    ],
+    "frozen_row_locations": [
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-02.jsonl",
+        "input_line": 1
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-02.jsonl",
+        "input_line": 2
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "input_line": 1
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "input_line": 2
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "input_line": 3
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "input_line": 4
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "input_line": 5
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "input_line": 6
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "input_line": 7
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "input_line": 8
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "input_line": 9
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "input_line": 10
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-19.jsonl",
+        "input_line": 1
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-19.jsonl",
+        "input_line": 2
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-19.jsonl",
+        "input_line": 3
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-19.jsonl",
+        "input_line": 4
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-19.jsonl",
+        "input_line": 5
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-19.jsonl",
+        "input_line": 6
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 15
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 16
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 17
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 18
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 19
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 20
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 21
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 22
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 23
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 24
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 25
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 26
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 27
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 28
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 29
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-977-986.jsonl",
+        "input_line": 30
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 1
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 2
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 3
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 4
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 5
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 6
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 7
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 8
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 9
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 10
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 11
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 12
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 13
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 14
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-987-996.jsonl",
+        "input_line": 15
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 1
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 2
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 3
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 4
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 5
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 6
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 7
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 8
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 9
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 10
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 11
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 12
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 13
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 14
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 15
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 16
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 17
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 18
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 19
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-997-1006.jsonl",
+        "input_line": 20
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 1
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 2
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 3
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 4
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 5
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 6
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 7
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 8
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 9
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 10
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 11
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 12
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 13
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 14
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 15
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 16
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 17
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 18
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 19
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 20
+      },
+      {
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1007-1016.jsonl",
+        "input_line": 21
+      }
+    ]
+  },
+  "live_authority_pool_at_summary_time": {
+    "scanned_at": "2026-08-30T19:39:32.463717+08:00",
+    "file_count": 106,
+    "raw_rows": 1297,
+    "unique_candidate_keys": 1290,
+    "covered_unique_keys_after_this_ledger": 1060,
+    "remaining_unhandled_unique_keys": 230,
+    "note": "这是终检时动态全池快照；晚于frozen_at的账只影响下一组remaining，不倒灌本轮母集。"
+  },
+  "review_method": "全程只用中文critical内证：逐项核候选首锚、完整中文source unit、正式items/forms与全部更早候选／disposition关系；未使用英语版本、英语来源或英语候选。",
+  "runtime_batch_scope_policy": {
+    "set_definition": "实际导入recall_specs.py后合并early/middle/late extension所得runtime BATCH_SCOPES；按final_first_anchor所属scope判断，source_scope_id只表示发现／记录位置。",
+    "runtime_batch_count": 101,
+    "runtime_scope_entry_count": 1172,
+    "runtime_unique_scope_count": 1172,
+    "runtime_source_unit_scope_count": 1163,
+    "runtime_non_source_scope_count": 9,
+    "rows_inside_runtime_scope_count": 74,
+    "rows_outside_runtime_scope_count": 16,
+    "policy_explanation": "new-item扩大canonical owner分母，form-of-new-item依赖未正式分配ID的candidate owner，二者requires_batch_reopen=true；existing-form不扩大owner分母，记false。只有requires=true且真实首锚不在runtime并集时，才列入新增自然重开批。"
+  },
+  "disposition_distribution": {
+    "existing-form": 8,
+    "form-of-new-item": 10,
+    "new-item": 72
+  },
+  "final_kind_distribution": {
+    "ability": 4,
+    "alias": 1,
+    "allusion": 1,
+    "artifact": 13,
+    "cultural-concept": 5,
+    "epithet": 1,
+    "formation": 3,
+    "institution": 5,
+    "organization": 1,
+    "other": 2,
+    "person-name": 11,
+    "place": 13,
+    "realm": 5,
+    "species": 2,
+    "technique": 12,
+    "time-expression": 1,
+    "title": 10
+  },
+  "review_batch_distribution_all_rows": {
+    "M2-N0-V01-01": 5,
+    "M2-N0-V01-02": 2,
+    "M2-N0-V01-03": 11,
+    "M2-N0-V02-01": 1,
+    "M2-N0-V02-02": 2,
+    "M2-N0-V02-03": 22,
+    "M2-N0-V03-01": 1,
+    "M2-N0-V03-02": 15,
+    "M2-N0-V06-08": 2,
+    "M2-N0-V08-10": 1,
+    "M2-N0-V08-11": 9,
+    "M2-N0-V08-19": 6,
+    "M2-N0-V11-10": 13
+  },
+  "requires_batch_reopen_row_count": 82,
+  "requires_batch_reopen_distribution": {
+    "M2-N0-V01-01": 2,
+    "M2-N0-V01-02": 2,
+    "M2-N0-V01-03": 11,
+    "M2-N0-V02-01": 1,
+    "M2-N0-V02-02": 2,
+    "M2-N0-V02-03": 22,
+    "M2-N0-V03-01": 1,
+    "M2-N0-V03-02": 11,
+    "M2-N0-V06-08": 2,
+    "M2-N0-V08-10": 1,
+    "M2-N0-V08-11": 9,
+    "M2-N0-V08-19": 6,
+    "M2-N0-V11-10": 12
+  },
+  "existing_runtime_batch_reintegration_row_count": 66,
+  "existing_runtime_batch_reintegration": [
+    {
+      "review_batch_id": "M2-N0-V01-01",
+      "row_count": 2,
+      "candidate_keys": [
+        "风眼|SU-000009-P0016|SU-000028",
+        "恒岳派大殿|SU-000009-P0025|SU-000034"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V01-02",
+      "row_count": 2,
+      "candidate_keys": [
+        "凝气第一层|SU-000019-P0004|SU-000025",
+        "新人王|SU-000021-P0007|SU-000034"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V01-03",
+      "row_count": 11,
+      "candidate_keys": [
+        "赵富贵|SU-000026-P0010|SU-000026",
+        "吸力风眼|SU-000028-P0003|SU-000028",
+        "凝气期第二层|SU-000030-P0021|SU-000030",
+        "记名弟子跻身大赛|SU-000030-P0011|SU-000030",
+        "记名弟子大比|SU-000034-P0007|SU-000034",
+        "下阶玉符|SU-000032-P0020|SU-000032",
+        "双月环|SU-000034-P0003|SU-000034",
+        "恒岳派后山|SU-000035-P0016|SU-000035",
+        "孙浩|SU-000036-P0028|SU-000036",
+        "尺璧寸阴|SU-000036-P0002|SU-000036",
+        "凝气期第三层|SU-000030-P0007|SU-000036"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V02-01",
+      "row_count": 1,
+      "candidate_keys": [
+        "域外之战|SU-000064-P0005|SU-000064"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V02-02",
+      "row_count": 2,
+      "candidate_keys": [
+        "飞天罗刹|SU-000080-P0027|SU-000080",
+        "道境|SU-000076-P0087|SU-000076"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V02-03",
+      "row_count": 22,
+      "candidate_keys": [
+        "深蓝色玉简|SU-000081-P0038|SU-000081",
+        "淡青色玉简|SU-000081-P0038|SU-000081",
+        "紫大人|SU-000081-P0047|SU-000081",
+        "神识体|SU-000081-P0049|SU-000081",
+        "林奕|SU-000083-P0032|SU-000083",
+        "陈研|SU-000083-P0023|SU-000083",
+        "三级修真国监察使|SU-000083-P0032|SU-000083",
+        "丹火|SU-000085-P0028|SU-000085",
+        "寒火|SU-000086-P0003|SU-000086",
+        "杜尘|SU-000086-P0030|SU-000086",
+        "域外资格赛|SU-000086-P0049|SU-000086",
+        "启明|SU-000087-P0054|SU-000087",
+        "天算之术|SU-000087-P0056|SU-000087",
+        "王涛|SU-000088-P0030|SU-000088",
+        "古涅国|SU-000090-P0016|SU-000090",
+        "灵巧宗|SU-000090-P0016|SU-000090",
+        "魂旗|SU-000090-P0028|SU-000090",
+        "周权|SU-000090-P0055|SU-000090",
+        "域外大战|SU-000091-P0017|SU-000091",
+        "空间裂痕|SU-000091-P0016|SU-000091",
+        "天算之法|SU-000091-P0026|SU-000091",
+        "青色米粒|SU-000092-P0021|SU-000092"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V03-01",
+      "row_count": 1,
+      "candidate_keys": [
+        "百兽灵炉|SU-000131-P0020|SU-000131"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V03-02",
+      "row_count": 11,
+      "candidate_keys": [
+        "内海使者|SU-000138-P0007|SU-000138",
+        "解东来|SU-000139-P0009|SU-000139",
+        "幻婴境界|SU-000139-P0016|SU-000139",
+        "斗邪派掌教之令|SU-000140-P0006|SU-000140",
+        "剑丸|SU-000140-P0020|SU-000140",
+        "五行搭配之法|SU-000141-P0030|SU-000141",
+        "化海期|SU-000143-P0028|SU-000143",
+        "海威|SU-000143-P0041|SU-000143",
+        "邹斌|SU-000144-P0044|SU-000144",
+        "天茂国|SU-000145-P0001|SU-000145",
+        "田茂国|SU-000145-P0002|SU-000145"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V06-08",
+      "row_count": 2,
+      "candidate_keys": [
+        "黄泉一指|SU-000548-P0105|SU-000665",
+        "一指黄泉|SU-000548-P0103|SU-000665"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V11-10",
+      "row_count": 12,
+      "candidate_keys": [
+        "五行土灵体|SU-001721-P0006|SU-001720",
+        "五行火阵|SU-001721-P0015|SU-001721",
+        "火之大成本源|SU-001721-P0043|SU-001721",
+        "万炎之主|SU-001721-P0043|SU-001721",
+        "五行全灵|SU-001721-P0045|SU-001721",
+        "先祖战甲|SU-001721-P0047|SU-001721",
+        "五仙水将|SU-001722-P0012|SU-001722",
+        "水将|SU-001722-P0012|SU-001722",
+        "五行水阵|SU-001721-P0048|SU-001722",
+        "铠甲之道|SU-001722-P0052|SU-001722",
+        "乾坤一滴|SU-001723#heading|SU-001723",
+        "道仙双修|SU-001723-P0051|SU-001723"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由既有自然批吸收，不创建额外批。"
+    }
+  ],
+  "requires_new_natural_batch_reopen_row_count": 16,
+  "requires_new_natural_batch_reopen_batch_count": 3,
+  "requires_new_natural_batch_reopen": [
+    {
+      "review_batch_id": "M2-N0-V08-10",
+      "row_count": 1,
+      "candidate_keys": [
+        "花仙|SU-000991#heading|SU-000996"
+      ],
+      "reconciliation": {
+        "producer_reopen_ledger_path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V08-10.jsonl",
+        "producer_reopen_ledger_exists": false,
+        "producer_reopen_ledger_sha256": "",
+        "post_candidate_ledger_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-10.jsonl",
+        "post_candidate_ledger_exists": false,
+        "post_candidate_ledger_sha256": "",
+        "status": "仍是动态自然重开待办；缺失账须由正式reopen流程补齐。"
+      },
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；此处逐键列明权威增量并与自然重开账对账。"
+    },
+    {
+      "review_batch_id": "M2-N0-V08-11",
+      "row_count": 9,
+      "candidate_keys": [
+        "仙术空裂|SU-000995-P0021|SU-000995",
+        "花妃|SU-000996#heading|SU-000996",
+        "九龙阵法|SU-000998-P0026|SU-000998",
+        "剑爆|SU-000999-P0041|SU-000999",
+        "散魔塔|SU-001002-P0006|SU-001002",
+        "魔尊屠念|SU-001002-P0053|SU-001002",
+        "五行水散魔首仆|SU-001002-P0063|SU-001002",
+        "沙爆|SU-001003-P0016|SU-001003",
+        "大漠孤烟图|SU-001004-P0031|SU-001004"
+      ],
+      "reconciliation": {
+        "producer_reopen_ledger_path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "producer_reopen_ledger_exists": true,
+        "producer_reopen_ledger_sha256": "85c5eb211f1986ec3283a9b055cf0da94685e0c93f7a3174c29a31fae8972d57",
+        "post_candidate_ledger_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-11.jsonl",
+        "post_candidate_ledger_exists": true,
+        "post_candidate_ledger_sha256": "0a852954e607635f77c743b5a43347979f6686e893be2a3531f2570b797ce97d",
+        "status": "自然批producer重开账及其post-candidate账均已落盘；本组完成这些candidate的文学处置，正式producer应按candidate key吸收，禁止重复造批或伪造NOM ID。"
+      },
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；此处逐键列明权威增量并与自然重开账对账。"
+    },
+    {
+      "review_batch_id": "M2-N0-V08-19",
+      "row_count": 6,
+      "candidate_keys": [
+        "劫动之口|SU-001094-P0019|SU-001094",
+        "曾水山|SU-001097-P0003|SU-001097",
+        "流云城|SU-001097-P0001|SU-001097",
+        "吉|SU-001098-P0041|SU-001098",
+        "青木印|SU-001099-P0012|SU-001099",
+        "锁山|SU-001100-P0028|SU-001100"
+      ],
+      "reconciliation": {
+        "producer_reopen_ledger_path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V08-19.jsonl",
+        "producer_reopen_ledger_exists": true,
+        "producer_reopen_ledger_sha256": "03d071ee0bd46b09ff86ed93217285e5e711bd5f0a3fe763e1118691b4bced07",
+        "post_candidate_ledger_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-19.jsonl",
+        "post_candidate_ledger_exists": true,
+        "post_candidate_ledger_sha256": "622b308d9f34dedc0c13baf57be27709b8243003353c5252069a65d488663826",
+        "status": "自然批producer重开账及其post-candidate账均已落盘；本组完成这些candidate的文学处置，正式producer应按candidate key吸收，禁止重复造批或伪造NOM ID。"
+      },
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；此处逐键列明权威增量并与自然重开账对账。"
+    }
+  ],
+  "outside_runtime_but_no_new_batch": [],
+  "target_relations": [
+    {
+      "target": "candidate:一指黄泉|SU-000548-P0103|SU-000665",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "黄泉一指"
+      ]
+    },
+    {
+      "target": "candidate:五仙水将|SU-001722-P0012|SU-001722",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "水将"
+      ]
+    },
+    {
+      "target": "candidate:吉|SU-001098-P0041|SU-001114",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "吉"
+      ]
+    },
+    {
+      "target": "candidate:域外之战|SU-000064-P0005|SU-000064",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "域外大战"
+      ]
+    },
+    {
+      "target": "candidate:大漠孤烟图|SU-001004-P0031|SU-001008",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "大漠孤烟图"
+      ]
+    },
+    {
+      "target": "candidate:天算之术|SU-000087-P0056|SU-000087",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "天算之法"
+      ]
+    },
+    {
+      "target": "candidate:天茂国|SU-000145-P0001|SU-000145",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "田茂国"
+      ]
+    },
+    {
+      "target": "candidate:记名弟子跻身大赛|SU-000030-P0011|SU-000030",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "记名弟子大比"
+      ]
+    },
+    {
+      "target": "candidate:陈妍|SU-000099-P0011|SU-000099",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "陈研"
+      ]
+    },
+    {
+      "target": "candidate:风眼|SU-000009-P0016|SU-000028",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "吸力风眼"
+      ]
+    },
+    {
+      "target": "item:NOM-000082",
+      "row_count": 2,
+      "candidate_surfaces": [
+        "道虚",
+        "道虚师叔"
+      ]
+    },
+    {
+      "target": "item:NOM-000091",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "神秘珠子"
+      ]
+    },
+    {
+      "target": "item:NOM-000264",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "斗龙之阵"
+      ]
+    },
+    {
+      "target": "item:NOM-000279",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "雾化海"
+      ]
+    },
+    {
+      "target": "item:NOM-001772",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "水灵之身"
+      ]
+    },
+    {
+      "target": "item:NOM-001835",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "万魔百日追杀令"
+      ]
+    },
+    {
+      "target": "item:NOM-001837",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "七梅之城"
+      ]
+    }
+  ],
+  "anchor_corrections": [],
+  "documented_literal_boundary_exceptions": [
+    {
+      "surface": "一指黄泉",
+      "earlier_literal": "SU-000485-P0061",
+      "accepted_first_anchor": "SU-000548-P0103",
+      "reason": "更早是‘这一指黄泉’对刚才一指的指示性描写；P0103才首次作为独立喝名发动，命名词界在此闭合。"
+    },
+    {
+      "surface": "花仙",
+      "earlier_literal": "SU-000125-P0044",
+      "accepted_first_anchor": "SU-000991#heading",
+      "reason": "更早只在‘莲花仙子’长词内部；题名才首次独立落物种名。"
+    },
+    {
+      "surface": "吉",
+      "earlier_literal": "SU-000066-P0025",
+      "accepted_first_anchor": "SU-001098-P0041",
+      "reason": "更早是吉少、吉祥等姓名或普通词内部单字；P0041才以‘名为吉’命名太古灵物。"
+    },
+    {
+      "surface": "水将",
+      "earlier_literal": "SU-001379-P0005",
+      "accepted_first_anchor": "SU-001722-P0012",
+      "reason": "更早是‘洪水’与助动词‘将’的跨词邻接；P0012才由五仙水将建立可独立短称。"
+    }
+  ],
+  "literary_boundary_notes": [
+    "一指黄泉是较早直接喝名，黄泉一指是同次施展的倒装回称；二者共用尚未正式入项的黄泉指机制。本组以一指黄泉代表唯一candidate owner，但正式producer须据SU-000485-P0054把黄泉指定为主表层，三形不得拆成三个ID。",
+    "花妃是含烟作为八妃之一的个体尊号；花仙是多花灵融合酝化的物种，二者虽落在同一残存形态上，语义层级不可互吞。",
+    "五行火阵、五行水阵是NOM-001294五行阵内各具九变／守将机制的关卡；五行土灵体是大地阵灵未来成长状态，均不被上位阵名抹平。",
+    "五仙水将是阵中守将的稳定称号，水将只作其短形；水灵之身则是NOM-001772五行水灵身份的身体化回指，三个层级分别处置。",
+    "凝气第一层、凝气期第二层、凝气期第三层像既有凝气十四层及筑基初中后期一样具有独立门槛和能力差异，不用上位NOM-000053吞并。",
+    "深蓝色玉简与淡青色玉简在尸阴宗魂魄控制等级中分属师祖与长老，权限层级不同于NOM-000159青色玉简，分别建项。",
+    "陈研／陈妍由同宗、两名元婴、一男一女、固定搭档陈欢和行动承接闭合为一人；正式owner须采用更早SU-000083-P0023首锚。",
+    "域外之战／域外大战、天算之术／天算之法、天茂国／田茂国均由制度、施法或地理链锁为同一owner，不能因一字替换重复立项。"
+  ],
+  "reopen_policy": "new-item扩大canonical owner分母，form-of-new-item依赖未正式分配ID的candidate owner，二者requires_batch_reopen=true；existing-form不扩大owner分母，记false。",
+  "qa": {
+    "authority_scan_file_count": 103,
+    "authority_scan_raw_rows": 1254,
+    "authority_scan_unique_candidate_keys": 1253,
+    "prior_covered_unique_keys": 970,
+    "frozen_jsonl_rows": 90,
+    "expected_rows": 90,
+    "unique_candidate_keys": 90,
+    "input_file_and_line_order_preserved": true,
+    "original_candidate_fields_preserved": true,
+    "no_overlap_with_prior_ledgers": true,
+    "target_item_ids_exist": true,
+    "target_candidate_keys_resolve_to_new_item": true,
+    "final_anchors_resolve_in_corpus_and_contain_surface": true,
+    "all_evidence_anchors_resolve_in_corpus": true,
+    "literal_first_or_documented_boundary_exception": true,
+    "review_batch_ids_match_n0_inventory_coverage": true,
+    "runtime_scope_flags_match_imported_union": true,
+    "lf_only": true,
+    "utf8_bom": false,
+    "terminal_lf": true,
+    "forbidden_stub_count": 0,
+    "english_material_used": false,
+    "new_nom_ids_created": false,
+    "remaining_unhandled_unique_keys_after_frozen_snapshot": 193,
+    "remaining_unhandled_unique_keys_in_live_pool": 230
+  },
+  "artifact_sha256": "3d4e62ca6f030de46fdecb608474f393f6d9caca70ced40fc375a2fe813139bc"
+}

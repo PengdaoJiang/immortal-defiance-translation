@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "artifact": "Job-local independent mechanical verification of DV candidate-delivery-v7",
+  "status": "frozen verification artifacts; not a receipt or acceptance",
+  "verifier_task": {
+    "task_id": "01a129cb-1201-7b01-b93a-e9a52b15dfe0",
+    "identity_source": "this job stdout.jsonl first thread.started record",
+    "path": "build/cli-construction/m3-separated-chinese-english-materialization-20261011-ed/job-01/stdout.jsonl",
+    "line": 1,
+    "role": "mechanical verification only; not literary P/C/A"
+  },
+  "subject": {
+    "path": "build/cli-construction/m3-current-adjudications-consolidation-20261011-dv/job-01/candidate-delivery-v7",
+    "handoff_sha256": "27DDCEE58CCDD93AC6FD94D23611F4D8132A7CEEB9467ACA0C1685403480AAE6",
+    "delivery_sha256": "495EEA3FC78515C3DF6DC46C7F25F2A40F8949DBD6ED81831FC0AC13C4183395",
+    "input_locks_sha256": "4D9268B498C650E7D46BC47B833D3D913E1D9BCFCE51D9DDD2281F51B201FF34",
+    "mechanical_checks_sha256": "FC9780F7C943348F55286E1CE182BF1DFC658808AC1BB303D7E56FA7C9F336C0",
+    "input_count": 104,
+    "output_count": 138,
+    "base_DM_handoff_sha256": "FC500E455936ECE47A3BF06311224333E42E1AAB41B15308B21C21417818155A",
+    "base_DO_handoff_sha256": "A40ECED57E3A00F0394A50B03F2D709FAACF0F7CF7BFF1508C8E03EFA2826C29",
+    "base_DO_verification_sha256": "CACABEF1EDFE46D0DADFBF39CB127B3C626831DAAA970CC4F73D4F86EB318807",
+    "reproduction_script_source_sha256": "7637DED6CF7E805CFF6B0DA9147E4D5C02DFCD5217B4271871BAD8AB2DF29274"
+  },
+  "isolated_replay": {
+    "path": "build/cli-construction/m3-separated-chinese-english-materialization-20261011-ed/job-01/candidate-delivery-independent02",
+    "command": "python -B .\\reproduce_candidate.py --label independent02",
+    "handoff_sha256": "D69E61239C79C7F43C79E1A128E3EC073CC57ECCE07B637561F5551F21E014D9",
+    "delivery_sha256": "1583584E357CE860AD3DF117D350B71E6BEC1408067F74279194D807E4F61F9A",
+    "input_locks_sha256": "EE314C4C8B63ADDE15BB6EB5A64662D86290B13857E40D0E558A8C8646DD9A3C",
+    "mechanical_checks_sha256": "20B97937196E840F906265CFD3CE78C9E1C793F430E388124245666AE659FD11",
+    "input_count": 104,
+    "output_count": 138,
+    "validated_output_locks": 138,
+    "checks_passed": 29,
+    "checks_failed": 0
+  },
+  "adapter": {
+    "local_reproduce_candidate_sha256": "472DBB0D5F4709D46FD7EC40876D80639E029C914AB79FE0833D284C99CD0BAD",
+    "dm_prepare_adapter_sha256": "31BCCF86800EFDD7737EF381199410FBDF53FB9C8DF546BAFCB6ED66E7507FA7",
+    "assemble_v_projection_sha256": "B23D9FA45ED3480DCA129C93824E726D6EF714F57E4E11C991FF8470337BB174",
+    "diff_report": "adapter-diff.md"
+  },
+  "outputs": [
+    {
+      "path": "verification.md",
+      "bytes": 7819,
+      "sha256": "8A5ED96167D302E4608FBFAEE29AD024D49AD72D6CC5C78529F63ECDD5101467"
+    },
+    {
+      "path": "verification-checks.json",
+      "bytes": 6052,
+      "sha256": "2449DAB86623B33EB925633D77266BD87E2F9957C980D3D78D273C3B125B8C38"
+    },
+    {
+      "path": "adapter-diff.md",
+      "bytes": 3811,
+      "sha256": "BDE00F733CD2C35691C1387715227484A4066AEFB4E18BC6829E3AABCE0F0B3B"
+    },
+    {
+      "path": "reproduce_candidate.py",
+      "bytes": 88181,
+      "sha256": "472DBB0D5F4709D46FD7EC40876D80639E029C914AB79FE0833D284C99CD0BAD"
+    },
+    {
+      "path": "assemble_v_projection.py",
+      "bytes": 61458,
+      "sha256": "B23D9FA45ED3480DCA129C93824E726D6EF714F57E4E11C991FF8470337BB174"
+    },
+    {
+      "path": "candidate-delivery-independent02/handoff-locks.json",
+      "bytes": 29515,
+      "sha256": "D69E61239C79C7F43C79E1A128E3EC073CC57ECCE07B637561F5551F21E014D9"
+    },
+    {
+      "path": "candidate-delivery-independent02/delivery.md",
+      "bytes": 4861,
+      "sha256": "1583584E357CE860AD3DF117D350B71E6BEC1408067F74279194D807E4F61F9A"
+    },
+    {
+      "path": "candidate-delivery-independent02/input-locks.json",
+      "bytes": 29730,
+      "sha256": "EE314C4C8B63ADDE15BB6EB5A64662D86290B13857E40D0E558A8C8646DD9A3C"
+    },
+    {
+      "path": "candidate-delivery-independent02/mechanical-checks.json",
+      "bytes": 2315,
+      "sha256": "20B97937196E840F906265CFD3CE78C9E1C793F430E388124245666AE659FD11"
+    }
+  ],
+  "self_hash_policy": "This lock does not include its own digest. It is frozen after every listed output was measured.",
+  "nonclaims": [
+    "No 3318-active-object full M3 table assembly or complete actual-use QA is claimed.",
+    "No literary P/C/A, formal receipt, source-version acceptance, official merge, or M3 acceptance is claimed.",
+    "No M4/TP5, pilot translation, full translation, publication, upload, push, or remote write was performed."
+  ]
+}

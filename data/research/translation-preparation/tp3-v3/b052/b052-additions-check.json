@@ -1,0 +1,408 @@
+{
+  "batch": "B052",
+  "phase": "bounded_informed_additions_check",
+  "status": "两项有界补核完成并冻结；均为实验候选，待主任务最终取舍",
+  "frozen_utc": "2026-10-03T04:27:42.551523+00:00",
+  "identity": {
+    "task_id": "01a0fffd-3b3c-7180-b917-a1e49b96873b",
+    "basis": {
+      "path": "./build/translation-preparation/tp3-cli-b052-additions-astra-20261003/job-01/stdout.jsonl",
+      "line": 1,
+      "event": {
+        "type": "thread.started",
+        "thread_id": "01a0fffd-3b3c-7180-b917-a1e49b96873b"
+      }
+    },
+    "proposer_task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+    "different_from_proposer": true,
+    "model_requested": "gpt-6-astra",
+    "effort_requested": "xhigh",
+    "model_basis": "本job request.json的requested_model/requested_effort及任务指令；非服务端证明",
+    "request_task_id_when_read": null,
+    "identity_note": "request.task_id当时为null；身份只据首个thread.started，不使用owner或继承环境ID",
+    "started_at_from_request": "2026-10-03T04:19:40.862312+00:00"
+  },
+  "scope": {
+    "included": [
+      "B052-N01",
+      "B052-N02"
+    ],
+    "excluded": [
+      "九项原候选的正文核查",
+      "根统合或其他批答案",
+      "TP5",
+      "正式M0—M7",
+      "译文或英文命名",
+      "种属史、隐逸全史及作者意图研究"
+    ],
+    "mode": "知情有界异人补核；不是盲查、全批复核或全书完整性声明",
+    "writes": [
+      "additions-check.md",
+      "additions-check.json"
+    ],
+    "final_disposition_owner": "现有主任务；本任务仅给建议，不执行统合"
+  },
+  "input_bindings": {
+    "reviewed_md": {
+      "path": "./docs/research/translation-preparation/tp3-b052-check.md",
+      "sha256": "81CE18B6DCCDF62F5BE9E019397F462D4F750D04AEF7A0DB8CFBDFAEF89F73CB",
+      "matched_expected": true
+    },
+    "reviewed_json": {
+      "path": "./build/translation-preparation/tp3-v3/b052-check.json",
+      "sha256": "7CC83BC3C6EDE1B504772D46A20401631CCC7779C3D12CB8DA6DE2751BA38240",
+      "matched_expected": true
+    },
+    "snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "matched_expected": true
+    },
+    "registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "matched_expected": true
+    },
+    "scope_v3": {
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "matched_expected": true
+    },
+    "agents": {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "matched_expected": true
+    },
+    "execution_adjustment": {
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52",
+      "matched_expected": true
+    },
+    "criteria_v3": {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+      "matched_expected": true
+    },
+    "reading_instructions_v3": {
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+      "matched_expected": true
+    },
+    "reader": {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "matched_expected": true
+    }
+  },
+  "prompt_sha256": "EE2BF85EF96F29A59AC135F00581181495B752264D5C2633C2AED8C66F83073E",
+  "reception": {
+    "reviewed_hash_order": [
+      "先串行核reviewed_md",
+      "再串行核reviewed_json",
+      "一致后显示N01—N02正文及必要元数据"
+    ],
+    "proposer_identity_binding": "受审JSON identity.task_id等于所指定提议者",
+    "prior_exposure": "任务指令已给两项问题摘要；随后先读受审新增，再独立核读源证；未制作或声称盲稿",
+    "incidental_exposure": "定位新增标题的rg结果意外显示C01—C09的标题；未展示其正文、未重核九项，不声称从未接触其任何信息",
+    "other_answers_read": false,
+    "rules_truncation": "首轮execution-adjustment显示曾截断；后续完整显示第81行至文件末，最新职责、模型和接收收轻三节已完整读到。该截断不涉及中文证据。",
+    "quoted_version_rechecked_before_freeze": true
+  },
+  "reading": {
+    "reader_path": "./scripts/research/translation-preparation/source_read.py",
+    "python": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "corpus_calls": [
+      {
+        "operation": "--window 1633 1633",
+        "first": "SU-001633-P0001",
+        "last": "SU-001633-P0047",
+        "paragraph_count": 47,
+        "characters": 3092,
+        "display": "完整公开显示并实际阅读",
+        "truncated": false,
+        "purpose": "N01连续缠身、受慑及松开，与充分前文"
+      },
+      {
+        "operation": "--window 1637 1637",
+        "first": "SU-001637-P0001",
+        "last": "SU-001637-P0053",
+        "paragraph_count": 53,
+        "characters": 3181,
+        "display": "完整公开显示并实际阅读",
+        "truncated": false,
+        "purpose": "N02声源、诗化句群及守边决定，与充分前后文"
+      }
+    ],
+    "no_missing_evidence_in_claimed_ranges": true,
+    "public_record_location": "本job宿主stdout.jsonl的工具调用及结果；不修改、不复制整份日志",
+    "mechanical_read_not_counted_as_literary_reading": "冻结前只读SQLite与快照逐锚核字；不计作再次实读或补齐未读原文"
+  },
+  "external_chinese_source": {
+    "title": "陶渊明《饮酒二十首》其五",
+    "url": "https://zh.wikisource.org/zh-hans/%E9%A3%B2%E9%85%92%E4%BA%8C%E5%8D%81%E9%A6%96",
+    "access_date": "2026-10-03",
+    "method": "直接open上游已列URL，不搜索小说或译文",
+    "displayed": "页面公开显示；实际用于判断并阅读署作者L136—139及其五L182—190",
+    "exact_excerpt": "采菊东篱下，悠然见南山。\n山气日夕佳，飞鸟相与还。",
+    "excerpt_lines": "L188—189",
+    "source_kind": "中文古典原诗转录",
+    "boundaries": "原诗句子为来源事实；与小说的对应为本次文本推断；不证明作者借用",
+    "external_quote_self_check": "本人将所录两行逐字对回已显示网页L188—189；非自动抓取比对，非另一任务核验"
+  },
+  "recommendations": [
+    {
+      "addition_id": "B052-N01",
+      "recommendation": "保留，限当地按锚短注",
+      "merge_text": "SU-001633-P0035—0047：P35称白虎之灵，P36、P38、P41连写缠身；P43目视虎灵，P44“那缠绕其身的虎林”接续同一对象，P47虎灵松开王林并退后低头。当地同指，不增名为虎林的新人物或新物；P44保留“虎林”原字，不据此判讹或统一别处写法。按P44取用，不携入虎灵种属史。",
+      "uptake": [
+        "SU-001633-P0044"
+      ],
+      "evidence_anchors": [
+        "SU-001633-P0034",
+        "SU-001633-P0035",
+        "SU-001633-P0036",
+        "SU-001633-P0038",
+        "SU-001633-P0041",
+        "SU-001633-P0043",
+        "SU-001633-P0044",
+        "SU-001633-P0045",
+        "SU-001633-P0046",
+        "SU-001633-P0047"
+      ],
+      "source_fact": "白虎灵缠绕王林，虎灵被目视震慑；夹在动作链中的虎林颤抖，随后虎灵松身退后。",
+      "literary_judgment": "近指、受事与连续动作足以支持当地同指；字形差异的成因不由同指推出。",
+      "concrete_choice": "不增新人物或新物；原字虎林保留，不订正为虎灵，不统一全书异字。",
+      "change_from_proposal": "同意最小用途；若保留数十丈，应补P0034锚，合稿短注省掉尺寸。",
+      "preparation_reason": "短注同时保存共指与保字这两个文字决定；正常当地查读也可得到结论，并非检索不可达。",
+      "disclosure_boundary": "仅在P0044及当地回指使用，不扩先祖或种属史，不把本处等同推广到所有同形字符串。",
+      "unresolved": [
+        "林字成因或是否讹字未裁定，且不属于本次任务"
+      ]
+    },
+    {
+      "addition_id": "B052-N02",
+      "recommendation": "保留并收窄，限最低中文背景注",
+      "merge_text": "SU-001637-P0040是叙述层夕景句群，接P39王林谈担当，先于P41他向司徒宣告守三年边疆。“东篱—见南山—飞鸟—还”与陶渊明《饮酒》其五有词句呼应，夕景也可对照；只作中文背景关联，不称逐字引诗或已证借用。保留“回首”“散聚”“鸣声还”“红尘云雾断”，不把陶诗“相与还”移植为小说鸟群归返的确定说明；东篱、南山不凭本句新增地理实体，场景不得改成隐居。仅P40按锚取用。",
+      "uptake": [
+        "SU-001637-P0040"
+      ],
+      "evidence_anchors": [
+        "SU-001637-P0027",
+        "SU-001637-P0029",
+        "SU-001637-P0038",
+        "SU-001637-P0039",
+        "SU-001637-P0040",
+        "SU-001637-P0041",
+        "SU-001637-P0048",
+        "SU-001637-P0049"
+      ],
+      "source_fact": "P0040在叙述层，不在人物引号内；P0039与P0041为王林的话，后者明确向司徒宣布要守三年边疆；P0048—0049另有向众修士的有声呼唤。",
+      "poem_fact": "所访页面署陶渊明，其五含采菊东篱下、悠然见南山、山气日夕佳、飞鸟相与还。",
+      "association_inference": "东篱→见南山→飞鸟→还成串呼应，且均有夕景，可保作最低背景关联；不是每词、动作或句序一一对应。",
+      "unproved_author_claim": "未证作者直接借用，不能写成作者已用典或已证改写。",
+      "change_from_proposal": [
+        "补明P0040叙述声源，不给王林添加吟诗动作。",
+        "把词群及次序有对应收窄为东篱—南山—飞鸟顺序；小说夕阳前置，不能概括全部顺序一致。",
+        "原诗飞鸟相与还与小说飞鸟散聚鸣声还分列；不以原诗鸟归还的动作充当小说已证动作。",
+        "将地理限制落到仅凭当地句群不足以新增实体，不宣称全书没有相关地点。"
+      ],
+      "concrete_choice": "保存小说四个七字分句及回首、散聚、鸣声还、红尘云雾断，不补采菊或悠然；守边是宣告的意向，不写隐居或已完成三年。",
+      "preparation_reason": "极短背景注能保存诗文联系及不宜照搬原诗语义的限制，并为当地声音与形式选择提供依据。",
+      "disclosure_boundary": "仅P0040按需取用；不将文化背景移作人物意图、地理档案或后续剧情事实，不扩M2。",
+      "unresolved": [
+        "作者直接借用未证",
+        "小说鸣声还的更细语法及词义不在本次唯一化；不能据陶诗消除小说措辞"
+      ]
+    }
+  ],
+  "quote_checks": [
+    {
+      "paragraph_id": "SU-001633-P0034",
+      "quote": "一头约数十丈大小的猛虎，直接就从漩涡内飞出。",
+      "paragraph_sha256": "A0188D435299665516839585DF205B8FA977345795AE218CBD2BE34E7288E9A5",
+      "snapshot_line": 100345,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001633-P0035",
+      "quote": "这白虎，是白虎之灵，如同修士元神一样！",
+      "paragraph_sha256": "1A74C3F2539DE6AD2494CB5160420D226A0D12066A0B3D78E2FBB1EFD0E5AD63",
+      "snapshot_line": 100346,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001633-P0036",
+      "quote": "这白虎灵咆哮中直奔王林而去，并非吞噬，而是如蟒蛇一样扭曲的缠绕在了王林的身体外",
+      "paragraph_sha256": "4887BAB936144ADD167E945D2238B98AA9042267D27551CBD0E36360D44B41BD",
+      "snapshot_line": 100347,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001633-P0038",
+      "quote": "身体被那白虎灵缠绕",
+      "paragraph_sha256": "8DF905BE70CDDA0FF9211208B232F88493B4C76FA69646EF5792FE99197F7BE3",
+      "snapshot_line": 100349,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001633-P0041",
+      "quote": "看向缠绕在自己身上，被自己左手按住口部的虎灵",
+      "paragraph_sha256": "FA68281FDE09F0DC49F39D380A15919E384C5AECF7739F18F4C268DBAEDCB86E",
+      "snapshot_line": 100352,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001633-P0043",
+      "quote": "盯着那虎灵",
+      "paragraph_sha256": "C1A8AB940F33741DB1129247D932554B56707CF419847FA7EE5F528EE8A896CF",
+      "snapshot_line": 100354,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001633-P0044",
+      "quote": "那缠绕其身的虎林身子直接一颤，双眼赫然露出了一丝恐惧之色",
+      "paragraph_sha256": "756DCE7A59926FFB626746D0371A48945C13450E3B8604291077F8A04734D994",
+      "snapshot_line": 100355,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001633-P0045",
+      "quote": "它不知道为何会升起这样的思绪，但它却是在这思绪下，感受到了一股来自灵魂的恐惧！",
+      "paragraph_sha256": "3CE9F1A10F95B7DE80A5328DADB2BD0C2E1F9E02BCA79B43C2DFF69DF6B24A5E",
+      "snapshot_line": 100356,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001633-P0046",
+      "quote": "王林的话语传出，他仿若化作了天地，向着那虎灵镇压",
+      "paragraph_sha256": "58D2E518B9ECB6BF9B31BBC1C56FBF9144CE889EC7BA82133E8F31E1BD4C6B0F",
+      "snapshot_line": 100357,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001633-P0047",
+      "quote": "那虎灵呜咽一声，在那白发老者的不敢置信之中，它松开了王林的身体，后退了数步，虎头向着王林低下。",
+      "paragraph_sha256": "92CA9F2569F4445B5822BACA3EB9025ED6B59073DFB69E4D607B24D87ED53466",
+      "snapshot_line": 100358,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001637-P0027",
+      "quote": "眼中的迷茫被一片坚定之色取代，被一股绝不屈服的神色弥漫。",
+      "paragraph_sha256": "B31B2EDF88BD4A316A83EC39BD886B0E2362B12C985E8F13FC67488A355F1732",
+      "snapshot_line": 100563,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001637-P0029",
+      "quote": "司徒，当年我厌烦修道，今日之后，这样的念头再不会存在于我的心中",
+      "paragraph_sha256": "8039D51A747A19271334D071184FC9782C5EEC21C02812F5276C0A87FC777BD4",
+      "snapshot_line": 100565,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001637-P0038",
+      "quote": "它是要带着界内的修士，走出了这片天空，走出这个洞府，轰开一切阻挡在前敌人的决心！",
+      "paragraph_sha256": "1F09554DB43B27D137E12EEDA389DEA9303DBA4C6D78C01B65C97FD1847C42EE",
+      "snapshot_line": 100574,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001637-P0039",
+      "quote": "这份决心，这份担当，我之前没有，今日之后，我会拥有！这，或许就是我的道路，我的归宿……",
+      "paragraph_sha256": "9C60203FCAFFB10E088653C1CF124A4786808E2D98770D6904EED757280F8F5F",
+      "snapshot_line": 100575,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001637-P0040",
+      "quote": "此刻天色渐暗，夕阳西下东篱起，回首一望见南山，飞鸟散聚鸣声还，一片红尘云雾断！",
+      "paragraph_sha256": "69901CD5B28155AE6DC7FF26F79ACF1BE218A473A1583B47862337DD647957A5",
+      "snapshot_line": 100576,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001637-P0041",
+      "quote": "“我要杀仙尊！杀了他，我辈命回，杀了他，便可云开！但在这之前，司徒，我要去守三年边疆！”",
+      "paragraph_sha256": "8DF3A13A528E402088D4795646099C42C3F366F479CF85964784750D1E6EF97F",
+      "snapshot_line": 100577,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001637-P0048",
+      "quote": "“朱雀星上界内诸位道友，可愿随王某一同去往罗天，与界外一战！！”",
+      "paragraph_sha256": "9689AE6FAE38C55D301A129B4CF73BF57610ABADFFA47B94C11A0A63DCAD3EE3",
+      "snapshot_line": 100584,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    },
+    {
+      "paragraph_id": "SU-001637-P0049",
+      "quote": "随着王林声音的浩荡而起",
+      "paragraph_sha256": "4C188D987FFAECE0CD151AF0157DDE22172CBB399316D2625D953DF8A46452B2",
+      "snapshot_line": 100585,
+      "exact_substring": true,
+      "snapshot_line_and_paragraph_hash_match": true
+    }
+  ],
+  "self_check": {
+    "kind": "本执行者写稿与机械自检；非异人核验，也非对自己新增提议的独立接受",
+    "actual_independence": "本任务相对于原提议者任务ID不同，并自行读完必要源文与访问原诗；未将自检另计一名核查者",
+    "identity_and_hashes": "本job首事件身份、异人关系、受审两稿及源和规则哈希均已逐项检查",
+    "local_quotes": "quote_checks各条均已核ID存在、摘句为原段连续子串、段哈希及snapshot_line对应；程序不判文学含义",
+    "literary_fact_reread": "依公开原文对回缠身主体与松开对象、虎林原字、P0040叙述层、P0041向司徒宣告、P0048—0049公众呼唤及决定的未来时点",
+    "four_layers_separated": [
+      "中文原诗",
+      "小说原句",
+      "文本关联推断",
+      "未证作者借用"
+    ],
+    "display_completeness": "两处小说整源输出无截断，无用程序读取成功或退出码冒充实读",
+    "readiness": "当前限定结论无实质缺证；保持所列未证问题，不等同全批验收"
+  },
+  "ancillary_count_note": "本次仅用两次完整window的47/53段、3092/3181字符记录实际范围；不继承或追平上游查询、失败、重复显示或附属字数统计。未据其计数作新增覆盖或净收益结论；未发现影响本次范围、身份、版本或锚点的计数差异。上游历史统计未另行全审，不称已全部核验。",
+  "benefit_status": {
+    "factual_basis_checked": true,
+    "preparation_value": "有具体用途理由的候选假设",
+    "net_benefit_proven": false,
+    "english_translation_performed": false,
+    "english_naming_performed": false,
+    "english_benefit_proven": false
+  },
+  "unresolved": {
+    "blocking_for_bounded_claims": [],
+    "retained_limits": [
+      "N01字形来源未裁",
+      "N02作者直接借用未证",
+      "N02不把鸣声还唯一化为鸟群归还",
+      "中文准备净收益及英译收益未证"
+    ],
+    "new_followup_or_backlog_created": false
+  },
+  "safe_stop": {
+    "only_new_job_artifacts": true,
+    "upstream_and_host_files_unchanged_by_this_task": true,
+    "no_scripts_created": true,
+    "no_children_or_messages": true,
+    "no_formal_acceptance": true,
+    "construction_tp5_formal_m0_m7_still_paused": true,
+    "no_continuation_or_publish": true
+  },
+  "additions_check_md_sha256": "B137787FAA6080C75DCB57569E00AEC4C35ABB271EA448926BF04E898B44EDEA"
+}

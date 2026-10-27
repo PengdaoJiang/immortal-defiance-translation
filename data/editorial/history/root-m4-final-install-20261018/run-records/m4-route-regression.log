@@ -1,0 +1,170 @@
+test_drifted_predecessor_rejected (tests.test_m2_recovery_successor.AuthorizedM4RouteTests.test_drifted_predecessor_rejected) ... ok
+test_exact_authorized_route_and_prior_versions (tests.test_m2_recovery_successor.AuthorizedM4RouteTests.test_exact_authorized_route_and_prior_versions) ... ok
+test_extra_edits_or_unrelated_path_rejected (tests.test_m2_recovery_successor.AuthorizedM4RouteTests.test_extra_edits_or_unrelated_path_rejected) ... ok
+test_append_identity_or_order_change_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_append_identity_or_order_change_rejected) ... ok
+test_exact_prior_registry_bytes_reconstructed (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_exact_prior_registry_bytes_reconstructed) ... ERROR
+test_invalid_receipts_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_invalid_receipts_rejected) ... FAIL
+test_lifecycle_cannot_alter_provenance (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_lifecycle_cannot_alter_provenance) ... FAIL
+test_lifecycle_value_mismatch_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_lifecycle_value_mismatch_rejected) ... FAIL
+test_m0_evidence_and_snapshot_remain_bound (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_m0_evidence_and_snapshot_remain_bound) ... 
+  test_m0_evidence_and_snapshot_remain_bound (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_m0_evidence_and_snapshot_remain_bound) (target='evidence') ... FAIL
+test_manifest_digest_drift_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_manifest_digest_drift_rejected) ... ok
+test_missing_lifecycle_or_append_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_missing_lifecycle_or_append_rejected) ... ok
+test_nonindependent_or_wrong_status_chain_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected) ... 
+  test_nonindependent_or_wrong_status_chain_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected) (field='task_id') ... FAIL
+  test_nonindependent_or_wrong_status_chain_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected) (field='status') ... FAIL
+  test_nonindependent_or_wrong_status_chain_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected) (field='input_sha256') ... FAIL
+test_only_governance_prestate_is_composed (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_only_governance_prestate_is_composed) ... ERROR
+test_prior_digest_drift_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_prior_digest_drift_rejected) ... ok
+test_second_active_drift_still_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_second_active_drift_still_rejected) ... ok
+test_silent_m1_relock_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_silent_m1_relock_rejected) ... FAIL
+test_undeclared_historical_registry_change_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_undeclared_historical_registry_change_rejected) ... FAIL
+test_unrecorded_path_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_unrecorded_path_rejected) ... ok
+
+======================================================================
+ERROR: test_exact_prior_registry_bytes_reconstructed (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_exact_prior_registry_bytes_reconstructed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 31, in test_exact_prior_registry_bytes_reconstructed
+    restored = restore_registry_bytes(self.raw, self.successor["registry_transition"])
+  File ".\scripts\m2_recovery_successor.py", line 31, in restore_registry_bytes
+    raise ValueError("successor registry append boundary differs")
+ValueError: successor registry append boundary differs
+
+======================================================================
+ERROR: test_only_governance_prestate_is_composed (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_only_governance_prestate_is_composed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 37, in test_only_governance_prestate_is_composed
+    result = self.authority()
+  File ".\tests\test_m2_recovery_successor.py", line 24, in authority
+    return composite_authority(
+        pipeline, self.path,
+        self.receipts if receipts is None else receipts,
+        self.gate if gate is None else gate,
+    )
+  File ".\scripts\m2_recovery_successor.py", line 167, in composite_authority
+    raise p.PipelineError(f"M2 recovery successor current boundary has drifted: {key}")
+scripts.novel_pipeline.PipelineError: M2 recovery successor current boundary has drifted: task_receipts
+
+======================================================================
+FAIL: test_invalid_receipts_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_invalid_receipts_rejected)
+----------------------------------------------------------------------
+scripts.novel_pipeline.PipelineError: M2 recovery successor current boundary has drifted: task_receipts
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 94, in test_invalid_receipts_rejected
+    with self.assertRaisesRegex(pipeline.PipelineError, "valid receipt registry"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "valid receipt registry" does not match "M2 recovery successor current boundary has drifted: task_receipts"
+
+======================================================================
+FAIL: test_lifecycle_cannot_alter_provenance (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_lifecycle_cannot_alter_provenance)
+----------------------------------------------------------------------
+ValueError: successor registry append boundary differs
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 75, in test_lifecycle_cannot_alter_provenance
+    with self.assertRaisesRegex(ValueError, "provenance change"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "provenance change" does not match "successor registry append boundary differs"
+
+======================================================================
+FAIL: test_lifecycle_value_mismatch_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_lifecycle_value_mismatch_rejected)
+----------------------------------------------------------------------
+ValueError: successor registry append boundary differs
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 89, in test_lifecycle_value_mismatch_rejected
+    with self.assertRaisesRegex(ValueError, "current values differ"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "current values differ" does not match "successor registry append boundary differs"
+
+======================================================================
+FAIL: test_m0_evidence_and_snapshot_remain_bound (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_m0_evidence_and_snapshot_remain_bound) (target='evidence')
+----------------------------------------------------------------------
+scripts.novel_pipeline.PipelineError: M2 recovery successor current boundary has drifted: task_receipts
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 149, in test_m0_evidence_and_snapshot_remain_bound
+    with self.assertRaisesRegex(pipeline.PipelineError, expected):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "M0 evidence" does not match "M2 recovery successor current boundary has drifted: task_receipts"
+
+======================================================================
+FAIL: test_nonindependent_or_wrong_status_chain_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected) (field='task_id')
+----------------------------------------------------------------------
+scripts.novel_pipeline.PipelineError: M2 recovery successor current boundary has drifted: task_receipts
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 103, in test_nonindependent_or_wrong_status_chain_rejected
+    with self.assertRaisesRegex(pipeline.PipelineError, "accepted M0 chain differs"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "accepted M0 chain differs" does not match "M2 recovery successor current boundary has drifted: task_receipts"
+
+======================================================================
+FAIL: test_nonindependent_or_wrong_status_chain_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected) (field='status')
+----------------------------------------------------------------------
+scripts.novel_pipeline.PipelineError: M2 recovery successor current boundary has drifted: task_receipts
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 103, in test_nonindependent_or_wrong_status_chain_rejected
+    with self.assertRaisesRegex(pipeline.PipelineError, "accepted M0 chain differs"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "accepted M0 chain differs" does not match "M2 recovery successor current boundary has drifted: task_receipts"
+
+======================================================================
+FAIL: test_nonindependent_or_wrong_status_chain_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected) (field='input_sha256')
+----------------------------------------------------------------------
+scripts.novel_pipeline.PipelineError: M2 recovery successor current boundary has drifted: task_receipts
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 103, in test_nonindependent_or_wrong_status_chain_rejected
+    with self.assertRaisesRegex(pipeline.PipelineError, "accepted M0 chain differs"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "accepted M0 chain differs" does not match "M2 recovery successor current boundary has drifted: task_receipts"
+
+======================================================================
+FAIL: test_silent_m1_relock_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_silent_m1_relock_rejected)
+----------------------------------------------------------------------
+scripts.novel_pipeline.PipelineError: M2 recovery successor current boundary has drifted: task_receipts
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 109, in test_silent_m1_relock_rejected
+    with self.assertRaisesRegex(pipeline.PipelineError, "silently relocks M1"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "silently relocks M1" does not match "M2 recovery successor current boundary has drifted: task_receipts"
+
+======================================================================
+FAIL: test_undeclared_historical_registry_change_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_undeclared_historical_registry_change_rejected)
+----------------------------------------------------------------------
+scripts.novel_pipeline.PipelineError: M2 recovery successor current boundary has drifted: task_receipts
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\tests\test_m2_recovery_successor.py", line 132, in test_undeclared_historical_registry_change_rejected
+    with self.assertRaisesRegex(pipeline.PipelineError, "undeclared historical registry changes"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "undeclared historical registry changes" does not match "M2 recovery successor current boundary has drifted: task_receipts"
+
+----------------------------------------------------------------------
+Ran 18 tests in 16.723s
+
+FAILED (failures=9, errors=2)

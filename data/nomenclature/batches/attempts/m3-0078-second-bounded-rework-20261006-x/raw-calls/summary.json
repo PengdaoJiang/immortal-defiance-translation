@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-06T09:53:53.972841+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-06T09:15:51.055742+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m3-0078-second-bounded-rework-20261006.txt",
+      "prompt_sha256": "2b694dae5f7f7d9ecc9842c2fdcb93c4b8ab14532f74ef649b4c7b00fef64819",
+      "task_id": "01a1107f-7614-70b2-95b9-6831ceec1e61",
+      "requested_model": "gpt-6-luna",
+      "requested_effort": "max",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\f544b3844e0f14e9\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-luna",
+        "-c",
+        "model_reasoning_effort=\"max\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\m3-0078-second-bounded-rework-20261006-x\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\m3-0078-second-bounded-rework-20261006-x\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 9225057,
+          "cached_input_tokens": 8702720,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 101828,
+          "reasoning_output_tokens": 63160
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 50044,
+      "exit_code": 0,
+      "result_sha256": "c0d0addc3e2d75f4b240aa719b4587cc6c2aea91708be7a981f7fa3547229408",
+      "finished_at": "2026-10-06T09:53:53.971120+00:00",
+      "elapsed_seconds": 2282.926
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

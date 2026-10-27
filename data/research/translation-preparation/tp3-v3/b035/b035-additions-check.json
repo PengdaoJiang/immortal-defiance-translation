@@ -1,0 +1,826 @@
+{
+  "schema": "tp3-b035-n01-additions-check-v1",
+  "date": "2026-10-03",
+  "frozen_utc": "2026-10-03T01:36:50.125776+00:00",
+  "status": "experimental_candidate_checked_not_approved",
+  "identity": {
+    "task_id": "01a0ff5e-a9b9-7d91-a58a-0e5ab183e37c",
+    "proposer_task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+    "identity_evidence": {
+      "path": ".\\build\\translation-preparation\\tp3-cli-b035-addition-sol-20261003\\job-01\\stdout.jsonl",
+      "line": 1,
+      "event": {
+        "type": "thread.started",
+        "thread_id": "01a0ff5e-a9b9-7d91-a58a-0e5ab183e37c"
+      }
+    },
+    "distinct_task_from_proposer": true,
+    "owner_or_inherited_environment_id_used_as_identity": false,
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "xhigh",
+    "model_evidence": "本 job request.json 的 requested_model/requested_effort；仅请求配置，非服务端模型证明。",
+    "server_model_independently_proven": false,
+    "host_started_at": "2026-10-03T01:26:28.872658+00:00"
+  },
+  "instruction_binding": {
+    "prompt_sha256": "335B04B40BDB434385DD026144BAD51C32B8A3B5C3E258369B912BE4616F496E",
+    "execution_adjustment_latest_sections_displayed": {
+      "lines": [
+        103,
+        135
+      ],
+      "public_tool_chunk_id": "66b625"
+    },
+    "latest_receiving_rule": "必要身份、版本、实读及锚点保留；无实质影响的附属计数不追平、不另立审计。"
+  },
+  "scope": {
+    "item_id": "B035-N01",
+    "mode": "知情有界异人补核",
+    "blind": false,
+    "prior_candidate_exposure": true,
+    "whole_batch_initial_read_claimed": false,
+    "other_five_candidates_rechecked": false,
+    "root_integration_or_other_batch_answers_read": false,
+    "exposure_note": "正文前已见N01和受审稿必要元数据。一次JSON元数据显示了上游true_unresolved中其他事项的简短限制；这是已见信息，未读五项原候选正文、未据此开展其核查。未继承提议者的先行或盲读身份。",
+    "contact_order": [
+      "先读项目规则及最新职责、模型、接收节和v3两说明",
+      "串行核受审md SHA",
+      "随后核受审JSON SHA",
+      "之后显示N01及元数据",
+      "实际依1114、1118、1119、1120顺序读四整源",
+      "补读三个相邻片段",
+      "作者事实对读、引用及版本自检"
+    ]
+  },
+  "input_bindings": {
+    "reviewed_md": {
+      "path": ".\\docs\\research\\translation-preparation\\tp3-b035-check.md",
+      "sha256": "B69EC31D375551B55AEE7A252C5F902AEF1571DD5E440BE70904E2394D2F950A",
+      "verified_read_only": true
+    },
+    "reviewed_json": {
+      "path": ".\\build\\translation-preparation\\tp3-v3\\b035-check.json",
+      "sha256": "F14C92F5F912CD0F2651597FF1A9F0CEE5CCFB0C8EEEF13622BD8A940512965C",
+      "verified_read_only": true
+    },
+    "snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "verified_read_only": true
+    },
+    "registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "verified_read_only": true
+    },
+    "scope_v3": {
+      "path": ".\\data\\research\\translation-preparation\\tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "verified_read_only": true
+    },
+    "critical": {
+      "path": ".\\build\\zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "verified_read_only": true
+    },
+    "agents": {
+      "path": ".\\AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "verified_read_only": true
+    },
+    "execution_adjustment": {
+      "path": ".\\docs\\research\\translation-preparation\\execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52",
+      "verified_read_only": true
+    },
+    "criteria_v3": {
+      "path": ".\\docs\\research\\translation-preparation\\criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+      "verified_read_only": true
+    },
+    "reading_instructions_v3": {
+      "path": ".\\docs\\research\\translation-preparation\\tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+      "verified_read_only": true
+    },
+    "reader": {
+      "path": ".\\scripts\\research\\translation-preparation\\source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "verified_read_only": true
+    }
+  },
+  "reviewed_item": {
+    "id": "B035-N01",
+    "proposer_task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+    "upstream_frozen_utc": "2026-10-03T01:24:02.326093Z",
+    "upstream_status": "pending_distinct_task_check",
+    "received_md_sha256": "B69EC31D375551B55AEE7A252C5F902AEF1571DD5E440BE70904E2394D2F950A",
+    "received_json_sha256": "F14C92F5F912CD0F2651597FF1A9F0CEE5CCFB0C8EEEF13622BD8A940512965C",
+    "upstream_anchors": [
+      "SU-001114-P0034",
+      "SU-001114-P0035",
+      "SU-001114-P0043",
+      "SU-001114-P0044",
+      "SU-001118-P0030",
+      "SU-001118-P0034",
+      "SU-001119-P0055",
+      "SU-001119-P0056",
+      "SU-001120-P0009",
+      "SU-001120-P0020",
+      "SU-001120-P0023",
+      "SU-001120-P0031"
+    ],
+    "upstream_blind_chain_reaudited": false
+  },
+  "decision": {
+    "recommendation": "保留",
+    "qualification": "采用收窄短文，作为按锚点取用的实验候选；最终去重与取舍归主任务。",
+    "mergeable_chinese_text": "1114被吞而死的是先前分身；月星上的王林另以碎石凝成第二具分身。1118现场为岩石身，“若今日是本体前来……”属王林反事实判断。1119“有了此物，我本尊就可度过……”是取心血的条件性目的；1120确已取血，未写本尊已度损。随后濒死获救的是现场分身，元力、元神、身体均恢复，并非前具复活或本尊当场获救。本体／本尊／分身保留当地原字，不定月星王林为古神本尊；1120的五星叙述勿凭本卡前添。",
+    "mergeable_chinese_text_characters": 195,
+    "specific_use": "四源同名主语的身体指向、死亡范围、条件程度与取血受益方向；不把分身死亡、另凝、现场获救和本尊预期度损串成同一身体已完成的经历。",
+    "value_status": "有事实支持的用途假设；正常查证也可解决，未实测TP4或英译及净收益。",
+    "clarifications": [
+      "前具死亡由1114旁白确认；P0043此生第二次指死亡感觉，P0045才是当地第二具分身。",
+      "1118本体前来而死是王林反事实判断；1115本体远遁也只处于带恐怕的条件设想。",
+      "1119本尊可度第一损是条件性目的；1120取血发生，本尊实际受血或度损未在所核四源写成已发生。",
+      "1120血龙的必死预判和P0002实际上也的确如此要连后续光芒、濒死与实际救回阅读；不裁第二具已死。",
+      "1120救回现场分身的元力、元神与身体；古神本尊如今五星是旁白已有断言，不完美则落在王林明白的判断。",
+      "不补月星王林完整身份，不把本体与本尊全书等同，不借材料提前添写后文。"
+    ],
+    "use_points": [
+      {
+        "at": [
+          "SU-001114-P0027",
+          "SU-001114-P0034",
+          "SU-001114-P0047"
+        ],
+        "use": "死亡、月星视角与另凝第二具；范围P0034—P0047。"
+      },
+      {
+        "at": [
+          "SU-001118-P0030",
+          "SU-001118-P0035"
+        ],
+        "use": "岩石现场与本体反事实；范围P0030—P0035。"
+      },
+      {
+        "at": [
+          "SU-001119-P0053",
+          "SU-001119-P0056",
+          "SU-001120-P0011",
+          "SU-001120-P0023"
+        ],
+        "use": "辨出心血、目的、实取、濒死恢复和老人分身称呼。"
+      },
+      {
+        "at": [
+          "SU-001120-P0031"
+        ],
+        "use": "本处古神本尊、如今五星与不完美的判断层次。"
+      }
+    ],
+    "disclosure_limits": [
+      "按当地原字保留本体、本尊、分身，不作一键同义替换。",
+      "不判月星王林与古神本尊的完整关系，不追分魂、制造或全身份史。",
+      "研究先知不转为早段叙述；不凭所核锚点宣布全书首次揭示位置。",
+      "岩石抵岁月保留若没有风吹条件，不推免疫全部神通。",
+      "1119引号判断未标公开发声或传音，不擅补声道。"
+    ]
+  },
+  "public_reading": {
+    "entrypoint": ".\\scripts\\research\\translation-preparation\\source_read.py",
+    "python": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "calls": [
+      {
+        "reader_mode": "window",
+        "requested_window": [
+          1114,
+          1114
+        ],
+        "public_tool_chunk_id": "e553c3",
+        "displayed_first": "SU-001114-P0001",
+        "displayed_last": "SU-001114-P0047",
+        "displayed_paragraphs": 47,
+        "displayed_characters": 3134,
+        "entire_source_displayed_and_read": true,
+        "full_selected_range_displayed_and_read": true,
+        "truncated": false,
+        "selection": "entire_source",
+        "literary_read_attestation": "本执行者确已阅读上述实际公开显示正文；计数校验不替代文学阅读。"
+      },
+      {
+        "reader_mode": "window",
+        "requested_window": [
+          1118,
+          1118
+        ],
+        "public_tool_chunk_id": "fac33a",
+        "displayed_first": "SU-001118-P0001",
+        "displayed_last": "SU-001118-P0052",
+        "displayed_paragraphs": 52,
+        "displayed_characters": 3054,
+        "entire_source_displayed_and_read": true,
+        "full_selected_range_displayed_and_read": true,
+        "truncated": false,
+        "selection": "entire_source",
+        "literary_read_attestation": "本执行者确已阅读上述实际公开显示正文；计数校验不替代文学阅读。"
+      },
+      {
+        "reader_mode": "window",
+        "requested_window": [
+          1119,
+          1119
+        ],
+        "public_tool_chunk_id": "3b6682",
+        "displayed_first": "SU-001119-P0001",
+        "displayed_last": "SU-001119-P0056",
+        "displayed_paragraphs": 56,
+        "displayed_characters": 3127,
+        "entire_source_displayed_and_read": true,
+        "full_selected_range_displayed_and_read": true,
+        "truncated": false,
+        "selection": "entire_source",
+        "literary_read_attestation": "本执行者确已阅读上述实际公开显示正文；计数校验不替代文学阅读。"
+      },
+      {
+        "reader_mode": "window",
+        "requested_window": [
+          1120,
+          1120
+        ],
+        "public_tool_chunk_id": "d324e7",
+        "displayed_first": "SU-001120-P0001",
+        "displayed_last": "SU-001120-P0060",
+        "displayed_paragraphs": 60,
+        "displayed_characters": 3448,
+        "entire_source_displayed_and_read": true,
+        "full_selected_range_displayed_and_read": true,
+        "truncated": false,
+        "selection": "entire_source",
+        "literary_read_attestation": "本执行者确已阅读上述实际公开显示正文；计数校验不替代文学阅读。"
+      },
+      {
+        "reader_mode": "window",
+        "requested_window": [
+          1113,
+          1113
+        ],
+        "public_tool_chunk_id": "7a9efb",
+        "displayed_first": "SU-001113-P0050",
+        "displayed_last": "SU-001113-P0057",
+        "displayed_paragraphs": 8,
+        "displayed_characters": 412,
+        "entire_source_displayed_and_read": false,
+        "full_selected_range_displayed_and_read": true,
+        "truncated": false,
+        "selection": "PowerShell Select-Object; only the specified eight paragraphs count as read",
+        "literary_read_attestation": "本执行者确已阅读上述实际公开显示正文；计数校验不替代文学阅读。"
+      },
+      {
+        "reader_mode": "window",
+        "requested_window": [
+          1115,
+          1115
+        ],
+        "public_tool_chunk_id": "a96f16",
+        "displayed_first": "SU-001115-P0001",
+        "displayed_last": "SU-001115-P0008",
+        "displayed_paragraphs": 8,
+        "displayed_characters": 491,
+        "entire_source_displayed_and_read": false,
+        "full_selected_range_displayed_and_read": true,
+        "truncated": false,
+        "selection": "PowerShell Select-Object; only the specified eight paragraphs count as read",
+        "literary_read_attestation": "本执行者确已阅读上述实际公开显示正文；计数校验不替代文学阅读。"
+      },
+      {
+        "reader_mode": "window",
+        "requested_window": [
+          1117,
+          1117
+        ],
+        "public_tool_chunk_id": "7756cd",
+        "displayed_first": "SU-001117-P0045",
+        "displayed_last": "SU-001117-P0052",
+        "displayed_paragraphs": 8,
+        "displayed_characters": 529,
+        "entire_source_displayed_and_read": false,
+        "full_selected_range_displayed_and_read": true,
+        "truncated": false,
+        "selection": "PowerShell Select-Object; only the specified eight paragraphs count as read",
+        "literary_read_attestation": "本执行者确已阅读上述实际公开显示正文；计数校验不替代文学阅读。"
+      }
+    ],
+    "complete_source_ordinals": [
+      1114,
+      1118,
+      1119,
+      1120
+    ],
+    "full_source_paragraphs_actually_displayed_and_read": 215,
+    "full_source_characters_actually_displayed_and_read": 12763,
+    "neighbor_fragment_paragraphs_actually_displayed_and_read": 24,
+    "distinct_paragraphs_actually_displayed_and_read": 239,
+    "distinct_characters_actually_displayed_and_read": 14195,
+    "full_book_query_used": false,
+    "query_not_needed_reason": "指定四源明文及相邻衔接已解决本项最低指称和时点；未为完整身份史扩大查询。",
+    "unrepaired_source_truncations": [],
+    "unread_in_scope_necessary_evidence": []
+  },
+  "evidence_paragraphs": [
+    {
+      "paragraph_id": "SU-001114-P0027",
+      "unit_id": "SU-001114",
+      "snapshot_line": 69613,
+      "text_sha256": "7CC136616A9BD24950C6ADD507D6BC38DF23C948ADDE757DB7A06319505F432B",
+      "text": "　　做完这些，他眼前一黑，却是与无数飞剑一同，被吞入了那千丈头颅的大口内。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001114-P0034",
+      "unit_id": "SU-001114",
+      "snapshot_line": 69620,
+      "text_sha256": "B8DAB74B8B1721DACE0BBE8BEF2D29AA20A59035A450EDFD3AB72AA17A4DD11D",
+      "text": "　　此刻，在朱雀星外月星内，一片很是寻常的山峰中，盘膝坐在一片仙气阵法内的王林，身子一颤之下，猛地睁开双眼，目中露出惊骇。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001114-P0035",
+      "unit_id": "SU-001114",
+      "snapshot_line": 69621,
+      "text_sha256": "75E952B8371616A1FC5B2DC77A904B78B07F11C32208175E90C75E5C6735F32C",
+      "text": "　　“吉穷！！”王林深吸口气，他没想到自己本要去见识一下拓森之威的分身，竟然还没等看见拓森，就死在了吉穷之口。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001114-P0041",
+      "unit_id": "SU-001114",
+      "snapshot_line": 69627,
+      "text_sha256": "6FD05DE77052EC2757F34832C43BF1F9F4403DE7572E9DE9D7661AC9E695B826",
+      "text": "　　看到吉穷时，他若是有往日的谨慎，绝不会在可以离开时还要妄图伤了对方，以至于落得最终被吞而死的下场。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001114-P0042",
+      "unit_id": "SU-001114",
+      "snapshot_line": 69628,
+      "text_sha256": "86EF1ECB2BFEB7C8100AFC119469239ACBF681677637AFE9892DD1986FFF274B",
+      "text": "　　分身的死亡，仿若当头一棒，狠狠地砸在了王林的头上，把他心中的那一丝自满立刻击碎，再也没有半点存在。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001114-P0043",
+      "unit_id": "SU-001114",
+      "snapshot_line": 69629,
+      "text_sha256": "F738AE3C178BA99D5861FCD082B3B953A0B7D88670EEC754199609DDEB6A7BCE",
+      "text": "　　方才那一瞬间死亡的感觉，极为真实，也同样让王林此生第二次，品尝到了死的味道。带着苦涩，王林沉默很久，抬头时，神色凝重，露出谨慎，双手掐诀中，一点眉心，顿时再次分出一道元神出现。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001114-P0044",
+      "unit_id": "SU-001114",
+      "snapshot_line": 69630,
+      "text_sha256": "F823DB2F2604FDAC392BE9C6BDBCA4D9731B3A5EFE8B754489647E0DDB105796",
+      "text": "　　如之前那般，重新以四周碎石凝聚出了一具分身，元神融入，一晃之下消失在了山峰内。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001114-P0045",
+      "unit_id": "SU-001114",
+      "snapshot_line": 69631,
+      "text_sha256": "2FDCF36EA6261E72AEC95CDDCD4A07BC94774628DD0F2BFA1338EF1E553A03BE",
+      "text": "　　“这青霖的仙术，需要仙力太多，且若是分神多了，对我的元神也有造成很大的影响，这第二具分身，已然是极限了……”王林闭上了双眼，默默的打坐起来，心神放在了分身之上。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001114-P0046",
+      "unit_id": "SU-001114",
+      "snapshot_line": 69632,
+      "text_sha256": "D983E3B3ACB19181385EE4725E2A8BA5A56F44ABCF6EBB6FB3F0CA643B2E26B9",
+      "text": "　　以缩地成寸之术，王林再次来到了朱雀星上，没有停滞，直接去了古神之地，在入口处深吸口气，一步踏入其内。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001114-P0047",
+      "unit_id": "SU-001114",
+      "snapshot_line": 69633,
+      "text_sha256": "A6709B45F561B55DB119840CF0BC43E4CC0FC9F88FD6F119DD19E55B07AA4174",
+      "text": "　　以当年结丹时的谨慎程度，王林一路在你虚无穿梭，很快就来到了那漩涡入口之处，右手虚空一抓，拿出一把飞剑，神识凝聚其上，操控飞剑直奔漩涡而起，刚一进去，就立刻感受到了一片沙土风暴。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001115-P0002",
+      "unit_id": "SU-001115",
+      "snapshot_line": 69638,
+      "text_sha256": "72C05D2DAD5F93852D687839530680CD3CF4301698705A55E05B26B99A3105B8",
+      "text": "　　对于那吉穷，王林极为忌惮，若是再次遇到，恐怕唯有放弃分身，放弃探寻拓森之威，本体立刻远遁而走。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001118-P0030",
+      "unit_id": "SU-001118",
+      "snapshot_line": 69833,
+      "text_sha256": "A6587EE08E5FF52ECEE5A94FE138008C0037EFF87058953D8712175FFB6B9489",
+      "text": "　　在这岁月规则笼罩虚无之地的一刻，王林也同样感受到了它的存在，只是他的身体，本就是由岩石组成，那岩石，生于月星诞生之时，距离现在的时间，无法去计算。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001118-P0031",
+      "unit_id": "SU-001118",
+      "snapshot_line": 69834,
+      "text_sha256": "5069BE35C8AC1D1ABC053F51FA99895F2406CF76E6E694F853F0E9331B8868F7",
+      "text": "　　这岁月之力，笼罩其身，即便是再多的岁月，若没有风吹，岩石，还是岩石……",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001118-P0032",
+      "unit_id": "SU-001118",
+      "snapshot_line": 69835,
+      "text_sha256": "7FD45009F8100076B4035F673658A48A34FEE3F60AD74FB94F9DC37A0F0EB489",
+      "text": "　　平静的向前急速而去，王林看到了四周一个个修士在岁月下化成虚无，全部烟消云散。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001118-P0033",
+      "unit_id": "SU-001118",
+      "snapshot_line": 69836,
+      "text_sha256": "E42EE05C8CA09A0F76A4D91809AA6DC2F6FEC3DF317C5E5307DC503B2880B89F",
+      "text": "　　“若没有了修士的身份，没有了神通，我们……终究还只是一个凡人……”王林心中感慨，但速度却是没有半点缓慢。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001118-P0034",
+      "unit_id": "SU-001118",
+      "snapshot_line": 69837,
+      "text_sha256": "0CA512356577203EDBEC31CE66DE43DA3796B6C221B6CD57851A16B7A7915F35",
+      "text": "　　“若今日是本体前来，在这岁月规则下……我也会与他们一样，成为这虚无的一部分……没想到，堂堂修士，修道数百数千上万年，明悟了天地规则，但有的时候，却比不上一块石头……”",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001118-P0035",
+      "unit_id": "SU-001118",
+      "snapshot_line": 69838,
+      "text_sha256": "69216E5BBE0340BFAB8A8C1B257F9D472BB49786E8519D065FAE30E97CE5671F",
+      "text": "　　王林摇头，目睹了眼前的这一切切，他忽然对于道之一字，又有了一个新的感悟。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001119-P0051",
+      "unit_id": "SU-001119",
+      "snapshot_line": 69909,
+      "text_sha256": "85C6094A301AE38E93258C6C392B37D247D4374D1B5CB2A773DBBAF3E27D4F7F",
+      "text": "　　轰轰之声却是在这黑暗内骤然回荡起来，隐隐传来血龙的咆哮与怒吼，五息后，虚无光芒再次恢复的瞬间，王林双眼爆出精光，整个人不在退后，而是一冲而出，直奔血龙而去。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001119-P0053",
+      "unit_id": "SU-001119",
+      "snapshot_line": 69911,
+      "text_sha256": "D60F6F2FF48B7AC1EE95FB3738EE34110F49D8B7B40CD674B0E315263604C8C8",
+      "text": "　　那血龙身上，一道长长地伤口从其头部蔓延，贯穿千丈，远远看去，这伤口极为狰狞！在其伤口内，却是没有鲜血流出，而是存在着一个个拳头大小的血色之晶，仿若是其肉一般。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001119-P0054",
+      "unit_id": "SU-001119",
+      "snapshot_line": 69912,
+      "text_sha256": "429144BDC2ADE5C4842BE3AEEC04511E0A8728B9E0CC9E9213096AC3C319DB85",
+      "text": "　　那血龙咆哮之下，眼中瞳孔再次弥漫，但就在其瞳孔扩散，又一次黑夜笼罩的刹那，王林的身影骤然间速度暴增，不顾一切的冲去，他的身体内砰砰之声回荡，左臂更是轰的一下爆开，化作一片碎末消散，但他的速度却是没有半点停顿，眼中露出焦急与势在必得之光！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001119-P0055",
+      "unit_id": "SU-001119",
+      "snapshot_line": 69913,
+      "text_sha256": "D3F5B103A4365B44815C88AC03DF22846C51E67E366BF169ABD2C7006616F4F6",
+      "text": "　　他自己都没想到，在这里竟然能看到古神心血！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001119-P0056",
+      "unit_id": "SU-001119",
+      "snapshot_line": 69914,
+      "text_sha256": "2E34FBD95C5F9D583D1AB46B63D698AFE00C8D90B61DC728257F6A87DC22C9D1",
+      "text": "　　“有了此物，我本尊就可度过那三损七劫中的第一损！！！”",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0001",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69918,
+      "text_sha256": "443B7DF5B0E6C8F2E1339861859F0EA1BB81C7BCBEE34C59FE129AEA0483F63B",
+      "text": "　　血龙自然也发现了王林，只是在它眼中，这修士只是蝼蚁一般，在它的黑夜神通下，这修士尚未临近自己，就定会身亡！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0002",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69919,
+      "text_sha256": "D6602D5326C82A698BB4711ED424DCA73FB0DEAD73E6025AC2F6F9557BCEA787",
+      "text": "　　实际上也的确如此，在王林冲近血龙身体外百丈的刹那，虚无，又一次笼罩在了黑暗之中，但，注定这一次的黑暗，将会与之前的几次截然不同，注定了这一次的黑暗，将会使得王林，第一次被那黑衣老人重点注目！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0007",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69924,
+      "text_sha256": "5F1CFB6E9493670E7E7D59C70D2E94492C5754BDA3CCD4F016A601F56C1FD0B2",
+      "text": "　　在这虚无黑暗笼罩的瞬间，王林身体内，罕见的再没有感受到日初之力弥漫的情况下，以自身的修为强行推动残夜，他不求杀敌，只求这一丝残夜之力，可以让他在这黑暗中生存！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0008",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69925,
+      "text_sha256": "42B3625253D5934B1265E9660F1E9A128F80E4BADED43BE6500263CAAC150500",
+      "text": "　　仿若永恒，没有任何光芒的黑暗中，第一次，也是唯一的一次，出现了一道光，这光如初阳，虽说在这黑暗中并不起眼，但它，还是出现了！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0009",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69926,
+      "text_sha256": "5B031E33C4635498E94AA6D4917C7CAB24AA2F951B15FA8CCB49BF339EF4F71B",
+      "text": "　　在这光芒内，王林有种全身正在燃烧的感觉，他体内的元力在燃烧，他的元神在燃烧，就连这具岩石的身体，也在熊熊燃烧！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0010",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69927,
+      "text_sha256": "62CC99D40C9540E511F2E6C0A0C3A46F3A9BF6D2D5946FBB7FE94B8B03CD53C7",
+      "text": "　　在这燃烧中，他破开了前方的黑暗，穿过了百丈的距离，进入到了血龙目露震惊的身体伤口内！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0011",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69928,
+      "text_sha256": "CA5E93420920963E2C3422F55F8B67BD7678D1D713A3C584BC37CFD1B9BC8F11",
+      "text": "　　在进入血龙体内伤口的刹那，王林不顾全身因为施展了残夜而疯狂的燃烧，不顾一切的右手一挥，前方大片的血龙血晶，立刻消失无影，被他收入了到了储物空间内。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0012",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69929,
+      "text_sha256": "1255DAC47CA6CE4EB49FE90B6A056EB2F0BE65E7CB849C69419334E752B58815",
+      "text": "　　脸上露出狂喜，但同样也有遗憾，他没想到在这里能获得古神心血，毕竟以他对古神之地的真正了解，明白古神体内所有的心头之血，全部都被拓森取走。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0014",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69931,
+      "text_sha256": "FA60012862AB038BB7FFB6C03B9C7A3DB0CA2D779CEAABC41FCA92473E7C53DC",
+      "text": "　　获得了心血，这是他狂喜之处，但同样的，为了这古神心血，他不得不放弃观察拓森之威，这是他的遗憾！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0015",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69932,
+      "text_sha256": "F35110DB4F66E6D4367CE9772849E27FAE2A375D51249213A0277D37E024D68F",
+      "text": "　　带着欣喜与遗憾，王林在虚无黑夜消失的一刻，元神的燃烧到了尽头，似乎就要崩溃，就要再次死亡。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0016",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69933,
+      "text_sha256": "1DCDFB162709F752463A160E026C16BDEAF1C5F9C6826BE5B986D7AB98B8D1E6",
+      "text": "　　毕竟，强行推动残夜，以他此刻的修为，不足……",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0017",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69934,
+      "text_sha256": "B549DDBB5A7F47FC0CE8038641F10E511FFE91C9A2708DE535693E24CF4E80E5",
+      "text": "　　但就在这一瞬间，那因远处黑暗中突然出现了光芒而引起了注意，抬头看向王林的黑衣老人，却是目露奇异之芒，他脑中想不明白的事情，在这一刻，也如同那黑夜里突然出现的光芒一般，似乎触动下，想通了。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0018",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69935,
+      "text_sha256": "850440E8CE1252702494E2E452E088C06CACD547B93C8995D0AB5E97C114E9E4",
+      "text": "　　他一步迈出，在那虚无黑暗消失的刹那，来到了血龙的旁边，右手向前随意的一点，血龙身子剧震，咆哮中身子竟然疯狂的退后，轰轰之声从其体内不断地传出，仿佛将要崩溃！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0019",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69936,
+      "text_sha256": "5129B45D3114102D1F9F3A4801C3F769902CF7AA9413C013573DC2B4381FFA8A",
+      "text": "　　王林的身子，在其眼前模糊的瞬间，被黑衣老者右手虚空一抓，直接从血龙体内飞出，落在了老者身前。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0020",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69937,
+      "text_sha256": "76374E9E9DD22F763CDC3F25C38A58B6228044084975DB3C1E39705E8C3D4D69",
+      "text": "　　老者右手直接拍在了王林眉心，一股无法想象的浩渺之力冲入王林体内，砰砰之声下，王林整个人顿时清醒过来，失去的元力瞬间补充，消散的元神更是一种逆天的方式生生的重新凝聚，燃烧似乎一碰就碎的身子，如同岁月逆转，重新拥有了生机！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0021",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69938,
+      "text_sha256": "1E35D488D5D4F464B431D456BEE368321A44F9379B019075A52853BD06799464",
+      "text": "　　这一切，只是一刹那！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0022",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69939,
+      "text_sha256": "7E568B5C523F32CC1AD119459DC91AC1AC0D5E8438FE513E9C5D2B39AAEE6141",
+      "text": "　　“很不错的小伙子！”黑衣老人看了王林一眼，目中露出一丝赞赏。",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0023",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69940,
+      "text_sha256": "313B3D71AC27FE388F574C9BBDD516C18F461E2F6F7F7E2C8C0D48D8AED006E8",
+      "text": "　　“也很聪明……既然你分身来此想要见识一下那暗古神，老夫就满足你的心愿！”",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0024",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69941,
+      "text_sha256": "3879E86C0C31D59F1C1DC6820F94DB1B78068FA679737B0550412A0CEFA15A82",
+      "text": "　　王林心神震惊，被人一口道出心中想法，使得他立刻双目瞳孔一缩，但很快就恢复正常。那老者眼中赞赏之色更浓，不再去看王林，更不去看那不断的后退中，越来越要崩溃的血龙，而是右手向着天空的漩涡一指！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    },
+    {
+      "paragraph_id": "SU-001120-P0031",
+      "unit_id": "SU-001120",
+      "snapshot_line": 69948,
+      "text_sha256": "389751DE59C196280A3B8548A9E8655F2CB85BB3B7624996C4F3BE013C9C7332",
+      "text": "　　相比拓森，王林的古神本尊，尽管因古神决凝聚了肉身，尽管因一系列机缘达到了如今的五星，但实际上，当本尊提前经历了三损七劫之时，王林就明白，自己的古神本尊，并不完美！",
+      "fully_displayed_in_this_job": true,
+      "registry_and_snapshot_match": true
+    }
+  ],
+  "citation_self_check": {
+    "kind": "作者机械引用自检，非另一执行者的独立审查",
+    "performed_by_task_id": "01a0ff5e-a9b9-7d91-a58a-0e5ab183e37c",
+    "markdown_excerpt_count": 12,
+    "markdown_excerpts": [
+      {
+        "paragraph_id": "SU-001114-P0034",
+        "exact_excerpt": "在朱雀星外月星内",
+        "minimum_use": "月星场景出现王林，未据此补其完整身份。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      },
+      {
+        "paragraph_id": "SU-001114-P0042",
+        "exact_excerpt": "分身的死亡，仿若当头一棒",
+        "minimum_use": "前具死亡有旁白确认。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      },
+      {
+        "paragraph_id": "SU-001114-P0044",
+        "exact_excerpt": "重新以四周碎石凝聚出了一具分身，元神融入",
+        "minimum_use": "另凝分身，不是原石身复原。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      },
+      {
+        "paragraph_id": "SU-001114-P0045",
+        "exact_excerpt": "这第二具分身，已然是极限了",
+        "minimum_use": "“第二具”的当地依据。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      },
+      {
+        "paragraph_id": "SU-001118-P0030",
+        "exact_excerpt": "他的身体，本就是由岩石组成",
+        "minimum_use": "岁月现场是岩石身。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      },
+      {
+        "paragraph_id": "SU-001118-P0034",
+        "exact_excerpt": "若今日是本体前来，在这岁月规则下……我也会与他们一样，成为这虚无的一部分……",
+        "minimum_use": "王林的反事实判断。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": true
+      },
+      {
+        "paragraph_id": "SU-001119-P0056",
+        "exact_excerpt": "有了此物，我本尊就可度过那三损七劫中的第一损",
+        "minimum_use": "取血目的，条件未变成已发生。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      },
+      {
+        "paragraph_id": "SU-001120-P0011",
+        "exact_excerpt": "被他收入了到了储物空间内",
+        "minimum_use": "血晶已被现场王林收取，保留原字。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      },
+      {
+        "paragraph_id": "SU-001120-P0015",
+        "exact_excerpt": "似乎就要崩溃，就要再次死亡",
+        "minimum_use": "濒死而非这里已死。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      },
+      {
+        "paragraph_id": "SU-001120-P0020",
+        "exact_excerpt": "消散的元神更是一种逆天的方式生生的重新凝聚",
+        "minimum_use": "获救同时恢复元神，非仅补石身。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      },
+      {
+        "paragraph_id": "SU-001120-P0023",
+        "exact_excerpt": "既然你分身来此想要见识一下那暗古神",
+        "minimum_use": "老人当场称分身并满足原心愿。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      },
+      {
+        "paragraph_id": "SU-001120-P0031",
+        "exact_excerpt": "尽管因一系列机缘达到了如今的五星",
+        "minimum_use": "本处古神本尊的五星叙述。",
+        "registry_and_snapshot_match": true,
+        "contains_literal_ellipsis_from_source": false
+      }
+    ],
+    "all_original_n01_anchors_in_actual_displayed_read_ranges": true,
+    "all_original_n01_anchors_bound_to_complete_paragraph_evidence": true,
+    "all_md_table_excerpts_match_literal_source_substrings": true,
+    "all_239_displayed_paragraphs_match_registry_hash_and_snapshot_line": true,
+    "all_fixed_input_hashes_match": true,
+    "scope_limits": "程序只检查绑定、段文、锚点及短摘；主体、条件、叙述层次和准备价值由本任务实际阅读判断，不以退出码代替文学核查。"
+  },
+  "ancillary_count_note": "上游整批scope为32源、1756段、100943字符，不是本执行者重读量。三个筛选窗口的工具元数据是整源统计，实读只计显示的24段；本job共239个不同段。本次不追平或复验上游附属统计，也不据此宣布其差异已经解决；N01所用锚点均处于本次已显示实读范围。",
+  "true_unresolved": [],
+  "unresolved_scope": "N01最低事实范围内无阻塞未决；主任务仍决定最终去重与取舍。",
+  "not_established": [
+    "月星王林完整身份及本体／本尊的全书对应，本任务不裁定。",
+    "取血后本尊实际用血与度损的发生和时间未核，不作为当前目的判断的完成阻塞。",
+    "TP4用途收益、净效率及任何英译收益尚未测。"
+  ],
+  "artifacts": {
+    "markdown": {
+      "path": ".\\build\\translation-preparation\\tp3-cli-b035-addition-sol-20261003\\job-01\\additions-check.md",
+      "sha256": "0E89608044BF8225B56A148616A5C7AEC205EF6D70A3F936D1E4BAF8955AF407"
+    },
+    "json": {
+      "path": ".\\build\\translation-preparation\\tp3-cli-b035-addition-sol-20261003\\job-01\\additions-check.json",
+      "own_sha256": "冻结后只读计算，载于最终回复；不自包含自身散列。"
+    }
+  },
+  "safe_stop": "只新建当前job的additions-check.md/json；原文、正式数据、补丁、收据、门禁、旧锁稿、通用研究源库及宿主文件未修改。不派生、不发消息、不合并、不翻译、不发布；交付后停止。"
+}

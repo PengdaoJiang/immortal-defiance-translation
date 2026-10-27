@@ -1,0 +1,486 @@
+{
+  "artifact_type": "bounded-adjudication-composition-instructions",
+  "date": "2026-10-03",
+  "stage": "M2/N0",
+  "context_policy": "full-context",
+  "adjudicator_task_id": null,
+  "identity_binding": "本A只由宿主本次thread.started绑定；不以owner、环境ID或P/C身份代签。",
+  "producer_task_id_from_host": "01a1012c-716b-76d0-a1b3-a950631a3e81",
+  "counter_task_id_from_host": "01a1014c-9e2a-75f3-940b-b5d0bc2639ac",
+  "producer_execution_limit": "原job超时，无MD及成功结束；审查的是完整冻结JSON，不补记执行成功。",
+  "disposition": "accepted",
+  "acceptance_level": "仅本裁明确的有效组合及有限文学提案；非原P全载荷原样通过，非正式登记或阶段gate通过。",
+  "formal_write_count": 0,
+  "input_locks": [
+    {
+      "path": "data/nomenclature/discovery/r1-20261003-n0-995-1006-ten.producer.json",
+      "bytes": 370660,
+      "sha256": "C82EBAB92BBDB2A90313C69F5170CC8BDB98F3AD4D7438B508F28B36E7B88E9E"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20261003-n0-995-1006-ten.counter-review.md",
+      "bytes": 18458,
+      "sha256": "934A7030191DA01CD9D5B798BA4739DDF05C5CE33B52EF6572FD5A96C573793D"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20261003-n0-995-1006-ten.counter-review-diff.json",
+      "bytes": 10394,
+      "sha256": "45A8EB2751E76D50D4E3DF9BEC81993F243B6688D23CAD67E33656500EE4D655"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "bytes": 20375175,
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "bytes": 80834594,
+      "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "bytes": 1370066,
+      "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+    }
+  ],
+  "producer_canonical_json_c": "8B4E5C7B011DFC73EAD637EB18340491B0CA14608F29090AE265D5649CF90EF7",
+  "producer_payload_c": "55E313A00E681BC9BA54D487764199DF3192BE3E06BFBEE126AD983CBC448CC6",
+  "canonicalization": "SHA256(UTF-8 JSON ensure_ascii=False sort_keys=True separators=(',',':'), no final newline); not a governed subject hash.",
+  "original_scope_dispositions": {
+    "SU-000995": "rework",
+    "SU-000996": "accepted",
+    "SU-000997": "rework",
+    "SU-000998": "accepted",
+    "SU-000999": "accepted",
+    "SU-001000": "accepted",
+    "SU-001002": "accepted",
+    "SU-001004": "rework",
+    "SU-001005": "accepted",
+    "SU-001006": "accepted"
+  },
+  "effective_scope_dispositions": {
+    "SU-000995": "accepted",
+    "SU-000996": "accepted",
+    "SU-000997": "accepted",
+    "SU-000998": "accepted",
+    "SU-000999": "accepted",
+    "SU-001000": "accepted",
+    "SU-001002": "accepted",
+    "SU-001004": "accepted",
+    "SU-001005": "accepted",
+    "SU-001006": "accepted"
+  },
+  "inherit_without_re_adjudication": [
+    "SU-001001",
+    "SU-001003"
+  ],
+  "amendments": {
+    "base": {
+      "path": "data/nomenclature/discovery/r1-20261003-n0-995-1006-ten.producer.json",
+      "json_pointer": "/payload",
+      "rule": "所有未在下列有限订正中列出的文学文字及附件保留P原提案和本裁限义；P/C冻结文件均不修改。"
+    },
+    "candidate_appends": [
+      {
+        "source_path": "data/nomenclature/discovery/r1-20261003-n0-995-1006-ten.counter-review-diff.json",
+        "json_pointer": "/candidate_addition_suggestions/0",
+        "candidate_key": "道则|SU-000995-P0067|SU-000995",
+        "claim_origin": "C新主张；本A独立核实；不回写成P已产。"
+      },
+      {
+        "source_path": "data/nomenclature/discovery/r1-20261003-n0-995-1006-ten.counter-review-diff.json",
+        "json_pointer": "/candidate_addition_suggestions/1",
+        "candidate_key": "灵兽|SU-000040-P0001|SU-000040",
+        "claim_origin": "C新主张；本A独立核实；不回写成P已产。"
+      }
+    ],
+    "candidate_append_rule": "在后继candidate_proposals末尾依上述次序承接C两条完整建议及其证据、边界；C原status和身份说明作为来源历史保留，不当正式记录状态。二者本裁仅接受N0发现与必要词义，n1_status仍not-researched-by-this-N0。",
+    "scope_updates": [
+      {
+        "scope_id": "SU-000995",
+        "index_in_P": 0,
+        "append_candidate_key": "道则|SU-000995-P0067|SU-000995",
+        "append_to_candidate_boundaries": "P0067不畏道则中的道则为独立概念词，指与道有关的准则／约束；与不敬天地、逆天而行并列，不预定与天道、规则全同义或另立境界。四次字面命中中593P0039、963P0013、1329P0048均是另外一道／则的跨词；独立首锚为995P0067。词族背景可接NOM-000197，不能用天道条目替代本词归属；N1未完成。"
+      },
+      {
+        "scope_id": "SU-000997",
+        "index_in_P": 2,
+        "append_candidate_key": "灵兽|SU-000040-P0001|SU-000040",
+        "append_to_candidate_boundaries": "P0056灵兽是复原仙境中的兽类泛称，须有自身N0归属。40P0001后半句这灵兽独立回指蜈蚣，40P0005、42P0023及118P0013灵兽的一种支持泛类用法，首锚40P0001。NOM-000228火灵兽、NOM-002037护山灵兽不能代收上位称词，不把全部动物合为一个体或单一物种，不另追等级史；N1未完成。"
+      }
+    ],
+    "scope_update_rule": "995/997各把append_to_candidate_boundaries无额外改字追加到n0_complete_replacements[i].replacement_record.candidate_boundaries及n0_package_scope_proposals[i].replacement_record.candidate_boundaries；把append_candidate_key追加到完整行、路由行、包scope的replacement_record.candidate_keys，并同步该scope recall notes候选键。",
+    "hell_candidate_update": {
+      "index_in_P": 22,
+      "old_candidate_key": "地狱|SU-000185-P0049|SU-000185",
+      "set": {
+        "candidate_key": "地狱|SU-000060-P0005|SU-000060",
+        "first_anchor": "SU-000060-P0005",
+        "source_scope_id": "SU-000060",
+        "evidence_anchors": [
+          "SU-000060-P0005",
+          "SU-000169-P0006",
+          "SU-000185-P0049",
+          "SU-001004-P0041",
+          "SU-001004-P0054"
+        ],
+        "local_sense": "60P0005以修罗地狱、尸山血海比拟相面所见的恐怖惨烈场景；169P0006九幽地狱修饰妖魔来处的比况，185P0049地狱裸形比拟神魔来处；1004P0041及P0054借地狱／火焰地狱写火海灾难。",
+        "boundary": "60P0005一个修罗地狱中，修罗修饰可独立承义的名词中心地狱，并非另一个已命名的术法或地域，也非跨词偶合；长组合本身不是排除依据，独立词汇首锚前迁60P0005。169九幽地狱保留有修饰比况，185明确裸形证据照存；不宣称所有地狱字面命中均为同一词义，不并NOM-002422十八层地狱轮回界或封仙印，不由比拟建立实际新地域；修罗／九幽文化体系未在本N0裁定。"
+      },
+      "sync_scope_id": "SU-001004",
+      "index_of_scope_in_P": 7,
+      "sync_rule": "仅在1004完整行、路由行、包scope的replacement_record.candidate_keys及scope-recall新notes替换上述旧键；候选surface/current_scope_ids及其他未列字段不变。旧键和185原首锚保存在P历史，不删除。"
+    },
+    "routing_notes_reference_fix": {
+      "affected_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "affected_components": [
+        "n0_routing_replacements",
+        "n0_package_scope_proposals"
+      ],
+      "old_literal": "producer.md",
+      "new_literal_template": "data/nomenclature/discovery/r1-20261003-n0-995-1006-ten.producer.json /payload/n0_complete_replacements/{i}/replacement_record、/payload/candidate_proposals及build/cli-construction/resume-ten-adjudication-20261003-a/job-01/adjudication-diff.json /amendments",
+      "limit": "只在后继replacement_record.notes替换；原文中的本次通读是P的历史阅读主张，不改署本A，不补造producer.md。"
+    },
+    "recall_notes_reference_fix": {
+      "affected_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "old_literal": "本job producer.json /payload/candidate_proposals",
+      "new_literal": "data/nomenclature/discovery/r1-20261003-n0-995-1006-ten.producer.json /payload/candidate_proposals及build/cli-construction/resume-ten-adjudication-20261003-a/job-01/adjudication-diff.json /amendments",
+      "empty_key_scope": "SU-001005",
+      "empty_key_old_literal": "键：。",
+      "empty_key_new_literal": "本次无新增候选；计数及错章修复见data/nomenclature/discovery/r1-20261003-n0-995-1006-ten.producer.json /payload/n0_complete_replacements/8/replacement_record。",
+      "rule": "仅更改notes的新值；依前述995/997追加键、1004替换键同步。raw_candidate_ids、扫描字段、before_record_c和历史review_status不改。"
+    },
+    "field_delta_sync": "只在受控后继重新由原before_record与有效replacement_record生成field_deltas；包括路由／包notes及三个scope的候选／词界差异。不得让新replacement_record与旧field_deltas互相矛盾；旧P所有before_record、原锁及差分本体照存。",
+    "original_package_path_mapping": {
+      "from_prefix": "build/staging/m2-repair-20260828-candidate/nomenclature/batches/",
+      "to_prefix": "data/nomenclature/batches/",
+      "filenames": [
+        "M2-N0-V08-11.m2-repair-20260828.producer.json",
+        "M2-N1-0124.m2-repair-20260828.producer.json",
+        "M2-N1-0139.m2-repair-20260828.producer.json",
+        "M2-N1-0102.m2-repair-20260828.producer.json",
+        "M2-N1-0045.m2-repair-20260828.producer.json"
+      ],
+      "rule": "本A复核五原包与staging同字节，相关前态匹配；后继精确引用实际原包。此映射不适用于items/forms，正式与candidate两态前态必须分开，P当时访问拒绝的历史不改。"
+    }
+  },
+  "component_dispositions": {
+    "n0_complete_replacements": "原P七accepted／三rework；上述有效组合十accepted",
+    "candidate_proposals": "原25逐项审；地狱仅按订正接受，另两C候选经A核实作为N0承接，共27；不作完整N1接受",
+    "n0_routing_replacements": "accepted only with stated candidate/reference synchronization",
+    "n0_package_scope_proposals": "accepted only with stated candidate/reference synchronization; no old subject reuse",
+    "scope_recall_field_proposals": "accepted only for notes synchronization",
+    "finite_n1_field_proposals": "accepted: 2467/2764有限纠错，非完整N1",
+    "finite_n1_package_field_proposals": "accepted: 两对应行指定字段与去旧subject，非整包／旧upstream再批准",
+    "item_field_proposals": "accepted: 890/2027/2467/2521/2534/2764所列字段",
+    "candidate_disposition_field_proposals": "accepted: 大漠孤烟同术路由、含烟撤无证合人",
+    "same_technique_mapping": "accepted: 890活动术义，2027重复退出，2026图及题名／文化层保留",
+    "inherited_full_scopes": "accepted inherited only; SU-001001/SU-001003 not re-adjudicated",
+    "inherited_bottle_limits": "accepted inherited five limits",
+    "source_questions": "accepted as four unchanged source-question interfaces; source resolution undecided and already under separate M1 work",
+    "composition_limits": "accepted; all stage/provenance/scope restrictions remain"
+  },
+  "reading": {
+    "source_id": "SRC-LOCAL-CRITICAL",
+    "access_date": "2026-10-03",
+    "personally_read_unique_paragraph_count": 298,
+    "personally_read_headings": 10,
+    "windows": {
+      "40": [
+        [
+          1,
+          5
+        ]
+      ],
+      "42": [
+        [
+          20,
+          24
+        ]
+      ],
+      "60": [
+        [
+          4,
+          6
+        ]
+      ],
+      "118": [
+        [
+          12,
+          14
+        ]
+      ],
+      "169": [
+        [
+          4,
+          8
+        ]
+      ],
+      "185": [
+        [
+          47,
+          51
+        ]
+      ],
+      "593": [
+        [
+          1,
+          3
+        ],
+        [
+          37,
+          41
+        ]
+      ],
+      "595": [
+        [
+          3,
+          7
+        ]
+      ],
+      "614": [
+        [
+          18,
+          24
+        ]
+      ],
+      "939": [
+        [
+          54,
+          62
+        ],
+        [
+          68,
+          69
+        ]
+      ],
+      "963": [
+        [
+          11,
+          15
+        ]
+      ],
+      "995": [
+        [
+          10,
+          18
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          50,
+          56
+        ],
+        [
+          60,
+          67
+        ]
+      ],
+      "996": [
+        [
+          14,
+          21
+        ],
+        [
+          28,
+          34
+        ],
+        [
+          50,
+          54
+        ],
+        [
+          63,
+          65
+        ]
+      ],
+      "997": [
+        [
+          50,
+          59
+        ]
+      ],
+      "998": [
+        [
+          10,
+          16
+        ],
+        [
+          26,
+          32
+        ]
+      ],
+      "999": [
+        [
+          39,
+          42
+        ],
+        [
+          61,
+          65
+        ]
+      ],
+      "1000": [
+        [
+          21,
+          21
+        ],
+        [
+          44,
+          56
+        ]
+      ],
+      "1001": [
+        [
+          50,
+          53
+        ]
+      ],
+      "1002": [
+        [
+          1,
+          6
+        ],
+        [
+          45,
+          63
+        ]
+      ],
+      "1003": [
+        [
+          4,
+          4
+        ]
+      ],
+      "1004": [
+        [
+          15,
+          33
+        ],
+        [
+          38,
+          42
+        ],
+        [
+          52,
+          55
+        ]
+      ],
+      "1005": [
+        [
+          27,
+          27
+        ],
+        [
+          35,
+          49
+        ],
+        [
+          52,
+          56
+        ]
+      ],
+      "1006": [
+        [
+          3,
+          6
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          35,
+          38
+        ],
+        [
+          54,
+          56
+        ]
+      ],
+      "1030": [
+        [
+          47,
+          51
+        ]
+      ],
+      "1049": [
+        [
+          47,
+          49
+        ]
+      ],
+      "1096": [
+        [
+          43,
+          46
+        ]
+      ],
+      "1329": [
+        [
+          46,
+          50
+        ]
+      ]
+    },
+    "additional_single_paragraphs": [
+      "SU-000011-P0011",
+      "SU-000083-P0028",
+      "SU-000155-P0022",
+      "SU-000197-P0042",
+      "SU-000247-P0016",
+      "SU-000379-P0017",
+      "SU-000457-P0041",
+      "SU-000482-P0036",
+      "SU-000516-P0010",
+      "SU-000594-P0041",
+      "SU-000772-P0053",
+      "SU-000997-P0013",
+      "SU-000998-P0044",
+      "SU-001002-P0040"
+    ],
+    "paragraph_projection_fields": [
+      "paragraph_id",
+      "source_line",
+      "critical_sha256"
+    ],
+    "paragraph_projection_c": "020F93A8C00617F4BAA609B7902C36F602210AE7D759E5A101790F1A1E8F964D",
+    "heading_projection_c": "30782A6DFF44B649320F9BECFAFCDACE7228617F96C8B1A3FC348C9597F6A982",
+    "inherited_full_scope_paragraph_count": 621,
+    "inherited_full_scope_projection_c": "CF34C330668DFD1B35B66A52A7A8DED75540B60C47D85A3B1D3BC50C31AA18D4",
+    "limit": "完整读P的全部独有字段、25候选及全部附件，重复字段经一致性复算后共享阅读；完整读C MD/JSON。P/C各自全文阅读不算本A再次通读。字面分布机械复算不等于全命中文学阅读；范围外只接受必要局部证据。"
+  },
+  "further_review_boundary": "这些C差异已有本A独立核实，可按本裁精确有限组合受控承接；不为七可信范围或纯字段同步另加汇总批准。宿主仍须锁定实际归档／governed subject并建立合法三任务链及QA，不能将P旧payload C冒充改变后的subject。若后继改变本裁文字、另增同指／文化结论或因M1换版改变含义，只对实际新增差异启动相应生产—反审—裁定，不重读十全文。"
+}

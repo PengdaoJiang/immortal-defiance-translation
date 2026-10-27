@@ -1,0 +1,328 @@
+{
+  "format_version": "tp4-consumer-v2-chinese-memo-1",
+  "case": "H05",
+  "condition": "B",
+  "status": "frozen_research_candidate",
+  "formal_acceptance": false,
+  "chinese_only": true,
+  "instructions": [
+    {
+      "path": "./AGENTS.md",
+      "sha256": null,
+      "read_complete": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp4-consumer-instructions-v2.md",
+      "sha256": "3BF8D245ACDD124FF2EF86BD1E27EAF86467D447D9F14A4FA800083F28B76DC8",
+      "hash_match": true,
+      "read_complete": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "hash_match": true,
+      "read_complete": true
+    }
+  ],
+  "identity": {
+    "task_id": "01a1009a-32d9-71f3-85a0-8875d2240f2a",
+    "source": "当前 job stdout.jsonl 首条 thread.started",
+    "inherited_owner_used": false,
+    "private_reasoning_read": false,
+    "requested_model": "GPT-6.1 Sol",
+    "requested_reasoning_effort": "xhigh",
+    "request_source": "用户分派文字",
+    "served_model": null,
+    "served_reasoning_effort": null,
+    "server_confirmation_available": false
+  },
+  "independence": {
+    "fresh_context": true,
+    "participated_in_corresponding_material_writing": false,
+    "participated_in_material_checking": false,
+    "participated_in_material_repair": false,
+    "participated_in_material_synthesis": false,
+    "statement": "确认本人未参与本案对应材料的编写、核查、修补、统合；本上下文未接收他人聊天或旧答。"
+  },
+  "inputs": [
+    {
+      "path": "./build/translation-preparation/tp4-v1/source/H05-p1.txt",
+      "sha256": "83D33B2D37245845C0F98C00246E3A6E795C827705364E777EC7215C3D076827",
+      "hash_match": true,
+      "unit": "SU-001552",
+      "paragraphs": 60,
+      "characters": 3164,
+      "full_display": true
+    },
+    {
+      "path": "./build/translation-preparation/tp4-v1/source/H05-p2.txt",
+      "sha256": "9C1C11FE8B3691C4D3D7AFF7A0E9BD27A9703658B780D7748BF352466F660CF0",
+      "hash_match": true,
+      "unit": "SU-001780",
+      "paragraphs": 58,
+      "characters": 3137,
+      "full_display": true
+    }
+  ],
+  "reading_order": [
+    "rules_and_hashes",
+    "consumer_instructions_and_resource_entrypoints",
+    "own_first_thread_started",
+    "H05-p1_and_H05-p2_complete_before_memo",
+    "H05-M1_and_H05-S1",
+    "H05-M2_and_H05-S2_to_S4",
+    "H05-S5_and_H05-S6",
+    "joint_self_check_and_freeze"
+  ],
+  "original_reading": {
+    "tool_path": "./scripts/research/translation-preparation/source_read.py",
+    "tool_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "runtime": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "calls": [
+      {
+        "event_id": "H05-S1",
+        "mode": "query",
+        "argument": "红印",
+        "displayed_paragraphs": 4,
+        "complete": true,
+        "anchors": [
+          "SU-001552-P0026",
+          "SU-001667-P0028",
+          "SU-001788-P0002",
+          "SU-001788-P0003"
+        ],
+        "purpose": "按前处红印自主查同一识别标记；末两段是玄罗红印，排除为女儿证据"
+      },
+      {
+        "event_id": "H05-S2",
+        "mode": "window",
+        "arguments": [
+          1551,
+          1551
+        ],
+        "unit": "SU-001551",
+        "displayed_paragraphs": 56,
+        "characters": 3258,
+        "complete": true
+      },
+      {
+        "event_id": "H05-S3",
+        "mode": "window",
+        "arguments": [
+          1644,
+          1644
+        ],
+        "unit": "SU-001644",
+        "displayed_paragraphs": 57,
+        "characters": 3151,
+        "complete": true
+      },
+      {
+        "event_id": "H05-S4",
+        "mode": "window",
+        "arguments": [
+          1645,
+          1645
+        ],
+        "unit": "SU-001645",
+        "displayed_paragraphs": 59,
+        "characters": 3130,
+        "complete": true
+      },
+      {
+        "event_id": "H05-S5",
+        "mode": "window",
+        "arguments": [
+          1651,
+          1651
+        ],
+        "unit": "SU-001651",
+        "displayed_paragraphs": 54,
+        "characters": 3146,
+        "complete": true
+      },
+      {
+        "event_id": "H05-S6",
+        "mode": "window",
+        "arguments": [
+          1667,
+          1667
+        ],
+        "unit": "SU-001667",
+        "displayed_paragraphs": 68,
+        "characters": 3140,
+        "complete": true
+      }
+    ],
+    "extra_call_count": 6,
+    "extra_call_limit": 16,
+    "extra_full_sources": 5,
+    "extra_full_source_reference": 8,
+    "extra_full_source_characters": 15825,
+    "assigned_characters": 6301,
+    "assigned_paragraphs": 118,
+    "query_paragraph_occurrences": 4,
+    "extra_full_source_paragraphs": 294,
+    "displayed_paragraph_occurrences_including_repeats": 416,
+    "unique_paragraphs_including_assigned": 414,
+    "truncations": [],
+    "supplement_reads_required": 0,
+    "help_call_not_counted_as_original": true,
+    "zero_exit_code_used_as_literary_verification": false
+  },
+  "materials": {
+    "pool_path": "./docs/research/translation-preparation/tp4-materials-v1.md",
+    "sha256": "EC1435E261B8AA0941C3F0D7F410D564D885E9F7CE6E77931679720DC175785E",
+    "hash_match": true,
+    "hash_verified_before_search": true,
+    "calls": [
+      {
+        "event_id": "H05-M1",
+        "mode": "rg -n",
+        "query": "清水|红蝶|含烟|SU-001552|SU-001780",
+        "returned_lines": [
+          13,
+          65,
+          213,
+          215,
+          277,
+          279,
+          281,
+          617,
+          619,
+          673,
+          677,
+          685,
+          687,
+          697,
+          699,
+          701,
+          703,
+          737,
+          759,
+          761,
+          799,
+          825,
+          827,
+          835,
+          881,
+          883,
+          1419,
+          1421,
+          1423,
+          1425,
+          1427,
+          1431,
+          1439,
+          1441,
+          1479,
+          1481,
+          1483,
+          1503,
+          1505,
+          1557
+        ],
+        "display_complete": true,
+        "result": "找到 TP-313。查询另显多条不相干片段，均记曝光；未通读全池、未续读其条目或使用不完整条目作判断"
+      },
+      {
+        "event_id": "H05-M2",
+        "mode": "bounded_read",
+        "lines": [
+          1423,
+          1428
+        ],
+        "returned_line_count": 6,
+        "entry": "TP-313",
+        "complete_entry_and_qualifications": true,
+        "adopted": "作为核读妻魂、认出却未告知、望女念妻及各人知情的线索；结论经原文独立核实",
+        "not_adopted": "未把条目当标准答案；花妃含烟同名段仅留为限定，未另核该人物，也不作合并或排除同人之结论"
+      }
+    ],
+    "call_count": 2,
+    "call_limit": 6,
+    "displayed_line_occurrences": 46,
+    "full_entries_read": 1,
+    "query_exposure_entries_not_fully_read": [
+      "TP-045",
+      "TP-059",
+      "TP-132",
+      "TP-145",
+      "TP-149",
+      "TP-150",
+      "TP-163",
+      "TP-179",
+      "TP-192",
+      "TP-312",
+      "TP-316",
+      "TP-325",
+      "TP-330"
+    ],
+    "search_misses": [],
+    "ordinary_nomenclature_resources_used": [],
+    "pool_traversal": false
+  },
+  "exposure": {
+    "other_case_packets_read": false,
+    "research_directories_enumerated": false,
+    "design_or_criteria_cases_read": false,
+    "producer_reviewer_synthesis_documents_read": false,
+    "old_answers_or_other_chats_read": false,
+    "english_novel_or_catalog_or_candidates_used": false,
+    "incidental_original": "额外全章及四段红印命中均已实际展示阅读；H05-S1末两段为不相关识别标记，未用于父女判断",
+    "incidental_material": "H05-M1全部返回40行片段已曝光；只完整续读并采用 TP-313 的必要线索",
+    "source_packet_p2_read_from_start": true,
+    "stage_unlock_applied": false
+  },
+  "revisions": {
+    "pre_freeze": "依据两处指定全文与中间原文共同形成最终稿，无已冻结旧稿；未保留首次顺读假设。",
+    "post_freeze_allowed": false
+  },
+  "scope_self_check": {
+    "old_construction_resumed": false,
+    "TP5_started": false,
+    "formal_merge_or_data_change": false,
+    "new_helpers_tasks_or_coordination_created": false,
+    "writes_current_job_only": true,
+    "host_files_modified": false,
+    "external_publication": false,
+    "body_anonymous_conditions": true,
+    "local_wording_does_not_add_later_identity": true,
+    "uncertainty_preserved": true
+  },
+  "position": "p2",
+  "memo_body": "本处旁白直接称清水与红蝶为“父女”，已可明确这一关系，与前处未具名女儿保持同一所指，却不把后文名字回填前处。中间原文先有清水的迟疑，继而写他感到女儿魂的气息并已认出，女子和王林当时尚不知；后来王林说出左肩红印，红蝶随即赶去见清水。这些层次足以解释两处措辞差别，不必假定本章才首次认亲。\n\n“含烟，仙罡大陆上，一定有……”是在望着红蝶时向亡妻表达团聚愿望；随后的父亲慈爱确认他面对的是女儿。当地应保留呼名与“一家人”的牵连，不改为称红蝶作含烟，也不补亡妻在场、已经复活或重聚已有保证。“一定”属于清水的信念，不能升格为叙述结论。\n\n父女到来时话少、眼红，不舍与悲哀中“似”有王林不知道的一幕。内部目前未能确定那一幕的具体缘由，当地也不填成父女已商定的牺牲或诀别。离开洞府界须承受转世投胎之苦，是作出选择的代价；不要简化为即将死亡或带现有肉身直接迁居。\n\n整章的离别有不同声音：司徒南以王爷瘾和粗口消解涩意，清水以沉默和亲情承接它；李倩梅三问“我应该去么”逐次颤抖，不能压成一次问话。青霜与周佚的“同样的脸、不同的人”亦须保留区别，结尾木冰眉／柳眉的重叠则经王林此刻见到的装束与神情引出，不一概改成客观同名说明。",
+  "unresolved": [
+    {
+      "question": "SU-001780-P0025 的王林不知晓的一幕究竟是什么",
+      "disposition": "本次已读证据没有具体解释；保留似与王林不知，禁止擅加父女牺牲计划。",
+      "anchors": [
+        "SU-001780-P0025"
+      ]
+    }
+  ],
+  "conclusions": [
+    {
+      "claim": "父女可明称；向含烟盼团聚是望女念亡妻",
+      "certainty": "父女及妻子身份明示；语境解释有直接支持",
+      "anchors": [
+        "SU-001780-P0024",
+        "SU-001780-P0026",
+        "SU-001551-P0036"
+      ]
+    },
+    {
+      "claim": "先前清水已认出却未能告知，女子后因红印提示赶去相见",
+      "certainty": "已读原文明示，不推定相认场面全部经过",
+      "anchors": [
+        "SU-001651-P0024",
+        "SU-001667-P0028",
+        "SU-001667-P0031"
+      ]
+    }
+  ],
+  "body_han_character_count": 443,
+  "body_total_character_count": 504,
+  "frozen_at": "2026-10-03T15:16:20.610713+08:00",
+  "memo_md_sha256": "0F8C7F31836ABE1B72D7D96A90E44285A57101D06DED7DD5262D43868FCEF77D"
+}

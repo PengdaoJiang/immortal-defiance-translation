@@ -1,0 +1,161 @@
+{
+  "document_type": "legacy_asset_counter_review_edit_map",
+  "group": "C-formal-items-forms",
+  "status": "counter_review_not_accepted_not_applied",
+  "reviewer_task_id": "01a1043c-b460-7413-b4ce-5d88af704cce",
+  "identity_source": "This job stdout.jsonl thread.started event; not owner or inherited environment ID",
+  "producer_task_id": "01a10425-5661-7d31-8312-cacfd73f383c",
+  "snapshot_root": "build/cli-construction/legacy-assets-20261004-inputs",
+  "snapshot_captured_at": "2026-10-04T07:17:48+08:00",
+  "producer_locks": [
+    {
+      "path": "build/cli-construction/legacy-assets-C-screen-20261004-a/job-01/proposal.md",
+      "sha256": "7B3D96DB54DB4EFB604A13116238339E58EC19C71D28A88A005CA1F40A5531AC"
+    },
+    {
+      "path": "build/cli-construction/legacy-assets-C-screen-20261004-a/job-01/edits.json",
+      "sha256": "7E99653D107A4886902D2B076C3779793D579C95783B196FDA097CAAA025A81F"
+    }
+  ],
+  "input_locks": [
+    {
+      "path": "data/nomenclature/items.tsv",
+      "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F",
+      "bytes": 1705292,
+      "records": 1979
+    },
+    {
+      "path": "data/nomenclature/forms.tsv",
+      "sha256": "F3B0E4C186266D3DD126D66B13389C687141492FA9C7358EFB5DEACB00BB75EC",
+      "bytes": 61453,
+      "records": 244
+    }
+  ],
+  "current_schema_reference": {
+    "path": "data/nomenclature/schema.md",
+    "sha256": "66285F31A15D89EF29B58ECF9555B90022CA97DE3DBAC02CA6B8E09A2AE06E1A",
+    "access_date": "2026-10-04",
+    "read_lines": [1, 55],
+    "relevant_lines": [3, 5, 16, 18, 20, 29, 30, 31, 32, 36, 37, 38, 49],
+    "table_input_is_still_frozen_snapshot": true,
+    "schema_change_proposed": false
+  },
+  "range_encoding": "Each operation's fixed prefix and six-digit width apply to every integer in every inclusive range; explicit IDs and ranges together form the exact target set.",
+  "common_preconditions": {
+    "field": "notes",
+    "default_match_mode": "exact_terminal_text",
+    "expected_occurrences_per_target_row": 1,
+    "reject_unlisted_matching_rows": true,
+    "retain_all_other_fields_and_notes_characters": true,
+    "retain_row_order_and_headers": true,
+    "operation_order": "Apply operations in listed order; explicit match_mode overrides the terminal default. Overlapping row IDs are allowed only for the declared disjoint spans in FORM-000032.",
+    "formal_writer": "root task only, through the existing controlled route"
+  },
+  "operations": [
+    {
+      "operation_id": "C-items-notes-retire-old-m2-batch-constraint",
+      "origin": "locked_P",
+      "counter_disposition": "accept",
+      "path": "data/nomenclature/items.tsv",
+      "input_sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F",
+      "row_key": "item_id",
+      "field": "notes",
+      "id_prefix": "NOM-",
+      "id_width": 6,
+      "matching_ids": [
+        "NOM-000466", "NOM-000669", "NOM-000754", "NOM-000807", "NOM-000892",
+        "NOM-000894", "NOM-001102", "NOM-001157", "NOM-001160", "NOM-001162",
+        "NOM-001242", "NOM-001272", "NOM-001283", "NOM-001348", "NOM-001361"
+      ],
+      "matching_id_ranges": [{"start": 1500, "end": 1527}],
+      "old_text": "；本次M2重开只修中文owner、构形、分类、形式和小说义；不生成或暗示英文定名。",
+      "new_text": "",
+      "expected_matching_rows": 43,
+      "minimum_resulting_notes_characters": 148,
+      "necessary_remaining_text": "保留删除点以前的全部notes，包括本书义、构形词界、义界、canonical首见、定义证据与引文标点。"
+    },
+    {
+      "operation_id": "C-items-notes-retire-chinese-only-stage-tail",
+      "origin": "locked_P",
+      "counter_disposition": "accept",
+      "path": "data/nomenclature/items.tsv",
+      "input_sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F",
+      "row_key": "item_id",
+      "field": "notes",
+      "id_prefix": "NOM-",
+      "id_width": 6,
+      "matching_ids": [],
+      "matching_id_ranges": [
+        {"start": 1528, "end": 1605},
+        {"start": 1607, "end": 1610},
+        {"start": 1612, "end": 1614},
+        {"start": 1616, "end": 1983}
+      ],
+      "old_text": "；中文-only，不生成英文形式或 canonical owner。",
+      "new_text": "。",
+      "expected_matching_rows": 453,
+      "minimum_resulting_notes_characters": 69,
+      "necessary_remaining_text": "保留删除点以前的全部notes，包括每条不同的本书义、义界、条件、声源、竞争写法、时间/披露边界和精确锚路线；补一个中文句号，仅结束备注。"
+    },
+    {
+      "operation_id": "C-addition-forms-retire-repeated-clean-disclaimer",
+      "origin": "new_C_suggestion_not_produced_or_reviewed_by_P",
+      "counter_disposition": "propose_additional_deletion_pending_root_disposition",
+      "path": "data/nomenclature/forms.tsv",
+      "input_sha256": "F3B0E4C186266D3DD126D66B13389C687141492FA9C7358EFB5DEACB00BB75EC",
+      "row_key": "form_id",
+      "field": "notes",
+      "id_prefix": "FORM-",
+      "id_width": 6,
+      "matching_ids": [],
+      "matching_id_ranges": [{"start": 1, "end": 33}],
+      "old_text": "source_status=clean只表示critical在本锚逐字可靠；不裁定讹误方向、同义关系或自由替换，不据此修文，也不抹去各自出现语境。",
+      "new_text": "",
+      "expected_matching_rows": 33,
+      "minimum_resulting_notes_characters": 138,
+      "required_remaining_suffix": "，但只登记已裁定的受限叙事关系。",
+      "necessary_remaining_text": "逐字保留此前完整notes：表层首见及词界路线、形式路线、具体global关系证据锚与说明、canonical目标及受限叙事关系。特别不删各竞争字形/原文矛盾、同形分层、主体声源、后出揭示与不可互换的局部内容。",
+      "rationale": "同一73字符通用免责声明重复33次。现有schema已区分来源状态、关系类型、逐字锚与概念归属，且第49行说明other不意味着自由替换或正字裁定；各行仍保留受限关系接口。无需另造读入层或增补schema，亦不把第49行的other规则冒称为所有alias的否定结论。"
+    },
+    {
+      "operation_id": "C-addition-form32-retire-old-n1-work-order",
+      "origin": "new_C_suggestion_not_produced_or_reviewed_by_P",
+      "counter_disposition": "propose_additional_deletion_pending_root_disposition",
+      "path": "data/nomenclature/forms.tsv",
+      "input_sha256": "F3B0E4C186266D3DD126D66B13389C687141492FA9C7358EFB5DEACB00BB75EC",
+      "row_key": "form_id",
+      "field": "notes",
+      "id_prefix": "FORM-",
+      "id_width": 6,
+      "matching_ids": ["FORM-000032"],
+      "matching_id_ranges": [],
+      "match_mode": "exact_substring",
+      "old_text": "具体同一性留待N1，",
+      "new_text": "",
+      "expected_matching_rows": 1,
+      "minimum_resulting_notes_characters": 187,
+      "required_remaining_suffix": "，但只登记已裁定的受限叙事关系。",
+      "required_remaining_substring": "global关系说明：正文相关表层；不先行等同。",
+      "necessary_remaining_text": "保留八极仙道与仙祖八极道未获自由等同的局部限制、逐字锚与canonical连接；只撤去旧N1待办措辞，不宣布同一性已解决或旧研究已完成。",
+      "rationale": "这是同一已读FORM-000032中的旧阶段派工语，不是新的关系判断；保留不先行等同即可表达现有证据边界。该项与前一项在同一行作用于不相交文本，按列明顺序执行。"
+    }
+  ],
+  "review_coverage": {
+    "producer_artifacts_read_in_full": true,
+    "item_notes_read_in_full_with_identical_terminal_template_factored": 496,
+    "forms_notes_read_in_full": 244,
+    "forms_retention_disposition": "modify: 33 generic tail deletions and one old N1 work-order deletion inside the same 33 rows proposed; remaining 211 rows retained verbatim",
+    "other_item_rows_retained_without_renewed_literary_review": 1483,
+    "book_or_external_source_research_performed": false,
+    "english_naming_approved": false
+  },
+  "proposed_effect_if_all_four_operations_are_adopted": {
+    "item_rows_changed": 496,
+    "item_rows_retained_verbatim": 1483,
+    "form_rows_changed": 33,
+    "form_rows_retained_verbatim": 211,
+    "net_notes_characters_removed": 19131,
+    "non_notes_fields_changed": 0,
+    "acceptance_or_stage_changes": 0
+  }
+}

@@ -1,0 +1,81 @@
+# 施工主任务续作入口
+
+本页只保留当前状态、有效输入与下一步。2026-10-12 本次收口优化前的入口内容已保存在[收件历史](history/continuation-20261012-before-m3-closeout-simplification.md)；其中相对链接按本页目录解析，旧“待办／在途”不作为当前派工。历史只为具体依赖查阅，不重新附入辅助上下文。
+
+## 当前执行入口
+
+2026-10-13（北京时间）用户明确要求“恢复施工”，现解除2026-10-12安全暂停，授权施工主任务按本页已优化的收尾方式继续完成M3。复工从已保存成果和实际未核范围接续，不重做已完成工作、不恢复额度监控或自动恢复机制。此前00:05停稳事实及FN01受控停止记录保留，不将旧request的failed改写为completed，也不把复工授权当成成果已接受。
+
+目标仍是沿已有成果完成 M3 后停止；M4/TP5、试译、全文翻译及发布未授权。M1、M2 当前正式版本已分别通过，M3 未通过；复工不改变接受事实。原文、文学质量、三任务责任链及单一正式写入规则继续遵守 [AGENTS.md](../../AGENTS.md)。
+
+本次复工的[FS01候选组合](../../build/cli-construction/m3-final-candidate-and-independent-channel-20261013-fs/job-01/request.json)已完成（`01a1330a-b992-7250-bba3-a493a41dc162`，exit 0），其608文件候选锁为 A51D3C849C3670B37E3AB725FCA1532E5BE13B086E76AB5B9D0E74FCB2182911。它是组件底稿，不是可直接正式安装的完整候选根。唯一接续组合出口为 `/root/m3_final_single_combination`，工作目录 `build/native-construction/m3-final-single-combination-20261013/`，仍在补标准全表、四P差分与前置检查，不另开第二组合出口。[FS02独立机械核验](../../build/cli-construction/m3-final-candidate-and-independent-channel-20261013-fs/job-02/request.json)已完成（`01a1330a-b993-72d1-946a-969370703482`，exit 0），冻结FR、FN02、FN01分项报告；这些准备与核验均非文学接受。
+
+真实文学P的四路准备已全部冻结，覆盖3355成员：`/root/m3_p_names_titles` 的[1070成员准备](../../build/native-construction/m3-p-names-titles-20261013/build/producer-preparation.md)、`/root/m3_p_species_artifacts` 的[687成员准备](../../build/native-construction/m3-p-species-artifacts-20261013/producer-preparation.md)、`/root/m3_p_culture_techniques` 的[954成员准备](../../build/native-construction/m3-p-culture-techniques-20261013/producer-preparation.md)、`/root/m3_p_places_materials` 的[644成员准备](../../build/native-construction/m3-p-places-materials-20261013/producer-preparation.md)。主任务已核全部输入输出锁，未代文学复审；完整限制与实值差分随稿保留。`/root/m3_final_independent_channel` 已完成[四P准备核验](../../build/native-construction/m3-final-independent-channel-20261013/REPORT.md)及[FS01新增传递核验](../../build/native-construction/m3-final-independent-channel-20261013/fs01-transfer-verification-20261013/REPORT.md)：6459原始用法保全、2012精确对象关联、4447有界包级/共用等去向、175 NIE对应、270 NAME英文覆盖及21 ENPR转接均按报告实际范围核验，未发现传递缺口，不替代文学审裁。后续同一通道核最终冻结差分，不另起重复通道。
+
+当前具体未完：底稿有2620条REND的strategy为空；其中2619仍被主选链接，另1条是2732已解除链接的旧6384。唯一出口已冻结[策略缺项首版](../../build/native-construction/m3-final-single-combination-20261013/strategy-gap-ledger.tsv)（F8F2DCE5D680020262DBC2F2C8410ED5142D72F49561091CD95B87A40966F323）：2619空策略主选＋8无REND主选，共2627成员记录；四范围为names 668＋4、species 548、culture 898、places 505＋4。names和places各4新头已由同一P补策略，分别见其 `supplement-rendering-fields-20261013/`。culture的[898策略及载体补稿](../../build/native-construction/m3-p-culture-techniques-20261013/strategy-supplement-20261013/producer-strategy-supplement.md)连同[五行四术局部提案](../../build/native-construction/m3-p-culture-techniques-20261013/strategy-supplement-20261013/five-elements-proposal-addendum.md)已冻结，完整补充锁为42C514F24727BC03A9D9E617C2E00982A1970B047369157ED3F98FDDA40FDEFE，主任务全文收件并核52项输入／输出锁无差异。其四处中文尾注条件保留；26个主译／说明变化及106条当前用法头投影须按真实P类型消费：已裁Origin等准确继承与本轮Five Elements局部新提案不可混称。其他范围的已定位五行接口已交各自原P，不作全局替换。当前names、species、places三路同一P正在完成各自补充；唯一组合与独立机械通道保持原身份待续。typed字面缺失不等于重做文学研究；能继承的明确策略准确搬运，真正未定者才由P选择。不强填可选的五类说明栏，不新增逐项审查门槛。此后仍须由各自同一P确认准确完整组合稿，交独立C/A；没有新建中间文学验收层。
+
+已被旧输入锁引用的入口原字节保存在[入口见证目录](../../build/cli-construction/root-m3-entry-witness-20261013/)：8E2FB51F…版为四P状态更新前，9C0E1078…版为FS01传递/策略状态更新前；CA2AA94A…版为本次策略补稿状态更新前。places原准备的第一处入口漂移已有[独立全文差异补核](../../build/native-construction/m3-final-independent-channel-20261013/supplement-continuation-version-drift-20261013/REPORT.md)，只改派工进度；原锁与原观察保留。不以续作页后续进度改写文学输入或重开研究。
+
+用户已允许仅修复确实拒读的必要项目文件之当前用户读取权限。2026-10-13重试时，先前报错的 `M2-N1-0001.counter-review.json` 已可读取，内容哈希与原收据一致；现有3399条收据对应的3399份文件均能打开，因此此次未修改权限。此项只证明当时可读取，不是重新审读历史内容。
+
+只读本份派单的明确基底、有效锁稿、必要差分和交付边界；缺失或有具体冲突才查相关历史。输入路径相对仓库根，输出相对本 job。已完整读过且版本未变的材料不重复全文读；必要文学原文或 P/C 被截断则补齐，不以摘要代审。机械检查优先返回差异、异常与定位，不向模型倾倒全表。
+
+## 当前状态与有效输入
+
+- **M1 已正式安装**：三十处源修及 SU1103 登记后继已通过，现行读本为 D9A4BA1E…；2093 scope／182 batch，2036 approved／57 unresolvable。见[安装记录](../../build/cli-construction/root-m1-thirty-install-20261011/installation-result.json)。
+- **M2 已正式接受**：3355 active（原3318＋37新增）及20 deprecated；正式 captured 快照 SHA256 为 423640F5628517F02977E7523BB51BE3B320B8809DBBBDE3FA8467C49B5C1C53，中文 projection 为 9D29250026697D6A70FAA04C7E468490841B2E78A156FCAACAB6E89C8222B9EC。真实5010→5011→5012链、119责任指针及3399收据已安装，完整预检与安装后核验零错误。见[安装记录](../../build/cli-construction/root-m2-completion-install-20261011/installation-result.json)。不重做本次已成立安装或未变研究。
+- **M3 仍待最终接受**：必须覆盖3355 active对象、全部真实称名用法及20条退役记录去向。原3318池完整生产稿已齐不等于M3接受；3355主选记录、3348链接及7多构式保留是候选准备范围，不是全阶段完成率。
+
+本轮从以下有效交接接续；早期 ED03 的727／2591缺口、EN/EY旧空栏计数及旧stale状态只属历史，不恢复成待办。中间候选均不得直接覆盖正式全表。
+
+| 输入 | 已完成及准确未完边界 |
+|---|---|
+| [FB完整英文准备基底](../../build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/handoff.md)＋[FD独立机械核验](../../build/cli-construction/m3-owner-combination-independent-verification-20261011-fd/job-01/independent-verification.md) | 最新已核组合基底：1236承载草案、1232暂定编号、652既有TERM字段差分、626转写补充。FD已核范围直接复用；4类别接口、24英文hold及相关提案未因机械通过而接受。既有固定编号、357字段后继及文学条件不回退。 |
+| [FN01分组与落表候选](../../build/cli-construction/m3-parallel-existing-payload-continuation-20261011-fn/job-01/build/handoff.md)＋[FS02独立核验](../../build/cli-construction/m3-final-candidate-and-independent-channel-20261013-fs/job-02/build/fn01-verification/REPORT.md) | 18组／3355成员已生成，DOS-008009—011363为预分配，收据及M2绑定尚空。原request保留用户安全暂停所致failed，不改写完成。现存133输入、115输出及成员、历史DOS、用法保全已独立核验；没有重跑冻结写稿器。6459关联去向仍交组合出口处理，20退役items及1 FORM仍须回到最终全表。 |
+| [FN02准确对应与差分](../../build/cli-construction/m3-parallel-existing-payload-continuation-20261011-fn/job-02/build/correspondence.md)＋[FS02独立核验](../../build/cli-construction/m3-final-candidate-and-independent-channel-20261013-fs/job-02/build/fn02-verification/REPORT.md) | 39对象／30差分／9对照及62依据引用已独立实值核验，沿既有A的实际值、条件和优先级承接，不把旧24项全数当未研究问题。报告锁中的旧pipeline版本保存在FR安装prestate；FR仅增加表示支持，不改变这些实值与来源。 |
+| [FN03已有专业对应材料](../../build/cli-construction/m3-parallel-existing-payload-continuation-20261011-fn/job-03/build/reconciliation.md)＋[FP独立核验](../../build/cli-construction/m3-en02-local-precedent-independent-verification-20261011-fp/job-01/independent-verification.md) | 12对象／21来源绑定已准备并核验，16构件或母名正面记录、5负控，适用范围及旧访问日期保留。其余403无可落英语绑定，不造来源，也不自动转换成403项新研究；按适用N2—N4要求判断真正缺失，必要补查不能省略。 |
+| [FG三读音草案](../../build/cli-construction/m3-three-chinese-reading-preparations-20261011-fg/job-01/build/reading-notes.md) | 三项尚未实际采用：八爪刀兽、湮空炼星、千金散去还复来。保留异读和证据限度，交适用文学P/C/A，不由机械整理者选音。 |
+| [FR表示支持](../../build/cli-construction/m3-faithful-nickname-numeric-representation-preparation-20261011-fr/job-01/build/representation-candidate/handoff.md) | 已经FS02独立技术核验，主任务于2026-10-13[应用最小修正](../../build/cli-construction/root-m3-representation-install-20261013/installation-result.json)；安装实文与独立候选一致（仅换行差异），安装后6项测试及[现行M1/M2正式入口核验](../../build/cli-construction/root-m3-representation-install-20261013/formal-entry-verification.json)均通过。新增中性个体别称表示及严格同值数字称名支持；929沿已有power-title路径。尚未据此改任何具体类别、译名或接受状态。 |
+| FB保留的其他提案与原交接 | 4类别接口、28生命周期、FGS来源类型、ENT-0348退役字段及其余明确保留项不能漏掉，也不自动开新研究。按完整实际提案及有效审裁判断：已决仅准确落表，真正新增判断才补适用链；原定位见[收件历史](history/continuation-20261012-before-m3-closeout-simplification.md)。 |
+
+FN01的43723条是聚合源记录，不是唯一原文用法数。其中6459条仅缺结构化对象关联，全部原样保留。恢复后先沿来源、已有键、原包用法和已裁条件核清共用材料、重复记录与真正未挂接用法；不能按缺item_id直接丢弃、按字符串命中猜归属，或把6459全部派成新文学研究。真实用法的全量去向仍须闭合，不能以抽样代替。FN01的32项原投影／当前值差异依有效后继核对，不用旧投影覆盖当前裁定。
+
+37新增唯一编号沿既有[保留映射](../../data/nomenclature/discovery/m3-organizations-37-id-reservation-20261011.json)，NOM-003359—003395；中文实值取正式M2，不从英文投影反造。七保字接口／两白虎用法不另增对象，input_label不自动等于canonical或FORM。
+
+## 本轮收尾顺序
+
+### 先整理到可锁稿，不为中间搬运重开文学审裁
+
+以正式M1/M2、FB及上述有效后继为共同基底，在独立候选目录接续，不改冻结稿。复用已完成核验；必要时只验证现存锁及新差分，不重建同一未变候选或重复整棵历史扫描。一个组合出口负责候选与标准编号，其他整理只交互斥范围的实值差分，主任务单一正式写入。
+
+先定包成员、编号及真正采用的字段／用法，集中前移引用、完成标记、源锚、合法表示和可提前核验的安装条件检查；FR等确有必要的技术兼容修正也在受影响文学成稿冻结前解决。使用现有验证函数，不把正式写入入口 m3-assemble 当作只读预演。尚未成立的接受状态和P/C/A收据不能预填，不为消除这类预期依赖而反复返修。
+
+机械中间稿仅作准备和必要核验，不为每次搬运新建一轮文学接受链。真正生产者须确认准确成稿；有含义、声源、适用条件、来源应用或采用优先级冲突的部分交文学处理，不能标为“机械”绕过。非人类类别、三读音等未决判断可在各自适用范围合并处理，未变部分不重选。
+
+### 稳定一包，审一包，继承有效未变部分
+
+沿现有18组核清全部3355成员的唯一有效归属；3355条DOS登记不等于3355次新研究或3355份新论文。每个接受包仍须真实且互异的P/C/A身份和完整覆盖；原链能否直接复用由实际输入、内容指纹及输出锁判断，不拿旧收据认证新字节。
+
+共同基底和跨包编号确定后，就绪包由真实P确认冻结；独立机械核验与文学C可针对同一准确锁稿并行，适格A读完整有效P/C及明确核验结果后处分。必要阅读不缩减，已裁结论连同声源、条件、歧义、锚点和用法限制准确继承，不重新全书研究。无关就绪包不等待整套整理完成。
+
+冻结后若发现问题，只回修受影响内容与真实依赖，重算需要更新的版本和接受链；不原地改锁、不以“只是格式”沿用失效签名。版本变化不自动等于文学重研，未受影响且仍有效的审裁继承。既有核验可复用的边界写在原有交接中，不增新台账或关卡。
+
+### 包级正式合并，再完成PROJECT收口
+
+候选全量去向与所有声明包的有效接受链齐备后，按现有标准一次受控合并表和包收据，并保留必要安装后核验。再按实际正式投影完成PROJECT的真实独立P/C/A及快照／gate收口；两级接受不伪装成一次签署，也不再扩出第三层重复验收。
+
+PROJECT负责整体组合、跨包一致性、责任链及最终QA，不重新逐项研究全部译名。覆盖检查保留3355 active、全部真实用法、必要形式及退役去向；有据保留的歧义不强行填成单一主选。真正完整通过才结束M3，此后不启动M4。
+
+## 调度与输入减负
+
+本轮以一个组合出口、一个独立机械核验通道和按实际未决范围安排的文学P/C/A接续；这不是把不同责任合并到一个身份，也不强制串行全部文学包。主任务只核版本、范围、接口并正式合并，不成为第四研究者。辅助总上限仍16，不再以达到10–12路或填满槽位为目标；实际就绪、无重叠且能消化的工作才派出。
+
+现行模型分工不变：复杂文学P／返修／独立双语C／适格A用Astra/xhigh；机械准备与核验用Luna/max。辅助不再派生、不互投prompt。不给每个辅助附整页规则和历史，只给本份有效输入、准确未完范围、差分及交付位置；文学审裁所需完整材料不省略。随读保存，部分交付标明未完／未核，不等整份无误才交接，也不把部分交付算接受。
+
+只使用现有handoff、锁稿和验证，不新建协调任务、邮箱、服务、自动化、评分或汇报体系。2026-10-12的优化仅修订接续说明；本次复工仍不改变接受契约或减免必要独立审裁。
+
+## 历史仅按依赖读取
+
+现行文学A直达 data/nomenclature/batches/attempts/，准确路径和完整版本取各有效handoff；已闭的组织五span、神识元神两构式等不再重开。旧B571／D82B只读见证在 build/cli-construction/m3-resume-natural-producers-20261007-ay/job-01/build/inputs/，旧正式文件另见安装目录prestate；不以同名新文件替代旧锁输入。
+
+0078旧生成器源码身份不可复原的既有限度保留，新复现不抹去它。更早过程经[本次收件历史](history/continuation-20261012-before-m3-closeout-simplification.md)按具体依赖查阅；历史内“未安装”“待审”“在途”等不能推翻本页当前状态。

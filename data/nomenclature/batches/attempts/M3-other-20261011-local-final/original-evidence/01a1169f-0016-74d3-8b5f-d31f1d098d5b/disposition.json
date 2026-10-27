@@ -1,0 +1,107 @@
+{
+  "counter_task_id": "01a1169f-0016-74d3-8b5f-d31f1d098d5b",
+  "role": "counter-reviewer",
+  "stage": "M3",
+  "context_policy": "full-context",
+  "status": "completed",
+  "producer_task_id": "01a1168c-32c8-79c0-ac8c-55f37af3b21d",
+  "reviewed_producer_handoff": {
+    "path": "build/cli-construction/m3-three-local-downstream-20261007-cy/job-03/handoff-locks.json",
+    "sha256": "7F1EED245258ED2C7279F7CB1F13AFFD84A8735E5A1778057091D4B6DDAAB157"
+  },
+  "reviewed_successor": {
+    "path": "build/cli-construction/m3-three-local-downstream-20261007-cy/job-03/affected-use-routing.successor.json",
+    "sha256": "1A4127E7D3B843B17181F6CC1991BBC95804CB0A689E55473226DDBDE04CA66A"
+  },
+  "c_disposition": "support_limited_successor_C01_corrected_no_new_rework",
+  "reasoning_artifact": "counter-review.md",
+  "selector": {
+    "json_pointer": "/uses_and_explicit_exclusions/137",
+    "route_ordinal_1_based": 138,
+    "item_id": "NOM-001437",
+    "anchor": "SU-001847-P0040"
+  },
+  "field_reviews": [
+    {
+      "json_pointer": "/producer_task_id",
+      "old": "01a1164e-53a9-7fe1-99a7-9195b72b8018",
+      "new": "01a1168c-32c8-79c0-ac8c-55f37af3b21d",
+      "c_disposition": "support",
+      "c_reason": "支持新后继包由真实CY生产者承担；不重署其余259行原文学责任。"
+    },
+    {
+      "json_pointer": "/route_authority",
+      "old": "producer.md + usage-routing.md + exact inherited P/C/A; navigation does not prove a new reading",
+      "new": "producer.md for the limited C01 successor; all other records retain CL producer.md + usage-routing.md and their exact inherited P/C/A, subject to CT counter-review.md and route-review.json limits; navigation is not independent name emission or new reading",
+      "c_disposition": "support",
+      "c_reason": "支持保CL及原链归属，并明确受CT可读及逐条限制约束；导航不等独立发名或新阅读。"
+    },
+    {
+      "json_pointer": "/uses_and_explicit_exclusions/137/disposition",
+      "old": "sun of a Great Heavenly Venerable; his sun/the sun and outline condition retained",
+      "new": "普通词界排除：原本／阳光明媚；非“本阳”称名，不输出NOM-001437专名；保留锚点和原导航来源。",
+      "c_disposition": "support",
+      "c_reason": "支持原本/阳光普通词界排除；七段独立源读无大天尊之阳主属、轮廓或晋阶称名，不输出NOM-001437专名。"
+    },
+    {
+      "json_pointer": "/uses_and_explicit_exclusions/137/naming_use_in_this_scope",
+      "old": true,
+      "new": false,
+      "c_disposition": "support",
+      "c_reason": "支持true改false，使实际记录与排除判断一致。"
+    },
+    {
+      "json_pointer": "/uses_and_explicit_exclusions/137/reading",
+      "old": "inherited locked P/C judgment; this index is not new full reading",
+      "new": "本限定返修P实读B571连续SU-001847-P0037—P0043；原排除及此前阅读责任仍归锁定P/C。",
+      "c_disposition": "support",
+      "c_reason": "支持只把本次七段P实读归CY，旧排除及原阅读保旧链；本C七段独立源读另署本人。"
+    }
+  ],
+  "preserved_fields": [
+    "item_id",
+    "group",
+    "anchor",
+    "surfaces",
+    "origin"
+  ],
+  "independent_source_read": {
+    "path": "c-source-read.json",
+    "start": "SU-001847-P0037",
+    "end": "SU-001847-P0043",
+    "paragraph_count": 7
+  },
+  "inherited_scope_not_new_literary_review": {
+    "unchanged_routes": 259,
+    "delta_operations": 62,
+    "preview_rows": 50
+  },
+  "inherited_limits": {
+    "basis": "build/cli-construction/m3-other-allusions-chinese-counters-20261007-ct/job-01/route-review.json",
+    "basis_sha256": "843E81B607CC8B52D0937A1D275B8B6C5B72965595FD954F8E4860921C974CAF",
+    "ordinals_are_1_based": true,
+    "context_link_only_no_name_emission": [
+      236
+    ],
+    "nested_navigation_no_duplicate_emission": [
+      190,
+      198,
+      204,
+      208,
+      213,
+      246,
+      247,
+      248,
+      249,
+      250
+    ],
+    "additional": [
+      "1103P52普通boundary泛论仍沿CT",
+      "50预览仅指定span，不可整行恢复被BZ覆盖的古妖Demon或Primordial Devil旧案",
+      "B1三处仍未裁；其余声源、条件、阶段、主属及排除保原链",
+      "导航布尔及surfaces对象标记不覆盖文学处分"
+    ]
+  },
+  "governance_limit": "C completed only; no adjudication, accepted, official receipt, whole-package re-review, future-byte approval or M3 passage.",
+  "stop_at": "M3"
+}

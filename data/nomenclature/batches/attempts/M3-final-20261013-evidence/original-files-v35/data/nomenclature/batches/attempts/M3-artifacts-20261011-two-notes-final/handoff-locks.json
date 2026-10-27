@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "artifact_type": "bounded-m3-chinese-two-notes-final-adjudication-handoff",
+  "status": "frozen-complete-independent-adjudication",
+  "literary_disposition": "accepted",
+  "formal_installation_performed": false,
+  "formal_receipts_written": false,
+  "project_acceptance": false,
+  "frozen_date_local": "2026-10-11",
+  "timezone": "Asia/Shanghai",
+  "task_id": "01a129b9-00ac-7560-b874-5a3688c443f0",
+  "role": "adjudicator",
+  "stage": "M3",
+  "language_scope": "Chinese-only",
+  "identity_evidence": {
+    "path": "stdout.jsonl",
+    "line": 1,
+    "event_type": "thread.started",
+    "thread_id": "01a129b9-00ac-7560-b874-5a3688c443f0",
+    "whole_log_frozen": false,
+    "owner_or_environment_id_used": false
+  },
+  "producer": {
+    "task_id": "01a129a0-6b93-74f0-9dd0-a5c67c3200a4",
+    "path": "build/cli-construction/m3-artifacts-two-sentences-producer-20261011-ds/job-01",
+    "handoff_sha256": "9082E626B3D82787400E1D0265CDC5F41CF57EBB003DA1D99CF03CC46D39CA6C",
+    "producer_sha256": "A6E6A7E447F7EF7849DC9FBEEC0CEE97937788ED5362E210662A5CF12F5F226B",
+    "payload_path": "proposed-two-notes.json",
+    "payload_sha256": "9D48B4B0CF728DC20808F4839835525CE5400D46B9BD0BCA10F5CACAD192CBDE"
+  },
+  "counter_reviewer": {
+    "task_id": "01a129ab-2e5d-7e40-aa5e-67b26a1c66f1",
+    "path": "build/cli-construction/m3-artifact-counter-daomo-titles-20261011-dy/job-01",
+    "handoff_sha256": "229D793FD90C79B1A5BC14C54EF845ED8A08DA002F1EA1830429C809B5B809F0",
+    "review_sha256": "CD96B0C7E8DFAB86509C55C05F1BFBFC2D8A5F1879A60D128D4E820A6BEEF0D5",
+    "field_dispositions_sha256": "1DD3B61C17CDE0599E35486A13711583C176B7FCABA52D11024A339129A172A5"
+  },
+  "scope": [
+    {
+      "item_id": "NOM-001793",
+      "field": "notes",
+      "upstream_delta_id": "D08",
+      "accepted_pointer": "/item_note_changes/0/new_value",
+      "accepted_value_sha256": "6C33B2C5E1A5153C261ADEF8A813A7C34A63D289C31842FB6068702C28CC4FE0",
+      "new_delta_count": 1
+    },
+    {
+      "item_id": "NOM-002290",
+      "field": "notes",
+      "upstream_delta_id": "D12",
+      "accepted_pointer": "/item_note_changes/1/new_value",
+      "accepted_value_sha256": "21987853F3C0D0092ADBEAF5DA1575EE2E569772F1E5D0C606B822E3E00133B2",
+      "new_delta_count": 2
+    }
+  ],
+  "inherited_adjudication": {
+    "path": "data/nomenclature/batches/attempts/M3-artifacts-20261011-chinese-remaining/adjudication.md",
+    "sha256": "705289C51FEC55C860CED8FB7BC6F5308157FD4598877F9757DFCA499ED01FC3",
+    "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "policy": "CJ/CV D08/D12有效未变部分沿原A；六notes、七挂接、DE/DJ不重裁不改署；本A仅接DS新P/C，不分叉旧C。"
+  },
+  "canonical_input_manifest": {
+    "path": "input-locks.json",
+    "sha256": "857DE6EE205F5BF3324D82226F6051F5DB56E246F7CAE9EE29B1B607A8060AD1",
+    "current_file_locks": 32,
+    "unchanged_upstream_file_locks": 31,
+    "authorization_only_delta": "AGENTS旧B4B7989F至现BEEA3016；具体复原事件及哈希在输入锁，文学字节无变。"
+  },
+  "actual_read_scope": {
+    "path": "read-scope.json",
+    "new_unique_source_paragraphs": 19,
+    "inherited_source_basis_not_claimed_as_new": 10,
+    "full_three_layer_notes_read": 2,
+    "exact_successor_deltas_read": 3,
+    "effective_locked_P_C_substance_read": "本份P/C全文及CJ/CV本案完整记录、理由和接口；原A全文；无整包重审。",
+    "new_external_access": false
+  },
+  "verification": {
+    "report_path": "qa-bounded.md",
+    "latest_pre_handoff_status": "adjudication-draft-byte-checks-pass",
+    "exit_code": 0,
+    "literary_judgment_automated": false,
+    "project_gate_run": false,
+    "chinese_projection_recomputed": false
+  },
+  "delivery": {
+    "archive_destination_parent": "data/nomenclature/batches/attempts/",
+    "formal_writer_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "target_table": "data/nomenclature/items.tsv",
+    "composition": "唯一候选组合中以DS两条完整new替代CJ D08/D12。",
+    "installation": "正式现值=old时一次换完整new；现值=new跳过；其它现值仅报对应字段冲突。不先CJ再DS。",
+    "remaining_literary_scope": [],
+    "remaining_main_task_actions": [
+      "原署归档及适用正式收据",
+      "既有QA与受控安装"
+    ],
+    "repeat_whole_scope_literary_adjudication_required": false,
+    "future_formal_subject_or_receipt_presigned": false
+  },
+  "write_boundary": {
+    "only_current_job_written": true,
+    "host_managed_files_written": false,
+    "upstream_frozen_files_written": false,
+    "source_or_formal_tables_written": false,
+    "helpers_spawned": 0,
+    "new_patch": null,
+    "new_form": null,
+    "new_english": null,
+    "new_external_conclusion": null,
+    "new_m2_acceptance": false
+  },
+  "outputs": [
+    {
+      "path": "adjudication.md",
+      "sha256": "C2AB151CF5FE938B9A8A25BB14664771F6278F7C8D4CF0AA6675E09470123919",
+      "bytes": 8806
+    },
+    {
+      "path": "dispositions.json",
+      "sha256": "4CD2570DC55CCCD623F8F065C9FF5C0408A00088F1D79B788CB8B09A41E5AA09",
+      "bytes": 5616
+    },
+    {
+      "path": "input-locks.json",
+      "sha256": "857DE6EE205F5BF3324D82226F6051F5DB56E246F7CAE9EE29B1B607A8060AD1",
+      "bytes": 16359
+    },
+    {
+      "path": "read-scope.json",
+      "sha256": "8509597A9034EEA1C44A1BE3CE9B41B625A5B37DA08E0605EDAF4515524172E9",
+      "bytes": 7768
+    },
+    {
+      "path": "qa-bounded.md",
+      "sha256": "E63EBFDEA573AEE7B6939975CDC49D3C2714FC8B9E62A63A9A5E3DD1EE16BB27",
+      "bytes": 3844
+    }
+  ],
+  "freeze_policy": "本handoff与所列五个输出此刻冻结；仅作最终只读哈希复核并报告自身摘要，随后停止。",
+  "self_locking": "不在自身内保存自哈希；最终handoff哈希单独交付。"
+}

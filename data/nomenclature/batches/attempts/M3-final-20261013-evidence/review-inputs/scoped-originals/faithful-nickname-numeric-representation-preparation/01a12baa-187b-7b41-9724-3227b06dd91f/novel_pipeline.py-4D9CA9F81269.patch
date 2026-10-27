@@ -1,0 +1,115 @@
+diff --git a/scripts/novel_pipeline.py b/scripts/novel_pipeline.py
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -930,8 +930,9 @@
+     "star-domain",
+     "realm-place",
+     "continent",
+     "manifestation",
++    "named-individual",
+     "ancient-god",
+ }
+ TERM_CATEGORIES = {
+     "core-concept",
+@@ -967,10 +968,22 @@
+         "author",
+         "manifestation",
+         "ancient-god",
+     },
+-    "nickname": {"person", "author", "manifestation", "ancient-god"},
+-    "alias": {"person", "author", "manifestation", "ancient-god"},
++    "nickname": {
++        "person",
++        "author",
++        "manifestation",
++        "ancient-god",
++        "named-individual",
++    },
++    "alias": {
++        "person",
++        "author",
++        "manifestation",
++        "ancient-god",
++        "named-individual",
++    },
+     # Personal titles are conceptually owned by their person entity when the
+     # title is an alias/form, while freestanding ranks may have term owners.
+     "title": {
+         "person",
+@@ -7697,8 +7710,35 @@
+     return {**report, "dry_run": False, "formal_acceptance": True, "snapshot_complete": True}
+ 
+ 
+ 
++def _is_english_script_form(value: str) -> bool:
++    has_latin_letter = bool(
++        re.search(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]", value)
++    )
++    has_cjk_script = bool(
++        re.search(
++            r"[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF"
++            r"\u3040-\u30FF\uAC00-\uD7AF]",
++            value,
++        )
++    )
++    return has_latin_letter and not has_cjk_script
++
++
++def _is_supported_numeric_title_name(
++    value: str, item: dict[str, str] | None
++) -> bool:
++    if item is None or item.get("kind") != "title":
++        return False
++    zh_form = item.get("zh_form", "")
++    return (
++        isinstance(zh_form, str)
++        and re.fullmatch(r"[0-9]+", zh_form) is not None
++        and value == zh_form
++    )
++
++
+ def validate_nomenclature(
+     corpus: Corpus,
+     critical_sha256: str,
+     *,
+@@ -7733,20 +7773,8 @@
+         errors.extend(
+             f"Codex task receipts: {message}" for message in receipts["errors"]
+         )
+ 
+-    def is_english_script_form(value: str) -> bool:
+-        has_latin_letter = bool(
+-            re.search(r"[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]", value)
+-        )
+-        has_cjk_script = bool(
+-            re.search(
+-                r"[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF"
+-                r"\u3040-\u30FF\uAC00-\uD7AF]",
+-                value,
+-            )
+-        )
+-        return has_latin_letter and not has_cjk_script
+     manifest = load_json(effective_manifest_path)
+     external_route = _m2_external_route(manifest)
+     if external_route and _chinese_only:
+         # This is the Chinese view used after later English-only promotion.
+@@ -8958,15 +8986,16 @@
+                 ):
+                     errors.append(
+                         f"{prefix}: rendering review receipt is not the item's exact M3 package reviewer"
+                     )
+-            if row["english_form"].strip() and not is_english_script_form(
+-                row["english_form"]
++            item = item_owners.get(row["item_id"])
++            if row["english_form"].strip() and not (
++                _is_english_script_form(row["english_form"])
++                or _is_supported_numeric_title_name(row["english_form"], item)
+             ):
+                 errors.append(
+                     f"{prefix}: approved english_form must use an English-script form with Latin letters and no CJK text"
+                 )
+-            item = item_owners.get(row["item_id"])
+             if item is not None and item["kind"] in NOMENCLATURE_NAME_KINDS:
+                 if final_name_analyses[row["item_id"]] != 1:
+                     errors.append(
+                         f"{prefix}: approved name rendering requires exactly one approved name analysis"

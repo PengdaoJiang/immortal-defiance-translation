@@ -1,0 +1,3705 @@
+{
+  "metadata": {
+    "artifact": "M2 Chinese nomenclature kind-field projection draft",
+    "status": "draft_pending_independent_Astra_counter_review_and_third_task_adjudication",
+    "formal_acceptance": false,
+    "receipt_written": false,
+    "inputs": {
+      "formal_items_tsv": {
+        "path": "data/nomenclature/items.tsv",
+        "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F"
+      },
+      "candidate_items_tsv": {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048"
+      },
+      "current_critical_text": {
+        "path": "build/zh-critical.txt",
+        "sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00"
+      }
+    },
+    "filter": "shared item_id only; selected exactly where formal/candidate kind pair is artifact->material, material->artifact, or ability->material; no notes-only/owner-only differences, no new items",
+    "counts": {
+      "screened_shared_ids": 33,
+      "old_to_candidate_pairs": {
+        "artifact->material": 29,
+        "material->artifact": 1,
+        "ability->material": 3
+      },
+      "proposals": {
+        "propose_candidate_kind": 32,
+        "retain_formal_kind_against_candidate": 1
+      },
+      "proposed_kind_counts": {
+        "artifact": 2,
+        "material": 31
+      },
+      "owner_pointer_conflicts_if_adopted": 32,
+      "counter_review_member_rows": {
+        "first_positive_four": 28,
+        "first_remaining_positive": 1,
+        "alchemy_body": 0
+      }
+    },
+    "source_locks_and_review_scope": {
+      "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl": {
+        "sha256": "74B02B967297ED883D38C8D51F88B618B7C612455A28D67A34574B16A5287038",
+        "matched_rows": 18
+      },
+      "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl": {
+        "sha256": "1924571B834B249409609B8DE4FA014D16A029FFABBC29FB9C5E7E15E9511760",
+        "matched_rows": 18
+      },
+      "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl": {
+        "sha256": "13B3B0BA7E3CFA56FE55480CE8D0C4D4483B8CD538873C97FDF166819ABCAF0E",
+        "matched_rows": 28
+      },
+      "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl": {
+        "sha256": "F191B4EDF3D35DB79CE759532A9E58BE21FAB6BE55866724E199518BBE7D6A56",
+        "matched_rows": 28
+      },
+      "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md": {
+        "sha256": "35D1262281C00E4FC25C328E15DAB4C53139C7FCF65F519DA8EBBD07A413577C",
+        "matching_target_members": 28
+      },
+      "data/nomenclature/discovery/r1-20261004-first-remaining-positive.counter-review.md": {
+        "sha256": "4DA5F88F3171F385E47E47C78324013461C32829A5D5FDAE5865800F98749645",
+        "matching_target_members": 1
+      },
+      "data/nomenclature/discovery/r1-20261004-alchemy-body.counter-review.md": {
+        "sha256": "6B7B0FB0432BE7F3913E17E0CB4A0550639960B8E0BAD57DB608C6E84921FCA0",
+        "matching_target_members": 0
+      },
+      "data/nomenclature/discovery/r1-20261004-alchemy-body.adjudication.md": {
+        "sha256": "69568CFDC4467064542675466EA370E85676B85056DB4DA555BFCA969E1652E2"
+      },
+      "data/nomenclature/discovery/r1-20261004-first-positive-four.adjudication.md": {
+        "sha256": "EE11727CC6C2C541299EA33DE00083B6879AF5355CD26FE7B203632695836957"
+      },
+      "data/nomenclature/discovery/r1-20261004-first-remaining-positive.adjudication.md": {
+        "sha256": "A16DFDB6583B2A620ABAD9F00B3334E86CF1767CEF69506570B12DE6D7E5D16E"
+      },
+      "data/nomenclature/schema.md": {
+        "sha256": "46C402F0B2E15BAFE3C82E7E5D2AD600E956D3B47297CB46BD1041458D8C5273"
+      },
+      "data/termbase/entities.tsv": {
+        "sha256": "A8AF362868122E57ECC730BA86B153C88165E37DE2A2A4A71654E4B40CCE1E5B"
+      },
+      "data/termbase/terms.tsv": {
+        "sha256": "EEFE6792F30050B823BE08E402F662A114BE9E4E8FFB3D972A644A8961DF34CC"
+      },
+      "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl": {
+        "sha256": "ACBAE9E17235ECDFDDFBE89FAE2F568567F31F76DF9FD53047C72B6E21B4FC5F",
+        "target_scope_rows": 25,
+        "target_item_members": 32
+      },
+      "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl": {
+        "sha256": "3FE8FDBB6BD1ACE90C03AB32B642EA60882522D2FE9A680D10F4C8B13D5A3E92",
+        "target_scope_rows": 25
+      }
+    },
+    "rule_under_review": "material covers these consumable medicinal products and named alchemical/energetic resources; artifact covers a complete garment or an object functioning as a weapon/munition. This is a local proposal based on referent and function, not an automatic suffix rule; independent review may revise it.",
+    "owner_handling": "canonical_owner_id and all M3 naming fields remain unchanged. The 32 incompatible current owner-category pointers are only flagged; no clearing, reassignment, pinyin, English-field, receipt, or control write is made.",
+    "out_of_scope": "No external web research, no chemical/medical or object-history research, no all-use scan, no N1 completion claim, no English candidate or M3 naming work.",
+    "historic_n0_scope_rows_read": 25,
+    "historic_n0_target_members_with_rows": 32,
+    "historic_n0_target_members_without_scope_row": [
+      "NOM-000914"
+    ]
+  },
+  "members": [
+    {
+      "item_id": "NOM-000061",
+      "zh_form": "夺灵丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "按月、按粒配给并增加灵气的可消耗丹药；按剂量消费的药物指称，不是持用器具。药效限于本书明文。",
+      "first_source_unit": "SU-000020",
+      "context_anchor": "SU-000020-P0010",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0023",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘夺灵丹’是恒岳派内门弟子每月从丹房领取的丹药，按粒配给，作用是增加灵气。‘夺灵’写其聚取、增益灵气的效用，不是夺走服药者灵力的毒丹。；构形：[夺灵]＋[丹（丹药／丹体类名）]。；义界：不把‘夺灵’理解为夺走服药者灵力，也不与夺灵功法、普通灵丹或丹房本身合并；按月按粒领取说明它是具体丹药。；不确定性：恒岳派内门月例丹药及增加灵气的作用为高置信；配方、品级和是否适用于所有修士未被披露。；证据锚：SU-000020-P0010。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00198",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00198",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000061",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000061"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00198",
+          "row_sha256": "0D269A5816CBFB9F4E0A87AB0F93C39E12442E63538391E67DBE610251AF1275"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00198",
+          "row_sha256": "C701C339ADF7E09C7C0CF7574F8DD350CD666A7A0DE2E0DD83BDD48E7228FA21"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000061",
+          "row_sha256": "ECC8BD8EC2C8DC881192F1E0935E8FCB434D80DB8609D3E2D2376813F8AE3F4D"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000061",
+          "row_sha256": "AC4BD90C9BAA8A8548D1189B6E18CB92221F700D364490620644E7489996D83F",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 208,
+          "row_text": "| NOM-000061 | 夺灵丹；增加灵气的配给丹药 | 限／S26 | 丹药炼制语域有用；夺灵、按月供给、药效为书内，不指古方或金石配方。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000020"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 61,
+        "row_id": "M2G-ITEM-000061",
+        "row_sha256": "AC4BD90C9BAA8A8548D1189B6E18CB92221F700D364490620644E7489996D83F",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00198",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000061"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00198"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00031",
+            "M2A-ITEM-00198"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000069",
+      "zh_form": "造化丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "一炉换取修为增长的珍贵修炼丹药，承担消耗性药剂功能；未披露的配方、品阶和突破保证不补写。",
+      "first_source_unit": "SU-000031",
+      "context_anchor": "SU-000031-P0006",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0024",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘造化丹’是恒岳派极珍贵的修炼药物，王卓之师以一炉丹药换来他修为迅速增长。现有情节只说明服后能加快进境与其高价值，并未交代配方或保证突破某一境界。；构形：[造化]＋[丹（丹药／丹体类名）]。；义界：不把抽象的‘造化’、普通丹药或一切能助修炼的药物都称造化丹，也不从高价换取进境推成必然突破某境的保证。；不确定性：恒岳派珍贵丹药及能显著加快王卓修炼为高置信；配方、品阶、剂量和具体突破门槛均未披露。；证据锚：SU-000031-P0006。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00206",
+        "data/nomenclature/discovery/m2-curated-c-items-v1.jsonl#M2C-ITEM-0002",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00206",
+        "data/nomenclature/discovery/m2-curated-c-counter-v1.jsonl#M2C-ITEM-0002",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000069",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000069"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00206",
+          "row_sha256": "EC792A990632FD4528AEA8DDE646A04CE48952977CBC9767557EFC845225B3BD"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-c-items-v1.jsonl",
+          "row_id": "M2C-ITEM-0002"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00206",
+          "row_sha256": "763F295598D8E61737E25779E2739D441328C6748206BBEBB98C08189E63A283"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-c-counter-v1.jsonl",
+          "row_id": "M2C-ITEM-0002"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000069",
+          "row_sha256": "3E0DE3B19A11AAAB63180401000D20824038B62D55BCE6C97252C916F500B0B2"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000069",
+          "row_sha256": "93FF2E5708580C1482633107372BCB263A69DDE342B8841ED01DAE459C9CF887",
+          "prior_review_disposition": "rework",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 212,
+          "row_text": "| NOM-000069 | 造化丹；珍贵助修丹药 | 限／S26 | 只接丹药背景；造化构件没有在本批取得专项历史解释，丹效不承诺现实。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000031"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 69,
+        "row_id": "M2G-ITEM-000069",
+        "row_sha256": "93FF2E5708580C1482633107372BCB263A69DDE342B8841ED01DAE459C9CF887",
+        "previous_disposition": "rework",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00206",
+            "data/nomenclature/discovery/m2-curated-c-counter-v1.jsonl#M2C-ITEM-0002",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000069"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00206",
+            "data/nomenclature/discovery/m2-curated-c-items-v1.jsonl#M2C-ITEM-0002"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00203",
+            "M2A-ITEM-00206",
+            "M2C-ITEM-0002"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000242",
+      "zh_form": "天离丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "可按粒领取的稀少灵丹，用于助结丹并稳固进阶；奖赏制度不是丹药本体，成功率与余量仍未详。",
+      "first_source_unit": "SU-000123",
+      "context_anchor": "SU-000123#heading",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0075",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘天离丹’是火焚国不足三十粒的珍品灵丹，可增加结丹机会，结丹修士服下还可使进阶后直接稳定；主药已经断绝。它被设为月度杀敌最高者的奖励，并促使王林改变不参战的打算。；构形：[天离]＋[丹（丹药／丹体类名）]。；义界：不把所有助结丹丹药、月度奖励制度或‘天离’境界归入；火焚国稀少且主药断绝的具体珍品丹才属本项。；不确定性：增结丹机会、稳固进阶及奖励驱动为高置信；成功率、配方和剩余实际数量只知大致范围。；证据锚：SU-000123#heading。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00056",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00056",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000242",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000242"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00056",
+          "row_sha256": "4A2F3008E532E6DF0DC527C097B33E6902916F8562A85DCCFBCB7F181EE40F40"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00056",
+          "row_sha256": "F31EAC283625D64932A13F4A10BDF4D673FA572E0F5BA8E6F18E5C6C7748A552"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000242",
+          "row_sha256": "68EFAF6F99192C4EBC74BC0811E8D61E29D434876DE064F65F94E2975B12700D"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000242",
+          "row_sha256": "B56A10CC6C3E215529271D01AB9B5C131E604A00CC8829E40F04857179FEC844",
+          "prior_review_disposition": "rework",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 235,
+          "row_text": "| NOM-000242 | 天离丹；助结丹和稳固进阶的灵丹 | 限／S26 | 丹药背景适用；“天离”没有在本批认证卦理或古方，不以功效强造出处。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000123"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 242,
+        "row_id": "M2G-ITEM-000242",
+        "row_sha256": "B56A10CC6C3E215529271D01AB9B5C131E604A00CC8829E40F04857179FEC844",
+        "previous_disposition": "rework",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "正文在SU-000123-P0001以‘洛河门元婴修士中走出一个全身干瘦的老者，他身穿黑袍，脸上刻满了深深的皱纹，目光昏暗，看起来没有任何精神，此时他眼皮略翻，沙哑的说道：“每个月杀敌最多者，可获天离丹一枚！”’将‘天离丹’锁定为可持有、操作或传承的器物／法宝。",
+          "sense_boundary_zh": "重写实际sense、构词边界、反例与首见论证；不得保留producer通用模板作为N1结论。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00056",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000242"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00056"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00056"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000263",
+      "zh_form": "修丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "由被祭结丹修士的修为炼成、服后增强神通的丹剂；以人为材是小说机制，不把它扩写成现实外丹操作。",
+      "first_source_unit": "SU-000135",
+      "context_anchor": "SU-000135-P0041",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0085",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘修丹’是以被通缉的结丹修士为祭品，将其全身修为炼成的丹药；服下后可增强神通。这里的‘修’落在被凝炼的修为，不是‘修炼丹药’的省写，也不同于普通结丹。；构形：[修]＋[丹]。；义界：不把修炼丹药的动作、普通修为或结丹过程收入；被通缉者全身修为被炼成可服丹药才是修丹。；不确定性：祭献来源、丹药形态和增强神通作用为高置信；炼制细节、增幅幅度及副作用未披露。；证据锚：SU-000135-P0041。",
+      "historic_formal_notes_locator_refs": [],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000263",
+          "row_sha256": "AB2F104436854D82976CC4C1402639A57EC55F081E71A9A51269552BF5E97DF2",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 237,
+          "row_text": "| NOM-000263 | 修丹；祭炼修士修为所得之丹 | 限／S26 | 借丹药炼成的语域作对照；以人为材是本书暴力机制，不认证为传统外丹实作。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000135"
+      ],
+      "historical_scope_conflict_and_resolution": {
+        "n0_producer_counterreview_scope": "SU-000135 P/C scope rows describe “修丹” as 修习丹道; the C disposition is scope-level inventoried and does not resolve the later item-specific pill sense.",
+        "later_item_specific_m2_chain": "M2A-ITEM-00366 producer/counter rows and M2G-ITEM-000263 review the exact P0041/P0007 attestations; C expressly says this “修丹” is a obtained and ingested pill, not 修炼丹道, while the prior kind verdict remains artifact.",
+        "scope_for_this_projection": "本稿依当前条目NOM-000263在SU-000135-P0041锁定的药物义；保留两条历史记录，不合并sense，不改旧稿。"
+      },
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 263,
+        "row_id": "M2G-ITEM-000263",
+        "row_sha256": "AB2F104436854D82976CC4C1402639A57EC55F081E71A9A51269552BF5E97DF2",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "正文在SU-000138-P0007以‘其余的修士，一个个沉默不语，忽然一人开口说道：“内海使者来临在即，老夫这次绝不甘心把百年积蓄拱手送出，这是唯一的机会，一旦能杀死此人，得到修丹，我定可达到结丹后期，到时便可保住积蓄。”’将‘修丹’锁定为可持有、操作或传承的器物／法宝。反审义界：语境明确‘修丹’为所得并服用的丹药，不是‘修炼丹道’动作；归artifact并锁定名物。",
+          "sense_boundary_zh": "kind由technique改为artifact。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00366",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000263"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00366"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00366"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000267",
+      "zh_form": "黑色谭布长衫",
+      "formal_kind": "material",
+      "candidate_kind": "artifact",
+      "proposed_kind": "artifact",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "整词指男子所穿的长衫，是服饰成品而非织物材料。仅将kind改为artifact；“谭布”字形与材质词源仍按M1未决保留。",
+      "first_source_unit": "SU-000144",
+      "context_anchor": "SU-000144-P0033",
+      "source_status": "unresolvable-source",
+      "alignment_issue_ids": "ISSUE-M1-FOR-U002",
+      "canonical_owner_id_unchanged": "TERM-0183",
+      "existing_owner_category": "material",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘黑色谭布长衫’是男子所穿的黑色长衫，与方巾一道衬出文士般儒雅外表。‘谭布’是基准文本的实际用字；缺少另一中文见证时只保留这一材质写法，不擅改为别字。；构形：[黑色]＋[谭布]＋[长衫]。；义界：不擅改‘谭布’为别字，也不把方巾、男子身份或任何黑长衫归并；原文完整衣着表层须保留。；不确定性：黑色长衫与儒雅外观功能为高置信；‘谭布’材质词缺少另一中文见证，真实词源和是否讹字保持不确定。；证据锚：SU-000144-P0033。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00369",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00369",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000267",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000267"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00369",
+          "row_sha256": "5266B7706994D90AA620FF9B647E956730560C6B98ABEAEE39E2F22B3D33CA92"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00369",
+          "row_sha256": "257EE4A5D2162D8068ED1F7D4C7018FD5F6EEB88BFCEACB9FE9D49723D54743C"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000267",
+          "row_sha256": "DFA38274FAF038A135040A21E2A68EC2BE66AE4F9BB296937CAB0814EECC673C"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000267",
+          "row_sha256": "5B4CFCA0E65476201EFC7FC70B69DE3F143B9DC968373685C92BFDEE83C9ED21",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "material",
+            "recommended": "material",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [],
+      "historic_n0_literary_scope_ids": [
+        "SU-000144"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 267,
+        "row_id": "M2G-ITEM-000267",
+        "row_sha256": "5B4CFCA0E65476201EFC7FC70B69DE3F143B9DC968373685C92BFDEE83C9ED21",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "material",
+          "recommended": "material",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "服饰材质槽确定存在，但字形无法唯一复原；保留观测表层和M1未决约束。反审义界：此项确受ISSUE-M1-FOR-U002约束：‘谭/绸/其他织物’无法由单一底本排他恢复；保留原形与unresolvable-source，不猜改材质。",
+          "sense_boundary_zh": "重写实际sense、构词边界、反例与首见论证；不得保留producer通用模板作为N1结论。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00369",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000267"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00369"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00369"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000270",
+      "zh_form": "疗伤丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "受伤时按粒吞服的伤药，属于消耗性丹剂；不推定即时痊愈、起效时长或完整疗效。",
+      "first_source_unit": "SU-000146",
+      "context_anchor": "SU-000146-P0052",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0185",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘疗伤丹’是李慕婉送给王林、在受伤时按粒服用的丹药；王林胸口作痛、仍在飞遁时立即吞下一粒。这里确认的是医治伤势的用途，不表示服后必能瞬间痊愈。；构形：[疗伤]＋[丹（丹药／丹体类名）]。；义界：不把所有丹药、即时痊愈神通或疗伤过程本身称疗伤丹；受伤时按粒吞服的医伤药物才属本项。；不确定性：李慕婉赠药和王林飞遁中服下一粒为高置信；起效速度、治愈范围和品阶未完全展现。；证据锚：SU-000146-P0052。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00372",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00372",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000270",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000270"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00372",
+          "row_sha256": "83A83AE702B7BF9743F80EA9D4F3D015EC059E0018B3C3865CA420361030F951"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00372",
+          "row_sha256": "DD9DED52E261A8D2C875D76FF1686CCE46ED691EF7E7EAF4C3893C5AC5129287"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000270",
+          "row_sha256": "21F6DE7CA6C3F0145ECDBFF7ED5AA37D6949BE3BCB89B7630E0AF000C7EB344A"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000270",
+          "row_sha256": "CE162E2C2AE6AFADFAC9049E143C40F7642FD5912FB9DBB20FA94CAF66EB9E77",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 238,
+          "row_text": "| NOM-000270 | 疗伤丹；按粒服用的伤药 | 限／S26 | 丹药类背景足够，疗效与配方不外证化；一般药名无需强求古方。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000146"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 270,
+        "row_id": "M2G-ITEM-000270",
+        "row_sha256": "CE162E2C2AE6AFADFAC9049E143C40F7642FD5912FB9DBB20FA94CAF66EB9E77",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00372",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000270"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00372"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00372"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000271",
+      "zh_form": "化地丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "针对结丹期小境、成功率有高低且失败仍增厚灵力的药；名称不使它成为遁术，概率和配方不外推。",
+      "first_source_unit": "SU-000147",
+      "context_anchor": "SU-000147-P0006",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0088",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘化地丹’是提升结丹期小境的珍贵丹药，从初期升中期成功率很大，中期升后期略低，即使失败也会增厚灵力、为日后进阶打底；青衫老者用一粒丹招揽王林同行。它不是使身体化入大地的遁术。；构形：[化地（专名成分，语源未明）]＋[丹]。；义界：不从名称推出化入大地、土遁或改造地形，也不与其他进阶丹合并；它针对结丹小阶并在失败时增厚灵力。；不确定性：初升中成功率较大、中升后略低及失败收益为高置信；‘化地’词源、具体概率和配方未知。；证据锚：SU-000147-P0006。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00373",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00373",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000271",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000271"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00373",
+          "row_sha256": "F4F62AC317A2AA863181A5020287486651BCEE7F00161FA6EBA67F209F30A7A3"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00373",
+          "row_sha256": "F88BF6390084EE415D7A503F2A4A69A09A523325C077ADA308EE61D42E1FDAA6"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000271",
+          "row_sha256": "820C3ADE832C564F991B6497BFEC39DC3596743941E7465BC8631B8D8CBB103B"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000271",
+          "row_sha256": "B45072784A48DE2D17BBF29951D7171601F5C79218909A7C0F755A79EF0F4D00",
+          "prior_review_disposition": "rework",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 239,
+          "row_text": "| NOM-000271 | 化地丹；提高结丹小境的药 | 限／S26 | 丹药背景；成功概率和失败后增灵力均留小说层。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000147"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 271,
+        "row_id": "M2G-ITEM-000271",
+        "row_sha256": "B45072784A48DE2D17BBF29951D7171601F5C79218909A7C0F755A79EF0F4D00",
+        "previous_disposition": "rework",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00373",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000271"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00373"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00373"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000272",
+      "zh_form": "婴变丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "一粒可提供跃入婴变期的机会，所指为传说中的晋阶丹药；机会不等于必成，配方及实例未明。",
+      "first_source_unit": "SU-000147",
+      "context_anchor": "SU-000147-P0023",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0089",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘婴变丹’是传说中可帮助服食者跃入婴变期的丹药，服下一粒便有获得该境修为的机会。它提供的是晋阶机会而非必然成功，也不是婴变修士日常服用的泛称。；构形：[婴变]＋[丹（丹药／丹体类名）]。；义界：不作婴变修士日常丹、婴变境本身或必成承诺；服一粒只提供跃入婴变期的机会。；不确定性：传说级晋阶丹与机会性效果为中高置信；实际成功实例、成功率和配方尚未给出。；证据锚：SU-000147-P0023。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00374",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00374",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000272",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000272"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00374",
+          "row_sha256": "CFE70587FB20D7091E1DE3502E557D94D7A23BC66E427B4340B8964F063AEF85"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00374",
+          "row_sha256": "EEFC7401F16FD05B26CFF9165115DD2D36B44070FDFFA7A76E207A41F7470DD7"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000272",
+          "row_sha256": "768E8EEC03845B302CCF1E17AAD7DFBD5A22E725A9B60F337A4F19E91DB8C03E"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000272",
+          "row_sha256": "92F9F0593C7CE23551227B77C6924325BDA2D635FF239A684CC8C1DF2F9CD74B",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 240,
+          "row_text": "| NOM-000272 | 婴变丹；传说助入婴变的药 | 限／S26、S22 | 丹药与婴变母题分别保留；传说机会不是必达境界，不证历史同方。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000147"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 272,
+        "row_id": "M2G-ITEM-000272",
+        "row_sha256": "92F9F0593C7CE23551227B77C6924325BDA2D635FF239A684CC8C1DF2F9CD74B",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00374",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000272"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00374"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00374"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000273",
+      "zh_form": "立婴丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "结婴时服用、略增成功机会的稀有药剂；保留“略增”与层级稀有，不把它当保证成婴的器物。",
+      "first_source_unit": "SU-000147",
+      "context_anchor": "SU-000147-P0026",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0090",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘立婴丹’是在结婴时服用、略增成功机会的稀有丹药，三级国家极罕见，四级也不多，丹方掌握在五级修真国手中；青衫老者以它利诱刚结丹的王林。它助成元婴，却不保证必成。；构形：[立婴]＋[丹（丹药／丹体类名）]。；义界：不与婴变丹、结婴过程或保证成婴的灵药混同；它只在结婴时略增成功机会。；不确定性：稀有程度、五级国掌方及青衫老者利诱用途为高置信；‘略增’没有量化且不排除失败。；证据锚：SU-000147-P0026。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00375",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00375",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000273",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000273"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00375",
+          "row_sha256": "DE6250A87992CCA9C88FD09F24E7359F70D3E716657F0A6D215BEB3D104078D6"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00375",
+          "row_sha256": "E890AED15F0EB4788935EB77A76CF1EE61F7718F05C78762DED90B7A1D0A6BF6"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000273",
+          "row_sha256": "F830B7C70E22499D48F821C0EA7B74CDB484AA48D70BBB06364C88365B47024D"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000273",
+          "row_sha256": "F9CE5195C84741C2BE2D61DA16CBC2AC2468A6717CCF2C78F7F86EC1C8480F82",
+          "prior_review_disposition": "rework",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 241,
+          "row_text": "| NOM-000273 | 立婴丹；结婴时略增成功机会 | 限／S26、S22 | 炼药与婴形背景相关；“略增”、稀有性及配方掌握层级不能削掉。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000147"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 273,
+        "row_id": "M2G-ITEM-000273",
+        "row_sha256": "F9CE5195C84741C2BE2D61DA16CBC2AC2468A6717CCF2C78F7F86EC1C8480F82",
+        "previous_disposition": "rework",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00375",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000273"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00375"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00375"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000281",
+      "zh_form": "防毒丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "含在口中抵毒且随防护缩小的丹体，表现为消耗性药物；不泛化为护身器具或全毒免疫。",
+      "first_source_unit": "SU-000155",
+      "context_anchor": "SU-000155-P0037",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0191",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘防毒丹’是孟驼子赠给王林、含在口中抵御毒物的丹药；经过一段时间后丹体缩小一半，显示它在防护中持续消耗。它不是中毒后才服的解药，也不能据此认定可挡一切毒。；构形：[防毒]＋[丹（丹药／丹体类名）]。；义界：不与中毒后使用的解药、一般护体法宝或所有毒物克星合并；含在口中并在防护时持续缩小的丹药才属本项。；不确定性：孟驼子赠药、口含用法和消耗现象为高置信；所挡毒类、时限与半丹剩余效力未知。；证据锚：SU-000155-P0037。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00381",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00381",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000281",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000281"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00381",
+          "row_sha256": "4CCF652A37EDA01F2A7AFA5631BFA416524417C795CE3E4FE18AF1A0CB24013C"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00381",
+          "row_sha256": "89145B92695446AA1DAF37EAB9589907BEB8A4968317240971DEE67CA9DF3ECB"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000281",
+          "row_sha256": "FBAAD687AE25E68017937CD9AA14C1995BFFDE22F550949F823743AA6EA1ECF2"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000281",
+          "row_sha256": "88C2057F85687185713F141249DFC7FF69CA8FF8B75E573D05218F8E2DA26DF9",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 242,
+          "row_text": "| NOM-000281 | 防毒丹；含口抵御毒物的丹药 | 限／S26 | 丹药背景可用；含服方式与抗毒力为书内，不作真实药效说明。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000155"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 281,
+        "row_id": "M2G-ITEM-000281",
+        "row_sha256": "88C2057F85687185713F141249DFC7FF69CA8FF8B75E573D05218F8E2DA26DF9",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00381",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000281"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00381"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00381"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000335",
+      "zh_form": "修魔丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "本书明示的五品丹药，具体药效未披露；“修魔”不把药物改成能力或法器。",
+      "first_source_unit": "SU-000199",
+      "context_anchor": "SU-000199-P0012",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0118",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘修魔丹’是李慕婉炼成的五品丹药，后来列为云天宗三宝之一。王林曾从名字追问它是否真能使人‘修魔’，但正文在此只坐实品阶与来历，不能据字面虚构药效。；构形：[修魔（丹名中的不透明专名成分）]＋[丹]。；义界：不从名字虚构使人修魔、服务魔修或强化魔功，也不与普通五品丹混称；李慕婉所炼、列云天宗三宝的专丹才属本项。；不确定性：品阶、炼制者和宗门地位为高置信；王林的追问反而表明具体药效未披露。；证据锚：SU-000199-P0012。",
+      "historic_formal_notes_locator_refs": [],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000335",
+          "row_sha256": "CAC1620CB21133516984351E4F081D61B74F86E74987ADDAC5AB0BC6A142009A",
+          "prior_review_disposition": "rework",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 245,
+          "row_text": "| NOM-000335 | 修魔丹；五品药物 | 限／S26 | 只保丹药类义，魔的宗教背景未由本批采用，品阶为小说。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000199"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 335,
+        "row_id": "M2G-ITEM-000335",
+        "row_sha256": "CAC1620CB21133516984351E4F081D61B74F86E74987ADDAC5AB0BC6A142009A",
+        "previous_disposition": "rework",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00423",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000335"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00423"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00423"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000337",
+      "zh_form": "筑基丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "辅助凝气修士冲击筑基的丹药，作为可消耗药剂；与筑基境及筑基过程分开，不能推为必成。",
+      "first_source_unit": "SU-000200",
+      "context_anchor": "SU-000200-P0073",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0218",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘筑基丹’是凝气修士冲击筑基时可借助的珍贵丹药，被列为化解筑基失败的三种办法之一。它能增加破关机会，却不等于服下便必然筑基成功。；构形：[筑基]＋[丹（丹药／丹体类名）]。；义界：不把筑基过程、筑基境或任何能增修为的丹药都叫筑基丹；它只是冲击筑基失败风险的辅助办法之一。；不确定性：用途和珍贵性为高置信；增益幅度、失败后果与是否适合所有凝气修士未知。；证据锚：SU-000200-P0073。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00425",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00425",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000337",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000337"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00425",
+          "row_sha256": "CD18E26D1C55B94DCB2A3EF3B4F046C2BCE49132E7C405BA2FE65BD7198E0C09"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00425",
+          "row_sha256": "F3069793404F7A7DF9BA544AF5BBC5DCF3B8D3CDA86969142EA3C541FF44B530"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000337",
+          "row_sha256": "38151FB752E9D2CE36C8CB330127438D845EB306772B31916CF1D3E484A8AF63"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000337",
+          "row_sha256": "C2CE5D2A1C3B16AE54B3BE8BE94D545900365987ECC2F08911BC756AB628A0B9",
+          "prior_review_disposition": "rework",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 246,
+          "row_text": "| NOM-000337 | 筑基丹；助冲击筑基的丹药 | 限／S26、S24 | 分开药物与奠基目标；不能把它并入筑基境或称古代已有这份配方。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000200"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 337,
+        "row_id": "M2G-ITEM-000337",
+        "row_sha256": "C2CE5D2A1C3B16AE54B3BE8BE94D545900365987ECC2F08911BC756AB628A0B9",
+        "previous_disposition": "rework",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00425",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000337"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00425"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00425"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000338",
+      "zh_form": "一品灵丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "灵丹体系中的第一品药物类别，不是独立器具或“一枚”计数；品阶标准只按小说使用。",
+      "first_source_unit": "SU-000200",
+      "context_anchor": "SU-000200-P0083",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0219",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘一品灵丹’是灵丹品阶中的第一品；筑基丹被明确归入此品，程贤因此说自己等人无力炼制且没有丹方。这里的一品标药物等级，不是‘最好的一品’这一日常评价。；构形：[一品]＋[灵丹]。；义界：不是一枚最好的丹、五品丹或一品数量；筑基丹被归入的第一品药物等级才是本项。；不确定性：品阶和程贤等人无力炼制为高置信；整套品级从一到几、各品统一标准需结合其他条目。；证据锚：SU-000200-P0083。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00426",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00426",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000338",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000338"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00426",
+          "row_sha256": "84D819E3000AEB10C4CEB45408227EFA66B2E544A1C21CE2B1A0A2FA1A6EAAEF"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00426",
+          "row_sha256": "C2FFB6357FBAC8BCA065FC875ECA2FFA3AE553ED7F27A0C92E17E1866EF76AA6"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000338",
+          "row_sha256": "C7B4BEE07235790EDD9032DE6DE9C6B3E3820F5EB8B6FC8E49608E39CAFA14E4"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000338",
+          "row_sha256": "B59E8EE2BD9D34CF0C7E28AB6FA7A8929BA6CA0BBBB69058E47F81353FAAC401",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 247,
+          "row_text": "| NOM-000338 | 一品灵丹；第一品药物 | 限／S26 | 丹药炼制背景；品数不是药丸枚数或现实官阶。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000200"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 338,
+        "row_id": "M2G-ITEM-000338",
+        "row_sha256": "B59E8EE2BD9D34CF0C7E28AB6FA7A8929BA6CA0BBBB69058E47F81353FAAC401",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00426",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000338"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00426"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00426"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000339",
+      "zh_form": "培元丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "王林炼制并按枚服用、用于增进修为的丹药成品；七枚是实际服量，不因此变为器具。",
+      "first_source_unit": "SU-000198",
+      "context_anchor": "SU-000198-P0090",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0220",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘培元丹’是王林以大量药材炼出的增进修为之丹。他配合灵液与逆天珠的时间差服用七枚，在现实两个月内由凝气三层升至八层，显示其在早期修炼中的加速作用。；构形：[培元]＋[丹（丹药／丹体类名）]。；义界：不把灵液、筑基丹或所有培补元气的药物归入；王林一次炼成并连续服七枚的具体增修丹才属本项。；不确定性：配合灵液与天逆时间差加速凝气为高置信；七枚各自贡献和长期副作用未被区分。；证据锚：SU-000198-P0090。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00427",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00427",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000339",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000339"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00427",
+          "row_sha256": "1B1E62EA5742A05BD1A64ADD825A16D1C19F3527821054438802C54D0469359F"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00427",
+          "row_sha256": "998890E47D49C85FC001631C3AA80CAA7F3178EB71F6FE3A73CB398FBEE48576"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000339",
+          "row_sha256": "8C270F822245EA78A27EC903DC1CCB6DA0A4F964586E14E2562D0E7A4EF38F10"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000339",
+          "row_sha256": "752A309BDDF37045F1D4CBE6F049CF1122CE9FEE8E1378F0603B0DB0454C8B5B",
+          "prior_review_disposition": "rework",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 248,
+          "row_text": "| NOM-000339 | 培元丹；增进修为之丹 | 限／S26 | 丹药背景足够；不从“培元”擅作具体中医治疗机制或元气同一性结论。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000198"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 339,
+        "row_id": "M2G-ITEM-000339",
+        "row_sha256": "752A309BDDF37045F1D4CBE6F049CF1122CE9FEE8E1378F0603B0DB0454C8B5B",
+        "previous_disposition": "rework",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00427",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000339"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00427"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00427"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000340",
+      "zh_form": "初婴之气",
+      "formal_kind": "ability",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "正文直接称金丹中生出的紫气为促使金丹碎裂成婴的“重要物质”；是转化所需的气息资源，不是可调用能力。",
+      "first_source_unit": "SU-000202",
+      "context_anchor": "SU-000202-P0006",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0221",
+      "existing_owner_category": "ability",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘初婴之气’是立婴一刻由金丹中生出的紫气，能促使金丹碎裂并凝成元婴。它是由结丹迈向元婴的关键物质，不是初生婴儿的呼吸，也不是一般元婴灵力。；构形：[初婴]＋之＋[气]。；义界：不作初生婴儿呼吸、一般元婴灵力或成品丹药；金丹中生出的紫气促使破丹成婴，属于结婴关节点。；不确定性：出现位置、紫气形态和促成元婴为高置信；‘初婴’是否为正式体系名、该气能否离体保存未说明。；证据锚：SU-000202-P0006。",
+      "historic_formal_notes_locator_refs": [],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000340",
+          "row_sha256": "C87968E6133DD124E4984E8FDF84B6017CF2A09B61B5CA5F15FA786C823C43C8",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "ability",
+            "recommended": "ability",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 249,
+          "row_text": "| NOM-000340 | 初婴之气；立婴时由金丹生出的紫气 | 限／S22 | 保丹、婴相邻母题；紫气来源、破丹作用与资源类别均为本书，不自动接紫气东来。 |"
+        }
+      ],
+      "current_critical_text_conflict_anchor_read": {
+        "anchor": "SU-000202-P0006",
+        "scope": "only the local classification passage",
+        "evidence_summary": "立婴一刻，金丹中紫气称初婴之气，是促使金丹碎裂成婴的重要物质。"
+      },
+      "historic_n0_literary_scope_ids": [
+        "SU-000202"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 340,
+        "row_id": "M2G-ITEM-000340",
+        "row_sha256": "C87968E6133DD124E4984E8FDF84B6017CF2A09B61B5CA5F15FA786C823C43C8",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "ability",
+          "recommended": "ability",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "完整称名构式支持独立项目，但跨类边界仍留待反审。反审义界：完整名物是‘初婴之气’，单独‘初婴’只是截断构词；按能量/物质机制重建。",
+          "sense_boundary_zh": "kind由other改为ability。；规范zh_form由初婴改为初婴之气；原串只保留为检索/题头/构词证据。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00428",
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#SU-000202:miss-001",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000340"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00428"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00428",
+            "M2A-MISS-SU-000202-001"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000343",
+      "zh_form": "岐左丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "二品上阶、由药材炼成且增灵力与扩经脉的丹药；药性仅取小说明文，不从“岐”推出岐伯或古方。",
+      "first_source_unit": "SU-000206",
+      "context_anchor": "SU-000206-P0034",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0122",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘岐左丹’是二品上阶灵丹，由多种珍奇药材炼成，既能增加灵力，也能扩充经脉。‘岐左’只承担丹名识别，现有说明没有给出可据字面推导的药理。；构形：[岐左]＋[丹（丹药／丹体类名）]。；义界：不从‘岐左’推导药理，也不与二品其他灵丹或岐黄门合并；增灵力、扩经脉的二品上阶专丹才属本项。；不确定性：品级、材料珍奇和双重药效为高置信；专名来源、剂量与服用限制未知。；证据锚：SU-000206-P0034。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00431",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00431",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000343",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000343"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00431",
+          "row_sha256": "E3B5895BCCC45883F89AF24F8F38EEC63A6CFEC7E45B5EA3BE5792176FBB56EE"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00431",
+          "row_sha256": "1C42278C019C796238B9279B7F376BCAA45D338DDBC6A7E5B6F1AAB3315F8F78"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000343",
+          "row_sha256": "81B93399FA5973469B9B589EA72A3F04D169E4E46A26AB566AF220D33FBD155A"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000343",
+          "row_sha256": "9F0509093C48C64EA95B14C081C7B96B664A40131128A2971CFD088CD11790F0",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 251,
+          "row_text": "| NOM-000343 | 岐左丹；二品上阶药物 | 限／S26 | 仅炼药语域；“岐”不能凭此认证岐伯医理或药名古源。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000206"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 343,
+        "row_id": "M2G-ITEM-000343",
+        "row_sha256": "9F0509093C48C64EA95B14C081C7B96B664A40131128A2971CFD088CD11790F0",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "称名构式建立独立器物、材料或物种名称。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00431",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000343"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00431"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00431"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000344",
+      "zh_form": "锁明丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "有服用阶段和过量风险的强效丹药，按药剂资源归类；“锁明”的命名机制仍未说明。",
+      "first_source_unit": "SU-000207",
+      "context_anchor": "SU-000207-P0017",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0123",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘锁明丹’是药效强烈、通常须到结丹后才可服用的丹药；筑基修士最多服一粒，过量会身体膨胀、灵力混乱。它的使用门槛与风险已有明说，‘锁明’的具体字面机制则未交代。；构形：[锁明]＋[丹（丹药／丹体类名）]。；义界：不把一切强效丹药或‘锁住光明’的字面机制归入；通常结丹后服、筑基最多一粒且过量致膨胀紊乱的是锁明丹。；不确定性：服用门槛和过量风险为高置信；正常药效与‘锁明’词源未在此说明。；证据锚：SU-000207-P0017。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00432",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00432",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000344",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000344"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00432",
+          "row_sha256": "454C79004FA73E3820ECAB9AAC319240C3D479D727D32E87B7FB9DD67D77B9BA"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00432",
+          "row_sha256": "7B3016BCF2B59FDF96765B6CFC49454EAE80C2BFB097CF7B8FAA64F00D81D390"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000344",
+          "row_sha256": "F8E664F2FA524FABD62B9B7A8A1A75891ADD61BE741164D04CA9EDDDB30632D7"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000344",
+          "row_sha256": "A87459097076F0EA7CBE6460E8286984B33E6250772F5AB75DC3F63FE5C7EB68",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 252,
+          "row_text": "| NOM-000344 | 锁明丹；药力强、常须结丹后服用 | 限／S26 | 丹药背景；锁明取义、服用门槛不由外源补写。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000207"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 344,
+        "row_id": "M2G-ITEM-000344",
+        "row_sha256": "A87459097076F0EA7CBE6460E8286984B33E6250772F5AB75DC3F63FE5C7EB68",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "称名构式建立独立器物、材料或物种名称。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00432",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000344"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00432"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00432"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000345",
+      "zh_form": "解障丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "帮助身体吸收灵力、间接应对体障的丹药；不能因效果写成直接破障法术或可反复驱使的法器。",
+      "first_source_unit": "SU-000207",
+      "context_anchor": "SU-000207-P0065",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0124",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘解障丹’名义上针对体障，实际并不直接化解障碍，而是帮助身体吸收灵力，从而成为解决体障的关键。名称写目标，药理写间接路径，两者都须保留，不能把它简化成一服即除障。；构形：[解障]＋[丹（丹药／丹体类名）]。；义界：不写成服下即直接消除体障，也不与吸灵功法或普通疗伤丹混同；它通过帮助身体吸收灵力间接破障。；不确定性：间接药理和关键作用为高置信；适用体障类型、用量和成功率未知。；证据锚：SU-000207-P0065。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00434",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00434",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000345",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000345"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00434",
+          "row_sha256": "2BE977FC79B0DE558C78914EB37F14633990EB11B63AFB40CEC96A48ACF3B297"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00434",
+          "row_sha256": "5BA19F72EBC338D09C27FA34BAC4FA04FA9C3FBC57EC30736FE709B7431BDB68"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000345",
+          "row_sha256": "60D347D80D75174098D17B59F2E5E248C4F0DE827137905E6D321249498946DF"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000345",
+          "row_sha256": "6866D5F63CBBBEAF750A28F8CB58F298A4FC38C6B8FB06BD9EA19C90547ECF25",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 253,
+          "row_text": "| NOM-000345 | 解障丹；助吸灵而间接解体障 | 限／S26 | 只保丹药背景；间接机制必须保留，不能按字面写作直接破除体障的药。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000207"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 345,
+        "row_id": "M2G-ITEM-000345",
+        "row_sha256": "6866D5F63CBBBEAF750A28F8CB58F298A4FC38C6B8FB06BD9EA19C90547ECF25",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00434",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000345"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00434"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00433",
+            "M2A-ITEM-00434"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000349",
+      "zh_form": "五品灵丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "指第五品灵丹这一药物品阶；丹药作为祭品不使其成为祭祀器具，六名炼丹师也不是祭品。",
+      "first_source_unit": "SU-000208",
+      "context_anchor": "SU-000208-P0032",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0223",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘五品灵丹’指品阶达到第五品的丹药，不是五枚丹药。欧阳子为炼此丹准备数年，并叫来六名炼丹师参与炼制作为祭品的祭丹；被祭的是丹药，不是这六名炼丹师。；构形：[五品]＋[灵丹]。；义界：不是五枚丹、五名炼丹师或五品炼丹师本人；品阶达到第五品的单枚灵丹才是本项，六人炼祭丹不等于人祭。；不确定性：品阶、筹炼数年和祭品为丹为高置信；该丹具体功效在此未说明。；证据锚：SU-000208-P0032。",
+      "historic_formal_notes_locator_refs": [],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000349",
+          "row_sha256": "CD8AE4F7E4164862362DD1075A5E290A7EE39321A55722D017CFC4171AFC92A6",
+          "prior_review_disposition": "rework",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 256,
+          "row_text": "| NOM-000349 | 五品灵丹；第五品药物 | 限／S26 | 药物类义相关；五不是枚数或五行配方。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000208"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 349,
+        "row_id": "M2G-ITEM-000349",
+        "row_sha256": "CD8AE4F7E4164862362DD1075A5E290A7EE39321A55722D017CFC4171AFC92A6",
+        "previous_disposition": "rework",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00438",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000349"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00438"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00424",
+            "M2A-ITEM-00438"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000352",
+      "zh_form": "七品灵丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "指第七品药物层级的灵丹；“七品”是小说丹药等级，不是枚数、宗教数制或器具等级。",
+      "first_source_unit": "SU-000208",
+      "context_anchor": "SU-000208-P0107",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0226",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘七品灵丹’是高至第七品的灵丹，李慕婉见到时即使已有心理准备仍失声惊呼。这里的品数标示罕见而极高的丹药层级，不是七枚一品丹的合称。；构形：[七品]＋[灵丹]。；义界：不是七枚一品丹、七名炼丹师或日常‘很高级’评价；第七品这一罕见药物层级才属本项。；不确定性：李慕婉惊呼及高阶性为高置信；七品在全部丹药体系中的上限位置和此丹具体效用未知。；证据锚：SU-000208-P0107。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00440",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00440",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000352",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000352"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00440",
+          "row_sha256": "067A4E3DFE24658B8E902F054DB02AD6091A8D8CDCC7901980FC3DFF57857BF4"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00440",
+          "row_sha256": "D5B2F838D2DD94A7FAE6A0DF297DF4518F7AB331595D59611255421A8D533536"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000352",
+          "row_sha256": "29B90DD1B6A932B24A77B12A2FE8D08FE5988AFE3A233EE5973633853245461E"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000352",
+          "row_sha256": "DEBA1A9391BE788D9A009F4E446432BDF84F1CB3B8DB46A33A3855DBD0233382",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 257,
+          "row_text": "| NOM-000352 | 七品灵丹；第七品药物 | 限／S26 | 丹药背景；七品是小说评级，不接宗教七数体系。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000208"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 352,
+        "row_id": "M2G-ITEM-000352",
+        "row_sha256": "DEBA1A9391BE788D9A009F4E446432BDF84F1CB3B8DB46A33A3855DBD0233382",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "区别成分与器物、材料或物种中心语闭合，不是临时定中短语。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00440",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000352"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00440"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00440"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000353",
+      "zh_form": "六道灵丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "锚段将其称为由炼丹所得的丹，并以六位道友命名祭奠；没有证据显示它另作可操作器具或武器，故保丹药成品的material类，是否服用不补断。",
+      "first_source_unit": "SU-000209",
+      "context_anchor": "SU-000209-P0015",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0127",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘六道灵丹’得名于炼丹时被献祭的六名炼丹师，成丹后六道魂魄仍围绕丹体。这里的‘六道’实指这六个亡魂，不是佛家六道轮回的直接展开。；构形：[六道]＋[灵丹]。；义界：不把佛教六道轮回、六枚丹或一般六魂围丹归入；六名被祭炼丹师的魂绕着同一丹体，直接构成命名。；不确定性：得名机制和六魂伴丹为高置信；成丹后六魂有无独立意识及持续多久未说明。；证据锚：SU-000209-P0015。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#SU-000209:miss-001",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000353",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000353"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "SU-000209:miss-001"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000353",
+          "row_sha256": "E01A5D61D177AC14E4A44A58218D7663E5BC6E9F5F43839086FF571DDD1BA911"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000353",
+          "row_sha256": "0BC5DFA77BDFF41E69F1FC259E7237F98C9F716A06A867C8F96826F128C4D31E",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 258,
+          "row_text": "| NOM-000353 | 六道灵丹；祭奠六位炼丹师的丹 | 限／S26 | 只保丹药语域；209P14—16直接给六魂、六位道友及命名，不接佛教六道轮回。 |"
+        }
+      ],
+      "current_critical_text_conflict_anchor_read": {
+        "anchor": "SU-000209-P0015",
+        "scope": "only the local classification passage",
+        "evidence_summary": "欧阳子称此丹为六道灵丹，以此祭奠六位道友。"
+      },
+      "historic_n0_literary_scope_ids": [
+        "SU-000209"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 353,
+        "row_id": "M2G-ITEM-000353",
+        "row_sha256": "0BC5DFA77BDFF41E69F1FC259E7237F98C9F716A06A867C8F96826F128C4D31E",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "现场命名丹药。",
+          "sense_boundary_zh": "现场命名丹药。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#SU-000209:miss-001",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000353"
+          ],
+          "producer_refs": [],
+          "source_provisional_ids": [
+            "M2A-MISS-SU-000209-001"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000449",
+      "zh_form": "碎地丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "一瓶三粒、对结丹修士价值极高的丹药；“碎地”是未获实证的威势命名，不能据名改判为爆裂武器。",
+      "first_source_unit": "SU-000312",
+      "context_anchor": "SU-000312-P0026",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0173",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘碎地丹’是对结丹修士效力惊人的高价值丹药，一瓶三粒便足以在水鲁国引起争夺杀劫。‘碎地’是丹名中的威势表达，当前叙述没有证明药丸会实际炸碎大地。；构形：[碎地]＋[丹（丹药／丹体类名）]。；义界：不把名称中的“碎地”当作已证实会炸碎大地的药效，也不把任何对结丹修士有效的丹药并入；本项是一瓶三粒、足以引发争夺的专丹。；不确定性：丹名、按粒存放及对结丹修士价值极高为高置信；具体疗效、品阶和“碎地”命名缘由仍未披露。；证据锚：SU-000312-P0026。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00506",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00506",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000449",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000449"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00506",
+          "row_sha256": "F8FC717304C2B4CDCB78E178C388E453006C3FA82E3D52F34FE676CA6EFDB3CB"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00506",
+          "row_sha256": "F9443D5CC673B2133D02087F3C49C459EE6212F5C9FFDFECAB8B44B858EF4486"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000449",
+          "row_sha256": "D82EEF4D550D66BC1A0FAEA2FD8327519CD26F967DC50685A4BAFD61F5CB19EA"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000449",
+          "row_sha256": "C96879DCCBC27B62F9FFE6D979F399EFA106B9FEE44E8F9D31F69A15632FFCE6",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 264,
+          "row_text": "| NOM-000449 | 碎地丹；高价值结丹用药 | 限／S26 | 丹药背景；名称夸饰、药效及争夺价值不认证古方。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000312"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 449,
+        "row_id": "M2G-ITEM-000449",
+        "row_sha256": "C96879DCCBC27B62F9FFE6D979F399EFA106B9FEE44E8F9D31F69A15632FFCE6",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "称名构式建立独立器物、材料或物种名称。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00506",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000449"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00506"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00506"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000453",
+      "zh_form": "六品归元丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "第六品归元丹是短时加快吸纳灵力的药剂；增益及多服代价是本书机制，不是施术能力。",
+      "first_source_unit": "SU-000321",
+      "context_anchor": "SU-000321-P0067",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0276",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘六品归元丹’是归元丹的六品形态，服后可在短时间内把吸纳天地灵力的速度提升到惊人程度。百年内多服会使肉身结晶化并封住灵魂，甚至被祭炼成次极品灵石，因此药效与代价同样突出。；构形：[六品]＋[归元丹]，次层为[归元]＋[丹]。；义界：不把六品理解为六枚，也不与其他品阶的归元丹混成一个无差别药物；本项是短时加速吸纳灵力、百年内多服会令肉身结晶化的六品丹药。；不确定性：品阶、增益和严重副作用为高置信；单次药效持续多久、结晶化能否逆转及各低品归元丹差异未尽述。；证据锚：SU-000321-P0067。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#SU-000321:miss-002",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000453",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000453"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "SU-000321:miss-002"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000453",
+          "row_sha256": "261879B60A43C9C6A377E2AB88E12C42BED34C333CD1A2E97939D89A81585B2D"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000453",
+          "row_sha256": "B26CAF008FFB7078FE38D98485366C9396EDD9C1E27461805405565C2315567D",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 265,
+          "row_text": "| NOM-000453 | 六品归元丹；短时加快吸灵的六品药 | 限／S26 | 只保丹药类义；归元不据此等同传统返本还元方法，六品和时限不省略。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000321"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 453,
+        "row_id": "M2G-ITEM-000453",
+        "row_sha256": "B26CAF008FFB7078FE38D98485366C9396EDD9C1E27461805405565C2315567D",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "明确六品丹方上的丹名。",
+          "sense_boundary_zh": "明确六品丹方上的丹名。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#SU-000321:miss-002",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000453"
+          ],
+          "producer_refs": [],
+          "source_provisional_ids": [
+            "M2A-MISS-SU-000321-002"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000493",
+      "zh_form": "古神之气",
+      "formal_kind": "ability",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "所需的是“一道成年古神之气”这一难得资源，语法上作可取得之物；归material，不延续被C撤回的古神外源类比。",
+      "first_source_unit": "SU-000414",
+      "context_anchor": "SU-000414-P0024",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0301",
+      "existing_owner_category": "ability",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘古神之气’是成年古神所具有的本源气息；王林本尊要升到四星，除庞大灵力外还须取得一道，且极难寻得。它不同于一般灵气，也不是王林自身尚未成年的古神气息就能随意替代。；构形：[古神]＋之＋[气]。；义界：不把一般灵气、普通古神气息或一项招式都称古神之气；王林本尊升四星所需的是一道成年古神的本源气息。；不确定性：成年来源、一道之量和晋星门槛为高置信；取得方式、能否分割及不同成年古神之间是否等效未知。；证据锚：SU-000414-P0024。",
+      "historic_formal_notes_locator_refs": [],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000493",
+          "row_sha256": "1C7D0E3B3E13D8F29D3CCD8EC5C5EC5E303F8524DF3EC045E94C568B1631AEEA",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "ability",
+            "recommended": "ability",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 266,
+          "row_text": "| NOM-000493 | 古神之气；成年古神本源气息 | 撤 | 古神属性不能由灵气／元气辞书支撑；不能把“本源”泛义用作一切气的外证。 |"
+        }
+      ],
+      "current_critical_text_conflict_anchor_read": {
+        "anchor": "SU-000414-P0024",
+        "scope": "only the local classification passage",
+        "evidence_summary": "四星所需除大量灵力外，还需一道成年古神之气，并称“此物，不好弄”。"
+      },
+      "historic_n0_literary_scope_ids": [
+        "SU-000414"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 493,
+        "row_id": "M2G-ITEM-000493",
+        "row_sha256": "1C7D0E3B3E13D8F29D3CCD8EC5C5EC5E303F8524DF3EC045E94C568B1631AEEA",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "ability",
+          "recommended": "ability",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "正文在SU-000414-P0024以‘“可惜本尊达到四星所需的灵力庞大的无法想象，而且除了灵力之外，还需要一道成年的古神之气，此物，不好弄。’将‘古神之气’锁定为神通、规则或可反复调用的能力。反审义界：古神之气是能量/气息，不是poetic-compound；须吸收‘古神气’的后续同义用例并排除穴位构词。",
+          "sense_boundary_zh": "kind由poetic-compound改为ability。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00540",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000493"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00540",
+            "data/nomenclature/discovery/m2-high-depth-source-gap-v1.jsonl#M2HDG-000185"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00397",
+            "M2A-ITEM-00540"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000568",
+      "zh_form": "血魂丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "人物计划借丹冲击问鼎，并估计成功率八成；丹是消耗性助进阶药剂，不据“血魂”推配方、人祭或保证成功。",
+      "first_source_unit": "SU-000535",
+      "context_anchor": "SU-000535-P0043",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0217",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘血魂丹’是帮助修士冲击问鼎的丹药；人物计划先吸足妖力，再借此丹入境，并估计有八成把握。它显著提高成功机会却非十成保证，现有文字也未交代是否以血魂为原料。；构形：[血魂]＋[丹（丹药／丹体类名）]。；义界：不把血魂丹据字面解释成以血魂为原料，也不把它当成保证问鼎成功的凭证；人物只说它能助冲问鼎并估计八成把握。；不确定性：用途和非必成边界为高置信；配方、品阶、服法和‘血魂’命名缘由均未披露。；证据锚：SU-000535-P0043。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00574",
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00574",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000568",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000568"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl",
+          "row_id": "M2A-ITEM-00574",
+          "row_sha256": "2D2E76E2C7415BA750202B6904EF644B71E531CF6AD9789F854A584DF125006C"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "M2A-ITEM-00574",
+          "row_sha256": "F350A531F85B6F29409BA64CDCD25006031898FFD8B5887211B667B13B5C7245"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000568",
+          "row_sha256": "FE680F44838E968F9E2F4FC9461AF595CC3A5FBEBD2D5DA3B24AE6586EA1A7FE"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000568",
+          "row_sha256": "3E741CA5BFA70120E52E01C55172AA83FF9E5069D451F4588AF7F9E87BD76DA5",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 267,
+          "row_text": "| NOM-000568 | 血魂丹；助冲击问鼎的丹药 | 限／S26 | 只用丹药背景，不由血魂字形推人祭、取魂配方或现实魂术。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000535"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 568,
+        "row_id": "M2G-ITEM-000568",
+        "row_sha256": "3E741CA5BFA70120E52E01C55172AA83FF9E5069D451F4588AF7F9E87BD76DA5",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "正文在SU-000535-P0043以‘“那地方我已经去了三次，可每次都是在同一个位置停步，爹爹曾谈及，进入那里，必须要我的修为达到问鼎……若是按照爹爹给我指定的计划，我在这里吸收足够的妖力，冲击问鼎后进入那里，有血魂丹相助，有八成把握可以成功，可此次潮汐，居然出现了那块令牌……”’将‘血魂丹’锁定为可持有、操作或传承的器物／法宝。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00574",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000568"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00574"
+          ],
+          "source_provisional_ids": [
+            "M2A-ITEM-00574"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000579",
+      "zh_form": "龙气",
+      "formal_kind": "ability",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "首锚明示它是山脉散出的晨雾、被称为龙气且可吐纳增修为；这是可吸收资源，不是吐纳能力或真龙物质。",
+      "first_source_unit": "SU-000553",
+      "context_anchor": "SU-000553-P0009",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0356",
+      "existing_owner_category": "ability",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘龙气’是九龙山脉在清晨散出的薄雾，经妖帝命名后成为天妖城中可供吐纳的修炼之气，吸收它能够增长修为。它既参与帝都晨景营造，也赋予都城修炼资源意义；不是所有真龙气息的泛称。；构形：[龙]＋[气]。；义界：不把真龙气息、人物龙威或一门吐纳术并入龙气；它是九龙山脉清晨散出的薄雾，可被天妖城修士吸收以增长修为。；不确定性：来源、形态和修炼用途为高置信；妖帝命名不证明其中含真实龙族物质，浓度与每日持续时间未知。；证据锚：SU-000553-P0009。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#SU-000553:miss-001",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000579",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000579"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl",
+          "row_id": "SU-000553:miss-001"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000579",
+          "row_sha256": "7EBE08F1CBC66C903D4723221E61BAF8B651CD33DE93AD58202DF7241249A133"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000579",
+          "row_sha256": "DE170C3CFD8B7D664DE44327689497A6A8FF93BBD613193D71FD079C753A9E64",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "ability",
+            "recommended": "ability",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [],
+      "current_critical_text_conflict_anchor_read": {
+        "anchor": "SU-000553-P0009",
+        "scope": "only the local classification passage",
+        "evidence_summary": "九龙山脉晨雾被妖帝称为龙气，可吐纳并增长修为。"
+      },
+      "historic_n0_literary_scope_ids": [
+        "SU-000553"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 579,
+        "row_id": "M2G-ITEM-000579",
+        "row_sha256": "DE170C3CFD8B7D664DE44327689497A6A8FF93BBD613193D71FD079C753A9E64",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "ability",
+          "recommended": "ability",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "明确妖帝命名、可吐纳的气。",
+          "sense_boundary_zh": "明确妖帝命名、可吐纳的气。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#SU-000553:miss-001",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000579"
+          ],
+          "producer_refs": [],
+          "source_provisional_ids": [
+            "M2A-MISS-SU-000553-001"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000657",
+      "zh_form": "仙丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "此sense是小说九品丹药制中的七品称号；归药物类别，不把它与真正仙界丹药同义，也不视为器具。",
+      "first_source_unit": "SU-000651",
+      "context_anchor": "SU-000651-P0050",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0393",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：这里的‘仙丹’是后人所定九品丹药体系中的七品称号，名头虽大，却并非真正由仙人炼制或来自仙界的丹药；真正仙丹对第二步修士仍有效，二者差距悬殊。因而全书其他指真实仙界丹药的同形用法不能并入这一等级义。；构形：[仙]＋[丹（丹药／丹体类名）]。；义界：不把七品等级义的仙丹与真正由仙人炼制、对第二步仍有效的仙界丹药合并，也不把任意丹药奉为仙丹。；不确定性：后人九品体系中七品称仙丹为高置信；同形词在后文另有真实仙丹义，须按品阶说明与来源语境区分。；证据锚：SU-000651-P0050。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#SU-000651:miss-003",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000657",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000657"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl",
+          "row_id": "SU-000651:miss-003"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000657",
+          "row_sha256": "90AACECF2FA8619FD450AD2773EC30AB5296ACA5DE842F52EF3574D964D35CF3"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000657",
+          "row_sha256": "DE3CC27DA51A0F32E5F0B521AF8A7854C745F346C00E2BDC9F0AC05B65A39F86",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 270,
+          "row_text": "| NOM-000657 | 仙丹；九品药制中的七品称号 | 限／S26 | 丹药语域可用，但“仙”在当地是品名夸称；不可写成真仙炼制或来自仙界。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000651"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 657,
+        "row_id": "M2G-ITEM-000657",
+        "row_sha256": "DE3CC27DA51A0F32E5F0B521AF8A7854C745F346C00E2BDC9F0AC05B65A39F86",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "丹药等级中七品的显式称名；须与普通仙家丹药泛称分义。",
+          "sense_boundary_zh": "丹药等级中七品的显式称名；须与普通仙家丹药泛称分义。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#SU-000651:miss-003",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000657"
+          ],
+          "producer_refs": [],
+          "source_provisional_ids": [
+            "M2B-MISS-SU-000651-003"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000658",
+      "zh_form": "次神丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "此sense是同一小说丹制中的八品称号；“次”不是残次品，所指仍是药物类别，不是独立器具。",
+      "first_source_unit": "SU-000651",
+      "context_anchor": "SU-000651-P0037",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0394",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘次神丹’是后人所定九品丹药体系中的八品称号，低于九品神丹、高于七品仙丹；宝合楼将一颗八品次神丹的拍卖消息当作诱饵，试探王林是否仍会被第一步丹药打动。它不是‘残次神丹’或真正神灵丹药的次一级实物名称。；构形：[次（等级前缀）]＋[神丹]。；义界：不把‘次’理解成残次品，也不把真正神灵丹药的次一级实物或任何八品丹专名都混入；次神丹是九品体系中的八品称号。；不确定性：八品序位及宝合楼拍卖诱饵为高置信；具体药效、丹名和与真实神丹的物质关系未说明。；证据锚：SU-000651-P0037。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#SU-000651:miss-002",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000658",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000658"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl",
+          "row_id": "SU-000651:miss-002"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000658",
+          "row_sha256": "C89A87B1B9AEA868531D1FA1E7376135A628F0264056EE6AD2F648364060EF1B"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000658",
+          "row_sha256": "C01370C908C8F68669F0495F1B8854841CA0E8E92165E9B10526C33B2E3EA513",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 271,
+          "row_text": "| NOM-000658 | 次神丹；八品称号 | 限／S26 | 药物背景与小说品名分层；次神不作现实神灵阶级。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000651"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 658,
+        "row_id": "M2G-ITEM-000658",
+        "row_sha256": "C01370C908C8F68669F0495F1B8854841CA0E8E92165E9B10526C33B2E3EA513",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "丹药等级中八品的显式称名。",
+          "sense_boundary_zh": "丹药等级中八品的显式称名。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#SU-000651:miss-002",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000658"
+          ],
+          "producer_refs": [],
+          "source_provisional_ids": [
+            "M2B-MISS-SU-000651-002"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000659",
+      "zh_form": "神丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "此sense是小说丹制中的九品丹药称号；“神丹”不证明仙神来源或特定药效，归药物类别。",
+      "first_source_unit": "SU-000208",
+      "context_anchor": "SU-000208-P0026",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "TERM-0395",
+      "existing_owner_category": "artifact-class",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：“神丹”是后人所定九品丹药体系中的九品称号，欧阳子把炼成这种传说级丹药视为毕生目标；当时六级修真国通常也只能炼到六品，凸显目标近乎不可企及。后文又明说这一宏大称号不等于真正的仙神之丹，因此须与真实神灵丹药的泛称分开。；构形：[神]＋[丹（丹药／丹体类名）]。；义界：不把神丹等同所有神奇丹药或真正神灵所炼之丹；在这套后人等级中，它是九品丹药的最高称号。；不确定性：欧阳子毕生目标和九品序列为高置信；这一宏称不保证仙神来源，具体九品药效和是否成功炼成未明。；证据锚：SU-000208-P0026。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#SU-000651:miss-001",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000659",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000659"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl",
+          "row_id": "SU-000651:miss-001"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000659",
+          "row_sha256": "DE660DB06015891CBFDBC1B33F64B49ABCDAFD6281BE3C83EF15FCA93C0ACCC5"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000659",
+          "row_sha256": "178F82A991C37DDC62E1E1098056EB8A91E6E48AD6AF12AEEBC69D21EDA56403",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 272,
+          "row_text": "| NOM-000659 | 神丹；九品称号 | 限／S26 | 炼药背景保留，神字和九品不外推成道教药品分级。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-000208"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 659,
+        "row_id": "M2G-ITEM-000659",
+        "row_sha256": "178F82A991C37DDC62E1E1098056EB8A91E6E48AD6AF12AEEBC69D21EDA56403",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "丹药九品体系的九品称名，和次神丹、仙丹构成显式等级。",
+          "sense_boundary_zh": "丹药九品体系的九品称名，和次神丹、仙丹构成显式等级。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#SU-000651:miss-001",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000659"
+          ],
+          "producer_refs": [],
+          "source_provisional_ids": [
+            "M2B-MISS-SU-000651-001"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000914",
+      "zh_form": "藏天丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "瓶中五粒、按粒服用以缓解元神伤势的四品仙丹；不从“藏天”臆造遮蔽天机，也不把瓶与丹混成可驱使法器。",
+      "first_source_unit": "SU-001038",
+      "context_anchor": "SU-001038-P0018",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0412",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘藏天丹’是瓶中五粒四品仙丹，服下可大幅缓解元神伤势，被赠予王林作洞府险境中的疗伤保障。当前药效明确在元神疗伤，名称本身没有证明它能遮蔽天机。；构形：[藏天]＋[丹（丹药／丹体类名）]。；义界：不把藏天丹归成可反复驱使的法宝，也不从药名臆造遮蔽天机的功能；五粒四品仙丹按粒服用，当前明确药效是缓解元神伤。；不确定性：丹药类别、数量、品阶、服用方式和元神疗效为高置信；配方、炼制者、单粒药效上限及“藏天”命名缘由未详。；证据锚：SU-001038-P0018。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-b-items-v1.jsonl#M2B-ITEM-00247",
+        "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#M2B-ITEM-00247",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000914",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000914"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-b-items-v1.jsonl",
+          "row_id": "M2B-ITEM-00247"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl",
+          "row_id": "M2B-ITEM-00247"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000914",
+          "row_sha256": "F5C1384F2B26ECB3FA365C5329FF5657ECE262D2E4605F776123AC63E01F5DD0"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000914",
+          "row_sha256": "07A33D2AC8B9D1337AEEB3E27302110FFBD88513BBF7B85E813FDC69B8CABCC5",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-positive-four.counter-review.md",
+          "line": 275,
+          "row_text": "| NOM-000914 | 藏天丹；缓解元神伤势的仙丹 | 限／S26 | 只挂炼药背景；藏天命名及四品仙丹的局部品制不能由普通丹药外证包办。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 914,
+        "row_id": "M2G-ITEM-000914",
+        "row_sha256": "07A33D2AC8B9D1337AEEB3E27302110FFBD88513BBF7B85E813FDC69B8CABCC5",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "本书在SU-001038-P0018以‘“此瓶内有五粒丹药，名为藏天丹，是四品仙丹，服下可以使得元神之伤大范围缓解。”’确立的法宝、器物、丹药或具名印记‘藏天丹’。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#M2B-ITEM-00247",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000914"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-b-items-v1.jsonl#M2B-ITEM-00247"
+          ],
+          "source_provisional_ids": [
+            "M2B-ITEM-00247"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000963",
+      "zh_form": "涅空丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "当前所指为传说中的高阶丹药；丹方及载方兽骨是争夺与炼制条件，不等于成丹本体。成丹效力未披露，仍按丹药材料类归类。",
+      "first_source_unit": "SU-001136",
+      "context_anchor": "SU-001136-P0054",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0439",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：涅空丹是传说中的高阶丹药，丹方与破天宗玉简共同成为诸宗争夺物；炼制须融合九只十三阶巅峰凶兽之魂，并以刻有丹方的兽骨熔入为引，成功率极低且失败会逐次耗损丹方载体。它是丹药，不是法宝。；构形：[涅空]＋[丹（丹药／丹体类名）]。；义界：不把涅空丹当可反复驱使的法宝，也不把刻方兽骨当丹药本体；九只十三阶巅峰凶兽之魂与兽骨所载丹方共同服务于一次高风险炼制。；不确定性：丹药身份、丹方争夺、九兽魂条件、极低成功率及失败消耗载体为高置信；成丹确切效力、服用对象和配方剩余细节未完全公开。；证据锚：SU-001136-P0054。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#SU-001136:miss-001",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000963",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000963"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl",
+          "row_id": "SU-001136:miss-001"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000963",
+          "row_sha256": "7C85034CBEBAF309B70E994C579B900B93B4C403F30DD47AEA6133E7137022AE"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000963",
+          "row_sha256": "4B49554C345F78AD4213D33C63BF8089E4A9677E687E48EC765488AB4F064539",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [],
+      "historic_n0_literary_scope_ids": [
+        "SU-001136"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 963,
+        "row_id": "M2G-ITEM-000963",
+        "row_sha256": "4B49554C345F78AD4213D33C63BF8089E4A9677E687E48EC765488AB4F064539",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "正文把它作为传说丹药及丹方争夺核心，producer却按suffix噪声拒绝。",
+          "sense_boundary_zh": "正文把它作为传说丹药及丹方争夺核心，producer却按suffix噪声拒绝。",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#SU-001136:miss-001",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000963"
+          ],
+          "producer_refs": [],
+          "source_provisional_ids": [
+            "M2B-MISS-SU-001136-001"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-000988",
+      "zh_form": "轮回丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "material",
+      "proposal_disposition": "propose_candidate_kind",
+      "kind_rationale": "传闻中可取得、后文可服用以进入轮回寻天道的丹药；外审只保名称回环联想，不证明已取得、必然返生或真实成功率。",
+      "first_source_unit": "SU-001165",
+      "context_anchor": "SU-001165-P0028",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0456",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": false,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘轮回丹’是苍松子等人探入险地的重要诱因之一，童子追问某处是否真有此丹，说明它是传闻中可取得的具体丹药。后文说服下可进入轮回寻找天道，但不能把这一作用扩写成肉身复活或转世重生。；构形：[轮回]＋[丹（丹药／丹体类名）]。；义界：不把轮回丹当能反复驱使的法宝，也不把“进入轮回寻找天道”夸成肉身复生；它可闻药香、拿取、收起并在适当时机服食。；不确定性：丹药实体、失传声称及服下进入轮回寻找天道为高置信；眼前成丹真伪、实际成功率和服用风险尚未经使用验证。；证据锚：SU-001165-P0028。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-b-items-v1.jsonl#M2B-ITEM-00321",
+        "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#M2B-ITEM-00321",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000988",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000988"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-b-items-v1.jsonl",
+          "row_id": "M2B-ITEM-00321"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl",
+          "row_id": "M2B-ITEM-00321"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-000988",
+          "row_sha256": "1CA9BB5C478F039D6FDDABF761F8E180FEF0FBF48CAC941166A053A8ED4190A9"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-000988",
+          "row_sha256": "CF985B03C91C0E69B37CD144D69AB2758F0D94E99AFB197D1A2256871292E984",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [
+        {
+          "path": "data/nomenclature/discovery/r1-20261004-first-remaining-positive.counter-review.md",
+          "line": 169,
+          "row_text": "| NOM-000988 轮回丹 / material | `SU-001165-P0028`；‘轮回丹’是苍松子等人探入险地的重要诱因之一，童子追问某处是否真有此丹，说明它是传闻中可取得的具体丹药。 | **保留**；ZHOR-003770 | 轮回丹名称的转生回环联想可保；首锚只是问询传闻，不能宣告取得或固定返生药效。 |"
+        }
+      ],
+      "historic_n0_literary_scope_ids": [
+        "SU-001165"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 988,
+        "row_id": "M2G-ITEM-000988",
+        "row_sha256": "CF985B03C91C0E69B37CD144D69AB2758F0D94E99AFB197D1A2256871292E984",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "本书在SU-001165-P0028以‘那童子冷哼，尖声道：“你说那地方有轮回丹，此言可真！”’确立的法宝、器物、丹药或具名印记‘轮回丹’。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#M2B-ITEM-00321",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000988"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-b-items-v1.jsonl#M2B-ITEM-00321"
+          ],
+          "source_provisional_ids": [
+            "M2B-ITEM-00321"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "NOM-001129",
+      "zh_form": "龙崩丹",
+      "formal_kind": "artifact",
+      "candidate_kind": "material",
+      "proposed_kind": "artifact",
+      "proposal_disposition": "retain_formal_kind_against_candidate",
+      "kind_rationale": "首锚明言不供吞服、靠爆开伤敌，百千枚可叠加威力，是专门的消耗性爆裂武器/弹药。其攻击器具功能使artifact更合适；颗粒形状与一次性消耗不足以改成material。",
+      "first_source_unit": "SU-001365",
+      "context_anchor": "SU-001365-P0001",
+      "source_status": "clean",
+      "alignment_issue_ids": "",
+      "canonical_owner_id_unchanged": "ENT-0527",
+      "existing_owner_category": "artifact",
+      "owner_pointer_check": {
+        "compatible_with_proposed_kind": true,
+        "action": "若后续采纳本稿类别，按授权受控恢复机制清理；本投影不执行。"
+      },
+      "candidate_local_sense_evidence_and_limits_as_received": "本书义：‘龙崩丹’是龙甲族独有的消耗性爆裂丹体，不供吞服，而以百枚、千枚乃至万枚同时爆开伤敌；王林又将万丹熔化合炼成更强杀器。‘丹’写其颗粒形制，不表示疗伤或增益药效。；构形：[龙崩]＋[丹（丹药／丹体类名）]。；义界：不把龙崩丹当吞服型药物或可反复驱使的单件法宝，也不把一万粒合炼后的杀器仍视为普通单丹；它以成批爆开消耗伤敌。；不确定性：龙甲族独有、按粒大量交易、爆裂威力与可熔化重炼为高置信；单粒制作、储存风险和合炼后形态未完整说明。；证据锚：SU-001365-P0001。",
+      "historic_formal_notes_locator_refs": [
+        "data/nomenclature/discovery/m2-curated-b-items-v1.jsonl#M2B-ITEM-00442",
+        "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#M2B-ITEM-00442",
+        "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-001131",
+        "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-001131"
+      ],
+      "historic_locked_chain_rows": [
+        {
+          "path": "data/nomenclature/discovery/m2-curated-b-items-v1.jsonl",
+          "row_id": "M2B-ITEM-00442"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl",
+          "row_id": "M2B-ITEM-00442"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl",
+          "row_id": "M2G-ITEM-001131",
+          "row_sha256": "9E10AB569C87649EE9C99CAC9B80BA72E982FCB230808E3AD1ED2F1A38DE0187"
+        },
+        {
+          "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+          "row_id": "M2G-ITEM-001131",
+          "row_sha256": "9E009EEE98BBB9498CE7C90C49586A02F07314F6D2AC54EFADA085DCC0D7EABA",
+          "prior_review_disposition": "accept",
+          "prior_kind_verdict": {
+            "producer": "artifact",
+            "recommended": "artifact",
+            "status": "accept"
+          }
+        }
+      ],
+      "relevant_counter_review_members": [],
+      "current_critical_text_conflict_anchor_read": {
+        "anchor": "SU-001365-P0001",
+        "scope": "only the local classification passage",
+        "evidence_summary": "“此丹并非吞服，而是以爆开伤敌”；百、千、万枚累积威力。"
+      },
+      "historic_n0_literary_scope_ids": [
+        "SU-001365"
+      ],
+      "item_specific_previous_global_v2_review": {
+        "path": "data/nomenclature/discovery/m2-global-counter-review-v2.jsonl",
+        "line": 1129,
+        "row_id": "M2G-ITEM-001131",
+        "row_sha256": "9E009EEE98BBB9498CE7C90C49586A02F07314F6D2AC54EFADA085DCC0D7EABA",
+        "previous_disposition": "accept",
+        "previous_formal_kind_verdict": {
+          "producer": "artifact",
+          "recommended": "artifact",
+          "status": "accept"
+        },
+        "previous_sense_verdict": {
+          "semantic_sense_zh": "本书在SU-001365-P0001以‘那龙甲族少族微微一笑，缓缓说道：“第三宝，是我龙甲族最强之物，此物名为龙崩丹！此丹并非吞服，而是以爆开伤敌！一枚龙崩丹或许威力并不大，可百枚、千枚、万枚之后，其威力，无穷！’确立的法宝、器物、丹药或具名印记‘龙崩丹’。",
+          "sense_boundary_zh": "",
+          "status": "accept-bounded"
+        },
+        "producer_and_counter_review_row_refs": {
+          "counter_refs": [
+            "data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#M2B-ITEM-00442",
+            "data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-001131"
+          ],
+          "producer_refs": [
+            "data/nomenclature/discovery/m2-curated-b-items-v1.jsonl#M2B-ITEM-00442"
+          ],
+          "source_provisional_ids": [
+            "M2B-ITEM-00442"
+          ]
+        }
+      }
+    }
+  ],
+  "historic_n0_literary_scope_rows": {
+    "SU-000020": {
+      "scope_id": "SU-000020",
+      "batch_id": "M2-N0-V01-02",
+      "historical_source_critical_sha256": "9D39C7E4F08A423AAC0BCA41EFF5461E09B39E6F506236D15E0C94ED8BC66368",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 21,
+        "row_sha256": "C8D3733B3907EBCE515D9A3C4F51CBAF3B3E75E68F71C2190D1BA1F1B6FA5B2B",
+        "member_item_ids": [
+          "NOM-000059",
+          "NOM-000060",
+          "NOM-000061",
+          "NOM-000067",
+          "NOM-002035",
+          "NOM-002036",
+          "NOM-002065"
+        ],
+        "findings": "开篇把凝气、筑基、结丹、元婴、化神列为修仙五层，化神由体系末位获得境界义；P0002说明筑基期修士是门派中坚，可使用仙石、法宝，并把结丹高手安置在灵气最浓的后山。P0010夺灵丹被明确为每月领取、增加灵气的丹药，P0027丹房弟子的红衣又与既定衣色等级相接。",
+        "candidate_boundaries": "化神、筑基期分别保留无“期”和有“期”的境界形态；法宝是器物总类，夺灵丹是可吞服的丹药。后山在此指恒岳派专用修炼区域，不能只按山后方位理解；红衣只在门内实力等级中收录。",
+        "exclusions": "章题“九云”概括石珠已有九朵云的状态，第十朵云也是图案计数，未成为独立术法或器物；“中坚力量”“高高在上”是对修士地位的叙述评价。",
+        "rationale": "五层并列提供境界坐标，资源配给确定法宝与夺灵丹用途；结丹修士的固定居所和丹房衣色还暴露了两条漏项制度线，故后山与红衣需进入追加核验。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 307,
+        "row_sha256": "884EBDD5445986C5A1DBE2CAADFF15384FC0BA757B4587510D6EA3C7319FE96F",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：化神、筑基期分别保留无“期”和有“期”的境界形态；法宝是器物总类，夺灵丹是可吞服的丹药。后山在此指恒岳派专用修炼区域，不能只按山后方位理解；红衣只在门内实力等级中收录。；尤其不得让被排除的“章题“九云”概括石珠已有九朵云的状态，第十朵云也是图案计数，未成为独立术法或器物；“中坚力量”“高高在上”是对修士地位的叙述评价。”因字面近似回流。"
+      }
+    },
+    "SU-000031": {
+      "scope_id": "SU-000031",
+      "batch_id": "M2-N0-V01-03",
+      "historical_source_critical_sha256": "A291699339CEBEB497F5C75141F63D111372600E873BF6F6E3A08EF2A38ADCBD",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 32,
+        "row_sha256": "CC8B08327AA5E211AF0163901B16D6EE0023F4D237FD2BF01D66F0CB166E0386",
+        "member_item_ids": [
+          "NOM-000069"
+        ],
+        "findings": "SU-000031-P0001至SU-000031-P0018写王浩借四百仙符购买化形化声丹并参加交易会，目标是换得NOM-000069造化丹；SU-000031-P0006说明造化丹可由王卓师父向丹房主人索取。SU-000031-P0019至SU-000031-P0023写王林准备以灵气泉水换口诀并继续练引力术；SU-000031-P0024至SU-000031-P0034则以火焰球融雪、珠子浸泡，制出效果介于泉水和露水之间的灵气雪水。",
+        "candidate_boundaries": "造化丹是门派珍贵丹药，后章说明服下后两月内吸纳灵气速度倍增，并按升黑衣、紫衣获得。化形化声丹、交易会与灵气雪水均已有既有候选；本章负责补足它们的购买门槛、匿名效果和制备步骤。",
+        "exclusions": "四百仙符、葫芦和大缸只是交换数量及容器。普通雪水须经神秘珠子浸泡才成为灵气雪水；火球只是NOM-001805火焰球的成功施展，不另建小型形态。",
+        "rationale": "本章为交易会准备丹药和货物，造化丹首次获得明确来源，灵气雪水也完成实验。相关候选已锁定后，只需把正式丹药的效能证据补实，避免把容器和数量当成新物。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 991,
+        "row_sha256": "4E9780F61F068F308EC3B2F1EF0CE6A78A0219E6083F6540EDB1F95C13A80F7A",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：造化丹是门派珍贵丹药，后章说明服下后两月内吸纳灵气速度倍增，并按升黑衣、紫衣获得。化形化声丹、交易会与灵气雪水均已有既有候选；本章负责补足它们的购买门槛、匿名效果和制备步骤。；尤其不得让被排除的“四百仙符、葫芦和大缸只是交换数量及容器。普通雪水须经神秘珠子浸泡才成为灵气雪水；火球只是NOM-001805火焰球的成功施展，不另建小型形态。”因字面近似回流。"
+      }
+    },
+    "SU-000123": {
+      "scope_id": "SU-000123",
+      "batch_id": "M2-N0-V02-06",
+      "historical_source_critical_sha256": "BA8A66B592A3477FA750D6E5509866117A69F69A1DFE6F95925F56B11EC83D2B",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 125,
+        "row_sha256": "2FF437C1D35734F16421E68A928437193CB7A2983628F0823C7ECBFD9680A89B",
+        "member_item_ids": [
+          "NOM-000242",
+          "NOM-001556"
+        ],
+        "findings": "张自力的身份和行动围绕天离丹展开，人物的索求、交付或防备使丹药成为冲突筹码，而非静态药名。",
+        "candidate_boundaries": "张自力限定本章被完整姓名指认的修士；天离丹是具有特定效用与归属争议的丹药，不按天、离二字另作地点或境界。",
+        "exclusions": "自力更生的普通短语、离开天空的字面联想及无名药丸均排除；服药动作不另立术法。",
+        "rationale": "姓名锁定利益主体，丹名锁定争夺对象，两者在同一行动链中互相证明，使人物动机和物质价值同时清楚。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 19,
+        "row_sha256": "F35E117BFB51D2477A54DB9BA69043D5C671F6B49FEA6B0C01E5D93FDF0F2B82",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：张自力限定本章被完整姓名指认的修士；天离丹是具有特定效用与归属争议的丹药，不按天、离二字另作地点或境界。；尤其不得让被排除的“自力更生的普通短语、离开天空的字面联想及无名药丸均排除；服药动作不另立术法。”因字面近似回流。"
+      }
+    },
+    "SU-000135": {
+      "scope_id": "SU-000135",
+      "batch_id": "M2-N0-V03-01",
+      "historical_source_critical_sha256": "19DADF4D6E0E7974E274F56567FF1352D167FE6FFA2B939B27584FC8D5B2A6CD",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 138,
+        "row_sha256": "7E783548EC058AA0F477BEDF0262A3EFFEFA7139444D935AB1CF9BF686E594CE",
+        "member_item_ids": [
+          "NOM-000260",
+          "NOM-000261",
+          "NOM-000263",
+          "NOM-001835"
+        ],
+        "findings": "王林救走李慕婉后，木北、木南以成对姓名进入追索阵营；修丹说明以丹道为中心的修行身份，万魔百日诛杀令则把追杀限定为有期限、有发布者的集体命令。",
+        "candidate_boundaries": "木北、木南是两个独立人物，不按方位拆义；修丹取修习丹道之义；万魔百日诛杀令必须保留万魔、百日与诛杀令的完整制度表层。",
+        "exclusions": "迷雾、冰冷手臂和腾飞速度是救援感受；普通向北向南、炼一炉丹或口头喊杀均不并入四项。",
+        "rationale": "成对姓名组织追兵，修丹标出人物技艺背景，诛杀令把私人冲突升级为限时制度追捕，三层信息共同改变逃亡压力。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 354,
+        "row_sha256": "91C64D33A965124D4E2E654524EA8C308DC7E2426F8EF619449D12F332EB2370",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：木北、木南是两个独立人物，不按方位拆义；修丹取修习丹道之义；万魔百日诛杀令必须保留万魔、百日与诛杀令的完整制度表层。；尤其不得让被排除的“迷雾、冰冷手臂和腾飞速度是救援感受；普通向北向南、炼一炉丹或口头喊杀均不并入四项。”因字面近似回流。"
+      }
+    },
+    "SU-000144": {
+      "scope_id": "SU-000144",
+      "batch_id": "M2-N0-V03-02",
+      "historical_source_critical_sha256": "A1AD54001D4D866708147C7D771FF494CC6D565BE78C331258E772730BD5F08C",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 147,
+        "row_sha256": "9FFB08BF243424CA3DF760AE0A9DEEDDC60685CF2AA67974EA6507415E40E68F",
+        "member_item_ids": [
+          "NOM-000267",
+          "NOM-001837",
+          "NOM-002827"
+        ],
+        "findings": "SU-000144-P0001-P0013写青衫老者夹住飞剑残影却仍被真剑划伤，王林由一滴血判断追兵修为远超自己；P0014-P0030写他把李慕婉送回火焚盟、归还魂血并赠百兽灵炉，李慕婉则以斗龙纹路改成攻防玉符相赠；P0032-P0053由邹斌认出七梅衣纹，判断老者是七梅之城城主。",
+        "candidate_boundaries": "百兽灵炉的完整首锚回溯至SU-000131-P0020，本章P0021作为王林离别赠物再次确认；斗龙之阵在P0026是李慕婉对斗龙大阵的缩称；邹斌在P0044由凤栾点名，七梅之城在P0049指七梅之地七座城池构成的地区及城主体系。",
+        "exclusions": "黑色谭布长衫整串以长衫为中心，不能仅因谭布字形未决就当作纯材料；白色玉简承载李慕婉留言和阵纹，但她在话语中称赠物为玉符，仍按同件器物理解；青衫老者此章仍未披露八极魔君尊号。",
+        "rationale": "离别段用魂血、丹炉与阵符完成双方四年关系的清算，追兵段则以衣底七朵梅花揭开其内海来历。P0021-P0027和P0033-P0049分别闭合赠物与地域身份，服装中心语也由此更清楚。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 1015,
+        "row_sha256": "14C0C34FA635C9C6C9D6C294371138642727803B87B2759D1010F7A07E6AD56C",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：百兽灵炉的完整首锚回溯至SU-000131-P0020，本章P0021作为王林离别赠物再次确认；斗龙之阵在P0026是李慕婉对斗龙大阵的缩称；邹斌在P0044由凤栾点名，七梅之城在P0049指七梅之地七座城池构成的地区及城主体系。；尤其不得让被排除的“黑色谭布长衫整串以长衫为中心，不能仅因谭布字形未决就当作纯材料；白色玉简承载李慕婉留言和阵纹，但她在话语中称赠物为玉符，仍按同件器物理解；青衫老者此章仍未披露八极魔君尊号。”因字面近似回流。"
+      }
+    },
+    "SU-000146": {
+      "scope_id": "SU-000146",
+      "batch_id": "M2-N0-V03-02",
+      "historical_source_critical_sha256": "62BE151F54F9E05BA4F8FD28ACAD04D78D60832AB2A53106504494485A19E440",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 149,
+        "row_sha256": "AF064D12A9F2A19220494376515C862536735DCE2BAF82367AFEF7A89E3A2618",
+        "member_item_ids": [
+          "NOM-000270",
+          "NOM-002864"
+        ],
+        "findings": "SU-000146-P0001-P0015写八极魔君以一体三分身封死宣武国近三年，王林则被天逆空间三日离境期限逼出；P0023-P0044中魂血诱敌、极境神识闯入八爪章鱼般的识海并以飞剑补击；P0045-P0054写玉符挡梭、疗伤丹续命后双方转入交涉。",
+        "candidate_boundaries": "神识锁国在SU-000146-P0008概括四方分身以神识封住一国的追索手段，范围与P0001-P0002的封锁线相合；疗伤丹在P0052是李慕婉所赠药物中的具体伤药，土行舟则承接前章已见器物。",
+        "exclusions": "P0038-P0039的八爪章鱼是青衫老者神识在识海中的化形，不是独立灵兽；P0044七彩梭子没有给出专名；马良是王林沿用身份，不能另立此刻的新人物。",
+        "rationale": "这一章把漫长追索压缩到天逆空间被迫开启的一瞬，再用魂血误导与识海反击证明王林仍有周旋余地。药物只负责延续逃亡，神识封锁及八爪化形才是双方力量差的核心呈现。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 1017,
+        "row_sha256": "D8BFA7DE8C89CB559EFA59B8645B88C9727288921C287766B3184B115B4F2454",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：神识锁国在SU-000146-P0008概括四方分身以神识封住一国的追索手段，范围与P0001-P0002的封锁线相合；疗伤丹在P0052是李慕婉所赠药物中的具体伤药，土行舟则承接前章已见器物。；尤其不得让被排除的“P0038-P0039的八爪章鱼是青衫老者神识在识海中的化形，不是独立灵兽；P0044七彩梭子没有给出专名；马良是王林沿用身份，不能另立此刻的新人物。”因字面近似回流。"
+      }
+    },
+    "SU-000147": {
+      "scope_id": "SU-000147",
+      "batch_id": "M2-N0-V03-02",
+      "historical_source_critical_sha256": "8A2483B6213BEF880C8F84EFC2F764DF2AB647415EF81008C29952EFAA272088",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 150,
+        "row_sha256": "FFEEB79A50F1F7E878B1A2043D0A59948DC1F707DCF802221DC678936AF84318",
+        "member_item_ids": [
+          "NOM-000271",
+          "NOM-000272",
+          "NOM-000273",
+          "NOM-002865"
+        ],
+        "findings": "SU-000147-P0001-P0018写青衫老者以化地丹利诱，并因秘地排斥禁制、死咒术关口需要王林自愿配合而不能强制；P0022-P0030再以婴变丹、立婴丹及秘地宝物促成协议；P0037-P0055转到战神殿，王林借老者威势索看神道术。",
+        "candidate_boundaries": "假神境界在SU-000147-P0008与P0022均处于元婴后期极限、尚未真正化神的层次；三种丹药分别对应结丹升阶、直入婴变的传说机会和结婴增益，功效边界不能互换。",
+        "exclusions": "P0032的神识痕迹只为防止王林再次消失，叙述明确与伤身禁制有别；原始神道术已在较早范围留有候选，本章只补足天罡国带走原本、战神殿保存残本的传承关系。",
+        "rationale": "协议成立不是单纯威逼，而是入口规则迫使强者保留王林的意愿。化地丹只是开价，婴变丹展示秘地上限，立婴丹才击中王林眼下需求；随后索术把交易与结婴主线连在一起。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 1018,
+        "row_sha256": "5123630CA9F776C9D4573C1A337B3B849196F3835DD6922A99F8803F1106A50F",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：假神境界在SU-000147-P0008与P0022均处于元婴后期极限、尚未真正化神的层次；三种丹药分别对应结丹升阶、直入婴变的传说机会和结婴增益，功效边界不能互换。；尤其不得让被排除的“P0032的神识痕迹只为防止王林再次消失，叙述明确与伤身禁制有别；原始神道术已在较早范围留有候选，本章只补足天罡国带走原本、战神殿保存残本的传承关系。”因字面近似回流。"
+      }
+    },
+    "SU-000155": {
+      "scope_id": "SU-000155",
+      "batch_id": "M2-N0-V03-03",
+      "historical_source_critical_sha256": "7F5039E640BE2CDD6B8361298F86EDC6DC0C67188569CCA587FFD690C91DD555",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 158,
+        "row_sha256": "D116431FF07E2E4F42F34F00577D3CC41CEF341FEACB92A526D479AEC9444E19",
+        "member_item_ids": [
+          "NOM-000281"
+        ],
+        "findings": "众人以飞剑集中刺破薄膜后，险地毒性随防护破口显现；防毒丹因可预先服用、抵御毒侵而成为穿越古神之地的关键消耗品。",
+        "candidate_boundaries": "防毒丹是以抗毒药效命名的丹药类别，不收普通解药、临时护罩或所有带防护作用的丹丸。",
+        "exclusions": "薄膜、凹点、剑气和光泽闪烁都是破障过程；毒雾颜色、服丹动作与药香不另立名物。",
+        "rationale": "破膜把外部屏障转成身体将承受的毒害，防毒丹因此连接环境风险与肉身准备，其叙事功能明确超出一般药丸。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 362,
+        "row_sha256": "DEB4CB7C4AAD8A978172E0077189A87C95F7AE52E8C2FD5A1DDCEA1B13E876D4",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：防毒丹是以抗毒药效命名的丹药类别，不收普通解药、临时护罩或所有带防护作用的丹丸。；尤其不得让被排除的“薄膜、凹点、剑气和光泽闪烁都是破障过程；毒雾颜色、服丹动作与药香不另立名物。”因字面近似回流。"
+      }
+    },
+    "SU-000198": {
+      "scope_id": "SU-000198",
+      "batch_id": "M2-N0-V04-02",
+      "historical_source_critical_sha256": "14C914DAFC5DEAFE14780376166D8BC9BAF9C05CF9977D2C06A1A20E5B757CC1",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 202,
+        "row_sha256": "BE2342849EAD3956D83ACCDDDCA8E01EEBA80F4887AAF353C58DAD931491CEB0",
+        "member_item_ids": [
+          "NOM-000332",
+          "NOM-000333",
+          "NOM-000334",
+          "NOM-000339",
+          "NOM-001789",
+          "NOM-002090"
+        ],
+        "findings": "外宗标明宗门内外层级，培元丹提供固本培元药效，微控表现对力量的细微操控；佛作为独立文化指称进入比照，程贤则以姓名承担后段行动。",
+        "candidate_boundaries": "外宗是制度身份，培元丹是丹药，微控是精细控制能力；佛只收独立宗教文化指称，不从佛字长词截取。程贤是人物姓名。",
+        "exclusions": "外来宗派的泛称、普通培育元气、细小动作和贤能评价均排除；佛光、佛像等若只作修饰仍须另看完整语义。",
+        "rationale": "制度位置、药物补益、控制精度、文化参照和人物行动分属五条叙事线，现有项已覆盖逐字称名，未见去重后遗漏。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 382,
+        "row_sha256": "E553B3AAC468CCE19C7C86D013C8A56FEA44C0A5C2108D5FCDC158FEBE7E268F",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：外宗是制度身份，培元丹是丹药，微控是精细控制能力；佛只收独立宗教文化指称，不从佛字长词截取。程贤是人物姓名。；尤其不得让被排除的“外来宗派的泛称、普通培育元气、细小动作和贤能评价均排除；佛光、佛像等若只作修饰仍须另看完整语义。”因字面近似回流。"
+      }
+    },
+    "SU-000199": {
+      "scope_id": "SU-000199",
+      "batch_id": "M2-N0-V04-02",
+      "historical_source_critical_sha256": "95811D5CB9D5AAF36A97A48FFFA6E3FDDDD868300C8CDED32EC14AA4EBD17B4E",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 203,
+        "row_sha256": "6746A4B350594D22826AFD6073EB9631CB966ACC9CE6DC0C1362591A13BA7C34",
+        "member_item_ids": [
+          "NOM-000335",
+          "NOM-002089"
+        ],
+        "findings": "王林由李姓长老、洛河门旧属与云天宗现职拼合人物身份，P0012的修魔丹则以丹药形式连接修魔功力和人物所求。",
+        "candidate_boundaries": "修魔丹是服务修魔者或修魔功力的具名丹药，不收一般魔修服用的无名丹丸；李姓长老仍是关系性称呼。",
+        "exclusions": "P0001虽说脑中闪现旧名，却未逐字写出，不能据推断另立姓名；柔弱女子、长老和弟子均为描述或通职。",
+        "rationale": "身份认出的悬念靠旧属与现职逐步闭合，丹药则提供现实行动目标；现有修魔丹足以覆盖新称名，未发现可独立追加项。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 383,
+        "row_sha256": "285AE4960E8AA6D3E4091B214346D60909AD234E59579B7A21C3E50FF70AEA3F",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：修魔丹是服务修魔者或修魔功力的具名丹药，不收一般魔修服用的无名丹丸；李姓长老仍是关系性称呼。；尤其不得让被排除的“P0001虽说脑中闪现旧名，却未逐字写出，不能据推断另立姓名；柔弱女子、长老和弟子均为描述或通职。”因字面近似回流。"
+      }
+    },
+    "SU-000200": {
+      "scope_id": "SU-000200",
+      "batch_id": "M2-N0-V04-02",
+      "historical_source_critical_sha256": "EB4FDADDF5D0B619C2C3C71FE28CE17F11B905B74199450978720290000D8C61",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 204,
+        "row_sha256": "2D67E4538174BFA194E3F3DC7BAF616D58FABEDE185ACD25336D4C47BA369E8A",
+        "member_item_ids": [
+          "NOM-000336",
+          "NOM-000337",
+          "NOM-000338"
+        ],
+        "findings": "章题罗月锁定人物，筑基丹以助人筑基的用途进入丹药体系，一品灵丹则标示灵丹品级；开篇酒水虽能增长灵力，却始终未获名称。",
+        "candidate_boundaries": "罗月是人物姓名；筑基丹是功能丹药，一品灵丹是品级类别，二者不可因同为丹药合并。",
+        "exclusions": "P0001-P0002的酒水只有味道、热流和增灵效果，不能据功效补造酒名；天逆灵液仅作口感比较。",
+        "rationale": "人物、功能丹与品级丹分别承担关系、突破资源和评价尺度；无名灵酒保留为情节物，现有清单无需扩张。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 384,
+        "row_sha256": "827CF9880ADF295C667B7CF2B4B6F3C1E0A7DF5505288688F3E505E3FC31B6D0",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：罗月是人物姓名；筑基丹是功能丹药，一品灵丹是品级类别，二者不可因同为丹药合并。；尤其不得让被排除的“P0001-P0002的酒水只有味道、热流和增灵效果，不能据功效补造酒名；天逆灵液仅作口感比较。”因字面近似回流。"
+      }
+    },
+    "SU-000202": {
+      "scope_id": "SU-000202",
+      "batch_id": "M2-N0-V04-02",
+      "historical_source_critical_sha256": "5000EE90665BEC1DBFE8F87B718EADA19A72AAAD3F9D45AA9E8442052C9341CA",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 206,
+        "row_sha256": "E2073F80FEA8A7468E6B6278A1AB68A917259306DD0084868121BCC49AD08058",
+        "member_item_ids": [
+          "NOM-000340",
+          "NOM-001854"
+        ],
+        "findings": "本尊从残影禁制中显出并与分身合一，P0006初婴之气标示元婴初成时的力量，P0029孙镇伟姓名承担后续人物行动。",
+        "candidate_boundaries": "初婴之气是元婴初成阶段的气息或力量；孙镇伟是人物。残影禁制以遮隐、显身功能获得具体回指，可能是遗漏禁制名。",
+        "exclusions": "P0002身体折叠只是合体形态，P0003杀气、煞气已有分层；寒霜、灵玉房舍和寒芒均不另立项。",
+        "rationale": "人物合体恢复完整战力，初婴之气提供修为征象，孙镇伟提供行动对象；残影禁制承担隐匿本尊的关键机制，故另列候选。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 386,
+        "row_sha256": "1281C9AFB27D3D31262188880E2A79350FF0D2CA88603167329424673B576890",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：初婴之气是元婴初成阶段的气息或力量；孙镇伟是人物。残影禁制以遮隐、显身功能获得具体回指，可能是遗漏禁制名。；尤其不得让被排除的“P0002身体折叠只是合体形态，P0003杀气、煞气已有分层；寒霜、灵玉房舍和寒芒均不另立项。”因字面近似回流。"
+      }
+    },
+    "SU-000206": {
+      "scope_id": "SU-000206",
+      "batch_id": "M2-N0-V04-02",
+      "historical_source_critical_sha256": "EFFC099B2002FFA5C4C7F93784B4DF398785C6B7AD4344A17A96F8BC78DD5F9A",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 210,
+        "row_sha256": "BC9179A7BE0E35B4B238C4D32BB5548A00DBD0E864816EAA6C7A4864ED16B22C",
+        "member_item_ids": [
+          "NOM-000342",
+          "NOM-000343"
+        ],
+        "findings": "孙镇伟以青峰飞剑作见面礼，P0023直接锁定器名；P0034岐左丹则以丹药自释、品阶、配方和服用功效完整闭合。",
+        "candidate_boundaries": "青峰只指该柄飞剑，不收青色山峰；岐左丹是可服用、由药材炼制的丹药物质，不是器具。",
+        "exclusions": "见面礼是礼俗功能，储物袋和珍奇药材为既有类别；二品上阶是岐左丹品阶，不另立丹名。",
+        "rationale": "一剑一丹分别以赠礼和药效建立价值；正文对岐左丹的物质性证据明确，现有器物类别必须改为丹药材料类。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 390,
+        "row_sha256": "1A8320223353B59CFC6BA978B53BE9F0D439CA243AAEA318514F4271A5F76C34",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：青峰只指该柄飞剑，不收青色山峰；岐左丹是可服用、由药材炼制的丹药物质，不是器具。；尤其不得让被排除的“见面礼是礼俗功能，储物袋和珍奇药材为既有类别；二品上阶是岐左丹品阶，不另立丹名。”因字面近似回流。"
+      }
+    },
+    "SU-000207": {
+      "scope_id": "SU-000207",
+      "batch_id": "M2-N0-V04-02",
+      "historical_source_critical_sha256": "70685AFEFD433B6905B6ED3FEEAD04BED98D3159F57E61AFF7B8A1C622B108F2",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 211,
+        "row_sha256": "615CCE2C108827565BA80B01258FAE0DACDE02F1D6C796B82574BF47B8A60AA7",
+        "member_item_ids": [
+          "NOM-000344",
+          "NOM-000345",
+          "NOM-000346",
+          "NOM-001790"
+        ],
+        "findings": "夺天七鼎统摄七鼎炼制格局；锁明丹、解障丹分别以服用丹药承担锁固与破障功效，体障则指肉身修炼中阻断进境的障碍。",
+        "candidate_boundaries": "夺天七鼎是成套鼎器名；锁明丹、解障丹均是可炼、可服、发生药效的丹药材料。体障是身体层面的修炼障碍，不收普通疾病或阻挡。",
+        "exclusions": "锁定光明、解除一般障碍和七只无名鼎的字面组合均排除；药香、炉火与服后反应只是丹药证据。",
+        "rationale": "鼎器提供炼制结构，两丹提供相反或递进药效，体障提供被作用对象；两项丹药现有器物类别与正文物质性冲突，必须改类。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 391,
+        "row_sha256": "8B4FD8FBB491BD0C0C39325CA8198F8B2608A7805203F3ED974F3AC694583746",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：夺天七鼎是成套鼎器名；锁明丹、解障丹均是可炼、可服、发生药效的丹药材料。体障是身体层面的修炼障碍，不收普通疾病或阻挡。；尤其不得让被排除的“锁定光明、解除一般障碍和七只无名鼎的字面组合均排除；药香、炉火与服后反应只是丹药证据。”因字面近似回流。"
+      }
+    },
+    "SU-000208": {
+      "scope_id": "SU-000208",
+      "batch_id": "M2-N0-V04-02",
+      "historical_source_critical_sha256": "8E5527B12AA2F4DEED1DDE78719115AD803362E9DB8282B82A3E53F719F52CC1",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 212,
+        "row_sha256": "6B75012D3E84C3972F614AD09883595AAAF17E15D451E13351E05BFEF93D435D",
+        "member_item_ids": [
+          "NOM-000347",
+          "NOM-000348",
+          "NOM-000349",
+          "NOM-000350",
+          "NOM-000351",
+          "NOM-000352",
+          "NOM-000659",
+          "NOM-001855",
+          "NOM-001856",
+          "NOM-001857",
+          "NOM-001858",
+          "NOM-001859",
+          "NOM-002091"
+        ],
+        "findings": "夺天鼎承载祭丹，欧阳子以祭天、血祭和阴阳观念推动炼制；幽冥之眼与幽冥丹相连，天武国提供来历，神丹、五品与七品灵丹建立丹药等级。",
+        "candidate_boundaries": "鼎是器物，祭丹是技艺，祭天、血祭、阴阳是仪式或观念；所有以丹为中心且可炼制、服用、发生药效的项均属丹药材料。",
+        "exclusions": "幽冥景象、眼形纹路、一般祭祀和数字品级单用均排除；丹光、药香和炉中异象只作药物证据。",
+        "rationale": "本章把器、术、仪式、能力、地名和丹药层级集中于一次高阶炼制；现有四项丹药误列器物，须统一改为材料类。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 392,
+        "row_sha256": "DA43A92322545CD696012DD1D162AF25DC504F1CD6023B9BE6EDE5DE62178F8A",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：鼎是器物，祭丹是技艺，祭天、血祭、阴阳是仪式或观念；所有以丹为中心且可炼制、服用、发生药效的项均属丹药材料。；尤其不得让被排除的“幽冥景象、眼形纹路、一般祭祀和数字品级单用均排除；丹光、药香和炉中异象只作药物证据。”因字面近似回流。"
+      }
+    },
+    "SU-000209": {
+      "scope_id": "SU-000209",
+      "batch_id": "M2-N0-V04-03",
+      "historical_source_critical_sha256": "7931DDF731A28381AA7514E2AEE41940C2E669C7E0E3D205B2668076A0E0C134",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 213,
+        "row_sha256": "058FEF1429A1E1312D4077ED777BB6122A936496CC111970006756D961970E5D",
+        "member_item_ids": [
+          "NOM-000353",
+          "NOM-000355",
+          "NOM-000356",
+          "NOM-001860",
+          "NOM-001861",
+          "NOM-001862",
+          "NOM-001863"
+        ],
+        "findings": "六道灵丹以高阶丹药价值引出问鼎层次，柳斐、宋青、司马云南、史天籁构成人物网络，天一真人则以尊号标示其中一人的修真身份。",
+        "candidate_boundaries": "问鼎是高阶修为境界，不收问鼎竞赛的普通动词；天一真人是完整尊号。六道灵丹是可炼、可服的丹药物质，不是器具。",
+        "exclusions": "六道的一般宗教、轮回或数量义排除；真人泛称和姓名子串不跨人物归并，丹光与药效不另立项。",
+        "rationale": "丹药价值提供强者聚集动机，境界提供力量上限，人物与尊号提供社会关系；六道灵丹现有器物类别违背丹药物质性，须改类。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 393,
+        "row_sha256": "C9BDD42249E7737B16FFB762B9FA57A8CD1CECB94BFFBA22E2CDC10635BD8EBB",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：问鼎是高阶修为境界，不收问鼎竞赛的普通动词；天一真人是完整尊号。六道灵丹是可炼、可服的丹药物质，不是器具。；尤其不得让被排除的“六道的一般宗教、轮回或数量义排除；真人泛称和姓名子串不跨人物归并，丹光与药效不另立项。”因字面近似回流。"
+      }
+    },
+    "SU-000312": {
+      "scope_id": "SU-000312",
+      "batch_id": "M2-N0-V04-11",
+      "historical_source_critical_sha256": "A4FE409BA1A3CC8A91EAA3BFE5D47F23EED59AA56342C69525E37A4CD631DBF9",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 316,
+        "row_sha256": "35C532484B71950C3148962765CEA53B9B8912E086B50DD7B1CD2E1436CEB463",
+        "member_item_ids": [
+          "NOM-000449"
+        ],
+        "findings": "SU-000312-P0026老者逐字说“这丹药，名为碎地丹”，并称三粒足以在水鲁国引起杀劫；P0028补明大部分碎地丹已被蚊兽吞食。",
+        "candidate_boundaries": "碎地丹是对结丹修士效果惊人的具体丹药，不因“碎地”字面断言它必以破碎地面攻击；未来师兄只是尚未成立的同门关系预期。",
+        "exclusions": "SU-000312-P0036至P0037的星罗盘缺角、缺料与使用地域限制属于旧器物修复线，不并入碎地丹；丹方也不等于成丹。",
+        "rationale": "王林随手留下的丹药在低阶师徒眼中足以掀起杀劫，夸张反差显示他的资源层次已远离当地修士，同时以蚊兽吞丹增添荒诞感。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 472,
+        "row_sha256": "30B29D09705E61CDB679BAF739D59FFC9F83225AA02277B6CB3495A0CEB310EA",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：碎地丹是对结丹修士效果惊人的具体丹药，不因“碎地”字面断言它必以破碎地面攻击；未来师兄只是尚未成立的同门关系预期。；尤其不得让被排除的“SU-000312-P0036至P0037的星罗盘缺角、缺料与使用地域限制属于旧器物修复线，不并入碎地丹；丹方也不等于成丹。”因字面近似回流。"
+      }
+    },
+    "SU-000321": {
+      "scope_id": "SU-000321",
+      "batch_id": "M2-N0-V04-12",
+      "historical_source_critical_sha256": "12890895B5157FD3C8888C6E27120E42B1B3A4487CEEF99311697421AADEED4E",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 325,
+        "row_sha256": "3EA86B7D100FE02D0432811924C5FD4BDEAF9058C5F42BA9C9A209917DBE1F81",
+        "member_item_ids": [
+          "NOM-000452",
+          "NOM-000453",
+          "NOM-001795",
+          "NOM-001904"
+        ],
+        "findings": "SU-000321-P0042女子自称周彦宏；P0067至P0070说明六品归元丹属于归元丹高品级，服后短时加快灵力吞吐数倍且百年只能服一粒。",
+        "candidate_boundaries": "周彦宏是人名；归元丹是丹药类别，六品归元丹是其六品实例；次极品灵石是带淡血线的灵石品级材料。",
+        "exclusions": "SU-000321-P0070明确多服会使身体结晶化，不能只写增益而漏风险；六品丹方是制法记录，不等于成丹。",
+        "rationale": "丹药巨大利益与结晶化代价并存，使竞价并非单纯资源升级；人物出面交易又把这一风险落实到具体选择。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 493,
+        "row_sha256": "731D3DADD72CE4B90A9AA3130BAC5F964B14D92C7FE8CA0F67B0F015C90A5DA1",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：周彦宏是人名；归元丹是丹药类别，六品归元丹是其六品实例；次极品灵石是带淡血线的灵石品级材料。；尤其不得让被排除的“SU-000321-P0070明确多服会使身体结晶化，不能只写增益而漏风险；六品丹方是制法记录，不等于成丹。”因字面近似回流。"
+      }
+    },
+    "SU-000414": {
+      "scope_id": "SU-000414",
+      "batch_id": "M2-N0-V05-02",
+      "historical_source_critical_sha256": "8FA83073CE022FBA5F8C9FC345F331D0D528D494E484C5050215E53A34D6202E",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 419,
+        "row_sha256": "288A85C87116E5ABCCCCD662AE24D4AD0CE199ED5194D2CAEF9232D361E6AC4B",
+        "member_item_ids": [
+          "NOM-000492",
+          "NOM-000493"
+        ],
+        "findings": "SU-000414-P0002至P0012说明修星之晶夺取全星新生生命的一缕命魂，历代朱雀可借修星之心抹杀对象；P0024指出古神升星还需成年古神之气。",
+        "candidate_boundaries": "命魂是被晶体扣留、关系生死控制的一魂，不泛指完整魂魄；古神之气是成年古神力量条件。",
+        "exclusions": "极境进化仍未获司徒南确认。",
+        "rationale": "修星之晶的秘密把王林离星愿望变成夺回自身命魂的生存要求，同时提示本尊晋升另有古神资源门槛。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 573,
+        "row_sha256": "9404650A68A97BE529B17F77A6588F0093E93C81895C5565E4067C3593158A4B",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：命魂是被晶体扣留、关系生死控制的一魂，不泛指完整魂魄；古神之气是成年古神力量条件。；尤其不得让被排除的“极境进化仍未获司徒南确认。”因字面近似回流。"
+      }
+    },
+    "SU-000535": {
+      "scope_id": "SU-000535",
+      "batch_id": "M2-N0-V06-07",
+      "historical_source_critical_sha256": "EA38CDF99287FDBFCFBDD7AE8075394F35B91875CC21FF13A0552786978492F2",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 541,
+        "row_sha256": "1FB5BA55FF3B8D93DDE880FDAA8A02382AF2B7ABE22B75CC39AA51AC81A08373",
+        "member_item_ids": [
+          "NOM-000568",
+          "NOM-000621"
+        ],
+        "findings": "姚惜雪携交易而来，SU-000535-P0043说明血魂丹，P0045又把目的地锁为潮汐深渊；丹药的保命机制与危险地点共同支撑她的隐秘计划。",
+        "candidate_boundaries": "血魂丹是可在死亡后保全魂命的具体丹物，潮汐深渊是计划所指的危险空间；两者不可因同一交易合并。",
+        "exclusions": "普通血魂、一般深渊和姚惜雪的口头条件均不扩大到这两个完整称名之外；人物名姚惜雪已有更早链。",
+        "rationale": "相邻两锚分别给出手段与目的地，小说把一物一地并置，边界和情节功能均足以独立。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 1596,
+        "row_sha256": "090CF1A7BF21D1A0E63610F29DEBAE302805E918019E1B35F1471E4AF292814D",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "继续受以下词界约束：血魂丹是可在死亡后保全魂命的具体丹物，潮汐深渊是计划所指的危险空间；两者不可因同一交易合并。；排除项仍为：普通血魂、一般深渊和姚惜雪的口头条件均不扩大到这两个完整称名之外；人物名姚惜雪已有更早链。。若后续中文见证改变逐字首锚、人物同一性或专名边界，应重开本scope。"
+      }
+    },
+    "SU-000553": {
+      "scope_id": "SU-000553",
+      "batch_id": "M2-N0-V06-08",
+      "historical_source_critical_sha256": "C8EDB45229A538FD0DB591BB83665495C6BDD4E8D0DCA1EFFA4F588C8DC2592F",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 559,
+        "row_sha256": "9AEFD4021A5E809C607DD71C2E9F54791FC8B24A0280E5BEDB1C84DC5831E623",
+        "member_item_ids": [
+          "NOM-000577",
+          "NOM-000578",
+          "NOM-000579",
+          "NOM-002219",
+          "NOM-002223",
+          "NOM-002224",
+          "NOM-002225"
+        ],
+        "findings": "SU-000553-P0003把天妖城中心皇城称为‘龙潭’，P0007说明全城按八卦方位布置，P0009又写城上空凝聚肉眼不可见的‘龙气’，三者共同塑造京都的空间与王权气象。",
+        "candidate_boundaries": "龙潭是城中核心禁地的地名，八卦是组织城池方位的结构观念，龙气是汇聚于京都上空的气运性力量；三者互相关联但并非同一对象。",
+        "exclusions": "P0005‘龙潭外’指守卫区域，不是普通深潭；外城天地玄黄、宇宙洪荒是分区称号，不能并入八卦八方；龙气也不是实际龙兽。",
+        "rationale": "地名、方位秩序和无形龙气把天妖城写成等级严密的帝都，王林的入城由此不仅是赴宴，更是进入权力聚集之地。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 609,
+        "row_sha256": "35674AE1EF2CEDE9A03B24D1B2F2084E33757BC43402022D6504A05C6C47BC10",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：龙潭是城中核心禁地的地名，八卦是组织城池方位的结构观念，龙气是汇聚于京都上空的气运性力量；三者互相关联但并非同一对象。；尤其不得让被排除的“P0005‘龙潭外’指守卫区域，不是普通深潭；外城天地玄黄、宇宙洪荒是分区称号，不能并入八卦八方；龙气也不是实际龙兽。”因字面近似回流。"
+      }
+    },
+    "SU-000651": {
+      "scope_id": "SU-000651",
+      "batch_id": "M2-N0-V07-01",
+      "historical_source_critical_sha256": "3ABD3734211246FA8D2F0537596277BB0D552DDFD69D4590D2BEECA24585048D",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 658,
+        "row_sha256": "194245A0BD069D45FC62EB824581FDC263B677EF472D6DE46B5E1133F86C3098",
+        "member_item_ids": [
+          "NOM-000657",
+          "NOM-000658"
+        ],
+        "findings": "SU-000651-P0037先报八品次神丹，P0050系统说明丹药九品：九品为神丹、八品为NOM-000658次神丹、七品为NOM-000657仙丹。P0031黑衣老者自称孙家支系孙启明并说明其为此城负责人，后文二十余次实名复现，coverage漏列该人物。",
+        "candidate_boundaries": "仙丹与次神丹是本书丹药品阶名，不把八品、七品量级并入主称名表层；孙启明完整三字为姓名，孙家支系与负责人是组织身份。",
+        "exclusions": "排除神丹在本scope另立首见：它在更早正文已有丹药条目；排除八品丹药、六品上阶丹药等数量品阶组合另造器物。女扮男装青年尚未自报名，不在本scope臆补。",
+        "rationale": "品阶解释将两个coverage项并列定位；孙启明有自报、职务、宝合楼引路及后来升任家主的稳定人物链，属于确凿post-全书盘点遗漏。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 703,
+        "row_sha256": "DED6079EF8944CCD847D78E48F492CD3F7404DEC4D0FC356CA42F029006D6202",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：仙丹与次神丹是本书丹药品阶名，不把八品、七品量级并入主称名表层；孙启明完整三字为姓名，孙家支系与负责人是组织身份。；尤其不得让被排除的“排除神丹在本scope另立首见：它在更早正文已有丹药条目；排除八品丹药、六品上阶丹药等数量品阶组合另造器物。女扮男装青年尚未自报名，不在本scope臆补。”因字面近似回流。"
+      }
+    },
+    "SU-001136": {
+      "scope_id": "SU-001136",
+      "batch_id": "M2-N0-V09-02",
+      "historical_source_critical_sha256": "5A963D15BD7EF195CDB8EE1712749DA5E0ED15ACAE5FE134F74A5BF948BA3F99",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 1118,
+        "row_sha256": "297C99F90E28214A74CB82A296C4E767EEC9BB01ADD73DAA4FFBA99248468E8A",
+        "member_item_ids": [
+          "NOM-000959",
+          "NOM-000960",
+          "NOM-000961",
+          "NOM-000962",
+          "NOM-000963",
+          "NOM-000964",
+          "NOM-003272"
+        ],
+        "findings": "SU-001136-P0001至SU-001136-P0038写六阶修士涌入五阶星域，王林纵黑猿引着鹰兽等兽潮四处抢药。SU-001136-P0039至SU-001136-P0051转入施洛刑受困山谷：五毒门老妇以八骷髅阵和奇毒困住华清宗师徒。SU-001136-P0052至SU-001136-P0054揭出魔丛道泄密、涅空丹方与破天宗玉简引发诸宗争抢。",
+        "candidate_boundaries": "施洛刑是华清宗大弟子的完整姓名，带十九弟子秘密寻物并在中毒后困守。雾中花在此前已由丹方与生境证成药草，本篇只是黑猿采得后的复现，不把较早比喻用法并入药材义。",
+        "exclusions": "八个骷髅彼此成阵却未获阵名，老妇也始终无本名。红草、龙形灵兽、如牛凶兽等只有临时形貌；六阶修士群是多宗来人，并非单一组织。",
+        "rationale": "开篇的群兽追逐看似滑稽，后半却把同一片大陆转成宗派围猎场。黑猿所抢药草只是王林眼前目标，施洛刑所护之物却足以令六阶势力集体失序，惊变由局部兽潮扩成跨阶星域争夺。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 1400,
+        "row_sha256": "C1AF975A7F548C02F647A5D0B95DE87FB9E025D8F366E7CB8975003016EEEFB6",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：施洛刑是华清宗大弟子的完整姓名，带十九弟子秘密寻物并在中毒后困守。雾中花在此前已由丹方与生境证成药草，本篇只是黑猿采得后的复现，不把较早比喻用法并入药材义。；尤其不得让被排除的“八个骷髅彼此成阵却未获阵名，老妇也始终无本名。红草、龙形灵兽、如牛凶兽等只有临时形貌；六阶修士群是多宗来人，并非单一组织。”因字面近似回流。"
+      }
+    },
+    "SU-001165": {
+      "scope_id": "SU-001165",
+      "batch_id": "M2-N0-V09-04",
+      "historical_source_critical_sha256": "3F80AF7285155E52D6A0C53E44E148C7E984BCF25214D7EC2A5E0957B1CAD59C",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 1147,
+        "row_sha256": "B2400823FD2BBE2EFD6DDA0314C21025636B77E72750361B69AB7CDAE60D1393",
+        "member_item_ids": [
+          "NOM-000988",
+          "NOM-000989"
+        ],
+        "findings": "SU-001165-P0002—P0015写云魂子以无尽阴魂试探王林，双方都隐藏真正实力。P0028—P0033中童子追问遗迹外围是否真有NOM-000988轮回丹，苍松子确认自己见过一枚，却把它置于凶兽守护下；P0042—P0048的大汉杀兽取魂、炼成黑丹吞服，随后被认出来自NOM-000989役兽宗，并以借兽隐匿之术瞒过众人。",
+        "candidate_boundaries": "轮回丹是遗迹中可被看见并争夺的一枚丹药，正文尚未披露药效，不能由‘轮回’推定复生功能；其消耗性药物形态宜归material而非artifact。役兽宗是陈天军与卜天子所属宗派，不等于陈天军临场炼出的兽魂黑丹。",
+        "exclusions": "章题‘群魔聚’概括苍松子、云魂子、端木童子、陈天军等各怀图谋者集齐，不是正式集会名或组织名。P0042的黑色丹药由当场兽魂炼成，正文没有称它轮回丹，二者不得合并。",
+        "rationale": "苍松子以轮回丹和遗迹宝物吸引不同强者，却让每人都带着自己的隐秘手段入队；役兽宗大汉的吞魂炼丹与借兽藏身，使这支临时队伍的互疑更重，也说明宗名背后确有驾驭兽魂的修行传统。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 738,
+        "row_sha256": "447A000D57E1F45F9449FD8D4B2026D07D1FB067EFCE582B2AF3702834DE8473",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：轮回丹是遗迹中可被看见并争夺的一枚丹药，正文尚未披露药效，不能由‘轮回’推定复生功能；其消耗性药物形态宜归material而非artifact。役兽宗是陈天军与卜天子所属宗派，不等于陈天军临场炼出的兽魂黑丹。；尤其不得让被排除的“章题‘群魔聚’概括苍松子、云魂子、端木童子、陈天军等各怀图谋者集齐，不是正式集会名或组织名。P0042的黑色丹药由当场兽魂炼成，正文没有称它轮回丹，二者不得合并。”因字面近似回流。"
+      }
+    },
+    "SU-001365": {
+      "scope_id": "SU-001365",
+      "batch_id": "M2-N0-V09-21",
+      "historical_source_critical_sha256": "F872312BC5873763BBB29E501C82343BC35E71C98926568C4EC4E0AC89D9168A",
+      "producer_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+        "line": 1323,
+        "row_sha256": "8C8A5ED31325DF3967229D2DB53C033E5F431425604D2B54FA9D4961657EB415",
+        "member_item_ids": [
+          "NOM-001129"
+        ],
+        "findings": "SU-001365-P0001至P0012定义NOM-001129龙崩丹并非吞服丹药，而是打破内部四气平衡后爆开伤敌的消耗性爆破器；P0027至P0041王林把万粒重炼合一，叠加火、雷与古神血，使威力升至可威胁第五衰。",
+        "candidate_boundaries": "龙崩丹虽以丹形出现，却按爆炸器物使用，artifact与正文功能相合；重炼后的金色丹仍是同类改造物，不另立药物义。",
+        "exclusions": "不可因“丹”字改成服食材料；一万粒齐爆可威胁第一衰与重炼一粒可威胁第五衰是两种不同条件。",
+        "rationale": "龙甲族把爆器当诱饵，王林反而以道术融合重组其内部平衡，把陷阱改造成针对司墨子的底牌。"
+      },
+      "counter_review_row": {
+        "path": "data/nomenclature/discovery/m2-n0-final-counter-review-literary-ledger.jsonl",
+        "line": 939,
+        "row_sha256": "DFF805771ECA157AF6E7197D476225C20879D3F7D8BE29A1449296624EFC1891",
+        "recommendation": "inventoried",
+        "remaining_uncertainty": "仍须在后续使用中守住本单元已写明的边界：龙崩丹虽以丹形出现，却按爆炸器物使用，artifact与正文功能相合；重炼后的金色丹仍是同类改造物，不另立药物义。；尤其不得让被排除的“不可因“丹”字改成服食材料；一万粒齐爆可威胁第一衰与重炼一粒可威胁第五衰是两种不同条件。”因字面近似回流。"
+      }
+    }
+  }
+}

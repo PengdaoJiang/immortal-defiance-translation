@@ -1,0 +1,74 @@
+{
+  "schema": "tp3-v3-bounded-source-first-record-v1",
+  "batch_id": "B011",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "phase": "blind_source_first",
+  "state": "frozen",
+  "frozen_at_utc": "2026-10-02T20:04:59Z",
+  "prior_context_disclosure": [
+    "同一检查线程此前完成B001、B002、B003、B005、B007、B009的原文抽查/生产稿核对，以及B007补核和获准的跨批最小核对；本次不是全新盲测上下文。",
+    "本阶段未读取B011生产稿、B011根任务观察或其他B011检查稿。"
+  ],
+  "batch_scope": {
+    "start_ordinal": 321,
+    "end_ordinal": 352,
+    "units": 32,
+    "paragraphs": 2235,
+    "characters": 102286,
+    "first_paragraph": "SU-000321-P0001",
+    "last_paragraph": "SU-000352-P0077",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "inputs": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "data/research/translation-preparation/tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "reading": {
+    "method": "原只读 scripts/research/translation-preparation/source_read.py --window；python -B；PYTHONIOENCODING=utf-8；逐源完整显示。",
+    "planned_source_order": ["SU-000321", "SU-000326", "SU-000336", "SU-000343", "SU-000352"],
+    "actual_invocation_order": ["SU-000321", "SU-000326", "SU-000336", "SU-000343", "SU-000343", "SU-000352"],
+    "complete_source_windows": [
+      {"unit_id":"SU-000321","first":"SU-000321-P0001","last":"SU-000321-P0074","paragraphs":74,"characters":3248,"complete":true,"truncated":false},
+      {"unit_id":"SU-000326","first":"SU-000326-P0001","last":"SU-000326-P0069","paragraphs":69,"characters":3200,"complete":true,"truncated":false},
+      {"unit_id":"SU-000336","first":"SU-000336-P0001","last":"SU-000336-P0063","paragraphs":63,"characters":3170,"complete":true,"truncated":false},
+      {"unit_id":"SU-000343","first":"SU-000343-P0001","last":"SU-000343-P0063","paragraphs":63,"characters":3185,"complete":true,"truncated":false,"full_read_invocations":2},
+      {"unit_id":"SU-000352","first":"SU-000352-P0001","last":"SU-000352-P0077","paragraphs":77,"characters":3203,"complete":true,"truncated":false}
+    ],
+    "unique_source_count": 5,
+    "unique_paragraphs_read": 346,
+    "unique_characters_read": 16006,
+    "total_full_window_invocations": 6,
+    "duplicate_read_note": "SU-000343因操作失误完整重复读取一次；不计额外全书参考调用。",
+    "truncation_recovery": {"needed":false,"calls":0,"remaining_gap":false},
+    "full_book_queries": {"calls":0,"extra_reference_budget_used":0,"extra_reference_budget_limit":24},
+    "metadata_only_scope_extraction": true
+  },
+  "independent_observations": [
+    {"unit_id":"SU-000321","anchors":["SU-000321-P0006","SU-000321-P0017","SU-000321-P0024","SU-000321-P0067","SU-000321-P0074"],"use":"区分丹方/成品丹药与上品/极品/次极品灵石；归元丹限服及结晶化风险、产物仅为一定几率。拍卖估价和后续可换取数额分属不同话语与交易阶段。"},
+    {"unit_id":"SU-000326","anchors":["SU-000326-P0021","SU-000326-P0042","SU-000326-P0047","SU-000326-P0049"],"use":"冯玉山与P0047的孙玉山字面不一致，未擅自校正；三次朱雀山传讯为使者转述，他关于获胜好处的说法为个人分析。"},
+    {"unit_id":"SU-000336","anchors":["SU-000336-P0005","SU-000336-P0008","SU-000336-P0010","SU-000336-P0045","SU-000336-P0050","SU-000336-P0059"],"use":"射神车/驱兽圈同物变形、吸力代价与启动时长；区分实耗与角色推断，以及老者威胁/对天劫的说明和已经发生的事实。"},
+    {"unit_id":"SU-000343","anchors":["SU-000343-P0013","SU-000343-P0020","SU-000343-P0025","SU-000343-P0046","SU-000343-P0051","SU-000343-P0058"],"use":"铃铛进攻与音波灵甲防御是两种用法；铜钟局部字形不一致、黄泉升窍决用字照录；司徒南自报名与王林的识别震惊并存。"},
+    {"unit_id":"SU-000352","anchors":["SU-000352-P0027","SU-000352-P0029","SU-000352-P0042","SU-000352-P0054","SU-000352-P0068","SU-000352-P0074"],"use":"区分老祖安排的吞噬/炉鼎计划、角色话语与旁白确认的红蝶已死及意境/生机消失；柳眉计划尚非实现结果。"}
+  ],
+  "unselected_judgment": "竞价、动作、伤势、外貌及两潭背景主要是本地明示内容，按锚点作普通段落查证即可，不为每个专名和剧情事实建卡。未做全书查询，不将未查等同不存在；仅保留若候选涉及则会影响字面、限制、声源或确认层次的最小提示。",
+  "anchor_check": {
+    "method": "冻结前对报告中的显式段落锚点及五个源窗口计数作只读登记核对。",
+    "report_explicit_anchors_checked": 15,
+    "missing_anchors": 0,
+    "source_window_registry_counts_match": true
+  },
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b011-blind.md",
+    "report_sha256": "41FE7A0591283690818C26E830D64DAB521FF1A4961210E184C6D45B65F6B356",
+    "record_path": "build/translation-preparation/tp3-v3/b011-blind.json",
+    "record_sha256": null
+  },
+  "phase_2": {"started":false,"waiting_for_frozen_production_hash":true}
+}

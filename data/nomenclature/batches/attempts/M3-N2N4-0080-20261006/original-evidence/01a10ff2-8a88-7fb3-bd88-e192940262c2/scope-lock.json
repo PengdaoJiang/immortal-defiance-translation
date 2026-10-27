@@ -1,0 +1,33 @@
+{
+  "schema": "m3-han-uses-continuation-scope-lock-v1",
+  "task_identity": {
+    "source": "this job's stdout.jsonl thread.started",
+    "thread_id": "01a10ff2-8a88-7fb3-bd88-e192940262c2"
+  },
+  "scope_rule": "Select locked item-census.jsonl rows with candidate_use_count > 100 and item_id != NOM-000005; retain census order by item_id.",
+  "scope_count": 56,
+  "candidate_use_count_sum_index_only_not_read_count": 15418,
+  "item_ids": [
+    "NOM-000027", "NOM-000043", "NOM-000085", "NOM-000106", "NOM-000142", "NOM-000192", "NOM-000220", "NOM-000226",
+    "NOM-000266", "NOM-000280", "NOM-000321", "NOM-000334", "NOM-000371", "NOM-000389", "NOM-000436", "NOM-000454",
+    "NOM-000464", "NOM-000499", "NOM-000525", "NOM-000529", "NOM-000530", "NOM-000566", "NOM-000624", "NOM-000628",
+    "NOM-000629", "NOM-000676", "NOM-000709", "NOM-000725", "NOM-000752", "NOM-000772", "NOM-000817", "NOM-000915",
+    "NOM-000950", "NOM-000951", "NOM-000954", "NOM-000969", "NOM-001026", "NOM-001091", "NOM-001098", "NOM-001298",
+    "NOM-001319", "NOM-001351", "NOM-001355", "NOM-001451", "NOM-001553", "NOM-001622", "NOM-001632", "NOM-001821",
+    "NOM-001847", "NOM-001898", "NOM-001984", "NOM-001997", "NOM-002294", "NOM-002370", "NOM-002379", "NOM-002415"
+  ],
+  "locked_input_sha256": {
+    "m3-han-names-uses-20261006-b/job-01/handoff-locks.json": "EA03675CABDF286245826C653F81BA3C33E995D1E7CF2A14CC10DCF24B34A094",
+    "m3-han-names-uses-20261006-b/job-01/use-review.md": "B7E5980F781C90C73484770F4111CD00647A76560CA0E3B9A50F4174AF9DC75D",
+    "m3-han-names-uses-20261006-b/job-01/naming-issues.json": "040898825616D128A8797A4711CD59B614D2D628F27EFB456354020C9AF08A12",
+    "m3-han-names-uses-20261006-b/job-01/manual-resolution-rules.json": "1048C6FBA5E88737759C71F6296C4FE06D3F3AE276C661CFEE1568C3994FBB4E",
+    "m3-han-names-uses-20261006-b/job-01/item-census.jsonl": "3CCEA2C072D40D314C2DBAD747413B02A4BECE33EC5E544864D0E2CA5C8EB61A",
+    "m3-han-names-uses-20261006-b/job-01/surface-census.jsonl": "FDF5BA488D7A860A344193F707C66DF6BC2E6BA4BA32565CFFBA6A26970797D3",
+    "m3-han-names-uses-20261006-b/job-01/use-candidates.jsonl": "04E026158FD7F7195102CB83FC7A987F4602757A1471C35C64316A1E3E6D7E03",
+    "m3-han-names-uses-20261006-b/job-01/m2-selected-claims.jsonl": "533BC1A8A6957AD5FE11C8ED3BBDD9807D09163465AF34C1091446CAB5137A62",
+    "m3-han-names-naming-20261006-c/job-01/handoff-locks.json": "D98EFB0C26701EAA57AE5C4676443E095A2EAEEFD36707907C795FA67D675BB2",
+    "m3-han-names-naming-20261006-c/job-01/naming.md": "A83E31AD13A112207ED0D9765A7DDE10FD553542BA5491D46CE0FCCF5BF12013",
+    "m3-han-names-naming-20261006-c/job-01/naming.jsonl": "AEBD20AD35EC62451E163E2E140D3BA4375F3809E3E893A311F4CFF7749BBAAD"
+  },
+  "scope_boundary": "This list excludes NOM-000005 and the other 219 ordinary surname-given items; their assigned streams retain those scopes. The 15,418 value is census-derived candidate mapping volume only, not reviewed or accepted use count."
+}

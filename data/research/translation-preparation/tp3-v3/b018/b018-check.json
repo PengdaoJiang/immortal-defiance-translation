@@ -1,0 +1,142 @@
+{
+  "schema": "tp3-independent-check/v3",
+  "batch_id": "B018",
+  "phase": "post-production independent factual check",
+  "status": "frozen",
+  "checker_task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "producer_task_id": "01a0fe91-ebf3-7272-8039-d442ce83eb60",
+  "completed_at_utc": "2026-10-02T22:34:35Z",
+  "requested_model": "gpt-6-luna",
+  "requested_effort": "max",
+  "server_model_independently_verified": false,
+  "inputs": {
+    "production_markdown": {
+      "path": "docs/research/translation-preparation/tp3-b018-production.md",
+      "sha256": "4E6586E45F6FAC540807B1D8505C0A559B05BA7034538F0E39BB3F6E0A130E98"
+    },
+    "production_record": {
+      "path": "build/translation-preparation/tp3-v3/b018-production.json",
+      "sha256": "3E007AA972E970F0E3E803C8AF62629E311C14B066C5720B0F6BE7C57424DEB1"
+    },
+    "cli_ingestion": {
+      "path": "build/translation-preparation/tp3-v3/b018-cli-ingestion.json",
+      "sha256": "A5CAA67D9E58065A768C6DB94DC0C5EFA8A12D73139984AB96FD5FE47689AC96"
+    },
+    "blind_markdown": {
+      "path": "docs/research/translation-preparation/tp3-b018-blind.md",
+      "sha256": "569E6CF2C008AAE37B55275AA1F9CCEBC77BCD1A3F309321E923DF70E404917E"
+    },
+    "blind_record": {
+      "path": "build/translation-preparation/tp3-v3/b018-blind.json",
+      "sha256": "6CF6E26B3644635C8A97F0DABE21216C85D465C9B926E148834DAEB213CC8D13"
+    },
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_metadata_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "reader_script_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+  },
+  "scope": {
+    "first_ordinal": 545,
+    "last_ordinal": 576,
+    "source_count": 32,
+    "paragraph_count": 2080,
+    "character_count": 105804,
+    "first_anchor": "SU-000545-P0001",
+    "last_anchor": "SU-000576-P0066",
+    "producer_full_display_audit_used_as_context_only": true,
+    "checker_claims_full_batch_reread": false
+  },
+  "context_disclosure": {
+    "checker_task_id_is_real_canonical_task_id": true,
+    "same_long_lived_checker_context": true,
+    "prior_batches": ["B001", "B002", "B003", "B005", "B007", "B009", "B011", "B013", "B015", "B018-blind"],
+    "prior_relevant_exposure": [
+      "B013: read all of SU-000453 (68 paragraphs).",
+      "B015: production query exposed locators SU-000548-P0090 and SU-000548-P0097 and query term 三式杀招; paragraph text was not read then. B018 blind report disclosed that locator exposure before production was seen.",
+      "B014-C09 supplemental check before B018 stage 2 read only SU-000449-P0045-P0047; no source overlap with B018."
+    ],
+    "B018_candidate_material_seen_before_blind_freeze": false,
+    "unrelated_task_artifacts_opened_during_this_check": false
+  },
+  "fixed_blind_reads_reused_without_reopening": [
+    {"unit_id": "SU-000545", "paragraphs": 60, "characters": 3111, "first": "SU-000545-P0001", "last": "SU-000545-P0060", "complete": true},
+    {"unit_id": "SU-000560", "paragraphs": 61, "characters": 3209, "first": "SU-000560-P0001", "last": "SU-000560-P0061", "complete": true},
+    {"unit_id": "SU-000576", "paragraphs": 66, "characters": 3254, "first": "SU-000576-P0001", "last": "SU-000576-P0066", "complete": true}
+  ],
+  "stage2_source_reads": {
+    "source_reader_calls": 33,
+    "paragraph_calls": 31,
+    "full_book_query_calls": 1,
+    "full_source_window_calls": 1,
+    "unique_target_paragraphs": 31,
+    "truncated_outputs": 0,
+    "recovery_calls": 0,
+    "extra_reference_budget": 24,
+    "budget_is_reference_not_hard_stop": true,
+    "reads": [
+      {"id": "SU-000555-P0047", "sha256": "6DB33F85C664D163680D7F4107CAF17CFBC89D360B79FF2739A4566333365FC3"},
+      {"id": "SU-000556-P0061", "sha256": "395D1191B8B12059113A4E04C8B8275B446A93F469831410F011C7A18902D7FA"},
+      {"id": "SU-000556-P0066", "sha256": "B98FAAB8F71A171E1BB6960E656FCECFD296C8D7F05E8E23AF946E2D2B218AF6"},
+      {"id": "SU-000548-P0006", "sha256": "4DED6691EA244AAD77DB793F93206DC8B403F612BEDC24777EEC1646A6590371"},
+      {"id": "SU-000548-P0007", "sha256": "A64C4283E17221E4E1892FBFAB7A8757E5D0758EDA9642F80AB3729B2401100C"},
+      {"id": "SU-000550-P0049", "sha256": "8FF985D1628D679FCF3D9F835E68BFC5F0B248552BC93063F7BA045D43E56B04"},
+      {"id": "SU-000550-P0050", "sha256": "C723F4A958611045768B799D6A8FEC0F871BF895FB4EFDE89B3D5E0837DF8DB4"},
+      {"id": "SU-000551-P0004", "sha256": "5BF2BEA49BCB4521045898E6F916868FDFDCDA8D74D2E09F276856B065228BA5"},
+      {"id": "SU-000551-P0028", "sha256": "D9FDFA1D729A16140BB6DFD3DDCF21C1AA0A323D1D2C3AB789778564DD427221"},
+      {"id": "SU-000591-P0024", "sha256": "ADC62A85203B48126E05D2C37C896EC03A626191928A914648FF48C21EB6FF90"},
+      {"id": "SU-000591-P0049", "sha256": "734989C138375A34BCB71EB41675990B5AC5CA26F9FAE3958751325799265029"},
+      {"id": "SU-000553-P0006", "sha256": "0FA712D38DD064CF497BD83A4B2E91C8504FD08E247E4D349B8645FCBD28C875"},
+      {"id": "SU-000553-P0007", "sha256": "901DD17FD4683D0B227CA1C7C33F91CDC513D350546EDAC905DF8A18FA1AF0C8"},
+      {"id": "SU-000553-P0008", "sha256": "53C4E278B38A46962B44BA1752BFF81E17DDE65F3DFAABE1125DD905DA16615F"},
+      {"id": "SU-000561-P0046", "sha256": "87202741A8FD8131C5F2DFE3663A5DADEDEE3D32962B03AB86AE9E0CF32387A7"},
+      {"id": "SU-000566-P0036", "sha256": "82218AFCCCE00B7F7AF4137623584336AF16F51621CDF3304431C92825A169A1"},
+      {"id": "SU-000566-P0037", "sha256": "F8038564CE321906CB161D843D3AF445058762CC601E34EB3C40313B78689C63"},
+      {"id": "SU-000573-P0001", "sha256": "989C2BA83B6F78AA2BFD72F5BCC6DA8AA031AB35122893C546F5FE5EF1564D2D"},
+      {"id": "SU-000574-P0013", "sha256": "B002E5026E838D363E22B1A5E092C40FA876CA5E1E1D3B60BFF0845F017931FA"},
+      {"id": "SU-000575-P0061", "sha256": "99288CBD466D99CD037E97990FBC910B56635580919E8759F5962CD21820296A"},
+      {"id": "SU-000575-P0062", "sha256": "7FCCB2D095EE606E284F19FC9654373FD905C031DE2D2A9986B56D54F5FF1E2F"},
+      {"id": "SU-000575-P0063", "sha256": "24DBB776C69EB79E8F4D79391C1B3146A5DC5336D0F6722A9F74C2B7292A2EC9"},
+      {"id": "SU-000575-P0064", "sha256": "BB05615394F6FA167C52AA417C1C06E515C67FD29848C5D81852BCF0EF562D98"},
+      {"id": "SU-000559-P0022", "sha256": "A3B56BECF492A0B4C6227E621136301C26356EDDA64F0B4290F4840A9377BBAD"},
+      {"id": "SU-000569-P0034", "sha256": "95D51502756BCE50E1E0B20170A97BD0D3A4CA54A31D699742CF2A0DEE331332"},
+      {"id": "SU-000556-P0060", "sha256": "881AFF6CDC2858AEB952B9055E22010B76C9C510D36D0739F095248810003A8B"},
+      {"id": "SU-000555-P0046", "sha256": "C5EAE628C8053BC842EB37B4A152400C12CE2DC55E148C3E0FAD849702E15B2B"},
+      {"id": "SU-000555-P0048", "sha256": "57628EC01F64C266C8B4915E178FD224340B827EC67EA3B8A6729E6B4DB8F97"},
+      {"id": "SU-000550-P0048", "sha256": "7955B0CEB6AB210BA6C91426814FAE9A02A49A1E90411C59E1EFA7CF4E2F8EF4"},
+      {"id": "SU-000550-P0051", "sha256": "9099F1E87AAD4D5A64F84DF01161BC2527ECCF876E21CE9BFBE66F3DF0EF34E8"},
+      {"id": "SU-000556-P0062", "sha256": "FBF8ECD82A292B66CD986F1CC704C4255DB7F484D945F76D2911CD9BAA66FA13"}
+    ],
+    "whole_book_query": {
+      "term": "虎跑",
+      "hits": 3,
+      "displayed_complete": true,
+      "paragraph_ids": ["SU-000548-P0006", "SU-000591-P0024", "SU-000591-P0049"]
+    },
+    "full_source_window": {
+      "unit_id": "SU-000572",
+      "ordinal": 572,
+      "paragraph_count": 75,
+      "character_count": 3665,
+      "first_paragraph": "SU-000572-P0001",
+      "last_paragraph": "SU-000572-P0075",
+      "displayed_complete": true,
+      "truncated": false,
+      "recovery_calls": 0
+    }
+  },
+  "candidate_dispositions": [
+    {"id": "B018-C01", "disposition": "retain; narrow", "reason": "Core qin/drum motif and voice distinctions supported; local context makes 知道是假 refer to the imagined appearance/reunion with 婉儿, so do not leave its sense wholly unresolved."},
+    {"id": "B018-C02", "disposition": "retain", "reason": "Literal variant and abrupt continuity are present; later 虎跑 hits do not resolve identity or authorize correction."},
+    {"id": "B018-C03", "disposition": "retain", "reason": "Nine-city/imperial-center hierarchy, shared eight-label set, and 副帅 restriction are explicit."},
+    {"id": "B018-C04", "disposition": "retain; narrow wording", "reason": "Ceremonial conventions, round scoring rule and combined 11/12 threshold are distinct; no separate opening strike was displayed in SU-000572."},
+    {"id": "B018-C05", "disposition": "retain", "reason": "Seven-marshal reaction is separate from 金甲男子's borrowed-drum assessment and conditional statement."},
+    {"id": "B018-C06", "disposition": "retain", "reason": "王林's 恐怕 inference, later narration, and character description of the sword spirit have different source strength and order."}
+  ],
+  "blind_unselected_review": {
+    "SU-000545_cave_access_and_moving_opening": "No missing card; local wording distinguishes temporary eligibility from access token and is readily checked at anchor.",
+    "SU-000560_same_appearance_caution": "Still unresolved; the wording does not itself prove the prison man and 墨非 are one person; no identity-history research proposed.",
+    "SU-000576_strike_sequence_and_views": "Covered by C01; preserve ninth/tenth/eleventh sequence and separate 王林's own reading from observer reactions.",
+    "new_candidate_proposed": false
+  },
+  "report_path": "docs/research/translation-preparation/tp3-b018-check.md",
+  "report_sha256": "CB57E6A43CF4A65EC5CCB47D893466A2601DD8C22C0984FD36ADBA4328DC8D86"
+}

@@ -1,0 +1,17 @@
+# PLACES：最终真实M2绑定 v32 的本人P确认
+
+2026-10-15；实际原生产者 `/root/m3_p_places_materials`。本人确认本目录producer.json为本轮准确P，不借旧签名代签。机械输入SHA DE1AED08713D9FC7DC72318F7B37BC804656B80AD70AEEDAA3B260F38052FAC1；subject 8D551B0763372462B2C8F944B5B8A7F0E3636E5AB9F5D0375EC1C0D3FC8BF27C；canonical manifest 93F41ECA843AF4765A0A2BE440DABC08A9647DE17973E60D9C69C5E9C9BECDA9。预留7140不在此发行。
+
+## 当前选择及完整继承
+
+本次369个完整item_records与本人C4B6B37B…旧P逐值相等，24份旧附件同hash，包含253聚合记录、175完整CR消费及77owner定位、两Bull后继和1518真实源绑定。实际消费以consumed_span/consumed_surface/full_noun_construction为准；旧短头只寻址，77长式一次消费，不重复输出。未将哈希一致说成重新读369项。
+
+本人完整读新到的旧准确A（E3BA1DB0308797EC997C6A64B8609083C17333FBEB6C372D86DC36C75363021A对应报告）并明确承接其A00—A10全部处分。特别撤回本人旧strategy补述603的“附结丹条件”作为当前理由：233P46条件为日后取得修星之晶并具离开废弃星资格；此次再核当前603字段即为此正确边界。旧辅助文字保史，不能借完整继承复活。Five-Element Planet / the Five-Element Domains及a domain of the five elements、Eastern Sea准确长形、四新检索头、树本体/死魂/资源、五省/李府、完整CR限制及外源访问限度一并按A与原全文继承。没有借本签名另裁包外对象。
+
+## 真实绑定、读域及责任
+
+M2 snapshot为4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418，中文projection为4A03BAC55B9A15BEF702AAFE49FC6C35BE1CE98300937D24DC2FFAB03E81BC48；实际manifest的逐项M2 subject与本P一致。本包没有M2/M3主体字段变化，但这不是用主体计数替代实际用法核验。27份本包输出逐文件校锁，26附件均准确绑定；完整原链archive index的hash核到，复用已有全链可达性/独立交付正常结果，不另扫归档全树。
+
+本次新读为准确A报告、当前绑定与必要具体字段；旧完整文学理由、声源、条件、访问范围和实际责任直接继承，不声称重读全书或重研全部项目。当前独立交付报告3491FBE0…按其机械范围复用，不作文学批准。真实guard是原C1稳定窗口的一次调用（3756路径、0glob）；canonical manifest不包含code hash，本人未重跑或将后来兼容工具装入宣称为新文学guard。
+
+producer.json由冻结输入克隆，仅添加/更新当前真实P身份、状态和本确认；item_records、附件、manifest、subject、旧签名历史及全部继承字节保持。根独占正式写入；本稿不是C/A、接受、安装、收据或M3完成，也不预签未来字节。不同A的旧判断只在其准确已裁范围内继承；本次真实版本仍交适用独立C/A。

@@ -1,0 +1,145 @@
+{
+  "record_version": "tp3-v3-batch-independent-check/1",
+  "batch_id": "B006",
+  "status": "frozen_check",
+  "codex_task_id": "01a0fd9d-ad9d-7e22-aa35-3ee05cd6bec5",
+  "model_identification": "unknown to this producer; root task may independently verify turn context",
+  "timing_utc": {
+    "blind_report_last_write": "2026-10-02T18:44:13Z",
+    "blind_record_last_write": "2026-10-02T18:45:33Z",
+    "check_completed_at": "2026-10-02T19:04:19Z",
+    "start_time": null,
+    "start_time_note": "No per-command start timestamp was captured."
+  },
+  "scope": {
+    "first_source": "SU-000161",
+    "last_source": "SU-000192",
+    "source_count": 32,
+    "paragraph_count": 2791,
+    "body_character_count": 176087,
+    "first_paragraph": "SU-000161-P0001",
+    "last_paragraph": "SU-000192-P0211",
+    "scope_file": "data/research/translation-preparation/tp3-source-scope-v3.json",
+    "scope_batch_id": "B006",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+  },
+  "context_disclosure": {
+    "prior_full_selection_batches_in_this_thread": ["B001", "B003", "B005"],
+    "prior_independent_check_background_in_this_thread": ["B004"],
+    "B002_fully_read_in_this_thread": false,
+    "B006_fully_read_before_blind_phase": false,
+    "not_a_fresh_context": true
+  },
+  "phase_order": [
+    {
+      "phase": 1,
+      "action": "Read three designated sources in fixed order and freeze the independent blind report and record before opening B006 production materials, recovery mapping, root notes, or other answers.",
+      "sources": [
+        {"source_id":"SU-000161","first":"SU-000161-P0001","last":"SU-000161-P0049","paragraphs":49,"body_characters":3104,"fully_displayed_and_read":true,"truncation_recovery":false},
+        {"source_id":"SU-000176","first":"SU-000176-P0001","last":"SU-000176-P0100","paragraphs":100,"body_characters":6226,"fully_displayed_and_read":true,"truncation_recovery":false},
+        {"source_id":"SU-000192","first":"SU-000192-P0001","last":"SU-000192-P0211","paragraphs":211,"body_characters":12451,"fully_displayed_and_read":true,"truncation_recovery":false}
+      ],
+      "totals": {"paragraphs":360,"body_characters":21781},
+      "reader_invocations": 3,
+      "report_path": "docs/research/translation-preparation/tp3-b006-blind.md",
+      "report_sha256": "6AC5F3219DBEFF6AF6C088D4FCAD6C29557E89EFA5F28297B53A8662AA84DEAA",
+      "record_path": "build/translation-preparation/tp3-v3/b006-blind.json",
+      "record_sha256": "E51BB2051C0EB907C5B6DEF87C2AE823DAB3C42689CE6E6B77E51CC0AB983469"
+    },
+    {
+      "phase": 2,
+      "action": "After blind artifacts were frozen, read the specified B006 production report and record, then the permitted recovery/anchor map; verify all five candidates, listed uncertainties, and material blind findings with minimal evidence.",
+      "opened_inputs": [
+        {"path":"docs/research/translation-preparation/tp3-b006-production.md","sha256":"7766B5BB7FA674ED76B8B9B5876BC69116C72E15EDEC7AD7B397F529159CE6DB"},
+        {"path":"build/translation-preparation/tp3-v3/b006-production.json","sha256":"8B4BB41E1E5016AC6DEFD30927B76FF58DAFEBC2861A179184AC74ABE76CA986"},
+        {"path":"build/translation-preparation/tp3-v3/b006-recovery-and-anchor-verification.json","sha256":"E2A2A7A5828324E2F33342F30E0B2DED2D9B24301AE6C5270EAC8222979F279B","use":"Canonical anchor mapping only; not treated as literary evidence."}
+      ],
+      "reader": "scripts/research/translation-preparation/source_read.py",
+      "python_flags": ["-B", "-X", "utf8"],
+      "source_read_invocations": 14,
+      "complete_sources_rechecked": 14,
+      "totals_for_complete_rechecks": {"paragraphs":1350,"body_characters":86372},
+      "read_windows": [
+        {"call":"--window 164 165","source_ids":["SU-000164","SU-000165"],"counts":[{"source_id":"SU-000164","paragraphs":99,"body_characters":6167,"fully_displayed_and_read":true},{"source_id":"SU-000165","paragraphs":142,"body_characters":9313,"fully_displayed_and_read":false,"display_note":"Combined output omitted two text blocks; SU-000165 was subsequently reread in full."}]},
+        {"call":"--window 165 165","source_ids":["SU-000165"],"counts":[{"source_id":"SU-000165","paragraphs":142,"body_characters":9313,"first":"SU-000165-P0001","last":"SU-000165-P0142","fully_displayed_and_read":true,"recovery":true}]},
+        {"call":"--window 167 168","source_ids":["SU-000167","SU-000168"],"counts":[{"source_id":"SU-000167","paragraphs":102,"body_characters":6215,"fully_displayed_and_read":true},{"source_id":"SU-000168","paragraphs":92,"body_characters":6420,"fully_displayed_and_read":true}]},
+        {"call":"--window 169 170","source_ids":["SU-000169","SU-000170"],"counts":[{"source_id":"SU-000169","paragraphs":104,"body_characters":7199,"fully_displayed_and_read":true},{"source_id":"SU-000170","paragraphs":99,"body_characters":6212,"fully_displayed_and_read":true}]},
+        {"call":"--window 177 177","source_ids":["SU-000177"],"counts":[{"source_id":"SU-000177","paragraphs":52,"body_characters":4147,"first":"SU-000177-P0001","last":"SU-000177-P0052","fully_displayed_and_read":true}]},
+        {"call":"--window 180 180","source_ids":["SU-000180"],"counts":[{"source_id":"SU-000180","paragraphs":50,"body_characters":3136,"first":"SU-000180-P0001","last":"SU-000180-P0050","fully_displayed_and_read":true}]},
+        {"call":"--window 189 190","source_ids":["SU-000189","SU-000190"],"counts":[{"source_id":"SU-000189","paragraphs":109,"body_characters":6235,"fully_displayed_and_read":true},{"source_id":"SU-000190","paragraphs":106,"body_characters":6265,"fully_displayed_and_read":true}]},
+        {"call":"--window 191 191","source_ids":["SU-000191"],"counts":[{"source_id":"SU-000191","paragraphs":154,"body_characters":9428,"first":"SU-000191-P0001","last":"SU-000191-P0154","fully_displayed_and_read":true}]},
+        {"call":"--window 183 183 (parallel batch display)","source_ids":["SU-000183"],"counts":[{"source_id":"SU-000183","paragraphs":98,"body_characters":6261,"fully_displayed_and_read":false,"display_note":"Aggregate response was truncated; source was reread standalone."}]},
+        {"call":"--window 184 184 (parallel batch display)","source_ids":["SU-000184"],"counts":[{"source_id":"SU-000184","paragraphs":46,"body_characters":3100,"fully_displayed_and_read":false,"display_note":"Aggregate response was truncated; source was reread standalone."}]},
+        {"call":"--window 185 185 (parallel batch display)","source_ids":["SU-000185"],"counts":[{"source_id":"SU-000185","paragraphs":97,"body_characters":6274,"fully_displayed_and_read":false,"display_note":"Aggregate response was truncated; source was reread standalone for an unambiguous complete display."}]},
+        {"call":"--window 183 183","source_ids":["SU-000183"],"counts":[{"source_id":"SU-000183","paragraphs":98,"body_characters":6261,"first":"SU-000183-P0001","last":"SU-000183-P0098","fully_displayed_and_read":true,"recovery":true}]},
+        {"call":"--window 184 184","source_ids":["SU-000184"],"counts":[{"source_id":"SU-000184","paragraphs":46,"body_characters":3100,"first":"SU-000184-P0001","last":"SU-000184-P0046","fully_displayed_and_read":true,"recovery":true}]},
+        {"call":"--window 185 185","source_ids":["SU-000185"],"counts":[{"source_id":"SU-000185","paragraphs":97,"body_characters":6274,"first":"SU-000185-P0001","last":"SU-000185-P0097","fully_displayed_and_read":true,"recovery":true}]}
+      ],
+      "supplemental_queries": [
+        {"query":"托森","hits":46,"complete":true,"displayed_and_read":true,"use":"Local spelling and later hedged formulations; no whole-book identity verdict."},
+        {"query":"钱昆","hits":56,"complete":true,"displayed_and_read":false,"display_note":"Wrapper truncated the result listing; not treated as exhaustive evidence."},
+        {"query":"亿之传承","hits":3,"complete":true,"displayed_and_read":true,"use":"Exact local spellings at SU-000183-P0065, P0083, P0085."},
+        {"query":"钱锋","hits":3,"complete":true,"displayed_and_read":true,"use":"All hits at SU-000185-P0017, P0037, P0042."},
+        {"query":"施令者","hits":3,"complete":true,"displayed_and_read":true,"use":"SU-000160-P0016–P0017 and SU-000161-P0011."},
+        {"query":"施灵者","hits":1,"complete":true,"displayed_and_read":true,"use":"SU-000161-P0048."},
+        {"query":"修魔盘地","hits":2,"complete":true,"displayed_and_read":true,"use":"SU-000192-P0079 and P0177."},
+        {"query":"修魔盆地","hits":5,"complete":true,"displayed_and_read":true,"use":"All hits in SU-000192, including P0079, P0081, P0101, P0206, P0208."}
+      ],
+      "earlier_production_queries_counted_as_reference_calls": [
+        {"query":"涂司","hits":275,"complete":false,"displayed_and_read":false,"note":"Producer output truncated; no global identity conclusion was drawn."},
+        {"query":"钱锋","hits":3,"complete":true,"displayed_and_read":true,"note":"Producer record lists all three exact anchors."}
+      ],
+      "reference_usage": {
+        "phase2_check_source_windows": 14,
+        "phase2_check_supplemental_queries": 8,
+        "prior_producer_queries": 2,
+        "counted_total": 24,
+        "reference_total": 24,
+        "blind_designated_full_reads_excluded": 3,
+        "producer_full_scope_reads_and_seven_recovery_reads_excluded": true,
+        "non_source_reader_help_and_failed_python_path_attempt_excluded": true
+      }
+    }
+  ],
+  "candidate_dispositions": [
+    {"candidate_id":"B006-C01","disposition":"retain_narrowed"},
+    {"candidate_id":"B006-C02","disposition":"retain_voice_and_anchor_narrowed"},
+    {"candidate_id":"B006-C03","disposition":"narrowed_and_anchor_corrected"},
+    {"candidate_id":"B006-C04","disposition":"retain_mechanism_wording_corrected"},
+    {"candidate_id":"B006-C05","disposition":"retain_with_substantive_count_relation_correction"}
+  ],
+  "remaining_specific_uncertainties": [
+    "Whether 施令者/施灵者 and 托森/拓森 source-form variation reflects error or intentional wording cannot be resolved from this witness; do not silently normalize or assert separate entities.",
+    "The source-form difference 钱锋/钱昆 remains textually unexplained although the local referent is continuous.",
+    "Whether the three 亿之传承 forms are source errors remains unverified; local context identifies the same memory inheritance referent.",
+    "Whether additional memory crystals exist beyond the 94 observed remains a character hypothesis; the final memory segment is locally stated to be missing from the current account.",
+    "A full-book 涂司/拓森 identity conclusion remains intentionally outside this screening scope."
+  ],
+  "source_version": {
+    "snapshot_path": "[historical staging]/data/source/zh-critical.snapshot.txt",
+    "snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry_path": "[historical staging]/data/book-registry-v1/registry.sqlite3",
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "input_sha256": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "data/research/translation-preparation/tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "仙逆.txt": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "docs/research/translation-preparation/tp3-b006-production.md": "7766B5BB7FA674ED76B8B9B5876BC69116C72E15EDEC7AD7B397F529159CE6DB",
+    "build/translation-preparation/tp3-v3/b006-production.json": "8B4BB41E1E5016AC6DEFD30927B76FF58DAFEBC2861A179184AC74ABE76CA986",
+    "build/translation-preparation/tp3-v3/b006-recovery-and-anchor-verification.json": "E2A2A7A5828324E2F33342F30E0B2DED2D9B24301AE6C5270EAC8222979F279B",
+    "docs/research/translation-preparation/tp3-b006-blind.md": "6AC5F3219DBEFF6AF6C088D4FCAD6C29557E89EFA5F28297B53A8662AA84DEAA",
+    "build/translation-preparation/tp3-v3/b006-blind.json": "E51BB2051C0EB907C5B6DEF87C2AE823DAB3C42689CE6E6B77E51CC0AB983469"
+  },
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b006-check.md",
+    "report_sha256": "AFB0B44B470932BA53F3644A926D3741392A31542553F800FE582641547AB0CC",
+    "record_path": "build/translation-preparation/tp3-v3/b006-check.json",
+    "record_sha256": null,
+    "record_sha256_note": "Detached SHA-256 is returned to the parent task to avoid a self-referential record."
+  }
+}

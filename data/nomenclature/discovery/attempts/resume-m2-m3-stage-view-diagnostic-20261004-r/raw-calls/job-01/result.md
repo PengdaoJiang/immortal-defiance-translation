@@ -1,0 +1,3 @@
+确认存在阶段视图串用缺陷：M2 接受后，全阶段英语校验的错误会污染中文完成状态及 M2 snapshot/里程碑；M3 仍应使用全阶段验证。
+
+已在本 job 生成[诊断](./build/cli-construction/resume-m2-m3-stage-view-diagnostic-20261004-r/job-01/diagnosis.md)、[候选补丁](./build/cli-construction/resume-m2-m3-stage-view-diagnostic-20261004-r/job-01/candidate.patch)、[前版](./build/cli-construction/resume-m2-m3-stage-view-diagnostic-20261004-r/job-01/candidate/before/novel_pipeline.py)和[候选版](./build/cli-construction/resume-m2-m3-stage-view-diagnostic-20261004-r/job-01/candidate/after/novel_pipeline.py)。两项隔离定向测试通过；仓库根 pipeline 哈希仍为 `65A396…D0084`，未修改。未读取实际英语候选正文；实际 PROJECT A 尚在运行，因此候选未实施，也不代表接受。[测试脚本](./build/cli-construction/resume-m2-m3-stage-view-diagnostic-20261004-r/job-01/test_stage_view_diagnostic.py)记录了合成验证及边界。

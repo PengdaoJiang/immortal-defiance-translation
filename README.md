@@ -1,58 +1,102 @@
-# 《仙逆》专业英译工程
+# 《仙逆》文学英译项目
 
-本工作区采用“不可变中文基线 + 可审计修订层 + 稳定段落对齐 + 可重建检索/质检”的结构。目标语言已确认为英语，但全面翻译尚未启动。启动前依次完成：中文全文对齐与校勘、中文名词考据、英译命名设计、代表性试译与风格定稿。
+本项目以中文通读、校勘、文化考据和文学英译为主体，关注语义、人物声音与叙事节奏。程序辅助精确对齐、取证和完整性检查，不替代文学判断。目标语言为英语。
 
-## 当前文本层级
+## 从这里接续
 
-1. `仙逆.txt`：用户已审核去除作者附言后的中文基线，字节级冻结。
-2. `data/editorial/patches.json`：经证据支持的中文修订，不直接改基线。
-3. `build/zh-critical.txt`：应用已批准补丁后生成的翻译工作文本。
-4. `build/corpus.sqlite3`：按卷、物理章节单元和稳定段落 ID 建立的中文全文检索库。
-5. `translation/en/`：未来英文译文；必须与源段落 ID 对齐。
+- **当前状态、暂停／复工、有效版本及待办只有一个入口：**[施工主任务续作入口](docs/workflow/continuation-20260919.md#当前执行入口)。
+- 已授权范围为继承有效 M1—M4、TP1—TP5，完成既有局部修订与 M5；是否可以现在施工仍以当前入口和最新用户指示为准。M6—M7、公开发布和远端仓库操作没有因此获准。
+- [AGENTS.md](AGENTS.md)规定源文、文学责任与权限；[里程碑合同](docs/workflow/milestones.md)定义接受条件，不另维护第二份运行状态。
+- 暂停的效率研究及隔离视图不作为正式文学输入，也不作为施工前置；云端交接暂不推进。
 
-原文有 13 卷、2,079 个物理章节单元，显示章号最终到 2088。两个范围题头和六组本地重号／边界异常意味着“章号”不能作为数据库主键；流水线使用 `SU-000001` 形式的顺序稳定 ID。所有结构判断只依据本地中文文本及其内部一致性；外部平台目录和既有英译均被全面排除。
+## 文本与证据
 
-## 常用命令
+| 内容 | 位置与使用边界 |
+| --- | --- |
+| 不可变中文基线 | `仙逆.txt`；不直接编辑，清理日志不是小说文本 |
+| 已审中文修订 | `data/editorial/patches.json`；绑定基线和准确锚点 |
+| 翻译工作中文 | `build/zh-critical.txt` 与稳定源 ID；只能从有效生成中文翻译 |
+| 当前正式研究、命名和控制 | `data/nomenclature/`、`data/termbase/`、`data/editorial/`；结合入口指定的有效后继，不以候选覆盖正式结论 |
+| 英文草稿及对齐 | `translation/en/`、`data/alignment/status.tsv`；draft 不等于 approved |
+| 文学依据与责任 | 原 P／C／A 可读稿、锁件及 `data/governance/task-receipts.tsv`；按实际依赖取原版本 |
+| 检索缓存 | `build/corpus.sqlite3`；可从受控输入重建，不是文学权威 |
 
-```powershell
-python -X utf8 scripts/novel_pipeline.py doctor
-python -X utf8 scripts/novel_pipeline.py build
-python -X utf8 scripts/novel_pipeline.py audit
-python -X utf8 scripts/novel_pipeline.py search "罗天星域" --limit 10
-python -X utf8 scripts/novel_pipeline.py gate
-python -X utf8 scripts/novel_pipeline.py chinese-qa
-python -X utf8 scripts/novel_pipeline.py nomenclature-qa
-python -X utf8 scripts/novel_pipeline.py translation-qa
-python -X utf8 scripts/novel_pipeline.py milestones
-# 未来在相应机器条件满足后：
-python -X utf8 scripts/novel_pipeline.py freeze-stage M5
-python -X utf8 scripts/novel_pipeline.py freeze-stage M6
-python -X utf8 scripts/novel_pipeline.py master
-python -X utf8 -m unittest discover -s tests -v
+原文有 13 卷、2079 个物理单元，显示章号到 2088；范围题头和重号按本地事实保留，稳定 `SU-*`／段落 ID 承担对齐，显示章号不是主键。不取用既有英译、平台目录或清理前桌面文本替代本地基线。
+
+2026-10-26 的存量清空及领域归位已完成，9,193 个已退役副产物也已实际删除。正文、锁稿和必要证据在其所属领域；`build` 仍可用于本轮工作和可重建缓存。这不恢复施工或改变文学接受状态。完成事实、两份必须保留的旧输入及恢复边界见 [存储收尾记录](data/governance/incidents/build-storage-closeout-20261027.json)。
+
+当前消费明确选定领域原件；部分旧锁仍通过指定角色目录、原已锁定的包内附件声明或明确Git版本读取。全局旧址兜底和安装时追加别名的支路已退役，没有另一张全局替代表。锁稿中的旧路径保留为历史记录，不改稿、不重签，也不再据此恢复旧施工树。当前可变控制表不能冒充原锁要求的历史版本。
+
+复用 `scripts/pipeline_governance.py` 的 `verify_handoff_files`：显式指定当前领域角色目录，按原输出锁核完整输出；只有原输出锁已签定的归位声明可用于该包。输入锁、真实 P→C→A 边、当次源文及必要附件分别按实际消费核对，输出可读不等于全部历史输入重新审完。缺 A 仍为待办，不因存储修复变成接受。
+
+必要旧版本可从明确的完整 Git 提交读取，并核原锁；不搜索其他提交，不从同名新文件兜底，不 checkout 旧树。当前文件定位工具 `python -B scripts/project_paths.py <实际领域相对路径> --sha256 <原锁SHA>` 只核实际文件，不解析旧地址。普通遍历只列当前实体；旧实验的完整运行回放不是接续前置。
+
+**新工作锁前归位；安装只管真实新增依赖。** 新 P／C／A 原件及必要输入／用法附件在冻结前使用领域地址，不只移动外层报告。安装出口拒绝新增直接 `build/`／`data/archive/` 正式依赖，`--evidence-bindings` 已移除；保持唯一原子写入、实际验证与回滚。必要的候选表仍可用既有 `--candidate-bindings` 显式免复制读取；它是本次有限输入，不是全局历史迁址表。已接受未变的 M2 和 M3 分包按实际内容与责任链继承，不因全局快照换版重演旧研究、旧 M0 工作流环境或每一代候选树。
+
+**存储生命周期：临时制作 → 领域原件冻结与交审 → 正式接收 → 临时副本退役。** 新稿可在 `build` 起草，但后续角色从领域位置取得准确稿及必要依据，不等正式安装时才补迁址表。已有冻结或暂停的工作不重签，仍按其准确原件和既有链接续；唯一必要文件不能当缓存清理。沿现有正式接收保留结论、条件、声源与揭示边界、源文锚点、真实责任和必要审裁依据，读回核实后退役临时副本；不新增状态机或验收层。
+
+| 原件类别 | 沿用的持久位置 |
+| --- | --- |
+| 命名研究及 P／C／A、锁件、用法附件 | `data/nomenclature/batches/attempts/`；筛选后继用 `data/nomenclature/discovery/attempts/` |
+| 中文源修及对齐证据 | `data/alignment/batches/attempts/` 或既有 `data/editorial/` 对应范围；正式补丁仍为 `patches.json` |
+| 必要的历史中文与原有段表／单元表 | `data/source/history/`，保留准确版本及原锁；归位不是重新认定源版本 |
+| M4 试译／风格链 | `data/editorial/pilots/attempts/` |
+| M5 正文／过程证据 | 正文 `translation/en/units/`；停点、工作包及审裁材料在 `data/editorial/` 按卷或局部范围归并 |
+| 冻结的目标文本版本 | `data/editorial/history/`，不把快照指回 `build` 中的 ZIP |
+| TP及其他研究 | 原始输入、输出、必要调用记录在 `data/research/`；可读结论在 `docs/research/` |
+
+保留原件的旧锁和字节不改，重复副本与工作区不因此永久保留。必要的原始输入／输出、审裁理由和争议条件要留下；已退出消费链的全量副本、展开映射与可重建缓存可以退役。关闭的隔离实验可放弃旧全量状态的即时重放，但保留原始结果及来源，并在既有清理记录说明。只归位本次实际需要的原件、调整新引用，不重做文学审裁、不以迁完整份归档作为施工前置。
+
+## 克隆与运行
+
+核心读取、中文生成和确定性检查使用 **Python 3.11及以上（标准库，SQLite需支持FTS5/trigram）＋Git**，不依赖另一台机器、另一研究项目或本机Python环境目录。完整保留库另需 **Git LFS**：仅三件超过100 MiB的原始文件使用LFS，具体规则在 `.gitattributes`，不是项目自建迁址表。原文、领域稿件和记录禁止Git自动转换换行；不要对这些文件执行批量格式化或 `git add --renormalize`。
+
+未来存在已授权远端后，从完整仓库克隆；Windows需支持长路径，克隆时保留如下仓库配置：
+
+```text
+git clone -c core.longpaths=true <已授权仓库地址> immortal-defiance-translation
+cd immortal-defiance-translation
+git lfs install --local
+git lfs pull
+python -X utf8 -B scripts/novel_pipeline.py --help
+python -X utf8 -B -m unittest tests.test_project_paths tests.test_git_evidence_bytes tests.test_handoff_readers
 ```
 
-`build` 会校验基线哈希、应用补丁、切分卷章、生成中文审查模板、建立 SQLite FTS5 检索库和审计报告。`chinese-qa` 核验 2,093 个中文审查范围（前置文本、13 个卷题、2,079 个物理单元）的覆盖与 Codex 三任务裁定链；`nomenclature-qa` 分开报告 N0–N1 中文名词考据和 N2–N4 英译命名设计；`translation-qa` 留给将来的译文单元；`milestones` 显示完全由证据计算的 M0–M7 状态、进度与锁状态。达到 M5/M6 机器条件后，`freeze-stage` 生成可离线重放 QA 的完整阶段归档；M6 接受后，`master` 才能从当前全量获批目标树确定性生成三项本地主母版。冻结与生成命令不能替代 producer 的文学档案、独立 counter-review、adjudication 或 artifact lock。任何源哈希失配都会使依赖记录失效。
+不要用浅克隆、单独下载源码ZIP或只复制当前表代替完整迁移：当前安装前态仍明确依赖 `ce592febedd70fd88947b8b4da36a708eea02119` 等可达历史对象。完整Git历史、LFS原件与领域文件共同构成可接续仓库；缺历史或只拿到LFS指针应明确报错，不能当作证据通过。旧日志中的本机绝对路径只作历史来源说明，不要求在新机器重建。
 
-## 文学工作与代码边界
+只验证本次2026-10-25暂停态的迁移时，可显式设置环境变量 `IMMORTAL_CURRENT_READ_INTEGRATION=1`，再运行 `python -X utf8 -B -m unittest tests.test_m3_recent_scope_inheritance.Paused20261025CloneReadTests -v`。它只读必要角色原件、实际M2和安装前态，不启动模型、不安装、不授予文学接受；默认跳过，也不是未来每次施工的新门禁。
 
-项目的权威文学成果是可读的中文校勘／考据档案、译稿、反审意见与裁定；代码只负责不可变身份、精确锚点、稳定 ID、覆盖、引用、哈希、阶段顺序、失效传播和可重建导出。它不裁定错字、词义源流、人物声音、英语措辞或译文优劣。所有文学接受均由三个真实且不同的 Codex 任务形成 producer → counter-reviewer → adjudicator 收据链，用户不承担生产、审核或签字工作。
+真正执行已授权CLI文学任务时才需要本机可用的Codex CLI与账号；认证、机器私有配置、虚拟环境不入库。旧TP实验的原注册库和源快照必须由调用者明确提供并匹配原锁，不自动查找 `long-text-relations-research`，更不以当前源冒充旧实验源；已退役完整运行环境不保证可重放，也不阻塞当前施工。
 
-SQLite 值得保留，但只作为可删除并从受控输入重建的中文语料检索／concordance 缓存：它关联卷、物理单元、稳定段落和全文命中，不是原文、考据结论、译名或审批的权威存储，也不得把查询频次回写成文学判断。当前治理迁移完成后停止预先扩建远期工程，代码只随 M1/M2 的真实工作出现明确完整性需求时增补。
+仓库可迁移不等于获准公开作品。本轮只做本地存储／Git技术收口，不创建远端、不推送；[使用范围](data/editorial/use-scope.json)、原始调用记录的公开范围及作品／代码许可不因此改变。将来上传或公开须另按有效授权处理，不能把本地提交当作小说和译稿的发布许可。
 
-## 关键入口
+## 日常读取不等于重新验收
 
-- 中文文本政策：`docs/editorial/source-policy.md`
-- 中文全文对齐：`docs/workflow/full-text-alignment.md`
-- 英译风格基线：`docs/editorial/translation-style-guide.md`
-- 项目品味档案：`docs/editorial/taste-profile.md`
-- Codex-only 文学治理与机器边界：`docs/editorial/codex-governance.md`
-- 中文名词考据与英译命名设计：`docs/workflow/nomenclature-research.md`
-- 术语与身份建模政策：`docs/editorial/termbase-policy.md`
-- 前置工作闸门：`docs/workflow/pretranslation-gate.md`
-- 里程碑合同与状态语义：`docs/workflow/milestones.md`
-- 正式翻译与卷级交付：`docs/workflow/translation-production.md`
-- 初步考据与权利边界：`docs/research/baseline-research.md`
-- 章节结构证据快照：`data/research/structure-evidence.tsv`
-- 问题台账：`data/editorial/issues.tsv`
-- 术语库与候选：`data/termbase/terms.tsv`、`data/termbase/candidates.tsv`
-- 实体、别名与复杂关系：`data/termbase/entities.tsv`、`data/termbase/aliases.tsv`、`data/termbase/relations.tsv`
+询问进度、接收未变成果或核对停点，先读当前入口和它指向的已存准确结果；使用 `scripts/pipeline_governance.py` 已有的 `stored_translation_summary`、`handoff_file_refs`、`verify_handoff_files`。完整证据可按需取回，不把整份运行结果和全池历史默认交给每名文学任务。
+
+`scripts/novel_pipeline.py --help` 可查看既有命令。以下是**显式操作，不是日常状态探测**：
+
+- `build`、`audit`、各类 `*-qa`：可能执行全量验证并生成文件。
+- `doctor`：包含较广的源文／治理检查，不只是环境探测。
+- `gate`、`milestones`、`search`：在某些状态下会重建派生物，不能当作必定只读。
+- assemble／capture／freeze／master：按各自权限和前置条件执行；不能因文档列出就启动。
+
+实际变化先定位范围与必要依赖，正式后继仍走适用的标准验证。已存报告不是永不过期的通行证；结果读错字段只修读取，不重复已完成事务，也不以摘要替代新验收。
+
+## 架构边界
+
+里程碑是作品成熟度与覆盖的验收节点，**不是每次局部修订都要重做的生产层，也不是物理目录划分**。工作输入、原始证据、派生缓存各司其职，不另建管理层：
+
+- 文学任务只收到本次问题、准确稿、必要原文／用途／条件及有效责任；不默认加载完整项目史。
+- 未变可信判断直接继承；变化的意义、条件、声源和实际用法由真实独立 P→C→A 处置。代码核身份／锚点／覆盖／一致性，不决定文学优劣。
+- 唯一出口约束组合、ID 分配和正式提交，不要求所有准备、反审与技术窄核串行。辅助仍按主任务准确分工，不互投 prompt。
+- 正式存储和完整验证仍有粗粒度遗留，不能仅靠文档宣称已实现逐项增量接受。已裁稿、旧锁、门禁和暂停状态不因本页变化被改写。
+
+## 按需参考
+
+- [中文源文政策](docs/editorial/source-policy.md)、[中文全文对齐](docs/workflow/full-text-alignment.md)
+- [名词考据与命名](docs/workflow/nomenclature-research.md)、[术语政策](docs/editorial/termbase-policy.md)
+- [风格基线](docs/editorial/translation-style-guide.md)、[品味档案](docs/editorial/taste-profile.md)
+- [责任与机器边界](docs/editorial/codex-governance.md)、[卷级生产合同](docs/workflow/translation-production.md)
+
+退役入口、旧候选三表及暂停研究只按明确引用取证；`.ignore` 仅收轻默认检索，不删除原件。不要从旧记录里的“下一步”重新派工，不新增邮箱、服务或重复台账。

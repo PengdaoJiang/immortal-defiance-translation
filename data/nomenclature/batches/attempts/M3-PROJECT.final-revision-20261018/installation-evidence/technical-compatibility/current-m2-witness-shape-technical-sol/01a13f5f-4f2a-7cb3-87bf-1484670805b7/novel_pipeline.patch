@@ -1,0 +1,83 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -7052,24 +7052,70 @@
+     producer = load_json(_m2_locked_reference({
+         "path": producer_row["output_path"], "sha256": producer_row["output_sha256"],
+     }))
+-    if (producer.get("task_id") != producer_row["task_id"]
++    if (not isinstance(producer, dict)
++            or producer.get("task_id") != producer_row["task_id"]
+             or producer.get("subject_sha256") != subject
+             or producer.get("chinese_projection_sha256") != snapshot["chinese_projection_sha256"]):
+         raise PipelineError("M2 NAME witness is not bound to the accepted Chinese projection")
++    input_ref = producer.get("input_manifest")
++    if (not isinstance(input_ref, dict)
++            or input_ref.get("sha256") != producer_row["input_sha256"]):
++        raise PipelineError("M2 NAME witness input manifest lacks the accepted P receipt binding")
++    input_manifest = load_json(_m2_locked_reference({
++        key: input_ref.get(key) for key in ("path", "sha256")
++    }))
+     ref = producer.get("candidate_output_locks", {})
++    if not isinstance(ref, dict):
++        raise PipelineError("M2 NAME witness output locks reference must be an object")
+     locks = load_json(_m2_locked_reference({key: ref.get(key) for key in ("path", "sha256")}))
+-    candidate_root = producer.get("candidate_root", {}).get("path")
+-    if (not isinstance(candidate_root, str)
+-            or locks.get("candidate_root") != candidate_root
+-            or locks.get("subject_sha256") != subject
+-            or locks.get("task_id") != producer_row["task_id"]):
+-        raise PipelineError("M2 NAME witness output locks lack the accepted P binding")
+-    entries = [entry for entry in locks.get("files", [])
+-               if isinstance(entry, dict) and entry.get("path") == "nomenclature/name-analysis.tsv"]
++    root_ref = producer.get("candidate_root")
++    candidate_root = root_ref.get("path") if isinstance(root_ref, dict) else root_ref
++    if (not isinstance(candidate_root, str) or not candidate_root
++            or Path(candidate_root).is_absolute()):
++        raise PipelineError("M2 NAME witness candidate root must be workspace relative")
++    try:
++        (ROOT / candidate_root).resolve().relative_to(ROOT.resolve())
++    except ValueError as exc:
++        raise PipelineError("M2 NAME witness candidate root escapes the workspace") from exc
++    if (not isinstance(locks, dict) or not isinstance(locks.get("files"), list)
++            or any(not isinstance(entry, dict) for entry in locks["files"])):
++        raise PipelineError("M2 NAME witness output locks require a files list")
++    name_path = f"{candidate_root}/nomenclature/name-analysis.tsv"
++    if isinstance(root_ref, dict):
++        # The original format binds the literary P in the output lock itself.
++        if (locks.get("candidate_root") != candidate_root
++                or locks.get("subject_sha256") != subject
++                or locks.get("task_id") != producer_row["task_id"]):
++            raise PipelineError("M2 NAME witness output locks lack the accepted P binding")
++        entry_path = "nomenclature/name-analysis.tsv"
++    else:
++        # A mechanical files lock is not a literary signature. The accepted P
++        # signs it AND the canonical manifest, whose bytes are the P's receipt
++        # input. Never infer authorship from the manifest's preparation fields.
++        if (not isinstance(input_manifest, dict)
++                or input_manifest.get("stage") != "M2"
++                or input_manifest.get("scope_id") != "PROJECT"
++                or input_manifest.get("subject_sha256") != subject
++                or input_manifest.get("chinese_projection_sha256") != snapshot["chinese_projection_sha256"]
++                or input_manifest.get("screening_sha256") != snapshot.get("screening_sha256")
++                or producer.get("screening_sha256") != snapshot.get("screening_sha256")):
++            raise PipelineError("M2 NAME witness canonical input manifest binding mismatch")
++        candidates = input_manifest.get("candidate_files")
++        if (not isinstance(candidates, list)
++                or any(not isinstance(entry, dict) for entry in candidates)):
++            raise PipelineError("M2 NAME witness canonical input manifest requires candidate_files")
++        entry_path = name_path
++        manifest_names = [entry for entry in candidates if entry.get("path") == name_path]
++        if len(manifest_names) != 1:
++            raise PipelineError("M2 NAME witness is missing or duplicate in the canonical input manifest")
++    entries = [entry for entry in locks["files"] if entry.get("path") == entry_path]
+     if len(entries) != 1:
+         raise PipelineError("M2 NAME witness is missing or duplicate in the original output locks")
++    if (isinstance(root_ref, str)
++            and entries[0].get("sha256") != manifest_names[0].get("sha256")):
++        raise PipelineError("M2 NAME witness differs between canonical input manifest and output locks")
+     historical_path = _m2_locked_reference({
+-        "path": f"{candidate_root}/nomenclature/name-analysis.tsv",
++        "path": name_path,
+         "sha256": entries[0].get("sha256"),
+     })
+     historical = _read_exact_tsv_rows(

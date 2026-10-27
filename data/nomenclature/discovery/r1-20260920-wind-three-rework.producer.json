@@ -1,0 +1,675 @@
+{
+  "artifact_id": "r1-20260920-wind-three-rework.producer",
+  "date": "2026-09-20",
+  "producer_task_id": "/root",
+  "context_policy": "full-context",
+  "status": "proposed-awaiting-independent-review",
+  "subject_sha256": null,
+  "canonicalization": "C = uppercase SHA256 of UTF-8 JSON, ensure_ascii=False, sort_keys=True, separators=(comma,colon), no final newline.",
+  "input_locks": [
+    {
+      "path": "仙逆.txt",
+      "bytes": 20375366,
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "bytes": 20375175,
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "bytes": 80834594,
+      "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "bytes": 1370066,
+      "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+    },
+    {
+      "path": "data/editorial/patches.json",
+      "bytes": 142020,
+      "sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+    },
+    {
+      "path": "data/research/sources.tsv",
+      "bytes": 39929,
+      "sha256": "E546C05DE99EA08F48C4BF4BAA974474D565754E0E9A4E2A577AF5DCAB41CE66"
+    },
+    {
+      "path": "data/nomenclature/schema.md",
+      "bytes": 21960,
+      "sha256": "3986359D71B47A58E52297E5F009717E61EA768500C394F596AB7B24280C0AC6"
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+      "bytes": 3891292,
+      "sha256": "E64BF1F2423844B1D038F3DC4167D4D2675EEDB7DC5A0E44C4478BA118DF1E98"
+    },
+    {
+      "path": "data/nomenclature/batches/M2-N1-0045.m2-repair-20260828.producer.json",
+      "bytes": 32106,
+      "sha256": "2234A5D953ADB9ABB917BD2D2C967E2CFA61EC01B6E114F3F670337D04D1A3D0"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260920-parallel-n1-wind-five.adjudication.md",
+      "bytes": 11884,
+      "sha256": "286E58A3D4793CFD329D8D15A2B576879730E98897AD92669210816060738605"
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "bytes": 1705292,
+      "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F"
+    },
+    {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "bytes": 2646755,
+      "sha256": "1C91EB38DD0B87D1913ADAC2D7B5EE3579BF0D680CCC1EF7390D361C188676A2"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "bytes": 2261200,
+      "sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "bytes": 5308184,
+      "sha256": "A90018740A2E475041C18C6D2AC60E1844398900F3E587443DF4CF5829EA9000"
+    }
+  ],
+  "original_counter_lock": {
+    "path": "[local-profile]/.codex/worktrees/ea1c/immortal-defiance-translation/data/nomenclature/discovery/r1-20260920-parallel-n1-wind-five.counter-review.md",
+    "bytes": 15602,
+    "sha256": "2588034DA3C297AE6811A3930AAF74A07FD63BBA4B5C9D420BB118B0299B5CE5"
+  },
+  "payload": {
+    "n1_proposals": [
+      {
+        "item_id": "NOM-000882",
+        "original_ledger_record": {
+          "item_id": "NOM-000882",
+          "batch_id": "M2-N1-0045",
+          "zh_form": "风妖",
+          "kind": "epithet",
+          "context_anchor": "SU-000984-P0049",
+          "anchor_excerpt": "最终，她终于在这风妖郡内，获得了风妖认可，进入到了这里，展开了一场传承。",
+          "morphology": "[风（属性／名号核心）]＋[妖（古妖之灵类别）]。",
+          "morphology_rationale": "姚惜雪先在风妖郡寻找古妖之灵，获“风妖认可”后接受能抹去神识灵魂、夺其身体的传承；后文明确它是古妖九灵之一。",
+          "novel_sense": "古妖九灵之一的风妖，选中被复仇执念驱使的姚惜雪，以力量为饵逐步抹去她的神识与灵魂，企图借其身体苏醒；传承实为相互利用的夺身赌局。",
+          "counterexamples": "风妖郡地名、普通风属性妖物、姚惜雪本人及其后来仅能开启的部分记忆传承均须分开。",
+          "uncertainty_confidence": "高：认可、交易代价、九灵身份与融合企图由多处正文互证；风妖更早本体来历未尽述。",
+          "producer_task_id": "/root/m2_178_200_close_read",
+          "status": "producer-reviewed"
+        },
+        "original_ledger_record_c": "06CE80F5278F58C77CB76C208061E4BB5BC9B9378D71B65C943435BF09204AF8",
+        "original_package_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "风妖郡地名、普通风属性妖物、姚惜雪本人及其后来仅能开启的部分记忆传承均须分开。",
+          "item_id": "NOM-000882",
+          "item_subject_sha256": "4C5AF30C6F1D05BEBB1EA090C5FB7E8597B243F0AF20AF2962A6C9759F34E8CB",
+          "morphology": "[风（属性／名号核心）]＋[妖（古妖之灵类别）]。",
+          "morphology_rationale": "姚惜雪先在风妖郡寻找古妖之灵，获“风妖认可”后接受能抹去神识灵魂、夺其身体的传承；后文明确它是古妖九灵之一。",
+          "novel_sense": "古妖九灵之一的风妖，选中被复仇执念驱使的姚惜雪，以力量为饵逐步抹去她的神识与灵魂，企图借其身体苏醒；传承实为相互利用的夺身赌局。",
+          "search_scope": "中文校勘本完整表层证据锚：‘风妖’：审阅样本定位为SU-000984-P0036、SU-001020-P0035、SU-001023-P0006。",
+          "uncertainty_confidence": "高：认可、交易代价、九灵身份与融合企图由多处正文互证；风妖更早本体来历未尽述。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘风妖’的中文上游；SU-000984-P0049只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "original_package_record_c": "92B14A0CA8263B3B880964D07A9F93499E2D6C8CE0B1AFC6945025144D4BFE39",
+        "new_n1_record": {
+          "item_id": "NOM-000882",
+          "zh_form": "风妖",
+          "kind": "epithet",
+          "context_anchor": "SU-000984-P0049",
+          "anchor_excerpt": "最终，她终于在这风妖郡内，获得了风妖认可，进入到了这里，展开了一场传承。",
+          "morphology": "[风（属性／名号核心）]＋[妖（古妖之灵类别）]。",
+          "morphology_rationale": "[风]为名号中的属性性核心，[妖]标记其原为古妖九灵之一的称号类别；984P49独立认可者与风妖郡分词。1019P63的名与速度关联、1020P8–10风之规则支持属性联系，不证明其起名历史。称号后续用于记忆传承形成的新风妖，不等于原古妖妖体一直存活。",
+          "novel_sense": "984P49–52先呈姚惜雪获认可及回忆中的交易：对方声称将抹去其神识与灵魂，不能把承诺写成已完成事实。1019P39–50后揭并非夺舍：原风妖先传记忆，再使妖体崩溃为无意识妖气以避贝罗；姚惜雪先只能开启部分记忆，全部开启后其自身记忆被吞，魂魄仍是她的而成为新的风妖，复仇之恨未被磨灭。开启可由其复仇选择引发，妖气积累足量也可自行冲开，非只依她自愿。1019P54–56说明复仇应允是诱骗，现风妖拒冒险履约。1021P19/P54再确认旧本体死亡、现存为记忆；1022P63–73妖气与寄存记忆被王林取出，留下清醒却失忆的姚惜雪。原古妖、传承记忆和承载后的称号相续而非身体魂魄全同。",
+          "counterexamples": "风妖郡地名与普通风属性妖物不等于此称号；984P36的地名子串不承担首锚。姚惜雪原身份须与旧风妖区别，但不能把她承载部分记忆及完全开启后的新风妖阶段全部排除为无关；亦不把她自始至终等同原古妖。寄居、夺身类概括不能覆盖正文明确否定夺舍及魂魄未换的机制。1023P6风妖傀儡是后续概括，不推翻1019/1022具体记忆过程。",
+          "uncertainty_confidence": "首形与分期记忆机制有984/1019/1021/1022明文互证，置信高；984交易话语、1019后揭旁白及1022实际分离须按披露次序保留。1019P48的记忆全失通则须连P50恨仍残留阅读，不写成情感绝对清空；王林关于因果的评价保持人物话语层。更早本体来历、起名史与分离后的另载体实际后续不在本次已证范围。",
+          "search_scope": "本轮全critical字面召回风妖/风妖郡，检索不等于全命中上下文实读。独立称号首锚984P49；984P36/P37/P40及P57只有郡名不能替首锚。直接读984P32–60、1019P31–68、1020P7–10/P31–37、1021P17–20/P51–55、1022P50–75、1023P1–9，区分交易、部分开启、全开记忆及分离后状态；不把后揭提前说成984已经明示。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘风妖’的中文上游；SU-000984-P0049只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "new_package_literary_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "风妖郡地名与普通风属性妖物不等于此称号；984P36的地名子串不承担首锚。姚惜雪原身份须与旧风妖区别，但不能把她承载部分记忆及完全开启后的新风妖阶段全部排除为无关；亦不把她自始至终等同原古妖。寄居、夺身类概括不能覆盖正文明确否定夺舍及魂魄未换的机制。1023P6风妖傀儡是后续概括，不推翻1019/1022具体记忆过程。",
+          "item_id": "NOM-000882",
+          "morphology": "[风（属性／名号核心）]＋[妖（古妖之灵类别）]。",
+          "morphology_rationale": "[风]为名号中的属性性核心，[妖]标记其原为古妖九灵之一的称号类别；984P49独立认可者与风妖郡分词。1019P63的名与速度关联、1020P8–10风之规则支持属性联系，不证明其起名历史。称号后续用于记忆传承形成的新风妖，不等于原古妖妖体一直存活。",
+          "novel_sense": "984P49–52先呈姚惜雪获认可及回忆中的交易：对方声称将抹去其神识与灵魂，不能把承诺写成已完成事实。1019P39–50后揭并非夺舍：原风妖先传记忆，再使妖体崩溃为无意识妖气以避贝罗；姚惜雪先只能开启部分记忆，全部开启后其自身记忆被吞，魂魄仍是她的而成为新的风妖，复仇之恨未被磨灭。开启可由其复仇选择引发，妖气积累足量也可自行冲开，非只依她自愿。1019P54–56说明复仇应允是诱骗，现风妖拒冒险履约。1021P19/P54再确认旧本体死亡、现存为记忆；1022P63–73妖气与寄存记忆被王林取出，留下清醒却失忆的姚惜雪。原古妖、传承记忆和承载后的称号相续而非身体魂魄全同。",
+          "search_scope": "本轮全critical字面召回风妖/风妖郡，检索不等于全命中上下文实读。独立称号首锚984P49；984P36/P37/P40及P57只有郡名不能替首锚。直接读984P32–60、1019P31–68、1020P7–10/P31–37、1021P17–20/P51–55、1022P50–75、1023P1–9，区分交易、部分开启、全开记忆及分离后状态；不把后揭提前说成984已经明示。",
+          "uncertainty_confidence": "首形与分期记忆机制有984/1019/1021/1022明文互证，置信高；984交易话语、1019后揭旁白及1022实际分离须按披露次序保留。1019P48的记忆全失通则须连P50恨仍残留阅读，不写成情感绝对清空；王林关于因果的评价保持人物话语层。更早本体来历、起名史与分离后的另载体实际后续不在本次已证范围。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘风妖’的中文上游；SU-000984-P0049只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "changed_ledger_fields": [
+          "morphology_rationale",
+          "novel_sense",
+          "counterexamples",
+          "uncertainty_confidence"
+        ],
+        "changed_package_fields": [
+          "morphology_rationale",
+          "novel_sense",
+          "counterexamples",
+          "uncertainty_confidence",
+          "search_scope"
+        ],
+        "producer_task_id": "/root",
+        "inherited_producer_task_id": "/root/m2_178_200_close_read",
+        "subject_sha256": null,
+        "status": "proposed-awaiting-independent-review"
+      },
+      {
+        "item_id": "NOM-000884",
+        "original_ledger_record": {
+          "item_id": "NOM-000884",
+          "batch_id": "M2-N1-0045",
+          "zh_form": "蕴灵",
+          "kind": "technique",
+          "context_anchor": "SU-000986-P0022",
+          "anchor_excerpt": "在那一次的开启中，王林选取了一个名为蕴灵的中品仙术，明悟了之后，以此为代价，换的了尘道三子几乎红着眼睛，没有任何犹豫的同意进入妖灵之地！",
+          "morphology": "[蕴]＋[灵]。",
+          "morphology_rationale": "语境把‘蕴’用作使灵性蕴生／蕴含的动作，‘灵’为对象；两字动宾切分有实际施术语境支持。",
+          "novel_sense": "‘蕴灵’是王林从藏品阁选取并悟得的中品仙术，他以整套术法为酬码，换得尘道三子立即答应随他进入妖灵之地。故事只明确其品阶与交易价值，未在此交代具体招式效果。",
+          "counterexamples": "不把蕴灵当泛泛“蕴养灵力”的动作，也不从字面虚构具体招式；它是藏品阁中可完整传授、足以换取三人相助的中品仙术。",
+          "uncertainty_confidence": "仙术品阶、王林已悟得及作为交易酬码为高置信；术式效果、施展条件和“蕴灵”所蕴何物在当前情节未披露。",
+          "producer_task_id": "/root/m2_178_200_close_read",
+          "status": "producer-reviewed"
+        },
+        "original_ledger_record_c": "2FCEE1D48AC60AC12A72B76178B45F40EA5CEA4E45DB0A4DE492D12515E44D1C",
+        "original_package_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把蕴灵当泛泛“蕴养灵力”的动作，也不从字面虚构具体招式；它是藏品阁中可完整传授、足以换取三人相助的中品仙术。",
+          "item_id": "NOM-000884",
+          "item_subject_sha256": "916DF7A00553CD9605600441240A34039AC4605BC5F53C5B2F7A61D9086C1D25",
+          "morphology": "[蕴]＋[灵]。",
+          "morphology_rationale": "语境把‘蕴’用作使灵性蕴生／蕴含的动作，‘灵’为对象；两字动宾切分有实际施术语境支持。",
+          "novel_sense": "‘蕴灵’是王林从藏品阁选取并悟得的中品仙术，他以整套术法为酬码，换得尘道三子立即答应随他进入妖灵之地。故事只明确其品阶与交易价值，未在此交代具体招式效果。",
+          "search_scope": "中文校勘本完整表层证据锚：‘蕴灵’：SU-000986-P0022。",
+          "uncertainty_confidence": "仙术品阶、王林已悟得及作为交易酬码为高置信；术式效果、施展条件和“蕴灵”所蕴何物在当前情节未披露。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘蕴灵’的中文上游；SU-000986-P0022只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "original_package_record_c": "BEF905F090EC577E8324AC6779B92B8D5BB3398C1A0191CE139DE91004A597FB",
+        "new_n1_record": {
+          "item_id": "NOM-000884",
+          "zh_form": "蕴灵",
+          "kind": "technique",
+          "context_anchor": "SU-000986-P0022",
+          "anchor_excerpt": "在那一次的开启中，王林选取了一个名为蕴灵的中品仙术，明悟了之后，以此为代价，换的了尘道三子几乎红着眼睛，没有任何犹豫的同意进入妖灵之地！",
+          "morphology": "[蕴]＋[灵]。",
+          "morphology_rationale": "[蕴]＋[灵]保留名称的字面可分析性；蕴可作蕴含/蕴养的动词性读法，灵为其后成分，但具体所指未释，动宾只是构词可能而非已证术理。986P22只有选取、明悟与用作酬码，没有展示施术；相邻P23–24给普通弟子的拆分禁法不是本术实演，不据此断言灵性蕴生、动作对象或效果。",
+          "novel_sense": "‘蕴灵’是王林从藏品阁选取并悟得的中品仙术，他以整套术法为酬码，换得尘道三子立即答应随他进入妖灵之地。故事只明确其品阶与交易价值，未在此交代具体招式效果。",
+          "counterexamples": "不把蕴灵当泛泛“蕴养灵力”的动作，也不从字面虚构具体招式；它是藏品阁中可完整传授、足以换取三人相助的中品仙术。",
+          "uncertainty_confidence": "仙术品阶、王林已悟得及作为交易酬码为高置信；术式效果、施展条件和“蕴灵”所蕴何物在当前情节未披露。",
+          "search_scope": "中文校勘本完整表层证据锚：‘蕴灵’：SU-000986-P0022。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘蕴灵’的中文上游；SU-000986-P0022只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "new_package_literary_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把蕴灵当泛泛“蕴养灵力”的动作，也不从字面虚构具体招式；它是藏品阁中可完整传授、足以换取三人相助的中品仙术。",
+          "item_id": "NOM-000884",
+          "morphology": "[蕴]＋[灵]。",
+          "morphology_rationale": "[蕴]＋[灵]保留名称的字面可分析性；蕴可作蕴含/蕴养的动词性读法，灵为其后成分，但具体所指未释，动宾只是构词可能而非已证术理。986P22只有选取、明悟与用作酬码，没有展示施术；相邻P23–24给普通弟子的拆分禁法不是本术实演，不据此断言灵性蕴生、动作对象或效果。",
+          "novel_sense": "‘蕴灵’是王林从藏品阁选取并悟得的中品仙术，他以整套术法为酬码，换得尘道三子立即答应随他进入妖灵之地。故事只明确其品阶与交易价值，未在此交代具体招式效果。",
+          "search_scope": "中文校勘本完整表层证据锚：‘蕴灵’：SU-000986-P0022。",
+          "uncertainty_confidence": "仙术品阶、王林已悟得及作为交易酬码为高置信；术式效果、施展条件和“蕴灵”所蕴何物在当前情节未披露。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘蕴灵’的中文上游；SU-000986-P0022只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "changed_ledger_fields": [
+          "morphology_rationale"
+        ],
+        "changed_package_fields": [
+          "morphology_rationale"
+        ],
+        "producer_task_id": "/root",
+        "inherited_producer_task_id": "/root/m2_178_200_close_read",
+        "subject_sha256": null,
+        "status": "proposed-awaiting-independent-review"
+      },
+      {
+        "item_id": "NOM-000885",
+        "original_ledger_record": {
+          "item_id": "NOM-000885",
+          "batch_id": "M2-N1-0045",
+          "zh_form": "炼魂成仙",
+          "kind": "technique",
+          "context_anchor": "SU-000986-P0025",
+          "anchor_excerpt": "至于欧阳华，王林没有吝啬，拿出一个名为炼魂成仙的完整下品仙术，作为欧阳华这数百年来的奖励。",
+          "morphology": "[炼魂]＋[成仙]。",
+          "morphology_rationale": "正文过程先炼魂、后成仙，现切分保留前后相继的两个动宾阶段，不是无义二二分。",
+          "novel_sense": "‘炼魂成仙’是王林赏给欧阳华的完整下品仙术，用来回报其数百年效力；即使只是下品，对欧阳华仍极难修炼。此处确立的是功法名称、完整性与师属奖赏关系，没有说明它把任意魂魄直接炼成仙人。",
+          "counterexamples": "不把炼魂成仙按字面断成能把任意魂魄直接炼成仙人，也不与炼魂部落或炼魂宗混同；这里是王林赐给欧阳华的一部完整下品仙术。",
+          "uncertainty_confidence": "品阶、完整性、受传者和酬功关系为高置信；具体修炼路径、是否真能达到“成仙”结果及与魂幡体系的联系未说明。",
+          "producer_task_id": "/root/m2_178_200_close_read",
+          "status": "producer-reviewed"
+        },
+        "original_ledger_record_c": "913E69965504BD4F3A30D75615799FA2CB41B38CA4902B9034C60F7475C15B45",
+        "original_package_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把炼魂成仙按字面断成能把任意魂魄直接炼成仙人，也不与炼魂部落或炼魂宗混同；这里是王林赐给欧阳华的一部完整下品仙术。",
+          "item_id": "NOM-000885",
+          "item_subject_sha256": "350E00BE14A9637B8407C0A94F8C09F4658FCDE8A157A8D6B01FF446D6C6EB84",
+          "morphology": "[炼魂]＋[成仙]。",
+          "morphology_rationale": "正文过程先炼魂、后成仙，现切分保留前后相继的两个动宾阶段，不是无义二二分。",
+          "novel_sense": "‘炼魂成仙’是王林赏给欧阳华的完整下品仙术，用来回报其数百年效力；即使只是下品，对欧阳华仍极难修炼。此处确立的是功法名称、完整性与师属奖赏关系，没有说明它把任意魂魄直接炼成仙人。",
+          "search_scope": "中文校勘本完整表层证据锚：‘炼魂成仙’：SU-000986-P0025、SU-000986-P0027。",
+          "uncertainty_confidence": "品阶、完整性、受传者和酬功关系为高置信；具体修炼路径、是否真能达到“成仙”结果及与魂幡体系的联系未说明。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘炼魂成仙’的中文上游；SU-000986-P0025只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "original_package_record_c": "93DC2A0FF497684133E0E121209C3F61FE0FEA0A4569A0E6E185D87A5A648C8A",
+        "new_n1_record": {
+          "item_id": "NOM-000885",
+          "zh_form": "炼魂成仙",
+          "kind": "technique",
+          "context_anchor": "SU-000986-P0025",
+          "anchor_excerpt": "至于欧阳华，王林没有吝啬，拿出一个名为炼魂成仙的完整下品仙术，作为欧阳华这数百年来的奖励。",
+          "morphology": "[炼魂]＋[成仙]。",
+          "morphology_rationale": "[炼魂]＋[成仙]是两个可理解的字面单位，可读为炼魂而趋向成仙的命名意向；名称的排列不等于正文已经展示先炼魂后成仙的修炼阶段。986P25/P27只见授予完整下品术及受传者难修，不补具体程序，也不把魂魄当可直接制成仙人的材料。",
+          "novel_sense": "‘炼魂成仙’是王林赏给欧阳华的完整下品仙术，用来回报其数百年效力；即使只是下品，对欧阳华仍极难修炼。此处确立的是功法名称、完整性与师属奖赏关系，没有说明它把任意魂魄直接炼成仙人。",
+          "counterexamples": "不把炼魂成仙按字面断成能把任意魂魄直接炼成仙人，也不与炼魂部落或炼魂宗混同；这里是王林赐给欧阳华的一部完整下品仙术。",
+          "uncertainty_confidence": "品阶、完整性、受传者和酬功关系为高置信；986P26明确欧阳华修为依赖九十九魂幡，这是已知背景。未说明的是本术具体修炼路径、是否实现成仙，以及本术机制怎样关联魂幡，而不是否认受传者的魂幡背景。",
+          "search_scope": "中文校勘本完整表层证据锚：‘炼魂成仙’：SU-000986-P0025、SU-000986-P0027。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘炼魂成仙’的中文上游；SU-000986-P0025只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "new_package_literary_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把炼魂成仙按字面断成能把任意魂魄直接炼成仙人，也不与炼魂部落或炼魂宗混同；这里是王林赐给欧阳华的一部完整下品仙术。",
+          "item_id": "NOM-000885",
+          "morphology": "[炼魂]＋[成仙]。",
+          "morphology_rationale": "[炼魂]＋[成仙]是两个可理解的字面单位，可读为炼魂而趋向成仙的命名意向；名称的排列不等于正文已经展示先炼魂后成仙的修炼阶段。986P25/P27只见授予完整下品术及受传者难修，不补具体程序，也不把魂魄当可直接制成仙人的材料。",
+          "novel_sense": "‘炼魂成仙’是王林赏给欧阳华的完整下品仙术，用来回报其数百年效力；即使只是下品，对欧阳华仍极难修炼。此处确立的是功法名称、完整性与师属奖赏关系，没有说明它把任意魂魄直接炼成仙人。",
+          "search_scope": "中文校勘本完整表层证据锚：‘炼魂成仙’：SU-000986-P0025、SU-000986-P0027。",
+          "uncertainty_confidence": "品阶、完整性、受传者和酬功关系为高置信；986P26明确欧阳华修为依赖九十九魂幡，这是已知背景。未说明的是本术具体修炼路径、是否实现成仙，以及本术机制怎样关联魂幡，而不是否认受传者的魂幡背景。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘炼魂成仙’的中文上游；SU-000986-P0025只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "changed_ledger_fields": [
+          "morphology_rationale",
+          "uncertainty_confidence"
+        ],
+        "changed_package_fields": [
+          "morphology_rationale",
+          "uncertainty_confidence"
+        ],
+        "producer_task_id": "/root",
+        "inherited_producer_task_id": "/root/m2_178_200_close_read",
+        "subject_sha256": null,
+        "status": "proposed-awaiting-independent-review"
+      }
+    ],
+    "item_field_proposals": [
+      {
+        "path": "data/nomenclature/items.tsv",
+        "row_id": "NOM-000882",
+        "old_record": {
+          "item_id": "NOM-000882",
+          "zh_form": "风妖",
+          "kind": "epithet",
+          "first_source_unit": "SU-000984",
+          "context_anchor": "SU-000984-P0049",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "ENT-0395",
+          "notes": "本书义：风妖郡传承背后的古妖九灵之一；本锚以其对姚惜雪的认可证明“风妖”是独立实体称号而非地名子串。；义界：只收古妖九灵之一的实体称号；风妖郡是地名，旧锚仅见地名，不得承担epithet首见；精确锚路线：counter-reviewed-canonical-independent-word-and-sense-attestation；canonical词界／同形异义反证：global发现锚SU-000984-P0036见“风妖郡”，锚句“在天空异象，漩涡呼啸凭空而出的同时，不仅是云仙道侣以及那峡谷裂痕出现端倪，更是在风妖郡内皇宫地下，也有变故出现。”；处置理由：旧global锚只见更长词形、不同地点／器物／身份义或其他非独立用法，不得承担本项canonical首见。正式首见改锁SU-000984-P0049，锚句“最终，她终于在这风妖郡内，获得了风妖认可，进入到了这里，展开了一场传承。”。正式复现锚仅取SU-000984-P0049、SU-001019-P0036、SU-001020-P0035、SU-001023-P0006；被排除的旧锚不得通过子串或异地点／异物义回流。；发现证据：data/nomenclature/discovery/m2-curated-b-items-v1.jsonl#M2B-ITEM-00216、data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#M2B-ITEM-00216、data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000882、data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000882"
+        },
+        "changed_fields": {
+          "notes": "本书义：古妖九灵之一的称号；984先见认可与交易话语，1019后揭原妖体崩溃、记忆传承而非夺舍。姚惜雪全开记忆后称新风妖，魂魄仍是她的，复仇恨残留；1022分离妖气和记忆后她失忆清醒。义界：区分风妖郡、旧古妖本体、记忆及承载者各阶段，不断言灵魂已被抹去；首锚984P49不动。"
+        },
+        "inherit_all_other_fields": true
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "row_id": "NOM-000882",
+        "old_record": {
+          "item_id": "NOM-000882",
+          "zh_form": "风妖",
+          "kind": "epithet",
+          "first_source_unit": "SU-000984",
+          "context_anchor": "SU-000984-P0049",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "ENT-0395",
+          "notes": "本书义：古妖九灵之一的风妖，选中被复仇执念驱使的姚惜雪，以力量为饵逐步抹去她的神识与灵魂，企图借其身体苏醒；传承实为相互利用的夺身赌局。；构形：[风（属性／名号核心）]＋[妖（古妖之灵类别）]。；义界：风妖郡地名、普通风属性妖物、姚惜雪本人及其后来仅能开启的部分记忆传承均须分开。；不确定性：高：认可、交易代价、九灵身份与融合企图由多处正文互证；风妖更早本体来历未尽述。；证据锚：SU-000984-P0049。"
+        },
+        "changed_fields": {
+          "notes": "本书义：古妖九灵之一的称号；984先见认可与交易话语，1019后揭原妖体崩溃、记忆传承而非夺舍。姚惜雪全开记忆后称新风妖，魂魄仍是她的，复仇恨残留；1022分离妖气和记忆后她失忆清醒。义界：区分风妖郡、旧古妖本体、记忆及承载者各阶段，不断言灵魂已被抹去；首锚984P49不动。"
+        },
+        "inherit_all_other_fields": true
+      }
+    ],
+    "claim_proposals": [
+      {
+        "proposal_key": "R1-WIND-MEMORY-LOCAL",
+        "claim_id": null,
+        "item_id": "NOM-000882",
+        "claim_type": "novel-sense",
+        "lineage": "authorial-recombination",
+        "claim_text": "风妖的后揭延续以传承记忆和原妖体崩溃为代价，并非普通夺舍；姚惜雪记忆全开后称新风妖，魂魄仍属她，后又被分离妖气与寄存记忆而失忆清醒。984交易承诺不替代1019及1022的实际机制。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000984-P0049–P0052；SU-001019-P0039–P0060；SU-001021-P0019/P0054；SU-001022-P0063–P0073",
+        "evidence_excerpt_or_fact": "1019P40否定夺舍；P46旧妖本体亡；P48/P50记忆改变且恨残留；P60魂魄仍姚惜雪；1022P70–73妖气和记忆分离、姚惜雪醒而失忆。",
+        "accessed_at": "2026-09-20",
+        "evidence_receipt_id": null,
+        "status": "proposed",
+        "notes": "只增加所列本地机制证据，不重写或复活旧ZHOR行；不为作者首创或现实记忆学说背书。"
+      }
+    ],
+    "inherited_claim_rows": {
+      "data/nomenclature/chinese-origins.tsv": [
+        {
+          "claim_id": "ZHOR-003614",
+          "item_id": "NOM-000882",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-000984-P0049把“风妖”作为叙事性尊号使用；本书义限于风妖郡传承背后的古妖九灵之一；本锚以其对姚惜雪的认可证明“风妖”是独立实体称号而非地名子串。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000984-P0049",
+          "evidence_excerpt_or_fact": "最终，她终于在这风妖郡内，获得了风妖认可，进入到了这里，展开了一场传承。",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0442",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+        },
+        {
+          "claim_id": "ZHOR-003616",
+          "item_id": "NOM-000884",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-000986-P0022把“蕴灵”作为功法或术式使用；本书义限于本书在SU-000986-P0022以‘在那一次的开启中，王林选取了一个名为蕴灵的中品仙术，明悟了之后，以此为代价，换的了尘道三子几乎红着眼睛，没有任何犹豫的同意进入妖灵之地！’确立的功法、术式或具名修行方法‘蕴灵’。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000986-P0022",
+          "evidence_excerpt_or_fact": "在那一次的开启中，王林选取了一个名为蕴灵的中品仙术，明悟了之后，以此为代价，换的了尘道三子几乎红着眼睛，没有任何犹豫的同意进入妖灵之地！",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0442",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+        },
+        {
+          "claim_id": "ZHOR-003617",
+          "item_id": "NOM-000885",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-000986-P0025把“炼魂成仙”作为功法或术式使用；本书义限于本书在SU-000986-P0025以‘至于欧阳华，王林没有吝啬，拿出一个名为炼魂成仙的完整下品仙术，作为欧阳华这数百年来的奖励。’确立的功法、术式或具名修行方法‘炼魂成仙’。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000986-P0025",
+          "evidence_excerpt_or_fact": "至于欧阳华，王林没有吝啬，拿出一个名为炼魂成仙的完整下品仙术，作为欧阳华这数百年来的奖励。",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0442",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+        }
+      ],
+      "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv": [
+        {
+          "claim_id": "ZHOR-007086",
+          "item_id": "NOM-000882",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-000984-P0049把“风妖”作为叙事性尊号使用；本书义限于风妖郡传承背后的古妖九灵之一；本锚以其对姚惜雪的认可证明“风妖”是独立实体称号而非地名子串。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000984-P0049",
+          "evidence_excerpt_or_fact": "最终，她终于在这风妖郡内，获得了风妖认可，进入到了这里，展开了一场传承。",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0571",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0045 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+        },
+        {
+          "claim_id": "ZHOR-007088",
+          "item_id": "NOM-000884",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-000986-P0022把“蕴灵”作为功法或术式使用；本书义限于本书在SU-000986-P0022以‘在那一次的开启中，王林选取了一个名为蕴灵的中品仙术，明悟了之后，以此为代价，换的了尘道三子几乎红着眼睛，没有任何犹豫的同意进入妖灵之地！’确立的功法、术式或具名修行方法‘蕴灵’。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000986-P0022",
+          "evidence_excerpt_or_fact": "在那一次的开启中，王林选取了一个名为蕴灵的中品仙术，明悟了之后，以此为代价，换的了尘道三子几乎红着眼睛，没有任何犹豫的同意进入妖灵之地！",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0571",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0045 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+        },
+        {
+          "claim_id": "ZHOR-007089",
+          "item_id": "NOM-000885",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-000986-P0025把“炼魂成仙”作为功法或术式使用；本书义限于本书在SU-000986-P0025以‘至于欧阳华，王林没有吝啬，拿出一个名为炼魂成仙的完整下品仙术，作为欧阳华这数百年来的奖励。’确立的功法、术式或具名修行方法‘炼魂成仙’。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000986-P0025",
+          "evidence_excerpt_or_fact": "至于欧阳华，王林没有吝啬，拿出一个名为炼魂成仙的完整下品仙术，作为欧阳华这数百年来的奖励。",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0571",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0045 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+        }
+      ]
+    },
+    "composition_limits": [
+      "883/886沿风妖五项第三裁可信继承，不重新生产。",
+      "三N1只纠正列明字段；885余疑是可读澄清而非另报旧稿新错。",
+      "882两态item notes不同旧值分别锁定，拟新值相同；其余item字段不动，不擅晋升research_status。",
+      "现有三项local novel-sense claims只证明原首锚及本地用法，保留各正式/候选ID与责任；新机制claim另提案，不覆盖旧claim。",
+      "新N1无新subject/receipt，不能覆盖历史包或legacy ledger；后继绑定真实受控包。",
+      "本组不分配英文、owner、forms或name分析，不完成0045整包或983–994完整N0。"
+    ]
+  },
+  "reading": {
+    "windows": {
+      "984": [
+        [
+          32,
+          60
+        ]
+      ],
+      "986": [
+        [
+          15,
+          37
+        ]
+      ],
+      "1019": [
+        [
+          31,
+          68
+        ]
+      ],
+      "1020": [
+        [
+          7,
+          10
+        ],
+        [
+          31,
+          37
+        ]
+      ],
+      "1021": [
+        [
+          17,
+          20
+        ],
+        [
+          51,
+          55
+        ]
+      ],
+      "1022": [
+        [
+          50,
+          75
+        ]
+      ],
+      "1023": [
+        [
+          1,
+          9
+        ]
+      ]
+    },
+    "unique_paragraph_count": 145,
+    "projection_fields": [
+      "paragraph_id",
+      "source_line",
+      "critical_sha256"
+    ],
+    "projection_c": "EE649E15F7A4B29F854F3A585DB9C2F29E20C02BA15CB68B0E347E4F1FDE1F2E",
+    "search_results": [
+      {
+        "query": "风妖",
+        "anchors": [
+          "SU-000984-P0036",
+          "SU-000984-P0037",
+          "SU-000984-P0040",
+          "SU-000984-P0049",
+          "SU-000984-P0050",
+          "SU-000984-P0057",
+          "SU-001019-P0036",
+          "SU-001019-P0038",
+          "SU-001019-P0039",
+          "SU-001019-P0042",
+          "SU-001019-P0043",
+          "SU-001019-P0044",
+          "SU-001019-P0046",
+          "SU-001019-P0048",
+          "SU-001019-P0050",
+          "SU-001019-P0051",
+          "SU-001019-P0052",
+          "SU-001019-P0055",
+          "SU-001019-P0058",
+          "SU-001019-P0059",
+          "SU-001019-P0062",
+          "SU-001019-P0063",
+          "SU-001019-P0064",
+          "SU-001019-P0065",
+          "SU-001019-P0066",
+          "SU-001019-P0067",
+          "SU-001019-P0068",
+          "SU-001019-P0069",
+          "SU-001020-P0004",
+          "SU-001020-P0007",
+          "SU-001020-P0008",
+          "SU-001020-P0009",
+          "SU-001020-P0015",
+          "SU-001020-P0016",
+          "SU-001020-P0019",
+          "SU-001020-P0026",
+          "SU-001020-P0028",
+          "SU-001020-P0029",
+          "SU-001020-P0031",
+          "SU-001020-P0032",
+          "SU-001020-P0033",
+          "SU-001020-P0035",
+          "SU-001021-P0002",
+          "SU-001021-P0003",
+          "SU-001021-P0008",
+          "SU-001021-P0009",
+          "SU-001021-P0019",
+          "SU-001021-P0020",
+          "SU-001021-P0023",
+          "SU-001021-P0025",
+          "SU-001021-P0029",
+          "SU-001021-P0030",
+          "SU-001021-P0032",
+          "SU-001021-P0033",
+          "SU-001021-P0039",
+          "SU-001021-P0040",
+          "SU-001021-P0049",
+          "SU-001021-P0050",
+          "SU-001021-P0052",
+          "SU-001021-P0054",
+          "SU-001021-P0056",
+          "SU-001021-P0057",
+          "SU-001022-P0001",
+          "SU-001022-P0005",
+          "SU-001022-P0013",
+          "SU-001022-P0020",
+          "SU-001022-P0040",
+          "SU-001022-P0050",
+          "SU-001022-P0051",
+          "SU-001022-P0053",
+          "SU-001022-P0054",
+          "SU-001022-P0056",
+          "SU-001022-P0057",
+          "SU-001022-P0058",
+          "SU-001022-P0061",
+          "SU-001022-P0062",
+          "SU-001022-P0063",
+          "SU-001022-P0064",
+          "SU-001022-P0067",
+          "SU-001022-P0069",
+          "SU-001022-P0070",
+          "SU-001023-P0006"
+        ],
+        "occurrences": 102
+      },
+      {
+        "query": "风妖郡",
+        "anchors": [
+          "SU-000984-P0036",
+          "SU-000984-P0037",
+          "SU-000984-P0040",
+          "SU-000984-P0049",
+          "SU-000984-P0057"
+        ],
+        "occurrences": 6
+      },
+      {
+        "query": "蕴灵",
+        "anchors": [
+          "SU-000986-P0022"
+        ],
+        "occurrences": 1
+      },
+      {
+        "query": "炼魂成仙",
+        "anchors": [
+          "SU-000986-P0025",
+          "SU-000986-P0027"
+        ],
+        "occurrences": 2
+      }
+    ],
+    "all_search_hits_read": false,
+    "full_book_read": false,
+    "source_id": "SRC-LOCAL-CRITICAL",
+    "accessed_at": "2026-09-20",
+    "external_sources_consulted": false
+  },
+  "formal_writes": 0
+}

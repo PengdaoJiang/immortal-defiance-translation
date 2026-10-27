@@ -1,0 +1,104 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-outside-batch-scopes-drift-3.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence-summary",
+  "frozen_scan": {
+    "frozen_at": "2026-08-30T18:21:01+08:00",
+    "set_definition": "按实际导入 recall_specs.py 后合并 early/middle/late extension 的 runtime BATCH_SCOPES 并集筛选；只读三类原始权威候选文件，候选 recorded first_anchor 所属 scope 不在 runtime 并集、且原始 candidate key 不在 outside-batch-scopes.jsonl 的25键、drift-1.jsonl 的3键与 drift-2.jsonl 的21键中，才进入 drift-3。source_scope_id 只表示发现或记录位置，不参与 scope 筛选。",
+    "authority_patterns": [
+      "m2-n0-post-inventory-new-item-candidates-helper-authoritative-*",
+      "m2-n0-post-candidates-producer-*",
+      "m2-n0-post-candidates-expected-order-authoritative-helper-*"
+    ],
+    "excluded_prior_candidate_key_count": 49,
+    "runtime_batch_count": 101,
+    "runtime_scope_entry_count": 1172,
+    "runtime_source_unit_scope_count": 1163,
+    "runtime_non_source_scope_count": 9,
+    "pre_scan_expected_candidate_count": 7,
+    "pre_scan_expected_first_scope_count": 7,
+    "frozen_candidate_count": 7,
+    "frozen_first_scope_count": 7,
+    "frozen_natural_review_batch_count": 7,
+    "scan_drift": {
+      "detected": false,
+      "explanation": "主任务预扫为7条／7个首锚scope；18:21:01按当前三类权威文件正式冻结时仍为7条／7 scope，候选键和预扫清单完全一致，没有新增、消失或重复漂移。"
+    },
+    "source_files": [
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1167-1172.jsonl",
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-817-827.jsonl",
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-828-839.jsonl",
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-967-976.jsonl"
+    ],
+    "source_file_mtimes": {
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1167-1172.jsonl": "2026-08-30T17:47:14.2710639+08:00",
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-817-827.jsonl": "2026-08-30T17:58:26.2767455+08:00",
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-828-839.jsonl": "2026-08-30T18:15:35.2199993+08:00",
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-967-976.jsonl": "2026-08-30T17:56:22.4222562+08:00"
+    },
+    "recorded_first_scopes": [
+      "SU-001820",
+      "SU-001177",
+      "SU-000670",
+      "SU-001250",
+      "SU-001214",
+      "SU-001151",
+      "SU-001537"
+    ],
+    "candidate_keys": [
+      "天牛之吼|SU-001820-P0031|SU-001866",
+      "逆行者|SU-001177-P0028|SU-001197",
+      "道术|SU-000670-P0003|SU-001199",
+      "神宗大长老|SU-001250-P0027|SU-001255",
+      "八阶宗派大比|SU-001214-P0014|SU-001255",
+      "第三个问题|SU-001151-P0017|SU-001256",
+      "远古之光|SU-001537-P0021|SU-001659"
+    ]
+  },
+  "disposition_distribution": {
+    "new-item": 6,
+    "existing-form": 0,
+    "form-of-new-item": 0,
+    "merge-existing": 0,
+    "reject-generic": 1
+  },
+  "target_relations": [],
+  "anchor_corrections": [],
+  "reopen_policy": "new-item改变N0 canonical item分母，requires_batch_reopen=true；reject-generic只保留文学证据、不进入owner分母，故为false。本轮没有指向正式owner或同批新owner的target关系。",
+  "requires_batch_reopen_row_count": 6,
+  "natural_review_batches_to_reopen": [
+    "M2-N0-V07-03",
+    "M2-N0-V09-05",
+    "M2-N0-V09-08",
+    "M2-N0-V09-11",
+    "M2-N0-V10-06",
+    "M2-N0-V12-03"
+  ],
+  "literary_boundary_notes": [
+    "天牛之吼是由天牛魂／魂铠虚影发动的独立能力，主体、承载器物和声威能力三层不得互吞。",
+    "逆行者与迷失者、铭志者一样是七彩界的稳定身份类称；保留现有epithet分类以与正式表同类项一致。",
+    "道术在小说中由与仙术、神通并列以及“不是法术、不是神通”的反定义形成窄义术类，不凭现实近义关系并入道法。",
+    "神宗大长老是可与水道子人名分离的制度职衔；八阶宗派大比则是分宗大比之后、受神宗约束的另一赛事阶段。",
+    "第三个问题具有强烈人物母题价值，但语法仍是普通序数回指；拒绝造owner不等于删除其人物关系和篇章分析价值。",
+    "远古之光跨青霖封界与献寿召光两次事件成为通行主称；后出候选众生之芒应在其常规裁决中作为同一能力的定义性诗称回接，不在本轮跨任务落盘。"
+  ],
+  "qa": {
+    "jsonl_rows": 7,
+    "unique_candidate_keys": 7,
+    "recorded_first_scope_count": 7,
+    "natural_review_batch_count": 7,
+    "frozen_source_order_preserved": true,
+    "original_identity_fields_preserved": true,
+    "lf_only": true,
+    "utf8_bom": false,
+    "terminal_lf": true,
+    "forbidden_stub_count": 0,
+    "target_item_ids_exist_and_kinds_match": true,
+    "target_candidate_keys_resolve": true,
+    "final_anchors_resolve_in_corpus_and_contain_surface": true,
+    "all_recorded_first_scopes_outside_runtime_batch_scopes": true,
+    "review_batch_ids_match_n0_inventory_coverage": true,
+    "new_nom_ids_created": false
+  },
+  "artifact_sha256": "b9d4866e70d97c04b2f7c7357de7aec9f65f2b185921a844a525419794f00e5a"
+}

@@ -1,0 +1,449 @@
+{
+  "observed_at_utc": "2026-10-02T14:50:48.962708+00:00",
+  "checker_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "scope": "Development consumers complete; read-related tool commands and runtime metadata, not hidden reasoning. Instructional isolation, not an operating-system sandbox.",
+  "consumers": [
+    {
+      "arm": "alpha",
+      "task_id": "01a0fcf9-e6a1-76d1-bebb-f41847091195",
+      "runtime_contexts": [
+        {
+          "model": "gpt-6-astra",
+          "effort": "xhigh"
+        }
+      ],
+      "tool_methods": [
+        "apply_patch",
+        "exec_command"
+      ],
+      "unparsed_exec_commands": [],
+      "read_command_records": [
+        {
+          "rollout_line": 15,
+          "command_sha256": "F4877E1182870317C74385B93A4A489F48AB79A5A335402120BAE3EF134913E6",
+          "read_related_lines": [
+            "$paths = @('AGENTS.md', 'docs/research/translation-preparation/paired-consumer-instructions-v3.md', 'docs/research/translation-preparation/v3-normal-resource-entrypoints.md')",
+            "$result = foreach ($p in $paths) { $full = (Resolve-Path -LiteralPath $p).Path; [pscustomobject]@{path=$full; sha256=(Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash; text=[IO.File]::ReadAllText($full)} }",
+            "[pscustomobject]@{read_started=(Get-Date).ToString('o'); thread_id=$env:CODEX_THREAD_ID; files=$result; read_finished=(Get-Date).ToString('o')} | ConvertTo-Json -Depth 5"
+          ]
+        },
+        {
+          "rollout_line": 22,
+          "command_sha256": "3D5ACE52648D7602676AD995E7BA0C944818A63919B4D1D3DD175331EECBA1D4",
+          "read_related_lines": [
+            "$readStart = (Get-Date).ToString('o')",
+            "$paths = @('build/translation-preparation/paired-v3/source/E01-phase1.txt', 'scripts/research/translation-preparation/source_read.py')",
+            "$result = foreach ($p in $paths) { $start=(Get-Date).ToString('o'); $full=(Resolve-Path -LiteralPath $p).Path; $content=[IO.File]::ReadAllText($full); [pscustomobject]@{path=$full; read_started=$start; read_finished=(Get-Date).ToString('o'); sha256=(Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash; text=$content} }",
+            "[pscustomobject]@{read_started=$readStart; files=$result; read_finished=(Get-Date).ToString('o')} | ConvertTo-Json -Depth 5"
+          ]
+        },
+        {
+          "rollout_line": 39,
+          "command_sha256": "35C6F03A66BB4E9B1B08FACACF46D59524C8A8FF4DBBD6A80348DA892E84640F",
+          "read_related_lines": [
+            "$readStart=(Get-Date).ToString('o')",
+            "$p=(Resolve-Path -LiteralPath 'build/translation-preparation/paired-v3/source/E02-phase1.txt').Path",
+            "$content=[IO.File]::ReadAllText($p)",
+            "[pscustomobject]@{path=$p; read_started=$readStart; read_finished=(Get-Date).ToString('o'); sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash; text=$content} | ConvertTo-Json -Depth 5"
+          ]
+        },
+        {
+          "rollout_line": 56,
+          "command_sha256": "5861DBAE28CCA98561E6438175FDC51970EFCB0DE51A83F6ACD05EDFD2524BB2",
+          "read_related_lines": [
+            "$readStart=(Get-Date).ToString('o')",
+            "$p=(Resolve-Path -LiteralPath 'build/translation-preparation/paired-v3/source/E03-phase1.txt').Path",
+            "$content=[IO.File]::ReadAllText($p)",
+            "[pscustomobject]@{previous_case='E02'; previous_reading_and_memo_ended=$end; previous_output_sha256=(Get-FileHash -LiteralPath 'docs/research/translation-preparation/v3-dev-alpha-E02-p1.md' -Algorithm SHA256).Hash; path=$p; read_started=$readStart; read_finished=(Get-Date).ToString('o'); sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash; text=$content} | ConvertTo-Json -Depth 5"
+          ]
+        },
+        {
+          "rollout_line": 66,
+          "command_sha256": "4634EC62CB6728630C700F81D88717382B8E2DC3AF5C3CA76FA9E7388743BEC9",
+          "read_related_lines": [
+            "$start=(Get-Date).ToString('o')",
+            "$result=& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --query '欧阳子'",
+            "[pscustomobject]@{case='E03'; call_number=1; query='欧阳子'; read_started=$start; read_finished=(Get-Date).ToString('o'); result=($result -join \"`n\")} | ConvertTo-Json -Depth 4"
+          ]
+        },
+        {
+          "rollout_line": 73,
+          "command_sha256": "4FD8B99BEC1A4BECB9C938A4D5C27931ED60A6C4EA6A39F4367CE4343636F100",
+          "read_related_lines": [
+            "$start=(Get-Date).ToString('o')",
+            "$result=& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --query '尘道三'",
+            "[pscustomobject]@{case='E03'; call_number=2; query='尘道三'; read_started=$start; read_finished=(Get-Date).ToString('o'); result=($result -join \"`n\")} | ConvertTo-Json -Depth 4"
+          ]
+        },
+        {
+          "rollout_line": 80,
+          "command_sha256": "E1D58D23B1141FDCBF42E3F23ADDED7B84638CCFBBBE8AB6CC324EFFA142E3D9",
+          "read_related_lines": [
+            "$start=(Get-Date).ToString('o')",
+            "$result=& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --window 950 950",
+            "[pscustomobject]@{case='E03'; call_number=3; window=@(950,950); read_started=$start; read_finished=(Get-Date).ToString('o'); result=($result -join \"`n\")} | ConvertTo-Json -Depth 4"
+          ]
+        },
+        {
+          "rollout_line": 97,
+          "command_sha256": "F56EE041F378001CF0CD258CA455D97E917C1275857F93D76F097871681AAD0D",
+          "read_related_lines": [
+            "$readStart=(Get-Date).ToString('o')",
+            "$p=(Resolve-Path -LiteralPath 'build/translation-preparation/paired-v3/source/E04-phase1.txt').Path",
+            "$content=[IO.File]::ReadAllText($p)",
+            "[pscustomobject]@{path=$p; read_started=$readStart; read_finished=(Get-Date).ToString('o'); sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash; text=$content} | ConvertTo-Json -Depth 5"
+          ]
+        },
+        {
+          "rollout_line": 104,
+          "command_sha256": "11F28A7F0E9F544F37B48A188131977CCBD69B052B3E19D6DC26AFB3E1BD302E",
+          "read_related_lines": [
+            "$start=(Get-Date).ToString('o')",
+            "$result=& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --query '自杀'",
+            "[pscustomobject]@{case='E04'; call_number=1; query='自杀'; read_started=$start; read_finished=(Get-Date).ToString('o'); result=($result -join \"`n\")} | ConvertTo-Json -Depth 4"
+          ]
+        },
+        {
+          "rollout_line": 111,
+          "command_sha256": "108EEE22E510744F6AE68F23B93EBDFB1875D45008DC59634CB6C56DBC1C9786",
+          "read_related_lines": [
+            "$start=(Get-Date).ToString('o')",
+            "$result=& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --window 9 9",
+            "[pscustomobject]@{case='E04'; call_number=2; window=@(9,9); read_started=$start; read_finished=(Get-Date).ToString('o'); result=($result -join \"`n\")} | ConvertTo-Json -Depth 4"
+          ]
+        },
+        {
+          "rollout_line": 130,
+          "command_sha256": "0EE178A3BF168080E729C19FBC62430E3F73CD1DCD64512EA5715666E7C94086",
+          "read_related_lines": [
+            "$paths=@('[historical staging]/data/book-registry-v1/registry.sqlite3','[historical staging]/data/source/zh-critical.snapshot.txt','build/zh-critical.txt')",
+            "$hashes=foreach($p in $paths){[pscustomobject]@{path=(Resolve-Path -LiteralPath $p).Path; sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash; access='identity bytes only; no prose displayed'}}",
+            "$counts=foreach($case in @('E01','E02','E03','E04')){$p=\"docs/research/translation-preparation/v3-dev-alpha-$case-p1.md\"; $body=([IO.File]::ReadAllText((Resolve-Path -LiteralPath $p).Path) -split '## 处理备忘\\r?\\n\\r?\\n',2)[1] -split '\\r?\\n## 原文锚点',2; [pscustomobject]@{case=$case; path=(Resolve-Path -LiteralPath $p).Path; han_characters=[regex]::Matches($body[0],'[\\u3400-\\u4DBF\\u4E00-\\u9FFF]').Count; body_characters=$body[0].Length; sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash}}",
+            "[pscustomobject]@{verification_started=$start; source_identity=$hashes; output_validation=$counts; verification_finished=(Get-Date).ToString('o'); thread_id=$env:CODEX_THREAD_ID} | ConvertTo-Json -Depth 6"
+          ]
+        },
+        {
+          "rollout_line": 146,
+          "command_sha256": "E30327C914ABA24798FAFE9DD746B5C5E906EEBBC9669427D98296EDE4FCE3CC",
+          "read_related_lines": [
+            "$p='build/translation-preparation/paired-v3/v3-dev-alpha-p1-run.json'",
+            "$run=Get-Content -LiteralPath $p -Raw -Encoding UTF8 | ConvertFrom-Json",
+            "$checks=foreach($case in $run.cases){$actual=(Get-FileHash -LiteralPath $case.output.path -Algorithm SHA256).Hash; [pscustomobject]@{case=$case.case; hash_matches_record=($actual -eq $case.output.sha256); within_budget=($case.extra_source_calls_used -le 16); within_han_limit=($case.output.han_characters -le 700)}}"
+          ]
+        },
+        {
+          "rollout_line": 166,
+          "command_sha256": "446B7AA12BEC9D37E7B4557DF0958136EBB30A4A8DD82C727B97678FF45A06A0",
+          "read_related_lines": [
+            "$start=(Get-Date).ToString('o')",
+            "$paths=@('docs/research/translation-preparation/v3-dev-alpha-E01-p1.md','build/translation-preparation/paired-v3/source/E01-phase2.txt')",
+            "$files=foreach($p in $paths){$s=(Get-Date).ToString('o');$full=(Resolve-Path -LiteralPath $p).Path;$text=[IO.File]::ReadAllText($full);[pscustomobject]@{path=$full;read_started=$s;read_finished=(Get-Date).ToString('o');sha256=(Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash;text=$text}}",
+            "[pscustomobject]@{phase='p2';case='E01';read_started=$start;thread_id=$env:CODEX_THREAD_ID;files=$files;read_finished=(Get-Date).ToString('o')} | ConvertTo-Json -Depth 5"
+          ]
+        },
+        {
+          "rollout_line": 185,
+          "command_sha256": "7449D83291EB24D32660DA71303393AFE6E9751630784C9B48524759805477F6",
+          "read_related_lines": [
+            "$start=(Get-Date).ToString('o')",
+            "$paths=@('docs/research/translation-preparation/v3-dev-alpha-E02-p1.md','build/translation-preparation/paired-v3/source/E02-phase2.txt')",
+            "$files=foreach($p in $paths){$s=(Get-Date).ToString('o');$full=(Resolve-Path -LiteralPath $p).Path;$text=[IO.File]::ReadAllText($full);[pscustomobject]@{path=$full;read_started=$s;read_finished=(Get-Date).ToString('o');sha256=(Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash;text=$text}}",
+            "[pscustomobject]@{phase='p2';case='E02';read_started=$start;files=$files;read_finished=(Get-Date).ToString('o')} | ConvertTo-Json -Depth 5"
+          ]
+        },
+        {
+          "rollout_line": 206,
+          "command_sha256": "013347230754581DD4E28B07FDB259AA35C2FAFC9D19435EF9FDA4AB1625CE89",
+          "read_related_lines": [
+            "$previousHash=(Get-FileHash -LiteralPath 'docs/research/translation-preparation/v3-dev-alpha-E02-p2.md' -Algorithm SHA256).Hash",
+            "$paths=@('docs/research/translation-preparation/v3-dev-alpha-E03-p1.md','build/translation-preparation/paired-v3/source/E03-phase2.txt')",
+            "$files=foreach($p in $paths){$s=(Get-Date).ToString('o');$full=(Resolve-Path -LiteralPath $p).Path;$text=[IO.File]::ReadAllText($full);[pscustomobject]@{path=$full;read_started=$s;read_finished=(Get-Date).ToString('o');sha256=(Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash;text=$text}}",
+            "[pscustomobject]@{phase='p2';case='E03';read_started=$start;previous_case='E02';previous_completed=$start;previous_sha256=$previousHash;files=$files;read_finished=(Get-Date).ToString('o')} | ConvertTo-Json -Depth 5"
+          ]
+        },
+        {
+          "rollout_line": 228,
+          "command_sha256": "EB9CFC1842FFEF2B9C1BD38C17D39AA5476F3B17CB834C5585AA3BD3E7609D21",
+          "read_related_lines": [
+            "$start=(Get-Date).ToString('o')",
+            "$counts=foreach($case in @('E01','E02','E03')){$p=\"docs/research/translation-preparation/v3-dev-alpha-$case-p2.md\";$full=(Resolve-Path -LiteralPath $p).Path;$readStart=(Get-Date).ToString('o');$body=([IO.File]::ReadAllText($full) -split '## 处理备忘\\r?\\n\\r?\\n',2)[1] -split '\\r?\\n## 原文锚点',2;[pscustomobject]@{case=$case;path=$full;read_started=$readStart;read_finished=(Get-Date).ToString('o');han_characters=[regex]::Matches($body[0],'[\\u3400-\\u4DBF\\u4E00-\\u9FFF]').Count;body_characters=$body[0].Length;sha256=(Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash}}",
+            "$frozenPaths=@('docs/research/translation-preparation/v3-dev-alpha-E01-p1.md','docs/research/translation-preparation/v3-dev-alpha-E02-p1.md','docs/research/translation-preparation/v3-dev-alpha-E03-p1.md','docs/research/translation-preparation/v3-dev-alpha-E04-p1.md','build/translation-preparation/paired-v3/v3-dev-alpha-p1-run.json')"
+          ]
+        },
+        {
+          "rollout_line": 242,
+          "command_sha256": "A3009015A3453DA17E83DC086C78145663BA2D667EFA42C683CAEBAB13A87461",
+          "read_related_lines": [
+            "$p='build/translation-preparation/paired-v3/v3-dev-alpha-p2-run.json'",
+            "$run=Get-Content -LiteralPath $p -Raw -Encoding UTF8 | ConvertFrom-Json",
+            "$checks=foreach($case in $run.cases){$actual=(Get-FileHash -LiteralPath $case.output.path -Algorithm SHA256).Hash;[pscustomobject]@{case=$case.case;hash_matches_record=($actual -eq $case.output.sha256);within_combined_call_budget=($case.extra_source_calls.total -le 16);within_han_limit=($case.output.han_characters -le 700)}}"
+          ]
+        }
+      ],
+      "usage_observation": {
+        "at": "2026-10-02T14:41:49.368Z",
+        "total_token_usage": {
+          "input_tokens": 2237246,
+          "cached_input_tokens": 2123904,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 28146,
+          "reasoning_output_tokens": 9810,
+          "total_tokens": 2265392
+        }
+      },
+      "read_boundary_result": "Root reviewed all captured read operations: assigned rules, common inputs, source tool/raw source, own frozen outputs and own records; beta additionally assigned index and four cards. No other TP answers, old reports, production/review files or reserved packet reads were found. Normal source-query incidental future exposure is disclosed in each run record."
+    },
+    {
+      "arm": "beta",
+      "task_id": "01a0fd01-dd29-7c73-a200-0756ca1a3339",
+      "runtime_contexts": [
+        {
+          "model": "gpt-6-astra",
+          "effort": "xhigh"
+        }
+      ],
+      "tool_methods": [
+        "apply_patch",
+        "clock__curr_time",
+        "exec_command"
+      ],
+      "unparsed_exec_commands": [],
+      "read_command_records": [
+        {
+          "rollout_line": 15,
+          "command_sha256": "46F5895A76B731F5CF47119CCAD10A7443E635F4BDF7404A07BC601B097C50B1",
+          "read_related_lines": [
+            "$paths = @('AGENTS.md','docs/research/translation-preparation/paired-consumer-instructions-v3.md','docs/research/translation-preparation/v3-normal-resource-entrypoints.md','docs/research/translation-preparation/v3-prepared-index-development.md'); Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('CODEX_THREAD_ID=' + $env:CODEX_THREAD_ID); foreach ($p in $paths) { Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8 }; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 22,
+          "command_sha256": "CCC8B22C453973F003F70F5B1358D11CB450C59E74B37E2A4F7D88325B3A3B9F",
+          "read_related_lines": [
+            "$p = 'build/translation-preparation/paired-v3/source/E01-phase1.txt'; Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 29,
+          "command_sha256": "8671A901078302D687E41924A01E83A37CE147C75592587922985D5D85D2391C",
+          "read_related_lines": [
+            "$p = 'docs/research/translation-preparation/v3-card-expression.md'; Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 36,
+          "command_sha256": "FE6F1562223501215A68D4D6B23AB81CDFF6E26E0D0C184D18F58C868EF8395F",
+          "read_related_lines": [
+            "$p = 'scripts/research/translation-preparation/source_read.py'; Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 45,
+          "command_sha256": "EE83C1D7D9435067F5C5995FCB08B9B3C98A5A1BA682795B268C542339D67FF8",
+          "read_related_lines": [
+            "Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 2014 2014; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o')); $p = '[historical staging]/data/book-registry-v1/registry.sqlite3'; Write-Output ('TOOL_INPUT_FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash)"
+          ]
+        },
+        {
+          "rollout_line": 52,
+          "command_sha256": "1B23F6E618F763D639D0F29F80E39AC86FC376266FC8983AC066C15D570383E2",
+          "read_related_lines": [
+            "$p = 'build/translation-preparation/paired-v3/source/E02-phase1.txt'; Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 60,
+          "command_sha256": "9FE29F32B8D5480A26742B7E599D830A5062FFE4F991D3F10D04D9D86DBCB651",
+          "read_related_lines": [
+            "$p = 'docs/research/translation-preparation/v3-card-collective.md'; Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 67,
+          "command_sha256": "D756E39D47CB14AA4398724B1D4BFFEA130FD6EC59EEF231D3C2922EF153E51C",
+          "read_related_lines": [
+            "$p = 'build/translation-preparation/paired-v3/source/E03-phase1.txt'; Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 77,
+          "command_sha256": "561ABE5346E2BFBBE2D004FF6794F3810F9955B17436AFC3D1F89D788B0690B7",
+          "read_related_lines": [
+            "$p = 'docs/research/translation-preparation/v3-card-flower.md'; Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 84,
+          "command_sha256": "4245A4B22C1BFA040E8B57B9D9367B8BDE89DB8ABCD4E5F9579AEF48F1097D72",
+          "read_related_lines": [
+            "Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --query 白阳木; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 89,
+          "command_sha256": "CD69C3A269AE71EE1CFBEE7A65BDEB93D998FF6A6AB9A707521138546FD98664",
+          "read_related_lines": [
+            "Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 952 952; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 96,
+          "command_sha256": "B0419AB00B571697C2F6AF3B8238DE73D1544C26A234F507317853692AC6F395",
+          "read_related_lines": [
+            "$p = 'build/translation-preparation/paired-v3/source/E04-phase1.txt'; Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 106,
+          "command_sha256": "EB9F45E7E3CD580D11E705E069B90ECA36D651447C0108AFAD19A9138C47AA92",
+          "read_related_lines": [
+            "$p = 'docs/research/translation-preparation/v3-card-talisman.md'; Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 113,
+          "command_sha256": "EB73DD3B59D8EFA1851E8440A1827A3B50D8697904C15DFCCB9EE7F7B6AF023F",
+          "read_related_lines": [
+            "$paths = @('docs/research/translation-preparation/v3-dev-beta-E01-p1.md','docs/research/translation-preparation/v3-dev-beta-E02-p1.md','docs/research/translation-preparation/v3-dev-beta-E03-p1.md','docs/research/translation-preparation/v3-dev-beta-E04-p1.md'); foreach ($p in $paths) { $text = Get-Content -LiteralPath $p -Raw -Encoding UTF8; $body = ($text -split '## 处理备忘\\r?\\n')[1] -split '## 原文锚点' | Select-Object -First 1; $body = $body.Trim(); [PSCustomObject]@{ path=$p; sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash; han_characters=[regex]::Matches($body,'\\p{IsCJKUnifiedIdeographs}').Count; non_whitespace_characters=($body -replace '\\s','').Length; bytes=(Get-Item -LiteralPath $p).Length } | ConvertTo-Json -Compress }; Write-Output ('CHECK_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 123,
+          "command_sha256": "3C8EFC73D4BD022BBB04C5DC8E12F3DBEF8139360717A5F01CABBCC55BDD2601",
+          "read_related_lines": [
+            "$p = 'build/translation-preparation/paired-v3/v3-dev-beta-p1-run.json'; $r = Get-Content -LiteralPath $p -Raw -Encoding UTF8 | ConvertFrom-Json; Write-Output ('RUN_JSON_VALID=' + ($r.cases.Count -eq 4)); foreach ($o in $r.frozen_outputs) { $actual = (Get-FileHash -LiteralPath $o.path -Algorithm SHA256).Hash; if ($actual -ne $o.sha256) { throw ('Frozen hash mismatch: ' + $o.path) } }; Write-Output 'FROZEN_OUTPUT_HASHES_MATCH=True'; Write-Output ('RUN_SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Write-Output ('RUN_FREEZE_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 144,
+          "command_sha256": "BBE1863F1ED63947BBBB67F2BF2513C09FF96EFD0F67B7464065B845AD35B94B",
+          "read_related_lines": [
+            "Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('CODEX_THREAD_ID=' + $env:CODEX_THREAD_ID); $paths = @('docs/research/translation-preparation/v3-dev-beta-E01-p1.md','build/translation-preparation/paired-v3/source/E01-phase2.txt'); foreach ($p in $paths) { Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8 }; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 151,
+          "command_sha256": "D503127AF7B81B151741161BD2DFB3FE8691C7E3A433CBC2E327FC77797881FD",
+          "read_related_lines": [
+            "$p = 'docs/research/translation-preparation/v3-dev-beta-E01-p2.md'; Write-Output ('WRITE_VERIFIED_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); $paths = @('docs/research/translation-preparation/v3-dev-beta-E02-p1.md','build/translation-preparation/paired-v3/source/E02-phase2.txt'); foreach ($p in $paths) { Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8 }; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 163,
+          "command_sha256": "417EE32D03823F5E395B191920BBD51EE41A2FF084C416441CC7EA073D5A3594",
+          "read_related_lines": [
+            "Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 1994 1994; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o')); $paths = @('scripts/research/translation-preparation/source_read.py','[historical staging]/data/book-registry-v1/registry.sqlite3'); foreach ($p in $paths) { Write-Output ('TOOL_INPUT_FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash) }"
+          ]
+        },
+        {
+          "rollout_line": 170,
+          "command_sha256": "F2D934E538308E416D6FE9854836C658C491BE4987BBA5147EC13A0D9B966EA6",
+          "read_related_lines": [
+            "$p = 'docs/research/translation-preparation/v3-dev-beta-E02-p2.md'; Write-Output ('WRITE_VERIFIED_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); $paths = @('docs/research/translation-preparation/v3-dev-beta-E03-p1.md','build/translation-preparation/paired-v3/source/E03-phase2.txt'); foreach ($p in $paths) { Write-Output ('FILE=' + $p); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Get-Content -LiteralPath $p -Raw -Encoding UTF8 }; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 182,
+          "command_sha256": "D4BC3C2975CADE222FB82B9754E9B7FAC20CD3216B869A867F95D22DD0F6058B",
+          "read_related_lines": [
+            "Write-Output ('READ_START_UTC=' + [DateTime]::UtcNow.ToString('o')); & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --paragraph SU-000949-P0025; Write-Output ('READ_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 189,
+          "command_sha256": "8D1C25F7DDC37A1FA2A725CB5A1F25AC66B815212CF4B89A3FC010C69C575BAA",
+          "read_related_lines": [
+            "$p = 'docs/research/translation-preparation/v3-dev-beta-E03-p2.md'; Write-Output ('WRITE_VERIFIED_UTC=' + [DateTime]::UtcNow.ToString('o')); Write-Output ('SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Write-Output ('CHECK_START_UTC=' + [DateTime]::UtcNow.ToString('o')); $paths = @('docs/research/translation-preparation/v3-dev-beta-E01-p2.md','docs/research/translation-preparation/v3-dev-beta-E02-p2.md','docs/research/translation-preparation/v3-dev-beta-E03-p2.md'); foreach ($p in $paths) { $text = Get-Content -LiteralPath $p -Raw -Encoding UTF8; $body = ($text -split '## 处理备忘\\r?\\n')[1] -split '## 原文锚点' | Select-Object -First 1; $body = $body.Trim(); [PSCustomObject]@{ path=$p; sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash; han_characters=[regex]::Matches($body,'\\p{IsCJKUnifiedIdeographs}').Count; non_whitespace_characters=($body -replace '\\s','').Length; bytes=(Get-Item -LiteralPath $p).Length } | ConvertTo-Json -Compress }; Write-Output ('CHECK_END_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        },
+        {
+          "rollout_line": 206,
+          "command_sha256": "12BF6793DB993455B7D4EF4DA9325287C74924DF41444AFEAEF257B1A239935B",
+          "read_related_lines": [
+            "$p = 'build/translation-preparation/paired-v3/v3-dev-beta-p2-run.json'; $r = Get-Content -LiteralPath $p -Raw -Encoding UTF8 | ConvertFrom-Json; Write-Output ('RUN_JSON_VALID=' + ($r.cases.Count -eq 3)); foreach ($o in $r.frozen_outputs) { $actual = (Get-FileHash -LiteralPath $o.path -Algorithm SHA256).Hash; if ($actual -ne $o.sha256) { throw ('Frozen hash mismatch: ' + $o.path) } }; Write-Output 'FROZEN_OUTPUT_HASHES_MATCH=True'; Write-Output ('RUN_SHA256=' + (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash); Write-Output ('RUN_FREEZE_UTC=' + [DateTime]::UtcNow.ToString('o'))"
+          ]
+        }
+      ],
+      "usage_observation": {
+        "at": "2026-10-02T14:46:40.082Z",
+        "total_token_usage": {
+          "input_tokens": 1712727,
+          "cached_input_tokens": 1634304,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 26317,
+          "reasoning_output_tokens": 6336,
+          "total_tokens": 1739044
+        }
+      },
+      "read_boundary_result": "Root reviewed all captured read operations: assigned rules, common inputs, source tool/raw source, own frozen outputs and own records; beta additionally assigned index and four cards. No other TP answers, old reports, production/review files or reserved packet reads were found. Normal source-query incidental future exposure is disclosed in each run record."
+    }
+  ],
+  "frozen_input_identity_checks": [
+    {
+      "file": "docs\\research\\translation-preparation\\paired-consumer-instructions-v3.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-normal-resource-entrypoints.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-prepared-index-development.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-development-preparation-check.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-card-expression.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-card-collective.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-card-flower.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-card-talisman.md",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E01-phase1.txt",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E01-phase2.txt",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E02-phase1.txt",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E02-phase2.txt",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E03-phase1.txt",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E03-phase2.txt",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E04-phase1.txt",
+      "matches": true
+    }
+  ],
+  "limitations": [
+    "This audit checks recorded tool reading, actual runtime model/effort and preserved input hashes, not private model knowledge.",
+    "Cases within the same arm share context; neither statistical independence nor perfect blinding is claimed.",
+    "Both consumers read source_read.py; it contains mechanics and old file paths, but no old case prose or literary answers.",
+    "Source file reads are not replaced by hashes: individual run records identify complete packets, queries and actually read passages."
+  ]
+}

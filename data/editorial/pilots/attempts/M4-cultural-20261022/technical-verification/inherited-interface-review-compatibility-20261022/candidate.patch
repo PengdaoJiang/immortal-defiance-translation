@@ -1,0 +1,68 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -9337,8 +9337,64 @@
+         c_index, c_record = review_records.get(item_id, (-1, {}))
+         _, a_record = adjudication_records.get(item_id, (-1, {}))
+         for role, value in (("review", c_record), ("adjudication", a_record)):
++            reason = value.get("reason")
++            if role == "review" and (not isinstance(reason, str) or not reason.strip()):
++                # The signed C may explain exact unchanged items at package scope.
++                # Carrier identity/equality was checked above; this is not a route
++                # for current literary or source-route changes to inherit a reason.
++                p_scope = producer.get("current_cultural_transfer_scope") if isinstance(producer, dict) else None
++                c_scope = review.get("review_scope") if isinstance(review, dict) else None
++                if isinstance(p_scope, dict) and isinstance(c_scope, dict):
++                    scoped_ids = [
++                        p_scope.get("inherited_other_item_ids"),
++                        p_scope.get("literary_item_ids"), p_scope.get("route_only_item_ids"),
++                        c_scope.get("current_literary_successor_items"), c_scope.get("current_route_only_items"),
++                    ]
++                    valid_scope = (
++                        all(isinstance(ids, list) and all(isinstance(member, str) and member for member in ids)
++                            and len(ids) == len(set(ids)) for ids in scoped_ids)
++                            and set(scoped_ids[1]) == set(scoped_ids[3])
++                            and set(scoped_ids[2]) == set(scoped_ids[4]))
++                    if (valid_scope and value.get("recommendation") == "accepted"
++                            and item_id in scoped_ids[0]
++                            and all(item_id not in ids for ids in scoped_ids[1:])
++                            and value.get("review_basis") == "unchanged-effective-chain-inherited"):
++                        reason = c_scope.get("inherited_review")
++                    elif (valid_scope and value.get("recommendation") == "accepted"
++                            and item_id not in scoped_ids[0]
++                            and item_id in scoped_ids[1] + scoped_ids[2]
++                            and value.get("review_basis") == "current-successor-consumption-reviewed"):
++                        indices = [index for index, row in enumerate(producer.get("item_records", []))
++                                   if row.get("item_id") == item_id]
++                        families, current_families = value.get("effective_families"), c_scope.get("current_families")
++                        if (len(indices) == 1 and value.get("producer_item_pointer") == f"/item_records/{indices[0]}"
++                                and isinstance(families, list) and families
++                                and all(isinstance(family, str) and family for family in families)
++                                and isinstance(current_families, list)
++                                and all(isinstance(family, str) and family for family in current_families)
++                                and set(families) <= set(current_families)):
++                            try:
++                                # Resolve only this current C's already declared evidence,
++                                # not a new history reader or an inferred literary reason.
++                                for key in ("readable_review", "actual_reading_scope"):
++                                    ref = review.get(key)
++                                    path = _m2_locked_reference({field: ref.get(field) for field in ("path", "sha256")}
++                                                                if isinstance(ref, dict) else ref)
++                                    if key == "actual_reading_scope":
++                                        reading_scope = load_json(path)
++                                matched = [row for row in reading_scope.get("confirmed_package_scope", [])
++                                           if isinstance(row, dict) and row.get("batch_id") == producer.get("batch_id")]
++                                if (reading_scope.get("task_id") == review_receipt.get("task_id")
++                                        and len(matched) == 1
++                                        and isinstance(matched[0].get("producer"), dict)
++                                        and matched[0]["producer"].get("sha256") == producer_receipt.get("output_sha256")
++                                        and matched[0].get("literary_item_ids") == scoped_ids[1]
++                                        and matched[0].get("route_only_item_ids") == scoped_ids[2]):
++                                    reason = c_scope.get("current_review")
++                            except (PipelineError, OSError, ValueError, TypeError, AttributeError):
++                                pass  # The unchanged error below retains a rejected fallback.
+             if (value.get("item_subject_sha256") != item_subjects[item_id]
+-                    or not isinstance(value.get("reason"), str) or not value["reason"].strip()):
++                    or not isinstance(reason, str) or not reason.strip()):
+                 errors.append(f"M3 inherited interface {item_id} lacks explicit current {role} disposition/reason")
+         if (a_record.get("disposition") != "accepted"
+                 or a_record.get("selected_rendering_id") not in {row["rendering_id"] for row in renderings_by_item[item_id] if row["status"] == "approved"}):

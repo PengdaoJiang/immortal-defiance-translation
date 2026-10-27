@@ -1,0 +1,482 @@
+{
+  "batch_id": "B027",
+  "task_id": "01a0fecb-2dbb-75e0-8b15-a87d00dfc1f3",
+  "task_identity": {
+    "source": "first thread.started JSONL event in this job's stdout.jsonl",
+    "stdout_path": "./build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-03/stdout.jsonl",
+    "inherited_owner_or_environment_id_used": false
+  },
+  "role": "有界中文候选初选；不是独立检查者",
+  "requested_model": "Luna",
+  "requested_effort": "max",
+  "model_verification_limit": "按本次宿主任务请求记录为 Luna/max；未作服务端实际模型或档位的独立核实。",
+  "started_at": "2026-10-02T22:45:23Z",
+  "started_at_basis": "stdout.jsonl 的文件 CreationTimeUtc 元数据，作为 job 启动时间近似值；thread.started 事件本身没有时间戳。",
+  "completed_at": "2026-10-02T23:11:19Z",
+  "completed_at_basis": "UTC clock immediately before creating this record; final artifact hashing followed.",
+  "inputs": {
+    "source_snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "source_scope": {
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "reader": {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "runtime": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+      "used_modes": [
+        "--window",
+        "--query"
+      ],
+      "prepare_or_prepare_retest_run": false,
+      "paragraph_queries": []
+    },
+    "project_agents": {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "reading_instructions": {
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    "criteria": {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "normal_resource_entrypoints": {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    "execution_adjustment": {
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "DA1790CEDCC0E352D3E7FAFBCB988EFAF6696E6EBCFF5246B28224907F59B54D",
+      "read_scope": "用户授权全权限后的 CLI 接入结果部分"
+    }
+  },
+  "scope": {
+    "source_ordinals": [
+      833,
+      864
+    ],
+    "units": 32,
+    "paragraphs": 1713,
+    "characters": 98387,
+    "first_paragraph": "SU-000833-P0001",
+    "last_paragraph": "SU-000864-P0081",
+    "scope_sha256_matches_user_supplied": true,
+    "source_snapshot_sha256_matches_user_supplied": true
+  },
+  "full_read_windows": [
+    {
+      "source_ordinals": [
+        833,
+        833
+      ],
+      "paragraphs": 38,
+      "characters": 2098,
+      "first": "SU-000833-P0001",
+      "last": "SU-000833-P0038",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        834,
+        835
+      ],
+      "paragraphs": 114,
+      "characters": 6255,
+      "first": "SU-000834-P0001",
+      "last": "SU-000835-P0058",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        836,
+        837
+      ],
+      "paragraphs": 105,
+      "characters": 6237,
+      "first": "SU-000836-P0001",
+      "last": "SU-000837-P0052",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        838,
+        839
+      ],
+      "paragraphs": 91,
+      "characters": 5207,
+      "first": "SU-000838-P0001",
+      "last": "SU-000839-P0056",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        840,
+        841
+      ],
+      "paragraphs": 112,
+      "characters": 6291,
+      "first": "SU-000840-P0001",
+      "last": "SU-000841-P0054",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        842,
+        843
+      ],
+      "paragraphs": 113,
+      "characters": 6219,
+      "first": "SU-000842-P0001",
+      "last": "SU-000843-P0055",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        844,
+        845
+      ],
+      "paragraphs": 109,
+      "characters": 6275,
+      "first": "SU-000844-P0001",
+      "last": "SU-000845-P0063",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        846,
+        847
+      ],
+      "paragraphs": 118,
+      "characters": 6411,
+      "first": "SU-000846-P0001",
+      "last": "SU-000847-P0065",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        848,
+        849
+      ],
+      "paragraphs": 108,
+      "characters": 6381,
+      "first": "SU-000848-P0001",
+      "last": "SU-000849-P0054",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        850,
+        851
+      ],
+      "paragraphs": 100,
+      "characters": 5468,
+      "first": "SU-000850-P0001",
+      "last": "SU-000851-P0063",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        852,
+        853
+      ],
+      "paragraphs": 118,
+      "characters": 7213,
+      "first": "SU-000852-P0001",
+      "last": "SU-000853-P0065",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        854,
+        855
+      ],
+      "paragraphs": 101,
+      "characters": 6387,
+      "first": "SU-000854-P0001",
+      "last": "SU-000855-P0066",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        856,
+        857
+      ],
+      "paragraphs": 100,
+      "characters": 5744,
+      "first": "SU-000856-P0001",
+      "last": "SU-000857-P0051",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        858,
+        859
+      ],
+      "paragraphs": 91,
+      "characters": 5408,
+      "first": "SU-000858-P0001",
+      "last": "SU-000859-P0037",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        860,
+        861
+      ],
+      "paragraphs": 108,
+      "characters": 6302,
+      "first": "SU-000860-P0001",
+      "last": "SU-000861-P0033",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        862,
+        863
+      ],
+      "paragraphs": 106,
+      "characters": 6355,
+      "first": "SU-000862-P0001",
+      "last": "SU-000863-P0056",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "source_ordinals": [
+        864,
+        864
+      ],
+      "paragraphs": 81,
+      "characters": 4136,
+      "first": "SU-000864-P0001",
+      "last": "SU-000864-P0081",
+      "complete": true,
+      "truncated": false
+    }
+  ],
+  "extra_complete_windows": [
+    {
+      "trigger": "核读全书法术题句与早先图中文字的完整场景",
+      "source_ordinals": [
+        769,
+        769
+      ],
+      "paragraphs": 83,
+      "characters": 4412,
+      "first": "SU-000769-P0001",
+      "last": "SU-000769-P0083",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "trigger": "核读清水首次以神念称王林为隔代传人的上下文",
+      "source_ordinals": [
+        782,
+        782
+      ],
+      "paragraphs": 36,
+      "characters": 2062,
+      "first": "SU-000782-P0001",
+      "last": "SU-000782-P0036",
+      "complete": true,
+      "truncated": false
+    },
+    {
+      "trigger": "核读之后实际传授唤雨、撒豆成兵的场景",
+      "source_ordinals": [
+        871,
+        871
+      ],
+      "paragraphs": 56,
+      "characters": 3119,
+      "first": "SU-000871-P0001",
+      "last": "SU-000871-P0056",
+      "complete": true,
+      "truncated": false
+    }
+  ],
+  "extra_queries": [
+    {
+      "query": "人为鱼，天为水，道为网，执网者为造化",
+      "trigger": "核对 SU-000833 与 SU-000836 的鱼—河—网回声是否有精确全书复现",
+      "complete": true,
+      "hits": 1,
+      "paragraph_ids": [
+        "SU-000836-P0024"
+      ],
+      "truncated": false,
+      "exposure": "命中段落完整显示；其所在 SU-000836 亦已在范围全文窗口中阅读。"
+    },
+    {
+      "query": "呼风唤雨撒豆成兵",
+      "trigger": "核对三术短串在全书出现及变体的实际范围",
+      "complete": true,
+      "hits": 13,
+      "paragraph_ids": [
+        "SU-000769-P0027",
+        "SU-000769-P0056",
+        "SU-000842-P0008",
+        "SU-000849-P0024",
+        "SU-000871-P0046",
+        "SU-000901-P0001",
+        "SU-000991-P0035",
+        "SU-001014-P0046",
+        "SU-001087-P0001",
+        "SU-001534-P0031",
+        "SU-001572-P0015",
+        "SU-001572-P0026",
+        "SU-001803-P0024"
+      ],
+      "truncated": false,
+      "exposure": "13个命中段落均显示为摘录；SU-000769、SU-000871另有完整窗口阅读；其他窗口外源不计完整阅读。"
+    },
+    {
+      "query": "风声鹤唳草木皆兵",
+      "trigger": "确认该四字序列在全书中的精确复诵位置",
+      "complete": true,
+      "hits": 2,
+      "paragraph_ids": [
+        "SU-000841-P0047",
+        "SU-000842-P0001"
+      ],
+      "truncated": false,
+      "exposure": "两段均在范围内完整窗口阅读。"
+    },
+    {
+      "query": "前三十六人",
+      "trigger": "核对封号战前36人的规则复述位置",
+      "complete": true,
+      "hits": 2,
+      "paragraph_ids": [
+        "SU-000852-P0050",
+        "SU-000862-P0014"
+      ],
+      "truncated": false,
+      "exposure": "两段均在范围内完整窗口阅读。"
+    },
+    {
+      "query": "隔代",
+      "trigger": "核对清水—王林隔代传承称谓的全书上下文及后续表述",
+      "complete": true,
+      "hits": 11,
+      "paragraph_ids": [
+        "SU-000782-P0021",
+        "SU-000840-P0048",
+        "SU-000843-P0054",
+        "SU-000848-P0048",
+        "SU-000978-P0001",
+        "SU-001131-P0022",
+        "SU-001190-P0016",
+        "SU-001190-P0030",
+        "SU-001190-P0037",
+        "SU-001421-P0035",
+        "SU-001541-P0004"
+      ],
+      "truncated": false,
+      "exposure": "全部11个命中段落显示为摘录；SU-000782另有完整窗口阅读。部分窗口外段落直接提及清水后续认定，其余同词结果含无关关系；未把摘录计为整源阅读。"
+    },
+    {
+      "query": "吞了他",
+      "trigger": "核实雷灵内心劝诱语的复现位置及是否为同一声源",
+      "complete": true,
+      "hits": 7,
+      "paragraph_ids": [
+        "SU-000485-P0004",
+        "SU-000607-P0048",
+        "SU-000729-P0040",
+        "SU-000858-P0047",
+        "SU-000858-P0054",
+        "SU-001192-P0049",
+        "SU-001254-P0019"
+      ],
+      "truncated": false,
+      "exposure": "7个命中段落显示为摘录；只有 SU-000858 两段属于本候选情境，其他命中为不同说话情境，窗口外摘录不计完整阅读。"
+    },
+    {
+      "query": "许木，许霆，这二人不知是否有什么关联",
+      "trigger": "核对许木/许霆关系疑问的精确全书命中",
+      "complete": true,
+      "hits": 1,
+      "paragraph_ids": [
+        "SU-000851-P0040"
+      ],
+      "truncated": false,
+      "exposure": "命中句完整显示且所在源已在范围全文窗口中阅读；没有查询所有改写说法。"
+    },
+    {
+      "query": "战字帖，共有三幅",
+      "trigger": "核对战字帖三幅的精确陈述",
+      "complete": true,
+      "hits": 1,
+      "paragraph_ids": [
+        "SU-000860-P0062"
+      ],
+      "truncated": false,
+      "exposure": "命中句完整显示且所在源已在范围全文窗口中阅读。"
+    },
+    {
+      "query": "六幅画轴",
+      "trigger": "核对王林所见六份画轴是否以常用字形出现",
+      "complete": true,
+      "hits": 0,
+      "paragraph_ids": [],
+      "truncated": false,
+      "exposure": "零命中；不作不存在于其他表达方式的推论。"
+    },
+    {
+      "query": "六福画轴",
+      "trigger": "按原文实字复查 SU-000861-P0027 的所见",
+      "complete": true,
+      "hits": 1,
+      "paragraph_ids": [
+        "SU-000861-P0027"
+      ],
+      "truncated": false,
+      "exposure": "原段显示“成为了六福画轴”；不改为“幅”。"
+    }
+  ],
+  "display_gaps_and_recovery": {
+    "initial_instruction_bundle_was_truncated": true,
+    "recovery": "按文件分别完整显示并阅读 tp3-reading-instructions-v3.md、criteria-v3.md、v3-normal-resource-entrypoints.md；AGENTS.md 完整可见；execution-adjustment-20261003.md 的相关 CLI 全权限接入小节另行完整显示。",
+    "assigned_source_window_gaps": [],
+    "assigned_window_recovery": [],
+    "query_output_gaps": [],
+    "query_hits_counted_as_full_source_reads": false
+  },
+  "ordinary_unselected_summary": "范围内多数修为推进、直接战斗动作、旁观者即时反应和局部人物/家族信息由当前段落即可查证，未仅因剧情重要或有重复词而制作材料。逐段未选理由不另列。",
+  "candidate_count": 8,
+  "review_disposition": "仅为初选候选，待主任务安排不同执行者核查；无 approved、正式接受或已证明翻译/效率收益的标签。",
+  "unresolved": [
+    "SU-000858-P0047、P0054的内在诱导声是否有独立主体未明；不作外部发声或人物认定。",
+    "SU-000860-P0062称三幅，SU-000861-P0027原文为六福；两种数量所指是否不同集合及“福”是否底本文字问题未决，不修改源或补丁。",
+    "四个本体入场者是角色据场外人数所作推断；身份和官方机制未在本范围揭示。",
+    "许木与许霆的关系在指定句中是旁人疑问；精确句式仅有一处，未检索所有异文表达。",
+    "SU-000843-P0004灯芯女子虚影与P0005-P0010显出的古妖本体没有在本范围被等同；没有扩展为器物或身份史。",
+    "风声鹤唳草木皆兵的外部文化来源和作者借用未查，留待M2。"
+  ],
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-03/production.md",
+    "sha256": "344C4530DBCB7BB0639BD49E548B281589E21DF264B29D61A17F3249BC923304"
+  }
+}

@@ -1,0 +1,106 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -7192,6 +7192,7 @@
+     group_anchors: dict[str, str],
+     input_anchors: dict[str, str] | None = None,
+     receipts: dict[str, Any] | None = None,
++    actual_addition_ids: set[str] | None = None,
+ ) -> tuple[dict[str, dict[str, Any]], list[str]]:
+     errors: list[str] = []
+     memberships: dict[str, dict[str, Any]] = {}
+@@ -7337,6 +7338,7 @@
+     member_ids: set[str] = set()
+     member_claim_ids: set[str] = set()
+     member_input_ids: set[str] = set()
++    original_member_keys: set[tuple[str, str]] = set()
+     for member in chain["members"]:
+         member_keys = {
+             "item_id", "claim_ids", "source_ids", "name_analysis_ids",
+@@ -7424,9 +7426,11 @@
+         # A can adopt all of a locked C with explicit differences. Locate the
+         # member in the actual reviewed section/table; do not make A reprint C
+         # or infer semantic equivalence from claim-text substrings.
++        original_member_key = None
+         try:
+             scope = member["reviewed_scope"]
+-            if not isinstance(scope, dict) or set(scope) != {"artifact", "start_line", "end_line", "sha256"}:
++            if (not isinstance(scope, dict)
++                    or set(scope) - {"original_member_token"} != {"artifact", "start_line", "end_line", "sha256"}):
+                 raise PipelineError("reviewed scope keys mismatch")
+             ref = scope["artifact"]
+             if not isinstance(ref, dict) or set(ref) != {"path", "sha256"}:
+@@ -7441,8 +7445,31 @@
+             selected = "".join(lines[first - 1:last])
+             if sha256_text(selected) != scope["sha256"]:
+                 raise PipelineError("reviewed scope text hash has drifted")
+-            for token in ([item_id] if item_id else []) + [key for key in ids if key.startswith("TP-")]:
+-                if not re.search(r"(?<![A-Za-z0-9_-])" + re.escape(token) + r"(?![A-Za-z0-9_-])", selected):
++            tokens = ([item_id] if item_id else []) + [key for key in ids if key.startswith("TP-")]
++            boundary = r"[A-Za-z0-9_-]"
++            if "original_member_token" in scope:
++                # Stable IDs allocated after P/C/A may bind an exact old key or
++                # Chinese form. Only the fixed-input census grants this route;
++                # PROJECT still checks the full, current one-to-one mapping.
++                if (item_id not in (actual_addition_ids or set())
++                        or ids != [f"item:{item_id}"]):
++                    raise PipelineError("original member mapping requires one actual-addition input")
++                token = scope["original_member_token"]
++                if (not isinstance(token, str) or not token or token != token.strip()
++                        or any(ord(char) < 32 for char in token)
++                        or not any(char.isalnum() for char in token)
++                        or re.fullmatch(r"(?:NOM-[0-9]+|TP-[0-9]+)", token)):
++                    raise PipelineError("original member token must be an exact proposal key or Chinese form")
++                # Unicode boundaries also reject a short Chinese substring
++                # embedded in another member's longer name.
++                tokens, boundary = [token], r"[\w-]"
++                # A second path for the same locked bytes is not a new member.
++                original_member_key = (producer_hash or "", token)
++                if original_member_key in original_member_keys:
++                    raise PipelineError("original member token maps to multiple actual additions")
++                original_member_keys.add(original_member_key)
++            for token in tokens:
++                if not re.search(r"(?<!" + boundary + ")" + re.escape(token) + r"(?!" + boundary + ")", selected):
+                     raise PipelineError("member is absent from the exact reviewed scope")
+         except (PipelineError, KeyError, TypeError) as exc:
+             errors.append(f"{gid}/{item_id}: {exc}")
+@@ -7490,6 +7517,8 @@
+             "producer_output_sha256": producer_hash or "",
+             "counter_review_output_sha256": review_hash or "",
+         }
++        if original_member_key is not None:
++            memberships[item_id]["original_member_key"] = original_member_key
+     if member_ids != set(group.get("item_ids", [])):
+         errors.append(f"{gid}: inherited members do not exactly match current item attachments")
+     if member_claim_ids != group_claim_ids:
+@@ -7595,6 +7624,11 @@
+                     raise PipelineError(f"duplicate source ID in inherited source registry: {row['source_id']}")
+                 source_metadata[row["source_id"]] = row
+         inherited_membership: dict[str, dict[str, Any]] = {}
++        original_member_targets: dict[tuple[str, str], str] = {}
++        actual_addition_ids = {
++            value["item_id"] for value in inputs.values()
++            if value.get("variants") and all(row["source"] == "actual-addition" for row in value["variants"])
++        }
+         # Compare identity, not M1 anchor migration, risk or M3 owner promotion.
+         historical_items: dict[str, list[dict[str, str]]] = defaultdict(list)
+         for ref in M2_EXTERNAL_INPUT_LOCKS[:2]:
+@@ -7709,6 +7743,7 @@
+                     group_anchors=anchors,
+                     input_anchors={key: value["anchor"] for key, value in inputs.items() if value.get("tp")},
+                     receipts=receipts,
++                    actual_addition_ids=actual_addition_ids,
+                 )
+                 errors.extend(inherited_errors)
+                 if not inherited_errors:
+@@ -7718,6 +7753,11 @@
+                         continue  # TP-only guidance is governed by the group, not a NOM dossier.
+                     if item_id in inherited_membership:
+                         errors.append(f"{gid}/{item_id}: item is assigned to multiple inherited chains")
++                    original_key = membership.get("original_member_key")
++                    if original_key is not None:
++                        if original_key in original_member_targets and original_member_targets[original_key] != item_id:
++                            errors.append(f"{gid}/{item_id}: original member token maps to multiple actual additions")
++                        original_member_targets[original_key] = item_id
+                     inherited_membership[item_id] = membership
+             result["covered_item_ids"].update(targets)
+             result["groups"].append(group)

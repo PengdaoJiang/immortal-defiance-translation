@@ -1,0 +1,667 @@
+{
+  "artifact_status": "C_counter_review_frozen_for_adjudication",
+  "proposal_only": true,
+  "review_date": "2026-10-04",
+  "producer_task_id": "01a10425-566a-7d31-9ca8-f051c63ef715",
+  "counter_reviewer_identity_binding": "本次真实task_id仅由宿主thread.started记录绑定；本稿不以owner、环境ID或P身份代签。",
+  "producer_artifacts": [
+    {
+      "path": "build/cli-construction/legacy-assets-C-screen-20261004-a/job-02/proposal.md",
+      "sha256": "14AA8B5B0D0B2FF4A9DF57C58F2CFF84B17EC80C60FC0938C4227B436732653D"
+    },
+    {
+      "path": "build/cli-construction/legacy-assets-C-screen-20261004-a/job-02/edits.json",
+      "sha256": "27B91F68E5C7ACE8A0FE4B4CFFD2094F9F3AF3B68A98F45FEE1209D9EF910A69"
+    }
+  ],
+  "snapshot_root": "build/cli-construction/legacy-assets-20261004-inputs",
+  "inputs": [
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "data_rows": 3317
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A",
+      "data_rows": 543
+    }
+  ],
+  "application_scope": {
+    "target": "仅限经第三任务裁定后的新v2承接产物；本文件各path与source_sha256标识旧输入，不是写入目标。",
+    "immutable_inputs": "冻结snapshot_root及原build/staging/m2-repair-20260828-candidate两表、P/C/A历史锁、原输入哈希与原收据不得回写。",
+    "precedence": "20261003—04等后出有效A差分及其锁定C优先。本次notes清理不复活已退出对象、不改变已裁关系或M1修订；本条指本次冻结输入的对应记录及其中所列证据。",
+    "application_rule": "在新v2承接层按稳定ID逐片段核对；old_text仅精确出现一次时替换。遇后出裁稿已改变同一语义区间或old不匹配，只报告对应差异，不整行覆盖、不强行重放旧notes。",
+    "acceptance_route": "主任务按现有m2-repair-assemble完成受控装配与正式接收。重算新产物受影响subject、快照与绑定，不改历史input record hash；本C不表示已应用或accepted，不要求旧任务签未读未来包装。",
+    "shared_clean_semantics": "本批clean连同所列逐字锚消费，不裁定竞争词形的讹误方向、自由替换或本体同一性；可集中说明，不要求在32行重复。",
+    "stage_boundary": "M1/M2中文阶段；既有仙逆英译及平台目录禁源；本稿不研究、产生或批准英文命名。"
+  },
+  "coverage": {
+    "producer_first_pass_rows": 3860,
+    "producer_items": 3317,
+    "producer_forms": 543,
+    "counter_read_full_affected_rows": 105,
+    "counter_items": 67,
+    "counter_forms": 38,
+    "operation_count": 29,
+    "fragment_applications": 141,
+    "operation_dispositions": {
+      "accept": 12,
+      "modify": 17,
+      "reject": 0
+    },
+    "not_rereviewed_items": 3250,
+    "not_rereviewed_forms": 505,
+    "limits": "C完整阅读P的27项及105个作用行所有字段与notes，并机械解析两表核对ID和精确锚；同一已读范围内补充2项残留执行措辞修正，合计29项141次片段替换，仍为105行。没有重新考据保留项、复读小说原文或重新证明旧文学结论。",
+    "producer_operation_count": 27,
+    "counter_supplement_operations": 2,
+    "producer_operation_dispositions": {
+      "accept": 12,
+      "modify": 15,
+      "reject": 0
+    }
+  },
+  "dependencies": {
+    "current_schema": {
+      "path": "data/nomenclature/schema.md",
+      "sha256": "66285F31A15D89EF29B58ECF9555B90022CA97DE3DBAC02CA6B8E09A2AE06E1A",
+      "version_note": "读取B组精简后现行版本；只读相关行，非冻结scope中的46C402...版本。"
+    },
+    "current_pipeline": {
+      "path": "scripts/novel_pipeline.py",
+      "sha256": "3DB91D5A904DC1CF00655EF8EC4A12D74A75C9B1FDF2D529A1626EB6DC8B0E71",
+      "read_ranges": [
+        "6055-6107",
+        "7029-7038",
+        "7104-7134"
+      ],
+      "limit": "只核哈希与锁定输入直接依赖，不声称已验证全装配或并行兼容P。"
+    }
+  },
+  "operations": [
+    {
+      "operation_id": "items-name-template-48",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000225",
+        "NOM-000226",
+        "NOM-000549",
+        "NOM-001298",
+        "NOM-001534",
+        "NOM-001535",
+        "NOM-001538",
+        "NOM-001542",
+        "NOM-001545",
+        "NOM-001546",
+        "NOM-001549",
+        "NOM-001553",
+        "NOM-001554",
+        "NOM-001556",
+        "NOM-001558",
+        "NOM-001579",
+        "NOM-001592",
+        "NOM-001594",
+        "NOM-001595",
+        "NOM-001597",
+        "NOM-001620",
+        "NOM-001622",
+        "NOM-001632",
+        "NOM-001650",
+        "NOM-001656",
+        "NOM-001778",
+        "NOM-001807",
+        "NOM-001817",
+        "NOM-001821",
+        "NOM-001822",
+        "NOM-001838",
+        "NOM-001841",
+        "NOM-001845",
+        "NOM-001847",
+        "NOM-001849",
+        "NOM-001853",
+        "NOM-001854",
+        "NOM-001860",
+        "NOM-001861",
+        "NOM-001863",
+        "NOM-001865",
+        "NOM-001866",
+        "NOM-001875",
+        "NOM-001889",
+        "NOM-001898",
+        "NOM-001903",
+        "NOM-001924",
+        "NOM-001957"
+      ],
+      "old_text": "名字字义只作语感说明，不推演身世与命运。",
+      "new_text": "不据名字推演身世与命运。",
+      "reason": "移除限制证据支持的外部姓名语义的一概表述，同时保留不从名字臆推身世或命运的有效边界。",
+      "disposition": "accept",
+      "review_reason": "48行完整阅读；仅撤掉字义一概只能作语感的限制，保留各自构形、人物事实、受限称名、声源、竞争表层和披露顺序。无外源或英语命名获准。"
+    },
+    {
+      "operation_id": "items-name-template-4",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-001646",
+        "NOM-001836",
+        "NOM-001840",
+        "NOM-001893"
+      ],
+      "old_text": "名字字义只作语感说明，不推演命运。",
+      "new_text": "不据名字推演命运。",
+      "reason": "同上；保留原有限制中的不臆推部分。",
+      "disposition": "accept",
+      "review_reason": "4行复姓东临、上官、端木、司马及各自名段完整保留；不把复姓当地名、职衔或其他人物，删除语感模板不改变命名路线。"
+    },
+    {
+      "operation_id": "items-NOM-000015-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000015"
+      ],
+      "old_text": "独立词界需要后续正式复核",
+      "new_text": "独立词界未获本锚确认",
+      "reason": "保留单字词界的不确定性，撤掉旧的后续正式复核任务。",
+      "disposition": "accept",
+      "review_reason": "单字道的候选锚只列修道／道法；本锚未确认独立词界准确保留局部不确定性，不删除概念根义。"
+    },
+    {
+      "operation_id": "items-NOM-000154-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000154"
+      ],
+      "old_text": "其肉身、元神或尸傀关系需以后续叙事另行记录",
+      "new_text": "其与肉身、元神或尸傀的具体关系未由本锚说明",
+      "reason": "保留身份关系的未知边界，不为旧候选附加后续记录义务。",
+      "disposition": "accept",
+      "review_reason": "自报吴宇与小人形态保留；肉身、元神、尸傀的关系限定为本锚未说明，未更改吴姓宇名。"
+    },
+    {
+      "operation_id": "items-NOM-000211-heading-limit",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000211"
+      ],
+      "old_text": "章题本身须由正文效应补证",
+      "new_text": "本锚为章题，单独不足以确认机制义",
+      "reason": "保留标题锚的证据限度，删除补证施工措辞。",
+      "disposition": "accept",
+      "review_reason": "章题锚可证称名，单独不能证机制；本行已写正文效应仍保留，不把本句误作全部正文无证。"
+    },
+    {
+      "operation_id": "items-NOM-000211-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000211"
+      ],
+      "old_text": "与“极识”的严格术语关系需以后续明确回指裁定",
+      "new_text": "与“极识”的严格术语关系未由本条所列证据确定",
+      "reason": "保留术语关系未决状态，撤掉指定后续裁定任务。",
+      "disposition": "modify",
+      "producer_new_text": "与“极识”的严格术语关系未由现有证据确定",
+      "review_reason": "将证据范围限定为本条，避免借清理旧待办否定已完成TP或后来审裁；普通神识、极境与极识的词义边界保留。"
+    },
+    {
+      "operation_id": "items-NOM-000221-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000221"
+      ],
+      "old_text": "元神同魂魄、元婴的严格本体差异需后续定义锚",
+      "new_text": "元神同魂魄、元婴的严格本体差异未由本条所列证据确定",
+      "reason": "保留本体差异未决状态，不要求补做定义锚。",
+      "disposition": "modify",
+      "producer_new_text": "元神同魂魄、元婴的严格本体差异未由现有证据确定",
+      "review_reason": "限定本条证据范围；保留可离体主体与相近概念不得等同，不宣称当前项目仍欠本体研究。"
+    },
+    {
+      "operation_id": "items-NOM-000223-history-instruction",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000223"
+      ],
+      "old_text": "，避免以后再次拆成平行功法。",
+      "new_text": "。",
+      "reason": "删除历史注释中的未来操作指令；旧编号、合并依据和受限表层边界保留。",
+      "disposition": "modify",
+      "producer_new_text": "",
+      "review_reason": "同意删除未来执行句，但须保留句末句号；deprecated、NOM-000215去向、战神殿受限同术证据均不改。"
+    },
+    {
+      "operation_id": "items-NOM-000240-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000240"
+      ],
+      "old_text": "精确阵点和全部运转条件需后续锚补齐",
+      "new_text": "精确阵点和全部运转条件未由本条所列证据说明",
+      "reason": "保留机制细节未知，不附加补全器物史的任务。",
+      "disposition": "modify",
+      "producer_new_text": "精确阵点和全部运转条件未由现有证据说明",
+      "review_reason": "本条已有功能、地域与布阵历史，未补全的是细节；不泛称当前项目缺证，也不恢复补齐任务。"
+    },
+    {
+      "operation_id": "items-NOM-000289-history-instruction",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000289"
+      ],
+      "old_text": "，今后遇到含“禅”长词时先核完整称名，不恢复独立短项。",
+      "new_text": "。",
+      "reason": "删除历史注释中的未来筛查指令；保留单字误拆的纠错历史。",
+      "disposition": "modify",
+      "producer_new_text": "",
+      "review_reason": "同意撤掉未来筛查指令，补回被连带删除的句号；旧编号、单字误拆理由、长词词界及deprecated状态保留。"
+    },
+    {
+      "operation_id": "items-NOM-000473-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000473"
+      ],
+      "old_text": "来意需后续对话补证",
+      "new_text": "来意未由本锚说明",
+      "reason": "保留本锚未说明的限度，不派生后续对话补证任务。",
+      "disposition": "accept",
+      "review_reason": "邀青木相叙是当下行为，进一步来意本锚未说明；去补证任务不删同门及自报事实。"
+    },
+    {
+      "operation_id": "items-NOM-000530-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000530"
+      ],
+      "old_text": "“死了心”是说话者判断，需后续师尊行动验证",
+      "new_text": "“死了心”是说话者判断，本锚未确认师尊已决定放弃",
+      "reason": "保留说话者口径与事实未定，不要求补查师尊行动。",
+      "disposition": "accept",
+      "review_reason": "死了心仍为说话者判断，非师尊客观决定；原有叙述概括须连同此限度消费。"
+    },
+    {
+      "operation_id": "items-NOM-000571-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000571"
+      ],
+      "old_text": "发声者身份与幻景真实性需后续揭示互证",
+      "new_text": "发声者身份与幻景真实性未由本锚确认",
+      "reason": "保留声源和幻景真实性的不确定性，不规定后续揭示程序。",
+      "disposition": "accept",
+      "review_reason": "声音自称青霖与真实身份、幻景历史分开；未定姓氏结构保留，不用新句把幻景确认为史实。"
+    },
+    {
+      "operation_id": "items-NOM-000812-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000812"
+      ],
+      "old_text": "完整施展机制、后续成熟威力及与晶体法器的传承关系须以后文另证",
+      "new_text": "完整施展机制、后续成熟威力及与晶体法器的传承关系未由本条所列证据充分说明",
+      "reason": "保留机制、威力和传承关系的证据限度，不派生后文另证任务。",
+      "disposition": "modify",
+      "producer_new_text": "完整施展机制、成熟威力及与晶体法器的传承关系未由现有证据充分说明",
+      "review_reason": "保留后续成熟的时间限定，并限定本条所列证据；不因首锚未掌握而抹去本行已载冰崩进阶。"
+    },
+    {
+      "operation_id": "items-NOM-000965-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000965"
+      ],
+      "old_text": "王林是否完全骗过援兵需以后续反应验证",
+      "new_text": "王林是否完全骗过援兵，本条所列证据未明",
+      "reason": "保留结果未知，不要求追踪援兵后续反应。",
+      "disposition": "modify",
+      "producer_new_text": "王林是否完全骗过援兵，现有证据未明",
+      "review_reason": "只陈述本条结果未明，不将旧候选的待验证状态扩为当前全项目结论；保留冷静行动与实际成功的区别。"
+    },
+    {
+      "operation_id": "items-NOM-001835-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-001835"
+      ],
+      "old_text": "完整百日追踪机制需以后文效果补证",
+      "new_text": "完整百日追踪机制未由本锚说明",
+      "reason": "保留机制细节未知，不要求扩展追踪研究。",
+      "disposition": "accept",
+      "review_reason": "献命、修为、百日、修丹奖励及不足十块的叙述性估计仍保留，仅撤完整机制补证义务。"
+    },
+    {
+      "operation_id": "items-NOM-002389-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-002389"
+      ],
+      "old_text": "二人所学是否同一传承、山体属性差异尚待判断",
+      "new_text": "二人所学是否同一传承、两处显现山体的属性是否相同，未由本条所列证据确定",
+      "reason": "保留传承与山体属性的歧义，不规定后续判定任务。",
+      "disposition": "modify",
+      "producer_new_text": "二人所学是否同一传承、两处显现山体的属性是否相同，现有证据未定",
+      "review_reason": "保留许霆与灵动上人、黑山与山海图秃山的不同施法载体；未定限本条，不触碰原有同名术条目安排。"
+    },
+    {
+      "operation_id": "items-NOM-002677-followup",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-002677"
+      ],
+      "old_text": "裂缝最初成因以及疑似界外出口是否属实尚待确认",
+      "new_text": "本条所列证据未确定裂缝最初成因；界外出口仍属疑似",
+      "reason": "保留成因未知及出口仅属疑似，不附加确认任务。",
+      "disposition": "modify",
+      "producer_new_text": "裂缝最初成因未明；界外出口仍属疑似",
+      "review_reason": "将成因未知限定在本条，保留界外出口的疑似强度，不抹去已载方位、百年驻战及深处通道。"
+    },
+    {
+      "operation_id": "forms-source-status-boilerplate",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "source_sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "FORM-000001",
+        "FORM-000002",
+        "FORM-000003",
+        "FORM-000004",
+        "FORM-000005",
+        "FORM-000006",
+        "FORM-000007",
+        "FORM-000008",
+        "FORM-000009",
+        "FORM-000010",
+        "FORM-000011",
+        "FORM-000012",
+        "FORM-000013",
+        "FORM-000014",
+        "FORM-000015",
+        "FORM-000016",
+        "FORM-000017",
+        "FORM-000018",
+        "FORM-000019",
+        "FORM-000020",
+        "FORM-000021",
+        "FORM-000023",
+        "FORM-000024",
+        "FORM-000025",
+        "FORM-000026",
+        "FORM-000027",
+        "FORM-000028",
+        "FORM-000029",
+        "FORM-000030",
+        "FORM-000031",
+        "FORM-000032",
+        "FORM-000033"
+      ],
+      "old_text": "source_status=clean只表示critical在本锚逐字可靠；",
+      "new_text": "",
+      "reason": "每行前文已经给出critical的精确锚和逐字表层；此重复状态释义不是新的证据。保留状态字段及后续关系限制。",
+      "disposition": "accept",
+      "review_reason": "32行逐一读完；每行确切表层锚、关系说明、canonical及结构状态仍在，重复clean释义可删。clean不因删句获得同义或修文效力。"
+    },
+    {
+      "operation_id": "forms-relationship-caveat-trim",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "source_sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "FORM-000001",
+        "FORM-000002",
+        "FORM-000003",
+        "FORM-000004",
+        "FORM-000005",
+        "FORM-000006",
+        "FORM-000007",
+        "FORM-000008",
+        "FORM-000009",
+        "FORM-000010",
+        "FORM-000011",
+        "FORM-000012",
+        "FORM-000013",
+        "FORM-000014",
+        "FORM-000015",
+        "FORM-000016",
+        "FORM-000017",
+        "FORM-000018",
+        "FORM-000019",
+        "FORM-000020",
+        "FORM-000021",
+        "FORM-000023",
+        "FORM-000024",
+        "FORM-000025",
+        "FORM-000026",
+        "FORM-000027",
+        "FORM-000028",
+        "FORM-000029",
+        "FORM-000030",
+        "FORM-000031",
+        "FORM-000032",
+        "FORM-000033"
+      ],
+      "old_text": "不裁定讹误方向、同义关系或自由替换，不据此修文，也不抹去各自出现语境。",
+      "new_text": "不裁定讹误方向、同义关系或自由替换，也不抹去各自出现语境。",
+      "reason": "删除由前置关系边界已蕴含的修文步骤语，保留不定讹误方向、不认自由替换及各自语境。",
+      "disposition": "accept",
+      "review_reason": "32行逐一核实不同局部关系；讹误方向、同义、自由替换不获裁定且各自语境保留，可删除逐行重复的不据此修文。"
+    },
+    {
+      "operation_id": "forms-FORM-000032-retire-N1",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "source_sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "FORM-000032"
+      ],
+      "old_text": "具体同一性留待N1，不先行等同",
+      "new_text": "具体同一性未由本条所列证据确认，不先行等同",
+      "reason": "保留未定关系和不先行等同的限制，撤销过时阶段任务。",
+      "disposition": "modify",
+      "producer_new_text": "具体同一性未由现有证据确认，不先行等同",
+      "review_reason": "撤N1指定任务，未定只对本条所列锚生效；canonical挂接和clean均不升级为同一性证明。"
+    },
+    {
+      "operation_id": "forms-FORM-000291-retire-full-text-check",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "source_sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "FORM-000291"
+      ],
+      "old_text": "需全文确认是否稳定职衔",
+      "new_text": "本条所列证据未确认其为稳定职衔",
+      "reason": "去除全书核查要求，保留职衔稳定性未定及不得扩大归并的原有限定。",
+      "disposition": "modify",
+      "producer_new_text": "现有证据未确认其为稳定职衔",
+      "review_reason": "本战简称与全体雷妖郡统帅的边界保留；不要求全文确认，也不宣称全项目尚未确认稳定职衔。"
+    },
+    {
+      "operation_id": "forms-FORM-000425-retire-timepoint-task",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "source_sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "FORM-000425"
+      ],
+      "old_text": "数字差异须保留并按叙事时点查明，不静默统一",
+      "new_text": "数字差异保留，本条未说明其与叙事时点的关系，不静默统一",
+      "reason": "保留两处数量差异和不静默统一的边界，撤掉查明时点的旧任务。",
+      "disposition": "modify",
+      "producer_new_text": "数字差异与叙事时点的关系未明，不能静默统一",
+      "review_reason": "显式保留八与九、集合席称及两处叙事时点；原待查动作只转为本条未说明，不作全书数量矛盾新裁定。"
+    },
+    {
+      "operation_id": "forms-FORM-000428-retire-term-resolution-task",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "source_sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "FORM-000428"
+      ],
+      "old_text": "后续应核定主称和受控称形而非建立两种力量",
+      "new_text": "本条未选定主称及受控称形，不据此建立两种力量",
+      "reason": "保留关系未定和不得误建两种力量的边界，不设后续核定任务。",
+      "disposition": "modify",
+      "producer_new_text": "主称与受控称形关系未定，不据此建立两种力量",
+      "review_reason": "原行已确认当前攻击中众生之芒与远古之光同指；未完成的是主称选用，不能用关系未定降格该具体同指证据。"
+    },
+    {
+      "operation_id": "forms-FORM-000460-retire-direct-proof-task",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "source_sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "FORM-000460"
+      ],
+      "old_text": "具体地理层级待后文直证",
+      "new_text": "具体地理层级未由现有锚直接证明",
+      "reason": "保留地理层级不确定，不要求后文补证。",
+      "disposition": "accept",
+      "review_reason": "保持术咒师口中星名声源及仙遗之地／朱雀星／一般词组排除；地理层级未由所列锚直证，不新派后文研究。"
+    },
+    {
+      "operation_id": "forms-FORM-000461-retire-pending-label",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "source_sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "FORM-000461"
+      ],
+      "old_text": "与SU-000331-P0031的咒符星极可能指同一世界但表层次序不同，先保留为待判关系",
+      "new_text": "与SU-000331-P0031的咒符星极可能指同一世界，但同一性未在本条确定、表层字面不同",
+      "reason": "保留可能同指及同一性未定，不留下待判流程状态。",
+      "disposition": "modify",
+      "producer_new_text": "与SU-000331-P0031的咒符星极可能指同一世界，但同一性未定、表层次序不同",
+      "review_reason": "咒符星与符文星不是相同字符的换序，改次序不同为字面不同；沿用原有极可能而不升级同一性，保留排除项。"
+    },
+    {
+      "operation_id": "forms-FORM-000492-retire-pending-label",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "source_sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "FORM-000492"
+      ],
+      "old_text": "，并与仙府令牌、仙府钥匙的受限称形关系待进一步裁分。",
+      "new_text": "；与仙府令牌、仙府钥匙的受限称形关系未在本条确定。",
+      "reason": "保留仙府钥匙等受限称形关系的歧义，撤掉进一步裁分任务。",
+      "disposition": "modify",
+      "producer_new_text": "受限称形关系未定",
+      "review_reason": "只保留旧行本条未分清的关系；不逆转后来仙府令牌等已裁差分，不把多持有人钥匙归作单一物件。同时以分号分开原有器物类别陈述与关系限度，避免残留不通顺的并与结构。",
+      "producer_old_text": "受限称形关系待进一步裁分"
+    },
+    {
+      "operation_id": "C-items-NOM-000530-retire-history-tracking",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-000530"
+      ],
+      "old_text": "后期身份变化须沿同一人物链记录",
+      "new_text": "身份变化本身不是另立人物的依据",
+      "disposition": "modify",
+      "origin": "C_supplement_within_already_reviewed_row",
+      "reason": "清退同一作用行残留的主动追踪义务。",
+      "review_reason": "保留孙云不与孙雷或其他云名人物混同的边界；身份连续是消费边界，非要求补齐后期人物史，也未裁定任何具体后期身份。"
+    },
+    {
+      "operation_id": "C-items-NOM-001845-retire-chain-audit",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "source_sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048",
+      "field": "notes",
+      "mode": "replace_exact_fragment_once_for_each_row_id",
+      "row_ids": [
+        "NOM-001845"
+      ],
+      "old_text": "追云妃、持诛杀令的人物链需统一核查。",
+      "new_text": "追云妃、持诛杀令的指称受各自语境限制。",
+      "disposition": "modify",
+      "origin": "C_supplement_within_already_reviewed_row",
+      "reason": "清退同一作用行残留的全链核查措辞。",
+      "review_reason": "保留这两个场景指称的语境边界，以及原行前卷钱坤异主、钱锋为竞争字面及不得静默校字的明确限制；不把被撤核查义务写成已完成，不重建人物链。"
+    }
+  ],
+  "selfcheck": {
+    "checked_at": "2026-10-04T08:23:15+08:00",
+    "result": "PASS",
+    "exact_old_fragment_hits": 141,
+    "operation_count": 29,
+    "distinct_rows": 105,
+    "items_rows": 67,
+    "forms_rows": 38,
+    "unchanged_other_rows": 3755,
+    "non_notes_fields_unchanged": true,
+    "producer_mapping_preserved_for_all_27_operations": true,
+    "corrected_fragments_replayed_in_memory_only": true,
+    "no_added_row_ids": true,
+    "all_105_row_ids_and_29_operation_ids_in_readable_review": true,
+    "producer_and_snapshot_hashes_match": true,
+    "original_historical_candidate_hashes_match": true,
+    "output_tsv_written": false,
+    "formal_acceptance": false
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "status": "counter_review_proposal_awaiting_distinct_adjudication",
+  "counter_reviewer_task_id": "01a10586-4a0e-7623-a4b7-2aa97b56a726",
+  "scope": "仅91来源行字段资格投影；没有新的外部访问、文学claim复审或M2接受",
+  "shared_dictionary_rationale": "该行确为教育部《重编国语辞典修订本》具体词条：逐项核标题、发布者和dict.revised.moe.edu.tw精确URL，原dictionary/institutional与辞书性质相合；institutional-terminology专用组合不能准确容纳辞书，改authoritative-reference不提升原institutional资格。原版次、访问日、转引资格和allowed_use/notes逐字保留。仅采用字段分类，不将未选来源注册解释为claim采用或新的词义认证。",
+  "enum_interpretations": {
+    "dictionary": "按所引内容的辞书性质分类，可包括明确限定到辞书栏目的转载；不因这个kind认证承载网站为官方，也不把页面其他栏目包入资格。",
+    "classical-text": "古典著作文本载体的上位分类，可容纳明确注明现代网页转录和固定版号的文本；不等于原刻、影印或校勘定本。已明确为具体汉译佛典的来源依现有schema优先用scripture-edition。",
+    "scripture-edition": "具体经论汉文文本的版本或电子转录载体；本批继承原primary-source/primary，对所核原文的证据层级与载体的官方性、校勘质量分开。该kind本身不承诺官方版本全卷核同。",
+    "institutional-reference": "本批限指由机构公开发布、编目或由其正式资料库托管的参考资料载体，允许authoritative-reference下保持scholarly或institutional既有资格；不等于机构替作者全部意见背书，不蕴含同行评议、全文已读或原典定本。仅有大学域名而明示个人空间的页面不满足这一解释。此为本批字段解释，不新增enum、不修改契约、不扩大通用白名单。"
+  },
+  "heterogeneous": {
+    "SRC-M2-L499B-011": {
+      "decision": "adopt",
+      "rationale": "采用scripture-edition。所引为《释禅波罗蜜次第法门》卷九的具体汉文经论转录，原primary-source/primary不变；经论文本载体不因第三方托管变成机构权威。cosmology-components C53/A39明定deerpark是第三方阅读页，2026.R2与校订日仅站方自标、未核全卷同字；全部保在现有title/owner/allowed_use/notes，不能认证为CBETA官方。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-cosmology-components.counter-review.md",53],["data/nomenclature/discovery/r1-20261004-cosmology-components.adjudication.md",39],["data/nomenclature/discovery/r1-20261004-religious-remaining.counter-review.md",48]]
+    },
+    "SRC-M2-L499B-015": {
+      "decision": "adopt",
+      "rationale": "采用institutional-reference，具体对象为中国作家网已发布的邓韵娜中文研究文章；保持authoritative-reference/scholarly，不因现代类型研究或机构发布改peer-reviewed-research。R11只核当代类型回顾，2026后出性、不能证本书创作年代惯例及直接出处的限制原字保留。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-religious-remaining.counter-review.md",51],["build/cli-construction/resume-m2-late219-counter-20261004-g/job-01/counter-review.md",21]]
+    },
+    "SRC-M2-L499B-023": {
+      "decision": "adopt",
+      "rationale": "采用scripture-edition。台大保存的《地藏菩萨本愿经》电子文本是明确的汉译佛典转录，符合schema的具体经本分类；保持primary-source/primary，继承2026-10-03电子文本资格和母题范围，不能改称本次重校、影印或统一地狱体系。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-religious-remaining.counter-review.md",60]]
+    },
+    "SRC-M2-L499B-028": {
+      "decision": "correct",
+      "rationale": "纠正P的classical-text为scripture-edition，tier和authority不变。此行明确定位《妙法莲华经》化城喻品固定版2407344；现有data/nomenclature/schema.md第51行规定具体汉译佛典使用scripture-edition。这里能够用更准确的已有枚举无损表达，故不采P较宽的classical-text。固定版仍只是网页转录，不成为校勘定本或当次CBETA亲读。",
+      "evidence": [["data/nomenclature/schema.md",51],["data/nomenclature/discovery/r1-20261004-religious-remaining.counter-review.md",68]],
+      "counter_kind": "scripture-edition"
+    },
+    "SRC-M2-L499B-029": {
+      "decision": "unresolved_reject_p_label",
+      "rationale": "不采用institutional-reference；最小处理为撤销P对此行的kind改动，保原personal-classical-text-transcription及全部事实，显式保留枚举未定。当前C69和A36明示个人整理的《中论》转录、科判/讲记；cyut.edu.tw/~fmlee个人空间不能被机构域名替代为机构编发参考资料。authoritative-reference/scholarly固定时现契约只容dictionary、critical-edition、institutional-reference，三者均不能按已有资格如实命名此混合个人页面；改primary-source/primary会擅改authority和论证层级，改critical-edition会虚称校勘本。本C不这样消错、不新建enum、不删源或撤claim。只把这一准确映射缺口交根裁定。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-religious-remaining.counter-review.md",69],["data/nomenclature/discovery/r1-20261004-religious-remaining.adjudication.md",36],["data/governance/incidents/m2-late219-payload-20261004.adjudication.md",28]],
+      "counter_kind": "personal-classical-text-transcription"
+    },
+    "SRC-M2-L499B-030": {
+      "decision": "adopt",
+      "rationale": "采用institutional-reference。它与029分行，是中国佛学院研究成果页发布的理净文章，具有实际机构发布关系；维持authoritative-reference/institutional，不把作者解释提升为全佛教标准或同行评议。原limited作者解释、不得代证3055等限制不改。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-religious-remaining.counter-review.md",69],["data/nomenclature/discovery/r1-20261004-religious-remaining.adjudication.md",36]]
+    },
+    "SRC-M2-L499B-032": {
+      "decision": "adopt",
+      "rationale": "采用institutional-reference。中国数字科技馆公开栏目提供现代科普文章，机构载体成立；authoritative-reference/institutional不等于古籍一手或科学论文同行评议。标题、栏目、作者/2014日期与只取投石车器类、排除发明史及尺寸换算的原限界完整不变。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-social-institutions.counter-review.md",66]]
+    },
+    "SRC-M2-L499B-034": {
+      "decision": "adopt",
+      "rationale": "采用institutional-reference。陵川县政府当地民俗介绍是实际政府公开参考页，保持authoritative-reference/institutional；限当地小名风俗，不将其泛汉族说法或历史人名例纳入本批资格。发布日、访问日及局部范围不变。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-social-institutions.counter-review.md",35]]
+    },
+    "SRC-M2-L499B-035": {
+      "decision": "adopt",
+      "rationale": "采用institutional-reference。南京地方志机构页刊载乐华云文章的修改节选，保持authoritative-reference/institutional；机构网页的2026发布时间与未读2010原刊的事实同时保留，不把转载改作首证、原刊亲读或作者借用证据。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-social-institutions.counter-review.md",36]]
+    },
+    "SRC-M2-L499B-041": {
+      "decision": "adopt",
+      "rationale": "采用dictionary。当前来源对象已在publisher_or_owner中限定为汉典所引《国语辞典》栏目；kind按被引用内容的辞书性质归类，原institutional只沿该辞书内容的既有登记资格，不授予第三方汉典平台官方身份，也不认证独立核过原辞典版本。C43只保词语解释/国语辞典栏的护送义，百科、行业起源与其他栏目均不采；该边界在事实字段和限界双重明确，不能把整页所有内容当机构辞书。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-social-institutions.counter-review.md",43],["data/governance/incidents/m2-late219-payload-20261004.adjudication.md",28]]
+    },
+    "SRC-M2-L499B-060": {
+      "decision": "adopt",
+      "rationale": "采用institutional-reference。国家文化记忆库收录文化部典藏网汇入的国立体育大学体育博物馆藏品目录，是机构编目链；保authoritative-reference/institutional及该一件双头链锤实物的限制。广义kind不把目录变成古代制度定本，不证明九头制式。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-social-institutions.counter-review.md",64]]
+    },
+    "SRC-M2-L499B-065": {
+      "decision": "adopt",
+      "rationale": "采用classical-text。《太平广记·李辅国》古籍文本被CTP网页承载；primary-source/primary沿用所引古文层级，不认证平台校本。C76确切访问是定向检索返回完整条目而重复直开403，不改为直接网页成功、影印亲校或本书原型，且不恢复更宽旧断言。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-social-institutions.counter-review.md",76]]
+    },
+    "SRC-M2-L499B-090": {
+      "decision": "adopt",
+      "rationale": "采用classical-text。《荀子·礼论篇》固定版1392640是古籍现代转录，保primary-source/primary，只承接所核连续段。固定版号用于页面稳定定位，不表示原刻或校勘本；君、师并举不改古代合一官职或本书制度认定。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-late-titles.counter-review.md",69]]
+    },
+    "SRC-M2-L499B-093": {
+      "decision": "adopt",
+      "rationale": "采用classical-text。《庄子·逍遥游》固定版11117684是古典文本的现代转录，保primary-source/primary。当前页号、抟/抉异文提示、未校影印/未指定原底本完整保留；广义kind不消除版本差异，不证作者命名意图。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-late-titles.counter-review.md",59]]
+    },
+    "SRC-M2-L499B-095": {
+      "decision": "adopt",
+      "rationale": "采用classical-text。《抱朴子·金丹》卷四固定版2401928是明确古籍转录，保primary-source/primary、未校影印和unkeyed support事实。cosmology-components C45/A15只认外丹转炼语境；不会把内篇变内丹，也不补造来源图键。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-cosmology-components.counter-review.md",45],["data/nomenclature/discovery/r1-20261004-cosmology-components.adjudication.md",15]]
+    },
+    "SRC-M2-F198-0006": {
+      "decision": "adopt",
+      "rationale": "采用institutional-reference作为机构学术检索平台上的特定参考记录/摘要载体，保authoritative-reference/scholarly。title和出版者字段仍清楚写林富士论文及作者机构，C27只实际读中文摘要及元数据；作者机构不冒原刊出版者、聚合平台不冒论文作者，不声称全文或同行评议。将实际消费的摘要记录投影为参考载体，未抹去文章文体，未提升tier。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-alchemy-body.counter-review.md",27]]
+    },
+    "SRC-M2-F198-0008": {
+      "decision": "adopt",
+      "rationale": "采用institutional-reference作为中科院机构资料路径托管的中文论文PDF参考载体，保authoritative-reference/scholarly。title/出版者保《科学文化评论》8卷3期及论文身份，PDF第1/8/9页与印页53/60/61逐一保留；不把未核同行评议升为peer-reviewed-research，也不声称另读赵避尘原书。同一来源在F198-0179的TP-only external_claim仍原样保留。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-alchemy-body.counter-review.md",29],["data/nomenclature/discovery/r1-20261004-alchemy-body.counter-review.md",43]]
+    },
+    "SRC-M2-L115-003": {
+      "decision": "adopt",
+      "rationale": "采用authoritative-reference/institutional-reference/institutional，登记对象限定为台大正式资料库托管的CBETA 2023.Q4电子书文件参考载体，未提升原institutional资格。C35/A19给出604页文件、卷七卷首与第110页/印页109及文件锁；机构托管资格确立，title与allowed_use仍明示重排本、非大正藏原页影印、284a未对校。不以重排本本身推出经文不能作一手文本；此处只是保持既有institutional而作保守载体投影，不改故事文本或其应用。不能自动把它宣称为新的primary-source/primary或critical-edition，也不据此给其他佛典一律降tier。",
+      "evidence": [["data/nomenclature/discovery/r1-20261004-literary-motifs.counter-review.md",35],["data/nomenclature/discovery/r1-20261004-literary-motifs.adjudication.md",19],["data/nomenclature/discovery/r1-20261004-literary-remaining.counter-review.md",76]]
+    }
+  }
+}

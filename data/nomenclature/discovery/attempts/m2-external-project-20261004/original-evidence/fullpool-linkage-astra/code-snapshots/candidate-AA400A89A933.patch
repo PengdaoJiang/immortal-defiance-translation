@@ -1,0 +1,126 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -6737,7 +6737,9 @@
+         "source_ids": source_ids,
+         "sources": selected_sources,
+         "name_analysis_ids": sorted(member["name_analysis_ids"]),
+-        "name_analysis": [names[key] for key in sorted(member["name_analysis_ids"])],
++        "name_analysis": [{field: value for field, value in names[key].items()
++                           if field != "review_receipt_id"}
++                          for key in sorted(member["name_analysis_ids"])],
+         "local_anchors": sorted(member["local_anchors"], key=lambda row: (row["anchor"], row["sha256"])),
+         "adjudication_excerpt": member["adjudication_excerpt"],
+         "reviewed_scope": member["reviewed_scope"],
+@@ -7678,6 +7680,7 @@
+     effective_m2_snapshot_path = m2_snapshot_path or M2_NOMENCLATURE_SNAPSHOT_PATH
+     errors: list[str] = []
+     warnings: list[str] = []
++    project_row_receipts: list[tuple[str, str, str]] = []
+     receipts = validate_task_receipts(receipt_path)
+     if not receipts["valid"]:
+         errors.extend(
+@@ -7874,7 +7877,17 @@
+         inherited_item_ids = set(external_screening["inherited_item_ids"])
+         n1_required_item_ids = set(external_screening["required_item_ids"]) - inherited_item_ids
+         all_m2_batches = m2_n1_research_batches(item_owners, tables["dossiers"])
+-        referenced_paths = {ref["path"] for group in external_screening["groups"] for ref in group["evidence"]}
++        referenced_paths = set()
++        for group in external_screening["groups"]:
++            direct = {ref["path"] for ref in group["evidence"]}
++            # Only a successfully validated inner chain can classify attachments.
++            # Per-group subtraction retains any direct use in a different group.
++            if group["group_id"] in external_screening["inherited_group_ids"]:
++                chain = group["inherited_chain"]
++                direct -= {entry["artifact"]["path"] for entry in chain.get("attachments", [])}
++                direct |= {chain[role]["artifact"]["path"]
++                           for role in ("producer", "counter_review", "adjudication")}
++            referenced_paths.update(direct)
+         referenced_m2_batches = {
+             row["research_batch_id"] for row in tables["dossiers"] if row["stage"] == "M2" and (
+                 row["dossier_path"] in referenced_paths or any(
+@@ -8531,6 +8544,20 @@
+                     receipts, row["evidence_receipt_id"].strip(), item_membership, role="producer"
+                 ):
+                     errors.append(f"{prefix}: evidence receipt is not the inherited producer output")
++            elif (external_route and current_claim_receipt
++                  and receipts["by_id"].get(row["evidence_receipt_id"].strip(), {}).get("scope_id") == "PROJECT"):
++                selected_groups = [group for group in external_screening["groups"]
++                                   if row["claim_id"] in group["required_claim_ids"]]
++                if (len(selected_groups) != 1 or not selected_groups[0]["input_ids"]
++                        or selected_groups[0]["mode"] not in {"reuse", "new-research"}
++                        or row["item_id"] not in selected_groups[0]["item_ids"]):
++                    errors.append(f"{prefix}: PROJECT claim lacks exact selected item/input group")
++                for message in validate_task_receipt_role(
++                    receipts, receipt_id=row["evidence_receipt_id"].strip(),
++                    role="producer", stage="M2", scope_id="PROJECT", allowed_statuses={"completed"},
++                ):
++                    errors.append(f"{prefix}: {message}")
++                project_row_receipts.append((prefix, "producer_receipt_id", row["evidence_receipt_id"].strip()))
+             elif current_claim_receipt and row["evidence_receipt_id"].strip():
+                 membership = item_membership
+                 expected_batch_id = membership.get("batch_id", "") if membership else ("PROJECT" if external_route and row["claim_type"] == "novel-sense" else "")
+@@ -8621,10 +8648,20 @@
+                 if membership.get("inherited"):
+                     if row["name_analysis_id"] not in membership.get("name_analysis_ids", []):
+                         errors.append(f"{prefix}: name analysis is outside the inherited member projection")
+-                    if row["review_receipt_id"].strip() and not _m2_inherited_receipt_matches(
++                    if not row["review_receipt_id"].strip() or not _m2_inherited_receipt_matches(
+                         receipts, row["review_receipt_id"].strip(), membership, role="counter-reviewer"
+                     ):
+-                        errors.append(f"{prefix}: name review receipt is not the inherited counter-review output")
++                        # A current PROJECT C may actually review the Chinese name
++                        # independently of the inherited cultural C. Old DOS labels
++                        # and empty receipts confer no such authority.
++                        name_errors = validate_task_receipt_role(
++                            receipts, receipt_id=row["review_receipt_id"].strip(),
++                            role="counter-reviewer", stage="M2", scope_id="PROJECT",
++                            allowed_statuses={"completed"},
++                        )
++                        errors.extend(f"{prefix}: independent Chinese name review: {message}" for message in name_errors)
++                        if not name_errors:
++                            project_row_receipts.append((prefix, "review_receipt_id", row["review_receipt_id"].strip()))
+                 else:
+                     if row["review_receipt_id"].strip() != membership.get("review_receipt_id", ""):
+                         errors.append(f"{prefix}: name review receipt is not the item's M2 package reviewer")
+@@ -9222,6 +9259,10 @@
+         chinese_projection["manifest"]["acceptance_profile"] = M2_EXTERNAL_PROFILE
+         chinese_projection.pop("n0_inventory_coverage_sha256")
+         chinese_projection.pop("seed_obligations")
++        # PROJECT receipt assignment follows the literary subject lock. Its ID
++        # cannot itself alter that subject; retain all claim content/status.
++        for claim in chinese_projection["chinese_origins"]:
++            claim.pop("evidence_receipt_id", None)
+         chinese_projection["external_screening"] = {
+             "input_census_sha256": external_screening["input_census_sha256"],
+             "screening_sha256": external_screening["screening_sha256"],
+@@ -9265,6 +9306,30 @@
+         ),
+     }
+     english_projection_sha256 = canonical_payload_sha256(english_projection)
++    if project_row_receipts:
++        # Resolve the existing PROJECT contract, without requiring a captured
++        # snapshot (capture occurs only after this validation succeeds).
++        project_report = {
++            "acceptance_profile": M2_EXTERNAL_PROFILE, "external_screening": external_screening,
++            "chinese_projection_sha256": chinese_projection_sha256, "item_count": len(item_owners),
++        }
++        document = m2_nomenclature_snapshot_document(project_report, critical_sha256)
++        resolved = resolve_accepted_receipt_scope(
++            receipts, stage="M2", scope_id="PROJECT", subject_sha256=governed_subject_sha256(document),
++        )
++        errors.extend(f"M2 current PROJECT row linkage: {message}" for message in resolved["errors"])
++        if resolved["valid"]:
++            adjudication = receipts["by_id"][resolved["adjudication_receipt_id"]]
++            review = receipts["by_id"][adjudication["review_of_receipt_id"]]
++            producer = receipts["by_id"][review["review_of_receipt_id"]]
++            document.update(producer_receipt_id=producer["receipt_id"], review_receipt_id=review["receipt_id"],
++                            adjudication_receipt_id=adjudication["receipt_id"], dossier_path=producer["output_path"])
++            for prefix, field, receipt_id in project_row_receipts:
++                if receipt_id != document[field]:
++                    errors.append(f"{prefix}: row receipt is not the current accepted PROJECT {field}")
++            errors.extend(validate_m2_external_project_artifacts(project_report, receipts, document))
++        if errors:
++            chinese_complete = english_complete = False
+     return {
+         "valid": not errors,
+         **({"acceptance_profile": M2_EXTERNAL_PROFILE, "external_screening": external_screening,

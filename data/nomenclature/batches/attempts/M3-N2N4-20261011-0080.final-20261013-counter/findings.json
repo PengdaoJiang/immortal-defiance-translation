@@ -1,0 +1,726 @@
+{
+  "counter_reviewer_task_id": "01a13449-100f-77a1-9edf-04683f134dea",
+  "batch_id": "M3-N2N4-20261011-0080",
+  "producer_output_sha256": "8CE1A825687F30A12D67B23DB7477116E8903647340882B9642A72F960DEF0F4",
+  "findings": [
+    {
+      "finding_id": "C0080-01",
+      "item_id": "NOM-000951",
+      "title": "许芸的九条旧异人排除仍被当前M3继承",
+      "recommendation": "rework-required",
+      "main_rendering_retained": "Sun Yun",
+      "explanation": "当前M2 item.notes已明确1126的排行、三人、师命、阁楼和接续动作支持许芸／孙芸同人。当前REND-002175.derivatives却按锁定n/item-decisions及其whole_book_use_binding继承g/job-02全部排除；该链的FORM-000529说明和九条different-person-form仍把许芸视为另一弟子。没有0080当前after解除这九条判定。",
+      "translation_impact": "同一人物的许芸写形会被从当前孙芸命名用法中排除，且local_english_adaptation为空；这关系到实际身份和表层路由，不能由Sun Yun主名正确或owner笼统继承M2自动化解。",
+      "minimum_repair": "沿已接受M2同人边界，原P给出九个精确源位的当前M3指称／英文表层处置，并明确覆盖旧different-person-form；保孙芸处Sun Yun，许芸原字不改，不据本C静默把许芸全改Sun Yun或另造owner。",
+      "producer_file": "data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.final-20261013.producer.json",
+      "producer_sha256": "8CE1A825687F30A12D67B23DB7477116E8903647340882B9642A72F960DEF0F4",
+      "current_fields": [
+        {
+          "pointer": "/item_records/81/exact_current_projection/rendering_candidates/0/ecological_review",
+          "row_id": "REND-002175",
+          "value": "Pass: retain this item as a separate cast referent; local role recorded as: 人物姓名或汉式化名"
+        },
+        {
+          "pointer": "/item_records/81/exact_current_projection/promotion/owner_rows",
+          "value": [
+            {
+              "entity_id": "ENT-0432",
+              "zh_canonical": "孙芸",
+              "pinyin": "Sun Yun",
+              "category": "person",
+              "en_preferred": "Sun Yun",
+              "status": "approved",
+              "first_source_unit": "SU-001126",
+              "description": "Canonical M3 owner for NOM-000951; bounded to the accepted M2 person-name sense at SU-001126-P0020.",
+              "notes": ""
+            }
+          ]
+        },
+        {
+          "pointer": "/item_records/81/exact_current_projection/rendering_candidates/0/derivatives",
+          "value": "Only this item’s locked local_use_overrides, locked_short_form_decisions and whole_book_use_binding in build/cli-construction/m3-reviewed-representation-20261007-n/job-03/item-decisions.jsonl (SHA256 53F5ED65DA6BCFA8D7851CF03729618A5D5BA942E4C52A661AD78F7B0660B13A), with n/job-03 use-delta and coverage precedence; keep its disclosure_boundary and pronunciation limits. No global string substitution or new owner is licensed."
+        }
+      ],
+      "source_anchors": [
+        "SU-001126-P0009",
+        "SU-001126-P0010",
+        "SU-001126-P0014",
+        "SU-001126-P0016",
+        "SU-001126-P0017",
+        "SU-001126-P0020",
+        "SU-001219-P0021",
+        "SU-001219-P0022",
+        "SU-001219-P0023",
+        "SU-001219-P0024"
+      ],
+      "protected_history": "Do not edit the frozen P/C/A, Chinese M2 item/NAME fields, or baseline. State the narrow effective M3 successor explicitly; retain all unrelated choices and use limits.",
+      "requested_A_action": "Adjudicate this concrete conflict and, if sustained, return only the identified current M3 carrier/use scope to the same P. This C does not install or accept a correction.",
+      "handoff_pointer": "/81/effective_sources/complete_selection_source_record (decoded JSON): /current_registered_forms/0/notes and /whole_book_use_binding",
+      "affected_exact_use_rows": [
+        {
+          "path": "build/cli-construction/m3-han-uses-continue-20261006-g/job-02/use-map.jsonl",
+          "sha256": "104A8F0E1C53E5CA2384F48DD65CD33532757E6F0B930931DE2AAE0B1F9862D3",
+          "line_1_based": 10438,
+          "record": {
+            "schema": "m3-han-n4-use-map-row-v1",
+            "candidate_id": "USE-D640237D59EA00DE5BEFC566",
+            "item_id": "NOM-000951",
+            "item_surface_zh": "孙芸",
+            "n3_candidate": "Sun Yun",
+            "n3_proposal_status": "proposal for package P; unaccepted",
+            "source_kind": "critical-paragraph",
+            "source_unit_id": "SU-001126",
+            "anchor": "SU-001126-P0009",
+            "span_0_based": [
+              32,
+              34
+            ],
+            "surface": "许芸",
+            "surface_roles": [
+              {
+                "role": "registered-form",
+                "form_id": "FORM-000529",
+                "relation_type": "other"
+              }
+            ],
+            "source_unit_ordinal": 1126,
+            "source_unit_title_zh": "归元宗",
+            "volume_title_zh": "云海之巅",
+            "reading_state": "new-body-paragraph-read",
+            "disposition": "different-person-form",
+            "local_referent_item_id": null,
+            "local_english_adaptation": null,
+            "use_family": "sun-yun-vs-xu-yun",
+            "decision_rule": "FORM-000529",
+            "rationale": "许芸 is a different disciple; the action and location distinguish her from 孙芸."
+          }
+        },
+        {
+          "path": "build/cli-construction/m3-han-uses-continue-20261006-g/job-02/use-map.jsonl",
+          "sha256": "104A8F0E1C53E5CA2384F48DD65CD33532757E6F0B930931DE2AAE0B1F9862D3",
+          "line_1_based": 10439,
+          "record": {
+            "schema": "m3-han-n4-use-map-row-v1",
+            "candidate_id": "USE-C94B688C2BFB01DFE35C2BA3",
+            "item_id": "NOM-000951",
+            "item_surface_zh": "孙芸",
+            "n3_candidate": "Sun Yun",
+            "n3_proposal_status": "proposal for package P; unaccepted",
+            "source_kind": "critical-paragraph",
+            "source_unit_id": "SU-001126",
+            "anchor": "SU-001126-P0010",
+            "span_0_based": [
+              3,
+              5
+            ],
+            "surface": "许芸",
+            "surface_roles": [
+              {
+                "role": "registered-form",
+                "form_id": "FORM-000529",
+                "relation_type": "other"
+              }
+            ],
+            "source_unit_ordinal": 1126,
+            "source_unit_title_zh": "归元宗",
+            "volume_title_zh": "云海之巅",
+            "reading_state": "new-body-paragraph-read",
+            "disposition": "different-person-form",
+            "local_referent_item_id": null,
+            "local_english_adaptation": null,
+            "use_family": "sun-yun-vs-xu-yun",
+            "decision_rule": "FORM-000529",
+            "rationale": "许芸 is a different disciple; the action and location distinguish her from 孙芸."
+          }
+        },
+        {
+          "path": "build/cli-construction/m3-han-uses-continue-20261006-g/job-02/use-map.jsonl",
+          "sha256": "104A8F0E1C53E5CA2384F48DD65CD33532757E6F0B930931DE2AAE0B1F9862D3",
+          "line_1_based": 10441,
+          "record": {
+            "schema": "m3-han-n4-use-map-row-v1",
+            "candidate_id": "USE-7649B97B211611ED59511230",
+            "item_id": "NOM-000951",
+            "item_surface_zh": "孙芸",
+            "n3_candidate": "Sun Yun",
+            "n3_proposal_status": "proposal for package P; unaccepted",
+            "source_kind": "critical-paragraph",
+            "source_unit_id": "SU-001126",
+            "anchor": "SU-001126-P0014",
+            "span_0_based": [
+              24,
+              26
+            ],
+            "surface": "许芸",
+            "surface_roles": [
+              {
+                "role": "registered-form",
+                "form_id": "FORM-000529",
+                "relation_type": "other"
+              }
+            ],
+            "source_unit_ordinal": 1126,
+            "source_unit_title_zh": "归元宗",
+            "volume_title_zh": "云海之巅",
+            "reading_state": "new-body-paragraph-read",
+            "disposition": "different-person-form",
+            "local_referent_item_id": null,
+            "local_english_adaptation": null,
+            "use_family": "sun-yun-vs-xu-yun",
+            "decision_rule": "FORM-000529",
+            "rationale": "许芸 is a different disciple; the action and location distinguish her from 孙芸."
+          }
+        },
+        {
+          "path": "build/cli-construction/m3-han-uses-continue-20261006-g/job-02/use-map.jsonl",
+          "sha256": "104A8F0E1C53E5CA2384F48DD65CD33532757E6F0B930931DE2AAE0B1F9862D3",
+          "line_1_based": 10444,
+          "record": {
+            "schema": "m3-han-n4-use-map-row-v1",
+            "candidate_id": "USE-8864A3D9A69724A919011045",
+            "item_id": "NOM-000951",
+            "item_surface_zh": "孙芸",
+            "n3_candidate": "Sun Yun",
+            "n3_proposal_status": "proposal for package P; unaccepted",
+            "source_kind": "critical-paragraph",
+            "source_unit_id": "SU-001126",
+            "anchor": "SU-001126-P0016",
+            "span_0_based": [
+              2,
+              4
+            ],
+            "surface": "许芸",
+            "surface_roles": [
+              {
+                "role": "registered-form",
+                "form_id": "FORM-000529",
+                "relation_type": "other"
+              }
+            ],
+            "source_unit_ordinal": 1126,
+            "source_unit_title_zh": "归元宗",
+            "volume_title_zh": "云海之巅",
+            "reading_state": "new-body-paragraph-read",
+            "disposition": "different-person-form",
+            "local_referent_item_id": null,
+            "local_english_adaptation": null,
+            "use_family": "sun-yun-vs-xu-yun",
+            "decision_rule": "FORM-000529",
+            "rationale": "许芸 is a different disciple; the action and location distinguish her from 孙芸."
+          }
+        },
+        {
+          "path": "build/cli-construction/m3-han-uses-continue-20261006-g/job-02/use-map.jsonl",
+          "sha256": "104A8F0E1C53E5CA2384F48DD65CD33532757E6F0B930931DE2AAE0B1F9862D3",
+          "line_1_based": 10446,
+          "record": {
+            "schema": "m3-han-n4-use-map-row-v1",
+            "candidate_id": "USE-567A1AF95DAC1A311E1D43B0",
+            "item_id": "NOM-000951",
+            "item_surface_zh": "孙芸",
+            "n3_candidate": "Sun Yun",
+            "n3_proposal_status": "proposal for package P; unaccepted",
+            "source_kind": "critical-paragraph",
+            "source_unit_id": "SU-001126",
+            "anchor": "SU-001126-P0017",
+            "span_0_based": [
+              5,
+              7
+            ],
+            "surface": "许芸",
+            "surface_roles": [
+              {
+                "role": "registered-form",
+                "form_id": "FORM-000529",
+                "relation_type": "other"
+              }
+            ],
+            "source_unit_ordinal": 1126,
+            "source_unit_title_zh": "归元宗",
+            "volume_title_zh": "云海之巅",
+            "reading_state": "new-body-paragraph-read",
+            "disposition": "different-person-form",
+            "local_referent_item_id": null,
+            "local_english_adaptation": null,
+            "use_family": "sun-yun-vs-xu-yun",
+            "decision_rule": "FORM-000529",
+            "rationale": "许芸 is a different disciple; the action and location distinguish her from 孙芸."
+          }
+        },
+        {
+          "path": "build/cli-construction/m3-han-uses-continue-20261006-g/job-02/use-map.jsonl",
+          "sha256": "104A8F0E1C53E5CA2384F48DD65CD33532757E6F0B930931DE2AAE0B1F9862D3",
+          "line_1_based": 11013,
+          "record": {
+            "schema": "m3-han-n4-use-map-row-v1",
+            "candidate_id": "USE-5B40C25EA30126D6BD2FD022",
+            "item_id": "NOM-000951",
+            "item_surface_zh": "孙芸",
+            "n3_candidate": "Sun Yun",
+            "n3_proposal_status": "proposal for package P; unaccepted",
+            "source_kind": "critical-paragraph",
+            "source_unit_id": "SU-001219",
+            "anchor": "SU-001219-P0021",
+            "span_0_based": [
+              45,
+              47
+            ],
+            "surface": "许芸",
+            "surface_roles": [
+              {
+                "role": "registered-form",
+                "form_id": "FORM-000529",
+                "relation_type": "other"
+              }
+            ],
+            "source_unit_ordinal": 1219,
+            "source_unit_title_zh": "风动",
+            "volume_title_zh": "云海之巅",
+            "reading_state": "new-body-paragraph-read",
+            "disposition": "different-person-form",
+            "local_referent_item_id": null,
+            "local_english_adaptation": null,
+            "use_family": "sun-yun-vs-xu-yun",
+            "decision_rule": "FORM-000529",
+            "rationale": "许芸 is a different disciple; the action and location distinguish her from 孙芸."
+          }
+        },
+        {
+          "path": "build/cli-construction/m3-han-uses-continue-20261006-g/job-02/use-map.jsonl",
+          "sha256": "104A8F0E1C53E5CA2384F48DD65CD33532757E6F0B930931DE2AAE0B1F9862D3",
+          "line_1_based": 11015,
+          "record": {
+            "schema": "m3-han-n4-use-map-row-v1",
+            "candidate_id": "USE-4CD3EA6F15372D54C63F02D9",
+            "item_id": "NOM-000951",
+            "item_surface_zh": "孙芸",
+            "n3_candidate": "Sun Yun",
+            "n3_proposal_status": "proposal for package P; unaccepted",
+            "source_kind": "critical-paragraph",
+            "source_unit_id": "SU-001219",
+            "anchor": "SU-001219-P0022",
+            "span_0_based": [
+              43,
+              45
+            ],
+            "surface": "许芸",
+            "surface_roles": [
+              {
+                "role": "registered-form",
+                "form_id": "FORM-000529",
+                "relation_type": "other"
+              }
+            ],
+            "source_unit_ordinal": 1219,
+            "source_unit_title_zh": "风动",
+            "volume_title_zh": "云海之巅",
+            "reading_state": "new-body-paragraph-read",
+            "disposition": "different-person-form",
+            "local_referent_item_id": null,
+            "local_english_adaptation": null,
+            "use_family": "sun-yun-vs-xu-yun",
+            "decision_rule": "FORM-000529",
+            "rationale": "许芸 is a different disciple; the action and location distinguish her from 孙芸."
+          }
+        },
+        {
+          "path": "build/cli-construction/m3-han-uses-continue-20261006-g/job-02/use-map.jsonl",
+          "sha256": "104A8F0E1C53E5CA2384F48DD65CD33532757E6F0B930931DE2AAE0B1F9862D3",
+          "line_1_based": 11016,
+          "record": {
+            "schema": "m3-han-n4-use-map-row-v1",
+            "candidate_id": "USE-6D032626FA8F3E200716AE54",
+            "item_id": "NOM-000951",
+            "item_surface_zh": "孙芸",
+            "n3_candidate": "Sun Yun",
+            "n3_proposal_status": "proposal for package P; unaccepted",
+            "source_kind": "critical-paragraph",
+            "source_unit_id": "SU-001219",
+            "anchor": "SU-001219-P0023",
+            "span_0_based": [
+              7,
+              9
+            ],
+            "surface": "许芸",
+            "surface_roles": [
+              {
+                "role": "registered-form",
+                "form_id": "FORM-000529",
+                "relation_type": "other"
+              }
+            ],
+            "source_unit_ordinal": 1219,
+            "source_unit_title_zh": "风动",
+            "volume_title_zh": "云海之巅",
+            "reading_state": "new-body-paragraph-read",
+            "disposition": "different-person-form",
+            "local_referent_item_id": null,
+            "local_english_adaptation": null,
+            "use_family": "sun-yun-vs-xu-yun",
+            "decision_rule": "FORM-000529",
+            "rationale": "许芸 is a different disciple; the action and location distinguish her from 孙芸."
+          }
+        },
+        {
+          "path": "build/cli-construction/m3-han-uses-continue-20261006-g/job-02/use-map.jsonl",
+          "sha256": "104A8F0E1C53E5CA2384F48DD65CD33532757E6F0B930931DE2AAE0B1F9862D3",
+          "line_1_based": 11018,
+          "record": {
+            "schema": "m3-han-n4-use-map-row-v1",
+            "candidate_id": "USE-099288773415F699D106D83D",
+            "item_id": "NOM-000951",
+            "item_surface_zh": "孙芸",
+            "n3_candidate": "Sun Yun",
+            "n3_proposal_status": "proposal for package P; unaccepted",
+            "source_kind": "critical-paragraph",
+            "source_unit_id": "SU-001219",
+            "anchor": "SU-001219-P0024",
+            "span_0_based": [
+              22,
+              24
+            ],
+            "surface": "许芸",
+            "surface_roles": [
+              {
+                "role": "registered-form",
+                "form_id": "FORM-000529",
+                "relation_type": "other"
+              }
+            ],
+            "source_unit_ordinal": 1219,
+            "source_unit_title_zh": "风动",
+            "volume_title_zh": "云海之巅",
+            "reading_state": "new-body-paragraph-read",
+            "disposition": "different-person-form",
+            "local_referent_item_id": null,
+            "local_english_adaptation": null,
+            "use_family": "sun-yun-vs-xu-yun",
+            "decision_rule": "FORM-000529",
+            "rationale": "许芸 is a different disciple; the action and location distinguish her from 孙芸."
+          }
+        }
+      ],
+      "M2_context_not_edit_request": {
+        "pointer": "/item_records/81/exact_current_projection/item/notes",
+        "value": "本书义：吕烟菲门下弟子孙芸，负责安置曾牛等新人和照料药院；她一面忧虑师尊处境，一面追索曾见过的白发强者，使王林隐藏身份时始终带着被她察觉的微妙压力。吕烟菲一生只收三名女弟子：P0009称二弟子为许芸，P0014至P0016写她受命收下三名新人并退出房门，P0020随即由孙芸从同一阁楼走出、带走恰好三人。排行、人数、师命、地点与动作全部连续，两种写形不支持拆成两人。；构形：[孙（姓）]＋[芸（单字名）]。；义界：芸香草木、其他孙姓人物、吕烟菲以及同在药院的三名新人均须分开。；不确定性：高：姓名、师徒关系、职责与观察行动反复明确；更细家世未披露。；证据锚：SU-001126-P0020。"
+      },
+      "source_texts": [
+        {
+          "paragraph_id": "SU-001126-P0009",
+          "zh_critical": "　　吕烟菲一生只收了三个弟子，这三个弟子均都是女性，尤其以二弟子许芸修为最高，半只脚迈入了阴虚之境。"
+        },
+        {
+          "paragraph_id": "SU-001126-P0010",
+          "zh_critical": "　　这许芸相貌虽说没有其师美丽，但也极为秀气，性格更是温和。"
+        },
+        {
+          "paragraph_id": "SU-001126-P0014",
+          "zh_critical": "　　“师尊，还有三人……他们的年纪有些大了……”许芸在一旁轻声道。"
+        },
+        {
+          "paragraph_id": "SU-001126-P0016",
+          "zh_critical": "　　许芸犹豫了一下，看了一眼吕烟菲手中的紫色玉简，张开口想要说些什么，但最终，还是幽叹一声，恭敬的走出房门。"
+        },
+        {
+          "paragraph_id": "SU-001126-P0017",
+          "zh_critical": "　　一直到许芸离去，吕烟菲眼中煞气一闪，使得她整个人看起来如同一个玉罗刹，她捏住玉简，眼中屈辱之色被煞气完全取代。"
+        },
+        {
+          "paragraph_id": "SU-001126-P0020",
+          "zh_critical": "　　孙芸带着忧虑的心事，从阁楼内走出，看了三人一眼，尤其是在看向那蓝衫青年时，皱了下眉头。"
+        },
+        {
+          "paragraph_id": "SU-001219-P0021",
+          "zh_critical": "　　“师尊，主宗已经开启了传送阵，师叔让我请您过去……我们……我们要走了。”在吕烟菲身后，许芸踏着轻风而来，望着自己的师尊，她沉默片刻，轻声道。"
+        },
+        {
+          "paragraph_id": "SU-001219-P0022",
+          "zh_critical": "　　一声幽叹，吕烟菲目光从天空收回，脸上的惆怅消失，取而代之的则是一片坚毅之色，她望着许芸，柔声道：“此行之后，你我便不再是师徒，你天资很好，想必在任何一个分宗，也会很快成为核心弟子……”"
+        },
+        {
+          "paragraph_id": "SU-001219-P0023",
+          "zh_critical": "　　“师尊！”许芸眼中流下泪水，正要开口。"
+        },
+        {
+          "paragraph_id": "SU-001219-P0024",
+          "zh_critical": "　　“不必多说，我意已决！”吕烟菲深深地看了许芸一眼，走下山峰。"
+        }
+      ],
+      "paragraph_table": {
+        "path": "build/manifests/paragraphs.jsonl",
+        "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204"
+      }
+    },
+    {
+      "finding_id": "C0080-02",
+      "item_id": "NOM-001847",
+      "title": "当前生态／披露说明把孟驼子称号说成后出",
+      "recommendation": "rework-required",
+      "main_rendering_retained": "Meng Qingfan",
+      "explanation": "REND-004132.ecological_review仍把孟驼子写为“同人后出尊称表层”，锁定source P的disclosure_boundary复述“后出称号”。但152P52已先以孟驼子出场，186P44才由云妃述孟庆凡；current_registered_forms/FORM-000203和当前ENT-0880也明言称号较早。",
+      "translation_impact": "该不一致是称名时间和声源边界：不应以错误“后出”规则压掉152的称号，也不能在186云妃本名发言中擅添称号。当前owner较早说明正确，但不明确解除当前REND相反约束。",
+      "minimum_repair": "只对当前M3生态／称号时间约束作同P窄后继，明确152较早称号、186本名及云妃实际措辞；保Meng Qingfan与孟驼子同人，保源位语气，不改M2历史中文或重选称号译法。",
+      "producer_file": "data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.final-20261013.producer.json",
+      "producer_sha256": "8CE1A825687F30A12D67B23DB7477116E8903647340882B9642A72F960DEF0F4",
+      "current_fields": [
+        {
+          "pointer": "/item_records/148/exact_current_projection/rendering_candidates/0/ecological_review",
+          "row_id": "REND-004132",
+          "value": "Pass: retain this item as a separate cast referent; local role recorded as: 限于二百年前与端木极、六欲魔君、古帝同赴碎星乱的毒魔宫宫主；孟驼子是同人后出尊称表层，其他孟氏人物排除。"
+        },
+        {
+          "pointer": "/item_records/148/exact_current_projection/promotion/owner_rows",
+          "value": [
+            {
+              "entity_id": "ENT-0880",
+              "zh_canonical": "孟庆凡",
+              "pinyin": "Meng Qingfan",
+              "category": "person",
+              "en_preferred": "Meng Qingfan",
+              "status": "approved",
+              "first_source_unit": "SU-000186",
+              "description": "毒魔宫宫主孟庆凡，与孟驼子同人；本名首锚与较早称号分列，不改旧披露。",
+              "notes": "M3 owner提升提案：NOM-001847；本名表层首锚SU-000186-P0044。既有概念，不新增小说对象；forms及局部称呼/披露限制随原锁定表示，不作全书字符串替换。"
+            }
+          ]
+        }
+      ],
+      "source_anchors": [
+        "SU-000152-P0052",
+        "SU-000186-P0044"
+      ],
+      "protected_history": "Do not edit the frozen P/C/A, Chinese M2 item/NAME fields, or baseline. State the narrow effective M3 successor explicitly; retain all unrelated choices and use limits.",
+      "requested_A_action": "Adjudicate this concrete conflict and, if sustained, return only the identified current M3 carrier/use scope to the same P. This C does not install or accept a correction.",
+      "M2_context_not_edit_request": {
+        "pointer": "/item_records/148/exact_current_projection/item/notes",
+        "value": "本书义：毒魔宫宫主孟驼子的本名；二百年前与端木极、六欲魔君、古帝进入碎星乱后失踪，实则卷入古神之地。；构形：[孟（姓）]＋[庆凡（名）]；义界：不是孟驼子之外的新宫主，王林的识别把本名与旧称连成同一人。称名范围：限于二百年前与端木极、六欲魔君、古帝同赴碎星乱的毒魔宫宫主；孟驼子是同人后出尊称表层，其他孟氏人物排除。披露边界：本锚可公开姓名、宫主身份与失踪传闻；后出称号只用于佐证姓界，不应写成云妃此刻已经使用的称谓。；不确定性：姓—名边界由中文呼名、自报、亲属或连续人物链确认；不据名字推演身世与命运。；证据锚：SU-000186-P0044。"
+      },
+      "source_texts": [
+        {
+          "paragraph_id": "SU-000152-P0052",
+          "zh_critical": "　　红衣男子再次点了点头，收回目光，对端木极缓缓说道：“就差孟驼子了，三百年前我听闻他得罪了四级修真国巨魔族，被其族内十大战魔追杀，也不知死了没有。”"
+        },
+        {
+          "paragraph_id": "SU-000186-P0044",
+          "zh_critical": "　　云妃眼露惊色，她也想起了三百年前的那个传说，此时抿着红唇，在一旁说道：“前辈，晚辈对此事略有所知，二百年前，毒魔宫宫主孟庆凡、七梅之地城主端木极、玄天宗宗主六欲魔君，还有天魔洞的化神老怪古帝，他四人相约来到这碎星乱，同时失踪。"
+        }
+      ],
+      "paragraph_table": {
+        "path": "build/manifests/paragraphs.jsonl",
+        "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204"
+      }
+    },
+    {
+      "finding_id": "C0080-03",
+      "item_id": "NOM-002266",
+      "title": "唐言枫的当前生态说明错认发话人为女子",
+      "recommendation": "rework-required",
+      "main_rendering_retained": "Tang Yanfeng",
+      "explanation": "REND-004171.ecological_review写“与发话女子相识且被其否定志向”。722P26—29是申公虎与中年修士唐言枫对话：唐先讥讽，申公虎称唐言枫并以燕雀／雕鹗自陈志向差别。当前M2与ENT-0919已正确锁申公虎。",
+      "translation_impact": "错误会把呼名声源和代词性别交给不存在的发话女子，并倒置此句自辩与讥讽关系，影响名字所指的对话绑定。",
+      "minimum_repair": "在当前M3生态／话语绑定中明确呼名者申公虎、受话者唐言枫，保双方实际讥讽和自辩；Tang Yanfeng及唐言云分人均继承。不要修写M2的NAME中文关系栏或旧AO字节。",
+      "producer_file": "data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.final-20261013.producer.json",
+      "producer_sha256": "8CE1A825687F30A12D67B23DB7477116E8903647340882B9642A72F960DEF0F4",
+      "current_fields": [
+        {
+          "pointer": "/item_records/187/exact_current_projection/rendering_candidates/0/ecological_review",
+          "row_id": "REND-004171",
+          "value": "Pass: retain this item as a separate cast referent; local role recorded as: 与发话女子相识且被其否定志向，属于唐家人物网络，和唐言云近名。"
+        },
+        {
+          "pointer": "/item_records/187/exact_current_projection/promotion/owner_rows",
+          "value": [
+            {
+              "entity_id": "ENT-0919",
+              "zh_canonical": "唐言枫",
+              "pinyin": "Tang Yanfeng",
+              "category": "person",
+              "en_preferred": "Tang Yanfeng",
+              "status": "approved",
+              "first_source_unit": "SU-000722",
+              "description": "申公虎当面呼名、仙界门前交锋的唐言枫；与唐言云分人。",
+              "notes": "M3 owner提升提案：NOM-002266；本名表层首锚SU-000722-P0028。既有概念，不新增小说对象；forms及局部称呼/披露限制随原锁定表示，不作全书字符串替换。"
+            }
+          ]
+        }
+      ],
+      "source_anchors": [
+        "SU-000722-P0026",
+        "SU-000722-P0027",
+        "SU-000722-P0028",
+        "SU-000722-P0029"
+      ],
+      "protected_history": "Do not edit the frozen P/C/A, Chinese M2 item/NAME fields, or baseline. State the narrow effective M3 successor explicitly; retain all unrelated choices and use limits.",
+      "requested_A_action": "Adjudicate this concrete conflict and, if sustained, return only the identified current M3 carrier/use scope to the same P. This C does not install or accept a correction.",
+      "M2_context_not_edit_request": {
+        "pointer": "/item_records/187/exact_current_projection/item/notes",
+        "value": "本书义：申公虎当面对中年修士呼叫唐言枫，叙述随后以唐言枫回指其讥讽行为；后章再次明确此人就是仙界门前那名唐言枫，全文五十余次复现。；构形：[唐（姓）]＋[言枫（名）]；义界：唐言云是近名族人，枫叶意象也不是姓名；二人需以言枫／言云末字分开。；不确定性：高：呼格直指人物，前句燕雀鸿鹄比喻明确双方认识。；证据锚：SU-000722-P0028。"
+      },
+      "source_texts": [
+        {
+          "paragraph_id": "SU-000722-P0026",
+          "zh_critical": "　　申公虎的旁边，同样坐着一个中年修士，此人身穿蓝衫，面色苍白，没有丝毫血色，但双眼内，却是有阴森的冰冷之色蕴含。"
+        },
+        {
+          "paragraph_id": "SU-000722-P0027",
+          "zh_critical": "　　“听闻一向狂傲的申公虎，居然也有了尊主，原本唐某还不信，可眼下一见，申公兄你道魂不全，看来这传音是真！可惜，可惜！”这中年修士语气阴阳怪调，缓缓说道。"
+        },
+        {
+          "paragraph_id": "SU-000722-P0028",
+          "zh_critical": "　　申公虎神色如常，冷冷的看了那中年修士一眼，平淡的说道：“燕雀岂知雕鹗志，肤贱难解鸿鹄心！唐言枫，你非我！”"
+        },
+        {
+          "paragraph_id": "SU-000722-P0029",
+          "zh_critical": "　　唐姓男子双眼寒芒一闪，阴沉的笑道：“唐某倒真想见识一下那雕鹗鸿鹄，到底有何志心！”"
+        }
+      ],
+      "paragraph_table": {
+        "path": "build/manifests/paragraphs.jsonl",
+        "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204"
+      }
+    },
+    {
+      "finding_id": "C0080-04",
+      "item_id": "NOM-003061",
+      "title": "宋英的当前生态说明多出一名同行女子",
+      "recommendation": "rework-required",
+      "main_rendering_retained": "Song Ying",
+      "explanation": "REND-004243.ecological_review称宋英“与两名女子同行并受其催促”。1812P1是一男两女的三人组（包含宋英），P4由另一女子点宋英名，P5宋英转去送果，余下一男一女离开。当前M2也排除同行未名男子与另一名女弟子。",
+      "translation_impact": "把“两名女子”算在宋英之外会多造女性同行人并误配催促声音；姓名Song Ying本身正确，与2417宋莹仍分立。",
+      "minimum_repair": "只更新当前M3生态／同行及声源说明：宋英的两名同伴是一男一女，点名催促者为另一女子；保送果、会合的当地动作和Song Ying主名，不向M2中文倒写。",
+      "producer_file": "data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.final-20261013.producer.json",
+      "producer_sha256": "8CE1A825687F30A12D67B23DB7477116E8903647340882B9642A72F960DEF0F4",
+      "current_fields": [
+        {
+          "pointer": "/item_records/259/exact_current_projection/rendering_candidates/0/ecological_review",
+          "row_id": "REND-004243",
+          "value": "Pass: retain this item as a separate cast referent; local role recorded as: 宋英是向炎栾老祖送物的女弟子之一，与两名女子同行并受其催促。"
+        },
+        {
+          "pointer": "/item_records/259/exact_current_projection/promotion/owner_rows",
+          "value": [
+            {
+              "entity_id": "ENT-0991",
+              "zh_canonical": "宋英",
+              "pinyin": "Song Ying",
+              "category": "person",
+              "en_preferred": "Song Ying",
+              "status": "approved",
+              "first_source_unit": "SU-001812",
+              "description": "向炎栾老祖送果的女弟子宋英；与早期落月宗宋莹分人。",
+              "notes": "M3 owner提升提案：NOM-003061；本名表层首锚SU-001812-P0004。既有概念，不新增小说对象；forms及局部称呼/披露限制随原锁定表示，不作全书字符串替换。"
+            }
+          ]
+        }
+      ],
+      "source_anchors": [
+        "SU-001812-P0001",
+        "SU-001812-P0004",
+        "SU-001812-P0005"
+      ],
+      "protected_history": "Do not edit the frozen P/C/A, Chinese M2 item/NAME fields, or baseline. State the narrow effective M3 successor explicitly; retain all unrelated choices and use limits.",
+      "requested_A_action": "Adjudicate this concrete conflict and, if sustained, return only the identified current M3 carrier/use scope to the same P. This C does not install or accept a correction.",
+      "M2_context_not_edit_request": {
+        "pointer": "/item_records/259/exact_current_projection/item/notes",
+        "value": "本书义：同伴当面呼宋英，叙述随后数次以此名锁定独自送果的女弟子，说话人和行动承接无歧义。；构形：[宋（姓）]＋[英（名）]；义界：排除同行未名男子、另一名女弟子及普通英字用法。；不确定性：高：同行女子当面点名并安排会合，宋英的行动紧接；人物链直接。；证据锚：SU-001812-P0004。"
+      },
+      "source_texts": [
+        {
+          "paragraph_id": "SU-001812-P0001",
+          "zh_critical": "　　那男子神色有了慌乱，连忙低声称是，与那两个女子化作长虹，向着赤红山峰飞去。"
+        },
+        {
+          "paragraph_id": "SU-001812-P0004",
+          "zh_critical": "　　“我们要速度快一些，炎栾老祖这里送完，还需要去其他的主峰，耽搁不得，宋英，我们去前面等你，你送完后跟上来。”那之前说话的女子声音传来之际，她旁边另外一个女子，点头称是。"
+        },
+        {
+          "paragraph_id": "SU-001812-P0005",
+          "zh_critical": "　　三人分散开来，那叫做宋英的女子直奔赤红山峰，另外一女与王林栖息所在的那男子，则改变方向，绕开了赤红山峰，去了远处。"
+        }
+      ],
+      "paragraph_table": {
+        "path": "build/manifests/paragraphs.jsonl",
+        "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204"
+      }
+    },
+    {
+      "finding_id": "C0080-05",
+      "item_id": "NOM-003272",
+      "title": "施洛刑的当前生态说明把独行和无宗门当作常设事实",
+      "recommendation": "rework-required",
+      "main_rendering_retained": "Shi Luoxing",
+      "explanation": "REND-004253.ecological_review写“独行受伤修士…未见宗门归属”。1136P40起四名弟子出现，P47十九弟子仅余四人，P48山谷五人，P50说明华清宗大弟子；当前M2和ENT-1001已有华清宗归属。首锚P39的局部视野不能扩成全条不知宗门。",
+      "translation_impact": "该现行关系规则会遗漏师徒在场并妨碍随后已经披露的归属称名；修复应保信息在源位出现，不把P50归属强塞回P39。",
+      "minimum_repair": "只给当前M3生态／关系约束作窄后继，保1136中先见人后见弟子及说明宗门的原顺序，解除泛称独行／未见宗门；Shi Luoxing、交易条件和与毒婆子分人不变，不重做人物履历。",
+      "producer_file": "data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.final-20261013.producer.json",
+      "producer_sha256": "8CE1A825687F30A12D67B23DB7477116E8903647340882B9642A72F960DEF0F4",
+      "current_fields": [
+        {
+          "pointer": "/item_records/269/exact_current_projection/rendering_candidates/0/ecological_review",
+          "row_id": "REND-004253",
+          "value": "Pass: retain this item as a separate cast referent; local role recorded as: 独行受伤修士，与王林因解脱和物品交换短暂结成交易关系；未见宗门归属。"
+        },
+        {
+          "pointer": "/item_records/269/exact_current_projection/promotion/owner_rows",
+          "value": [
+            {
+              "entity_id": "ENT-1001",
+              "zh_canonical": "施洛刑",
+              "pinyin": "Shi Luoxing",
+              "category": "person",
+              "en_preferred": "Shi Luoxing",
+              "status": "approved",
+              "first_source_unit": "SU-001136",
+              "description": "中毒受困、与王林交涉的华清宗弟子施洛刑；不并毒婆子。",
+              "notes": "M3 owner提升提案：NOM-003272；本名表层首锚SU-001136-P0039。既有概念，不新增小说对象；forms及局部称呼/披露限制随原锁定表示，不作全书字符串替换。"
+            }
+          ]
+        }
+      ],
+      "source_anchors": [
+        "SU-001136-P0039",
+        "SU-001136-P0040",
+        "SU-001136-P0041",
+        "SU-001136-P0047",
+        "SU-001136-P0048",
+        "SU-001136-P0050"
+      ],
+      "protected_history": "Do not edit the frozen P/C/A, Chinese M2 item/NAME fields, or baseline. State the narrow effective M3 successor explicitly; retain all unrelated choices and use limits.",
+      "requested_A_action": "Adjudicate this concrete conflict and, if sustained, return only the identified current M3 carrier/use scope to the same P. This C does not install or accept a correction.",
+      "M2_context_not_edit_request": {
+        "pointer": "/item_records/269/exact_current_projection/item/notes",
+        "value": "本书义：施洛刑是六阶华清宗大弟子，奉宗门之命率十九弟子秘密取得兽骨丹方和玉简，中毒受困后试图以交宝诱使王林接近。；构形：[施（汉语姓氏）]＋[洛刑（双字名）]；义界：施姓自称“施某”只能确认姓氏，刑罚与洛水字义都不是身份；不与毒婆子混同。；不确定性：高：旁白先直称姓名，随后本人以施某自称，伤势、交易和死亡情节连续。；证据锚：SU-001136-P0039。"
+      },
+      "source_texts": [
+        {
+          "paragraph_id": "SU-001136-P0039",
+          "zh_critical": "　　施洛刑闭目盘膝坐在一处幽暗的山谷内，面色苍白，嘴角还有血迹未干。一头黑发撒乱，样子很是狼狈。"
+        },
+        {
+          "paragraph_id": "SU-001136-P0040",
+          "zh_critical": "　　四周如鬼哭一般的呜咽之声时近时远，缭绕不断，更有阵阵砰砰之声夹杂在内，不多时，四个踉跄的身影从前方走回，临近施洛刑三丈时其中一人喷出一口鲜血。"
+        },
+        {
+          "paragraph_id": "SU-001136-P0041",
+          "zh_critical": "　　“师尊，老三战死，我们……闯不出去……”这四人均都是青年，一身白衫上满是血迹。"
+        },
+        {
+          "paragraph_id": "SU-001136-P0047",
+          "zh_critical": "　　“施道友，你十九个弟子只剩下四人，何苦继续害了这些弟子的性命，若你现在交出那样东西，老婆子立刻离开。”"
+        },
+        {
+          "paragraph_id": "SU-001136-P0048",
+          "zh_critical": "　　阴沉的声音回荡山谷，清晰的传入山谷内五人的耳中，那四个青年修士面色惨白，沉默中看向师尊。"
+        },
+        {
+          "paragraph_id": "SU-001136-P0050",
+          "zh_critical": "　　施洛刑面部抽动，缓缓地睁开双目，露出精光。只是脸上却带着苦涩，他身为六阶华清宗的大弟子，修为达到了净涅后期，这一次根据线索，带着其弟子秘密潜入三阶星域内寻找一样物品。"
+        }
+      ],
+      "paragraph_table": {
+        "path": "build/manifests/paragraphs.jsonl",
+        "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204"
+      }
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "schema": "tp3-cli-mechanical-ingestion-v1",
+  "intake_task_id": "01a0ff08-ec18-7272-ae67-46fbf8683f12",
+  "batch": "B031",
+  "source_job_path": ".\\build\\translation-preparation\\tp3-cli-mechanical-b020-b024-b030-b031-20261003\\job-03",
+  "source_job_relative": "build/translation-preparation/tp3-cli-mechanical-b020-b024-b030-b031-20261003/job-03",
+  "intake_role": "Mechanical intake only; no literary rereview, new candidates, blind-read claim, or independent review.",
+  "identity": {
+    "thread_started_event_count": 1,
+    "actual_thread_started_ids": [
+      "01a0feea-f7b3-7d00-89ff-298f2dded9fe"
+    ],
+    "producer_task_id": "01a0feea-f7b3-7d00-89ff-298f2dded9fe",
+    "host_request_task_id": "01a0feea-f7b3-7d00-89ff-298f2dded9fe",
+    "request_task_id_matches_thread_started": true,
+    "terminal_event_types": [
+      "turn.completed"
+    ],
+    "terminal_event_count": 1
+  },
+  "request": {
+    "path": "job-03/request.json",
+    "sha256": "7013C74D285CAED05FE62FD080D2300416353A96260EEB05E811B46FC78AD9E8",
+    "status": "completed",
+    "exit_code": 0,
+    "started_at": "2026-10-03T07:20:06.660861+08:00",
+    "finished_at": "2026-10-03T07:46:48.28921+08:00",
+    "requested_model": "gpt-6-luna",
+    "requested_effort": "max",
+    "server_model_independently_verified": false
+  },
+  "production_artifacts": {
+    "markdown_path": "job-03/production.md",
+    "markdown_sha256": "074C1970CFBA985E0740F298FA6EEE07823FB5FFA5B78DCB2EF7B7C2C4C73F75",
+    "declared_markdown_sha256": "074C1970CFBA985E0740F298FA6EEE07823FB5FFA5B78DCB2EF7B7C2C4C73F75",
+    "markdown_hash_matches": true,
+    "metadata_path": "job-03/production.json",
+    "metadata_sha256": "B55A6733E8F7CC9607479562E8D2817475B3D4CA51C823CC6294134D627357D4",
+    "report_path_as_recorded": ".\\build\\translation-preparation\\tp3-cli-mechanical-b020-b024-b030-b031-20261003\\job-03\\production.md",
+    "stdout_path": "job-03/stdout.jsonl",
+    "stdout_sha256": "445346994944693C97B5F56301ACA7F7AED7D34B269E884EE12F169828F1F7AD"
+  },
+  "source_scope": {
+    "scope_path": ".\\data\\research\\translation-preparation\\tp3-source-scope-v3.json",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+    "ordinal_start": 961,
+    "ordinal_end": 992,
+    "source_units": 32,
+    "paragraphs": 1833,
+    "body_characters": 103059,
+    "first_anchor": "SU-000961-P0001",
+    "last_anchor": "SU-000992-P0059"
+  },
+  "source_input_checks": {
+    "production_declared_inputs": [
+      {
+        "role": "Chinese source snapshot",
+        "path": "[historical staging path omitted]",
+        "declared_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "actual_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "matches": true
+      },
+      {
+        "role": "project Chinese critical text used by reader",
+        "path": ".\\build\\zh-critical.txt",
+        "declared_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "actual_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "matches": true
+      },
+      {
+        "role": "scope",
+        "path": ".\\data\\research\\translation-preparation\\tp3-source-scope-v3.json",
+        "declared_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+        "actual_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+        "matches": true
+      },
+      {
+        "role": "reader",
+        "path": ".\\scripts\\research\\translation-preparation\\source_read.py",
+        "declared_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+        "actual_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+        "matches": true
+      },
+      {
+        "role": "TP3 reading instructions",
+        "path": ".\\docs\\research\\translation-preparation\\tp3-reading-instructions-v3.md",
+        "declared_sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+        "actual_sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+        "matches": true
+      },
+      {
+        "role": "TP3 criteria",
+        "path": ".\\docs\\research\\translation-preparation\\criteria-v3.md",
+        "declared_sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+        "actual_sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+        "matches": true
+      },
+      {
+        "role": "normal resource entrypoints",
+        "path": ".\\docs\\research\\translation-preparation\\v3-normal-resource-entrypoints.md",
+        "declared_sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+        "actual_sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+        "matches": true
+      },
+      {
+        "role": "execution adjustment",
+        "path": ".\\docs\\research\\translation-preparation\\execution-adjustment-20261003.md",
+        "declared_sha256": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4",
+        "actual_sha256": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4",
+        "matches": true
+      },
+      {
+        "role": "project AGENTS",
+        "path": ".\\AGENTS.md",
+        "declared_sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+        "actual_sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+        "matches": true
+      }
+    ],
+    "all_declared_inputs_match": true,
+    "independently_checked_hashes": [
+      {
+        "role": "source_snapshot",
+        "path": "[historical staging path omitted]",
+        "expected_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "actual_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "matches": true
+      },
+      {
+        "role": "source_registry",
+        "path": "[historical staging path omitted]",
+        "expected_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+        "actual_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+        "matches": true
+      },
+      {
+        "role": "source_scope",
+        "path": ".\\data\\research\\translation-preparation\\tp3-source-scope-v3.json",
+        "expected_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+        "actual_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+        "matches": true
+      },
+      {
+        "role": "source_reader",
+        "path": ".\\scripts\\research\\translation-preparation\\source_read.py",
+        "expected_sha256": null,
+        "actual_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+        "matches": null
+      },
+      {
+        "role": "project_critical_text",
+        "path": ".\\build\\zh-critical.txt",
+        "expected_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "actual_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "matches": true
+      }
+    ]
+  },
+  "fixed_range_coverage_audit": {
+    "audit_path": "b031-initial-coverage-audit.json",
+    "audit_sha256": "0B1A652474531BA69C9A0E0C1B5AB11046FA17DB8905C5141E42E65153B3A32D",
+    "audit_helper_sha256": "FFF4540444E5818A32628330EB5C782F6CEBADBF4A99DC3BFF0E80F6A0E2BF38",
+    "exact_complete_display": true,
+    "expected_paragraphs": 1833,
+    "displayed_unique_paragraphs": 1833,
+    "expected_body_characters": 103059,
+    "displayed_characters": 103059,
+    "missing_or_partial_count": 0,
+    "reader_display_truncation_marker_count": 0,
+    "initial_window_record_count": 17,
+    "initial_window_paragraph_total": 1833,
+    "initial_window_character_total": 103059,
+    "initial_window_incomplete_count": 0,
+    "display_repeated_occurrences": 20,
+    "all_fixed_range_paragraphs_displayed_including_unselected": true
+  },
+  "public_runtime": {
+    "total_command_execution_events": 80,
+    "source_read_window_invocations": 20,
+    "source_read_paragraph_invocations": 31,
+    "source_read_query_invocations": 14,
+    "source_read_help_invocations": 1,
+    "source_read_prepare_invocations": 0,
+    "command_execution_failures": 0,
+    "item_failed_events": 0,
+    "turn_failure_or_error_events": 0,
+    "all_command_events_exit_zero": true,
+    "audit_reader_evidence_entries": 51,
+    "audit_unmatched_out_of_scope_paragraph_reads": 11,
+    "audit_unmatched_out_of_scope_window_reads": 3,
+    "audit_pattern_false_positive_item_ids": []
+  },
+  "additional_reading": {
+    "source_read_extra_windows": 3,
+    "source_read_extra_paragraphs": 31,
+    "source_read_queries": 14,
+    "actual_extra_invocation_total": 48,
+    "reference_count": 24,
+    "exceeded_reference_count": true
+  },
+  "query_handling": {
+    "production_query_recovery_record_count": 0,
+    "public_query_invocation_count": 14,
+    "public_aggregated_output_machine_visible_truncation_marker_count": 0,
+    "production_record_note": "No query truncation recovery is declared in production.json; query output remains separate from exact fixed-range coverage and is not used as evidence of absence.",
+    "queries_used_for_fixed_range_coverage_or_absence": false
+  },
+  "candidates": {
+    "production_json_candidate_count": 7,
+    "production_json_candidate_ids_count": 7,
+    "report_candidate_heading_count": 7,
+    "report_candidate_heading_ids": [
+      "B031-C01",
+      "B031-C02",
+      "B031-C03",
+      "B031-C04",
+      "B031-C05",
+      "B031-C06",
+      "B031-C07"
+    ],
+    "candidate_id_sets_match_report": true,
+    "status": "Bounded TP3 candidate preselection only; no independent review, approval, or formal acceptance.",
+    "formal_acceptance": false,
+    "literary_review_by_intake_task_performed": false
+  },
+  "timing_note": {
+    "production_recorded_started_at": null,
+    "production_start_note": "No verified start timestamp was retained from the first thread.started identity event; not inferred.",
+    "host_request_started_at": "2026-10-03T07:20:06.660861+08:00",
+    "these_timestamps_not_conflated": true
+  },
+  "exceptions": [
+    "The fixed 17-window initial-read totals match the complete 32-unit B031 scope. Three additional --window calls and eleven --paragraph calls have no exact paragraph match inside the fixed B031 range and are excluded from fixed-range coverage.",
+    "source_read.py --help was invoked once; --prepare was not invoked.",
+    "The production record has no verified started_at; the host request has a separate started_at value, which is preserved separately and not substituted into production metadata.",
+    "No formal acceptance or literary review is implied."
+  ],
+  "recommended_raw_to_canonical_mapping": {
+    "source_markdown": "job-03/production.md",
+    "canonical_markdown": "docs/research/translation-preparation/tp3-b031-production.md",
+    "source_metadata": "job-03/production.json",
+    "canonical_metadata": "build/translation-preparation/tp3-v3/b031-production.json",
+    "copy_by_main_task_only": true,
+    "canonical_files_written_by_intake": false
+  }
+}

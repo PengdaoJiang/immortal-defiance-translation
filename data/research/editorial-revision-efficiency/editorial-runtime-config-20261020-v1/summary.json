@@ -1,0 +1,68 @@
+{
+  "kind": "two-turn-runtime-configuration-probe",
+  "status": "completed",
+  "date": "2026-10-20",
+  "model_calls": 2,
+  "retries": 0,
+  "literary_calls": 0,
+  "formal_acceptance": false,
+  "project_defaults_changed": false,
+  "latency_goal_tested": false,
+  "cli_version": "codex-cli 0.163.0-alpha.10.2",
+  "cli_executable_sha256": "F6DBF48CB70F62649C645F26C87DC9BF84CC36986202DFAD8E12FB5B8CA70312",
+  "instructions": {
+    "path": "build/editorial-runtime-config-20261020-v1/instructions.txt",
+    "sha256": "97942E1178ED26FCA3B12B8D393B2F17A9F03E4857D82ABB9D8319CF8C2235CD"
+  },
+  "requested_profile": {
+    "model": "gpt-6-astra",
+    "effort": "xhigh",
+    "service_tier": "default"
+  },
+  "task_id": "01a15564-0bc0-7e31-8010-e48ca9a3097a",
+  "turns": [
+    {
+      "phase": "initial",
+      "turn_id": "01a15564-0f64-71b3-a3e1-86027e92e862",
+      "prompt": "Configuration-only probe, initial turn. Reply exactly OK.",
+      "profile_argument_position": "exec-level",
+      "observed_turn_context": {
+        "model": "gpt-6-astra",
+        "effort": "xhigh",
+        "collaboration_mode_reasoning_effort": "xhigh"
+      },
+      "duration_ms": 3532,
+      "time_to_first_token_ms": 3461,
+      "output_path": "build/editorial-runtime-config-20261020-v1/initial.txt",
+      "output_sha256": "565339BC4D33D72817B583024112EB7F5CDF3E5EEF0252D6EC1B9C9A94E12BB3",
+      "reported_session_cumulative_tokens": {"input_tokens": 11067, "output_tokens": 5}
+    },
+    {
+      "phase": "resume",
+      "turn_id": "01a15564-533a-7981-b7c4-eb7c7cd1f75b",
+      "prompt": "Configuration-only probe, resumed turn. Reply exactly OK.",
+      "profile_argument_position": "after-resume-and-exact-session-id",
+      "observed_turn_context": {
+        "model": "gpt-6-astra",
+        "effort": "xhigh",
+        "collaboration_mode_reasoning_effort": "xhigh"
+      },
+      "duration_ms": 3843,
+      "time_to_first_token_ms": 3779,
+      "output_path": "build/editorial-runtime-config-20261020-v1/resume.txt",
+      "output_sha256": "565339BC4D33D72817B583024112EB7F5CDF3E5EEF0252D6EC1B9C9A94E12BB3",
+      "reported_session_cumulative_tokens": {"input_tokens": 23083, "output_tokens": 10}
+    }
+  ],
+  "observed_warnings": [
+    "PowerShell shell snapshot unsupported",
+    "openai-api-key-local-confirmation MCP startup program not found"
+  ],
+  "limits": [
+    "Only the two exact recorded turn contexts were checked; this does not guarantee future turns retain their requested settings.",
+    "Service tier is the requested CLI value, not independently verified server execution metadata.",
+    "These OK replies test configuration propagation, not literary quality or the 30/60-second goal.",
+    "Recorded turn duration and time to first token are not isolated server queue or inference timings.",
+    "No previous literary experiment, accepted artifact, or default project configuration was modified."
+  ]
+}

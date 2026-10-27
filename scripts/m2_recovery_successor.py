@@ -14,8 +14,12 @@ import hashlib
 import io
 import json
 import re
-from pathlib import Path
 from typing import Any
+
+try:
+    from scripts.project_paths import Path
+except ModuleNotFoundError:
+    from project_paths import Path
 
 
 def restore_registry_bytes(raw: bytes, transition: dict[str, Any]) -> bytes:
@@ -772,6 +776,142 @@ def validate_legacy_asset_successor(p: Any, candidate_path: Path, receipts: dict
             "receipt_input_rewritten": False, "transitions": transitions}
 
 
+
+
+def verify_declared_milestones_inheritance(p: Any, expected_sha256: str, actual_sha256: str) -> None:
+    """Verify this one already adjudicated gate lock, not the live M0 foundation.
+
+    Mutable workflow instructions are not an additional M2 prerequisite. The
+    caller still verifies every declared source/project/use/alignment lock and
+    the accepted current M2. These are finite subject-domain originals, not an
+    old-path resolver, a new acceptance proof, or a historical-tree replay.
+    """
+    root = Path(p.ROOT).resolve(strict=True)
+    before = "FD9C9CB137A8590340A192563B64119822061D1B2EB43384938D7B0F5B328E02"
+    after = "431772D89BB829A2677E6D07E2D11908C0DDEAA4568310F73B30C05B96FA4C72"
+    if expected_sha256 != before or actual_sha256 != after:
+        raise p.PipelineError("Declared milestone lock is not the exact accepted successor")
+    watched = {}
+    def read(name, digest=None, *, first_line=False):
+        if not isinstance(name, str) or not name.startswith(("data/", "docs/")):
+            raise p.PipelineError("Milestone inheritance requires a direct subject-domain original")
+        try:
+            from scripts.editorial_delta import _inside, _relative
+        except ModuleNotFoundError:
+            from editorial_delta import _inside, _relative
+        path = _inside(root, _relative(name))
+        signature = lambda value: (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+        initial = signature(path.stat())
+        if first_line:
+            with path.open("rb") as handle:
+                raw = handle.readline()
+        else:
+            raw = path.read_bytes()
+        final = signature(path.stat())
+        if initial != final or watched.setdefault(path, final) != final:
+            raise p.PipelineError("Milestone inheritance evidence changed during read")
+        if digest is not None and _legacy_sha256(raw) != digest:
+            raise p.PipelineError("Milestone inheritance exact original changed: " + name)
+        return raw
+    def document(name, digest):
+        return json.loads(read(name, digest))
+    operational = document("data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json",
+                           p.M0_OPERATIONAL_COMPATIBILITY_SHA256)
+    recovery = document(p.M2_RECOVERY_ROUTE_SUCCESSOR_PATH.relative_to(p.ROOT).as_posix(),
+                        p.M2_RECOVERY_ROUTE_SUCCESSOR_SHA256)
+    registry_raw = read(p.TASK_RECEIPTS_PATH.relative_to(p.ROOT).as_posix())
+    receipts = p._pipeline_governance.validate_selected_task_receipts(
+        recovery["m0_authority"]["receipt_ids"], p.TASK_RECEIPTS_PATH, workspace_root=p.ROOT)
+    if receipts.get("registry_sha256") != _legacy_sha256(registry_raw):
+        raise p.PipelineError("Milestone inherited M0 receipt registry changed during read")
+    _validate_inherited_m0_receipts(p, receipts)
+    for receipt_id in recovery["m0_authority"]["receipt_ids"]:
+        receipt = receipts["by_id"][receipt_id]
+        read(receipt["output_path"], receipt["output_sha256"])
+    external = document(LEGACY_ASSET_PREDECESSOR["path"], LEGACY_ASSET_PREDECESSOR["sha256"])
+    if (external["predecessor"] != {"path": "data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json",
+                                    "sha256": p.M0_OPERATIONAL_COMPATIBILITY_SHA256}
+            or external["before_milestones"]["sha256"] != before
+            or operational["foundation"]["current_payload"]["milestone_contract_sha256"] != before):
+        raise p.PipelineError("Declared milestone predecessor attribution changed")
+    read(external["before_milestones"]["path"], before)
+    policy = document(external["policy_predecessor"]["path"], external["policy_predecessor"]["sha256"])
+    def technical_pair(proof, *, producer_readable=None):
+        evidence = proof["technical_evidence"]
+        if len(evidence) != 2 or evidence[0]["task_id"] == evidence[1]["task_id"]:
+            raise p.PipelineError("Milestone predecessor technical identities are not independent")
+        subject = _legacy_canonical_sha256({key: value for key, value in proof.items()
+                                            if key not in {"technical_evidence", "notes"}})
+        artifacts = []
+        for number, entry in enumerate(evidence):
+            if not p._pipeline_governance.is_canonical_codex_task_id(entry["task_id"]):
+                raise p.PipelineError("Milestone predecessor technical task identity is invalid")
+            ref = entry["artifact"]
+            artifact = document(ref["path"], ref["sha256"])
+            if artifact["task_id"] != entry["task_id"] or artifact["subject_sha256"] != subject:
+                raise p.PipelineError("Milestone predecessor technical subject/identity changed")
+            readable = artifact["readable_evidence"]
+            read(producer_readable if number == 0 and producer_readable else readable["path"], readable["sha256"])
+            artifacts.append(artifact)
+        if (artifacts[1]["producer_output_sha256"] != evidence[0]["artifact"]["sha256"]
+                or artifacts[1]["disposition"] != "verified-technical-only"):
+            raise p.PipelineError("Milestone predecessor technical review edge changed")
+    technical_pair(policy)
+    technical_pair(external, producer_readable="data/nomenclature/discovery/attempts/m2-external-project-20261004/"
+                   "original-evidence/bounded-review-technical/original-results/technical-39AD07D4C99F.md")
+    legacy = document("data/governance/incidents/M0-M2-LEGACY-ASSETS-COMPATIBILITY-20261004.json",
+                      "2D632F3B3AECED562E16214B0519ED969B76738C9778E5338B852DE49DB3E1E7")
+    if (legacy["predecessor"] != LEGACY_ASSET_PREDECESSOR or legacy["new_literary_acceptance"] is not False
+            or legacy["previous_current_payload_sha256"] != _legacy_canonical_sha256(external["current_payload"])):
+        raise p.PipelineError("Milestone legacy-assets subject predecessor changed")
+    original_area = "data/editorial/history/legacy-assets-20261004/core-compat/original-evidence/"
+    read(original_area + "handoff-B023B8387A74.md", LEGACY_ASSET_PRODUCER["sha256"])
+    candidate = document(original_area + "compatibility-candidate-0BC550B5FA9E.json", LEGACY_ASSET_CANDIDATE["sha256"])
+    evidence = legacy["technical_evidence"]
+    review = document(original_area + "technical-review-D657488B48A4.json", evidence[1]["artifact"]["sha256"])
+    read(original_area + "counter-review-64E9D9F02771.md", review["readable_evidence"]["sha256"])
+    subject = _legacy_canonical_sha256({key: value for key, value in legacy.items() if key not in {"technical_evidence", "notes"}})
+    if (evidence[0] != {"task_id": LEGACY_ASSET_PRODUCER_ID, "artifact": LEGACY_ASSET_PRODUCER}
+            or evidence[0]["task_id"] == evidence[1]["task_id"] or review["task_id"] != evidence[1]["task_id"]
+            or review["subject_sha256"] != subject or review["producer_output_sha256"] != LEGACY_ASSET_PRODUCER["sha256"]
+            or review["producer_candidate"] != LEGACY_ASSET_CANDIDATE or review["disposition"] != "verified-technical-only"
+            or review["new_literary_acceptance"] is not False
+            or _legacy_canonical_sha256({key: value for key, value in candidate.items() if key not in {"technical_evidence", "notes"}}) != subject):
+        raise p.PipelineError("Milestone legacy-assets accepted technical P/C differs")
+    for ref in legacy["source_authority"]:
+        read(ref["path"], ref["sha256"])
+    read("data/governance/incidents/legacy-assets-core-compat-20261004.adjudication.md",
+         "999FB258C80B1087235B84869CD1E06B927036924CCCEF485DA36AA196949C86")
+    list_area = "data/nomenclature/discovery/attempts/m2-external-project-20261004/original-evidence/"
+    read(list_area + "four-retained-and-m3-list/original-results/handoff-BC56E5038EEE.md",
+         "BC56E5038EEE9FEA076F0BC5EDFCD7FD10547E90D2F8B9009229FDABD6BC72F0")
+    read(list_area + "four-retained-and-m3-list/code-snapshots/milestones-CF2062D35D46.diff",
+         "CF2062D35D46D2B964A2D32FD0FD96ECD3B159F9ADE95ECBCA6FC15C98434608")
+    read(list_area + "two-finite-technical-counter/original-results/technical-review-C4B035EC0C73.md",
+         "C4B035EC0C73F5E55A7ACBF0C32ADF042E48A102D4D92D53EEA4BF9FB54B6C97")
+    read(list_area + "two-finite-technical-counter/original-results/counter-review-CF7B5A719F56.md",
+         "CF7B5A719F56DC6D93CD10A6A66F1166E829328C81705F1471396108FE1BCC3E")
+    read("data/governance/incidents/legacy-m3-list-20261004.adjudication.md",
+         "2C9543BD473AFDFA25872DAF49B8C96492BE146777282544B4950F54E274BDDD")
+    for scope, task in (("resume-m2-four-retained-and-m3-list-20261004-i", "01a1052f-6829-7372-8b01-6fa93db337a8"),
+                        ("resume-m2-two-finite-technical-counter-20261004-j", "01a10554-e400-7440-8bca-b92be55b6848")):
+        raw_area = "data/nomenclature/discovery/attempts/" + scope + "/raw-calls/job-02/"
+        event = json.loads(read(raw_area + "stdout.jsonl", first_line=True))
+        if event.get("type") != "thread.started" or event.get("thread_id") != task:
+            raise p.PipelineError("Milestone technical P/C actual task identity changed")
+        if scope.startswith("resume-m2-four"):
+            request = json.loads(read(raw_area + "request.json"))
+            if request.get("status") != "completed" or request.get("exit_code") != 0 or request.get("task_id") != task:
+                raise p.PipelineError("Milestone technical producer did not complete")
+    milestone = next(row for row in legacy["file_transitions"] if row["path"] == "data/editorial/milestones.json")
+    if (milestone["before_sha256"] != external["current_payload"]["milestone_contract_sha256"]
+            or milestone["after_sha256"] != "02FB84EECA8E66A5D1DF557BFDB89D310086F77E5E2379C27BDA66E79CD54B1E"):
+        raise p.PipelineError("Milestone adjudicated transition attribution changed")
+    read("data/editorial/milestones.json", after)
+    for path, signature in watched.items():
+        current = path.stat()
+        if signature != (current.st_dev, current.st_ino, current.st_size, current.st_mtime_ns, current.st_ctime_ns):
+            raise p.PipelineError("Milestone inheritance evidence changed before completion")
 
 
 def m0_external_route_compatibility(p: Any, audit: dict[str, Any] | None,

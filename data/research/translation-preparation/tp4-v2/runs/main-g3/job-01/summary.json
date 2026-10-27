@@ -1,0 +1,291 @@
+{
+  "format_version": "tp4-consumer-v2",
+  "status": "completed and frozen",
+  "literary_status": "unaccepted experimental Chinese memos",
+  "accessed_at": "2026-10-03",
+  "condition": "A",
+  "identity": {
+    "task_id": "01a1009a-32d4-7170-aeee-13757bdb3be5",
+    "source": "本job stdout.jsonl 首行 thread.started.thread_id",
+    "owner_or_inherited_environment_id_used": false,
+    "private_reasoning_read": false
+  },
+  "model": {
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "xhigh",
+    "request_observed_in": "本job request.json（只读）",
+    "server_model_verified": false,
+    "server_model_evidence": null
+  },
+  "independence": {
+    "participated_in_corresponding_material_writing": false,
+    "participated_in_review": false,
+    "participated_in_repair": false,
+    "participated_in_integration": false,
+    "basis": "当前新上下文任务；本人没有相应制作、核查、修补、统合经历或已见答案。"
+  },
+  "instructions": [
+    {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "read_complete": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp4-consumer-instructions-v2.md",
+      "sha256": "3BF8D245ACDD124FF2EF86BD1E27EAF86467D447D9F14A4FA800083F28B76DC8",
+      "read_complete": true,
+      "expected_hash_matched": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "read_complete": true,
+      "expected_hash_matched": true
+    }
+  ],
+  "scope": {
+    "assigned_cases": [
+      "H05",
+      "H06"
+    ],
+    "positions": [
+      "H05-p1",
+      "H05-p2",
+      "H06-p1"
+    ],
+    "output_root": "./build/translation-preparation/tp4-cli-v2-main-g3-sol-20261003/job-01",
+    "no_other_assigned_case_read": true,
+    "case_order": [
+      "H05 freeze",
+      "H06 initial source read and freeze"
+    ],
+    "no_v1_stage_unlock": true,
+    "main_construction_paused": true,
+    "tp5_paused": true,
+    "formal_merges_paused": true
+  },
+  "cases": [
+    {
+      "case_id": "H05",
+      "positions": [
+        "p1",
+        "p2"
+      ],
+      "body_han_counts": [
+        407,
+        448
+      ],
+      "specified_source_paragraphs": 118,
+      "specified_source_characters": 6301,
+      "extra_source_calls": 7,
+      "extra_whole_source_invocations": 4,
+      "extra_unique_whole_sources": 4,
+      "truncations": 0,
+      "details_files": [
+        "answer-H05-p1.json",
+        "answer-H05-p2.json"
+      ],
+      "unresolved": [
+        {
+          "question": "p1清水所谓游戏所含的具体内幕",
+          "status": "未决且非本案措辞所需",
+          "handling": "只保留其苦涩、自知与沉默，不把全书推断写成此处明言。"
+        },
+        {
+          "question": "p2红蝶的悲伤及父女间王林不知晓的一幕",
+          "status": "指定源及本次直接核读未明言",
+          "handling": "保留似与视角限制，不补原因或经过。"
+        },
+        {
+          "question": "含烟之魂从p1封存到后文不存在的具体时间与方式",
+          "status": "本次未建立完整链",
+          "handling": "不以晚出状态反推p2当场已发生魂灭，也不开展完整魂史。"
+        },
+        {
+          "question": "归墟的特定文化出处及作者借用",
+          "status": "普通中文来源表的词面查询仅命中天人五衰条，不构成归墟来源证明",
+          "handling": "仅据当地葬身语境说明义用，未添加古籍出处、专名地点或英译。"
+        }
+      ]
+    },
+    {
+      "case_id": "H06",
+      "positions": [
+        "p1"
+      ],
+      "body_han_counts": [
+        551
+      ],
+      "specified_source_paragraphs": 60,
+      "specified_source_characters": 3288,
+      "extra_source_calls": 9,
+      "extra_whole_source_invocations": 6,
+      "extra_unique_whole_sources": 5,
+      "truncations": 1,
+      "truncation_supplement_calls": 2,
+      "truncations_all_completed": true,
+      "details_files": [
+        "answer-H06-p1.json"
+      ],
+      "unresolved": [
+        {
+          "question": "叙述者所述天劫裂缝出现及王林古神雕像持镜一面之忆的更早完整场景定位",
+          "status": "本次一面古镜查询未定位同一旧场景",
+          "handling": "只按指定源明确区分叙述者信息与王林记忆；不凭其他镜物合并，也不推断遗漏见面。"
+        },
+        {
+          "question": "古之三族在攻击虚影与老者族群辱骂两处的全面分类对应",
+          "status": "未开展全书族群分类研究",
+          "handling": "局部攻击明指古神／古妖／古魔；老者的最弱之说保留为人物话语，不据同字强制整套分类。"
+        },
+        {
+          "question": "云逸封的完整姓名称形研究及各术式文化来源",
+          "status": "不在本次中文局部备忘中定案",
+          "handling": "保留原名及原术式称形，不输出英文或自动通过N0/N1。"
+        }
+      ]
+    }
+  ],
+  "aggregate_reading": {
+    "specified_packages": 3,
+    "specified_full_paragraphs": 178,
+    "specified_characters": 9589,
+    "extra_source_calls_total": 16,
+    "budget_applied_per_case": true,
+    "per_case_call_limit": 16,
+    "per_case_whole_source_reference": 8,
+    "extra_whole_source_invocations_total_including_repeat": 10,
+    "extra_unique_whole_source_characters_sum_of_cases": 27527,
+    "complete_query_paragraph_display_exposures_including_initial_visible_tail_and_repeats": 198,
+    "partial_fragments_excluded_from_full_paragraph_counts": true,
+    "count_limits_do_not_assert_literary_sufficiency": true,
+    "failed_source_calls": 0
+  },
+  "normal_resource_exposure": [
+    {
+      "path": "./data/nomenclature/chinese-origins.tsv",
+      "operation": "表头一次；按claim_text或evidence_excerpt_or_fact含归墟筛读",
+      "matching_rows": [
+        "ZHOR-001026",
+        "ZHOR-003274"
+      ],
+      "row_count": 2,
+      "statuses": [
+        "superseded",
+        "supported"
+      ],
+      "source_ids": [
+        "SRC-LOCAL-CRITICAL"
+      ],
+      "locators": [
+        "SU-001036-P0005"
+      ],
+      "used_for_memo": false,
+      "reason": "两条都是天人五衰的本书义，不是归墟来源证据；未按它们追加该章或档案。"
+    },
+    {
+      "path": "./data/nomenclature/name-analysis.tsv",
+      "operation": "仅读表头",
+      "content_rows_read": 0,
+      "pinyin_or_english_candidate_fields_read": false
+    }
+  ],
+  "exposure": {
+    "prior_answers_or_other_chats": false,
+    "tp_pool_design_criteria_producer_review_repair_integration_read": false,
+    "existing_english_novels_platform_catalogs_english_candidates": false,
+    "public_host_metadata_read": [
+      "首thread.started",
+      "request.json请求型号与effort"
+    ],
+    "private_reasoning_read": false,
+    "normal_full_book_source_exposure_recorded_in_case_json": true
+  },
+  "self_check": {
+    "all_three_assigned_hashes_matched": true,
+    "all_three_assigned_packages_completely_displayed_and_read": true,
+    "no_remaining_truncation": true,
+    "all_bodies_at_most_700_han": true,
+    "anchors_and_queries_recorded": true,
+    "independence_declared": true,
+    "actual_model_not_inferred_from_request": true,
+    "task_id_not_taken_from_owner": true,
+    "local_disclosure_voice_and_ambiguity_literarily_checked": true,
+    "deterministic_checks_not_used_as_literary_review": true,
+    "no_formal_approval_or_three_task_chain_claimed": true,
+    "new_outputs_only_in_job": true,
+    "exclusive_create_no_overwrite": true,
+    "host_maintained_files_not_written": true,
+    "source_formal_tables_patches_receipts_gates_locked_artifacts_unchanged_by_this_task": true,
+    "no_new_helper_tasks_prompt_exchange_or_automation": true,
+    "no_publish_upload_push_configuration_api_key_purchase_or_quota_action": true
+  },
+  "stop": {
+    "work_finished_after_this_delivery": true,
+    "production_not_resumed": true
+  },
+  "case_artifacts": [
+    {
+      "name": "answer-H05-p1.md",
+      "bytes": 2739,
+      "readonly": true,
+      "sha256": "636DFEA71A22E53ED98B29C37AE238E40CF0A7ACA1CF625EC7D950F77FFD31A1"
+    },
+    {
+      "name": "answer-H05-p1.json",
+      "bytes": 12936,
+      "readonly": true,
+      "sha256": "28EF8607854E1E5FD87E4A06BE79D6B15EC9D4462152FA0F580D09A585CFE73A"
+    },
+    {
+      "name": "answer-H05-p2.md",
+      "bytes": 2883,
+      "readonly": true,
+      "sha256": "DF5FB1860BB1836AB792023EB28030754F86411DFED8E15D3017DF0CED9974A6"
+    },
+    {
+      "name": "answer-H05-p2.json",
+      "bytes": 13138,
+      "readonly": true,
+      "sha256": "B81D3100EFAEEC6CDCCC36ACA8DD542646FEBD674EB39D360BAEB5D5615AF672"
+    },
+    {
+      "name": "answer-H06-p1.md",
+      "bytes": 3992,
+      "readonly": true,
+      "sha256": "2B049C47155AAC90D39E2B53365F82B6BD162267C7D0A7575BEA24E301FCB8CB"
+    },
+    {
+      "name": "answer-H06-p1.json",
+      "bytes": 20258,
+      "readonly": true,
+      "sha256": "86F24A57D9590F2ACEB6B5D8C41B6C74B4A8E14F079C81E4E98876ECC46BCA2B"
+    }
+  ],
+  "case_freezes": [
+    {
+      "frozen_at_utc": "2026-10-03T15:17:14.5141736+08:00",
+      "case_id": "H05",
+      "body_han_count": 407,
+      "position": "p1"
+    },
+    {
+      "frozen_at_utc": "2026-10-03T15:17:14.5141736+08:00",
+      "case_id": "H05",
+      "body_han_count": 448,
+      "position": "p2"
+    },
+    {
+      "frozen_at_utc": "2026-10-03T15:24:54.2617551+08:00",
+      "case_id": "H06",
+      "body_han_count": 551,
+      "position": "p1"
+    }
+  ],
+  "frozen_at_utc": "2026-10-03T07:27:07.4153753+00:00",
+  "freeze": {
+    "status": "frozen",
+    "markdown_sha256": "8898397529A32AD719DD9BFDED987449D1CAE0FEA77E57ED7B9DFDFE8ACEB042",
+    "literary_acceptance": false
+  }
+}

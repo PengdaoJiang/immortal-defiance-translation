@@ -1,0 +1,2405 @@
+{
+  "schema_version": "discovery-bounded-literary-rework-v1",
+  "producer_task_id": "/root/r1_v06_rework_producer",
+  "context_policy": "full-context",
+  "date": "2026-09-19",
+  "batch_ids": [
+    "M2-N1-0043",
+    "M2-N1-0044"
+  ],
+  "status": "proposed",
+  "apply_now": false,
+  "scope": {
+    "complete_minimal_n1_replacements": [
+      "NOM-000859",
+      "NOM-000860",
+      "NOM-000863",
+      "NOM-000864"
+    ],
+    "package_fields_only": {
+      "NOM-000857": "upstream_or_no_source",
+      "NOM-000858": "search_scope"
+    },
+    "not_reopened": [
+      "NOM-000861",
+      "NOM-000862"
+    ],
+    "no_retirement_or_owner_merge": true
+  },
+  "hash_contract": "C(x)=SHA256 UTF-8 canonical JSON ensure_ascii=False, sort_keys=True, separators=(',',':'), no trailing newline; uppercase. Raw line hashes exclude CR/LF. payload_sha256 covers exactly /payload. changed_fields are exact old/new comparisons through original_key and complete revised record.",
+  "input_manifest": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 4198,
+      "sha256": "1C8D9751F271246599209BAAAA296D7B91587C703DC548882500949A85947DA4"
+    },
+    {
+      "path": "docs/editorial/codex-governance.md",
+      "bytes": 8907,
+      "sha256": "6C95D5EFD5368E1D7A50548F227FA3E40F84B26B9975CACFACD7565CB44D9242"
+    },
+    {
+      "path": "docs/workflow/route-revision-20260919.md",
+      "bytes": 10960,
+      "sha256": "3F74A9FA42EA9517182B0B7467465B0404CBCF0E9C08AA5A73F1F07C732139F5"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-next-eight-857-864.adjudication.md",
+      "bytes": 12309,
+      "sha256": "5EEE02B14FF171A25C0B48BEF552C8D46AE5090AE52EA188FFEE6F1230011318"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-next-eight-857-864.counter-review.md",
+      "bytes": 50252,
+      "sha256": "CDD19D86C4B106258AB164F4D7BA38A6DE80F5F336254CA36204DA089EEA0372"
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+      "bytes": 3891292,
+      "sha256": "E64BF1F2423844B1D038F3DC4167D4D2675EEDB7DC5A0E44C4478BA118DF1E98"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/batches/M2-N1-0043.m2-repair-20260828.producer.json",
+      "bytes": 29937,
+      "sha256": "B92B8845004379827CC59896D119077C064E2619851FC012A1E654F7E54CEC5A"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/batches/M2-N1-0044.m2-repair-20260828.producer.json",
+      "bytes": 31027,
+      "sha256": "E27E2C5DEC0A368BE1A5D4E0159ED47B49F2ECE4A4611048BBDF0AAF5F6361D4"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "bytes": 80834594,
+      "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "bytes": 1370066,
+      "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+    },
+    {
+      "path": "仙逆.txt",
+      "bytes": 20375366,
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": "data/editorial/patches.json",
+      "bytes": 142020,
+      "sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+    },
+    {
+      "path": "data/research/sources.tsv",
+      "bytes": 39929,
+      "sha256": "E546C05DE99EA08F48C4BF4BAA974474D565754E0E9A4E2A577AF5DCAB41CE66"
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "bytes": 1705292,
+      "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F"
+    },
+    {
+      "path": "data/nomenclature/forms.tsv",
+      "bytes": 61453,
+      "sha256": "F3B0E4C186266D3DD126D66B13389C687141492FA9C7358EFB5DEACB00BB75EC"
+    },
+    {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "bytes": 2646755,
+      "sha256": "1C91EB38DD0B87D1913ADAC2D7B5EE3579BF0D680CCC1EF7390D361C188676A2"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "bytes": 2261200,
+      "sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "bytes": 126633,
+      "sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "bytes": 5308184,
+      "sha256": "A90018740A2E475041C18C6D2AC60E1844398900F3E587443DF4CF5829EA9000"
+    }
+  ],
+  "original_records": {
+    "ledger:NOM-000857": {
+      "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+      "line": 846,
+      "raw_line_bytes": 1262,
+      "raw_line_sha256": "06FB28B0F9B0680B77329D550C9F9F2FAFAEA16E7284F64DB18D029DED5E922D",
+      "record_sha256": "FED6D1EFF80030663ACAB0A01B8CBE90466BF8C64C3D4F26F935DF6C38CFC4B7",
+      "record": {
+        "item_id": "NOM-000857",
+        "batch_id": "M2-N1-0043",
+        "zh_form": "真阳",
+        "kind": "cultural-concept",
+        "context_anchor": "SU-000953-P0010",
+        "anchor_excerpt": "一直到我踏入修仙之路，回首前尘，才知道，那红霞名为真阳，而我出生的时间，若是推算，则是极阳之日！",
+        "morphology": "[真]＋[阳]。",
+        "morphology_rationale": "说话人回首身世才知出生时红霞名为真阳，又把那天定为极阳之日；‘真’区别红霞的特殊阳象，‘阳’由日时和天象共同解释。",
+        "novel_sense": "叙述者回望出生异象时，把当日笼罩天地的红霞称为“真阳”，并以自己生于极阳之日相连；另处“真阳之火”也写正午灵气的灼烈阳性。这里是极阳火力与红霞异象的名称，不是人物或星体名。",
+        "counterexamples": "不把真阳当人物、星体或修士境界，也不把所有阳光都归入本项；它限极阳之日的红霞异象及同一阳性火力语境。",
+        "uncertainty_confidence": "出生日红霞、极阳关联与正午真阳之火的灼烈性质为高置信；两处“真阳”是否属于完全相同的体系化概念、其宇宙机制如何，叙述未作定义。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    "ledger:NOM-000858": {
+      "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+      "line": 847,
+      "raw_line_bytes": 1094,
+      "raw_line_sha256": "765E62EAB5EFF3BA2607BE02B1C8FD9B2A82C114EE2951170122D83F8E061D6E",
+      "record_sha256": "BC7AE3D38BA0E142C2E9565F64C076BA75E2E4D01AF947BFB9A72414BFA42DB7",
+      "record": {
+        "item_id": "NOM-000858",
+        "batch_id": "M2-N1-0043",
+        "zh_form": "大罗",
+        "kind": "place",
+        "context_anchor": "SU-000955-P0029",
+        "anchor_excerpt": "此时此刻，距离天运星有些距离，但仍然属于天运星势力范围之处，有一个名为大罗的修真星！",
+        "morphology": "“大罗”（修真星专名整体）。",
+        "morphology_rationale": "正文只明称该星‘名为大罗’，没有内部构形证据。",
+        "novel_sense": "大罗是天运星势力范围内一颗修真星的专名，星上只有凌天候所建的大罗剑宗；“大罗剑宗”“大罗派”中的同形片段属于宗派全称，不能反过来把这颗星缩成宗派。",
+        "counterexamples": "不把大罗星缩成大罗剑宗，也不把宗名中的“大罗”每次都回指星体；本项是天运星势力范围内、由大罗剑宗独占的一颗修真星。",
+        "uncertainty_confidence": "星体身份、宗门唯一性及凌天候创建关系为高置信；星名与宗名谁先谁后、是否另有文化典故没有直接说明。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    "ledger:NOM-000859": {
+      "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+      "line": 848,
+      "raw_line_bytes": 1063,
+      "raw_line_sha256": "2856B61C4CB26B4625FF23FDB10609B818A4D92596A8B41DCF262B47D5120655",
+      "record_sha256": "7ECB215A2B2F57CE4623A4FBE2061C33A318B329E1EFFD93D8164F9748863A47",
+      "record": {
+        "item_id": "NOM-000859",
+        "batch_id": "M2-N1-0043",
+        "zh_form": "天逆阴阳",
+        "kind": "poetic-compound",
+        "context_anchor": "SU-000959#heading",
+        "anchor_excerpt": "第973章 天逆阴阳",
+        "morphology": "[天逆]＋[阴阳]。",
+        "morphology_rationale": "两个完整设定根并置构成题名；当前不将其虚构为已证施术句法。",
+        "novel_sense": "“天逆阴阳”只作为章题概括天逆珠由五行圆满转入补全阴阳的变化：天逆吸收一丝极阳，太阳印记转动，阳的一半圆满，并使王林找到破开天运子算局的契机。正文没有同名术法或器物。",
+        "counterexamples": "不把“天逆阴阳”当正文具名神通、独立器物或一套阴阳功法；它是章题，对应天逆珠在五行圆满后补全阴阳的阶段性变化。",
+        "uncertainty_confidence": "吸收极阳、太阳印记转动、阳半圆满及王林由此觅得破局契机为高置信；月印何时圆满和章题是否还暗示更远情节不由本章先行断定。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    "ledger:NOM-000860": {
+      "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+      "line": 849,
+      "raw_line_bytes": 1203,
+      "raw_line_sha256": "6785DFBAB4A4F64B16755050DBB513A688D16D847ABB6FF63B8D183A06115AFE",
+      "record_sha256": "9DA7373491087C28F49B4537EF6B6989142B5B6AF210902D61FC898A06F40AA7",
+      "record": {
+        "item_id": "NOM-000860",
+        "batch_id": "M2-N1-0043",
+        "zh_form": "日月印记",
+        "kind": "other",
+        "context_anchor": "SU-000959-P0007",
+        "anchor_excerpt": "但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。",
+        "morphology": "[日月]＋[印记（表征／烙印类名）]。",
+        "morphology_rationale": "天逆珠表面的日月印记在多次尝试后仍不变化，‘日月’是印记包含的两种天体图形，‘印记’则是附在珠上的可观察标志。",
+        "novel_sense": "‘日月印记’是天逆珠表面代表日与月的两组标志；王林尝试多种方法后，它们仍未发生变化，显示珠子尚缺开启条件。它们是器物上的具体印记，不是日月意境的泛称。",
+        "counterexamples": "不把日月印记泛化成日月意境或人物身上的胎记，也不将太阳印记单独变化等同于两组均已圆满；它们是天逆珠表面的两类标志。",
+        "uncertainty_confidence": "器物表面位置、尝试后仍无变化及其指示开启条件未足为高置信；印记全部功能、月印所需力量和两者最终结合方式尚未揭晓。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    "ledger:NOM-000863": {
+      "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+      "line": 852,
+      "raw_line_bytes": 1179,
+      "raw_line_sha256": "C13449D4A68670B63CB4C2E056E0030E0D1455624BE5C5143B53EC71B943E7D9",
+      "record_sha256": "8298C3E01B7C7CA0CEA483EA982874D82050FEFE29F56C570CC9927FFA1F10A7",
+      "record": {
+        "item_id": "NOM-000863",
+        "batch_id": "M2-N1-0044",
+        "zh_form": "昆虚修真宗",
+        "kind": "organization",
+        "context_anchor": "SU-000960-P0028",
+        "anchor_excerpt": "“这大罗星，本不属于天运星范围内，是老夫当年费了很大的心血，完成了昆虚修真宗的一个人级任务，这才被获赠了此星！",
+        "morphology": "[昆虚]＋[修真]＋[宗]。",
+        "morphology_rationale": "‘昆虚’是专名限定，‘修真’标组织性质，‘宗’是机构头；现切分把前两层无证并成一个四字前缀。",
+        "novel_sense": "‘昆虚修真宗’是昆虚境内的宗门权力主体，曾以大罗星奖给完成相应任务的天运子。它有分派任务和赐予修真星的能力，不等于整个昆虚星域。",
+        "counterexamples": "不把昆虚修真宗当昆虚星域本身，也不把其赐予大罗星理解成私人馈赠；它是能发布任务并调配修真星的宗门权力主体。",
+        "uncertainty_confidence": "天运子完成任务后获赐大罗星为高置信；宗门驻地、层级、与昆虚境或联盟长老团的完整权力关系未在该回忆中展开。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    "ledger:NOM-000864": {
+      "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+      "line": 853,
+      "raw_line_bytes": 1549,
+      "raw_line_sha256": "A873F6D8164F5330E4BAB1A8A5E238C644408F76177F5CFA81EC0CB4CA69D1D6",
+      "record_sha256": "5BD167EBFAF91F6DD492A22909242A20B329B7E6354D78B3CAC10E181A0328C8",
+      "record": {
+        "item_id": "NOM-000864",
+        "batch_id": "M2-N1-0044",
+        "zh_form": "天逆大门",
+        "kind": "artifact",
+        "context_anchor": "SU-000963-P0041",
+        "anchor_excerpt": "“五行圆满，可出现这天逆大门，但，也仅仅是出现而已，而是想进入其内，却是做不到，就如我当年般，止步于门外，身心迷失在其内。",
+        "morphology": "[天逆]＋[大门]。",
+        "morphology_rationale": "天逆限定可进入的器物／门户‘大门’，此处绝非门派类名。",
+        "novel_sense": "天逆大门是天逆珠内部显现的巨大门槛：五行圆满只能使门出现，阴阳半圆满后极阳之力能把王林从门前迷失中唤醒；他跨门时又经历逆溯生命与本源的异象。它承载天逆秘密的进入界面，不是现实建筑或普通法宝门户。SU-000706-P0045先写天逆五行圆满后显出紫色巨门；SU-000708-P0049、P0051、P0060连续称它为天地之门，且门外同样凝出巨手并使王林心神进入。SU-000963-P0041以后再以天逆大门回述五行圆满与当年止步门外，实体链完全相接。",
+        "counterexamples": "不把天逆大门当现实宫门、普通传送门或另一件独立法宝，也不因五行圆满能使其出现便误判已经开启；跨门还需阴阳相关条件。",
+        "uncertainty_confidence": "门在天逆珠内显现、五行与极阳作用及跨门时的生命本源逆溯为高置信；门后空间全貌、阴阳圆满后的最终功能和是否可反复出入仍未尽明。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    "package:NOM-000857": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/batches/M2-N1-0043.m2-repair-20260828.producer.json",
+      "pointer": "/item_records/15",
+      "record_sha256": "2B77310A423B36AEB15EB96A5910603D2D74E9721B6B7CC6D44D049A31E9C590",
+      "record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "不把真阳当人物、星体或修士境界，也不把所有阳光都归入本项；它限极阳之日的红霞异象及同一阳性火力语境。",
+        "item_id": "NOM-000857",
+        "item_subject_sha256": "F623EE8275EE9B091CA00E0B8EB1192FA16FF6B6566E34815BE31CC5079C70CE",
+        "morphology": "[真]＋[阳]。",
+        "morphology_rationale": "说话人回首身世才知出生时红霞名为真阳，又把那天定为极阳之日；‘真’区别红霞的特殊阳象，‘阳’由日时和天象共同解释。",
+        "novel_sense": "叙述者回望出生异象时，把当日笼罩天地的红霞称为“真阳”，并以自己生于极阳之日相连；另处“真阳之火”也写正午灵气的灼烈阳性。这里是极阳火力与红霞异象的名称，不是人物或星体名。",
+        "search_scope": "中文校勘本完整表层证据锚：‘真阳’：SU-000948-P0041、SU-000953-P0010。",
+        "uncertainty_confidence": "出生日红霞、极阳关联与正午真阳之火的灼烈性质为高置信；两处“真阳”是否属于完全相同的体系化概念、其宇宙机制如何，叙述未作定义。",
+        "upstream_or_no_source": {
+          "disposition": "supported-upstream",
+          "rationale": "SRC-DAOINFO-DB@https://zh.daoinfo.org/index.php?称号=%E7%85%89%E5%BA%A6%E5%84%80&variant=zh-hant | 条目炼度方法段，“以自己修炼体内的真阳之气……”；SRC-DAOINFO-DB@https://zh.daoinfo.org/wiki/%E6%9C%94%E6%9C%9B | 条目内丹释义段，“真阳充满”仅证明相应词形、构件或既有中文义；本书的具体指称由首锚承担。"
+        }
+      }
+    },
+    "package:NOM-000858": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/batches/M2-N1-0043.m2-repair-20260828.producer.json",
+      "pointer": "/item_records/16",
+      "record_sha256": "D15EBDEAB4772F9AFCCEE8D19E45EFEF7E8B7AA50DF3264A7462488971362D1D",
+      "record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "不把大罗星缩成大罗剑宗，也不把宗名中的“大罗”每次都回指星体；本项是天运星势力范围内、由大罗剑宗独占的一颗修真星。",
+        "item_id": "NOM-000858",
+        "item_subject_sha256": "CB5AC619FF63F100652544217AF9553C0D0606654BAD46EDB7615E0A72A05B3C",
+        "morphology": "“大罗”（修真星专名整体）。",
+        "morphology_rationale": "正文只明称该星‘名为大罗’，没有内部构形证据。",
+        "novel_sense": "大罗是天运星势力范围内一颗修真星的专名，星上只有凌天候所建的大罗剑宗；“大罗剑宗”“大罗派”中的同形片段属于宗派全称，不能反过来把这颗星缩成宗派。",
+        "search_scope": "中文校勘本完整表层证据锚：‘大罗’：审阅样本定位为SU-000281-P0019、SU-000564-P0061、SU-001340-P0040。",
+        "uncertainty_confidence": "星体身份、宗门唯一性及凌天候创建关系为高置信；星名与宗名谁先谁后、是否另有文化典故没有直接说明。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "当前未登记支持完整表层‘大罗’的中文上游；SU-000955-P0029只证明本书中的词形与小说义，不作源流穷尽判断。"
+        }
+      }
+    },
+    "package:NOM-000859": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/batches/M2-N1-0043.m2-repair-20260828.producer.json",
+      "pointer": "/item_records/17",
+      "record_sha256": "EF176B309280CB3B06EBA6314112FF933180A99A2F8CFD2180F3090582B463E2",
+      "record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "不把“天逆阴阳”当正文具名神通、独立器物或一套阴阳功法；它是章题，对应天逆珠在五行圆满后补全阴阳的阶段性变化。",
+        "item_id": "NOM-000859",
+        "item_subject_sha256": "86B7D6D5338BB2C0B127663AED629AA693C146304AB2EC5583426D8E178DE714",
+        "morphology": "[天逆]＋[阴阳]。",
+        "morphology_rationale": "两个完整设定根并置构成题名；当前不将其虚构为已证施术句法。",
+        "novel_sense": "“天逆阴阳”只作为章题概括天逆珠由五行圆满转入补全阴阳的变化：天逆吸收一丝极阳，太阳印记转动，阳的一半圆满，并使王林找到破开天运子算局的契机。正文没有同名术法或器物。",
+        "search_scope": "中文校勘本完整表层证据锚：‘天逆阴阳’：SU-000959#heading。",
+        "uncertainty_confidence": "吸收极阳、太阳印记转动、阳半圆满及王林由此觅得破局契机为高置信；月印何时圆满和章题是否还暗示更远情节不由本章先行断定。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "当前未登记支持完整表层‘天逆阴阳’的中文上游；SU-000959#heading只证明本书中的词形与小说义，不作源流穷尽判断。"
+        }
+      }
+    },
+    "package:NOM-000860": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/batches/M2-N1-0043.m2-repair-20260828.producer.json",
+      "pointer": "/item_records/18",
+      "record_sha256": "94F87BD06B62F2CF0FF01B66CBFB2AC50C7D1FF5E737D6C3C0ADE0247E8656E1",
+      "record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "不把日月印记泛化成日月意境或人物身上的胎记，也不将太阳印记单独变化等同于两组均已圆满；它们是天逆珠表面的两类标志。",
+        "item_id": "NOM-000860",
+        "item_subject_sha256": "F4D9B85FB7F5BD18AB706B1DAE67CF06C2DF3D2B99A4B5302EFE19593E5F76A8",
+        "morphology": "[日月]＋[印记（表征／烙印类名）]。",
+        "morphology_rationale": "天逆珠表面的日月印记在多次尝试后仍不变化，‘日月’是印记包含的两种天体图形，‘印记’则是附在珠上的可观察标志。",
+        "novel_sense": "‘日月印记’是天逆珠表面代表日与月的两组标志；王林尝试多种方法后，它们仍未发生变化，显示珠子尚缺开启条件。它们是器物上的具体印记，不是日月意境的泛称。",
+        "search_scope": "中文校勘本完整表层证据锚：‘日月印记’：SU-000959-P0007、SU-000961-P0044、SU-001168-P0045、SU-001168-P0047、SU-001169-P0006。",
+        "uncertainty_confidence": "器物表面位置、尝试后仍无变化及其指示开启条件未足为高置信；印记全部功能、月印所需力量和两者最终结合方式尚未揭晓。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "当前未登记支持完整表层‘日月印记’的中文上游；SU-000959-P0007只证明本书中的词形与小说义，不作源流穷尽判断。"
+        }
+      }
+    },
+    "package:NOM-000863": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/batches/M2-N1-0044.m2-repair-20260828.producer.json",
+      "pointer": "/item_records/1",
+      "record_sha256": "8A2E534448000ECBB321CF2C29DF29DD6105124D94F671179B62E6BAC2761A42",
+      "record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "不把昆虚修真宗当昆虚星域本身，也不把其赐予大罗星理解成私人馈赠；它是能发布任务并调配修真星的宗门权力主体。",
+        "item_id": "NOM-000863",
+        "item_subject_sha256": "31E64D9F533C832673E810B1C1D4DEC46810629E90FB705F3BDEEED9EA0BB6AD",
+        "morphology": "[昆虚]＋[修真]＋[宗]。",
+        "morphology_rationale": "‘昆虚’是专名限定，‘修真’标组织性质，‘宗’是机构头；现切分把前两层无证并成一个四字前缀。",
+        "novel_sense": "‘昆虚修真宗’是昆虚境内的宗门权力主体，曾以大罗星奖给完成相应任务的天运子。它有分派任务和赐予修真星的能力，不等于整个昆虚星域。",
+        "search_scope": "中文校勘本完整表层证据锚：‘昆虚修真宗’：审阅样本定位为SU-000960-P0028、SU-000960-P0037、SU-000961-P0047。",
+        "uncertainty_confidence": "天运子完成任务后获赐大罗星为高置信；宗门驻地、层级、与昆虚境或联盟长老团的完整权力关系未在该回忆中展开。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "当前未登记支持完整表层‘昆虚修真宗’的中文上游；SU-000960-P0028只证明本书中的词形与小说义，不作源流穷尽判断。"
+        }
+      }
+    },
+    "package:NOM-000864": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/batches/M2-N1-0044.m2-repair-20260828.producer.json",
+      "pointer": "/item_records/2",
+      "record_sha256": "8CE8B316BE6236AFA257D9C425472E983145BB41757C3711568F6C6F4862717A",
+      "record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "不把天逆大门当现实宫门、普通传送门或另一件独立法宝，也不因五行圆满能使其出现便误判已经开启；跨门还需阴阳相关条件。",
+        "item_id": "NOM-000864",
+        "item_subject_sha256": "C6FBC7EB44952C52CAA765D358FDAFD1A68905B2942D75D2705A264716B245D6",
+        "morphology": "[天逆]＋[大门]。",
+        "morphology_rationale": "天逆限定可进入的器物／门户‘大门’，此处绝非门派类名。",
+        "novel_sense": "天逆大门是天逆珠内部显现的巨大门槛：五行圆满只能使门出现，阴阳半圆满后极阳之力能把王林从门前迷失中唤醒；他跨门时又经历逆溯生命与本源的异象。它承载天逆秘密的进入界面，不是现实建筑或普通法宝门户。SU-000706-P0045先写天逆五行圆满后显出紫色巨门；SU-000708-P0049、P0051、P0060连续称它为天地之门，且门外同样凝出巨手并使王林心神进入。SU-000963-P0041以后再以天逆大门回述五行圆满与当年止步门外，实体链完全相接。",
+        "search_scope": "中文校勘本完整表层证据锚：‘天逆大门’：审阅样本定位为SU-000963-P0041、SU-001207-P0032、SU-001898#heading。",
+        "uncertainty_confidence": "门在天逆珠内显现、五行与极阳作用及跨门时的生命本源逆溯为高置信；门后空间全貌、阴阳圆满后的最终功能和是否可反复出入仍未尽明。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "当前未登记支持完整表层‘天逆大门’的中文上游；SU-000963-P0041只证明本书中的词形与小说义，不作源流穷尽判断。"
+        }
+      }
+    },
+    "formal:items.tsv:NOM-000459": {
+      "path": "data/nomenclature/items.tsv",
+      "line": 459,
+      "raw_line_bytes": 743,
+      "raw_line_sha256": "A5BAC7C7F2CAC9AA47E62CEED66AC9C53E1CF9248512AA0E929F5351849204CF",
+      "record_sha256": "561BEAE88D71EA55B3497A7DFD4EBD8CDFBCB0D38DC4F78298CCB72868789C83",
+      "record": {
+        "item_id": "NOM-000459",
+        "zh_form": "大罗星",
+        "kind": "place",
+        "first_source_unit": "SU-000342",
+        "context_anchor": "SU-000342-P0062",
+        "depth": "C",
+        "cultural_density": "low",
+        "recurrence_scope": "cross-volume",
+        "mistranslation_risk": "high",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "ENT-0180",
+        "notes": "本书义：称名构式与地域中心语闭合。；义界：本项义界以已锁定小说义“称名构式与地域中心语闭合。”为准；凡不承担这一地理专名叙事功能的同形字串、子串、异主或异义用法均排除。；精确锚路线：locked-global-v3-literal-first-anchor；发现证据：data/nomenclature/discovery/m2-curated-a-items-v1.jsonl#M2A-ITEM-00510、data/nomenclature/discovery/m2-curated-a-counter-v1.jsonl#M2A-ITEM-00510、data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000459、data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000459"
+      }
+    },
+    "formal:items.tsv:NOM-000857": {
+      "path": "data/nomenclature/items.tsv",
+      "line": 857,
+      "raw_line_bytes": 753,
+      "raw_line_sha256": "8FBF24EC9F388329D23199E90D50D895523C10F99A72CEA8C6CAE9F5E75F74FC",
+      "record_sha256": "4FD08AF9389AD30BBCD12C42C0C9670DD91151B3DF7310F0A8F0CDAE6EB07D27",
+      "record": {
+        "item_id": "NOM-000857",
+        "zh_form": "真阳",
+        "kind": "cultural-concept",
+        "first_source_unit": "SU-000953",
+        "context_anchor": "SU-000953-P0010",
+        "depth": "B",
+        "cultural_density": "high",
+        "recurrence_scope": "single",
+        "mistranslation_risk": "high",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "TERM-0471",
+        "notes": "本书义：正文明确把出生红霞命名为真阳，并与极阳之日相连。；义界：正文明确把出生红霞命名为真阳，并与极阳之日相连；精确锚路线：locked-global-v3-literal-first-anchor；发现证据：data/nomenclature/discovery/m2-high-depth-source-gap-v1.jsonl#M2HDG-000262、data/nomenclature/discovery/m2-high-depth-source-resolution-v1.jsonl#M2HDSR-000057、data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#SU-000953:miss-001、data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000857、data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000857"
+      }
+    },
+    "formal:items.tsv:NOM-000858": {
+      "path": "data/nomenclature/items.tsv",
+      "line": 858,
+      "raw_line_bytes": 592,
+      "raw_line_sha256": "13511E63BD76A837524325B598125EF3F7A2EAB3679DF8063BB9E1237B852C98",
+      "record_sha256": "CCEA18BFF564875326AF82B61A10FFB9CAB71D0038596DDC3542BB880ABFAA3F",
+      "record": {
+        "item_id": "NOM-000858",
+        "zh_form": "大罗",
+        "kind": "place",
+        "first_source_unit": "SU-000955",
+        "context_anchor": "SU-000955-P0029",
+        "depth": "D",
+        "cultural_density": "low",
+        "recurrence_scope": "single",
+        "mistranslation_risk": "medium",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "ENT-0379",
+        "notes": "本书义：正文明确‘名为大罗的修真星’，不能只收其上大罗剑宗。；义界：正文明确‘名为大罗的修真星’，不能只收其上大罗剑宗；精确锚路线：locked-global-v3-literal-first-anchor；发现证据：data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#SU-000955:miss-001、data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000858、data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000858"
+      }
+    },
+    "formal:items.tsv:NOM-000859": {
+      "path": "data/nomenclature/items.tsv",
+      "line": 859,
+      "raw_line_bytes": 804,
+      "raw_line_sha256": "1A5A24B9F3806A529976687AE639BD4AE22B3CA861E98FA3CBB4B781BCDD866D",
+      "record_sha256": "004D8C2B59FC54557BC358C7A318362BE33C514347583B800965BDE94280761A",
+      "record": {
+        "item_id": "NOM-000859",
+        "zh_form": "天逆阴阳",
+        "kind": "poetic-compound",
+        "first_source_unit": "SU-000959",
+        "context_anchor": "SU-000959#heading",
+        "depth": "C",
+        "cultural_density": "medium",
+        "recurrence_scope": "single",
+        "mistranslation_risk": "high",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "TERM-0472",
+        "notes": "本书义：完整‘天逆阴阳’只见SU-000959章题，现归poetic-compound，不把相邻天逆器物与阴阳描写推成独立术名。若后文出现逐字喝名和施术生态，重审类别。；中文构形：词形“天逆阴阳”在SU-000959#heading以完整诗性复合表达入项；前部“天逆阴”承担限定成分，末部“阳”提示语义中心。锚句“第973章 天逆阴阳”证明词界，不吸收数量词、指示词、动作壳或相邻修饰语。；义界：“天逆阴阳”只在所列诗性复合表达sense内归并；普通叙述中的同字子串、动作短语和不同身份owner均排除。；精确锚：SU-000959#heading。"
+      }
+    },
+    "formal:items.tsv:NOM-000860": {
+      "path": "data/nomenclature/items.tsv",
+      "line": 860,
+      "raw_line_bytes": 1269,
+      "raw_line_sha256": "6C12FFD7DDB453FA27F94162696F5F86C5DCFB49B07456098E621AF88AA070E2",
+      "record_sha256": "4E6575FE849FCAF4E88A6908D7A0A0802D5BD5F2F167307C871477C7CC13CAB8",
+      "record": {
+        "item_id": "NOM-000860",
+        "zh_form": "日月印记",
+        "kind": "other",
+        "first_source_unit": "SU-000959",
+        "context_anchor": "SU-000959-P0007",
+        "depth": "C",
+        "cultural_density": "low",
+        "recurrence_scope": "cross-volume",
+        "mistranslation_risk": "medium",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "TERM-0473",
+        "notes": "本书义：本书把“日月印记”用于其他稳定称名：正文在SU-000959-P0007以‘但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。’将‘日月印记’锁定为需单独记录且不落入其他类别的设定或事件。反审义界：日月印记是天逆器物上的图纹/状态标识，不是另一件独立artifact。。精确证据为SU-000959-P0007“但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。”。；当前类别由上述中文直证锁定。建立与天逆器物的部件关系；中文构形：词形“日月印记”在SU-000959-P0007以完整其他稳定称名入项；前部“日月印”承担限定成分，末部“记”提示语义中心。锚句“但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。”证明词界，不吸收数量词、指示词、动作壳或相邻修饰语。；义界：“日月印记”只在所列其他稳定称名sense内归并；普通叙述中的同字子串、动作短语和不同身份owner均排除。；精确锚：SU-000959-P0007。"
+      }
+    },
+    "formal:items.tsv:NOM-000863": {
+      "path": "data/nomenclature/items.tsv",
+      "line": 863,
+      "raw_line_bytes": 1220,
+      "raw_line_sha256": "3898B7EBCE5DC907B7B5E9020E7001099DDA3FA14EAB238BE066F5A6E56D59BA",
+      "record_sha256": "F2296B94D1EB8084960DC5397950D6C031578666B1EE7CAA0AF612F3A602951B",
+      "record": {
+        "item_id": "NOM-000863",
+        "zh_form": "昆虚修真宗",
+        "kind": "organization",
+        "first_source_unit": "SU-000960",
+        "context_anchor": "SU-000960-P0028",
+        "depth": "C",
+        "cultural_density": "low",
+        "recurrence_scope": "volume",
+        "mistranslation_risk": "medium",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "ENT-0381",
+        "notes": "本书义：本书在SU-000960-P0028以‘“这大罗星，本不属于天运星范围内，是老夫当年费了很大的心血，完成了昆虚修真宗的一个人级任务，这才被获赠了此星！’确立的宗派、家族、族群组织或机构‘昆虚修真宗’。；义界：本项义界以已锁定小说义“本书在SU-000960-P0028以‘“这大罗星，本不属于天运星范围内，是老夫当年费了很大的心血，完成了昆虚修真宗的一个人级任务，这才被获赠了此星！’确立的宗派、家族、族群组织或机构‘昆虚修真宗’。”为准；凡不承担这一组织或共同体叙事功能的同形字串、子串、异主或异义用法均排除。；精确锚路线：locked-global-v3-literal-first-anchor；发现证据：data/nomenclature/discovery/m2-curated-b-items-v1.jsonl#M2B-ITEM-00200、data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#M2B-ITEM-00200、data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000863、data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000863"
+      }
+    },
+    "formal:items.tsv:NOM-000864": {
+      "path": "data/nomenclature/items.tsv",
+      "line": 864,
+      "raw_line_bytes": 722,
+      "raw_line_sha256": "FDE7625A1C62BB725681413207B06E3EC800C177E73F20D5A82665D32D5ED09F",
+      "record_sha256": "D7D92124FDB2B60B89A51647F41215D546AA107ED479B9E6B062FB3065B1D1F9",
+      "record": {
+        "item_id": "NOM-000864",
+        "zh_form": "天逆大门",
+        "kind": "artifact",
+        "first_source_unit": "SU-000963",
+        "context_anchor": "SU-000963-P0041",
+        "depth": "C",
+        "cultural_density": "low",
+        "recurrence_scope": "cross-volume",
+        "mistranslation_risk": "medium",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "ENT-0382",
+        "notes": "本书义：C区召回的是全书同概念“天逆大门”的复现，不是C区新项；语义首锚应按SU-000963-P0041归入全局canonical。；义界：并入全书同概念；禁止把C区召回批次当作新义项；精确锚路线：locked-global-v3-literal-first-anchor；发现证据：data/nomenclature/discovery/m2-curated-c-items-v1.jsonl#M2C-ITEM-0030、data/nomenclature/discovery/m2-curated-c-counter-v1.jsonl#M2C-ITEM-0030、data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000864、data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000864"
+      }
+    },
+    "formal:chinese-origins.tsv:ZHOR-003236": {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "line": 3237,
+      "raw_line_bytes": 570,
+      "raw_line_sha256": "EDC48DB5FB1486DC5EBB8E15576EEA77891C78B0DAF133C576C50F444CD39EE3",
+      "record_sha256": "B5B2F3C454841B46863B1DF6FCA941FA5E963A7484BFB52E0D5808A7914ADFF6",
+      "record": {
+        "claim_id": "ZHOR-003236",
+        "item_id": "NOM-000857",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000953-P0010把“真阳”作为文化与修炼概念使用；本书义限于正文明确把出生红霞命名为真阳，并与极阳之日相连。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000953-P0010",
+        "evidence_excerpt_or_fact": "一直到我踏入修仙之路，回首前尘，才知道，那红霞名为真阳，而我出生的时间，若是推算，则是极阳之日！",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0436",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+      }
+    },
+    "formal:chinese-origins.tsv:ZHOR-003237": {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "line": 3238,
+      "raw_line_bytes": 646,
+      "raw_line_sha256": "B89B31F55BCFC3CDEDB4A8885611D6D58484EC302F35089F5342809669736F17",
+      "record_sha256": "69DD5FC243B6C1868B162654EE7A6630CFB1416C403D9BE9F48D637E097168B8",
+      "record": {
+        "claim_id": "ZHOR-003237",
+        "item_id": "NOM-000857",
+        "claim_type": "established-sense",
+        "lineage": "classical",
+        "claim_text": "中文上游形义：确认“真阳之气”是道教内炼所得的阳性精气。；本书采用或改写：正文明确把出生红霞命名为真阳，并与极阳之日相连。",
+        "source_id": "SRC-DAOINFO-DB",
+        "locator": "https://zh.daoinfo.org/index.php?title=%E7%85%89%E5%BA%A6%E5%84%80&variant=zh-hant | 条目炼度方法段，“以自己修炼体内的真阳之气……”",
+        "evidence_excerpt_or_fact": "确认“真阳之气”是道教内炼所得的阳性精气。",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0436",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+      }
+    },
+    "formal:chinese-origins.tsv:ZHOR-003238": {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "line": 3239,
+      "raw_line_bytes": 580,
+      "raw_line_sha256": "61767CDB555441E882DB865AB837F56323E4E2933C416D59E758FB37D3A8A414",
+      "record_sha256": "2AFE33ABC91A6B199496B72855531DA90A09E8C696C4DECDB4E43A2B98D777DD",
+      "record": {
+        "claim_id": "ZHOR-003238",
+        "item_id": "NOM-000857",
+        "claim_type": "established-sense",
+        "lineage": "classical",
+        "claim_text": "中文上游形义：补证真阳在内丹语汇中可表示阳气充盈的状态。；本书采用或改写：正文明确把出生红霞命名为真阳，并与极阳之日相连。",
+        "source_id": "SRC-DAOINFO-DB",
+        "locator": "https://zh.daoinfo.org/wiki/%E6%9C%94%E6%9C%9B | 条目内丹释义段，“真阳充满”",
+        "evidence_excerpt_or_fact": "补证真阳在内丹语汇中可表示阳气充盈的状态。",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0436",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+      }
+    },
+    "formal:chinese-origins.tsv:ZHOR-003239": {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "line": 3240,
+      "raw_line_bytes": 549,
+      "raw_line_sha256": "2120AC584B3CDDD256A57D0BA632C63E4E9456696171E02E1727361CD2068796",
+      "record_sha256": "C47844E59D2A52B53CE7F52E09455FD1C209CDB45AA2305AA6BF4AB11ACE9FB3",
+      "record": {
+        "claim_id": "ZHOR-003239",
+        "item_id": "NOM-000858",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000955-P0029把“大罗”作为地理专名使用；本书义限于正文明确‘名为大罗的修真星’，不能只收其上大罗剑宗。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000955-P0029",
+        "evidence_excerpt_or_fact": "此时此刻，距离天运星有些距离，但仍然属于天运星势力范围之处，有一个名为大罗的修真星！",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0436",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+      }
+    },
+    "formal:chinese-origins.tsv:ZHOR-003240": {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "line": 3241,
+      "raw_line_bytes": 679,
+      "raw_line_sha256": "D43CE12F7B24AC57857A95447CAAF3B68CE3F01E79D79B77632CCB648B6ABAAF",
+      "record_sha256": "2BEB795C113008DE9F788358861C7800490428D2BE09192FAFEBBBB4D1C2018B",
+      "record": {
+        "claim_id": "ZHOR-003240",
+        "item_id": "NOM-000859",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000959#heading把“天逆阴阳”作为诗性复合表达使用；本书义限于‘天逆阴阳’在SU-000959#heading作为叙事题名或正文中具独立翻译价值的凝练文学表达成立；只记这一文学题名层，不把同字串的正文动作或子串算作复现。反审义界：完整词形只见章题，没有正文把‘天逆阴阳’命名为能力。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000959#heading",
+        "evidence_excerpt_or_fact": "第973章 天逆阴阳",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0436",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+      }
+    },
+    "formal:chinese-origins.tsv:ZHOR-003241": {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "line": 3242,
+      "raw_line_bytes": 774,
+      "raw_line_sha256": "76321B8CC60E145DDF104B762CA8E90D532E7B63F80A9F2C07B94F8AB451CD94",
+      "record_sha256": "C50E2779D3EF9F5403EBB0E65BC590E68CBB0F33200C39195D8F64B7308A4DA5",
+      "record": {
+        "claim_id": "ZHOR-003241",
+        "item_id": "NOM-000860",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000959-P0007把“日月印记”作为其他稳定称名使用；本书义限于正文在SU-000959-P0007以‘但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。’将‘日月印记’锁定为需单独记录且不落入其他类别的设定或事件。反审义界：日月印记是天逆器物上的图纹/状态标识，不是另一件独立artifact。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000959-P0007",
+        "evidence_excerpt_or_fact": "但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0436",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+      }
+    },
+    "formal:chinese-origins.tsv:ZHOR-003244": {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "line": 3245,
+      "raw_line_bytes": 795,
+      "raw_line_sha256": "903E7BBF9959C882EE61646F888CE34CBAC5A6AE268860F32EF56972F5058E08",
+      "record_sha256": "B45AA85E14A387B32EB7FD1135B6C413B8DD77252E165C2433E00A9F76FA318C",
+      "record": {
+        "claim_id": "ZHOR-003244",
+        "item_id": "NOM-000863",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000960-P0028把“昆虚修真宗”作为组织或共同体使用；本书义限于本书在SU-000960-P0028以‘“这大罗星，本不属于天运星范围内，是老夫当年费了很大的心血，完成了昆虚修真宗的一个人级任务，这才被获赠了此星！’确立的宗派、家族、族群组织或机构‘昆虚修真宗’。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000960-P0028",
+        "evidence_excerpt_or_fact": "“这大罗星，本不属于天运星范围内，是老夫当年费了很大的心血，完成了昆虚修真宗的一个人级任务，这才被获赠了此星！",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0439",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0044 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+      }
+    },
+    "formal:chinese-origins.tsv:ZHOR-003245": {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "line": 3246,
+      "raw_line_bytes": 674,
+      "raw_line_sha256": "1925C2B0C814D1F22316FAB99BA121FA56BF096BC9B91A75DCE85464279230DF",
+      "record_sha256": "0C442288EE9F37D39CE3E103AAB1DCFB02E483B42CD2877B91E1DC84A9E0BAB4",
+      "record": {
+        "claim_id": "ZHOR-003245",
+        "item_id": "NOM-000864",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000963-P0041把“天逆大门”作为器物或法宝使用；本书义限于C区召回的是全书同概念“天逆大门”的复现，不是C区新项；语义首锚应按SU-000963-P0041归入全局canonical。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000963-P0041",
+        "evidence_excerpt_or_fact": "“五行圆满，可出现这天逆大门，但，也仅仅是出现而已，而是想进入其内，却是做不到，就如我当年般，止步于门外，身心迷失在其内。",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0439",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0044 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+      }
+    },
+    "candidate:items.tsv:NOM-000459": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "line": 459,
+      "raw_line_bytes": 807,
+      "raw_line_sha256": "BEDF618C3E49216EC7A522A23C93D26FF86049B02C3AB2D5FC5483D015A8D88B",
+      "record_sha256": "AB75ECA191DE34CBC5C7A0473DFBDF05054D736A536FC9DB53DAECF5D3658016",
+      "record": {
+        "item_id": "NOM-000459",
+        "zh_form": "大罗星",
+        "kind": "place",
+        "first_source_unit": "SU-000342",
+        "context_anchor": "SU-000342-P0062",
+        "depth": "C",
+        "cultural_density": "low",
+        "recurrence_scope": "cross-volume",
+        "mistranslation_risk": "high",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "ENT-0180",
+        "notes": "本书义：‘大罗星’是周佚曾前往、王林设想他日可能归返的修真星。后文明确它由凌天候在完成昆虚任务后获赠的一块虚星碎块形成，并由他命名，大罗剑宗也建于此星；因此它是凌天候及其宗门驻星，不得无证写成周佚母星。；构形：[大罗]＋[星（星体类名）]。；义界：不把大罗剑宗等同星球，也不因周佚会从那里回来便称其母星；后文明确大罗星由凌天候所得虚星碎块形成并由他命名。；不确定性：凌天候命名、建立大罗剑宗及周佚曾前往为高置信；周佚在星上停留缘由和归属关系未说明。；证据锚：SU-000342-P0062。"
+      }
+    },
+    "candidate:items.tsv:NOM-000857": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "line": 857,
+      "raw_line_bytes": 814,
+      "raw_line_sha256": "0E8EB8E17EE5C64E88FB7EA9BE95FBE0411CEF2ED5B5718EE1B7832C7B91DE8D",
+      "record_sha256": "3AEEBD2F83F8AE7AD08EA7AD534826FACD21BD5E1774BF629B2569BF693E89FA",
+      "record": {
+        "item_id": "NOM-000857",
+        "zh_form": "真阳",
+        "kind": "cultural-concept",
+        "first_source_unit": "SU-000953",
+        "context_anchor": "SU-000953-P0010",
+        "depth": "B",
+        "cultural_density": "high",
+        "recurrence_scope": "single",
+        "mistranslation_risk": "high",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "TERM-0471",
+        "notes": "本书义：叙述者回望出生异象时，把当日笼罩天地的红霞称为“真阳”，并以自己生于极阳之日相连；另处“真阳之火”也写正午灵气的灼烈阳性。这里是极阳火力与红霞异象的名称，不是人物或星体名。；构形：[真]＋[阳]。；义界：不把真阳当人物、星体或修士境界，也不把所有阳光都归入本项；它限极阳之日的红霞异象及同一阳性火力语境。；不确定性：出生日红霞、极阳关联与正午真阳之火的灼烈性质为高置信；两处“真阳”是否属于完全相同的体系化概念、其宇宙机制如何，叙述未作定义。；证据锚：SU-000953-P0010。"
+      }
+    },
+    "candidate:items.tsv:NOM-000858": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "line": 858,
+      "raw_line_bytes": 766,
+      "raw_line_sha256": "313B81BE339DE81A769C50BECD87B98EB02EB4D50CA5FB9DA8980877C769C9D0",
+      "record_sha256": "70A00D68F7A95730E09F99B0CC5AF1957A6D37B5EA5E2401B05DF57089D0CF1A",
+      "record": {
+        "item_id": "NOM-000858",
+        "zh_form": "大罗",
+        "kind": "place",
+        "first_source_unit": "SU-000955",
+        "context_anchor": "SU-000955-P0029",
+        "depth": "D",
+        "cultural_density": "low",
+        "recurrence_scope": "single",
+        "mistranslation_risk": "medium",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "ENT-0379",
+        "notes": "本书义：大罗是天运星势力范围内一颗修真星的专名，星上只有凌天候所建的大罗剑宗；“大罗剑宗”“大罗派”中的同形片段属于宗派全称，不能反过来把这颗星缩成宗派。；构形：“大罗”（修真星专名整体）。；义界：不把大罗星缩成大罗剑宗，也不把宗名中的“大罗”每次都回指星体；本项是天运星势力范围内、由大罗剑宗独占的一颗修真星。；不确定性：星体身份、宗门唯一性及凌天候创建关系为高置信；星名与宗名谁先谁后、是否另有文化典故没有直接说明。；证据锚：SU-000955-P0029。"
+      }
+    },
+    "candidate:items.tsv:NOM-000859": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "line": 859,
+      "raw_line_bytes": 825,
+      "raw_line_sha256": "C35E228EF279594900DB7C5322ED5A05BEA4F6BF509CA3CDFEC5A6DB1AB1B3F4",
+      "record_sha256": "E10D9B71E47720C14B1A112340607BE9DC0985840D6028845B5E5A8AB359465A",
+      "record": {
+        "item_id": "NOM-000859",
+        "zh_form": "天逆阴阳",
+        "kind": "poetic-compound",
+        "first_source_unit": "SU-000959",
+        "context_anchor": "SU-000959#heading",
+        "depth": "C",
+        "cultural_density": "medium",
+        "recurrence_scope": "single",
+        "mistranslation_risk": "high",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "TERM-0472",
+        "notes": "本书义：“天逆阴阳”只作为章题概括天逆珠由五行圆满转入补全阴阳的变化：天逆吸收一丝极阳，太阳印记转动，阳的一半圆满，并使王林找到破开天运子算局的契机。正文没有同名术法或器物。；构形：[天逆]＋[阴阳]。；义界：不把“天逆阴阳”当正文具名神通、独立器物或一套阴阳功法；它是章题，对应天逆珠在五行圆满后补全阴阳的阶段性变化。；不确定性：吸收极阳、太阳印记转动、阳半圆满及王林由此觅得破局契机为高置信；月印何时圆满和章题是否还暗示更远情节不由本章先行断定。；证据锚：SU-000959#heading。"
+      }
+    },
+    "candidate:items.tsv:NOM-000860": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "line": 860,
+      "raw_line_bytes": 816,
+      "raw_line_sha256": "004D58E5C000ACCB4E1C3A9CDF735819EFB7DB9FE2847A030CA0CB1A805765B2",
+      "record_sha256": "BF5E74A1B62818495106283E13FDE9A48CD1B4407138A6847AC53B010336B2AC",
+      "record": {
+        "item_id": "NOM-000860",
+        "zh_form": "日月印记",
+        "kind": "other",
+        "first_source_unit": "SU-000959",
+        "context_anchor": "SU-000959-P0007",
+        "depth": "C",
+        "cultural_density": "low",
+        "recurrence_scope": "cross-volume",
+        "mistranslation_risk": "medium",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "TERM-0473",
+        "notes": "本书义：‘日月印记’是天逆珠表面代表日与月的两组标志；王林尝试多种方法后，它们仍未发生变化，显示珠子尚缺开启条件。它们是器物上的具体印记，不是日月意境的泛称。；构形：[日月]＋[印记（表征／烙印类名）]。；义界：不把日月印记泛化成日月意境或人物身上的胎记，也不将太阳印记单独变化等同于两组均已圆满；它们是天逆珠表面的两类标志。；不确定性：器物表面位置、尝试后仍无变化及其指示开启条件未足为高置信；印记全部功能、月印所需力量和两者最终结合方式尚未揭晓。；证据锚：SU-000959-P0007。"
+      }
+    },
+    "candidate:items.tsv:NOM-000863": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "line": 863,
+      "raw_line_bytes": 743,
+      "raw_line_sha256": "E8AFAE826BD92890B6CBBE1025DDBD66784A0D3569BF3FB9E9442F2F511AB362",
+      "record_sha256": "39C8E852DDA0A0C9278E123C6F35E6143DB8345C5DE3AD55E17CB3FF9C2E346A",
+      "record": {
+        "item_id": "NOM-000863",
+        "zh_form": "昆虚修真宗",
+        "kind": "organization",
+        "first_source_unit": "SU-000960",
+        "context_anchor": "SU-000960-P0028",
+        "depth": "C",
+        "cultural_density": "low",
+        "recurrence_scope": "volume",
+        "mistranslation_risk": "medium",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "ENT-0381",
+        "notes": "本书义：‘昆虚修真宗’是昆虚境内的宗门权力主体，曾以大罗星奖给完成相应任务的天运子。它有分派任务和赐予修真星的能力，不等于整个昆虚星域。；构形：[昆虚]＋[修真]＋[宗]。；义界：不把昆虚修真宗当昆虚星域本身，也不把其赐予大罗星理解成私人馈赠；它是能发布任务并调配修真星的宗门权力主体。；不确定性：天运子完成任务后获赐大罗星为高置信；宗门驻地、层级、与昆虚境或联盟长老团的完整权力关系未在该回忆中展开。；证据锚：SU-000960-P0028。"
+      }
+    },
+    "candidate:items.tsv:NOM-000864": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "line": 864,
+      "raw_line_bytes": 1158,
+      "raw_line_sha256": "E2D12770597461FB1754A86E6ED9F35F9B0484F81CF1B0471D2CC69AF583149B",
+      "record_sha256": "C76DAA6C562B472042528F92471103FC18E2CF8AD7580B54F055D59F4EC953DB",
+      "record": {
+        "item_id": "NOM-000864",
+        "zh_form": "天逆大门",
+        "kind": "artifact",
+        "first_source_unit": "SU-000963",
+        "context_anchor": "SU-000963-P0041",
+        "depth": "C",
+        "cultural_density": "low",
+        "recurrence_scope": "cross-volume",
+        "mistranslation_risk": "medium",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "rendering-review",
+        "canonical_owner_id": "ENT-0382",
+        "notes": "本书义：天逆大门是天逆珠内部显现的巨大门槛：五行圆满只能使门出现，阴阳半圆满后极阳之力能把王林从门前迷失中唤醒；他跨门时又经历逆溯生命与本源的异象。它承载天逆秘密的进入界面，不是现实建筑或普通法宝门户。SU-000706-P0045先写天逆五行圆满后显出紫色巨门；SU-000708-P0049、P0051、P0060连续称它为天地之门，且门外同样凝出巨手并使王林心神进入。SU-000963-P0041以后再以天逆大门回述五行圆满与当年止步门外，实体链完全相接。；构形：[天逆]＋[大门]。；义界：不把天逆大门当现实宫门、普通传送门或另一件独立法宝，也不因五行圆满能使其出现便误判已经开启；跨门还需阴阳相关条件。；不确定性：门在天逆珠内显现、五行与极阳作用及跨门时的生命本源逆溯为高置信；门后空间全貌、阴阳圆满后的最终功能和是否可反复出入仍未尽明。；证据锚：SU-000963-P0041。"
+      }
+    },
+    "candidate:items.tsv:NOM-002243": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "line": 2234,
+      "raw_line_bytes": 615,
+      "raw_line_sha256": "96C98D63EA5913BF74E83178B979F74BB768EEAB232251D8B8F0D622370906DD",
+      "record_sha256": "A5FAED99E80E8F7180BEABA3C891BF086D3B4CEADA1FA1285F12019F48A95C0E",
+      "record": {
+        "item_id": "NOM-002243",
+        "zh_form": "轮回大自在神通",
+        "kind": "technique",
+        "first_source_unit": "SU-001168",
+        "context_anchor": "SU-001168-P0037",
+        "depth": "C",
+        "cultural_density": "high",
+        "recurrence_scope": "single",
+        "mistranslation_risk": "high",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "research_status": "zh-reviewed",
+        "canonical_owner_id": "",
+        "notes": "本书义：苍松子以完整名称说明此术能帮助后续行程，端木童子随后用日月印记所化的轮回之术限制十二阶蛟龙十息。；构形：[轮回（机制）]＋[大自在（能力特征）]＋[神通（术法中心）]；义界：日月轮回道是修行体系，轮回丹是交换目标；开路效果属于该术实际用途。；不确定性：较高：苍松子把神通、持有者和合作条件相连，具体施展形态尚未出现。；证据锚：SU-001168-P0037。"
+      }
+    },
+    "candidate:forms.tsv:FORM-000371": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "line": 370,
+      "raw_line_bytes": 243,
+      "raw_line_sha256": "EEB6FD1116DF7DD873F241E7F7BB5407DBD2071890AF877C97CAAD2328EA2B56",
+      "record_sha256": "4B8146F7B41C8D7F92DA45F87A92BCF3E95C80A0920A442C578928948180AC94",
+      "record": {
+        "form_id": "FORM-000371",
+        "item_id": "NOM-000858",
+        "zh_form": "大罗修真星",
+        "relation_type": "other",
+        "first_source_unit": "SU-000955",
+        "context_anchor": "SU-000955-P0036",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "不是另一颗与NOM-000858大罗同名的星，也不等同NOM-000346大罗剑宗；宜作为NOM-000858的完整地点称法，不把塔群或剑宗并入地名。"
+      }
+    },
+    "candidate:chinese-origins.tsv:ZHOR-006778": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "line": 6779,
+      "raw_line_bytes": 687,
+      "raw_line_sha256": "C05FFF7C24B52B3F32B4544DDCE63345202DF2AD8C774EC4EEC1AA89FB2037CF",
+      "record_sha256": "F6CDD68D4E51839D2C0B049BA66715892B37E8D4F77F74C08910115949013AA3",
+      "record": {
+        "claim_id": "ZHOR-006778",
+        "item_id": "NOM-000857",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000953-P0010把“真阳”作为文化与修炼概念使用；本书义限于正文明确把出生红霞命名为真阳，并与极阳之日相连。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000953-P0010",
+        "evidence_excerpt_or_fact": "一直到我踏入修仙之路，回首前尘，才知道，那红霞名为真阳，而我出生的时间，若是推算，则是极阳之日！",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0565",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0043 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+      }
+    },
+    "candidate:chinese-origins.tsv:ZHOR-006779": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "line": 6780,
+      "raw_line_bytes": 763,
+      "raw_line_sha256": "91BC9B5E96EDE00DBAEF7C41BCB64D60439C3DD4C01BE91CB329DD537FB54339",
+      "record_sha256": "C965D7614727AA18C848F8124173FAF5E35229E48129378190CD474F1A72D290",
+      "record": {
+        "claim_id": "ZHOR-006779",
+        "item_id": "NOM-000857",
+        "claim_type": "established-sense",
+        "lineage": "classical",
+        "claim_text": "中文上游形义：确认“真阳之气”是道教内炼所得的阳性精气。；本书采用或改写：正文明确把出生红霞命名为真阳，并与极阳之日相连。",
+        "source_id": "SRC-DAOINFO-DB",
+        "locator": "https://zh.daoinfo.org/index.php?title=%E7%85%89%E5%BA%A6%E5%84%80&variant=zh-hant | 条目炼度方法段，“以自己修炼体内的真阳之气……”",
+        "evidence_excerpt_or_fact": "确认“真阳之气”是道教内炼所得的阳性精气。",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0565",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0043 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+      }
+    },
+    "candidate:chinese-origins.tsv:ZHOR-006780": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "line": 6781,
+      "raw_line_bytes": 697,
+      "raw_line_sha256": "BD55B8CCFC97A9E2E30773EB3947C8575472E2D3E31DEA8F1AB59E0D205816EB",
+      "record_sha256": "0F0E3FF212135764585FDFB1C964049A3ACF23D824C2862E3DC61790C44747F5",
+      "record": {
+        "claim_id": "ZHOR-006780",
+        "item_id": "NOM-000857",
+        "claim_type": "established-sense",
+        "lineage": "classical",
+        "claim_text": "中文上游形义：补证真阳在内丹语汇中可表示阳气充盈的状态。；本书采用或改写：正文明确把出生红霞命名为真阳，并与极阳之日相连。",
+        "source_id": "SRC-DAOINFO-DB",
+        "locator": "https://zh.daoinfo.org/wiki/%E6%9C%94%E6%9C%9B | 条目内丹释义段，“真阳充满”",
+        "evidence_excerpt_or_fact": "补证真阳在内丹语汇中可表示阳气充盈的状态。",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0565",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0043 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+      }
+    },
+    "candidate:chinese-origins.tsv:ZHOR-006781": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "line": 6782,
+      "raw_line_bytes": 666,
+      "raw_line_sha256": "5159DB3473CA0F4BC3C6543FC73255E30BC30E0EF152AB81638887679F947083",
+      "record_sha256": "33C8EDC47A0C709B4F048CAD50D61737E4B47701F32996A49379926E80D9C771",
+      "record": {
+        "claim_id": "ZHOR-006781",
+        "item_id": "NOM-000858",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000955-P0029把“大罗”作为地理专名使用；本书义限于正文明确‘名为大罗的修真星’，不能只收其上大罗剑宗。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000955-P0029",
+        "evidence_excerpt_or_fact": "此时此刻，距离天运星有些距离，但仍然属于天运星势力范围之处，有一个名为大罗的修真星！",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0565",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0043 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+      }
+    },
+    "candidate:chinese-origins.tsv:ZHOR-006782": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "line": 6783,
+      "raw_line_bytes": 796,
+      "raw_line_sha256": "FE5DCB3EDDCB0A9EEF13FB747F439EE3B9C523E62338BA1A36CB7580FF3833DA",
+      "record_sha256": "ACA94937C4512AFC029C2679F2A0C2196C33416BE990E4A9EBBB164A5FBDC3D9",
+      "record": {
+        "claim_id": "ZHOR-006782",
+        "item_id": "NOM-000859",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000959#heading把“天逆阴阳”作为诗性复合表达使用；本书义限于‘天逆阴阳’在SU-000959#heading作为叙事题名或正文中具独立翻译价值的凝练文学表达成立；只记这一文学题名层，不把同字串的正文动作或子串算作复现。反审义界：完整词形只见章题，没有正文把‘天逆阴阳’命名为能力。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000959#heading",
+        "evidence_excerpt_or_fact": "第973章 天逆阴阳",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0565",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0043 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+      }
+    },
+    "candidate:chinese-origins.tsv:ZHOR-006783": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "line": 6784,
+      "raw_line_bytes": 891,
+      "raw_line_sha256": "7A6E3F81CDD0750C21A951811EAAB2A0507473B04CD8A652DF724033FD0CE35F",
+      "record_sha256": "6F0D62E4AA0DBFD438DE927EB42574A56B4C224AA4F9C55ECA025A90629CCE98",
+      "record": {
+        "claim_id": "ZHOR-006783",
+        "item_id": "NOM-000860",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000959-P0007把“日月印记”作为其他稳定称名使用；本书义限于正文在SU-000959-P0007以‘但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。’将‘日月印记’锁定为需单独记录且不落入其他类别的设定或事件。反审义界：日月印记是天逆器物上的图纹/状态标识，不是另一件独立artifact。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000959-P0007",
+        "evidence_excerpt_or_fact": "但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0565",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0043 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0043 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+      }
+    },
+    "candidate:chinese-origins.tsv:ZHOR-006786": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "line": 6787,
+      "raw_line_bytes": 912,
+      "raw_line_sha256": "D9B673EEF760C4E12A2EA82B335D31FCD0AE81EFBB8D7F2447C16F610DF4832D",
+      "record_sha256": "A815DDC32CA5D8D91949ADF9C5E4DB0EFFE86EF8AFA0811748FA59D44A94E732",
+      "record": {
+        "claim_id": "ZHOR-006786",
+        "item_id": "NOM-000863",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000960-P0028把“昆虚修真宗”作为组织或共同体使用；本书义限于本书在SU-000960-P0028以‘“这大罗星，本不属于天运星范围内，是老夫当年费了很大的心血，完成了昆虚修真宗的一个人级任务，这才被获赠了此星！’确立的宗派、家族、族群组织或机构‘昆虚修真宗’。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000960-P0028",
+        "evidence_excerpt_or_fact": "“这大罗星，本不属于天运星范围内，是老夫当年费了很大的心血，完成了昆虚修真宗的一个人级任务，这才被获赠了此星！",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0568",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0044 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0044 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+      }
+    },
+    "candidate:chinese-origins.tsv:ZHOR-006787": {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "line": 6788,
+      "raw_line_bytes": 791,
+      "raw_line_sha256": "66F244720BB888F10A1DB3DBD63B329A62E0182288F54C29A1498EBFC2EA1CFC",
+      "record_sha256": "8239AEFC9FD97190032C984E1D64DA1B73AF4120A2817E412FC8F2765F933645",
+      "record": {
+        "claim_id": "ZHOR-006787",
+        "item_id": "NOM-000864",
+        "claim_type": "novel-sense",
+        "lineage": "uncertain",
+        "claim_text": "critical文本在SU-000963-P0041把“天逆大门”作为器物或法宝使用；本书义限于C区召回的是全书同概念“天逆大门”的复现，不是C区新项；语义首锚应按SU-000963-P0041归入全局canonical。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-000963-P0041",
+        "evidence_excerpt_or_fact": "“五行圆满，可出现这天逆大门，但，也仅仅是出现而已，而是想进入其内，却是做不到，就如我当年般，止步于门外，身心迷失在其内。",
+        "accessed_at": "2026-08-28",
+        "evidence_receipt_id": "RCP-20260828-0568",
+        "status": "supported",
+        "notes": "2026-08-28 M2-N1-0044 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0044 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+      }
+    },
+    "source:SRC-DAOINFO-DB": {
+      "path": "data/research/sources.tsv",
+      "line": 9,
+      "raw_line_bytes": 342,
+      "raw_line_sha256": "916C27B39A76152F554358FC56929E24E015EE5E0B8DEAD11CEFB28307855F69",
+      "record_sha256": "55567B943C67A919E832032B77BC5358727FD7364D58BDC5471531B1A4C2BF78",
+      "record": {
+        "source_id": "SRC-DAOINFO-DB",
+        "tier": "authoritative-reference",
+        "language": "zh",
+        "source_kind": "institutional-reference",
+        "authority_level": "scholarly",
+        "title": "道教文化中心资料库",
+        "publisher_or_owner": "蓬瀛仙馆道教文化资料库",
+        "locator": "https://zh.daoinfo.org/",
+        "accessed_at": "2026-08-10",
+        "allowed_use": "道教术语、内丹修炼、典籍与制度的中文专业检索入口",
+        "notes": "条目须回引所列原典或专业参考文献；不得仅凭站内摘要声称最早出处。"
+      }
+    }
+  },
+  "reading": {
+    "source_id": "SRC-LOCAL-CRITICAL",
+    "accessed_at": "2026-09-19",
+    "actual_new_round": {
+      "windows": {
+        "281": [
+          [
+            19,
+            19
+          ]
+        ],
+        "342": [
+          [
+            55,
+            67
+          ]
+        ],
+        "505": [
+          [
+            20,
+            38
+          ]
+        ],
+        "564": [
+          [
+            61,
+            61
+          ]
+        ],
+        "706": [
+          [
+            35,
+            49
+          ]
+        ],
+        "708": [
+          [
+            35,
+            62
+          ]
+        ],
+        "710": [
+          [
+            1,
+            18
+          ]
+        ],
+        "715": [
+          [
+            44,
+            54
+          ]
+        ],
+        "948": [
+          [
+            38,
+            45
+          ]
+        ],
+        "953": [
+          [
+            9,
+            13
+          ]
+        ],
+        "955": [
+          [
+            24,
+            36
+          ]
+        ],
+        "959": [
+          [
+            1,
+            35
+          ]
+        ],
+        "960": [
+          [
+            1,
+            51
+          ]
+        ],
+        "961": [
+          [
+            1,
+            56
+          ]
+        ],
+        "963": [
+          [
+            1,
+            66
+          ]
+        ],
+        "964": [
+          [
+            1,
+            22
+          ]
+        ],
+        "1132": [
+          [
+            35,
+            51
+          ]
+        ],
+        "1168": [
+          [
+            35,
+            57
+          ]
+        ],
+        "1169": [
+          [
+            1,
+            12
+          ]
+        ],
+        "1207": [
+          [
+            20,
+            39
+          ]
+        ],
+        "1340": [
+          [
+            40,
+            40
+          ]
+        ],
+        "1898": [
+          [
+            42,
+            54
+          ]
+        ],
+        "1899": [
+          [
+            1,
+            40
+          ]
+        ]
+      },
+      "additional_complete_paragraphs": [
+        "SU-000710-P0024",
+        "SU-000861-P0005",
+        "SU-001025-P0031",
+        "SU-001106-P0053",
+        "SU-001249-P0044"
+      ],
+      "paragraph_count": 493,
+      "ordered_paragraph_projection_sha256": "06C15BC9E7B6679D7BDF516DF019AC90AD5194C70AC5FF476AB116AD94F23E88",
+      "search": {
+        "天地之门": {
+          "paragraph_count": 5,
+          "occurrences": 5,
+          "ordered_hits_sha256": "4FF9F1810F7D6F2766E0B12D970C4ACA3CEB2C3BDDED88CE9385A277C6171C20"
+        },
+        "天逆大门": {
+          "paragraph_count": 17,
+          "occurrences": 17,
+          "ordered_hits_sha256": "094A1C3D0BEAE81F84A4DC6FF3C12FFEF1D2F709D1EEA6234F0E8A2DB94A1007"
+        },
+        "日月印记": {
+          "paragraph_count": 5,
+          "occurrences": 5,
+          "ordered_hits_sha256": "D646D33135B8B1CAF4A4D06B73CB978C82364D53663B0534E41541AC1B9EAC11"
+        },
+        "昆虚修真宗": {
+          "paragraph_count": 10,
+          "occurrences": 12,
+          "ordered_hits_sha256": "9E1F694AE45D59DADF031FB21713AB590C7372BA4E73B164D62E515EB2636E0D"
+        },
+        "天逆阴阳": {
+          "paragraph_count": 0,
+          "occurrences": 0,
+          "ordered_hits_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+        }
+      }
+    },
+    "heading_anchors": {
+      "SU-000959#heading": {
+        "source_line": 60369,
+        "heading_critical": "第973章 天逆阴阳",
+        "heading_text_sha256": "C966BCF4F8CE232252356EA2F9F76053F496A16FCEBD760EC0E00F78769095DD"
+      },
+      "SU-000960#heading": {
+        "source_line": 60431,
+        "heading_critical": "第974章 昆虚圣女？",
+        "heading_text_sha256": "780EF73FEE4337265FE74C6DDB98E97EC8C7F2636903DF6AECF6474A7EECF53F"
+      },
+      "SU-001898#heading": {
+        "source_line": 115859,
+        "heading_critical": "第1907章 天逆大门！",
+        "heading_text_sha256": "5B6743D8E10787633AABBDF17FC58E8E31C0A0EE0887B3B3B16D61B41C997A4F"
+      }
+    },
+    "upstream_reading": "完整读root八项第三裁；读counter第1—126行文学论证及外源边界，不声称重新读取其全部锁JSON或810段。六完整ledger和包内记录及本提案相关原表行亲读。本人本轮493段实读另锁，不挪用root的658段；与前一鬼眼稿重叠953P0009—P0013为本轮再次显示重读，不把两稿读量相加称独立通读。",
+    "bounded_source_depth": "小说仅本地critical；外部仅实际回开857既有两页中文专业参考，没有外部小说文本／英译／平台。除该有限词义定位外，不把local-authorial-recombination当最早出处、外源穷尽或作者首创。",
+    "heading_search": "全部source-units标题扫描：天逆阴阳仅SU-000959#heading；天逆大门仅SU-001898#heading；天地之门无标题。"
+  },
+  "source_anchors": {
+    "SU-000281-P0019": {
+      "source_line": 17418,
+      "critical_sha256": "818D27D69CFD405AFEB8E7F76635B8250654F3FA1D28310E3299CD3C3181DB29"
+    },
+    "SU-000342-P0062": {
+      "source_line": 21703,
+      "critical_sha256": "D44FA5CA8B5D89FF49111C9EF2474EDA851F96A4FC0650B1B3595610D7B1CD4D"
+    },
+    "SU-000505-P0028": {
+      "source_line": 32617,
+      "critical_sha256": "546D1A87B8503C7C6B91F158845404E95F723604A9BAB1DFA9C5D8D2813929B2"
+    },
+    "SU-000505-P0031": {
+      "source_line": 32620,
+      "critical_sha256": "3DE41CB8617B6258D66D523720B1E8F98430DD26628FFD71B65C3B7F7F201DF6"
+    },
+    "SU-000564-P0061": {
+      "source_line": 36502,
+      "critical_sha256": "AB504BC6A92E3546CC4001187BF07EE7A00E3C7571FAB59A176FBEC32BD716ED"
+    },
+    "SU-000706-P0045": {
+      "source_line": 45537,
+      "critical_sha256": "D1133C6D78D659DE732082CF537351412F1DD60177D64EE02A041A83D10DE7D8"
+    },
+    "SU-000708-P0049": {
+      "source_line": 45682,
+      "critical_sha256": "95D525C3422B6C5CC154B1C55EBED8CEFC9295D40942271B1192968B86B504DA"
+    },
+    "SU-000708-P0051": {
+      "source_line": 45684,
+      "critical_sha256": "388A7B4616A3FEB3F8E60475865F8EAF0F208AA00C5C4C4854673B2AA9106B39"
+    },
+    "SU-000708-P0060": {
+      "source_line": 45693,
+      "critical_sha256": "9F4D70F03F5B31994B993B3C321EBEC467129BD7A951299070FAAF7ABEA6B5FD"
+    },
+    "SU-000710-P0001": {
+      "source_line": 45747,
+      "critical_sha256": "2B1ED6B2DC6E5198FF437A8FFC9B3E1BD06D48874940DB3B3C2F7D87CB35B5E9"
+    },
+    "SU-000710-P0009": {
+      "source_line": 45755,
+      "critical_sha256": "F7D92F65F844AFD95DBECA297DE86726ABA8CBCB834EEE2B00723FC4B19C0CEF"
+    },
+    "SU-000710-P0010": {
+      "source_line": 45756,
+      "critical_sha256": "44E8D5E5D087FDB1C2B89A452520A1DC7E26C41459A238E43EE9EC87CEB9905F"
+    },
+    "SU-000710-P0024": {
+      "source_line": 45770,
+      "critical_sha256": "1DD4301005B00BFB47D5F0ECBD4077EB482B75D7B4F50CE0ABB706174AB2B277"
+    },
+    "SU-000715-P0044": {
+      "source_line": 46086,
+      "critical_sha256": "710A730F58382896699D6B0A0C7D12A058D09DB4F96613CC4535E78AFECE3924"
+    },
+    "SU-000715-P0048": {
+      "source_line": 46090,
+      "critical_sha256": "520D00478D10BDD10566750802AA7F69D234DBDFC086BD0D5F7C53E8E4AB6FA3"
+    },
+    "SU-000715-P0049": {
+      "source_line": 46091,
+      "critical_sha256": "696324C6DDEF2EE791BEFB070E105A53E835FBC94F330A0EF93E3A7BC37301A6"
+    },
+    "SU-000861-P0005": {
+      "source_line": 54602,
+      "critical_sha256": "628B01C6DE26E73CA9DA2972B3721B02DA6F5F72788E9F00CACA7886C955F10E"
+    },
+    "SU-000948-P0041": {
+      "source_line": 59806,
+      "critical_sha256": "6A1F39867F5FF57D3759F1EA798E083992F0415F3C42B3A3D107B705DB5050DD"
+    },
+    "SU-000953-P0010": {
+      "source_line": 60070,
+      "critical_sha256": "66AFFA269951778354DEF2D292E1C60D15B639DA1B61C0572D7D8948A6570B99"
+    },
+    "SU-000955-P0029": {
+      "source_line": 60203,
+      "critical_sha256": "9F1A0CC9EA6329B21A431469073E784A1241F52C4570AFBF51F0875E15B0A48A"
+    },
+    "SU-000955-P0030": {
+      "source_line": 60204,
+      "critical_sha256": "4729CB5D2336B869D9EEBE2B99381FE2EE9BDBCD64A1C9623AB6744F9D74E578"
+    },
+    "SU-000955-P0031": {
+      "source_line": 60205,
+      "critical_sha256": "B9B4CD7304BC940EC7B1CBAD394B0629F8B9DA1D97EB92B53D5B2F8CBB3C7FFF"
+    },
+    "SU-000955-P0036": {
+      "source_line": 60210,
+      "critical_sha256": "D8179E7553F4EAC6BE5001EC01798CEF7F95CDF25E912C98991665E41FA9D2F4"
+    },
+    "SU-000959-P0001": {
+      "source_line": 60370,
+      "critical_sha256": "CF5BF3EF7D2DC757B25308BFB1A2309B45DCB2DB89E48CE28BF8BA5097432749"
+    },
+    "SU-000959-P0004": {
+      "source_line": 60373,
+      "critical_sha256": "2C9367FEC21B83CF62B0454E68C485D9A36AE6312CE5AA69D6C59280B025DE8E"
+    },
+    "SU-000959-P0005": {
+      "source_line": 60374,
+      "critical_sha256": "8085EF28BC9F4E9319D2BC767738EA361F301BEBC6979E69A9C719F513623EE1"
+    },
+    "SU-000959-P0006": {
+      "source_line": 60375,
+      "critical_sha256": "D142FDF7C79F352A7230BFB01AEC1F55E4EB957DAD9816A7F3F6C592FA30D7D3"
+    },
+    "SU-000959-P0007": {
+      "source_line": 60376,
+      "critical_sha256": "EA06453A9A9EFADD2D72AB116A8182DB9D792BD3E0BA5BF3BDA4C13BD957573F"
+    },
+    "SU-000959-P0008": {
+      "source_line": 60377,
+      "critical_sha256": "7CA951CFA731670B40482180D21E6FD00DE7BB11A2A5D996E88A57E3CFD5162A"
+    },
+    "SU-000959-P0009": {
+      "source_line": 60378,
+      "critical_sha256": "71579A289813E404445E5CDFE3560EA78A204D284C643185F7A26013E951439B"
+    },
+    "SU-000960-P0016": {
+      "source_line": 60447,
+      "critical_sha256": "A30216B9C55D8C3F3B1651EA6599A2414196BBCFF01DEA6B27048EA56C563407"
+    },
+    "SU-000960-P0028": {
+      "source_line": 60459,
+      "critical_sha256": "718E428CCE89633F382F7169BABC55515DA4EF68C19F3BDFC514F0ACCB733731"
+    },
+    "SU-000960-P0029": {
+      "source_line": 60460,
+      "critical_sha256": "33F3E7F1843F6F673A8526BAD05D629CFC9AE2C3CCD10F2588AE9B2885BCED49"
+    },
+    "SU-000960-P0030": {
+      "source_line": 60461,
+      "critical_sha256": "71DC2F2438255BA09AF909687C6EE364D8F23B463403DB0D7EC5B6A1290EB1C4"
+    },
+    "SU-000960-P0032": {
+      "source_line": 60463,
+      "critical_sha256": "9A72F65168982494343A09AD66F70B8957E77A739FF75FB752EA4E59426AFEB9"
+    },
+    "SU-000960-P0033": {
+      "source_line": 60464,
+      "critical_sha256": "FC03ADB3BD6E6AC3225228ED1006D7937EA249C20FE2822F15EEA4DDC0560A2A"
+    },
+    "SU-000960-P0036": {
+      "source_line": 60467,
+      "critical_sha256": "CF66B1BAEF5BDCC6F8F9F111995961F8D511D832BDF481040EACA5721807095F"
+    },
+    "SU-000961-P0001": {
+      "source_line": 60498,
+      "critical_sha256": "AAF1657BB03CAD4793FF894D02191CE95FCE74D99D1612109FD844127810764D"
+    },
+    "SU-000961-P0041": {
+      "source_line": 60538,
+      "critical_sha256": "84D665E05C48F90F2D0D5CAEEDF16315BDC0BFCD0BCD965B3DDAC95A0EC40F55"
+    },
+    "SU-000961-P0042": {
+      "source_line": 60539,
+      "critical_sha256": "336DF264D0A0731923177FA27D83044F41927A283D54D0E770F50653053D63F0"
+    },
+    "SU-000961-P0044": {
+      "source_line": 60541,
+      "critical_sha256": "9498880CBA55AE30FF48B3EB748670107D2ECA3697C8A7F28AD5DD2BBCCA14BF"
+    },
+    "SU-000963-P0001": {
+      "source_line": 60638,
+      "critical_sha256": "34A088AF7E38451A32C31355F9B604782F03DB1EFAF4C458BAE93EBFB5ACEDFF"
+    },
+    "SU-000963-P0015": {
+      "source_line": 60652,
+      "critical_sha256": "8569E2631D1B0E37EC8C8373912EE467DC6DEA33DDD61AD0305B2D96AAB7088E"
+    },
+    "SU-000963-P0032": {
+      "source_line": 60669,
+      "critical_sha256": "46E51D25D3AD5314995B1F3FB52C2CC6EC9ECAD7B1259B8D31AF11C051CE02A2"
+    },
+    "SU-000963-P0035": {
+      "source_line": 60672,
+      "critical_sha256": "5235E6E54B0C3CF1882D1CD8A796A06CF7959934FF4EF7DFD64D215A442D0E42"
+    },
+    "SU-000963-P0036": {
+      "source_line": 60673,
+      "critical_sha256": "E0A36C161F9AFDA8B453BE8DD116AA7E9677BAF6C25DCA708E3A4FC99523D0B5"
+    },
+    "SU-000963-P0038": {
+      "source_line": 60675,
+      "critical_sha256": "1A500052FDC915E222B275C5D94B16484CCD9A13716FDBAF1CAF9269584CD8ED"
+    },
+    "SU-000963-P0039": {
+      "source_line": 60676,
+      "critical_sha256": "C1B6D80B05AF528C4E878E3125C89B0FA74422BDAB2FBFDE6C112B7C4E5D3A93"
+    },
+    "SU-000963-P0041": {
+      "source_line": 60678,
+      "critical_sha256": "DDCD740EB188A70E5EC9892A162E6891D6814A681FEF384D3FF89642D5FA0108"
+    },
+    "SU-000963-P0042": {
+      "source_line": 60679,
+      "critical_sha256": "38F231744106A40CCD1580C8CEB21399F1792D91DE895084FFEB85EC21366286"
+    },
+    "SU-000963-P0044": {
+      "source_line": 60681,
+      "critical_sha256": "F6262219B67CB6B1A7266436FC27DDBB06137FE3DF017D6377E3BD6DF288DB06"
+    },
+    "SU-000963-P0045": {
+      "source_line": 60682,
+      "critical_sha256": "1F5F1B0D2E66A73D981A02ED13948FA6BB511253798084B745A021014C3F4269"
+    },
+    "SU-000963-P0061": {
+      "source_line": 60698,
+      "critical_sha256": "FE223571A47C6827653E5877F6B6A2135029852E555FED7779C0964D70B61A8E"
+    },
+    "SU-000963-P0062": {
+      "source_line": 60699,
+      "critical_sha256": "2CA6EC8A6BDB1A5A259D4C8049D82C1A2DA8E3E85E5B8F66E5F0847011366C13"
+    },
+    "SU-000963-P0063": {
+      "source_line": 60700,
+      "critical_sha256": "C3FEE976E5FD7BE00CAA3337B160BDCB70753C1F1D71E070528836C3949AB217"
+    },
+    "SU-000963-P0064": {
+      "source_line": 60701,
+      "critical_sha256": "DFC66EEE111C4274263B5DAD3FBD24C5CAAA5B0DCEC8D201631A70D297CB9656"
+    },
+    "SU-000964-P0001": {
+      "source_line": 60707,
+      "critical_sha256": "F7A5E5D932E1B010C7A911A5EBAE84628132B15A0AC4976F34A6B501C970C206"
+    },
+    "SU-000964-P0007": {
+      "source_line": 60713,
+      "critical_sha256": "66154A459DBB196166897BDE492E437DA77CA58CC562E82202A5A5A4E015BB9F"
+    },
+    "SU-000964-P0008": {
+      "source_line": 60714,
+      "critical_sha256": "96EBB4A3173DA15ADB8D18A2883B99907560B367A91854B9E66E6FAF32BC75F4"
+    },
+    "SU-000964-P0009": {
+      "source_line": 60715,
+      "critical_sha256": "58F5C0438463532271B352E8BC10CEE0C02C73D8BAEC3C9773AD61C40E6BCFCD"
+    },
+    "SU-001132-P0050": {
+      "source_line": 70653,
+      "critical_sha256": "2974A1BF8368221E6C0A091CC215C8FE9F030CFF16317B4755136C2B24E4CF71"
+    },
+    "SU-001132-P0051": {
+      "source_line": 70654,
+      "critical_sha256": "153AEAAF71FFBA750FB7341239A4965EFC80AF3F34627439A32D39A0D64828B1"
+    },
+    "SU-001168-P0037": {
+      "source_line": 72841,
+      "critical_sha256": "36CCB39472D15246B571F8AF1AA5EF4770F1FF68255BE3D57436FB424A5304BD"
+    },
+    "SU-001168-P0044": {
+      "source_line": 72848,
+      "critical_sha256": "C5CA89FEEA3FDBBEA9A224CEC3506452B760185E9129CCC762000AC95161693C"
+    },
+    "SU-001168-P0045": {
+      "source_line": 72849,
+      "critical_sha256": "478264C1A2CEA699B5C1DF0009A9F4E02C0EA690AE07AC927FF3AC5BE1A108FD"
+    },
+    "SU-001168-P0047": {
+      "source_line": 72851,
+      "critical_sha256": "2EAF8DDD4554DC3F48E779F6BB3F6DA810FE163C08D76CAC539AB14D8F0CF02B"
+    },
+    "SU-001168-P0052": {
+      "source_line": 72856,
+      "critical_sha256": "2B79EBD213915843F256A55255C1EC8910F46FF4B8BC0330C91E93E504351E4B"
+    },
+    "SU-001168-P0057": {
+      "source_line": 72861,
+      "critical_sha256": "C7BCB9B66C602A0C4510AFFC3F8A9DD853A955E9651C9F3A6AF9EED383D3E716"
+    },
+    "SU-001169-P0006": {
+      "source_line": 72870,
+      "critical_sha256": "C5E56FA92FF874F68E54EE36669D336E0BE9314E25B3ED82855FF7B142BAAA0E"
+    },
+    "SU-001207-P0023": {
+      "source_line": 75070,
+      "critical_sha256": "584F998BBB0BC7487F3368EF61D9678230C692F14D2CB86E757536984159C953"
+    },
+    "SU-001207-P0026": {
+      "source_line": 75073,
+      "critical_sha256": "88EF9A34D87FC2CCA734B19E466055B874880D93E955038B9D075403902C2580"
+    },
+    "SU-001207-P0027": {
+      "source_line": 75074,
+      "critical_sha256": "5C048D11C9CC36E84E6F4856985873B0917712F33214FDA09E41BE606EB47F00"
+    },
+    "SU-001207-P0031": {
+      "source_line": 75078,
+      "critical_sha256": "00853C326049D9063937E9F8470EBEB64E952B4BAE494B5CC8578790E15F8895"
+    },
+    "SU-001207-P0038": {
+      "source_line": 75085,
+      "critical_sha256": "B74342FE7F924BED87A15D103C03D5F9A879FE757D677D5C2AB3108F43005D96"
+    },
+    "SU-001340-P0040": {
+      "source_line": 82689,
+      "critical_sha256": "B59A5F377F5C2ACFA4355042A0AD3A5FD2C668B2B2B461C9D37392C59F315757"
+    },
+    "SU-001898-P0051": {
+      "source_line": 115910,
+      "critical_sha256": "6949F09DAAA7564A8461DF040821E4E47542D806CAA2B90E50EA477E5BD7742C"
+    },
+    "SU-001898-P0052": {
+      "source_line": 115911,
+      "critical_sha256": "FFEAA72BCD0D4B23469029A860CE7978BD537984451CEFE6CAE47199FD6436B8"
+    },
+    "SU-001898-P0054": {
+      "source_line": 115913,
+      "critical_sha256": "AA826400F8A45052294277B1AC03A61117E39AE1075AF8D1E408E4DA6DB223AB"
+    },
+    "SU-001899-P0001": {
+      "source_line": 115917,
+      "critical_sha256": "B39889BD49A56BBD5971A0587C5CBDAA02A619B15BE4C613068854446ED45A0A"
+    },
+    "SU-001899-P0002": {
+      "source_line": 115918,
+      "critical_sha256": "0CA43ED3431F848BE31BB42B86593E83BA0F60324AF4A7B93D9546ADCE8A5915"
+    },
+    "SU-001899-P0018": {
+      "source_line": 115934,
+      "critical_sha256": "085DA2049714012C3D9F92380880BE0A4089113C7B77A98E0338CAA6DD645765"
+    },
+    "SU-001899-P0019": {
+      "source_line": 115935,
+      "critical_sha256": "C2EDAD82168890F35408387C87BCF3652A6EBC1031F0B3ECB11A6768F0FB8D90"
+    },
+    "SU-001899-P0024": {
+      "source_line": 115940,
+      "critical_sha256": "CCCD36AB43DC6605FA059C6187CC09A18BDB6F9A56648CC4A1A3EA2A67910ECA"
+    },
+    "SU-001899-P0029": {
+      "source_line": 115945,
+      "critical_sha256": "FDE1A4484A58BA2C7A4ADEB7ABE569AE0A2C5AE4A6D132DA3F19C5FC8425CE86"
+    },
+    "SU-001899-P0037": {
+      "source_line": 115953,
+      "critical_sha256": "C988DAFA7B6DD96B11EA4666F2E8685F7CC74A2AB838ADDCDCAD228BA560AEFE"
+    }
+  },
+  "external_observations": [
+    {
+      "proposal_key": "TK-SOURCE-LIANDU",
+      "source_id": "SRC-DAOINFO-DB",
+      "url": "https://zh.daoinfo.org/index.php?title=%E7%85%89%E5%BA%A6%E5%84%80&variant=zh-hant",
+      "revision_url": "https://zh.daoinfo.org/index.php?title=%E7%85%89%E5%BA%A6%E5%84%80&oldid=11945",
+      "title": "煉度儀",
+      "accessed_at": "2026-09-19",
+      "locator": "由來（现代释义）；程式內容（转引《靈寶玉鑒》）",
+      "short_exact_excerpt": "真陽之氣",
+      "observation": "由來段用此词说明内炼与炼度；程式內容所引《靈寶玉鑒》也含同短语。现代专业资料页和它转引的典籍分层，不把资料页当独立校读过的古籍版本。",
+      "limit": "仅核页上短词与相应传统语境；不证明小说红霞的仪式机制、直接借用或最早词例。未保存完整HTML，此对象C只锁本次观察与摘录。",
+      "observation_sha256": "C167745546A58C3C84641824F3DBBBF89651DA4DD2D4E1FB1C8B650F3F163824"
+    },
+    {
+      "proposal_key": "TK-SOURCE-SHUOWANG",
+      "source_id": "SRC-DAOINFO-DB",
+      "url": "https://zh.daoinfo.org/wiki/%E6%9C%94%E6%9C%9B",
+      "revision_url": "https://zh.daoinfo.org/index.php?title=%E6%9C%94%E6%9C%9B&oldid=11423",
+      "title": "朔望",
+      "accessed_at": "2026-09-19",
+      "locator": "条目正文转引《修煉須知》的内丹段",
+      "short_exact_excerpt": "真陽充滿",
+      "observation": "现代资料条目在所引《修煉須知》中使用此词，证明传统内丹语汇已有真阳表层，不能据网页叙述替小说红霞制定规则。",
+      "limit": "未独立校勘《修煉須知》的版本、作者或最早年代；此对象C仅锁本次观察与短摘录。",
+      "observation_sha256": "5135A0B9F9C5B8B610ECFFE4B6BFD657326C596F01D4A59FD101D51C652A58D7"
+    }
+  ],
+  "payload": {
+    "n1_replacements": [
+      {
+        "proposal_key": "TK-N1-859",
+        "item_id": "NOM-000859",
+        "original_ledger_key": "ledger:NOM-000859",
+        "original_package_key": "package:NOM-000859",
+        "revised_record": {
+          "item_id": "NOM-000859",
+          "batch_id": "M2-N1-0043",
+          "zh_form": "天逆阴阳",
+          "kind": "poetic-compound",
+          "context_anchor": "SU-000959#heading",
+          "anchor_excerpt": "第973章 天逆阴阳",
+          "morphology": "[天逆]＋[阴阳]。",
+          "morphology_rationale": "两个完整设定根并置构成题名；当前不将其虚构为已证施术句法。",
+          "novel_sense": "“天逆阴阳”作为章题，概括并前瞻天逆珠从五行圆满转入补全阴阳的这一轮变化：959中王林由天逆抖动推断极阳符合需求，想到破局；961P0041—P0044才实际吸收极阳之火并使日印发亮，963P0015见太阳图案转动，P0042明说阴阳整体达到半圆满，即日阳这一面受补，不是把阳面再切成一半。正文没有同名术法或器物。",
+          "counterexamples": "不把“天逆阴阳”当正文具名神通、独立器物或一套阴阳功法；它是章题，对应天逆珠在五行圆满后补全阴阳的阶段性变化。",
+          "uncertainty_confidence": "题名身份、959的需求推断与破局打算，以及961—963的吸收、日印变化和阴阳整体半圆满有明文；后续印证不能倒作959已完成的全部事实，但诗题可以前瞻。月印何时补足、阴阳全圆满的全部效果及更远题意，不由本章题先行断定。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed"
+        },
+        "revised_record_sha256": "6E9750FB45535F96CDB6EAC3F2D9B42E3B514F83CC8511318FFCAE47668432F5",
+        "revised_package_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把“天逆阴阳”当正文具名神通、独立器物或一套阴阳功法；它是章题，对应天逆珠在五行圆满后补全阴阳的阶段性变化。",
+          "item_id": "NOM-000859",
+          "morphology": "[天逆]＋[阴阳]。",
+          "morphology_rationale": "两个完整设定根并置构成题名；当前不将其虚构为已证施术句法。",
+          "novel_sense": "“天逆阴阳”作为章题，概括并前瞻天逆珠从五行圆满转入补全阴阳的这一轮变化：959中王林由天逆抖动推断极阳符合需求，想到破局；961P0041—P0044才实际吸收极阳之火并使日印发亮，963P0015见太阳图案转动，P0042明说阴阳整体达到半圆满，即日阳这一面受补，不是把阳面再切成一半。正文没有同名术法或器物。",
+          "search_scope": "完整天逆阴阳只在SU-000959#heading检出，正文0段。实际核读SU-000959-P0001—P0035、SU-000961-P0001—P0056、SU-000963-P0001—P0066、SU-000964-P0001—P0022，另回读SU-000710-P0001—P0018及SU-000715-P0044—P0054；分别标记需求推断、实际吸收发亮、太阳转动与阴阳整体半圆满。不把诗题前瞻判成禁止，也不把后验结果提前放入959。",
+          "uncertainty_confidence": "题名身份、959的需求推断与破局打算，以及961—963的吸收、日印变化和阴阳整体半圆满有明文；后续印证不能倒作959已完成的全部事实，但诗题可以前瞻。月印何时补足、阴阳全圆满的全部效果及更远题意，不由本章题先行断定。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘天逆阴阳’的中文上游；SU-000959#heading只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "revised_package_record_sha256": "62BA6F700B66A88A7845E43A33AAD272CCE0E028517716198AC1218121CE22F9",
+        "changed_ledger_fields": [
+          "novel_sense",
+          "uncertainty_confidence",
+          "producer_task_id",
+          "status"
+        ],
+        "changed_package_fields": [
+          "item_subject_sha256",
+          "novel_sense",
+          "search_scope",
+          "uncertainty_confidence"
+        ],
+        "field_authorship": {
+          "inherited_unchanged_fields": [
+            "item_id",
+            "batch_id",
+            "zh_form",
+            "kind",
+            "context_anchor",
+            "anchor_excerpt",
+            "morphology",
+            "morphology_rationale",
+            "counterexamples"
+          ],
+          "inherited_author": "/root/m2_178_200_close_read",
+          "revised_fields": [
+            "novel_sense",
+            "uncertainty_confidence"
+          ],
+          "revised_author": "/root/r1_v06_rework_producer",
+          "composition_author": "/root/r1_v06_rework_producer"
+        },
+        "constraint": "完整新行只供新链；原item_subject_sha256已失效，不沿用原收据。"
+      },
+      {
+        "proposal_key": "TK-N1-860",
+        "item_id": "NOM-000860",
+        "original_ledger_key": "ledger:NOM-000860",
+        "original_package_key": "package:NOM-000860",
+        "revised_record": {
+          "item_id": "NOM-000860",
+          "batch_id": "M2-N1-0043",
+          "zh_form": "日月印记",
+          "kind": "other",
+          "context_anchor": "SU-000959-P0007",
+          "anchor_excerpt": "但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。",
+          "morphology": "[日月]＋[印记（表征／烙印类名）]。",
+          "morphology_rationale": "天逆珠表面的日月印记在多次尝试后仍不变化，‘日月’是印记包含的两种天体图形，‘印记’则是附在珠上的可观察标志。",
+          "novel_sense": "‘日月印记’是天逆珠表面代表日与月的两组标志；王林尝试多种方法后，它们仍未发生变化，显示珠子尚缺开启条件。它们是器物上的具体印记，不是日月意境的泛称。",
+          "counterexamples": "不把日月印记泛化成日月意境或人物胎记，不把太阳印记单独变化等同日月两组均已圆满。本项限定天逆珠表面标志；1168P0045／P0047及1169P0006端木童子由眼中幻出的轮回封印印记，是不同载体、不同施术情境的同形用例，不并入本owner。",
+          "uncertainty_confidence": "珠表日月位置及959P0007回顾此前尝试无变化为高置信；961随后日印发亮，963—964及1132已明说尚需极阴，不能把所需力量本身继续列为未知。极阴如何补足、印记全部功能及最终结合方式在这些场景仍未说尽，早场不得提前写入后见结果。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed"
+        },
+        "revised_record_sha256": "F135BC23BBFA1496D0A1072615B1C7EB022BC7B7A7F592BF44642D893DCDAD11",
+        "revised_package_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把日月印记泛化成日月意境或人物胎记，不把太阳印记单独变化等同日月两组均已圆满。本项限定天逆珠表面标志；1168P0045／P0047及1169P0006端木童子由眼中幻出的轮回封印印记，是不同载体、不同施术情境的同形用例，不并入本owner。",
+          "item_id": "NOM-000860",
+          "morphology": "[日月]＋[印记（表征／烙印类名）]。",
+          "morphology_rationale": "天逆珠表面的日月印记在多次尝试后仍不变化，‘日月’是印记包含的两种天体图形，‘印记’则是附在珠上的可观察标志。",
+          "novel_sense": "‘日月印记’是天逆珠表面代表日与月的两组标志；王林尝试多种方法后，它们仍未发生变化，显示珠子尚缺开启条件。它们是器物上的具体印记，不是日月意境的泛称。",
+          "search_scope": "日月印记全书5正文段：天逆本项正证SU-000959-P0007、SU-000961-P0044；排除的端木童子同形术法印记SU-001168-P0045、SU-001168-P0047、SU-001169-P0006。实际连读1168P0035—P0057及1169P0001—P0012验证异义。先行日月两半见SU-000710-P0010，阴阳需求见959P0005—P0006，极阴后见说明见963P0042、964P0009、1132P0050—P0051，不能将未知范围越过这些明证。",
+          "uncertainty_confidence": "珠表日月位置及959P0007回顾此前尝试无变化为高置信；961随后日印发亮，963—964及1132已明说尚需极阴，不能把所需力量本身继续列为未知。极阴如何补足、印记全部功能及最终结合方式在这些场景仍未说尽，早场不得提前写入后见结果。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘日月印记’的中文上游；SU-000959-P0007只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "revised_package_record_sha256": "049B0B72A901EC2B1803E2542772461A7A7B6939DA2437C0B64BE24ECBD67222",
+        "changed_ledger_fields": [
+          "counterexamples",
+          "uncertainty_confidence",
+          "producer_task_id",
+          "status"
+        ],
+        "changed_package_fields": [
+          "counterexamples",
+          "item_subject_sha256",
+          "search_scope",
+          "uncertainty_confidence"
+        ],
+        "field_authorship": {
+          "inherited_unchanged_fields": [
+            "item_id",
+            "batch_id",
+            "zh_form",
+            "kind",
+            "context_anchor",
+            "anchor_excerpt",
+            "morphology",
+            "morphology_rationale",
+            "novel_sense"
+          ],
+          "inherited_author": "/root/m2_178_200_close_read",
+          "revised_fields": [
+            "counterexamples",
+            "uncertainty_confidence"
+          ],
+          "revised_author": "/root/r1_v06_rework_producer",
+          "composition_author": "/root/r1_v06_rework_producer"
+        },
+        "constraint": "完整新行只供新链；原item_subject_sha256已失效，不沿用原收据。"
+      },
+      {
+        "proposal_key": "TK-N1-863",
+        "item_id": "NOM-000863",
+        "original_ledger_key": "ledger:NOM-000863",
+        "original_package_key": "package:NOM-000863",
+        "revised_record": {
+          "item_id": "NOM-000863",
+          "batch_id": "M2-N1-0044",
+          "zh_form": "昆虚修真宗",
+          "kind": "organization",
+          "context_anchor": "SU-000960-P0028",
+          "anchor_excerpt": "“这大罗星，本不属于天运星范围内，是老夫当年费了很大的心血，完成了昆虚修真宗的一个人级任务，这才被获赠了此星！",
+          "morphology": "[昆虚]＋[修真]＋[宗]。",
+          "morphology_rationale": "‘昆虚’为专名限定，‘修真’为修行性质限定，‘宗’构成世人使用的机构称谓；保留三层切分。其实际制度性质须依960P0033的九级修真国明说，不能仅据宗字推成普通宗门。",
+          "novel_sense": "‘昆虚修真宗’在凌天候的介绍中，是联盟星域唯一的九级修真国，世人以修真宗称之；它能发布任务并授予修真星。凌天候回忆自己完成其人级任务，因而获赠大罗星，不能误写为天运子获赠。它不是整个昆虚星域，也不能停留在王林最初猜测的普通宗派理解。",
+          "counterexamples": "不把昆虚修真宗等同整个昆虚星域，不由宗字抹掉其九级修真国性质，也不把制度性的任务授星当私人馈赠；凌天候与天运子曾一同受邀进入昆虚，不等于两人都完成同一获星任务，更不能把受赠者改为天运子。",
+          "uncertainty_confidence": "高：960P0028—P0030的连续引语明确由凌天候讲述自己获星，P0033明说唯一九级修真国。其具体驻地、完整权力结构及与昆虚地域、修真联盟等的全套制度关系仍未展开；九级这一已明层级不再列为未知。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed"
+        },
+        "revised_record_sha256": "6188BE5E1264B4EDE05F474B38913AAC9E8553EB34E882B0FAF711F7A826FF4F",
+        "revised_package_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把昆虚修真宗等同整个昆虚星域，不由宗字抹掉其九级修真国性质，也不把制度性的任务授星当私人馈赠；凌天候与天运子曾一同受邀进入昆虚，不等于两人都完成同一获星任务，更不能把受赠者改为天运子。",
+          "item_id": "NOM-000863",
+          "morphology": "[昆虚]＋[修真]＋[宗]。",
+          "morphology_rationale": "‘昆虚’为专名限定，‘修真’为修行性质限定，‘宗’构成世人使用的机构称谓；保留三层切分。其实际制度性质须依960P0033的九级修真国明说，不能仅据宗字推成普通宗门。",
+          "novel_sense": "‘昆虚修真宗’在凌天候的介绍中，是联盟星域唯一的九级修真国，世人以修真宗称之；它能发布任务并授予修真星。凌天候回忆自己完成其人级任务，因而获赠大罗星，不能误写为天运子获赠。它不是整个昆虚星域，也不能停留在王林最初猜测的普通宗派理解。",
+          "search_scope": "完整昆虚修真宗全文10正文段12次，均在SU-000960／000961，已逐段结合连续场景读；960P0028—P0030为凌天候获星自述，P0032是王林猜宗派，P0033给九级修真国解释，P0036是一同受邀而非共同获星。kind=organization保留，其他昆虚地理与权力关系不据同字直接并项。",
+          "uncertainty_confidence": "高：960P0028—P0030的连续引语明确由凌天候讲述自己获星，P0033明说唯一九级修真国。其具体驻地、完整权力结构及与昆虚地域、修真联盟等的全套制度关系仍未展开；九级这一已明层级不再列为未知。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘昆虚修真宗’的中文上游；SU-000960-P0028只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "revised_package_record_sha256": "DE165020DA800AAA37CCB6BC5F583537967AD670136B426475ADA4E9D881E9EE",
+        "changed_ledger_fields": [
+          "morphology_rationale",
+          "novel_sense",
+          "counterexamples",
+          "uncertainty_confidence",
+          "producer_task_id",
+          "status"
+        ],
+        "changed_package_fields": [
+          "counterexamples",
+          "item_subject_sha256",
+          "morphology_rationale",
+          "novel_sense",
+          "search_scope",
+          "uncertainty_confidence"
+        ],
+        "field_authorship": {
+          "inherited_unchanged_fields": [
+            "item_id",
+            "batch_id",
+            "zh_form",
+            "kind",
+            "context_anchor",
+            "anchor_excerpt",
+            "morphology"
+          ],
+          "inherited_author": "/root/m2_178_200_close_read",
+          "revised_fields": [
+            "morphology_rationale",
+            "novel_sense",
+            "counterexamples",
+            "uncertainty_confidence"
+          ],
+          "revised_author": "/root/r1_v06_rework_producer",
+          "composition_author": "/root/r1_v06_rework_producer"
+        },
+        "constraint": "完整新行只供新链；原item_subject_sha256已失效，不沿用原收据。"
+      },
+      {
+        "proposal_key": "TK-N1-864",
+        "item_id": "NOM-000864",
+        "original_ledger_key": "ledger:NOM-000864",
+        "original_package_key": "package:NOM-000864",
+        "revised_record": {
+          "item_id": "NOM-000864",
+          "batch_id": "M2-N1-0044",
+          "zh_form": "天逆大门",
+          "kind": "artifact",
+          "context_anchor": "SU-000963-P0041",
+          "anchor_excerpt": "“五行圆满，可出现这天逆大门，但，也仅仅是出现而已，而是想进入其内，却是做不到，就如我当年般，止步于门外，身心迷失在其内。",
+          "morphology": "[天逆]＋[大门]。",
+          "morphology_rationale": "天逆限定可进入的器物／门户‘大门’，此处绝非门派类名。",
+          "novel_sense": "天逆大门是与天逆珠相连的巨大门户，既可外显，也可在神识进入天逆后所见空间中显现。706P0045先有紫门，708再现并开缝，王林身子停门外而心神被摄入，710苏醒仍在门外；这些早证与963完整称名连续。963极阳使迷失的心神清醒，逆溯生命与本源的体验发生于将踏下的一刹那，P0061—P0062收束为脚仍悬空，不能据此认定此时肉身已深入。1207明确元神从门内走出再退入；1898神识入珠的框架下，1899明确写整个人完全踏入并见山、塔、骸骨，随后离开该片空间。它是进入天逆秘密的门户，不是另一件独立法宝。",
+          "counterexamples": "不当现实宫门、普通传送门或第二件独立法宝；须区分门显现、开缝、心神所见和具体进入／退出。不能以五行阶段仅能止步门外抹掉708已开缝的事实，也不能把963将入瞬间的逆溯或1899神识入珠框架下的完全踏入改写为已证肉身实体穿行。964王林将飞鸟理解为心神象征，不由门户名称裁定其前世。",
+          "uncertainty_confidence": "高：内外显现、早期开缝与迷失、极阳唤醒，以及1207元神出入和1899神识入珠后深入所见均有具体时点。不能笼统称是否可反复出入全未知；仍未定普遍自主开启条件、门户核心机制及空间全貌，不把不同阶段的已见范围合成一张完整空间图。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed"
+        },
+        "revised_record_sha256": "858B51A66CB8872997130F65F8FC9BEFBFBA7E0756F030BC50EAC8812CA57CB2",
+        "revised_package_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不当现实宫门、普通传送门或第二件独立法宝；须区分门显现、开缝、心神所见和具体进入／退出。不能以五行阶段仅能止步门外抹掉708已开缝的事实，也不能把963将入瞬间的逆溯或1899神识入珠框架下的完全踏入改写为已证肉身实体穿行。964王林将飞鸟理解为心神象征，不由门户名称裁定其前世。",
+          "item_id": "NOM-000864",
+          "morphology": "[天逆]＋[大门]。",
+          "morphology_rationale": "天逆限定可进入的器物／门户‘大门’，此处绝非门派类名。",
+          "novel_sense": "天逆大门是与天逆珠相连的巨大门户，既可外显，也可在神识进入天逆后所见空间中显现。706P0045先有紫门，708再现并开缝，王林身子停门外而心神被摄入，710苏醒仍在门外；这些早证与963完整称名连续。963极阳使迷失的心神清醒，逆溯生命与本源的体验发生于将踏下的一刹那，P0061—P0062收束为脚仍悬空，不能据此认定此时肉身已深入。1207明确元神从门内走出再退入；1898神识入珠的框架下，1899明确写整个人完全踏入并见山、塔、骸骨，随后离开该片空间。它是进入天逆秘密的门户，不是另一件独立法宝。",
+          "search_scope": "天逆大门全文17正文段及1898题头；天地之门全文5段，均逐段复核，完整称形首锚仍SU-000963-P0041，706为同一门户先行描写、708P0049为天地之门先形。连续窗：706P0035—P0049、708P0035—P0062、710P0001—P0018、963全66段、964P0001—P0022、1207P0020—P0039、1898P0042—P0054、1899P0001—P0040。1249P0044后出回想依旧带好似，不据此抹去964的心神象征自释。未知须分时，不把1899框架改成肉身旅行。",
+          "uncertainty_confidence": "高：内外显现、早期开缝与迷失、极阳唤醒，以及1207元神出入和1899神识入珠后深入所见均有具体时点。不能笼统称是否可反复出入全未知；仍未定普遍自主开启条件、门户核心机制及空间全貌，不把不同阶段的已见范围合成一张完整空间图。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘天逆大门’的中文上游；SU-000963-P0041只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "revised_package_record_sha256": "4F94DAC5B33DC290882445C2C526205C8F5B568C7FAFEC802F390FA65B994567",
+        "changed_ledger_fields": [
+          "novel_sense",
+          "counterexamples",
+          "uncertainty_confidence",
+          "producer_task_id",
+          "status"
+        ],
+        "changed_package_fields": [
+          "counterexamples",
+          "item_subject_sha256",
+          "novel_sense",
+          "search_scope",
+          "uncertainty_confidence"
+        ],
+        "field_authorship": {
+          "inherited_unchanged_fields": [
+            "item_id",
+            "batch_id",
+            "zh_form",
+            "kind",
+            "context_anchor",
+            "anchor_excerpt",
+            "morphology",
+            "morphology_rationale"
+          ],
+          "inherited_author": "/root/m2_178_200_close_read",
+          "revised_fields": [
+            "novel_sense",
+            "counterexamples",
+            "uncertainty_confidence"
+          ],
+          "revised_author": "/root/r1_v06_rework_producer",
+          "composition_author": "/root/r1_v06_rework_producer"
+        },
+        "constraint": "完整新行只供新链；原item_subject_sha256已失效，不沿用原收据。"
+      }
+    ],
+    "package_only_field_successors": [
+      {
+        "proposal_key": "TK-PACKAGE-857",
+        "original_key": "package:NOM-000857",
+        "literary_field": "upstream_or_no_source",
+        "original_field_sha256": "94541FEA3BDFF5F2F2CE020E0B01BC0B27B97460BA58EC7B45A6AD7D44994F2A",
+        "revised_field_sha256": "626ECEFE3F34752E174DC3F21CAEBA500AB2140B557FDB6120EBFCCE801337AF",
+        "revised_package_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把真阳当人物、星体或修士境界，也不把所有阳光都归入本项；它限极阳之日的红霞异象及同一阳性火力语境。",
+          "item_id": "NOM-000857",
+          "morphology": "[真]＋[阳]。",
+          "morphology_rationale": "说话人回首身世才知出生时红霞名为真阳，又把那天定为极阳之日；‘真’区别红霞的特殊阳象，‘阳’由日时和天象共同解释。",
+          "novel_sense": "叙述者回望出生异象时，把当日笼罩天地的红霞称为“真阳”，并以自己生于极阳之日相连；另处“真阳之火”也写正午灵气的灼烈阳性。这里是极阳火力与红霞异象的名称，不是人物或星体名。",
+          "search_scope": "中文校勘本完整表层证据锚：‘真阳’：SU-000948-P0041、SU-000953-P0010。",
+          "uncertainty_confidence": "出生日红霞、极阳关联与正午真阳之火的灼烈性质为高置信；两处“真阳”是否属于完全相同的体系化概念、其宇宙机制如何，叙述未作定义。",
+          "upstream_or_no_source": {
+            "disposition": "supported-upstream",
+            "rationale": "SRC-DAOINFO-DB@https://zh.daoinfo.org/index.php?title=%E7%85%89%E5%BA%A6%E5%84%80&variant=zh-hant | 〈煉度儀〉‘由來’为现代释义，‘程式內容’转引《靈寶玉鑒》，两处均有极短词形‘真陽之氣’；SRC-DAOINFO-DB@https://zh.daoinfo.org/wiki/%E6%9C%94%E6%9C%9B | 〈朔望〉所引《修煉須知》有‘真陽充滿’。本次2026-09-19实际核页，只证传统词形及道教内炼语境，不证明小说红霞即炼度仪式、直接借用关系或最早年代；未独立校读原典版本。"
+          }
+        },
+        "revised_package_record_sha256": "E62B8DCAEE56EA7353EAA3DC259DF3F8977C08A0036125B654DCF4CA672F5D0C",
+        "changed_fields": [
+          "item_subject_sha256",
+          "upstream_or_no_source"
+        ],
+        "retained_n1_key": "ledger:NOM-000857",
+        "retained_n1_author": "/root/m2_178_200_close_read",
+        "new_field_author": "/root/r1_v06_rework_producer",
+        "constraint": "完整N1不改、不重署；仅包内该字段和新包装责任归本任务，旧subject不可沿用。"
+      },
+      {
+        "proposal_key": "TK-PACKAGE-858",
+        "original_key": "package:NOM-000858",
+        "literary_field": "search_scope",
+        "original_field_sha256": "1EDFCB71FC7F9FB829138FE9A81A8652863307134636302E1CA3321B8BC8A4B7",
+        "revised_field_sha256": "9D7938116DCDB83321F6059973F286B6F625DEC639C108EE450C07BD7B6E52B4",
+        "revised_package_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把大罗星缩成大罗剑宗，也不把宗名中的“大罗”每次都回指星体；本项是天运星势力范围内、由大罗剑宗独占的一颗修真星。",
+          "item_id": "NOM-000858",
+          "morphology": "“大罗”（修真星专名整体）。",
+          "morphology_rationale": "正文只明称该星‘名为大罗’，没有内部构形证据。",
+          "novel_sense": "大罗是天运星势力范围内一颗修真星的专名，星上只有凌天候所建的大罗剑宗；“大罗剑宗”“大罗派”中的同形片段属于宗派全称，不能反过来把这颗星缩成宗派。",
+          "search_scope": "星名正证SU-000955-P0029—P0031（名为大罗的修真星、唯一大罗剑宗）及P0036大罗修真星；较早长形SU-000342-P0062、SU-000505-P0028—P0032，与SU-000960-P0016—P0033凌天候驻星及获星说明交叉。旧列SU-000281-P0019、SU-000564-P0061仅有宗名大罗剑宗，SU-001340-P0040为庞大罗盘的跨词子串，明确排除星名正证。NOM-000459与858同地owner问题另列待研，不以本字段更正执行并项或迁FORM-000371。",
+          "uncertainty_confidence": "星体身份、宗门唯一性及凌天候创建关系为高置信；星名与宗名谁先谁后、是否另有文化典故没有直接说明。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘大罗’的中文上游；SU-000955-P0029只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "revised_package_record_sha256": "7963499CEEE6C11795BB7BD22FE97370DD9BC648A31E9A170EE35774833362D1",
+        "changed_fields": [
+          "item_subject_sha256",
+          "search_scope"
+        ],
+        "retained_n1_key": "ledger:NOM-000858",
+        "retained_n1_author": "/root/m2_178_200_close_read",
+        "new_field_author": "/root/r1_v06_rework_producer",
+        "constraint": "完整N1不改、不重署；仅包内该字段和新包装责任归本任务，旧subject不可沿用。"
+      }
+    ],
+    "item_content_successors": [
+      {
+        "proposal_key": "TK-ITEM-C-859",
+        "original_key": "candidate:items.tsv:NOM-000859",
+        "revised_record": {
+          "item_id": "NOM-000859",
+          "zh_form": "天逆阴阳",
+          "kind": "poetic-compound",
+          "first_source_unit": "SU-000959",
+          "context_anchor": "SU-000959#heading",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "single",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "TERM-0472",
+          "notes": "本书义：“天逆阴阳”作为章题，概括并前瞻天逆珠从五行圆满转入补全阴阳的这一轮变化：959中王林由天逆抖动推断极阳符合需求，想到破局；961P0041—P0044才实际吸收极阳之火并使日印发亮，963P0015见太阳图案转动，P0042明说阴阳整体达到半圆满，即日阳这一面受补，不是把阳面再切成一半。正文没有同名术法或器物。；构形：[天逆]＋[阴阳]。；义界：不把“天逆阴阳”当正文具名神通、独立器物或一套阴阳功法；它是章题，对应天逆珠在五行圆满后补全阴阳的阶段性变化。；不确定性：题名身份、959的需求推断与破局打算，以及961—963的吸收、日印变化和阴阳整体半圆满有明文；后续印证不能倒作959已完成的全部事实，但诗题可以前瞻。月印何时补足、阴阳全圆满的全部效果及更远题意，不由本章题先行断定。；证据锚：SU-000959#heading。"
+        },
+        "revised_record_sha256": "4FCD4EB420B2AE4EAAB6D544B50506BFFAFB83BA8319229C41FF331EB4C7903B",
+        "changed_fields": [
+          "notes"
+        ],
+        "responsibility": "只修对应中文notes子句；正确未变构形等原属旧作者。其余表列为历史内容预览，不据research_status恢复旧批准。"
+      },
+      {
+        "proposal_key": "TK-ITEM-C-860",
+        "original_key": "candidate:items.tsv:NOM-000860",
+        "revised_record": {
+          "item_id": "NOM-000860",
+          "zh_form": "日月印记",
+          "kind": "other",
+          "first_source_unit": "SU-000959",
+          "context_anchor": "SU-000959-P0007",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "cross-volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "TERM-0473",
+          "notes": "本书义：‘日月印记’是天逆珠表面代表日与月的两组标志；王林尝试多种方法后，它们仍未发生变化，显示珠子尚缺开启条件。它们是器物上的具体印记，不是日月意境的泛称。；构形：[日月]＋[印记（表征／烙印类名）]。；义界：不把日月印记泛化成日月意境或人物胎记，不把太阳印记单独变化等同日月两组均已圆满。本项限定天逆珠表面标志；1168P0045／P0047及1169P0006端木童子由眼中幻出的轮回封印印记，是不同载体、不同施术情境的同形用例，不并入本owner。；不确定性：珠表日月位置及959P0007回顾此前尝试无变化为高置信；961随后日印发亮，963—964及1132已明说尚需极阴，不能把所需力量本身继续列为未知。极阴如何补足、印记全部功能及最终结合方式在这些场景仍未说尽，早场不得提前写入后见结果。；证据锚：SU-000959-P0007。"
+        },
+        "revised_record_sha256": "E7A135B00B29FED3543CE2EB86A455F5BE0A0B88A19A1B07604A6A6DB32FDB3F",
+        "changed_fields": [
+          "notes"
+        ],
+        "responsibility": "只修对应中文notes子句；正确未变构形等原属旧作者。其余表列为历史内容预览，不据research_status恢复旧批准。"
+      },
+      {
+        "proposal_key": "TK-ITEM-C-863",
+        "original_key": "candidate:items.tsv:NOM-000863",
+        "revised_record": {
+          "item_id": "NOM-000863",
+          "zh_form": "昆虚修真宗",
+          "kind": "organization",
+          "first_source_unit": "SU-000960",
+          "context_anchor": "SU-000960-P0028",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "ENT-0381",
+          "notes": "本书义：‘昆虚修真宗’在凌天候的介绍中，是联盟星域唯一的九级修真国，世人以修真宗称之；它能发布任务并授予修真星。凌天候回忆自己完成其人级任务，因而获赠大罗星，不能误写为天运子获赠。它不是整个昆虚星域，也不能停留在王林最初猜测的普通宗派理解。；构形：[昆虚]＋[修真]＋[宗]。；义界：不把昆虚修真宗等同整个昆虚星域，不由宗字抹掉其九级修真国性质，也不把制度性的任务授星当私人馈赠；凌天候与天运子曾一同受邀进入昆虚，不等于两人都完成同一获星任务，更不能把受赠者改为天运子。；不确定性：高：960P0028—P0030的连续引语明确由凌天候讲述自己获星，P0033明说唯一九级修真国。其具体驻地、完整权力结构及与昆虚地域、修真联盟等的全套制度关系仍未展开；九级这一已明层级不再列为未知。；证据锚：SU-000960-P0028。"
+        },
+        "revised_record_sha256": "92C852012AD3C989006C5F9BF402F3EFB6276DA63E93FBD7F049E1911DA22FC5",
+        "changed_fields": [
+          "notes"
+        ],
+        "responsibility": "只修对应中文notes子句；正确未变构形等原属旧作者。其余表列为历史内容预览，不据research_status恢复旧批准。"
+      },
+      {
+        "proposal_key": "TK-ITEM-C-864",
+        "original_key": "candidate:items.tsv:NOM-000864",
+        "revised_record": {
+          "item_id": "NOM-000864",
+          "zh_form": "天逆大门",
+          "kind": "artifact",
+          "first_source_unit": "SU-000963",
+          "context_anchor": "SU-000963-P0041",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "cross-volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "ENT-0382",
+          "notes": "本书义：天逆大门是与天逆珠相连的巨大门户，既可外显，也可在神识进入天逆后所见空间中显现。706P0045先有紫门，708再现并开缝，王林身子停门外而心神被摄入，710苏醒仍在门外；这些早证与963完整称名连续。963极阳使迷失的心神清醒，逆溯生命与本源的体验发生于将踏下的一刹那，P0061—P0062收束为脚仍悬空，不能据此认定此时肉身已深入。1207明确元神从门内走出再退入；1898神识入珠的框架下，1899明确写整个人完全踏入并见山、塔、骸骨，随后离开该片空间。它是进入天逆秘密的门户，不是另一件独立法宝。；构形：[天逆]＋[大门]。；义界：不当现实宫门、普通传送门或第二件独立法宝；须区分门显现、开缝、心神所见和具体进入／退出。不能以五行阶段仅能止步门外抹掉708已开缝的事实，也不能把963将入瞬间的逆溯或1899神识入珠框架下的完全踏入改写为已证肉身实体穿行。964王林将飞鸟理解为心神象征，不由门户名称裁定其前世。；不确定性：高：内外显现、早期开缝与迷失、极阳唤醒，以及1207元神出入和1899神识入珠后深入所见均有具体时点。不能笼统称是否可反复出入全未知；仍未定普遍自主开启条件、门户核心机制及空间全貌，不把不同阶段的已见范围合成一张完整空间图。；证据锚：SU-000963-P0041。"
+        },
+        "revised_record_sha256": "41F1F566AD1F05C0A765F4295B58AEC701F51E637D7F9F095E38A8CEB227960D",
+        "changed_fields": [
+          "notes"
+        ],
+        "responsibility": "只修对应中文notes子句；正确未变构形等原属旧作者。其余表列为历史内容预览，不据research_status恢复旧批准。"
+      },
+      {
+        "proposal_key": "TK-ITEM-F-859",
+        "original_key": "formal:items.tsv:NOM-000859",
+        "revised_record": {
+          "item_id": "NOM-000859",
+          "zh_form": "天逆阴阳",
+          "kind": "poetic-compound",
+          "first_source_unit": "SU-000959",
+          "context_anchor": "SU-000959#heading",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "single",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "TERM-0472",
+          "notes": "本书义：完整‘天逆阴阳’只见SU-000959章题，现归poetic-compound，不把相邻天逆器物与阴阳描写推成独立术名。若后文出现逐字喝名和施术生态，重审类别。；中文构形：词形“天逆阴阳”在SU-000959#heading以完整诗性复合表达入项；构形沿已锁旧N1的[天逆]＋[阴阳]，不把阴阳拆散。锚句“第973章 天逆阴阳”证明词界，不吸收数量词、指示词、动作壳或相邻修饰语。；义界：“天逆阴阳”只在所列诗性复合表达sense内归并；普通叙述中的同字子串、动作短语和不同身份owner均排除。；精确锚：SU-000959#heading。"
+        },
+        "revised_record_sha256": "CB2BD96D37B6A2FC8B7BD597ADAE69F4C6BBD8CAC8E60112D5EEF04916F95DED",
+        "changed_fields": [
+          "notes"
+        ],
+        "responsibility": "原N1的正确构形有界继承到本条notes内容预览，非本producer新造构形；正式残存单字拆分不能反向覆盖已审旧N1。",
+        "constraint": "未写formal；旧表生命周期、receipt与同条其他历史文字不因此全获批准。"
+      },
+      {
+        "proposal_key": "TK-ITEM-F-860",
+        "original_key": "formal:items.tsv:NOM-000860",
+        "revised_record": {
+          "item_id": "NOM-000860",
+          "zh_form": "日月印记",
+          "kind": "other",
+          "first_source_unit": "SU-000959",
+          "context_anchor": "SU-000959-P0007",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "cross-volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "TERM-0473",
+          "notes": "本书义：本书把“日月印记”用于其他稳定称名：正文在SU-000959-P0007以‘但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。’将‘日月印记’锁定为需单独记录且不落入其他类别的设定或事件。反审义界：日月印记是天逆器物上的图纹/状态标识，不是另一件独立artifact。。精确证据为SU-000959-P0007“但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。”。；当前类别由上述中文直证锁定。建立与天逆器物的部件关系；中文构形：词形“日月印记”在SU-000959-P0007以完整其他稳定称名入项；构形沿已锁旧N1的[日月]＋[印记（表征／烙印类名）]，不把印记拆散。锚句“但任凭他如何尝试，最终天逆之上的日月印记，还是没有任何半点变化。”证明词界，不吸收数量词、指示词、动作壳或相邻修饰语。；义界：“日月印记”只在所列其他稳定称名sense内归并；普通叙述中的同字子串、动作短语和不同身份owner均排除。；精确锚：SU-000959-P0007。"
+        },
+        "revised_record_sha256": "AF7BA162536E4DC963B44A969CCDE1815E7995A51FC40E345B47FCB075F94F6E",
+        "changed_fields": [
+          "notes"
+        ],
+        "responsibility": "原N1的正确构形有界继承到本条notes内容预览，非本producer新造构形；正式残存单字拆分不能反向覆盖已审旧N1。",
+        "constraint": "未写formal；旧表生命周期、receipt与同条其他历史文字不因此全获批准。"
+      },
+      {
+        "proposal_key": "TK-ITEM-F-864",
+        "original_key": "formal:items.tsv:NOM-000864",
+        "revised_record": {
+          "item_id": "NOM-000864",
+          "zh_form": "天逆大门",
+          "kind": "artifact",
+          "first_source_unit": "SU-000963",
+          "context_anchor": "SU-000963-P0041",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "cross-volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "ENT-0382",
+          "notes": "本书义：C区召回的是全书同概念“天逆大门”的复现，不是C区新项；完整表层首锚为SU-000963-P0041；SU-000706-P0045已有同一门户先行描写，708有天地之门称形，不能把963称作所有语义的首次出现。；义界：并入全书同概念；禁止把C区召回批次当作新义项；精确锚路线：locked-global-v3-literal-first-anchor；发现证据：data/nomenclature/discovery/m2-curated-c-items-v1.jsonl#M2C-ITEM-0030、data/nomenclature/discovery/m2-curated-c-counter-v1.jsonl#M2C-ITEM-0030、data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000864、data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000864"
+        },
+        "revised_record_sha256": "A3B4A6D4AD5C2774C1F8EF87CA67E1ACA18D8A81E6A2032F29E59D48F22B2B8E",
+        "changed_fields": [
+          "notes"
+        ],
+        "responsibility": "只把语义首锚限缩成完整表层首锚；不改首见owner。",
+        "constraint": "未写formal；旧表生命周期、receipt与同条其他历史文字不因此全获批准。"
+      }
+    ],
+    "claim_successors": [
+      {
+        "proposal_key": "TK-CLAIM-857-A",
+        "replaces_original_keys": [
+          "formal:chinese-origins.tsv:ZHOR-003237",
+          "candidate:chinese-origins.tsv:ZHOR-006779"
+        ],
+        "revised_record": {
+          "item_id": "NOM-000857",
+          "claim_type": "established-sense",
+          "lineage": "classical",
+          "claim_text": "中文上游形义：确认“真阳之气”是道教内炼所得的阳性精气。；本书采用或改写：正文明确把出生红霞命名为真阳，并与极阳之日相连。",
+          "source_id": "SRC-DAOINFO-DB",
+          "locator": "https://zh.daoinfo.org/index.php?title=%E7%85%89%E5%BA%A6%E5%84%80&variant=zh-hant | 〈煉度儀〉由來（现代释义）与程式內容（转引《靈寶玉鑒》）；极短原词‘真陽之氣’",
+          "evidence_excerpt_or_fact": "‘真陽之氣’：现代资料页的内炼解释及所引《靈寶玉鑒》皆见该短词；未独立校读原典。",
+          "accessed_at": "2026-09-19",
+          "status": "proposed",
+          "notes": "只校准资料页定位、极短实引及现代载体／所引典籍层次；原claim_text的有界词义沿用，不证明小说直接借用，不推最早年代。旧claim与receipt保留，新后继待链。"
+        },
+        "revised_record_sha256": "9B064D8A20D50D27C6151211996B02A495C640A81DDCDC4CBEA94AF5BBC20512",
+        "observation_key": "TK-SOURCE-LIANDU",
+        "inherited_fields": [
+          "item_id",
+          "claim_type",
+          "lineage",
+          "claim_text",
+          "source_id"
+        ],
+        "new_responsibility": "URL／定位、摘录事实、访问日期及适用限制；不改857主行。",
+        "producer_task_id": "/root/r1_v06_rework_producer"
+      },
+      {
+        "proposal_key": "TK-CLAIM-857-B",
+        "replaces_original_keys": [
+          "formal:chinese-origins.tsv:ZHOR-003238",
+          "candidate:chinese-origins.tsv:ZHOR-006780"
+        ],
+        "revised_record": {
+          "item_id": "NOM-000857",
+          "claim_type": "established-sense",
+          "lineage": "classical",
+          "claim_text": "中文上游形义：补证真阳在内丹语汇中可表示阳气充盈的状态。；本书采用或改写：正文明确把出生红霞命名为真阳，并与极阳之日相连。",
+          "source_id": "SRC-DAOINFO-DB",
+          "locator": "https://zh.daoinfo.org/wiki/%E6%9C%94%E6%9C%9B | 〈朔望〉正文转引《修煉須知》的内丹段；极短原词‘真陽充滿’",
+          "evidence_excerpt_or_fact": "‘真陽充滿’：该现代资料页所引《修煉須知》的短词；不是本次独立核对的古籍底本。",
+          "accessed_at": "2026-09-19",
+          "status": "proposed",
+          "notes": "只校准资料页定位、极短实引及现代载体／所引典籍层次；原claim_text的有界词义沿用，不证明小说直接借用，不推最早年代。旧claim与receipt保留，新后继待链。"
+        },
+        "revised_record_sha256": "0655329FD92463D6ADE6FBFF0CE278E5522B4CACC3C93094461D72E7F0872C0A",
+        "observation_key": "TK-SOURCE-SHUOWANG",
+        "inherited_fields": [
+          "item_id",
+          "claim_type",
+          "lineage",
+          "claim_text",
+          "source_id"
+        ],
+        "new_responsibility": "URL／定位、摘录事实、访问日期及适用限制；不改857主行。",
+        "producer_task_id": "/root/r1_v06_rework_producer"
+      },
+      {
+        "proposal_key": "TK-CLAIM-863",
+        "replaces_original_keys": [
+          "formal:chinese-origins.tsv:ZHOR-003244",
+          "candidate:chinese-origins.tsv:ZHOR-006786"
+        ],
+        "revised_record": {
+          "item_id": "NOM-000863",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "SU-000960-P0028的获星回述由P0030明确归凌天候：他完成昆虚修真宗人级任务获赠大罗星。P0033说明该势力是联盟星域唯一九级修真国、世称昆虚修真宗，不能停在P0032王林猜普通宗派的理解，也不能将P0036天运子同受邀请当获星者变换。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000960-P0028;SU-000960-P0030;SU-000960-P0032;SU-000960-P0033;SU-000960-P0036",
+          "evidence_excerpt_or_fact": "凌天候语气平淡；唯一的一个九级修真国；我与天运子，当年便是一同获得了邀请。",
+          "accessed_at": "2026-09-19",
+          "status": "proposed",
+          "notes": "有限新文学后继；旧claim和收据不回写，新稳定ID及receipt待独立链和装配。"
+        },
+        "revised_record_sha256": "A6B20C6CE59E38067C046E353DADE4FF7EBA023FB08BB8D5FB7188AA7F16E26F",
+        "producer_task_id": "/root/r1_v06_rework_producer"
+      },
+      {
+        "proposal_key": "TK-CLAIM-864",
+        "replaces_original_keys": [
+          "formal:chinese-origins.tsv:ZHOR-003245",
+          "candidate:chinese-origins.tsv:ZHOR-006787"
+        ],
+        "revised_record": {
+          "item_id": "NOM-000864",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "SU-000963-P0041是完整表层天逆大门的首锚，不是同一门户所有语义首次出现；706P0045天逆紫门、708P0049／P0051／P0060天地之门与963P0035／P0041当年止步门外的回述相接。跨阶段记录同一器物相关门户，不凭完整表层首锚抹掉先描，也不凭963将入瞬间体验认定肉身深入。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000706-P0045;SU-000708-P0049;SU-000708-P0060;SU-000963-P0035;SU-000963-P0041;SU-000963-P0061;SU-000963-P0062",
+          "evidence_excerpt_or_fact": "紫色的大门；天地之门；当年大门打开；此刻的他，还是站在那庞大无比的天逆大门下。",
+          "accessed_at": "2026-09-19",
+          "status": "proposed",
+          "notes": "有限新文学后继；旧claim和收据不回写，新稳定ID及receipt待独立链和装配。"
+        },
+        "revised_record_sha256": "AD4AACBFD2C41FCF5F555188CD7C4E4D35104B1E0F45DB2EBEDCB856FE43C842",
+        "producer_task_id": "/root/r1_v06_rework_producer"
+      }
+    ],
+    "new_limited_form_proposals": [
+      {
+        "proposal_key": "TK-FORM-864-TIANDIZHIMEN",
+        "item_id": "NOM-000864",
+        "zh_form": "天地之门",
+        "relation_type": "other",
+        "first_source_unit": "SU-000708",
+        "context_anchor": "SU-000708-P0049",
+        "source_status": "clean",
+        "alignment_issue_ids": [],
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "accessed_at": "2026-09-19",
+        "notes": "只登记天逆珠五行圆满后巨大门户的早期表层。706先有紫门，708P0049／P0051／P0060明称天地之门，710P0024与861P0005回指天逆经历；963再以天逆大门回述同一门。不改864完整称形首锚963P0041，不新建门户owner，不把未来或其他语境的天地之门一概归入。",
+        "evidence_anchors": [
+          "SU-000706-P0045",
+          "SU-000708-P0049",
+          "SU-000708-P0051",
+          "SU-000708-P0060",
+          "SU-000710-P0024",
+          "SU-000861-P0005",
+          "SU-000963-P0035",
+          "SU-000963-P0041"
+        ],
+        "uncertainty": "以上局部同指强；仍分外显、心神所见、元神出入和后期神识入珠，不由形式关系统判门户空间本体。",
+        "status": "proposed",
+        "producer_task_id": "/root/r1_v06_rework_producer",
+        "component_sha256": "D4CBA4AB1BFA8F17B22B7F17BF1726D1056ED15B46AC315128F4A8D30A45C6EE"
+      }
+    ],
+    "bounded_followup_queue": [
+      {
+        "proposal_key": "TK-QUEUE-459-858",
+        "items": [
+          "NOM-000459",
+          "NOM-000858"
+        ],
+        "current_owners": [
+          "ENT-0180",
+          "ENT-0379"
+        ],
+        "dependent_form": "FORM-000371",
+        "observed_source_anchors": [
+          "SU-000342-P0062",
+          "SU-000505-P0028",
+          "SU-000505-P0031",
+          "SU-000955-P0029",
+          "SU-000955-P0036",
+          "SU-000960-P0016",
+          "SU-000960-P0028",
+          "SU-000960-P0030"
+        ],
+        "reason": "长短形在凌天候驻星／大罗剑宗链中同地风险明确。本次只读双方items与858完整N1，未完整研究459 N1及其相关前态，故不生产退休或owner合并，不迁FORM371。",
+        "next_scope": "另读459完整旧行及双方owner、forms、coverage，提出有界统一方案后独立反审裁定。",
+        "status": "queued-not-approved"
+      },
+      {
+        "proposal_key": "TK-QUEUE-860-2243",
+        "items": [
+          "NOM-000860",
+          "NOM-002243"
+        ],
+        "observed_source_anchors": [
+          "SU-001168-P0037",
+          "SU-001168-P0044",
+          "SU-001168-P0045",
+          "SU-001168-P0047",
+          "SU-001168-P0052",
+          "SU-001169-P0006"
+        ],
+        "reason": "端木童子日月印记在既有轮回大自在神通场景内，不归天逆部件。2243已登记且notes有未施展／已施展的时点张力，本次只读其items行和相关场景，不批准完整N1，不自动另建印记owner。",
+        "next_scope": "转2243既有义项链有界核验；本稿对860排除不依赖2243获得接受。",
+        "status": "queued-not-approved"
+      }
+    ],
+    "unchanged_dependencies": {
+      "n1_original_keys": [
+        "ledger:NOM-000857",
+        "ledger:NOM-000858"
+      ],
+      "initial_claim_keys": [
+        "formal:chinese-origins.tsv:ZHOR-003236",
+        "candidate:chinese-origins.tsv:ZHOR-006778",
+        "formal:chinese-origins.tsv:ZHOR-003239",
+        "candidate:chinese-origins.tsv:ZHOR-006781",
+        "formal:chinese-origins.tsv:ZHOR-003240",
+        "candidate:chinese-origins.tsv:ZHOR-006782",
+        "formal:chinese-origins.tsv:ZHOR-003241",
+        "candidate:chinese-origins.tsv:ZHOR-006783"
+      ],
+      "not_reopened": [
+        "NOM-000861",
+        "NOM-000862"
+      ],
+      "meaning": "857、858完整旧N1原作者和全部字段不变；仅下列包字段和来源附件另走新链。861／862不在本轮载荷，沿root有界裁定，不重新签整项或附属英文层。"
+    }
+  },
+  "payload_sha256": "540249AE2C8DEAABC3BDE71B16CEB00B05E6CBE406A6D98741D6D377D0F6F09B",
+  "assembly_boundary": "本稿不执行任何正式表、基线、patch、receipt或gate写入；预览行的历史状态只是精确内容比较，不能作为新批准导入。新稳定ID、subject和receipt待独立counter与第三裁后另行装配。旧未变文学仍归原作者；857/858主行不改署。"
+}

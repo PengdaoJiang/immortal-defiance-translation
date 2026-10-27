@@ -1,0 +1,169 @@
+{
+  "record_type": "tp3_b003_blind_precheck",
+  "state": "frozen_before_reading_production_output",
+  "codex_thread_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "checker_context": {
+    "same_checker_as_b001_b002": true,
+    "same_thread_as_b001_b002": true,
+    "prior_source_background": [
+      "SU-000001",
+      "SU-000016",
+      "SU-000032",
+      "SU-000033",
+      "SU-000048",
+      "SU-000064"
+    ],
+    "fresh_independent_context": false,
+    "production_outputs_opened": false
+  },
+  "timing": {
+    "started_utc": "2026-10-02T17:41:26Z",
+    "frozen_utc": "2026-10-02T17:47:35Z",
+    "local_work_date": "2026-10-03"
+  },
+  "scope": {
+    "batch_id": "B003",
+    "batch_ordinals": [
+      65,
+      96
+    ],
+    "batch_units": 32,
+    "batch_paragraphs": 1629,
+    "batch_characters": 93667,
+    "fixed_independent_source_first_units": [
+      65,
+      80,
+      96
+    ],
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "full_batch_read": false
+  },
+  "full_source_reads_in_order": [
+    {
+      "unit_id": "SU-000065",
+      "ordinal": 65,
+      "heading": "第八十章 血炼之法",
+      "paragraphs": 36,
+      "characters": 2067,
+      "first_paragraph": "SU-000065-P0001",
+      "last_paragraph": "SU-000065-P0036",
+      "complete_output_read": true,
+      "truncation_supplemented": false
+    },
+    {
+      "unit_id": "SU-000080",
+      "ordinal": 80,
+      "heading": "第九十五章 进宗",
+      "paragraphs": 63,
+      "characters": 3243,
+      "first_paragraph": "SU-000080-P0001",
+      "last_paragraph": "SU-000080-P0063",
+      "complete_output_read": true,
+      "truncation_supplemented": false
+    },
+    {
+      "unit_id": "SU-000096",
+      "ordinal": 96,
+      "heading": "第一百一十一章",
+      "paragraphs": 34,
+      "characters": 2019,
+      "first_paragraph": "SU-000096-P0001",
+      "last_paragraph": "SU-000096-P0034",
+      "complete_output_read": true,
+      "truncation_supplemented": false
+    }
+  ],
+  "totals_read": {
+    "sources": 3,
+    "paragraphs": 133,
+    "characters": 7329
+  },
+  "extra_calls": {
+    "reference_budget_reset_for_batch": 24,
+    "calls_made": 2,
+    "remaining_against_reference": 22,
+    "items": [
+      {
+        "kind": "full_book_exact_query",
+        "query": "灵器液体",
+        "trigger": "SU-000065-P0011 differs by one character from SU-000065-P0005/P0013.",
+        "hits": 1,
+        "anchors": [
+          "SU-000065-P0011"
+        ]
+      },
+      {
+        "kind": "full_book_exact_query",
+        "query": "灵气液体",
+        "trigger": "Compare the repeated local term and check exact-string distribution.",
+        "hits": 21,
+        "relevant_anchors_used": [
+          "SU-000065-P0005",
+          "SU-000065-P0013",
+          "SU-000096-P0017",
+          "SU-000096-P0024"
+        ]
+      }
+    ],
+    "limit": "Exact-string hit counts do not determine intended orthography or justify a source correction."
+  },
+  "blind_findings": [
+    {
+      "status": "candidate_for_later_specific_verification",
+      "anchors": [
+        "SU-000065-P0005",
+        "SU-000065-P0011",
+        "SU-000065-P0013"
+      ],
+      "constraint": "Retain the exact anchor forms 灵气液体 and 灵器液体; do not normalize P0011 silently.",
+      "uncertainty": "The distribution favors 灵气液体 but does not establish whether P0011 is a source typo or intentional wording."
+    },
+    {
+      "status": "normal_reading_with_local_unresolved_point",
+      "anchors": [
+        "SU-000080-P0001",
+        "SU-000080-P0002",
+        "SU-000080-P0018"
+      ],
+      "reason": "The text says 43 circles indicate a Yuanying ancestor, then calls Wang Lin a Foundation-stage cultivator; the sampled passage does not explain the relation. Preserve both claims and do not infer what the array measures."
+    },
+    {
+      "status": "normal_reading_sufficient_for_this_sample",
+      "anchors": [
+        "SU-000080-P0043",
+        "SU-000080-P0047",
+        "SU-000080-P0053",
+        "SU-000080-P0059",
+        "SU-000080-P0060"
+      ],
+      "reason": "The elder initially tests Wang Lin's claim and later accepts his apparent credential; narration distinguishes the similar-looking but substantively different cold forces. Keep character belief separate from narrator fact."
+    },
+    {
+      "status": "normal_reading_sufficient_for_this_sample",
+      "anchors": [
+        "SU-000096-P0001",
+        "SU-000096-P0003",
+        "SU-000096-P0013",
+        "SU-000096-P0017",
+        "SU-000096-P0024"
+      ],
+      "reason": "The token count and local liquid-color sequence are readable from adjacent paragraphs; no extended item history is needed."
+    }
+  ],
+  "input_sha256": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "data/research/translation-preparation/tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "[historical staging]/data/source/zh-critical.snapshot.txt": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "[historical staging]/data/book-registry-v1/registry.sqlite3": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "output": {
+    "report_path": "docs/research/translation-preparation/tp3-b003-blind.md",
+    "report_sha256": "6C9E195407CB71914E7875082846FD05EDB3D5F34E92493A4840A99755CF85ED",
+    "record_path": "build/translation-preparation/tp3-v3/b003-blind.json",
+    "record_sha256_reported_in_closeout": true
+  }
+}

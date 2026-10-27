@@ -1,0 +1,242 @@
+{
+  "task_scope": "F group only: the two frozen name-analysis.tsv inputs",
+  "snapshot_root": "./build/cli-construction/legacy-assets-20261004-inputs",
+  "id_run_encoding": "Inclusive NAME-ID ranges; a singleton is one exact ID.",
+  "input_dispositions": [
+    {
+      "path": "data/nomenclature/name-analysis.tsv",
+      "sha256": "A4C7CE2464DC1FC81FBA66B28179A0B3B54395F27A2432774FBB2E90BFE429D8",
+      "bytes": 265613,
+      "rows": 524,
+      "all_ids": ["NAME-000001..NAME-000524"],
+      "row_states": [
+        {"status": "superseded", "count": 406, "ids": ["NAME-000001..NAME-000401", "NAME-000515..NAME-000519"]},
+        {"status": "reviewed", "count": 118, "ids": ["NAME-000402..NAME-000514", "NAME-000520..NAME-000524"]}
+      ],
+      "disposition": "Freeze unchanged as historical evidence. A mapped current item may inherit relevant Chinese substance with its actual evidence and limits; these rows do not constitute current M2 acceptance or separate N1 tasks."
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+      "sha256": "FAA46258EA412F82A0651BF4C9D2702541B547ED0E4CD95E88F7E557E9623A8C",
+      "bytes": 543388,
+      "rows": 973,
+      "all_ids": ["NAME-000001..NAME-000973"],
+      "row_states": [
+        {"status": "superseded", "count": 524, "ids": ["NAME-000001..NAME-000524"]},
+        {"status": "reviewed", "count": 449, "ids": ["NAME-000525..NAME-000973"]}
+      ],
+      "disposition": "Freeze unchanged as historical evidence. Do not merge over the formal snapshot or restore reviewed status as acceptance. Relevant Chinese substance may inform the mapped current item only with its evidence and limits."
+    }
+  ],
+  "cross_file_disposition": {
+    "shared_ids": ["NAME-000001..NAME-000524"],
+    "identical_rows": 406,
+    "identical_row_ids": ["NAME-000001..NAME-000401", "NAME-000515..NAME-000519"],
+    "shared_ids_changed_only_in_status_and_notes": 118,
+    "changed_ids": ["NAME-000402..NAME-000514", "NAME-000520..NAME-000524"],
+    "candidate_only_ids": ["NAME-000525..NAME-000973"],
+    "candidate_only_count": 449,
+    "action": "Preserve both captured versions byte-for-byte; do not reconcile their differing status or notes."
+  },
+  "consumer_route": {
+    "m2": "Apply the following context-only clause removals in the existing nomenclature-input-dispositions-v2 screening handoff, after mapping a row to its current item_id and before the Luna/max first-pass screen. Do not create another ledger, modify a table, create a dossier solely because a name-analysis row or old clause exists, or turn a row into an independent input. Selected M2 research still follows the existing package/dossier route. Keep all non-target text and specific evidence intact.",
+    "formal_assembly": "After the applicable current M2 review/adjudication, use the existing m2-repair-assemble route. Preserve the frozen legacy table bytes and historical hash checks.",
+    "m3": "Only after M1 and M2 acceptance, use the current accepted active Chinese name-analysis projection and actual naming uses as N2-N4 inputs. Do not carry the 337 superseded pinyin/strategy values forward as English decisions."
+  },
+  "consumer_edits": [
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "literal_elements",
+      "ids": ["NAME-000001..NAME-000003", "NAME-000005..NAME-000006", "NAME-000012..NAME-000014", "NAME-000018", "NAME-000020..NAME-000022", "NAME-000025..NAME-000026", "NAME-000028..NAME-000029", "NAME-000031", "NAME-000033", "NAME-000037..NAME-000040", "NAME-000043..NAME-000045", "NAME-000047", "NAME-000050..NAME-000051", "NAME-000055..NAME-000058", "NAME-000062", "NAME-000064", "NAME-000066..NAME-000068", "NAME-000071", "NAME-000073..NAME-000076", "NAME-000079", "NAME-000081..NAME-000082", "NAME-000085", "NAME-000089", "NAME-000091", "NAME-000094", "NAME-000096..NAME-000098", "NAME-000100", "NAME-000102..NAME-000104", "NAME-000107..NAME-000109", "NAME-000333", "NAME-000335", "NAME-000337..NAME-000339", "NAME-000342", "NAME-000397"],
+      "old": "逐字义、谐音、道号构词或人物命名语感须在N1档案中复核；不臆测作者意图。",
+      "new_in_consumer": "Omit this exact whole-cell placeholder; pass every other literal_elements value unchanged.",
+      "effect": "Removes a blanket per-name N1 obligation. Current M2 screening still selects external research when the input and evidence warrant it; this does not rule out evidenced cultural meaning."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "literal_elements",
+      "ids": ["NAME-000332", "NAME-000396"],
+      "old_clauses": ["这里只记录中文构形与语感，不生成拼音或英文形式"],
+      "new_in_consumer": "Remove this exact stage template; preserve 字面构件依次为“天／尊” and allow the current M2 screen to determine whether external Chinese cultural research is useful.",
+      "effect": "Avoids fixing 天尊 to an internal-only or resonance-only interpretation."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "literal_elements",
+      "ids": ["NAME-000334", "NAME-000398"],
+      "old_clauses": ["不生成英文候选"],
+      "new_in_consumer": "Replace with 同形文化声义与人物身份为已有线索；不主张穷尽源流解释，M2 v2按需要核源。",
+      "effect": "Preserves the Luo Hou homograph/cultural cue while preventing a phase warning from screening it out."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "allusion_or_resonance",
+      "ids": ["NAME-000001..NAME-000003", "NAME-000005..NAME-000006", "NAME-000012..NAME-000014", "NAME-000018", "NAME-000020..NAME-000023", "NAME-000025..NAME-000026", "NAME-000028..NAME-000029", "NAME-000031", "NAME-000033", "NAME-000037..NAME-000040", "NAME-000043..NAME-000045", "NAME-000047", "NAME-000049..NAME-000051", "NAME-000053", "NAME-000055..NAME-000058", "NAME-000062", "NAME-000064", "NAME-000066..NAME-000068", "NAME-000070..NAME-000071", "NAME-000073..NAME-000076", "NAME-000079", "NAME-000081..NAME-000082", "NAME-000085", "NAME-000088..NAME-000089", "NAME-000091", "NAME-000094", "NAME-000096..NAME-000098", "NAME-000100", "NAME-000102..NAME-000104", "NAME-000107..NAME-000109", "NAME-000111..NAME-000116", "NAME-000118..NAME-000120", "NAME-000122..NAME-000127", "NAME-000129..NAME-000132", "NAME-000135..NAME-000137", "NAME-000139..NAME-000148", "NAME-000150..NAME-000154", "NAME-000156..NAME-000159", "NAME-000162..NAME-000163", "NAME-000165..NAME-000166", "NAME-000169", "NAME-000171..NAME-000173", "NAME-000175..NAME-000179", "NAME-000181..NAME-000186", "NAME-000188..NAME-000191", "NAME-000193..NAME-000196", "NAME-000199..NAME-000210", "NAME-000213..NAME-000225", "NAME-000228", "NAME-000231", "NAME-000233", "NAME-000236", "NAME-000239..NAME-000246", "NAME-000248..NAME-000263", "NAME-000265", "NAME-000267..NAME-000277", "NAME-000280..NAME-000281", "NAME-000283..NAME-000284", "NAME-000286..NAME-000287", "NAME-000289..NAME-000311", "NAME-000313..NAME-000323", "NAME-000325", "NAME-000327", "NAME-000330", "NAME-000332..NAME-000333", "NAME-000335", "NAME-000337..NAME-000339", "NAME-000341..NAME-000344", "NAME-000347..NAME-000355", "NAME-000358..NAME-000361", "NAME-000363", "NAME-000366..NAME-000370", "NAME-000372..NAME-000375", "NAME-000377", "NAME-000379..NAME-000382", "NAME-000385..NAME-000386", "NAME-000388..NAME-000389", "NAME-000391..NAME-000392", "NAME-000394", "NAME-000396..NAME-000397"],
+      "old_clauses": ["只依据中文自称、称谓、亲缘及叙事照应判断", "本阶段不生成外语形式。"],
+      "new_in_consumer": "Remove only these exact clauses; pass every other clause and all specific semantic/cultural content unchanged.",
+      "effect": "The first clause must not restrict M2's Chinese external-source verification to in-book self-introduction, appellation, kinship, or narrative cues. The second duplicates the Chinese-stage gate."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "allusion_or_resonance",
+      "ids": ["NAME-000002", "NAME-000012", "NAME-000014", "NAME-000018", "NAME-000022", "NAME-000025", "NAME-000028..NAME-000029", "NAME-000031", "NAME-000037..NAME-000039", "NAME-000043..NAME-000045", "NAME-000047", "NAME-000050..NAME-000051", "NAME-000057", "NAME-000062", "NAME-000064", "NAME-000067..NAME-000068", "NAME-000073..NAME-000076", "NAME-000079", "NAME-000081", "NAME-000085", "NAME-000089", "NAME-000091", "NAME-000094", "NAME-000096..NAME-000097", "NAME-000100", "NAME-000102..NAME-000104", "NAME-000107..NAME-000109", "NAME-000333", "NAME-000335", "NAME-000338..NAME-000339", "NAME-000397"],
+      "old_clauses": ["本阶段禁止由任何英文形式反推姓名边界。"],
+      "new_in_consumer": "Remove only this exact clause; pass the Chinese boundary evidence and all other text unchanged.",
+      "effect": "Eliminates a repeated local warning already enforced by the M2 Chinese-only route and the Chinese source-boundary rules."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "allusion_or_resonance",
+      "ids": ["NAME-000111..NAME-000114", "NAME-000118..NAME-000120", "NAME-000123..NAME-000124", "NAME-000129", "NAME-000131", "NAME-000142", "NAME-000146..NAME-000147", "NAME-000153", "NAME-000157", "NAME-000166", "NAME-000172", "NAME-000175", "NAME-000185", "NAME-000188", "NAME-000194..NAME-000196", "NAME-000199..NAME-000200", "NAME-000202..NAME-000203", "NAME-000205..NAME-000206", "NAME-000216", "NAME-000218", "NAME-000220..NAME-000221", "NAME-000233", "NAME-000343..NAME-000344", "NAME-000350", "NAME-000353"],
+      "old_clauses": ["这里只冻结中文姓—名边界", "不生成拼音或外语形式。", "正式N1仍须保存披露时点。"],
+      "new_in_consumer": "Remove only these exact stage/obligation clauses; retain the substantive counter-review finding and all remaining clauses. The structured name boundary and disclosure_constraint remain available.",
+      "effect": "Prevents the old Chinese-only N1 package description from limiting current M2 cultural screening or creating a separate disclosure-timing task."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "allusion_or_resonance",
+      "ids": ["NAME-000334", "NAME-000398"],
+      "old_clauses": ["N2以前不裁定外文对应。"],
+      "new_in_consumer": "Remove only this exact phase clause; preserve the character-level/homograph distinction and all Chinese evidence.",
+      "effect": "The M2 stage gate already bars English correspondence decisions."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "allusion_or_resonance",
+      "ids": ["NAME-000399"],
+      "old_clauses": ["本阶段只记录中文构形，不臆测航海、波涛等命名意图。"],
+      "new_in_consumer": "Omit this exact clause as an M2 research restriction; retain the Chinese structure. Screen any potentially relevant Chinese cultural connection under current evidence and limits, without claiming direct author borrowing.",
+      "effect": "Prevents a superseded row from pre-emptively excluding supported name-background research or authorial recombination analysis."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "allusion_or_resonance",
+      "ids": ["NAME-000122", "NAME-000143", "NAME-000182", "NAME-000184", "NAME-000246", "NAME-000351", "NAME-000359", "NAME-000361", "NAME-000370"],
+      "old_clauses": ["按整体名处理并留待逐项溯源"],
+      "new_in_consumer": "Replace only this exact clause with 按整体名处理; current M2 v2 screening decides whether any external research is useful.",
+      "effect": "Retains the Chinese whole-name disposition while removing an obsolete per-row source-tracing obligation."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "notes",
+      "ids": ["NAME-000001..NAME-000398"],
+      "old_clauses": ["英文命名层保持未启动。"],
+      "new_in_consumer": "Remove this exact clause only; preserve producer/evidence-anchor text and all other notes.",
+      "effect": "This stale per-row phase banner is replaced by the current gate state and cannot override 337 frozen historical English-field values."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "notes",
+      "ids": ["NAME-000335..NAME-000398"],
+      "old_clauses": ["等待预留counter完成后转reviewed。"],
+      "new_in_consumer": "Remove this exact pending-work clause only; preserve the old replacement-chain and review-pointer statements as historical metadata.",
+      "effect": "Does not dispatch or wait for a superseded 2026-08-26 counter. Current M2 uses its own required review and adjudication chain."
+    },
+    {
+      "path": "data/nomenclature/name-analysis.tsv",
+      "sha256": "A4C7CE2464DC1FC81FBA66B28179A0B3B54395F27A2432774FBB2E90BFE429D8",
+      "field": "notes",
+      "ids": ["NAME-000406..NAME-000519"],
+      "old_clauses": ["不生成拼音或英文候选。"],
+      "new_in_consumer": "Remove this exact repeated stage clause only; retain the original row unchanged.",
+      "effect": "The M2 context receives stage policy once, not as a per-name warning."
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+      "sha256": "FAA46258EA412F82A0651BF4C9D2702541B547ED0E4CD95E88F7E557E9623A8C",
+      "field": "notes",
+      "ids": ["NAME-000406..NAME-000519", "NAME-000525"],
+      "old_clauses": ["不生成拼音或英文候选。"],
+      "new_in_consumer": "Remove this exact repeated stage clause only; retain all other candidate notes.",
+      "effect": "The M2 context receives stage policy once; NAME-000525 remains historical input and is not auto-accepted."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "notes",
+      "ids": ["NAME-000399"],
+      "old_clauses": ["英文拼音与定名留空。"],
+      "new_in_consumer": "Remove this exact stage-status clause; retain all other notes.",
+      "effect": "The note duplicates the current M3 gate and does not add Chinese evidence."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "field": "notes",
+      "ids": ["NAME-000400..NAME-000401"],
+      "old_clauses": ["英文层留空。"],
+      "new_in_consumer": "Remove this exact stage-status clause; preserve any title/relationship evidence in the same note.",
+      "effect": "The current gate supplies this phase state once."
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+      "sha256": "FAA46258EA412F82A0651BF4C9D2702541B547ED0E4CD95E88F7E557E9623A8C",
+      "field": "notes",
+      "ids": ["NAME-000402"],
+      "old_clauses": ["明确 nickname owner 与称呼关系，未生成英文信息。"],
+      "new_in_consumer": "Replace with 明确 nickname owner 与称呼关系。",
+      "effect": "Keeps the Chinese owner/appellation finding and drops only the phase warning."
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+      "sha256": "FAA46258EA412F82A0651BF4C9D2702541B547ED0E4CD95E88F7E557E9623A8C",
+      "field": "notes",
+      "ids": ["NAME-000405"],
+      "old_clauses": ["保持 non-han-or-uncertain，不生成英文信息。"],
+      "new_in_consumer": "Replace with 保持 non-han-or-uncertain。",
+      "effect": "Keeps the Chinese structural uncertainty and drops only the phase warning."
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+      "sha256": "FAA46258EA412F82A0651BF4C9D2702541B547ED0E4CD95E88F7E557E9623A8C",
+      "field": "notes",
+      "ids": ["NAME-000520..NAME-000524"],
+      "old_clauses": ["pinyin 与 recommended_strategy 仍为空。"],
+      "new_in_consumer": "Remove this exact blank-field status clause; preserve the candidate lifecycle/history note outside the active M2 findings.",
+      "effect": "Prevents superseded replacement drafts from generating an English-stage status task."
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+      "sha256": "FAA46258EA412F82A0651BF4C9D2702541B547ED0E4CD95E88F7E557E9623A8C",
+      "field": "notes",
+      "ids": ["NAME-000406..NAME-000514", "NAME-000525"],
+      "old_clauses": ["2026-08-28 final recall 中文-only 姓名结构"],
+      "new_in_consumer": "Remove this exact historical phase label; keep all other per-row Chinese content, evidence anchors, and review history as non-acceptance provenance.",
+      "effect": "Avoids presenting a legacy final-recall label as current M2 acceptance or as a separate active stage."
+    },
+    {
+      "paths": ["data/nomenclature/name-analysis.tsv", "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"],
+      "shared_row_ids": ["NAME-000001..NAME-000524"],
+      "fields": ["pinyin_form", "recommended_strategy"],
+      "ids": ["NAME-000001..NAME-000063", "NAME-000072..NAME-000118", "NAME-000122..NAME-000137", "NAME-000144..NAME-000155", "NAME-000163..NAME-000181", "NAME-000185..NAME-000234", "NAME-000241..NAME-000243", "NAME-000249..NAME-000260", "NAME-000271..NAME-000277", "NAME-000289..NAME-000329", "NAME-000335..NAME-000401"],
+      "old": "337 superseded rows contain frozen historical pinyin/strategy values in these fields.",
+      "new_in_consumer": "Do not emit either field to the M2 Chinese-only screen or use them as future M3 decisions. Preserve the source values and hashes unchanged.",
+      "effect": "Keeps English-stage material out of M2 and prevents stale superseded naming choices from being inherited at M3; M3 performs fresh N2-N4 on current active objects after both gates."
+    }
+  ],
+  "unchanged_content": {
+    "fields": ["name_analysis_id", "item_id", "structure_type", "surname_zh", "given_name_zh", "relationship_scope", "disclosure_constraint"],
+    "literal_elements": "Retain every specific meaning and component; omit only the exact listed research-duty/stage clauses from M2 context.",
+    "allusion_or_resonance": "Retain every specific value and every non-target clause byte-for-byte in the consumed text.",
+    "notes": "Retain specific evidence anchors, Chinese structure, nickname/title distinctions, named relations, and all non-target notes; source tables remain byte-for-byte unchanged.",
+    "status_and_review_receipt_id": "Keep in the source tables for provenance; do not use these old lifecycle or receipt values as current M2/M3 acceptance."
+  },
+  "specific_semantic_limit_retained": {
+    "id": "NAME-000918",
+    "item_id": "NOM-001841",
+    "field": "allusion_or_resonance",
+    "content": "“清越”的声音义只构成雅正语感，不能据此附会其功法或嗓音。",
+    "disposition": "Retain as a row-specific, evidence-bounded limitation. It does not become a template barring Chinese-source verification of supported cultural meaning."
+  }
+}

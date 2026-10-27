@@ -1,0 +1,63 @@
+--- before/test_m2_recovery_successor.py [16AD4472]
++++ test_m2_recovery_successor.py [F403D5BB]
+@@ -156,7 +156,9 @@
+         evidence = pipeline.load_json(pipeline.ROOT / "data/governance/incidents/M0-M2-LEGACY-ASSETS-COMPATIBILITY-20261004.json")
+         transition = next(row for row in evidence["file_transitions"] if row["path"] == "AGENTS.md")
+         cls.reviewed = (pipeline.ROOT / transition["candidate_copy"]).read_bytes()
+-        cls.live = (pipeline.ROOT / "AGENTS.md").read_bytes()
++        # Keep the M4 historical test bound to its exact witness after a later
++        # authorized route is installed; never change the expected M4 bytes.
++        cls.live = (pipeline.ROOT / "build/native-construction/root-cultural-transfer-correction-20261018/before/AGENTS.md").read_bytes()
+ 
+     def test_exact_authorized_route_and_prior_versions(self):
+         self.assertEqual(pipeline.sha256_bytes(self.live), "F7BFAC6D768D1E8A4BB10FC0DE45C91FD0CC117682955C7961867C4B771B3D9A")
+@@ -181,5 +183,49 @@
+         self.assertFalse(successor_module._legacy_live_target_matches("AGENTS.md", self.reviewed + b"\n", self.live))
+ 
+ 
++class AuthorizedCulturalRulesTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        evidence = pipeline.load_json(pipeline.ROOT / "data/governance/incidents/M0-M2-LEGACY-ASSETS-COMPATIBILITY-20261004.json")
++        transition = next(row for row in evidence["file_transitions"] if row["path"] == "AGENTS.md")
++        cls.reviewed = (pipeline.ROOT / transition["candidate_copy"]).read_bytes()
++        before = (pipeline.ROOT / "build/native-construction/root-cultural-transfer-correction-20261018/before/AGENTS.md").read_bytes()
++        if pipeline.sha256_bytes(before) != "F7BFAC6D768D1E8A4BB10FC0DE45C91FD0CC117682955C7961867C4B771B3D9A":
++            raise AssertionError("authorized M4 witness drifted")
++        path = pipeline.ROOT / "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/rules-v2/rules-exact-deltas.json"
++        if pipeline.sha256_bytes(path.read_bytes()) != "405B78ABE14AF8D2149DF670629DB45C58E1172219E6746EE010B05C1D1280D7":
++            raise AssertionError("accepted rules-v2 delta drifted")
++        operations = [row for row in pipeline.load_json(path)["operations"] if row["path"] == "AGENTS.md"]
++        if len(operations) != 2:
++            raise AssertionError("AGENTS scope changed")
++        cls.accepted = before
++        for operation in operations:
++            old, new = operation["before"].encode("utf-8"), operation["after"].encode("utf-8")
++            if cls.accepted.count(old) != 1:
++                raise AssertionError("AGENTS exact before is not unique")
++            cls.accepted = cls.accepted.replace(old, new, 1)
++
++    def test_exact_accepted_cultural_rules(self):
++        self.assertEqual(pipeline.sha256_bytes(self.accepted), "68D65327F7B1600D34AFD80BA55469C57191C9C64DA4D8A28A92509F03A07E66")
++        self.assertTrue(successor_module._legacy_live_target_matches("AGENTS.md", self.reviewed, self.accepted))
++
++    def test_extra_or_unauthorized_changes_rejected(self):
++        for changed in (
++            self.accepted + b"\n",
++            self.accepted.replace(b"M5\xe2\x80\x93M7 production", b"M6\xe2\x80\x93M7 production"),
++            self.accepted.replace(b"Never edit", b"May edit"),
++            self.accepted.replace(b"not permission for unreviewed global replacement", b"permission for unreviewed global replacement"),
++        ):
++            with self.subTest(sha=pipeline.sha256_bytes(changed)):
++                self.assertNotEqual(changed, self.accepted)
++                self.assertFalse(successor_module._legacy_live_target_matches("AGENTS.md", self.reviewed, changed))
++
++    def test_wrong_path_or_predecessor_rejected(self):
++        for path in ("docs/editorial/codex-governance.md", "data/editorial/milestones.json"):
++            with self.subTest(path=path):
++                self.assertFalse(successor_module._legacy_live_target_matches(path, self.reviewed, self.accepted))
++        self.assertFalse(successor_module._legacy_live_target_matches("AGENTS.md", self.reviewed + b"\n", self.accepted))
++
++
+ if __name__ == "__main__":
+     unittest.main()

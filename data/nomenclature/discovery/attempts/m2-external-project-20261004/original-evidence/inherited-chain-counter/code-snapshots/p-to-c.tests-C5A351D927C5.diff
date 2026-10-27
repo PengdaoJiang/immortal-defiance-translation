@@ -1,0 +1,63 @@
+diff --git a/./build/cli-construction/resume-m2-inherited-chain-decouple-20261004-c/job-01/candidate/tests/test_m2_inherited_chain.py "b/.\\candidate\\tests\\test_m2_inherited_chain.py"
+index add5816..991dc08 100644
+--- a/./build/cli-construction/resume-m2-inherited-chain-decouple-20261004-c/job-01/candidate/tests/test_m2_inherited_chain.py
++++ "b/.\\candidate\\tests\\test_m2_inherited_chain.py"
+@@ -67,6 +67,12 @@ class InheritedChainTests(unittest.TestCase):
+         positive["evidence"] = refs
+         member = {
+             "item_id": "NOM-000001",
++            "input_ids": ["item:NOM-000001"],
++            "external_claims": [],
++            "reviewed_scope": {
++                "artifact": review_ref, "start_line": 1, "end_line": 1,
++                "sha256": p.sha256_text(review_path.read_text(encoding="utf-8")),
++            },
+             "claim_ids": ["ZHOR-000001"],
+             "source_ids": ["SRC-TEST-CULTURE"],
+             "name_analysis_ids": ["NAME-000001"] if include_name else [],
+@@ -83,7 +89,7 @@ class InheritedChainTests(unittest.TestCase):
+             )
+         )
+         positive["inherited_chain"] = {
+-            "schema_version": 1,
++            "schema_version": 2,
+             "producer": {"task_id": TASKS[0], "artifact": producer_ref},
+             "counter_review": {
+                 "task_id": TASKS[1],
+@@ -170,13 +176,16 @@ class InheritedChainTests(unittest.TestCase):
+         positive, member = self.prepare_inherited()
+         unrelated = copy.deepcopy(member)
+         unrelated["item_id"] = "NOM-000002"
++        unrelated["input_ids"] = ["TP-001"]
++        positive["input_ids"].append("TP-001")
++        self.fx.screening["dispositions"].pop()
+         positive["inherited_chain"]["members"].append(unrelated)
+         self.assert_inherited_invalid("member item is unknown")
+ 
+     def test_changed_claim_payload_is_rejected(self):
+         self.prepare_inherited()
+         self.fx.tables["chinese-origins"][0]["claim_text"] = "改写为未裁定的新主张。"
+-        self.assert_inherited_invalid("current claim text is absent")
++        self.assert_inherited_invalid("projection has drifted")
+ 
+     def test_changed_source_metadata_is_rejected(self):
+         self.prepare_inherited()
+@@ -238,11 +247,16 @@ class InheritedChainTests(unittest.TestCase):
+         self.assertFalse(report["valid"], report["errors"])
+         self.assertIn("required external research", "\n".join(report["errors"]))
+ 
+-    def test_positive_mapping_is_project_bound_without_second_group_review(self):
++    def test_positive_mapping_is_project_bound_without_second_literary_research(self):
+         self.prepare_inherited()
+         report = self.fx.validate()
+         self.assertTrue(report["valid"], report["errors"])
+-        snapshot = self.project_with_reviews(report, [])
++        group = self.fx.group
++        record = {"group_id": group["group_id"], "record_sha256": p.canonical_payload_sha256(group),
++                  "disposition": "pass", "checked_input_ids": group["input_ids"]}
++        # Current PROJECT checks exact inheritance/projection, not sources anew.
++        self.assertFalse(self.project_with_reviews(report, [])["complete"])
++        snapshot = self.project_with_reviews(report, [record], create=False)
+         self.assertTrue(snapshot["complete"], snapshot["errors"])
+         self.fx.group["limits"] = "A different current limit."
+         self.fx.sync()

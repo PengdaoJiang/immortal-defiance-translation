@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-03T12:07:15.689872+00:00",
+  "plan_id": "immortal-defiance-translation-milestones-v1",
+  "contract_sha256": "FD9C9CB137A8590340A192563B64119822061D1B2EB43384938D7B0F5B328E02",
+  "input_fingerprint": "76091EE2A7FCB51BCD198448B3C2808A3A9D9D01DAE5245827D4C526DE138191",
+  "source_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+  "critical_sha256": "35F024FBF4BE06768A0AB8982E62BD2B9B78265DDE7B99D95F74680E78EB4B99",
+  "translation_snapshot_sha256": "4C6B5DB7E384EB9D3C03B2F2B5C108977365592F972F1CFF9E854E56B74EC2DF",
+  "formal_translation_entry_authorized": false,
+  "project_complete": false,
+  "milestones": [
+    {
+      "milestone_id": "M0",
+      "title_zh": "基线、治理与工作区基础",
+      "state": "stale",
+      "dependencies": {},
+      "machine_profile": "foundation-integrity-v1",
+      "machine_checks": {
+        "milestone_contract_valid": true,
+        "translation_volume_plan_valid": true,
+        "baseline_verified": true,
+        "volume_count_verified": true,
+        "source_unit_count_verified": true,
+        "structure_coverage_verified": true,
+        "expected_repeated_numbers_only": true,
+        "critical_text_clean": true,
+        "search_index_verified": true,
+        "termbase_valid": true,
+        "codex_task_receipts_valid": true,
+        "m0_codex_governance_chain_accepted": false
+      },
+      "machine_pass": false,
+      "decisions": {
+        "local_source_structure_policy_accepted": true,
+        "target_language_confirmed": true,
+        "intended_use_confirmed": true
+      },
+      "lock_state": "verified",
+      "lock_groups": {
+        "local_source_structure_policy_accepted": "verified",
+        "target_language_confirmed": "verified",
+        "intended_use_confirmed": "verified"
+      },
+      "progress": {
+        "current": 11,
+        "total": 12,
+        "unit": "foundation checks"
+      },
+      "blockers": [
+        "machine:m0_codex_governance_chain_accepted"
+      ],
+      "evidence_digest": "D10C533466BD7B63489FACFF892F509EBF5EB8D7F88522CDF5E274AD6E056942"
+    },
+    {
+      "milestone_id": "M1",
+      "title_zh": "中文全文对齐与校勘",
+      "state": "stale",
+      "dependencies": {
+        "M0": "stale"
+      },
+      "machine_profile": "zh-alignment-final-v1",
+      "machine_checks": {
+        "ledger_valid": false,
+        "all_scopes_final": false
+      },
+      "machine_pass": false,
+      "decisions": {
+        "full_text_alignment_completed": true
+      },
+      "lock_state": "drifted",
+      "lock_groups": {
+        "full_text_alignment_completed": "drifted"
+      },
+      "progress": {
+        "current": 2093,
+        "total": 2093,
+        "unit": "Chinese review scopes"
+      },
+      "blockers": [
+        "dependency_not_accepted:M0",
+        "machine:ledger_valid",
+        "machine:all_scopes_final",
+        "artifact_lock:full_text_alignment_completed"
+      ],
+      "evidence_digest": "E5D67918C3D35E32448B47DFBA36B194529A4C5DF32EF6C6570ED05318C5A7D4"
+    },
+    {
+      "milestone_id": "M2",
+      "title_zh": "中文名词全量盘点与溯源（N0–N1）",
+      "state": "blocked",
+      "dependencies": {
+        "M0": "stale"
+      },
+      "machine_profile": "zh-nomenclature-n0-n1-final-v1",
+      "machine_checks": {
+        "nomenclature_ledger_valid": false,
+        "whole_corpus_inventory_complete": false,
+        "chinese_research_complete": false,
+        "chinese_stage_snapshot_valid": true,
+        "chinese_stage_snapshot_captured": false
+      },
+      "machine_pass": false,
+      "decisions": {
+        "chinese_nomenclature_research_completed": false
+      },
+      "lock_state": "inactive",
+      "lock_groups": {
+        "chinese_nomenclature_research_completed": "inactive"
+      },
+      "progress": {
+        "current": 2093,
+        "total": 2093,
+        "unit": "N0 inventory scopes"
+      },
+      "blockers": [
+        "dependency_not_accepted:M0",
+        "machine:nomenclature_ledger_valid",
+        "machine:whole_corpus_inventory_complete",
+        "machine:chinese_research_complete",
+        "machine:chinese_stage_snapshot_captured",
+        "decision:chinese_nomenclature_research_completed"
+      ],
+      "evidence_digest": "C21111A3FACFCEDD4DAE54C86C3662C700A17A46D085341638C0F1FBEDEE0CA2"
+    },
+    {
+      "milestone_id": "M3",
+      "title_zh": "英译命名系统（N2–N4）",
+      "state": "blocked",
+      "dependencies": {
+        "M1": "stale",
+        "M2": "blocked"
+      },
+      "machine_profile": "en-naming-n2-n4-final-v1",
+      "machine_checks": {
+        "termbase_valid": false,
+        "nomenclature_ledger_valid": false,
+        "english_naming_complete": false,
+        "english_naming_snapshot_valid": true,
+        "english_naming_snapshot_captured": false
+      },
+      "machine_pass": false,
+      "decisions": {
+        "english_naming_system_approved": false
+      },
+      "lock_state": "inactive",
+      "lock_groups": {
+        "english_naming_system_approved": "inactive"
+      },
+      "progress": {
+        "current": 0,
+        "total": 1970,
+        "unit": "approved English renderings"
+      },
+      "blockers": [
+        "dependency_not_accepted:M1",
+        "dependency_not_accepted:M2",
+        "machine:termbase_valid",
+        "machine:nomenclature_ledger_valid",
+        "machine:english_naming_complete",
+        "machine:english_naming_snapshot_captured",
+        "decision:english_naming_system_approved"
+      ],
+      "evidence_digest": "473A6FA4069F94A8A03661C5F3DAB8389348030C154C8635FC190C500BC945E7"
+    },
+    {
+      "milestone_id": "M4",
+      "title_zh": "代表性试译、风格冻结与全面翻译放行",
+      "state": "blocked",
+      "dependencies": {
+        "M3": "blocked"
+      },
+      "machine_profile": "pretranslation-release-v1",
+      "machine_checks": {
+        "pilot_record_valid": true,
+        "pilot_matrix_complete": false,
+        "style_freeze_valid": true,
+        "style_freeze_complete": false
+      },
+      "machine_pass": false,
+      "decisions": {
+        "pilot_translation_approved": false,
+        "style_guide_frozen": false
+      },
+      "lock_state": "inactive",
+      "lock_groups": {
+        "pilot_translation_approved": "inactive",
+        "style_guide_frozen": "inactive"
+      },
+      "progress": {
+        "current": 0,
+        "total": 7,
+        "unit": "approved pilot categories"
+      },
+      "blockers": [
+        "dependency_not_accepted:M3",
+        "machine:pilot_matrix_complete",
+        "machine:style_freeze_complete",
+        "decision:pilot_translation_approved",
+        "decision:style_guide_frozen"
+      ],
+      "evidence_digest": "37CA4046BD011B502FF3B4F3119855DAE75F8CD16733D958415ECD943B298E4D"
+    },
+    {
+      "milestone_id": "M5",
+      "title_zh": "全书完整英文初稿",
+      "state": "blocked",
+      "dependencies": {
+        "M4": "blocked"
+      },
+      "machine_profile": "en-full-draft-final-v1",
+      "machine_checks": {
+        "translation_qa_valid": true,
+        "translation_issue_ledger_valid": true,
+        "all_source_units_have_complete_drafts": false,
+        "all_m5_work_packages_produced": false,
+        "metadata_draft_complete": false,
+        "full_draft_snapshot_valid": false,
+        "full_draft_approval_valid": false
+      },
+      "machine_pass": false,
+      "decisions": {
+        "full_draft_accepted": false
+      },
+      "lock_state": "inactive",
+      "lock_groups": {
+        "full_draft_accepted": "inactive"
+      },
+      "progress": {
+        "current": 0,
+        "total": 2079,
+        "unit": "complete source-unit drafts"
+      },
+      "blockers": [
+        "dependency_not_accepted:M4",
+        "machine:all_source_units_have_complete_drafts",
+        "machine:all_m5_work_packages_produced",
+        "machine:metadata_draft_complete",
+        "machine:full_draft_snapshot_valid",
+        "machine:full_draft_approval_valid",
+        "decision:full_draft_accepted"
+      ],
+      "evidence_digest": "EBF5E2490DF8191E8A1382804C333BB4B98B889C3F887A86E0C26DA02D0FD859"
+    },
+    {
+      "milestone_id": "M6",
+      "title_zh": "全书双语编辑批准",
+      "state": "blocked",
+      "dependencies": {
+        "M5": "blocked"
+      },
+      "machine_profile": "en-bilingual-approval-final-v1",
+      "machine_checks": {
+        "translation_qa_valid": true,
+        "all_source_units_approved": false,
+        "all_m6_work_packages_approved": false,
+        "metadata_approved": false,
+        "translation_issue_ledger_valid": true,
+        "no_unresolved_high_severity_translation_issues": true,
+        "bilingual_target_snapshot_valid": false,
+        "bilingual_edit_approval_valid": false
+      },
+      "machine_pass": false,
+      "decisions": {
+        "bilingual_edit_approved": false
+      },
+      "lock_state": "inactive",
+      "lock_groups": {
+        "bilingual_edit_approved": "inactive"
+      },
+      "progress": {
+        "current": 0,
+        "total": 2079,
+        "unit": "approved source units"
+      },
+      "blockers": [
+        "dependency_not_accepted:M5",
+        "machine:all_source_units_approved",
+        "machine:all_m6_work_packages_approved",
+        "machine:metadata_approved",
+        "machine:bilingual_target_snapshot_valid",
+        "machine:bilingual_edit_approval_valid",
+        "decision:bilingual_edit_approved"
+      ],
+      "evidence_digest": "C55EDEE2BFA33DEAB6E074544B6B14C806C948BB7343387FA1FD954E2512AFA5"
+    },
+    {
+      "milestone_id": "M7",
+      "title_zh": "全书总校与本地主母版冻结",
+      "state": "blocked",
+      "dependencies": {
+        "M6": "blocked"
+      },
+      "machine_profile": "local-master-freeze-v1",
+      "machine_checks": {
+        "bilingual_edit_accepted": false,
+        "current_translation_qa_valid": true,
+        "current_source_units_approved": false,
+        "current_metadata_approved": false,
+        "translation_issue_ledger_valid": true,
+        "no_unresolved_high_severity_target_text_blockers": true,
+        "local_master_artifacts_valid": false,
+        "local_master_approval_valid": false
+      },
+      "machine_pass": false,
+      "decisions": {
+        "local_master_accepted": false
+      },
+      "lock_state": "inactive",
+      "lock_groups": {
+        "local_master_accepted": "inactive"
+      },
+      "progress": {
+        "current": 0,
+        "total": 6,
+        "unit": "final master QA checks"
+      },
+      "blockers": [
+        "dependency_not_accepted:M6",
+        "machine:bilingual_edit_accepted",
+        "machine:current_source_units_approved",
+        "machine:current_metadata_approved",
+        "machine:local_master_artifacts_valid",
+        "machine:local_master_approval_valid",
+        "decision:local_master_accepted"
+      ],
+      "evidence_digest": "2EC66B45B1F4366870B59F7A3887CA43E932979017C6A070CC4C0B6A8BDA9FAE"
+    }
+  ],
+  "volume_checkpoints": {
+    "rows": [
+      {
+        "checkpoint_id": "TR-V01",
+        "volume_id": "V01",
+        "first_source_unit": "SU-000001",
+        "last_source_unit": "SU-000056",
+        "expected_units": 56,
+        "expected_paragraphs": 1951,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 112302,
+        "delivery_order": 1,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V02",
+        "volume_id": "V02",
+        "first_source_unit": "SU-000057",
+        "last_source_unit": "SU-000125",
+        "expected_units": 69,
+        "expected_paragraphs": 3541,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 203017,
+        "delivery_order": 2,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V03",
+        "volume_id": "V03",
+        "first_source_unit": "SU-000126",
+        "last_source_unit": "SU-000185",
+        "expected_units": 60,
+        "expected_paragraphs": 4164,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 260281,
+        "delivery_order": 3,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V04",
+        "volume_id": "V04",
+        "first_source_unit": "SU-000186",
+        "last_source_unit": "SU-000390",
+        "expected_units": 205,
+        "expected_paragraphs": 14276,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 718657,
+        "delivery_order": 4,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V05",
+        "volume_id": "V05",
+        "first_source_unit": "SU-000391",
+        "last_source_unit": "SU-000457",
+        "expected_units": 67,
+        "expected_paragraphs": 4267,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 204111,
+        "delivery_order": 5,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V06",
+        "volume_id": "V06",
+        "first_source_unit": "SU-000458",
+        "last_source_unit": "SU-000643",
+        "expected_units": 186,
+        "expected_paragraphs": 11434,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 573548,
+        "delivery_order": 6,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V07",
+        "volume_id": "V07",
+        "first_source_unit": "SU-000644",
+        "last_source_unit": "SU-000874",
+        "expected_units": 231,
+        "expected_paragraphs": 13152,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 690832,
+        "delivery_order": 7,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V08",
+        "volume_id": "V08",
+        "first_source_unit": "SU-000875",
+        "last_source_unit": "SU-001122",
+        "expected_units": 248,
+        "expected_paragraphs": 13911,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 762758,
+        "delivery_order": 8,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V09",
+        "volume_id": "V09",
+        "first_source_unit": "SU-001123",
+        "last_source_unit": "SU-001467",
+        "expected_units": 345,
+        "expected_paragraphs": 19134,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 1057581,
+        "delivery_order": 9,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V10",
+        "volume_id": "V10",
+        "first_source_unit": "SU-001468",
+        "last_source_unit": "SU-001603",
+        "expected_units": 136,
+        "expected_paragraphs": 8010,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 416128,
+        "delivery_order": 10,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V11",
+        "volume_id": "V11",
+        "first_source_unit": "SU-001604",
+        "last_source_unit": "SU-001784",
+        "expected_units": 181,
+        "expected_paragraphs": 9999,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 544715,
+        "delivery_order": 11,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V12",
+        "volume_id": "V12",
+        "first_source_unit": "SU-001785",
+        "last_source_unit": "SU-001991",
+        "expected_units": 207,
+        "expected_paragraphs": 11717,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 635601,
+        "delivery_order": 12,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      },
+      {
+        "checkpoint_id": "TR-V13",
+        "volume_id": "V13",
+        "first_source_unit": "SU-001992",
+        "last_source_unit": "SU-002079",
+        "expected_units": 88,
+        "expected_paragraphs": 5141,
+        "covered_paragraphs": 0,
+        "zh_characters_reference": 269783,
+        "delivery_order": 13,
+        "present_units": 0,
+        "draft_complete_units": 0,
+        "review_complete_units": 0,
+        "approved_units": 0,
+        "m5_package_produced": false,
+        "m6_package_reviewed": false,
+        "m6_package_approved": false,
+        "draft_checkpoint_complete": false,
+        "review_checkpoint_complete": false,
+        "approved_checkpoint_complete": false,
+        "paragraph_coverage_complete": false
+      }
+    ],
+    "totals": {
+      "expected_units": 2079,
+      "present_units": 0,
+      "draft_complete_units": 0,
+      "review_complete_units": 0,
+      "approved_units": 0,
+      "expected_paragraphs": 120697,
+      "covered_paragraphs": 0,
+      "zh_characters_reference": 6449314
+    }
+  },
+  "delivery_approvals": {
+    "full_draft": {
+      "valid": true,
+      "status": "not-started",
+      "has_work": false,
+      "complete": false,
+      "receipt_chain_accepted": false,
+      "errors": []
+    },
+    "full_draft_snapshot": {
+      "valid": true,
+      "status": "not-started",
+      "has_work": false,
+      "complete": false,
+      "translation_snapshot_sha256": null,
+      "machine_facts": {},
+      "errors": []
+    },
+    "bilingual_edit": {
+      "valid": true,
+      "status": "not-started",
+      "has_work": false,
+      "complete": false,
+      "receipt_chain_accepted": false,
+      "errors": []
+    },
+    "bilingual_edit_snapshot": {
+      "valid": true,
+      "status": "not-started",
+      "has_work": false,
+      "complete": false,
+      "translation_snapshot_sha256": null,
+      "machine_facts": {},
+      "errors": []
+    },
+    "local_master": {
+      "valid": true,
+      "status": "not-started",
+      "has_work": false,
+      "complete": false,
+      "receipt_chain_accepted": false,
+      "errors": []
+    },
+    "local_master_artifacts": {
+      "valid": true,
+      "complete": false,
+      "has_work": false,
+      "checksum_status": "not-started",
+      "qa_status": "not-started",
+      "receipt_chain_accepted": false,
+      "checks_passed": 0,
+      "checks_total": 6,
+      "errors": []
+    }
+  },
+  "evidence_digest": "AEA967811C80746F2DBAB10B8AFB4EAE5AC19CD528582CD88F911C074D52EA37"
+}

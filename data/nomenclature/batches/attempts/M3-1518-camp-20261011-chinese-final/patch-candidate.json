@@ -1,0 +1,75 @@
+{
+  "schema": "m3-local-source-correction-candidate-v1",
+  "candidate_status": "proposed_not_installed",
+  "producer_task_id": "01a1169f-da04-7db3-885f-ad43b617566f",
+  "identity_source": "This job stdout.jsonl first thread.started only",
+  "identity_event": {
+    "type": "thread.started",
+    "thread_id": "01a1169f-da04-7db3-885f-ad43b617566f"
+  },
+  "baseline": {
+    "path": "仙逆.txt",
+    "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "immutable": true
+  },
+  "formal_binding_at_read": {
+    "zh_critical_path": "build/zh-critical.txt",
+    "zh_critical_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+    "paragraph_manifest_path": "build/manifests/paragraphs.jsonl",
+    "paragraph_manifest_sha256": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD",
+    "m2_snapshot_path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+    "m2_snapshot_sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+    "chinese_projection_sha256": "F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C",
+    "projection_verification": "Value matches both direct upstream locks; projection was not independently recomputed."
+  },
+  "target": {
+    "source_unit_id": "SU-001518",
+    "paragraph_id": "SU-001518-P0010",
+    "ordinal": 10,
+    "baseline_physical_line": 93501,
+    "display_heading": "第1528章 召河女修",
+    "exact_original_anchor": "　　在这一刻，他们不是召河修士，不是罗天修士，他们只有一个名字，那就是界外之修！",
+    "paragraph_manifest_critical_sha256": "CBE16FF577A4F2F60A570282EC5BCCD725579285639C033ECE73247BC39B803F"
+  },
+  "unique_old_new_slice": {
+    "old": "界外之修",
+    "new": "界内之修",
+    "changed_character": "外→内",
+    "occurrences_in_exact_anchor": 1
+  },
+  "candidate_patch_record": {
+    "patch_id": "PATCH-M3-1518P10-BOUNDARY-0001",
+    "issue_id": "ISSUE-M3-1518-CAMP-NAME-0001",
+    "status": "proposed",
+    "kind": "replace_text",
+    "source_line": 93501,
+    "expected": "界外之修",
+    "replacement": "界内之修",
+    "expected_occurrences": 1,
+    "reason": "仅校 SU-001518-P0010 本锚称名中的外为内。P0001–P0009建立召河与罗天来援；P0011称其为援修并接云海守方，P0012–P0013以界外入侵之修为反观对象，P0015–P0023续写援军投入守方并攻击界外修士。保其叙述者共同称名，不改其他字或用例。",
+    "depends_on": []
+  },
+  "formal_issue_registration": {
+    "issues_tsv_path": "data/editorial/issues.tsv",
+    "issue_id": "ISSUE-M3-1518-CAMP-NAME-0001",
+    "present_at_read": false,
+    "note": "Candidate only. No formal issue row or patch ledger entry was written; if adopted, the main task must register the issue during controlled installation."
+  },
+  "patch_ledger_conflict_check": {
+    "path": "data/editorial/patches.json",
+    "sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA",
+    "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "matching_line_or_target_or_candidate_records": 0,
+    "overlapping_ordered_global_records": 0,
+    "candidate_patch_id_present": false,
+    "candidate_issue_id_present": false,
+    "installed": false
+  },
+  "status_limits": {
+    "chinese_counter_reviewed": false,
+    "adjudicated": false,
+    "accepted": false,
+    "installed": false,
+    "future_critical_text_prebound": false
+  }
+}

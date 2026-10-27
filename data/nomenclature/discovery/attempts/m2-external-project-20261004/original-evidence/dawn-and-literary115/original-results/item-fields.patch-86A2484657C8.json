@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "artifact": "item-fields.patch.json",
+  "status": "implementation-proposal-not-PROJECT-acceptance",
+  "validation_pipeline_fingerprint": "31DF739E561D6E9020823F5BB3420B4BC43AA6475F787B2FB797CB5015480294",
+  "base": {
+    "items_path": "build/staging/m2-external-20261004-current-candidate/nomenclature/items.tsv",
+    "items_sha256": "BF0942E4B7C7D2ACEC4215A6F96B0D8F0615310C2527A2FA10C9FC68AE27B7FF",
+    "forms_path": "build/staging/m2-external-20261004-current-candidate/nomenclature/forms.tsv",
+    "forms_sha256": "4045C849B5422AE3CA057F01C1ADFC196D0CBF6CD379D58FF6811EECD09DCB04",
+    "only_missing_field_differences": true
+  },
+  "authority": {
+    "producer_task_id": "/root/r1_v06_rework_producer",
+    "producer_md": {
+      "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.md",
+      "sha256": "3F05E1D1413A353AB240E8BAF79B42B489DE274B57EDAAB931301116C409E15B"
+    },
+    "producer_json": {
+      "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+      "sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+      "payload_sha256": "117E0AA63BB93DC2E7ADD6E24F00AFB269CC861386FCAA700C8E7790BDFF9866"
+    },
+    "counter_review": {
+      "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+      "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+      "task_id": "/root"
+    },
+    "adjudication": {
+      "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+      "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+      "task_id": "/root/r1_n0_530_541_counter"
+    },
+    "rule": "Only components expressly within the accepted five-item/1729 field scope are projected. No claims, receipts, English fields, canonical_owner_id, formal tables, gate, or N0 rows are written."
+  },
+  "source_anchor_checks": {
+    "current_critical": {
+      "path": "build/zh-critical.txt",
+      "sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00"
+    },
+    "current_paragraph_manifest": {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB"
+    },
+    "dawn_locked_paragraph_anchors": {
+      "count": 78,
+      "hash_mismatches": 0,
+      "source_line_mismatches": 0
+    },
+    "dawn_locked_heading_anchors": [
+      {
+        "anchor": "SU-000973#heading",
+        "critical_sha256": "FA6B315F53B069C68A8972E16A0B9469E9A25983D88A92EC8ECAAE32374F5F98",
+        "matches_locked_text": true,
+        "patch_ids": []
+      },
+      {
+        "anchor": "SU-000986#heading",
+        "critical_sha256": "F02F54DC0B72CF82A78143CCAC8BA2677C09A9D78141ABD545C100F8B3E2FBC9",
+        "matches_locked_text": true,
+        "patch_ids": []
+      }
+    ],
+    "retirement_anchors_for_1189_1199": [
+      {
+        "anchor": "SU-001450-P0039",
+        "critical_sha256": "88A7356BE8AE8156D621E7835425963A504468C5988B40AF111774A8D6C029AD",
+        "patch_ids": []
+      },
+      {
+        "anchor": "SU-001450-P0040",
+        "critical_sha256": "4B1E8FB2F6657D312D781A9D282E4CB7B0763ECCCAAC94FF191BF9F88FBCB45B",
+        "patch_ids": []
+      },
+      {
+        "anchor": "SU-001702#heading",
+        "critical_sha256": "E98A91311EA2E60E3DD3108D5D68E7BE7D044AF75777B392F8F04651C7E92862",
+        "patch_ids": []
+      },
+      {
+        "anchor": "SU-001702-P0037",
+        "critical_sha256": "CD0476250B1B10679A40C03930B82B473765F9D5FF157667527DD4C19BEF2BEA",
+        "patch_ids": []
+      },
+      {
+        "anchor": "SU-001702-P0038",
+        "critical_sha256": "63F2819373AFCF7A345F92FC97B31411854DF40D99771024D0459564BF057CE3",
+        "patch_ids": []
+      },
+      {
+        "anchor": "SU-001702-P0039",
+        "critical_sha256": "5FA6EDE1F5D7BABD4BF107D8794CD0987522A72B1CCCB1CA211091D626CFC04B",
+        "patch_ids": []
+      },
+      {
+        "anchor": "SU-001487-P0055",
+        "critical_sha256": "62389827E2146AC5AB99F99354FCAC65A92F5944977EE51EA0AE1664A64EB931",
+        "patch_ids": []
+      },
+      {
+        "anchor": "SU-001711-P0005",
+        "critical_sha256": "914AEA597FD42200640D7D3245316D705B2CF7F2D33393DAE1541916B851EE5D",
+        "patch_ids": []
+      }
+    ],
+    "retirement_anchor_comparison_limit": "The locked retirement P/C/A records cite AF047 global source/paragraph-manifest hashes and a selected-set digest, but do not carry per-anchor historical hashes for these seven paragraphs. Current D758 hashes are recorded; every cited paragraph and SU-001702 heading has no patch_ids. No local source change is indicated; do not claim direct per-anchor old-vs-current digest equality beyond the stored evidence."
+  },
+  "updates": [
+    {
+      "item_id": "NOM-000875",
+      "current_item_anchor": "SU-000973#heading",
+      "operation": "replace_only_listed_fields",
+      "fields": [
+        {
+          "field": "notes",
+          "original_value": "本书义：‘残夜’是王林观海上日出两月后自创的第一式神通：初阳诞生的万丈光芒撕裂黑夜，以‘海日生残夜’的意象把新生之力化为杀招。微明破暗的景象与其毁灭威力是一体两面。；构形：[残]＋[夜]。；义界：不把残夜解释成夜色尚未退尽的时间名，也不把“海日生残夜”只当装饰性诗句；日出撕夜的意象被王林炼成有毁灭力的第一式自创神通。；不确定性：观海两月、自创第一式、初阳万丈光芒及实际杀伤为高置信；后续完善程度、施术代价和与其他自创式的完整次序需结合后文。；证据锚：SU-000973#heading。",
+          "adopted_value": "本书义：‘残夜’是王林观海上日出两个多月后自创的第一式神通，把初阳诞生、万丈光芒撕裂黑夜的新生之力化为杀招，微明破暗与毁灭威力是一体两面。973题头先见短名，973 P50为诗句，974 P36才正文喊名施术。初创阶段975中，他非日初试施片刻即耗去一成多元力、自身不足完整施展，转在日初借天地之力而自身未耗；977 P39旁白明归规则之力。后期又有太初规则、不同修为和战况下的施展，不将初创日初条件固定为全书永久限制。；构形：[残]＋[夜]。；义界：不把残夜解释成夜色尚未退尽的时间名，也不把“海日生残夜”只当装饰性诗句；日出撕夜的意象被王林炼成有毁灭力的第一式自创神通。；不确定性：短名、第一自创式、初创耗力／借力对照与规则层均有直接内证；后期各次威力和消耗须按当场条件判断，不推无条件毁灭或永不耗力。王湾诗句的中文原典转录可定位，但本次未核影像、未穷尽‘残夜’最早词源；诗语既有来源与小说神通机制重组分层。；证据锚：SU-000973#heading。",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-875",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/0",
+              "canonical_sha256": "5DDE7357AEB987C1E58381DDAF9143F3B4CC8C3CF20895E42721F0F61F7555B4"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000973#heading",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-000877",
+      "current_item_anchor": "SU-000979-P0047",
+      "operation": "replace_only_listed_fields",
+      "fields": [
+        {
+          "field": "notes",
+          "original_value": "本书义：欲仙欲死是凤栾星一方所用的毒药：中毒者前三日陷入幻境而耗尽心神，后三日濒死，到第七日形神俱灭；药名同时借用了司徒南对自身遭遇的成语化抱怨。全文其他普通“欲仙欲死”感受句不都指这种毒。；构形：[欲仙]＋[欲死]。；义界：不把普通感受句中的成语“欲仙欲死”都归成毒药，也不因司徒南借词抱怨便否定器物实指；本项限凤栾星一方所用、七日致死的毒。；不确定性：前三日幻境耗神、后三日濒死、第七日形神俱灭为高置信；配方、解药和毒名究竟先于成语双关还是由使用者戏称未说明。；证据锚：SU-000979-P0047。",
+          "adopted_value": "本书义：欲仙欲死是979中司徒南查典籍得名、凤栾星一方曾对其使用的仙界遗留毒药。典籍所述常态为前三日幻境耗神、后三日濒死、第七日形神俱灭，并非任何状态下都必按七日死亡：980 P2司徒南以双修刺激压在欲仙阶段，989 P43又已找到不需女修随同的暂压办法。1081 P42–43所示蓝衣男子把从司徒南体内抽出的毒素转用于烈云子；烈云子归罪尸阴宗是人物判断，不等于已证制造者／施袭者。司徒南的成语化抱怨与毒名构成双关，未证明他临时造出此名。；构形：[欲仙]＋[欲死]。；义界：普通按摩、舒适或痛苦感受中的‘欲仙欲死’不是该毒；同毒的压制状态与转用实例不因没有七日死亡或非凤栾星施用而排除。烈云子的尸阴宗归罪不能独自证明毒的制造来源，暂压也不等于根治。；不确定性：毒名、典籍所述常态毒程及司徒南暂压、毒素转用有高置信内证；980所说解药应在仙界是人物推测。所读1042、1096及1106窗口不能亲证最终根治，不将‘解毒之后’当已经治愈；完整配方和最终解毒过程不在本次结论内，亦不声称全书没有解法。；证据锚：SU-000979-P0047。",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-877",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/1",
+              "canonical_sha256": "B922A1F1B4CD2B963A260A0247105B454B7ADC523B07207FADA8490285BEE291"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000979-P0047",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-000878",
+      "current_item_anchor": "SU-000981-P0052",
+      "operation": "replace_only_listed_fields",
+      "fields": [
+        {
+          "field": "notes",
+          "original_value": "本书义：炼魂是妖灵之地一个新兴部落的专名；欧阳华、十三等人带领数百万族人以魂幡聚魂成兽，势力遍及九郡，并奉王林石像为老祖。这里不是一般“炼制魂魄”的动作，也不是赵国炼魂宗的省称。；构形：[炼魂（以魂幡聚魂炼魂的部落名根）]（组织专名）。；义界：不把炼魂部落与赵国炼魂宗合并，也不把一般“炼制魂魄”的动宾短语算作组织名；这里有欧阳华、十三、数百万族人与九郡势力。；不确定性：部落专名、成员领袖、魂幡战法和奉王林石像为祖为高置信；部落正式建制、与炼魂宗是否有间接传承及名称由谁所定未详。；证据锚：SU-000981-P0052。",
+          "adopted_value": "本书义：炼魂是王林在妖灵之地扶植的组织短名，524 P6由王林命定，P7的炼魂部落是同一组织长式。初期在二十里防护范围聚居，以王林独居禁谷为权力与精神中心；数百年后欧阳华、十三等领导数百万族人运魂幡作战，分支几乎遍及妖灵九郡，不等于统治全部九郡。984 P62明说发展部落为完成遁天师尊遗愿；986 P1起改称炼魂宗并延续原成员和领导，P5–6传全套炼魂宗功法而保留王林可取走所炼魂魄的控制破绽，另传九转炼仙诀。本项承接该妖灵组织的连续身份，不等同毗卢国旧炼魂宗。；构形：[炼魂（以魂幡聚魂炼魂的部落名根）]（组织专名）。；义界：不把术法NOM-000188的炼魂、炼制或磨炼魂魄的普通动作及毗卢国旧炼魂宗NOM-000189归入本组织。NOM-001729炼魂部落是本项同一部落阶段长式，不另存第二个活动组织概念；986后的炼魂宗是同一妖灵组织的改制称名，不能因同名或传功就并入毗卢旧宗。；不确定性：王林命名、短长式同指、遁天遗愿、传功与改制延续为高置信；部落全部治理制度、各分支具体权属和血缘构成仍未由这些窗口穷尽。活动中文研究owner取NOM-000878，1729保留历史编号与旧证据并退出重复活动项；不创建或改指M3 canonical_owner_id。；证据锚：SU-000524-P0006。",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-878",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/2",
+              "canonical_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000524-P0006",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        },
+        {
+          "field": "first_source_unit",
+          "original_value": "SU-000981",
+          "adopted_value": "SU-000524",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-878",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/2",
+              "canonical_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000524-P0006",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        },
+        {
+          "field": "context_anchor",
+          "original_value": "SU-000981-P0052",
+          "adopted_value": "SU-000524-P0006",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-878",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/2",
+              "canonical_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000524-P0006",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        },
+        {
+          "field": "depth",
+          "original_value": "D",
+          "adopted_value": "C",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-878",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/2",
+              "canonical_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000524-P0006",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        },
+        {
+          "field": "cultural_density",
+          "original_value": "low",
+          "adopted_value": "medium",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-878",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/2",
+              "canonical_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000524-P0006",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        },
+        {
+          "field": "recurrence_scope",
+          "original_value": "single",
+          "adopted_value": "cross-volume",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-878",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/2",
+              "canonical_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000524-P0006",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        },
+        {
+          "field": "mistranslation_risk",
+          "original_value": "medium",
+          "adopted_value": "critical",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-878",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/2",
+              "canonical_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000524-P0006",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-000880",
+      "current_item_anchor": "SU-000983-P0035",
+      "operation": "replace_only_listed_fields",
+      "fields": [
+        {
+          "field": "notes",
+          "original_value": "本书义：‘火妖灵军’是火妖郡保留下来的精锐军队，成建制地听命作战，是妖灵之地诸郡战争中的兵力。名称指军团，不是由火焰幻出的无主灵体。；构形：[火妖（火妖郡省称）]＋[灵军（军队称名）]。；义界：不把火妖灵军理解为一群无主火焰精怪，也不与整个火妖郡混同；它是受指挥、成建制投入诸郡战争的精锐军团。；不确定性：火妖郡所属、军队性质与参战功能为高置信；兵员种族、人数、统帅和“妖灵”在军名中的具体制度含义未完整披露。；证据锚：SU-000983-P0035。",
+          "adopted_value": "本书义：‘火妖灵军’是火妖郡保留下来的精锐军队，成建制地听命作战，是妖灵之地诸郡战争中的兵力。名称指军团，不是由火焰幻出的无主灵体。；构形：[火妖（火妖郡省称）]＋[灵军（军队称名）]。；义界：不把火妖灵军理解为一群无主火焰精怪，也不与整个火妖郡混同；它是受指挥、成建制投入诸郡战争的精锐军团。；不确定性：火妖郡所属、精锐军队与参战功能为高置信；983 P36已明两位妖帅、八个妖将统领，P41点木韵、蝎金，不能把这部分统领信息列为未知。八将完整身份、兵员确数与种族未由此场完整说明；采用[火妖]＋[灵军]构形，连续子串‘妖灵’跨越该分界，不能仅凭字串认定独立制度构件，‘灵军’的具体制度含义仍未证。；证据锚：SU-000983-P0035。",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-880",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/3",
+              "canonical_sha256": "7AABACF0D03F0C08FBAA1ADCA15D2FD43FEAD22B1209A2BF6261BA94B9DD3AA1"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000983-P0035",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-000881",
+      "current_item_anchor": "SU-000983-P0039",
+      "operation": "replace_only_listed_fields",
+      "fields": [
+        {
+          "field": "notes",
+          "original_value": "本书义：‘黑色石像’是部族以巨力搬运、视为祖先荣耀与信仰中心的庞大石像；它随军势出现，承载族群身份。它不是场景里一块普通黑石，也未被写成随意召出的法宝。同一锚内的“老祖石像”与黑色石像同指一物；“我主石像”带说话者领属，不是固定称形，SU-000989-P0012的“黑石石像”也由云妖残识、膜拜与贝罗交易的连续关系锁定为同一石像。；构形：[黑色]＋[石像]。；义界：不把黑色石像当路旁普通黑石，也不因随军出现便视为可随手召出的战斗法宝；族人以巨力搬运并把它作为祖先信仰中心。；不确定性：石质巨像、搬运场面、部族荣耀与祭祖意义为高置信；石像雕刻者、原始材质来源及是否具有主动神通尚无明文。；证据锚：SU-000983-P0039。",
+          "adopted_value": "本书义：‘黑色石像’是炼魂组织搬运、膜拜的王林像，是活着的组织老祖的精神象征，不能直接说成血缘死者祭祖。981 P63的黑石像是此物语义先现，983 P39才完整见黑色石像及老祖石像。986 P46–51说明十三等以普通石头按记忆雕刻，先粗糙略似，随膜拜渐变貌；987–988后揭云妖残识寄入，王林再炼为可控第二分身，当时无肉身、不能离像，攻击凭妖识。描述性器物、寄居妖识和后炼分身必须分阶段；983护像攻击来自十三，不是石像自行出手。同锚老祖石像与989 P12黑石石像仅作受限回指，我主石像仍是说话者领属短语。；构形：[黑色]＋[石像]。；义界：不把其他普通黑石、别处王林雕像、先前古妖之灵雕像或一般血缘祖先像自动归入。它并非随手召出的战斗法宝；膜拜力量、云妖残识和后炼分身不等于石材天生神通，十三护像及998仙风转护也不能挪作石像任意发功的证据。；不确定性：王林像身份、十三等雕刻、普通石质、膜拜改形及云妖残识／第二分身阶段有直接内证。具体取石地和以后完整成长史未在本组解决；初见时不提前披露寄居与分身后揭。黑石像、老祖石像、黑石石像只按已核同物场景登记，不推自由同义替换，也不据此改字。；证据锚：SU-000983-P0039。",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-881",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/4",
+              "canonical_sha256": "3FAFEB1708519DD4D4605A370F9E09DACBEB14FA98C077BCD6BA617DAFC076FE"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000983-P0039",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-001729",
+      "current_item_anchor": "SU-000524-P0007",
+      "operation": "change_activity_status_and_attach_history",
+      "fields": [
+        {
+          "field": "research_status",
+          "original_value": "zh-reviewed",
+          "adopted_value": "deprecated",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-1729-HISTORY",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/8",
+              "canonical_sha256": "5ECA346E977AE41A0C2D696A7AB92C9CDFDD122C2DEFD1BD73CFBA5F5116995F"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000524-P0007",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        },
+        {
+          "field": "notes",
+          "original_value": "本书义：王林在妖灵之地扶植并传授炼魂口诀的新生部落；居民在阵法保护的二十里范围聚居，尊王林为守护老祖，禁谷成为其最高权力象征。炼魂部落只指王林建立并发展的部落阶段；SU-000986-P0001起，它改名为新炼魂宗并以宗门形态延续。毗卢国旧炼魂宗是同形异组织，不能沿改名关系并入。；构形：炼魂＋部落：王林所赐修炼标识加聚落组织。；义界：它与朱雀星上的炼魂宗不是同一组织，虽承用王林所传炼魂术，也没有宗门三峰架构。；不确定性：部落名称由王林命定，但其后续人口、血缘构成与治理细节需由后文另证。；证据锚：SU-000524-P0007。",
+          "adopted_value": "本书义：王林在妖灵之地扶植并传授炼魂口诀的新生部落；居民在阵法保护的二十里范围聚居，尊王林为守护老祖，禁谷成为其最高权力象征。炼魂部落只指王林建立并发展的部落阶段；SU-000986-P0001起，它改名为新炼魂宗并以宗门形态延续。毗卢国旧炼魂宗是同形异组织，不能沿改名关系并入。；构形：炼魂＋部落：王林所赐修炼标识加聚落组织。；义界：它与朱雀星上的炼魂宗不是同一组织，虽承用王林所传炼魂术，也没有宗门三峰架构。；不确定性：部落名称由王林命定，但其后续人口、血缘构成与治理细节需由后文另证。；证据锚：SU-000524-P0007。；本次中文同一性提案：历史编号NOM-001729保留，退出重复活动概念，活动研究owner为NOM-000878；炼魂部落以SU-000524-P0007受限长式登记。原初场事实与原作者／receipt历史不改，不把本历史行当新N1接受。",
+          "authority": {
+            "proposal_key": "DR5-ITEM-C-1729-HISTORY",
+            "producer_component": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+              "file_sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92",
+              "pointer": "/payload/item_field_successors/8",
+              "canonical_sha256": "5ECA346E977AE41A0C2D696A7AB92C9CDFDD122C2DEFD1BD73CFBA5F5116995F"
+            },
+            "applicable_counter_review": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+              "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E",
+              "task_id": "/root"
+            },
+            "applicable_adjudication": {
+              "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+              "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A",
+              "task_id": "/root/r1_n0_530_541_counter"
+            },
+            "current_anchor": "SU-000524-P0007",
+            "anchor_check": "locked P source-evidence text/hash matches current D758 manifest; see source_anchor_checks"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "scope_group": "H",
+  "input_root": "build/cli-construction/legacy-assets-20261004-inputs",
+  "proposals": [
+    {
+      "id": "H-01",
+      "path": "data/editorial/gate.json",
+      "input_sha256": "2220EE96D7A8264ACD22E02751E6D805179774E2F73974A7A1A2EE08A9EA86EF",
+      "operation": "replace",
+      "json_path": "$.notes",
+      "old": "The 2026-09-19 route revision is accepted only as M0 foundation policy by the new RCP-20260919-0001 through 0003 chain. M1 scope QA is complete, but its historical aggregate locks still require explicit recovery; this M0 revision does not relock M1. M2 now requires credible counter-review repair across the declared recovery scope, not merely the historical Earth-Escape cluster: refreshed hashes and generated review prose do not establish fresh independent reading. M2, M3 and dependent M4 remain closed. Preserve historical dossiers and receipt identities; replace the old recovery continuation only through an explicit successor explaining these governance changes. See docs/workflow/route-revision-20260919.md and docs/workflow/continuation-20260919.md. Existing English editions and external catalogs remain excluded. M5 has not started; publication, upload, distribution and commercial use remain unauthorized. 2026-10-03: The final 30-paragraph M1 composition has a new actual independent P/C/A chain; the five M1 locks are refreshed only after standard M1 assembly. Original M0 literary receipts remain unchanged under the fixed operational compatibility evidence. M2 remains unaccepted with historical and newly stale inputs preserved; no partial M2 promotion, M3 acceptance or translation is authorized by this merge.",
+      "new": "",
+      "reason": "Retire stale route/recovery prose from the active gate. Keep the required notes key as an empty string; leave all decision booleans and artifact locks byte-for-byte unchanged.",
+      "counter_disposition": "accept"
+    },
+    {
+      "id": "H-02",
+      "path": "data/editorial/milestones.json",
+      "input_sha256": "03DDB6FC687453802C1C2180253EAE58F3D26EB42C10B9DAA2B5B9CC2DC32E56",
+      "operation": "remove_array_element",
+      "json_path": "$.milestones[2].deliverables[5]",
+      "old": "data/nomenclature/n0-inventory-coverage.tsv",
+      "new": null,
+      "reason": "This is historical N0 coverage, not a current external-screening M2 deliverable. Preserve the file and its historical state; remove only the active output slot.",
+      "counter_disposition": "accept"
+    },
+    {
+      "id": "H-03",
+      "path": "data/editorial/milestones.json",
+      "input_sha256": "03DDB6FC687453802C1C2180253EAE58F3D26EB42C10B9DAA2B5B9CC2DC32E56",
+      "operation": "replace",
+      "json_path": "$.milestones[2].exit_criteria[3]",
+      "old": "全部处置由新PROJECT三任务链反审与裁定；漏输入、结构伪造、自审、文本或来源漂移、未齐必要外源与英语候选不得通过。",
+      "new": "新PROJECT由生产、独立反审和裁定三项互不相同的真实任务身份组成，并如实绑定全输入及实际检查范围；首筛覆盖全部输入，反审覆盖所有拟采用外源结论和实质身份／词形／类别变化，对排除项按风险有限抽查，记录实际查核范围及剩余不确定性，仅在发现具体系统性问题时扩查受影响类别。漏输入、结构伪造、自审、文本或来源漂移、缺少必要外源证据及引入英语候选不得通过。",
+      "reason": "落实全输入首筛、正向与实质变化全审、排除有限查漏；明确三任务互异及扩查边界。沿用既有可信锁链，不要求每条排除逐项反审，不让旧任务签未读包装。",
+      "counter_disposition": "modify"
+    },
+    {
+      "id": "H-04",
+      "counter_disposition": "modify",
+      "path": "data/nomenclature/manifest.json",
+      "input_sha256": "681EC28D97B5B29183D6716CB7EC818AF0E5121AED55ACE5BA053FB984053BC0",
+      "operation": "replace",
+      "json_path": "$.notes",
+      "old": "2026-10-04 active external-screening v2 route. TP in-book preparation inherited; actual M2 disposition/research acceptance remains incomplete. Historical tables/snapshot/English rows unchanged; no M3 release.",
+      "new": "2026-10-04现行M2使用D758／schema-v2外源筛选路线，承接完成的TP书内准备；全池处置、必要研究和独立审裁尚待正式接收。20260828的AF047／schema-v1候选manifest原字节保留，其准备标志、N0漏项包、M2-N1-0012及候选接受链不构成当前M2额外前置，也不表示旧义务完成。现行输入按screening_evidence锁定的候选items等材料消费；不得以旧候选目录或其manifest启动当前m2-repair-assemble，亦不调用旧候选重建脚本补旧配额。当前装配使用新的D758／schema-v2候选及真实PROJECT链，正向结论和实质身份变化保留适用独立审裁。历史表、snapshot及英语行保留；本说明不放行M3。",
+      "reason": "拒绝改写历史候选notes；把旧候选的现行消费边界写入实际使用的v2 manifest。代码按schema/profile选择装配路线，不按notes选路；必须使用v2候选，不能将文字覆盖当作v1装配兼容。"
+    }
+  ],
+  "explicit_no_change": [
+    {
+      "path": "data/editorial/gate.json",
+      "input_sha256": "2220EE96D7A8264ACD22E02751E6D805179774E2F73974A7A1A2EE08A9EA86EF",
+      "json_paths": [
+        "$.schema_version",
+        "$.editorial_decisions",
+        "$.artifact_locks"
+      ],
+      "reason": "Keep every stage state, including M1 true and M2/M3 false, and all source/version/hash locks, including the M2 prior snapshot witness."
+    },
+    {
+      "path": "data/editorial/milestones.json",
+      "input_sha256": "03DDB6FC687453802C1C2180253EAE58F3D26EB42C10B9DAA2B5B9CC2DC32E56",
+      "json_paths": [
+        "$.schema_version",
+        "$.plan_id",
+        "$.definition_status",
+        "$.adopted_at",
+        "$.status_policy",
+        "$.formal_translation_entry",
+        "$.milestones[0]",
+        "$.milestones[1]",
+        "$.milestones[2].milestone_id",
+        "$.milestones[2].title_zh",
+        "$.milestones[2].depends_on",
+        "$.milestones[2].machine_profile",
+        "$.milestones[2].progress_profile",
+        "$.milestones[2].decision_names",
+        "$.milestones[2].lock_groups",
+        "$.milestones[2].exit_criteria[0]",
+        "$.milestones[2].exit_criteria[1]",
+        "$.milestones[2].exit_criteria[2]",
+        "$.milestones[2].exit_criteria[4]",
+        "$.milestones[3]",
+        "$.milestones[4]",
+        "$.milestones[5]",
+        "$.milestones[6]",
+        "$.milestones[7]"
+      ],
+      "reason": "Retain accepted M1's actual 2,093 scopes; current v2 M2 inputs, external-source requirements, historical disposition and separate M1/M2 acceptance; and full M3 scope, order and dependency."
+    },
+    {
+      "path": "data/nomenclature/manifest.json",
+      "input_sha256": "681EC28D97B5B29183D6716CB7EC818AF0E5121AED55ACE5BA053FB984053BC0",
+      "json_paths": [
+        "$.schema_version",
+        "$.source_layer",
+        "$.source_critical_sha256",
+        "$.inventory_frozen",
+        "$.chinese_research_complete",
+        "$.english_naming_complete",
+        "$.external_novel_translations",
+        "$.acceptance_profile",
+        "$.screening_evidence"
+      ],
+      "reason": "仅调整现行notes消费表达，D758、schema/profile、所有布尔值及完整screening_evidence锁不变。"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/manifest.json",
+      "input_sha256": "966F68446D988E10446DFDF1B7842AE50CB3A77C30F9175D7E4707B2D27533D2",
+      "json_paths": [
+        "$"
+      ],
+      "reason": "历史候选manifest包括notes、schema-v1、AF047和原布尔值，全部原字节保留；不声称其已适用v2或已获当前接受。"
+    }
+  ],
+  "review_boundary": "M1的2093范围和已接受状态保留。M3在M1/M2独立通过后覆盖全部active对象及实际用法，由互异的生产、独立双语反审和裁定链接受。77批旧合成接受不恢复；五项challenge的实际错锚与土遁owner疑点按影响保留，不新造77批或五项计数门禁，不以本次清理关闭。",
+  "review_task_id": "01a10436-4ea0-7441-9808-f0842db17292",
+  "producer_task_id": "01a1042b-a404-7fe0-9cde-e681b8ef9d9d",
+  "status": "counter-reviewed-proposal-only",
+  "reviewed_producer_locks": [
+    {
+      "path": "build/cli-construction/legacy-assets-H-screen-20261004-a/job-01/proposal.md",
+      "sha256": "3B9DCB86D368CB864E559205E9471E136E46A5ED466AE7C9C637E609512C4759"
+    },
+    {
+      "path": "build/cli-construction/legacy-assets-H-screen-20261004-a/job-01/edits.json",
+      "sha256": "0D469F0C4A14CF8466C5034BF4FBDA9FD189C8F776B6DD0D33945C7BDAE99883"
+    }
+  ],
+  "rejected_producer_operation": {
+    "id": "H-04-original",
+    "path": "build/staging/m2-repair-20260828-candidate/nomenclature/manifest.json",
+    "json_path": "$.notes",
+    "operation": "replace",
+    "disposition": "reject",
+    "reason": "历史候选原字节保留；由H-04对现行manifest的notes替换承接现行消费说明。"
+  },
+  "merge_constraints": [
+    "Only the main task may adjudicate and merge; no stage, receipt, artifact lock, source text or historical file is mutated by this proposal.",
+    "H-02 and H-03 require an exact reviewed M0 compatibility successor before formal merge. Current m0_external_route_compatibility permits its policy update only for AGENTS.md; updating hashes alone is insufficient.",
+    "Retain the current compatibility proof and all old receipts; bind new technical evidence to actual tasks and the reviewed milestone delta. Reuse the root task's pending compatibility work only after applicable review; this review does not approve that implementation.",
+    "All old values and source hashes are preconditions. If current files drift, rebase only the reviewed field changes and preserve unrelated newer changes; never overwrite whole files from the snapshot."
+  ]
+}

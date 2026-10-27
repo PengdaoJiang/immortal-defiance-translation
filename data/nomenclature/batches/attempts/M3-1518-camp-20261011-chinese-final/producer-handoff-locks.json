@@ -1,0 +1,87 @@
+{
+  "producer_task_id": "01a1169f-da04-7db3-885f-ad43b617566f",
+  "identity_source": "This job stdout.jsonl first thread.started only; the host log was read-only.",
+  "identity_event": {
+    "type": "thread.started",
+    "thread_id": "01a1169f-da04-7db3-885f-ad43b617566f"
+  },
+  "role": "producer",
+  "stage": "M3-local-Chinese-source-P",
+  "status": "frozen local P; awaiting independent Chinese C and qualified distinct A; not accepted",
+  "scope": "Only the naming conflict at SU-001518-P0010 and its local Chinese evidence. No English production.",
+  "binding": {
+    "immutable_baseline_path": "仙逆.txt",
+    "immutable_baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "zh_critical_path": "build/zh-critical.txt",
+    "zh_critical_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+    "paragraph_manifest_path": "build/manifests/paragraphs.jsonl",
+    "paragraph_manifest_sha256": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD",
+    "m2_snapshot_path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+    "m2_snapshot_sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+    "chinese_projection_sha256": "F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C",
+    "projection_hash_note": "Bound identically by both direct upstream locks; not independently recomputed in this limited P."
+  },
+  "target": {
+    "source_unit_id": "SU-001518",
+    "paragraph_id": "SU-001518-P0010",
+    "baseline_physical_line": 93501,
+    "candidate_change": "界外之修 → 界内之修",
+    "candidate_status": "proposed_not_installed"
+  },
+  "upstream_handoffs": [
+    {
+      "role": "P",
+      "task_id": "01a1166a-4659-7120-8321-cb54a2c61412",
+      "path": "build/cli-construction/m3-techniques-places-titles-local-20261007-cr/job-02/handoff-locks.json",
+      "sha256": "4FA66BADF9CF4283B42ECF680EECFFBF8ABE8D2649E3F3C8CE49A1356886358D"
+    },
+    {
+      "role": "C",
+      "task_id": "01a11680-b490-7ff2-9863-daed76149243",
+      "path": "build/cli-construction/m3-four-ready-downstream-counters-20261007-cv/job-03/handoff-locks.json",
+      "sha256": "E4C936DA0DD7C234CECBC3135637B854F0384EB6F1D723887E106C102E558869"
+    },
+    {
+      "role": "prior-local-adjudication",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261007-local-issues/adjudication.md",
+      "sha256": "92D97FC28B840D817DFB9DDA507478D7A647C5A5D97AC8548C4DD5ACA75EC440"
+    }
+  ],
+  "patch_ledger_read_only_check": {
+    "path": "data/editorial/patches.json",
+    "sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA",
+    "ledger_baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "matches_at_source_line_or_target_or_candidate_ids": 0,
+    "ordered_global_overlaps_with_anchor": 0,
+    "formal_issue_registered": false,
+    "formal_patch_written": false
+  },
+  "actual_reading_scope": "reading-scope.md",
+  "outputs": [
+    {
+      "path": "build/cli-construction/m3-1518-camp-source-20261007-db/job-01/producer.md",
+      "sha256": "2B6BF9ECE3347A5511C407760992B2F1125B32319FBBDB995721A50A795F904B",
+      "bytes": 5947
+    },
+    {
+      "path": "build/cli-construction/m3-1518-camp-source-20261007-db/job-01/patch-candidate.json",
+      "sha256": "02AEC0C9A22C47DEC3B806AA4F66592EE22B75991EA988E5C1A9C4C160364F08",
+      "bytes": 3502
+    },
+    {
+      "path": "build/cli-construction/m3-1518-camp-source-20261007-db/job-01/reading-scope.md",
+      "sha256": "A8582ACA0C020CBDFD6AB1BDEB36CBF75403382D94E6690FA9B984D22B1FA094",
+      "bytes": 1635
+    }
+  ],
+  "write_boundary": "./build/cli-construction/m3-1518-camp-source-20261007-db/job-01",
+  "immutable_baseline_modified": false,
+  "formal_patch_or_issue_tables_modified": false,
+  "critical_text_or_snapshot_modified": false,
+  "task_receipts_modified": false,
+  "C_signed": false,
+  "A_signed": false,
+  "accepted": false,
+  "M3_passed": false,
+  "stop_after_freeze": true
+}

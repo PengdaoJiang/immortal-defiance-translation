@@ -1,0 +1,75 @@
+{
+  "artifact_type": "standard-pipeline-local-patch-projection",
+  "schema_version": 1,
+  "status": "local-trial-passed-candidate-unaccepted",
+  "producer_task_id": "01a11081-55b4-7210-8c5e-21d6c1b70d6f",
+  "pipeline_path": "scripts/novel_pipeline.py",
+  "pipeline_sha256": "B614575A80AB01119019D0C228A26513F5DC1909D8489F4886DADA2D937E761A",
+  "interfaces_used": [
+    "load_config",
+    "validate_baseline_manifest",
+    "read_and_validate_baseline",
+    "validate_patch_ledger via apply_patches",
+    "apply_patches",
+    "segment_corpus",
+    "chinese_alignment_scopes",
+    "chinese_alignment_batches"
+  ],
+  "method_limit": "No project file was written. Candidate patch records remained status=proposed in the artifact; an in-memory copy and ephemeral candidate issue rows used status=approved only to exercise the existing patch-application validator. No M1/P/C/A receipt or acceptance was created.",
+  "result": {
+    "baseline_validated": true,
+    "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "current_critical_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+    "candidate_critical_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+    "patches_applied_once": 3,
+    "changed_source_unit_scopes": 3,
+    "deterministic_m1_batch_count": 182,
+    "patch_results": [
+      {
+        "patch_id": "PATCH-M1-M3-0079-L17889",
+        "source_line": 17889,
+        "expected": "化身中期",
+        "replacement": "化神中期",
+        "applied_occurrences": 1
+      },
+      {
+        "patch_id": "PATCH-M1-M3-0079-L9017",
+        "source_line": 9017,
+        "expected": "化身后期",
+        "replacement": "化神后期",
+        "applied_occurrences": 1
+      },
+      {
+        "patch_id": "PATCH-M1-M3-0079-L18517",
+        "source_line": 18517,
+        "expected": "婴便期",
+        "replacement": "婴变期",
+        "applied_occurrences": 1
+      }
+    ],
+    "candidate_paragraph_sha256": {
+      "SU-000169-P0097": "9C9CE616BE25EFCCFA9988B34978580A343634AC86B8263A141B79270A2E1C97",
+      "SU-000289-P0026": "47D38C1331E4AEA8270CE6CFA380B82B307ABA2E9B260364862FF3947FD8A9E9",
+      "SU-000298-P0025": "672767274F1C9F38B9A1D11322E2CA2D86E9D97F335ADA283E064FEDA1157354"
+    },
+    "candidate_scope_sha256": {
+      "SU-000169": "1EB4A3664FFA5AC3C5D724C5342BF002065B30923CB826E3352BCE0662AD6F61",
+      "SU-000289": "FF2B5889E54B2810906D519E8C9819F068E040411508C75248DE1AEC6B1602F7",
+      "SU-000298": "044814F5DAA5B01170A218E9A7E752C58BD3DB14C843C371E8F93D11AF1174EA"
+    },
+    "candidate_text": {
+      "SU-000169-P0097": "　　“你……你是孟驼子？！你……你吃了婴变丹？”六欲魔君双目瞳孔顿时一收，他立刻判断出对方身上传出的阵阵气息，居然达到了化神后期，距离婴变，显然只差一步。",
+      "SU-000289-P0026": "　　这黑珠，是他修炼功法数百年所化，乃是他成功化神后凝结而出，按照其门派功法，此珠将是日后成就第二元神的重要之物，没了此珠，他的修为，立刻便会大跌，从化神中期，立刻降低至元婴期。",
+      "SU-000298-P0025": "　　但以他悠久的岁月中，却是从来没见过此人，朱雀星的婴变期修士，不多，中年男子自信，每一个婴变期修士，自己都知晓。"
+    }
+  },
+  "formal_m1_assembly": {
+    "invoked": false,
+    "reason": "m1-assemble exposes only help and has no dry-run/candidate-root; the formal path writes accepted zh-review ledger and requires complete fresh accepted batch chains."
+  },
+  "m2_repair_cli_help": {
+    "invoked": true,
+    "result": "m2-repair-assemble exposes --candidate-root and --dry-run; no repair dry-run attempted because required accepted M1/current reopened-M2 prestate and full P/C/A candidate were not built."
+  },
+  "formal_or_external_writes": false
+}

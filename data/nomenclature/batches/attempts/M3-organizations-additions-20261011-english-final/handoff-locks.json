@@ -1,0 +1,130 @@
+{
+  "adjudicator_task_id": "01a129b9-00ce-76c1-a92b-a0c0e08cc2da",
+  "role": "adjudicator",
+  "stage": "M3",
+  "identity_source": "This job stdout.jsonl first thread.started.thread_id; see identity-evidence.json",
+  "status": "frozen-final-adjudication-partial-adoption-with-bounded-rework",
+  "created_at": "2026-10-11T07:04:37Z",
+  "review_of": {
+    "producer_task_id": "01a1297d-1162-70e3-b7ba-21fb1825e04c",
+    "counter_reviewer_task_id": "01a129a2-1bd1-7552-8c99-f378d1f3aec5",
+    "P_handoff_sha256": "A847902E2FF6E40E3630542FF108BBE2312C4B319A979C0AEBA73A260A4B698B",
+    "C_handoff_sha256": "1DA2ACBCDE8D02DD75407111D085F379CDD9080E11C8D965AA929BD833392299",
+    "C_review_sha256": "1EA2CEAA7E30EB1AD7C9E81844BB20FF2351A508A310FDFEE6075611CA1816D1"
+  },
+  "input_manifest": {
+    "path": "input-locks.json",
+    "sha256": "1B874D811758856E7002F3E1E60EA1CE2D6A03B5ED5DFFBF5E339D7D5A61FED8"
+  },
+  "ruling": {
+    "adopted_main_choice_rows": 46,
+    "adopted_Chinese_objects": 37,
+    "bounded_interfaces_no_new_objects": 7,
+    "separate_White_Tiger_uses": 2,
+    "use_map_rows": 1239,
+    "inherited_effective_route_rows": 522,
+    "other_closed_route_rows": 712,
+    "name_adopted_construction_held_rows": 5,
+    "adopted_overrides": 101,
+    "held_override_field": "P use-overrides.tsv:41 english_construction",
+    "adopted_supplements": 5,
+    "inherited_heading_routes": 5,
+    "required_successor_findings": [
+      "F01",
+      "F02",
+      "F04"
+    ],
+    "successor_unique_anchors": 4,
+    "F03": "original P construction adopted; no rework",
+    "C_suggested_replacement_bytes_adopted": false
+  },
+  "outputs": [
+    {
+      "path": "adjudication.md",
+      "sha256": "556C6708258D14399FDE547328855D4F26CC558C057AABDEFDAF9761F7A03BBC",
+      "bytes": 15788
+    },
+    {
+      "path": "successor-instructions.md",
+      "sha256": "48DE7A2454863ED6C402CF3EEFE85440B3DF71E4C9655AA27B63EDB6C3B19095",
+      "bytes": 2812
+    },
+    {
+      "path": "item-adjudication.tsv",
+      "sha256": "85EBE02712A9C8A8129ACF0E03E29AD1BDD4B58E50EBEE608341C354C425B3C7",
+      "bytes": 15039
+    },
+    {
+      "path": "use-adjudication.tsv",
+      "sha256": "8E9FA35038E3E1D78F2A492AB7D9B9FB115E77D602972900FAF41D476B4DFABA",
+      "bytes": 381432
+    },
+    {
+      "path": "construction-adjudication.tsv",
+      "sha256": "8B603D89C3FAA261B23A7938A343C8F97C9F92B1943C9002B9A7A45610729C57",
+      "bytes": 24713
+    },
+    {
+      "path": "supplement-heading-adjudication.tsv",
+      "sha256": "DE1AA70D690A45370ECE922BA99ED2B9FB5D3413099D63B444B7FDC90AC6B5E8",
+      "bytes": 3374
+    },
+    {
+      "path": "field-holds.json",
+      "sha256": "F82BDEA4A62B93FAD83CDB70A6D6C940402E97E5044322B3EFBF7931C3687585",
+      "bytes": 5726
+    },
+    {
+      "path": "adoption-index.json",
+      "sha256": "8B60D35EA06CAEC8C3A88819E5F59D5CD81C0D27D2B4BE6D542816238A08C831",
+      "bytes": 2885
+    },
+    {
+      "path": "input-locks.json",
+      "sha256": "1B874D811758856E7002F3E1E60EA1CE2D6A03B5ED5DFFBF5E339D7D5A61FED8",
+      "bytes": 69379
+    },
+    {
+      "path": "identity-evidence.json",
+      "sha256": "C196B34F5E0627AFE1B453F16F5281B3AD8204F209222887DDFB0820121F25E4",
+      "bytes": 1212
+    },
+    {
+      "path": "read-evidence.jsonl",
+      "sha256": "075AF10968312D8A6641F676F1365911CB92FE472322A29D35994AD78C8599D6",
+      "bytes": 255518
+    },
+    {
+      "path": "qa.json",
+      "sha256": "B6056C6D76CF84E24703C8490E8F18FAAC9B9293C0EF75CF539E400A931162B4",
+      "bytes": 363458
+    },
+    {
+      "path": "read_locked_scope.py",
+      "sha256": "8E18BC620BD6DCC006C44C89A7CF375264E9C6A3DC81B463A195281E40FC90A8",
+      "bytes": 2188
+    },
+    {
+      "path": "build_adjudication_indexes.py",
+      "sha256": "85723B58DFF93E5723AE2E02AECF04B5B01388F1CDF6A7BCA31FE7F586820B94",
+      "bytes": 29554
+    }
+  ],
+  "next_consumers": [
+    "Main task archives this real A and checks scope/version/interfaces; no repeated whole-scope adjudication.",
+    "One authorized final English assembler consumes exact adopted indexes, retaining four-anchor holes.",
+    "Main task dispatches successor-instructions.md to a bounded new P/C/A chain; never a second A child for DT C."
+  ],
+  "formal_subject_presigned": false,
+  "receipt_written": false,
+  "formal_merge_performed": false,
+  "PROJECT_accepted": false,
+  "all_requested_local_adjudication_work_complete": true,
+  "limits": [
+    "No source patch or M2 successor installed.",
+    "Prior accepted adjudications retain exact versions and original identities.",
+    "1370/1386 titles belong to the separate DY successor; Daomo School is inherited.",
+    "No new webpage visits or existing English novel/platform catalog use.",
+    "Stop after freeze; no M4/TP5, pilot, full translation or external sending."
+  ]
+}

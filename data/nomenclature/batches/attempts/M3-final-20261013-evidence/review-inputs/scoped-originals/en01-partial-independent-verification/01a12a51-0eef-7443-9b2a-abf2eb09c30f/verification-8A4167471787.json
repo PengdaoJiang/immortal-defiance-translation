@@ -1,0 +1,1145 @@
+{
+  "purpose": "Independent mechanical verification of the frozen EN01 partial materialization; not literary C/A or acceptance.",
+  "run_date": "2026-10-11",
+  "input": {
+    "handoff_path": "build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-01/build/candidate-preparation/handoff-locks.json",
+    "handoff_sha256": "9C38751740277F6760026B60048E2BA49CE6B3B1EC01363D5FA5809BC3BEFBD0",
+    "handoff_locks_path": "build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-01/build/candidate-preparation/handoff-locks.json",
+    "handoff_locks_sha256": "B6B20DC07CEBF0B4B3C7E8CD31378732914F0712DC4D1E386A6ADC612BA1428A",
+    "input_lock_count": 105,
+    "input_lock_matches": 105,
+    "source_output_lock_count": 30,
+    "source_output_lock_matches": 30
+  },
+  "reproduction": {
+    "method": "Copied the locked prepare_stream.py into this job's replay/ directory; only redirected ROOT/SCRIPT/OUT bookkeeping so reads resolve to the repository and all writes stay under this job. The locked source script itself was not run in its source directory.",
+    "replay_output_directory": "build/cli-construction/m3-en01-partial-independent-verification-20261011-er/job-01/replay/candidate-preparation",
+    "generated_payloads_byte_equal": 27,
+    "generated_payloads_total": 29,
+    "JSON_semantic_equal_key_order_differences": [
+      "build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-01/build/candidate-preparation/manifest.json",
+      "build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-01/build/candidate-preparation/verification.json"
+    ],
+    "regenerated_lock_child_hash_differences": [
+      "build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-01/build/candidate-preparation/manifest.json",
+      "build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-01/build/candidate-preparation/verification.json"
+    ],
+    "source_script_sha256": "B0A258C2392207B50B7A7F511AB77B22218E8D993FD698013F0866E91E735ADE",
+    "job_local_replay_copy_sha256": "F77DBDAB0789F5216C7A40EB6429C32F2C84823DA6F8378FC681E195687BF8A5"
+  },
+  "scope_results": [
+    {
+      "check": "handoff_lock_file_sha256",
+      "status": "PASS",
+      "expected": "B6B20DC07CEBF0B4B3C7E8CD31378732914F0712DC4D1E386A6ADC612BA1428A",
+      "observed": "B6B20DC07CEBF0B4B3C7E8CD31378732914F0712DC4D1E386A6ADC612BA1428A",
+      "note": ""
+    },
+    {
+      "check": "handoff_sha256",
+      "status": "PASS",
+      "expected": "9C38751740277F6760026B60048E2BA49CE6B3B1EC01363D5FA5809BC3BEFBD0",
+      "observed": "9C38751740277F6760026B60048E2BA49CE6B3B1EC01363D5FA5809BC3BEFBD0",
+      "note": ""
+    },
+    {
+      "check": "all_105_input_locks",
+      "status": "PASS",
+      "expected": "105 files match byte length and SHA-256",
+      "observed": {
+        "count": 105,
+        "matches": 105,
+        "mismatches": []
+      },
+      "note": ""
+    },
+    {
+      "check": "all_30_locked_source_outputs",
+      "status": "PASS",
+      "expected": "30 output-lock entries match byte length and SHA-256",
+      "observed": {
+        "count": 30,
+        "matches": 30,
+        "mismatches": []
+      },
+      "note": ""
+    },
+    {
+      "check": "isolated_replay_payloads",
+      "status": "PASS",
+      "expected": "all 29 generated payloads plus the locked source script are present",
+      "observed": {
+        "entries": 30,
+        "byte_equal_payloads": 27,
+        "generated_payloads": 29,
+        "semantic_json_equal_but_byte_order_differs": [
+          "build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-01/build/candidate-preparation/manifest.json",
+          "build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-01/build/candidate-preparation/verification.json"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "check": "replay_lock_inventory_paths",
+      "status": "PASS",
+      "expected": "same 30 output paths",
+      "observed": {
+        "source_count": 30,
+        "replay_count": 30,
+        "missing": [],
+        "extra": []
+      },
+      "note": ""
+    },
+    {
+      "check": "replay_lock_child_hash_differences",
+      "status": "PASS",
+      "expected": "only manifest.json and verification.json hashes differ in regenerated lock inventory",
+      "observed": {
+        "paths": [
+          "build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-01/build/candidate-preparation/manifest.json",
+          "build/cli-construction/m3-four-unfinished-english-streams-20261011-en/job-01/build/candidate-preparation/verification.json"
+        ]
+      },
+      "note": "Both JSON objects have equal parsed values; their gap_counts_by_package key order varies because the locked script iterates a Python set. The source handoff-locks.json itself remains unchanged and matches the supplied lock SHA."
+    },
+    {
+      "check": "ED03_selection_and_gap_counts",
+      "status": "PASS",
+      "expected": "1033 selected; 636 gaps=126/188/321/1; 632 local keys",
+      "observed": {
+        "package_main_selection_rows_inherited": 1033,
+        "selected_main_form_gaps": 636,
+        "gap_counts_by_package": {
+          "persons": 126,
+          "0080": 1,
+          "organizations": 188,
+          "titles": 321
+        },
+        "local_rendering_references_for_selected_forms": 632
+      },
+      "note": ""
+    },
+    {
+      "check": "six_rejected_exact_rows_remain_history",
+      "status": "PASS",
+      "expected": "6 rejected rows, none treated as valid exact reuse",
+      "observed": 6,
+      "note": ""
+    },
+    {
+      "check": "three_multi_expression_holds_and_one_reuse",
+      "status": "PASS",
+      "expected": "NOM-30/322/1996 held; NOM-1452 reuses REND-4264",
+      "observed": {
+        "holds": [
+          "NOM-000030",
+          "NOM-000322",
+          "NOM-001996"
+        ],
+        "reuse": {
+          "item_id": "NOM-001452",
+          "row": "REND-004264"
+        }
+      },
+      "note": ""
+    },
+    {
+      "check": "NOM1452_root_ED03_rendering_rows",
+      "status": "PASS",
+      "expected": "ED03 row 4264 shortlisted; 3252/3253 unchanged shortlisted/rejected history",
+      "observed": {
+        "REND-004264": {
+          "item_id": "NOM-001452",
+          "english_form": "Great Heavenly Venerable Song Tian",
+          "status": "shortlisted"
+        },
+        "REND-003252": {
+          "item_id": "NOM-001452",
+          "english_form": "Song Tian, Grand Heavenly Exalt",
+          "status": "shortlisted"
+        },
+        "REND-003253": {
+          "item_id": "NOM-001452",
+          "english_form": "Songtiandatianzun",
+          "status": "rejected"
+        }
+      },
+      "note": ""
+    },
+    {
+      "check": "0080_exact_252_NAME_projection",
+      "status": "PASS",
+      "expected": "280 0080 item IDs / 469 existing NAME table rows / exactly 252 locked P/C/A projections",
+      "observed": {
+        "package_item_ids": 280,
+        "ED03_NAME_rows_in_package": 469,
+        "producer_candidate_items": 280,
+        "producer_NAME_projections": 252,
+        "inherited_projection_rows": 252,
+        "all_links_match": true
+      },
+      "note": ""
+    },
+    {
+      "check": "organization_46_choices_and_37_reserved_objects",
+      "status": "PASS",
+      "expected": "46 decisions=37 objects+7 interfaces+2 bounded uses; only reserved NOM-3359..3395",
+      "observed": {
+        "A_rows": 46,
+        "scope_types": {
+          "adopted-Chinese-object": 37,
+          "bounded-Chinese-interface-no-new-object": 7,
+          "additional-bounded-use": 2
+        },
+        "reservation_ids": 37,
+        "materialized_ids": 37
+      },
+      "note": ""
+    },
+    {
+      "check": "organization_1239_routes_and_five_span_after",
+      "status": "PASS",
+      "expected": "1239 routes; five spans become four complete units; 401P25 consumes both spans once; Xu/Qian wording remains distinct",
+      "observed": {
+        "routes": 1239,
+        "A_spans": 5,
+        "after_units": 4,
+        "consumed_spans": 5,
+        "401P25_after": "Zeng Niu, those people of Zhimodao may skulk about out of sight, but let me tell you: Zhimodao's disciples were all rats in their previous lives.",
+        "666P46_Xu_after": "my good friend of the Xu clan",
+        "666P46_Qian_fragment": "the Qian clan"
+      },
+      "note": ""
+    },
+    {
+      "check": "organization_N2_source_values_preserved",
+      "status": "PASS",
+      "expected": "65 source associations / 124 URLs with P access dates / 19 registry matches with publication fields",
+      "observed": {
+        "associations": 65,
+        "URLs": 124,
+        "URLs_with_access_dates": 124,
+        "registry_matches": 19
+      },
+      "note": ""
+    },
+    {
+      "check": "Daomo_260_spans_and_18_combinations",
+      "status": "PASS",
+      "expected": "215 adopted / 2 source-dependent / 39 excluded / 4 bounded unresolved; 18 combinations",
+      "observed": {
+        "spans": 260,
+        "dispositions": {
+          "exclude-from-two-titles": 39,
+          "adopt-exact-P-use-with-stated-limits": 215,
+          "adopt-with-uninstalled-source-dependency": 2,
+          "retain-inherited-bounded-unresolved": 4
+        },
+        "combinations": 18,
+        "source_dependent_after": [
+          {
+            "anchor": "SU-001906-P0028",
+            "english": "the head of the Daomo School",
+            "condition": "current M1/M2 successor binding required"
+          },
+          {
+            "anchor": "SU-001911-P0053",
+            "english": "the Ancestor of the Daomo School",
+            "condition": "current M1/M2 successor binding required"
+          }
+        ],
+        "bounded_unresolved": [
+          "SU-001907-P0057",
+          "SU-001910-P0003",
+          "SU-001912-P0013",
+          "SU-001912-P0044"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "check": "title_interface_operations_bindings_routes",
+      "status": "PASS",
+      "expected": "25 P/C/A operations / 39 P/C/A decisions / 110 P/A bindings / 287 P/C/A joined routes",
+      "observed": {
+        "operations": 25,
+        "decisions": 39,
+        "bindings": 110,
+        "routes": 287,
+        "route_anchor_item_joins": true
+      },
+      "note": ""
+    },
+    {
+      "check": "residual_title_carriers",
+      "status": "PASS",
+      "expected": "4 operations and 3 actual uses",
+      "observed": {
+        "operations": 4,
+        "uses": 3
+      },
+      "note": ""
+    },
+    {
+      "check": "title_425_P_C_A_and_source_witness_joins",
+      "status": "PASS",
+      "expected": "425 unique A records joined to P/C; 175 Nie, 106 DaSi; 303 paragraph records plus 17 exact heading anchors on the B571 witness; 13 P heading spans",
+      "observed": {
+        "joined": 425,
+        "categories": {
+          "operations": 54,
+          "form_completions": 3,
+          "exact_use_priorities": 26,
+          "retained_interfaces": 21,
+          "explicit_existing_form_changes": 1,
+          "title_inventory": 26,
+          "heading_heads": 13,
+          "dasi_uses": 106,
+          "nie_uses": 175
+        },
+        "source_contexts": 320,
+        "context_kinds": {
+          "old-B571-paragraph": 303,
+          "old-B571-chapter-heading-anchor": 17
+        },
+        "all_links_present": true,
+        "all_contexts_on_locked_B571_witness": true,
+        "all_17_heading_anchors_have_exact_P_C_span_surface_and_B571_line_hash": true,
+        "heading_source_evidence": [
+          {
+            "category": "exact_use_priorities",
+            "index": 14,
+            "anchor": "SU-000509#heading",
+            "surface": "黄龙",
+            "span": [
+              6,
+              8
+            ],
+            "source_sha256": "375D1D8E829120E2E31870D0F3BDA65C4685F115DE37A6D4E1AA7A59E1A145F6",
+            "source_line_matches": [
+              {
+                "line": 32835,
+                "line_sha256": "375D1D8E829120E2E31870D0F3BDA65C4685F115DE37A6D4E1AA7A59E1A145F6",
+                "text": "第524章 黄龙"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "exact_use_priorities",
+            "index": 15,
+            "anchor": "SU-000892#heading",
+            "surface": "黄龙",
+            "span": [
+              6,
+              8
+            ],
+            "source_sha256": "32D96D3CB43A2D4508AE1E95FFAD720E8825FDFB2044FE87DB17E4A44B996451",
+            "source_line_matches": [
+              {
+                "line": 56414,
+                "line_sha256": "32D96D3CB43A2D4508AE1E95FFAD720E8825FDFB2044FE87DB17E4A44B996451",
+                "text": "第906章 黄龙来临！"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 0,
+            "anchor": "SU-001574#heading",
+            "surface": "天尊",
+            "span": [
+              7,
+              9
+            ],
+            "source_sha256": "26ED7D700F8FACD8526E0B8A86097B458696E39F71E4C1DA676E991DDC0ECF41",
+            "source_line_matches": [
+              {
+                "line": 96841,
+                "line_sha256": "26ED7D700F8FACD8526E0B8A86097B458696E39F71E4C1DA676E991DDC0ECF41",
+                "text": "第1584章 天尊夺舍！"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 1,
+            "anchor": "SU-001613#heading",
+            "surface": "虚神天尊",
+            "span": [
+              7,
+              11
+            ],
+            "source_sha256": "D713B1A08A5CBE5ABFCC54E065CDE4B8B15C6B1C7E957CBC1F35D411BEB41973",
+            "source_line_matches": [
+              {
+                "line": 99222,
+                "line_sha256": "D713B1A08A5CBE5ABFCC54E065CDE4B8B15C6B1C7E957CBC1F35D411BEB41973",
+                "text": "第1623章 虚神天尊"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 2,
+            "anchor": "SU-001732#heading",
+            "surface": "玄罗大天尊",
+            "span": [
+              7,
+              12
+            ],
+            "source_sha256": "BB0FF4744C3F7866C55266C9CE41F2C1D4C2302F1C33A9FA911F5670A70E7D73",
+            "source_line_matches": [
+              {
+                "line": 106127,
+                "line_sha256": "BB0FF4744C3F7866C55266C9CE41F2C1D4C2302F1C33A9FA911F5670A70E7D73",
+                "text": "第1741章 玄罗大天尊！！"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 3,
+            "anchor": "SU-001907#heading",
+            "surface": "天尊",
+            "span": [
+              8,
+              10
+            ],
+            "source_sha256": "47458257BD05B8F1CE31935F50A02B6111BDDB95689D999951D2F36E4DC390CC",
+            "source_line_matches": [
+              {
+                "line": 116381,
+                "line_sha256": "47458257BD05B8F1CE31935F50A02B6111BDDB95689D999951D2F36E4DC390CC",
+                "text": "第1916章 等天尊来！"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 4,
+            "anchor": "SU-001908#heading",
+            "surface": "大天尊",
+            "span": [
+              9,
+              12
+            ],
+            "source_sha256": "369E7FFCC6F8E90E2543982178BB4A65005FB6A5AB3B638256DF63131C25B727",
+            "source_line_matches": [
+              {
+                "line": 116441,
+                "line_sha256": "369E7FFCC6F8E90E2543982178BB4A65005FB6A5AB3B638256DF63131C25B727",
+                "text": "第1917章 仙族大天尊"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 5,
+            "anchor": "SU-001912#heading",
+            "surface": "天尊涅",
+            "span": [
+              7,
+              10
+            ],
+            "source_sha256": "71EADEE51AA9F899346D4F88768F23C4977530BE13558EAA6728EE22DE96D4A4",
+            "source_line_matches": [
+              {
+                "line": 116674,
+                "line_sha256": "71EADEE51AA9F899346D4F88768F23C4977530BE13558EAA6728EE22DE96D4A4",
+                "text": "第1921章 天尊涅试炼之地"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 6,
+            "anchor": "SU-001918#heading",
+            "surface": "天尊涅",
+            "span": [
+              7,
+              10
+            ],
+            "source_sha256": "273E335DF01DC754B70229B285D4B3C644281768D07BB9BEB88FFB546D3C39EB",
+            "source_line_matches": [
+              {
+                "line": 117043,
+                "line_sha256": "273E335DF01DC754B70229B285D4B3C644281768D07BB9BEB88FFB546D3C39EB",
+                "text": "第1927章 天尊涅"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 7,
+            "anchor": "SU-001928#heading",
+            "surface": "大天尊",
+            "span": [
+              8,
+              11
+            ],
+            "source_sha256": "47CB422E542BC31A02F54947531D1A28F41DA21926F8B36559C2B0E4EC2C860C",
+            "source_line_matches": [
+              {
+                "line": 117671,
+                "line_sha256": "47CB422E542BC31A02F54947531D1A28F41DA21926F8B36559C2B0E4EC2C860C",
+                "text": "第1937章 让大天尊看到！"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 8,
+            "anchor": "SU-001955#heading",
+            "surface": "大天尊下第一人",
+            "span": [
+              7,
+              14
+            ],
+            "source_sha256": "157759DED2C7906F9E9C61603D44FBF9C6A11BB49D685ED6F494DBFBCDC43739",
+            "source_line_matches": [
+              {
+                "line": 119339,
+                "line_sha256": "157759DED2C7906F9E9C61603D44FBF9C6A11BB49D685ED6F494DBFBCDC43739",
+                "text": "第1964章 大天尊下第一人！"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 9,
+            "anchor": "SU-001957#heading",
+            "surface": "大天尊",
+            "span": [
+              7,
+              10
+            ],
+            "source_sha256": "1534B183B4067B4E32104140A71551B2E7111C8E417DF3BB9D352FF3C7D5B79F",
+            "source_line_matches": [
+              {
+                "line": 119470,
+                "line_sha256": "1534B183B4067B4E32104140A71551B2E7111C8E417DF3BB9D352FF3C7D5B79F",
+                "text": "第1966章 大天尊的招揽"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 10,
+            "anchor": "SU-001964#heading",
+            "surface": "白发跃天尊",
+            "span": [
+              7,
+              12
+            ],
+            "source_sha256": "7E6652357D72D5367F473DE675941672F69A9A16ED59AECA51DF869815796194",
+            "source_line_matches": [
+              {
+                "line": 119915,
+                "line_sha256": "7E6652357D72D5367F473DE675941672F69A9A16ED59AECA51DF869815796194",
+                "text": "第1973章 白发跃天尊！"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 11,
+            "anchor": "SU-001983#heading",
+            "surface": "五大天尊",
+            "span": [
+              7,
+              11
+            ],
+            "source_sha256": "FF21D1CF0A22DB35A0F38CA8452CFB9025BAAB3DEFD2A42ABE3DC801D0301817",
+            "source_line_matches": [
+              {
+                "line": 121033,
+                "line_sha256": "FF21D1CF0A22DB35A0F38CA8452CFB9025BAAB3DEFD2A42ABE3DC801D0301817",
+                "text": "第1992章 五大天尊！"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "heading_heads",
+            "index": 12,
+            "anchor": "SU-001988#heading",
+            "surface": "大天尊之阳",
+            "span": [
+              7,
+              12
+            ],
+            "source_sha256": "96AF57722858BA09D4BBAE2943F5B626FAE2F98C3B415C8F3F7178F5F66901D1",
+            "source_line_matches": [
+              {
+                "line": 121316,
+                "line_sha256": "96AF57722858BA09D4BBAE2943F5B626FAE2F98C3B415C8F3F7178F5F66901D1",
+                "text": "第1997章 大天尊之阳！！"
+              }
+            ],
+            "source_hash_in_per_use_context": true,
+            "source_hash_from_sibling_P_heading_record": false,
+            "source_use_map_lock": null,
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "nie_uses",
+            "index": 173,
+            "anchor": "SU-001912#heading",
+            "surface": "天尊涅",
+            "span": [
+              7,
+              10
+            ],
+            "source_sha256": "71EADEE51AA9F899346D4F88768F23C4977530BE13558EAA6728EE22DE96D4A4",
+            "source_line_matches": [
+              {
+                "line": 116674,
+                "line_sha256": "71EADEE51AA9F899346D4F88768F23C4977530BE13558EAA6728EE22DE96D4A4",
+                "text": "第1921章 天尊涅试炼之地"
+              }
+            ],
+            "source_hash_in_per_use_context": false,
+            "source_hash_from_sibling_P_heading_record": true,
+            "source_use_map_lock": {
+              "path": "build/cli-construction/m3-first-production-20261006-a/job-05/n4-usage-map.jsonl",
+              "sha256": "B4B8E6A4AD00C5BDE767A294FD97D5D24D791954373B1E0A249EFAEA093F415B",
+              "line_1_based": 9661
+            },
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          },
+          {
+            "category": "nie_uses",
+            "index": 174,
+            "anchor": "SU-001918#heading",
+            "surface": "天尊涅",
+            "span": [
+              7,
+              10
+            ],
+            "source_sha256": "273E335DF01DC754B70229B285D4B3C644281768D07BB9BEB88FFB546D3C39EB",
+            "source_line_matches": [
+              {
+                "line": 117043,
+                "line_sha256": "273E335DF01DC754B70229B285D4B3C644281768D07BB9BEB88FFB546D3C39EB",
+                "text": "第1927章 天尊涅"
+              }
+            ],
+            "source_hash_in_per_use_context": false,
+            "source_hash_from_sibling_P_heading_record": true,
+            "source_use_map_lock": {
+              "path": "build/cli-construction/m3-first-production-20261006-a/job-05/n4-usage-map.jsonl",
+              "sha256": "B4B8E6A4AD00C5BDE767A294FD97D5D24D791954373B1E0A249EFAEA093F415B",
+              "line_1_based": 9662
+            },
+            "P_C_anchor_span_surface_and_B571_hash_match": true
+          }
+        ]
+      },
+      "note": "320 contexts comprise 303 B571 paragraph records and 17 chapter-heading anchors. Two Nie use contexts have blank per-use paragraph-hash fields; their P/C rows retain exact span/surface, linked heading_heads P rows retain the heading line hashes, and both hashes match the locked B571 source lines and N4 map locators."
+    },
+    {
+      "check": "0080_487_P_C_A_use_routes_and_553_coverage",
+      "status": "PASS",
+      "expected": "487 unique actual-use rows each joined to exact C review; all 553 inherited coverage rows preserved",
+      "observed": {
+        "inherited_delta": 487,
+        "joined_after": 487,
+        "C_one_to_one_match": true,
+        "coverage_rows": 553,
+        "coverage_exact_source_copy": true
+      },
+      "note": ""
+    },
+    {
+      "check": "owner_projection_blanks_and_new_org_owner_state",
+      "status": "PASS",
+      "expected": "389 existing blanks (72/97/220) plus 37 new objects unassigned",
+      "observed": {
+        "rows": 673,
+        "all_blank_counts": {
+          "titles": 220,
+          "organizations": 72,
+          "persons": 97,
+          "organizations-additions-37": 37
+        },
+        "existing_blank_by_package": {
+          "organizations": 72,
+          "persons": 97,
+          "titles": 220
+        },
+        "new_org_owner_rows": 37,
+        "new_org_owner_field_present": false,
+        "new_org_rows_unassigned": true
+      },
+      "note": ""
+    },
+    {
+      "check": "validator_and_version_limits_retained",
+      "status": "PASS",
+      "expected": "18/29 inherited validator findings; B571/D82B carried; D9A4 current and M2 stale; no successor binding or acceptance",
+      "observed": {
+        "validator": "inherited from ED03 handoff: 18 nomenclature errors and 29 termbase errors; not rerun or treated as accepted",
+        "source_version_limit": "Inherited literary P/C/A were made against B571/D82B. D9A4 M1 is current, but M2 is stale; this output performs no new English research and no new source-version acceptance binding.",
+        "not_performed": [
+          "literary selection",
+          "new English precedent research",
+          "P/C/A review",
+          "formal ID allocation",
+          "formal merge",
+          "acceptance",
+          "M4/TP5",
+          "pilot or full translation"
+        ]
+      },
+      "note": ""
+    }
+  ],
+  "runtime_identity": {
+    "status": "not available from the exposed host context",
+    "task_id": null,
+    "receipt_written": false,
+    "note": "No thread.started identity record was exposed in this tool context; no owner, inherited ID, or invented role was used."
+  },
+  "acceptance": "not asserted; this artifact records mechanical verification only",
+  "overall_status": "PASS_WITH_REPRODUCIBILITY_ORDER_VARIANCE",
+  "heading_anchor_evidence": [
+    {
+      "category": "exact_use_priorities",
+      "index": 14,
+      "anchor": "SU-000509#heading",
+      "surface": "黄龙",
+      "span": [
+        6,
+        8
+      ],
+      "source_sha256": "375D1D8E829120E2E31870D0F3BDA65C4685F115DE37A6D4E1AA7A59E1A145F6",
+      "source_line_matches": [
+        {
+          "line": 32835,
+          "line_sha256": "375D1D8E829120E2E31870D0F3BDA65C4685F115DE37A6D4E1AA7A59E1A145F6",
+          "text": "第524章 黄龙"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "exact_use_priorities",
+      "index": 15,
+      "anchor": "SU-000892#heading",
+      "surface": "黄龙",
+      "span": [
+        6,
+        8
+      ],
+      "source_sha256": "32D96D3CB43A2D4508AE1E95FFAD720E8825FDFB2044FE87DB17E4A44B996451",
+      "source_line_matches": [
+        {
+          "line": 56414,
+          "line_sha256": "32D96D3CB43A2D4508AE1E95FFAD720E8825FDFB2044FE87DB17E4A44B996451",
+          "text": "第906章 黄龙来临！"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 0,
+      "anchor": "SU-001574#heading",
+      "surface": "天尊",
+      "span": [
+        7,
+        9
+      ],
+      "source_sha256": "26ED7D700F8FACD8526E0B8A86097B458696E39F71E4C1DA676E991DDC0ECF41",
+      "source_line_matches": [
+        {
+          "line": 96841,
+          "line_sha256": "26ED7D700F8FACD8526E0B8A86097B458696E39F71E4C1DA676E991DDC0ECF41",
+          "text": "第1584章 天尊夺舍！"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 1,
+      "anchor": "SU-001613#heading",
+      "surface": "虚神天尊",
+      "span": [
+        7,
+        11
+      ],
+      "source_sha256": "D713B1A08A5CBE5ABFCC54E065CDE4B8B15C6B1C7E957CBC1F35D411BEB41973",
+      "source_line_matches": [
+        {
+          "line": 99222,
+          "line_sha256": "D713B1A08A5CBE5ABFCC54E065CDE4B8B15C6B1C7E957CBC1F35D411BEB41973",
+          "text": "第1623章 虚神天尊"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 2,
+      "anchor": "SU-001732#heading",
+      "surface": "玄罗大天尊",
+      "span": [
+        7,
+        12
+      ],
+      "source_sha256": "BB0FF4744C3F7866C55266C9CE41F2C1D4C2302F1C33A9FA911F5670A70E7D73",
+      "source_line_matches": [
+        {
+          "line": 106127,
+          "line_sha256": "BB0FF4744C3F7866C55266C9CE41F2C1D4C2302F1C33A9FA911F5670A70E7D73",
+          "text": "第1741章 玄罗大天尊！！"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 3,
+      "anchor": "SU-001907#heading",
+      "surface": "天尊",
+      "span": [
+        8,
+        10
+      ],
+      "source_sha256": "47458257BD05B8F1CE31935F50A02B6111BDDB95689D999951D2F36E4DC390CC",
+      "source_line_matches": [
+        {
+          "line": 116381,
+          "line_sha256": "47458257BD05B8F1CE31935F50A02B6111BDDB95689D999951D2F36E4DC390CC",
+          "text": "第1916章 等天尊来！"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 4,
+      "anchor": "SU-001908#heading",
+      "surface": "大天尊",
+      "span": [
+        9,
+        12
+      ],
+      "source_sha256": "369E7FFCC6F8E90E2543982178BB4A65005FB6A5AB3B638256DF63131C25B727",
+      "source_line_matches": [
+        {
+          "line": 116441,
+          "line_sha256": "369E7FFCC6F8E90E2543982178BB4A65005FB6A5AB3B638256DF63131C25B727",
+          "text": "第1917章 仙族大天尊"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 5,
+      "anchor": "SU-001912#heading",
+      "surface": "天尊涅",
+      "span": [
+        7,
+        10
+      ],
+      "source_sha256": "71EADEE51AA9F899346D4F88768F23C4977530BE13558EAA6728EE22DE96D4A4",
+      "source_line_matches": [
+        {
+          "line": 116674,
+          "line_sha256": "71EADEE51AA9F899346D4F88768F23C4977530BE13558EAA6728EE22DE96D4A4",
+          "text": "第1921章 天尊涅试炼之地"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 6,
+      "anchor": "SU-001918#heading",
+      "surface": "天尊涅",
+      "span": [
+        7,
+        10
+      ],
+      "source_sha256": "273E335DF01DC754B70229B285D4B3C644281768D07BB9BEB88FFB546D3C39EB",
+      "source_line_matches": [
+        {
+          "line": 117043,
+          "line_sha256": "273E335DF01DC754B70229B285D4B3C644281768D07BB9BEB88FFB546D3C39EB",
+          "text": "第1927章 天尊涅"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 7,
+      "anchor": "SU-001928#heading",
+      "surface": "大天尊",
+      "span": [
+        8,
+        11
+      ],
+      "source_sha256": "47CB422E542BC31A02F54947531D1A28F41DA21926F8B36559C2B0E4EC2C860C",
+      "source_line_matches": [
+        {
+          "line": 117671,
+          "line_sha256": "47CB422E542BC31A02F54947531D1A28F41DA21926F8B36559C2B0E4EC2C860C",
+          "text": "第1937章 让大天尊看到！"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 8,
+      "anchor": "SU-001955#heading",
+      "surface": "大天尊下第一人",
+      "span": [
+        7,
+        14
+      ],
+      "source_sha256": "157759DED2C7906F9E9C61603D44FBF9C6A11BB49D685ED6F494DBFBCDC43739",
+      "source_line_matches": [
+        {
+          "line": 119339,
+          "line_sha256": "157759DED2C7906F9E9C61603D44FBF9C6A11BB49D685ED6F494DBFBCDC43739",
+          "text": "第1964章 大天尊下第一人！"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 9,
+      "anchor": "SU-001957#heading",
+      "surface": "大天尊",
+      "span": [
+        7,
+        10
+      ],
+      "source_sha256": "1534B183B4067B4E32104140A71551B2E7111C8E417DF3BB9D352FF3C7D5B79F",
+      "source_line_matches": [
+        {
+          "line": 119470,
+          "line_sha256": "1534B183B4067B4E32104140A71551B2E7111C8E417DF3BB9D352FF3C7D5B79F",
+          "text": "第1966章 大天尊的招揽"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 10,
+      "anchor": "SU-001964#heading",
+      "surface": "白发跃天尊",
+      "span": [
+        7,
+        12
+      ],
+      "source_sha256": "7E6652357D72D5367F473DE675941672F69A9A16ED59AECA51DF869815796194",
+      "source_line_matches": [
+        {
+          "line": 119915,
+          "line_sha256": "7E6652357D72D5367F473DE675941672F69A9A16ED59AECA51DF869815796194",
+          "text": "第1973章 白发跃天尊！"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 11,
+      "anchor": "SU-001983#heading",
+      "surface": "五大天尊",
+      "span": [
+        7,
+        11
+      ],
+      "source_sha256": "FF21D1CF0A22DB35A0F38CA8452CFB9025BAAB3DEFD2A42ABE3DC801D0301817",
+      "source_line_matches": [
+        {
+          "line": 121033,
+          "line_sha256": "FF21D1CF0A22DB35A0F38CA8452CFB9025BAAB3DEFD2A42ABE3DC801D0301817",
+          "text": "第1992章 五大天尊！"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "heading_heads",
+      "index": 12,
+      "anchor": "SU-001988#heading",
+      "surface": "大天尊之阳",
+      "span": [
+        7,
+        12
+      ],
+      "source_sha256": "96AF57722858BA09D4BBAE2943F5B626FAE2F98C3B415C8F3F7178F5F66901D1",
+      "source_line_matches": [
+        {
+          "line": 121316,
+          "line_sha256": "96AF57722858BA09D4BBAE2943F5B626FAE2F98C3B415C8F3F7178F5F66901D1",
+          "text": "第1997章 大天尊之阳！！"
+        }
+      ],
+      "source_hash_in_per_use_context": true,
+      "source_hash_from_sibling_P_heading_record": false,
+      "source_use_map_lock": null,
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "nie_uses",
+      "index": 173,
+      "anchor": "SU-001912#heading",
+      "surface": "天尊涅",
+      "span": [
+        7,
+        10
+      ],
+      "source_sha256": "71EADEE51AA9F899346D4F88768F23C4977530BE13558EAA6728EE22DE96D4A4",
+      "source_line_matches": [
+        {
+          "line": 116674,
+          "line_sha256": "71EADEE51AA9F899346D4F88768F23C4977530BE13558EAA6728EE22DE96D4A4",
+          "text": "第1921章 天尊涅试炼之地"
+        }
+      ],
+      "source_hash_in_per_use_context": false,
+      "source_hash_from_sibling_P_heading_record": true,
+      "source_use_map_lock": {
+        "path": "build/cli-construction/m3-first-production-20261006-a/job-05/n4-usage-map.jsonl",
+        "sha256": "B4B8E6A4AD00C5BDE767A294FD97D5D24D791954373B1E0A249EFAEA093F415B",
+        "line_1_based": 9661
+      },
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    },
+    {
+      "category": "nie_uses",
+      "index": 174,
+      "anchor": "SU-001918#heading",
+      "surface": "天尊涅",
+      "span": [
+        7,
+        10
+      ],
+      "source_sha256": "273E335DF01DC754B70229B285D4B3C644281768D07BB9BEB88FFB546D3C39EB",
+      "source_line_matches": [
+        {
+          "line": 117043,
+          "line_sha256": "273E335DF01DC754B70229B285D4B3C644281768D07BB9BEB88FFB546D3C39EB",
+          "text": "第1927章 天尊涅"
+        }
+      ],
+      "source_hash_in_per_use_context": false,
+      "source_hash_from_sibling_P_heading_record": true,
+      "source_use_map_lock": {
+        "path": "build/cli-construction/m3-first-production-20261006-a/job-05/n4-usage-map.jsonl",
+        "sha256": "B4B8E6A4AD00C5BDE767A294FD97D5D24D791954373B1E0A249EFAEA093F415B",
+        "line_1_based": 9662
+      },
+      "P_C_anchor_span_surface_and_B571_hash_match": true
+    }
+  ]
+}

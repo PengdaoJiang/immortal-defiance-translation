@@ -1,0 +1,3316 @@
+{
+  "schema_version": 1,
+  "dossier_type": "m2-n1-seven-item-rework-proposal",
+  "stage": "M2",
+  "substage": "N1",
+  "date": "2026-09-19",
+  "task_id": "/root/r1_n0_terminal_counter",
+  "role": "producer",
+  "context_policy": "full-context",
+  "scope": [
+    "NOM-000752",
+    "NOM-000929",
+    "NOM-001111",
+    "NOM-001456",
+    "NOM-001500",
+    "NOM-001502",
+    "NOM-003004"
+  ],
+  "status": "ready-for-independent-counter-review",
+  "binding_note": "这是七项独立研究提案，不是可登记正式收据的M2批包。原package/item subject仅存于source_lock供查旧证据；revised_record.item_subject_sha256为null，不冒充与旧表一致。提案canonical载荷为按本文件scope顺序排列的items[*].revised_record数组；装配需保持文学字段逐字等价，以标准阶段验证器重算正式item/batch subject后再形成新链。",
+  "proposed_literary_payload_sha256": "87FEA04A10003EDCF619045A521646BFC737BC88298020BDF6182C52EA198044",
+  "canonical_hash_contract": "SHA-256(JSON UTF-8; ensure_ascii=false; sort_keys=true; separators=(',',':'))，十六进制大写；使用scripts/novel_pipeline.py的canonical_payload_sha256规则。source_lock.original_record_sha256覆盖原完整记录，proposed_literary_payload_sha256覆盖七个完整revised_record（包括null绑定位及alignment_issue_ids）。",
+  "input_locks": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "1C8D9751F271246599209BAAAA296D7B91587C703DC548882500949A85947DA4"
+    },
+    {
+      "path": "docs/editorial/codex-governance.md",
+      "sha256": "6C95D5EFD5368E1D7A50548F227FA3E40F84B26B9975CACFACD7565CB44D9242"
+    },
+    {
+      "path": "docs/workflow/route-revision-20260919.md",
+      "sha256": "3F74A9FA42EA9517182B0B7467465B0404CBCF0E9C08AA5A73F1F07C732139F5"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-n1-seven.counter-review.md",
+      "sha256": "85C60C349C0BA6EF2EF0604FDFFCF0F3E4DB2A2C00D7AE02BF39C9893D81AF4F"
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-affected-batches-counter-review-20260831.md",
+      "sha256": "CE3D8CF8623D4A07643CA966B5A4A416C1FD0C216A5676F886EFA06423FC9DC3"
+    }
+  ],
+  "upstream_review": {
+    "path": "data/nomenclature/discovery/r1-20260919-n1-seven.counter-review.md",
+    "task_id": "/root/r1_n1_seven_counter",
+    "context_policy": "isolated-context",
+    "sha256": "85C60C349C0BA6EF2EF0604FDFFCF0F3E4DB2A2C00D7AE02BF39C9893D81AF4F"
+  },
+  "coverage": {
+    "items_in_scope": 7,
+    "items_with_producer_judgment": 7,
+    "substantive_rework": 4,
+    "retained_core_with_clarifications": 3,
+    "unique_read_paragraphs": 411,
+    "unique_read_characters": 23449,
+    "coverage_note": "所列完整连续窗口确经本任务阅读；仅SU-001349为全单元正文阅读。其他窗口不冒称全章或全书通读。跨项共用窗口去重；误查SU-000184-P0001—P0013与本题无关，不计入支撑证据或覆盖。当前基线未重建、未改动，读取标准pipeline现有critical及manifest。"
+  },
+  "heading_checks": [
+    {
+      "source_unit_id": "SU-001348",
+      "heading_critical": "第1362章 天道使者再现！",
+      "heading_diplomatic": "第1362章 天道使者再现！",
+      "critical_sha256": "5080DB0DBF3F1042A15B23E403B8F742552D5BA19DD902A7F527913483B076CC",
+      "declared_start": 1362,
+      "declared_occurrence": 1,
+      "patch_ids": []
+    },
+    {
+      "source_unit_id": "SU-001349",
+      "heading_critical": "第1362章 遁尘炼雷",
+      "heading_diplomatic": "第1362章 遁尘炼雷",
+      "critical_sha256": "D0E736AADFE5EC24BCDB69903A7DFCFE5040EB58C3789B256375E0F2DE743F2E",
+      "declared_start": 1362,
+      "declared_occurrence": 2,
+      "patch_ids": []
+    },
+    {
+      "source_unit_id": "SU-001350",
+      "heading_critical": "第1363章 久违的平静",
+      "heading_diplomatic": "第1363章 久违的平静",
+      "critical_sha256": "4514632FB11429AA186BDF794AAF080D74A24512A6797F2E418CF150E82A835A",
+      "declared_start": 1363,
+      "declared_occurrence": 1,
+      "patch_ids": []
+    },
+    {
+      "source_unit_id": "SU-002012",
+      "heading_critical": "第2021章 蓦然回首！",
+      "heading_diplomatic": "第2021章 暮然回首！",
+      "critical_sha256": "D03D806F60DB40FA4BBB0A6D8EDA0DFD6993A3F75C4F5C5D1BD53FFED24E186F",
+      "declared_start": 2021,
+      "declared_occurrence": 1,
+      "patch_ids": [
+        "PATCH-GLOBAL-0008"
+      ]
+    },
+    {
+      "source_unit_id": "SU-002079",
+      "heading_critical": "第2088章 蓦然回首",
+      "heading_diplomatic": "第2088章 蓦然回首",
+      "critical_sha256": "51E22B5A6089BDD9D1F00CED036E56D4898C36ED3D25590786D05ECF95FAD06A",
+      "declared_start": 2088,
+      "declared_occurrence": 1,
+      "patch_ids": []
+    }
+  ],
+  "external_chinese_sources": [
+    {
+      "source_id": "SRC-MOE-REVISED",
+      "item_id": "NOM-001456",
+      "title": "教育部《重編國語辭典修訂本》2021，詞目「驀然回首」",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=27834&la=0&powerMode=0",
+      "access_date": "2026-09-19",
+      "observed_support": "完整詞目釋為忽然回頭；引辛棄疾〈青玉案．東風夜放花千樹〉詞作書證。只支持成句義源及與燈火闌珊聯繫，不證明小說布局或最早用例。"
+    }
+  ],
+  "non_actions": [
+    "未编辑仙逆.txt或补丁",
+    "未改原生产包、旧反审、全局ledger、正式表、收据或gate",
+    "未使用既有英译、平台目录、英文候选或英译字段资料",
+    "未运行refresh_final_counter_ledgers_20260831.py",
+    "未写accepted或宣称阶段放行"
+  ],
+  "items": [
+    {
+      "item_id": "NOM-000752",
+      "zh_form": "西子凤",
+      "handling": "retain-with-bounded-clarifications",
+      "proposal_status": "ready-for-independent-counter-review",
+      "source_lock": {
+        "item_id": "NOM-000752",
+        "package_path": "data/nomenclature/batches/M2-N1-0038.m2-repair-20260828.producer.json",
+        "package_sha256": "F675B93C0B886C00AA7EB26F8E4644BE7964262CC5D66EBE1D75F6FECF633E9D",
+        "package_subject_sha256": "BFE422146DA854F6CF2558B1FE5AAB736B663DB151919D84AFEB5E29EFD86715",
+        "package_producer_task_id": "/root/m2_178_200_close_read",
+        "original_record_sha256": "B6DDA94DA9F38E60F5998E7BFB134FCB981B517D44466A8A432B6E519AA742DF",
+        "original_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "西施别称“西子”、凤凰意象及其他西姓人物均排除；“西子墨”中的共同前字来自西姓与子×双字名格式，不证明复姓。",
+          "item_id": "NOM-000752",
+          "item_subject_sha256": "6B16F0DCC84BE9384BEADF0D17FADFA82F622268295557741F6DB0AA7FBA2E69",
+          "morphology": "[西（姓）]＋[子凤（双字名）]",
+          "morphology_rationale": "首轮呼名锁定人物；后文称西子墨为她家族中的表哥、称老妇人为“西家的老祖”，又明说西子凤是西家嫡系，三处共同排除复姓“西子”。",
+          "novel_sense": "碎片会合时被直接呼名的女修西子凤，属于西家嫡系，与同族表哥西子墨和西家老祖处在同一宗族链中。",
+          "search_scope": "中文校勘本完整表层证据锚：‘西子凤’：审阅样本定位为SU-000783-P0043、SU-001478-P0060、SU-000852#heading。",
+          "uncertainty_confidence": "呼名、女修身份、西家老祖、同族表哥和嫡系族人构成闭合家族证据，姓西名子凤可确定；子凤命意及家族命名辈分未释。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘西子凤’的中文上游；SU-000783-P0043只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        }
+      },
+    "source_item_subject_sha256": "6B16F0DCC84BE9384BEADF0D17FADFA82F622268295557741F6DB0AA7FBA2E69",
+    "revised_record_sha256": "7316305C79FB7C0A93FF99B19D3DE3E07277DBC1DE008EDC7BA758BA73F7162A",
+    "revised_record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "“西子道友”确在SU-001478-P0015指称西子凤，是语境中的节略称呼，不能抹掉，也不能据此推成复姓“西子”。西施别称“西子”和凤凰意象不构成此人命名的上游证据；西子墨与她同为西家族人，尚不能仅凭共同的“子”字推出全族字辈制度。",
+        "item_id": "NOM-000752",
+        "item_subject_sha256": null,
+        "morphology": "[西（姓）]＋[子凤（双字名）]",
+        "morphology_rationale": "首轮呼名锁定人物；后文称西子墨为她家族中的表哥、称老妇人为“西家的老祖”，又明说西子凤是西家嫡系，三处共同排除复姓“西子”。",
+        "novel_sense": "碎片会合时被直接呼名的女修西子凤，属于西家嫡系，与同族表哥西子墨和西家老祖处在同一宗族链中。",
+        "search_scope": "本次实读SU-000783-P0040—P0046、SU-000852-P0040—P0047、SU-001477-P0051—P0059、SU-001478-P0014—P0016。以初呼姓名、家族表哥、西家老祖、嫡系族人及“西子道友”的实际称呼互证；不是全书每次复现的重新通读。",
+        "uncertainty_confidence": "姓西、名子凤的拆分由“西家的老祖”及“西家当年的嫡系族人”直接支撑，保留现有结论。子凤的取名缘由、“子”是否辈字及节略称呼是否存在固定规则，现有语境均不足以确定。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "当前未登记支持完整表层‘西子凤’的中文上游；SU-000783-P0043只证明本书中的词形与小说义，不作源流穷尽判断。"
+        }
+      },
+      "field_changes": [
+        {
+          "field": "counterexamples",
+          "before": "西施别称“西子”、凤凰意象及其他西姓人物均排除；“西子墨”中的共同前字来自西姓与子×双字名格式，不证明复姓。",
+          "after": "“西子道友”确在SU-001478-P0015指称西子凤，是语境中的节略称呼，不能抹掉，也不能据此推成复姓“西子”。西施别称“西子”和凤凰意象不构成此人命名的上游证据；西子墨与她同为西家族人，尚不能仅凭共同的“子”字推出全族字辈制度。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "item_subject_sha256",
+          "before": "6B16F0DCC84BE9384BEADF0D17FADFA82F622268295557741F6DB0AA7FBA2E69",
+          "after": null,
+          "change_kind": "binding-pending-not-literary"
+        },
+        {
+          "field": "search_scope",
+          "before": "中文校勘本完整表层证据锚：‘西子凤’：审阅样本定位为SU-000783-P0043、SU-001478-P0060、SU-000852#heading。",
+          "after": "本次实读SU-000783-P0040—P0046、SU-000852-P0040—P0047、SU-001477-P0051—P0059、SU-001478-P0014—P0016。以初呼姓名、家族表哥、西家老祖、嫡系族人及“西子道友”的实际称呼互证；不是全书每次复现的重新通读。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "uncertainty_confidence",
+          "before": "呼名、女修身份、西家老祖、同族表哥和嫡系族人构成闭合家族证据，姓西名子凤可确定；子凤命意及家族命名辈分未释。",
+          "after": "姓西、名子凤的拆分由“西家的老祖”及“西家当年的嫡系族人”直接支撑，保留现有结论。子凤的取名缘由、“子”是否辈字及节略称呼是否存在固定规则，现有语境均不足以确定。",
+          "change_kind": "literary"
+        }
+      ],
+      "unchanged_fields": [
+        "alignment_issue_ids",
+        "item_id",
+        "morphology",
+        "morphology_rationale",
+        "novel_sense",
+        "upstream_or_no_source"
+      ],
+      "retained_judgment": "保留原生产稿[西]＋[子凤]及西家嫡系的核心，不把20260831仍要求辨姓的旧疑问当成当前未解问题。",
+      "new_judgment": "明确保留“西子道友”这个真实表层；限制由西子墨并名推出辈分命名的冲动。新增核读范围而不冒称全书复现都读过。",
+      "n1_reasoning": "完整人名的本书构形由家族自称链解决。西子这一传统美人称谓即使成立，也不能跨过内证，替代姓西名子凤的解析；本轮没有新外部源流检索，不以local-authorial-recombination宣称作者首创或外部无先例。",
+      "old_review_disposition": "20260831旧反审要求补足姓氏拆分，当前旧生产稿已作实质修正；20260919反审认可该核心。此次直接回读西家老祖、嫡系及节称后明确继承，同时保留其字辈边界。",
+      "remaining_uncertainty": "人名命意与字辈待有新证据才扩写，不妨碍当前姓氏拆分提案。",
+      "actual_reading": {
+        "read_windows": [
+          {
+            "source_unit_id": "SU-000783",
+            "first_ordinal": 40,
+            "last_ordinal": 46
+          },
+          {
+            "source_unit_id": "SU-000852",
+            "first_ordinal": 40,
+            "last_ordinal": 47
+          },
+          {
+            "source_unit_id": "SU-001477",
+            "first_ordinal": 51,
+            "last_ordinal": 59
+          },
+          {
+            "source_unit_id": "SU-001478",
+            "first_ordinal": 14,
+            "last_ordinal": 16
+          }
+        ],
+        "paragraph_count": 27,
+        "character_count": 1531,
+        "paragraph_locks": [
+          {
+            "paragraph_id": "SU-000783-P0040",
+            "critical_sha256": "F04456EBA9895A9C1BC56762992475F0EE1A27D05350783DA7C637825944EAE4"
+          },
+          {
+            "paragraph_id": "SU-000783-P0041",
+            "critical_sha256": "A83C5FA825569B4129B6C3F070D2C631870C1B4194F09205A5979EA15F1F742D"
+          },
+          {
+            "paragraph_id": "SU-000783-P0042",
+            "critical_sha256": "CD56B1310C99CCD1372ABBE22381AC8DBF3B4B0530049ABD86BC22EB254C3D01"
+          },
+          {
+            "paragraph_id": "SU-000783-P0043",
+            "critical_sha256": "D5E858042DAD35701DE835421889A697EAB5AB6CE52DB0A210A16E701B389717"
+          },
+          {
+            "paragraph_id": "SU-000783-P0044",
+            "critical_sha256": "820EEACA20A22207C3D679E93169EFF3890E20B9FBD2A68F9159B7B9F9718F87"
+          },
+          {
+            "paragraph_id": "SU-000783-P0045",
+            "critical_sha256": "25B605DC7148D0CD199AD7F86D34620B83B20ACECC2705ACDE889FBB6D4F5F97"
+          },
+          {
+            "paragraph_id": "SU-000783-P0046",
+            "critical_sha256": "F173824FE6226A12097FA631A161D823303962E14518CB84E81AA831023F910A"
+          },
+          {
+            "paragraph_id": "SU-000852-P0040",
+            "critical_sha256": "D7F142CC171B343FB902C287ED414F4F3DC7AB931147D32C769109609C104F34"
+          },
+          {
+            "paragraph_id": "SU-000852-P0041",
+            "critical_sha256": "6DCACF7774D63CFB148193D3827AFD10E43E3A12F4789A85564D90C7E91A731A"
+          },
+          {
+            "paragraph_id": "SU-000852-P0042",
+            "critical_sha256": "019244502E34F7B8A25D8B93DF6C73ED418E0A33BD0D6C2186548CF06D0C02BC"
+          },
+          {
+            "paragraph_id": "SU-000852-P0043",
+            "critical_sha256": "A1B943BA7CA0F1EB3E9B9108AB0868C1363DB5B5726932D604F752CD9BCA6135"
+          },
+          {
+            "paragraph_id": "SU-000852-P0044",
+            "critical_sha256": "FB24253711CD95CC1AD4687780EBD46268E08334D3FFBB914EC857192468E01A"
+          },
+          {
+            "paragraph_id": "SU-000852-P0045",
+            "critical_sha256": "26B4227D17DD2CCA88A87F454D58D49EE54E04834F3372731BE7C77FE5C9B449"
+          },
+          {
+            "paragraph_id": "SU-000852-P0046",
+            "critical_sha256": "58C18203DC134048D7969E42D23ECE1CAF09EE38E0D5793FB406505D24EADF27"
+          },
+          {
+            "paragraph_id": "SU-000852-P0047",
+            "critical_sha256": "983487DED1FFBCD87417EC4DEFB6692CA861A4CDEFA30DC0E136D21C06C20327"
+          },
+          {
+            "paragraph_id": "SU-001477-P0051",
+            "critical_sha256": "BD5F6FE072D3CA5E3FB6DC9ACA61866EFD655C8F7BDB562195C5E14AED4DC865"
+          },
+          {
+            "paragraph_id": "SU-001477-P0052",
+            "critical_sha256": "61DF527958384D3C84FE21BBDF770A382696E45C28A0E5E86C33A745CF3D54F5"
+          },
+          {
+            "paragraph_id": "SU-001477-P0053",
+            "critical_sha256": "3D34234177763E63858A41B430A735F560C7F2524AD0E98C7B3BC5EC9552D45C"
+          },
+          {
+            "paragraph_id": "SU-001477-P0054",
+            "critical_sha256": "0575D0C3AEB6C14134A72FE31BED9366C99C989D278B555F7F726227A035699C"
+          },
+          {
+            "paragraph_id": "SU-001477-P0055",
+            "critical_sha256": "14C3BF1D7D99EF09BFAADD016BC6B1DAED585C3590B7C56553F03B3002CDA21B"
+          },
+          {
+            "paragraph_id": "SU-001477-P0056",
+            "critical_sha256": "70C869A45EEA01DBEA7D3424CAC2B0A089730999E1FA090BF7FDC617CA508C8D"
+          },
+          {
+            "paragraph_id": "SU-001477-P0057",
+            "critical_sha256": "0203349198609DF4F914784067F8765DC3F86E08B19CFCC394D3C358EB22CF9B"
+          },
+          {
+            "paragraph_id": "SU-001477-P0058",
+            "critical_sha256": "1845385DC8C47C2B8ACB0E8E3ED87B24264E8DE051E4DD2CAEC42A5882415DE5"
+          },
+          {
+            "paragraph_id": "SU-001477-P0059",
+            "critical_sha256": "F56F60EFA92BF4AC4CCF5532FD9D08A27F248650AD902F596A76F38CCCAD6D39"
+          },
+          {
+            "paragraph_id": "SU-001478-P0014",
+            "critical_sha256": "29CB9A741E39E7552639A09601F9141B55165E0FFE952286D5A723E88534EE80"
+          },
+          {
+            "paragraph_id": "SU-001478-P0015",
+            "critical_sha256": "7474E226FB4A9E3E7FFD2D532463935CFEA265804D44940CD817477B83211681"
+          },
+          {
+            "paragraph_id": "SU-001478-P0016",
+            "critical_sha256": "45B298775A9EBE13A3462AC7E54B79E89BE039E656853C2BDF043E2FFFBBAF99"
+          }
+        ]
+      },
+      "evidence_anchors": [
+        {
+          "paragraph_id": "SU-000783-P0043",
+          "zh_critical": "　　“西子凤！”碎片上的女子立刻站起身。",
+          "critical_sha256": "D5E858042DAD35701DE835421889A697EAB5AB6CE52DB0A210A16E701B389717"
+        },
+        {
+          "paragraph_id": "SU-000783-P0046",
+          "zh_critical": "　　“战芸，等一下！”三人中那叫做西子凤的女修，立即焦急的喊道。",
+          "critical_sha256": "F173824FE6226A12097FA631A161D823303962E14518CB84E81AA831023F910A"
+        },
+        {
+          "paragraph_id": "SU-000852-P0043",
+          "zh_critical": "　　西子凤很美，这一点她自己很明白，有不少修真家族的俊杰之辈，都向她表达过爱慕之意，甚至家族中，最优秀的表哥西子墨，也对自己很是倾慕，可是，她在之前，对于这一切，却是极为冷漠，双修之事，更是从未在脑中有过，她的梦想，便是如家族老祖一样，成为一个修为通天的女修！",
+          "critical_sha256": "A1B943BA7CA0F1EB3E9B9108AB0868C1363DB5B5726932D604F752CD9BCA6135"
+        },
+        {
+          "paragraph_id": "SU-000852-P0046",
+          "zh_critical": "　　西子凤的不远处，坐着一个老妇人，这老妇人显然没有资格去那蒲团之上，但她的身份，却是这西家的老祖！",
+          "critical_sha256": "58C18203DC134048D7969E42D23ECE1CAF09EE38E0D5793FB406505D24EADF27"
+        },
+        {
+          "paragraph_id": "SU-001477-P0058",
+          "zh_critical": "　　“近千年前的西家，在罗天尽管不是顶尖的家族，但也极为庞大，眼下这西家当年的嫡系族人，当年明媚动人的西子凤，如今却是如此……造化弄人……”",
+          "critical_sha256": "1845385DC8C47C2B8ACB0E8E3ED87B24264E8DE051E4DD2CAEC42A5882415DE5"
+        },
+        {
+          "paragraph_id": "SU-001478-P0015",
+          "zh_critical": "　　“西子道友，老夫当年也是他带出的雷仙界……”这老者轻声说着，从西子凤身边走过。",
+          "critical_sha256": "7474E226FB4A9E3E7FFD2D532463935CFEA265804D44940CD817477B83211681"
+        },
+        {
+          "paragraph_id": "SU-001478-P0016",
+          "zh_critical": "　　西子凤默默的接过药瓶，眼中露出感激，其内装着罗天珍贵的丹药，吞下之后加快速度疗伤。这八百年来，那些当年西家的世交帮助，反倒没有这些曾经一同被王林带出雷仙界之人大，若非是这些人，西子凤的修道之路，会更艰辛。",
+          "critical_sha256": "45B298775A9EBE13A3462AC7E54B79E89BE039E656853C2BDF043E2FFFBBAF99"
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-000929",
+      "zh_form": "蚊兽王",
+      "handling": "substantive-rework",
+      "proposal_status": "ready-for-independent-counter-review",
+      "source_lock": {
+        "item_id": "NOM-000929",
+        "package_path": "data/nomenclature/batches/M2-N1-0047.m2-repair-20260828.producer.json",
+        "package_sha256": "E5B31742261925AAB423927BD2382AA03148943A96D672567B0DB327855B45FC",
+        "package_subject_sha256": "BF05442B67224A440499EEC81A09CF117355AE0D1BC5DB0EA1A3E7D0972D6BF4",
+        "package_producer_task_id": "/root/m2_178_200_close_read",
+        "original_record_sha256": "E4945F235F9E804B57BE33E8713C867FFD8A450AE0CB62333BE512B95B518FD5",
+        "original_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "普通蚊兽没有王位；金色和幼体是局部个体的外观、阶段称形，不是所有蚊兽王的必要条件，各位王者须按各自行动链区分。",
+          "item_id": "NOM-000929",
+          "item_subject_sha256": "B5A14FB7985284392E868A0D8F58929A7CB8B9753A7B3320D365247240444C9B",
+          "morphology": "[蚊兽（物种）]＋[王（族群位阶）]",
+          "morphology_rationale": "“王”标示可由不同蚊兽个体占据的族群位阶；正文明确别处还有蚊兽王并出现另一王者，故不是王林金色蚊兽的唯一专名。",
+          "novel_sense": "蚊兽族群中能以同族威压召聚群兽、参与王者争斗并接收败者部属的王者称号。王林所御金色个体是持续可追踪的一位蚊兽王，不垄断此称号。",
+          "search_scope": "中文校勘本完整表层证据锚：‘蚊兽王’：审阅样本定位为SU-001090-P0006、SU-001222-P0046、SU-001222#heading；‘巨蚊王’：SU-001089-P0004、SU-001089-P0005、SU-001089-P0006、SU-001089-P0024；‘蚊王’：审阅样本定位为SU-001089-P0004、SU-001234-P0006、SU-001233#heading。",
+          "uncertainty_confidence": "复数王者、王斗和败群转投直接证明称号可复用；王位产生方式、同域并存数量及颜色是否常见仍未统一说明。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘蚊兽王’的中文上游；SU-001090-P0006只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        }
+      },
+    "source_item_subject_sha256": "B5A14FB7985284392E868A0D8F58929A7CB8B9753A7B3320D365247240444C9B",
+    "revised_record_sha256": "E6C8913CB89B1F96D8F3D4DCE46AC63BB4D962D1D830749F949CE4320D19A7FA",
+    "revised_record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "不能以金色、幼体或当下最强作全部蚊王的必要条件；紫色蚊王是直接反证。不可把王斗取胜说成首次取得王者资格的唯一方式，也不可把“新蚊王”误读成世上第一次成王。SU-001221-P0026的败群转投概述须与SU-001225-P0003—P0007拒服自亡的个案并读。",
+        "item_id": "NOM-000929",
+        "item_subject_sha256": null,
+        "morphology": "[蚊兽（物种）]＋[王（族群位阶）]",
+        "morphology_rationale": "“蚊兽”限定族类，“王”是可由不同个体占据的王者位阶。SU-001221-P0021—P0024说明蜕变可使蚊兽成为族群王者，并自然生出同族威压；SU-001224-P0042明说两只蚊王交战，排除唯一专名。",
+        "novel_sense": "蚊兽族群中因蜕变而能成为王者、拥有同族灵魂威压的个体称号。王者在某一阶段可弱于护卫；威压使未超出过高等阶的同族服从。王者相遇可和睦，也可厮杀吞噬；胜者能接收败方群兽，但并非毫无例外：紫色蚊王死后，赤红与蓝色群兽归顺，两只白色护卫宁死不从。王林的金色个体是一位可持续追踪的蚊兽王，不独占此称。",
+        "search_scope": "本次实读SU-001089-P0004—P0006、P0024，SU-001090-P0006，SU-001221-P0001—P0029，SU-001223-P0038—P0045，SU-001224-P0038—P0054，SU-001225-P0001—P0009。词形、成王说明、两个王者、王斗与败群处置连读；未重新统计全书全部同形词。",
+        "uncertainty_confidence": "蜕变后可成王、王者可复数、威压的等级限制和拒服个案均有明文，不再保留“王位产生方式未说明”的笼统疑问。哪些具体条件触发每次蜕变、全部阶段如何排列、同域并存上限及颜色的一般规律仍未由此次证据闭合。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "“蚊兽”与“王”的组合在本书承担虚构族群位阶；SU-001221-P0021—P0026是本书机制定义，不能被普通动物王者概念替代。本次未取得完整词形的中文外部源流证据，也没有进行穷尽检索，不主张整词首创。"
+        }
+      },
+      "field_changes": [
+        {
+          "field": "counterexamples",
+          "before": "普通蚊兽没有王位；金色和幼体是局部个体的外观、阶段称形，不是所有蚊兽王的必要条件，各位王者须按各自行动链区分。",
+          "after": "不能以金色、幼体或当下最强作全部蚊王的必要条件；紫色蚊王是直接反证。不可把王斗取胜说成首次取得王者资格的唯一方式，也不可把“新蚊王”误读成世上第一次成王。SU-001221-P0026的败群转投概述须与SU-001225-P0003—P0007拒服自亡的个案并读。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "item_subject_sha256",
+          "before": "B5A14FB7985284392E868A0D8F58929A7CB8B9753A7B3320D365247240444C9B",
+          "after": null,
+          "change_kind": "binding-pending-not-literary"
+        },
+        {
+          "field": "morphology_rationale",
+          "before": "“王”标示可由不同蚊兽个体占据的族群位阶；正文明确别处还有蚊兽王并出现另一王者，故不是王林金色蚊兽的唯一专名。",
+          "after": "“蚊兽”限定族类，“王”是可由不同个体占据的王者位阶。SU-001221-P0021—P0024说明蜕变可使蚊兽成为族群王者，并自然生出同族威压；SU-001224-P0042明说两只蚊王交战，排除唯一专名。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "novel_sense",
+          "before": "蚊兽族群中能以同族威压召聚群兽、参与王者争斗并接收败者部属的王者称号。王林所御金色个体是持续可追踪的一位蚊兽王，不垄断此称号。",
+          "after": "蚊兽族群中因蜕变而能成为王者、拥有同族灵魂威压的个体称号。王者在某一阶段可弱于护卫；威压使未超出过高等阶的同族服从。王者相遇可和睦，也可厮杀吞噬；胜者能接收败方群兽，但并非毫无例外：紫色蚊王死后，赤红与蓝色群兽归顺，两只白色护卫宁死不从。王林的金色个体是一位可持续追踪的蚊兽王，不独占此称。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "search_scope",
+          "before": "中文校勘本完整表层证据锚：‘蚊兽王’：审阅样本定位为SU-001090-P0006、SU-001222-P0046、SU-001222#heading；‘巨蚊王’：SU-001089-P0004、SU-001089-P0005、SU-001089-P0006、SU-001089-P0024；‘蚊王’：审阅样本定位为SU-001089-P0004、SU-001234-P0006、SU-001233#heading。",
+          "after": "本次实读SU-001089-P0004—P0006、P0024，SU-001090-P0006，SU-001221-P0001—P0029，SU-001223-P0038—P0045，SU-001224-P0038—P0054，SU-001225-P0001—P0009。词形、成王说明、两个王者、王斗与败群处置连读；未重新统计全书全部同形词。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "uncertainty_confidence",
+          "before": "复数王者、王斗和败群转投直接证明称号可复用；王位产生方式、同域并存数量及颜色是否常见仍未统一说明。",
+          "after": "蜕变后可成王、王者可复数、威压的等级限制和拒服个案均有明文，不再保留“王位产生方式未说明”的笼统疑问。哪些具体条件触发每次蜕变、全部阶段如何排列、同域并存上限及颜色的一般规律仍未由此次证据闭合。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "upstream_or_no_source",
+          "before": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘蚊兽王’的中文上游；SU-001090-P0006只证明本书中的词形与小说义，不作源流穷尽判断。"
+          },
+          "after": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "“蚊兽”与“王”的组合在本书承担虚构族群位阶；SU-001221-P0021—P0026是本书机制定义，不能被普通动物王者概念替代。本次未取得完整词形的中文外部源流证据，也没有进行穷尽检索，不主张整词首创。"
+          },
+          "change_kind": "literary"
+        }
+      ],
+      "unchanged_fields": [
+        "alignment_issue_ids",
+        "item_id",
+        "morphology"
+      ],
+      "retained_judgment": "保留王者称号可复用、金色个体仅一位蚊王的核心及[蚊兽]＋[王]拆分。",
+      "new_judgment": "取消旧生产稿和20260831旧反审共同留下的笼统成王未知；写入蜕变与灵魂威压。另将败群一律转投限缩为存在明示反例的通常情形。",
+      "n1_reasoning": "王是本书族群位阶而非人格化专名；同族威压、可弱于护卫、蜕变成长共同赋予该构件小说义。日常称王只能解释一般构词，不能证明本书规则。",
+      "old_review_disposition": "20260831对复数王者的挑战已被旧生产稿响应，但它对成王方式仍无统一说明的旧判断应停止继承。20260919反审指出的SU-001221规则及白色护卫例外均被本次逐句核读并写入。",
+      "remaining_uncertainty": "保留蜕变触发条件、完整阶段和数量上限的局部未知；不把这类未知扩大成已有规则都不明。",
+      "actual_reading": {
+        "read_windows": [
+          {
+            "source_unit_id": "SU-001089",
+            "first_ordinal": 4,
+            "last_ordinal": 6
+          },
+          {
+            "source_unit_id": "SU-001089",
+            "first_ordinal": 24,
+            "last_ordinal": 24
+          },
+          {
+            "source_unit_id": "SU-001090",
+            "first_ordinal": 6,
+            "last_ordinal": 6
+          },
+          {
+            "source_unit_id": "SU-001221",
+            "first_ordinal": 1,
+            "last_ordinal": 29
+          },
+          {
+            "source_unit_id": "SU-001223",
+            "first_ordinal": 38,
+            "last_ordinal": 45
+          },
+          {
+            "source_unit_id": "SU-001224",
+            "first_ordinal": 38,
+            "last_ordinal": 54
+          },
+          {
+            "source_unit_id": "SU-001225",
+            "first_ordinal": 1,
+            "last_ordinal": 9
+          }
+        ],
+        "paragraph_count": 68,
+        "character_count": 4198,
+        "paragraph_locks": [
+          {
+            "paragraph_id": "SU-001089-P0004",
+            "critical_sha256": "56BAAAF8A2D6484B14C561E8206AE1944D092642714A7021E480C06D0CB3FDC0"
+          },
+          {
+            "paragraph_id": "SU-001089-P0005",
+            "critical_sha256": "D05F0D871B9F83218B9DD1BD61D5A924D5C34F85EE0F19297F06708450E590D7"
+          },
+          {
+            "paragraph_id": "SU-001089-P0006",
+            "critical_sha256": "22260DB022327334F040DFAB40E4200EDE8572096C705BC0BD7614FFBEC6AF10"
+          },
+          {
+            "paragraph_id": "SU-001089-P0024",
+            "critical_sha256": "2A9F353B369CCD7518310DBE9B1C1D08643ECAE4519457BB1518691BF325B5E0"
+          },
+          {
+            "paragraph_id": "SU-001090-P0006",
+            "critical_sha256": "8593055F3EF30D85E5FCD92CE98C87C80CF12A7551E1111A8851DF96445FFE60"
+          },
+          {
+            "paragraph_id": "SU-001221-P0001",
+            "critical_sha256": "3994A3083D6F464F85D6C388A2D666DA4A8D3BACE2871C8B45201058D1F3B891"
+          },
+          {
+            "paragraph_id": "SU-001221-P0002",
+            "critical_sha256": "307B423FD62F481224D181CAF675416EDDEB33FFAD75B82D90DEDBE40A5E6341"
+          },
+          {
+            "paragraph_id": "SU-001221-P0003",
+            "critical_sha256": "9E88BA274976D5D72316AD411A33F3AE8BA3B74C63BB7B5FF114B75425DB30F1"
+          },
+          {
+            "paragraph_id": "SU-001221-P0004",
+            "critical_sha256": "E4FECE89691909E736726FFDE542E69CFDCA9360DAD09999600A000D15C49FAE"
+          },
+          {
+            "paragraph_id": "SU-001221-P0005",
+            "critical_sha256": "28E4225AD102BE2DE159AB4DA03D38B0B4E969B4BC82EE569CD277170039ACF8"
+          },
+          {
+            "paragraph_id": "SU-001221-P0006",
+            "critical_sha256": "7304086CDB7DB7CFF5485E04EC09144EBC2BCD25B3C0F9FD67D2B9186B2EABEA"
+          },
+          {
+            "paragraph_id": "SU-001221-P0007",
+            "critical_sha256": "3B3B8238A2DF70F6430033182169F19699A2659C94635CCF02F8B1FE797FC293"
+          },
+          {
+            "paragraph_id": "SU-001221-P0008",
+            "critical_sha256": "F64FA25362506681AE5934CAA0F98E510724815DBE2C1F06853E06A37E7FA045"
+          },
+          {
+            "paragraph_id": "SU-001221-P0009",
+            "critical_sha256": "886393AA31FAEBAAD99A3CD910E8613A73F7743A4611A12A9419AD49D025F931"
+          },
+          {
+            "paragraph_id": "SU-001221-P0010",
+            "critical_sha256": "EBB103004FB065092198520D7657EE94E6668BBA8C3BDB462339487B116E7119"
+          },
+          {
+            "paragraph_id": "SU-001221-P0011",
+            "critical_sha256": "BA0A068D69D06331387F9C89C2352B2055A42C5A27192B55700248A4001A4F15"
+          },
+          {
+            "paragraph_id": "SU-001221-P0012",
+            "critical_sha256": "D928866BE2A64A5499309F4F86FCAFAD472D67AC8B116008AD3C146EB62CE098"
+          },
+          {
+            "paragraph_id": "SU-001221-P0013",
+            "critical_sha256": "458E29ECD04764564B37165960CEAF4EE7CC34EC8CD58D8FBF5E2746E4CFC22F"
+          },
+          {
+            "paragraph_id": "SU-001221-P0014",
+            "critical_sha256": "624945A2E188D9A0F0741993B04704DEB7CC93D6DF076BB79C2B8B2465D6C52E"
+          },
+          {
+            "paragraph_id": "SU-001221-P0015",
+            "critical_sha256": "81A99FA23BD347D55648D7AFBFA9D229FE6009E91D9AC1DDE9825C308D5E0344"
+          },
+          {
+            "paragraph_id": "SU-001221-P0016",
+            "critical_sha256": "37B1FB786633F6D8BD44A55367BB7E7D80F094C61FEA8AC307858D47282038FB"
+          },
+          {
+            "paragraph_id": "SU-001221-P0017",
+            "critical_sha256": "541E4F16FB03C1EAADA9096C2E6389499F51338530E60C4F71A6C49D89BE5FF1"
+          },
+          {
+            "paragraph_id": "SU-001221-P0018",
+            "critical_sha256": "0E23F14819424C3DB84F114199A0C889485BF2704AE7DECB1A2861FB98AE127F"
+          },
+          {
+            "paragraph_id": "SU-001221-P0019",
+            "critical_sha256": "C5DC51108719F42F35E114B5726DBE256FD65319F4B7E5E3F659F1097238667E"
+          },
+          {
+            "paragraph_id": "SU-001221-P0020",
+            "critical_sha256": "6B803E0F8F9E4FEE25EF81C9C5F0DB0180C32EC123035414F138965D702B9A28"
+          },
+          {
+            "paragraph_id": "SU-001221-P0021",
+            "critical_sha256": "5946B5192D879798B267F059E359D089C4B13E9AC0BD3413B24DD9F7CC6A622B"
+          },
+          {
+            "paragraph_id": "SU-001221-P0022",
+            "critical_sha256": "39118453B2043099054F66ACEB58AD0D66B020D390EDFDE86EB971753628234C"
+          },
+          {
+            "paragraph_id": "SU-001221-P0023",
+            "critical_sha256": "58AA2F6AD39B8E49E94FD5518D65B85B39B9762A2776B493C15FEE0877B40F23"
+          },
+          {
+            "paragraph_id": "SU-001221-P0024",
+            "critical_sha256": "E5E7F1E186F9A6A82699DCD46C4800573E870FC3BEB6D97A3012C72ACAE6F105"
+          },
+          {
+            "paragraph_id": "SU-001221-P0025",
+            "critical_sha256": "7EAAA4E71B914E1ED6C6A6410A80F801A774BFA2E2C46B9F380CD2D95FB1FF8F"
+          },
+          {
+            "paragraph_id": "SU-001221-P0026",
+            "critical_sha256": "99F976C665573399FF6AC1B1CF124DAC704256A1A1E0060FF017E633E6B0BB17"
+          },
+          {
+            "paragraph_id": "SU-001221-P0027",
+            "critical_sha256": "DE7811136AD8F59141B475342F528355E1D4ECCA2F5C5381A6341FD57A5A4B9F"
+          },
+          {
+            "paragraph_id": "SU-001221-P0028",
+            "critical_sha256": "D65C6CF8C993DA9CFA1614C4F4208B72D44B143750B6D1C2704898A8CDF57967"
+          },
+          {
+            "paragraph_id": "SU-001221-P0029",
+            "critical_sha256": "248C506A5DDC94AC3029DF93A81D1A70D8B490EF90C3A141EDE9E5C67549F020"
+          },
+          {
+            "paragraph_id": "SU-001223-P0038",
+            "critical_sha256": "AFDBDF8B3D5C32F731445184628BF91AD5A9F3EF149A502AD236CF4A2ADB97F6"
+          },
+          {
+            "paragraph_id": "SU-001223-P0039",
+            "critical_sha256": "63B42CAA822DB9B6477D0DEE743B538390E99FD59CC6918FA6959845A418F687"
+          },
+          {
+            "paragraph_id": "SU-001223-P0040",
+            "critical_sha256": "4CD29C2F0E6E563E50FE11226864DD2E2E3E48003335A37660C5B70E37F54D50"
+          },
+          {
+            "paragraph_id": "SU-001223-P0041",
+            "critical_sha256": "DBEF941FCD48A89A24EA7FF9B1D0E5F0DB8AB3FEB17A7468420B0BCD97007818"
+          },
+          {
+            "paragraph_id": "SU-001223-P0042",
+            "critical_sha256": "F90AFB66902576B40B26B96D46EB51C92271060A190D4CD9E81716E6929126DF"
+          },
+          {
+            "paragraph_id": "SU-001223-P0043",
+            "critical_sha256": "5D7E8FB9001DABBA0BB246CA03B553F9E96E7021C7395653CBAFC6F22C15B603"
+          },
+          {
+            "paragraph_id": "SU-001223-P0044",
+            "critical_sha256": "DD568D57875EB5DC50007E318115349579C180D456155AAA26C28179067A6D0B"
+          },
+          {
+            "paragraph_id": "SU-001223-P0045",
+            "critical_sha256": "39FDC710120D12DDBCE0623F25C09D97CE9E1272058FF5DCD418CC5CFB503D69"
+          },
+          {
+            "paragraph_id": "SU-001224-P0038",
+            "critical_sha256": "F2EAA967656B9D8957ADFE84AD9D47FCDC7F492031D9C70C50E0B9DD77A6641E"
+          },
+          {
+            "paragraph_id": "SU-001224-P0039",
+            "critical_sha256": "9A119D205E7C514479FE73D11E8903B75D1A948D47791BF95D8AAA5A989F2647"
+          },
+          {
+            "paragraph_id": "SU-001224-P0040",
+            "critical_sha256": "8AE358132D945D1BCD9B72DF5753DA6C7011D734580BD0146C3225FDACFEA3E8"
+          },
+          {
+            "paragraph_id": "SU-001224-P0041",
+            "critical_sha256": "2B495C8843B48AABD3D9F1DC86A404B2538AC12CAC2B86E6D82A58D32DBAAF81"
+          },
+          {
+            "paragraph_id": "SU-001224-P0042",
+            "critical_sha256": "D7454CA5BE1D5A01FBFC0090771D4E53611A31147BCACFAD759A7DB7C7F91A22"
+          },
+          {
+            "paragraph_id": "SU-001224-P0043",
+            "critical_sha256": "5DBA44AE5C45B13FFB34CE417E022B829698FA05B1EA017136B8EA87ACA54D4C"
+          },
+          {
+            "paragraph_id": "SU-001224-P0044",
+            "critical_sha256": "091C9771F1951259F4CC180B0089A65E327CDAD4C9F4DAA2BC86533517B39A7A"
+          },
+          {
+            "paragraph_id": "SU-001224-P0045",
+            "critical_sha256": "53722932811DD21D9DD7106BB2053DA330D03B9295A9E7FFD3D7346696ACBF9C"
+          },
+          {
+            "paragraph_id": "SU-001224-P0046",
+            "critical_sha256": "8A1B45634AE90071FBEB681FFAA9CFE8CCD682F9DA0BA8613B49EA2D9D7B5B19"
+          },
+          {
+            "paragraph_id": "SU-001224-P0047",
+            "critical_sha256": "C36421D55D9515143BE962453D38C6B0ACB57D54B497FAC677F2E3DE949184B0"
+          },
+          {
+            "paragraph_id": "SU-001224-P0048",
+            "critical_sha256": "520ADF749B933399C6AB78633E6E85D91D50FCD7861C601B5673F272DCE55680"
+          },
+          {
+            "paragraph_id": "SU-001224-P0049",
+            "critical_sha256": "E7362E683FE3FB7C7853186CA58F6B10C38C8E6103BAA8EEC23C08DCBABFD64F"
+          },
+          {
+            "paragraph_id": "SU-001224-P0050",
+            "critical_sha256": "581535B95A62625DB56CB6E627882554F3987BCEF3543D1DFE95269C4C343EDF"
+          },
+          {
+            "paragraph_id": "SU-001224-P0051",
+            "critical_sha256": "8051ECED44C0419A6BE48BAAC636C76D830122A874E0A917F6D6EC9ADCC8AD3E"
+          },
+          {
+            "paragraph_id": "SU-001224-P0052",
+            "critical_sha256": "0867F4AD71CFA175F92DCE40FBF08AFC8F41398FA0FBE2E8E6059B6594F240B8"
+          },
+          {
+            "paragraph_id": "SU-001224-P0053",
+            "critical_sha256": "CF19928C071A05610332EF26F6E84CF8A2B37CC64B758A74034232F61DA40F0C"
+          },
+          {
+            "paragraph_id": "SU-001224-P0054",
+            "critical_sha256": "F5097AB447256DFF5DD0090F03C7A4941BCA6E74E98527B86B5AB8A801AD4EC2"
+          },
+          {
+            "paragraph_id": "SU-001225-P0001",
+            "critical_sha256": "FD904A3FFB8AE5FFE25600EA663A2931B6CA3E1914E8164260000292EBBCF229"
+          },
+          {
+            "paragraph_id": "SU-001225-P0002",
+            "critical_sha256": "5EF7CFA6FA71B60E2C0D8524EC95BA080F18E05ECA84C90131C50DF77EB9A069"
+          },
+          {
+            "paragraph_id": "SU-001225-P0003",
+            "critical_sha256": "4B06734E23C852BD7EB7FAEB5BD908D9013476BE364D3B1DEAC70B0BA3A1B40E"
+          },
+          {
+            "paragraph_id": "SU-001225-P0004",
+            "critical_sha256": "8D36933F48EB3F51AE1C0B0AE0AFBB81C1E58B898D3CB87385A54D4AF9D8599B"
+          },
+          {
+            "paragraph_id": "SU-001225-P0005",
+            "critical_sha256": "16782D6785F671928ECFC312CC22C07F80B4A1C14CAB79DB087CFA2FFFA5EA1C"
+          },
+          {
+            "paragraph_id": "SU-001225-P0006",
+            "critical_sha256": "40DA1243D73BAF65E4A502C79998107E81A99031DAE51ECCA806B95B05155EDE"
+          },
+          {
+            "paragraph_id": "SU-001225-P0007",
+            "critical_sha256": "57393AF80CCB88CF3174C3A399831EA226504421B35DBB3BC292B1E26DA774F9"
+          },
+          {
+            "paragraph_id": "SU-001225-P0008",
+            "critical_sha256": "17280B3333CF3997CFC3747C256E1E8BC9F758BA9496CA9DC2D978657BE7C4CE"
+          },
+          {
+            "paragraph_id": "SU-001225-P0009",
+            "critical_sha256": "D0FB29D26E88E8B38F506BB6981FDE9FC45900240BA10AB8FF84DEAC0686602F"
+          }
+        ]
+      },
+      "evidence_anchors": [
+        {
+          "paragraph_id": "SU-001090-P0006",
+          "zh_critical": "　　王林心中的愤怒，幻化在体外，就是那山崩之意，他身随蚊兽而走，蚊兽之间，有独特的气息唯有同族才可以察觉，此刻蚊兽王一脸狰狞，在它感受，此地同族的气息极为浓郁，根本就不需要仔细辨认就清晰可查。",
+          "critical_sha256": "8593055F3EF30D85E5FCD92CE98C87C80CF12A7551E1111A8851DF96445FFE60"
+        },
+        {
+          "paragraph_id": "SU-001221-P0021",
+          "zh_critical": "　　实际上蚊兽是一个很奇怪的族群，其中的王者，在某个阶段，并非是最强的蚊兽，反而有很多类似于护卫的存在，都要比蚊兽中的王者要强大不少。",
+          "critical_sha256": "5946B5192D879798B267F059E359D089C4B13E9AC0BD3413B24DD9F7CC6A622B"
+        },
+        {
+          "paragraph_id": "SU-001221-P0022",
+          "zh_critical": "　　只不过作为蚊兽中的王者，却是拥有一样得天独厚的神通，那就是蜕变！蚊兽中，几乎绝大部分都是一出生，便固定了极限所在，众生都无法突破极限，比如一出生就是红色，那么此生一直到死，最多也就是成为褐红色。",
+          "critical_sha256": "39118453B2043099054F66ACEB58AD0D66B020D390EDFDE86EB971753628234C"
+        },
+        {
+          "paragraph_id": "SU-001221-P0023",
+          "zh_critical": "　　而一旦蜕变，那么这蚊兽就可以成为其族群的王者，尽管初期或许比不上其余的蚊兽，但到了最终，定然是最强！",
+          "critical_sha256": "58AA2F6AD39B8E49E94FD5518D65B85B39B9762A2776B493C15FEE0877B40F23"
+        },
+        {
+          "paragraph_id": "SU-001221-P0024",
+          "zh_critical": "　　更重要的是，一旦蚊兽蜕变，就会自然而然的散发出一股同类之间的威压，这威压传承至灵魂，即便是实力再强的蚊兽，只要不是超脱了太高的等阶，都会在这威压下服从。",
+          "critical_sha256": "E5E7F1E186F9A6A82699DCD46C4800573E870FC3BEB6D97A3012C72ACAE6F105"
+        },
+        {
+          "paragraph_id": "SU-001221-P0025",
+          "zh_critical": "　　也正是这股威压的存在，使得蚊兽中的王者，往往相互一见，便会出现剧烈的变化，要么就是和睦，要么就是生死厮杀相互吞噬，每一次两个王者之间的吞噬，都会使得获胜者，实力暴增！",
+          "critical_sha256": "7EAAA4E71B914E1ED6C6A6410A80F801A774BFA2E2C46B9F380CD2D95FB1FF8F"
+        },
+        {
+          "paragraph_id": "SU-001221-P0026",
+          "zh_critical": "　　且蚊兽王者之间的战斗，其余蚊兽均都不会参与，一方死亡后，其收拢的蚊兽，也会立刻成为那新诞生的王者麾下。",
+          "critical_sha256": "99F976C665573399FF6AC1B1CF124DAC704256A1A1E0060FF017E633E6B0BB17"
+        },
+        {
+          "paragraph_id": "SU-001223-P0041",
+          "zh_critical": "　　这片雾气浓郁，出现之后骤然收缩，却是从那雾气内，缓缓地飞出了一只百丈大小，通体紫色的狰狞蚊兽！",
+          "critical_sha256": "DBEF941FCD48A89A24EA7FF9B1D0E5F0DB8AB3FEB17A7468420B0BCD97007818"
+        },
+        {
+          "paragraph_id": "SU-001223-P0044",
+          "zh_critical": "　　“蚊王！”",
+          "critical_sha256": "DD568D57875EB5DC50007E318115349579C180D456155AAA26C28179067A6D0B"
+        },
+        {
+          "paragraph_id": "SU-001224-P0042",
+          "zh_critical": "　　这一切，因为王林蚊兽蚊王的气息散出，出现了翻天覆地的变化！这已然不再是王林身为修士与紫色蚊王之战，而是两只蚊王之间的厮杀与吞噬！",
+          "critical_sha256": "D7454CA5BE1D5A01FBFC0090771D4E53611A31147BCACFAD759A7DB7C7F91A22"
+        },
+        {
+          "paragraph_id": "SU-001224-P0051",
+          "zh_critical": "　　紫色蚊王身子颤抖，飞快的枯萎，最终彻底的消散，甚至连身体都化作了精华，全部被王林的蚊兽，吸收！",
+          "critical_sha256": "8051ECED44C0419A6BE48BAAC636C76D830122A874E0A917F6D6EC9ADCC8AD3E"
+        },
+        {
+          "paragraph_id": "SU-001225-P0002",
+          "zh_critical": "　　那些赤红色蚊兽，是第一批就服从者，此刻神色均都是充满了敬畏，传出认同的嘶鸣。至于那数百蓝色蚊兽，则是眼中露出挣扎之色，但随着蚊王那威压的弥漫，却是很快便露出顺从，盘旋在四周。",
+          "critical_sha256": "5EF7CFA6FA71B60E2C0D8524EC95BA080F18E05ECA84C90131C50DF77EB9A069"
+        },
+        {
+          "paragraph_id": "SU-001225-P0007",
+          "zh_critical": "　　它们，宁死也不顺从！",
+          "critical_sha256": "57393AF80CCB88CF3174C3A399831EA226504421B35DBB3BC292B1E26DA774F9"
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-001111",
+      "zh_form": "遁尘炼雷",
+      "handling": "retain-with-bounded-clarifications",
+      "proposal_status": "ready-for-independent-counter-review",
+      "source_lock": {
+        "item_id": "NOM-001111",
+        "package_path": "data/nomenclature/batches/M2-N1-0056.m2-repair-20260828.producer.json",
+        "package_sha256": "68161F29E9C73BEEBBE2193660FC2234642A7A3104368F0FF277C896CC020B28",
+        "package_subject_sha256": "A36C8DE9AAA8C435E7891DE13883EFEE975B6806520BA7D3C01B7B423D8F4FB7",
+        "package_producer_task_id": "/root/m2_178_200_close_read",
+        "original_record_sha256": "4747699588663EEA6EB602AE5AC47929C33468F24A6B5AE032F329E1FA631D3F",
+        "original_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把敌手“断掌而遁”当作遁尘主线，也不把遁尘炼雷误作具名神通；同号另一章的正文仍须分开。",
+          "item_id": "NOM-001111",
+          "item_subject_sha256": "8D684B4A6FE20F399C8B3C8CEBA82F018EB4F023FD3513FC6D2AF5ED3AD81595",
+          "morphology": "[遁尘（隐去修士气息、藏入凡尘）]＋[炼雷（炼化所得雷霆）]",
+          "morphology_rationale": "王林压下气息、化作书生进入凡人城池藏身，同时继续炼化雷霆；两组动宾结构压缩同一主体的并行动作。",
+          "novel_sense": "章题概括王林在战后隐入凡尘、借人间杂乱生机遮蔽追索，并把所夺雷霆纳入修炼的转场；敌手断掌逃走只是开篇余波。",
+          "search_scope": "中文校勘本完整表层证据锚：‘遁尘炼雷’：SU-001349#heading。",
+          "uncertainty_confidence": "SU-001349-P0022至P0032连续给出压息、炼雷、化书生和入凡城，主体与动作可靠；章题是否兼取敌手逃遁为弱双关无法坐实。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘遁尘炼雷’的中文上游；SU-001349#heading只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        }
+      },
+    "source_item_subject_sha256": "8D684B4A6FE20F399C8B3C8CEBA82F018EB4F023FD3513FC6D2AF5ED3AD81595",
+    "revised_record_sha256": "253743020C28FE103BC2C9639CE6216228673AC83155EABA18E3B5193DB093C5",
+    "revised_record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "不把天道使者的断掌逃遁移作王林的遁尘，不把尚在筹备的炼雷写成本章已经完成。SU-001348与SU-001349均使用第1362章编号，是受控底本的重复章号事实；以稳定单元区分，不合并、不推修编号。",
+        "item_id": "NOM-001111",
+        "item_subject_sha256": null,
+        "morphology": "[遁尘（隐去修士气息、藏入凡尘）]＋[炼雷（炼化所得雷霆）]",
+        "morphology_rationale": "“遁尘”与“炼雷”两组动宾成分同指王林。SU-001349-P0022—P0032写他压息、寻找杂乱人群、化作书生入凡城，并提出尽快炼化雷霆的计划；SU-001350-P0022—P0029接写盘坐祭炼。章题把藏身转场与随后的炼雷目的压缩在一起，不要求全部动作已在本章完成。",
+        "novel_sense": "章题概括王林战后隐入凡尘、借人间杂乱生机遮蔽追索并筹备炼化所得雷霆的转场；炼雷的具体施行在相邻SU-001350继续展开。SU-001349开篇敌手断掌而遁是战事余波，不是“遁尘”的主语，也不能据标题把它当成具名神通。",
+        "search_scope": "本次完整实读SU-001349全部32个正文段，连读SU-001350-P0020—P0029；核看SU-001348、SU-001349、SU-001350的critical标题。前一单元只核标题，不宣称重读其全部正文。",
+        "uncertainty_confidence": "主体王林、藏身凡城、炼雷目的及后续实际祭炼均已闭合。章题是否兼取敌手开篇逃遁作弱双关，证据不足，不纳入确定义；两处同号章题保持各自身份。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "当前把四字题语作为作者对本书动作与目的的压缩组合处理：遁尘由入凡城藏息解释，炼雷由所得雷霆和后续祭炼解释。本次未取得完整章题的外部中文源流证据，不能仅凭“遁”“尘”的古典色彩臆定出典；也不声称外部检索已穷尽。"
+        }
+      },
+      "field_changes": [
+        {
+          "field": "counterexamples",
+          "before": "不把敌手“断掌而遁”当作遁尘主线，也不把遁尘炼雷误作具名神通；同号另一章的正文仍须分开。",
+          "after": "不把天道使者的断掌逃遁移作王林的遁尘，不把尚在筹备的炼雷写成本章已经完成。SU-001348与SU-001349均使用第1362章编号，是受控底本的重复章号事实；以稳定单元区分，不合并、不推修编号。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "item_subject_sha256",
+          "before": "8D684B4A6FE20F399C8B3C8CEBA82F018EB4F023FD3513FC6D2AF5ED3AD81595",
+          "after": null,
+          "change_kind": "binding-pending-not-literary"
+        },
+        {
+          "field": "morphology_rationale",
+          "before": "王林压下气息、化作书生进入凡人城池藏身，同时继续炼化雷霆；两组动宾结构压缩同一主体的并行动作。",
+          "after": "“遁尘”与“炼雷”两组动宾成分同指王林。SU-001349-P0022—P0032写他压息、寻找杂乱人群、化作书生入凡城，并提出尽快炼化雷霆的计划；SU-001350-P0022—P0029接写盘坐祭炼。章题把藏身转场与随后的炼雷目的压缩在一起，不要求全部动作已在本章完成。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "novel_sense",
+          "before": "章题概括王林在战后隐入凡尘、借人间杂乱生机遮蔽追索，并把所夺雷霆纳入修炼的转场；敌手断掌逃走只是开篇余波。",
+          "after": "章题概括王林战后隐入凡尘、借人间杂乱生机遮蔽追索并筹备炼化所得雷霆的转场；炼雷的具体施行在相邻SU-001350继续展开。SU-001349开篇敌手断掌而遁是战事余波，不是“遁尘”的主语，也不能据标题把它当成具名神通。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "search_scope",
+          "before": "中文校勘本完整表层证据锚：‘遁尘炼雷’：SU-001349#heading。",
+          "after": "本次完整实读SU-001349全部32个正文段，连读SU-001350-P0020—P0029；核看SU-001348、SU-001349、SU-001350的critical标题。前一单元只核标题，不宣称重读其全部正文。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "uncertainty_confidence",
+          "before": "SU-001349-P0022至P0032连续给出压息、炼雷、化书生和入凡城，主体与动作可靠；章题是否兼取敌手逃遁为弱双关无法坐实。",
+          "after": "主体王林、藏身凡城、炼雷目的及后续实际祭炼均已闭合。章题是否兼取敌手开篇逃遁作弱双关，证据不足，不纳入确定义；两处同号章题保持各自身份。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "upstream_or_no_source",
+          "before": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘遁尘炼雷’的中文上游；SU-001349#heading只证明本书中的词形与小说义，不作源流穷尽判断。"
+          },
+          "after": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前把四字题语作为作者对本书动作与目的的压缩组合处理：遁尘由入凡城藏息解释，炼雷由所得雷霆和后续祭炼解释。本次未取得完整章题的外部中文源流证据，不能仅凭“遁”“尘”的古典色彩臆定出典；也不声称外部检索已穷尽。"
+          },
+          "change_kind": "literary"
+        }
+      ],
+      "unchanged_fields": [
+        "alignment_issue_ids",
+        "item_id",
+        "morphology"
+      ],
+      "retained_judgment": "保留王林而非天道使者为章题主体、不是具名术法，以及[遁尘]＋[炼雷]的核心。",
+      "new_judgment": "把1349的计划与1350的实施分开，避免原“同时继续炼化”的简写造成段落时序超前；重复章号不被解释成重复正文。",
+      "n1_reasoning": "本书标题依动宾结构组织一段转场及其目的，非现成典故的证据已经成立。没有上游证据时保留本书释义，不把尚未检索变成不存在出典。",
+      "old_review_disposition": "20260831纠正敌手作主语的意见已由当前生产稿吸收；20260919反审的继承判断可保留。新增的是计划与实施时序的精确限制，不重启无证的术名说。",
+      "remaining_uncertainty": "弱双关仍不可证。只为标题语义核读必要相邻范围，不主张SU-001350全章审查。",
+      "actual_reading": {
+        "read_windows": [
+          {
+            "source_unit_id": "SU-001349",
+            "first_ordinal": 1,
+            "last_ordinal": 32
+          },
+          {
+            "source_unit_id": "SU-001350",
+            "first_ordinal": 20,
+            "last_ordinal": 29
+          }
+        ],
+        "paragraph_count": 42,
+        "character_count": 2716,
+        "paragraph_locks": [
+          {
+            "paragraph_id": "SU-001349-P0001",
+            "critical_sha256": "B05462FE8D806A36BFC94C7ADB46EE30CD8C1DE2836E72118E9C73FC80F31790"
+          },
+          {
+            "paragraph_id": "SU-001349-P0002",
+            "critical_sha256": "C5D66BF0F0393E7BC9AD6967FAA4A6612063B69FAF9CF7C7A4A85BB1263952EF"
+          },
+          {
+            "paragraph_id": "SU-001349-P0003",
+            "critical_sha256": "1CE7D3C44FBD1A7340EF174DC53FF89022488CAB34E69C333F826C9B32028A42"
+          },
+          {
+            "paragraph_id": "SU-001349-P0004",
+            "critical_sha256": "436B1EDF7D07390E6F5FB19D54FCA93EBD3234EA4E64FDA628AB6336B72169FE"
+          },
+          {
+            "paragraph_id": "SU-001349-P0005",
+            "critical_sha256": "99C6255ADB84B63DC745D68A7E2081437089029C958FF71927FAF4CE7137A5D3"
+          },
+          {
+            "paragraph_id": "SU-001349-P0006",
+            "critical_sha256": "B2F134C478E3765D8BCEC6BD9D539D98A3E1C78D7D3494383090AA60FD29EA36"
+          },
+          {
+            "paragraph_id": "SU-001349-P0007",
+            "critical_sha256": "3E0514EB28E949CEE696DFF3C215F78BA90011069BC179A9E9F131C3DC8A0675"
+          },
+          {
+            "paragraph_id": "SU-001349-P0008",
+            "critical_sha256": "367F13B7516F4C7C5BB734DE29AB562B92517B7BAB568C5DA97376C649322D96"
+          },
+          {
+            "paragraph_id": "SU-001349-P0009",
+            "critical_sha256": "727929FBEA9EA9F0D51FFE98C9539E68948871A6E589CAB5722C9BE52C9385F3"
+          },
+          {
+            "paragraph_id": "SU-001349-P0010",
+            "critical_sha256": "CCD41CCE16AC27AF801FB3EC850CABAB5FD530101EFA5D13CD271DE7C858D6B3"
+          },
+          {
+            "paragraph_id": "SU-001349-P0011",
+            "critical_sha256": "1F1D66075B59650EAE1CE850DA887CE5DE4BF2CA2C704B85F225BB84494E2529"
+          },
+          {
+            "paragraph_id": "SU-001349-P0012",
+            "critical_sha256": "DD2D62CFF67B1AD47EB2CE5C4F2AB1AC3F1631AA408BBA20327CA9C558E43E16"
+          },
+          {
+            "paragraph_id": "SU-001349-P0013",
+            "critical_sha256": "44DCED97BCC807501FB7216B48B948E60D9B39CA0529A1B987EC726E11F73304"
+          },
+          {
+            "paragraph_id": "SU-001349-P0014",
+            "critical_sha256": "E29C7D13E3169937CB51F2D5EF14FA27E54BDF7726602CA0B529EF07CF18B492"
+          },
+          {
+            "paragraph_id": "SU-001349-P0015",
+            "critical_sha256": "7A8AE1862A897B6B9965A157EC501B75E25BBF025087DD4B6AE6FD726BA83125"
+          },
+          {
+            "paragraph_id": "SU-001349-P0016",
+            "critical_sha256": "372720C56BB8DECC43F67720D938A5946263F10C84EAC80180297F941DB65861"
+          },
+          {
+            "paragraph_id": "SU-001349-P0017",
+            "critical_sha256": "8236683553FC6E2F21AB87F6D6EE37A12B4776893E024D3AD4BC3A859C383448"
+          },
+          {
+            "paragraph_id": "SU-001349-P0018",
+            "critical_sha256": "2CC23147C45F86243451EA5D52F849957512DD5068F22680715BCD89F2848981"
+          },
+          {
+            "paragraph_id": "SU-001349-P0019",
+            "critical_sha256": "A5CF1121554B51C7A4F5C46026263F5AB4D9F2D85FA7F09341C3F18AF59A8AED"
+          },
+          {
+            "paragraph_id": "SU-001349-P0020",
+            "critical_sha256": "015B16BB163A67D38C720698455815439D95967A0DE2D7A2D2DD4464534639EB"
+          },
+          {
+            "paragraph_id": "SU-001349-P0021",
+            "critical_sha256": "D2F44C688E99FF47B337068A17BB154394EF7C6E3196335A7F76FB6AE2AD8F79"
+          },
+          {
+            "paragraph_id": "SU-001349-P0022",
+            "critical_sha256": "504F2F26CBA36B82D27317066E13E65041F22A0063FDEBE2A2F7111BAFEF5196"
+          },
+          {
+            "paragraph_id": "SU-001349-P0023",
+            "critical_sha256": "78CF0D475D5A8B065C70F9393FFAE456A3E3E20498190B635AEF0E42183EC655"
+          },
+          {
+            "paragraph_id": "SU-001349-P0024",
+            "critical_sha256": "43C00BD013F5D8C0EA033840C8B51AE36847EA24683137917A55D619ACF9167B"
+          },
+          {
+            "paragraph_id": "SU-001349-P0025",
+            "critical_sha256": "3C018CFCD5AE61592B74BD6905330AE50175E475F310BEA15EA9DA37E7F1F169"
+          },
+          {
+            "paragraph_id": "SU-001349-P0026",
+            "critical_sha256": "128CC166EEF0E42799FC2B20CE4E320932C837248A3EBFD6834609D324FE879F"
+          },
+          {
+            "paragraph_id": "SU-001349-P0027",
+            "critical_sha256": "E49B66FBFCB511CC24C60887128F3EF780E6854642FC4B2C6C6B00FE139EDBD2"
+          },
+          {
+            "paragraph_id": "SU-001349-P0028",
+            "critical_sha256": "2B799A8D05F46792297FEB129AC7E3182BE939F8076F509445F9153035AE19CB"
+          },
+          {
+            "paragraph_id": "SU-001349-P0029",
+            "critical_sha256": "4F13CE6811662803802ECBD55D8C2C693FE0BA55E4CB3D62C47EC784765190B0"
+          },
+          {
+            "paragraph_id": "SU-001349-P0030",
+            "critical_sha256": "6411911D643EF046ED933B467D72D7949A45F6A1C1AB93D8AE5CF1A8A6ED2DCA"
+          },
+          {
+            "paragraph_id": "SU-001349-P0031",
+            "critical_sha256": "CAA9DDDBB0910B1344F5EDCE0F1736487EA2BFF6DD4914C1DF090D6820311AEA"
+          },
+          {
+            "paragraph_id": "SU-001349-P0032",
+            "critical_sha256": "CA6900CB45F9F8DF1F2AAC3C6E35373A10FE9080E1D9705264770056A699B706"
+          },
+          {
+            "paragraph_id": "SU-001350-P0020",
+            "critical_sha256": "39C337913830499D2DA3861CE033746299DDBE5DF70FC1059CE15A386B6E43DF"
+          },
+          {
+            "paragraph_id": "SU-001350-P0021",
+            "critical_sha256": "E32CE7A0516B7E2C7A2EF4AD0AF8564D028E4795A92B54D0424F880E970DD827"
+          },
+          {
+            "paragraph_id": "SU-001350-P0022",
+            "critical_sha256": "180D1C01745126140CD85C230B88479653864A72C9CA8674A2B3FB1C43137C93"
+          },
+          {
+            "paragraph_id": "SU-001350-P0023",
+            "critical_sha256": "9737C63688DDC0A94DDC26DF42EA42FAF6DFC3FA002BF71E6309C5587239454F"
+          },
+          {
+            "paragraph_id": "SU-001350-P0024",
+            "critical_sha256": "FB8F652A8A5B6C16ECC0BE65AC9309FDD8BBCFA200225FDA2291A7266C54312B"
+          },
+          {
+            "paragraph_id": "SU-001350-P0025",
+            "critical_sha256": "4CBE173ABD6AB7B9F8B16C92EDE5EEECE80D50EDD135C3F0D40DC48CDFBAE87A"
+          },
+          {
+            "paragraph_id": "SU-001350-P0026",
+            "critical_sha256": "9E0CC6347BC7BC0B7DCA5292A37B5426DA9FE9997EB81E1485E18D8AD722F100"
+          },
+          {
+            "paragraph_id": "SU-001350-P0027",
+            "critical_sha256": "1F680CD0F56340760A4FD81F2F20418C7FC1759AA0D93207419C4F766F587EC3"
+          },
+          {
+            "paragraph_id": "SU-001350-P0028",
+            "critical_sha256": "2D65D1587389BF3ED79DF3155A247AFE33E4D42244A37FDFE2388346F251F853"
+          },
+          {
+            "paragraph_id": "SU-001350-P0029",
+            "critical_sha256": "C73ECDE1213E8AB9F2A3472EDE7068D0337343DF4092DA16A6AEB8A43DD6566E"
+          }
+        ]
+      },
+      "evidence_anchors": [
+        {
+          "paragraph_id": "SU-001349-P0001",
+          "zh_critical": "　　断天道使者一掌，这天道使者，尽管始终未曾露面，但却显然比之当年王林在朱雀星所遇要强大太多，只不过即便如此，却仍然在王林雷、火、战之一剑下，断掌而遁！",
+          "critical_sha256": "B05462FE8D806A36BFC94C7ADB46EE30CD8C1DE2836E72118E9C73FC80F31790"
+        },
+        {
+          "paragraph_id": "SU-001349-P0022",
+          "zh_critical": "　　太古星辰内，星空中王林急速而走，他全身气息收敛，渐渐越来越微，到了最后，几乎改头换面，如同凡人一般，其体内五道本源弥漫，相互之间搅动，使得他一切气息不露半点。",
+          "critical_sha256": "504F2F26CBA36B82D27317066E13E65041F22A0063FDEBE2A2F7111BAFEF5196"
+        },
+        {
+          "paragraph_id": "SU-001349-P0023",
+          "zh_critical": "　　“若有第三步大能搜寻，找我应该极为轻松，但我有本源，搅乱之下再寻一处人多杂乱之地，应该可以略作躲避，若真有人搜寻我，应可略作隐瞒。",
+          "critical_sha256": "78CF0D475D5A8B065C70F9393FFAE456A3E3E20498190B635AEF0E42183EC655"
+        },
+        {
+          "paragraph_id": "SU-001349-P0024",
+          "zh_critical": "　　眼下需尽快炼化雷霆，这才是重点！”王林目光一闪，迈步中缩地成寸，数次之后，他身子出现在了一处修真星上。",
+          "critical_sha256": "43C00BD013F5D8C0EA033840C8B51AE36847EA24683137917A55D619ACF9167B"
+        },
+        {
+          "paragraph_id": "SU-001349-P0026",
+          "zh_critical": "　　他现身之时，头发成为了黑色，被发巾竖着，一身白衣，手里还拿着一把扇子，一副书生的样子，迈步中踏入进了这陌生的凡人世界内。",
+          "critical_sha256": "128CC166EEF0E42799FC2B20CE4E320932C837248A3EBFD6834609D324FE879F"
+        },
+        {
+          "paragraph_id": "SU-001349-P0032",
+          "zh_critical": "　　“如此更好，这样一来，此地生机更为混乱，在加上我以本源隐藏，短时间应可无碍，足够我炼化雷霆，一旦雷霆全部炼入元神，不知修为会增加多少……”王林神色平静，看了一眼那酒楼，迈步离去。",
+          "critical_sha256": "CA6900CB45F9F8DF1F2AAC3C6E35373A10FE9080E1D9705264770056A699B706"
+        },
+        {
+          "paragraph_id": "SU-001350-P0023",
+          "zh_critical": "　　在其双目闭合的刹那，他体内元神急速的运转，释放出一波波强烈的元力，在体内碰撞如风浪滔天，但在外界，却是半点都无法听闻与察觉，王林依旧平静的盘膝。只是那烛火，好似被轻风吹过，动了起来。",
+          "critical_sha256": "9737C63688DDC0A94DDC26DF42EA42FAF6DFC3FA002BF71E6309C5587239454F"
+        },
+        {
+          "paragraph_id": "SU-001350-P0026",
+          "zh_critical": "　　要炼化与彻底吸收这八条太古雷龙魂魄，即便是以王林此刻的修为，做到也绝非容易，需要不断地祭炼，好在他除了雷之本源外，还有火焰之源！",
+          "critical_sha256": "9E0CC6347BC7BC0B7DCA5292A37B5426DA9FE9997EB81E1485E18D8AD722F100"
+        },
+        {
+          "paragraph_id": "SU-001350-P0027",
+          "zh_critical": "　　故而在那八条太古雷龙挣扎中，王林的元神内立刻就有蓝色的火海轰轰而出，弥漫整个元神内部，把那八条太古雷龙全部包围，开始疯狂的燃烧炼化。",
+          "critical_sha256": "1F680CD0F56340760A4FD81F2F20418C7FC1759AA0D93207419C4F766F587EC3"
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-001456",
+      "zh_form": "蓦然回首",
+      "handling": "retain-with-bounded-clarifications",
+      "proposal_status": "ready-for-independent-counter-review",
+      "source_lock": {
+        "item_id": "NOM-001456",
+        "package_path": "data/nomenclature/batches/M2-N1-0073.m2-repair-20260828.producer.json",
+        "package_sha256": "89093C5BB664D5119B4CFE433A66E081C8C694827CBBA98028355AC7897F38F3",
+        "package_subject_sha256": "D463FFB1B55CC87AF8682D0FD67FF62CB966438DB39A51B8E094CDA2C77EF170",
+        "package_producer_task_id": "/root/m2_178_200_close_read",
+        "original_record_sha256": "47309E1CE02C30ECD94F414DD690A3E1D036B07A15FCCD411525E432D2B59FED",
+        "original_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "普通转头动作若无宋致、灯火阑珊或终局谋算关系，不承担本项互文；此成句也不是术法名称。",
+          "item_id": "NOM-001456",
+          "item_subject_sha256": "30C88B2CAD544F2AF2539158C0DA26BE857C1B321BDA5543427A3AF2CA28B9D7",
+          "morphology": "蓦然＋回首：骤然回望的古典章题语。",
+          "morphology_rationale": "“蓦然”写骤然转折，“回首”先在SU-002012-P0063落实为王林看见凤袍宋致的动作，后再扩展到谋局顿悟与终篇回望。",
+          "novel_sense": "章题先由王林蓦然回首看见宋致的字面动作落地；SU-002077-P0038又以“灯火阑珊处的蓦然回首”比喻对天运子谋局的反算；SU-002079-P0087末尾女子真正回首，令动作、谋局与情感重逢形成三层递进。",
+          "search_scope": "中文校勘本完整表层证据锚：‘蓦然回首’：SU-002012-P0063、SU-002077-P0038、SU-002079-P0087、SU-002012#heading、SU-002079#heading。",
+          "uncertainty_confidence": "三处调用的先后和功能均有明确锚句；原典出处由既有中文上游承接，小说内部次序不存在悬疑。",
+          "upstream_or_no_source": {
+            "disposition": "supported-upstream",
+            "rationale": "“蓦然回首”已有合格中文上游支点：《重编国语辞典修订本》2021（词目「蓦然」释义及辛弃疾〈青玉案·元夕〉“蓦然回首”书证）。本书采用或改写方式为：本书把该上游形义置入典故或引语语境，具体小说义为：章题及终章回环语，和“灯火阑珊”构成同源宋词召唤；直接诗词互文且具全书回环功能；B层应与“灯火阑珊”建立相关概念，而非视为无色动作。；边界反证为：词条只证明词句来源；其与本书早期“灯火阑珊”的跨卷结构关系由本地锚点证明。。该证据只支持义源与形态关系，不宣称所列材料是最早词例。"
+          }
+        }
+      },
+    "source_item_subject_sha256": "30C88B2CAD544F2AF2539158C0DA26BE857C1B321BDA5543427A3AF2CA28B9D7",
+    "revised_record_sha256": "67B94C07BFC58306AC46FC4DA14FF485BEA0C694515C776DF1F862DDED18B82F",
+    "revised_record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "SU-000556-P0003的“灯火阑珊”首先是洪城夜景，单凭同词不能证明它从早卷起就是为终章预设的伏笔；普通转头也不必每次都负担同等互文。上游成句不是本书神通名，原典的寻人场面亦不能代替小说各次实际主语。",
+        "item_id": "NOM-001456",
+        "item_subject_sha256": null,
+        "morphology": "蓦然＋回首：骤然回望的古典章题语。",
+        "morphology_rationale": "“蓦然”写骤然，“回首”写回望；词组在本书兼作动作、章题与回环语。SU-002012-P0063先是王林回头看见凤袍女子，SU-002013-P0006才以宋致明确其名；随后SU-002077-P0038转为谋局比喻，终篇再由女子实际回首落地。",
+        "novel_sense": "保留动作—谋局—终篇情感回望的递进：王林先蓦然回首看见宋致；后来用“灯火阑珊处的蓦然回首”向天运子说明反算；SU-002079-P0084—P0087又写一位白衣女子在送别飞鸟般远去的身影后，听见身后回应并回首。末段的寻觅、回望与灯火相互召唤，可读为重逢回环，但这四段没有直呼她及身后人的姓名，不能自动把女子写成已随王林离去的李慕婉。",
+        "search_scope": "本次实读SU-000556-P0001—P0005，SU-002012-P0058—P0063，SU-002013-P0001—P0008，SU-002077-P0033—P0041，SU-002079-P0078—P0087；核看SU-002012与SU-002079当前critical章题。另于2026-09-19核读教育部《重编国语辞典修订本》2021词目「驀然回首」ID 27834的完整词目、释义及书证。",
+        "uncertainty_confidence": "三处本地调用的先后与各自动作/比喻功能可靠；宋致之名由相邻SU-002013-P0006补证，而非提前说SU-002012本句已点名。终篇女子的姓名、早期普通夜景与终章之间有无作者预先设计，不以此次锚点作唯一裁断。整体回环是文本关系判断，不等同创作意图证据。",
+        "upstream_or_no_source": {
+          "disposition": "supported-upstream",
+          "rationale": "中文上游为教育部《重编国语辞典修订本》2021完整词目「驀然回首」（不是「蓦然」单词目），ID 27834，SRC-MOE-REVISED，访问2026-09-19，https://dict.revised.moe.edu.tw/dictView.jsp?ID=27834&la=0&powerMode=0。词条将其释为忽然回头，并引辛弃疾〈青玉案．東風夜放花千樹〉词为书证，支持该成句与灯火阑珊相联的中文上游。本书SU-002077-P0038和SU-002079-P0087的并置支持直接诗词互文；小说内部各次主体、先后及功能仍由本地锚决定，不以辞典证明全书布局或最早用例。"
+        }
+      },
+      "field_changes": [
+        {
+          "field": "counterexamples",
+          "before": "普通转头动作若无宋致、灯火阑珊或终局谋算关系，不承担本项互文；此成句也不是术法名称。",
+          "after": "SU-000556-P0003的“灯火阑珊”首先是洪城夜景，单凭同词不能证明它从早卷起就是为终章预设的伏笔；普通转头也不必每次都负担同等互文。上游成句不是本书神通名，原典的寻人场面亦不能代替小说各次实际主语。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "item_subject_sha256",
+          "before": "30C88B2CAD544F2AF2539158C0DA26BE857C1B321BDA5543427A3AF2CA28B9D7",
+          "after": null,
+          "change_kind": "binding-pending-not-literary"
+        },
+        {
+          "field": "morphology_rationale",
+          "before": "“蓦然”写骤然转折，“回首”先在SU-002012-P0063落实为王林看见凤袍宋致的动作，后再扩展到谋局顿悟与终篇回望。",
+          "after": "“蓦然”写骤然，“回首”写回望；词组在本书兼作动作、章题与回环语。SU-002012-P0063先是王林回头看见凤袍女子，SU-002013-P0006才以宋致明确其名；随后SU-002077-P0038转为谋局比喻，终篇再由女子实际回首落地。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "novel_sense",
+          "before": "章题先由王林蓦然回首看见宋致的字面动作落地；SU-002077-P0038又以“灯火阑珊处的蓦然回首”比喻对天运子谋局的反算；SU-002079-P0087末尾女子真正回首，令动作、谋局与情感重逢形成三层递进。",
+          "after": "保留动作—谋局—终篇情感回望的递进：王林先蓦然回首看见宋致；后来用“灯火阑珊处的蓦然回首”向天运子说明反算；SU-002079-P0084—P0087又写一位白衣女子在送别飞鸟般远去的身影后，听见身后回应并回首。末段的寻觅、回望与灯火相互召唤，可读为重逢回环，但这四段没有直呼她及身后人的姓名，不能自动把女子写成已随王林离去的李慕婉。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "search_scope",
+          "before": "中文校勘本完整表层证据锚：‘蓦然回首’：SU-002012-P0063、SU-002077-P0038、SU-002079-P0087、SU-002012#heading、SU-002079#heading。",
+          "after": "本次实读SU-000556-P0001—P0005，SU-002012-P0058—P0063，SU-002013-P0001—P0008，SU-002077-P0033—P0041，SU-002079-P0078—P0087；核看SU-002012与SU-002079当前critical章题。另于2026-09-19核读教育部《重编国语辞典修订本》2021词目「驀然回首」ID 27834的完整词目、释义及书证。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "uncertainty_confidence",
+          "before": "三处调用的先后和功能均有明确锚句；原典出处由既有中文上游承接，小说内部次序不存在悬疑。",
+          "after": "三处本地调用的先后与各自动作/比喻功能可靠；宋致之名由相邻SU-002013-P0006补证，而非提前说SU-002012本句已点名。终篇女子的姓名、早期普通夜景与终章之间有无作者预先设计，不以此次锚点作唯一裁断。整体回环是文本关系判断，不等同创作意图证据。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "upstream_or_no_source",
+          "before": {
+            "disposition": "supported-upstream",
+            "rationale": "“蓦然回首”已有合格中文上游支点：《重编国语辞典修订本》2021（词目「蓦然」释义及辛弃疾〈青玉案·元夕〉“蓦然回首”书证）。本书采用或改写方式为：本书把该上游形义置入典故或引语语境，具体小说义为：章题及终章回环语，和“灯火阑珊”构成同源宋词召唤；直接诗词互文且具全书回环功能；B层应与“灯火阑珊”建立相关概念，而非视为无色动作。；边界反证为：词条只证明词句来源；其与本书早期“灯火阑珊”的跨卷结构关系由本地锚点证明。。该证据只支持义源与形态关系，不宣称所列材料是最早词例。"
+          },
+          "after": {
+            "disposition": "supported-upstream",
+            "rationale": "中文上游为教育部《重编国语辞典修订本》2021完整词目「驀然回首」（不是「蓦然」单词目），ID 27834，SRC-MOE-REVISED，访问2026-09-19，https://dict.revised.moe.edu.tw/dictView.jsp?ID=27834&la=0&powerMode=0。词条将其释为忽然回头，并引辛弃疾〈青玉案．東風夜放花千樹〉词为书证，支持该成句与灯火阑珊相联的中文上游。本书SU-002077-P0038和SU-002079-P0087的并置支持直接诗词互文；小说内部各次主体、先后及功能仍由本地锚决定，不以辞典证明全书布局或最早用例。"
+          },
+          "change_kind": "literary"
+        }
+      ],
+      "unchanged_fields": [
+        "alignment_issue_ids",
+        "item_id",
+        "morphology"
+      ],
+      "retained_judgment": "保留当前生产稿的动作—谋局—情感回望次序和诗词互文核心，既不倒置出现顺序，也不淡化为无色转头动作。",
+      "new_judgment": "修正辞典引据词目；宋致之名延至相邻明确锚；终篇女子不自动命名为李慕婉；早期夜景仅作同词反证，不再拿同词出现代替跨卷结构论证。",
+      "n1_reasoning": "本次实际查看中文辞典的完整词目和书证，足以承接成句义源与与灯火阑珊的关联。关于小说回环的判断来自晚期三处语境，辞典不能证明创作布局；不能用经典出处消除小说中主语切换。",
+      "old_review_disposition": "20260831指出标题出现早于终局谋算，该时序已由当前生产稿改正；20260919反审认可其核心但限制词目引用、宋致命名锚及终篇主语。此次按当前critical逐一限缩，未继承旧生产稿对早期灯火跨卷结构的过度断言。",
+      "remaining_uncertainty": "终篇身份不在这条词语源流记录中无证锁死；文本回环与作者意图保持区别。",
+      "actual_reading": {
+        "read_windows": [
+          {
+            "source_unit_id": "SU-000556",
+            "first_ordinal": 1,
+            "last_ordinal": 5
+          },
+          {
+            "source_unit_id": "SU-002012",
+            "first_ordinal": 58,
+            "last_ordinal": 63
+          },
+          {
+            "source_unit_id": "SU-002013",
+            "first_ordinal": 1,
+            "last_ordinal": 8
+          },
+          {
+            "source_unit_id": "SU-002077",
+            "first_ordinal": 33,
+            "last_ordinal": 41
+          },
+          {
+            "source_unit_id": "SU-002079",
+            "first_ordinal": 78,
+            "last_ordinal": 87
+          }
+        ],
+        "paragraph_count": 38,
+        "character_count": 1972,
+        "paragraph_locks": [
+          {
+            "paragraph_id": "SU-000556-P0001",
+            "critical_sha256": "ECFFA06BE349B229AFC93C2385B31E9837D6AB1825CB71EA5E9868A8FCAA50A6"
+          },
+          {
+            "paragraph_id": "SU-000556-P0002",
+            "critical_sha256": "725FD5D624AB1FE3758C5E0E45A332FA7F1534C8803093A2E8F2C28830E86D7C"
+          },
+          {
+            "paragraph_id": "SU-000556-P0003",
+            "critical_sha256": "63616E9F77D3A34805A5E0CB2C472EC56066048DED1373DC6FA3DCD1EEC29534"
+          },
+          {
+            "paragraph_id": "SU-000556-P0004",
+            "critical_sha256": "FC1353E5E8F0D9B8435B6117E12D51853B7FE8E47A3D0233AB33AE5E6E8E5E24"
+          },
+          {
+            "paragraph_id": "SU-000556-P0005",
+            "critical_sha256": "6F451C17F74B2FC302E29522C52F1C0E17AF751579C220E72F99BB6B6CA7C570"
+          },
+          {
+            "paragraph_id": "SU-002012-P0058",
+            "critical_sha256": "3DA3C7D8024D29C6FF7443B62DB8319EB5C381E56A6AB8FC6662C2469C565327"
+          },
+          {
+            "paragraph_id": "SU-002012-P0059",
+            "critical_sha256": "238C122572356753570320185AAEEB2145FEE88DFA2E96527209F6E1CF809C2B"
+          },
+          {
+            "paragraph_id": "SU-002012-P0060",
+            "critical_sha256": "8390409A33BA9F8AF16CAABF96575B99B00F0DD937C8353F7D01A345EA99C083"
+          },
+          {
+            "paragraph_id": "SU-002012-P0061",
+            "critical_sha256": "DA8BE1D023C04AB31F3772FE6356B24D7FF161BC83C9AA4ACC02505975A3EC1B"
+          },
+          {
+            "paragraph_id": "SU-002012-P0062",
+            "critical_sha256": "474EE8E9A58D6DCA3AD04172657742F43BDE11A6EA59B9E8ACB5AE950A554FE0"
+          },
+          {
+            "paragraph_id": "SU-002012-P0063",
+            "critical_sha256": "49A7B544A58E67AEB0079FFD01226B66F0CD4B39962AB22633FF949686DA9A7C"
+          },
+          {
+            "paragraph_id": "SU-002013-P0001",
+            "critical_sha256": "E7A3FF49B52365FA17EB01068265F6255B5BC41A411FACAD2F0FDDD24A2AE6AA"
+          },
+          {
+            "paragraph_id": "SU-002013-P0002",
+            "critical_sha256": "9F4B00D520ADCD2EEEBF3D13D2B68FAAEA74D9CB3865956A5F2E0A68D87508B2"
+          },
+          {
+            "paragraph_id": "SU-002013-P0003",
+            "critical_sha256": "FD5DFA303FE0146971386315F94DB39F721AD40C333038DB41E0118018C43D85"
+          },
+          {
+            "paragraph_id": "SU-002013-P0004",
+            "critical_sha256": "389ADFAC44663A3075B8ED9B7CE76AE137FB840AD70C8462A11797134C9D4E39"
+          },
+          {
+            "paragraph_id": "SU-002013-P0005",
+            "critical_sha256": "19C1E624504E8606E21CFE393393136D16B1BD922F2EFD083761B9445126D46A"
+          },
+          {
+            "paragraph_id": "SU-002013-P0006",
+            "critical_sha256": "ED553DC47B11E6337D297CEFB04115A3F8A6B9B28DBD0D2B768A2F3B3D765750"
+          },
+          {
+            "paragraph_id": "SU-002013-P0007",
+            "critical_sha256": "6F2DE3E54E8BDCC629495023661AE1E92A7F3876D425C403B1CE8A83DB122B1E"
+          },
+          {
+            "paragraph_id": "SU-002013-P0008",
+            "critical_sha256": "6DE26EC3FBB627BDD62CF973D85CB908DB90C51C3928DBE4CE84B0719BC93026"
+          },
+          {
+            "paragraph_id": "SU-002077-P0033",
+            "critical_sha256": "64A9C0A882206BD5A6230A6895053996C2130245F9EE15517873466D7AB2D78A"
+          },
+          {
+            "paragraph_id": "SU-002077-P0034",
+            "critical_sha256": "2BAA0A554258651BC481B291955E53D98EBA94DB245344B191212ED3E577DB8A"
+          },
+          {
+            "paragraph_id": "SU-002077-P0035",
+            "critical_sha256": "A81EB25CC70FD3AE0E9E3547C485EB197A573E39F05F68E46B7399C27926306C"
+          },
+          {
+            "paragraph_id": "SU-002077-P0036",
+            "critical_sha256": "4327E9AE62CE6C927D2730688C2F3BE54D08FB6B5EE67E4CBB739994745F11A2"
+          },
+          {
+            "paragraph_id": "SU-002077-P0037",
+            "critical_sha256": "9A0AA17BBD5AB865C5064F246A2D304EDEEB42985CC3CD9ABCAF997FC9B5D100"
+          },
+          {
+            "paragraph_id": "SU-002077-P0038",
+            "critical_sha256": "7F9DCA0A2EF3D9762558ABE2AF0A963F597E3A9D4C6B91DE0A4045D09F083D26"
+          },
+          {
+            "paragraph_id": "SU-002077-P0039",
+            "critical_sha256": "03267D61E163B09F719B15BE99D17E54ECD9921B221FC5FE97EF63CA80BB0072"
+          },
+          {
+            "paragraph_id": "SU-002077-P0040",
+            "critical_sha256": "4254C54B873100020DD42185A8B8731A6EBDC23C0D627968D019B25C5BBBF746"
+          },
+          {
+            "paragraph_id": "SU-002077-P0041",
+            "critical_sha256": "699145E8A2BF0DAF931CF0A854EEEF40D07B478DDF45273AD0798C509C04485C"
+          },
+          {
+            "paragraph_id": "SU-002079-P0078",
+            "critical_sha256": "EF80CEF79B304AB801632BE76F93DD205390F432A79B026D6957C1CE97BF0E74"
+          },
+          {
+            "paragraph_id": "SU-002079-P0079",
+            "critical_sha256": "3FAAD4A153C64D3F35E5FE84304577E6DD2414268EA48CB7B8FD6C0484E9CC05"
+          },
+          {
+            "paragraph_id": "SU-002079-P0080",
+            "critical_sha256": "FD52684BDD006FC88FDBF8DA250395EF2AB5D5D3125DC87EF8778E3B90BCD97F"
+          },
+          {
+            "paragraph_id": "SU-002079-P0081",
+            "critical_sha256": "0DA2BABFB74D6624AF0E4C35D0FE0089C703FC7F5F4EF55DD47309C272B86BFA"
+          },
+          {
+            "paragraph_id": "SU-002079-P0082",
+            "critical_sha256": "7ECF20AF54A5A8E15E6E7F94FF89C03BCC8B29F27589F54A5F571CCD1267CF7C"
+          },
+          {
+            "paragraph_id": "SU-002079-P0083",
+            "critical_sha256": "A43E8402D30E94C77AF9235FC61994CD2947BABE132C492184CA7700BA6B490B"
+          },
+          {
+            "paragraph_id": "SU-002079-P0084",
+            "critical_sha256": "958FA42F3D16DB124551B23DC97B43D1F50D0FE955EFC01462141E1BCCEA802B"
+          },
+          {
+            "paragraph_id": "SU-002079-P0085",
+            "critical_sha256": "94CB43E7EE22368BF9B021D1D9D1CE8C4300CF15936C9BA92AF1648BFE5DE877"
+          },
+          {
+            "paragraph_id": "SU-002079-P0086",
+            "critical_sha256": "F7F74AF051CFD181179839746B81BFE9F03D093587D1CCC2223DD7B9FE564168"
+          },
+          {
+            "paragraph_id": "SU-002079-P0087",
+            "critical_sha256": "840DFED391075F2D0A74B451CED000396636E4A3B4D68BF20B9286E1994BCBDE"
+          }
+        ]
+      },
+      "evidence_anchors": [
+        {
+          "paragraph_id": "SU-000556-P0003",
+          "zh_critical": "　　夜色中，洪城内却是灯火阑珊，好似不夜之城。",
+          "critical_sha256": "63616E9F77D3A34805A5E0CB2C472EC56066048DED1373DC6FA3DCD1EEC29534"
+        },
+        {
+          "paragraph_id": "SU-002012-P0063",
+          "zh_critical": "　　王林一愣，蓦然回首，他看到了一个穿着凤袍的女子，从殿中走来，走向那道古皇尊。",
+          "critical_sha256": "49A7B544A58E67AEB0079FFD01226B66F0CD4B39962AB22633FF949686DA9A7C"
+        },
+        {
+          "paragraph_id": "SU-002013-P0006",
+          "zh_critical": "　　“宋致……”王林一眼认出了此女，他还记得在刚刚来到古族大地时，在那始古一脉的黑石城外，看到此女的一幕。",
+          "critical_sha256": "ED553DC47B11E6337D297CEFB04115A3F8A6B9B28DBD0D2B768A2F3B3D765750"
+        },
+        {
+          "paragraph_id": "SU-002077-P0038",
+          "zh_critical": "　　“你在算计我，却不知，这一切，在结尾的时候，是我在算计你……如灯火阑珊处的蓦然回首。”",
+          "critical_sha256": "7F9DCA0A2EF3D9762558ABE2AF0A963F597E3A9D4C6B91DE0A4045D09F083D26"
+        },
+        {
+          "paragraph_id": "SU-002079-P0081",
+          "zh_critical": "　　“修行在心，找到了真我，哪里都是一样。”王林哈哈一笑，抱着李慕婉，二人化作一道长虹，向着黄昏过后暗下来的天空飞去。",
+          "critical_sha256": "0DA2BABFB74D6624AF0E4C35D0FE0089C703FC7F5F4EF55DD47309C272B86BFA"
+        },
+        {
+          "paragraph_id": "SU-002079-P0084",
+          "zh_critical": "　　他们没有看到，此刻，在这山下不远，那黑石城内的一处角落中，一个穿着白衣的女子，背对着万家灯火，她抬着头，望着天空上远去的长虹，眼角流下了泪水，那泪水划过她的脸颊，滴落在了衣衫上。",
+          "critical_sha256": "958FA42F3D16DB124551B23DC97B43D1F50D0FE955EFC01462141E1BCCEA802B"
+        },
+        {
+          "paragraph_id": "SU-002079-P0085",
+          "zh_critical": "　　“忘记吧，一切都忘记吧……前一世的鱼儿，就是这样在那水中看着飞鸟渐渐远去的……”那女子喃喃，眼中有了朦胧，那水中的鱼儿在哭泣，只是眼泪融化在了水里，飞鸟似看不到。",
+          "critical_sha256": "94CB43E7EE22368BF9B021D1D9D1CE8C4300CF15936C9BA92AF1648BFE5DE877"
+        },
+        {
+          "paragraph_id": "SU-002079-P0086",
+          "zh_critical": "　　“前一世，我们是飞鸟与鱼，但这一世，我们不是……”在这女子的身后，突然出现了一个柔和的声音。",
+          "critical_sha256": "F7F74AF051CFD181179839746B81BFE9F03D093587D1CCC2223DD7B9FE564168"
+        },
+        {
+          "paragraph_id": "SU-002079-P0087",
+          "zh_critical": "　　这女子娇躯一震，她蓦然回首，看到了灯火阑珊处，那个微笑望着自己的身影……",
+          "critical_sha256": "840DFED391075F2D0A74B451CED000396636E4A3B4D68BF20B9286E1994BCBDE"
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-001500",
+      "zh_form": "云霞星",
+      "handling": "substantive-rework",
+      "proposal_status": "ready-for-independent-counter-review",
+      "source_lock": {
+        "item_id": "NOM-001500",
+        "package_path": "data/nomenclature/batches/M2-N1-0075.m2-repair-20260828.producer.json",
+        "package_sha256": "E5F69C17A5E927AB5BE510CB06261701038322E3E50AA343B6213AA9D627EDA4",
+        "package_subject_sha256": "3F0A3AAAC09561AA549DA643EC5EEA930D7F41CE39A66F3C17ED6331BC7240BB",
+        "package_producer_task_id": "/root/m2_178_200_close_read",
+        "original_record_sha256": "CBDE65FD8145FF9E0C89E261BBF67D85320A018EA6CF70EA080A169A2DD30F1D",
+        "original_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "普通云霞不入；地名语义与望月物种名须分层，但在这一指称链上二者物理同指，不能再说星球只附着于望月身体。",
+          "item_id": "NOM-001500",
+          "item_subject_sha256": "297C3B0519F6BFFE5BDE922FDD628D36FF739FC25EABC84EBF99B44927DD73D3",
+          "morphology": "[云霞（星体专名根）]＋[星（修真星类名）]。",
+          "morphology_rationale": "“云霞”是专名根，“星”是修士社会对其星球状外观和地点功能的分类；后文明说它是望月沉睡时收缩化成的形态。",
+          "novel_sense": "联盟星域中被修士当作修真星居住、采矿的云霞星，物理上正是巨型望月沉睡时化成的星球状身体；所谓陆地是岁月积尘，望月苏醒一动即可抖落。",
+          "search_scope": "中文校勘本完整表层证据锚：‘云霞星’：审阅样本定位为SU-000658-P0018、SU-000695-P0056、SU-000822-P0044。",
+          "uncertainty_confidence": "“望月化作的云霞星”“化作云霞星的庞大望月”等明文反复闭合物理同指；修士社会何时误认它为普通星球未释。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只以critical证据限定“云霞星”的本书构形、指称和生态；构件可能各有普通或传统义，但当前不虚构整词古代源流，不声称作者首创，也不声称中文外部材料已经穷尽。"
+          }
+        }
+      },
+    "source_item_subject_sha256": "297C3B0519F6BFFE5BDE922FDD628D36FF739FC25EABC84EBF99B44927DD73D3",
+    "revised_record_sha256": "E69F71C2351B4CCED05179C64B2925C2BB86C1B4D92E84417E9BD8FD574A9823",
+    "revised_record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "普通云霞不是本项；星名与望月物种名概念分层，但这一个云霞星与该望月在叙事中物理同指。表面尘埃形成陆地不能套作骨内金炎矿的成因。“没有修士存在”的星图介绍不等于无人短暂进入，旧城池又不等于王林初访时仍有居民。",
+        "item_id": "NOM-001500",
+        "item_subject_sha256": null,
+        "morphology": "[云霞（星体专名根）]＋[星（修真星类名）]。",
+        "morphology_rationale": "“云霞”是专名根，“星”是修士社会对其星球状外观和地点功能的分类；后文明说它是望月沉睡时收缩化成的形态。",
+        "novel_sense": "罗天星域中的云霞星，是沉睡巨型望月收缩而成、被星图与修士当作星球定位的身体形态，并非联盟星域的独立普通星球。SU-000658星图介绍其已废弃、毒雾瘴气弥漫且无修士居住，仍有人冒险入内取矿；SU-000822借旧城池废墟回想此前居民，但他们是否迁走或被吞噬，属于王林的疑问与推测。望月苏醒时抖落的是岁月附体成陆地的尘埃。",
+        "search_scope": "本次实读SU-000658-P0018—P0036、SU-000662-P0013—P0018、SU-000691-P0030—P0038、SU-000695-P0053—P0058、SU-000700-P0001—P0013及P0044—P0066、SU-000822-P0040—P0046。先把位置、弃置/进入、身体揭示和居民猜想分时核读，再校正生产稿的地理与叙事时态。",
+        "uncertainty_confidence": "罗天归属由SU-000691-P0033叙述及贪狼同段话语直接互证；SU-000700-P0046进一步落在罗天北域。身体同指和表面尘埃层亦有明文。过去居民的具体遭遇、何时被误认作普通星球以及星名命意仍不可据当前范围确定。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "“云霞”在此是星名根，“星”是人物使用的地点分类；后揭身体真相不取消先前星名功能。“云霞”普通词义或传统意象不能证明这个完整星名的命名出典。本次只校核中文内部的地理、指称和揭示次序，无新增外部整词源流证据，不宣称作者首创或外部材料穷尽。"
+        }
+      },
+      "field_changes": [
+        {
+          "field": "counterexamples",
+          "before": "普通云霞不入；地名语义与望月物种名须分层，但在这一指称链上二者物理同指，不能再说星球只附着于望月身体。",
+          "after": "普通云霞不是本项；星名与望月物种名概念分层，但这一个云霞星与该望月在叙事中物理同指。表面尘埃形成陆地不能套作骨内金炎矿的成因。“没有修士存在”的星图介绍不等于无人短暂进入，旧城池又不等于王林初访时仍有居民。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "item_subject_sha256",
+          "before": "297C3B0519F6BFFE5BDE922FDD628D36FF739FC25EABC84EBF99B44927DD73D3",
+          "after": null,
+          "change_kind": "binding-pending-not-literary"
+        },
+        {
+          "field": "novel_sense",
+          "before": "联盟星域中被修士当作修真星居住、采矿的云霞星，物理上正是巨型望月沉睡时化成的星球状身体；所谓陆地是岁月积尘，望月苏醒一动即可抖落。",
+          "after": "罗天星域中的云霞星，是沉睡巨型望月收缩而成、被星图与修士当作星球定位的身体形态，并非联盟星域的独立普通星球。SU-000658星图介绍其已废弃、毒雾瘴气弥漫且无修士居住，仍有人冒险入内取矿；SU-000822借旧城池废墟回想此前居民，但他们是否迁走或被吞噬，属于王林的疑问与推测。望月苏醒时抖落的是岁月附体成陆地的尘埃。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "search_scope",
+          "before": "中文校勘本完整表层证据锚：‘云霞星’：审阅样本定位为SU-000658-P0018、SU-000695-P0056、SU-000822-P0044。",
+          "after": "本次实读SU-000658-P0018—P0036、SU-000662-P0013—P0018、SU-000691-P0030—P0038、SU-000695-P0053—P0058、SU-000700-P0001—P0013及P0044—P0066、SU-000822-P0040—P0046。先把位置、弃置/进入、身体揭示和居民猜想分时核读，再校正生产稿的地理与叙事时态。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "uncertainty_confidence",
+          "before": "“望月化作的云霞星”“化作云霞星的庞大望月”等明文反复闭合物理同指；修士社会何时误认它为普通星球未释。",
+          "after": "罗天归属由SU-000691-P0033叙述及贪狼同段话语直接互证；SU-000700-P0046进一步落在罗天北域。身体同指和表面尘埃层亦有明文。过去居民的具体遭遇、何时被误认作普通星球以及星名命意仍不可据当前范围确定。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "upstream_or_no_source",
+          "before": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只以critical证据限定“云霞星”的本书构形、指称和生态；构件可能各有普通或传统义，但当前不虚构整词古代源流，不声称作者首创，也不声称中文外部材料已经穷尽。"
+          },
+          "after": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "“云霞”在此是星名根，“星”是人物使用的地点分类；后揭身体真相不取消先前星名功能。“云霞”普通词义或传统意象不能证明这个完整星名的命名出典。本次只校核中文内部的地理、指称和揭示次序，无新增外部整词源流证据，不宣称作者首创或外部材料穷尽。"
+          },
+          "change_kind": "literary"
+        }
+      ],
+      "unchanged_fields": [
+        "alignment_issue_ids",
+        "item_id",
+        "morphology",
+        "morphology_rationale"
+      ],
+      "retained_judgment": "保留当前生产稿已经纠正的星—望月物理同指，以及星名根＋类别词结构。",
+      "new_judgment": "联盟改罗天；日常居住/采矿改为废弃星上的冒险入内取矿与更早居民的推想分层；分开表面陆地尘埃与骨内矿物。",
+      "n1_reasoning": "地名本身随人物认知作为星图坐标有效，后揭真身改变本体说明，不把早期称名判作无意义误称。整词上游仍缺直接中文外证，本条不把“云霞”的普通意象反推成该星名来历。",
+      "old_review_disposition": "20260831主要解决云霞星与望月是否只为寄附的同指问题，当前生产稿已响应；20260919反审进一步指出联盟错误。此次保留前者而改后者，并处理居民时态。",
+      "remaining_uncertainty": "居民被吞噬仍是人物推测，未提供迁移或死亡的确定历史；不扩写星名由来。",
+      "actual_reading": {
+        "read_windows": [
+          {
+            "source_unit_id": "SU-000658",
+            "first_ordinal": 18,
+            "last_ordinal": 36
+          },
+          {
+            "source_unit_id": "SU-000662",
+            "first_ordinal": 13,
+            "last_ordinal": 18
+          },
+          {
+            "source_unit_id": "SU-000691",
+            "first_ordinal": 30,
+            "last_ordinal": 38
+          },
+          {
+            "source_unit_id": "SU-000695",
+            "first_ordinal": 53,
+            "last_ordinal": 58
+          },
+          {
+            "source_unit_id": "SU-000700",
+            "first_ordinal": 1,
+            "last_ordinal": 13
+          },
+          {
+            "source_unit_id": "SU-000700",
+            "first_ordinal": 44,
+            "last_ordinal": 66
+          },
+          {
+            "source_unit_id": "SU-000822",
+            "first_ordinal": 40,
+            "last_ordinal": 46
+          }
+        ],
+        "paragraph_count": 83,
+        "character_count": 4369,
+        "paragraph_locks": [
+          {
+            "paragraph_id": "SU-000658-P0018",
+            "critical_sha256": "44D03DE13EA8A7BA0A1EB621A48B026EC87932338BCC808CAE8ACE7374DF900B"
+          },
+          {
+            "paragraph_id": "SU-000658-P0019",
+            "critical_sha256": "D7ABC7D3321AA5F71B3B0EADF8198257E02AA9AF6143B4B8CD48F6EE3F8833D3"
+          },
+          {
+            "paragraph_id": "SU-000658-P0020",
+            "critical_sha256": "E860B98A4430637CEBE2600F7C68B3B63A136C79E939A2C9A91BD54172845378"
+          },
+          {
+            "paragraph_id": "SU-000658-P0021",
+            "critical_sha256": "87743A7235B1B6B841BC12D28710F440536B87E4B7873AEC6B5E8B51D8EC8824"
+          },
+          {
+            "paragraph_id": "SU-000658-P0022",
+            "critical_sha256": "7CEC31CD8E0C6CE023D78C0C57250F4D84DA21884F1E3AE9290F5BAAAE06D3DE"
+          },
+          {
+            "paragraph_id": "SU-000658-P0023",
+            "critical_sha256": "132CF430D0222D217B94039D2A2837841B55C891A02A4FA45DD2D156A612573D"
+          },
+          {
+            "paragraph_id": "SU-000658-P0024",
+            "critical_sha256": "D3A78C4CF684996510130321A5612F669CADAD520B857CA4C26ABE6DD1C0BF97"
+          },
+          {
+            "paragraph_id": "SU-000658-P0025",
+            "critical_sha256": "082D86833ED21EC766D67A70667D0C1EB0BFF0033B181F04F202A694C6EDB96C"
+          },
+          {
+            "paragraph_id": "SU-000658-P0026",
+            "critical_sha256": "F789668168CA7FD670CC73B4C08155A147261842EA5233DC71F43A3631EC0684"
+          },
+          {
+            "paragraph_id": "SU-000658-P0027",
+            "critical_sha256": "9378681CB3721F221F18D92E293AD43852E630B28FE728C8A5A4B29F36B62093"
+          },
+          {
+            "paragraph_id": "SU-000658-P0028",
+            "critical_sha256": "90EB62AB230F142D4580FFE8DE3FDEA5C2E0C129FD9BB311EEEB28D2CEF81A70"
+          },
+          {
+            "paragraph_id": "SU-000658-P0029",
+            "critical_sha256": "4682661C000C4603FA29D238F2E1005284E7404B00094FCC9EA4E1149461F760"
+          },
+          {
+            "paragraph_id": "SU-000658-P0030",
+            "critical_sha256": "C5D2EB0E69E30C0D6F238695D3AC012C1FD586F0D3145039165D4C4A4707036A"
+          },
+          {
+            "paragraph_id": "SU-000658-P0031",
+            "critical_sha256": "37545E6E279625B5D0FB474FBD48AEF8EED121E95D7FF756965673034B5594BC"
+          },
+          {
+            "paragraph_id": "SU-000658-P0032",
+            "critical_sha256": "A46A645F3D77C0B2F51605199433352F0CFA58BF95E22A9CCFB03B1AC99AFA3A"
+          },
+          {
+            "paragraph_id": "SU-000658-P0033",
+            "critical_sha256": "69E06A999A089D293D850898A2805A2DDF85DCECAB4BBF8FC5AE0619D7CA8834"
+          },
+          {
+            "paragraph_id": "SU-000658-P0034",
+            "critical_sha256": "D4C4FCDECC910B50DAE4EB24FFAF0271698F9563FCCC150F08406D516BDB976E"
+          },
+          {
+            "paragraph_id": "SU-000658-P0035",
+            "critical_sha256": "E6FF3F4C967701674F8F535CE2DEF404DB8E63390192CA0CF381349CD8CCAB23"
+          },
+          {
+            "paragraph_id": "SU-000658-P0036",
+            "critical_sha256": "672314AE91717F411318D7BBE2AFB6DC78EB5B648E75A0A1482AD3549C920CAD"
+          },
+          {
+            "paragraph_id": "SU-000662-P0013",
+            "critical_sha256": "1E4B8DABDF0A1FA95582187558F812053A1EA8F57CC0FF7B28949D8BDD9EA7F3"
+          },
+          {
+            "paragraph_id": "SU-000662-P0014",
+            "critical_sha256": "D65AED8E6CB51E57AACA016B53BDC9766F141EAFC393AB2910D3674698D98C39"
+          },
+          {
+            "paragraph_id": "SU-000662-P0015",
+            "critical_sha256": "38DCA7977AC98ACCE6A20874A407E094CE688FD60C92A87B8451FB8694A60284"
+          },
+          {
+            "paragraph_id": "SU-000662-P0016",
+            "critical_sha256": "A6E6F7CB231C53B2122D260CF35C3CC1F78A19C5204722A807A242710D01D4BD"
+          },
+          {
+            "paragraph_id": "SU-000662-P0017",
+            "critical_sha256": "AED85976B6848B7FFAC1AC71C603C992D8D3760AE52A8C68178EAD0FE7DD045B"
+          },
+          {
+            "paragraph_id": "SU-000662-P0018",
+            "critical_sha256": "3C6AAEAB8789201A59F919826EBE7E3B058464A89D034AC12B594966329EEDD3"
+          },
+          {
+            "paragraph_id": "SU-000691-P0030",
+            "critical_sha256": "48C4ED2156AF49000AF088BAB08F88DF757DE091E724A4EF2B8417327FF057F4"
+          },
+          {
+            "paragraph_id": "SU-000691-P0031",
+            "critical_sha256": "91BC4A076AB0CA2019F25E2B05AC84360BF223910A796BA3A4030C6CDCEF0A62"
+          },
+          {
+            "paragraph_id": "SU-000691-P0032",
+            "critical_sha256": "3D5C8F6E65E28EF7EEAF3C076FF4D1BB7CCA94DBDB843197481322C5ED6A5849"
+          },
+          {
+            "paragraph_id": "SU-000691-P0033",
+            "critical_sha256": "2A0B551564C142D8B17C68D09E5EAD9050AC2DF339CB80CFB0374B5B478FBE7A"
+          },
+          {
+            "paragraph_id": "SU-000691-P0034",
+            "critical_sha256": "5F4C7A5A9F0BF515C28D1D45B31BE05087FB7A5246956A8F315DCEB95B459BF0"
+          },
+          {
+            "paragraph_id": "SU-000691-P0035",
+            "critical_sha256": "1E6587CE1877CBA898E9EE692D7B6E61FD7F6F9D2B10C8602FC9C9F481C3249B"
+          },
+          {
+            "paragraph_id": "SU-000691-P0036",
+            "critical_sha256": "E686D0258D1A2DE916CFC8EEA854B641D07CF66B538B26D006AE82BF67C0D1D1"
+          },
+          {
+            "paragraph_id": "SU-000691-P0037",
+            "critical_sha256": "22493720F306F265168494B6F5A2357DA325094F4D68367772848137ADD622BB"
+          },
+          {
+            "paragraph_id": "SU-000691-P0038",
+            "critical_sha256": "4C584AE70F8E7E04330BC2F28778197C6E20BC4E552047456423062FA667A1E8"
+          },
+          {
+            "paragraph_id": "SU-000695-P0053",
+            "critical_sha256": "72DC2B6B1BD200E9E8933232AA28035A09E66C7A6952CADB02C493DE999FAAC9"
+          },
+          {
+            "paragraph_id": "SU-000695-P0054",
+            "critical_sha256": "E0259976DDB9484011663242CD781FCA90252F9FE6FF1415A140A510AA75F555"
+          },
+          {
+            "paragraph_id": "SU-000695-P0055",
+            "critical_sha256": "5FB4C8F8BFD1DC2A15C995C1EF4E54D9C996D9D8C774B955074D97E517547603"
+          },
+          {
+            "paragraph_id": "SU-000695-P0056",
+            "critical_sha256": "511491CB86A07021314E1E6DA12FBBA75CC89CC42BCC0FF6B3C3FD3BB1951962"
+          },
+          {
+            "paragraph_id": "SU-000695-P0057",
+            "critical_sha256": "FC6FF47E7894B75875D1B12719A7DCDDCB812BBF25A2A68DDE71621DB158A71F"
+          },
+          {
+            "paragraph_id": "SU-000695-P0058",
+            "critical_sha256": "34AD1F5ED1A61D375BA7E3BBA19AAB4703F9338D82DA81658F766E976C1EEBD0"
+          },
+          {
+            "paragraph_id": "SU-000700-P0001",
+            "critical_sha256": "907E7C948B737E931D7A14F578A900754DD418B724571414594CBEE45A3EAC04"
+          },
+          {
+            "paragraph_id": "SU-000700-P0002",
+            "critical_sha256": "B6AFD1150A1CA7B773A7F49F320F0209CA299A15786D009A404A150F2E4C5D87"
+          },
+          {
+            "paragraph_id": "SU-000700-P0003",
+            "critical_sha256": "576ED47FC3F13664C88BDB1B68328DCA97FA9663552E2DB18B164BB4A56CBFEB"
+          },
+          {
+            "paragraph_id": "SU-000700-P0004",
+            "critical_sha256": "A2A928D80C5A2C0CAD99097FBCD0FB068E272FA9FF4171989F314BE0A7331A3A"
+          },
+          {
+            "paragraph_id": "SU-000700-P0005",
+            "critical_sha256": "9648EFA989A465AD716954903DE7444584DCC4126A622BA1C780CD753C669CEA"
+          },
+          {
+            "paragraph_id": "SU-000700-P0006",
+            "critical_sha256": "62A7FCEAD4198DAB3B3EAED95CDC4AAD9F2B6ADC4095760AE97F14523108C35C"
+          },
+          {
+            "paragraph_id": "SU-000700-P0007",
+            "critical_sha256": "9E2E48D8A23D4DAFF6F57FE7AF60E0D7ADEC3C17434BBBECBCE288617B0F2A8D"
+          },
+          {
+            "paragraph_id": "SU-000700-P0008",
+            "critical_sha256": "7E21F31BBB3940C964687371AF1D494C87E39D62FEE8FE1101A1C8FC65E46C95"
+          },
+          {
+            "paragraph_id": "SU-000700-P0009",
+            "critical_sha256": "423C41F7032DFC0C3CB0C497137A0116C717EB0B4361BECD0253257C49544957"
+          },
+          {
+            "paragraph_id": "SU-000700-P0010",
+            "critical_sha256": "E7E3E4E6CD757C219733D0A8BD1D615CFB82F67B3C53E080A9F4561C2C36DC6F"
+          },
+          {
+            "paragraph_id": "SU-000700-P0011",
+            "critical_sha256": "75B04141CDACB6F44D68B8BAF3341001CF9A89F8D2C855396F57EC9B21489EB4"
+          },
+          {
+            "paragraph_id": "SU-000700-P0012",
+            "critical_sha256": "AD8A14B965217F3A0ED0F8AF2F53FEE9A580AC9251ECDD0CF427CABE41234CC1"
+          },
+          {
+            "paragraph_id": "SU-000700-P0013",
+            "critical_sha256": "E15B1C5E89C97B6E3B14D8A383776120FFF49565BFEEA8B47D8AEC821C5CD75B"
+          },
+          {
+            "paragraph_id": "SU-000700-P0044",
+            "critical_sha256": "FF23FAC59BFB3AD352D99EB851AB83C1F8666AE0E772FE8386081E1759F0D013"
+          },
+          {
+            "paragraph_id": "SU-000700-P0045",
+            "critical_sha256": "6DF0352CF86C06766D2D3EFD9D0D8C8B7BFE5A4D951F2B4ECB23D1959535C7B1"
+          },
+          {
+            "paragraph_id": "SU-000700-P0046",
+            "critical_sha256": "9418FA4F42141C6BC1064055905A49D69A643E81A3CCEA50D358E3B9DA9942B9"
+          },
+          {
+            "paragraph_id": "SU-000700-P0047",
+            "critical_sha256": "DE35F9E90B0D738FB0AEFFFDC86F32D023BFAA2F61322F487BDE596485A5D14F"
+          },
+          {
+            "paragraph_id": "SU-000700-P0048",
+            "critical_sha256": "331E4D4528845A35BF4479B0FC3251FA7F488DB3AF34D2133F42829FFAD0DDC6"
+          },
+          {
+            "paragraph_id": "SU-000700-P0049",
+            "critical_sha256": "2289D6F28EB177FB164DC73923D6E8C3412D235E293729F9E9579D7D2DD0BCF6"
+          },
+          {
+            "paragraph_id": "SU-000700-P0050",
+            "critical_sha256": "B3095C550C0918D550C867296F5F1C90305B19F53EB33702E10F0AB9334FCF0F"
+          },
+          {
+            "paragraph_id": "SU-000700-P0051",
+            "critical_sha256": "F251D6522B7EB4593549159D15A314C9C0667751805A434B624080FD764AED8A"
+          },
+          {
+            "paragraph_id": "SU-000700-P0052",
+            "critical_sha256": "0957E3FFF9591A9315694EB1D4909F85A92E1DB09BA9025B9C78F5E0AAFCBD98"
+          },
+          {
+            "paragraph_id": "SU-000700-P0053",
+            "critical_sha256": "BEA1D35B6FE88F27DF26E36EC70CD6F075CE8D929608BF27C0B57129A6255C35"
+          },
+          {
+            "paragraph_id": "SU-000700-P0054",
+            "critical_sha256": "BDFEE8C3C31795F08480D743DCE426512DA4CCBD2816493AEAE18A06A1D004B8"
+          },
+          {
+            "paragraph_id": "SU-000700-P0055",
+            "critical_sha256": "2F4AE221AA75B023EC106FD3724B5C50041CE4ADD3FE75585CADB5499E8B76E7"
+          },
+          {
+            "paragraph_id": "SU-000700-P0056",
+            "critical_sha256": "1C957A8BB837D1969B9F34BE533555E025653FD5047A1EE0DEB481CF75DAAEC7"
+          },
+          {
+            "paragraph_id": "SU-000700-P0057",
+            "critical_sha256": "B0D998D3E3A997D5CA6A3DFA8B7262BA70496D65C6C8EFC76BC38D75944784B5"
+          },
+          {
+            "paragraph_id": "SU-000700-P0058",
+            "critical_sha256": "280909DF2F57D6AF7CF219DA768F27626EB54D864C25EDE1B9A6D6D3D5AADA95"
+          },
+          {
+            "paragraph_id": "SU-000700-P0059",
+            "critical_sha256": "7DCC37AA17364B2BD5F2148615D043F674BA76C78C2943EACE5238E3541DF238"
+          },
+          {
+            "paragraph_id": "SU-000700-P0060",
+            "critical_sha256": "1191BD2DB86ACB75BC6805F612C4E91272188E9F8FAEDBA12E48411964BFC153"
+          },
+          {
+            "paragraph_id": "SU-000700-P0061",
+            "critical_sha256": "8CEF0A913B11607D23CFA6CDF4A7808E75E303CA6AE65882C20F9504179E4749"
+          },
+          {
+            "paragraph_id": "SU-000700-P0062",
+            "critical_sha256": "A42BDA4EE4AC8E22D96E8B5184B148C03CA8B63EB594F637D8288D00687AFB5F"
+          },
+          {
+            "paragraph_id": "SU-000700-P0063",
+            "critical_sha256": "7D807B66146EF44B0017623FFCEF9BA84EA933F3B3226BAB64CF8394C3EE176B"
+          },
+          {
+            "paragraph_id": "SU-000700-P0064",
+            "critical_sha256": "5E58D256FF15B220E7A58E2803D837B67D8C98B3696BDF84F466F2666D1165A4"
+          },
+          {
+            "paragraph_id": "SU-000700-P0065",
+            "critical_sha256": "60453B04D1D846E442720CC51D2EE079312E205C3D5ADE31DB562053D918A471"
+          },
+          {
+            "paragraph_id": "SU-000700-P0066",
+            "critical_sha256": "F35663D2DC33DDF09BEE1E7F4E274D732CFFD89B34CA33289B5490EDE7802205"
+          },
+          {
+            "paragraph_id": "SU-000822-P0040",
+            "critical_sha256": "0392B39E7A0E0F67614BE844EE643E2BD993BBC6E2982653685685272AD8F5BC"
+          },
+          {
+            "paragraph_id": "SU-000822-P0041",
+            "critical_sha256": "A8007C526279564B78BC69888911183D54089DDB698075E512F894D164012157"
+          },
+          {
+            "paragraph_id": "SU-000822-P0042",
+            "critical_sha256": "02EFA96ECC3E8749B1BDBE552E69554FF3CB4C99B15F5987B066CB44613746FD"
+          },
+          {
+            "paragraph_id": "SU-000822-P0043",
+            "critical_sha256": "0E386BCBF4B813DE79AF852C9B2F560279140513017B8855711AEB43090BB3C0"
+          },
+          {
+            "paragraph_id": "SU-000822-P0044",
+            "critical_sha256": "05054F8F8C9101A0C26B0D9D28CE55C3F3E324098FE50FD2C742DA6431D5055E"
+          },
+          {
+            "paragraph_id": "SU-000822-P0045",
+            "critical_sha256": "E1B1D97F73D393F68AB01450892C2CEC37A79646DE5AB5810AB80A0DE906F9D6"
+          },
+          {
+            "paragraph_id": "SU-000822-P0046",
+            "critical_sha256": "9197869628964769AB674E24C4EB3094C8BE5A7A131CB6B58FB8D8035ED6201B"
+          }
+        ]
+      },
+      "evidence_anchors": [
+        {
+          "paragraph_id": "SU-000658-P0018",
+          "zh_critical": "　　“在云霞星，发现一条金炎矿脉，取其一对……”",
+          "critical_sha256": "44D03DE13EA8A7BA0A1EB621A48B026EC87932338BCC808CAE8ACE7374DF900B"
+        },
+        {
+          "paragraph_id": "SU-000658-P0027",
+          "zh_critical": "　　“把罗天星域你所知晓的一切星图，刻在玉简上送来。”",
+          "critical_sha256": "9378681CB3721F221F18D92E293AD43852E630B28FE728C8A5A4B29F36B62093"
+        },
+        {
+          "paragraph_id": "SU-000658-P0030",
+          "zh_critical": "　　星图玉简上有孙析的介绍，云霞星上，没有修士存在，这是一颗废弃的星球，其上充满了可以让修士身亡的毒雾与瘴气。",
+          "critical_sha256": "C5D2EB0E69E30C0D6F238695D3AC012C1FD586F0D3145039165D4C4A4707036A"
+        },
+        {
+          "paragraph_id": "SU-000662-P0013",
+          "zh_critical": "　　望月的第二种状态，便是全身须发收缩，如此便处于沉睡状态……莫非……我此刻所在之地，莫非这云霞星……是一头庞大的望月不成！”",
+          "critical_sha256": "1E4B8DABDF0A1FA95582187558F812053A1EA8F57CC0FF7B28949D8BDD9EA7F3"
+        },
+        {
+          "paragraph_id": "SU-000691-P0033",
+          "zh_critical": "　　在罗天星域，这云霞星，是一处死亡之地，凡是进入其内的修士，很少有人能活着出来。",
+          "critical_sha256": "2A0B551564C142D8B17C68D09E5EAD9050AC2DF339CB80CFB0374B5B478FBE7A"
+        },
+        {
+          "paragraph_id": "SU-000691-P0038",
+          "zh_critical": "　　“老夫一生寻宝，却没想到，会有如今的下场……王林，都是因为你！若不是你跑到这该死的罗天星域，老夫怎么可能会被送来！！若不是被送来，怎么会进入这可怕的星球！”",
+          "critical_sha256": "4C584AE70F8E7E04330BC2F28778197C6E20BC4E552047456423062FA667A1E8"
+        },
+        {
+          "paragraph_id": "SU-000700-P0006",
+          "zh_critical": "　　但眼下的云霞星则略有不同，它虽说也是崩溃，但却没有那种毁灭性的力量，而是望月苏醒时庞大的身子一动之下，把这无数悠悠岁月下，粘在身上形成了陆地的尘埃，全部从身体上抖下。",
+          "critical_sha256": "62A7FCEAD4198DAB3B3EAED95CDC4AAD9F2B6ADC4095760AE97F14523108C35C"
+        },
+        {
+          "paragraph_id": "SU-000700-P0007",
+          "zh_critical": "　　那不断升空的大地，只是眼中的错觉，认为大地在升空而已，实际上，这大地，本就是望月的身体，所谓的升空，只不过是望月翻身，头部抬起罢了。",
+          "critical_sha256": "9E2E48D8A23D4DAFF6F57FE7AF60E0D7ADEC3C17434BBBECBCE288617B0F2A8D"
+        },
+        {
+          "paragraph_id": "SU-000700-P0046",
+          "zh_critical": "　　贪狼发誓，逃出之后此生绝不踏入罗天北域半步，而且日后若是还有寻宝的机会，也一定小心小心再小心！",
+          "critical_sha256": "9418FA4F42141C6BC1064055905A49D69A643E81A3CCEA50D358E3B9DA9942B9"
+        },
+        {
+          "paragraph_id": "SU-000822-P0042",
+          "zh_critical": "　　他可以猜测到，这些人，是这无数年来，全部被望月吞噬，从而累计起来，成为了望月的生命源泉。",
+          "critical_sha256": "02EFA96ECC3E8749B1BDBE552E69554FF3CB4C99B15F5987B066CB44613746FD"
+        },
+        {
+          "paragraph_id": "SU-000822-P0044",
+          "zh_critical": "　　“当年这望月所化的云霞星……其上那些城池的废墟……云霞星之前，定然有修士与凡人存在，他们……真是的迁移走了么……”王林深吸口气，眼中露出复杂。",
+          "critical_sha256": "05054F8F8C9101A0C26B0D9D28CE55C3F3E324098FE50FD2C742DA6431D5055E"
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-001502",
+      "zh_form": "望月之骨",
+      "handling": "substantive-rework",
+      "proposal_status": "ready-for-independent-counter-review",
+      "source_lock": {
+        "item_id": "NOM-001502",
+        "package_path": "data/nomenclature/batches/M2-N1-0076.m2-repair-20260828.producer.json",
+        "package_sha256": "4B82A27F433563CD183821A97CCDB130703447ACB71FE42A416D2D2A1C7FD252",
+        "package_subject_sha256": "E185A98375CDB244C0E11668282B37B76C558971AFEF4BFF455898129452C314",
+        "package_producer_task_id": "/root/m2_178_200_close_read",
+        "original_record_sha256": "F1CC27A49949496A4FCBBA341157550E28E9713EE25054C97CD0095A6DCD50BE",
+        "original_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "望月之骨不等同金炎矿、整只望月或普通凶兽遗骨；抽出的两半、归还的一半和最终毁掉的余骨是同一材料的数量与命运变化。",
+          "item_id": "NOM-001502",
+          "item_subject_sha256": "12306599BB4ADD23B2870803AE6239F16821283C91DDD1BE80B24E95BF340928",
+          "morphology": "[望月]＋之＋[骨]。",
+          "morphology_rationale": "“望月”限定骨的生物领属，“之骨”指其体内完整巨骨；矿脉只是岁月附着和误认，不进入名称结构。",
+          "novel_sense": "沉睡望月体内的巨大真骨。王林与仙卫成功把它抽成两半，为逃命又抛还一半，最终只带走半截；天逆吸尽其中金属性后，余骨被投向巨门并由巨手从头到尾捏碎。",
+          "search_scope": "中文校勘本完整表层证据锚：‘望月之骨’：审阅样本定位为SU-000662-P0015、SU-000699-P0009、SU-000698#heading；‘望月骨’：审阅样本定位为SU-000699-P0028、SU-000703-P0037、SU-000818-P0066。",
+          "uncertainty_confidence": "抽取两半、还回一半、天逆吸收金属性及余骨毁损均有连续明文；未实现的原炼器设想不改变实际结局。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只以critical证据限定“望月之骨”的本书构形、指称和生态；构件可能各有普通或传统义，但当前不虚构整词古代源流，不声称作者首创，也不声称中文外部材料已经穷尽。"
+          }
+        }
+      },
+    "source_item_subject_sha256": "12306599BB4ADD23B2870803AE6239F16821283C91DDD1BE80B24E95BF340928",
+    "revised_record_sha256": "53AA1BD0617C149DF9CAC949BDD09C7E9E71965EFA63B55B318707203F39A17B",
+    "revised_record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "不等同整只望月、独立金炎矿或普通凶兽遗骨；云霞星表层附尘与骨内矿物不是同一成因。取前裂损、两段取出、还回与带走、带走半截失矿后毁损是分别有锚的状态，不能把“抽出两半”简写成“抽成两半”；重凝半截的回访不得错接已毁的那半。",
+        "item_id": "NOM-001502",
+        "item_subject_sha256": null,
+        "morphology": "[望月]＋之＋[骨]。",
+        "morphology_rationale": "“望月”是生物领属，“之骨”指该望月的骨。SU-000662-P0015揭开所见“金炎矿脉”实为骨的认知；SU-000705-P0017、SU-000706-P0021和SU-000707-P0009又区分骨内金炎矿与吸尽矿物后仍坚硬的余骨，不能把矿物一概说成岁月附着。",
+        "novel_sense": "王林在云霞星/望月体内发现的巨骨，早先被当作金炎矿脉。SU-000697先见几乎砍断的深裂缝及嵌入、同化的山石，SU-000698取骨前已按向两边断裂处；王林与仙卫随后各抽出半截，并非抽取动作才把完好骨头分成两半。为逃命，仙卫扔还自己所持半截，望月吞回；王林最终带走另一半。天逆吸尽其内金炎矿以成全金属性，残余山石般的骨仍坚硬，后被抛向巨门、由巨手从头到尾捏碎。SU-000817再见体内重凝半截，续接当年被迫放弃的那半，不是把毁掉的随身半截复活。",
+        "search_scope": "本次实读SU-000662-P0013—P0018，SU-000697-P0020—P0059，SU-000698-P0048—P0055，SU-000699-P0028—P0042，SU-000700-P0044—P0066，SU-000702-P0054—P0058，SU-000705-P0014—P0019，SU-000706-P0018—P0025，SU-000707-P0007—P0013，SU-000817-P0001—P0006。连读所需经历，不声称已重读全部望月章节。",
+        "uncertainty_confidence": "抽出两半、抛还一半、带走半截、吸尽其内矿物、余骨毁损及回访另半的对象边界清楚。SU-000697称裂缝“几乎”砍断、SU-000698已称两边断裂，不能单凭本次范围确定完全分断的精确瞬间或全部成因；金炎矿生成的完整生理机制亦不臆补。旧炼器设想不覆盖后来的实际毁损。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "本书“望月”生物称名以“之”连接其骨，指称与材料性质须由该物实际经历解释；“望月”字面月亮意象不能代替物种义，亦无证把整词归入古代遗骨法器传统。本次未新增完整词形的外部中文源流证据，不以内部物性判断充作源流穷尽。"
+        }
+      },
+      "field_changes": [
+        {
+          "field": "counterexamples",
+          "before": "望月之骨不等同金炎矿、整只望月或普通凶兽遗骨；抽出的两半、归还的一半和最终毁掉的余骨是同一材料的数量与命运变化。",
+          "after": "不等同整只望月、独立金炎矿或普通凶兽遗骨；云霞星表层附尘与骨内矿物不是同一成因。取前裂损、两段取出、还回与带走、带走半截失矿后毁损是分别有锚的状态，不能把“抽出两半”简写成“抽成两半”；重凝半截的回访不得错接已毁的那半。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "item_subject_sha256",
+          "before": "12306599BB4ADD23B2870803AE6239F16821283C91DDD1BE80B24E95BF340928",
+          "after": null,
+          "change_kind": "binding-pending-not-literary"
+        },
+        {
+          "field": "morphology_rationale",
+          "before": "“望月”限定骨的生物领属，“之骨”指其体内完整巨骨；矿脉只是岁月附着和误认，不进入名称结构。",
+          "after": "“望月”是生物领属，“之骨”指该望月的骨。SU-000662-P0015揭开所见“金炎矿脉”实为骨的认知；SU-000705-P0017、SU-000706-P0021和SU-000707-P0009又区分骨内金炎矿与吸尽矿物后仍坚硬的余骨，不能把矿物一概说成岁月附着。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "novel_sense",
+          "before": "沉睡望月体内的巨大真骨。王林与仙卫成功把它抽成两半，为逃命又抛还一半，最终只带走半截；天逆吸尽其中金属性后，余骨被投向巨门并由巨手从头到尾捏碎。",
+          "after": "王林在云霞星/望月体内发现的巨骨，早先被当作金炎矿脉。SU-000697先见几乎砍断的深裂缝及嵌入、同化的山石，SU-000698取骨前已按向两边断裂处；王林与仙卫随后各抽出半截，并非抽取动作才把完好骨头分成两半。为逃命，仙卫扔还自己所持半截，望月吞回；王林最终带走另一半。天逆吸尽其内金炎矿以成全金属性，残余山石般的骨仍坚硬，后被抛向巨门、由巨手从头到尾捏碎。SU-000817再见体内重凝半截，续接当年被迫放弃的那半，不是把毁掉的随身半截复活。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "search_scope",
+          "before": "中文校勘本完整表层证据锚：‘望月之骨’：审阅样本定位为SU-000662-P0015、SU-000699-P0009、SU-000698#heading；‘望月骨’：审阅样本定位为SU-000699-P0028、SU-000703-P0037、SU-000818-P0066。",
+          "after": "本次实读SU-000662-P0013—P0018，SU-000697-P0020—P0059，SU-000698-P0048—P0055，SU-000699-P0028—P0042，SU-000700-P0044—P0066，SU-000702-P0054—P0058，SU-000705-P0014—P0019，SU-000706-P0018—P0025，SU-000707-P0007—P0013，SU-000817-P0001—P0006。连读所需经历，不声称已重读全部望月章节。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "uncertainty_confidence",
+          "before": "抽取两半、还回一半、天逆吸收金属性及余骨毁损均有连续明文；未实现的原炼器设想不改变实际结局。",
+          "after": "抽出两半、抛还一半、带走半截、吸尽其内矿物、余骨毁损及回访另半的对象边界清楚。SU-000697称裂缝“几乎”砍断、SU-000698已称两边断裂，不能单凭本次范围确定完全分断的精确瞬间或全部成因；金炎矿生成的完整生理机制亦不臆补。旧炼器设想不覆盖后来的实际毁损。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "upstream_or_no_source",
+          "before": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本项只以critical证据限定“望月之骨”的本书构形、指称和生态；构件可能各有普通或传统义，但当前不虚构整词古代源流，不声称作者首创，也不声称中文外部材料已经穷尽。"
+          },
+          "after": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本书“望月”生物称名以“之”连接其骨，指称与材料性质须由该物实际经历解释；“望月”字面月亮意象不能代替物种义，亦无证把整词归入古代遗骨法器传统。本次未新增完整词形的外部中文源流证据，不以内部物性判断充作源流穷尽。"
+          },
+          "change_kind": "literary"
+        }
+      ],
+      "unchanged_fields": [
+        "alignment_issue_ids",
+        "item_id",
+        "morphology"
+      ],
+      "retained_judgment": "保留已由旧生产稿补齐的抽取、还回、吸收及毁损总体结局，以及望月领属＋骨的语法。",
+      "new_judgment": "去掉矿物只是岁月附着的误因；抽成改为各抽出预先已断裂的两侧；明确矿尽不等于骨在吸收时消失；重凝半截不跨接为毁骨复原。",
+      "n1_reasoning": "名称表明生物领属，小说通过矿脉外观—真骨识别—矿物析出—余骨毁损逐步展开材料义。研究记录必须同时保存这几层，不以最终失矿否认先前金炎矿存在，也不把初见矿脉当成与骨毫无关系的错词。",
+      "old_review_disposition": "20260831要求追踪末端处置，旧生产稿已有回应；20260919反审新指出物质成因和抽断因果的错误。本次核读705—707后保留末端明确结局，又核697—698限定断裂时点；817只接被放弃半截。",
+      "remaining_uncertainty": "具体矿物形成机制及彻底断开的瞬间仍不足以定论，已在新记录中明示，不再用泛泛“用途不明”遮蔽实际结局。",
+      "actual_reading": {
+        "read_windows": [
+          {
+            "source_unit_id": "SU-000662",
+            "first_ordinal": 13,
+            "last_ordinal": 18
+          },
+          {
+            "source_unit_id": "SU-000697",
+            "first_ordinal": 20,
+            "last_ordinal": 59
+          },
+          {
+            "source_unit_id": "SU-000698",
+            "first_ordinal": 48,
+            "last_ordinal": 55
+          },
+          {
+            "source_unit_id": "SU-000699",
+            "first_ordinal": 28,
+            "last_ordinal": 42
+          },
+          {
+            "source_unit_id": "SU-000700",
+            "first_ordinal": 44,
+            "last_ordinal": 66
+          },
+          {
+            "source_unit_id": "SU-000702",
+            "first_ordinal": 54,
+            "last_ordinal": 58
+          },
+          {
+            "source_unit_id": "SU-000705",
+            "first_ordinal": 14,
+            "last_ordinal": 19
+          },
+          {
+            "source_unit_id": "SU-000706",
+            "first_ordinal": 18,
+            "last_ordinal": 25
+          },
+          {
+            "source_unit_id": "SU-000707",
+            "first_ordinal": 7,
+            "last_ordinal": 13
+          },
+          {
+            "source_unit_id": "SU-000817",
+            "first_ordinal": 1,
+            "last_ordinal": 6
+          }
+        ],
+        "paragraph_count": 124,
+        "character_count": 6514,
+        "paragraph_locks": [
+          {
+            "paragraph_id": "SU-000662-P0013",
+            "critical_sha256": "1E4B8DABDF0A1FA95582187558F812053A1EA8F57CC0FF7B28949D8BDD9EA7F3"
+          },
+          {
+            "paragraph_id": "SU-000662-P0014",
+            "critical_sha256": "D65AED8E6CB51E57AACA016B53BDC9766F141EAFC393AB2910D3674698D98C39"
+          },
+          {
+            "paragraph_id": "SU-000662-P0015",
+            "critical_sha256": "38DCA7977AC98ACCE6A20874A407E094CE688FD60C92A87B8451FB8694A60284"
+          },
+          {
+            "paragraph_id": "SU-000662-P0016",
+            "critical_sha256": "A6E6F7CB231C53B2122D260CF35C3CC1F78A19C5204722A807A242710D01D4BD"
+          },
+          {
+            "paragraph_id": "SU-000662-P0017",
+            "critical_sha256": "AED85976B6848B7FFAC1AC71C603C992D8D3760AE52A8C68178EAD0FE7DD045B"
+          },
+          {
+            "paragraph_id": "SU-000662-P0018",
+            "critical_sha256": "3C6AAEAB8789201A59F919826EBE7E3B058464A89D034AC12B594966329EEDD3"
+          },
+          {
+            "paragraph_id": "SU-000697-P0020",
+            "critical_sha256": "9F75A3127A8A60B0E6EBC48BD38DF8EDEB2E5D9A76975EB1299FBA0B5B41001C"
+          },
+          {
+            "paragraph_id": "SU-000697-P0021",
+            "critical_sha256": "249CEB4BD339E2CD23ADC5A166C3496B36F6124F6F0C6EFBD20E1AB9E084C3F2"
+          },
+          {
+            "paragraph_id": "SU-000697-P0022",
+            "critical_sha256": "9D499BEA5D9C7D293F4D4643009465798AEC03CAD896286D4B40E6CD44A03237"
+          },
+          {
+            "paragraph_id": "SU-000697-P0023",
+            "critical_sha256": "63726D4478AD56432FD2303C30EFB00B6F89E2E6AB6D02AAF442DA7354B112A2"
+          },
+          {
+            "paragraph_id": "SU-000697-P0024",
+            "critical_sha256": "BFEF9BE09D3E3586FAB8B7C755A84DED0C566D66EE0738028CE13D6C593B2ECA"
+          },
+          {
+            "paragraph_id": "SU-000697-P0025",
+            "critical_sha256": "77B55AE88E106E440C3DB65258EA8EEF65C6C4379CB07C0DB83C2FBF21D60672"
+          },
+          {
+            "paragraph_id": "SU-000697-P0026",
+            "critical_sha256": "548AF49BAA1822E98FD8939657CF48819E2FE2DE878AF0E46B4FE7091F000600"
+          },
+          {
+            "paragraph_id": "SU-000697-P0027",
+            "critical_sha256": "1902108D7D76C693B118834524E5C2444E9C0717CA658E82F5163A8B3F20A778"
+          },
+          {
+            "paragraph_id": "SU-000697-P0028",
+            "critical_sha256": "9BA60F18D92AA00F652E026486D445126E5C247B650CC6C6C7FF7529E79B1EBA"
+          },
+          {
+            "paragraph_id": "SU-000697-P0029",
+            "critical_sha256": "19F91430E2920BFBB49C607FA0CCF4141DB5B48C1C0275A33F10036B240A14FA"
+          },
+          {
+            "paragraph_id": "SU-000697-P0030",
+            "critical_sha256": "FF658F18ACD9FA3B983899B8B9184AB9C712C58F2CFD1AA8180EF273AA58E587"
+          },
+          {
+            "paragraph_id": "SU-000697-P0031",
+            "critical_sha256": "ABFB9B6D4E87E01D755C1548CFA18FA1CFFFAA20C801C6D58B9E94DA6E4A21D7"
+          },
+          {
+            "paragraph_id": "SU-000697-P0032",
+            "critical_sha256": "5960759F8047008CF77C56CC8D9CA8CAA44CEE316B5DC7EA624CFD4B11D67501"
+          },
+          {
+            "paragraph_id": "SU-000697-P0033",
+            "critical_sha256": "8F82F2C9349C5F9E54A8A6BB552D3893EA62E447A04B3807AC3315BBC73F29A8"
+          },
+          {
+            "paragraph_id": "SU-000697-P0034",
+            "critical_sha256": "1C6727C28801AE4BD3195F35E941F3A28C3B5F038FD73025B1E6A9297323809D"
+          },
+          {
+            "paragraph_id": "SU-000697-P0035",
+            "critical_sha256": "B199B9739A718C1786434E2E358EAFAF6283C6C70004F59F62B85CB4A377ADE8"
+          },
+          {
+            "paragraph_id": "SU-000697-P0036",
+            "critical_sha256": "3D84BF85427632F6B57A3172F70113025E1F692B021B9E6A13AB5CF0F7C39BBA"
+          },
+          {
+            "paragraph_id": "SU-000697-P0037",
+            "critical_sha256": "53400B26345A553A5D2273FCBC07876BC42866D66D4980034F5955230FCE7BB9"
+          },
+          {
+            "paragraph_id": "SU-000697-P0038",
+            "critical_sha256": "E88DECCF157DA9C52746B8DBCA11F400F169E83863B8DBE58D778CBC0EFD0300"
+          },
+          {
+            "paragraph_id": "SU-000697-P0039",
+            "critical_sha256": "59B93A3F71E58C3661A3BBDF3FBF95AD4FAEB4198B6A070AC5E9245578F946B3"
+          },
+          {
+            "paragraph_id": "SU-000697-P0040",
+            "critical_sha256": "3D34CB085533B860EF8CA500E2510F3FA851CECD0C0EF34AF85B145E2D70FE9A"
+          },
+          {
+            "paragraph_id": "SU-000697-P0041",
+            "critical_sha256": "EB76CFE40BE81732BF81B9AAE0D05C7BDA1E9BAEB8A25D149E61B265CA684F36"
+          },
+          {
+            "paragraph_id": "SU-000697-P0042",
+            "critical_sha256": "040CAA2DB10EE9C2D8125AD18FF38A8EB1B766B2CBF7D62A1D6A8C16A99FE9A4"
+          },
+          {
+            "paragraph_id": "SU-000697-P0043",
+            "critical_sha256": "429FCCEABB51B8490EF6EAF364F89EA8306BF99C5D5E750D54D7056FACD5D858"
+          },
+          {
+            "paragraph_id": "SU-000697-P0044",
+            "critical_sha256": "E0A67E1EAD8D1653F0F5DB0104505D858C77561AE73724C78EE7D549B952846F"
+          },
+          {
+            "paragraph_id": "SU-000697-P0045",
+            "critical_sha256": "0EE1E1BC84F7E6BFF38F7158EFB1E1638BC6712EC6381228B0742CDA66E50DC2"
+          },
+          {
+            "paragraph_id": "SU-000697-P0046",
+            "critical_sha256": "2A8DBC36FC50C4B0A60645686C035A595317963904773374947C4C8743EB3C75"
+          },
+          {
+            "paragraph_id": "SU-000697-P0047",
+            "critical_sha256": "7A34218B88004C6C5D6746725B86401A0F7B6F4D7B82D433A73B30F209090459"
+          },
+          {
+            "paragraph_id": "SU-000697-P0048",
+            "critical_sha256": "6069A18A2316C7698164F4965BFEFDFBC99E8E19FB3EE136E9D22450D6686972"
+          },
+          {
+            "paragraph_id": "SU-000697-P0049",
+            "critical_sha256": "65C762DF622CBAD47590961E54DED2D18966D978CAF02E486E68CB51E561753F"
+          },
+          {
+            "paragraph_id": "SU-000697-P0050",
+            "critical_sha256": "D83BD72E5ACED97C9F643CDFC02923E4268BB22487C2E0BEE05D8D0DD003B605"
+          },
+          {
+            "paragraph_id": "SU-000697-P0051",
+            "critical_sha256": "2077149A35146558D5EBF9C29DAAEDBF7417B6A95F3A18766EB00ABF7497357B"
+          },
+          {
+            "paragraph_id": "SU-000697-P0052",
+            "critical_sha256": "E1F70241987CED44DBAFFF0733EBBAFE8BAF3D3C5540D93BF2E8E46475FE6BDA"
+          },
+          {
+            "paragraph_id": "SU-000697-P0053",
+            "critical_sha256": "8A1B45634AE90071FBEB681FFAA9CFE8CCD682F9DA0BA8613B49EA2D9D7B5B19"
+          },
+          {
+            "paragraph_id": "SU-000697-P0054",
+            "critical_sha256": "6BC82C42B455418BC1D7A8EE40860974C776E0448E327ED3C970E1C42DCE39A5"
+          },
+          {
+            "paragraph_id": "SU-000697-P0055",
+            "critical_sha256": "A369923C3145404D0959D805ED639AC38F2E034DD0B4F7796ACFFFA2E09F0C78"
+          },
+          {
+            "paragraph_id": "SU-000697-P0056",
+            "critical_sha256": "FC724AAA396CD93D91E46D6FC125CEB49FE4FDE9D5C1E5E39DDC80F7AEA0B74B"
+          },
+          {
+            "paragraph_id": "SU-000697-P0057",
+            "critical_sha256": "A8F4DE91054C6C40C9FDC33F60B00E37295ABAF9257E4015261EF470EF2D8123"
+          },
+          {
+            "paragraph_id": "SU-000697-P0058",
+            "critical_sha256": "1E5F7DF9FA6816F70C364AFD48BF426586039D965E195A930008B7877596E8CA"
+          },
+          {
+            "paragraph_id": "SU-000697-P0059",
+            "critical_sha256": "9C5B74635404FA8F0040B68516CE69741FFC3A619878C0CD71F7FDFF9CDF8047"
+          },
+          {
+            "paragraph_id": "SU-000698-P0048",
+            "critical_sha256": "2B45253E8C38832581E57E1A00B5BBFAC313AC6FACD0AFF763BB23873C972630"
+          },
+          {
+            "paragraph_id": "SU-000698-P0049",
+            "critical_sha256": "F5B32218BBA869C47F68B9959582DC5ED5AE04B852EE94F1809C8A2FAF3D7D63"
+          },
+          {
+            "paragraph_id": "SU-000698-P0050",
+            "critical_sha256": "134C4C71DB0F566CCB9A57DA7CEDD82A4A639A137DF39F21C5DAE9D4B9EF7CC0"
+          },
+          {
+            "paragraph_id": "SU-000698-P0051",
+            "critical_sha256": "4C4A7B3F70107A0B284C86D7A98B7194C35A61FC4BD0F7A82431CA35DBDE4B9E"
+          },
+          {
+            "paragraph_id": "SU-000698-P0052",
+            "critical_sha256": "02AE722657915AA8BBB3A264836BA07E59BC10751AB1B28528DE8DBEEACBE109"
+          },
+          {
+            "paragraph_id": "SU-000698-P0053",
+            "critical_sha256": "7290F19258A53F7D52D48E8AAC415763BCBAC6AA69F461C552A845CCD3E1C36B"
+          },
+          {
+            "paragraph_id": "SU-000698-P0054",
+            "critical_sha256": "4A63790FD4091C619F92C55D9D37D8D49063E16C4B1820EAB6C443C48EE469B7"
+          },
+          {
+            "paragraph_id": "SU-000698-P0055",
+            "critical_sha256": "3AFCC803690FAF4C9E1D0A88538960F8A98F4F8F97308857DBF79D4B3BAD09A0"
+          },
+          {
+            "paragraph_id": "SU-000699-P0028",
+            "critical_sha256": "E7B1C0B617CA94BFC1B5CA480224800EFE9123C77DED053FB01A12A46BC3BD7C"
+          },
+          {
+            "paragraph_id": "SU-000699-P0029",
+            "critical_sha256": "47E017918CC4F6A58906C95091D099EA229D98EB09EC6A7A4E7E97D9DB4B1590"
+          },
+          {
+            "paragraph_id": "SU-000699-P0030",
+            "critical_sha256": "582E1770523F38D316DB4A5DB4175A97B51C38D867007C6568E0842F2EF80BEA"
+          },
+          {
+            "paragraph_id": "SU-000699-P0031",
+            "critical_sha256": "A1267616AE1C318C1A90B74AB22A066413D97352941254BB3665206BF8BB8F2B"
+          },
+          {
+            "paragraph_id": "SU-000699-P0032",
+            "critical_sha256": "A524AACA24CEAE7DE910FDF5E64C2B069B642E0130762B2996BD1E84CF10E8E0"
+          },
+          {
+            "paragraph_id": "SU-000699-P0033",
+            "critical_sha256": "7E63FA6B6F238FE980F7E141DB3452D629921FA287A22E4236B2228CCDA537B7"
+          },
+          {
+            "paragraph_id": "SU-000699-P0034",
+            "critical_sha256": "151EF4D94B3A592E86D4D4917115DC23F5751530F9663508AAC54EE3B209F208"
+          },
+          {
+            "paragraph_id": "SU-000699-P0035",
+            "critical_sha256": "5798B2543A8281D82538DC21CFA6A7B7A2B25935C9B9DC8E44F30B6B9A0CF867"
+          },
+          {
+            "paragraph_id": "SU-000699-P0036",
+            "critical_sha256": "E67E6A155B046A4E31318F3B28E879099DC9B62C81E3B002643FB01E0CAB5140"
+          },
+          {
+            "paragraph_id": "SU-000699-P0037",
+            "critical_sha256": "6A8B56118F4B4D229F5A5BE1B00B7F85E9D6DD4376A4EBD6F0725766B1266D23"
+          },
+          {
+            "paragraph_id": "SU-000699-P0038",
+            "critical_sha256": "E038087BF1B1D27637DF1A2667873F80912754F47EFFB44A3AFB50D6298917B8"
+          },
+          {
+            "paragraph_id": "SU-000699-P0039",
+            "critical_sha256": "97FBFCBEB70F918E5B9ABC13EDD6AB965156E41E536C647239F8F5A0DD3F9B1B"
+          },
+          {
+            "paragraph_id": "SU-000699-P0040",
+            "critical_sha256": "833B102B48C1D7BEF069DE9AE720C40C3E95EA3D3A254F5B46D003076AF1BA63"
+          },
+          {
+            "paragraph_id": "SU-000699-P0041",
+            "critical_sha256": "BD54BC3E3E27763420975153A91B8E59AE0E0033F64299BC59C1A7CE6E509212"
+          },
+          {
+            "paragraph_id": "SU-000699-P0042",
+            "critical_sha256": "95743D85A7E95C173BC72B561FAC68FC531424FBE81F6070D34E9B34E05843B3"
+          },
+          {
+            "paragraph_id": "SU-000700-P0044",
+            "critical_sha256": "FF23FAC59BFB3AD352D99EB851AB83C1F8666AE0E772FE8386081E1759F0D013"
+          },
+          {
+            "paragraph_id": "SU-000700-P0045",
+            "critical_sha256": "6DF0352CF86C06766D2D3EFD9D0D8C8B7BFE5A4D951F2B4ECB23D1959535C7B1"
+          },
+          {
+            "paragraph_id": "SU-000700-P0046",
+            "critical_sha256": "9418FA4F42141C6BC1064055905A49D69A643E81A3CCEA50D358E3B9DA9942B9"
+          },
+          {
+            "paragraph_id": "SU-000700-P0047",
+            "critical_sha256": "DE35F9E90B0D738FB0AEFFFDC86F32D023BFAA2F61322F487BDE596485A5D14F"
+          },
+          {
+            "paragraph_id": "SU-000700-P0048",
+            "critical_sha256": "331E4D4528845A35BF4479B0FC3251FA7F488DB3AF34D2133F42829FFAD0DDC6"
+          },
+          {
+            "paragraph_id": "SU-000700-P0049",
+            "critical_sha256": "2289D6F28EB177FB164DC73923D6E8C3412D235E293729F9E9579D7D2DD0BCF6"
+          },
+          {
+            "paragraph_id": "SU-000700-P0050",
+            "critical_sha256": "B3095C550C0918D550C867296F5F1C90305B19F53EB33702E10F0AB9334FCF0F"
+          },
+          {
+            "paragraph_id": "SU-000700-P0051",
+            "critical_sha256": "F251D6522B7EB4593549159D15A314C9C0667751805A434B624080FD764AED8A"
+          },
+          {
+            "paragraph_id": "SU-000700-P0052",
+            "critical_sha256": "0957E3FFF9591A9315694EB1D4909F85A92E1DB09BA9025B9C78F5E0AAFCBD98"
+          },
+          {
+            "paragraph_id": "SU-000700-P0053",
+            "critical_sha256": "BEA1D35B6FE88F27DF26E36EC70CD6F075CE8D929608BF27C0B57129A6255C35"
+          },
+          {
+            "paragraph_id": "SU-000700-P0054",
+            "critical_sha256": "BDFEE8C3C31795F08480D743DCE426512DA4CCBD2816493AEAE18A06A1D004B8"
+          },
+          {
+            "paragraph_id": "SU-000700-P0055",
+            "critical_sha256": "2F4AE221AA75B023EC106FD3724B5C50041CE4ADD3FE75585CADB5499E8B76E7"
+          },
+          {
+            "paragraph_id": "SU-000700-P0056",
+            "critical_sha256": "1C957A8BB837D1969B9F34BE533555E025653FD5047A1EE0DEB481CF75DAAEC7"
+          },
+          {
+            "paragraph_id": "SU-000700-P0057",
+            "critical_sha256": "B0D998D3E3A997D5CA6A3DFA8B7262BA70496D65C6C8EFC76BC38D75944784B5"
+          },
+          {
+            "paragraph_id": "SU-000700-P0058",
+            "critical_sha256": "280909DF2F57D6AF7CF219DA768F27626EB54D864C25EDE1B9A6D6D3D5AADA95"
+          },
+          {
+            "paragraph_id": "SU-000700-P0059",
+            "critical_sha256": "7DCC37AA17364B2BD5F2148615D043F674BA76C78C2943EACE5238E3541DF238"
+          },
+          {
+            "paragraph_id": "SU-000700-P0060",
+            "critical_sha256": "1191BD2DB86ACB75BC6805F612C4E91272188E9F8FAEDBA12E48411964BFC153"
+          },
+          {
+            "paragraph_id": "SU-000700-P0061",
+            "critical_sha256": "8CEF0A913B11607D23CFA6CDF4A7808E75E303CA6AE65882C20F9504179E4749"
+          },
+          {
+            "paragraph_id": "SU-000700-P0062",
+            "critical_sha256": "A42BDA4EE4AC8E22D96E8B5184B148C03CA8B63EB594F637D8288D00687AFB5F"
+          },
+          {
+            "paragraph_id": "SU-000700-P0063",
+            "critical_sha256": "7D807B66146EF44B0017623FFCEF9BA84EA933F3B3226BAB64CF8394C3EE176B"
+          },
+          {
+            "paragraph_id": "SU-000700-P0064",
+            "critical_sha256": "5E58D256FF15B220E7A58E2803D837B67D8C98B3696BDF84F466F2666D1165A4"
+          },
+          {
+            "paragraph_id": "SU-000700-P0065",
+            "critical_sha256": "60453B04D1D846E442720CC51D2EE079312E205C3D5ADE31DB562053D918A471"
+          },
+          {
+            "paragraph_id": "SU-000700-P0066",
+            "critical_sha256": "F35663D2DC33DDF09BEE1E7F4E274D732CFFD89B34CA33289B5490EDE7802205"
+          },
+          {
+            "paragraph_id": "SU-000702-P0054",
+            "critical_sha256": "45F8A608CF8EFCC2ABED2CC5A55DCB13E142C19936A1B297608ECF03A76DC5E7"
+          },
+          {
+            "paragraph_id": "SU-000702-P0055",
+            "critical_sha256": "A5477091D82FFF712614D6D304E8FFF00F3DE2C63864F2EB3B4C2801EA1830A3"
+          },
+          {
+            "paragraph_id": "SU-000702-P0056",
+            "critical_sha256": "3A711150B761D632ADF70C43AD654D19C2328554448D993A6A6D4935F405A1EB"
+          },
+          {
+            "paragraph_id": "SU-000702-P0057",
+            "critical_sha256": "564FEB50B10D72CA06D13585CC8DBC78ADB9E0B97F88A0A85226C69FAD77D115"
+          },
+          {
+            "paragraph_id": "SU-000702-P0058",
+            "critical_sha256": "2FDB879221662DAB29D1D15886E2DE2DC61104E8877EF090639B2D178C7E5091"
+          },
+          {
+            "paragraph_id": "SU-000705-P0014",
+            "critical_sha256": "F721B97DF86707D3C7FE67F13A22E422E48CC729F4DB85E0A6087CD04C52B2E5"
+          },
+          {
+            "paragraph_id": "SU-000705-P0015",
+            "critical_sha256": "1025A0BBFFD12773511BBEC95B6363D47FC006B93CCF3383F441C8833FEDB1F8"
+          },
+          {
+            "paragraph_id": "SU-000705-P0016",
+            "critical_sha256": "6859AC11493C2387CC9498F0B3D79084F6067D5DD014E9E8DE3F97421AAF3645"
+          },
+          {
+            "paragraph_id": "SU-000705-P0017",
+            "critical_sha256": "0EFFE1F31315EF0B6306FD956C8DB5505C64CBF89FEED27B10335E2CD5B4862D"
+          },
+          {
+            "paragraph_id": "SU-000705-P0018",
+            "critical_sha256": "B14B9650A8473386B7AE5D109C209F5D109697D8E4975F375B991C38D95EC69A"
+          },
+          {
+            "paragraph_id": "SU-000705-P0019",
+            "critical_sha256": "93C6C6E690C93E30E69589FC8849A572C1A807A3CC1161D7212A49DA947E4455"
+          },
+          {
+            "paragraph_id": "SU-000706-P0018",
+            "critical_sha256": "1FECF88BAAAA26AC4488A5A9A68CF021B4F7B8999B2E63DBDB543B4BE55D53A7"
+          },
+          {
+            "paragraph_id": "SU-000706-P0019",
+            "critical_sha256": "33E144DF65A46D52FB9C5D77FFF958C2D732435F502D620AE481CED3C26BF925"
+          },
+          {
+            "paragraph_id": "SU-000706-P0020",
+            "critical_sha256": "085AFE17F3E564D66410419DC37DCB88DEF96ED19BCDFC812050201B87E2F50D"
+          },
+          {
+            "paragraph_id": "SU-000706-P0021",
+            "critical_sha256": "497721BD04C4DB3756CB06DD3AABA170C4BDB4270D1257E1E80B7CFFA04EEB86"
+          },
+          {
+            "paragraph_id": "SU-000706-P0022",
+            "critical_sha256": "314342EFDCED048EB6AC295321DEE8BD8068C9219F6F3A10F51512F47F14C465"
+          },
+          {
+            "paragraph_id": "SU-000706-P0023",
+            "critical_sha256": "74222017ADFF7DE7EFEB10CE42B573D3A855D4596F9F9DFF34750F599A21553A"
+          },
+          {
+            "paragraph_id": "SU-000706-P0024",
+            "critical_sha256": "20451A53D92573D020F73A880B38314969E92AF0FC2893B782789D811F8925D5"
+          },
+          {
+            "paragraph_id": "SU-000706-P0025",
+            "critical_sha256": "7571C6B56FB4C2974321E65EBDA470F98F3821F82AC971DBB55CA3468651AB31"
+          },
+          {
+            "paragraph_id": "SU-000707-P0007",
+            "critical_sha256": "B8DF787D3F6C3C4E0750EDBB265D68BEF05C3FA0EA072472FFF5BC923B23EB7B"
+          },
+          {
+            "paragraph_id": "SU-000707-P0008",
+            "critical_sha256": "E5FE0206B6984A4431DFCB9511D5810E8E82BAF5DDB6182EE9999C14290C9A88"
+          },
+          {
+            "paragraph_id": "SU-000707-P0009",
+            "critical_sha256": "2D7047B9D36748F398383C28621DB025485156BC9CC744104B55FBABA86FA0BC"
+          },
+          {
+            "paragraph_id": "SU-000707-P0010",
+            "critical_sha256": "69B96C2167C9DCDCFB3682FFC635EE609E61314C3EF15BF92F554C03E22599D1"
+          },
+          {
+            "paragraph_id": "SU-000707-P0011",
+            "critical_sha256": "298A34C893D7D714F906F874B3D8B5192A20CA79F6608B104A8B6C87CAF9333B"
+          },
+          {
+            "paragraph_id": "SU-000707-P0012",
+            "critical_sha256": "420B1BA2F9727708AAF94507C14C5E2AF9B4CF63E7E0FCD7D6F85AD381A1D264"
+          },
+          {
+            "paragraph_id": "SU-000707-P0013",
+            "critical_sha256": "9C57D669D2314DD334A447DD283F271A62A164391AD7A851EB1CCCBB52BEAA2B"
+          },
+          {
+            "paragraph_id": "SU-000817-P0001",
+            "critical_sha256": "0A4C7ABC028FA8823ADEEC2E8F1EEA2654F659A1EAEB3BD3FAF5D0AAF280EB97"
+          },
+          {
+            "paragraph_id": "SU-000817-P0002",
+            "critical_sha256": "BFA4529891E867E8EF74ACAE8CF6F1C519CCF5C263AD1F1BAADB7CB20964F3B4"
+          },
+          {
+            "paragraph_id": "SU-000817-P0003",
+            "critical_sha256": "783AD0A7BB55CA36A87CF0D0C81D18421388BE8BFEC0AAEAA7AB8841EDF7238D"
+          },
+          {
+            "paragraph_id": "SU-000817-P0004",
+            "critical_sha256": "B1FD8A3FF27F6E4D5AC6E2BD9DFCF35678DFADB576CE5DA96F326C952132F19C"
+          },
+          {
+            "paragraph_id": "SU-000817-P0005",
+            "critical_sha256": "4A70D2096729EE6C4F66CD08FEAC4E14909DCA998588E83A071602C17F77049D"
+          },
+          {
+            "paragraph_id": "SU-000817-P0006",
+            "critical_sha256": "C62907778D46D9BD5E71495BACDDC784CBAFBE90F9A61BD4D346871F5D9C5465"
+          }
+        ]
+      },
+      "evidence_anchors": [
+        {
+          "paragraph_id": "SU-000662-P0015",
+          "zh_critical": "　　“这不是矿脉，而是真正的骨头，但却并非是什么凶兽，而是……这望月之骨！”王林心中升起一股寒意。",
+          "critical_sha256": "38DCA7977AC98ACCE6A20874A407E094CE688FD60C92A87B8451FB8694A60284"
+        },
+        {
+          "paragraph_id": "SU-000697-P0028",
+          "zh_critical": "　　这裂缝很深，几乎快要把这望月之骨砍断，王林清晰的记得，当年这整条望月之骨上，绝对没有这裂缝存在。",
+          "critical_sha256": "9BA60F18D92AA00F652E026486D445126E5C247B650CC6C6C7FF7529E79B1EBA"
+        },
+        {
+          "paragraph_id": "SU-000697-P0034",
+          "zh_critical": "　　在这裂缝深处，卡着一个巨大的山石！",
+          "critical_sha256": "1C6727C28801AE4BD3195F35E941F3A28C3B5F038FD73025B1E6A9297323809D"
+        },
+        {
+          "paragraph_id": "SU-000697-P0037",
+          "zh_critical": "　　盯着那已然被望月之骨形成的金炎矿脉同化的巨大山石，王林眼中的精芒消散，取而代之的，则是奇异之光。",
+          "critical_sha256": "53400B26345A553A5D2273FCBC07876BC42866D66D4980034F5955230FCE7BB9"
+        },
+        {
+          "paragraph_id": "SU-000697-P0044",
+          "zh_critical": "　　边缘位置，已然与望月之骨同化，分不清彼此，更可以看到一些金火石，已然长在了那山石之内。",
+          "critical_sha256": "E0A67E1EAD8D1653F0F5DB0104505D858C77561AE73724C78EE7D549B952846F"
+        },
+        {
+          "paragraph_id": "SU-000698-P0054",
+          "zh_critical": "　　王林目光一闪，毫不犹豫的迅速伸开双臂，虚空按向了两边断裂的望月之骨，仿若把它们以自己的身子连接在了一起。",
+          "critical_sha256": "4A63790FD4091C619F92C55D9D37D8D49063E16C4B1820EAB6C443C48EE469B7"
+        },
+        {
+          "paragraph_id": "SU-000699-P0035",
+          "zh_critical": "　　大地轰隆间，王林一冲而出，在他冲出地面的一瞬间，王林眼中疯狂之色更浓，狠狠地一拽之下，立刻把半截望月骨，生生的从地底抽了出来。",
+          "critical_sha256": "5798B2543A8281D82538DC21CFA6A7B7A2B25935C9B9DC8E44F30B6B9A0CF867"
+        },
+        {
+          "paragraph_id": "SU-000699-P0040",
+          "zh_critical": "　　就在这时，地面再次轰隆隆的响动，仙卫冲出，其身后同样有半截望月骨，被仙卫抓住，紧跟王林。",
+          "critical_sha256": "833B102B48C1D7BEF069DE9AE720C40C3E95EA3D3A254F5B46D003076AF1BA63"
+        },
+        {
+          "paragraph_id": "SU-000700-P0049",
+          "zh_critical": "　　此刻，大地之上望月目光的迷惑刹那消散，古神之语再次回荡，王林全身寒冷，生死危机之下再也顾不得许多，他心念一动，仙卫傀儡立刻速度一缓，扛着的半截望月骨，立刻向下方抛去！",
+          "critical_sha256": "2289D6F28EB177FB164DC73923D6E8C3412D235E293729F9E9579D7D2DD0BCF6"
+        },
+        {
+          "paragraph_id": "SU-000700-P0053",
+          "zh_critical": "　　但它却下意识的，裂缝张大，一口便把这庞大的山脉吞下！",
+          "critical_sha256": "BEA1D35B6FE88F27DF26E36EC70CD6F075CE8D929608BF27C0B57129A6255C35"
+        },
+        {
+          "paragraph_id": "SU-000700-P0065",
+          "zh_critical": "　　借着望月迟疑的时间，王林心念一动下，仙卫傀儡立刻临身，在后面帮助王林一同扛起那半截望月之骨，迅速逃离，直奔星空而去。",
+          "critical_sha256": "60453B04D1D846E442720CC51D2EE079312E205C3D5ADE31DB562053D918A471"
+        },
+        {
+          "paragraph_id": "SU-000702-P0056",
+          "zh_critical": "　　但得到的东西却也是极多，元神脱困、半截望月骨、抽魂山石、山河图屏风、最后还有那皇冠！",
+          "critical_sha256": "3A711150B761D632ADF70C43AD654D19C2328554448D993A6A6D4935F405A1EB"
+        },
+        {
+          "paragraph_id": "SU-000705-P0017",
+          "zh_critical": "　　天逆珠子散发出阵阵晶光，在这晶光下，望月骨缓缓地轻颤，其内的金炎矿，慢慢的化作一道道金丝，被天逆珠子吸收。",
+          "critical_sha256": "0EFFE1F31315EF0B6306FD956C8DB5505C64CBF89FEED27B10335E2CD5B4862D"
+        },
+        {
+          "paragraph_id": "SU-000706-P0021",
+          "zh_critical": "　　三个月的时间，一晃而过，在这三个月中，并没有人来到这里，整条望月骨，此刻已经只剩下了山石，其内的金炎矿，全部消失。",
+          "critical_sha256": "497721BD04C4DB3756CB06DD3AABA170C4BDB4270D1257E1E80B7CFFA04EEB86"
+        },
+        {
+          "paragraph_id": "SU-000706-P0023",
+          "zh_critical": "　　在王林的目光中，天逆珠子的金属性，圆满！",
+          "critical_sha256": "74222017ADFF7DE7EFEB10CE42B573D3A855D4596F9F9DFF34750F599A21553A"
+        },
+        {
+          "paragraph_id": "SU-000707-P0009",
+          "zh_critical": "　　望月骨虽说没有了金炎矿，但其坚硬的程度，却是仍在，毕竟此物，是望月之骨！",
+          "critical_sha256": "2D7047B9D36748F398383C28621DB025485156BC9CC744104B55FBABA86FA0BC"
+        },
+        {
+          "paragraph_id": "SU-000707-P0012",
+          "zh_critical": "　　在王林倒吸口气，眼中露出惊骇的目光中，那手臂仿若随意的一捏，一股庞大的气息瞬间起伏，望月骨，在这一捏之下，从头到尾，全部崩溃！",
+          "critical_sha256": "420B1BA2F9727708AAF94507C14C5E2AF9B4CF63E7E0FCD7D6F85AD381A1D264"
+        },
+        {
+          "paragraph_id": "SU-000817-P0004",
+          "zh_critical": "　　没过多久，他便来到了深处，目光所望，只见半截望月骨，被重新的凝聚在了那里，当年王林本打算拿走全部，但最终却是不得不放弃半截。",
+          "critical_sha256": "B1FD8A3FF27F6E4D5AC6E2BD9DFCF35678DFADB576CE5DA96F326C952132F19C"
+        }
+      ]
+    },
+    {
+      "item_id": "NOM-003004",
+      "zh_form": "逆行者之珠",
+      "handling": "substantive-rework",
+      "proposal_status": "ready-for-independent-counter-review",
+      "source_lock": {
+        "item_id": "NOM-003004",
+        "package_path": "data/nomenclature/batches/M2-N1-0151.m2-repair-20260828.producer.json",
+        "package_sha256": "21542BFFC4374D9311BC614A09A61ABE0BFCFE41C450C2C2D6B9FC11818FD165",
+        "package_subject_sha256": "9C65AA6E93E622ACF5B7AEA2744142694EE1CA252258857B04B355FC76DAABC0",
+        "package_producer_task_id": "/root/m2_178_200_close_read",
+        "original_record_sha256": "21288B9C736C94246EC41EC2DA5D59D5D5C3FA339B0F81D431D6565587A224B1",
+        "original_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不与真正天逆珠合并，也不把十颗仿珠压成同一件；只有SU-001253的推算珠到SU-001267崩溃构成可追踪的单体片段。",
+          "item_id": "NOM-003004",
+          "item_subject_sha256": "86629224E08DFF243EBF619A2F07FD17D2628A35B5BB26DD6F56CEA97F22D550",
+          "morphology": "[逆行者（珠中所封力量的来源类别）]＋[之珠（人工祭炼的珠类器物）]",
+          "morphology_rationale": "“逆行者”限定各珠所封、所召的力量，“之珠”给出可复数器类；十颗并收和“其中一个”的语法排除天然唯一物读法。",
+          "novel_sense": "逆行者之珠是一类人工祭炼、仿造天逆珠而成的失败品；王林曾一次收走十颗，诸珠大小轻重相同，却可各封不同逆行者神通。SU-001253用于推算生机的只是在持有组中取用的一颗，至SU-001267崩溃的局部实例链可以确认，不能反推为整组唯一器物。",
+          "search_scope": "中文校勘本完整表层证据锚：‘逆行者之珠’：SU-001253-P0001。",
+          "uncertainty_confidence": "人工祭炼、仿天逆、十颗并存和失败品性质均为明文，类别判断可靠；推算珠在十颗中的个体序号及每颗对应哪位逆行者仍不可恢复。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "小说以人工祭炼、仿天逆、十颗并存及各封神通共同界定这一复数珠类；推算至崩溃只锁其中一颗的局部经历。"
+          }
+        }
+      },
+    "source_item_subject_sha256": "86629224E08DFF243EBF619A2F07FD17D2628A35B5BB26DD6F56CEA97F22D550",
+    "revised_record_sha256": "8A8A26A72DFEC7F9826079A52C632873ED22BD9803EF5D45CC629760A72618FB",
+    "revised_record": {
+        "alignment_issue_ids": [],
+        "counterexamples": "不与真天逆珠合并，不把十颗压成一件；SU-001215试珠与SU-001252消耗的珠没有编号或连续携持证据，不能无证同一。人工属性有玉简陈述，仿品及失败品是王林的识别与推论；制作者是否掌尊更仅是人物猜测，不得升级为已证事实。1252的当场崩溃与1267的回述不是两次不同崩溃。",
+        "item_id": "NOM-003004",
+        "item_subject_sha256": null,
+        "morphology": "[逆行者（珠中所封神通的施展者类别）]＋[之珠（珠类器物）]",
+        "morphology_rationale": "“之珠”给出珠类器物，“逆行者”关联所封、可被召出的神通，而非证明逆行者就是造珠者。玉简判断这些同重同大的石珠经人工祭炼，王林据与天逆的相似性判为仿品；十颗并收及后来“其中一颗”均排除天然唯一器物读法。",
+        "novel_sense": "可封印逆行者神通的一类石珠。SU-001183玉简称其并非天然而是人工祭炼；SU-001184王林比照真天逆后认作仿造天逆的珠子，又判断其为被弃的失败品，并收取各封神通的十颗。SU-001215他选取其中一个试验，借融合天运子战魂使其显出可调用神通的迹象。SU-001252危机前另从数颗中取一颗，融入七彩之芒，珠即崩为漩涡，被他吸入以召算天地之术；SU-001253承接正在推算生机，SU-001267-P0046则回述战前那次珠崩及所得生机，不是直到此章才崩溃。",
+        "search_scope": "本次实读SU-001183-P0015—P0024、SU-001184-P0001—P0010、SU-001215-P0037—P0047、SU-001252-P0050—P0060、SU-001253-P0001—P0007、SU-001267-P0042—P0050。将造物陈述、人物判断、收集数量、试用、耗用、跨场景承接与事后回顾分层校验。",
+        "uncertainty_confidence": "复数珠类、人工祭炼的文本陈述、仿品判断、十颗收取、单颗耗用及1252—1253—1267的时序可追踪。失败品保持王林在1184的判断层级；真实制作者、完整制造试验目的、各颗对应的逆行者、耗用珠原先的序号及它是否即1215试珠，均不由本次证据唯一恢复。",
+        "upstream_or_no_source": {
+          "disposition": "local-authorial-recombination",
+          "rationale": "完整名称来自本书叙事对珠类及所封逆行者神通的联系；人工祭炼、与天逆相似、十颗及其中一颗提供中文内部对象边界。逆行者的普通字面解释或传统珠类想象不能替代本书制造与调用关系。本次没有新的外部整词来源证据，不主张首创；失败品与制作者猜想保持人物认识层级。"
+        }
+      },
+      "field_changes": [
+        {
+          "field": "counterexamples",
+          "before": "不与真正天逆珠合并，也不把十颗仿珠压成同一件；只有SU-001253的推算珠到SU-001267崩溃构成可追踪的单体片段。",
+          "after": "不与真天逆珠合并，不把十颗压成一件；SU-001215试珠与SU-001252消耗的珠没有编号或连续携持证据，不能无证同一。人工属性有玉简陈述，仿品及失败品是王林的识别与推论；制作者是否掌尊更仅是人物猜测，不得升级为已证事实。1252的当场崩溃与1267的回述不是两次不同崩溃。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "item_subject_sha256",
+          "before": "86629224E08DFF243EBF619A2F07FD17D2628A35B5BB26DD6F56CEA97F22D550",
+          "after": null,
+          "change_kind": "binding-pending-not-literary"
+        },
+        {
+          "field": "morphology",
+          "before": "[逆行者（珠中所封力量的来源类别）]＋[之珠（人工祭炼的珠类器物）]",
+          "after": "[逆行者（珠中所封神通的施展者类别）]＋[之珠（珠类器物）]",
+          "change_kind": "literary"
+        },
+        {
+          "field": "morphology_rationale",
+          "before": "“逆行者”限定各珠所封、所召的力量，“之珠”给出可复数器类；十颗并收和“其中一个”的语法排除天然唯一物读法。",
+          "after": "“之珠”给出珠类器物，“逆行者”关联所封、可被召出的神通，而非证明逆行者就是造珠者。玉简判断这些同重同大的石珠经人工祭炼，王林据与天逆的相似性判为仿品；十颗并收及后来“其中一颗”均排除天然唯一器物读法。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "novel_sense",
+          "before": "逆行者之珠是一类人工祭炼、仿造天逆珠而成的失败品；王林曾一次收走十颗，诸珠大小轻重相同，却可各封不同逆行者神通。SU-001253用于推算生机的只是在持有组中取用的一颗，至SU-001267崩溃的局部实例链可以确认，不能反推为整组唯一器物。",
+          "after": "可封印逆行者神通的一类石珠。SU-001183玉简称其并非天然而是人工祭炼；SU-001184王林比照真天逆后认作仿造天逆的珠子，又判断其为被弃的失败品，并收取各封神通的十颗。SU-001215他选取其中一个试验，借融合天运子战魂使其显出可调用神通的迹象。SU-001252危机前另从数颗中取一颗，融入七彩之芒，珠即崩为漩涡，被他吸入以召算天地之术；SU-001253承接正在推算生机，SU-001267-P0046则回述战前那次珠崩及所得生机，不是直到此章才崩溃。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "search_scope",
+          "before": "中文校勘本完整表层证据锚：‘逆行者之珠’：SU-001253-P0001。",
+          "after": "本次实读SU-001183-P0015—P0024、SU-001184-P0001—P0010、SU-001215-P0037—P0047、SU-001252-P0050—P0060、SU-001253-P0001—P0007、SU-001267-P0042—P0050。将造物陈述、人物判断、收集数量、试用、耗用、跨场景承接与事后回顾分层校验。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "uncertainty_confidence",
+          "before": "人工祭炼、仿天逆、十颗并存和失败品性质均为明文，类别判断可靠；推算珠在十颗中的个体序号及每颗对应哪位逆行者仍不可恢复。",
+          "after": "复数珠类、人工祭炼的文本陈述、仿品判断、十颗收取、单颗耗用及1252—1253—1267的时序可追踪。失败品保持王林在1184的判断层级；真实制作者、完整制造试验目的、各颗对应的逆行者、耗用珠原先的序号及它是否即1215试珠，均不由本次证据唯一恢复。",
+          "change_kind": "literary"
+        },
+        {
+          "field": "upstream_or_no_source",
+          "before": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "小说以人工祭炼、仿天逆、十颗并存及各封神通共同界定这一复数珠类；推算至崩溃只锁其中一颗的局部经历。"
+          },
+          "after": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "完整名称来自本书叙事对珠类及所封逆行者神通的联系；人工祭炼、与天逆相似、十颗及其中一颗提供中文内部对象边界。逆行者的普通字面解释或传统珠类想象不能替代本书制造与调用关系。本次没有新的外部整词来源证据，不主张首创；失败品与制作者猜想保持人物认识层级。"
+          },
+          "change_kind": "literary"
+        }
+      ],
+      "unchanged_fields": [
+        "alignment_issue_ids",
+        "item_id"
+      ],
+      "retained_judgment": "保留当前生产稿已经纠正的人工、仿天逆、复数器类；不恢复20260831之前的天然唯一物假说。",
+      "new_judgment": "崩溃定位回SU-001252，SU-001253为紧接动作的场景切换，SU-001267为明确回顾；失败品降回王林判断层级；不把1215试珠自动并入1252耗用珠。",
+      "n1_reasoning": "之珠不是唯一性的语法标记；定语逆行者关联神通而非制造者。人工的报告、仿造的识别、失败的推断、制作者的猜测分别有不同认识来源，即使研究者倾向同一解释，也不能消除这些叙述差别。",
+      "old_review_disposition": "20260831已要求恢复人工复数及局部实例，旧生产稿已响应，但其1253到1267崩溃简写将回顾误读为实时结局。20260919反审抓住1252—1253承接及1267“在这一战前／曾”，本次据原段改写，并补入试珠与耗珠不可无证同一的边界。",
+      "remaining_uncertainty": "本条解决的是类别与时间链，不凭名称锁定制作人、每颗编号或全部逆行者来源。",
+      "actual_reading": {
+        "read_windows": [
+          {
+            "source_unit_id": "SU-001183",
+            "first_ordinal": 15,
+            "last_ordinal": 24
+          },
+          {
+            "source_unit_id": "SU-001184",
+            "first_ordinal": 1,
+            "last_ordinal": 10
+          },
+          {
+            "source_unit_id": "SU-001215",
+            "first_ordinal": 37,
+            "last_ordinal": 47
+          },
+          {
+            "source_unit_id": "SU-001252",
+            "first_ordinal": 50,
+            "last_ordinal": 60
+          },
+          {
+            "source_unit_id": "SU-001253",
+            "first_ordinal": 1,
+            "last_ordinal": 7
+          },
+          {
+            "source_unit_id": "SU-001267",
+            "first_ordinal": 42,
+            "last_ordinal": 50
+          }
+        ],
+        "paragraph_count": 58,
+        "character_count": 3674,
+        "paragraph_locks": [
+          {
+            "paragraph_id": "SU-001183-P0015",
+            "critical_sha256": "1DF3C989E02EE6175EB626784AF75011960144BE1706196760742BDDEC6EC1D6"
+          },
+          {
+            "paragraph_id": "SU-001183-P0016",
+            "critical_sha256": "7DBC34329CF65C302358C954FE9BC66F830FFF514042C6AF474A0619AEA7EE33"
+          },
+          {
+            "paragraph_id": "SU-001183-P0017",
+            "critical_sha256": "B50D60BACCF5EADDE5A0E2589F6D4E673C0491ECC1977C0CA4238A1AC65DBFE9"
+          },
+          {
+            "paragraph_id": "SU-001183-P0018",
+            "critical_sha256": "72B72E5CD99372580E9391930A2BF8B06299CF60EA21B013F983D1211F32E1E4"
+          },
+          {
+            "paragraph_id": "SU-001183-P0019",
+            "critical_sha256": "8E5C3BCD50311D514DA076825DDF58E597DF697709B0EEF563B1B96427F7BAE3"
+          },
+          {
+            "paragraph_id": "SU-001183-P0020",
+            "critical_sha256": "6C485D72B2C5F0E83923E71C5E216A6FDC5E26465C2D099AE3D2B6438CAB3C75"
+          },
+          {
+            "paragraph_id": "SU-001183-P0021",
+            "critical_sha256": "3C802A90E24A56A889A6662D6FFB088D8705985C1AFBF29FDD634E54E1C40793"
+          },
+          {
+            "paragraph_id": "SU-001183-P0022",
+            "critical_sha256": "5BE0C697B5CB5DB38BFFC9573C01397C6B3F04D5852F37E40439A919F9884DF5"
+          },
+          {
+            "paragraph_id": "SU-001183-P0023",
+            "critical_sha256": "500A3AD4390C15DBF6BD0596D87DBD1364D190B6300F9F4E126D6D01C0D4178B"
+          },
+          {
+            "paragraph_id": "SU-001183-P0024",
+            "critical_sha256": "280957604AEB97A1196CD75C7F5500F6DAD959DAA4989921FCE18229A7A6A682"
+          },
+          {
+            "paragraph_id": "SU-001184-P0001",
+            "critical_sha256": "CECFC28945C9325DFA4BA207BEEC25D8A1B27C7085A12BB5B2F86CA977EAB082"
+          },
+          {
+            "paragraph_id": "SU-001184-P0002",
+            "critical_sha256": "28590DC3BDC0EA775804574160E96ACD18D9CFAC4C0797C97387ECD299E912F1"
+          },
+          {
+            "paragraph_id": "SU-001184-P0003",
+            "critical_sha256": "42BDBBD867C35561D5AE95188E12F81A834E3232255528CD1F2799DB5BC11C67"
+          },
+          {
+            "paragraph_id": "SU-001184-P0004",
+            "critical_sha256": "DCBB1947FD1C06B7741E08CC4716E1F7DF54739C31714C62FB38F421A99400E0"
+          },
+          {
+            "paragraph_id": "SU-001184-P0005",
+            "critical_sha256": "C0316BE7B56B6063DC29A982C6D703887CAD68C6237F37BC9281B12EDFD68E93"
+          },
+          {
+            "paragraph_id": "SU-001184-P0006",
+            "critical_sha256": "7FFD1CFDC0FF6B38B58D1D79AAFDC32481F726DF11729C9D8C27A70EFBAFC27D"
+          },
+          {
+            "paragraph_id": "SU-001184-P0007",
+            "critical_sha256": "6C979CCAA48C692DCF357343E036ABCE0B3A288529D4B92CEECA809C603E849D"
+          },
+          {
+            "paragraph_id": "SU-001184-P0008",
+            "critical_sha256": "79A833AF4C2ED54A271A1784FAB631CE1A1A3CC8CDB1DF0FD8A418A812EE8278"
+          },
+          {
+            "paragraph_id": "SU-001184-P0009",
+            "critical_sha256": "4133EC818B04DEA545917B731F0360CA8A296F4B4EBF099F7FEDBA991E4352A6"
+          },
+          {
+            "paragraph_id": "SU-001184-P0010",
+            "critical_sha256": "6DC677B48910C2307BFDE4332C18EC3B33E8884B6C9512026B2BB5DC6278EBF6"
+          },
+          {
+            "paragraph_id": "SU-001215-P0037",
+            "critical_sha256": "21BD3C22D30B44DB032444ADCBEEE7C654A488805C643897E7B070C962EF782F"
+          },
+          {
+            "paragraph_id": "SU-001215-P0038",
+            "critical_sha256": "56BF803734DA18C54DD51FCAB71CE7E9DC49A832F74DA6A8943B15585BD1AF3A"
+          },
+          {
+            "paragraph_id": "SU-001215-P0039",
+            "critical_sha256": "F932A49B38412F83DFACB15F2C1CDF67A580AA82303879EEA533F84111EE858D"
+          },
+          {
+            "paragraph_id": "SU-001215-P0040",
+            "critical_sha256": "3CBC185CAD792E3A93376260AECB921F70849B33EA92A560939785F24638689F"
+          },
+          {
+            "paragraph_id": "SU-001215-P0041",
+            "critical_sha256": "9E9814F96721F2B212C6717E199B54D70C57E501A82A1266C68D360200443F8F"
+          },
+          {
+            "paragraph_id": "SU-001215-P0042",
+            "critical_sha256": "E39639CD1622507428B0BBBB7E30D5E12EEC52C2F1CA38C98A6C2C9F928B691E"
+          },
+          {
+            "paragraph_id": "SU-001215-P0043",
+            "critical_sha256": "FB323CCB20CB9E6CDEE5862703BD8F70AD8921001D9F562AC2723406F433AC8C"
+          },
+          {
+            "paragraph_id": "SU-001215-P0044",
+            "critical_sha256": "2847F7633D3C275BC2F5B05B74161B0E931297BF2A491B08E33E04BAAF2359C1"
+          },
+          {
+            "paragraph_id": "SU-001215-P0045",
+            "critical_sha256": "8AE3B1D6ED14D58AC8FC9B6BC51BA87F6C95DE1C83B2F41DAA3B1271CDD8F54E"
+          },
+          {
+            "paragraph_id": "SU-001215-P0046",
+            "critical_sha256": "9527345C90B77EAFEC5958EE4B6D1841AC0591F7ECA99B17857E7E16B8F77FBA"
+          },
+          {
+            "paragraph_id": "SU-001215-P0047",
+            "critical_sha256": "EED63128E4B5ABEDD6FE15CD72FBD6A65DA7CBC6A2EDDA3CD9312C817530B531"
+          },
+          {
+            "paragraph_id": "SU-001252-P0050",
+            "critical_sha256": "31ABEE50E557846129B7731E20970E4A3F8536D184D24ABA93B994FA2CB2DC7F"
+          },
+          {
+            "paragraph_id": "SU-001252-P0051",
+            "critical_sha256": "1ED600022FA9961D68ADFAABB04A070030B333E457F12A5B01ED2D987C294106"
+          },
+          {
+            "paragraph_id": "SU-001252-P0052",
+            "critical_sha256": "64153CDEC361926EC8EBB3BD1DBC8253FB3E379E814D41BBEC816111A888ABAB"
+          },
+          {
+            "paragraph_id": "SU-001252-P0053",
+            "critical_sha256": "C772E95AEA8EE29183CC3ADDDC2A578D9AD690D101E586C16493800B1BDD65CE"
+          },
+          {
+            "paragraph_id": "SU-001252-P0054",
+            "critical_sha256": "6C22A3C017CEF3FDB28D931D61C78CA20F88EC771C92B2EF58548644FE127864"
+          },
+          {
+            "paragraph_id": "SU-001252-P0055",
+            "critical_sha256": "D108AC9126B053EA25925238BC55F8957F94231C23BE24F33DC71E15B5D32A99"
+          },
+          {
+            "paragraph_id": "SU-001252-P0056",
+            "critical_sha256": "1610E9554FF2F4502A991E187ECE3CD4A986BD331E7B71ABB1B3A4CF4F801492"
+          },
+          {
+            "paragraph_id": "SU-001252-P0057",
+            "critical_sha256": "FFFF58F404E1213155D12778CA7CF68F2454E5094EE6847F10D51577840D4E34"
+          },
+          {
+            "paragraph_id": "SU-001252-P0058",
+            "critical_sha256": "1FAAF5DFF5765B57706F018BE405034E8DC3E13D0C6627811A2BE4CEAE1464E4"
+          },
+          {
+            "paragraph_id": "SU-001252-P0059",
+            "critical_sha256": "23175CA7327F3FD2F219649947071E5E25D97B4E02C2A03112E15831DC771DDB"
+          },
+          {
+            "paragraph_id": "SU-001252-P0060",
+            "critical_sha256": "D5844B7150D05BC418740BA5649F21BA49E6B7F51D590AC266F53FA0774B26E4"
+          },
+          {
+            "paragraph_id": "SU-001253-P0001",
+            "critical_sha256": "32302A1D6A9F2CCB5F6D4865E18016F439CB22C3FA907765D2FEFF5A851425C9"
+          },
+          {
+            "paragraph_id": "SU-001253-P0002",
+            "critical_sha256": "F0C981D301F2975759F236E2EF31B70C936DEF8D02C5A5FAEF6467E5FF67FC89"
+          },
+          {
+            "paragraph_id": "SU-001253-P0003",
+            "critical_sha256": "4FFC98402CF2BC89A01073E5613C65DE0DE34087E4C2770EC610C0FB60853050"
+          },
+          {
+            "paragraph_id": "SU-001253-P0004",
+            "critical_sha256": "E46CAD4FED035CBB2B01A183963FDE2EBDB1C99071A5F1AB118A93D0B3CC5B68"
+          },
+          {
+            "paragraph_id": "SU-001253-P0005",
+            "critical_sha256": "E404DBD2E01E98CB29437A722D2776599611B064AC3CC92DCBDF14A03D0743A2"
+          },
+          {
+            "paragraph_id": "SU-001253-P0006",
+            "critical_sha256": "F4A7ABBBCDEACE798207D351B065F9966D63EC09D9598D5943D949DB4F420E4A"
+          },
+          {
+            "paragraph_id": "SU-001253-P0007",
+            "critical_sha256": "1FC2700A4A4C77C4F31901E054CB57E380BF6E78E2F9BA5B2B7D5A5D43BD088D"
+          },
+          {
+            "paragraph_id": "SU-001267-P0042",
+            "critical_sha256": "99F80AD55DB2B2343B744EB4E1FC5450CE986811FA14C6FDCE9C7E392AB9E3A5"
+          },
+          {
+            "paragraph_id": "SU-001267-P0043",
+            "critical_sha256": "FEB253E120865C05EEDD9577FE84B494AF4A86E7C602E04F0065A1D0DBC34388"
+          },
+          {
+            "paragraph_id": "SU-001267-P0044",
+            "critical_sha256": "B6A809CC3F9DC159E4472141C5C4BF35B8E4D4DCEFB9CF20CA67C67932B2974A"
+          },
+          {
+            "paragraph_id": "SU-001267-P0045",
+            "critical_sha256": "148FA7F56F936E3024B7596885D254AC639D9CDD231AFA498E15182B4878DD15"
+          },
+          {
+            "paragraph_id": "SU-001267-P0046",
+            "critical_sha256": "683EFC2A513C77086DB46ED0857651501C4E2B0B7822600B76741B6E24E8B2B5"
+          },
+          {
+            "paragraph_id": "SU-001267-P0047",
+            "critical_sha256": "21A5C92DFB6CCD078DC57526BB5B80F7F313BBB1507A759B654B89122491332E"
+          },
+          {
+            "paragraph_id": "SU-001267-P0048",
+            "critical_sha256": "617E05C123F89106654B72FADE869B1FF7E94D2BD1917ECFDA69FFF0977AAC4C"
+          },
+          {
+            "paragraph_id": "SU-001267-P0049",
+            "critical_sha256": "5A8F8E8A8FC0289E82F7830614DF34A5B14E23C984F59F4FB8E141A3B007A1D6"
+          },
+          {
+            "paragraph_id": "SU-001267-P0050",
+            "critical_sha256": "41896D38449ADC7ECF404EE86BA2CB5257A6720CD3FD4A7E25D365BB3E354B06"
+          }
+        ]
+      },
+      "evidence_anchors": [
+        {
+          "paragraph_id": "SU-001183-P0017",
+          "zh_critical": "　　“在这里，我已经存在了三百多年，所有能去的地方我都已经去过了，我发现了一种珠子，这珠子竟然可以封印逆行者的神通！我不知道此物到底是什么，但为了救四师叔，我找遍了绝大部分地方，寻找到了一些。”",
+          "critical_sha256": "B50D60BACCF5EADDE5A0E2589F6D4E673C0491ECC1977C0CA4238A1AC65DBFE9"
+        },
+        {
+          "paragraph_id": "SU-001183-P0022",
+          "zh_critical": "　　还有，那古怪的石珠，我曾搜集过很多，在那上面，我隐约察觉出了一丝端倪，这些石珠并非天然所化，而是被人祭炼出来，它们的大小以及轻重，一模一样，没有半点差别……好似有人在很久很久之前，在这里不断地以特殊的神通，制作出这一个个石珠……”",
+          "critical_sha256": "5BE0C697B5CB5DB38BFFC9573C01397C6B3F04D5852F37E40439A919F9884DF5"
+        },
+        {
+          "paragraph_id": "SU-001184-P0001",
+          "zh_critical": "　　王林元神震动，直勾勾的盯着手中的珠子，对于拥有天逆伴随一生的他来说，绝不会看错，此物无论大小，轻重，甚至气息，都与天逆一模一样！",
+          "critical_sha256": "CECFC28945C9325DFA4BA207BEEC25D8A1B27C7085A12BB5B2F86CA977EAB082"
+        },
+        {
+          "paragraph_id": "SU-001184-P0004",
+          "zh_critical": "　　“这些是仿造天逆而制作出来的珠子！有人在很久之前，在这里试图制作出天逆……”王林闭上双眼，许久之后猛地睁开。",
+          "critical_sha256": "DCBB1947FD1C06B7741E08CC4716E1F7DF54739C31714C62FB38F421A99400E0"
+        },
+        {
+          "paragraph_id": "SU-001184-P0006",
+          "zh_critical": "　　“好大的魄力，竟然欲要祭炼出天逆……此人，莫非也是那掌尊不成！”王林面色阴沉，他有种感觉，自己与界外，与那掌尊，在不久之后，定然会有交集！",
+          "critical_sha256": "7FFD1CFDC0FF6B38B58D1D79AAFDC32481F726DF11729C9D8C27A70EFBAFC27D"
+        },
+        {
+          "paragraph_id": "SU-001184-P0008",
+          "zh_critical": "　　沉默了半响，王林大袖一甩，便把这十个珠子全部收来，一一查看之下，这些珠子内都有法术波动存在，显然已经各自封印了神通。",
+          "critical_sha256": "79A833AF4C2ED54A271A1784FAB631CE1A1A3CC8CDB1DF0FD8A418A812EE8278"
+        },
+        {
+          "paragraph_id": "SU-001184-P0009",
+          "zh_critical": "　　“这些珠子均都是失败品，否则也不会随意的丢弃在这里，失败的珠子，不知什么缘故，可以封印神通……”王林沉吟中在这些珠子上留下了自身的烙印，收入储物空间内。",
+          "critical_sha256": "4133EC818B04DEA545917B731F0360CA8A296F4B4EBF099F7FEDBA991E4352A6"
+        },
+        {
+          "paragraph_id": "SU-001215-P0040",
+          "zh_critical": "　　拿起其中一个，神识融入，如王林预料那样，这珠子一旦离开了七彩界，便没有了任何用处。",
+          "critical_sha256": "3CBC185CAD792E3A93376260AECB921F70849B33EA92A560939785F24638689F"
+        },
+        {
+          "paragraph_id": "SU-001215-P0041",
+          "zh_critical": "　　“可惜……”王林眉头一皱，正要收取，忽然神念微动，仔细想了想，神识立刻融入元神内的十八地狱封仙印内，锁定在了其内天运子战魂上，与之融合，骤然间王林全身气息一变，好似成为了天运子一般。",
+          "critical_sha256": "9E9814F96721F2B212C6717E199B54D70C57E501A82A1266C68D360200443F8F"
+        },
+        {
+          "paragraph_id": "SU-001215-P0043",
+          "zh_critical": "　　王林清晰的感觉到，只要自己心念召唤，就可使得这珠子内封印的逆行者神通，出现在天地之间！",
+          "critical_sha256": "FB323CCB20CB9E6CDEE5862703BD8F70AD8921001D9F562AC2723406F433AC8C"
+        },
+        {
+          "paragraph_id": "SU-001252-P0055",
+          "zh_critical": "　　“我王林一生逆修，生死危机无数，再大的危机，我都要面对！此事，我不信找不出破局的方法，若真找不出，唯一死尔！何憾！”王林双目寒光一闪，右手虚空一抓，立刻在前方就有储物裂缝出现，从其内飞出数个仿造的天逆珠子。",
+          "critical_sha256": "D108AC9126B053EA25925238BC55F8957F94231C23BE24F33DC71E15B5D32A99"
+        },
+        {
+          "paragraph_id": "SU-001252-P0056",
+          "zh_critical": "　　他目光在那些珠子上一扫，立刻拿起其中一颗，双眼中竟然有七彩之芒闪烁，笼罩全身之下直接融入这珠子内。",
+          "critical_sha256": "1610E9554FF2F4502A991E187ECE3CD4A986BD331E7B71ABB1B3A4CF4F801492"
+        },
+        {
+          "paragraph_id": "SU-001252-P0057",
+          "zh_critical": "　　那珠子吸收了七彩之芒，轰然崩溃，化作了一道七彩漩涡，漂浮在了王林身前。",
+          "critical_sha256": "FFFF58F404E1213155D12778CA7CF68F2454E5094EE6847F10D51577840D4E34"
+        },
+        {
+          "paragraph_id": "SU-001252-P0059",
+          "zh_critical": "　　“召，逆行者，算天地之术！”",
+          "critical_sha256": "23175CA7327F3FD2F219649947071E5E25D97B4E02C2A03112E15831DC771DDB"
+        },
+        {
+          "paragraph_id": "SU-001253-P0001",
+          "zh_critical": "　　就在王林在密室内以逆行者之珠算生机的刹那，云海五阶星域，莫罗大陆上，已然整理完了一切，凝聚在归元宗山门广场上，只等王林出关便可离去的归元宗弟子。",
+          "critical_sha256": "32302A1D6A9F2CCB5F6D4865E18016F439CB22C3FA907765D2FEFF5A851425C9"
+        },
+        {
+          "paragraph_id": "SU-001267-P0046",
+          "zh_critical": "　　王林在这一战前，曾融合天运子不顾一切的推衍，最终崩溃的逆行者珠子，撕开了心神迷雾，看到了一线生机！",
+          "critical_sha256": "683EFC2A513C77086DB46ED0857651501C4E2B0B7822600B76741B6E24E8B2B5"
+        },
+        {
+          "paragraph_id": "SU-001267-P0047",
+          "zh_critical": "　　那一线生机，是金彪子，是刘金彪身上的一枚玉佩！",
+          "critical_sha256": "21A5C92DFB6CCD078DC57526BB5B80F7F313BBB1507A759B654B89122491332E"
+        }
+      ]
+    }
+  ]
+}

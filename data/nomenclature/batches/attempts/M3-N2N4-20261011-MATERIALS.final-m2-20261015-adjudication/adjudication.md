@@ -1,0 +1,24 @@
+MATERIALS当前后继终裁：accepted，146项采用，零必要返修、零新增未决。
+
+本人01a14c2f-00e7-77b3-969e-a51349dc7796，身份来自本job首条thread.started。P /root/m3_p_places_materials，C /root/m3_final_four_repairs_c_20261018，三者互异。本轮实际full-context，审读当前受影响完整锁链并继承未变有效责任。
+
+准确P：build/native-construction/m3-p-places-materials-20261013/final-M2-resumed-20261018/materials/producer.json
+SHA256：A816DB5E09016434E7BA85CDB3104970909A2AD1AF0A2457EEC0BF8C4FB690F5
+准确C：build/native-construction/m3-final-four-repairs-c-20261018/materials/counter-review.json
+SHA256：F67971B903B6CCE9DC8A846798FFEE5F216BFBE34B7BE7074E8D3F8654BB6C11
+subject：BC76C1F50F97D071984A9EF2FEDBB68F352ABB5AB0BEF75FE324245F302A12AD
+canonical input：539BC5E3E5F2FBC8624B262E4F37F22F234CD3ED3AD9178AA081AF4B85732229
+
+本人采当前C的采用建议，独立裁定F01在本次准确后继中解决。旧P4BA93E48…、C9FA8361E…和A9C8FF2EA…的旧尝试仍为145采用、一项返修及整体rework-required，绝不改写。
+
+558原问题是当前owner的禁用栏逐字否定当前首选。现TERM-0343.en_preferred为yao-power crystal，en_forbidden只为Yaolijiejing。完整4FA99271…原P后继明定：current_owner_row优先于历史standard_owner.fields，只撤当前一项禁用，不改主名或旧拒选。当前P558完整记录、两条准确字段操作、handoff39的当前owner及原论证、condition7后继直接核读；P、handoff和condition的完整后继均与准确资产逐值相等。撤禁因此足以让已裁合法主名一致消费，无需重选名称。
+
+REND-001329的rejected记录保留其旧候选层次；当前REND-004705采用hybrid及FORM-000288当地yao crystal仍有效。旧候选里的Yao-Force Crystal旧规范语句不是当前优先规则，不能反向恢复自禁。内凝而释放妖力的资源与活体demon core有别；原玉、内凝晶、当地误称仙力及后来辨识仍分对象、阶段、声源，甲计力量不计晶体颗数。此次字段修订不改变这些已裁文学界限。557与1502分属已裁大小写/索引/正文条件，不因同串比较连坐。
+
+对145未变项及558已保留的主名/形式/实际用法，明确完整继承9C8FF2EA…旧A及其准确P/C链，不把当前短理由替代原完整论证。12owner回接、37条AX→BG关系、十说明与四退出、9forms、所有药物/材料的量域和物态限制继续有效。R3-09保意志施阻、王林尝试、气息受吸；R3-10保believed而非已成功。pill不自动指吞服，血材取得处与生理来源分开。八个actual-use聚合记录不代表全部用途，空索引不取消完整choices、usage和forms。
+
+1525沿旧A保ENPR-001706的HAU有限排除、正确题名及各来源实际访问责任；排除本项用途不证明全源无相关词，也不回填文化链有限正文为材料全文阅读。SOAS独立限度仍在。Mountain-and-Sea Tree Essence、树本体、已死soul、可分团资源及木本源不混，不新增魂类或液体属性。主名、资源条件和局部树短式均继承，无新外访和重新选名。
+
+新读与继承详列reading-scope.md，截断输出不作为全读依据。最终M2 snapshot4D4DC085…、18包绑定、技术安装和guard按现行交接复用，不重跑全池。标准JSON保146逐项准确指针及旧C/A完整引用、全部附件和archive；原阅读者与旧量数不移作本人。
+
+本人确认并冻结准确产物交根唯一正式写入端。此accepted是本包新P/C的实际文学终裁，未发行收据、未安装、不宣布M3 PROJECT接受，不签未来字节，止M3。

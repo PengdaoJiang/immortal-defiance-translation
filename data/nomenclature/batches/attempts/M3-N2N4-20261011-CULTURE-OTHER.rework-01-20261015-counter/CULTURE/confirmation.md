@@ -1,0 +1,18 @@
+# 同一实际 C 的准确终稿确认
+
+2026-10-15，实际C `01a13f12-20cd-7453-8721-355395a4dacf`，身份仅取本job首条thread.started。本人确认下列现存准确产物；这是本人已写文学意见的标准转写和明确继承，不是程序替本人作决定，也不签未来字节。
+
+| 文件 | SHA-256 |
+|---|---|
+| counter-review.json | 08FBC0813B04ED6135B7A2BD1A928548B8ED79236B2F1F06C48798D44F45EF34 |
+| review.md | DC6DC3D98708AAD8927017FF0E0E29F312AFE74939FCF0411FADF0FAF6FE2D1D |
+| item-opinions.md | 5EA0ABC3CA59F8850AC015717D101B7B5D084B0DAFDC27B22F0107910A7DEB04 |
+| opinions-authored.tsv | 07F1799C4C68456193F03F7A71A6813E2503BBE1B405C05861AF176492FC85B1 |
+| input-locks.json | 8646E14A456B585217A55285527D19079FE823FF6103D3AAD79FB3A16DF0AA68 |
+| applicable-qa.json | 1FC09A629462BE05FB7CF935056C4901EBFB72C5BAC3F2CD7606362262EC2523 |
+
+准确受审P SHA `8F74A81AC89D9BB04FBE418095DA4FB7F56D802198804E6B31552F914A2EDC48`、subject `35951DB7FCB0451A5ADE1F01DAD657D4BE7954B062C46CD1649D12056DFD6EFE`及manifest `98EA855162114A3949B18A6D10EB1A821C98574ABC936B8047AD29DEFFBF0972`已对应。本人先写34条实际变化意见及显式206成员建议；其中19实质返修、15书目适用判断。172未变项逐项承原A全理由并标inherited-not-reread，不借程序等值声称通读。
+
+我确认九禁项、309/465完整条件、333 fo、420四主头和两actual-use六当前字段/完整构式，以及四ENPR、五HAU消费者和本包共享书目界线均按正文审读。本C建议206项采用；历史187/19处分保原文，不变成旧A预签本次。旧完整C/A行与共同理由在标准稿逐字承入，变更用途只有54/260，其他417聚合记录未改。
+
+现有encode纯转写、pipeline字段/成员QA及有限哈希核验均通过；无新读稿工程、guard、正式写入或外访。C6129仍待主任务登记，A6130仅预留。此确认及本目录output-locks.json构成冻结交付；冻结后本人不再改写。后续适格独立A须读准确P/C并终裁，M3未因此接受。

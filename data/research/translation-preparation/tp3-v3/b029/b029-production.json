@@ -1,0 +1,142 @@
+{
+  "batch_id": "B029",
+  "task_id": "01a0fed9-31b2-7553-a963-a6e84a02c089",
+  "task_id_source": {
+    "path": "./build/translation-preparation/tp3-cli-b029-20261003/job-01/stdout.jsonl",
+    "line": 1,
+    "event": "thread.started",
+    "field": "thread_id"
+  },
+  "started_at": "2026-10-02T23:00:41.897916+00:00",
+  "completed_at": "2026-10-03T00:16:50Z",
+  "requested_model": "gpt-6-luna",
+  "requested_effort": "max",
+  "model_verification_limit": "模型与档位取自只读 request.json/调用参数；没有独立服务端身份证明。",
+  "execution_access": "用户于2026-10-03授权本次CLI全权限；产物和行为范围是职责约束，不是硬沙箱保证。",
+  "scope": {
+    "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+    "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_snapshot_path": "[historical staging]/data/source/zh-critical.snapshot.txt",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "unit_ordinals": [897, 928],
+    "expected_sources": 32,
+    "expected_paragraphs": 1800,
+    "expected_body_characters": 99988,
+    "actual_first_anchor": "SU-000897-P0001",
+    "actual_last_anchor": "SU-000928-P0058"
+  },
+  "inputs": {
+    "project_agents": {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "reading_instructions_v3": {
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    "criteria_v3": {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "normal_resource_entrypoints_v3": {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    "execution_adjustment_20261003": {
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4",
+      "display_note": "首次补读显示截断，随后完整重读；哈希为当前完整版本。"
+    },
+    "reader": {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  },
+  "reading_log": {
+    "initial_full_screen": {
+      "command_pattern": "python.exe -B -X utf8 source_read.py --window START END",
+      "complete_window_calls": 17,
+      "paragraphs": 1800,
+      "body_characters": 99988,
+      "displayed_and_read_all_text": true,
+      "windows": [
+        {"window":[897,897],"paragraphs":54,"characters":3211,"first":"SU-000897-P0001","last":"SU-000897-P0054"},
+        {"window":[898,899],"paragraphs":98,"characters":5521,"first":"SU-000898-P0001","last":"SU-000899-P0054"},
+        {"window":[900,901],"paragraphs":116,"characters":6635,"first":"SU-000900-P0001","last":"SU-000901-P0055"},
+        {"window":[902,903],"paragraphs":106,"characters":6420,"first":"SU-000902-P0001","last":"SU-000903-P0052"},
+        {"window":[904,905],"paragraphs":109,"characters":5652,"first":"SU-000904-P0001","last":"SU-000905-P0056"},
+        {"window":[906,907],"paragraphs":110,"characters":5743,"first":"SU-000906-P0001","last":"SU-000907-P0059"},
+        {"window":[908,909],"paragraphs":115,"characters":6432,"first":"SU-000908-P0001","last":"SU-000909-P0061"},
+        {"window":[910,911],"paragraphs":113,"characters":6370,"first":"SU-000910-P0001","last":"SU-000911-P0054"},
+        {"window":[912,913],"paragraphs":107,"characters":6379,"first":"SU-000912-P0001","last":"SU-000913-P0055"},
+        {"window":[914,915],"paragraphs":113,"characters":6532,"first":"SU-000914-P0001","last":"SU-000915-P0055"},
+        {"window":[916,917],"paragraphs":109,"characters":6358,"first":"SU-000916-P0001","last":"SU-000917-P0056"},
+        {"window":[918,919],"paragraphs":128,"characters":6370,"first":"SU-000918-P0001","last":"SU-000919-P0063"},
+        {"window":[920,921],"paragraphs":111,"characters":6285,"first":"SU-000920-P0001","last":"SU-000921-P0050"},
+        {"window":[922,923],"paragraphs":113,"characters":6252,"first":"SU-000922-P0001","last":"SU-000923-P0060"},
+        {"window":[924,925],"paragraphs":124,"characters":6373,"first":"SU-000924-P0001","last":"SU-000925-P0058"},
+        {"window":[926,927],"paragraphs":116,"characters":6317,"first":"SU-000926-P0001","last":"SU-000927-P0056"},
+        {"window":[928,928],"paragraphs":58,"characters":3138,"first":"SU-000928-P0001","last":"SU-000928-P0058"}
+      ],
+      "metadata_note": "窗口文本均实际显示和阅读；只读元数据核算不替代正文阅读。"
+    },
+    "supplemental_full_windows": [
+      {"window":[895,896],"paragraphs":108,"characters":6407,"first":"SU-000895-P0001","last":"SU-000896-P0052","reason":"树枝名称及同物接续"},
+      {"window":[268,268],"paragraphs":71,"characters":3144,"first":"SU-000268-P0001","last":"SU-000268-P0071","reason":"雨句原始说话场景"},
+      {"window":[1579,1579],"paragraphs":45,"characters":2190,"first":"SU-001579-P0001","last":"SU-001579-P0045","reason":"回声句复现"},
+      {"window":[1644,1644],"paragraphs":57,"characters":3151,"first":"SU-001644-P0001","last":"SU-001644-P0057","reason":"早先说话者确认及身份揭示边界"}
+    ],
+    "full_window_display_gaps": [],
+    "extra_queries": [
+      {"term":"天地雷树残枝","scope":"全书精确子串命中段","hits":3,"all_hits_displayed_and_read":true,"anchors":["SU-000895-P0023","SU-000899-P0005","SU-000899-P0012"]},
+      {"term":"天地雷枝","scope":"全书精确子串命中段","hits":1,"all_hits_displayed_and_read":true,"anchors":["SU-000899-P0008"]},
+      {"term":"这雨，出生于天","scope":"全书精确子串命中段","hits":3,"all_hits_displayed_and_read":true,"anchors":["SU-000268-P0046","SU-000268-P0054","SU-000899-P0053"]},
+      {"term":"呼风唤雨","scope":"全书精确子串命中段","hits":73,"all_hits_displayed_and_read":true,"key_anchors":["SU-000769-P0027","SU-000769-P0029","SU-000842-P0008","SU-000871-P0046","SU-000898-P0030","SU-000901-P0001","SU-000919-P0033","SU-000919-P0036","SU-000919-P0037","SU-000994-P0027","SU-001306-P0021"]},
+      {"term":"此人并非我杀","scope":"全书精确子串命中段","hits":1,"all_hits_displayed_and_read":true,"anchors":["SU-000901-P0026"]},
+      {"term":"必须要亲自所杀","scope":"全书精确子串命中段","hits":1,"all_hits_displayed_and_read":true,"anchors":["SU-000905-P0044"]},
+      {"term":"所杀之人的魂魄","scope":"全书精确子串命中段","hits":1,"all_hits_displayed_and_read":true,"anchors":["SU-000901-P0016"]},
+      {"term":"言出法随","scope":"全书精确子串命中段","hits":12,"all_hits_displayed_and_read":true,"key_anchors":["SU-000904-P0024"]},
+      {"term":"荀芸岣","scope":"全书精确子串命中段","hits":1,"all_hits_displayed_and_read":true,"anchors":["SU-000907-P0059"]},
+      {"term":"君不识妾","scope":"全书精确子串命中段","hits":3,"all_hits_displayed_and_read":true,"anchors":["SU-000913-P0051","SU-001579-P0030","SU-001644-P0023"]},
+      {"term":"君既不识","scope":"全书精确子串命中段","hits":1,"all_hits_displayed_and_read":true,"anchors":["SU-000914-P0001"]},
+      {"term":"君可识妾","scope":"全书精确子串命中段","hits":1,"all_hits_displayed_and_read":true,"anchors":["SU-000920-P0022"]},
+      {"term":"次空涅箭","scope":"全书精确子串命中段","hits":14,"all_hits_displayed_and_read":true,"key_anchors":["SU-000917-P0056","SU-000918-P0003","SU-000918-P0039","SU-000918-P0042","SU-000918-P0044","SU-000919-P0004","SU-000919-P0039"]},
+      {"term":"月云贤药","scope":"全书精确子串命中段","hits":1,"all_hits_displayed_and_read":true,"anchors":["SU-000916-P0039"]},
+      {"term":"古神傀儡之术","scope":"全书精确子串命中段","hits":1,"all_hits_displayed_and_read":true,"anchors":["SU-000924-P0063"]},
+      {"term":"挑战族内一人","scope":"全书精确子串命中段","hits":1,"all_hits_displayed_and_read":true,"anchors":["SU-000926-P0052"]},
+      {"term":"灭神矛","scope":"全书精确子串命中段","hits":135,"all_hits_displayed_and_read":true,"key_anchors":["SU-000182-P0010","SU-000927-P0034","SU-000927-P0037","SU-000927-P0039","SU-000927-P0043","SU-000927-P0045","SU-000928-P0007","SU-000937-P0019"]},
+      {"term":"成年挑战","scope":"全书精确子串命中段","hits":2,"all_hits_displayed_and_read":true,"anchors":["SU-000926-P0058","SU-000929-P0052"]}
+    ],
+    "paragraph_rechecks": {
+      "successful_paragraphs": 14,
+      "read_again": ["SU-000916-P0039","SU-000904-P0024","SU-000904-P0011","SU-000907-P0059","SU-000908-P0001","SU-001644-P0023","SU-001644-P0033","SU-000918-P0039","SU-000918-P0044","SU-000918-P0043","SU-000918-P0042","SU-000926-P0052","SU-000924-P0063","SU-000924-P0062"],
+      "failed_lookup": {"paragraph_id":"SU-000927-P0058","result":"null","source_text_displayed":false}
+    },
+    "display_gaps_and_recovery": [
+      {"trigger":"source_read.py --query 灭神矛, output budget 4000 tokens","gap":"tool output visibly truncated; reader query itself reported 135 hits complete","recovery":"same whole-book query rerun with 16000-token budget and again with 20000-token budget; complete 135-hit result set displayed and read; no remaining hit-range gap"},
+      {"trigger":"execution-adjustment-20261003.md first reread output","gap":"display truncated","recovery":"entire current document reread; SHA256 recorded under inputs"}
+    ],
+    "invocation_errors": [
+      {"trigger":"malformed --window invocation targeting 1644","result":"Python syntax error before source window output","source_read":false,"recovery_window":[1644,1644]},
+      {"trigger":"malformed --query invocation for 古神傀儡之术","result":"quoting/syntax error before query output","source_read":false,"recovery_query":"古神傀儡之术","recovery_hits":1},
+      {"trigger":"--paragraph SU-000927-P0058","result":"null; no text displayed","recovery_query":"成年挑战","recovery_hits":2,"correct_batch_anchor":"SU-000926-P0058"}
+    ],
+    "distinct_query_terms": 18,"query_invocation_count": 21,
+    "paragraph_invocation_count": 15,
+    "actual_paragraph_rechecks": 14
+  },
+  "candidate_count": 12,
+  "unresolved": [
+    "撒豆成兵中非王林所杀者何以入阵，所读锚点未解；周天的条件判断仅为角色推断。",
+    "SU-000916-P0039的“任何一组”具体成员范围未细化。",
+    "粉衣女子身份在SU-001644-P0033仍未告知王林。",
+    "言出法随是否能脱离有声话语发动，本处没有一般规则。",
+    "呼风唤雨73条命中段已读，但未逐条补读相邻全窗口来重建机制。",
+    "次空涅箭外层的来源与灭神矛真器的完整后续持有史未查全。",
+    "荀芸岣的发声者身份未由本批已读证据确认。"
+  ],
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b029-20261003/job-01/production.md",
+    "sha256": "D79185198977E5DD833D630AA047684FF96FC02A92121D931B9439CFF42BF897"
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "dossier_type": "m1-two-source-question-proposal",
+  "stage": "M1",
+  "producer_status": "completed",
+  "identity_binding": "本执行真实身份仅由宿主从本次thread.started.thread_id绑定；此提案不填写owner、继承环境ID或虚构task_id。",
+  "subject_sha256": "F7FA9ABA58C71983690CC0FBBC8C4FB881F36D672BEC6837678242D6ECFFF12F",
+  "subject_hash_contract": "SHA-256 of UTF-8 json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':')); 本份提案载荷锁，不替代正式M1批次subject。",
+  "payload": {
+    "access_date": "2026-10-03",
+    "source_ids": [
+      "SRC-LOCAL-BASELINE",
+      "SRC-LOCAL-CRITICAL",
+      "SRC-LOCAL-PARAGRAPHS"
+    ],
+    "input_files": [
+      {
+        "path": "仙逆.txt",
+        "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+      },
+      {
+        "path": "build/zh-critical.txt",
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+      },
+      {
+        "path": "build/manifests/paragraphs.jsonl",
+        "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+      },
+      {
+        "path": "data/editorial/patches.json",
+        "sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+      },
+      {
+        "path": "data/editorial/issues.tsv",
+        "sha256": "534A7677D37F1C25AABA7D58D1C07B260E02EEFA68482FA5B52BCA29E076B56B"
+      },
+      {
+        "path": "data/editorial/issue-scopes.tsv",
+        "sha256": "CC00DB4D12F9995660B2F2D3118E6DB2BEA35D0DB3985A242A6E789782D5A6F5"
+      },
+      {
+        "path": "data/editorial/typo-candidates.tsv",
+        "sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3"
+      },
+      {
+        "path": "project.json",
+        "sha256": "6E3B3BE4B76D47D8553424644CB859CA0B44EB1C0301CF0807354A7C407F2C63"
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256": "596530D7103A92284DD9294EE4892F3D190414EA721C022D431C6A1C7AF9ABAB"
+      },
+      {
+        "path": "docs/workflow/full-text-alignment.md",
+        "sha256": "19DB1238C729C25DF6CB1F86AFEB0744B94C3E969AF78D5CA94B239435EA3D6E"
+      },
+      {
+        "path": "data/governance/schema.md",
+        "sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3"
+      },
+      {
+        "path": "docs/editorial/source-policy.md",
+        "sha256": "11A1799E3E221634A3E3CA0CA4AED3AF09F6C7F4963E85393492FEF035CB226A"
+      },
+      {
+        "path": "data/nomenclature/discovery/r1-20261003-six-source-questions.adjudication.md",
+        "sha256": "D0EB43D861C9E4CFBACAF6C8B37DB9BA9913AB9B646427E656A1649A2AACB74E"
+      }
+    ],
+    "scope": "仅SU-001024-P0017朱雀圣祖、SU-001029-P0026铁建两处中文M1源疑；生产提案，未反审、未裁定、未实施。",
+    "questions": [
+      {
+        "question_id": "M1-Q-1024-SHENGZU",
+        "scope_id": "SU-001024",
+        "paragraph_id": "SU-001024-P0017",
+        "anchor": {
+          "source_line": 64441,
+          "original_paragraph": "　　但即便是他们，也一样低估了四圣宗的杀手锏，朱雀圣祖十大分身毁灭八个，本尊更是几乎崩溃，只有一股意念留下。",
+          "diplomatic_sha256": "E47A2133548A45FA53FC7F9666D8D0E3AE70DE81119368E2135DC6AB92388A6B",
+          "critical_sha256": "E47A2133548A45FA53FC7F9666D8D0E3AE70DE81119368E2135DC6AB92388A6B",
+          "patch_ids": [],
+          "original_form": "朱雀圣祖",
+          "expected_occurrences_on_line": 1
+        },
+        "proposal": {
+          "action": "retain-source-with-bounded-uncertainty",
+          "reading": "朱雀圣祖",
+          "patch_proposal": null,
+          "unique_correction_established": false,
+          "suggested_issue_id": "ISSUE-CONT-20261003-1024-SHENGZU"
+        },
+        "reasoning": "P0014的朱雀圣皇化作十大分身，P0017承十大分身毁灭八个，P0015-P0016仅推进同一战事而无换人；足以将本锚回挂该圣皇，不能推出祖字唯一为错。圣皇是更强拟校方向；原圣祖在宗门血脉、古老保宗者的叙述中仍可作尊称，未形成必须修改的语法或指代断裂。只能有限保留，不能认证作者有意、另立人物或正式承认稳定别名。",
+        "evidence": [
+          {
+            "paragraph_id": "SU-001024-P0014",
+            "source_line": 64438,
+            "quotation": "朱雀圣皇不惜天人第三衰失败，展开了一场弥漫整个星域的火焰滔天，化作十大分身",
+            "use": "与主锚十大分身连续同指，支持皇为较强拟校方向。"
+          },
+          {
+            "paragraph_id": "SU-001024-P0006",
+            "source_line": 64430,
+            "quotation": "最让人忌惮的朱雀圣皇处于天人三衰",
+            "use": "本次历史叙述的常用称形。"
+          },
+          {
+            "paragraph_id": "SU-001024-P0009",
+            "source_line": 64433,
+            "quotation": "偷袭朱雀圣皇",
+            "use": "同场第三衰及圣皇链。"
+          },
+          {
+            "paragraph_id": "SU-001015-P0012",
+            "source_line": 63897,
+            "quotation": "我符族历代传承，每一代圣祖需要继承的太初之力所化的双目",
+            "use": "秋瑶的自述证明本书圣祖不必一律指唯一开族者；不把符族制度移植朱雀。"
+          },
+          {
+            "paragraph_id": "SU-001047-P0046",
+            "source_line": 65715,
+            "quotation": "他就是四圣宗朱雀圣宗内的朱雀圣皇",
+            "use": "后文旁白继续皇称，不能据此消除单处尊称可能。"
+          }
+        ],
+        "counterevidence_and_competitors": [
+          {
+            "candidate": "朱雀圣皇",
+            "assessment": "P0006/P0009/P0014及后文常用形支持，明显强于其他改形；但同一人能够有不同叙称，频次和同指不单独证明祖字错误。"
+          },
+          {
+            "candidate": "保留朱雀圣祖",
+            "assessment": "本句为历史叙述的旁白，不是人物误认或直接称呼；可作对古老保宗者的尊称。无朱雀圣祖第二次复现或明确别名宣告，故这只是不能排除的原形读法，不认证稳定称号。"
+          },
+          {
+            "candidate": "朱雀老祖",
+            "assessment": "全书六处正文命中分属不同位置和声源，360/877及1391等不可直接与本锚合人；无本处应将圣改老的正证。"
+          },
+          {
+            "candidate": "把圣祖解释为另一个始祖",
+            "assessment": "P0014-P0017没有换人，十大分身连续承接；不据单个祖字另立始祖、代次或人物。"
+          },
+          {
+            "candidate": "以愧对先祖排除圣祖",
+            "assessment": "SU-001073-P0047确有愧对先祖，反对把本锚绝对释作无前代的开族者；与本书每一代圣祖并看，不足以排除非始祖尊称。"
+          }
+        ],
+        "remaining_uncertainty": "单一底本不能证明祖是有意叙称，亦不能唯一确认祖→皇。建议由独立C/A判断有界不可唯一修复而保留；本生产未赋予unresolvable正式终态。",
+        "naming_consumption": "原形逐锚保存，回挂本场已称朱雀圣皇的同一主体；不自动作稳定别名，不将祖无声释为皇，不前填一代朱雀老祖身份，不追加分身或完整生平研究。",
+        "actual_reading": {
+          "continuous_ranges": [
+            "SU-001024-P0001..P0052",
+            "SU-001013-P0054..P0068",
+            "SU-001015-P0008..P0019",
+            "SU-001047-P0035..P0051",
+            "SU-001073-P0032..P0048",
+            "SU-001083-P0022..P0023"
+          ],
+          "individual_hit_paragraphs": [
+            "SU-001008-P0060",
+            "SU-001008-P0089",
+            "SU-001032-P0056",
+            "SU-001035-P0044",
+            "SU-001054-P0007",
+            "SU-001054-P0009",
+            "SU-000360-P0066",
+            "SU-000877-P0042",
+            "SU-001391-P0042",
+            "SU-001400-P0023",
+            "SU-001402-P0063",
+            "SU-001404-P0027"
+          ],
+          "limit": "其余祖/分身检索只读取命中段及行级片段；未宣称相应章节全文核读或完整人物史完成。"
+        }
+      },
+      {
+        "question_id": "M1-Q-1029-TIEJIAN",
+        "scope_id": "SU-001029",
+        "paragraph_id": "SU-001029-P0026",
+        "anchor": {
+          "source_line": 64748,
+          "original_paragraph": "　　在握住这铁建的刹那，王林体内的元力，毫无保留疯狂的冲出，立刻在他身体外就形成了一个环形的火海，这火海更是顺着王林右手，顺着那铁剑，直接冲入那些缠绕其上的细线之上。",
+          "diplomatic_sha256": "79185BD9B0D76A3FAEFF242989002F965608069E910CD14ED53FB5CAA6FB6880",
+          "critical_sha256": "79185BD9B0D76A3FAEFF242989002F965608069E910CD14ED53FB5CAA6FB6880",
+          "patch_ids": [],
+          "original_form": "铁建",
+          "expected_occurrences_on_line": 1
+        },
+        "proposal": {
+          "action": "replace-one-anchored-character",
+          "reading": "铁剑",
+          "patch_proposal_pointer": "/payload/patch_document/patches/0",
+          "proposed_paragraph": "　　在握住这铁剑的刹那，王林体内的元力，毫无保留疯狂的冲出，立刻在他身体外就形成了一个环形的火海，这火海更是顺着王林右手，顺着那铁剑，直接冲入那些缠绕其上的细线之上。",
+          "proposed_paragraph_sha256": "51F4F4C625E688FCB9E9499D46A56CDB5DEF277B96BC279DA7AE80521A67EB25",
+          "unique_correction_established": true,
+          "suggested_issue_id": "ISSUE-CONT-20261003-1029-TIEJIAN"
+        },
+        "reasoning": "1028首次显物为一把铁剑；1029 P0024红线缠剑，P0025抓剑，P0026握住这铁建后同段即沿右手、那铁剑送火，P0028-P0030挣断细线、右手拔出并以此剑收入袋。握住、右手和同段那铁剑构成同一物连续行动，剑为唯一有局部字面支持的修法；无需补充器物身份或历史。",
+        "evidence": [
+          {
+            "paragraph_id": "SU-001028-P0044",
+            "source_line": 64711,
+            "quotation": "那是一把铁剑",
+            "use": "首次显物的明确形制及名称。"
+          },
+          {
+            "paragraph_id": "SU-001029-P0025",
+            "source_line": 64747,
+            "quotation": "一把就抓着那了铁剑",
+            "use": "主锚前一步抓取同物；引文保持那了原字，不顺带改语病。"
+          },
+          {
+            "paragraph_id": "SU-001029-P0026",
+            "source_line": 64748,
+            "quotation": "这火海更是顺着王林右手，顺着那铁剑",
+            "use": "同段复称与手部动作，排除凭频次臆改。"
+          },
+          {
+            "paragraph_id": "SU-001029-P0029",
+            "source_line": 64751,
+            "quotation": "他右手向后一拽，立刻那铁剑就脱离了细线的缠绕",
+            "use": "连续拔出同剑，无换物动作。"
+          },
+          {
+            "paragraph_id": "SU-001029-P0030",
+            "source_line": 64752,
+            "quotation": "此剑之上光芒一闪，顿时消失，却是被王林收入储物袋内",
+            "use": "取剑动作收束。"
+          },
+          {
+            "paragraph_id": "SU-001029-P0004",
+            "source_line": 64726,
+            "quotation": "眼下这铁剑虽说与当初那把不是同一物",
+            "use": "反证跨章同形不能合物；修法只依当前剑。"
+          }
+        ],
+        "counterevidence_and_competitors": [
+          {
+            "candidate": "保留铁建作另名或另物",
+            "assessment": "名词位置可以容纳生造名，但本场无命名、换物或引语标示；同段这铁建/那铁剑共指同一右手所持物，无正面另名证据。全书铁建仅此一处只是佐证，不是单独校字理由。"
+          },
+          {
+            "candidate": "铁锏、铁简、铁键",
+            "assessment": "全书字面均无命中，当前物已显称一把铁剑、此剑；它们作为可握物的语法可能不构成本处等强候选。"
+          },
+          {
+            "candidate": "删建作这铁或追加缺字",
+            "assessment": "放弃已经存在的同物剑字，另造转喻或未见复合词；无局部证据，且不必要。"
+          },
+          {
+            "candidate": "借1028对朱雀墓旧剑的相似性确定器物身份",
+            "assessment": "1029 P0004明示非同一物，不能合并旧剑，也无需它的完整来历证明当前建→剑。"
+          }
+        ],
+        "remaining_uncertainty": "不能据单底本确定错写产生机制；不影响本锚剑字的局部唯一证据。剑的专名、来源与功能不在此项裁定范围。",
+        "naming_consumption": "补丁实施并重建前当前critical仍为铁建，不自行置clean；经C/A和正式补丁实施后，本锚接当地铁剑，源形作为已校历史，不作独立器名或稳定别名。",
+        "actual_reading": {
+          "continuous_ranges": [
+            "SU-001028-P0032..P0052",
+            "SU-001029-P0001..P0035",
+            "SU-001030-P0029..P0036"
+          ],
+          "limit": "全书铁剑只做字面计数及1027-1030命中段阅读，不宣称216次完整语义核读；未续追完整器物史。"
+        }
+      }
+    ],
+    "patch_document": {
+      "schema_version": 1,
+      "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "application_model": "line-anchored-first-then-ordered-global",
+      "patches": [
+        {
+          "patch_id": "PATCH-CONT-20261003-1029-TIEJIAN",
+          "issue_id": "ISSUE-CONT-20261003-1029-TIEJIAN",
+          "status": "proposed",
+          "kind": "replace_text",
+          "source_line": 64748,
+          "expected": "在握住这铁建的刹那",
+          "replacement": "在握住这铁剑的刹那",
+          "expected_occurrences": 1,
+          "reason": "SU-001029-P0025抓取铁剑，P0026同段后句仍称那铁剑，P0028-P0030承同一右手拔剑并收入储物袋；铁建无另物、另名或引语切换依据。仅本行建字校为剑，保留所有其余字面。"
+        }
+      ]
+    },
+    "merge_limits": "patch_document是拟并入组件，所列新issue_id/patch_id为待主任务查重登记的建议ID。正式validator要求issue先存在；本提案未登记、未整体通过正式ledger验证，proposed亦不应用。保原字项无补丁。主任务交不同真实C/A后受控归档和落实，原锁稿不回写。",
+    "lexical_searches": [
+      {
+        "term": "朱雀圣祖",
+        "occurrences": 1,
+        "paragraphs": 1,
+        "hit_paragraph_ids": [
+          "SU-001024-P0017"
+        ]
+      },
+      {
+        "term": "十大分身",
+        "occurrences": 2,
+        "paragraphs": 2,
+        "hit_paragraph_ids": [
+          "SU-001024-P0014",
+          "SU-001024-P0017"
+        ]
+      },
+      {
+        "term": "朱雀圣皇",
+        "occurrences": 101,
+        "paragraphs": 91,
+        "coverage_note": "全书字面计数；实际阅读仅上列必要命中段及窗口。"
+      },
+      {
+        "term": "朱雀老祖",
+        "occurrences": 6,
+        "paragraphs": 6,
+        "hit_paragraph_ids": [
+          "SU-000360-P0066",
+          "SU-000877-P0042",
+          "SU-001391-P0042",
+          "SU-001400-P0023",
+          "SU-001402-P0063",
+          "SU-001404-P0027"
+        ]
+      },
+      {
+        "term": "朱雀始祖",
+        "occurrences": 0,
+        "paragraphs": 0
+      },
+      {
+        "term": "朱雀圣尊",
+        "occurrences": 0,
+        "paragraphs": 0
+      },
+      {
+        "term": "铁建",
+        "occurrences": 1,
+        "paragraphs": 1,
+        "hit_paragraph_ids": [
+          "SU-001029-P0026"
+        ]
+      },
+      {
+        "term": "铁剑",
+        "occurrences": 216,
+        "paragraphs": 167,
+        "coverage_note": "全书字面计数；必要连续动作证据如问题2，不作全书同物判定。"
+      },
+      {
+        "term": "铁锏",
+        "occurrences": 0,
+        "paragraphs": 0
+      },
+      {
+        "term": "铁简",
+        "occurrences": 0,
+        "paragraphs": 0
+      },
+      {
+        "term": "铁键",
+        "occurrences": 0,
+        "paragraphs": 0
+      }
+    ],
+    "technical_verification": {
+      "existing_pipeline": "以novel_pipeline.read_and_validate_baseline和apply_patches在内存重放358条已批准补丁，CRLF序列化与锁定build/zh-critical.txt字节完全相同；未运行build命令或落盘生成源。",
+      "anchors": "两锚baseline=zh_diplomatic=zh_critical，段hash一致，patch_ids空。所有状态的anchored patch均无相同行。",
+      "proposed_replacement": "L64748匹配在握住这铁建的刹那恰好一次，仅含正文缩进的整段第8个Unicode字符建→剑；83字符长度不变。所列新段SHA只为拟改行，不冒作当前源。",
+      "global_collisions": "所有状态replace_global的expected在L64748原行/拟改行均无命中。",
+      "directed_issue_search": "正式patches/issues/issue-scopes/typo-candidates对两段ID、64441/64748和朱雀圣祖/铁建的定向检索无处置命中；建议新ID定向查重无命中。"
+    },
+    "boundaries": "仅中文M1生产。仅访问本地小说和项目规则/合同/格式参照；未访问外部小说、英译、平台目录或英文候选，未改正式表/补丁/收据/gate/代码，未派生任务。完整交稿后冻结停止。"
+  }
+}

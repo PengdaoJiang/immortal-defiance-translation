@@ -1,0 +1,26 @@
+--- a/tests/test_milestones.py
++++ b/tests/test_milestones.py
+@@ -41,6 +41,23 @@
+         cls.corpus = pipeline.segment_corpus(records, lines, config)
+         critical_text = "\r\n".join(record.text for record in records) + "\r\n"
+         cls.critical_sha256 = pipeline.sha256_bytes(critical_text.encode("utf-8"))
++
++    def test_post_m1_m2_recovery_keeps_stage_acceptance_separate(self) -> None:
++        gate = pipeline.load_json(pipeline.GATE_PATH)
++        registry_before = pipeline.TASK_RECEIPTS_PATH.read_bytes()
++        report = pipeline.validate_nomenclature(self.corpus, self.critical_sha256)
++        state = pipeline._resolve_m2_repair_prestate(
++            report, self.critical_sha256, corpus=self.corpus,
++            accidental_prewrite_recovery_manifest=pipeline.M2_RECOVERY_M1_SOURCE_SUCCESSOR_PATH,
++        )
++        self.assertFalse(report['valid'])
++        self.assertFalse(state['decisions']['chinese_nomenclature_research_completed'])
++        self.assertEqual(state['locks']['states']['full_text_alignment_completed'], 'verified')
++        self.assertEqual(state['gate'], gate)
++        self.assertEqual(pipeline.TASK_RECEIPTS_PATH.read_bytes(), registry_before)
++        self.assertEqual(len(state['continuation']['m1_relock_authority']['accepted_batch_chains']), 182)
++        self.assertEqual(state['continuation']['frozen_recovery_plan']['new_receipt_count'], 921)
++        self.assertEqual(pipeline.load_json(pipeline.M2_NOMENCLATURE_SNAPSHOT_PATH)['status'], 'stale')
+ 
+     def _approved_pilot_fixture(self) -> dict[str, object]:
+         paragraphs_by_unit: dict[str, list[object]] = {}

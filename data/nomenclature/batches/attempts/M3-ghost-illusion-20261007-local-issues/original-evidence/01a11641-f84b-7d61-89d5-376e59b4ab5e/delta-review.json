@@ -1,0 +1,213 @@
+{
+  "artifact_type": "independent-counter-review-per-delta-dispositions",
+  "counter_reviewer_task_id": "01a11641-f84b-7d61-89d5-376e59b4ab5e",
+  "producer_task_id": "01a11632-fe31-7911-8745-c30b5f2dabb2",
+  "stage": "M3",
+  "scope_id": "NOM-003122",
+  "status": "completed-counter-review",
+  "recommendation": "targeted-rework",
+  "accepted": false,
+  "reviewed_producer_sha256": "F7D42DAFD36DCC6BABE43AFAA0B16DDF6DEB1FA9BF264FBD77AC2077737F2D71",
+  "reviewed_delta_sha256": "6C1C82E11E8F666861FC5EC4FBDB90CE100594F99F57E52AAFAFA48F836015DD",
+  "source_binding": {
+    "critical": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+    "paragraph_manifest": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD",
+    "m2_snapshot": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+    "chinese_projection": "F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C"
+  },
+  "findings": [
+    {
+      "local_label": "F1",
+      "kind": "local-literary-boundary",
+      "affected": [
+        "proposed_m3_fields.delimitation",
+        "exact_table_deltas[0].new",
+        "exact_table_deltas[1].new"
+      ],
+      "anchors": [
+        "SU-001857-P0013—P0019",
+        "SU-001857-P0023—P0029"
+      ],
+      "reason": "身体限制的归总不足以保P0017行动、心神、思维受凝固的受术者话语；不否定P区分手段的正确方向。",
+      "required_scope": "只调整义界按手段及声源区分；不补定身史，不源修，不改类或owner。"
+    },
+    {
+      "local_label": "F2",
+      "kind": "original-access-date-preservation",
+      "affected": [
+        "exact_table_deltas[4]"
+      ],
+      "reason": "遵本任务保原访问日期要求，保ZHOR-005113.accessed_at=2026-08-28；本地2026-10-07重读另记。",
+      "required_scope": "撤这一改值；外源2026-10-04原记录全部不动。"
+    }
+  ],
+  "exact_delta_reviews": [
+    {
+      "delta_index": 1,
+      "path": "data/nomenclature/items.tsv",
+      "key": {
+        "item_id": "NOM-003122"
+      },
+      "field": "notes",
+      "old": "本书义：王林在第二次定住许德才后明确施展鬼魂幻人之术，乌云随即化作白衣女子，并在对手心神中同步现形；幻影承接禁制压迫继续攻入心神，是有施术动作和即时效果的完整法名。；构形：[鬼魂（施术素材）]＋[幻人（化为人形的机制）]＋[之]＋[术（术法）]；义界：不收一般鬼魂化人叙述、白衣女子实体或此前禁制之雪。；不确定性：较高：王林明确施术，乌云化人并同步侵心；法名只见本次。；证据锚：SU-001857-P0023。",
+      "new": "本书义：王林在SU-001857-P0023施展鬼魂幻人之术：鬼帆所化乌云凝成白衣鬼魂，许德才目见其形，且在身体限制消散时心神中同步现形；P0024见其迷茫，P0029女子哭声将其牵入梦幻。此法既有鬼魂显人形，也有借鬼幻人、使受事受幻迷失的作用。；构形：[鬼魂（施幻媒介）]＋[幻（施幻）]＋[人（受幻者）]＋[之]＋[术（法术中心）]；义界：不收一般鬼魂化人叙述或白衣女子实体；P0013—P0017的禁制黑雪围困及P0018—P0019再次定身按身体限制记述，不以定身替代本术的心神显形；P0024—P0028的道魂卷袭、蓝伞及黑雪合击另有其攻势，不统摄为本术。；不确定性：较高：王林明确施术，乌云化人并同步侵心；法名只见本次。；证据锚：SU-001844-P0047；SU-001844-P0053—P0057；SU-001857-P0013—P0029。",
+      "c_disposition": "revise-locally",
+      "finding_ref": "F1",
+      "reason": "保本书义、构形及其余排除项；修正把P0013—P0019归为身体限制的义界措辞，保许德才P0017对心神及思维凝固的声源。",
+      "current_old_value_verified": true,
+      "approved_future_payload": false
+    },
+    {
+      "delta_index": 2,
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "key": {
+        "claim_id": "ZHOR-005113"
+      },
+      "field": "claim_text",
+      "old": "王林在第二次定住许德才后明确施展鬼魂幻人之术，乌云随即化作白衣女子，并在对手心神中同步现形；幻影承接禁制压迫继续攻入心神，是有施术动作和即时效果的完整法名。",
+      "new": "SU-001844-P0047、P0053—P0057写王林读玉简后回想童年闹鬼并形成领悟：多重幻术以意志为养料、使人迷失，他称之为“以鬼幻人之法”；这是王林的理解，不是全知叙述对普遍机制的确认。SU-001857-P0020—P0023叙述王林施展本术，鬼帆乌云凝成白衣鬼魂，其形既在许德才眼前出现，也于身体限制消散时同步显于心神；P0024记其迷茫，P0029记女子哭声牵人入梦。此项同时有鬼魂显人形与借鬼使人受幻两面；P0013—P0017的禁制及P0018—P0019再次定身属于身体限制叙述，P0024—P0028的道魂、蓝伞等攻势不统归此术。",
+      "c_disposition": "revise-locally",
+      "finding_ref": "F1",
+      "reason": "保人物领悟和叙述事实分层；末句按具体手段划界，不能按身体／心神互斥分类。",
+      "current_old_value_verified": true,
+      "approved_future_payload": false
+    },
+    {
+      "delta_index": 3,
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "key": {
+        "claim_id": "ZHOR-005113"
+      },
+      "field": "locator",
+      "old": "SU-001857-P0023",
+      "new": "SU-001844-P0047; SU-001844-P0053—P0057; SU-001857-P0013—P0029",
+      "c_disposition": "retain-recommendation",
+      "finding_ref": "",
+      "reason": "真实连续锚，可支撑本地补义；范围记法不是新正式ID。",
+      "current_old_value_verified": true,
+      "approved_future_payload": false
+    },
+    {
+      "delta_index": 4,
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "key": {
+        "claim_id": "ZHOR-005113"
+      },
+      "field": "evidence_excerpt_or_fact",
+      "old": "以鬼魂幻人之术，在这一刻，被王林施展出来，那许德才全身第二次被定住，眼睁睁的看着那乌云化作白衣女子，在其身体上的限制消散的瞬间，在他的心神中，也同样出现了那白衣女子的身影。",
+      "new": "SU-001844-P0047：“以这意志作为养料，产生一重重幻术，让人迷失在内”；P0053—P0057中王林从闹鬼旧忆推到“以鬼幻人之法”。SU-001857-P0020称乌云由鬼帆所化；P0021—P0023写乌云化为白衣鬼魂并在施术时于许德才心神同步现形；P0024“有了迷茫”；P0029哭声“把他整个人牵扯到了一场梦幻之中”。P0013—P0019写黑雪禁制围困、行动恢复后再次定身；P0024—P0028另叙道魂、蓝伞与黑雪合击。",
+      "c_disposition": "retain-recommendation",
+      "finding_ref": "",
+      "reason": "全部引文及事实概括符合给定原文；并未断言定身只作用于身体。",
+      "current_old_value_verified": true,
+      "approved_future_payload": false
+    },
+    {
+      "delta_index": 5,
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "key": {
+        "claim_id": "ZHOR-005113"
+      },
+      "field": "accessed_at",
+      "old": "2026-08-28",
+      "new": "2026-10-07",
+      "c_disposition": "do-not-adopt-change",
+      "finding_ref": "F2",
+      "reason": "保原字段2026-08-28；2026-10-07是实际本地重读日，在后继证据中分记。未判定P伪造外访。",
+      "current_old_value_verified": true,
+      "approved_future_payload": false
+    },
+    {
+      "delta_index": 6,
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "key": {
+        "claim_id": "ZHOR-005113"
+      },
+      "field": "status",
+      "old": "supported",
+      "new": "proposed",
+      "c_disposition": "candidate-only",
+      "finding_ref": "",
+      "reason": "未采用后继候选可标proposed，不据本C直接降低正式旧记录。",
+      "current_old_value_verified": true,
+      "approved_future_payload": false
+    },
+    {
+      "delta_index": 7,
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "key": {
+        "claim_id": "ZHOR-005113"
+      },
+      "field": "evidence_receipt_id",
+      "old": "RCP-20260828-0877",
+      "new": "",
+      "c_disposition": "candidate-only",
+      "finding_ref": "",
+      "reason": "不把旧P收据套给新文字；仅后继草稿可空置。旧历史保留，未来新链链接不在此预签。",
+      "current_old_value_verified": true,
+      "approved_future_payload": false
+    }
+  ],
+  "proposed_m3_field_reviews": [
+    {
+      "field": "morphology",
+      "reviewed_value": "[鬼魂（施幻媒介）]＋[幻（施幻）]＋[人（受幻者）]＋[之]＋[术（法术中心）]",
+      "c_disposition": "retain-with-stated-limits",
+      "limits": "声源、信心措辞和完整表层单次检索的范围按counter-review.md；不预签返修字节。"
+    },
+    {
+      "field": "morphology_rationale",
+      "reviewed_value": "SU-001844-P0047、P0053—P0057是王林阅读玉简、回想童年经历后的领悟：他把多重幻术与意志、使人迷失相连，并概括为“以鬼幻人之法”。该段是人物认识，不作叙述者的普遍规则。SU-001857-P0020—P0023叙述鬼帆乌云凝成白衣鬼魂并明确施展本术，女子身影同时进入许德才心神；P0024及P0029写迷茫与牵入梦幻。故构形保留鬼魂作施幻媒介、人为受幻者；白衣人形是本次显现，不是唯一机制。",
+      "c_disposition": "retain-with-stated-limits",
+      "limits": "声源、信心措辞和完整表层单次检索的范围按counter-review.md；不预签返修字节。"
+    },
+    {
+      "field": "novel_sense",
+      "reviewed_value": "SU-001857-P0023中，王林以鬼魂幻人之术施幻：鬼帆乌云凝成白衣鬼魂，许德才眼见其形且在身体限制消散时心神同步现形；P0024写他迷茫，P0029女子哭声把他牵入梦幻。此术兼有鬼魂显人形与借鬼使人受幻迷失。",
+      "c_disposition": "retain-with-stated-limits",
+      "limits": "声源、信心措辞和完整表层单次检索的范围按counter-review.md；不预签返修字节。"
+    },
+    {
+      "field": "delimitation",
+      "reviewed_value": "不纳一般鬼魂化人叙述或白衣女子实体；SU-001857-P0013—P0017的禁制黑雪围困及P0018—P0019再次定身按身体限制记述，不以定身替代本术的心神显形；P0024—P0028的道魂卷袭、蓝伞及黑雪合击保留为相邻攻势，不统摄为本术。",
+      "c_disposition": "revise-locally",
+      "limits": "见F1。"
+    },
+    {
+      "field": "uncertainty",
+      "reviewed_value": "较高：王林明确施术，乌云化人并同步侵心；法名只见本次。",
+      "c_disposition": "retain-with-stated-limits",
+      "limits": "声源、信心措辞和完整表层单次检索的范围按counter-review.md；不预签返修字节。"
+    },
+    {
+      "field": "evidence_anchors",
+      "reviewed_value": [
+        "SU-001844-P0047",
+        "SU-001844-P0053—P0057",
+        "SU-001857-P0013—P0029"
+      ],
+      "c_disposition": "retain-with-stated-limits",
+      "limits": "声源、信心措辞和完整表层单次检索的范围按counter-review.md；不预签返修字节。"
+    }
+  ],
+  "preserved": {
+    "item_id": "NOM-003122",
+    "zh_form": "鬼魂幻人之术",
+    "kind": "technique",
+    "canonical_owner_id": "unchanged",
+    "first_source_unit": "SU-001857",
+    "context_anchor": "SU-001857-P0023",
+    "source_text_and_m2_snapshot": "unchanged",
+    "claim_id": "ZHOR-005113",
+    "claim_source_id": "SRC-LOCAL-CRITICAL",
+    "claim_type": "novel-sense",
+    "claim_lineage": "uncertain",
+    "ZHOR_011502": "preserve its current narrow dictionary claim and all fields exactly; no ritual-history inference"
+  },
+  "source_repairs_proposed": false,
+  "formal_ids_created": false,
+  "english_design_reviewed": false,
+  "replacement_payload_produced": false,
+  "formal_writes": false,
+  "governance_limit": "本C完成，建议适格真实A裁处现锁P/C；后继修改须另锁并按适用真实链办理。"
+}

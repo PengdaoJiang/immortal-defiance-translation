@@ -1,0 +1,77 @@
+{
+  "candidate_accepted": false,
+  "pipeline_sha256": "B614575A80AB01119019D0C228A26513F5DC1909D8489F4886DADA2D937E761A",
+  "functions": [
+    "validate_baseline_manifest",
+    "read_and_validate_baseline",
+    "apply_patches（内部validate_patch_ledger）",
+    "segment_corpus",
+    "chinese_alignment_scopes",
+    "chinese_alignment_batches",
+    "chinese_alignment_batch_input_manifest",
+    "chinese_alignment_batch_subject_sha256",
+    "governed_subject_sha256",
+    "validate_task_receipts",
+    "validate_receipt_chain（既有链）",
+    "validate_m1_alignment_batch_artifacts（既有链）"
+  ],
+  "root_before": ".",
+  "root_candidate": ".\\build\\cli-construction\\m3-local-three-m1-producer-20261006-ad\\job-01",
+  "relocation": "仅本进程p.ROOT重定位至本job；配置只读，函数与验证器原样；不运行正式事务",
+  "baseline_validated": true,
+  "critical_before": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+  "critical_candidate": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+  "old_accepted_receipts": 546,
+  "old_accepted_batches_validated": 182,
+  "producer_only_receipts_valid": true,
+  "producer_only_receipt_count": 182,
+  "candidate_accepted_chains": 0,
+  "candidate_scope_count": 2093,
+  "unchanged_scope_payload_count": 2090,
+  "changed_paragraph_count": 3,
+  "unchanged_paragraph_records": 120704,
+  "preserved_unresolvable_count": 57,
+  "candidate_manifest_count": 182,
+  "changed_scope_input_count": 9,
+  "new_patch_results": [
+    {
+      "patch_id": "PATCH-M1-M3-0079-L9017",
+      "issue_id": "ISSUE-M1-M3-0079-L9017",
+      "kind": "replace_text",
+      "source_line": 9017,
+      "applied_occurrences": 1,
+      "output_records": 1,
+      "reason": "六欲魔君以气息判断境阶并说距婴变一步，邻文称这等修为；仅将该处化身后期的身改神，保观察者、惊疑及未到婴变，不把随即被否定的婴变丹猜测写成事实。"
+    },
+    {
+      "patch_id": "PATCH-M1-M3-0079-L17889",
+      "issue_id": "ISSUE-M1-M3-0079-L17889",
+      "kind": "replace_text",
+      "source_line": 17889,
+      "applied_occurrences": 1,
+      "output_records": 1,
+      "reason": "同段成功化神、他的修为及失珠后降至元婴构成境阶连续关系；仅将该处化身中期的身改神，保没了此珠的条件及第二元神的日后意义。"
+    },
+    {
+      "patch_id": "PATCH-M1-M3-0079-L18517",
+      "issue_id": "ISSUE-M1-M3-0079-L18517",
+      "kind": "replace_text",
+      "source_line": 18517,
+      "applied_occurrences": 1,
+      "output_records": 1,
+      "reason": "同段先婴变期修士后每一个婴便期修士，前段又为婴变中期；仅将后一便改变，保中年男子自信及未见此人的限度。"
+    }
+  ],
+  "patch_records_before": 400,
+  "patch_records_after": 403,
+  "applied_patch_records_before": 388,
+  "applied_patch_records_after": 391,
+  "not_executed": [
+    "本轮完整P/C/A链校验（C/A尚未发生）",
+    "本轮validate_chinese_alignment完整接受验证",
+    "m1-assemble",
+    "全库入口与M2/M3验证",
+    "根目录任何安装或正式写入"
+  ],
+  "errors": []
+}

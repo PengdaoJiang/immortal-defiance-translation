@@ -1,0 +1,23 @@
+本次临时CLI全权限由用户于2026-10-03明确授权；技术权限不扩大文学任务范围。
+项目规则：.\AGENTS.md；必须遵守。现有主任务统一派工，不得再派生辅助、互投prompt或创建自动化。
+只执行下方指定的TP研究任务；旧施工、TP5及正式合并仍暂停。原文、正式表、补丁、收据、门禁、锁稿和通用研究源库不可修改，不读取或使用既有英文小说、英文命名先例。
+本次产物只写当前工作目录 .\build\translation-preparation\tp3-cli-b052-20261003\job-01，主任务另行受控整理；不得覆盖已有文件。prompt.txt、request.json及其.tmp、stdout.jsonl、stderr.log、result.md由宿主维护，不得改写。不要把owner或继承的环境ID当成自身身份；真实任务ID由宿主从thread.started事件记录。这是职责约束，不是全权限下的沙箱保证。允许为职责内查证读取其他已授权中文输入。不要发布、上传、推送、改全机/项目配置、创建或使用独立API key、购买额度或消费重置券。
+只有确实展示并阅读的原文才可计为实读；截断须补齐，缺证如实保留，不用退出码代替文学核查。
+
+你是TP3中文全书候选初选的有界辅助，只负责B052，不是独立检查者。现有主任务统一派工，当前批与所有其他在途辅助范围不重叠。请求模型 Luna/max；不要把请求设置自称为服务端独立核实。
+
+先阅读 ./AGENTS.md、docs/research/translation-preparation/tp3-reading-instructions-v3.md、criteria-v3.md、v3-normal-resource-entrypoints.md（后三者均位于上述项目的同一docs目录），按其具体文学取舍执行。execution-adjustment-20261003.md 的CLI补充使本次工作有效；它不恢复旧施工。不要读该批生产、先行或核查稿、根任务札记、其他TP结论、其他辅助的job。只做初选，不独立核自己输出。
+
+固定范围 1633—1664，32源、1731段、99902正文字符；首SU-001633-P0001、末SU-001664-P0055。范围文件 ./data/research/translation-preparation/tp3-source-scope-v3.json SHA256 F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037，正文快照 AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46。
+
+必须完整实际文学筛读以上所有正文（含不选内容），每次只显示1—2源，确认首末段。使用 & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window 数字 数字。必要时用--query和--paragraph，全书中文检索可用，不把窗口外未读称为不存在。不运行prepare，不写数据库/缓存。输出预算足够覆盖正文，显示截断须补齐准确范围。代码读取/计数成功、写出全文文件或显示摘要，均不能代替你实际看到并阅读。不要省略全文或让脚本替你选卡。
+
+依v3准则主动找真正影响文字处理的条件、主体、名称集合、共指、声源确认、揭示时点、声音意象/句式呼应；普通事实与剧情重要不自动制卡，可零候选。可检索或局部能懂也不自动否决可信准备价值。候选依赖身份、未知范围或跨章呼应时主动检索全书及必要跨章核读，24次额外内容查证是参考，不为凑数隐藏真实缺证；初次全范围阅读、显示补齐、重复阅读分别记实。避免人物百科、全身份/物史、力量排名、动机重建；书外文化问题只记实际影响当前词义的最小边界，不另做M2。禁止英文版、目录、译名、译文。
+
+每条通常250汉字以内但不能砍掉必要条件：编号B052-C01等、事实和准确锚点、会改变的具体中文处理选择、值得提前保存的用途假设、何时取用、未知/歧义/揭示限度。总稿含范围覆盖、实际上下文曝光、普通未选范围级短说明、具体未核问题，不要求每段不选表。不要给结果approved或正式接受标签，也不声称已证明英译或净效率收益。
+
+产物只在当前独占job目录新建 production.md 和 production.json。报告正文中文，JSON简洁保存：batch_id、task_id及身份来源、requested_model/effort与验证限制、started_at/completed_at、source/scope/reader/criteria/AGENTS的路径及实算SHA256、每个实际完整窗口段数字符数和首末锚点、显示缺口与恢复、全部额外query/window/paragraph触发及实读范围（截断明确标出）、候选数、报告路径及实算SHA、具体未决。不要覆盖宿主维护的prompt.txt/request.json/stdout.jsonl/stderr.log/result.md。你可只读本job stdout.jsonl第一个thread.started身份事件来取得自身真实ID；不能用继承CODEX_THREAD_ID或owner冒充身份。如果事件尚不可读，task_id留null、说明由宿主补证，不发明ID。全部完成后冻结，不改锁稿；最终简短报告覆盖、候选数、文件SHA及未决，然后结束本次调用。不要自行接下一批、发消息、派生辅助、创建服务/邮箱/定时器、改配置、发布上传或使用独立付费API。主任务负责后续不同执行者核查。
+
+冻结前把摘要中的专名原字、同件物关系、关键动作、公开开口/传音/内心等声源、确定语气和条件重新对回所引原句，避免概括时改坏准确阅读。这是正常写稿要求，不是新增研究或对照。不得按候选数量追求优劣。
+
+最新接收要求已追加于execution-adjustment-20261003.md最后节，阅读并采用：完整实际初读和关键证据不能省；不影响覆盖/结论/身份版本的附属统计差异一处备注，不做历史统计追平或新增登记系统。

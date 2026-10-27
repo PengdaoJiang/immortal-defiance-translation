@@ -1,0 +1,1164 @@
+{
+  "artifact_id": "r1-20260920-return-three-n0-rework.producer",
+  "date": "2026-09-20",
+  "producer_task_id": "/root",
+  "context_policy": "full-context",
+  "status": "proposed-awaiting-independent-review",
+  "subject_sha256": null,
+  "canonicalization": "C = uppercase SHA256 of UTF-8 JSON, ensure_ascii=False, sort_keys=True, separators=(comma,colon), no final newline.",
+  "input_locks": [
+    {
+      "path": "仙逆.txt",
+      "bytes": 20375366,
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "bytes": 20375175,
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "bytes": 80834594,
+      "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "bytes": 1370066,
+      "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+    },
+    {
+      "path": "data/editorial/patches.json",
+      "bytes": 142020,
+      "sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+    },
+    {
+      "path": "data/nomenclature/schema.md",
+      "bytes": 21960,
+      "sha256": "3986359D71B47A58E52297E5F009717E61EA768500C394F596AB7B24280C0AC6"
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+      "bytes": 2077560,
+      "sha256": "ACBAE9E17235ECDFDDFBE89FAE2F568567F31F76DF9FD53047C72B6E21B4FC5F"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260920-parallel-n0-983-994.adjudication.md",
+      "bytes": 25342,
+      "sha256": "D9CB51E8C20A2AB9D6F3054E0D14CE6A6A0CAB41B30695675B94AC75A982A9CE"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+      "bytes": 9605,
+      "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-homeward-name-token-rework.adjudication.md",
+      "bytes": 16158,
+      "sha256": "CAA46089FC48085024305D820C992091DC64C5734C1588FABB66F7FCFF7DEDA6"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-n0-971-982-rework.producer.json",
+      "bytes": 230979,
+      "sha256": "C034F991D5D5B3C3E5403C176A412AB8BFF4EB15688322FD35838DAE5E35C1AF"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-n0-971-982-rework.amendment.producer.json",
+      "bytes": 18563,
+      "sha256": "8BDBE134AA9FE6DCBA2BC8BBB29A53F66D1974407056E5C3B9E20F351611363E"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-n0-971-982-rework.adjudication.md",
+      "bytes": 16146,
+      "sha256": "A18ABA4696C182E1A493AABE9EFBE56C264FBF9BB250FC236D1E3D6690D0AEB6"
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "bytes": 1705292,
+      "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F"
+    },
+    {
+      "path": "data/nomenclature/forms.tsv",
+      "bytes": 61453,
+      "sha256": "F3B0E4C186266D3DD126D66B13389C687141492FA9C7358EFB5DEACB00BB75EC"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "bytes": 2261200,
+      "sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "bytes": 126633,
+      "sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A"
+    },
+    {
+      "path": "[local-profile]/.codex/worktrees/3900/immortal-defiance-translation/data/nomenclature/discovery/r1-20260920-parallel-n0-983-994.counter-review.md",
+      "bytes": 27693,
+      "sha256": "05E4CEFAEF952B9C39D20BAA8CEC0CAA0544ADAF097D17A780116C5BC540F906"
+    }
+  ],
+  "payload": {
+    "complete_n0_proposals": [
+      {
+        "scope_id": "SU-000983",
+        "original_record": {
+          "scope_id": "SU-000983",
+          "batch_id": "M2-N0-V08-10",
+          "source_critical_sha256": "238078AA0A7920C82F588ABA6F3C3ADEEFD0DB31CF534718B0C10AFE98ACDABD",
+          "inventory_status": "inventoried",
+          "item_ids": [
+            "NOM-000879",
+            "NOM-000880",
+            "NOM-000881",
+            "NOM-002028",
+            "NOM-003073",
+            "NOM-003074",
+            "NOM-003076",
+            "NOM-003077"
+          ],
+          "findings": "SU-000983-P0001至P0003交代涂司把无器灵的三叉戟化作三峰、欲以星球山魂养成宝魂；P0006至P0031写联盟大长老虚空子抵达并率众入妖灵之地；P0032至P0058转入炼魂部落围取火妖都城，十三护住黑色石像，欧阳华最终逼降守军。",
+          "candidate_boundaries": "P0017的昆虚圣地是可送人进入且后文会毁灭的特定处所；P0026的霞姨、夕萱分别构成受限亲称与人物自称。P0037的火妖城与P0039起的火妖都城同指早先称帝都妖泉的郡都；P0041逐字点出妖帅木韵、蝎金。古妖九灵已有较早候选账承接，本批只确认复现。",
+          "exclusions": "三叉戟始终只有器形、旧主与养魂经历，没有专名。P0053魂灭是欧阳华发动数百万族人祭幡的战场号令，且更早多作魂魄灭亡的普通述谓，不据单次喝令另立术名。老祖石像是NOM-000881的受控称形，我主石像含说话者领属，不作独立名称。",
+          "rationale": "本章把星空强者入境与火妖郡改朝换代并置。称名判断依靠人物自报、统帅点名及都城复指；号令、领属短语和无名旧器则按其实际句法留在叙事层，不由强烈效果反造专名。",
+          "producer_task_id": "/root/m2_178_200_close_read",
+          "status": "producer-reviewed"
+        },
+        "original_record_c": "3873F36F5BF902AA69D21521FF33B0A7CFBB225C30A498ACABBCAE1859A33DEC",
+        "new_record": {
+          "scope_id": "SU-000983",
+          "batch_id": "M2-N0-V08-10",
+          "source_critical_sha256": "238078AA0A7920C82F588ABA6F3C3ADEEFD0DB31CF534718B0C10AFE98ACDABD",
+          "inventory_status": "inventoried",
+          "item_ids": [
+            "NOM-000879",
+            "NOM-000880",
+            "NOM-000881",
+            "NOM-002028",
+            "NOM-003073",
+            "NOM-003074",
+            "NOM-003076",
+            "NOM-003077"
+          ],
+          "findings": "SU-000983-P0001至P0003交代涂司把无器灵的三叉戟化作三峰、欲以星球山魂养成宝魂；P0006至P0031写联盟大长老虚空子抵达并率众入妖灵之地；P0032至P0058转入炼魂部落围取火妖都城，十三护住黑色石像，欧阳华最终逼降守军。",
+          "candidate_boundaries": "P0007孙善自报全名，接已裁N11982-C-SUN；P0008明说并非联盟长老团成员。P0017昆虚圣地是可送人进入的特定处所，接既有受限place表层，不把圣地、昆虚其他组织和星域一概合并。P0026霞姨为受限亲称、夕萱为人物自称。古妖九灵完整表层本书首见本章P0035，NOM-002028在本章首项集合中是正确的；撤回旧文“较早候选账承接、本批只确认复现”。火妖城P0037、火妖都城P0039接既裁同一都城路线，早先帝都妖泉的597P0037发言者为古妖，不是妖帝；P0041点出木韵、蝎金的妖帅身份。",
+          "exclusions": "三叉戟未获专名，但有器物、旧主和养魂经历，保留既裁未名器物及有条件比较路线，不因无名而从盘点删除，不自动并入异主三叉戟。P0053魂灭为欧阳华发令，P0054众族人共同祭幡响应；本场未展示可脱离该动员独立归名的术式，不另立术名，理由不只是出现次数。老祖石像、我主石像接NOM-000881受限称形，后者含领属；人物、宗祖崇拜、被抬器物和后续化身不是可互换的同一层。P0045–52蝎铠大汉之死与P0055青甲女子感应可依场景关联蝎金、木韵，但本段不是二人分别自报名及性别。",
+          "rationale": "保留旧稿正确的两线并置、器物先史及称名判断；修订的重点是完整表层首见不能由已有候选账倒推更早，已裁孙善发现也不能在本章丢掉。郡都路线沿独立裁定，受限表层不扩为昆虚诸项或所有三叉戟合一。",
+          "producer_task_id": "/root",
+          "status": "proposed-awaiting-independent-review",
+          "local_candidate_keys": [
+            "N11982-C-SUN"
+          ]
+        },
+        "field_deltas": [
+          {
+            "field": "candidate_boundaries",
+            "old_value": "P0017的昆虚圣地是可送人进入且后文会毁灭的特定处所；P0026的霞姨、夕萱分别构成受限亲称与人物自称。P0037的火妖城与P0039起的火妖都城同指早先称帝都妖泉的郡都；P0041逐字点出妖帅木韵、蝎金。古妖九灵已有较早候选账承接，本批只确认复现。",
+            "new_value": "P0007孙善自报全名，接已裁N11982-C-SUN；P0008明说并非联盟长老团成员。P0017昆虚圣地是可送人进入的特定处所，接既有受限place表层，不把圣地、昆虚其他组织和星域一概合并。P0026霞姨为受限亲称、夕萱为人物自称。古妖九灵完整表层本书首见本章P0035，NOM-002028在本章首项集合中是正确的；撤回旧文“较早候选账承接、本批只确认复现”。火妖城P0037、火妖都城P0039接既裁同一都城路线，早先帝都妖泉的597P0037发言者为古妖，不是妖帝；P0041点出木韵、蝎金的妖帅身份。"
+          },
+          {
+            "field": "exclusions",
+            "old_value": "三叉戟始终只有器形、旧主与养魂经历，没有专名。P0053魂灭是欧阳华发动数百万族人祭幡的战场号令，且更早多作魂魄灭亡的普通述谓，不据单次喝令另立术名。老祖石像是NOM-000881的受控称形，我主石像含说话者领属，不作独立名称。",
+            "new_value": "三叉戟未获专名，但有器物、旧主和养魂经历，保留既裁未名器物及有条件比较路线，不因无名而从盘点删除，不自动并入异主三叉戟。P0053魂灭为欧阳华发令，P0054众族人共同祭幡响应；本场未展示可脱离该动员独立归名的术式，不另立术名，理由不只是出现次数。老祖石像、我主石像接NOM-000881受限称形，后者含领属；人物、宗祖崇拜、被抬器物和后续化身不是可互换的同一层。P0045–52蝎铠大汉之死与P0055青甲女子感应可依场景关联蝎金、木韵，但本段不是二人分别自报名及性别。"
+          },
+          {
+            "field": "rationale",
+            "old_value": "本章把星空强者入境与火妖郡改朝换代并置。称名判断依靠人物自报、统帅点名及都城复指；号令、领属短语和无名旧器则按其实际句法留在叙事层，不由强烈效果反造专名。",
+            "new_value": "保留旧稿正确的两线并置、器物先史及称名判断；修订的重点是完整表层首见不能由已有候选账倒推更早，已裁孙善发现也不能在本章丢掉。郡都路线沿独立裁定，受限表层不扩为昆虚诸项或所有三叉戟合一。"
+          },
+          {
+            "field": "producer_task_id",
+            "old_value": "/root/m2_178_200_close_read",
+            "new_value": "/root"
+          },
+          {
+            "field": "status",
+            "old_value": "producer-reviewed",
+            "new_value": "proposed-awaiting-independent-review"
+          },
+          {
+            "field": "local_candidate_keys",
+            "old_value": null,
+            "new_value": [
+              "N11982-C-SUN"
+            ]
+          }
+        ]
+      },
+      {
+        "scope_id": "SU-000984",
+        "original_record": {
+          "scope_id": "SU-000984",
+          "batch_id": "M2-N0-V08-10",
+          "source_critical_sha256": "61E8C58EA88B98E040C5ECEE2314C9490D71C6D87CA4D58EFEEBCE57BEAAD9C7",
+          "inventory_status": "inventoried",
+          "item_ids": [
+            "NOM-000882",
+            "NOM-000883",
+            "NOM-003078",
+            "NOM-003079",
+            "NOM-003080"
+          ],
+          "findings": "SU-000984-P0004至P0020依次显出木妖郡峡谷水潭、草原下古传送阵及五座仙府的进入条件；P0021至P0035写云仙道侣王巍、胡娟在外府等候并谈到剑灵所修不灭灵决；P0036至P0057转入风妖郡地下圣地，姚惜雪以毁容、尸气与恨意换取风妖传承。",
+          "candidate_boundaries": "木妖郡在P0004以完整行政地名出现；第五座仙府在P0020作为必须开启外围四府方可进入的最终府邸成立。不灭灵决在P0033有赠术者、修炼者及第八至第九层进境。P0049的独立风妖才承担NOM-000882实体称号，P0036的风妖郡仍只归NOM-000883地点。",
+          "exclusions": "峡谷、水潭、草原和地下溶洞虽有明确方位与机关，却没有独立名称；仙界之阵只是传送阵来历的强调句。云仙道侣、王巍与胡娟已有各自归属，青霜是否存活是人物悬念，不产生新称名。",
+          "rationale": "本篇用三处隐秘空间响应天象，真正越过词项门槛的是完整郡名、编号仙府与有层次可修的术名。无名地貌和阵法来源只负责铺设机关，风妖的实体义也必须等待P0049的独立用法。",
+          "producer_task_id": "/root/m2_178_200_close_read",
+          "status": "producer-reviewed"
+        },
+        "original_record_c": "A45064DC95064AD461CD937550368524E893E14993CCAB1188B35962B3EDAE12",
+        "new_record": {
+          "scope_id": "SU-000984",
+          "batch_id": "M2-N0-V08-10",
+          "source_critical_sha256": "61E8C58EA88B98E040C5ECEE2314C9490D71C6D87CA4D58EFEEBCE57BEAAD9C7",
+          "inventory_status": "inventoried",
+          "item_ids": [
+            "NOM-000882",
+            "NOM-000883",
+            "NOM-003078",
+            "NOM-003079",
+            "NOM-003080"
+          ],
+          "findings": "P0001–10从天象转到木妖郡峡谷，水潭显出一张有目光、微笑和话语的脸；此行动者尚未在本段具名。P0011–20写异香、魂幡受抑的草原、地下古传送阵以及外围四府最后一层须全部开启的条件。P0021–35由冷清仙府转入王巍、胡娟相伴的温暖，并谈剑灵修不灭灵决。P0036–57写风妖郡内姚惜雪的恨、认可和传承交易；P0058–67返回王林一行，王林想起炼魂部落、十三与虎咆，以及昔日冒险救人的自陈。",
+          "candidate_boundaries": "木妖郡P0004是完整郡名；不由地点名给P0007–10潭面行动者命名为木妖。第五座仙府P0020为须开启外围四府末层才可进入的目标。不灭灵决P0033明确已至第八层、向第九层迈入而未说已经突破。风妖郡P0036归NOM-000883，独立认可者风妖P0049归NOM-000882；传承所声称的代价不是本章已发生的最终结果。P0030伉俪作为夫妻／伴侣关系的文化语须入N0，P0031由云仙道侣、王巍与胡娟落实本场指向，不增第三个人物。P0012心旷神恬保存字面与香气引出的心神舒展安宁，不擅校为心旷神怡；作为需辨传统成语关系的诗性表达候选，尚未完成N1。雕栏玉砌、玉树临风、风起云涌接本稿的较早用例召回队列，不作为本章新造专名。",
+          "exclusions": "峡谷、水潭、草原、溶洞及古阵未具专属名，但保留潭面行动者与古阵的场景功能；仙界之阵强调来历，不凭感叹号创术名。伉俪不是所有道侣关系的自动婚姻判定。心旷神恬描述感受而非命名异香法术，不能因本场有超常力量就造术名；也不能仅因非常用字形宣告源误。云仙道侣与两人回既有归属，青霜存亡仍是人物疑问，不新增青霜别名。",
+          "rationale": "本章不只堆置三处机关空间；冷清与伉俪温暖、姚惜雪的恨、王林的故人记忆共同构成情感转场。因此完整盘点须保留无名行动者和文化语，而不能只认有编号、有层次的法术与府邸。完整风妖研究仍由另链负责，风妖新返工未裁，不拿它代签本章N0。",
+          "producer_task_id": "/root",
+          "status": "proposed-awaiting-independent-review",
+          "local_candidate_keys": [
+            "R3985-C-KANGLI",
+            "R3985-C-XINKUANG"
+          ]
+        },
+        "field_deltas": [
+          {
+            "field": "findings",
+            "old_value": "SU-000984-P0004至P0020依次显出木妖郡峡谷水潭、草原下古传送阵及五座仙府的进入条件；P0021至P0035写云仙道侣王巍、胡娟在外府等候并谈到剑灵所修不灭灵决；P0036至P0057转入风妖郡地下圣地，姚惜雪以毁容、尸气与恨意换取风妖传承。",
+            "new_value": "P0001–10从天象转到木妖郡峡谷，水潭显出一张有目光、微笑和话语的脸；此行动者尚未在本段具名。P0011–20写异香、魂幡受抑的草原、地下古传送阵以及外围四府最后一层须全部开启的条件。P0021–35由冷清仙府转入王巍、胡娟相伴的温暖，并谈剑灵修不灭灵决。P0036–57写风妖郡内姚惜雪的恨、认可和传承交易；P0058–67返回王林一行，王林想起炼魂部落、十三与虎咆，以及昔日冒险救人的自陈。"
+          },
+          {
+            "field": "candidate_boundaries",
+            "old_value": "木妖郡在P0004以完整行政地名出现；第五座仙府在P0020作为必须开启外围四府方可进入的最终府邸成立。不灭灵决在P0033有赠术者、修炼者及第八至第九层进境。P0049的独立风妖才承担NOM-000882实体称号，P0036的风妖郡仍只归NOM-000883地点。",
+            "new_value": "木妖郡P0004是完整郡名；不由地点名给P0007–10潭面行动者命名为木妖。第五座仙府P0020为须开启外围四府末层才可进入的目标。不灭灵决P0033明确已至第八层、向第九层迈入而未说已经突破。风妖郡P0036归NOM-000883，独立认可者风妖P0049归NOM-000882；传承所声称的代价不是本章已发生的最终结果。P0030伉俪作为夫妻／伴侣关系的文化语须入N0，P0031由云仙道侣、王巍与胡娟落实本场指向，不增第三个人物。P0012心旷神恬保存字面与香气引出的心神舒展安宁，不擅校为心旷神怡；作为需辨传统成语关系的诗性表达候选，尚未完成N1。雕栏玉砌、玉树临风、风起云涌接本稿的较早用例召回队列，不作为本章新造专名。"
+          },
+          {
+            "field": "exclusions",
+            "old_value": "峡谷、水潭、草原和地下溶洞虽有明确方位与机关，却没有独立名称；仙界之阵只是传送阵来历的强调句。云仙道侣、王巍与胡娟已有各自归属，青霜是否存活是人物悬念，不产生新称名。",
+            "new_value": "峡谷、水潭、草原、溶洞及古阵未具专属名，但保留潭面行动者与古阵的场景功能；仙界之阵强调来历，不凭感叹号创术名。伉俪不是所有道侣关系的自动婚姻判定。心旷神恬描述感受而非命名异香法术，不能因本场有超常力量就造术名；也不能仅因非常用字形宣告源误。云仙道侣与两人回既有归属，青霜存亡仍是人物疑问，不新增青霜别名。"
+          },
+          {
+            "field": "rationale",
+            "old_value": "本篇用三处隐秘空间响应天象，真正越过词项门槛的是完整郡名、编号仙府与有层次可修的术名。无名地貌和阵法来源只负责铺设机关，风妖的实体义也必须等待P0049的独立用法。",
+            "new_value": "本章不只堆置三处机关空间；冷清与伉俪温暖、姚惜雪的恨、王林的故人记忆共同构成情感转场。因此完整盘点须保留无名行动者和文化语，而不能只认有编号、有层次的法术与府邸。完整风妖研究仍由另链负责，风妖新返工未裁，不拿它代签本章N0。"
+          },
+          {
+            "field": "producer_task_id",
+            "old_value": "/root/m2_178_200_close_read",
+            "new_value": "/root"
+          },
+          {
+            "field": "status",
+            "old_value": "producer-reviewed",
+            "new_value": "proposed-awaiting-independent-review"
+          },
+          {
+            "field": "local_candidate_keys",
+            "old_value": null,
+            "new_value": [
+              "R3985-C-KANGLI",
+              "R3985-C-XINKUANG"
+            ]
+          }
+        ]
+      },
+      {
+        "scope_id": "SU-000985",
+        "original_record": {
+          "scope_id": "SU-000985",
+          "batch_id": "M2-N0-V08-10",
+          "source_critical_sha256": "5AF1E670886B269040AB8A9A7C29701B75473032FEB75005519E78561EE407F4",
+          "inventory_status": "inventoried",
+          "item_ids": [
+            "NOM-003081"
+          ],
+          "findings": "SU-000985-P0001至P0005回收王林早年关于善恶与报偿的回答；P0006至P0014写他以石盘开启第四座仙府，并调整仙府令牌上的神识，使司徒南等人可安全进入；P0015至P0049则写众人先见黑色石像与膜拜异力，随后分路破禁。",
+          "candidate_boundaries": "第四座仙府在P0006由石盘所通目标锁定，并于SU-000993-P0016再次以同一外围府邸复指。仙府令牌的完整表层首见更早在SU-000942-P0024，本篇P0014补足它能承载神识许可、约束仙府之灵的通行作用。",
+          "exclusions": "巴掌大的石盘只有材质、大小和开启功能，没有专属称呼；仙府之灵是对守护或控制力量的关系描述。黑色石像仍为NOM-000881同一器物，众人对其熟悉感和膜拜冲动不构成第二件石像。",
+          "rationale": "本篇的关键不是新增法器名字，而是两件未等同之物各司其职：石盘开启路径，令牌修改进入许可。保留第四座仙府与令牌的稳定表层，同时不把功能相近强行并物。",
+          "producer_task_id": "/root/m2_178_200_close_read",
+          "status": "producer-reviewed"
+        },
+        "original_record_c": "E3ED7D9D57DA30A11132AF374DA2A38F67705617874DFE1310193C216DB7188F",
+        "new_record": {
+          "scope_id": "SU-000985",
+          "batch_id": "M2-N0-V08-10",
+          "source_critical_sha256": "5AF1E670886B269040AB8A9A7C29701B75473032FEB75005519E78561EE407F4",
+          "inventory_status": "inventoried",
+          "item_ids": [
+            "NOM-003081"
+          ],
+          "findings": "P0001–5接前章回忆，复述548P0024–28的自我辩说：王林衡量避险与救人，仍选择不负十三，不是关于善恶报偿的抽象回答。P0006–14王林取出石盘交司徒南并说明旧禁制；司徒南等以石盘入第四仙府破禁，令牌仍在王林手中，神识权限另作调整。P0015–28王林独自散神识，与被炼魂族人抬行的黑色石像之力相合，看见长期膜拜画面；祭拜者是炼魂族人，不是司徒南一行。P0029–49王林归来与族人、十三相见，魂幡随之呼应，白气聚入石像；不得写成众人先见石像再分路破禁。",
+          "candidate_boundaries": "第四座仙府P0006保留NOM-003081本章首形。仙府令牌承已裁942P0024完整表层及本章P0013–14通行许可，不与石盘并物。有所为有所不为、君子不立危墙之下的完整用语分别先见548P0024/P0025，本章P0001/P0002为王林回忆同一救人抉择，新增文化表达候选首锚应归548而非985。非亲非故、循规蹈矩、无愧于心另记较早用例与此处语气，不因四字句式统一造专名。石像异力可由本章族人长期祭拜说明本地形成过程，不能当成全文宗教源流研究已经完成。",
+          "exclusions": "石盘虽无专名仍是独立开路器物，与留在王林手中的令牌分列；仙府之灵只由本场关系句说明守护／攻击功能，未据此并入四魂或花仙。黑色石像归NOM-000881，族人膜拜画面、王林感受异力与物体本身分层，不增第二件石像；本章白气不另造术法或独立人格。“君子不立危墙之下”是被引来权衡而非无条件奉行的格言，不把王林自述升成叙述者的普遍教义。",
+          "rationale": "本篇的关键不是新增法器名字，而是两件未等同之物各司其职：石盘开启路径，令牌修改进入许可。保留第四座仙府与令牌的稳定表层，同时不把功能相近强行并物。",
+          "producer_task_id": "/root",
+          "status": "proposed-awaiting-independent-review",
+          "local_candidate_keys": []
+        },
+        "field_deltas": [
+          {
+            "field": "findings",
+            "old_value": "SU-000985-P0001至P0005回收王林早年关于善恶与报偿的回答；P0006至P0014写他以石盘开启第四座仙府，并调整仙府令牌上的神识，使司徒南等人可安全进入；P0015至P0049则写众人先见黑色石像与膜拜异力，随后分路破禁。",
+            "new_value": "P0001–5接前章回忆，复述548P0024–28的自我辩说：王林衡量避险与救人，仍选择不负十三，不是关于善恶报偿的抽象回答。P0006–14王林取出石盘交司徒南并说明旧禁制；司徒南等以石盘入第四仙府破禁，令牌仍在王林手中，神识权限另作调整。P0015–28王林独自散神识，与被炼魂族人抬行的黑色石像之力相合，看见长期膜拜画面；祭拜者是炼魂族人，不是司徒南一行。P0029–49王林归来与族人、十三相见，魂幡随之呼应，白气聚入石像；不得写成众人先见石像再分路破禁。"
+          },
+          {
+            "field": "candidate_boundaries",
+            "old_value": "第四座仙府在P0006由石盘所通目标锁定，并于SU-000993-P0016再次以同一外围府邸复指。仙府令牌的完整表层首见更早在SU-000942-P0024，本篇P0014补足它能承载神识许可、约束仙府之灵的通行作用。",
+            "new_value": "第四座仙府P0006保留NOM-003081本章首形。仙府令牌承已裁942P0024完整表层及本章P0013–14通行许可，不与石盘并物。有所为有所不为、君子不立危墙之下的完整用语分别先见548P0024/P0025，本章P0001/P0002为王林回忆同一救人抉择，新增文化表达候选首锚应归548而非985。非亲非故、循规蹈矩、无愧于心另记较早用例与此处语气，不因四字句式统一造专名。石像异力可由本章族人长期祭拜说明本地形成过程，不能当成全文宗教源流研究已经完成。"
+          },
+          {
+            "field": "exclusions",
+            "old_value": "巴掌大的石盘只有材质、大小和开启功能，没有专属称呼；仙府之灵是对守护或控制力量的关系描述。黑色石像仍为NOM-000881同一器物，众人对其熟悉感和膜拜冲动不构成第二件石像。",
+            "new_value": "石盘虽无专名仍是独立开路器物，与留在王林手中的令牌分列；仙府之灵只由本场关系句说明守护／攻击功能，未据此并入四魂或花仙。黑色石像归NOM-000881，族人膜拜画面、王林感受异力与物体本身分层，不增第二件石像；本章白气不另造术法或独立人格。“君子不立危墙之下”是被引来权衡而非无条件奉行的格言，不把王林自述升成叙述者的普遍教义。"
+          },
+          {
+            "field": "producer_task_id",
+            "old_value": "/root/m2_178_200_close_read",
+            "new_value": "/root"
+          },
+          {
+            "field": "status",
+            "old_value": "producer-reviewed",
+            "new_value": "proposed-awaiting-independent-review"
+          },
+          {
+            "field": "local_candidate_keys",
+            "old_value": null,
+            "new_value": []
+          }
+        ]
+      }
+    ],
+    "new_candidate_proposals": [
+      {
+        "proposal_key": "R3985-C-KANGLI",
+        "stable_item_id": null,
+        "status": "proposed-N0-local-candidate-not-complete-N1",
+        "item_record_without_stable_id": {
+          "zh_form": "伉俪",
+          "kind": "cultural-concept",
+          "first_source_unit": "SU-000984",
+          "context_anchor": "SU-000984-P0030",
+          "depth": "B",
+          "cultural_density": "medium",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "本场指王巍与胡娟相伴之情，冷清仙府因二人相守而温暖；七处表层用例均在V08，关系措辞不能机械套给所有道侣。 历史语义与文化来路待中文N1，不因角色身份已有条目而漏掉关系词。"
+        },
+        "novel_use": "本场指王巍与胡娟相伴之情，冷清仙府因二人相守而温暖；七处表层用例均在V08，关系措辞不能机械套给所有道侣。",
+        "remaining_uncertainty": "历史语义与文化来路待中文N1，不因角色身份已有条目而漏掉关系词。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "accessed_at": "2026-09-20",
+        "producer_task_id": "/root"
+      },
+      {
+        "proposal_key": "R3985-C-XINKUANG",
+        "stable_item_id": null,
+        "status": "proposed-N0-local-candidate-not-complete-N1",
+        "item_record_without_stable_id": {
+          "zh_form": "心旷神恬",
+          "kind": "poetic-compound",
+          "first_source_unit": "SU-000984",
+          "context_anchor": "SU-000984-P0012",
+          "depth": "B",
+          "cultural_density": "medium",
+          "recurrence_scope": "single",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "草原香气使妖灵之人心神舒展安宁；恬字原样保留，异香作用与表达本身的词性分别处理。 与既有文化表达的关系待中文N1；本稿未判作者首创、未判错字，不声称有已立M1疑案。"
+        },
+        "novel_use": "草原香气使妖灵之人心神舒展安宁；恬字原样保留，异香作用与表达本身的词性分别处理。",
+        "remaining_uncertainty": "与既有文化表达的关系待中文N1；本稿未判作者首创、未判错字，不声称有已立M1疑案。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "accessed_at": "2026-09-20",
+        "producer_task_id": "/root"
+      },
+      {
+        "proposal_key": "R3985-C-YOUSUOWEI",
+        "stable_item_id": null,
+        "status": "proposed-N0-local-candidate-not-complete-N1",
+        "item_record_without_stable_id": {
+          "zh_form": "有所为有所不为",
+          "kind": "allusion",
+          "first_source_unit": "SU-000548",
+          "context_anchor": "SU-000548-P0024",
+          "depth": "B",
+          "cultural_density": "medium",
+          "recurrence_scope": "cross-volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "王林在救十三与虎咆的风险中说明有所取舍，985P1作为故事回忆复述。 传统出处待中文N1；只据本书用法，不借常识替代典源检索。"
+        },
+        "novel_use": "王林在救十三与虎咆的风险中说明有所取舍，985P1作为故事回忆复述。",
+        "remaining_uncertainty": "传统出处待中文N1；只据本书用法，不借常识替代典源检索。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "accessed_at": "2026-09-20",
+        "producer_task_id": "/root"
+      },
+      {
+        "proposal_key": "R3985-C-WEIQIANG",
+        "stable_item_id": null,
+        "status": "proposed-N0-local-candidate-not-complete-N1",
+        "item_record_without_stable_id": {
+          "zh_form": "君子不立危墙之下",
+          "kind": "allusion",
+          "first_source_unit": "SU-000548",
+          "context_anchor": "SU-000548-P0025",
+          "depth": "B",
+          "cultural_density": "medium",
+          "recurrence_scope": "cross-volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "以避险格言陈述不值得涉险的一面，后接但字转折与无愧于心的救人选择；985P2复述。 不能自动换成另一传统句式或认作某经典原句，典源与转述关系待中文N1。"
+        },
+        "novel_use": "以避险格言陈述不值得涉险的一面，后接但字转折与无愧于心的救人选择；985P2复述。",
+        "remaining_uncertainty": "不能自动换成另一传统句式或认作某经典原句，典源与转述关系待中文N1。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "accessed_at": "2026-09-20",
+        "producer_task_id": "/root"
+      }
+    ],
+    "inherited_sun": {
+      "candidate": {
+        "proposal_key": "N11982-C-SUN",
+        "stable_item_id": null,
+        "status": "proposed-N0-local-candidate-not-complete-N1",
+        "item_record_without_stable_id": {
+          "zh_form": "孙善",
+          "kind": "person-name",
+          "first_source_unit": "SU-000983",
+          "context_anchor": "SU-000983-P0007",
+          "depth": "C",
+          "cultural_density": "medium",
+          "recurrence_scope": "cross-volume",
+          "mistranslation_risk": "high",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "inventoried",
+          "canonical_owner_id": "",
+          "notes": "本地义：凌天候邀来的孙姓紫袍长老，对后到大长老自报名孙善；479曾以分身赴天运子寿宴，身带三眼紫貂，981复到。 义界：非孙泰，非初卷其他孙长老；983P8明说不是联盟长老团成员，不能由敬称误授该成员身份。 余疑／范围：命名锚983，人物先现479；N0只保留完整名与连续人，不在本稿另签完整中文姓名分析。"
+        },
+        "novel_use": "凌天候邀来的孙姓紫袍长老，对后到大长老自报名孙善；479曾以分身赴天运子寿宴，身带三眼紫貂，981复到。",
+        "counterexamples": "非孙泰，非初卷其他孙长老；983P8明说不是联盟长老团成员，不能由敬称误授该成员身份。",
+        "remaining_uncertainty": "命名锚983，人物先现479；N0只保留完整名与连续人，不在本稿另签完整中文姓名分析。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "accessed_at": "2026-09-20",
+        "external_provenance": "not-researched-in-this-N0",
+        "producer_task_id": "/root/r1_n0_530_541_counter"
+      },
+      "candidate_c": "610448E7C45F96F2C16FF757D98B0DF62CEDFC15F8CAAE0FD1D3F2213B434653",
+      "effective_title": {
+        "proposal_key": "N11982-F-SUN-TITLE",
+        "form_id": null,
+        "target_item_or_proposal_key": "N11982-C-SUN",
+        "zh_form": "孙长老",
+        "relation_type": "other",
+        "first_source_unit": "SU-000479",
+        "context_anchor": "SU-000479#heading",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "天运子所迎来自修真联盟的紫袍孙姓者，后在981与983连续；FORM254属于孙大柱，不承接本表层。204P55孙镇伟之父另有明示身份；313P30/38/39是公孙长老内的子串，不按字串并人。 当前critical中，本人物“孙长老”表层先见SU-000479#heading；同章P47–58落实紫袍、三眼紫貂来客，P51为正文称呼及分身来贺证据，不再作为表层首锚。孙善全名仍以SU-000983-P0007为首锚，人物先现、敬称先现与全名先现分列。",
+        "status": "proposed-bounded-surface",
+        "import_constraint": "限定本关系，不据other宣布自由替换或自动合并既有研究项；局部key待统一绑定，不写正式表。"
+      },
+      "effective_title_c": "5755652D219169301856E574E601DB86D36C825EACFBAA31AA645A80C4763F67"
+    },
+    "cultural_recall_routes": [
+      {
+        "zh_form": "玉树临风",
+        "earliest_surface_hit": "SU-000376-P0060",
+        "local_anchor": "SU-000984-P0023",
+        "local_boundary": "较早描绘人物木雕的风姿，本场写王巍；不是新树种、法宝名或人物称号。",
+        "disposition": "bounded-cultural-recall-pending-N1-routing",
+        "stable_item_id": null,
+        "remaining_uncertainty": "只接受此处召回与义界；尚未裁定全书同义集合、历史典源或新增独立item/form。不得在装配时静默丢弃，也不强迫每个四字短语另立专名。"
+      },
+      {
+        "zh_form": "雕栏玉砌",
+        "earliest_surface_hit": "SU-000196-P0011",
+        "local_anchor": "SU-000984-P0021",
+        "local_boundary": "本书已有建筑描写，本场渲染仙府精美并与孤冷对照；不自动拆成两件专名建筑或坐实每一材料。",
+        "disposition": "bounded-cultural-recall-pending-N1-routing",
+        "stable_item_id": null,
+        "remaining_uncertainty": "只接受此处召回与义界；尚未裁定全书同义集合、历史典源或新增独立item/form。不得在装配时静默丢弃，也不强迫每个四字短语另立专名。"
+      },
+      {
+        "zh_form": "风起云涌",
+        "earliest_surface_hit": "SU-000030-P0011",
+        "local_anchor": "SU-000984-P0001",
+        "local_boundary": "30的暗竞争比喻与834／984的实际天气变化分开；不能只保留字面自然现象，也不能一概视为同一典故引用。",
+        "disposition": "bounded-cultural-recall-pending-N1-routing",
+        "stable_item_id": null,
+        "remaining_uncertainty": "只接受此处召回与义界；尚未裁定全书同义集合、历史典源或新增独立item/form。不得在装配时静默丢弃，也不强迫每个四字短语另立专名。"
+      },
+      {
+        "zh_form": "非亲非故",
+        "earliest_surface_hit": "SU-000188-P0001",
+        "local_anchor": "SU-000985-P0001",
+        "local_boundary": "较早用语及548救人自陈在前；此处强调无亲故仍救人的选择，不作为亲属实体名。",
+        "disposition": "bounded-cultural-recall-pending-N1-routing",
+        "stable_item_id": null,
+        "remaining_uncertainty": "只接受此处召回与义界；尚未裁定全书同义集合、历史典源或新增独立item/form。不得在装配时静默丢弃，也不强迫每个四字短语另立专名。"
+      },
+      {
+        "zh_form": "循规蹈矩",
+        "earliest_surface_hit": "SU-000548-P0026",
+        "local_anchor": "SU-000985-P0003",
+        "local_boundary": "本场由不求否定，描述不以顺循准则为唯一行事方式；不命名宗门戒律。",
+        "disposition": "bounded-cultural-recall-pending-N1-routing",
+        "stable_item_id": null,
+        "remaining_uncertainty": "只接受此处召回与义界；尚未裁定全书同义集合、历史典源或新增独立item/form。不得在装配时静默丢弃，也不强迫每个四字短语另立专名。"
+      },
+      {
+        "zh_form": "无愧于心",
+        "earliest_surface_hit": "SU-000548-P0026",
+        "local_anchor": "SU-000985-P0003",
+        "local_boundary": "本场由但求强调人物内在评价，与前项否定形成对照；不是已设定的一项修炼境界。",
+        "disposition": "bounded-cultural-recall-pending-N1-routing",
+        "stable_item_id": null,
+        "remaining_uncertainty": "只接受此处召回与义界；尚未裁定全书同义集合、历史典源或新增独立item/form。不得在装配时静默丢弃，也不强迫每个四字短语另立专名。"
+      }
+    ],
+    "unnamed_tracking": [
+      {
+        "scope_id": "SU-000984",
+        "anchor": "SU-000984-P0007",
+        "continuation": "P0008–P0010",
+        "editorial_label": "木妖郡水潭显脸者",
+        "zh_form": null,
+        "meaning": "从浮出之物到人脸、幽光目视、微笑及等待话语，保留为行动者而非纯地貌。",
+        "limit": "本场未具名，不从木妖郡造木妖名或判定身份。"
+      }
+    ],
+    "outside_scope_limits": [
+      {
+        "scope_id": "SU-000548",
+        "proposal_keys": [
+          "R3985-C-YOUSUOWEI",
+          "R3985-C-WEIQIANG"
+        ],
+        "disposition": "two-first-attestation-candidates-only-not-full-N0"
+      },
+      {
+        "scope_id": "SU-000479",
+        "disposition": "inherit-Sun-title-heading-only-no-new-full-N0"
+      }
+    ],
+    "composition_constraints": [
+      "已裁孙善候选及修正后的孙长老表层按原producer责任继承，不能采用原P51首锚；全名首锚983P7。",
+      "983的八个旧item_ids保持；孙善待真实分稳定ID后加入983首项集合。984保留五旧ID并加本稿两局部候选；985仅保留3081，两伦理表达新增首项归548。不能只导入旧ID集合而遗漏局部候选。",
+      "既裁残夜／返乡N1对983的有限notes只供义界继承，不得覆盖本次完整N0后继；风妖新生产待审，不借签其完整N1。",
+      "本组三完整N0仅为新提案；未接受其余七个返工scope，也不扩大M2-N0-V08-10整批。989／994沿外部第三裁。",
+      "未写正式或候选coverage，未分配ID／收据，未写补丁或源文，未运行装配；正式subject须在有权的后续组包时重算。"
+    ]
+  },
+  "source_units": [
+    {
+      "source_unit_id": "SU-000983",
+      "ordinal": 983,
+      "volume_id": "V08",
+      "volume_number": 8,
+      "volume_title_zh": "联盟隐秘",
+      "declared_start": 997,
+      "declared_end": 997,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "虚空子",
+      "heading_critical": "第997章 虚空子",
+      "heading_diplomatic": "第997章 虚空子",
+      "source_line_start": 61826,
+      "source_line_end": 61884,
+      "paragraph_count": 58,
+      "character_count": 3358,
+      "source_anchor_sha256": "C513069879A9DB6533B7F20ED6A004D393EC7BA39B814C83D8D9D1F174BF4277",
+      "critical_sha256": "238078AA0A7920C82F588ABA6F3C3ADEEFD0DB31CF534718B0C10AFE98ACDABD",
+      "flags": [],
+      "patch_ids": []
+    },
+    {
+      "source_unit_id": "SU-000984",
+      "ordinal": 984,
+      "volume_id": "V08",
+      "volume_number": 8,
+      "volume_title_zh": "联盟隐秘",
+      "declared_start": 998,
+      "declared_end": 998,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "姚惜雪的恨（1）",
+      "heading_critical": "第998章 姚惜雪的恨（1）",
+      "heading_diplomatic": "第998章 姚惜雪的恨（1）",
+      "source_line_start": 61887,
+      "source_line_end": 61954,
+      "paragraph_count": 67,
+      "character_count": 3492,
+      "source_anchor_sha256": "85E8C5D4CD9EC4CBB180D27733DFD9A050C51CD578E5A226F2D3BA988447024F",
+      "critical_sha256": "61E8C58EA88B98E040C5ECEE2314C9490D71C6D87CA4D58EFEEBCE57BEAAD9C7",
+      "flags": [],
+      "patch_ids": []
+    },
+    {
+      "source_unit_id": "SU-000985",
+      "ordinal": 985,
+      "volume_id": "V08",
+      "volume_number": 8,
+      "volume_title_zh": "联盟隐秘",
+      "declared_start": 999,
+      "declared_end": 999,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "姚惜雪的恨（2）",
+      "heading_critical": "第999章 姚惜雪的恨（2）",
+      "heading_diplomatic": "第999章 姚惜雪的恨（2）",
+      "source_line_start": 61957,
+      "source_line_end": 62006,
+      "paragraph_count": 49,
+      "character_count": 2517,
+      "source_anchor_sha256": "745A315DF7B4C4FC80B26B2889D4861F32B42144E00C1AC7C23C8627D2CB02D3",
+      "critical_sha256": "5AF1E670886B269040AB8A9A7C29701B75473032FEB75005519E78561EE407F4",
+      "flags": [],
+      "patch_ids": []
+    }
+  ],
+  "reading": {
+    "windows": {
+      "30": [
+        [
+          11,
+          11
+        ]
+      ],
+      "188": [
+        [
+          1,
+          1
+        ]
+      ],
+      "196": [
+        [
+          11,
+          11
+        ]
+      ],
+      "199": [
+        [
+          21,
+          21
+        ]
+      ],
+      "252": [
+        [
+          7,
+          7
+        ]
+      ],
+      "376": [
+        [
+          60,
+          60
+        ]
+      ],
+      "548": [
+        [
+          19,
+          30
+        ]
+      ],
+      "597": [
+        [
+          31,
+          42
+        ]
+      ],
+      "834": [
+        [
+          46,
+          46
+        ]
+      ],
+      "983": [
+        [
+          1,
+          58
+        ]
+      ],
+      "984": [
+        [
+          1,
+          67
+        ]
+      ],
+      "985": [
+        [
+          1,
+          49
+        ]
+      ],
+      "1038": [
+        [
+          44,
+          48
+        ]
+      ],
+      "1081": [
+        [
+          41,
+          45
+        ]
+      ],
+      "1096": [
+        [
+          46,
+          50
+        ]
+      ],
+      "1099": [
+        [
+          28,
+          32
+        ]
+      ],
+      "1106": [
+        [
+          7,
+          11
+        ],
+        [
+          42,
+          46
+        ]
+      ],
+      "1203": [
+        [
+          19,
+          22
+        ]
+      ]
+    },
+    "unique_paragraphs": 239,
+    "projection_fields": [
+      "paragraph_id",
+      "source_line",
+      "critical_sha256"
+    ],
+    "projection_c": "A65243E58E445E5B3F864B9D363AF83722C97854CF9EC8F7CA42B9421A23B0B1",
+    "headings": [
+      "SU-000983#heading",
+      "SU-000984#heading",
+      "SU-000985#heading"
+    ],
+    "note": "174段三全文加65段范围外实际阅读，复读不累计；全书搜索命中不算连续实读。"
+  },
+  "surface_search_hits": {
+    "伉俪": [
+      {
+        "paragraph_id": "SU-000984-P0030",
+        "source_line": 61917,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001038-P0046",
+        "source_line": 65257,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001081-P0043",
+        "source_line": 67683,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001096-P0048",
+        "source_line": 68572,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001099-P0030",
+        "source_line": 68739,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001106-P0009",
+        "source_line": 69113,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001106-P0044",
+        "source_line": 69148,
+        "count": 1
+      }
+    ],
+    "有所为有所不为": [
+      {
+        "paragraph_id": "SU-000548-P0024",
+        "source_line": 35342,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000985-P0001",
+        "source_line": 61958,
+        "count": 1
+      }
+    ],
+    "君子不立危墙之下": [
+      {
+        "paragraph_id": "SU-000548-P0025",
+        "source_line": 35343,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000985-P0002",
+        "source_line": 61959,
+        "count": 1
+      }
+    ],
+    "心旷神恬": [
+      {
+        "paragraph_id": "SU-000984-P0012",
+        "source_line": 61899,
+        "count": 1
+      }
+    ],
+    "玉树临风": [
+      {
+        "paragraph_id": "SU-000376-P0060",
+        "source_line": 24111,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000984-P0023",
+        "source_line": 61910,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001037-P0046",
+        "source_line": 65205,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001095-P0056",
+        "source_line": 68520,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001126-P0019",
+        "source_line": 70274,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001160-P0006",
+        "source_line": 72261,
+        "count": 1
+      }
+    ],
+    "雕栏玉砌": [
+      {
+        "paragraph_id": "SU-000196-P0011",
+        "source_line": 11341,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000199-P0021",
+        "source_line": 11656,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000346-P0059",
+        "source_line": 21982,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000553-P0008",
+        "source_line": 35706,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000648-P0030",
+        "source_line": 41869,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000967-P0041",
+        "source_line": 60935,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000984-P0021",
+        "source_line": 61908,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000990-P0055",
+        "source_line": 62302,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001700-P0024",
+        "source_line": 104261,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001770-P0008",
+        "source_line": 108349,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001770-P0009",
+        "source_line": 108350,
+        "count": 1
+      }
+    ],
+    "风起云涌": [
+      {
+        "paragraph_id": "SU-000030-P0011",
+        "source_line": 1143,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000834-P0046",
+        "source_line": 53107,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000841-P0050",
+        "source_line": 53500,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000946-P0017",
+        "source_line": 59676,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000954-P0053",
+        "source_line": 60165,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000977-P0003",
+        "source_line": 61472,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000984-P0001",
+        "source_line": 61888,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000997-P0001",
+        "source_line": 62692,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001000-P0039",
+        "source_line": 62931,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001003-P0012",
+        "source_line": 63098,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001008-P0008",
+        "source_line": 63399,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001013-P0050",
+        "source_line": 63796,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001088-P0050",
+        "source_line": 68114,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001095-P0037",
+        "source_line": 68501,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001099-P0043",
+        "source_line": 68752,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001103-P0036",
+        "source_line": 68972,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001133-P0005",
+        "source_line": 70662,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001142-P0058",
+        "source_line": 71213,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001243-P0016",
+        "source_line": 77095,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001402-P0008",
+        "source_line": 86208,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001839-P0045",
+        "source_line": 112411,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-002032-P0012",
+        "source_line": 123983,
+        "count": 1
+      }
+    ],
+    "非亲非故": [
+      {
+        "paragraph_id": "SU-000188-P0001",
+        "source_line": 10356,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000252-P0007",
+        "source_line": 15560,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000548-P0024",
+        "source_line": 35342,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000934-P0024",
+        "source_line": 58922,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000985-P0001",
+        "source_line": 61958,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001066-P0010",
+        "source_line": 66697,
+        "count": 1
+      }
+    ],
+    "循规蹈矩": [
+      {
+        "paragraph_id": "SU-000548-P0026",
+        "source_line": 35344,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000985-P0003",
+        "source_line": 61960,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001186-P0005",
+        "source_line": 73850,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001355-P0025",
+        "source_line": 83479,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001982-P0006",
+        "source_line": 120979,
+        "count": 1
+      }
+    ],
+    "无愧于心": [
+      {
+        "paragraph_id": "SU-000548-P0026",
+        "source_line": 35344,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-000985-P0003",
+        "source_line": 61960,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001355-P0044",
+        "source_line": 83498,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001366-P0021",
+        "source_line": 84117,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001924-P0036",
+        "source_line": 117435,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001924-P0037",
+        "source_line": 117436,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001924-P0038",
+        "source_line": 117437,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-002021-P0053",
+        "source_line": 123395,
+        "count": 1
+      }
+    ],
+    "古妖九灵": [
+      {
+        "paragraph_id": "SU-000983-P0035",
+        "source_line": 61861,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001019-P0035",
+        "source_line": 64141,
+        "count": 1
+      },
+      {
+        "paragraph_id": "SU-001019-P0036",
+        "source_line": 64142,
+        "count": 1
+      }
+    ]
+  }
+}

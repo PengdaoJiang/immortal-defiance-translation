@@ -1,0 +1,425 @@
+{
+  "batch_id": "B042",
+  "role": "有界辅助，仅负责中文全书候选初选；不是独立检查者",
+  "task_id": "01a0ff68-3b87-7423-b00a-9050cab5e489",
+  "task_id_source": {
+    "path": "./build/translation-preparation/tp3-cli-b042-20261003/job-01/stdout.jsonl",
+    "event": "首个 thread.started",
+    "read_only": true
+  },
+  "requested_model": "gpt-6-luna (Luna)",
+  "requested_effort": "max",
+  "request_verification_limit": "请求配置值；未作服务端独立核实",
+  "started_at": "2026-10-03T09:36:56.078043+08:00",
+  "completed_at": "2026-10-03T10:20:49+08:00",
+  "inputs": [
+    {
+      "kind": "project_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "kind": "reading_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "kind": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "kind": "normal_resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "kind": "execution_adjustment",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "kind": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "kind": "source_snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "kind": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  ],
+  "scope": {
+    "first_source": 1313,
+    "last_source": 1344,
+    "source_count": 32,
+    "paragraph_count": 1710,
+    "body_characters": 101700,
+    "first_anchor": "SU-001313-P0001",
+    "last_anchor": "SU-001344-P0051",
+    "full_windows": [
+      {
+        "from": 1313,
+        "to": 1314,
+        "paragraphs": 112,
+        "body_chars": 6401,
+        "first": "SU-001313-P0001",
+        "last": "SU-001314-P0055"
+      },
+      {
+        "from": 1315,
+        "to": 1316,
+        "paragraphs": 108,
+        "body_chars": 6256,
+        "first": "SU-001315-P0001",
+        "last": "SU-001316-P0051"
+      },
+      {
+        "from": 1317,
+        "to": 1318,
+        "paragraphs": 101,
+        "body_chars": 6680,
+        "first": "SU-001317-P0001",
+        "last": "SU-001318-P0046"
+      },
+      {
+        "from": 1319,
+        "to": 1320,
+        "paragraphs": 90,
+        "body_chars": 6322,
+        "first": "SU-001319-P0001",
+        "last": "SU-001320-P0045"
+      },
+      {
+        "from": 1321,
+        "to": 1322,
+        "paragraphs": 117,
+        "body_chars": 6348,
+        "first": "SU-001321-P0001",
+        "last": "SU-001322-P0055"
+      },
+      {
+        "from": 1323,
+        "to": 1324,
+        "paragraphs": 101,
+        "body_chars": 6258,
+        "first": "SU-001323-P0001",
+        "last": "SU-001324-P0047"
+      },
+      {
+        "from": 1325,
+        "to": 1326,
+        "paragraphs": 116,
+        "body_chars": 6391,
+        "first": "SU-001325-P0001",
+        "last": "SU-001326-P0058"
+      },
+      {
+        "from": 1327,
+        "to": 1328,
+        "paragraphs": 103,
+        "body_chars": 6356,
+        "first": "SU-001327-P0001",
+        "last": "SU-001328-P0048"
+      },
+      {
+        "from": 1329,
+        "to": 1330,
+        "paragraphs": 106,
+        "body_chars": 6242,
+        "first": "SU-001329-P0001",
+        "last": "SU-001330-P0051"
+      },
+      {
+        "from": 1331,
+        "to": 1332,
+        "paragraphs": 114,
+        "body_chars": 6316,
+        "first": "SU-001331-P0001",
+        "last": "SU-001332-P0057"
+      },
+      {
+        "from": 1333,
+        "to": 1334,
+        "paragraphs": 112,
+        "body_chars": 6469,
+        "first": "SU-001333-P0001",
+        "last": "SU-001334-P0051"
+      },
+      {
+        "from": 1335,
+        "to": 1336,
+        "paragraphs": 112,
+        "body_chars": 6504,
+        "first": "SU-001335-P0001",
+        "last": "SU-001336-P0057"
+      },
+      {
+        "from": 1337,
+        "to": 1338,
+        "paragraphs": 108,
+        "body_chars": 6411,
+        "first": "SU-001337-P0001",
+        "last": "SU-001338-P0054"
+      },
+      {
+        "from": 1339,
+        "to": 1340,
+        "paragraphs": 107,
+        "body_chars": 6286,
+        "first": "SU-001339-P0001",
+        "last": "SU-001340-P0056"
+      },
+      {
+        "from": 1341,
+        "to": 1342,
+        "paragraphs": 105,
+        "body_chars": 6311,
+        "first": "SU-001341-P0001",
+        "last": "SU-001342-P0053"
+      },
+      {
+        "from": 1343,
+        "to": 1344,
+        "paragraphs": 98,
+        "body_chars": 6149,
+        "first": "SU-001343-P0001",
+        "last": "SU-001344-P0051"
+      }
+    ],
+    "window_totals": {
+      "paragraphs": 1710,
+      "body_characters": 101700
+    }
+  },
+  "read_exposure": {
+    "initial_full_windows": 16,
+    "sources_per_initial_window": 2,
+    "initial_pass_complete": true,
+    "repeat_full_windows": 0,
+    "display_gaps": [
+      {
+        "anchor": "SU-001339-P0051",
+        "chars": 45,
+        "repair": "单独完整显示并阅读；原文：闪雷族大长老略有犹豫，但眼看那漩涡就要消散，却是来不及多想身子向前一晃，冲入漩涡黑洞！"
+      }
+    ],
+    "other_display_gaps": 0,
+    "empty_probe": "SU-001340-P0057 返回空值；源实际末段 P0056"
+  },
+  "extra_checks": {
+    "queries": [
+      {
+        "query": "雷分六道",
+        "hits": 4,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001314-P0009",
+          "SU-001323-P0011",
+          "SU-001328-P0021",
+          "SU-001341-P0007"
+        ]
+      },
+      {
+        "query": "九雷为限",
+        "hits": 1,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001328-P0016"
+        ]
+      },
+      {
+        "query": "万界封魂鞭",
+        "hits": 3,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001338-P0037",
+          "SU-001338-P0043",
+          "SU-001343-P0043"
+        ]
+      },
+      {
+        "query": "仿制而出的鞭子",
+        "hits": 1,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001338-P0012"
+        ]
+      },
+      {
+        "query": "香火是一种毒",
+        "hits": 1,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001313-P0047"
+        ]
+      },
+      {
+        "query": "轻易绝不去修",
+        "hits": 1,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001320-P0033"
+        ]
+      },
+      {
+        "query": "这香火有毒",
+        "hits": 1,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001341-P0034"
+        ]
+      },
+      {
+        "query": "一百遍啊一百遍",
+        "hits": 1,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001332-P0028"
+        ]
+      },
+      {
+        "query": "昆极鞭",
+        "hits": 150,
+        "result_complete": true,
+        "display_truncated": true,
+        "visible_read_ids": [
+          "SU-000456-P0048",
+          "SU-001337-P0053",
+          "SU-001337-P0054",
+          "SU-001344-P0051",
+          "SU-001345-P0002",
+          "SU-001345-P0003",
+          "SU-001346-P0057",
+          "SU-001353-P0010",
+          "SU-001353-P0011"
+        ],
+        "note": "结果数据标完整；调用输出在显示层截断。只计屏显并实际阅读的命中；未声称读完150条。",
+        "additional_visible_range_note": "SU-001338附近另有若干屏显命中，但截断日志未保留完整锚点清单；不据此声称遍读。"
+      },
+      {
+        "query": "一部分元神夺舍",
+        "hits": 2,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001315-P0009",
+          "SU-001327-P0028"
+        ]
+      },
+      {
+        "query": "不打算真正夺舍",
+        "hits": 0,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [],
+        "note": "精确短语零命中，不推论近义文本不存在。"
+      },
+      {
+        "query": "于非肉身",
+        "hits": 3,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001333-P0051",
+          "SU-001334-P0008",
+          "SU-001346-P0015"
+        ]
+      },
+      {
+        "query": "没打算真正夺舍",
+        "hits": 1,
+        "result_complete": true,
+        "display_truncated": false,
+        "read_ids": [
+          "SU-001315-P0013"
+        ]
+      }
+    ],
+    "paragraph_lookups": [
+      {
+        "phase": "display-gap-repair",
+        "trigger": "--paragraph SU-001339-P0051",
+        "read_ids": [
+          "SU-001339-P0051"
+        ],
+        "display": "完整显示并阅读，45字"
+      },
+      {
+        "phase": "end-boundary-probe",
+        "trigger": "--paragraph SU-001340-P0057",
+        "read_ids": [],
+        "display": "返回空值；源末段确认至P0056，不计作正文实读"
+      },
+      {
+        "phase": "cross-chapter-context",
+        "trigger": "--paragraph SU-001353-P0009 至 P0012（逐段调用）",
+        "read_ids": [
+          "SU-001353-P0009",
+          "SU-001353-P0010",
+          "SU-001353-P0011",
+          "SU-001353-P0012"
+        ],
+        "display": "四段均完整显示并阅读"
+      },
+      {
+        "phase": "freeze-recheck",
+        "trigger": "冻结前原句回核；逐段调用 --paragraph",
+        "read_ids": [
+          "SU-001313-P0047",
+          "SU-001341-P0034",
+          "SU-001314-P0009",
+          "SU-001328-P0013",
+          "SU-001328-P0023",
+          "SU-001315-P0009",
+          "SU-001315-P0013",
+          "SU-001320-P0021",
+          "SU-001323-P0031",
+          "SU-001337-P0053",
+          "SU-001338-P0012",
+          "SU-001338-P0037",
+          "SU-001353-P0010",
+          "SU-001342-P0020",
+          "SU-001344-P0044",
+          "SU-001342-P0001",
+          "SU-001342-P0010",
+          "SU-001342-P0015",
+          "SU-001343-P0006",
+          "SU-001343-P0019",
+          "SU-001344-P0049"
+        ],
+        "display": "21段均完整显示并阅读；与初读分别计数"
+      }
+    ],
+    "query_invocations": 13,
+    "paragraph_invocations": 27,
+    "total_lookup_invocations": 40,
+    "extra_window_invocations": 0,
+    "freeze_recheck_paragraph_count": 21
+  },
+  "candidate_count": 6,
+  "status": "候选初选；未标approved或正式接受",
+  "unresolved": [
+    "银衣女子身份及香火之毒／骗局说法的客观真伪。",
+    "整个太古星辰是否属于圈养之地；当前仅有王林推想及范围有限的局部设定。",
+    "万界封魂鞭的完整来历；目前材料含长老回忆及王林推测。",
+    "昆极鞭150个全书命中中未在截断显示里实读的部分。"
+  ],
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b042-20261003/job-01/production.md",
+    "sha256": "EC05282C39CF43433A243B710C4A86DB11277A2D67795ADBB0B8B8E2C4283506"
+  }
+}

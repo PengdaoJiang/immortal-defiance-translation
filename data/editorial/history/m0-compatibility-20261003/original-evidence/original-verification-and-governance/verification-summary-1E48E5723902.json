@@ -1,0 +1,277 @@
+{
+  "formal_acceptance": false,
+  "standard_build_exit_code": 0,
+  "critical_sha256": "E8066FE8CEAB63F68418CFA6E1A2B81471E96A919ABB5B190F71E4FA793C214D",
+  "current_m0_subject_sha256": "EA9B798DD1FDF8255B6945F080F1BD1FEA99157CB3E7247FEBB5EFEB4482B9AC",
+  "m0_chain": {
+    "valid": true,
+    "adjudication_receipt_id": "RCP-20260919-0003",
+    "errors": [],
+    "binding": "inherited-v6-with-fixed-operational-compatibility",
+    "current_subject_sha256": "EA9B798DD1FDF8255B6945F080F1BD1FEA99157CB3E7247FEBB5EFEB4482B9AC",
+    "accepted_historical_subject_sha256": "45EE706D0484A8BEC13B29C8079AB3FA3EB16DF80781FFADA1D24FAB604764C7",
+    "compatibility_path": "data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json",
+    "compatibility_sha256": "6CA0201A92993A439F05ED3D4C4A776D82BD4EC770CBE08AC0B4B6F676FEF48D",
+    "new_literary_acceptance": false,
+    "historical_schema_bytes_recovered": false,
+    "receipt_input_rewritten": false
+  },
+  "milestones": [
+    {
+      "milestone_id": "M0",
+      "state": "accepted",
+      "blockers": []
+    },
+    {
+      "milestone_id": "M1",
+      "state": "stale",
+      "blockers": [
+        "machine:ledger_valid",
+        "machine:all_scopes_final",
+        "artifact_lock:full_text_alignment_completed"
+      ]
+    },
+    {
+      "milestone_id": "M2",
+      "state": "in_progress",
+      "blockers": [
+        "machine:nomenclature_ledger_valid",
+        "machine:whole_corpus_inventory_complete",
+        "machine:chinese_research_complete",
+        "machine:chinese_stage_snapshot_captured",
+        "decision:chinese_nomenclature_research_completed"
+      ]
+    },
+    {
+      "milestone_id": "M3",
+      "state": "blocked",
+      "blockers": [
+        "dependency_not_accepted:M1",
+        "dependency_not_accepted:M2",
+        "machine:termbase_valid",
+        "machine:nomenclature_ledger_valid",
+        "machine:english_naming_complete",
+        "machine:english_naming_snapshot_captured",
+        "decision:english_naming_system_approved"
+      ]
+    },
+    {
+      "milestone_id": "M4",
+      "state": "blocked",
+      "blockers": [
+        "dependency_not_accepted:M3",
+        "machine:pilot_matrix_complete",
+        "machine:style_freeze_complete",
+        "decision:pilot_translation_approved",
+        "decision:style_guide_frozen"
+      ]
+    },
+    {
+      "milestone_id": "M5",
+      "state": "blocked",
+      "blockers": [
+        "dependency_not_accepted:M4",
+        "machine:all_source_units_have_complete_drafts",
+        "machine:all_m5_work_packages_produced",
+        "machine:metadata_draft_complete",
+        "machine:full_draft_snapshot_valid",
+        "machine:full_draft_approval_valid",
+        "decision:full_draft_accepted"
+      ]
+    },
+    {
+      "milestone_id": "M6",
+      "state": "blocked",
+      "blockers": [
+        "dependency_not_accepted:M5",
+        "machine:all_source_units_approved",
+        "machine:all_m6_work_packages_approved",
+        "machine:metadata_approved",
+        "machine:bilingual_target_snapshot_valid",
+        "machine:bilingual_edit_approval_valid",
+        "decision:bilingual_edit_approved"
+      ]
+    },
+    {
+      "milestone_id": "M7",
+      "state": "blocked",
+      "blockers": [
+        "dependency_not_accepted:M6",
+        "machine:bilingual_edit_accepted",
+        "machine:current_source_units_approved",
+        "machine:current_metadata_approved",
+        "machine:local_master_artifacts_valid",
+        "machine:local_master_approval_valid",
+        "decision:local_master_accepted"
+      ]
+    }
+  ],
+  "receipt_registry": {
+    "valid": true,
+    "receipt_count": 1737,
+    "accepted_chains": 441,
+    "errors": []
+  },
+  "termbase": {
+    "valid": false,
+    "foundation_valid": true,
+    "errors": [
+      "data/termbase/entities.tsv:349: '夜无忧' does not occur in recorded first unit SU-000899"
+    ],
+    "foundation_errors": []
+  },
+  "gate_ready": false,
+  "gate_blockers": [
+    "termbase_valid",
+    "chinese_alignment_ledger_valid",
+    "full_text_alignment_coverage_complete",
+    "nomenclature_ledger_valid",
+    "chinese_nomenclature_research_complete",
+    "chinese_nomenclature_snapshot_captured",
+    "english_naming_system_complete",
+    "representative_pilot_complete",
+    "style_freeze_complete",
+    "chinese_nomenclature_research_completed",
+    "english_naming_system_approved",
+    "pilot_translation_approved",
+    "style_guide_frozen",
+    "artifact_lock_drift:full_text_alignment_completed",
+    "milestone:M4:blocked"
+  ],
+  "v12_characters_reference": "635601",
+  "protected_inputs_unchanged": true,
+  "protected_input_results": [
+    {
+      "path": ".\\仙逆.txt",
+      "expected_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "actual_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": ".\\scripts\\novel_pipeline.py",
+      "expected_sha256": "1D2987A0578453B521A06812525E2A1A542F268A9EE82D823197FA08864000C6",
+      "actual_sha256": "1D2987A0578453B521A06812525E2A1A542F268A9EE82D823197FA08864000C6"
+    },
+    {
+      "path": ".\\scripts\\m2_recovery_successor.py",
+      "expected_sha256": "D16391FB71DA5173F31BE457B884A9982E37D1A84ABB74FD84D6CE5C73301FE4",
+      "actual_sha256": "D16391FB71DA5173F31BE457B884A9982E37D1A84ABB74FD84D6CE5C73301FE4"
+    },
+    {
+      "path": ".\\data\\editorial\\patches.json",
+      "expected_sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE",
+      "actual_sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+    },
+    {
+      "path": ".\\data\\editorial\\gate.json",
+      "expected_sha256": "F1E9741F42C929CB6DE4810E6C4C81184F2F95AA8AB3D61414EF63E7A53E8CBD",
+      "actual_sha256": "F1E9741F42C929CB6DE4810E6C4C81184F2F95AA8AB3D61414EF63E7A53E8CBD"
+    },
+    {
+      "path": ".\\data\\governance\\task-receipts.tsv",
+      "expected_sha256": "6F45242A8EF62D30E163EB40056C0359103D5650511616FD9F3E69E371858CEB",
+      "actual_sha256": "6F45242A8EF62D30E163EB40056C0359103D5650511616FD9F3E69E371858CEB"
+    },
+    {
+      "path": ".\\data\\governance\\schema.md",
+      "expected_sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
+      "actual_sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3"
+    },
+    {
+      "path": ".\\docs\\workflow\\route-revision-20260919.md",
+      "expected_sha256": "27A1C9659F9D9E3C2933D02C925298CDD2234F4AB361FC463CA092DACDCE2F54",
+      "actual_sha256": "27A1C9659F9D9E3C2933D02C925298CDD2234F4AB361FC463CA092DACDCE2F54"
+    },
+    {
+      "path": ".\\data\\termbase\\entities.tsv",
+      "expected_sha256": "A8AF362868122E57ECC730BA86B153C88165E37DE2A2A4A71654E4B40CCE1E5B",
+      "actual_sha256": "A8AF362868122E57ECC730BA86B153C88165E37DE2A2A4A71654E4B40CCE1E5B"
+    },
+    {
+      "path": ".\\build\\staging\\m1-source-merge-20261003-a\\仙逆.txt",
+      "expected_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "actual_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": ".\\build\\staging\\m1-source-merge-20261003-a\\scripts\\novel_pipeline.py",
+      "expected_sha256": "95E807282E1CAB1A308D339A1B4E96EC34500424ED293DEABFBB92D8477C3F27",
+      "actual_sha256": "95E807282E1CAB1A308D339A1B4E96EC34500424ED293DEABFBB92D8477C3F27"
+    },
+    {
+      "path": ".\\build\\staging\\m1-source-merge-20261003-a\\scripts\\m2_recovery_successor.py",
+      "expected_sha256": "D16391FB71DA5173F31BE457B884A9982E37D1A84ABB74FD84D6CE5C73301FE4",
+      "actual_sha256": "D16391FB71DA5173F31BE457B884A9982E37D1A84ABB74FD84D6CE5C73301FE4"
+    },
+    {
+      "path": ".\\build\\staging\\m1-source-merge-20261003-a\\data\\editorial\\patches.json",
+      "expected_sha256": "BE6678790EC4FBB0DB2E4C8B82996A6FB465CD935CF5C0B49C87FAAD24D6B6BD",
+      "actual_sha256": "BE6678790EC4FBB0DB2E4C8B82996A6FB465CD935CF5C0B49C87FAAD24D6B6BD"
+    },
+    {
+      "path": ".\\build\\staging\\m1-source-merge-20261003-a\\data\\editorial\\gate.json",
+      "expected_sha256": "F1E9741F42C929CB6DE4810E6C4C81184F2F95AA8AB3D61414EF63E7A53E8CBD",
+      "actual_sha256": "F1E9741F42C929CB6DE4810E6C4C81184F2F95AA8AB3D61414EF63E7A53E8CBD"
+    },
+    {
+      "path": ".\\build\\staging\\m1-source-merge-20261003-a\\data\\governance\\task-receipts.tsv",
+      "expected_sha256": "6F45242A8EF62D30E163EB40056C0359103D5650511616FD9F3E69E371858CEB",
+      "actual_sha256": "6F45242A8EF62D30E163EB40056C0359103D5650511616FD9F3E69E371858CEB"
+    },
+    {
+      "path": ".\\build\\staging\\m1-source-merge-20261003-a\\data\\governance\\schema.md",
+      "expected_sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
+      "actual_sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3"
+    },
+    {
+      "path": ".\\build\\staging\\m1-source-merge-20261003-a\\docs\\workflow\\route-revision-20260919.md",
+      "expected_sha256": "27A1C9659F9D9E3C2933D02C925298CDD2234F4AB361FC463CA092DACDCE2F54",
+      "actual_sha256": "27A1C9659F9D9E3C2933D02C925298CDD2234F4AB361FC463CA092DACDCE2F54"
+    },
+    {
+      "path": ".\\build\\staging\\m1-source-merge-20261003-a\\data\\termbase\\entities.tsv",
+      "expected_sha256": "A8AF362868122E57ECC730BA86B153C88165E37DE2A2A4A71654E4B40CCE1E5B",
+      "actual_sha256": "A8AF362868122E57ECC730BA86B153C88165E37DE2A2A4A71654E4B40CCE1E5B"
+    }
+  ],
+  "inherited_input_deltas": [
+    "scripts/m2_recovery_successor.py",
+    "scripts/novel_pipeline.py"
+  ],
+  "full_recovery_control_code_relation": "最终 recovery helper raw hash 相同；pipeline 仅添加三个 cache 依赖路径，恢复函数及锁／诊断判断全相同。",
+  "recovery_control_results": [
+    {
+      "root": ".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\formal-source-control",
+      "command": [
+        "python",
+        "-B",
+        "scripts/m2_recovery_successor.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"valid\": true,\n  \"literary_acceptance\": false,\n  \"registry_rows\": 1737,\n  \"historical_error_count\": 2190,\n  \"m1_relock_pending\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "root": ".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\final",
+      "command": [
+        "python",
+        "-B",
+        "scripts/m2_recovery_successor.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\final\\scripts\\m2_recovery_successor.py\", line 217, in <module>\n    state = pipeline._resolve_m2_repair_prestate(\n        report, critical_sha, corpus=corpus,\n        accidental_prewrite_recovery_manifest=pipeline.M2_RECOVERY_ROUTE_SUCCESSOR_PATH,\n    )\n  File \".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\final\\scripts\\novel_pipeline.py\", line 13851, in _resolve_m2_repair_prestate\n    incident, continuation = _validate_m2_accidental_prewrite_continuation(\n                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        accidental_prewrite_recovery_manifest,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        locks=locks,\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\final\\scripts\\novel_pipeline.py\", line 13532, in _validate_m2_accidental_prewrite_continuation\n    raise PipelineError(\n        \"M2 accidental-prewrite continuation critical transition has drifted\"\n    )\nnovel_pipeline.PipelineError: M2 accidental-prewrite continuation critical transition has drifted\n"
+    }
+  ],
+  "report_byte_locks": {
+    "delivery/build/reports/source-audit.json": "1B93121C0CE8039ACA0370371F151BE4E4F5F1481FB39EEA3ACD04EFB948288D",
+    "delivery/build/reports/termbase-audit.json": "2AA86486AF6CC14EC87ECDAFF6C3F2151F8A24CE660CDD77C9C96000205AEC46",
+    "delivery/build/reports/chinese-alignment-qa.json": "8552E082863CE4C7A5E379D3A9623A9914FB78776F0154F82CE6B60BA53B029C",
+    "delivery/build/reports/nomenclature-qa.json": "3645A3EAA800E098DB2ED8639B8E8F49AE89D58289F466CB279E83C8305293F6",
+    "delivery/build/reports/milestones.json": "CED5DD46A124FE306A851447A4DB9C586B513FA85F661ACA94663FD41ABAF587",
+    "delivery/build/reports/pretranslation-gate.json": "352EC1E6C7E402C82F3D11F19CF92DCC5E502E1E7878C43762218C2DBDB4913B"
+  },
+  "source_unit_counts": {
+    "volumes": 13,
+    "source_units": 2079,
+    "paragraphs": 120697
+  }
+}

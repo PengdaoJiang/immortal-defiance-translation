@@ -1,0 +1,147 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -23,6 +23,24 @@
+ from datetime import datetime, timedelta, timezone
+ from pathlib import Path
+ from typing import Any, Callable, Iterable, Sequence
++
++try:
++    from scripts.m3_m2_validation_reuse import (
++        M3M2AcceptanceReuseError,
++        M3M2AcceptanceReuseProof,
++        M3M2GuardReadSet,
++        _M3_M2_REUSE_PROOF_SEAL,
++        m3_m2_reuse_code_sha256s,
++        m3_m2_snapshot_binding,
++        require_current_m3_m2_reuse,
++    )
++except ModuleNotFoundError:
++    from m3_m2_validation_reuse import (  # type: ignore[no-redef]
++        M3M2AcceptanceReuseError,
++        M3M2AcceptanceReuseProof, M3M2GuardReadSet, _M3_M2_REUSE_PROOF_SEAL,
++        m3_m2_reuse_code_sha256s, m3_m2_snapshot_binding,
++        require_current_m3_m2_reuse,
++    )
+ 
+ try:
+     from scripts import pipeline_governance as _pipeline_governance
+@@ -6136,10 +6154,30 @@
+     *,
+     item_owners: dict[str, dict[str, str]],
+     tables: dict[str, list[dict[str, str]]],
+     m2_snapshot_path: Path = M2_NOMENCLATURE_SNAPSHOT_PATH,
++    _m2_acceptance_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None,
++    _current_critical_sha256: str | None = None,
+ ) -> str:
+     snapshot = load_json(m2_snapshot_path)
+-    if snapshot.get("schema_version") == 2:
++    if _m2_acceptance_reuse is not None:
++        proof, scope = _m2_acceptance_reuse
++        code_paths = (
++            Path(__file__),
++            Path(_pipeline_governance.__file__),
++            Path(_m2_recall_projection.__file__),
++            Path(__file__).with_name("m2_recovery_successor.py"),
++        )
++        try:
++            require_current_m3_m2_reuse(
++                proof,
++                scope=scope,
++                snapshot_path=m2_snapshot_path,
++                current_critical_sha256=_current_critical_sha256 or "",
++                code_paths=code_paths,
++            )
++        except M3M2AcceptanceReuseError as exc:
++            raise PipelineError(f"M3 M2 acceptance reuse rejected: {exc}") from exc
++    elif snapshot.get("schema_version") == 2:
+         require_m2_external_acceptance_for_m3(m2_snapshot_path)
+     if snapshot.get("status") != "captured":
+         raise PipelineError("M3 input manifest requires the captured M2 snapshot")
+@@ -6182,6 +6220,8 @@
+     dossier_path: str,
+     subject_sha256: str,
+     m2_snapshot_path: Path = M2_NOMENCLATURE_SNAPSHOT_PATH,
++    _m2_acceptance_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None,
++    _current_critical_sha256: str | None = None,
+ ) -> dict[str, Any]:
+     errors: list[str] = []
+     warnings: list[str] = []
+@@ -6213,6 +6253,8 @@
+         item_owners=item_owners,
+         tables=tables,
+         m2_snapshot_path=m2_snapshot_path,
++        _m2_acceptance_reuse=_m2_acceptance_reuse,
++        _current_critical_sha256=_current_critical_sha256,
+     )
+     if producer_receipt.get("input_sha256") != expected_input_sha256:
+         errors.append("producer input_sha256 does not match the current M2-bound M3 manifest")
+@@ -8253,5 +8295,60 @@
+     known_research_sources = set(research_source_metadata)
+ 
++    m3_validation_batches = m3_n2n4_batches(item_owners, tables["dossiers"])
++    m3_m2_reuse_scope = object()
++    m3_m2_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None
++    if (
++        external_route
++        and not _chinese_only
++        and m3_validation_batches
++        and any(row["status"] == "accepted" for row in m3_rows_by_item.values())
++        and not errors
++    ):
++        code_paths = (
++            Path(__file__),
++            Path(_pipeline_governance.__file__),
++            Path(_m2_recall_projection.__file__),
++            Path(__file__).with_name("m2_recovery_successor.py"),
++        )
++        snapshot_before = m3_m2_snapshot_binding(effective_m2_snapshot_path)
++        code_before = m3_m2_reuse_code_sha256s(code_paths)
++        guard_reads = M3M2GuardReadSet()
++        try:
++            with guard_reads:
++                guard_report = require_m2_external_acceptance_for_m3(
++                    effective_m2_snapshot_path
++                )
++            snapshot_after = m3_m2_snapshot_binding(effective_m2_snapshot_path)
++            code_after = m3_m2_reuse_code_sha256s(code_paths)
++            dependency_signatures = guard_reads.freeze()
++            if snapshot_after != snapshot_before:
++                raise M3M2AcceptanceReuseError("M2 snapshot changed during current validation")
++            if code_after != code_before:
++                raise M3M2AcceptanceReuseError("M3 guard or validation code changed during current validation")
++            if not guard_report.get("valid") or not guard_report.get("chinese_research_complete"):
++                raise M3M2AcceptanceReuseError("the current M2 guard did not return a complete valid report")
++            if (
++                critical_sha256 != snapshot_after[3]
++                or guard_report.get("chinese_projection_sha256") != snapshot_after[2]
++            ):
++                raise M3M2AcceptanceReuseError("the current guard, critical text, and M2 snapshot disagree")
++            m3_m2_reuse = (
++                M3M2AcceptanceReuseProof(
++                    snapshot_path=snapshot_after[0],
++                    snapshot_sha256=snapshot_after[1],
++                    chinese_projection_sha256=snapshot_after[2],
++                    source_critical_sha256=snapshot_after[3],
++                    current_critical_sha256=critical_sha256,
++                    dependency_signatures=dependency_signatures,
++                    code_sha256s=code_after,
++                    scope=m3_m2_reuse_scope,
++                    _seal=_M3_M2_REUSE_PROOF_SEAL,
++                ),
++                m3_m2_reuse_scope,
++            )
++        except M3M2AcceptanceReuseError as exc:
++            raise PipelineError(f"M3 current M2 validation cannot be reused: {exc}") from exc
++
+     for batch in m3_n2n4_batches(item_owners, tables["dossiers"]):
+         batch_id = batch["batch_id"]
+         item_ids = list(batch["item_ids"])
+@@ -8312,6 +8409,8 @@
+                     dossier_path=dossier_path,
+                     subject_sha256=subject_sha256,
+                     m2_snapshot_path=effective_m2_snapshot_path,
++                    _m2_acceptance_reuse=m3_m2_reuse,
++                    _current_critical_sha256=critical_sha256,
+                 )
+             except PipelineError as exc:
+                 artifact_report = {"errors": [str(exc)], "warnings": []}

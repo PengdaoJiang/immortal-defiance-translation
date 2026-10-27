@@ -1,0 +1,9 @@
+做一个有限技术诊断／必要最小候选，不作文学研究。只写本job，不改根代码、P/C/A锁稿、正式表、收据、门禁或配置；不派helper。根当前最终PROJECT A在另一job运行，所读pipeline65A396810D91DA96EEA6533D3044BE4FEBDBF4741CA45C7E0E412A9B2C7D0084在它结束前必须不动。你的产物不是自动采用。
+
+具体疑点：scripts/novel_pipeline.py 13107附近统一以validate_nomenclature的全阶段报告供audit.nomenclature和M2 snapshot，12611附近M2 milestone又用该报告valid/chinese_research_complete。当前v2正式M2接受后，_m2_external_english_permission变true，旧英语历史或尚未完成的M3可能进入默认英文校验；其错误有可能在project_row_receipts尾部把chinese_complete改false，从而错误显示M2 stale／M3 blocked。已有_chinese_only=True真实视图用于M2 formal transaction及require_m2_external_acceptance_for_m3，但build/audit/milestones看似没有分别消费。核实这是否是实际问题，不凭猜测修代码。
+
+用现有测试夹具或只读、明确隔离的内存模拟证明：合法接受M2后，单纯未完成/无效英语不能使M2失效；真正中文变更、无效M1/M2链或漂移仍应阻止M3。只读实际-p/-r的hash/结构可用于诊断，但禁止在任何正式或受审文件中造假A或receipt。测试合成身份仅限本job临时夹具，不能冒作真实文学审核。不要读入旧英文名称候选内容；技术字段/状态/计数及测试合成字符串已足够。
+
+若证实有问题，给最小candidate.patch和before/after副本及定向测试，复用既有真实_chinese_only视图，不凭M2 captured标志、缓存旧报告或删错误来冒通过。M3仍使用其全部英文研究/定名验证；M2真实中文QA、独立P/C/A、hash/staleness不减。历史v1行为除必要明确兼容外不变。不新增验收profile、证明包、注册层、配额、服务或全阶段第四审核。
+
+交diagnosis.md，写因果证据、最小影响范围、真实测试结果与局限；若不存在问题，明确no-change即可。所有候选只在job，主任务在当前M2文学接受后另行独立技术C及裁定才可实施，不能让这个诊断阻塞已完成文学审稿，也不能借此提前启动N2–N4或改旧英语表。身份取本job真实thread.started。使用Luna/max，任务完成即停。

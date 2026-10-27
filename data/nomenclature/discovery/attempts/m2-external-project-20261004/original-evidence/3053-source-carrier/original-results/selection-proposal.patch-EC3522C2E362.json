@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "proposal_status": "P only; apply only after independent C and third-task A explicitly adopt it",
+  "scope": {
+    "group_id": "M2-SCREEN-L499B-0209",
+    "item_id": "NOM-003053",
+    "anchor": "SU-001600-P0051",
+    "anchor_sha256": "B2C0AC1CECE0ED89591440CD853C52B71C188CF54258EEDF0D212A934E92B398"
+  },
+  "input": {
+    "path": "build/cli-construction/root-m2-combined-20261004-m/nomenclature/input-dispositions.json",
+    "sha256_before": "DBD3C9196E24CCA300E6EF8EEA66BA952FF180D166C5390858C7AE59A7F319BE",
+    "sha256_hypothetical_after_exact_existing_json_format": "7BD56BABED02D6C6FBC5B5C0112B755679937C3D21D97F07FE519D337E00439F",
+    "target_group_sha256_before_canonical_sorted_json": "401568A2B73DC626C9543769E88BAB9725E6BD5355A56CB27387066F5ADEE9CE",
+    "target_group_sha256_after_canonical_sorted_json": "921A20D72AE44AFEB2812A88E7CC34EA895506EA1B6E2B4B05B253C606B07A7C"
+  },
+  "changes": [
+    {
+      "path": "dispositions[group_id=M2-SCREEN-L499B-0209].required_claim_ids",
+      "before": ["ZHOR-012902", "ZHOR-012903"],
+      "after": ["ZHOR-012903"]
+    },
+    {
+      "path": "dispositions[group_id=M2-SCREEN-L499B-0209].inherited_chain.members[item_id=NOM-003053].claim_ids",
+      "before": ["ZHOR-012902", "ZHOR-012903"],
+      "after": ["ZHOR-012903"]
+    },
+    {
+      "path": "dispositions[group_id=M2-SCREEN-L499B-0209].inherited_chain.members[item_id=NOM-003053].source_ids",
+      "before": ["SRC-M2-L499B-029", "SRC-M2-L499B-030"],
+      "after": ["SRC-M2-L499B-030"]
+    },
+    {
+      "path": "dispositions[group_id=M2-SCREEN-L499B-0209].in_book_interpretation[current locked C member row]",
+      "before": "| NOM-003053 | 缘起性空 | 限用 | R29按个人整理文本/理净解释的有限无自性论域使用；1600P44—45先说结束因果再说并非结束而成空，保“我理解的”及人物递进，不代作者校成某宗标准答案。 |",
+      "after": "| NOM-003053 | 缘起性空 | 限用 | SRC-M2-L499B-030仅承接理净对《中论》因缘条件、无自性与空的作者解释；小说端承接原C所判1600P44—45由“结束因果”推进到“并非结束而成空”，保王林“我理解的”及人物递进，不代作者校成某宗标准答案。 |"
+    },
+    {
+      "path": "dispositions[group_id=M2-SCREEN-L499B-0209].limits[locked C member row]",
+      "before": "| NOM-003053 | 缘起性空 | 限用 | R29按个人整理文本/理净解释的有限无自性论域使用；1600P44—45先说结束因果再说并非结束而成空，保“我理解的”及人物递进，不代作者校成某宗标准答案。 |",
+      "after": "| NOM-003053 | 缘起性空 | 限用 | SRC-M2-L499B-030仅承接理净对《中论》因缘条件、无自性与空的作者解释；小说端承接原C所判1600P44—45由“结束因果”推进到“并非结束而成空”，保王林“我理解的”及人物递进，不代作者校成某宗标准答案。 |"
+    }
+  ],
+  "unchanged_historical_records": [
+    {
+      "path": "build/cli-construction/root-m2-combined-20261004-m/nomenclature/chinese-origins.tsv",
+      "sha256_before_and_after": "9570CF7E9652D9C1973F883AAE14ED770E906A667CF62545C08712045D7ED135",
+      "treatment": "Keep both ZHOR-012902 and ZHOR-012903 rows byte-for-byte; do not alter claim text, status, source link, locator, access date, or evidence notes."
+    },
+    {
+      "path": "build/cli-construction/root-m2-combined-20261004-m/research/sources.tsv",
+      "sha256_before_and_after": "6943478E313B4CEC86BE935A4B80342D28CDB595FFDC8145233D805F6C8EAFA0",
+      "treatment": "No append and no row-field edit. Keep 029 available as historical/unselected data; current member selection points only to 030."
+    }
+  ],
+  "no_append": {
+    "claims_tsv": true,
+    "sources_tsv": true,
+    "reason": "The adopted bounded interpretation is already represented by ZHOR-012903 and SRC-M2-L499B-030."
+  },
+  "all_other_groups_and_fields": "unchanged"
+}

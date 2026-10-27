@@ -1,0 +1,1395 @@
+{
+  "schema_version": 1,
+  "dossier_type": "r1-bounded-five-item-n1-rework-proposal",
+  "producer_task_id": "/root/r1_v06_rework_producer",
+  "role": "producer",
+  "context_policy": "full-context",
+  "created_at": "2026-09-19",
+  "status": "proposed",
+  "context_statement": "本次沿用已有V06及三退出返工历史的同一真实任务；实读legacy-seventeen反审与当前五条记录后重新核中文。不是独立counter，不声明隔离上下文，不追溯改署旧作品。",
+  "scope": {
+    "item_ids": [
+      "NOM-000876",
+      "NOM-001142",
+      "NOM-001384",
+      "NOM-001447",
+      "NOM-001481"
+    ],
+    "retained_batch_ids": [
+      "M2-N1-0044",
+      "M2-N1-0058",
+      "M2-N1-0070",
+      "M2-N1-0073",
+      "M2-N1-0074"
+    ],
+    "other_twelve_legacy_items": "not-modified-not-reauthored",
+    "new_stable_ids": [],
+    "no_source_patch_or_global_table_write": true
+  },
+  "input_manifest": {
+    "file_locks": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 4198,
+        "sha256": "1C8D9751F271246599209BAAAA296D7B91587C703DC548882500949A85947DA4"
+      },
+      {
+        "path": "docs/editorial/codex-governance.md",
+        "bytes": 8907,
+        "sha256": "6C95D5EFD5368E1D7A50548F227FA3E40F84B26B9975CACFACD7565CB44D9242"
+      },
+      {
+        "path": "docs/workflow/route-revision-20260919.md",
+        "bytes": 10960,
+        "sha256": "3F74A9FA42EA9517182B0B7467465B0404CBCF0E9C08AA5A73F1F07C732139F5"
+      },
+      {
+        "path": "data/governance/schema.md",
+        "bytes": 6927,
+        "sha256": "B4ACD1D60C2894F486653622486276CF27E973E7D3BE1BCF7FC5BF57E4F82440"
+      },
+      {
+        "path": "data/nomenclature/schema.md",
+        "bytes": 21960,
+        "sha256": "3986359D71B47A58E52297E5F009717E61EA768500C394F596AB7B24280C0AC6"
+      },
+      {
+        "path": "data/nomenclature/discovery/r1-20260919-legacy-seventeen.counter-review.md",
+        "bytes": 14199,
+        "sha256": "D462D278D988453220F7918FBCCD54D7C218213BFC76862B678DEC8659DD5399"
+      },
+      {
+        "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+        "bytes": 3891292,
+        "sha256": "E64BF1F2423844B1D038F3DC4167D4D2675EEDB7DC5A0E44C4478BA118DF1E98"
+      },
+      {
+        "path": "仙逆.txt",
+        "bytes": 20375366,
+        "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+      },
+      {
+        "path": "data/editorial/patches.json",
+        "bytes": 142020,
+        "sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+      },
+      {
+        "path": "build/zh-critical.txt",
+        "bytes": 20375175,
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+      },
+      {
+        "path": "build/manifests/paragraphs.jsonl",
+        "bytes": 80834594,
+        "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+      },
+      {
+        "path": "build/manifests/source-units.jsonl",
+        "bytes": 1370066,
+        "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+      },
+      {
+        "path": "scripts/novel_pipeline.py",
+        "bytes": 734961,
+        "sha256": "E8DB58A7A6A036D714A3B295635593287D2155FDF92CC0D7536E487811520DFB"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0044.m2-repair-20260828.producer.json",
+        "bytes": 31027,
+        "sha256": "E27E2C5DEC0A368BE1A5D4E0159ED47B49F2ECE4A4611048BBDF0AAF5F6361D4"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0058.m2-repair-20260828.producer.json",
+        "bytes": 31152,
+        "sha256": "5296D8FB5528DDF7506BCC95FA2DCB857242BB5F54D468DB59B49335A0F399AD"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0070.m2-repair-20260828.producer.json",
+        "bytes": 27078,
+        "sha256": "0A6093A00202D2FB9500CDC04C839AFFDF05997689941322DADC5970EBEF2AED"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0073.m2-repair-20260828.producer.json",
+        "bytes": 26335,
+        "sha256": "89093C5BB664D5119B4CFE433A66E081C8C694827CBBA98028355AC7897F38F3"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0074.m2-repair-20260828.producer.json",
+        "bytes": 24503,
+        "sha256": "3272973A3C3F545738838C7E3C7E89ED2E28C6CF8D02CB11579F31B887443847"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "bytes": 2261200,
+        "sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "bytes": 126633,
+        "sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+        "bytes": 543388,
+        "sha256": "FAA46258EA412F82A0651BF4C9D2702541B547ED0E4CD95E88F7E557E9623A8C"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "bytes": 5308184,
+        "sha256": "A90018740A2E475041C18C6D2AC60E1844398900F3E587443DF4CF5829EA9000"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "bytes": 3301806,
+        "sha256": "C06343A60DA85CFDA157609ACC7686E20DC2B053C752407D5ABE83235F4C3BAC"
+      }
+    ],
+    "record_locks": [
+      {
+        "item_id": "NOM-000876",
+        "original_ledger_record_sha256": "7546C3BE7884D13D4D8BC5886BDD9408A30CE0D0A4847D60CC4033BFE5463FB0",
+        "original_package_record_sha256": "21341152E5F5AC4FDDA45FC85D9EE5A7537B8D0BB0040FF82804A6B7A70024BE",
+        "original_package_item_subject_sha256": "D0071F8176140C46A1B24FD2A8C52DD79AB4A7991BA3A4443E946A019E2800FB",
+        "original_items_row_sha256": "AC754B82DCBAC14BBA28DC284BEC3E5FC53C2B00FFFBF94A9CC2E7BF83210B24",
+        "original_notes_sha256": "51AC2359C7301EF26892AAF1CE020DC97C0280C2CF20FBF92AC0416E31525D65",
+        "related_rowsets": {
+          "items": {
+            "count": 1,
+            "sha256": "197CA47F7CA22439F06E097292C1C084014C4852D65ACE2C939E475FB2095C06"
+          },
+          "forms": {
+            "count": 0,
+            "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+          },
+          "name-analysis": {
+            "count": 0,
+            "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+          },
+          "chinese-origins": {
+            "count": 3,
+            "sha256": "C7201295F910E420602CA5029DFAC0D52564D356D437356C44496DFB9AEA7841"
+          },
+          "dossiers": {
+            "count": 3,
+            "sha256": "4A1B18DF97A9B06D11FA079FEB3FD0D165EEC7671ECC175E36798212B747FBE7"
+          }
+        },
+        "historical_name_rows": [],
+        "current_claim_rows": [
+          {
+            "claim_id": "ZHOR-006799",
+            "record_sha256": "C0CE4F5FABB3D9DCD9C4E21CB24C3A28755413132C5792EAD634685AC515BC20"
+          }
+        ]
+      },
+      {
+        "item_id": "NOM-001142",
+        "original_ledger_record_sha256": "34B4D55A0E14EE0D6E4537F0DCA2CA8A29493165E7429507A3A3AA8B31B13FD1",
+        "original_package_record_sha256": "CFB3902D8F4C9FF7F9048D8D949A156A7FBFFEFDF0575FCFE6CF44582BA4054E",
+        "original_package_item_subject_sha256": "8380F68D49B55C3FBDF63C9BD32F518F04A3D4B4C36D0C50C69F2914B6613300",
+        "original_items_row_sha256": "ADF673F74844C9A0A72FCB5188DD8AA98E06BB9D3B1A5833C62F7798B940EE14",
+        "original_notes_sha256": "76D82B59C03230A61A0465C6498E546E8B749ED98BC8B52B49532AFA0F2B06CF",
+        "related_rowsets": {
+          "items": {
+            "count": 1,
+            "sha256": "863657E0AB3FB9D0B1CF77578BF25E2588065957EE9EF3885270D338DADD1F9A"
+          },
+          "forms": {
+            "count": 0,
+            "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+          },
+          "name-analysis": {
+            "count": 0,
+            "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+          },
+          "chinese-origins": {
+            "count": 4,
+            "sha256": "5BBD82543F7341CC2603896334078558E51EEAAD15500EE07143322080980AC0"
+          },
+          "dossiers": {
+            "count": 4,
+            "sha256": "72FD29A36F9ECE7C4D70ED487E8AE390EC0BFCF71EC2C5530F85D3CAA62BAD98"
+          }
+        },
+        "historical_name_rows": [],
+        "current_claim_rows": [
+          {
+            "claim_id": "ZHOR-007124",
+            "record_sha256": "6430DFC36192299ED64F9BFC7F26A64AF6BD60741BA0E9DD8A6B58DAA40B957E"
+          }
+        ]
+      },
+      {
+        "item_id": "NOM-001384",
+        "original_ledger_record_sha256": "16EA6C68BCEE97AB58853375CAC12901E8AC99CE4E578359BC6CADC91873E272",
+        "original_package_record_sha256": "A0573781321826E6F8767BF36BA25CD7EAEE41F758BB51BD1C05BC71561653F6",
+        "original_package_item_subject_sha256": "3F67FDB986F8AB73F06338B13853D0C55417A4774FEAE56D0381F7AC206A8862",
+        "original_items_row_sha256": "2CFA18273B1AFF37379BF245C09C6F092492E83AB3F76D268781401D38C5427F",
+        "original_notes_sha256": "293E992F50C641F4107A5D1B174321708EAD941A65CE76B82F1B724C2A5FFFED",
+        "related_rowsets": {
+          "items": {
+            "count": 1,
+            "sha256": "27F107269E8CAE02648E6F7FD17C6678F70B535D60ABD3AD4FB023F60E17DA10"
+          },
+          "forms": {
+            "count": 0,
+            "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+          },
+          "name-analysis": {
+            "count": 1,
+            "sha256": "7B50E63776D0D1F9F9D4E61A9401D0C0D8DA7F0067E633C79742BA65A6C168DA"
+          },
+          "chinese-origins": {
+            "count": 2,
+            "sha256": "930A27D016954440F065B7717257997C0A9B2E583FC36B203C0DBBB5E710D681"
+          },
+          "dossiers": {
+            "count": 2,
+            "sha256": "D3D7CE30FCE44744F1B601B565B637E51CF28BB5B589969D7D96EBCB9222E8BD"
+          }
+        },
+        "historical_name_rows": [
+          {
+            "name_analysis_id": "NAME-000296",
+            "record_sha256": "D0D0B9E740AE745A160E5F2A3C18DCC5D6F771B68526D7E74F987D228D04D659"
+          }
+        ],
+        "current_claim_rows": [
+          {
+            "claim_id": "ZHOR-005511",
+            "record_sha256": "FA0DD6C83CD96E794219C1B9FC1A90F5623F494C7480BE6E2C303D638EC1B31C"
+          }
+        ]
+      },
+      {
+        "item_id": "NOM-001447",
+        "original_ledger_record_sha256": "6B4B93F3C77761BB4CDD1894D0309C5F3AA33DA698FAD53B8CFFCA6B59F878E7",
+        "original_package_record_sha256": "6AEDD7B0F80C9E00C487B6E51B143FAA7ED5D0D4EC9A19BB99C5D7EB08C32A86",
+        "original_package_item_subject_sha256": "92F27D5044EB5972007A2C60C84F7C78C2DB1ACA1AFF4A15FA0B9FD1F72A60CE",
+        "original_items_row_sha256": "F371EA0142EC04C3305FF92751116331475D686651517486F1F77F0DEF7318B2",
+        "original_notes_sha256": "F8A3645433D294F3F69C8C890EB58EECC531DDE57F7983F2144E7C69ED85C2E8",
+        "related_rowsets": {
+          "items": {
+            "count": 1,
+            "sha256": "BFA2036F0ED07150114679B34AD48B4BCC1B4BFB5AD36124C4A984ACF8E36545"
+          },
+          "forms": {
+            "count": 0,
+            "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+          },
+          "name-analysis": {
+            "count": 1,
+            "sha256": "680B0DBAD7E43DCC5FB2DAAB55A7094175555764F5FE3594B230E7359CAE6D47"
+          },
+          "chinese-origins": {
+            "count": 2,
+            "sha256": "1133E6A92EEADE2042B6A121CA60B754300E3CCBAE31D7B601F29A7EAC2EB7B7"
+          },
+          "dossiers": {
+            "count": 2,
+            "sha256": "CC0295AB48AF47607A6AB8856E0E18C00B7811FB9EF9B34C18BEA412F89F8384"
+          }
+        },
+        "historical_name_rows": [
+          {
+            "name_analysis_id": "NAME-000317",
+            "record_sha256": "3AD2DB0136BF0430860C857164E792D7B45CCB5B2D82DFF11B6BFEBE217553CA"
+          }
+        ],
+        "current_claim_rows": [
+          {
+            "claim_id": "ZHOR-005576",
+            "record_sha256": "C6D8E42988319C24DDBF7CCDE45176E54112BE2679C62A99F8F11C7D6F57D528"
+          }
+        ]
+      },
+      {
+        "item_id": "NOM-001481",
+        "original_ledger_record_sha256": "C304FACE51D80046B236FFE860121F8B83A8A07511A0F527D68A7276C11E8CAD",
+        "original_package_record_sha256": "FCAB212C6D5E23C628A1C0E3331A9E0E21FF03042A33256633A0ECEFAF3F609A",
+        "original_package_item_subject_sha256": "F9CDE6FE6D159A2A4D53A45B3B3260AB3D6D44DD72155F563B31CDF31BAED063",
+        "original_items_row_sha256": "B6B6F1C57485F92AF53F4AAC31CA5B3A4143B14E0C57214F916E40A9F8DA2528",
+        "original_notes_sha256": "84E257726C59C25750E1ECB9CDE6ED247F83E7B65857FB85FD42C5C30C43C043",
+        "related_rowsets": {
+          "items": {
+            "count": 1,
+            "sha256": "6B7D5667511536742A7302C3F2C026E64DEC9DE851AF74218F3C8012274029AE"
+          },
+          "forms": {
+            "count": 0,
+            "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+          },
+          "name-analysis": {
+            "count": 1,
+            "sha256": "CDB0E8C637FA8CFA069E0B508C4A01E10ED1BFB55835FA6EC53B522629E7A626"
+          },
+          "chinese-origins": {
+            "count": 2,
+            "sha256": "F7D11C24117EE66CA47FE81876ADD017105CE24413D5A0AD60C5422CFA3B63E8"
+          },
+          "dossiers": {
+            "count": 2,
+            "sha256": "E98F8D4475671C86887DF098828E04BA0C18895C0FCD87D3BFA681BF86F480A1"
+          }
+        },
+        "historical_name_rows": [
+          {
+            "name_analysis_id": "NAME-000329",
+            "record_sha256": "6F25B6F20A84DAB9C00F72C6DA2B3A0BD4917F5FAAAA22631EA10DB7E6966DC0"
+          }
+        ],
+        "current_claim_rows": [
+          {
+            "claim_id": "ZHOR-005615",
+            "record_sha256": "BF732D79A87D6B15E8F4C599D8A743E5BE044EEDE27D8463F3668EA606C7427B"
+          }
+        ]
+      }
+    ],
+    "anchor_locks": [
+      {
+        "anchor": "SU-000976-P0019",
+        "critical_sha256": "208116C993950DB49C1604164C229A29EBABFF233A3CC71242E0063F9F72395B",
+        "paragraph_record_sha256": "96251CD928351BDF2E66FD92D1F9570D9E0505CBBF8A18686E3AFF6872E4EFF7"
+      },
+      {
+        "anchor": "SU-000976-P0020",
+        "critical_sha256": "78914F73809C60BB2BA0FE16B21935DD176CA00E42D5FF7F66543E750BB3B297",
+        "paragraph_record_sha256": "94BB879F38B5C48F0CD55DA7CAA49913144BC8F2EE245A8B7C181CDBF34E583D"
+      },
+      {
+        "anchor": "SU-000976-P0021",
+        "critical_sha256": "6E55F426707E8B3E5CA3C90D8B1E54460D0EE12512CC98244E971ECE3285FFC0",
+        "paragraph_record_sha256": "E58AD08AABBC1A0C249ACFB345DECA01EA2BDA185D7B63832E1358CF69311C41"
+      },
+      {
+        "anchor": "SU-000976-P0023",
+        "critical_sha256": "7116D058EF46E33F419147915DFD3D263342EE15257A29114C458E147197FED8",
+        "paragraph_record_sha256": "59085FEE855B74F3AC9C7FD1740BB5499421957E1958C4EA4CDB6FD32AE77A91"
+      },
+      {
+        "anchor": "SU-000976-P0024",
+        "critical_sha256": "A82CC5567A66EDAFAB18922E386F330AA9104A01AAA82B65429E372467AE1711",
+        "paragraph_record_sha256": "EAFFB9E2A85D48082579068DF2CFDF237FDA32844CF1460C93E3D6011AB288A2"
+      },
+      {
+        "anchor": "SU-001380#heading",
+        "heading_critical": "第1391章 骗道",
+        "text_sha256": "FA089A4786FB100B5DE83AB6EF6EE353D7CD1EF8DB1E7B2E57F638C9E1F62B81",
+        "source_unit_record_sha256": "B9C95C9A926194FD01E16F46E88AC9F473A907DF8BE2A4BE2B5ADC27116A2DDB"
+      },
+      {
+        "anchor": "SU-001380-P0032",
+        "critical_sha256": "2D880F054EEE79DF98BED9158807B83C69DD90D76CB44334A87D2F2AC0478A65",
+        "paragraph_record_sha256": "FDE8D8B8BE297560290C41127F769D73E76021A7EF9F176F56C59BFD35542FFB"
+      },
+      {
+        "anchor": "SU-001380-P0036",
+        "critical_sha256": "1500E3C6A3B382A8EC074E7B3C363CE496597FEFF9DEA3BEAEFDA0D3CE0A08B1",
+        "paragraph_record_sha256": "BCAC9BEDE5CB7DD39C1309FE4F2D3D1BE5451D7133EA3D1D866C3D3214879C5E"
+      },
+      {
+        "anchor": "SU-001380-P0042",
+        "critical_sha256": "B25E564A720F91DCAB45E0D715A7C6EC5ADCA8D95EA4DAEFD0039C51AE36F538",
+        "paragraph_record_sha256": "717255D29CAB763A6C2BB31B47FBA47D61A055E73F42E40938EC77DF5E7AF888"
+      },
+      {
+        "anchor": "SU-001380-P0044",
+        "critical_sha256": "CF7D4FF037F8DD96D6027365765EA465B04772A9D0E61FC9230C43C38D22C1E3",
+        "paragraph_record_sha256": "B625AAF68EB1747351C0FA5BE30A12701BAED51171FE98ED80011B298F958803"
+      },
+      {
+        "anchor": "SU-001908-P0017",
+        "critical_sha256": "E1E8BA5BDFDC830FA6CC5194C93DD7478481EA8239A4B67357B3E80D5034112B",
+        "paragraph_record_sha256": "BE4A27D6F6F83F1B63A04FE6789A0232237D22E84231B2ADCB1E9F5304340285"
+      },
+      {
+        "anchor": "SU-001908-P0019",
+        "critical_sha256": "FA3BB2906A308C3F1695344A6C7DA39D1B57F670B7914CE7E5AE34C9CDB448A3",
+        "paragraph_record_sha256": "416BCC7554EB5508E946E849AB1A9BD84DA5F4CB19694FFAB6FA741787931FC5"
+      },
+      {
+        "anchor": "SU-001912-P0027",
+        "critical_sha256": "6BF00BD37EC13FF13641EDE3EA70AB9854791369CB47DFFF462A631F2B92E382",
+        "paragraph_record_sha256": "EA0BB6745B5120389D0305C055BE07F6073336043119910E857F91B82DE0BD76"
+      },
+      {
+        "anchor": "SU-001933-P0044",
+        "critical_sha256": "3CA3B6B8BA73792A423679C401086C99CC8AEBCEADE382BE8AC08F4155765C56",
+        "paragraph_record_sha256": "BFC3B366CB79D216141C3D472983205A58DB1809E9136B6A70DF8E2FF8E40054"
+      },
+      {
+        "anchor": "SU-001934-P0031",
+        "critical_sha256": "244AB1BD59402E61DA5CDD61C5C94D0CABFCA1E85EBD2AE8A56B6B9B17ABCF5E",
+        "paragraph_record_sha256": "AC4C2CC22E2552B0BDC7CE700D3DF41A54AE2B8AEE9626459469384BE402D13C"
+      },
+      {
+        "anchor": "SU-001934-P0035",
+        "critical_sha256": "4C3C8CE5123360FDFAB66C7AEEA28738DACA32C96D3742542A114A56620566D5",
+        "paragraph_record_sha256": "D2DEB4E0C251B98EB796C12339BB83C970AC3DA153230072A5CA41AB90AF548C"
+      },
+      {
+        "anchor": "SU-001935-P0014",
+        "critical_sha256": "A5327BB5321A7B533A0F8F5AACCC62AA44FC67F0E8F1492A5240D1DC95B40987",
+        "paragraph_record_sha256": "020FB0115C485046163BA2E3DD1010887FED1971AE1C81EC4A4B74F77CCFC300"
+      },
+      {
+        "anchor": "SU-001935-P0017",
+        "critical_sha256": "9E5088908A07AAED328A786B1001B3AE0788ECFE1DDF444B5EDA4BD5AC8CE91D",
+        "paragraph_record_sha256": "6DFC7A52DA3AD76F899D7EDE8B17EE8B9C0FD43330E2101D13C3C859460C8CF3"
+      },
+      {
+        "anchor": "SU-001935-P0019",
+        "critical_sha256": "10152606AB2FE9EE22578B253FAD054B224849390E9BD44098D45F28B48E2450",
+        "paragraph_record_sha256": "DF78707411F6F8FA48B5AC29EC33A0F5A4485C402F08859BE669A57F0AA994DC"
+      },
+      {
+        "anchor": "SU-001935-P0020",
+        "critical_sha256": "31E0D2EACB695F5984A379285603E4314526391AA2DCD3E2B039AD855815A90F",
+        "paragraph_record_sha256": "C9E237B9067BD2CA61A6DED19D7D18EC9A0AE12B5D7C9A90470453B92A91305E"
+      },
+      {
+        "anchor": "SU-001939-P0052",
+        "critical_sha256": "CD1C50B969312C70BEE6007C80DF6B13F6DEB2B59A8D048EFD1A20D929BB1371",
+        "paragraph_record_sha256": "EE702924FBE32865B303D92513F71A672122517D3B21595C25C5B421134FF014"
+      },
+      {
+        "anchor": "SU-001939-P0053",
+        "critical_sha256": "5B2B630E5B45F654A20D6155ED76089182CA580D56119EC328E4F9936F12AE78",
+        "paragraph_record_sha256": "A937E9A76C6D605F5BAF1AC3433C1A58796E0A4034E9E920C279474F1F7C1395"
+      },
+      {
+        "anchor": "SU-001939-P0054",
+        "critical_sha256": "28DC838BBFEE5DE8C61B0EBAF99B12C580EF85C479682236C0EBD67DD6665FAC",
+        "paragraph_record_sha256": "9A2D1A54B772DCB18BCEDDBE1A4002460FE4CC390D9412A141DAD5E4AD4FBDD2"
+      },
+      {
+        "anchor": "SU-001940-P0010",
+        "critical_sha256": "06B8524AD09808359A7824D28A09073C39778DEA4A3A20B7344707D232153605",
+        "paragraph_record_sha256": "659A137259FC0E05CD2923D7FC8E67992C5DD16FE4BD2D13425EFC412AD16036"
+      },
+      {
+        "anchor": "SU-001982-P0049",
+        "critical_sha256": "F2DB8591CAF3B5334B86C54D5E371F415145310E8047BF5D17754AE8A5C24B59",
+        "paragraph_record_sha256": "4F0A95544F32C3E39A450BAE86F43CD8EE31A8E43D31E75DF627659447318138"
+      },
+      {
+        "anchor": "SU-001985-P0024",
+        "critical_sha256": "D54C41E39AB1D2E4523D530B8DF676CD6A638374FBCE990C3BA33FB11A1832FE",
+        "paragraph_record_sha256": "02E53A6548B4D0B29B93522E252D66B79E958D1D6A3D05CA1E6D165E1443208D"
+      },
+      {
+        "anchor": "SU-001985-P0038",
+        "critical_sha256": "EB7A7D62D2868ACB6962460DF6A661FC4556BB9199384E28DA7AA391CC1DF8E3",
+        "paragraph_record_sha256": "882A51A405E4C9494B8754A91F4ED08B944408977201CE30DE8C0F22B264B1C4"
+      },
+      {
+        "anchor": "SU-001991-P0014",
+        "critical_sha256": "CF30ED128AE70268E516744AFEFDA4BE57B0733B7E3E2DF30D586911B4560A0A",
+        "paragraph_record_sha256": "4A86A7BACE791B19C204C91262650DD817A9A7E6652DF735B51D73C08BF67135"
+      },
+      {
+        "anchor": "SU-001996#heading",
+        "heading_critical": "第2005章 有女，宋致！！",
+        "text_sha256": "483C8E69D0AF60F741AFA9C1D985D6B1876BF183D9558CF720F01DA0B8B60353",
+        "source_unit_record_sha256": "DDFC80A75EC6C9112E0357A585841262D9984451DED0AB3B03623CC4DED09144"
+      },
+      {
+        "anchor": "SU-001996-P0046",
+        "critical_sha256": "CA8FA21280BB039BA95AA93CD37CAA4C0AB604C3E5C9BAB2C568C222FB982ADF",
+        "paragraph_record_sha256": "85B4861938BAE63927BD10EA863122B41CD86B470BDF1AD113E07869E6837DEE"
+      },
+      {
+        "anchor": "SU-001996-P0050",
+        "critical_sha256": "9B5158E838E3A331E06E7416C085AA22F3F7F4DC161CE6AA59F1FB15E0F988F5",
+        "paragraph_record_sha256": "21FA8B1AC8795E578FE185E089775998D3EEB121685BFE2C71CA1DE0ED3D0870"
+      },
+      {
+        "anchor": "SU-001996-P0061",
+        "critical_sha256": "FEAF6722DCA3E01215E0B9F8676E1BAFF8364A0064FBA05F6AC81FA64A4EBC98",
+        "paragraph_record_sha256": "4B9721FCC4AF147C91CA432192301DAB4716CAFB9D7035F4557A34A0CBCC6E3E"
+      },
+      {
+        "anchor": "SU-001997-P0005",
+        "critical_sha256": "1202A86CF42ACAEEA1D2998FFC02DE47251E6A5A2AD15FE218C1C5343266888F",
+        "paragraph_record_sha256": "AEEA4EEC60237CB87D408CF1C6EFAE0DA02154E4BCE180BF233E13DCE7D03BFF"
+      },
+      {
+        "anchor": "SU-001997-P0006",
+        "critical_sha256": "3F8000EE8DEFE4EB2F87F93AF38201A942B090B64F969E2E9E3044CA5E740CD3",
+        "paragraph_record_sha256": "15BDB9629F3B4EC2FDBB8FD365B41FA9E12A260EDD05AAA6BF59511DFC0A1546"
+      },
+      {
+        "anchor": "SU-001997-P0007",
+        "critical_sha256": "770DD2C530262C5F9F4FC3D73DD2F557E85223832D961D9B241B73C025AF84FC",
+        "paragraph_record_sha256": "818F732294CD1F62A11D0712F0EC12006BFA6E5D7202D337D409CD56FF8D1BD4"
+      },
+      {
+        "anchor": "SU-001997-P0008",
+        "critical_sha256": "94C3E987E94FEBF535B421CCB8AD401FC4535C73EF6C1BD7E3E649C6EB709DE4",
+        "paragraph_record_sha256": "3299AA4943231380DE5182200CF24C4C0C661BF3CAA789ED1E8B30FB22A19F5D"
+      },
+      {
+        "anchor": "SU-001997-P0009",
+        "critical_sha256": "41B0DA03B9BDC6D8CA1E159AAD091D6F0BFC27A9ABC7FAE455CFAA137E898CF0",
+        "paragraph_record_sha256": "E3404CF77AEFDE1653853C119A8DF1961FEDEF6981640F93C893EE499604138B"
+      },
+      {
+        "anchor": "SU-001997-P0010",
+        "critical_sha256": "957A3B1406A29BC2DB827ED4EF0FC2645B02A52F4D452427A49644A867AD3715",
+        "paragraph_record_sha256": "543E9565B7D6BD8245A32C2D28659688829CC4AE1E3F828E273800AF82DB63F4"
+      },
+      {
+        "anchor": "SU-001997-P0011",
+        "critical_sha256": "0BDE37682ED0EF71638453D3C328D75DF2CD3AB4F101071967C9EA8CE4671E1E",
+        "paragraph_record_sha256": "8BCD2C24F66209CC4E507E7B413820DA2F6E437305B096536BC60CCAB01CCBE3"
+      },
+      {
+        "anchor": "SU-002014-P0028",
+        "critical_sha256": "1C146EF69EB93C302B4F67DB0717F135221F55CBAC0FACACABD2ED43577DF88E",
+        "paragraph_record_sha256": "8047080E4D3AB7BE92AB2EAD2641AA9936E5671019DBA288AD56E4DDCC3CD3E6"
+      },
+      {
+        "anchor": "SU-002032-P0026",
+        "critical_sha256": "AF739BF93126E40C92E01877A2BB97239B581EB04FE9CABAE82C8C5ECCF0C286",
+        "paragraph_record_sha256": "3C5B08DEA248CC0C4E1C6FAB4578E63F022A7918038BFC0852DB99FE91912B7E"
+      },
+      {
+        "anchor": "SU-002032-P0056",
+        "critical_sha256": "5E986435B9E08B8A9DBDD51F30BE45E207615784A592E10BC45A59BC756268B5",
+        "paragraph_record_sha256": "F62DC15B04D06A63725FFCC17AB9F0D484BCFA164C19293FEC76C744AD1A4C46"
+      },
+      {
+        "anchor": "SU-002033-P0004",
+        "critical_sha256": "D7036D3431990634BF2811A983BBA273B5E9F3C6C3D634838D38EF5FFD44D114",
+        "paragraph_record_sha256": "0D93F8E1D1FFB1C63A76277C7DCACA0A2D6D3302F3E1505AC24D8991122200E3"
+      },
+      {
+        "anchor": "SU-002033-P0005",
+        "critical_sha256": "A73C9078922E50D17EFC33E9A3F4994B9974C7C13ACC576F68B9EFEA05C4B302",
+        "paragraph_record_sha256": "6AAA37E2D7D39A2074014547A16BB070B138E7D276E4AB856AF820B4C6FE7CAF"
+      },
+      {
+        "anchor": "SU-002033-P0006",
+        "critical_sha256": "5D741EDB5C4D6B82362817ED7F367C10165FAAE5F39FE05BD5D072681C028C81",
+        "paragraph_record_sha256": "84FC2225AF6B291584BA80DA5F29348C2F6B11A68184D9A567FE5432CA7A2FAA"
+      },
+      {
+        "anchor": "SU-002033-P0008",
+        "critical_sha256": "3FB68C430E1671D6C3242FF0FC4EB72D8F094B33341F0B5A3AC8B8F90EAA69BF",
+        "paragraph_record_sha256": "2BE25B6FDDFB7E3C4901CCE66F1DF0CAF16A980C31AF35ABDC96BC58A3C1227C"
+      },
+      {
+        "anchor": "SU-002033-P0010",
+        "critical_sha256": "B4B8BAB45EF347863BAAF2718FE80BF7EA4843B67B762C94C260E6753DFC1499",
+        "paragraph_record_sha256": "B6CD51A6B5C509F3C286A40C99F86C558770A0DD3F00400690715330F8AD800D"
+      },
+      {
+        "anchor": "SU-002039-P0019",
+        "critical_sha256": "7AD1253128BB1595BD3CD40FDD2D6914F670F53F439A8AF609EB08048E44EF9E",
+        "paragraph_record_sha256": "7482920CF66C769DC831C098CEF8F6A7575A17BDB661C0D2D15784E454272FCB"
+      },
+      {
+        "anchor": "SU-002045-P0035",
+        "critical_sha256": "E0AF65016B72677DDD25753C8BEE6FA7C9E0DB9D221B0A1930297437F664E47E",
+        "paragraph_record_sha256": "1CF40F0306C48698B5B4D4D8EAD31EA6C0B5D0D3365AC545C54EA5340D504260"
+      },
+      {
+        "anchor": "SU-002045-P0036",
+        "critical_sha256": "080D2C4B4E40FF77D5501236E88FF732AADBE0B4E5440B5A22CA70116135F542",
+        "paragraph_record_sha256": "4C29327EF5A3AF3228DE08AC7988D7BE0D4280E124E57552ECE64F8EA0ABAA60"
+      },
+      {
+        "anchor": "SU-002057-P0041",
+        "critical_sha256": "97CC24EBEB4F62FF81D0E48EE6F4D0C4E91E2AB3A5E39B5FAAAB713288FE3DF8",
+        "paragraph_record_sha256": "9E3CEABFEE84DBDA3BF4AB315634EE55E0D3DC2D5BD00D503BB895B52EE8A2A6"
+      },
+      {
+        "anchor": "SU-002058-P0041",
+        "critical_sha256": "0C20C8BFB95AF076D89D98EB49D6C7BCDAF76B4C9C2E14FEC0B346C2885C41BA",
+        "paragraph_record_sha256": "64A17651C0D92251E70873E9C67D68677CB751F4DDEFAC0EB7C999545A8663D6"
+      },
+      {
+        "anchor": "SU-002058-P0042",
+        "critical_sha256": "1AB5D00606E4CDB726617BEF4178BECADBB492E12C43866B23E0C82E9F0CC0AD",
+        "paragraph_record_sha256": "57F9E8C13A9594CCEBBCE887AE00BCB506F9E27DB0428A3C23903DBB78AF79D8"
+      },
+      {
+        "anchor": "SU-002058-P0045",
+        "critical_sha256": "C4104533E05B9039CA373A23D72C6D85C2460D53A0F697051B6797B0AD590C80",
+        "paragraph_record_sha256": "883FDBE43277A3A65073353BD7F0AC4C82F468534BC44FC812B943D050BDB569"
+      },
+      {
+        "anchor": "SU-002058-P0055",
+        "critical_sha256": "1021ED7602D49B0227D82C78A3D495F347E02DD0ED1019F853BC669E629F19AE",
+        "paragraph_record_sha256": "7E7DB51EBA3FE89D80732B62DE6DFB3168CFB3B2996925A34A25709634BE3031"
+      },
+      {
+        "anchor": "SU-002058-P0056",
+        "critical_sha256": "2E718D94578C41FA3E1362D4CD1BDF1F4508174A05EF5321F6E0102C6296D922",
+        "paragraph_record_sha256": "BE60818E1E067B4334C4FD69F9592D6D25D6159F2D3B108041CBDA1BE56DACDD"
+      },
+      {
+        "anchor": "SU-002058-P0058",
+        "critical_sha256": "F5B17E4D2EE9FD1E9C2C155D73EABF2C7BBA4A0781F8CDA5585E83792AA54FFB",
+        "paragraph_record_sha256": "7F8D8634AA3908D687357A8530DF0B08F4CD65E1C51CBAEDAB08449874AFCBA2"
+      },
+      {
+        "anchor": "SU-002058-P0060",
+        "critical_sha256": "81957CDFFEF140D286299C003666861D9FC96A007A13FDAE8FE7D7968B7EC873",
+        "paragraph_record_sha256": "6C78450D2B85E065818ACFBF22FCA1392AD86A37053532B708E361B3768E173E"
+      },
+      {
+        "anchor": "SU-002058-P0061",
+        "critical_sha256": "A5C715E0300E503612807B397CCDF571A2510E250A6E4BC3AAEB7A442AB48206",
+        "paragraph_record_sha256": "DEB38ED058AAFEE665A8F830F18CBF98324A09F193A09BDF730025B699FA35F6"
+      },
+      {
+        "anchor": "SU-002069-P0055",
+        "critical_sha256": "4ABCE2C6402F5157FBE11FA8614F2D980DF5A3BDBB19F778A5DA02F7B6B1C4D5",
+        "paragraph_record_sha256": "810437B28731A0F525F915F718A7D7E9CC86E063E225787BD31A6BEE90D2867C"
+      },
+      {
+        "anchor": "SU-002073-P0049",
+        "critical_sha256": "C103A4E606DAD4C803F68C25BB8CD5C8713E42A9B412D712A87382248EAB6B8D",
+        "paragraph_record_sha256": "A3EAC32DD6D11BF6B0BAFAEAE404509DB87BF30CED081B4DC26A177885F54B28"
+      },
+      {
+        "anchor": "SU-002075-P0058",
+        "critical_sha256": "7F7C2CA4F1CBC08BC723CD95A96F500AA3A13794136BC96A0C25DA2736969A2D",
+        "paragraph_record_sha256": "8FD78C0FF35985572832A2C735BBE2A201032172F99E7FB5061847BE9559CF9A"
+      },
+      {
+        "anchor": "SU-002075-P0059",
+        "critical_sha256": "EA776895631D45FF64B7AC1D3923446006EC7F464874C707FD6E7E03CD41E3EA",
+        "paragraph_record_sha256": "E887313E6B391AF3C40A414984FC493F31DDA5BA63985B1A1C0200C5197F221D"
+      }
+    ],
+    "actual_reading": {
+      "unique_paragraphs": 397,
+      "range_count": 57,
+      "ranges": [
+        {
+          "source_unit_id": "SU-000976",
+          "first_ordinal": 16,
+          "last_ordinal": 24
+        },
+        {
+          "source_unit_id": "SU-001380",
+          "first_ordinal": 29,
+          "last_ordinal": 45
+        },
+        {
+          "source_unit_id": "SU-001381",
+          "first_ordinal": 5,
+          "last_ordinal": 5
+        },
+        {
+          "source_unit_id": "SU-001381",
+          "first_ordinal": 8,
+          "last_ordinal": 8
+        },
+        {
+          "source_unit_id": "SU-001381",
+          "first_ordinal": 15,
+          "last_ordinal": 15
+        },
+        {
+          "source_unit_id": "SU-001381",
+          "first_ordinal": 44,
+          "last_ordinal": 44
+        },
+        {
+          "source_unit_id": "SU-001415",
+          "first_ordinal": 29,
+          "last_ordinal": 29
+        },
+        {
+          "source_unit_id": "SU-001417",
+          "first_ordinal": 14,
+          "last_ordinal": 14
+        },
+        {
+          "source_unit_id": "SU-001530",
+          "first_ordinal": 50,
+          "last_ordinal": 50
+        },
+        {
+          "source_unit_id": "SU-001532",
+          "first_ordinal": 3,
+          "last_ordinal": 8
+        },
+        {
+          "source_unit_id": "SU-001599",
+          "first_ordinal": 25,
+          "last_ordinal": 25
+        },
+        {
+          "source_unit_id": "SU-001599",
+          "first_ordinal": 37,
+          "last_ordinal": 37
+        },
+        {
+          "source_unit_id": "SU-001603",
+          "first_ordinal": 6,
+          "last_ordinal": 6
+        },
+        {
+          "source_unit_id": "SU-001604",
+          "first_ordinal": 15,
+          "last_ordinal": 15
+        },
+        {
+          "source_unit_id": "SU-001623",
+          "first_ordinal": 36,
+          "last_ordinal": 40
+        },
+        {
+          "source_unit_id": "SU-001667",
+          "first_ordinal": 16,
+          "last_ordinal": 16
+        },
+        {
+          "source_unit_id": "SU-001908",
+          "first_ordinal": 15,
+          "last_ordinal": 22
+        },
+        {
+          "source_unit_id": "SU-001912",
+          "first_ordinal": 22,
+          "last_ordinal": 31
+        },
+        {
+          "source_unit_id": "SU-001916",
+          "first_ordinal": 4,
+          "last_ordinal": 4
+        },
+        {
+          "source_unit_id": "SU-001931",
+          "first_ordinal": 14,
+          "last_ordinal": 14
+        },
+        {
+          "source_unit_id": "SU-001932",
+          "first_ordinal": 55,
+          "last_ordinal": 56
+        },
+        {
+          "source_unit_id": "SU-001933",
+          "first_ordinal": 4,
+          "last_ordinal": 4
+        },
+        {
+          "source_unit_id": "SU-001933",
+          "first_ordinal": 6,
+          "last_ordinal": 6
+        },
+        {
+          "source_unit_id": "SU-001933",
+          "first_ordinal": 37,
+          "last_ordinal": 37
+        },
+        {
+          "source_unit_id": "SU-001933",
+          "first_ordinal": 41,
+          "last_ordinal": 41
+        },
+        {
+          "source_unit_id": "SU-001933",
+          "first_ordinal": 43,
+          "last_ordinal": 44
+        },
+        {
+          "source_unit_id": "SU-001933",
+          "first_ordinal": 46,
+          "last_ordinal": 48
+        },
+        {
+          "source_unit_id": "SU-001934",
+          "first_ordinal": 1,
+          "last_ordinal": 1
+        },
+        {
+          "source_unit_id": "SU-001934",
+          "first_ordinal": 9,
+          "last_ordinal": 9
+        },
+        {
+          "source_unit_id": "SU-001934",
+          "first_ordinal": 21,
+          "last_ordinal": 21
+        },
+        {
+          "source_unit_id": "SU-001934",
+          "first_ordinal": 31,
+          "last_ordinal": 32
+        },
+        {
+          "source_unit_id": "SU-001934",
+          "first_ordinal": 35,
+          "last_ordinal": 35
+        },
+        {
+          "source_unit_id": "SU-001935",
+          "first_ordinal": 12,
+          "last_ordinal": 26
+        },
+        {
+          "source_unit_id": "SU-001935",
+          "first_ordinal": 42,
+          "last_ordinal": 42
+        },
+        {
+          "source_unit_id": "SU-001939",
+          "first_ordinal": 45,
+          "last_ordinal": 56
+        },
+        {
+          "source_unit_id": "SU-001940",
+          "first_ordinal": 1,
+          "last_ordinal": 14
+        },
+        {
+          "source_unit_id": "SU-001982",
+          "first_ordinal": 43,
+          "last_ordinal": 54
+        },
+        {
+          "source_unit_id": "SU-001985",
+          "first_ordinal": 20,
+          "last_ordinal": 42
+        },
+        {
+          "source_unit_id": "SU-001991",
+          "first_ordinal": 10,
+          "last_ordinal": 17
+        },
+        {
+          "source_unit_id": "SU-001992",
+          "first_ordinal": 23,
+          "last_ordinal": 23
+        },
+        {
+          "source_unit_id": "SU-001994",
+          "first_ordinal": 17,
+          "last_ordinal": 17
+        },
+        {
+          "source_unit_id": "SU-001996",
+          "first_ordinal": 45,
+          "last_ordinal": 63
+        },
+        {
+          "source_unit_id": "SU-001997",
+          "first_ordinal": 1,
+          "last_ordinal": 56
+        },
+        {
+          "source_unit_id": "SU-002014",
+          "first_ordinal": 23,
+          "last_ordinal": 32
+        },
+        {
+          "source_unit_id": "SU-002032",
+          "first_ordinal": 1,
+          "last_ordinal": 57
+        },
+        {
+          "source_unit_id": "SU-002033",
+          "first_ordinal": 1,
+          "last_ordinal": 11
+        },
+        {
+          "source_unit_id": "SU-002033",
+          "first_ordinal": 43,
+          "last_ordinal": 44
+        },
+        {
+          "source_unit_id": "SU-002039",
+          "first_ordinal": 16,
+          "last_ordinal": 21
+        },
+        {
+          "source_unit_id": "SU-002039",
+          "first_ordinal": 30,
+          "last_ordinal": 30
+        },
+        {
+          "source_unit_id": "SU-002045",
+          "first_ordinal": 33,
+          "last_ordinal": 39
+        },
+        {
+          "source_unit_id": "SU-002057",
+          "first_ordinal": 37,
+          "last_ordinal": 44
+        },
+        {
+          "source_unit_id": "SU-002057",
+          "first_ordinal": 52,
+          "last_ordinal": 52
+        },
+        {
+          "source_unit_id": "SU-002058",
+          "first_ordinal": 38,
+          "last_ordinal": 61
+        },
+        {
+          "source_unit_id": "SU-002069",
+          "first_ordinal": 51,
+          "last_ordinal": 57
+        },
+        {
+          "source_unit_id": "SU-002073",
+          "first_ordinal": 49,
+          "last_ordinal": 51
+        },
+        {
+          "source_unit_id": "SU-002075",
+          "first_ordinal": 38,
+          "last_ordinal": 38
+        },
+        {
+          "source_unit_id": "SU-002075",
+          "first_ordinal": 53,
+          "last_ordinal": 63
+        }
+      ],
+      "paragraph_id_critical_sha256_pairs_sha256": "772E935BD5CF32F684F50577B688239EC99DBFF5C8ABF7CD5F5F2552AA1B146B",
+      "method": "实际展示并逐段核读所列窗口及检索命中；范围由已读段号去重压缩，并非脚本替代文学阅读。"
+    },
+    "literal_searches": [
+      {
+        "literal": "尸卫",
+        "paragraph_count": 1,
+        "first_paragraph": "SU-000976-P0019",
+        "last_paragraph": "SU-000976-P0019",
+        "heading_hits": [],
+        "paragraph_hits_sha256": "C1432D811A8BC843EB75E9CF600B5E77D9C197D551F47E44017CD0A0B83298BD"
+      },
+      {
+        "literal": "骗道",
+        "paragraph_count": 48,
+        "first_paragraph": "SU-001380-P0033",
+        "last_paragraph": "SU-002069-P0055",
+        "heading_hits": [
+          "SU-001380#heading"
+        ],
+        "paragraph_hits_sha256": "2FB021B6B4D7A054FBB8A0508D61D199B7BD8430D369ECEA03113C659BF5FFA7"
+      },
+      {
+        "literal": "双子大天尊",
+        "paragraph_count": 85,
+        "first_paragraph": "SU-001908-P0019",
+        "last_paragraph": "SU-002073-P0049",
+        "heading_hits": [],
+        "paragraph_hits_sha256": "7B8700470D16748BFC3FFD546D4255BD1DC24669BF50CAB684977DC1D65B45BE"
+      },
+      {
+        "literal": "双子",
+        "paragraph_count": 130,
+        "first_paragraph": "SU-001532-P0005",
+        "last_paragraph": "SU-002075-P0038",
+        "heading_hits": [],
+        "paragraph_hits_sha256": "1F7508A74E382BC4F0B9E5B8EF9715D52DD6918CFB626BD8133C5CE37AB85B64"
+      },
+      {
+        "literal": "宋致",
+        "paragraph_count": 77,
+        "first_paragraph": "SU-001996-P0061",
+        "last_paragraph": "SU-002075-P0059",
+        "heading_hits": [
+          "SU-001996#heading"
+        ],
+        "paragraph_hits_sha256": "67FA153223CCF5062E8C0D8FB357B7C849163776D06FB9CA1D62362856CEF366"
+      },
+      {
+        "literal": "王石",
+        "paragraph_count": 11,
+        "first_paragraph": "SU-002058-P0041",
+        "last_paragraph": "SU-002058-P0060",
+        "heading_hits": [],
+        "paragraph_hits_sha256": "CAE7CD42E83051B781CDC1443E6C85CE035489A7249C36E2A92D0F23A0E3633E"
+      }
+    ]
+  },
+  "input_manifest_sha256": "02166E852AEBC37E31CAFC50EFDD202AA71824BB0FB29B263EA397268A2913BD",
+  "payload": {
+    "n1_replacements": [
+      {
+        "proposal_key": "LEGACY5-000876",
+        "item_id": "NOM-000876",
+        "batch_id": "M2-N1-0044",
+        "original_ledger_record_sha256": "7546C3BE7884D13D4D8BC5886BDD9408A30CE0D0A4847D60CC4033BFE5463FB0",
+        "original_package_record_sha256": "21341152E5F5AC4FDDA45FC85D9EE5A7537B8D0BB0040FF82804A6B7A70024BE",
+        "revised_record": {
+          "item_id": "NOM-000876",
+          "batch_id": "M2-N1-0044",
+          "zh_form": "尸卫",
+          "kind": "technique",
+          "context_anchor": "SU-000976-P0019",
+          "anchor_excerpt": "“仙帝青霖玉简内曾有一术名为尸卫，是把与其做对之人杀死后，配合多种材料，炼化成一种没有任何痛楚，随时可以崩溃护主的歹毒之尸，我虽说找不到那些至今已经灭绝的材料，炼不出尸卫，但却可以施展一下那控制尸卫的手段！”",
+          "morphology": "[尸（被杀者的肉身）]＋[卫（护主）]。",
+          "morphology_rationale": "“有一术名为尸卫”明确命名炼制方法，“炼不出尸卫”“控制尸卫”又指向其成品；尸是炼制本体，卫由崩溃护主的职能落实。这是术名与产物的连用，不宜把当场被控女尸直接登记成完整炼成的尸卫。",
+          "novel_sense": "青霖玉简记载的炼尸术及其成品之称：杀死对手，配合多种材料炼成无痛、可崩溃护主的歹毒之尸。王林因找不到已灭绝的那些材料而炼不出尸卫，却能把控制尸卫的手段用于眼前女尸。此处缺的是所需材料，不是已经证实失传的配方或知识。",
+          "counterexamples": "排除自然尸变的僵尸；借用控制手段不等于完成整套炼制，也不能据此把女尸视为合格成品。“材料灭绝”不推出“配方失传”，不能把王林当时无法炼成改写成他只懂控制、不知炼法。",
+          "uncertainty_confidence": "术名、取材、无痛及崩溃护主功能、材料不可得、控制手段可用均有同段明文，置信高。正文没有列全材料名和完整操作细节，也没有穷尽成品能力；这属于读者所得信息未尽，并非世界内失传事实。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed",
+          "search_scope": "全书字面检索“尸卫”仅SU-000976-P0019一段；实读SU-000976-P0016–P0024，核术名、缺材理由及其后实际控制动作。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本次仅校订本书内部构形、指称及叙事先后。所列critical锚支持本书用法；未检索外部中文源流，不据此声称整词为作者首创或不存在前例。"
+          },
+          "evidence_anchors": [
+            "SU-000976-P0019",
+            "SU-000976-P0020",
+            "SU-000976-P0021",
+            "SU-000976-P0023",
+            "SU-000976-P0024"
+          ],
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "accessed_at": "2026-09-19"
+        },
+        "revised_record_sha256": "FB45577648AF0198718EDD2199A47291C470DF8A60BAB6448C1D263F8DBB8B72",
+        "items_notes_delta": {
+          "original_row_sha256": "AC754B82DCBAC14BBA28DC284BEC3E5FC53C2B00FFFBF94A9CC2E7BF83210B24",
+          "original_notes_sha256": "51AC2359C7301EF26892AAF1CE020DC97C0280C2CF20FBF92AC0416E31525D65",
+          "revised_notes": "中文返工：尸卫兼指青霖玉简炼尸术及成品；尸为肉身材料，卫为崩溃护主。SU-000976-P0019的障碍是所需材料已灭绝，不是配方或能力失传；P20–24借控制法处理女尸，不证明该女尸已按全法炼成，也不证明王林只懂控制。完整材料与操作未向读者列尽。详见本次完整N1记录。",
+          "revised_row_sha256": "7BEC9B588EF955AA2D43EB93EDEA9BD41D40540E3E35FB5B70E346A97721FAA6"
+        },
+        "counter_response": "采纳反审并收紧直接牵连的“只会”表述。玉简仍是王林据以施术的知识来源；P19的因果是材料不存→炼不出，P20–24显示另施控制后女尸受制，不能替换成知识失传→只剩控制残篇。",
+        "remaining_uncertainty": "不补材料清单、完整配方或能力表；不另立当场女尸为已炼成尸卫。"
+      },
+      {
+        "proposal_key": "LEGACY5-001142",
+        "item_id": "NOM-001142",
+        "batch_id": "M2-N1-0058",
+        "original_ledger_record_sha256": "34B4D55A0E14EE0D6E4537F0DCA2CA8A29493165E7429507A3A3AA8B31B13FD1",
+        "original_package_record_sha256": "CFB3902D8F4C9FF7F9048D8D949A156A7FBFFEFDF0575FCFE6CF44582BA4054E",
+        "revised_record": {
+          "item_id": "NOM-001142",
+          "batch_id": "M2-N1-0058",
+          "zh_form": "骗道",
+          "kind": "technique",
+          "context_anchor": "SU-001380#heading",
+          "anchor_excerpt": "第1391章 骗道",
+          "morphology": "[骗（行骗、自欺及其运用）]＋[道（自立的修行道路）]。",
+          "morphology_rationale": "刘金彪把骗术提升为修心道路。初论的三层确为骗别人、骗自己、返璞归真再骗别人；第三层不是脱离原话另加“令天地也信”。转世后的解释扩大了骗自己与“别人”的范围，仍须区分层次、时点与实践对象。",
+          "novel_sense": "刘金彪自悟并持续追求的骗之道。SU-001380-P0032给出三层：骗别人→骗自己→返璞归真再骗别人；P0042–P0044只在三千大道若无骗道的条件下愿创三千之外一道。转世苏醒后，他在SU-001935-P0014把真正第二步解释为不只自信、也让天地轮回岁月相信，在P0020又把第三步的“别人”扩至天地、时光与轮回；两段不是简易互斥的三级能力表。此道能形成可被王林借用的术：东临池处叙事明写王林借此骗过检查。SU-002069-P0055仍说追寻终极，不能宣称已经终极圆满。",
+          "counterexamples": "不是泛指每一次日常谎言，也不能断为三千大道已正式列入或已在三千之外。“骗道之术”指此道的运用，不另成无关平行术系；后文与梦道、真假本源互相借鉴不使这些条目自动成为同物。不能把所有效果都降为刘金彪夸口，也不能把愿景当作已实现的普遍能力。",
+          "uncertainty_confidence": "三层原论、条件句及转世后扩说有直接引语；SU-001939-P0054、SU-001940-P0010对王林实际避检的叙述是已发生效果，置信高。刘金彪关于轮回、终极的广泛理论仍须标为自身体悟或志向；1935同时扩说第二与第三步，不能替文本制造整齐不重叠的体系。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed",
+          "search_scope": "全书检索“骗道”正文48段，首SU-001380-P0033、末SU-002069-P0055，另题名SU-001380#heading；48段逐段实读。连读初论1380、转世论1935、东临池1939–1940及终篇2069的上下文；检索不是宣称重读全书。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本次仅校订本书内部构形、指称及叙事先后。所列critical锚支持本书用法；未检索外部中文源流，不据此声称整词为作者首创或不存在前例。"
+          },
+          "evidence_anchors": [
+            "SU-001380#heading",
+            "SU-001380-P0032",
+            "SU-001380-P0036",
+            "SU-001380-P0042",
+            "SU-001380-P0044",
+            "SU-001933-P0044",
+            "SU-001934-P0031",
+            "SU-001934-P0035",
+            "SU-001935-P0014",
+            "SU-001935-P0017",
+            "SU-001935-P0019",
+            "SU-001935-P0020",
+            "SU-001939-P0052",
+            "SU-001939-P0053",
+            "SU-001939-P0054",
+            "SU-001940-P0010",
+            "SU-002069-P0055"
+          ],
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "accessed_at": "2026-09-19"
+        },
+        "revised_record_sha256": "C10821EA1D19FC4F6E1BA14428A0AE40E6CD0302D680CDC859C373AA9C9B6A45",
+        "items_notes_delta": {
+          "original_row_sha256": "ADF673F74844C9A0A72FCB5188DD8AA98E06BB9D3B1A5833C62F7798B940EE14",
+          "original_notes_sha256": "76D82B59C03230A61A0465C6498E546E8B749ED98BC8B52B49532AFA0F2B06CF",
+          "revised_notes": "中文返工：刘金彪初论为骗别人→骗自己→返璞归真再骗别人（SU-001380-P0032）；P44仅在三千大道若无此道的条件下愿另创。转世后1935P14将天地轮回岁月相信纳入第二步，P20又扩说第三步对象，不宜机械重排。1939P54、1940P10确证王林避过池水检查；2069P55仍追寻终极。与梦道借鉴不作同物并项。",
+          "revised_row_sha256": "14F7A3EA7F0B07BBF96C17C503F4BE336D115D2C5137AD445FF36AD4642619D4"
+        },
+        "counter_response": "采纳三层和条件性异议，并以1935后的叙事校正旧稿笼统“戏谑余地”。1933/1934反复出现自认第二步圆满又被揭破、转世后重新理解，故分期记录；1939–1940避池水检查有王林行动旁证，不再用喜剧情境抹去实效。2069的追寻仍是未竟目标。",
+        "remaining_uncertainty": "保留体系由人物逐步自述且第二、第三步扩义相叠的事实；不裁定三千大道目录或终极完成度。"
+      },
+      {
+        "proposal_key": "LEGACY5-001384",
+        "item_id": "NOM-001384",
+        "batch_id": "M2-N1-0070",
+        "original_ledger_record_sha256": "16EA6C68BCEE97AB58853375CAC12901E8AC99CE4E578359BC6CADC91873E272",
+        "original_package_record_sha256": "A0573781321826E6F8767BF36BA25CD7EAEE41F758BB51BD1C05BC71561653F6",
+        "revised_record": {
+          "item_id": "NOM-001384",
+          "batch_id": "M2-N1-0070",
+          "zh_form": "双子大天尊",
+          "kind": "title",
+          "context_anchor": "SU-001908-P0019",
+          "anchor_excerpt": "“东州紫阳宗，九宗十三门最强一宗，其内有双子大天尊！”",
+          "morphology": "[双子（转生分裂为二的成对形态）]＋[大天尊（位阶尊号）]。",
+          "morphology_rationale": "首见置于仙族五大天尊介绍中，双子是尊号限定，不是二人各有一席大天尊，也不必从字面推成通常生育意义的双胞胎。后文以转生魂分为二解释两小女孩之由来；合体女子仍用同号。",
+          "novel_sense": "紫阳宗大天尊的稳定尊号，在当前叙事中由转生意外分成的两位小女孩共同呈现，也用于她们合体后的女子。SU-001982-P0049取得仙祖双目前已借紫阳合体。SU-001985-P0038久帝提供祖眼方案，许诺炼眼融身后扭转缺陷、可随时分合，区别于当时消耗固定紫阳维持合体；SU-001991-P0014记闭关融眼，修复仍用将来表述。后文2039有“齐齐飞出”，2057又明写两女孩已合为女子；尊号连贯，不把这些阶段压成“先融祖眼才第一次成为一女”或“此后永久单体”。",
+          "counterexamples": "普通成对孩童、两位无关大天尊、任一女孩的个人本名均不是此号。1912他人所说“此生再无法恢复”是当时判断，不能凌驾于后续合体和修复方案。合体不新增第三位大天尊，也不据“已然融合”推定永久不可分或精确修复完工日。",
+          "uncertainty_confidence": "两小女孩与合体女子的称号连续性、祖眼之前已有合体、祖眼方案的目的、1991尚在闭关均可直接核实，置信高。2057确证当场合为女子，但该句没有逐项验收祖眼修复或说明今后永不分离；自由分合的方案与后来形态应分开引用。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed",
+          "search_scope": "全书检索完整“双子大天尊”85段，首SU-001908-P0019、末SU-002073-P0049；另检索短称“双子”130段，仅作歧义/后期形态核查。实读1908首见、1912解释、1982/1985/1991合体与祖眼上下文，并逐读1991之后的“双子”命中及2039、2057附近段落；未声称85段全部连章核读。 另实读SU-001532-P0003–P0008：最早短称命中为“双子仙尊”，暂不裁同一身份。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本次仅校订本书内部构形、指称及叙事先后。所列critical锚支持本书用法；未检索外部中文源流，不据此声称整词为作者首创或不存在前例。"
+          },
+          "evidence_anchors": [
+            "SU-001908-P0017",
+            "SU-001908-P0019",
+            "SU-001912-P0027",
+            "SU-001982-P0049",
+            "SU-001985-P0024",
+            "SU-001985-P0038",
+            "SU-001991-P0014",
+            "SU-002039-P0019",
+            "SU-002057-P0041",
+            "SU-002073-P0049"
+          ],
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "accessed_at": "2026-09-19"
+        },
+        "revised_record_sha256": "2066BCC2C1AF0E027385A250B082CBE6BF86F4375B1137B1814376881F94B68A",
+        "items_notes_delta": {
+          "original_row_sha256": "2CFA18273B1AFF37379BF245C09C6F092492E83AB3F76D268781401D38C5427F",
+          "original_notes_sha256": "293E992F50C641F4107A5D1B174321708EAD941A65CE76B82F1B724C2A5FFFED",
+          "revised_notes": "中文返工：紫阳宗大天尊尊号，转生魂分为两女孩及合体女子沿用一号。SU-001982-P0049先借紫阳合体；1985P38祖眼方案针对转生缺陷及自由分合；1991P14闭关修复仍为将来。2039P19复数齐出，2057P41又见一女，不写祖眼为首次合体先决条件或永久单体。双子不据字面判通常血缘双胞胎。",
+          "revised_row_sha256": "C0A740E2FD60CB12380EEB13CCC2039945DE5ADBCE0284E3F91EAEB7D5782BFB"
+        },
+        "counter_response": "采纳反审并保留较晚反例。问题不是缺一个祖眼锚，而是旧稿倒置因果：紫阳临时维持先出现，祖眼针对持续性和可随时分合。2039复数动作与2057单体并存，令“最终一女”若含永久义也不稳妥。",
+        "remaining_uncertainty": "短称检索最早SU-001532-P0005实为疯子口述“双子仙尊”，不是完整“双子大天尊”的首次表层。是否作为同一称号持有人的更早称呼需跨称号消歧，列有界后续核查，不据单句更改本条首见或增设别名。"
+      },
+      {
+        "proposal_key": "LEGACY5-001447",
+        "item_id": "NOM-001447",
+        "batch_id": "M2-N1-0073",
+        "original_ledger_record_sha256": "6B4B93F3C77761BB4CDD1894D0309C5F3AA33DA698FAD53B8CFFCA6B59F878E7",
+        "original_package_record_sha256": "6AEDD7B0F80C9E00C487B6E51B143FAA7ED5D0D4EC9A19BB99C5D7EB08C32A86",
+        "revised_record": {
+          "item_id": "NOM-001447",
+          "batch_id": "M2-N1-0073",
+          "zh_form": "宋致",
+          "kind": "person-name",
+          "context_anchor": "SU-001996#heading",
+          "anchor_excerpt": "第2005章 有女，宋致！！",
+          "morphology": "[宋（姓）]＋[致（单名）]。",
+          "morphology_rationale": "SU-001997-P0007使者问“姓宋”，P0008计都答属宋家一分支，直接确定姓界；连同全文姓名可分为宋姓、致名。P0005以名字和“精致如画”相照，是叙述者激活的字面回响，不等于父母命名意图已明。",
+          "novel_sense": "黑石城宋家远支女子宋致。初场景是道古皇所派选妃使者烨海到来，计都命请宋致随使团走，并向使者说明其家支；并非王林选中她。SU-001997-P0009–P0011还保留未成为皇妃可送回的条件，不能把随团候选即写成已经封妃。她后来承载婉儿残魂而受记忆错乱影响，仍是有独立生机与灵魂的宋致；王林缓慢分魂使她无损回到黑石城，随后嘱计都安排守护。后期仍以宋致复称这位变老的女子，不能把她与婉儿合并身份。",
+          "counterexamples": "排除其他宋姓女子、普通形容词“精致”以及婉儿残魂本身。王林后来的护送和守护不是首场选妃的施事证据。宋家旁支血缘远不否认姓宋，但也不能据此擅补具体父母或近支世系；致与精致的照应不是另一个称号。",
+          "uncertainty_confidence": "姓宋、宋家远支、计都命随烨海使团、宋致与婉儿的身体/残魂关系及分离后的独立生存均有直接证据，置信高。姓名是谁所取、是否专为“精致”而取，正文所引段落未说明；不把叙述双关提升成命名因果。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed",
+          "search_scope": "全书检索“宋致”正文77段，首SU-001996-P0061、末SU-002075-P0059，另题名SU-001996#heading。实读1996P45–63、1997全文、2014辨名窗口、2032全文、2033回城守护、2045守护复称与2075寿限上下文；另逐读2032以后的“宋致”命中，未声称其余全部命中均连章重读。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本次仅校订本书内部构形、指称及叙事先后。所列critical锚支持本书用法；未检索外部中文源流，不据此声称整词为作者首创或不存在前例。"
+          },
+          "evidence_anchors": [
+            "SU-001996#heading",
+            "SU-001996-P0046",
+            "SU-001996-P0050",
+            "SU-001996-P0061",
+            "SU-001997-P0005",
+            "SU-001997-P0006",
+            "SU-001997-P0007",
+            "SU-001997-P0008",
+            "SU-001997-P0009",
+            "SU-001997-P0010",
+            "SU-001997-P0011",
+            "SU-002014-P0028",
+            "SU-002032-P0026",
+            "SU-002032-P0056",
+            "SU-002033-P0004",
+            "SU-002033-P0005",
+            "SU-002033-P0006",
+            "SU-002033-P0008",
+            "SU-002033-P0010",
+            "SU-002045-P0035",
+            "SU-002045-P0036",
+            "SU-002075-P0058",
+            "SU-002075-P0059"
+          ],
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "accessed_at": "2026-09-19"
+        },
+        "revised_record_sha256": "F5DAC1F18F98D38B612A668AE59A2D0DD216E82DE3325AAD5D0EF57ADF304D8D",
+        "items_notes_delta": {
+          "original_row_sha256": "F371EA0142EC04C3305FF92751116331475D686651517486F1F77F0DEF7318B2",
+          "original_notes_sha256": "F8A3645433D294F3F69C8C890EB58EECC531DDE57F7983F2144E7C69ED85C2E8",
+          "revised_notes": "中文返工：宋姓单名致，SU-001997-P0007–P0008使者问姓、计都确认宋家远支为直接证据；P5精致回响不是命名动机证明。1996P61计都命随烨海选妃使团，为道古皇选妃，不是王林选中；1997P9仍是候选。后承婉儿残魂而非婉儿本人，2032P56分魂后无损返城，2033及2045守护另属后事。",
+          "revised_row_sha256": "84EC74D4BF2559F5AF747F9B5F60EF8D10E823EDC7449312A18955FCCBFB2A47"
+        },
+        "counter_response": "采纳选妃施事与姓界两项反审。P61是计都命令，1997是使者带走候选；王林当时的注视不赋予他选择权。后来为她保命的伦理行动与最初政治选妃相隔，不能用后者取代前者。1997P7–8比惯常汉式分词更强，姓名结构由明文而非姓氏词表猜测。",
+        "remaining_uncertainty": "保留承魂期间记忆错乱，不以“始终宋致”抹去情节伤害；不补命名者、具体家谱或首场已封妃。"
+      },
+      {
+        "proposal_key": "LEGACY5-001481",
+        "item_id": "NOM-001481",
+        "batch_id": "M2-N1-0074",
+        "original_ledger_record_sha256": "C304FACE51D80046B236FFE860121F8B83A8A07511A0F527D68A7276C11E8CAD",
+        "original_package_record_sha256": "FCAB212C6D5E23C628A1C0E3331A9E0E21FF03042A33256633A0ECEFAF3F609A",
+        "revised_record": {
+          "item_id": "NOM-001481",
+          "batch_id": "M2-N1-0074",
+          "zh_form": "王石",
+          "kind": "person-name",
+          "context_anchor": "SU-002058-P0041",
+          "anchor_excerpt": "他的名字，叫做王石，石头的石。",
+          "morphology": "[王（本人选择的姓）]＋[石（单名）]。",
+          "morphology_rationale": "SU-002058-P0041的“王石，石头的石”是叙述说明，不是人物自报。P0056本人明说名字自己起，因感觉自己应姓王；全名加自认姓界确定王/石结构。这证明自选姓，不证明其不知名的生父母属于王姓家族。",
+          "novel_sense": "十三转生后这一世自取的姓名。王石是不知父母的孤儿，由老道养大；问名时明确说自己起名、感觉应姓王。王林点其眉心后，记忆恢复，王石跪拜自称“十三拜见师尊”，将今生王石与前世弟子十三接为同一轮回人物；今生自取名与后来恢复的前世身份须分时披露。",
+          "counterexamples": "不是父母取名原因不明，而是命名者已由本人说明；未知的是父母身份及为何具体取“石”的用意。不把叙述者释字当人物发言，不由坚硬性格猜命名动机；“十三”不是王石姓名中的另一字或复姓。",
+          "uncertainty_confidence": "自取名、自己认定王姓、孤儿身世及点额后自称十三构成连续明文，置信高。自选王姓的感觉可与后续身份回归形成叙事呼应，但不能转写为已证明其血缘姓王；“石”的取名用意未交代。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed",
+          "search_scope": "全书检索“王石”11段，均在SU-002058，首P0041末P0060；实读SU-002058-P0038–P0061，覆盖叙述释字、孤儿信息、自取名与十三身份恢复。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本次仅校订本书内部构形、指称及叙事先后。所列critical锚支持本书用法；未检索外部中文源流，不据此声称整词为作者首创或不存在前例。"
+          },
+          "evidence_anchors": [
+            "SU-002058-P0041",
+            "SU-002058-P0042",
+            "SU-002058-P0045",
+            "SU-002058-P0055",
+            "SU-002058-P0056",
+            "SU-002058-P0058",
+            "SU-002058-P0060",
+            "SU-002058-P0061"
+          ],
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "accessed_at": "2026-09-19"
+        },
+        "revised_record_sha256": "39838F8959DAA2BB940FB5A8FABF5036A4ABBA5C384A68A8B6BB30E4FB86FAED",
+        "items_notes_delta": {
+          "original_row_sha256": "B6B6F1C57485F92AF53F4AAC31CA5B3A4143B14E0C57214F916E40A9F8DA2528",
+          "original_notes_sha256": "84E257726C59C25750E1ECB9CDE6ED247F83E7B65857FB85FD42C5C30C43C043",
+          "revised_notes": "中文返工：王石是十三转生后的自取名。SU-002058-P0041由叙述者释“石头的石”；P56人物自称名字自己起、觉得应姓王，故可分王姓石名，但不是血缘王姓证明。P42不知父母与自命不矛盾；未知的是石字取名用意，不是父母为何起名。P60–61点额恢复记忆后才披露十三身份。",
+          "revised_row_sha256": "CA6AEE3809F3D4A147802C8AB76DDD6F927FD4D819891CDCA1718C60EDCCF87E"
+        },
+        "counter_response": "采纳自取名反审，追加修正同一字段中的说话者。P41由叙述者介绍字形，P56才由人物解释命名主体及王姓感觉；P60–61证明轮回身份。三者各司其证，不以父母未知覆盖本人自命的直接证言。",
+        "remaining_uncertainty": "自定姓界不是血缘父系证据；没有“石”的命名解释，不补寓意。点额后的十三身份不提前泄露到P41首次出名。"
+      }
+    ],
+    "chinese_name_evidence_proposals": [
+      {
+        "proposal_key": "LEGACY5-NAME-SONG-ZHI",
+        "item_id": "NOM-001447",
+        "historical_reference": "NAME-000317",
+        "operation": "append-new-Chinese-evidence-after-independent-review; do-not-edit-historical-row",
+        "revised_record": {
+          "item_id": "NOM-001447",
+          "structure_type": "han-surname-given",
+          "surname_zh": "宋",
+          "given_name_zh": "致",
+          "literal_elements": "宋（明确所问之姓）＋致（全名余下单字）",
+          "allusion_or_resonance": "1997P5叙述以名字与精致如画相照，属于叙述性字面回响；没有命名者或取名动机证据。",
+          "relationship_scope": "1997P7–8明确宋家远支及姓宋。后来承载婉儿残魂不使宋致与婉儿成为一个姓名主体；2032P56分离后的独立存续为反证。",
+          "disclosure_constraint": "1996题名及P61可知全名，1997P7–8才披露姓界和宋家分支；皇宫承魂及后续分魂关系不得倒写至初场。",
+          "evidence_anchors": [
+            "SU-001996#heading",
+            "SU-001996-P0061",
+            "SU-001997-P0005",
+            "SU-001997-P0006",
+            "SU-001997-P0007",
+            "SU-001997-P0008",
+            "SU-002032-P0056"
+          ],
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "accessed_at": "2026-09-19",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed"
+        },
+        "revised_record_sha256": "7330C8AFFECB1E234EE11ED12CD16FCB95BA67AA1B1521E84AD5A0C317705A44",
+        "original_historical_record_sha256": "3AD2DB0136BF0430860C857164E792D7B45CCB5B2D82DFF11B6BFEBE217553CA"
+      },
+      {
+        "proposal_key": "LEGACY5-NAME-WANG-SHI",
+        "item_id": "NOM-001481",
+        "historical_reference": "NAME-000329",
+        "operation": "append-new-Chinese-evidence-after-independent-review; do-not-edit-historical-row",
+        "revised_record": {
+          "item_id": "NOM-001481",
+          "structure_type": "han-surname-given",
+          "surname_zh": "王",
+          "given_name_zh": "石",
+          "literal_elements": "王（本人自选的姓）＋石（叙述释为石头的石）",
+          "allusion_or_resonance": "名字本人自取，感觉应姓王；可与十三身份恢复形成叙事呼应，不推出亲生父母王姓或石字寓意。",
+          "relationship_scope": "P42说明不知父母；P56自取名和自定王姓；P60–61点额恢复并自称十三，连接同一轮回人物。",
+          "disclosure_constraint": "P41只有叙述者介绍姓名，不能提前写其自命说明或十三身份；自命者在P56确认，前世身份在P60–61揭示。",
+          "evidence_anchors": [
+            "SU-002058-P0041",
+            "SU-002058-P0042",
+            "SU-002058-P0056",
+            "SU-002058-P0060",
+            "SU-002058-P0061"
+          ],
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "accessed_at": "2026-09-19",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed"
+        },
+        "revised_record_sha256": "59C48BB3DF0B4AEA4DB69946ADEDB134D6EF921B0D503BB78A452F9BE63D5872",
+        "original_historical_record_sha256": "6F25B6F20A84DAB9C00F72C6DA2B3A0BD4917F5FAAAA22631EA10DB7E6966DC0"
+      }
+    ],
+    "chinese_origin_successor_proposals": [
+      {
+        "proposal_key": "LEGACY5-ORIGIN-TWINS",
+        "item_id": "NOM-001384",
+        "supersedes_if_adjudicated": "ZHOR-005511",
+        "original_record_sha256": "FA0DD6C83CD96E794219C1B9FC1A90F5623F494C7480BE6E2C303D638EC1B31C",
+        "operation": "new-successor-claim; preserve-old-claim-authorship",
+        "revised_record": {
+          "item_id": "NOM-001384",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "双子大天尊是紫阳宗大天尊的尊号，后文说明转生意外使灵魂分为两人；两个小女孩借紫阳合体及后来合体女子仍沿用同号。这里的双子不能仅据词面判作通常血缘双胞胎，祖眼也不是首次合体的前提。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-001908-P0019;SU-001912-P0027;SU-001982-P0049;SU-001985-P0038;SU-001991-P0014;SU-002057-P0041",
+          "evidence_excerpt_or_fact": "1912P27所述转世魂裂与1982P49叙述的紫阳合体相接；1985P38提出祖眼使随时分合，1991P14闭关修复用将来语气，2057P41另证合体女子。",
+          "accessed_at": "2026-09-19",
+          "status": "proposed",
+          "notes": "仅修旧claim的双生歧义并补时序；不创外部源流，不改其他条目，不追溯改署旧作者。"
+        },
+        "revised_record_sha256": "2D4517E74BCDE4CFBBD1C8D83370115317F52D2327E20B684D2D7B9B5796CB7C"
+      }
+    ],
+    "followup_queue": [
+      {
+        "proposal_key": "LEGACY5-QUEUE-TWIN-TITLES",
+        "item_ids": [
+          "NOM-001384",
+          "NOM-003009"
+        ],
+        "anchor": "SU-001532-P0005",
+        "question": "疯子所述双子仙尊与后来双子大天尊是否同一持有人或称号变体，需要跨称号证据链另核。现有NOM-003009已经覆盖前称，不属于新漏项；本次不并、不移首见、不写别名。",
+        "status": "queued-not-proposed-for-merge"
+      }
+    ]
+  },
+  "payload_sha256": "1D40F892BEE8A6834E6A06BD9E6CEA490C5955D7589C524F1BECB219B68BCC6E",
+  "assembly_instructions": [
+    "本文件仅为新producer文学提案；需要独立counter及第三task裁定，不能由producer标记接受。",
+    "仅按item_id替换五条文学ledger内容。旧行与旧包保留原作者和hash历史；新行作者为本task。批次ID、既有NOM/owner/first_source/context保持。",
+    "包内morphology、morphology_rationale、novel_sense、counterexamples、uncertainty_confidence、search_scope、upstream_or_no_source取revised_record对应字段；item_subject_sha256必须在组装新的items.notes及获准中文证据之后重新计算，不得复用旧subject或receipt。",
+    "items只应用五个notes delta。revised_row_sha256是保持该输入行所有其余列不变的候选行hash；其历史research_status等不被本proposal重新授予任何效力。",
+    "两条中文姓名证据无稳定NAME ID，只用local proposal_key；历史NAME-000317/000329已superseded，禁止覆盖复活或改其作者。外语字段不生成、不替换。",
+    "双子源义successor只针对ZHOR-005511本书义；旧来源行保留历史。其余中文来源行、所有forms和别项无写入delta；新N1所列source_id与锚承担本次新增论证。",
+    "所有原输入锁不相符时先停装配并复核差异。本次不修改正式表、旧生产包、全局ledger、receipts、gate或任何中文源文。"
+  ],
+  "methods": {
+    "hash_contract": "文件锁为精确字节SHA-256；记录、rowset、输入及payload锁使用scripts.novel_pipeline.canonical_payload_sha256。revised_record_sha256只散列revised_record，不含其外层hash。",
+    "sources": "仅SRC-LOCAL-CRITICAL，访问日期2026-09-19；未用网络、外部中文或英语资料。治理资料本轮完整读AGENTS、codex-governance、legacy-seventeen反审；路线及schema沿用同任务此前完整阅读并锁定当前字节。",
+    "reading": "397个不重复critical段实际展示核读；检索计数不等于阅读全书。保留57个压缩已读区间，不复制源文全集。"
+  }
+}

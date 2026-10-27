@@ -1,0 +1,76 @@
+{
+  "artifact": "文学115包装C主锁",
+  "counter_task_id": "01a10527-ec07-7cf1-8863-206477aea36a",
+  "identity_evidence": "本job stdout.jsonl首条thread.started；非owner或环境继承ID",
+  "producer_task_id": "01a104d3-2dd0-70d2-9b83-c1cda579953c",
+  "producer_runtime_status": "failed: timeout after 5400 seconds; no automatic retry",
+  "status": "submitted-counter-review-awaiting-independent-adjudication",
+  "artifacts": [
+    {
+      "path": "counter-review.md",
+      "sha256": "C296492739663493CE7D0D755042E2EAABF1EEA1BE58E104D6E694711ABB9197",
+      "bytes": 18526
+    },
+    {
+      "path": "handoff.md",
+      "sha256": "85CCA64297D8EC2A63441EAB00F1B765961037DC98719F4BB826C58614D60393",
+      "bytes": 3001
+    },
+    {
+      "path": "repair_payload.py",
+      "sha256": "5D19596FC8F030F25E81B46CF43053D2AEB9023A8E3EBD9923518BAD9B550A7C",
+      "bytes": 27197
+    },
+    {
+      "path": "audit-summary.json",
+      "sha256": "1CDD75A1EB3682DA70548DB85210153878B4A302A7C117BA0C29EF67885D5B6D",
+      "bytes": 4046
+    },
+    {
+      "path": "field-diff.json",
+      "sha256": "B8457BCD0214B0BEF3D60F9839580C46D75D4B518B1F8789556BA8E9997225B0",
+      "bytes": 1055548
+    },
+    {
+      "path": "validation-report.json",
+      "sha256": "FC1F2CBC02E56C28FE3D2C2F2BC61F22938670FDA08B50C51DADBAFE3F5B2303",
+      "bytes": 1131
+    },
+    {
+      "path": "payload/chinese-origins.tsv",
+      "sha256": "4A4E407EC5A5722A69D8F3F22A6810632851717E5370179C616236A2135B93E0",
+      "bytes": 79898
+    },
+    {
+      "path": "payload/sources.tsv",
+      "sha256": "3BC7709476CB99F99028B536F41724280D824A291A920BC646C5E2EC37ABD8B4",
+      "bytes": 93514
+    },
+    {
+      "path": "payload/input-dispositions.fragment.json",
+      "sha256": "B931E366356B8D45F04A59C582D17E24C1D691ABD30BF905334139F8BABDE9DC",
+      "bytes": 2605033
+    }
+  ],
+  "validation": {
+    "standard_pipeline_sha256": "31DF739E561D6E9020823F5BB3420B4BC43AA6475F787B2FB797CB5015480294",
+    "reproduction": "python -B repair_payload.py --check",
+    "reproduction_result": "passed; all five deterministic output artifacts byte-identical; both local standard validations passed",
+    "reviewed_current_groups": 83,
+    "unchanged_other_groups": 32,
+    "report_table_input_set_matches_payload": true,
+    "current_source_urls_found_in_locked_qualifications": 110,
+    "current_claim_source_locator_date_matches": 143,
+    "original_names_rows": 973,
+    "original_empty_names_failure": "M2-SCREEN-L115-0115 / NAME-000851",
+    "replacement_names_rows": 0,
+    "local_census": 115,
+    "local_owners": 48,
+    "full_census": 3765,
+    "full_pool_complete": false,
+    "formal_acceptance": false,
+    "future_PROJECT_signature": false,
+    "new_external_page_visits": 0
+  },
+  "limits": "三稿完整替换须独立A；最终根以真实合并names和最终载荷重算PROJECT。32组不获新增逐项负向认证；A复制尾文清理沿根既定装配。停止本C工作，不造receipt/M2接受，不进入M3。"
+}

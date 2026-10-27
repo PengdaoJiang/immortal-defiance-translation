@@ -1,0 +1,506 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -91,6 +91,10 @@
+ M2_RECOVERY_ROUTE_SUCCESSOR_SHA256 = (
+     "7741458AD460B46B784A6CA44BCABDC2B6FFED4C3378F06C9E8B9D5C7D551A35"
+ )
++M0_OPERATIONAL_COMPATIBILITY_PATH = (
++    ROOT / "data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json"
++)
++M0_OPERATIONAL_COMPATIBILITY_SHA256 = "6CA0201A92993A439F05ED3D4C4A776D82BD4EC770CBE08AC0B4B6F676FEF48D"
+ M3_CONSOLIDATED_RECEIPTS_PATH = (
+     ROOT / "build" / "staging" / "nomenclature" / "m3-consolidated-receipts.tsv"
+ )
+@@ -1380,6 +1384,11 @@
+         Path(__file__).with_name("pipeline_governance.py").resolve(),
+         TASK_RECEIPTS_PATH,
+         ROOT / "data" / "governance" / "schema.md",
++        Path(__file__).with_name("m2_recovery_successor.py").resolve(),
++        M0_OPERATIONAL_COMPATIBILITY_PATH,
++        ROOT / "docs/workflow/m0-operational-compatibility-20261003.md",
++        ROOT / "docs/workflow/route-revision-20260919.md",
++        ROOT / "AGENTS.md",
+         ROOT / "docs" / "editorial" / "codex-governance.md",
+         ROOT / "schemas" / "translation-unit.schema.json",
+         ROOT / "schemas" / "metadata-translation.schema.json",
+@@ -3207,7 +3216,7 @@
+     return canonical_payload_sha256(contract)
+ 
+ 
+-def m0_foundation_subject_sha256(audit: dict[str, Any]) -> str:
++def m0_foundation_payload(audit: dict[str, Any]) -> dict[str, Any]:
+     """Hash the stable M0 foundation without absorbing legitimate M1 edits.
+ 
+     M0 locks the immutable baseline and the corpus topology/operating contract.
+@@ -3286,7 +3295,29 @@
+         # workload statistic that legitimate M1 spelling repairs can change.
+         "volume_plan_contract_sha256": translation_volume_plan_contract_sha256(),
+     }
+-    return canonical_payload_sha256(payload)
++    return payload
++
++
++def m0_foundation_subject_sha256(audit: dict[str, Any]) -> str:
++    return canonical_payload_sha256(m0_foundation_payload(audit))
++
++
++def resolve_m0_foundation_chain(audit: dict[str, Any], receipts: dict[str, Any]) -> dict[str, Any]:
++    """Keep ordinary subject resolution; inherit only one fixed technical delta."""
++    subject = m0_foundation_subject_sha256(audit)
++    current = resolve_accepted_receipt_scope(
++        receipts, stage="M0", scope_id="PROJECT", subject_sha256=subject,
++    )
++    if current["valid"]:
++        return current
++    try:
++        try:
++            from scripts.m2_recovery_successor import m0_operational_compatibility
++        except ModuleNotFoundError:
++            from m2_recovery_successor import m0_operational_compatibility
++        return m0_operational_compatibility(sys.modules[__name__], audit, receipts)
++    except (PipelineError, OSError, KeyError, ValueError) as exc:
++        return {**current, "errors": [*current["errors"], str(exc)]}
+ 
+ 
+ def audit_markdown(audit: dict[str, Any]) -> str:
+@@ -12086,12 +12117,7 @@
+         "valid": bool(task_receipts["valid"]),
+         "receipt_count": int(task_receipts["receipt_count"]),
+         "accepted_chains": int(task_receipts["accepted_chains"]),
+-        "m0_project_chain": resolve_accepted_receipt_scope(
+-            task_receipts,
+-            stage="M0",
+-            scope_id="PROJECT",
+-            subject_sha256=foundation_subject_sha256,
+-        ),
++        "m0_project_chain": resolve_m0_foundation_chain(audit, task_receipts),
+         "m0_subject_sha256": foundation_subject_sha256,
+         "errors": task_receipts["errors"],
+     }
+--- a/scripts/m2_recovery_successor.py
++++ b/scripts/m2_recovery_successor.py
+@@ -54,6 +54,94 @@
+     return b"".join(restored)
+ 
+ 
++def m0_operational_compatibility(p: Any, audit: dict[str, Any] | None,
++                                receipts: dict[str, Any]) -> dict[str, Any]:
++    """Bind one exact current foundation to unchanged accepted v6 evidence.
++
++    This is technical inheritance, not acceptance of a new literary subject.
++    The old schema bytes are unavailable; digest attribution is labelled as such.
++    """
++    path = p.M0_OPERATIONAL_COMPATIBILITY_PATH
++    if path.resolve() != (p.ROOT / 'data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json').resolve():
++        raise p.PipelineError('M0 operational compatibility path differs')
++    if not path.is_file() or p.sha256_bytes(path.read_bytes()) != p.M0_OPERATIONAL_COMPATIBILITY_SHA256:
++        raise p.PipelineError('M0 operational compatibility evidence hash has drifted or is missing')
++    evidence = p.load_json(path)
++    if evidence['schema_version'] != 1 or evidence['compatibility_id'] != 'M0-OPERATIONAL-COMPATIBILITY-20261003':
++        raise p.PipelineError('M0 operational compatibility identity differs')
++    for locked in evidence['current_files']:
++        actual = p.ROOT / locked['path']
++        if not actual.is_file() or p.sha256_bytes(actual.read_bytes()) != locked['sha256']:
++            raise p.PipelineError(f"M0 operational compatibility current file has drifted: {locked['path']}")
++    for ref, actual in (
++        (evidence['predecessor'], p.M2_RECOVERY_ROUTE_SUCCESSOR_PATH),
++        (evidence['continuation'], p.M2_ACCIDENTAL_PREWRITE_CONTINUATION_PATH),
++        (evidence['incident'], p.M2_ACCIDENTAL_PREWRITE_INCIDENT_PATH),
++    ):
++        if (ref['path'] != actual.relative_to(p.ROOT).as_posix()
++            or not actual.is_file() or p.sha256_bytes(actual.read_bytes()) != ref['sha256']):
++            raise p.PipelineError('M0 operational compatibility historical evidence has drifted')
++    prior = p.load_json(p.M2_RECOVERY_ROUTE_SUCCESSOR_PATH)
++    authority = prior['m0_authority']
++    changes = {row['path']: row for row in evidence['known_operational_deltas']}
++    if set(changes) != {'data/governance/schema.md', 'docs/workflow/route-revision-20260919.md'}:
++        raise p.PipelineError('M0 operational compatibility extends the known delta boundary')
++    seen = set()
++    for locked in authority['locked_files']:
++        actual = p.ROOT / locked['path']
++        expected = locked['sha256']
++        if locked['path'] in changes:
++            change = changes[locked['path']]
++            if expected != change['historical_sha256']:
++                raise p.PipelineError('M0 operational compatibility historical lock differs')
++            expected = change['current_sha256']
++            seen.add(locked['path'])
++        if not actual.is_file() or p.sha256_bytes(actual.read_bytes()) != expected:
++            raise p.PipelineError(f"M0 operational compatibility M0 evidence has drifted: {locked['path']}")
++    if seen != set(changes):
++        raise p.PipelineError('M0 operational compatibility historical delta missing')
++    if audit is None:
++        config = p.load_config()
++        raw, source_text, lines, stats = p.read_and_validate_baseline(config)
++        del raw, source_text
++        records, patch_log = p.apply_patches(lines, config)
++        corpus = p.segment_corpus(records, lines, config)
++        text = '\r\n'.join(row.text for row in records) + '\r\n'
++        audit = p.build_audit(stats, text.encode('utf-8'), text, corpus, patch_log)
++    payload = p.m0_foundation_payload(audit)
++    current_subject = p.canonical_payload_sha256(payload)
++    foundation = evidence['foundation']
++    if current_subject != foundation['current_subject_sha256'] or payload != foundation['current_payload']:
++        raise p.PipelineError('M0 operational compatibility current foundation has drifted')
++    stable = {key: value for key, value in payload.items() if key != 'receipt_contract_sha256'}
++    if p.canonical_payload_sha256(stable) != foundation['stable_projection_sha256']:
++        raise p.PipelineError('M0 operational compatibility stable foundation has drifted')
++    attributed = {**payload, 'receipt_contract_sha256': changes['data/governance/schema.md']['historical_sha256']}
++    old_subject = authority['subject_sha256']
++    if old_subject != foundation['accepted_historical_subject_sha256'] or p.canonical_payload_sha256(attributed) != old_subject:
++        raise p.PipelineError('M0 operational compatibility digest attribution differs')
++    historical = p.resolve_accepted_receipt_scope(receipts, stage='M0', scope_id='PROJECT', subject_sha256=old_subject)
++    if not historical['valid']:
++        raise p.PipelineError('M0 operational compatibility accepted M0 chain differs: ' + '; '.join(historical['errors']))
++    # Exact original rows also protect task IDs, provenance, dates, notes and edges.
++    for row in prior['registry_transition']['appended_rows']:
++        actual_row = receipts['by_id'].get(row['receipt_id'], {})
++        if {key: actual_row.get(key) for key in p.TASK_RECEIPT_HEADER} != row:
++            raise p.PipelineError('M0 operational compatibility accepted M0 chain differs')
++    if (authority['receipt_ids'] != [row['receipt_id'] for row in prior['registry_transition']['appended_rows']]
++        or historical['adjudication_receipt_id'] != authority['receipt_ids'][2]):
++        raise p.PipelineError('M0 operational compatibility accepted M0 chain differs')
++    return {**historical,
++            'binding': 'inherited-v6-with-fixed-operational-compatibility',
++            'current_subject_sha256': current_subject,
++            'accepted_historical_subject_sha256': old_subject,
++            'compatibility_path': path.relative_to(p.ROOT).as_posix(),
++            'compatibility_sha256': p.M0_OPERATIONAL_COMPATIBILITY_SHA256,
++            'new_literary_acceptance': False,
++            'historical_schema_bytes_recovered': False,
++            'receipt_input_rewritten': False}
++
++
+ def composite_authority(p: Any, path: Any, receipts: dict[str, Any], gate: dict[str, Any]) -> dict[str, Any]:
+     if path.resolve() != p.M2_RECOVERY_ROUTE_SUCCESSOR_PATH.resolve():
+         raise p.PipelineError("M2 recovery successor path differs")
+@@ -85,10 +173,14 @@
+         raise p.PipelineError("M2 recovery successor contains undeclared historical registry changes")
+ 
+     authority = successor["m0_authority"]
++    operational_drift = False
+     for locked in authority["locked_files"]:
+         actual = p.ROOT / locked["path"]
+         if not actual.is_file() or p.sha256_bytes(actual.read_bytes()) != locked["sha256"]:
+-            raise p.PipelineError(f"M2 recovery successor M0 evidence has drifted: {locked['path']}")
++            if locked["path"] in {"data/governance/schema.md", "docs/workflow/route-revision-20260919.md"}:
++                operational_drift = True
++            else:
++                raise p.PipelineError(f"M2 recovery successor M0 evidence has drifted: {locked['path']}")
+     if not receipts.get("valid"):
+         raise p.PipelineError("M2 recovery successor requires a valid receipt registry")
+     chain = [receipts["by_id"].get(rid) for rid in authority["receipt_ids"]]
+@@ -105,6 +197,8 @@
+         or adjudicator["review_of_receipt_id"] != review["receipt_id"]
+         or adjudicator["input_sha256"] != review["output_sha256"]):
+         raise p.PipelineError("M2 recovery successor accepted M0 chain differs")
++    if operational_drift:
++        m0_operational_compatibility(p, None, receipts)
+     actual_old_locks = gate["artifact_locks"]["full_text_alignment_completed"]
+     expected_old_locks = [{"path": row["path"], "sha256": row["from_sha256"]}
+                           for row in prior["m1_relock_authority"]["artifact_lock_transitions"]]
+--- /dev/null
++++ b/data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json
+@@ -0,0 +1,282 @@
++{
++  "schema_version": 1,
++  "compatibility_id": "M0-OPERATIONAL-COMPATIBILITY-20261003",
++  "artifact_type": "fixed-operational-compatibility-evidence",
++  "formal_acceptance": false,
++  "new_literary_acceptance": false,
++  "identity_source": "宿主本次 thread.started；不使用 owner 或继承环境 ID，不借旧作者签本依据。",
++  "prepared_by_task_id": null,
++  "predecessor": {
++    "path": "data/governance/incidents/M2-RECOVERY-M0-ROUTE-SUCCESSOR-20260919.json",
++    "sha256": "7741458AD460B46B784A6CA44BCABDC2B6FFED4C3378F06C9E8B9D5C7D551A35"
++  },
++  "continuation": {
++    "path": "data/governance/incidents/M2-ACCIDENTAL-PREWRITE-20260828-M1-CONTINUATION-20260831.json",
++    "sha256": "15F01C1F259A60FE2E7A1312680F3153C6291163ED00712AFFC805662595705F"
++  },
++  "incident": {
++    "path": "data/governance/incidents/M2-ACCIDENTAL-PREWRITE-20260828.json",
++    "sha256": "BDE455BFF0834BC5A4A02A3F49B35542063EEDD59D003AF677B8323C20650FDF"
++  },
++  "current_files": [
++    {
++      "path": "data/governance/schema.md",
++      "sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3"
++    },
++    {
++      "path": "docs/workflow/route-revision-20260919.md",
++      "sha256": "27A1C9659F9D9E3C2933D02C925298CDD2234F4AB361FC463CA092DACDCE2F54"
++    },
++    {
++      "path": "AGENTS.md",
++      "sha256": "596530D7103A92284DD9294EE4892F3D190414EA721C022D431C6A1C7AF9ABAB"
++    },
++    {
++      "path": "docs/workflow/m0-operational-compatibility-20261003.md",
++      "sha256": "33DA8D5216C249120418B1601986576B6B4FC33D1C4463FF25D3E7D0D603BFBA"
++    }
++  ],
++  "known_operational_deltas": [
++    {
++      "path": "data/governance/schema.md",
++      "historical_sha256": "B4ACD1D60C2894F486653622486276CF27E973E7D3BE1BCF7FC5BF57E4F82440",
++      "current_sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
++      "historical_bytes_recovered": false,
++      "scope": "真实 CLI UUID 精确语法及身份来源；原路径身份、原三任务／载荷合同不变。"
++    },
++    {
++      "path": "docs/workflow/route-revision-20260919.md",
++      "historical_sha256": "3F74A9FA42EA9517182B0B7467465B0404CBCF0E9C08AA5A73F1F07C732139F5",
++      "current_sha256": "27A1C9659F9D9E3C2933D02C925298CDD2234F4AB361FC463CA092DACDCE2F54",
++      "historical_bytes_recovered": false,
++      "scope": "现行 M2 职责收敛与施工承接；不改底本／语言／用途／最终阶段 DAG 或文学责任。"
++    }
++  ],
++  "foundation": {
++    "current_subject_sha256": "EA9B798DD1FDF8255B6945F080F1BD1FEA99157CB3E7247FEBB5EFEB4482B9AC",
++    "accepted_historical_subject_sha256": "45EE706D0484A8BEC13B29C8079AB3FA3EB16DF80781FFADA1D24FAB604764C7",
++    "stable_projection_sha256": "2FE3CF1704B6DFBFFB0CBAA07187DFF18AD00DD3AE3ACC6AC49E413174B6A013",
++    "current_payload": {
++      "immutable_baseline": {
++        "source_path": "仙逆.txt",
++        "expected": {
++          "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
++          "bytes": 20375366,
++          "crlf_count": 126983,
++          "encoding": "utf-8",
++          "bom": false
++        },
++        "actual": {
++          "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
++          "bytes": 20375366,
++          "physical_lines": 126983,
++          "crlf_count": 126983
++        }
++      },
++      "expected_topology": {
++        "volumes": 13,
++        "source_units": 2079,
++        "last_declared_chapter": 2088,
++        "composite_ranges": [
++          [
++            52,
++            61
++          ],
++          [
++            64,
++            70
++          ]
++        ],
++        "repeated_declared_numbers": [
++          717,
++          1362,
++          1373,
++          1389,
++          1455,
++          1740
++        ],
++        "volume_unit_counts": [
++          56,
++          69,
++          60,
++          205,
++          67,
++          186,
++          231,
++          248,
++          345,
++          136,
++          181,
++          207,
++          88
++        ]
++      },
++      "actual_topology": {
++        "ordered_topology_sha256": "4C71A6AAC8DC7B8C0121FF9F46E76B6CFFB3DE8B38234DEDC645CE81A0E872EA",
++        "volumes": 13,
++        "source_units": 2079,
++        "volume_unit_counts": {
++          "V01": 56,
++          "V02": 69,
++          "V03": 60,
++          "V04": 205,
++          "V05": 67,
++          "V06": 186,
++          "V07": 231,
++          "V08": 248,
++          "V09": 345,
++          "V10": 136,
++          "V11": 181,
++          "V12": 207,
++          "V13": 88
++        },
++        "range_units": [
++          {
++            "source_unit_id": "SU-000052",
++            "declared_range": [
++              52,
++              61
++            ],
++            "source_line": 1936
++          },
++          {
++            "source_unit_id": "SU-000055",
++            "declared_range": [
++              64,
++              70
++            ],
++            "source_line": 2047
++          }
++        ],
++        "repeated_number_units": [
++          {
++            "source_unit_id": "SU-000702",
++            "declared_number": 717,
++            "occurrence": 1,
++            "source_line": 45232
++          },
++          {
++            "source_unit_id": "SU-000703",
++            "declared_number": 717,
++            "occurrence": 2,
++            "source_line": 45299
++          },
++          {
++            "source_unit_id": "SU-001348",
++            "declared_number": 1362,
++            "occurrence": 1,
++            "source_line": 83091
++          },
++          {
++            "source_unit_id": "SU-001349",
++            "declared_number": 1362,
++            "occurrence": 2,
++            "source_line": 83144
++          },
++          {
++            "source_unit_id": "SU-001360",
++            "declared_number": 1373,
++            "occurrence": 1,
++            "source_line": 83749
++          },
++          {
++            "source_unit_id": "SU-001361",
++            "declared_number": 1373,
++            "occurrence": 2,
++            "source_line": 83802
++          },
++          {
++            "source_unit_id": "SU-001377",
++            "declared_number": 1389,
++            "occurrence": 1,
++            "source_line": 84729
++          },
++          {
++            "source_unit_id": "SU-001378",
++            "declared_number": 1389,
++            "occurrence": 2,
++            "source_line": 84786
++          },
++          {
++            "source_unit_id": "SU-001444",
++            "declared_number": 1455,
++            "occurrence": 1,
++            "source_line": 88840
++          },
++          {
++            "source_unit_id": "SU-001445",
++            "declared_number": 1455,
++            "occurrence": 2,
++            "source_line": 88895
++          },
++          {
++            "source_unit_id": "SU-001730",
++            "declared_number": 1740,
++            "occurrence": 1,
++            "source_line": 106001
++          },
++          {
++            "source_unit_id": "SU-001731",
++            "declared_number": 1740,
++            "occurrence": 2,
++            "source_line": 106059
++          }
++        ],
++        "declared_chapter_coverage": {
++          "first_declared_chapter": 1,
++          "last_declared_chapter": 2088,
++          "missing_declared_numbers_after_range_expansion": [],
++          "repeated_declared_numbers_after_range_expansion": [
++            717,
++            1362,
++            1373,
++            1389,
++            1455,
++            1740
++          ],
++          "out_of_range_declared_numbers": [],
++          "logical_number_slots_counting_ranges_and_repeats": 2094,
++          "unique_declared_numbers": 2088
++        }
++      },
++      "project_id": "immortal-defiance-en",
++      "source_language": "zh-Hans",
++      "target_language": "en",
++      "use_scope": {
++        "schema_version": 1,
++        "current_scope": "local-workspace-only",
++        "external_distribution_authorized": false,
++        "publication_authorized": false,
++        "commercial_use_authorized": false,
++        "basis": "The user requested work inside this workspace and did not request publication, upload, distribution, or commercial exploitation.",
++        "reopen_condition": "Any request to share, publish, upload, distribute, print for circulation, or use commercially requires an explicit new scope decision before that external action."
++      },
++      "source_policy_sha256": "11A1799E3E221634A3E3CA0CA4AED3AF09F6C7F4963E85393492FEF035CB226A",
++      "codex_governance_sha256": "6C95D5EFD5368E1D7A50548F227FA3E40F84B26B9975CACFACD7565CB44D9242",
++      "receipt_contract_sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
++      "milestone_contract_sha256": "FD9C9CB137A8590340A192563B64119822061D1B2EB43384938D7B0F5B328E02",
++      "volume_plan_contract_sha256": "6D01CA20A2742A407857972F539582F9440EC2804926C258D06963C401940838"
++    },
++    "digest_attribution_limit": "仅 receipt_contract 摘要代回可复现旧 subject；未恢复旧 schema／route 字节，不能声称原作者重审当前 subject。"
++  },
++  "technical_inputs": [
++    {
++      "path": "build/cli-construction/resume-m1-technical-review-20261003-a/job-01/technical-review.md",
++      "sha256": "C7F63F922C364A17BC1A2BF01192DB797BDF80B5B869231C57DC9A572F8FB067",
++      "read_date": "2026-10-03"
++    },
++    {
++      "path": "build/cli-construction/resume-sol-20261003-a/job-04/recovery-successor.proposal.json",
++      "sha256": "4B59B3E3D1D5DA44B8D292DDA473B9B3B66824661467C737461753953CC5FE60",
++      "read_date": "2026-10-03"
++    }
++  ],
++  "authority": "本次根 AGENTS 与短任务明确授权必要兼容；主任务单写入，本文不新增文学批准层。",
++  "exclusions": [
++    "未来任意 schema／route 变动",
++    "基线／拓扑／用途／语言／来源政策／文学责任原则变动",
++    "M1 收据尾段及 182 包迁移",
++    "尚在审的六问",
++    "M2／M3 或严格 termbase／gate 豁免"
++  ]
++}
+--- /dev/null
++++ b/docs/workflow/m0-operational-compatibility-20261003.md
+@@ -0,0 +1,17 @@
++# M0 v6 的固定操作性兼容依据（2026-10-03 候选）
++
++本说明只承接已知 schema／route 的操作性差异，不接受新文学载荷，不是 M0 新文学链或新准入门。主任务受控采用前它是候选。真实执行身份由宿主本次 thread.started 记录绑定；本文不使用 owner、继承 ID、旧作者代签或虚构身份。
++
++历史接受严格保持 `45EE706D0484A8BEC13B29C8079AB3FA3EB16DF80781FFADA1D24FAB604764C7` 及 `RCP-20260919-0001 → 0002 → 0003` 的原责任、原输入、原输出和三份 v6 dossier。当前基础 subject 是 `EA9B798DD1FDF8255B6945F080F1BD1FEA99157CB3E7247FEBB5EFEB4482B9AC`。兼容只说明这个确切当前版本可以继承未变的历史文学基础，不声称当前 subject 已由原作者重审。
++
++现行 `data/governance/schema.md` 的实际操作性增量是允许真实任务的精确 lowercase hyphenated UUID，与 `/root` 历史任务路径并存；CLI 身份只取本次 thread.started。它明确禁止伪造、大小写／空白归一化和路径—UUID 代换，原三角色互异、原 input／subject／output 锁及生命周期条件仍有效。语法可检不等于真实性可由离线程序证明。此承接不批准任何尚未签发的 UUID 收据，也不迁移历史身份。
++
++现行路线的职责收敛和本次根 AGENTS 授权将常规 M2 限在必要中文名物／文化上游；有效旧成果继承，真实 M1 源疑、全范围 N0、全部应研究对象及独立审裁不减少。完整人物／器物／剧情史不因旧未决列表继续成为强制任务。它调整执行组织和必要取证，不更换底本、语言、用途、最终 DAG 或文学责任原则，不声称 M2 已通过。2026-10-03 的授权只施工至 M3，M4／TP5 与翻译不在本次续作范围。
++
++已完整核读本次宿主指定的 technical-review.md、recovery-successor.proposal.json、现行 schema／route、三份原 v6 档案及现有消费函数。所需旧 schema／route 原字节未证得，本文没有精确逐字旧／新 diff，也没有恢复历史环境。只把当前 M0 payload 的 receipt_contract digest 代回旧声明可复现 v6 subject，是变化归因，不是历史文件正文恢复。对此有限技术承接的根据是当前两文件的确切冻结字节、原档案记载的 M0 意图与原则、冻结技术审查及本次明确授权；不能推及其他版本。
++
++程序须固定检查：本 JSON 后继的精确路径及 raw SHA；当前 schema／route／AGENTS／本说明的精确字节；原 incident、continuation、successor 字节；原锁中其余文件；原 accepted M0 三链的完整原行、输出锁与 subject；当前完整基础 payload 及排除 receipt_contract 摘要后的稳定基础投影。历史摘要代回只用于第二项归因比较，绝不能充当旧字节证据。任何未知 schema／route 变动、基线、拓扑、来源政策、治理原则、用途、语言或稳定覆盖合同变动均不走此分支。
++
++标准 build 先使用原普通 current-subject 解析；只在原解析不通过时消费这个固定候选。返回值同时保留 current_subject 与 accepted_historical_subject、依据 path／SHA 和原裁定 ID。旧 M0 原链不改。恢复器仍使用原固定 successor 路径及 SHA、原 3 lifecycle／3 append 逆向约束和原 1734 行边界；只在确切两项旧锁差异处消费本依据。原诊断、M1 五锁、14 链／42 stale、139／167 的历史边界不放宽，新源不因此进入旧恢复边界。
++
++标准 build 的成功仅证明生成可复现。M1 全局依赖与锁迁移、M2 全范围研究／反审／裁定、M3 命名与严格 termbase、最终 gate 各自按原合同判断。本候选不生成 M1 收据尾段，不实做 182 包迁移，不裁尚在审的六问，不处理夜／叶或英文名。主任务可以按本次已有授权及既有技术审理流程采用，本文不要求另立文学批准层或用户劳动。

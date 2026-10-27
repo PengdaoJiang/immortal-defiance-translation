@@ -1,0 +1,174 @@
+{
+  "schema": "tp3-b028-additions-check/v1",
+  "status": "candidate_safe_stop",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "root_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "proposed_by_task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+  "independence": "真实异人知情补核，不称盲查。仅提取B028-N01/N02及必要身份元数据；未读根稿和其它已核答案，未重核原五项。",
+  "runtime_identity": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "session_id": "private-call-1401d3166eba404f98",
+    "public_rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "turn_context_ordinal": 539,
+    "turn_context_utc": "2026-10-03T00:30:21.454Z",
+    "turn_id": "private-call-66b326449074967dd1"
+  },
+  "frozen_at_utc": "2026-10-03T00:37:37Z",
+  "inputs": [
+    {
+      "path": "docs/research/translation-preparation/tp3-b028-check.md",
+      "sha256": "8BD5EC2061974E0673BA32526D6B0CC20CF6CA315A176A2371E4BE7C590D8CE1"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b028-check.json",
+      "sha256": "643C00063EE0B4000EF2752587EEFF427025DA2220B05E557962FF395AFC115F"
+    },
+    {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "path": "docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "path": "docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    }
+  ],
+  "items": [
+    {
+      "id": "B028-N01",
+      "fact_status": "verified",
+      "disposition": "retain_minimum_grouping",
+      "ready_to_merge_chinese": "895-P0013分别与大头、塔山交战的两个分身，与P0014于非周围的五分身分组。P0018先写三十五把飞剑全碎，P0020才写五分身化成五把赤红大剑。896-P0013—P0014以五剑加大头原对手构成六个来袭分身，P0019称六把赤红之剑；P0023、P0028各杀一，P0049杀余四，P0050再杀塔山前最后一个，P0051累计七个分身。P0052于非本体仍在场，不把分身死亡计入本体。于非的本体/分身与王林的本尊/分身分别按主体使用；死亡结果只到相应动作段再取用。",
+      "anchors": [
+        "SU-000895-P0013",
+        "SU-000895-P0014",
+        "SU-000895-P0018",
+        "SU-000895-P0020",
+        "SU-000895-P0023",
+        "SU-000895-P0027",
+        "SU-000896-P0013",
+        "SU-000896-P0014",
+        "SU-000896-P0019",
+        "SU-000896-P0021",
+        "SU-000896-P0022",
+        "SU-000896-P0023",
+        "SU-000896-P0026",
+        "SU-000896-P0028",
+        "SU-000896-P0029",
+        "SU-000896-P0032",
+        "SU-000896-P0047",
+        "SU-000896-P0048",
+        "SU-000896-P0049",
+        "SU-000896-P0050",
+        "SU-000896-P0051",
+        "SU-000896-P0052"
+      ],
+      "use": "35把飞剑与化剑分身为不同计数对象；五/六/七随分组与累计动作变化。跨源对应可帮助名称、数量与动作指向保持一致，不把分身形变误作新物或把本体判死。",
+      "use_status": "有具体准备用途，尚未实测消费、效率或英译收益",
+      "scope": "只管本场分组与逐次死亡，分别按锚点取用；不追分身全史或力量排行。"
+    },
+    {
+      "id": "B028-N02",
+      "fact_status": "verified_with_disclosure_refinement",
+      "disposition": "merge_into_same_scene_voice_note",
+      "ready_to_merge_chinese": "895-P0027于非说除非出现奇迹，P0028王林答“我，给你一场奇迹！”，P0056合体后再说“我给你一场奇迹！”；后一次发声在另一处星空，未写于非听见。该次切景P0048已称本尊，P0050二者相遇，P0051—P0052明言融合，不在最初答话提前解释这次合体。896-P0009的“逃了”是于非把消失理解为逃走，P0011是他的当面威胁，P0012大头也内心骂王林；不改为叙述者确认王林弃战逃亡。P0017—P0019王林回场使大头脱险，P0018“这，就是王某的奇迹！”与P0052面向于非的“这，就是王某给你的奇迹，可还满意！”延续回敬。保留关键词、句式变体及读者先见合体/于非尚作逃走判断的差别，不让敌方提前知道机制。",
+      "anchors": [
+        "SU-000895-P0027",
+        "SU-000895-P0028",
+        "SU-000895-P0029",
+        "SU-000895-P0030",
+        "SU-000895-P0048",
+        "SU-000895-P0050",
+        "SU-000895-P0051",
+        "SU-000895-P0052",
+        "SU-000895-P0056",
+        "SU-000896-P0004",
+        "SU-000896-P0006",
+        "SU-000896-P0007",
+        "SU-000896-P0008",
+        "SU-000896-P0009",
+        "SU-000896-P0010",
+        "SU-000896-P0011",
+        "SU-000896-P0012",
+        "SU-000896-P0017",
+        "SU-000896-P0018",
+        "SU-000896-P0019",
+        "SU-000896-P0052"
+      ],
+      "use": "保留相邻两源四次奇迹回敬的同词和变体，以及公开声音、读者切景知情与敌方判断的差别。重复本身显见，不以重复单独证明预制收益；作为同场最小声音/披露注并入更适度。",
+      "use_status": "用途假设，未测预制收益",
+      "refinement": "本尊称名已有895-P0048，遇合在P0050，明言融合在P0051—P0052；原建议不提前展开合体可保留，但不能写成P0050才首次出现本尊身份。",
+      "scope": "895-P0056未写于非听见；896-P0009的知晓是于非的认定，不写成客观弃战。大头P0012是内心反应。后文不前移，不追本尊/分身全史。"
+    }
+  ],
+  "recommendation": "保留N01最小分组对应，N02并入同一SU895—896局部札记的声音/披露短注；不另扩人物材料，不把事实核实当消费收益已证。根任务决定最终取舍。",
+  "actual_reads": [
+    {
+      "window": [
+        895,
+        895
+      ],
+      "command": "source_read.py --window 895 895",
+      "actual_first": "SU-000895-P0001",
+      "actual_last": "SU-000895-P0056",
+      "paragraphs": 56,
+      "reader_reported_characters": 3206,
+      "public_output_chunk": "f45a61",
+      "entire_source_unit_publicly_displayed": true,
+      "truncated": false
+    },
+    {
+      "window": [
+        896,
+        896
+      ],
+      "command": "source_read.py --window 896 896",
+      "actual_first": "SU-000896-P0001",
+      "actual_last": "SU-000896-P0052",
+      "paragraphs": 52,
+      "reader_reported_characters": 3201,
+      "public_output_chunk": "3a6633",
+      "entire_source_unit_publicly_displayed": true,
+      "truncated": false
+    }
+  ],
+  "cost_note": "2次顺序完整整源显示：895→896，共108段；reader分别报3206与3201字符，合计6407。均本任务初读，无源重复、截断恢复或额外全书查询。附属字数不另建追平审计。",
+  "self_check": {
+    "locked_hashes_verified_before_n_extraction": true,
+    "locked_inputs_rechecked_unchanged_before_saving": true,
+    "source_hashes_match_authorized_versions": true,
+    "necessary_units_completely_publicly_displayed": true,
+    "all_cited_anchors_in_actual_display": true,
+    "key_names_quantities_actions_voice_and_timing_rechecked_against_displayed_original": true,
+    "checker_and_proposer_distinct": true,
+    "blind_claim": false,
+    "scope": "同任务必要显示、引用及措辞自检；不冒称异人机械审计，不加第三道正式审查。"
+  },
+  "new_substantive_candidates": [],
+  "unresolved_required_followup": [],
+  "safe_stop": "全部仍为TP候选；旧稿保持原字节，交根任务后停止。不恢复正式施工、TP5或英语。"
+}

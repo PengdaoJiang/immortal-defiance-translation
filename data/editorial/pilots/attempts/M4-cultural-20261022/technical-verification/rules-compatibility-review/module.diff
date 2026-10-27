@@ -1,0 +1,21 @@
+--- before/m2_recovery_successor.py [DAADAEB2]
++++ m2_recovery_successor.py [CE88A25F]
+@@ -329,11 +329,17 @@
+         return False
+     if live == dispatch:
+         return True
+-    # Human turn 01a14d38-6c90-74e2-b063-c81021736dd5 authorized M4/TP5,
+-    # stopping after M4. Bind both complete versions, not an arbitrary route edit.
++    # Human turn 01a14d38-6c90-74e2-b063-c81021736dd5 authorized M4/TP5.
++    # Turns 01a14dd1-3e49-7760-9870-2b4fdf3ff51d and
++    # 01a14dea-b63e-7e11-863e-b2585949bc57 authorized cultural-transfer
++    # correction; the rules-v2 P/C/A locks the second exact successor.
++    # These are complete byte versions, not a waiver for arbitrary route edits.
+     return (
+         _legacy_sha256(dispatch) == "94026F6BECFB6150A1D9569C35EB06D28E7B05BB70D47D13F924BCD940012EB1"
+-        and _legacy_sha256(live) == "F7BFAC6D768D1E8A4BB10FC0DE45C91FD0CC117682955C7961867C4B771B3D9A"
++        and _legacy_sha256(live) in {
++            "F7BFAC6D768D1E8A4BB10FC0DE45C91FD0CC117682955C7961867C4B771B3D9A",
++            "68D65327F7B1600D34AFD80BA55469C57191C9C64DA4D8A28A92509F03A07E66",
++        }
+     )

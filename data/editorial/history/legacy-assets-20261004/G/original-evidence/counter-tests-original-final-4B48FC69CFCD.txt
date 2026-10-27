@@ -1,0 +1,49 @@
+test_omitted_active_item_is_rejected_by_actual_nomenclature_validator (test_g_counter.ActiveCoverageTests.test_omitted_active_item_is_rejected_by_actual_nomenclature_validator) ... ok
+test_chinese_projection_drift_rejected_without_write (test_g_counter.AssemblyTests.test_chinese_projection_drift_rejected_without_write) ... ok
+test_extra_batch_rejected_without_write (test_g_counter.AssemblyTests.test_extra_batch_rejected_without_write) ... ok
+test_extra_receipt_rejected_without_write (test_g_counter.AssemblyTests.test_extra_receipt_rejected_without_write) ... ok
+test_failed_formal_verification_rolls_back_entire_package (test_g_counter.AssemblyTests.test_failed_formal_verification_rolls_back_entire_package) ... ok
+test_incomplete_coverage_rejected_without_write (test_g_counter.AssemblyTests.test_incomplete_coverage_rejected_without_write) ... ok
+test_missing_batch_rejected_without_write (test_g_counter.AssemblyTests.test_missing_batch_rejected_without_write) ... ok
+test_missing_legacy_files_allow_complete_atomic_package (test_g_counter.AssemblyTests.test_missing_legacy_files_allow_complete_atomic_package) ... ok
+test_gate_cannot_reintroduce_retired_fingerprint_dependencies (test_g_counter.CounterFingerprintTests.test_gate_cannot_reintroduce_retired_fingerprint_dependencies) ... FAIL
+test_recursive_evidence_cannot_reintroduce_retired_fingerprint_dependencies (test_g_counter.CounterFingerprintTests.test_recursive_evidence_cannot_reintroduce_retired_fingerprint_dependencies) ... FAIL
+test_current_five_table_fields_ids_categories_foreign_keys_and_anchors (test_g_counter.FiveTableRejectionTests.test_current_five_table_fields_ids_categories_foreign_keys_and_anchors) ... ok
+test_exact_three_deliverables_removal_keeps_contract (test_g_counter.MilestoneInterfaceTests.test_exact_three_deliverables_removal_keeps_contract) ... ok
+test_each_missing_role_and_each_duplicate_task_pair_is_rejected (test_g_counter.ReceiptRoleTests.test_each_missing_role_and_each_duplicate_task_pair_is_rejected) ... ok
+test_only_external_history_reads_two_tables (test_g_counter.SeedReadProbeTests.test_only_external_history_reads_two_tables) ... ok
+
+======================================================================
+FAIL: test_gate_cannot_reintroduce_retired_fingerprint_dependencies (test_g_counter.CounterFingerprintTests.test_gate_cannot_reintroduce_retired_fingerprint_dependencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\legacy-assets-G-consumer-counter-20261004-a\job-01\tests\test_g_counter.py", line 77, in test_gate_cannot_reintroduce_retired_fingerprint_dependencies
+    self.check_fingerprint('gate')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File ".\build\cli-construction\legacy-assets-G-consumer-counter-20261004-a\job-01\tests\test_g_counter.py", line 63, in check_fingerprint
+    self.assertEqual(before, p.build_input_fingerprint(config), origin)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '5E935076B326E6526EA1E169EE9AA12EC45F676758DF3E5BB73A701B62DB3933' != '05601F9F6D769744DB225E542DFC58CFC0102F6897AEDFB36B17017205B258D5'
+- 5E935076B326E6526EA1E169EE9AA12EC45F676758DF3E5BB73A701B62DB3933
++ 05601F9F6D769744DB225E542DFC58CFC0102F6897AEDFB36B17017205B258D5
+ : gate
+
+======================================================================
+FAIL: test_recursive_evidence_cannot_reintroduce_retired_fingerprint_dependencies (test_g_counter.CounterFingerprintTests.test_recursive_evidence_cannot_reintroduce_retired_fingerprint_dependencies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\legacy-assets-G-consumer-counter-20261004-a\job-01\tests\test_g_counter.py", line 80, in test_recursive_evidence_cannot_reintroduce_retired_fingerprint_dependencies
+    self.check_fingerprint('recursive-evidence')
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File ".\build\cli-construction\legacy-assets-G-consumer-counter-20261004-a\job-01\tests\test_g_counter.py", line 63, in check_fingerprint
+    self.assertEqual(before, p.build_input_fingerprint(config), origin)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'C49AD430300D6D6DDC9182CD866AA22477EECA980CEC03E05CE060A05FDBC6BA' != '3F6922A5BD190989AE04F85955DACBB98F69DD2DE5B70F32CA9C41EB6B81A3FA'
+- C49AD430300D6D6DDC9182CD866AA22477EECA980CEC03E05CE060A05FDBC6BA
++ 3F6922A5BD190989AE04F85955DACBB98F69DD2DE5B70F32CA9C41EB6B81A3FA
+ : recursive-evidence
+
+----------------------------------------------------------------------
+Ran 14 tests in 8.448s
+
+FAILED (failures=2)

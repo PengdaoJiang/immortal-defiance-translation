@@ -1,0 +1,532 @@
+{
+  "schema_version": "tp3-v3-bounded-screen-v1",
+  "batch_id": "B007",
+  "status": "frozen_candidate_screen",
+  "codex_thread_id": "01a0fd9e-33fb-7813-bcd1-bf4488d313ac",
+  "start_utc": "2026-10-02T18:35:59Z",
+  "completion_utc": "2026-10-02T18:50:10Z",
+  "scope": {
+    "first_source": "SU-000193",
+    "last_source": "SU-000224",
+    "source_count": 32,
+    "paragraph_count": 2802,
+    "body_characters": 169453,
+    "first_paragraph": "SU-000193-P0001",
+    "last_paragraph": "SU-000224-P0088",
+    "fixed_scope_verified": true
+  },
+  "prior_reading_exposure": {
+    "same_thread_batches_completed_before_this_batch": [
+      "B002",
+      "B004",
+      "B006"
+    ],
+    "unread_batches_not_treated_as_read": [
+      "B001",
+      "B003",
+      "B005",
+      "B008 and later"
+    ],
+    "note": "This bounded report relies only on listed exposure plus actual B007 full reads and the queries below; it does not claim full-book reading."
+  },
+  "source_version": {
+    "snapshot_path": "[historical staging]/data/source/zh-critical.snapshot.txt",
+    "snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "fixed_scope_path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+    "fixed_scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "registry_path": "[historical staging]/data/book-registry-v1/registry.sqlite3",
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "reading": {
+    "reader_path": "scripts/research/translation-preparation/source_read.py",
+    "reader_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "python_mode": "-B",
+    "command_shape": "source_read.py --window N N, singleton source windows; UTF-8 console and PYTHONIOENCODING=utf-8",
+    "unique_complete_sources": 32,
+    "full_window_attempts": 34,
+    "exact_supplement_paragraphs": 47,
+    "exact_supplement_command_calls": 18,
+    "sources": [
+      {
+        "source_id": "SU-000193",
+        "window": {
+          "first": "SU-000193-P0001",
+          "last": "SU-000193-P0167"
+        },
+        "paragraph_count": 167,
+        "body_characters": 9321,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "display_notes": "First window output was garbled and truncated after P0067 with text resuming at P0099; entire window was then reread cleanly and omitted P0068-P0098 separately supplemented.",
+        "full_window_reads": 2
+      },
+      {
+        "source_id": "SU-000194",
+        "window": {
+          "first": "SU-000194-P0001",
+          "last": "SU-000194-P0055"
+        },
+        "paragraph_count": 55,
+        "body_characters": 3154,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000195",
+        "window": {
+          "first": "SU-000195-P0001",
+          "last": "SU-000195-P0096"
+        },
+        "paragraph_count": 96,
+        "body_characters": 6261,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000196",
+        "window": {
+          "first": "SU-000196-P0001",
+          "last": "SU-000196-P0099"
+        },
+        "paragraph_count": 99,
+        "body_characters": 6238,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000197",
+        "window": {
+          "first": "SU-000197-P0001",
+          "last": "SU-000197-P0047"
+        },
+        "paragraph_count": 47,
+        "body_characters": 3187,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000198",
+        "window": {
+          "first": "SU-000198-P0001",
+          "last": "SU-000198-P0150"
+        },
+        "paragraph_count": 150,
+        "body_characters": 9327,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "display_notes": "Initial output truncated after P0063 and resumed at P0080; omitted P0064-P0079 separately supplemented.",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000199",
+        "window": {
+          "first": "SU-000199-P0001",
+          "last": "SU-000199-P0091"
+        },
+        "paragraph_count": 91,
+        "body_characters": 5258,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000200",
+        "window": {
+          "first": "SU-000200-P0001",
+          "last": "SU-000200-P0101"
+        },
+        "paragraph_count": 101,
+        "body_characters": 6355,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000201",
+        "window": {
+          "first": "SU-000201-P0001",
+          "last": "SU-000201-P0052"
+        },
+        "paragraph_count": 52,
+        "body_characters": 3200,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000202",
+        "window": {
+          "first": "SU-000202-P0001",
+          "last": "SU-000202-P0031"
+        },
+        "paragraph_count": 31,
+        "body_characters": 2090,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000203",
+        "window": {
+          "first": "SU-000203-P0001",
+          "last": "SU-000203-P0069"
+        },
+        "paragraph_count": 69,
+        "body_characters": 4160,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000204",
+        "window": {
+          "first": "SU-000204-P0001",
+          "last": "SU-000204-P0067"
+        },
+        "paragraph_count": 67,
+        "body_characters": 4170,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000205",
+        "window": {
+          "first": "SU-000205-P0001",
+          "last": "SU-000205-P0047"
+        },
+        "paragraph_count": 47,
+        "body_characters": 3181,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000206",
+        "window": {
+          "first": "SU-000206-P0001",
+          "last": "SU-000206-P0051"
+        },
+        "paragraph_count": 51,
+        "body_characters": 3131,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000207",
+        "window": {
+          "first": "SU-000207-P0001",
+          "last": "SU-000207-P0100"
+        },
+        "paragraph_count": 100,
+        "body_characters": 6254,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000208",
+        "window": {
+          "first": "SU-000208-P0001",
+          "last": "SU-000208-P0107"
+        },
+        "paragraph_count": 107,
+        "body_characters": 6314,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000209",
+        "window": {
+          "first": "SU-000209-P0001",
+          "last": "SU-000209-P0103"
+        },
+        "paragraph_count": 103,
+        "body_characters": 6262,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000210",
+        "window": {
+          "first": "SU-000210-P0001",
+          "last": "SU-000210-P0100"
+        },
+        "paragraph_count": 100,
+        "body_characters": 6266,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000211",
+        "window": {
+          "first": "SU-000211-P0001",
+          "last": "SU-000211-P0134"
+        },
+        "paragraph_count": 134,
+        "body_characters": 8349,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000212",
+        "window": {
+          "first": "SU-000212-P0001",
+          "last": "SU-000212-P0068"
+        },
+        "paragraph_count": 68,
+        "body_characters": 4158,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000213",
+        "window": {
+          "first": "SU-000213-P0001",
+          "last": "SU-000213-P0052"
+        },
+        "paragraph_count": 52,
+        "body_characters": 3175,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000214",
+        "window": {
+          "first": "SU-000214-P0001",
+          "last": "SU-000214-P0032"
+        },
+        "paragraph_count": 32,
+        "body_characters": 2160,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000215",
+        "window": {
+          "first": "SU-000215-P0001",
+          "last": "SU-000215-P0103"
+        },
+        "paragraph_count": 103,
+        "body_characters": 6231,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000216",
+        "window": {
+          "first": "SU-000216-P0001",
+          "last": "SU-000216-P0111"
+        },
+        "paragraph_count": 111,
+        "body_characters": 6246,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000217",
+        "window": {
+          "first": "SU-000217-P0001",
+          "last": "SU-000217-P0057"
+        },
+        "paragraph_count": 57,
+        "body_characters": 3137,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000218",
+        "window": {
+          "first": "SU-000218-P0001",
+          "last": "SU-000218-P0067"
+        },
+        "paragraph_count": 67,
+        "body_characters": 4239,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000219",
+        "window": {
+          "first": "SU-000219-P0001",
+          "last": "SU-000219-P0109"
+        },
+        "paragraph_count": 109,
+        "body_characters": 6224,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000220",
+        "window": {
+          "first": "SU-000220-P0001",
+          "last": "SU-000220-P0152"
+        },
+        "paragraph_count": 152,
+        "body_characters": 9410,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000221",
+        "window": {
+          "first": "SU-000221-P0001",
+          "last": "SU-000221-P0131"
+        },
+        "paragraph_count": 131,
+        "body_characters": 7258,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000222",
+        "window": {
+          "first": "SU-000222-P0001",
+          "last": "SU-000222-P0102"
+        },
+        "paragraph_count": 102,
+        "body_characters": 6382,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000223",
+        "window": {
+          "first": "SU-000223-P0001",
+          "last": "SU-000223-P0063"
+        },
+        "paragraph_count": 63,
+        "body_characters": 3157,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "full_window_reads": 1
+      },
+      {
+        "source_id": "SU-000224",
+        "window": {
+          "first": "SU-000224-P0001",
+          "last": "SU-000224-P0088"
+        },
+        "paragraph_count": 88,
+        "body_characters": 5198,
+        "complete_visible_read": true,
+        "read_method": "source_read.py --window ordinal ordinal; Python -B; UTF-8 output; singleton window",
+        "display_notes": "First PowerShell encoding assignment was malformed; visible body still complete, then a clean UTF-8 full-window reread confirmed all paragraphs.",
+        "full_window_reads": 2
+      }
+    ],
+    "totals": {
+      "sources": 32,
+      "paragraphs": 2802,
+      "body_characters": 169453,
+      "all_source_endpoints_seen": true
+    }
+  },
+  "truncation_and_recovery": [
+    {
+      "source_id": "SU-000193",
+      "initial_display": "Garbled UTF-8 output; visible P0001-P0067 then truncation marker with output resuming at P0099+.",
+      "recovery": "Complete clean singleton reread; then exact paragraph supplementation P0068-P0098, each paragraph visibly read.",
+      "paragraphs_supplemented": [
+        "SU-000193-P0068",
+        "SU-000193-P0069 through SU-000193-P0098"
+      ],
+      "gap_closed": true
+    },
+    {
+      "source_id": "SU-000198",
+      "initial_display": "Metadata showed 150 paragraphs/9327 chars; displayed P0001-P0063 and resumed at P0080-P0150 after truncation.",
+      "recovery": "Exact paragraph supplementation P0064-P0079, each paragraph visibly read.",
+      "paragraphs_supplemented": [
+        "SU-000198-P0064 through SU-000198-P0079"
+      ],
+      "gap_closed": true
+    },
+    {
+      "source_id": "SU-000224",
+      "initial_display": "Malformed PowerShell console-encoding assignment emitted an error before the reader body; source body itself displayed P0001-P0088.",
+      "recovery": "Clean UTF-8 singleton reread confirmed full source and endpoints.",
+      "gap_closed": true
+    }
+  ],
+  "additional_checks": [
+    {
+      "check_id": "B007-Q01",
+      "query": "剑鞘",
+      "scope": "whole-book source_read.py query",
+      "extra_query_call_count": 1,
+      "tool_metadata": {
+        "hits": 130,
+        "complete": true
+      },
+      "actual_display": "Returned output was truncated. The visible output included relevant earlier/local and later-unit results (including units SU-000342 and beyond); exact final displayed anchor was not retained.",
+      "purpose": "Check whether locally similar sheath references may be conflated.",
+      "use_limit": "Only local B007 source paragraphs were used for the two-sheath distinction; query is not an exhaustive literary reading or complete item history."
+    },
+    {
+      "check_id": "B007-Q02",
+      "query": "蚊兽",
+      "scope": "whole-book source_read.py query",
+      "extra_query_call_count": 1,
+      "tool_metadata": {
+        "hits": 1011,
+        "complete": true
+      },
+      "actual_display": "Large returned output was truncated (tool reported 74865 original tokens and 5062 lines); visible results included B007 context and far later units, but exact last displayed anchor was not retained.",
+      "purpose": "Test whether the local creature term justified a bounded candidate.",
+      "use_limit": "Not used to claim whole-book species identity/history; no creature-history card was selected."
+    }
+  ],
+  "extra_query_calls_total": 2,
+  "extra_query_reference_budget": 24,
+  "selected_candidates": [
+    "B007-C01",
+    "B007-C02",
+    "B007-C03",
+    "B007-C04",
+    "B007-C05",
+    "B007-C06",
+    "B007-C07"
+  ],
+  "input_hashes_sha256": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "zh-critical.snapshot.txt": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry.sqlite3": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+    "tp2-v3-outcome.freeze.json": "F578365372D44522D7BF652085B2C1806EE2C0719D3BD92C5D38F7766DDB9089"
+  },
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b007-production.md",
+    "report_sha256": "DD85B4FD032E328202758BA5F390FE1A2ABA96285D320BC7CD1B49910FBB3CE6",
+    "record_path": "build/translation-preparation/tp3-v3/b007-production.json"
+  },
+  "limitations": [
+    "Candidate findings remain Chinese screening proposals, not approved or formally accepted terminology.",
+    "The bounded literary reading does not infer absence of usage in unread batches.",
+    "Truncated whole-book query displays are explicitly partial and not treated as complete reading."
+  ]
+}

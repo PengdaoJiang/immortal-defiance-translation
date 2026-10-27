@@ -1,0 +1,3 @@
+- 原文读取：成功，返回稳定段落 ID `SU-000001-P0001`，字段完整；数据来自固定研究快照。
+- 网页查证：搜索成功；网页工具打开 ctext.org 页面返回 403。本机请求同页返回 HTTP 200，页面标题为 “Chinese Text Project”。
+- 独占目录写入：成功，结果见 [capability-check.txt](./build/cli-construction/access-probe-20261003-a/job-01/capability-check.txt)。

@@ -1,0 +1,56 @@
+--- before/test_codex_governance.py [E3CE3834]
++++ test_codex_governance.py [D1058729]
+@@ -168,6 +168,53 @@
+             self.assertTrue(receipts["valid"], receipts["errors"])
+             self.assertEqual(self._chain_errors(receipts, chain), [])
+ 
++    def test_producer_may_honestly_declare_isolated_context(self) -> None:
++        with tempfile.TemporaryDirectory(
++            prefix=".test-governance-", dir=ROOT / "data",
++        ) as temporary:
++            directory = Path(temporary)
++            rows, chain = self._valid_chain(directory)
++            rows[0]["context_policy"] = "isolated-context"
++            receipts = pipeline.validate_task_receipts(
++                self._write_registry(directory, rows)
++            )
++            self.assertTrue(receipts["valid"], receipts["errors"])
++            self.assertEqual(self._chain_errors(receipts, chain), [])
++
++    def test_producer_cannot_claim_blind_or_unknown_context(self) -> None:
++        for context in ("blind-review", "unknown"):
++            with self.subTest(context=context), tempfile.TemporaryDirectory(
++                prefix=".test-governance-", dir=ROOT / "data",
++            ) as temporary:
++                directory = Path(temporary)
++                rows, _ = self._valid_chain(directory)
++                rows[0]["context_policy"] = context
++                receipts = pipeline.validate_task_receipts(
++                    self._write_registry(directory, rows)
++                )
++                self.assertFalse(receipts["valid"])
++                self.assertTrue(any(
++                    "producer must use full or isolated context" in error
++                    for error in receipts["errors"]
++                ))
++
++    def test_isolated_producer_does_not_relax_adjudicator_context(self) -> None:
++        with tempfile.TemporaryDirectory(
++            prefix=".test-governance-", dir=ROOT / "data",
++        ) as temporary:
++            directory = Path(temporary)
++            rows, _ = self._valid_chain(directory)
++            rows[0]["context_policy"] = "isolated-context"
++            rows[2]["context_policy"] = "isolated-context"
++            receipts = pipeline.validate_task_receipts(
++                self._write_registry(directory, rows)
++            )
++            self.assertFalse(receipts["valid"])
++            self.assertTrue(any(
++                "adjudicator must reconcile with full-context" in error
++                for error in receipts["errors"]
++            ))
++
+     def test_counter_review_may_honestly_declare_full_context(self) -> None:
+         with tempfile.TemporaryDirectory(
+             prefix=".test-governance-",

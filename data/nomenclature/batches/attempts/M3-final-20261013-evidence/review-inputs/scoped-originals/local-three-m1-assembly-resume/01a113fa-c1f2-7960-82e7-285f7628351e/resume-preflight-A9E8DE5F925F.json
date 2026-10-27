@@ -1,0 +1,125 @@
+{
+  "status": "preflight_passed; candidate QA not yet run",
+  "old_helper": {
+    "path": ".\\build\\cli-construction\\m3-local-three-m1-candidate-assembly-20261006-al\\job-01\\build\\assemble_candidate.py",
+    "sha256": "6FB1BABFAA300263337D9D1A145E12B962E9C665108AEBF44375352D5D020DCE",
+    "observed_partial_run": {
+      "candidate_root_exists": true,
+      "candidate_receipt_registry_sha256": "F97295CDFA338F14576458D37C341806344461F3DC937C74D74773EB8358B6F7",
+      "candidate_receipt_registry_is_formal_prestate": true,
+      "candidate_generated_critical_exists": false,
+      "standard_validation_results_exists": false,
+      "stdout_last_event": {
+        "type": "item.started",
+        "item": {
+          "id": "item_45",
+          "type": "command_execution",
+          "command": "\"[local-profile]\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"python build\\\\assemble_candidate.py\"",
+          "aggregated_output": "",
+          "exit_code": null,
+          "status": "in_progress"
+        }
+      },
+      "stdout_end_is_completed_command": false,
+      "disposition": "partial candidate only; reconstruct in this job from locked inputs and do not treat it as QA-complete"
+    }
+  },
+  "standard_pipeline": {
+    "path": ".\\scripts\\novel_pipeline.py",
+    "sha256": "B614575A80AB01119019D0C228A26513F5DC1909D8489F4886DADA2D937E761A",
+    "expected_sha256": "B614575A80AB01119019D0C228A26513F5DC1909D8489F4886DADA2D937E761A"
+  },
+  "P": {
+    "label": "P",
+    "handoff_path": ".\\build\\cli-construction\\m3-local-three-m1-producer-20261006-ad\\job-01\\handoff-locks.json",
+    "handoff_sha256": "C6C24DC8BB5CD0D87990FBB14CCDC2639D200B096F82F31CB8EC6E1C52F22330",
+    "declared_handoff_sha256": "C6C24DC8BB5CD0D87990FBB14CCDC2639D200B096F82F31CB8EC6E1C52F22330",
+    "checks": {
+      "input_locks": 776,
+      "output_locks": 756
+    },
+    "mismatches": [
+      {
+        "kind": "input_locks",
+        "path": "AGENTS.md",
+        "expected": "8DE8BF93BDF59AEE9A98BFC83B8EF8EB185C1EC67D4BBA843FFE98D274411FB5",
+        "actual": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F"
+      }
+    ],
+    "valid": true,
+    "known_policy_delta": [
+      {
+        "path": "AGENTS.md",
+        "historical_locked_sha256": "8DE8BF93BDF59AEE9A98BFC83B8EF8EB185C1EC67D4BBA843FFE98D274411FB5",
+        "current_sha256": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F",
+        "disposition": "retain the historical lock; accept only the task-authorized 2026-10-07 helper-limit policy update"
+      }
+    ]
+  },
+  "C": {
+    "label": "C",
+    "handoff_path": ".\\build\\cli-construction\\m3-local-three-m1-counter-20261006-ag\\job-01\\handoff-locks.json",
+    "handoff_sha256": "F84D45556B8E15A735946156C94F3C46B0286E4FBDF750CF9E239A36E0B8879B",
+    "declared_handoff_sha256": "F84D45556B8E15A735946156C94F3C46B0286E4FBDF750CF9E239A36E0B8879B",
+    "checks": {
+      "input_locks": 1533,
+      "output_locks": 566
+    },
+    "mismatches": [
+      {
+        "kind": "input_locks",
+        "path": "AGENTS.md",
+        "expected": "8DE8BF93BDF59AEE9A98BFC83B8EF8EB185C1EC67D4BBA843FFE98D274411FB5",
+        "actual": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F"
+      }
+    ],
+    "valid": true,
+    "known_policy_delta": [
+      {
+        "path": "AGENTS.md",
+        "historical_locked_sha256": "8DE8BF93BDF59AEE9A98BFC83B8EF8EB185C1EC67D4BBA843FFE98D274411FB5",
+        "current_sha256": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F",
+        "disposition": "retain the historical lock; accept only the task-authorized 2026-10-07 helper-limit policy update"
+      }
+    ]
+  },
+  "common_text_sha256": {
+    "adjudication.md": "53779B70C90B8DECAA4A77AF088DE151C43D52DEEF321010EAB7F5EB93E79451",
+    "inheritance.md": "B4E46EBB122486367F2AED54494B2C43FE523909437D0EC8A44C1C572EF22B91",
+    "counter-review.md": "57E8B97D6C83540B0E1F4EFAB192524F38C8587FAECD3CFAAEA2F6220A11DA1A",
+    "producer.md": "9095F59737425DBFDB915241232D2712BCBB2C9731035267F09BE3871001ED2D"
+  },
+  "indexes": {
+    "batch-index.json": {
+      "sha256": "2F62B49F7B7EA276E90037B9EFDE81CC8158A372A67E8836CBF839268C7D4F0D",
+      "batch_count": 182,
+      "first_batch": "M1-PT",
+      "last_batch": "M1-V13-08"
+    },
+    "counter-review-index.json": {
+      "sha256": "DBF42807360CDA964A79709230C44C9E8FA74B88E2D774D71FB1AF2D5BCE6BCB",
+      "batch_count": 182,
+      "first_batch": "M1-PT",
+      "last_batch": "M1-V13-08"
+    },
+    "adjudication-index.json": {
+      "sha256": "50C2C5B43DC5868F609B2AD5BC1EC65EBD213231F08A5247170D6C849BA9CC63",
+      "batch_count": 182,
+      "first_batch": "M1-PT",
+      "last_batch": "M1-V13-08"
+    }
+  },
+  "shared_index_checks": {
+    "batch_order_identical": true,
+    "scope_count": 2093,
+    "adjudicator_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "common_adjudication_sha256": "53779B70C90B8DECAA4A77AF088DE151C43D52DEEF321010EAB7F5EB93E79451"
+  },
+  "formal_receipt_registry_prestate_sha256": "F97295CDFA338F14576458D37C341806344461F3DC937C74D74773EB8358B6F7",
+  "summary_representation_recovery": {
+    "reason": "The prior helper indexes final_report.scopes[].review_status, while the standard validator returns statuses in final_report.status_counts and scopes are structural scope records.",
+    "adaptation": "For the helper's existing per-scope count only, attach review_status from the already assembled candidate zh-review.tsv to each structural scope by exact scope_id.",
+    "validator_changed": false,
+    "candidate_content_changed_by_adapter": false
+  }
+}

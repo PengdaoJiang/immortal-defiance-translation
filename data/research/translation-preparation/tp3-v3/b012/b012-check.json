@@ -1,0 +1,791 @@
+{
+  "schema": "tp3-v3-bounded-independent-check-1",
+  "batch": "B012",
+  "status": "冻结待主任务处置",
+  "task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+  "producer_task_id": "01a0fd9d-ad9d-7e22-aa35-3ee05cd6bec5",
+  "runtime": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh",
+    "verification": "主任务已核运行元数据；本任务不另查配置",
+    "evidence_path": "build/translation-preparation/tp3-v3/runtime-handoff-verification-20261003.json",
+    "evidence_sha256": "06812442D93AF7CAD9D2C469597C07E3DC5797D9991BD5887BA9AB7C0559AE4E"
+  },
+  "context": {
+    "fresh_context": false,
+    "carried_context": "沿用已完成B010盲读、生产稿检查及相关原文阅读的同一真实任务。B012固定五源先行稿在收到本批候选前冻结。",
+    "not_read": [
+      "主任务SU364观察",
+      "其他B012检查稿",
+      "统合稿"
+    ],
+    "incidental_original_source_exposure": "青木查询实际显示SU-000364-P0004，属于原文命中；未读取主任务观察。"
+  },
+  "authority": {
+    "language": "中文",
+    "candidate_only": true,
+    "formal_approval": false,
+    "construction_resumed": false,
+    "next_batch_started": false,
+    "other_executor_required_for_new_proposal": true
+  },
+  "batch_scope": {
+    "source_start": 353,
+    "source_end": 384,
+    "source_count": 32,
+    "paragraph_count": 2165,
+    "characters": 103175,
+    "checker_claims_entire_batch_reread": false
+  },
+  "inputs": [
+    {
+      "path": "docs/research/translation-preparation/tp3-b012-blind.md",
+      "sha256": "E2723CBF16FA6D7DBDF373D8B2DA98C717EDFA61DE832C471D69F6590FBE4D28"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b012-blind.json",
+      "sha256": "DEAD9C6C9F922E3C3E59827B8DB55D2DE7B396A729F3CAF1E0579B009E8ED329"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-b012-production.md",
+      "sha256": "08684B20EDC7B1120902A40C6C4E8E88230AD2E72F6F12A42B1282041496E65F"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b012-production.json",
+      "sha256": "1457088361770C7315CA8D01EE3F9BA9E4305D08712FFA1BCDC717A16C03E4C2"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    }
+  ],
+  "input_hash_verification": {
+    "before_candidate_content_open": true,
+    "before_freeze_recheck": true,
+    "all_matched": true
+  },
+  "report": {
+    "path": "docs/research/translation-preparation/tp3-b012-check.md",
+    "sha256": "85FE2930CE63074361F798C241B654B0D51307CF76F479D9838DEBE4658294D8"
+  },
+  "timing": {
+    "stage2_first_clock_utc": "2026-10-02 20:44:12 UTC",
+    "record_freeze_clock_utc": "2026-10-02 21:04:26 UTC",
+    "stage1_times_recorded_in": "build/translation-preparation/tp3-v3/b012-blind.json"
+  },
+  "reading": {
+    "tool": "scripts/research/translation-preparation/source_read.py",
+    "runtime_command": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "novel_body_actually_displayed": true,
+    "calls_blind": [
+      {
+        "sequence": 1,
+        "operation": "window",
+        "start": 353,
+        "end": 353,
+        "paragraphs": 71,
+        "characters": 3193,
+        "first": "SU-000353-P0001",
+        "last": "SU-000353-P0071",
+        "truncated": false
+      },
+      {
+        "sequence": 2,
+        "operation": "window",
+        "start": 358,
+        "end": 358,
+        "paragraphs": 69,
+        "characters": 3215,
+        "first": "SU-000358-P0001",
+        "last": "SU-000358-P0069",
+        "truncated": false
+      },
+      {
+        "sequence": 3,
+        "operation": "window",
+        "start": 368,
+        "end": 368,
+        "paragraphs": 73,
+        "characters": 3198,
+        "first": "SU-000368-P0001",
+        "last": "SU-000368-P0073",
+        "truncated": false
+      },
+      {
+        "sequence": 4,
+        "operation": "window",
+        "start": 375,
+        "end": 375,
+        "paragraphs": 62,
+        "characters": 3189,
+        "first": "SU-000375-P0001",
+        "last": "SU-000375-P0062",
+        "truncated": false
+      },
+      {
+        "sequence": 5,
+        "operation": "window",
+        "start": 384,
+        "end": 384,
+        "paragraphs": 59,
+        "characters": 3236,
+        "first": "SU-000384-P0001",
+        "last": "SU-000384-P0059",
+        "truncated": false
+      }
+    ],
+    "calls_stage2": [
+      {
+        "sequence": 1,
+        "operation": "window",
+        "start": 369,
+        "end": 369,
+        "purpose": "C03：三法、死魂生魂、魂魄来源与制幡起点",
+        "paragraphs": 68,
+        "characters": 3224,
+        "first": "SU-000369-P0001",
+        "last": "SU-000369-P0068",
+        "truncated": false
+      },
+      {
+        "sequence": 2,
+        "operation": "window",
+        "start": 371,
+        "end": 371,
+        "purpose": "C03及C04：抽魄与锁神原文、数量和恢复衔接",
+        "paragraphs": 64,
+        "characters": 3259,
+        "first": "SU-000371-P0001",
+        "last": "SU-000371-P0064",
+        "truncated": false
+      },
+      {
+        "sequence": 3,
+        "operation": "window",
+        "start": 373,
+        "end": 373,
+        "purpose": "C03：锁神玉简与十亿尊魂幡关系、三法层级",
+        "paragraphs": 64,
+        "characters": 3213,
+        "first": "SU-000373-P0001",
+        "last": "SU-000373-P0064",
+        "truncated": false
+      },
+      {
+        "sequence": 4,
+        "operation": "window",
+        "start": 374,
+        "end": 374,
+        "purpose": "C03：十万魂幡、主魂与魂魄计数的实际出手及限制",
+        "paragraphs": 61,
+        "characters": 3130,
+        "first": "SU-000374-P0001",
+        "last": "SU-000374-P0061",
+        "truncated": false
+      },
+      {
+        "sequence": 5,
+        "operation": "window",
+        "start": 377,
+        "end": 377,
+        "purpose": "C03：锁神玉简、十亿尊魂幡操控与数量真伪边界",
+        "paragraphs": 62,
+        "characters": 3154,
+        "first": "SU-000377-P0001",
+        "last": "SU-000377-P0062",
+        "truncated": false
+      },
+      {
+        "sequence": 6,
+        "operation": "window",
+        "start": 381,
+        "end": 381,
+        "purpose": "C01与C03：青木称呼披露、魂幡与禁幡数量的跨章使用",
+        "paragraphs": 70,
+        "characters": 3291,
+        "first": "SU-000381-P0001",
+        "last": "SU-000381-P0070",
+        "truncated": false
+      },
+      {
+        "sequence": 7,
+        "operation": "query",
+        "query": "青木",
+        "purpose": "C01：全书同字串分类与化名跨章回用，区分人物/地名命中",
+        "hits": 48,
+        "paragraphs": 48,
+        "characters": 2931,
+        "paragraph_ids": [
+          "SU-000250-P0034",
+          "SU-000258-P0042",
+          "SU-000259-P0006",
+          "SU-000259-P0027",
+          "SU-000360-P0059",
+          "SU-000360-P0065",
+          "SU-000362-P0020",
+          "SU-000363-P0035",
+          "SU-000363-P0037",
+          "SU-000363-P0040",
+          "SU-000363-P0042",
+          "SU-000363-P0046",
+          "SU-000363-P0054",
+          "SU-000363-P0055",
+          "SU-000364-P0004",
+          "SU-000367-P0058",
+          "SU-000368-P0027",
+          "SU-000368-P0036",
+          "SU-000368-P0046",
+          "SU-000368-P0054",
+          "SU-000368-P0057",
+          "SU-000369-P0049",
+          "SU-000370-P0033",
+          "SU-000370-P0036",
+          "SU-000370-P0038",
+          "SU-000370-P0040",
+          "SU-000370-P0041",
+          "SU-000370-P0042",
+          "SU-000370-P0043",
+          "SU-000370-P0056",
+          "SU-000370-P0062",
+          "SU-000371-P0035",
+          "SU-000371-P0038",
+          "SU-000371-P0046",
+          "SU-000374-P0017",
+          "SU-000374-P0029",
+          "SU-000430-P0025",
+          "SU-000430-P0033",
+          "SU-000430-P0035",
+          "SU-000450-P0032",
+          "SU-000450-P0033",
+          "SU-000450-P0035",
+          "SU-000450-P0037",
+          "SU-000450-P0039",
+          "SU-001069-P0005",
+          "SU-001069-P0006",
+          "SU-001099-P0012",
+          "SU-001957-P0004"
+        ],
+        "truncated": false
+      },
+      {
+        "sequence": 8,
+        "operation": "query",
+        "query": "死咒术",
+        "purpose": "C02：全书早期误认、当地真施术与同名字串处的证据来源",
+        "hits": 55,
+        "paragraphs": 55,
+        "characters": 3894,
+        "paragraph_ids": [
+          "SU-000126-P0022",
+          "SU-000126-P0023",
+          "SU-000126-P0024",
+          "SU-000126-P0026",
+          "SU-000126-P0027",
+          "SU-000126-P0028",
+          "SU-000126-P0033",
+          "SU-000129-P0045",
+          "SU-000129-P0049",
+          "SU-000136-P0040",
+          "SU-000136-P0044",
+          "SU-000137-P0015",
+          "SU-000138-P0024",
+          "SU-000139-P0025",
+          "SU-000142-P0044",
+          "SU-000142-P0045",
+          "SU-000145-P0047",
+          "SU-000146-P0005",
+          "SU-000146-P0031",
+          "SU-000146-P0035",
+          "SU-000146-P0051",
+          "SU-000147-P0003",
+          "SU-000147-P0016",
+          "SU-000147-P0024",
+          "SU-000151-P0018",
+          "SU-000152-P0038",
+          "SU-000153-P0017",
+          "SU-000155-P0021",
+          "SU-000163-P0034",
+          "SU-000167-P0080",
+          "SU-000168-P0040",
+          "SU-000168-P0047",
+          "SU-000170-P0020",
+          "SU-000367-P0028",
+          "SU-000367-P0029",
+          "SU-000367-P0030",
+          "SU-000367-P0048",
+          "SU-000367-P0049",
+          "SU-000367-P0052",
+          "SU-000367-P0053",
+          "SU-000367-P0056",
+          "SU-000367-P0059",
+          "SU-000368-P0001",
+          "SU-000368-P0007",
+          "SU-000368-P0008",
+          "SU-000368-P0010",
+          "SU-000368-P0012",
+          "SU-000368-P0016",
+          "SU-000368-P0017",
+          "SU-000368-P0019",
+          "SU-000368-P0023",
+          "SU-000368-P0024",
+          "SU-000368-P0055",
+          "SU-000368-P0056",
+          "SU-000368-P0068"
+        ],
+        "truncated": false
+      },
+      {
+        "sequence": 9,
+        "operation": "window",
+        "start": 360,
+        "end": 360,
+        "purpose": "C01：青木自报的入宗语境及隐瞒程度",
+        "paragraphs": 68,
+        "characters": 3248,
+        "first": "SU-000360-P0001",
+        "last": "SU-000360-P0068",
+        "truncated": false
+      },
+      {
+        "sequence": 10,
+        "operation": "window",
+        "start": 367,
+        "end": 367,
+        "purpose": "C02：司马实战、师尊说法与王林旧误认的区分",
+        "paragraphs": 59,
+        "characters": 3039,
+        "first": "SU-000367-P0001",
+        "last": "SU-000367-P0059",
+        "truncated": false
+      },
+      {
+        "sequence": 11,
+        "operation": "window",
+        "start": 365,
+        "end": 365,
+        "purpose": "C04：结婴、茶痕剩余与元神恢复的先后限制",
+        "paragraphs": 65,
+        "characters": 3155,
+        "first": "SU-000365-P0001",
+        "last": "SU-000365-P0065",
+        "truncated": false
+      },
+      {
+        "sequence": 12,
+        "operation": "window",
+        "start": 366,
+        "end": 366,
+        "purpose": "C04：修为恢复和元神吸纳仙玉受限的分别叙述",
+        "paragraphs": 60,
+        "characters": 3170,
+        "first": "SU-000366-P0001",
+        "last": "SU-000366-P0060",
+        "truncated": false
+      },
+      {
+        "sequence": 13,
+        "operation": "window",
+        "start": 372,
+        "end": 372,
+        "purpose": "C04：化神恢复前元神、意境和茶痕的局部衔接",
+        "paragraphs": 63,
+        "characters": 3175,
+        "first": "SU-000372-P0001",
+        "last": "SU-000372-P0063",
+        "truncated": false
+      },
+      {
+        "sequence": 14,
+        "operation": "window",
+        "start": 376,
+        "end": 376,
+        "purpose": "C04：遁天赠修为后的实际层次与意境限制",
+        "paragraphs": 64,
+        "characters": 3153,
+        "first": "SU-000376-P0001",
+        "last": "SU-000376-P0064",
+        "truncated": false
+      },
+      {
+        "sequence": 15,
+        "operation": "window",
+        "start": 362,
+        "end": 362,
+        "purpose": "生产未决：坤晶岩与昆晶石的同一现场指称",
+        "paragraphs": 68,
+        "characters": 3136,
+        "first": "SU-000362-P0001",
+        "last": "SU-000362-P0068",
+        "truncated": false
+      },
+      {
+        "sequence": 16,
+        "operation": "window",
+        "start": 354,
+        "end": 354,
+        "purpose": "先行O01：叱虎声称杀人与实际放行的直接后续",
+        "paragraphs": 69,
+        "characters": 3288,
+        "first": "SU-000354-P0001",
+        "last": "SU-000354-P0069",
+        "truncated": false
+      },
+      {
+        "sequence": 17,
+        "operation": "query",
+        "query": "坤晶岩",
+        "purpose": "生产未决：逐项检查固定全书中坤晶岩命中",
+        "hits": 2,
+        "paragraphs": 2,
+        "characters": 103,
+        "paragraph_ids": [
+          "SU-000362-P0061",
+          "SU-000362-P0064"
+        ],
+        "truncated": false
+      },
+      {
+        "sequence": 18,
+        "operation": "query",
+        "query": "昆晶石",
+        "purpose": "生产未决：逐项检查固定全书中昆晶石命中",
+        "hits": 1,
+        "paragraphs": 1,
+        "characters": 70,
+        "paragraph_ids": [
+          "SU-000362-P0068"
+        ],
+        "truncated": false
+      }
+    ],
+    "fixed_blind_summary": {
+      "calls": 5,
+      "paragraph_events": 334,
+      "character_events": 16031,
+      "unique_paragraphs": 334,
+      "unique_characters": 16031,
+      "repeated_paragraph_events": 0,
+      "repeated_character_events": 0
+    },
+    "stage2_summary": {
+      "calls": 18,
+      "reference_extra_call_count": 24,
+      "reference_is_hard_cap": false,
+      "windows": 14,
+      "window_paragraphs": 905,
+      "window_characters": 44635,
+      "queries": 4,
+      "query_paragraphs": 106,
+      "query_characters": 6998,
+      "paragraph_events": 1011,
+      "character_events": 51633,
+      "unique_paragraphs": 989,
+      "unique_characters": 50387,
+      "repeated_paragraph_events": 22,
+      "repeated_character_events": 1246
+    },
+    "combined_summary": {
+      "paragraph_events": 1345,
+      "character_events": 67664,
+      "unique_paragraphs": 1305,
+      "unique_characters": 65395,
+      "repeated_paragraph_events": 40,
+      "repeated_character_events": 2269
+    },
+    "repeated_reading": {
+      "blind_full_source_rereads": 0,
+      "stage2_internal_repeated_paragraph_events": 22,
+      "stage2_internal_repeated_character_events": 1246,
+      "stage2_overlap_blind_unique_paragraphs": 18,
+      "stage2_overlap_blind_unique_characters": 1023,
+      "total_repeated_paragraph_events": 40,
+      "total_repeated_character_events": 2269
+    },
+    "display_recovery": {
+      "calls": 0,
+      "paragraphs": 0,
+      "characters": 0,
+      "truncations": 0,
+      "encoding_failures": 0,
+      "retries": 0
+    },
+    "unique_full_source_count": 19,
+    "full_sources_read": [
+      353,
+      354,
+      358,
+      360,
+      362,
+      365,
+      366,
+      367,
+      368,
+      369,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377,
+      381,
+      384
+    ],
+    "batch_sources_not_read_in_full": [
+      355,
+      356,
+      357,
+      359,
+      361,
+      363,
+      364,
+      370,
+      378,
+      379,
+      380,
+      382,
+      383
+    ],
+    "prior_actual_source_read_used_without_rereading": [
+      {
+        "first": "SU-000305-P0038",
+        "last": "SU-000305-P0040",
+        "read_in": "B010阶段二第305源整源阅读",
+        "current_stage_cost": 0,
+        "use": "星罗盘赠送动作背景；本批354源另有叱虎当场明说。"
+      }
+    ],
+    "non_body_reading_note": "受审Markdown/JSON及四份输入的指纹核验另计为材料读取，不计正文。整理时受审Markdown、本人盲读Markdown各再次打开1次，criteria-v3再次打开1次。只读库机械计数不显示新增原文，不计文学核读。第3次内容窗口的预设目的提到锁神玉简，但该次实际完整读的是373源；锁神玉简证据来自第5次377源，不把预设目的当成命中事实。"
+  },
+  "original_candidate_dispositions": [
+    {
+      "id": "B012-C01",
+      "decision": "保留并修正证据指向及范围",
+      "reason": "青木为王林自报化名，430源明示后续再用。381源0034是少宗称呼，不能作青木直接证据。按说话者知情程度保留称谓，不把所有青木字串归为人名。",
+      "anchors": [
+        "SU-000360-P0059",
+        "SU-000368-P0036",
+        "SU-000368-P0054",
+        "SU-000381-P0034",
+        "SU-000381-P0035",
+        "SU-000430-P0025"
+      ]
+    },
+    {
+      "id": "B012-C02",
+      "decision": "保留并补具体阶差条件、转述来源和词界",
+      "reason": "早期极境被误认不证明王林会死咒术；司马实战与师尊转述分开。低阶、同阶、高阶的效果和反噬限制不可略；死气属阴与本术所说阴气不是同词同气。并入O02。",
+      "anchors": [
+        "SU-000126-P0022",
+        "SU-000126-P0024",
+        "SU-000136-P0044",
+        "SU-000155-P0021",
+        "SU-000367-P0027",
+        "SU-000367-P0030",
+        "SU-000367-P0053",
+        "SU-000367-P0056",
+        "SU-000368-P0003",
+        "SU-000368-P0015",
+        "SU-000368-P0016",
+        "SU-000368-P0024"
+      ]
+    },
+    {
+      "id": "B012-C03",
+      "decision": "保留并收窄为具体层次、计数、揭示和主分幡限制",
+      "reason": "三法及法内神通分层；幡名非即时精确计数，主副魂识别须按揭示顺序。所借分幡为主幡三分之一威力、只能用两次。保留两处魂幡语境中禁幡用字未决，不统一字形。",
+      "anchors": [
+        "SU-000369-P0016",
+        "SU-000371-P0007",
+        "SU-000371-P0015",
+        "SU-000371-P0022",
+        "SU-000371-P0029",
+        "SU-000372-P0042",
+        "SU-000372-P0045",
+        "SU-000372-P0062",
+        "SU-000373-P0054",
+        "SU-000373-P0056",
+        "SU-000374-P0014",
+        "SU-000374-P0018",
+        "SU-000374-P0038",
+        "SU-000377-P0021",
+        "SU-000381-P0040",
+        "SU-000381-P0053",
+        "SU-000381-P0057"
+      ]
+    },
+    {
+      "id": "B012-C04",
+      "decision": "保留并限制为本段状态、条件和时序",
+      "reason": "肉身恢复、修为提升、元神恢复、茶痕及封印解除不能压成同一进程；茶痕与封印还有先更坚固后冲击减弱的限定。保留原文没有意境/只差意境的当地说法。第三礼承诺与376源实际结果分开，灵力后期而意境中期。并入O03，不建立普遍独立轴模型。",
+      "anchors": [
+        "SU-000358-P0064",
+        "SU-000358-P0068",
+        "SU-000362-P0042",
+        "SU-000362-P0066",
+        "SU-000362-P0067",
+        "SU-000365-P0064",
+        "SU-000366-P0028",
+        "SU-000366-P0036",
+        "SU-000371-P0001",
+        "SU-000371-P0002",
+        "SU-000372-P0006",
+        "SU-000372-P0014",
+        "SU-000372-P0057",
+        "SU-000374-P0050",
+        "SU-000375-P0038",
+        "SU-000375-P0041",
+        "SU-000376-P0006",
+        "SU-000376-P0009"
+      ]
+    }
+  ],
+  "blind_observation_dispositions": [
+    {
+      "id": "B012-O01",
+      "decision": "新增提议B012-N01，待另一执行者核实；主任务可与既有罗盘材料去重",
+      "reason": "354源直接补证赠予、输送灵力和救援的说话与行动差异。"
+    },
+    {
+      "id": "B012-O02",
+      "decision": "并入B012-C02",
+      "reason": "阶差限制及三气词界是同一施术局部用途，不另造百科条目。"
+    },
+    {
+      "id": "B012-O03",
+      "decision": "并入B012-C04",
+      "reason": "376源补到第三礼实际结果，可收束承诺与完成之别。"
+    }
+  ],
+  "new_proposals": [
+    {
+      "id": "B012-N01",
+      "status": "提议，尚待另一执行者独立核实及主任务处置",
+      "title": "星罗盘指控与赠予、叱虎杀语与救援行动",
+      "minimum_source": [
+        {
+          "anchor": "SU-000354-P0005",
+          "quote": "是我赠送给曾牛，绝非他抢夺"
+        },
+        {
+          "anchor": "SU-000354-P0001",
+          "quote": "没有半点攻击"
+        }
+      ],
+      "anchors": [
+        "SU-000353-P0047",
+        "SU-000353-P0052",
+        "SU-000353-P0063",
+        "SU-000353-P0071",
+        "SU-000354-P0001",
+        "SU-000354-P0005"
+      ],
+      "prior_background_anchors": [
+        "SU-000305-P0038",
+        "SU-000305-P0040"
+      ],
+      "use": "保存指控的声源及佯攻救援先后显露，不把老祖指控写成中性历史，不把叱虎公开杀语当成真实杀意。",
+      "limit": "只补本场所需差异，不整理罗盘全部所有权、人物动机或友谊史；不计原始四项已核数。"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "B012-U01",
+      "anchors": [
+        "SU-000362-P0060",
+        "SU-000362-P0061",
+        "SU-000362-P0064",
+        "SU-000362-P0068"
+      ],
+      "known": "连续场景可定位为同一石；两个字串全书命中2与1，均在该场。",
+      "unknown": "有意异称、字面错误或应取哪一字不能由现有证据决定。",
+      "handling": "保留两字形和锚点，不校改。"
+    },
+    {
+      "id": "B012-U02",
+      "anchors": [
+        "SU-000369-P0016",
+        "SU-000373-P0054",
+        "SU-000373-P0055",
+        "SU-000373-P0056"
+      ],
+      "known": "魂幡语境中出现禁幡用字，与374源明示两器之别须并存阅读。",
+      "unknown": "局部用字性质未定，不据此推成全书同义或独立第三器。",
+      "handling": "作为C03限制保留，不自动替换字形。"
+    }
+  ],
+  "normal_reading_and_unverified_scope": [
+    {
+      "topic": "罗盘封禁、角色转换",
+      "disposition": "普通当地条件；354源确认禁阵也限制施阵者瞬移，不另制卡。"
+    },
+    {
+      "topic": "天蚕丝误认、短时灵力、当前身体与宗内三宗",
+      "disposition": "附近原文已具限制，普通阅读，不建立材料/身体/宗派史。"
+    },
+    {
+      "topic": "曾牛杀炼魂宗化神的传言",
+      "disposition": "SU-000376-P0038—SU-000376-P0039补到遁天自述的放话缘由，保持后揭，不由王林先前想不起提前推定。",
+      "anchors": [
+        "SU-000376-P0038",
+        "SU-000376-P0039"
+      ]
+    },
+    {
+      "topic": "三礼声调与十魂",
+      "disposition": "薄礼/厚礼与两次不够保留节奏但未另制卡；十魂及三礼状态分别并入C03/C04。"
+    },
+    {
+      "topic": "夺舍身体条件、本尊分身",
+      "disposition": "保留384源本场限制；376及377必要衔接已读，不构建永久排名或完整身世。"
+    },
+    {
+      "topic": "许立国言语、剑魂过渡",
+      "disposition": "讨好与暗骂保持；故意报位未核，不补动机/忠诚。许入剑与原魂离去完整过渡未查，当前四项不依赖，不断言原魂复归。"
+    },
+    {
+      "topic": "称号全对应、孙泰封印施加全过程、其余未整源段落",
+      "disposition": "未追加查证，不把本任务未核写成全书没有。"
+    }
+  ],
+  "conclusions": {
+    "original_candidates_checked": 4,
+    "retained_with_revision_or_narrowing": 4,
+    "new_proposals_pending_other_executor": 1,
+    "formal_acceptances": 0,
+    "benefit_measured_in_this_check": false,
+    "tp3_complete_claimed": false
+  },
+  "mechanical_validation": {
+    "status": "pass",
+    "report_anchor_ids_including_range_interiors": 161,
+    "all_report_anchors_in_actual_read_scope": true,
+    "input_sha256_unchanged": true,
+    "proposal_quotes_exact": true,
+    "source_reading_totals_matched": true,
+    "verification_attempts": 2,
+    "first_attempt_note": "临时机械核验脚本展开范围时误截掉P前缀，随后修正核验脚本并通过；不是原文截断、补读或报告锚点错误。未新增持久脚本。",
+    "token_usage_metadata": "本任务未取得可核的分阶段token计数；不以估计数替代原文阅读成本。"
+  },
+  "integrity": {
+    "frozen_inputs_not_modified": true,
+    "source_not_modified": true,
+    "only_assigned_check_outputs_written": true,
+    "formal_pipeline_or_db_writes": false,
+    "external_or_english_sources_used": false,
+    "only_parent_contacted": true,
+    "no_auxiliary_contact": true
+  }
+}

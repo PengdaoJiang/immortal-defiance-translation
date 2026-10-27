@@ -1,0 +1,21 @@
+{
+  "attempt": 1,
+  "cause": "候选ROOT为DX而TASK_RECEIPTS_PATH仍指正式registry，原函数按DX根寻找正式dossier，导致无关的路径缺失错误。非正式文件漂移。",
+  "before_error_count": 3789,
+  "after_error_count": 3785,
+  "before_field_errors": [
+    "SU-001103.before.tsv:2: ISSUE-M3-PERSONS-ZH-20261007-BT-06 is not linked to SU-001103 as an unresolved source condition",
+    "SU-001103.before.tsv:2: ISSUE-M3-PERSONS-ZH-20261007-BT-06 is not an open/accepted unresolved issue",
+    "SU-001103.before.tsv:2: ISSUE-M3-PERSONS-ZH-20261007-BT-07 is not linked to SU-001103 as an unresolved source condition",
+    "SU-001103.before.tsv:2: ISSUE-M3-PERSONS-ZH-20261007-BT-07 is not an open/accepted unresolved issue"
+  ],
+  "after_field_errors": [],
+  "remaining_error_sample": [
+    "Codex task receipts: task-receipts.tsv:2: output dossier is missing or has drifted",
+    "Codex task receipts: task-receipts.tsv:2: producer dossier must declare exactly one subject_sha256",
+    "M1-V08-20: final status is batch-atomic; nonfinal or missing scopes ['SU-001104', 'SU-001105', 'SU-001106', 'SU-001107', 'SU-001108', 'SU-001109', 'SU-001110', 'SU-001111', 'SU-001112', 'SU-001113', 'SU-001114']"
+  ],
+  "remedy": "用本job仅含真实P的有限验证镜像，candidate issues原字节与真实P原字节定位；不改validator、scope状态或造C/A。",
+  "formal_writes": 0,
+  "no_acceptance_claimed": true
+}

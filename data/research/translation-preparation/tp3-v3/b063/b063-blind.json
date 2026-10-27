@@ -1,0 +1,684 @@
+{
+  "batch_id": "B063",
+  "stage": "own_fixed_source_first",
+  "status": "frozen_observations_not_candidates_or_approved",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "root_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "identity_evidence": {
+    "own_public_rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "context": {
+      "ordinal": 2816,
+      "timestamp": "2026-10-03T05:30:53.246Z",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "turn_id": "private-call-523bc281a1876e4d17"
+    },
+    "public_confirmation_chunk_id": "a3d3a3"
+  },
+  "frozen_at_utc": "2026-10-03T05:40:35Z",
+  "time_quality": "保存两新稿时UTC系统钟实际记录，非初选终态时钟",
+  "fixed_read_order": [
+    1985,
+    2000,
+    2016
+  ],
+  "all_unselected_text_in_three_sources_read": true,
+  "no_fixed_source_reselection": true,
+  "overall_batch_metadata": {
+    "start": 1985,
+    "end": 2016,
+    "sources": 32,
+    "paragraphs": 1870,
+    "characters": 101958,
+    "last_paragraph_id": "SU-002016-P0059",
+    "scope_only_not_claimed_own_whole_batch_reading": true,
+    "verified_scope_chunk_id": "585c6a"
+  },
+  "inputs": [
+    {
+      "role": "baseline",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "role": "critical",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "reader_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest_receive_rules",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "workspace_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "role": "prior_B057_blind_md",
+      "path": "./docs/research/translation-preparation/tp3-b057-blind.md",
+      "sha256": "261632B54A8E6DF7A23C38A18FD9CA4B7DA909FD3889C9EA5866001993184AA8"
+    },
+    {
+      "role": "prior_B057_blind_json",
+      "path": "./build/translation-preparation/tp3-v3/b057-blind.json",
+      "sha256": "0B5492CBA470F5C49B565CF307765F2D7F5EB862923EAAAF0EEDE53225A84671"
+    },
+    {
+      "role": "prior_B057_check_md",
+      "path": "./docs/research/translation-preparation/tp3-b057-check.md",
+      "sha256": "0C499607A7A59E4243955ADA21339805AD692989A03D22E85E5DACC8D5A18904"
+    },
+    {
+      "role": "prior_B057_check_json",
+      "path": "./build/translation-preparation/tp3-v3/b057-check.json",
+      "sha256": "080F0CBC56687A9EFE2C7EC4C08BC86C443D7E87CB46FF9C77C059BB708059D6"
+    },
+    {
+      "role": "prior_B053_additions_md",
+      "path": "./docs/research/translation-preparation/tp3-b053-additions-check.md",
+      "sha256": "541FC4EEA6C5F6FB373A14255295B843CC154B94EC38A762003AF312D9764125"
+    },
+    {
+      "role": "prior_B053_additions_json",
+      "path": "./build/translation-preparation/tp3-v3/b053-additions-check.json",
+      "sha256": "18B346CB0E05B61144D3A553771B30CB763E65BC3615184C7F26889112561DBE"
+    }
+  ],
+  "prior_exposure": {
+    "context_is_fresh": false,
+    "existing_context": "本人此前B027—B057常规核查及有界补核上下文仍在；尤其既有B053涵涵／娃娃、B057玄罗／道古、青牛三百年与仙祖极火等阅读。不能称全新全书记忆，不将旧知识提前填入当前说话者。",
+    "prior_batch_source_or_reference_ids_before_current_turn": "自身公开输出旧段行、可解析查询对象和任意本范围引用ID的限定检查均未发现1985—2016旧段／引用；这不是全书知识为空的证明。",
+    "public_metadata_checks": [
+      "0f019f",
+      "585c6a"
+    ],
+    "cutoff_turn_context_ordinal": 2816,
+    "other_B063_blind_or_candidates_inherited": false,
+    "current_B063_candidate_or_log_contact": false,
+    "no_other_task_answers_read_for_this_stage": true
+  },
+  "candidate_contact": {
+    "B063_candidates_read": false,
+    "B063_request_or_log_read": false,
+    "B063_root_or_other_answers_read": false
+  },
+  "observations": [
+    {
+      "id": "O1",
+      "anchors": [
+        "SU-001985-P0001",
+        "SU-001985-P0002",
+        "SU-001985-P0003",
+        "SU-001985-P0004",
+        "SU-001985-P0005",
+        "SU-001985-P0006",
+        "SU-001985-P0007",
+        "SU-001985-P0008",
+        "SU-001985-P0009"
+      ],
+      "fact_observation": "久帝自述与上一代国师结姻、生海子，海子的身体属仙罡而灵魂悼亡；能走出祖城与身体及亡者魂内保护有关。最后两族人是海子及方才死去的国师，不能写成此刻两人均活，也不凭女婴补国师性别。",
+      "use_hypothesis": "如需处理族名、身体／魂的指称与过去／当前存活数量，保久帝讲述层及源内条件，不扩海子生平或亲属史。"
+    },
+    {
+      "id": "O2",
+      "anchors": [
+        "SU-001985-P0013",
+        "SU-001985-P0014",
+        "SU-001985-P0015",
+        "SU-001985-P0016",
+        "SU-001985-P0017",
+        "SU-001985-P0018",
+        "SU-001985-P0019",
+        "SU-001985-P0020",
+        "SU-001985-P0021",
+        "SU-001985-P0022",
+        "SU-001985-P0023",
+        "SU-001985-P0024",
+        "SU-001985-P0025",
+        "SU-001985-P0027",
+        "SU-001985-P0028",
+        "SU-001985-P0029",
+        "SU-001985-P0030",
+        "SU-001985-P0031",
+        "SU-001985-P0032",
+        "SU-001985-P0033",
+        "SU-001985-P0034",
+        "SU-001985-P0035"
+      ],
+      "fact_observation": "海子说明灵庙苏醒是仙皇若放弃时的伏处，未写各洲已全部启动。道一说知族计划却刚知王林关键，武封沉默点头，双子自称不知且只带走王林；不能合成诸人同等预知合谋。仙皇借话争取双子有明示说话目的。P27原字为悼亡族的仙祖，久帝又说明只算模糊时间，找不到具体洞府界；不因同一仙祖字面抹掉族限定。",
+      "use_hypothesis": "保备选条件、知情层和人物推想，不把仙皇关于大魂门创立动机及完整监视的论断升级为旁白；原字不机械改先祖，也不自动当仙族仙祖回指。"
+    },
+    {
+      "id": "O3",
+      "anchors": [
+        "SU-001985-P0010",
+        "SU-001985-P0011",
+        "SU-001985-P0026",
+        "SU-001985-P0048",
+        "SU-001985-P0049",
+        "SU-001985-P0050",
+        "SU-001985-P0051",
+        "SU-001985-P0052",
+        "SU-001985-P0053"
+      ],
+      "fact_observation": "仙皇以此前夺舍成功断王林已死，P48旁白却实写王林在仙祖右目内收敛气息并听闻外界。王林回想三百年后顶层留物、猜或许计划中应死，仍追问其安排用意；末只见仙皇升起头颅，未写后续斩开。",
+      "use_hypothesis": "保人物死亡推断与旁白存活、内心疑問与实施进度之别；可以连接已读三百年说法，不能把留物谜题补成已明答案或在旧段提前透露。"
+    },
+    {
+      "id": "O4",
+      "anchors": [
+        "SU-001985-P0036",
+        "SU-001985-P0037",
+        "SU-001985-P0038",
+        "SU-001985-P0039",
+        "SU-001985-P0040",
+        "SU-001985-P0041",
+        "SU-001985-P0042",
+        "SU-001985-P0043",
+        "SU-001985-P0044",
+        "SU-001985-P0045",
+        "SU-001985-P0046",
+        "SU-001985-P0047"
+      ],
+      "fact_observation": "久帝提出仙皇斩头或被杀抽血后分头部器官；眼给双子、耳给武封、头骨给道一、脑自己取，修为我等平分，皆分配／效果承诺而非已交付。诅术、后人弑祖断血破解及你不会死均久帝的说明。P41原字是至于那仙族的修为，不擅改仙祖。",
+      "use_hypothesis": "按许诺受事与条件保持分配，勿添具体比例、兑现或旁白不死保证；同时保弑祖／血脉／八极封号之当地词界，不追诅术史。"
+    },
+    {
+      "id": "O5",
+      "anchors": [
+        "SU-002000-P0007",
+        "SU-002000-P0008",
+        "SU-002000-P0009",
+        "SU-002000-P0010",
+        "SU-002000-P0011",
+        "SU-002000-P0012",
+        "SU-002000-P0013",
+        "SU-002000-P0014",
+        "SU-002000-P0015",
+        "SU-002000-P0016",
+        "SU-002000-P0017",
+        "SU-002000-P0018",
+        "SU-002000-P0019",
+        "SU-002000-P0020",
+        "SU-002000-P0021",
+        "SU-002000-P0022",
+        "SU-002000-P0023",
+        "SU-002000-P0024",
+        "SU-002000-P0025",
+        "SU-002000-P0026",
+        "SU-002000-P0027",
+        "SU-002000-P0028",
+        "SU-002000-P0029",
+        "SU-002000-P0030",
+        "SU-002000-P0031",
+        "SU-002000-P0032",
+        "SU-002000-P0033",
+        "SU-002000-P0034"
+      ],
+      "fact_observation": "王林为对方与自己各半杯，先双手递对方；青衣男子P22才明名玄罗。家的温暖是王林回答、热茶为玄罗的用意，P33却仍写陌生，长住及守诺带如果不出现意外。玄罗自述一切关注、不能来接，不把该人物说明变成全知旁白。",
+      "use_hypothesis": "保动作主体、热茶暖身／家感的文学形式及仍存陌生、条件性意愿，不因题头或家意象写成永久无条件归属；在当处才使用实名，不扩师徒全史。"
+    },
+    {
+      "id": "O6",
+      "anchors": [
+        "SU-002000-P0035",
+        "SU-002000-P0036",
+        "SU-002000-P0037",
+        "SU-002000-P0038",
+        "SU-002000-P0039",
+        "SU-002000-P0040",
+        "SU-002000-P0041",
+        "SU-002000-P0042",
+        "SU-002000-P0043",
+        "SU-002000-P0046",
+        "SU-002000-P0047",
+        "SU-002000-P0048",
+        "SU-002000-P0049",
+        "SU-002000-P0050",
+        "SU-002000-P0051",
+        "SU-002000-P0052",
+        "SU-002000-P0053",
+        "SU-002000-P0054",
+        "SU-002000-P0055",
+        "SU-002000-P0056",
+        "SU-002000-P0057",
+        "SU-002000-P0058"
+      ],
+      "fact_observation": "玄罗麾下九人七男二女，二十七星圆满后得道古称号；九人拜王林少尊，玄罗说从今听其号令。随后来者近百，含古神古妖古魔；古皇身后另有两老者。烨道向玄罗称玄尊，不能同少尊、皇尊串位，近百不改一百。",
+      "use_hypothesis": "按当处群体、数量与礼语主受保持称谓；也不能因九人听令安排便预设恒久忠诚，不扩九人身份表或全称谓网。"
+    },
+    {
+      "id": "O7",
+      "anchors": [
+        "SU-002000-P0059",
+        "SU-002000-P0060",
+        "SU-002000-P0061",
+        "SU-002000-P0062",
+        "SU-002000-P0063",
+        "SU-002000-P0064",
+        "SU-002000-P0065",
+        "SU-002000-P0066",
+        "SU-002000-P0067",
+        "SU-002000-P0068",
+        "SU-002000-P0001",
+        "SU-002000-P0002",
+        "SU-002000-P0003",
+        "SU-002000-P0004",
+        "SU-002000-P0005",
+        "SU-002000-P0006"
+      ],
+      "fact_observation": "王林判断道古皇的修为仅天尊，皇权与修为分说；玄罗说明自己转世时的守护、皇退位后选皇子权利。王林对皇权共存及计都求援关联以或许、自己不知限定。老者末喊跪拜是尚未见王林照做的命令，开头皇袍男子魂血猜测、融魂命令也不写计划已完成。",
+      "use_hypothesis": "保制度说明的说话者、修为比较与权力、条件与推测；不把始古皇子计都同道古烨道，不凭命令添加跪下或融魂成事。"
+    },
+    {
+      "id": "O8",
+      "anchors": [
+        "SU-002016-P0011",
+        "SU-002016-P0012",
+        "SU-002016-P0013",
+        "SU-002016-P0014",
+        "SU-002016-P0015",
+        "SU-002016-P0016",
+        "SU-002016-P0017",
+        "SU-002016-P0018",
+        "SU-002016-P0019",
+        "SU-002016-P0020",
+        "SU-002016-P0021",
+        "SU-002016-P0022",
+        "SU-002016-P0023",
+        "SU-002016-P0024",
+        "SU-002016-P0025",
+        "SU-002016-P0026",
+        "SU-002016-P0027",
+        "SU-002016-P0028",
+        "SU-002016-P0029",
+        "SU-002016-P0049",
+        "SU-002016-P0050",
+        "SU-002016-P0051",
+        "SU-002016-P0052",
+        "SU-002016-P0053",
+        "SU-002016-P0054",
+        "SU-002016-P0055",
+        "SU-002016-P0056",
+        "SU-002016-P0057",
+        "SU-002016-P0058",
+        "SU-002016-P0059"
+      ],
+      "fact_observation": "2016明确九人是玄罗麾下，选择皇权后拦王林，旁白写九人全部死亡；他们不混数百、近万、远处数千宫卫或一百零八禁。役灵印九十九虚影增至一百二十一、归一成十指，不把两阶段数量相加或写十掌。108禁回时身崩，仍有一人未当场气绝并报讯，不能此刻写全部已死。",
+      "use_hypothesis": "保跨样本九人的回指及当前转向，不前移到2000预先贬其效忠；按数量阶段、虚影／实体、死亡原字与尚活报讯者处理，不追兵员史。"
+    },
+    {
+      "id": "O9",
+      "anchors": [
+        "SU-002016-P0001",
+        "SU-002016-P0002",
+        "SU-002016-P0003",
+        "SU-002016-P0004",
+        "SU-002016-P0005",
+        "SU-002016-P0006",
+        "SU-002016-P0007",
+        "SU-002016-P0008",
+        "SU-002016-P0009",
+        "SU-002016-P0018",
+        "SU-002016-P0040",
+        "SU-002016-P0041",
+        "SU-002016-P0042",
+        "SU-002016-P0043",
+        "SU-002016-P0044",
+        "SU-002016-P0045",
+        "SU-002016-P0046",
+        "SU-002016-P0047",
+        "SU-002016-P0048",
+        "SU-002016-P0059"
+      ],
+      "fact_observation": "最初道古殿吼声未传到更远处；城人随后陆续闻行进轰鸣，宫内也分阶段听见，因禁制与狂气排斥神识，皇尊看不出端倪。快告王林要弑皇是玄罗麾下老者话；末是伤禁卫喊是王林、要弑皇，不能当王林公开宣言或全城一开始知情。",
+      "use_hypothesis": "保声源、重复告警形式与听见／判断／认出来的顺序，宫中安定由皇尊无妨的话起，不把外叙预告的大事当人物提前获知。"
+    },
+    {
+      "id": "O10",
+      "anchors": [
+        "SU-002016-P0009",
+        "SU-002016-P0010",
+        "SU-002016-P0030",
+        "SU-002016-P0031",
+        "SU-002016-P0032",
+        "SU-002016-P0033",
+        "SU-002016-P0034",
+        "SU-002016-P0035",
+        "SU-002016-P0036",
+        "SU-002016-P0037",
+        "SU-002016-P0038",
+        "SU-002016-P0039",
+        "SU-002016-P0053",
+        "SU-002016-P0054",
+        "SU-002016-P0055",
+        "SU-002016-P0056"
+      ],
+      "fact_observation": "道古皇尊九成信心猜王林与残魂相识、如道侣，凭什么及宠信皇后的设想是他的内心，未当众说出。王林想李慕婉，宋致迷茫中再次回响先前婉儿，不能由回声就写恢复完整身份记忆；宋致还只是似害怕，两个烟丝虚影不添性别。",
+      "use_hypothesis": "处理宋致／此女／皇后回指与心声时，保帝的判断强度、王林思念及宋致反应各声源，不扩残魂迁移史或在未读前文处自行补全身份。"
+    }
+  ],
+  "observation_count": 10,
+  "observations_are_not_candidate_count": true,
+  "observations_status": "事实观察与用途假设分列；尚未判准备取舍，未TP4实测",
+  "ordinary_unselected_range_note": "预定三源全部正文含未选实际亲读；未读本批其他29源，不把全批元数据当本人全文覆盖。",
+  "actual_displays": [
+    {
+      "chunk_id": "9172be",
+      "public_output_ordinal": 2827,
+      "timestamp": "2026-10-03T05:31:31.519Z",
+      "range": [
+        "SU-001985-P0001",
+        "SU-001985-P0053"
+      ],
+      "paragraphs": 53,
+      "body_characters": 3106,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "chunk_id": "fb2c40",
+      "public_output_ordinal": 2836,
+      "timestamp": "2026-10-03T05:32:42.157Z",
+      "range": [
+        "SU-002000-P0001",
+        "SU-002000-P0068"
+      ],
+      "paragraphs": 68,
+      "body_characters": 3176,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "chunk_id": "96bbb1",
+      "public_output_ordinal": 2847,
+      "timestamp": "2026-10-03T05:33:31.629Z",
+      "range": [
+        "SU-002016-P0001",
+        "SU-002016-P0059"
+      ],
+      "paragraphs": 59,
+      "body_characters": 3310,
+      "complete_actual_display_matches_registry": true
+    }
+  ],
+  "cost": {
+    "initial_fixed_source_calls": 3,
+    "initial_fixed_paragraphs": 180,
+    "initial_fixed_body_characters": 9592,
+    "additional_sources": 0,
+    "book_queries": 0,
+    "repeat_calls": 0,
+    "recovery_calls": 0,
+    "failed_source_calls": 0,
+    "character_measure": "逐段registry正文Unicode字符，含源前导空白，不含段ID或换行；用以对回实际显示。"
+  },
+  "quoted_source": [
+    {
+      "anchor": "SU-001985-P0003",
+      "quote": "身体属于仙罡大陆"
+    },
+    {
+      "anchor": "SU-001985-P0003",
+      "quote": "灵魂，却是悼亡族"
+    },
+    {
+      "anchor": "SU-001985-P0005",
+      "quote": "直至这一代，只有两人"
+    },
+    {
+      "anchor": "SU-001985-P0009",
+      "quote": "方才死去的国师"
+    },
+    {
+      "anchor": "SU-001985-P0015",
+      "quote": "若你真的放弃"
+    },
+    {
+      "anchor": "SU-001985-P0020",
+      "quote": "本尊也是如今才知道"
+    },
+    {
+      "anchor": "SU-001985-P0025",
+      "quote": "本尊不知晓"
+    },
+    {
+      "anchor": "SU-001985-P0027",
+      "quote": "悼亡族的仙祖"
+    },
+    {
+      "anchor": "SU-001985-P0027",
+      "quote": "只能等待"
+    },
+    {
+      "anchor": "SU-001985-P0026",
+      "quote": "说明他已经死了"
+    },
+    {
+      "anchor": "SU-001985-P0048",
+      "quote": "王林双眼一闪"
+    },
+    {
+      "anchor": "SU-001985-P0048",
+      "quote": "他全部听闻"
+    },
+    {
+      "anchor": "SU-001985-P0051",
+      "quote": "或许在他的计划中"
+    },
+    {
+      "anchor": "SU-001985-P0053",
+      "quote": "似做出了选择"
+    },
+    {
+      "anchor": "SU-001985-P0038",
+      "quote": "仙祖的两颗眼珠"
+    },
+    {
+      "anchor": "SU-001985-P0039",
+      "quote": "这双耳给你"
+    },
+    {
+      "anchor": "SU-001985-P0040",
+      "quote": "仙祖头骨"
+    },
+    {
+      "anchor": "SU-001985-P0041",
+      "quote": "仙祖之脑"
+    },
+    {
+      "anchor": "SU-001985-P0041",
+      "quote": "那仙族的修为"
+    },
+    {
+      "anchor": "SU-001985-P0044",
+      "quote": "你不会死"
+    },
+    {
+      "anchor": "SU-002000-P0013",
+      "quote": "各自到了半杯"
+    },
+    {
+      "anchor": "SU-002000-P0017",
+      "quote": "有家的温暖"
+    },
+    {
+      "anchor": "SU-002000-P0022",
+      "quote": "正是玄罗"
+    },
+    {
+      "anchor": "SU-002000-P0023",
+      "quote": "你在仙族的一切"
+    },
+    {
+      "anchor": "SU-002000-P0033",
+      "quote": "如果不出现意外"
+    },
+    {
+      "anchor": "SU-002000-P0033",
+      "quote": "依旧感觉陌生"
+    },
+    {
+      "anchor": "SU-002000-P0036",
+      "quote": "七男二女"
+    },
+    {
+      "anchor": "SU-002000-P0041",
+      "quote": "参见少尊"
+    },
+    {
+      "anchor": "SU-002000-P0042",
+      "quote": "从今以后"
+    },
+    {
+      "anchor": "SU-002000-P0047",
+      "quote": "近百之人"
+    },
+    {
+      "anchor": "SU-002000-P0052",
+      "quote": "两个老者"
+    },
+    {
+      "anchor": "SU-002000-P0056",
+      "quote": "烨道"
+    },
+    {
+      "anchor": "SU-002000-P0056",
+      "quote": "拜见玄尊"
+    },
+    {
+      "anchor": "SU-002000-P0059",
+      "quote": "只是天尊而已"
+    },
+    {
+      "anchor": "SU-002000-P0062",
+      "quote": "转世之时"
+    },
+    {
+      "anchor": "SU-002000-P0063",
+      "quote": "他若退位"
+    },
+    {
+      "anchor": "SU-002000-P0065",
+      "quote": "或许"
+    },
+    {
+      "anchor": "SU-002000-P0068",
+      "quote": "你，还不跪拜"
+    },
+    {
+      "anchor": "SU-002016-P0018",
+      "quote": "快去告知皇尊"
+    },
+    {
+      "anchor": "SU-002016-P0024",
+      "quote": "九十九"
+    },
+    {
+      "anchor": "SU-002016-P0024",
+      "quote": "一百二十一"
+    },
+    {
+      "anchor": "SU-002016-P0024",
+      "quote": "直至第十指"
+    },
+    {
+      "anchor": "SU-002016-P0026",
+      "quote": "九人，全部死亡"
+    },
+    {
+      "anchor": "SU-002016-P0058",
+      "quote": "一人没有当场气绝"
+    },
+    {
+      "anchor": "SU-002016-P0002",
+      "quote": "没有传入更远的地方"
+    },
+    {
+      "anchor": "SU-002016-P0042",
+      "quote": "看不出端倪"
+    },
+    {
+      "anchor": "SU-002016-P0059",
+      "quote": "是王林"
+    },
+    {
+      "anchor": "SU-002016-P0033",
+      "quote": "九成信心"
+    },
+    {
+      "anchor": "SU-002016-P0038",
+      "quote": "想到这里"
+    },
+    {
+      "anchor": "SU-002016-P0054",
+      "quote": "迷茫更多"
+    },
+    {
+      "anchor": "SU-002016-P0054",
+      "quote": "婉儿"
+    },
+    {
+      "anchor": "SU-002016-P0056",
+      "quote": "似很害怕"
+    }
+  ],
+  "self_check": {
+    "kind": "own_mechanical_self_check_not_independent_literary_review",
+    "public_output_chunk_id": "a3d3a3",
+    "actual_full_displays_match_read_only_registry": true,
+    "quotes_checked": 52,
+    "quote_failed": [],
+    "anchors_checked": 177,
+    "anchors_not_displayed": [],
+    "input_bindings_checked": 17,
+    "failed_bindings": [],
+    "real_model_and_identity_verified": true,
+    "fixed_read_order_publicly_traceable": true,
+    "source_truncation_or_missing_evidence": false,
+    "old_B057_and_B053_hashes_unchanged": true,
+    "no_additional_audit_file": true
+  },
+  "report": {
+    "path": "docs/research/translation-preparation/tp3-b063-blind.md",
+    "sha256": "8D04C813E8F141EBC6FB0E1F9361DC68A1BC68554929C5F947235D91E93B4EA4"
+  },
+  "safe_stop": "已冻自身先行，停候精确B063初选终态／SHA；不得自行读候选或续批，不恢复施工TP5/English。"
+}

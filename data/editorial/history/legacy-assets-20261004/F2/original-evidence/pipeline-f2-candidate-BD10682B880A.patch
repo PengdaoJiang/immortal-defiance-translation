@@ -1,0 +1,44 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -9046,7 +9046,6 @@
+             final_name_strategy[row["item_id"]] = row["recommended_strategy"]
+             final_name_pinyin[row["item_id"]] = row["pinyin_form"]
+ 
+-    precedent_decisions: Counter[str] = Counter()
+     qualified_professional_research: Counter[str] = Counter()
+     attested_professional_precedents: Counter[str] = Counter()
+     precedent_domains = {
+@@ -9074,7 +9073,6 @@
+         if row["status"] not in NOMENCLATURE_PRECEDENT_STATUSES:
+             errors.append(f"{prefix}: invalid status {row['status']!r}")
+         if row["status"] == "verified":
+-            precedent_decisions[row["item_id"]] += 1
+             if item is not None and item["research_status"] not in (
+                 NOMENCLATURE_ZH_COMPLETE_STATUSES - {"deprecated"}
+             ):
+@@ -9113,8 +9111,6 @@
+             if row["evidence_type"] == "attested":
+                 if professional_source:
+                     attested_professional_precedents[row["item_id"]] += 1
+-        elif row["status"] == "excluded":
+-            precedent_decisions[row["item_id"]] += 1
+ 
+     for row in tables["rendering-candidates"]:
+         prefix = f"data/nomenclature/rendering-candidates.tsv:{row['_line_number']}"
+@@ -9369,7 +9365,6 @@
+         row["research_status"] == "approved"
+         and bool(row["canonical_owner_id"])
+         and approved_renderings[row["item_id"]] == 1
+-        and precedent_decisions[row["item_id"]] >= 1
+         and accepted_english_dossiers[row["item_id"]] == 1
+         for row in active_items
+     )
+@@ -9430,7 +9425,7 @@
+         english_complete = False
+     if manifest.get("english_naming_complete") and not english_rows_complete:
+         errors.append(
+-            "nomenclature manifest declares English naming complete but one or more items lack an approved rendering, a documented precedent disposition, or an accepted M3 Codex dossier"
++            "nomenclature manifest declares English naming complete but one or more active items lack approved status, a canonical owner, exactly one approved rendering, or an accepted M3 Codex dossier"
+         )
+         english_complete = False
+     if manifest.get("english_naming_complete") and not canonical_promotion_complete:

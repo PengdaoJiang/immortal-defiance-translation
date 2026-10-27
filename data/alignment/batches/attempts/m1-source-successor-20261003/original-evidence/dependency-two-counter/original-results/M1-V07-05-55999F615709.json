@@ -1,0 +1,133 @@
+{
+  "batch_id": "M1-V07-05",
+  "scope_ids": [
+    "SU-000692",
+    "SU-000693",
+    "SU-000694",
+    "SU-000695",
+    "SU-000696",
+    "SU-000697",
+    "SU-000698",
+    "SU-000699",
+    "SU-000700",
+    "SU-000701",
+    "SU-000702",
+    "SU-000703"
+  ],
+  "original_chain_receipts_P_C_A": [
+    {
+      "receipt_id": "RCP-20260831-1807",
+      "task_id": "/root/m2_novel_sense_helper/core351_400_kind_audit",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V07-05",
+      "input_sha256": "6FDFD0F1D4428210F388F205295ABB44B21F19037C51916A0EE41CC90D07638B",
+      "output_path": "data/alignment/batches/M1-V07-05.m2-cross-repair-20260831.production.json",
+      "output_sha256": "3535C4FCBF35E5E2FBA8C81198289500865E2B0E93A047E9C912C2252EA9BF42",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-08-30T19:06:33Z",
+      "notes": "Producer relock after the accepted M1→M2 Chinese textual repair; exact anchors and four unresolved source conditions remain explicit."
+    },
+    {
+      "receipt_id": "RCP-20260831-1820",
+      "task_id": "/root/name_rewrite_001_059",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V07-05",
+      "input_sha256": "3535C4FCBF35E5E2FBA8C81198289500865E2B0E93A047E9C912C2252EA9BF42",
+      "output_path": "data/alignment/batches/M1-V07-05.m2-cross-repair-20260831.counter-review.json",
+      "output_sha256": "811DB9A71874CF2DBDA6AF29631D9E853807C2A144E1924C56EA0F08C6804D55",
+      "review_of_receipt_id": "RCP-20260831-1807",
+      "context_policy": "isolated-context",
+      "status": "completed",
+      "created_at": "2026-08-30T19:06:33Z",
+      "notes": "Independent full-scope reread of the relocked batch, including every new patch anchor and retained unresolved condition."
+    },
+    {
+      "receipt_id": "RCP-20260831-1833",
+      "task_id": "/root",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V07-05",
+      "input_sha256": "811DB9A71874CF2DBDA6AF29631D9E853807C2A144E1924C56EA0F08C6804D55",
+      "output_path": "data/alignment/batches/M1-V07-05.m2-cross-repair-20260831.adjudication.json",
+      "output_sha256": "332A30F3C6DFECE1FF5002B69FB504CB6A8359310420DAD1F69D6832C9036A07",
+      "review_of_receipt_id": "RCP-20260831-1820",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-08-30T19:06:33Z",
+      "notes": "Root accepted the relocked M1 batch after examining the locked producer and independent counter-review chain; unresolved scopes remain unguessed."
+    }
+  ],
+  "original_output_locks_P_C_A": [
+    {
+      "path": "data/alignment/batches/M1-V07-05.m2-cross-repair-20260831.production.json",
+      "length": 25663,
+      "sha256": "3535C4FCBF35E5E2FBA8C81198289500865E2B0E93A047E9C912C2252EA9BF42"
+    },
+    {
+      "path": "data/alignment/batches/M1-V07-05.m2-cross-repair-20260831.counter-review.json",
+      "length": 16562,
+      "sha256": "811DB9A71874CF2DBDA6AF29631D9E853807C2A144E1924C56EA0F08C6804D55"
+    },
+    {
+      "path": "data/alignment/batches/M1-V07-05.m2-cross-repair-20260831.adjudication.json",
+      "length": 8721,
+      "sha256": "332A30F3C6DFECE1FF5002B69FB504CB6A8359310420DAD1F69D6832C9036A07"
+    }
+  ],
+  "original_subject_sha256": "9C2821367A575DE51C5BAD14DBDD2869CAF051A754B08343B3A935F8E5DB2D77",
+  "original_manifest": {
+    "availability": "missing-body-in-locked-producer",
+    "sha256": "6FDFD0F1D4428210F388F205295ABB44B21F19037C51916A0EE41CC90D07638B",
+    "not_reconstructed_from_today": true
+  },
+  "actual_formal_prestate_manifest": "data/alignment/carryover/r1-source-merge-29-20261003/manifests/M1-V07-05.actual-formal-prestate.json",
+  "actual_formal_prestate_manifest_sha256": "400F368C29FC5208D4B64AB786EE36D8C13939A39E698564E40D249842B3D734",
+  "candidate_29_manifest": "data/alignment/carryover/r1-source-merge-29-20261003/manifests/M1-V07-05.candidate-29.json",
+  "candidate_29_manifest_sha256": "56987FCC90325BE42E9DBAF62EFD05039F7E85AB22B227E2F2D359271D653632",
+  "candidate_subject_sha256": "9C2821367A575DE51C5BAD14DBDD2869CAF051A754B08343B3A935F8E5DB2D77",
+  "global_ledger_changes": [
+    {
+      "path": "data/editorial/patches.json",
+      "before_sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE",
+      "after_sha256": "6F5A9CF3A831212BEE590684309E9520D91F63397A1C73B7B7A58A03A329A197"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "before_sha256": "534A7677D37F1C25AABA7D58D1C07B260E02EEFA68482FA5B52BCA29E076B56B",
+      "after_sha256": "1EF643D44DB29D2C8A85AEDA15424F3983C367CA5664D2BF31EBB2FA578549E9"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "before_sha256": "CC00DB4D12F9995660B2F2D3118E6DB2BEA35D0DB3985A242A6E789782D5A6F5",
+      "after_sha256": "524F13D318EFDB588BCAB0AE10D151E8F9585A3DE544D00B7CCE075159CC0A4F"
+    }
+  ],
+  "scope_payload_changes": [],
+  "scope_input_differences": [],
+  "new_issue_scope_links": [],
+  "bounded_authority_groups": [],
+  "inherited_scope_ids_with_identical_governed_payload": [
+    "SU-000692",
+    "SU-000693",
+    "SU-000694",
+    "SU-000695",
+    "SU-000696",
+    "SU-000697",
+    "SU-000698",
+    "SU-000699",
+    "SU-000700",
+    "SU-000701",
+    "SU-000702",
+    "SU-000703"
+  ],
+  "no_new_full_scope_reading": true,
+  "producer_receipt_id_reserved": "RCP-20261003-4062",
+  "successor_producer_path": "data/alignment/batches/M1-V07-05.r1-source-merge-29-20261003.production.json",
+  "counter_review_task_id": null,
+  "adjudicator_task_id": null,
+  "formal_acceptance": false
+}

@@ -1,0 +1,439 @@
+{
+  "batch_id": "B023",
+  "task_id": "01a0feb0-b2cd-72a2-bdfe-f69135e0d6b7",
+  "task_id_identity_source": {
+    "path": "./build/translation-preparation/tp3-cli-b022-b024-20261003/job-02/stdout.jsonl",
+    "evidence": "本job stdout.jsonl首个 thread.started 事件的 thread_id",
+    "inherited_environment_or_owner_id_used": false
+  },
+  "requested_model": "Luna",
+  "requested_effort": "max",
+  "model_verification_limit": "记录用户指定的请求；没有独立服务端回执用于核实实际服务模型或effort。",
+  "started_at": "2026-10-03T06:16:51+08:00",
+  "started_at_basis": "近似值：首次读取本job stdout.jsonl时观察到的文件 LastWriteTimeUtc；精确进程启动时间未暴露。",
+  "completed_at": "2026-10-02T22:55:35Z",
+  "source_scope": {
+    "first_source": 705,
+    "last_source": 736,
+    "source_count": 32,
+    "paragraph_count": 1804,
+    "body_character_count": 100032,
+    "first_anchor": "SU-000705-P0001",
+    "last_anchor": "SU-000736-P0050",
+    "scope_file": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_snapshot": "[historical staging]/data/source/zh-critical.snapshot.txt",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "read_only_registry": "[historical staging]/data/book-registry-v1/registry.sqlite3",
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "governing_inputs": [
+    {
+      "role": "project AGENTS instructions",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "role": "TP3 reading instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "TP3 criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "normal resource entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "2026-10-03 CLI execution adjustment",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C8C4ACF531D4CFD3347A9DC5663D2CAE55C3FBDA308522E89455B9DC7E784635"
+    },
+    {
+      "role": "source reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  ],
+  "reader_invocation": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window <start> <end>",
+  "full_initial_windows": [
+    {
+      "sources": "705-706",
+      "paragraphs": 135,
+      "body_characters": 6362,
+      "first_anchor": "SU-000705-P0001",
+      "last_anchor": "SU-000706-P0070",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "707-708",
+      "paragraphs": 127,
+      "body_characters": 6447,
+      "first_anchor": "SU-000707-P0001",
+      "last_anchor": "SU-000708-P0062",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "709-710",
+      "paragraphs": 108,
+      "body_characters": 5397,
+      "first_anchor": "SU-000709-P0001",
+      "last_anchor": "SU-000710-P0063",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "711-712",
+      "paragraphs": 111,
+      "body_characters": 6298,
+      "first_anchor": "SU-000711-P0001",
+      "last_anchor": "SU-000712-P0055",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "713-714",
+      "paragraphs": 107,
+      "body_characters": 6328,
+      "first_anchor": "SU-000713-P0001",
+      "last_anchor": "SU-000714-P0052",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "715-716",
+      "paragraphs": 112,
+      "body_characters": 6423,
+      "first_anchor": "SU-000715-P0001",
+      "last_anchor": "SU-000716-P0053",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "717-718",
+      "paragraphs": 127,
+      "body_characters": 7305,
+      "first_anchor": "SU-000717-P0001",
+      "last_anchor": "SU-000718-P0070",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "719-720",
+      "paragraphs": 134,
+      "body_characters": 7458,
+      "first_anchor": "SU-000719-P0001",
+      "last_anchor": "SU-000720-P0057",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "721-722",
+      "paragraphs": 121,
+      "body_characters": 6443,
+      "first_anchor": "SU-000721-P0001",
+      "last_anchor": "SU-000722-P0061",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "723-724",
+      "paragraphs": 112,
+      "body_characters": 6439,
+      "first_anchor": "SU-000723-P0001",
+      "last_anchor": "SU-000724-P0058",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "725-726",
+      "paragraphs": 107,
+      "body_characters": 6392,
+      "first_anchor": "SU-000725-P0001",
+      "last_anchor": "SU-000726-P0055",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "727-728",
+      "paragraphs": 121,
+      "body_characters": 6300,
+      "first_anchor": "SU-000727-P0001",
+      "last_anchor": "SU-000728-P0059",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "729-730",
+      "paragraphs": 104,
+      "body_characters": 6234,
+      "first_anchor": "SU-000729-P0001",
+      "last_anchor": "SU-000730-P0056",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "731-732",
+      "paragraphs": 83,
+      "body_characters": 5355,
+      "first_anchor": "SU-000731-P0001",
+      "last_anchor": "SU-000732-P0035",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "733-734",
+      "paragraphs": 78,
+      "body_characters": 4267,
+      "first_anchor": "SU-000733-P0001",
+      "last_anchor": "SU-000734-P0041",
+      "displayed_and_read_in_full": true
+    },
+    {
+      "sources": "735-736",
+      "paragraphs": 117,
+      "body_characters": 6584,
+      "first_anchor": "SU-000735-P0001",
+      "last_anchor": "SU-000736-P0050",
+      "displayed_and_read_in_full": true
+    }
+  ],
+  "initial_read_totals": {
+    "sources": 32,
+    "paragraphs": 1804,
+    "body_characters": 100032,
+    "missing_display_ranges": [],
+    "truncated_windows": [],
+    "repeat_read_windows": [],
+    "additional_window_calls": [],
+    "paragraph_calls": []
+  },
+  "supplemental_queries": [
+    {
+      "query": "许某",
+      "trigger": "核对B023中对许某的称呼及跨章指涉。",
+      "returned_hits": 36,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000653-P0001",
+        "SU-000653-P0040",
+        "SU-000656-P0051",
+        "SU-000656-P0053",
+        "SU-000726-P0017",
+        "SU-000730-P0013",
+        "SU-000732-P0007",
+        "SU-000734-P0030",
+        "SU-000734-P0035",
+        "SU-000736-P0046"
+      ]
+    },
+    {
+      "query": "许兄",
+      "trigger": "检查李元对谈话对象称谓是否连续。",
+      "returned_hits": 101,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000734-P0026",
+        "SU-000734-P0029",
+        "SU-000734-P0040",
+        "SU-000735-P0011",
+        "SU-000735-P0015",
+        "SU-000735-P0020",
+        "SU-000735-P0024",
+        "SU-000735-P0047",
+        "SU-000736-P0016",
+        "SU-000736-P0020",
+        "SU-000736-P0028",
+        "SU-000736-P0047"
+      ]
+    },
+    {
+      "query": "王兄",
+      "trigger": "追查单处“王兄知道”是否为稳定称谓。",
+      "returned_hits": 155,
+      "reader_reported_complete": true,
+      "terminal_display_complete": false,
+      "display_truncated": true,
+      "use_limit": "未使用被截断的宽检索输出作结论；该命中仅由下条精确查询核读。"
+    },
+    {
+      "query": "王兄知道",
+      "trigger": "补齐上一宽检索未能核读的候选锚点。",
+      "returned_hits": 1,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000734-P0031"
+      ],
+      "unresolved": "此处与邻近“许兄”称谓不一致的意图未决。"
+    },
+    {
+      "query": "张海新",
+      "trigger": "确认异序人名出现的精确上下文。",
+      "returned_hits": 1,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000716-P0025"
+      ],
+      "local_comparison_anchors": [
+        "SU-000716-P0019",
+        "SU-000716-P0021"
+      ],
+      "unresolved": "疑为同一人物姓名异序；保留原文，不作校改。"
+    },
+    {
+      "query": "朝生夕死",
+      "trigger": "追查候选格言在全书中的复现与形式变化。",
+      "returned_hits": 12,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000302-P0074",
+        "SU-000618-P0017",
+        "SU-000628-P0049",
+        "SU-000637-P0010",
+        "SU-000694-P0011",
+        "SU-000709-P0018",
+        "SU-000710-P0019",
+        "SU-000993-P0022",
+        "SU-000996-P0020",
+        "SU-001127-P0050",
+        "SU-001175-P0004",
+        "SU-001421-P0033"
+      ]
+    },
+    {
+      "query": "忘生知死",
+      "trigger": "核对配对句第二句的全书复现。",
+      "returned_hits": 2,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000709-P0019",
+        "SU-000710-P0020"
+      ]
+    },
+    {
+      "query": "雷的魂",
+      "trigger": "核对道魇识别段的精确措辞。",
+      "returned_hits": 1,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000715-P0012"
+      ]
+    },
+    {
+      "query": "因果之鞭",
+      "trigger": "验证候选法器在后文中的名称与叙述连续性。",
+      "returned_hits": 15,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000726-P0050",
+        "SU-000726-P0054",
+        "SU-000729-P0041",
+        "SU-000729-P0042",
+        "SU-000738-P0028",
+        "SU-000738-P0043",
+        "SU-000738-P0044",
+        "SU-000738-P0047",
+        "SU-000738-P0057",
+        "SU-000738-P0059",
+        "SU-000739-P0014",
+        "SU-000739-P0015",
+        "SU-000739-P0019",
+        "SU-000739-P0020",
+        "SU-000739-P0038"
+      ]
+    },
+    {
+      "query": "昆极鞭",
+      "trigger": "追查SU-000717候选名称是否在后文续写为新称。",
+      "returned_hits": 150,
+      "reader_reported_complete": true,
+      "terminal_display_complete": false,
+      "display_truncated": true,
+      "use_limit": "未依据截断的全书命中输出推断未读历史；B023的SU717-SU718完整初读已实读对应段，后文名称连续性由上条完整检索核读。"
+    },
+    {
+      "query": "主亡，仆随",
+      "trigger": "确认候选梦境句的全书确切复现。",
+      "returned_hits": 1,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000735-P0067"
+      ]
+    },
+    {
+      "query": "吾亡，魂不灭",
+      "trigger": "确认候选梦境句的另一行及全书确切复现。",
+      "returned_hits": 1,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000735-P0062"
+      ]
+    },
+    {
+      "query": "七天内走出",
+      "trigger": "核对七日条件在相关章节中的后续兑现措辞。",
+      "returned_hits": 2,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000723-P0051",
+        "SU-000732-P0008"
+      ],
+      "related_full_window_anchor": "SU-000724-P0048"
+    },
+    {
+      "query": "道魇",
+      "trigger": "检查“道魇”称名是否另有明确化用。",
+      "returned_hits": 6,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000711-P0004",
+        "SU-000711-P0005",
+        "SU-000711-P0006",
+        "SU-000711-P0009",
+        "SU-000843-P0041",
+        "SU-001304-P0018"
+      ]
+    },
+    {
+      "query": "伪五行灵体",
+      "trigger": "核对候选章节中术语的准确锚点。",
+      "returned_hits": 1,
+      "output_complete_and_displayed": true,
+      "relevant_read_anchors": [
+        "SU-000705-P0065"
+      ]
+    }
+  ],
+  "nonexecuted_attempts": [
+    {
+      "operation": "以无效工作目录启动“昆极鞭”查询",
+      "result": "启动前因工作目录错误失败，未运行读取器、未读取正文；随后在正确目录成功执行并记录为上方该查询。"
+    }
+  ],
+  "screening_result": {
+    "candidate_count": 11,
+    "candidate_ids": [
+      "B023-C01",
+      "B023-C02",
+      "B023-C03",
+      "B023-C04",
+      "B023-C05",
+      "B023-C06",
+      "B023-C07",
+      "B023-C08",
+      "B023-C09",
+      "B023-C10",
+      "B023-C11"
+    ],
+    "stage": "有界中文初选",
+    "independent_self_review_performed": false,
+    "formal_acceptance_or_approval": false,
+    "english_editions_or_english_naming_precedents_used": false
+  },
+  "unresolved": [
+    "B023-C02：紫色天逆珠门与反复召唤、望月骨被捏碎及王林仍在门外的关系，保留原文揭示限度。",
+    "B023-C04：“道魇”的文化来源未查；本轮只记录申公虎的命名和后文有限复现，不判为王林正式术法名。",
+    "B023-C07：“张新海／张海新”是否同一人物及异序性质未定。",
+    "B023-C08：SU-000734-P0031“王兄知道”相对邻近“许兄”的意图未定。",
+    "B023-C09：梦境两句的声源仅由“好似听到”引出，梦中主体身份及应验范围未定。",
+    "B023-C10：奴印文字、王林推断、李元转述与崩塌机制之间的因果链未完全明示。",
+    "两个宽查询（“王兄”“昆极鞭”）终端显示截断；未见输出不作缺席证据，按JSON所记局部锚点补查或限缩结论。"
+  ],
+  "output": {
+    "report_path": "./build/translation-preparation/tp3-cli-b022-b024-20261003/job-02/production.md",
+    "report_sha256": "1ADDD132E4F5F5F2D1410FFF477B8AD5735E02BD2895671A9885AC9F85E07484",
+    "metadata_path": "./build/translation-preparation/tp3-cli-b022-b024-20261003/job-02/production.json"
+  }
+}

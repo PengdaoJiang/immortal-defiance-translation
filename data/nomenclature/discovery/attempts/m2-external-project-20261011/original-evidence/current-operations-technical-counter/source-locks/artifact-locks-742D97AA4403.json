@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "01a12ba1-0073-73c1-8623-11124b6984e6",
+  "identity_source": {
+    "path": "build/cli-construction/m2-current-operations-technical-counter-20261011-fq/job-01/stdout.jsonl",
+    "event_type": "thread.started",
+    "thread_id": "01a12ba1-0073-73c1-8623-11124b6984e6",
+    "first_record_sha256": "6D19E3A28752A02DDEE3888758D0883A8F544CE869D27D67531DD6482CB99817"
+  },
+  "disposition": "verified-technical-only",
+  "new_literary_acceptance": false,
+  "inputs": [
+    {
+      "label": "handoff",
+      "path": "build/cli-construction/m2-current-authorized-operations-compatibility-20261011-fo/job-01/handoff.md",
+      "sha256": "A9EAD8CAB8BF0FA4A810A24431420F0A914DABB2C0D0FBA7741B2351E327430F"
+    },
+    {
+      "label": "patch",
+      "path": "build/cli-construction/m2-current-authorized-operations-compatibility-20261011-fo/job-01/candidate/m2_recovery_successor.py.patch",
+      "sha256": "0BB26D531AB15F84C491E7D2B787B4AE8A36024C0CF142342FD7CA99AD15EE2D"
+    },
+    {
+      "label": "isolated_script",
+      "path": "build/cli-construction/m2-current-authorized-operations-compatibility-20261011-fo/job-01/candidate/m2_recovery_successor_isolated.py",
+      "sha256": "CD6B0C520C527EC893A7F08299017E650A8200E48FCCC87838297D380A7DC6A0"
+    },
+    {
+      "label": "focused_test",
+      "path": "build/cli-construction/m2-current-authorized-operations-compatibility-20261011-fo/job-01/tests/test_agents_live_target_compat.py",
+      "sha256": "D16D38A2708C1C466F0B83EC24FFF4AB29C2CC00F8553EBD236AA911F9187D4E"
+    },
+    {
+      "label": "live_script",
+      "path": "scripts/m2_recovery_successor.py",
+      "sha256": "F7300FB538C155D726B8F3F18BE54FEB87FCF3199CC8F7D751BD50E5B3C3D6D0"
+    },
+    {
+      "label": "current_AGENTS",
+      "path": "AGENTS.md",
+      "sha256": "94026F6BECFB6150A1D9569C35EB06D28E7B05BB70D47D13F924BCD940012EB1"
+    },
+    {
+      "label": "incident",
+      "path": "data/governance/incidents/M0-M2-LEGACY-ASSETS-COMPATIBILITY-20261004.json",
+      "sha256": "2D632F3B3AECED562E16214B0519ED969B76738C9778E5338B852DE49DB3E1E7"
+    },
+    {
+      "label": "locked_AGENTS_after",
+      "path": "build/cli-construction/legacy-assets-core-compat-20261004-a/job-01/candidate/after/AGENTS.md",
+      "sha256": "8DE8BF93BDF59AEE9A98BFC83B8EF8EB185C1EC67D4BBA843FFE98D274411FB5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "build/cli-construction/m2-current-operations-technical-counter-20261011-fq/job-01/technical-review.md",
+      "sha256": "7564034DD074F1B9B6B8B18AA94F3801C5179B7356A5249093CA6659881927DC"
+    }
+  ],
+  "verification": {
+    "git_apply_check": "passed",
+    "raw_hunk_reconstruction": "byte-identical to isolated candidate",
+    "focused_regression": "6/6 passed",
+    "additional_boundaries": "passed",
+    "standard_m0_dry_run": "not run; reserved for root post-install validation"
+  },
+  "git_apply_line_ending_observation": {
+    "configured_core_autocrlf": true,
+    "python_eol": "lf",
+    "isolated_candidate_sha256": "CD6B0C520C527EC893A7F08299017E650A8200E48FCCC87838297D380A7DC6A0",
+    "git_apply_worktree_sha256": "FA5F66C333094E0AB6B97210BA9BE2E921BACDD66A0B4F2337CD49656A09CD8B",
+    "normalized_text_equal": true
+  }
+}

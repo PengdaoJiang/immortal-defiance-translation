@@ -1,0 +1,23 @@
+# MATERIALS：最终真实M2绑定 v32 的本人P确认（停机草稿，未签标准P）
+
+停机状态：收到2026-10-15人类预算停机指令时，本文件刚写成核读记录，尚未克隆或签署本轮producer.json。下文“确认”仅记录已经完成的具体文学判断，不构成这一标准版本的最终P交付；本目录没有producer.json，不得登记P或据此启动C/A。旧已冻稿不受影响。剩余仅待以后另有明确恢复授权，核当时输入版本后再由本人生成并签确切标准P及输出锁；不自动恢复。
+
+2026-10-15；实际原生产者 `/root/m3_p_places_materials`。机械输入047DBBF75CCA995684112F0D43220FB50D1562EE181B993D4CE8C4436F23ED03；subject BC76C1F50F97D071984A9EF2FEDBB68F352ABB5AB0BEF75FE324245F302A12AD；canonical manifest 539BC5E3E5F2FBC8624B262E4F37F22F234CD3ED3AD9178AA081AF4B85732229。预留7125不在此发行。
+
+## 对A处分和当前载体的本人确认
+
+完整承接真实A（9C8FF2EA…）145采用、558一窄修；这不等于旧attempt整包接受。558 TERM0343的当前en_forbidden准确为 **Yaolijiejing**，由旧“yao-power crystal; Yaolijiejing”只撤去前者。current_owner_row在P及handoff第39条均为本人after；条件第7完整current_original_P_forbidden_return、handoff同字段和4FA99271…原后继逐值相等，current_owner_successor_asset准确指向当前资产。旧standard_owner只是历史，不得优先盖回当前禁栏。
+
+主名 **yao-power crystal**、REND4705、FORM288及M2不改。REND1329仍为rejected历史，不能因同样英语串撤去其历史拒绝，也不能借该历史记录禁掉当前合法主名。557妖力与1502妖晶的分域不受此变动。
+
+其余145项exact_current_projection与本人准确旧P相等；不把路径重绑定说成整个item字节相等。本人已读且真A采用的12 owner、37完整关系、9 forms、树本体/死魂/资源界限、1525 HAU更正题名与有限证据用途及全部条件按原准确全文继承。此次不重选Mountain-and-Sea Tree Essence，也不外访论文或冒称完整论文阅读。
+
+## 精确绑定和读域
+
+146成员，35份包文件与34附件逐文件核锁，51个直接输入锁。当前仅上述禁栏及对应当前副本发生实质修订；已核本人完整后继和当前优先级，未更改旧raw/before/A。完整归档index准确绑定，复用既有链可达性与独立交付3491FBE0…正常范围，不重新研究145项或全项目文献。
+
+## 真实M2与签名责任
+
+M2 snapshot为4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418，中文projection为4A03BAC55B9A15BEF702AAFE49FC6C35BE1CE98300937D24DC2FFAB03E81BC48；本包manifest逐项M2 subject与当前P相等。原C1稳定同步调用的真实guard/其余包canonical projection责任保持（3756路径、0glob），code hash不是canonical manifest组成。本人未重新运行整包guard；后续兼容工具安装不冒作新文学批准。
+
+本目录尚未生成或签署producer.json；准确输入及已完成读域保存在本草稿和input-locks.json，不能冒充标准P输出。根独占正式写入，本稿不发行收据、不预签独立C/A、不接受M3、不安装正式表或承诺未来字节。此前真A结论仅在准确已裁范围继承；完成本轮标准P及适用真实独立C/A均属于尚未实施的后续工作。

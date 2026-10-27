@@ -1,0 +1,13 @@
+# A域：0078／MEASURES准确v14有界传递
+
+核验任务01a1347b-4631-7b92-b4c9-fbeddd178ae8。只核0078、MEASURES；v14 MATERIALS为中间稿，未消费。v14总锁E972519C…、0078 P E3428CBB…／包锁BC4601D7…、MEASURES P693E0DA2…／包锁BBDE21DB…均与派单精确值相符，包锁所列文件全部吻合。均为unsigned same-P候选，非正式P、非安装或接受。
+
+两包逐item的item_subject、整体subject、input_manifest及除actual_uses导航以外的完整item_records均等于旧v8；actual_uses新增当前附件入口，不能说完整item_records全同。0078实际2046 current文件与旧v8整文件相同，继承原真实范围；原已核十owner九字段不重跑。原23owner缺件现在全部在准确v14所指archive中找到同original_path／hash镜像并核字节吻合。缺档事实仅对本版本关闭，原旧锁仍保原缺件事实。
+
+全文读同一原places P local-effective-successor-repairs/producer37行及source-rebinding五完整记录。MEASURES本域23操作逐一核到v14真实消费落点，全部after整值一致。986第17当前整payload保would plummet及99杆前项；1969当前整句projection为null、clean_sentence_use=false、modifier=null、numeral_precision_unresolved=true，仅known-component百丈片段。四新P英语保半时辰、不满香时的报告声源、箭长与约宽分轴、战场范围与场外距离分层。
+
+五完整source-binding对象与原P逐结构全等；独立从现行generated paragraphs清单反查五完整源记录全等，实锚及manifest物理行5416／107473／91699／107932／114270在证据中。四处有各自准确patch ID与新critical hash；1969无补丁。四新英语仍为新P，不冒旧英文A接受。
+
+九个内层操作明确治理embedded_json_pointer：历史content_utf8_exact与旧v8原文字节全部保留，实际after在current_content_utf8解码后指定pointer。首轮草稿直接比较整字符串与局部对象，得到类型差异，不能作为文学缺口；未冻脚本已按原P明确application修正，重核23操作零差。没有修改候选或旧稿。
+
+证据为v14-0078-measures-checks.json及v14_checks.py。此段不代MEASURES其余完整用法／0078完整条件余界，不预签同P最终确认、独立C/A或安装差分。全十包1714／八退役仍须沿各自真实剩余读域完成。

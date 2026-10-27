@@ -1,0 +1,176 @@
+{
+  "artifact_type": "m2-local-chinese-repair-mechanical-diff",
+  "schema_version": 1,
+  "status": "candidate-unaccepted",
+  "created_date": "2026-10-06",
+  "producer_task_id": "01a11052-7e62-7dd2-b476-fab011fe22ee",
+  "decision_basis": {
+    "adjudication_path": "data/nomenclature/batches/attempts/M3-N2N4-0078-20261006/adjudication.md",
+    "adjudication_sha256": "55A437DB7D04A32E6A842D3055A5C7BAE5626362F391D55B5BA75E7B739B5278",
+    "scope": "仅迁移两条既有中文表层：FORM-000201改首见锚；NOM-001836新增一个已裁定称号表层。保持所有者、关系、义项和披露边界。",
+    "upstream_chain_is_locked_evidence_not_this_task_acceptance": true
+  },
+  "forms_tsv_columns": [
+    "form_id",
+    "item_id",
+    "zh_form",
+    "relation_type",
+    "first_source_unit",
+    "context_anchor",
+    "source_status",
+    "alignment_issue_ids",
+    "notes"
+  ],
+  "row_changes": [
+    {
+      "operation": "replace-existing-row",
+      "before": {
+        "form_id": "FORM-000201",
+        "item_id": "NOM-001840",
+        "zh_form": "八极魔君",
+        "relation_type": "title-surface",
+        "first_source_unit": "SU-000151",
+        "context_anchor": "SU-000151-P0006",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "端木极所持稳定尊号；只归人物owner，不把尊号机械拆成另一个姓名。"
+      },
+      "proposed_after": {
+        "form_id": "FORM-000201",
+        "item_id": "NOM-001840",
+        "zh_form": "八极魔君",
+        "relation_type": "title-surface",
+        "first_source_unit": "SU-000145",
+        "context_anchor": "SU-000145-P0047",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "端木极所持稳定尊号；首见SU-000145-P0047；SU-000151-P0006保留为八极魔君与端木极同位证据；只归人物owner，不把尊号机械拆成另一个姓名。"
+      },
+      "preserved_later_evidence": {
+        "anchor": "SU-000151-P0006",
+        "sha256": "959B2743605DAEA52B4DB11991C1656A49A50A030CD40385D843F0B4504D7B5E",
+        "role": "保留原同位/共指证据；不再作为首见锚"
+      },
+      "new_first_anchor": {
+        "anchor": "SU-000145-P0047",
+        "sha256": "147CFA30F2C89373C03427867D3D25E73F0506BEFC81017F5FE3D474318EFAFB"
+      },
+      "item_subject_sha256": {
+        "before": "F800F00D065D0516C531BDAEC97F76DEAF38E73087D161D86066D2F55CC12E72",
+        "proposed_after": "5B76414B8A22EF4D1CA40E02B156BE33079A61717B649CB76A6143D42075714E"
+      }
+    },
+    {
+      "operation": "append-new-row",
+      "current_max_form_id": "FORM-000551",
+      "proposed_form_id": "FORM-000552",
+      "id_available_in_locked_current_table": true,
+      "before": null,
+      "proposed_after": {
+        "form_id": "FORM-000552",
+        "item_id": "NOM-001836",
+        "zh_form": "黑衣魔君",
+        "relation_type": "title-surface",
+        "first_source_unit": "SU-000136",
+        "context_anchor": "SU-000136-P0032",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "上官墨既有称号；SU-000136-P0032为首见表层，SU-000136-P0037与上官墨同现；不另立人物。"
+      },
+      "supporting_anchors": [
+        {
+          "anchor": "SU-000136-P0032",
+          "sha256": "E204AB9D147FC95C5A18424A9B8881F9EBF10E51F8AD988DEA804BFB4882776A",
+          "role": "新增称号表层的首见锚"
+        },
+        {
+          "anchor": "SU-000136-P0037",
+          "sha256": "6F8590FA46F6EBD9923386B2A21B9F344D8A4420AF14CD4972A069E3D5830D0A",
+          "role": "与上官墨同现的补充证据"
+        }
+      ],
+      "item_subject_sha256": {
+        "before": "0395D3025BBEDC84CF4F9319052BE784095BAF5C2EDF2F18FBDFD6782BC99E65",
+        "proposed_after": "DC84086FB0824F3958D3264C791E73DA309F4821EBCD157C4528ED0262C632F7"
+      }
+    }
+  ],
+  "m2_input_and_group_effects": {
+    "input_dispositions_path": "build/cli-construction/root-m2-combined-20261004-p/nomenclature/input-dispositions.json",
+    "accepted_input_dispositions_sha256": "F7D0D2DB4D4141A8189C909598767CDDB975546F1747D20E899E42CA7D9B02CC",
+    "accepted_input_count": 3765,
+    "accepted_group_count": 2118,
+    "input_census_sha256": "650702AFA1682B46EDBE20E44194426B49D4EBC765F7672EE7AABF6624B7C6BB",
+    "groups": [
+      {
+        "group_id": "M2-SCREEN-M329-0148",
+        "input_ids": ["item:NOM-001836"],
+        "item_ids": ["NOM-001836"],
+        "mode": "no-additional-external",
+        "required_claim_ids": [],
+        "canonical_group_sha256": "2516386F44A95773535CF5E03A248A412DEA815B297D869073522FC73CAF7FC6",
+        "unchanged_local_item_anchor": "SU-000136-P0034"
+      },
+      {
+        "group_id": "M2-SCREEN-M329-0149",
+        "input_ids": ["item:NOM-001840"],
+        "item_ids": ["NOM-001840"],
+        "mode": "no-additional-external",
+        "required_claim_ids": [],
+        "canonical_group_sha256": "E1A2E2BDF48B519EF108289E787DC60FE979764AAEFF70AEF07757A3164A4FEB",
+        "unchanged_local_item_anchor": "SU-000151-P0004"
+      }
+    ],
+    "migration_note": "组内dispositions、证据、item附件和local_anchors均不因forms表层锚变化而改写。受控重捕获时，stage-evidence顶层prior_snapshot须改指本次精确stale前版归档；这会改变该文件整锁和manifest.screening_evidence锁/筛查版本，不改变以上组内容或组锁。新prior_snapshot具体hash尚未产生。"
+  },
+  "project_and_snapshot_effects": {
+    "current_accepted_snapshot_sha256": "104BB46B31D62A64D2AAC727DB822A62C08563DDC6D4506C3D2FB6739B9BD29B",
+    "current_chinese_projection_sha256": "56072854BB15CEA239D9CB3F9671E4F62B0CACD1DFDD9838F4A3DD4F44238247",
+    "current_accepted_project_subject_sha256": "010B970CB10A7000070E92B26055D33D2997AEAF7A390B1A4AA5A866DABC0B00",
+    "current_project_input_manifest_path": "data/nomenclature/discovery/m2-external-project-20261004.inputs.json",
+    "current_project_input_manifest_sha256": "97268C895ED0DC2CA90716B0807306DFF2A2B1477C447B4B874BA6162D7A3B0F",
+    "proposed_full_chinese_projection_sha256": null,
+    "proposed_project_subject_sha256": null,
+    "new_project_input_manifest_sha256": null,
+    "required_effect": "两项item subject、完整中文projection、M2 snapshot subject及PROJECT input manifest随forms变化而变；必须基于最终候选重新投影并新建M2 PROJECT输入清单与P/C/A链。不得复用旧subject或把现值冒作新值。",
+    "current_stage_evidence_prior_snapshot": {
+      "path": "data/editorial/history/m2-chinese-nomenclature-snapshot-E32D51DD6AABAD758811C1184CD7CFA0253AC7C8406CC56917D1B3D4AF4F7504.json",
+      "sha256": "E32D51DD6AABAD758811C1184CD7CFA0253AC7C8406CC56917D1B3D4AF4F7504",
+      "note": "这是当前接受候选所继承的较早prior；不足以充当本次当前captured snapshot的stale前版。"
+    }
+  },
+  "inheritance_map": {
+    "carry_forward_unchanged": [
+      "NOM-001836和NOM-001840的现行items行及首见锚",
+      "ZHOR-005906 (NOM-001836) 与 ZHOR-005910 (NOM-001840) 的supported本书义",
+      "NAME-000914 (NOM-001836) 与 NAME-000917 (NOM-001840) 的reviewed姓名结构",
+      "两项当前中文义项、称名范围、披露限制及所有未受影响的M2结论",
+      "3765项输入身份、全部disposition内容、2118组对账、未改组的既有bounded-review限度"
+    ],
+    "fresh_review_required": [
+      "一个新的M2 PROJECT P/C/A链同时确认两条候选forms行与其最小中文影响，并审理更新后的stage-evidence prior版本/manifest锁及完整继承范围",
+      "新的snapshot、gate锁与正式registry版本绑定"
+    ],
+    "not_reopened": [
+      "旧N0 2093范围、历史排除池或1458项未逐项检查内容",
+      "本任务未改变的1511 required外证组或其来源结论",
+      "历史未采纳/已superseded的M2-N1-0092 dossiers"
+    ]
+  },
+  "non_changes": [
+    "data/editorial/patches.json与生成中文critical文本",
+    "items.tsv中的两个canonical item、owner及canonical first anchor",
+    "chinese-origins.tsv、name-analysis.tsv、sources.tsv的语义内容",
+    "输入 census、各组input_ids/item_ids/claims/evidence/local_anchors",
+    "N0历史coverage、旧N0历史表、英文precedents和rendering候选",
+    "任何M3英文候选、registry、gate或snapshot"
+  ],
+  "not_done": [
+    "未写候选到正式forms.tsv或任一正式表",
+    "未创建本次stale predecessor archive或重开gate",
+    "未生成新stage-evidence、manifest screening lock、PROJECT输入manifest或P/C/A receipt",
+    "未计算新完整中文projection、PROJECT subject、snapshot hash或gate lock",
+    "未运行十分钟全库验证、m2-repair-assemble dry-run或正式事务",
+    "未将任何M2或M3状态标记为accepted"
+  ]
+}

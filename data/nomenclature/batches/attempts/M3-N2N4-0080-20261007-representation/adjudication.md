@@ -1,0 +1,27 @@
+# 0080完整实际表示裁定
+
+2026-10-07。A为01a0b8cd-4168-7bb2-a7fd-afa33b150d85。结论：采用现存锁定基线＋精确差分的文学表示，保全部明确限度；无新增文学返修。不等于正式owner提升、包收据或M3接受，也不签未来字段。
+
+P为01a114ba-c151-7ac2-8356-eb7efd2dc025，build/cli-construction/m3-projected-producer-confirmation-20261007-ao/job-02：producer.md锁82BC8DC70922DBFE9E9B7BAF9FBD2EC77310AC0143CF0E4F0487BFD5DC05A2A2，precise-delta.json锁59DA73D0628E842A4AD56FEEF444FC01BDAD40209AB532CAA1475784F5CDAC00，handoff锁3018ACD2EEFE9DADB16E49586C0A57C91221052630D2C901BB8105580787DD11。其基底v/0080锁872A87D7D8EB460E7061EAF42D18E4F80032D8EA05AC951FE7BBB805A444EC41，未改n逐项/用法/coverage各锁53F5ED65DA6BCFA8D7851CF03729618A5D5BA942E4C52A661AD78F7B0660B13A、69C5918C451591B4592E964FD49FC8E03295A296DEED8F930B66EDB874FA0CB5、9B91AC79CF2A581E3FE5FD69C52B7121B7FDA27A5829FE7F4DB5CF00457E4014。实际组合subject为388BE984E11C03BEA777D296FA5791F8673E02EC6782FB0071629484C65147A2。
+
+独立C为01a11549-734e-78f2-b6d3-c4c7f6e86746，build/cli-construction/m3-resume-review-rework-20261007-ax/job-04：counter-review.md锁07F060EAB439F9E6B1A6870D1B39FC00A82B4FF417CF1F6C6C20448FCC7D8D29，item-review.tsv锁FC463E1A9B4CFE0C45CF061FDB6EECE6050F8DD74F712426ABAED92C1DCC3C14，use-review.tsv锁822072A4FA69CC92AF98B79694F3EB8CDAA5ED7A082E1651DA17773AFD6B69E4，handoff锁0508725CBF40776961DABB6D8C7DD2DED5136F425D71B6FDFF468959AECE9563。旧aw未冻草稿不当完成；本C对完整新表示承担独立意见。
+
+根读完整P/C、116更新行的语义与读音值（截断中部已补齐）、其余字段全部不同文本、完整新宋天行、应用/保史规则、280实际主选及C逐项理由、487用法审查索引全部不同意见。重复理由只读一次，精确行/subject核验沿C有限验证，根不冒称重新逐段反审487用法、72源段或旧全量中文；既有未改文学链沿已锁责任继承。根复核本C交接95文件引用全符。无第四路来源或全书研究。
+
+## 采用理由和不可丢失的限制
+
+采用116复用REND的具体六试/derivatives更新及旧review引用退出；它们落实已读本名、称呼、音读残余与披露，而非让旧泛用评价冒充新稿。Wan'er/Mei'er的pinyin策略与实际亲称路线相符。两个ENPR的daoist-studies修正反映原证据领域，不增加外源主张。其余163新增行及252 NAME变化按P/C明确的原值范围继承。
+
+采用REND-004264 Great Heavenly Venerable Song Tian的完整字段。大天尊构件、姓名边界、称号前置和正式声调都与锁P/C论证及11全称当地使用相容；Venerable Song的14短称保持，后人关系不删。旧3252/3253保史，不并列作现行主选。来源只支持构件，不认证现实神格、小说全阶位或直接借用。
+
+280选择及487实际英语按C N2—N4逐项/共享理由采用，特别F01借体质问的to you与声源、F02完整重复威胁与I/am、F03苍松子及水道子不在场、F04离别非临死、F05师长亲称非血亲均已落实。十组同拼写仍分对象；金彪子、刘金彪和金大仙是不同命名项，不因同一人物关系吞其表层用法。吕子浩52候选依历史原主/借名/猜测分开，不据英文同形合owner；王林这里只核兼容接口，未批准其整包。
+
+1594P35 Ping'er保表层且撤出王平正向绑定，不强校字或补王林别名。早期启明不补后揭高姓；李叶的叶为给名，原通用姓氏理由不应被当该人姓界证据。辞书字音残余、婉儿借身声源、木冰眉已具名与后一句自称的时序、姓字竞争表层均照已审限制消费。
+
+外源继承原P/C实际访问及页码范围，不冒根新访：GB/T印刷1—3、LoC分隔符7及姓名1—3、Meulenbeld PDF19、Bokenkamp书评463而非被评全书，黄龙/水墨门等仅具体接口。18组读音和6条中文背景不被升级为姓名寓意或客观身份。
+
+## 后续正式整理边界
+
+161空owner仍需按既有已判断身份完成精确提升；不能用缺字段机械合并同名或创造关系。该后继不改变本次已采用的英语，确有身份冲突时只处理受影响对象。编号/owner/status及最终合并后的subject必须按实际字节重新核，不用本裁定预签。全3318包事务及PROJECT独立验收仍在后。
+
+P、delta、C及审查索引按原字节归档本目录。当前B571/M2 D82B/F0CA、正式表/收据/接受状态未变；源字和其它中文提案另链，未被这里提前消费。止于M3。

@@ -1,0 +1,543 @@
+{
+  "schema": "tp3-independent-check-record/v3",
+  "batch_id": "B023",
+  "status": "frozen",
+  "checker_task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "completed_at_utc": "2026-10-02T23:31:41Z",
+  "scope": {
+    "first_source": 705,
+    "last_source": 736,
+    "source_count": 32,
+    "paragraph_count": 1804,
+    "body_character_count": 100032,
+    "first_anchor": "SU-000705-P0001",
+    "last_anchor": "SU-000736-P0050",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_file_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "initial_display_audit": {
+      "path": "build/translation-preparation/tp3-v3/b023-initial-coverage-audit.json",
+      "sha256": "C398DCBC9ABF18164EF8824063BC33C21EB48441A64CED3E296028AC2ADBBDD9",
+      "complete": true,
+      "displayed_paragraphs": 1804,
+      "displayed_characters": 100032,
+      "missing_or_partial_ids": [],
+      "fixed_window_truncations": [],
+      "producer_task_id": "01a0feb0-b2cd-72a2-bdfe-f69135e0d6b7",
+      "requested_model": "gpt-6-luna",
+      "requested_effort": "max",
+      "server_model_independently_verified": false
+    }
+  },
+  "sequence_and_context": {
+    "blind_phase_preceded_candidate_access": true,
+    "same_long_lived_checker_context": true,
+    "prior_batch_context": [
+      "B001",
+      "B002",
+      "B003",
+      "B005",
+      "B007",
+      "B009",
+      "B011",
+      "B013",
+      "B014-C09 supplement",
+      "B015",
+      "B017 additions",
+      "B018"
+    ],
+    "b018_feedback_relevant_to_method": "Earlier adjacent-context corrections in B018 reinforced checking speaker/co-reference locally; no B018 candidate or adjudication was used as evidence for B023.",
+    "b017_additions_context": {
+      "report_sha256": "7640A04E0C703660AF6BB45C24C907C140BB12C5D83B7ADE6612565B4DA4080E",
+      "record_sha256": "396F12F82BA29EB2934EECEDD3D1914AE3224B8D1ACA82EA6B61371EFB9351E5",
+      "public_display_self_audit_sha256": "3A599D67F6DCD43162CE458B80F76C33B000BAF4F012A1FE50DC52A0CFE883FB",
+      "same_checker": true,
+      "not_independent_executor_verification": true,
+      "counted_in_b023_extra_reads": false
+    }
+  },
+  "inputs": [
+    {
+      "path": "docs/research/translation-preparation/tp3-b023-production.md",
+      "sha256": "1ADDD132E4F5F5F2D1410FFF477B8AD5735E02BD2895671A9885AC9F85E07484",
+      "role": "locked candidate report"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b023-production.json",
+      "sha256": "0B22B3527479A3510E296E5355325FA03CC89CCE378B3A5BAD51EB1A48BA40EA",
+      "role": "locked candidate metadata"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b023-cli-ingestion.json",
+      "sha256": "11DE82E38A92B683D04595C491280C36184E68C81E94276EA602BA5535D9D914",
+      "role": "byte-preserving job intake and input map"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-b023-blind.md",
+      "sha256": "644092AE35C648FEDF40FA58905104B49ECA41193223B7A588968D05CA78F891",
+      "role": "frozen source-first observations"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b023-blind.json",
+      "sha256": "68E7464ECC015FD7BC62AEA9C77ACFAAC3537438175AD16467B0933073D2B3FF",
+      "role": "frozen blind-stage metadata"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b023-initial-coverage-audit.json",
+      "sha256": "C398DCBC9ABF18164EF8824063BC33C21EB48441A64CED3E296028AC2ADBBDD9",
+      "role": "mechanical public display audit"
+    },
+    {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "role": "fixed scope"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "role": "Chinese source snapshot"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "role": "read-only source registry"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "role": "read-only source reader"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "role": "project instructions"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+      "role": "TP3 reading instructions"
+    },
+    {
+      "path": "docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+      "role": "TP3 criteria"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "role": "normal resource entrypoints"
+    }
+  ],
+  "execution_adjustment_history": {
+    "version_at_production_run_sha256": "C8C4ACF531D4CFD3347A9DC5663D2CAE55C3FBDA308522E89455B9DC7E784635",
+    "intermediate_user_authorized_append_sha256": "DA1790CEDCC0E352D3E7FAFBCB988EFAF6696E6EBCFF5246B28224907F59B54D",
+    "current_sha256_checked": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4",
+    "parent_confirmation": "Current 10F2 is an authorized user upgrade/offline-entry validation; source and locked production output are unchanged."
+  },
+  "blind_reads": [
+    {
+      "source": "SU-000705",
+      "paragraphs": 65,
+      "characters": 3183,
+      "first": "SU-000705-P0001",
+      "last": "SU-000705-P0065",
+      "complete": true,
+      "recovery_calls": 0
+    },
+    {
+      "source": "SU-000720",
+      "paragraphs": 57,
+      "characters": 3233,
+      "first": "SU-000720-P0001",
+      "last": "SU-000720-P0057",
+      "complete": true,
+      "recovery_calls": 0
+    },
+    {
+      "source": "SU-000736",
+      "paragraphs": 50,
+      "characters": 3227,
+      "first": "SU-000736-P0001",
+      "last": "SU-000736-P0050",
+      "complete": true,
+      "recovery_calls": 0
+    }
+  ],
+  "additional_source_reads": {
+    "extra_reference_budget": 24,
+    "budget_is_reference_not_hard_cap": true,
+    "calls": [
+      {
+        "kind": "window",
+        "sources": [
+          706,
+          706
+        ],
+        "paragraphs": 70,
+        "characters": 3179,
+        "first": "SU-000706-P0001",
+        "last": "SU-000706-P0070",
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "kind": "window",
+        "sources": [
+          707,
+          708
+        ],
+        "paragraphs": 127,
+        "characters": 6447,
+        "first": "SU-000707-P0001",
+        "last": "SU-000708-P0062",
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "kind": "window",
+        "sources": [
+          709,
+          710
+        ],
+        "paragraphs": 108,
+        "characters": 5397,
+        "first": "SU-000709-P0001",
+        "last": "SU-000710-P0063",
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "kind": "window",
+        "sources": [
+          711,
+          711
+        ],
+        "paragraphs": 56,
+        "characters": 3198,
+        "first": "SU-000711-P0001",
+        "last": "SU-000711-P0056",
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "kind": "window",
+        "sources": [
+          715,
+          715
+        ],
+        "paragraphs": 59,
+        "characters": 3272,
+        "first": "SU-000715-P0001",
+        "last": "SU-000715-P0059",
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "kind": "window",
+        "sources": [
+          716,
+          716
+        ],
+        "paragraphs": 53,
+        "characters": 3151,
+        "first": "SU-000716-P0001",
+        "last": "SU-000716-P0053",
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "kind": "window",
+        "sources": [
+          717,
+          717
+        ],
+        "paragraphs": 57,
+        "characters": 3171,
+        "first": "SU-000717-P0001",
+        "last": "SU-000717-P0057",
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "kind": "window",
+        "sources": [
+          723,
+          724
+        ],
+        "paragraphs": 112,
+        "characters": 6439,
+        "first": "SU-000723-P0001",
+        "last": "SU-000724-P0058",
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "kind": "window",
+        "sources": [
+          732,
+          732
+        ],
+        "paragraphs": 35,
+        "characters": 2102,
+        "first": "SU-000732-P0001",
+        "last": "SU-000732-P0035",
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "kind": "window",
+        "sources": [
+          734,
+          735
+        ],
+        "paragraphs": 108,
+        "characters": 5548,
+        "first": "SU-000734-P0001",
+        "last": "SU-000735-P0067",
+        "complete": true,
+        "truncated": false
+      }
+    ],
+    "targeted_paragraph_reads": {
+      "source": "SU-000736",
+      "paragraph_ids": [
+        "P0007",
+        "P0008",
+        "P0009",
+        "P0010",
+        "P0011",
+        "P0012",
+        "P0013",
+        "P0014",
+        "P0015",
+        "P0016",
+        "P0028"
+      ],
+      "count": 11,
+      "characters_total": null,
+      "characters_note": "Not reconstructed from preserved public output; no estimate asserted.",
+      "reported_complete": true
+    },
+    "query_calls": [
+      {
+        "query": "紫门",
+        "hits": 0,
+        "display_complete": true,
+        "use": "short-form check only; full-source evidence governs the candidate"
+      },
+      {
+        "query": "朝生夕死",
+        "hits": 12,
+        "display_complete": true,
+        "use": "phrase recurrences checked against the two local lines"
+      },
+      {
+        "query": "道魇",
+        "hits": 6,
+        "display_complete": true,
+        "use": "local term and later simile/proximity anchors"
+      },
+      {
+        "query": "张海新",
+        "hits": 1,
+        "display_complete": true,
+        "use": "local spelling variant"
+      },
+      {
+        "query": "王兄知道",
+        "hits": 1,
+        "display_complete": true,
+        "use": "exact local address shift"
+      },
+      {
+        "query": "昆极鞭",
+        "hits": 150,
+        "display_complete": false,
+        "tool_output_clipped": true,
+        "use": "not used for absence or unshown history claims"
+      },
+      {
+        "query": "因果之鞭",
+        "hits": 15,
+        "display_complete": true,
+        "use": "later local name/context anchors"
+      }
+    ],
+    "totals": {
+      "window_calls": 10,
+      "window_paragraphs": 785,
+      "window_characters": 41904,
+      "targeted_paragraph_calls": 11,
+      "query_calls": 7,
+      "extra_reference_calls": 28,
+      "recovery_calls": 0,
+      "over_reference_note": "The reference count was exceeded to resolve candidate-specific source, voice, conditions, and cross-source claims. Truncated query output was not used as evidence."
+    }
+  },
+  "candidate_dispositions": [
+    {
+      "id": "B023-C01",
+      "disposition": "retain_narrow",
+      "finding": "Separate Wang Lin's conjecture from rose absorption and the vague sword figure; no identity link confirmed.",
+      "anchors": [
+        "SU-000705-P0060",
+        "SU-000705-P0065",
+        "SU-000706-P0001",
+        "SU-000706-P0013"
+      ]
+    },
+    {
+      "id": "B023-C02",
+      "disposition": "retain_correct_agency",
+      "finding": "The exterior hand/arm performs the crushing and is bound by thunder; Wang Lin approaches conditionally and plans retreat. Gate intention/destination remain unknown.",
+      "anchors": [
+        "SU-000707-P0002",
+        "SU-000707-P0011",
+        "SU-000707-P0017",
+        "SU-000708-P0052",
+        "SU-000708-P0058",
+        "SU-000710-P0006"
+      ]
+    },
+    {
+      "id": "B023-C03",
+      "disposition": "retain",
+      "finding": "The pair is repeated with 足尔/憾尔 omitted in the later occurrence; keep exact wording and difference, defer source study.",
+      "anchors": [
+        "SU-000709-P0018",
+        "SU-000709-P0019",
+        "SU-000710-P0019",
+        "SU-000710-P0020"
+      ]
+    },
+    {
+      "id": "B023-C04",
+      "disposition": "retain",
+      "finding": "Shengu Hu's identification, narrator's legend framing, and later 仿若/接近 wording remain separate; not confirmed as Wang Lin's named art.",
+      "anchors": [
+        "SU-000711-P0004",
+        "SU-000711-P0009",
+        "SU-000843-P0041",
+        "SU-001304-P0018"
+      ]
+    },
+    {
+      "id": "B023-C05",
+      "disposition": "retain",
+      "finding": "Separate Wang Lin's explanation, narrator's confirmation, deliberate display, and Shengu Hu's 本源 realization.",
+      "anchors": [
+        "SU-000715-P0012",
+        "SU-000715-P0018",
+        "SU-000715-P0019",
+        "SU-000715-P0023",
+        "SU-000715-P0025",
+        "SU-000715-P0027"
+      ]
+    },
+    {
+      "id": "B023-C06",
+      "disposition": "retain",
+      "finding": "Seven-day qualification is the elder's test and judgment, not narrator-certified fate; shortcut does not disqualify Wang Lin.",
+      "anchors": [
+        "SU-000723-P0051",
+        "SU-000724-P0048",
+        "SU-000732-P0008"
+      ]
+    },
+    {
+      "id": "B023-C07",
+      "disposition": "retain_correct_confidence",
+      "finding": "Same local referent is clear; whether 张海新 is an error or deliberate variant remains unresolved. Preserve source forms.",
+      "anchors": [
+        "SU-000716-P0019",
+        "SU-000716-P0021",
+        "SU-000716-P0025"
+      ]
+    },
+    {
+      "id": "B023-C08",
+      "disposition": "retain",
+      "finding": "许兄 and 王兄知道 occur within the same exchange; preserve the switch without deciding intent.",
+      "anchors": [
+        "SU-000734-P0026",
+        "SU-000734-P0029",
+        "SU-000734-P0031",
+        "SU-000734-P0040",
+        "SU-000735-P0011"
+      ]
+    },
+    {
+      "id": "B023-C09",
+      "disposition": "retain_add_context_anchor",
+      "finding": "Keep the vision/hearing hedge and unknown speaker; add the handprint-trigger context before the quoted lines.",
+      "anchors": [
+        "SU-000735-P0054",
+        "SU-000735-P0060",
+        "SU-000735-P0061",
+        "SU-000735-P0062",
+        "SU-000735-P0067"
+      ]
+    },
+    {
+      "id": "B023-C10",
+      "disposition": "retain_narrow",
+      "finding": "Separate handprint directive, Wang Lin's inference/questions, and Li Yuan's account; no complete mechanism or lineage history required.",
+      "anchors": [
+        "SU-000736-P0007",
+        "SU-000736-P0014",
+        "SU-000736-P0016",
+        "SU-000736-P0028"
+      ]
+    },
+    {
+      "id": "B023-C11",
+      "disposition": "retain_correct_subclaim",
+      "finding": "Later name continuity is useful; P0033 says power increases, not that physical form disappears into void. Retract that subclaim.",
+      "anchors": [
+        "SU-000717-P0011",
+        "SU-000717-P0024",
+        "SU-000717-P0033",
+        "SU-000717-P0044",
+        "SU-000726-P0050",
+        "SU-000729-P0041",
+        "SU-000738-P0044"
+      ]
+    }
+  ],
+  "unselected_review": {
+    "sources_previously_read": [
+      "SU-000705",
+      "SU-000720",
+      "SU-000736"
+    ],
+    "finding": "Ordinary local exposition, attributed claims, and scene actions remain readable from local context; no additional persistent reminder beyond C01-C11 was warranted. This is a review of the three sampled sources, not a claim that every unselected passage in all 32 sources was independently reassessed.",
+    "new_proposal": false
+  },
+  "preservation_and_scope": {
+    "production_and_blind_artifacts_modified": false,
+    "english_translation_or_external_edition_used": false,
+    "formal_acceptance": false,
+    "new_proposal": false,
+    "full_character_or_artifact_history_pursued": false,
+    "unresolved_questions": [
+      "C02: hand and gate intentions and destination remain unknown.",
+      "C04: term origin and full referent identification remain outside scope.",
+      "C07: error versus deliberate spelling variant remains unresolved.",
+      "C08: reason for local address switch remains unresolved.",
+      "C09: vision voice and historical status remain unconfirmed.",
+      "C10: full slave-mark mechanism and causal chain remain incomplete.",
+      "C11: the correction to P0033 does not establish an exhaustive artifact history."
+    ]
+  },
+  "output": {
+    "report_path": "docs/research/translation-preparation/tp3-b023-check.md",
+    "report_sha256": "B34A9EFF38374D73008B46188B81B70179F9BA097F2CD4E7A370C379C2DD0818",
+    "metadata_path": "build/translation-preparation/tp3-v3/b023-check.json"
+  },
+  "anchor_audit": {
+    "method": "Read-only exact paragraph_id existence queries against the pinned source registry; limited to IDs in this report only.",
+    "distinct_anchor_ids": 23,
+    "missing": [],
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+    "reading_judgment_substitute": false
+  }
+}

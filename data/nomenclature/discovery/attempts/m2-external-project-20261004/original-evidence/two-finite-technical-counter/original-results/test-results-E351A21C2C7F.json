@@ -1,0 +1,315 @@
+{
+  "command": "python -B review_tests.py",
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "producer_harness_sha256": "A21BC7E3F4E0E391BC49B1461B2A9889E7299FE949864B6A9B5FBCE7EDA5CDA5",
+  "candidate_sha256": "C2C86849067CFED1A9C21BB8BBF0678FB78200FBC1D04185D7C76791FCAAE0E1",
+  "results": {
+    "locked_P_tests": {
+      "run": 14,
+      "failures": 0,
+      "errors": 0,
+      "successful": true
+    },
+    "independent_C_tests": {
+      "run": 18,
+      "failures": 0,
+      "errors": 0,
+      "successful": true
+    }
+  },
+  "actual_candidate_validator_calls": {
+    "validate_nomenclature": 33,
+    "validate_m2_external_screening": 30,
+    "_validate_m2_external_inherited_chain": 26,
+    "validate_m2_nomenclature_snapshot": 4,
+    "validate_m2_external_project_artifacts": 4
+  },
+  "actual_called_module_hashes": {
+    "candidate-module-ga6vvfe7\\scripts\\novel_pipeline.py": "C2C86849067CFED1A9C21BB8BBF0678FB78200FBC1D04185D7C76791FCAAE0E1",
+    "candidate-module-52s0byfn\\scripts\\novel_pipeline.py": "C2C86849067CFED1A9C21BB8BBF0678FB78200FBC1D04185D7C76791FCAAE0E1"
+  },
+  "reports": [
+    {
+      "test": "test_adjudicator_predecessor_hash_is_required",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2-SCREEN-001: adjudication does not lock the inherited counter-review output",
+        "M2 v2 selected research dossiers must cover each non-inherited required item; missing=['NOM-000001'], extra=[]",
+        "data/nomenclature/chinese-origins.tsv:2: supported claim requires evidence_receipt_id",
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "test": "test_blank_claim_locator_still_blocks_complete_result",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 1,
+      "errors": [
+        "data/nomenclature/chinese-origins.tsv:2: supported claim requires locator"
+      ]
+    },
+    {
+      "test": "test_counter_predecessor_hash_is_required",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2-SCREEN-001: counter-review does not lock the inherited producer output",
+        "M2 v2 selected research dossiers must cover each non-inherited required item; missing=['NOM-000001'], extra=[]",
+        "data/nomenclature/chinese-origins.tsv:2: supported claim requires evidence_receipt_id",
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "test": "test_excluded_platform_still_fails_after_synthetic_chain_passes",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 1,
+      "errors": [
+        "ZHOR-000001: excluded novel translation/platform source"
+      ]
+    },
+    {
+      "test": "test_incomplete_pool_does_not_publish_inherited_membership",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2 screening missing inputs: ['TP-001']",
+        "M2 v2 selected research dossiers must cover each non-inherited required item; missing=['NOM-000001'], extra=[]",
+        "data/nomenclature/chinese-origins.tsv:2: supported claim requires evidence_receipt_id",
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "test": "test_local_source_kind_cannot_hide_under_qualified_tier",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 1,
+      "errors": [
+        "data/research/sources.tsv:2: tier/source_kind/authority_level combination is invalid"
+      ]
+    },
+    {
+      "test": "test_missing_original_output_bytes_cannot_inherit",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2 evidence missing or drifted: data/nomenclature/discovery/inherited.counter-review.md",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "test": "test_non_external_route_equal_to_baseline_for_both_lineages",
+      "label": "frozen-baseline",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2-N1-TEST: producer dossier subject_sha256 does not match the governed payload",
+        "data/nomenclature/chinese-origins.tsv:2: task receipt stage or scope does not match",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier",
+        "nomenclature manifest freezes N0 inventory before whole-corpus scope coverage is complete"
+      ]
+    },
+    {
+      "test": "test_non_external_route_equal_to_baseline_for_both_lineages",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2-N1-TEST: producer dossier subject_sha256 does not match the governed payload",
+        "data/nomenclature/chinese-origins.tsv:2: task receipt stage or scope does not match",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier",
+        "nomenclature manifest freezes N0 inventory before whole-corpus scope coverage is complete"
+      ]
+    },
+    {
+      "test": "test_non_external_route_equal_to_baseline_for_both_lineages",
+      "label": "frozen-baseline",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 1,
+      "errors": [
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier",
+        "nomenclature manifest freezes N0 inventory before whole-corpus scope coverage is complete"
+      ]
+    },
+    {
+      "test": "test_non_external_route_equal_to_baseline_for_both_lineages",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 1,
+      "errors": [
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier",
+        "nomenclature manifest freezes N0 inventory before whole-corpus scope coverage is complete"
+      ]
+    },
+    {
+      "test": "test_project_still_requires_every_positive_group",
+      "label": "candidate",
+      "valid": true,
+      "chinese_research_complete": true,
+      "supported_upstream_origin_claims": 1,
+      "errors": []
+    },
+    {
+      "test": "test_qualified_non_uncertain_inheritance_equal_to_baseline",
+      "label": "frozen-baseline",
+      "valid": true,
+      "chinese_research_complete": true,
+      "supported_upstream_origin_claims": 1,
+      "errors": []
+    },
+    {
+      "test": "test_qualified_non_uncertain_inheritance_equal_to_baseline",
+      "label": "candidate",
+      "valid": true,
+      "chinese_research_complete": true,
+      "supported_upstream_origin_claims": 1,
+      "errors": []
+    },
+    {
+      "test": "test_real_full_validator_before_after",
+      "label": "frozen-baseline",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "test": "test_real_full_validator_before_after",
+      "label": "candidate",
+      "valid": true,
+      "chinese_research_complete": true,
+      "supported_upstream_origin_claims": 1,
+      "errors": []
+    },
+    {
+      "test": "test_reviewed_scope_hash_is_required",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2-SCREEN-001/NOM-000001: reviewed scope text hash has drifted",
+        "M2 v2 selected research dossiers must cover each non-inherited required item; missing=['NOM-000001'], extra=[]",
+        "data/nomenclature/chinese-origins.tsv:2: supported claim requires evidence_receipt_id",
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "test": "test_selected_extra_claim_requires_exact_member_claims",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2-SCREEN-001/NOM-000001: inherited claim membership differs from required claims",
+        "M2 v2 selected research dossiers must cover each non-inherited required item; missing=['NOM-000001'], extra=[]",
+        "data/nomenclature/chinese-origins.tsv:2: supported claim requires evidence_receipt_id",
+        "data/nomenclature/chinese-origins.tsv:3: supported claim requires evidence_receipt_id",
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "ZHOR-000002: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "test": "test_source_metadata_drift_still_blocks",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2-SCREEN-001/NOM-000001: inherited claim/source/limit projection has drifted",
+        "M2 v2 selected research dossiers must cover each non-inherited required item; missing=['NOM-000001'], extra=[]",
+        "data/nomenclature/chinese-origins.tsv:2: supported claim requires evidence_receipt_id",
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "test": "test_underqualified_authority_cannot_use_valid_tier_as_escape",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "data/research/sources.tsv:2: tier/source_kind/authority_level combination is invalid",
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "test": "test_unselected_uncertain_sibling_does_not_inherit_item_permission",
+      "label": "candidate",
+      "valid": true,
+      "chinese_research_complete": true,
+      "supported_upstream_origin_claims": 1,
+      "errors": []
+    },
+    {
+      "test": "test_unsupported_claim_cannot_inherit",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2-SCREEN-001: required cultural evidence is absent or not attached",
+        "data/nomenclature/chinese-origins.tsv:2: invalid status 'uncertain'",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    },
+    {
+      "test": "test_wrong_source_membership_fails_even_with_current_projection",
+      "label": "candidate",
+      "valid": false,
+      "chinese_research_complete": false,
+      "supported_upstream_origin_claims": 0,
+      "errors": [
+        "M2-SCREEN-001/NOM-000001: inherited source membership differs from current claims",
+        "M2 v2 selected research dossiers must cover each non-inherited required item; missing=['NOM-000001'], extra=[]",
+        "data/nomenclature/chinese-origins.tsv:2: supported claim requires evidence_receipt_id",
+        "ZHOR-000001: required external evidence is not a qualified Chinese cultural source",
+        "M2 v2 required external research lacks current independent N1 evidence",
+        "nomenclature manifest declares Chinese research complete but one or more items lack structural prerequisites or an accepted M2 Codex dossier"
+      ]
+    }
+  ],
+  "frozen_inputs_unchanged": {
+    "scripts\\novel_pipeline.py": "31DF739E561D6E9020823F5BB3420B4BC43AA6475F787B2FB797CB5015480294",
+    "scripts\\m2_recovery_successor.py": "FF7A7BA093B6A19129E753EE58FC23574F4F60D924242CB111146CDB9E08DC81",
+    "build\\cli-construction\\resume-m2-lineage-qualification-20261004-i\\job-01\\handoff.md": "7F3F219274674FE57589AE84E7A78DF8C7BB37E7AFE0AFD6ADECE4277004805A",
+    "build\\cli-construction\\resume-m2-lineage-qualification-20261004-i\\job-01\\lineage-uncertain-qualified-inheritance.patch": "4CE74F26FF4BB9B1809D19DB3393426C59A91DDCEA77DB06FBB967A98F97D828",
+    "build\\cli-construction\\resume-m2-lineage-qualification-20261004-i\\job-01\\test_lineage_qualification_candidate.py": "A21BC7E3F4E0E391BC49B1461B2A9889E7299FE949864B6A9B5FBCE7EDA5CDA5"
+  }
+}

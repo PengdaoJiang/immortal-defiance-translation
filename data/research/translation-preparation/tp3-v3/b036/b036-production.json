@@ -1,0 +1,407 @@
+{
+  "batch_id": "B036",
+  "task_id": "01a0ff2f-914e-7c70-90f1-8f1ef131645e",
+  "task_id_identity": {
+    "source_path": "./build/translation-preparation/tp3-cli-b035-b036-20261003/job-02/stdout.jsonl",
+    "event": "first thread.started event in this job's host-maintained stdout.jsonl",
+    "event_id": null,
+    "note": "Used only this event for identity; did not use owner or inherited environment IDs."
+  },
+  "requested_model": "Luna",
+  "requested_effort": "max",
+  "request_source": "user instruction",
+  "model_verification_limit": "Request metadata only; not independently verified as server-side model or effort.",
+  "started_at": "2026-10-03T00:36:25Z",
+  "completed_at": "2026-10-03T01:03:16Z",
+  "inputs": [
+    {
+      "role": "project instructions",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "role": "TP3 reading instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "TP3 criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "normal resource entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "CLI execution adjustment",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "fixed scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "body snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "read-only source reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  ],
+  "scope": {
+    "scope_path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_unit_start": 1121,
+    "source_unit_end": 1152,
+    "source_count": 32,
+    "paragraph_count": 1739,
+    "body_characters": 103281,
+    "first_paragraph_id": "SU-001121-P0001",
+    "last_paragraph_id": "SU-001152-P0065",
+    "body_snapshot_path": "[historical staging]/data/source/zh-critical.snapshot.txt",
+    "body_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+  },
+  "reader": {
+    "executable": "[historical staging]/nlp-py313/Scripts/python.exe",
+    "script_path": "./scripts/research/translation-preparation/source_read.py",
+    "script_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "window_command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window N N+1",
+    "full_window_calls": 16,
+    "all_assigned_windows_displayed_without_truncation": true,
+    "failed_shell_launches_before_any_source_output": [
+      "1125–1126",
+      "1135–1136"
+    ],
+    "recovery": "Both failed launches were rerun successfully; no source display gap remained.",
+    "did_not_run_prepare_or_write_database_or_cache": true
+  },
+  "coverage": {
+    "first_paragraph_id": "SU-001121-P0001",
+    "last_paragraph_id": "SU-001152-P0065",
+    "source_count": 32,
+    "paragraph_count": 1739,
+    "body_characters": 103281,
+    "displayed_gaps": [],
+    "windows": [
+      {
+        "start_source_unit": 1121,
+        "end_source_unit": 1122,
+        "source_units": 2,
+        "paragraph_count": 112,
+        "body_characters": 7242,
+        "first_paragraph_id": "SU-001121-P0001",
+        "last_paragraph_id": "SU-001122-P0068",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1123,
+        "end_source_unit": 1124,
+        "source_units": 2,
+        "paragraph_count": 102,
+        "body_characters": 6264,
+        "first_paragraph_id": "SU-001123-P0001",
+        "last_paragraph_id": "SU-001124-P0049",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1125,
+        "end_source_unit": 1126,
+        "source_units": 2,
+        "paragraph_count": 100,
+        "body_characters": 6307,
+        "first_paragraph_id": "SU-001125-P0001",
+        "last_paragraph_id": "SU-001126-P0056",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1127,
+        "end_source_unit": 1128,
+        "source_units": 2,
+        "paragraph_count": 110,
+        "body_characters": 6362,
+        "first_paragraph_id": "SU-001127-P0001",
+        "last_paragraph_id": "SU-001128-P0051",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1129,
+        "end_source_unit": 1130,
+        "source_units": 2,
+        "paragraph_count": 112,
+        "body_characters": 6398,
+        "first_paragraph_id": "SU-001129-P0001",
+        "last_paragraph_id": "SU-001130-P0058",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1131,
+        "end_source_unit": 1132,
+        "source_units": 2,
+        "paragraph_count": 103,
+        "body_characters": 6348,
+        "first_paragraph_id": "SU-001131-P0001",
+        "last_paragraph_id": "SU-001132-P0051",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1133,
+        "end_source_unit": 1134,
+        "source_units": 2,
+        "paragraph_count": 99,
+        "body_characters": 6365,
+        "first_paragraph_id": "SU-001133-P0001",
+        "last_paragraph_id": "SU-001134-P0049",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1135,
+        "end_source_unit": 1136,
+        "source_units": 2,
+        "paragraph_count": 110,
+        "body_characters": 6402,
+        "first_paragraph_id": "SU-001135-P0001",
+        "last_paragraph_id": "SU-001136-P0054",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1137,
+        "end_source_unit": 1138,
+        "source_units": 2,
+        "paragraph_count": 105,
+        "body_characters": 6370,
+        "first_paragraph_id": "SU-001137-P0001",
+        "last_paragraph_id": "SU-001138-P0049",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1139,
+        "end_source_unit": 1140,
+        "source_units": 2,
+        "paragraph_count": 106,
+        "body_characters": 6391,
+        "first_paragraph_id": "SU-001139-P0001",
+        "last_paragraph_id": "SU-001140-P0051",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1141,
+        "end_source_unit": 1142,
+        "source_units": 2,
+        "paragraph_count": 123,
+        "body_characters": 7408,
+        "first_paragraph_id": "SU-001141-P0001",
+        "last_paragraph_id": "SU-001142-P0072",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1143,
+        "end_source_unit": 1144,
+        "source_units": 2,
+        "paragraph_count": 113,
+        "body_characters": 6420,
+        "first_paragraph_id": "SU-001143-P0001",
+        "last_paragraph_id": "SU-001144-P0058",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1145,
+        "end_source_unit": 1146,
+        "source_units": 2,
+        "paragraph_count": 97,
+        "body_characters": 5383,
+        "first_paragraph_id": "SU-001145-P0001",
+        "last_paragraph_id": "SU-001146-P0057",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1147,
+        "end_source_unit": 1148,
+        "source_units": 2,
+        "paragraph_count": 101,
+        "body_characters": 6516,
+        "first_paragraph_id": "SU-001147-P0001",
+        "last_paragraph_id": "SU-001148-P0052",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1149,
+        "end_source_unit": 1150,
+        "source_units": 2,
+        "paragraph_count": 113,
+        "body_characters": 6507,
+        "first_paragraph_id": "SU-001149-P0001",
+        "last_paragraph_id": "SU-001150-P0057",
+        "displayed_complete": true,
+        "personally_read": true
+      },
+      {
+        "start_source_unit": 1151,
+        "end_source_unit": 1152,
+        "source_units": 2,
+        "paragraph_count": 133,
+        "body_characters": 6598,
+        "first_paragraph_id": "SU-001151-P0001",
+        "last_paragraph_id": "SU-001152-P0065",
+        "displayed_complete": true,
+        "personally_read": true
+      }
+    ]
+  },
+  "additional_chinese_checks": {
+    "successful_reader_calls": 21,
+    "query_invocations_including_retries": 12,
+    "query_results": [
+      {
+        "query": "定！",
+        "calls": 2,
+        "hits": 119,
+        "status": "first display truncated by about 84 tokens; repeated query fully displayed and read; broad substring also has unrelated matches"
+      },
+      {
+        "query": "什么是天",
+        "calls": 1,
+        "hits": 8,
+        "status": "complete display read; includes SU-001153-P0021 outside fixed range and SU-001100-P0032"
+      },
+      {
+        "query": "择灵大法",
+        "calls": 1,
+        "hits": 1,
+        "status": "complete display read"
+      },
+      {
+        "query": "泽灵大法",
+        "calls": 1,
+        "hits": 4,
+        "status": "complete display read"
+      },
+      {
+        "query": "曾牛",
+        "calls": 1,
+        "hits": 289,
+        "status": "display truncated at output cap by about 20,691 tokens; candidate-relevant earlier paragraphs separately restored"
+      },
+      {
+        "query": "吕子浩",
+        "calls": 1,
+        "hits": 48,
+        "status": "complete display read"
+      },
+      {
+        "query": "兽骨丹方",
+        "calls": 1,
+        "hits": 9,
+        "status": "complete display read; includes SU-001183-P0037 speculative question"
+      },
+      {
+        "query": "司马令牌",
+        "calls": 1,
+        "hits": 1,
+        "status": "complete display read"
+      },
+      {
+        "query": "第一颗古神之星",
+        "calls": 1,
+        "hits": 3,
+        "status": "complete display read"
+      },
+      {
+        "query": "古神星点",
+        "calls": 2,
+        "hits": 136,
+        "status": "first display truncated at 5,000-token setting; repeated with larger budget and all results displayed/read"
+      }
+    ],
+    "paragraph_invocations": 9,
+    "paragraph_reads": [
+      {
+        "paragraph_id": "SU-000290-P0038",
+        "purpose": "restore relevant earlier 曾牛 use",
+        "complete": true
+      },
+      {
+        "paragraph_id": "SU-000311-P0049",
+        "purpose": "restore relevant same-name person reference",
+        "complete": true
+      },
+      {
+        "paragraph_id": "SU-000311-P0054",
+        "purpose": "restore relevant explicit name-confusion reference",
+        "complete": true
+      },
+      {
+        "paragraph_id": "SU-001127-P0059",
+        "purpose": "freeze reread of isolated 定！",
+        "complete": true
+      },
+      {
+        "paragraph_id": "SU-001128-P0001",
+        "purpose": "freeze reread of voice localization in 心神",
+        "complete": true
+      },
+      {
+        "paragraph_id": "SU-001139-P0027",
+        "purpose": "freeze reread distinguishing jade slip from the other object",
+        "complete": true
+      },
+      {
+        "paragraph_id": "SU-001147-P0016",
+        "purpose": "freeze reread of delayed jade-slip identity-token disclosure",
+        "complete": true
+      },
+      {
+        "paragraph_id": "SU-001150-P0057",
+        "purpose": "freeze reread of question-number clarification",
+        "complete": true
+      },
+      {
+        "paragraph_id": "SU-001152-P0061",
+        "purpose": "freeze reread of the repeated second question",
+        "complete": true
+      }
+    ],
+    "out_of_scope_query_hit_paragraphs_actually_read": [
+      "SU-001100-P0032",
+      "SU-001153-P0021",
+      "SU-001183-P0037"
+    ],
+    "out_of_scope_full_windows_read": [],
+    "truncation_note": "Query-output truncation is recorded above; no assigned source window was truncated. The 曾牛 broad query was not made exhaustive by the three targeted paragraph reads."
+  },
+  "ancillary_statistics_note": "The 16-window paragraph and character totals match the fixed scope. No material ancillary-stat discrepancy affecting coverage, conclusions, or identity/version was observed; no historical statistics were trued up.",
+  "candidate_count": 6,
+  "report_path": "./build/translation-preparation/tp3-cli-b035-b036-20261003/job-02/production.md",
+  "report_sha256": "3ED4F8298C361D037CB44DA69A8F249C42D094029B8AD007207BDCB9BC6AF303",
+  "unresolved": [
+    "首个“定！”的发声者及其机制未明；原文定位于“其心神之内”。",
+    "三处掌势存在动作呼应，但同一神通关系未明说。",
+    "“第一颗古神之星”及“我为你留着”的具体所指和承诺内容未决。",
+    "“择灵大法”“泽灵大法”“择灵神通”的原字差异未裁定。",
+    "兽骨与玉简的后续流转只见推测，未重建物史。",
+    "“伤人者，人恒伤之！”的书外出处未查定。",
+    "“曾牛”广检索输出截断，只恢复候选相关旧文段，不声称全书穷尽。",
+    "SU-001153-P0021仅作为检索命中单段阅读，未读其完整源窗口。"
+  ],
+  "completion_status": "Frozen initial candidate screen; no approval/formal acceptance; no independent self-review claimed."
+}

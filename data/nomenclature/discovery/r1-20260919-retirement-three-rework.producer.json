@@ -1,0 +1,1765 @@
+{
+  "schema_version": 1,
+  "artifact_type": "r1-three-retirement-rework-producer-proposal",
+  "producer_task_id": "/root/r1_v06_rework_producer",
+  "context_policy": "full-context",
+  "context_statement": "同一真实任务此前完成V06返工并有其历史上下文。本次为新限定范围的producer，读取root的退出反审后独立核读当前中文；不声称隔离、盲审或反审自己的新稿。",
+  "created_at": "2026-09-19",
+  "review_state": "ready-for-independent-counter-review",
+  "input_manifest_sha256": "F97142639EBD7C21675822401CA0B9C9DDF638361448DCAF92B726D7A758B2CA",
+  "subject_sha256": "A1D3297046AB40564AA86A692F2A8072CE8E8F6368C8C3EA9D2160C49607956D",
+  "subject_definition": "canonical payload only; input_manifest separately hashed; revised_record_sha256 fields hash their corresponding revised_record objects only",
+  "input_manifest": {
+    "file_locks": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 4198,
+        "sha256": "1C8D9751F271246599209BAAAA296D7B91587C703DC548882500949A85947DA4"
+      },
+      {
+        "path": "docs/editorial/codex-governance.md",
+        "bytes": 8907,
+        "sha256": "6C95D5EFD5368E1D7A50548F227FA3E40F84B26B9975CACFACD7565CB44D9242"
+      },
+      {
+        "path": "docs/workflow/route-revision-20260919.md",
+        "bytes": 10960,
+        "sha256": "3F74A9FA42EA9517182B0B7467465B0404CBCF0E9C08AA5A73F1F07C732139F5"
+      },
+      {
+        "path": "data/nomenclature/schema.md",
+        "bytes": 21960,
+        "sha256": "3986359D71B47A58E52297E5F009717E61EA768500C394F596AB7B24280C0AC6"
+      },
+      {
+        "path": "data/governance/schema.md",
+        "bytes": 6927,
+        "sha256": "B4ACD1D60C2894F486653622486276CF27E973E7D3BE1BCF7FC5BF57E4F82440"
+      },
+      {
+        "path": "data/nomenclature/discovery/r1-20260919-retirements.counter-review.md",
+        "bytes": 10945,
+        "sha256": "5FAF0372EF0631E75351303FB1F486B6468C1333C0FAB6877DB83C3309100554"
+      },
+      {
+        "path": "data/nomenclature/discovery/m2-final-producer-retirement-literary-ledger.jsonl",
+        "bytes": 17750,
+        "sha256": "69052F0C9793D992B0659C122CE825895B8AD613CDAD67D9F33832D46E3C9293"
+      },
+      {
+        "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+        "bytes": 3891292,
+        "sha256": "E64BF1F2423844B1D038F3DC4167D4D2675EEDB7DC5A0E44C4478BA118DF1E98"
+      },
+      {
+        "path": "仙逆.txt",
+        "bytes": 20375366,
+        "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+      },
+      {
+        "path": "data/editorial/patches.json",
+        "bytes": 142020,
+        "sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+      },
+      {
+        "path": "build/zh-critical.txt",
+        "bytes": 20375175,
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+      },
+      {
+        "path": "build/manifests/paragraphs.jsonl",
+        "bytes": 80834594,
+        "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+      },
+      {
+        "path": "build/manifests/source-units.jsonl",
+        "bytes": 1370066,
+        "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "bytes": 2261200,
+        "sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "bytes": 126633,
+        "sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "bytes": 5308184,
+        "sha256": "A90018740A2E475041C18C6D2AC60E1844398900F3E587443DF4CF5829EA9000"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "bytes": 3301806,
+        "sha256": "C06343A60DA85CFDA157609ACC7686E20DC2B053C752407D5ABE83235F4C3BAC"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0012.m2-repair-20260828.producer.json",
+        "bytes": 29999,
+        "sha256": "CF7D82778E76B54620B25277433BCA2D68965874E83B5EE8BEFBB96AC91C0A12"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0039.m2-repair-20260828.producer.json",
+        "bytes": 32339,
+        "sha256": "5F462FCF81DB0554E7B45217E9DC110C804B6462004F4BA74F077F44B5479CFD"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0054.m2-repair-20260828.producer.json",
+        "bytes": 34929,
+        "sha256": "666B554C454AB0C369D0CEAB4045FAA4C1D3F0CB9347706EF30F656AAEA2C317"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0059.m2-repair-20260826.producer.json",
+        "bytes": 52006,
+        "sha256": "8E4D023B63AEEBACFE62EC280C0A17932FF2318294E261661F2343A221DC3F59"
+      },
+      {
+        "path": "scripts/novel_pipeline.py",
+        "bytes": 734961,
+        "sha256": "E8DB58A7A6A036D714A3B295635593287D2155FDF92CC0D7536E487811520DFB"
+      }
+    ],
+    "original_retirement_record_locks": [
+      {
+        "item_id": "NOM-000227",
+        "record_sha256": "CD70039252B05537CC31BFB32423237A252CC38BF31689B684C49735E692A756"
+      },
+      {
+        "item_id": "NOM-000746",
+        "record_sha256": "8C41D2D046FDC4C24A1FA27C9E35DCD57087DA37214F502279EAEFE1DD757145"
+      },
+      {
+        "item_id": "NOM-001169",
+        "record_sha256": "4866142C17EF96486E7934BD2E652514A4E9DDE5F5AE05480DD2414DC8808965"
+      },
+      {
+        "item_id": "NOM-001240",
+        "record_sha256": "A874D1AC55C711A37D811CB7C2D42B322004C734DFD8B39A3E0B7D56D1561881"
+      }
+    ],
+    "original_n1_record_locks": [
+      {
+        "item_id": "NOM-000231",
+        "record_sha256": "DC67D5D2462A77619534E9086D91FA59DB03466F8CFD57EEF48966935BD97238"
+      },
+      {
+        "item_id": "NOM-000232",
+        "record_sha256": "7F0FD6281CDBFA5C41FE55028A55E538D01FDD2556CD9AF3280102D196D2D415"
+      },
+      {
+        "item_id": "NOM-000233",
+        "record_sha256": "C0154D22615D3656198A778EB5D0B453BA47692F1F17F09ACF1CC166DD65C043"
+      },
+      {
+        "item_id": "NOM-000781",
+        "record_sha256": "670CE89EFD227E8AE78FE07C1C309429A7AF66B44641642E5F8C1F0B38727C1A"
+      },
+      {
+        "item_id": "NOM-001062",
+        "record_sha256": "269A7F35E9A647DE25EC6C7D53A88D40C2C540769E5F2B387BC7F836398577A5"
+      }
+    ],
+    "original_n1_package_record_locks": [
+      {
+        "path": "data/nomenclature/batches/M2-N1-0012.m2-repair-20260828.producer.json",
+        "item_id": "NOM-000231",
+        "record_sha256": "C3C7398FD08E0B3D53AF156141D23BBCB904D6619E0D70FD4AA90D5427550DF7",
+        "item_subject_sha256": "413634BE4E258B5AC63159B838F11B0D4972084412CE13F3960443AF9430EC72"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0012.m2-repair-20260828.producer.json",
+        "item_id": "NOM-000232",
+        "record_sha256": "8E8EE2A35B5C76D94E61843157DE1A20D03892E83E6C99C273E5F2518E088F7E",
+        "item_subject_sha256": "BB99B7BCFB15E503EA353048F538E76759658CC5D42B9619C74ABE52EF6005E8"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0012.m2-repair-20260828.producer.json",
+        "item_id": "NOM-000233",
+        "record_sha256": "3713FDF4F045E1CADFE5705F93BC95CC914DAEC1EC70ABA0276C93FCA7503B61",
+        "item_subject_sha256": "829B3E929F85527CB7A2E9702444583E7B0BD333D226A4F2D3FB55B5802B83E8"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0039.m2-repair-20260828.producer.json",
+        "item_id": "NOM-000781",
+        "record_sha256": "E26421F4FBBC3D090C268F68987B90BA549AA95345A71B524B4679687A7AD923",
+        "item_subject_sha256": "E5DBD7E5AB6420AD2AB5BF975A03D73E34A56C27E8B02B6C842493D0A061823C"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0054.m2-repair-20260828.producer.json",
+        "item_id": "NOM-001062",
+        "record_sha256": "3C5EA5C5E461F3905D78E33B5295BF87BA012136AB721B6A525DCE0542A368FF",
+        "item_subject_sha256": "AB02B840B0262344BDDC4D61712FC49F49EF19201FFFECC1463C54C6EB977E1C"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0059.m2-repair-20260826.producer.json",
+        "item_id": "NOM-001169",
+        "record_sha256": "FED456BCC5D0B3DE0518C629A0EFA050F2D695C9A7C55A3667939BF29AF5BE84",
+        "item_subject_sha256": "D83B8DD0F58F7FC4D46F7D044BF99BD4D486D1D0E42C94863B5F9C4A790195BA"
+      }
+    ],
+    "candidate_selected_record_locks": [
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000227",
+        "record_count": 1,
+        "record_set_sha256": "519C722B82467EAC945781B982EAF7DF7FE121BAE58C6C28BC893E709B9E6E6A"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000231",
+        "record_count": 1,
+        "record_set_sha256": "42A5E7203B372AAFD45B2C13DD953DC3082A454DB0A372D6003C29EE93AE3C1F"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000232",
+        "record_count": 1,
+        "record_set_sha256": "6AA228F6D62C85703319D4459D1C06A6CE8F5F32EC7C02AA59F5FCC093B04AFE"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000233",
+        "record_count": 1,
+        "record_set_sha256": "CFFC25051E6021954EC8342F020D8FB34754ACD1A7C7B53DC6A91A6CC88197A3"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000746",
+        "record_count": 1,
+        "record_set_sha256": "75E780D2203E724C8383CD6E26230D1FFECA96D019F1DA78567B0FFF87F5CE5A"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000781",
+        "record_count": 1,
+        "record_set_sha256": "E9474D8EBF4BD7CE0EE7708E7FDBF8DFD6686360DF991DD5DC390C17D9EB0CF0"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-001062",
+        "record_count": 1,
+        "record_set_sha256": "08409968E221B5155A8A0CFF719A79C7BEB9E485BA7F037184D0937606DA2787"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-001169",
+        "record_count": 1,
+        "record_set_sha256": "A7431AA469DC7BD62D8288B99D5B396222DC1FEB3D04C4332D9432C204047703"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-001240",
+        "record_count": 1,
+        "record_set_sha256": "183CC284360C6F456AF925F3362A9D8D0628E5E30A42C6EAA75FE36739CE6F0C"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000231",
+        "record_count": 1,
+        "record_set_sha256": "3F961E057CA018B14D38DB3BE9C38C4378E207E1E16D69C663039FFAB715FBE0"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000233",
+        "record_count": 1,
+        "record_set_sha256": "514F0F89CD2A0E91ED62DFF51AD9F148E2C04E395C18E040FD0308756D3D18B7"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-000781",
+        "record_count": 2,
+        "record_set_sha256": "61A1DEBECFCBBB5A5442EFB0571DB6130EC3F5DBC743F5F9DAC9855F0542D892"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-001062",
+        "record_count": 3,
+        "record_set_sha256": "4BD632969200DF428D1C202B50AC22CFBAB954C4C910C313104C385DBA856C03"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "item_id": "NOM-001240",
+        "record_count": 1,
+        "record_set_sha256": "72EA5CD944CAC9442E09EEB98CB2666D69861644A5244416D17EB1C97AD9BCF5"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000227",
+        "record_count": 1,
+        "record_set_sha256": "1130D96EA4CD08B980C6FA83052526FE60BFD8C304363A2458344FF46998488E"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000231",
+        "record_count": 3,
+        "record_set_sha256": "DDF079AE61BCB5307422B80E3EFDF6FB2F7B5323C56F26B59FF76554F3BCA973"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000232",
+        "record_count": 4,
+        "record_set_sha256": "EAA8D42509DE45534F3B7CDEBA830D79B35EA05E3489C543C813E40E99F11DF0"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000233",
+        "record_count": 3,
+        "record_set_sha256": "C2A5159ADA14996B79D89C535911D1FCE73AAD972DF6D6CA467FC5A0260F6672"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000746",
+        "record_count": 2,
+        "record_set_sha256": "8A254B1DFC9B06C55FB701307FBAE04A21A9C29951D12631F82524E3C794F8DF"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-000781",
+        "record_count": 3,
+        "record_set_sha256": "D4F70E7C181063E63D7DEDB0E6808A130BFEEAF3497C7D5DA6CE68C64834C76D"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-001062",
+        "record_count": 4,
+        "record_set_sha256": "12BEDAA74AC7DC7758B7CA9B0F12B15149EF3A0FBFA49C58074E81C53E32671B"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-001169",
+        "record_count": 3,
+        "record_set_sha256": "54D0D10D78B4FCCF649582F675AB5AD4B6BBF88E091F06B51580DBBB3EDCFDB0"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "item_id": "NOM-001240",
+        "record_count": 2,
+        "record_set_sha256": "6A9BCAF986B746A159FECBDA07C296237E8B3C2DD083FADDF637C0C2117A6C98"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000227",
+        "record_count": 3,
+        "record_set_sha256": "2BFA79B545641AB64275B26E248F4688CE9FB5C8E7410F8F7DA461CD3943B577"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000231",
+        "record_count": 3,
+        "record_set_sha256": "A10BB62AC4E33F2D73D179D00B0E2ECBA35676DA690E9EFD0B82243113C824B1"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000232",
+        "record_count": 3,
+        "record_set_sha256": "E2F96CAAEA91B1ECE7BF9A53A4382A9F180F81619A3A2D283F3CD09D376CDC09"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000233",
+        "record_count": 3,
+        "record_set_sha256": "0891C35725E458B415904C920E03F8001D263D91539C680F1AC90E5AE7A6CBE3"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000746",
+        "record_count": 5,
+        "record_set_sha256": "7E2C6304256D0E7041C06B93D1CA72C213584A050AB13E4B2728F3726DE75BFB"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-000781",
+        "record_count": 4,
+        "record_set_sha256": "DAC1D6C1DA264E19728B8F6448790A88C2699CD3B05B8D77A257C11F545B8149"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-001062",
+        "record_count": 4,
+        "record_set_sha256": "82BEB4048A603575973F4AB04591DE9EA3D1B1A25A319046E214BB2A06F2AE73"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-001169",
+        "record_count": 5,
+        "record_set_sha256": "65991B2DB1460511C8A9238CEF3AC79C8E77DC696EF12249F39F05AFD6D37718"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/dossiers.tsv",
+        "item_id": "NOM-001240",
+        "record_count": 4,
+        "record_set_sha256": "98551641FA345B4F7E35F213942096D46148C791AC5101C20984E412E81744AB"
+      }
+    ],
+    "reading": {
+      "paragraph_count": 400,
+      "ranges": [
+        {
+          "scope_id": "SU-000117",
+          "first": 1,
+          "last": 14
+        },
+        {
+          "scope_id": "SU-000119",
+          "first": 1,
+          "last": 34
+        },
+        {
+          "scope_id": "SU-000120",
+          "first": 1,
+          "last": 1
+        },
+        {
+          "scope_id": "SU-000123",
+          "first": 45,
+          "last": 45
+        },
+        {
+          "scope_id": "SU-000124",
+          "first": 1,
+          "last": 2
+        },
+        {
+          "scope_id": "SU-000124",
+          "first": 15,
+          "last": 15
+        },
+        {
+          "scope_id": "SU-000124",
+          "first": 37,
+          "last": 37
+        },
+        {
+          "scope_id": "SU-000124",
+          "first": 77,
+          "last": 77
+        },
+        {
+          "scope_id": "SU-000125",
+          "first": 51,
+          "last": 51
+        },
+        {
+          "scope_id": "SU-000125",
+          "first": 54,
+          "last": 55
+        },
+        {
+          "scope_id": "SU-000125",
+          "first": 71,
+          "last": 73
+        },
+        {
+          "scope_id": "SU-000125",
+          "first": 75,
+          "last": 75
+        },
+        {
+          "scope_id": "SU-000125",
+          "first": 78,
+          "last": 80
+        },
+        {
+          "scope_id": "SU-000125",
+          "first": 83,
+          "last": 83
+        },
+        {
+          "scope_id": "SU-000126",
+          "first": 63,
+          "last": 63
+        },
+        {
+          "scope_id": "SU-000127",
+          "first": 50,
+          "last": 50
+        },
+        {
+          "scope_id": "SU-000128",
+          "first": 1,
+          "last": 2
+        },
+        {
+          "scope_id": "SU-000129",
+          "first": 62,
+          "last": 65
+        },
+        {
+          "scope_id": "SU-000131",
+          "first": 40,
+          "last": 40
+        },
+        {
+          "scope_id": "SU-000132",
+          "first": 13,
+          "last": 13
+        },
+        {
+          "scope_id": "SU-000145",
+          "first": 26,
+          "last": 26
+        },
+        {
+          "scope_id": "SU-000146",
+          "first": 5,
+          "last": 7
+        },
+        {
+          "scope_id": "SU-000149",
+          "first": 85,
+          "last": 85
+        },
+        {
+          "scope_id": "SU-000157",
+          "first": 30,
+          "last": 32
+        },
+        {
+          "scope_id": "SU-000157",
+          "first": 37,
+          "last": 37
+        },
+        {
+          "scope_id": "SU-000157",
+          "first": 45,
+          "last": 45
+        },
+        {
+          "scope_id": "SU-000157",
+          "first": 47,
+          "last": 47
+        },
+        {
+          "scope_id": "SU-000157",
+          "first": 74,
+          "last": 74
+        },
+        {
+          "scope_id": "SU-000159",
+          "first": 20,
+          "last": 32
+        },
+        {
+          "scope_id": "SU-000160",
+          "first": 87,
+          "last": 89
+        },
+        {
+          "scope_id": "SU-000192",
+          "first": 185,
+          "last": 185
+        },
+        {
+          "scope_id": "SU-000194",
+          "first": 1,
+          "last": 2
+        },
+        {
+          "scope_id": "SU-000259",
+          "first": 42,
+          "last": 42
+        },
+        {
+          "scope_id": "SU-000288",
+          "first": 40,
+          "last": 40
+        },
+        {
+          "scope_id": "SU-000661",
+          "first": 46,
+          "last": 48
+        },
+        {
+          "scope_id": "SU-000746",
+          "first": 9,
+          "last": 11
+        },
+        {
+          "scope_id": "SU-000777",
+          "first": 25,
+          "last": 36
+        },
+        {
+          "scope_id": "SU-000831",
+          "first": 20,
+          "last": 39
+        },
+        {
+          "scope_id": "SU-000833",
+          "first": 10,
+          "last": 18
+        },
+        {
+          "scope_id": "SU-001267",
+          "first": 1,
+          "last": 30
+        },
+        {
+          "scope_id": "SU-001281",
+          "first": 1,
+          "last": 24
+        },
+        {
+          "scope_id": "SU-001284",
+          "first": 39,
+          "last": 46
+        },
+        {
+          "scope_id": "SU-001313",
+          "first": 56,
+          "last": 56
+        },
+        {
+          "scope_id": "SU-001314",
+          "first": 7,
+          "last": 17
+        },
+        {
+          "scope_id": "SU-001320",
+          "first": 17,
+          "last": 17
+        },
+        {
+          "scope_id": "SU-001328",
+          "first": 1,
+          "last": 30
+        },
+        {
+          "scope_id": "SU-001336",
+          "first": 23,
+          "last": 23
+        },
+        {
+          "scope_id": "SU-001339",
+          "first": 5,
+          "last": 5
+        },
+        {
+          "scope_id": "SU-001339",
+          "first": 15,
+          "last": 15
+        },
+        {
+          "scope_id": "SU-001339",
+          "first": 31,
+          "last": 31
+        },
+        {
+          "scope_id": "SU-001345",
+          "first": 41,
+          "last": 41
+        },
+        {
+          "scope_id": "SU-001348",
+          "first": 50,
+          "last": 50
+        },
+        {
+          "scope_id": "SU-001350",
+          "first": 26,
+          "last": 26
+        },
+        {
+          "scope_id": "SU-001351",
+          "first": 37,
+          "last": 37
+        },
+        {
+          "scope_id": "SU-001352",
+          "first": 31,
+          "last": 31
+        },
+        {
+          "scope_id": "SU-001353",
+          "first": 13,
+          "last": 13
+        },
+        {
+          "scope_id": "SU-001356",
+          "first": 56,
+          "last": 56
+        },
+        {
+          "scope_id": "SU-001357",
+          "first": 19,
+          "last": 19
+        },
+        {
+          "scope_id": "SU-001358",
+          "first": 13,
+          "last": 13
+        },
+        {
+          "scope_id": "SU-001363",
+          "first": 38,
+          "last": 38
+        },
+        {
+          "scope_id": "SU-001370",
+          "first": 39,
+          "last": 39
+        },
+        {
+          "scope_id": "SU-001391",
+          "first": 14,
+          "last": 14
+        },
+        {
+          "scope_id": "SU-001407",
+          "first": 13,
+          "last": 13
+        },
+        {
+          "scope_id": "SU-001412",
+          "first": 60,
+          "last": 68
+        },
+        {
+          "scope_id": "SU-001413",
+          "first": 1,
+          "last": 20
+        },
+        {
+          "scope_id": "SU-001414",
+          "first": 63,
+          "last": 70
+        },
+        {
+          "scope_id": "SU-001579",
+          "first": 34,
+          "last": 42
+        },
+        {
+          "scope_id": "SU-001604",
+          "first": 21,
+          "last": 21
+        },
+        {
+          "scope_id": "SU-001606",
+          "first": 9,
+          "last": 19
+        },
+        {
+          "scope_id": "SU-001612",
+          "first": 32,
+          "last": 32
+        },
+        {
+          "scope_id": "SU-001617",
+          "first": 28,
+          "last": 28
+        },
+        {
+          "scope_id": "SU-001623",
+          "first": 7,
+          "last": 7
+        },
+        {
+          "scope_id": "SU-001647",
+          "first": 27,
+          "last": 37
+        },
+        {
+          "scope_id": "SU-001664",
+          "first": 18,
+          "last": 26
+        },
+        {
+          "scope_id": "SU-001665",
+          "first": 1,
+          "last": 10
+        },
+        {
+          "scope_id": "SU-001692",
+          "first": 41,
+          "last": 41
+        },
+        {
+          "scope_id": "SU-001804",
+          "first": 7,
+          "last": 7
+        },
+        {
+          "scope_id": "SU-001804",
+          "first": 11,
+          "last": 11
+        },
+        {
+          "scope_id": "SU-001809",
+          "first": 13,
+          "last": 14
+        },
+        {
+          "scope_id": "SU-001832",
+          "first": 1,
+          "last": 13
+        },
+        {
+          "scope_id": "SU-001856",
+          "first": 53,
+          "last": 53
+        },
+        {
+          "scope_id": "SU-001891",
+          "first": 38,
+          "last": 38
+        },
+        {
+          "scope_id": "SU-001891",
+          "first": 42,
+          "last": 42
+        },
+        {
+          "scope_id": "SU-001892",
+          "first": 1,
+          "last": 10
+        }
+      ],
+      "paragraph_record_set_sha256": "C46C4A691954F83EC7B3ACD8BD51AC0F63D7EACD87DF8C568AD5C8A2800828EA",
+      "heading_records": [
+        {
+          "scope_id": "SU-000831",
+          "heading": "第845章 梦道",
+          "unit_record_sha256": "64AC237E7E1F7B4E07FA9E1EF1E54DC22508FC0846E46212076C7C9A4662A75D"
+        },
+        {
+          "scope_id": "SU-001413",
+          "heading": "第1424章 梦道种魔",
+          "unit_record_sha256": "33FBDFB43E78123B8C6021A8F4462A0D27E103884F4891F5B56F018916AF7AE0"
+        }
+      ]
+    },
+    "full_book_literal_search": [
+      {
+        "term": "土遁之术",
+        "paragraph_count": 14,
+        "first_literal_paragraph": "SU-000117-P0001",
+        "heading_hits": [],
+        "paragraph_hit_record_set_sha256": "B3DE72BF2B170AF91080B20C73530F9D32E36080CDBBB0CA59A8F929368A73DC",
+        "heading_hit_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "literal-substring-search-not-semantic-ownership"
+      },
+      {
+        "term": "伪土遁术",
+        "paragraph_count": 3,
+        "first_literal_paragraph": "SU-000119-P0021",
+        "heading_hits": [],
+        "paragraph_hit_record_set_sha256": "3235602464520F77607348AA0BF5E8D4D230051D68B4B72A2B1115D2C056D654",
+        "heading_hit_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "literal-substring-search-not-semantic-ownership"
+      },
+      {
+        "term": "土遁术",
+        "paragraph_count": 34,
+        "first_literal_paragraph": "SU-000119-P0021",
+        "heading_hits": [],
+        "paragraph_hit_record_set_sha256": "DE23DA3F54CD0296D5E51B97A362ED9173B312CBD370150CB23E9901D0CFDFCB",
+        "heading_hit_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "literal-substring-search-not-semantic-ownership"
+      },
+      {
+        "term": "雷之本源",
+        "paragraph_count": 36,
+        "first_literal_paragraph": "SU-000777-P0030",
+        "heading_hits": [],
+        "paragraph_hit_record_set_sha256": "1E5FB9FCEAE12AFE94A0ED12DE52A604F962E9DBB7238D72A04DDFE248F46F27",
+        "heading_hit_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "literal-substring-search-not-semantic-ownership"
+      },
+      {
+        "term": "雷霆本源",
+        "paragraph_count": 103,
+        "first_literal_paragraph": "SU-001267-P0020",
+        "heading_hits": [],
+        "paragraph_hit_record_set_sha256": "B5631D782418A310E7E852B6407E1ABC01F3CCB7424EC635D0AE2A2E439F4E71",
+        "heading_hit_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "literal-substring-search-not-semantic-ownership"
+      },
+      {
+        "term": "雷本源",
+        "paragraph_count": 13,
+        "first_literal_paragraph": "SU-001606-P0014",
+        "heading_hits": [],
+        "paragraph_hit_record_set_sha256": "1F8AE9365D726D72442D157F009B02FDD0910EE1108DB94AF36888555C504937",
+        "heading_hit_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "literal-substring-search-not-semantic-ownership"
+      },
+      {
+        "term": "梦道",
+        "paragraph_count": 394,
+        "first_literal_paragraph": "SU-000831-P0033",
+        "heading_hits": [
+          "SU-000831#heading",
+          "SU-001413#heading",
+          "SU-001782#heading"
+        ],
+        "paragraph_hit_record_set_sha256": "B21EA41D62F407F2DA4C99EACE403E75F1A94F308FADE398D29C9EBEBA4DDFEB",
+        "heading_hit_record_set_sha256": "C6A1FE603A3C5A35D521DD4B0E416D5FF720ED2911471B9A2828DE48D2627268",
+        "mode": "literal-substring-search-not-semantic-ownership"
+      },
+      {
+        "term": "梦道种魔",
+        "paragraph_count": 0,
+        "first_literal_paragraph": null,
+        "heading_hits": [
+          "SU-001413#heading"
+        ],
+        "paragraph_hit_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "heading_hit_record_set_sha256": "9C2D4071F82F373F25AB4FEA3A47983D6DE268BCB2248B88983FDF0F141EB36F",
+        "mode": "literal-substring-search-not-semantic-ownership"
+      },
+      {
+        "term": "梦道之术",
+        "paragraph_count": 20,
+        "first_literal_paragraph": "SU-001413-P0011",
+        "heading_hits": [],
+        "paragraph_hit_record_set_sha256": "EE031F9CCAA0D24390A8802904F4E6C966FCF44246221943052871236E7ED3BF",
+        "heading_hit_record_set_sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+        "mode": "literal-substring-search-not-semantic-ownership"
+      }
+    ],
+    "evidence_anchor_locks": {
+      "SU-000117-P0001": "FC8330687104CA70D534C56BBB6B90BEB81F383936F9A9126CFE764A779A60C8",
+      "SU-000117-P0003": "CD15BCA69376863A3FDDB4E3B9FF22C4401C32F5ED5D6A1B628FA07148AA32D2",
+      "SU-000117-P0004": "74AE820319B62A7D0102662AEFE1723CF10ABE5142F60484D3909CB326FE3E56",
+      "SU-000117-P0010": "1491E6D2C996796342DD7617D86A9DCF2E063651BCAEC4CCA3D00A76F917696E",
+      "SU-000119-P0015": "3194EBA28E5910CECBF48BEAD7C62DF5B934353E87E8EF552A9F6D7378422B2B",
+      "SU-000119-P0021": "6EA177C57BA11AFDD4AC078E7D1A4DCA43B9689A9675EA86AA2A2F5BD0AD25E5",
+      "SU-000119-P0022": "62F901EC4EC91A448D64F9B8EB69D0BC47C6CB9CA792089F58BDD6833DA01CA6",
+      "SU-000119-P0023": "D932948D6D9046352EF3A872DAE550F1B01FE747C217CFCDD9E74DBDA2195604",
+      "SU-000119-P0024": "1B26A86D840DFFB7D8CA549A97C0C066C2A512264317FCEC0AF7E0A2FBB68817",
+      "SU-000119-P0025": "41F1C380406F99471AF2F7B2E1EF89662452F29C83DD5A1A961EF5C9B5BBA889",
+      "SU-000124-P0001": "D2A7E53E07B00BD2BB7F3EEB50B6144D56E91C9DDEA9221025EF2DA6AF008620",
+      "SU-000125-P0055": "D8A940B2725E02BA3FA2B24DA1990CA45C8E3E131246BDBA82A8F4566476BB29",
+      "SU-000125-P0072": "D2A31D2F3CE0DD9A01C68CDCCCDF412AB808510AE28E75BFB0790951186BD276",
+      "SU-000125-P0079": "8BE6FEE898E833D096AB5958ABE095D4146E913431B8189CC0836919CC220EBE",
+      "SU-000127-P0050": "E615981408F31F13521860E82B80FD2F4BCCC07F5A9F7D318D43232263F5F935",
+      "SU-000128-P0001": "08266DDA4CDF7FB3CA5C7F7DC9BE7146D56297ED5B6471C476E8BDA64CBBE60B",
+      "SU-000129-P0063": "700819E97F805B92D2A28C5E45CB8796A433D8EF019215B93B0CBAD49F3ACF23",
+      "SU-000129-P0065": "67B875061EAD47759BCA3C816A792223FCFB03C9328DBA63816D17AB0A8E1C92",
+      "SU-000145-P0026": "537080452AC6722D49C1D6AFF1A0299E8A7A748BB63B0E779D2C6810295FD649",
+      "SU-000146-P0006": "2F7E9039E37A8AA2D8886963DF30BB0E919A7208DE17DC6094A4626975D5E928",
+      "SU-000146-P0007": "9ACD9EC53B393326E87DF08BD5E14520CBE72C524B2009594F19D3E3D285C7B7",
+      "SU-000157-P0031": "5547E416813BF9B85250B3096A43C41E83A797EEA1639BDA48CB0FEC1FD30375",
+      "SU-000157-P0037": "584F0EC0DA4744725CDB3BA5A144904F7FD850D682AADEB38D636124E4AA2CD9",
+      "SU-000159-P0026": "6D24E9B6F73083AC8D1FAF9CDB9E02EA26081C8D8008381CC75E5BB1F9FF4767",
+      "SU-000159-P0027": "5C4EBB0674698398C74D1ED802377323F5A5D9CAFA3D45C5CBFED27ADD512647",
+      "SU-000159-P0028": "B1C93B4D1EE8781B7C8D6FC7C3D85FF53CA923DFAB41BF171A1A9F74163A00FA",
+      "SU-000160-P0088": "7B3F4233976F7093D1C1787FFCE6CC316AFEEC9EC5A82946B4D602685D3EE734",
+      "SU-000192-P0185": "D715F10318CC58AE83D6B11C0B7688A4DDBC1C672E3817055024FD092D1A15E0",
+      "SU-000194-P0001": "4FEB83678667B9C07B7EDFD2C7CFA58A2E84382FD6ADEB9058ACDD83881ADB95",
+      "SU-000661-P0047": "DBE359381823FA3A1A84F536BF28D7E9C6B9FAF927759360AC96C072B718F73F",
+      "SU-000661-P0048": "BAFF4F85DA74B82FC68677D17A04E03F7ACCD083FAD316D35DC1015F496B7376",
+      "SU-000746-P0010": "41037D7E4790E335FF451D4F7105686D29001D9998FA83A71648BD98AE9F7919",
+      "SU-000746-P0011": "E97B30BE07648C1D5574519849BE4827383AB841A3BF635A6C25CEC325635732",
+      "SU-000777-P0030": "87CD9089EB4F3B153FBCF0202001BCAEE6D50F0AB491804485C97A823B1A57D1",
+      "SU-000777-P0031": "AD0F6649E6484689B402E38231BF933E080452376F0738D6EED127E6A7DFC694",
+      "SU-000777-P0032": "7967D1AF444267C02CD11297AF8B2D3ECA5A4E8FDAFD1AABC58237D4FD138DE2",
+      "SU-000831-P0033": "2F34F49A44805A00121D4B5DF69332978114D9E03774AE49564EE131D3108AC2",
+      "SU-000831-P0034": "E855239CD0AF96016A99FEBE362030092FE517CC82CF7D96CE44F5FDAB71B4EA",
+      "SU-000831-P0035": "E299CE8C4248A981455B222DCEFC8FA37572A36303329446C1DDA7338E114E02",
+      "SU-000831-P0036": "AE2E479E8AA5714A8F61687D545E93F86B758867ED899EDA3357CB679EC81B3A",
+      "SU-000833-P0014": "A730F872C9646545B7B96B471A96DC859D00FD18DA86FF888896F80BE65C5281",
+      "SU-000833-P0015": "04E856E551B37F5F7A0E24E4AB6B1A676842FD9534D3D1DA06A5AC4497A5A53B",
+      "SU-001267-P0020": "9768BE385B38B911A8007E0E571B8936A64D0724295A46F0BC00C4F17065C594",
+      "SU-001267-P0022": "6CBBC1AEEF5A3E484364FDBBEE7BD4BE3991CBDC21FFA3C3B541B16E8BB91627",
+      "SU-001281-P0019": "E7FC2B4EF78778CE013B4EC35A2FDB05A137F1840E25A131373FFE30E35A61B3",
+      "SU-001281-P0020": "6A93E0F18D8A704DF75DDA80F90AE1836F4FFC89D163A0D1D93E67BE82ACF96F",
+      "SU-001314-P0009": "270DA0F4B4586E1AEA60C33BE5BD206578CD61397DE87D227C34F42120B18954",
+      "SU-001328-P0010": "ECFBDE32F8BE4EB4A8723BFFACB9D3CA666B57D2A3E8CC4B505D80F20D0251D3",
+      "SU-001328-P0021": "2A340946544D26344B650ED6484E76691DFF1971701FF2D77E4B021FE5BB3E3F",
+      "SU-001328-P0022": "D39A86C5DE51116E12C65C5A94E4F0786256F54EA60423B32BCBCC032FBC6886",
+      "SU-001328-P0028": "4D25433F771D1E9F1324DB57D98D444D4F20173305E438C06A39C9362E1152E5",
+      "SU-001358-P0013": "4E7C84EBAA99B48DC4D0BF18D443A37E1F228BDD45514682E2030320E788D950",
+      "SU-001407-P0013": "3BAF06843F40BBEAE8648AC00C1C3EBEF0FE92FCDDDE5F28670E4B2C34B4BA50",
+      "SU-001412-P0067": "AEC860780B967929A9DF2C9DCC7442596A8F48596637008A5B8C4D3D6AF5F4E0",
+      "SU-001413-P0006": "52E8F9416272971ED36BDE3675A03676AF7D67C952ECF96738FB3C8773C931FF",
+      "SU-001413-P0007": "783CE2590AC650DF083AEE75C9E9CEFD2712E0D04B29921AED89CE2EAE3FD671",
+      "SU-001413-P0011": "873D8DD4ED924201112632DCEC652134425922358EB4DFB873C0BFF54AE4DAD7",
+      "SU-001413-P0013": "328EEBCBAC72F94C8D1ED755040519FA9DAAACAFC292297A270174B8ED01872B",
+      "SU-001413-P0014": "EED1D6B81019D606D13610AF95888265C0F63A039B0977787AC8C77018C34395",
+      "SU-001413-P0016": "A624DAF7B978DB09879EBA549F203E81CB23C8C9D48093F88202947754E12954",
+      "SU-001413-P0017": "9AA5A7E57EF3C85CC690E37FC686E11D27BEC62EBB38FAD1112F86E8FAD96FA5",
+      "SU-001414-P0068": "61714A0CFC36141240423619BF77A81E462080597634F3842CB24B74B904431E",
+      "SU-001579-P0038": "B552647D6022268C5BF5822C1080599BCB884583985FD35D9315E2D0AFBADD74",
+      "SU-001579-P0039": "8FB63987264DD613020C89ED512535578B7E811710F4AC55279228A5D7B63433",
+      "SU-001606-P0014": "D45AA994F35762FA8BC32F6D6E206F417D1481EE4F398A1D9ED97EAEF789EB48",
+      "SU-001647-P0033": "FDF02286886707FF7470F364C5BFA1F4B1643E514082BC3ABFE60AABD8C08893",
+      "SU-001647-P0034": "7ECD98E49018079BD4CF45B22E6E5DF1A624E7E4CC70BE69A4070AE3C4B48D50",
+      "SU-001664-P0023": "8A1EACA3D204713D9EB1FBCCEB5911815B056FB423143AEFC85A33EF735F7616",
+      "SU-001665-P0005": "CC51E1B2DC2EED150BEC188AF8F3E6A8424421428E6BB5350311E796BC951BB5",
+      "SU-001665-P0007": "432D54A7D24FFA66FB53FCE18E5F1F033FBCA07DA69F43E0E3228FD6DB457E28",
+      "SU-001832-P0004": "33D518DD04EB14D9FD621770EA79A11141AAF40F057191F22A44E14CEE8EA709",
+      "SU-001832-P0008": "0CCA5EDC8554FDE49400B94409B1EF6FE4E0F2519F9C5D3E86FE623EC70ABB23",
+      "SU-001892-P0005": "0B6A23ED6E67981FC67235BFBABD224EC5DF94BC16E67053CA479969722096D4",
+      "SU-001892-P0006": "58BA1AE6B6588FD45109B20E2D7ACFCE642AB4E5F7EA275A1ED2F50647344770"
+    },
+    "canonicalization": "scripts.novel_pipeline.canonical_payload_sha256: UTF-8 JSON ensure_ascii=False, sort_keys=True, separators=(',',':'); record sets in original file order; SHA256 uppercase."
+  },
+  "payload": {
+    "retirement_revisions": [
+      {
+        "proposal_key": "RET3-227",
+        "original_record_sha256": "CD70039252B05537CC31BFB32423237A252CC38BF31689B684C49735E692A756",
+        "revised_record_sha256": "B4D08A71B4965DAAD4CB90F9B45013856331456B3ACACFD922846B9AEBA7FF17",
+        "revised_record": {
+          "item_id": "NOM-000227",
+          "zh_form": "土遁之术",
+          "disposition": "merge",
+          "target_item_id": "NOM-000233",
+          "target_zh_form": "土遁术",
+          "governing_batch_id": "M2-N1-0012",
+          "source_anchors": [
+            "SU-000117-P0001",
+            "SU-000117-P0010",
+            "SU-000119-P0021",
+            "SU-000119-P0022",
+            "SU-000119-P0023",
+            "SU-000119-P0024",
+            "SU-000119-P0025",
+            "SU-000125-P0055",
+            "SU-000125-P0079",
+            "SU-000146-P0007",
+            "SU-000159-P0026",
+            "SU-000159-P0028",
+            "SU-001832-P0008"
+          ],
+          "evidence": "保留长短表层的归并，不保留“同一真传法门”的说法。SU159-P0026在同一句中以土遁之术、土遁术回指王林同一次不能施展的遁法；P0028随即说其所学只有皮毛，SU125-P0079明确其为伪土遁术。因此两表层可称同一弱式，并不证明弱式等于真正上古五行遁术。SU119-P0022给真术分类，P0023–0024另分派生弱式；SU125-P0055本身也把土遁术宽称和末流分支放在同句。由233承载土行遁法的类名/严格真术义界，由231单独承载具名伪术。",
+          "boundary": "SU117孙有财实际穿土，并非障眼手段；其火山中择路受限说明具体运用，不直接标出真传等级。SU119-P0015同时取孙与黑衣者两袋，不能只靠相邻顺序把第二玉简的具体作者/版本强归孙；孙的精确等级留未明。王林SU124–160已读长形用例回接231伪术，后期或异人未明等级者只归233类称，不据长短形升级为真术。水、火等其他遁法、非术法的挖洞不并；不同施术者也不是同一个能力实例。",
+          "historical_id_preservation": "保留227旧编号及SU117-P0001的最早长表层史；撤去独立owner只是去除平行词形项，绝不注销231伪土遁术。233词头首锚SU119-P0022保持，类称长形与伪术局部称形分行并保留逐锚路由。",
+          "counterreview_response": "采纳真术/弱式混同及伪装排除的批评；以SU159同句为表层合并核心证据。对孙有财的精确弱式版本作限缩：实际穿土高置信，属于哪一伪术版本未获明确交代，不为回应反审补造确定性。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "context_policy": "full-context",
+          "status": "producer-proposal"
+        }
+      },
+      {
+        "proposal_key": "RET3-746",
+        "original_record_sha256": "8C41D2D046FDC4C24A1FA27C9E35DCD57087DA37214F502279EAEFE1DD757145",
+        "revised_record_sha256": "F8C5350B5B8B4D6D5369FF0118D2D8C4857FC4C8BF180391892FB935DB837D87",
+        "revised_record": {
+          "item_id": "NOM-000746",
+          "zh_form": "雷之本源",
+          "disposition": "merge",
+          "target_item_id": "NOM-001062",
+          "target_zh_form": "雷霆本源",
+          "governing_batch_id": "M2-N1-0054",
+          "source_anchors": [
+            "SU-000777-P0030",
+            "SU-000777-P0031",
+            "SU-000777-P0032",
+            "SU-001267-P0020",
+            "SU-001267-P0022",
+            "SU-001314-P0009",
+            "SU-001328-P0010",
+            "SU-001328-P0021",
+            "SU-001328-P0022",
+            "SU-001647-P0033",
+            "SU-001647-P0034",
+            "SU-001892-P0006"
+          ],
+          "evidence": "归并的是雷属性本源这一可被追溯、领悟及形成不同持有实例的概念，不是一份自申公虎传到王林的力量。SU777-P0030–0032申公虎追溯此根源、炼出尚未完整的一道雷，并期待日后真正追溯；该雷是追求过程的产物，不据此宣布他已持成熟本源。SU1328-P0010在王林元神这一局部实例内直接换称雷霆本源/雷之本源，支持两形在同一概念的用法。SU1314-P0009另有全族获取本源的目标；SU1647-P0033–0034敌我各有雷本源，SU1892-P0006明言道魔宗主拥有不同雷本源，均排除唯一物件模型。",
+          "boundary": "1062改为属性本源概念owner，王林的萌芽、诞生、增长与大成是其一实例发展史；申公虎的追溯不能被排除出词义，又不能被标成同级完成。普通雷、单道伴随雷、含雷神通非自动等于本源；不灭之雷和王林本源有同源/吸收关系，也不能在吸收前当同一对象。不同持有者及未圆满/大成各阶段都必须显式标记。",
+          "historical_id_preservation": "保留746的SU777-P0030首见史，1062词头雷霆本源的SU1267-P0020首锚不动。去除平行概念项不消除追溯者与持有者差异。1240在SU1606王林场景的省称与此概念层方案兼容，但不借此重署其退出记录或批准其他短形用例。",
+          "counterreview_response": "采纳概念/实例错并及首证被自身排除的问题；用多持有者正面反例重写1062，保留合并方向而放弃单一实体判断。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "context_policy": "full-context",
+          "status": "producer-proposal"
+        }
+      },
+      {
+        "proposal_key": "RET3-1169",
+        "original_record_sha256": "4866142C17EF96486E7934BD2E652514A4E9DDE5F5AE05480DD2414DC8808965",
+        "revised_record_sha256": "E3277A810AA1888F29AFD7EF26DFAC360EC6CEDB27435EF05A3B1BA2A00B690C",
+        "revised_record": {
+          "item_id": "NOM-001169",
+          "zh_form": "梦道种魔",
+          "disposition": "retain",
+          "target_item_id": "",
+          "target_zh_form": "",
+          "governing_batch_id": "M2-N1-0039",
+          "reopened_n1_batch_id": "M2-N1-0059",
+          "source_anchors": [
+            "SU-000831#heading",
+            "SU-000831-P0033",
+            "SU-000831-P0034",
+            "SU-000831-P0035",
+            "SU-000831-P0036",
+            "SU-000833-P0014",
+            "SU-001281-P0019",
+            "SU-001281-P0020",
+            "SU-001412-P0067",
+            "SU-001413#heading",
+            "SU-001413-P0011",
+            "SU-001413-P0013",
+            "SU-001413-P0014",
+            "SU-001413-P0016",
+            "SU-001579-P0038",
+            "SU-001579-P0039"
+          ],
+          "evidence": "撤销1169并入781。SU831-P0033是第二步修士给当时悟境的既有称呼，P0035–0036解释王林超出肉身而非元神出窍、与青灵星相融；SU1281-P0019–0020另明言道境中悟出自己的第一个道术、残夜流月后的第三神通。SU1413-P0011给出梦回远古与散道融合而创的起源，P0013–0017给种心魔/虚幻记忆机制。旧稿仅以演化一词越过这两个不同类型和创造时间的对象，没有足够同一性证据。",
+          "boundary": "781保留早期梦中悟道状态，改kind为other；1169保留既有编号治理王林后创道术。梦道种魔是章题的机制性合称，并非正文再次自报一门有别于梦道的新术；正文梦道、梦道之术在指定后创术锚回归1169。梦回远古、散道是创术来源，不并为同术。后创术也能施于己身求悟（SU1579），所以不能再被缩为只能对敌种魔。关联是同形/梦与道的叙事联系，未证明831状态为后创术的直接传承组件。",
+          "historical_id_preservation": "保留1169编号、词头、SU1413章题首锚与历史M2-N1-0059；本条原governing_batch_id0039只保留旧合并提案的治理位置，不改旧批次身份。781首锚SU831章题不动。未来装配撤去1169的退役意图，恢复独立研究，并将后创术称形从781转回1169；不沿用旧0059的机械‘梦道种＋魔’拆词。",
+          "counterreview_response": "采纳状态/神通不能仅凭演化合一。选择分别保留并建关系，不为三项一致而强合。保留标题与正文不同命名层级，也记录后创术内的使用变化。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "context_policy": "full-context",
+          "status": "producer-proposal"
+        }
+      }
+    ],
+    "n1_revisions": [
+      {
+        "proposal_key": "RET3-N1-233",
+        "item_id": "NOM-000233",
+        "batch_id": "M2-N1-0012",
+        "operation": "replace-bounded-chinese-literary-fields",
+        "affected_fields": [
+          "items.notes",
+          "n1.morphology_rationale",
+          "n1.novel_sense",
+          "n1.counterexamples",
+          "n1.uncertainty_confidence",
+          "n1.search_scope"
+        ],
+        "preserve_fields": [
+          "zh_form",
+          "kind",
+          "first_source_unit",
+          "context_anchor",
+          "canonical_owner_id",
+          "existing-upstream-claims"
+        ],
+        "revised_record": {
+          "item_id": "NOM-000233",
+          "batch_id": "M2-N1-0012",
+          "zh_form": "土遁术",
+          "kind": "technique",
+          "context_anchor": "SU-000119-P0022",
+          "morphology": "[土（土行/土介质）]＋[遁术]；土遁之术是带之的相应表层。",
+          "morphology_rationale": "P0022给五行真术中的土行分支；P0023–0024立刻分清借名弱式。SU125-P0055用同一土遁术类称讨论末流分支，SU159-P0026直接长短互指，P0028却仍说皮毛。故词形归并不等于各等级法门合一。",
+          "novel_sense": "土行遁法的类称：严格说明处为五行遁术的土行真术，叙事中也用于其派生、借名或未明等级的土行遁法。具体王林早期所学伪土遁术由NOM-000231独立承载；已读上下文明确回指此弱式的土遁术/土遁之术，应按该子项释义而不能升级为真传。",
+          "counterexamples": "真五行大神通、伪土遁术、土行舟内高等级遁法不是同一个级别/实例。SU117孙真实穿土不等于障眼伪装，但其精确真伪版本仍未明；SU1832异人遁走不能当王林旧术同实例。SU160-P0088用来地面奔跑不违背该类术，因为SU159-P0027明说有土即可加速。",
+          "uncertainty_confidence": "长短词形可同指、王林早期弱式分类高置信；孙具体版本、后期未说明等级的真传关系不确定。233为有层次的词义owner，不另行制造已证明的统一秘诀。",
+          "search_scope": "当前critical全书14个土遁之术命中段、34个土遁术命中段（含伪字串）、3个伪土遁术命中段均已实际读取；长形全部加读相邻段，另连续读117-P0001–0014、119-P0001–0034、159-P0020–0032。全书逐章未全读。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "producer-proposal",
+          "items_notes": "本书义：土行遁法的类称：严格说明处为五行遁术的土行真术，叙事中也用于其派生、借名或未明等级的土行遁法。具体王林早期所学伪土遁术由NOM-000231独立承载；已读上下文明确回指此弱式的土遁术/土遁之术，应按该子项释义而不能升级为真传。 边界：真五行大神通、伪土遁术、土行舟内高等级遁法不是同一个级别/实例。SU117孙真实穿土不等于障眼伪装，但其精确真伪版本仍未明；SU1832异人遁走不能当王林旧术同实例。SU160-P0088用来地面奔跑不违背该类术，因为SU159-P0027明说有土即可加速。"
+        },
+        "evidence_anchors": [
+          "SU-000117-P0001",
+          "SU-000117-P0010",
+          "SU-000119-P0021",
+          "SU-000119-P0022",
+          "SU-000119-P0023",
+          "SU-000119-P0024",
+          "SU-000119-P0025",
+          "SU-000125-P0055",
+          "SU-000125-P0079",
+          "SU-000146-P0007",
+          "SU-000159-P0026",
+          "SU-000159-P0028",
+          "SU-001832-P0008"
+        ],
+        "upstream_handling": "保留既有233外部中文部件/方术背景来源记录，不在本次重新背书其网页；此次只改本书义和归属，以SRC-LOCAL-CRITICAL支撑。",
+        "revised_record_sha256": "6F3BFF16FE45B1968A5B2D75E0222A74A3DF034D8F567F1F5D4FD42CFE49917C",
+        "original_ledger_record_sha256": "C0154D22615D3656198A778EB5D0B453BA47692F1F17F09ACF1CC166DD65C043",
+        "original_package_record_lock": {
+          "path": "data/nomenclature/batches/M2-N1-0012.m2-repair-20260828.producer.json",
+          "item_id": "NOM-000233",
+          "record_sha256": "3713FDF4F045E1CADFE5705F93BC95CC914DAEC1EC70ABA0276C93FCA7503B61",
+          "item_subject_sha256": "829B3E929F85527CB7A2E9702444583E7B0BD333D226A4F2D3FB55B5802B83E8"
+        },
+        "local_origin_claim_proposal": {
+          "proposal_key": "RET3-N1-233-LOCAL",
+          "claim_type": "novel-sense",
+          "lineage": "authorial-recombination",
+          "claim_text": "土行遁法的类称：严格说明处为五行遁术的土行真术，叙事中也用于其派生、借名或未明等级的土行遁法。具体王林早期所学伪土遁术由NOM-000231独立承载；已读上下文明确回指此弱式的土遁术/土遁之术，应按该子项释义而不能升级为真传。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000117-P0001;SU-000117-P0010;SU-000119-P0021;SU-000119-P0022;SU-000119-P0023;SU-000119-P0024;SU-000119-P0025;SU-000125-P0055;SU-000125-P0079;SU-000146-P0007;SU-000159-P0026;SU-000159-P0028;SU-001832-P0008",
+          "accessed_at": "2026-09-19",
+          "status": "proposed"
+        }
+      },
+      {
+        "proposal_key": "RET3-N1-1062",
+        "item_id": "NOM-001062",
+        "batch_id": "M2-N1-0054",
+        "operation": "replace-bounded-chinese-literary-fields",
+        "affected_fields": [
+          "items.notes",
+          "n1.morphology_rationale",
+          "n1.novel_sense",
+          "n1.counterexamples",
+          "n1.uncertainty_confidence",
+          "n1.search_scope"
+        ],
+        "preserve_fields": [
+          "zh_form",
+          "kind",
+          "first_source_unit",
+          "context_anchor",
+          "canonical_owner_id"
+        ],
+        "revised_record": {
+          "item_id": "NOM-001062",
+          "batch_id": "M2-N1-0054",
+          "zh_form": "雷霆本源",
+          "kind": "ability",
+          "context_anchor": "SU-001267-P0020",
+          "morphology": "[雷霆（属性）]＋[本源（修炼根源）]。",
+          "morphology_rationale": "首锚是叙述强调的天地雷霆本源，前后未标角色喝声，撤去旧稿喝声说。雷之本源、雷霆本源在SU1328-P0010同指王林当时元神内的雷属性本源，但全书概念不专属此人；‘雷’与‘雷霆’属性称形相接，‘之’不标同一持有者。",
+          "novel_sense": "雷属性的修炼根源概念，既可作为修士追溯/欲获得的对象，也可指某人已生、成长或成形的本源力量实例。申公虎SU777追溯它并炼出未完整的一道雷，不能据此判已获本源；王林SU1267已有隐晦第五本源、SU1328在自身实例中吸收伴随雷并逐步增长。其他持有者可以有未圆满或不同的雷本源，个人经验不得冒充概念的唯一来源。",
+          "counterexamples": "不是申公虎与王林共享同一份力量；SU1647敌我分别有雷本源，SU1892-P0006又明说不同雷本源。不是每道普通雷或伴随雷就是本源。九雷圆满、右目雷图、雷本源真身是王林链中的形态/阶段，不是全体持有者成立的先决条件。‘大成’在不同叙述阶段仍有瑕疵或接近大成的限定，不硬制一张全书终极等级表。",
+          "uncertainty_confidence": "属性概念与多实例区分、SU1328局部长短互指高置信；各人本源最终本体关系、跨阶段大成标准不做穷尽断言。SU1314族人六道说与SU1328王林九道理解须注明知识层次，不回填申公虎早期认识。",
+          "search_scope": "全书雷之本源36段、雷本源13段均实际读取；雷霆本源103命中段只完成全书索引和针对性近读，未声称逐段全读。连续核读777-P0025–0036、1267-P0001–0030、1328-P0001–0030、1606-P0009–0019、1647-P0027–0037、1892-P0001–0010等列明范围。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "producer-proposal",
+          "items_notes": "本书义：雷属性的修炼根源概念，既可作为修士追溯/欲获得的对象，也可指某人已生、成长或成形的本源力量实例。申公虎SU777追溯它并炼出未完整的一道雷，不能据此判已获本源；王林SU1267已有隐晦第五本源、SU1328在自身实例中吸收伴随雷并逐步增长。其他持有者可以有未圆满或不同的雷本源，个人经验不得冒充概念的唯一来源。 边界：不是申公虎与王林共享同一份力量；SU1647敌我分别有雷本源，SU1892-P0006又明说不同雷本源。不是每道普通雷或伴随雷就是本源。九雷圆满、右目雷图、雷本源真身是王林链中的形态/阶段，不是全体持有者成立的先决条件。‘大成’在不同叙述阶段仍有瑕疵或接近大成的限定，不硬制一张全书终极等级表。"
+        },
+        "evidence_anchors": [
+          "SU-000777-P0030",
+          "SU-000777-P0031",
+          "SU-000777-P0032",
+          "SU-001267-P0020",
+          "SU-001267-P0022",
+          "SU-001314-P0009",
+          "SU-001328-P0010",
+          "SU-001328-P0021",
+          "SU-001328-P0022",
+          "SU-001647-P0033",
+          "SU-001647-P0034",
+          "SU-001892-P0006",
+          "SU-001328-P0028",
+          "SU-001358-P0013",
+          "SU-001407-P0013",
+          "SU-001892-P0005"
+        ],
+        "upstream_handling": "本书虚构修炼概念及实例关系，沿用local-authorial-recombination的有限路线；未作外部同词或历史源流断言。",
+        "revised_record_sha256": "774D83D34805F17252090BC90D972EC7151CA37AC4A0A4660388E3B107F904C4",
+        "original_ledger_record_sha256": "269A7F35E9A647DE25EC6C7D53A88D40C2C540769E5F2B387BC7F836398577A5",
+        "original_package_record_lock": {
+          "path": "data/nomenclature/batches/M2-N1-0054.m2-repair-20260828.producer.json",
+          "item_id": "NOM-001062",
+          "record_sha256": "3C5EA5C5E461F3905D78E33B5295BF87BA012136AB721B6A525DCE0542A368FF",
+          "item_subject_sha256": "AB02B840B0262344BDDC4D61712FC49F49EF19201FFFECC1463C54C6EB977E1C"
+        },
+        "local_origin_claim_proposal": {
+          "proposal_key": "RET3-N1-1062-LOCAL",
+          "claim_type": "novel-sense",
+          "lineage": "authorial-recombination",
+          "claim_text": "雷属性的修炼根源概念，既可作为修士追溯/欲获得的对象，也可指某人已生、成长或成形的本源力量实例。申公虎SU777追溯它并炼出未完整的一道雷，不能据此判已获本源；王林SU1267已有隐晦第五本源、SU1328在自身实例中吸收伴随雷并逐步增长。其他持有者可以有未圆满或不同的雷本源，个人经验不得冒充概念的唯一来源。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000777-P0030;SU-000777-P0031;SU-000777-P0032;SU-001267-P0020;SU-001267-P0022;SU-001314-P0009;SU-001328-P0010;SU-001328-P0021;SU-001328-P0022;SU-001647-P0033;SU-001647-P0034;SU-001892-P0006;SU-001328-P0028;SU-001358-P0013;SU-001407-P0013;SU-001892-P0005",
+          "accessed_at": "2026-09-19",
+          "status": "proposed"
+        }
+      },
+      {
+        "proposal_key": "RET3-N1-781",
+        "item_id": "NOM-000781",
+        "batch_id": "M2-N1-0039",
+        "operation": "replace-bounded-chinese-literary-fields",
+        "affected_fields": [
+          "items.kind",
+          "items.notes",
+          "n1.morphology",
+          "n1.morphology_rationale",
+          "n1.novel_sense",
+          "n1.counterexamples",
+          "n1.uncertainty_confidence",
+          "n1.search_scope"
+        ],
+        "preserve_fields": [
+          "zh_form",
+          "first_source_unit",
+          "context_anchor",
+          "canonical_owner_id"
+        ],
+        "revised_record": {
+          "item_id": "NOM-000781",
+          "batch_id": "M2-N1-0039",
+          "zh_form": "梦道",
+          "kind": "other",
+          "context_anchor": "SU-000831#heading",
+          "morphology": "梦中求道/悟道的状态称名整体；不把章题直接判为术名。",
+          "morphology_rationale": "SU831-P0033的‘在修道第二步人之中，被称之为’为既知悟境提供命名，P0035–0036落实它与梦境、求道及融星经验的关系；没有创出或主动施术的命名句。旧‘章题术名整体’不成立。",
+          "novel_sense": "第二步修士所称的深层梦中悟道状态。本次王林追问何为道，感到自身脱离肉身而元神尚在、与青灵星相融；SU833继续写其融星明道及灵力变化。叙述以彭祖一梦得道的传闻作呼应，这是文本内关联，不据此认定一项传授秘术。",
+          "counterexamples": "普通梦境、催眠、元神出窍、蓝梦道尊人名均不入本义。SU1281后创的具名道术及SU1413种魔机制另归1169；后创术能使自身入梦悟道不反证早期状态原本就是该术。",
+          "uncertainty_confidence": "首处为悟境、非新创术的分类高置信。早期状态与后术有命名/叙事联系，但本次已读创术说明明确列梦回远古及散道，未把SU831列为直接组成来源；不武断否认可能的思想影响，也不登记已证传承。",
+          "search_scope": "全书梦道字串394段的首见与标题索引；该索引大量含蓝梦道尊，未全读394段。实际近读831-P0020–0039、833-P0010–0018及1281、1412–1414、1579、1664–1665所列相关段以区别悟境/术法，不将检索量充作覆盖。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "producer-proposal",
+          "items_notes": "本书义：第二步修士所称的深层梦中悟道状态。本次王林追问何为道，感到自身脱离肉身而元神尚在、与青灵星相融；SU833继续写其融星明道及灵力变化。叙述以彭祖一梦得道的传闻作呼应，这是文本内关联，不据此认定一项传授秘术。 边界：普通梦境、催眠、元神出窍、蓝梦道尊人名均不入本义。SU1281后创的具名道术及SU1413种魔机制另归1169；后创术能使自身入梦悟道不反证早期状态原本就是该术。"
+        },
+        "evidence_anchors": [
+          "SU-000831#heading",
+          "SU-000831-P0033",
+          "SU-000831-P0034",
+          "SU-000831-P0035",
+          "SU-000831-P0036",
+          "SU-000833-P0014",
+          "SU-000833-P0015",
+          "SU-001281-P0019",
+          "SU-001281-P0020",
+          "SU-001413-P0011",
+          "SU-001579-P0038"
+        ],
+        "upstream_handling": "只对小说内部状态称名与传闻呼应作判断，不新增彭祖外部源流论证；原先有限无完整上游声明不扩写为穷尽结论。",
+        "revised_record_sha256": "5FACE0C8368DCB7C500AE9C593156C1557E8C705DDAE9601A4673CDD6FED890F",
+        "original_ledger_record_sha256": "670CE89EFD227E8AE78FE07C1C309429A7AF66B44641642E5F8C1F0B38727C1A",
+        "original_package_record_lock": {
+          "path": "data/nomenclature/batches/M2-N1-0039.m2-repair-20260828.producer.json",
+          "item_id": "NOM-000781",
+          "record_sha256": "E26421F4FBBC3D090C268F68987B90BA549AA95345A71B524B4679687A7AD923",
+          "item_subject_sha256": "E5DBD7E5AB6420AD2AB5BF975A03D73E34A56C27E8B02B6C842493D0A061823C"
+        },
+        "local_origin_claim_proposal": {
+          "proposal_key": "RET3-N1-781-LOCAL",
+          "claim_type": "novel-sense",
+          "lineage": "authorial-recombination",
+          "claim_text": "第二步修士所称的深层梦中悟道状态。本次王林追问何为道，感到自身脱离肉身而元神尚在、与青灵星相融；SU833继续写其融星明道及灵力变化。叙述以彭祖一梦得道的传闻作呼应，这是文本内关联，不据此认定一项传授秘术。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000831#heading;SU-000831-P0033;SU-000831-P0034;SU-000831-P0035;SU-000831-P0036;SU-000833-P0014;SU-000833-P0015;SU-001281-P0019;SU-001281-P0020;SU-001413-P0011;SU-001579-P0038",
+          "accessed_at": "2026-09-19",
+          "status": "proposed"
+        }
+      },
+      {
+        "proposal_key": "RET3-N1-1169",
+        "item_id": "NOM-001169",
+        "batch_id": "M2-N1-0059",
+        "operation": "restore-independent-item-with-new-literary-record",
+        "affected_fields": [
+          "items.research_status",
+          "items.notes",
+          "items.recurrence_scope",
+          "n1.entire-literary-record",
+          "forms.ownership"
+        ],
+        "preserve_fields": [
+          "item_id",
+          "zh_form",
+          "kind",
+          "first_source_unit",
+          "context_anchor",
+          "canonical_owner_id"
+        ],
+        "proposed_item_state": "zh-researching",
+        "proposed_recurrence_scope": "cross-volume",
+        "revised_record": {
+          "item_id": "NOM-001169",
+          "batch_id": "M2-N1-0059",
+          "zh_form": "梦道种魔",
+          "kind": "technique",
+          "context_anchor": "SU-001413#heading",
+          "morphology": "[梦道（后创道术名）]＋[种魔（其一种核心作用）]；章题为机制合称，不能拆作梦道种＋魔。",
+          "morphology_rationale": "完整梦道种魔仅见章题；正文SU1413-P0011自称梦道之术，P0013以梦道就是种心魔解释。故保留历史词头作该后创术的题名标签，不宣称角色另外创立或自报一门名称更长的新术。术的正文语义首证在SU1281-P0020，早于标题完整表层，并单列受限称形，不篡改词头首锚。",
+          "novel_sense": "王林在重伤后获助进入道境，将梦回远古与散道感悟融合创出的道术，正文称梦道/梦道之术，是残夜、流月后第三个自创神通、其第一个道术。SU1413对敌用法可在记忆中种入虚幻记忆、使之成为心魔而动摇道基；此章题梦道种魔概括该机制，不是本术全部可能用途。",
+          "counterexamples": "不等于SU831已有的悟道状态，不等于梦回远古或散道两个来源术。SU1414-P0068王林没有刻意留下什么而放弃炼化，不能把每次用术都写成已种魔杀敌。SU1579-P0038–0039同一第三自创术施于己身以悟本源；SU1664–1665又用它改变/融合梦回远古，这是后续应用发展，不据此把所有梦境或关联术都并为此术。",
+          "uncertainty_confidence": "后创身份、创术来源和正文两称高置信；章题四字并非另一次正文固定术名自报。深层悟境可能影响命名，但与831同一术之说无足够证明。后续自我梦境、融合应用已抽查关键反例，未完成全书每次施术机制的穷尽审定。",
+          "search_scope": "全书梦道种魔正文0段、标题仅SU1413；梦道之术20段有索引而非全数近读。实际读1281-P0001–0024、1412-P0060–0068、1413-P0001–0020、1414-P0063–0070、1579-P0034–0042、1664-P0018–0026、1665-P0001–0010，并回读831/833状态反例。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "由小说明示创术、正文称名与章题构成解释此本地术式；不主张作者历史首创，不作外部检索穷尽断言。"
+          },
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "producer-proposal",
+          "items_notes": "本书义：王林在重伤后获助进入道境，将梦回远古与散道感悟融合创出的道术，正文称梦道/梦道之术，是残夜、流月后第三个自创神通、其第一个道术。SU1413对敌用法可在记忆中种入虚幻记忆、使之成为心魔而动摇道基；此章题梦道种魔概括该机制，不是本术全部可能用途。 边界：不等于SU831已有的悟道状态，不等于梦回远古或散道两个来源术。SU1414-P0068王林没有刻意留下什么而放弃炼化，不能把每次用术都写成已种魔杀敌。SU1579-P0038–0039同一第三自创术施于己身以悟本源；SU1664–1665又用它改变/融合梦回远古，这是后续应用发展，不据此把所有梦境或关联术都并为此术。"
+        },
+        "evidence_anchors": [
+          "SU-000831#heading",
+          "SU-000831-P0033",
+          "SU-000831-P0034",
+          "SU-000831-P0035",
+          "SU-000831-P0036",
+          "SU-000833-P0014",
+          "SU-001281-P0019",
+          "SU-001281-P0020",
+          "SU-001412-P0067",
+          "SU-001413#heading",
+          "SU-001413-P0011",
+          "SU-001413-P0013",
+          "SU-001413-P0014",
+          "SU-001413-P0016",
+          "SU-001579-P0038",
+          "SU-001579-P0039",
+          "SU-001413-P0017",
+          "SU-001414-P0068",
+          "SU-001664-P0023",
+          "SU-001665-P0005",
+          "SU-001665-P0007"
+        ],
+        "revised_record_sha256": "AD96E7F464623CD4038696C7C49D949B262EC021F9850B7EE03CD95594EFFE39",
+        "original_ledger_record_sha256": null,
+        "original_package_record_lock": {
+          "path": "data/nomenclature/batches/M2-N1-0059.m2-repair-20260826.producer.json",
+          "item_id": "NOM-001169",
+          "record_sha256": "FED456BCC5D0B3DE0518C629A0EFA050F2D695C9A7C55A3667939BF29AF5BE84",
+          "item_subject_sha256": "D83B8DD0F58F7FC4D46F7D044BF99BD4D486D1D0E42C94863B5F9C4A790195BA"
+        },
+        "local_origin_claim_proposal": {
+          "proposal_key": "RET3-N1-1169-LOCAL",
+          "claim_type": "novel-sense",
+          "lineage": "authorial-recombination",
+          "claim_text": "王林在重伤后获助进入道境，将梦回远古与散道感悟融合创出的道术，正文称梦道/梦道之术，是残夜、流月后第三个自创神通、其第一个道术。SU1413对敌用法可在记忆中种入虚幻记忆、使之成为心魔而动摇道基；此章题梦道种魔概括该机制，不是本术全部可能用途。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-000831#heading;SU-000831-P0033;SU-000831-P0034;SU-000831-P0035;SU-000831-P0036;SU-000833-P0014;SU-001281-P0019;SU-001281-P0020;SU-001412-P0067;SU-001413#heading;SU-001413-P0011;SU-001413-P0013;SU-001413-P0014;SU-001413-P0016;SU-001579-P0038;SU-001579-P0039;SU-001413-P0017;SU-001414-P0068;SU-001664-P0023;SU-001665-P0005;SU-001665-P0007",
+          "accessed_at": "2026-09-19",
+          "status": "proposed"
+        }
+      }
+    ],
+    "soil_long_form_routing": [
+      {
+        "anchor": "SU-000117-P0001",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000233",
+        "reason": "孙有财实际穿土的类称；具体真传/伪术版本未明。",
+        "evidence_anchors": [
+          "SU-000117-P0001",
+          "SU-000117-P0003",
+          "SU-000117-P0004",
+          "SU-000119-P0015"
+        ]
+      },
+      {
+        "anchor": "SU-000117-P0010",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000233",
+        "reason": "王林不会前述遁法，只用铁片挖通道；否定掌握不证明孙之术为真传。",
+        "evidence_anchors": [
+          "SU-000117-P0010"
+        ]
+      },
+      {
+        "anchor": "SU-000124-P0001",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000231",
+        "reason": "王林新学遁法的长形；接SU119研习和SU125对同段逃行的伪术说明。",
+        "evidence_anchors": [
+          "SU-000119-P0025",
+          "SU-000125-P0079"
+        ]
+      },
+      {
+        "anchor": "SU-000125-P0072",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000231",
+        "reason": "同章正在施展的王林术；P0079明定末支分流为伪土遁术。",
+        "evidence_anchors": [
+          "SU-000125-P0079"
+        ]
+      },
+      {
+        "anchor": "SU-000128-P0001",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000231",
+        "reason": "王林携蛟尸回洞府的已学遁法；长形不意味着升级真传。",
+        "evidence_anchors": [
+          "SU-000127-P0050",
+          "SU-000128-P0001",
+          "SU-000125-P0079"
+        ]
+      },
+      {
+        "anchor": "SU-000129-P0063",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000231",
+        "reason": "同一往返尸谷链，P0065又用短形；归弱式，不另造长形秘术。",
+        "evidence_anchors": [
+          "SU-000129-P0063",
+          "SU-000129-P0065"
+        ]
+      },
+      {
+        "anchor": "SU-000146-P0006",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000231",
+        "reason": "被追的王林沉底；邻段土行舟内高等级土遁是追踪者器物能力，须分开。",
+        "evidence_anchors": [
+          "SU-000145-P0026",
+          "SU-000146-P0007"
+        ]
+      },
+      {
+        "anchor": "SU-000157-P0031",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000231",
+        "reason": "王林选择土行之地所擅长者；SU159连续行路自认仍仅皮毛。",
+        "evidence_anchors": [
+          "SU-000157-P0037",
+          "SU-000159-P0028"
+        ]
+      },
+      {
+        "anchor": "SU-000159-P0026",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000231",
+        "reason": "同句长短换称不能施展的遁法，直接表层同指证据，非真术等级证据。",
+        "evidence_anchors": [
+          "SU-000159-P0026",
+          "SU-000159-P0028"
+        ]
+      },
+      {
+        "anchor": "SU-000160-P0088",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000231",
+        "reason": "承前地面加速逃跑；动作并非必须每次沉地下。",
+        "evidence_anchors": [
+          "SU-000159-P0027",
+          "SU-000160-P0088"
+        ]
+      },
+      {
+        "anchor": "SU-000194-P0001",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000231",
+        "reason": "前一相关短形SU192-P0185称久久不曾用出，支持回用旧术；是连续性判断，未宣称通晓其后所有升级。",
+        "evidence_anchors": [
+          "SU-000192-P0185",
+          "SU-000194-P0001"
+        ]
+      },
+      {
+        "anchor": "SU-000661-P0047",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000233",
+        "reason": "后期王林融岩入地的类称；本处不交代版本，不能强接早期伪术或宣布真传。",
+        "evidence_anchors": [
+          "SU-000661-P0047",
+          "SU-000661-P0048"
+        ]
+      },
+      {
+        "anchor": "SU-000746-P0010",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000233",
+        "reason": "后期王林在碎片大陆找地底藏身处，等级及传承未说。",
+        "evidence_anchors": [
+          "SU-000746-P0010",
+          "SU-000746-P0011"
+        ]
+      },
+      {
+        "anchor": "SU-001832-P0008",
+        "surface": "土遁之术",
+        "lexical_family_owner": "NOM-000233",
+        "contextual_owner": "NOM-000233",
+        "reason": "不同于王林的土黄身影融地逃走，不能套同一个弱式实例。",
+        "evidence_anchors": [
+          "SU-001832-P0004",
+          "SU-001832-P0008"
+        ]
+      }
+    ],
+    "form_revision_proposals": [
+      {
+        "record_id": "FORM-000060",
+        "operation": "replace-notes-only",
+        "owner": "NOM-000233",
+        "zh_form": "土遁之术",
+        "context_anchor": "SU-000117-P0001",
+        "relation_type": "alias-surface",
+        "notes": "类称层面的长形首证为孙实际穿土；未证明其版本为真正上古真传或已命名的231。不得自由替换全书；已读王林弱式锚按RET3逐锚路由与231局部称形承载。SU159长短同句只证该弱式的表层同指。"
+      },
+      {
+        "proposal_key": "RET3-FORM-SOIL-WEAK-LONG",
+        "operation": "append-form-proposal",
+        "owner": "NOM-000231",
+        "zh_form": "土遁之术",
+        "context_anchor": "SU-000124-P0001",
+        "relation_type": "alias-surface",
+        "notes": "已知王林所学伪土遁术的受限长表层，首个实际王林肯定施术长形在此。117王林不会土遁的否定句不是他已学伪术首证，孙的版本亦未明；首表层历史仍保留227在117锚。具体适用集合见逐锚路由，不全局占用长形。"
+      },
+      {
+        "record_id": "FORM-000064",
+        "operation": "exclude-duplicate-from-future-active-projection-preserve-history",
+        "owner": "NOM-001240",
+        "zh_form": "雷之本源",
+        "context_anchor": "SU-000777-P0030",
+        "notes": "其旧owner1240本为待退出的短表层，不能再充当746长形的活动owner；与FORM-000245首锚重叠。未来由1062概念层的245承载，历史64不删除，亦不重署1240退出提案。"
+      },
+      {
+        "record_id": "FORM-000245",
+        "operation": "replace-notes-only",
+        "owner": "NOM-001062",
+        "zh_form": "雷之本源",
+        "context_anchor": "SU-000777-P0030",
+        "relation_type": "alias-surface",
+        "notes": "雷属性本源概念的相应称形。首锚是申公虎追溯的对象，不证明已持成熟本源，更不指王林体内那份力量。SU1328-P0010只在王林局部实例内直接换称，持有者和阶段依锚记录。"
+      },
+      {
+        "record_id": "FORM-000246",
+        "operation": "replace-notes-only",
+        "owner": "NOM-001062",
+        "zh_form": "雷本源",
+        "context_anchor": "SU-001606-P0014",
+        "relation_type": "abbreviation",
+        "notes": "此锚是旁人识别王林空门外雷霆的短称；与1062属性概念及王林实例兼容。不可泛指全书同一份王林力量：SU1647-P0033敌手也有雷本源，SU1892-P0006又有不同持有实例。1240现有受限并项方向不因此推翻，本条不重签其退出记录。"
+      },
+      {
+        "record_id": "FORM-000416",
+        "operation": "replace-notes-only",
+        "owner": "NOM-001062",
+        "zh_form": "天地雷霆本源",
+        "context_anchor": "SU-001267-P0020",
+        "relation_type": "other",
+        "notes": "本处叙述王林第五本源的完整长形。天地是此段称形的一部分，不另立概念；746早期追溯与本段同属属性概念但非同一持有链。不得再说746必须成为另一平行owner。"
+      },
+      {
+        "record_id": "FORM-000532",
+        "operation": "reassign-owner-and-replace-notes-proposal",
+        "original_owner": "NOM-000781",
+        "owner": "NOM-001169",
+        "zh_form": "梦道之术",
+        "context_anchor": "SU-001413-P0011",
+        "relation_type": "other",
+        "notes": "正文给王林后创道术的完整称形；不治理SU831早期悟境。梦回远古、散道为创术来源，不是自由别名。"
+      },
+      {
+        "record_id": "FORM-000537",
+        "operation": "reassign-owner-and-replace-notes-proposal",
+        "original_owner": "NOM-000781",
+        "owner": "NOM-001169",
+        "zh_form": "梦道种魔",
+        "context_anchor": "SU-001413#heading",
+        "relation_type": "other",
+        "notes": "此条回到独立1169题名标签，保存原先错接781的历史。标题为梦道＋种魔机制合称，不是以魔为中心的物名，也不声明另有一门与后创梦道不同的新术。"
+      },
+      {
+        "proposal_key": "RET3-FORM-DREAM-ART",
+        "operation": "append-form-proposal",
+        "owner": "NOM-001169",
+        "zh_form": "梦道",
+        "context_anchor": "SU-001281-P0020",
+        "relation_type": "other",
+        "notes": "王林自报在道境所悟、第三神通的正文名称；早于梦道种魔标题，不能叫作从标题机械省略的年代关系。与781同形而异层，只有本次已核后创术锚及明确同一术的后续用例可接，不做全书字符串转移。"
+      }
+    ],
+    "relationship_proposals": [
+      {
+        "proposal_key": "RET3-REL-EARTH-DERIVATION",
+        "from": "NOM-000231",
+        "type": "derived-weak-earth-escape-not-identical-to-true-transmission",
+        "to": "NOM-000233",
+        "anchors": [
+          "SU-000119-P0021",
+          "SU-000119-P0023",
+          "SU-000119-P0024",
+          "SU-000125-P0079"
+        ],
+        "rationale": "伪术是土行遁法借名/末支，不是真传同义项；保留独立231。"
+      },
+      {
+        "proposal_key": "RET3-REL-EARTH-FIVE",
+        "from": "NOM-000233",
+        "type": "true-sense-is-earth-branch-of",
+        "to": "NOM-000232",
+        "anchors": [
+          "SU-000119-P0022",
+          "SU-000119-P0023"
+        ],
+        "rationale": "严格真术义的体系关系，不把每个借名弱式都提升为完整五行大神通。"
+      },
+      {
+        "proposal_key": "RET3-REL-THUNDER-SEEKER",
+        "from": "NOM-001062",
+        "type": "pursued-concept-not-owned-mature-instance",
+        "to": "申公虎@SU-000777",
+        "anchors": [
+          "SU-000777-P0030",
+          "SU-000777-P0031",
+          "SU-000777-P0032"
+        ],
+        "rationale": "追溯者与已完整获得者分开；其未完整雷是研究所得，非以形似自动认本源。"
+      },
+      {
+        "proposal_key": "RET3-REL-THUNDER-INSTANCES",
+        "from": "NOM-001062",
+        "type": "distinct-holder-instances",
+        "to": [
+          "王林",
+          "SU-001647风雷大汉",
+          "SU-001892道魔宗宗主"
+        ],
+        "anchors": [
+          "SU-001647-P0033",
+          "SU-001647-P0034",
+          "SU-001892-P0006"
+        ],
+        "rationale": "同属性概念可被不同人持有，敌我强弱与不同本源的叙述明确排除唯一力量归并。人名只作已读锚人物标签，不新分配人物ID。"
+      },
+      {
+        "proposal_key": "RET3-REL-DREAM-HOMOGRAPH",
+        "from": "NOM-000781",
+        "type": "same-surface-and-thematic-link-not-identity-or-proven-direct-lineage",
+        "to": "NOM-001169",
+        "anchors": [
+          "SU-000831-P0033",
+          "SU-000831-P0036",
+          "SU-001281-P0020",
+          "SU-001413-P0011"
+        ],
+        "rationale": "早期既知悟境和王林后创道术分类不同；同为梦/道主题不能替代同一性证据。"
+      },
+      {
+        "proposal_key": "RET3-REL-DREAM-SOURCES",
+        "from": "NOM-001169",
+        "type": "created-through-understanding-and-fusion-not-alias",
+        "to": [
+          "梦回远古@SU-001413-P0006",
+          "散道之术@SU-001413-P0007"
+        ],
+        "anchors": [
+          "SU-001413-P0006",
+          "SU-001413-P0007",
+          "SU-001413-P0011",
+          "SU-001665-P0007"
+        ],
+        "rationale": "明确创术来源是这两术；后续再次融合不把三者取消独立身份。"
+      }
+    ],
+    "nom_001240_compatibility_check": {
+      "operation": "read-only-compatibility-finding-not-new-retirement-record",
+      "original_record_sha256": "A874D1AC55C711A37D811CB7C2D42B322004C734DFD8B39A3E0B7D56D1561881",
+      "conclusion": "SU1606-P0013–0015当场识别王林雷的短形并项仍可成立，与1062新概念定义兼容。其他16项退出提案不改、不重署。本提案仅限制关联FORM-000246，并排除以已待退役1240充活动owner的重复FORM-000064。",
+      "counterexamples": [
+        "SU1647-P0033–0034同一短形指敌我两份不同阶段本源",
+        "SU1892-P0006不同雷本源说明不是全书唯一王林实例"
+      ],
+      "assembly_condition": "1240原记录及root反审仍由其自己的第三任务裁定；装配不能从其局部同指结论扩成全书王林专有力量，亦不能绕过1062本次新审链。"
+    },
+    "unresolved_limits": [
+      "孙有财SU117真实穿土已确定；取自两只储物袋的玉简排列没有明文标出第二玉简原持有者，不能因此唯一确定他施用的具体版本。保留类称归属和级别未知，不按反审措辞强增确定性。",
+      "王林SU194回用旧土遁的231归属是SU192‘久久不曾用出’与早期学习链支持的连续性判断；SU661/746与异人1832只归类称，不擅认同版本。独立counter可以驳回具体路由而不必恢复一个无边界长形owner。",
+      "1062仅统一雷属性概念，不穷尽各本源持有者的宇宙本体联系；王林多处‘大成’与瑕疵/接近大成语句并存，不在本次校改或强归单一终态。",
+      "1169恢复独立术项不等于断言梦道种魔四字是角色口中另立术名；它保留历史章题词头，正文梦道和梦道之术分配到后创术sense。早期悟境与后创术直接因果/传承关系未证。",
+      "恢复1169及781改kind会使依赖的N1成员、称形、中文来源断言和N0归属投影需要一致装配核对；本任务不改N0 ledger、不改canonical_owner_id，不自行关闭任何审链。",
+      "本次未重新检验233/231/232旧外部中文词源来源；只就本书义作改写。无外部英译资料，也没有新外部中文来源断言。"
+    ],
+    "assembly_contract": {
+      "scope": "仅三条退出提案重审，四个必要N1记录与其明列称形/关系；其余十六条退出记录逐字保留。旧作者与历史proposal/ledger文件不可改署。",
+      "retirement": "227、746保留merge但按新边界；1169 revised disposition retain表示撤销本次退出意图，不能再应用旧merge。原governing_batch_id不改，恢复研究引用既有历史M2-N1-0059，不分配新NOM。",
+      "n1": "四个revised_record是新中文文学生产提案。保留原首锚及stable ID；items_notes映射items.notes。781改kind=other；1169恢复研究状态仅提议zh-researching，不预先放行。旧依赖本地origin claim须有审链地supersede并留历史，新local claim暂为proposed。",
+      "forms": "表内受限称形不可装配成无界同义词。FORM000064只从未来活动投影排除且保留历史；其余行稳定FORM ID保留。新表层仅local proposal_key，root统一分配。梦道同形多owner必须靠sense/anchor区别，不按字符串替换。",
+      "hashes": "本payload为返工提案subject，不是正式M2阶段subject。原记录锁、每个新record锁与输入锁独立校验；独立counter与第三task裁定前不变更旧稿或收据。"
+    }
+  }
+}

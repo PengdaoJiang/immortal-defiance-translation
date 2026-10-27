@@ -1,0 +1,1489 @@
+{
+  "batch_id": "B047",
+  "stage": "第二阶段：锁稿接收及逐项异人文学核查",
+  "status": "experimental_candidate_check_only",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "root_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "identity_evidence": {
+    "rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "session_meta_ordinal": 1,
+    "turn_context": {
+      "ordinal": 1818,
+      "timestamp": "2026-10-03T03:13:46.091Z",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "turn_id": "private-call-0c3e26e4abbf8b8fab"
+    }
+  },
+  "producer_task_id": "01a0ff94-5c59-7730-8206-991ab41af665",
+  "producer_requested_execution": {
+    "model": "gpt-6-luna",
+    "effort": "max",
+    "server_model_independently_verified": false
+  },
+  "frozen_at_utc": "2026-10-03T03:29:50Z",
+  "frozen_time_quality": "公开UTC取样，随后独占新建；非亚秒落盘精确时刻",
+  "raw_reference_base": "build/translation-preparation/tp3-cli-b047-20261003/job-01",
+  "raw_inputs": [
+    {
+      "role": "raw_production_md",
+      "path": "./build/translation-preparation/tp3-cli-b047-20261003/job-01/production.md",
+      "sha256": "E7FB097A3A981AC95EB962D5F143D8AE7FEDFD2DA84C5A2B994BF59A80D8FE96"
+    },
+    {
+      "role": "raw_production_json",
+      "path": "./build/translation-preparation/tp3-cli-b047-20261003/job-01/production.json",
+      "sha256": "51DB0E04D39153F1BE3C3A2A50FE4ED0C8BD9DACD410229BC40316C1B371F7A9"
+    },
+    {
+      "role": "raw_request",
+      "path": "./build/translation-preparation/tp3-cli-b047-20261003/job-01/request.json",
+      "sha256": "E9296AFCD4E6EAE6B15831923C2A0DDD3BCF55F4668237C4A55394B882E96EB3"
+    }
+  ],
+  "canonical_original_byte_copies": [
+    {
+      "role": "canonical_production_md",
+      "path": "./docs/research/translation-preparation/tp3-b047-production.md",
+      "sha256": "E7FB097A3A981AC95EB962D5F143D8AE7FEDFD2DA84C5A2B994BF59A80D8FE96"
+    },
+    {
+      "role": "canonical_production_json",
+      "path": "./build/translation-preparation/tp3-v3/b047-production.json",
+      "sha256": "51DB0E04D39153F1BE3C3A2A50FE4ED0C8BD9DACD410229BC40316C1B371F7A9"
+    }
+  ],
+  "initial_coverage_audit": {
+    "role": "initial_coverage_audit",
+    "path": "./build/translation-preparation/tp3-v3/b047-initial-coverage-audit.json",
+    "sha256": "C10FBC456878F0E47B8FE39CB884F40CD1089C4439ED2E306C8C05AB2B24B2A2",
+    "single_existing_helper_run": true,
+    "identity_verified_via_public_thread_started_and_host_record": true,
+    "host_terminal": {
+      "status": "completed",
+      "started_at": "2026-10-03T02:25:08.059470+00:00",
+      "task_id": "01a0ff94-5c59-7730-8206-991ab41af665",
+      "exit_code": 0,
+      "finished_at": "2026-10-03T03:08:47.226781+00:00"
+    },
+    "turn_completed": true,
+    "exact_complete_display": true,
+    "displayed_paragraphs": 1943,
+    "displayed_characters": 101523,
+    "last_paragraph": "SU-001504-P0050",
+    "missing_or_partial": [],
+    "not_literary_judgment": true
+  },
+  "inputs": [
+    {
+      "role": "baseline",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "role": "critical",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "reader_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest_receive_rules",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "workspace_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    }
+  ],
+  "blind": {
+    "md": {
+      "path": "./docs/research/translation-preparation/tp3-b047-blind.md",
+      "sha256": "AE72C026B7699D488C28534EF7FC67015EA1C31210C2E323192912BBA2B5602E"
+    },
+    "json": {
+      "path": "./build/translation-preparation/tp3-v3/b047-blind.json",
+      "sha256": "F2B090894D810A7CAA6FC909B207DDF40183E682C412EA85AC0639FDFA167F9F"
+    },
+    "frozen_at_utc": "2026-10-03T03:07:27Z",
+    "fixed_read_order": [
+      1473,
+      1488,
+      1504
+    ],
+    "original_bytes_preserved": true,
+    "fixed_and_unselected_text_read": true,
+    "reused_previous_public_displays": true,
+    "no_reread_or_reselection_of_fixed_sources": true,
+    "prior_exposure": {
+      "not_fresh_context": true,
+      "previous_work": [
+        "B027",
+        "B023-C11 supplement",
+        "B025/B028/B031 additions",
+        "B032",
+        "B037-N01 supplement",
+        "B040 stage1/stage2",
+        "B042 stage1/stage2"
+      ],
+      "nearby_actual_prior_display": {
+        "SU-001505-P0028": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0029": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0030": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0031": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0032": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0033": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0034": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0035": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0036": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0037": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0038": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0039": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0040": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0041": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0042": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001505-P0043": {
+          "chunk_id": "01b5e6",
+          "ordinal": 1459,
+          "timestamp": "2026-10-03T02:32:43.367Z"
+        },
+        "SU-001480-P0006": {
+          "chunk_id": "ee440b",
+          "ordinal": 1657,
+          "timestamp": "2026-10-03T02:50:43.685Z"
+        }
+      },
+      "locally_significant": [
+        "1505-P0028—0043 from own B040 stage2: 木冰眉/柳眉 declarations, 水道子 linkage and adjacent combat; not repeated this stage",
+        "1480-P0006 from own B042 雷分 query: companion thunder into bloodsword"
+      ],
+      "prior_location_audit_not_claimed_as_all_book_memory_inventory": true,
+      "no_prior_b047_candidate_or_production_log_read": true,
+      "later_evidence_not_backfilled_into_current_scene": true
+    }
+  },
+  "independence": {
+    "distinct_producer_checker_ids": true,
+    "no_root_or_other_review_answers_read": true,
+    "scope": "只本批11原项、自身8普通先行观察及必要源内补证",
+    "post_blind_exposure": {
+      "B043_additions_inputs": [
+        {
+          "role": "post_blind_B043_additions_md",
+          "path": "./docs/research/translation-preparation/tp3-b043-additions-check.md",
+          "sha256": "65126F7C6E6F0D631F2A29B7077B435263C717ABFF3C08B8EAE36E0578D69244"
+        },
+        {
+          "role": "post_blind_B043_additions_json",
+          "path": "./build/translation-preparation/tp3-v3/b043-additions-check.json",
+          "sha256": "C50C7128276596708D1A18FDCB9A58B9A2F9781C039C675588EC20D47C0E6CAA"
+        }
+      ],
+      "source_displays": [
+        {
+          "chunk_id": "d93ad8",
+          "utc": "2026-10-03T03:13:51.708Z",
+          "range": [
+            "SU-001375-P0001",
+            "SU-001375-P0057"
+          ]
+        },
+        {
+          "chunk_id": "84e66c",
+          "utc": "2026-10-03T03:13:57.704Z",
+          "range": [
+            "SU-001376-P0001",
+            "SU-001376-P0057"
+          ]
+        }
+      ],
+      "disclosed_as_after_blind": true,
+      "not_backfilled": true
+    },
+    "order": {
+      "serial_raw_hash": {
+        "chunk": "d97d31",
+        "ordinal": 1889,
+        "timestamp": "2026-10-03T03:18:27.106Z"
+      },
+      "audit": {
+        "chunk": "c5c518",
+        "ordinal": 1896,
+        "timestamp": "2026-10-03T03:18:35.686Z"
+      },
+      "complete_candidate_md": {
+        "chunk": "b40f82",
+        "ordinal": 1908,
+        "timestamp": "2026-10-03T03:18:55.105Z"
+      },
+      "raw_canonical_storage": {
+        "chunk": "43990e",
+        "ordinal": 1915,
+        "timestamp": "2026-10-03T03:19:15.565Z"
+      }
+    },
+    "first_raw_content_display": {
+      "chunk_id": "4e3458",
+      "ordinal": 1901,
+      "timestamp": "2026-10-03T03:18:43.025Z"
+    },
+    "blind_hash_check_before_any_candidate_content": {
+      "chunk_id": "dbee82",
+      "ordinal": 1857,
+      "timestamp": "2026-10-03T03:15:31.365Z"
+    },
+    "claim_boundary": "先行冻结早于本任务候选接触，不声称早于原作者稿内最终时钟样本；原作者completed_at03:07:00为稿前取时，宿主finished_at03:08:47为执行终态，时间性质分开。"
+  },
+  "verdicts": [
+    {
+      "id": "B047-C01",
+      "disposition": "保留",
+      "merge_ready": "1474-P0001—P0005吕家一道道封命传音，是传讯通道，未点定首句具体传讯者；1500-P0028—P0033近万云海修士现场反复吼云海荣耀，三行标点递进。分清传音、公开群呼和重复节奏，不配三个独立说话人或将群声改成王林独白。",
+      "use": "传讯／群呼通道与声源、节奏选择。",
+      "anchors": [
+        "SU-001474-P0001",
+        "SU-001474-P0002",
+        "SU-001474-P0003",
+        "SU-001474-P0004",
+        "SU-001474-P0005",
+        "SU-001500-P0028",
+        "SU-001500-P0029",
+        "SU-001500-P0030",
+        "SU-001500-P0031",
+        "SU-001500-P0033"
+      ],
+      "TP4_benefit_measured": false
+    },
+    {
+      "id": "B047-C02",
+      "disposition": "保留，细化旧吼声道",
+      "merge_ready": "1463-P0058—P0065旧吼来自古墓意志、道古烨寞残留神念，最初外人听不到，经王林神识、肉身、喉咙在张口时传出；1481-P0009—P0013此刻王林主动张口催道古之吼，旁白说不及旧吼震伤大能、震退掌尊之效。王林是旧吼的传出通道，不能因此把旧吼的源与威能写成本次自主之吼。",
+      "use": "发声来源、口部动作与两次时点。",
+      "anchors": [
+        "SU-001463-P0058",
+        "SU-001463-P0059",
+        "SU-001463-P0060",
+        "SU-001463-P0065",
+        "SU-001481-P0007",
+        "SU-001481-P0009",
+        "SU-001481-P0010",
+        "SU-001481-P0013"
+      ],
+      "TP4_benefit_measured": false
+    },
+    {
+      "id": "B047-C03",
+      "disposition": "保留并修正共指",
+      "merge_ready": "652-P0026—P0046及P0059以青年、他与孙凌自报呈现房府看守；1490-P0026女扮男装的小修士、P0032女修孙凌，亦或者说，是孙灵，明确当前老妇人、旧故人共指同一人。保留两个名称原字及各处性别呈现，勿前移当前揭示，也勿把原字校改未裁写成人物身份未明。只比较所引两处，不声称查定全书最早揭示。",
+      "use": "同人称名、代词和信息披露边界。",
+      "anchors": [
+        "SU-000652-P0026",
+        "SU-000652-P0028",
+        "SU-000652-P0034",
+        "SU-000652-P0045",
+        "SU-000652-P0059",
+        "SU-001490-P0015",
+        "SU-001490-P0026",
+        "SU-001490-P0030",
+        "SU-001490-P0032",
+        "SU-001490-P0040",
+        "SU-001490-P0041"
+      ],
+      "TP4_benefit_measured": false
+    },
+    {
+      "id": "B047-C04",
+      "disposition": "保留并修正未决范围",
+      "merge_ready": "1498-P0058—P0067当铺中年男子接水道子传音称云锋子、谈定神术；1501-P0039—P0052算盘珠与中年男子交手，1502-P0016—P0017同一中年男子心中惋惜定神术买卖、自称云峰子，P0024旁白称云锋子；1503-P0014及P0027旁白、1504-P0008及P0017称云烽子。局部承接支持同一人，名称三形照录；未裁的是字形关系，不能另外造三人。",
+      "use": "防止异字分人及静默统一；P0017内心句不改成公开自报。",
+      "anchors": [
+        "SU-001498-P0058",
+        "SU-001498-P0065",
+        "SU-001498-P0067",
+        "SU-001501-P0039",
+        "SU-001501-P0040",
+        "SU-001501-P0050",
+        "SU-001502-P0016",
+        "SU-001502-P0017",
+        "SU-001502-P0024",
+        "SU-001503-P0014",
+        "SU-001503-P0027",
+        "SU-001504-P0008",
+        "SU-001504-P0017"
+      ],
+      "TP4_benefit_measured": false
+    },
+    {
+      "id": "B047-C05",
+      "disposition": "保留，纳入先行O4最小称谓边界",
+      "merge_ready": "1484-P0041古奴灵动、1485-P0048古奴周瑾均为王林召出时说的称谓＋人名；后者出现后鲁夫子惊呼两个第三步奴仆。1487-P0050—P0051分别叙述炼化与古奴印压制，1488-P0009—P0017鲁夫子仍待以大能道友，同时明说王林尚未真正第三步。古奴为共同身份前缀，不是姓或新人物；道友礼称不表示解除奴关系，也不把王林直接升作第三步。",
+      "use": "称谓词界、奴关系与礼称并存，保持说话者和时点。",
+      "anchors": [
+        "SU-001484-P0040",
+        "SU-001484-P0041",
+        "SU-001484-P0052",
+        "SU-001484-P0053",
+        "SU-001485-P0048",
+        "SU-001485-P0049",
+        "SU-001485-P0063",
+        "SU-001487-P0050",
+        "SU-001487-P0051",
+        "SU-001488-P0009",
+        "SU-001488-P0010",
+        "SU-001488-P0014",
+        "SU-001488-P0017"
+      ],
+      "TP4_benefit_measured": false
+    },
+    {
+      "id": "B047-C06",
+      "disposition": "保留并修正共指",
+      "merge_ready": "1498-P0020水道子传念称太阿罗，1502-P0020再吼此名，随后赤足男子现身并于P0023自报化形之修，大阿罗；1503-P0033旁白再称太阿罗。此场呼出、现身、自报强支持同一人；保两原字，不把是否讹字／异写／别称尚未裁说成两个身份未定。化形之修是自述身份限定，不与大阿罗合成姓名。",
+      "use": "称名、身份前缀与发话归属。",
+      "anchors": [
+        "SU-001498-P0020",
+        "SU-001498-P0021",
+        "SU-001502-P0020",
+        "SU-001502-P0021",
+        "SU-001502-P0022",
+        "SU-001502-P0023",
+        "SU-001502-P0026",
+        "SU-001503-P0033"
+      ],
+      "TP4_benefit_measured": false
+    },
+    {
+      "id": "B047-C07",
+      "disposition": "保留，限局部词类",
+      "merge_ready": "923-P0042葬土与残金等五行逆转并列，P0044释葬仙之土；926-P0021—P0030黑土、葬土风暴为土类术法呈现。1487-P0039王族法器，妖刀，葬土是古妖呼名，P0040—P0048具紫色镰刀形并被王林手掌抓住。按土类术语与此场刀名分列，不据同字认同物，也不判作者绝无借义联系。",
+      "use": "词界、类别及局部呼名，避免把具象法器改成土质材料。",
+      "anchors": [
+        "SU-000923-P0041",
+        "SU-000923-P0042",
+        "SU-000923-P0044",
+        "SU-000926-P0021",
+        "SU-000926-P0027",
+        "SU-000926-P0028",
+        "SU-000926-P0030",
+        "SU-001487-P0039",
+        "SU-001487-P0040",
+        "SU-001487-P0041",
+        "SU-001487-P0045",
+        "SU-001487-P0048"
+      ],
+      "TP4_benefit_measured": false
+    },
+    {
+      "id": "B047-C08",
+      "disposition": "保留并改正当前声源未明",
+      "merge_ready": "1174-P0046—P0049由苍松子说明铭志者来历，或许已经死了是人物话语中的不确定性，不升格为旁白已证实死者。1494-P0028—P0033影子从幽冥魂口飘出，经文声在P0029明确从那些身影中传出，王林辨为铭志者；1495-P0001—P0004旁白承称铭志者并写齐声嘶吼与王林耳边喃喃。1494-P0029集体声源已明，1495-P0004只记王林耳边喃喃，不再定其具体发声方式；不把明确群声指为兽肉口吟经，也不逐句指定某个无名影子。",
+      "use": "人物解释的确定性、集体声源和各阶段听闻。",
+      "anchors": [
+        "SU-001174-P0039",
+        "SU-001174-P0043",
+        "SU-001174-P0046",
+        "SU-001174-P0047",
+        "SU-001174-P0049",
+        "SU-001494-P0028",
+        "SU-001494-P0029",
+        "SU-001494-P0030",
+        "SU-001494-P0031",
+        "SU-001494-P0033",
+        "SU-001494-P0064",
+        "SU-001495-P0001",
+        "SU-001495-P0002",
+        "SU-001495-P0004"
+      ],
+      "TP4_benefit_measured": false
+    },
+    {
+      "id": "B047-C09",
+      "disposition": "保留并解除不必要的次序未决",
+      "merge_ready": "1492-P0033—P0034外封先成；1493-P0061—P0063至1494-P0016魂封成，P0017列三封且明说完成两样、只剩最后；1494-P0023—P0025七彩使外封及魂封受损，1495仍有残封联系；1496-P0001—P0002外封恢复，P0018—P0020魂封再成、只差内部血肉封，P0026—P0030内封完成；P0031—P0035宣封、接封、三封运转、半柱香后温和低头及血肉相连。三封列举顺序不是动作顺序；实际先外后魂再内及受损重成可读清，无须保留全局次序未明。接封是王林命令，不将此前未完步骤提前写成稳定本命关系。并保1504吼声在他人耳中愤怒、旁白实为恐惧，命兽寻安抚及仿若无形绳，不写实物束缚或已冲出攻击。",
+      "use": "命令／完成、受损／恢复、外封／魂封／内部血肉封、内界／身体区别；纳入先行O6。",
+      "anchors": [
+        "SU-001492-P0033",
+        "SU-001492-P0034",
+        "SU-001493-P0031",
+        "SU-001493-P0032",
+        "SU-001493-P0059",
+        "SU-001493-P0061",
+        "SU-001493-P0063",
+        "SU-001494-P0016",
+        "SU-001494-P0017",
+        "SU-001494-P0023",
+        "SU-001494-P0024",
+        "SU-001494-P0025",
+        "SU-001495-P0006",
+        "SU-001495-P0009",
+        "SU-001495-P0031",
+        "SU-001495-P0057",
+        "SU-001496-P0001",
+        "SU-001496-P0002",
+        "SU-001496-P0018",
+        "SU-001496-P0019",
+        "SU-001496-P0020",
+        "SU-001496-P0023",
+        "SU-001496-P0026",
+        "SU-001496-P0028",
+        "SU-001496-P0030",
+        "SU-001496-P0031",
+        "SU-001496-P0032",
+        "SU-001496-P0033",
+        "SU-001496-P0034",
+        "SU-001496-P0035",
+        "SU-001504-P0003",
+        "SU-001504-P0004",
+        "SU-001504-P0014",
+        "SU-001504-P0025",
+        "SU-001504-P0027"
+      ],
+      "TP4_benefit_measured": false
+    },
+    {
+      "id": "B047-C10",
+      "disposition": "保留最小区分，撤去可能同物的正向提示与物史阻塞",
+      "merge_ready": "1480-P0002—P0008明确现场聚雪、古神血、极境一丝炼成血色长剑，送西子凤并融入她为本命之宝。1476-P0033—P0037在造赠之前王林已用血剑；1501-P0005—P0020王林一侧的血剑破山、杀敌吸生机，并说第三步与拓森肉身也挡不住。按两处各自局部承接记名，勿把后段血剑先注为西子凤新造本命剑；同名不形成同物的积极证据。无需查全器物史或裁尽所有血剑关系才完成本卡。未据未显示宽泛查询或全章缺席证明绝不回收。",
+      "use": "区分现场造赠之剑与后来血剑承接，防止同名自动合物。",
+      "anchors": [
+        "SU-001480-P0002",
+        "SU-001480-P0003",
+        "SU-001480-P0004",
+        "SU-001480-P0006",
+        "SU-001480-P0008",
+        "SU-001476-P0033",
+        "SU-001476-P0035",
+        "SU-001476-P0037",
+        "SU-001501-P0005",
+        "SU-001501-P0007",
+        "SU-001501-P0014",
+        "SU-001501-P0018",
+        "SU-001501-P0020"
+      ],
+      "TP4_benefit_measured": false
+    },
+    {
+      "id": "B047-C11",
+      "disposition": "保留并补足条件／实做／未成",
+      "merge_ready": "1498-P0041—P0048仙域声音命水道子融铃入封界大阵、可延缓百年，旁白说水道子根本未打算如此；1502-P0040—P0051喷铃抵拳，金波使阵显现，阵显现不等于铃已融合入阵。1503-P0006—P0013王林收拳略分、水道子喷血吼爆、铃自爆，力量实际用于攻击；P0014—P0024毁云海危险为将发生，P0050—P0055幽冥受命吞下风暴，不能写云海已灭。源有1502-P0042碰到与1503-P0006将要碰到的叙述接合，保原锚，不补造触碰回放；1498-P0045及1503-P0015/P0017金色灵动在铃动作链里是原字，不另造灵动上人介入。",
+      "use": "条件、命令、实做与被阻结果；攻击铃与封阵关系勿过度简化。",
+      "anchors": [
+        "SU-001498-P0041",
+        "SU-001498-P0042",
+        "SU-001498-P0044",
+        "SU-001498-P0045",
+        "SU-001498-P0047",
+        "SU-001498-P0048",
+        "SU-001502-P0040",
+        "SU-001502-P0041",
+        "SU-001502-P0042",
+        "SU-001502-P0044",
+        "SU-001502-P0050",
+        "SU-001502-P0060",
+        "SU-001503-P0006",
+        "SU-001503-P0007",
+        "SU-001503-P0008",
+        "SU-001503-P0009",
+        "SU-001503-P0010",
+        "SU-001503-P0011",
+        "SU-001503-P0012",
+        "SU-001503-P0013",
+        "SU-001503-P0014",
+        "SU-001503-P0015",
+        "SU-001503-P0017",
+        "SU-001503-P0019",
+        "SU-001503-P0023",
+        "SU-001503-P0050",
+        "SU-001503-P0053",
+        "SU-001503-P0054",
+        "SU-001503-P0055"
+      ],
+      "TP4_benefit_measured": false
+    }
+  ],
+  "verdict_counts": {
+    "original_candidates": 11,
+    "retained_minimal_cards": 11,
+    "withdrawn_cards": 0,
+    "material_corrections": [
+      "C03共指与字形未裁分开",
+      "C04三形同一局部承接",
+      "C06太／大同场一人",
+      "C08当前影群声源明确；旧解释来自苍松子",
+      "C09动作次序明确，不将三封列举当顺序",
+      "C10不保可能同物正向提示或物史阻塞",
+      "C11区分铃自爆、毁域未成与攻击用途"
+    ]
+  },
+  "blind_observation_dispositions": [
+    {
+      "id": "O1",
+      "disposition": "普通查读，未升独立候选",
+      "fact_checked_against_actual_source": true,
+      "summary": "当前王林已据修为、复活难度回看向家的旧术，叙述明确批判其欺骗及损害；P0010特写事后看去，P0013明说当时未完全懂得。正确注入生机的可能性与向家此番险恶做法分开；王林当前仍要问对方为什么这样做，未给动机答案。",
+      "use_boundary": "若跨章整理七夕之术／复活方法，保当时与后来认识的时点，勿把向家这个做法扩成一切生机注入都害人，勿替此处补动机。可能只需正常邻文，收益未经测试。",
+      "anchors": [
+        "SU-001473-P0005",
+        "SU-001473-P0007",
+        "SU-001473-P0009",
+        "SU-001473-P0010",
+        "SU-001473-P0012",
+        "SU-001473-P0013",
+        "SU-001473-P0015",
+        "SU-001473-P0016"
+      ]
+    },
+    {
+      "id": "O2",
+      "disposition": "普通查读，未升独立候选",
+      "fact_checked_against_actual_source": true,
+      "summary": "1472最小邻文将“此事，无碍”绑定棺内向家老祖发言，两个黑衣老者据此放心；1473直接复现四字，旁白点明他不知道王林已经来，形成反讽。王林先平静说命令，三个“滚出来”是掀起的回音与咆哮效果，不是另三人发言。",
+      "use_boundary": "保存复现四字的声源、自信与反讽，以及一句命令被放大的重复形式，不将回声另配说话者；只补了发话所必需的邻文。",
+      "anchors": [
+        "SU-001472-P0053",
+        "SU-001472-P0055",
+        "SU-001472-P0056",
+        "SU-001472-P0057",
+        "SU-001472-P0058",
+        "SU-001473-P0001",
+        "SU-001473-P0002",
+        "SU-001473-P0003",
+        "SU-001473-P0026",
+        "SU-001473-P0027",
+        "SU-001473-P0028",
+        "SU-001473-P0029",
+        "SU-001473-P0030",
+        "SU-001473-P0031",
+        "SU-001473-P0036"
+      ]
+    },
+    {
+      "id": "O3",
+      "disposition": "普通查读，未升独立候选",
+      "fact_checked_against_actual_source": true,
+      "summary": "毁掉的是外围九颗修真星，其上驻守修士与二十七个把持阵法老者死亡；其余小星修士喷血，东临本星地裂山毁海啸，后来仍布三向阵法与剩余小星漩涡。不是东临主星已毁或其上所有修士一概死尽。",
+      "use_boundary": "数量和主受就在本章充分邻文，正常查读即可，勿扩战力或死者清单。",
+      "anchors": [
+        "SU-001473-P0040",
+        "SU-001473-P0041",
+        "SU-001473-P0042",
+        "SU-001473-P0044",
+        "SU-001473-P0045",
+        "SU-001473-P0055",
+        "SU-001473-P0060"
+      ]
+    },
+    {
+      "id": "O4",
+      "disposition": "并入C05最小称谓边界",
+      "fact_checked_against_actual_source": true,
+      "summary": "灵动自称灵动族老祖，周瑾自称奉天狼族老祖，均来自界外太古星辰；鲁夫子仍把王林之奴看为与己等同的大能道友，并请坐饮酒。鲁夫子所见同符及强行炼奴的判断，和礼貌道友称呼并存；P0017同时明说王林还未真正成为第三步。",
+      "use_boundary": "按说话者和当前角色保持称呼，不把道友等同已解除奴仆关系，也不因驱使两大能就把王林升作第三步；只需最小称名，不建人物表。",
+      "anchors": [
+        "SU-001488-P0004",
+        "SU-001488-P0006",
+        "SU-001488-P0009",
+        "SU-001488-P0010",
+        "SU-001488-P0011",
+        "SU-001488-P0014",
+        "SU-001488-P0015",
+        "SU-001488-P0016",
+        "SU-001488-P0017",
+        "SU-001488-P0020",
+        "SU-001488-P0043"
+      ]
+    },
+    {
+      "id": "O5",
+      "disposition": "普通查读，未升独立候选",
+      "fact_checked_against_actual_source": true,
+      "summary": "鲁夫子的外交变化与界外备战、来客经历及化解不快在原文有说明；金龙仙人仙子等以虚影／幻化展现礼仪，不凭这些画面另造真实迎宾人物。对饮说“相逢一杯泯私怨”。王林只挑选一些经历、重点如颠落之地不提，与散灵已无联系；听众称赞不意味着他们获得全部秘密。",
+      "use_boundary": "可能保存私怨措辞与叙述选择／知情边界，不擅改为其他熟语，不把后文秘密借转述全提前；礼仪动作普通阅读即可，不追动机史。",
+      "anchors": [
+        "SU-001488-P0021",
+        "SU-001488-P0023",
+        "SU-001488-P0026",
+        "SU-001488-P0031",
+        "SU-001488-P0032",
+        "SU-001488-P0034",
+        "SU-001488-P0035",
+        "SU-001488-P0036",
+        "SU-001488-P0037",
+        "SU-001488-P0043",
+        "SU-001488-P0047",
+        "SU-001488-P0055",
+        "SU-001488-P0057"
+      ]
+    },
+    {
+      "id": "O6",
+      "disposition": "并入C09本命关系与感受／动作限定",
+      "fact_checked_against_actual_source": true,
+      "summary": "幽冥兽最初吼声在听众耳中似愤怒，旁白明确实际是恐惧；它因本命相连寻王林安抚，轻柔拱头却有猛烈实际撞力。安抚后才转为狰狞威吓、毛竖与前冲趋势。原句无形绳是仿若，它未冲出王林身边，也未实写王林已命令它攻击。",
+      "use_boundary": "保听觉外观／内在感受的落差及两段吼声改变，避免自始至终都写愤怒或补真实绳索与已发生攻击；不追兽类能力全史。",
+      "anchors": [
+        "SU-001504-P0001",
+        "SU-001504-P0003",
+        "SU-001504-P0004",
+        "SU-001504-P0005",
+        "SU-001504-P0011",
+        "SU-001504-P0012",
+        "SU-001504-P0013",
+        "SU-001504-P0014",
+        "SU-001504-P0023",
+        "SU-001504-P0024",
+        "SU-001504-P0025",
+        "SU-001504-P0026",
+        "SU-001504-P0027"
+      ]
+    },
+    {
+      "id": "O7",
+      "disposition": "普通查读，未升独立候选",
+      "fact_checked_against_actual_source": true,
+      "summary": "周德、云烽子及其他修士先有羡慕贪念，见撒娇撞力后放弃；“养祖宗”是周德段引语中的诙谐夸张，云烽子一段明确暗道。不能把这些一概配成公开合唱或把养祖宗当实际养育长辈的事件。",
+      "use_boundary": "语气、声源和喜剧反转均在本段可得，正常查读即可，不额外预制人物心思史。",
+      "anchors": [
+        "SU-001504-P0007",
+        "SU-001504-P0008",
+        "SU-001504-P0009",
+        "SU-001504-P0015",
+        "SU-001504-P0016",
+        "SU-001504-P0017",
+        "SU-001504-P0018",
+        "SU-001504-P0020",
+        "SU-001504-P0021",
+        "SU-001504-P0022"
+      ]
+    },
+    {
+      "id": "O8",
+      "disposition": "普通查读，未升独立候选",
+      "fact_checked_against_actual_source": true,
+      "summary": "这里打出方才未打出的第二拳，寒冰盖在虚幻拳影上后崩溃，拳影未爆开；随后水道子双臂与肉身被毁，元神在肉身瓦解前逃遁，尚未被取命。末段神宗长老／云海大能／封尊之奴是他求生自述，愿为王林成奴是提议，非王林已接受或已完成炼奴。",
+      "use_boundary": "保实体／拳影的受事、冰碎／拳存、肉身／元神状态与将发生／已经发生之别，不把既知1505后事提前交成本章事实。",
+      "anchors": [
+        "SU-001504-P0033",
+        "SU-001504-P0035",
+        "SU-001504-P0036",
+        "SU-001504-P0037",
+        "SU-001504-P0038",
+        "SU-001504-P0040",
+        "SU-001504-P0043",
+        "SU-001504-P0044",
+        "SU-001504-P0047",
+        "SU-001504-P0048",
+        "SU-001504-P0049",
+        "SU-001504-P0050"
+      ]
+    }
+  ],
+  "new_proposals": [
+    {
+      "id": "B047-N01",
+      "status": "新增观察与用途假设，待异人核查；本任务不得自核接受",
+      "title": "同次百鞭动作的昆极／昆季原字",
+      "observation": "1496-P0007称昆极鞭，P0008—P0013连续抽同一幽冥兽至九十九鞭；P0014最后第一百鞭写这昆季鞭。局部连续指称提示同物，未另拿鞭或叙述变换名称。",
+      "use_hypothesis": "若整理此处法器词条，保两原字及同次动作的局部承接，避免另造第二鞭；正式校字未裁。",
+      "anchors": [
+        "SU-001496-P0004",
+        "SU-001496-P0007",
+        "SU-001496-P0008",
+        "SU-001496-P0009",
+        "SU-001496-P0010",
+        "SU-001496-P0012",
+        "SU-001496-P0013",
+        "SU-001496-P0014",
+        "SU-001496-P0015"
+      ],
+      "TP4_benefit_measured": false,
+      "not_object_history": true
+    }
+  ],
+  "cost": {
+    "check_source_calls": 25,
+    "check_paragraphs": 1137,
+    "check_characters": 59373,
+    "outside_batch_source_calls": 6,
+    "outside_batch_paragraphs": 111,
+    "outside_batch_characters": 5412,
+    "query_calls": 0,
+    "within_check_repeated_actual_paragraphs": 0,
+    "source_recovery_calls": 0,
+    "failed_reader_calls": 0,
+    "source_first_reused": {
+      "fixed_source_calls": 3,
+      "fixed_paragraphs": 174,
+      "fixed_characters": 9524,
+      "extra_source_calls": 1,
+      "extra_paragraphs": 10,
+      "extra_characters": 558,
+      "repeat_source_calls": 0,
+      "recovery_source_calls": 0,
+      "query_calls": 0,
+      "failed_source_calls": 0
+    },
+    "additional_reference_note": "第二阶段25次显示中19次在B047范围、6次为外部最小邻证；652两次为不重叠分段。首次／已读复用／额外／恢复分别记，不据24参考追数量。先行旧曝光如1480-P0006仍照原先行披露，不称所有显示此前全未知。",
+    "metadata_note": "接收时全量审核与production JSON并排输出被截断，后以必要元数据和完整production MD恢复；不是小说显示缺口，不重审初选全日志、不追附属次数差异。1174请求至P0053，实际源止P0052，如实记P0035—P0052，无缺读P0053之称。",
+    "save_note": "合并保存的命令超过Windows长度限制，CreateProcess未启动；再次确认两新文件不存在后，使用现有文件编辑工具分步新建。未改旧锁，未新增脚本。"
+  },
+  "actual_source_displays": [
+    {
+      "phase": "check",
+      "chunk_id": "017888",
+      "public_output_ordinal": 1924,
+      "timestamp": "2026-10-03T03:19:39.369Z",
+      "range": [
+        "SU-001474-P0001",
+        "SU-001474-P0012"
+      ],
+      "paragraphs": 12,
+      "body_characters": 580,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "d5ef2f",
+      "public_output_ordinal": 1924,
+      "timestamp": "2026-10-03T03:19:39.369Z",
+      "range": [
+        "SU-001481-P0001",
+        "SU-001481-P0054"
+      ],
+      "paragraphs": 54,
+      "body_characters": 3124,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "448bb0",
+      "public_output_ordinal": 1924,
+      "timestamp": "2026-10-03T03:19:39.369Z",
+      "range": [
+        "SU-001463-P0052",
+        "SU-001463-P0065"
+      ],
+      "paragraphs": 14,
+      "body_characters": 619,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "ef4616",
+      "public_output_ordinal": 1933,
+      "timestamp": "2026-10-03T03:19:51.181Z",
+      "range": [
+        "SU-001500-P0001",
+        "SU-001500-P0068"
+      ],
+      "paragraphs": 68,
+      "body_characters": 3311,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "1eaabf",
+      "public_output_ordinal": 1933,
+      "timestamp": "2026-10-03T03:19:51.181Z",
+      "range": [
+        "SU-000652-P0025",
+        "SU-000652-P0046"
+      ],
+      "paragraphs": 22,
+      "body_characters": 1007,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "6d6801",
+      "public_output_ordinal": 1933,
+      "timestamp": "2026-10-03T03:19:51.181Z",
+      "range": [
+        "SU-001490-P0001",
+        "SU-001490-P0064"
+      ],
+      "paragraphs": 64,
+      "body_characters": 3168,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "4faae4",
+      "public_output_ordinal": 1944,
+      "timestamp": "2026-10-03T03:20:18.720Z",
+      "range": [
+        "SU-000652-P0047",
+        "SU-000652-P0064"
+      ],
+      "paragraphs": 18,
+      "body_characters": 889,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "089e5b",
+      "public_output_ordinal": 1944,
+      "timestamp": "2026-10-03T03:20:18.720Z",
+      "range": [
+        "SU-001498-P0001",
+        "SU-001498-P0067"
+      ],
+      "paragraphs": 67,
+      "body_characters": 3176,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "f0a257",
+      "public_output_ordinal": 1944,
+      "timestamp": "2026-10-03T03:20:18.720Z",
+      "range": [
+        "SU-001502-P0001",
+        "SU-001502-P0060"
+      ],
+      "paragraphs": 60,
+      "body_characters": 3223,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "0eda28",
+      "public_output_ordinal": 1953,
+      "timestamp": "2026-10-03T03:20:36.783Z",
+      "range": [
+        "SU-001480-P0001",
+        "SU-001480-P0060"
+      ],
+      "paragraphs": 60,
+      "body_characters": 3110,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "50439c",
+      "public_output_ordinal": 1953,
+      "timestamp": "2026-10-03T03:20:36.783Z",
+      "range": [
+        "SU-001501-P0001",
+        "SU-001501-P0055"
+      ],
+      "paragraphs": 55,
+      "body_characters": 3119,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "4eacce",
+      "public_output_ordinal": 1953,
+      "timestamp": "2026-10-03T03:20:36.783Z",
+      "range": [
+        "SU-001503-P0001",
+        "SU-001503-P0058"
+      ],
+      "paragraphs": 58,
+      "body_characters": 3269,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "8ac559",
+      "public_output_ordinal": 1964,
+      "timestamp": "2026-10-03T03:21:19.132Z",
+      "range": [
+        "SU-001484-P0035",
+        "SU-001484-P0060"
+      ],
+      "paragraphs": 26,
+      "body_characters": 1349,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "b48261",
+      "public_output_ordinal": 1964,
+      "timestamp": "2026-10-03T03:21:19.132Z",
+      "range": [
+        "SU-001485-P0040",
+        "SU-001485-P0066"
+      ],
+      "paragraphs": 27,
+      "body_characters": 1299,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "3fcc16",
+      "public_output_ordinal": 1964,
+      "timestamp": "2026-10-03T03:21:19.132Z",
+      "range": [
+        "SU-001487-P0001",
+        "SU-001487-P0059"
+      ],
+      "paragraphs": 59,
+      "body_characters": 3152,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "9f863c",
+      "public_output_ordinal": 1973,
+      "timestamp": "2026-10-03T03:21:36.365Z",
+      "range": [
+        "SU-000923-P0032",
+        "SU-000923-P0049"
+      ],
+      "paragraphs": 18,
+      "body_characters": 951,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "51b71d",
+      "public_output_ordinal": 1973,
+      "timestamp": "2026-10-03T03:21:36.365Z",
+      "range": [
+        "SU-000926-P0015",
+        "SU-000926-P0035"
+      ],
+      "paragraphs": 21,
+      "body_characters": 1018,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "1e2256",
+      "public_output_ordinal": 1973,
+      "timestamp": "2026-10-03T03:21:36.365Z",
+      "range": [
+        "SU-001174-P0035",
+        "SU-001174-P0052"
+      ],
+      "paragraphs": 18,
+      "body_characters": 928,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "5a1942",
+      "public_output_ordinal": 1981,
+      "timestamp": "2026-10-03T03:21:50.764Z",
+      "range": [
+        "SU-001491-P0001",
+        "SU-001491-P0058"
+      ],
+      "paragraphs": 58,
+      "body_characters": 3150,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "24f680",
+      "public_output_ordinal": 1981,
+      "timestamp": "2026-10-03T03:21:50.764Z",
+      "range": [
+        "SU-001492-P0001",
+        "SU-001492-P0054"
+      ],
+      "paragraphs": 54,
+      "body_characters": 3168,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "2584bd",
+      "public_output_ordinal": 1989,
+      "timestamp": "2026-10-03T03:21:58.678Z",
+      "range": [
+        "SU-001493-P0001",
+        "SU-001493-P0063"
+      ],
+      "paragraphs": 63,
+      "body_characters": 3200,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "26f647",
+      "public_output_ordinal": 1989,
+      "timestamp": "2026-10-03T03:21:58.678Z",
+      "range": [
+        "SU-001494-P0001",
+        "SU-001494-P0065"
+      ],
+      "paragraphs": 65,
+      "body_characters": 3179,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "a979e8",
+      "public_output_ordinal": 1999,
+      "timestamp": "2026-10-03T03:22:15.841Z",
+      "range": [
+        "SU-001495-P0001",
+        "SU-001495-P0058"
+      ],
+      "paragraphs": 58,
+      "body_characters": 3044,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "221a65",
+      "public_output_ordinal": 1999,
+      "timestamp": "2026-10-03T03:22:15.841Z",
+      "range": [
+        "SU-001496-P0001",
+        "SU-001496-P0056"
+      ],
+      "paragraphs": 56,
+      "body_characters": 3127,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "check",
+      "chunk_id": "7afd65",
+      "public_output_ordinal": 2006,
+      "timestamp": "2026-10-03T03:22:49.315Z",
+      "range": [
+        "SU-001476-P0001",
+        "SU-001476-P0062"
+      ],
+      "paragraphs": 62,
+      "body_characters": 3213,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "frozen_blind_reused",
+      "chunk_id": "21667a",
+      "public_output_ordinal": 1720,
+      "timestamp": "2026-10-03T02:58:19.618Z",
+      "range": [
+        "SU-001473-P0001",
+        "SU-001473-P0062"
+      ],
+      "paragraphs": 62,
+      "body_characters": 3173,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "frozen_blind_reused",
+      "chunk_id": "018e1e",
+      "public_output_ordinal": 1725,
+      "timestamp": "2026-10-03T02:58:25.391Z",
+      "range": [
+        "SU-001488-P0001",
+        "SU-001488-P0062"
+      ],
+      "paragraphs": 62,
+      "body_characters": 3235,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "frozen_blind_reused",
+      "chunk_id": "a887ce",
+      "public_output_ordinal": 1732,
+      "timestamp": "2026-10-03T02:59:07.890Z",
+      "range": [
+        "SU-001504-P0001",
+        "SU-001504-P0050"
+      ],
+      "paragraphs": 50,
+      "body_characters": 3116,
+      "complete_actual_display_matches_registry": true
+    },
+    {
+      "phase": "frozen_blind_reused",
+      "chunk_id": "178f28",
+      "public_output_ordinal": 1744,
+      "timestamp": "2026-10-03T03:00:48.387Z",
+      "range": [
+        "SU-001472-P0052",
+        "SU-001472-P0061"
+      ],
+      "paragraphs": 10,
+      "body_characters": 558,
+      "complete_actual_display_matches_registry": true
+    }
+  ],
+  "quoted_anchors": [
+    {
+      "anchor": "SU-001474-P0001",
+      "quote": "一道道封命传音而出"
+    },
+    {
+      "anchor": "SU-001500-P0028",
+      "quote": "云海荣耀！"
+    },
+    {
+      "anchor": "SU-001500-P0029",
+      "quote": "云海荣耀！！"
+    },
+    {
+      "anchor": "SU-001500-P0030",
+      "quote": "云海荣耀！！！"
+    },
+    {
+      "anchor": "SU-001463-P0058",
+      "quote": "道古烨寞残留的神念"
+    },
+    {
+      "anchor": "SU-001463-P0059",
+      "quote": "这吼声外人听不到"
+    },
+    {
+      "anchor": "SU-001463-P0060",
+      "quote": "传入王林喉咙"
+    },
+    {
+      "anchor": "SU-001481-P0013",
+      "quote": "借着王林之口"
+    },
+    {
+      "anchor": "SU-000652-P0034",
+      "quote": "晚辈孙凌"
+    },
+    {
+      "anchor": "SU-001490-P0026",
+      "quote": "女扮男装的小修士"
+    },
+    {
+      "anchor": "SU-001490-P0032",
+      "quote": "女修孙凌，亦或者说，是孙灵"
+    },
+    {
+      "anchor": "SU-001498-P0065",
+      "quote": "召河云锋子道友"
+    },
+    {
+      "anchor": "SU-001502-P0017",
+      "quote": "我云峰子要赔了"
+    },
+    {
+      "anchor": "SU-001503-P0014",
+      "quote": "中年男子云烽子"
+    },
+    {
+      "anchor": "SU-001484-P0041",
+      "quote": "古奴灵动"
+    },
+    {
+      "anchor": "SU-001485-P0048",
+      "quote": "古奴周瑾"
+    },
+    {
+      "anchor": "SU-001485-P0063",
+      "quote": "两个第三步奴仆"
+    },
+    {
+      "anchor": "SU-001488-P0017",
+      "quote": "还没有真正成为第三步"
+    },
+    {
+      "anchor": "SU-001502-P0020",
+      "quote": "太阿罗"
+    },
+    {
+      "anchor": "SU-001502-P0023",
+      "quote": "化形之修，大阿罗"
+    },
+    {
+      "anchor": "SU-000923-P0044",
+      "quote": "葬仙之土"
+    },
+    {
+      "anchor": "SU-000926-P0028",
+      "quote": "把葬土卷起"
+    },
+    {
+      "anchor": "SU-001487-P0039",
+      "quote": "王族法器，妖刀，葬土"
+    },
+    {
+      "anchor": "SU-001174-P0049",
+      "quote": "他们或许已经死了"
+    },
+    {
+      "anchor": "SU-001494-P0029",
+      "quote": "从那一个个从幽冥魂口内飘出的身影中传出"
+    },
+    {
+      "anchor": "SU-001495-P0002",
+      "quote": "传出了齐声嘶吼"
+    },
+    {
+      "anchor": "SU-001494-P0016",
+      "quote": "魂之封，终成"
+    },
+    {
+      "anchor": "SU-001496-P0019",
+      "quote": "魂封，再成"
+    },
+    {
+      "anchor": "SU-001496-P0020",
+      "quote": "还差最后一道内部血肉之封"
+    },
+    {
+      "anchor": "SU-001496-P0032",
+      "quote": "幽冥，接封"
+    },
+    {
+      "anchor": "SU-001496-P0034",
+      "quote": "半柱香后"
+    },
+    {
+      "anchor": "SU-001480-P0008",
+      "quote": "成为了其本命之宝"
+    },
+    {
+      "anchor": "SU-001501-P0007",
+      "quote": "就连拓森的肉身都要在其面前破开"
+    },
+    {
+      "anchor": "SU-001498-P0048",
+      "quote": "水道子根本就没打算这么做"
+    },
+    {
+      "anchor": "SU-001503-P0013",
+      "quote": "全部用来攻击王林"
+    },
+    {
+      "anchor": "SU-001503-P0054",
+      "quote": "被这幽冥兽生生的吞入口中"
+    },
+    {
+      "anchor": "SU-001496-P0007",
+      "quote": "昆极鞭"
+    },
+    {
+      "anchor": "SU-001496-P0014",
+      "quote": "这昆季鞭"
+    }
+  ],
+  "self_audit": {
+    "kind": "自身机械自检，不能替代文学亲读，不冒称独立复审",
+    "all_actual_displays_exactly_match_registry": true,
+    "quotes_checked": 38,
+    "quote_failed": [],
+    "anchors_checked": 251,
+    "anchors_not_displayed": [],
+    "hash_bindings": [
+      {
+        "path": "./仙逆.txt",
+        "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+        "pass": true
+      },
+      {
+        "path": "./build/zh-critical.txt",
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "pass": true
+      },
+      {
+        "path": "[historical staging path omitted]",
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+        "pass": true
+      },
+      {
+        "path": "[historical staging path omitted]",
+        "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/criteria-v3.md",
+        "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+        "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+        "pass": true
+      },
+      {
+        "path": "./scripts/research/translation-preparation/source_read.py",
+        "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+        "pass": true
+      },
+      {
+        "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+        "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+        "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+        "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52",
+        "pass": true
+      },
+      {
+        "path": "./AGENTS.md",
+        "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-cli-b047-20261003/job-01/production.md",
+        "sha256": "E7FB097A3A981AC95EB962D5F143D8AE7FEDFD2DA84C5A2B994BF59A80D8FE96",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-cli-b047-20261003/job-01/production.json",
+        "sha256": "51DB0E04D39153F1BE3C3A2A50FE4ED0C8BD9DACD410229BC40316C1B371F7A9",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-cli-b047-20261003/job-01/request.json",
+        "sha256": "E9296AFCD4E6EAE6B15831923C2A0DDD3BCF55F4668237C4A55394B882E96EB3",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-v3/b047-initial-coverage-audit.json",
+        "sha256": "C10FBC456878F0E47B8FE39CB884F40CD1089C4439ED2E306C8C05AB2B24B2A2",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-b047-production.md",
+        "sha256": "E7FB097A3A981AC95EB962D5F143D8AE7FEDFD2DA84C5A2B994BF59A80D8FE96",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-v3/b047-production.json",
+        "sha256": "51DB0E04D39153F1BE3C3A2A50FE4ED0C8BD9DACD410229BC40316C1B371F7A9",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-b047-blind.md",
+        "sha256": "AE72C026B7699D488C28534EF7FC67015EA1C31210C2E323192912BBA2B5602E",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-v3/b047-blind.json",
+        "sha256": "F2B090894D810A7CAA6FC909B207DDF40183E682C412EA85AC0639FDFA167F9F",
+        "pass": true
+      },
+      {
+        "path": "./docs/research/translation-preparation/tp3-b043-additions-check.md",
+        "sha256": "65126F7C6E6F0D631F2A29B7077B435263C717ABFF3C08B8EAE36E0578D69244",
+        "pass": true
+      },
+      {
+        "path": "./build/translation-preparation/tp3-v3/b043-additions-check.json",
+        "sha256": "C50C7128276596708D1A18FDCB9A58B9A2F9781C039C675588EC20D47C0E6CAA",
+        "pass": true
+      }
+    ],
+    "no_source_display_truncation": true,
+    "old_blind_bytes_preserved": true
+  },
+  "remaining_limits": [
+    "原字异形的正式校改未裁，不能据实验短注静默改源。",
+    "旧铭志者存亡解释保人物不确定性；不建身份全史。",
+    "血剑不做全器物同一性史或TP3完成阻塞；按已证局部场景取用。",
+    "新增B047-N01昆极／昆季需异人核，未自行接受。",
+    "所有准备用途均未作为TP4收益实测。"
+  ],
+  "report": {
+    "path": "docs/research/translation-preparation/tp3-b047-check.md",
+    "sha256": "66EE30A7BCABF0041981C1E577BD8593AAAE91F87F93565636D7468DC5F0FABB"
+  },
+  "safe_stop": "本批冻结交根后停；不自行续批、不改旧锁、不施工／TP5／English"
+}

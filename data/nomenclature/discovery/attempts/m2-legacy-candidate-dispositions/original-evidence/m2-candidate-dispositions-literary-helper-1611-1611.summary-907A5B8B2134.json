@@ -1,0 +1,105 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-1611-1611.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence",
+  "frozen_input": {
+    "frozen_at": "2026-08-30T22:02:59.6093429+08:00",
+    "authority_scan": {
+      "file_count": 128,
+      "raw_rows": 1695,
+      "unique_candidate_keys": 1664,
+      "duplicate_raw_rows_after_key_dedup": 31,
+      "prior_unique_covered_candidate_keys": 1666,
+      "prior_keys_present_in_frozen_authority": 1663,
+      "prior_historical_keys_absent_from_frozen_authority": [
+        "二阶墓台|SU-001434-P0011|SU-001434",
+        "姚家祠堂|SU-000821-P0038|SU-000834",
+        "第二分身|SU-000987#heading|SU-000988"
+      ],
+      "global_unhandled_unique_keys_before_freeze": 1,
+      "selected_unique_keys": 1,
+      "global_frozen_remaining_after_ledger": 0,
+      "manifest_sha256": "ea3ce6b0ba01bb809eda6748be36284cadaad8e41b64caf812d23e2c036c102c"
+    },
+    "position_accounting": {
+      "prior_continuous_ledger_rows": 1610,
+      "prior_outside_scope_ledger_rows": 56,
+      "prior_unique_covered_candidate_keys_total": 1666,
+      "this_continuous_positions": "1611-1611"
+    },
+    "contributing_input_file": {
+      "review_batch_id": "M2-N0-V07-15",
+      "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-15.jsonl",
+      "raw_rows": 15,
+      "frozen_rows": 1,
+      "selected_candidate_key": "姚家祠堂|SU-000821-P0038|SU-000821",
+      "excluded_as_prior_rows": 14,
+      "sha256": "b075eca0aa798c17db0e1a25cbf347a0968b9abe8ac84695254e3d4be5a770af"
+    },
+    "post_freeze_authority_files_deferred": []
+  },
+  "row_count": 1,
+  "disposition_distribution": {
+    "form-of-new-item": 1
+  },
+  "final_kind_distribution": {
+    "place": 1
+  },
+  "historical_key_migration": {
+    "historical_wrong_scope_candidate_key": "姚家祠堂|SU-000821-P0038|SU-000834",
+    "authoritative_natural_candidate_key": "姚家祠堂|SU-000821-P0038|SU-000821",
+    "semantic_owner_relation": "same-owner",
+    "projection_authority": "姚家祠堂|SU-000821-P0038|SU-000821",
+    "historical_key_status": "audit-trace-only",
+    "formal_projection_rule": "one-owner-one-surface-one-first-anchor; no duplicate formal form"
+  },
+  "target_relations": [
+    {
+      "source_candidate_key": "姚家祠堂|SU-000821-P0038|SU-000821",
+      "target_item_id": "",
+      "target_candidate_key": "姚家祠堂|SU-000821-P0038|SU-000834",
+      "target_origin": "prior-historical"
+    }
+  ],
+  "requires_new_natural_batch_reopen": {},
+  "dynamic_natural_reopen_increment_pending": {},
+  "live_authority_state_at_summary_write": {
+    "file_count": 128,
+    "raw_rows": 1695,
+    "unique_candidate_keys": 1664,
+    "duplicate_raw_rows_after_key_dedup": 31,
+    "manifest_sha256": "ea3ce6b0ba01bb809eda6748be36284cadaad8e41b64caf812d23e2c036c102c",
+    "covered_candidate_key_universe_after_this_ledger": 1667,
+    "covered_keys_present_in_live_authority": 1664,
+    "historical_covered_keys_absent_from_live_authority": [
+      "二阶墓台|SU-001434-P0011|SU-001434",
+      "姚家祠堂|SU-000821-P0038|SU-000834",
+      "第二分身|SU-000987#heading|SU-000988"
+    ],
+    "remaining_unhandled_unique_keys": 0,
+    "remaining_candidate_keys": []
+  },
+  "qa": {
+    "expected_rows": 1,
+    "actual_rows": 1,
+    "unique_original_candidate_keys": 1,
+    "original_fields_preserved": true,
+    "target_candidate_key_resolves": true,
+    "anchor_exists_and_contains_exact_surface": true,
+    "coverage_batch_id_resolves": true,
+    "runtime_scope_flag_recomputed": true,
+    "jsonl_parse": true,
+    "utf8_no_bom": true,
+    "lf_only": true,
+    "no_cr": true,
+    "terminal_lf": true,
+    "forbidden_placeholder_values_absent": true,
+    "no_new_nom_id_allocated": true,
+    "formal_data_not_mutated": true,
+    "global_final_manifest_not_generated_by_this_step": true
+  },
+  "hashes": {
+    "artifact_sha256": "b5122939e7f2c83560de735b493a8c88694ba65fbe2c080780c4d66df3aeb7cf",
+    "selected_input_sha256": "b075eca0aa798c17db0e1a25cbf347a0968b9abe8ac84695254e3d4be5a770af"
+  }
+}

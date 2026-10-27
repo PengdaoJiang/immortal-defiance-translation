@@ -1,0 +1,3 @@
+独立 C 已完成并冻结：支持实际有限载荷，无需 P 再修，待适格 A 裁定。三条 ENPR 原标准分支冲突由 3 项降为 0；宿主 request 生命周期差异已核明。未修改正式表，未宣称全英语 QA 通过或 accepted。
+
+产物：[反审稿](./build/cli-construction/m3-retired-terms-consumption-rework-counter-20261007-ai/job-01/counter-review.md)、[实测结果](./build/cli-construction/m3-retired-terms-consumption-rework-counter-20261007-ai/job-01/verification.json)、[交付锁](./build/cli-construction/m3-retired-terms-consumption-rework-counter-20261007-ai/job-01/handoff-locks.json)。

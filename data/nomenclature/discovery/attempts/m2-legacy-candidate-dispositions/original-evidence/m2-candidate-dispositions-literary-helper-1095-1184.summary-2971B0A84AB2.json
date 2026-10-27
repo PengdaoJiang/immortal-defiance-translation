@@ -1,0 +1,893 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-1095-1184.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence-summary",
+  "frozen_input": {
+    "frozen_at": "2026-08-30T19:53:15.7136921+08:00",
+    "authority_classes": [
+      "inventory-authoritative",
+      "producer",
+      "expected-order-authoritative",
+      "reopen-authoritative-producer"
+    ],
+    "dedup_key_definition": "(surface, first_anchor, source_scope_id)；四类原始权威候选账以首个权威记录保留，排除此前连续1–1094与outside/drift各账共1150个唯一键；本输出不参与prior集合。",
+    "global_order_definition": "旧ledger位置锁定不倒改；先吸收冻结点前新落盘V07-09、V09-05，再接续expected-order未处置流，按自然source-unit／文件内行序取满90。",
+    "position_accounting": {
+      "prior_continuous_ledger_rows": 1094,
+      "prior_outside_scope_ledger_rows": 56,
+      "prior_unique_covered_candidate_keys_total": 1150,
+      "this_continuous_positions": "1095-1184",
+      "numbering_explanation": "自然重开候选回填较早source unit，但已锁ledger与连续序号不倒改；本组接续占1095-1184。"
+    },
+    "authority_scan": {
+      "file_count": 108,
+      "class_file_counts": {
+        "expected-order-authoritative": 51,
+        "inventory-authoritative": 11,
+        "producer": 31,
+        "reopen-authoritative-producer": 15
+      },
+      "class_raw_row_counts": {
+        "expected-order-authoritative": 871,
+        "inventory-authoritative": 127,
+        "producer": 128,
+        "reopen-authoritative-producer": 191
+      },
+      "raw_rows": 1317,
+      "unique_candidate_keys": 1310,
+      "duplicate_raw_rows_after_key_dedup": 7,
+      "duplicate_keys": [
+        {
+          "candidate_key": "元化之雷|SU-001323-P0012|SU-001323",
+          "locations": [
+            "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:10",
+            "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl:14"
+          ]
+        },
+        {
+          "candidate_key": "地帅|SU-000573-P0045|SU-000573",
+          "locations": [
+            "m2-n0-post-candidates-producer-431-450.jsonl:10",
+            "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V06-10.jsonl:20"
+          ]
+        },
+        {
+          "candidate_key": "地融之雷|SU-001323-P0012|SU-001323",
+          "locations": [
+            "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:9",
+            "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl:13"
+          ]
+        },
+        {
+          "candidate_key": "天酝之雷|SU-001323-P0012|SU-001323",
+          "locations": [
+            "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:8",
+            "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl:12"
+          ]
+        },
+        {
+          "candidate_key": "太古五尊|SU-001213-P0050|SU-001213",
+          "locations": [
+            "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:21",
+            "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-08.jsonl:1"
+          ]
+        },
+        {
+          "candidate_key": "磁含之雷|SU-001323-P0012|SU-001323",
+          "locations": [
+            "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:11",
+            "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl:15"
+          ]
+        },
+        {
+          "candidate_key": "道意之雷|SU-001323-P0012|SU-001323",
+          "locations": [
+            "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:12",
+            "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl:16"
+          ]
+        }
+      ],
+      "manifest_sha256": "4e1b6a224a7fd0ff90e9264d4fb47b47e34c240a2918baa79eeb08032ebb4884",
+      "covered_unique_keys_before_this_ledger": 1150,
+      "unhandled_unique_keys_before_freeze": 160,
+      "frozen_rows": 90,
+      "remaining_unhandled_unique_keys_after_this_ledger": 70
+    },
+    "freeze_drift_note": {
+      "handling": "冻结点后的新权威候选账不改变本轮90项母集，逐文件递延到下一次全池重扫。",
+      "post_freeze_files_deferred_to_next_snapshot": [
+        {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-16.jsonl",
+          "authority_class": "reopen-authoritative-producer",
+          "raw_rows": 9,
+          "sha256": "dec49328046c57e8ba457137f2c6936543e70ce916abe4ffc33ff81c36d5ebc5",
+          "mtime": "2026-08-30T20:00:00.048878+08:00"
+        },
+        {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-11.jsonl",
+          "authority_class": "reopen-authoritative-producer",
+          "raw_rows": 12,
+          "sha256": "ba599af2af2b54be1af356d18e97feee5b26ca1f79a043d799924257995a4bcf",
+          "mtime": "2026-08-30T19:57:06.258213+08:00"
+        },
+        {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V10-06.jsonl",
+          "authority_class": "reopen-authoritative-producer",
+          "raw_rows": 19,
+          "sha256": "4f153c8b87291626c083e8d5f24c0b180d69efacca3a0fab3e8e501779cfb590",
+          "mtime": "2026-08-30T20:04:57.780119+08:00"
+        }
+      ]
+    },
+    "contributing_input_files": [
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-09.jsonl",
+        "raw_rows": 9,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "frozen_rows": 9,
+        "excluded_as_prior_keys": [],
+        "carried_forward_rows": 0,
+        "carried_forward_keys": [],
+        "sha256": "ca79f198ba182f36a7292b285fdfa8fa9639c15a2d6633a154a13fc1f542cc88",
+        "mtime": "2026-08-30T19:42:11.233936+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-05.jsonl",
+        "raw_rows": 11,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "frozen_rows": 11,
+        "excluded_as_prior_keys": [],
+        "carried_forward_rows": 0,
+        "carried_forward_keys": [],
+        "sha256": "791a842393d34a0070b1a5bd6d5ea56abe68ecd8ae24129c01eecf10f8491d7c",
+        "mtime": "2026-08-30T19:47:35.201361+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1047-1056.jsonl",
+        "raw_rows": 17,
+        "frozen_input_lines": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "frozen_rows": 7,
+        "excluded_as_prior_keys": [
+          {
+            "input_line": 1,
+            "candidate_key": "执行者|SU-000415#heading|SU-000415"
+          },
+          {
+            "input_line": 2,
+            "candidate_key": "朱雀计划|SU-000415-P0033|SU-000415"
+          },
+          {
+            "input_line": 3,
+            "candidate_key": "一祖|SU-000415-P0022|SU-000415"
+          },
+          {
+            "input_line": 4,
+            "candidate_key": "十叶术咒师|SU-000412-P0052|SU-000415"
+          },
+          {
+            "input_line": 5,
+            "candidate_key": "十一叶术咒师|SU-000415-P0018|SU-000415"
+          },
+          {
+            "input_line": 6,
+            "candidate_key": "十叶祖灵|SU-000415-P0019|SU-000415"
+          },
+          {
+            "input_line": 7,
+            "candidate_key": "八叶术咒师|SU-000402-P0055|SU-000417"
+          },
+          {
+            "input_line": 8,
+            "candidate_key": "始师|SU-000417-P0039|SU-000417"
+          },
+          {
+            "input_line": 9,
+            "candidate_key": "五祖|SU-000409-P0008|SU-000417"
+          },
+          {
+            "input_line": 10,
+            "candidate_key": "三祖|SU-000417-P0045|SU-000418"
+          }
+        ],
+        "carried_forward_rows": 0,
+        "carried_forward_keys": [],
+        "sha256": "142c258646884a9de8df0d1c6946e69836aae0ca9450f515bb205673c1d27d8c",
+        "mtime": "2026-08-30T15:56:02.637928+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1057-1066.jsonl",
+        "raw_rows": 14,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "frozen_rows": 14,
+        "excluded_as_prior_keys": [],
+        "carried_forward_rows": 0,
+        "carried_forward_keys": [],
+        "sha256": "1131cb96fe38fa23580b60f94652edb318a5371833aa14bed991de3357def6c5",
+        "mtime": "2026-08-30T16:09:46.985809+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1067-1076.jsonl",
+        "raw_rows": 20,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "frozen_rows": 20,
+        "excluded_as_prior_keys": [],
+        "carried_forward_rows": 0,
+        "carried_forward_keys": [],
+        "sha256": "265aa0c15e4dc7a4071b5df8a26b84dc486ed073bbfade1fe279d4f9d96a1527",
+        "mtime": "2026-08-30T16:17:42.696475+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1077-1086.jsonl",
+        "raw_rows": 15,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "frozen_rows": 15,
+        "excluded_as_prior_keys": [],
+        "carried_forward_rows": 0,
+        "carried_forward_keys": [],
+        "sha256": "d28a7a5e4168b3013f525f55d3c378a56753ce5fcf6c3f3c7cf0b08994c891c1",
+        "mtime": "2026-08-30T16:28:23.056647+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1087-1096.jsonl",
+        "raw_rows": 7,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "frozen_rows": 7,
+        "excluded_as_prior_keys": [],
+        "carried_forward_rows": 0,
+        "carried_forward_keys": [],
+        "sha256": "d30e2497cc6bf9c2e3b5c4839f07127a958a8e56a970047cb285a1d2f8edb704",
+        "mtime": "2026-08-30T16:35:08.438724+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-1097-1106.jsonl",
+        "raw_rows": 20,
+        "frozen_input_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "frozen_rows": 7,
+        "excluded_as_prior_keys": [],
+        "carried_forward_rows": 13,
+        "carried_forward_keys": [
+          {
+            "input_line": 8,
+            "candidate_key": "古神之兵|SU-000927-P0013|SU-000927"
+          },
+          {
+            "input_line": 9,
+            "candidate_key": "灭神印|SU-000927-P0050|SU-000927"
+          },
+          {
+            "input_line": 10,
+            "candidate_key": "返古借祖之力|SU-000928-P0024|SU-000928"
+          },
+          {
+            "input_line": 11,
+            "candidate_key": "古神兽灵|SU-000928-P0026|SU-000928"
+          },
+          {
+            "input_line": 12,
+            "candidate_key": "兽灵之术|SU-000928-P0030|SU-000928"
+          },
+          {
+            "input_line": 13,
+            "candidate_key": "修罗极力|SU-000929-P0008|SU-000929"
+          },
+          {
+            "input_line": 14,
+            "candidate_key": "开天阵|SU-000929-P0031|SU-000929"
+          },
+          {
+            "input_line": 15,
+            "candidate_key": "太古仙族|SU-000930-P0026|SU-000930"
+          },
+          {
+            "input_line": 16,
+            "candidate_key": "月噬一族|SU-000930-P0026|SU-000930"
+          },
+          {
+            "input_line": 17,
+            "candidate_key": "月仙吞神|SU-000930-P0028|SU-000930"
+          },
+          {
+            "input_line": 18,
+            "candidate_key": "昆虚|SU-000931-P0021|SU-000931"
+          },
+          {
+            "input_line": 19,
+            "candidate_key": "召河|SU-000931-P0021|SU-000931"
+          },
+          {
+            "input_line": 20,
+            "candidate_key": "远古仙域之令|SU-000931-P0032|SU-000931"
+          }
+        ],
+        "sha256": "68d96c647083e30336ae04fbe40421d814a7543e245e9ab9657d70c76ec5406f",
+        "mtime": "2026-08-30T16:45:15.441946+08:00"
+      }
+    ],
+    "prior_disposition_ledgers": [
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-1-20.jsonl",
+        "rows": 32,
+        "sha256": "973f5ef959676721dff75add12da9519cd545a600f69c4721778f9f61bc85e54"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-100-198.jsonl",
+        "rows": 99,
+        "sha256": "b090662d4a042dea1471fcfe96d97714e80adebdb8ad5aab9914a108f59a7f92"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-1005-1094.jsonl",
+        "rows": 90,
+        "sha256": "3dde1921da4fd9abf77f9b7b3f3a562cb6dde037c832311802ab8f5e70fa2797"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-199-277.jsonl",
+        "rows": 79,
+        "sha256": "c82e414272add51f9efe2c3bbcaa6cdb01a4b85930e97cc178a479bef7544575"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-278-365.jsonl",
+        "rows": 88,
+        "sha256": "7085330e969adbb7e646db4824897b1647dbf1c8e983d60043e0c7c8c0029b04"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-33-99.jsonl",
+        "rows": 67,
+        "sha256": "880004a0be5ba5677e73f5656b6dbbc17ca1c923c971b6431116cd6c7d0bffa8"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-366-459.jsonl",
+        "rows": 94,
+        "sha256": "5906ec213ff87087588a0066b0d53790dfe466b0c0c144135fa4a1d90c7f6788"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-460-565.jsonl",
+        "rows": 106,
+        "sha256": "e6a490e2072eb2629576bc6b3022f641de4042e0e53f055985c286f8b75bba29"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-566-646.jsonl",
+        "rows": 81,
+        "sha256": "e1d4f13379c687523ab43ed5a24419ce66ece5db3e651662d37296ee5be2627e"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-647-734.jsonl",
+        "rows": 88,
+        "sha256": "476ead188de2c4b5f9371f22563b4b0ccec39268757229403d3517148276d686"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-735-824.jsonl",
+        "rows": 90,
+        "sha256": "cd0e1e28f9919cfc92a4eb62a248891c6c674ded0b304fd7edb7f2c4b32f9609"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-825-914.jsonl",
+        "rows": 90,
+        "sha256": "703fbad559209af5b46c031b83403071e34656a0dbb8a037cfbe685fbb4c2354"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-915-1004.jsonl",
+        "rows": 90,
+        "sha256": "3d4e62ca6f030de46fdecb608474f393f6d9caca70ced40fc375a2fe813139bc"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-outside-batch-scopes-drift-1.jsonl",
+        "rows": 3,
+        "sha256": "280372a03341507c2ca78f3a4a9622e86805704507150b7dedac2abd7066161c"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-outside-batch-scopes-drift-2.jsonl",
+        "rows": 21,
+        "sha256": "bb0dea12c56e896e22ed4812b43b25c8c82ab5c1c6fee493e29a06e068177062"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-outside-batch-scopes-drift-3.jsonl",
+        "rows": 7,
+        "sha256": "b9d4866e70d97c04b2f7c7357de7aec9f65f2b185921a844a525419794f00e5a"
+      },
+      {
+        "path": "build/staging/m2-candidate-dispositions-literary-helper-outside-batch-scopes.jsonl",
+        "rows": 25,
+        "sha256": "27694f436e3241d03dd64a367bb85458f80172875487441c13dab59120fd17c6"
+      }
+    ]
+  },
+  "literary_adjudication": {
+    "language_scope": "仅使用本仓中文critical、中文正式items/forms、中文权威候选与中文内部证据；未使用英语版本、英语候选或英语来源。",
+    "rows": 90,
+    "disposition_distribution": {
+      "existing-form": 6,
+      "form-of-new-item": 4,
+      "new-item": 79,
+      "reject-generic": 1
+    },
+    "final_kind_distribution": {
+      "ability": 10,
+      "artifact": 12,
+      "cultural-concept": 4,
+      "epithet": 4,
+      "measure": 1,
+      "organization": 4,
+      "other": 7,
+      "person-name": 6,
+      "place": 7,
+      "realm": 4,
+      "species": 4,
+      "technique": 18,
+      "title": 9
+    },
+    "first_scope_review_batch_distribution": {
+      "M2-N0-V04-01": 1,
+      "M2-N0-V04-17": 1,
+      "M2-N0-V05-02": 1,
+      "M2-N0-V05-03": 13,
+      "M2-N0-V05-06": 6,
+      "M2-N0-V06-05": 27,
+      "M2-N0-V06-11": 1,
+      "M2-N0-V06-14": 12,
+      "M2-N0-V06-16": 3,
+      "M2-N0-V07-05": 1,
+      "M2-N0-V07-08": 1,
+      "M2-N0-V07-09": 5,
+      "M2-N0-V08-05": 7,
+      "M2-N0-V09-05": 11
+    },
+    "anchor_corrections": [],
+    "anchor_note": "90项原first_anchor均经全书逐字与词界反证复核成立；化灵草、生生死死、始祖藤、天鬼长词、水墨门及后出章题不构成更早独立首锚。",
+    "high_risk_relationship_notes": [
+      "取阳聚阴归祖之术回接先冻结四祖功法代表候选；正式producer须升完整名为canonical并把四祖功法登记为受限形，不得双配ID。",
+      "天鬼第四尊、本命鬼灵均回接同批天鬼candidate owner，分别限定编号召形与捕炼后身份阶段。",
+      "凤凰村以内证人物—地点连续链受限挂NOM-001974桑园；不据词面向其他凤凰村泛化。",
+      "三甲妖力是可替换数词数量壳，驳回整串；妖力owner与甲单位规则须分层。",
+      "天鬼道本行只立组织义；同形修法义不得被组织owner吸收。"
+    ]
+  },
+  "runtime_batch_scope_definition": {
+    "source": "模块实际导入后的build/staging/m2-repair-20260828-candidate/recall_specs.py BATCH_SCOPES并集（含early/middle/late extension）。",
+    "runtime_batch_count": 101,
+    "runtime_scope_count": 1172,
+    "coverage_source": "build/staging/m2-repair-20260828-candidate/nomenclature/n0-inventory-coverage.tsv"
+  },
+  "requires_new_natural_batch_reopen_row_count": 17,
+  "requires_new_natural_batch_reopen_batch_count": 4,
+  "requires_new_natural_batch_reopen": [
+    {
+      "review_batch_id": "M2-N0-V06-11",
+      "row_count": 1,
+      "candidate_keys": [
+        "血阁|SU-000580-P0012|SU-000751"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V06-11.jsonl",
+          "exists": false,
+          "rows": 0,
+          "sha256": ""
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V06-11.jsonl",
+          "exists": false,
+          "rows": 0,
+          "sha256": ""
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V06-11.jsonl",
+          "exists": false,
+          "rows": 0,
+          "sha256": ""
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "血阁|SU-000580-P0012|SU-000751": false
+        }
+      },
+      "status": "自然重开三账尚未齐备；需要创建该自然批重开增量并吸收所列候选键。",
+      "action_required": true,
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；逐键列明并与自然重开三账及post-candidate键覆盖对账。"
+    },
+    {
+      "review_batch_id": "M2-N0-V07-08",
+      "row_count": 1,
+      "candidate_keys": [
+        "禁眼|SU-000731-P0046|SU-000741"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V07-08.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "8f4aa01b2df432431c2bd235320415b824f4e1be39f0a660a23cf6fd95eed570"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V07-08.jsonl",
+          "exists": true,
+          "rows": 5,
+          "sha256": "9e83ba711a2d4e2b8203f0d2345afd1d49a830de44e09423f1951dd478557eda"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-08.jsonl",
+          "exists": true,
+          "rows": 6,
+          "sha256": "91ed10143118140ce7843bb420d636166ad111a895c61fb11772b4a48ce0ea4d"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "禁眼|SU-000731-P0046|SU-000741": false
+        }
+      },
+      "status": "三账已有旧版，但本组至少一个真实首锚候选键未进入该自然批post-candidate账；需要新增自然重开增量。",
+      "action_required": true,
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；逐键列明并与自然重开三账及post-candidate键覆盖对账。"
+    },
+    {
+      "review_batch_id": "M2-N0-V07-09",
+      "row_count": 5,
+      "candidate_keys": [
+        "仙禁八法|SU-000740-P0004|SU-000740",
+        "血空凝|SU-000741-P0035|SU-000741",
+        "溶神化血|SU-000749-P0001|SU-000749",
+        "化灵|SU-000751-P0024|SU-000751",
+        "血卫|SU-000751-P0029|SU-000751"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V07-09.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "19bef5b4ca15954b137a5b3b6b11bf0e2f72bc377f35ce0948cebc11bafec296"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V07-09.jsonl",
+          "exists": true,
+          "rows": 1,
+          "sha256": "4382273d87589e31dd9c0c8d2e0b753ca3385dbff8f0dfe0d57f0583eea6ec1b"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-09.jsonl",
+          "exists": true,
+          "rows": 9,
+          "sha256": "ca79f198ba182f36a7292b285fdfa8fa9639c15a2d6633a154a13fc1f542cc88"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "仙禁八法|SU-000740-P0004|SU-000740": true,
+          "血空凝|SU-000741-P0035|SU-000741": true,
+          "溶神化血|SU-000749-P0001|SU-000749": true,
+          "化灵|SU-000751-P0024|SU-000751": true,
+          "血卫|SU-000751-P0029|SU-000751": true
+        }
+      },
+      "status": "三账均已落盘且本组候选键已在post-candidate账；正式producer按candidate key吸收，不重复造批。",
+      "action_required": false,
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；逐键列明并与自然重开三账及post-candidate键覆盖对账。"
+    },
+    {
+      "review_batch_id": "M2-N0-V09-05",
+      "row_count": 10,
+      "candidate_keys": [
+        "庞德才|SU-001174-P0031|SU-001174",
+        "虚之术|SU-001174-P0024|SU-001174",
+        "破禁锥|SU-001175-P0017|SU-001175",
+        "取阳聚阴归祖之术|SU-001176-P0049|SU-001176",
+        "四祖境界|SU-001177-P0012|SU-001177",
+        "逆行者|SU-001177-P0028|SU-001177",
+        "生生死|SU-001177-P0032|SU-001177",
+        "生死生|SU-001177-P0056|SU-001177",
+        "吞噬之龙|SU-001179-P0005|SU-001179",
+        "封界第七阵之灵|SU-001179-P0041|SU-001179"
+      ],
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V09-05.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "43a0ad94b764e3431ac58bc198df64c328a29f8e98c0f4600cb4c438a8a460bf"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V09-05.jsonl",
+          "exists": true,
+          "rows": 7,
+          "sha256": "d0c6371344d89247286b672d45b6f31b1acabf692880656f5199351fcd08e557"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-05.jsonl",
+          "exists": true,
+          "rows": 11,
+          "sha256": "791a842393d34a0070b1a5bd6d5ea56abe68ecd8ae24129c01eecf10f8491d7c"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "庞德才|SU-001174-P0031|SU-001174": true,
+          "虚之术|SU-001174-P0024|SU-001174": true,
+          "破禁锥|SU-001175-P0017|SU-001175": true,
+          "取阳聚阴归祖之术|SU-001176-P0049|SU-001176": true,
+          "四祖境界|SU-001177-P0012|SU-001177": true,
+          "逆行者|SU-001177-P0028|SU-001177": true,
+          "生生死|SU-001177-P0032|SU-001177": true,
+          "生死生|SU-001177-P0056|SU-001177": true,
+          "吞噬之龙|SU-001179-P0005|SU-001179": true,
+          "封界第七阵之灵|SU-001179-P0041|SU-001179": true
+        }
+      },
+      "status": "三账均已落盘且本组候选键已在post-candidate账；正式producer按candidate key吸收，不重复造批。",
+      "action_required": false,
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；逐键列明并与自然重开三账及post-candidate键覆盖对账。"
+    }
+  ],
+  "dynamic_natural_reopen_increment_pending": [
+    {
+      "review_batch_id": "M2-N0-V06-11",
+      "candidate_keys": [
+        "血阁|SU-000580-P0012|SU-000751"
+      ],
+      "status": "自然重开三账尚未齐备；需要创建该自然批重开增量并吸收所列候选键。"
+    },
+    {
+      "review_batch_id": "M2-N0-V07-08",
+      "candidate_keys": [
+        "禁眼|SU-000731-P0046|SU-000741"
+      ],
+      "status": "三账已有旧版，但本组至少一个真实首锚候选键未进入该自然批post-candidate账；需要新增自然重开增量。"
+    }
+  ],
+  "outside_runtime_but_no_new_batch": [
+    {
+      "candidate_key": "七彩钉子|SU-001179-P0046|SU-001179",
+      "disposition": "existing-form",
+      "review_batch_id": "M2-N0-V09-05"
+    }
+  ],
+  "target_relations": [
+    {
+      "target": "candidate:四祖功法|SU-001215-P0032|SU-001215",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "取阳聚阴归祖之术"
+      ]
+    },
+    {
+      "target": "candidate:天鬼|SU-000516-P0048|SU-000516",
+      "row_count": 2,
+      "candidate_surfaces": [
+        "天鬼第四尊",
+        "本命鬼灵"
+      ]
+    },
+    {
+      "target": "candidate:逆行者|SU-001177-P0028|SU-001197",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "逆行者"
+      ]
+    },
+    {
+      "target": "item:NOM-000430",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "射神车，开"
+      ]
+    },
+    {
+      "target": "item:NOM-000516",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "驻扎使者"
+      ]
+    },
+    {
+      "target": "item:NOM-000559",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "魔禁术"
+      ]
+    },
+    {
+      "target": "item:NOM-000619",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "铁仙卫"
+      ]
+    },
+    {
+      "target": "item:NOM-001001",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "七彩钉子"
+      ]
+    },
+    {
+      "target": "item:NOM-001974",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "凤凰村"
+      ]
+    }
+  ],
+  "live_authority_state_at_summary_write": {
+    "file_count": 111,
+    "class_file_counts": {
+      "expected-order-authoritative": 51,
+      "inventory-authoritative": 11,
+      "producer": 31,
+      "reopen-authoritative-producer": 18
+    },
+    "class_raw_row_counts": {
+      "expected-order-authoritative": 871,
+      "inventory-authoritative": 127,
+      "producer": 128,
+      "reopen-authoritative-producer": 231
+    },
+    "raw_rows": 1357,
+    "unique_candidate_keys": 1350,
+    "duplicate_raw_rows_after_key_dedup": 7,
+    "duplicate_keys": [
+      {
+        "candidate_key": "元化之雷|SU-001323-P0012|SU-001323",
+        "locations": [
+          "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:10",
+          "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl:14"
+        ]
+      },
+      {
+        "candidate_key": "地帅|SU-000573-P0045|SU-000573",
+        "locations": [
+          "m2-n0-post-candidates-producer-431-450.jsonl:10",
+          "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V06-10.jsonl:20"
+        ]
+      },
+      {
+        "candidate_key": "地融之雷|SU-001323-P0012|SU-001323",
+        "locations": [
+          "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:9",
+          "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl:13"
+        ]
+      },
+      {
+        "candidate_key": "天酝之雷|SU-001323-P0012|SU-001323",
+        "locations": [
+          "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:8",
+          "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl:12"
+        ]
+      },
+      {
+        "candidate_key": "太古五尊|SU-001213-P0050|SU-001213",
+        "locations": [
+          "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:21",
+          "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-08.jsonl:1"
+        ]
+      },
+      {
+        "candidate_key": "磁含之雷|SU-001323-P0012|SU-001323",
+        "locations": [
+          "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:11",
+          "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl:15"
+        ]
+      },
+      {
+        "candidate_key": "道意之雷|SU-001323-P0012|SU-001323",
+        "locations": [
+          "m2-n0-post-candidates-expected-order-authoritative-helper-1107-1116.jsonl:12",
+          "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-17.jsonl:16"
+        ]
+      }
+    ],
+    "manifest_sha256": "ae43fa65d9316f1364f2bbfbd6df49dee0ef66a115421db85d2782d519760733",
+    "covered_unique_keys_after_this_ledger": 1240,
+    "remaining_unhandled_unique_keys": 110,
+    "note": "live值只用于披露冻结后漂移，不倒改本轮90项母集。"
+  },
+  "qa": {
+    "expected_rows": 90,
+    "actual_rows": 90,
+    "unique_original_candidate_keys": 90,
+    "original_fields_preserved": true,
+    "target_item_ids_resolve": true,
+    "target_candidate_keys_resolve_against_prior_or_current": true,
+    "anchors_exist_and_contain_exact_surface": true,
+    "coverage_batch_ids_resolve": true,
+    "runtime_scope_flags_recomputed": true,
+    "jsonl_parse": true,
+    "utf8_no_bom": true,
+    "lf_only": true,
+    "no_cr": true,
+    "terminal_lf": true,
+    "forbidden_placeholders_absent": true,
+    "no_new_nom_id_allocated": true
+  },
+  "hashes": {
+    "artifact_sha256": "24177cb0fa67fdf539e065a58a254b0b709e4e6e132751b14a5cc355da060b19"
+  }
+}

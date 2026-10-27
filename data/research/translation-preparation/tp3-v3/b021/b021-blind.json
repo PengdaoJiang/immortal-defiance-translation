@@ -1,0 +1,119 @@
+{
+  "schema": "tp3-b021-blind-v3",
+  "task_id": "01a0fecb-2da5-7260-921e-947c3d990cf5",
+  "task_id_source": "本 job stdout.jsonl 第一条 thread.started 的 thread_id",
+  "role": "B021 独立常规核查者，非初选者",
+  "model_request": {
+    "model": "Luna",
+    "reasoning_effort": "max",
+    "evidence": "用户指令中的明确请求",
+    "limitation": "请求参数不是服务端模型／档位的独立核验"
+  },
+  "timezone": "Asia/Shanghai",
+  "reading_started_at": "2026-10-03T06:48:26.053+08:00",
+  "reading_completed_at": "2026-10-03T06:49:09.311+08:00",
+  "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+  "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+  "reader_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+  "tool": "./scripts/research/translation-preparation/source_read.py",
+  "python": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+  "calls": [
+    {
+      "mode": "--window 641 641",
+      "unit_id": "SU-000641",
+      "first": "SU-000641-P0001",
+      "last": "SU-000641-P0048",
+      "paragraphs": 48,
+      "characters": 2192,
+      "started_at": "2026-10-03T06:48:26.053+08:00",
+      "ended_at": "2026-10-03T06:48:26.207+08:00",
+      "full_display": true,
+      "truncation": false,
+      "restoration_calls": 0,
+      "output_tokens": 1934,
+      "cost_note": "tool original_token_count; not billing"
+    },
+    {
+      "mode": "--window 656 656",
+      "unit_id": "SU-000656",
+      "first": "SU-000656-P0001",
+      "last": "SU-000656-P0063",
+      "paragraphs": 63,
+      "characters": 3152,
+      "started_at": "2026-10-03T06:48:51.871+08:00",
+      "ended_at": "2026-10-03T06:48:52.015+08:00",
+      "full_display": true,
+      "truncation": false,
+      "restoration_calls": 0,
+      "output_tokens": 2723,
+      "cost_note": "tool original_token_count; not billing"
+    },
+    {
+      "mode": "--window 672 672",
+      "unit_id": "SU-000672",
+      "first": "SU-000672-P0001",
+      "last": "SU-000672-P0063",
+      "paragraphs": 63,
+      "characters": 3164,
+      "started_at": "2026-10-03T06:49:09.163+08:00",
+      "ended_at": "2026-10-03T06:49:09.311+08:00",
+      "full_display": true,
+      "truncation": false,
+      "restoration_calls": 0,
+      "output_tokens": 2727,
+      "cost_note": "tool original_token_count; not billing"
+    }
+  ],
+  "total_paragraphs": 174,
+  "total_characters": 8508,
+  "total_output_tokens": 7384,
+  "extra_queries": 0,
+  "observations": {
+    "SU_000641": {
+      "disposition": "normal-reading-sufficient; do not treat speaker promise as confirmed fact",
+      "anchors": [
+        "SU-000641-P0016",
+        "SU-000641-P0024",
+        "SU-000641-P0025",
+        "SU-000641-P0026",
+        "SU-000641-P0037"
+      ],
+      "limit": "Cross-chapter confirmation and reveal timing remain for targeted checking only if a reviewed claim depends on them."
+    },
+    "SU_000656": {
+      "disposition": "normal-reading-sufficient",
+      "anchors": [
+        "SU-000656-P0013",
+        "SU-000656-P0027",
+        "SU-000656-P0031",
+        "SU-000656-P0042",
+        "SU-000656-P0051",
+        "SU-000656-P0063"
+      ],
+      "uncertain": {
+        "anchor": "SU-000656-P0009",
+        "issue": "“为他准备的这个法宝” lacks a locally explicit antecedent in this source; not pursued absent a dependent claim."
+      }
+    },
+    "SU_000672": {
+      "disposition": "limited-preparation-hypothesis",
+      "anchors": [
+        "SU-000672-P0049",
+        "SU-000672-P0050",
+        "SU-000672-P0051",
+        "SU-000672-P0055"
+      ],
+      "issue": "Potentially useful only for the local conceptual distinctions; not a complete character or motive history.",
+      "uncertainty": {
+        "anchors": [
+          "SU-000672-P0047",
+          "SU-000672-P0011",
+          "SU-000672-P0013"
+        ],
+        "issue": "Distinguish local character-focalized inference or tentative perception from independently confirmed facts."
+      }
+    }
+  },
+  "context_exposure": "Required project/methodology docs and reader source; user prompt includes target filenames, hashes and review criteria but no candidate content. No production/production JSON/ingestion JSON or other batch/job/main-task notes opened before freeze; no English material.",
+  "status": "phase-1 blind record, frozen before opening reviewed inputs"
+}

@@ -1,0 +1,249 @@
+{
+  "original_chain_receipts_P_C_A": [
+    {
+      "receipt_id": "RCP-20260810-1090",
+      "task_id": "/root/m1_prod_b",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V08-13",
+      "input_sha256": "8E2B77BF006A3C2DDD8AB55F88374B2239C2E97304CF5611F43342641AF30AEB",
+      "output_path": "data/alignment/batches/M1-V08-13.production.json",
+      "output_sha256": "30140524ED03AC60BF25E18414027FF168C2EF156F5952CFBB35ED5C9B0B0CDA",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:21:02Z",
+      "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+    },
+    {
+      "receipt_id": "RCP-20260810-2090",
+      "task_id": "/root/m1_review_b",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V08-13",
+      "input_sha256": "30140524ED03AC60BF25E18414027FF168C2EF156F5952CFBB35ED5C9B0B0CDA",
+      "output_path": "data/alignment/batches/M1-V08-13.counter-review.json",
+      "output_sha256": "13A66CE2B83BF4C30532E908B2B859EE03A7DB287D75B3ADA3ED699E1CF58F9B",
+      "review_of_receipt_id": "RCP-20260810-1090",
+      "context_policy": "isolated-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:48:18Z",
+      "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+    },
+    {
+      "receipt_id": "RCP-20260810-3090",
+      "task_id": "/root/m1_adjud_b",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V08-13",
+      "input_sha256": "13A66CE2B83BF4C30532E908B2B859EE03A7DB287D75B3ADA3ED699E1CF58F9B",
+      "output_path": "data/alignment/batches/M1-V08-13.adjudication.json",
+      "output_sha256": "5EE7C6F08B1381E1151297B6B8EFDED972AE402635E2BDFC68ED2C71F00D3CCF",
+      "review_of_receipt_id": "RCP-20260810-2090",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-08-09T19:13:02Z",
+      "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+    }
+  ],
+  "original_output_locks_P_C_A": [
+    {
+      "path": "data/alignment/batches/M1-V08-13.production.json",
+      "length": 24849,
+      "sha256": "30140524ED03AC60BF25E18414027FF168C2EF156F5952CFBB35ED5C9B0B0CDA"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-13.counter-review.json",
+      "length": 23994,
+      "sha256": "13A66CE2B83BF4C30532E908B2B859EE03A7DB287D75B3ADA3ED699E1CF58F9B"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-13.adjudication.json",
+      "length": 10106,
+      "sha256": "5EE7C6F08B1381E1151297B6B8EFDED972AE402635E2BDFC68ED2C71F00D3CCF"
+    }
+  ],
+  "original_subject_sha256": "C0CC243ED14D71591A72A598AD454DCFFB41E1FD90C3804CC17E634F53BB949C",
+  "original_manifest": {
+    "availability": "missing-body-in-locked-producer",
+    "sha256": "8E2B77BF006A3C2DDD8AB55F88374B2239C2E97304CF5611F43342641AF30AEB",
+    "not_reconstructed_from_today": true
+  },
+  "batch_id": "M1-V08-13",
+  "scope_ids": [
+    "SU-001019",
+    "SU-001020",
+    "SU-001021",
+    "SU-001022",
+    "SU-001023",
+    "SU-001024",
+    "SU-001025",
+    "SU-001026",
+    "SU-001027",
+    "SU-001028",
+    "SU-001029",
+    "SU-001030"
+  ],
+  "manifests": {
+    "actual-formal-prestate": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-13.actual-formal-prestate.json",
+      "canonical_sha256": "50B81CA23D18D003481B4D60D80013D5C197A7E28B57CF977256A948B775F75C"
+    },
+    "candidate-29": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-13.candidate-29.json",
+      "canonical_sha256": "365946714151625A79A4C9AB279B955ED1582B9418A7D1F0EBABA831FFB09B1E"
+    },
+    "final-30": {
+      "path": "data/alignment/carryover/r1-source-merge-30-20261003/manifests/M1-V08-13.final-30.json",
+      "canonical_sha256": "5913F2BABF30C4C193A4DF9057B4A52CAD33AFE01B52B22B0C1E2BD17367EDCC"
+    }
+  },
+  "frozen_29_mapping_lock": {
+    "path": "build/cli-construction/resume-m1-dependency-two-counter-20261003-a/job-02/package/delivery/data/alignment/carryover/r1-source-merge-29-20261003/batches/M1-V08-13.json",
+    "length": 5296,
+    "sha256": "D0FC1ADFAAEB5575A4F697117CC04D1A87CC65F70242D1D5BCC4BF939370D1B4"
+  },
+  "frozen_29_producer_lock": {
+    "path": "build/cli-construction/resume-m1-dependency-two-counter-20261003-a/job-02/package/delivery/data/alignment/batches/M1-V08-13.r1-source-merge-29-20261003.production.json",
+    "length": 5386,
+    "sha256": "A256FB69191FBCDC87E102109F94F457AA1B9366E6CB3089ECA11DD1A67D32D1"
+  },
+  "frozen_29_producer_task_id": "01a101be-2d5a-7551-8a6d-35d71ad08425",
+  "frozen_29_producer_has_issued_receipt": false,
+  "frozen_29_subject_sha256": "C0CC243ED14D71591A72A598AD454DCFFB41E1FD90C3804CC17E634F53BB949C",
+  "final_subject_sha256": "C02BAAE9FDD845653C6AF23D6B48AEAB0535D3DBB6742AFC67BF6D5A5F6F6855",
+  "formal_to_final_scope_payload_changes": [
+    {
+      "scope_id": "SU-001024",
+      "fields": {
+        "review_status": {
+          "before": "approved",
+          "after": "unresolvable"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-CONT-20261003-1024-SHENGZU"
+        },
+        "notes": {
+          "before": "Full alignment reading complete; no active unresolved source condition.",
+          "after": "原scope札记（历史）：Full alignment reading complete; no active unresolved source condition. 本次两问承接：ISSUE-CONT-20261003-1024-SHENGZU：原“朱雀圣祖”保留；十大分身的连续行动支持与本章P0014的朱雀圣皇同指。皇为较强拟校方向，但祖性尊称的原字读法尚不能排除，不具唯一修法。不认证原字有意、始祖或非始祖身份及稳定别名，不无声规范为皇。“愧对先祖”不能单独证明此人不是开宗者。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-001029",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "7D05D2837141ACCE37864FB5DBE4B33C285A1566BA5185F9DC1297A693D21CC2",
+          "after": "BCE3C77CD956E5C6F357366F28BBF4FA0B26DD4983FB26911EA0C8AD145391B7"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-CONT-20261003-1029-TIEJIAN"
+        },
+        "notes": {
+          "before": "Verified patches PATCH-GLOBAL-0001,PATCH-GLOBAL-0111.",
+          "after": "原scope札记（历史）：Verified patches PATCH-GLOBAL-0001,PATCH-GLOBAL-0111. 本次两问承接：ISSUE-CONT-20261003-1029-TIEJIAN：仅L64748在握住这铁建的刹那→在握住这铁剑的刹那一次。此剑与朱雀墓剑不是同一物；不裁器物专名、来源或功能，不改相邻“那了”。源形铁建作为校勘历史保留，不作独立器名或稳定别名。"
+        }
+      }
+    }
+  ],
+  "candidate29_to_final_scope_payload_changes": [
+    {
+      "scope_id": "SU-001024",
+      "fields": {
+        "review_status": {
+          "before": "approved",
+          "after": "unresolvable"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-CONT-20261003-1024-SHENGZU"
+        },
+        "notes": {
+          "before": "Full alignment reading complete; no active unresolved source condition.",
+          "after": "原scope札记（历史）：Full alignment reading complete; no active unresolved source condition. 本次两问承接：ISSUE-CONT-20261003-1024-SHENGZU：原“朱雀圣祖”保留；十大分身的连续行动支持与本章P0014的朱雀圣皇同指。皇为较强拟校方向，但祖性尊称的原字读法尚不能排除，不具唯一修法。不认证原字有意、始祖或非始祖身份及稳定别名，不无声规范为皇。“愧对先祖”不能单独证明此人不是开宗者。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-001029",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "7D05D2837141ACCE37864FB5DBE4B33C285A1566BA5185F9DC1297A693D21CC2",
+          "after": "BCE3C77CD956E5C6F357366F28BBF4FA0B26DD4983FB26911EA0C8AD145391B7"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-CONT-20261003-1029-TIEJIAN"
+        },
+        "notes": {
+          "before": "Verified patches PATCH-GLOBAL-0001,PATCH-GLOBAL-0111.",
+          "after": "原scope札记（历史）：Verified patches PATCH-GLOBAL-0001,PATCH-GLOBAL-0111. 本次两问承接：ISSUE-CONT-20261003-1029-TIEJIAN：仅L64748在握住这铁建的刹那→在握住这铁剑的刹那一次。此剑与朱雀墓剑不是同一物；不裁器物专名、来源或功能，不改相邻“那了”。源形铁建作为校勘历史保留，不作独立器名或稳定别名。"
+        }
+      }
+    }
+  ],
+  "candidate29_to_final_scope_input_differences": [
+    {
+      "scope_id": "SU-001028",
+      "changed_fields": [
+        "following_scope"
+      ],
+      "changed_paragraph_ids": []
+    },
+    {
+      "scope_id": "SU-001029",
+      "changed_fields": [
+        "source_critical_sha256",
+        "paragraphs",
+        "patch_ids"
+      ],
+      "changed_paragraph_ids": [
+        "SU-001029-P0026"
+      ]
+    },
+    {
+      "scope_id": "SU-001030",
+      "changed_fields": [
+        "previous_scope"
+      ],
+      "changed_paragraph_ids": []
+    }
+  ],
+  "new_two_question_issue_scope_links": [
+    {
+      "issue_id": "ISSUE-CONT-20261003-1024-SHENGZU",
+      "scope_id": "SU-001024",
+      "relation": "unresolved-source-condition",
+      "notes": "原“朱雀圣祖”保留；十大分身的连续行动支持与本章P0014的朱雀圣皇同指。皇为较强拟校方向，但祖性尊称的原字读法尚不能排除，不具唯一修法。不认证原字有意、始祖或非始祖身份及稳定别名，不无声规范为皇。“愧对先祖”不能单独证明此人不是开宗者。 原两问锁稿保留；本最终组合另立。"
+    },
+    {
+      "issue_id": "ISSUE-CONT-20261003-1029-TIEJIAN",
+      "scope_id": "SU-001029",
+      "relation": "repair-applied",
+      "notes": "仅L64748在握住这铁建的刹那→在握住这铁剑的刹那一次。此剑与朱雀墓剑不是同一物；不裁器物专名、来源或功能，不改相邻“那了”。源形铁建作为校勘历史保留，不作独立器名或稳定别名。 原两问锁稿保留；本最终组合另立。"
+    }
+  ],
+  "six_question_historical_note_edits": [],
+  "bounded_authority_groups_inherited": [],
+  "authority_path": "data/alignment/carryover/r1-source-merge-30-20261003/authority-inheritance.json",
+  "inherited_scope_ids_identical_to_29": [
+    "SU-001019",
+    "SU-001020",
+    "SU-001021",
+    "SU-001022",
+    "SU-001023",
+    "SU-001025",
+    "SU-001026",
+    "SU-001027",
+    "SU-001028",
+    "SU-001030"
+  ],
+  "successor_producer_path": "data/alignment/batches/M1-V08-13.r1-source-merge-30-20261003.production.json",
+  "producer_receipt_id_reserved": "RCP-20261003-4090",
+  "supersedes_unissued_29_proposal_only": "data/alignment/batches/M1-V08-13.r1-source-merge-29-20261003.production.json",
+  "final_producer_task_id": null,
+  "no_new_full_scope_reading": true,
+  "formal_acceptance": false
+}

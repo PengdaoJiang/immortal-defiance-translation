@@ -1,0 +1,65 @@
+2026-10-23 本对话负责的收口机制小修（不是新的效率实验）
+
+真实续接成功（2026-10-24 01:28）：主任务没有重放登记，也没有重跑nomenclature；经实际21正式输入对照及不同技术身份只读核验，使用attempt3保留的完整真实result（非丢失的同次assemble返回；只发生准确三条PROJECT收据增量）续接标准capture。01:26:05—01:26:15，9.270244秒；valid／complete／receipt_chain_accepted均true，0错误，正式快照EB2EFB0F…D59DAD准确绑定7651—53及B180／FE219／F49D。随后gate发生独立后继更新，不能拿capture前的gate hash当现态。此为明确前态核实后的完整报告恢复，不是永久免核缓存；M4实际报告复用仍待调用。
+
+真实断点核实（2026-10-24 01:24）：PROJECT三条7651—7653已登记，registry为C1C03628…D4829C、3659行；但调用者在capture之前将含by_id内部datetime的完整assemble返回写JSON，首次及finally保存均失败，内存返回未持久化，磁盘closeout仍started、快照仍旧B445。因此本次不能声称PROJECT同次报告→capture已完成或已省下一次全验。独立只读核验确认同一断点；已告知主任务只从登记后态续接、不重放append，并在M4实际调用前窄测报告保存边界，保留原对象传递，仅对落盘副本显式datetime→ISO、未知类型拒绝。不修改本批锁定8C3A、不重做文学链。
+
+真实业务核实（2026-10-24 00:24）：8C3A版本第三次标准M3安装于00:23:55成功，完整实际返回valid、English complete、canonical complete、termbase valid均true，18/18包、3355采用／晋升、0错误、2591原警告。用时1496.66856秒；只实际写DOS／REND／ENT／registry四文件，21被观察正式文件其余17未变，本任务对真实formal_after逐项核当前hash零差，未重跑全验。实际使用保留本修的formal post-M2 v2 guard报告复用分支，故M3减负不再仅属fixture。旧失败52m33、第二失败15m51与本次成功24m57的范围及修复均不同，不宣称隔离净提速百分比。PROJECT report→capture及M4返回报告消费尚待真实调用。详情已并入原results.json，不新增观察器或管理层。
+
+实际接入核实（22:33）：主任务在旧M3事务22:29写前失败返回后接入本补丁；正式脚本raw SHA为1DBB3AF97F1B3CDD82C16F75181DEE764B9A94605B0E78B9212A79898BCDEFE8。本任务对正式文件执行逆向补丁只读check通过；主任务AST核仅两个既有函数变化、语法及导入通过。未重跑50测试或全书QA。旧事务21正式文件前后及当前hash全同；兼容失败已由主任务派现有Sol窄修／独立核验。尚无新M3或M4真实调用收益实录，不把已实装说成安装闭合或已省具体时间。M5继续。
+
+最新交接（21:55，实际安装路径）：install-path-reuse.patch，SHA256 132E82AA778136A8D670FC25AB7AA632DFB98CA2DFDDC8D1E8EA3BDE0209CA78；基底84EF108A098A4CFE5C5777C7F98434060462B4A08BFCA291DF50A4AC66CC27DB。只改assemble_m3_naming_system与assemble_m4_task_receipts两个既有函数，无新模块、开关或管理体系。
+
+M3仅“after_m2_successor＋正式registry＋v2”以现有M2准入guard的完整实际中文报告替代紧邻的独立中文全验；guard全部检查、snapshot／投影比较、候选和写后全验保留。当前已运行的事务继续原版，不改进程、不重复执行，不能将本修归功于它。M4写前只读段复用现有receipt_validation_context；同临时登记表的消费者共享一次完整扫描，退出重新哈希后才写。入口拒绝外层只读context，防止重核推迟至写后。原registry并发检查、M3准入、pilot和style完整校验均保留。
+
+M4返回保原combined_report对象及原字段，并附实际nomenclature_report、source_critical_sha256、pilot_report、style_report。真正M4收口请直接调用现有assembler取得返回值，在同次未变状态承接这些报告，不再仅用CLI打印数量后重跑报告；不向模型展开完整大报告。gate和translation-unit等不在返回中，不因此删掉。后续M3 PROJECT仍承接上一版已接入的报告→capture能力，不加observer。
+
+22:25只读调用路径补核：通用command_gate在build过时会触发run_build，不要仅为收口摘要调用；承接上述真实报告并保留必要最终gate锁／正文检查即可。gate锁的M0兼容分支仍会单独validate_task_receipts，因其尚不能消费既有报告，本轮保留，不将它伪称已去重，不为省此一次扩建接口。独立辅助亦核同；未新跑全书QA。
+
+验证：最终候选50/50通过；独立复核通过并独立复跑外层拒绝、实际扫描4→1、漂移零写三项。离线基底49/49通过；最后新增的外层scope安全回归另计。git apply --check --ignore-space-change通过。测试文件test_install_path_reuse.py，不需主任务再全验或另造测试；由主任务在当前事务结束的代码安全点局部接入。我负责核正式源码及真实调用记录；目前不宣实际业务触发、不宣分钟或额度收益。后面是先前两处小修的历史说明。
+
+现态核实（2026-10-23 18:14之后）：主任务已于10:06:49 UTC正式接入，提交1209bce，正式脚本SHA256为1978CAEEBBA6B5BB7CEB6F2AED667886E181906B0B18F24FEA94CAAC7B1BDEF7。接入记录位于build/native-construction/root-cultural-transfer-correction-20261018/architecture-closeout-reuse-integration-20261023.json。本任务直接导入已安装模块（未装载候选函数）的8项针对性检查全部通过；独立只读核对一致。以下为原始交接说明，不是要求再次应用补丁或复验。
+
+实际减负：当前入口由28170字节收至12264字节，减少56.5%；此前指出的两条链接均已修正。代码已具备M3完整报告直接传递和限定M2同次去重，但未见新的真实M3登记→capture消费实录，不宣称端到端省时或额度收益。本批M2用successor事务，不应为触发去重而改道。8条源/M1安装发生在小修之前，不能归功于本补丁；跨阶段M2/M3仍在收口，M5已有48稿1711段并继续SU105。已仅告知主任务在原本所需的后续收口自然消费返回报告，不增加观察器或核验层。详见同目录results.json。
+
+责任：架构和里程碑优化任务 01a0b8c1-7ced-7c41-b368-e277ca11bdab。
+施工主任务只负责安全接入及唯一正式写入，不需重新设计本差分。
+正式源修/文学成果、注册表、快照和Git index均未由本任务修改。
+
+候选：candidate.patch，仅三个现有函数，未增加模块、CLI、缓存、开关或管理体系。
+补丁SHA256：AF75D93DE87E993522F2FA97C0C3595EFCFFA97C12302505DCB656FA922BCE0E。
+针对正式脚本CRLF/-text属性，检查补丁用 git apply --check --ignore-space-change；不得覆盖当前整份源码。
+
+一、实际问题与改动
+
+1. 运行记录 m5-three-existing-project-observer-stop-20261023.json 表明：标准登记已成功，外围观察器因断言 observed==1 而停止。两份报告可分别是中文guard和英文全视图，不是证明可删一次内部校验。
+现有 _preflight_m3_project_receipts 丢弃已通过的完整命名报告，导致调用者为取回结果临时观察或另跑全验。现在直接返回该实际报告及准确源hash，assemble_m3_task_receipts 随原有收据报告字段一并返回；结果对象在正式写入前构造，避免返回值装配错误发生在成功登记之后。
+同次有效状态下，现有 capture_m3_naming_snapshot 可接 result['nomenclature_report'] 与 result['source_critical_sha256']；不需要observer、不需要重新生成精简报告。原中文guard、英文全验、M2快照和PROJECT责任链检查全部保留。该完整返回只在内存供程序承接，不应重复写入模型上下文或再生成多份报告。
+这不是持久证明：不得把返回值跨运行/跨输入版本当跳验凭据。新补丁没有自动capture、额外漂移保护或失败恢复；现有独立snapshot CLI仍会全验，未声称所有CLI调用已去重。外部依赖有实际变化时仍按原规则检查。登记已经成功但后续失败时不得重复追加三行。
+
+2. assemble_m2_task_receipts 在同一正式候选同时有batch与PROJECT接受时，会先后调用v2的同一中文全验；project=True完整包含batch检查，再检查PROJECT链。本补丁仅在“正式registry＋external v2＋两类同时存在”时不再调用前一次batch预检。旧v1、仅batch、仅PROJECT、私有registry保持原分支；PROJECT拒绝时仍不写登记。
+这是静态及离线条件分支验证，不宣称本次8源已走过此分支或节约了具体分钟/额度。
+
+二、验证
+
+test_closeout_reuse.py 在一次性目录仅复制并应用单个源码文件，随后在独立测试进程装载三个候选函数；不复制项目、不改正式脚本、不作文学接受。命令：
+python -X utf8 build/native-construction/architecture-closeout-reuse-20261023/test_closeout_reuse.py
+python -X utf8 build/native-construction/architecture-closeout-reuse-20261023/test_closeout_reuse.py --baseline
+
+新增8项针对性测试通过，涵盖v2去重、legacy/单独/私有分支保持、PROJECT拒绝不写、实际报告对象及警告完整传递、原报告字段保持。旧测试选用M3后继与快照、M2外源路线及收据合并现成测试。无全书验证或真实安装。
+旧53项有5项已有失败；候选加8项后61项仍是同5项失败。不可声称整套测试全绿。未改变这些旧测试、文学校验器或绕开失败。
+基底552FD…3A07上的53项与候选61项已对照。施工继续接入其源修事务后，候选在F0F12…2F970基底再次运行61项，仍是同5项失败；具体最终复核数据见results.json。
+
+独立辅助 optimization_status_check 已只读审查原最小差分并独立运行新增8项通过：仅证明上述窄边界，不是跨源真实安装通过。之后的唯一调整是把结果字典构造移到atomic_write之前，返回内容和校验顺序未变。
+
+三、接入边界及入口核对
+
+本补丁不碰正在施工的8源跨阶段事务。原态全验、新候选验证、写后回滚验证消费不同状态，不删除或合并；不要求重做既有文学P/C/A。由主任务在最近代码安全点局部应用，保留其当前更改，按实际差分确认即可，不把本小修变成当前安装的新增门禁。
+
+主任务已于17:56将当前入口由28170字节收至11578字节，减58.9%，并清除旧42稿/M3 inactive/2791未装等待理由。本任务不再重复生成整份入口。逐链接核对发现两个失效地址，须仅改当前入口指针，锁稿原件不改：
+build/native-construction/m4-bilingual-counter-20261018/m5-v02o-20261023/production-notes.md
+  -> 同目录 production-notes-SU102.md
+build/native-construction/m4-bilingual-counter-20261018/m5-v02p-20261023/production-notes.md
+  -> 同目录 production-notes-SU103.md
+
+已裁未变直接继承；必要独立审裁、一路M5正文和唯一正式出口保持。未新启文学模型批次，未使用外部资料、增加管理系统或重启30/60秒研究。

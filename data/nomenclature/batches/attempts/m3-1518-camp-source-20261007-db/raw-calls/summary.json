@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-07T14:01:07.380087+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-07T13:48:57.095051+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m3-1518-camp-source-producer-20261007.txt",
+      "prompt_sha256": "242b908edf29e4429e24fc28e2afb284499bb2f9bfbe55111bef62e79c06022b",
+      "task_id": "01a1169f-da04-7db3-885f-ad43b617566f",
+      "requested_model": "gpt-6-luna",
+      "requested_effort": "max",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\5ea220ae823df3d7\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-luna",
+        "-c",
+        "model_reasoning_effort=\"max\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\m3-1518-camp-source-20261007-db\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\m3-1518-camp-source-20261007-db\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 1157614,
+          "cached_input_tokens": 1033472,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 36938,
+          "reasoning_output_tokens": 25578
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 40560,
+      "exit_code": 0,
+      "result_sha256": "32e7c185e85a99082dffebe20ae5ea779685359a07c56d962e329700b76bb238",
+      "finished_at": "2026-10-07T14:01:07.378436+00:00",
+      "elapsed_seconds": 730.286
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

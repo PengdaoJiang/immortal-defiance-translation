@@ -1,0 +1,297 @@
+{
+  "artifact": "TP3 B022 check public-output and phase-order self-audit",
+  "status": "frozen",
+  "created_at_local": "2026-10-03T07:40:23+08:00",
+  "checker_task_id": "01a0fd9d-ad9d-7e22-aa35-3ee05cd6bec5",
+  "audit_kind": "self-audit only; not an independent literary or methodological review",
+  "scope": {
+    "batch_id": "B022",
+    "first_unit": "SU-000673",
+    "last_unit": "SU-000704",
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "no_new_source_text_displayed": true,
+    "no_literary_reassessment_performed": true
+  },
+  "frozen_artifact_inputs": {
+    "blind_report_sha256": "E8F7AE8D097633A5994776826CA42BB0EC709ED421A82E3287D72793BC012268",
+    "blind_record_sha256": "188A59B3DB06F258891778C788E217EFC2F00D026772C4E09AF5D419F9C5A04F",
+    "check_report_sha256": "E1BF37FF1FBDD5CCCD83614CF8264C315216334712D2620ED4024105D80198F4",
+    "check_record_sha256": "A57424DF9391D3AC7E09E0E7F781749DA4E00944050BB63841E135A6B9A3EBFA",
+    "initial_coverage_audit_sha256": "F8F0573725F9F5A09D86E64644BEA06A0CD85693457A5645BB58181D4AF52DD5"
+  },
+  "verification_method": {
+    "evidence_source": "public mcp__codex_app__read_thread outputs for this task; command output metadata only, no private reasoning",
+    "inspection": "source-window headers, displayed paragraph IDs, completion/truncation state, exit status, and query hit list were matched to the frozen B022 phase records",
+    "expected_windows_derived_from": "the already-frozen b022-check.json; stage-specific arrays kept separate so repeated SU-000688 is not mislabeled"
+  },
+  "phase_order": {
+    "blind_lock_utc": "2026-10-02 22:16:44 UTC",
+    "first_production_report_read_utc": "2026-10-02 22:51:10 UTC",
+    "first_production_report_read_status": "completed",
+    "first_production_report_read_exit_code": 0,
+    "first_production_report_read_after_blind_lock": true,
+    "all_blind_source_outputs_preceded_candidate_report_read": true,
+    "result": "pass"
+  },
+  "public_source_display_audit": {
+    "observed_window_count": 17,
+    "matched_window_count": 17,
+    "all_completed_exit_zero_untruncated": true,
+    "all_displayed_paragraph_ids_sequential": true,
+    "all_first_last_anchors_match": true,
+    "total_displayed_paragraphs_across_calls": 1001,
+    "total_displayed_characters_across_calls": 49715,
+    "blind_phase": {
+      "phase": "B022 stage 1 blind source-first reading",
+      "window_count": 3,
+      "displayed_paragraphs": 156,
+      "displayed_characters": 8425,
+      "truncations": 0,
+      "recoveries": 0,
+      "windows": [
+        {
+          "unit_id": "SU-000673",
+          "paragraphs": 61,
+          "characters": 3185,
+          "first": "SU-000673-P0001",
+          "last": "SU-000673-P0061",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000688",
+          "paragraphs": 36,
+          "characters": 2033,
+          "first": "SU-000688-P0001",
+          "last": "SU-000688-P0036",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000704",
+          "paragraphs": 59,
+          "characters": 3207,
+          "first": "SU-000704-P0001",
+          "last": "SU-000704-P0059",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        }
+      ]
+    },
+    "check_phase": {
+      "phase": "B022 stage 2 candidate and blind-observation verification",
+      "window_count": 14,
+      "displayed_paragraphs": 845,
+      "displayed_characters": 41290,
+      "truncations": 0,
+      "recoveries": 0,
+      "partial_displays": 0,
+      "windows": [
+        {
+          "unit_id": "SU-000676",
+          "paragraphs": 73,
+          "characters": 3179,
+          "first": "SU-000676-P0001",
+          "last": "SU-000676-P0073",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000678",
+          "paragraphs": 49,
+          "characters": 2147,
+          "first": "SU-000678-P0001",
+          "last": "SU-000678-P0049",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000680",
+          "paragraphs": 43,
+          "characters": 2179,
+          "first": "SU-000680-P0001",
+          "last": "SU-000680-P0043",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000681",
+          "paragraphs": 65,
+          "characters": 3195,
+          "first": "SU-000681-P0001",
+          "last": "SU-000681-P0065",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000683",
+          "paragraphs": 70,
+          "characters": 3085,
+          "first": "SU-000683-P0001",
+          "last": "SU-000683-P0070",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000684",
+          "paragraphs": 64,
+          "characters": 3161,
+          "first": "SU-000684-P0001",
+          "last": "SU-000684-P0064",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000677",
+          "paragraphs": 64,
+          "characters": 3130,
+          "first": "SU-000677-P0001",
+          "last": "SU-000677-P0064",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000687",
+          "paragraphs": 62,
+          "characters": 3173,
+          "first": "SU-000687-P0001",
+          "last": "SU-000687-P0062",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000688",
+          "paragraphs": 36,
+          "characters": 2033,
+          "first": "SU-000688-P0001",
+          "last": "SU-000688-P0036",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000689",
+          "paragraphs": 68,
+          "characters": 3308,
+          "first": "SU-000689-P0001",
+          "last": "SU-000689-P0068",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000690",
+          "paragraphs": 78,
+          "characters": 4197,
+          "first": "SU-000690-P0001",
+          "last": "SU-000690-P0078",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000691",
+          "paragraphs": 38,
+          "characters": 2204,
+          "first": "SU-000691-P0001",
+          "last": "SU-000691-P0038",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000692",
+          "paragraphs": 66,
+          "characters": 3123,
+          "first": "SU-000692-P0001",
+          "last": "SU-000692-P0066",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        },
+        {
+          "unit_id": "SU-000674",
+          "paragraphs": 69,
+          "characters": 3176,
+          "first": "SU-000674-P0001",
+          "last": "SU-000674-P0069",
+          "public_output_status": "completed",
+          "public_output_exit_code": 0,
+          "public_output_truncated": false,
+          "paragraph_ids_sequential_from_first_to_last": true,
+          "matches_locked_check_record": true
+        }
+      ]
+    },
+    "repeated_window": {
+      "unit_id": "SU-000688",
+      "blind_phase_complete_read": true,
+      "check_phase_complete_read": true,
+      "stage_labels_verified_separately": true
+    }
+  },
+  "public_query_output_audit": {
+    "query": "一世轮回",
+    "completed": true,
+    "output_truncated": false,
+    "displayed_hit_count": 8,
+    "hit_ids_match_frozen_check_record": true,
+    "hit_ids": [
+      "SU-000674-P0062",
+      "SU-000677-P0020",
+      "SU-000684-P0049",
+      "SU-000689-P0058",
+      "SU-000689-P0068",
+      "SU-000690-P0004",
+      "SU-000963-P0054",
+      "SU-002061-P0062"
+    ]
+  },
+  "limitations": [
+    "This self-audit verifies recorded public outputs and ordering only; it does not independently review B022 literary judgments or another task’s work.",
+    "The initial parser’s stage map keyed only by unit ID mislabeled the repeated SU-000688 blind call as a check-phase output; this corrected record uses separate phase arrays. No source-output completeness or metric changed."
+  ]
+}

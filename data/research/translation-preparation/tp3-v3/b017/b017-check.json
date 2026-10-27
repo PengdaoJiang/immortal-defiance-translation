@@ -1,0 +1,401 @@
+{
+  "record_type": "TP3 B017 bounded candidate independent check",
+  "batch_id": "B017",
+  "checker_task_id": "01a0fd9d-ad9d-7e22-aa35-3ee05cd6bec5",
+  "producer_task_id": "01a0fe83-381e-7db1-94aa-f1c154baf7a9",
+  "model_route": "Producer record says CLI requested Luna/max; neither request nor current checker environment independently verifies server routing.",
+  "prior_context_disclosure": "Same task completed B001/B003/B005/B010-B013 source selection, B004/B006/B008 checks, B007 tripod addition check, B012-N01 addition check, B014 first-stage read, and B022 first-stage read. B017 first-stage report itself disclosed these prior contexts and prior whole-book query exposure. Not a context-free blind read.",
+  "stage_order": {
+    "blind_first": true,
+    "blind_report_sha256": "3D2665777C83578FD26678D7737689E9092B81FB991FA476BDC428547AEAFA48",
+    "blind_record_sha256": "8DB88A6C891A22B81D661DF92CA6575AED788BDAB6115E84F47DACCFBD380455",
+    "blind_frozen_utc": "2026-10-02 21:29:11 UTC",
+    "production_opened_after_blind_lock": true,
+    "candidate_count_reviewed": 12,
+    "other_check_or_root_notes_opened": false,
+    "b022_candidate_material_opened": false
+  },
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "path": "docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-b017-production.md",
+      "sha256": "B83A1946B4B37126217426D11FF80749310599798C7FDA0774A4AB42BBEAD464"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b017-production.json",
+      "sha256": "8B9FFDB51A30B9A81D0E0938CE747F77D36A26E9DCE987F92699ECF1696DED12"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b017-cli-ingestion.json",
+      "sha256": "7E35EF81931B0EF0329588ACF6FDCF389A082A799DB0C617B318B0083A14F271"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-b017-blind.md",
+      "sha256": "3D2665777C83578FD26678D7737689E9092B81FB991FA476BDC428547AEAFA48"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b017-blind.json",
+      "sha256": "8DB88A6C891A22B81D661DF92CA6575AED788BDAB6115E84F47DACCFBD380455"
+    }
+  ],
+  "source_version": {
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "batch": {
+      "batch_id": "B017",
+      "source_range": "SU-000513-SU-000544",
+      "sources": 32,
+      "paragraphs": 1957,
+      "body_characters": 102470,
+      "first_paragraph": "SU-000513-P0001",
+      "last_paragraph": "SU-000544-P0059"
+    },
+    "producer_fixed_window_coverage": "Production report/JSON and byte-identical ingestion manifest report 32/32 source windows completely displayed and read. This checker did not re-read all 32 sources.",
+    "baseline_file_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+  },
+  "actual_reads": {
+    "tool": "python -X utf8 -B scripts/research/translation-preparation/source_read.py",
+    "stage2_source_read_calls": 22,
+    "call_kinds": {
+      "full_window_calls": 15,
+      "direct_paragraph_calls": 2,
+      "exact_query_calls": 5
+    },
+    "calls": [
+      {
+        "n": 1,
+        "kind": "window",
+        "args": "524 526",
+        "result": "输出截断；SU-000524(64段/3137字)及SU-000526(60段/3185字)全文可见，SU-000525不完整，后续整源重读。"
+      },
+      {
+        "n": 2,
+        "kind": "window",
+        "args": "525 525",
+        "result": "完整；59段/3246字；恢复SU-000525。"
+      },
+      {
+        "n": 3,
+        "kind": "paragraph",
+        "args": "SU-000290-P0037",
+        "result": "完整单段；巨魔族叱虎自报名号。"
+      },
+      {
+        "n": 4,
+        "kind": "paragraph",
+        "args": "SU-000300-P0009",
+        "result": "完整单段；原句“叱虎咆哮一声”。"
+      },
+      {
+        "n": 5,
+        "kind": "window",
+        "args": "536 536",
+        "result": "完整；60段/3134字。"
+      },
+      {
+        "n": 6,
+        "kind": "window",
+        "args": "541 542",
+        "result": "完整；117段/6411字。"
+      },
+      {
+        "n": 7,
+        "kind": "window",
+        "args": "539 539",
+        "result": "完整；59段/3175字。"
+      },
+      {
+        "n": 8,
+        "kind": "window",
+        "args": "601 601",
+        "result": "完整；54段/3218字。"
+      },
+      {
+        "n": 9,
+        "kind": "window",
+        "args": "516 516",
+        "result": "完整；58段/3158字。"
+      },
+      {
+        "n": 10,
+        "kind": "query",
+        "args": "神之始",
+        "result": "完整查询结果；9段，均逐条显示。"
+      },
+      {
+        "n": 11,
+        "kind": "window",
+        "args": "537 538",
+        "result": "输出截断；组合总计124段/6308字，SU-000537全文可见，SU-000538仅至P0054。"
+      },
+      {
+        "n": 12,
+        "kind": "window",
+        "args": "527 527",
+        "result": "完整；61段/3229字。"
+      },
+      {
+        "n": 13,
+        "kind": "query",
+        "args": "十崩战意",
+        "result": "完整查询结果；3段，均逐条显示。"
+      },
+      {
+        "n": 14,
+        "kind": "window",
+        "args": "538 538",
+        "result": "完整；60段/3126字；恢复SU-000538未显示的P0055—P0060。"
+      },
+      {
+        "n": 15,
+        "kind": "query",
+        "args": "十崩拳意",
+        "result": "完整查询结果；24段，均逐条显示。"
+      },
+      {
+        "n": 16,
+        "kind": "window",
+        "args": "532 532",
+        "result": "完整；59段/3139字。"
+      },
+      {
+        "n": 17,
+        "kind": "window",
+        "args": "533 534",
+        "result": "完整；117段/6516字。"
+      },
+      {
+        "n": 18,
+        "kind": "window",
+        "args": "520 520",
+        "result": "完整；59段/3057字。"
+      },
+      {
+        "n": 19,
+        "kind": "window",
+        "args": "514 514",
+        "result": "完整；62段/3190字。"
+      },
+      {
+        "n": 20,
+        "kind": "window",
+        "args": "526 526",
+        "result": "完整；60段/3185字；重复整源读取以核对P0024/P0051异写。"
+      },
+      {
+        "n": 21,
+        "kind": "query",
+        "args": "尊龙之路",
+        "result": "完整查询结果；8段，均逐条显示。"
+      },
+      {
+        "n": 22,
+        "kind": "query",
+        "args": "尊兽之路",
+        "result": "完整查询结果；1段，完整显示。"
+      }
+    ],
+    "complete_source_units_read_in_stage2": [
+      "SU-000524",
+      "SU-000525",
+      "SU-000526",
+      "SU-000536",
+      "SU-000539",
+      "SU-000541",
+      "SU-000542",
+      "SU-000601",
+      "SU-000516",
+      "SU-000537",
+      "SU-000538",
+      "SU-000527",
+      "SU-000532",
+      "SU-000533",
+      "SU-000534",
+      "SU-000520",
+      "SU-000514"
+    ],
+    "direct_paragraphs": [
+      "SU-000290-P0037",
+      "SU-000300-P0009"
+    ],
+    "complete_exact_queries": [
+      {
+        "term": "神之始",
+        "hits": 9
+      },
+      {
+        "term": "十崩战意",
+        "hits": 3
+      },
+      {
+        "term": "十崩拳意",
+        "hits": 24
+      },
+      {
+        "term": "尊龙之路",
+        "hits": 8
+      },
+      {
+        "term": "尊兽之路",
+        "hits": 1
+      }
+    ],
+    "truncations_and_recovery": [
+      {
+        "call": 1,
+        "window": "SU-000524—SU-000526",
+        "visible": "SU-000524 and SU-000526 complete; SU-000525 was clipped. Exact omitted interval was not reliably reconstructed from the call transcript.",
+        "recovery": "Full SU-000525 window reread at call 2; no remaining gap."
+      },
+      {
+        "call": 11,
+        "window": "SU-000537—SU-000538",
+        "visible": "SU-000537 complete; SU-000538 visible through P0054.",
+        "recovery": "Full SU-000538 window reread at call 14; recovered P0055—P0060, no remaining gap."
+      }
+    ],
+    "repeated_or_recovery_reads": [
+      "SU-000525 full retry after truncated composite output",
+      "SU-000538 full retry after truncated composite output",
+      "SU-000526 complete second display for local name-variant comparison"
+    ],
+    "extra_reference_calls": 22,
+    "reference_per_batch": 24,
+    "external_or_english_sources": 0
+  },
+  "decisions": [
+    {
+      "id": "B017-C01",
+      "disposition": "narrow-retain",
+      "note": "Within SU-000526 the current companion is first called 虎咆 then 叱虎; earlier 巨魔族叱虎 remains unlinked."
+    },
+    {
+      "id": "B017-C02",
+      "disposition": "narrow-retain",
+      "note": "Keep speakers, count terms and reveal order distinct; earlier omission is explicit, but claimed forgetfulness motive is not adjudicated."
+    },
+    {
+      "id": "B017-C03",
+      "disposition": "retain-with-limit",
+      "note": "Clear short utterance in Wang Lin’s experience is recalled later; no second voice event or proven speaker identity."
+    },
+    {
+      "id": "B017-C04",
+      "disposition": "retain",
+      "note": "神之始/始境 relation remains Wang Lin’s expressed hypothesis."
+    },
+    {
+      "id": "B017-C05",
+      "disposition": "correct-and-retain",
+      "note": "Narration already says the pill is waste/fake; Cao Yidou identifies the item and public marks, not proven efficacy."
+    },
+    {
+      "id": "B017-C06",
+      "disposition": "narrow-retain",
+      "note": "Same immediate ten-collapse attack; preserve variant source wording without splitting into two techniques."
+    },
+    {
+      "id": "B017-C07",
+      "disposition": "narrow-retain",
+      "note": "The source itself says 十人 scope is broad; 哗 is printed in the rule and is not an unverified glyph."
+    },
+    {
+      "id": "B017-C08",
+      "disposition": "retain",
+      "note": "Old external-demon account and alliance explanation are attributed separately; present episode is attributed to inner 魔念."
+    },
+    {
+      "id": "B017-C09",
+      "disposition": "correct-and-retain",
+      "note": "Keep 部落 name/category/simile distinct from explicit 炼魂宗 technique label; no sect-history follow-up."
+    },
+    {
+      "id": "B017-C10",
+      "disposition": "narrow-retain",
+      "note": "One route appears with both 尊兽之路 and 尊龙之路; no evidence for two routes."
+    },
+    {
+      "id": "B017-C11",
+      "disposition": "retain",
+      "note": "散养魂魄 is the narrator’s colloquial label with explicit ownership and timing conditions."
+    },
+    {
+      "id": "B017-C12",
+      "disposition": "withdraw-to-ordinary-reading",
+      "note": "The visible omission is self-contained; do not invent missing text as ordinary reading, no separate card required."
+    }
+  ],
+  "first_stage_observations": {
+    "read_record": "See hashed blind-stage inputs; fixed order SU-000513, SU-000528, SU-000544. 171 readable paragraphs/9508 characters; one SU-000513 unreadable encoding attempt then full UTF-8 recovery; no blind-stage query.",
+    "new_suggestions_for_another_executor_not_self_certified": [
+      {
+        "id": "B017-N01",
+        "anchors": [
+          "SU-000513-P0047",
+          "SU-000513-P0048"
+        ],
+        "suggestion": "Assess whether the distinction between no transmitted audible sound and primordial-spirit perception merits a short handling constraint. This checker did not re-read these anchors in stage two."
+      },
+      {
+        "id": "B017-N02",
+        "anchors": [
+          "SU-000528-P0001",
+          "SU-000528-P0005",
+          "SU-000528-P0007",
+          "SU-000528-P0008",
+          "SU-000528-P0009"
+        ],
+        "suggestion": "Assess the first-two versus final-third technique grouping, follow-up/effect differences and Dao-heart risk. This is a proposal from the prior full blind read, not a separate executor’s confirmation."
+      }
+    ],
+    "ordinary_observation_not_added": [
+      "SU-000544 inference markers are local and explicit; preserve attribution and uncertainty in normal reading, without opening identity or cave-ban history follow-ups."
+    ]
+  },
+  "unresolved_nonblocking": [
+    "十八道封印禁制 versus 十二层 has no demonstrated conversion; preserve source labels and speakers.",
+    "No evidence here connects the earlier 巨魔族叱虎 to the current 虎咆; no need to settle for local use.",
+    "The quoted 吾为青霖 does not prove the speaker’s identity or an external voice source.",
+    "神之始/始境 equivalence remains unproven.",
+    "The reason for 十崩术语异称 is not known and does not block handling the same immediate attack.",
+    "Broad candidate-production queries on unrelated terms were not exhaustively checked; no whole-book relational claim is made from their counts."
+  ],
+  "timing": {
+    "stage2_read_complete_utc": "2026-10-02 22:33:40 UTC",
+    "report_frozen_utc": "2026-10-02 22:41:02 UTC",
+    "record_frozen_utc": "2026-10-02 22:41:02 UTC"
+  },
+  "outputs": [
+    {
+      "path": "docs/research/translation-preparation/tp3-b017-check.md",
+      "sha256": "2EDEA00A48F039C026CDE574FE954D8857161B585F959303E1F13FD4CDCEB623"
+    }
+  ]
+}

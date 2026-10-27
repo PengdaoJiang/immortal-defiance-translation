@@ -1,0 +1,42 @@
+--- data/editorial/history/integrity-reopen-20260827/translation-style-guide.frozen.md
++++ docs/editorial/translation-style-guide.md
+@@ -1,6 +1,6 @@
+-# 《仙逆》英译风格指南（M4 冻结基线）
++# 《仙逆》英译风格指南（历史 M4 基线，当前 stale）
+ 
+-本指南把 M3 已批准的英语命名视为 canonical，而不是占位。译文只从仓库生成的中文 critical text 出发，并必须保留稳定 source paragraph ID；任何批准后的中文修订都会使依赖译文失效。目标是自然、成熟的美式文学英语：叙事有推进力，动作可视，思想与意象有余韵，同时不把中文概念磨平为泛化的类型小说词汇。
++本指南保存上一轮 M4 的风格证据。RCP-20260827-1502 已重开 M2/M3，因此当前状态为 `stale`；只有下一轮获批 M3 英语命名才可作为 canonical，本轮表格与例句仅作重审输入。译文只从仓库生成的中文 critical text 出发，并必须保留稳定 source paragraph ID；任何批准后的中文修订都会使依赖译文失效。目标是自然、成熟的美式文学英语：叙事有推进力，动作可视，思想与意象有余韵，同时不把中文概念磨平为泛化的类型小说词汇。
+ 
+ 除非原文的时间结构明确要求现在时、现在完成时或无时态的格言表达，叙述默认使用过去时。英语正文不得借用既有英文译本、小说站、平台目录或粉丝术语表的措辞、章节结构与命名先例。
+ 
+@@ -36,7 +36,7 @@
+ | R2 经文／古典回声 | 有节制的平行句、宣告式节奏、必要的倒装 | 誓言、碑铭、天道宣告、近文言庄重段落 | 借节奏而不借教义；现代代词与可读句法仍是默认。 |
+ | R3 强标记古体 | 极少量、局部且可撤销的早期现代英语色彩 | 仅限可由原文证明的经论引文、仪式公式或人物刻意作古 | 不得为“覆盖类型”而强用；`thou/thee/wherefore`、古拼写或全章伪古体均默认否决。 |
+ 
+-R3 的验收标准不是“七类试译中必须出现”，而是边界被实际检验：若所选 classical/ritual 样本无需 R3，则以不使用 R3 作为通过结果。任何 R3 词形都必须在 producer dossier 中列出原文触发点，在 counter-review 中逐项裁定。
++R3 的验收标准不是“pilot 中必须出现”，而是边界被当前 control 声明的适当样本实际检验：若所选 classical/ritual 样本无需 R3，则以不使用 R3 作为通过结果。任何 R3 词形都必须在 producer dossier 中列出原文触发点，在 counter-review 中逐项裁定。
+ 
+ ## 句法、节奏与标点
+ 
+@@ -71,7 +71,7 @@
+ 
+ 批准注释必须记录 `source_paragraph_ids`、阻碍理解的具体风险、正文内解决方案为何失败，以及最短注释文本。若英语正文自身能够维持与中文相当的不确定性或余白，则注释应删除。
+ 
+-## 七类试译记录
++## 历史七类试译记录
+ 
+ 下表锁定七类 source-specific 证据。每行引用试译中的原句或短语、对应 source paragraph IDs 和规则 ID；反例均是实际可选但经比较否决的近邻方案，不是故意失真的稻草人。
+ 
+@@ -85,10 +85,10 @@
+ | PILOT-006 | dialogue | S01–S08；关系、称谓、人物声音、知识边界 | `SU-000237-P0023/P0027` 用 “Mister” 与 “young man” 分别实现儿童敬称和父亲的友善招呼，英语自然且无虚假亲属关系。 | “Uncle, did you carve all of these? They're so pretty. Can you give me one?” 是紧贴字面的方案，但美式英语 `Uncle` 通常声明亲属关系，且请求语气偏强，违反 S02、S08。 |
+ | PILOT-007 | name-types | S01–S07、S13；姓名、道号／称号、别名或意义性名号 | `SU-000951-P0039..P0047` 分开 Liu Yuelong／Yilongzi、Zhenxinghan／Yixingzi，并按 ALIAS-0005 使用 Scion of the Demonic Dao。 | “Liu Yuelong, known as One-Dragon, and Zhen Xinghan, known as One-Star” 解释性强却丢掉整体道号 owner，并重引被 M2 否决的姓氏硬切，违反 S06、S07、S13。 |
+ 
+-每个 sample 的 producer dossier 至少记录：目标语域、关键 canonical 项、句法难点、接受例、反例、自我反证和残余风险。counter-review 必须读取锁定的 producer 输出并逐条检查；adjudicator 必须对争议给出明确 disposition。只有七类样本全部 `approved` 后，本指南才可与 taste profile 一起冻结。
++pilot 集合的 producer dossier 必须按样本记录目标语域、关键 canonical 项、句法难点、接受例、反例、自我反证和残余风险。counter-review 必须读取锁定的完整集合并逐条检查；adjudicator 必须对争议给出明确 disposition。只有当前 control 声明的全部必需类别均在这条集合链中获批后，本指南才可与 taste profile 一起进入新的 style-freeze 裁定。
+ 
+ ## 偏差处理与冻结条件
+ 
+ 若忠实、自然、节奏或 canonical 命名发生冲突，producer 不得暗中牺牲其中一项。先提供保持信息的最佳正文，再在 dossier 中标记冲突、候选、回译和风险。反审若确认 M3 命名本身在连续文本中不可用，应将其作为上游变更请求；未经重新接受，不得改写已锁 M3 数据。
+ 
+-风格冻结要求：七类代表样本精确覆盖并获三任务链批准；每条 S01–S14 至少由一个样本实际触达或以明确的边界测试验证；R0–R2 均有证据，R3 可以因不适用而明确不使用；七类接受例与反例已填实；style guide 与 taste profile 的哈希被 M4 style-freeze 控制文件锁定。
++风格冻结要求：当前 pilot control 声明的全部必需类别由一个锁定 pilot 集合的独立 P/C/A 链完整覆盖，再由单独 style-freeze 链裁定。样本须实际检验所采用的关键风格选择及争点，并记录接受例与有竞争力的反例；同一真实样本可检验多条 S01–S14，不按规则编号强行填槽或虚构边界例。未被样本触及的规则仍适用，但须如实说明验证范围，不能据此声称全部规则已获实际验证；具体质量疑点须针对性补核。R0–R2 须有实际证据，R3 不适用时可明确不使用。M4 style-freeze 控制文件锁定实际采用的 style guide 与 taste profile 的哈希。

@@ -1,0 +1,209 @@
+{
+  "schema": "tp4-consumer-v2-local-answer-1",
+  "case_id": "H01",
+  "position": "p1",
+  "artifact_type": "中文内部处理备忘",
+  "status": "frozen_candidate",
+  "formal_acceptance": false,
+  "task_identity": {
+    "task_id": "01a1008c-0e25-7130-90f3-698ce297fe55",
+    "source": "本job stdout.jsonl首个type=thread.started公开事件",
+    "event": {
+      "type": "thread.started",
+      "thread_id": "01a1008c-0e25-7130-90f3-698ce297fe55"
+    },
+    "inherited_owner_used": false
+  },
+  "conditions": {
+    "condition": "A",
+    "extra_tp_materials_allowed": false,
+    "extra_original_call_limit_per_case": 16,
+    "extra_whole_sources_reference_per_case": 8,
+    "memo_hanzi_limit_per_position": 700,
+    "p1_p2_are_narrative_positions": true,
+    "stage_unlock_v1_used": false,
+    "model_requested": "GPT-6.1 Sol/xhigh",
+    "server_model_verified": false,
+    "server_model_evidence": null,
+    "model_request_does_not_prove_server_identity": true,
+    "elapsed_time_claim": null
+  },
+  "input_versions": {
+    "agents_sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "consumer_instructions_sha256": "3BF8D245ACDD124FF2EF86BD1E27EAF86467D447D9F14A4FA800083F28B76DC8",
+    "normal_resource_entrypoints_sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "source_read_script_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "access_date": "2026-10-03"
+  },
+  "exposure": {
+    "independence_confirmation": "本人确认未参与相应TP材料的编写、核查、修补或统合。",
+    "confirmation_scope": "本真实任务及当前可见上下文；不推定其他任务的身份或经历。",
+    "initial_context": [
+      "用户项目规则与固定分派",
+      "AGENTS.md",
+      "v2消费者说明",
+      "共同正常资源入口"
+    ],
+    "prior_answers_read": false,
+    "other_chats_read": false,
+    "design_or_criteria_cases_read": false,
+    "tp_pool_or_producer_review_integration_read": false,
+    "english_novels_catalogs_candidates_read": false,
+    "private_reasoning_read": false,
+    "additional_actual_exposure": [
+      "共同入口允许的中文来源表两条甲子旁引，完整记录于reads。"
+    ]
+  },
+  "reads": [
+    {
+      "order": 1,
+      "type": "assigned_full_text",
+      "path": "./build/translation-preparation/tp4-v1/source/H01-p1.txt",
+      "sha256": "3790325B04E902B1E425B50D04FA1C9902CC61A27A9BB9CD1966D9F2A168FEDF",
+      "displayed_and_read_in_full": true,
+      "characters_file_decoded": 2782,
+      "paragraphs": 35,
+      "source_characters_reported": 1964,
+      "range": "SU-000023-P0001—P0035",
+      "truncated": false
+    },
+    {
+      "order": 2,
+      "type": "extra_original_window",
+      "command": "source_read.py --window 24 24",
+      "extra_call_index": 1,
+      "units": [
+        "SU-000024"
+      ],
+      "paragraphs": 39,
+      "source_characters_reported": 2299,
+      "displayed_and_read_in_full": true,
+      "truncated": false,
+      "purpose": "检查梦境称呼及认识展开；区分当地知情与后文观察。"
+    },
+    {
+      "order": 3,
+      "type": "normal_resource_lexical_query",
+      "path": "./data/nomenclature/chinese-origins.tsv",
+      "query": "鸡肋；逐行词面筛选",
+      "sha256": "1C91EB38DD0B87D1913ADAC2D7B5EE3579BF0D680CCC1EF7390D361C188676A2",
+      "matching_claim_ids": [
+        "ZHOR-000335",
+        "ZHOR-002746"
+      ],
+      "matching_item_id": "NOM-000275",
+      "displayed_rows": 2,
+      "statuses": [
+        "superseded",
+        "supported"
+      ],
+      "use": "两行实际研究甲子，鸡肋仅出现于原文旁引；不采用其判断，不视为鸡肋源流证据或阶段通过。",
+      "excluded_fields": [
+        "pinyin",
+        "english",
+        "candidate",
+        "translation"
+      ],
+      "full_table_ingestion": false
+    },
+    {
+      "order": 4,
+      "type": "extra_original_window",
+      "command": "source_read.py --window 1 1",
+      "extra_call_index": 2,
+      "units": [
+        "SU-000001"
+      ],
+      "paragraphs": 100,
+      "source_characters_reported": 5552,
+      "displayed_and_read_in_full": true,
+      "truncated": false,
+      "purpose": "核实铁柱为同一王林的小名及取名理由。"
+    }
+  ],
+  "budget": {
+    "assigned_sources": 1,
+    "extra_original_calls": 2,
+    "extra_whole_sources": 2,
+    "extra_original_paragraphs": 139,
+    "extra_original_characters_reported": 7851,
+    "material_pool_calls": 0,
+    "normal_table_queries": 1,
+    "original_query_calls": 0,
+    "truncation_repair_calls": 0,
+    "reference_budget_exceeded": false
+  },
+  "memo": {
+    "body": "本处按王林逐步摸索的次序处理：十朵云出现后，试水、咬、滴血、砸均无所得；凝视入睡，先当作清醒的梦，醒后才怀疑珠子与梦境有关。后文已沿用“梦境空间”，但本处首次进入仍应保持“他做了一个梦”及他的疑惑，不提前添入珠子正式名称、空间成因或他未掌握的规则。\n\n“这上面的应该是数字”是勉强辨认后的自语，不是叙述者认证；“并非具有实际意义”紧接这次猜读，不能扩写为珠子本身毫无意义，也不确定字究竟表示什么。“鸡肋”是他在‘仅能锻炼身体’这一假设下嫌用途有限的价值判断；立即反驳又转向时间，不能译成已证实无用。\n\n“难道是……”“难道是时间？”及“如果真的”保留试探、顿悟和激动；油灯与默数之后才喊出‘十倍’。这里是梦中经历时间为现实的十倍，不是外界加速、寿命增长或睡一觉便凭空获得修为；两个多时辰与二十五个时辰保留原有约数，不伪造精密计时。\n\n“我……我铁柱”指同一王林的小名，不是姓铁的另一人物。小名来自父亲为体弱孩子求养活的习俗；此刻回用小名可读为少年以自身处境立誓，但动机是解释，不是明言。建议保留结巴、自称与‘即便天资再差’的条件，不替换成冷静的修士宣言。末尾虽有十足把握，仍因怕被发现而暂不用珠子，热望与谨慎并存。",
+    "hanzi_count": 431,
+    "anchors": [
+      {
+        "ids": "SU-000023-P0001—P0009",
+        "basis": "十云出现、试验无果、凝视入睡。"
+      },
+      {
+        "ids": "SU-000023-P0010—P0022",
+        "basis": "梦的称呼、初醒疑问、猜读数字及梦中训练能带回现实。"
+      },
+      {
+        "ids": "SU-000023-P0023—P0034",
+        "basis": "鸡肋的条件判断、时间假说、油灯试验、十倍的方向、激动自称。"
+      },
+      {
+        "ids": "SU-000023-P0035",
+        "basis": "怕秘密暴露而不在门派白天使用。"
+      },
+      {
+        "ids": "SU-000001-P0001—P0002",
+        "basis": "小名铁柱的来历及本名王林。"
+      },
+      {
+        "ids": "SU-000024-P0002—P0014；P0020—P0039",
+        "basis": "后文梦境空间称呼与新发现；不能反向提前解释。"
+      }
+    ],
+    "unresolved": [
+      {
+        "question": "珠面生僻字的具体内容与数值功能",
+        "evidence_limit": "本处仅有王林勉强猜测数字；已读后文亦未提供确切字形或解码。",
+        "handling": "保留猜测，不把数字解释为计时器或正式名称。"
+      },
+      {
+        "question": "鸡肋的具体古典文本源流",
+        "evidence_limit": "共同资料词面查询只命中甲子条目的旁引，未读入相关古典原文。",
+        "handling": "只按本句条件性用途评价处理，不声称已核定典故来源或作者借用。"
+      },
+      {
+        "question": "十多云、第十朵元等字面异常",
+        "evidence_limit": "包内同时出现明确十朵云和异形；此任务不启动校改。",
+        "handling": "按上下文记录指向十朵云；保留源状，不改源或提交补丁。"
+      }
+    ]
+  },
+  "revisions": {
+    "persisted_draft_overwrites": 0,
+    "description": "在全部已读证据上一次形成终稿；写入前补入小名来历及后文称呼边界。",
+    "frozen_answer_revised": false
+  },
+  "self_checks": {
+    "all_assigned_source_displayed_and_read": true,
+    "hash_matches": true,
+    "memo_hanzi_limit_pass": true,
+    "source_disclosure_voice_ambiguity_checked": "猜读数字、梦的早期称呼、时间假说、自称结巴均保留；后文规则不提前添入。",
+    "post_reading_interpretation_distinguished": "小名自称与少年处境的关联为局部解释，不称原文明言。",
+    "no_english_generated": true,
+    "only_job_artifacts_written": true,
+    "no_tools_tasks_coordination_created": true,
+    "no_prepare_or_production_pipeline_mutation": true,
+    "no_formal_acceptance_claim": true
+  },
+  "freeze": {
+    "utc": "2026-10-03T06:59:04.312809+00:00",
+    "all_case_positions_frozen_together": true,
+    "positions": [
+      "p1"
+    ],
+    "md_sha256": "063F2911C9E9192C08E248CD1F9014B06C511C8514D808879538456945C0955B",
+    "policy": "exclusive-create；写后只读，不覆盖；JSON自身哈希由summary记录。"
+  }
+}

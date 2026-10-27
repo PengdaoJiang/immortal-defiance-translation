@@ -1,0 +1,332 @@
+{
+  "schema": "tp3-b023-c11-informed-supplement/v1",
+  "status": "candidate_safe_stop",
+  "batch": "B023",
+  "candidate_id": "B023-C11",
+  "scope": "仅补实际缺读 SU-000726-P0051—P0053 及本条必要邻近证据；知情补核，非盲核，非每条第三道审查。",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "root_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "prior_checker_task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "runtime_identity": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "source": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "turn_context_ordinal": 341,
+    "turn_context_utc": "2026-10-03T00:08:53.763Z",
+    "turn_id": "private-call-43be4f39f9b0e7bb41",
+    "identity_basis": "公开运行凭据；非角色名、非推定模型"
+  },
+  "frozen_at_utc": "2026-10-03T00:17:51Z",
+  "inputs": [
+    {
+      "path": "docs/research/translation-preparation/tp3-b023-check.md",
+      "sha256": "B34A9EFF38374D73008B46188B81B70179F9BA097F2CD4E7A370C379C2DD0818"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b023-check.json",
+      "sha256": "5832A88775A82AABA74407A74DB29156B51BA34B8EA0A520DDA503C263723628"
+    },
+    {
+      "path": "build/translation-preparation/tp3-v3/b023-check-self-audit.json",
+      "sha256": "B3FE9668D9F14711D9A36F92947975F2597DF38984DE4D4AEA9114399394EF37"
+    },
+    {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "path": "docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    }
+  ],
+  "input_scope": {
+    "old_check_read": "C11正文与C11 JSON条目",
+    "old_self_audit_read": "顶层元数据；复用既有缺读事实，不重新全解析旧日志",
+    "locks_verified_before_c11": true,
+    "root_integration_read": false,
+    "other_ten_items_reopened": false,
+    "english_or_platform_read": false
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "disposition": "retain_local_continuity",
+      "text": "SU-000717-P0011称此物昆极鞭，P0020/P0023决定代替意境凝化、作为寄托法器，P0024说明心神连接；P0033写融合后更便于操控、威力更强，P0044仍写双膝上的昆极鞭飞起。后续眉心显现、抽卷与若隐若现支持本条局部连续称名提醒。",
+      "anchors": [
+        "SU-000717-P0011",
+        "SU-000717-P0020",
+        "SU-000717-P0023",
+        "SU-000717-P0024",
+        "SU-000717-P0033",
+        "SU-000717-P0044",
+        "SU-000729-P0041",
+        "SU-000729-P0042",
+        "SU-000738-P0043",
+        "SU-000738-P0044"
+      ]
+    },
+    {
+      "id": "F2",
+      "disposition": "narrow_shape_claim",
+      "text": "缺读三段有实质形态限制：P0051眉心弯曲细线先化成长鞭；P0052只说好似无形之物、向许封寒隔空一抽；P0053写抽在虚空而影响许封寒。结合P0050召鞭、P0054抽因果，应保留先后与好似，不改写为永久失去形体。",
+      "anchors": [
+        "SU-000726-P0050",
+        "SU-000726-P0051",
+        "SU-000726-P0052",
+        "SU-000726-P0053",
+        "SU-000726-P0054"
+      ]
+    },
+    {
+      "id": "F3",
+      "disposition": "confirm_prior_retraction",
+      "text": "旧核查撤回P0033形体消失的附带断言是正确的。缺读不推翻同物提醒，但要求把连续性与场景显现分开；不升格为固定形态或全书正式永久更名。SU-000738-P0044的意境法器判断属于李元当场话语，勿当成叙述者给出的完整本体说明；P0040等黑线也不混认成此鞭。",
+      "anchors": [
+        "SU-000717-P0033",
+        "SU-000717-P0044",
+        "SU-000738-P0043",
+        "SU-000738-P0044"
+      ]
+    }
+  ],
+  "ready_to_merge_chinese": "昆极鞭祭炼寄托因果意境后，与这些场景的因果之鞭保持局部连续称名。SU-000726-P0051先写眉心弯曲细线化成长鞭，P0052—P0054写“好似无形之物”、隔空抽击而影响许封寒及“抽的，便是因果”；后文仍有抽卷与若隐若现的显现。保留各场景形态和“好似”限定，不写永久形体消失，不把不同显现另立为新鞭。",
+  "new_substantive_candidates": [],
+  "cost": {
+    "existing_source_reader_window_calls": 5,
+    "target_initial_display_calls": 1,
+    "additional_local_evidence_display_calls": 4,
+    "own_repeated_source_display_calls": 0,
+    "recovery_calls": 0,
+    "full_book_query_calls": 0,
+    "failed_source_calls": 0,
+    "displayed_paragraphs": 59,
+    "displayed_characters": 3238,
+    "unique_displayed_paragraphs": 59,
+    "target_726_50_54_paragraphs": 5,
+    "target_726_50_54_characters": 232,
+    "characters_definition": "源正文 Unicode 字符；不含锚点及输出包装。只计实际显示范围，未把管道上游的整源生成算作阅读。",
+    "prior_checker_cost_recounted": false
+  },
+  "self_audit": {
+    "supplement_read_audit": "B023-C11",
+    "reads": [
+      {
+        "window": [
+          726,
+          726
+        ],
+        "requested_output_selection": {
+          "skip": 45,
+          "first": 12
+        },
+        "actual_first": "SU-000726-P0045",
+        "actual_last": "SU-000726-P0055",
+        "paragraphs": 11,
+        "characters": 551,
+        "call_ordinal": 360,
+        "output_ordinal": 363,
+        "call_id": "call_udmFkgLy4xa8CUQ5bbogvuQq",
+        "called_utc": "2026-10-03T00:10:02.415Z",
+        "displayed_utc": "2026-10-03T00:10:02.968Z",
+        "not_full_source_read": true,
+        "truncated": false,
+        "recovery": null
+      },
+      {
+        "window": [
+          717,
+          717
+        ],
+        "requested_output_selection": {
+          "skip": 11,
+          "first": 25
+        },
+        "actual_first": "SU-000717-P0011",
+        "actual_last": "SU-000717-P0035",
+        "paragraphs": 25,
+        "characters": 1405,
+        "call_ordinal": 367,
+        "output_ordinal": 371,
+        "call_id": "call_Z9CVDSxIaI7KZWWDIYsls0uZ",
+        "called_utc": "2026-10-03T00:10:31.031Z",
+        "displayed_utc": "2026-10-03T00:10:31.845Z",
+        "not_full_source_read": true,
+        "truncated": false,
+        "recovery": null
+      },
+      {
+        "window": [
+          729,
+          729
+        ],
+        "requested_output_selection": {
+          "skip": 37,
+          "first": 9
+        },
+        "actual_first": "SU-000729-P0037",
+        "actual_last": "SU-000729-P0045",
+        "paragraphs": 9,
+        "characters": 486,
+        "call_ordinal": 367,
+        "output_ordinal": 371,
+        "call_id": "call_Z9CVDSxIaI7KZWWDIYsls0uZ",
+        "called_utc": "2026-10-03T00:10:31.031Z",
+        "displayed_utc": "2026-10-03T00:10:31.845Z",
+        "not_full_source_read": true,
+        "truncated": false,
+        "recovery": null
+      },
+      {
+        "window": [
+          738,
+          738
+        ],
+        "requested_output_selection": {
+          "skip": 40,
+          "first": 7
+        },
+        "actual_first": "SU-000738-P0040",
+        "actual_last": "SU-000738-P0046",
+        "paragraphs": 7,
+        "characters": 437,
+        "call_ordinal": 367,
+        "output_ordinal": 371,
+        "call_id": "call_Z9CVDSxIaI7KZWWDIYsls0uZ",
+        "called_utc": "2026-10-03T00:10:31.031Z",
+        "displayed_utc": "2026-10-03T00:10:31.845Z",
+        "not_full_source_read": true,
+        "truncated": false,
+        "recovery": null
+      },
+      {
+        "window": [
+          717,
+          717
+        ],
+        "requested_output_selection": {
+          "skip": 39,
+          "first": 7
+        },
+        "actual_first": "SU-000717-P0039",
+        "actual_last": "SU-000717-P0045",
+        "paragraphs": 7,
+        "characters": 359,
+        "call_ordinal": 377,
+        "output_ordinal": 380,
+        "call_id": "call_QLAjOwMNtXx0Z8ElEg71Jrwd",
+        "called_utc": "2026-10-03T00:10:49.022Z",
+        "displayed_utc": "2026-10-03T00:10:49.636Z",
+        "not_full_source_read": true,
+        "truncated": false,
+        "recovery": null
+      }
+    ],
+    "displayed_paragraphs": 59,
+    "displayed_characters": 3238,
+    "core_726_50_54": {
+      "paragraphs": 5,
+      "characters": 232,
+      "first": "SU-000726-P0050",
+      "last": "SU-000726-P0054",
+      "all_five_complete": true
+    },
+    "additional_query_calls": 0,
+    "recovery_calls": 0,
+    "overlapping_paragraphs": 0,
+    "all_actual_display_matches_registry_critical_and_hashes": true,
+    "scope": "own mechanical self-check only; no independent literary review",
+    "citations": [
+      {
+        "anchor": "SU-000717-P0011",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000717-P0020",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000717-P0023",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000717-P0024",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000717-P0033",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000717-P0044",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000726-P0050",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000726-P0051",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000726-P0052",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000726-P0053",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000726-P0054",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000729-P0041",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000729-P0042",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000738-P0043",
+        "covered_by_actual_public_display": true
+      },
+      {
+        "anchor": "SU-000738-P0044",
+        "covered_by_actual_public_display": true
+      }
+    ],
+    "all_cited_anchors_actually_displayed": true,
+    "input_hashes_match_expected": true,
+    "three_locked_inputs_unchanged_at_close": true,
+    "source_ranges_not_full_units": true,
+    "reading_order": "72645—55 → 71711—35 → 72937—45 → 73840—46 → 71739—45。三项独立邻近读取在同一并行调用中提交，非声称其显示时间有严格串行先后。",
+    "limitation": "同任务机械自检只核真实显示、范围、字符、源文匹配、引用与锁定输入；不冒称独立文学复审。"
+  },
+  "safe_stop": "没有通过正式门禁，全部仍是TP候选。旧稿保持原字节，补核结果交根任务后停在安全点。"
+}

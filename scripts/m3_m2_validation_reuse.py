@@ -13,8 +13,12 @@ import os
 import re
 import threading
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Any
+
+try:
+    from scripts.project_paths import Path, real_read_path, read_path_dependencies
+except ModuleNotFoundError:
+    from project_paths import Path, real_read_path, read_path_dependencies
 
 
 class M3M2AcceptanceReuseError(ValueError):
@@ -40,7 +44,7 @@ def _path_key(path: Path | str) -> str:
 
 def _stat_signature(path: Path | str) -> tuple[int, ...] | None:
     try:
-        stat = os.stat(path)
+        stat = os.stat(real_read_path(path))
     except (FileNotFoundError, NotADirectoryError):
         return None
     except OSError as exc:
@@ -77,13 +81,15 @@ class M3M2GuardReadSet:
         self._active = False
 
     def _record(self, path: Path, signature: tuple[int, ...] | None) -> None:
-        key = _path_key(path)
-        prior = self._dependencies.get(key, _MISSING)
-        if prior is not _MISSING and prior != signature:
-            raise M3M2AcceptanceReuseError(
-                f"M2 guard dependency changed during validation: {key}"
-            )
-        self._dependencies[key] = signature
+        for index, physical in enumerate(read_path_dependencies(path)):
+            key = _path_key(physical)
+            observed = signature if index == 0 else _stat_signature(physical)
+            prior = self._dependencies.get(key, _MISSING)
+            if prior is not _MISSING and prior != observed:
+                raise M3M2AcceptanceReuseError(
+                    f"M2 guard dependency changed during validation: {key}"
+                )
+            self._dependencies[key] = observed
 
     @staticmethod
     def _descriptor_signature(handle: Any) -> tuple[int, ...] | None:

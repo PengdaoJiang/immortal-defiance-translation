@@ -1,0 +1,765 @@
+{
+  "batch_id": "B027",
+  "phase": "independent_candidate_check",
+  "status": "frozen_safe_stop",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "producer_task_id": "01a0fecb-2dbb-75e0-8b15-a87d00dfc1f3",
+  "producer_and_checker_distinct": true,
+  "parent_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "identity_evidence": {
+    "log_path": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "session_meta_ordinal": 0,
+    "current_turn_context_ordinal": 123,
+    "current_turn_context_timestamp_utc": "2026-10-02T23:40:40.218Z",
+    "current_turn_id": "01a0fefd-c1ab-7f40-aada-386ea6d6e4c5",
+    "actual_model": "gpt-6.1-sol",
+    "actual_reasoning_effort": "xhigh",
+    "model_source": "actual current public turn_context, not inherited base-instruction provenance or role name"
+  },
+  "started_utc": "2026-10-02T23:40:40.218Z",
+  "frozen_utc": "2026-10-03T00:01:36.053Z",
+  "report_content_frozen_utc": "2026-10-02T23:55:01.859Z",
+  "blind_frozen_utc": "2026-10-02T23:22:09.474344Z",
+  "first_candidate_content_open": {
+    "ordinal": 130,
+    "timestamp_utc": "2026-10-02T23:41:08.287Z",
+    "blind_precedes_candidate": true,
+    "exception": "hash checks and candidate read executed in parallel in same tool batch; strict serial hash-before-open is not claimed"
+  },
+  "input_sha256": {
+    "docs/research/translation-preparation/tp3-b027-blind.md": "FE2D96224724EE579675FF8F8132FC961D1498DD20DB7D429C5B24F4D94E46B5",
+    "build/translation-preparation/tp3-v3/b027-blind.json": "D662C2FDE08973983B45CC1FFCA3AA3079A3C7EA072E9A7FCF78DAF0D29CD2D5",
+    "docs/research/translation-preparation/tp3-b027-production.md": "344C4530DBCB7BB0639BD49E548B281589E21DF264B29D61A17F3249BC923304",
+    "build/translation-preparation/tp3-v3/b027-production.json": "25221CB6F4CC80F38E01322F208DDD6A019D982B4056624EFE834E74D538FEF8",
+    "build/translation-preparation/tp3-v3/b027-cli-ingestion.json": "DD802A6F9A8B38C5D31017CD36C72FCC14BF916D5D3B6DB7A81CE3EDA0C9A336",
+    "build/translation-preparation/tp3-v3/b027-initial-coverage-audit.json": "8FD81A463151617104C1039741AD139D04404F1A021CE0B8021CC0F51D14B266",
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "docs/research/translation-preparation/execution-adjustment-20261003.md": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "data/research/translation-preparation/tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "仙逆.txt": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+    "build/zh-critical.txt": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "[historical staging]/data/book-registry-v1/registry.sqlite3": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+    "[historical staging]/data/source/zh-critical.snapshot.txt": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+  },
+  "reused_initial_coverage_audit": {
+    "path": "build/translation-preparation/tp3-v3/b027-initial-coverage-audit.json",
+    "sha256": "8FD81A463151617104C1039741AD139D04404F1A021CE0B8021CC0F51D14B266",
+    "paragraphs": 1713,
+    "characters": 98387,
+    "no_missing_or_partial_ids": true,
+    "did_not_reparse_producer_full_log": true,
+    "source_version_and_reader_hash_match": true,
+    "known_limits_preserved": [
+      "One public command failed without a reader mode flag while production JSON reports zero failures; ingestion preserves this discrepancy.",
+      "Execution instructions later appended authorizations; earlier producer read version is not treated as novel damage."
+    ]
+  },
+  "phase_two_windows": [
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 147,
+      "output_ordinal": 150,
+      "call_id": "call_H2mJrsHxZf2fDGiVcwByj9lC",
+      "called_utc": "2026-10-02T23:42:16.233Z",
+      "displayed_utc": "2026-10-02T23:42:16.670Z",
+      "window": [
+        841,
+        843
+      ],
+      "selection": null,
+      "displayed_first": "SU-000841-P0001",
+      "displayed_last": "SU-000843-P0055",
+      "paragraphs": 167,
+      "characters": 9304,
+      "complete_window_display": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 154,
+      "output_ordinal": 158,
+      "call_id": "call_IZvGzWPPvioMLDSBknpqIj6L",
+      "called_utc": "2026-10-02T23:42:33.153Z",
+      "displayed_utc": "2026-10-02T23:42:33.977Z",
+      "window": [
+        836,
+        836
+      ],
+      "selection": null,
+      "displayed_first": "SU-000836-P0001",
+      "displayed_last": "SU-000836-P0053",
+      "paragraphs": 53,
+      "characters": 3078,
+      "complete_window_display": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 154,
+      "output_ordinal": 158,
+      "call_id": "call_IZvGzWPPvioMLDSBknpqIj6L",
+      "called_utc": "2026-10-02T23:42:33.153Z",
+      "displayed_utc": "2026-10-02T23:42:33.977Z",
+      "window": [
+        769,
+        769
+      ],
+      "selection": {
+        "skip_output_lines": 23,
+        "first_lines": 12
+      },
+      "displayed_first": "SU-000769-P0023",
+      "displayed_last": "SU-000769-P0034",
+      "paragraphs": 12,
+      "characters": 530,
+      "complete_window_display": false,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 154,
+      "output_ordinal": 158,
+      "call_id": "call_IZvGzWPPvioMLDSBknpqIj6L",
+      "called_utc": "2026-10-02T23:42:33.153Z",
+      "displayed_utc": "2026-10-02T23:42:33.977Z",
+      "window": [
+        769,
+        769
+      ],
+      "selection": {
+        "skip_output_lines": 53,
+        "first_lines": 10
+      },
+      "displayed_first": "SU-000769-P0053",
+      "displayed_last": "SU-000769-P0062",
+      "paragraphs": 10,
+      "characters": 512,
+      "complete_window_display": false,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 154,
+      "output_ordinal": 158,
+      "call_id": "call_IZvGzWPPvioMLDSBknpqIj6L",
+      "called_utc": "2026-10-02T23:42:33.153Z",
+      "displayed_utc": "2026-10-02T23:42:33.977Z",
+      "window": [
+        840,
+        840
+      ],
+      "selection": {
+        "skip_output_lines": 42,
+        "first_lines": 13
+      },
+      "displayed_first": "SU-000840-P0042",
+      "displayed_last": "SU-000840-P0054",
+      "paragraphs": 13,
+      "characters": 822,
+      "complete_window_display": false,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 162,
+      "output_ordinal": 166,
+      "call_id": "call_1D1GEtv8UMHdclgZ2Qzoyi5e",
+      "called_utc": "2026-10-02T23:42:55.329Z",
+      "displayed_utc": "2026-10-02T23:42:55.814Z",
+      "window": [
+        782,
+        782
+      ],
+      "selection": null,
+      "displayed_first": "SU-000782-P0001",
+      "displayed_last": "SU-000782-P0036",
+      "paragraphs": 36,
+      "characters": 2062,
+      "complete_window_display": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 162,
+      "output_ordinal": 166,
+      "call_id": "call_1D1GEtv8UMHdclgZ2Qzoyi5e",
+      "called_utc": "2026-10-02T23:42:55.329Z",
+      "displayed_utc": "2026-10-02T23:42:55.814Z",
+      "window": [
+        871,
+        871
+      ],
+      "selection": null,
+      "displayed_first": "SU-000871-P0001",
+      "displayed_last": "SU-000871-P0056",
+      "paragraphs": 56,
+      "characters": 3119,
+      "complete_window_display": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 172,
+      "output_ordinal": 176,
+      "call_id": "call_KrzpxXktvz0zomcIth5I49IU",
+      "called_utc": "2026-10-02T23:43:16.052Z",
+      "displayed_utc": "2026-10-02T23:43:16.927Z",
+      "window": [
+        856,
+        856
+      ],
+      "selection": null,
+      "displayed_first": "SU-000856-P0001",
+      "displayed_last": "SU-000856-P0049",
+      "paragraphs": 49,
+      "characters": 2625,
+      "complete_window_display": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 172,
+      "output_ordinal": 176,
+      "call_id": "call_KrzpxXktvz0zomcIth5I49IU",
+      "called_utc": "2026-10-02T23:43:16.052Z",
+      "displayed_utc": "2026-10-02T23:43:16.927Z",
+      "window": [
+        852,
+        852
+      ],
+      "selection": {
+        "skip_output_lines": 43,
+        "first_lines": 11
+      },
+      "displayed_first": "SU-000852-P0043",
+      "displayed_last": "SU-000852-P0053",
+      "paragraphs": 11,
+      "characters": 722,
+      "complete_window_display": false,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 172,
+      "output_ordinal": 176,
+      "call_id": "call_KrzpxXktvz0zomcIth5I49IU",
+      "called_utc": "2026-10-02T23:43:16.052Z",
+      "displayed_utc": "2026-10-02T23:43:16.927Z",
+      "window": [
+        853,
+        853
+      ],
+      "selection": {
+        "skip_output_lines": 1,
+        "first_lines": 15
+      },
+      "displayed_first": "SU-000853-P0001",
+      "displayed_last": "SU-000853-P0015",
+      "paragraphs": 15,
+      "characters": 775,
+      "complete_window_display": false,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 172,
+      "output_ordinal": 176,
+      "call_id": "call_KrzpxXktvz0zomcIth5I49IU",
+      "called_utc": "2026-10-02T23:43:16.052Z",
+      "displayed_utc": "2026-10-02T23:43:16.927Z",
+      "window": [
+        860,
+        860
+      ],
+      "selection": {
+        "skip_output_lines": 24,
+        "first_lines": 14
+      },
+      "displayed_first": "SU-000860-P0024",
+      "displayed_last": "SU-000860-P0037",
+      "paragraphs": 14,
+      "characters": 787,
+      "complete_window_display": false,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 180,
+      "output_ordinal": 184,
+      "call_id": "call_5Tm7ISY5rNlPEyklWHPsm5vB",
+      "called_utc": "2026-10-02T23:43:40.545Z",
+      "displayed_utc": "2026-10-02T23:43:41.049Z",
+      "window": [
+        862,
+        863
+      ],
+      "selection": null,
+      "displayed_first": "SU-000862-P0001",
+      "displayed_last": "SU-000863-P0056",
+      "paragraphs": 106,
+      "characters": 6355,
+      "complete_window_display": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 190,
+      "output_ordinal": 194,
+      "call_id": "call_KbYBBqaBSoNe0Z71vtr2mFGS",
+      "called_utc": "2026-10-02T23:44:25.469Z",
+      "displayed_utc": "2026-10-02T23:44:26.101Z",
+      "window": [
+        858,
+        859
+      ],
+      "selection": null,
+      "displayed_first": "SU-000858-P0001",
+      "displayed_last": "SU-000859-P0037",
+      "paragraphs": 91,
+      "characters": 5408,
+      "complete_window_display": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 190,
+      "output_ordinal": 194,
+      "call_id": "call_KbYBBqaBSoNe0Z71vtr2mFGS",
+      "called_utc": "2026-10-02T23:44:25.469Z",
+      "displayed_utc": "2026-10-02T23:44:26.101Z",
+      "window": [
+        851,
+        851
+      ],
+      "selection": null,
+      "displayed_first": "SU-000851-P0001",
+      "displayed_last": "SU-000851-P0063",
+      "paragraphs": 63,
+      "characters": 3156,
+      "complete_window_display": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 198,
+      "output_ordinal": 202,
+      "call_id": "call_xHEOgs2ZnZk4RGV0Qd9qMzgX",
+      "called_utc": "2026-10-02T23:45:07.646Z",
+      "displayed_utc": "2026-10-02T23:45:08.386Z",
+      "window": [
+        865,
+        865
+      ],
+      "selection": null,
+      "displayed_first": "SU-000865-P0001",
+      "displayed_last": "SU-000865-P0067",
+      "paragraphs": 67,
+      "characters": 3147,
+      "complete_window_display": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 198,
+      "output_ordinal": 202,
+      "call_id": "call_xHEOgs2ZnZk4RGV0Qd9qMzgX",
+      "called_utc": "2026-10-02T23:45:07.646Z",
+      "displayed_utc": "2026-10-02T23:45:08.386Z",
+      "window": [
+        860,
+        860
+      ],
+      "selection": {
+        "skip_output_lines": 55,
+        "first_lines": 21
+      },
+      "displayed_first": "SU-000860-P0055",
+      "displayed_last": "SU-000860-P0075",
+      "paragraphs": 21,
+      "characters": 1199,
+      "complete_window_display": false,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "kind": "phase_two_extra_evidence_window",
+      "call_ordinal": 198,
+      "output_ordinal": 202,
+      "call_id": "call_xHEOgs2ZnZk4RGV0Qd9qMzgX",
+      "called_utc": "2026-10-02T23:45:07.646Z",
+      "displayed_utc": "2026-10-02T23:45:08.386Z",
+      "window": [
+        861,
+        861
+      ],
+      "selection": {
+        "skip_output_lines": 20,
+        "first_lines": 14
+      },
+      "displayed_first": "SU-000861-P0020",
+      "displayed_last": "SU-000861-P0033",
+      "paragraphs": 14,
+      "characters": 957,
+      "complete_window_display": false,
+      "truncated": false,
+      "recovery": null
+    }
+  ],
+  "phase_two_queries": [
+    {
+      "kind": "phase_two_extra_full_book_query",
+      "call_ordinal": 180,
+      "output_ordinal": 184,
+      "call_id": "call_5Tm7ISY5rNlPEyklWHPsm5vB",
+      "called_utc": "2026-10-02T23:43:40.545Z",
+      "displayed_utc": "2026-10-02T23:43:41.049Z",
+      "query": "烈空子",
+      "hits": 4,
+      "actual_displayed_paragraph_ids": [
+        "SU-000826-P0024",
+        "SU-000848-P0016",
+        "SU-001079-P0034",
+        "SU-001079-P0060"
+      ],
+      "paragraphs": 4,
+      "characters": 209,
+      "complete_query_results": true,
+      "truncated": false,
+      "not_full_source_read": true
+    },
+    {
+      "kind": "phase_two_extra_full_book_query",
+      "call_ordinal": 208,
+      "output_ordinal": 212,
+      "call_id": "call_u13mjIIeExYVQyd0PgYIhngM",
+      "called_utc": "2026-10-02T23:45:36.414Z",
+      "displayed_utc": "2026-10-02T23:45:37.036Z",
+      "query": "隔代",
+      "hits": 11,
+      "actual_displayed_paragraph_ids": [
+        "SU-000782-P0021",
+        "SU-000840-P0048",
+        "SU-000843-P0054",
+        "SU-000848-P0048",
+        "SU-000978-P0001",
+        "SU-001131-P0022",
+        "SU-001190-P0016",
+        "SU-001190-P0030",
+        "SU-001190-P0037",
+        "SU-001421-P0035",
+        "SU-001541-P0004"
+      ],
+      "paragraphs": 11,
+      "characters": 954,
+      "complete_query_results": true,
+      "truncated": false,
+      "not_full_source_read": true
+    },
+    {
+      "kind": "phase_two_extra_full_book_query",
+      "call_ordinal": 208,
+      "output_ordinal": 212,
+      "call_id": "call_u13mjIIeExYVQyd0PgYIhngM",
+      "called_utc": "2026-10-02T23:45:36.414Z",
+      "displayed_utc": "2026-10-02T23:45:37.036Z",
+      "query": "吞了他",
+      "hits": 7,
+      "actual_displayed_paragraph_ids": [
+        "SU-000485-P0004",
+        "SU-000607-P0048",
+        "SU-000729-P0040",
+        "SU-000858-P0047",
+        "SU-000858-P0054",
+        "SU-001192-P0049",
+        "SU-001254-P0019"
+      ],
+      "paragraphs": 7,
+      "characters": 321,
+      "complete_query_results": true,
+      "truncated": false,
+      "not_full_source_read": true
+    },
+    {
+      "kind": "phase_two_extra_full_book_query",
+      "call_ordinal": 216,
+      "output_ordinal": 220,
+      "call_id": "call_ltaEEzkHxypYTHAVtIOc2YKm",
+      "called_utc": "2026-10-02T23:46:03.278Z",
+      "displayed_utc": "2026-10-02T23:46:04.207Z",
+      "query": "呼风唤雨撒豆成兵",
+      "hits": 13,
+      "actual_displayed_paragraph_ids": [
+        "SU-000769-P0027",
+        "SU-000769-P0056",
+        "SU-000842-P0008",
+        "SU-000849-P0024",
+        "SU-000871-P0046",
+        "SU-000901-P0001",
+        "SU-000991-P0035",
+        "SU-001014-P0046",
+        "SU-001087-P0001",
+        "SU-001534-P0031",
+        "SU-001572-P0015",
+        "SU-001572-P0026",
+        "SU-001803-P0024"
+      ],
+      "paragraphs": 13,
+      "characters": 679,
+      "complete_query_results": true,
+      "truncated": false,
+      "not_full_source_read": true
+    },
+    {
+      "kind": "phase_two_extra_full_book_query",
+      "call_ordinal": 216,
+      "output_ordinal": 220,
+      "call_id": "call_ltaEEzkHxypYTHAVtIOc2YKm",
+      "called_utc": "2026-10-02T23:46:03.278Z",
+      "displayed_utc": "2026-10-02T23:46:04.207Z",
+      "query": "人为鱼，天为水，道为网，执网者为造化",
+      "hits": 1,
+      "actual_displayed_paragraph_ids": [
+        "SU-000836-P0024"
+      ],
+      "paragraphs": 1,
+      "characters": 58,
+      "complete_query_results": true,
+      "truncated": false,
+      "not_full_source_read": true
+    },
+    {
+      "kind": "phase_two_extra_full_book_query",
+      "call_ordinal": 216,
+      "output_ordinal": 220,
+      "call_id": "call_ltaEEzkHxypYTHAVtIOc2YKm",
+      "called_utc": "2026-10-02T23:46:03.278Z",
+      "displayed_utc": "2026-10-02T23:46:04.207Z",
+      "query": "风声鹤唳草木皆兵",
+      "hits": 2,
+      "actual_displayed_paragraph_ids": [
+        "SU-000841-P0047",
+        "SU-000842-P0001"
+      ],
+      "paragraphs": 2,
+      "characters": 204,
+      "complete_query_results": true,
+      "truncated": false,
+      "not_full_source_read": true
+    },
+    {
+      "kind": "phase_two_extra_full_book_query",
+      "call_ordinal": 216,
+      "output_ordinal": 220,
+      "call_id": "call_ltaEEzkHxypYTHAVtIOc2YKm",
+      "called_utc": "2026-10-02T23:46:03.278Z",
+      "displayed_utc": "2026-10-02T23:46:04.207Z",
+      "query": "许木，许霆",
+      "hits": 1,
+      "actual_displayed_paragraph_ids": [
+        "SU-000851-P0040"
+      ],
+      "paragraphs": 1,
+      "characters": 23,
+      "complete_query_results": true,
+      "truncated": false,
+      "not_full_source_read": true
+    }
+  ],
+  "phase_one_read_record_reused": {
+    "path": "build/translation-preparation/tp3-v3/b027-blind.json",
+    "sha256": "D662C2FDE08973983B45CC1FFCA3AA3079A3C7EA072E9A7FCF78DAF0D29CD2D5",
+    "source_display_order": [
+      833,
+      848,
+      864
+    ],
+    "published_output_ordinals": [
+      43,
+      50,
+      59
+    ],
+    "paragraphs": 173,
+    "characters": 9360,
+    "no_source_truncation_or_recovery": true
+  },
+  "costs": {
+    "phase_one_initial_complete_window_calls": 3,
+    "phase_one_paragraphs": 173,
+    "phase_one_characters": 9360,
+    "phase_two_extra_evidence_window_calls": 17,
+    "phase_two_extra_full_book_query_calls": 7,
+    "phase_two_extra_total_calls": 24,
+    "phase_two_complete_source_units": 13,
+    "phase_two_selected_interval_calls": 8,
+    "phase_two_window_displayed_paragraphs": 798,
+    "phase_two_window_displayed_characters": 44558,
+    "phase_two_query_displayed_paragraphs": 39,
+    "phase_two_query_displayed_characters": 2448,
+    "phase_two_total_displayed_paragraph_instances": 837,
+    "phase_two_total_displayed_character_instances": 47006,
+    "whole_two_stage_displayed_paragraph_instances": 1010,
+    "whole_two_stage_displayed_character_instances": 56366,
+    "whole_two_stage_unique_displayed_paragraphs": 995,
+    "phase_two_query_repeat_paragraph_instances_against_windows_or_blind": 15,
+    "phase_two_query_repeat_ids": [
+      "SU-000848-P0016",
+      "SU-000782-P0021",
+      "SU-000840-P0048",
+      "SU-000843-P0054",
+      "SU-000848-P0048",
+      "SU-000858-P0047",
+      "SU-000858-P0054",
+      "SU-000769-P0027",
+      "SU-000769-P0056",
+      "SU-000842-P0008",
+      "SU-000871-P0046",
+      "SU-000836-P0024",
+      "SU-000841-P0047",
+      "SU-000842-P0001",
+      "SU-000851-P0040"
+    ],
+    "overlapping_window_display_paragraphs": 0,
+    "full_source_reread_calls": 0,
+    "source_truncated_calls": 0,
+    "source_recovery_calls": 0,
+    "source_command_failures": 0,
+    "extra_reference_not_hard_limit": true,
+    "non_corpus_metadata_recovery": "First combined metadata output truncated; production MD displayed all eight candidates; relevant metadata and audit summary recovered with selected fields. Large undisplayed audit tables were not treated as read."
+  },
+  "dispositions": [
+    {
+      "id": "B027-C01",
+      "disposition": "narrowed_retain_candidate",
+      "correction": "836 adds the net-holder; do not project fourth mapping or verbatim hearing into 833."
+    },
+    {
+      "id": "B027-C02",
+      "disposition": "corrected_retain_candidate",
+      "correction": "769 also compares earth-splitting/mountain-collapse; preserve original sentence order, explicit numbering and later transmission; fourth technique is not completed in 843."
+    },
+    {
+      "id": "B027-C03",
+      "disposition": "corrected_retain_candidate",
+      "correction": "Actual crane feathers become weapons, not grass/trees; preserve weapon sense and the speakers."
+    },
+    {
+      "id": "B027-C04",
+      "disposition": "narrowed_retain_candidate",
+      "correction": "Keep spiritual communication, public recognition, onlooker inner hearsay and later actual transmission distinct; do not suspend already stated recognition."
+    },
+    {
+      "id": "B027-C05",
+      "disposition": "corrected_retain_candidate",
+      "correction": "Heaven gate requires comprehension and examiner judgment; keep planned 108, actual 112 and later 110 including two outside 108 distinct. 865 is evidence for the same changing count."
+    },
+    {
+      "id": "B027-C06",
+      "disposition": "substantively_corrected_retain_candidate",
+      "correction": "Already disclosed Wang Lin/Nangong Han; Xu Ting is explicitly a split spirit; Zhou Xingdao mistakes Wang Lin for split spirit. Preserve staged reversal, death scope and the local entrant-body versus split-spirit frame; 871 still separates Wang Lin's long-term original body and avatar."
+    },
+    {
+      "id": "B027-C07",
+      "disposition": "retain_candidate",
+      "correction": "Maintain as-if internal voice and modal escalation; no identification of a separate source."
+    },
+    {
+      "id": "B027-C08",
+      "disposition": "remove_standalone_material_normal_checking",
+      "correction": "Local explicit suspicions and question do not justify a separate relationship card; no global absence claim."
+    }
+  ],
+  "retained_as_candidates": 7,
+  "removed_standalone_material": 1,
+  "new_substantive_N_candidates": [],
+  "blind_observation_dispositions": {
+    "B027-O01": "Merged narrowed C01 after newly read 836; original blind local-only finding remains byte-frozen.",
+    "B027-O02": "Normal checking; source-of-speech aspect merged C04.",
+    "B027-O03": "Local referential continuity readable; spelling not formally normalized; no new card.",
+    "B027-O04": "Merged C06; no new candidate."
+  },
+  "fixed_ordinary_source_exposure": {
+    "833": "C01 overlap",
+    "848": "C04 onlooker recognition overlap",
+    "864": "C06 overlap",
+    "complete_unselected_body_read_in_all_three": true,
+    "source_choices_not_changed_after_candidates": true
+  },
+  "other_limits": {
+    "three_vs_six_scrolls": "Numbers and speech/vision scope clarified by 860,861,862; no source correction, origin history or new card.",
+    "female_shadow_and_ancient_demon": "Not equated in examined 843 scene; no global unknown assertion or history expansion.",
+    "external_cultural_sources": "Remain M2; not researched here."
+  },
+  "mechanical_self_audit": {
+    "scope": "Own public display, counts, anchors, registered text hashes and temporal order; not another task's independent literary review.",
+    "checked_utc": "2026-10-03T00:00:16.732526+00:00",
+    "phase_two_public_display_output_ordinals": [
+      150,
+      158,
+      166,
+      176,
+      184,
+      194,
+      202,
+      212,
+      220
+    ],
+    "reused_phase_one_output_ordinals": [
+      43,
+      50,
+      59
+    ],
+    "all_actual_window_display_lines_match_selected_registry_intervals": true,
+    "all_query_displayed_paragraphs_match_registry": true,
+    "all_displayed_text_matches_critical_lines_and_registered_text_sha256": true,
+    "explicit_report_anchor_count": 57,
+    "missing_anchors": [],
+    "cited_anchors_not_displayed": [],
+    "all_frozen_inputs_match_before_and_at_check_close": true,
+    "blind_files_byte_unchanged": true,
+    "first_candidate_open_after_blind_freeze": true,
+    "no_root_integration_notes_or_other_review_answers_read": true,
+    "producer_coverage_reused_not_reaudited": true
+  },
+  "literary_fact_self_check": "Names, numbers, subject/object direction, speech/spiritual communication/inner voice, confirmation and disclosure times checked against actual displayed source and sufficient neighboring context before content freeze; no third-party review claimed.",
+  "save_exceptions": [
+    {
+      "event": "One long save command rejected at process creation",
+      "effect": "No files written; no corpus read or source failure."
+    },
+    {
+      "event": "One malformed Add File patch rejected before mutation",
+      "effect": "No files written."
+    },
+    {
+      "event": "Two own authored-input extraction attempts raised ValueError before writing",
+      "effect": "No files written; corrected exact call selector then report created with exclusive x mode."
+    },
+    {
+      "event": "Report saved from this task's own prior authored tool input",
+      "effect": "No invented content, helper script or old artifact rewrite; record created separately."
+    }
+  ],
+  "report_path": "./docs/research/translation-preparation/tp3-b027-check.md",
+  "report_sha256": "3111C5F3508A429017F6D0BCFF3C7CBE7F4783BBC9479F153BDFF4FDB787BCC7",
+  "formal_status": "Research candidates only; no approved status, formal gate pass or English work.",
+  "safe_stop": "Root decides final integration; no new N candidate awaiting another checker."
+}

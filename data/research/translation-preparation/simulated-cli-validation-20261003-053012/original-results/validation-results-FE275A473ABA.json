@@ -1,0 +1,198 @@
+{
+  "simulation_only": true,
+  "helper_sha256": "499cf585eb391312869f88ea41f25406350e385e17a988f6fa63d26b67705ba6",
+  "syntax_compile": "passed",
+  "real_subprocess_or_login_calls": 0,
+  "cases": [
+    {
+      "case": "dry-gpt-6-luna-1",
+      "exit": 0,
+      "passed": true,
+      "new_output_directory": false,
+      "jobs": 1,
+      "model": "gpt-6-luna",
+      "effort": "max"
+    },
+    {
+      "case": "dry-gpt-6-luna-5",
+      "exit": 0,
+      "passed": true,
+      "new_output_directory": false,
+      "jobs": 5,
+      "model": "gpt-6-luna",
+      "effort": "max"
+    },
+    {
+      "case": "dry-gpt-6-luna-8",
+      "exit": 0,
+      "passed": true,
+      "new_output_directory": false,
+      "jobs": 8,
+      "model": "gpt-6-luna",
+      "effort": "max"
+    },
+    {
+      "case": "dry-gpt-6-astra-1",
+      "exit": 0,
+      "passed": true,
+      "new_output_directory": false,
+      "jobs": 1,
+      "model": "gpt-6-astra",
+      "effort": "xhigh"
+    },
+    {
+      "case": "dry-gpt-6-astra-5",
+      "exit": 0,
+      "passed": true,
+      "new_output_directory": false,
+      "jobs": 5,
+      "model": "gpt-6-astra",
+      "effort": "xhigh"
+    },
+    {
+      "case": "dry-gpt-6-astra-8",
+      "exit": 0,
+      "passed": true,
+      "new_output_directory": false,
+      "jobs": 8,
+      "model": "gpt-6-astra",
+      "effort": "xhigh"
+    },
+    {
+      "case": "reject-nine-prompts",
+      "exit": 2,
+      "passed": true,
+      "new_output_directory": false,
+      "rejection": "cli_parallel.py: error: supply one to eight distinct prompts; this is not a bulk queue"
+    },
+    {
+      "case": "reject-nine-workers",
+      "exit": 2,
+      "passed": true,
+      "new_output_directory": false,
+      "rejection": "cli_parallel.py: error: argument --workers: invalid choice: '9' (choose from 1, 2, 3, 4, 5, 6, 7, 8)"
+    },
+    {
+      "case": "reject-duplicate",
+      "exit": 2,
+      "passed": true,
+      "new_output_directory": false,
+      "rejection": "cli_parallel.py: error: supply one to eight distinct prompts; this is not a bulk queue"
+    },
+    {
+      "case": "reject-hidden-queue",
+      "exit": 2,
+      "passed": true,
+      "new_output_directory": false,
+      "rejection": "cli_parallel.py: error: prompts must not exceed workers; no hidden queued jobs"
+    },
+    {
+      "case": "reject-existing-output",
+      "exit": 2,
+      "passed": true,
+      "new_output_directory": false,
+      "rejection": "cli_parallel.py: error: output already exists; never overwrite or automatically resume a run"
+    },
+    {
+      "case": "simulated-eight-luna",
+      "passed": true,
+      "simulated_only": true,
+      "exit": 0,
+      "failure_injected": null,
+      "notices": 8,
+      "completed": 8,
+      "failed": 0,
+      "launched": 8,
+      "finished": 8,
+      "max_live": 8,
+      "live": 0,
+      "replace_count": 25,
+      "request_replace_count": 24,
+      "mock_login_calls": 1,
+      "notice_wait_timeouts": 0,
+      "finished_at_first_notice": 1
+    },
+    {
+      "case": "simulated-eight-astra",
+      "passed": true,
+      "simulated_only": true,
+      "exit": 0,
+      "failure_injected": null,
+      "notices": 8,
+      "completed": 8,
+      "failed": 0,
+      "launched": 8,
+      "finished": 8,
+      "max_live": 8,
+      "live": 0,
+      "replace_count": 25,
+      "request_replace_count": 24,
+      "mock_login_calls": 1,
+      "notice_wait_timeouts": 0,
+      "finished_at_first_notice": 1
+    },
+    {
+      "case": "simulated-one-cli-failure",
+      "passed": true,
+      "simulated_only": true,
+      "exit": 1,
+      "failure_injected": "cli_exit",
+      "notices": 8,
+      "completed": 7,
+      "failed": 1,
+      "launched": 8,
+      "finished": 8,
+      "max_live": 8,
+      "live": 0,
+      "replace_count": 25,
+      "request_replace_count": 24,
+      "mock_login_calls": 1,
+      "notice_wait_timeouts": 0,
+      "finished_at_first_notice": 1
+    },
+    {
+      "case": "simulated-setup-exception",
+      "passed": true,
+      "simulated_only": true,
+      "exit": 1,
+      "failure_injected": "setup_exception",
+      "notices": 8,
+      "completed": 7,
+      "failed": 1,
+      "launched": 7,
+      "finished": 7,
+      "max_live": 7,
+      "live": 0,
+      "replace_count": 22,
+      "request_replace_count": 21,
+      "mock_login_calls": 1,
+      "notice_wait_timeouts": 0,
+      "finished_at_first_notice": 0
+    },
+    {
+      "case": "simulated-final-save-exception",
+      "passed": true,
+      "simulated_only": true,
+      "exit": 1,
+      "failure_injected": "final_save_exception",
+      "notices": 8,
+      "completed": 7,
+      "failed": 1,
+      "launched": 8,
+      "finished": 8,
+      "max_live": 8,
+      "live": 0,
+      "replace_count": 24,
+      "request_replace_count": 23,
+      "mock_login_calls": 1,
+      "notice_wait_timeouts": 0,
+      "finished_at_first_notice": 1
+    }
+  ],
+  "limitations": [
+    "No installed CLI or actual model was executed.",
+    "Global cross-invocation concurrency remains owner-enforced, not machine-tested here.",
+    "Atomic replacement was observed per write; no power-loss or filesystem-fault test.",
+    "A setup exception may leave no request.json; final-save failure may leave an earlier running record, while notice/summary report failed."
+  ]
+}

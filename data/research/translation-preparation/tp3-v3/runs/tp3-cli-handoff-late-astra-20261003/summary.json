@@ -1,0 +1,65 @@
+{
+  "owner_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-03T05:15:26.257665+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+      "started_at": "2026-10-03T04:59:21.115518+00:00",
+      "prompt_path": ".\\data\\research\\translation-preparation\\cli-tp3-handoff-late-astra-20261003.txt",
+      "prompt_sha256": "01be8f35f14b75fee9529f7c4edcebdf138bc2524b4bff43dee28ee29a5a44e7",
+      "task_id": "01a10021-8d6b-7f42-af06-e2551a212e6a",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "source_scope_sha256": "f1fc1e7bc0ff9ee30997e50b36ce7b2897eed688b699964fd665f3dace1ae037",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\be3fd7e5c1969ff6\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "--cd",
+        ".\\build\\translation-preparation\\tp3-cli-handoff-late-astra-20261003\\job-01",
+        "--output-last-message",
+        ".\\build\\translation-preparation\\tp3-cli-handoff-late-astra-20261003\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 3453267,
+          "cached_input_tokens": 3301248,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 44234,
+          "reasoning_output_tokens": 10384
+        }
+      ],
+      "literary_status": "unaccepted experimental output",
+      "pid": 12836,
+      "exit_code": 0,
+      "result_sha256": "34dfbc5d01c5760108a07ead0775ca2b4af3a74686a64847710f8b23cdb3fe46",
+      "finished_at": "2026-10-03T05:15:26.256328+00:00",
+      "elapsed_seconds": 965.144
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

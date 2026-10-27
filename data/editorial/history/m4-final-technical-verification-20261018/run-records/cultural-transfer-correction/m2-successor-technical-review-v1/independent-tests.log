@@ -1,0 +1,57 @@
+test_actual_1299_row_splice_preserves_every_current_english_cell (__main__.ActualNameChecks.test_actual_1299_row_splice_preserves_every_current_english_cell) ... ok
+test_default_actual_view_stays_strict_for_chinese_and_notes (__main__.ActualNameChecks.test_default_actual_view_stays_strict_for_chinese_and_notes) ... ok
+test_actual_complete_unchanged_allusions_must_not_reject_retained_history (__main__.SharedDependencyChecks.test_actual_complete_unchanged_allusions_must_not_reject_retained_history) ... FAIL
+test_actual_unchanged_shared_group_and_own_source_drift (__main__.SharedDependencyChecks.test_actual_unchanged_shared_group_and_own_source_drift) ... ok
+test_shared_group_other_member_claim_change_cannot_use_old_input (__main__.SharedDependencyChecks.test_shared_group_other_member_claim_change_cannot_use_old_input) ... FAIL
+test_shared_group_other_member_new_source_cannot_use_old_input (__main__.SharedDependencyChecks.test_shared_group_other_member_new_source_cannot_use_old_input) ... FAIL
+test_inconsistent_signed_candidate_input_output_rejected_before_writes (__main__.SignedTransactionChecks.test_inconsistent_signed_candidate_input_output_rejected_before_writes) ... ok
+test_real_signed_input_checker_connected_to_transaction (__main__.SignedTransactionChecks.test_real_signed_input_checker_connected_to_transaction) ... ok
+
+======================================================================
+FAIL: test_actual_complete_unchanged_allusions_must_not_reject_retained_history (__main__.SharedDependencyChecks.test_actual_complete_unchanged_allusions_must_not_reject_retained_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\m2-successor-technical-review-v1\independent_checks.py", line 173, in test_actual_complete_unchanged_allusions_must_not_reject_retained_history
+    self.check(full_package=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\m2-successor-technical-review-v1\independent_checks.py", line 167, in check
+    return p._m3_verify_unchanged_m2_dependencies(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.originals, self.item_ids if full_package else {"NOM-000890"},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {"chinese-origins": origins or self.origins}, sources or self.sources)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\scripts\novel_pipeline.py", line 8545, in _m3_verify_unchanged_m2_dependencies
+    raise PipelineError(f"M3 input inheritance cannot conceal a changed Chinese source: {source_id}")
+scripts.novel_pipeline.PipelineError: M3 input inheritance cannot conceal a changed Chinese source: SRC-GMW-QINGYUAN-KANSHAN
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\m2-successor-technical-review-v1\independent_checks.py", line 179, in test_actual_complete_unchanged_allusions_must_not_reject_retained_history
+    self.fail(f"Completely unchanged actual package is rejected: {exc}")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Completely unchanged actual package is rejected: M3 input inheritance cannot conceal a changed Chinese source: SRC-GMW-QINGYUAN-KANSHAN
+
+======================================================================
+FAIL: test_shared_group_other_member_claim_change_cannot_use_old_input (__main__.SharedDependencyChecks.test_shared_group_other_member_claim_change_cannot_use_old_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\m2-successor-technical-review-v1\independent_checks.py", line 200, in test_shared_group_other_member_claim_change_cannot_use_old_input
+    self.fail("Shared group is unchanged as JSON, but its other required claim changed without rejection")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Shared group is unchanged as JSON, but its other required claim changed without rejection
+
+======================================================================
+FAIL: test_shared_group_other_member_new_source_cannot_use_old_input (__main__.SharedDependencyChecks.test_shared_group_other_member_new_source_cannot_use_old_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\m2-successor-technical-review-v1\independent_checks.py", line 215, in test_shared_group_other_member_new_source_cannot_use_old_input
+    self.fail("An appended source selected by the shared group's other required claim was ignored")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: An appended source selected by the shared group's other required claim was ignored
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.332s
+
+FAILED (failures=3)

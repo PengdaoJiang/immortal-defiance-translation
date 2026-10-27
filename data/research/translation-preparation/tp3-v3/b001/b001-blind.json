@@ -1,0 +1,167 @@
+{
+  "record_type": "tp3_b001_blind_precheck",
+  "state": "frozen_before_reading_production_output",
+  "codex_thread_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "timing": {
+    "started_utc": null,
+    "start_note": "Reading start was not instrumented before the first source call; no timestamp is inferred.",
+    "local_work_date": "2026-10-03",
+    "frozen_utc": "2026-10-02T17:31:19Z"
+  },
+  "scope": {
+    "batch_id": "B001",
+    "batch_ordinals": [
+      1,
+      32
+    ],
+    "batch_units": 32,
+    "batch_paragraphs": 1131,
+    "batch_characters": 68680,
+    "fixed_independent_source_first_units": [
+      1,
+      16,
+      32
+    ],
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "full_batch_read": false,
+    "production_output_opened": false
+  },
+  "full_source_reads_in_order": [
+    {
+      "unit_id": "SU-000001",
+      "ordinal": 1,
+      "heading": "第一章 离乡",
+      "paragraphs": 100,
+      "characters": 5552,
+      "first_paragraph": "SU-000001-P0001",
+      "last_paragraph": "SU-000001-P0100",
+      "complete_output_read": true,
+      "truncation_supplemented": false
+    },
+    {
+      "unit_id": "SU-000016",
+      "ordinal": 16,
+      "heading": "第十六章 弟子",
+      "paragraphs": 28,
+      "characters": 1973,
+      "first_paragraph": "SU-000016-P0001",
+      "last_paragraph": "SU-000016-P0028",
+      "complete_output_read": true,
+      "truncation_supplemented": false
+    },
+    {
+      "unit_id": "SU-000032",
+      "ordinal": 32,
+      "heading": "第三十二章 交易",
+      "paragraphs": 37,
+      "characters": 2045,
+      "first_paragraph": "SU-000032-P0001",
+      "last_paragraph": "SU-000032-P0037",
+      "complete_output_read": true,
+      "truncation_supplemented": false
+    }
+  ],
+  "totals_read": {
+    "sources": 3,
+    "paragraphs": 165,
+    "characters": 9570
+  },
+  "extra_calls": {
+    "reference_budget": 24,
+    "calls_made": 2,
+    "remaining_against_reference": 22,
+    "items": [
+      {
+        "kind": "full_book_query",
+        "query": "雪水",
+        "trigger": "SU-000032-P0001-P0003 shifts from 雪水 to 泉水; check the within-novel term boundary.",
+        "hits": 12,
+        "relevant_anchors_used": [
+          "SU-000031-P0029",
+          "SU-000031-P0031",
+          "SU-000031-P0034",
+          "SU-000032-P0001",
+          "SU-000052-P0042"
+        ],
+        "limit": "Search hits are paragraph evidence, not a complete reading of the returned source units."
+      },
+      {
+        "kind": "paragraph_read",
+        "anchor": "SU-000052-P0042",
+        "trigger": "Verify the later co-listing found in the snow-water query.",
+        "use": "Confirms the speaker names 灵气泉水 and 雪水 separately; it does not settle what SU-000032-P0002-P0003 refers to."
+      }
+    ]
+  },
+  "blind_findings": [
+    {
+      "status": "candidate_for_later_specific_verification",
+      "anchors": [
+        "SU-000032-P0001",
+        "SU-000032-P0002",
+        "SU-000032-P0003",
+        "SU-000031-P0029",
+        "SU-000031-P0031",
+        "SU-000031-P0034",
+        "SU-000052-P0042"
+      ],
+      "constraint": "Preserve the local 雪水／泉水 labels and do not equate the source32 references without more direct evidence.",
+      "uncertainty": "Whether 泉水 in SU-000032-P0002-P0003 refers to the newly stored 灵气雪水 or a distinct supply remains unresolved.",
+      "scope_limit": "Lexical boundary only; no item history or English rendering."
+    },
+    {
+      "status": "normal_reading_sufficient_for_this_sample",
+      "anchors": [
+        "SU-000001-P0001",
+        "SU-000001-P0002",
+        "SU-000001-P0029",
+        "SU-000001-P0035",
+        "SU-000001-P0045",
+        "SU-000001-P0052",
+        "SU-000001-P0074",
+        "SU-000001-P0079",
+        "SU-000001-P0093",
+        "SU-000001-P0096"
+      ],
+      "reason": "The local text distinguishes 铁柱 as 小名 and 王林 as 本名, and recommendation or expectation from confirmed selection. No broader name rule is inferred."
+    },
+    {
+      "status": "normal_reading_sufficient_for_this_sample",
+      "anchors": [
+        "SU-000016-P0006",
+        "SU-000016-P0009",
+        "SU-000016-P0012",
+        "SU-000016-P0013",
+        "SU-000016-P0016"
+      ],
+      "reason": "The gourd and its contents, the speakers' conflicting claims, and the proposed plant relation's uncertainty are explicit in the local passage."
+    },
+    {
+      "status": "normal_reading_sufficient_for_this_sample",
+      "anchors": [
+        "SU-000032-P0012",
+        "SU-000032-P0014",
+        "SU-000032-P0018",
+        "SU-000032-P0023",
+        "SU-000032-P0036"
+      ],
+      "reason": "Disguise, trade order, and the stated limits of the item effects can be checked from the local narration."
+    }
+  ],
+  "input_sha256": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "data/research/translation-preparation/tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "[historical staging]/data/source/zh-critical.snapshot.txt": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "[historical staging]/data/book-registry-v1/registry.sqlite3": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "output": {
+    "report_path": "docs/research/translation-preparation/tp3-b001-blind.md",
+    "report_sha256": "1D3A91050E108554E564BC0CC189D38180B545BB9EEC191505272A4CA5C3ED9B",
+    "record_path": "build/translation-preparation/tp3-v3/b001-blind.json",
+    "record_sha256_reported_in_closeout": true
+  }
+}

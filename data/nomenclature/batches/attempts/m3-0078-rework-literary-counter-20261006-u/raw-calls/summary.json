@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-06T09:10:12.303988+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-06T08:56:39.299239+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m3-0078-rework-literary-counter-20261006.txt",
+      "prompt_sha256": "796cd884f1722888d44a255af21eb5e3561e6717bb6049a307ac07ab6cf5e345",
+      "task_id": "01a1106d-e30c-7331-80fe-14655e9fe03b",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\f544b3844e0f14e9\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\m3-0078-rework-literary-counter-20261006-u\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\m3-0078-rework-literary-counter-20261006-u\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 2633152,
+          "cached_input_tokens": 2479360,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 23328,
+          "reasoning_output_tokens": 6054
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 46700,
+      "exit_code": 0,
+      "result_sha256": "f51d82e48154e1c5f065392cd852348498f282817c7b7790f7735015969ac312",
+      "finished_at": "2026-10-06T09:10:12.302795+00:00",
+      "elapsed_seconds": 813.007
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

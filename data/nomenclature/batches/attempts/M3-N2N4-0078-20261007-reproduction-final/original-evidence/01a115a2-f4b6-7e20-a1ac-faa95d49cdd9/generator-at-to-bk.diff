@@ -1,0 +1,23 @@
+--- build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/materialize_0078.py
++++ build/cli-construction/m3-0078-reproduction-20261007-bk/job-01/reproduce_0078.py
+@@ -15,6 +15,8 @@
+ 
+ ROOT = Path(r".")
+ JOB = Path(__file__).resolve().parent
++TASK_ID = "01a1158d-3271-7892-b1be-2c4c69357abb"
++TASK_ID_SOURCE = "this job's stdout.jsonl thread.started.thread_id"
+ P_DIR = ROOT / "build/cli-construction/m3-projected-producer-confirmation-20261007-ao/job-01"
+ V_DIR = ROOT / "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01"
+ N_DIR = ROOT / "build/cli-construction/m3-reviewed-representation-20261007-n/job-01"
+@@ -782,8 +784,9 @@
+         "artifact": "M3-N2N4-0078 exact-delta mechanical materialization",
+         "status": "candidate prepared; not accepted; P confirmation, independent C, adjudication, and formal project transaction remain pending",
+         "scope": "0078 only; exactly the locked 18-item proposal and its six listed effective-use updates",
+-        "producer_task_id": None,
+-        "task_identity_note": "No task ID is self-assigned; the host must associate this invocation from thread.started.",
++        "producer_task_id": TASK_ID,
++        "task_identity_source": TASK_ID_SOURCE,
++        "task_identity_note": "Mechanical reproduction task identity copied from this job's first thread.started record; this is not a P/C/A identity.",
+         "frozen_P_task_id": p_doc["producer_task_id"],
+         "input_manifest_sha256": input_manifest_sha,
+         "subject_sha256": package_subject_sha,

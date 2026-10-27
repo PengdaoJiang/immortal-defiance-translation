@@ -1,0 +1,113 @@
+{
+  "started_at": "2026-10-19T12:22:01.752584+00:00",
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "service_tier": "default",
+  "stages": [
+    {
+      "role": "P",
+      "task_id": "01a1541c-971d-7011-a048-5e613c437d97",
+      "exit_code": 0,
+      "status": "completed",
+      "prompt_sha256": "4732BB6294FB91BD3FDEBB91A2CA99632376B85205B3CBD84360029FF56FFDB7",
+      "observed_task_ids": [
+        "01a1541c-971d-7011-a048-5e613c437d97"
+      ],
+      "usage": [
+        {
+          "input_tokens": 5795,
+          "cached_input_tokens": 3840,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 572,
+          "reasoning_output_tokens": 395
+        }
+      ],
+      "invalid_event_lines": [],
+      "output_sha256": "A553D6DB61C461BA3395FA3FF9171DFDC052C69AE8A79424830BA98427D81684",
+      "elapsed_seconds": 23.82752370001981,
+      "total_seconds": 23.84235940000508
+    },
+    {
+      "role": "C",
+      "task_id": "01a1541c-f3fc-7c92-859b-951576857b77",
+      "exit_code": 0,
+      "status": "completed",
+      "prompt_sha256": "F8BE510359D972F964151CC876955974DD92C0F6F562DAD44552BE9D50CAAE81",
+      "observed_task_ids": [
+        "01a1541c-f3fc-7c92-859b-951576857b77"
+      ],
+      "usage": [
+        {
+          "input_tokens": 6012,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 839,
+          "reasoning_output_tokens": 677
+        }
+      ],
+      "invalid_event_lines": [],
+      "output_sha256": "84AEC77EB831F92128D944A43C6C031F1113CC58786FE70E6C5E8F1EFE46EF14",
+      "elapsed_seconds": 29.216006900009234,
+      "total_seconds": 53.0584296999732
+    },
+    {
+      "role": "A",
+      "task_id": "01a1541d-6623-7b03-8115-2d527f0f1c20",
+      "exit_code": 0,
+      "status": "completed",
+      "prompt_sha256": "418B1B65689561138AD0010253283BBD2688352E0455C5329573097A3245B610",
+      "observed_task_ids": [
+        "01a1541d-6623-7b03-8115-2d527f0f1c20"
+      ],
+      "usage": [
+        {
+          "input_tokens": 6220,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 591,
+          "reasoning_output_tokens": 398
+        }
+      ],
+      "invalid_event_lines": [],
+      "output_sha256": "F05626B56EBE952A6B712129F998F7205A02D678E03AC4BB570AEB7EA2BF8442",
+      "elapsed_seconds": 22.059834499959834,
+      "total_seconds": 75.1183519999613
+    }
+  ],
+  "formal_acceptance": false,
+  "publication_tested": false,
+  "context_profile": "bounded-reading",
+  "scope": "one supplied-context sentence; no project integration",
+  "base_instructions_sha256": "E55424BA68D1DB0555D96ED0AF431EE3D9685CD3A417F59D5C4E25E015909A0E",
+  "invocation_overrides": [
+    "model_instructions_file=\"./build/editorial-latency-probe-reading-20261019-v1/reading-instructions.txt\"",
+    "features.shell_tool=false",
+    "tools.view_image=false",
+    "features.apps=false",
+    "features.multi_agent=false",
+    "features.memories=false",
+    "features.code_mode.enabled=false"
+  ],
+  "pilot_sha256": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+  "request": "这是文学修订架构的隔离延迟实验，不是正式施工。禁止调用工具、读写文件、联网、派助手或创建任务；本消息已给出本单句判断所需完整上下文。只输出实验判断，不声称正式接受，不扩为全书规则。约200中文字，保留具体理由和范围。\n实验请求：把下面已接受试译的 visibly relaxed 改为 seemed to relax 是否合理？不合理可保留原稿。只判断外显表情和叙述确定度，不改变动作顺序、物种或观察者。\nSU-000058-P0004 　　王林踏在飞剑上，身子顿时一动，化作一道长虹，挂空而遁，瞬间就失去了身影。\nSU-000058-P0005 　　地面上趴伏的野兽，此时纷纷露出松懈的神情，一个个连忙一哄而散。\nSU-000058-P0006 　　绕过恒岳峰，王林脚踏飞剑，迎着罡风，急速飞行，地面上的山脉、丛林、村庄一个个变的极小，在他脚下飞快略过。\n当前本句英语：On the ground, the crouching beasts visibly relaxed, then scattered in a rush.\n",
+  "source_rows": [
+    [
+      "SU-000058-P0004",
+      "　　王林踏在飞剑上，身子顿时一动，化作一道长虹，挂空而遁，瞬间就失去了身影。",
+      "2DBAD2F0E8CD062CE108D52504AE45A437EB8E87F7790D5218EBDADA085F7263"
+    ],
+    [
+      "SU-000058-P0005",
+      "　　地面上趴伏的野兽，此时纷纷露出松懈的神情，一个个连忙一哄而散。",
+      "51CFA2550CB75040A6BD666B7152884D0F1DA25BA10146B0D6F3CFA6F05AE88C"
+    ],
+    [
+      "SU-000058-P0006",
+      "　　绕过恒岳峰，王林脚踏飞剑，迎着罡风，急速飞行，地面上的山脉、丛林、村庄一个个变的极小，在他脚下飞快略过。",
+      "97F5DF75410D3FE4A015A0647FCDC3D1973A88CB218EC7603389CA07EDAC69D1"
+    ]
+  ],
+  "total_seconds": 75.11921919998713,
+  "completed": true,
+  "within_30_seconds": false
+}

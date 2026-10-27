@@ -1,0 +1,116 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -6764,6 +6764,86 @@
+     return inputs
+ 
+ 
++def _m2_external_accepted_name_view(
++    current: list[dict[str, str]],
++    *,
++    snapshot_path: Path,
++    receipts: dict[str, Any],
++) -> list[dict[str, str]]:
++    """Recover M2 NAME placeholders from the accepted P's original byte lock.
++
++    This is a view, not new evidence or an acceptance shortcut. All current
++    Chinese cells and retirement membership must match that witness. The
++    unchanged inherited projection contract then hashes the historical English
++    placeholders; M3 continues to hash and validate the actual English cells.
++    """
++    if not snapshot_path.exists():
++        return current
++    snapshot = load_json(snapshot_path)
++    if (snapshot.get("schema_version") != 2
++            or snapshot.get("acceptance_profile") != M2_EXTERNAL_PROFILE
++            or snapshot.get("status") != "captured"):
++        return current  # Ordinary M2 preparation still uses its current tables.
++    if snapshot_path.resolve() != M2_NOMENCLATURE_SNAPSHOT_PATH.resolve():
++        raise PipelineError("M2 NAME view requires the formal accepted snapshot path")
++    subject = governed_subject_sha256(snapshot)
++    chain = validate_codex_artifact_receipts(
++        snapshot, receipts, stage="M2", scope_id="PROJECT",
++        producer_required=True, review_required=True, acceptance_required=True,
++        subject_sha256=subject,
++    )
++    if not receipts.get("valid") or chain["errors"] or not chain["receipt_chain_accepted"]:
++        raise PipelineError("M2 NAME view requires the current accepted PROJECT P/C/A")
++    producer_row = receipts["by_id"][snapshot["producer_receipt_id"]]
++    producer = load_json(_m2_locked_reference({
++        "path": producer_row["output_path"], "sha256": producer_row["output_sha256"],
++    }))
++    if (producer.get("task_id") != producer_row["task_id"]
++            or producer.get("subject_sha256") != subject
++            or producer.get("chinese_projection_sha256") != snapshot["chinese_projection_sha256"]):
++        raise PipelineError("M2 NAME witness is not bound to the accepted Chinese projection")
++    ref = producer.get("candidate_output_locks", {})
++    locks = load_json(_m2_locked_reference({key: ref.get(key) for key in ("path", "sha256")}))
++    candidate_root = producer.get("candidate_root", {}).get("path")
++    if (not isinstance(candidate_root, str)
++            or locks.get("candidate_root") != candidate_root
++            or locks.get("subject_sha256") != subject
++            or locks.get("task_id") != producer_row["task_id"]):
++        raise PipelineError("M2 NAME witness output locks lack the accepted P binding")
++    entries = [entry for entry in locks.get("files", [])
++               if isinstance(entry, dict) and entry.get("path") == "nomenclature/name-analysis.tsv"]
++    if len(entries) != 1:
++        raise PipelineError("M2 NAME witness is missing or duplicate in the original output locks")
++    historical_path = _m2_locked_reference({
++        "path": f"{candidate_root}/nomenclature/name-analysis.tsv",
++        "sha256": entries[0].get("sha256"),
++    })
++    historical = _read_exact_tsv_rows(
++        historical_path, NOMENCLATURE_TABLE_SCHEMAS["name-analysis"],
++        label="accepted M2 NAME witness",
++    )
++    by_id = {row["name_analysis_id"]: row for row in historical}
++    current_ids = [row["name_analysis_id"] for row in current]
++    if (len(by_id) != len(historical) or len(set(current_ids)) != len(current_ids)
++            or set(current_ids) != set(by_id)):
++        raise PipelineError("M2 NAME view membership has drifted")
++    english_fields = {"pinyin_form", "recommended_strategy", "status"}
++    chinese_fields = set(NOMENCLATURE_TABLE_SCHEMAS["name-analysis"]) - english_fields - {"review_receipt_id"}
++    view = []
++    for row in current:
++        old = by_id[row["name_analysis_id"]]
++        for field in sorted(chinese_fields):
++            if row[field] != old[field]:
++                raise PipelineError(f"{row['name_analysis_id']}: accepted M2 NAME {field} has drifted")
++        # Promotion to approved is M3-owned. Supersession, revival and demotion
++        # change Chinese membership and cannot borrow a historical status.
++        if (row["status"] != old["status"]
++                and not (old["status"] in {"proposed", "reviewed"} and row["status"] == "approved")):
++            raise PipelineError(f"{row['name_analysis_id']}: accepted M2 NAME status/membership has drifted")
++        view.append({**row, **{field: old[field] for field in english_fields}})
++    return view
++
++
+ def _m2_external_inherited_member_projection(
+     group: dict[str, Any],
+     member: dict[str, Any],
+@@ -7863,6 +7943,17 @@
+             tables["english-precedents"] = []
+             tables["rendering-candidates"] = []
+             tables["dossiers"] = [row for row in tables["dossiers"] if row["stage"] != "M3"]
++    m2_name_view = tables["name-analysis"]
++    if external_route:
++        try:
++            m2_name_view = _m2_external_accepted_name_view(
++                tables["name-analysis"], snapshot_path=effective_m2_snapshot_path,
++                receipts=receipts,
++            )
++        except (PipelineError, OSError, ValueError, KeyError, TypeError) as exc:
++            errors.append(f"M2 accepted NAME view: {exc}")
++        if _chinese_only:
++            tables["name-analysis"] = m2_name_view
+     early_english_name_analysis = any(
+         row["status"] == "approved"
+         or bool(row["pinyin_form"].strip())
+@@ -7946,7 +8037,7 @@
+         screening_anchors.update({f"{v.volume_id}#heading": v.heading_critical for v in corpus.volumes})
+         screening_anchors.update({f"{u.source_unit_id}#heading": u.heading_critical for u in corpus.units})
+         external_screening = validate_m2_external_screening(manifest, critical_sha256,
+-            item_owners=item_owners, tables=tables, context_anchors=screening_anchors,
++            item_owners=item_owners, tables={**tables, "name-analysis": m2_name_view}, context_anchors=screening_anchors,
+             research_sources_path=effective_research_sources_path, receipts=receipts)
+         errors.extend(external_screening["errors"])
+         inherited_item_ids = set(external_screening["inherited_item_ids"])

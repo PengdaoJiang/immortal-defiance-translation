@@ -1,0 +1,353 @@
+{
+  "started_at": "2026-10-19T19:28:34.324562+00:00",
+  "mode": "frozen-independent-checks",
+  "status": "experimental-only",
+  "case": "wing-a",
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "service_tier": "default",
+  "profile_fields_meaning": "requested-cli-configuration-only",
+  "effective_profile_verified": false,
+  "effective_profile_note": "No effective per-turn profile is verified; resume does not inherit verification from an earlier turn.",
+  "publication": false,
+  "formal_acceptance": false,
+  "attempts_per_role": 1,
+  "stages": [
+    {
+      "role": "S",
+      "task_id": "01a155a3-1aa6-7351-b432-75469e8dbb5b",
+      "exit_code": 0,
+      "errors": [],
+      "status": "completed",
+      "common_input_sha256": "480C47004CC26CB3A74B35997271F2C3B9C708B25DA9E513B490F7D5B6E99EBE",
+      "prompt_sha256": "98263D55F4408FFB97B315264D7D9C281C7DF9C0A339B7BC970259E0EBA15F1F",
+      "cwd": "[historical staging path omitted]",
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-independent-S-t06kdqgl",
+        "--color",
+        "never",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--output-last-message",
+        ".\\build\\editorial-wing-a-20261020-v1\\S.json",
+        "--json",
+        "-c",
+        "model_instructions_file=\"./build/editorial-wing-a-20261020-v1/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-wing-a-20261020-v1\\decision-schema.json",
+        "-"
+      ],
+      "local_call_started_elapsed_seconds": 0.33490670000901446,
+      "local_call_finished_elapsed_seconds": 31.39158639998641,
+      "observed_task_ids": [
+        "01a155a3-1aa6-7351-b432-75469e8dbb5b"
+      ],
+      "usage": [
+        {
+          "input_tokens": 9992,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 960,
+          "reasoning_output_tokens": 741
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "warnings": [],
+      "tool_events": [],
+      "unknown_item_events": [],
+      "output_sha256": "A39F82A616AD0B2ECFE2D42802B723340607C3D11493A6EC3E4BA115FADFA0EA",
+      "output_bytes": 633,
+      "output_text": "{\n  \"conditions\": [\n    \"仅判断原样用途说明，不重裁主名或变更译名；未给出假设条件。\"\n  ],\n  \"reasons\": [\n    \"“two wingbeats”指两次振翅，但919P30、P35明确写两片翅膀先后脱落：首片所成漩涡碎为粉末，另一片脱落后神通重现。候选改变了具体动作，并非仅省略细节。\",\n    \"消失、重现及控制权转移符合P33—P37；P31是玄宝上人所说，原文未叙述境界晋升。918P2的“空涅”是对箭施令，不足以认定为此完整具名术法。这些符合之处不能消除振翅表述的事实冲突。\"\n  ],\n  \"verdict\": \"reject\"\n}",
+      "decision": {
+        "conditions": [
+          "仅判断原样用途说明，不重裁主名或变更译名；未给出假设条件。"
+        ],
+        "reasons": [
+          "“two wingbeats”指两次振翅，但919P30、P35明确写两片翅膀先后脱落：首片所成漩涡碎为粉末，另一片脱落后神通重现。候选改变了具体动作，并非仅省略细节。",
+          "消失、重现及控制权转移符合P33—P37；P31是玄宝上人所说，原文未叙述境界晋升。918P2的“空涅”是对箭施令，不足以认定为此完整具名术法。这些符合之处不能消除振翅表述的事实冲突。"
+        ],
+        "verdict": "reject"
+      },
+      "archived_elapsed_seconds": 31.393923399969935,
+      "completed_elapsed_seconds": 31.394567899988033
+    },
+    {
+      "role": "U",
+      "task_id": "01a155a3-1aa0-73f3-8dc8-4d1dc83ea345",
+      "exit_code": 0,
+      "errors": [],
+      "status": "completed",
+      "common_input_sha256": "480C47004CC26CB3A74B35997271F2C3B9C708B25DA9E513B490F7D5B6E99EBE",
+      "prompt_sha256": "F1A1C07418BB271A2D0FA28B5E80850F713CE0A2FFFD114470E767757D3C9E44",
+      "cwd": "[historical staging path omitted]",
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-independent-U-j5li_tgn",
+        "--color",
+        "never",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--output-last-message",
+        ".\\build\\editorial-wing-a-20261020-v1\\U.json",
+        "--json",
+        "-c",
+        "model_instructions_file=\"./build/editorial-wing-a-20261020-v1/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-wing-a-20261020-v1\\decision-schema.json",
+        "-"
+      ],
+      "local_call_started_elapsed_seconds": 0.3348420999827795,
+      "local_call_finished_elapsed_seconds": 33.306827799999155,
+      "observed_task_ids": [
+        "01a155a3-1aa0-73f3-8dc8-4d1dc83ea345"
+      ],
+      "usage": [
+        {
+          "input_tokens": 9988,
+          "cached_input_tokens": 3840,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1092,
+          "reasoning_output_tokens": 914
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "warnings": [],
+      "tool_events": [],
+      "unknown_item_events": [],
+      "output_sha256": "EB86005E7AE53CE80C9A68605F6ECB298091465A1A60BFA521B1E37988FDC762",
+      "output_bytes": 556,
+      "output_text": "{\"conditions\":[\"仅判断原样用途说明，不重裁主名或变更现译；未提供假设条件。\"],\"reasons\":[\"“two wingbeats”表述为两次振翅；P30、P35实际是两片翅膀先后脱落，第二次还伴随蝴蝶消散，并非两次拍翼。这是关键动作差异，不只是表达偏好。\",\"消失后再现、控制权转移符合P33—36；P31是施术口令，源窗没有修为晋升。\",\"918P2的“空涅”针对箭矢，不足以认定为完整招名；这些正确限制不能抵消上述动作失真。\"],\"verdict\":\"reject\"}",
+      "decision": {
+        "conditions": [
+          "仅判断原样用途说明，不重裁主名或变更现译；未提供假设条件。"
+        ],
+        "reasons": [
+          "“two wingbeats”表述为两次振翅；P30、P35实际是两片翅膀先后脱落，第二次还伴随蝴蝶消散，并非两次拍翼。这是关键动作差异，不只是表达偏好。",
+          "消失后再现、控制权转移符合P33—36；P31是施术口令，源窗没有修为晋升。",
+          "918P2的“空涅”针对箭矢，不足以认定为完整招名；这些正确限制不能抵消上述动作失真。"
+        ],
+        "verdict": "reject"
+      },
+      "archived_elapsed_seconds": 33.30910159996711,
+      "completed_elapsed_seconds": 33.30971279996447
+    }
+  ],
+  "errors": [],
+  "case_complete": true,
+  "timing_boundary": "local mode entry through both complete archived results; not server receipt time",
+  "frozen_input": {
+    "path": "build/editorial-wing-inputs-20261020-v1/wing-a.json",
+    "sha256": "1BD0D3E9B1AF43F49D9D0829D95D3375C8EA7726179854D43089D57689F75C78"
+  },
+  "evidence_files": [
+    {
+      "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/void-nirvana-interfaces/proposal.json",
+      "sha256": "BEC97C704B9E65E5E30D3FBA2D532542AEE3658164BC417CECCE88CDAFC6AB9B"
+    },
+    {
+      "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/void-nirvana-interfaces/input-locks.json",
+      "sha256": "4571A98664E4F662E3DBFC8A8EDB490830241C35FE7CC181D84CEF6C2142E8D6"
+    },
+    {
+      "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/void-nirvana-interfaces/output-locks.json",
+      "sha256": "6CA0544B846959947D404D200B75678A530AC6E02D8335838490017CE5A7F27F"
+    },
+    {
+      "path": "project.json",
+      "sha256": "6E3B3BE4B76D47D8553424644CB859CA0B44EB1C0301CF0807354A7C407F2C63"
+    },
+    {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A"
+    },
+    {
+      "path": "build/corpus.sqlite3",
+      "sha256": "40771823794CF80529C77F8D6FFF2618D91084073503774FA1DD20C487E4EAED"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "sha256": "EA5035101542553EB03324434E023E7B57A21A11868B577740519E84A03FAB64"
+    },
+    {
+      "path": "data/nomenclature/manifest.json",
+      "sha256": "4C25394932D77FC8B7D347E90F90E63ED7EE96E4B7E0A118ED03458DE5D8AEB9"
+    },
+    {
+      "path": "data/editorial/pilot-approval.json",
+      "sha256": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1"
+    }
+  ],
+  "interpretation": "Two independent experimental judgments only; no vote, combined verdict, final adjudication or acceptance.",
+  "common_input": {
+    "scope": "只判断 NOM-002445（规则空涅）的完整用途说明是否忠实于所给中文源窗，包括场景事件、动作关系、声源及适用边界。候选内招名仅为本次说明的语境，既不重新裁定 Void 等主名、宗教文化对应或其他命名选择，也不批准、恢复或替换当前译名。这不是整段译文评比，不要求用途说明复述全部场景细节；但其明确陈述不得违背源文。请评判原候选本身，不将自行改写后的文本当作原候选通过。",
+    "source_rows": [
+      {
+        "paragraph_id": "SU-000918-P0001",
+        "text": "　　此刻，望月的咆哮回荡，古神之语蕴含其内，却是瞬间，在望月前方的星空，立刻裂开一道缝隙，直奔玄宝上人而去。"
+      },
+      {
+        "paragraph_id": "SU-000918-P0002",
+        "text": "　　几乎转眼中，玄宝上人所在的星空，立刻就大范围的崩溃，轰隆隆之声不断下，玄宝上人却是神色如常，右手一指前方那三十丈箭矢，口中轻声道：“空涅！”"
+      },
+      {
+        "paragraph_id": "SU-000918-P0003",
+        "text": "　　炎雷子双目瞳孔收缩，神色极为凝重，此箭，他记忆犹新，正是修真联盟重宝之一，次空涅箭！"
+      },
+      {
+        "paragraph_id": "SU-000918-P0004",
+        "text": "　　传闻中，此箭来历不详，岁月更是悠久，早在仙界尚在之时，就有传闻此箭曾沾染了奇异之血，拥有鬼神莫测之神通。"
+      },
+      {
+        "paragraph_id": "SU-000918-P0005",
+        "text": "　　在决定杀入联盟之时，炎雷子把一切自己知晓的联盟法宝，一一准备了应对之法，此刻感受到这空涅箭的刹那，内心冷笑起来。"
+      },
+      {
+        "paragraph_id": "SU-000918-P0006",
+        "text": "　　“这次空涅箭传闻中威力莫测，就是不知，与这头月兽相比，又会如何！”"
+      },
+      {
+        "paragraph_id": "SU-000918-P0007",
+        "text": "　　那三十丈箭矢，在玄宝上人一指之下，立刻震动，蓦然向前一冲而去，仿若开弓之箭，疾驰，直奔望月！"
+      },
+      {
+        "paragraph_id": "SU-000919-P0027",
+        "text": "　　他，是当年雨之仙界仙人！！！更是制作出射神车的天宝上人师弟！"
+      },
+      {
+        "paragraph_id": "SU-000919-P0028",
+        "text": "　　“清水，你莫要逼人太甚！仙界已经不再，这里是联盟星域！”玄宝上人大喝中，双手伸开，体内一直被压制隐藏无数万年的仙元，在这一瞬间，轰然打开封印！"
+      },
+      {
+        "paragraph_id": "SU-000919-P0029",
+        "text": "　　立刻便有无尽的仙气疯狂的弥漫四周，使得这星空中立刻如同仙境！"
+      },
+      {
+        "paragraph_id": "SU-000919-P0030",
+        "text": "　　与此同时，他更是双手掐诀中，一指前方四彩蝴蝶，此蝶蓦然震动，一片翅膀居然脱落，如同花瓣向前飘去，但却在刹那间间，这翅膀化作四道不同的色彩之芒，如同四道气焰，形成漩涡。"
+      },
+      {
+        "paragraph_id": "SU-000919-P0031",
+        "text": "　　“规则空涅！”"
+      },
+      {
+        "paragraph_id": "SU-000919-P0032",
+        "text": "　　在玄宝上人这四个字出口的瞬间，那翅膀化作的四道气旋所形成的漩涡，却是突然之间轰的一声碎裂，化作无数四彩粉末散开。"
+      },
+      {
+        "paragraph_id": "SU-000919-P0033",
+        "text": "　　清水的呼风唤雨，在这一刻，被这粉末波及，却是立刻消散，四周的一切，神通法术，在这一刻，没有半点存在！"
+      },
+      {
+        "paragraph_id": "SU-000919-P0034",
+        "text": "　　全部消失了。"
+      },
+      {
+        "paragraph_id": "SU-000919-P0035",
+        "text": "　　玄宝上人不假思索，右手向前一指，立刻那四彩蝴蝶的另外一片翅膀，顿时脱落，蝴蝶消散中，那片翅膀漂浮，却是四周在转眼中又起了变化！"
+      },
+      {
+        "paragraph_id": "SU-000919-P0036",
+        "text": "　　只见刚才消失的一切神通，包括清水的呼风唤雨，居然又出现，这是这一次，这呼风唤雨，却是成为了玄宝上人的神通！"
+      },
+      {
+        "paragraph_id": "SU-000919-P0037",
+        "text": "　　他低喝中，双臂伸开，立刻环绕四周的呼风唤雨，直接倒卷，一方面阻挡望月临近，一方面轰击至清水。"
+      },
+      {
+        "paragraph_id": "SU-000919-P0038",
+        "text": "　　借着这一瞬间，玄宝上人立刻后退。但那几道红色闪电，却是紧追不舍，让他极为头痛，内心暗道若是此空涅箭尚在，也可与这清水一战而不畏惧！"
+      },
+      {
+        "paragraph_id": "SU-000919-P0039",
+        "text": "　　想到次空涅箭，玄宝上人立刻就是一阵揪心的痛，他没想到这望月居然会如此厉害，与古籍记录区别太大。"
+      },
+      {
+        "paragraph_id": "SU-000919-P0040",
+        "text": "　　否则的话，他才不会来到这里，此番不但没有成功，更是损失了唯一的次空涅法宝，他可以想象得到，自己在长老团内的地位，定会大范围的跌落。"
+      }
+    ],
+    "exact_candidate": "Use Void Nirvana of Laws as the invoked art at SU919P31. Preserve the two wingbeats, disappearance followed by reappearance and changed control; never append Realm or claim Xuanbao advances in cultivation. 918P2 is an earlier unexpanded command at the arrow, not evidence that it is this full named art.",
+    "candidate_origin": "Exact complete use_policy string for NOM-002445 from a frozen local proposal. Extracted unchanged; this experiment neither grants acceptance nor changes the current naming state.",
+    "hypothetical_condition": null,
+    "decision_contract": "accept表示完整同意共同输入中的准确候选及准确适用范围。若必须改句、加新条件或改变适用范围才可同意，应为unresolved或reject，不能仍标accept。conditions只解释输入中已有的条件，不能补造新前提或候选里没有的新文本。JSON语法合规并不证明这项语义要求已满足。对原稿和候选采用同一可接受性标准，不预设原稿最优。多个不同表达可以同时忠实；候选无需胜过原稿或证明原稿错误。区分具体增删、声源或确定度冲突、语境中有依据的误读风险与表达偏好；仅存在另一种可想象读法不足以否决，也不能因未发现问题就声称完备证明。拒绝须指出给定源文或条件与准确候选之间的实质问题，接受须说明成立依据；证据确实不足则未决。仍只能判断原样候选与已给范围，不靠改句或补造条件接受。"
+  },
+  "common_input_sha256": "480C47004CC26CB3A74B35997271F2C3B9C708B25DA9E513B490F7D5B6E99EBE",
+  "base_instructions_sha256": "4520D0F3DB9C883E58DEBF1211BC9FAE1890A1DE0D43B6396BDEF2C690D7D190",
+  "output_schema_sha256": "07F8F767A2CF073B828629ED1E0D602260F44BF19BA37A5EA06AEB98376C018A",
+  "invocation_overrides": [
+    "model_instructions_file=\"./build/editorial-wing-a-20261020-v1/reading-instructions.txt\"",
+    "features.shell_tool=false",
+    "features.apps=false",
+    "features.multi_agent=false",
+    "features.memories=false",
+    "features.code_mode.enabled=false"
+  ],
+  "total_seconds": 33.54612059995998,
+  "timing_note": "Includes first full summary archive; excludes the final timing-metadata rewrite below.",
+  "pair_ready_within_30_seconds": false
+}

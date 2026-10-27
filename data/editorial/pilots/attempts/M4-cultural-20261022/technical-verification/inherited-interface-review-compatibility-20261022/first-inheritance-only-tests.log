@@ -1,0 +1,36 @@
+test_a_requires_own_reason_acceptance_and_exact_rend (__main__.InheritedReviewTests.test_a_requires_own_reason_acceptance_and_exact_rend) ... ok
+test_all_actual_interfaces (__main__.InheritedReviewTests.test_all_actual_interfaces) ... FAIL
+test_both_changed_sets_cannot_misuse_inherited_tag (__main__.InheritedReviewTests.test_both_changed_sets_cannot_misuse_inherited_tag) ... ok
+test_exact_p_and_c_changed_sets_exclude_item (__main__.InheritedReviewTests.test_exact_p_and_c_changed_sets_exclude_item) ... ok
+test_existing_carrier_requires_original_author_and_unchanged_payload (__main__.InheritedReviewTests.test_existing_carrier_requires_original_author_and_unchanged_payload) ... ok
+test_existing_current_chain_identity_hash_edge_and_scope_rejected (__main__.InheritedReviewTests.test_existing_current_chain_identity_hash_edge_and_scope_rejected) ... ok
+test_existing_explicit_reason_needs_no_new_scope (__main__.InheritedReviewTests.test_existing_explicit_reason_needs_no_new_scope) ... ok
+test_inconsistent_p_c_change_scope_rejected (__main__.InheritedReviewTests.test_inconsistent_p_c_change_scope_rejected) ... ok
+test_missing_malformed_duplicate_scope_rejected (__main__.InheritedReviewTests.test_missing_malformed_duplicate_scope_rejected) ... ok
+test_missing_or_false_basis_rejected (__main__.InheritedReviewTests.test_missing_or_false_basis_rejected) ... ok
+test_nonaccepted_c_rejected (__main__.InheritedReviewTests.test_nonaccepted_c_rejected) ... ok
+test_p_must_explicitly_include_unchanged_item (__main__.InheritedReviewTests.test_p_must_explicitly_include_unchanged_item) ... ok
+test_subject_and_current_p_c_pointers_still_rejected (__main__.InheritedReviewTests.test_subject_and_current_p_c_pointers_still_rejected) ... ok
+test_tag_without_explanation_rejected (__main__.InheritedReviewTests.test_tag_without_explanation_rejected) ... ok
+
+======================================================================
+FAIL: test_all_actual_interfaces (__main__.InheritedReviewTests.test_all_actual_interfaces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\inherited-interface-review-compatibility-20261022\check_inherited_review.py", line 220, in test_all_actual_interfaces
+    self.assertEqual(self.data["after_errors"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['M3 inherited interface NOM-000469 lacks [39 chars]son'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'M3 inherited interface NOM-000469 lacks explicit current review disposition/reason'
+
++ []
+- ['M3 inherited interface NOM-000469 lacks explicit current review '
+-  'disposition/reason']
+
+----------------------------------------------------------------------
+Ran 14 tests in 12.256s
+
+FAILED (failures=1)

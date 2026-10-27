@@ -1,6 +1,6 @@
 .gitattributes text eol=lf
 .gitignore text eol=lf
-仙逆.txt -text -whitespace
+仙逆.txt -text !eol -whitespace
 # Content-addressed editorial evidence retains its exact locked bytes.
 *.blob -text !eol
 translation/en/units/.gitkeep -text
@@ -8,35 +8,28 @@ translation/en/units/.gitkeep -text
 *.py text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
-data/nomenclature/discovery/m2-high-depth-source-resolution-literary-v1.jsonl -text !eol -whitespace
 *.tsv text eol=lf
 *.toml text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
 
-# Preserve the exact bytes of selected, hash-locked construction evidence.
-/build/native-construction/m3-install-compatibility-independent-sol-20261018/m0-exact-route-20261022/input-locks.json -text !eol
-/build/native-construction/m3-install-compatibility-independent-sol-20261018/m0-exact-route-20261022/m2_recovery_successor.py -text !eol
-/build/native-construction/m3-install-compatibility-independent-sol-20261018/m0-exact-route-20261022/output-locks.json -text !eol
-/build/native-construction/m3-install-compatibility-independent-sol-20261018/m0-exact-route-20261022/results.json -text !eol
-/build/native-construction/m3-install-compatibility-independent-sol-20261018/source-tier-compatibility-20261022/input-locks.json -text !eol
-/build/native-construction/m3-install-compatibility-independent-sol-20261018/source-tier-compatibility-20261022/output-locks.json -text !eol
-/build/native-construction/m3-install-compatibility-independent-sol-20261018/source-tier-compatibility-20261022/results.json -text !eol
-/build/native-construction/m3-install-compatibility-independent-sol-20261018/source-tier-compatibility-20261022/selected-tests.log -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/m2_recovery_successor.before.py -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/m2_recovery_successor.py -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/targeted-results.json -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/targeted-tests.log -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/initial-targeted-results.json -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/initial-targeted-tests.log -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/metadata-fixture.tsv -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/novel_pipeline.before.py -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/novel_pipeline.py -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/targeted-results.json -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/targeted-tests.log -text !eol
+# Literary originals, domain tables and retained research/report evidence may
+# already be signed with LF, CRLF or mixed newlines. Git must store and check
+# out their original bytes, including source/code snapshots in these areas.
+/data/** -text !eol
+/docs/** -text !eol
+/translation/** -text !eol
+/schemas/** -text !eol
+project.json -text !eol
+source-cleaning-log.md -text !eol -whitespace
+data/nomenclature/discovery/m2-high-depth-source-resolution-literary-v1.jsonl -whitespace
+
+# These current technical originals are also explicitly byte-locked.
 /scripts/m2_recovery_successor.py -text !eol
 /scripts/novel_pipeline.py -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/m0-exact-route.patch -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/ketu-632-installation-diagnostic-20261022/milestones-existing-transition.diff -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/pipeline.patch -text !eol
-/build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/source-tier-compatibility-20261022/tests.patch -text !eol
+
+# These retained originals exceed GitHub's ordinary-Git 100 MiB file limit.
+# LFS preserves the original working-file bytes; no custom path resolver.
+/data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.final-20261013-counter/lossless-view-map.json filter=lfs diff=lfs merge=lfs -text !eol
+/data/nomenclature/batches/attempts/M3-N2N4-20261011-FORMATIONS.final-20261013-adjudication/lossless-view-map.json filter=lfs diff=lfs merge=lfs -text !eol
+/data/research/editorial-revision-efficiency/editorial-joint-solver-20261020-v1/model-inputs.json filter=lfs diff=lfs merge=lfs -text !eol

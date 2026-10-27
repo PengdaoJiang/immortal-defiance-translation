@@ -1,0 +1,488 @@
+{
+  "batch_id": "B019",
+  "task_id": "01a0fe91-ebdb-7a32-a47a-4c6a9b99e4cd",
+  "identity_source": {
+    "path": "./build/translation-preparation/tp3-cli-b018-b020-20261003/job-02/stdout.jsonl",
+    "event_line": 1,
+    "event_type": "thread.started",
+    "thread_id": "01a0fe91-ebdb-7a32-a47a-4c6a9b99e4cd",
+    "note": "Read-only first event; owner and inherited environment IDs were not used."
+  },
+  "requested_model": {
+    "model": "Luna",
+    "effort": "max",
+    "source": "User instruction for this invocation",
+    "server_selection_independently_verified": false,
+    "limitation": "Requested model/effort is not independent evidence of server-selected model/effort."
+  },
+  "started_at": "2026-10-03T05:43:35+08:00",
+  "completed_at": "2026-10-03T06:10:05+08:00",
+  "source": {
+    "critical_snapshot_path": "[historical staging]/data/source/zh-critical.snapshot.txt",
+    "critical_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "critical_text_path": "./build/zh-critical.txt",
+    "critical_text_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "snapshot_and_critical_text_hashes_match": true,
+    "reader_backend_path": "[historical staging]/data/book-registry-v1/registry.sqlite3",
+    "reader_backend_access": "Read-only through source_read.py; no database/cache writes."
+  },
+  "scope": {
+    "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+    "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "batch_id": "B019",
+    "first_ordinal": 577,
+    "last_ordinal": 608,
+    "source_units": 32,
+    "expected_paragraphs": 1951,
+    "expected_body_characters": 101210,
+    "first_anchor": "SU-000577-P0001",
+    "last_anchor": "SU-000608-P0057",
+    "verified_against_all_complete_windows": true
+  },
+  "instruction_inputs": {
+    "AGENTS": {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "reading_instructions_v3": {
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    "criteria_v3": {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "normal_resource_entrypoints_v3": {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    "execution_adjustment_20261003": {
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C8C4ACF531D4CFD3347A9DC5663D2CAE55C3FBDA308522E89455B9DC7E784635"
+    },
+    "reader_script": {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  },
+  "screening": {
+    "method": "Actual sequential reading of each complete source_read.py --window output, 1-2 sources per invocation; query output is not counted as full-source reading.",
+    "complete_fixed_windows": 16,
+    "fixed_source_units": 32,
+    "fixed_paragraphs": 1951,
+    "fixed_body_characters": 101210,
+    "first_anchor": "SU-000577-P0001",
+    "last_anchor": "SU-000608-P0057",
+    "fixed_window_output_truncated": false,
+    "full_additional_windows": 3,
+    "additional_full_window_paragraphs": 189,
+    "additional_full_window_characters": 9604,
+    "additional_content_triggers": 13,
+    "additional_content_trigger_breakdown": {
+      "full_book_queries": 9,
+      "paragraph_reads": 1,
+      "additional_full_windows": 3
+    }
+  },
+  "complete_windows": [
+    {
+      "ordinals": [
+        577,
+        578
+      ],
+      "paragraphs": 137,
+      "characters": 6395,
+      "first_anchor": "SU-000577-P0001",
+      "last_anchor": "SU-000578-P0060",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        579,
+        580
+      ],
+      "paragraphs": 103,
+      "characters": 5390,
+      "first_anchor": "SU-000579-P0001",
+      "last_anchor": "SU-000580-P0063",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        581,
+        582
+      ],
+      "paragraphs": 138,
+      "characters": 6417,
+      "first_anchor": "SU-000581-P0001",
+      "last_anchor": "SU-000582-P0069",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        583,
+        584
+      ],
+      "paragraphs": 144,
+      "characters": 6336,
+      "first_anchor": "SU-000583-P0001",
+      "last_anchor": "SU-000584-P0071",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        585,
+        586
+      ],
+      "paragraphs": 125,
+      "characters": 6358,
+      "first_anchor": "SU-000585-P0001",
+      "last_anchor": "SU-000586-P0069",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        587,
+        588
+      ],
+      "paragraphs": 136,
+      "characters": 6346,
+      "first_anchor": "SU-000587-P0001",
+      "last_anchor": "SU-000588-P0064",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        589,
+        590
+      ],
+      "paragraphs": 123,
+      "characters": 6393,
+      "first_anchor": "SU-000589-P0001",
+      "last_anchor": "SU-000590-P0060",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        591,
+        592
+      ],
+      "paragraphs": 143,
+      "characters": 7315,
+      "first_anchor": "SU-000591-P0001",
+      "last_anchor": "SU-000592-P0072",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        593,
+        594
+      ],
+      "paragraphs": 110,
+      "characters": 5494,
+      "first_anchor": "SU-000593-P0001",
+      "last_anchor": "SU-000594-P0042",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        595,
+        596
+      ],
+      "paragraphs": 111,
+      "characters": 6413,
+      "first_anchor": "SU-000595-P0001",
+      "last_anchor": "SU-000596-P0059",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        597,
+        598
+      ],
+      "paragraphs": 117,
+      "characters": 6472,
+      "first_anchor": "SU-000597-P0001",
+      "last_anchor": "SU-000598-P0057",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        599,
+        600
+      ],
+      "paragraphs": 116,
+      "characters": 6460,
+      "first_anchor": "SU-000599-P0001",
+      "last_anchor": "SU-000600-P0055",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        601,
+        602
+      ],
+      "paragraphs": 112,
+      "characters": 6446,
+      "first_anchor": "SU-000601-P0001",
+      "last_anchor": "SU-000602-P0058",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        603,
+        604
+      ],
+      "paragraphs": 117,
+      "characters": 6271,
+      "first_anchor": "SU-000603-P0001",
+      "last_anchor": "SU-000604-P0063",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        605,
+        606
+      ],
+      "paragraphs": 109,
+      "characters": 6281,
+      "first_anchor": "SU-000605-P0001",
+      "last_anchor": "SU-000606-P0057",
+      "complete_display_and_read": true
+    },
+    {
+      "ordinals": [
+        607,
+        608
+      ],
+      "paragraphs": 110,
+      "characters": 6423,
+      "first_anchor": "SU-000607-P0001",
+      "last_anchor": "SU-000608-P0057",
+      "complete_display_and_read": true
+    }
+  ],
+  "extra_full_windows": [
+    {
+      "trigger": "Whole-book query 琴音入耳; cross-chapter music context",
+      "ordinal": 555,
+      "unit": "SU-000555",
+      "paragraphs": 59,
+      "characters": 3142,
+      "first_anchor": "SU-000555-P0001",
+      "last_anchor": "SU-000555-P0059",
+      "fully_displayed_and_read": true
+    },
+    {
+      "trigger": "Whole-book query 琴音入耳; cross-chapter music and interruption context",
+      "ordinal": 563,
+      "unit": "SU-000563",
+      "paragraphs": 64,
+      "characters": 3208,
+      "first_anchor": "SU-000563-P0001",
+      "last_anchor": "SU-000563-P0064",
+      "fully_displayed_and_read": true
+    },
+    {
+      "trigger": "Whole-book query 十五下; preceding conditional wager and context",
+      "ordinal": 576,
+      "unit": "SU-000576",
+      "paragraphs": 66,
+      "characters": 3254,
+      "first_anchor": "SU-000576-P0001",
+      "last_anchor": "SU-000576-P0066",
+      "fully_displayed_and_read": true
+    }
+  ],
+  "additional_queries": [
+    {
+      "query": "琴音入耳",
+      "corpus_scope": "Whole book",
+      "hits": 4,
+      "search_complete": true,
+      "output_display_complete": true,
+      "paragraph_ids": [
+        "SU-000555-P0047",
+        "SU-000563-P0008",
+        "SU-000577-P0010",
+        "SU-000599-P0033"
+      ],
+      "followup_full_windows": [
+        555,
+        563
+      ]
+    },
+    {
+      "query": "贝罗",
+      "corpus_scope": "Whole book",
+      "hits": 189,
+      "search_complete": true,
+      "output_display_complete": false,
+      "visible_from": "SU-000594-P0040",
+      "visible_through": "SU-001055-P0019",
+      "relevant_visible_paragraph_ids": [
+        "SU-000594-P0040",
+        "SU-000595-P0040",
+        "SU-000613-P0010",
+        "SU-000613-P0019",
+        "SU-000613-P0020",
+        "SU-001002-P0006",
+        "SU-001002-P0008",
+        "SU-001002-P0009"
+      ],
+      "output_note": "The exec output was truncated at its display token limit. Remaining result paragraphs were not displayed or read; no complete identity/history claim depends on them."
+    },
+    {
+      "query": "四虚府",
+      "corpus_scope": "Whole book",
+      "hits": 1,
+      "search_complete": true,
+      "output_display_complete": true,
+      "paragraph_ids": [
+        "SU-000601-P0049"
+      ]
+    },
+    {
+      "query": "四十九天",
+      "corpus_scope": "Whole book",
+      "hits": 4,
+      "search_complete": true,
+      "output_display_complete": true,
+      "paragraph_ids": [
+        "SU-000189-P0037",
+        "SU-000516-P0052",
+        "SU-000517-P0009",
+        "SU-000585-P0002"
+      ],
+      "read_as_search_context_only_outside_fixed_scope": [
+        "SU-000189-P0037",
+        "SU-000516-P0052",
+        "SU-000517-P0009"
+      ]
+    },
+    {
+      "query": "没有元气",
+      "corpus_scope": "Whole book",
+      "hits": 2,
+      "search_complete": true,
+      "output_display_complete": true,
+      "paragraph_ids": [
+        "SU-000605-P0002",
+        "SU-000605-P0042"
+      ]
+    },
+    {
+      "query": "鼓音传念",
+      "corpus_scope": "Whole book",
+      "hits": 1,
+      "search_complete": true,
+      "output_display_complete": true,
+      "paragraph_ids": [
+        "SU-000577-P0020"
+      ]
+    },
+    {
+      "query": "十五下",
+      "corpus_scope": "Whole book",
+      "hits": 12,
+      "search_complete": true,
+      "output_display_complete": true,
+      "paragraph_ids": [
+        "SU-000572-P0072",
+        "SU-000576-P0001",
+        "SU-000576-P0019",
+        "SU-000576-P0036",
+        "SU-000577-P0035",
+        "SU-000578-P0033",
+        "SU-000578-P0048",
+        "SU-000578-P0052",
+        "SU-000579-P0017",
+        "SU-000579-P0023",
+        "SU-000579-P0024",
+        "SU-000580-P0017"
+      ],
+      "followup_full_windows": [
+        576
+      ]
+    },
+    {
+      "query": "青霖仙令",
+      "corpus_scope": "Whole book",
+      "hits": 1,
+      "search_complete": true,
+      "output_display_complete": true,
+      "paragraph_ids": [
+        "SU-000601-P0048"
+      ]
+    },
+    {
+      "query": "没有元力",
+      "corpus_scope": "Whole book",
+      "hits": 8,
+      "search_complete": true,
+      "output_display_complete": true,
+      "paragraph_ids": [
+        "SU-000608-P0013",
+        "SU-000690-P0008",
+        "SU-000714-P0050",
+        "SU-000780-P0037",
+        "SU-000925-P0015",
+        "SU-000973-P0031",
+        "SU-001224-P0047",
+        "SU-001269-P0026"
+      ],
+      "read_outside_scope_only_as_query_excerpts": true
+    }
+  ],
+  "paragraph_reads": [
+    {
+      "paragraph_id": "SU-000555-P0047",
+      "complete_display": true,
+      "repeat_exposure": "Also displayed as 琴音入耳 query hit and within complete SU-000555 window."
+    }
+  ],
+  "failed_window_attempts": [
+    {
+      "requested_ordinals": [
+        585,
+        586
+      ],
+      "cause": "Incorrect workdir spelling rejected process creation.",
+      "source_reader_started": false,
+      "recovery": "Reran exact window in correct job workdir; complete output recorded."
+    },
+    {
+      "requested_ordinals": [
+        603,
+        604
+      ],
+      "cause": "Python launcher path accidentally duplicated; Python rejected before source_read.py ran.",
+      "source_reader_started": false,
+      "recovery": "Reran exact window with specified interpreter; complete output recorded."
+    }
+  ],
+  "candidate_count": 7,
+  "production_report": {
+    "path": "./build/translation-preparation/tp3-cli-b018-b020-20261003/job-02/production.md",
+    "sha256": "13F0F989A7167E1A9ABBA2D630826FDE091910B80823BA7159E0166350557F7C"
+  },
+  "unresolved": [
+    "SU-000555画舫弹琴女子在所读段落未具名；本次没有追查她的全书身份，也不推定古云沌知道王林的私忆。",
+    "问鼎后的四十九天与其后“还需半个月”之间没有明示精确经过时间。",
+    "本批出现的“元气”与“元力”用词关系未决，不视为同义。",
+    "四虚府及四令说法来自姚惜雪转述其父；完整真实性与父亲探查依据未核实。",
+    "“贝罗”全书查询189条结果列表显示截断；仅使用本批直接证据和已展示的相关命中，未读其余命中上下文。",
+    "请求模型为Luna/max，但没有独立服务端模型/档位证明；本任务未承担独立复核。"
+  ],
+  "completion_status": "Initial B019 candidate selection only; full assigned Chinese reading complete; candidates remain unapproved and formally unaccepted.",
+  "output_creation": {
+    "allowed_outputs": [
+      "production.md",
+      "production.json"
+    ],
+    "files_created_without_overwrite": true,
+    "other_outputs_touched": []
+  },
+  "no_english_edition_or_catalog_used": true,
+  "prepare_or_cache_or_database_write_performed": false
+}

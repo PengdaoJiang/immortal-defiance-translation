@@ -1,0 +1,13 @@
+# 有效文学依赖的有界核清
+
+同一P `/root/m3_p_culture_techniques` 只核四包当前有效A直接列明的主链与适用局部链，不扩大到全部历史或宿主运行元数据。所交index-v5按内容SHA搜索；同名另一job或路径已列入，均不算当前文件已齐。
+
+此前15个直接C组件现在全部有同字节归档，先前13个缺口已关闭。继续核当前A明示的有效P组合、N2/用法全文、局部P/C精确差分，以及本人的原准备和两次补充，共160个去重文学组件。147个可由索引定位同字节复制，另13件仍缺，原文件皆可达；准确路径、hash、字节和各自适用依赖在missing-effective-literary-attachments.json。
+
+12件属ALLUSIONS：有效CN组合的N2及usage全文、CN rework和payload-diff、BP主P三篇原文、CQ主反审和delta-review、原local-final目录内producer/counter-review/counter-dispositions三份锁稿。这里主P原版和CN有效视图须按已裁替换关系一起理解，不能把任一版本覆盖全链。BP原稿的未变文字可由有效视图与old/new差分证明等值；为保持有效A直接指向的完整原P字节可达，精确原稿一并列出，不要求重新审它们。CN有效用法与N2全文尤其不能用交接计数或单个literary-production代替。
+
+1件属OTHER：DA/job-03的disposition.json，属于CY普通阳光后继的当前C五字段判断，与counter-review正文同链，不是host请求或运行日志。补入应保1847普通阳光排除与原身份，不改变其余259条旧路由。
+
+CULTURE、TECHNIQUES在此次明确列举的必要主/局部文学组件范围内未见新缺件；这不是证明全仓历史无缺漏。旧M2源版本、宿主request、stdout增长和已裁负样本不列为本轮文学待补。此清单只要求精确归档原有文件，不加新审查层、不要求重研或另造理由。
+
+本轮同时已核完整1976聚合用法的payload与raw逐字等值，原完整句子、条件和声源仍在。当前可消费字段的窄修复另由current-use-repair-output-locks绑定；归档补齐本身不替代该修复或最终P确认。

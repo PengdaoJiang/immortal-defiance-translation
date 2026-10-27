@@ -1,0 +1,829 @@
+{
+  "task_id": "01a0ff1c-258b-7c41-ae30-1a26ae846409",
+  "identity_source": {
+    "file": "stdout.jsonl",
+    "event": "thread.started",
+    "stdout_event_line": 1
+  },
+  "proposer_task_id": "01a0fef1-a412-7603-9f9e-76fca0ae6c56",
+  "identities_distinct": true,
+  "reviewed_id": "B026-N01",
+  "scope": "仅新提议N01；知情有界不同执行者补核；非盲查、不重核七原候选、不读根任务及后批答案",
+  "requested_model": "gpt-6.1-sol",
+  "requested_effort": "xhigh",
+  "model_metadata_source": "本job公开request字段及用户分派；仅请求配置",
+  "server_model_route_independently_verified": false,
+  "host_started_at": "2026-10-03T00:13:49.721953+00:00",
+  "freeze_utc": "2026-10-03T00:21:34.009376+00:00",
+  "access_date": "2026-10-03",
+  "timezone": "Asia/Shanghai",
+  "time_note": "逐次公共命令事件没有独立时间戳；以公开事件序和本次自检/冻结时间记录，不伪造逐次时间",
+  "reviewed_input_hashes": {
+    "docs/research/translation-preparation/tp3-b026-check.md": {
+      "sha256": "D25D1662BA35CF4DB667F3E58A6503EAD224E0664B440EB65D812DCE24BA0C1F",
+      "verified_before_N01_display": true,
+      "verified_again_at_freeze": true
+    },
+    "build/translation-preparation/tp3-v3/b026-check.json": {
+      "sha256": "38F88ABEFEB85190AAFB93CFEF4F0C208B91EB428975A266E27D6491AB21E41A",
+      "verified_before_N01_display": true,
+      "verified_again_at_freeze": true
+    },
+    "data/research/translation-preparation/tp3-source-scope-v3.json": {
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "verified_before_N01_display": true,
+      "verified_again_at_freeze": true
+    }
+  },
+  "source_inputs": {
+    "snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    "source_scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+  },
+  "instruction_versions": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/execution-adjustment-20261003.md": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+  },
+  "input_display_limit": "受审MD仅N01标题至文件尾；受审JSON仅N01及身份/模型/索引等必要元数据；未显示其余候选判断；scope只显示元数据，未显示批次答案",
+  "reading_events_in_public_completion_order": [
+    {
+      "public_event_id": "item_11",
+      "stdout_event_line": 24,
+      "reader_operation": "window",
+      "argument": 806,
+      "trigger": "核总额、指导/要求承诺、上古与远古声源及相邻语境",
+      "command": "\"[local-profile]\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window 806 806 | Where-Object { \"'$_.StartsWith('\"'{') -or (\"'$_ -match '\"'\"'^SU-000806-P('\"\\\\d{4}) ' -and [int]\"'$Matches[1] -ge 17 -and [int]$Matches[1] -le 33) }'",
+      "exit_code": 0,
+      "exit_code_not_literary_verification": true,
+      "fetched_metadata": {
+        "fetched_units": [
+          {
+            "unit_id": "SU-000806",
+            "ordinal": 806,
+            "heading": "第820章 两件大事",
+            "declared_start": 820,
+            "declared_end": 820,
+            "heading_kind": "normal"
+          }
+        ],
+        "fetched_paragraph_count": 82,
+        "fetched_characters": 4306,
+        "filtered_out_paragraphs_not_counted_as_read": 65
+      },
+      "displayed_paragraph_count": 17,
+      "displayed_characters": 935,
+      "displayed_id_text_integrity": [
+        {
+          "id": "SU-000806-P0017",
+          "characters": 40,
+          "text_sha256": "B1072D0383DC0028BAC9B07724328637718B73CE21F56BBCFF348E01626F7DE2",
+          "snapshot_line": 51419,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0018",
+          "characters": 86,
+          "text_sha256": "6200C134CCEE1CB48792712F493678618C059F11215E4F8D4FA34858FB224EC8",
+          "snapshot_line": 51420,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0019",
+          "characters": 63,
+          "text_sha256": "86F32577F92DA3F5EEB42E2E85A319E33E6EAC29DBFE68C70DB3D543A810CDD4",
+          "snapshot_line": 51421,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0020",
+          "characters": 105,
+          "text_sha256": "018CBA7D2CD512FC747ACAAA4432BD8F8B7A34C3A51D8878EFDE1F68FFD79A27",
+          "snapshot_line": 51422,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0021",
+          "characters": 22,
+          "text_sha256": "BC5B9787E89A7C1C225A09B63D24DBE61806DB2AC025BFCC7CE193C774B475D1",
+          "snapshot_line": 51423,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0022",
+          "characters": 88,
+          "text_sha256": "E2B5907D1ABCB945BC193D5622EC223FAB9C21B1DF8A054160A01CE9413048E4",
+          "snapshot_line": 51424,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0023",
+          "characters": 25,
+          "text_sha256": "6D1515D8FACD08E74F68357D9B45E0DE255A816FDA78EF96039320EBE2AA80F4",
+          "snapshot_line": 51425,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0024",
+          "characters": 68,
+          "text_sha256": "EFEDFFECF4B584984CF91252B175EF2D832B02392B610D21B425860E5A863825",
+          "snapshot_line": 51426,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0025",
+          "characters": 83,
+          "text_sha256": "4505D413AE4B5ECB793CBE12CB006A07236749316CA6E9C22429FE74F6561869",
+          "snapshot_line": 51427,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0026",
+          "characters": 66,
+          "text_sha256": "15F587F15BF82D2715CF16E2F98AD755C0261508A9D8FC98DD5EF4B8703CF6BC",
+          "snapshot_line": 51428,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0027",
+          "characters": 74,
+          "text_sha256": "F24ED93BC2188F06FAF2BA8FE5C1FC1F5BCA6FB3C4C655869ACB02E93656AF4F",
+          "snapshot_line": 51429,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0028",
+          "characters": 28,
+          "text_sha256": "9A4B8521B41D5A50C692E29733104081EBCD87006362652FA5A7EB403FCD037F",
+          "snapshot_line": 51430,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0029",
+          "characters": 12,
+          "text_sha256": "3122088D80C5BA14E868D2A6C243B63A57C42420CF2F9E135511AF480A96DEBC",
+          "snapshot_line": 51431,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0030",
+          "characters": 36,
+          "text_sha256": "40A2CF902422867A9AEB4BC52ECEEEABFDB8F35B39D8FCA9D76D261768785435",
+          "snapshot_line": 51432,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0031",
+          "characters": 59,
+          "text_sha256": "D8431BDFEE8B3A3495496A11F3026A66CACD2181817468ACA02C1693645B5886",
+          "snapshot_line": 51433,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0032",
+          "characters": 52,
+          "text_sha256": "8C7EFDCBAC5C459B9AD7CB9F8E511021E739A435ECA65478930D324322DE0543",
+          "snapshot_line": 51434,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000806-P0033",
+          "characters": 28,
+          "text_sha256": "75E1363A0F23B97D2D9CDA9FDB9D355F4923E241F53B2DDD5F0E2195609FE723",
+          "snapshot_line": 51435,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        }
+      ],
+      "raw_public_output_sha256": "0F1F78226A24ABCD7648EB9F9C4412E1E2CD39E9235B2806031ECD20D76652F9",
+      "truncated": false,
+      "補齊": [],
+      "per_event_timestamp_available": false
+    },
+    {
+      "public_event_id": "item_12",
+      "stdout_event_line": 27,
+      "reader_operation": "window",
+      "argument": 830,
+      "trigger": "核每区预选与最终封仙之战，区分两个108",
+      "command": "\"[local-profile]\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window 830 830 | Where-Object { \"'$_.StartsWith('\"'{') -or (\"'$_ -match '\"'\"'^SU-000830-P('\"\\\\d{4}) ' -and [int]\"'$Matches[1] -ge 1 -and [int]$Matches[1] -le 12) }'",
+      "exit_code": 0,
+      "exit_code_not_literary_verification": true,
+      "fetched_metadata": {
+        "fetched_units": [
+          {
+            "unit_id": "SU-000830",
+            "ordinal": 830,
+            "heading": "第844章 吞噬",
+            "declared_start": 844,
+            "declared_end": 844,
+            "heading_kind": "normal"
+          }
+        ],
+        "fetched_paragraph_count": 34,
+        "fetched_characters": 2061,
+        "filtered_out_paragraphs_not_counted_as_read": 22
+      },
+      "displayed_paragraph_count": 12,
+      "displayed_characters": 541,
+      "displayed_id_text_integrity": [
+        {
+          "id": "SU-000830-P0001",
+          "characters": 55,
+          "text_sha256": "1F233C4862C62A482CA60F1B4495CDD052F83E2535C3F11B172D009E29EAFF17",
+          "snapshot_line": 52858,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0002",
+          "characters": 38,
+          "text_sha256": "046128E06C592F6A30F6B61DA04832317AAA96DE83A2049AE04809ECE29C3E19",
+          "snapshot_line": 52859,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0003",
+          "characters": 55,
+          "text_sha256": "2517FF132EA3F625D9C5454059AFCD4EA4B9C1744AF4547D65E4E348D24ECF14",
+          "snapshot_line": 52860,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0004",
+          "characters": 38,
+          "text_sha256": "946095DB06BD5CB612C86EFA2EF49C44DDFFB6548ECD806B25924DF03E80F59B",
+          "snapshot_line": 52861,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0005",
+          "characters": 70,
+          "text_sha256": "2F960B4F40DBE43917C32871D35AB114248F96EF55B162CDA03F0FB4361E178D",
+          "snapshot_line": 52862,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0006",
+          "characters": 37,
+          "text_sha256": "ABA699F136A950DE0DC1743A622677A07B7306D061870A55F8940F8844278658",
+          "snapshot_line": 52863,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0007",
+          "characters": 50,
+          "text_sha256": "367281BEA7D1F878FA3281854AAE981B723C52A4C5DC9A62C4153062816E46C3",
+          "snapshot_line": 52864,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0008",
+          "characters": 19,
+          "text_sha256": "E9ED134833ED04DD5596686A8CE8EC889248F27144E1C378012F0C08E0EB5F94",
+          "snapshot_line": 52865,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0009",
+          "characters": 78,
+          "text_sha256": "58B4E10C03042E4EF12545E2E5C61B68DD0E47CF6CB8F3D2F679A9CEFE4AEC02",
+          "snapshot_line": 52866,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0010",
+          "characters": 42,
+          "text_sha256": "C70E1C8B0B8A3C6E9EE4F0AA7A370DE51742FA64F8AB9C0A83B92185FC3849BC",
+          "snapshot_line": 52867,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0011",
+          "characters": 18,
+          "text_sha256": "426EC56792701FC1834BCBA0EDE28D58A702D35862E846E4369E26055AF7928E",
+          "snapshot_line": 52868,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000830-P0012",
+          "characters": 41,
+          "text_sha256": "74A64E3B9B76576A020D40ECD37551A200892045D7C48B20C26FC2B6374E43E9",
+          "snapshot_line": 52869,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        }
+      ],
+      "raw_public_output_sha256": "3B9BA67AAFDE2363C00166FD368D516EF375D0E6CC7B7FD80EE40FDC2686B5CE",
+      "truncated": false,
+      "補齊": [],
+      "per_event_timestamp_available": false
+    },
+    {
+      "public_event_id": "item_13",
+      "stdout_event_line": 28,
+      "reader_operation": "window",
+      "argument": 843,
+      "trigger": "核清水对王林的声源、仙元语境、机会及排他限定",
+      "command": "\"[local-profile]\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window 843 843 | Where-Object { \"'$_.StartsWith('\"'{') -or (\"'$_ -match '\"'\"'^SU-000843-P('\"\\\\d{4}) ' -and [int]\"'$Matches[1] -ge 48 -and [int]$Matches[1] -le 59) }'",
+      "exit_code": 0,
+      "exit_code_not_literary_verification": true,
+      "fetched_metadata": {
+        "fetched_units": [
+          {
+            "unit_id": "SU-000843",
+            "ordinal": 843,
+            "heading": "第857章 第三步",
+            "declared_start": 857,
+            "declared_end": 857,
+            "heading_kind": "normal"
+          }
+        ],
+        "fetched_paragraph_count": 55,
+        "fetched_characters": 3122,
+        "filtered_out_paragraphs_not_counted_as_read": 47
+      },
+      "displayed_paragraph_count": 8,
+      "displayed_characters": 499,
+      "displayed_id_text_integrity": [
+        {
+          "id": "SU-000843-P0048",
+          "characters": 73,
+          "text_sha256": "7CF4DA81B59F0E6D511FD2793F5518EFA100A6B3D0669B2FAB5A68A06FD02395",
+          "snapshot_line": 53617,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000843-P0049",
+          "characters": 42,
+          "text_sha256": "24F486792D701FD6FB768E0A9AF1DD0DFBE3839D5CF5EC255062F96987EACF27",
+          "snapshot_line": 53618,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000843-P0050",
+          "characters": 48,
+          "text_sha256": "7CBA2481CF62AC7B7A86473449FE2FACF5F6D0A6D5944C92B6490AD891901F51",
+          "snapshot_line": 53619,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000843-P0051",
+          "characters": 63,
+          "text_sha256": "45ECE9F6C38DE39D8E51AF75F7B3F7961B795A6CF23690E3B3E36A77F8F82EE4",
+          "snapshot_line": 53620,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000843-P0052",
+          "characters": 38,
+          "text_sha256": "4E73981A4A4A6A57A4D9FE47D19DCA6F0657A730AE87E7E0867EA6DEEDCAB5F4",
+          "snapshot_line": 53621,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000843-P0053",
+          "characters": 57,
+          "text_sha256": "6817585A37B90EE79E5492852EDDAA393570508CB3E8C9CC84AF2074059B05DD",
+          "snapshot_line": 53622,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000843-P0054",
+          "characters": 114,
+          "text_sha256": "FD94EA39B5721F77DE56B8561C94ABA465FC72AB0FBEA3ED2485FE0FF2850C84",
+          "snapshot_line": 53623,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000843-P0055",
+          "characters": 64,
+          "text_sha256": "4D56D5C4D4623FB1DB7D8CF1A0F7664CA81ED345B1B460FB7B4B10EF5ED917F3",
+          "snapshot_line": 53624,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        }
+      ],
+      "raw_public_output_sha256": "A86AAB8148F4FD2466C52B2B9B81EAE8571CA4A3C5EF321F9F7BC8889BA6003A",
+      "truncated": false,
+      "補齊": [],
+      "per_event_timestamp_available": false
+    },
+    {
+      "public_event_id": "item_14",
+      "stdout_event_line": 31,
+      "reader_operation": "query",
+      "argument": "一百一十",
+      "trigger": "仅找110组成的最小中文锚点，查询连带命中如实计入",
+      "command": "\"[local-profile]\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --query '一百一十'\"",
+      "exit_code": 0,
+      "exit_code_not_literary_verification": true,
+      "fetched_metadata": {
+        "query_hits": 10,
+        "all_hits_displayed": true
+      },
+      "displayed_paragraph_count": 10,
+      "displayed_characters": 714,
+      "displayed_id_text_integrity": [
+        {
+          "id": "SU-000862-P0012",
+          "characters": 23,
+          "text_sha256": "1EE5EF002231C4847EAC1BDF51087F2582D21D44174B582406851A8F47DB858C",
+          "snapshot_line": 54646,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000862-P0013",
+          "characters": 125,
+          "text_sha256": "DDEE49A2A5AEB1B0B2FAE35DB3F9545D7A52473214D9A9279D22CEB95A45982A",
+          "snapshot_line": 54647,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000862-P0017",
+          "characters": 44,
+          "text_sha256": "3C42D99CCA393BD849711432345C5EE2365603D0DA4FBC6F0513F65909629E77",
+          "snapshot_line": 54651,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000864-P0022",
+          "characters": 105,
+          "text_sha256": "BA1229987E7E79C2400EAAEEF44E164852857C7D9C1001AC491E32AC632D60CE",
+          "snapshot_line": 54768,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000865-P0036",
+          "characters": 81,
+          "text_sha256": "ACA2DCA0E5B5CF6F4969F728FA6AB8E5CB408188B5A7D2CBD287FAFBFB5A7152",
+          "snapshot_line": 54866,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000866-P0015",
+          "characters": 51,
+          "text_sha256": "DBCE6BD98FB22586B131220340F93DA394F1D120535C78FFAC929AFCDA566A63",
+          "snapshot_line": 54915,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-001246-P0053",
+          "characters": 75,
+          "text_sha256": "ADE5291B254434963E7E6833CB215384C9BB72079D2F80D7C86DAE1E5807BB88",
+          "snapshot_line": 77298,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-001886-P0010",
+          "characters": 61,
+          "text_sha256": "EC15FCB84A4B3F02E3220F9E84F3E47138D910B7B9B21F1225F64213AFB696C3",
+          "snapshot_line": 115153,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-001886-P0011",
+          "characters": 81,
+          "text_sha256": "3993368BFF1DB4C7CBD9171C728AAF1C883F968C255CD3435C594EC9A2C74E98",
+          "snapshot_line": 115154,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-001886-P0014",
+          "characters": 68,
+          "text_sha256": "5C766E519403E28258450A50CEAA51FD183F45B685D76331FE0F1F268C9A5510",
+          "snapshot_line": 115157,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        }
+      ],
+      "raw_public_output_sha256": "580B4C8F13E79C73645A4BCD8B511B7ADDD0CC4660A41F70D5451AE14AC2E638",
+      "truncated": false,
+      "補齊": [],
+      "per_event_timestamp_available": false
+    },
+    {
+      "public_event_id": "item_15",
+      "stdout_event_line": 32,
+      "reader_operation": "query",
+      "argument": "三关六道",
+      "trigger": "仅找后续同局部材料的去重锚点，不读后批答案",
+      "command": "\"[local-profile]\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --query '三关六道'\"",
+      "exit_code": 0,
+      "exit_code_not_literary_verification": true,
+      "fetched_metadata": {
+        "query_hits": 3,
+        "all_hits_displayed": true
+      },
+      "displayed_paragraph_count": 3,
+      "displayed_characters": 239,
+      "displayed_id_text_integrity": [
+        {
+          "id": "SU-000177-P0018",
+          "characters": 99,
+          "text_sha256": "457C9D155EF1B30008D8F2356B7F48564A306A429244945E1184AED35F31466D",
+          "snapshot_line": 9593,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000852-P0049",
+          "characters": 86,
+          "text_sha256": "7EC1FC318E8A92C6D767455B449591E2540A60E5685C656B832C56EEB5A46715",
+          "snapshot_line": 54135,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        },
+        {
+          "id": "SU-000852-P0050",
+          "characters": 54,
+          "text_sha256": "9D0A8BE22E605321D24BD3A69FD056A768FB731AD3FBC69DED761DA97700D8A1",
+          "snapshot_line": 54136,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        }
+      ],
+      "raw_public_output_sha256": "64489D4EF025422A587CA4C54E6E35AED406A062B2B281D99049E0804C8BD0A8",
+      "truncated": false,
+      "補齊": [],
+      "per_event_timestamp_available": false
+    },
+    {
+      "public_event_id": "item_16",
+      "stdout_event_line": 34,
+      "reader_operation": "paragraph",
+      "argument": "SU-000865-P0035",
+      "trigger": "补110宣告紧邻黄绸语境",
+      "command": "\"[local-profile]\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --paragraph 'SU-000865-P0035'\"",
+      "exit_code": 0,
+      "exit_code_not_literary_verification": true,
+      "fetched_metadata": {},
+      "displayed_paragraph_count": 1,
+      "displayed_characters": 48,
+      "displayed_id_text_integrity": [
+        {
+          "id": "SU-000865-P0035",
+          "characters": 48,
+          "text_sha256": "4C81BB69E7164435DE77FF2A5BA967342057392E61F62BE401D4646289AA44EC",
+          "snapshot_line": 54865,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        }
+      ],
+      "raw_public_output_sha256": "3FF96E6DF7DBE7278C8E215855290A0CF9E1431C0948340D995256DCC444AE36",
+      "truncated": false,
+      "補齊": [],
+      "per_event_timestamp_available": false
+    },
+    {
+      "public_event_id": "item_17",
+      "stdout_event_line": 36,
+      "reader_operation": "paragraph",
+      "argument": "SU-000865-P0034",
+      "trigger": "再补黄绸持有者指代，不将P0035的他无据归属",
+      "command": "\"[local-profile]\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --paragraph 'SU-000865-P0034'\"",
+      "exit_code": 0,
+      "exit_code_not_literary_verification": true,
+      "fetched_metadata": {},
+      "displayed_paragraph_count": 1,
+      "displayed_characters": 61,
+      "displayed_id_text_integrity": [
+        {
+          "id": "SU-000865-P0034",
+          "characters": 61,
+          "text_sha256": "64D6A819A22FA18A743D7395B796DDF04D95DDFB55BD07E20F155A6F59E36F6C",
+          "snapshot_line": 54864,
+          "entire_text_publicly_displayed": true,
+          "exact_registry_and_snapshot_match": true
+        }
+      ],
+      "raw_public_output_sha256": "2C59330F09987ADCF3BCD9EA491749DA3CB5AF27637E949F3B2842F45CC4C2B4",
+      "truncated": false,
+      "補齊": [],
+      "per_event_timestamp_available": false
+    }
+  ],
+  "cost": {
+    "reader_calls": 7,
+    "window_calls": 3,
+    "query_calls": 2,
+    "paragraph_calls": 2,
+    "actual_displayed_paragraph_occurrences": 52,
+    "actual_displayed_unique_paragraphs": 52,
+    "actual_displayed_characters": 3037,
+    "actual_displayed_unique_characters": 3037,
+    "window_displayed_paragraphs": 37,
+    "window_displayed_characters": 1975,
+    "query_displayed_paragraphs": 13,
+    "query_displayed_characters": 953,
+    "paragraph_displayed_paragraphs": 2,
+    "paragraph_displayed_characters": 109,
+    "window_fetched_paragraphs": 171,
+    "window_fetched_characters": 9489,
+    "window_filtered_out_unread_paragraphs": 134,
+    "repeated_paragraph_occurrences": 0,
+    "truncation_makeup_calls": 0,
+    "reference_budget": 24,
+    "reference_not_hard_limit": true,
+    "scope_not_full_batch_rereading": true,
+    "usage_at_freeze": [],
+    "usage_note": "宿主终态尚未产生时不估算token用量；原文段数和字符数含段首原空白"
+  },
+  "truncation": {
+    "source_outputs_truncated": false,
+    "source_makeup": [],
+    "non_source_output": "第一次并行显示规则文件的functions聚合输出提示截断；之后单独完整补显最新职责与模型两节；criteria-v3和阅读说明实际显示完整",
+    "source843_upper_filter_bound": 59,
+    "source843_actual_end": 55,
+    "nonexistent_paragraphs_not_missing_text": true
+  },
+  "mechanical_self_check": {
+    "performed_by": "01a0ff1c-258b-7c41-ae30-1a26ae846409",
+    "basis": "只读取本job stdout公开thread.started及item.completed/command_execution；不读私有推理",
+    "time_utc": "2026-10-03T00:21:34.009376+00:00",
+    "all_7_reader_public_outputs_parsed": true,
+    "all_52_id_text_exact_registry_match": true,
+    "all_52_text_exact_snapshot_line_match": true,
+    "all_52_text_hashes_match_registry": true,
+    "all_quoted_fragments_verbatim_in_displayed_source": true,
+    "source_and_review_hashes_rechecked_unchanged": true,
+    "does_not_replace_distinct_literary_review": true,
+    "persistent_helper_code_added": false
+  },
+  "literary_pre_delivery_self_check": {
+    "performed_by": "01a0ff1c-258b-7c41-ae30-1a26ae846409",
+    "numbers": [
+      "36+72=108总额",
+      "四区各108为预选",
+      "天罡36每人一个要求",
+      "后文110分正副雷仙及余下108，后见信息不前置"
+    ],
+    "speakers": [
+      "雷仙殿指导公告",
+      "两上古家族请求公告",
+      "远古家族召书",
+      "清水面对王林的劝告",
+      "后续炎雷子及黄绸宣告语境"
+    ],
+    "modality": [
+      "可受指导",
+      "可提出一个要求",
+      "尽力满足",
+      "召书可入",
+      "清水可拥有机会/可去争取"
+    ],
+    "corrections_applied_before_freeze": [
+      "只有改为本项承诺针对，避免全面排他",
+      "不把机会/可入写成保证或地煞排除",
+      "不把人物仙元说法升级全书制度断言"
+    ],
+    "unresolved": [
+      "实际入池及兑现、其他称号资格全史不在本补核范围",
+      "准备价值为用途假设，未实测英译或净收益"
+    ],
+    "self_check_not_another_person_literary_adjudication": true
+  },
+  "disposition": {
+    "recommendation": "保留并收窄；后续并入同一封仙局部材料避免重复",
+    "candidate_state": "experimental_candidate_distinct_checker_verified_with_boundaries",
+    "approved": false,
+    "root_decision_required_for_final_selection": true,
+    "merged": false,
+    "direct_merge_text": "封仙总额为天罡36、地煞72，共108；830的108是四区各自送往雷仙殿的预选人数。806雷仙殿宣布被封者可受清水指导；两上古家族宣布天罡36各提一要求，由雷仙殿与两家尽力满足；远古家族召书称108仙可入池。843清水对尚无仙元的王林说天罡36可有入池机会，劝他争取；未说仅天罡可入或地煞不得。保留公告与对话的声源、条件及“可／机会／尽力”，不改写为保证，不据此断言制度变更。按806→830→843取用，后文选拔人数另到其时点再释。",
+    "core_anchors": [
+      "SU-000806-P0020—P0030",
+      "SU-000830-P0004—P0009",
+      "SU-000843-P0053—P0055"
+    ],
+    "later_merge_relation_anchors": [
+      "SU-000852-P0049—P0050",
+      "SU-000865-P0034—P0036"
+    ],
+    "culture_M2_not_waived": true,
+    "actual_translation_or_net_benefit_proved": false
+  },
+  "quoted_evidence": [
+    {
+      "id": "SU-000806-P0020",
+      "verbatim_excerpt": "此次共封仙天罡三十六人，地煞七十二人，共一百零八人",
+      "constraint": "联合封仙公告：总额与两子集"
+    },
+    {
+      "id": "SU-000806-P0022",
+      "verbatim_excerpt": "雷仙殿宣布，凡是被封仙之人，可受当年的雷仙界，清水仙君亲自指导仙法！",
+      "constraint": "雷仙殿宣布：被封者可受指导"
+    },
+    {
+      "id": "SU-000806-P0025",
+      "verbatim_excerpt": "包括向家在内的两个上古修真家族，也宣布，天罡三十六，每一个，都可提出一个要求，这个要求，将会被雷仙殿以及两个上古修真家族尽力满足！",
+      "constraint": "两上古家族宣布：对象/每人一次/尽力/满足者"
+    },
+    {
+      "id": "SU-000806-P0027",
+      "verbatim_excerpt": "最为神秘的远古修真家族，蓦然间传下的一道召书",
+      "constraint": "旁白标明下一句召书来自远古家族"
+    },
+    {
+      "id": "SU-000806-P0030",
+      "verbatim_excerpt": "“封仙之举，大善！一百零八仙，可入升仙池，化体元为仙元，成就真仙！”",
+      "constraint": "召书原话：108与可入"
+    },
+    {
+      "id": "SU-000830-P0009",
+      "verbatim_excerpt": "雷仙殿宣布，罗天东西南北四大星域，分属四个封仙区。每一个区域中，由雷仙殿派人前往，选出一百零八个强者前往雷仙殿，进行最终的封仙之战！",
+      "constraint": "雷仙殿宣布：四区各108，不是已经封仙"
+    },
+    {
+      "id": "SU-000843-P0054",
+      "verbatim_excerpt": "他看了王林一眼，平静的开口道：",
+      "constraint": "清水说话、面向王林；P0050亦点明两人在场"
+    },
+    {
+      "id": "SU-000843-P0055",
+      "verbatim_excerpt": "你体内尚未形成仙元，若无升仙池，凝聚不出仙元，眼下雷仙殿的一百零八仙，天罡三十六仙可拥有进入升仙池的机会，你可去争取一下！",
+      "constraint": "清水对王林：仙元语境/机会/争取，未写仅"
+    },
+    {
+      "id": "SU-000852-P0049",
+      "verbatim_excerpt": "炎雷子，神色平静，缓缓说道：“此次封仙，分三关六道一线天！",
+      "constraint": "后续局部去重锚点的声源"
+    },
+    {
+      "id": "SU-000852-P0050",
+      "verbatim_excerpt": "经历三关六道，选出一百零八人，神入生死杀戮一线天，取杀戮最多前三十六人，封天罡！",
+      "constraint": "只证后续同一选择问题，不扩完整流程"
+    },
+    {
+      "id": "SU-000865-P0036",
+      "verbatim_excerpt": "你们之中，共一百一十人，本应退下二人，但念尔等历经艰辛考验，天道灭灵，尚给一丝生机，故，取最强者，封正副雷仙，余下一百零八人，三十六天罡仙，七十二地煞仙！",
+      "constraint": "后续110组成原话；P0034—P0035为炎雷子接展黄绸语境"
+    }
+  ],
+  "other_jobs_or_root_answers_read": false,
+  "private_reasoning_read": false,
+  "auxiliaries_derived_or_contacted": false,
+  "automation_services_or_configuration_added": false,
+  "host_files_modified": false,
+  "formal_source_tables_patches_receipts_gates_or_locked_artifacts_modified": false,
+  "artifacts": {
+    "markdown": {
+      "path": "additions-check.md",
+      "sha256": "8E7EF8EDBE32B31C2A5BBCB898559539520AC78F99C9CBDB4BC3382475DAE3A3"
+    },
+    "json": {
+      "path": "additions-check.json",
+      "self_hash_note": "JSON自身SHA在冻结后的公开终检和最终回复给出，避免自指指纹"
+    }
+  },
+  "status": "frozen_bounded_TP_research_handoff_only"
+}

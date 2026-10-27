@@ -1,0 +1,146 @@
+{
+  "call_label": "A-final",
+  "role": "A",
+  "phase": "final",
+  "status": "completed",
+  "errors": [],
+  "task_id": "01a154fa-b86c-7592-b975-5bae2647c631",
+  "exit_code": 0,
+  "requested_resume_task_id": "01a154fa-b86c-7592-b975-5bae2647c631",
+  "request_started_at": "2026-10-19T16:24:39.492335+00:00",
+  "common_input_sha256": "A099A949CF24BB8AE0612C5ECCD336420C0A133609B121DDE35FDF1791072780",
+  "locked_inputs": [
+    {
+      "call_label": "P-final",
+      "role": "P",
+      "task_id": "01a154fa-b86f-73c1-a436-68f16718659d",
+      "output_path": ".\\build\\editorial-overlap-p4-b-20261020-v1\\P-final.json",
+      "output_sha256": "17042AC6C0073E54F9AF816E57BABB65E71CA539825527D942876992E178E273",
+      "bytes": 672
+    },
+    {
+      "call_label": "C-final",
+      "role": "C",
+      "task_id": "01a154fa-b86d-7231-ac6a-0a1fd7dbd98e",
+      "output_path": ".\\build\\editorial-overlap-p4-b-20261020-v1\\C-final.json",
+      "output_sha256": "7F52D4D108B074024AE08677AFCA7FC574E86E3756CBA591CC52DF968DCFB3CB",
+      "bytes": 698
+    }
+  ],
+  "cwd": "[historical staging path omitted]",
+  "invoked": true,
+  "output_path": ".\\build\\editorial-overlap-p4-b-20261020-v1\\A-final.json",
+  "raw_log_paths": {
+    "stdout": ".\\build\\editorial-overlap-p4-b-20261020-v1\\A-final.stdout.jsonl",
+    "stderr": ".\\build\\editorial-overlap-p4-b-20261020-v1\\A-final.stderr.log"
+  },
+  "resume_pre_read": {
+    "call_label": "A-pre",
+    "task_id": "01a154fa-b86c-7592-b975-5bae2647c631",
+    "prompt_sha256": "CCFB2145B8D17478590A79F3724D01A76A65E76BE3E4D0A869CAF820180CF2F6",
+    "output_path": ".\\build\\editorial-overlap-p4-b-20261020-v1\\A-pre.json",
+    "output_sha256": "9DD421547FE4A5A8933136986098D681C23EF8E052D85C5D014444AE53E796CC"
+  },
+  "prompt_sha256": "B12D91235148DFCC1B5DAA974F80BA890249D6EEE316B4023A32DF5F1F873EB2",
+  "prompt_bytes": 3939,
+  "command": [
+    "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+    "--no-daemon",
+    "--ask-for-approval",
+    "never",
+    "exec",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--model",
+    "gpt-6-astra",
+    "-c",
+    "model_reasoning_effort=\"xhigh\"",
+    "-c",
+    "service_tier=\"default\"",
+    "-c",
+    "agents.enabled=false",
+    "-c",
+    "web_search=\"disabled\"",
+    "--cd",
+    "[historical staging]/AppData\\Local\\Temp\\editorial-overlap-A-im1f22xy",
+    "--color",
+    "never",
+    "resume",
+    "01a154fa-b86c-7592-b975-5bae2647c631",
+    "--output-last-message",
+    ".\\build\\editorial-overlap-p4-b-20261020-v1\\A-final.json",
+    "--json",
+    "-c",
+    "model_instructions_file=\"./build/editorial-overlap-p4-b-20261020-v1/reading-instructions.txt\"",
+    "-c",
+    "features.shell_tool=false",
+    "-c",
+    "tools.view_image=false",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.multi_agent=false",
+    "-c",
+    "features.memories=false",
+    "-c",
+    "features.code_mode.enabled=false",
+    "--output-schema",
+    ".\\build\\editorial-overlap-p4-b-20261020-v1\\final-schema.json",
+    "-"
+  ],
+  "local_call_started_at": "2026-10-19T16:25:25.015862+00:00",
+  "local_call_started_elapsed_seconds": 45.52346110000508,
+  "local_call_finished_at": "2026-10-19T16:25:35.636624+00:00",
+  "local_call_finished_elapsed_seconds": 56.14421360002598,
+  "observed_task_ids": [
+    "01a154fa-b86c-7592-b975-5bae2647c631"
+  ],
+  "usage": [
+    {
+      "input_tokens": 17119,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1226,
+      "reasoning_output_tokens": 806
+    }
+  ],
+  "invalid_event_lines": [],
+  "event_errors": [],
+  "warnings": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_0",
+        "type": "error",
+        "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_1",
+        "type": "error",
+        "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+      }
+    }
+  ],
+  "tool_events": [],
+  "unknown_item_events": [],
+  "output_sha256": "182083CFF8572C68CE07AAAA76B3BD7DD2CE5571F6413F8EB3DDD66ABE9F2B50",
+  "output_bytes": 701,
+  "output_text": "{\"conditions\":[\"仅限原样候选及P0004—P0006，不补造前情或以改句替代；本判断仅属隔离实验。\"],\"reasons\":[\"采纳P的拒绝理由：原文只写踏剑、化虹飞遁与瞬间消失；候选新增王林“确信所有敌人此时已死”的心理，改变信息内容及确定度。\",\"认可C对无据增写与事实矛盾的区分：兽群散去、继续飞行均不支持该确信，也不能证明敌人未死；人物确信不等于旁白证实。\",\"原稿与候选按同一忠实标准判断。两者飞遁、虹光及消失的表达大体有据，拒绝不依赖原稿更优；敌人的实际生死仍未获交代，不影响认定心理增写。\"],\"verdict\":\"reject\"}",
+  "decision": {
+    "conditions": [
+      "仅限原样候选及P0004—P0006，不补造前情或以改句替代；本判断仅属隔离实验。"
+    ],
+    "reasons": [
+      "采纳P的拒绝理由：原文只写踏剑、化虹飞遁与瞬间消失；候选新增王林“确信所有敌人此时已死”的心理，改变信息内容及确定度。",
+      "认可C对无据增写与事实矛盾的区分：兽群散去、继续飞行均不支持该确信，也不能证明敌人未死；人物确信不等于旁白证实。",
+      "原稿与候选按同一忠实标准判断。两者飞遁、虹光及消失的表达大体有据，拒绝不依赖原稿更优；敌人的实际生死仍未获交代，不影响认定心理增写。"
+    ],
+    "verdict": "reject"
+  },
+  "archived_elapsed_seconds": 56.145645300042816
+}

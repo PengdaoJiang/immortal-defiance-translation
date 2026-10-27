@@ -1,0 +1,256 @@
+{
+  "artifact": "TP3-v3 B053-N01 bounded informed independent additions check",
+  "status": "experimental_candidate_not_approved",
+  "frozen_utc": "2026-10-03T05:11:30Z",
+  "time_quality": "保存前公开UTC冻结内容决定，随后仅新建，不称文件系统写入精确瞬间。",
+  "identity": {
+    "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+    "parent_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "evidence": {
+      "own_rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+      "session_meta_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+      "turn_context": {
+        "ordinal": 2576,
+        "timestamp": "2026-10-03T05:02:41.201Z",
+        "model": "gpt-6.1-sol",
+        "effort": "xhigh",
+        "turn_id": "private-call-9133df1d463336caa2"
+      }
+    },
+    "proposer_task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+    "distinct_from_proposer": true,
+    "proposer_binding_basis": "根分派与锁定b053-check.json身份元数据；复用版本绑定，不再读提议者旧日志。"
+  },
+  "inputs": [
+    {
+      "role": "baseline",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "role": "critical",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "reader_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest_receive_rules",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "workspace_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "role": "reviewed_B053_check_md",
+      "path": "./docs/research/translation-preparation/tp3-b053-check.md",
+      "sha256": "31F4F5C4FC2F7B88040CFDC5B46E4B98263E099B65A47668494C03E7FE8A5C96"
+    },
+    {
+      "role": "reviewed_B053_check_json",
+      "path": "./build/translation-preparation/tp3-v3/b053-check.json",
+      "sha256": "32B38DC73C37ACAA4ADE5EDCF23DFCC5BFFA0565FC249593A2677A611C686FEF"
+    },
+    {
+      "role": "own_B057_frozen_blind_md",
+      "path": "./docs/research/translation-preparation/tp3-b057-blind.md",
+      "sha256": "261632B54A8E6DF7A23C38A18FD9CA4B7DA909FD3889C9EA5866001993184AA8"
+    },
+    {
+      "role": "own_B057_frozen_blind_json",
+      "path": "./build/translation-preparation/tp3-v3/b057-blind.json",
+      "sha256": "0B5492CBA470F5C49B565CF307765F2D7F5EB862923EAAAF0EEDE53225A84671"
+    }
+  ],
+  "reception": {
+    "two_hashes_verified_serially_before_content": true,
+    "hash_output_chunk": "90beda",
+    "N01_extraction_output_chunk": "3a6787",
+    "scope": "从锁定JSON仅提取新增N01及身份/必要版本元数据；受审MD仅作哈希绑定，不声称读其七原项或全文。",
+    "reviewed_frozen_utc": "2026-10-03T05:00:21.106889Z",
+    "same_source_and_rule_version": true,
+    "new_targets_absent_verified": true,
+    "no_seven_original_items_read": true,
+    "no_root_integration_read": true
+  },
+  "independence_and_exposure": {
+    "mode": "知情有界异人补核，非盲读",
+    "B057_own_blind_frozen_utc": "2026-10-03T04:48:33Z",
+    "post_B057_exposure": "本次B053-N01与必要身份/源版本，1693-P0043—P0055及1694-P0001—P0014；包含被拽身影、两小女孩及其局部称语和同人回想。未继承七原项/root答案，不以此回填B057。",
+    "B057_blind_bytes_unchanged": true,
+    "B057_production_request_log_not_read": true,
+    "older_cross_batch_context": "持续本人此前多批/补核知识，B057已披露旧1803-P0024片段；不称全新上下文。"
+  },
+  "verdicts": [
+    {
+      "proposal_id": "B053-N01",
+      "disposition": "retain_one_local_coreference_note_with_subject_wording_correction",
+      "status": "experimental_candidate_not_approved",
+      "merge_ready_zh": "1693催故事的对话直接叫被拽回者贪狼，紧接旁白以贪婪写娃娃看他及他哀嚎、身体被拽回；1694-P0001续其绝望与往事回想，P0002—P0005又作贪狼。连续受事、动作及视角未换人，支持这些当地异字同指。各处贪婪／贪狼原字均留，不把此处贪婪仅作情绪名词或另一个人，也不据此裁讹或作全书替换。",
+      "minimum_anchors": [
+        "SU-001693-P0051",
+        "SU-001693-P0052",
+        "SU-001693-P0054",
+        "SU-001694-P0001",
+        "SU-001694-P0002",
+        "SU-001694-P0003"
+      ],
+      "subject_correction": "原提议“门徒直接叫”在所引邻文无依据；1693-P0047明确两小女孩，P0050涵涵抓住身影腿拽回。可改“催故事的对话”，不用为了同指短注把P0051未另署名的发话强归新门徒。",
+      "voice_and_action": "1693-P0051是对被拽回身影的直接称呼，P0052/P0054及1694-P0001是旁白以贪婪作人物指称；娃娃为看他并继续提故事条件者，涵涵为拽回身影者，不将两者互换。",
+      "certainty_and_disclosure": "局部同指证据充分；不宣告贪婪均为贪狼或何者讹字。1694回到同人对当年经历的回忆，往事兴奋不改写为眼下已脱困或当下改换人物。",
+      "use_hypothesis": "最小姓名／普通名词边界及近距回指并注，可在这些源字影响文字选择时取用；未证明全书预制净收益，未做TP4消费实测。",
+      "uptake_boundary": "只1693-P0051—P0055与1694-P0001—P0005的异字；充分邻文仅服务同一被拽身影的承接及主体词校准，不扩贪狼人物史，不强并未经读取的七原项，不另提新实质N。"
+    }
+  ],
+  "actual_reading": {
+    "displays": [
+      {
+        "chunk_id": "28f588",
+        "public_output_ordinal": 2600,
+        "timestamp": "2026-10-03T05:04:08.970Z",
+        "range": [
+          "SU-001693-P0043",
+          "SU-001693-P0055"
+        ],
+        "paragraphs": 13,
+        "body_characters": 653,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "a9096d",
+        "public_output_ordinal": 2600,
+        "timestamp": "2026-10-03T05:04:08.970Z",
+        "range": [
+          "SU-001694-P0001",
+          "SU-001694-P0014"
+        ],
+        "paragraphs": 14,
+        "body_characters": 806,
+        "complete_actual_display_matches_registry": true
+      }
+    ],
+    "display_order": "两个独立窗同批返回并按1693→1694列序亲读，公开返回同刻；不声明两调用实际完成时间先后。",
+    "reader": "existing source_read.py, read-only",
+    "execution": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8; cwd .",
+    "cost": {
+      "source_display_calls": 2,
+      "paragraphs": 27,
+      "body_characters": 1459,
+      "required_and_sufficient_local_windows": "1693-P0043—P0055及1694-P0001—P0014",
+      "book_query_calls": 0,
+      "repeat_calls": 0,
+      "truncation_recovery_calls": 0,
+      "reader_failure_calls": 0
+    },
+    "coverage_limit": "不声称全读两源或重核B053整批。"
+  },
+  "quoted_source": [
+    {
+      "anchor": "SU-001693-P0047",
+      "quote": "两个七八岁大小的小女孩"
+    },
+    {
+      "anchor": "SU-001693-P0050",
+      "quote": "那叫做涵涵的小女孩"
+    },
+    {
+      "anchor": "SU-001693-P0051",
+      "quote": "贪狼，你快把刚才的故事将完"
+    },
+    {
+      "anchor": "SU-001693-P0052",
+      "quote": "看着贪婪"
+    },
+    {
+      "anchor": "SU-001693-P0052",
+      "quote": "那叫做娃娃的小女孩"
+    },
+    {
+      "anchor": "SU-001693-P0054",
+      "quote": "贪婪哀嚎一声"
+    },
+    {
+      "anchor": "SU-001694-P0001",
+      "quote": "贪婪眼中露出绝望"
+    },
+    {
+      "anchor": "SU-001694-P0002",
+      "quote": "这一场大战，让贪狼极为兴奋"
+    }
+  ],
+  "self_check": {
+    "kind": "same-task mechanical self-check only; not another independent literary review",
+    "output_chunk": "038977",
+    "identity_real_and_model_verified": true,
+    "actual_displays_match_registry": true,
+    "quotes_checked": 8,
+    "quote_failures": [],
+    "anchors_checked": 12,
+    "anchor_failures": [],
+    "all_checked_anchors": [
+      "SU-001693-P0045",
+      "SU-001693-P0047",
+      "SU-001693-P0050",
+      "SU-001693-P0051",
+      "SU-001693-P0052",
+      "SU-001693-P0054",
+      "SU-001693-P0055",
+      "SU-001694-P0001",
+      "SU-001694-P0002",
+      "SU-001694-P0003",
+      "SU-001694-P0004",
+      "SU-001694-P0005"
+    ],
+    "input_bindings_checked": 15,
+    "input_failures": [],
+    "B053_input_and_B057_blind_old_bytes_unchanged": true,
+    "B057_freeze_before_current_exposure": true,
+    "log_scope": "只抽取本补核两个实际源显示块及本任务身份元数据；复用B057先行冻结证据，不重扫旧批阅读日志。",
+    "mechanical_count_or_registry_not_substitute_for_actual_display": true
+  },
+  "substantive_new_proposals": [],
+  "truly_unresolved": "无实际源缺口或新实质提案；原字讹否/全书统一和人物全史均非本次裁定，根任务仍作实验取舍。",
+  "report": {
+    "path": "./docs/research/translation-preparation/tp3-b053-additions-check.md",
+    "sha256": "541FC4EEA6C5F6FB373A14255295B843CC154B94EC38A762003AF312D9764125"
+  },
+  "safe_stop": "冻结交根后继续安全候B057精确初选输入；不自行读其候选/日志，不改先行或其他锁稿。"
+}

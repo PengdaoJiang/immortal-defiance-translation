@@ -1,0 +1,143 @@
+{
+  "verified_P_payloads": 182,
+  "scope_ids_exactly_once": 2093,
+  "actual_formal_to_final_governed_scopes_changed": [
+    "SU-000899",
+    "SU-000949",
+    "SU-000951",
+    "SU-000961",
+    "SU-000962",
+    "SU-000971",
+    "SU-000974",
+    "SU-000976",
+    "SU-000979",
+    "SU-000981",
+    "SU-000982",
+    "SU-000988",
+    "SU-000997",
+    "SU-000998",
+    "SU-001006",
+    "SU-001008",
+    "SU-001009",
+    "SU-001024",
+    "SU-001029",
+    "SU-001055",
+    "SU-001056",
+    "SU-001061",
+    "SU-001086",
+    "SU-001190",
+    "SU-001198",
+    "SU-001887",
+    "SU-001891"
+  ],
+  "actual_changed_batches": [
+    "M1-V08-03",
+    "M1-V08-07",
+    "M1-V08-08",
+    "M1-V08-09",
+    "M1-V08-10",
+    "M1-V08-11",
+    "M1-V08-12",
+    "M1-V08-13",
+    "M1-V08-16",
+    "M1-V08-18",
+    "M1-V09-06",
+    "M1-V09-07",
+    "M1-V12-09"
+  ],
+  "candidate29_to_final_scope_input_changed_batches": [
+    "M1-V08-13"
+  ],
+  "new_patch_negative_cases": [
+    {
+      "case": "baseline mismatch",
+      "rejected": "Patch ledger targets a different baseline hash"
+    },
+    {
+      "case": "wrong line",
+      "rejected": "PATCH-CONT-20261003-1029-TIEJIAN: line 64747 expected 1 occurrences, got 0"
+    },
+    {
+      "case": "wrong expected",
+      "rejected": "PATCH-CONT-20261003-1029-TIEJIAN: line 64748 expected 1 occurrences, got 0"
+    },
+    {
+      "case": "wrong count",
+      "rejected": "PATCH-CONT-20261003-1029-TIEJIAN: line 64748 expected 2 occurrences, got 1"
+    },
+    {
+      "case": "unknown issue",
+      "rejected": "PATCH-CONT-20261003-1029-TIEJIAN: unknown issue_id 'ISSUE-UNIT-TEST-NONEXISTENT'"
+    }
+  ],
+  "new_unresolvable_issue_routing": [
+    {
+      "scope_id": "SU-000949",
+      "issue_ids": "ISSUE-M1-R1-GM3-M1-THREE-REALMS"
+    },
+    {
+      "scope_id": "SU-000951",
+      "issue_ids": "ISSUE-M1-R1-GM3-M1-THREE-REALMS"
+    },
+    {
+      "scope_id": "SU-001006",
+      "issue_ids": "ISSUE-M1-R1-SIX-Q04"
+    },
+    {
+      "scope_id": "SU-001008",
+      "issue_ids": "ISSUE-M1-R1-SIX-Q05"
+    },
+    {
+      "scope_id": "SU-001056",
+      "issue_ids": "ISSUE-M1-R1-GM3-M1-BROTHERS"
+    },
+    {
+      "scope_id": "SU-001086",
+      "issue_ids": "ISSUE-M1-R1-GM3-M1-BROTHERS"
+    },
+    {
+      "scope_id": "SU-001024",
+      "issue_ids": "ISSUE-CONT-20261003-1024-SHENGZU"
+    }
+  ],
+  "old_chain_assembler_rejected": "M1 assembly failed before ledger write: M1-PT: M1 producer dossier input_manifest_sha256 must equal the current M1 manifest; M1-PT: M1 producer receipt input_sha256 must equal the current M1 manifest; M1-V01-01: M1 producer dossier input_manifest_sha256 must equal the current M1 manifest; M1-V01-01: M1 producer receipt input_sha256 must equal the current M1 manifest; M1-V01-02: M1 producer dossier input_manifest_sha256 must equal the current M1 manifest; M1-V01-02: M1 producer receipt input_sha256 must equal the current M1 manifest; M1-V01-03: M1 producer dossier input_manifest_sha256 must equal the current M1 manifest; M1-V01-03: M1 producer receipt input_sha256 must equal the current M1 manifest; M1-V01-04: M1 producer dossier input_manifest_sha256 must equal the current M1 manifest; M1-V01-04: M1 producer receipt input_sha256 must equal the current M1 manifest; M1-V01-05: M1 producer dossier input_manifest_sha256 must equal the current M1 manifest; M1-V01-05: M1 producer receipt input_sha256 must equal the current M1 manifest",
+  "failure_preserved_old_ledger_bytes": true,
+  "registry_reversal_negative_cases": [
+    "tail reorder",
+    "append column 0",
+    "lifecycle column 0",
+    "append column 1",
+    "lifecycle column 1",
+    "append column 2",
+    "lifecycle column 2",
+    "append column 3",
+    "lifecycle column 3",
+    "append column 4",
+    "lifecycle column 4",
+    "append column 5",
+    "lifecycle column 5",
+    "append column 6",
+    "lifecycle column 6",
+    "append column 7",
+    "lifecycle column 7",
+    "append column 8",
+    "lifecycle column 8",
+    "append column 9",
+    "lifecycle column 9",
+    "append column 10",
+    "lifecycle column 10",
+    "append column 11",
+    "lifecycle column 11",
+    "append column 12",
+    "lifecycle column 12",
+    "extra undeclared append",
+    "historical stale resurrection"
+  ],
+  "registry_exact_reversal_sha256": "6F45242A8EF62D30E163EB40056C0359103D5650511616FD9F3E69E371858CEB",
+  "unit_tests_exit_code": 0,
+  "unit_tests_passed": 27,
+  "unit_test_fixture_identity": "synthetic temporary fixture only, never issued C/A or acceptance",
+  "formal_shared_two_chain_and_frozen29_inputs_rechecked_unchanged": true,
+  "formal_acceptance": false,
+  "final_C_A_artifacts_generated": 0
+}

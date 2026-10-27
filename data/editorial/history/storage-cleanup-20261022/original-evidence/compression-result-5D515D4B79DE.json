@@ -1,0 +1,148 @@
+{
+  "date": "2026-10-22",
+  "status": "bounded-compression-complete-long-paths-preserved",
+  "method": "Native NTFS per-file compression, no directory inheritance. SHA256 and LastWriteTimeUtc compared before and after every changed file; NumberOfLinks=1 and no reparse/sparse files. AllocationSize measured by GetFileInformationByHandleEx; reference allocation rounds original size to known 4096-byte NTFS clusters.",
+  "selected_files": 1870,
+  "inspected_files": 1870,
+  "newly_compressed_in_recovery_pass": 42,
+  "groups": [
+    {
+      "scope": "five-frozen-cli-reading-maps",
+      "files": 5,
+      "compressed_files": 5,
+      "skipped_long_path_files": 0,
+      "logical_bytes": 1345519531,
+      "nominal_uncompressed_allocation": 1345531904,
+      "allocated_before_this_pass": 1345531904,
+      "allocated_after": 338841600
+    },
+    {
+      "scope": "frozen-combination-history",
+      "files": 1221,
+      "compressed_files": 645,
+      "skipped_long_path_files": 576,
+      "logical_bytes": 13595873707,
+      "nominal_uncompressed_allocation": 13598556160,
+      "allocated_before_this_pass": 8401022976,
+      "allocated_after": 8080031744
+    },
+    {
+      "scope": "paused-experiments",
+      "files": 644,
+      "compressed_files": 644,
+      "skipped_long_path_files": 0,
+      "logical_bytes": 5604498847,
+      "nominal_uncompressed_allocation": 5605855232,
+      "allocated_before_this_pass": 3133886464,
+      "allocated_after": 3133886464
+    }
+  ],
+  "failures": [],
+  "earlier_error": "First pass stopped at a 400-character frozen evidence path when compact.exe reported Out of memory; host still had about14GiB free RAM. That file remained uncompressed and its SHA256 matched its existing output lock. No alternative path namespace or compression engine was used; all remaining uncompressed paths >=260 characters were excluded.",
+  "first_pass_verification": "First pass individually checked hashes and timestamps after every successful compression; progress reached at least1200 verified files before the error. The complete per-file first-pass measurement list was not emitted because the process stopped. Savings relative to uncompressed allocation are reported separately from directly measured second-pass changes.",
+  "sha_mismatches": 0,
+  "mtime_changes": 0,
+  "files_deleted": 0,
+  "paths_changed": 0,
+  "directory_inheritance_changed": false,
+  "root_data_and_active_work_modified": false,
+  "notes": "This reduces physical disk allocation, not logical duplicate count. Original experiment timing observations remain unchanged; future timings would need the changed storage condition noted.",
+  "largest_examples": [
+    {
+      "path": "build/cli-construction/m3-0080-wanglin-reading-sol-20261015/job-01/0080/lossless-view-map.json",
+      "group": "five-frozen-cli-reading-maps",
+      "bytes": 561536750,
+      "nominal_uncompressed_allocation": 561537024,
+      "allocated_before_this_pass": 561537024,
+      "allocated_after": 140288000,
+      "initially_compressed": false,
+      "compressed": true,
+      "newly_compressed": true,
+      "long_path_skipped": false
+    },
+    {
+      "path": "build/cli-construction/m3-five-next-packages-reading-sol-20261015/job-01/SPECIES/lossless-view-map.json",
+      "group": "five-frozen-cli-reading-maps",
+      "bytes": 338461525,
+      "nominal_uncompressed_allocation": 338464768,
+      "allocated_before_this_pass": 338464768,
+      "allocated_after": 99291136,
+      "initially_compressed": false,
+      "compressed": true,
+      "newly_compressed": true,
+      "long_path_skipped": false
+    },
+    {
+      "path": "build/cli-construction/m3-delivery-a-remainder-sol-20261013/job-01/views/WANGLIN-bodymaps.json",
+      "group": "five-frozen-cli-reading-maps",
+      "bytes": 199010111,
+      "nominal_uncompressed_allocation": 199012352,
+      "allocated_before_this_pass": 199012352,
+      "allocated_after": 37470208,
+      "initially_compressed": false,
+      "compressed": true,
+      "newly_compressed": true,
+      "long_path_skipped": false
+    },
+    {
+      "path": "build/cli-construction/m3-places-reading-titles-format-sol-20261015/job-01/PLACES/lossless-view-map.json",
+      "group": "five-frozen-cli-reading-maps",
+      "bytes": 128475711,
+      "nominal_uncompressed_allocation": 128479232,
+      "allocated_before_this_pass": 128479232,
+      "allocated_after": 33501184,
+      "initially_compressed": false,
+      "compressed": true,
+      "newly_compressed": true,
+      "long_path_skipped": false
+    },
+    {
+      "path": "build/cli-construction/m3-next-reading-format-two-scopes-sol-20261013/job-01/FORMATIONS/lossless-view-map.json",
+      "group": "five-frozen-cli-reading-maps",
+      "bytes": 118035434,
+      "nominal_uncompressed_allocation": 118038528,
+      "allocated_before_this_pass": 118038528,
+      "allocated_after": 28291072,
+      "initially_compressed": false,
+      "compressed": true,
+      "newly_compressed": true,
+      "long_path_skipped": false
+    },
+    {
+      "path": "build/editorial-portability-check-ynzox82l/build/editorial-effective-version-flat-v2/versions/DEB38BB34A2C41C0C475212233524DD631A2ABA78773A3729349D56D75F7C626/files/000001.blob",
+      "group": "paused-experiments",
+      "bytes": 80836323,
+      "nominal_uncompressed_allocation": 80838656,
+      "allocated_before_this_pass": 36048896,
+      "allocated_after": 36048896,
+      "initially_compressed": true,
+      "compressed": true,
+      "newly_compressed": false,
+      "long_path_skipped": false
+    },
+    {
+      "path": "build/editorial-portability-check-ynzox82l/build/editorial-self-contained-v1/versions/7EF0E100D600902E782C13E849E7ACB06DBEFFB44A671A87EAA6480E98264615/files/000404.blob",
+      "group": "paused-experiments",
+      "bytes": 80836323,
+      "nominal_uncompressed_allocation": 80838656,
+      "allocated_before_this_pass": 36048896,
+      "allocated_after": 36048896,
+      "initially_compressed": true,
+      "compressed": true,
+      "newly_compressed": false,
+      "long_path_skipped": false
+    }
+  ],
+  "volume_free_bytes": 447203422208,
+  "totals": {
+    "logical_bytes": 20545892085,
+    "reference_uncompressed_allocation": 20549943296,
+    "allocated_after": 11552759808,
+    "compressed_files": 1294,
+    "skipped_files": 576,
+    "storage_reduction_relative_to_uncompressed": 8997183488,
+    "volume_free_bytes_before": 438317129728,
+    "volume_free_bytes_net_change": 8886292480,
+    "volume_caveat": "Other live activity including M5 also changes disk use. The volume-wide delta is not solely a cleanup measurement. File allocation savings are reported against the known NTFS uncompressed allocation reference."
+  }
+}

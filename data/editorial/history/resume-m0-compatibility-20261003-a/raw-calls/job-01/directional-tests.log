@@ -1,0 +1,214 @@
+test_baseline_or_actual_topology_change_fails (test_m0_compatibility.M0CompatibilityTests.test_baseline_or_actual_topology_change_fails) ... ok
+test_build_accepts_only_m0_while_strict_termbase_and_gate_fail (test_m0_compatibility.M0CompatibilityTests.test_build_accepts_only_m0_while_strict_termbase_and_gate_fail) ... ok
+test_build_fingerprint_tracks_all_consumed_compatibility_evidence (test_m0_compatibility.M0CompatibilityTests.test_build_fingerprint_tracks_all_consumed_compatibility_evidence) ... ok
+test_changed_source_still_cannot_consume_old_full_recovery_boundary (test_m0_compatibility.M0CompatibilityTests.test_changed_source_still_cannot_consume_old_full_recovery_boundary) ... ERROR
+test_composite_preserves_every_historical_field (test_m0_compatibility.M0CompatibilityTests.test_composite_preserves_every_historical_field) ... ERROR
+test_every_original_m0_column_remains_bound (test_m0_compatibility.M0CompatibilityTests.test_every_original_m0_column_remains_bound) ... ok
+test_exact_historical_inheritance_and_explicit_current_binding (test_m0_compatibility.M0CompatibilityTests.test_exact_historical_inheritance_and_explicit_current_binding) ... ok
+test_future_schema_route_basis_or_authorization_changes_fail (test_m0_compatibility.M0CompatibilityTests.test_future_schema_route_basis_or_authorization_changes_fail) ... 
+  test_future_schema_route_basis_or_authorization_changes_fail (test_m0_compatibility.M0CompatibilityTests.test_future_schema_route_basis_or_authorization_changes_fail) (path='data/governance/schema.md') ... ERROR
+  test_future_schema_route_basis_or_authorization_changes_fail (test_m0_compatibility.M0CompatibilityTests.test_future_schema_route_basis_or_authorization_changes_fail) (path='docs/workflow/route-revision-20260919.md') ... ERROR
+  test_future_schema_route_basis_or_authorization_changes_fail (test_m0_compatibility.M0CompatibilityTests.test_future_schema_route_basis_or_authorization_changes_fail) (path='docs/workflow/m0-operational-compatibility-20261003.md') ... ERROR
+  test_future_schema_route_basis_or_authorization_changes_fail (test_m0_compatibility.M0CompatibilityTests.test_future_schema_route_basis_or_authorization_changes_fail) (path='AGENTS.md') ... ERROR
+test_immutable_incident_continuation_successor_and_dossier_locks (test_m0_compatibility.M0CompatibilityTests.test_immutable_incident_continuation_successor_and_dossier_locks) ... ok
+test_invalid_registry_nonindependence_and_extra_accepted_chain_fail (test_m0_compatibility.M0CompatibilityTests.test_invalid_registry_nonindependence_and_extra_accepted_chain_fail) ... ok
+test_legacy_no_drift_dispatch_does_not_use_new_compatibility (test_m0_compatibility.M0CompatibilityTests.test_legacy_no_drift_dispatch_does_not_use_new_compatibility) ... ok
+test_legacy_three_three_boundary_is_not_extended (test_m0_compatibility.M0CompatibilityTests.test_legacy_three_three_boundary_is_not_extended) ... 
+  test_legacy_three_three_boundary_is_not_extended (test_m0_compatibility.M0CompatibilityTests.test_legacy_three_three_boundary_is_not_extended) (field='lifecycle_changes') ... FAIL
+test_m1_wording_and_derived_statistics_do_not_change_m0 (test_m0_compatibility.M0CompatibilityTests.test_m1_wording_and_derived_statistics_do_not_change_m0) ... ERROR
+test_missing_wrong_path_or_changed_candidate_is_rejected (test_m0_compatibility.M0CompatibilityTests.test_missing_wrong_path_or_changed_candidate_is_rejected) ... ERROR
+test_ordinary_current_subject_resolution_stays_ordinary (test_m0_compatibility.M0CompatibilityTests.test_ordinary_current_subject_resolution_stays_ordinary) ... ok
+test_project_language_expected_topology_or_use_scope_change_fails (test_m0_compatibility.M0CompatibilityTests.test_project_language_expected_topology_or_use_scope_change_fails) ... ok
+test_source_policy_governance_and_milestone_principles_fail (test_m0_compatibility.M0CompatibilityTests.test_source_policy_governance_and_milestone_principles_fail) ... ok
+test_stable_volume_contract_change_fails (test_m0_compatibility.M0CompatibilityTests.test_stable_volume_contract_change_fails) ... ok
+
+======================================================================
+ERROR: test_changed_source_still_cannot_consume_old_full_recovery_boundary (test_m0_compatibility.M0CompatibilityTests.test_changed_source_still_cannot_consume_old_full_recovery_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 194, in test_changed_source_still_cannot_consume_old_full_recovery_boundary
+    p._resolve_m2_repair_prestate(report, critical, corpus=corpus,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        accidental_prewrite_recovery_manifest=p.M2_RECOVERY_ROUTE_SUCCESSOR_PATH)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\final\scripts\novel_pipeline.py", line 13851, in _resolve_m2_repair_prestate
+    incident, continuation = _validate_m2_accidental_prewrite_continuation(
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        accidental_prewrite_recovery_manifest,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        locks=locks,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\final\scripts\novel_pipeline.py", line 13447, in _validate_m2_accidental_prewrite_continuation
+    manifest = composite_authority(sys.modules[__name__], resolved_path, receipts, gate)
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\final\scripts\m2_recovery_successor.py", line 201, in composite_authority
+    m0_operational_compatibility(p, None, receipts)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "[local-profile]\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "[local-profile]\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "[local-profile]\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 192, in <lambda>
+    side_effect=lambda pipeline, audit, receipts: self.compatibility(pipeline, self.audit, receipts)):
+                                                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: m0_operational_compatibility() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_composite_preserves_every_historical_field (test_m0_compatibility.M0CompatibilityTests.test_composite_preserves_every_historical_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 159, in test_composite_preserves_every_historical_field
+    result = recovery.composite_authority(p, p.M2_RECOVERY_ROUTE_SUCCESSOR_PATH, self.receipts, self.gate)
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\final\scripts\m2_recovery_successor.py", line 201, in composite_authority
+    m0_operational_compatibility(p, None, receipts)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "[local-profile]\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "[local-profile]\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "[local-profile]\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 158, in <lambda>
+    side_effect=lambda pipeline, audit, receipts: self.compatibility(pipeline, self.audit, receipts)):
+                                                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: m0_operational_compatibility() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_future_schema_route_basis_or_authorization_changes_fail (test_m0_compatibility.M0CompatibilityTests.test_future_schema_route_basis_or_authorization_changes_fail) (path='data/governance/schema.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 75, in test_future_schema_route_basis_or_authorization_changes_fail
+    self.binding()
+    ~~~~~~~~~~~~^^
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 25, in binding
+    return self.compatibility(p, self.audit if audit is None else audit,
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              self.receipts if receipts is None else receipts)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: m0_operational_compatibility() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_future_schema_route_basis_or_authorization_changes_fail (test_m0_compatibility.M0CompatibilityTests.test_future_schema_route_basis_or_authorization_changes_fail) (path='docs/workflow/route-revision-20260919.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 75, in test_future_schema_route_basis_or_authorization_changes_fail
+    self.binding()
+    ~~~~~~~~~~~~^^
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 25, in binding
+    return self.compatibility(p, self.audit if audit is None else audit,
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              self.receipts if receipts is None else receipts)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: m0_operational_compatibility() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_future_schema_route_basis_or_authorization_changes_fail (test_m0_compatibility.M0CompatibilityTests.test_future_schema_route_basis_or_authorization_changes_fail) (path='docs/workflow/m0-operational-compatibility-20261003.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 75, in test_future_schema_route_basis_or_authorization_changes_fail
+    self.binding()
+    ~~~~~~~~~~~~^^
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 25, in binding
+    return self.compatibility(p, self.audit if audit is None else audit,
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              self.receipts if receipts is None else receipts)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: m0_operational_compatibility() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_future_schema_route_basis_or_authorization_changes_fail (test_m0_compatibility.M0CompatibilityTests.test_future_schema_route_basis_or_authorization_changes_fail) (path='AGENTS.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 75, in test_future_schema_route_basis_or_authorization_changes_fail
+    self.binding()
+    ~~~~~~~~~~~~^^
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 25, in binding
+    return self.compatibility(p, self.audit if audit is None else audit,
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              self.receipts if receipts is None else receipts)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: m0_operational_compatibility() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_m1_wording_and_derived_statistics_do_not_change_m0 (test_m0_compatibility.M0CompatibilityTests.test_m1_wording_and_derived_statistics_do_not_change_m0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 126, in test_m1_wording_and_derived_statistics_do_not_change_m0
+    self.assertTrue(self.binding(audit=audit)['valid'])
+                    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 25, in binding
+    return self.compatibility(p, self.audit if audit is None else audit,
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              self.receipts if receipts is None else receipts)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: m0_operational_compatibility() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_missing_wrong_path_or_changed_candidate_is_rejected (test_m0_compatibility.M0CompatibilityTests.test_missing_wrong_path_or_changed_candidate_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 58, in test_missing_wrong_path_or_changed_candidate_is_rejected
+    self.binding()
+    ~~~~~~~~~~~~^^
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 25, in binding
+    return self.compatibility(p, self.audit if audit is None else audit,
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              self.receipts if receipts is None else receipts)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: m0_operational_compatibility() takes 3 positional arguments but 4 were given
+
+======================================================================
+FAIL: test_legacy_three_three_boundary_is_not_extended (test_m0_compatibility.M0CompatibilityTests.test_legacy_three_three_boundary_is_not_extended) (field='lifecycle_changes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\cli-construction\resume-m0-compatibility-20261003-a\job-01\test_m0_compatibility.py", line 172, in test_legacy_three_three_boundary_is_not_extended
+    with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'exactly three'):
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 18 tests in 22.730s
+
+FAILED (failures=1, errors=8)
+test_append_identity_or_order_change_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_append_identity_or_order_change_rejected) ... ok
+test_exact_prior_registry_bytes_reconstructed (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_exact_prior_registry_bytes_reconstructed) ... ok
+test_invalid_receipts_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_invalid_receipts_rejected) ... ok
+test_lifecycle_cannot_alter_provenance (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_lifecycle_cannot_alter_provenance) ... ok
+test_lifecycle_value_mismatch_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_lifecycle_value_mismatch_rejected) ... ok
+test_m0_evidence_and_snapshot_remain_bound (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_m0_evidence_and_snapshot_remain_bound) ... ok
+test_manifest_digest_drift_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_manifest_digest_drift_rejected) ... ok
+test_missing_lifecycle_or_append_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_missing_lifecycle_or_append_rejected) ... ok
+test_nonindependent_or_wrong_status_chain_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_nonindependent_or_wrong_status_chain_rejected) ... ok
+test_only_governance_prestate_is_composed (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_only_governance_prestate_is_composed) ... ok
+test_prior_digest_drift_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_prior_digest_drift_rejected) ... ok
+test_second_active_drift_still_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_second_active_drift_still_rejected) ... ok
+test_silent_m1_relock_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_silent_m1_relock_rejected) ... ok
+test_undeclared_historical_registry_change_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_undeclared_historical_registry_change_rejected) ... ok
+test_unrecorded_path_rejected (tests.test_m2_recovery_successor.M2RecoverySuccessorTests.test_unrecorded_path_rejected) ... ok
+test_every_stable_coverage_field_remains_locked (tests.test_gate_projections.VolumePlanGateProjectionTests.test_every_stable_coverage_field_remains_locked) ... ok
+test_legacy_byte_lock_is_not_silently_reinterpreted (tests.test_gate_projections.VolumePlanGateProjectionTests.test_legacy_byte_lock_is_not_silently_reinterpreted) ... ok
+test_ordinary_policy_files_still_use_byte_locks (tests.test_gate_projections.VolumePlanGateProjectionTests.test_ordinary_policy_files_still_use_byte_locks) ... ok
+test_projection_does_not_hide_schema_changes (tests.test_gate_projections.VolumePlanGateProjectionTests.test_projection_does_not_hide_schema_changes) ... ok
+test_statistics_refresh_preserves_contract_lock (tests.test_gate_projections.VolumePlanGateProjectionTests.test_statistics_refresh_preserves_contract_lock) ... ok
+test_unknown_projection_wrong_path_and_wrong_group_are_rejected (tests.test_gate_projections.VolumePlanGateProjectionTests.test_unknown_projection_wrong_path_and_wrong_group_are_rejected) ... ok
+test_workload_totals_are_still_checked_against_the_corpus (tests.test_gate_projections.VolumePlanGateProjectionTests.test_workload_totals_are_still_checked_against_the_corpus) ... ok
+test_m0_subject_ignores_m1_writing_level_changes (tests.test_milestones.MilestoneTests.test_m0_subject_ignores_m1_writing_level_changes) ... ok
+test_m0_subject_drifts_for_baseline_topology_and_contract_changes (tests.test_milestones.MilestoneTests.test_m0_subject_drifts_for_baseline_topology_and_contract_changes) ... ok
+test_m0_ordered_topology_signature_ignores_wording_only (tests.test_milestones.MilestoneTests.test_m0_ordered_topology_signature_ignores_wording_only) ... ok
+test_canonical_task_id_accepts_paths_and_lowercase_runtime_uuids (tests.test_codex_governance.CodexGovernanceTests.test_canonical_task_id_accepts_paths_and_lowercase_runtime_uuids) ... ok
+test_canonical_task_id_rejects_malformed_case_and_whitespace (tests.test_codex_governance.CodexGovernanceTests.test_canonical_task_id_rejects_malformed_case_and_whitespace) ... ok
+test_uuid_and_mixed_identity_chains_keep_existing_hash_contract (tests.test_codex_governance.CodexGovernanceTests.test_uuid_and_mixed_identity_chains_keep_existing_hash_contract) ... ok
+test_duplicate_uuid_cannot_fill_any_two_chain_roles (tests.test_codex_governance.CodexGovernanceTests.test_duplicate_uuid_cannot_fill_any_two_chain_roles) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 15.646s
+
+OK

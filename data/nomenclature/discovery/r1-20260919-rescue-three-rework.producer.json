@@ -1,0 +1,1094 @@
+{
+  "schema_version": 1,
+  "dossier_type": "r1-bounded-three-item-n1-rework-proposal",
+  "producer_task_id": "/root/r1_v06_rework_producer",
+  "role": "producer",
+  "context_policy": "full-context",
+  "created_at": "2026-09-19",
+  "status": "proposed",
+  "context_statement": "同一真实任务已有V06、退出及五项返工、homecoming反审历史；本轮接任这三条的新producer，先读root锁定counter，再亲读旧记录与中文。不是本稿counter，不自审自批，不改署旧产物。",
+  "scope": {
+    "item_ids": [
+      "NOM-000794",
+      "NOM-000795",
+      "NOM-000796"
+    ],
+    "retained_batch_ids": [
+      "M2-N1-0040"
+    ],
+    "unchanged": "批内其他项目及N0范围均未重署或宣布完成；不改首见／类别／owner，不新增稳定NOM或FORM，不推进英文阶段。",
+    "writes": [
+      "data/nomenclature/discovery/r1-20260919-rescue-three-rework.producer.json",
+      "data/nomenclature/discovery/r1-20260919-rescue-three-rework.producer.md"
+    ]
+  },
+  "hash_contract": {
+    "canonical": "UTF-8 JSON; ensure_ascii=False, sort_keys=True, separators=(',',':'); SHA-256 uppercase",
+    "file": "raw bytes, including original newline conventions",
+    "input": "H(input_manifest)",
+    "payload": "H(payload)",
+    "read_set": "H(sorted array of {paragraph_id,critical_sha256} reconstructed from actual_reading.read_ranges)",
+    "not_formal_subject": "本稿原／新记录锁用于候选精确替换，不冒充最终M2 item_subject或批准收据；正式装配须据最终受治理投影重算subject并另走三任务链。"
+  },
+  "input_manifest": {
+    "file_locks": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 4198,
+        "sha256": "1C8D9751F271246599209BAAAA296D7B91587C703DC548882500949A85947DA4"
+      },
+      {
+        "path": "docs/editorial/codex-governance.md",
+        "bytes": 8907,
+        "sha256": "6C95D5EFD5368E1D7A50548F227FA3E40F84B26B9975CACFACD7565CB44D9242"
+      },
+      {
+        "path": "data/nomenclature/schema.md",
+        "bytes": 21960,
+        "sha256": "3986359D71B47A58E52297E5F009717E61EA768500C394F596AB7B24280C0AC6"
+      },
+      {
+        "path": "data/nomenclature/discovery/r1-20260919-rescue-three.counter-review.md",
+        "bytes": 7504,
+        "sha256": "2EFEE80D4B0296C4A938E6CA1FAC086994F967AED5BAADC52A59D4A75CB4891B"
+      },
+      {
+        "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+        "bytes": 3891292,
+        "sha256": "E64BF1F2423844B1D038F3DC4167D4D2675EEDB7DC5A0E44C4478BA118DF1E98"
+      },
+      {
+        "path": "data/nomenclature/batches/M2-N1-0040.m2-repair-20260828.producer.json",
+        "bytes": 31308,
+        "sha256": "12F511957D2D6D470E0A079AB6EED0EC01A1F766F9DEF7F3D8D674E2EFFDDAAA"
+      },
+      {
+        "path": "仙逆.txt",
+        "bytes": 20375366,
+        "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+      },
+      {
+        "path": "data/editorial/patches.json",
+        "bytes": 142020,
+        "sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+      },
+      {
+        "path": "build/zh-critical.txt",
+        "bytes": 20375175,
+        "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+      },
+      {
+        "path": "build/manifests/paragraphs.jsonl",
+        "bytes": 80834594,
+        "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+      },
+      {
+        "path": "build/manifests/source-units.jsonl",
+        "bytes": 1370066,
+        "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+      },
+      {
+        "path": "data/nomenclature/items.tsv",
+        "bytes": 1705292,
+        "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F"
+      },
+      {
+        "path": "data/nomenclature/forms.tsv",
+        "bytes": 61453,
+        "sha256": "F3B0E4C186266D3DD126D66B13389C687141492FA9C7358EFB5DEACB00BB75EC"
+      },
+      {
+        "path": "data/nomenclature/chinese-origins.tsv",
+        "bytes": 2646755,
+        "sha256": "1C91EB38DD0B87D1913ADAC2D7B5EE3579BF0D680CCC1EF7390D361C188676A2"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "bytes": 126633,
+        "sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A"
+      },
+      {
+        "path": "data/research/sources.tsv",
+        "bytes": 39929,
+        "sha256": "E546C05DE99EA08F48C4BF4BAA974474D565754E0E9A4E2A577AF5DCAB41CE66"
+      }
+    ],
+    "old_ledger_records": [
+      {
+        "item_id": "NOM-000794",
+        "line_number": 783,
+        "canonical_sha256": "2550E87A097C53DE3FE9A3599931A710BBC5AA7FB6EA539C78FB7C188B39EFDF",
+        "line_bytes_including_eol": 1165,
+        "line_sha256_including_eol": "03803005B7F665975330547FFE592480FDF49EF03A98CA87DFE0235F1212F93E"
+      },
+      {
+        "item_id": "NOM-000795",
+        "line_number": 784,
+        "canonical_sha256": "239E189F6332769209003D17D36ACB483F651388B616480D4DCEBBB72C447D57",
+        "line_bytes_including_eol": 1340,
+        "line_sha256_including_eol": "11DE62C34A93D30C0AE63BE0914D4842DF3198B1D97ACB4FD623E146CCCF14C0"
+      },
+      {
+        "item_id": "NOM-000796",
+        "line_number": 785,
+        "canonical_sha256": "78BCE8DFA9EF73EF4F91878DA3BEA400DB3BD26D3EC8F3FD2FC03CE574D794A4",
+        "line_bytes_including_eol": 1346,
+        "line_sha256_including_eol": "751102D4D03F6C1AA6BA0E29E4A1C77D54C9B9D1DA2780BA8FCF6233DF61C076"
+      }
+    ],
+    "old_package_item_subjects": [
+      {
+        "item_id": "NOM-000794",
+        "item_subject_sha256": "35427627F8650723837C23AF7F1FB4F199CC02A60C83CA708AED750691F8E2DD"
+      },
+      {
+        "item_id": "NOM-000795",
+        "item_subject_sha256": "B0FF2090C81D8E5BAE81218C6EF31BBA99EAD610B13CA22EE8B61A051D295391"
+      },
+      {
+        "item_id": "NOM-000796",
+        "item_subject_sha256": "9236CEBDDC8656D2CDBB719AB3EC38A5A42F5A6BCB95EE40C945305DAD167E95"
+      }
+    ],
+    "related_row_locks": {
+      "data/nomenclature/items.tsv": [
+        {
+          "record_id": "NOM-000794",
+          "row_sha256": "74025EAF8CDFD89D99A5575A995AAF769A8C57CFB6BEE5FE03082DFFB305B675"
+        },
+        {
+          "record_id": "NOM-000795",
+          "row_sha256": "3EC7C05C046B1D6F8C5906F34AB794C3E56200478AD19ADFD0B10ADF9138F790"
+        },
+        {
+          "record_id": "NOM-000796",
+          "row_sha256": "C0E02189E693C832161E0594E9A8138A9BE399DE88EB3A1CCC9D4AC8863AE234"
+        }
+      ],
+      "data/nomenclature/chinese-origins.tsv": [
+        {
+          "record_id": "ZHOR-003192",
+          "row_sha256": "720712D6060E74FEC1C0622241F1B9BCF556ECF827E45503F43D2FFCC8E7A106"
+        },
+        {
+          "record_id": "ZHOR-003193",
+          "row_sha256": "887AD8DBD198B81897267AB351A68F1A3F6B2485CD57281273DC3F22A2E24949"
+        },
+        {
+          "record_id": "ZHOR-003194",
+          "row_sha256": "F4F3F691A3DBBC2BE7D126082EBC16F946F784BDECEEE522D7287A129253CF72"
+        }
+      ],
+      "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv": [
+        {
+          "record_id": "FORM-000348",
+          "row_sha256": "1FDCBBE23339EA606AC6FCDF818BA8165DCB6C06DF35DAC537F2A7E99D5C173D"
+        },
+        {
+          "record_id": "FORM-000349",
+          "row_sha256": "B26D0540241AC7DF6197CEB24A8A364EE33493D8BC6664FE0D9C23869F1BF9A6"
+        },
+        {
+          "record_id": "FORM-000350",
+          "row_sha256": "3659676E0D087A5BF5BB8F73CF7419F58848770DA658F85330C02BA6DA722637"
+        }
+      ]
+    },
+    "source_registry_record": {
+      "source_id": "SRC-LOCAL-CRITICAL",
+      "tier": "project-authority",
+      "language": "zh",
+      "source_kind": "local-corpus",
+      "authority_level": "project-only",
+      "title": "仙逆中文修订层",
+      "publisher_or_owner": "本项目",
+      "locator": "build/zh-critical.txt",
+      "accessed_at": "2026-08-10",
+      "allowed_use": "M2名物边界、本书义、首见与全书分布证据",
+      "notes": "由不可变底本与受控补丁确定性生成；每项须另列稳定scope/paragraph锚，生成文件本身不是外部源流证据。"
+    }
+  },
+  "input_manifest_sha256": "6521BECA32EAB74DA8B5BB1060433CD02D703BEC9F46608DAD95392554F846E3",
+  "actual_reading": {
+    "source_id": "SRC-LOCAL-CRITICAL",
+    "accessed_at": "2026-09-19",
+    "unique_paragraph_count": 384,
+    "read_ranges": [
+      {
+        "source_unit_id": "SU-000865",
+        "first_ordinal": 30,
+        "last_ordinal": 67
+      },
+      {
+        "source_unit_id": "SU-000866",
+        "first_ordinal": 59,
+        "last_ordinal": 59
+      },
+      {
+        "source_unit_id": "SU-000867",
+        "first_ordinal": 1,
+        "last_ordinal": 52
+      },
+      {
+        "source_unit_id": "SU-000870",
+        "first_ordinal": 1,
+        "last_ordinal": 62
+      },
+      {
+        "source_unit_id": "SU-000871",
+        "first_ordinal": 1,
+        "last_ordinal": 39
+      },
+      {
+        "source_unit_id": "SU-000872",
+        "first_ordinal": 16,
+        "last_ordinal": 34
+      },
+      {
+        "source_unit_id": "SU-000873",
+        "first_ordinal": 15,
+        "last_ordinal": 18
+      },
+      {
+        "source_unit_id": "SU-000874",
+        "first_ordinal": 41,
+        "last_ordinal": 41
+      },
+      {
+        "source_unit_id": "SU-000874",
+        "first_ordinal": 45,
+        "last_ordinal": 45
+      },
+      {
+        "source_unit_id": "SU-000877",
+        "first_ordinal": 36,
+        "last_ordinal": 36
+      },
+      {
+        "source_unit_id": "SU-000886",
+        "first_ordinal": 49,
+        "last_ordinal": 49
+      },
+      {
+        "source_unit_id": "SU-000889",
+        "first_ordinal": 40,
+        "last_ordinal": 40
+      },
+      {
+        "source_unit_id": "SU-000893",
+        "first_ordinal": 15,
+        "last_ordinal": 15
+      },
+      {
+        "source_unit_id": "SU-000893",
+        "first_ordinal": 22,
+        "last_ordinal": 22
+      },
+      {
+        "source_unit_id": "SU-000893",
+        "first_ordinal": 54,
+        "last_ordinal": 54
+      },
+      {
+        "source_unit_id": "SU-000894",
+        "first_ordinal": 51,
+        "last_ordinal": 51
+      },
+      {
+        "source_unit_id": "SU-000895",
+        "first_ordinal": 5,
+        "last_ordinal": 5
+      },
+      {
+        "source_unit_id": "SU-000898",
+        "first_ordinal": 5,
+        "last_ordinal": 5
+      },
+      {
+        "source_unit_id": "SU-000898",
+        "first_ordinal": 41,
+        "last_ordinal": 41
+      },
+      {
+        "source_unit_id": "SU-000904",
+        "first_ordinal": 30,
+        "last_ordinal": 30
+      },
+      {
+        "source_unit_id": "SU-000906",
+        "first_ordinal": 19,
+        "last_ordinal": 19
+      },
+      {
+        "source_unit_id": "SU-000907",
+        "first_ordinal": 26,
+        "last_ordinal": 26
+      },
+      {
+        "source_unit_id": "SU-000932",
+        "first_ordinal": 25,
+        "last_ordinal": 25
+      },
+      {
+        "source_unit_id": "SU-000935",
+        "first_ordinal": 29,
+        "last_ordinal": 29
+      },
+      {
+        "source_unit_id": "SU-000936",
+        "first_ordinal": 26,
+        "last_ordinal": 26
+      },
+      {
+        "source_unit_id": "SU-000944",
+        "first_ordinal": 78,
+        "last_ordinal": 78
+      },
+      {
+        "source_unit_id": "SU-000979",
+        "first_ordinal": 15,
+        "last_ordinal": 15
+      },
+      {
+        "source_unit_id": "SU-001071",
+        "first_ordinal": 41,
+        "last_ordinal": 41
+      },
+      {
+        "source_unit_id": "SU-001079",
+        "first_ordinal": 24,
+        "last_ordinal": 24
+      },
+      {
+        "source_unit_id": "SU-001080",
+        "first_ordinal": 1,
+        "last_ordinal": 12
+      },
+      {
+        "source_unit_id": "SU-001081",
+        "first_ordinal": 6,
+        "last_ordinal": 6
+      },
+      {
+        "source_unit_id": "SU-001097",
+        "first_ordinal": 33,
+        "last_ordinal": 40
+      },
+      {
+        "source_unit_id": "SU-001131",
+        "first_ordinal": 17,
+        "last_ordinal": 25
+      },
+      {
+        "source_unit_id": "SU-001277",
+        "first_ordinal": 1,
+        "last_ordinal": 16
+      },
+      {
+        "source_unit_id": "SU-001469",
+        "first_ordinal": 15,
+        "last_ordinal": 23
+      },
+      {
+        "source_unit_id": "SU-001471",
+        "first_ordinal": 46,
+        "last_ordinal": 55
+      },
+      {
+        "source_unit_id": "SU-001473",
+        "first_ordinal": 1,
+        "last_ordinal": 20
+      },
+      {
+        "source_unit_id": "SU-001476",
+        "first_ordinal": 1,
+        "last_ordinal": 62
+      }
+    ],
+    "ordered_read_set_sha256": "5DBBCC64D0B86E509DA3106146D394A5E93DA3C65F38F9D690872CCF9AC9568C",
+    "statement": "本轮逐段实际显示并阅读上述范围及字面命中；合计去重384段（含866-P0059取消奖励的异义控制）。SU号是稳定单元号，不冒充印本章号。此前homecoming任务虽已读过871—873全单元，本轮这里只将重新对照的指定段计入，不把读取整个JSONL的程序动作充作通读全书。",
+    "literal_searches": [
+      {
+        "query": "正品雷仙",
+        "matched_paragraphs": 31,
+        "paragraph_ids": [
+          "SU-000865-P0039",
+          "SU-000865-P0041",
+          "SU-000865-P0048",
+          "SU-000874-P0041",
+          "SU-000874-P0045",
+          "SU-000877-P0036",
+          "SU-000886-P0049",
+          "SU-000889-P0040",
+          "SU-000893-P0015",
+          "SU-000893-P0022",
+          "SU-000893-P0054",
+          "SU-000894-P0051",
+          "SU-000895-P0005",
+          "SU-000898-P0005",
+          "SU-000898-P0041",
+          "SU-000904-P0030",
+          "SU-000906-P0019",
+          "SU-000907-P0026",
+          "SU-000932-P0025",
+          "SU-000935-P0029",
+          "SU-000936-P0026",
+          "SU-000944-P0078",
+          "SU-000979-P0015",
+          "SU-001071-P0041",
+          "SU-001079-P0024",
+          "SU-001080-P0006",
+          "SU-001080-P0007",
+          "SU-001081-P0006",
+          "SU-001097-P0037",
+          "SU-001097-P0038",
+          "SU-001131-P0022"
+        ],
+        "all_hits_read": true
+      },
+      {
+        "query": "接神术",
+        "matched_paragraphs": 1,
+        "paragraph_ids": [
+          "SU-000867-P0005"
+        ],
+        "all_hits_read": true
+      },
+      {
+        "query": "七夕",
+        "matched_paragraphs": 19,
+        "paragraph_ids": [
+          "SU-000867-P0038",
+          "SU-000867-P0039",
+          "SU-000870-P0005",
+          "SU-000870-P0037",
+          "SU-000870-P0052",
+          "SU-000870-P0054",
+          "SU-000870-P0056",
+          "SU-000871-P0002",
+          "SU-000871-P0008",
+          "SU-000871-P0029",
+          "SU-000873-P0015",
+          "SU-001277-P0011",
+          "SU-001469-P0019",
+          "SU-001471-P0050",
+          "SU-001473-P0009",
+          "SU-001473-P0010",
+          "SU-001476-P0010",
+          "SU-001476-P0011",
+          "SU-001476-P0012"
+        ],
+        "all_hits_read": true
+      }
+    ],
+    "canonical_first_attestations": [
+      {
+        "item_id": "NOM-000794",
+        "zh_form": "正品雷仙",
+        "context_anchor": "SU-000865-P0039",
+        "changed": false
+      },
+      {
+        "item_id": "NOM-000795",
+        "zh_form": "接神术",
+        "context_anchor": "SU-000867-P0005",
+        "changed": false
+      },
+      {
+        "item_id": "NOM-000796",
+        "zh_form": "七夕术",
+        "context_anchor": "SU-000867-P0038",
+        "changed": false
+      }
+    ],
+    "negative_controls": "全书革除／取消与雷仙同段检索只得到已核1080-P0007、1097-P0038资格说，以及866-P0059取消奖励的异义命中；后者不作取消仙号。七夕19个命中都属本术线，未见同字节日或另一术。接神术仅1明名，不把不具名施法猜作复现。"
+  },
+  "evidence_anchors": [
+    {
+      "paragraph_id": "SU-000865-P0036",
+      "critical_sha256": "ACA2DCA0E5B5CF6F4969F728FA6AB8E5CB408188B5A7D2CBD287FAFBFB5A7152"
+    },
+    {
+      "paragraph_id": "SU-000865-P0039",
+      "critical_sha256": "D4129D7ED1E1C1C070247A096AE5D0FE9C740F4FEB666763169FC99BE6FF6361"
+    },
+    {
+      "paragraph_id": "SU-000865-P0041",
+      "critical_sha256": "820ED1C862DA0F8D79023F27FBF813B88791029438AF5A2D273CFE12C78FCCDB"
+    },
+    {
+      "paragraph_id": "SU-000865-P0049",
+      "critical_sha256": "589B5E54D165FF036F8B1737008D9982646BFB71D7270A5E73EBC3E4D0A01791"
+    },
+    {
+      "paragraph_id": "SU-000865-P0062",
+      "critical_sha256": "3BA193654D7B89C27FEADC034427419DB61ECDB53E57FC5C4271F1E29B30A59B"
+    },
+    {
+      "paragraph_id": "SU-000865-P0064",
+      "critical_sha256": "D2C1BACFDED92A9A0BBE1C9CDC5F53016A55B280611D5CEE214074138D9EBFBF"
+    },
+    {
+      "paragraph_id": "SU-000865-P0065",
+      "critical_sha256": "AD102B6D0B5442402F16822C8B60B1E01CF4B75C10FB72132D561A9D946A154D"
+    },
+    {
+      "paragraph_id": "SU-000867-P0004",
+      "critical_sha256": "15C4C3319CF7A01F14F5EACD066EC122ED65CEAD89E90B81AE5D19FCF3CAD444"
+    },
+    {
+      "paragraph_id": "SU-000867-P0005",
+      "critical_sha256": "91B5BC564F972C79F28DA04146770E7716AE590BE014A167858041B349464597"
+    },
+    {
+      "paragraph_id": "SU-000867-P0006",
+      "critical_sha256": "18A8CFD198EDC41135A26D528A29E4BA26256CCE5A85B56EC9AE4CBBBB935540"
+    },
+    {
+      "paragraph_id": "SU-000867-P0023",
+      "critical_sha256": "1DFE5693D80CE1231BF8F554C87C591036D4E35CECE18CE6C6F0C35ABCF98E1A"
+    },
+    {
+      "paragraph_id": "SU-000867-P0030",
+      "critical_sha256": "43315237F458960051138338C629A7DE59376C201F13222095666C1AD82E053C"
+    },
+    {
+      "paragraph_id": "SU-000867-P0031",
+      "critical_sha256": "815411053C6141352AD95FCD52AD0B6D06383AEEEC80BE4D867219CE75C83F69"
+    },
+    {
+      "paragraph_id": "SU-000867-P0036",
+      "critical_sha256": "DF7101732798BFEA1BEDFF7E45D2B38DB0B21793266861C0DAE503862EE8DB49"
+    },
+    {
+      "paragraph_id": "SU-000867-P0038",
+      "critical_sha256": "D9C0AB94E461F9EDA9C8A3CCB746225930F61759EAFA6278B2CF775597976A16"
+    },
+    {
+      "paragraph_id": "SU-000867-P0039",
+      "critical_sha256": "C11EFF8DFEC8C0EB835FA8A536302D29291D947071A935CEBA7FE95F4E7B1DE2"
+    },
+    {
+      "paragraph_id": "SU-000867-P0040",
+      "critical_sha256": "03AFEC47E5945DBA016562E9C0B3EC6274A1C155D692D3A09FAD8FFF9849B1AD"
+    },
+    {
+      "paragraph_id": "SU-000867-P0044",
+      "critical_sha256": "D6A9B0C9CFC98A4A52C49B63A5D34195D47BB85549287FD172FAE3BB08AB4772"
+    },
+    {
+      "paragraph_id": "SU-000870-P0005",
+      "critical_sha256": "5AAECC3390B4D43048C9A44B77D1CC2BE5EAD6DE02BFC0E2CE4910C3EC6DD8AA"
+    },
+    {
+      "paragraph_id": "SU-000870-P0039",
+      "critical_sha256": "C614466292C7BBBEF9F210A548DB6A2BF84313FBC9ACB6671E9342A6A1E4A269"
+    },
+    {
+      "paragraph_id": "SU-000870-P0043",
+      "critical_sha256": "CD762895EAF5B6CEB6258C9E2CF46FE256A0CDACEDB941D0871F86A7DCD8A552"
+    },
+    {
+      "paragraph_id": "SU-000870-P0052",
+      "critical_sha256": "D0068EF16471B349A278203197D02BC2BAEBA9A4E9F738A164F3E7117985AD9E"
+    },
+    {
+      "paragraph_id": "SU-000870-P0056",
+      "critical_sha256": "32DC4D3C54CCB03AAC87C5800D76C70BE90347D73639C007F0C796B39BECD3EC"
+    },
+    {
+      "paragraph_id": "SU-000871-P0002",
+      "critical_sha256": "C60A6912C52DFB701BBB1E78C2440BC4BAA903A8498606D25164E079A080F74B"
+    },
+    {
+      "paragraph_id": "SU-000871-P0008",
+      "critical_sha256": "BFEBFA69DA46E21F8AEA9A595D9EE7D255E2CA9825DBB08AA26F03525170F4AD"
+    },
+    {
+      "paragraph_id": "SU-000871-P0023",
+      "critical_sha256": "A992112E5A9B85F30E59022CBD68CB8E7703163EEEC15F31B683874F9FBC2FD4"
+    },
+    {
+      "paragraph_id": "SU-000871-P0026",
+      "critical_sha256": "9DAE12C8D8810C928B98B8F76FF8BB00510E4EFE3CA16B0322631346D0BB49CD"
+    },
+    {
+      "paragraph_id": "SU-000871-P0028",
+      "critical_sha256": "3E4F16743D1F83B00139C4DBCA26D72D5E78B720E993C2F07601966BA9DFC0E0"
+    },
+    {
+      "paragraph_id": "SU-000871-P0029",
+      "critical_sha256": "841155533A7B0C8AD054B86F1EE19E59B025A833059D6ADB3A689AEEA7F7DF4B"
+    },
+    {
+      "paragraph_id": "SU-000871-P0030",
+      "critical_sha256": "B901C9724A8D25D9683BACE7749959F03A34E51D04A2907603E45A1DC3CDCBAA"
+    },
+    {
+      "paragraph_id": "SU-000871-P0031",
+      "critical_sha256": "B6407F5E08C7426F520A8A6B9795348C8B1F8BBAA78A9F3A3E79D3E28E998A4C"
+    },
+    {
+      "paragraph_id": "SU-000871-P0032",
+      "critical_sha256": "9AF7D0CBAD95234D0DEDC3B6D03606EEEC1026AC8DC4D5F066E7E847AAEFDD9A"
+    },
+    {
+      "paragraph_id": "SU-000871-P0039",
+      "critical_sha256": "C50A1A3419F77692E880C82988F843C9D017C006A7608E3B8A88A7CC4DBBFDF5"
+    },
+    {
+      "paragraph_id": "SU-000872-P0020",
+      "critical_sha256": "D912CE970F7BA7EEA18EA20E8DCB55429EBC6626C869E1493FDA043B23BF5086"
+    },
+    {
+      "paragraph_id": "SU-000872-P0025",
+      "critical_sha256": "E122BC2B1D1F1BD39CBB7DF850207ECCAB7A53B239931AAE1609EE88771CC6D4"
+    },
+    {
+      "paragraph_id": "SU-000872-P0028",
+      "critical_sha256": "17CBD0249CF751EFB623FBEEB92A85E1FD84D67444BB8BB00CE53D156573F771"
+    },
+    {
+      "paragraph_id": "SU-000872-P0029",
+      "critical_sha256": "802B95C291F7C3D724A51E00BCF4A81B13FB3C11E6BD660E5B726F68269CC7EA"
+    },
+    {
+      "paragraph_id": "SU-000872-P0032",
+      "critical_sha256": "99F172E9EF6BD24D00246C3A3428E0084DF31ABA51BFFD4DDDBD7CA088181359"
+    },
+    {
+      "paragraph_id": "SU-000873-P0015",
+      "critical_sha256": "6EF7E8B137D5A9D212F4D35CB898D96AB720EA5CC2568D2D6F94E5F91E8914C3"
+    },
+    {
+      "paragraph_id": "SU-000873-P0016",
+      "critical_sha256": "7987924B552F1934B18B9A3D81AD8062078777DE0120FD065EDB128B8C3935C2"
+    },
+    {
+      "paragraph_id": "SU-001080-P0007",
+      "critical_sha256": "59DCA832751BF289AA95DA0822E6C6181D0673C43980A47B5037CA95D74E7BC5"
+    },
+    {
+      "paragraph_id": "SU-001097-P0037",
+      "critical_sha256": "BCA6C9456B89D06DD31E43CEB386A879E38B4E3A94A2649DAA18CD6E89F4BB89"
+    },
+    {
+      "paragraph_id": "SU-001097-P0038",
+      "critical_sha256": "C272C65E7B7B8DB913FCBE04EC2FF8C9DB9F118D19D5A2441BCCAA847FC40B2A"
+    },
+    {
+      "paragraph_id": "SU-001131-P0022",
+      "critical_sha256": "9526D6E1D370738DDCF0CE49908A47300699837C77C3C36D82C5A8829665C66C"
+    },
+    {
+      "paragraph_id": "SU-001277-P0011",
+      "critical_sha256": "3E0FCC3DC40307D6367187DE9F13915020A5BB57B9903583049DE72A6D9E37CE"
+    },
+    {
+      "paragraph_id": "SU-001469-P0019",
+      "critical_sha256": "D30E1805D6AEFE03BF2D9512D01DCCD1A4ECB8633600E17888CA1AE2D3DA1280"
+    },
+    {
+      "paragraph_id": "SU-001473-P0009",
+      "critical_sha256": "1D12476C21A6BB65F9C8B32FBD833FCFE6A1B44633954F5B4D073DB53EAB6BFB"
+    },
+    {
+      "paragraph_id": "SU-001473-P0010",
+      "critical_sha256": "A9E6215EB296FB354A39E312E42292913180A956C39C2BA93D24645B4842E774"
+    },
+    {
+      "paragraph_id": "SU-001473-P0011",
+      "critical_sha256": "356B2C038CD9B8A1FDD7373B78BCA67EF09BD258860E8E0750371B7BB5CDFFAD"
+    },
+    {
+      "paragraph_id": "SU-001473-P0012",
+      "critical_sha256": "EA1C2D6B830B8304CA260AF19079CE4FB610012359858CEE340CE1A0C253EB8F"
+    },
+    {
+      "paragraph_id": "SU-001473-P0013",
+      "critical_sha256": "FF8A597B87E2B105D3F882400904EE4BE59157EE4A17622F87BD8A00B71FA294"
+    },
+    {
+      "paragraph_id": "SU-001473-P0014",
+      "critical_sha256": "15D9CA401C35B6982485394F18A9121E70B046F2B3BCC9B1B1D186D3D6AEEEC4"
+    },
+    {
+      "paragraph_id": "SU-001473-P0016",
+      "critical_sha256": "46E4E64C8E196924ACBAE066CE58D6928C6EE398C711F1E114DA318A0BFD4AD5"
+    },
+    {
+      "paragraph_id": "SU-001476-P0010",
+      "critical_sha256": "E4F739065DA77105AC10977BFB0DBEB507C8CFFC985D56DBCF4DF2433360432B"
+    },
+    {
+      "paragraph_id": "SU-001476-P0011",
+      "critical_sha256": "167AAC8411EAB63399E76D1C418156B24E9EDB4FCAF0BC9348169BF728631122"
+    },
+    {
+      "paragraph_id": "SU-001476-P0012",
+      "critical_sha256": "F838CA5061F89FAA97001A01701758603ADE6D95A35F1A2FE6D678B59BF2C006"
+    }
+  ],
+  "payload": {
+    "n1_replacement_proposals": [
+      {
+        "proposal_key": "RESCUE3-N1-794",
+        "item_id": "NOM-000794",
+        "batch_id": "M2-N1-0040",
+        "original_ledger_lock": {
+          "item_id": "NOM-000794",
+          "line_number": 783,
+          "canonical_sha256": "2550E87A097C53DE3FE9A3599931A710BBC5AA7FB6EA539C78FB7C188B39EFDF",
+          "line_bytes_including_eol": 1165,
+          "line_sha256_including_eol": "03803005B7F665975330547FFE592480FDF49EF03A98CA87DFE0235F1212F93E"
+        },
+        "original_producer_task_id": "/root/m2_178_200_close_read",
+        "original_package_item_subject_sha256": "35427627F8650723837C23AF7F1FB4F199CC02A60C83CA708AED750691F8E2DD",
+        "revised_record": {
+          "item_id": "NOM-000794",
+          "batch_id": "M2-N1-0040",
+          "zh_form": "正品雷仙",
+          "kind": "title",
+          "context_anchor": "SU-000865-P0039",
+          "anchor_excerpt": "炎雷子神色凝重，沉声道：“天地人三关，一线天考验，许木，封你为罗天星域正品雷仙！率三千修士大军，为我罗天星域第一先锋！”",
+          "morphology": "[正品（与副品相对的正品位）]＋[雷仙（此场册封的仙号）]。",
+          "morphology_rationale": "SU-000865-P0036先把最强者分为正、副雷仙，其余一百零八人另分天罡、地煞；P0039以“封你为”授许木正品，P0062又授许霆副品。正品在这次制度场景中修饰雷仙称号，不是货物真伪评价；正、副有对举关系，不能以不知道历代制度为由说同场品序全未解释。",
+          "novel_sense": "王林以许木之名获炎雷子册封的罗天星域仙号。在本次封仙中，许木为正品、率三千修士作第一先锋；许霆为副品、率两千修士作第二先锋，正副另在三十六天罡、七十二地煞这一百零八仙之外，正副与三十六天罡又同获入升仙池资格。此号有授予和取消的制度效力：SU-001080-P0007烈云子说其雷仙资格早被革除，SU-001097-P0038叙述确认罗天已取消资格，但昔日争仙声威仍让人称他正品雷仙许木。SU-001131-P0022再列此身份显示旧名望仍可援引，不能据此补出复职。",
+          "counterexamples": "不收正品货物、普通雷修或未经此种授封的雷法强者；也不把正式授号等同某个修为境界、已经入池洗礼或永久不可取消的身份。此场三千兵与第一先锋是许木获授的职责，不扩为所有时代正品雷仙必有的编制。后期复称保存旧名望，不自动证明当时仍在任。",
+          "uncertainty_confidence": "授号者、受封者、同场正副与一百零八仙关系、职责及后来资格被取消均有明确中文证据，置信高。已读用例没有给出取消资格的确切日期、完整处分程序或明确复职，不补造。其他时代、其他体系是否也有同样品阶和兵额未证。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed",
+          "search_scope": "全书当前critical检索“正品雷仙”命中31段，全部实读，字面首见SU-000865-P0039、末见SU-001131-P0022；另核封仙SU-000865-P0030—P0067、取消资格SU-001080-P0001—P0012、SU-001097-P0033—P0040及后称SU-001131-P0017—P0025。命中归于王林／许木这一授号及其后续旧称，未把副品雷仙另并为同号。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前只确立本书正／副品与雷仙的制度性组合及资格生命周期；未新增外部源流研究，不宣称作者首创，也不以雷仙字面证明现实宗教品阶。"
+          }
+        },
+        "revised_record_sha256": "8E367E1FB1786C99499DA1E8C324D81B0B19BA94476CDAED63C372255CD2F56E",
+        "changed_literary_fields": [
+          "morphology",
+          "morphology_rationale",
+          "novel_sense",
+          "counterexamples",
+          "uncertainty_confidence",
+          "search_scope",
+          "upstream_or_no_source"
+        ],
+        "preserved_identity_fields": [
+          "item_id",
+          "batch_id",
+          "zh_form",
+          "kind",
+          "context_anchor",
+          "anchor_excerpt"
+        ],
+        "evidence_anchors": [
+          "SU-000865-P0036",
+          "SU-000865-P0039",
+          "SU-000865-P0041",
+          "SU-000865-P0049",
+          "SU-000865-P0062",
+          "SU-000865-P0064",
+          "SU-000865-P0065",
+          "SU-001080-P0007",
+          "SU-001097-P0037",
+          "SU-001097-P0038",
+          "SU-001131-P0022"
+        ],
+        "item_notes_delta": {
+          "target": "data/nomenclature/items.tsv",
+          "item_id": "NOM-000794",
+          "original_row_sha256": "74025EAF8CDFD89D99A5575A995AAF769A8C57CFB6BEE5FE03082DFFB305B675",
+          "replace_fields": {
+            "notes": "中文本书义：炎雷子在SU-000865-P0039授许木正品雷仙、率三千为第一先锋；同场正副另在一百零八仙之外，许霆副品两千为第二先锋（P0036／P0062）。SU-001080-P0007称资格早被革除，SU-001097-P0038叙述确认取消，后称保留旧声威而不证明复职。词界[正品]＋[雷仙]，不作修为境界、永久官阶或一般货品；首见及既有owner指针不变。"
+          },
+          "revised_row_sha256": "22D84334AE4FFBEB784D0DD24CD6C51FB2555E435DFE67006BD828EBF15E24C1",
+          "unchanged": "除notes外逐字段保持原items行；不改变首见、类别、owner指针或research_status，不据原状态字段声明本次已获批准。"
+        },
+        "local_claim_successor": {
+          "proposal_key": "RESCUE3-CLAIM-794",
+          "successor_of": "ZHOR-003192",
+          "original_claim_sha256": "720712D6060E74FEC1C0622241F1B9BCF556ECF827E45503F43D2FFCC8E7A106",
+          "record": {
+            "item_id": "NOM-000794",
+            "claim_type": "novel-sense",
+            "lineage": "uncertain",
+            "claim_text": "本书正品雷仙是炎雷子授许木的罗天仙号；本次正副在一百零八仙之外，许木三千军第一先锋而许霆副品两千军第二先锋。后文确认资格已取消，仍流传的旧称与声威不证明复职。",
+            "locator": "SU-000865-P0036;SU-000865-P0039;SU-000865-P0062;SU-001080-P0007;SU-001097-P0037;SU-001097-P0038;SU-001131-P0022",
+            "evidence_excerpt_or_fact": "册封语“封你为罗天星域正品雷仙”；后文叙述“尽管罗天已经取消了王林正品雷仙的资格”，接续说旧声威不易被遗忘。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "accessed_at": "2026-09-19",
+            "status": "proposed",
+            "notes": "有界后继，旧claim与旧责任不改署；只证明本书实际称名、语气与时序，不主张外部历史源流。稳定claim_id及evidence_receipt_id待三任务链和正式装配时登记，本稿不分配。"
+          },
+          "revised_record_sha256": "FB983AB6ACB3276ECB6B9AD9E28BC7A956C35441677D7F9D2750630A57D55B7A"
+        },
+        "counter_issue_disposition": "逐项采纳本项返工；不以另造新NOM、改首见或合并两术回避旧义界错误。"
+      },
+      {
+        "proposal_key": "RESCUE3-N1-795",
+        "item_id": "NOM-000795",
+        "batch_id": "M2-N1-0040",
+        "original_ledger_lock": {
+          "item_id": "NOM-000795",
+          "line_number": 784,
+          "canonical_sha256": "239E189F6332769209003D17D36ACB483F651388B616480D4DCEBBB72C447D57",
+          "line_bytes_including_eol": 1340,
+          "line_sha256_including_eol": "11DE62C34A93D30C0AE63BE0914D4842DF3198B1D97ACB4FD623E146CCCF14C0"
+        },
+        "original_producer_task_id": "/root/m2_178_200_close_read",
+        "original_package_item_subject_sha256": "B0FF2090C81D8E5BAE81218C6EF31BBA99EAD610B13CA22EE8B61A051D295391",
+        "revised_record": {
+          "item_id": "NOM-000795",
+          "batch_id": "M2-N1-0040",
+          "zh_form": "接神术",
+          "kind": "technique",
+          "context_anchor": "SU-000867-P0005",
+          "anchor_excerpt": "“哦？”炎雷子目光一凝，略一沉吟，看了看向家老者，说道：“这个要求倒也不难，向家自古便有一样名为接神术的神通遗留，此术据说妙用无穷，应该可以满足你的要求，向道友，你看如何？”",
+          "morphology": "[接神（专名根，内部动作未证）]＋[术（术法类名）]。",
+          "morphology_rationale": "“名为接神术的神通”足以确定整体术名和术类后缀。接神内部究竟指接续、招接还是其他操作，本段无定义或施法展示；救治残婴是炎雷子提出使用此术的场景，不足以倒推出招回神魂的动作机制。相邻七夕术才有“唯有先祖才可以施展”的说明，不能挪给接神术。",
+          "novel_sense": "SU-000867-P0004王林请求令残破沉睡的元婴重新凝聚肉身并苏醒，P0005炎雷子据向家自古遗留此术的说法提出接神术，称“据说妙用无穷”“应该”能满足请求。这是传承与用途的提议，不是已验功效。向家老者先按肉身毁后的重伤来判断，见到元婴并得知寿元耗绝、续命中断的实情后，承认以自己之力无能为力，随后另提七夕术；这段没有实际施接神术，也没有交代其招魂步骤、代价或由哪位先祖掌握。",
+          "counterexamples": "不把名字中的接神机械落实为接引神祇、招回濒散神魂或搜神。向家老者在此不能救治，不等于世上无人能施接神术，也不能说已实际施术而失败。接神术与随后明名的七夕术分立；七夕的先祖资格、亲近者供生机和七日说均不移接至本项。",
+          "uncertainty_confidence": "全书唯一明名支持向家古传神通及炎雷子的试提场景，置信高；“妙用无穷”保留为传闻语气。精确机制、实际传人、此病症能否用它救治、成功条件均未证；不以形态暂解代替本书事实。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed",
+          "search_scope": "全书当前critical“接神术”只命中SU-000867-P0005；本次读完该单元52段，核P0004—P0006的请求／建议、P0023—P0031见真实病情后的改判、P0036—P0040另提七夕术的过渡。没有把无名称的救治叙述直接认作接神术已经施展。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本次N1限本书明确术名与提议语境，不新增中文上游断言；不据接、神两字推演道教招魂术谱，也不宣称历史无此名。"
+          }
+        },
+        "revised_record_sha256": "C69D12DDE93F6CAAF1AF9E7C38F0B4466287321122C5040C24EDF446A6FF22AE",
+        "changed_literary_fields": [
+          "morphology",
+          "morphology_rationale",
+          "novel_sense",
+          "counterexamples",
+          "uncertainty_confidence",
+          "search_scope",
+          "upstream_or_no_source"
+        ],
+        "preserved_identity_fields": [
+          "item_id",
+          "batch_id",
+          "zh_form",
+          "kind",
+          "context_anchor",
+          "anchor_excerpt"
+        ],
+        "evidence_anchors": [
+          "SU-000867-P0004",
+          "SU-000867-P0005",
+          "SU-000867-P0006",
+          "SU-000867-P0023",
+          "SU-000867-P0030",
+          "SU-000867-P0031",
+          "SU-000867-P0036",
+          "SU-000867-P0038",
+          "SU-000867-P0039"
+        ],
+        "item_notes_delta": {
+          "target": "data/nomenclature/items.tsv",
+          "item_id": "NOM-000795",
+          "original_row_sha256": "3EC7C05C046B1D6F8C5906F34AB794C3E56200478AD19ADFD0B10ADF9138F790",
+          "replace_fields": {
+            "notes": "中文本书义：SU-000867-P0005炎雷子把向家古传接神术试提用于王林所求的残婴凝肉身／苏醒，语气为据说、应该；全书仅此明名，无实际施术或招魂机制展示。P0023—P0031向家老者见真实病情后自言无能，P0036—P0040另提七夕术。两术分立，不把七夕先祖资格、生机条件移给接神；[接神]＋术，内部动作留疑。"
+          },
+          "revised_row_sha256": "F519C78946AD56923C5141E1EC678F3803A7E28BF79711B41EB63F9312E1E016",
+          "unchanged": "除notes外逐字段保持原items行；不改变首见、类别、owner指针或research_status，不据原状态字段声明本次已获批准。"
+        },
+        "local_claim_successor": {
+          "proposal_key": "RESCUE3-CLAIM-795",
+          "successor_of": "ZHOR-003193",
+          "original_claim_sha256": "887AD8DBD198B81897267AB351A68F1A3F6B2485CD57281273DC3F22A2E24949",
+          "record": {
+            "item_id": "NOM-000795",
+            "claim_type": "novel-sense",
+            "lineage": "uncertain",
+            "claim_text": "接神术在SU-000867-P0005由炎雷子作为向家古传神通提出，试用于王林请求的残婴凝肉身并苏醒；据说与应该保留传闻／推测语气。老者见真实病情后说以己之力不能救，随后另提七夕术；没有实际施接神术或招回神魂机制的明示。",
+            "locator": "SU-000867-P0004;SU-000867-P0005;SU-000867-P0006;SU-000867-P0023;SU-000867-P0030;SU-000867-P0031;SU-000867-P0036;SU-000867-P0038;SU-000867-P0039",
+            "evidence_excerpt_or_fact": "炎雷子：“此术据说妙用无穷，应该可以满足你的要求”；七夕术另由老者明名，唯先祖可施的限制属于后者。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "accessed_at": "2026-09-19",
+            "status": "proposed",
+            "notes": "有界后继，旧claim与旧责任不改署；只证明本书实际称名、语气与时序，不主张外部历史源流。稳定claim_id及evidence_receipt_id待三任务链和正式装配时登记，本稿不分配。"
+          },
+          "revised_record_sha256": "48F087AD16D5383F0BDC8AD044CD151A58D59C23127C94B9BFD5F486CF6A5346"
+        },
+        "counter_issue_disposition": "逐项采纳本项返工；不以另造新NOM、改首见或合并两术回避旧义界错误。"
+      },
+      {
+        "proposal_key": "RESCUE3-N1-796",
+        "item_id": "NOM-000796",
+        "batch_id": "M2-N1-0040",
+        "original_ledger_lock": {
+          "item_id": "NOM-000796",
+          "line_number": 785,
+          "canonical_sha256": "78BCE8DFA9EF73EF4F91878DA3BEA400DB3BD26D3EC8F3FD2FC03CE574D794A4",
+          "line_bytes_including_eol": 1346,
+          "line_sha256_including_eol": "751102D4D03F6C1AA6BA0E29E4A1C77D54C9B9D1DA2780BA8FCF6233DF61C076"
+        },
+        "original_producer_task_id": "/root/m2_178_200_close_read",
+        "original_package_item_subject_sha256": "9236CEBDDC8656D2CDBB719AB3EC38A5A42F5A6BCB95EE40C945305DAD167E95",
+        "revised_record": {
+          "item_id": "NOM-000796",
+          "batch_id": "M2-N1-0040",
+          "zh_form": "七夕术",
+          "kind": "technique",
+          "context_anchor": "SU-000867-P0038",
+          "anchor_excerpt": "“只是，这个方法，代价太大。此女无法存活的重点，便是其寿元不足，若是能够弥补寿元，也许有一线生机。只不过，这种神通，名为七夕术，老夫做不到，唯有我向家常年闭关的先祖，才可以施展。",
+          "morphology": "[七夕（整体术名根；人物明释为七天）]＋[术（术法类名）]。",
+          "morphology_rationale": "SU-000867-P0038明名七夕术，P0039紧承七夕神通，SU-000870-P0005又称七夕之术，支持七夕与术类词分界。SU-000871-P0002／P0008先祖明确说坚持七天、“七夕，代表七天”，故不能排除书内时日解释，也不能擅改七个夜晚。七夕是否另借节俗意象，尚无本任务的外部来源或明确书内说明；整体专名不等于已确证的文化典故。",
+          "novel_sense": "向家用于生死／生机变化的具名神通，必须按叙事阶段区分宣称与实际效果。初提时向家老者说自己不能施、须请其闭关先祖；救李慕婉需亲近者供生机以免排斥，寿元损耗不等量，甚至耗九成也只有一丝可能。老祖实际先取王林一半生机作为出手条件，再另行施术抽取生机；自称当前仅三成把握，并说七夕代表七天、逐日需求为前日百倍、足量则可复活死者。这些是人物对当次救治的说法，不是经后文确认的通用成功率或复活规则。实际到第四天元婴凝实、有一丝生机并驱去死气，第五天王林本尊也无以续供，元婴不稳且未醒；后在天逆内仍消散，入避天棺后才保住并凝出肉身，不能全归为七夕术独立复活。SU-001277-P0011王林已称老祖以此骗生机，SU-001469-P0019叙述追认骗局；SU-001473-P0009—P0014随其后来的认识展开：老祖无力借此复活李慕婉，当年操作反成魂飞魄散的重要原因之一，并毁坏原本正确注入生机可能带来的机会。此后见判断改变早期承诺的可信性，不抹掉当时观察到的一丝生机。SU-001476-P0010—P0012又直接写老祖自用七夕之术逆死气为生机、恢复腐体，但尚未全展便被打断，证明术有实际自疗用途，而非全部虚构。",
+          "counterexamples": "不合并接神术，不把避天棺凝肉身写成七夕独立完成，不把先祖自夸“上古”“逆天改命第一术”变成已核外部源流或客观排名。救治承诺是骗局不等于术不存在；自疗有效也不证明能复活李慕婉。后期揭露针对当年老祖的操作，不能泛化为一切生机注入有害（SU-001473-P0012明留正确注入的可能），也不据此抹去SU-000867-P0044对老者当众初提时无私心歹意的限定叙述。输生机的七天和亲近条件不无证推广到SU-001476的自疗。",
+          "uncertainty_confidence": "七天的明确人物内释、早期取费／施术与局部结果、后期骗局重估、老祖自疗均有直接中文锚，置信高；各阶段说话者与叙述层级必须保留。无法由早期说法确证全术恒定七日、每天百倍或统一成功率，亦未证自疗是否遵循同一周期和供给条件。七夕节俗源流、跨用途统一原理及未展示的全部效果仍有限留疑，不因此删掉已展示用途。",
+          "producer_task_id": "/root/r1_v06_rework_producer",
+          "status": "proposed",
+          "search_scope": "全书当前critical检索“七夕”命中19段，全部实读；其中七夕术6段、七夕之术11段、七夕神通2段，全部在此术线内，无另一个节日或异术义命中。重读SU-000867全52段、SU-000870全62段、SU-000871-P0001—P0039、SU-000872-P0016—P0034、SU-000873-P0015—P0018，连读SU-001277-P0001—P0016、SU-001469-P0015—P0023、SU-001471-P0046—P0055、SU-001473-P0001—P0020及SU-001476全62段。形式账已有FORM-000348／349／350，本次不重复建项。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "本任务的本书义取七夕完整术名、内部七天说及生机用途的作者文本组合；没有执行外部文化源流检索，故不把七夕节俗或上古第一术视为已证上游，也不作历史首创或穷尽否定。"
+          }
+        },
+        "revised_record_sha256": "AA03B1304369D061F66EA2216E238F9A86B96D1CE4D804B027FA40F1C79CFBDD",
+        "changed_literary_fields": [
+          "morphology",
+          "morphology_rationale",
+          "novel_sense",
+          "counterexamples",
+          "uncertainty_confidence",
+          "search_scope",
+          "upstream_or_no_source"
+        ],
+        "preserved_identity_fields": [
+          "item_id",
+          "batch_id",
+          "zh_form",
+          "kind",
+          "context_anchor",
+          "anchor_excerpt"
+        ],
+        "evidence_anchors": [
+          "SU-000867-P0038",
+          "SU-000867-P0039",
+          "SU-000867-P0040",
+          "SU-000867-P0044",
+          "SU-000870-P0005",
+          "SU-000870-P0039",
+          "SU-000870-P0043",
+          "SU-000870-P0052",
+          "SU-000870-P0056",
+          "SU-000871-P0002",
+          "SU-000871-P0008",
+          "SU-000871-P0023",
+          "SU-000871-P0026",
+          "SU-000871-P0028",
+          "SU-000871-P0029",
+          "SU-000871-P0030",
+          "SU-000871-P0031",
+          "SU-000871-P0032",
+          "SU-000871-P0039",
+          "SU-000872-P0020",
+          "SU-000872-P0025",
+          "SU-000872-P0028",
+          "SU-000872-P0029",
+          "SU-000872-P0032",
+          "SU-000873-P0015",
+          "SU-000873-P0016",
+          "SU-001277-P0011",
+          "SU-001469-P0019",
+          "SU-001473-P0009",
+          "SU-001473-P0010",
+          "SU-001473-P0011",
+          "SU-001473-P0012",
+          "SU-001473-P0013",
+          "SU-001473-P0014",
+          "SU-001473-P0016",
+          "SU-001476-P0010",
+          "SU-001476-P0011",
+          "SU-001476-P0012"
+        ],
+        "item_notes_delta": {
+          "target": "data/nomenclature/items.tsv",
+          "item_id": "NOM-000796",
+          "original_row_sha256": "C0E02189E693C832161E0594E9A8138A9BE399DE88EB3A1CCC9D4AC8863AE234",
+          "replace_fields": {
+            "notes": "中文本书义：七夕术／七夕神通／七夕之术为同术。早期人物称救婉须亲近者不等量供生机，老祖先取半数出手费，施术又耗生机，自报三成把握并释七夕为七天、逐日百倍；实际第四天凝婴留一丝生机而未醒，后来肉身由避天棺凝成。SU-001277-P0011已称骗生机，SU-001473-P0009—P0014揭老祖无力复活且其操作反害李慕婉；SU-001476-P0010—P0012仍实写老祖用此逆死气为生机自疗、未全展即被打断。故不能定成可靠复活术或根本不存在之术。既有FORM-000348／349／350沿用，评价称第一仅限人物话语，不确证上古源流或排名。"
+          },
+          "revised_row_sha256": "054B13E35127FF72E6246E05225032C9014CE8BED70A22D24EC4D8DE5EA6FD13",
+          "unchanged": "除notes外逐字段保持原items行；不改变首见、类别、owner指针或research_status，不据原状态字段声明本次已获批准。"
+        },
+        "local_claim_successor": {
+          "proposal_key": "RESCUE3-CLAIM-796",
+          "successor_of": "ZHOR-003194",
+          "original_claim_sha256": "F4F3F691A3DBBC2BE7D126082EBC16F946F784BDECEEE522D7287A129253CF72",
+          "record": {
+            "item_id": "NOM-000796",
+            "claim_type": "novel-sense",
+            "lineage": "uncertain",
+            "claim_text": "七夕术的早期救婉方案由人物解释为七天、逐日需前日百倍生机，另有先取半数生机的出手条件；实际四日凝婴留一丝生机而未苏醒，肉身继由避天棺重建。后文王林与叙述揭明老祖以此骗取生机、无力复活且错误操作反害李慕婉。SU-001476仍直接写老祖以七夕之术逆死气为生机自疗，未全施即被打断；早期承诺、局部结果、后期揭露和自疗用途不能互相替代。",
+            "locator": "SU-000867-P0038;SU-000867-P0039;SU-000870-P0039;SU-000870-P0052;SU-000870-P0056;SU-000871-P0002;SU-000871-P0008;SU-000871-P0029;SU-000871-P0030;SU-000872-P0020;SU-000872-P0028;SU-000872-P0032;SU-000873-P0015;SU-000873-P0016;SU-001277-P0011;SU-001469-P0019;SU-001473-P0009;SU-001473-P0010;SU-001473-P0012;SU-001473-P0013;SU-001476-P0010;SU-001476-P0011;SU-001476-P0012",
+            "evidence_excerpt_or_fact": "先祖说“七夕，代表七天”；后见叙述写老祖“根本就没有能力让李慕婉复活”；再后实写“强行转动死气，化作生机！其腐烂的躯体，正急速的恢复”。",
+            "source_id": "SRC-LOCAL-CRITICAL",
+            "accessed_at": "2026-09-19",
+            "status": "proposed",
+            "notes": "有界后继，旧claim与旧责任不改署；只证明本书实际称名、语气与时序，不主张外部历史源流。稳定claim_id及evidence_receipt_id待三任务链和正式装配时登记，本稿不分配。"
+          },
+          "revised_record_sha256": "6226FEB6A1E9838851F294F81724604076D74A16763019475A0AA43E8B40BDBE"
+        },
+        "counter_issue_disposition": "逐项采纳本项返工；不以另造新NOM、改首见或合并两术回避旧义界错误。"
+      }
+    ],
+    "existing_forms_reuse": [
+      {
+        "form_id": "FORM-000348",
+        "item_id": "NOM-000796",
+        "zh_form": "七夕神通",
+        "context_anchor": "SU-000867-P0039",
+        "source_path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "original_row_sha256": "1FDCBBE23339EA606AC6FCDF818BA8165DCB6C06DF35DAC537F2A7E99D5C173D",
+        "operation": "reuse-existing-row-no-addition-no-field-change",
+        "reading_limit": "承认七夕术的复称，不将早期救婉条件泛化到自疗场景；既有relation_type=other不改。"
+      },
+      {
+        "form_id": "FORM-000349",
+        "item_id": "NOM-000796",
+        "zh_form": "七夕之术",
+        "context_anchor": "SU-000870-P0005",
+        "source_path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "original_row_sha256": "B26D0540241AC7DF6197CEB24A8A364EE33493D8BC6664FE0D9C23869F1BF9A6",
+        "operation": "reuse-existing-row-no-addition-no-field-change",
+        "reading_limit": "承认七夕术的复称，不将早期救婉条件泛化到自疗场景；既有relation_type=other不改。"
+      },
+      {
+        "form_id": "FORM-000350",
+        "item_id": "NOM-000796",
+        "zh_form": "逆天改命第一术",
+        "context_anchor": "SU-000871-P0008",
+        "source_path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+        "original_row_sha256": "3659676E0D087A5BF5BB8F73CF7419F58848770DA658F85330C02BA6DA722637",
+        "operation": "reuse-existing-row-no-addition-no-field-change",
+        "reading_limit": "此评价性复称在871-P0008是老祖的自夸话语；承认同指不承认上古源流、第一排名或复活承诺真实。"
+      }
+    ],
+    "new_forms": [],
+    "new_items": [],
+    "n0_scope_replacements": [],
+    "unresolved": [
+      {
+        "item_id": "NOM-000794",
+        "boundary": "资格取消确切日期、一般制度沿革和是否复职未有足证，不补造。"
+      },
+      {
+        "item_id": "NOM-000795",
+        "boundary": "接神内部动作、实际施行者和救婉适用性未展示；保留未证，不向七夕借机制。"
+      },
+      {
+        "item_id": "NOM-000796",
+        "boundary": "文化源流、跨用途统一机制、自疗周期未证；早期人物数字承诺不能在后期骗局揭露后当作通用真理。"
+      }
+    ],
+    "adjudication_boundary": "三条均为新生产提案，等待不同task的独立反审与第三task裁定；本稿不写receipt、不改gate、不把形式复用或记录hash核对当成文学接受。"
+  },
+  "payload_sha256": "FF4775B624FFB820B33BBB8FC7354FBD003CB2346355AC5F7A550015FEAE9EA4"
+}

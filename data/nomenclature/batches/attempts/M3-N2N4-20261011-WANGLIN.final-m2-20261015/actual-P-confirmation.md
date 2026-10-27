@@ -1,0 +1,17 @@
+# WANGLIN：最终真实M2绑定 v32 的本人P确认
+
+2026-10-15；实际原生产者 `/root/m3_p_places_materials`。本人确认本目录producer.json为本轮准确P，不借旧签名代签。机械输入SHA D730B39DDDFCED56CE125D071F8CA88304C61AB2B324E66178D5B36E520BA6B9；subject 3FC536B279DE1EC603BB3E61297C473EDE8327560F64DA6F28DFF5C7F65B21D7；canonical manifest 1DFB735F2296CF0BB4E399BA818FEF5CD386BAC5D8B4DEAEF03FF4FD962ABE5A。预留7152不在此发行。
+
+## 当前选择及完整继承
+
+本次15个完整item_records与本人76CEB12A…旧P逐值相等，21份旧附件同hash。完整继承已裁五alias与70同IDhandoff副本、五完整条件、58绑定、AX/BG原全文及BX28—38的全部适用限制；70是展示副本，不新增用例。ENT-0001 Wang Lin和ENT-0014 Lumo不混。
+
+本人完整读旧准确A（E87B2D76D4EE6DA010969C1941F4E976F1442B733471153BB170F209A69B9B7A对应报告），承接15项及完整优先顺序。当前L26再核：老人颤声一次Benefactor!、[3,6)，王林是施恩者；不与旁白姓名/后续使者混声。条件1是额外AA计量接口而非王林身体表示，条件4真实AA representation仍在，条件5完整BG当前后继与历史分层。1969保english/full_phrase null、clean false、modifier null、精度未决及a hundred-zhang form；不以本包采纳消除计量未决。吕的ü、Ascendant及实际长短称、认可/册封和公众知名边界全部保持。
+
+## 真实绑定、读域及责任
+
+M2 snapshot为4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418，中文projection为4A03BAC55B9A15BEF702AAFE49FC6C35BE1CE98300937D24DC2FFAB03E81BC48；实际manifest的逐项M2 subject与本P一致。本包没有M2/M3主体字段变化，但这不是用主体计数替代实际用法核验。24份本包输出逐文件校锁，23附件均准确绑定；完整原链archive index的hash核到，复用已有全链可达性/独立交付正常结果，不另扫归档全树。
+
+本次新读为准确A报告、当前绑定与必要具体字段；旧完整文学理由、声源、条件、访问范围和实际责任直接继承，不声称重读全书或重研全部项目。当前独立交付报告3491FBE0…按其机械范围复用，不作文学批准。真实guard是原C1稳定窗口的一次调用（3756路径、0glob）；canonical manifest不包含code hash，本人未重跑或将后来兼容工具装入宣称为新文学guard。
+
+producer.json由冻结输入克隆，仅添加/更新当前真实P身份、状态和本确认；item_records、附件、manifest、subject、旧签名历史及全部继承字节保持。根独占正式写入；本稿不是C/A、接受、安装、收据或M3完成，也不预签未来字节。不同A的旧判断只在其准确已裁范围内继承；本次真实版本仍交适用独立C/A。

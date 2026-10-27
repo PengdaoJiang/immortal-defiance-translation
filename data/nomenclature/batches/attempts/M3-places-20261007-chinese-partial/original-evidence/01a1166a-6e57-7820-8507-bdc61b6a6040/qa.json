@@ -1,0 +1,109 @@
+{
+  "producer_task_id": "01a1166a-6e57-7820-8507-bdc61b6a6040",
+  "status": "bounded_read_only_QA_passed_for_proposal",
+  "captured_at_utc": "2026-10-07T13:20:19Z",
+  "checks": [
+    {
+      "check": "identity taken from the first host thread.started event",
+      "result": "pass",
+      "thread_id": "01a1166a-6e57-7820-8507-bdc61b6a6040"
+    },
+    {
+      "check": "direct P hash is bound by the designated C lock; root A names both locks",
+      "result": "pass",
+      "P_handoff_sha256": "8ECE5BE217CAE42653CDE1D40714BFE1252FFD7F2B72BC86ED6EB2D65475FBDD",
+      "C_handoff_sha256": "A551B00E733A2741804C91F51090831A5646013CED6EE88FA668358038C53C4A",
+      "root_A_sha256": "92D97FC28B840D817DFB9DDA507478D7A647C5A5D97AC8548C4DD5ACA75EC440"
+    },
+    {
+      "check": "semantic versions match B571/D82B/F0CA",
+      "result": "pass",
+      "versions": {
+        "critical_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+        "m2_snapshot_sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+        "captured_chinese_projection_sha256": "F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C"
+      }
+    },
+    {
+      "check": "current formal table hashes match locked inputs before and after proposal generation",
+      "result": "pass",
+      "hashes": {
+        "items": "79EAC255A448A7C89413F83FFC1D2EAD75B05B4D21AA9602951AA2F04ED317E6",
+        "forms": "6BE89A7A945582D473DE83CB9AD2C20D8635F38B2AA625EADBC357097390283D",
+        "origins": "5AF334BC91D8590EECC456420B7B13BAE9634D3C38D40078108DD3C0478ABC21",
+        "dossiers": "24F8C439675267F21C81D0469A3DC532AE084E93DBD67902D7EF7B24917AF4C9"
+      }
+    },
+    {
+      "check": "all proposed target rows are unique and old field captures exact",
+      "result": "pass",
+      "field_count": 8
+    },
+    {
+      "check": "all cited source anchors exist in the current manifest with no patch IDs",
+      "result": "pass",
+      "anchor_count": 31,
+      "paragraph_manifest_sha256": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD"
+    },
+    {
+      "check": "critical phrases match the selected paragraphs",
+      "result": "pass",
+      "spot_checks": {
+        "SU-000500-P0001": "天运星之外，苍茫星空之中",
+        "SU-000500-P0002": "漂浮之海",
+        "SU-000500-P0005": "有尸骸，有法宝",
+        "SU-000490-P0005": "天、地、人、命、运五字为名",
+        "SU-000490-P0031": "去地星",
+        "SU-001603-P0071": "存在于界内界外之中",
+        "SU-001578-P0056": "府壁之层",
+        "SU-001607-P0025": "朱雀星所在",
+        "SU-000931-P0021": "这雨之仙界下昆虚星域，最终却是换了名字",
+        "SU-001026-P0017": "联盟星域内唯一的九级修真国",
+        "SU-001026-P0020": "哪位道友来到我昆虚",
+        "SU-001537-P0018": "困在了召河七彩界内"
+      }
+    },
+    {
+      "check": "SU-000500 title binds the requested East Sea scene",
+      "result": "pass",
+      "heading": "第515章 东海为何"
+    },
+    {
+      "check": "form parent IDs remain 835/1206; separate 909/1228 rows remain place records",
+      "result": "pass"
+    },
+    {
+      "check": "candidate field set is limited to notes/claim_text; no ID/category/owner/source/access/receipt field proposed",
+      "result": "pass"
+    },
+    {
+      "check": "only job-local proposal artifacts are written",
+      "result": "pass"
+    }
+  ],
+  "retained_narrow_claims": [
+    {
+      "claim_id": "ZHOR-006578",
+      "item_id": "NOM-000544",
+      "locator": "SU-000485-P0078",
+      "accessed_at": "2026-08-28",
+      "evidence_receipt_id": "RCP-20260828-0523",
+      "status": "supported",
+      "disposition": "retain unchanged; claim remains limited to its recorded first-use evidence"
+    },
+    {
+      "claim_id": "ZHOR-005808",
+      "item_id": "NOM-001738",
+      "locator": "SU-000490-P0031",
+      "accessed_at": "2026-08-28",
+      "evidence_receipt_id": "RCP-20260828-0667",
+      "status": "supported",
+      "disposition": "retain unchanged; claim remains limited to its recorded first-use evidence"
+    }
+  ],
+  "limitations": [
+    "Bounded QA only; it does not certify every actual book use or the M3 batch.",
+    "No broad search, translation tests, or external research.",
+    "The proposal has not been C reviewed, adjudicated, accepted or installed."
+  ]
+}

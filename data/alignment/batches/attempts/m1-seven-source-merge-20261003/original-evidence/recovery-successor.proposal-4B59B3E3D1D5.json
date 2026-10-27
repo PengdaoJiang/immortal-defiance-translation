@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "artifact_type": "recovery-successor-minimum-compatibility-proposal",
+  "prepared_by_task_id": null,
+  "identity_source": "本次身份只由宿主 thread.started.thread_id 绑定；本字段不得填 owner/继承环境ID。",
+  "implemented": false,
+  "formal_acceptance": false,
+  "purpose": "为七组已裁M1补正的registry/全局锁后继提供必要技术接口；不新增汇总文学审批，不改旧事故边界。",
+  "preparation_corrections": [
+    {
+      "location": "merge-preparation.md 的‘将改哪些正式文件/对象’生成行",
+      "correction": "该行 build/search.sqlite3 的路径应读作 build/corpus.sqlite3，实际见 run_build L12159/L12166；不得创建 search.sqlite3 替代标准索引。原文已说明实际输出以run_build为准。"
+    }
+  ],
+  "exact_prestate": {
+    "files": [
+      {
+        "path": "data/governance/task-receipts.tsv",
+        "length": 839933,
+        "sha256": "6F45242A8EF62D30E163EB40056C0359103D5650511616FD9F3E69E371858CEB"
+      },
+      {
+        "path": "data/editorial/gate.json",
+        "length": 7400,
+        "sha256": "F1E9741F42C929CB6DE4810E6C4C81184F2F95AA8AB3D61414EF63E7A53E8CBD"
+      },
+      {
+        "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+        "length": 863,
+        "sha256": "E32D51DD6AABAD758811C1184CD7CFA0253AC7C8406CC56917D1B3D4AF4F7504"
+      },
+      {
+        "path": "scripts/novel_pipeline.py",
+        "length": 734971,
+        "sha256": "1D2987A0578453B521A06812525E2A1A542F268A9EE82D823197FA08864000C6"
+      },
+      {
+        "path": "scripts/m2_recovery_successor.py",
+        "length": 7519,
+        "sha256": "D16391FB71DA5173F31BE457B884A9982E37D1A84ABB74FD84D6CE5C73301FE4"
+      },
+      {
+        "path": "data/governance/schema.md",
+        "length": 7742,
+        "sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3"
+      }
+    ],
+    "old_successor": {
+      "path": "data/governance/incidents/M2-RECOVERY-M0-ROUTE-SUCCESSOR-20260919.json",
+      "length": 7811,
+      "sha256": "7741458AD460B46B784A6CA44BCABDC2B6FFED4C3378F06C9E8B9D5C7D551A35"
+    },
+    "old_continuation": {
+      "path": "data/governance/incidents/M2-ACCIDENTAL-PREWRITE-20260828-M1-CONTINUATION-20260831.json",
+      "length": 6880,
+      "sha256": "15F01C1F259A60FE2E7A1312680F3153C6291163ED00712AFFC805662595705F"
+    },
+    "old_m0_locked_file_drifts": [
+      {
+        "path": "data/governance/schema.md",
+        "expected_sha256": "B4ACD1D60C2894F486653622486276CF27E973E7D3BE1BCF7FC5BF57E4F82440",
+        "actual_sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3"
+      },
+      {
+        "path": "docs/workflow/route-revision-20260919.md",
+        "expected_sha256": "3F74A9FA42EA9517182B0B7467465B0404CBCF0E9C08AA5A73F1F07C732139F5",
+        "actual_sha256": "27A1C9659F9D9E3C2933D02C925298CDD2234F4AB361FC463CA092DACDCE2F54"
+      }
+    ],
+    "old_critical_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "new_critical_sha256": null,
+    "original_registry_row_count": 1737,
+    "original_invalid_report": {
+      "must_be_invalid": true,
+      "item_count": 1979,
+      "chinese_projection_sha256": "2623E2C345F2331C29750FEF53337065CBD997463030C89D211F48F495527F01",
+      "error_count": 2190,
+      "sorted_errors_sha256": "078F30C44144B60849FA1030AAC8B50E2C8738169737D4A5E4B12E1984926D74"
+    }
+  },
+  "m1_global_input_guard": {
+    "suggested_diff_path": "minimum-technical-diff.patch",
+    "production_target": "scripts/novel_pipeline.py",
+    "function": "validate_m1_alignment_batch_artifacts",
+    "problem": "当前计算current input manifest但允许任意legacy mismatch；现行scope最小字段不能证明全局/邻接/段级依赖迁移完整。",
+    "change": "producer_input必须同时等于producer receipt input和当前canonical manifest；其余P/C/A、scope、subject检查全部保留。",
+    "legacy_impact": "当前182活跃链中181个input已与实际前态不同；不能单独应用guard宣告M1恢复。需要真实182批继承/输入后继，可信未变文学不重读。",
+    "verification_performed": "只读提取原代码并在内存对建议版本ast.parse通过；未修改或执行建议代码。",
+    "owner_checks_required": [
+      "新生产manifest与其receipt不一致必须失败。",
+      "producer/receipt彼此一致但四台账任一字节变化且未登记后继必须失败。",
+      "邻接critical或段级patch/hash变化而scope最小记录未变仍须由manifest阻止旧链。",
+      "新链按实际当前完整输入及完整scope主体通过；冻结旧工件和旧身份不改。",
+      "执行tests/test_chinese_alignment.py相关合同测试，实际当前历史差异单列，不将旧全库失败误归七修文学。"
+    ]
+  },
+  "recovery_route_minimum_changes": [
+    {
+      "target": "scripts/m2_recovery_successor.py",
+      "suggested_new_function": "restore_declared_registry_transition",
+      "keep_existing": "现有restore_registry_bytes的固定3 lifecycle/3 append约束及原composite_authority分支保持；新函数只服务新继任。",
+      "contract": [
+        "校验新transition的before/after row count、原始length和SHA。",
+        "appended_rows必须逐字段等于当前registry精确末段，不能按ID从任意位置删除；追加数量取锁定manifest的实际值，不写死成3。",
+        "lifecycle_changes只能涉及明示receipt_id的status和notes；before/after必须准确，其他11列及行序/换行原字节保全。",
+        "去掉精确追加尾段并复原明示生命周期后，字节length/hash须精确等于1737行原registry。",
+        "所有原546个活跃M1收据转stale和全部实际新链均列举；原42个历史stale与非目标原行不得改变。",
+        "有真实M0锁后继或其他必要append时，同样逐行列明且保留真身份；不能以预计2283行抹去真实新增行。",
+        "未声明追加、尾段重排、列变动、作者/日期/输入/输出被替换、重复receipt、无法精确重建均失败。"
+      ]
+    },
+    {
+      "target": "scripts/m2_recovery_successor.py",
+      "suggested_new_function": "validate_m1_merge_successor",
+      "keep_existing": "仅新增边界适配，不把旧M0 successor或20260831 continuation泛化为不受hash约束的模板。",
+      "contract": [
+        "新manifest路径建议data/governance/incidents/M1-R1-CONTROLLED-MERGE-SUCCESSOR-20261003.json；实际raw SHA在其全部内容形成后固定，当前不得填假hash。",
+        "锁原successor及continuation原字节；原诊断2190及错误摘要、泄露bundle、旧139/167范围与原14/42责任保留为历史。",
+        "原M0 schema/route-revision已漂移，须记录对应原锁字节的可验证历史引用、当前差异和实际后继依据；不能回写旧M0工件/收据或直接用现行文件满足旧sha。",
+        "先通过受控历史视图验证原继任边界；历史视图仅由核得原SHA的文件构成，不能虚称原helper对当前文件已通过。缺失原字节如实失败。",
+        "再验证实际新baseline/critical、25精确行、所有既有patch、20改文/新留疑scope及182当前scope集合和继承对应。原14链只在历史视图成立，不要求其在当前恢复成active。",
+        "对完整当前新registry调用现有验证器；P/C/A必须真task互异、输出raw锁和input边均相合；每批唯一current accepted。",
+        "完整登记五项M1门锁from_gate、premerge_actual、postmerge_actual，不以已有gate旧锁当实际合并前文件；保全四全局生产输入及typo无差分。",
+        "原错误集投影保持原定义和原字节；对新源造成的M2失效另记录实际新report与hash、逐字段迁移/继承。不得替换旧error_count或只允许‘少于2190’。",
+        "没有M2独立接受与完整当前范围/对象链时，不将chinese_nomenclature_research_completed置真，不以旧306批拓扑计作当前完整M2覆盖。",
+        "新适配只证明机械追溯和恢复边界，不决定中文意义、来源、owner或英文名称。"
+      ]
+    },
+    {
+      "target": "scripts/novel_pipeline.py",
+      "extension_points": [
+        "_resolve_m2_repair_prestate",
+        "对应recovery path白名单与新route分派",
+        "assemble_m2_repair恢复锁/披露标识传递"
+      ],
+      "change": "明确识别一个实际冻结的新继任路径/hash并调用新适配；原两条固定恢复路径继续走原严格分支。未有上述有效新manifest时拒绝该路径。",
+      "not_in_scope": [
+        "本份不实现M2完整候选装配，不改变旧139/167恢复事实。",
+        "不新增协调服务、daemon、mailbox或自动重试。",
+        "不接API、不更改全机配置、不重新分配文学任务。",
+        "不修改基线、旧锁稿或旧收据身份。"
+      ]
+    }
+  ],
+  "new_manifest_required_fields": {
+    "schema_version": 1,
+    "successor_id": "M1-R1-CONTROLLED-MERGE-SUCCESSOR-20261003",
+    "responsible_task_id": null,
+    "recorded_at": null,
+    "predecessor": {
+      "path": "data/governance/incidents/M2-RECOVERY-M0-ROUTE-SUCCESSOR-20260919.json",
+      "sha256": "7741458AD460B46B784A6CA44BCABDC2B6FFED4C3378F06C9E8B9D5C7D551A35"
+    },
+    "authority_chain_references": "七裁的P/C/A文件锁与精确接受payload C见merge-proposal.json.authorities；不新增第八个文学汇总裁。",
+    "source_transition": {
+      "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "from_critical_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "to_critical_sha256": null,
+      "actual_line_delta": "25条exact_line_operations，旧/新整行及raw哈希"
+    },
+    "registry_transition": {
+      "before": {
+        "path": "data/governance/task-receipts.tsv",
+        "length": 839933,
+        "sha256": "6F45242A8EF62D30E163EB40056C0359103D5650511616FD9F3E69E371858CEB"
+      },
+      "after": null,
+      "lifecycle_changes": [],
+      "appended_rows": [],
+      "reconstruction_sha256": "6F45242A8EF62D30E163EB40056C0359103D5650511616FD9F3E69E371858CEB"
+    },
+    "global_lock_transitions": [
+      {
+        "path": "data/alignment/zh-review.tsv",
+        "from_gate_sha256": "901E6DA2B28519BC83119B137CE569B899297FE3D7509792C0A1B9C0BF287B14",
+        "premerge_actual_sha256": "3BE1B8C7D8D9FA4BEF887D89329E237493EA2B9470DD6F156CDC60E9EECC6582",
+        "postmerge_actual_sha256": null
+      },
+      {
+        "path": "data/editorial/issues.tsv",
+        "from_gate_sha256": "0F1F5ABC3A0F067D70F35E7A40B5F2A15C8FBAE0E61CF9F8F4968CEF90C643DF",
+        "premerge_actual_sha256": "534A7677D37F1C25AABA7D58D1C07B260E02EEFA68482FA5B52BCA29E076B56B",
+        "postmerge_actual_sha256": null
+      },
+      {
+        "path": "data/editorial/issue-scopes.tsv",
+        "from_gate_sha256": "1B996DD8F5496DD5E8C267C2A8C9AA46238C695DE78DCE639468F6AE13415C8D",
+        "premerge_actual_sha256": "CC00DB4D12F9995660B2F2D3118E6DB2BEA35D0DB3985A242A6E789782D5A6F5",
+        "postmerge_actual_sha256": null
+      },
+      {
+        "path": "data/editorial/patches.json",
+        "from_gate_sha256": "B8EFBD0437C6BB1FCF9E53DD82ABF07E2F2479FE5AC19DECB9E037CB068CA26B",
+        "premerge_actual_sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE",
+        "postmerge_actual_sha256": null
+      },
+      {
+        "path": "data/editorial/typo-candidates.tsv",
+        "from_gate_sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3",
+        "premerge_actual_sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3",
+        "postmerge_actual_sha256": null
+      }
+    ],
+    "m1_dependency_transitions": "merge-proposal中182批逐项旧receipt IDs、旧locked manifest、实际前态manifest、当前scope集合、候选后manifest、实际新P/C/A、继承与内容差异类型；不得把空post态当已迁移。",
+    "historical_m0_boundary": "已锁的旧M0链、原schema/route字节引用、当前两文件差异和真实后继依据；没有依据不得伪挂旧作者。",
+    "historical_m2_boundary": {
+      "must_be_invalid": true,
+      "item_count": 1979,
+      "chinese_projection_sha256": "2623E2C345F2331C29750FEF53337065CBD997463030C89D211F48F495527F01",
+      "error_count": 2190,
+      "sorted_errors_sha256": "078F30C44144B60849FA1030AAC8B50E2C8738169737D4A5E4B12E1984926D74"
+    },
+    "current_m2_source_delta": "实际新源造成的锚/源状态/语义失效，包含新报告准确错误身份；保留原报告，不计实验材料为接受。",
+    "tp_bridge": "固定snapshot/DB/design/材料锁保持；施工当前文本与TP旧锚的局部对应记录于现有档案。",
+    "new_qa": "实际运行所得；不能填准备阶段null为true。"
+  },
+  "reversibility_owner_tests": [
+    "完整往返还原原registry raw SHA/length，包括CRLF/LF，未改列与旧ID完全相同。",
+    "一次真实合法append+546生命周期变化可重建；单个未声明append/notes变化必须失败。",
+    "对新源949同时保留境界未决，1056保留死伤未决和0186，并组合V08-09。",
+    "不删988既有三锚；25行以外增加一字必须失败。",
+    "原M0 drift没有实际后继证据时失败；原2190 digest被改时失败。",
+    "未声明新critical、伪旧task签名、旧新两条current accepted、全局差分漏列均失败。",
+    "候选文件事务任何verify失败时，所有正式前态原字节恢复；不能只恢复registry。",
+    "保持M2/M3分别独立验收，M4/TP5仍停止。"
+  ],
+  "actual_generated_paths_from_run_build": {
+    "critical": "build/zh-critical.txt",
+    "manifests": [
+      "build/manifests/volumes.jsonl",
+      "build/manifests/source-units.jsonl",
+      "build/manifests/paragraphs.jsonl",
+      "build/manifests/paratext.jsonl",
+      "build/manifests/metadata-source.json",
+      "build/manifests/zh-review-template.tsv",
+      "build/manifests/nomenclature-seed-obligations.tsv",
+      "build/manifests/n0-inventory-template.tsv",
+      "build/manifests/patch-log.jsonl"
+    ],
+    "sqlite": "build/corpus.sqlite3",
+    "run_record": "build/runs/latest.json",
+    "reports": "build/reports/{source-audit,termbase-audit,chinese-alignment-qa,nomenclature-qa,translation-qa,translation-issues-qa,milestones,pretranslation-gate}.{json,md} 的实际run_build输出（并非每个basename均有md）"
+  },
+  "qa_status": {
+    "new_code_tests_run": false,
+    "source_regeneration_run": false,
+    "formal_writes": 0,
+    "full_registry_and_m1_qa": null,
+    "blocking_read_error": "[Errno 13] Permission denied: '.\\\\data\\\\nomenclature\\\\batches\\\\M2-N0-V01-01.counter-review.json'",
+    "partial_checks": "七裁payload、25精确锚、182活跃M1三链raw输出hash/角色stage scope状态/互异身份/输入边均核过。"
+  }
+}

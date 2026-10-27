@@ -1,0 +1,104 @@
+{
+  "schema": "tp3-v3-bounded-independent-check-record-v1",
+  "batch_id": "B009",
+  "checker_task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "frozen_at_utc": "2026-10-02T19:48:50Z",
+  "state": "frozen",
+  "context_disclosure": [
+    "同一检查线程此前已完成B001、B002、B003、B005、B007盲读及生产稿核查，并完成B007-C02补核；B005阶段另曾获准读取B004检查稿C05段。",
+    "B009盲读稿先于生产稿读取并已冻结；本次核查沿用此前上下文，不称全新独立上下文。"
+  ],
+  "scope": {
+    "source_ordinals": [257, 288],
+    "source_count": 32,
+    "paragraph_count": 1921,
+    "character_count": 103577,
+    "first_paragraph": "SU-000257-P0001",
+    "last_paragraph": "SU-000288-P0060",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "inputs": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "data/research/translation-preparation/tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "source_snapshot": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+    "docs/research/translation-preparation/tp3-b009-blind.md": "29D32689C44F6D2B40455766DE49531B7EFEB7DDEFA901CCD3178683D9C7E917",
+    "build/translation-preparation/tp3-v3/b009-blind.json": "75AF0A76326FD85C48C395D0ABB61901D7EF639A1A00172332C249AD0A83562D",
+    "docs/research/translation-preparation/tp3-b009-production.md": "896BCAEE67B1361B736F0167A178698F550002CD789BDEBA7A1B9BF8E562B3A5",
+    "build/translation-preparation/tp3-v3/b009-production.json": "1FBD158227A590E56CE6279B62DEFD8713C92BB3F664B7C9DEE57EA067068531",
+    "production_record_tp2_outcome_input": "1136EB35F52E12B3268879D372D0BA1DEA1B9E7F53F093C5482362D258069AA9"
+  },
+  "reading": {
+    "method": "既定只读 source_read.py --window，Python -B；源窗口完整显示；精确全书查询只用于定位。",
+    "phase_order": ["冻结三源盲读稿", "读取并核验生产稿与记录", "逐项原文核查及查漏", "冻结本报告与记录"],
+    "blind_sample": {
+      "sources": ["SU-000257", "SU-000272", "SU-000288"],
+      "paragraphs": 181,
+      "characters": 9648,
+      "free_of_extra_reference_budget": true,
+      "display_recovery": "SU-000257首次GBK显示不可读，随后UTF-8完整重读；无段落缺口。"
+    },
+    "check_full_source_windows": [
+      {"unit_id":"SU-000269","first":"SU-000269-P0001","last":"SU-000269-P0061","paragraphs":61,"characters":3115,"complete":true},
+      {"unit_id":"SU-000271","first":"SU-000271-P0001","last":"SU-000271-P0061","paragraphs":61,"characters":3143,"complete":true},
+      {"unit_id":"SU-000275","first":"SU-000275-P0001","last":"SU-000275-P0114","paragraphs":114,"characters":6266,"complete":true},
+      {"unit_id":"SU-000276","first":"SU-000276-P0001","last":"SU-000276-P0057","paragraphs":57,"characters":3176,"complete":true},
+      {"unit_id":"SU-000278","first":"SU-000278-P0001","last":"SU-000278-P0064","paragraphs":64,"characters":3174,"complete":true},
+      {"unit_id":"SU-000279","first":"SU-000279-P0001","last":"SU-000279-P0058","paragraphs":58,"characters":3103,"complete":true},
+      {"unit_id":"SU-000283","first":"SU-000283-P0001","last":"SU-000283-P0054","paragraphs":54,"characters":3145,"complete":true},
+      {"unit_id":"SU-000311","first":"SU-000311-P0001","last":"SU-000311-P0075","paragraphs":75,"characters":3287,"complete":true},
+      {"unit_id":"SU-000312","first":"SU-000312-P0001","last":"SU-000312-P0057","paragraphs":57,"characters":3116,"complete":true},
+      {"unit_id":"SU-000314","first":"SU-000314-P0001","last":"SU-000314-P0067","paragraphs":67,"characters":3603,"complete":true},
+      {"unit_id":"SU-000281","first":"SU-000281-P0001","last":"SU-000281-P0049","paragraphs":49,"characters":3149,"complete":true},
+      {"unit_id":"SU-000285","first":"SU-000285-P0001","last":"SU-000285-P0052","paragraphs":52,"characters":3187,"complete":true},
+      {"unit_id":"SU-000286","first":"SU-000286-P0001","last":"SU-000286-P0055","paragraphs":55,"characters":3088,"complete":true},
+      {"unit_id":"SU-000287","first":"SU-000287-P0001","last":"SU-000287-P0057","paragraphs":57,"characters":3089,"complete":true},
+      {"unit_id":"SU-000284","first":"SU-000284-P0001","last":"SU-000284-P0056","paragraphs":56,"characters":3202,"complete":true},
+      {"unit_id":"SU-000607","first":"SU-000607-P0001","last":"SU-000607-P0053","paragraphs":53,"characters":3125,"complete":true},
+      {"unit_id":"SU-000289","first":"SU-000289-P0001","last":"SU-000289-P0066","paragraphs":66,"characters":3239,"complete":true}
+    ],
+    "check_window_totals": {"sources":17,"paragraphs":1056,"characters":57207,"all_complete":true,"outside_batch_sources":["SU-000607"]},
+    "full_book_exact_queries": [
+      {"query":"回鼎","hits":9,"complete_results":true,"read_evidence":"SU-000283, SU-000311, SU-000312, SU-000314 relevant hits; these complete source windows were read."},
+      {"query":"禁灵术","hits":0,"complete_results":true},
+      {"query":"禁灵之术","hits":2,"complete_results":true,"read_evidence":"SU-000275-P0077–P0078 in complete SU-000275 window."},
+      {"query":"仙界之粮","hits":8,"complete_results":true,"read_evidence":"Hits occur in SU-000286, SU-000287, SU-000288; all three source windows were fully read (SU-000288 in blind stage)."},
+      {"query":"种子","hits":34,"complete_results":true,"read_evidence":"Relevant SU-000284-P0039–P0040 in complete SU-000284 window; hit count does not establish absence of differently worded later effects."},
+      {"query":"仙兽之粮","hits":5,"complete_results":true,"read_evidence":"SU-000286-P0013 and SU-000607-P0044 were read in complete source windows."},
+      {"query":"洗灵之木","hits":6,"complete_results":true,"read_evidence":"Relevant SU-000287 and SU-000289 uses in complete source windows; SU-000299-P0030 was returned but not followed by a full source read."}
+    ],
+    "extra_reference_budget": {"used":24,"limit":24,"complete_source_windows":17,"full_book_queries":7,"truncation_recovery_calls":0,"truncation_remaining":false}
+  },
+  "candidate_dispositions": [
+    {"id":"B009-C01","disposition":"retain_narrow","judgment":"保留意境来源与化神叙述层次；不把意境、元婴、元神、化神、天地之力并一或扩展成全体系。"},
+    {"id":"B009-C02","disposition":"retain","judgment":"保留九十九组小成、九组消耗、有限范围、仙界之气修士例外及九百九十九组中成未成条件；不外推实战或器物全史。"},
+    {"id":"B009-C03","disposition":"retain_correct_scope","judgment":"将“三种用途”修正为取得、凝练/储存、雨鼎牵引及结晶吞服；并入洗灵之木较弱吸收的最小提醒，不另建卡。"},
+    {"id":"B009-C04","disposition":"retain_narrow","judgment":"保留区域与约一炷香条件、所属修真星及两次偏移事实；所得回鼎未实测，目的地和偏移条件仍未知。"},
+    {"id":"B009-C05","disposition":"retain_correct_scope","judgment":"保留说话者与孙雷推测层次；后文确认更广仙兽之粮类别回指，黑色细丝来源及吞骸繁殖说仍未证。"},
+    {"id":"B009-C06","disposition":"retain_narrow","judgment":"保留王林有意扰乱、红蝶短暂失机后继续追杀；王林对种子后效的判断不是已证结果。"}
+  ],
+  "blind_omission_review": {
+    "SU-000257": "视角和大牛醒后确认属局部普通段落处理，本批无候选依赖，不增补。",
+    "SU-000272": "术语关系并入B009-C01。",
+    "SU-000288": "孙雷猜测与王林观察并入B009-C05；SU-000607补核修正更广类别的回指状态。",
+    "additional_unselected_item": "未发现需独立新增的遗漏项。"
+  },
+  "anchor_check": {
+    "method": "冻结前对报告显式段落锚点作只读登记存在性核对；完整窗口阅读仍是文学事实判断依据。",
+    "status": "passed",
+    "explicit_anchors_checked": 21,
+    "missing_anchors": 0,
+    "source_window_registry_counts_match": true
+  },
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b009-check.md",
+    "report_sha256": "576D031EF2154E53422F38289A00F0647F8BF56AC62F958C3F89B89E8F08CF9A",
+    "record_path": "build/translation-preparation/tp3-v3/b009-check.json",
+    "record_sha256": null
+  }
+}

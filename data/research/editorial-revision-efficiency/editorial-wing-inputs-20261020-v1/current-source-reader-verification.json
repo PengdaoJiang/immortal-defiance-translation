@@ -1,0 +1,37 @@
+{
+  "kind": "real-current-item-and-source-read",
+  "elapsed_seconds": 9.28772530000424,
+  "exit_code": 0,
+  "runtime_sha256": "42CAAC45F6B21A05E69C908C765513B8342BF8333EEDB54F6BE57B09D5C28558",
+  "pointer_sha256": "6BC62902694D7B038DF9296191413E100C4AF832950B3C54AA58D4BD1983C9EF",
+  "version_id": "DD1731617C70A1D8B42BA839FAA1C6A09F09B10874326EC1082C6E0C31F0C1F9",
+  "source_paragraph_count": 21,
+  "source_matches_frozen_experiment": true,
+  "source_rows_sha256": "2F8FF2FCDBCBB35C8ED16FF66B3B6B79943E8911E89107E55773340C93252F72",
+  "critical_source": {
+    "bytes": 20375178,
+    "path": "build/zh-critical.txt",
+    "sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A"
+  },
+  "output_sha256": "3008574AABC2C2CF62A3712D4E606240FB6AA8B10F4FA3FCABBE0C9588B33373",
+  "output_bytes": 220858,
+  "scope_item_ids": [
+    "NOM-002445"
+  ],
+  "new_model_calls": 0,
+  "regression": {
+    "command": "python -B -m unittest tests.test_editorial_current_context tests.test_editorial_current_pilot -q",
+    "tests_run": 18,
+    "elapsed_seconds": 108.369,
+    "exit_code": 0,
+    "result": "OK; technical regression only, not literary acceptance or request-latency evidence"
+  },
+  "publication": false,
+  "scope": "Post-experiment technical reader check only; not a rerun of literary judgments.",
+  "source_expected_from": "build/editorial-wing-inputs-20261020-v1/wing-a.json",
+  "limitations": [
+    "Exact requested paragraphs only; no inferred full context or literary dependency coverage.",
+    "The observed 9.3-second read does not include deciding which source window is sufficient, literary adjudication or publication.",
+    "No model calls, formal config change or source/version mutation."
+  ]
+}

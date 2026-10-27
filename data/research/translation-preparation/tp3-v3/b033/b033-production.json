@@ -1,0 +1,577 @@
+{
+  "batch_id": "B033",
+  "task_id": "01a0ff26-b3e3-7ec0-b8d1-97fcb35a8715",
+  "task_id_identity_source": "本 job stdout.jsonl 第一条 thread.started 事件；未使用 owner 或继承环境 ID。",
+  "requested_model": "Luna",
+  "requested_effort": "max",
+  "model_verification_limit": "这是本次请求设置；未声称服务端独立核实实际模型或推理档位。",
+  "started_at": "2026-10-03T00:25:21Z",
+  "started_at_basis": "本 job 宿主文件最早 CreationTime（Asia/Shanghai 2026-10-03 08:25:21）；thread.started 事件本身未提供时间戳，故为宿主时间代理值。",
+  "completed_at": "2026-10-03T00:51:32Z",
+  "scope": {
+    "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+    "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_first": 1025,
+    "source_last": 1056,
+    "source_count": 32,
+    "paragraph_count": 1628,
+    "body_character_count": 101840,
+    "first_anchor": "SU-001025-P0001",
+    "last_anchor": "SU-001056-P0059"
+  },
+  "source_snapshot": {
+    "path": "./build/zh-critical.txt",
+    "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+  },
+  "instructions_and_inputs": [
+    {
+      "label": "project_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "label": "reading_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "label": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "label": "normal_resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "label": "execution_adjustment",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "label": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "label": "source_snapshot",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "label": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  ],
+  "full_windows": {
+    "reader_command_template": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window n n",
+    "actual_complete_windows": 32,
+    "actual_display_truncations": 0,
+    "windows": [
+      {
+        "source_number": 1025,
+        "command": "source_read.py --window 1025 1025",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 64,
+        "body_character_count": 3364,
+        "first_anchor": "SU-001025-P0001",
+        "last_anchor": "SU-001025-P0064"
+      },
+      {
+        "source_number": 1026,
+        "command": "source_read.py --window 1026 1026",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 59,
+        "body_character_count": 2975,
+        "first_anchor": "SU-001026-P0001",
+        "last_anchor": "SU-001026-P0059"
+      },
+      {
+        "source_number": 1027,
+        "command": "source_read.py --window 1027 1027",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 56,
+        "body_character_count": 3222,
+        "first_anchor": "SU-001027-P0001",
+        "last_anchor": "SU-001027-P0056"
+      },
+      {
+        "source_number": 1028,
+        "command": "source_read.py --window 1028 1028",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 52,
+        "body_character_count": 3147,
+        "first_anchor": "SU-001028-P0001",
+        "last_anchor": "SU-001028-P0052"
+      },
+      {
+        "source_number": 1029,
+        "command": "source_read.py --window 1029 1029",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 59,
+        "body_character_count": 3490,
+        "first_anchor": "SU-001029-P0001",
+        "last_anchor": "SU-001029-P0059"
+      },
+      {
+        "source_number": 1030,
+        "command": "source_read.py --window 1030 1030",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 53,
+        "body_character_count": 3060,
+        "first_anchor": "SU-001030-P0001",
+        "last_anchor": "SU-001030-P0053"
+      },
+      {
+        "source_number": 1031,
+        "command": "source_read.py --window 1031 1031",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 71,
+        "body_character_count": 4402,
+        "first_anchor": "SU-001031-P0001",
+        "last_anchor": "SU-001031-P0071"
+      },
+      {
+        "source_number": 1032,
+        "command": "source_read.py --window 1032 1032",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 56,
+        "body_character_count": 3160,
+        "first_anchor": "SU-001032-P0001",
+        "last_anchor": "SU-001032-P0056"
+      },
+      {
+        "source_number": 1033,
+        "command": "source_read.py --window 1033 1033",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 32,
+        "body_character_count": 2087,
+        "first_anchor": "SU-001033-P0001",
+        "last_anchor": "SU-001033-P0032"
+      },
+      {
+        "source_number": 1034,
+        "command": "source_read.py --window 1034 1034",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 44,
+        "body_character_count": 3128,
+        "first_anchor": "SU-001034-P0001",
+        "last_anchor": "SU-001034-P0044"
+      },
+      {
+        "source_number": 1035,
+        "command": "source_read.py --window 1035 1035",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 50,
+        "body_character_count": 3120,
+        "first_anchor": "SU-001035-P0001",
+        "last_anchor": "SU-001035-P0050"
+      },
+      {
+        "source_number": 1036,
+        "command": "source_read.py --window 1036 1036",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 48,
+        "body_character_count": 3168,
+        "first_anchor": "SU-001036-P0001",
+        "last_anchor": "SU-001036-P0048"
+      },
+      {
+        "source_number": 1037,
+        "command": "source_read.py --window 1037 1037",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 49,
+        "body_character_count": 3128,
+        "first_anchor": "SU-001037-P0001",
+        "last_anchor": "SU-001037-P0049"
+      },
+      {
+        "source_number": 1038,
+        "command": "source_read.py --window 1038 1038",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 53,
+        "body_character_count": 3204,
+        "first_anchor": "SU-001038-P0001",
+        "last_anchor": "SU-001038-P0053"
+      },
+      {
+        "source_number": 1039,
+        "command": "source_read.py --window 1039 1039",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 54,
+        "body_character_count": 3296,
+        "first_anchor": "SU-001039-P0001",
+        "last_anchor": "SU-001039-P0054"
+      },
+      {
+        "source_number": 1040,
+        "command": "source_read.py --window 1040 1040",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 47,
+        "body_character_count": 3154,
+        "first_anchor": "SU-001040-P0001",
+        "last_anchor": "SU-001040-P0047"
+      },
+      {
+        "source_number": 1041,
+        "command": "source_read.py --window 1041 1041",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 47,
+        "body_character_count": 3202,
+        "first_anchor": "SU-001041-P0001",
+        "last_anchor": "SU-001041-P0047"
+      },
+      {
+        "source_number": 1042,
+        "command": "source_read.py --window 1042 1042",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 48,
+        "body_character_count": 3093,
+        "first_anchor": "SU-001042-P0001",
+        "last_anchor": "SU-001042-P0048"
+      },
+      {
+        "source_number": 1043,
+        "command": "source_read.py --window 1043 1043",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 40,
+        "body_character_count": 3084,
+        "first_anchor": "SU-001043-P0001",
+        "last_anchor": "SU-001043-P0040"
+      },
+      {
+        "source_number": 1044,
+        "command": "source_read.py --window 1044 1044",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 52,
+        "body_character_count": 3167,
+        "first_anchor": "SU-001044-P0001",
+        "last_anchor": "SU-001044-P0052"
+      },
+      {
+        "source_number": 1045,
+        "command": "source_read.py --window 1045 1045",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 46,
+        "body_character_count": 3163,
+        "first_anchor": "SU-001045-P0001",
+        "last_anchor": "SU-001045-P0046"
+      },
+      {
+        "source_number": 1046,
+        "command": "source_read.py --window 1046 1046",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 44,
+        "body_character_count": 3061,
+        "first_anchor": "SU-001046-P0001",
+        "last_anchor": "SU-001046-P0044"
+      },
+      {
+        "source_number": 1047,
+        "command": "source_read.py --window 1047 1047",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 54,
+        "body_character_count": 3081,
+        "first_anchor": "SU-001047-P0001",
+        "last_anchor": "SU-001047-P0054"
+      },
+      {
+        "source_number": 1048,
+        "command": "source_read.py --window 1048 1048",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 47,
+        "body_character_count": 3149,
+        "first_anchor": "SU-001048-P0001",
+        "last_anchor": "SU-001048-P0047"
+      },
+      {
+        "source_number": 1049,
+        "command": "source_read.py --window 1049 1049",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 53,
+        "body_character_count": 3308,
+        "first_anchor": "SU-001049-P0001",
+        "last_anchor": "SU-001049-P0053"
+      },
+      {
+        "source_number": 1050,
+        "command": "source_read.py --window 1050 1050",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 52,
+        "body_character_count": 3211,
+        "first_anchor": "SU-001050-P0001",
+        "last_anchor": "SU-001050-P0052"
+      },
+      {
+        "source_number": 1051,
+        "command": "source_read.py --window 1051 1051",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 45,
+        "body_character_count": 3208,
+        "first_anchor": "SU-001051-P0001",
+        "last_anchor": "SU-001051-P0045"
+      },
+      {
+        "source_number": 1052,
+        "command": "source_read.py --window 1052 1052",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 49,
+        "body_character_count": 3139,
+        "first_anchor": "SU-001052-P0001",
+        "last_anchor": "SU-001052-P0049"
+      },
+      {
+        "source_number": 1053,
+        "command": "source_read.py --window 1053 1053",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 47,
+        "body_character_count": 3094,
+        "first_anchor": "SU-001053-P0001",
+        "last_anchor": "SU-001053-P0047"
+      },
+      {
+        "source_number": 1054,
+        "command": "source_read.py --window 1054 1054",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 48,
+        "body_character_count": 3057,
+        "first_anchor": "SU-001054-P0001",
+        "last_anchor": "SU-001054-P0048"
+      },
+      {
+        "source_number": 1055,
+        "command": "source_read.py --window 1055 1055",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 50,
+        "body_character_count": 3189,
+        "first_anchor": "SU-001055-P0001",
+        "last_anchor": "SU-001055-P0050"
+      },
+      {
+        "source_number": 1056,
+        "command": "source_read.py --window 1056 1056",
+        "complete_and_actually_read": true,
+        "display_truncated": false,
+        "paragraph_count": 59,
+        "body_character_count": 3529,
+        "first_anchor": "SU-001056-P0001",
+        "last_anchor": "SU-001056-P0059"
+      }
+    ]
+  },
+  "display_gaps_and_recovery": {
+    "source_text_gaps": [],
+    "launch_errors": [
+      {
+        "source": 1028,
+        "reason": "工作目录/输入拼写错误，阅读器未启动、无原文输出",
+        "recovery": "正确命令随后完整显示并阅读"
+      },
+      {
+        "source": 1041,
+        "reason": "工作目录/输入拼写错误，阅读器未启动、无原文输出",
+        "recovery": "正确命令随后完整显示并阅读"
+      },
+      {
+        "source": 1044,
+        "reason": "工作目录/输入拼写错误，阅读器未启动、无原文输出",
+        "recovery": "正确命令随后完整显示并阅读"
+      },
+      {
+        "source": 1048,
+        "reason": "工作目录/输入拼写错误，阅读器未启动、无原文输出",
+        "recovery": "正确命令随后完整显示并阅读"
+      }
+    ],
+    "broad_query_display_truncations": "朱雀墓、剑灵、木冰眉、铃铛四个宽查询的工具/UI结果列表被截断；未将其当作完整命中清单。候选证据由完整初读窗口及定向检索/段落复读支持。"
+  },
+  "extra_queries": {
+    "trigger_count": 14,
+    "queries": [
+      {
+        "term": "朱雀墓",
+        "hits": 112,
+        "display": "truncated",
+        "read_scope": "broad result list partially displayed; no complete inventory claimed"
+      },
+      {
+        "term": "托森使者",
+        "hits": 2,
+        "display": "complete",
+        "read_anchors": [
+          "SU-001028-P0052",
+          "SU-001031-P0009"
+        ]
+      },
+      {
+        "term": "剑灵",
+        "hits": 106,
+        "display": "truncated",
+        "read_scope": "broad result list partially displayed; no complete inventory claimed"
+      },
+      {
+        "term": "木冰眉",
+        "hits": 306,
+        "display": "truncated",
+        "read_scope": "broad result list partially displayed; no complete inventory claimed"
+      },
+      {
+        "term": "第九分身",
+        "hits": 3,
+        "display": "complete",
+        "read_anchors": [
+          "SU-001044-P0052",
+          "SU-001052-P0002",
+          "SU-001052-P0004"
+        ]
+      },
+      {
+        "term": "铃铛",
+        "hits": 111,
+        "display": "truncated",
+        "read_scope": "broad result list partially displayed; no complete inventory claimed"
+      },
+      {
+        "term": "火灵龙",
+        "hits": 2,
+        "display": "complete",
+        "read_anchors": [
+          "SU-001053-P0024",
+          "SU-001053-P0035"
+        ]
+      },
+      {
+        "term": "火龙灵",
+        "hits": 1,
+        "display": "complete",
+        "read_anchors": [
+          "SU-001052-P0025"
+        ]
+      },
+      {
+        "term": "雨之仙剑剑灵",
+        "hits": 4,
+        "display": "complete",
+        "read_anchors": [
+          "SU-000624-P0016",
+          "SU-000624-P0046",
+          "SU-000624-P0051",
+          "SU-001038-P0020"
+        ],
+        "out_of_scope_snippets": "SU-000624 matches were query snippets only; no full source window was read"
+      },
+      {
+        "term": "铁剑之灵",
+        "hits": 1,
+        "display": "complete",
+        "read_anchors": [
+          "SU-001034-P0003"
+        ]
+      },
+      {
+        "term": "一模一样的铁剑",
+        "hits": 2,
+        "display": "complete",
+        "read_anchors": [
+          "SU-001028-P0052",
+          "SU-001031-P0009"
+        ]
+      },
+      {
+        "term": "无音的狂笑",
+        "hits": 2,
+        "display": "complete",
+        "read_anchors": [
+          "SU-001047-P0031",
+          "SU-001047-P0034"
+        ]
+      },
+      {
+        "term": "他苏醒了……不对，不是他",
+        "hits": 1,
+        "display": "complete",
+        "read_anchors": [
+          "SU-001047-P0040"
+        ]
+      },
+      {
+        "term": "古铜铃铛",
+        "hits": 1,
+        "display": "complete",
+        "read_anchors": [
+          "SU-001026-P0002"
+        ]
+      }
+    ]
+  },
+  "paragraph_rereads": {
+    "trigger_count": 18,
+    "anchors": [
+      "SU-001029-P0004",
+      "SU-001034-P0003",
+      "SU-001034-P0037",
+      "SU-001038-P0020",
+      "SU-001037-P0016",
+      "SU-001044-P0052",
+      "SU-001052-P0005",
+      "SU-001026-P0003",
+      "SU-001047-P0031",
+      "SU-001047-P0037",
+      "SU-001047-P0040",
+      "SU-001048-P0021",
+      "SU-001052-P0025",
+      "SU-001053-P0024",
+      "SU-001053-P0034",
+      "SU-001053-P0035",
+      "SU-001054-P0004",
+      "SU-001025-P0030"
+    ],
+    "all_displayed_and_read": true
+  },
+  "candidate_count": 6,
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b033-b034-20261003/job-01/production.md",
+    "sha256": "D5D0F5C07B2C95A2C2ECCDB97D108F6A1C8DC73589524F5D0BC63083A3B39484"
+  },
+  "unresolved": [
+    "铁剑剑灵身份及两把相似铁剑的更深关系。",
+    "SU-001026-P0043 柳眉声音的说话者。",
+    "无音狂笑的声源；两处铃声事件的具体因果。",
+    "火灵、火龙灵、火灵龙的术语关系是否稳定专名。",
+    "心神与神识的范围对照是否适用于本处以外语境。",
+    "四个宽查询的完整命中列表未作为本次候选证据读取；不据其截断显示作缺席判断。"
+  ]
+}

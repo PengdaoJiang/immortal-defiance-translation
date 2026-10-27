@@ -1,0 +1,174 @@
+{
+  "status": "pass for this scoped mechanical preparation only; not full candidate validation or acceptance",
+  "checks": [
+    {
+      "check": "four ED03 lock hashes",
+      "status": "pass",
+      "detail": "all four exact hashes verified before materialization"
+    },
+    {
+      "check": "route scope and gap counts",
+      "status": "pass",
+      "detail": {
+        "selections": {
+          "wanglin": 15,
+          "places": 369,
+          "measures": 18,
+          "materials": 146,
+          "formations": 78,
+          "0078": 18
+        },
+        "gaps": {
+          "formations": 68,
+          "places": 305,
+          "materials": 118,
+          "measures": 10,
+          "wanglin": 8
+        },
+        "gap_statuses": {
+          "no-exact-rendering-row": 498,
+          "locked-multi-expression-single-field-limit": 4,
+          "exact-form-row-rejected": 7
+        }
+      }
+    },
+    {
+      "check": "locked P source evidence",
+      "status": "pass with one isolated value discrepancy",
+      "detail": {
+        "selected_records_with_exact_P_value": 508,
+        "mismatch_items": [
+          "NOM-003126"
+        ],
+        "mismatch_payload": "candidate/projection-mismatches-for-root.jsonl"
+      }
+    },
+    {
+      "check": "effective A file hashes",
+      "status": "pass",
+      "detail": "each of 509 items resolves to its exact ED03 A path and hash"
+    },
+    {
+      "check": "existing rendering reuse",
+      "status": "pass",
+      "detail": "135 exact rows inherited; 509 local refs added; no standard REND ID assigned; seven rejected rows retained only as history"
+    },
+    {
+      "check": "multi-expression preservation",
+      "status": "pass",
+      "detail": "four selected multi-expression entries retained verbatim as whole conditional expression sets"
+    },
+    {
+      "check": "precedent associations",
+      "status": "pass",
+      "detail": {
+        "existing_item_bound_associations": 237,
+        "items_without_existing_precedent": 282,
+        "new_ENPR_ids": 0
+      }
+    },
+    {
+      "check": "owner projection",
+      "status": "pass",
+      "detail": {
+        "items": 644,
+        "linked_items": 318,
+        "unresolved_current_owner_ids": 0
+      }
+    },
+    {
+      "check": "form inheritance",
+      "status": "pass",
+      "detail": {
+        "existing_form_rows": 85,
+        "places_A_forms": 55,
+        "new_FORM_ids": 0
+      }
+    },
+    {
+      "check": "places A after payload",
+      "status": "pass",
+      "detail": {
+        "operations": 182,
+        "actual_uses": 175
+      }
+    },
+    {
+      "check": "materials A after payload",
+      "status": "pass",
+      "detail": {
+        "effective_replacements": 10,
+        "full_usage_map_copied": true
+      }
+    },
+    {
+      "check": "formations A after payload",
+      "status": "pass",
+      "detail": {
+        "operations": 21,
+        "surface_use_rows": 3175,
+        "operation_records": 21
+      }
+    },
+    {
+      "check": "measures A after payload",
+      "status": "pass",
+      "detail": {
+        "row_overrides": 18,
+        "base_map_overrides": 3,
+        "prose_overrides": 3
+      }
+    },
+    {
+      "check": "Wang Lin A after payload",
+      "status": "pass",
+      "detail": {
+        "exact_late_A_uses": 51,
+        "base_use_map_copied": true
+      }
+    },
+    {
+      "check": "0078 inherited use payload",
+      "status": "pass",
+      "detail": {
+        "rows": 2041,
+        "byte_identical_to_ED03": true
+      }
+    },
+    {
+      "check": "source revision binding",
+      "status": "pass",
+      "detail": {
+        "paragraphs": 2,
+        "critical_sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+        "paragraph_manifest_sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204"
+      }
+    },
+    {
+      "check": "0079 shared-head interface",
+      "status": "pass with root handoff",
+      "detail": {
+        "item_id": "NOM-001389",
+        "ED03_before": "Celestial Venerable’s Nie Trials",
+        "A_after": "Heavenly Venerable’s Nie Trials",
+        "linked_candidate_id": "REND-004319"
+      }
+    },
+    {
+      "check": "owner interface handoff",
+      "status": "pass",
+      "detail": "NOM-000813/ENT-0348 historical route resolved to NOM-000514/ENT-0199; no persons or organizations table edited"
+    },
+    {
+      "check": "acceptance and IDs",
+      "status": "pass",
+      "detail": "no receipt, acceptance state, or new standard REND/ENPR/TERM/ENT/FORM/NAME/ALIAS/TERMVAR ID generated"
+    }
+  ],
+  "not_checked": [
+    "final cross-stream combination and shared ID allocation",
+    "full standard pipeline validation and project QA",
+    "current M2 successor acceptance and final source-version binding",
+    "literary re-review or independent C/A; this job does not perform those roles"
+  ]
+}

@@ -1,0 +1,979 @@
+{
+  "batch_id": "B055",
+  "task_id": "01a0ffcf-a237-7bc0-b493-8852f6dd3763",
+  "task_id_source": {
+    "path": "./build/translation-preparation/tp3-cli-b055-20261003/job-01/stdout.jsonl",
+    "event": "first thread.started event",
+    "thread_id": "01a0ffcf-a237-7bc0-b493-8852f6dd3763",
+    "provenance_note": "取自宿主维护文件中的真实事件；未使用 owner 或继承的环境ID作为自身身份。"
+  },
+  "requested_model": {
+    "model": "Luna",
+    "effort": "max",
+    "requested_label": "Luna/max",
+    "server_verification": "无法从本地记录独立核实服务端实际模型或effort。"
+  },
+  "started_at": null,
+  "started_at_note": "精确开始时刻未记录；首次取得的时钟时间为2026-10-03T03:31:05Z，发生在首个双源窗口已完成之后，故不回填为开始时间。",
+  "completed_at": "2026-10-03T04:06:53Z",
+  "completed_at_note": "整理并写出本次两份产物时读取的UTC时钟值。",
+  "inputs": [
+    {
+      "role": "project instructions",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "role": "TP3 reading instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "TP3 criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "normal resource entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest execution adjustment",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "source scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "immutable Chinese text snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "read-only source reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  ],
+  "scope": {
+    "source_units": [
+      "SU-001729",
+      "SU-001760"
+    ],
+    "source_count": 32,
+    "paragraph_count": 1775,
+    "body_characters": 99953,
+    "first_paragraph_id": "SU-001729-P0001",
+    "last_paragraph_id": "SU-001760-P0058",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+  },
+  "initial_reading": {
+    "method": "指定source_read.py，以--window每次读取两个相邻源；逐段显示并由Codex实际阅读全文。",
+    "complete_windows": 16,
+    "source_units_read": 32,
+    "paragraphs_read": 1775,
+    "body_characters_read": 99953,
+    "first_paragraph_id": "SU-001729-P0001",
+    "last_paragraph_id": "SU-001760-P0058",
+    "windows": [
+      {
+        "window_no": 1,
+        "source_units": [
+          "SU-001729",
+          "SU-001730"
+        ],
+        "command": "source_read.py --window 1729 1730",
+        "paragraphs": 115,
+        "body_characters": 6497,
+        "first_paragraph_id": "SU-001729-P0001",
+        "last_paragraph_id": "SU-001730-P0055",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 2,
+        "source_units": [
+          "SU-001731",
+          "SU-001732"
+        ],
+        "command": "source_read.py --window 1731 1732",
+        "paragraphs": 100,
+        "body_characters": 5256,
+        "first_paragraph_id": "SU-001731-P0001",
+        "last_paragraph_id": "SU-001732-P0036",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 3,
+        "source_units": [
+          "SU-001733",
+          "SU-001734"
+        ],
+        "command": "source_read.py --window 1733 1734",
+        "paragraphs": 107,
+        "body_characters": 6230,
+        "first_paragraph_id": "SU-001733-P0001",
+        "last_paragraph_id": "SU-001734-P0053",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 4,
+        "source_units": [
+          "SU-001735",
+          "SU-001736"
+        ],
+        "command": "source_read.py --window 1735 1736",
+        "paragraphs": 119,
+        "body_characters": 6251,
+        "first_paragraph_id": "SU-001735-P0001",
+        "last_paragraph_id": "SU-001736-P0057",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 5,
+        "source_units": [
+          "SU-001737",
+          "SU-001738"
+        ],
+        "command": "source_read.py --window 1737 1738",
+        "paragraphs": 119,
+        "body_characters": 6259,
+        "first_paragraph_id": "SU-001737-P0001",
+        "last_paragraph_id": "SU-001738-P0059",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 6,
+        "source_units": [
+          "SU-001739",
+          "SU-001740"
+        ],
+        "command": "source_read.py --window 1739 1740",
+        "paragraphs": 104,
+        "body_characters": 6272,
+        "first_paragraph_id": "SU-001739-P0001",
+        "last_paragraph_id": "SU-001740-P0053",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 7,
+        "source_units": [
+          "SU-001741",
+          "SU-001742"
+        ],
+        "command": "source_read.py --window 1741 1742",
+        "paragraphs": 111,
+        "body_characters": 6309,
+        "first_paragraph_id": "SU-001741-P0001",
+        "last_paragraph_id": "SU-001742-P0055",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 8,
+        "source_units": [
+          "SU-001743",
+          "SU-001744"
+        ],
+        "command": "source_read.py --window 1743 1744",
+        "paragraphs": 118,
+        "body_characters": 6325,
+        "first_paragraph_id": "SU-001743-P0001",
+        "last_paragraph_id": "SU-001744-P0061",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 9,
+        "source_units": [
+          "SU-001745",
+          "SU-001746"
+        ],
+        "command": "source_read.py --window 1745 1746",
+        "paragraphs": 102,
+        "body_characters": 6198,
+        "first_paragraph_id": "SU-001745-P0001",
+        "last_paragraph_id": "SU-001746-P0049",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 10,
+        "source_units": [
+          "SU-001747",
+          "SU-001748"
+        ],
+        "command": "source_read.py --window 1747 1748",
+        "paragraphs": 115,
+        "body_characters": 6267,
+        "first_paragraph_id": "SU-001747-P0001",
+        "last_paragraph_id": "SU-001748-P0050",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 11,
+        "source_units": [
+          "SU-001749",
+          "SU-001750"
+        ],
+        "command": "source_read.py --window 1749 1750",
+        "paragraphs": 111,
+        "body_characters": 6341,
+        "first_paragraph_id": "SU-001749-P0001",
+        "last_paragraph_id": "SU-001750-P0053",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 12,
+        "source_units": [
+          "SU-001751",
+          "SU-001752"
+        ],
+        "command": "source_read.py --window 1751 1752",
+        "paragraphs": 110,
+        "body_characters": 6284,
+        "first_paragraph_id": "SU-001751-P0001",
+        "last_paragraph_id": "SU-001752-P0058",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 13,
+        "source_units": [
+          "SU-001753",
+          "SU-001754"
+        ],
+        "command": "source_read.py --window 1753 1754",
+        "paragraphs": 108,
+        "body_characters": 6315,
+        "first_paragraph_id": "SU-001753-P0001",
+        "last_paragraph_id": "SU-001754-P0053",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 14,
+        "source_units": [
+          "SU-001755",
+          "SU-001756"
+        ],
+        "command": "source_read.py --window 1755 1756",
+        "paragraphs": 106,
+        "body_characters": 6352,
+        "first_paragraph_id": "SU-001755-P0001",
+        "last_paragraph_id": "SU-001756-P0056",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 15,
+        "source_units": [
+          "SU-001757",
+          "SU-001758"
+        ],
+        "command": "source_read.py --window 1757 1758",
+        "paragraphs": 118,
+        "body_characters": 6461,
+        "first_paragraph_id": "SU-001757-P0001",
+        "last_paragraph_id": "SU-001758-P0060",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      },
+      {
+        "window_no": 16,
+        "source_units": [
+          "SU-001759",
+          "SU-001760"
+        ],
+        "command": "source_read.py --window 1759 1760",
+        "paragraphs": 112,
+        "body_characters": 6336,
+        "first_paragraph_id": "SU-001759-P0001",
+        "last_paragraph_id": "SU-001760-P0058",
+        "complete_display": true,
+        "read_in_full": true,
+        "truncated": false
+      }
+    ],
+    "truncated_windows": [],
+    "supplemental_window_reads": [],
+    "display_gaps": [],
+    "note": "16个窗口各含两个源；一条进度文字曾误写16/32个源，随即更正为16个双源窗口=32/32个源，不影响实际阅读或覆盖。范围中SU-001730与SU-001731均出现“第1740章”，按源ID保留，不重编号。"
+  },
+  "additional_exposure": {
+    "query_invocations": 10,
+    "unique_queries": 8,
+    "fully_displayed_query_hits": 225,
+    "queries": [
+      {
+        "query": "比目鱼",
+        "hits": 1,
+        "read_paragraphs": 1,
+        "source_units": [
+          "SU-001757"
+        ],
+        "paragraph_refs": [
+          "SU-001757-P0010"
+        ],
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "query": "第七魂为紫色",
+        "hits": 1,
+        "read_paragraphs": 1,
+        "source_units": [
+          "SU-001739"
+        ],
+        "paragraph_refs": [
+          "SU-001739-P0012"
+        ],
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "query": "第七魄",
+        "hits": 13,
+        "read_paragraphs": 13,
+        "source_units": [
+          "SU-001712",
+          "SU-001737",
+          "SU-001739"
+        ],
+        "paragraph_refs": [
+          "SU-001712-P0038",
+          "SU-001712-P0040",
+          "SU-001712-P0050",
+          "SU-001737-P0013-P0016",
+          "SU-001739-P0009-P0013",
+          "SU-001739-P0015"
+        ],
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "query": "最后一次，唤一声",
+        "hits": 1,
+        "read_paragraphs": 1,
+        "source_units": [
+          "SU-001740"
+        ],
+        "paragraph_refs": [
+          "SU-001740-P0048"
+        ],
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "query": "最后一声师尊",
+        "hits": 2,
+        "read_paragraphs": 2,
+        "source_units": [
+          "SU-001741"
+        ],
+        "paragraph_refs": [
+          "SU-001741-P0045",
+          "SU-001741-P0050"
+        ],
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "query": "谢青",
+        "hits": 78,
+        "read_paragraphs": 78,
+        "source_units": [
+          "SU-000836",
+          "SU-000865",
+          "SU-000986",
+          "SU-001200",
+          "SU-001470",
+          "SU-001471",
+          "SU-001472",
+          "SU-001479",
+          "SU-001524",
+          "SU-001666",
+          "SU-001738",
+          "SU-001739",
+          "SU-001740",
+          "SU-001741",
+          "SU-001742",
+          "SU-001743",
+          "SU-001771",
+          "SU-001776",
+          "SU-001777"
+        ],
+        "complete": true,
+        "truncated": false,
+        "call_no": 6,
+        "paragraph_ids": [
+          "SU-000836-P0035",
+          "SU-000836-P0036",
+          "SU-000836-P0037",
+          "SU-000836-P0038",
+          "SU-000836-P0039",
+          "SU-000865-P0054",
+          "SU-000986-P0035",
+          "SU-001200-P0021",
+          "SU-001470-P0062",
+          "SU-001471-P0010",
+          "SU-001471-P0013",
+          "SU-001471-P0014",
+          "SU-001471-P0016",
+          "SU-001471-P0017",
+          "SU-001471-P0018",
+          "SU-001471-P0019",
+          "SU-001471-P0020",
+          "SU-001471-P0021",
+          "SU-001471-P0022",
+          "SU-001471-P0023",
+          "SU-001471-P0026",
+          "SU-001471-P0029",
+          "SU-001471-P0032",
+          "SU-001471-P0033",
+          "SU-001471-P0036",
+          "SU-001471-P0044",
+          "SU-001471-P0045",
+          "SU-001471-P0056",
+          "SU-001472-P0003",
+          "SU-001479-P0039",
+          "SU-001524-P0046",
+          "SU-001524-P0056",
+          "SU-001666-P0006",
+          "SU-001738-P0025",
+          "SU-001738-P0030",
+          "SU-001738-P0031",
+          "SU-001738-P0033",
+          "SU-001738-P0039",
+          "SU-001738-P0040",
+          "SU-001738-P0042",
+          "SU-001738-P0044",
+          "SU-001738-P0045",
+          "SU-001738-P0047",
+          "SU-001739-P0006",
+          "SU-001739-P0046",
+          "SU-001739-P0047",
+          "SU-001740-P0019",
+          "SU-001740-P0020",
+          "SU-001740-P0021",
+          "SU-001740-P0022",
+          "SU-001740-P0023",
+          "SU-001740-P0024",
+          "SU-001740-P0027",
+          "SU-001740-P0029",
+          "SU-001740-P0032",
+          "SU-001740-P0035",
+          "SU-001740-P0039",
+          "SU-001740-P0041",
+          "SU-001740-P0047",
+          "SU-001740-P0048",
+          "SU-001740-P0049",
+          "SU-001740-P0050",
+          "SU-001740-P0051",
+          "SU-001741-P0045",
+          "SU-001741-P0048",
+          "SU-001741-P0049",
+          "SU-001742-P0024",
+          "SU-001742-P0026",
+          "SU-001742-P0031",
+          "SU-001742-P0038",
+          "SU-001743-P0043",
+          "SU-001771-P0028",
+          "SU-001776-P0008",
+          "SU-001776-P0009",
+          "SU-001776-P0010",
+          "SU-001776-P0034",
+          "SU-001776-P0035",
+          "SU-001777-P0017"
+        ]
+      },
+      {
+        "query": "第七魂",
+        "hits": 5,
+        "read_paragraphs": 5,
+        "source_units": [
+          "SU-001739",
+          "SU-001828"
+        ],
+        "paragraph_refs": [
+          "SU-001739-P0012",
+          "SU-001828-P0014-P0016",
+          "SU-001828-P0018"
+        ],
+        "complete": true,
+        "truncated": false,
+        "note": "SU-001828 hits refer to 第七魂体 in a distinct context.",
+        "call_no": 7
+      },
+      {
+        "query": "目鱼",
+        "hits": 46,
+        "read_paragraphs": 46,
+        "source_units": [
+          "SU-001752",
+          "SU-001754",
+          "SU-001755",
+          "SU-001756",
+          "SU-001757",
+          "SU-001778"
+        ],
+        "paragraph_refs": [
+          "SU-001752-P0001-P0004",
+          "SU-001752-P0006",
+          "SU-001752-P0009-P0010",
+          "SU-001752-P0045",
+          "SU-001754-P0049",
+          "SU-001755-P0009-P0012",
+          "SU-001755-P0014-P0017",
+          "SU-001755-P0019-P0020",
+          "SU-001755-P0024-P0026",
+          "SU-001755-P0029",
+          "SU-001755-P0035-P0036",
+          "SU-001755-P0040",
+          "SU-001755-P0043-P0044",
+          "SU-001756-P0005-P0007",
+          "SU-001756-P0009-P0011",
+          "SU-001756-P0013",
+          "SU-001756-P0055",
+          "SU-001757-P0002-P0004",
+          "SU-001757-P0006-P0010",
+          "SU-001778-P0009",
+          "SU-001778-P0011"
+        ],
+        "complete": true,
+        "truncated": false,
+        "call_no": 8
+      },
+      {
+        "query": "谢青",
+        "hits": 78,
+        "read_paragraphs": 78,
+        "source_units": [
+          "SU-000836",
+          "SU-000865",
+          "SU-000986",
+          "SU-001200",
+          "SU-001470",
+          "SU-001471",
+          "SU-001472",
+          "SU-001479",
+          "SU-001524",
+          "SU-001666",
+          "SU-001738",
+          "SU-001739",
+          "SU-001740",
+          "SU-001741",
+          "SU-001742",
+          "SU-001743",
+          "SU-001771",
+          "SU-001776",
+          "SU-001777"
+        ],
+        "complete": true,
+        "truncated": false,
+        "call_no": 9,
+        "repeat_of_call_no": 6,
+        "note": "为登记查询返回范围而重复运行；78/78命中再次完整显示并阅读。",
+        "paragraph_ids": [
+          "SU-000836-P0035",
+          "SU-000836-P0036",
+          "SU-000836-P0037",
+          "SU-000836-P0038",
+          "SU-000836-P0039",
+          "SU-000865-P0054",
+          "SU-000986-P0035",
+          "SU-001200-P0021",
+          "SU-001470-P0062",
+          "SU-001471-P0010",
+          "SU-001471-P0013",
+          "SU-001471-P0014",
+          "SU-001471-P0016",
+          "SU-001471-P0017",
+          "SU-001471-P0018",
+          "SU-001471-P0019",
+          "SU-001471-P0020",
+          "SU-001471-P0021",
+          "SU-001471-P0022",
+          "SU-001471-P0023",
+          "SU-001471-P0026",
+          "SU-001471-P0029",
+          "SU-001471-P0032",
+          "SU-001471-P0033",
+          "SU-001471-P0036",
+          "SU-001471-P0044",
+          "SU-001471-P0045",
+          "SU-001471-P0056",
+          "SU-001472-P0003",
+          "SU-001479-P0039",
+          "SU-001524-P0046",
+          "SU-001524-P0056",
+          "SU-001666-P0006",
+          "SU-001738-P0025",
+          "SU-001738-P0030",
+          "SU-001738-P0031",
+          "SU-001738-P0033",
+          "SU-001738-P0039",
+          "SU-001738-P0040",
+          "SU-001738-P0042",
+          "SU-001738-P0044",
+          "SU-001738-P0045",
+          "SU-001738-P0047",
+          "SU-001739-P0006",
+          "SU-001739-P0046",
+          "SU-001739-P0047",
+          "SU-001740-P0019",
+          "SU-001740-P0020",
+          "SU-001740-P0021",
+          "SU-001740-P0022",
+          "SU-001740-P0023",
+          "SU-001740-P0024",
+          "SU-001740-P0027",
+          "SU-001740-P0029",
+          "SU-001740-P0032",
+          "SU-001740-P0035",
+          "SU-001740-P0039",
+          "SU-001740-P0041",
+          "SU-001740-P0047",
+          "SU-001740-P0048",
+          "SU-001740-P0049",
+          "SU-001740-P0050",
+          "SU-001740-P0051",
+          "SU-001741-P0045",
+          "SU-001741-P0048",
+          "SU-001741-P0049",
+          "SU-001742-P0024",
+          "SU-001742-P0026",
+          "SU-001742-P0031",
+          "SU-001742-P0038",
+          "SU-001743-P0043",
+          "SU-001771-P0028",
+          "SU-001776-P0008",
+          "SU-001776-P0009",
+          "SU-001776-P0010",
+          "SU-001776-P0034",
+          "SU-001776-P0035",
+          "SU-001777-P0017"
+        ]
+      },
+      {
+        "call_no": 10,
+        "query": "谢青",
+        "hits": 78,
+        "read_paragraphs": 0,
+        "paragraph_ids": [
+          "SU-000836-P0035",
+          "SU-000836-P0036",
+          "SU-000836-P0037",
+          "SU-000836-P0038",
+          "SU-000836-P0039",
+          "SU-000865-P0054",
+          "SU-000986-P0035",
+          "SU-001200-P0021",
+          "SU-001470-P0062",
+          "SU-001471-P0010",
+          "SU-001471-P0013",
+          "SU-001471-P0014",
+          "SU-001471-P0016",
+          "SU-001471-P0017",
+          "SU-001471-P0018",
+          "SU-001471-P0019",
+          "SU-001471-P0020",
+          "SU-001471-P0021",
+          "SU-001471-P0022",
+          "SU-001471-P0023",
+          "SU-001471-P0026",
+          "SU-001471-P0029",
+          "SU-001471-P0032",
+          "SU-001471-P0033",
+          "SU-001471-P0036",
+          "SU-001471-P0044",
+          "SU-001471-P0045",
+          "SU-001471-P0056",
+          "SU-001472-P0003",
+          "SU-001479-P0039",
+          "SU-001524-P0046",
+          "SU-001524-P0056",
+          "SU-001666-P0006",
+          "SU-001738-P0025",
+          "SU-001738-P0030",
+          "SU-001738-P0031",
+          "SU-001738-P0033",
+          "SU-001738-P0039",
+          "SU-001738-P0040",
+          "SU-001738-P0042",
+          "SU-001738-P0044",
+          "SU-001738-P0045",
+          "SU-001738-P0047",
+          "SU-001739-P0006",
+          "SU-001739-P0046",
+          "SU-001739-P0047",
+          "SU-001740-P0019",
+          "SU-001740-P0020",
+          "SU-001740-P0021",
+          "SU-001740-P0022",
+          "SU-001740-P0023",
+          "SU-001740-P0024",
+          "SU-001740-P0027",
+          "SU-001740-P0029",
+          "SU-001740-P0032",
+          "SU-001740-P0035",
+          "SU-001740-P0039",
+          "SU-001740-P0041",
+          "SU-001740-P0047",
+          "SU-001740-P0048",
+          "SU-001740-P0049",
+          "SU-001740-P0050",
+          "SU-001740-P0051",
+          "SU-001741-P0045",
+          "SU-001741-P0048",
+          "SU-001741-P0049",
+          "SU-001742-P0024",
+          "SU-001742-P0026",
+          "SU-001742-P0031",
+          "SU-001742-P0038",
+          "SU-001743-P0043",
+          "SU-001771-P0028",
+          "SU-001776-P0008",
+          "SU-001776-P0009",
+          "SU-001776-P0010",
+          "SU-001776-P0034",
+          "SU-001776-P0035",
+          "SU-001777-P0017"
+        ],
+        "complete": true,
+        "truncated": false,
+        "paragraph_text_displayed": false,
+        "purpose": "只提取查询结果中的段ID元数据；不计作原文阅读，完整正文已在第6和第9次调用显示并实读。",
+        "repeat_of_call_no": 6
+      }
+    ],
+    "query_output_truncations": [],
+    "paragraph_read_records": 59,
+    "paragraph_reads": [
+      {
+        "purpose": "初始跨章上下文",
+        "trigger": "--paragraph，逐段单ID调用",
+        "paragraph_refs": [
+          "SU-001777-P0016-P0018",
+          "SU-001778-P0008-P0012"
+        ],
+        "records_read": 8,
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "purpose": "C01候选证据复读",
+        "trigger": "--paragraph，逐段单ID调用",
+        "paragraph_refs": [
+          "SU-001740-P0048",
+          "SU-001741-P0045",
+          "SU-001741-P0050-P0051",
+          "SU-001771-P0028",
+          "SU-001777-P0017"
+        ],
+        "records_read": 6,
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "purpose": "C02候选证据复读",
+        "trigger": "--paragraph，逐段单ID调用",
+        "paragraph_refs": [
+          "SU-001747-P0031-P0033",
+          "SU-001747-P0035-P0037",
+          "SU-001747-P0039",
+          "SU-001748-P0018",
+          "SU-001748-P0025",
+          "SU-001748-P0031",
+          "SU-001748-P0041",
+          "SU-001749-P0043",
+          "SU-001749-P0055",
+          "SU-001750-P0005"
+        ],
+        "records_read": 14,
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "purpose": "C03候选证据复读",
+        "trigger": "--paragraph，逐段单ID调用",
+        "paragraph_refs": [
+          "SU-001757-P0010",
+          "SU-001778-P0009-P0012"
+        ],
+        "records_read": 5,
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "purpose": "C04候选证据复读",
+        "trigger": "--paragraph，逐段单ID调用",
+        "paragraph_refs": [
+          "SU-001737-P0013-P0016",
+          "SU-001739-P0012-P0015"
+        ],
+        "records_read": 8,
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "purpose": "C05候选证据复读",
+        "trigger": "--paragraph，逐段单ID调用",
+        "paragraph_refs": [
+          "SU-001746-P0027-P0033",
+          "SU-001746-P0042-P0043",
+          "SU-001752-P0053-P0055",
+          "SU-001753-P0010-P0011"
+        ],
+        "records_read": 14,
+        "complete": true,
+        "truncated": false
+      },
+      {
+        "purpose": "最终事实回对补读（与前述复读重合）",
+        "trigger": "--paragraph，每次单段",
+        "paragraph_refs": [
+          "SU-001741-P0045",
+          "SU-001741-P0050",
+          "SU-001741-P0051",
+          "SU-001777-P0017"
+        ],
+        "records_read": 4,
+        "complete": true,
+        "truncated": false
+      }
+    ],
+    "paragraph_read_truncations": [],
+    "failed_cli_attempts": [
+      {
+        "command": "source_read.py --paragraph SU-001741-P0045 SU-001741-P0050 SU-001741-P0051 SU-001777-P0017",
+        "result": "argparse报告多余位置参数；未返回原文、未产生内容曝光；随后以四次单段调用完成。",
+        "counts_as_text_read": false
+      }
+    ],
+    "window_calls_outside_scope": [],
+    "searches_used_chinese_source_only": true,
+    "reader_query_result_records": 303
+  },
+  "candidates": [
+    {
+      "id": "B055-C01",
+      "status": "candidate_only",
+      "anchors": [
+        "SU-001740-P0048",
+        "SU-001741-P0045",
+        "SU-001741-P0050",
+        "SU-001741-P0051",
+        "SU-001771-P0028",
+        "SU-001777-P0017"
+      ],
+      "open_questions": [
+        "王林引语的声源方式未明标",
+        "复生承诺在所引段落中尚未兑现"
+      ]
+    },
+    {
+      "id": "B055-C02",
+      "status": "candidate_only",
+      "anchors": [
+        "SU-001747-P0032-P0033",
+        "SU-001748-P0018",
+        "SU-001748-P0025",
+        "SU-001748-P0031",
+        "SU-001748-P0041",
+        "SU-001749-P0043",
+        "SU-001749-P0055",
+        "SU-001750-P0005"
+      ],
+      "open_questions": [
+        "棋局规则之外的结果不由本组证据确定"
+      ]
+    },
+    {
+      "id": "B055-C03",
+      "status": "candidate_only",
+      "anchors": [
+        "SU-001757-P0010",
+        "SU-001778-P0009-P0012"
+      ],
+      "open_questions": [
+        "不据本组段落推断现实词源"
+      ]
+    },
+    {
+      "id": "B055-C04",
+      "status": "candidate_only",
+      "anchors": [
+        "SU-001737-P0013-P0016",
+        "SU-001739-P0012-P0015"
+      ],
+      "open_questions": [
+        "第七魂/魄差别是有意用词还是源文笔误未定；身份仍是王林的猜测"
+      ]
+    },
+    {
+      "id": "B055-C05",
+      "status": "candidate_only",
+      "anchors": [
+        "SU-001746-P0027-P0033",
+        "SU-001746-P0042-P0043",
+        "SU-001752-P0053-P0055",
+        "SU-001753-P0010-P0011"
+      ],
+      "open_questions": [
+        "传出神念的内容及接收者未说明"
+      ]
+    }
+  ],
+  "candidate_count": 5,
+  "independent_counter_review_performed": false,
+  "formal_acceptance": "none; all five remain preliminary candidates",
+  "report_path": "./build/translation-preparation/tp3-cli-b055-20261003/job-01/production.md",
+  "report_sha256": "03F16A1707170E52C2E57A6485906AC1668360C3A0E99A66DB2AC33D0EB3FFA1",
+  "unresolved": [
+    "第七魂/魄异文性质未定。",
+    "谢青复生承诺的后续兑现未由所引证据核实。",
+    "王林针对师尊最后一声的引语声源方式未明确标注。",
+    "紫霞所传神念的具体内容和接收者未明。",
+    "未证明候选必然带来英译提升或净效率收益。"
+  ],
+  "boundaries": {
+    "output_directory": "./build/translation-preparation/tp3-cli-b055-20261003/job-01",
+    "created_outputs": [
+      "production.md",
+      "production.json"
+    ],
+    "host_maintained_files_untouched": true,
+    "no_source_or_formal_artifact_modified": true,
+    "no_english_edition_or_english_naming_precedent_used": true,
+    "no_prepare_or_database_or_cache_write": true,
+    "no_independent_review_or_approval_claim": true
+  }
+}

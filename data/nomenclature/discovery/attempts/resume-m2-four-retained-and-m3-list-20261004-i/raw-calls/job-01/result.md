@@ -1,0 +1,5 @@
+已完成四项限保背景及原 P/C/A 继承链恢复：新增 claim `ZHOR-016892—016895`，复用现有来源；其余 194 组、既有 claims 和 sources 均未改动。
+
+产物： [handoff.md](<./build/cli-construction/resume-m2-four-retained-and-m3-list-20261004-i/job-01/handoff.md>)、[三份完整载荷](<./build/cli-construction/resume-m2-four-retained-and-m3-list-20261004-i/job-01/payload/input-dispositions.fragment.json>)、[逐项差分](<./build/cli-construction/resume-m2-four-retained-and-m3-list-20261004-i/job-01/exact-diff.json>)、[校验报告](<./build/cli-construction/resume-m2-four-retained-and-m3-list-20261004-i/job-01/validation.json>)、[复现生成器](<./build/cli-construction/resume-m2-four-retained-and-m3-list-20261004-i/job-01/revise_payload.py>)。
+
+复现校验通过。F198 局部标准校验覆盖 198/198，但结果仍为 `valid=false`：原 C before 已有的 10 条其他组 name-analysis 成员不匹配原样保留；此次新增错误为 0，四个目标组无校验错误。此稿未获接受，未改 receipt、PROJECT 或阶段状态；后续仍需独立 C/A。

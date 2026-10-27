@@ -1,0 +1,49 @@
+test_actual_1299_row_splice_preserves_every_current_english_cell (__main__.ActualNameChecks.test_actual_1299_row_splice_preserves_every_current_english_cell) ... FAIL
+test_default_actual_view_stays_strict_for_chinese_and_notes (__main__.ActualNameChecks.test_default_actual_view_stays_strict_for_chinese_and_notes) ... ok
+test_actual_unchanged_shared_group_and_own_source_drift (__main__.SharedDependencyChecks.test_actual_unchanged_shared_group_and_own_source_drift) ... ERROR
+test_shared_group_other_member_claim_change_cannot_use_old_input (__main__.SharedDependencyChecks.test_shared_group_other_member_claim_change_cannot_use_old_input) ... ok
+test_shared_group_other_member_new_source_cannot_use_old_input (__main__.SharedDependencyChecks.test_shared_group_other_member_new_source_cannot_use_old_input) ... ok
+test_inconsistent_signed_candidate_input_output_rejected_before_writes (__main__.SignedTransactionChecks.test_inconsistent_signed_candidate_input_output_rejected_before_writes) ... ok
+test_real_signed_input_checker_connected_to_transaction (__main__.SignedTransactionChecks.test_real_signed_input_checker_connected_to_transaction) ... ok
+
+======================================================================
+ERROR: test_actual_unchanged_shared_group_and_own_source_drift (__main__.SharedDependencyChecks.test_actual_unchanged_shared_group_and_own_source_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\m2-successor-technical-review-v1\independent_checks.py", line 168, in test_actual_unchanged_shared_group_and_own_source_drift
+    self.check()
+    ~~~~~~~~~~^^
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\m2-successor-technical-review-v1\independent_checks.py", line 163, in check
+    return p._m3_verify_unchanged_m2_dependencies(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.originals, self.item_ids,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        {"chinese-origins": origins or self.origins}, sources or self.sources)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".\scripts\novel_pipeline.py", line 8545, in _m3_verify_unchanged_m2_dependencies
+    raise PipelineError(f"M3 input inheritance cannot conceal a changed Chinese source: {source_id}")
+scripts.novel_pipeline.PipelineError: M3 input inheritance cannot conceal a changed Chinese source: SRC-EDUCLOUD-DAYIN-CHAOSHI
+
+======================================================================
+FAIL: test_actual_1299_row_splice_preserves_every_current_english_cell (__main__.ActualNameChecks.test_actual_1299_row_splice_preserves_every_current_english_cell)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\m2-successor-technical-review-v1\independent_checks.py", line 92, in test_actual_1299_row_splice_preserves_every_current_english_cell
+    self.assertEqual([x["name_analysis_id"] for x in changed], ["NAME-001275"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['NAME-000526', 'NAME-000527', 'NAME-000529', 'NAM[1550 chars]275'] != ['NAME-001275']
+
+First differing element 0:
+'NAME-000526'
+'NAME-001275'
+
+First list contains 106 additional elements.
+First extra element 1:
+'NAME-000527'
+
+Diff is 1954 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.719s
+
+FAILED (failures=1, errors=1)

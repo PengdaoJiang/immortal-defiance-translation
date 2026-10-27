@@ -1,0 +1,541 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-735-824.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence-summary",
+  "frozen_input": {
+    "frozen_at": "2026-08-30T18:53:55.8507404+08:00",
+    "authority_classes": [
+      "inventory-authoritative",
+      "producer",
+      "expected-order-authoritative",
+      "reopen-authoritative-producer"
+    ],
+    "dedup_key_definition": "(surface, first_anchor, source_scope_id)；跨四类原始权威候选账以首个权威记录保留，排除所有既有m2-candidate-dispositions-literary-helper-*.jsonl已冻结键；当前输出自身不参与prior集合。",
+    "global_order_definition": "既有连续ledger位置保持锁定而不倒改；本次新增reopen权威账按n0-inventory-coverage.tsv中的自然批／source-unit顺序插回未处置流，同一reopen文件保留行序；其后接带数字范围的权威账，按范围起止与文件内行序。由此先处理五份reopen账的73个未覆盖键，再从840-851取前17个，合计90。",
+    "position_accounting": {
+      "prior_continuous_ledger_rows": 734,
+      "prior_outside_scope_ledger_rows": 56,
+      "prior_unique_covered_candidate_keys_total": 790,
+      "this_continuous_positions": "735-824",
+      "numbering_explanation": "reopen候选在source-unit自然顺序上回填到早段，但旧ledger文件及其连续处置序号已经锁定，不能追溯重命名；故本组仍占接续的处置位置735-824，并在本summary显式记录reopen回填顺序与来源，不把它伪装成840之后才首次出现的正文。"
+    },
+    "authority_scan": {
+      "file_count": 98,
+      "class_file_counts": {
+        "inventory-authoritative": 11,
+        "producer": 31,
+        "expected-order-authoritative": 51,
+        "reopen-authoritative-producer": 5
+      },
+      "class_raw_row_counts": {
+        "inventory-authoritative": 127,
+        "producer": 128,
+        "expected-order-authoritative": 871,
+        "reopen-authoritative-producer": 74
+      },
+      "raw_rows": 1200,
+      "unique_candidate_keys": 1199,
+      "duplicate_raw_rows_after_key_dedup": 1,
+      "duplicate_key": "地帅|SU-000573-P0045|SU-000573",
+      "duplicate_locations": [
+        "m2-n0-post-candidates-producer-431-450.jsonl:10",
+        "m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V06-10.jsonl:20"
+      ],
+      "covered_unique_keys_before_this_ledger": 790,
+      "unhandled_unique_keys_before_freeze": 409,
+      "frozen_rows": 90,
+      "remaining_unhandled_unique_keys_after_this_ledger": 319,
+      "manifest_sha256": "e999a37232437081ca8c57cc7bd820edd796dd91d97bc56b8e8b933988b6bfe9"
+    },
+    "freeze_drift_note": {
+      "initial_four_reopen_files_raw_unique_rows": 65,
+      "initial_four_reopen_files_already_covered_rows": 1,
+      "initial_four_reopen_files_eligible_rows": 64,
+      "new_file_before_freeze": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-13.jsonl",
+      "new_file_rows": 9,
+      "final_reopen_unique_rows": 74,
+      "final_reopen_eligible_rows": 73,
+      "handling": "V07-13在冻结点前已落盘，故合法纳入本次；冻结点后再出现或改写的账不改变本轮90项母集。",
+      "post_freeze_files_deferred_to_next_snapshot": [
+        {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V06-02.jsonl",
+          "raw_rows": 22,
+          "mtime": "2026-08-30T18:56:12.881896+08:00",
+          "sha256": "df716fbcbc3397da0b80ee2cb45bc4290ddbd4a68f77ee8e2cf3984b5fe7d424"
+        },
+        {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-01.jsonl",
+          "raw_rows": 14,
+          "mtime": "2026-08-30T18:59:21.292711+08:00",
+          "sha256": "ea9df5aaaecee663a1a3d341c33d495e0a444a0d1609ef8768b5bd8eb0e52ca1"
+        }
+      ]
+    },
+    "contributing_input_files": [
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V02-04.jsonl",
+        "raw_rows": 23,
+        "already_covered_rows_excluded": 0,
+        "frozen_rows": 23,
+        "carried_forward_rows": 0,
+        "sha256": "0ac4491134c474db08daa6c1655418ce0007b6b3e5395454e6b07f5f2b73b4a2",
+        "mtime": "2026-08-30T18:08:27.833763+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V06-10.jsonl",
+        "raw_rows": 26,
+        "already_covered_rows_excluded": 1,
+        "frozen_rows": 25,
+        "carried_forward_rows": 0,
+        "sha256": "39e06b5b4bd6f00744a3a5b4f850b4579579f31d6a04e473dc1a93aab1f60c4c",
+        "mtime": "2026-08-30T18:26:18.024286+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-03.jsonl",
+        "raw_rows": 10,
+        "already_covered_rows_excluded": 0,
+        "frozen_rows": 10,
+        "carried_forward_rows": 0,
+        "sha256": "cc3abc408ccf76e8cc735b6b9d57fd57ec18a5e6e198aa3582e335601c3cd793",
+        "mtime": "2026-08-30T18:32:15.560262+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-08.jsonl",
+        "raw_rows": 6,
+        "already_covered_rows_excluded": 0,
+        "frozen_rows": 6,
+        "carried_forward_rows": 0,
+        "sha256": "91ed10143118140ce7843bb420d636166ad111a895c61fb11772b4a48ce0ea4d",
+        "mtime": "2026-08-30T18:40:59.322744+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V07-13.jsonl",
+        "raw_rows": 9,
+        "already_covered_rows_excluded": 0,
+        "frozen_rows": 9,
+        "carried_forward_rows": 0,
+        "sha256": "d0151acfdebd721df9986e0340e518893b5d1d06e1551dccf31c4461363d9351",
+        "mtime": "2026-08-30T18:48:49.914648+08:00"
+      },
+      {
+        "path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-840-851.jsonl",
+        "raw_rows": 20,
+        "already_covered_rows_excluded": 0,
+        "frozen_rows": 17,
+        "carried_forward_rows": 3,
+        "sha256": "64a3fc49e492a0d563f6853b59ca76947b3dda6b32fe2112327f80aac9818709",
+        "mtime": "2026-08-30T18:31:26.220598+08:00"
+      }
+    ],
+    "excluded_before_freeze": [
+      {
+        "candidate_key": "地帅|SU-000573-P0045|SU-000573",
+        "input_path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V06-10.jsonl",
+        "input_line": 20,
+        "covering_ledger": "m2-candidate-dispositions-literary-helper-outside-batch-scopes.jsonl",
+        "covering_disposition": "new-item"
+      }
+    ],
+    "carried_forward_after_row_90": [
+      {
+        "candidate_key": "妖宗大阵|SU-001278-P0031|SU-001278",
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-840-851.jsonl",
+        "input_line": 18
+      },
+      {
+        "candidate_key": "九幽深渊之龙|SU-001278-P0008|SU-001278",
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-840-851.jsonl",
+        "input_line": 19
+      },
+      {
+        "candidate_key": "九幽之龙|SU-001278-P0010|SU-001278",
+        "input_path": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-840-851.jsonl",
+        "input_line": 20
+      }
+    ]
+  },
+  "review_method": "全程只用中文critical内证：逐项核原始候选证据锚及其所在中文source unit，联查正式items.tsv、forms.tsv、build/corpus.sqlite3和全部更早权威候选／disposition关系；不使用英语版本、英语来源或英语候选。",
+  "runtime_batch_scope_policy": {
+    "set_definition": "实际导入recall_specs.py后合并early/middle/late extension所得runtime BATCH_SCOPES；按final_first_anchor所属scope判断，source_scope_id只表示发现／记录位置。",
+    "runtime_batch_count": 101,
+    "runtime_scope_entry_count": 1172,
+    "runtime_unique_scope_count": 1172,
+    "runtime_source_unit_scope_count": 1163,
+    "runtime_non_source_scope_count": 9,
+    "rows_inside_runtime_scope_count": 18,
+    "rows_outside_runtime_scope_count": 72,
+    "policy_explanation": "逐行requires_batch_reopen反映owner分母：new-item与form-of-new-item记true；existing-form不扩大owner分母记false。只有requires=true且真实首锚不在runtime并集时，才列为新增自然重开批。"
+  },
+  "disposition_distribution": {
+    "existing-form": 6,
+    "form-of-new-item": 3,
+    "new-item": 81
+  },
+  "final_kind_distribution": {
+    "ability": 9,
+    "artifact": 12,
+    "cultural-concept": 8,
+    "formation": 3,
+    "material": 7,
+    "organization": 6,
+    "other": 1,
+    "person-name": 16,
+    "place": 6,
+    "species": 5,
+    "technique": 9,
+    "title": 8
+  },
+  "review_batch_distribution_all_rows": {
+    "M2-N0-V01-01": 1,
+    "M2-N0-V02-03": 2,
+    "M2-N0-V02-04": 21,
+    "M2-N0-V02-05": 1,
+    "M2-N0-V06-10": 25,
+    "M2-N0-V07-03": 10,
+    "M2-N0-V07-08": 6,
+    "M2-N0-V07-13": 9,
+    "M2-N0-V08-05": 1,
+    "M2-N0-V09-09": 1,
+    "M2-N0-V09-12": 1,
+    "M2-N0-V09-13": 12
+  },
+  "requires_batch_reopen_row_count": 84,
+  "requires_batch_reopen_distribution": {
+    "M2-N0-V01-01": 1,
+    "M2-N0-V02-03": 2,
+    "M2-N0-V02-04": 21,
+    "M2-N0-V02-05": 1,
+    "M2-N0-V06-10": 25,
+    "M2-N0-V07-03": 10,
+    "M2-N0-V07-08": 6,
+    "M2-N0-V07-13": 8,
+    "M2-N0-V09-09": 1,
+    "M2-N0-V09-12": 1,
+    "M2-N0-V09-13": 8
+  },
+  "existing_runtime_batch_reintegration_row_count": 13,
+  "existing_runtime_batch_reintegration": [
+    {
+      "review_batch_id": "M2-N0-V01-01",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "强者为尊"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由该既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V02-03",
+      "row_count": 2,
+      "candidate_surfaces": [
+        "资格令牌",
+        "陈欢"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由该既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V02-05",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "魂血"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由该既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V09-12",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "太古外星辰之力"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由该既有自然批吸收，不创建额外批。"
+    },
+    {
+      "review_batch_id": "M2-N0-V09-13",
+      "row_count": 8,
+      "candidate_surfaces": [
+        "本命涅劫之宝",
+        "界心大阵",
+        "仙妃",
+        "道仙",
+        "天逆罗盘",
+        "元神道血",
+        "命魂玉佩",
+        "血誓"
+      ],
+      "handling": "真实首锚已在runtime既有101批内；保留requires_batch_reopen=true作为owner分母判断，由该既有自然批吸收，不创建额外批。"
+    }
+  ],
+  "new_natural_reopen_row_count": 71,
+  "new_natural_reopen_batch_count": 6,
+  "new_natural_reopen_batches": [
+    {
+      "review_batch_id": "M2-N0-V02-04",
+      "row_count": 21,
+      "candidate_surfaces": [
+        "天雷风火伞",
+        "魂鬼术",
+        "厉魂",
+        "周游",
+        "福田派",
+        "辛海",
+        "上官云",
+        "王颖",
+        "陈妍",
+        "戾气",
+        "王鹏",
+        "幻城",
+        "千幻变",
+        "毗卢国",
+        "蓝冰闪",
+        "黄泉宗",
+        "褫",
+        "灵魂之火",
+        "祖魔",
+        "上古魔族",
+        "魔火"
+      ],
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；正式producer接收时须把该自然批加入重开覆盖。"
+    },
+    {
+      "review_batch_id": "M2-N0-V06-10",
+      "row_count": 25,
+      "candidate_surfaces": [
+        "于森",
+        "魔纹",
+        "邪莲",
+        "暮云",
+        "九死九生诀",
+        "生死妖气",
+        "天魁上人",
+        "巨灵门",
+        "天兆旗",
+        "玄玄丹",
+        "熬迪",
+        "龙龟",
+        "天妖丹",
+        "七妖之术",
+        "金总管",
+        "玉剑门",
+        "天帅",
+        "古妖之皮",
+        "噬魂杀戮第一式",
+        "太阳之枪",
+        "玄帅",
+        "宇帅",
+        "古妖之力",
+        "鼓音传念",
+        "洗髓之音"
+      ],
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；正式producer接收时须把该自然批加入重开覆盖。"
+    },
+    {
+      "review_batch_id": "M2-N0-V07-03",
+      "row_count": 10,
+      "candidate_surfaces": [
+        "幻家大阵",
+        "幻无相",
+        "化仙术",
+        "抽星之魂",
+        "星魂",
+        "无相天魔道",
+        "落月村",
+        "周若彤",
+        "大秦",
+        "静雅轩"
+      ],
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；正式producer接收时须把该自然批加入重开覆盖。"
+    },
+    {
+      "review_batch_id": "M2-N0-V07-08",
+      "row_count": 6,
+      "candidate_surfaces": [
+        "葛家",
+        "雷光铁链",
+        "雷体",
+        "葛虹",
+        "仙人仆魂",
+        "山河屏风"
+      ],
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；正式producer接收时须把该自然批加入重开覆盖。"
+    },
+    {
+      "review_batch_id": "M2-N0-V07-13",
+      "row_count": 8,
+      "candidate_surfaces": [
+        "灵仙果",
+        "仙赐灵甲",
+        "玄阴鼎灵",
+        "玄玄翅",
+        "冥文木",
+        "仙蝶魂",
+        "七道崩诀",
+        "奴符"
+      ],
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；正式producer接收时须把该自然批加入重开覆盖。"
+    },
+    {
+      "review_batch_id": "M2-N0-V09-09",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "裂缝战场"
+      ],
+      "reason": "这些new-item／form-of-new-item的真实首锚不在当前runtime BATCH_SCOPES；正式producer接收时须把该自然批加入重开覆盖。"
+    }
+  ],
+  "outside_runtime_but_no_new_batch": [
+    {
+      "surface": "传送小阵",
+      "disposition": "existing-form",
+      "target_item_id": "NOM-000157",
+      "review_batch_id": "M2-N0-V07-13",
+      "reason": "真实首锚虽在runtime外，但本行只挂接既有owner，不扩大canonical owner分母。"
+    }
+  ],
+  "target_relations": [
+    {
+      "target": "candidate:戾气|SU-000099-P0033|SU-000235",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "戾气"
+      ]
+    },
+    {
+      "target": "candidate:祖魔|SU-000104-P0012|SU-000104",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "上古魔族"
+      ]
+    },
+    {
+      "target": "candidate:魔火|SU-000104-P0022|SU-000469",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "魔火"
+      ]
+    },
+    {
+      "target": "item:NOM-000018",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "王族古神"
+      ]
+    },
+    {
+      "target": "item:NOM-000157",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "传送小阵"
+      ]
+    },
+    {
+      "target": "item:NOM-001062",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "天地雷霆本源"
+      ]
+    },
+    {
+      "target": "item:NOM-001063",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "仙皇"
+      ]
+    },
+    {
+      "target": "item:NOM-001066",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "海魂派"
+      ]
+    },
+    {
+      "target": "item:NOM-001076",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "火焰本源"
+      ]
+    }
+  ],
+  "anchor_corrections": [
+    {
+      "surface": "王族古神",
+      "original_first_anchor": "SU-000926-P0016",
+      "final_first_anchor": "SU-000926#heading",
+      "reason": "章题“第940章 四星王族古神”先于正文P0016；四星是星数限定，中心短语逐字成立。"
+    }
+  ],
+  "documented_literal_boundary_exceptions": [
+    {
+      "surface": "厉魂",
+      "earlier_literal": "SU-000070-P0031",
+      "accepted_first_anchor": "SU-000097-P0001",
+      "reason": "前者跨在人名藤厉与魂魄之间，不成词。"
+    },
+    {
+      "surface": "魔火",
+      "earlier_literal": "SU-000080-P0057",
+      "accepted_first_anchor": "SU-000104-P0022",
+      "reason": "前者只在专物长名蓝炎魔火内部，不是独立短词owner。"
+    },
+    {
+      "surface": "魔纹",
+      "earlier_literal": "SU-000529-P0026",
+      "accepted_first_anchor": "SU-000566-P0055",
+      "reason": "前者是眉心纹样；后者才是妖将同形姓名。"
+    },
+    {
+      "surface": "幻无相",
+      "earlier_literal": "SU-000661-P0023",
+      "accepted_first_anchor": "SU-000670-P0038",
+      "reason": "前者只在万幻无相道长术名内部；后者才独立指人物。"
+    },
+    {
+      "surface": "道仙",
+      "earlier_literal": "SU-000152-P0030",
+      "accepted_first_anchor": "SU-001270-P0029",
+      "reason": "更早处是有道仙人／一道仙力／人道仙等跨词、量词或长名内部；P0029才是独立职衔。"
+    },
+    {
+      "surface": "仙皇",
+      "earlier_literal": "SU-001270-P0028",
+      "accepted_first_anchor": "SU-001270-P0031",
+      "reason": "P0028是完整主称远古仙皇；P0031才落独立短形仙皇。"
+    }
+  ],
+  "literary_boundary_notes": [
+    "戾气与魔火两行同先前new-item共享真实首锚和小说义，只因reopen账把source_scope改回首见自然批而产生新原始键；均用target_candidate_key接回原candidate，不重造owner。",
+    "祖魔先立祖源物种owner；同句“亦或者说”的上古魔族只作其解释形。二者均不吞并当代巨魔族，也不从祖魔之心反切器官或个体。",
+    "合欢宗始祖陈欢与水墨门少主陈欢是严格同名异主，宗派、同伴、时代事件链均分立。",
+    "传送小阵的“小”只说明玄阴鼎底部阵势尺寸，挂接NOM-000157传送阵；章题的重要性保留在受限form边界，不据形容词另造阵法owner。",
+    "王族古神是NOM-000018古神内部血脉支系的受限表层，和古神幼子一样不另造第二物种owner；星数不吸入表层。",
+    "火焰本源与NOM-001076火之本源同属王林火属性本源成长链；本形把中文真实首见提前到SU-001267-P0018，正式producer须同步校正既有owner首锚。",
+    "仙皇只在远古仙皇已经明示的语境中挂接NOM-001063；后世仙族皇帝同形仍按异主排除。",
+    "玄阴鼎灵是寄居玄阴鼎、具女子形态与守阵职责的器灵实体，不能因从属器物而并入NOM-000755玄阴鼎本体；奴符亦因全族奴化机制有别于NOM-000444奴印而独立。"
+  ],
+  "reopen_policy": "new-item扩大canonical owner分母，form-of-new-item依赖未正式分配ID的candidate owner，二者requires_batch_reopen=true；existing-form不扩大owner分母，记false。本轮84个true中13个由既有runtime批吸收，71个落在6个新增自然重开批。",
+  "qa": {
+    "authority_scan_file_count": 98,
+    "authority_scan_raw_rows": 1200,
+    "authority_scan_unique_candidate_keys": 1199,
+    "prior_covered_unique_keys": 790,
+    "frozen_jsonl_rows": 90,
+    "expected_rows": 90,
+    "unique_candidate_keys": 90,
+    "input_file_and_line_order_preserved": true,
+    "original_candidate_fields_preserved": true,
+    "no_overlap_with_prior_ledgers": true,
+    "target_item_ids_exist": true,
+    "target_candidate_keys_resolve_to_new_item": true,
+    "final_anchors_resolve_in_corpus_and_contain_surface": true,
+    "all_evidence_anchors_resolve_in_corpus": true,
+    "literal_first_or_documented_boundary_exception": true,
+    "review_batch_ids_match_n0_inventory_coverage": true,
+    "runtime_scope_flags_match_imported_union": true,
+    "lf_only": true,
+    "utf8_bom": false,
+    "terminal_lf": true,
+    "forbidden_stub_count": 0,
+    "english_material_used": false,
+    "new_nom_ids_created": false
+  },
+  "artifact_sha256": "cd0e1e28f9919cfc92a4eb62a248891c6c674ded0b304fd7edb7f2c4b32f9609"
+}

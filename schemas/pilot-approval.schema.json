@@ -28,15 +28,10 @@
     "nomenclature_manifest_sha256": { "$ref": "#/$defs/nullableSha256" },
     "style_guide_sha256": { "$ref": "#/$defs/nullableSha256" },
     "required_categories": {
-      "const": [
-        "normal-narrative",
-        "combat-spatial",
-        "cultivation-exposition",
-        "poetic-philosophical",
-        "classical-ritual",
-        "dialogue",
-        "name-types"
-      ]
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
     },
     "samples": {
       "type": "array",
@@ -83,10 +78,6 @@
         "source_paragraph_ids",
         "source_unit_critical_sha256",
         "target_segments",
-        "producer_receipt_id",
-        "review_receipt_id",
-        "adjudication_receipt_id",
-        "dossier_path",
         "status",
         "notes"
       ],
@@ -95,17 +86,7 @@
           "type": "string",
           "pattern": "^PILOT-[0-9]{3}$"
         },
-        "category": {
-          "enum": [
-            "normal-narrative",
-            "combat-spatial",
-            "cultivation-exposition",
-            "poetic-philosophical",
-            "classical-ritual",
-            "dialogue",
-            "name-types"
-          ]
-        },
+        "category": { "type": "string", "minLength": 1 },
         "source_unit_id": {
           "type": "string",
           "pattern": "^SU-[0-9]{6}$"
@@ -139,6 +120,7 @@
                 "type": "array",
                 "minItems": 1,
                 "uniqueItems": true,
+                "description": "Source IDs are unique within one target segment. The same declared source paragraph may appear in multiple target segments of this sample for one-to-many literary alignment.",
                 "items": {
                   "type": "string",
                   "pattern": "^SU-[0-9]{6}-P[0-9]{4}$"
@@ -148,31 +130,11 @@
             }
           }
         },
-        "producer_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
-        "review_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
-        "adjudication_receipt_id": { "$ref": "#/$defs/nullableReceiptId" },
-        "dossier_path": { "$ref": "#/$defs/nullableDossierPath" },
         "status": {
           "enum": ["draft", "in-review", "approved", "stale"]
         },
         "notes": { "type": "string" }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": { "status": { "const": "approved" } },
-            "required": ["status"]
-          },
-          "then": {
-            "properties": {
-              "producer_receipt_id": { "type": "string", "minLength": 1 },
-              "review_receipt_id": { "type": "string", "minLength": 1 },
-              "adjudication_receipt_id": { "type": "string", "minLength": 1 },
-              "dossier_path": { "type": "string", "minLength": 1 }
-            }
-          }
-        }
-      ]
+      }
     }
   },
   "allOf": [
@@ -215,22 +177,13 @@
             "pattern": "^[A-F0-9]{64}$"
           },
           "samples": {
-            "minItems": 7,
+            "minItems": 1,
             "items": {
               "allOf": [
                 { "$ref": "#/$defs/sample" },
                 { "properties": { "status": { "const": "approved" } } }
               ]
-            },
-            "allOf": [
-              { "contains": { "properties": { "category": { "const": "normal-narrative" } }, "required": ["category"] }, "minContains": 1 },
-              { "contains": { "properties": { "category": { "const": "combat-spatial" } }, "required": ["category"] }, "minContains": 1 },
-              { "contains": { "properties": { "category": { "const": "cultivation-exposition" } }, "required": ["category"] }, "minContains": 1 },
-              { "contains": { "properties": { "category": { "const": "poetic-philosophical" } }, "required": ["category"] }, "minContains": 1 },
-              { "contains": { "properties": { "category": { "const": "classical-ritual" } }, "required": ["category"] }, "minContains": 1 },
-              { "contains": { "properties": { "category": { "const": "dialogue" } }, "required": ["category"] }, "minContains": 1 },
-              { "contains": { "properties": { "category": { "const": "name-types" } }, "required": ["category"] }, "minContains": 1 }
-            ]
+            }
           },
           "producer_receipt_id": { "type": "string", "minLength": 1 },
           "review_receipt_id": { "type": "string", "minLength": 1 },

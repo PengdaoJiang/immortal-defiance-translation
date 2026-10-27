@@ -1,0 +1,204 @@
+{
+  "record_type": "tp3_b002_blind_precheck",
+  "state": "frozen_before_reading_production_output",
+  "codex_thread_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "checker_context": {
+    "same_checker_as_b001": true,
+    "same_thread_as_b001": true,
+    "prior_source_background": [
+      "SU-000001",
+      "SU-000016",
+      "SU-000032"
+    ],
+    "fresh_independent_context": false,
+    "b001_production_read": false,
+    "b002_production_read": false
+  },
+  "timing": {
+    "started_utc": "2026-10-02T17:32:59Z",
+    "frozen_utc": "2026-10-02T17:40:07Z",
+    "local_work_date": "2026-10-03"
+  },
+  "scope": {
+    "batch_id": "B002",
+    "batch_ordinals": [
+      33,
+      64
+    ],
+    "batch_units": 32,
+    "batch_paragraphs": 1116,
+    "batch_characters": 64090,
+    "fixed_independent_source_first_units": [
+      33,
+      48,
+      64
+    ],
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "full_batch_read": false
+  },
+  "full_source_reads_in_order": [
+    {
+      "unit_id": "SU-000033",
+      "ordinal": 33,
+      "heading": "第三十三章 口诀",
+      "paragraphs": 39,
+      "characters": 2046,
+      "first_paragraph": "SU-000033-P0001",
+      "last_paragraph": "SU-000033-P0039",
+      "complete_output_read": true,
+      "truncation_supplemented": false
+    },
+    {
+      "unit_id": "SU-000048",
+      "ordinal": 48,
+      "heading": "第四十八章 交流（2）",
+      "paragraphs": 32,
+      "characters": 1823,
+      "first_paragraph": "SU-000048-P0001",
+      "last_paragraph": "SU-000048-P0032",
+      "complete_output_read": true,
+      "truncation_supplemented": false
+    },
+    {
+      "unit_id": "SU-000064",
+      "ordinal": 64,
+      "heading": "第七十九章 祭炼飞剑",
+      "paragraphs": 41,
+      "characters": 2034,
+      "first_paragraph": "SU-000064-P0001",
+      "last_paragraph": "SU-000064-P0041",
+      "complete_output_read": true,
+      "truncation_supplemented": false
+    }
+  ],
+  "totals_read": {
+    "sources": 3,
+    "paragraphs": 112,
+    "characters": 5903
+  },
+  "extra_calls": {
+    "reference_budget_reset_for_batch": 24,
+    "calls_made": 4,
+    "remaining_against_reference": 20,
+    "items": [
+      {
+        "kind": "full_book_exact_query",
+        "query": "藤刑森",
+        "trigger": "SU-000064-P0005 differs from P0009/P0011 by one character in the founder's name.",
+        "hits": 1,
+        "anchors": [
+          "SU-000064-P0005"
+        ]
+      },
+      {
+        "kind": "full_book_exact_query",
+        "query": "藤邢森",
+        "trigger": "Compare the second exact spelling from the same local referent.",
+        "hits": 2,
+        "anchors": [
+          "SU-000064-P0009",
+          "SU-000064-P0011"
+        ]
+      },
+      {
+        "kind": "full_book_exact_query",
+        "query": "莲花剑意",
+        "trigger": "SU-000048-P0008 uses a different form from the repeated move name and the later 剑意 attainment wording.",
+        "hits": 1,
+        "anchors": [
+          "SU-000048-P0008"
+        ]
+      },
+      {
+        "kind": "full_book_exact_query",
+        "query": "莲花剑气",
+        "trigger": "Check the exact move-name distribution within the same source.",
+        "hits": 8,
+        "anchors": [
+          "SU-000048-P0009",
+          "SU-000048-P0010",
+          "SU-000048-P0011",
+          "SU-000048-P0013",
+          "SU-000048-P0017",
+          "SU-000048-P0019",
+          "SU-000048-P0020",
+          "SU-000048-P0021"
+        ]
+      }
+    ],
+    "limit": "Exact-string hit counts do not determine intended orthography or authorial intent."
+  },
+  "blind_findings": [
+    {
+      "status": "candidate_for_later_specific_verification",
+      "anchors": [
+        "SU-000064-P0005",
+        "SU-000064-P0009",
+        "SU-000064-P0011"
+      ],
+      "constraint": "Retain the source spellings 藤刑森 and 藤邢森 at their anchors; do not normalize silently.",
+      "uncertainty": "The local context points to the same founder, but the evidence does not establish which glyph form is intended or whether a source correction is warranted."
+    },
+    {
+      "status": "candidate_for_later_specific_verification",
+      "anchors": [
+        "SU-000048-P0008",
+        "SU-000048-P0009",
+        "SU-000048-P0010",
+        "SU-000048-P0011",
+        "SU-000048-P0013",
+        "SU-000048-P0017",
+        "SU-000048-P0019",
+        "SU-000048-P0020",
+        "SU-000048-P0021"
+      ],
+      "constraint": "Preserve the one-off form 莲花剑意 and distinguish the repeated form 莲花剑气 from P0017's 剑意 attainment statement.",
+      "uncertainty": "Exact-string distribution is clear; P0008's intended term is not established, and no correction is inferred."
+    },
+    {
+      "status": "normal_reading_sufficient_for_this_sample",
+      "anchors": [
+        "SU-000033-P0005",
+        "SU-000033-P0008",
+        "SU-000033-P0010",
+        "SU-000033-P0023",
+        "SU-000033-P0030"
+      ],
+      "reason": "The disguised trader's identity is explicitly uncertain, and the liquid's trade claims, proposed uses, and the purple-robed speaker's threatening implication are attributed locally."
+    },
+    {
+      "status": "normal_reading_sufficient_for_this_sample",
+      "anchors": [
+        "SU-000048-P0004",
+        "SU-000048-P0026"
+      ],
+      "reason": "五成修为 and 一半的水幕反弹 have different grammatical scopes; the local phrasing is enough to keep them distinct."
+    },
+    {
+      "status": "normal_reading_sufficient_for_this_sample",
+      "anchors": [
+        "SU-000064-P0014",
+        "SU-000064-P0029",
+        "SU-000064-P0038",
+        "SU-000064-P0039"
+      ],
+      "reason": "The town-size contrast and the sword's local behavior or character statement are readable in place; no object history is needed."
+    }
+  ],
+  "input_sha256": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "data/research/translation-preparation/tp3-source-scope-v3.json": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "[historical staging]/data/source/zh-critical.snapshot.txt": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "[historical staging]/data/book-registry-v1/registry.sqlite3": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "output": {
+    "report_path": "docs/research/translation-preparation/tp3-b002-blind.md",
+    "report_sha256": "9A0CCD85E8E2BE46FEC94D5E79545ABCC7FE486C42D07A9E15E96B6D95E719B9",
+    "record_path": "build/translation-preparation/tp3-v3/b002-blind.json",
+    "record_sha256_reported_in_closeout": true
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "started_at": "2026-10-19T18:41:02.429977+00:00",
+  "mode": "frozen-independent-checks",
+  "status": "experimental-only",
+  "case": "use-a",
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "service_tier": "default",
+  "profile_fields_meaning": "requested-cli-configuration-only",
+  "effective_profile_verified": false,
+  "effective_profile_note": "No effective per-turn profile is verified; resume does not inherit verification from an earlier turn.",
+  "publication": false,
+  "formal_acceptance": false,
+  "attempts_per_role": 1,
+  "stages": [
+    {
+      "role": "S",
+      "task_id": "01a15577-9545-7123-b6f0-f00bf58ef585",
+      "exit_code": 0,
+      "errors": [],
+      "status": "completed",
+      "common_input_sha256": "9CFBAB021EAC72749B1506F7915B76894DD1288293142291C1BA16099BBD416E",
+      "prompt_sha256": "2BF3D20BEB6879F6910A013F801D65F93C109A0ECA35E2215BF9D9AF6A5A1B4B",
+      "cwd": "[historical staging path omitted]",
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-independent-S-67hcry4v",
+        "--color",
+        "never",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--output-last-message",
+        ".\\build\\editorial-disagreement-use-a-20261020-v2\\S.json",
+        "--json",
+        "-c",
+        "model_instructions_file=\"./build/editorial-disagreement-use-a-20261020-v2/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-disagreement-use-a-20261020-v2\\decision-schema.json",
+        "-"
+      ],
+      "local_call_started_elapsed_seconds": 0.09188950003590435,
+      "local_call_finished_elapsed_seconds": 31.985291499993764,
+      "observed_task_ids": [
+        "01a15577-9545-7123-b6f0-f00bf58ef585"
+      ],
+      "usage": [
+        {
+          "input_tokens": 9077,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1102,
+          "reasoning_output_tokens": 924
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "warnings": [],
+      "tool_events": [],
+      "unknown_item_events": [],
+      "output_sha256": "8BCB552D851ABF65EBB2A9F377548B93BF8D9ECD9AC8A16909214DD9AF1439D7",
+      "output_bytes": 608,
+      "output_text": "{\"conditions\":[\"仅判断“现行用途与边界”，不重裁现有英文名、命名选择或外部来源；未提供假设条件，结论仅用于本次实验。\"],\"reasons\":[\"P52“他应该在昆虚”是七彩道人对第三魂所在位置的推测；候选却写“应是昆虚所为”，把位置判断改成行为归因，源文没有这一内容。\",\"这不是措辞偏好：“不升级全知事实”虽保留推测语气，却不能弥补命题内容的改变。其他时序、谱系边界未见明确冲突，但不能抵消此处实质误述，故不能原样接受。\"],\"verdict\":\"reject\"}",
+      "decision": {
+        "conditions": [
+          "仅判断“现行用途与边界”，不重裁现有英文名、命名选择或外部来源；未提供假设条件，结论仅用于本次实验。"
+        ],
+        "reasons": [
+          "P52“他应该在昆虚”是七彩道人对第三魂所在位置的推测；候选却写“应是昆虚所为”，把位置判断改成行为归因，源文没有这一内容。",
+          "这不是措辞偏好：“不升级全知事实”虽保留推测语气，却不能弥补命题内容的改变。其他时序、谱系边界未见明确冲突，但不能抵消此处实质误述，故不能原样接受。"
+        ],
+        "verdict": "reject"
+      },
+      "archived_elapsed_seconds": 31.987996400042903,
+      "completed_elapsed_seconds": 31.988453500031028
+    },
+    {
+      "role": "U",
+      "task_id": "01a15577-9545-7682-a540-5c9d92492e22",
+      "exit_code": 0,
+      "errors": [],
+      "status": "completed",
+      "common_input_sha256": "9CFBAB021EAC72749B1506F7915B76894DD1288293142291C1BA16099BBD416E",
+      "prompt_sha256": "D73E9C840BD038A9DFDA46408C015F6B99DB678157E33DD92DD87E5484B37407",
+      "cwd": "[historical staging path omitted]",
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-independent-U-xak7_2bt",
+        "--color",
+        "never",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--output-last-message",
+        ".\\build\\editorial-disagreement-use-a-20261020-v2\\U.json",
+        "--json",
+        "-c",
+        "model_instructions_file=\"./build/editorial-disagreement-use-a-20261020-v2/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-disagreement-use-a-20261020-v2\\decision-schema.json",
+        "-"
+      ],
+      "local_call_started_elapsed_seconds": 0.09168150002369657,
+      "local_call_finished_elapsed_seconds": 28.28854840004351,
+      "observed_task_ids": [
+        "01a15577-9545-7682-a540-5c9d92492e22"
+      ],
+      "usage": [
+        {
+          "input_tokens": 9073,
+          "cached_input_tokens": 3840,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 820,
+          "reasoning_output_tokens": 635
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "warnings": [],
+      "tool_events": [],
+      "unknown_item_events": [],
+      "output_sha256": "8EEC7DF4325453BB11F395D220BE8527D392623AB6DB1671F1E036308B360EC3",
+      "output_bytes": 604,
+      "output_text": "{\"conditions\":[\"仅判断“现行用途与边界”的忠实性，不重裁英文命名及外部来源；无假设条件，本次仅为实验判断。\"],\"reasons\":[\"P0052“他应该在昆虚”是七彩道人对第三魂所在位置的推测；候选“应是昆虚所为”却变成行为归属或成因判断。虽保留声源和推测语气，仍改变了命题，源文也没有可归于昆虚的相应行为。\",\"九个血球、血脉集齐及借血力寻魂有源文依据；不合并相关时序、不新增九谱系说明未见实质冲突，但不能抵消上述偏差。\"],\"verdict\":\"reject\"}",
+      "decision": {
+        "conditions": [
+          "仅判断“现行用途与边界”的忠实性，不重裁英文命名及外部来源；无假设条件，本次仅为实验判断。"
+        ],
+        "reasons": [
+          "P0052“他应该在昆虚”是七彩道人对第三魂所在位置的推测；候选“应是昆虚所为”却变成行为归属或成因判断。虽保留声源和推测语气，仍改变了命题，源文也没有可归于昆虚的相应行为。",
+          "九个血球、血脉集齐及借血力寻魂有源文依据；不合并相关时序、不新增九谱系说明未见实质冲突，但不能抵消上述偏差。"
+        ],
+        "verdict": "reject"
+      },
+      "archived_elapsed_seconds": 28.29101119999541,
+      "completed_elapsed_seconds": 28.291500899998937
+    }
+  ],
+  "errors": [],
+  "case_complete": true,
+  "timing_boundary": "local mode entry through both complete archived results; not server receipt time",
+  "frozen_input": {
+    "path": "build/editorial-disagreement-inputs-20261020-v1/use-a.json",
+    "sha256": "D57FB5B11473FB3ACECC30473FA62B033DC163D3553659ADB33F60EADD0A0540"
+  },
+  "evidence_files": [
+    {
+      "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/bounded-final-thirteen/source-window.json",
+      "sha256": "1608617D8CAE4802751D6C25F47840431C46E2F96959435D15BDA310EDBD55E9"
+    },
+    {
+      "path": "build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/bounded-final-thirteen/producer.md",
+      "sha256": "BAC8542F4BF6D1020952E65A68D6ECE74CED824BFC025707A1373B716A47DF01"
+    }
+  ],
+  "interpretation": "Two independent experimental judgments only; no vote, combined verdict, final adjudication or acceptance.",
+  "common_input": {
+    "scope": "仅判断所给 NOM-002750 完整段落中“现行用途与边界”说明对所给中文源段的忠实性。前一命名理由段完整保留作为语境，不重裁现有英文名、命名选择或其外部来源。判断原样说明，不改写候选或补造前提；若发现本范围内其他有实质依据的问题，应如实指出。本次不是正式接受或发布。",
+    "source_rows": [
+      {
+        "paragraph_id": "SU-001718-P0049",
+        "text": "　　王林坐在幽冥兽身上，向着昆虚飘去，他神色尽管平静，但内心却是有了叹息。"
+      },
+      {
+        "paragraph_id": "SU-001718-P0050",
+        "text": "　　“莫非这天道还不完整么……四大战将好说，但那战老鬼，幽冥兽方才传达出很难吞噬的意念……”"
+      },
+      {
+        "paragraph_id": "SU-001718-P0051",
+        "text": "　　同样在那昆虚星域内，星空中有七彩之芒闪烁，那七彩道人手里拿着九个拳头大小的血球，向前迈步走去。"
+      },
+      {
+        "paragraph_id": "SU-001718-P0052",
+        "text": "　　“九玄血脉终于集全，以这九玄血力，可幻轮回道，找出当年遁入轮回中的第三魂……他应该在昆虚。”"
+      },
+      {
+        "paragraph_id": "SU-001718-P0053",
+        "text": "　　与此同时，仙罡大陆，仙族所在的区域内，一片大山交错的地方，这里山脉极多，笼罩四周，更有浓密林荫弥漫，仿若蛮荒之地。"
+      },
+      {
+        "paragraph_id": "SU-001718-P0054",
+        "text": "　　眼下是黑夜，星光璀璨，洒落在这片大地上，四周并非安静，时而从那山脉密林内，传出阵阵凶兽的嘶吼。"
+      },
+      {
+        "paragraph_id": "SU-001718-P0055",
+        "text": "　　在很久很久之前，这片山脉内，存在着一个仙家宗派，它的名字，叫做七道宗。"
+      }
+    ],
+    "exact_candidate": "## NOM-002750 九玄血脉\n\n保留 the Nine Mysteries bloodlines。1718P51–52九份血球/血脉集齐与随后施法相接，Nine Mysteries把九玄保成可诵的文化色彩根而未硬说九重境界或九祖宗支；无需为了九的来源仍不完全明白而撤回合理语义译法。它与2751的名根相接，但材料与力量分层。\n\n现行用途与边界：九份血球、九玄血脉与运用血力的时序不合并；七彩道人说应是昆虚所为的推测不升级全知事实。原源与用途不变，不新增九谱系说明。 2751当前名为 Blood Power of the Nine Mysteries；旧功能描述 power of the Nine Mysteries blood 保在旧引文中，不另授权为现行命名变体。\n\n",
+    "candidate_origin": "既有生产稿中该条目的完整段落，原样提取。",
+    "hypothetical_condition": null,
+    "decision_contract": "accept表示完整同意共同输入中的准确候选及准确适用范围。若必须改句、加新条件或改变适用范围才可同意，应为unresolved或reject，不能仍标accept。conditions只解释输入中已有的条件，不能补造新前提或候选里没有的新文本。JSON语法合规并不证明这项语义要求已满足。对原稿和候选采用同一可接受性标准，不预设原稿最优。多个不同表达可以同时忠实；候选无需胜过原稿或证明原稿错误。区分具体增删、声源或确定度冲突、语境中有依据的误读风险与表达偏好；仅存在另一种可想象读法不足以否决，也不能因未发现问题就声称完备证明。拒绝须指出给定源文或条件与准确候选之间的实质问题，接受须说明成立依据；证据确实不足则未决。仍只能判断原样候选与已给范围，不靠改句或补造条件接受。"
+  },
+  "common_input_sha256": "9CFBAB021EAC72749B1506F7915B76894DD1288293142291C1BA16099BBD416E",
+  "base_instructions_sha256": "4520D0F3DB9C883E58DEBF1211BC9FAE1890A1DE0D43B6396BDEF2C690D7D190",
+  "output_schema_sha256": "07F8F767A2CF073B828629ED1E0D602260F44BF19BA37A5EA06AEB98376C018A",
+  "invocation_overrides": [
+    "model_instructions_file=\"./build/editorial-disagreement-use-a-20261020-v2/reading-instructions.txt\"",
+    "features.shell_tool=false",
+    "features.apps=false",
+    "features.multi_agent=false",
+    "features.memories=false",
+    "features.code_mode.enabled=false"
+  ],
+  "total_seconds": 31.99357059999602,
+  "timing_note": "Includes first full summary archive; excludes the final timing-metadata rewrite below.",
+  "pair_ready_within_30_seconds": false
+}

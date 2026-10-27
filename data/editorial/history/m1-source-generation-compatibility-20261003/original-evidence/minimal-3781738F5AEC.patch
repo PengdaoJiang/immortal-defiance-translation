@@ -1,0 +1,99 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -1656,8 +1656,9 @@
+     *,
+     termbase_dir: Path = TERMBASE_DIR,
+ ) -> dict[str, Any]:
+-    """Validate termbase ownership, references, provenance, and corpus evidence."""
++    """Validate all terms; separate current spelling from foundation integrity."""
+     errors: list[str] = []
++    critical_anchor_errors: list[str] = []
+     warnings: list[str] = []
+     tables = {
+         name: _load_termbase_table(termbase_dir, name, errors)
+@@ -1877,7 +1878,7 @@
+                 continue
+             unit_text = critical_unit_text(unit)
+             if zh not in unit_text:
+-                errors.append(
++                critical_anchor_errors.append(
+                     f"{prefix}: {zh!r} does not occur in recorded first unit {unit_id}"
+                 )
+ 
+@@ -1912,7 +1913,7 @@
+         if first_unit is not None:
+             first_unit_text = critical_unit_text(first_unit)
+             if row["zh_alias"] not in first_unit_text:
+-                errors.append(
++                critical_anchor_errors.append(
+                     f"{prefix}: alias {row['zh_alias']!r} does not occur in "
+                     f"valid_from_unit {row['valid_from_unit']}"
+                 )
+@@ -1953,7 +1954,7 @@
+         else:
+             unit_text = critical_unit_text(unit)
+             if row["zh_variant"] not in unit_text:
+-                errors.append(
++                critical_anchor_errors.append(
+                     f"{prefix}: {row['zh_variant']!r} does not occur in recorded "
+                     f"first unit {row['first_source_unit']}"
+                 )
+@@ -2223,10 +2224,18 @@
+     promoted_count = sum(
+         row["review_status"] == "promoted" for row in tables["candidates"]
+     )
++    # M0 retains every schema, reference, ownership and diplomatic-evidence
++    # check. Current critical spelling belongs to downstream naming, which
++    # must not prevent M1 from generating an accepted source correction.
++    foundation_errors = list(errors)
++    errors.extend(critical_anchor_errors)
+     report = {
+         "schema_version": 1,
+         "generated_at": datetime.now(timezone.utc).isoformat(),
+         "valid": not errors,
++        "foundation_valid": not foundation_errors,
++        "foundation_errors": foundation_errors,
++        "critical_anchor_errors": critical_anchor_errors,
+         "count_basis": {
+             "role": count_basis.get("role"),
+             "source_path": count_basis.get("source_path"),
+@@ -2262,6 +2271,8 @@
+         "# Termbase audit",
+         "",
+         f"- Result: **{'PASS' if report['valid'] else 'FAIL'}**",
++        f"- Foundation integrity: **{'PASS' if report.get('foundation_valid', report['valid']) else 'FAIL'}**",
++        f"- Current critical-anchor errors: {len(report.get('critical_anchor_errors', []))}",
+         f"- Canonical owners: {report['canonical_owners']}",
+         f"- Promoted candidates: {report['promoted_candidates']}",
+         (
+@@ -11552,7 +11563,9 @@
+             and audit["critical"]["body_lines_with_four_ascii_spaces"] == 0
+         ),
+         "search_index_verified": audit.get("search_index", {}).get("valid", False),
+-        "termbase_valid": audit.get("termbase", {}).get("valid", False),
++        "termbase_valid": audit.get("termbase", {}).get(
++            "foundation_valid", audit.get("termbase", {}).get("valid", False)
++        ),
+         "codex_task_receipts_valid": audit.get("task_receipts", {}).get(
+             "valid", False
+         ),
+@@ -11623,6 +11636,7 @@
+     rows["M3"] = _milestone_row(
+         definitions["M3"],
+         machine_checks={
++            "termbase_valid": audit.get("termbase", {}).get("valid", False),
+             "nomenclature_ledger_valid": bool(nomenclature.get("valid")),
+             "english_naming_complete": bool(nomenclature.get("english_naming_complete")),
+             "english_naming_snapshot_valid": bool(
+@@ -12064,11 +12078,6 @@
+         build_dir / "reports" / "termbase-audit.md",
+         termbase_audit_markdown(termbase_report),
+     )
+-    if not termbase_report["valid"]:
+-        raise PipelineError(
+-            "Termbase validation failed: "
+-            + "; ".join(termbase_report["errors"][:5])
+-        )
+     audit = build_audit(source_stats, critical_bytes, critical_text, corpus, patch_log)
+     audit["termbase"] = termbase_report
+     task_receipts = validate_task_receipts()

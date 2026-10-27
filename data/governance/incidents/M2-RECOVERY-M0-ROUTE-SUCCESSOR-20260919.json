@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "successor_id": "M2-RECOVERY-M0-ROUTE-SUCCESSOR-20260919",
+  "responsible_task_id": "/root",
+  "recorded_at": "2026-09-19T09:07:05Z",
+  "predecessor": {
+    "path": "data/governance/incidents/M2-ACCIDENTAL-PREWRITE-20260828-M1-CONTINUATION-20260831.json",
+    "sha256": "15F01C1F259A60FE2E7A1312680F3153C6291163ED00712AFFC805662595705F"
+  },
+  "current_governance_prestate": {
+    "task_receipts": {
+      "path": "data/governance/task-receipts.tsv",
+      "length": 839933,
+      "sha256": "6F45242A8EF62D30E163EB40056C0359103D5650511616FD9F3E69E371858CEB"
+    },
+    "m2_snapshot": {
+      "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+      "length": 863,
+      "sha256": "E32D51DD6AABAD758811C1184CD7CFA0253AC7C8406CC56917D1B3D4AF4F7504"
+    },
+    "gate": {
+      "path": "data/editorial/gate.json",
+      "length": 7400,
+      "sha256": "F1E9741F42C929CB6DE4810E6C4C81184F2F95AA8AB3D61414EF63E7A53E8CBD"
+    }
+  },
+  "m0_authority": {
+    "receipt_ids": [
+      "RCP-20260919-0001",
+      "RCP-20260919-0002",
+      "RCP-20260919-0003"
+    ],
+    "subject_sha256": "45EE706D0484A8BEC13B29C8079AB3FA3EB16DF80781FFADA1D24FAB604764C7",
+    "locked_files": [
+      {
+        "path": "docs/editorial/codex-governance.md",
+        "sha256": "6C95D5EFD5368E1D7A50548F227FA3E40F84B26B9975CACFACD7565CB44D9242"
+      },
+      {
+        "path": "data/editorial/milestones.json",
+        "sha256": "FD9C9CB137A8590340A192563B64119822061D1B2EB43384938D7B0F5B328E02"
+      },
+      {
+        "path": "data/governance/schema.md",
+        "sha256": "B4ACD1D60C2894F486653622486276CF27E973E7D3BE1BCF7FC5BF57E4F82440"
+      },
+      {
+        "path": "docs/workflow/route-revision-20260919.md",
+        "sha256": "3F74A9FA42EA9517182B0B7467465B0404CBCF0E9C08AA5A73F1F07C732139F5"
+      },
+      {
+        "path": "data/governance/dossiers/M0-foundation-producer-v6-20260919.md",
+        "sha256": "AD5DEB18ABAA9E4C4EF8BCA5BEAD9F3B97CB01CBCA7FFCF4950B9D424989F4B6"
+      },
+      {
+        "path": "data/governance/dossiers/M0-foundation-counter-review-v6-20260919.md",
+        "sha256": "68E00258C7060B6E658469EEC013C962395FA587BC9920021A5AF894321711D9"
+      },
+      {
+        "path": "data/governance/dossiers/M0-foundation-adjudication-v6-20260919.md",
+        "sha256": "985FE201B33D9C7870A23C4D7DB02BCABB398E37261AB01D63D4D8360A4AC45A"
+      }
+    ]
+  },
+  "registry_transition": {
+    "before_row_count": 1734,
+    "after_row_count": 1737,
+    "lifecycle_changes": [
+      {
+        "receipt_id": "RCP-20260827-1700",
+        "before": {
+          "status": "completed",
+          "notes": "Producer review of the final de-coded literary-governance boundary and current M0 subject."
+        },
+        "after": {
+          "status": "stale",
+          "notes": "Producer review of the final de-coded literary-governance boundary and current M0 subject. Lifecycle transition: stale after the 2026-09-19 governance and milestone policy revision; original provenance and output preserved."
+        }
+      },
+      {
+        "receipt_id": "RCP-20260827-1701",
+        "before": {
+          "status": "completed",
+          "notes": "Independent M0 v5 counter-review; no blocking findings and recommends acceptance."
+        },
+        "after": {
+          "status": "stale",
+          "notes": "Independent M0 v5 counter-review; no blocking findings and recommends acceptance. Lifecycle transition: stale with the changed M0 policy subject; original provenance and output preserved."
+        }
+      },
+      {
+        "receipt_id": "RCP-20260827-1702",
+        "before": {
+          "status": "accepted",
+          "notes": "Root accepts the final M0 v5 literary-governance foundation after locked producer and isolated counter-review."
+        },
+        "after": {
+          "status": "stale",
+          "notes": "Root accepts the final M0 v5 literary-governance foundation after locked producer and isolated counter-review. Lifecycle transition: historical acceptance is stale after the 2026-09-19 policy revision; new authority uses RCP-20260919-0001 through 0003."
+        }
+      }
+    ],
+    "appended_rows": [
+      {
+        "receipt_id": "RCP-20260919-0001",
+        "task_id": "/root/route_audit_architecture",
+        "role": "producer",
+        "stage": "M0",
+        "scope_id": "PROJECT",
+        "input_sha256": "45EE706D0484A8BEC13B29C8079AB3FA3EB16DF80781FFADA1D24FAB604764C7",
+        "output_path": "data/governance/dossiers/M0-foundation-producer-v6-20260919.md",
+        "output_sha256": "AD5DEB18ABAA9E4C4EF8BCA5BEAD9F3B97CB01CBCA7FFCF4950B9D424989F4B6",
+        "review_of_receipt_id": "",
+        "context_policy": "full-context",
+        "status": "completed",
+        "created_at": "2026-09-19T08:56:29Z",
+        "notes": "Actual producer review of the revised literary route and bounded stable-volume projection; no downstream literary acceptance."
+      },
+      {
+        "receipt_id": "RCP-20260919-0002",
+        "task_id": "/root/m0_route_v6_counter",
+        "role": "counter-reviewer",
+        "stage": "M0",
+        "scope_id": "PROJECT",
+        "input_sha256": "AD5DEB18ABAA9E4C4EF8BCA5BEAD9F3B97CB01CBCA7FFCF4950B9D424989F4B6",
+        "output_path": "data/governance/dossiers/M0-foundation-counter-review-v6-20260919.md",
+        "output_sha256": "68E00258C7060B6E658469EEC013C962395FA587BC9920021A5AF894321711D9",
+        "review_of_receipt_id": "RCP-20260919-0001",
+        "context_policy": "isolated-context",
+        "status": "completed",
+        "created_at": "2026-09-19T08:56:29Z",
+        "notes": "Independent review of the locked producer and policy inputs; stale gate notes require bounded correction, and M2 recovery remains pending."
+      },
+      {
+        "receipt_id": "RCP-20260919-0003",
+        "task_id": "/root",
+        "role": "adjudicator",
+        "stage": "M0",
+        "scope_id": "PROJECT",
+        "input_sha256": "68E00258C7060B6E658469EEC013C962395FA587BC9920021A5AF894321711D9",
+        "output_path": "data/governance/dossiers/M0-foundation-adjudication-v6-20260919.md",
+        "output_sha256": "985FE201B33D9C7870A23C4D7DB02BCABB398E37261AB01D63D4D8360A4AC45A",
+        "review_of_receipt_id": "RCP-20260919-0002",
+        "context_policy": "full-context",
+        "status": "accepted",
+        "created_at": "2026-09-19T08:56:29Z",
+        "notes": "Root accepts only the new M0 foundation subject after the locked three-task chain; M1 aggregate recovery and M2-M7 remain separately gated."
+      }
+    ],
+    "reconstruction": "Remove exactly the three appended M0 rows and restore only the declared status and notes in the three prior M0 rows; reconstructed bytes must match the predecessor receipt length and SHA-256."
+  },
+  "gate_transition": {
+    "authority_path": "data/governance/dossiers/M0-foundation-adjudication-v6-20260919.md",
+    "changed_lock_paths": [
+      "data/editorial/milestones.json",
+      "data/editorial/translation-volume-plan.tsv"
+    ],
+    "changed_note": true,
+    "decisions_unchanged": true,
+    "m1_locks_unchanged": true,
+    "scope": "Only the accepted M0 route policy, the explicit stable volume-plan projection and the recorded explanatory notes change; M1 relocking remains the predecessor five-file transition."
+  },
+  "inherited_constraints": [
+    "Original incident and continuation bytes remain immutable.",
+    "The exact original invalid-report projection, error count and error digest remain required; this successor does not replace them.",
+    "The leaked formal bundle and continued items boundary remain exact.",
+    "The 14 M1 accepted chains, 42 stale predecessor receipts and 139 N0 / 167 N1 mapping remain unchanged.",
+    "This input grants no M2 literary acceptance. Credible counter-review and adjudication remain mandatory."
+  ]
+}

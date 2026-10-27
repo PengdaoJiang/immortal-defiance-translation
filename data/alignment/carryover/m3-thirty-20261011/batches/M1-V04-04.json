@@ -1,0 +1,285 @@
+{
+  "batch_id": "M1-V04-04",
+  "scope_ids": [
+    "SU-000221",
+    "SU-000222",
+    "SU-000223",
+    "SU-000224",
+    "SU-000225",
+    "SU-000226",
+    "SU-000227",
+    "SU-000228",
+    "SU-000229",
+    "SU-000230",
+    "SU-000231",
+    "SU-000232"
+  ],
+  "prior_accepted_chain": [
+    {
+      "receipt_id": "RCP-20261006-1022",
+      "task_id": "01a1109f-db65-7b52-b0f2-79b38596b972",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V04-04",
+      "input_sha256": "F63A2B352CA7BDE9C2EE00040D3085DA26B0869E33D80D310DB23B46F018AC96",
+      "output_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "output_sha256": "BA7ACB7481AC7B776E7E2C854EBD084B0D85F727287DA531C44B7EABB567F3ED",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-10-06T09:58:34Z",
+      "notes": "本次真实M1生产P；三字局部修订与旧接受责任继承；候选未登记，待真实C/A。"
+    },
+    {
+      "receipt_id": "RCP-20261006-2022",
+      "task_id": "01a110b5-7d60-78e0-b98b-b51109b6b92c",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V04-04",
+      "input_sha256": "BA7ACB7481AC7B776E7E2C854EBD084B0D85F727287DA531C44B7EABB567F3ED",
+      "output_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.counter-review.json",
+      "output_sha256": "DCF2DBC725FDEE84BEEAC48BD97E5D1663DF8305A704A05ADDFCC29CF3C186D5",
+      "review_of_receipt_id": "RCP-20261006-1022",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-10-06T10:23:29Z",
+      "notes": "真实独立M1反审C；三字局部结论及未变责任继承；未登记，待根A。"
+    },
+    {
+      "receipt_id": "RCP-20261006-3022",
+      "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V04-04",
+      "input_sha256": "DCF2DBC725FDEE84BEEAC48BD97E5D1663DF8305A704A05ADDFCC29CF3C186D5",
+      "output_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.adjudication.json",
+      "output_sha256": "C672430E2AA8BFF57EC0CCDA0DC2BFC7EC8485CE431E8B7B047EA7B7AB6E4233",
+      "review_of_receipt_id": "RCP-20261006-2022",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-10-06T10:28:35Z",
+      "notes": "根读锁P/C裁三字修订及未变责任继承；候选未登记，正式晋升须标准QA。"
+    }
+  ],
+  "prior_batch_subject_sha256": "441CF3506B886AB49DD3A51C220B4492A1FA2985C3AC1BF27763710CB3542072",
+  "candidate_batch_subject_sha256": "441CF3506B886AB49DD3A51C220B4492A1FA2985C3AC1BF27763710CB3542072",
+  "prior_manifest": {
+    "path": "data/alignment/carryover/m3-thirty-20261011/manifests/M1-V04-04.before.json",
+    "sha256": "F63A2B352CA7BDE9C2EE00040D3085DA26B0869E33D80D310DB23B46F018AC96"
+  },
+  "candidate_manifest": {
+    "path": "data/alignment/carryover/m3-thirty-20261011/manifests/M1-V04-04.candidate.json",
+    "sha256": "45D995F03D28DA2203A8F5ED24A836C453D0CFE0681B537D935F1944345A41B7"
+  },
+  "prior_producer_inheritance_reference": {
+    "mapping_path": "data/alignment/carryover/m3-local-three-20261006/batches/M1-V04-04.json",
+    "mapping_sha256": "397022260CE07B1170CA7A8AF6C395BAF5CA0720F62DFE6AE35233EC88AF08BE",
+    "common_reasoning": {
+      "path": "data/alignment/carryover/m3-local-three-20261006/inheritance.md",
+      "sha256": "B4E46EBB122486367F2AED54494B2C43FE523909437D0EC8A44C1C572EF22B91"
+    },
+    "original_responsibility_unchanged": true,
+    "new_work": "三处中文局部修订及现行182批输入重绑；未变文学判断保原链，不认领旧Read。"
+  },
+  "scope_inheritance": [
+    {
+      "scope_id": "SU-000221",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "073CCA78C982190FFC2E7EC8C2F799D5F96CB4CB12AD2D41462774DD736AB6B2",
+      "candidate_scope_subject_sha256": "073CCA78C982190FFC2E7EC8C2F799D5F96CB4CB12AD2D41462774DD736AB6B2",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000222",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "40E2DF36A4D362F4169F118F3A59ED955AA38533D42B9905E43EB7C873B67533",
+      "candidate_scope_subject_sha256": "40E2DF36A4D362F4169F118F3A59ED955AA38533D42B9905E43EB7C873B67533",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000223",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "B6BE61211FBECA11ED8EF0AC5E96EDCAC74B72C7EA71872763E6577567410EF4",
+      "candidate_scope_subject_sha256": "B6BE61211FBECA11ED8EF0AC5E96EDCAC74B72C7EA71872763E6577567410EF4",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000224",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "A06AF2614EDC5FE02F179C95EFD88C5117F83D88BBD600DEFABDA119B42E5911",
+      "candidate_scope_subject_sha256": "A06AF2614EDC5FE02F179C95EFD88C5117F83D88BBD600DEFABDA119B42E5911",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000225",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "320EE3A694E2527A2EF2DB345FAB5848CDA907B2260027042B2D0862084579EC",
+      "candidate_scope_subject_sha256": "320EE3A694E2527A2EF2DB345FAB5848CDA907B2260027042B2D0862084579EC",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000226",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "B0A77942E04A071016F0EF696A09BBC2DC3B95DBBD5A0BC656EB180E0540BBC6",
+      "candidate_scope_subject_sha256": "B0A77942E04A071016F0EF696A09BBC2DC3B95DBBD5A0BC656EB180E0540BBC6",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000227",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "AC0ED914B69D3FC24FC3E8C80E6751F965F8D2B3BCBF99BFF2DDC9C6F76B67F2",
+      "candidate_scope_subject_sha256": "AC0ED914B69D3FC24FC3E8C80E6751F965F8D2B3BCBF99BFF2DDC9C6F76B67F2",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000228",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "FFA75A1388B46893A07AA74197C28F58E8EC5098D025DEB7005908804EBD6665",
+      "candidate_scope_subject_sha256": "FFA75A1388B46893A07AA74197C28F58E8EC5098D025DEB7005908804EBD6665",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000229",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "465083BFDB8B87BC582CEC9D885D520EC936139FEB09152B714F4E629B37B629",
+      "candidate_scope_subject_sha256": "465083BFDB8B87BC582CEC9D885D520EC936139FEB09152B714F4E629B37B629",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000230",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "1C7D0EE8BA2DDA74D27C2AA1B5BAED8A6D1E337977420A28D92AA46CD735C578",
+      "candidate_scope_subject_sha256": "1C7D0EE8BA2DDA74D27C2AA1B5BAED8A6D1E337977420A28D92AA46CD735C578",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000231",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "A372A614B2E0C62F6E3C4568071109B922E37D5949E46F662E9700E78B1972E4",
+      "candidate_scope_subject_sha256": "A372A614B2E0C62F6E3C4568071109B922E37D5949E46F662E9700E78B1972E4",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-000232",
+      "batch_id": "M1-V04-04",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "93A9BEA7E069471B2EE18C230983FF4189552FEF7FBAA3CDB899E63E8DCFCA7A",
+      "candidate_scope_subject_sha256": "93A9BEA7E069471B2EE18C230983FF4189552FEF7FBAA3CDB899E63E8DCFCA7A",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1022",
+      "inherited_review_receipt_id": "RCP-20261006-2022",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3022",
+      "inherited_dossier_path": "data/alignment/batches/M1-V04-04.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    }
+  ],
+  "scope_inputs_delta": [],
+  "global_inputs_before": [
+    {
+      "path": "data/editorial/patches.json",
+      "sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "sha256": "FAD28F800C353D86C1B900B63D7341E8858D6F2FA3E46506C16BE15564B5DBEB"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "sha256": "43511281A43DD4E1DACEE54C2256F817EF21985D8EB25CEC44A040CBC11E1F50"
+    },
+    {
+      "path": "data/editorial/typo-candidates.tsv",
+      "sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3"
+    }
+  ],
+  "global_inputs_after": [
+    {
+      "path": "data/editorial/patches.json",
+      "sha256": "EDEE72D5AE94D31E4DEF6242BD83AC677088E9AA59F22135D3B976ED4B653586"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "sha256": "DE4ADCE2C32EBEFF7F05E49991F9D15CCB1A8DE98EA73B44601C831F0C59EBEA"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "sha256": "1F5F92A5F05490AEFE4033C6ECB85323F6F74BDF6F05D5DD1786D793A73AE624"
+    },
+    {
+      "path": "data/editorial/typo-candidates.tsv",
+      "sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3"
+    }
+  ],
+  "common_reasoning": {
+    "path": "data/alignment/carryover/m3-thirty-20261011/inheritance.md",
+    "sha256": "BE253F1DDB22DA21726BE5933E1E5FFA50CC73AF3A19CD31E51E0755934DEE38"
+  },
+  "candidate_accepted": false,
+  "old_reading_responsibility_unchanged": true
+}

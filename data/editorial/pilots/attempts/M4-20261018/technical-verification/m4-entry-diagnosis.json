@@ -1,0 +1,231 @@
+{
+  "identity": "/root/m3_final_delivery_verification_sol",
+  "scope": "Read-only M4 entry handoff failure diagnosis; no repairs, full nomenclature QA, assembly or build.",
+  "at": "2026-10-18T06:16:36.973977+00:00",
+  "failure_stderr": "ERROR: M4 receipt assembly requires the accepted locked M3 gate\n",
+  "AGENTS_boundary": {
+    "reviewed_source": "build/cli-construction/legacy-assets-core-compat-20261004-a/job-01/candidate/after/AGENTS.md",
+    "reviewed_sha256": "8DE8BF93BDF59AEE9A98BFC83B8EF8EB185C1EC67D4BBA843FFE98D274411FB5",
+    "recognized_operational_sha256": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F",
+    "recognized_dispatch_sha256": "94026F6BECFB6150A1D9569C35EB06D28E7B05BB70D47D13F924BCD940012EB1",
+    "live_sha256": "F7BFAC6D768D1E8A4BB10FC0DE45C91FD0CC117682955C7961867C4B771B3D9A",
+    "actual_legacy_live_target_matches": false,
+    "dispatch_to_live_diff": "--- recognized-M3-dispatch-successor\n+++ current-M4-AGENTS\n@@ -2,13 +2,17 @@\n \n This repository is a traceable literary translation project for 《仙逆》. English is the user-confirmed target language. Do not start pilot translation until the complete Chinese alignment and Chinese nomenclature-research stages pass their separate gates.\n \n-## Current construction route — 2026-10-04\n+## Current construction route — 2026-10-18\n \n-Construction main task `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` is authorized to inherit accepted M1 and completed TP1–TP4, finish necessary M2 work and formal acceptance, then complete M3 after M1 and M2 independently pass. This supersedes the 2026-09-20 pause and includes necessary rework, independent review, adjudication and controlled merges. M3 covers all active objects and actual naming uses. Stop after M3; M4/TP5, pilot translation and full translation are not authorized. Resumption or route changes do not change acceptance states.\n+Construction main task `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` is authorized to inherit accepted M1–M3 and completed TP1–TP4, then complete M4 representative pilot translation, integrated TP5, independent review, adjudication, style freeze and formal acceptance. This supersedes the previous stop-after-M3 instruction. Do not reopen M1–M3 or redo valid work. If an actual upstream error blocks a pilot, preserve the evidence and affected scope and request direction; do not silently alter accepted upstream conclusions. Stop after M4. M5–M7 production, full translation, publishing and uploading are not authorized. Technical readiness for full translation does not authorize starting it. Resumption or route changes do not change acceptance states.\n \n-Use the [current execution entry](docs/workflow/continuation-20260919.md#当前执行入口) for current dispatch; the main task also uses its following construction snapshot. Other roles receive only their assigned scope and exact effective inputs; history is read for a specific dependency, not as a prerequisite. The main task alone dispatches and formally writes. At most sixteen construction helpers may run across invocations, including native helpers; the main task is not counted. Helpers do not spawn helpers or message one another. Create no persistent coordination tasks, mailboxes, services or automation. Completed TP permissions and limits are unchanged.\n+Use the [current execution entry](docs/workflow/continuation-20260919.md#当前执行入口) for current dispatch and role/model allocation. Other roles receive only their assigned scope and exact effective inputs; history is read for a specific dependency, not as a prerequisite. The main task alone dispatches and formally writes. At most sixteen construction helpers may run across invocations, including native helpers; the main task is not counted. Helpers do not spawn helpers or message one another. Create no persistent coordination tasks, mailboxes, services or automation. Historical TP1–TP4 experiment limits remain attached to those experiments; current TP5 follows the M4 authorization, not their old pause or task-specific role cap.\n \n-M2 screening and focused research use GPT-6 Luna/max; independent review of proposed external conclusions uses GPT-6 Astra/xhigh. Reuse valid completed work. Current M3 role/model allocation and safe handoffs are in the main-task snapshot, not repeated in every helper prompt. Delegated adjudicators are actual final adjudicators for their assigned scope: they read the complete effective locked P/C chain, explicitly dispose of its conclusions and actual uses, and retain real distinct identities. Inherit unchanged valid adjudications without reopening or branching them. The main task checks scope, versions and cross-package interfaces without repeating whole-package literary adjudication; it must not adjudicate a conclusion it produced or reviewed. Mechanical preparation does not confer literary authorship: the literary producer confirms and freezes the exact output. Keep one final candidate combination/ID-allocation outlet and one formal writer. Safe partial handoffs may precede complete validation but never confer acceptance or remove final independent checks.\n+Reuse valid completed work. Delegated adjudicators are actual final adjudicators for their assigned scope: they read the complete effective locked P/C chain, explicitly dispose of its conclusions and actual uses, and retain real distinct identities. Inherit unchanged valid adjudications without reopening or branching them. The main task checks scope, versions and cross-package interfaces without repeating whole-package literary adjudication; it must not adjudicate a conclusion it produced or reviewed. Mechanical preparation does not confer literary authorship: the literary producer confirms and freezes the exact output. Keep one final candidate combination/ID-allocation outlet and one formal writer. Safe partial handoffs may precede complete validation but never confer acceptance or remove final independent checks.\n+\n+## Accepted upstream scope — reference, not new dispatch\n+\n+The following M2/TP policies describe the inherited work; they do not reopen it for M4. M2 screening and focused research used GPT-6 Luna/max; independent review of proposed external conclusions used GPT-6 Astra/xhigh. Current M4 models and safe handoffs are specified only in the execution entry.\n \n TP is completed translation-oriented in-book preparation, inherited with its actual evidence, versions, voice, conditions and limits. Its 427 materials complement existing entries and may retain non-nomenclature guidance for later translation; they are neither 427 mandatory N1 dossiers nor automatic acceptance of M2 external claims or M3 choices. Screen every existing input and actual addition, give each a defensible disposition, and attach needed Chinese external evidence to the relevant input and in-book interpretation. Supported word-family background may be shared.\n \n",
+    "unchanged_tail_from_TP_policy": true
+  },
+  "official_receipts": {
+    "valid": true,
+    "receipt_count": 3563,
+    "errors": [],
+    "sha256": "23283E984E3E74F6D0773BF7E8C2C5E264D84FDCB17D54240FAEBA8D8A82D9FF"
+  },
+  "M0_compatibility": {
+    "valid": false,
+    "exception_type": "PipelineError",
+    "error": "legacy asset live target differs from the exact reviewed successor: AGENTS.md"
+  },
+  "gate": {
+    "decisions": {
+      "local_source_structure_policy_accepted": true,
+      "target_language_confirmed": true,
+      "full_text_alignment_completed": true,
+      "chinese_nomenclature_research_completed": true,
+      "english_naming_system_approved": true,
+      "pilot_translation_approved": false,
+      "style_guide_frozen": false,
+      "intended_use_confirmed": true
+    },
+    "verified": {
+      "local_source_structure_policy_accepted": false,
+      "target_language_confirmed": true,
+      "full_text_alignment_completed": true,
+      "chinese_nomenclature_research_completed": true,
+      "english_naming_system_approved": true,
+      "pilot_translation_approved": false,
+      "style_guide_frozen": false,
+      "intended_use_confirmed": true
+    },
+    "states": {
+      "local_source_structure_policy_accepted": "drifted",
+      "target_language_confirmed": "verified",
+      "full_text_alignment_completed": "verified",
+      "chinese_nomenclature_research_completed": "verified",
+      "english_naming_system_approved": "verified",
+      "pilot_translation_approved": "inactive",
+      "style_guide_frozen": "inactive",
+      "intended_use_confirmed": "verified"
+    },
+    "M0_local_source_details": [
+      {
+        "path": "data/research/decisions.tsv",
+        "expected_sha256": "26E58DDE3C0367FD69EA2665D3205814E481EFD6E5C86B28DED163CC99D2C6C1",
+        "actual_sha256": "26E58DDE3C0367FD69EA2665D3205814E481EFD6E5C86B28DED163CC99D2C6C1",
+        "matches": true
+      },
+      {
+        "path": "data/research/structure-evidence.tsv",
+        "expected_sha256": "DCAF34FC42646B3B1F493ED289D6D02C67F3434C4B43F2581803E06730D866F5",
+        "actual_sha256": "DCAF34FC42646B3B1F493ED289D6D02C67F3434C4B43F2581803E06730D866F5",
+        "matches": true
+      },
+      {
+        "path": "data/editorial/milestones.json",
+        "expected_sha256": "FD9C9CB137A8590340A192563B64119822061D1B2EB43384938D7B0F5B328E02",
+        "actual_sha256": "431772D89BB829A2677E6D07E2D11908C0DDEAA4568310F73B30C05B96FA4C72",
+        "matches": false
+      },
+      {
+        "path": "data/editorial/translation-volume-plan.tsv",
+        "expected_sha256": "6D01CA20A2742A407857972F539582F9440EC2804926C258D06963C401940838",
+        "actual_sha256": "6D01CA20A2742A407857972F539582F9440EC2804926C258D06963C401940838",
+        "matches": true,
+        "projection": "translation-volume-plan-contract-v1"
+      },
+      {
+        "path": "docs/editorial/source-policy.md",
+        "expected_sha256": "11A1799E3E221634A3E3CA0CA4AED3AF09F6C7F4963E85393492FEF035CB226A",
+        "actual_sha256": "11A1799E3E221634A3E3CA0CA4AED3AF09F6C7F4963E85393492FEF035CB226A",
+        "matches": true
+      }
+    ],
+    "M3_english_details": [
+      {
+        "path": "data/editorial/m3-english-naming-snapshot.json",
+        "expected_sha256": "7B2F5B84A5A0041F13EDBBB6D93DF170180FD63E6FC3E20D3E82333572B24CE8",
+        "actual_sha256": "7B2F5B84A5A0041F13EDBBB6D93DF170180FD63E6FC3E20D3E82333572B24CE8",
+        "matches": true
+      },
+      {
+        "path": "data/nomenclature/manifest.json",
+        "expected_sha256": "4C25394932D77FC8B7D347E90F90E63ED7EE96E4B7E0A118ED03458DE5D8AEB9",
+        "actual_sha256": "4C25394932D77FC8B7D347E90F90E63ED7EE96E4B7E0A118ED03458DE5D8AEB9",
+        "matches": true
+      },
+      {
+        "path": "data/nomenclature/items.tsv",
+        "expected_sha256": "F78F8B0977C000CD198A5904BFC1239EBBC43617B88EF6B1CC9408C3ED268364",
+        "actual_sha256": "F78F8B0977C000CD198A5904BFC1239EBBC43617B88EF6B1CC9408C3ED268364",
+        "matches": true
+      },
+      {
+        "path": "data/nomenclature/english-precedents.tsv",
+        "expected_sha256": "3D26061C23E12D41B2A0C97EA74E14BCFF43C9252437713E24F062E763B0E611",
+        "actual_sha256": "3D26061C23E12D41B2A0C97EA74E14BCFF43C9252437713E24F062E763B0E611",
+        "matches": true
+      },
+      {
+        "path": "data/nomenclature/rendering-candidates.tsv",
+        "expected_sha256": "FD4CEC7DB937CBFCE90A9C945BA8A5126C384FC6DB035361D7CE2CCCA0680F9E",
+        "actual_sha256": "FD4CEC7DB937CBFCE90A9C945BA8A5126C384FC6DB035361D7CE2CCCA0680F9E",
+        "matches": true
+      },
+      {
+        "path": "data/nomenclature/name-analysis.tsv",
+        "expected_sha256": "9A3B6FF79EAA47A01F9CA30B66A42B59AE2365D9162598802C3CB883481BF290",
+        "actual_sha256": "9A3B6FF79EAA47A01F9CA30B66A42B59AE2365D9162598802C3CB883481BF290",
+        "matches": true
+      },
+      {
+        "path": "data/research/sources.tsv",
+        "expected_sha256": "2F0A0748316F8A8D61B84AD774D9BBFC2EDD7A579FF3C2E64E0EB6E2D5F81D54",
+        "actual_sha256": "2F0A0748316F8A8D61B84AD774D9BBFC2EDD7A579FF3C2E64E0EB6E2D5F81D54",
+        "matches": true
+      },
+      {
+        "path": "data/termbase/entities.tsv",
+        "expected_sha256": "3D5C6FAAFA5A5169F363E80BA7A219096A59C428C615ED86985BB20763CBFC4D",
+        "actual_sha256": "3D5C6FAAFA5A5169F363E80BA7A219096A59C428C615ED86985BB20763CBFC4D",
+        "matches": true
+      },
+      {
+        "path": "data/termbase/terms.tsv",
+        "expected_sha256": "03D8CAD2DF9ABF5463A1D8E35F5B9C7B81B5E7CA0FEAD906A165BC38F0D60D25",
+        "actual_sha256": "03D8CAD2DF9ABF5463A1D8E35F5B9C7B81B5E7CA0FEAD906A165BC38F0D60D25",
+        "matches": true
+      },
+      {
+        "path": "data/termbase/aliases.tsv",
+        "expected_sha256": "F07524886FAA9B3236B567CEF674EA75893D920AE29E731726F6AA320819590A",
+        "actual_sha256": "F07524886FAA9B3236B567CEF674EA75893D920AE29E731726F6AA320819590A",
+        "matches": true
+      },
+      {
+        "path": "data/termbase/relations.tsv",
+        "expected_sha256": "8138E6C5E42E50F6AD658FC99F3219FB942DC1DA5EFAEB403011C723AEAD8F90",
+        "actual_sha256": "8138E6C5E42E50F6AD658FC99F3219FB942DC1DA5EFAEB403011C723AEAD8F90",
+        "matches": true
+      },
+      {
+        "path": "data/termbase/term-variants.tsv",
+        "expected_sha256": "52F0AFDFD6CBC8615416F8F3DBE50CC2BF298D06DC2C797B2974ABD1B0482FA7",
+        "actual_sha256": "52F0AFDFD6CBC8615416F8F3DBE50CC2BF298D06DC2C797B2974ABD1B0482FA7",
+        "matches": true
+      }
+    ]
+  },
+  "last_successful_nomenclature_report": {
+    "path": "build/reports/nomenclature-qa.json",
+    "sha256": "704C833DFC2D925C7F818377F9F718B1829342310F748668DABB36CE66F4B3AC",
+    "historical_only": true,
+    "fields": {
+      "valid": true,
+      "english_naming_complete": true,
+      "canonical_promotion_complete": true,
+      "english_projection_sha256": "51670A8AD6DB08BF43B10626C08887E7F206E434B77DDBAA59A154E869A6FBA1",
+      "active_item_count": 3355,
+      "m3_batch_total": 18,
+      "approved_renderings": 3355,
+      "canonical_promotions": 3355,
+      "errors": []
+    }
+  },
+  "M3_snapshot_with_unchanged_old_success_report": {
+    "valid": true,
+    "status": "captured",
+    "has_work": true,
+    "complete": true,
+    "receipt_chain_accepted": true,
+    "errors": []
+  },
+  "limitations": [
+    "This diagnostic did not consume a newly recomputed current nomenclature report. Its complete actual errors/counts remain the main task report; the isolated legacy error and gate states above were executed directly.",
+    "Using the old successful report with the current snapshot is only a branch isolation, not current M3 validation or a cross-call reuse proof.",
+    "No M1-M3 literary conclusion or controlled naming table was reopened or changed."
+  ],
+  "pipeline_branch_evidence": [
+    {
+      "path": "scripts/m2_recovery_successor.py",
+      "lines": "318-328, 676-686, 756-761",
+      "meaning": "Live AGENTS is restricted to exact prior authorized bytes; compatibility selects verify_live=True."
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "lines": "12310-12320",
+      "meaning": "M0 milestone raw mismatch invokes compatibility; caught compatibility error leaves local_source verified false."
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "lines": "7137-7156, 8449-8462",
+      "meaning": "English permission requires M0 local_source verified; false permission reports forbidden candidates and hides English precedents, renderings and M3 dossiers in this validation view."
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "lines": "18181-18203, 18372-18381",
+      "meaning": "M4 assembly recomputes nomenclature and then requires a valid complete report plus snapshot/gate; refusal is before pilot/style validators or official append."
+    }
+  ],
+  "conclusion": {
+    "kind": "Exact authorized operational-route successor not represented in existing technical inheritance",
+    "direct_failure": "legacy asset live target differs from the exact reviewed successor: AGENTS.md",
+    "M3_English_raw_locks_all_match": true,
+    "M3_naming_semantic_conflict_found": false,
+    "causal_chain": "Current authorized M4 AGENTS fails the exact legacy live-target matcher; M0 compatibility fails; local_source lock compatibility remains false; M2 English permission requires that local_source verification; validate_nomenclature then uses its old-English-history view and cannot supply the valid complete current M3 report required by M4 assembly.",
+    "actual_new_nomenclature_error_list_consumed": false
+  },
+  "minimal_repair_advice": [
+    "Add only an exact technical-inheritance successor for the already user-authorized M4 AGENTS version F7BFAC6D768D1E8A4BB10FC0DE45C91FD0CC117682955C7961867C4B771B3D9A, derived from the recognized dispatch successor 94026F6BECFB6150A1D9569C35EB06D28E7B05BB70D47D13F924BCD940012EB1; preserve the exact rest-of-file policy/source/translation constraints.",
+    "Do not rewrite the old M0 gate lock, accepted receipt chain, compatibility evidence, M2/M3 snapshots, or naming tables. Do not authorize arbitrary AGENTS text, ignore compatibility errors, force valid/complete, or mint a cross-call M2 proof.",
+    "Local tests should accept only the exact authorized successor; reject any extra tail/rule edits, unauthorized route/different stage scope, and changes to source/governance/other locked foundation. Existing recognized prior byte paths must retain their behavior.",
+    "After independent technical review of any repair, the main task may use the already planned standard assembly/build; this diagnostic does not implement or authorize installing a patch."
+  ]
+}

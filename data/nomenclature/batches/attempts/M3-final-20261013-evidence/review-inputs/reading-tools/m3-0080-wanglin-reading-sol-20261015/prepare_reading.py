@@ -1,0 +1,363 @@
+"""Invocation-local compatibility wrapper for the existing lossless reading mechanism.
+
+No literary decisions, candidate combination, receipt allocation, or installation.
+The original scripts are loaded by AST for their existing pure helpers only.
+"""
+import sys
+sys.dont_write_bytecode = True
+import ast
+import collections
+import csv
+import io
+import json
+import re
+from pathlib import Path
+
+ROOT = Path('.').resolve()
+JOB = Path(__file__).resolve().parent
+BASE = 'build/native-construction/m3-final-combination-astra-20261013/'
+PLACES = 'build/native-construction/m3-p-places-materials-20261013/'
+ATTEMPTS = 'data/nomenclature/batches/attempts/'
+ASSEMBLY = ROOT / 'build/cli-construction/m3-local-two-scopes-assembly-sol-20261013/job-02'
+LOSSLESS = ROOT / 'build/cli-construction/m3-final-allusions-other-adjudication-astra-20261013/job-02'
+HOST = {'prompt.txt', 'request.json', 'stdout.jsonl', 'stderr.log', 'result.md'}
+
+def reuse(path, names, environment):
+    nodes = [n for n in ast.parse(path.read_text('utf-8-sig')).body
+             if isinstance(n, ast.FunctionDef) and n.name in names]
+    assert {n.name for n in nodes} == set(names)
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(path), 'exec'), environment)
+    return environment
+
+import hashlib
+helpers = reuse(ASSEMBLY / 'prepare_handoff.py', ['digest', 'at', 'serialize'],
+                {'hashlib': hashlib, 'json': json})
+digest, at, serialize = (helpers[n] for n in ['digest', 'at', 'serialize'])
+leaf_walk = reuse(LOSSLESS / 'read_evidence.py', ['walk'], {})['walk']
+sys.path.insert(0, str(ROOT / 'scripts'))
+import novel_pipeline as pipeline
+
+SOURCE_READER = ROOT / 'build/cli-construction/m3-places-reading-titles-format-sol-20261015/job-01/prepare_places.py'
+from task_scopes import prepare_scope, scoped_checks, SPECS, CONFIG, walk, make_inherited
+SCOPED_VIEWS = {}
+leaf_walk = walk
+
+def file_ref(path):
+    p = Path(path)
+    if not p.is_absolute(): p = ROOT / p
+    b = p.read_bytes()
+    return {'path': p.relative_to(ROOT).as_posix(), 'sha256': digest(b), 'bytes': len(b)}
+
+def emit(name, value, kind='json'):
+    p = (JOB / name).resolve()
+    assert p.is_relative_to(JOB) and p.name not in HOST and not p.name.startswith(('request.json.', 'prompt.txt.'))
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(serialize(value, kind), 'utf-8', newline='')
+
+def read_object(path):
+    p = ROOT / path
+    with p.open('r',encoding='utf-8-sig',newline='') as f:
+        s = f.read()
+    if p.suffix == '.json': return json.loads(s)
+    if p.suffix == '.jsonl': return [json.loads(x) for x in s.splitlines() if x]
+    if p.suffix == '.tsv': return list(csv.DictReader(io.StringIO(s), delimiter='\t'))
+    return {'full_text': s}
+
+original_read_object = read_object
+def read_object(path):
+    key = str(path).replace('\\','/')
+    return SCOPED_VIEWS[key] if key in SCOPED_VIEWS else original_read_object(path)
+
+def mechanical(value):
+    return isinstance(value, str) and (
+        not value or re.fullmatch(r'[A-Fa-f0-9]{64}', value) or
+        (value.startswith(('build/', 'data/', 'docs/', 'scripts/', 'C:/', 'C:\\', '/root/')) and bool(re.fullmatch(r'[^\s|<>]+',value))) or
+        re.fullmatch(r'(NOM|REND|TERM|SU|RCP|DOS|NAME|FORM|ENPR|ENT|ALIAS|REL|SRC|PATCH)-[A-Z0-9;/._#-]+', value) or
+        re.fullmatch(r'[0-9a-f]{8}-[0-9a-f-]{27}', value))
+
+def context_only(value):
+    # Stable nomenclature IDs are relationships readers need in context, even
+    # though they do not require a separate repeated prose-value display.
+    return isinstance(value, str) and re.fullmatch(
+        r'(NOM|REND|TERM|SU|RCP|DOS|NAME|FORM|ENPR|ENT|ALIAS|REL|SRC|PATCH)-[A-Z0-9;/._#-]+', value)
+
+def technical_pointer(pointer):
+    keys = pointer.split('/')
+    return any(k in {'bytes','line_1','line_1_based','line_number','source_line',
+        'source_line_1_based','record_1_based','record_line_1_based','aggregate_line_1_based',
+        'source_record_line_1_based','file_start','file_end','line_count','lines','line_numbers'} for k in keys)
+
+def complete_walk(obj):
+    yield from leaf_walk(obj)
+    def empty(v, pointer=''):
+        if isinstance(v,(dict,list)):
+            if not v: yield pointer,v
+            else:
+                members = v.items() if isinstance(v,dict) else enumerate(v)
+                for k,x in members: yield from empty(x,pointer+'/'+str(k).replace('~','~0').replace('/','~1'))
+    yield from empty(obj)
+
+def safe_pieces(s, limit=6000):
+    # Exact character slices; the original newline characters are retained.
+    result = []
+    while len(s) > limit:
+        cut = s.rfind('\n', 0, limit + 1) + 1
+        if cut < limit // 2: cut = limit
+        result.append(s[:cut]); s = s[cut:]
+    if s: result.append(s)
+    return result
+
+def verify():
+    locks = json.loads((JOB / 'input-locks.json').read_text('utf-8'))
+    for r in locks['files']: assert file_ref(r['path']) == r, r['path']
+    from verify_handoff import verify_structures
+    for scope in SPECS:
+        SCOPED_VIEWS.update(json.loads((JOB/scope/'scoped-source-views.json').read_bytes()))
+        for path,selected in SCOPED_VIEWS.items():
+            original_obj = original_read_object(path)
+            for row in selected['exact_original_records']:
+                assert at(original_obj,row['original_json_pointer']) == row['record']
+        m = json.loads((JOB / scope / 'lossless-view-map.json').read_text('utf-8'))
+        paths = json.loads((JOB / scope / 'direct-reading-paths.json').read_text('utf-8'))
+        for r in m['chunks']+paths['field_context_segments']: assert file_ref(r['path']) == r
+        verify_structures(scope, m, read_object, at)
+        units = m['values']
+        cache = {}
+        for source in m['sources']:
+            cache[source['path']] = read_object(source['path'])
+        for row in m['mapping']:
+            obj = cache[row['source']]
+            value = at(obj, row['pointer'])
+            assert value == (row['value'] if 'value' in row else units[row['reference']]), row
+            if 'display_reference' in row:
+                assert units[row['display_reference']] == json.dumps(value,ensure_ascii=False)
+        for expansion in m['embedded_expansions']:
+            raw = at(cache[expansion['source']], expansion['pointer'])
+            parsed = helpers['embedded'](raw)[0]
+            cache[expansion['parsed_source']] = parsed
+            for row in expansion['mapping']:
+                assert at(parsed, row['pointer']) == (row['value'] if 'value' in row else units[row['reference']])
+        covered = collections.defaultdict(list)
+        for row in m['display_segments']:
+            with (JOB / scope / row['file']).open('r',encoding='utf-8',newline='') as f:
+                s = f.read()
+            piece = s[row['file_start']:row['file_end']]
+            assert piece == units[row['reference']][row['start']:row['end']]
+            covered[row['reference']].append((row['start'], row['end']))
+        for i, value in enumerate(units):
+            if i in m['expanded_values']: continue
+            spans = sorted(covered[i]); position = 0
+            for begin, end in spans: assert begin == position; position = end
+            assert position == len(value), (scope, i)
+        p = read_object(m['exact_signed_P']['path'])
+        prefix = m['current_attachment_prefix']
+        scoped_checks(scope,p,prefix)
+        # Compare the complete pointer set, including empty arrays/objects,
+        # against each source, rather than only checking listed pointers.
+        for source in m['sources']:
+            actual_pointers = [r['pointer'] for r in m['mapping'] if r['source'] == source['path']]
+            expected_pointers = [ptr for ptr,v in complete_walk(cache[source['path']])]
+            assert actual_pointers == expected_pointers, (scope,source['path'],len(actual_pointers),len(expected_pointers))
+        skeleton = json.loads((JOB / scope / 'C-format-predecessor.json').read_text('utf-8'))
+        assert not pipeline._required_object_keys(skeleton, pipeline.M3_N2N4_REVIEW_REQUIRED_KEYS, label=scope)
+        errors = []
+        indexed = pipeline._records_by_declared_item_set(skeleton['item_reviews'],
+                    [x['item_id'] for x in p['item_records']], label=scope, errors=errors)
+        assert not errors
+        for item in p['item_records']:
+            row = indexed[item['item_id']][1]
+            assert row['item_subject_sha256'] == item['item_subject_sha256']
+            assert row['recommendation'] is None and row['reason'] is None
+            assert not pipeline._required_object_keys(row, pipeline.M3_N2N4_ITEM_REVIEW_REQUIRED_KEYS, label=item['item_id'])
+        assert skeleton['counter_reviewer_task_id'] is None
+        assert skeleton['producer_receipt_id'] == next(x['reserved_receipt_id'] for x in p['reserved_receipts_only'] if x['role']=='producer')
+        inherited = [json.loads(x) for x in (JOB / scope / 'inherited-records.jsonl').read_text('utf-8').splitlines()]
+        assert [x['item_id'] for x in inherited] == [x['item_id'] for x in p['item_records']]
+        for row, item in zip(inherited, p['item_records']):
+            assert row['current_item_subject_sha256'] == item['item_subject_sha256']
+            assert row['full_current_effective_chain'] == item['effective_inherited_literary_chain']
+        assert max(x['bytes'] for x in m['chunks']) <= 40000
+    if (JOB / 'output-locks.json').exists():
+        for r in json.loads((JOB / 'output-locks.json').read_text('utf8'))['files']:
+            assert file_ref(r['path']) == r, r['path']
+    print('Read-only deterministic QA passed: exact inputs, every source leaf/embedded leaf, complete displayed text, inherited item linkage, pending C schema, and available output locks.')
+
+def main():
+    if '--verify' in sys.argv or (JOB / 'output-locks.json').exists(): verify(); return
+    event = json.loads((JOB / 'stdout.jsonl').open(encoding='utf-8').readline())
+    assert event['type'] == 'thread.started'
+    task = event['thread_id']
+    request = json.loads((JOB / 'request.json').read_text('utf-8-sig'))
+    assert request['requested_model'] == 'gpt-6.1-sol' and request['requested_effort'] == 'xhigh'
+    emit('identity-evidence.json', {'mechanical_task_id': task, 'source_event': event,
+        'identity_source': 'this job stdout.jsonl first thread.started; host file remains mutable',
+        'requested_model': request['requested_model'], 'requested_effort': request['requested_effort'],
+        'model_evidence_limit': 'Host invocation configuration; no separate server-side model attestation exposed.',
+        'literary_role': False})
+    input_refs = {}
+    def lock(path, expected=None):
+        r = file_ref(path)
+        if expected: assert r['sha256'] == expected.upper(), (path, r['sha256'], expected)
+        input_refs[r['path']] = r
+        return r
+    for path in [ROOT/'AGENTS.md', ROOT/'scripts/novel_pipeline.py', ASSEMBLY/'prepare_handoff.py',
+                 ASSEMBLY/'verify_handoff.py', ASSEMBLY/'freeze_handoff.py', ASSEMBLY/'output-locks.json', ROOT/'data/governance/schema.md', SOURCE_READER,
+                 LOSSLESS/'prepare_lossless_view.py', LOSSLESS/'read_evidence.py']:
+        lock(path)
+    summaries = {}
+    for scope, (version, expected) in SPECS.items():
+        (JOB / scope).mkdir(exist_ok=True)
+        pref,p,prefix,archive_ref,sources,chains,technical,exceptions,scoped_views = prepare_scope(scope, lock, read_object, file_ref)
+        pp = pref['path']
+        SCOPED_VIEWS.update(scoped_views)
+        emit(scope+'/scoped-source-views.json', scoped_views)
+        # Pure add() from the existing lossless view: use exact FULL-value equality only.
+        env = {'vals': [], 'locations': [], 'exact': {}, 'index': collections.defaultdict(list), 'MIN': 10**12, 'K': 28}
+        add = reuse(LOSSLESS/'prepare_lossless_view.py', ['add'], env)['add']
+        mapping = []; expansions = []; expanded_values = set()
+        def mapped(obj, source, embedded=False):
+            rows = []
+            for pointer, value in complete_walk(obj):
+                if isinstance(value, str) and not mechanical(value):
+                    number = add(value, source+'#'+pointer)
+                    rows.append({'source': source, 'pointer': pointer, 'reference': number})
+                    if value.lstrip().startswith(('{', '[')):
+                        try: parsed, kind = helpers['embedded'](value)
+                        except (ValueError, TypeError): continue
+                        if isinstance(parsed, (dict, list)):
+                            expansion_source = source+'#'+pointer+'@embedded'
+                            expansions.append({'source': source, 'pointer': pointer, 'kind': kind, 'parsed_source': expansion_source, 'mapping': []})
+                            ex = expansions[-1]
+                            ex['mapping'] = mapped(parsed, expansion_source, True)
+                            expanded_values.add(number)
+                else: rows.append({'source': source, 'pointer': pointer, 'value': value})
+            return rows
+        for source in sources: mapping.extend(mapped(read_object(source['path']), source['path']))
+        # Non-string values (including false/null/numbers) are never silently
+        # omitted from the directly readable material.
+        for row in mapping + [r for ex in expansions for r in ex['mapping']]:
+            if 'value' in row and not isinstance(row['value'],str) and not technical_pointer(row['pointer']):
+                row['display_reference'] = add(json.dumps(row['value'],ensure_ascii=False), row['source']+'#'+row['pointer'])
+        chunks = []; segments = []; text = ''; chunk_num = 0
+        source_alias = {x['path']:f'S{i:02}' for i,x in enumerate(sources)}
+        # These units cover all non-mechanical fields, without keyword selection or summaries.
+        for number, value in enumerate(env['vals']):
+            if number in expanded_values: continue
+            start = 0
+            for part, piece in enumerate(safe_pieces(value)):
+                origin, pointer = env['locations'][number].split('#',1)
+                origin_path = origin.split('#',1)[0]
+                # Embedded location strings keep the original carrier pointer.
+                alias = source_alias.get(origin_path, '嵌入原载体')
+                label = f'\n[全文值 {number}, 段 {part+1}; {alias} {pointer}]\n'
+                block = label + piece + '\n'
+                if len((text+block).encode('utf8')) > 36000 and text:
+                    name = f'read-chunk-{chunk_num:03}.txt'
+                    (JOB/scope/name).write_text(text, 'utf8',newline=''); chunks.append(file_ref(JOB/scope/name)); text = ''; chunk_num += 1
+                offset = len(text) + len(label)
+                segments.append({'reference': number, 'start': start, 'end': start+len(piece),
+                    'file': f'read-chunk-{chunk_num:03}.txt', 'file_start': offset, 'file_end': offset+len(piece)})
+                text += block; start += len(piece)
+        if text:
+            name = f'read-chunk-{chunk_num:03}.txt'; (JOB/scope/name).write_text(text, 'utf8',newline=''); chunks.append(file_ref(JOB/scope/name))
+        view = {'exact_signed_P': pref, 'current_attachment_prefix': prefix, 'sources': sources, 'values': env['vals'],
+            'first_locations': env['locations'], 'mapping': mapping,
+            'embedded_expansions': expansions, 'expanded_values': sorted(expanded_values),
+            'display_segments': segments, 'chunks': chunks,
+            'folding': 'Only identical complete string values are folded; every original pointer is retained. Embedded JSON/JSONL is displayed by complete leaves and verified against the original whole string.',
+            'reading_claim': 'Prepared full display, not a claim that this mechanical task or a future C read or adopted it.'}
+        from task_scopes import container_shapes
+        view['containers'] = {x['path']:container_shapes(read_object(x['path'])) for x in sources}
+        view['embedded_containers'] = {}
+        parsed_cache = {x['path']:read_object(x['path']) for x in sources}
+        for ex in expansions:
+            parsed = helpers['embedded'](at(parsed_cache[ex['source']],ex['pointer']))[0]
+            parsed_cache[ex['parsed_source']] = parsed
+            view['embedded_containers'][ex['parsed_source']] = container_shapes(parsed)
+        emit(scope+'/lossless-view-map.json', view)
+        unit_files = collections.defaultdict(list)
+        for segment in segments:
+            if segment['file'] not in unit_files[segment['reference']]:
+                unit_files[segment['reference']].append(segment['file'])
+        contexts = []
+        for source in sources:
+            rows = [r for r in mapping if r['source'] == source['path']]
+            for ex in expansions:
+                if ex['source'].split('#',1)[0] == source['path']:
+                    rows += [{**r,'pointer':ex['source'].removeprefix(source['path'])+'#'+ex['pointer']+'@embedded'+r['pointer']} for r in ex['mapping']]
+            body = ''; part = 0
+            for row in rows:
+                # Every source/path/pointer and scalar remains directly navigable.
+                if 'value' in row:
+                    v = row['value']
+                    # Exact paths and hashes are retained in field context.
+                    rendered = json.dumps(v,ensure_ascii=False)
+                else:
+                    n = row['reference']; value = env['vals'][n]
+                    if n in expanded_values:
+                        rendered = f'[完整内嵌原文逐字段展开于本来源的 @embedded 指针；原逐字全文值 {n} 留在 lossless-view-map]'
+                    elif len(value) <= 120: rendered = json.dumps(value,ensure_ascii=False)
+                    else: rendered = '[全文值 '+str(n)+'；'+', '.join(unit_files[n])+']'
+                line = row['pointer']+' = '+rendered+'\n'
+                if len((body+line).encode('utf8')) > 36000 and body:
+                    name = f'field-context-{source_alias[source["path"]]}-{part:03}.txt'
+                    (JOB/scope/name).write_text(body,'utf8',newline='');contexts.append(file_ref(JOB/scope/name));body='';part+=1
+                body += line
+            if body:
+                name = f'field-context-{source_alias[source["path"]]}-{part:03}.txt'
+                (JOB/scope/name).write_text(body,'utf8',newline='');contexts.append(file_ref(JOB/scope/name))
+        emit(scope+'/direct-reading-paths.json', {'scope':scope,'sources':sources,'effective_chains':chains,
+            'field_context_segments':contexts,
+            'mechanical_attachment_paths':technical,'archive_usage':'Exact resolution index only; its unrelated entries do not become reading requirements.'})
+        lines = [f'{scope} 完整读稿导航（机械准备，准确原P已签；本稿没有任何新 C 采用记录）\n',
+            '先按下表阅读来源字段索引；长段落按全文值定位到 read-chunk。重复全文只读同一值一次，各次原 pointer 仍逐个在字段索引／完整映射中。false、null、数量和稳定对象 ID 在字段索引中直接显示。所有读稿和字段索引单段不超过 36 KB，可直接 Get-Content -Raw；无需文学作者写读取脚本。\n',
+            '现行 P／attachment 优先；旧 P/C/A 说明及 old/before 是其真实历史层。具体优先顺序以完整 P 和其后继的实际文字为准。本整理不另作文学判断。\n',
+            '|来源|直接字段索引|完整原件用途|\n|---|---|---|\n']
+        for s in sources:
+            alias = source_alias[s['path']]
+            names = [Path(x['path']).name for x in contexts if Path(x['path']).name.startswith('field-context-'+alias+'-')]
+            lines.append('|'+alias+'|'+'、'.join('['+n+']('+n+')' for n in names)+'|'+Path(s['original_path']).name+'；'+s['role']+'|\n')
+        lines += ['\n完整全文值段：\n\n']
+        lines += ['- ['+Path(x['path']).name+']('+Path(x['path']).name+')\n' for x in chunks]
+        (JOB/scope/'reading-index.md').write_text(''.join(lines),'utf8',newline='')
+        inherited = make_inherited(scope, p, prefix, sources, read_object)
+        emit(scope+'/inherited-records.jsonl', inherited, 'jsonl')
+        skeleton = {'schema_version':1, 'dossier_type':'m3-n2-n4-naming-counter-review', 'stage':'M3',
+            'batch_id':p['batch_id'], 'producer_receipt_id':next(x['reserved_receipt_id'] for x in p['reserved_receipts_only'] if x['role']=='producer'), 'producer_output_sha256':expected,
+            'subject_sha256':p['subject_sha256'], 'input_manifest_sha256':p['input_manifest_sha256'],
+            'counter_reviewer_task_id':None, 'role':'counter-reviewer', 'status':'unfilled mechanical predecessor bound to exact signed original P; awaiting real independent C',
+            'recommendation':None, 'report':None,
+            'item_reviews':[{'item_id':x['item_id'],'item_subject_sha256':x['item_subject_sha256'],
+                             'recommendation':None,'reason':None} for x in p['item_records']],
+            'reserved_receipts_only_exact':p['reserved_receipts_only'],
+            'inherited_records_asset':file_ref(JOB/scope/'inherited-records.jsonl'),
+            'preparation_limit':'Exact signed-original-P format predecessor only. All new C identity/reason/recommendation remain null. producer_receipt_id is the existing P reservation binding only; no receipt allocation, issuance, adoption or signature is generated.'}
+        emit(scope+'/C-format-predecessor.json', skeleton)
+        emit(scope+'/reuse-boundary.json', {'exact_signed_P':pref,
+            'exact_item_records_canonical_sha256':pipeline.canonical_payload_sha256(p['item_records']),
+            'exact_attachment_files':p['attachments'], 'exact_archive_index':p['complete_literary_evidence_archive'],
+            'input_manifest_sha256':p['input_manifest_sha256'],'subject_sha256':p['subject_sha256'],
+            'use':'Exact original signed P and its full confirmation are bound. No dependency on future formal installation. Changed literary bytes need their actual difference and necessary full context; old signatures do not approve future bytes.'})
+        emit(scope+'/exceptions.json', exceptions)
+        summaries[scope] = {'exact_input':pref, 'item_count':len(p['item_records']), 'source_count':len(sources),
+            'full_string_values':len(env['vals']), 'original_leaf_pointers':len(mapping),
+            'embedded_full_values':len(expansions), 'reading_chunks':len(chunks),
+            'display_bytes':sum(x['bytes'] for x in chunks), 'exceptions':exceptions,
+            'scoped_checks':scoped_checks(scope,p,prefix),
+            'signed_original_P':True,'C_recommendations_generated':0,'status':'mechanical preparation only'}
+        # Remove only this wrapper's earlier, unfrozen display drafts that a
+        # deterministic rerun no longer uses; every resolved target stays here.
+        names = {Path(x['path']).name for x in chunks+contexts}
+        for old in (JOB/scope).iterdir():
+            if re.fullmatch(r'(read-chunk-\d{3}|field-context-S\d{2,}-\d{3})\.txt',old.name) and old.name not in names:
+                assert old.resolve().is_relative_to(JOB/scope)
+                old.unlink()
+    emit('input-locks.json', {'mechanical_task_id':task,'files':sorted(input_refs.values(), key=lambda x:x['path']),
+         'boundary':'Exact current P, every exact P attachment, selected complete effective literary chains and explicitly necessary successor evidence; no recursive archive-history read claim.'})
+    emit('limited-qa.json', {'mechanical_task_id':task,'scopes':summaries,
+         'qa_scope':'Lossless display reconstruction, item mapping and existing pipeline required keys; no literary adoption, global guard or M2 research.'})
+    print(json.dumps(summaries,ensure_ascii=False,indent=2))
+
+# Reuse the original embedded parser too, without executing that historical task.
+reuse(ASSEMBLY/'prepare_handoff.py', ['embedded'], helpers)
+if __name__ == '__main__': main()

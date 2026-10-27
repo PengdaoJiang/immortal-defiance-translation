@@ -1,0 +1,1086 @@
+{
+  "batch_id": "B040",
+  "task_id": "01a0ff50-109e-73e3-803b-f988b5a4419c",
+  "task_id_source": {
+    "path": "./build/translation-preparation/tp3-cli-b040-b041-20261003/job-01/stdout.jsonl",
+    "event": "首个thread.started.thread_id",
+    "inherited_or_owner_id_used": false
+  },
+  "requested_model": {
+    "model": "Luna",
+    "effort": "max",
+    "verification": "用户请求值；未独立核实服务端实际模型或effort"
+  },
+  "started_at": "2026-10-03T01:12:40Z",
+  "started_at_basis": "首次可核实的UTC时间样本；thread.started事件未提供启动时间，故实际启动时刻未知",
+  "completed_at": "2026-10-03T02:16:13Z",
+  "completed_at_basis": "最终JSON写入前即时读取UTC；随后核验两份产物SHA256",
+  "scope": {
+    "source_units": "SU-001249—SU-001280",
+    "first_anchor": "SU-001249-P0001",
+    "last_anchor": "SU-001280-P0054",
+    "units": 32,
+    "paragraphs": 1731,
+    "characters": 101081,
+    "scope_file": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_snapshot": "[historical staging]/data/source/zh-critical.snapshot.txt",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "independently_recomputed_window_totals": {
+      "units": 32,
+      "paragraphs": 1731,
+      "characters": 101081,
+      "match": true
+    }
+  },
+  "inputs": [
+    {
+      "role": "AGENTS",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "role": "TP3 reading instructions v3",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "criteria v3",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "normal resource entrypoints v3",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "execution adjustment 2026-10-03",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "read-only source reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "source snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    }
+  ],
+  "reading": {
+    "reader": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py'",
+    "modes": [
+      "--window",
+      "--query",
+      "--paragraph"
+    ],
+    "prepare_run": false,
+    "database_or_cache_writes": false,
+    "initial_window_rule": "每次显示1个源；完整实读全部正文，确认首末段",
+    "windows": [
+      {
+        "start_ordinal": 1249,
+        "end_ordinal": 1249,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 61,
+        "characters": 3138,
+        "first": "SU-001249-P0001",
+        "last": "SU-001249-P0061",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1250,
+        "end_ordinal": 1250,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 56,
+        "characters": 3231,
+        "first": "SU-001250-P0001",
+        "last": "SU-001250-P0056",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1251,
+        "end_ordinal": 1251,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 53,
+        "characters": 3241,
+        "first": "SU-001251-P0001",
+        "last": "SU-001251-P0053",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1252,
+        "end_ordinal": 1252,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 63,
+        "characters": 3267,
+        "first": "SU-001252-P0001",
+        "last": "SU-001252-P0063",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1253,
+        "end_ordinal": 1253,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 55,
+        "characters": 3130,
+        "first": "SU-001253-P0001",
+        "last": "SU-001253-P0055",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1254,
+        "end_ordinal": 1254,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 52,
+        "characters": 3173,
+        "first": "SU-001254-P0001",
+        "last": "SU-001254-P0052",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1255,
+        "end_ordinal": 1255,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 53,
+        "characters": 3182,
+        "first": "SU-001255-P0001",
+        "last": "SU-001255-P0053",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1256,
+        "end_ordinal": 1256,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 33,
+        "characters": 2055,
+        "first": "SU-001256-P0001",
+        "last": "SU-001256-P0033",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1257,
+        "end_ordinal": 1257,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 52,
+        "characters": 3230,
+        "first": "SU-001257-P0001",
+        "last": "SU-001257-P0052",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1258,
+        "end_ordinal": 1258,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 49,
+        "characters": 3161,
+        "first": "SU-001258-P0001",
+        "last": "SU-001258-P0049",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1259,
+        "end_ordinal": 1259,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 58,
+        "characters": 3164,
+        "first": "SU-001259-P0001",
+        "last": "SU-001259-P0058",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1260,
+        "end_ordinal": 1260,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 58,
+        "characters": 3252,
+        "first": "SU-001260-P0001",
+        "last": "SU-001260-P0058",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1261,
+        "end_ordinal": 1261,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 48,
+        "characters": 3201,
+        "first": "SU-001261-P0001",
+        "last": "SU-001261-P0048",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1262,
+        "end_ordinal": 1262,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 56,
+        "characters": 3353,
+        "first": "SU-001262-P0001",
+        "last": "SU-001262-P0056",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1263,
+        "end_ordinal": 1263,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 54,
+        "characters": 3125,
+        "first": "SU-001263-P0001",
+        "last": "SU-001263-P0054",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1264,
+        "end_ordinal": 1264,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 58,
+        "characters": 3159,
+        "first": "SU-001264-P0001",
+        "last": "SU-001264-P0058",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1265,
+        "end_ordinal": 1265,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 55,
+        "characters": 3159,
+        "first": "SU-001265-P0001",
+        "last": "SU-001265-P0055",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1266,
+        "end_ordinal": 1266,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 51,
+        "characters": 3328,
+        "first": "SU-001266-P0001",
+        "last": "SU-001266-P0051",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1267,
+        "end_ordinal": 1267,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 56,
+        "characters": 3196,
+        "first": "SU-001267-P0001",
+        "last": "SU-001267-P0056",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1268,
+        "end_ordinal": 1268,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 56,
+        "characters": 3299,
+        "first": "SU-001268-P0001",
+        "last": "SU-001268-P0056",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1269,
+        "end_ordinal": 1269,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 57,
+        "characters": 3278,
+        "first": "SU-001269-P0001",
+        "last": "SU-001269-P0057",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1270,
+        "end_ordinal": 1270,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 50,
+        "characters": 3086,
+        "first": "SU-001270-P0001",
+        "last": "SU-001270-P0050",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1271,
+        "end_ordinal": 1271,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 64,
+        "characters": 3786,
+        "first": "SU-001271-P0001",
+        "last": "SU-001271-P0064",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1272,
+        "end_ordinal": 1272,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 58,
+        "characters": 3463,
+        "first": "SU-001272-P0001",
+        "last": "SU-001272-P0058",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1273,
+        "end_ordinal": 1273,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 53,
+        "characters": 3154,
+        "first": "SU-001273-P0001",
+        "last": "SU-001273-P0053",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1274,
+        "end_ordinal": 1274,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 55,
+        "characters": 3224,
+        "first": "SU-001274-P0001",
+        "last": "SU-001274-P0055",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1275,
+        "end_ordinal": 1275,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 52,
+        "characters": 3145,
+        "first": "SU-001275-P0001",
+        "last": "SU-001275-P0052",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1276,
+        "end_ordinal": 1276,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 41,
+        "characters": 2114,
+        "first": "SU-001276-P0001",
+        "last": "SU-001276-P0041",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1277,
+        "end_ordinal": 1277,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 59,
+        "characters": 3280,
+        "first": "SU-001277-P0001",
+        "last": "SU-001277-P0059",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1278,
+        "end_ordinal": 1278,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 50,
+        "characters": 3192,
+        "first": "SU-001278-P0001",
+        "last": "SU-001278-P0050",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1279,
+        "end_ordinal": 1279,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 61,
+        "characters": 3177,
+        "first": "SU-001279-P0001",
+        "last": "SU-001279-P0061",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1280,
+        "end_ordinal": 1280,
+        "phase": "全范围初读；单源窗口完整",
+        "paragraph_count": 54,
+        "characters": 3138,
+        "first": "SU-001280-P0001",
+        "last": "SU-001280-P0054",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1153,
+        "end_ordinal": 1153,
+        "phase": "跨章必要查证",
+        "paragraph_count": 61,
+        "characters": 3252,
+        "first": "SU-001153-P0001",
+        "last": "SU-001153-P0061",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1164,
+        "end_ordinal": 1164,
+        "phase": "跨章必要查证",
+        "paragraph_count": 68,
+        "characters": 3251,
+        "first": "SU-001164-P0001",
+        "last": "SU-001164-P0068",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1505,
+        "end_ordinal": 1505,
+        "phase": "跨章必要查证",
+        "paragraph_count": 62,
+        "characters": 3186,
+        "first": "SU-001505-P0001",
+        "last": "SU-001505-P0062",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1938,
+        "end_ordinal": 1938,
+        "phase": "跨章必要查证",
+        "paragraph_count": 54,
+        "characters": 3153,
+        "first": "SU-001938-P0001",
+        "last": "SU-001938-P0054",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1251,
+        "end_ordinal": 1251,
+        "phase": "冻结前锚点重读",
+        "paragraph_count": 53,
+        "characters": 3241,
+        "first": "SU-001251-P0001",
+        "last": "SU-001251-P0053",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1262,
+        "end_ordinal": 1263,
+        "phase": "冻结前锚点重读",
+        "paragraph_count": 110,
+        "characters": 6478,
+        "first": "SU-001262-P0001",
+        "last": "SU-001263-P0054",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1264,
+        "end_ordinal": 1265,
+        "phase": "冻结前锚点重读",
+        "paragraph_count": 113,
+        "characters": 6318,
+        "first": "SU-001264-P0001",
+        "last": "SU-001265-P0055",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1266,
+        "end_ordinal": 1266,
+        "phase": "冻结前锚点重读",
+        "paragraph_count": 51,
+        "characters": 3328,
+        "first": "SU-001266-P0001",
+        "last": "SU-001266-P0051",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1267,
+        "end_ordinal": 1268,
+        "phase": "冻结前锚点重读",
+        "paragraph_count": 112,
+        "characters": 6495,
+        "first": "SU-001267-P0001",
+        "last": "SU-001268-P0056",
+        "displayed_and_read": true
+      },
+      {
+        "start_ordinal": 1271,
+        "end_ordinal": 1271,
+        "phase": "冻结前锚点重读",
+        "paragraph_count": 64,
+        "characters": 3786,
+        "first": "SU-001271-P0001",
+        "last": "SU-001271-P0064",
+        "displayed_and_read": true
+      }
+    ]
+  },
+  "supplemental_queries": [
+    {
+      "query": "鱼儿",
+      "hits": 37,
+      "read_refs": [
+        "000247:P0016",
+        "000833:P0003-P0006,P0038",
+        "000997:P0046,P0048",
+        "001164:P0046",
+        "001244:P0012,P0014-P0016,P0052-P0053",
+        "001249:P0028,P0045-P0046",
+        "001255:P0046",
+        "001269:P0057",
+        "001271:P0005-P0006,P0040",
+        "001416:P0019",
+        "001737:P0054-P0056,P0058",
+        "001738:P0002-P0003,P0044",
+        "001785:P0038",
+        "001935:P0041",
+        "002000:P0008",
+        "002072:P0045",
+        "002075:P0056",
+        "002079:P0085"
+      ],
+      "display": "完整展示并读完37条"
+    },
+    {
+      "query": "第三个问题",
+      "hits": 12,
+      "read_refs": [
+        "001151:P0017,P0019",
+        "001152:P0065",
+        "001153:P0018,P0020-P0021,P0045-P0046",
+        "001164:P0031",
+        "001256:P0008",
+        "001271:P0019",
+        "001406:P0038"
+      ],
+      "display": "完整展示并读完12条"
+    },
+    {
+      "query": "送我的",
+      "hits": 3,
+      "read_refs": [
+        "000980:P0034",
+        "001271:P0002",
+        "001273:P0004"
+      ],
+      "display": "完整展示并读完3条"
+    },
+    {
+      "query": "封界之玉",
+      "hits": 2,
+      "read_refs": [
+        "001267:P0052",
+        "001269:P0038"
+      ],
+      "display": "完整展示并读完2条"
+    },
+    {
+      "query": "命魂玉佩",
+      "hits": 3,
+      "read_refs": [
+        "001271:P0049",
+        "001272:P0037",
+        "001276:P0011"
+      ],
+      "display": "完整展示并读完3条"
+    },
+    {
+      "query": "命魂玉简",
+      "hits": 2,
+      "read_refs": [
+        "001279:P0041-P0042"
+      ],
+      "display": "完整展示并读完2条"
+    },
+    {
+      "query": "掌尊七彩神空钉",
+      "hits": 2,
+      "read_refs": [
+        "001262:P0056",
+        "001266:P0008"
+      ],
+      "display": "完整展示并读完2条"
+    },
+    {
+      "query": "一百零八根七彩钉",
+      "hits": 1,
+      "read_refs": [
+        "001263:P0002"
+      ],
+      "display": "完整展示并读完1条"
+    },
+    {
+      "query": "天逆罗盘",
+      "hits": 3,
+      "read_refs": [
+        "001270:P0031",
+        "001448:P0050",
+        "001938:P0031"
+      ],
+      "display": "完整展示并读完3条；首次误参调用无输出，后重试"
+    },
+    {
+      "query": "我就是柳眉",
+      "hits": 1,
+      "read_refs": [
+        "001505:P0035"
+      ],
+      "display": "完整展示并读完1条"
+    },
+    {
+      "query": "天逆到底是什么",
+      "hits": 1,
+      "read_refs": [
+        "001938:P0031"
+      ],
+      "display": "完整展示并读完1条"
+    },
+    {
+      "query": "女尸",
+      "hits": 167,
+      "read_refs": [
+        "000293:P0011-P0015,P0017-P0019,P0024-P0027,P0029,P0031",
+        "000298:P0020,P0028",
+        "000299:P0059",
+        "000300:P0073",
+        "000301:P0006-P0007,P0011,P0018,P0043-P0044",
+        "000302:P0031,P0038-P0039,P0053-P0054,P0059",
+        "000303:P0005,P0008-P0010,P0017,P0032,P0065",
+        "000304:P0002,P0004-P0005,P0007,P0014-P0015,P0032,P0066",
+        "000309:P0063,P0065-P0066,P0071",
+        "000310:P0030-P0033,P0036",
+        "000312:P0046",
+        "000318:P0004",
+        "000329:P0006",
+        "000342:P0058-P0059,P0062",
+        "000344:P0045",
+        "000418:P0057",
+        "000611:P0015-P0016,P0018-P0020",
+        "000622:P0004,P0006",
+        "000623:P0049",
+        "000624:P0039",
+        "000625:P0016-P0017,P0020,P0023",
+        "000655:P0052",
+        "000768:P0052-P0053,P0056",
+        "000800:P0021",
+        "000915:P0054-P0055",
+        "000916:P0001,P0003-P0005,P0007-P0011,P0013,P0016-P0020,P0022-P0024,P0026-P0028",
+        "000975:P0047-P0054",
+        "000976:P0001-P0006,P0008-P0013,P0016,P0018,P0020-P0024",
+        "000977:P0009-P0010",
+        "000978:P0033",
+        "000990:P0048",
+        "000991:P0016",
+        "001023:P0040-P0041,P0046",
+        "001024:P0031,P0036,P0039",
+        "001038:P0023",
+        "001046:P0026",
+        "001096:P0059",
+        "001101:P0022,P0025",
+        "001102:P0010,P0012,P0031-P0032",
+        "001105:P0052",
+        "001106:P0049",
+        "001111:P0029-P0030,P0032",
+        "001122:P0064",
+        "001138:P0017",
+        "001139:P0038",
+        "001180:P0043",
+        "001262:P0046",
+        "001414:P0027,P0029-P0031",
+        "001618:P0046",
+        "001630:P0031",
+        "001915:P0014"
+      ],
+      "display": "单次结果两次显示截断；后分7页按命中序号1-25、26-50、51-75、76-100、101-125、126-150、151-167完整重显并读完"
+    },
+    {
+      "query": "十九拳",
+      "hits": 7,
+      "read_refs": [
+        "001264:P0027,P0031,P0044",
+        "001466:P0007-P0008,P0011",
+        "001849:P0023"
+      ],
+      "display": "完整展示并读完7条"
+    },
+    {
+      "query": "一百拳",
+      "hits": 12,
+      "read_refs": [
+        "001264:P0056-P0058",
+        "001265:P0001-P0004,P0006-P0008,P0014",
+        "001267:P0036"
+      ],
+      "display": "完整展示并读完12条"
+    },
+    {
+      "query": "五道本源",
+      "hits": 59,
+      "read_refs": [
+        "001267:P0024,P0026,P0028,P0040,P0044",
+        "001268:P0021",
+        "001285:P0012",
+        "001286:P0052",
+        "001296:P0043",
+        "001301:P0048",
+        "001304:P0017,P0025,P0035,P0047",
+        "001305:P0014",
+        "001306:P0054",
+        "001307:P0039,P0053",
+        "001309:P0005-P0006",
+        "001310:P0030",
+        "001311:P0041",
+        "001313:P0019",
+        "001349:P0022",
+        "001351:P0037",
+        "001353:P0018",
+        "001356:P0057",
+        "001366:P0018",
+        "001369:P0012",
+        "001372:P0009",
+        "001389:P0006",
+        "001391:P0028,P0030",
+        "001392:P0010,P0024,P0034-P0035",
+        "001404:P0010",
+        "001406:P0062",
+        "001407:P0007,P0054-P0055",
+        "001530:P0047,P0051",
+        "001548:P0014",
+        "001606:P0045-P0048",
+        "001607:P0012",
+        "001611:P0040",
+        "001612:P0044",
+        "001620:P0032",
+        "001775:P0025",
+        "001804:P0022-P0023",
+        "001941:P0006",
+        "001973:P0007",
+        "001993:P0025"
+      ],
+      "display": "首轮单输出被截；后按命中序号1-15、16-30、31-45、46-59完整重显并读完"
+    },
+    {
+      "query": "雷之本源",
+      "hits": 36,
+      "read_refs": [
+        "000777:P0030",
+        "001267:P0022",
+        "001313:P0056",
+        "001314:P0009,P0016",
+        "001320:P0017",
+        "001328:P0010,P0012,P0015,P0019,P0021-P0024",
+        "001336:P0023",
+        "001339:P0005,P0015,P0031",
+        "001345:P0041",
+        "001348:P0050",
+        "001350:P0026",
+        "001351:P0037",
+        "001352:P0031",
+        "001353:P0013",
+        "001356:P0056",
+        "001357:P0019",
+        "001358:P0013",
+        "001363:P0038",
+        "001370:P0039",
+        "001391:P0014",
+        "001407:P0013",
+        "001604:P0021",
+        "001617:P0028",
+        "001623:P0007",
+        "001804:P0007,P0011"
+      ],
+      "display": "首轮单输出被截；后按命中序号1-18、19-36完整重显并读完"
+    },
+    {
+      "query": "火之本源",
+      "hits": 29,
+      "read_refs": [
+        "001292:P0016",
+        "001348:P0012",
+        "001358:P0013-P0014",
+        "001362:P0013",
+        "001364:P0044",
+        "001370:P0039",
+        "001380:P0014",
+        "001390:P0012",
+        "001391:P0008-P0009,P0014",
+        "001397:P0012",
+        "001408:P0009",
+        "001417:P0045",
+        "001495:P0034",
+        "001517:P0025",
+        "001604:P0032,P0034",
+        "001605:P0010",
+        "001610:P0050",
+        "001623:P0007",
+        "001676:P0002-P0003",
+        "001747:P0006",
+        "001775:P0016",
+        "001794:P0005,P0007-P0008"
+      ],
+      "display": "首轮单输出被截；后按命中序号1-15、16-29完整重显并读完"
+    }
+  ],
+  "supplemental_windows": [
+    {
+      "start_ordinal": 1153,
+      "end_ordinal": 1153,
+      "phase": "跨章必要查证",
+      "paragraph_count": 61,
+      "characters": 3252,
+      "first": "SU-001153-P0001",
+      "last": "SU-001153-P0061"
+    },
+    {
+      "start_ordinal": 1164,
+      "end_ordinal": 1164,
+      "phase": "跨章必要查证",
+      "paragraph_count": 68,
+      "characters": 3251,
+      "first": "SU-001164-P0001",
+      "last": "SU-001164-P0068"
+    },
+    {
+      "start_ordinal": 1505,
+      "end_ordinal": 1505,
+      "phase": "跨章必要查证",
+      "paragraph_count": 62,
+      "characters": 3186,
+      "first": "SU-001505-P0001",
+      "last": "SU-001505-P0062"
+    },
+    {
+      "start_ordinal": 1938,
+      "end_ordinal": 1938,
+      "phase": "跨章必要查证",
+      "paragraph_count": 54,
+      "characters": 3153,
+      "first": "SU-001938-P0001",
+      "last": "SU-001938-P0054"
+    },
+    {
+      "start_ordinal": 1251,
+      "end_ordinal": 1251,
+      "phase": "冻结前锚点重读",
+      "paragraph_count": 53,
+      "characters": 3241,
+      "first": "SU-001251-P0001",
+      "last": "SU-001251-P0053"
+    },
+    {
+      "start_ordinal": 1262,
+      "end_ordinal": 1263,
+      "phase": "冻结前锚点重读",
+      "paragraph_count": 110,
+      "characters": 6478,
+      "first": "SU-001262-P0001",
+      "last": "SU-001263-P0054"
+    },
+    {
+      "start_ordinal": 1264,
+      "end_ordinal": 1265,
+      "phase": "冻结前锚点重读",
+      "paragraph_count": 113,
+      "characters": 6318,
+      "first": "SU-001264-P0001",
+      "last": "SU-001265-P0055"
+    },
+    {
+      "start_ordinal": 1266,
+      "end_ordinal": 1266,
+      "phase": "冻结前锚点重读",
+      "paragraph_count": 51,
+      "characters": 3328,
+      "first": "SU-001266-P0001",
+      "last": "SU-001266-P0051"
+    },
+    {
+      "start_ordinal": 1267,
+      "end_ordinal": 1268,
+      "phase": "冻结前锚点重读",
+      "paragraph_count": 112,
+      "characters": 6495,
+      "first": "SU-001267-P0001",
+      "last": "SU-001268-P0056"
+    },
+    {
+      "start_ordinal": 1271,
+      "end_ordinal": 1271,
+      "phase": "冻结前锚点重读",
+      "paragraph_count": 64,
+      "characters": 3786,
+      "first": "SU-001271-P0001",
+      "last": "SU-001271-P0064"
+    }
+  ],
+  "paragraph_reads": [
+    {
+      "trigger": "多主题锚点复核 --paragraph",
+      "refs": [
+        "001153:P0018,P0020-P0021,P0045-P0046",
+        "001164:P0031",
+        "001249:P0021,P0025,P0027-P0028,P0043,P0045-P0046,P0058",
+        "001255:P0046",
+        "001269:P0057",
+        "001271:P0002,P0005-P0007,P0040,P0044",
+        "001273:P0004",
+        "002072:P0045"
+      ]
+    },
+    {
+      "trigger": "器物关系锚点复核 --paragraph",
+      "refs": [
+        "001253:P0025,P0042",
+        "001255:P0001,P0046",
+        "001267:P0051-P0052",
+        "001271:P0045,P0049,P0055",
+        "001272:P0037",
+        "001276:P0011",
+        "001279:P0041-P0042"
+      ]
+    },
+    {
+      "trigger": "天逆、点名与声源锚点复核 --paragraph",
+      "refs": [
+        "001270:P0031",
+        "001448:P0050",
+        "001938:P0031",
+        "001269:P0033,P0050,P0057",
+        "001268:P0037-P0039",
+        "001505:P0035-P0038"
+      ]
+    },
+    {
+      "trigger": "相邻段上下文复核 --paragraph",
+      "refs": [
+        "001269:P0034-P0035,P0037-P0040,P0043,P0045,P0049-P0051",
+        "001270:P0028-P0033"
+      ]
+    }
+  ],
+  "display_gaps_and_recovery": [
+    {
+      "incident": "SU-001254首次调用使用错误工作目录，无正文输出；从项目根目录重试并完整读取该源。",
+      "coverage_gap": false
+    },
+    {
+      "incident": "天逆罗盘一次命令参数错误，无查询输出；随后按--query成功查询3条并完整阅读。",
+      "coverage_gap": false
+    },
+    {
+      "incident": "女尸单次全书结果167条；前两次大输出受终端显示预算截断。按实际命中序号分页完整重显1-167，全部正文已读。",
+      "coverage_gap": false,
+      "recovered_refs": [
+        "000293:P0011-P0015,P0017-P0019,P0024-P0027,P0029,P0031",
+        "000298:P0020,P0028",
+        "000299:P0059",
+        "000300:P0073",
+        "000301:P0006-P0007,P0011,P0018,P0043-P0044",
+        "000302:P0031,P0038-P0039,P0053-P0054,P0059",
+        "000303:P0005,P0008-P0010,P0017,P0032,P0065",
+        "000304:P0002,P0004-P0005,P0007,P0014-P0015,P0032,P0066",
+        "000309:P0063,P0065-P0066,P0071",
+        "000310:P0030-P0033,P0036",
+        "000312:P0046",
+        "000318:P0004",
+        "000329:P0006",
+        "000342:P0058-P0059,P0062",
+        "000344:P0045",
+        "000418:P0057",
+        "000611:P0015-P0016,P0018-P0020",
+        "000622:P0004,P0006",
+        "000623:P0049",
+        "000624:P0039",
+        "000625:P0016-P0017,P0020,P0023",
+        "000655:P0052",
+        "000768:P0052-P0053,P0056",
+        "000800:P0021",
+        "000915:P0054-P0055",
+        "000916:P0001,P0003-P0005,P0007-P0011,P0013,P0016-P0020,P0022-P0024,P0026-P0028",
+        "000975:P0047-P0054",
+        "000976:P0001-P0006,P0008-P0013,P0016,P0018,P0020-P0024",
+        "000977:P0009-P0010",
+        "000978:P0033",
+        "000990:P0048",
+        "000991:P0016",
+        "001023:P0040-P0041,P0046",
+        "001024:P0031,P0036,P0039",
+        "001038:P0023",
+        "001046:P0026",
+        "001096:P0059",
+        "001101:P0022,P0025",
+        "001102:P0010,P0012,P0031-P0032",
+        "001105:P0052",
+        "001106:P0049",
+        "001111:P0029-P0030,P0032",
+        "001122:P0064",
+        "001138:P0017",
+        "001139:P0038",
+        "001180:P0043",
+        "001262:P0046",
+        "001414:P0027,P0029-P0031",
+        "001618:P0046",
+        "001630:P0031",
+        "001915:P0014"
+      ]
+    },
+    {
+      "incident": "五道本源(59)、雷之本源(36)、火之本源(29)初次大输出受显示预算截断；随后分别按结果序号分页完整重显并逐条阅读。",
+      "coverage_gap": false,
+      "recovery_slices": {
+        "五道本源": [
+          "1-15",
+          "16-30",
+          "31-45",
+          "46-59"
+        ],
+        "雷之本源": [
+          "1-18",
+          "19-36"
+        ],
+        "火之本源": [
+          "1-15",
+          "16-29"
+        ]
+      }
+    },
+    {
+      "incident": "32个固定范围初读窗口均完整显示，无首末段外的内容缺口。",
+      "coverage_gap": false
+    }
+  ],
+  "command_incidents": [
+    {
+      "command": "--window 1254 1254",
+      "result": "工作目录错误，零正文；重试成功。"
+    },
+    {
+      "command": "--query 天逆罗盘",
+      "result": "命令参数误构，零正文；重试成功。"
+    }
+  ],
+  "result": {
+    "candidate_count": 13,
+    "candidate_ids": [
+      "B040-C01",
+      "B040-C02",
+      "B040-C03",
+      "B040-C04",
+      "B040-C05",
+      "B040-C06",
+      "B040-C07",
+      "B040-C08",
+      "B040-C09",
+      "B040-C10",
+      "B040-C11",
+      "B040-C12",
+      "B040-C13"
+    ],
+    "formal_acceptance_or_adjudication": false,
+    "independent_counterreview_performed": false
+  },
+  "unresolved": [
+    "SU-001271-P0019原句两次写“第三个问题”；不改字，不猜作“答案”。",
+    "鱼鸟是否为真实前世、石像是否听见李倩梅的话、SU-001268苍老声音身份未定。",
+    "刘金彪之物为何交替称玉简/玉佩未解释；SU-001279人物所称命魂玉简是否与李倩梅命魂玉佩同物未证。",
+    "SU-001270发话者对天逆的口述和推断未证明全部本体；SU-001938-P0031仍有明确疑问。"
+  ],
+  "auxiliary_stats_note": "固定范围实算与范围文件一致；未作历史统计追平或新登记。",
+  "artifacts": {
+    "written_only": [
+      "./build/translation-preparation/tp3-cli-b040-b041-20261003/job-01/production.md",
+      "./build/translation-preparation/tp3-cli-b040-b041-20261003/job-01/production.json"
+    ],
+    "overwritten": [],
+    "report_path": "./build/translation-preparation/tp3-cli-b040-b041-20261003/job-01/production.md",
+    "report_sha256": "4BC36966112CB63581C6E0D8AF4272E4A70B80102BD032604037E1F86FFB8822"
+  }
+}

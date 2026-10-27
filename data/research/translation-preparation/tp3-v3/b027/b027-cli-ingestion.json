@@ -1,0 +1,83 @@
+{
+  "saved_local": "2026-10-03T07:25:04+08:00",
+  "batch": "B027",
+  "producer_task_id": "01a0fecb-2dbb-75e0-8b15-a87d00dfc1f3",
+  "producer_identity_evidence": "Matches request.json task_id and the first public stdout.jsonl thread.started identity, as summarized by the completed CLI reading audit; no owner or inherited environment identity substituted.",
+  "host_request": "build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-03/request.json",
+  "host_request_sha256": "8400A74B39FFFC7E0E34EF69D01897FE6AE49F5926097B290B9CD8C398381FF7",
+  "host_execution_status": {
+    "request_status": "completed",
+    "exit_code": 0,
+    "request_task_id_matches_public_identity": true,
+    "owner_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+    "finished_at": "2026-10-03T07:11:55.673+08:00"
+  },
+  "public_log_sha256": "CE49C9E1EF3AACCB9AC398869DDF73EE39B1FAD00A83B24F18BD9963689C728B",
+  "requested_model": "gpt-6-luna",
+  "requested_effort": "max",
+  "server_model_independently_verified": false,
+  "job_directory": "build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-03",
+  "job_files": [
+    {"name": "prompt.txt", "bytes": 5667, "sha256": "97F1145545D555FB39BDE90859D7172A5930B8FD622E7934CB00B2483C847AFC"},
+    {"name": "request.json", "bytes": 1984, "sha256": "8400A74B39FFFC7E0E34EF69D01897FE6AE49F5926097B290B9CD8C398381FF7"},
+    {"name": "stdout.jsonl", "bytes": 599519, "sha256": "CE49C9E1EF3AACCB9AC398869DDF73EE39B1FAD00A83B24F18BD9963689C728B"},
+    {"name": "production.md", "bytes": 7303, "sha256": "344C4530DBCB7BB0639BD49E548B281589E21DF264B29D61A17F3249BC923304"},
+    {"name": "production.json", "bytes": 15003, "sha256": "25221CB6F4CC80F38E01322F208DDD6A019D982B4056624EFE834E74D538FEF8"},
+    {"name": "result.md", "bytes": 808, "sha256": "388ECA12D800328DE3B9A3381CE1AE0FD51829F1A9CACF7538DAA3A2D864F914"},
+    {"name": "stderr.log", "bytes": 764, "sha256": "2A93B960AE5D91F576993A68688E4538B5DB192D9249104436647D97470C0969"}
+  ],
+  "paths": [
+    {
+      "raw": "build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-03/production.md",
+      "canonical": "docs/research/translation-preparation/tp3-b027-production.md",
+      "sha256": "344C4530DBCB7BB0639BD49E548B281589E21DF264B29D61A17F3249BC923304",
+      "bytes": 7303,
+      "byte_identical": true
+    },
+    {
+      "raw": "build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-03/production.json",
+      "canonical": "build/translation-preparation/tp3-v3/b027-production.json",
+      "sha256": "25221CB6F4CC80F38E01322F208DDD6A019D982B4056624EFE834E74D538FEF8",
+      "bytes": 15003,
+      "byte_identical": true
+    }
+  ],
+  "original_report_path": "./build/translation-preparation/tp3-cli-b021-check-b026-b027-20261003/job-03/production.md",
+  "original_report_relative_reference_note": "Copied production.json is byte-identical. Its self-reported absolute report.path and the job-relative production.md filename still resolve to the original job; no reference was rewritten. The raw job remains unchanged.",
+  "input_checks": [
+    {"label": "source_snapshot", "path": "[historical staging path omitted]", "expected": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46", "actual": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46", "matches": true},
+    {"label": "source_scope", "path": "./data/research/translation-preparation/tp3-source-scope-v3.json", "expected": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037", "actual": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037", "matches": true},
+    {"label": "source_reader", "path": "./scripts/research/translation-preparation/source_read.py", "expected": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88", "actual": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88", "matches": true},
+    {"label": "AGENTS", "path": "./AGENTS.md", "expected": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737", "actual": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737", "matches": true},
+    {"label": "reading_instructions", "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md", "expected": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C", "actual": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C", "matches": true},
+    {"label": "criteria", "path": "./docs/research/translation-preparation/criteria-v3.md", "expected": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20", "actual": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20", "matches": true},
+    {"label": "normal_resource_entrypoints", "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md", "expected": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB", "actual": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB", "matches": true},
+    {"label": "execution_adjustment", "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md", "expected": "DA1790CEDCC0E352D3E7FAFBCB988EFAF6696E6EBCFF5246B28224907F59B54D", "actual": "10F2E9A62E87B67A6FA45FE9E06B2C297F1F81757F2FB15B29FFE9EA3101ACA4", "matches": false, "deviation": "Current file includes a later user-authorized model/duty append; record preserves the producer-declared version without treating this change as source corruption."}
+  ],
+  "coverage_audit": "build/translation-preparation/tp3-v3/b027-initial-coverage-audit.json",
+  "coverage_audit_sha256": "8FD81A463151617104C1039741AD139D04404F1A021CE0B8021CC0F51D14B266",
+  "coverage_result": {
+    "fixed_scope_windows_complete": true,
+    "source_count": 32,
+    "paragraphs": 1713,
+    "body_characters": 98387,
+    "displayed_paragraphs": 1713,
+    "displayed_characters": 98387,
+    "missing_or_partial_ids": [],
+    "assigned_window_gaps": [],
+    "assigned_window_recoveries": [],
+    "additional_query_output_gaps": [],
+    "additional_queries_reported": 10,
+    "additional_query_calls_with_truncation_markers": 0,
+    "initial_instruction_bundle_truncated_but_recovered_by_separate_file_reads": true,
+    "public_log_command_events": 90,
+    "public_log_reader_path_mentions": 70,
+    "public_log_all_reader_calls_use_repo_source_read_py_path": true,
+    "public_log_nonzero_command_events": [{"item_id": "item_42", "exit_code": 1, "reader_path_mentioned": true, "source_mode_flag_present": false, "command_sha256": "44F1B6AFAF19468F167C6BA05D6B7D0CF3C3550EF83BA03504DB880E6361B188", "output_sha256": "E1A529FE02221B4390F1D0AC44CB181168ABAafcd4218013B4E65FF33F257EDD"}],
+    "production_json_failed_command_attempts": 0,
+    "note": "One public command event exited 1 without a source_read mode flag; fixed-scope audit still shows complete source display. This discrepancy is recorded, not interpreted as source coverage or literary failure."
+  },
+  "candidate_count": 8,
+  "formal_acceptance": false,
+  "limitations": "Mechanical receipt only. No B027 literary review, independent review, blind reading or formal acceptance was performed here."
+}

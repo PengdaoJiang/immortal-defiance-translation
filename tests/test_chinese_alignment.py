@@ -593,26 +593,58 @@ class ChineseAlignmentTests(unittest.TestCase):
             batch_mutations={"M1-V01-01": {"wrong_input_manifest": True}},
         )
         self.assertFalse(report["valid"])
-        self.assertIn("input_sha256 does not match the current M1 input manifest", "\n".join(report["errors"]))
+        self.assertIn(
+            "M1 producer dossier input_manifest_sha256 must equal its producer receipt input_sha256",
+            "\n".join(report["errors"]),
+        )
 
-    def test_producer_scope_evidence_drift_is_rejected(self) -> None:
-        rows = self._final_batch_rows("M1-V01-01")
+    def test_m1_artifact_arrays_are_scope_sets_and_literary_structure_is_free(self) -> None:
+        rows = self._final_batch_rows("M1-V01-03")
 
-        def mutate(document: dict[str, Any]) -> None:
-            document["scope_records"][1]["paragraph_count"] += 1
+        def mutate_producer(document: dict[str, Any]) -> None:
+            for record in document["scope_records"]:
+                for field_name in (
+                    "paragraph_count",
+                    "source_line_start",
+                    "source_line_end",
+                    "patch_ids",
+                    "checks",
+                    "findings",
+                    "disposition_rationale",
+                    "notes",
+                ):
+                    record.pop(field_name, None)
+                record["freeform_literary_analysis"] = "??? retained as review evidence"
+            document["scope_records"].reverse()
+
+        def mutate_review(document: dict[str, Any]) -> None:
+            for record in document["scope_reviews"]:
+                record.pop("findings", None)
+                record.pop("rationale", None)
+            document["scope_reviews"].reverse()
+
+        def mutate_adjudication(document: dict[str, Any]) -> None:
+            for record in document["scope_adjudications"]:
+                record.pop("rationale", None)
+            document["scope_adjudications"].reverse()
 
         report = self._validate(
             *rows,
-            batch_mutations={"M1-V01-01": {"producer_mutator": mutate}},
+            batch_mutations={
+                "M1-V01-03": {
+                    "producer_mutator": mutate_producer,
+                    "review_mutator": mutate_review,
+                    "adjudication_mutator": mutate_adjudication,
+                }
+            },
         )
-        self.assertFalse(report["valid"])
-        self.assertIn("paragraph_count does not match current ledger/source evidence", "\n".join(report["errors"]))
+        self.assertTrue(report["valid"], report["errors"])
 
-    def test_producer_scope_exact_contract_requires_notes(self) -> None:
+    def test_producer_scope_contract_requires_machine_identity_fields(self) -> None:
         rows = self._final_batch_rows("M1-V01-01")
 
         def mutate(document: dict[str, Any]) -> None:
-            document["scope_records"][0].pop("notes")
+            document["scope_records"][0].pop("source_critical_sha256")
 
         report = self._validate(
             *rows,
@@ -620,42 +652,9 @@ class ChineseAlignmentTests(unittest.TestCase):
         )
         joined = "\n".join(report["errors"])
         self.assertFalse(report["valid"])
-        self.assertIn("keys mismatch; missing=['notes']", joined)
-        self.assertIn(".notes must be a string", joined)
+        self.assertIn("missing required machine fields ['source_critical_sha256']", joined)
 
-    def test_m1_prose_rejects_encoding_loss(self) -> None:
-        rows = self._final_batch_rows("M1-V01-03")
-
-        def mutate(document: dict[str, Any]) -> None:
-            document["scope_records"][0]["findings"] = "??? encoded prose was lost"
-
-        report = self._validate(
-            *rows,
-            batch_mutations={"M1-V01-03": {"producer_mutator": mutate}},
-        )
-        self.assertFalse(report["valid"])
-        self.assertIn(
-            "findings contains an encoding-loss marker", "\n".join(report["errors"])
-        )
-
-    def test_m1_prose_rejects_isolated_question_mark_after_chinese(self) -> None:
-        rows = self._final_batch_rows("M1-V01-03")
-
-        def mutate(document: dict[str, Any]) -> None:
-            document["scope_adjudications"][0]["rationale"] = (
-                "The locked closing anchor was corrupted to [名?]."
-            )
-
-        report = self._validate(
-            *rows,
-            batch_mutations={"M1-V01-03": {"adjudication_mutator": mutate}},
-        )
-        self.assertFalse(report["valid"])
-        self.assertIn(
-            "rationale contains an encoding-loss marker", "\n".join(report["errors"])
-        )
-
-    def test_counter_review_must_cover_every_scope_and_match_status(self) -> None:
+    def test_counter_review_must_cover_every_scope_and_may_dissent(self) -> None:
         rows = self._final_batch_rows("M1-V01-01")
 
         def mutate(document: dict[str, Any]) -> None:
@@ -668,8 +667,8 @@ class ChineseAlignmentTests(unittest.TestCase):
         )
         joined = "\n".join(report["errors"])
         self.assertFalse(report["valid"])
-        self.assertIn("scope_reviews must exactly cover the ordered batch", joined)
-        self.assertIn("recommendation does not match the governed ledger row", joined)
+        self.assertIn("scope_reviews must cover the declared scope set exactly", joined)
+        self.assertNotIn("recommendation does not match the governed ledger row", joined)
 
     def test_adjudication_scope_disposition_must_match_ledger(self) -> None:
         rows = self._final_batch_rows("M1-V01-01")

@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "artifact": "0078 stop-recovery mechanical handoff",
+  "status": "locked candidate bundle for true P byte confirmation; not accepted; generator reproducibility gap disclosed",
+  "producer_task_id": null,
+  "identity_note": "No task ID is self-assigned. The host associates this invocation from the first thread.started event in this job stdout.jsonl.",
+  "current_job_first_event_type": "thread.started",
+  "scope": "Read-only recovery verification and handoff of already-generated M3-N2N4-0078 result; no candidate regeneration and no M2 gate call in this recovery task.",
+  "prior_job": {
+    "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01",
+    "task_id": "01a114ca-fd86-7dd0-80f8-253f16518637",
+    "outcome": "host stop/failed; not completion or literary rejection",
+    "original_handoff": {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/handoff-locks.json",
+      "sha256": "03C72829156323000FEC7A7FE0BE6E81A06D8C4F62DB1516C6747F9909F3B689",
+      "declared_sha256": "03C72829156323000FEC7A7FE0BE6E81A06D8C4F62DB1516C6747F9909F3B689"
+    }
+  },
+  "legacy_lock_audit": {
+    "references_total": 49,
+    "references_match": 47,
+    "mismatches": [
+      {
+        "kind": "inputs",
+        "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/materialize_0078.py",
+        "expected_sha256": "3E14DFB5FFE4806DF9B917B8828FE010906FBF031AACCCB72E89098875799AFD",
+        "expected_bytes": null,
+        "actual_sha256": "BAA8AC51E65CF7693F1C05ABF1546670162931372C5B5A0F64198A14AA8EE5F0",
+        "actual_bytes": 50466
+      },
+      {
+        "kind": "outputs",
+        "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/materialize_0078.py",
+        "expected_sha256": "3E14DFB5FFE4806DF9B917B8828FE010906FBF031AACCCB72E89098875799AFD",
+        "expected_bytes": 50634,
+        "actual_sha256": "BAA8AC51E65CF7693F1C05ABF1546670162931372C5B5A0F64198A14AA8EE5F0",
+        "actual_bytes": 50466
+      }
+    ],
+    "interpretation": "Only the duplicate input/output references to materialize_0078.py mismatch. Every other recorded input and output byte hash matches."
+  },
+  "generator_source_drift": {
+    "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/materialize_0078.py",
+    "sha256_locked_at_materialization": "3E14DFB5FFE4806DF9B917B8828FE010906FBF031AACCCB72E89098875799AFD",
+    "bytes_locked_at_materialization": 50634,
+    "current_file": {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/materialize_0078.py",
+      "sha256": "BAA8AC51E65CF7693F1C05ABF1546670162931372C5B5A0F64198A14AA8EE5F0",
+      "bytes": 50466
+    },
+    "stdout_evidence": {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/stdout.jsonl",
+      "verification_event": "lines 137-138; item_71 reported all 33 input and 16 output locks matched, FAILURES []",
+      "later_change_event": "lines 139-140; item_72 reports update to materialize_0078.py only"
+    },
+    "exact_source_diff_preserved": false,
+    "cache_only_change_proven": false,
+    "current_script_reproducibility_of_locked_candidate": "unresolved; old source bytes are absent and current hash differs",
+    "pyc_observation": {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/__pycache__/materialize_0078.cpython-313.pyc",
+      "sha256": "BE7578027727B4E53AAB7BB8EA8175FC67AA6B01C8E2DA362AA41F553491CE0B",
+      "bytes": 62001,
+      "timestamp_header": true,
+      "header_source_size": 50566,
+      "is_generation_source_snapshot": false
+    },
+    "impact": "The current file cannot be claimed byte-identical to the generator used for the locked outputs. Existing candidate and other output hashes remain valid; no evidence shows those output bytes changed after the final verification."
+  },
+  "frozen_producer_inputs": [
+    {
+      "path": "build/cli-construction/m3-projected-producer-confirmation-20261007-ao/job-01/producer.md",
+      "sha256": "1C1EBC424A62A441F9A35C4ACCFA748ECED16DB43B2BA112FD7B98B26E76D49F"
+    },
+    {
+      "path": "build/cli-construction/m3-projected-producer-confirmation-20261007-ao/job-01/precise-delta.json",
+      "sha256": "48F5D60193BA58A1E8D9254A2E84AF2351C2AC0966845B414FA2C5EBE28F7300"
+    },
+    {
+      "path": "build/cli-construction/m3-projected-producer-confirmation-20261007-ao/job-01/handoff-locks.json",
+      "sha256": "3B108B110981F711EFB07BAAB580D990FED991E5FA53DACAEA1DC6EE41FD411C"
+    }
+  ],
+  "candidate": {
+    "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/packages/0078/producer-candidate.json",
+    "sha256": "738DF06A912C091D7776A6FCD513954F4A2940F92050C812FB4324534D685F57",
+    "subject_sha256": "CE3B438A8A026714BA7939DECF68AD541F115BF5775FBD4B6C6D2998AF823EE5",
+    "input_manifest_sha256": "38862CCDF4D2BBC7B54C93585B6F911133D19D554A516F188E86107E7EC6B7F2",
+    "batch_id": "M3-N2N4-0078",
+    "remaining_projection_gaps": 0,
+    "formal_receipt": null,
+    "formal_acceptance": false,
+    "requires_true_P_confirmation_of_these_exact_bytes": true
+  },
+  "candidate_bundle_files": [
+    {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/packages/0078/producer-candidate.json",
+      "sha256": "738DF06A912C091D7776A6FCD513954F4A2940F92050C812FB4324534D685F57",
+      "bytes": 79876
+    },
+    {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/packages/0078/row-diff.jsonl",
+      "sha256": "E4F88F3F1F89576956E68CA6547C6F237651DB6992AF7F9F56837885F933777F",
+      "bytes": 170053
+    },
+    {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/packages/0078/effective-uses.jsonl",
+      "sha256": "4A15326CE0C142B1F749CC2BCC08A20B3B27EC73E32E2BF6D77310846EFBFDEA",
+      "bytes": 2681972
+    },
+    {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/packages/0078/effective-use-line-diff.jsonl",
+      "sha256": "A9F4A618AB9C9EA4F791F38C7C820E825829C8BE3BECEC49DA4B3AFFF9063FD8",
+      "bytes": 22859
+    },
+    {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/materialization.md",
+      "sha256": "96772EDFC73192CEE2C1BB099B21DABF41B8D8E7923B00464CF45EEF96C392E5",
+      "bytes": 4039
+    },
+    {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/input-manifest-check.json",
+      "sha256": "BD5169E2A90547DC8B58B3361045B301539EF8F91BF2A07B609775D31CF75690",
+      "bytes": 3322
+    },
+    {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/standard-function-checks.json",
+      "sha256": "7E72CA4C34592B85B3FCCB0B2D0B616CBEAF9BAB96E5DF67C851A03F88E2F3C7",
+      "bytes": 13374
+    },
+    {
+      "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/current-m2-gate-check.json",
+      "sha256": "930AEB57BC7B6919DE925E28E4841C09BE583FED423E4652C204DCF550744790",
+      "bytes": 934
+    }
+  ],
+  "stored_mechanical_checks": {
+    "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/standard-function-checks.json",
+    "sha256": "7E72CA4C34592B85B3FCCB0B2D0B616CBEAF9BAB96E5DF67C851A03F88E2F3C7",
+    "selected_renderings_checked": 18,
+    "all_selected_REND_and_English_match_locked_P_summary": true,
+    "source_ID_references_resolve": true,
+    "table_row_inserts": 5,
+    "table_field_updates": 7,
+    "effective_use_lines_changed": 6,
+    "unlisted_table_rows_or_fields_changed": 0,
+    "unlisted_effective_use_lines_changed": 0,
+    "unlisted_effective_use_fields_changed": 0,
+    "formal_acceptance": false
+  },
+  "current_source_version_locks": [
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+      "bytes": 20375172
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD",
+      "bytes": 80835297
+    },
+    {
+      "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+      "sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+      "bytes": 1308
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "sha256": "B614575A80AB01119019D0C228A26513F5DC1909D8489F4886DADA2D937E761A",
+      "bytes": 846305
+    },
+    {
+      "path": "data/editorial/m2-chinese-nomenclature-snapshot.json#chinese_projection_sha256",
+      "sha256": "F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C"
+    }
+  ],
+  "inherited_m2_observation": {
+    "path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/current-m2-gate-check.json",
+    "sha256": "930AEB57BC7B6919DE925E28E4841C09BE583FED423E4652C204DCF550744790",
+    "calls_in_original_at_task": 1,
+    "valid": true,
+    "chinese_research_complete": true,
+    "report_body_captured": false,
+    "recovery_task_gate_calls": 0,
+    "note": "Retains only the original recorded observation and its stated limits; no missing raw return was recreated."
+  },
+  "nonclaims": [
+    "No P signature/re-review.",
+    "No independent bilingual C or adjudication.",
+    "No accepted status or task receipt.",
+    "No full M3 assembly, whole-project QA, M4, or translation."
+  ],
+  "self_hash_policy": "This handoff lock intentionally does not hash itself.",
+  "recovery_handoff_note": {
+    "path": "recovery-handoff.md",
+    "sha256": "A448D202098BA24402A5BFFC36AC06F41B8AC347FAF01B0CC2771D53A2EBFB60",
+    "bytes": 3653
+  },
+  "byte_recheck": {
+    "row_diff": {
+      "base_path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/inputs/base-v-row-diff.jsonl",
+      "base_sha256": "31D4608CA0D709599E64DEB21A796F283B9824279ED5AD522E6C1E3C7B10F9E6",
+      "base_prefix_preserved": true,
+      "base_nonblank_rows": 84,
+      "result_path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/packages/0078/row-diff.jsonl",
+      "result_sha256": "E4F88F3F1F89576956E68CA6547C6F237651DB6992AF7F9F56837885F933777F",
+      "result_nonblank_rows": 96,
+      "appended_operations": 12,
+      "appended_operation_counts": {
+        "english-precedents/append": 5,
+        "english-precedents/update": 3,
+        "sources/update": 2,
+        "rendering-candidates/update": 2
+      }
+    },
+    "effective_uses": {
+      "base_path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/inputs/base-n-effective-uses.jsonl",
+      "base_sha256": "51DE8FE41B67AA239B52CF24F27C02B6F64E9B812444DD88725751E41FF0496E",
+      "result_path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/packages/0078/effective-uses.jsonl",
+      "result_sha256": "4A15326CE0C142B1F749CC2BCC08A20B3B27EC73E32E2BF6D77310846EFBFDEA",
+      "base_rows": 2041,
+      "result_rows": 2041,
+      "changed_lines": [
+        118,
+        137,
+        140,
+        187,
+        215,
+        1167
+      ],
+      "candidate_N4_path": "build/cli-construction/m3-0078-confirmed-delta-materialization-20261007-at/job-01/packages/0078/effective-uses.jsonl"
+    }
+  }
+}

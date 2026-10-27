@@ -137,6 +137,20 @@ class IntegrationTests(unittest.TestCase):
             metadata_schema["properties"]["metadata_translation_id"]["const"],
             "META-EN-0001",
         )
+        for legacy_field in (
+            "producer_receipt_id",
+            "review_receipt_id",
+            "adjudication_receipt_id",
+            "dossier_path",
+        ):
+            self.assertNotIn(legacy_field, schema["properties"])
+            self.assertNotIn(legacy_field, metadata_schema["properties"])
+        work_package_schema = json.loads(
+            (ROOT / "schemas" / "translation-work-packages.schema.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(work_package_schema["properties"]["schema_version"]["const"], 1)
 
     def test_metadata_source_covers_front_matter_and_volume_headings(self) -> None:
         source = pipeline.build_metadata_source(self.corpus)
@@ -153,6 +167,33 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue(report["valid"])
         self.assertFalse(report["present"])
 
+    def test_work_package_scope_and_receipt_cap_are_derived_from_the_plan(self) -> None:
+        volume_plan = pipeline.validate_translation_volume_plan(self.corpus)
+        metadata_source = pipeline.build_metadata_source(self.corpus)
+        translation_report = pipeline.validate_translation_units(self.corpus)
+        metadata_report = pipeline.validate_metadata_translation(metadata_source)
+        report = pipeline.validate_translation_work_packages(
+            self.corpus,
+            volume_plan,
+            metadata_source,
+            translation_report,
+            metadata_report,
+        )
+        self.assertTrue(report["valid"], report["errors"])
+        expected_packages = len(volume_plan["rows"]) + 1
+        self.assertEqual(report["expected_packages"], expected_packages)
+        self.assertEqual(report["m5_produced_packages"], 0)
+        self.assertEqual(report["m6_approved_packages"], 0)
+        self.assertEqual(
+            report["receipt_upper_bound"],
+            {
+                "m5_package_producers": expected_packages,
+                "m6_package_three_task_chains": expected_packages * 3,
+                "m5_m6_project_acceptance_chains": 6,
+                "total": expected_packages * 4 + 6,
+            },
+        )
+
     def test_metadata_validator_rejects_incomplete_approved_delivery(self) -> None:
         source = pipeline.build_metadata_source(self.corpus)
         document = {
@@ -160,10 +201,6 @@ class IntegrationTests(unittest.TestCase):
             "metadata_translation_id": "META-EN-0001",
             "source_metadata_sha256": source["source_metadata_sha256"],
             "status": "approved",
-            "producer_receipt_id": None,
-            "review_receipt_id": None,
-            "adjudication_receipt_id": None,
-            "dossier_path": None,
             "segments": [
                 {
                     "target_segment_id": "META-EN-T0001",
@@ -176,25 +213,11 @@ class IntegrationTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as temporary:
             temporary_path = Path(temporary)
-            receipts = ReceiptWorkspace(pipeline, temporary_path)
-            chain = receipts.add_accepted_chain(
-                stage="M6",
-                scope_id="META-EN-0001",
-                subject_sha256=pipeline.governed_subject_sha256(document),
-                label="metadata_incomplete",
-            )
-            document.update(chain.artifact_fields())
             path = temporary_path / "metadata.json"
             path.write_text(json.dumps(document), encoding="utf-8")
-            with (
-                mock.patch.object(pipeline, "ROOT", temporary_path),
-                mock.patch.object(
-                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
-                ),
-            ):
-                report = pipeline.validate_metadata_translation(
-                    source, translation_path=path
-                )
+            report = pipeline.validate_metadata_translation(
+                source, translation_path=path
+            )
         self.assertFalse(report["valid"])
         joined = "\n".join(report["errors"])
         self.assertIn("omits", joined)
@@ -223,10 +246,6 @@ class IntegrationTests(unittest.TestCase):
             "source_unit_id": unit.source_unit_id,
             "source_critical_sha256": unit.critical_sha256,
             "status": "approved",
-            "producer_receipt_id": None,
-            "review_receipt_id": None,
-            "adjudication_receipt_id": None,
-            "dossier_path": None,
             "chapter_title_en": "Synthetic chapter title",
             "notes": "",
             "segments": segments,
@@ -234,14 +253,6 @@ class IntegrationTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as temporary:
             temporary_path = Path(temporary)
-            receipts = ReceiptWorkspace(pipeline, temporary_path)
-            chain = receipts.add_accepted_chain(
-                stage="M6",
-                scope_id=unit.source_unit_id,
-                subject_sha256=pipeline.governed_subject_sha256(document),
-                label="invalid_translation_schema",
-            )
-            document.update(chain.artifact_fields())
             units_path = temporary_path / "units"
             units_path.mkdir()
             (units_path / f"{unit.source_unit_id}.json").write_text(
@@ -250,25 +261,16 @@ class IntegrationTests(unittest.TestCase):
             status_path = temporary_path / "status.tsv"
             status_path.write_text(
                 "source_unit_id\tvolume_id\tdeclared_chapter\ttranslation_status\t"
-                "source_critical_sha256\tproducer_receipt_id\treview_receipt_id\t"
-                "adjudication_receipt_id\tdossier_path\tupdated_at\tnotes\n"
+                "source_critical_sha256\tupdated_at\tnotes\n"
                 f"{unit.source_unit_id}\t{unit.volume_id}\t{unit.declared_start}\t"
-                f"approved\t{unit.critical_sha256}\t{chain.producer_receipt_id}\t"
-                f"{chain.review_receipt_id}\t{chain.adjudication_receipt_id}\t"
-                f"{chain.dossier_path}\t2026-08-08T00:00:00+08:00\t\n",
+                f"approved\t{unit.critical_sha256}\t2026-08-08T00:00:00+08:00\t\n",
                 encoding="utf-8",
             )
-            with (
-                mock.patch.object(pipeline, "ROOT", temporary_path),
-                mock.patch.object(
-                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
-                ),
-            ):
-                report = pipeline.validate_translation_units(
-                    self.corpus,
-                    translation_dir=units_path,
-                    status_path=status_path,
-                )
+            report = pipeline.validate_translation_units(
+                self.corpus,
+                translation_dir=units_path,
+                status_path=status_path,
+            )
         self.assertFalse(report["valid"])
         joined = "\n".join(report["errors"])
         self.assertIn("additional top-level properties", joined)
@@ -277,7 +279,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertIn("missing required properties ['en']", joined)
         self.assertIn("notes must be a string", joined)
 
-    def test_approved_translation_rejects_missing_receipt_chain(self) -> None:
+    def test_approved_unit_does_not_require_a_micro_receipt_chain(self) -> None:
         unit = self.corpus.units[0]
         paragraph_ids = [
             paragraph.paragraph_id
@@ -289,10 +291,6 @@ class IntegrationTests(unittest.TestCase):
             "source_unit_id": unit.source_unit_id,
             "source_critical_sha256": unit.critical_sha256,
             "status": "approved",
-            "producer_receipt_id": None,
-            "review_receipt_id": None,
-            "adjudication_receipt_id": None,
-            "dossier_path": None,
             "chapter_title_en": "Synthetic chapter title",
             "notes": "",
             "segments": [
@@ -306,7 +304,6 @@ class IntegrationTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as temporary:
             temporary_path = Path(temporary)
-            receipts = ReceiptWorkspace(pipeline, temporary_path)
             units_path = temporary_path / "units"
             units_path.mkdir()
             (units_path / f"{unit.source_unit_id}.json").write_text(
@@ -321,10 +318,6 @@ class IntegrationTests(unittest.TestCase):
                         "declared_chapter",
                         "translation_status",
                         "source_critical_sha256",
-                        "producer_receipt_id",
-                        "review_receipt_id",
-                        "adjudication_receipt_id",
-                        "dossier_path",
                         "updated_at",
                         "notes",
                     )
@@ -337,10 +330,6 @@ class IntegrationTests(unittest.TestCase):
                         str(unit.declared_start),
                         "approved",
                         unit.critical_sha256,
-                        "",
-                        "",
-                        "",
-                        "",
                         "2026-08-09T00:00:00Z",
                         "",
                     )
@@ -348,23 +337,15 @@ class IntegrationTests(unittest.TestCase):
                 + "\n",
                 encoding="utf-8",
             )
-            with (
-                mock.patch.object(pipeline, "ROOT", temporary_path),
-                mock.patch.object(
-                    pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
-                ),
-            ):
-                report = pipeline.validate_translation_units(
-                    self.corpus,
-                    translation_dir=units_path,
-                    status_path=status_path,
-                )
-        self.assertFalse(report["valid"])
-        errors = "\n".join(report["errors"])
-        self.assertIn("producer_receipt_id is required", errors)
-        self.assertIn("adjudication_receipt_id is required", errors)
+            report = pipeline.validate_translation_units(
+                self.corpus,
+                translation_dir=units_path,
+                status_path=status_path,
+            )
+        self.assertTrue(report["valid"], report["errors"])
+        self.assertNotIn("receipt_chain_accepted", report["files"][0])
 
-    def test_translation_subject_drift_invalidates_receipt_chain(self) -> None:
+    def test_translation_validator_rejects_legacy_micro_receipt_fields(self) -> None:
         unit = self.corpus.units[0]
         paragraph_ids = [
             paragraph.paragraph_id
@@ -376,31 +357,23 @@ class IntegrationTests(unittest.TestCase):
             "source_unit_id": unit.source_unit_id,
             "source_critical_sha256": unit.critical_sha256,
             "status": "approved",
-            "producer_receipt_id": None,
-            "review_receipt_id": None,
-            "adjudication_receipt_id": None,
-            "dossier_path": None,
+            "producer_receipt_id": "RCP-20260827-9001",
+            "review_receipt_id": "RCP-20260827-9002",
+            "adjudication_receipt_id": "RCP-20260827-9003",
+            "dossier_path": "data/editorial/legacy-unit.producer.md",
             "chapter_title_en": "Synthetic chapter title",
             "notes": "",
             "segments": [
                 {
                     "target_segment_id": f"{unit.source_unit_id}-T0001",
                     "source_paragraph_ids": paragraph_ids,
-                    "en": "The wording accepted by the synthetic review chain.",
+                    "en": "A complete synthetic translation.",
                     "notes": "",
                 }
             ],
         }
         with tempfile.TemporaryDirectory() as temporary:
             temporary_path = Path(temporary)
-            receipts = ReceiptWorkspace(pipeline, temporary_path)
-            chain = receipts.add_accepted_chain(
-                stage="M6",
-                scope_id=unit.source_unit_id,
-                subject_sha256=pipeline.governed_subject_sha256(document),
-                label="translation_subject_drift",
-            )
-            document.update(chain.artifact_fields())
             units_path = temporary_path / "units"
             units_path.mkdir()
             unit_path = units_path / f"{unit.source_unit_id}.json"
@@ -414,10 +387,6 @@ class IntegrationTests(unittest.TestCase):
                         "declared_chapter",
                         "translation_status",
                         "source_critical_sha256",
-                        "producer_receipt_id",
-                        "review_receipt_id",
-                        "adjudication_receipt_id",
-                        "dossier_path",
                         "updated_at",
                         "notes",
                     )
@@ -430,10 +399,6 @@ class IntegrationTests(unittest.TestCase):
                         str(unit.declared_start),
                         "approved",
                         unit.critical_sha256,
-                        chain.producer_receipt_id,
-                        chain.review_receipt_id,
-                        chain.adjudication_receipt_id,
-                        chain.dossier_path,
                         "2026-08-09T00:00:00Z",
                         "",
                     )
@@ -441,29 +406,187 @@ class IntegrationTests(unittest.TestCase):
                 + "\n",
                 encoding="utf-8",
             )
+            report = pipeline.validate_translation_units(
+                self.corpus,
+                translation_dir=units_path,
+                status_path=status_path,
+            )
+        self.assertFalse(report["valid"])
+        joined = "\n".join(report["errors"])
+        self.assertIn("additional top-level properties", joined)
+        self.assertIn("producer_receipt_id", joined)
+        self.assertIn("dossier_path", joined)
+
+    def test_m6_chain_governs_a_continuous_package_not_each_unit(self) -> None:
+        corpus = pipeline.Corpus(
+            volumes=[], units=[], paragraphs=[], paratext_paragraphs=[], coverage={}
+        )
+        volume_plan = {
+            "rows": [
+                {
+                    "checkpoint_id": "TR-V01",
+                    "volume_id": "V01",
+                    "source_unit_ids": ["SU-000001"],
+                }
+            ]
+        }
+        metadata_source = {"items": [{"source_id": "META-SOURCE-1"}]}
+        translation_report = {
+            "files": [
+                {
+                    "source_unit_id": "SU-000001",
+                    "status": "approved",
+                    "complete_source_coverage": True,
+                    "empty_english_segments": 0,
+                    "title_translated": True,
+                }
+            ]
+        }
+        metadata_report = {
+            "present": True,
+            "status": "approved",
+            "complete_source_coverage": True,
+            "empty_english_segments": 0,
+        }
+        unit_document = {
+            "schema_version": 1,
+            "source_unit_id": "SU-000001",
+            "source_critical_sha256": "A" * 64,
+            "status": "approved",
+            "segments": [
+                {
+                    "target_segment_id": "SU-000001-T0001",
+                    "source_paragraph_ids": ["SU-000001-P0001"],
+                    "en": "A package-governed line.",
+                }
+            ],
+        }
+        metadata_document = {
+            "schema_version": 1,
+            "metadata_translation_id": "META-EN-0001",
+            "source_metadata_sha256": "B" * 64,
+            "status": "approved",
+            "segments": [
+                {
+                    "target_segment_id": "META-EN-T0001",
+                    "source_ids": ["META-SOURCE-1"],
+                    "en": "Metadata.",
+                }
+            ],
+        }
+        scopes = pipeline.translation_work_package_scopes(
+            volume_plan, metadata_source
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            temp = Path(temporary)
+            units_path = temp / "translation" / "en" / "units"
+            metadata_path = temp / "translation" / "en" / "metadata.json"
+            package_path = temp / "data" / "editorial" / "translation-work-packages.json"
+            units_path.mkdir(parents=True)
+            metadata_path.parent.mkdir(parents=True, exist_ok=True)
+            package_path.parent.mkdir(parents=True, exist_ok=True)
+            unit_path = units_path / "SU-000001.json"
+            unit_path.write_text(json.dumps(unit_document), encoding="utf-8")
+            metadata_path.write_text(json.dumps(metadata_document), encoding="utf-8")
+            receipts = ReceiptWorkspace(pipeline, temp)
+
+            def stage_records(
+                scope: dict[str, object], target: dict[str, object], label: str
+            ) -> tuple[dict[str, object], dict[str, object]]:
+                m5_receipt = receipts.add_producer(
+                    stage="M5",
+                    scope_id=str(scope["scope_id"]),
+                    subject_sha256=pipeline.translation_work_package_subject_sha256(
+                        milestone_id="M5", scope=scope, documents=[target]
+                    ),
+                    label=f"{label}_m5",
+                )
+                m6_chain = receipts.add_accepted_chain(
+                    stage="M6",
+                    scope_id=str(scope["scope_id"]),
+                    subject_sha256=pipeline.translation_work_package_subject_sha256(
+                        milestone_id="M6", scope=scope, documents=[target]
+                    ),
+                    label=f"{label}_m6",
+                )
+                return (
+                    {
+                        "status": "produced",
+                        **m5_receipt.artifact_fields(),
+                        "updated_at": "2026-08-09T00:00:00Z",
+                        "notes": "",
+                    },
+                    {
+                        "status": "approved",
+                        **m6_chain.artifact_fields(),
+                        "updated_at": "2026-08-09T00:02:00Z",
+                        "notes": "",
+                    },
+                )
+
+            unit_m5, unit_m6 = stage_records(scopes[0], unit_document, "volume")
+            meta_m5, meta_m6 = stage_records(
+                scopes[1], metadata_document, "metadata"
+            )
+            package_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "packages": [
+                            {
+                                "scope_id": "TR-V01",
+                                "kind": "volume",
+                                "m5": unit_m5,
+                                "m6": unit_m6,
+                                "notes": "",
+                            },
+                            {
+                                "scope_id": "TR-META",
+                                "kind": "metadata",
+                                "m5": meta_m5,
+                                "m6": meta_m6,
+                                "notes": "",
+                            },
+                        ],
+                        "notes": "synthetic package acceptance",
+                    }
+                ),
+                encoding="utf-8",
+            )
             with (
-                mock.patch.object(pipeline, "ROOT", temporary_path),
+                mock.patch.object(pipeline, "ROOT", temp),
                 mock.patch.object(
                     pipeline, "TASK_RECEIPTS_PATH", receipts.registry_path
                 ),
             ):
-                accepted = pipeline.validate_translation_units(
-                    self.corpus,
+                accepted = pipeline.validate_translation_work_packages(
+                    corpus,
+                    volume_plan,
+                    metadata_source,
+                    translation_report,
+                    metadata_report,
+                    path=package_path,
                     translation_dir=units_path,
-                    status_path=status_path,
+                    metadata_path=metadata_path,
+                    m5_historical=True,
                 )
                 changed = json.loads(unit_path.read_text(encoding="utf-8"))
-                changed["segments"][0]["en"] = (
-                    "The wording changed after the accepted receipt was issued."
-                )
+                changed["segments"][0]["en"] = "Changed after package acceptance."
                 unit_path.write_text(json.dumps(changed), encoding="utf-8")
-                drifted = pipeline.validate_translation_units(
-                    self.corpus,
+                drifted = pipeline.validate_translation_work_packages(
+                    corpus,
+                    volume_plan,
+                    metadata_source,
+                    translation_report,
+                    metadata_report,
+                    path=package_path,
                     translation_dir=units_path,
-                    status_path=status_path,
+                    metadata_path=metadata_path,
+                    m5_historical=True,
                 )
         self.assertTrue(accepted["valid"], accepted["errors"])
-        self.assertTrue(accepted["files"][0]["receipt_chain_accepted"])
+        self.assertTrue(accepted["m5_complete"])
+        self.assertTrue(accepted["m6_complete"])
         self.assertFalse(drifted["valid"])
         self.assertIn(
             "subject_sha256 does not match the governed payload",

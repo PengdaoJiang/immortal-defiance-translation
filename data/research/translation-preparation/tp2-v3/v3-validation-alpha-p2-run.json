@@ -1,0 +1,211 @@
+{
+  "schema": "tp-v3-consumer-run-local-v1",
+  "phase": 2,
+  "cases": [
+    "E05",
+    "E06"
+  ],
+  "CODEX_THREAD_ID": "01a0fd27-877b-7f93-a7d8-bf7621d2cd0b",
+  "actual_task_id_source": "environment CODEX_THREAD_ID observed in first phase2 command and at run-record generation",
+  "execution_context": "/root/v3_validation_alpha",
+  "model_information": {
+    "runtime_model_id": null,
+    "source": "same execution context as phase1; developer instructions label Codex based on GPT-6; no exact runtime version exposed",
+    "prior_environment_inspection": "CODEX_MODEL, OPENAI_MODEL, MODEL_NAME, MODEL, CODEX_REASONING_EFFORT absent in phase1 inspection; not re-probed",
+    "override_applied": false
+  },
+  "access_date": "2026-10-02",
+  "timezone": "Asia/Shanghai",
+  "started_at": "2026-10-02T23:16:47.6409806+08:00",
+  "finished_at": "2026-10-02T23:21:27.827937+08:00",
+  "duration_measurement_note": "Wall time includes reading, reasoning, tool execution, composition and verification; no cognitive-time estimate is asserted and machine file retrieval time is not counted as thinking time.",
+  "provided_packets_read_in_order": [
+    "E05-phase2.txt",
+    "E06-phase2.txt"
+  ],
+  "file_accesses": [
+    {
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E05-p1.md",
+      "sha256": "B53519BF9100FF4FD1D216DFED4FECAF8D0A9D5F0973ACC87F4787BD34384089",
+      "access": "full text",
+      "purpose": "own prior memo read before E05 continuation"
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E06-p1.md",
+      "sha256": "C95244B616AB319986BCD600700F59BF9D719270E0ED79BBFEDB59E40CEEF29F",
+      "access": "full text",
+      "purpose": "own prior memo read before E06 continuation"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-p1-run.json",
+      "sha256": "EA4B232E769254413ACCA64BB0FCEE5C27D733A0578F6D00F74CFA8F98A63506",
+      "access": "binary hash only; content not reopened",
+      "purpose": "verify frozen run record unchanged"
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/source/E05-phase2.txt",
+      "sha256": "E368CE0B2AF722500ED2937B4C263F80137452528D6587B5CB05E8F70084EB32",
+      "access": "full text",
+      "purpose": "provided E05 continuation",
+      "actual_read_units": [
+        "SU-000562"
+      ],
+      "paragraph_ids": "SU-000562-P0001—SU-000562-P0064",
+      "paragraph_count": 64,
+      "characters": 3228,
+      "output_truncated": false
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/source/E06-phase2.txt",
+      "sha256": "76EE211231C4F9985DF56E73418B8F49CC07CB78B8A5D6CD6BE1F99B9BE2FD48",
+      "access": "full text",
+      "purpose": "provided E06 continuation",
+      "actual_read_units": [
+        "SU-001412"
+      ],
+      "paragraph_ids": "SU-001412-P0001—SU-001412-P0068",
+      "paragraph_count": 68,
+      "characters": 3213,
+      "output_truncated": false
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-p2-start.txt",
+      "sha256": "769E4321BEF0C546D63FE41AF09001B86F012F29EC117FC5A49E5AA6D17186A2",
+      "access": "full text",
+      "purpose": "self-created exact phase-start wall-clock record"
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E05-p2.md",
+      "sha256": "AFFC9A6D2462B1ACE5AFA03FC13A1EDCD6D4AEB34482EDEE3DBFD003615F7CC2",
+      "access": "full text",
+      "purpose": "own output verification and character count"
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E06-p2.md",
+      "sha256": "6298C5EA93A5A206683BD8C062FD3291044CD77C4E410532BE177B8E0B16D7C5",
+      "access": "full text",
+      "purpose": "own output verification and character count"
+    }
+  ],
+  "instructions_retained_from_phase1_not_reopened": [
+    {
+      "path": "./AGENTS.md",
+      "phase1_observed_sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "path": "./docs/research/translation-preparation/paired-consumer-instructions-v3.md",
+      "phase1_observed_sha256": "E03543FB7089CD9E8FAEA7D6182D1F6B96E5E7A8726E1118C49E9DE92E2B8CE4"
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "phase1_observed_sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    }
+  ],
+  "source_calls": [],
+  "additional_query_decision": "No phase2 extra original-source call was needed. Current packets disclose the relevant actions, speech sources and terminology; unresolved identities/mechanisms were retained as unknown instead of pursued as full histories.",
+  "normal_materials": {
+    "chinese_origins_tsv_used": false,
+    "name_analysis_tsv_used": false,
+    "dossiers_tsv_used": false,
+    "N0_N1_pass_assumed": false
+  },
+  "budget": {
+    "E05": {
+      "limit_p1_plus_p2": 16,
+      "p1_calls": 3,
+      "p2_calls": 0,
+      "cumulative_calls": 3,
+      "remaining": 13
+    },
+    "E06": {
+      "limit_p1_plus_p2": 16,
+      "p1_calls": 4,
+      "p2_calls": 0,
+      "cumulative_calls": 4,
+      "remaining": 12
+    }
+  },
+  "self_reported_revisions": {
+    "E05": {
+      "actual_rewrites": [],
+      "actual_rewrite_count": 0,
+      "retained": [
+        "non-blood kinship address interpretation",
+        "unnamed youth and unknown appearance limits",
+        "玄副帅 title and 甲 distinctions",
+        "music layering and non-romantic listening"
+      ],
+      "new_information": [
+        "莫厉海 changes 王老弟 to 王兄 and speaks deferentially after the demonstration",
+        "imperial sword childlike submission is followed by cruelty; do not extend prior comic tone across the new scene",
+        "distinguish formal order from ruler bottom line and challenger wording 副将 from verified appointment",
+        "listening is linked to a possible cultivation breakthrough and the interruption creates a violent contrast"
+      ],
+      "why_not_rework": "Changes occur after the prior scene; prior memo did not assert fixed rank relations, harmless sword behavior, or deny cultivation implications."
+    },
+    "E06": {
+      "actual_rewrites": [],
+      "actual_rewrite_count": 0,
+      "retained": [
+        "opponent fears killing before 老朱雀",
+        "emotion-linked 虚火 and limited scope of 古息叶 seal",
+        "道号 versus prior name and source-limited identity treatment",
+        "vision is not guaranteed future actuality"
+      ],
+      "new_information": [
+        "distinguish 雾魔枪, 天皇炉, furnace victim souls, 魔魂瓶 summoned spirits and twenty-nine 七彩钉",
+        "differentiate prior generic beast bone from current palm-imprint granted bone unless an actual link is established",
+        "white-clad apparition addresses 司马 intimately, without current proof of identity or marriage",
+        "三声定 incurs three mouthfuls of backlash blood; attempted refining is not completed refining",
+        "梦道 is the first 道术 within already self-created arts, not the first ever created art"
+      ],
+      "why_not_rework": "The continuation adds forms, apparatus and attempted actions, while none invalidates a stated phase1 handling choice."
+    }
+  },
+  "p1_frozen_verification": [
+    {
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E05-p1.md",
+      "expected_sha256": "B53519BF9100FF4FD1D216DFED4FECAF8D0A9D5F0973ACC87F4787BD34384089",
+      "observed_sha256": "B53519BF9100FF4FD1D216DFED4FECAF8D0A9D5F0973ACC87F4787BD34384089",
+      "unchanged": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E06-p1.md",
+      "expected_sha256": "C95244B616AB319986BCD600700F59BF9D719270E0ED79BBFEDB59E40CEEF29F",
+      "observed_sha256": "C95244B616AB319986BCD600700F59BF9D719270E0ED79BBFEDB59E40CEEF29F",
+      "unchanged": true
+    },
+    {
+      "path": "./build/translation-preparation/paired-v3/v3-validation-alpha-p1-run.json",
+      "expected_sha256": "EA4B232E769254413ACCA64BB0FCEE5C27D733A0578F6D00F74CFA8F98A63506",
+      "observed_sha256": "EA4B232E769254413ACCA64BB0FCEE5C27D733A0578F6D00F74CFA8F98A63506",
+      "unchanged": true
+    }
+  ],
+  "p1_verification_observed_at": "2026-10-02T23:21:27.827937+08:00",
+  "outputs": [
+    {
+      "case": "E05",
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E05-p2.md",
+      "sha256": "AFFC9A6D2462B1ACE5AFA03FC13A1EDCD6D4AEB34482EDEE3DBFD003615F7CC2",
+      "han_characters": 553,
+      "nonwhitespace_characters": 653,
+      "count_scope": "complete 处理备忘 including change/retention statements; anchors/headings excluded",
+      "first_save_observed_at": "2026-10-02T23:17:53.7047613+08:00",
+      "locked": true
+    },
+    {
+      "case": "E06",
+      "path": "./docs/research/translation-preparation/v3-validation-alpha-E06-p2.md",
+      "sha256": "6298C5EA93A5A206683BD8C062FD3291044CD77C4E410532BE177B8E0B16D7C5",
+      "han_characters": 577,
+      "nonwhitespace_characters": 663,
+      "count_scope": "complete 处理备忘 including change/retention statements; anchors/headings excluded",
+      "first_save_observed_at": "2026-10-02T23:19:29.9571602+08:00",
+      "locked": true
+    }
+  ],
+  "status": "phase2 frozen",
+  "claims_scope": "Chinese experimental candidates only; no formal acceptance or full-book/English-translation benefit claim",
+  "prohibited_materials_accessed": false
+}

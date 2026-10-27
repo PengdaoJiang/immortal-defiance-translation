@@ -1,0 +1,15 @@
+# 阵法四组有限英语返修裁定
+
+2026-10-07。A：01a0b8cd-4168-7bb2-a7fd-afa33b150d85。采用直接P的R1、R2、D1、D2全部21处覆盖和15条局部实际英语，无必需返修。此为锁定文学表示的局部裁定，未安装，不等于78项正式包或M3通过；苍龙中文另链裁定。
+
+P：01a1155d-5458-7db1-9081-d65bcd34e85f，build/cli-construction/m3-formations-local-closures-20261007-bc/job-01，handoff 807AD30A4920FAD0BF267DF412B85BA2DCCE4E6AA5F0AEC99B4BF061A89957C3，producer 95DF7A7E9E9D05B0F41B78FEA3CE0FF482A35845412A24959A6AFAB4B0E6C85F，delta 9E8EC71A6C5930027C4B6C62F6A38C1785DDCF230DAF470DFB6022DAED265210，local-use-decisions 37901FDF8B2490830AB5E81AD1DB691239EDC10B1659E8ED9BB7CEADCB663A32。
+
+C：01a11577-a35d-7682-80c2-743a7ba12f5a，build/cli-construction/m3-bounded-closeout-20261007-bg/job-03，handoff 679CFBC8ED169D9774C0ED83AA6AB6658BB774467083D057B85C827E2FF4B926，counter-review 7F160A21BC987230135F56BFD53927DD1261689EBEAFC3E2E32BF4162DA6F40A，逐条意见BBD30BD263A5EBB7D6BBD8D394DE1FA78DBA1F30763C7EE87D9510E7097C79A5。三者真实身份不同，根未生产或反审本返修。
+
+根先已全文读P、21项实际old/new及15规则，现全文读C及15意见、交接和锁；复验C只读核验通过48依赖、21选择器、864预期字段格、15中文span及唯一已定优先序重叠。该结果不是文学裁定本身；C的160个完整源锚（105继承目标加55补段）不转记根亲读。原完整af P、ax C与根前A按原锁及限度承接，不重审9194锚。
+
+采用理由：1508同段战争事态与阵法实体确须分开，this turn in the war不造另一阵名，this formation保真实阵体；1502邻段网纹实体仍可承Great Realm-Sealing Formation。1649带大改序长式保Great及生死—因果—真假，而不把1639无大主名改序或补字。1005第三辆蝶封仍属射神车，只不同于611第二辆金银角实例；完整喝令优先于其中名词，避免重复翻入。1274双向、彼端启动和六阶自启权不是同一许可；三人上限、到达审核和无特别要事必受严惩随权利共同消费。1273启动、1274前段途中等待及后段几乎即到分层，单位接口不在本案重新换算。
+
+有效表示为原af锁定基底叠加本P差分、局部span规则及binding_context；本局部优先于原说明，同span完整喝令先于裸名。规则owner不创1508的897正向实体用例，也不把第三辆并入611。不能只抽主名或surface英语而丢掉无规范形命中处的限制。旧生成器错误理由保历史字节，复现其基底后必须施加已裁差分，不能直接拿旧输出作净稿。
+
+未改78主名、13forms及其余实际判断沿原链继承；旧外源URL、2026-10-07接触层级及限制不扩大，本C及根没有新外访。当前B571、M2 D82B/F0CA、正式表与收据均不动，不预签未来中文版本、机械投影或PROJECT。P、delta、局部规则与C原字节归档本目录，由主任务在受控整理时合入。止于M3。

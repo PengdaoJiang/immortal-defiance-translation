@@ -1,0 +1,99 @@
+{
+  "main_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "stage": "M2",
+  "purpose": "Previously adjudicated NOM-002146 CN-01 through CN-08 omitted from the former M2 capture; exact bounded successor and119 unchanged responsibility links.",
+  "captured_at": "2026-10-15T11:36:01Z",
+  "candidate_root": "build/native-construction/m3-final-combination-astra-20261013/canglong-2146-m2-install-ready-v3/candidate-root",
+  "candidate_output_lock_sha256": "96909CA2E60C0CA88A3D933A06FCE57E0AAD1D7E4EC6318FD0F700B0524233DE",
+  "pipeline_sha256": "C1C084B790F4A75990EFA5B9AAC39B3918BD85D989605A63E6317FBB35F87750",
+  "dry_run": {
+    "exit_code": 0,
+    "output": "M2 v2 Chinese-only repair candidate validated without formal writes: 3375 items / snapshot complete=True / formal acceptance=False",
+    "candidate": "build/native-construction/m3-final-combination-astra-20261013/canglong-2146-m2-install-ready-v3/candidate-root",
+    "captured_at": "2026-10-15T11:36:01Z"
+  },
+  "installation": {
+    "command": "scripts/novel_pipeline.py m2-repair-assemble --candidate-root build/native-construction/m3-final-combination-astra-20261013/canglong-2146-m2-install-ready-v3/candidate-root --captured-at 2026-10-15T11:36:01Z",
+    "exit_code": 0,
+    "output": "M2 v2 Chinese-only repair assembled atomically: 3375 items / snapshot complete=True / formal acceptance=True",
+    "post_write_verification": "The existing atomic transaction reran current Chinese validation, matched the projection, validated the captured snapshot and M1/M2 gate locks before successful exit. No additional acceptance layer or separate full-pool run was introduced.",
+    "formal_acceptance": true
+  },
+  "actual_chain": {
+    "producer": "RCP-20261015-7004",
+    "counter_reviewer": "RCP-20261015-7005",
+    "adjudicator": "RCP-20261015-7006"
+  },
+  "unchanged_limits": "3354 other active objects and2155 other groups inherited unchanged; all original reasoning, voices, conditions, uncertainty and limited exclusions remain.38 existing warnings retained. No new research or N0/TP recovery; no English choices accepted here.",
+  "formal_after": {
+    "snapshot": {
+      "schema_version": 2,
+      "acceptance_profile": "zh-external-screening-v2",
+      "input_count": 3802,
+      "tp_count": 427,
+      "screening_sha256": "2627A97D64541BDCAA59F17388C73E2A29B94923A40E88F25859237C9098888E",
+      "prior_snapshot": {
+        "path": "data/editorial/history/m2-chinese-nomenclature-snapshot-373BD9E926A6E3ECD6FCA6CF5921EB7A53D2660978B4EE558CFEEDE1B9F32D5E.json",
+        "sha256": "373BD9E926A6E3ECD6FCA6CF5921EB7A53D2660978B4EE558CFEEDE1B9F32D5E"
+      },
+      "status": "captured",
+      "source_critical_sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+      "chinese_projection_sha256": "4A03BAC55B9A15BEF702AAFE49FC6C35BE1CE98300937D24DC2FFAB03E81BC48",
+      "scope_count": 0,
+      "item_count": 3375,
+      "producer_receipt_id": "RCP-20261015-7004",
+      "review_receipt_id": "RCP-20261015-7005",
+      "adjudication_receipt_id": "RCP-20261015-7006",
+      "dossier_path": "data/nomenclature/discovery/m2-canglong-2146-successor-20261015.producer.json",
+      "captured_at": "2026-10-15T11:36:01Z",
+      "notes": "Captured from the complete v2 Chinese external-input screening and required N1 evidence, with independent PROJECT production, counter-review and adjudication. Completed TP is inherited with its limits; historical N0 obligations are not declared complete. English-stage choices remain excluded."
+    },
+    "milestones": {
+      "M1": true,
+      "M2": true,
+      "M3": false
+    },
+    "m2_gate_locks": [
+      {
+        "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+        "sha256": "4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418"
+      },
+      {
+        "path": "data/editorial/history/m2-chinese-nomenclature-snapshot-373BD9E926A6E3ECD6FCA6CF5921EB7A53D2660978B4EE558CFEEDE1B9F32D5E.json",
+        "sha256": "373BD9E926A6E3ECD6FCA6CF5921EB7A53D2660978B4EE558CFEEDE1B9F32D5E"
+      }
+    ],
+    "formal_hashes": [
+      {
+        "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+        "sha256": "4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418"
+      },
+      {
+        "path": "data/editorial/gate.json",
+        "sha256": "E6F6266D36D20F9D815EFC848D26FC08EE947A7CF63D018712A0A5F774747DE7"
+      },
+      {
+        "path": "data/governance/task-receipts.tsv",
+        "sha256": "C942B241984E5C8436AE81018B23C7DF5F92DEEB37C626EA558E606EB6616444"
+      },
+      {
+        "path": "data/nomenclature/manifest.json",
+        "sha256": "DCA6017B221DA507038CA48D9E5BF4604111A298CC90069DA62566A946A28B23"
+      },
+      {
+        "path": "data/nomenclature/input-dispositions.json",
+        "sha256": "76E55E993BD738B6B6E6D27EA8D05618A869E8CC9A5D03BC326E66F28D553548"
+      },
+      {
+        "path": "scripts/novel_pipeline.py",
+        "sha256": "C1C084B790F4A75990EFA5B9AAC39B3918BD85D989605A63E6317FBB35F87750"
+      },
+      {
+        "path": "仙逆.txt",
+        "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+      }
+    ],
+    "registry_rows": 3402
+  },
+  "M3_state": "Not accepted. Continue only authorized M3; no M4/TP5, pilot/full translation or publication."
+}

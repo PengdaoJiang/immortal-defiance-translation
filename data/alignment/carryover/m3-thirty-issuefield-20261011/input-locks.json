@@ -1,0 +1,281 @@
+{
+  "task_id": "01a129e0-09df-7372-bcd4-245b735bda10",
+  "path_base": ".",
+  "standard_producer_input_manifest": {
+    "path": "data/alignment/carryover/m3-thirty-20261011/manifests/M1-V08-20.candidate.json",
+    "sha256": "C345A5178F6D0A80ACEFC6F841F7C1C86D6E2470300672A38CFEF37D19DB0EE7"
+  },
+  "inputs": [
+    {
+      "path": "scripts/novel_pipeline.py",
+      "sha256": "B614575A80AB01119019D0C228A26513F5DC1909D8489F4886DADA2D937E761A",
+      "bytes": 846305,
+      "purpose": "读取标准字段、manifest、subject、装配与validator契约；只调用原函数"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-20.m3-thirty-20261011.production.json",
+      "sha256": "BABCAE1ECE39493477815326DBFE6243A64010A94553FAA4E0D99CAA87F99C85",
+      "bytes": 6440,
+      "purpose": "完整本批旧P"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-20.m3-thirty-20261011.counter-review.json",
+      "sha256": "9C0BA93EA8FA3C53D8FA4EAC9B53FA123C2CA79F53A9D0D20985B83D9A124DCF",
+      "bytes": 10797,
+      "purpose": "完整本批旧审裁链"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-20.m3-thirty-20261011.adjudication.json",
+      "sha256": "982F6E2E6D50A663D1FEBBA5A3C56231C63E18D717A52AFF3D75599981F71B7C",
+      "bytes": 10088,
+      "purpose": "完整本批旧审裁链"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/adjudication.md",
+      "sha256": "F0EDEA9AF128656B7980A9217FF680BDCFA6B6B24671DBFDAA964AEDDEE08C7B",
+      "bytes": 15328,
+      "purpose": "完整共同A，继承其本批结论和限度"
+    },
+    {
+      "path": "build/cli-construction/m1-approved-thirty-successor-20261011-dx/job-01/handoff-locks.json",
+      "sha256": "5FF94ECA5E82A8B088A805052BB66DBF5E3787BCEA83AD13DFCF608406518786",
+      "bytes": 487207,
+      "purpose": "直接P/C/A交接锁；仅本批及相关共同项消费"
+    },
+    {
+      "path": "build/cli-construction/m1-thirty-successor-counter-20261011-eb/job-01/handoff-locks.json",
+      "sha256": "D658AF0C8E900BCFDCC31574B63819F80C764AEBAFFFDC007A180981F7B495F4",
+      "bytes": 586040,
+      "purpose": "直接P/C/A交接锁；仅本批及相关共同项消费"
+    },
+    {
+      "path": "build/cli-construction/m3-rolling-source-title-org-closures-20261011-ee/job-01/handoff-locks.json",
+      "sha256": "2DA1F11B0A59516BE27353CB4E49BF16F86FB35900A6CE94B5A4709243E76C21",
+      "bytes": 782112,
+      "purpose": "直接P/C/A交接锁；仅本批及相关共同项消费"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "BEEA3016B68396553EC7D3CEB39D5FDA505FA161B55B8870304EDF337D9D2D80",
+      "bytes": 10260,
+      "purpose": "全文规则"
+    },
+    {
+      "path": "data/governance/schema.md",
+      "sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
+      "bytes": 7742,
+      "purpose": "全文收据契约"
+    },
+    {
+      "path": "build/cli-construction/root-m1-thirty-install-20261011/dry-run-failure.md",
+      "sha256": "A39B70F11E60C682A7F912CF98B9C17222711D1E1506E6E483DB947AEB9FA739",
+      "bytes": 1331,
+      "purpose": "完整实际报错"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/producer.md",
+      "sha256": "4408E05AE403B5AF7339104CA32569456B405BCDE0CFA04F5FEE79D2504B05D4",
+      "bytes": 9208,
+      "purpose": "完整共同P"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/inheritance.md",
+      "sha256": "BE253F1DDB22DA21726BE5933E1E5FFA50CC73AF3A19CD31E51E0755934DEE38",
+      "bytes": 9851,
+      "purpose": "继承与1103相关部分"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/counter-review.md",
+      "sha256": "BB15550FFA5D9C1561254D5663C2CF2FD814A69A80794C6AABF1D7254239A5A2",
+      "bytes": 17117,
+      "purpose": "继承、未决与1103相关部分"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/batches/M1-V08-20.json",
+      "sha256": "123AC816D2A32946E52A408DC721618B7AFEC52EF9CBB6796C0A19F4BECCA8F5",
+      "bytes": 53678,
+      "purpose": "本批责任、scope继承与有限输入差分核对"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/subjects/M1-V08-20.json",
+      "sha256": "60D6CB3C72A43445C52A2AA5A826147D5F291871F36095D3938F045D4010682C",
+      "bytes": 1381,
+      "purpose": "本批旧subject全部字节"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/manifests/M1-V08-20.candidate.json",
+      "sha256": "C345A5178F6D0A80ACEFC6F841F7C1C86D6E2470300672A38CFEF37D19DB0EE7",
+      "bytes": 166349,
+      "purpose": "标准本批输入manifest全部机械复算，未新读所有段落"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/source-patch-lineage.inherited.json",
+      "sha256": "93DFF13C057F7356F06C2287D130D0D5A360478D5C9EED81FF06BA4F04310F7B",
+      "bytes": 194265,
+      "purpose": "仅BT-06/07完整记录及其锁"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/exact-diff.json",
+      "sha256": "9E5ACEDAEA494849F7900B47A63469C6BA3D9DDA163F4CD94220F33889C794B3",
+      "bytes": 1315001,
+      "purpose": "仅1103P1/P26记录"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/local-dispositions.counter.json",
+      "sha256": "7ADC45D082702F85FCE4CC580401CEBF1301C95EB1C2E0F9C1540CF3FC1E3028",
+      "bytes": 33120,
+      "purpose": "仅1103P1/P26"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/local-dispositions.adjudication.json",
+      "sha256": "6A34D671029F2EDC4A93DDE7AF0F42A7314702249B0FEE1F4F4EBE8F800CFC5A",
+      "bytes": 38257,
+      "purpose": "仅1103P1/P26"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-persons-20261007-chinese-local-final/adjudication.md",
+      "sha256": "225ED5EB75A36AB500DDCE0CAFF199893589EFC2E0B28E0BEE22C8ED51E227E1",
+      "bytes": 5762,
+      "purpose": "BT-06/07上游原件hash核实；文学阅读不扩大为整件"
+    },
+    {
+      "path": "project.json",
+      "sha256": "6E3B3BE4B76D47D8553424644CB859CA0B44EB1C0301CF0807354A7C407F2C63",
+      "bytes": 1068,
+      "purpose": "标准配置机械读取"
+    },
+    {
+      "path": "data/source/baseline.json",
+      "sha256": "88539CA58C17B9B41A1C8054E7A4A843D627E9671787BB7D33DB65146D552EF2",
+      "bytes": 841,
+      "purpose": "标准底本断言"
+    },
+    {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "bytes": 20375366,
+      "purpose": "标准底本只读机械施用，非全文文学阅读"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+      "bytes": 20375172,
+      "purpose": "正式B571只读保护锁"
+    },
+    {
+      "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+      "sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+      "bytes": 1308,
+      "purpose": "正式D82B只读保护锁"
+    },
+    {
+      "path": "data/alignment/zh-review.tsv",
+      "sha256": "2BCFD849AFF18959611F0FBE9119038BEE1392EB427BE68DBE461FAFCD3CD550",
+      "bytes": 845695,
+      "purpose": "正式治理表只读保护锁"
+    },
+    {
+      "path": "data/governance/task-receipts.tsv",
+      "sha256": "5DCE6C7B54644F84F6F428B317549E92C8652B0158B233AC29C53A74366C8FC9",
+      "bytes": 1474147,
+      "purpose": "正式registry保护锁及本批历史记录；未改生命周期"
+    },
+    {
+      "path": "scripts/pipeline_governance.py",
+      "sha256": "29B559D8D9FB5022A5B62986FAEA0AF25A8AB0039FE5F4D097386F96D09D14AC",
+      "bytes": 27456,
+      "purpose": "标准import依赖只读锁"
+    },
+    {
+      "path": "build/cli-construction/m1-approved-thirty-successor-20261011-dx/job-01/data/editorial/patches.json",
+      "sha256": "EDEE72D5AE94D31E4DEF6242BD83AC677088E9AA59F22135D3B976ED4B653586",
+      "bytes": 194072,
+      "purpose": "完整DX候选表只读核验；内容仅检查本批相关项"
+    },
+    {
+      "path": "data/editorial/patches.json",
+      "sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA",
+      "bytes": 170866,
+      "purpose": "正式四表只读保护锁"
+    },
+    {
+      "path": "build/cli-construction/m1-approved-thirty-successor-20261011-dx/job-01/data/editorial/issues.tsv",
+      "sha256": "DE4ADCE2C32EBEFF7F05E49991F9D15CCB1A8DE98EA73B44601C831F0C59EBEA",
+      "bytes": 70064,
+      "purpose": "完整DX候选表只读核验；内容仅检查本批相关项"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "sha256": "FAD28F800C353D86C1B900B63D7341E8858D6F2FA3E46506C16BE15564B5DBEB",
+      "bytes": 44437,
+      "purpose": "正式四表只读保护锁"
+    },
+    {
+      "path": "build/cli-construction/m1-approved-thirty-successor-20261011-dx/job-01/data/editorial/issue-scopes.tsv",
+      "sha256": "1F5F92A5F05490AEFE4033C6ECB85323F6F74BDF6F05D5DD1786D793A73AE624",
+      "bytes": 39254,
+      "purpose": "完整DX候选表只读核验；内容仅检查本批相关项"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "sha256": "43511281A43DD4E1DACEE54C2256F817EF21985D8EB25CEC44A040CBC11E1F50",
+      "bytes": 32891,
+      "purpose": "正式四表只读保护锁"
+    },
+    {
+      "path": "build/cli-construction/m1-approved-thirty-successor-20261011-dx/job-01/data/editorial/typo-candidates.tsv",
+      "sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3",
+      "bytes": 12225,
+      "purpose": "完整DX候选表只读核验；内容仅检查本批相关项"
+    },
+    {
+      "path": "data/editorial/typo-candidates.tsv",
+      "sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3",
+      "bytes": 12225,
+      "purpose": "正式四表只读保护锁"
+    },
+    {
+      "path": "build/cli-construction/m1-approved-thirty-successor-20261011-dx/job-01/build/zh-critical.txt",
+      "sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+      "bytes": 20375178,
+      "purpose": "完整候选D9A4只读hash"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/producer-receipts.candidate.tsv",
+      "sha256": "91C9C27F878C6ABCBA181084AE4E13F3F71E800291A52036FEDB694976D54307",
+      "bytes": 76934,
+      "purpose": "仅本批旧候选收据原记录；不重签不分叉"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/counter-review-receipts.candidate.tsv",
+      "sha256": "A20CA22E38620EF4B8F9CEDEF0CFB140084DEF805E4DEC1FC27BAA1F36BBE1A9",
+      "bytes": 86944,
+      "purpose": "仅本批旧候选收据原记录；不重签不分叉"
+    },
+    {
+      "path": "data/alignment/carryover/m3-thirty-20261011/adjudication-receipts.candidate.tsv",
+      "sha256": "DF6142FD5E19E19BD7CD52C3881C99CDC29F32C030E93AB68D59EE4717FE423E",
+      "bytes": 81120,
+      "purpose": "仅本批旧候选收据原记录；不重签不分叉"
+    },
+    {
+      "path": "build/cli-construction/m3-persons-chinese-local-producer-20261007-bt/job-01/patches.proposed.json",
+      "sha256": "3EE1199AD1969A0623CD4E3B337EE5ABF083D176D23E685B0724150F2A43E393",
+      "bytes": 11353,
+      "purpose": "BT-06/07上游原件hash核实；文学阅读不扩大为整件"
+    },
+    {
+      "path": "build/cli-construction/m3-persons-chinese-local-producer-20261007-bt/job-01/patch-anchors.json",
+      "sha256": "358790A92E5121E5819ED706A38CEE9CB9593D0577AEBA54023109606B0749EA",
+      "bytes": 26681,
+      "purpose": "BT-06/07上游原件hash核实；文学阅读不扩大为整件"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-persons-20261007-chinese-local-final/counter-review.md",
+      "sha256": "588A5850D8041AD7EB3CAB5E32AEA943C645AD48E7BA5EA6720533F9983E9DD1",
+      "bytes": 20389,
+      "purpose": "BT-06/07上游原件hash核实；文学阅读不扩大为整件"
+    }
+  ],
+  "reading_scope_path": "data/alignment/carryover/m3-thirty-issuefield-20261011/reading-scope.md"
+}

@@ -1,0 +1,630 @@
+{
+  "batch_id": "B064",
+  "task_id": "01a1003b-c9df-7982-8392-d0be1eb62019",
+  "task_id_identity_source": {
+    "path": ".\\build\\translation-preparation\\tp3-cli-b064-b065-20261003\\job-01\\stdout.jsonl",
+    "evidence": "首行thread.started事件的thread_id",
+    "event": {
+      "type": "thread.started",
+      "thread_id": "01a1003b-c9df-7982-8392-d0be1eb62019"
+    },
+    "note": "只读取首行以取得自身真实ID；未把owner或继承的环境ID用作身份。"
+  },
+  "requested_model": {
+    "model": "Luna",
+    "effort": "max",
+    "source": "本次用户指令",
+    "serving_model_independently_verified": false,
+    "limitation": "当前接口没有提供可独立核实服务端实际模型与推理档位的证据；请求设定不代表服务端核验。"
+  },
+  "started_at": null,
+  "started_at_limit": "本调用可读到的thread.started首行没有时间戳；没有可验证的启动时间，因此不猜填。",
+  "completed_at": "2026-10-03T05:54:16Z",
+  "timezone": "UTC",
+  "source": {
+    "read_by": "source_read.py --window/--query；只读SQLite查询",
+    "reader_database": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    "declared_body_snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "matches_user_supplied_hash": true
+    }
+  },
+  "scope": {
+    "path": ".\\data\\research\\translation-preparation\\tp3-source-scope-v3.json",
+    "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "batch_id": "B064",
+    "source_ordinals": [
+      2017,
+      2048
+    ],
+    "source_count": 32,
+    "paragraphs": 1775,
+    "characters": 101766,
+    "first_paragraph": "SU-002017-P0001",
+    "last_paragraph": "SU-002048-P0063"
+  },
+  "input_hashes": {
+    "project_agents": {
+      "path": ".\\AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "reading_instructions": {
+      "path": ".\\docs\\research\\translation-preparation\\tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    "criteria": {
+      "path": ".\\docs\\research\\translation-preparation\\criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "normal_resource_entrypoints": {
+      "path": ".\\docs\\research\\translation-preparation\\v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    "execution_adjustment": {
+      "path": ".\\docs\\research\\translation-preparation\\execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52",
+      "read_portion": "末节完整读取；此前合并显示因输出限制造成截断"
+    },
+    "source_scope_manifest": {
+      "path": ".\\data\\research\\translation-preparation\\tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "reader_script": {
+      "path": ".\\scripts\\research\\translation-preparation\\source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    }
+  },
+  "initial_full_reads": [
+    {
+      "window_number": 1,
+      "source_ordinals": [
+        2017,
+        2018
+      ],
+      "paragraphs": 112,
+      "characters": 6486,
+      "first": "SU-002017-P0001",
+      "last": "SU-002018-P0060",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 2,
+      "source_ordinals": [
+        2019,
+        2020
+      ],
+      "paragraphs": 103,
+      "characters": 6288,
+      "first": "SU-002019-P0001",
+      "last": "SU-002020-P0055",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 3,
+      "source_ordinals": [
+        2021,
+        2022
+      ],
+      "paragraphs": 108,
+      "characters": 6274,
+      "first": "SU-002021-P0001",
+      "last": "SU-002022-P0050",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 4,
+      "source_ordinals": [
+        2023,
+        2024
+      ],
+      "paragraphs": 107,
+      "characters": 6431,
+      "first": "SU-002023-P0001",
+      "last": "SU-002024-P0052",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 5,
+      "source_ordinals": [
+        2025,
+        2026
+      ],
+      "paragraphs": 121,
+      "characters": 6371,
+      "first": "SU-002025-P0001",
+      "last": "SU-002026-P0059",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 6,
+      "source_ordinals": [
+        2027,
+        2028
+      ],
+      "paragraphs": 97,
+      "characters": 6403,
+      "first": "SU-002027-P0001",
+      "last": "SU-002028-P0049",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 7,
+      "source_ordinals": [
+        2029,
+        2030
+      ],
+      "paragraphs": 103,
+      "characters": 6327,
+      "first": "SU-002029-P0001",
+      "last": "SU-002030-P0054",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 8,
+      "source_ordinals": [
+        2031,
+        2032
+      ],
+      "paragraphs": 117,
+      "characters": 6400,
+      "first": "SU-002031-P0001",
+      "last": "SU-002032-P0057",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 9,
+      "source_ordinals": [
+        2033,
+        2034
+      ],
+      "paragraphs": 111,
+      "characters": 6318,
+      "first": "SU-002033-P0001",
+      "last": "SU-002034-P0053",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 10,
+      "source_ordinals": [
+        2035,
+        2036
+      ],
+      "paragraphs": 112,
+      "characters": 6455,
+      "first": "SU-002035-P0001",
+      "last": "SU-002036-P0057",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 11,
+      "source_ordinals": [
+        2037,
+        2038
+      ],
+      "paragraphs": 105,
+      "characters": 6297,
+      "first": "SU-002037-P0001",
+      "last": "SU-002038-P0052",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 12,
+      "source_ordinals": [
+        2039,
+        2040
+      ],
+      "paragraphs": 110,
+      "characters": 6332,
+      "first": "SU-002039-P0001",
+      "last": "SU-002040-P0052",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 13,
+      "source_ordinals": [
+        2041,
+        2042
+      ],
+      "paragraphs": 101,
+      "characters": 6325,
+      "first": "SU-002041-P0001",
+      "last": "SU-002042-P0048",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 14,
+      "source_ordinals": [
+        2043,
+        2044
+      ],
+      "paragraphs": 120,
+      "characters": 6435,
+      "first": "SU-002043-P0001",
+      "last": "SU-002044-P0059",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 15,
+      "source_ordinals": [
+        2045,
+        2046
+      ],
+      "paragraphs": 124,
+      "characters": 6254,
+      "first": "SU-002045-P0001",
+      "last": "SU-002046-P0057",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    },
+    {
+      "window_number": 16,
+      "source_ordinals": [
+        2047,
+        2048
+      ],
+      "paragraphs": 124,
+      "characters": 6370,
+      "first": "SU-002047-P0001",
+      "last": "SU-002048-P0063",
+      "complete_display_and_read": true,
+      "truncated": false,
+      "recovery": null
+    }
+  ],
+  "initial_read_totals": {
+    "windows": 16,
+    "sources": 32,
+    "paragraphs": 1775,
+    "characters": 101766,
+    "first": "SU-002017-P0001",
+    "last": "SU-002048-P0063",
+    "initial_body_gaps": [],
+    "note": "Counts and anchors are per source_read.py displayed metadata; all displayed paragraphs were actually read."
+  },
+  "extra_content_checks": [
+    {
+      "type": "query",
+      "trigger": "融入李慕婉残魂的宋致",
+      "hits": 6,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002024-P0018",
+        "SU-002025-P0025",
+        "SU-002025-P0060",
+        "SU-002026-P0008",
+        "SU-002026-P0031",
+        "SU-002032-P0028"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "她还是宋致",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002032-P0056"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "我带你，去杀人",
+      "hits": 3,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002023-P0022",
+        "SU-002023-P0027",
+        "SU-002023-P0031"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "我带你杀人",
+      "hits": 0,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": []
+    },
+    {
+      "type": "query",
+      "trigger": "首次有了异样温暖",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002023-P0030"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "七彩是老夫",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002030-P0033"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "祖尊救我",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002024-P0027"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "圣皇祖烨微",
+      "hits": 5,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002026-P0001",
+        "SU-002026-P0027",
+        "SU-002026-P0032",
+        "SU-002026-P0036",
+        "SU-002035-P0034"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "赐名戮默",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002037-P0048"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "三损第二劫",
+      "hits": 6,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002046-P0012",
+        "SU-002046-P0016",
+        "SU-002046-P0024",
+        "SU-002046-P0032",
+        "SU-002046-P0036",
+        "SU-002047-P0041"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "更有那么一丝可能",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002046-P0025"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "踏天第四桥",
+      "hits": 2,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002040-P0044",
+        "SU-002040-P0047"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "九个黑色漩涡",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002030-P0044"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "之前的六个黑色漩涡",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002030-P0042"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "只是灭了他们的身",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002019-P0047"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "极为珍贵的三命之术",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002022-P0028"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "其灵魂，也都在这银线下，烟消云散",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002024-P0032"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "他，已经死了一次",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002022-P0029"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "七缕雾气，直奔这头颅七窍",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002041-P0035"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "仙皇连道真",
+      "hits": 11,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-001907-P0054",
+        "SU-001961-P0021",
+        "SU-001991-P0003",
+        "SU-002000-P0058",
+        "SU-002009-P0019",
+        "SU-002038-P0013",
+        "SU-002041-P0029",
+        "SU-002041-P0031",
+        "SU-002041-P0032",
+        "SU-002041-P0034",
+        "SU-002069-P0007"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "直至第十一道光环",
+      "hits": 1,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-002048-P0063"
+      ]
+    },
+    {
+      "type": "query",
+      "trigger": "我带你去杀人",
+      "hits": 5,
+      "complete": true,
+      "truncated": false,
+      "read_paragraph_ids": [
+        "SU-000142-P0022",
+        "SU-000142-P0023",
+        "SU-002010-P0044",
+        "SU-002032-P0023",
+        "SU-002078-P0043"
+      ]
+    },
+    {
+      "type": "window",
+      "trigger": "--window 2049 2050",
+      "source_ordinals": [
+        2049,
+        2050
+      ],
+      "paragraphs": 127,
+      "characters": 6264,
+      "complete": true,
+      "truncated": false,
+      "first": "SU-002049-P0001",
+      "last": "SU-002050-P0063",
+      "classification": "意外越界曝光；该窗属B065，不计入B064覆盖或候选依据。"
+    }
+  ],
+  "extra_check_totals": {
+    "query_triggers": 22,
+    "query_outputs_complete": 22,
+    "queries_with_zero_hits": 1,
+    "paragraph_triggers": 0,
+    "out_of_scope_window_triggers": 1,
+    "total_extra_content_triggers": 23,
+    "reference_budget_24": "22次query+1次误读相邻window，共23次；均逐项披露。"
+  },
+  "display_gaps_and_recovery": {
+    "initial_B064_source_windows_truncated": [],
+    "source_window_recovery": [],
+    "query_outputs_truncated": [],
+    "instructions_reading": "首次合并读取指令材料时输出被截断；随后分文件完整读取criteria-v3、v3-normal-resource-entrypoints及execution-adjustment末节；B064正文窗口与查询均无显示缺口。",
+    "unresolved_gaps": []
+  },
+  "candidate_count": 8,
+  "report": {
+    "path": ".\\build\\translation-preparation\\tp3-cli-b064-b065-20261003\\job-01\\production.md",
+    "sha256": "0D46E358684B8239149F9C966865B0B010E201E8CE551034E89E92D8AEB208E7"
+  },
+  "specific_unresolved": [
+    "SU-002030-P0042的“前六+新二”与SU-002030-P0044“九个黑色漩涡”计数不一致，暂不校改。",
+    "道古国师关于“甚至这……”的后续受界律法则限制，第四身份或所指未揭示。",
+    "B064终点SU-002048-P0063仍是第二次分神中第2—11道光环陆续破碎，结局未在固定范围给出。",
+    "古祖之赐的具体所得及魂血可能性未验证；正文只称传闻与一丝可能。",
+    "requested_model is user-requested only; actual serving model/effort not independently verified.",
+    "started_at unavailable from host event; kept null."
+  ],
+  "scope_deviation": {
+    "accidental_read": "完整显示并实读SU-002049至SU-002050（127段、6264字符）",
+    "action": "明确报告，排除于B064覆盖分母和候选依据；不继续读取B065正文。",
+    "permitted_query_exposures": [
+      "查询“我带你去杀人”完整命中SU-000142、SU-002010、SU-002032、SU-002078；范围外段落见extra_content_checks。",
+      "查询“仙皇连道真”完整命中SU-001907、SU-001961、SU-001991、SU-002000、SU-002009、SU-002038、SU-002041、SU-002069；SU-002069-P0007为范围外命中，见extra_content_checks。"
+    ]
+  },
+  "output_policy": {
+    "new_files_only": [
+      "production.md",
+      "production.json"
+    ],
+    "no_existing_job_files_modified": true,
+    "production_independent_review": false,
+    "approval_status": "not assigned",
+    "no_translation_or_english_candidates": true
+  }
+}

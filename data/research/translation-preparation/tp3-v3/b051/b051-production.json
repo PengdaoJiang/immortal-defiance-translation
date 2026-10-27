@@ -1,0 +1,586 @@
+{
+  "record_type": "TP3 Chinese full-book candidate preliminary screening",
+  "batch_id": "B051",
+  "task_id": "01a0ffb9-490d-71e1-b6f2-5f2214285ad0",
+  "task_identity_source": {
+    "path": ".\\build\\translation-preparation\\tp3-cli-b051-20261003\\job-01\\stdout.jsonl",
+    "line": 1,
+    "event": "thread.started",
+    "basis": "real task_id recorded from first host thread.started event; not inherited environment ID or owner"
+  },
+  "requested_model": "Luna",
+  "requested_effort": "max",
+  "model_verification": {
+    "request_source": "user instruction",
+    "service_actual_model": null,
+    "independently_verified": false,
+    "limitation": "CLI request is recorded as requested configuration only; no claim of server-side model confirmation"
+  },
+  "started_at": "2026-10-03T03:06:59Z",
+  "completed_at": "2026-10-03T04:03:25Z",
+  "work_directory": ".\\build\\translation-preparation\\tp3-cli-b051-20261003\\job-01",
+  "scope": {
+    "path": ".\\data\\research\\translation-preparation\\tp3-source-scope-v3.json",
+    "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_ordinals": [
+      1601,
+      1632
+    ],
+    "source_count": 32,
+    "paragraph_count": 1732,
+    "body_characters": 97989,
+    "first_anchor": "SU-001601-P0001",
+    "last_anchor": "SU-001632-P0048",
+    "body_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+  },
+  "inputs": {
+    "project_agents": {
+      "path": ".\\AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "reading_instructions": {
+      "path": ".\\docs\\research\\translation-preparation\\tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    "criteria": {
+      "path": ".\\docs\\research\\translation-preparation\\criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "normal_resource_entrypoints": {
+      "path": ".\\docs\\research\\translation-preparation\\v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    "execution_adjustment": {
+      "path": ".\\docs\\research\\translation-preparation\\execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    "reader": {
+      "path": ".\\scripts\\research\\translation-preparation\\source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    "source_snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "read_only_reader_registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    }
+  },
+  "reader_execution": {
+    "python": "[historical staging]/nlp-py313\\Scripts\\python.exe",
+    "arguments": "-B -X utf8",
+    "script": ".\\scripts\\research\\translation-preparation\\source_read.py",
+    "modes_used": [
+      "--window",
+      "--query",
+      "--paragraph"
+    ],
+    "prepare_ran": false,
+    "cache_or_database_written": false
+  },
+  "initial_full_read": {
+    "command_shape": "source_read.py --window <ordinal> <ordinal>",
+    "window_count": 16,
+    "windows": [
+      {
+        "source_ordinals": [
+          1601,
+          1602
+        ],
+        "paragraphs": 132,
+        "body_characters": 6417,
+        "first_anchor": "SU-001601-P0001",
+        "last_anchor": "SU-001602-P0061",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1603,
+          1604
+        ],
+        "paragraphs": 115,
+        "body_characters": 5479,
+        "first_anchor": "SU-001603-P0001",
+        "last_anchor": "SU-001604-P0043",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1605,
+          1606
+        ],
+        "paragraphs": 121,
+        "body_characters": 6322,
+        "first_anchor": "SU-001605-P0001",
+        "last_anchor": "SU-001606-P0060",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1607,
+          1608
+        ],
+        "paragraphs": 113,
+        "body_characters": 6332,
+        "first_anchor": "SU-001607-P0001",
+        "last_anchor": "SU-001608-P0059",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1609,
+          1610
+        ],
+        "paragraphs": 109,
+        "body_characters": 6194,
+        "first_anchor": "SU-001609-P0001",
+        "last_anchor": "SU-001610-P0060",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1611,
+          1612
+        ],
+        "paragraphs": 113,
+        "body_characters": 6243,
+        "first_anchor": "SU-001611-P0001",
+        "last_anchor": "SU-001612-P0058",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1613,
+          1614
+        ],
+        "paragraphs": 115,
+        "body_characters": 6342,
+        "first_anchor": "SU-001613-P0001",
+        "last_anchor": "SU-001614-P0054",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1615,
+          1616
+        ],
+        "paragraphs": 115,
+        "body_characters": 6391,
+        "first_anchor": "SU-001615-P0001",
+        "last_anchor": "SU-001616-P0059",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1617,
+          1618
+        ],
+        "paragraphs": 109,
+        "body_characters": 6419,
+        "first_anchor": "SU-001617-P0001",
+        "last_anchor": "SU-001618-P0059",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1619,
+          1620
+        ],
+        "paragraphs": 108,
+        "body_characters": 6193,
+        "first_anchor": "SU-001619-P0001",
+        "last_anchor": "SU-001620-P0049",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1621,
+          1622
+        ],
+        "paragraphs": 114,
+        "body_characters": 6332,
+        "first_anchor": "SU-001621-P0001",
+        "last_anchor": "SU-001622-P0058",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1623,
+          1624
+        ],
+        "paragraphs": 106,
+        "body_characters": 6265,
+        "first_anchor": "SU-001623-P0001",
+        "last_anchor": "SU-001624-P0051",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1625,
+          1626
+        ],
+        "paragraphs": 98,
+        "body_characters": 6364,
+        "first_anchor": "SU-001625-P0001",
+        "last_anchor": "SU-001626-P0045",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1627,
+          1628
+        ],
+        "paragraphs": 75,
+        "body_characters": 5183,
+        "first_anchor": "SU-001627-P0001",
+        "last_anchor": "SU-001628-P0046",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1629,
+          1630
+        ],
+        "paragraphs": 103,
+        "body_characters": 6271,
+        "first_anchor": "SU-001629-P0001",
+        "last_anchor": "SU-001630-P0053",
+        "display": "complete"
+      },
+      {
+        "source_ordinals": [
+          1631,
+          1632
+        ],
+        "paragraphs": 86,
+        "body_characters": 5242,
+        "first_anchor": "SU-001631-P0001",
+        "last_anchor": "SU-001632-P0048",
+        "display": "complete"
+      }
+    ],
+    "totals": {
+      "source_count": 32,
+      "paragraph_count": 1732,
+      "body_characters": 97989
+    },
+    "complete_after_supplement": true,
+    "initial_gap": {
+      "anchor": "SU-001621-P0056",
+      "supplement_command": "--paragraph SU-001621-P0056",
+      "supplement_text": "“你，是谁！”王林双眼恢复如常，缓缓开口。",
+      "complete_after_restore": true
+    }
+  },
+  "cross_chapter_windows": [
+    {
+      "source_ordinals": [
+        1393,
+        1394
+      ],
+      "paragraphs": 97,
+      "body_characters": 5435,
+      "first_anchor": "SU-001393-P0001",
+      "last_anchor": "SU-001394-P0042",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1578,
+        1579
+      ],
+      "paragraphs": 101,
+      "body_characters": 5412,
+      "first_anchor": "SU-001578-P0001",
+      "last_anchor": "SU-001579-P0045",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1588,
+        1589
+      ],
+      "paragraphs": 117,
+      "body_characters": 6324,
+      "first_anchor": "SU-001588-P0001",
+      "last_anchor": "SU-001589-P0056",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1638,
+        1639
+      ],
+      "paragraphs": 107,
+      "body_characters": 6386,
+      "first_anchor": "SU-001638-P0001",
+      "last_anchor": "SU-001639-P0058",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1634,
+        1635
+      ],
+      "paragraphs": 104,
+      "body_characters": 6437,
+      "first_anchor": "SU-001634-P0001",
+      "last_anchor": "SU-001635-P0050",
+      "display": "complete"
+    }
+  ],
+  "final_fact_recheck_windows": [
+    {
+      "source_ordinals": [
+        1601,
+        1601
+      ],
+      "paragraphs": 71,
+      "body_characters": 3220,
+      "first_anchor": "SU-001601-P0001",
+      "last_anchor": "SU-001601-P0071",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1602,
+        1602
+      ],
+      "paragraphs": 61,
+      "body_characters": 3197,
+      "first_anchor": "SU-001602-P0001",
+      "last_anchor": "SU-001602-P0061",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1603,
+        1603
+      ],
+      "paragraphs": 72,
+      "body_characters": 3323,
+      "first_anchor": "SU-001603-P0001",
+      "last_anchor": "SU-001603-P0072",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1611,
+        1612
+      ],
+      "paragraphs": 113,
+      "body_characters": 6243,
+      "first_anchor": "SU-001611-P0001",
+      "last_anchor": "SU-001612-P0058",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1612,
+        1612
+      ],
+      "paragraphs": 58,
+      "body_characters": 3132,
+      "first_anchor": "SU-001612-P0001",
+      "last_anchor": "SU-001612-P0058",
+      "display": "complete; standalone repeat after false truncation suspicion"
+    },
+    {
+      "source_ordinals": [
+        1618,
+        1618
+      ],
+      "paragraphs": 59,
+      "body_characters": 3299,
+      "first_anchor": "SU-001618-P0001",
+      "last_anchor": "SU-001618-P0059",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1625,
+        1626
+      ],
+      "paragraphs": 98,
+      "body_characters": 6364,
+      "first_anchor": "SU-001625-P0001",
+      "last_anchor": "SU-001626-P0045",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1624,
+        1624
+      ],
+      "paragraphs": 51,
+      "body_characters": 3111,
+      "first_anchor": "SU-001624-P0001",
+      "last_anchor": "SU-001624-P0051",
+      "display": "complete"
+    },
+    {
+      "source_ordinals": [
+        1630,
+        1630
+      ],
+      "paragraphs": 53,
+      "body_characters": 3138,
+      "first_anchor": "SU-001630-P0001",
+      "last_anchor": "SU-001630-P0053",
+      "display": "complete"
+    }
+  ],
+  "extra_queries": [
+    {
+      "query": "万空骨门",
+      "hits": 16,
+      "display": "complete",
+      "actual_read_ranges": [
+        "SU-001611-P0052—P0055",
+        "SU-001612-P0001/P0005/P0006/P0014/P0019/P0036",
+        "SU-001614-P0051",
+        "SU-001616-P0017/P0018/P0041/P0042",
+        "SU-001639-P0039—P0042"
+      ]
+    },
+    {
+      "query": "第三个的可能",
+      "hits": 2,
+      "display": "complete",
+      "actual_read_ranges": [
+        "SU-001620-P0019",
+        "SU-001621-P0036"
+      ]
+    },
+    {
+      "query": "第四式神通",
+      "hits": 2,
+      "display": "complete",
+      "actual_read_ranges": [
+        "SU-001605-P0003",
+        "SU-001605-P0009"
+      ]
+    },
+    {
+      "query": "第五式神通",
+      "hits": 1,
+      "display": "complete",
+      "actual_read_ranges": [
+        "SU-001611-P0014"
+      ]
+    },
+    {
+      "query": "这里是仙罡大陆",
+      "hits": 3,
+      "display": "complete",
+      "actual_read_ranges": [
+        "SU-001607-P0037",
+        "SU-001795-P0025",
+        "SU-001797-P0030"
+      ]
+    },
+    {
+      "query": "命运气息",
+      "hits": 8,
+      "display": "complete",
+      "actual_read_ranges": [
+        "SU-001625-P0030/P0031/P0044/P0052",
+        "SU-001626-P0001/P0007/P0010",
+        "SU-001628-P0027"
+      ]
+    },
+    {
+      "query": "夫天地者",
+      "hits": 4,
+      "display": "complete",
+      "actual_read_ranges": [
+        "SU-001394-P0040",
+        "SU-001579-P0044",
+        "SU-001589-P0001",
+        "SU-001602-P0048"
+      ]
+    },
+    {
+      "query": "一曲梦琴终有尽",
+      "hits": 1,
+      "display": "complete",
+      "actual_read_ranges": [
+        "SU-001603-P0020"
+      ]
+    },
+    {
+      "query": "我叫娃娃",
+      "hits": 1,
+      "display": "complete",
+      "actual_read_ranges": [
+        "SU-001607-P0037"
+      ]
+    },
+    {
+      "query": "娃娃",
+      "hits": 75,
+      "display": "complete",
+      "actual_read_ranges": [
+        "75 full paragraphs displayed; generic uses and named-character contexts; hit count is not a count of name references"
+      ]
+    },
+    {
+      "query": "吾等汝之回报",
+      "hits": 1,
+      "display": "complete",
+      "actual_read_ranges": [
+        "SU-001616-P0007"
+      ]
+    },
+    {
+      "query": "七彩道人",
+      "hits": 295,
+      "reader_reported_complete": true,
+      "display": "truncated near SU-001868; later returned rows not displayed or read",
+      "actual_read_ranges": [
+        "Displayed prefix only; relevant B051 evidence read in initial full windows",
+        "SU-001634-P0015—P0050 was separately displayed in full; relationship caveat at SU-001635-P0045"
+      ]
+    }
+  ],
+  "activity_counts": {
+    "extra_reference_content_requests": 26,
+    "calculation": "12 full-book query requests + 5 cross-chapter full windows + 9 final fact-recheck windows",
+    "reference_count": 24,
+    "reason_for_two_over": "the two additional fact-recheck windows 1624 and 1630 were used to verify place and speaker/identity wording; no historical statistic reconciliation was attempted",
+    "initial_scope_gap_restore_paragraph_requests": 1,
+    "noncontent_reader_attempts": 3,
+    "noncontent_attempt_details": [
+      "--paragraph SU-001622-P0059 returned null because the source ends at P0058",
+      "two window commands failed before the reader started due to invalid working-directory arguments; no body text was returned"
+    ]
+  },
+  "display_and_scope_limits": {
+    "actual_initial_omission_restored": "SU-001621-P0056",
+    "suspected_truncation_recheck": "window 1611—1612 ended at SU-001612-P0058, which is that source's actual final paragraph; standalone --window 1612 displayed all 58 paragraphs, confirming no omission",
+    "whole_book_query_truncation": "七彩道人 returned 295 rows and reader marked complete, but visible output was truncated near SU-001868; unseen suffix was not read or used",
+    "outside_window_absence_claims": false
+  },
+  "candidate_count": 8,
+  "editorial_status": "preliminary candidates only; producer-side bounded auxiliary work; not independent review, adjudication, approval, or formal acceptance",
+  "unresolved": [
+    "“第三个”的身份及其与门印的最终关系未确认；概率变化保留为原文判断。",
+    "远古仙域与仙罡大陆的精确关系仍以王林推测表述；不扩成完整世界地图。",
+    "清水、司徒南等命数无记录与李慕婉命数被先行取走的原因、取走者和去向未明。",
+    "SU-001616-P0007唯一命中之匿名意念声源及“吾”等指向未明。",
+    "SU-001630-P0045确认王林认出“疯子的声音”；P0047—P0050的大战因果仍属王林推想，未据此补全身份链。",
+    "“夫天地者”诗句的书外出处未查证，留待M2适用研究。",
+    "七彩道人全书检索展示截断后的行未实际阅读；判断仅用完整显示的范围与跨章段落。"
+  ],
+  "external_sources_used": [],
+  "report": {
+    "path": ".\\build\\translation-preparation\\tp3-cli-b051-20261003\\job-01\\production.md",
+    "sha256": "4C4AFC918B99202BAC10031B048CC723B299C08534898C53E5A8A3117B03C892",
+    "candidate_count": 8
+  },
+  "output_files_created": [
+    "production.md",
+    "production.json"
+  ]
+}

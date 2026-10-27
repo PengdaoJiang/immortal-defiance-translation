@@ -1,0 +1,39 @@
+{
+  "status": "data-delta-checked-consumer-successor-not-implemented",
+  "counter_task_id": "01a10499-5c6f-7fd1-b33a-60d134002101",
+  "parent": {
+    "path": "data/governance/incidents/M0-M2-LEGACY-ASSETS-COMPATIBILITY-20261004.json",
+    "sha256": "2D632F3B3AECED562E16214B0519ED969B76738C9778E5338B852DE49DB3E1E7"
+  },
+  "source_adjudication": {
+    "path": "data/governance/incidents/legacy-assets-G-20261004.adjudication.md",
+    "sha256": "133CADF78D6C87134E65C35D7BF35E6557196C4C11DA3A5D8EEA79DE3B86AD9B"
+  },
+  "target": "data/editorial/milestones.json",
+  "before_sha256": "02FB84EECA8E66A5D1DF557BFDB89D310086F77E5E2379C27BDA66E79CD54B1E",
+  "candidate_path": "candidate/milestones-G-only.json",
+  "after_sha256": "431772D89BB829A2677E6D07E2D11908C0DDEAA4568310F73B30C05B96FA4C72",
+  "operations_in_order": [
+    {"op": "test", "path": "/milestones/3/milestone_id", "value": "M3"},
+    {"op": "test", "path": "/milestones/3/deliverables/11", "value": "data/termbase/candidate-links.tsv"},
+    {"op": "remove", "path": "/milestones/3/deliverables/11"},
+    {"op": "test", "path": "/milestones/3/deliverables/10", "value": "data/termbase/candidates.tsv"},
+    {"op": "remove", "path": "/milestones/3/deliverables/10"},
+    {"op": "test", "path": "/milestones/3/deliverables/9", "value": "data/termbase/corpus-manifest.json"},
+    {"op": "remove", "path": "/milestones/3/deliverables/9"}
+  ],
+  "new_literary_acceptance": false,
+  "old_gate_or_receipt_refresh": false,
+  "proof": {
+    "contract_passes": true,
+    "M1_or_M2_dependency_removal_rejected": true,
+    "current_parent_rejects_new_live_bytes": "legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+  },
+  "remaining_technical_interface": [
+    "Separate technical P implementation and independent C for a successor of this locked parent, followed by main-task adjudication; no old P signs a future wrapper.",
+    "Use m0_external_route_compatibility as the existing entry; validate the unchanged parent chain and original seven exact deltas without enlarging their subject.",
+    "Bind only this before/after milestone transform and G authority; compare unchanged live AGENTS/governance with the parent and derive the new M0 payload by changing only milestone_contract_sha256.",
+    "Validate current source, historical M0 chain, all other foundation fields and new technical evidence; include the successor evidence path in fingerprint traversal.",
+    "Do not apply this candidate before that consumer exists. This is a technical dispatch remainder, not a new M2 literary prerequisite or a claim that G is fully installed."
+  ]
+}

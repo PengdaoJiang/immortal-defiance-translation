@@ -1,0 +1,87 @@
+[
+  {
+    "id": "C1",
+    "severity": "bounded evidence-metadata correction required",
+    "claim": "report_body_captured=true",
+    "actual_contact": "Recorded selected return fields and post-call hashes; the full return object was not archived, as the producer explicitly states.",
+    "gate_record_keys": [
+      "status",
+      "method",
+      "calls_this_task",
+      "valid",
+      "chinese_research_complete",
+      "snapshot_sha256",
+      "critical_text_sha256",
+      "paragraph_manifest_sha256",
+      "report_body_captured",
+      "observation_note"
+    ],
+    "gate_record_flag": true,
+    "standard_check_flag": true,
+    "producer_recording_limit": "The returned validity fields and post-call hashes were checked and recorded; the full return object was not archived.",
+    "producer_metadata_difference_admission": [
+      "current_m2_gate.reuse_mode: old reused the observed earlier call; this task directly called the standard gate once",
+      "current_m2_gate.report_body_captured: old false, new true; no full return object was archived (see recording_limit)"
+    ],
+    "evidence": [
+      {
+        "path": "build/cli-construction/m3-0078-reproduction-20261007-bk/job-01/reproduce_0078.py",
+        "sha256": "8D65364EC074D6AD7F6A5C115ACE120858AB9E0CD24897A5AD35EB6C7E710AB2",
+        "matches": [
+          {
+            "line_1based": 616,
+            "text": "            \"report_body_captured\": True,"
+          },
+          {
+            "line_1based": 658,
+            "text": "            \"report_body_captured\": gate_record.get(\"report_body_captured\", False),"
+          }
+        ]
+      },
+      {
+        "path": "build/cli-construction/m3-0078-reproduction-20261007-bk/job-01/materialization.md",
+        "sha256": "2B7D1179529116CE79348B4D3C1D8594083DBD1B8E631B8245B9FDA248D4E63A",
+        "matches": [
+          {
+            "line_1based": 15,
+            "text": "- 本次脚本在全部精确差分断言后直接调用一次当前 M2 gate。 gate 观察记录说明原始返回正文未持久化，仅记录实际通过的函数返回字段检查及其后置源文哈希检查；不是 receipt 或接受。当前 M2 snapshot `D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA`、中文 projection `F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C`；当前源文 B571 `B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0`，paragraph manifest `4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD`。"
+          }
+        ]
+      }
+    ],
+    "required_correction": "A new immutable correction record or successor evidence version must say full report not archived for BK, preserve actual observed fields, and explicitly supersede the two true claims. Do not alter the frozen BK input or backfill old gate output using this C run.",
+    "literary_payload_impact": "none"
+  },
+  {
+    "id": "C2",
+    "severity": "documentation path correction required",
+    "claim": "materialization.md identifies materialize_0078.py as the local generator",
+    "claimed_local_path_exists": false,
+    "actual_local_path": "build/cli-construction/m3-0078-reproduction-20261007-bk/job-01/reproduce_0078.py",
+    "actual_local_path_exists": true,
+    "evidence": [
+      {
+        "path": "build/cli-construction/m3-0078-reproduction-20261007-bk/job-01/materialization.md",
+        "sha256": "2B7D1179529116CE79348B4D3C1D8594083DBD1B8E631B8245B9FDA248D4E63A",
+        "matches": [
+          {
+            "line_1based": 25,
+            "text": "- `materialize_0078.py`：本包可复现生成逻辑。V 表仅作为带锁的只读计算输入，不复制整库。"
+          }
+        ]
+      },
+      {
+        "path": "build/cli-construction/m3-0078-reproduction-20261007-bk/job-01/reproduce_0078.py",
+        "sha256": "8D65364EC074D6AD7F6A5C115ACE120858AB9E0CD24897A5AD35EB6C7E710AB2",
+        "matches": [
+          {
+            "line_1based": 756,
+            "text": "- `materialize_0078.py`：本包可复现生成逻辑。V 表仅作为带锁的只读计算输入，不复制整库。"
+          }
+        ]
+      }
+    ],
+    "required_correction": "Identify reproduce_0078.py in the same new correction/successor record; preserve old source history and the currently frozen materialization.md.",
+    "candidate_19_path_fields_impact": "none; independently verified separately"
+  }
+]

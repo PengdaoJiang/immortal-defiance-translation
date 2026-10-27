@@ -1,0 +1,113 @@
+{
+  "record_version": "tp3-v3-independent-check-1",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "codex_thread_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "role": "Assigned independent fact check; exact runtime model is verified by the parent task.",
+  "status": "frozen",
+  "completed_at_utc": "2026-10-02 20:36:51 UTC",
+  "context_disclosure": {
+    "same_checker_context": true,
+    "prior_work": ["B001", "B002", "B003", "B005", "B007", "B009", "B010"],
+    "b011_blind_frozen_before_production_read": true,
+    "b011_root_observation_or_other_checks_read": false,
+    "claims_independent_full_batch_read": false
+  },
+  "scope": {
+    "batch_id": "B011",
+    "first_source": "SU-000321",
+    "last_source": "SU-000352",
+    "sources_in_batch": 32,
+    "expected_paragraphs": 2235,
+    "expected_body_characters": 102286,
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+  },
+  "inputs_sha256": {
+    "production_report": "7D30CDDCA2CC44957FCAB8C0A199FECFCF4D2FFA81B69F0F7B7D37BA480A290C",
+    "production_record": "AAE42A0D8ABF1A5877E45D99D5FC8D2126D30C2D7B86169B5F7451E7FCEB0955",
+    "blind_report": "41FE7A0591283690818C26E830D64DAB521FF1A4961210E184C6D45B65F6B356",
+    "blind_record": "38EA191BE26B53DC777EB5D45454F26881DF4F368C1533693219821FBC095476",
+    "zh_critical_snapshot": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+    "scope_file": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_reader": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "reading_instructions": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "criteria": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "normal_resource_entrypoints": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "execution_adjustment": "D3C6426201247518DD1589174A7F9A7847F127C26CB4643141419C59D9439B6C"
+  },
+  "reading": {
+    "reader": "scripts/research/translation-preparation/source_read.py --window; Python -B",
+    "blind_stage": {
+      "specified_sources": ["SU-000321", "SU-000326", "SU-000336", "SU-000343", "SU-000352"],
+      "unique_sources_fully_read": 5,
+      "window_calls": 6,
+      "duplicate_full_read": "SU-000343",
+      "paragraphs": 346,
+      "body_characters": 16006,
+      "counted_against_phase2_reference_budget": false
+    },
+    "phase2_extra_reference_budget": 24,
+    "phase2_extra_reference_calls_used": 9,
+    "phase2_extra_reference_calls_remaining": 15,
+    "phase2_reads": [
+      {"source": "SU-000350", "first": "SU-000350-P0001", "last": "SU-000350-P0071", "paragraphs": 71, "body_characters": 3189, "complete_window": true, "truncated": false},
+      {"source": "SU-000351", "first": "SU-000351-P0001", "last": "SU-000351-P0074", "paragraphs": 74, "body_characters": 3258, "complete_window": true, "truncated": false},
+      {"source": "SU-000342", "first": "SU-000342-P0001", "last": "SU-000342-P0072", "paragraphs": 72, "body_characters": 3272, "complete_window": true, "truncated": false},
+      {"source": "SU-000345", "first": "SU-000345-P0001", "last": "SU-000345-P0069", "paragraphs": 69, "body_characters": 3177, "complete_window": true, "truncated": false},
+      {"source": "SU-000340", "first": "SU-000340-P0001", "last": "SU-000340-P0075", "paragraphs": 75, "body_characters": 3186, "complete_window": true, "truncated": false},
+      {"source": "SU-000341", "first": "SU-000341-P0001", "last": "SU-000341-P0071", "paragraphs": 71, "body_characters": 3120, "complete_window": true, "truncated": false},
+      {"source": "SU-000344", "first": "SU-000344-P0001", "last": "SU-000344-P0066", "paragraphs": 66, "body_characters": 3209, "complete_window": true, "truncated": false},
+      {"source": "SU-000075", "first": "SU-000075-P0052", "last": "SU-000075-P0052", "paragraphs": 1, "body_characters": 73, "complete_window": true, "truncated": false},
+      {"source": "SU-001600", "first": "SU-001600-P0032", "last": "SU-001600-P0032", "paragraphs": 1, "body_characters": 67, "complete_window": true, "truncated": false}
+    ],
+    "phase2_total_paragraphs": 500,
+    "phase2_total_body_characters": 22551,
+    "truncations_or_recoveries": [],
+    "production_reported_query_limit": {
+      "query": "藤化元",
+      "reported_hits": 295,
+      "reported_display": "truncated",
+      "independently_repeated": false,
+      "treated_as_complete_census": false
+    },
+    "producer_reported_other_query": {
+      "query": "腾化元",
+      "reported_hits": 3,
+      "independently_repeated": false
+    }
+  },
+  "anchor_presence_check": {
+    "method": "Read-only exact paragraph-ID lookups against registry.sqlite3; checked IDs extracted only from this report.",
+    "explicit_ids": 17,
+    "missing": [],
+    "literary_judgment": false
+  },
+  "candidate_dispositions": [
+    {"id": "B011-C01", "disposition": "retain_with_scope_narrowed", "anchors": ["SU-000350-P0048", "SU-000350-P0070", "SU-000351-P0002", "SU-000351-P0006"]},
+    {"id": "B011-C02", "disposition": "retain_as_local_state_and_wang_lin_forecast", "anchors": ["SU-000342-P0020", "SU-000342-P0030", "SU-000342-P0042", "SU-000342-P0045", "SU-000345-P0033", "SU-000345-P0036"]},
+    {"id": "B011-C03", "disposition": "retain_with_location_and_sequence_corrected", "anchors": ["SU-000340-P0020", "SU-000340-P0036", "SU-000341-P0013", "SU-000341-P0039"]},
+    {"id": "B011-C04", "disposition": "retain_unresolved", "anchors": ["SU-000343-P0051", "SU-000343-P0060", "SU-000344-P0003", "SU-000344-P0013"]},
+    {"id": "B011-C05", "disposition": "retain_with_naming_scope_corrected", "anchors": ["SU-000352-P0027", "SU-000352-P0043", "SU-000352-P0067", "SU-000352-P0075"]},
+    {"id": "B011-C06", "disposition": "retain_local_variant_only", "anchors": ["SU-000350-P0058", "SU-000350-P0066", "SU-000075-P0052", "SU-001600-P0032"]}
+  ],
+  "blind_omission_review": {
+    "proposed_unreviewed_candidate": {
+      "id": "B011-C07",
+      "anchors": ["SU-000336-P0001", "SU-000336-P0010", "SU-000350-P0006", "SU-000350-P0018"],
+      "scope": "射神车／驱兽圈的魂兽约束；已见灵石消耗与人物推断、操控限制分层",
+      "status": "minimal proposal only; not reviewed by producer or another checker"
+    },
+    "other_observations": [
+      {"anchors": ["SU-000326-P0021", "SU-000326-P0042", "SU-000326-P0047"], "decision": "keep as local source-text discrepancy; no silent name normalization or patch in this check"},
+      {"anchors": ["SU-000343-P0006", "SU-000343-P0029"], "decision": "local wording identifies the same bell in context; no separate candidate"},
+      {"anchors": ["SU-000321-P0030", "SU-000321-P0074", "SU-000352-P0048", "SU-000352-P0057"], "decision": "ordinary local facts or stated plan/result distinction; not a new cross-source reminder in this batch"}
+    ]
+  },
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b011-check.md",
+    "report_sha256": "AC7E1DC9EB6D41B6DDFBD369164B26A4D161CC0C6D1C9053DE87501476BE7B51",
+    "record_path": "build/translation-preparation/tp3-v3/b011-check.json",
+    "record_sha256": "self-hash omitted"
+  }
+}

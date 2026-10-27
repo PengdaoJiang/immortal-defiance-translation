@@ -1,0 +1,1363 @@
+{
+  "batch_id": "M1-V09-02",
+  "scope_ids": [
+    "SU-001135",
+    "SU-001136",
+    "SU-001137",
+    "SU-001138",
+    "SU-001139",
+    "SU-001140",
+    "SU-001141",
+    "SU-001142",
+    "SU-001143",
+    "SU-001144",
+    "SU-001145",
+    "SU-001146"
+  ],
+  "prior_accepted_chain": [
+    {
+      "receipt_id": "RCP-20261006-1101",
+      "task_id": "01a1109f-db65-7b52-b0f2-79b38596b972",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V09-02",
+      "input_sha256": "6D74EDCA7E1B809881F3CF9EB7186598F9D6693D34D42CE07BF91DA592850E9F",
+      "output_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "output_sha256": "5D3E0EDA9C1F9A2191DA41A4CDA4CE8CE11568592A18E4F2C5965C3F43A95AE3",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-10-06T09:58:34Z",
+      "notes": "本次真实M1生产P；三字局部修订与旧接受责任继承；候选未登记，待真实C/A。"
+    },
+    {
+      "receipt_id": "RCP-20261006-2101",
+      "task_id": "01a110b5-7d60-78e0-b98b-b51109b6b92c",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V09-02",
+      "input_sha256": "5D3E0EDA9C1F9A2191DA41A4CDA4CE8CE11568592A18E4F2C5965C3F43A95AE3",
+      "output_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.counter-review.json",
+      "output_sha256": "51599A23CFDB15910E39D9D92F17A7F26B24A9856742FD0215C38300C1EBE393",
+      "review_of_receipt_id": "RCP-20261006-1101",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-10-06T10:23:29Z",
+      "notes": "真实独立M1反审C；三字局部结论及未变责任继承；未登记，待根A。"
+    },
+    {
+      "receipt_id": "RCP-20261006-3101",
+      "task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V09-02",
+      "input_sha256": "51599A23CFDB15910E39D9D92F17A7F26B24A9856742FD0215C38300C1EBE393",
+      "output_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.adjudication.json",
+      "output_sha256": "A91854A63AD844A201A8441420E8E51072591363236E9F9218668F3B21C42A2E",
+      "review_of_receipt_id": "RCP-20261006-2101",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-10-06T10:28:35Z",
+      "notes": "根读锁P/C裁三字修订及未变责任继承；候选未登记，正式晋升须标准QA。"
+    }
+  ],
+  "prior_batch_subject_sha256": "70B0B642A16E76C39B1A29E03777526843A762B77D51723D510730B261F5E18D",
+  "candidate_batch_subject_sha256": "E8C444EF3FF5F7C9065E3A5A2DFCB09222DA9132E593718595394984A8E7D979",
+  "prior_manifest": {
+    "path": "data/alignment/carryover/m3-thirty-20261011/manifests/M1-V09-02.before.json",
+    "sha256": "6D74EDCA7E1B809881F3CF9EB7186598F9D6693D34D42CE07BF91DA592850E9F"
+  },
+  "candidate_manifest": {
+    "path": "data/alignment/carryover/m3-thirty-20261011/manifests/M1-V09-02.candidate.json",
+    "sha256": "5E89AC346BEC3E0CE420A7E76AA785A3BE1F7CBF0C644BAA4B93E2816B7501F0"
+  },
+  "prior_producer_inheritance_reference": {
+    "mapping_path": "data/alignment/carryover/m3-local-three-20261006/batches/M1-V09-02.json",
+    "mapping_sha256": "910B8A75024C8059491C3A744BEFF09446E97B5FDEA40234669C0967F1FAE9D1",
+    "common_reasoning": {
+      "path": "data/alignment/carryover/m3-local-three-20261006/inheritance.md",
+      "sha256": "B4E46EBB122486367F2AED54494B2C43FE523909437D0EC8A44C1C572EF22B91"
+    },
+    "original_responsibility_unchanged": true,
+    "new_work": "三处中文局部修订及现行182批输入重绑；未变文学判断保原链，不认领旧Read。"
+  },
+  "scope_inheritance": [
+    {
+      "scope_id": "SU-001135",
+      "batch_id": "M1-V09-02",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "2DCCA3B4AD02B4EB5E76561579A6E96BA57DC3F8A04B616A518A17EDFE68A906",
+      "candidate_scope_subject_sha256": "2DCCA3B4AD02B4EB5E76561579A6E96BA57DC3F8A04B616A518A17EDFE68A906",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-001136",
+      "batch_id": "M1-V09-02",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "45AD04E3C0E36ED4B766A49D81E40B9E412736444F2D72B33575F940ADA68B5D",
+      "candidate_scope_subject_sha256": "45AD04E3C0E36ED4B766A49D81E40B9E412736444F2D72B33575F940ADA68B5D",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-001137",
+      "batch_id": "M1-V09-02",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "469444AAEECC08DC999C63AF41F2F1B13D721D92351BE3A7FC0D51A564D475BD",
+      "candidate_scope_subject_sha256": "469444AAEECC08DC999C63AF41F2F1B13D721D92351BE3A7FC0D51A564D475BD",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-001138",
+      "batch_id": "M1-V09-02",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "82D2300E6D22C7E525EC61587C91612A78B308449B167183F07161E05B295424",
+      "candidate_scope_subject_sha256": "82D2300E6D22C7E525EC61587C91612A78B308449B167183F07161E05B295424",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-001139",
+      "batch_id": "M1-V09-02",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "3F1366900DE5D52DDA30047215036F3581AF7929839010040614744067D34321",
+      "candidate_scope_subject_sha256": "3F1366900DE5D52DDA30047215036F3581AF7929839010040614744067D34321",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-001140",
+      "batch_id": "M1-V09-02",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "953D5E02DFB2BCD3538DD3EC07473424D9975ED1C669720328B8E53D57364507",
+      "candidate_scope_subject_sha256": "953D5E02DFB2BCD3538DD3EC07473424D9975ED1C669720328B8E53D57364507",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-001141",
+      "batch_id": "M1-V09-02",
+      "mode": "仅邻接manifest变化，文学载荷未变",
+      "before_scope_subject_sha256": "A6754291F4438ECF2AACCFD2B10DE8EDB5FA39F50B46934E8F5F74D6F93F2DCB",
+      "candidate_scope_subject_sha256": "A6754291F4438ECF2AACCFD2B10DE8EDB5FA39F50B46934E8F5F74D6F93F2DCB",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-001142",
+      "batch_id": "M1-V09-02",
+      "mode": "已裁源修实变，余项继承",
+      "before_scope_subject_sha256": "E0F04CDD32D3534C60B5BD2EAEBB024BB56A4D67A83E11CC02AC6D06EFB15333",
+      "candidate_scope_subject_sha256": "8C820751374CE87C35E0C196C5F62828E603B97374D08EDCED9C172EBC14575E",
+      "changed_payload_fields": [
+        "issue_ids",
+        "notes",
+        "source_critical_sha256"
+      ],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": [
+        "PATCH-M3-PERSONS-ZH-20261007-BT-10"
+      ]
+    },
+    {
+      "scope_id": "SU-001143",
+      "batch_id": "M1-V09-02",
+      "mode": "仅邻接manifest变化，文学载荷未变",
+      "before_scope_subject_sha256": "7BF86ADE34BB4A90586E978328FD0B04A56553A88FD11C44FFBD4C396DC271FC",
+      "candidate_scope_subject_sha256": "7BF86ADE34BB4A90586E978328FD0B04A56553A88FD11C44FFBD4C396DC271FC",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-001144",
+      "batch_id": "M1-V09-02",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "BC7D09BA8D3DB9BA658072811D3880E22A584F9E812D2732DFC1502719B9EF82",
+      "candidate_scope_subject_sha256": "BC7D09BA8D3DB9BA658072811D3880E22A584F9E812D2732DFC1502719B9EF82",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-001145",
+      "batch_id": "M1-V09-02",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "93D8A84324A3F94E22941B8B00EDB64F9D8B1A81F21C21997480980B0C0658C7",
+      "candidate_scope_subject_sha256": "93D8A84324A3F94E22941B8B00EDB64F9D8B1A81F21C21997480980B0C0658C7",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    },
+    {
+      "scope_id": "SU-001146",
+      "batch_id": "M1-V09-02",
+      "mode": "文学载荷未变，仅全局锁重绑",
+      "before_scope_subject_sha256": "681EC53082DE7F8FE0BF2D0280C15243C8B4482C52C564EEE4E307E6716F545F",
+      "candidate_scope_subject_sha256": "681EC53082DE7F8FE0BF2D0280C15243C8B4482C52C564EEE4E307E6716F545F",
+      "changed_payload_fields": [],
+      "inherited_producer_receipt_id": "RCP-20261006-1101",
+      "inherited_review_receipt_id": "RCP-20261006-2101",
+      "inherited_adjudication_receipt_id": "RCP-20261006-3101",
+      "inherited_dossier_path": "data/alignment/batches/M1-V09-02.m3-local-three-20261006.production.json",
+      "sourcepatch_ids_added": []
+    }
+  ],
+  "scope_inputs_delta": [
+    {
+      "batch_id": "M1-V09-02",
+      "scope_id": "SU-001141",
+      "changed_fields": [
+        "following_scope"
+      ],
+      "before": {
+        "following_scope": {
+          "scope_id": "SU-001142",
+          "source_critical_sha256": "BF7B4A7D30D8DE07659DCE539F6A95AC51B954E5C4B0DAEAE7D58FC8E9134032"
+        }
+      },
+      "after": {
+        "following_scope": {
+          "scope_id": "SU-001142",
+          "source_critical_sha256": "FEDBEC975FAEBF3240794E84FF4BCE2E2109673C898B10C93FB22C2479ACD9AC"
+        }
+      }
+    },
+    {
+      "batch_id": "M1-V09-02",
+      "scope_id": "SU-001142",
+      "changed_fields": [
+        "paragraphs",
+        "patch_ids",
+        "source_critical_sha256"
+      ],
+      "before": {
+        "paragraphs": [
+          {
+            "paragraph_id": "SU-001142-P0001",
+            "source_line": 71156,
+            "diplomatic_sha256": "40F9F24C93A8EC1D7AB1A38DF6AC233C76B6D4FCCE839FCF7802666B7DD170A9",
+            "critical_sha256": "40F9F24C93A8EC1D7AB1A38DF6AC233C76B6D4FCCE839FCF7802666B7DD170A9",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0002",
+            "source_line": 71157,
+            "diplomatic_sha256": "1C3F4B9F8E036A117086702EA9C932244349A24D47A4CDA6CD6DB4A6515799A6",
+            "critical_sha256": "1C3F4B9F8E036A117086702EA9C932244349A24D47A4CDA6CD6DB4A6515799A6",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0003",
+            "source_line": 71158,
+            "diplomatic_sha256": "938E900B16C8E481042D29A85083CF64BC39D967306F48F61EB40AE5C0A5E1F9",
+            "critical_sha256": "938E900B16C8E481042D29A85083CF64BC39D967306F48F61EB40AE5C0A5E1F9",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0004",
+            "source_line": 71159,
+            "diplomatic_sha256": "735F48603ADD1536A9AA22C934D4070F2ABAF3DD77F8B34399F8A6254F8E6574",
+            "critical_sha256": "735F48603ADD1536A9AA22C934D4070F2ABAF3DD77F8B34399F8A6254F8E6574",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0005",
+            "source_line": 71160,
+            "diplomatic_sha256": "9E91BEAE0AE702D093A36AACC71BC66CD5C0C5E6F6BB2B42F11050B7D1BD2651",
+            "critical_sha256": "9E91BEAE0AE702D093A36AACC71BC66CD5C0C5E6F6BB2B42F11050B7D1BD2651",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0006",
+            "source_line": 71161,
+            "diplomatic_sha256": "9BFDF9C30E3CA2E8852C6A1AC2FC691BFBD4F054737659D6B3B5F138473B4329",
+            "critical_sha256": "9BFDF9C30E3CA2E8852C6A1AC2FC691BFBD4F054737659D6B3B5F138473B4329",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0007",
+            "source_line": 71162,
+            "diplomatic_sha256": "86F6E88D53CC1227BD77751F2D3BD05059E5897007D2ED93FDE6F6A930F02B33",
+            "critical_sha256": "86F6E88D53CC1227BD77751F2D3BD05059E5897007D2ED93FDE6F6A930F02B33",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0008",
+            "source_line": 71163,
+            "diplomatic_sha256": "548A1471CA8274170065BEC094BC8A508A21DD5930D25814AF4031C1EF92F2B1",
+            "critical_sha256": "548A1471CA8274170065BEC094BC8A508A21DD5930D25814AF4031C1EF92F2B1",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0009",
+            "source_line": 71164,
+            "diplomatic_sha256": "A57BF023248A227D053FBF1270692E3BD24FF3C2675FE09CDC964032E18A80B2",
+            "critical_sha256": "A57BF023248A227D053FBF1270692E3BD24FF3C2675FE09CDC964032E18A80B2",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0010",
+            "source_line": 71165,
+            "diplomatic_sha256": "D6A8E11D55BDD0F7506BF8FABA63B72361DC091A45143DADFC16BDD5C0147D2F",
+            "critical_sha256": "D6A8E11D55BDD0F7506BF8FABA63B72361DC091A45143DADFC16BDD5C0147D2F",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0011",
+            "source_line": 71166,
+            "diplomatic_sha256": "DE13E9C83FF9EB997733D9567EC74326331EFE8D997DF5BF6EA7F1725E431AC4",
+            "critical_sha256": "DE13E9C83FF9EB997733D9567EC74326331EFE8D997DF5BF6EA7F1725E431AC4",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0012",
+            "source_line": 71167,
+            "diplomatic_sha256": "984A76AD436158B7D94E1A255B03639172D9CDCED432E4FC6E4144EB306A34E6",
+            "critical_sha256": "984A76AD436158B7D94E1A255B03639172D9CDCED432E4FC6E4144EB306A34E6",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0013",
+            "source_line": 71168,
+            "diplomatic_sha256": "95E89CB060044AF7A52E63BDF47F9BECC230AF96A4C40D4BCACE63293DF2D638",
+            "critical_sha256": "95E89CB060044AF7A52E63BDF47F9BECC230AF96A4C40D4BCACE63293DF2D638",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0014",
+            "source_line": 71169,
+            "diplomatic_sha256": "A2201E9762328990E67DFC8C4465954171A1B9C21A3765FAA98FACD087565D8F",
+            "critical_sha256": "A2201E9762328990E67DFC8C4465954171A1B9C21A3765FAA98FACD087565D8F",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0015",
+            "source_line": 71170,
+            "diplomatic_sha256": "FEC0A846D306D4DF0B6535293FD518331D35172C4605D4B93A0F9B582E0BADAB",
+            "critical_sha256": "FEC0A846D306D4DF0B6535293FD518331D35172C4605D4B93A0F9B582E0BADAB",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0016",
+            "source_line": 71171,
+            "diplomatic_sha256": "394857BC8CF3326E553BB7FA2016D2C3AF345E9DCA87401F1106BEE84B82CAF4",
+            "critical_sha256": "394857BC8CF3326E553BB7FA2016D2C3AF345E9DCA87401F1106BEE84B82CAF4",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0017",
+            "source_line": 71172,
+            "diplomatic_sha256": "752285D6F9E79C72C0D7AFFBF0225398DBA2C42B04675C45907F312FC6FF5B8C",
+            "critical_sha256": "752285D6F9E79C72C0D7AFFBF0225398DBA2C42B04675C45907F312FC6FF5B8C",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0018",
+            "source_line": 71173,
+            "diplomatic_sha256": "42E09FBD13415095C458C18E82B30B43CC9E1A1FE191F288252F0D90DD140905",
+            "critical_sha256": "42E09FBD13415095C458C18E82B30B43CC9E1A1FE191F288252F0D90DD140905",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0019",
+            "source_line": 71174,
+            "diplomatic_sha256": "6FC238317CB8233729697B88C0CFF40F86BF48C7D3D623E2F5DC9C2624ED8C59",
+            "critical_sha256": "6FC238317CB8233729697B88C0CFF40F86BF48C7D3D623E2F5DC9C2624ED8C59",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0020",
+            "source_line": 71175,
+            "diplomatic_sha256": "9712BB6E5EAF8EBFBD7EBFA084D898409BA59168D43E802DFD87522F1763FA8B",
+            "critical_sha256": "9712BB6E5EAF8EBFBD7EBFA084D898409BA59168D43E802DFD87522F1763FA8B",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0021",
+            "source_line": 71176,
+            "diplomatic_sha256": "7576AA1F3F00F3354D6154F87E6345FAA62EB497814D4203D5876B273DDD9B40",
+            "critical_sha256": "7576AA1F3F00F3354D6154F87E6345FAA62EB497814D4203D5876B273DDD9B40",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0022",
+            "source_line": 71177,
+            "diplomatic_sha256": "8DEF6073E7D37221F2C3EFDA67FC4AF663C12FE45CC2176283A6FF9A22D101C4",
+            "critical_sha256": "8DEF6073E7D37221F2C3EFDA67FC4AF663C12FE45CC2176283A6FF9A22D101C4",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0023",
+            "source_line": 71178,
+            "diplomatic_sha256": "87DDCEE42D776831B86A45C90674E5697EED35790A890EA343E4B031A4615DAB",
+            "critical_sha256": "87DDCEE42D776831B86A45C90674E5697EED35790A890EA343E4B031A4615DAB",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0024",
+            "source_line": 71179,
+            "diplomatic_sha256": "66D6B1A92CB15EE7BDCF88105FE35FEBD74509342CA0AD853AF1532C7D60CE81",
+            "critical_sha256": "66D6B1A92CB15EE7BDCF88105FE35FEBD74509342CA0AD853AF1532C7D60CE81",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0025",
+            "source_line": 71180,
+            "diplomatic_sha256": "869A1F6D5D694DA610A3B5694C17755B427EB589E27C9BC6A0B9C6CA4778FE44",
+            "critical_sha256": "869A1F6D5D694DA610A3B5694C17755B427EB589E27C9BC6A0B9C6CA4778FE44",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0026",
+            "source_line": 71181,
+            "diplomatic_sha256": "27F58EDDB440E289D672DC9EFD6D5661B3085DD92E0BB2EDB9E756DB2505E483",
+            "critical_sha256": "27F58EDDB440E289D672DC9EFD6D5661B3085DD92E0BB2EDB9E756DB2505E483",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0027",
+            "source_line": 71182,
+            "diplomatic_sha256": "54535AD9E34AA58AAC2152916716EFD445A2E1526AD793B0B9D876969582FADD",
+            "critical_sha256": "54535AD9E34AA58AAC2152916716EFD445A2E1526AD793B0B9D876969582FADD",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0028",
+            "source_line": 71183,
+            "diplomatic_sha256": "AD086E21A323CAAFF9D003316F44FC3E678B958120C6BF05DBA0F775CC36DCDF",
+            "critical_sha256": "AD086E21A323CAAFF9D003316F44FC3E678B958120C6BF05DBA0F775CC36DCDF",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0029",
+            "source_line": 71184,
+            "diplomatic_sha256": "3EC14CE84377EDCE88D593D988A905361355357F79A67590D9D5E85A1E9F06EB",
+            "critical_sha256": "3EC14CE84377EDCE88D593D988A905361355357F79A67590D9D5E85A1E9F06EB",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0030",
+            "source_line": 71185,
+            "diplomatic_sha256": "FB812ED7F5B893831263A61AF7F46C9024930CECD3099AF38B715D1B32890E77",
+            "critical_sha256": "FB812ED7F5B893831263A61AF7F46C9024930CECD3099AF38B715D1B32890E77",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0031",
+            "source_line": 71186,
+            "diplomatic_sha256": "F6BDF0732E2B8F21230BFCC5B857ECE914FCB20BDF5930C1042263D98DDFE221",
+            "critical_sha256": "F6BDF0732E2B8F21230BFCC5B857ECE914FCB20BDF5930C1042263D98DDFE221",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0032",
+            "source_line": 71187,
+            "diplomatic_sha256": "7CE3F467623DADC4A47538126C55465FD9BA6460945D09EA8643D358D9607BFE",
+            "critical_sha256": "7CE3F467623DADC4A47538126C55465FD9BA6460945D09EA8643D358D9607BFE",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0033",
+            "source_line": 71188,
+            "diplomatic_sha256": "1E340856CABC463FB7A5E229E4A14F080FC95DCA345430AB39A0BBC34E484F40",
+            "critical_sha256": "1E340856CABC463FB7A5E229E4A14F080FC95DCA345430AB39A0BBC34E484F40",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0034",
+            "source_line": 71189,
+            "diplomatic_sha256": "E0A170542450883E1601CEA9172AB25F14D7BA4E10CF55D0C18AADDFDE0EEB58",
+            "critical_sha256": "E0A170542450883E1601CEA9172AB25F14D7BA4E10CF55D0C18AADDFDE0EEB58",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0035",
+            "source_line": 71190,
+            "diplomatic_sha256": "8A548A8EF2921A34831FDEF83D982874B484FB546C3154C9425F68C0669E89B3",
+            "critical_sha256": "8A548A8EF2921A34831FDEF83D982874B484FB546C3154C9425F68C0669E89B3",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0036",
+            "source_line": 71191,
+            "diplomatic_sha256": "7B160336F3A97541C91487E133DEABA2BE1BF22B4655D0D187336C1D1627F2C0",
+            "critical_sha256": "7B160336F3A97541C91487E133DEABA2BE1BF22B4655D0D187336C1D1627F2C0",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0037",
+            "source_line": 71192,
+            "diplomatic_sha256": "B698BCB51A897AC2E7C74C43AEE9A6B14B97E6E720E487FE68D1EBE45F588EC8",
+            "critical_sha256": "B698BCB51A897AC2E7C74C43AEE9A6B14B97E6E720E487FE68D1EBE45F588EC8",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0038",
+            "source_line": 71193,
+            "diplomatic_sha256": "C96D12864D50DD6B1A4B4C0725947A676C72B8473DB606508D67E7FB864AEA26",
+            "critical_sha256": "C96D12864D50DD6B1A4B4C0725947A676C72B8473DB606508D67E7FB864AEA26",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0039",
+            "source_line": 71194,
+            "diplomatic_sha256": "31AF9BA0A1B85A00679C80DBFEA86A429148D89BB3D3A7F5DE90E8D36CAF062D",
+            "critical_sha256": "31AF9BA0A1B85A00679C80DBFEA86A429148D89BB3D3A7F5DE90E8D36CAF062D",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0040",
+            "source_line": 71195,
+            "diplomatic_sha256": "E22071FA9A0A9D8ED8888A5DFE6C76B6B8EAD710D58AA83A633D9020B90019AC",
+            "critical_sha256": "E22071FA9A0A9D8ED8888A5DFE6C76B6B8EAD710D58AA83A633D9020B90019AC",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0041",
+            "source_line": 71196,
+            "diplomatic_sha256": "7AFA9705D96911F32D7B35D2AC46351E4A95F94FEA51B0ED070BE6E918396FD7",
+            "critical_sha256": "7AFA9705D96911F32D7B35D2AC46351E4A95F94FEA51B0ED070BE6E918396FD7",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0042",
+            "source_line": 71197,
+            "diplomatic_sha256": "AAB27E3183577D8A416F16115B068A9235A3651F0E6A246E7A18C465CB4F24AA",
+            "critical_sha256": "AAB27E3183577D8A416F16115B068A9235A3651F0E6A246E7A18C465CB4F24AA",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0043",
+            "source_line": 71198,
+            "diplomatic_sha256": "3873110A19370CC412D650BFBFD1751DB4C46D864C68CB85EF2CB27C26CDB937",
+            "critical_sha256": "3873110A19370CC412D650BFBFD1751DB4C46D864C68CB85EF2CB27C26CDB937",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0044",
+            "source_line": 71199,
+            "diplomatic_sha256": "A950397AFD2283673DA69F13E46B04CC46341265954D8B11CC2CFE20339B79A9",
+            "critical_sha256": "A950397AFD2283673DA69F13E46B04CC46341265954D8B11CC2CFE20339B79A9",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0045",
+            "source_line": 71200,
+            "diplomatic_sha256": "B573FFF14BC78DEA25F79AF3A541BEFF60FE9528FAF7A295FD15BB2ECFFEDD98",
+            "critical_sha256": "B573FFF14BC78DEA25F79AF3A541BEFF60FE9528FAF7A295FD15BB2ECFFEDD98",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0046",
+            "source_line": 71201,
+            "diplomatic_sha256": "FB7E9188EE5DAC781C91B8E1D2B9EB0F8449E2781F2934FF21FCB0A02A30C7E3",
+            "critical_sha256": "FB7E9188EE5DAC781C91B8E1D2B9EB0F8449E2781F2934FF21FCB0A02A30C7E3",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0047",
+            "source_line": 71202,
+            "diplomatic_sha256": "DF6DCB7DF857D39AF9E3A4A0E50313F0A9A9B6C395360F963C69B50E7E0B7AEC",
+            "critical_sha256": "DF6DCB7DF857D39AF9E3A4A0E50313F0A9A9B6C395360F963C69B50E7E0B7AEC",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0048",
+            "source_line": 71203,
+            "diplomatic_sha256": "99408793B97E2E176121743CDEA4E092BFC50A7E318C330EDBF64A879E22EB27",
+            "critical_sha256": "99408793B97E2E176121743CDEA4E092BFC50A7E318C330EDBF64A879E22EB27",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0049",
+            "source_line": 71204,
+            "diplomatic_sha256": "9D1B7A59B4AE915F2332BF45D464D9A9A72D75A1E8B6916478BB557B0E9CA4EB",
+            "critical_sha256": "9D1B7A59B4AE915F2332BF45D464D9A9A72D75A1E8B6916478BB557B0E9CA4EB",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0050",
+            "source_line": 71205,
+            "diplomatic_sha256": "B2AA56912605BECAA53B4F94CE544CC83EB0C2BE9CF04534C310C05F28562F7C",
+            "critical_sha256": "B2AA56912605BECAA53B4F94CE544CC83EB0C2BE9CF04534C310C05F28562F7C",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0051",
+            "source_line": 71206,
+            "diplomatic_sha256": "89E7680B014961C47A3709493D69160F6F25E4BEF9C55ADD8DA8FABB61240DD1",
+            "critical_sha256": "89E7680B014961C47A3709493D69160F6F25E4BEF9C55ADD8DA8FABB61240DD1",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0052",
+            "source_line": 71207,
+            "diplomatic_sha256": "41B636D4A3703B096CACA1A5C44094AA0F9AF51C6FCB78E92B950D67EC828D34",
+            "critical_sha256": "41B636D4A3703B096CACA1A5C44094AA0F9AF51C6FCB78E92B950D67EC828D34",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0053",
+            "source_line": 71208,
+            "diplomatic_sha256": "7CB9032F0B4DAB784FA3C960FCCA799C2099CC280E22D732A9A5EC7B2779C0CE",
+            "critical_sha256": "7CB9032F0B4DAB784FA3C960FCCA799C2099CC280E22D732A9A5EC7B2779C0CE",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0054",
+            "source_line": 71209,
+            "diplomatic_sha256": "8DC3B45DBE3BF54B953499317946250842CE9FF43B893CDE64AC2BD3A3253BDF",
+            "critical_sha256": "8DC3B45DBE3BF54B953499317946250842CE9FF43B893CDE64AC2BD3A3253BDF",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0055",
+            "source_line": 71210,
+            "diplomatic_sha256": "7B5198CC24D3BC434D543CC6C01BC814C856BB310141D0C0CC244EBEF8C437E3",
+            "critical_sha256": "7B5198CC24D3BC434D543CC6C01BC814C856BB310141D0C0CC244EBEF8C437E3",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0056",
+            "source_line": 71211,
+            "diplomatic_sha256": "813D38F3E852EB234CBB068F4113958B645F65F32B64F30678F42AB22B4F0A30",
+            "critical_sha256": "813D38F3E852EB234CBB068F4113958B645F65F32B64F30678F42AB22B4F0A30",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0057",
+            "source_line": 71212,
+            "diplomatic_sha256": "973B757075BFDB2CA989F2B42218F6FE4889EF4DF62B068AAC88DF4C4E5C5E03",
+            "critical_sha256": "973B757075BFDB2CA989F2B42218F6FE4889EF4DF62B068AAC88DF4C4E5C5E03",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0058",
+            "source_line": 71213,
+            "diplomatic_sha256": "51D1349BF637A77BAE7901DC0B498E1FD04172E37470FAA7617A39C12E5EBE6C",
+            "critical_sha256": "51D1349BF637A77BAE7901DC0B498E1FD04172E37470FAA7617A39C12E5EBE6C",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0059",
+            "source_line": 71214,
+            "diplomatic_sha256": "6F68B0BD699EE6C0D31A426005C3A5FA2316DBFD0A4DA00775B22275BDE1032A",
+            "critical_sha256": "6F68B0BD699EE6C0D31A426005C3A5FA2316DBFD0A4DA00775B22275BDE1032A",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0060",
+            "source_line": 71215,
+            "diplomatic_sha256": "10622169F0E217345F9D19D45777BCC58C69881E46DEBC5554A5D725D46B5CA6",
+            "critical_sha256": "10622169F0E217345F9D19D45777BCC58C69881E46DEBC5554A5D725D46B5CA6",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0061",
+            "source_line": 71216,
+            "diplomatic_sha256": "BA80BE5205390298F285751698ACF844F07CFC914F2E3E5875DAC8A89501D4A8",
+            "critical_sha256": "BA80BE5205390298F285751698ACF844F07CFC914F2E3E5875DAC8A89501D4A8",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0062",
+            "source_line": 71217,
+            "diplomatic_sha256": "1F8B7D02212A426836B75FC68BA84FB77E4356A02749CCE9226320DDA9152413",
+            "critical_sha256": "1F8B7D02212A426836B75FC68BA84FB77E4356A02749CCE9226320DDA9152413",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0063",
+            "source_line": 71218,
+            "diplomatic_sha256": "BAEE5819439CB503F736983F821933A5E3CD288637268F41D7A567D59DB5075E",
+            "critical_sha256": "BAEE5819439CB503F736983F821933A5E3CD288637268F41D7A567D59DB5075E",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0064",
+            "source_line": 71219,
+            "diplomatic_sha256": "1125C6D5CEB246451BD9A8ECA300EC184B0407489B63F0E1929F82EDAC011B10",
+            "critical_sha256": "1125C6D5CEB246451BD9A8ECA300EC184B0407489B63F0E1929F82EDAC011B10",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0065",
+            "source_line": 71220,
+            "diplomatic_sha256": "5D80E789B066003BB5C37BB49A5577982FB3110162291527701854BE822A8DAD",
+            "critical_sha256": "5D80E789B066003BB5C37BB49A5577982FB3110162291527701854BE822A8DAD",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0066",
+            "source_line": 71221,
+            "diplomatic_sha256": "54D464FFDDD5F4AEA07D7B2FF5025E39BDD19C54ED0A646D77E81B294C411019",
+            "critical_sha256": "54D464FFDDD5F4AEA07D7B2FF5025E39BDD19C54ED0A646D77E81B294C411019",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0067",
+            "source_line": 71222,
+            "diplomatic_sha256": "915AC37C6E324F239B9BF7BE06FFEFD6EED26F2384C0B5024C22B90A7E2DB131",
+            "critical_sha256": "915AC37C6E324F239B9BF7BE06FFEFD6EED26F2384C0B5024C22B90A7E2DB131",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0068",
+            "source_line": 71223,
+            "diplomatic_sha256": "B8693F8C78D44DBDD051447079DE5FC64073533D015997EFAE9970BC24701E41",
+            "critical_sha256": "B8693F8C78D44DBDD051447079DE5FC64073533D015997EFAE9970BC24701E41",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0069",
+            "source_line": 71224,
+            "diplomatic_sha256": "E6B06832DDEE243B7E3CB94B947B1DF2E65F02A0C885E0681E3F225F4AF4C663",
+            "critical_sha256": "E6B06832DDEE243B7E3CB94B947B1DF2E65F02A0C885E0681E3F225F4AF4C663",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0070",
+            "source_line": 71225,
+            "diplomatic_sha256": "D5CD45283A69B2AAED54CB05F0C1E588C312C3ABAC512DFD1E73090959C90EBB",
+            "critical_sha256": "D5CD45283A69B2AAED54CB05F0C1E588C312C3ABAC512DFD1E73090959C90EBB",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0071",
+            "source_line": 71226,
+            "diplomatic_sha256": "639E010BAD02DD74B6E37722B8D79CCB6F5C07B95C1FEFB69597369F19FA1AED",
+            "critical_sha256": "639E010BAD02DD74B6E37722B8D79CCB6F5C07B95C1FEFB69597369F19FA1AED",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0072",
+            "source_line": 71227,
+            "diplomatic_sha256": "AE99910733A4B79ACA0D5EAEBE644DB0E78BD8DEF266EF0B341AEB55FD58FA56",
+            "critical_sha256": "AE99910733A4B79ACA0D5EAEBE644DB0E78BD8DEF266EF0B341AEB55FD58FA56",
+            "patch_ids": []
+          }
+        ],
+        "patch_ids": [],
+        "source_critical_sha256": "BF7B4A7D30D8DE07659DCE539F6A95AC51B954E5C4B0DAEAE7D58FC8E9134032"
+      },
+      "after": {
+        "paragraphs": [
+          {
+            "paragraph_id": "SU-001142-P0001",
+            "source_line": 71156,
+            "diplomatic_sha256": "40F9F24C93A8EC1D7AB1A38DF6AC233C76B6D4FCCE839FCF7802666B7DD170A9",
+            "critical_sha256": "40F9F24C93A8EC1D7AB1A38DF6AC233C76B6D4FCCE839FCF7802666B7DD170A9",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0002",
+            "source_line": 71157,
+            "diplomatic_sha256": "1C3F4B9F8E036A117086702EA9C932244349A24D47A4CDA6CD6DB4A6515799A6",
+            "critical_sha256": "1C3F4B9F8E036A117086702EA9C932244349A24D47A4CDA6CD6DB4A6515799A6",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0003",
+            "source_line": 71158,
+            "diplomatic_sha256": "938E900B16C8E481042D29A85083CF64BC39D967306F48F61EB40AE5C0A5E1F9",
+            "critical_sha256": "938E900B16C8E481042D29A85083CF64BC39D967306F48F61EB40AE5C0A5E1F9",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0004",
+            "source_line": 71159,
+            "diplomatic_sha256": "735F48603ADD1536A9AA22C934D4070F2ABAF3DD77F8B34399F8A6254F8E6574",
+            "critical_sha256": "735F48603ADD1536A9AA22C934D4070F2ABAF3DD77F8B34399F8A6254F8E6574",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0005",
+            "source_line": 71160,
+            "diplomatic_sha256": "9E91BEAE0AE702D093A36AACC71BC66CD5C0C5E6F6BB2B42F11050B7D1BD2651",
+            "critical_sha256": "9E91BEAE0AE702D093A36AACC71BC66CD5C0C5E6F6BB2B42F11050B7D1BD2651",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0006",
+            "source_line": 71161,
+            "diplomatic_sha256": "9BFDF9C30E3CA2E8852C6A1AC2FC691BFBD4F054737659D6B3B5F138473B4329",
+            "critical_sha256": "9BFDF9C30E3CA2E8852C6A1AC2FC691BFBD4F054737659D6B3B5F138473B4329",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0007",
+            "source_line": 71162,
+            "diplomatic_sha256": "86F6E88D53CC1227BD77751F2D3BD05059E5897007D2ED93FDE6F6A930F02B33",
+            "critical_sha256": "86F6E88D53CC1227BD77751F2D3BD05059E5897007D2ED93FDE6F6A930F02B33",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0008",
+            "source_line": 71163,
+            "diplomatic_sha256": "548A1471CA8274170065BEC094BC8A508A21DD5930D25814AF4031C1EF92F2B1",
+            "critical_sha256": "548A1471CA8274170065BEC094BC8A508A21DD5930D25814AF4031C1EF92F2B1",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0009",
+            "source_line": 71164,
+            "diplomatic_sha256": "A57BF023248A227D053FBF1270692E3BD24FF3C2675FE09CDC964032E18A80B2",
+            "critical_sha256": "A57BF023248A227D053FBF1270692E3BD24FF3C2675FE09CDC964032E18A80B2",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0010",
+            "source_line": 71165,
+            "diplomatic_sha256": "D6A8E11D55BDD0F7506BF8FABA63B72361DC091A45143DADFC16BDD5C0147D2F",
+            "critical_sha256": "D6A8E11D55BDD0F7506BF8FABA63B72361DC091A45143DADFC16BDD5C0147D2F",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0011",
+            "source_line": 71166,
+            "diplomatic_sha256": "DE13E9C83FF9EB997733D9567EC74326331EFE8D997DF5BF6EA7F1725E431AC4",
+            "critical_sha256": "DE13E9C83FF9EB997733D9567EC74326331EFE8D997DF5BF6EA7F1725E431AC4",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0012",
+            "source_line": 71167,
+            "diplomatic_sha256": "984A76AD436158B7D94E1A255B03639172D9CDCED432E4FC6E4144EB306A34E6",
+            "critical_sha256": "984A76AD436158B7D94E1A255B03639172D9CDCED432E4FC6E4144EB306A34E6",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0013",
+            "source_line": 71168,
+            "diplomatic_sha256": "95E89CB060044AF7A52E63BDF47F9BECC230AF96A4C40D4BCACE63293DF2D638",
+            "critical_sha256": "95E89CB060044AF7A52E63BDF47F9BECC230AF96A4C40D4BCACE63293DF2D638",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0014",
+            "source_line": 71169,
+            "diplomatic_sha256": "A2201E9762328990E67DFC8C4465954171A1B9C21A3765FAA98FACD087565D8F",
+            "critical_sha256": "A2201E9762328990E67DFC8C4465954171A1B9C21A3765FAA98FACD087565D8F",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0015",
+            "source_line": 71170,
+            "diplomatic_sha256": "FEC0A846D306D4DF0B6535293FD518331D35172C4605D4B93A0F9B582E0BADAB",
+            "critical_sha256": "FEC0A846D306D4DF0B6535293FD518331D35172C4605D4B93A0F9B582E0BADAB",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0016",
+            "source_line": 71171,
+            "diplomatic_sha256": "394857BC8CF3326E553BB7FA2016D2C3AF345E9DCA87401F1106BEE84B82CAF4",
+            "critical_sha256": "394857BC8CF3326E553BB7FA2016D2C3AF345E9DCA87401F1106BEE84B82CAF4",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0017",
+            "source_line": 71172,
+            "diplomatic_sha256": "752285D6F9E79C72C0D7AFFBF0225398DBA2C42B04675C45907F312FC6FF5B8C",
+            "critical_sha256": "752285D6F9E79C72C0D7AFFBF0225398DBA2C42B04675C45907F312FC6FF5B8C",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0018",
+            "source_line": 71173,
+            "diplomatic_sha256": "42E09FBD13415095C458C18E82B30B43CC9E1A1FE191F288252F0D90DD140905",
+            "critical_sha256": "42E09FBD13415095C458C18E82B30B43CC9E1A1FE191F288252F0D90DD140905",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0019",
+            "source_line": 71174,
+            "diplomatic_sha256": "6FC238317CB8233729697B88C0CFF40F86BF48C7D3D623E2F5DC9C2624ED8C59",
+            "critical_sha256": "6FC238317CB8233729697B88C0CFF40F86BF48C7D3D623E2F5DC9C2624ED8C59",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0020",
+            "source_line": 71175,
+            "diplomatic_sha256": "9712BB6E5EAF8EBFBD7EBFA084D898409BA59168D43E802DFD87522F1763FA8B",
+            "critical_sha256": "9712BB6E5EAF8EBFBD7EBFA084D898409BA59168D43E802DFD87522F1763FA8B",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0021",
+            "source_line": 71176,
+            "diplomatic_sha256": "7576AA1F3F00F3354D6154F87E6345FAA62EB497814D4203D5876B273DDD9B40",
+            "critical_sha256": "7576AA1F3F00F3354D6154F87E6345FAA62EB497814D4203D5876B273DDD9B40",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0022",
+            "source_line": 71177,
+            "diplomatic_sha256": "8DEF6073E7D37221F2C3EFDA67FC4AF663C12FE45CC2176283A6FF9A22D101C4",
+            "critical_sha256": "8DEF6073E7D37221F2C3EFDA67FC4AF663C12FE45CC2176283A6FF9A22D101C4",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0023",
+            "source_line": 71178,
+            "diplomatic_sha256": "87DDCEE42D776831B86A45C90674E5697EED35790A890EA343E4B031A4615DAB",
+            "critical_sha256": "93F9898C6B6937C7139F91784C2BCD64900607651272EEF7729B8C136AE8EB61",
+            "patch_ids": [
+              "PATCH-M3-PERSONS-ZH-20261007-BT-10"
+            ]
+          },
+          {
+            "paragraph_id": "SU-001142-P0024",
+            "source_line": 71179,
+            "diplomatic_sha256": "66D6B1A92CB15EE7BDCF88105FE35FEBD74509342CA0AD853AF1532C7D60CE81",
+            "critical_sha256": "66D6B1A92CB15EE7BDCF88105FE35FEBD74509342CA0AD853AF1532C7D60CE81",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0025",
+            "source_line": 71180,
+            "diplomatic_sha256": "869A1F6D5D694DA610A3B5694C17755B427EB589E27C9BC6A0B9C6CA4778FE44",
+            "critical_sha256": "869A1F6D5D694DA610A3B5694C17755B427EB589E27C9BC6A0B9C6CA4778FE44",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0026",
+            "source_line": 71181,
+            "diplomatic_sha256": "27F58EDDB440E289D672DC9EFD6D5661B3085DD92E0BB2EDB9E756DB2505E483",
+            "critical_sha256": "27F58EDDB440E289D672DC9EFD6D5661B3085DD92E0BB2EDB9E756DB2505E483",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0027",
+            "source_line": 71182,
+            "diplomatic_sha256": "54535AD9E34AA58AAC2152916716EFD445A2E1526AD793B0B9D876969582FADD",
+            "critical_sha256": "54535AD9E34AA58AAC2152916716EFD445A2E1526AD793B0B9D876969582FADD",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0028",
+            "source_line": 71183,
+            "diplomatic_sha256": "AD086E21A323CAAFF9D003316F44FC3E678B958120C6BF05DBA0F775CC36DCDF",
+            "critical_sha256": "AD086E21A323CAAFF9D003316F44FC3E678B958120C6BF05DBA0F775CC36DCDF",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0029",
+            "source_line": 71184,
+            "diplomatic_sha256": "3EC14CE84377EDCE88D593D988A905361355357F79A67590D9D5E85A1E9F06EB",
+            "critical_sha256": "3EC14CE84377EDCE88D593D988A905361355357F79A67590D9D5E85A1E9F06EB",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0030",
+            "source_line": 71185,
+            "diplomatic_sha256": "FB812ED7F5B893831263A61AF7F46C9024930CECD3099AF38B715D1B32890E77",
+            "critical_sha256": "FB812ED7F5B893831263A61AF7F46C9024930CECD3099AF38B715D1B32890E77",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0031",
+            "source_line": 71186,
+            "diplomatic_sha256": "F6BDF0732E2B8F21230BFCC5B857ECE914FCB20BDF5930C1042263D98DDFE221",
+            "critical_sha256": "F6BDF0732E2B8F21230BFCC5B857ECE914FCB20BDF5930C1042263D98DDFE221",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0032",
+            "source_line": 71187,
+            "diplomatic_sha256": "7CE3F467623DADC4A47538126C55465FD9BA6460945D09EA8643D358D9607BFE",
+            "critical_sha256": "7CE3F467623DADC4A47538126C55465FD9BA6460945D09EA8643D358D9607BFE",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0033",
+            "source_line": 71188,
+            "diplomatic_sha256": "1E340856CABC463FB7A5E229E4A14F080FC95DCA345430AB39A0BBC34E484F40",
+            "critical_sha256": "1E340856CABC463FB7A5E229E4A14F080FC95DCA345430AB39A0BBC34E484F40",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0034",
+            "source_line": 71189,
+            "diplomatic_sha256": "E0A170542450883E1601CEA9172AB25F14D7BA4E10CF55D0C18AADDFDE0EEB58",
+            "critical_sha256": "E0A170542450883E1601CEA9172AB25F14D7BA4E10CF55D0C18AADDFDE0EEB58",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0035",
+            "source_line": 71190,
+            "diplomatic_sha256": "8A548A8EF2921A34831FDEF83D982874B484FB546C3154C9425F68C0669E89B3",
+            "critical_sha256": "8A548A8EF2921A34831FDEF83D982874B484FB546C3154C9425F68C0669E89B3",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0036",
+            "source_line": 71191,
+            "diplomatic_sha256": "7B160336F3A97541C91487E133DEABA2BE1BF22B4655D0D187336C1D1627F2C0",
+            "critical_sha256": "7B160336F3A97541C91487E133DEABA2BE1BF22B4655D0D187336C1D1627F2C0",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0037",
+            "source_line": 71192,
+            "diplomatic_sha256": "B698BCB51A897AC2E7C74C43AEE9A6B14B97E6E720E487FE68D1EBE45F588EC8",
+            "critical_sha256": "B698BCB51A897AC2E7C74C43AEE9A6B14B97E6E720E487FE68D1EBE45F588EC8",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0038",
+            "source_line": 71193,
+            "diplomatic_sha256": "C96D12864D50DD6B1A4B4C0725947A676C72B8473DB606508D67E7FB864AEA26",
+            "critical_sha256": "C96D12864D50DD6B1A4B4C0725947A676C72B8473DB606508D67E7FB864AEA26",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0039",
+            "source_line": 71194,
+            "diplomatic_sha256": "31AF9BA0A1B85A00679C80DBFEA86A429148D89BB3D3A7F5DE90E8D36CAF062D",
+            "critical_sha256": "31AF9BA0A1B85A00679C80DBFEA86A429148D89BB3D3A7F5DE90E8D36CAF062D",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0040",
+            "source_line": 71195,
+            "diplomatic_sha256": "E22071FA9A0A9D8ED8888A5DFE6C76B6B8EAD710D58AA83A633D9020B90019AC",
+            "critical_sha256": "E22071FA9A0A9D8ED8888A5DFE6C76B6B8EAD710D58AA83A633D9020B90019AC",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0041",
+            "source_line": 71196,
+            "diplomatic_sha256": "7AFA9705D96911F32D7B35D2AC46351E4A95F94FEA51B0ED070BE6E918396FD7",
+            "critical_sha256": "7AFA9705D96911F32D7B35D2AC46351E4A95F94FEA51B0ED070BE6E918396FD7",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0042",
+            "source_line": 71197,
+            "diplomatic_sha256": "AAB27E3183577D8A416F16115B068A9235A3651F0E6A246E7A18C465CB4F24AA",
+            "critical_sha256": "AAB27E3183577D8A416F16115B068A9235A3651F0E6A246E7A18C465CB4F24AA",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0043",
+            "source_line": 71198,
+            "diplomatic_sha256": "3873110A19370CC412D650BFBFD1751DB4C46D864C68CB85EF2CB27C26CDB937",
+            "critical_sha256": "3873110A19370CC412D650BFBFD1751DB4C46D864C68CB85EF2CB27C26CDB937",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0044",
+            "source_line": 71199,
+            "diplomatic_sha256": "A950397AFD2283673DA69F13E46B04CC46341265954D8B11CC2CFE20339B79A9",
+            "critical_sha256": "A950397AFD2283673DA69F13E46B04CC46341265954D8B11CC2CFE20339B79A9",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0045",
+            "source_line": 71200,
+            "diplomatic_sha256": "B573FFF14BC78DEA25F79AF3A541BEFF60FE9528FAF7A295FD15BB2ECFFEDD98",
+            "critical_sha256": "B573FFF14BC78DEA25F79AF3A541BEFF60FE9528FAF7A295FD15BB2ECFFEDD98",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0046",
+            "source_line": 71201,
+            "diplomatic_sha256": "FB7E9188EE5DAC781C91B8E1D2B9EB0F8449E2781F2934FF21FCB0A02A30C7E3",
+            "critical_sha256": "FB7E9188EE5DAC781C91B8E1D2B9EB0F8449E2781F2934FF21FCB0A02A30C7E3",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0047",
+            "source_line": 71202,
+            "diplomatic_sha256": "DF6DCB7DF857D39AF9E3A4A0E50313F0A9A9B6C395360F963C69B50E7E0B7AEC",
+            "critical_sha256": "DF6DCB7DF857D39AF9E3A4A0E50313F0A9A9B6C395360F963C69B50E7E0B7AEC",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0048",
+            "source_line": 71203,
+            "diplomatic_sha256": "99408793B97E2E176121743CDEA4E092BFC50A7E318C330EDBF64A879E22EB27",
+            "critical_sha256": "99408793B97E2E176121743CDEA4E092BFC50A7E318C330EDBF64A879E22EB27",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0049",
+            "source_line": 71204,
+            "diplomatic_sha256": "9D1B7A59B4AE915F2332BF45D464D9A9A72D75A1E8B6916478BB557B0E9CA4EB",
+            "critical_sha256": "9D1B7A59B4AE915F2332BF45D464D9A9A72D75A1E8B6916478BB557B0E9CA4EB",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0050",
+            "source_line": 71205,
+            "diplomatic_sha256": "B2AA56912605BECAA53B4F94CE544CC83EB0C2BE9CF04534C310C05F28562F7C",
+            "critical_sha256": "B2AA56912605BECAA53B4F94CE544CC83EB0C2BE9CF04534C310C05F28562F7C",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0051",
+            "source_line": 71206,
+            "diplomatic_sha256": "89E7680B014961C47A3709493D69160F6F25E4BEF9C55ADD8DA8FABB61240DD1",
+            "critical_sha256": "89E7680B014961C47A3709493D69160F6F25E4BEF9C55ADD8DA8FABB61240DD1",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0052",
+            "source_line": 71207,
+            "diplomatic_sha256": "41B636D4A3703B096CACA1A5C44094AA0F9AF51C6FCB78E92B950D67EC828D34",
+            "critical_sha256": "41B636D4A3703B096CACA1A5C44094AA0F9AF51C6FCB78E92B950D67EC828D34",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0053",
+            "source_line": 71208,
+            "diplomatic_sha256": "7CB9032F0B4DAB784FA3C960FCCA799C2099CC280E22D732A9A5EC7B2779C0CE",
+            "critical_sha256": "7CB9032F0B4DAB784FA3C960FCCA799C2099CC280E22D732A9A5EC7B2779C0CE",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0054",
+            "source_line": 71209,
+            "diplomatic_sha256": "8DC3B45DBE3BF54B953499317946250842CE9FF43B893CDE64AC2BD3A3253BDF",
+            "critical_sha256": "8DC3B45DBE3BF54B953499317946250842CE9FF43B893CDE64AC2BD3A3253BDF",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0055",
+            "source_line": 71210,
+            "diplomatic_sha256": "7B5198CC24D3BC434D543CC6C01BC814C856BB310141D0C0CC244EBEF8C437E3",
+            "critical_sha256": "7B5198CC24D3BC434D543CC6C01BC814C856BB310141D0C0CC244EBEF8C437E3",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0056",
+            "source_line": 71211,
+            "diplomatic_sha256": "813D38F3E852EB234CBB068F4113958B645F65F32B64F30678F42AB22B4F0A30",
+            "critical_sha256": "813D38F3E852EB234CBB068F4113958B645F65F32B64F30678F42AB22B4F0A30",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0057",
+            "source_line": 71212,
+            "diplomatic_sha256": "973B757075BFDB2CA989F2B42218F6FE4889EF4DF62B068AAC88DF4C4E5C5E03",
+            "critical_sha256": "973B757075BFDB2CA989F2B42218F6FE4889EF4DF62B068AAC88DF4C4E5C5E03",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0058",
+            "source_line": 71213,
+            "diplomatic_sha256": "51D1349BF637A77BAE7901DC0B498E1FD04172E37470FAA7617A39C12E5EBE6C",
+            "critical_sha256": "51D1349BF637A77BAE7901DC0B498E1FD04172E37470FAA7617A39C12E5EBE6C",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0059",
+            "source_line": 71214,
+            "diplomatic_sha256": "6F68B0BD699EE6C0D31A426005C3A5FA2316DBFD0A4DA00775B22275BDE1032A",
+            "critical_sha256": "6F68B0BD699EE6C0D31A426005C3A5FA2316DBFD0A4DA00775B22275BDE1032A",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0060",
+            "source_line": 71215,
+            "diplomatic_sha256": "10622169F0E217345F9D19D45777BCC58C69881E46DEBC5554A5D725D46B5CA6",
+            "critical_sha256": "10622169F0E217345F9D19D45777BCC58C69881E46DEBC5554A5D725D46B5CA6",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0061",
+            "source_line": 71216,
+            "diplomatic_sha256": "BA80BE5205390298F285751698ACF844F07CFC914F2E3E5875DAC8A89501D4A8",
+            "critical_sha256": "BA80BE5205390298F285751698ACF844F07CFC914F2E3E5875DAC8A89501D4A8",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0062",
+            "source_line": 71217,
+            "diplomatic_sha256": "1F8B7D02212A426836B75FC68BA84FB77E4356A02749CCE9226320DDA9152413",
+            "critical_sha256": "1F8B7D02212A426836B75FC68BA84FB77E4356A02749CCE9226320DDA9152413",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0063",
+            "source_line": 71218,
+            "diplomatic_sha256": "BAEE5819439CB503F736983F821933A5E3CD288637268F41D7A567D59DB5075E",
+            "critical_sha256": "BAEE5819439CB503F736983F821933A5E3CD288637268F41D7A567D59DB5075E",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0064",
+            "source_line": 71219,
+            "diplomatic_sha256": "1125C6D5CEB246451BD9A8ECA300EC184B0407489B63F0E1929F82EDAC011B10",
+            "critical_sha256": "1125C6D5CEB246451BD9A8ECA300EC184B0407489B63F0E1929F82EDAC011B10",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0065",
+            "source_line": 71220,
+            "diplomatic_sha256": "5D80E789B066003BB5C37BB49A5577982FB3110162291527701854BE822A8DAD",
+            "critical_sha256": "5D80E789B066003BB5C37BB49A5577982FB3110162291527701854BE822A8DAD",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0066",
+            "source_line": 71221,
+            "diplomatic_sha256": "54D464FFDDD5F4AEA07D7B2FF5025E39BDD19C54ED0A646D77E81B294C411019",
+            "critical_sha256": "54D464FFDDD5F4AEA07D7B2FF5025E39BDD19C54ED0A646D77E81B294C411019",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0067",
+            "source_line": 71222,
+            "diplomatic_sha256": "915AC37C6E324F239B9BF7BE06FFEFD6EED26F2384C0B5024C22B90A7E2DB131",
+            "critical_sha256": "915AC37C6E324F239B9BF7BE06FFEFD6EED26F2384C0B5024C22B90A7E2DB131",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0068",
+            "source_line": 71223,
+            "diplomatic_sha256": "B8693F8C78D44DBDD051447079DE5FC64073533D015997EFAE9970BC24701E41",
+            "critical_sha256": "B8693F8C78D44DBDD051447079DE5FC64073533D015997EFAE9970BC24701E41",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0069",
+            "source_line": 71224,
+            "diplomatic_sha256": "E6B06832DDEE243B7E3CB94B947B1DF2E65F02A0C885E0681E3F225F4AF4C663",
+            "critical_sha256": "E6B06832DDEE243B7E3CB94B947B1DF2E65F02A0C885E0681E3F225F4AF4C663",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0070",
+            "source_line": 71225,
+            "diplomatic_sha256": "D5CD45283A69B2AAED54CB05F0C1E588C312C3ABAC512DFD1E73090959C90EBB",
+            "critical_sha256": "D5CD45283A69B2AAED54CB05F0C1E588C312C3ABAC512DFD1E73090959C90EBB",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0071",
+            "source_line": 71226,
+            "diplomatic_sha256": "639E010BAD02DD74B6E37722B8D79CCB6F5C07B95C1FEFB69597369F19FA1AED",
+            "critical_sha256": "639E010BAD02DD74B6E37722B8D79CCB6F5C07B95C1FEFB69597369F19FA1AED",
+            "patch_ids": []
+          },
+          {
+            "paragraph_id": "SU-001142-P0072",
+            "source_line": 71227,
+            "diplomatic_sha256": "AE99910733A4B79ACA0D5EAEBE644DB0E78BD8DEF266EF0B341AEB55FD58FA56",
+            "critical_sha256": "AE99910733A4B79ACA0D5EAEBE644DB0E78BD8DEF266EF0B341AEB55FD58FA56",
+            "patch_ids": []
+          }
+        ],
+        "patch_ids": [
+          "PATCH-M3-PERSONS-ZH-20261007-BT-10"
+        ],
+        "source_critical_sha256": "FEDBEC975FAEBF3240794E84FF4BCE2E2109673C898B10C93FB22C2479ACD9AC"
+      }
+    },
+    {
+      "batch_id": "M1-V09-02",
+      "scope_id": "SU-001143",
+      "changed_fields": [
+        "previous_scope"
+      ],
+      "before": {
+        "previous_scope": {
+          "scope_id": "SU-001142",
+          "source_critical_sha256": "BF7B4A7D30D8DE07659DCE539F6A95AC51B954E5C4B0DAEAE7D58FC8E9134032"
+        }
+      },
+      "after": {
+        "previous_scope": {
+          "scope_id": "SU-001142",
+          "source_critical_sha256": "FEDBEC975FAEBF3240794E84FF4BCE2E2109673C898B10C93FB22C2479ACD9AC"
+        }
+      }
+    }
+  ],
+  "global_inputs_before": [
+    {
+      "path": "data/editorial/patches.json",
+      "sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "sha256": "FAD28F800C353D86C1B900B63D7341E8858D6F2FA3E46506C16BE15564B5DBEB"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "sha256": "43511281A43DD4E1DACEE54C2256F817EF21985D8EB25CEC44A040CBC11E1F50"
+    },
+    {
+      "path": "data/editorial/typo-candidates.tsv",
+      "sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3"
+    }
+  ],
+  "global_inputs_after": [
+    {
+      "path": "data/editorial/patches.json",
+      "sha256": "EDEE72D5AE94D31E4DEF6242BD83AC677088E9AA59F22135D3B976ED4B653586"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "sha256": "DE4ADCE2C32EBEFF7F05E49991F9D15CCB1A8DE98EA73B44601C831F0C59EBEA"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "sha256": "1F5F92A5F05490AEFE4033C6ECB85323F6F74BDF6F05D5DD1786D793A73AE624"
+    },
+    {
+      "path": "data/editorial/typo-candidates.tsv",
+      "sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3"
+    }
+  ],
+  "common_reasoning": {
+    "path": "data/alignment/carryover/m3-thirty-20261011/inheritance.md",
+    "sha256": "BE253F1DDB22DA21726BE5933E1E5FFA50CC73AF3A19CD31E51E0755934DEE38"
+  },
+  "candidate_accepted": false,
+  "old_reading_responsibility_unchanged": true
+}

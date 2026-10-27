@@ -1,0 +1,789 @@
+{
+  "batch_id": "B047",
+  "task_id": "01a0ff94-5c59-7730-8206-991ab41af665",
+  "task_identity": {
+    "source_path": "./build/translation-preparation/tp3-cli-b047-20261003/job-01/stdout.jsonl",
+    "provenance": "仅取该文件首行 thread.started 事件的 thread_id；未使用 owner 或继承环境变量冒充身份。",
+    "event_line": 1
+  },
+  "requested_execution": {
+    "model": "Luna",
+    "effort": "max",
+    "basis": "用户请求",
+    "server_side_model_or_effort_independently_verified": false,
+    "limitation": "请求设置不构成服务端独立核实。"
+  },
+  "timestamps": {
+    "started_at": "2026-10-03T02:26:00Z",
+    "started_at_basis": "本次调用已开始后的首个可记录时钟样本；允许读取的 thread.started 事件不含时间，故非精确入口时刻。",
+    "completed_at": "2026-10-03T03:07:00Z",
+    "completed_at_basis": "生成此最终清单前的UTC时钟样本；文件CreateNew写入和哈希计算紧随其后。"
+  },
+  "inputs": [
+    {
+      "name": "Chinese critical-text snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "role": "实际阅读的中文正文快照；匹配用户指定哈希。"
+    },
+    {
+      "name": "TP3 source scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "role": "范围与段落锚点基准。"
+    },
+    {
+      "name": "Book registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "role": "只读来源/定位支持。"
+    },
+    {
+      "name": "AGENTS.md",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "role": "项目规则。"
+    },
+    {
+      "name": "TP3 reading instructions v3",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+      "role": "阅读流程。"
+    },
+    {
+      "name": "TP3 criteria v3",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+      "role": "文学取舍准则。"
+    },
+    {
+      "name": "Normal resource entrypoints v3",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "role": "资源入口约束。"
+    },
+    {
+      "name": "Execution adjustment 2026-10-03",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52",
+      "role": "CLI执行补充及最新接收要求。"
+    },
+    {
+      "name": "source_read.py",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "role": "只读显示器。"
+    }
+  ],
+  "scope": {
+    "first_unit": "SU-001473",
+    "last_unit": "SU-001504",
+    "expected_units": 32,
+    "expected_paragraphs": 1943,
+    "expected_body_characters": 101523,
+    "first_anchor": "SU-001473-P0001",
+    "last_anchor": "SU-001504-P0050",
+    "primary_totals_match_scope": true
+  },
+  "primary_full_read": {
+    "reader_command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window N N",
+    "display_granularity": "one source window per invocation",
+    "summary": {
+      "units": 32,
+      "paragraphs": 1943,
+      "characters": 101523
+    },
+    "windows": [
+      {
+        "unit_id": "SU-001473",
+        "paragraphs": 62,
+        "body_characters": 3173,
+        "first_anchor": "SU-001473-P0001",
+        "last_anchor": "SU-001473-P0062",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001474",
+        "paragraphs": 63,
+        "body_characters": 3183,
+        "first_anchor": "SU-001474-P0001",
+        "last_anchor": "SU-001474-P0063",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001475",
+        "paragraphs": 61,
+        "body_characters": 3166,
+        "first_anchor": "SU-001475-P0001",
+        "last_anchor": "SU-001475-P0061",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001476",
+        "paragraphs": 62,
+        "body_characters": 3213,
+        "first_anchor": "SU-001476-P0001",
+        "last_anchor": "SU-001476-P0062",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001477",
+        "paragraphs": 60,
+        "body_characters": 3213,
+        "first_anchor": "SU-001477-P0001",
+        "last_anchor": "SU-001477-P0060",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001478",
+        "paragraphs": 60,
+        "body_characters": 3148,
+        "first_anchor": "SU-001478-P0001",
+        "last_anchor": "SU-001478-P0060",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001479",
+        "paragraphs": 59,
+        "body_characters": 3194,
+        "first_anchor": "SU-001479-P0001",
+        "last_anchor": "SU-001479-P0059",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001480",
+        "paragraphs": 60,
+        "body_characters": 3110,
+        "first_anchor": "SU-001480-P0001",
+        "last_anchor": "SU-001480-P0060",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001481",
+        "paragraphs": 54,
+        "body_characters": 3124,
+        "first_anchor": "SU-001481-P0001",
+        "last_anchor": "SU-001481-P0054",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001482",
+        "paragraphs": 57,
+        "body_characters": 3204,
+        "first_anchor": "SU-001482-P0001",
+        "last_anchor": "SU-001482-P0057",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001483",
+        "paragraphs": 61,
+        "body_characters": 3128,
+        "first_anchor": "SU-001483-P0001",
+        "last_anchor": "SU-001483-P0061",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001484",
+        "paragraphs": 60,
+        "body_characters": 3114,
+        "first_anchor": "SU-001484-P0001",
+        "last_anchor": "SU-001484-P0060",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001485",
+        "paragraphs": 66,
+        "body_characters": 3156,
+        "first_anchor": "SU-001485-P0001",
+        "last_anchor": "SU-001485-P0066",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001486",
+        "paragraphs": 63,
+        "body_characters": 3178,
+        "first_anchor": "SU-001486-P0001",
+        "last_anchor": "SU-001486-P0063",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001487",
+        "paragraphs": 59,
+        "body_characters": 3152,
+        "first_anchor": "SU-001487-P0001",
+        "last_anchor": "SU-001487-P0059",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001488",
+        "paragraphs": 62,
+        "body_characters": 3235,
+        "first_anchor": "SU-001488-P0001",
+        "last_anchor": "SU-001488-P0062",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001489",
+        "paragraphs": 66,
+        "body_characters": 3193,
+        "first_anchor": "SU-001489-P0001",
+        "last_anchor": "SU-001489-P0066",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001490",
+        "paragraphs": 64,
+        "body_characters": 3168,
+        "first_anchor": "SU-001490-P0001",
+        "last_anchor": "SU-001490-P0064",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001491",
+        "paragraphs": 58,
+        "body_characters": 3150,
+        "first_anchor": "SU-001491-P0001",
+        "last_anchor": "SU-001491-P0058",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001492",
+        "paragraphs": 54,
+        "body_characters": 3168,
+        "first_anchor": "SU-001492-P0001",
+        "last_anchor": "SU-001492-P0054",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001493",
+        "paragraphs": 63,
+        "body_characters": 3200,
+        "first_anchor": "SU-001493-P0001",
+        "last_anchor": "SU-001493-P0063",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001494",
+        "paragraphs": 65,
+        "body_characters": 3179,
+        "first_anchor": "SU-001494-P0001",
+        "last_anchor": "SU-001494-P0065",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001495",
+        "paragraphs": 58,
+        "body_characters": 3044,
+        "first_anchor": "SU-001495-P0001",
+        "last_anchor": "SU-001495-P0058",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001496",
+        "paragraphs": 56,
+        "body_characters": 3127,
+        "first_anchor": "SU-001496-P0001",
+        "last_anchor": "SU-001496-P0056",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001497",
+        "paragraphs": 62,
+        "body_characters": 3171,
+        "first_anchor": "SU-001497-P0001",
+        "last_anchor": "SU-001497-P0062",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001498",
+        "paragraphs": 67,
+        "body_characters": 3176,
+        "first_anchor": "SU-001498-P0001",
+        "last_anchor": "SU-001498-P0067",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001499",
+        "paragraphs": 70,
+        "body_characters": 3218,
+        "first_anchor": "SU-001499-P0001",
+        "last_anchor": "SU-001499-P0070",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001500",
+        "paragraphs": 68,
+        "body_characters": 3311,
+        "first_anchor": "SU-001500-P0001",
+        "last_anchor": "SU-001500-P0068",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001501",
+        "paragraphs": 55,
+        "body_characters": 3119,
+        "first_anchor": "SU-001501-P0001",
+        "last_anchor": "SU-001501-P0055",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001502",
+        "paragraphs": 60,
+        "body_characters": 3223,
+        "first_anchor": "SU-001502-P0001",
+        "last_anchor": "SU-001502-P0060",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001503",
+        "paragraphs": 58,
+        "body_characters": 3269,
+        "first_anchor": "SU-001503-P0001",
+        "last_anchor": "SU-001503-P0058",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      },
+      {
+        "unit_id": "SU-001504",
+        "paragraphs": 50,
+        "body_characters": 3116,
+        "first_anchor": "SU-001504-P0001",
+        "last_anchor": "SU-001504-P0050",
+        "full_window_displayed_and_read": true,
+        "display_gap_or_truncation": null
+      }
+    ],
+    "initial_window_display_gaps": [],
+    "initial_window_truncations": []
+  },
+  "additional_context_windows": {
+    "invocations": 4,
+    "summary": {
+      "paragraphs": 254,
+      "body_characters": 12781
+    },
+    "windows": [
+      {
+        "unit_id": "SU-000652",
+        "paragraphs": 64,
+        "body_characters": 3203,
+        "first_anchor": "SU-000652-P0001",
+        "last_anchor": "SU-000652-P0064",
+        "complete_display_and_read": true,
+        "purpose": "孙凌早期性别呈现及称名"
+      },
+      {
+        "unit_id": "SU-001463",
+        "paragraphs": 70,
+        "body_characters": 3194,
+        "first_anchor": "SU-001463-P0001",
+        "last_anchor": "SU-001463-P0070",
+        "complete_display_and_read": true,
+        "purpose": "前次古墓之吼的声源与经王林口部传出"
+      },
+      {
+        "unit_id": "SU-000923",
+        "paragraphs": 60,
+        "body_characters": 3202,
+        "first_anchor": "SU-000923-P0001",
+        "last_anchor": "SU-000923-P0060",
+        "complete_display_and_read": true,
+        "purpose": "五行语境中的葬土"
+      },
+      {
+        "unit_id": "SU-000926",
+        "paragraphs": 60,
+        "body_characters": 3182,
+        "first_anchor": "SU-000926-P0001",
+        "last_anchor": "SU-000926-P0060",
+        "complete_display_and_read": true,
+        "purpose": "五行土类术法语境中的葬土"
+      }
+    ]
+  },
+  "full_book_query_ledger": {
+    "invocations": 18,
+    "query_window_trigger_reference_count": 22,
+    "user_guideline_reference": "24次额外内容查证仅为参考，不是凑数目标；另把冻结前的段落回看分开登记。",
+    "queries": [
+      {
+        "query": "云锋子",
+        "reported_hit_count": 2,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001498-P0065",
+          "SU-001502-P0024"
+        ]
+      },
+      {
+        "query": "云峰子",
+        "reported_hit_count": 1,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001502-P0017"
+        ]
+      },
+      {
+        "query": "云烽子",
+        "reported_hit_count": 5,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001503-P0014",
+          "SU-001503-P0027",
+          "SU-001504-P0008",
+          "SU-001504-P0017",
+          "SU-001506-P0008"
+        ]
+      },
+      {
+        "query": "孙凌",
+        "reported_hit_count": 7,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-000652-P0034",
+          "SU-000652-P0038",
+          "SU-000652-P0040",
+          "SU-000652-P0045",
+          "SU-000652-P0046",
+          "SU-000652-P0059",
+          "SU-001490-P0032"
+        ]
+      },
+      {
+        "query": "孙灵",
+        "reported_hit_count": 4,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001490-P0032",
+          "SU-001490-P0041",
+          "SU-001490-P0045",
+          "SU-001490-P0047"
+        ]
+      },
+      {
+        "query": "封命传音",
+        "reported_hit_count": 1,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001474-P0001"
+        ]
+      },
+      {
+        "query": "借着王林之口",
+        "reported_hit_count": 1,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001481-P0013"
+        ]
+      },
+      {
+        "query": "震退掌尊",
+        "reported_hit_count": 1,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001481-P0013"
+        ]
+      },
+      {
+        "query": "古墓",
+        "reported_hit_count": 159,
+        "display_complete": false,
+        "relevant_matches": [
+          "SU-001463-P0058–P0062"
+        ],
+        "display_limit": "查询命中列表被截断；显示到的其余尾部不完整且未用于缺席判断。关键声源通过完整 SU-001463 窗口回读。"
+      },
+      {
+        "query": "古奴灵动",
+        "reported_hit_count": 2,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001449-P0047",
+          "SU-001484-P0041"
+        ]
+      },
+      {
+        "query": "古奴周瑾",
+        "reported_hit_count": 1,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001485-P0048"
+        ]
+      },
+      {
+        "query": "血剑",
+        "reported_hit_count": 314,
+        "display_complete": false,
+        "relevant_matches": [
+          "SU-001476（初读完整）",
+          "SU-001480-P0003–P0008（初读完整）",
+          "SU-001501-P0005–P0018（初读完整）"
+        ],
+        "display_limit": "宽泛命中列表严重截断，未重建隐藏锚点；不得据此判断同件或异件。"
+      },
+      {
+        "query": "葬土",
+        "reported_hit_count": 8,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-000923-P0042",
+          "SU-000923-P0044",
+          "SU-000926-P0021",
+          "SU-000926-P0028",
+          "SU-000926-P0030",
+          "SU-001487-P0039"
+        ]
+      },
+      {
+        "query": "铭志者",
+        "reported_hit_count": 37,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001174-P0049",
+          "SU-001494-P0033",
+          "SU-001494-P0064",
+          "SU-001495-P0001",
+          "SU-001495-P0002",
+          "SU-001495-P0012"
+        ]
+      },
+      {
+        "query": "幽冥，接封",
+        "reported_hit_count": 1,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001496-P0032"
+        ]
+      },
+      {
+        "query": "此兽幽冥",
+        "reported_hit_count": 1,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001504-P0008"
+        ]
+      },
+      {
+        "query": "太阿罗",
+        "reported_hit_count": 14,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001498-P0020",
+          "SU-001502-P0020",
+          "SU-001503-P0033"
+        ],
+        "other_reported_units": [
+          "SU-001506",
+          "SU-001521",
+          "SU-001522"
+        ]
+      },
+      {
+        "query": "大阿罗",
+        "reported_hit_count": 1,
+        "display_complete": true,
+        "relevant_matches": [
+          "SU-001502-P0023"
+        ]
+      }
+    ]
+  },
+  "freeze_paragraph_rechecks": {
+    "cli_paragraph_requests": 50,
+    "successful_full_paragraph_displays": 49,
+    "paired_tool_output_groups": 25,
+    "groups": [
+      [
+        "SU-001474-P0001",
+        "SU-001481-P0013"
+      ],
+      [
+        "SU-001500-P0029",
+        "SU-001463-P0058"
+      ],
+      [
+        "SU-001463-P0062",
+        "SU-000652-P0032"
+      ],
+      [
+        "SU-000652-P0045",
+        "SU-001490-P0032"
+      ],
+      [
+        "SU-001490-P0026",
+        "SU-001498-P0065"
+      ],
+      [
+        "SU-001502-P0017",
+        "SU-001503-P0014"
+      ],
+      [
+        "SU-001504-P0008",
+        "SU-001484-P0041"
+      ],
+      [
+        "SU-001485-P0048",
+        "SU-001485-P0063"
+      ],
+      [
+        "SU-001498-P0020",
+        "SU-001502-P0023"
+      ],
+      [
+        "SU-000923-P0042",
+        "SU-001487-P0039"
+      ],
+      [
+        "SU-001174-P0049",
+        "SU-001494-P0031"
+      ],
+      [
+        "SU-001491-P0009",
+        "SU-001492-P0034"
+      ],
+      [
+        "SU-001491-P0010",
+        "SU-001494-P0017"
+      ],
+      [
+        "SU-001494-P0023",
+        "SU-001494-P0025"
+      ],
+      [
+        "SU-001496-P0032",
+        "SU-001496-P0035"
+      ],
+      [
+        "SU-001496-P0029",
+        "SU-001496-P0031"
+      ],
+      [
+        "SU-001480-P0003",
+        "SU-001480-P0008"
+      ],
+      [
+        "SU-001501-P0008",
+        "SU-001501-P0018"
+      ],
+      [
+        "SU-001498-P0042",
+        "SU-001498-P0048"
+      ],
+      [
+        "SU-001502-P0040",
+        "SU-001502-P0055"
+      ],
+      [
+        "SU-001502-P0051",
+        "SU-001503-P0013"
+      ],
+      [
+        "SU-001503-P0008",
+        "SU-001496-P0033"
+      ],
+      [
+        "SU-001494-P0028",
+        "SU-001495-P0001"
+      ],
+      [
+        "SU-001481-P0009",
+        "SU-0011463-P0060"
+      ],
+      [
+        "SU-001463-P0060",
+        "SU-001504-P0017"
+      ]
+    ],
+    "repeated_reading": "显示出的49段均为此前完整窗口或已读查询结果中的复看；不计入1943段初读分母。",
+    "failed_request": {
+      "paragraph_id": "SU-0011463-P0060",
+      "outcome": "reader returned null for mistyped, nonexistent ID",
+      "recovery": "Immediately requested and read the correct SU-001463-P0060."
+    }
+  },
+  "display_gaps_and_recovery": [
+    {
+      "location": "primary full windows SU-001473–SU-001504",
+      "gap": false,
+      "action": "每窗完整输出并阅读，首末锚点齐全。"
+    },
+    {
+      "location": "query 古墓",
+      "gap": true,
+      "action": "检索结果显示截断；相关声源通过完整阅读 SU-001463-P0058–P0062 补足，不对隐藏命中作判断。"
+    },
+    {
+      "location": "query 血剑",
+      "gap": true,
+      "action": "宽泛列表显示截断且未恢复全列表；B047相关段落已在全范围初读中完整阅读，物件同一性保留未决。"
+    },
+    {
+      "location": "paragraph typo SU-0011463-P0060",
+      "gap": true,
+      "action": "null结果后以 SU-001463-P0060 更正并显示；不构成正文缺失。"
+    }
+  ],
+  "screening_result": {
+    "candidate_count": 11,
+    "candidate_ids": [
+      "B047-C01",
+      "B047-C02",
+      "B047-C03",
+      "B047-C04",
+      "B047-C05",
+      "B047-C06",
+      "B047-C07",
+      "B047-C08",
+      "B047-C09",
+      "B047-C10",
+      "B047-C11"
+    ],
+    "status": "experimental candidates only",
+    "approved": false,
+    "formal_acceptance": false,
+    "independent_self_review_performed": false,
+    "English_translation_or_edition_consulted": false,
+    "production_report": {
+      "path": "./build/translation-preparation/tp3-cli-b047-20261003/job-01/production.md",
+      "sha256": "E7FB097A3A981AC95EB962D5F143D8AE7FEDFD2DA84C5A2B994BF59A80D8FE96"
+    },
+    "unresolved": [
+      "云锋子／云峰子／云烽子的异形字关系。",
+      "太阿罗／大阿罗的名称关系。",
+      "SU-001480 与 SU-001501 两处“血剑”是否同一件。",
+      "幽冥封印中段的次序与回退如何理解。",
+      "铭志者经文回响的具体发声者。",
+      "两次截断宽泛查询隐藏命中的完整范围；未用作缺席或身份判断。"
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "valid": true,
+  "task_id": "01a10554-e400-7440-8bca-b92be55b6848",
+  "candidate_code_sha256": "6B88C81286804E0BF92C2FAA82D33EB5C98ACB4EEB7B2C8DA10727D68701BEF6",
+  "milestones_after_sha256": "431772D89BB829A2677E6D07E2D11908C0DDEAA4568310F73B30C05B96FA4C72",
+  "technical_review_sha256": "C4B035EC0C73F5E55A7ACBF0C32ADF042E48A102D4D92D53EEA4BF9FB54B6C97",
+  "test_script_sha256": "2922191B427A9CD255C20992FA0E734D2935393EAE4949B9D71A691836F24A67",
+  "checks": [
+    {
+      "name": "all_input_locks_and_P_artifacts",
+      "pass": true,
+      "result": "accepted"
+    },
+    {
+      "name": "standard_milestone_contract_before",
+      "pass": true,
+      "result": "immortal-defiance-translation-milestones-v1"
+    },
+    {
+      "name": "standard_milestone_contract_after",
+      "pass": true,
+      "result": "immortal-defiance-translation-milestones-v1"
+    },
+    {
+      "name": "exact_three_CRLF_lines_only_and_five_tables_retained",
+      "pass": true,
+      "result": {
+        "before_sha256": "02FB84EECA8E66A5D1DF557BFDB89D310086F77E5E2379C27BDA66E79CD54B1E",
+        "after_sha256": "431772D89BB829A2677E6D07E2D11908C0DDEAA4568310F73B30C05B96FA4C72",
+        "bytes": 16535
+      }
+    },
+    {
+      "name": "existing_parent_live_path_still_valid",
+      "pass": true,
+      "result": {
+        "binding": "exact-seven-reviewed-legacy-asset-transition",
+        "current_subject_sha256": "7EDEFE62D367A627A5A992394F35D97EF37007804E145A9EA0EF95B61D703EE8",
+        "accepted_historical_subject_sha256": "45EE706D0484A8BEC13B29C8079AB3FA3EB16DF80781FFADA1D24FAB604764C7",
+        "adjudication_receipt_id": "RCP-20260919-0003"
+      }
+    },
+    {
+      "name": "actual_corrected_runtime_accepts_exact_after",
+      "pass": true,
+      "result": {
+        "binding": "exact-seven-reviewed-legacy-asset-transition-and-three-M3-list-deletions",
+        "current_subject_sha256": "09E5B87FEE9A4D1B0E8438672D62F14DE5B2D9E54D27794C43F7B52D2BBEC7CC",
+        "accepted_historical_subject_sha256": "45EE706D0484A8BEC13B29C8079AB3FA3EB16DF80781FFADA1D24FAB604764C7",
+        "adjudication_receipt_id": "RCP-20260919-0003"
+      }
+    },
+    {
+      "name": "public_pipeline_M0_resolution_accepts_after",
+      "pass": true,
+      "result": "accepted"
+    },
+    {
+      "name": "M0_M1_existing_acceptance_inherited",
+      "pass": true,
+      "result": {
+        "states": {
+          "M0": "accepted",
+          "M1": "accepted"
+        },
+        "receipt_count": 2283,
+        "critical_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+        "archived_milestones_sha256": "259F9A1738497D60679C017B21100996F9639E6A4FB24AD2FB939D9CF73F379D",
+        "active_artifact_lock_states": {
+          "local_source_structure_policy_accepted": "verified",
+          "target_language_confirmed": "verified",
+          "intended_use_confirmed": "verified",
+          "full_text_alignment_completed": "verified"
+        },
+        "method": "existing machine facts + fresh active locks + actual compatibility and receipts; no M1 rereview"
+      }
+    },
+    {
+      "name": "reject_other_M0_field",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_other_M1_field",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_other_M2_field",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_other_M3_field",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_other_M4_field",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_other_M5_field",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_other_M6_field",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_other_M7_field",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_P_LF_candidate_as_live_after",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_other_byte_even_JSON_whitespace",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live target differs from the exact reviewed successor: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_missing_live_milestones",
+      "pass": true,
+      "result": "rejected",
+      "reason": "FileNotFoundError: .\\data\\editorial\\milestones.json"
+    },
+    {
+      "name": "reject_fixed_parent_hash_drift",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset technical artifact lock differs"
+    },
+    {
+      "name": "reject_parent_before_witness_drift",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset before/after byte witness differs: data/editorial/milestones.json"
+    },
+    {
+      "name": "reject_missing_C_readable_evidence",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset technical artifact lock differs"
+    },
+    {
+      "name": "reject_fake_C_readable_evidence",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset technical artifact lock differs"
+    },
+    {
+      "name": "reject_missing_C_runtime_identity",
+      "pass": true,
+      "result": "rejected",
+      "reason": "FileNotFoundError: .\\build\\cli-construction\\resume-m2-two-finite-technical-counter-20261004-j\\job-02\\stdout.jsonl"
+    },
+    {
+      "name": "reject_same_as_P_C_runtime_identity",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: M3 list cleanup actual P/C identities differ"
+    },
+    {
+      "name": "reject_fake_uuid_C_runtime_identity",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: M3 list cleanup actual P/C identities differ"
+    },
+    {
+      "name": "reject_fake_P_readable_evidence",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset technical artifact lock differs"
+    },
+    {
+      "name": "reject_uncompleted_P",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: M3 list cleanup producer is not the completed host task"
+    },
+    {
+      "name": "install_rejects_any_other_bytes_仙逆.txt",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: installation locked before drifted: 仙逆.txt"
+    },
+    {
+      "name": "install_rejects_any_other_bytes_patches.json",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: installation locked before drifted: data/editorial/patches.json"
+    },
+    {
+      "name": "install_rejects_any_other_bytes_task-receipts.tsv",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: installation locked before drifted: data/governance/task-receipts.tsv"
+    },
+    {
+      "name": "install_rejects_any_other_bytes_gate.json",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: installation locked before drifted: data/editorial/gate.json"
+    },
+    {
+      "name": "standard_pipeline_rejects_source_mutation",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: Source hash mismatch: expected 0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3, got 0B07DE62D81D8CD6203EAF31ACB4F06429F057B59E9C2F88EAE2FF59A47B250D"
+    },
+    {
+      "name": "standard_M1_lock_rejects_patch_bytes",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: active M0/M1 gate lock drifted"
+    },
+    {
+      "name": "standard_gate_rejects_M1_lock_mutation",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: active M0/M1 gate lock drifted"
+    },
+    {
+      "name": "actual_runtime_rejects_M0_receipt_mutation",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset compatibility requires the unchanged valid receipt registry"
+    },
+    {
+      "name": "actual_runtime_rejects_stable_payload_drift",
+      "pass": true,
+      "result": "rejected",
+      "reason": "PipelineError: legacy asset live foundation differs from the exact reviewed projection"
+    },
+    {
+      "name": "mainline_still_matches_all_input_locks",
+      "pass": true,
+      "result": "accepted"
+    }
+  ],
+  "check_count": 38,
+  "retired_bodies_read": false,
+  "mainline_written": false,
+  "new_literary_acceptance": false
+}

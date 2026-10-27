@@ -1,0 +1,46 @@
+{
+  "schema": "tp3-b005-blind-v1",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "task_id_source": "当前运行环境 CODEX_THREAD_ID",
+  "frozen_at_utc": "2026-10-02T18:48:50Z",
+  "checker_continuity": "同一检查者已完成 B001/B002/B003 盲抽及生产稿核对；本项沿用此前文本背景，不是全新独立上下文。",
+  "phase_order": "先完成并冻结 B005 盲读，之后才可打开 B005 初选稿。盲读阶段未读取任何初选稿、其他任务核查稿或根任务札记。",
+  "batch_metadata_only": {
+    "batch_id": "B005",
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "ordinal_range": [129, 160],
+    "sources": 32,
+    "paragraphs_expected_for_batch": 1936,
+    "characters_expected_for_batch": 124881,
+    "first_anchor": "SU-000129-P0001",
+    "last_anchor": "SU-000160-P0092",
+    "preselected_sample_ordinals": [129, 144, 160],
+    "metadata_source": "data/research/translation-preparation/tp3-source-scope-v3.json; code extracted only B005 scope fields"
+  },
+  "actual_reads": [
+    {"order": 1, "source": "SU-000129", "paragraphs": 95, "characters": 6330, "first": "SU-000129-P0001", "last": "SU-000129-P0095", "complete_display_verified": true, "truncation_recovery": null},
+    {"order": 2, "source": "SU-000144", "paragraphs": 53, "characters": 3128, "first": "SU-000144-P0001", "last": "SU-000144-P0053", "complete_display_verified": true, "truncation_recovery": null},
+    {"order": 3, "source": "SU-000160", "paragraphs": 92, "characters": 6278, "first": "SU-000160-P0001", "last": "SU-000160-P0092", "complete_display_verified": true, "truncation_recovery": null}
+  ],
+  "actual_totals": {"sources": 3, "paragraphs": 240, "characters": 15736, "reader_window_calls": 3, "additional_reference_calls": 0, "additional_reference_budget": 24},
+  "independent_observations": [
+    {"anchor_range": ["SU-000129-P0001", "SU-000129-P0002", "SU-000129-P0091", "SU-000129-P0095"], "assessment": "值得按需核实寒丹、丹胚与真正金丹的阶段/实体边界；SU-000129-P0001 有‘三个祖窍寒丹’措辞问题，保留原文，不预判校改。"},
+    {"anchor_range": ["SU-000129-P0071", "SU-000129-P0074", "SU-000160-P0042", "SU-000160-P0045"], "assessment": "值得按需核实异/灵/荒/仙阶位与异兽假丹、灵兽地/天/元丹、荒兽元神的最小分类关系，并区分兽丹与修士丹境；不扩成完整灵兽谱系。"},
+    {"anchor_range": ["SU-000144-P0045", "SU-000144-P0049"], "assessment": "七梅之地、七城城主与青衫老者身份/境界含见闻、推测、传闻；按原归属和不确定程度处理，不需先建完整地域史。"},
+    {"anchor_range": ["SU-000144-P0018", "SU-000144-P0019"], "assessment": "魂血留神识并保护元婴期以下者是有明确条件的局部事实；普通段落查证即可，不建人物/效力史。"}
+  ],
+  "input_hashes": [
+    {"path": "AGENTS.md", "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"},
+    {"path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md", "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"},
+    {"path": "docs/research/translation-preparation/criteria-v3.md", "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"},
+    {"path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md", "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"},
+    {"path": "data/research/translation-preparation/tp3-source-scope-v3.json", "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"},
+    {"path": "scripts/research/translation-preparation/source_read.py", "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"},
+    {"path": "build/zh-critical.txt", "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"}
+  ],
+  "outputs": [
+    {"path": "docs/research/translation-preparation/tp3-b005-blind.md", "sha256": "6CBBB0D7A966B27F164B6ABED5D5DAD5F990586F54331573A52E6A58F9A44C71"},
+    {"path": "build/translation-preparation/tp3-v3/b005-blind.json", "self_sha256": null, "note": "本记录自身哈希在冻结回报中提供，避免自引用。"}
+  ],
+  "limits": ["仅实际完整读取指定 3 源，不声称独立读完 B005 其余 29 源或全批 32 源。", "未读生产稿、其他任务核查稿或根任务札记。", "未做全书查询、未检索外部来源、未生成英文。"]
+}

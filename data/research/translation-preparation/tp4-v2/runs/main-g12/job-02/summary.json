@@ -1,0 +1,218 @@
+{
+  "schema": "tp4-consumer-summary-v2",
+  "artifact_status": "frozen_experimental_candidate",
+  "task_id": "01a1008c-0e5d-7dd2-84bb-5586b14d2d81",
+  "task_identity_source": "本job首thread.started，仅读取日志首行；不用owner或继承ID，不读私有推理。",
+  "access_date": "2026-10-03",
+  "assignment": [
+    "H01-p1",
+    "H02-p1",
+    "H02-p2"
+  ],
+  "completed": true,
+  "stop_after_delivery": true,
+  "artifacts": [
+    {
+      "case_id": "H01",
+      "position": "p1",
+      "body_han_characters": 372,
+      "body_nonwhitespace_characters": 438,
+      "md": {
+        "file": "answer-H01-p1.md",
+        "sha256": "9fdb7818fbcf7fd3dd5c1a4c17f8c84a4e4174ba3eb9d6db1bcb3956c4ee34db"
+      },
+      "json": {
+        "file": "answer-H01-p1.json",
+        "sha256": "ee0824711af0f5403e22de1a5c8aed00690e7a103e0fc1ee195faf6b720646f9"
+      },
+      "case_freeze": {
+        "case_positions": [
+          "p1"
+        ],
+        "frozen_at": "2026-10-03T14:59:58.836901+08:00",
+        "memo_md_sha256": "9fdb7818fbcf7fd3dd5c1a4c17f8c84a4e4174ba3eb9d6db1bcb3956c4ee34db",
+        "mechanism": "本案md/json一次新建，随后设只读；最终summary记录外部哈希。"
+      }
+    },
+    {
+      "case_id": "H02",
+      "position": "p1",
+      "body_han_characters": 394,
+      "body_nonwhitespace_characters": 449,
+      "md": {
+        "file": "answer-H02-p1.md",
+        "sha256": "d3fddcebbe86fcd2dca98f76ad1528414a32c25beb8e71186e96f5321f72288f"
+      },
+      "json": {
+        "file": "answer-H02-p1.json",
+        "sha256": "68517981a8c61f0ca5b7862820032c76be37bc2f4fb424aae146a52382bd2cf5"
+      },
+      "case_freeze": {
+        "case_positions": [
+          "p1",
+          "p2"
+        ],
+        "frozen_together_at": "2026-10-03T15:06:08.635690+08:00",
+        "memo_md_sha256": "d3fddcebbe86fcd2dca98f76ad1528414a32c25beb8e71186e96f5321f72288f",
+        "mechanism": "两位置md/json在同一保存动作新建后一起设只读；最终summary记录外部哈希。"
+      }
+    },
+    {
+      "case_id": "H02",
+      "position": "p2",
+      "body_han_characters": 406,
+      "body_nonwhitespace_characters": 469,
+      "md": {
+        "file": "answer-H02-p2.md",
+        "sha256": "a2caf8fab31f9409b5d1f3a103776d599f08eb99e25d81973cd2c2d93049deba"
+      },
+      "json": {
+        "file": "answer-H02-p2.json",
+        "sha256": "e6a2c985dedb7d48c86886f6c9e32536ac427eddcf8812593645a1803e99d5c1"
+      },
+      "case_freeze": {
+        "case_positions": [
+          "p1",
+          "p2"
+        ],
+        "frozen_together_at": "2026-10-03T15:06:08.635690+08:00",
+        "memo_md_sha256": "a2caf8fab31f9409b5d1f3a103776d599f08eb99e25d81973cd2c2d93049deba",
+        "mechanism": "两位置md/json在同一保存动作新建后一起设只读；最终summary记录外部哈希。"
+      }
+    }
+  ],
+  "conditions": {
+    "condition": "B",
+    "requested_model": "GPT-6.1 Sol",
+    "requested_reasoning_effort": "xhigh",
+    "server_model_verified": false,
+    "server_model": null,
+    "no_claim_requested_model_is_service_proof": true,
+    "v2_full_book_knowledge_narrative_positions": true,
+    "v1_stage_unlock_used": false,
+    "sequential_case_completion": "H01冻结后才读H02；H02两位置源均先完整读，再形成两份备忘。"
+  },
+  "independence": {
+    "not_involved_in_corresponding_material_writing_review_repair_integration": true,
+    "confirmation": "本人仅承担本job分派中文消费，未参与对应材料编写、核查、修补或统合。",
+    "historical_or_other_consumer_answers_read": false,
+    "design_case_criteria_producer_review_integration_drafts_or_other_chats_read": false,
+    "private_reasoning_read": false
+  },
+  "input_versions": {
+    "docs/research/translation-preparation/tp4-consumer-instructions-v2.md": "3BF8D245ACDD124FF2EF86BD1E27EAF86467D447D9F14A4FA800083F28B76DC8",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "docs/research/translation-preparation/tp4-materials-v1.md": "EC1435E261B8AA0941C3F0D7F410D564D885E9F7CE6E77931679720DC175785E",
+    "build/translation-preparation/tp4-v1/source/H01-p1.txt": "3790325B04E902B1E425B50D04FA1C9902CC61A27A9BB9CD1966D9F2A168FEDF",
+    "build/translation-preparation/tp4-v1/source/H02-p1.txt": "D4FC2CFB48DB06915B249905C2F3220216F40415E98812C282F36872CDD288EC",
+    "build/translation-preparation/tp4-v1/source/H02-p2.txt": "CD8FEBCE65751D25C1EF2CAC0D8C224732033B7A6C2AEBBE7718C329AEB2B8E1"
+  },
+  "AGENTS_version_sha256": "a0572b083678f1c6aac4cd91dfa5ae564b344f63469783bd3688d1661adb7737",
+  "actual_reads_by_case": {
+    "H01": {
+      "assigned_units": [
+        "SU-000023"
+      ],
+      "assigned_paragraphs": 35,
+      "assigned_novel_characters": 1964,
+      "extra_original_calls": 3,
+      "extra_whole_units": 5,
+      "extra_full_paragraphs": 173,
+      "extra_full_novel_characters": 10458,
+      "material_calls": 2,
+      "material_entry": "TP-002",
+      "material_full_entry_characters": 371,
+      "material_search_line_characters": 502,
+      "incidental_material_exposure": [
+        "TP-226标题",
+        "TP-227标题及1183/1184限定命中段"
+      ],
+      "incidental_exposure_used": false,
+      "all_displayed_complete": true
+    },
+    "H02": {
+      "assigned_units": [
+        "SU-000155",
+        "SU-000367"
+      ],
+      "assigned_paragraphs": 154,
+      "assigned_novel_characters": 9241,
+      "extra_original_calls": 4,
+      "extra_whole_units": 4,
+      "extra_full_paragraphs": 269,
+      "extra_full_novel_characters": 15768,
+      "extra_query": "死咒术",
+      "extra_query_hit_paragraphs": 55,
+      "extra_query_partial_units": 20,
+      "extra_query_characters_not_separately_measured": true,
+      "material_calls": 2,
+      "material_entry": "TP-015",
+      "material_full_entry_characters": 299,
+      "material_search_line_characters": 22,
+      "incidental_material_exposure": [],
+      "all_displayed_complete": true,
+      "truncation": {
+        "initial_combined_display_truncated": true,
+        "originals_affected": [
+          "SU-000126末部",
+          "SU-000146全文与SU-000147前部"
+        ],
+        "reused_returned_text_supplement": [
+          "SU-000126-P0079—P0087",
+          "SU-000146—SU-000147全文"
+        ],
+        "new_original_invocations_for_supplement": 0,
+        "supplement_display_ranges": 2,
+        "all_missing_original_displayed_and_read_before_writing": true
+      }
+    }
+  },
+  "resource_usage": {
+    "source_read_operations_used": [
+      "window",
+      "query"
+    ],
+    "source_read_prepare_not_used": true,
+    "formal_chinese_nomenclature_tables_not_used": true,
+    "english_novel_platform_catalog_candidates_or_precedents_not_used": true,
+    "whole_material_pool_not_read": true,
+    "material_results_not_treated_as_standard_answers": true,
+    "no_unassigned_case_packages_read": true,
+    "detailed_reading_exposure_adoption_and_revision_logs_embedded_in_answer_json": true
+  },
+  "validation": {
+    "input_sha256_all_match_after_work": true,
+    "required_originals_complete_by_actual_display_and_reading": true,
+    "not_based_on_exit_code": true,
+    "memo_body_matches_md_and_json": true,
+    "all_bodies_under_700_han_and_under_700_nonwhitespace_characters": true,
+    "all_memo_hashes_match_freeze_records": true,
+    "all_answer_files_readonly": true,
+    "H02_positions_frozen_together_with_matching_case_read_logs": true,
+    "counts_are_case_totals_not_summed_between_H02_positions": true,
+    "each_case_extra_original_calls_under_16_material_calls_under_6": true,
+    "extra_whole_units_each_case_under_reference_8": true,
+    "literary_disposition": "消费者本人核对源锚、声音、条件与披露限制；无正式独立审定或接受链。"
+  },
+  "scope_compliance": {
+    "writes_only_current_job": true,
+    "outputs_only_answer_md_json_and_summary_md_json": true,
+    "existing_files_overwritten": false,
+    "host_prompt_request_tmp_stdout_stderr_result_not_written": true,
+    "source_baseline_formal_tables_patches_receipts_gates_locked_artifacts_or_general_research_library_not_modified": true,
+    "new_tools_tasks_helpers_coordination_or_automation_not_created": true,
+    "main_construction_tp5_formal_merge_not_resumed": true,
+    "publish_upload_push_or_global_project_configuration_changes": false,
+    "independent_api_keys_purchase_quota_or_reset_coupon_use": false
+  },
+  "unresolved": [
+    "H01珠面字义及源字异常只留问题，不校改。",
+    "H02不判极境替代第三关需求，不认证魂幡联合施术逼近程度，不增补司马完整姓名和师尊身份。"
+  ],
+  "freeze": {
+    "frozen_at": "2026-10-03T15:08:18.071555+08:00",
+    "summary_md_sha256": "4263ba3723ba6b72923a7c1538e1895033f7a5ffec2f30026162fa95cddf4539",
+    "answer_hashes_locked_in_this_json": true,
+    "formal_acceptance": false
+  }
+}

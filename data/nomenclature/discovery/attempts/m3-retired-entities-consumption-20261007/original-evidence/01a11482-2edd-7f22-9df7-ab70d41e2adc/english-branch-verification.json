@@ -1,0 +1,76 @@
+{
+  "method": "standard schema loader + unique-ID validator + unchanged standard ENPR loop, isolated three real rows",
+  "source_code_path": ".\\build\\cli-construction\\m3-retired-entities-consumption-rework-counter-20261007-ad\\job-01\\isolated\\scripts\\novel_pipeline.py",
+  "source_code_sha256": "3F246EB0983FD0F6D19B76A4A1421CE757FF9C27051F367E0D24B2697AAFAFFF",
+  "line_start": 8857,
+  "line_end": 8921,
+  "standard_branch_sha256": "1CF1A49000B8D0DE306931F1E2FAD22FA95F20B492DA09702776E4EDD205E807",
+  "permission": true,
+  "before": {
+    "errors": [
+      "data/nomenclature/english-precedents.tsv:753: verified English precedent requires completed Chinese research",
+      "data/nomenclature/english-precedents.tsv:949: verified English precedent requires completed Chinese research",
+      "data/nomenclature/english-precedents.tsv:1230: verified English precedent requires completed Chinese research"
+    ],
+    "qualified_professional_research": {
+      "NOM-000620": 1,
+      "NOM-000813": 1,
+      "NOM-001082": 1
+    },
+    "attested_professional_precedents": {}
+  },
+  "after": {
+    "errors": [],
+    "qualified_professional_research": {},
+    "attested_professional_precedents": {}
+  },
+  "negative_cases": {
+    "invalid-id": {
+      "errors": [
+        "data/nomenclature/english-precedents.tsv:753: invalid precedent_id 'ENPR-X'"
+      ],
+      "qualified_professional_research": {},
+      "attested_professional_precedents": {}
+    },
+    "unknown-item": {
+      "errors": [
+        "data/nomenclature/english-precedents.tsv:753: unknown item_id 'NOM-999999'"
+      ],
+      "qualified_professional_research": {},
+      "attested_professional_precedents": {}
+    },
+    "invalid-status": {
+      "errors": [
+        "data/nomenclature/english-precedents.tsv:753: invalid status 'retired'"
+      ],
+      "qualified_professional_research": {},
+      "attested_professional_precedents": {}
+    },
+    "invalid-domain": {
+      "errors": [
+        "data/nomenclature/english-precedents.tsv:753: invalid domain 'invalid'"
+      ],
+      "qualified_professional_research": {},
+      "attested_professional_precedents": {}
+    },
+    "invalid-evidence-type": {
+      "errors": [
+        "data/nomenclature/english-precedents.tsv:753: invalid evidence_type 'invalid'"
+      ],
+      "qualified_professional_research": {},
+      "attested_professional_precedents": {}
+    },
+    "reactivated-verified": {
+      "errors": [
+        "data/nomenclature/english-precedents.tsv:753: verified English precedent requires completed Chinese research"
+      ],
+      "qualified_professional_research": {
+        "NOM-000620": 1
+      },
+      "attested_professional_precedents": {}
+    }
+  },
+  "full_validate_nomenclature_run": false,
+  "full_M3_QA_run": false,
+  "English_literary_acceptance": false
+}

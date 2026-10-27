@@ -1,0 +1,389 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -6219,6 +6219,179 @@
+     )
+ 
+ 
++def _validate_m3_promotion_representation(
++    declaration: Any,
++    *,
++    item: dict[str, str],
++    approved_renderings: list[dict[str, str]],
++    termbase_tables: dict[str, list[dict[str, str]]],
++    producer_task_id: str,
++    label: str,
++    nomenclature_tables: dict[str, list[dict[str, str]]] | None = None,
++    item_record: dict[str, Any] | None = None,
++    producer_attachments: list[dict[str, Any]] | None = None,
++) -> list[str]:
++    """Check exact literary bindings, never infer a relation from spelling."""
++    if not isinstance(declaration, dict):
++        return [f"{label} must be an object"]
++    errors: list[str] = []
++    owner_id = item.get("canonical_owner_id", "")
++    owner_table, id_field, zh_field = (
++        ("terms", "term_id", "zh") if owner_id.startswith("TERM-")
++        else ("entities", "entity_id", "zh_canonical")
++        if owner_id.startswith("ENT-") else ("", "", "")
++    )
++    owners = [
++        row for row in termbase_tables.get(owner_table, [])
++        if row.get(id_field) == owner_id
++    ]
++    if len(owners) != 1 or owners[0].get("status") != "approved":
++        errors.append(f"{label} requires one approved owner of the declared type")
++    if len(approved_renderings) != 1:
++        errors.append(f"{label} requires one approved rendering for this item")
++    owner = owners[0] if len(owners) == 1 else {}
++    rendering = approved_renderings[0] if len(approved_renderings) == 1 else {}
++    def declared_value(field_name: str, alternate: str | None = None) -> Any:
++        fields = [key for key in (field_name, alternate) if key and key in declaration]
++        if len(fields) == 2 and declaration[fields[0]] != declaration[fields[1]]:
++            errors.append(f"{label}.{field_name} conflicts with {alternate}")
++        return declaration.get(fields[0]) if fields else None
++
++    for field_name, expected_value in {
++        "item_id": item.get("item_id"),
++        "item_zh_form": item.get("zh_form"),
++        "canonical_owner_id": owner_id,
++        "owner_zh_form": owner.get(zh_field),
++        "owner_english_preferred": owner.get("en_preferred"),
++        "selected_rendering_id": rendering.get("rendering_id"),
++        "selected_english_form": rendering.get("english_form"),
++        "producer_task_id": producer_task_id,
++    }.items():
++        alternate = {
++            "owner_zh_form": "canonical_owner_zh",
++            "owner_english_preferred": "canonical_owner_english_form",
++        }.get(field_name)
++        if not isinstance(expected_value, str) or declared_value(field_name, alternate) != expected_value:
++            errors.append(f"{label}.{field_name} does not match the governed item/owner/rendering/producer")
++    # Presence is a transport requirement. Literary adequacy belongs to P/C/A;
++    # no relationship enum, length threshold, or automatic grammar rule applies.
++    for field_name, alternate in (
++        ("relation", "relation_type"),
++        ("literary_reason", "literary_disposition"),
++        ("conditions_and_limits", "applicability"),
++    ):
++        value = declared_value(field_name, alternate)
++        if not isinstance(value, str) or not value.strip():
++            errors.append(f"{label}.{field_name} must explicitly record the literary judgment")
++    # A declared structural relation must reach the actual governed row. The
++    # prefixes select existing table schemas, not literary relationship enums.
++    if any(key in declaration for key in ("relation_id", "representation_kind", "conditional_carrier_key")):
++        relation_id = declaration.get("relation_id")
++        if not isinstance(declaration.get("representation_kind"), str) or not declaration["representation_kind"].strip():
++            errors.append(f"{label}.representation_kind must retain the explicit P expression")
++        anchor = declaration.get("source_anchor")
++        if not isinstance(anchor, str) or not re.fullmatch(r"[A-Z]+-[0-9]{6}-P[0-9]{4}", anchor):
++            errors.append(f"{label}.source_anchor is not an exact paragraph anchor")
++        if isinstance(relation_id, str) and relation_id.startswith("TERMVAR-"):
++            relations = [row for row in termbase_tables.get("term-variants", [])
++                         if row.get("term_variant_id") == relation_id]
++            expected_relation = {
++                "term_id": owner_id, "zh_variant": item.get("zh_form"),
++                "relation_type": declared_value("relation", "relation_type"),
++                "first_source_unit": anchor.rsplit("-P", 1)[0] if isinstance(anchor, str) else None,
++                "status": "approved",
++            }
++            if (not owner_id.startswith("TERM-") or len(relations) != 1
++                    or any(relations[0].get(key) != value for key, value in expected_relation.items())
++                    or declaration.get("relation_zh_form") != item.get("zh_form")
++                    or anchor != item.get("context_anchor")):
++                errors.append(f"{label}.relation_id does not bind the exact approved TERMVAR/item/owner/anchor")
++        elif isinstance(relation_id, str) and relation_id.startswith("FORM-"):
++            relations = [row for row in (nomenclature_tables or {}).get("forms", [])
++                         if row.get("form_id") == relation_id]
++            expected_relation = {
++                "item_id": item.get("item_id"), "zh_form": owner.get(zh_field),
++                "relation_type": declared_value("relation", "relation_type"),
++                "context_anchor": anchor,
++            }
++            if (len(relations) != 1
++                    or any(relations[0].get(key) != value for key, value in expected_relation.items())
++                    or declaration.get("relation_zh_form") != owner.get(zh_field)):
++                errors.append(f"{label}.relation_id does not bind the exact FORM/item/owner/anchor")
++            carrier_key = {"item_id": item.get("item_id"), "form_id": relation_id, "source_anchor": anchor}
++            if declaration.get("conditional_carrier_key") != carrier_key:
++                errors.append(f"{label}.conditional_carrier_key does not match the exact FORM binding")
++            uses = (item_record or {}).get("actual_uses")
++            carrier = uses.get("conditional_carrier") if isinstance(uses, dict) else None
++            if not isinstance(carrier, dict):
++                errors.append(f"{label}.conditional_carrier is missing")
++            else:
++                for key, value in {
++                    "item_id": item.get("item_id"), "english_main_lexeme": rendering.get("english_form"),
++                    "producer_task_id": producer_task_id,
++                }.items():
++                    if carrier.get(key) != value:
++                        errors.append(f"{label}.conditional_carrier.{key} has drifted")
++                forms = carrier.get("conditional_forms")
++                forms = forms if isinstance(forms, list) else []
++                matches = [row for row in forms if isinstance(row, dict) and row.get("form_id") == relation_id]
++                expected_form = {
++                    **carrier_key, "form": owner.get("en_preferred"), "zh_form": owner.get(zh_field),
++                    "canonical_owner_id": owner_id, "canonical_zh": owner.get(zh_field),
++                    "canonical_english": owner.get("en_preferred"),
++                }
++                expected_form.pop("item_id")
++                if (len(matches) != 1 or any(matches[0].get(key) != value for key, value in expected_form.items())
++                        or not isinstance(matches[0].get("condition"), str) or not matches[0]["condition"].strip()
++                        or not isinstance(matches[0].get("relation"), str) or not matches[0]["relation"].strip()
++                        or not isinstance(carrier.get("local_limit"), str) or not carrier["local_limit"].strip()):
++                    errors.append(f"{label}.conditional_carrier must retain the exact form and explicit conditions")
++                # The inline carrier must equal its actual hash-locked JSONL
++                # attachment row; a summary or a side draft cannot substitute.
++                attachments = [ref for ref in (producer_attachments or []) if isinstance(ref, dict)
++                               and isinstance(ref.get("formal_target_path"), str)
++                               and Path(ref["formal_target_path"]).name == "conditional-forms-and-local-limits.jsonl"]
++                if len(attachments) != 1:
++                    errors.append(f"{label}.conditional_carrier requires one locked attachment")
++                else:
++                    try:
++                        ref = attachments[0]
++                        path = _m2_locked_reference({"path": ref["formal_target_path"], "sha256": ref.get("sha256")})
++                        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
++                        matches = [row for row in rows if isinstance(row, dict) and row.get("item_id") == item.get("item_id")]
++                        if len(matches) != 1 or matches[0] != carrier:
++                            errors.append(f"{label}.conditional_carrier differs from the locked attachment row")
++                    except (PipelineError, OSError, ValueError) as exc:
++                        errors.append(f"{label}.conditional_carrier attachment: {exc}")
++        else:
++            errors.append(f"{label}.relation_id has no supported structural table binding")
++    evidence = declaration.get("evidence")
++    if not isinstance(evidence, list) or not evidence:
++        errors.append(f"{label}.evidence must contain locked references")
++    else:
++        for index, reference in enumerate(evidence):
++            try:
++                # Keep optional locators and literary text in the locked P;
++                # use the existing workspace-relative attachment hash check.
++                _m2_locked_reference({
++                    key: reference.get(key) for key in ("path", "sha256")
++                } if isinstance(reference, dict) else reference)
++            except (PipelineError, OSError) as exc:
++                errors.append(f"{label}.evidence[{index}]: {exc}")
++    return errors
++
++
++def _is_chinese_orthographic_reference(source: dict[str, str] | None) -> bool:
++    """Metadata eligibility only; the accepted exact N2 route decides its use."""
++    return bool(
++        source
++        and source.get("language", "").split("-", 1)[0] == "zh"
++        and source.get("tier") in {"authoritative-reference", "institutional-terminology"}
++        and source.get("source_kind") == "institutional-reference"
++        and source.get("authority_level") == "institutional"
++    )
++
++
+ def validate_m3_n2n4_batch_artifacts(
+     *,
+     batch: dict[str, Any],
+@@ -6233,6 +6406,7 @@
+     dossier_path: str,
+     subject_sha256: str,
+     m2_snapshot_path: Path = M2_NOMENCLATURE_SNAPSHOT_PATH,
++    receipt_path: Path | None = None,
+     _m2_acceptance_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None,
+     _current_critical_sha256: str | None = None,
+ ) -> dict[str, Any]:
+@@ -6296,6 +6470,8 @@
+     for row in tables["english-precedents"]:
+         precedents_by_item[row["item_id"]].append(row)
+ 
++    promotion_representations: dict[str, dict[str, Any]] = {}
++    pinyin_source_routes: dict[str, dict[str, Any]] = {}
+     producer, artifact_errors = _read_m1_json_artifact(
+         dossier_path, label="M3 N2-N4 producer dossier"
+     )
+@@ -6394,6 +6570,19 @@
+                             == "en"
+                         )
+                     }
++                    orthographic_source_ids = {
++                        row["source_id"] for row in precedents_by_item[item_id]
++                        if row["status"] == "verified"
++                        and row["evidence_type"] == "analytical-equivalent"
++                        and row["source_id"] in source_ids
++                        and _is_chinese_orthographic_reference(research_source_metadata.get(row["source_id"]))
++                    } if disposition == "proper-name-pinyin-route" else set()
++                    if orthographic_source_ids:
++                        justification = n2.get("justification")
++                        if not isinstance(justification, str) or not justification.strip():
++                            errors.append(f"{label}.n2_correspondence.justification must state the pinyin source application")
++                        else:
++                            pinyin_source_routes[item_id] = n2
+                     depth = item_owners[item_id].get("depth")
+                     if disposition == "not-applicable-low-risk-local" and depth != "D":
+                         warnings.append(
+@@ -6403,7 +6592,7 @@
+                         "attested-professional-correspondence",
+                         "analytical-equivalent",
+                         "proper-name-pinyin-route",
+-                    } and not qualified_source_ids:
++                    } and not qualified_source_ids and not orthographic_source_ids:
+                         warnings.append(
+                             f"{label}: selected N2 route has no linked qualified professional source"
+                         )
+@@ -6490,6 +6679,22 @@
+                     approved_form = (
+                         approved[0]["english_form"] if len(approved) == 1 else None
+                     )
++                    if "promotion_representation" in n4:
++                        declaration = n4["promotion_representation"]
++                        declaration_errors = _validate_m3_promotion_representation(
++                            declaration,
++                            item=item_owners[item_id],
++                            approved_renderings=approved,
++                            termbase_tables=termbase_tables,
++                            producer_task_id=producer_receipt.get("task_id", ""),
++                            label=f"{label}.n4_system_review.promotion_representation",
++                            nomenclature_tables=tables,
++                            item_record=record,
++                            producer_attachments=producer.get("attachments", []),
++                        )
++                        errors.extend(declaration_errors)
++                        if not declaration_errors:
++                            promotion_representations[item_id] = declaration
+                     for field_name, expected_value in {
+                         "canonical_owner_id": item_owners[item_id].get(
+                             "canonical_owner_id"
+@@ -6624,7 +6829,56 @@
+                 errors.append(
+                     f"{label}.canonical_owner_id does not match the final ledgers"
+                 )
+-    return {"errors": errors, "warnings": warnings}
++    if promotion_representations or pinyin_source_routes:
++        # This optional return must carry an accepted exact chain, even when
++        # this validator is called directly rather than by validate_nomenclature.
++        try:
++            registry_rows = _read_exact_tsv_rows(
++                receipt_path or TASK_RECEIPTS_PATH, TASK_RECEIPT_HEADER,
++                label="M3 promotion representation receipt registry", require_rows=True,
++            )
++            for receipt_id, receipt in zip(
++                (producer_receipt_id, review_receipt_id, adjudication_receipt_id),
++                (producer_receipt, review_receipt, adjudication_receipt), strict=True,
++            ):
++                registered = [row for row in registry_rows if row["receipt_id"] == receipt_id]
++                if len(registered) != 1 or any(
++                    registered[0][key] != receipt.get(key) for key in TASK_RECEIPT_HEADER
++                ):
++                    errors.append("M3 promotion representation receipt differs from the actual registry")
++        except (PipelineError, OSError) as exc:
++            errors.append(f"M3 promotion representation receipt registry: {exc}")
++        current_subject = m3_n2n4_batch_subject_sha256(
++            item_ids, item_owners=item_owners, tables=tables,
++            research_source_metadata=research_source_metadata,
++            termbase_tables=termbase_tables,
++        )
++        if subject_sha256 != current_subject:
++            errors.append("M3 promotion representation subject does not match the current package")
++        errors.extend(validate_receipt_chain(
++            receipts, producer_receipt_id=producer_receipt_id,
++            review_receipt_id=review_receipt_id,
++            adjudication_receipt_id=adjudication_receipt_id,
++            stage="M3", scope_id=batch["batch_id"], dossier_path=dossier_path,
++            subject_sha256=current_subject,
++        ))
++        for receipt in (producer_receipt, review_receipt, adjudication_receipt):
++            try:
++                _m2_locked_reference({
++                    "path": receipt["output_path"], "sha256": receipt["output_sha256"],
++                })
++            except (PipelineError, OSError) as exc:
++                errors.append(f"M3 promotion representation chain output: {exc}")
++        for child, parent in (
++            (review_receipt, producer_receipt), (adjudication_receipt, review_receipt),
++        ):
++            if child.get("input_sha256") != parent["output_sha256"]:
++                errors.append("M3 promotion representation chain input hash has drifted")
++    return {
++        "errors": errors, "warnings": warnings,
++        "promotion_representations": promotion_representations if not errors else {},
++        "pinyin_source_routes": pinyin_source_routes if not errors else {},
++    }
+ 
+ 
+ def _canonical_m2_snapshot_is_reopened(
+@@ -8011,6 +8265,8 @@
+     accepted_english_dossiers: Counter[str] = Counter()
+     accepted_m2_membership: dict[str, dict[str, str]] = {}
+     accepted_m3_membership: dict[str, dict[str, str]] = {}
++    accepted_promotion_representations: dict[str, dict[str, Any]] = {}
++    accepted_pinyin_source_routes: dict[str, dict[str, Any]] = {}
+     dossier_no_upstream_items: set[str] = set()
+     active_dossier_keys: set[tuple[str, str]] = set()
+     m2_rows_by_item: dict[str, dict[str, str]] = {}
+@@ -8437,6 +8693,7 @@
+                     dossier_path=dossier_path,
+                     subject_sha256=subject_sha256,
+                     m2_snapshot_path=effective_m2_snapshot_path,
++                    receipt_path=receipt_path,
+                     _m2_acceptance_reuse=m3_m2_reuse,
+                     _current_critical_sha256=critical_sha256,
+                 )
+@@ -8458,6 +8715,22 @@
+                     "review_receipt_id": review_id,
+                     "adjudication_receipt_id": adjudication_id,
+                 }
++                declaration = artifact_report.get("promotion_representations", {}).get(item_id)
++                pinyin_route = artifact_report.get("pinyin_source_routes", {}).get(item_id)
++                if pinyin_route is not None:
++                    accepted_pinyin_source_routes[item_id] = pinyin_route
++                if declaration is not None:
++                    accepted_promotion_representations[item_id] = {
++                        **accepted_m3_membership[item_id],
++                        "producer_output_sha256": receipts["by_id"][producer_id]["output_sha256"],
++                        "dossier_path": dossier_path,
++                        "item_subject_sha256": nomenclature_item_subject_sha256(
++                            item_id, "M3", item_owners=item_owners, tables=tables,
++                            research_source_metadata=research_source_metadata,
++                            termbase_tables=loaded_seed_tables,
++                        ),
++                        "promotion_representation": declaration,
++                    }
+ 
+     alignment_issue_metadata: dict[str, dict[str, str]] = {}
+     alignment_issue_links: set[tuple[str, str, str]] = set()
+@@ -8927,11 +9200,18 @@
+                     or source_metadata["language"].split("-", 1)[0] == "en"
+                 )
+             )
+-            if not professional_source:
++            pinyin_route = accepted_pinyin_source_routes.get(row["item_id"], {})
++            orthographic_support = bool(
++                row["evidence_type"] == "analytical-equivalent"
++                and pinyin_route.get("disposition") == "proper-name-pinyin-route"
++                and row["source_id"] in pinyin_route.get("source_ids", [])
++                and _is_chinese_orthographic_reference(source_metadata)
++            )
++            if not professional_source and not orthographic_support:
+                 errors.append(
+                     f"{prefix}: verified English precedent requires a qualified English-language professional source"
+                 )
+-            else:
++            if professional_source:
+                 qualified_professional_research[row["item_id"]] += 1
+             if row["evidence_type"] == "attested":
+                 if professional_source:
+@@ -9074,6 +9354,10 @@
+                         and variant["status"] == "approved"
+                         and term["en_preferred"] == english_form
+                     )
++            # Only this invocation's fully validated accepted package can
++            # supply a representation. There is no caller override/allowlist.
++            if not promoted and item_id in accepted_promotion_representations:
++                promoted = True
+             canonical_promotions[item_id] = promoted
+     active_item_by_id = {row["item_id"]: row for row in active_items}
+     if external_route:
+@@ -9506,6 +9790,7 @@
+         "accepted_m3_dossiers": sum(accepted_english_dossiers.values()),
+         "task_receipts_valid": bool(receipts["valid"]),
+         "canonical_promotions": sum(canonical_promotions.values()),
++        "accepted_promotion_representations": accepted_promotion_representations,
+         "canonical_promotion_complete": canonical_promotion_complete,
+         "chinese_projection_sha256": chinese_projection_sha256,
+         "english_projection_sha256": english_projection_sha256,

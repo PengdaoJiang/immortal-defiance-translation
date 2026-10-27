@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-06T08:27:38.707058+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-06T08:18:55.577202+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m3-entry-reuse-technical-counter-20261006.txt",
+      "prompt_sha256": "5833dd9ad105c16dcab0bbfff147184c6e3356f11117ef779c3ffedfca321096",
+      "task_id": "01a1104b-5859-7073-b20e-5acde3e71800",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\f544b3844e0f14e9\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\m3-entry-reuse-technical-counter-20261006-n\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\m3-entry-reuse-technical-counter-20261006-n\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 965662,
+          "cached_input_tokens": 854528,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15892,
+          "reasoning_output_tokens": 3754
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 48432,
+      "exit_code": 0,
+      "result_sha256": "541d2e7eddabfb1c2db328fda1d8968bd62e3b453ebc46f23d5daac3c952e41f",
+      "finished_at": "2026-10-06T08:27:38.705675+00:00",
+      "elapsed_seconds": 523.13
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

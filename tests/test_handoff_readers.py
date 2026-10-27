@@ -5,8 +5,11 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from scripts import pipeline_governance as g
+from scripts import editorial_delta as delta
+from scripts import project_paths
 
 
 class HandoffReadersTests(unittest.TestCase):
@@ -62,6 +65,107 @@ class HandoffReadersTests(unittest.TestCase):
             for extra in ({"sha256": "F" * 64}, {"bytes": 4}):
                 with self.subTest(extra=extra), self.assertRaises(ValueError):
                     g.verify_handoff_files({"outputs": [{**self.ref, **extra}]}, kind="outputs", workspace_root=root)
+
+    def test_explicit_domain_reader_checks_original_lock_without_global_lookup(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            domain = root / "data/editorial/m5/local/producer.md"
+            domain.parent.mkdir(parents=True)
+            domain.write_bytes(b"proof")
+            ref = {**self.ref, "path": "build/old-job/producer.md"}
+            document = {"outputs": [ref]}
+            before = copy.deepcopy(document)
+            view = delta.PinnedEditorialView(root, [{
+                "path": ref["path"], "storage_path": domain.relative_to(root).as_posix(),
+                "sha256": ref["sha256"],
+            }])
+            with mock.patch.object(project_paths, "_load_index", create=True, side_effect=AssertionError("no global lookup")):
+                report = g.verify_handoff_files(document, kind="outputs", workspace_root=root,
+                                                byte_reader=view.read_bytes)
+                view.verify()
+            self.assertEqual(report, {"kind": "outputs", "checked_files": 1})
+            self.assertEqual(document, before)
+
+    def test_explicit_reader_never_falls_back_and_keeps_original_hash_and_size_checks(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / self.ref["path"]).write_bytes(b"proof")
+            missing = mock.Mock(side_effect=FileNotFoundError("undeclared original"))
+            with self.assertRaises(FileNotFoundError):
+                g.verify_handoff_files({"files": [self.ref]}, kind="inputs", workspace_root=root,
+                                       byte_reader=missing)
+            missing.assert_called_once_with(self.ref["path"])
+            for reader, ref in ((lambda _: b"wrong", self.ref),
+                                (lambda _: "proof", self.ref),
+                                (lambda _: b"proof", {**self.ref, "bytes": 4}),
+                                (42, self.ref)):
+                with self.subTest(reader=reader, ref=ref), self.assertRaises(ValueError):
+                    g.verify_handoff_files({"files": [ref]}, kind="inputs", workspace_root=root,
+                                           byte_reader=reader)
+
+    def test_domain_directory_reads_locked_outputs_without_aliases_or_input_replay(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            domain = root / "data/editorial/m5/local/producer"
+            domain.mkdir(parents=True)
+            (domain / "producer.md").write_bytes(b"proof")
+            inputs = json.dumps({"files": [{**self.ref, "path": "build/closed-history/missing.txt"}]}).encode()
+            (domain / "input-locks.json").write_bytes(inputs)
+            refs = [{**self.ref, "path": "build/job/producer.md"},
+                    {"path": "build/job/input-locks.json", "sha256": hashlib.sha256(inputs).hexdigest().upper(), "bytes": len(inputs)}]
+            document = {"outputs": refs}
+            before = copy.deepcopy(document)
+            with mock.patch.object(project_paths, "_load_index", create=True, side_effect=AssertionError("no global lookup")):
+                self.assertEqual(g.verify_handoff_files(document, kind="outputs", workspace_root=root,
+                                                        domain_directory=domain)["checked_files"], 2)
+            self.assertEqual(document, before)
+            with self.assertRaises(ValueError):
+                g.verify_handoff_files(document, kind="inputs", workspace_root=root, domain_directory=domain)
+            with self.assertRaises(ValueError):
+                g.verify_handoff_files(document, kind="outputs", workspace_root=root,
+                                       domain_directory=domain, byte_reader=lambda _: b"proof")
+            (domain / "producer.md").unlink()
+            old = root / "build/job/producer.md"
+            old.parent.mkdir(parents=True)
+            old.write_bytes(b"proof")
+            with self.assertRaises(FileNotFoundError):
+                g.verify_handoff_files(document, kind="outputs", workspace_root=root, domain_directory=domain)
+
+    def test_existing_signed_archive_mapping_selects_only_declared_domain_originals(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            domain = root / "data/editorial/m5/local/handoff"
+            domain.mkdir(parents=True)
+            target = root / "data/nomenclature/batches/attempts/package.producer.md"
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b"proof")
+            source = {**self.ref, "path": "build/job/sub/producer.md"}
+            mapping = {"mapping": [{"source": source, "target_path": target.relative_to(root).as_posix()}]}
+
+            def document():
+                raw = json.dumps(mapping).encode()
+                (domain / "archive-mapping.json").write_bytes(raw)
+                return {"files": [source, {"path": "build/job/archive-mapping.json",
+                                          "sha256": hashlib.sha256(raw).hexdigest().upper(), "bytes": len(raw)}]}
+
+            doc = document()
+            with mock.patch.object(project_paths, "_load_index", create=True, side_effect=AssertionError("no global lookup")):
+                self.assertEqual(g.verify_handoff_files(doc, kind="outputs", workspace_root=root,
+                                                        domain_directory=domain, archive_mapping="archive-mapping.json")["checked_files"], 2)
+            (domain / "archive-mapping.json").write_bytes(b"{}")
+            with self.assertRaises(ValueError):
+                g.verify_handoff_files(doc, kind="outputs", workspace_root=root,
+                                       domain_directory=domain, archive_mapping="archive-mapping.json")
+            for bad in ("build/job/producer.md", "data/archive/producer.md", "../outside.md"):
+                mapping["mapping"][0]["target_path"] = bad
+                with self.subTest(target=bad), self.assertRaises(ValueError):
+                    g.verify_handoff_files(document(), kind="outputs", workspace_root=root,
+                                           domain_directory=domain, archive_mapping="archive-mapping.json")
+            mapping["mapping"][0]["target_path"] = target.relative_to(root).as_posix()
+            mapping["mapping"][0]["source"] = {**source, "sha256": "F" * 64}
+            with self.assertRaises(ValueError):
+                g.verify_handoff_files(document(), kind="outputs", workspace_root=root,
+                                       domain_directory=domain, archive_mapping="archive-mapping.json")
 
     def test_declared_projection_and_dates(self):
         declared = json.loads('{"id":"SU206","created_at":"2026-10-25T12:20:15Z","count":51}')

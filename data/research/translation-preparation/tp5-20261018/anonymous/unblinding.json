@@ -1,0 +1,35 @@
+{
+  "scope": "M4 integrated TP5; reveal only after anonymous content judgments are frozen",
+  "mapping": {
+    "PILOT-004": {
+      "X": "A",
+      "Y": "B"
+    },
+    "PILOT-005": {
+      "X": "B",
+      "Y": "A"
+    },
+    "PILOT-006": {
+      "X": "A",
+      "Y": "B"
+    }
+  },
+  "assignment": "Preselected alternating labels in root orchestration before consumer launch; not randomization.",
+  "sources": [
+    {
+      "condition": "A",
+      "task_id": "01a14d4c-a00b-73a3-ac1c-f1de12b97529",
+      "translation_path": "build/cli-construction/m4-tp5-consumers-20261018/job-01/translation.json",
+      "translation_sha256": "D0D7C0AE714DF1F4079E784F6276D32C7A6485B3D2D0DB962C2B7782E4B4168F",
+      "extra_tp_material": false
+    },
+    {
+      "condition": "B",
+      "task_id": "01a14d4c-a056-70f1-8157-3de97e637f35",
+      "translation_path": "build/cli-construction/m4-tp5-consumers-20261018/job-02/translation.json",
+      "translation_sha256": "A785F27432EF58704B025E039723442C804C8B06C22168571C623C11D867B5DC",
+      "extra_tp_material": true
+    }
+  ],
+  "method": "Parse each frozen translation.json; copy the complete target_segments arrays unchanged, preserving array order, IDs, source IDs and all en strings. Add only sample and X/Y wrappers. No notes, identities, condition, cost or producer argument is placed in the anonymous file. JSON wrapper whitespace is not original file byte identity; exact parsed target_segments equality is verified."
+}

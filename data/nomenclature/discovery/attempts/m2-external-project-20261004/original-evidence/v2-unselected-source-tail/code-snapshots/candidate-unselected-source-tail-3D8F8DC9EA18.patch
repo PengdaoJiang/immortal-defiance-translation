@@ -1,0 +1,15 @@
+diff --git a/scripts/novel_pipeline.py b/scripts/novel_pipeline.py
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -8547,7 +8547,10 @@ def validate_nomenclature(
+                     "producer_receipt_id"
+                 ]:
+                     errors.append(f"{prefix}: evidence receipt is not the item's M2 package producer")
+-            if row["source_id"] and row["source_id"] not in known_research_sources:
++            # v2 historical claims retain their original source IDs without
++            # requiring those unselected sources in the current registry.
++            if (current_claim_receipt and row["source_id"]
++                    and row["source_id"] not in known_research_sources):
+                 errors.append(
+                     f"{prefix}: unknown source_id {row['source_id']!r}"
+                 )

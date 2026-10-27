@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "successor input lock; no acceptance implied",
+  "inputs": [
+    {
+      "name": "ET02 handoff",
+      "path": "build/cli-construction/m3-final-combination-and-en04-verification-20261011-et/job-02/build/handoff.md",
+      "sha256": "9A9639B2BE7C9A6161737C48C5448212C7F58C99324EDA2BD8D49AC6E53ABD0E"
+    },
+    {
+      "name": "ET02 manifest",
+      "path": "build/cli-construction/m3-final-combination-and-en04-verification-20261011-et/job-02/build/candidate-combination/manifest.json",
+      "sha256": "36375F75EA45D20D2F8339541837820B0D0CF1BA8236AD12F635E7600FF08C38"
+    },
+    {
+      "name": "ET02 generator",
+      "path": "build/cli-construction/m3-final-combination-and-en04-verification-20261011-et/job-02/build/combine_candidate.py",
+      "sha256": "E61CA8D64C9C7265363C0934DEEF0539AE8A1C73C28320289E6725D9E114089A"
+    },
+    {
+      "name": "ET02 candidate output lock",
+      "path": "build/cli-construction/m3-final-combination-and-en04-verification-20261011-et/job-02/build/candidate-combination/output-locks.json",
+      "sha256": "5E757C0464B0E950708E9815C4D67BB44B9205312E689283145B3557ED6D25E1",
+      "locked_file_count": 500
+    },
+    {
+      "name": "EV verification report",
+      "path": "build/cli-construction/m3-et-combination-independent-verification-20261011-ev/job-01/verification-report.md",
+      "sha256": "BA35D7D8CE19DD733BC234B4DD2E280E966E63168A6482FC8C24A51ED4C4427A"
+    },
+    {
+      "name": "EV verification locks",
+      "path": "build/cli-construction/m3-et-combination-independent-verification-20261011-ev/job-01/build/verification-locks.json",
+      "sha256": "1FF83133DDF80B947B4558831A1B20C34B8324C15900B84922B6A8C5ED16D718"
+    },
+    {
+      "name": "EN04 cross-package candidate with exact P/A fields",
+      "path": "candidate-combination/evidence/streams/EN04/candidate/cross-package-interfaces-for-root.jsonl",
+      "sha256": "BAC97DBCEDAD04477EB49C72C6DA6AE6624859FBA2ABA9743350FB5FA25A2EF7"
+    },
+    {
+      "name": "EN04 handoff lock",
+      "path": "candidate-combination/evidence/streams/EN04/handoff-locks.json",
+      "sha256": "BCF9E968BA72FB041C25BE7A23AC4A51EC238F19AFD861C0129DCD9591A3A89C",
+      "correct_length": 64
+    },
+    {
+      "name": "BX precise-delta P source",
+      "path": "build/cli-construction/m3-artifacts-titles-local-producers-20261007-bx/job-02/precise-delta.json",
+      "sha256": "1DE78D613E46B9AD2B5E2378BA31BCFD54615331EC2D6605BACA1B1B1A45B81A"
+    }
+  ],
+  "continuation_script_sha256": "0FE8BC8E25EF297250C0530AD5236DAD1B47EB5A6593A57A93A6FCA3EA72DE6A",
+  "method": "verify the locked 500-file ET02 candidate, copy it to this job, apply exact selector-bound values to current after consumers, then lock every successor output"
+}

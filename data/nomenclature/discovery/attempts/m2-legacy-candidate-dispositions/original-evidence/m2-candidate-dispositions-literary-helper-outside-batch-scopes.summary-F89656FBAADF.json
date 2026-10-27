@@ -1,0 +1,133 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-outside-batch-scopes.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence-summary",
+  "frozen_set": {
+    "freeze_boundary": "before-2026-08-30T16:36:38+08:00",
+    "freeze_boundary_evidence": "m2-n0-post-candidates-expected-order-authoritative-helper-777-786.jsonl had not yet appeared when the authoritative 25-row scan was frozen; its filesystem mtime is 2026-08-30T16:36:38+08:00.",
+    "set_definition": "仅扫描三类权威文件：m2-n0-post-inventory-new-item-candidates-helper-authoritative-*、m2-n0-post-candidates-producer-*、m2-n0-post-candidates-expected-order-authoritative-helper-*。实际导入 recall_specs.py 后取 early/middle/late extension 已合并的 runtime BATCH_SCOPES 并求并集；候选 recorded first_anchor 所属 scope 不在该并集即纳入。source_scope_id 只表示发现／记录位置，不参与筛选。",
+    "runtime_batch_count": 101,
+    "runtime_scope_entry_count": 1172,
+    "runtime_source_unit_scope_count": 1163,
+    "runtime_non_source_scope_count": 9,
+    "candidate_count": 25,
+    "first_scope_count": 21,
+    "candidate_keys": [
+      "魔火|SU-000104-P0022|SU-000469",
+      "地帅|SU-000573-P0045|SU-000573",
+      "赵传文|SU-000659-P0024|SU-000659",
+      "混元丹|SU-001158-P0047|SU-001159",
+      "戾气|SU-000099-P0033|SU-000235",
+      "仙山之魂|SU-000705-P0031|SU-000724",
+      "李家|SU-000736-P0022|SU-000755",
+      "破灭禁制|SU-000742-P0036|SU-000815",
+      "破灭心禁|SU-000742-P0004|SU-000815",
+      "因果之道|SU-000657-P0032|SU-000836",
+      "阴阳双鱼|SU-000831-P0023|SU-000836",
+      "古妖|SU-000477-P0008|SU-000838",
+      "封仙之战|SU-000830-P0009|SU-000853",
+      "联盟通道|SU-000826-P0025|SU-000869",
+      "大王朝|SU-000880-P0013|SU-000887",
+      "抽星魂|SU-000672-P0007|SU-000889",
+      "移形|SU-000824-P0036|SU-000897",
+      "仙豆|SU-000877-P0028|SU-000901",
+      "古神幼子|SU-000826-P0039|SU-000908",
+      "五行灵体|SU-000705-P0061|SU-000914",
+      "仙卫傀儡之术|SU-000878-P0001|SU-000940",
+      "朱雀像|SU-000886-P0045|SU-001013",
+      "本命符文|SU-000793-P0060|SU-001015",
+      "大漠孤烟图|SU-001004-P0031|SU-001008",
+      "大漠孤烟|SU-001004-P0031|SU-001008"
+    ]
+  },
+  "post_freeze_drift": {
+    "excluded_from_this_frozen_set": true,
+    "source_file": "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-777-786.jsonl",
+    "new_outside_scope_candidate_count": 3,
+    "new_first_scope_count": 2,
+    "candidate_keys": [
+      "古妖九灵|SU-000983-P0035|SU-001048",
+      "九灵合一|SU-000987-P0038|SU-001048",
+      "九灵|SU-000987-P0043|SU-001048"
+    ],
+    "next_action": "下一轮对全池重扫并单独处置；不得回写改变本轮25条审计母集。"
+  },
+  "disposition_distribution": {
+    "new-item": 18,
+    "existing-form": 7,
+    "merge-existing": 0,
+    "form-of-new-item": 0,
+    "reject-generic": 0
+  },
+  "reopen_policy": "requires_batch_reopen=true 仅表示本候选将新增以其真实首锚归属该自然批次的 canonical item，从而改变N0 item分母；existing-form只投影到既有owner，本行标false。若同一自然批次另有new-item，该批次仍整体重开。",
+  "requires_batch_reopen_row_count": 18,
+  "requires_batch_reopen_first_scopes": [
+    "SU-000099",
+    "SU-000104",
+    "SU-000477",
+    "SU-000573",
+    "SU-000659",
+    "SU-000672",
+    "SU-000705",
+    "SU-000736",
+    "SU-000742",
+    "SU-000793",
+    "SU-000824",
+    "SU-000826",
+    "SU-000877",
+    "SU-000878",
+    "SU-000880",
+    "SU-001004",
+    "SU-001158"
+  ],
+  "natural_review_batches_to_reopen": [
+    "M2-N0-V02-04",
+    "M2-N0-V06-02",
+    "M2-N0-V06-10",
+    "M2-N0-V07-02",
+    "M2-N0-V07-03",
+    "M2-N0-V07-06",
+    "M2-N0-V07-08",
+    "M2-N0-V07-09",
+    "M2-N0-V07-13",
+    "M2-N0-V07-16",
+    "M2-N0-V08-01",
+    "M2-N0-V08-11",
+    "M2-N0-V09-03"
+  ],
+  "existing_form_rows_not_independently_requiring_denominator_reopen": [
+    "仙山之魂",
+    "破灭禁制",
+    "因果之道",
+    "阴阳双鱼",
+    "封仙之战",
+    "古神幼子",
+    "朱雀像"
+  ],
+  "corrected_first_anchors": {
+    "古妖": {
+      "candidate_first_anchor": "SU-000477-P0008",
+      "final_first_anchor": "SU-000477#heading"
+    },
+    "大王朝": {
+      "candidate_first_anchor": "SU-000880-P0013",
+      "final_first_anchor": "SU-000880#heading"
+    },
+    "大漠孤烟": {
+      "candidate_first_anchor": "SU-001004-P0031",
+      "final_first_anchor": "SU-001004-P0030"
+    }
+  },
+  "qa": {
+    "jsonl_rows": 25,
+    "unique_candidate_keys": 25,
+    "lf_only": true,
+    "utf8_bom": false,
+    "placeholder_count": 0,
+    "target_item_ids_exist": true,
+    "final_anchors_resolve_in_corpus_and_contain_surface": true,
+    "all_final_first_scopes_outside_runtime_batch_scopes": true,
+    "original_identity_fields_preserved_except_status_projection": true
+  },
+  "artifact_sha256": "27694F436E3241D03DD64A367BB85458F80172875487441C13DAB59120FD17C6"
+}

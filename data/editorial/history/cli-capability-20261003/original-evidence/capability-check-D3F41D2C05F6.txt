@@ -1,0 +1,5 @@
+能力检查（2026-10-03）
+
+1. 原文工具：成功。使用 source_read.py --paragraph SU-000001-P0001，返回 paragraph_id=SU-000001-P0001、unit_id=SU-000001、ordinal=1、source_line/snapshot_line=20，且有非空 text 与 text_sha256（CDBB991103251DE90811716BE1670B39A38E6ADB55ED472F1B7D4A31FE4D7725）。返回文本字段完整；这是固定研究快照读取，不代表未来正式修订版。
+2. 网页查证：web 搜索 `site:ctext.org 道德经` 成功，结果页标题“道德經 - 中國哲學書電子化計劃”，URL https://ctext.org/dao-de-jing/zh。web 打开操作于 2026-10-03 返回 403 Forbidden，未能通过网页工具读取页面。补充的本机 Invoke-WebRequest 对同一 URL 返回 HTTP 200，标题为 “Chinese Text Project”；此请求不替代网页工具调用验证。
+3. 独占目录写入：成功；本文件写于当前 job 目录。

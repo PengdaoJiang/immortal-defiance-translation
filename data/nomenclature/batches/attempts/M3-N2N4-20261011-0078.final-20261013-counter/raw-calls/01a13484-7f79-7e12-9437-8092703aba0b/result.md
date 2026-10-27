@@ -1,0 +1,9 @@
+已完成独立C反审并冻结。18项均建议采用，无新增返修项；223项适用QA通过。仍待独立A裁定，M3未通过。
+
+- [标准反审](counter-review.json)
+- [完整意见与阅读边界](review.md)
+- [输出锁](output-locks.json)
+
+C文件SHA-256：`1F7D412B3B44E65A8EAB43EAE8DD381AB403133CFADC3CAFC98C31BE9D43377A`
+
+输出锁SHA-256：`C5EC3B969474607D31411ECFFE9CDA508A4998D2E97DFC2279FE1FBF1A64F4D9`

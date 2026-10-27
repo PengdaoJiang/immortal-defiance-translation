@@ -1,0 +1,517 @@
+{
+  "task_id": "01a1292c-315c-71f2-b497-2cc8d951ad39",
+  "role": "counter-reviewer",
+  "stage": "M3",
+  "date": "2026-10-11",
+  "frozen_at": "2026-10-11T04:31:40Z",
+  "status": "completed",
+  "package_status": "frozen-independent-chinese-counter-review-for-root-adjudication",
+  "accepted": false,
+  "identity_source": {
+    "path": "本job宿主stdout.jsonl首thread.started",
+    "event": {
+      "type": "thread.started",
+      "thread_id": "01a1292c-315c-71f2-b497-2cc8d951ad39"
+    },
+    "artifact": "identity-evidence.json",
+    "owner_or_inherited_environment_used": false
+  },
+  "review_of": {
+    "task_id": "01a11683-a07b-77e0-a839-9eb8f69698dd",
+    "job_path": "build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01",
+    "handoff_sha256": "600C99F5B3EC74D04D64E7D5ECA2320494CBC03D127230F9D9090D88748F7B10",
+    "literary_files": [
+      {
+        "path": "screening.md",
+        "sha256": "B6C071FEE59A31E446E21AD6CA34C7F8FF766061DF52EC9AF3B34145BC1B90EF",
+        "bytes": 18350,
+        "description": "可读返修生产案卷与根裁定落实"
+      },
+      {
+        "path": "candidate-dispositions.tsv",
+        "sha256": "CA0B6D991836D457EA662F0D29DDB8BDD0A4907B65AA1D9614B480974279C75B",
+        "bytes": 41811,
+        "description": "完整44/22/3行逐项处分；不变行承继锁定P"
+      },
+      {
+        "path": "payload-proposals.jsonl",
+        "sha256": "6FD4E0E5B6001803F6893D018F3FBA6738103087140FDC16FF78D614599E9BD1",
+        "bytes": 32750,
+        "description": "37条待新中文C与根A审理、未分配正式ID的载荷"
+      },
+      {
+        "path": "use-addenda.tsv",
+        "sha256": "D65F5FE65A7BE60473EFB5E770DEFC753DAFEA8D134B63DB096BBA662648963D",
+        "bytes": 1048,
+        "description": "R040两处已报告用法的受限处分"
+      },
+      {
+        "path": "exact-diff.jsonl",
+        "sha256": "B2C5F250F31778CAB7D4DD7704B048BFB91BF39A7F9FFE32D587315C2916EA59",
+        "bytes": 54737,
+        "description": "从旧P实物到本稿的逐字段old/new精确差分"
+      },
+      {
+        "path": "exact-diff.md",
+        "sha256": "5A1FC96C0BC7D9F15D068809B17A5D472CF084D0631F681F3AAB411DEF25E345",
+        "bytes": 1339,
+        "description": "精确差分导读与request生命周期差异说明"
+      },
+      {
+        "path": "qa.json",
+        "sha256": "03A63F77D76670CF946DC67E0F10838EA81AD210F28E609993991838305543AE",
+        "bytes": 7311,
+        "description": "有限只读QA、哈希与证据边界"
+      }
+    ]
+  },
+  "inherited_chain": {
+    "old_P_task_id": "01a1161c-8c81-7593-ab63-c9ace63a7c94",
+    "old_P_handoff_sha256": "F03D0D297B924800BA454EEC46C607C5EA2B0B1D32FB51978E1CF99238E1509F",
+    "old_C_task_id": "01a11641-f838-73d2-8197-aba88dda1788",
+    "old_C_handoff_sha256": "70F70E6592839CF3C5CB83D4956506A6542EB858571E2B5A5DC5B34E1BE5DD7D",
+    "prior_scope_adjudicator": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "prior_adjudication_sha256": "87D63F86C23CFC510F0DFF1E42AB3497807BC69337BCD370F3EFF5C4B0889D1D",
+    "prior_adjudication_is_not_acceptance_of_this_P_C": true
+  },
+  "recommendation": {
+    "disposition": "限定返修／分项裁定，不直接整包采用",
+    "core_boundary_repairs_supported": [
+      "R004撤独立载荷而保实字及关系未决",
+      "R021撤独立载荷而保同一计划称形疑点",
+      "R035父层宋家与匿名远支分开",
+      "R040三层分记及两用法保留"
+    ],
+    "substantive_field_fixes": 11,
+    "affected_rows": [
+      "R006",
+      "R009",
+      "R016",
+      "E006",
+      "R037",
+      "E018",
+      "R043"
+    ],
+    "metadata_hash_fixes": 3,
+    "diff_bookkeeping": "130为136替代的中间摘要，133又被140细化；不称142为顺序可重放终稿补丁",
+    "unaffected_findings": "见69行逐项意见；支持候选或受限处分不等采用"
+  },
+  "scope": {
+    "R_rows": 44,
+    "E_rows": 22,
+    "X_classes": 3,
+    "payloads_still_pending": 37,
+    "withdrawn_payload_keys": [
+      "R004",
+      "R021"
+    ],
+    "bounded_unresolved_rows": [
+      "R004",
+      "R021",
+      "R036",
+      "R037",
+      "R042",
+      "R043",
+      "R044"
+    ],
+    "R040_use_addenda": 2,
+    "diff_records_reviewed": 142,
+    "formal_IDs_assigned": 0,
+    "accepted_211_reopened": false,
+    "whole_book_negative_review": false
+  },
+  "fixed_versions": {
+    "critical_actual_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+    "paragraphs_actual_sha256": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD",
+    "m2_snapshot_actual_sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+    "chinese_projection_inherited": "F0CA8E51F2D4C877E663BE95729C1FAABC2C7797195E3CF19C00D0C62ACC434C",
+    "projection_recomputed": false,
+    "source_changes_installed": false,
+    "P_wrong_F6F3_hash_locations": [
+      "handoff-locks.json:fixed_versions.critical_sha256",
+      "handoff-locks.json:evidence_boundary.new_direct_read.sha256",
+      "qa.json:fixed_versions.critical_sha256"
+    ],
+    "disposition": "actual F6E3 input bytes match correct P input locks; preserve old mistaken declarations, clarify only in successor"
+  },
+  "input_manifest": {
+    "path": "input-manifest.json",
+    "sha256": "B50BFBFE943F3C28B8D0C699934DFE0B50133143D974E163F461822447111DC8",
+    "files": 31
+  },
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "6BC8D9B1797D3D1E103A7297526D8BE58E6FA67D3B415C62B67251969B72985F",
+      "bytes": 9177,
+      "read_level": "完整阅读",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-03/counter-review.md",
+      "sha256": "3EF8BF4F857122A09CA95B2A0BC59F386F9D02B0B01B76E75CAE03D6677F270B",
+      "bytes": 7773,
+      "read_level": "完整阅读，复用旧有效审查与真实阅读限度",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-03/field-corrections.jsonl",
+      "sha256": "52220511613C66152887AA3B1111B21EF7291D2C306D400285F3FD0FFEC4864E",
+      "bytes": 70913,
+      "read_level": "111条原值核对；相关实质已在逐项意见阅读；重复载荷未另计全读",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-03/handoff-locks.json",
+      "sha256": "70F70E6592839CF3C5CB83D4956506A6542EB858571E2B5A5DC5B34E1BE5DD7D",
+      "bytes": 23032,
+      "read_level": "完整JSON结构／hash核对；读取身份、锁与本案相关输入字段，不冒称全部叙事重读",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-03/item-opinions.md",
+      "sha256": "E4631961672556C6211F6CAFB3B1957DB80E40CE080E210C66D66A36C14B10C3",
+      "bytes": 23771,
+      "read_level": "完整阅读，复用旧有效审查与真实阅读限度",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-03/read-evidence.jsonl",
+      "sha256": "CC58EACBA6E5DF029462A1B2F64BACA19BCD3AE5970C0461A26998677D287232",
+      "bytes": 189598,
+      "read_level": "锁核及段ID交叉比较；306段旧阅读由CI承担，不全量新读",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-four-ready-local-counters-20261007-ci/job-03/source-checks.md",
+      "sha256": "C1B86223BCE1965B6EDA0970B9B9D41EFCD2D7A5C5D582764CBEF9FE6D3D5322",
+      "bytes": 7777,
+      "read_level": "完整阅读，复用旧有效审查与真实阅读限度",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-chinese-20261007-cd/job-01/candidate-dispositions.tsv",
+      "sha256": "6615820684FDBDA3FC42C04DDAC90605295906E0CA4176C3199BE3B8F23EFDDF",
+      "bytes": 38162,
+      "read_level": "实质差分相关部分文学阅读＋全文字节／结构核对；不冒称重演原生产",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-chinese-20261007-cd/job-01/handoff-locks.json",
+      "sha256": "F03D0D297B924800BA454EEC46C607C5EA2B0B1D32FB51978E1CF99238E1509F",
+      "bytes": 21661,
+      "read_level": "实质差分相关部分文学阅读＋全文字节／结构核对；不冒称重演原生产",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-chinese-20261007-cd/job-01/payload-proposals.jsonl",
+      "sha256": "B86F958DBFC1DCE5905D1230428275482B9D137EA2FE7BECFA27B8CE811CFB8D",
+      "bytes": 31810,
+      "read_level": "实质差分相关部分文学阅读＋全文字节／结构核对；不冒称重演原生产",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-chinese-20261007-cd/job-01/screening.md",
+      "sha256": "CA6D48345BA72CDEB71688583F276D03F6CE7F1C022F74B052488E4D0CCD4943",
+      "bytes": 11182,
+      "read_level": "实质差分相关部分文学阅读＋全文字节／结构核对；不冒称重演原生产",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/candidate-dispositions.tsv",
+      "sha256": "CA0B6D991836D457EA662F0D29DDB8BDD0A4907B65AA1D9614B480974279C75B",
+      "bytes": 41811,
+      "read_level": "完整阅读；受审直接P",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/exact-diff.jsonl",
+      "sha256": "B2C5F250F31778CAB7D4DD7704B048BFB91BF39A7F9FFE32D587315C2916EA59",
+      "bytes": 54737,
+      "read_level": "完整阅读；受审直接P",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/exact-diff.md",
+      "sha256": "5A1FC96C0BC7D9F15D068809B17A5D472CF084D0631F681F3AAB411DEF25E345",
+      "bytes": 1339,
+      "read_level": "完整阅读；受审直接P",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/handoff-locks.json",
+      "sha256": "600C99F5B3EC74D04D64E7D5ECA2320494CBC03D127230F9D9090D88748F7B10",
+      "bytes": 12863,
+      "read_level": "完整阅读；受审直接P",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/payload-proposals.jsonl",
+      "sha256": "6FD4E0E5B6001803F6893D018F3FBA6738103087140FDC16FF78D614599E9BD1",
+      "bytes": 32750,
+      "read_level": "完整阅读；受审直接P",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/qa.json",
+      "sha256": "03A63F77D76670CF946DC67E0F10838EA81AD210F28E609993991838305543AE",
+      "bytes": 7311,
+      "read_level": "完整阅读；受审直接P",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/screening.md",
+      "sha256": "B6C071FEE59A31E446E21AD6CA34C7F8FF766061DF52EC9AF3B34145BC1B90EF",
+      "bytes": 18350,
+      "read_level": "完整阅读；受审直接P",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/use-addenda.tsv",
+      "sha256": "D65F5FE65A7BE60473EFB5E770DEFC753DAFEA8D134B63DB096BBA662648963D",
+      "bytes": 1048,
+      "read_level": "完整阅读；受审直接P",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-resume-natural-producers-20261007-ay/job-01/build/inherited/use-review.md",
+      "sha256": "885153DAFBF2338FBEC00BFEBC6DD0BC079E17792135685A710FB1A0B77915F5",
+      "bytes": 142168,
+      "read_level": "只读63、458关联段；未审其中英语",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-resume-natural-producers-20261007-ay/job-01/build/inputs/forms.tsv",
+      "sha256": "59DC2B428F503DB44D59E2D660D5494A5B12D6A2D0774DAFA3DC8BBCA41217A2",
+      "bytes": 4166,
+      "read_level": "全文件hash；112／219／472完整行",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-resume-natural-producers-20261007-ay/job-01/build/inputs/items.tsv",
+      "sha256": "2C0224782FFB955FA033A79AA883F4874F16B1792E1662BFDE053137615B4ADD",
+      "bytes": 144600,
+      "read_level": "全文件hash；本案38个引用对象名称／类别，非211全量文学重审",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-resume-natural-producers-20261007-ay/job-01/use-map.tsv",
+      "sha256": "5010FAB9AFB5C1B572169E00D0C032F84D4FF0318D25CD755206CCB579505925",
+      "bytes": 5268327,
+      "read_level": "全文件hash；S2580／S2594／S2625／I3046四选择器定位",
+      "read_only": true
+    },
+    {
+      "path": "build/cli-construction/m3-resume-natural-producers-20261007-ay/job-01/use-review.md",
+      "sha256": "29E34003094A4E31973C931D06D82177BEA401913D250ECAE98BE63E5DA8C104",
+      "bytes": 63983,
+      "read_level": "只读53、63关联段；未审其中英语",
+      "read_only": true
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD",
+      "bytes": 80835297,
+      "read_level": "全文hash及稳定段核对；仅read-evidence列192段实质新读",
+      "read_only": true
+    },
+    {
+      "path": "build/translation-preparation/tp4-v2/materials-v2.json",
+      "sha256": "63F8DE753FA0C0A5712690B37E68D6F939BDC94499AC5735198A8FC1319C5805",
+      "bytes": 978358,
+      "read_level": "全文件hash；TP-092／119／187／261／373完整条目新读，未重演原长稿",
+      "read_only": true
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+      "bytes": 20375172,
+      "read_level": "全文hash及稳定段核对；仅read-evidence列192段实质新读",
+      "read_only": true
+    },
+    {
+      "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+      "sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+      "bytes": 1308,
+      "read_level": "全文件hash；不重审M2、不重算projection",
+      "read_only": true
+    },
+    {
+      "path": "data/governance/schema.md",
+      "sha256": "1AE3ADCC9CAAC64E421AF75DF83698413B7D5CE36786CE90D886FBBEE52868C3",
+      "bytes": 7742,
+      "read_level": "完整阅读",
+      "read_only": true
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-organizations-additions-20261007-local-issues/adjudication.md",
+      "sha256": "87D63F86C23CFC510F0DFF1E42AB3497807BC69337BCD370F3EFF5C4B0889D1D",
+      "bytes": 4914,
+      "read_level": "完整阅读",
+      "read_only": true
+    },
+    {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "sha256": "5AF334BC91D8590EECC456420B7B13BAE9634D3C38D40078108DD3C0478ABC21",
+      "bytes": 8085256,
+      "read_level": "全文件hash；九条完整claim新读，清单见source-checks",
+      "read_only": true
+    }
+  ],
+  "read_boundary": {
+    "direct_P": "screening、69行、37载荷、两用法、142差分及QA／handoff完整读",
+    "old_C": "主稿、69行意见、source-checks全文；111建议原值核对，重复载荷不冒另次全文文学审读",
+    "novel_unique_paragraphs_direct": 192,
+    "reread_of_CI_ids": 172,
+    "new_adjacent_local_paragraphs": 20,
+    "novel_full_book_read": false,
+    "CI_306_paragraph_read_reperformed": false,
+    "fixed_comparator_name_kind_rows": 38,
+    "fixed_forms_full_rows": [
+      "FORM-000112",
+      "FORM-000219",
+      "FORM-000472"
+    ],
+    "TP_current_entries_full": [
+      "TP-092",
+      "TP-119",
+      "TP-187",
+      "TP-261",
+      "TP-373"
+    ],
+    "TP_original_long_dossiers_reread": false,
+    "origins_full_rows": [
+      "ZHOR-004302",
+      "ZHOR-004303",
+      "ZHOR-004812",
+      "ZHOR-004988",
+      "ZHOR-006211",
+      "ZHOR-006753",
+      "ZHOR-007255",
+      "ZHOR-007328",
+      "ZHOR-014383"
+    ],
+    "AY_selected_sections": "current use-review 53/63; inherited 63/458; map S2580/S2594/S2625/I3046；旧工作英语未作本案设计",
+    "exclusion_checks": "原样本676P12—16、1638P44、1455P11/P13/P14及1451P2/P3对照；非全类负面证明"
+  },
+  "external_sources": {
+    "direct_page_bodies": 10,
+    "accessed_at": "2026-10-11",
+    "source_check_artifact": "source-checks.md",
+    "ctext": "未本次访问；CI 2026-10-07 HTTP403仅继承；旧M2日期2026-08-28保留",
+    "xiuzhen_jiuyao": "未本次访问；继承CI成功正文及旧M2语域限制；无新家族制度挂接",
+    "negative_query": "R003旧P有限发现记录，不重搜、不作全站无源证明",
+    "old_access_dates_preserved": true
+  },
+  "qa": {
+    "path": "qa.json",
+    "sha256": "EB3B82341B2B4918C5198B8148E0E521682BAB84599D0CF6D94395F703E8C52A",
+    "status": "completed-bounded-audit-with-identified-defects-not-acceptance",
+    "structured_changes_exact": 129,
+    "read_evidence_verified": 192,
+    "input_files_unchanged": 31,
+    "formal_project_acceptance": false
+  },
+  "metadata_lifecycle": {
+    "old_CD_request": "1558 bytes / 24EE6A77ACF57E3C5011B51B7C34CB67057176E32BE1ED021F5789BF418C4921",
+    "completed_CD_request": "1989 bytes / A0E095BE70728B1A2191C8D6F06C4CA1F84D75F21CC871B0366045A3F55E5040",
+    "boundary": "沿CI及根A宿主回填原因继承；本C未重读宿主代码或重构旧request"
+  },
+  "artifacts": [
+    {
+      "path": "counter-review.md",
+      "sha256": "4751D104D75A90C26B7ED48728EFCF784FBAC39460D80A8D7A7A53492267B82A",
+      "bytes": 8152,
+      "description": "可读独立中文C主稿与限定缺陷"
+    },
+    {
+      "path": "item-opinions.md",
+      "sha256": "50C3DE167E2BE7ACA6C2407F9AB24D59EE3BFDB20448F04130943463CC6C4310",
+      "bytes": 13904,
+      "description": "完整69行意见及R040两用法"
+    },
+    {
+      "path": "source-checks.md",
+      "sha256": "BDF205179086E52E00C8270158C03B6F0424060DB58955F9E008E3F60E60550A",
+      "bytes": 6491,
+      "description": "10个本次中文页面正文核验及旧来源、TP继承边界"
+    },
+    {
+      "path": "field-corrections.jsonl",
+      "sha256": "717D76C9D0C5FFD4DC9F487D4768C28EC345AE18A52289AF674EC72D317F7C4C",
+      "bytes": 11045,
+      "description": "7行11字段＋3元数据字段的精确建议；不是新P载荷"
+    },
+    {
+      "path": "diff-review.jsonl",
+      "sha256": "3FEACBB02174E1AE2BDA270D0C2F835706F69B16392A59D895422C681DD70987",
+      "bytes": 106224,
+      "description": "142条实际旧新差分逐项C意见"
+    },
+    {
+      "path": "read-evidence.jsonl",
+      "sha256": "8646E8707DCAEF035469CC16F4BA025E10A71ED5DC99E8B71D15F838F34951B5",
+      "bytes": 84814,
+      "description": "192个实读生成中文段及稳定锚／hash"
+    },
+    {
+      "path": "identity-evidence.json",
+      "sha256": "7ECB5E101B8E480EFD58D862D8956D25A23CE732A09ABF7D0621E5272551DAD6",
+      "bytes": 198,
+      "description": "仅复制本job首thread.started事件"
+    },
+    {
+      "path": "input-manifest.json",
+      "sha256": "B50BFBFE943F3C28B8D0C699934DFE0B50133143D974E163F461822447111DC8",
+      "bytes": 10551,
+      "description": "31个实际输入文件完整字节锁与阅读层级"
+    },
+    {
+      "path": "qa.json",
+      "sha256": "EB3B82341B2B4918C5198B8148E0E521682BAB84599D0CF6D94395F703E8C52A",
+      "bytes": 30771,
+      "description": "有限只读机械QA与已发现缺陷；不是文学接受"
+    },
+    {
+      "path": "review_qa.py",
+      "sha256": "F40D345C7DEC1973D314CDFDD651A5F64F154CCE171BB466ED1259BF71E94E7D",
+      "bytes": 7175,
+      "description": "只读输入／生成本job审计附件的脚本"
+    },
+    {
+      "path": "assemble_review.py",
+      "sha256": "2F70468D2BD73BD7165E718E1908DFCDAF2CF761E796F416DCEA845A0FD7D17D",
+      "bytes": 14361,
+      "description": "将C已写判断渲染为逐差分意见、原值建议和清单"
+    },
+    {
+      "path": "freeze_review.py",
+      "sha256": "5E316D839FCDD1E6BA4130B86CB7012514F0C459052BC7A461BF5A40A7CA8CD3",
+      "bytes": 10574,
+      "description": "冻结前核验与一次性交接写入脚本"
+    }
+  ],
+  "governance_boundary": {
+    "A_signed": false,
+    "accepted": false,
+    "formal_receipt_written": false,
+    "formal_tables_changed": false,
+    "source_or_patches_changed": false,
+    "old_locks_changed": false,
+    "future_bytes_presigned": false,
+    "English_candidates_created": false,
+    "M3_passed": false,
+    "M4_TP5_or_translation_performed": false,
+    "subtasks_dispatched": false,
+    "remote_publication_or_push": false
+  },
+  "excluded_host_managed_files": [
+    "prompt.txt",
+    "request.json",
+    "request.json.tmp",
+    "stdout.jsonl",
+    "stderr.log",
+    "result.md"
+  ],
+  "freeze_rule": "本handoff写入后产物冻结，本调用立即停止；后继根读锁定P/C明确裁范围，不代签未来字节。"
+}

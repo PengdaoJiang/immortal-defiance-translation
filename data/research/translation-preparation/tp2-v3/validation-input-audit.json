@@ -1,0 +1,514 @@
+{
+  "observed_at": "2026-10-02T15:31:05.562988+00:00",
+  "consumers": {
+    "alpha": {
+      "task_id": "01a0fd27-877b-7f93-a7d8-bf7621d2cd0b",
+      "runtime": [
+        {
+          "model": "gpt-6-astra",
+          "effort": "xhigh"
+        }
+      ],
+      "read_operations": [
+        {
+          "rollout_line": 15,
+          "command_sha256": "8E7C0EB407837ACCEF9814EBE50175415296092B8D1D358B6A8033B522AD4CAD",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'AGENTS.md' -Raw; Get-FileHash -LiteralPath 'AGENTS.md' -Algorithm SHA256; [DateTimeOffset]::Now.ToString('o'); [DateTimeOffset]::UtcNow.ToString('o'); 'CODEX_THREAD_ID=' + $env:CODEX_THREAD_ID; Get-ChildItem Env: | Where-Object { $_.Name -match '^(CODEX_MODEL|OPENAI_MODEL|MODEL_NAME|MODEL|CODEX_REASONING_EFFORT)$' } | Format-Table -HideTableHeaders"
+          ]
+        },
+        {
+          "rollout_line": 20,
+          "command_sha256": "5B11E4C8924697803973ABA209A1303B3B2C91A9C61DB8E5D205DE9C295067D1",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'docs/research/translation-preparation/paired-consumer-instructions-v3.md' -Raw; Get-FileHash -LiteralPath 'docs/research/translation-preparation/paired-consumer-instructions-v3.md' -Algorithm SHA256 | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 20,
+          "command_sha256": "5D89E91D5BA20CE9E6938C15B25293E87AF103D1B39A779A1C52560A5ACD063C",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'docs/research/translation-preparation/v3-normal-resource-entrypoints.md' -Raw; Get-FileHash -LiteralPath 'docs/research/translation-preparation/v3-normal-resource-entrypoints.md' -Algorithm SHA256 | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 26,
+          "command_sha256": "D5AD98D41AD0DF0EBD31F1A3C758901BA65EF0151EC1FE7D3B99F703E7751B93",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'build/translation-preparation/paired-v3/source/E05-phase1.txt' -Raw; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/source/E05-phase1.txt' -Algorithm SHA256 | Format-List; [DateTimeOffset]::Now.ToString('o')"
+          ]
+        },
+        {
+          "rollout_line": 26,
+          "command_sha256": "66B56163DFFA78420C1E761BBB391175344264C46FD5B1D842B260AEBB8468F7",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'scripts/research/translation-preparation/source_read.py' -Raw; Get-FileHash -LiteralPath 'scripts/research/translation-preparation/source_read.py' -Algorithm SHA256 | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 34,
+          "command_sha256": "A742361510DAE02723D660CFFEB2E4091B557AEA0A0E43C706A3989A22DAE988",
+          "read_related_lines": [
+            "$readStarted = [DateTimeOffset]::Now.ToString('o'); $sourceResult = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --window 559 560; $readFinished = [DateTimeOffset]::Now.ToString('o'); $sourceResult | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E05-read01.txt' -Encoding utf8; $sourceResult; @{ started_at=$readStarted; finished_at=$readFinished; mode='window'; arguments=@(559,560); reason='核对每日听琴、快乐掩悲及心内封印的前文语境，避免把听者理解写成女子自述。' } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E05-read01.json' -Encoding utf8; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E05-read01.txt' -Algorithm SHA256 | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 43,
+          "command_sha256": "20D6618DEF4E95785DDB239073009DC5435ECD4CFF98BA855024AA1888AC81B0",
+          "read_related_lines": [
+            "$readStarted = [DateTimeOffset]::Now.ToString('o'); $sourceResult = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --query '明萱'; $readFinished = [DateTimeOffset]::Now.ToString('o'); $sourceResult | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E05-read02.json' -Encoding utf8; $sourceResult; @{ started_at=$readStarted; finished_at=$readFinished; mode='query'; arguments=@('明萱'); reason='由提供包中女子首次具名和黑色视野触发，定位此前对其眼疾、琴声与称呼的直接说明；并辨别后文能否影响当前披露。' } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E05-read02-meta.json' -Encoding utf8; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E05-read02.json' -Algorithm SHA256 | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 48,
+          "command_sha256": "3924795F22A2DFB90343F8C6F02DD5B8FC742F9C2FE93528A481D3B2A9827468",
+          "read_related_lines": [
+            "$readStarted = [DateTimeOffset]::Now.ToString('o'); $sourceResult = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --window 556 556; $readFinished = [DateTimeOffset]::Now.ToString('o'); $sourceResult | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E05-read03.txt' -Encoding utf8; $sourceResult; @{ started_at=$readStarted; finished_at=$readFinished; mode='window'; arguments=@(556,556); reason='明萱查询命中此源，完整核读其听觉描写和琴声由悲转喜的实际语境。' } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E05-read03.json' -Encoding utf8; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E05-read03.txt' -Algorithm SHA256 | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 55,
+          "command_sha256": "0B199F89DCF70182070F48573BFD9E1BDC506D2F4858B10FD461355E4CE143D5",
+          "read_related_lines": [
+            "- SU-000561-P0068、P0073—P0089：惜花、践花、术法与强作从容。",
+            "- SU-000559-P0059、SU-000560-P0012—P0013：前文已有三千七百九十二道；当前使用两千道不能直接等同全部储量。",
+            "'@; [System.IO.File]::WriteAllText((Join-Path $PWD 'docs/research/translation-preparation/v3-validation-alpha-E05-p1.md'), $memo + \"`n\", [System.Text.UTF8Encoding]::new($false)); [DateTimeOffset]::Now.ToString('o'); Get-FileHash -LiteralPath 'docs/research/translation-preparation/v3-validation-alpha-E05-p1.md' -Algorithm SHA256 | Format-List; Get-Content -LiteralPath 'build/translation-preparation/paired-v3/source/E06-phase1.txt' -Raw; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/source/E06-phase1.txt' -Algorithm SHA256 | Format-List; [DateTimeOffset]::Now.ToString('o')"
+          ]
+        },
+        {
+          "rollout_line": 62,
+          "command_sha256": "59BA23CF5C4C8000A3C22EA62B0C9433E48C4C3E3CF036763D3D36042A1012D3",
+          "read_related_lines": [
+            "$readStarted = [DateTimeOffset]::Now.ToString('o'); $sourceResult = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --window 1410 1410; $readFinished = [DateTimeOffset]::Now.ToString('o'); $sourceResult | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read01.txt' -Encoding utf8; $sourceResult; @{ started_at=$readStarted; finished_at=$readFinished; mode='window'; arguments=@(1410,1410); reason='核对本段省略的焚香一拜、香火魂魄与虚火发动语境，避免把香火之魂误成香烟或把虚火当作虚假火焰。' } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read01.json' -Encoding utf8; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read01.txt' -Algorithm SHA256 | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 71,
+          "command_sha256": "02E0936A7444DCBA5565D6D1D14548F0F8644830BCC22FF74EDCDD25ED26A439",
+          "read_related_lines": [
+            "$readStarted = [DateTimeOffset]::Now.ToString('o'); $sourceResult = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --query '九十九片'; $readFinished = [DateTimeOffset]::Now.ToString('o'); $sourceResult | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read02.json' -Encoding utf8; $sourceResult; @{ started_at=$readStarted; finished_at=$readFinished; mode='query'; arguments=@('九十九片'); reason='提供包中云落记得看见的画面可能被误作往事；以具体叶数定位画面来源与叙述层次，辨明当前一叶和画面内九十九叶。' } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read02-meta.json' -Encoding utf8; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read02.json' -Algorithm SHA256 | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 78,
+          "command_sha256": "176E776ECABCDF8BC4322F767BD8E1B803E6BC76C53721D28331F230432286B7",
+          "read_related_lines": [
+            "$readStarted = [DateTimeOffset]::Now.ToString('o'); $sourceResult = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --query '云落大司'; $readFinished = [DateTimeOffset]::Now.ToString('o'); $sourceResult | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read03-full.json' -Encoding utf8; $queryResult = $sourceResult | ConvertFrom-Json; $shownRows = @($queryResult.paragraphs | Where-Object { $_.unit_id -le 'SU-001411' }); $display = @{ query=$queryResult.query; total_hits=$queryResult.hits; shown_count=$shownRows.Count; shown_scope='only unit_id <= SU-001411'; paragraphs=$shownRows } | ConvertTo-Json -Depth 6; $display | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read03-shown.json' -Encoding utf8; $display; @{ started_at=$readStarted; finished_at=$readFinished; mode='query'; arguments=@('云落大司'); reason='九十九片查询未定位画面起因，按具名称形查找当前之前的相关叙述；只呈现并阅读当前及以前命中。'; actual_display_filter='unit_id <= SU-001411'; total_hits=$queryResult.hits; shown_count=$shownRows.Count } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read03-meta.json' -Encoding utf8; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read03-shown.json' -Algorithm SHA256 | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 85,
+          "command_sha256": "66FE938678969937E419D0DCAAB375C8A0D2CE96E04FD48CAFFD9221A5A139CA",
+          "read_related_lines": [
+            "$readStarted = [DateTimeOffset]::Now.ToString('o'); $sourceResult = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 'scripts/research/translation-preparation/source_read.py' --window 1402 1402; $readFinished = [DateTimeOffset]::Now.ToString('o'); $sourceResult | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read04.txt' -Encoding utf8; $sourceResult; @{ started_at=$readStarted; finished_at=$readFinished; mode='window'; arguments=@(1402,1402); reason='云落大司检索定位推衍出画面的段落，完整核读以确定它是可能未来之景而非当前战斗或既成往事。' } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read04.json' -Encoding utf8; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-E06-read04.txt' -Algorithm SHA256 | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 92,
+          "command_sha256": "D58CE71B4343AAE5CD76E2574F60C12D33A46F412F4C9FCC7CF4EAEBB6598465",
+          "read_related_lines": [
+            "- SU-001411-P0049；SU-001402-P0012—P0023、P0038—P0039：云落的推衍画面与识认限度。",
+            "- SU-001411-P0051—P0059：古魔魂、紫道的对手陈述与吞雾后的实际表现。",
+            "'@; [System.IO.File]::WriteAllText((Join-Path $PWD 'docs/research/translation-preparation/v3-validation-alpha-E06-p1.md'), $memo + \"`n\", [System.Text.UTF8Encoding]::new($false)); [DateTimeOffset]::Now.ToString('o'); Get-FileHash -LiteralPath 'docs/research/translation-preparation/v3-validation-alpha-E06-p1.md' -Algorithm SHA256 | Format-List; $memoPaths = @('docs/research/translation-preparation/v3-validation-alpha-E05-p1.md','docs/research/translation-preparation/v3-validation-alpha-E06-p1.md'); foreach($memoPath in $memoPaths) { $memoText=[System.IO.File]::ReadAllText((Join-Path $PWD $memoPath)); $body=($memoText -split '## 处理备忘\\r?\\n',2)[1] -split '## 锚点',2; [pscustomobject]@{path=$memoPath; han_count=[regex]::Matches($body[0],'[\\p{IsCJKUnifiedIdeographs}]').Count; non_whitespace_characters=[regex]::Replace($body[0],'\\s','').Length} | ConvertTo-Json -Compress }"
+          ]
+        },
+        {
+          "rollout_line": 101,
+          "command_sha256": "5D89BBD05A97F1447C8A3CD9DAFF3925357A25F4445780DFE465183469D0037B",
+          "read_related_lines": [
+            "base=Path('build/translation-preparation/paired-v3')",
+            "def sha(p):",
+            "    return hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()",
+            "def read_json(p):",
+            "    return json.loads((root/p).read_text(encoding='utf-8-sig'))",
+            "def input_entry(p, scope, use, **extra):",
+            "    meta=Path(str(stem)+'.'+meta_ext) if meta_ext=='json' else Path(str(stem)+'-'+meta_ext)",
+            "    metadata=read_json(meta)",
+            "    result_text=(root/out).read_text(encoding='utf-8-sig')",
+            "    if metadata['mode']=='window':",
+            "for case,saved in [('E05','2026-10-02T23:10:29.8604217+08:00'),('E06','2026-10-02T23:13:28.4030410+08:00')]:",
+            "    p=Path(f'docs/research/translation-preparation/v3-validation-alpha-{case}-p1.md')",
+            "    t=(root/p).read_text(encoding='utf-8')",
+            "    memo=t.split('## 处理备忘',1)[1].split('## 锚点',1)[0].strip()"
+          ]
+        },
+        {
+          "rollout_line": 121,
+          "command_sha256": "A852C3152AEF25F0130484B47CB7880C1FC5127BF314C762C4E401080A257B23",
+          "read_related_lines": [
+            "$phaseStarted=[DateTimeOffset]::Now.ToString('o'); $phaseStarted | Set-Content -LiteralPath 'build/translation-preparation/paired-v3/v3-validation-alpha-p2-start.txt' -Encoding utf8; $phaseStarted; 'CODEX_THREAD_ID=' + $env:CODEX_THREAD_ID; Get-Content -LiteralPath 'docs/research/translation-preparation/v3-validation-alpha-E05-p1.md' -Raw; Get-FileHash -LiteralPath 'docs/research/translation-preparation/v3-validation-alpha-E05-p1.md','docs/research/translation-preparation/v3-validation-alpha-E06-p1.md','build/translation-preparation/paired-v3/v3-validation-alpha-p1-run.json' -Algorithm SHA256 | Format-List; Get-Content -LiteralPath 'build/translation-preparation/paired-v3/source/E05-phase2.txt' -Raw; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/source/E05-phase2.txt' -Algorithm SHA256 | Format-List; [DateTimeOffset]::Now.ToString('o')"
+          ]
+        },
+        {
+          "rollout_line": 128,
+          "command_sha256": "D6F6FFFCC5A24EE97B347CAA7CF436C0C5B9036DCE1EBB131BBAC1A31B079DEF",
+          "read_related_lines": [
+            "- SU-000562-P0044—P0054：听琴的修行关联、王林判断与来声扰琴。",
+            "- SU-000562-P0054—P0064：“副将”话语来源、一指动作、草木之气、死后灰气与末句琴音。",
+            "'@; [System.IO.File]::WriteAllText((Join-Path $PWD 'docs/research/translation-preparation/v3-validation-alpha-E05-p2.md'),$memo+\"`n\",[System.Text.UTF8Encoding]::new($false)); [DateTimeOffset]::Now.ToString('o'); Get-FileHash -LiteralPath 'docs/research/translation-preparation/v3-validation-alpha-E05-p2.md' -Algorithm SHA256 | Format-List; Get-Content -LiteralPath 'docs/research/translation-preparation/v3-validation-alpha-E06-p1.md' -Raw; Get-Content -LiteralPath 'build/translation-preparation/paired-v3/source/E06-phase2.txt' -Raw; Get-FileHash -LiteralPath 'build/translation-preparation/paired-v3/source/E06-phase2.txt' -Algorithm SHA256 | Format-List; [DateTimeOffset]::Now.ToString('o')"
+          ]
+        },
+        {
+          "rollout_line": 139,
+          "command_sha256": "8B55E1D23DF72409413BF7D566A6B53D1BAAE197A9978686B77253B759D126A2",
+          "read_related_lines": [
+            "for case in ['E05','E06']:",
+            " p=Path(f'docs/research/translation-preparation/v3-validation-alpha-{case}-p2.md')",
+            " s=p.read_text(encoding='utf-8').split('## 处理备忘',1)[1].split('## 锚点',1)[0].strip()",
+            " print(json.dumps({'case':case,'han_characters':len(re.findall(r'[\\u4e00-\\u9fff]',s)),'nonwhitespace_characters':len(re.sub(r'\\s','',s))},ensure_ascii=False))"
+          ]
+        },
+        {
+          "rollout_line": 146,
+          "command_sha256": "5CF1DAF63E0A2AF574274A92E51D7A50564A9BA0017DC7F6C5D6C94907369AD4",
+          "read_related_lines": [
+            "root=Path.cwd()",
+            "base=Path('build/translation-preparation/paired-v3')",
+            "def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()",
+            "def entry(p,access,purpose,**extra):",
+            "for case,saved in [('E05','2026-10-02T23:17:53.7047613+08:00'),('E06','2026-10-02T23:19:29.9571602+08:00')]:",
+            " p=Path(f'docs/research/translation-preparation/v3-validation-alpha-{case}-p2.md')",
+            " t=(root/p).read_text(encoding='utf-8')",
+            " memo=t.split('## 处理备忘',1)[1].split('## 锚点',1)[0].strip()",
+            "'access_date':'2026-10-02',",
+            "'timezone':'Asia/Shanghai',",
+            "'started_at':(root/base/'v3-validation-alpha-p2-start.txt').read_text(encoding='utf-8-sig').strip(),",
+            "'finished_at':now,"
+          ]
+        }
+      ],
+      "unparsed_exec": [],
+      "usage_observation": {
+        "at": "2026-10-02T15:21:51.070Z",
+        "total_token_usage": {
+          "input_tokens": 1266851,
+          "cached_input_tokens": 1196288,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 18247,
+          "reasoning_output_tokens": 5236,
+          "total_tokens": 1285098
+        }
+      },
+      "read_boundary_result": "Root inspected every captured read operation. Assigned common rules, source packets/tool and normal whole-book queries, own outputs/records only; beta additionally the assigned frozen index/four cards and Chinese origins header plus 22 query-result rows. No other TP answers, production/review reports or reserved packets were found. The helper exposes mechanics and old paths, not literary answers.",
+      "extra_source_call_totals": {
+        "E05": 3,
+        "E06": 4
+      },
+      "actual_model_effort_confirmed": "gpt-6-astra/xhigh from session turn_context, both phases"
+    },
+    "beta": {
+      "task_id": "01a0fd28-2ecd-7d72-8f35-b13a1d81cc27",
+      "runtime": [
+        {
+          "model": "gpt-6-astra",
+          "effort": "xhigh"
+        }
+      ],
+      "read_operations": [
+        {
+          "rollout_line": 15,
+          "command_sha256": "687A3497C77E633AF4D908C8C220F9A64488FB68F3D5BBEBDFB990F15D527330",
+          "read_related_lines": [
+            "Get-Content -LiteralPath '.\\AGENTS.md' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath '.\\AGENTS.md'; Get-Date -Format o; [Environment]::GetEnvironmentVariable('CODEX_THREAD_ID'); [Environment]::GetEnvironmentVariable('CODEX_MODEL')"
+          ]
+        },
+        {
+          "rollout_line": 20,
+          "command_sha256": "118004C15D3B46880880527A5E1318A469BDCA1BDE956781E7B3E4DC9E1095EC",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'docs/research/translation-preparation/paired-consumer-instructions-v3.md' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/research/translation-preparation/paired-consumer-instructions-v3.md' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 20,
+          "command_sha256": "A148EEAD8653FFB816E1FA74051CEFD302E2F9835BFBBA805B136149E05FFAF3",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'docs/research/translation-preparation/v3-normal-resource-entrypoints.md' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/research/translation-preparation/v3-normal-resource-entrypoints.md' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 20,
+          "command_sha256": "919F3D85F6FA061A66976E7B555C579E9E63A8AFD09C196C9CED5BCD7A83764F",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'docs/research/translation-preparation/v3-prepared-index-validation-consumer.md' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/research/translation-preparation/v3-prepared-index-validation-consumer.md' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 27,
+          "command_sha256": "3BA1D94BF9831829EA3F2FEA16479307C8D98C2F8F735C1B3E42ADBF7C8F0578",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'build/translation-preparation/paired-v3/source/E05-phase1.txt' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'build/translation-preparation/paired-v3/source/E05-phase1.txt' | Format-List; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 32,
+          "command_sha256": "BBE5A68390DFB1FEE8E0B1BDB6868948134F77FBA47C9D33A4F5341FFDA71C8B",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'docs/research/translation-preparation/v3-card-E05-sound.md' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/research/translation-preparation/v3-card-E05-sound.md' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 32,
+          "command_sha256": "9777988CC5E13DF9BB1AB2C4AEBE6DFD1E768F2A7B03C4E38C16191176D96229",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'docs/research/translation-preparation/v3-card-E05-roles-consumer.md' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/research/translation-preparation/v3-card-E05-roles-consumer.md' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 32,
+          "command_sha256": "BB3F5386581CBF4931066981091AAF0B006286F9A1639FA573D6EA5F7A3077B4",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'scripts/research/translation-preparation/source_read.py' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'scripts/research/translation-preparation/source_read.py' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 43,
+          "command_sha256": "68559CCBB7372A693AEB7531D8A4AE0ED1F0D59839380304F4F3F35E38E79B5B",
+          "read_related_lines": [
+            "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 559 560; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 50,
+          "command_sha256": "D456C37D0A1C0C70F594D4A82022756F95E6525BCEB8F7E59AC948E4D9155299",
+          "read_related_lines": [
+            "$tpQuery = & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --query '封印' | ConvertFrom-Json; [ordered]@{query=$tpQuery.query;total_hits=$tpQuery.hits;actual_display_filter='SU-000530 through SU-000560 only';paragraphs=@($tpQuery.paragraphs | Where-Object { $_.unit_id -ge 'SU-000530' -and $_.unit_id -le 'SU-000560' })} | ConvertTo-Json -Depth 5; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 57,
+          "command_sha256": "FEF8E46C52E135E61155E8843610FFD2609DA10089CCC5C30688570505462C67",
+          "read_related_lines": [
+            "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 556 556; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 64,
+          "command_sha256": "599009B5CDE7C4DEE5937593FC6CC195EE6F41BFEE14B827642C9F5BD2B605A9",
+          "read_related_lines": [
+            "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 -c 'from pathlib import Path; import hashlib,re; p=Path(\"docs/research/translation-preparation/v3-validation-beta-E05-p1.md\"); s=p.read_text(encoding=\"utf-8\"); b=s.split(\"## 处理备忘\\n\",1)[1].split(\"## 锚点\",1)[0].strip(); print({\"body_han_characters\":len(re.findall(r\"[\\u3400-\\u4dbf\\u4e00-\\u9fff]\",b)),\"body_characters_including_punctuation\":len(b),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest().upper()})'; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 72,
+          "command_sha256": "B16FD797BD318744E7FE4FF5E02D46418F7BB88946CB0BA31BD965DE0A3CA3C7",
+          "read_related_lines": [
+            "Get-Date -Format o; Get-Content -LiteralPath 'build/translation-preparation/paired-v3/source/E06-phase1.txt' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'build/translation-preparation/paired-v3/source/E06-phase1.txt' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 77,
+          "command_sha256": "C45D9F08FEE1113DB3D365B5449E61E8D249E43191619529C87A96FEEF5174CD",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'docs/research/translation-preparation/v3-card-E06-fire.md' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/research/translation-preparation/v3-card-E06-fire.md' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 77,
+          "command_sha256": "56B43A1E23CED35E0CFBA507DD5A58A7BF23A85BF1EB688153DE38F1008C98D6",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'docs/research/translation-preparation/v3-card-E06-names-consumer.md' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/research/translation-preparation/v3-card-E06-names-consumer.md' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 87,
+          "command_sha256": "29B5ED0A782E7C02051DE13BBC906D08ED2CCAD5429DF0FC807142770550332D",
+          "read_related_lines": [
+            "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --window 1410 1410; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 94,
+          "command_sha256": "CE0D5C4474A7678D5FCA2F41E1A092CC606C584E3835ACEE21A9B6D311E7997C",
+          "read_related_lines": [
+            "Get-Content -LiteralPath 'data/nomenclature/chinese-origins.tsv' -TotalCount 1; Get-FileHash -Algorithm SHA256 -LiteralPath 'data/nomenclature/chinese-origins.tsv' | Format-List; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 101,
+          "command_sha256": "CBFA073AA22A6913F485980AF061EDC276248F7A451C3ED34D7664553BA2F367",
+          "read_related_lines": [
+            "rg -n '香火|虚火' data/nomenclature/chinese-origins.tsv; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 108,
+          "command_sha256": "2BA8EB2AB82833ABC2EF86FA531B72F8CD22CCE140D72A4BFF926F223D181674",
+          "read_related_lines": [
+            "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 scripts/research/translation-preparation/source_read.py --paragraph SU-001292-P0032; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 115,
+          "command_sha256": "8A4BF6E1849281EB4B7D1094F2CB2FE0E753086E1D360B86ACC94B87EA9718C4",
+          "read_related_lines": [
+            "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 -c 'from pathlib import Path; import hashlib,re; p=Path(\"docs/research/translation-preparation/v3-validation-beta-E06-p1.md\"); s=p.read_text(encoding=\"utf-8\"); b=s.split(\"## 处理备忘\\n\",1)[1].split(\"## 锚点\",1)[0].strip(); print({\"body_han_characters\":len(re.findall(r\"[\\u3400-\\u4dbf\\u4e00-\\u9fff]\",b)),\"body_characters_including_punctuation\":len(b),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest().upper()})'; Get-Date -Format o; Get-FileHash -Algorithm SHA256 -LiteralPath '[historical staging]/data/book-registry-v1/registry.sqlite3' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 132,
+          "command_sha256": "56C0F92E59267F2E1DA66338E996451260644EFE606AE4BB09898FA09B773DDD",
+          "read_related_lines": [
+            "root=Path('.')",
+            "p=root/'build/translation-preparation/paired-v3/v3-validation-beta-p1-run.json'",
+            "r=json.loads(p.read_text(encoding='utf-8'))",
+            "for item in r['read_files']:",
+            "    actual=hashlib.sha256((root/item['path']).read_bytes()).hexdigest().upper()",
+            "    assert actual==item['sha256'],item['path']",
+            "for case in r['cases']:",
+            "    s=(root/case['output_path']).read_text(encoding='utf-8')",
+            "    body=s.split('## 处理备忘\\n',1)[1].split('## 锚点',1)[0].strip()",
+            "r['validation']={'all_recorded_file_hashes_match':True,'both_memo_bodies_under_700_han':True,'source_budget_accounting_verified':True,'original_memos_unmodified_after_freeze':True}",
+            "p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')",
+            "print(json.dumps({'run_record_finalized_at':r['timing']['run_record_finalized_at'],'run_record_sha256':hashlib.sha256(p.read_bytes()).hexdigest().upper(),'output_hashes':[{ 'case':c['case'],'sha256':c['sha256'],'body_han_characters':c['body_han_characters'],'calls_used':c['extra_source_calls_used'],'calls_remaining':c['extra_source_calls_remaining_for_p2']} for c in r['cases']]},ensure_ascii=False,indent=2))",
+            "'@ | & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 -"
+          ]
+        },
+        {
+          "rollout_line": 152,
+          "command_sha256": "0BDFA5D4155DC0F8268C215CCA9D9B36B185ED0F27392588545967132DB6996E",
+          "read_related_lines": [
+            "Get-Date -Format o; [Environment]::GetEnvironmentVariable('CODEX_THREAD_ID'); [Environment]::GetEnvironmentVariable('CODEX_MODEL'); Get-Content -LiteralPath 'build/translation-preparation/paired-v3/source/E05-phase2.txt' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'build/translation-preparation/paired-v3/source/E05-phase2.txt' | Format-List; Get-Content -LiteralPath 'docs/research/translation-preparation/v3-validation-beta-E05-p1.md' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/research/translation-preparation/v3-validation-beta-E05-p1.md' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 159,
+          "command_sha256": "783CB6213D5FCFB2869FBFD340ADC4A5DC5B4DBCF53FCA969055E59621CAB9A4",
+          "read_related_lines": [
+            "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 -c 'from pathlib import Path; import re,hashlib; p=Path(\"docs/research/translation-preparation/v3-validation-beta-E05-p2.md\"); b=p.read_text(encoding=\"utf-8\").split(\"## 处理备忘\\n\",1)[1].split(\"## 锚点\",1)[0].strip(); print({\"body_han_characters\":len(re.findall(r\"[\\u3400-\\u4dbf\\u4e00-\\u9fff]\",b)),\"body_characters_including_punctuation\":len(b),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest().upper()})'; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 165,
+          "command_sha256": "6C8B83A7F3E89334797905FB6BCD49B2F3E9E6F23289CA92516D21EFBDA08AA2",
+          "read_related_lines": [
+            "Get-Date -Format o; Get-Content -LiteralPath 'build/translation-preparation/paired-v3/source/E06-phase2.txt' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'build/translation-preparation/paired-v3/source/E06-phase2.txt' | Format-List; Get-Content -LiteralPath 'docs/research/translation-preparation/v3-validation-beta-E06-p1.md' -Raw; Get-FileHash -Algorithm SHA256 -LiteralPath 'docs/research/translation-preparation/v3-validation-beta-E06-p1.md' | Format-List"
+          ]
+        },
+        {
+          "rollout_line": 176,
+          "command_sha256": "7AA2C9426368856538B61A2ED3D656315F4A449C7ED54DBF2043A23D746BBE4F",
+          "read_related_lines": [
+            "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 -c 'from pathlib import Path; import re,hashlib; p=Path(\"docs/research/translation-preparation/v3-validation-beta-E06-p2.md\"); b=p.read_text(encoding=\"utf-8\").split(\"## 处理备忘\\n\",1)[1].split(\"## 锚点\",1)[0].strip(); print({\"body_han_characters\":len(re.findall(r\"[\\u3400-\\u4dbf\\u4e00-\\u9fff]\",b)),\"body_characters_including_punctuation\":len(b),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest().upper()})'; Get-Date -Format o"
+          ]
+        },
+        {
+          "rollout_line": 193,
+          "command_sha256": "6FA5A12507CBE31C3811FC58F78E65C113D042E40AEC251D9C2AC59EA3EF8AB4",
+          "read_related_lines": [
+            "root=Path('.')",
+            "p=root/'build/translation-preparation/paired-v3/v3-validation-beta-p2-run.json'",
+            "r=json.loads(p.read_text(encoding='utf-8'))",
+            "for item in r['read_files']:",
+            "    actual=hashlib.sha256((root/item['path']).read_bytes()).hexdigest().upper()",
+            "    assert actual==item['sha256'],item['path']",
+            "for item in r['hash_only_verification']:",
+            "    actual=hashlib.sha256((root/item['path']).read_bytes()).hexdigest().upper()",
+            "    assert actual==item['expected_sha256'],item['path']",
+            "for case in r['cases']:",
+            "    s=(root/case['output_path']).read_text(encoding='utf-8')",
+            "    body=s.split('## 处理备忘\\n',1)[1].split('## 锚点',1)[0].strip()",
+            "r['validation']={'all_current_stage_read_file_hashes_match':True,'p1_memos_and_p1_record_unchanged':True,'both_memo_bodies_under_700_han':True,'cumulative_source_call_budget_checked':True}",
+            "p.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')",
+            "print(json.dumps({'run_record_finalized_at':r['timing']['run_record_finalized_at'],'run_record_sha256':hashlib.sha256(p.read_bytes()).hexdigest().upper(),'p1_memos_and_record_unchanged':True,'outputs':[{'case':c['case'],'sha256':c['sha256'],'body_han_characters':c['body_han_characters'],'cumulative_source_calls':c['cumulative_extra_source_calls'],'actual_revision_count':c['self_report']['actual_revision_count']} for c in r['cases']]},ensure_ascii=False,indent=2))",
+            "'@ | & '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 -"
+          ]
+        }
+      ],
+      "unparsed_exec": [],
+      "usage_observation": {
+        "at": "2026-10-02T15:25:27.377Z",
+        "total_token_usage": {
+          "input_tokens": 1833615,
+          "cached_input_tokens": 1753984,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 21267,
+          "reasoning_output_tokens": 5517,
+          "total_tokens": 1854882
+        }
+      },
+      "read_boundary_result": "Root inspected every captured read operation. Assigned common rules, source packets/tool and normal whole-book queries, own outputs/records only; beta additionally the assigned frozen index/four cards and Chinese origins header plus 22 query-result rows. No other TP answers, production/review reports or reserved packets were found. The helper exposes mechanics and old paths, not literary answers.",
+      "extra_source_call_totals": {
+        "E05": 3,
+        "E06": 2
+      },
+      "actual_model_effort_confirmed": "gpt-6-astra/xhigh from session turn_context, both phases"
+    }
+  },
+  "frozen_input_identity_checks": [
+    {
+      "file": "docs\\research\\translation-preparation\\paired-consumer-instructions-v3.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-normal-resource-entrypoints.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-card-E05-sound.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-card-E05-roles-consumer.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-card-E06-fire.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-card-E06-names-consumer.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-prepared-index-validation-consumer.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-validation-integration.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-validation-comparison.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-validation-blind.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-validation-production.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-E05-cards-draft.md",
+      "matches": true
+    },
+    {
+      "file": "docs\\research\\translation-preparation\\v3-E06-cards-draft.md",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E05-phase1.txt",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E05-phase2.txt",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E06-phase1.txt",
+      "matches": true
+    },
+    {
+      "file": "build\\translation-preparation\\paired-v3\\source\\E06-phase2.txt",
+      "matches": true
+    }
+  ],
+  "limitations": [
+    "Recorded command-reading audit does not certify private model knowledge or operating-system isolation.",
+    "Both cases within an arm share context; no statistical independence claim.",
+    "Normal full-book queries can return later evidence; actual filtered/truncated exposure is in run records.",
+    "Tool read excerpts include output-verification/hash-only operations; their count is not a source-reading or cost measure."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "tp3-cli-mechanical-intake-v1",
+  "created_date": "2026-10-03",
+  "intake_task": {
+    "real_task_id": "01a0feea-f794-7993-987a-cf2e77048797",
+    "identity_source": "当前job stdout.jsonl首条thread.started.thread_id",
+    "requested_model": "gpt-6-luna",
+    "requested_effort": "max",
+    "request_sha256": "44C5F46594EF61D6CEAD543C49977B0B27891F5EBC4C41D53AA4C5BA0782F667",
+    "prompt_sha256": "02DAC43FA97AB3FFF8BDA2746EC6A69A97E54D9089B166EFF2F13C4D1DAB5048",
+    "prompt_sha256_matches_request": true,
+    "scope": "只核B020/B024公开请求、锁稿、命令事件、输入哈希、原文精确显示与计数；无文学审读或候选补核"
+  },
+  "source_version_hashes": {
+    "expected": {
+      "snapshot": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "registry": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "scope": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "reader": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    "actual": {
+      "snapshot": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "registry": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "scope": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "reader": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    "all_match": true
+  },
+  "case_audits": [
+    {
+      "batch_id": "B020",
+      "path": ".\\build\\translation-preparation\\tp3-cli-mechanical-b020-b024-b030-b031-20261003\\job-01\\b020-check-display-audit.json",
+      "project_relative_path": "build/translation-preparation/tp3-cli-mechanical-b020-b024-b030-b031-20261003/job-01/b020-check-display-audit.json",
+      "sha256": "7EE45D5AAD70F565286AE5342C7EEE8B872ED4C571632E993FCBD5DF3BF59A5B",
+      "result": "mechanically corroborated"
+    },
+    {
+      "batch_id": "B024",
+      "path": ".\\build\\translation-preparation\\tp3-cli-mechanical-b020-b024-b030-b031-20261003\\job-01\\b024-check-display-audit.json",
+      "project_relative_path": "build/translation-preparation/tp3-cli-mechanical-b020-b024-b030-b031-20261003/job-01/b024-check-display-audit.json",
+      "sha256": "42CDE270DA9D0E8119DB5675B372E208B205B5A6385D6804B4BCC4433A360040",
+      "result": "mechanically corroborated; public log does not reproduce two claimed display gaps"
+    }
+  ],
+  "canonical_output_map": [
+    {
+      "name": "b020-check-display-audit.json",
+      "project_relative_path": "build/translation-preparation/tp3-cli-mechanical-b020-b024-b030-b031-20261003/job-01/b020-check-display-audit.json",
+      "sha256": "7EE45D5AAD70F565286AE5342C7EEE8B872ED4C571632E993FCBD5DF3BF59A5B"
+    },
+    {
+      "name": "b024-check-display-audit.json",
+      "project_relative_path": "build/translation-preparation/tp3-cli-mechanical-b020-b024-b030-b031-20261003/job-01/b024-check-display-audit.json",
+      "sha256": "42CDE270DA9D0E8119DB5675B372E208B205B5A6385D6804B4BCC4433A360040"
+    },
+    {
+      "name": "mechanical-intake.md",
+      "project_relative_path": "build/translation-preparation/tp3-cli-mechanical-b020-b024-b030-b031-20261003/job-01/mechanical-intake.md",
+      "sha256": "2BB244EF664B5EDDCC2E703F927A8695EB5521D56096A27E7E14CCDAFA565FC0"
+    },
+    {
+      "name": "mechanical-intake.json",
+      "project_relative_path": "build/translation-preparation/tp3-cli-mechanical-b020-b024-b030-b031-20261003/job-01/mechanical-intake.json",
+      "sha256": "not_embedded; reported in final handoff"
+    }
+  ],
+  "key_exception": "B024 check ledger reports two display gaps/recoveries, while original public window aggregated_output already contains both complete paragraphs; the later rereads are also present. No inference about the checker’s separate rendered view.",
+  "limitations": [
+    "Existing initial coverage audits were reused; producer full text was not reread.",
+    "Read-only DB text served only as expected data for exact equality checks, not as literary reading.",
+    "Display equality does not establish semantic support, reading comprehension, candidate validity or literary value.",
+    "Requested model/effort are not independent service-routing evidence.",
+    "Event order is based on JSONL sequence; no event timestamps were available.",
+    "Self SHA is not embedded."
+  ]
+}

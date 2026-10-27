@@ -1,0 +1,734 @@
+{
+  "artifact": "M3-N2N4-0078 exact literary-P overlay",
+  "producer_task_id": "01a114ba-c14c-7272-ba47-ec90d5b90ad0",
+  "status": "completed producer proposal; frozen with handoff-locks.json; not accepted",
+  "base_candidate": {
+    "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/packages/0078/producer-candidate.json",
+    "sha256": "A502F0A7CEC66055E866903C4593B9923107E4501E1BBE53ACAEC89A621BFACB"
+  },
+  "base_row_diff": {
+    "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/packages/0078/row-diff.jsonl",
+    "sha256": "31D4608CA0D709599E64DEB21A796F283B9824279ED5AD522E6C1E3C7B10F9E6"
+  },
+  "base_use_representation": {
+    "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/effective-uses.jsonl",
+    "sha256": "51DE8FE41B67AA239B52CF24F27C02B6F64E9B812444DD88725751E41FF0496E"
+  },
+  "formal_subject": null,
+  "superseded_base_subject_for_this_overlay": "7F4D827598ABFE2D70BE530C0FB0B5107CF45D930435E03E4B4CD3CDC3CE9588",
+  "application": "Only the exact listed fields override the locked base. Insert the five absent ENPR rows at their reserved IDs; do not allocate IDs or apply this as a full-table replacement. Recompute affected item/package subjects with standard functions after materialization; the old subject does not govern this overlay.",
+  "table_row_inserts": [
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/nomenclature/english-precedents.tsv",
+        "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609"
+      },
+      "key": {
+        "precedent_id": "ENPR-001725"
+      },
+      "assert_absent_in_base": true,
+      "template": {
+        "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-row-proposals.json",
+        "sha256": "CCF7C91AA1869481A1783CEF11F824C97569C5E28689CDFCFE0E40B7FC844318",
+        "selector": {
+          "appends": "english-precedents.tsv",
+          "precedent_id": "ENPR-001725"
+        }
+      },
+      "template_field_changes": {
+        "english_form": {
+          "before": "Fellow Daoist 司马",
+          "after": "Fellow Daoist Sima"
+        },
+        "sense_scope": {
+          "before": "English address correspondence for the local surname + 道友 vocative of 司马云南; a scholarly title translates 赠众道友 as ‘Fellow Daoist Friends’, while separate analysis describes 道友 as an address among peer practitioners.",
+          "after": "Analytical application of the attested lexical constituent Fellow Daoist to the locally identified surname address of NOM-000356. The complete English form Fellow Daoist Sima is this project's literary construction, not a phrase quoted from Lei and Hu. It is not the canonical full personal name."
+        },
+        "locator": {
+          "before": "p. 8, Table 1, ‘Two Poems for Fellow Daoist Friends’ for 赠众道友二首; peer-address function is separately bounded by SRC-M3-WANG-DAOYOU-PEER, p. 296.",
+          "after": "Lei and Hu, publisher text: Wang Chuyi poem-title entry paired with 赠众道友二首 in the discussion of the Three Talents. Use this textual locator; the inherited p.8/Table 1 pagination was not newly verified. Peer-address function: SRC-M3-WANG-DAOYOU-PEER, p.296, within the inherited access limits."
+        },
+        "notes": {
+          "before": "Accessed 2026-10-06. Professional English correspondence only; not a Chinese origin claim, direct-borrowing claim, or source from this novel’s English editions.",
+          "after": "Original source registration/access: 2026-10-06. Current P on 2026-10-07 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429, and no PDF page was inspected. Lei/Hu supports Fellow Daoist as a lexical constituent; Wang supports the address function, not this complete form; SRC-M3-LOC-PINYIN supports surname orthography under the accepted M2 segmentation. Retain analytical-equivalent; no claim of exact full-address attestation, real-world Daoist membership, rank, friendship, direct borrowing or acceptance of a rendering."
+        }
+      },
+      "row": {
+        "precedent_id": "ENPR-001725",
+        "item_id": "NOM-000356",
+        "domain": "religious-studies",
+        "english_form": "Fellow Daoist Sima",
+        "sense_scope": "Analytical application of the attested lexical constituent Fellow Daoist to the locally identified surname address of NOM-000356. The complete English form Fellow Daoist Sima is this project's literary construction, not a phrase quoted from Lei and Hu. It is not the canonical full personal name.",
+        "source_id": "SRC-M3-LEI-HU-FELLOW-DAOIST",
+        "locator": "Lei and Hu, publisher text: Wang Chuyi poem-title entry paired with 赠众道友二首 in the discussion of the Three Talents. Use this textual locator; the inherited p.8/Table 1 pagination was not newly verified. Peer-address function: SRC-M3-WANG-DAOYOU-PEER, p.296, within the inherited access limits.",
+        "evidence_type": "analytical-equivalent",
+        "cultural_assumptions": "The phrase is confined to the novel’s fictional cultivation-community address; it does not claim real-world Daoist affiliation, rank, or doctrinal identity.",
+        "strengths": "Preserves direct address and keeps the surname short; the title is not expanded into a full personal name or kinship claim.",
+        "risks": "‘Daoist’ may suggest historical religion beyond the scene; its scope is expressly limited to the local fictional address.",
+        "status": "verified",
+        "notes": "Original source registration/access: 2026-10-06. Current P on 2026-10-07 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429, and no PDF page was inspected. Lei/Hu supports Fellow Daoist as a lexical constituent; Wang supports the address function, not this complete form; SRC-M3-LOC-PINYIN supports surname orthography under the accepted M2 segmentation. Retain analytical-equivalent; no claim of exact full-address attestation, real-world Daoist membership, rank, friendship, direct borrowing or acceptance of a rendering."
+      },
+      "existing_use_selectors": [
+        {
+          "line_1based": 327,
+          "source_use_id": "SU-000209-P0083#use-01",
+          "paragraph_id": "SU-000209-P0083",
+          "item_id": "NOM-000356",
+          "source_span": {
+            "start": 21,
+            "end": 25,
+            "surface": "司马道友"
+          },
+          "english": "Fellow Daoist Sima"
+        },
+        {
+          "line_1based": 339,
+          "source_use_id": "SU-000210-P0017#use-01",
+          "paragraph_id": "SU-000210-P0017",
+          "item_id": "NOM-000356",
+          "source_span": {
+            "start": 29,
+            "end": 33,
+            "surface": "司马道友"
+          },
+          "english": "Fellow Daoist Sima"
+        }
+      ]
+    },
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/nomenclature/english-precedents.tsv",
+        "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609"
+      },
+      "key": {
+        "precedent_id": "ENPR-001726"
+      },
+      "assert_absent_in_base": true,
+      "template": {
+        "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-row-proposals.json",
+        "sha256": "CCF7C91AA1869481A1783CEF11F824C97569C5E28689CDFCFE0E40B7FC844318",
+        "selector": {
+          "appends": "english-precedents.tsv",
+          "precedent_id": "ENPR-001726"
+        }
+      },
+      "template_field_changes": {
+        "english_form": {
+          "before": "Fellow Daoist 慕容",
+          "after": "Fellow Daoist Murong"
+        },
+        "sense_scope": {
+          "before": "English address correspondence for the local surname + 道友 vocative of 慕容云; a scholarly title translates 赠众道友 as ‘Fellow Daoist Friends’, while separate analysis describes 道友 as an address among peer practitioners.",
+          "after": "Analytical application of the attested lexical constituent Fellow Daoist to the locally identified surname address of NOM-000508. The complete English form Fellow Daoist Murong is this project's literary construction, not a phrase quoted from Lei and Hu. It is not the canonical full personal name."
+        },
+        "locator": {
+          "before": "p. 8, Table 1, ‘Two Poems for Fellow Daoist Friends’ for 赠众道友二首; peer-address function is separately bounded by SRC-M3-WANG-DAOYOU-PEER, p. 296.",
+          "after": "Lei and Hu, publisher text: Wang Chuyi poem-title entry paired with 赠众道友二首 in the discussion of the Three Talents. Use this textual locator; the inherited p.8/Table 1 pagination was not newly verified. Peer-address function: SRC-M3-WANG-DAOYOU-PEER, p.296, within the inherited access limits."
+        },
+        "notes": {
+          "before": "Accessed 2026-10-06. Professional English correspondence only; not a Chinese origin claim, direct-borrowing claim, or source from this novel’s English editions.",
+          "after": "Original source registration/access: 2026-10-06. Current P on 2026-10-07 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429, and no PDF page was inspected. Lei/Hu supports Fellow Daoist as a lexical constituent; Wang supports the address function, not this complete form; SRC-M3-LOC-PINYIN supports surname orthography under the accepted M2 segmentation. Retain analytical-equivalent; no claim of exact full-address attestation, real-world Daoist membership, rank, friendship, direct borrowing or acceptance of a rendering."
+        }
+      },
+      "row": {
+        "precedent_id": "ENPR-001726",
+        "item_id": "NOM-000508",
+        "domain": "religious-studies",
+        "english_form": "Fellow Daoist Murong",
+        "sense_scope": "Analytical application of the attested lexical constituent Fellow Daoist to the locally identified surname address of NOM-000508. The complete English form Fellow Daoist Murong is this project's literary construction, not a phrase quoted from Lei and Hu. It is not the canonical full personal name.",
+        "source_id": "SRC-M3-LEI-HU-FELLOW-DAOIST",
+        "locator": "Lei and Hu, publisher text: Wang Chuyi poem-title entry paired with 赠众道友二首 in the discussion of the Three Talents. Use this textual locator; the inherited p.8/Table 1 pagination was not newly verified. Peer-address function: SRC-M3-WANG-DAOYOU-PEER, p.296, within the inherited access limits.",
+        "evidence_type": "analytical-equivalent",
+        "cultural_assumptions": "The phrase is confined to the novel’s fictional cultivation-community address; it does not claim real-world Daoist affiliation, rank, or doctrinal identity.",
+        "strengths": "Preserves direct address and keeps the surname short; the title is not expanded into a full personal name or kinship claim.",
+        "risks": "‘Daoist’ may suggest historical religion beyond the scene; its scope is expressly limited to the local fictional address.",
+        "status": "verified",
+        "notes": "Original source registration/access: 2026-10-06. Current P on 2026-10-07 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429, and no PDF page was inspected. Lei/Hu supports Fellow Daoist as a lexical constituent; Wang supports the address function, not this complete form; SRC-M3-LOC-PINYIN supports surname orthography under the accepted M2 segmentation. Retain analytical-equivalent; no claim of exact full-address attestation, real-world Daoist membership, rank, friendship, direct borrowing or acceptance of a rendering."
+      },
+      "existing_use_selectors": [
+        {
+          "line_1based": 578,
+          "source_use_id": "SU-000430-P0041#use-01",
+          "paragraph_id": "SU-000430-P0041",
+          "item_id": "NOM-000508",
+          "source_span": {
+            "start": 3,
+            "end": 7,
+            "surface": "慕容道友"
+          },
+          "english": "Fellow Daoist Murong"
+        },
+        {
+          "line_1based": 580,
+          "source_use_id": "SU-000430-P0043#use-01",
+          "paragraph_id": "SU-000430-P0043",
+          "item_id": "NOM-000508",
+          "source_span": {
+            "start": 31,
+            "end": 35,
+            "surface": "慕容道友"
+          },
+          "english": "Fellow Daoist Murong"
+        }
+      ]
+    },
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/nomenclature/english-precedents.tsv",
+        "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609"
+      },
+      "key": {
+        "precedent_id": "ENPR-001727"
+      },
+      "assert_absent_in_base": true,
+      "template": {
+        "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-row-proposals.json",
+        "sha256": "CCF7C91AA1869481A1783CEF11F824C97569C5E28689CDFCFE0E40B7FC844318",
+        "selector": {
+          "appends": "english-precedents.tsv",
+          "precedent_id": "ENPR-001727"
+        }
+      },
+      "template_field_changes": {
+        "english_form": {
+          "before": "Fellow Daoist 欧阳",
+          "after": "Fellow Daoist Ouyang"
+        },
+        "sense_scope": {
+          "before": "English address correspondence for the local surname + 道友 vocative of 欧阳隆; a scholarly title translates 赠众道友 as ‘Fellow Daoist Friends’, while separate analysis describes 道友 as an address among peer practitioners.",
+          "after": "Analytical application of the attested lexical constituent Fellow Daoist to the locally identified surname address of NOM-000981. The complete English form Fellow Daoist Ouyang is this project's literary construction, not a phrase quoted from Lei and Hu. It is not the canonical full personal name."
+        },
+        "locator": {
+          "before": "p. 8, Table 1, ‘Two Poems for Fellow Daoist Friends’ for 赠众道友二首; peer-address function is separately bounded by SRC-M3-WANG-DAOYOU-PEER, p. 296.",
+          "after": "Lei and Hu, publisher text: Wang Chuyi poem-title entry paired with 赠众道友二首 in the discussion of the Three Talents. Use this textual locator; the inherited p.8/Table 1 pagination was not newly verified. Peer-address function: SRC-M3-WANG-DAOYOU-PEER, p.296, within the inherited access limits."
+        },
+        "notes": {
+          "before": "Accessed 2026-10-06. Professional English correspondence only; not a Chinese origin claim, direct-borrowing claim, or source from this novel’s English editions.",
+          "after": "Original source registration/access: 2026-10-06. Current P on 2026-10-07 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429, and no PDF page was inspected. Lei/Hu supports Fellow Daoist as a lexical constituent; Wang supports the address function, not this complete form; SRC-M3-LOC-PINYIN supports surname orthography under the accepted M2 segmentation. Retain analytical-equivalent; no claim of exact full-address attestation, real-world Daoist membership, rank, friendship, direct borrowing or acceptance of a rendering."
+        }
+      },
+      "row": {
+        "precedent_id": "ENPR-001727",
+        "item_id": "NOM-000981",
+        "domain": "religious-studies",
+        "english_form": "Fellow Daoist Ouyang",
+        "sense_scope": "Analytical application of the attested lexical constituent Fellow Daoist to the locally identified surname address of NOM-000981. The complete English form Fellow Daoist Ouyang is this project's literary construction, not a phrase quoted from Lei and Hu. It is not the canonical full personal name.",
+        "source_id": "SRC-M3-LEI-HU-FELLOW-DAOIST",
+        "locator": "Lei and Hu, publisher text: Wang Chuyi poem-title entry paired with 赠众道友二首 in the discussion of the Three Talents. Use this textual locator; the inherited p.8/Table 1 pagination was not newly verified. Peer-address function: SRC-M3-WANG-DAOYOU-PEER, p.296, within the inherited access limits.",
+        "evidence_type": "analytical-equivalent",
+        "cultural_assumptions": "The phrase is confined to the novel’s fictional cultivation-community address; it does not claim real-world Daoist affiliation, rank, or doctrinal identity.",
+        "strengths": "Preserves direct address and keeps the surname short; the title is not expanded into a full personal name or kinship claim.",
+        "risks": "‘Daoist’ may suggest historical religion beyond the scene; its scope is expressly limited to the local fictional address.",
+        "status": "verified",
+        "notes": "Original source registration/access: 2026-10-06. Current P on 2026-10-07 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429, and no PDF page was inspected. Lei/Hu supports Fellow Daoist as a lexical constituent; Wang supports the address function, not this complete form; SRC-M3-LOC-PINYIN supports surname orthography under the accepted M2 segmentation. Retain analytical-equivalent; no claim of exact full-address attestation, real-world Daoist membership, rank, friendship, direct borrowing or acceptance of a rendering."
+      },
+      "existing_use_selectors": [
+        {
+          "line_1based": 1713,
+          "source_use_id": "SU-001157-P0051#use-01",
+          "paragraph_id": "SU-001157-P0051",
+          "item_id": "NOM-000981",
+          "source_span": {
+            "start": 5,
+            "end": 9,
+            "surface": "欧阳道友"
+          },
+          "english": "Fellow Daoist Ouyang"
+        },
+        {
+          "line_1based": 1718,
+          "source_use_id": "SU-001157-P0061#use-01",
+          "paragraph_id": "SU-001157-P0061",
+          "item_id": "NOM-000981",
+          "source_span": {
+            "start": 3,
+            "end": 7,
+            "surface": "欧阳道友"
+          },
+          "english": "Fellow Daoist Ouyang"
+        }
+      ]
+    },
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/nomenclature/english-precedents.tsv",
+        "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609"
+      },
+      "key": {
+        "precedent_id": "ENPR-001728"
+      },
+      "assert_absent_in_base": true,
+      "template": {
+        "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-row-proposals.json",
+        "sha256": "CCF7C91AA1869481A1783CEF11F824C97569C5E28689CDFCFE0E40B7FC844318",
+        "selector": {
+          "appends": "english-precedents.tsv",
+          "precedent_id": "ENPR-001728"
+        }
+      },
+      "template_field_changes": {
+        "english_form": {
+          "before": "Fellow Daoist 欧阳",
+          "after": "Fellow Daoist Ouyang"
+        },
+        "sense_scope": {
+          "before": "English address correspondence for the local surname + 道友 vocative of 欧阳天; a scholarly title translates 赠众道友 as ‘Fellow Daoist Friends’, while separate analysis describes 道友 as an address among peer practitioners.",
+          "after": "Analytical application of the attested lexical constituent Fellow Daoist to the locally identified surname address of NOM-002171. The complete English form Fellow Daoist Ouyang is this project's literary construction, not a phrase quoted from Lei and Hu. It is not the canonical full personal name."
+        },
+        "locator": {
+          "before": "p. 8, Table 1, ‘Two Poems for Fellow Daoist Friends’ for 赠众道友二首; peer-address function is separately bounded by SRC-M3-WANG-DAOYOU-PEER, p. 296.",
+          "after": "Lei and Hu, publisher text: Wang Chuyi poem-title entry paired with 赠众道友二首 in the discussion of the Three Talents. Use this textual locator; the inherited p.8/Table 1 pagination was not newly verified. Peer-address function: SRC-M3-WANG-DAOYOU-PEER, p.296, within the inherited access limits."
+        },
+        "notes": {
+          "before": "Accessed 2026-10-06. Professional English correspondence only; not a Chinese origin claim, direct-borrowing claim, or source from this novel’s English editions.",
+          "after": "Original source registration/access: 2026-10-06. Current P on 2026-10-07 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429, and no PDF page was inspected. Lei/Hu supports Fellow Daoist as a lexical constituent; Wang supports the address function, not this complete form; SRC-M3-LOC-PINYIN supports surname orthography under the accepted M2 segmentation. Retain analytical-equivalent; no claim of exact full-address attestation, real-world Daoist membership, rank, friendship, direct borrowing or acceptance of a rendering."
+        }
+      },
+      "row": {
+        "precedent_id": "ENPR-001728",
+        "item_id": "NOM-002171",
+        "domain": "religious-studies",
+        "english_form": "Fellow Daoist Ouyang",
+        "sense_scope": "Analytical application of the attested lexical constituent Fellow Daoist to the locally identified surname address of NOM-002171. The complete English form Fellow Daoist Ouyang is this project's literary construction, not a phrase quoted from Lei and Hu. It is not the canonical full personal name.",
+        "source_id": "SRC-M3-LEI-HU-FELLOW-DAOIST",
+        "locator": "Lei and Hu, publisher text: Wang Chuyi poem-title entry paired with 赠众道友二首 in the discussion of the Three Talents. Use this textual locator; the inherited p.8/Table 1 pagination was not newly verified. Peer-address function: SRC-M3-WANG-DAOYOU-PEER, p.296, within the inherited access limits.",
+        "evidence_type": "analytical-equivalent",
+        "cultural_assumptions": "The phrase is confined to the novel’s fictional cultivation-community address; it does not claim real-world Daoist affiliation, rank, or doctrinal identity.",
+        "strengths": "Preserves direct address and keeps the surname short; the title is not expanded into a full personal name or kinship claim.",
+        "risks": "‘Daoist’ may suggest historical religion beyond the scene; its scope is expressly limited to the local fictional address.",
+        "status": "verified",
+        "notes": "Original source registration/access: 2026-10-06. Current P on 2026-10-07 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429, and no PDF page was inspected. Lei/Hu supports Fellow Daoist as a lexical constituent; Wang supports the address function, not this complete form; SRC-M3-LOC-PINYIN supports surname orthography under the accepted M2 segmentation. Retain analytical-equivalent; no claim of exact full-address attestation, real-world Daoist membership, rank, friendship, direct borrowing or acceptance of a rendering."
+      },
+      "existing_use_selectors": [
+        {
+          "line_1based": 391,
+          "source_use_id": "SU-000381-P0036#use-01",
+          "paragraph_id": "SU-000381-P0036",
+          "item_id": "NOM-002171",
+          "source_span": {
+            "start": 13,
+            "end": 17,
+            "surface": "欧阳道友"
+          },
+          "english": "Fellow Daoist Ouyang"
+        }
+      ]
+    },
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/nomenclature/english-precedents.tsv",
+        "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609"
+      },
+      "key": {
+        "precedent_id": "ENPR-001729"
+      },
+      "assert_absent_in_base": true,
+      "template": {
+        "path": "build/cli-construction/m3-0078-complete-producer-20261006-e/job-01/M3-N2N4-0078-row-proposals.json",
+        "sha256": "CCF7C91AA1869481A1783CEF11F824C97569C5E28689CDFCFE0E40B7FC844318",
+        "selector": {
+          "appends": "english-precedents.tsv",
+          "precedent_id": "ENPR-001729"
+        }
+      },
+      "template_field_changes": {
+        "english_form": {
+          "before": "Fellow Daoist 慕容",
+          "after": "Fellow Daoist Murong"
+        },
+        "sense_scope": {
+          "before": "English address correspondence for the local surname + 道友 vocative of 慕容卓; a scholarly title translates 赠众道友 as ‘Fellow Daoist Friends’, while separate analysis describes 道友 as an address among peer practitioners.",
+          "after": "Analytical application of the attested lexical constituent Fellow Daoist to the locally identified surname address of NOM-002966. The complete English form Fellow Daoist Murong is this project's literary construction, not a phrase quoted from Lei and Hu. It is not the canonical full personal name."
+        },
+        "locator": {
+          "before": "p. 8, Table 1, ‘Two Poems for Fellow Daoist Friends’ for 赠众道友二首; peer-address function is separately bounded by SRC-M3-WANG-DAOYOU-PEER, p. 296.",
+          "after": "Lei and Hu, publisher text: Wang Chuyi poem-title entry paired with 赠众道友二首 in the discussion of the Three Talents. Use this textual locator; the inherited p.8/Table 1 pagination was not newly verified. Peer-address function: SRC-M3-WANG-DAOYOU-PEER, p.296, within the inherited access limits."
+        },
+        "notes": {
+          "before": "Accessed 2026-10-06. Professional English correspondence only; not a Chinese origin claim, direct-borrowing claim, or source from this novel’s English editions.",
+          "after": "Original source registration/access: 2026-10-06. Current P on 2026-10-07 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429, and no PDF page was inspected. Lei/Hu supports Fellow Daoist as a lexical constituent; Wang supports the address function, not this complete form; SRC-M3-LOC-PINYIN supports surname orthography under the accepted M2 segmentation. Retain analytical-equivalent; no claim of exact full-address attestation, real-world Daoist membership, rank, friendship, direct borrowing or acceptance of a rendering."
+        }
+      },
+      "row": {
+        "precedent_id": "ENPR-001729",
+        "item_id": "NOM-002966",
+        "domain": "religious-studies",
+        "english_form": "Fellow Daoist Murong",
+        "sense_scope": "Analytical application of the attested lexical constituent Fellow Daoist to the locally identified surname address of NOM-002966. The complete English form Fellow Daoist Murong is this project's literary construction, not a phrase quoted from Lei and Hu. It is not the canonical full personal name.",
+        "source_id": "SRC-M3-LEI-HU-FELLOW-DAOIST",
+        "locator": "Lei and Hu, publisher text: Wang Chuyi poem-title entry paired with 赠众道友二首 in the discussion of the Three Talents. Use this textual locator; the inherited p.8/Table 1 pagination was not newly verified. Peer-address function: SRC-M3-WANG-DAOYOU-PEER, p.296, within the inherited access limits.",
+        "evidence_type": "analytical-equivalent",
+        "cultural_assumptions": "The phrase is confined to the novel’s fictional cultivation-community address; it does not claim real-world Daoist affiliation, rank, or doctrinal identity.",
+        "strengths": "Preserves direct address and keeps the surname short; the title is not expanded into a full personal name or kinship claim.",
+        "risks": "‘Daoist’ may suggest historical religion beyond the scene; its scope is expressly limited to the local fictional address.",
+        "status": "verified",
+        "notes": "Original source registration/access: 2026-10-06. Current P on 2026-10-07 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429, and no PDF page was inspected. Lei/Hu supports Fellow Daoist as a lexical constituent; Wang supports the address function, not this complete form; SRC-M3-LOC-PINYIN supports surname orthography under the accepted M2 segmentation. Retain analytical-equivalent; no claim of exact full-address attestation, real-world Daoist membership, rank, friendship, direct borrowing or acceptance of a rendering."
+      },
+      "existing_use_selectors": [
+        {
+          "line_1based": 979,
+          "source_use_id": "SU-000619-P0022#use-02",
+          "paragraph_id": "SU-000619-P0022",
+          "item_id": "NOM-002966",
+          "source_span": {
+            "start": 41,
+            "end": 45,
+            "surface": "慕容道友"
+          },
+          "english": "Fellow Daoist Murong"
+        }
+      ]
+    }
+  ],
+  "table_field_updates": [
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/nomenclature/english-precedents.tsv",
+        "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609"
+      },
+      "key": {
+        "precedent_id": "ENPR-001722"
+      },
+      "assert_before": {
+        "notes": "Accessed 2026-10-06. Pinyin for the name is separately sourced through LOC. English title remains a P proposal and is not in the canonical termbase pending a local M2 forms repair."
+      },
+      "set": {
+        "notes": "Accessed 2026-10-06; inherited limited source access remains unchanged. LOC separately supports the personal-name romanization. Current accepted M2 FORM-000552 binds 黑衣魔君 first at SU-000136-P0032, with title-plus-name evidence at P0037. The English title remains an M3 proposal; no local M2 forms repair remains pending."
+      },
+      "reason": "Carry current FORM-000552 binding without changing the English title or reopening M2."
+    },
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/nomenclature/english-precedents.tsv",
+        "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609"
+      },
+      "key": {
+        "precedent_id": "ENPR-001723"
+      },
+      "assert_before": {
+        "notes": "Accessed 2026-10-06. Combined-title rendering remains provisional P judgment; exact source anchor requires the FORM-000201 local repair."
+      },
+      "set": {
+        "notes": "Accessed 2026-10-06; inherited limited source access remains unchanged. This combined title is a literary analytical-equivalent, not an exact external quotation. Current accepted M2 FORM-000201 binds the first title surface at SU-000145-P0047; SU-000151-P0006 remains later title-plus-name evidence. The English title remains an M3 proposal; no local M2 anchor repair remains pending."
+      },
+      "reason": "Carry current FORM-000201 binding; preserve title and constituent-only evidence."
+    },
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/nomenclature/english-precedents.tsv",
+        "sha256": "5B4853B926F3789124B156014FFBDDAD3CA3B2F6A551F7C7DD8BAB79CCF83609"
+      },
+      "key": {
+        "precedent_id": "ENPR-001724"
+      },
+      "assert_before": {
+        "locator": "p. 49, discussion/translation of 舉意八極周 (‘the world’s eight extremes’)."
+      },
+      "set": {
+        "locator": "Printed p. 50; zero-based PDF page index 49, discussion/translation of 舉意八極周 (the world’s eight extremes)."
+      },
+      "reason": "Apply final A and n source-note-correction to the actual ENPR field; no new Bender access."
+    },
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/research/sources.tsv",
+        "sha256": "E31C3E8F8D6D7D6DCC349872299DC0594A94F09F78AA38D09A9D9106E221DCB5"
+      },
+      "key": {
+        "source_id": "SRC-M3-BENDER-EIGHT-EXTREMES"
+      },
+      "assert_before": {
+        "notes": "Lucas Rambo Bender, p. 49, translation/discussion of 舉意八極周. Exact application remains limited to this title’s wording."
+      },
+      "set": {
+        "notes": "Lucas Rambo Bender, printed p. 50; zero-based PDF page index 49, translation/discussion of 舉意八極周. Exact application remains limited to the title constituent Eight Extremes. Locator correction inherits the locked P/C/A evidence; this P made no new access. Original 2026-10-06 access date and original access attribution/limits remain unchanged."
+      },
+      "reason": "The same adjudicated printed/PDF locator must occur in both required destinations."
+    },
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/research/sources.tsv",
+        "sha256": "E31C3E8F8D6D7D6DCC349872299DC0594A94F09F78AA38D09A9D9106E221DCB5"
+      },
+      "key": {
+        "source_id": "SRC-M3-LEI-HU-FELLOW-DAOIST"
+      },
+      "assert_before": {
+        "allowed_use": "Lexical attestation only: Table 1 renders 赠众道友二首 as ‘Two Poems for Fellow Daoist Friends’; not evidence of this novel’s source, religious doctrine, or any character’s real-world identity.",
+        "notes": "Enhai Lei and Xudong Hu, 2025, p. 8, Table 1; a research article’s English title for a Song/Jin poem. Used only to support the English phrase Fellow Daoist."
+      },
+      "set": {
+        "allowed_use": "Lexical-constituent attestation only: the English poem-title entry paired with 赠众道友二首 includes Fellow Daoist. Full surname addresses in this novel are analytical applications, not source quotations. No evidence of this novel’s source, religious doctrine, literal friendship, or any character’s real-world identity.",
+        "notes": "Enhai Lei and Xudong Hu, 2025; Wang Chuyi poem-title entry paired with 赠众道友二首 in the publisher-text discussion of the Three Talents. Original access registration remains 2026-10-06. On 2026-10-07 P 01a114ba-c14c-7272-ba47-ec90d5b90ad0 checked expanded publisher-indexed body text at https://www.mdpi.com/2077-1444/16/1/39; direct HTML/XML returned 429. No direct full-paper/PDF or page-layout access is claimed. Earlier p.8/Table 1 locator is inherited and not freshly verified; use the textual locator for this overlay."
+      },
+      "reason": "Make actual checked lexical scope and access limit explicit; retain source identity and original accessed_at."
+    },
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/nomenclature/rendering-candidates.tsv",
+        "sha256": "AC4B30BD207BE537C241B66B5D2D6C9B26695D8D5C6D186C5990CFADC671C165"
+      },
+      "key": {
+        "rendering_id": "REND-003453"
+      },
+      "assert_before": {
+        "false_association_review": "Black-Clad Demon Lord remains a separate title from Shangguan Mo. The title is used before the name at SU-000136-P0032; a local M2 form-registration request remains open."
+      },
+      "set": {
+        "false_association_review": "Black-Clad Demon Lord remains a separate title from Shangguan Mo. Current accepted M2 FORM-000552 first binds the title at SU-000136-P0032, before the personal-name disclosure at P0034; P0037 supplies the linked title-plus-name reprise. No historical Daoist identity, new owner or pending M2 repair is inferred."
+      },
+      "reason": "Replace obsolete M2-pending description with the accepted form binding; spelling and six literary tests remain inherited."
+    },
+    {
+      "table": {
+        "path": "build/cli-construction/m3-reviewed-formal-projection-20261007-v/job-01/candidate/nomenclature/rendering-candidates.tsv",
+        "sha256": "AC4B30BD207BE537C241B66B5D2D6C9B26695D8D5C6D186C5990CFADC671C165"
+      },
+      "key": {
+        "rendering_id": "REND-003454"
+      },
+      "assert_before": {
+        "false_association_review": "Demon Lord of the Eight Extremes remains separate from Duanmu Ji and asserts no territory or historical source. The recorded FORM-000201 anchor postdates an actual use; local M2 repair is requested."
+      },
+      "set": {
+        "false_association_review": "Demon Lord of the Eight Extremes remains separate from Duanmu Ji and asserts no territory, sovereignty, martial-art label or historical borrowing. Current accepted M2 FORM-000201 first binds the title at SU-000145-P0047; SU-000151-P0006 is later title-plus-name evidence. No local M2 anchor repair remains pending."
+      },
+      "reason": "Replace obsolete M2-pending description with the accepted form binding; do not change Chinese data."
+    }
+  ],
+  "use_field_updates": [
+    {
+      "base": {
+        "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/effective-uses.jsonl",
+        "sha256": "51DE8FE41B67AA239B52CF24F27C02B6F64E9B812444DD88725751E41FF0496E"
+      },
+      "selector": {
+        "line_1based": 118,
+        "paragraph_id": "SU-000098-P0032",
+        "item_id": "NOM-002606",
+        "source_span": {
+          "start": 9,
+          "end": 13,
+          "surface": "上官老弟"
+        },
+        "source_use_id": "SU-000098-P0032#use-01",
+        "producer_anchor_key": null
+      },
+      "assert_before": {
+        "syntactic_or_disclosure_frame": "vocative; preserve senior-to-junior warmth in surrounding dialogue; no blood-kin claim"
+      },
+      "set": {
+        "syntactic_or_disclosure_frame": "vocative; Xin Hai coldly rebukes Shangguan Yun with familiar, barbed address. Preserve the speaker’s stance; do not encode objective warmth, age or blood kinship."
+      },
+      "remove_fields": [],
+      "unchanged_english": "Brother Shangguan",
+      "reason": "n context-notes line1 and the locked C already require this stance; current P also read the complete SU-000098-P0032. This replaces the conflicting inherited warmth frame."
+    },
+    {
+      "base": {
+        "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/effective-uses.jsonl",
+        "sha256": "51DE8FE41B67AA239B52CF24F27C02B6F64E9B812444DD88725751E41FF0496E"
+      },
+      "selector": {
+        "line_1based": 1167,
+        "paragraph_id": "SU-000766-P0052",
+        "item_id": "NOM-000706",
+        "source_span": {
+          "start": 40,
+          "end": 43,
+          "surface": "申公兄"
+        },
+        "source_use_id": null,
+        "producer_anchor_key": "F3-OMIT-05"
+      },
+      "assert_before": {
+        "local_voice_and_identity_rule": "address; preserve the turn's sour, ironic, familiar or conversational tone without encoding it as objective warmth; local turn: agreement to meet for the treasure hunt"
+      },
+      "set": {
+        "local_voice_and_identity_rule": "Zhan Konglie respectfully tells the senior he is addressing that he and Brother Shengong have agreed to meet on the left fragment continent and seek treasure together. Brother Shengong is a third-person reference in this speech, not a direct vocative to Shengong Hu; retain hesitation, respect and the reported agreement without asserting warmth or blood kinship."
+      },
+      "remove_fields": [],
+      "unchanged_english": "Brother Shengong",
+      "reason": "Carry the af/am/A clarification of o line358; current P also read the complete SU-000766-P0052. English remains Brother Shengong."
+    },
+    {
+      "base": {
+        "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/effective-uses.jsonl",
+        "sha256": "51DE8FE41B67AA239B52CF24F27C02B6F64E9B812444DD88725751E41FF0496E"
+      },
+      "selector": {
+        "line_1based": 137,
+        "paragraph_id": "SU-000136-P0032",
+        "item_id": "NOM-001836",
+        "source_span": {
+          "start": 42,
+          "end": 46,
+          "surface": "黑衣魔君"
+        },
+        "source_use_id": "SU-000136-P0032#use-01",
+        "producer_anchor_key": null
+      },
+      "assert_before": {
+        "use_type": "item-noted-title-surface",
+        "input_basis": "current item notes identify the title; no separate forms.tsv row",
+        "mapping_rule": "item-noted-unregistered-title",
+        "syntactic_or_disclosure_frame": "separate title; requires a local M2 forms row before controlled promotion",
+        "controlled_form_id": null,
+        "current_m2_binding_status": {
+          "issue": "Black-Clad Demon Lord title surface",
+          "status": "await current M2 formal binding; this representation does not install a subject or accepted form"
+        },
+        "local_m2_repair_request": "add a controlled title-surface form only after independent local M2 review"
+      },
+      "set": {
+        "use_type": "registered-title-surface",
+        "input_basis": "Current accepted M2 FORM-000552; first title-only surface SU-000136-P0032, linked title-plus-name reprise P0037.",
+        "mapping_rule": "registered-title",
+        "syntactic_or_disclosure_frame": "separate title; preserve P0032 title-only, P0034 full-name disclosure, and P0037 linked apposition without early disclosure.",
+        "controlled_form_id": "FORM-000552",
+        "current_m2_binding_status": {
+          "form_id": "FORM-000552",
+          "context_anchor": "SU-000136-P0032",
+          "status": "bound to current accepted M2 D82B/F0CA; English remains an M3 producer proposal"
+        }
+      },
+      "remove_fields": [
+        "local_m2_repair_request"
+      ],
+      "unchanged_english": "Black-Clad Demon Lord",
+      "reason": "Resolve only obsolete English-representation metadata against the current formal form row."
+    },
+    {
+      "base": {
+        "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/effective-uses.jsonl",
+        "sha256": "51DE8FE41B67AA239B52CF24F27C02B6F64E9B812444DD88725751E41FF0496E"
+      },
+      "selector": {
+        "line_1based": 140,
+        "paragraph_id": "SU-000136-P0037",
+        "item_id": "NOM-001836",
+        "source_span": {
+          "start": 14,
+          "end": 18,
+          "surface": "黑衣魔君"
+        },
+        "source_use_id": "SU-000136-P0037#use-01",
+        "producer_anchor_key": null
+      },
+      "assert_before": {
+        "use_type": "item-noted-title-surface",
+        "input_basis": "current item notes identify the title; no separate forms.tsv row",
+        "mapping_rule": "item-noted-unregistered-title",
+        "syntactic_or_disclosure_frame": "separate title; requires a local M2 forms row before controlled promotion",
+        "controlled_form_id": null,
+        "current_m2_binding_status": {
+          "issue": "Black-Clad Demon Lord title surface",
+          "status": "await current M2 formal binding; this representation does not install a subject or accepted form"
+        },
+        "local_m2_repair_request": "add a controlled title-surface form only after independent local M2 review"
+      },
+      "set": {
+        "use_type": "registered-title-surface",
+        "input_basis": "Current accepted M2 FORM-000552; first title-only surface SU-000136-P0032, linked title-plus-name reprise P0037.",
+        "mapping_rule": "registered-title",
+        "syntactic_or_disclosure_frame": "separate title; preserve P0032 title-only, P0034 full-name disclosure, and P0037 linked apposition without early disclosure.",
+        "controlled_form_id": "FORM-000552",
+        "current_m2_binding_status": {
+          "form_id": "FORM-000552",
+          "context_anchor": "SU-000136-P0032",
+          "status": "bound to current accepted M2 D82B/F0CA; English remains an M3 producer proposal"
+        }
+      },
+      "remove_fields": [
+        "local_m2_repair_request"
+      ],
+      "unchanged_english": "Black-Clad Demon Lord",
+      "reason": "Resolve only obsolete English-representation metadata against the current formal form row."
+    },
+    {
+      "base": {
+        "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/effective-uses.jsonl",
+        "sha256": "51DE8FE41B67AA239B52CF24F27C02B6F64E9B812444DD88725751E41FF0496E"
+      },
+      "selector": {
+        "line_1based": 187,
+        "paragraph_id": "SU-000145-P0047",
+        "item_id": "NOM-001840",
+        "source_span": {
+          "start": 21,
+          "end": 25,
+          "surface": "八极魔君"
+        },
+        "source_use_id": "SU-000145-P0047#use-01",
+        "producer_anchor_key": null
+      },
+      "assert_before": {
+        "current_m2_binding_status": {
+          "issue": "FORM-000201 first anchor",
+          "status": "await current M2 formal binding; this representation does not install a subject or accepted form"
+        }
+      },
+      "set": {
+        "current_m2_binding_status": {
+          "form_id": "FORM-000201",
+          "context_anchor": "SU-000145-P0047",
+          "role_of_this_use": "first literal title surface",
+          "status": "bound to current accepted M2 D82B/F0CA; English remains an M3 producer proposal"
+        }
+      },
+      "remove_fields": [],
+      "unchanged_english": "Demon Lord of the Eight Extremes",
+      "reason": "FORM-000201 current accepted first anchor supersedes the historical pending flag; no Chinese modification."
+    },
+    {
+      "base": {
+        "path": "build/cli-construction/m3-reviewed-representation-20261007-n/job-01/effective-uses.jsonl",
+        "sha256": "51DE8FE41B67AA239B52CF24F27C02B6F64E9B812444DD88725751E41FF0496E"
+      },
+      "selector": {
+        "line_1based": 215,
+        "paragraph_id": "SU-000151-P0006",
+        "item_id": "NOM-001840",
+        "source_span": {
+          "start": 2,
+          "end": 6,
+          "surface": "八极魔君"
+        },
+        "source_use_id": "SU-000151-P0006#use-01",
+        "producer_anchor_key": null
+      },
+      "assert_before": {
+        "current_m2_binding_status": {
+          "issue": "FORM-000201 later title-plus-name evidence",
+          "status": "await current M2 formal binding; this representation does not install a subject or accepted form"
+        }
+      },
+      "set": {
+        "current_m2_binding_status": {
+          "form_id": "FORM-000201",
+          "context_anchor": "SU-000145-P0047",
+          "role_of_this_use": "later title-plus-name evidence",
+          "status": "bound to current accepted M2 D82B/F0CA; English remains an M3 producer proposal"
+        }
+      },
+      "remove_fields": [],
+      "unchanged_english": "Demon Lord of the Eight Extremes",
+      "reason": "FORM-000201 current accepted first anchor supersedes the historical pending flag; no Chinese modification."
+    }
+  ],
+  "unchanged_scope": {
+    "canonical_choices": 18,
+    "positive_use_rows": 2041,
+    "in_scope_item_use_rows": 2040,
+    "NOM-001080_interface_rows": 1,
+    "screened_disposition_rows": 115,
+    "still_excluded": 114,
+    "reclassified_positive": 1,
+    "chapter_headings": 8,
+    "unresolved_title_references": 4,
+    "context_notes": 14,
+    "new_English_use_strings": 0,
+    "new_IDs": 0
+  },
+  "historical_metadata_limit": "n/items.json pending_current_m2_binding and the first two local_chinese_dependencies are historical predecessor workflow statements, superseded for the effective representation by v/current_m2_binding, v/item_records/n4_system_review/current_forms and the four exact use updates above. The old local-epithet-only restriction remains effective. Predecessor English and source_record fields are provenance, not parallel current English."
+}

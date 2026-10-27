@@ -1,0 +1,1 @@
+三项检查均成功：原文读取及全书检索命令退出码均为 0，检索命中 1 处（`SU-000290-P0001`）；单次 HTTP HEAD 返回状态码 200。记录已新建于 [proof.md](./build/translation-preparation/cli-full-access-probe-20261003/job-02/proof.md)。

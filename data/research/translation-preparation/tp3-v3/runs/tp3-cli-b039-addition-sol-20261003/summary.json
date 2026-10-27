@@ -1,0 +1,65 @@
+{
+  "owner_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-03T02:32:31.541980+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+      "started_at": "2026-10-03T02:25:18.317063+00:00",
+      "prompt_path": ".\\data\\research\\translation-preparation\\cli-tp3-b039-addition-sol-20261003.txt",
+      "prompt_sha256": "46cffc2ce074d7c3758d992c7952880a38bd5a945b8a45b1f93db8136f771bfc",
+      "task_id": "01a0ff94-8479-7a23-b152-59886d3c399a",
+      "requested_model": "gpt-6.1-sol",
+      "requested_effort": "xhigh",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "source_scope_sha256": "f1fc1e7bc0ff9ee30997e50b36ce7b2897eed688b699964fd665f3dace1ae037",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\be3fd7e5c1969ff6\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6.1-sol",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "--cd",
+        ".\\build\\translation-preparation\\tp3-cli-b039-addition-sol-20261003\\job-01",
+        "--output-last-message",
+        ".\\build\\translation-preparation\\tp3-cli-b039-addition-sol-20261003\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 520324,
+          "cached_input_tokens": 462720,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 12506,
+          "reasoning_output_tokens": 3618
+        }
+      ],
+      "literary_status": "unaccepted experimental output",
+      "pid": 36036,
+      "exit_code": 0,
+      "result_sha256": "5b1e53f83a21f95cc86dcae907820ee8a1894cd8945f3da7c9a1df5750efb612",
+      "finished_at": "2026-10-03T02:32:31.540600+00:00",
+      "elapsed_seconds": 433.225
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

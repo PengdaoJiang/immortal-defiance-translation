@@ -1,0 +1,847 @@
+{
+  "artifact_type": "legacy-assets-F1-independent-counter-review-dispositions",
+  "counter_reviewer_task_id": "01a10468-da86-7f02-9af0-0bb717a6038a",
+  "producer_task_id": "01a10444-89c7-78a0-bc0d-dcbec9bc533c",
+  "identity_evidence": "各自job/stdout.jsonl第一条thread.started；未用owner或环境ID",
+  "status": "counter-review-submitted-not-adjudicated",
+  "overall_disposition": "modify",
+  "producer_locks": [
+    {
+      "path": "build/cli-construction/legacy-assets-F1-screen-20261004-a/job-01/proposal.md",
+      "sha256": "8E9EFA1ACE60C7C12D492F6404111F6C44F35CD3DE06333DE7619F3D61BDC0C3"
+    },
+    {
+      "path": "build/cli-construction/legacy-assets-F1-screen-20261004-a/job-01/edits.json",
+      "sha256": "03164803D185CED371CA7F5C35B7056D7C7F74C0A6BE534FA6A5399A3C11FAF7"
+    }
+  ],
+  "snapshot_root": "./build/cli-construction/legacy-assets-20261004-inputs",
+  "inputs": [
+    {
+      "path": "data/nomenclature/name-analysis.tsv",
+      "sha256": "A4C7CE2464DC1FC81FBA66B28179A0B3B54395F27A2432774FBB2E90BFE429D8",
+      "bytes": 265613,
+      "rows": 524,
+      "ids": [
+        "NAME-000001..NAME-000524"
+      ],
+      "snapshot_equals_live": true
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv",
+      "sha256": "FAA46258EA412F82A0651BF4C9D2702541B547ED0E4CD95E88F7E557E9623A8C",
+      "bytes": 543388,
+      "rows": 973,
+      "ids": [
+        "NAME-000001..NAME-000973"
+      ],
+      "snapshot_equals_live": true
+    }
+  ],
+  "pipeline_lock": {
+    "path": "scripts/novel_pipeline.py",
+    "sha256": "8A68D1C1BB4BFCB54CCF26177B80B47204363550564B6B3BF4053045AA5C6951",
+    "scope": "仅F1输入分母、姓名承接、冻结英语历史、v2装配分支相关调用；不构成全代码审核"
+  },
+  "english_field_projection_sha256": "736877F7F46DF1C918B01C559BAE29DBC9E4D7CAE79544C3F0E7D5ED57096E32",
+  "consumer_route_disposition": {
+    "disposition": "reject",
+    "old": "Apply the following context-only clause removals in the existing nomenclature-input-dispositions-v2 screening handoff, after mapping a row to its current item_id and before the Luna/max first-pass screen. Do not create another ledger, modify a table, create a dossier solely because a name-analysis row or old clause exists, or turn a row into an independent input. Selected M2 research still follows the existing package/dossier route. Keep all non-target text and specific evidence intact.",
+    "new": "沿已完成的现有v2分流及真实P/C/A承接；不新增姓名过滤层、全行重筛或逐行N1恢复义务。冻结表不回写。",
+    "current_target": null,
+    "apply": false,
+    "reason": "P未给出可落地当前调用；短任务及现行入口已撤销旧义务。代码窄查未发现本F1范围仍硬绑旧义务的具体缺口。"
+  },
+  "group_disposition_scope": "accept/modify/reject评判清退意图和是否误删含义；不等于批准P的抽象过滤器。全部源片段new=old且current_target=null，实际写入集为空。",
+  "group_reviews": [
+    {
+      "group_id": "F1-C01",
+      "producer_edit_index": 1,
+      "disposition": "modify",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "literal_elements"
+      ],
+      "id_runs": [
+        "NAME-000001..NAME-000003",
+        "NAME-000005..NAME-000006",
+        "NAME-000012..NAME-000014",
+        "NAME-000018",
+        "NAME-000020..NAME-000022",
+        "NAME-000025..NAME-000026",
+        "NAME-000028..NAME-000029",
+        "NAME-000031",
+        "NAME-000033",
+        "NAME-000037..NAME-000040",
+        "NAME-000043..NAME-000045",
+        "NAME-000047",
+        "NAME-000050..NAME-000051",
+        "NAME-000055..NAME-000058",
+        "NAME-000062",
+        "NAME-000064",
+        "NAME-000066..NAME-000068",
+        "NAME-000071",
+        "NAME-000073..NAME-000076",
+        "NAME-000079",
+        "NAME-000081..NAME-000082",
+        "NAME-000085",
+        "NAME-000089",
+        "NAME-000091",
+        "NAME-000094",
+        "NAME-000096..NAME-000098",
+        "NAME-000100",
+        "NAME-000102..NAME-000104",
+        "NAME-000107..NAME-000109",
+        "NAME-000333",
+        "NAME-000335",
+        "NAME-000337..NAME-000339",
+        "NAME-000342",
+        "NAME-000397"
+      ],
+      "member_id_count": 66,
+      "member_occurrences": 132,
+      "old": [
+        "逐字义、谐音、道号构词或人物命名语感须在N1档案中复核；不臆测作者意图。"
+      ],
+      "new": [
+        "逐字义、谐音、道号构词或人物命名语感须在N1档案中复核；不臆测作者意图。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Omit this exact whole-cell placeholder; pass every other literal_elements value unchanged.",
+      "assessment": "撤销逐名新建N1档案的旧义务，但句末“不臆测作者意图”仍是原判断的证据限度。不能整格删空后把未核的字义或谐音视作已有结论。当前v2已解除旧义务，不新增入口或重筛。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C02",
+      "producer_edit_index": 2,
+      "disposition": "accept",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "literal_elements"
+      ],
+      "id_runs": [
+        "NAME-000332",
+        "NAME-000396"
+      ],
+      "member_id_count": 2,
+      "member_occurrences": 4,
+      "old": [
+        "这里只记录中文构形与语感，不生成拼音或英文形式"
+      ],
+      "new": [
+        "这里只记录中文构形与语感，不生成拼音或英文形式"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove this exact stage template; preserve 字面构件依次为“天／尊” and allow the current M2 screen to determine whether external Chinese cultural research is useful.",
+      "assessment": "可认可该阶段模板不再产生工作；“天／尊”构件保留，是否有可采用外源由既有v2分流及其实际审裁决定。不能据此重新开启这两个历史行的筛查。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C03",
+      "producer_edit_index": 3,
+      "disposition": "reject",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "literal_elements"
+      ],
+      "id_runs": [
+        "NAME-000334",
+        "NAME-000398"
+      ],
+      "member_id_count": 2,
+      "member_occurrences": 4,
+      "old": [
+        "不生成英文候选"
+      ],
+      "new": [
+        "不生成英文候选"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Replace with 同形文化声义与人物身份为已有线索；不主张穷尽源流解释，M2 v2按需要核源。",
+      "assessment": "拒绝用新“同形文化声义与人物身份为已有线索；不主张穷尽源流解释，M2 v2按需要核源。”替换四字阶段提醒。原句已有同形线索，新句重复并增防御/任务语；不将历史线索升级为本C接受的外源结论。保整体人名及人物／凶兽分立。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C04",
+      "producer_edit_index": 4,
+      "disposition": "modify",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "allusion_or_resonance"
+      ],
+      "id_runs": [
+        "NAME-000001..NAME-000003",
+        "NAME-000005..NAME-000006",
+        "NAME-000012..NAME-000014",
+        "NAME-000018",
+        "NAME-000020..NAME-000023",
+        "NAME-000025..NAME-000026",
+        "NAME-000028..NAME-000029",
+        "NAME-000031",
+        "NAME-000033",
+        "NAME-000037..NAME-000040",
+        "NAME-000043..NAME-000045",
+        "NAME-000047",
+        "NAME-000049..NAME-000051",
+        "NAME-000053",
+        "NAME-000055..NAME-000058",
+        "NAME-000062",
+        "NAME-000064",
+        "NAME-000066..NAME-000068",
+        "NAME-000070..NAME-000071",
+        "NAME-000073..NAME-000076",
+        "NAME-000079",
+        "NAME-000081..NAME-000082",
+        "NAME-000085",
+        "NAME-000088..NAME-000089",
+        "NAME-000091",
+        "NAME-000094",
+        "NAME-000096..NAME-000098",
+        "NAME-000100",
+        "NAME-000102..NAME-000104",
+        "NAME-000107..NAME-000109",
+        "NAME-000111..NAME-000116",
+        "NAME-000118..NAME-000120",
+        "NAME-000122..NAME-000127",
+        "NAME-000129..NAME-000132",
+        "NAME-000135..NAME-000137",
+        "NAME-000139..NAME-000148",
+        "NAME-000150..NAME-000154",
+        "NAME-000156..NAME-000159",
+        "NAME-000162..NAME-000163",
+        "NAME-000165..NAME-000166",
+        "NAME-000169",
+        "NAME-000171..NAME-000173",
+        "NAME-000175..NAME-000179",
+        "NAME-000181..NAME-000186",
+        "NAME-000188..NAME-000191",
+        "NAME-000193..NAME-000196",
+        "NAME-000199..NAME-000210",
+        "NAME-000213..NAME-000225",
+        "NAME-000228",
+        "NAME-000231",
+        "NAME-000233",
+        "NAME-000236",
+        "NAME-000239..NAME-000246",
+        "NAME-000248..NAME-000263",
+        "NAME-000265",
+        "NAME-000267..NAME-000277",
+        "NAME-000280..NAME-000281",
+        "NAME-000283..NAME-000284",
+        "NAME-000286..NAME-000287",
+        "NAME-000289..NAME-000311",
+        "NAME-000313..NAME-000323",
+        "NAME-000325",
+        "NAME-000327",
+        "NAME-000330",
+        "NAME-000332..NAME-000333",
+        "NAME-000335",
+        "NAME-000337..NAME-000339",
+        "NAME-000341..NAME-000344",
+        "NAME-000347..NAME-000355",
+        "NAME-000358..NAME-000361",
+        "NAME-000363",
+        "NAME-000366..NAME-000370",
+        "NAME-000372..NAME-000375",
+        "NAME-000377",
+        "NAME-000379..NAME-000382",
+        "NAME-000385..NAME-000386",
+        "NAME-000388..NAME-000389",
+        "NAME-000391..NAME-000392",
+        "NAME-000394",
+        "NAME-000396..NAME-000397"
+      ],
+      "member_id_count": 287,
+      "member_occurrences": 574,
+      "old": [
+        "只依据中文自称、称谓、亲缘及叙事照应判断",
+        "本阶段不生成外语形式。"
+      ],
+      "new": [
+        "只依据中文自称、称谓、亲缘及叙事照应判断",
+        "本阶段不生成外语形式。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove only these exact clauses; pass every other clause and all specific semantic/cultural content unchanged.",
+      "assessment": "“只依据中文自称、称谓、亲缘及叙事照应判断”说明旧中文结构判断的证据范围，不是今日M2禁外查规则。保这项来源资格，不用删除它扩张旧结论的证明力。另一阶段句可判重复；当前路线已足够。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C05",
+      "producer_edit_index": 5,
+      "disposition": "modify",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "allusion_or_resonance"
+      ],
+      "id_runs": [
+        "NAME-000002",
+        "NAME-000012",
+        "NAME-000014",
+        "NAME-000018",
+        "NAME-000022",
+        "NAME-000025",
+        "NAME-000028..NAME-000029",
+        "NAME-000031",
+        "NAME-000037..NAME-000039",
+        "NAME-000043..NAME-000045",
+        "NAME-000047",
+        "NAME-000050..NAME-000051",
+        "NAME-000057",
+        "NAME-000062",
+        "NAME-000064",
+        "NAME-000067..NAME-000068",
+        "NAME-000073..NAME-000076",
+        "NAME-000079",
+        "NAME-000081",
+        "NAME-000085",
+        "NAME-000089",
+        "NAME-000091",
+        "NAME-000094",
+        "NAME-000096..NAME-000097",
+        "NAME-000100",
+        "NAME-000102..NAME-000104",
+        "NAME-000107..NAME-000109",
+        "NAME-000333",
+        "NAME-000335",
+        "NAME-000338..NAME-000339",
+        "NAME-000397"
+      ],
+      "member_id_count": 47,
+      "member_occurrences": 94,
+      "old": [
+        "本阶段禁止由任何英文形式反推姓名边界。"
+      ],
+      "new": [
+        "本阶段禁止由任何英文形式反推姓名边界。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove only this exact clause; pass the Chinese boundary evidence and all other text unchanged.",
+      "assessment": "“禁止由任何英文形式反推姓名边界”是仍有效的中文来源与边界规则，并非只在旧M2有效。保现有判断依据；不为去重另造读入过滤器，也不把M3视作可由英语反推中文姓界。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C06",
+      "producer_edit_index": 6,
+      "disposition": "modify",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "allusion_or_resonance"
+      ],
+      "id_runs": [
+        "NAME-000111..NAME-000114",
+        "NAME-000118..NAME-000120",
+        "NAME-000123..NAME-000124",
+        "NAME-000129",
+        "NAME-000131",
+        "NAME-000142",
+        "NAME-000146..NAME-000147",
+        "NAME-000153",
+        "NAME-000157",
+        "NAME-000166",
+        "NAME-000172",
+        "NAME-000175",
+        "NAME-000185",
+        "NAME-000188",
+        "NAME-000194..NAME-000196",
+        "NAME-000199..NAME-000200",
+        "NAME-000202..NAME-000203",
+        "NAME-000205..NAME-000206",
+        "NAME-000216",
+        "NAME-000218",
+        "NAME-000220..NAME-000221",
+        "NAME-000233",
+        "NAME-000343..NAME-000344",
+        "NAME-000350",
+        "NAME-000353"
+      ],
+      "member_id_count": 39,
+      "member_occurrences": 78,
+      "old": [
+        "这里只冻结中文姓—名边界",
+        "不生成拼音或外语形式。",
+        "正式N1仍须保存披露时点。"
+      ],
+      "new": [
+        "这里只冻结中文姓—名边界",
+        "不生成拼音或外语形式。",
+        "正式N1仍须保存披露时点。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove only these exact stage/obligation clauses; retain the substantive counter-review finding and all remaining clauses. The structured name boundary and disclosure_constraint remain available.",
+      "assessment": "三句混有旧阶段范围、仍有效披露限制。保“producer暂定…／反审未见相反中文构式”的暂定强度、仅确认姓界的适用范围，以及disclosure_constraint和披露时点。解除新建N1义务不等于删去条件，已有合格中文结构按真实链继承。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C07",
+      "producer_edit_index": 7,
+      "disposition": "accept",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "allusion_or_resonance"
+      ],
+      "id_runs": [
+        "NAME-000334",
+        "NAME-000398"
+      ],
+      "member_id_count": 2,
+      "member_occurrences": 4,
+      "old": [
+        "N2以前不裁定外文对应。"
+      ],
+      "new": [
+        "N2以前不裁定外文对应。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove only this exact phase clause; preserve the character-level/homograph distinction and all Chinese evidence.",
+      "assessment": "认可N2以前不裁英文的逐行提醒无需生成现行任务；原人物／凶兽义项分立、关系范围和当地披露条件保留，源表不改。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C08",
+      "producer_edit_index": 8,
+      "disposition": "modify",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "allusion_or_resonance"
+      ],
+      "id_runs": [
+        "NAME-000399"
+      ],
+      "member_id_count": 1,
+      "member_occurrences": 2,
+      "old": [
+        "本阶段只记录中文构形，不臆测航海、波涛等命名意图。"
+      ],
+      "new": [
+        "本阶段只记录中文构形，不臆测航海、波涛等命名意图。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Omit this exact clause as an M2 research restriction; retain the Chinese structure. Screen any potentially relevant Chinese cultural connection under current evidence and limits, without claiming direct author borrowing.",
+      "assessment": "不得整句删掉航涛条的“不臆测航海、波涛等命名意图”。这是明确的非附会限制，不妨碍有据外源研究；并保未证姓—名边界、后置天尊及披露条件。无需为此补造文化联系或命名因果。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C09",
+      "producer_edit_index": 9,
+      "disposition": "accept",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "allusion_or_resonance"
+      ],
+      "id_runs": [
+        "NAME-000122",
+        "NAME-000143",
+        "NAME-000182",
+        "NAME-000184",
+        "NAME-000246",
+        "NAME-000351",
+        "NAME-000359",
+        "NAME-000361",
+        "NAME-000370"
+      ],
+      "member_id_count": 9,
+      "member_occurrences": 18,
+      "old": [
+        "按整体名处理并留待逐项溯源"
+      ],
+      "new": [
+        "按整体名处理并留待逐项溯源"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Replace only this exact clause with 按整体名处理; current M2 v2 screening decides whether any external research is useful.",
+      "assessment": "认可九行“留待逐项溯源”的旧普遍义务已由v2分流取代；保整体称名、现有语境不足以安全切姓及相关身份短语。不把未逐项溯源计成已穷尽研究，也不新增待办。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C10",
+      "producer_edit_index": 10,
+      "disposition": "accept",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "notes"
+      ],
+      "id_runs": [
+        "NAME-000001..NAME-000398"
+      ],
+      "member_id_count": 398,
+      "member_occurrences": 796,
+      "old": [
+        "英文命名层保持未启动。"
+      ],
+      "new": [
+        "英文命名层保持未启动。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove this exact clause only; preserve producer/evidence-anchor text and all other notes.",
+      "assessment": "认可旧英文命名层状态不支配今日门禁；保中文结构生产记录、证据锚、整批替换及旧review指针的历史归属。历史句不再生成任务，源表不删。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C11",
+      "producer_edit_index": 11,
+      "disposition": "accept",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "notes"
+      ],
+      "id_runs": [
+        "NAME-000335..NAME-000398"
+      ],
+      "member_id_count": 64,
+      "member_occurrences": 128,
+      "old": [
+        "等待预留counter完成后转reviewed。"
+      ],
+      "new": [
+        "等待预留counter完成后转reviewed。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove this exact pending-work clause only; preserve the old replacement-chain and review-pointer statements as historical metadata.",
+      "assessment": "认可旧预留counter等待语已失效，不等待、不重新派工；保等义迁移和旧review指针历史，不补签旧review，也不改superseded状态。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C12",
+      "producer_edit_index": 12,
+      "disposition": "accept",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "notes"
+      ],
+      "id_runs": [
+        "NAME-000406..NAME-000519"
+      ],
+      "member_id_count": 114,
+      "member_occurrences": 114,
+      "old": [
+        "不生成拼音或英文候选。"
+      ],
+      "new": [
+        "不生成拼音或英文候选。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove this exact repeated stage clause only; retain the original row unchanged.",
+      "assessment": "认可重复阶段提醒无需在现行任务逐行执行；保正式表final-recall及生命周期历史，源表不删。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C13",
+      "producer_edit_index": 13,
+      "disposition": "accept",
+      "source_paths": [
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "notes"
+      ],
+      "id_runs": [
+        "NAME-000406..NAME-000519",
+        "NAME-000525"
+      ],
+      "member_id_count": 115,
+      "member_occurrences": 115,
+      "old": [
+        "不生成拼音或英文候选。"
+      ],
+      "new": [
+        "不生成拼音或英文候选。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove this exact repeated stage clause only; retain all other candidate notes.",
+      "assessment": "认可重复阶段提醒无需在现行任务逐行执行；候选版本的后继更正说明与NAME-000525真实历史状态保留，源表不删。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C14",
+      "producer_edit_index": 14,
+      "disposition": "accept",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "notes"
+      ],
+      "id_runs": [
+        "NAME-000399"
+      ],
+      "member_id_count": 1,
+      "member_occurrences": 2,
+      "old": [
+        "英文拼音与定名留空。"
+      ],
+      "new": [
+        "英文拼音与定名留空。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove this exact stage-status clause; retain all other notes.",
+      "assessment": "认可英文留空状态提醒无独立中文研究价值；保航涛title构式生产记录与其语义限制，源表不删。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C15",
+      "producer_edit_index": 15,
+      "disposition": "accept",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "notes"
+      ],
+      "id_runs": [
+        "NAME-000400..NAME-000401"
+      ],
+      "member_id_count": 2,
+      "member_occurrences": 4,
+      "old": [
+        "英文层留空。"
+      ],
+      "new": [
+        "英文层留空。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove this exact stage-status clause; preserve any title/relationship evidence in the same note.",
+      "assessment": "认可两条英文留空状态提醒无独立任务效力；保NAME-000400的SU-001917-P0014关系证据及NAME-000401的realm改title判断，源表不删。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C16",
+      "producer_edit_index": 16,
+      "disposition": "accept",
+      "source_paths": [
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "notes"
+      ],
+      "id_runs": [
+        "NAME-000402"
+      ],
+      "member_id_count": 1,
+      "member_occurrences": 1,
+      "old": [
+        "明确 nickname owner 与称呼关系，未生成英文信息。"
+      ],
+      "new": [
+        "明确 nickname owner 与称呼关系，未生成英文信息。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Replace with 明确 nickname owner 与称呼关系。",
+      "assessment": "认可其中阶段信息重复；昵称归属和称呼关系不可删，包括NAME-000402的首锚、李奇庆呼语、李慕婉指称范围和亲昵后缀限制。源表不改，无新摘要目标。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C17",
+      "producer_edit_index": 17,
+      "disposition": "accept",
+      "source_paths": [
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "notes"
+      ],
+      "id_runs": [
+        "NAME-000405"
+      ],
+      "member_id_count": 1,
+      "member_occurrences": 1,
+      "old": [
+        "保持 non-han-or-uncertain，不生成英文信息。"
+      ],
+      "new": [
+        "保持 non-han-or-uncertain，不生成英文信息。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Replace with 保持 non-han-or-uncertain。",
+      "assessment": "认可其中阶段信息重复；青玄的整体称名及non-han-or-uncertain结构、不得臆拆姓界的限制保留。源表不改，无新摘要目标。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C18",
+      "producer_edit_index": 18,
+      "disposition": "accept",
+      "source_paths": [
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "notes"
+      ],
+      "id_runs": [
+        "NAME-000520..NAME-000524"
+      ],
+      "member_id_count": 5,
+      "member_occurrences": 5,
+      "old": [
+        "pinyin 与 recommended_strategy 仍为空。"
+      ],
+      "new": [
+        "pinyin 与 recommended_strategy 仍为空。"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove this exact blank-field status clause; preserve the candidate lifecycle/history note outside the active M2 findings.",
+      "assessment": "认可空英语字段的旧状态不产生任务；保replacement批次身份和后继承接历史。源表不改，不在M2填字段。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C19",
+      "producer_edit_index": 19,
+      "disposition": "reject",
+      "source_paths": [
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "notes"
+      ],
+      "id_runs": [
+        "NAME-000406..NAME-000514",
+        "NAME-000525"
+      ],
+      "member_id_count": 110,
+      "member_occurrences": 110,
+      "old": [
+        "2026-08-28 final recall 中文-only 姓名结构"
+      ],
+      "new": [
+        "2026-08-28 final recall 中文-only 姓名结构"
+      ],
+      "old_new_meaning": "指拟删原片段在现行实际目标中的处置；new=old为不写入，不是另设过滤结果。",
+      "producer_requested_effect": "Remove this exact historical phase label; keep all other per-row Chinese content, evidence anchors, and review history as non-acceptance provenance.",
+      "assessment": "拒绝把“2026-08-28 final recall 中文-only 姓名结构”当作必须删去的现行义务。这是记录来源/阶段的历史标签，不能以误认当前接受的假设抹去；现行状态已由v2锁链判定，无需新防御段。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    },
+    {
+      "group_id": "F1-C20",
+      "producer_edit_index": 20,
+      "disposition": "accept",
+      "source_paths": [
+        "data/nomenclature/name-analysis.tsv",
+        "build/staging/m2-repair-20260828-candidate/nomenclature/name-analysis.tsv"
+      ],
+      "fields": [
+        "pinyin_form",
+        "recommended_strategy"
+      ],
+      "id_runs": [
+        "NAME-000001..NAME-000063",
+        "NAME-000072..NAME-000118",
+        "NAME-000122..NAME-000137",
+        "NAME-000144..NAME-000155",
+        "NAME-000163..NAME-000181",
+        "NAME-000185..NAME-000234",
+        "NAME-000241..NAME-000243",
+        "NAME-000249..NAME-000260",
+        "NAME-000271..NAME-000277",
+        "NAME-000289..NAME-000329",
+        "NAME-000335..NAME-000401"
+      ],
+      "member_id_count": 337,
+      "member_occurrences": 674,
+      "old": [
+        "337 superseded rows contain frozen historical pinyin/strategy values in these fields."
+      ],
+      "new": [
+        "337 superseded rows contain frozen historical pinyin/strategy values in these fields."
+      ],
+      "old_new_meaning": "冻结英语字段集合的指称保持不变，实际逐值锁见input English-field hash；本稿不转录或采用英文值。",
+      "producer_requested_effect": "Do not emit either field to the M2 Chinese-only screen or use them as future M3 decisions. Preserve the source values and hashes unchanged.",
+      "assessment": "认可这337个同ID的superseded旧值不进入M2文学研究且不作为M3决定；冻结值与哈希保留。现有v2历史校验及active成员承接已区分它们。M3在M1/M2通过后覆盖全active实际称名用法，合格旧中文结构直接继承真实链，不重造履历。",
+      "current_target": null,
+      "apply": false,
+      "implementation": "无新增实施；保留冻结源字节。当前入口足够，不创建临时消费层，不重启已完成首轮分流。"
+    }
+  ],
+  "mechanical_audit": {
+    "table_row_occurrences": 1497,
+    "shared_ids": 524,
+    "identical_shared_rows": 406,
+    "status_notes_only_differences": 118,
+    "candidate_only_ids": 449,
+    "proposed_groups": 20,
+    "old_clause_occurrences_checked": 2916,
+    "unique_target_cells_including_english_fields": 3106,
+    "member_or_occurrence_mismatches": 0,
+    "extra_matching_members_outside_declared_sets": 0,
+    "english_member_ids_per_table": 337,
+    "english_members_all_superseded": true,
+    "scope_limit": "机械核成员与原句，文学判断覆盖各不同拟删内容；不是1497行文学重审或原文重读。"
+  },
+  "actual_edits": [],
+  "actual_source_characters_removed": 0,
+  "actual_mainline_edits": 0,
+  "completion": "可交主任务独立A裁定本批冻结保留、旧义务不再生效；没有待造过滤器、待重筛或新姓名履历待办。本C不接受M2、不恢复M3。"
+}

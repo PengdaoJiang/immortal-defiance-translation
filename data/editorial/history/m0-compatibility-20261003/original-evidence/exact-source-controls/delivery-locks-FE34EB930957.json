@@ -1,0 +1,45 @@
+{
+  "files": {
+    "scripts/novel_pipeline.py": "9DEE9B2AD99F34A12C4FB7C260F341F1156E943762C4B44B8D70334518AE6EB9",
+    "scripts/m2_recovery_successor.py": "AC1BA9848D88F2E277675FA0A94A167764C28B5DB83ED4E3E398761286939BA7",
+    "data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json": "6CA0201A92993A439F05ED3D4C4A776D82BD4EC770CBE08AC0B4B6F676FEF48D",
+    "docs/workflow/m0-operational-compatibility-20261003.md": "33DA8D5216C249120418B1601986576B6B4FC33D1C4463FF25D3E7D0D603BFBA",
+    "m0-compatibility.patch": "EF6FCE7E690BE6B3DA0621E434FB83BE13C97BA0BE607794A46F4576E44D1836"
+  },
+  "patch_application": [
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        "--check",
+        ".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\m0-compatibility.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "apply",
+        ".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\m0-compatibility.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "isolated_root": ".\\build\\cli-construction\\resume-m0-compatibility-20261003-a\\job-01\\final",
+  "patch_base_pipeline": "95E807282E1CAB1A308D339A1B4E96EC34500424ED293DEABFBB92D8477C3F27",
+  "superseded_trials": [
+    "minimal.patch",
+    "compatibility.patch",
+    "isolated/",
+    "validated/",
+    "verified/"
+  ]
+}

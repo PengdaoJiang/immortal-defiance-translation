@@ -1,0 +1,11 @@
+# 新增稳定编号继承兼容技术裁定
+
+2026-10-04。主任务`01a0b8cd-4168-7bb2-a7fd-afa33b150d85`采用独立技术C `01a10467-8aba-74e3-9bab-ab7716b2d8a0`的43增／3删兼容修正。所修为原文学P/C/A之后分配NOM编号的机械表示缺口，不新增文学判断，不要求旧任务补签。
+
+C目录`build/cli-construction/resume-m2-new-id-inheritance-20261004-d/job-01/`，counter-review锁`09B6FD63E07733382FFD12690259471041375CC7DB707D967040743A438B61E6`，handoff锁`D4F3888723D1041BF7152AE68D68B4E9BC3F8498602E06FEB002BA17B5CEAA79`，代码差分锁`DCE93B23952506472846F5DD101E00E0613394E692537BB37308AB47735192F0`，候选及采用后主线锁`AF88D8CD837121343A778F44CE8BDB56441D74707E378C3E7BC33DAF6C14067E`。A已读完整C、handoff及全部生产代码差分；原204个其他定义不变。
+
+仅census认定actual-addition可在既有reviewed_scope给出原proposal key或完整中文词形；固定旧NOM／TP不得借此改指，同一原P内容与token不得分给两个新增。原范围、前驱哈希、三互异身份、来源资格、当地锚、限制及全positive／identity PROJECT精确映射仍校验。新token进入原投影hash，不另起审批层。
+
+C原88加新16测试最终104通过，真实三社会／七项夹具只证明未来编号错误解除，仍诚实拒绝旧A正文未列宿主绑定UUID的独立接口。A不将该拒绝解释为原文学链无效，也不以测试通过冒整21条正式接收；真实身份须依据既有宿主runtime记录绑定，不能伪造或返写旧A。该明确技术接口仍待必要限域处理。
+
+主线测试文件继承C测试，只将真实fixture位置改为原锁定job绝对仓库相对路径并移除缺失时生成行为；测试只读原fixture，避免移植后写到工作区外。其他原断言不改。源文、patch、M1、收据、gate和M2/M3阶段均不动；正式接收仍需完整候选及真实PROJECT链。

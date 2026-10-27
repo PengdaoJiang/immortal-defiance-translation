@@ -1,0 +1,36 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -4687,13 +4687,9 @@
+ ) -> list[str]:
+     """Validate the three M1 artifacts against their own governed scope evidence.
+ 
+-    Older dossiers locked whole editorial files into ``input_manifest_sha256``.
+-    A change concerning another batch therefore changed that opaque manifest even
+-    when every scope, adjacent hand-off, issue link, patch result, and disposition
+-    in this batch remained byte-identical.  The scope records below are the
+-    authoritative staleness boundary: a legacy manifest may remain historical,
+-    but it must still equal its producer receipt and every governed scope field
+-    must match the current corpus and ledger rows.
++    The current contract locks the complete canonical production manifest.
++    Legacy inputs remain historical; controlled successor dossiers must record
++    their actual inheritance and current inputs without changing old authorship.
+     """
+     errors: list[str] = []
+     by_id = receipts.get("by_id", {})
+@@ -4744,10 +4740,11 @@
+             errors.append(
+                 "M1 producer dossier input_manifest_sha256 must equal its producer receipt input_sha256"
+             )
+-        # A current manifest match is the ordinary case.  A legacy mismatch is
+-        # accepted only through the exhaustive per-scope comparisons below;
+-        # any relevant critical text, status, issue link, or scope subject drift
+-        # still fails those comparisons and therefore invalidates the chain.
++        if producer_input != input_manifest_sha256:
++            errors.append(
++                "M1 producer input manifest differs from current locked inputs; "
++                "an explicit controlled successor is required"
++            )
+         expected_scope_ids = list(batch["scope_ids"])
+         indexed_records = _records_by_declared_scope_set(
+             producer.get("scope_records"),
+

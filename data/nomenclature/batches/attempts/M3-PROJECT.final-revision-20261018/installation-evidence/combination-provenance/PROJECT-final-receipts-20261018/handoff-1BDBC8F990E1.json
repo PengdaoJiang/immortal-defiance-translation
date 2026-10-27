@@ -1,0 +1,35 @@
+{
+  "mechanical_preparer": "/root/m3_final_combination_astra",
+  "scope": "Only the six actual M3 PROJECT receipts; no literary reconsideration or formal write.",
+  "subject_sha256": "63141DB674DE4B0B2588E9CE2ED0FBEFA65989E4F018B4B8C68C5A524B760BFC",
+  "formal_registry_observed": {
+    "path": "data/governance/task-receipts.tsv",
+    "rows": 3557,
+    "sha256": "89A863F92A4E4D03A51F65EF6CD149BE901920D8D0BD121390D217069874A037"
+  },
+  "original_attempt": {
+    "file": "project-original-rework-3.tsv",
+    "sha256": "7EF53307DA66A4F48FD76A7D91A3EEB2BB1BB2C8D125935414B6EB86CFD3DDFF",
+    "receipt_ids": ["RCP-20261018-7201", "RCP-20261018-7202", "RCP-20261018-7203"],
+    "adjudicator_status": "rework-required",
+    "root_only_assembly_entry": "assemble_task_receipts",
+    "validation": {"valid": true, "receipt_count": 3, "accepted_chains": 0, "errors": []}
+  },
+  "revision_attempt": {
+    "file": "project-revision-accepted-3.tsv",
+    "sha256": "2A2F67CFAA6B76FAA90A6523A92408D1613FCCCDCEE3E21AB7242E051AF3DDD5",
+    "new_receipt_ids": ["RCP-20261018-7231", "RCP-20261018-7232", "RCP-20261018-7233"],
+    "adjudicator_status": "accepted",
+    "root_only_assembly_entry": "assemble_m3_task_receipts",
+    "validation": {"valid": true, "receipt_count": 3, "accepted_chains": 1, "errors": []}
+  },
+  "bounded_checks": {
+    "six_formal_outputs_and_two_input_manifests": {"checked": 8, "hash_differences": 0},
+    "metadata": "Actual distinct P/C/A identities, context policies, UTC creation times, subject and manifest references, C-to-P hashes and A-to-C hashes agree with the six receipt rows.",
+    "id_collisions": 0,
+    "id_check_scope": "3557-row current formal registry, promotion-five receipt-id-reservations.json, final-installation PROJECT-receipt-reservations.json, and all-scopes-v30/receipt-id-reservations-final-m2.tsv. Checked numeric suffixes 7201-7203 and 7231-7233 against the registry; 7231-7233 against the three current reservation files. Existing 7201-7203 reservation retained.",
+    "validator": "scripts/pipeline_governance.py::validate_task_receipts, read-only, independently on each three-row TSV",
+    "public_guard_or_assembly_run": false
+  },
+  "handoff": "Root may append only the original three rows through the generic receipt entry and the revised three rows through the M3 receipt entry. Do not reappend the already-installed historical 86, historical 15, or final 54 rows. Underlying tables, prior dossiers, registry and acceptance state were not changed by this mechanical preparation. Work stops after output-lock verification."
+}

@@ -1,0 +1,227 @@
+{
+  "batch_id": "M1-V08-08",
+  "scope_ids": [
+    "SU-000959",
+    "SU-000960",
+    "SU-000961",
+    "SU-000962",
+    "SU-000963",
+    "SU-000964",
+    "SU-000965",
+    "SU-000966",
+    "SU-000967",
+    "SU-000968",
+    "SU-000969",
+    "SU-000970"
+  ],
+  "original_chain_receipts_P_C_A": [
+    {
+      "receipt_id": "RCP-20260810-1085",
+      "task_id": "/root/m1_prod_b",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V08-08",
+      "input_sha256": "CD4B6F7FD2B43E9A0068238E9DC06456B90789BDC1AE6394D29D1EDFD7646D2A",
+      "output_path": "data/alignment/batches/M1-V08-08.production.json",
+      "output_sha256": "482AB9A2E3917CDF5AA01AB984573CACEE13F43F3877EA909D8039228652D86A",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:21:02Z",
+      "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+    },
+    {
+      "receipt_id": "RCP-20260810-2085",
+      "task_id": "/root/m1_review_b",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V08-08",
+      "input_sha256": "482AB9A2E3917CDF5AA01AB984573CACEE13F43F3877EA909D8039228652D86A",
+      "output_path": "data/alignment/batches/M1-V08-08.counter-review.json",
+      "output_sha256": "4FF181C723B687691B107F50736F2DB25F28BBE54684C8AF7368D1720C5E4500",
+      "review_of_receipt_id": "RCP-20260810-1085",
+      "context_policy": "isolated-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:48:18Z",
+      "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+    },
+    {
+      "receipt_id": "RCP-20260810-3085",
+      "task_id": "/root/m1_adjud_b",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V08-08",
+      "input_sha256": "4FF181C723B687691B107F50736F2DB25F28BBE54684C8AF7368D1720C5E4500",
+      "output_path": "data/alignment/batches/M1-V08-08.adjudication.json",
+      "output_sha256": "077CDD086301E642A92F33D1BCCAC64D6AAD66161BC4DF8E2D3E38D72BA5BE54",
+      "review_of_receipt_id": "RCP-20260810-2085",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-08-09T19:13:02Z",
+      "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+    }
+  ],
+  "original_output_locks_P_C_A": [
+    {
+      "path": "data/alignment/batches/M1-V08-08.production.json",
+      "length": 24742,
+      "sha256": "482AB9A2E3917CDF5AA01AB984573CACEE13F43F3877EA909D8039228652D86A"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-08.counter-review.json",
+      "length": 24057,
+      "sha256": "4FF181C723B687691B107F50736F2DB25F28BBE54684C8AF7368D1720C5E4500"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-08.adjudication.json",
+      "length": 10442,
+      "sha256": "077CDD086301E642A92F33D1BCCAC64D6AAD66161BC4DF8E2D3E38D72BA5BE54"
+    }
+  ],
+  "original_subject_sha256": "347FAE662AA9B74E139A1222C3D98EF782E5C92BAA0FF5911482196EE9DA5B5D",
+  "original_manifest": {
+    "availability": "missing-body-in-locked-producer",
+    "sha256": "CD4B6F7FD2B43E9A0068238E9DC06456B90789BDC1AE6394D29D1EDFD7646D2A",
+    "not_reconstructed_from_today": true
+  },
+  "actual_formal_prestate_manifest": "data/alignment/carryover/r1-source-merge-29-20261003/manifests/M1-V08-08.actual-formal-prestate.json",
+  "actual_formal_prestate_manifest_sha256": "9C93466CB5A875AED9DB2A4427C03181E7051832755EDB74411ED2B647762763",
+  "candidate_29_manifest": "data/alignment/carryover/r1-source-merge-29-20261003/manifests/M1-V08-08.candidate-29.json",
+  "candidate_29_manifest_sha256": "2A80CA1A25865A2FDB5FD76150146F7BF1890158554EBAE4772A99D26CA20C6B",
+  "candidate_subject_sha256": "858F0935603211DE371B255221D3AC96CCD6BF55D19E312FF9FD44FC917B4AD0",
+  "global_ledger_changes": [
+    {
+      "path": "data/editorial/patches.json",
+      "before_sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE",
+      "after_sha256": "6F5A9CF3A831212BEE590684309E9520D91F63397A1C73B7B7A58A03A329A197"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "before_sha256": "534A7677D37F1C25AABA7D58D1C07B260E02EEFA68482FA5B52BCA29E076B56B",
+      "after_sha256": "1EF643D44DB29D2C8A85AEDA15424F3983C367CA5664D2BF31EBB2FA578549E9"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "before_sha256": "CC00DB4D12F9995660B2F2D3118E6DB2BEA35D0DB3985A242A6E789782D5A6F5",
+      "after_sha256": "524F13D318EFDB588BCAB0AE10D151E8F9585A3DE544D00B7CCE075159CC0A4F"
+    }
+  ],
+  "scope_payload_changes": [
+    {
+      "scope_id": "SU-000961",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "628FED265997F39B8EAEBC4E04A99CCC21D8E9A1935993784572C0FF4EE7AF6B",
+          "after": "29BCB744B360D7B878B34451894D2D855C0BA79A51CBDFED69330659A7350181"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-M1-NAME-TIANYUN"
+        },
+        "notes": {
+          "before": "Full alignment reading complete; no active unresolved source condition.",
+          "after": "原scope札记（历史）：Full alignment reading complete; no active unresolved source condition. 本次承接：ISSUE-M1-R1-M1-NAME-TIANYUN：逐锚将六个云改为运；不作全局替换。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-000962",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "F47ED2D153375C09A29B068D6D6C021C1B072C3AAF4D93EF894EF729640C8283",
+          "after": "ED44396246F8CBB66F0AAB50DB4A61CBC852B279E5E1A3B178FA50B56489BCCE"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-M1-NAME-TIANYUN"
+        },
+        "notes": {
+          "before": "Verified patches PATCH-NUM-0005.",
+          "after": "原scope札记（历史）：Verified patches PATCH-NUM-0005. 本次承接：ISSUE-M1-R1-M1-NAME-TIANYUN：逐锚将六个云改为运；不作全局替换。"
+        }
+      }
+    }
+  ],
+  "scope_input_differences": [
+    {
+      "scope_id": "SU-000960",
+      "changed_fields": [
+        "following_scope"
+      ],
+      "changed_paragraph_ids": []
+    },
+    {
+      "scope_id": "SU-000961",
+      "changed_fields": [
+        "source_critical_sha256",
+        "following_scope",
+        "paragraphs",
+        "patch_ids"
+      ],
+      "changed_paragraph_ids": [
+        "SU-000961-P0031"
+      ]
+    },
+    {
+      "scope_id": "SU-000962",
+      "changed_fields": [
+        "source_critical_sha256",
+        "previous_scope",
+        "paragraphs",
+        "patch_ids"
+      ],
+      "changed_paragraph_ids": [
+        "SU-000962-P0065"
+      ]
+    },
+    {
+      "scope_id": "SU-000963",
+      "changed_fields": [
+        "previous_scope"
+      ],
+      "changed_paragraph_ids": []
+    },
+    {
+      "scope_id": "SU-000970",
+      "changed_fields": [
+        "following_scope"
+      ],
+      "changed_paragraph_ids": []
+    }
+  ],
+  "new_issue_scope_links": [
+    {
+      "issue_id": "ISSUE-M1-R1-M1-NAME-TIANYUN",
+      "scope_id": "SU-000961",
+      "relation": "repair-applied",
+      "notes": "候选后继沿 data/nomenclature/discovery/r1-20260919-naming-three-m1.adjudication.md 的局部键 M1-NAME-TIANYUN；原文学责任与未决限定不变。"
+    },
+    {
+      "issue_id": "ISSUE-M1-R1-M1-NAME-TIANYUN",
+      "scope_id": "SU-000962",
+      "relation": "repair-applied",
+      "notes": "候选后继沿 data/nomenclature/discovery/r1-20260919-naming-three-m1.adjudication.md 的局部键 M1-NAME-TIANYUN；原文学责任与未决限定不变。"
+    }
+  ],
+  "bounded_authority_groups": [
+    "r1-20260919-naming-three-m1"
+  ],
+  "inherited_scope_ids_with_identical_governed_payload": [
+    "SU-000959",
+    "SU-000960",
+    "SU-000963",
+    "SU-000964",
+    "SU-000965",
+    "SU-000966",
+    "SU-000967",
+    "SU-000968",
+    "SU-000969",
+    "SU-000970"
+  ],
+  "no_new_full_scope_reading": true,
+  "producer_receipt_id_reserved": "RCP-20261003-4085",
+  "successor_producer_path": "data/alignment/batches/M1-V08-08.r1-source-merge-29-20261003.production.json",
+  "counter_review_task_id": null,
+  "adjudicator_task_id": null,
+  "formal_acceptance": false
+}

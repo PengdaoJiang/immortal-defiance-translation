@@ -1,0 +1,7 @@
+Initial attempt, before any test or candidate validation ran:
+  old = importlib.util.module_from_spec(spec)
+AttributeError: 'NoneType' object has no attribute 'loader'
+
+The exact archived source has a .before-producer-context suffix, not .py.
+The private harness now specifies SourceFileLoader explicitly. Product code,
+receipt bytes, and expected test outcomes were not changed.

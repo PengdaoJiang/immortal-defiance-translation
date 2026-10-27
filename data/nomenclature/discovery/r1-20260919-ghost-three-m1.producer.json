@@ -1,0 +1,2473 @@
+{
+  "payload_hashes": {
+    "proposal": "370868A948494FE5D35A85320B29A2E65219D05727C0C942838B3454F31AA03F",
+    "input_locks": "AAD9012DCD75CDD4F56AF148F354052C502FC44FDE5D47471477D37DCFB60739",
+    "reading": "E851B3CC68FAE8B98B6549390EF4F0E58422DDF624BFDF7CCBB4212A67A9DB4D",
+    "historical_scope_records": "3F9F59121AA37A54BA5CB07AE27A3A8C75B9AB75812B9AA6CF1E979767376ED5",
+    "upstream_discoveries": "76ED3CBAFD4D49F44069EA02F64519DC89060B5A237D26CE0804005585F8A9B9",
+    "source_anchors": "2C7EEA0DF9B67668681D5C22AB5333298C960758EC74B2ECB79575D6B16B7860",
+    "evidence": "B7878234C98FA4E0E729249CA8BA5FE7E81159993821263F24A0758205FAD69E",
+    "preserved_preexisting_decisions": "7F4A5AA1DA9CC6AD1E772C9DFA7C15F2CB023ED2818299E2F251AA6B87C10A93",
+    "duplicate_check": "61ABB7AC408B015EF089ABFE17DF56C5C9441AAE180C7237DA719A65365480BD"
+  },
+  "schema_version": 1,
+  "dossier_type": "r1-bounded-m1-source-question-proposal",
+  "stage": "M1",
+  "created_at": "2026-09-19",
+  "producer_task_id": "/root/r1_n0_530_541_counter",
+  "context_policy": "full-context",
+  "context_disclosure": "曾作为鬼眼M2新版第三裁，知道这些源疑；本轮明确转任不同payload的新M1 producer，不裁自己的生产。旧M2只接受发现路由。本轮实际回读另计，非隔离/盲审。",
+  "planned_chain": {
+    "counter_task_id": "/root",
+    "adjudicator_task_id": null,
+    "disclosure": "后两环未发生；第三任务由parent安排，未预签或虚构task_id。"
+  },
+  "canonicalization": "scripts/novel_pipeline.py canonical_payload_sha256; file hashes are byte SHA-256; individual object/array hashes exclude their separate digest fields.",
+  "proposal": {
+    "local_bundle_key": "GM3-M1-SOURCE-QUESTIONS",
+    "status": "proposed",
+    "implementation_count": 0,
+    "formal_subject_sha256": null,
+    "formal_issue_ids": [],
+    "formal_patch_ids": [],
+    "formal_receipt_ids": [],
+    "question_count": 3,
+    "questions": [
+      {
+        "proposal_key": "GM3-M1-949-NAME",
+        "upstream_discovery_key": "GM-SQ-949-NAME",
+        "affected_scopes": [
+          "SU-000949"
+        ],
+        "category": "continuity",
+        "recommendation": "proposed-minimal-repair",
+        "source_anchor_ids": [
+          "SU-000949-P0031"
+        ],
+        "exact_change_keys": [
+          "GM3-M1-NAME-01"
+        ],
+        "reasoning": "949P28明确只有三道神识；P29一尘子自报，P34仍以一尘子为定位，P37由他继续说话并以师兄弟三人回指。950P5最后一道神识明属一尘子，P8/P14把白袍老人和其余两人分清；951P39/P41给另两位柳月龙/一龙子、阵星寒/一星子的身份。因此P31那欧阳子没有第四位或另一称名的引入，是近接复指链中的不相容专名。一尘子是可由自报及现场再认唯一恢复的指称。",
+        "counterarguments": [
+          {
+            "alternative": "保留欧阳子为云天宗旧丹师来此或一尘子未揭的本名",
+            "assessment": "208P23–31及323P17–30属另一炼丹经历，323P19明确不是死亡，不能用假死证排除；但鬼眼场三人把王林当陌生来客，950–951新结识和相互介绍完整，无这位旧丹师的身份桥梁。也没有一尘子本名欧阳子的自报、改称或重逢功能。仅抽象可能不足以破坏近接复指内证。"
+          },
+          {
+            "alternative": "反改P29/P34等为欧阳子，或把P31改一龙子/一星子",
+            "assessment": "反改会否定自报及一贯现场命名却无独立内证；另两人的引入晚于P31且各有明确姓名。P31那字承接已介绍的一尘子，不能凭尚有疑问的修为排行另换受指者。"
+          }
+        ],
+        "remaining_uncertainty": "错误产生机制未知，不归因于旧名串入、输入法或作者遗忘。两位其他师弟及一尘子的精确本名不是本案新结论；同句修为数字仍归第二问题，不随校名修正。",
+        "proposed_issue_id": null,
+        "proposed_patch_id": null,
+        "apply_now": false
+      },
+      {
+        "proposal_key": "GM3-M1-THREE-REALMS",
+        "upstream_discovery_key": "GM-SQ-THREE-REALMS",
+        "affected_scopes": [
+          "SU-000949",
+          "SU-000951"
+        ],
+        "category": "continuity",
+        "recommendation": "proposed-preserve-unresolvable",
+        "source_anchor_ids": [
+          "SU-000949-P0031",
+          "SU-000951-P0042"
+        ],
+        "exact_change_keys": [],
+        "reasoning": "949P31把三道神识说成两初一中；951P42把紫袍中年/一星子称为三人最低却也是窥涅中期且不如一龙子。950至951仍是当日由交手转入宴饮，未交代三人突破。若按同一修为标尺两处确有张力，但949的主语是神识，951是人物修为；949P32与950P14–17已在本场清楚区分王林神识境界和肉身神通威力。不能无证把这套差别落实为三兄弟确有压低神识，也不能无条件排除它而直接校字。",
+        "counterarguments": [
+          {
+            "alternative": "951P42中改初",
+            "assessment": "一字可使最低成员处初期并与两初一中的总数相容，同一境界内强弱也容许不如一龙子。但951也是中期的明文不因修改较短就失去效力；无该成员另一处明确初期作独立定锚。"
+          },
+          {
+            "alternative": "949两初一中改两中一后",
+            "assessment": "可造与最低为中期的层级一致，且语气更是也可顺接；但没有一尘子后期的正面锚，属用算术补设境界。"
+          },
+          {
+            "alternative": "判为已证的神识弱于本体、据此消疑",
+            "assessment": "只能提出与文本层次相容的可能解释；王林的特殊肉身机制不是三兄弟共有事实。全体有关称名/合称用例只补窥涅大阶和联手战力，982P25连窥涅后期修士头疼也不能换成成员各自境界。"
+          }
+        ],
+        "remaining_uncertainty": "修为和神识两层是否本来即有差异，或者哪一处境界字误写，均无唯一内部定锚。保留原两句并显式记疑，不编造突破、隐藏修为或作者失误成因；这不是判两句已确定无误。",
+        "proposed_issue_id": null,
+        "proposed_patch_id": null,
+        "apply_now": false
+      },
+      {
+        "proposal_key": "GM3-M1-BROTHERS",
+        "upstream_discovery_key": "GM-SQ-BROTHERS",
+        "affected_scopes": [
+          "SU-001056",
+          "SU-001086"
+        ],
+        "category": "continuity",
+        "recommendation": "proposed-preserve-unresolvable",
+        "source_anchor_ids": [
+          "SU-001056-P0029",
+          "SU-001056-P0038",
+          "SU-001086-P0002"
+        ],
+        "exact_change_keys": [],
+        "reasoning": "951P39/P41与967P20使老二=一龙子、老三=一星子稳定。1055P29三人同出；1056P29老二被古魔吞，P30王林救晚，P38余二人中第三子肉身毁而元神被一尘子救。1086P2却概括老三死了、老二元神最终也消散；P3/P8/P10明确两位师弟均亡。1074P43–48已距当时三年，晚场不是战斗当刻的逐动作重放。对照具有死伤路径张力，但晚句没说老三当场形神俱灭、也没说老二的元神曾由大哥救出，故不能把两种叙述自动加强为严格互斥。",
+        "counterarguments": [
+          {
+            "alternative": "1086P2将老三/老二交换",
+            "assessment": "两字便可对应早场老二被吞、老三获救元神后散，是有吸引力的最短解释，但以早场数字绝对正确为前提；缺少另一次明确指名的获救/消散事件。"
+          },
+          {
+            "alternative": "1056P29老二改老三，同时P38第三子改第二子",
+            "assessment": "同为两个数字字位改动，也能与晚场对应。早场虽两段彼此相容且细节更充分，仍不足证明早段数字而非晚段数字具有唯一权威；不能靠段落数投票。"
+          },
+          {
+            "alternative": "保留并补设老二元神在吞噬中存续或后来被救，或说醉中记错",
+            "assessment": "原貌可容纳老三先被救后死、被吞者元神后来散去的非即时叙述，但没有证据可补写其存续/营救的具体过程。尘道子的悲痛和饮酒有据，却不是把他这句当确定错误记忆的证据。"
+          }
+        ],
+        "remaining_uncertainty": "确定的是二、三师弟最终皆亡，不能唯一确定两个阶段的具体死亡方式对应或应改哪侧数字；以保留来源形态、标记未决的结论送独立复核。不校一尘子/尘道子晚见称形，不将本结论用作无疑别名的许可。",
+        "proposed_issue_id": null,
+        "proposed_patch_id": null,
+        "apply_now": false
+      }
+    ],
+    "exact_changes": [
+      {
+        "local_change_key": "GM3-M1-NAME-01",
+        "paragraph_id": "SU-000949-P0031",
+        "scope_id": "SU-000949",
+        "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+        "baseline_line": 59863,
+        "baseline_line_sha256": "D84A7F5CACA894782B3A98A610D382E8CEF44F0A74CCCA7D7BB9752C85CDCB20",
+        "current_critical_line_sha256": "D84A7F5CACA894782B3A98A610D382E8CEF44F0A74CCCA7D7BB9752C85CDCB20",
+        "current_patch_ids": [],
+        "old_fragment": "欧阳子",
+        "new_fragment": "一尘子",
+        "expected_occurrences": 1,
+        "expected_changed_characters": 2,
+        "changed_codepoint_offsets_zero_based": [
+          18,
+          19
+        ],
+        "old_line": "　　这三道神识其中两道是窥涅初期，那欧阳子更是达到了窥涅中期，如此一来，联合之下围困王林神识，使得王林一时之间，无法脱困。",
+        "new_line": "　　这三道神识其中两道是窥涅初期，那一尘子更是达到了窥涅中期，如此一来，联合之下围困王林神识，使得王林一时之间，无法脱困。",
+        "new_line_sha256": "B51A004E1823E19613C873EB22E93C4F35E33D1AADCBF44EEC5F37833B35C42F",
+        "apply_now": false
+      }
+    ],
+    "retained_anchor_ids": [
+      "SU-000951-P0042",
+      "SU-001056-P0029",
+      "SU-001056-P0038",
+      "SU-001086-P0002"
+    ],
+    "shared_line_constraint": "SU-000949-P0031 belongs to both name and realm questions. The only proposed active change replaces 欧阳子 with 一尘子; all realm wording stays exact. A future applied name patch must migrate the retained realm-question anchor rather than drop its unresolved condition.",
+    "scope_boundary": "Four problem-bearing scopes across three historical M1 batches; this is not a full-scope or full-batch successor or a final M1 terminal state. proposed-preserve-unresolvable is a producer recommendation only, subject to a new distinct counter/adjudicator chain.",
+    "downstream_requirements": [
+      "先由新的三任务链逐问题裁定，不以M2发现、旧M1 approved或本任务旧M2第三裁代替新M1接受。",
+      "若姓名修复获接纳，受控装配时新分配稳定issue/patch并用精确baseline整行；标准pipeline重建critical，不回写旧历史hash。",
+      "若两项保留结论获接纳，另登记真实未决issue及各source-condition/context关系，明确与姓名修复共享949行；不得当成无源疑approved。",
+      "保留旧四scope、三个旧批subject和receipt，显式办理当前patch/issues全局锁、相邻与M2依赖源锚的后继迁移；本稿不解除全局锁。",
+      "NOM847/850/854及鬼眼提案相应N0、forms、claims、后见尘道子条件均仅列受影响候选，不在本M1链重新批准；不批准晚见尘道子无疑规范别名。",
+      "眼楼、沉了、仍在等邻近字面不在本三项授权修复内，精确保留不等于给它们另作正字批准。"
+    ]
+  },
+  "input_locks": [
+    {
+      "path": "README.md",
+      "bytes": 7759,
+      "sha256": "7077C2EDACDAA81EF5498CF517E9DE5DB45A4DD2C020C58BE3DD38019085D7BD"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 4198,
+      "sha256": "1C8D9751F271246599209BAAAA296D7B91587C703DC548882500949A85947DA4"
+    },
+    {
+      "path": "docs/editorial/codex-governance.md",
+      "bytes": 8907,
+      "sha256": "6C95D5EFD5368E1D7A50548F227FA3E40F84B26B9975CACFACD7565CB44D9242"
+    },
+    {
+      "path": "docs/editorial/source-policy.md",
+      "bytes": 2738,
+      "sha256": "11A1799E3E221634A3E3CA0CA4AED3AF09F6C7F4963E85393492FEF035CB226A"
+    },
+    {
+      "path": "docs/workflow/full-text-alignment.md",
+      "bytes": 11130,
+      "sha256": "19DB1238C729C25DF6CB1F86AFEB0744B94C3E969AF78D5CA94B239435EA3D6E"
+    },
+    {
+      "path": "docs/workflow/route-revision-20260919.md",
+      "bytes": 10960,
+      "sha256": "3F74A9FA42EA9517182B0B7467465B0404CBCF0E9C08AA5A73F1F07C732139F5"
+    },
+    {
+      "path": "data/governance/schema.md",
+      "bytes": 6927,
+      "sha256": "B4ACD1D60C2894F486653622486276CF27E973E7D3BE1BCF7FC5BF57E4F82440"
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "bytes": 734961,
+      "sha256": "E8DB58A7A6A036D714A3B295635593287D2155FDF92CC0D7536E487811520DFB"
+    },
+    {
+      "path": "仙逆.txt",
+      "bytes": 20375366,
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "bytes": 20375175,
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "bytes": 80834594,
+      "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "bytes": 1370066,
+      "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+    },
+    {
+      "path": "data/editorial/patches.json",
+      "bytes": 142020,
+      "sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "bytes": 29897,
+      "sha256": "534A7677D37F1C25AABA7D58D1C07B260E02EEFA68482FA5B52BCA29E076B56B"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "bytes": 22323,
+      "sha256": "CC00DB4D12F9995660B2F2D3118E6DB2BEA35D0DB3985A242A6E789782D5A6F5"
+    },
+    {
+      "path": "data/editorial/typo-candidates.tsv",
+      "bytes": 12225,
+      "sha256": "F141003D6ED2999CB58BA0DE817C4EAF4BC471F2E6C5D33F21391E5EA4E87FA3"
+    },
+    {
+      "path": "data/alignment/zh-review.tsv",
+      "bytes": 791406,
+      "sha256": "3BE1B8C7D8D9FA4BEF887D89329E237493EA2B9470DD6F156CDC60E9EECC6582"
+    },
+    {
+      "path": "data/governance/task-receipts.tsv",
+      "bytes": 839933,
+      "sha256": "6F45242A8EF62D30E163EB40056C0359103D5650511616FD9F3E69E371858CEB"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-07.production.json",
+      "bytes": 23815,
+      "sha256": "CE59BDD1BDD63D6DA32111D1D6949CEFAD92303DB1EDC6ACACE8D9D99BF90B62"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-07.counter-review.json",
+      "bytes": 23001,
+      "sha256": "938656853D09F550F08753596D5CA46242E142EF26B16AFA837F2F112E927C28"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-07.adjudication.json",
+      "bytes": 9714,
+      "sha256": "D4EF2FFC3DA068E21593404EF1B01C56765EF30EBE60FD04D7478EAD1F74C195"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-16.production.json",
+      "bytes": 25091,
+      "sha256": "1F04DAE55317C387661C409DA88ADE4AEDA86E12A90C4AB8E96F05FE0A545B41"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-16.counter-review.json",
+      "bytes": 24917,
+      "sha256": "95C46B634CD001AD2BDF0EA893C67450225FD13139DBD57600BAA90CBDB54C4C"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-16.adjudication.json",
+      "bytes": 10535,
+      "sha256": "9590E93FFBFD46E04716E1CCF40C1CD15005AE78C1374E99471671C9C44EC2A6"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-18.production.json",
+      "bytes": 24241,
+      "sha256": "85BC9848DAE5FB699A6D2EDDC12BE2163DD821FBA334DE294A183FDDC67B3B83"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-18.counter-review.json",
+      "bytes": 23730,
+      "sha256": "69AEDE4FFCE936C43415BC93FEC64650C088D08C962647A1D1E41028FE8C92F4"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-18.adjudication.json",
+      "bytes": 9743,
+      "sha256": "031B5A81B4A580776B7DA32185F476B703EF1F653184BEDE025E23DFF25E2B31"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-ghost-market-rework.producer.md",
+      "bytes": 12915,
+      "sha256": "374416699D8291C87452628AA08D968D94097FA8AF084CEA48A8B5DD6726C668"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-ghost-market-rework.producer.json",
+      "bytes": 140151,
+      "sha256": "ABDA465638D4E48E7FF0BD9123F9BA797ABEDCDC42298131A02D265505C63FA8"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-ghost-market-rework.counter-review.md",
+      "bytes": 7833,
+      "sha256": "84BA81902E47B47560C28D1343DA36CB72ED8959E76F56F7DC96C9229C6D3626"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-ghost-market-rework.adjudication.md",
+      "bytes": 15602,
+      "sha256": "6DCC63E4EE5349E1E70DF1A2C5FC901E4209DE8EE1516794080BD3A894ED78A8"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-zhan-kong-xing-m1.producer.md",
+      "bytes": 11261,
+      "sha256": "8672B30829D070C3A2A2D1C3113FBF5851CFCD6DA7BAFD78E9F03397A9B6F539"
+    }
+  ],
+  "reading": {
+    "source_id": "SRC-LOCAL-CRITICAL",
+    "accessed_at": "2026-09-19",
+    "full_body_scopes": [
+      "SU-000949",
+      "SU-000950",
+      "SU-000951",
+      "SU-001055",
+      "SU-001056",
+      "SU-001057",
+      "SU-001064",
+      "SU-001086"
+    ],
+    "additional_windows": {
+      "SU-000208": [
+        [
+          20,
+          48
+        ]
+      ],
+      "SU-000323": [
+        [
+          1,
+          35
+        ]
+      ],
+      "SU-001074": [
+        [
+          38,
+          52
+        ]
+      ],
+      "SU-001078": [
+        [
+          10,
+          20
+        ]
+      ],
+      "SU-001085": [
+        [
+          36,
+          54
+        ]
+      ]
+    },
+    "additional_complete_paragraph_ids": [
+      "SU-000208-P0062",
+      "SU-000208-P0063",
+      "SU-000208-P0065",
+      "SU-000208-P0071",
+      "SU-000208-P0072",
+      "SU-000208-P0075",
+      "SU-000208-P0076",
+      "SU-000208-P0080",
+      "SU-000208-P0086",
+      "SU-000208-P0097",
+      "SU-000208-P0098",
+      "SU-000208-P0101",
+      "SU-000208-P0102",
+      "SU-000209-P0012",
+      "SU-000209-P0015",
+      "SU-000209-P0017",
+      "SU-000211-P0115",
+      "SU-000211-P0116",
+      "SU-000211-P0117",
+      "SU-000211-P0118",
+      "SU-000313-P0046",
+      "SU-000317-P0029",
+      "SU-000317-P0047",
+      "SU-000318-P0055",
+      "SU-000322-P0014",
+      "SU-000322-P0015",
+      "SU-000322-P0020",
+      "SU-000322-P0031",
+      "SU-000322-P0032",
+      "SU-000322-P0033",
+      "SU-000322-P0035",
+      "SU-000322-P0058",
+      "SU-000322-P0061",
+      "SU-000322-P0062",
+      "SU-000322-P0064",
+      "SU-000322-P0067",
+      "SU-000322-P0069",
+      "SU-000952-P0001",
+      "SU-000952-P0002",
+      "SU-000952-P0007",
+      "SU-000952-P0008",
+      "SU-000952-P0013",
+      "SU-000952-P0014",
+      "SU-000952-P0021",
+      "SU-000952-P0022",
+      "SU-000952-P0027",
+      "SU-000952-P0030",
+      "SU-000952-P0031",
+      "SU-000952-P0040",
+      "SU-000952-P0041",
+      "SU-000956-P0004",
+      "SU-000956-P0010",
+      "SU-000956-P0012",
+      "SU-000956-P0015",
+      "SU-000956-P0023",
+      "SU-000956-P0024",
+      "SU-000966-P0038",
+      "SU-000966-P0039",
+      "SU-000966-P0040",
+      "SU-000966-P0042",
+      "SU-000966-P0043",
+      "SU-000966-P0044",
+      "SU-000966-P0048",
+      "SU-000966-P0051",
+      "SU-000966-P0054",
+      "SU-000966-P0055",
+      "SU-000966-P0057",
+      "SU-000966-P0058",
+      "SU-000966-P0059",
+      "SU-000966-P0060",
+      "SU-000966-P0061",
+      "SU-000966-P0062",
+      "SU-000966-P0063",
+      "SU-000967-P0001",
+      "SU-000967-P0002",
+      "SU-000967-P0003",
+      "SU-000967-P0005",
+      "SU-000967-P0007",
+      "SU-000967-P0010",
+      "SU-000967-P0012",
+      "SU-000967-P0018",
+      "SU-000967-P0020",
+      "SU-000967-P0028",
+      "SU-000967-P0031",
+      "SU-000967-P0032",
+      "SU-000967-P0033",
+      "SU-000967-P0047",
+      "SU-000968-P0034",
+      "SU-000968-P0038",
+      "SU-000970-P0009",
+      "SU-000970-P0025",
+      "SU-000973-P0024",
+      "SU-000973-P0026",
+      "SU-000973-P0027",
+      "SU-000973-P0028",
+      "SU-000973-P0029",
+      "SU-000973-P0030",
+      "SU-000973-P0031",
+      "SU-000973-P0032",
+      "SU-000973-P0033",
+      "SU-000974-P0010",
+      "SU-000974-P0043",
+      "SU-000974-P0054",
+      "SU-000976-P0031",
+      "SU-000977-P0004",
+      "SU-000977-P0008",
+      "SU-000977-P0014",
+      "SU-000977-P0015",
+      "SU-000977-P0016",
+      "SU-000977-P0019",
+      "SU-000977-P0046",
+      "SU-000977-P0047",
+      "SU-000977-P0048",
+      "SU-000977-P0050",
+      "SU-000977-P0051",
+      "SU-000978-P0001",
+      "SU-000978-P0005",
+      "SU-000978-P0007",
+      "SU-000979-P0010",
+      "SU-000982-P0024",
+      "SU-000982-P0025",
+      "SU-000982-P0031",
+      "SU-000982-P0034",
+      "SU-000982-P0045",
+      "SU-000983-P0023",
+      "SU-000984-P0059",
+      "SU-000985-P0008",
+      "SU-000986-P0022",
+      "SU-000986-P0035",
+      "SU-000989-P0036",
+      "SU-000989-P0037",
+      "SU-000989-P0049",
+      "SU-000990-P0001",
+      "SU-000990-P0002",
+      "SU-000990-P0009",
+      "SU-000990-P0036",
+      "SU-000990-P0053",
+      "SU-000991-P0006",
+      "SU-000991-P0012",
+      "SU-000991-P0033",
+      "SU-000991-P0049",
+      "SU-000991-P0052",
+      "SU-000991-P0053",
+      "SU-000992-P0001",
+      "SU-000992-P0052",
+      "SU-000992-P0055",
+      "SU-000993-P0011",
+      "SU-000993-P0012",
+      "SU-000994-P0011",
+      "SU-000996-P0066",
+      "SU-001008-P0116",
+      "SU-001009-P0048",
+      "SU-001010-P0012",
+      "SU-001015-P0067",
+      "SU-001038-P0043",
+      "SU-001058-P0033",
+      "SU-001059-P0013",
+      "SU-001059-P0020",
+      "SU-001060-P0035",
+      "SU-001061-P0002",
+      "SU-001061-P0008",
+      "SU-001062-P0004",
+      "SU-001062-P0008",
+      "SU-001062-P0028",
+      "SU-001062-P0029",
+      "SU-001062-P0030",
+      "SU-001062-P0031",
+      "SU-001062-P0033",
+      "SU-001063-P0005",
+      "SU-001063-P0006",
+      "SU-001063-P0022",
+      "SU-001063-P0024",
+      "SU-001063-P0045",
+      "SU-001063-P0048",
+      "SU-001063-P0056",
+      "SU-001228-P0028"
+    ],
+    "unique_paragraph_count": 711,
+    "heading_records": [
+      {
+        "source_unit_id": "SU-000208",
+        "ordinal": 208,
+        "volume_id": "V04",
+        "volume_number": 4,
+        "volume_title_zh": "风卷残云",
+        "declared_start": 223,
+        "declared_end": 223,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "开启丹封",
+        "heading_critical": "第223章 开启丹封",
+        "heading_diplomatic": "第223章 开启丹封",
+        "source_line_start": 12271,
+        "source_line_end": 12378,
+        "paragraph_count": 107,
+        "character_count": 6100,
+        "source_anchor_sha256": "82ACF4EAC1A4DAE96E5523B135037FC48B0EEBAD20634EDAB34E65EDF49FD4AB",
+        "critical_sha256": "8E5527B12AA2F4DEED1DDE78719115AD803362E9DB8282B82A3E53F719F52CC1",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000209",
+        "ordinal": 209,
+        "volume_id": "V04",
+        "volume_number": 4,
+        "volume_title_zh": "风卷残云",
+        "declared_start": 224,
+        "declared_end": 224,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "结婴",
+        "heading_critical": "第224章 结婴",
+        "heading_diplomatic": "第224章 结婴",
+        "source_line_start": 12381,
+        "source_line_end": 12484,
+        "paragraph_count": 103,
+        "character_count": 6056,
+        "source_anchor_sha256": "40ABC94E253C3E380E7E70562B5645F3DE76538F0550692FE0D09D96081885C0",
+        "critical_sha256": "7931DDF731A28381AA7514E2AEE41940C2E669C7E0E3D205B2668076A0E0C134",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000211",
+        "ordinal": 211,
+        "volume_id": "V04",
+        "volume_number": 4,
+        "volume_title_zh": "风卷残云",
+        "declared_start": 226,
+        "declared_end": 226,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "离开楚国",
+        "heading_critical": "第226章 离开楚国",
+        "heading_diplomatic": "第226章 离开楚国",
+        "source_line_start": 12590,
+        "source_line_end": 12724,
+        "paragraph_count": 134,
+        "character_count": 8081,
+        "source_anchor_sha256": "9252143ADDA531321F944914EB9204B3B208C9C47D3685BB6C9450E5FD53BC61",
+        "critical_sha256": "60D50F5556AC07D5223D3FDED0C98CCC12891C03572D75747167892F06269A2F",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000313",
+        "ordinal": 313,
+        "volume_id": "V04",
+        "volume_number": 4,
+        "volume_title_zh": "风卷残云",
+        "declared_start": 328,
+        "declared_end": 328,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "心动",
+        "heading_critical": "第328章 心动",
+        "heading_diplomatic": "第328章 心动",
+        "source_line_start": 19578,
+        "source_line_end": 19641,
+        "paragraph_count": 63,
+        "character_count": 3077,
+        "source_anchor_sha256": "222B45EFFE6968E788716639C46C5C68778900B24461339DD02978517E3BC2DE",
+        "critical_sha256": "FFA371CB35A054A249190E068181B1AD6F9CDEAF065AEA33D894C2715DF7D092",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000317",
+        "ordinal": 317,
+        "volume_id": "V04",
+        "volume_number": 4,
+        "volume_title_zh": "风卷残云",
+        "declared_start": 332,
+        "declared_end": 332,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "隐居",
+        "heading_critical": "第332章 隐居",
+        "heading_diplomatic": "第332章 隐居",
+        "source_line_start": 19848,
+        "source_line_end": 19914,
+        "paragraph_count": 66,
+        "character_count": 3034,
+        "source_anchor_sha256": "89A01832EBEA197E99B9639EA12B512F201D932754CAB7A66E9BE9AB57C84E85",
+        "critical_sha256": "4FD417A81823CB205C0475A4BB59F90B3A9E74212132AB8156F088BA3CFCDEC0",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000318",
+        "ordinal": 318,
+        "volume_id": "V04",
+        "volume_number": 4,
+        "volume_title_zh": "风卷残云",
+        "declared_start": 333,
+        "declared_end": 333,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "新家",
+        "heading_critical": "第333章 新家",
+        "heading_diplomatic": "第333章 新家",
+        "source_line_start": 19917,
+        "source_line_end": 19985,
+        "paragraph_count": 68,
+        "character_count": 3037,
+        "source_anchor_sha256": "444D08A1DF249D4912B70421D6909622CE7F4A7A71AA89D7AD448860EA94F249",
+        "critical_sha256": "3DFB623290195003C437ED0A9E154CBDBF0B0C2DF42A031E3838909F36D66B63",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000322",
+        "ordinal": 322,
+        "volume_id": "V04",
+        "volume_number": 4,
+        "volume_title_zh": "风卷残云",
+        "declared_start": 337,
+        "declared_end": 337,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "不舍",
+        "heading_critical": "第337章 不舍",
+        "heading_diplomatic": "第337章 不舍",
+        "source_line_start": 20207,
+        "source_line_end": 20277,
+        "paragraph_count": 70,
+        "character_count": 3083,
+        "source_anchor_sha256": "5750BCDCD3B6C4EFFA570B1E43407A6C7B342F4F6E3A5BABEDF2271BCF7C1028",
+        "critical_sha256": "FBA26A35D8893F43275A96481611458FBB32A0EEA4216014AF19B2E07DC6086B",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000323",
+        "ordinal": 323,
+        "volume_id": "V04",
+        "volume_number": 4,
+        "volume_title_zh": "风卷残云",
+        "declared_start": 338,
+        "declared_end": 338,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "李慕婉",
+        "heading_critical": "第338章 李慕婉",
+        "heading_diplomatic": "第338章 李慕婉",
+        "source_line_start": 20280,
+        "source_line_end": 20352,
+        "paragraph_count": 72,
+        "character_count": 3024,
+        "source_anchor_sha256": "AC359D65561D07BBFB90F5669E419E94C71BE49A3AE9214DFB282A822F80AFF5",
+        "critical_sha256": "D2A5E7CA5EA0589ECDDB34098066A1B9E007A70513EB2BB2499FCEABF944E6A7",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000949",
+        "ordinal": 949,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 963,
+        "declared_end": 963,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "尘道三子",
+        "heading_critical": "第963章 尘道三子",
+        "heading_diplomatic": "第963章 尘道三子",
+        "source_line_start": 59832,
+        "source_line_end": 59882,
+        "paragraph_count": 50,
+        "character_count": 2993,
+        "source_anchor_sha256": "41C815FF5D8B29DA46781F7E9D661E237751B0046C4E3C8C90E0F40852C85C04",
+        "critical_sha256": "85148A589550FC76ABAC7BE513F7BEF3193479E4AE76C92BB38499159FC237C9",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000950",
+        "ordinal": 950,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 964,
+        "declared_end": 964,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "化敌为友",
+        "heading_critical": "第964章 化敌为友",
+        "heading_diplomatic": "第964章 化敌为友",
+        "source_line_start": 59885,
+        "source_line_end": 59938,
+        "paragraph_count": 53,
+        "character_count": 2984,
+        "source_anchor_sha256": "AEB95E25EA7A505220B5F12D0580C688E891B798F57A04B00B7ECE625FA1A739",
+        "critical_sha256": "47CDFFA09BAFD499A20AD97C75A50B2AA45AD8129A931D17133EFE22BFE746A3",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000951",
+        "ordinal": 951,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 965,
+        "declared_end": 965,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "灵儿",
+        "heading_critical": "第965章 灵儿",
+        "heading_diplomatic": "第965章 灵儿",
+        "source_line_start": 59941,
+        "source_line_end": 59997,
+        "paragraph_count": 56,
+        "character_count": 2983,
+        "source_anchor_sha256": "FED2548F9E28CC960EB93E8731A7F801D3CE5F65D770EEDD4634256FFECE9B77",
+        "critical_sha256": "F5AD7E4C01F101478B6E51FB4FF408DC96DDE2FF97025DF5B10AFC9C7AD19484",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-001055",
+        "ordinal": 1055,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 1069,
+        "declared_end": 1069,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "猜测",
+        "heading_critical": "第1069章 猜测",
+        "heading_diplomatic": "第1069章 猜测",
+        "source_line_start": 66088,
+        "source_line_end": 66138,
+        "paragraph_count": 50,
+        "character_count": 3089,
+        "source_anchor_sha256": "CD68C0E93775F7F2BB306EA8E99F6F87B804793195FA82BD9FAF4BBBDCC5276A",
+        "critical_sha256": "6D5922E98E0707FA9A3A8D202EBBC586C18632082182E5B6335B385828929E74",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-001056",
+        "ordinal": 1056,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 1070,
+        "declared_end": 1070,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "封印松动",
+        "heading_critical": "第1070章 封印松动",
+        "heading_diplomatic": "第1070章 封印松动",
+        "source_line_start": 66141,
+        "source_line_end": 66200,
+        "paragraph_count": 59,
+        "character_count": 3411,
+        "source_anchor_sha256": "A0E4B5434CD1E15B4E4F1C0E3EFB6AE3F5D94900D3373D1EF399FE0FDA4AAE2F",
+        "critical_sha256": "AB47712F307DB6C03722F12B585A2966CBCD63AAC9B69A9ECE4B800E98E04093",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-001057",
+        "ordinal": 1057,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 1071,
+        "declared_end": 1071,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "来临",
+        "heading_critical": "第1071章 来临",
+        "heading_diplomatic": "第1071章 来临",
+        "source_line_start": 66203,
+        "source_line_end": 66250,
+        "paragraph_count": 47,
+        "character_count": 3016,
+        "source_anchor_sha256": "586BFC452E61D5C3076F0EB7B9CC2C8BAC9FA239482B3D5DC7CB3B0F80993D3F",
+        "critical_sha256": "52F1E59892670C3E7C9D0618142CD2C7E2EA6C562C22E9D0F1D6C44DA1029275",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-001064",
+        "ordinal": 1064,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 1078,
+        "declared_end": 1078,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "塔山现身",
+        "heading_critical": "第1078章 塔山现身",
+        "heading_diplomatic": "第1078章 塔山现身",
+        "source_line_start": 66560,
+        "source_line_end": 66616,
+        "paragraph_count": 56,
+        "character_count": 3005,
+        "source_anchor_sha256": "37387E615CEF888EFDE5053BC6F8261076A643E6A9B6E615DC31B4C6BDC5AA26",
+        "critical_sha256": "35AFBEE23BDFCEAC6EE8EE2BAF317FFC01C64B2EC2FB75FE9E9D342493009BB8",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-001074",
+        "ordinal": 1074,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 1088,
+        "declared_end": 1088,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "新圣皇（1）",
+        "heading_critical": "第1088章 新圣皇（1）",
+        "heading_diplomatic": "第1088章 新圣皇（1）",
+        "source_line_start": 67202,
+        "source_line_end": 67263,
+        "paragraph_count": 61,
+        "character_count": 3203,
+        "source_anchor_sha256": "1A38D65A03D040D71D5802C055F1AFAE6A29894FF6DA5C955A93A0FD34FB57B9",
+        "critical_sha256": "F346973792FEC973C255A7FE1C8096706650AD869E3F78E19A10CCEA3CCA404C",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-001078",
+        "ordinal": 1078,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 1092,
+        "declared_end": 1092,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "王林的打算",
+        "heading_critical": "第1092章 王林的打算",
+        "heading_diplomatic": "第1092章 王林的打算",
+        "source_line_start": 67458,
+        "source_line_end": 67516,
+        "paragraph_count": 58,
+        "character_count": 3086,
+        "source_anchor_sha256": "80498D3148BBB5FA744A4A415654DAB94934D4E37D774DCA76FC0A484A3596F6",
+        "critical_sha256": "CF20A748B955540CCE46AF87091854A82F6B98E79457EBF297F3CBE3653400D7",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-001085",
+        "ordinal": 1085,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 1099,
+        "declared_end": 1099,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "外人",
+        "heading_critical": "第1099章 外人",
+        "heading_diplomatic": "第1099章 外人",
+        "source_line_start": 67883,
+        "source_line_end": 67937,
+        "paragraph_count": 54,
+        "character_count": 3143,
+        "source_anchor_sha256": "621FDAE2BC6D7E5236459D394A7E9D3CCFE9A856D6AF11BDEC58405EB4062CDC",
+        "critical_sha256": "AEADAB81A676554F3BCFE4BB8F6654691A82ED48458E152E4CF6E902BBD4F89C",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-001086",
+        "ordinal": 1086,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 1100,
+        "declared_end": 1100,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "你可看透？",
+        "heading_critical": "第1100章 你可看透？",
+        "heading_diplomatic": "第1100章 你可看透？",
+        "source_line_start": 67940,
+        "source_line_end": 67995,
+        "paragraph_count": 55,
+        "character_count": 3054,
+        "source_anchor_sha256": "B091CE840048D965D546398AB21AC21467EF3DE9AF95042F1408B356869F1614",
+        "critical_sha256": "7F1B49013CDD6E642FCBAB150B0109E3E0652E4F40DA66A77CE141458ED1EC6D",
+        "flags": [],
+        "patch_ids": []
+      }
+    ],
+    "paragraph_projection_definition": "source order [{paragraph_id,critical_sha256}], standard pipeline canonical SHA-256",
+    "paragraph_projection_sha256": "30227F30E9ECC6975018CF6ADEB6EB962275B51D4ECEACAF6918DA9CAB6BEFEF",
+    "literal_hit_inventory": {
+      "欧阳子": {
+        "paragraph_count": 54,
+        "occurrences": 57,
+        "paragraph_ids": [
+          "SU-000208-P0023",
+          "SU-000208-P0024",
+          "SU-000208-P0026",
+          "SU-000208-P0030",
+          "SU-000208-P0033",
+          "SU-000208-P0035",
+          "SU-000208-P0040",
+          "SU-000208-P0041",
+          "SU-000208-P0042",
+          "SU-000208-P0044",
+          "SU-000208-P0048",
+          "SU-000208-P0062",
+          "SU-000208-P0063",
+          "SU-000208-P0065",
+          "SU-000208-P0071",
+          "SU-000208-P0072",
+          "SU-000208-P0075",
+          "SU-000208-P0076",
+          "SU-000208-P0080",
+          "SU-000208-P0086",
+          "SU-000208-P0097",
+          "SU-000208-P0098",
+          "SU-000208-P0101",
+          "SU-000208-P0102",
+          "SU-000209-P0012",
+          "SU-000209-P0015",
+          "SU-000209-P0017",
+          "SU-000211-P0115",
+          "SU-000211-P0116",
+          "SU-000211-P0117",
+          "SU-000211-P0118",
+          "SU-000313-P0046",
+          "SU-000317-P0029",
+          "SU-000317-P0047",
+          "SU-000318-P0055",
+          "SU-000322-P0014",
+          "SU-000322-P0015",
+          "SU-000322-P0020",
+          "SU-000322-P0031",
+          "SU-000322-P0032",
+          "SU-000322-P0033",
+          "SU-000322-P0035",
+          "SU-000322-P0058",
+          "SU-000322-P0061",
+          "SU-000322-P0062",
+          "SU-000322-P0064",
+          "SU-000322-P0067",
+          "SU-000322-P0069",
+          "SU-000323-P0017",
+          "SU-000323-P0018",
+          "SU-000323-P0028",
+          "SU-000323-P0029",
+          "SU-000323-P0030",
+          "SU-000949-P0031"
+        ],
+        "all_hit_paragraphs_read": true
+      },
+      "一尘子": {
+        "paragraph_count": 75,
+        "occurrences": 80,
+        "paragraph_ids": [
+          "SU-000949-P0029",
+          "SU-000949-P0034",
+          "SU-000949-P0037",
+          "SU-000949-P0043",
+          "SU-000949-P0044",
+          "SU-000949-P0045",
+          "SU-000950-P0005",
+          "SU-000950-P0014",
+          "SU-000950-P0018",
+          "SU-000950-P0026",
+          "SU-000950-P0030",
+          "SU-000950-P0034",
+          "SU-000950-P0035",
+          "SU-000950-P0037",
+          "SU-000950-P0038",
+          "SU-000950-P0040",
+          "SU-000950-P0052",
+          "SU-000951-P0001",
+          "SU-000951-P0006",
+          "SU-000951-P0010",
+          "SU-000951-P0014",
+          "SU-000951-P0018",
+          "SU-000951-P0019",
+          "SU-000951-P0025",
+          "SU-000951-P0027",
+          "SU-000951-P0030",
+          "SU-000951-P0034",
+          "SU-000951-P0039",
+          "SU-000951-P0043",
+          "SU-000951-P0048",
+          "SU-000951-P0052",
+          "SU-000951-P0053",
+          "SU-000951-P0054",
+          "SU-000952-P0001",
+          "SU-000952-P0007",
+          "SU-000952-P0013",
+          "SU-000952-P0021",
+          "SU-000952-P0022",
+          "SU-000952-P0027",
+          "SU-000952-P0041",
+          "SU-000956-P0010",
+          "SU-000956-P0012",
+          "SU-000956-P0015",
+          "SU-000956-P0023",
+          "SU-000956-P0024",
+          "SU-000966-P0038",
+          "SU-000966-P0042",
+          "SU-000966-P0043",
+          "SU-000966-P0048",
+          "SU-000966-P0058",
+          "SU-000966-P0059",
+          "SU-000966-P0060",
+          "SU-000966-P0061",
+          "SU-000966-P0063",
+          "SU-000967-P0002",
+          "SU-000967-P0003",
+          "SU-000967-P0005",
+          "SU-000967-P0007",
+          "SU-000967-P0010",
+          "SU-000967-P0012",
+          "SU-000967-P0028",
+          "SU-000967-P0031",
+          "SU-000970-P0025",
+          "SU-000973-P0029",
+          "SU-000973-P0033",
+          "SU-000977-P0015",
+          "SU-000977-P0019",
+          "SU-000977-P0048",
+          "SU-000978-P0001",
+          "SU-000978-P0005",
+          "SU-000990-P0001",
+          "SU-000990-P0002",
+          "SU-000991-P0052",
+          "SU-000993-P0011",
+          "SU-001056-P0038"
+        ],
+        "all_hit_paragraphs_read": true
+      },
+      "一龙子": {
+        "paragraph_count": 13,
+        "occurrences": 14,
+        "paragraph_ids": [
+          "SU-000951-P0039",
+          "SU-000951-P0040",
+          "SU-000951-P0042",
+          "SU-000952-P0002",
+          "SU-000967-P0003",
+          "SU-000967-P0020",
+          "SU-000973-P0027",
+          "SU-000973-P0030",
+          "SU-000973-P0032",
+          "SU-000977-P0016",
+          "SU-000991-P0053",
+          "SU-000992-P0001",
+          "SU-000993-P0012"
+        ],
+        "all_hit_paragraphs_read": true
+      },
+      "一星子": {
+        "paragraph_count": 10,
+        "occurrences": 10,
+        "paragraph_ids": [
+          "SU-000951-P0041",
+          "SU-000952-P0008",
+          "SU-000952-P0014",
+          "SU-000967-P0003",
+          "SU-000973-P0028",
+          "SU-000973-P0031",
+          "SU-000977-P0016",
+          "SU-000991-P0053",
+          "SU-000992-P0001",
+          "SU-000993-P0012"
+        ],
+        "all_hit_paragraphs_read": true
+      },
+      "柳月龙": {
+        "paragraph_count": 1,
+        "occurrences": 1,
+        "paragraph_ids": [
+          "SU-000951-P0039"
+        ],
+        "all_hit_paragraphs_read": true
+      },
+      "阵星寒": {
+        "paragraph_count": 1,
+        "occurrences": 1,
+        "paragraph_ids": [
+          "SU-000951-P0041"
+        ],
+        "all_hit_paragraphs_read": true
+      },
+      "尘道子": {
+        "paragraph_count": 16,
+        "occurrences": 18,
+        "paragraph_ids": [
+          "SU-001064-P0056",
+          "SU-001074-P0047",
+          "SU-001078-P0015",
+          "SU-001086-P0001",
+          "SU-001086-P0002",
+          "SU-001086-P0005",
+          "SU-001086-P0006",
+          "SU-001086-P0007",
+          "SU-001086-P0008",
+          "SU-001086-P0009",
+          "SU-001086-P0010",
+          "SU-001086-P0011",
+          "SU-001086-P0016",
+          "SU-001086-P0017",
+          "SU-001086-P0018",
+          "SU-001086-P0020"
+        ],
+        "all_hit_paragraphs_read": true
+      },
+      "尘道三子": {
+        "paragraph_count": 81,
+        "occurrences": 84,
+        "paragraph_ids": [
+          "SU-000949-P0029",
+          "SU-000950-P0013",
+          "SU-000950-P0023",
+          "SU-000951-P0012",
+          "SU-000951-P0019",
+          "SU-000951-P0020",
+          "SU-000952-P0030",
+          "SU-000952-P0031",
+          "SU-000952-P0040",
+          "SU-000956-P0004",
+          "SU-000966-P0038",
+          "SU-000966-P0039",
+          "SU-000966-P0040",
+          "SU-000966-P0042",
+          "SU-000966-P0044",
+          "SU-000966-P0051",
+          "SU-000966-P0054",
+          "SU-000966-P0055",
+          "SU-000966-P0057",
+          "SU-000966-P0058",
+          "SU-000966-P0062",
+          "SU-000967-P0001",
+          "SU-000967-P0007",
+          "SU-000967-P0018",
+          "SU-000967-P0020",
+          "SU-000967-P0032",
+          "SU-000967-P0033",
+          "SU-000967-P0047",
+          "SU-000968-P0034",
+          "SU-000968-P0038",
+          "SU-000970-P0009",
+          "SU-000973-P0024",
+          "SU-000973-P0026",
+          "SU-000974-P0010",
+          "SU-000974-P0043",
+          "SU-000974-P0054",
+          "SU-000976-P0031",
+          "SU-000977-P0004",
+          "SU-000977-P0008",
+          "SU-000977-P0014",
+          "SU-000977-P0046",
+          "SU-000977-P0047",
+          "SU-000977-P0050",
+          "SU-000977-P0051",
+          "SU-000978-P0001",
+          "SU-000978-P0007",
+          "SU-000979-P0010",
+          "SU-000982-P0024",
+          "SU-000982-P0025",
+          "SU-000982-P0031",
+          "SU-000982-P0034",
+          "SU-000982-P0045",
+          "SU-000983-P0023",
+          "SU-000984-P0059",
+          "SU-000985-P0008",
+          "SU-000986-P0022",
+          "SU-000989-P0036",
+          "SU-000989-P0037",
+          "SU-000989-P0049",
+          "SU-000990-P0001",
+          "SU-000990-P0009",
+          "SU-000990-P0036",
+          "SU-000990-P0053",
+          "SU-000991-P0006",
+          "SU-000991-P0012",
+          "SU-000991-P0033",
+          "SU-000991-P0049",
+          "SU-000992-P0052",
+          "SU-000992-P0055",
+          "SU-000993-P0011",
+          "SU-000994-P0011",
+          "SU-000996-P0066",
+          "SU-001008-P0116",
+          "SU-001009-P0048",
+          "SU-001010-P0012",
+          "SU-001015-P0067",
+          "SU-001055-P0029",
+          "SU-001056-P0029",
+          "SU-001056-P0038",
+          "SU-001086-P0003",
+          "SU-001228-P0028"
+        ],
+        "all_hit_paragraphs_read": true
+      },
+      "尘道三人": {
+        "paragraph_count": 1,
+        "occurrences": 1,
+        "paragraph_ids": [
+          "SU-000949-P0038"
+        ],
+        "all_hit_paragraphs_read": true
+      }
+    },
+    "disclosure": "This round actually displayed complete selected paragraphs and headings; earlier 440 paragraphs of M2 adjudication are not added to this count. No claim to reading all unselected body paragraphs in hit-bearing scopes."
+  },
+  "historical_scope_records": [
+    {
+      "scope_id": "SU-000949",
+      "batch_id": "M1-V08-07",
+      "source_unit_record": {
+        "source_unit_id": "SU-000949",
+        "ordinal": 949,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 963,
+        "declared_end": 963,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "尘道三子",
+        "heading_critical": "第963章 尘道三子",
+        "heading_diplomatic": "第963章 尘道三子",
+        "source_line_start": 59832,
+        "source_line_end": 59882,
+        "paragraph_count": 50,
+        "character_count": 2993,
+        "source_anchor_sha256": "41C815FF5D8B29DA46781F7E9D661E237751B0046C4E3C8C90E0F40852C85C04",
+        "critical_sha256": "85148A589550FC76ABAC7BE513F7BEF3193479E4AE76C92BB38499159FC237C9",
+        "flags": [],
+        "patch_ids": []
+      },
+      "zh_review_record": {
+        "scope_id": "SU-000949",
+        "kind": "source-unit",
+        "volume_id": "V08",
+        "declared_chapter": "963",
+        "declared_occurrence": "1",
+        "review_status": "approved",
+        "source_critical_sha256": "85148A589550FC76ABAC7BE513F7BEF3193479E4AE76C92BB38499159FC237C9",
+        "producer_receipt_id": "RCP-20260810-1084",
+        "review_receipt_id": "RCP-20260810-2084",
+        "adjudication_receipt_id": "RCP-20260810-3084",
+        "dossier_path": "data/alignment/batches/M1-V08-07.production.json",
+        "updated_at": "2026-08-09T19:13:02Z",
+        "issue_ids": "",
+        "notes": "Preserved variants TYPO-CAND-0010."
+      },
+      "zh_review_record_sha256": "BFF38118D96248ED025CDD4A0CD45F4EDBFF1EABE07B158E1D23ADE62FB2779C",
+      "artifact_records": [
+        {
+          "path": "data/alignment/batches/M1-V08-07.production.json",
+          "pointer": "/scope_records/2",
+          "record": {
+            "scope_id": "SU-000949",
+            "scope_subject_sha256": "874C843A79861D10113DD409A7498688434D88986199B52AD63853CF9AED2254",
+            "source_critical_sha256": "85148A589550FC76ABAC7BE513F7BEF3193479E4AE76C92BB38499159FC237C9",
+            "review_status": "approved",
+            "issue_ids": [],
+            "paragraph_count": 50,
+            "source_line_start": 59832,
+            "source_line_end": 59882,
+            "patch_ids": [],
+            "checks": {
+              "diplomatic_critical_checked": true,
+              "adjacent_continuity_checked": true,
+              "full_text_variants_checked": true,
+              "heading_paragraph_quote_checked": true
+            },
+            "findings": "Read heading \"第963章 尘道三子\" and all 50 body paragraphs across L59832-L59882. The first paragraph is L59833 \"“这白薇如今体内阴气流转，不但心性变化巨大，就连一些行为上，也颇具女...\"; the last is L59882 \"“净涅老怪！！！”老者身子一晃，立刻就消失在了原地。\". The preceding edge is SU-000948 heading \"第962章 许立国的最爱\", last paragraph \"“这白薇当年虽说也有些女性化，但却并未如现在...\"; the following edge is SU-000950 heading \"第964章 化敌为友\", first paragraph \"行云流水，王林右手握拳，向前随意一挥，立刻一...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. Whole-book variant search: TYPO-CAND-0010 pattern \"微不可查\" retained under its recorded literary/orthographic rationale.",
+            "disposition_rationale": "SU-000949 heading \"第963章 尘道三子\" and L59832-L59882 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+            "notes": "Preserved variants TYPO-CAND-0010."
+          },
+          "record_sha256": "5A52C4E57C63DE8383AC66CF233AECECAE4B0616EB67B93638234E75DEB0DDAD",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch",
+            "stage": "M1",
+            "batch_id": "M1-V08-07",
+            "input_manifest_sha256": "8D2139DE181CCE16D4CBD3772A1B41A2F3A3F8B8F80D27D0F59EEA650AC88E46",
+            "subject_sha256": "F7337D5309CB8A6C9B9C3B0FF96FD757406F0BB3DB736F47F8A107B85ABEB9FA"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-1084",
+            "task_id": "/root/m1_prod_b",
+            "role": "producer",
+            "stage": "M1",
+            "scope_id": "M1-V08-07",
+            "input_sha256": "8D2139DE181CCE16D4CBD3772A1B41A2F3A3F8B8F80D27D0F59EEA650AC88E46",
+            "output_path": "data/alignment/batches/M1-V08-07.production.json",
+            "output_sha256": "CE59BDD1BDD63D6DA32111D1D6949CEFAD92303DB1EDC6ACACE8D9D99BF90B62",
+            "review_of_receipt_id": "",
+            "context_policy": "full-context",
+            "status": "completed",
+            "created_at": "2026-08-09T18:21:02Z",
+            "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+          },
+          "receipt_record_sha256": "EC14B73A5A91FB092F4EA9E62DBB598A6D1C67632488F8087DB4682939B28173"
+        },
+        {
+          "path": "data/alignment/batches/M1-V08-07.counter-review.json",
+          "pointer": "/scope_reviews/2",
+          "record": {
+            "scope_id": "SU-000949",
+            "scope_subject_sha256": "874C843A79861D10113DD409A7498688434D88986199B52AD63853CF9AED2254",
+            "recommendation": "approved",
+            "findings": "Independent full-unit read: SU-000949@L59832-L59882, diplomatic heading \"第963章 尘道三子\", critical heading \"第963章 尘道三子\", 50 body paragraphs. First anchor SU-000949-P0001@L59833 \"“这白薇如今体内阴气流转，不但心性变化巨大，就连一些行为上，也颇具女性。若他天生如此倒也罢了，但当年却显然没有这么严重。”\"; last anchor SU-000949-P0050@L59882 \"“净涅老怪！！！”老者身子一晃，立刻就消失在了原地。\". Previous edge SU-000948 \"第962章 许立国的最爱\" / \"“这白薇当年虽说也有些女性化，但却并未如现在这般严重，其体内更是阴气弥漫，甚至连心性都改变太多…\"; next edge SU-000950 \"第964章 化敌为友\" / \"行云流水，王林右手握拳，向前随意一挥，立刻一片音爆拔地而起，形成一股难以想象的黑色风暴，横冲之…\". Body challenge counts: heading-like paragraphs=0, curly quotes=19/19, exact-duplicate membership=none. Display-number challenge: 963 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger cross-search: TYPO-CAND-0010:preserve \"微不可查\"×2. Withdrawn-patch challenge found no retired anchor in this scope.",
+            "rationale": "Recommendation approved for SU-000949. Anchor \"第963章 尘道三子\". The heading and 50 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+          },
+          "record_sha256": "D2FB7E5075FC74408A8BE6E1B4FAD737D0953E848FA10A45D43732A8DF720DF3",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch-counter-review",
+            "stage": "M1",
+            "batch_id": "M1-V08-07",
+            "producer_receipt_id": "RCP-20260810-1084",
+            "producer_output_sha256": "CE59BDD1BDD63D6DA32111D1D6949CEFAD92303DB1EDC6ACACE8D9D99BF90B62",
+            "subject_sha256": "F7337D5309CB8A6C9B9C3B0FF96FD757406F0BB3DB736F47F8A107B85ABEB9FA"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-2084",
+            "task_id": "/root/m1_review_b",
+            "role": "counter-reviewer",
+            "stage": "M1",
+            "scope_id": "M1-V08-07",
+            "input_sha256": "CE59BDD1BDD63D6DA32111D1D6949CEFAD92303DB1EDC6ACACE8D9D99BF90B62",
+            "output_path": "data/alignment/batches/M1-V08-07.counter-review.json",
+            "output_sha256": "938656853D09F550F08753596D5CA46242E142EF26B16AFA837F2F112E927C28",
+            "review_of_receipt_id": "RCP-20260810-1084",
+            "context_policy": "isolated-context",
+            "status": "completed",
+            "created_at": "2026-08-09T18:48:18Z",
+            "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+          },
+          "receipt_record_sha256": "48B5EEFCA9184A2C96DA5B1E5E7930E13C6B18EBE90D0E31266FE09579120C30"
+        },
+        {
+          "path": "data/alignment/batches/M1-V08-07.adjudication.json",
+          "pointer": "/scope_adjudications/2",
+          "record": {
+            "scope_id": "SU-000949",
+            "scope_subject_sha256": "874C843A79861D10113DD409A7498688434D88986199B52AD63853CF9AED2254",
+            "disposition": "approved",
+            "rationale": "Producer conclusion for SU-000949 at L59832-L59882, critical anchor \"第963章 尘道三子\" (critical 85148A589550), was approved after reading 50 governed paragraph(s); patches=none, issues=none. Counter-review challenged the scope through the candidate ledger (TYPO-CAND-0010:preserve \"微不可查\"×2.) while also checking heading-like body count 0, quote balance 19/19, and adjacent edges. Full-context adjudication approves the scope: the recorded source diction remains preserved and no ad-hoc normalization is authorized at L59832-L59882."
+          },
+          "record_sha256": "B7603DA71DCE0D44AF619006D6D48FAD1CCDC2054A37924F51FE3F36AD1C0853",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch-adjudication",
+            "stage": "M1",
+            "batch_id": "M1-V08-07",
+            "producer_receipt_id": "RCP-20260810-1084",
+            "review_receipt_id": "RCP-20260810-2084",
+            "review_output_sha256": "938656853D09F550F08753596D5CA46242E142EF26B16AFA837F2F112E927C28",
+            "subject_sha256": "F7337D5309CB8A6C9B9C3B0FF96FD757406F0BB3DB736F47F8A107B85ABEB9FA",
+            "disposition": "accepted"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-3084",
+            "task_id": "/root/m1_adjud_b",
+            "role": "adjudicator",
+            "stage": "M1",
+            "scope_id": "M1-V08-07",
+            "input_sha256": "938656853D09F550F08753596D5CA46242E142EF26B16AFA837F2F112E927C28",
+            "output_path": "data/alignment/batches/M1-V08-07.adjudication.json",
+            "output_sha256": "D4EF2FFC3DA068E21593404EF1B01C56765EF30EBE60FD04D7478EAD1F74C195",
+            "review_of_receipt_id": "RCP-20260810-2084",
+            "context_policy": "full-context",
+            "status": "accepted",
+            "created_at": "2026-08-09T19:13:02Z",
+            "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+          },
+          "receipt_record_sha256": "26599BCBD88EFD269B64C69A9024BC5968E1BEE3867020625F01D31F5A43271B"
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000951",
+      "batch_id": "M1-V08-07",
+      "source_unit_record": {
+        "source_unit_id": "SU-000951",
+        "ordinal": 951,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 965,
+        "declared_end": 965,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "灵儿",
+        "heading_critical": "第965章 灵儿",
+        "heading_diplomatic": "第965章 灵儿",
+        "source_line_start": 59941,
+        "source_line_end": 59997,
+        "paragraph_count": 56,
+        "character_count": 2983,
+        "source_anchor_sha256": "FED2548F9E28CC960EB93E8731A7F801D3CE5F65D770EEDD4634256FFECE9B77",
+        "critical_sha256": "F5AD7E4C01F101478B6E51FB4FF408DC96DDE2FF97025DF5B10AFC9C7AD19484",
+        "flags": [],
+        "patch_ids": []
+      },
+      "zh_review_record": {
+        "scope_id": "SU-000951",
+        "kind": "source-unit",
+        "volume_id": "V08",
+        "declared_chapter": "965",
+        "declared_occurrence": "1",
+        "review_status": "approved",
+        "source_critical_sha256": "F5AD7E4C01F101478B6E51FB4FF408DC96DDE2FF97025DF5B10AFC9C7AD19484",
+        "producer_receipt_id": "RCP-20260810-1084",
+        "review_receipt_id": "RCP-20260810-2084",
+        "adjudication_receipt_id": "RCP-20260810-3084",
+        "dossier_path": "data/alignment/batches/M1-V08-07.production.json",
+        "updated_at": "2026-08-09T19:13:02Z",
+        "issue_ids": "",
+        "notes": "Full alignment reading complete; no active unresolved source condition."
+      },
+      "zh_review_record_sha256": "3B6020FE8812B2CDAD030855AE4A2C2B424014AE2DE15B88A6DC2944C8928FF5",
+      "artifact_records": [
+        {
+          "path": "data/alignment/batches/M1-V08-07.production.json",
+          "pointer": "/scope_records/4",
+          "record": {
+            "scope_id": "SU-000951",
+            "scope_subject_sha256": "1DD97D4A162B51F40F93508B1792ADAEF5906447A30A453F001ABA0BCF15EE87",
+            "source_critical_sha256": "F5AD7E4C01F101478B6E51FB4FF408DC96DDE2FF97025DF5B10AFC9C7AD19484",
+            "review_status": "approved",
+            "issue_ids": [],
+            "paragraph_count": 56,
+            "source_line_start": 59941,
+            "source_line_end": 59997,
+            "patch_ids": [],
+            "checks": {
+              "diplomatic_critical_checked": true,
+              "adjacent_continuity_checked": true,
+              "full_text_variants_checked": true,
+              "heading_paragraph_quote_checked": true
+            },
+            "findings": "Read heading \"第965章 灵儿\" and all 56 body paragraphs across L59941-L59997. The first paragraph is L59942 \"王林推开房门，只见一尘子站在门外，含笑抱拳。\"; the last is L59997 \"“何须斩断，修道者连天地都不畏避，为何要畏避这心性之灵。王某听闻有些...\". The preceding edge is SU-000950 heading \"第964章 化敌为友\", last paragraph \"“王兄，食果与琼浆已经备好，趁着天色未暗，我...\"; the following edge is SU-000952 heading \"第966章 明悟真相\", first paragraph \"一尘子略有所悟，拿着酒杯，许久没有放下。\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. The whole-book variant, fixed-expression, and exact-repeat indexes leave no unresolved or deletion proposal for this scope; no majority spelling was imposed on valid source diction.",
+            "disposition_rationale": "SU-000951 heading \"第965章 灵儿\" and L59941-L59997 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+            "notes": "Full alignment reading complete; no active unresolved source condition."
+          },
+          "record_sha256": "EC9AAEC8D3B3DD0F2C5BE8FCEA72E7623A7134C1F22DD3B18A863F73A75447C8",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch",
+            "stage": "M1",
+            "batch_id": "M1-V08-07",
+            "input_manifest_sha256": "8D2139DE181CCE16D4CBD3772A1B41A2F3A3F8B8F80D27D0F59EEA650AC88E46",
+            "subject_sha256": "F7337D5309CB8A6C9B9C3B0FF96FD757406F0BB3DB736F47F8A107B85ABEB9FA"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-1084",
+            "task_id": "/root/m1_prod_b",
+            "role": "producer",
+            "stage": "M1",
+            "scope_id": "M1-V08-07",
+            "input_sha256": "8D2139DE181CCE16D4CBD3772A1B41A2F3A3F8B8F80D27D0F59EEA650AC88E46",
+            "output_path": "data/alignment/batches/M1-V08-07.production.json",
+            "output_sha256": "CE59BDD1BDD63D6DA32111D1D6949CEFAD92303DB1EDC6ACACE8D9D99BF90B62",
+            "review_of_receipt_id": "",
+            "context_policy": "full-context",
+            "status": "completed",
+            "created_at": "2026-08-09T18:21:02Z",
+            "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+          },
+          "receipt_record_sha256": "EC14B73A5A91FB092F4EA9E62DBB598A6D1C67632488F8087DB4682939B28173"
+        },
+        {
+          "path": "data/alignment/batches/M1-V08-07.counter-review.json",
+          "pointer": "/scope_reviews/4",
+          "record": {
+            "scope_id": "SU-000951",
+            "scope_subject_sha256": "1DD97D4A162B51F40F93508B1792ADAEF5906447A30A453F001ABA0BCF15EE87",
+            "recommendation": "approved",
+            "findings": "Independent full-unit read: SU-000951@L59941-L59997, diplomatic heading \"第965章 灵儿\", critical heading \"第965章 灵儿\", 56 body paragraphs. First anchor SU-000951-P0001@L59942 \"王林推开房门，只见一尘子站在门外，含笑抱拳。\"; last anchor SU-000951-P0056@L59997 \"“何须斩断，修道者连天地都不畏避，为何要畏避这心性之灵。王某听闻有些地域，往往家族修炼，以家族修行者，自然有亲之一字存在，同样也有大神通修士脱颖而…\". Previous edge SU-000950 \"第964章 化敌为友\" / \"“王兄，食果与琼浆已经备好，趁着天色未暗，我四人论道一番，可好。”\"; next edge SU-000952 \"第966章 明悟真相\" / \"一尘子略有所悟，拿着酒杯，许久没有放下。\". Body challenge counts: heading-like paragraphs=0, curly quotes=23/23, exact-duplicate membership=none. Display-number challenge: 965 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+            "rationale": "Recommendation approved for SU-000951. Anchor \"第965章 灵儿\". The heading and 56 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+          },
+          "record_sha256": "2A489471C48D8AF21D9386444B1684118043C9509B9034C10BE2C34B252857A4",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch-counter-review",
+            "stage": "M1",
+            "batch_id": "M1-V08-07",
+            "producer_receipt_id": "RCP-20260810-1084",
+            "producer_output_sha256": "CE59BDD1BDD63D6DA32111D1D6949CEFAD92303DB1EDC6ACACE8D9D99BF90B62",
+            "subject_sha256": "F7337D5309CB8A6C9B9C3B0FF96FD757406F0BB3DB736F47F8A107B85ABEB9FA"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-2084",
+            "task_id": "/root/m1_review_b",
+            "role": "counter-reviewer",
+            "stage": "M1",
+            "scope_id": "M1-V08-07",
+            "input_sha256": "CE59BDD1BDD63D6DA32111D1D6949CEFAD92303DB1EDC6ACACE8D9D99BF90B62",
+            "output_path": "data/alignment/batches/M1-V08-07.counter-review.json",
+            "output_sha256": "938656853D09F550F08753596D5CA46242E142EF26B16AFA837F2F112E927C28",
+            "review_of_receipt_id": "RCP-20260810-1084",
+            "context_policy": "isolated-context",
+            "status": "completed",
+            "created_at": "2026-08-09T18:48:18Z",
+            "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+          },
+          "receipt_record_sha256": "48B5EEFCA9184A2C96DA5B1E5E7930E13C6B18EBE90D0E31266FE09579120C30"
+        },
+        {
+          "path": "data/alignment/batches/M1-V08-07.adjudication.json",
+          "pointer": "/scope_adjudications/4",
+          "record": {
+            "scope_id": "SU-000951",
+            "scope_subject_sha256": "1DD97D4A162B51F40F93508B1792ADAEF5906447A30A453F001ABA0BCF15EE87",
+            "disposition": "approved",
+            "rationale": "Producer conclusion for SU-000951 at L59941-L59997, critical anchor \"第965章 灵儿\" (critical F5AD7E4C01F1), was approved after reading 56 governed paragraph(s); patches=none, issues=none. Counter-review independently found 0 heading-like body paragraphs, quote balance 23/23, no exact-repeat membership, no active candidate, and no retired patch anchor, while rechecking both adjacent edges. Full-context adjudication approves the physical unit \"第965章 灵儿\": its 56 paragraph(s) are completely owned and no uniquely provable additional correction remains at L59941-L59997."
+          },
+          "record_sha256": "CB759C1F75E997AE952B45D49CD91D8F0D4972A56D32DE440913EDD110C1DBEC",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch-adjudication",
+            "stage": "M1",
+            "batch_id": "M1-V08-07",
+            "producer_receipt_id": "RCP-20260810-1084",
+            "review_receipt_id": "RCP-20260810-2084",
+            "review_output_sha256": "938656853D09F550F08753596D5CA46242E142EF26B16AFA837F2F112E927C28",
+            "subject_sha256": "F7337D5309CB8A6C9B9C3B0FF96FD757406F0BB3DB736F47F8A107B85ABEB9FA",
+            "disposition": "accepted"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-3084",
+            "task_id": "/root/m1_adjud_b",
+            "role": "adjudicator",
+            "stage": "M1",
+            "scope_id": "M1-V08-07",
+            "input_sha256": "938656853D09F550F08753596D5CA46242E142EF26B16AFA837F2F112E927C28",
+            "output_path": "data/alignment/batches/M1-V08-07.adjudication.json",
+            "output_sha256": "D4EF2FFC3DA068E21593404EF1B01C56765EF30EBE60FD04D7478EAD1F74C195",
+            "review_of_receipt_id": "RCP-20260810-2084",
+            "context_policy": "full-context",
+            "status": "accepted",
+            "created_at": "2026-08-09T19:13:02Z",
+            "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+          },
+          "receipt_record_sha256": "26599BCBD88EFD269B64C69A9024BC5968E1BEE3867020625F01D31F5A43271B"
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-001056",
+      "batch_id": "M1-V08-16",
+      "source_unit_record": {
+        "source_unit_id": "SU-001056",
+        "ordinal": 1056,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 1070,
+        "declared_end": 1070,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "封印松动",
+        "heading_critical": "第1070章 封印松动",
+        "heading_diplomatic": "第1070章 封印松动",
+        "source_line_start": 66141,
+        "source_line_end": 66200,
+        "paragraph_count": 59,
+        "character_count": 3411,
+        "source_anchor_sha256": "A0E4B5434CD1E15B4E4F1C0E3EFB6AE3F5D94900D3373D1EF399FE0FDA4AAE2F",
+        "critical_sha256": "AB47712F307DB6C03722F12B585A2966CBCD63AAC9B69A9ECE4B800E98E04093",
+        "flags": [],
+        "patch_ids": []
+      },
+      "zh_review_record": {
+        "scope_id": "SU-001056",
+        "kind": "source-unit",
+        "volume_id": "V08",
+        "declared_chapter": "1070",
+        "declared_occurrence": "1",
+        "review_status": "approved",
+        "source_critical_sha256": "AB47712F307DB6C03722F12B585A2966CBCD63AAC9B69A9ECE4B800E98E04093",
+        "producer_receipt_id": "RCP-20260810-1093",
+        "review_receipt_id": "RCP-20260810-2093",
+        "adjudication_receipt_id": "RCP-20260810-3093",
+        "dossier_path": "data/alignment/batches/M1-V08-16.production.json",
+        "updated_at": "2026-08-09T19:13:02Z",
+        "issue_ids": "",
+        "notes": "Verified patches PATCH-GLOBAL-0186."
+      },
+      "zh_review_record_sha256": "B57986FB94ACB378055984CD005E82165B9C3540B959CC32D42B6ECFFE6249CE",
+      "artifact_records": [
+        {
+          "path": "data/alignment/batches/M1-V08-16.production.json",
+          "pointer": "/scope_records/1",
+          "record": {
+            "scope_id": "SU-001056",
+            "scope_subject_sha256": "8A420F551E2DE78E25B83A7E08068638CC5DD83693438370C126BED37C06D4B0",
+            "source_critical_sha256": "AB47712F307DB6C03722F12B585A2966CBCD63AAC9B69A9ECE4B800E98E04093",
+            "review_status": "approved",
+            "issue_ids": [],
+            "paragraph_count": 59,
+            "source_line_start": 66141,
+            "source_line_end": 66200,
+            "patch_ids": [
+              "PATCH-GLOBAL-0186"
+            ],
+            "checks": {
+              "diplomatic_critical_checked": true,
+              "adjacent_continuity_checked": true,
+              "full_text_variants_checked": true,
+              "heading_paragraph_quote_checked": true
+            },
+            "findings": "Read heading \"第1070章 封印松动\" and all 59 body paragraphs across L66141-L66200. The first paragraph is L66142 \"古神体内有望月为宠，古魔体内自然也有类似望月之物，而这人形之物，显然...\"; the last is L66200 \"同样的，一种与星球内日初有区别的星空初之规则所成之芒，也照耀在了妖灵...\". The preceding edge is SU-001055 heading \"第1069章 猜测\", last paragraph \"那人形之物此刻全身须发摇曳，竟然很是温顺的飘...\"; the following edge is SU-001057 heading \"第1071章 来临\", first paragraph \"妖灵之地天空之上的宫殿虚影，随着花妃的出现，...\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. Patch-by-patch diplomatic/critical check: PATCH-GLOBAL-0186 [expected \"被被\" => replacement \"被\"].",
+            "disposition_rationale": "SU-001056 heading \"第1070章 封印松动\" and L66141-L66200 form one complete physical unit, with both neighboring boundaries closed. Each listed patch is locked to exact source evidence and changes no paragraph ownership. There is no active unresolved-source-condition, so disposition is approved.",
+            "notes": "Verified patches PATCH-GLOBAL-0186."
+          },
+          "record_sha256": "54937E7D52CB6CC43A4DF3E4E6166E13B054C8EBCC1B19A798020777AE04FEFC",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch",
+            "stage": "M1",
+            "batch_id": "M1-V08-16",
+            "input_manifest_sha256": "D4F19A66FFB549F15CC23E70AE5FE0BB52CD9CE492E4BF9CFD6E669678F626EB",
+            "subject_sha256": "9CDE66E6995B598C0DCCBAFDC39B8E2167BA8E78694CBC42E29A440D439657C4"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-1093",
+            "task_id": "/root/m1_prod_b",
+            "role": "producer",
+            "stage": "M1",
+            "scope_id": "M1-V08-16",
+            "input_sha256": "D4F19A66FFB549F15CC23E70AE5FE0BB52CD9CE492E4BF9CFD6E669678F626EB",
+            "output_path": "data/alignment/batches/M1-V08-16.production.json",
+            "output_sha256": "1F04DAE55317C387661C409DA88ADE4AEDA86E12A90C4AB8E96F05FE0A545B41",
+            "review_of_receipt_id": "",
+            "context_policy": "full-context",
+            "status": "completed",
+            "created_at": "2026-08-09T18:21:02Z",
+            "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+          },
+          "receipt_record_sha256": "884A7C04F8034898032CD4E3A633407A8091BB9C55A59B0591DA2B611582B573"
+        },
+        {
+          "path": "data/alignment/batches/M1-V08-16.counter-review.json",
+          "pointer": "/scope_reviews/1",
+          "record": {
+            "scope_id": "SU-001056",
+            "scope_subject_sha256": "8A420F551E2DE78E25B83A7E08068638CC5DD83693438370C126BED37C06D4B0",
+            "recommendation": "approved",
+            "findings": "Independent full-unit read: SU-001056@L66141-L66200, diplomatic heading \"第1070章 封印松动\", critical heading \"第1070章 封印松动\", 59 body paragraphs. First anchor SU-001056-P0001@L66142 \"古神体内有望月为宠，古魔体内自然也有类似望月之物，而这人形之物，显然就是此类！\"; last anchor SU-001056-P0059@L66200 \"同样的，一种与星球内日初有区别的星空初之规则所成之芒，也照耀在了妖灵之地尘埃所在……它所在之处，便是日初之时……\". Previous edge SU-001055 \"第1069章 猜测\" / \"那人形之物此刻全身须发摇曳，竟然很是温顺的飘在塔珈身旁，仿若塔珈就是其主一般！在看到这一幕的瞬…\"; next edge SU-001057 \"第1071章 来临\" / \"妖灵之地天空之上的宫殿虚影，随着花妃的出现，渐渐地从虚幻中真实起来，仿若从王林的洞府内挪移。\". Body challenge counts: heading-like paragraphs=0, curly quotes=6/6, exact-duplicate membership=none. Display-number challenge: 1070 has one physical occurrence in the reconstructed corpus. Approved patch anchors rerun: PATCH-GLOBAL-0186@global \"被被\"→\"被\". No issue-scope relation is active or contextual here. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+            "rationale": "Recommendation approved for SU-001056. Anchor \"第1070章 封印松动\". Every recorded approved patch was checked against its diplomatic anchor and current replacement; paragraph count, first/last anchors, and both neighboring units remain stable. Patches PATCH-GLOBAL-0186 repair wording/display only and create no new boundary claim."
+          },
+          "record_sha256": "CF055D7A738333AE3A0AFFA97874B86329468680BC68948ED2A1D037948F06BE",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch-counter-review",
+            "stage": "M1",
+            "batch_id": "M1-V08-16",
+            "producer_receipt_id": "RCP-20260810-1093",
+            "producer_output_sha256": "1F04DAE55317C387661C409DA88ADE4AEDA86E12A90C4AB8E96F05FE0A545B41",
+            "subject_sha256": "9CDE66E6995B598C0DCCBAFDC39B8E2167BA8E78694CBC42E29A440D439657C4"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-2093",
+            "task_id": "/root/m1_review_b",
+            "role": "counter-reviewer",
+            "stage": "M1",
+            "scope_id": "M1-V08-16",
+            "input_sha256": "1F04DAE55317C387661C409DA88ADE4AEDA86E12A90C4AB8E96F05FE0A545B41",
+            "output_path": "data/alignment/batches/M1-V08-16.counter-review.json",
+            "output_sha256": "95C46B634CD001AD2BDF0EA893C67450225FD13139DBD57600BAA90CBDB54C4C",
+            "review_of_receipt_id": "RCP-20260810-1093",
+            "context_policy": "isolated-context",
+            "status": "completed",
+            "created_at": "2026-08-09T18:48:18Z",
+            "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+          },
+          "receipt_record_sha256": "8BD096E593B0A11953BD2A47F7CBE66D848DE4F9C793C74A634B96BB6FF5972B"
+        },
+        {
+          "path": "data/alignment/batches/M1-V08-16.adjudication.json",
+          "pointer": "/scope_adjudications/1",
+          "record": {
+            "scope_id": "SU-001056",
+            "scope_subject_sha256": "8A420F551E2DE78E25B83A7E08068638CC5DD83693438370C126BED37C06D4B0",
+            "disposition": "approved",
+            "rationale": "Producer conclusion for SU-001056 at L66141-L66200, critical anchor \"第1070章 封印松动\" (critical AB47712F307D), was approved after reading 59 governed paragraph(s); patches=PATCH-GLOBAL-0186, issues=none. Counter-review reran every exact patch anchor, checked heading-like body count 0, quote balance 6/6, first/last paragraphs, and both neighboring units; no patch changed paragraph ownership. Full-context adjudication accepts the critical form and the stable L66141-L66200 boundary, with only the listed evidence-locked repairs in force."
+          },
+          "record_sha256": "5CE49A144A691ECC0D5A4105E06F0BC0768787AC5F39EF6DA0F911EF12E39DDC",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch-adjudication",
+            "stage": "M1",
+            "batch_id": "M1-V08-16",
+            "producer_receipt_id": "RCP-20260810-1093",
+            "review_receipt_id": "RCP-20260810-2093",
+            "review_output_sha256": "95C46B634CD001AD2BDF0EA893C67450225FD13139DBD57600BAA90CBDB54C4C",
+            "subject_sha256": "9CDE66E6995B598C0DCCBAFDC39B8E2167BA8E78694CBC42E29A440D439657C4",
+            "disposition": "accepted"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-3093",
+            "task_id": "/root/m1_adjud_b",
+            "role": "adjudicator",
+            "stage": "M1",
+            "scope_id": "M1-V08-16",
+            "input_sha256": "95C46B634CD001AD2BDF0EA893C67450225FD13139DBD57600BAA90CBDB54C4C",
+            "output_path": "data/alignment/batches/M1-V08-16.adjudication.json",
+            "output_sha256": "9590E93FFBFD46E04716E1CCF40C1CD15005AE78C1374E99471671C9C44EC2A6",
+            "review_of_receipt_id": "RCP-20260810-2093",
+            "context_policy": "full-context",
+            "status": "accepted",
+            "created_at": "2026-08-09T19:13:02Z",
+            "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+          },
+          "receipt_record_sha256": "B70D3B1225D96ED77B35553DC241A7FC50DF5C2A2D9483D59197BF210DF8050F"
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-001086",
+      "batch_id": "M1-V08-18",
+      "source_unit_record": {
+        "source_unit_id": "SU-001086",
+        "ordinal": 1086,
+        "volume_id": "V08",
+        "volume_number": 8,
+        "volume_title_zh": "联盟隐秘",
+        "declared_start": 1100,
+        "declared_end": 1100,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "你可看透？",
+        "heading_critical": "第1100章 你可看透？",
+        "heading_diplomatic": "第1100章 你可看透？",
+        "source_line_start": 67940,
+        "source_line_end": 67995,
+        "paragraph_count": 55,
+        "character_count": 3054,
+        "source_anchor_sha256": "B091CE840048D965D546398AB21AC21467EF3DE9AF95042F1408B356869F1614",
+        "critical_sha256": "7F1B49013CDD6E642FCBAB150B0109E3E0652E4F40DA66A77CE141458ED1EC6D",
+        "flags": [],
+        "patch_ids": []
+      },
+      "zh_review_record": {
+        "scope_id": "SU-001086",
+        "kind": "source-unit",
+        "volume_id": "V08",
+        "declared_chapter": "1100",
+        "declared_occurrence": "1",
+        "review_status": "approved",
+        "source_critical_sha256": "7F1B49013CDD6E642FCBAB150B0109E3E0652E4F40DA66A77CE141458ED1EC6D",
+        "producer_receipt_id": "RCP-20260810-1095",
+        "review_receipt_id": "RCP-20260810-2095",
+        "adjudication_receipt_id": "RCP-20260810-3095",
+        "dossier_path": "data/alignment/batches/M1-V08-18.production.json",
+        "updated_at": "2026-08-09T19:13:02Z",
+        "issue_ids": "",
+        "notes": "Full alignment reading complete; no active unresolved source condition."
+      },
+      "zh_review_record_sha256": "8E5C4C9E13DF74183E45C282C427946F4F324284CFC2644B8FDFB5F0D762CFDD",
+      "artifact_records": [
+        {
+          "path": "data/alignment/batches/M1-V08-18.production.json",
+          "pointer": "/scope_records/7",
+          "record": {
+            "scope_id": "SU-001086",
+            "scope_subject_sha256": "B84FF066EF6ED21BC32ED9114C982B180C2EE125AC9C2A390AB908EAF46FB171",
+            "source_critical_sha256": "7F1B49013CDD6E642FCBAB150B0109E3E0652E4F40DA66A77CE141458ED1EC6D",
+            "review_status": "approved",
+            "issue_ids": [],
+            "paragraph_count": 55,
+            "source_line_start": 67940,
+            "source_line_end": 67995,
+            "patch_ids": [],
+            "checks": {
+              "diplomatic_critical_checked": true,
+              "adjacent_continuity_checked": true,
+              "full_text_variants_checked": true,
+              "heading_paragraph_quote_checked": true
+            },
+            "findings": "Read heading \"第1100章 你可看透？\" and all 55 body paragraphs across L67940-L67995. The first paragraph is L67941 \"王林与尘道子，就这样坐在城头，彼此默默的喝着手中的酒，时而抬头，还可...\"; the last is L67995 \"但眼下，这朱雀圣宗的修真星内，最不缺少的就是一处处火山，更在王林明悟...\". The preceding edge is SU-001085 heading \"第1099章 外人\", last paragraph \"其语言声韵，却是与联盟星域内修士，有一些不同...\"; the following edge is SU-001087 heading \"第1101章 震颤\", first paragraph \"呼风唤雨撒豆成兵，山崩地裂阴月有晴。\". Heading, paragraph ownership, quotation surface, and both physical boundaries were checked without moving prose. The whole-book variant, fixed-expression, and exact-repeat indexes leave no unresolved or deletion proposal for this scope; no majority spelling was imposed on valid source diction.",
+            "disposition_rationale": "SU-001086 heading \"第1100章 你可看透？\" and L67940-L67995 form one complete physical unit, with both neighboring boundaries closed. No new uniquely provable textual repair is required. There is no active unresolved-source-condition, so disposition is approved.",
+            "notes": "Full alignment reading complete; no active unresolved source condition."
+          },
+          "record_sha256": "282D585D947ADB7151B98E846FFB6F255FEBF6020BD530FE3A8029614F980380",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch",
+            "stage": "M1",
+            "batch_id": "M1-V08-18",
+            "input_manifest_sha256": "41EA69B92FC4CAA8C09D4DD4F32CC4B70C7F07E8E5A92412918EBAC1724CCAC1",
+            "subject_sha256": "97E0BC0FE111FFFEFBEB4D19BB3DBBF6E465811196C55E7A702232165FE1A9A5"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-1095",
+            "task_id": "/root/m1_prod_b",
+            "role": "producer",
+            "stage": "M1",
+            "scope_id": "M1-V08-18",
+            "input_sha256": "41EA69B92FC4CAA8C09D4DD4F32CC4B70C7F07E8E5A92412918EBAC1724CCAC1",
+            "output_path": "data/alignment/batches/M1-V08-18.production.json",
+            "output_sha256": "85BC9848DAE5FB699A6D2EDDC12BE2163DD821FBA334DE294A183FDDC67B3B83",
+            "review_of_receipt_id": "",
+            "context_policy": "full-context",
+            "status": "completed",
+            "created_at": "2026-08-09T18:21:02Z",
+            "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+          },
+          "receipt_record_sha256": "A6305A11D9D4571CC296C774B3AE48DDD1D0703923E11FDACD66D4CF57A382C1"
+        },
+        {
+          "path": "data/alignment/batches/M1-V08-18.counter-review.json",
+          "pointer": "/scope_reviews/7",
+          "record": {
+            "scope_id": "SU-001086",
+            "scope_subject_sha256": "B84FF066EF6ED21BC32ED9114C982B180C2EE125AC9C2A390AB908EAF46FB171",
+            "recommendation": "approved",
+            "findings": "Independent full-unit read: SU-001086@L67940-L67995, diplomatic heading \"第1100章 你可看透？\", critical heading \"第1100章 你可看透？\", 55 body paragraphs. First anchor SU-001086-P0001@L67941 \"王林与尘道子，就这样坐在城头，彼此默默的喝着手中的酒，时而抬头，还可以看到远处的火红的天地，阵阵热浪弥漫，呼啸而过。\"; last anchor SU-001086-P0055@L67995 \"但眼下，这朱雀圣宗的修真星内，最不缺少的就是一处处火山，更在王林明悟了火元之后，渐渐地，对于清水留在自己心神中有关山崩的仙术，慢慢的清晰起来。\". Previous edge SU-001085 \"第1099章 外人\" / \"其语言声韵，却是与联盟星域内修士，有一些不同，仿若是来自联盟星域之外。\"; next edge SU-001087 \"第1101章 震颤\" / \"呼风唤雨撒豆成兵，山崩地裂阴月有晴。\". Body challenge counts: heading-like paragraphs=0, curly quotes=18/18, exact-duplicate membership=none. Display-number challenge: 1100 has one physical occurrence in the reconstructed corpus. No approved patch touches this scope. No issue-scope relation is active or contextual here. Candidate-ledger challenge found no registered pattern in the scope. Withdrawn-patch challenge found no retired anchor in this scope.",
+            "rationale": "Recommendation approved for SU-001086. Anchor \"第1100章 你可看透？\". The heading and 55 body paragraphs form one physically anchored unit; the independent heading-like-body, quotation, duplicate, candidate, withdrawn-patch, and adjacent-edge challenges found no uniquely provable additional correction and no active unresolved-source-condition."
+          },
+          "record_sha256": "CC6E008DEFB0C1354E681E40A86B5EBBE558B02EE92E3438BEAC73A90471A4FC",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch-counter-review",
+            "stage": "M1",
+            "batch_id": "M1-V08-18",
+            "producer_receipt_id": "RCP-20260810-1095",
+            "producer_output_sha256": "85BC9848DAE5FB699A6D2EDDC12BE2163DD821FBA334DE294A183FDDC67B3B83",
+            "subject_sha256": "97E0BC0FE111FFFEFBEB4D19BB3DBBF6E465811196C55E7A702232165FE1A9A5"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-2095",
+            "task_id": "/root/m1_review_b",
+            "role": "counter-reviewer",
+            "stage": "M1",
+            "scope_id": "M1-V08-18",
+            "input_sha256": "85BC9848DAE5FB699A6D2EDDC12BE2163DD821FBA334DE294A183FDDC67B3B83",
+            "output_path": "data/alignment/batches/M1-V08-18.counter-review.json",
+            "output_sha256": "69AEDE4FFCE936C43415BC93FEC64650C088D08C962647A1D1E41028FE8C92F4",
+            "review_of_receipt_id": "RCP-20260810-1095",
+            "context_policy": "isolated-context",
+            "status": "completed",
+            "created_at": "2026-08-09T18:48:18Z",
+            "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+          },
+          "receipt_record_sha256": "C44043555A684C1AB617F2ACAC7374459A7AAC8B64DF587C64D4F5A8A48F574E"
+        },
+        {
+          "path": "data/alignment/batches/M1-V08-18.adjudication.json",
+          "pointer": "/scope_adjudications/7",
+          "record": {
+            "scope_id": "SU-001086",
+            "scope_subject_sha256": "B84FF066EF6ED21BC32ED9114C982B180C2EE125AC9C2A390AB908EAF46FB171",
+            "disposition": "approved",
+            "rationale": "Producer conclusion for SU-001086 at L67940-L67995, critical anchor \"第1100章 你可看透？\" (critical 7F1B49013CDD), was approved after reading 55 governed paragraph(s); patches=none, issues=none. Counter-review independently found 0 heading-like body paragraphs, quote balance 18/18, no exact-repeat membership, no active candidate, and no retired patch anchor, while rechecking both adjacent edges. Full-context adjudication approves the physical unit \"第1100章 你可看透？\": its 55 paragraph(s) are completely owned and no uniquely provable additional correction remains at L67940-L67995."
+          },
+          "record_sha256": "3943F1DBB6EDA253AB054DF8848B27A64AE47F6E0A618A6FC16C37A800BAC4DA",
+          "batch_header": {
+            "schema_version": 1,
+            "dossier_type": "m1-alignment-batch-adjudication",
+            "stage": "M1",
+            "batch_id": "M1-V08-18",
+            "producer_receipt_id": "RCP-20260810-1095",
+            "review_receipt_id": "RCP-20260810-2095",
+            "review_output_sha256": "69AEDE4FFCE936C43415BC93FEC64650C088D08C962647A1D1E41028FE8C92F4",
+            "subject_sha256": "97E0BC0FE111FFFEFBEB4D19BB3DBBF6E465811196C55E7A702232165FE1A9A5",
+            "disposition": "accepted"
+          },
+          "receipt_record": {
+            "receipt_id": "RCP-20260810-3095",
+            "task_id": "/root/m1_adjud_b",
+            "role": "adjudicator",
+            "stage": "M1",
+            "scope_id": "M1-V08-18",
+            "input_sha256": "69AEDE4FFCE936C43415BC93FEC64650C088D08C962647A1D1E41028FE8C92F4",
+            "output_path": "data/alignment/batches/M1-V08-18.adjudication.json",
+            "output_sha256": "031B5A81B4A580776B7DA32185F476B703EF1F653184BEDE025E23DFF25E2B31",
+            "review_of_receipt_id": "RCP-20260810-2095",
+            "context_policy": "full-context",
+            "status": "accepted",
+            "created_at": "2026-08-09T19:13:02Z",
+            "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+          },
+          "receipt_record_sha256": "7E4DB7F9E71096D2D867105BFBEB41C8BA2483BCC26A20FE749382991519AE77"
+        }
+      ]
+    }
+  ],
+  "upstream_discoveries": [
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-ghost-market-rework.producer.json",
+      "pointer": "/payload/source_question_queue/0",
+      "record": {
+        "proposal_key": "GM-SQ-949-NAME",
+        "anchors": [
+          "SU-000949-P0029",
+          "SU-000949-P0031",
+          "SU-000949-P0034"
+        ],
+        "question": "欧阳子与相邻一尘子竞争指称，尚无本任务M1裁定；不修字、不另造此scene人物。",
+        "scope": "待接M1，非正式issue"
+      },
+      "record_sha256": "D205C7AA0AA56B03A4BF52BDECF03EBA907486402B953F2F2C429886E6597BB6"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-ghost-market-rework.producer.json",
+      "pointer": "/payload/source_question_queue/1",
+      "record": {
+        "proposal_key": "GM-SQ-THREE-REALMS",
+        "anchors": [
+          "SU-000949-P0031",
+          "SU-000951-P0042"
+        ],
+        "question": "三道神识两初期一中期，与一星子最低却也是窥涅中期有张力；不重排三人姓名或修改修为。",
+        "scope": "待接M1，非正式issue"
+      },
+      "record_sha256": "DC50B714F67CA18D329693E867AC07831BB7030D8B7780FDF21788934448F8B2"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-ghost-market-rework.producer.json",
+      "pointer": "/payload/source_question_queue/2",
+      "record": {
+        "proposal_key": "GM-SQ-BROTHERS",
+        "anchors": [
+          "SU-001056-P0029",
+          "SU-001056-P0038",
+          "SU-001086-P0002"
+        ],
+        "question": "1056老二被吞、第三子肉身毁元神获救，与1086老三死、老二元神消散次序冲突；不能为尘道子受限关系消除此异文问题。",
+        "scope": "待接M1，非正式issue"
+      },
+      "record_sha256": "F4A9E387CF93BA4CCDB150BD8632157339B2BFC4A66C5D77B7ED805492903B45"
+    }
+  ],
+  "source_anchors": [
+    {
+      "paragraph_id": "SU-000949-P0031",
+      "scope_id": "SU-000949",
+      "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "baseline_line": 59863,
+      "baseline_line_sha256": "D84A7F5CACA894782B3A98A610D382E8CEF44F0A74CCCA7D7BB9752C85CDCB20",
+      "baseline_line_text": "　　这三道神识其中两道是窥涅初期，那欧阳子更是达到了窥涅中期，如此一来，联合之下围困王林神识，使得王林一时之间，无法脱困。",
+      "critical_line_text": "　　这三道神识其中两道是窥涅初期，那欧阳子更是达到了窥涅中期，如此一来，联合之下围困王林神识，使得王林一时之间，无法脱困。",
+      "critical_line_sha256": "D84A7F5CACA894782B3A98A610D382E8CEF44F0A74CCCA7D7BB9752C85CDCB20",
+      "current_patch_ids": []
+    },
+    {
+      "paragraph_id": "SU-000951-P0042",
+      "scope_id": "SU-000951",
+      "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "baseline_line": 59983,
+      "baseline_line_sha256": "49DDCB3DE933A2B3FE7FDB251F7846E3C124C647D33AD2B8A289CBDD4DDFBE73",
+      "baseline_line_text": "　　那紫袍中年男子修为最低，虽说也是窥涅中期，但却显然不如一龙子，此刻站起身子，抱拳恭敬道：“王兄同样唤我本名就好。”",
+      "critical_line_text": "　　那紫袍中年男子修为最低，虽说也是窥涅中期，但却显然不如一龙子，此刻站起身子，抱拳恭敬道：“王兄同样唤我本名就好。”",
+      "critical_line_sha256": "49DDCB3DE933A2B3FE7FDB251F7846E3C124C647D33AD2B8A289CBDD4DDFBE73",
+      "current_patch_ids": []
+    },
+    {
+      "paragraph_id": "SU-001056-P0029",
+      "scope_id": "SU-001056",
+      "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "baseline_line": 66170,
+      "baseline_line_sha256": "8CD4D5E30B9EED02D8BA4FF0DE095A3F3058A319B5E3914DB4D6DF8A57269E12",
+      "baseline_line_text": "　　古魔塔珈一步踏出，带着阴森的微笑张口蓦然一吸，立刻就有无尽魔气疯狂的散出，这些魔气竟然化作了一条条黑龙，咆哮中冲向众人，尘道三子中的老二，立刻就被一条魔龙缠绕，挣扎中眼楼绝望被古魔吞噬。",
+      "critical_line_text": "　　古魔塔珈一步踏出，带着阴森的微笑张口蓦然一吸，立刻就有无尽魔气疯狂的散出，这些魔气竟然化作了一条条黑龙，咆哮中冲向众人，尘道三子中的老二，立刻就被一条魔龙缠绕，挣扎中眼楼绝望被古魔吞噬。",
+      "critical_line_sha256": "8CD4D5E30B9EED02D8BA4FF0DE095A3F3058A319B5E3914DB4D6DF8A57269E12",
+      "current_patch_ids": []
+    },
+    {
+      "paragraph_id": "SU-001056-P0038",
+      "scope_id": "SU-001056",
+      "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "baseline_line": 66179,
+      "baseline_line_sha256": "BAB00270EDF7D74CE05DDB7EBA1FFABE95BC100DB060890209B7A20A3E11DC7F",
+      "baseline_line_text": "　　不仅是她二人，尘道三子中存余的二人，沉了一尘子外，第三子肉身立刻崩溃，元神被一尘子救下，急速逃遁。",
+      "critical_line_text": "　　不仅是她二人，尘道三子中存余的二人，沉了一尘子外，第三子肉身立刻崩溃，元神被一尘子救下，急速逃遁。",
+      "critical_line_sha256": "BAB00270EDF7D74CE05DDB7EBA1FFABE95BC100DB060890209B7A20A3E11DC7F",
+      "current_patch_ids": []
+    },
+    {
+      "paragraph_id": "SU-001086-P0002",
+      "scope_id": "SU-001086",
+      "baseline_sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "baseline_line": 67942,
+      "baseline_line_sha256": "677AA19E08C2CB81358C4E47C6BFF10F0D458EB57254960E5898A54BF888DF7F",
+      "baseline_line_text": "　　“死了……老三死了，老二的元神，最终也消散了……”尘道子苦涩的一口把壶中酒喝尽，仍在一旁。",
+      "critical_line_text": "　　“死了……老三死了，老二的元神，最终也消散了……”尘道子苦涩的一口把壶中酒喝尽，仍在一旁。",
+      "critical_line_sha256": "677AA19E08C2CB81358C4E47C6BFF10F0D458EB57254960E5898A54BF888DF7F",
+      "current_patch_ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "paragraph_id": "SU-000208-P0023",
+      "source_line": 12294,
+      "zh_critical": "　　这几个长老，均都是云天内宗的炼丹大师，其中一个，赫然就是三个五品大师之一的欧阳子。",
+      "critical_sha256": "D8B79D9CE29384BE0B2C72155BBCFF44CC079B28A7E7B13DA4C510381F1D5C31"
+    },
+    {
+      "paragraph_id": "SU-000208-P0024",
+      "source_line": 12295,
+      "zh_critical": "　　这欧阳子原本是云天内宗上一任掌门之首徒，理应执掌内宗，但其却心甘情愿的放弃权势，专心一意的投入到炼丹之中。",
+      "critical_sha256": "CA5D74EDC5319083181F1B8D2EAA1D0A0D1E9B2F0F81A9EB5C186CC5D8A4DA65"
+    },
+    {
+      "paragraph_id": "SU-000208-P0030",
+      "source_line": 12301,
+      "zh_critical": "　　欧阳子的身为五品炼丹师，其修为更是达到了元婴初期，实际上若非他一心炼丹，其修为定然会达到后期，成为始祖之一。",
+      "critical_sha256": "D2A42B76874240D0550DE1AAB68A5ECE05D6932BDFD9BF7980ED229A89552BFE"
+    },
+    {
+      "paragraph_id": "SU-000323-P0018",
+      "source_line": 20298,
+      "zh_critical": "　　“六品灵丹，我欧阳子，炼出来了！”欧阳子说完，眼神一暗，倒了下来。",
+      "critical_sha256": "7ECE5C2A53C663FA7728AA231398B565558B2497F55C23A40F9C7E993D5B1781"
+    },
+    {
+      "paragraph_id": "SU-000323-P0019",
+      "source_line": 20299,
+      "zh_critical": "　　他并非死亡，而是心神憔悴。",
+      "critical_sha256": "D32F27A6FA2ED4A9046EA3EC6F5C9849A2B0357CBEB3B62B2269B5674A450754"
+    },
+    {
+      "paragraph_id": "SU-000323-P0029",
+      "source_line": 20309,
+      "zh_critical": "　　“带着欧阳子，去云天宗等我！”王林的声音，徐徐传来。",
+      "critical_sha256": "CD8DD0641566548795EBBAA47D0EC0449826772EAE1F73AB965235236718693B"
+    },
+    {
+      "paragraph_id": "SU-000949-P0028",
+      "source_line": 59860,
+      "zh_critical": "　　但，就在王林神识略过禁制在这城池内一晃，准备归来时，立刻便有三道隐藏极深的神识蓦然爆发，仿若化作了三条巨龙，横冲而起，直奔王林神识卷去。",
+      "critical_sha256": "D32722AFB27034213A8E6D17104EC57319A49E13174302779D12BEBB72B30A5E"
+    },
+    {
+      "paragraph_id": "SU-000949-P0029",
+      "source_line": 59861,
+      "zh_critical": "　　“何方道友来我鬼眼城，老夫尘道三子之一，一尘子！”一个沧桑的声音融入神念内，在邻近王林神识的刹那，阴森的传出。",
+      "critical_sha256": "8F338B53FD8254AC46ED18BB362C04184786576C430F8A1D6337D3314DA6D191"
+    },
+    {
+      "paragraph_id": "SU-000949-P0031",
+      "source_line": 59863,
+      "zh_critical": "　　这三道神识其中两道是窥涅初期，那欧阳子更是达到了窥涅中期，如此一来，联合之下围困王林神识，使得王林一时之间，无法脱困。",
+      "critical_sha256": "D84A7F5CACA894782B3A98A610D382E8CEF44F0A74CCCA7D7BB9752C85CDCB20"
+    },
+    {
+      "paragraph_id": "SU-000949-P0032",
+      "source_line": 59864,
+      "zh_critical": "　　王林神通全在肉身，神识上的修为尚未达到窥涅中期。以神识来说，显然不敌这三人。",
+      "critical_sha256": "6D309A5E95AB43D4ADF9A3997D48D31219DC07682008C6073EC6A47BC96E2B9A"
+    },
+    {
+      "paragraph_id": "SU-000949-P0034",
+      "source_line": 59866,
+      "zh_critical": "　　“你神识鲁莽，被我等困住，还要让我们海涵，哪有这个道理，今日我三人也不难为你，你亲自过来认错，立刻离去，若再踏入鬼眼城，休怪我三人不客气！”一尘子旁边，立刻便有一个阴沉的神念蛮横的传出。",
+      "critical_sha256": "F5FB4597E5C983A8276F1D8F9C3BADB2CB4F6CE9E109E83416F7F5A85805A475"
+    },
+    {
+      "paragraph_id": "SU-000949-P0037",
+      "source_line": 59869,
+      "zh_critical": "　　“道友莫要介意，我三人负责鬼眼城安全，自然要谨慎一些，道友若是不同意，这延伸出的神识，就别怪我等将其废掉了。”一尘子神念传出，他内心暗叹，此事如此做，的确是有些过分了，毕竟那来者也并未出格，只是寻常性的神识扫过而已。",
+      "critical_sha256": "400776EE2915700828E5B82C452441CBE4C4CC085CCB3A309DA91DF11397A8BD"
+    },
+    {
+      "paragraph_id": "SU-000949-P0039",
+      "source_line": 59871,
+      "zh_critical": "　　基本上这天运星上所有的窥涅老怪都知晓，此次鬼眼城开启，自己师兄弟三人受邀负责安全，一般来说，都不会神识查看，这算是对他三人的一种尊敬。",
+      "critical_sha256": "861D186CAB1D189EECADEA17575A904340BCC7B1085E0B6E8A8AF88478FF1BF9"
+    },
+    {
+      "paragraph_id": "SU-000950-P0005",
+      "source_line": 59890,
+      "zh_critical": "　　王林身在虚空，神识回到体内，冷冷的扫了一眼那最后一道神识，这神识的主人，正是那一尘子。",
+      "critical_sha256": "C0AA463DC25D7DF2BE23345E820E67CB7E9FC81CB99838837FB0F6D0C027FCF7"
+    },
+    {
+      "paragraph_id": "SU-000950-P0008",
+      "source_line": 59893,
+      "zh_critical": "　　那华丽建筑中东首第一间房中，一个满头苍发的白袍老者，原本正站在桌旁，手中一支画笔，正龙飞凤舞在桌面宣纸上勾勒。",
+      "critical_sha256": "1778BA65A1984EE08284270471981EDE94C022585697645096B281C1E44583A3"
+    },
+    {
+      "paragraph_id": "SU-000950-P0013",
+      "source_line": 59898,
+      "zh_critical": "　　三道长虹从下方城池内一闪，直接瞬移出现在了王林前方，化作三人，正是那尘道三子！",
+      "critical_sha256": "76ABB4A68B20FEC5FA63B5F2FF9260DAAFD00B6EA2AE37C30CB7BA9BDA1A547C"
+    },
+    {
+      "paragraph_id": "SU-000950-P0014",
+      "source_line": 59899,
+      "zh_critical": "　　那满头苍发的白袍老者，正是一尘子，在他的身后，则是青袍老者与那紫袍中年男子，三人此刻均都是面容苦涩，他们怎么也没想到，明明神识只是窥涅初期，但转眼间此人本体前来，竟然轻而易举的便把三人神识击溃。",
+      "critical_sha256": "C42414FBAD76312A57F533B1D24E65925B885284A503D13A1921CE67B88D37FB"
+    },
+    {
+      "paragraph_id": "SU-000950-P0017",
+      "source_line": 59902,
+      "zh_critical": "　　能做到这点，绝非窥涅修士，即便是窥涅大圆满也无法做到，毕竟他们是三人！之前的一幕，只有一个解释，这眼前之人，修为达到了净涅！",
+      "critical_sha256": "E3ED6B93A27FDB2F93391CE85180A19192FAAD8FBBBAF3C0FB398F50387774D4"
+    },
+    {
+      "paragraph_id": "SU-000950-P0038",
+      "source_line": 59923,
+      "zh_critical": "　　一尘子在旁含笑点头，那青袍老者笑道：“老三说的没错，今天与王兄相识倒也颇为传奇，须浮一大白！”",
+      "critical_sha256": "3B2EDF2D53AFD05D1E56D79CA0BFA8BCA074C0D62342969F1F8A76C98B764B7D"
+    },
+    {
+      "paragraph_id": "SU-000951-P0039",
+      "source_line": 59980,
+      "zh_critical": "　　“老夫糊涂，还未介绍我这两个师弟，这位是老夫二师弟柳月龙，道号一龙子。”一尘子一指那青袍老者，笑道。",
+      "critical_sha256": "E46A1E900B87341F375E705DBA270A221552D656A683C337279052DE7C12E41A"
+    },
+    {
+      "paragraph_id": "SU-000951-P0041",
+      "source_line": 59982,
+      "zh_critical": "　　“这是我三师弟，阵星寒，道号一星子。”",
+      "critical_sha256": "84D85FCB24071974321C80CAD4ECF51ACA1EE1796F200D41C7267FF8038AE642"
+    },
+    {
+      "paragraph_id": "SU-000951-P0042",
+      "source_line": 59983,
+      "zh_critical": "　　那紫袍中年男子修为最低，虽说也是窥涅中期，但却显然不如一龙子，此刻站起身子，抱拳恭敬道：“王兄同样唤我本名就好。”",
+      "critical_sha256": "49DDCB3DE933A2B3FE7FDB251F7846E3C124C647D33AD2B8A289CBDD4DDFBE73"
+    },
+    {
+      "paragraph_id": "SU-000967-P0020",
+      "source_line": 60914,
+      "zh_critical": "　　尘道三子中的老二，一龙子，他微微一笑，看向王林说道：“王兄，这是柳某弟子赵雪。”说完，他又向那紫衣女子说道：“赵雪，还不来参见这位王前辈。”",
+      "critical_sha256": "24CC3FED51579EB6A9A7B3BE5A88C21F3E8A1136EBD8ADC8DFF6A7A4B77D118B"
+    },
+    {
+      "paragraph_id": "SU-000982-P0025",
+      "source_line": 61786,
+      "zh_critical": "　　“这尘道三子每一个修为都是窥涅，三人一向焦不离孟，往往一同出手，即便是窥涅后期修士，也十分头疼。”",
+      "critical_sha256": "0AE69D73A2E426E8F32CC44667E8339FAFB0F614B10F43D69DF564DDDF270042"
+    },
+    {
+      "paragraph_id": "SU-001055-P0029",
+      "source_line": 66117,
+      "zh_critical": "　　地面的震动越加剧烈，仿若将要开始这仙帝洞府全部的崩溃一般，此刻更有原本进入到第二层的众人飞出，大头，尘道三子以及雷吉赫然在内，还有那村姑美妇的两个弟子，甚至浮沉子也在其中。",
+      "critical_sha256": "C5204F9BDFD96CECCA9BC4F26C74B07B53DEC8EC08A7DFE283475EEB36E958F3"
+    },
+    {
+      "paragraph_id": "SU-001056-P0029",
+      "source_line": 66170,
+      "zh_critical": "　　古魔塔珈一步踏出，带着阴森的微笑张口蓦然一吸，立刻就有无尽魔气疯狂的散出，这些魔气竟然化作了一条条黑龙，咆哮中冲向众人，尘道三子中的老二，立刻就被一条魔龙缠绕，挣扎中眼楼绝望被古魔吞噬。",
+      "critical_sha256": "8CD4D5E30B9EED02D8BA4FF0DE095A3F3058A319B5E3914DB4D6DF8A57269E12"
+    },
+    {
+      "paragraph_id": "SU-001056-P0030",
+      "source_line": 66171,
+      "zh_critical": "　　王林有心去救，但却还是晚了一步。",
+      "critical_sha256": "BB86C494EB78D06785C06F4DECD23107BD1A5B61D50F3913115BED2E4C3BFE11"
+    },
+    {
+      "paragraph_id": "SU-001056-P0038",
+      "source_line": 66179,
+      "zh_critical": "　　不仅是她二人，尘道三子中存余的二人，沉了一尘子外，第三子肉身立刻崩溃，元神被一尘子救下，急速逃遁。",
+      "critical_sha256": "BAB00270EDF7D74CE05DDB7EBA1FFABE95BC100DB060890209B7A20A3E11DC7F"
+    },
+    {
+      "paragraph_id": "SU-001056-P0041",
+      "source_line": 66182,
+      "zh_critical": "　　古魔的神通，原本可以使得这些人全部形神俱灭，这一切之所以如此，与王巍和胡娟有莫大的关联，这二人在古魔塔珈出手的刹那，立刻与之阻挡对抗，承受了绝大部分神通。",
+      "critical_sha256": "FA1CA55EA4BE51F203AF962D0EEC4565550F6D0634E7A5DF05C0E72792DB926A"
+    },
+    {
+      "paragraph_id": "SU-001064-P0056",
+      "source_line": 66616,
+      "zh_critical": "　　浮风子喷出鲜血，惨笑中身子后退，与同样重伤的尘道子二人临近。",
+      "critical_sha256": "998282DD1FFF528BF5D4F0040983C5501466D279756D9B2F81E54A6F116CDABB"
+    },
+    {
+      "paragraph_id": "SU-001074-P0043",
+      "source_line": 67245,
+      "zh_critical": "　　在炼魂宗所在的修真星上，一处朱雀圣宗的城池内，一个神色沧桑的老者，坐在城墙头，手里拿着酒壶，一口一口的喝下，他面色透出苦涩，三年来，他始终都是这样。",
+      "critical_sha256": "14985B94B74B8791E3834DC8A95765548BED35E6CBD21D2796D2F892624CA39A"
+    },
+    {
+      "paragraph_id": "SU-001074-P0045",
+      "source_line": 67247,
+      "zh_critical": "　　“老二，老三，是大哥对不起你们……”老者眼中流下两行泪水，一口把酒壶喝干。",
+      "critical_sha256": "F4AF19CEF9805E3087AD24239EE66507057349980E100F24DB8152D91FA3F9F7"
+    },
+    {
+      "paragraph_id": "SU-001074-P0047",
+      "source_line": 67249,
+      "zh_critical": "　　在他身后，站着一个相貌极其秀美的少女，这少女咬着下唇，她当年被朱雀圣宗接来此地时，尘道子就是眼前这个样子，内心一酸，少女默默的转身离去。",
+      "critical_sha256": "6A66EA9004367BD325C77500469A9E9787832321CE58BC1525EE83F21FD136D2"
+    },
+    {
+      "paragraph_id": "SU-001085-P0041",
+      "source_line": 67924,
+      "zh_critical": "　　“灵儿，带我去见你祖爷爷。”王林向十三略一点头，柔声对那女子说道。",
+      "critical_sha256": "5C109883B06CEB50D47FA42B44BAE97EF498592B2111044741938BBCDF2A5A0A"
+    },
+    {
+      "paragraph_id": "SU-001085-P0047",
+      "source_line": 67930,
+      "zh_critical": "　　“老二，老三，大哥对不起你们，对不起……”老者狠狠地灌了一口酒，任由酒水从嘴角流下，与目中的眼泪融为一体。",
+      "critical_sha256": "B3B993621E99A74795CD5E12175CB784C6A58034E9BCB86EFD341249D0B64902"
+    },
+    {
+      "paragraph_id": "SU-001086-P0002",
+      "source_line": 67942,
+      "zh_critical": "　　“死了……老三死了，老二的元神，最终也消散了……”尘道子苦涩的一口把壶中酒喝尽，仍在一旁。",
+      "critical_sha256": "677AA19E08C2CB81358C4E47C6BFF10F0D458EB57254960E5898A54BF888DF7F"
+    },
+    {
+      "paragraph_id": "SU-001086-P0003",
+      "source_line": 67943,
+      "zh_critical": "　　“尘道三子，尘道三子啊，如今，只剩下了我一人……”",
+      "critical_sha256": "4D3F29B14DD4014149B3FEC2D34E1D801C02B47947D3AAD63DF34488CC76339A"
+    },
+    {
+      "paragraph_id": "SU-001086-P0007",
+      "source_line": 67947,
+      "zh_critical": "　　“修道者，逆天而行，既然踏上了这条不归路，就不免会道消身陨，这一点，我明白……当年你邀请我三人去妖灵之地，并未强迫，是我三人自愿，这一点，老夫也明白……”尘道子一脸苦涩，看了看身边七零八落的酒壶，拿起几个晃了晃，已然全部空空。",
+      "critical_sha256": "99576E12C1248EA281157FD1E92E5C4951936AFA4E5BC183A6C230041A404EE5"
+    },
+    {
+      "paragraph_id": "SU-001086-P0008",
+      "source_line": 67948,
+      "zh_critical": "　　王林沉默中把手中酒壶递给尘道子，尘道子接过喝了一大口，双眼流下泪水，喃喃道：“老夫恨的是自己修为不够，恨的是无法使得二弟三弟复活，恨的是无法复仇！！愧对他们二人亡魂！！”",
+      "critical_sha256": "4C26763BF0F33920C752D13D2FCEC2F681E36E43C962E11ABEB4178D5E0554BE"
+    },
+    {
+      "paragraph_id": "SU-001086-P0010",
+      "source_line": 67950,
+      "zh_critical": "　　王林拿起一个酒壶，一口喝下一壶，眼中露出果断，沉声道：“尘道子，此事王某有责任，若当年没有让你三人同去，也就不会有这等凄悲之事发生，杀你师弟者为古魔塔珈，王某承诺，用不了多久，让你有亲手杀古魔塔珈的机会，为你师弟复仇！”",
+      "critical_sha256": "5F3535470D6CF23DCD105CDFED4A144FD55295B7A42E8187A3EA2B312E8060C9"
+    }
+  ],
+  "preserved_preexisting_decisions": [
+    {
+      "path": "data/editorial/typo-candidates.tsv",
+      "record": {
+        "candidate_id": "TYPO-CAND-0010",
+        "pattern": "微不可查",
+        "baseline_count": "129",
+        "status": "preserve",
+        "sample_lines": "14044;14539;14626",
+        "reason": "可按字面表示细微得无法查知；不能仅因“微不可察”也存在而统一。",
+        "next_action": "保留；若未来制定异形词政策，须整体验证语境。"
+      },
+      "record_sha256": "5ECF333EC4FF170934A5D285255608A1B2EDFAB63144F174DE3A664D10686C8E"
+    },
+    {
+      "path": "data/editorial/patches.json",
+      "pointer": "/patches/178",
+      "record": {
+        "patch_id": "PATCH-GLOBAL-0186",
+        "issue_id": "ISSUE-TYPO-0006",
+        "status": "approved",
+        "kind": "replace_global",
+        "expected": "被被",
+        "replacement": "被",
+        "expected_occurrences": 5,
+        "reason": "Remove the accidental duplicated character in all five reviewed contexts."
+      },
+      "record_sha256": "B7E9FC07547C571B22C49EDFA8DBC8361E2B3BDC091669F319310851A37F4B79",
+      "local_current_application": {
+        "paragraph_id": "SU-001056-P0031",
+        "source_unit_id": "SU-001056",
+        "ordinal": 31,
+        "source_line": 66172,
+        "zh_diplomatic": "　　还有那村姑美妇的一个女弟子，同样被黑龙卷起身子，就连那千琴也是面色苍白，眼看就被被黑龙横扫，此刻那粉衣女子一闪而出，全身雪花旋转，一把拉住千琴直奔打开的壁垒而去，黑龙落在其身，立刻就与那雪花碰撞，粉衣女子一口鲜血喷出，身体外的雪花法宝，在为其阻挡了多次攻击后，在这一刻，再也无法继续承受，砰的一声碎裂。",
+        "zh_critical": "　　还有那村姑美妇的一个女弟子，同样被黑龙卷起身子，就连那千琴也是面色苍白，眼看就被黑龙横扫，此刻那粉衣女子一闪而出，全身雪花旋转，一把拉住千琴直奔打开的壁垒而去，黑龙落在其身，立刻就与那雪花碰撞，粉衣女子一口鲜血喷出，身体外的雪花法宝，在为其阻挡了多次攻击后，在这一刻，再也无法继续承受，砰的一声碎裂。",
+        "diplomatic_sha256": "F4EA56599F6217B7A27DCCFDCE35E8D0B2825CDE07F538E559FBAD48B43C1413",
+        "critical_sha256": "6EE371A5DCB2E5B9387F7E0AD89D361DAAA3DE5F56D811D4E1002EEADE2DECC5",
+        "patch_ids": [
+          "PATCH-GLOBAL-0186"
+        ]
+      }
+    }
+  ],
+  "duplicate_check": {
+    "files": [
+      "data/editorial/issues.tsv",
+      "data/editorial/issue-scopes.tsv",
+      "data/editorial/typo-candidates.tsv",
+      "data/editorial/patches.json"
+    ],
+    "terms": [
+      "欧阳子",
+      "一尘子",
+      "尘道",
+      "GM-SQ-949-NAME",
+      "GM-SQ-THREE-REALMS",
+      "GM-SQ-BROTHERS",
+      "SU-000949-P0031",
+      "SU-000951-P0042",
+      "SU-001056-P0029",
+      "SU-001056-P0038",
+      "SU-001086-P0002",
+      "59863",
+      "59983",
+      "66170",
+      "66179",
+      "67942"
+    ],
+    "literal_counts": {
+      "data/editorial/issues.tsv": {
+        "59863": 0,
+        "59983": 0,
+        "66170": 0,
+        "66179": 0,
+        "67942": 0,
+        "欧阳子": 0,
+        "一尘子": 0,
+        "尘道": 0,
+        "GM-SQ-949-NAME": 0,
+        "GM-SQ-THREE-REALMS": 0,
+        "GM-SQ-BROTHERS": 0,
+        "SU-000949-P0031": 0,
+        "SU-000951-P0042": 0,
+        "SU-001056-P0029": 0,
+        "SU-001056-P0038": 0,
+        "SU-001086-P0002": 0
+      },
+      "data/editorial/issue-scopes.tsv": {
+        "59863": 0,
+        "59983": 0,
+        "66170": 0,
+        "66179": 0,
+        "67942": 0,
+        "欧阳子": 0,
+        "一尘子": 0,
+        "尘道": 0,
+        "GM-SQ-949-NAME": 0,
+        "GM-SQ-THREE-REALMS": 0,
+        "GM-SQ-BROTHERS": 0,
+        "SU-000949-P0031": 0,
+        "SU-000951-P0042": 0,
+        "SU-001056-P0029": 0,
+        "SU-001056-P0038": 0,
+        "SU-001086-P0002": 0
+      },
+      "data/editorial/typo-candidates.tsv": {
+        "59863": 0,
+        "59983": 0,
+        "66170": 0,
+        "66179": 0,
+        "67942": 0,
+        "欧阳子": 0,
+        "一尘子": 0,
+        "尘道": 0,
+        "GM-SQ-949-NAME": 0,
+        "GM-SQ-THREE-REALMS": 0,
+        "GM-SQ-BROTHERS": 0,
+        "SU-000949-P0031": 0,
+        "SU-000951-P0042": 0,
+        "SU-001056-P0029": 0,
+        "SU-001056-P0038": 0,
+        "SU-001086-P0002": 0
+      },
+      "data/editorial/patches.json": {
+        "59863": 0,
+        "59983": 0,
+        "66170": 0,
+        "66179": 0,
+        "67942": 0,
+        "欧阳子": 0,
+        "一尘子": 0,
+        "尘道": 0,
+        "GM-SQ-949-NAME": 0,
+        "GM-SQ-THREE-REALMS": 0,
+        "GM-SQ-BROTHERS": 0,
+        "SU-000949-P0031": 0,
+        "SU-000951-P0042": 0,
+        "SU-001056-P0029": 0,
+        "SU-001056-P0038": 0,
+        "SU-001086-P0002": 0
+      }
+    },
+    "limit": "Bounded literal and exact-anchor check, not a manual reread of the entire issue history."
+  }
+}

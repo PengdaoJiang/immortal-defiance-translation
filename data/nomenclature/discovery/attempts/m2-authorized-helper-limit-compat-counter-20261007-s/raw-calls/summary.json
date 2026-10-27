@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-07T03:23:17.629798+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-07T03:16:32.717030+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m2-authorized-helper-limit-compat-counter-20261007.txt",
+      "prompt_sha256": "cb83eb1c1035ea292f8694c98d91583ea271bcdbc69b3aa922167071f6ec8c5b",
+      "task_id": "01a1145c-ddc9-76d1-b946-6e9f1035b52f",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\5ea220ae823df3d7\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\m2-authorized-helper-limit-compat-counter-20261007-s\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\m2-authorized-helper-limit-compat-counter-20261007-s\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 1136977,
+          "cached_input_tokens": 1041792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 16197,
+          "reasoning_output_tokens": 2672
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 38164,
+      "exit_code": 0,
+      "result_sha256": "b6ae21493dd86c4c052473918b5da77cbfeb6bb2f8e0e1bb00f6782b809aa4ac",
+      "finished_at": "2026-10-07T03:23:17.624455+00:00",
+      "elapsed_seconds": 404.908
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

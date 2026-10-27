@@ -1,0 +1,99 @@
+{
+  "batch_id": "B063",
+  "task_id": "01a1002d-2d35-7c32-bbe9-cf1ae0fbf615",
+  "task_identity_source": {
+    "path": "./build/translation-preparation/tp3-cli-b063-20261003/job-01/stdout.jsonl",
+    "event": "首个 thread.started 事件的 thread_id",
+    "inherited_environment_or_owner_id_used": false
+  },
+  "requested_model": "gpt-6-luna",
+  "requested_alias": "Luna",
+  "requested_effort": "max",
+  "model_verification": "只记录用户请求；未独立核验服务端实际模型或推理档位。",
+  "started_at": null,
+  "started_at_limitation": "首个 thread.started 事件不含时间戳；不以继承环境ID或后续观察时间伪作开始时间。",
+  "started_at_observation": "2026-10-03T05:13:19Z",
+  "completed_at": "2026-10-03T05:46:21Z",
+  "scope": {
+    "ordinals": [1985, 2016],
+    "sources": 32,
+    "paragraphs": 1870,
+    "body_characters": 101958,
+    "first_anchor": "SU-001985-P0001",
+    "last_anchor": "SU-002016-P0059",
+    "scope_path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "source_snapshot_path": "[historical staging]/data/source/zh-critical.snapshot.txt",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+  },
+  "inputs": [
+    {"name":"AGENTS.md","path":"./AGENTS.md","sha256":"A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"},
+    {"name":"tp3-reading-instructions-v3.md","path":"./docs/research/translation-preparation/tp3-reading-instructions-v3.md","sha256":"1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"},
+    {"name":"criteria-v3.md","path":"./docs/research/translation-preparation/criteria-v3.md","sha256":"631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"},
+    {"name":"v3-normal-resource-entrypoints.md","path":"./docs/research/translation-preparation/v3-normal-resource-entrypoints.md","sha256":"BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"},
+    {"name":"execution-adjustment-20261003.md","path":"./docs/research/translation-preparation/execution-adjustment-20261003.md","sha256":"C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"},
+    {"name":"source_read.py","path":"./scripts/research/translation-preparation/source_read.py","sha256":"FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"}
+  ],
+  "reader": {
+    "command": "& '[historical staging]/nlp-py313/Scripts/python.exe' -B -X utf8 './scripts/research/translation-preparation/source_read.py' --window <start> <end>",
+    "full_initial_read": true,
+    "windows": [
+      [1985,1986,107,6361,"SU-001985-P0001","SU-001986-P0054"],
+      [1987,1988,121,6308,"SU-001987-P0001","SU-001988-P0068"],
+      [1989,1990,121,6265,"SU-001989-P0001","SU-001990-P0063"],
+      [1991,1992,114,6371,"SU-001991-P0001","SU-001992-P0052"],
+      [1993,1994,114,6236,"SU-001993-P0001","SU-001994-P0064"],
+      [1995,1996,118,6492,"SU-001995-P0001","SU-001996-P0063"],
+      [1997,1998,115,6342,"SU-001997-P0001","SU-001998-P0059"],
+      [1999,2000,128,6324,"SU-001999-P0001","SU-002000-P0068"],
+      [2001,2002,122,6389,"SU-002001-P0001","SU-002002-P0057"],
+      [2003,2004,123,6353,"SU-002003-P0001","SU-002004-P0066"],
+      [2005,2006,112,6335,"SU-002005-P0001","SU-002006-P0057"],
+      [2007,2008,113,6381,"SU-002007-P0001","SU-002008-P0055"],
+      [2009,2010,115,6462,"SU-002009-P0001","SU-002010-P0063"],
+      [2011,2012,121,6508,"SU-002011-P0001","SU-002012-P0063"],
+      [2013,2014,113,6397,"SU-002013-P0001","SU-002014-P0063"],
+      [2015,2016,113,6434,"SU-002015-P0001","SU-002016-P0059"]
+    ],
+    "display_gaps": [],
+    "truncations": [],
+    "failed_call_recovery": "SU-001993—SU-001994 的一次调用因工作目录拼写错误未启动、无正文输出；修正后全窗完整显示并实读，无遗留缺口。",
+    "count_note": "中途口述窗口合计有转录错位，已按完整窗口元数据更正；最终符合固定分母。该附属统计更正不影响覆盖或结论，不作历史统计追平。"
+  },
+  "extra_checks": {
+    "count": 28,
+    "reference": 24,
+    "over_reference": 4,
+    "composition": "6 queries、2 extra full windows、20 paragraph checks；均记录实际显示范围，不以命中替代整章阅读。",
+    "queries": [
+      {"query":"铃铛","trigger":"区分铁链悬铃与夜宴所闻铃声的声源","hits":111,"complete":true,"displayed":"全部命中摘录；首 SU-000200-P0017，末 SU-002013-P0002","key_anchors":["SU-002002-P0041","SU-002002-P0050","SU-002002-P0056","SU-002003-P0005","SU-002003-P0013","SU-002003-P0016","SU-002012-P0062","SU-002013-P0002"],"full_paragraph_checks":["SU-002002-P0041","SU-002003-P0016","SU-002012-P0062","SU-002013-P0002"]},
+      {"query":"宋致","trigger":"检查宋致/婉儿/李慕婉认知及分魂后称谓连续性","hits":77,"complete":true,"displayed":"全部命中摘录；首 SU-001996-P0061，末 SU-002075-P0059","key_anchors":["SU-002032-P0036","SU-002032-P0056","SU-002075-P0058","SU-002075-P0059"],"note":"命中为摘录；未据此声称逐段完整阅读。"},
+      {"query":"神妖魔","trigger":"检查三古俱九星是否有明确合称","hits":2,"complete":true,"matched":["SU-001448-P0053","SU-001758-P0026"],"note":"SU-001448 另作完整窗口阅读；SU-001758 仅查阅命中摘录。"},
+      {"query":"九曲三相","trigger":"追踪后续声曲/相的复现及完成次序","hits":16,"complete":true,"matched":["SU-001528-P0036","SU-001701-P0032","SU-001767-P0046","SU-001768-P0040","SU-002006-P0027","SU-002006-P0028","SU-002006-P0055","SU-002007-P0001","SU-002007-P0028","SU-002007-P0032","SU-002007-P0038","SU-002046-P0003","SU-002056-P0047","SU-002056-P0049","SU-002057-P0003","SU-002057-P0014"],"note":"完整显示命中摘录；另完整阅读 SU-002056—SU-002057。"},
+      {"query":"镇压七十二洲之灵","trigger":"核对仙祖头颅镇压叙述和条件","hits":4,"complete":true,"matched":["SU-001990-P0010","SU-001990-P0014","SU-001990-P0036","SU-001991-P0015"],"note":"命中摘录；候选锚点另完整显示。"},
+      {"query":"道古称号","trigger":"查找道古称号精确用语","hits":0,"complete":true,"matched":[],"follow_up":"零命中不视为缺席证据；另完整显示 SU-002000-P0036。"}
+    ],
+    "extra_full_windows": [
+      {"trigger":"核查道古烨寞解释与三古称谓的区别及推想语气","ordinals":[1448,1448],"paragraphs":59,"characters":3217,"first":"SU-001448-P0001","last":"SU-001448-P0059","fully_displayed_and_read":true},
+      {"trigger":"核查九曲三相后续复现中曲/相缺项和补足顺序","ordinals":[2056,2057],"paragraphs":131,"characters":6384,"first":"SU-002056-P0001","last":"SU-002057-P0066","fully_displayed_and_read":true}
+    ],
+    "extra_paragraph_checks": {
+      "trigger":"冻结前将候选事实、名称、同件物、关键动作、声源及推测/传闻语气逐句对回原文",
+      "full_paragraph_text_displayed":true,
+      "anchors":["SU-001986-P0033","SU-001990-P0018","SU-001990-P0036","SU-001995-P0011","SU-001996-P0035","SU-002000-P0036","SU-002011-P0023","SU-002002-P0041","SU-002003-P0016","SU-002012-P0062","SU-002013-P0002","SU-002004-P0035","SU-002010-P0050","SU-002010-P0051","SU-002013-P0024","SU-002014-P0053","SU-002014-P0056","SU-002007-P0054","SU-002056-P0047","SU-002056-P0065"]
+    }
+  },
+  "candidate_count": 5,
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b063-20261003/job-01/production.md",
+    "sha256": "9BFF20ED63CBE66480975B1C57B003659F11B0678C310116BC26EA9752747130",
+    "candidate_ids": ["B063-C01","B063-C02","B063-C03","B063-C04","B063-C05"],
+    "status": "候选初选；非独立核查、非正式接受"
+  },
+  "unresolved": [
+    "仙祖诅术在何种裂损程度下必然触发。",
+    "三古俱九星是否有固定合称。",
+    "珠帘声与心绪变化是否为因果而非同时发生。",
+    "计都转述的舅舅卜辞后来是否应验；本次未追查。"
+  ]
+}

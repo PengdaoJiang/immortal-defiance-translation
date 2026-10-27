@@ -1,0 +1,65 @@
+{
+  "owner_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-03T03:19:14.811200+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+      "started_at": "2026-10-03T02:31:42.462600+00:00",
+      "prompt_path": ".\\data\\research\\translation-preparation\\cli-tp3-b048-20261003.txt",
+      "prompt_sha256": "d5ad63f58557146b0b350623447f9c47934ad99156675981060caf27d91b07be",
+      "task_id": "01a0ff9a-6103-79c2-af3d-5fc052c87434",
+      "requested_model": "gpt-6-luna",
+      "requested_effort": "max",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "source_scope_sha256": "f1fc1e7bc0ff9ee30997e50b36ce7b2897eed688b699964fd665f3dace1ae037",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\be3fd7e5c1969ff6\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-luna",
+        "-c",
+        "model_reasoning_effort=\"max\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "--cd",
+        ".\\build\\translation-preparation\\tp3-cli-b048-20261003\\job-01",
+        "--output-last-message",
+        ".\\build\\translation-preparation\\tp3-cli-b048-20261003\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 11057636,
+          "cached_input_tokens": 10675968,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 107489,
+          "reasoning_output_tokens": 76612
+        }
+      ],
+      "literary_status": "unaccepted experimental output",
+      "pid": 45020,
+      "exit_code": 0,
+      "result_sha256": "09e2972a8736e4be1ce92076ab5922b15dbe6b3e5e3c3189d28c6e32d8bbd860",
+      "finished_at": "2026-10-03T03:19:14.809804+00:00",
+      "elapsed_seconds": 2852.362
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

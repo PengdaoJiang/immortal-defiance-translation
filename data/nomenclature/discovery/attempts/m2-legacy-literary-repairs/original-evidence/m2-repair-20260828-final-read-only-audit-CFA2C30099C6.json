@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "M2 final read-only differential audit",
+  "status": "PASS",
+  "audit_date": "2026-08-28",
+  "authority_boundary": "This staging audit records read-only verification only. It is not a producer, counter-review, adjudication, PROJECT, receipt, or formal-table authority.",
+  "locked_inputs": {
+    "literary_projection_pollution_audit_path": "build/staging/m2-repair-20260828-literary-projection-pollution-audit.json",
+    "literary_projection_pollution_audit_sha256": "0703BCFD3DA9EDE1C9338E6B58B79936CECBA3D146F65BBDE4A96EAAFF52B351",
+    "prior_producer_aggregate_sha256": "628B17FF9FA585963AB6FC35F2C8ED8EC663DE8D67945A2B8FCC5181E577BD78",
+    "final_producer_aggregate_sha256": "9506726437B6114096CA6FE10CA4AD4DD54F66930AAD6DDD5D2960F694736355",
+    "candidate_coverage_sha256": "9FCDF47AE08A742EF1B4D54AA96268B2EA2DF7CDEEE1851041F76422F087AB26"
+  },
+  "producer_aggregate_contract": {
+    "file_selection": "Durable data/nomenclature/batches files whose names match ^M2-.*\\.m2-repair-20260828\\.producer\\.json$.",
+    "ordering": "Ordinal/ASCII order by file name.",
+    "line_format": "file name, one TAB, uppercase SHA256 of raw file bytes",
+    "join_format": "UTF-8 lines joined by a single LF with no trailing LF",
+    "final_recomputed_sha256": "9506726437B6114096CA6FE10CA4AD4DD54F66930AAD6DDD5D2960F694736355"
+  },
+  "producer_topology": {
+    "total": 184,
+    "n0": 96,
+    "n1": 88,
+    "candidate_and_durable_name_sets_identical": true,
+    "candidate_and_durable_raw_byte_differences": 0,
+    "all_n0_input_subject_and_member_hashes_recomputed": true,
+    "all_n1_input_subject_and_member_hashes_recomputed": true,
+    "recursive_producer_work_order_scan_hits": 0
+  },
+  "prior_to_final_producer_difference": {
+    "prior_file_count": 184,
+    "final_file_count": 184,
+    "file_name_sets_identical": true,
+    "changed_file_count": 1,
+    "unchanged_file_count": 183,
+    "changed_files": [
+      {
+        "path": "data/nomenclature/batches/M2-N0-V07-01.m2-repair-20260828.producer.json",
+        "prior_sha256": "B68C3CC130D1BB2ACFBD7F69EA25DD885B78D22750F7E8556697E2A8AB0B79CB",
+        "final_sha256": "86D5ED19EFF32AE82F61C7F16B4B77F8E7E17E2F71F34F0F20ED07DC4775ED56",
+        "reason": "Restore M2-N0-V07-01 to its complete natural 13-scope topology and close the V07/NOM-000640 coverage chain."
+      }
+    ]
+  },
+  "n0_natural_topology": {
+    "repair_batch_count": 96,
+    "recall_batch_scope_key_set_equals_n0_plan_key_set": true,
+    "recall_batch_scopes_equal_pipeline_natural_scopes_batch_by_batch": true,
+    "scope_order_is_identical": true,
+    "mismatch_count": 0,
+    "m2_n0_v07_01": {
+      "scope_count": 13,
+      "scope_ids": [
+        "V07",
+        "SU-000644",
+        "SU-000645",
+        "SU-000646",
+        "SU-000647",
+        "SU-000648",
+        "SU-000649",
+        "SU-000650",
+        "SU-000651",
+        "SU-000652",
+        "SU-000653",
+        "SU-000654",
+        "SU-000655"
+      ],
+      "natural_recall_and_producer_scope_lists_identical": true,
+      "input_manifest_sha256": "5069AEE9B560B954DD3DAA871810D9CA42146BCC412FF1113D3E62C999DB80A6",
+      "subject_sha256": "DE512F07C61D61F769592F3411E0EE9ECF4BB35417B07AC157E47A8A8C006723"
+    }
+  },
+  "v07_nom_000640_closure": {
+    "item_id": "NOM-000640",
+    "zh_form": "名震罗天",
+    "item_first_source_unit": "V07",
+    "item_context_anchor": "V07#heading",
+    "coverage_scope_id": "V07",
+    "coverage_item_ids": [
+      "NOM-000640"
+    ],
+    "coverage_review_batch_id": "M2-N0-V07-01",
+    "producer_scope_subject_sha256": "986F2CA889CDB139456C2F897CB0AA9FB213AAC31BB5F2A1384ED8556D10DBBA",
+    "source_critical_sha256": "9DE10F79AB80692634B3183E9850EB0DD19FA20B902CFEDB5D071A3BE27DA3B6",
+    "active_local_claim_count": 1,
+    "active_local_claim_id": "ZHOR-003135",
+    "active_local_claim_locator": "V07#heading",
+    "evidence_excerpt_or_fact": "第七卷 名震罗天",
+    "closure_passed": true
+  },
+  "literary_projection_constraints": {
+    "polluted_item_ids": {
+      "expected": 255,
+      "observed": 255,
+      "strong_pollution_hits": 0,
+      "passed": true
+    },
+    "polluted_active_supported_claim_semantic_keys": {
+      "expected": 57,
+      "observed": 57,
+      "formal_supported_predecessor_multiplicity": 1,
+      "candidate_supported_successor_multiplicity": 1,
+      "unique_predecessor_ids": 57,
+      "unique_successor_ids": 57,
+      "all_predecessors_superseded": true,
+      "all_successors_new_and_clean": true,
+      "strong_pollution_hits": 0,
+      "passed": true
+    },
+    "legitimate_anchor_provenance_item_ids": {
+      "expected": 53,
+      "observed": 53,
+      "full_item_row_differences_against_accidental_formal_state": 0,
+      "passed": true
+    }
+  },
+  "candidate_difference_from_accidental_formal_prewrite": {
+    "changed_file_count": 3,
+    "changed_files": {
+      "data/nomenclature/items.tsv": {
+        "candidate_path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "formal_row_count": 1979,
+        "candidate_row_count": 1979,
+        "row_add_count": 0,
+        "row_change_count": 25,
+        "row_delete_count": 0,
+        "changed_item_ids": [
+          "NOM-000081",
+          "NOM-000106",
+          "NOM-000385",
+          "NOM-000656",
+          "NOM-000677",
+          "NOM-000693",
+          "NOM-000695",
+          "NOM-000705",
+          "NOM-000718",
+          "NOM-000788",
+          "NOM-000844",
+          "NOM-000906",
+          "NOM-000909",
+          "NOM-000963",
+          "NOM-001020",
+          "NOM-001027",
+          "NOM-001028",
+          "NOM-001029",
+          "NOM-001031",
+          "NOM-001070",
+          "NOM-001113",
+          "NOM-001138",
+          "NOM-001139",
+          "NOM-001140",
+          "NOM-001371"
+        ],
+        "changed_fields": [
+          "notes"
+        ],
+        "all_changed_items_are_in_polluted_item_allowlist": true
+      },
+      "data/nomenclature/chinese-origins.tsv": {
+        "candidate_path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+        "formal_row_count": 3762,
+        "candidate_row_count": 3819,
+        "row_add_count": 57,
+        "row_change_count": 57,
+        "row_delete_count": 0,
+        "changed_predecessor_fields": [
+          "status",
+          "notes"
+        ],
+        "changed_predecessor_transition": "supported -> superseded",
+        "added_successor_status": "supported",
+        "all_changes_are_exactly_the_57_audited_semantic_keys": true
+      },
+      "data/nomenclature/n0-inventory-coverage.tsv": {
+        "candidate_path": "build/staging/m2-repair-20260828-candidate/nomenclature/n0-inventory-coverage.tsv",
+        "formal_row_count": 2093,
+        "candidate_row_count": 2093,
+        "row_add_count": 0,
+        "row_change_count": 1,
+        "row_delete_count": 0,
+        "changed_scope_ids": [
+          "V07"
+        ],
+        "changed_fields": [
+          "producer_receipt_id",
+          "review_receipt_id",
+          "adjudication_receipt_id",
+          "dossier_path",
+          "updated_at"
+        ],
+        "candidate_sha256": "9FCDF47AE08A742EF1B4D54AA96268B2EA2DF7CDEEE1851041F76422F087AB26"
+      }
+    },
+    "other_nomenclature_tsv_files_byte_identical": true,
+    "research_sources_tsv_byte_identical": true,
+    "formal_row_deletions": 0,
+    "allowed_direction_only": true
+  },
+  "final_candidate_hashes": {
+    "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv": "0474C00E8AC7ADAA21ABE3AB6B77E4746C292B19311BD4275CC58F39048C6DB4",
+    "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv": "AEF6D943854CF32CDF61AEBF8194C08DBE6458F90B2B7DCE5071C3D856C587E6",
+    "build/staging/m2-repair-20260828-candidate/nomenclature/n0-inventory-coverage.tsv": "9FCDF47AE08A742EF1B4D54AA96268B2EA2DF7CDEEE1851041F76422F087AB26"
+  },
+  "conclusion": "PASS: the V07 natural-topology correction is the only producer change from the prior 184-file lock; all final producer bytes, topology, governed hashes, literary-projection constraints, and candidate changes relative to the accidental formal prewrite are closed without an audit blocker."
+}

@@ -1,0 +1,997 @@
+{
+  "schema_version": 1,
+  "dossier_type": "m1-alignment-batch-prepatch-counter-review",
+  "stage": "M1",
+  "batch_id": "M1-V06-07",
+  "review_date": "2026-08-31",
+  "producer_task_id": "/root/m2_178_200_close_read",
+  "counter_reviewer_task_id": "/root/m2_m1_counter_refresh",
+  "producer_output_path": "data/alignment/batches/M1-V06-07.m2-molihai-repair-20260831.prepatch-production.json",
+  "producer_live_path_at_review": "data/alignment/batches/M1-V06-07.m2-molihai-repair-20260831.production.json",
+  "producer_output_sha256": "5E4FD522BC78BB024353C008DC679E274F6C3476867D8CFA4A32215ADF1DD4A9",
+  "input_manifest_sha256": "C670AAC33B2F9557632A40B96889A77F7D102AA1C52B1D9F255033C1C24BA6C8",
+  "source_critical_sha256": "62CB435B0AD6FA8B78FB16350B45B39A990684AB7E145F240988AA68BEBF5BF9",
+  "batch_subject_sha256": "1DDFE4E40D05A1D769C6510B085D6B82DCEFCE18C147E99D2FC205FC7B42D6D6",
+  "repair_adjudication": {
+    "path": "data/editorial/m1-m2-molihai-proposed.adjudication.md",
+    "sha256": "623F593F923BCBAD7433D17C62F1480D8B1502999E6F3C9D6FD069A1914D8230",
+    "disposition": "accept-narrow-three-anchor-repair"
+  },
+  "formal_receipt_recorded": false,
+  "receipt_note": "本件只锁定旧 producer 字节并给出返工反审，不改正式 zh-review、task-receipts 或最终 counter-review 路径；不得把本字段解释为正式 receipt。",
+  "deterministic_lock_validation": {
+    "producer_snapshot_sha256_matches": true,
+    "current_critical_sha256_matches": true,
+    "input_manifest_sha256_recomputed_matches": true,
+    "batch_subject_sha256_recomputed_matches": true,
+    "scope_record_count": 12,
+    "all_scope_source_hashes_match_current_manifest": true,
+    "all_scope_subject_hashes_recomputed_match": true,
+    "all_declared_issue_sets_match_issue_scopes": true,
+    "all_declared_patch_sets_match_current_paragraph_anchors": true,
+    "all_paragraph_counts_and_line_ranges_match": true,
+    "all_producer_notes_are_byte_integral_to_the_locked_subjects": true,
+    "producer_literary_completeness_claim_passes": false
+  },
+  "repair_delta_disposition": "accepted-without-expansion",
+  "repair_delta_rationale": "SU-000530-P0012、P0014、P0026 的三处“莫厉海”仍由同一左翼妖将、同一授职场景及后续“莫某／莫兄”链排他支持；朱雀墓人物“莫力海”仍是反例而非同人。该窄修本身及原 PATCH-M1-FOR-F038-F039 均通过，但不能替生产件遗漏的其他机械损伤背书。",
+  "overall_disposition": "rework-required",
+  "approved_scope_count": 1,
+  "rework_scope_count": 11,
+  "residual_finding_count": 50,
+  "scope_reviews": [
+    {
+      "scope_id": "SU-000530",
+      "scope_subject_sha256": "A305AF59443F652F1AB3F737B3853770F1C999C5671672D62526623FC4AC234F",
+      "source_critical_sha256": "96EC43642E7207F20348CA60C3F871B6313800F3F4459C57B306FEDD984D0404",
+      "paragraph_count": 59,
+      "source_line_start": 34176,
+      "source_line_end": 34235,
+      "declared_issue_ids": [
+        "ISSUE-M1-FOR-TEXT-ACCEPTED",
+        "ISSUE-M1-M2-XSR-012"
+      ],
+      "declared_patch_ids": [
+        "PATCH-M1-M2-XSR-021",
+        "PATCH-M1-M2-XSR-022",
+        "PATCH-M1-M2-XSR-023",
+        "PATCH-M1-FOR-F038-F039"
+      ],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "四个已登记 patch 均保留；莫厉海三锚及兴致／舀出锚不受下列返工影响。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000530-P0012",
+          "source_line": 34188,
+          "source_excerpt": "其手中立刻多处一枚青铜色的令牌",
+          "suggested_text": "其手中立刻多出一枚青铜色的令牌",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "“手中＋多出＋量词宾语”是生物／器物出现结构；此处“多处”若按‘多处地方’解释则没有中心语，且下一段立即承接同一枚令牌。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": true
+        },
+        {
+          "paragraph_id": "SU-000530-P0013",
+          "source_line": 34189,
+          "source_excerpt": "接住此灵牌后",
+          "suggested_text": "接住此令牌后",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "前一段刚写“青铜色的令牌”，SU-000532-P0038—P0040 又以“青铜令牌／拿回令牌”闭合同一物；没有灵牌转物或改称。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": true
+        },
+        {
+          "paragraph_id": "SU-000530-P0025",
+          "source_line": 34201,
+          "source_excerpt": "已经把实力展露出现",
+          "suggested_text": null,
+          "restoration_status": "underdetermined",
+          "required_action": "登记 unresolved-source-condition；不得在“展露出来”与“展现出来”之间凭语感造锚。",
+          "exclusive_internal_evidence": "“展露出现”把两个完结结构叠合，句法损伤可排他确认；但全文同时稳定使用“展露出来”和“展现出来”，内部证据不能排他决定恢复哪一式。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000530-P0032",
+          "source_line": 34208,
+          "source_excerpt": "为何还有弄出这么多的本地居民呢",
+          "suggested_text": "为何还要弄出这么多的本地居民呢",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "主语是开辟洞府一界的仙帝，问句追问其目的；“还要弄出”与目的疑问闭合，“还有弄出”在此无可支配的名词结构。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000530-P0051",
+          "source_line": 34227,
+          "source_excerpt": "用肩膀的毛巾清扫一下",
+          "suggested_text": "用肩膀上的毛巾清扫一下",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "毛巾是小二搭在肩上的物件，前后没有“肩膀所拥有的毛巾”这一领属关系；局部方位词“上”缺失。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000530-P0059",
+          "source_line": 34235,
+          "source_excerpt": "时态变迁",
+          "suggested_text": "时代变迁",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "本段追忆大牛及其后人所隔数十年；全文另有“看那时代变迁”与沧海桑田并列。“时态”只指语法时间形态，不能承载此处历史流逝。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000531",
+      "scope_subject_sha256": "83480F9930386ED8FB0462F7B8896BD29D025C99AFDA3FF6ACE51EA2749BEE55",
+      "source_critical_sha256": "DBBF97DD0F5D61590F8DBB1E9E9039765B465A3C936BB73878DB10CF4D70D4CE",
+      "paragraph_count": 66,
+      "source_line_start": 34238,
+      "source_line_end": 34304,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "空 issue／patch 集合与仓库状态相符，但不能覆盖未登记机械损伤。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000531-P0005",
+          "source_line": 34243,
+          "source_excerpt": "快速的倒了一杯，拿起一口喝下",
+          "suggested_text": "快速的倒了一杯，拿起酒杯一口喝下",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "前半句已经生成一杯酒，后半句“拿起”必须支配该器物；“拿起一口”把动作量误作宾语。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000531-P0013",
+          "source_line": 34251,
+          "source_excerpt": "丝毫不比十三若是半点",
+          "suggested_text": "丝毫不比十三弱上半点",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "比较结构为“不比甲弱上半点”；“若是”既不能作比较补语，也使“半点”失去支配。虎咆与十三同样焦急的叙事义排除其他方向。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000531-P0019",
+          "source_line": 34257,
+          "source_excerpt": "有一人，坐在上首之人",
+          "suggested_text": null,
+          "restoration_status": "underdetermined",
+          "required_action": "登记 unresolved-source-condition；可判为重复主干，但“有一人坐在上首”与“有一人是坐在上首之人”不能由内证二择一。",
+          "exclusive_internal_evidence": "“有一人”已经完成存在主干，随后同一“之人”重复占据谓语位置；人物数及其上首位置清楚，缺损的具体句法连接却不唯一。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000531-P0028",
+          "source_line": 34266,
+          "source_excerpt": "把统领降至为副",
+          "suggested_text": "把统领降职为副",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "该段对照正／副统领职务变更；“降职为副”完整表达贬职，“降至为副”混叠“降至副位／降为副职”。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000531-P0038",
+          "source_line": 34276,
+          "source_excerpt": "其坐下椅子，当场便崩溃碎裂",
+          "suggested_text": "其坐下的椅子，当场便崩溃碎裂",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "酒坛冲力使十三所坐椅子碎裂；全文另有“老者坐下的椅子，啪的一声碎裂”同构句，排除“座下人物”等义。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000531-P0045",
+          "source_line": 34283,
+          "source_excerpt": "之前第一个酒坛，是他试探之用，这二个酒坛，其意图更为明显",
+          "suggested_text": "之前第一个酒坛，是他试探之用，这第二个酒坛，其意图更为明显",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "P0020 明写第一次投坛，P0038 明写“这一次”再次投坛；此处正比较第一与第二次试探，不是泛指两个酒坛。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": true
+        },
+        {
+          "paragraph_id": "SU-000531-P0047",
+          "source_line": 34285,
+          "source_excerpt": "一把退推向王林",
+          "suggested_text": "一把推向王林",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "黑甲妖兵向前走并伸手推王林；“退推”是相反趋向的机械叠字，下一段十三迎击也确认来势向前。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000531-P0062",
+          "source_line": 34300,
+          "source_excerpt": "不是那么另人讨厌",
+          "suggested_text": "不是那么令人讨厌",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "“令＋人＋形容词”是使令结构；“另人”在此没有‘另一个人’的中心语。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000532",
+      "scope_subject_sha256": "1A99918D750461460092CF339BD6E6B54EE86726B7DD1EF29AF9C270C1EB88AA",
+      "source_critical_sha256": "F77D123C559828E3B8DC9F50E13D285252FEC83AAE0B2B1B0E1E2E87E991962B",
+      "paragraph_count": 59,
+      "source_line_start": 34307,
+      "source_line_end": 34366,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [
+        "PATCH-GLOBAL-0120"
+      ],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "PATCH-GLOBAL-0120 锚有效，仍须另开下列窄修。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000532-P0047",
+          "source_line": 34354,
+          "source_excerpt": "当前走出的十三",
+          "suggested_text": "当先走出的十三",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "P0043 已写十三“抢先一步进入阵法”，此段承接传送另一端最先走出者；“当前”只表现在时点，不能表达先后。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000532-P0052",
+          "source_line": 34359,
+          "source_excerpt": "显然之上有法术加持",
+          "suggested_text": "显然其上有法术加持",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "最近且唯一可回指对象是刚写出的巨大城墙；“其上”承接城墙，“之上”前缺名词而悬空。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000533",
+      "scope_subject_sha256": "839CF2D78F724A94FCBB63E993BD9E6329F6BEB5828EBC539733A1FE9C20D99C",
+      "source_critical_sha256": "39E34C9DE9E76F28B8508E657721E707EE58504D83B705B4A6B5458DE677577D",
+      "paragraph_count": 57,
+      "source_line_start": 34369,
+      "source_line_end": 34426,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [
+        "PATCH-GLOBAL-0064"
+      ],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "PATCH-GLOBAL-0064 及“微不可查”保留判断有效，但不足以支持全章 approved。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000533-P0020",
+          "source_line": 34389,
+          "source_excerpt": "上万妖兵，立刻整齐的向后推开",
+          "suggested_text": "上万妖兵，立刻整齐的向后退开",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "司马炎刚下令“都退下”，主语是自行后撤并分队操练的妖兵；“推开”要求另有被推动宾语，现场没有。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000533-P0028",
+          "source_line": 34397,
+          "source_excerpt": "比上双眼",
+          "suggested_text": "闭上双眼",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "十三盘膝修行，P0031 又明写他“同样闭目打坐”；“比上”没有可比较对象。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000533-P0030",
+          "source_line": 34399,
+          "source_excerpt": "好似一滩井水，古波不起",
+          "suggested_text": null,
+          "restoration_status": "underdetermined",
+          "required_action": "登记 unresolved-source-condition；不得在“古井不波”“波澜不起”等恢复之间猜写。",
+          "exclusive_internal_evidence": "“古波不起”在全文唯一，且下一章 P0003 直接以“古井不波”形容同一沉静状态；损伤成立，但前半句已写井水，使两种可能恢复都可成立。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000533-P0041",
+          "source_line": 34410,
+          "source_excerpt": "若是毫无有缘的出手",
+          "suggested_text": null,
+          "restoration_status": "underdetermined",
+          "required_action": "登记 unresolved-source-condition；只确认“没有正当缘由便出手”的义，不在“毫无缘由地／无缘无故地”等字形间猜写。",
+          "exclusive_internal_evidence": "随后明写无由杀人会使王林违反军规；“毫无有缘的”把有／无语义正面冲突，无法作“出手”的状语。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000533-P0045",
+          "source_line": 34414,
+          "source_excerpt": "累计有十个人，不停号令",
+          "suggested_text": "累计有十个人，不听号令",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "P0043—P0044 连续三次界定“不听号令”的军规门槛；这里是在解释同一门槛，并非命令持续不停。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000533-P0052",
+          "source_line": 34421,
+          "source_excerpt": "若给对方侍从之中有一人整日处于愤怒烦躁之中",
+          "suggested_text": "若非对方侍从之中有一人整日处于愤怒烦躁之中",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "虎咆外露愤怒让沉默的王林稍可解释，因而降低而非提高司马炎警惕；反事实“若非……警惕会更高”才与后文他怕看不透的沉默闭合。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000534",
+      "scope_subject_sha256": "70E4F9C3868925D572051E30A013DDFCE5823DC807649D55EFCA4092CA7F1745",
+      "source_critical_sha256": "DBB6DA1AE450049FB538CDF25F6843B8DDE5A1D83EB5F5DDEC36FA6B0E908F7A",
+      "paragraph_count": 60,
+      "source_line_start": 34429,
+      "source_line_end": 34489,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [
+        "PATCH-GLOBAL-0132",
+        "PATCH-GLOBAL-0158"
+      ],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "两个 GLOBAL patch 及“荒乱”保留判断有效；下列五锚另须处置。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000534-P0016",
+          "source_line": 34445,
+          "source_excerpt": "这话语还没等说话",
+          "suggested_text": "这话语还没等说完",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "孙统队正在把前句说完即被王林打断；“话语没等说完”闭合未完成体，“话语没等说话”重复主语并丢失结果补语。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000534-P0029",
+          "source_line": 34458,
+          "source_excerpt": "这一切，发生的几块",
+          "suggested_text": "这一切，发生的极快",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "紧接“几乎就是在……刹那”，全文大量使用“一切发生的极快”；“几块”只能计数块状物，不能修饰事件速度。本轮只修“几块→极快”，不扩张处理作者稳定使用的“的”。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000534-P0048",
+          "source_line": 34477,
+          "source_excerpt": "断臂头颅扔在",
+          "suggested_text": "断臂头颅仍在",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "此句列举地面血迹、断臂、头颅仍然可见以震慑统队；“扔在”缺少地点补语且错误改变为投掷动作。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000534-P0057",
+          "source_line": 34486,
+          "source_excerpt": "使得所有人万劫不覆",
+          "suggested_text": "使得所有人万劫不复",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "王林等待的是能依军规彻底毁掉反对者的时机；“万劫不复”表不可恢复，“不覆”反而可读成历劫不倾覆，与杀局相反。全文同义危局稳定用“不复”。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000534-P0059",
+          "source_line": 34488,
+          "source_excerpt": "闭上双目，在不看司马炎一眼",
+          "suggested_text": "闭上双目，再不看司马炎一眼",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "“再不看”承接闭眼后的持续忽视；介词“在”无法支配“不看……一眼”作地点或时间宾语。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000535",
+      "scope_subject_sha256": "A52F76473A6562045493C4CD0E203E6E4C832F92655FE8539C5D0E11B9F3D789",
+      "source_critical_sha256": "8E2720CE4F851BB46431B835957A77D0DD1213C7B0AD3CABD20F7275C377F0ED",
+      "paragraph_count": 72,
+      "source_line_start": 34492,
+      "source_line_end": 34564,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [
+        "PATCH-GLOBAL-0120"
+      ],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": true
+      },
+      "recommendation": "approved",
+      "existing_patch_disposition": "PATCH-GLOBAL-0120 锚有效；逐段重读未发现可排他授权的新修复。姚惜雪三次已耗三丹、第四次复活后称死过四次的时序闭合；“妙曼／泌出”等均有全文语用支持，不以现代偏好改写。",
+      "residual_findings": []
+    },
+    {
+      "scope_id": "SU-000536",
+      "scope_subject_sha256": "BC8B9D5B070DDABB66A38254496A459CFD9FAA1EE980047020E487A7BE89D1F1",
+      "source_critical_sha256": "32A99B018E0A6D83F57809952B60003CC3A45A5ED74B8D74095B89391E5F5540",
+      "paragraph_count": 60,
+      "source_line_start": 34567,
+      "source_line_end": 34627,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "空 patch 集合与现行 manifest 相符，但六项残损使 scope 不能锁定。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000536-P0010",
+          "source_line": 34577,
+          "source_excerpt": "姚惜雪一身白衣，站起山顶",
+          "suggested_text": "姚惜雪一身白衣，站在山顶",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "她已到鼓山并静候整夜，所需是位置介词“在”；“站起”表示由坐卧到站立，后接“山顶”不能作结果补语。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000536-P0024",
+          "source_line": 34591,
+          "source_excerpt": "听到的王林的密语",
+          "suggested_text": "听到王林的密语",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "“听到”直接支配“王林的密语”；多出的首个“的”既无被修饰中心语，又与后一个领属“的”机械叠合。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000536-P0048",
+          "source_line": 34615,
+          "source_excerpt": "诚如对方虽说",
+          "suggested_text": "诚如对方所说",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "“诚如……所说”引述姚惜雪前段论证；紧随其后的“王林此刻的仙玉，虽说……”才是让步结构，首个“虽”是串写。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000536-P0050",
+          "source_line": 34617,
+          "source_excerpt": "带着挥下妖兵外出",
+          "suggested_text": "带着麾下妖兵外出",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "妖兵是王林统辖的属下；“麾下”正表部属，“挥下”只能表挥动后落下而不能领属兵员。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000536-P0055",
+          "source_line": 34622,
+          "source_excerpt": "他父亲血祖",
+          "suggested_text": "她父亲血祖",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "本段连续主语是姚惜雪；血祖姚星海是她父亲。这里不是转指男性，故“他父亲”会错误改变人物关系。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": true,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": true
+        },
+        {
+          "paragraph_id": "SU-000536-P0055",
+          "source_line": 34622,
+          "source_excerpt": "耗费了四粒极为珍贵，他父亲血祖九死一生下获得的血魂丹",
+          "suggested_text": null,
+          "restoration_status": "underdetermined",
+          "required_action": "在先修正性别代词后，另登记句法 unresolved-source-condition；“极为珍贵”后的领属连接及“九死一生下”所缺字不能无 witness 猜补。",
+          "exclusive_internal_evidence": "四粒是血魂丹数量，血祖九死一生所得是其来源；现句在“珍贵”后断裂，且“九死一生下获得”无合法介词／副词连接。意义边界清楚，具体缺字不唯一。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": true,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": true
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000537",
+      "scope_subject_sha256": "AEDD7B9020AC30751F9635C915591C5B33A22860C46B5B4ABB720050314EE3FF",
+      "source_critical_sha256": "D61A7FCC85CF183889C40CA5EC669592A526A51FB95ABBA09D8EA70D4AED3AAA",
+      "paragraph_count": 64,
+      "source_line_start": 34630,
+      "source_line_end": 34694,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [
+        "PATCH-GLOBAL-0001"
+      ],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "PATCH-GLOBAL-0001 锚有效；人物名、报酬义及丹药句仍有四处排他损伤。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000537-P0005",
+          "source_line": 34635,
+          "source_excerpt": "索要更多报仇的砝码",
+          "suggested_text": "索要更多报酬的砝码",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "P0001 明称“所给的报酬”，P0006—P0008 紧接更多仙玉、法宝、功法；王林并非向姚惜雪索求复仇。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000537-P0016",
+          "source_line": 34646,
+          "source_excerpt": "与姚惜血呼吸和心跳的频率一模一样",
+          "suggested_text": "与姚惜雪呼吸和心跳的频率一模一样",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "同一在场女子前后均为姚惜雪；“姚惜雪”全文出现 457 次，完整名“姚惜血”仅此一处，也没有改名、血系称号或新人物入场。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": true,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000537-P0019",
+          "source_line": 34649,
+          "source_excerpt": "第一次听闻这此丹之名",
+          "suggested_text": "第一次听闻此丹之名",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "指示中心语“此丹”已足以回指刚命名的血魂丹；“这此”叠加两个近指限定词，全文句法无双限定用途。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": true,
+          "affects_artifact_or_count": true
+        },
+        {
+          "paragraph_id": "SU-000537-P0025",
+          "source_line": 34655,
+          "source_excerpt": "是他父亲为了防止别人抢夺",
+          "suggested_text": "是她父亲为了防止别人抢夺",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "承接姚惜雪拿出的废丹，行动者是她的父亲血祖。句末“他父女二人”可按血祖与其女成立，不能反向证明句首男性代词。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": true,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": true
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000538",
+      "scope_subject_sha256": "A2DBC163A53653A00F166637C705B371CBF01CF3B526C0AEBC129016FFA976C3",
+      "source_critical_sha256": "FC7548AE1D5BBA0ACC55A76607235DD0042596D303E0109F6816E7D6E7E9A9F2",
+      "paragraph_count": 60,
+      "source_line_start": 34697,
+      "source_line_end": 34757,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [
+        "PATCH-GLOBAL-0001"
+      ],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "PATCH-GLOBAL-0001 锚有效；传送位置、血符令牌及空间描写仍有六处残损。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000538-P0031",
+          "source_line": 34728,
+          "source_excerpt": "无法再鼓山之上寻找到自己的身影",
+          "suggested_text": "无法在鼓山之上寻找到自己的身影",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "“鼓山之上”是神识搜索的地点；前后都在解释阵法使自身从该地点的神识中消失，不含再次搜索的时序义。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000538-P0037",
+          "source_line": 34734,
+          "source_excerpt": "剩下的仙玉以及血府令牌给你",
+          "suggested_text": "剩下的仙玉以及血符令牌给你",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "SU-000537-P0008 的交易原约明确是“一块血符令牌”，用途是离开妖灵之地后去血祖洞府取仙玉；本段复述同一未交付报酬，“血府令牌”全文仅此一处且没有新物。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": true,
+          "affects_artifact_or_count": true
+        },
+        {
+          "paragraph_id": "SU-000538-P0038",
+          "source_line": 34735,
+          "source_excerpt": "整个大地都被一紫色覆盖一般",
+          "suggested_text": null,
+          "restoration_status": "underdetermined",
+          "required_action": "登记 unresolved-source-condition；可判“一紫色”缺损，但删除“一”与补“片”均能恢复，不能凭语感二择一。",
+          "exclusive_internal_evidence": "前后写紫意弥漫、天上地上尽是紫色；“一紫色”既不是数量短语也不是可独立修饰的色名。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000538-P0051",
+          "source_line": 34748,
+          "source_excerpt": "四周的一片，可以清晰入目",
+          "suggested_text": "四周的一切，可以清晰入目",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "星光照亮的是四周所有景物；“一片”后缺材质／景物中心语，下一段才具体展开小路。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000538-P0055",
+          "source_line": 34752,
+          "source_excerpt": "那条蜿蜒之远处虚无的小路",
+          "suggested_text": "那条蜿蜒至远处虚无的小路",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "P0052 已写小路“弯弯曲曲，通向远处”，本段复述其延伸方向；“至”支配远处虚无，“之”会把“蜿蜒”悬成不完整领属。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000538-P0059",
+          "source_line": 34756,
+          "source_excerpt": "要想法方法",
+          "suggested_text": "要想个方法",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "全文同一叙述声部多次使用“想个方法”；此处“想法方法”重复“法”，而王林所需正是一项从姚惜雪口中套话的办法。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000539",
+      "scope_subject_sha256": "FADCCD2E9B63F56EDCE8249F030935BA90C54101FFCB2D44BF76F642F2F8C85B",
+      "source_critical_sha256": "A8209AF0AA4F9F25FAF3FF13433FD7D3353B515CF043AE6770585B1ACBD1BDF3",
+      "paragraph_count": 59,
+      "source_line_start": 34760,
+      "source_line_end": 34819,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "空 patch 集合与 manifest 相符，但 P0050 有一处可排他窄修。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000539-P0050",
+          "source_line": 34810,
+          "source_excerpt": "其手中立刻多处一枚玉符",
+          "suggested_text": "其手中立刻多出一枚玉符",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "姚惜雪从储物袋取出一枚新玉符；“多出”表手中出现器物，“多处”若作地点量词则不能支配“一枚玉符”。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": true
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000540",
+      "scope_subject_sha256": "8567DDFBE1F060D6BE9BA5E5216B8EAC626450ADB6005FB3A2E811494C7950C0",
+      "source_critical_sha256": "B581B35F422FCFF35F84E1F1434184EE23649A4B6E3FC0C7CD7AFBE98F084A9D",
+      "paragraph_count": 56,
+      "source_line_start": 34822,
+      "source_line_end": 34878,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [
+        "PATCH-GLOBAL-0001"
+      ],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "PATCH-GLOBAL-0001 锚有效；一处句法断裂和禁幡数量冲突尚未登记。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000540-P0004",
+          "source_line": 34826,
+          "source_excerpt": "王林行走间，在其抬起右手，目光落在手心",
+          "suggested_text": null,
+          "restoration_status": "underdetermined",
+          "required_action": "登记 unresolved-source-condition；删除“在其”或补足“在其抬起右手之时”均可恢复，现有内证不能二择一。",
+          "exclusive_internal_evidence": "“在其抬起右手”作为介词结构缺少“时／后”等方位中心，且后接独立主语“目光”；动作链本身明确，连接字形不唯一。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": true,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000540-P0025",
+          "source_line": 34847,
+          "source_excerpt": "这九百九十组禁制，全部都是单一的攻击禁制",
+          "suggested_text": "这九百九十九组禁制，全部都是单一的攻击禁制",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "紧邻 P0024 明写禁幡已达九百九十九组；SU-000507-P0033、SU-000374-P0038 及 SU-000275-P0082 的中成设定也都锁定九百九十九组，下一段目标才是九千九百九十九组。没有九组另类禁制的分层。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": true,
+          "affects_artifact_or_count": true
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-000541",
+      "scope_subject_sha256": "542010ABFDE01F6EBFD3D2822F86132212FC7C0C26C07A177BABC60C62B41C62",
+      "source_critical_sha256": "68F64C2BCDC5CD01362551DD1BF8B6AF697650E3D5FFBB0AC13AA0226BA89F41",
+      "paragraph_count": 55,
+      "source_line_start": 34881,
+      "source_line_end": 34936,
+      "declared_issue_ids": [],
+      "declared_patch_ids": [
+        "PATCH-NUM-0001"
+      ],
+      "lock_validation": {
+        "current_scope_source_hash_matches": true,
+        "scope_subject_hash_recomputed_matches": true,
+        "paragraph_span_matches": true,
+        "declared_issue_ids_exist_and_scope_links_match": true,
+        "declared_patch_ids_exist_and_anchors_match": true,
+        "producer_notes_integrity_matches_subject_hash": true,
+        "producer_notes_literarily_complete": false
+      },
+      "recommendation": "rework",
+      "existing_patch_disposition": "PATCH-NUM-0001 正确维持第555→第556→第557章序；章界不返工，但正文四锚须修。",
+      "residual_findings": [
+        {
+          "paragraph_id": "SU-000541-P0004",
+          "source_line": 34885,
+          "source_excerpt": "平台之上旋转地黑气",
+          "suggested_text": "平台之上旋转的黑气",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "“旋转的”修饰名词“黑气”；“地”不能在此把旋转转成状语，因为后面没有被修饰谓语。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000541-P0019",
+          "source_line": 34900,
+          "source_excerpt": "瞬间便把三个符文画出",
+          "suggested_text": "瞬间便把三笔符文画出",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "P0001、P0003 均称同一“三笔符文”，P0007 明说缺第四笔；王林此处重画的是同一个三笔结构，不是三个彼此独立的符文。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": true,
+          "affects_artifact_or_count": true
+        },
+        {
+          "paragraph_id": "SU-000541-P0024",
+          "source_line": 34905,
+          "source_excerpt": "姚惜雪的神通之术，大都与血功为主",
+          "suggested_text": "姚惜雪的神通之术，大都以血功为主",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "后半句列举挥手先出血色，说明血功是手段主轴；“以……为主”是所需结构，“与……为主”无并列项。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": true,
+          "affects_artifact_or_count": false
+        },
+        {
+          "paragraph_id": "SU-000541-P0055",
+          "source_line": 34936,
+          "source_excerpt": "自然不会生命之忧",
+          "suggested_text": "自然不会有生命之忧",
+          "restoration_status": "determinable",
+          "exclusive_internal_evidence": "“生命之忧”是存在宾语，必须由“有”支配；姚惜雪许诺进入洞府后不会有性命危险，并非“不会生命”这一动作。",
+          "affects_chapter_boundary": false,
+          "affects_person_identity": false,
+          "affects_term_or_technique": false,
+          "affects_artifact_or_count": false
+        }
+      ]
+    }
+  ],
+  "challenged_but_not_authorized_as_repairs": [
+    {
+      "anchor": "SU-000533-P0002",
+      "source_form": "微不可查",
+      "disposition": "preserve",
+      "rationale": "可按字面表示细微得无法查知；不能仅因“微不可察”也常见而统一。"
+    },
+    {
+      "anchor": "SU-000534-P0037",
+      "source_form": "易如翻掌",
+      "disposition": "preserve",
+      "rationale": "全文反复与“易如反掌”并存，且“翻掌般容易”本身语义成立，不构成排他机械损伤。"
+    },
+    {
+      "anchor": "SU-000534-P0038",
+      "source_form": "荒乱",
+      "disposition": "preserve",
+      "rationale": "此处可指军营杀戮后的荒败混乱局面；改“慌乱”会把空间状态心理化。"
+    },
+    {
+      "anchor": "SU-000540-P0016",
+      "source_form": "生之烙印……弥补全身",
+      "disposition": "preserve",
+      "rationale": "同一生之烙印在后文再次作“早已被他弥补全身”，形成稳定术法用语；无证据只按现代搭配改“弥漫”。"
+    },
+    {
+      "anchor": "SU-000540-P0051",
+      "source_form": "却而代之",
+      "disposition": "preserve",
+      "rationale": "全文多次稳定使用这一叙述连接，意义始终清楚；不把作者反复语式当单锚机械误字。"
+    },
+    {
+      "anchor": "SU-000541-P0021",
+      "source_form": "摇摇在目",
+      "disposition": "preserve",
+      "rationale": "全文“摇摇在目”与“遥遥在目”并存且前者反复用于远景；无第二中文 witness 时不按现代固定搭配强行统一。"
+    },
+    {
+      "anchor": "SU-000541-P0025",
+      "source_form": "半柱香",
+      "disposition": "preserve",
+      "rationale": "“柱香／炷香”在全文系统混用，不能由现代字形偏好建立窄修。"
+    }
+  ],
+  "required_producer_action": "保留已通过的莫厉海三锚及既有 patch；对 43 项可定字形损伤逐锚建立 issue／patch，并对 7 项 underdetermined 损伤建立 unresolved-source-condition，不得内造缺字。重建 critical 与 manifest 后，producer 必须以新 source hash、scope subject hash、batch subject hash 重新锁定 12 scopes；随后再由本 counter-reviewer 独立复审新 production。",
+  "final_counter_path_reserved": "data/alignment/batches/M1-V06-07.m2-molihai-repair-20260831.counter-review.json"
+}

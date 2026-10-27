@@ -1,0 +1,82 @@
+{
+  "actual_registry_valid": true,
+  "actual_registry_rows": 3569,
+  "tests_run": 10,
+  "failures": [
+    {
+      "test": "test_non_m3_closed_chain_cannot_authorize_stale_replacement (__main__.SnapshotBoundary.test_non_m3_closed_chain_cannot_authorize_stale_replacement)",
+      "traceback": "Traceback (most recent call last):\n  File \".\\build\\native-construction\\m4-final-technical-verification-20261018\\cultural-transfer-correction\\technical-review\\independent_checks.py\", line 145, in test_non_m3_closed_chain_cannot_authorize_stale_replacement\n    self.fail(\"A hash-named synthetic archive and three closed M0 receipts authorized replacement\")\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: A hash-named synthetic archive and three closed M0 receipts authorized replacement\n"
+    },
+    {
+      "test": "test_required_exact_stale_bytes_are_preserved_before_replace (__main__.SnapshotBoundary.test_required_exact_stale_bytes_are_preserved_before_replace)",
+      "traceback": "Traceback (most recent call last):\n  File \".\\build\\native-construction\\m4-final-technical-verification-20261018\\cultural-transfer-correction\\technical-review\\independent_checks.py\", line 124, in test_required_exact_stale_bytes_are_preserved_before_replace\n    self.assertTrue(stale_archive.exists(), \"Exact stale raw bytes were overwritten without archival\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true : Exact stale raw bytes were overwritten without archival\n"
+    },
+    {
+      "test": "test_reversed_old_roles_cannot_authorize_stale_replacement (__main__.SnapshotBoundary.test_reversed_old_roles_cannot_authorize_stale_replacement)",
+      "traceback": "Traceback (most recent call last):\n  File \".\\build\\native-construction\\m4-final-technical-verification-20261018\\cultural-transfer-correction\\technical-review\\independent_checks.py\", line 158, in test_reversed_old_roles_cannot_authorize_stale_replacement\n    self.fail(\"Old role/edge mismatch authorized replacement\")\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Old role/edge mismatch authorized replacement\n"
+    }
+  ],
+  "errors": [],
+  "observations": [
+    {
+      "finding": "F2",
+      "invalid_old_stage": "M0/PROJECT",
+      "old_witness_errors": [
+        "M3 snapshot receipts: receipt chain stage or scope does not match the governed artifact",
+        "M3 snapshot receipts: producer and counter-review receipts must be completed",
+        "M3 snapshot receipts: adjudicator disposition must be accepted, not stale",
+        "M3 snapshot receipts: producer dossier subject_sha256 does not match the governed payload"
+      ],
+      "new_snapshot_complete": true,
+      "fixture": "fixtures\\test_non_m3_closed_chain_cannot_authorize_stale_replacement\\m3.json"
+    },
+    {
+      "finding": "F1",
+      "new_snapshot_complete": true,
+      "stale_sha256": "BFAA801849ED045BDA4F76241196B86297698D3910A270B38D51EF8D980CD397",
+      "required_archive_exists": false,
+      "fixture": "fixtures\\test_required_exact_stale_bytes_are_preserved_before_replace\\m3.json"
+    },
+    {
+      "finding": "F2",
+      "invalid_old_roles": "counter-reviewer/producer/adjudicator",
+      "new_snapshot_complete": true,
+      "fixture": "fixtures\\test_reversed_old_roles_cannot_authorize_stale_replacement\\m3.json"
+    },
+    {
+      "carrier_shape": "NOM-000053",
+      "current_P": "01a13f7a-5bf7-7963-9a3c-e1e18f1bfc1e",
+      "origin_author": "/root/m3_p_species_artifacts",
+      "exact_origin_P": "data\\nomenclature\\batches\\attempts\\M3-N2N4-20261011-0079.rework-01-20261013.producer.json",
+      "unchanged_origin_under_test_identity": true,
+      "wrong_author_and_changed_carrier_rejected": true
+    }
+  ],
+  "formal_before": {
+    "data\\governance\\task-receipts.tsv": "BD351A6B65189A4A4894EAEA2FC52B55F189F9096E5D9600A6EEFDD1B1F5699A",
+    "data\\editorial\\m3-english-naming-snapshot.json": "7B2F5B84A5A0041F13EDBBB6D93DF170180FD63E6FC3E20D3E82333572B24CE8",
+    "data\\editorial\\m2-chinese-nomenclature-snapshot.json": "4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418",
+    "data\\editorial\\pilot-approval.json": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+    "data\\editorial\\style-freeze.json": "693B7C92869313488B1B415434BCC38FA9FC7BB6CAFCF6A55BD04DA28DA1BC80",
+    "data\\editorial\\gate.json": "A872656AE9BA65E139566D3146D92ADE39962284809B4A7A8ACC355A3241417A",
+    "scripts\\novel_pipeline.py": "DA36B77AC43EDFCB44D6A9441C0F1A6BBD5C8A75E6429F19953786A8A55D5D4C"
+  },
+  "formal_after": {
+    "data\\governance\\task-receipts.tsv": "BD351A6B65189A4A4894EAEA2FC52B55F189F9096E5D9600A6EEFDD1B1F5699A",
+    "data\\editorial\\m3-english-naming-snapshot.json": "7B2F5B84A5A0041F13EDBBB6D93DF170180FD63E6FC3E20D3E82333572B24CE8",
+    "data\\editorial\\m2-chinese-nomenclature-snapshot.json": "4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418",
+    "data\\editorial\\pilot-approval.json": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+    "data\\editorial\\style-freeze.json": "693B7C92869313488B1B415434BCC38FA9FC7BB6CAFCF6A55BD04DA28DA1BC80",
+    "data\\editorial\\gate.json": "A872656AE9BA65E139566D3146D92ADE39962284809B4A7A8ACC355A3241417A",
+    "scripts\\novel_pipeline.py": "DA36B77AC43EDFCB44D6A9441C0F1A6BBD5C8A75E6429F19953786A8A55D5D4C"
+  },
+  "protected_formal_files_unchanged": true,
+  "additional_read_paths": [
+    "build\\reports\\nomenclature-qa.json",
+    "data\\editorial\\m2-chinese-nomenclature-snapshot.json",
+    "data\\editorial\\m3-english-naming-snapshot.json",
+    "data\\governance\\task-receipts.tsv",
+    "data\\nomenclature\\batches\\attempts\\M3-N2N4-20261011-0079.final-m2-20261015.producer.json",
+    "data\\nomenclature\\batches\\attempts\\M3-N2N4-20261011-0079.rework-01-20261013.producer.json"
+  ]
+}

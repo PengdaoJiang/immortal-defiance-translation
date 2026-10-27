@@ -1,0 +1,15 @@
+--- a/docs/editorial/termbase-policy.md
++++ b/docs/editorial/termbase-policy.md
+@@ -25,6 +25,12 @@
+ 
+ 表中英文字符串的权威性由该行状态和有效 M3 治理链共同决定；旧表中的 `promoted` 或历史 `approved` 字样不能恢复已失效的接受。任何英文都不得倒灌成中文源流结论，未经当前 N2–N4 接受的值不得进入试译。
+ 
++canonical 词头与已裁受控表层可以有明确的名词／动词构式、大小写、冠词、单复数或全／短式区别。字面一致的既有晋升路径继续有效；确有区别时，可在该 item 的 M3 producer `n4_system_review.promotion_representation` 中逐项声明准确的 item、selected REND、canonical owner、双方中文和英文、关系、理由、条件及证据锁。声明必须属于同一精确 subject 的完整有效独立 P/C/A 链，producer 全文字节由后继 C/A 锁定，所绑定的当前 owner 与 REND 均须已获准。机器仅检查这些实值与追溯绑定，不推导词形、中文同一性或文学优劣；草稿、旧链、错版本和未声明的字面差异不能取得这一晋升依据。该可选说明不新增 owner 或英文变体表，不要求无关对象补填，也不把承载提案本身当作接受。
++
++原 P 的 `canonical_owner_english_form`／`canonical_owner_zh`、`relation_type`、`literary_disposition`、`applicability` 可以原样承载相应实值、关系、判断及条件；与 `owner_english_preferred`／`owner_zh_form`、`relation`、`literary_reason`、`conditions_and_limits` 同时出现时必须一致。显式 TERMVAR 关系须绑定实际 approved 变体、item、owner 及锚；显式 FORM 关系须绑定该 item 的实际中文形式、owner 与锚，并保留准确条件载体及其 hash-locked 附件。字段兼容不转化为词形推断或文学分类枚举。
++
++`proper-name-pinyin-route` 可在本 item 当前完整有效 P/C/A 中，通过既有 `n2_correspondence.disposition`、`source_ids` 及 `justification` 使用中文机构正字法参考。来源保持真实语言、类型、访问日期和限制；仅支持已定姓名结构的转写规则，不证明个体读音、身份或完整英语名称的外部出现。对应 ENPR 继续是 `analytical-equivalent`；中文正字法支持不计入 qualified professional English 或 attested 数量。普通 analytical-equivalent 与 attested 的英语专业来源资格保持原约束，草稿、旧链、错版本及跨 item／source 借用不能授权。
++
+ 对会影响命名或使用的共享词族，应在相关成员间协调构词、派生、大小写与概念边界，保留有证据的词义区别。修真/修仙/修道，神/元神/神识，朱雀，星/星域，逆/逆天，涅，道，尊，以及人物姓名/道号格式，可作为既有检查线索；范围按实际证据和使用影响确定，不按预列清单逐格补研，也不逐章临时决定。“核心术语冻结”仍只是 N4 的验收结果，不是脱离中文考据的另一个阶段。
+ 
+ ## 境界模型

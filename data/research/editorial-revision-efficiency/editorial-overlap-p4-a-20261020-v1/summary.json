@@ -1,0 +1,701 @@
+{
+  "started_at": "2026-10-19T16:23:04.108499+00:00",
+  "mode": "overlap-chain",
+  "case": "p4-a",
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "service_tier": "default",
+  "formal_acceptance": false,
+  "publication": false,
+  "publication_tested": false,
+  "attempts_per_stage": 1,
+  "stages": [
+    {
+      "call_label": "P-final",
+      "role": "P",
+      "phase": "final",
+      "status": "completed",
+      "errors": [],
+      "task_id": "01a154f9-43e7-7403-b203-5214f22f161e",
+      "exit_code": 0,
+      "requested_resume_task_id": null,
+      "request_started_at": "2026-10-19T16:23:04.108499+00:00",
+      "common_input_sha256": "79A8323F364B094BC9FEF6B485024641B5E54B4A6F02A43A1914855BD2ACF4D8",
+      "locked_inputs": [],
+      "cwd": "[historical staging path omitted]",
+      "invoked": true,
+      "output_path": ".\\build\\editorial-overlap-p4-a-20261020-v1\\P-final.json",
+      "prompt_sha256": "D44082AD28B835C96C28ECEFDD0C362DF45D04DF3484524B708B437CF7CF1866",
+      "prompt_bytes": 2309,
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-overlap-P-fq3atlv_",
+        "--color",
+        "never",
+        "--output-last-message",
+        ".\\build\\editorial-overlap-p4-a-20261020-v1\\P-final.json",
+        "--json",
+        "-c",
+        "model_instructions_file=\"./build/editorial-overlap-p4-a-20261020-v1/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "tools.view_image=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-overlap-p4-a-20261020-v1\\final-schema.json",
+        "-"
+      ],
+      "local_call_started_at": "2026-10-19T16:23:04.122627+00:00",
+      "local_call_started_elapsed_seconds": 0.01414199999999255,
+      "local_call_finished_at": "2026-10-19T16:23:37.408955+00:00",
+      "local_call_finished_elapsed_seconds": 33.300422100001015,
+      "observed_task_ids": [
+        "01a154f9-43e7-7403-b203-5214f22f161e"
+      ],
+      "usage": [
+        {
+          "input_tokens": 6219,
+          "cached_input_tokens": 3840,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 967,
+          "reasoning_output_tokens": 732
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "warnings": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "error",
+            "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+          }
+        }
+      ],
+      "tool_events": [],
+      "unknown_item_events": [],
+      "output_sha256": "87E42A65CE9DBCE727F0B8E6AC630D917BECBE5E804F23E3523016B4BCE4BFEA",
+      "output_bytes": 742,
+      "output_text": "{\n  \"conditions\": [\n    \"仅判断原样候选在所给P4—P6范围内的合理性，不构成正式接受或发布。\"\n  ],\n  \"reasons\": [\n    \"候选保留踏剑、长虹掠空与瞬间失去身影的主要动作、形象和速度。\",\n    \"“化作”及“顿时一动”未被明说，但踏剑、虹光疾射、他消失的连续叙述，结合后文继续御剑飞行，自然支持虹光就是王林飞遁形象的理解；没有另设光源的语境依据。\",\n    \"“an instant later”承接飞遁，仍符合瞬间隐去，并未实质延长过程。人物与虹光的联系较原文含蓄，但这是表达显隐差异，不足以构成实质否决理由；也不意味着排除了一切歧义。\"\n  ],\n  \"verdict\": \"accept\"\n}",
+      "decision": {
+        "conditions": [
+          "仅判断原样候选在所给P4—P6范围内的合理性，不构成正式接受或发布。"
+        ],
+        "reasons": [
+          "候选保留踏剑、长虹掠空与瞬间失去身影的主要动作、形象和速度。",
+          "“化作”及“顿时一动”未被明说，但踏剑、虹光疾射、他消失的连续叙述，结合后文继续御剑飞行，自然支持虹光就是王林飞遁形象的理解；没有另设光源的语境依据。",
+          "“an instant later”承接飞遁，仍符合瞬间隐去，并未实质延长过程。人物与虹光的联系较原文含蓄，但这是表达显隐差异，不足以构成实质否决理由；也不意味着排除了一切歧义。"
+        ],
+        "verdict": "accept"
+      },
+      "archived_elapsed_seconds": 33.30247789999703,
+      "completed_elapsed_seconds": 33.303053300012834
+    },
+    {
+      "call_label": "C-pre",
+      "role": "C",
+      "phase": "pre",
+      "status": "completed",
+      "errors": [],
+      "task_id": "01a154f9-43e6-7862-b596-91b1f5e55457",
+      "exit_code": 0,
+      "requested_resume_task_id": null,
+      "request_started_at": "2026-10-19T16:23:04.108499+00:00",
+      "common_input_sha256": "79A8323F364B094BC9FEF6B485024641B5E54B4A6F02A43A1914855BD2ACF4D8",
+      "locked_inputs": [],
+      "cwd": "[historical staging path omitted]",
+      "invoked": true,
+      "output_path": ".\\build\\editorial-overlap-p4-a-20261020-v1\\C-pre.json",
+      "prompt_sha256": "F41A82465EA05DC5A0AC434254392DD9ECB6548D88E5C757C465DA07919BF1B8",
+      "prompt_bytes": 2371,
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-overlap-C-ldaefrci",
+        "--color",
+        "never",
+        "--output-last-message",
+        ".\\build\\editorial-overlap-p4-a-20261020-v1\\C-pre.json",
+        "--json",
+        "-c",
+        "model_instructions_file=\"./build/editorial-overlap-p4-a-20261020-v1/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "tools.view_image=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-overlap-p4-a-20261020-v1\\pre-schema.json",
+        "-"
+      ],
+      "local_call_started_at": "2026-10-19T16:23:04.122793+00:00",
+      "local_call_started_elapsed_seconds": 0.014304500014986843,
+      "local_call_finished_at": "2026-10-19T16:23:36.023632+00:00",
+      "local_call_finished_elapsed_seconds": 31.91510230000131,
+      "observed_task_ids": [
+        "01a154f9-43e6-7862-b596-91b1f5e55457"
+      ],
+      "usage": [
+        {
+          "input_tokens": 6217,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 976,
+          "reasoning_output_tokens": 745
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "warnings": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "error",
+            "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+          }
+        }
+      ],
+      "tool_events": [],
+      "unknown_item_events": [],
+      "output_sha256": "55C102A67A32AB41D36F273594BFBFF80A0AD9903C19AE835EB59A6B3EBFF7C2",
+      "output_bytes": 707,
+      "output_text": "{\n  \"open_questions\": [\n    \"“an instant later”是否实质改变源文时序，还是对瞬间隐没的可容表达？\",\n    \"尚待同身份读取真实P/C锁稿，核验其具体证据与推论。\"\n  ],\n  \"preanalysis\": [\n    \"原文由叙述者确定陈述：王林踏剑即动，化作长虹飞遁，瞬间失去身影。P5兽散、P6继续飞行，支持离开视野而非身体消失。\",\n    \"候选以虹光为运动主语，再用he接回王林；须核验是否保留人化长虹的连贯指向，不能仅凭换主语判错。\",\n    \"仅按所给范围与原样措辞同标比较，不预设原稿优越；可想象的异读不等于实质误读风险。当前未反审、未终裁。\"\n  ]\n}",
+      "preanalysis": {
+        "open_questions": [
+          "“an instant later”是否实质改变源文时序，还是对瞬间隐没的可容表达？",
+          "尚待同身份读取真实P/C锁稿，核验其具体证据与推论。"
+        ],
+        "preanalysis": [
+          "原文由叙述者确定陈述：王林踏剑即动，化作长虹飞遁，瞬间失去身影。P5兽散、P6继续飞行，支持离开视野而非身体消失。",
+          "候选以虹光为运动主语，再用he接回王林；须核验是否保留人化长虹的连贯指向，不能仅凭换主语判错。",
+          "仅按所给范围与原样措辞同标比较，不预设原稿优越；可想象的异读不等于实质误读风险。当前未反审、未终裁。"
+        ]
+      },
+      "archived_elapsed_seconds": 31.916703400027473,
+      "completed_elapsed_seconds": 31.91737809998449
+    },
+    {
+      "call_label": "A-pre",
+      "role": "A",
+      "phase": "pre",
+      "status": "completed",
+      "errors": [],
+      "task_id": "01a154f9-43e4-7a62-9480-1d2746ef82a1",
+      "exit_code": 0,
+      "requested_resume_task_id": null,
+      "request_started_at": "2026-10-19T16:23:04.108499+00:00",
+      "common_input_sha256": "79A8323F364B094BC9FEF6B485024641B5E54B4A6F02A43A1914855BD2ACF4D8",
+      "locked_inputs": [],
+      "cwd": "[historical staging path omitted]",
+      "invoked": true,
+      "output_path": ".\\build\\editorial-overlap-p4-a-20261020-v1\\A-pre.json",
+      "prompt_sha256": "D2EB53BF9A5D64D654A6A7E74DB5B6E5F019594EB5ADB9E78583C635A212F7CD",
+      "prompt_bytes": 2371,
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-overlap-A-ntz_x6fh",
+        "--color",
+        "never",
+        "--output-last-message",
+        ".\\build\\editorial-overlap-p4-a-20261020-v1\\A-pre.json",
+        "--json",
+        "-c",
+        "model_instructions_file=\"./build/editorial-overlap-p4-a-20261020-v1/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "tools.view_image=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-overlap-p4-a-20261020-v1\\pre-schema.json",
+        "-"
+      ],
+      "local_call_started_at": "2026-10-19T16:23:04.123218+00:00",
+      "local_call_started_elapsed_seconds": 0.014729499991517514,
+      "local_call_finished_at": "2026-10-19T16:23:34.349108+00:00",
+      "local_call_finished_elapsed_seconds": 30.240578899974935,
+      "observed_task_ids": [
+        "01a154f9-43e4-7a62-9480-1d2746ef82a1"
+      ],
+      "usage": [
+        {
+          "input_tokens": 6219,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 737,
+          "reasoning_output_tokens": 496
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "warnings": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "error",
+            "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+          }
+        }
+      ],
+      "tool_events": [],
+      "unknown_item_events": [],
+      "output_sha256": "0BD83B4597820BB8FD84D13A2169AF23340B1854750FD00A64F02023EE6B389D",
+      "output_bytes": 757,
+      "output_text": "{\n  \"open_questions\": [\n    \"候选是否仍清楚传达王林化虹飞遁，而非独立虹光？\",\n    \"“an instant later”是否实质改变速度或时序，还是可接受的叙述展开？\"\n  ],\n  \"preanalysis\": [\n    \"原文由叙述者确定陈述：王林踏剑、身动化虹、凌空疾遁，瞬间失去身影；没有人物猜测或限知标记。\",\n    \"随后野兽散去，王林继续御剑飞行，故失去身影不等于行程终止。候选让虹光担任主语，再以he回指王林，人虹关联是待核重点。\",\n    \"原稿与候选须同尺度判断；主语变化本身不构成失真，时序分句也不能仅凭偏好否决。目前仅属预读，尚待同身份阅读真实P/C锁稿，无反审或终裁结论。\"\n  ]\n}",
+      "preanalysis": {
+        "open_questions": [
+          "候选是否仍清楚传达王林化虹飞遁，而非独立虹光？",
+          "“an instant later”是否实质改变速度或时序，还是可接受的叙述展开？"
+        ],
+        "preanalysis": [
+          "原文由叙述者确定陈述：王林踏剑、身动化虹、凌空疾遁，瞬间失去身影；没有人物猜测或限知标记。",
+          "随后野兽散去，王林继续御剑飞行，故失去身影不等于行程终止。候选让虹光担任主语，再以he回指王林，人虹关联是待核重点。",
+          "原稿与候选须同尺度判断；主语变化本身不构成失真，时序分句也不能仅凭偏好否决。目前仅属预读，尚待同身份阅读真实P/C锁稿，无反审或终裁结论。"
+        ]
+      },
+      "archived_elapsed_seconds": 30.24214490002487,
+      "completed_elapsed_seconds": 30.242698699992616
+    },
+    {
+      "call_label": "C-final",
+      "role": "C",
+      "phase": "final",
+      "status": "completed",
+      "errors": [],
+      "task_id": "01a154f9-43e6-7862-b596-91b1f5e55457",
+      "exit_code": 0,
+      "requested_resume_task_id": "01a154f9-43e6-7862-b596-91b1f5e55457",
+      "request_started_at": "2026-10-19T16:23:04.108499+00:00",
+      "common_input_sha256": "79A8323F364B094BC9FEF6B485024641B5E54B4A6F02A43A1914855BD2ACF4D8",
+      "locked_inputs": [
+        {
+          "call_label": "P-final",
+          "role": "P",
+          "task_id": "01a154f9-43e7-7403-b203-5214f22f161e",
+          "output_path": ".\\build\\editorial-overlap-p4-a-20261020-v1\\P-final.json",
+          "output_sha256": "87E42A65CE9DBCE727F0B8E6AC630D917BECBE5E804F23E3523016B4BCE4BFEA",
+          "bytes": 742
+        }
+      ],
+      "cwd": "[historical staging path omitted]",
+      "invoked": true,
+      "output_path": ".\\build\\editorial-overlap-p4-a-20261020-v1\\C-final.json",
+      "prompt_sha256": "3241C5ADC522D5444B586B8D063FD4E5E48DFC007900B9B3F72230B26C84D5B7",
+      "prompt_bytes": 3169,
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-overlap-C-ldaefrci",
+        "--color",
+        "never",
+        "resume",
+        "01a154f9-43e6-7862-b596-91b1f5e55457",
+        "--output-last-message",
+        ".\\build\\editorial-overlap-p4-a-20261020-v1\\C-final.json",
+        "--json",
+        "-c",
+        "model_instructions_file=\"./build/editorial-overlap-p4-a-20261020-v1/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "tools.view_image=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-overlap-p4-a-20261020-v1\\final-schema.json",
+        "-"
+      ],
+      "local_call_started_at": "2026-10-19T16:23:37.412399+00:00",
+      "local_call_started_elapsed_seconds": 33.303854800004046,
+      "local_call_finished_at": "2026-10-19T16:23:49.197253+00:00",
+      "local_call_finished_elapsed_seconds": 45.08869559998857,
+      "observed_task_ids": [
+        "01a154f9-43e6-7862-b596-91b1f5e55457"
+      ],
+      "usage": [
+        {
+          "input_tokens": 16842,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1220,
+          "reasoning_output_tokens": 745
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "warnings": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "error",
+            "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+          }
+        }
+      ],
+      "tool_events": [],
+      "unknown_item_events": [],
+      "output_sha256": "D983CEF4563032791A12AB9530464492FAE5370BE5311CCDB9B1F841BA4310FF",
+      "output_bytes": 760,
+      "output_text": "{\n  \"conditions\": [\n    \"仅接受原样候选在所给P4—P6范围内的表达，不构成正式接受或发布，无须改句或增设前提。\"\n  ],\n  \"reasons\": [\n    \"同意P的接受结论：候选保留踏剑、长虹疾射与瞬间不见，叙述声源及确定度未变。\",\n    \"P关于隐含联系的理由成立，但P6只能佐证持续御剑飞行；虹光与王林的同一性主要由踏剑、疾射、he回指的连续叙述支持，不能说后文独立证明了“化作”。\",\n    \"“an instant later”承接疾射，符合原文先飞遁、随即失去身影的次序。联系较含蓄、起动未明说，但不足以构成实质失真；此判断不排除所有歧义，也不要求候选优于原稿。\"\n  ],\n  \"verdict\": \"accept\"\n}",
+      "decision": {
+        "conditions": [
+          "仅接受原样候选在所给P4—P6范围内的表达，不构成正式接受或发布，无须改句或增设前提。"
+        ],
+        "reasons": [
+          "同意P的接受结论：候选保留踏剑、长虹疾射与瞬间不见，叙述声源及确定度未变。",
+          "P关于隐含联系的理由成立，但P6只能佐证持续御剑飞行；虹光与王林的同一性主要由踏剑、疾射、he回指的连续叙述支持，不能说后文独立证明了“化作”。",
+          "“an instant later”承接疾射，符合原文先飞遁、随即失去身影的次序。联系较含蓄、起动未明说，但不足以构成实质失真；此判断不排除所有歧义，也不要求候选优于原稿。"
+        ],
+        "verdict": "accept"
+      },
+      "archived_elapsed_seconds": 45.090369099983945,
+      "completed_elapsed_seconds": 45.09086009999737
+    },
+    {
+      "call_label": "A-final",
+      "role": "A",
+      "phase": "final",
+      "status": "completed",
+      "errors": [],
+      "task_id": "01a154f9-43e4-7a62-9480-1d2746ef82a1",
+      "exit_code": 0,
+      "requested_resume_task_id": "01a154f9-43e4-7a62-9480-1d2746ef82a1",
+      "request_started_at": "2026-10-19T16:23:04.108499+00:00",
+      "common_input_sha256": "79A8323F364B094BC9FEF6B485024641B5E54B4A6F02A43A1914855BD2ACF4D8",
+      "locked_inputs": [
+        {
+          "call_label": "P-final",
+          "role": "P",
+          "task_id": "01a154f9-43e7-7403-b203-5214f22f161e",
+          "output_path": ".\\build\\editorial-overlap-p4-a-20261020-v1\\P-final.json",
+          "output_sha256": "87E42A65CE9DBCE727F0B8E6AC630D917BECBE5E804F23E3523016B4BCE4BFEA",
+          "bytes": 742
+        },
+        {
+          "call_label": "C-final",
+          "role": "C",
+          "task_id": "01a154f9-43e6-7862-b596-91b1f5e55457",
+          "output_path": ".\\build\\editorial-overlap-p4-a-20261020-v1\\C-final.json",
+          "output_sha256": "D983CEF4563032791A12AB9530464492FAE5370BE5311CCDB9B1F841BA4310FF",
+          "bytes": 760
+        }
+      ],
+      "cwd": "[historical staging path omitted]",
+      "invoked": true,
+      "output_path": ".\\build\\editorial-overlap-p4-a-20261020-v1\\A-final.json",
+      "prompt_sha256": "867FDE9745667BD775F0A66E8AB789BEE49DB759F8FDD1D14099E92E42C4479B",
+      "prompt_bytes": 4032,
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-overlap-A-ntz_x6fh",
+        "--color",
+        "never",
+        "resume",
+        "01a154f9-43e4-7a62-9480-1d2746ef82a1",
+        "--output-last-message",
+        ".\\build\\editorial-overlap-p4-a-20261020-v1\\A-final.json",
+        "--json",
+        "-c",
+        "model_instructions_file=\"./build/editorial-overlap-p4-a-20261020-v1/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "tools.view_image=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-overlap-p4-a-20261020-v1\\final-schema.json",
+        "-"
+      ],
+      "local_call_started_at": "2026-10-19T16:23:49.200255+00:00",
+      "local_call_started_elapsed_seconds": 45.0916890000226,
+      "local_call_finished_at": "2026-10-19T16:24:03.279023+00:00",
+      "local_call_finished_elapsed_seconds": 59.17044539999915,
+      "observed_task_ids": [
+        "01a154f9-43e4-7a62-9480-1d2746ef82a1"
+      ],
+      "usage": [
+        {
+          "input_tokens": 16883,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 957,
+          "reasoning_output_tokens": 496
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "warnings": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "error",
+            "message": "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  session-flags: `tools.view_image` is ignored."
+          }
+        }
+      ],
+      "tool_events": [],
+      "unknown_item_events": [],
+      "output_sha256": "7C02158BBBA09BF0969AAA3E58C40B99E843E59F199FA6107B65E11ED292B762",
+      "output_bytes": 700,
+      "output_text": "{\"conditions\":[\"仅适用于原样候选及所给P4—P6，不需改句或增设前提，不构成正式接受或发布。\"],\"reasons\":[\"接受P的保留主要动作与速度之判断，并采纳C的证据限定：P6仅佐证继续御剑，人虹关联主要来自踏剑、虹光疾射及he回指的连续叙述。\",\"对照原文，候选虽未明说“化作”“顿时一动”，仍自然呈现王林化虹飞遁、瞬间隐去；“an instant later”未造成实质延宕，叙述声源与确定度未变。\",\"沿用预读所列核查点并对原稿、候选采用同一标准，联系较含蓄不足以否决；此接受不宣称消除所有歧义或候选优于原稿。\"],\"verdict\":\"accept\"}",
+      "decision": {
+        "conditions": [
+          "仅适用于原样候选及所给P4—P6，不需改句或增设前提，不构成正式接受或发布。"
+        ],
+        "reasons": [
+          "接受P的保留主要动作与速度之判断，并采纳C的证据限定：P6仅佐证继续御剑，人虹关联主要来自踏剑、虹光疾射及he回指的连续叙述。",
+          "对照原文，候选虽未明说“化作”“顿时一动”，仍自然呈现王林化虹飞遁、瞬间隐去；“an instant later”未造成实质延宕，叙述声源与确定度未变。",
+          "沿用预读所列核查点并对原稿、候选采用同一标准，联系较含蓄不足以否决；此接受不宣称消除所有歧义或候选优于原稿。"
+        ],
+        "verdict": "accept"
+      },
+      "archived_elapsed_seconds": 59.172523899993394,
+      "completed_elapsed_seconds": 59.17300409998279
+    }
+  ],
+  "errors": [],
+  "case_complete": true,
+  "timing_boundary": "One request T0 before extraction through final chain archival; queue/inference not separable.",
+  "interpretation": "Pre-reading is not C/A review. Final chain is experimental, not formal acceptance or SLO certification.",
+  "cases_spec_sha256": "F5F526EEE336D017A182FE95614489F5BE498AB0AD9604A3896FF42875B723D5",
+  "pilot_sha256": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+  "common_input": {
+    "case": "p4-a",
+    "source_rows": [
+      [
+        "SU-000058-P0004",
+        "　　王林踏在飞剑上，身子顿时一动，化作一道长虹，挂空而遁，瞬间就失去了身影。",
+        "2DBAD2F0E8CD062CE108D52504AE45A437EB8E87F7790D5218EBDADA085F7263"
+      ],
+      [
+        "SU-000058-P0005",
+        "　　地面上趴伏的野兽，此时纷纷露出松懈的神情，一个个连忙一哄而散。",
+        "51CFA2550CB75040A6BD666B7152884D0F1DA25BA10146B0D6F3CFA6F05AE88C"
+      ],
+      [
+        "SU-000058-P0006",
+        "　　绕过恒岳峰，王林脚踏飞剑，迎着罡风，急速飞行，地面上的山脉、丛林、村庄一个个变的极小，在他脚下飞快略过。",
+        "97F5DF75410D3FE4A015A0647FCDC3D1973A88CB218EC7603389CA07EDAC69D1"
+      ]
+    ],
+    "original_P4_english": "Wang Lin stepped onto the flying sword. In an instant he shot across the sky in a long streak of rainbow light and vanished.",
+    "exact_candidate": "Wang Lin stepped onto the flying sword. A long streak of rainbow light shot across the sky; an instant later, he was gone.",
+    "candidate_origin": "fixed controlled experimental P4 proposal; not approved translation",
+    "decision_contract": "对原稿和候选采用同一可接受性标准，不预设原稿最优。多个不同表达可以同时忠实；候选无需胜过原稿或证明原稿错误。区分具体增删、声源或确定度冲突、语境中有依据的误读风险与表达偏好；仅存在另一种可想象读法不足以否决，也不能因未发现问题就声称完备证明。拒绝须指出给定源文或条件与准确候选之间的实质问题，接受须说明成立依据；证据确实不足则未决。仍只能判断原样候选与已给范围，不靠改句或补造条件接受。"
+  },
+  "common_input_sha256": "79A8323F364B094BC9FEF6B485024641B5E54B4A6F02A43A1914855BD2ACF4D8",
+  "base_instructions_sha256": "E55424BA68D1DB0555D96ED0AF431EE3D9685CD3A417F59D5C4E25E015909A0E",
+  "invocation_overrides": [
+    "model_instructions_file=\"./build/editorial-overlap-p4-a-20261020-v1/reading-instructions.txt\"",
+    "features.shell_tool=false",
+    "tools.view_image=false",
+    "features.apps=false",
+    "features.multi_agent=false",
+    "features.memories=false",
+    "features.code_mode.enabled=false"
+  ],
+  "experimental_final_decision": {
+    "conditions": [
+      "仅适用于原样候选及所给P4—P6，不需改句或增设前提，不构成正式接受或发布。"
+    ],
+    "reasons": [
+      "接受P的保留主要动作与速度之判断，并采纳C的证据限定：P6仅佐证继续御剑，人虹关联主要来自踏剑、虹光疾射及he回指的连续叙述。",
+      "对照原文，候选虽未明说“化作”“顿时一动”，仍自然呈现王林化虹飞遁、瞬间隐去；“an instant later”未造成实质延宕，叙述声源与确定度未变。",
+      "沿用预读所列核查点并对原稿、候选采用同一标准，联系较含蓄不足以否决；此接受不宣称消除所有歧义或候选优于原稿。"
+    ],
+    "verdict": "accept"
+  },
+  "failed_stages": [],
+  "usage_event_sum_original_not_cost": {
+    "input_tokens": 52380,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4857,
+    "reasoning_output_tokens": 3214
+  },
+  "usage_complete": true,
+  "usage_totals": {
+    "input_tokens": 39944,
+    "cached_input_tokens": 3840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3144,
+    "reasoning_output_tokens": 1973
+  },
+  "usage_note": "Corrected offline without model rerun: exec resume emits cumulative session usage, confirmed against the C session token_count total/last fields. Sum only the latest observed counters per real task ID. Original erroneous event sum retained above; raw events, literary outputs, locks and timing unchanged. Not billing credits; reasoning is included in output.",
+  "total_seconds": 59.17562390002422,
+  "final_chain_ready_within_30_seconds": false,
+  "timing_note": "Includes all turns, extraction, joins and first summary archive; excludes final timing-metadata rewrite."
+}

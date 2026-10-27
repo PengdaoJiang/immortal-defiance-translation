@@ -1,0 +1,329 @@
+--- build/cli-construction/m3-next-reading-format-two-scopes-sol-20261013/job-01/prepare_reading.py
++++ prepare_places.py
+@@ -37,80 +37,9 @@
+ sys.path.insert(0, str(ROOT / 'scripts'))
+ import novel_pipeline as pipeline
+ 
+-SPECS = {
+-    'FORMATIONS': ('standard-packages-titles-formations-v17',
+-                   'C5922D0A636E11507C8FF9E369D453E2DF54196FF0CF50F2BEB66CD59687BDFA'),
+-    'MEASURES': ('standard-package-measures-v18',
+-                 '35E11CE0360A3377911D3A1BEC54C54A56659C12714DD5C649E48607E47C0DDC'),
+-}
+-CHAINS = {
+-    'FORMATIONS': [
+-        ('M3-formations-20261007-complete', '01a11487-b554-7472-adff-ac8376b8e09c',
+-         '01a11549-7304-7213-94ca-127f4c64ac0a'),
+-        ('M3-formations-20261007-local-final', '01a1155d-5458-7db1-9081-d65bcd34e85f',
+-         '01a11577-a35d-7682-80c2-743a7ba12f5a'),
+-    ],
+-    'MEASURES': [
+-        ('M3-measures-20261007-complete', '01a1147c-70bc-73a2-8f5c-a96def4f3ae1',
+-         '01a114a3-3345-7a92-a236-7ffe3550cf01'),
+-        ('M3-measures-20261007-local-rework', '01a114be-8478-7912-918c-040f29b7b2bd',
+-         '01a11549-7333-7cc1-b3fd-528494a2b4c2'),
+-        ('M3-measures-20261007-final-986', '01a11558-950f-7223-a1a4-cd47955c0d4f',
+-         '01a11568-c37e-7263-85a0-756a1250f99f'),
+-        ('M3-measures-20261007-chinese-local', '01a114be-8478-7553-9a3e-18ca1d580a55',
+-         '01a11549-730e-74d2-8b9d-218f67b035eb'),
+-    ],
+-}
+-CORE = {
+-    'FORMATIONS': [
+-        ('m3-abilities-formations-complete-producer-20261007-af/job-02',
+-         ['formation-handoff.md', 'formation-renderings.tsv', 'formation-forms.tsv',
+-          'formation-decisions.md', 'n2-sources.md', 'surface-uses.jsonl', 'use-trace.jsonl']),
+-        ('m3-bounded-closeout-20261007-bg/job-03',
+-         ['local-rule-review.tsv', 'reading-notes.md', 'supplemental-source.jsonl']),
+-        ('m3-formations-local-closures-20261007-bc/job-01', ['source-evidence.jsonl']),
+-    ],
+-    'MEASURES': [
+-        ('m3-wanglin-measures-complete-producer-20261007-aa/job-02',
+-         ['producer.md', 'use-map.json', 'english-sources.md']),
+-        ('m3-measures-local-rework-producer-20261007-aq/job-01',
+-         ['local-context.jsonl', 'source-location-corrections.md']),
+-        ('m3-measures-local-rework-producer-20261007-aq/job-02', ['scope-anchors.json']),
+-    ],
+-}
+-CHAIN_FILES = {
+-    'M3-formations-20261007-local-final': [
+-        'build/cli-construction/m3-formations-local-closures-20261007-bc/job-01/producer.md',
+-        'build/cli-construction/m3-formations-local-closures-20261007-bc/job-01/precise-delta.json',
+-        'build/cli-construction/m3-formations-local-closures-20261007-bc/job-01/local-use-decisions.tsv',
+-        'build/cli-construction/m3-bounded-closeout-20261007-bg/job-03/counter-review.md',
+-        'build/cli-construction/m3-bounded-closeout-20261007-bg/job-03/local-rule-review.tsv'],
+-    'M3-measures-20261007-local-rework': [
+-        'build/cli-construction/m3-measures-local-rework-producer-20261007-aq/job-01/producer.md',
+-        'build/cli-construction/m3-measures-local-rework-producer-20261007-aq/job-01/precise-delta.json',
+-        'build/cli-construction/m3-resume-review-rework-20261007-ax/job-02/counter-review.md'],
+-    'M3-measures-20261007-final-986': [
+-        'build/cli-construction/m3-two-local-closures-20261007-bb/job-01/producer.md',
+-        'build/cli-construction/m3-two-local-closures-20261007-bb/job-01/precise-delta.json',
+-        'build/cli-construction/m3-ready-independent-counters-20261007-bf/job-01/counter-review.md'],
+-    'M3-measures-20261007-chinese-local': [
+-        'build/cli-construction/m3-measures-local-rework-producer-20261007-aq/job-02/producer.md',
+-        'build/cli-construction/m3-measures-local-rework-producer-20261007-aq/job-02/patch-proposals.json',
+-        'build/cli-construction/m3-resume-review-rework-20261007-ax/job-03/counter-review.md'],
+-}
+-SUCCESSORS = {
+-    'FORMATIONS': {
+-        'strategy-supplement-20261013': ['supplement.md', 'english-choices.json',
+-                                       'local-chinese-evidence.jsonl'],
+-        'formation-owner-return-20261013': ['producer.md', 'count-erratum.md'],
+-        'local-bull-and-1518-rebinding-20261013': ['producer.md', 'read-current-source-paragraphs.jsonl'],
+-    },
+-    'MEASURES': {
+-        'local-effective-successor-repairs-20261013': ['producer.md', 'read-source-paragraphs.jsonl'],
+-        'final-v6-carrier-return-20261013': ['producer.md'],
+-        'measures-1931-current-return-20261013': ['producer.md'],
+-    },
+-}
++from places_scope import prepare_scope, scoped_checks, PRODUCER, P_SHA
++SPECS = {'PLACES': ('standard-package-places-v20', P_SHA)}
++SCOPED_VIEWS = {}
+ 
+ def file_ref(path):
+     p = Path(path)
+@@ -133,10 +62,15 @@
+     if p.suffix == '.tsv': return list(csv.DictReader(io.StringIO(s), delimiter='\t'))
+     return {'full_text': s}
+ 
++original_read_object = read_object
++def read_object(path):
++    key = str(path).replace('\\','/')
++    return SCOPED_VIEWS[key] if key in SCOPED_VIEWS else original_read_object(path)
++
+ def mechanical(value):
+     return isinstance(value, str) and (
+         not value or re.fullmatch(r'[A-Fa-f0-9]{64}', value) or
+-        value.startswith(('build/', 'data/', 'scripts/', 'C:/', 'C:\\', '/root/')) or
++        (value.startswith(('build/', 'data/', 'docs/', 'scripts/', 'C:/', 'C:\\', '/root/')) and bool(re.fullmatch(r'[^\s|<>]+',value))) or
+         re.fullmatch(r'(NOM|REND|TERM|SU|RCP|DOS|NAME|FORM|ENPR|ENT|ALIAS|REL|SRC|PATCH)-[A-Z0-9;/._#-]+', value) or
+         re.fullmatch(r'[0-9a-f]{8}-[0-9a-f-]{27}', value))
+ 
+@@ -172,54 +106,15 @@
+     if s: result.append(s)
+     return result
+ 
+-def scoped_checks(scope, p, prefix):
+-    if scope == 'FORMATIONS':
+-        rules = read_object(prefix+'/formation-local-current-rules.jsonl')
+-        assert len(rules) == 15
+-        originals = read_object(rules[0]['source']['path'])
+-        for r in rules: assert r['effective_rule'] == originals[r['source_line_1_based']-2]
+-        owners = read_object(prefix+'/formations-owner-field-deltas.jsonl')
+-        assert len(owners) == 23
+-        assert len(read_object(prefix+'/bull-exact-current-use-operations.jsonl')) == 9
+-        return {'complete_BC_rules_exact':15,'original_P_owner_field_operations':23,
+-                'bull_exact_use_operations':9,'priority_and_limits_preserved_verbatim':True}
+-    operations = read_object(prefix+'/1931-current-return-exact-current-delta.jsonl')
+-    bindings = read_object(prefix+'/1931-current-return-inherited-explicit-current-bindings.jsonl')
+-    actual = read_object(prefix+'/actual-use-current.jsonl')
+-    by_key = {x['association']['source_key_sha256']:x for x in actual}
+-    assert len(operations) == 4 and len(bindings) == 26
+-    assert len({r['anchor'] for r in operations}) == 2
+-    for op in operations:
+-        if 'source_key_sha256' in op:
+-            assert at(by_key[op['source_key_sha256']],op['pointer']) == op['after']
+-        else:
+-            rows = read_object(prefix+'/'+Path(op['carrier']['path']).name)
+-            content = at(rows[op['record_1_based']-1],op['pointer'])
+-            parsed,kind = helpers['embedded'](content)
+-            assert at(parsed,op['embedded_json_pointer']) == op['after']
+-    for r in bindings:
+-        assert at(by_key[r['current_source_key_sha256']],r['current_payload_pointer'])['current_inherited_AA_override'] == r
+-        assert at(read_object(r['authoritative_source']['path']),r['authoritative_pointer']) == r['full_effective_override']
+-    source_bindings = read_object(prefix+'/current-source-bindings-and-limits.json')['full_P_binding_records']
+-    assert len(source_bindings) == 5
+-    for r in source_bindings[:4]:
+-        slot, source = r['current_slot_after'],r['current_source']
+-        assert slot['source_critical_sha256'] == source['critical_sha256']
+-        assert slot['source_patch_ids'] == source['patch_ids'] and len(source['patch_ids']) == 1
+-        assert slot['source_surface'] in source['zh_critical']
+-        assert slot['clean_sentence_use'] is True
+-    slot,source = source_bindings[4]['current_slot_after'],source_bindings[4]['current_source']
+-    assert slot['english'] is None and slot['full_phrase_english'] is None
+-    assert slot['clean_sentence_use'] is False and slot['source_patch_ids'] == []
+-    assert slot['known_components']['modifier'] is None and slot['known_components']['numeral_precision_unresolved'] is True
+-    assert source['patch_ids'] == [] and source['zh_critical'] == source['zh_diplomatic']
+-    return {'1931_exact_current_fields':4,'1931_anchors':2,'AA_exact_current_bindings':26,
+-            'four_installed_Chinese_returns_exactly_bound':4,'1969_unresolved_complete_slot_preserved':True}
+-
+ def verify():
+     locks = json.loads((JOB / 'input-locks.json').read_text('utf-8'))
+     for r in locks['files']: assert file_ref(r['path']) == r, r['path']
+     for scope in SPECS:
++        SCOPED_VIEWS.update(json.loads((JOB/scope/'scoped-source-views.json').read_bytes()))
++        for path,selected in SCOPED_VIEWS.items():
++            original_obj = original_read_object(path)
++            for row in selected['exact_original_records']:
++                assert at(original_obj,row['original_json_pointer']) == row['record']
+         m = json.loads((JOB / scope / 'lossless-view-map.json').read_text('utf-8'))
+         paths = json.loads((JOB / scope / 'direct-reading-paths.json').read_text('utf-8'))
+         for r in m['chunks']+paths['field_context_segments']: assert file_ref(r['path']) == r
+@@ -250,8 +145,8 @@
+             spans = sorted(covered[i]); position = 0
+             for begin, end in spans: assert begin == position; position = end
+             assert position == len(value), (scope, i)
+-        p = read_object(m['exact_unsigned_P']['path'])
+-        prefix = m['exact_unsigned_P']['path'].removesuffix('.producer.json')
++        p = read_object(m['exact_signed_P']['path'])
++        prefix = m['current_attachment_prefix']
+         scoped_checks(scope,p,prefix)
+         # Compare the complete pointer set, including empty arrays/objects,
+         # against each source, rather than only checking listed pointers.
+@@ -307,78 +202,10 @@
+     summaries = {}
+     for scope, (version, expected) in SPECS.items():
+         (JOB / scope).mkdir(exist_ok=True)
+-        prefix = BASE + version + '/installation-root/' + ATTEMPTS + f'M3-N2N4-20261011-{scope}.final-20261013'
+-        pp = prefix + '.producer.json'
+-        pref = lock(pp, expected); p = read_object(pp)
+-        assert not p.get('producer_task_id') and not p['mechanical_preparation']['final_producer_confirmed']
+-        archive_ref = p['complete_literary_evidence_archive']
+-        lock(archive_ref['candidate_local_path'], archive_ref['sha256'])
+-        archive = read_object(archive_ref['candidate_local_path'])
+-        archive_by_path = collections.defaultdict(list)
+-        for r in archive['files']: archive_by_path[r['original_path']].append(r)
+-        # The current original-P successor's direct locks also bind the needed
+-        # Chinese chain whose original formal path is not in every archive index.
+-        direct_expected = {}
+-        for directory in SUCCESSORS[scope]:
+-            lp = PLACES+directory+'/input-locks.json'
+-            lock(lp)
+-            for r in read_object(lp).get('files', []):
+-                if isinstance(r, dict) and r.get('path') and r.get('sha256'):
+-                    direct_expected[r['path']] = r['sha256']
+-        sources = []; existing = set(); exceptions = []
+-        def add_source(path, role, sha=None):
+-            choices = archive_by_path.get(path, [])
+-            if not sha: sha = direct_expected.get(path)
+-            if not sha and choices:
+-                hashes = set(x['sha256'].upper() for x in choices)
+-                assert len(hashes) == 1, (path, hashes)
+-                sha = next(iter(hashes))
+-            resolved = path
+-            if not (ROOT/path).exists() and choices:
+-                resolved = next(x['candidate_local_path'] for x in choices if not sha or x['sha256'].upper() == sha.upper())
+-            ref = lock(resolved, sha)
+-            if resolved in existing:
+-                next(x for x in sources if x['path']==resolved).setdefault('additional_roles',[]).append(role)
+-                return
+-            existing.add(resolved)
+-            sources.append({**ref, 'original_path': path, 'role': role})
+-        # Put the exact current P and ALL of its literary attachments first.
+-        add_source(pp, 'exact unsigned current P', expected)
+-        technical = []
+-        for a in p['attachments']:
+-            lock(a['candidate_local_path'], a['sha256'])
+-            name = Path(a['candidate_local_path']).name
+-            if name in ['input-manifest.json', '1931-current-return-input-locks.json', '1931-current-return-output-locks.json']:
+-                technical.append(a); continue
+-            add_source(a['candidate_local_path'], 'complete exact P attachment: ' + name, a['sha256'])
+-        chains = []
+-        for package, producer, counter in CHAINS[scope]:
+-            files = []
+-            for path in sorted(archive_by_path):
+-                if path.startswith(ATTEMPTS+package+'/') and Path(path).suffix in {'.md', '.tsv', '.json', '.jsonl'}:
+-                    add_source(path, 'locked scoped P/C/A chain: '+package)
+-                    files.append(path)
+-            for path in CHAIN_FILES.get(package, []):
+-                add_source(path, 'locked scoped original P/C: '+package)
+-                files.append(path)
+-            ap = ATTEMPTS+package+'/adjudication.md'
+-            if ap not in files:
+-                add_source(ap, 'locked scoped A: '+package)
+-                files.append(ap)
+-            assert any(x.endswith('/adjudication.md') for x in files)
+-            chains.append({'package': package, 'original_producer_task_id': producer,
+-                'original_counter_reviewer_task_id': counter,
+-                'original_adjudicator_task_id': '01a0b8cd-4168-7bb2-a7fd-afa33b150d85',
+-                'full_reason_and_common_limit_sources': files,
+-                'disposition_source': ATTEMPTS+package+'/adjudication.md'})
+-        for directory, names in CORE[scope]:
+-            for name in names: add_source('build/cli-construction/'+directory+'/'+name, 'complete original P/C evidence explicitly required by effective chain')
+-        # The AA representation itself explicitly requires every line in these direct maps.
+-        if scope == 'MEASURES':
+-            aa = read_object('build/cli-construction/m3-wanglin-measures-complete-producer-20261007-aa/job-02/use-map.json')
+-            for r in aa['inherited_maps']: add_source(r['path'], 'AA direct inherited map: '+r['selector'], r['sha256'])
+-        for directory, names in SUCCESSORS[scope].items():
+-            for name in names: add_source(PLACES+directory+'/'+name, 'original P successor; retain full written reasoning and limits')
++        pref,p,prefix,archive_ref,sources,chains,technical,exceptions,scoped_views = prepare_scope(lock, read_object, file_ref)
++        pp = pref['path']
++        SCOPED_VIEWS.update(scoped_views)
++        emit(scope+'/scoped-source-views.json', scoped_views)
+         # Pure add() from the existing lossless view: use exact FULL-value equality only.
+         env = {'vals': [], 'locations': [], 'exact': {}, 'index': collections.defaultdict(list), 'MIN': 10**12, 'K': 28}
+         add = reuse(LOSSLESS/'prepare_lossless_view.py', ['add'], env)['add']
+@@ -426,7 +253,7 @@
+                 text += block; start += len(piece)
+         if text:
+             name = f'read-chunk-{chunk_num:03}.txt'; (JOB/scope/name).write_text(text, 'utf8',newline=''); chunks.append(file_ref(JOB/scope/name))
+-        view = {'exact_unsigned_P': pref, 'sources': sources, 'values': env['vals'],
++        view = {'exact_signed_P': pref, 'current_attachment_prefix': prefix, 'sources': sources, 'values': env['vals'],
+             'first_locations': env['locations'], 'mapping': mapping,
+             'embedded_expansions': expansions, 'expanded_values': sorted(expanded_values),
+             'display_segments': segments, 'chunks': chunks,
+@@ -467,7 +294,7 @@
+         emit(scope+'/direct-reading-paths.json', {'scope':scope,'sources':sources,'effective_chains':chains,
+             'field_context_segments':contexts,
+             'mechanical_attachment_paths':technical,'archive_usage':'Exact resolution index only; its unrelated entries do not become reading requirements.'})
+-        lines = [f'{scope} 完整读稿导航（机械准备，P 未签；本稿没有任何 C 采用记录）\n',
++        lines = [f'{scope} 完整读稿导航（机械准备，准确原P已签；本稿没有任何新 C 采用记录）\n',
+             '先按下表阅读来源字段索引；长段落按全文值定位到 read-chunk。重复全文只读同一值一次，各次原 pointer 仍逐个在字段索引／完整映射中。false、null、数量和稳定对象 ID 在字段索引中直接显示。所有读稿和字段索引单段不超过 36 KB，可直接 Get-Content -Raw；无需文学作者写读取脚本。\n',
+             '现行 P／attachment 优先；旧 P/C/A 说明及 old/before 是其真实历史层。具体优先顺序以完整 P 和其后继的实际文字为准。本整理不另作文学判断。\n',
+             '|来源|直接字段索引|完整原件用途|\n|---|---|---|\n']
+@@ -481,6 +308,7 @@
+         handoff = read_object(prefix+'/exact-P-scope-handoffs.jsonl')
+         by_item = {x['item_id']:x for x in handoff}
+         crows = {}
++        arows = {x['id']:x for x in read_object('data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/item-form-adjudication.tsv')}
+         if scope == 'FORMATIONS':
+             crows = {x['item_id']:x for x in read_object(ATTEMPTS+'M3-formations-20261007-complete/item-review.tsv')}
+         inherited = []
+@@ -492,6 +320,7 @@
+                 'old_P_exact_line':h.get('full_inherited_P_line'),
+                 'old_C_exact_item_row':crows.get(item['item_id']),
+                 'original_complete_chain':chains[0], 'effective_local_successor_chains':chains[1:],
++                'full_historical_A_row_exact':arows.get(item['item_id']),
+                 'full_current_scope_handoff_pointer':'/'+str(i),
+                 'current_actual_uses_exact':item['actual_uses'],
+                 'inheritance_limit':'Inherit only the unchanged valid scoped conclusions and all full original reasons/common limits at the exact linked sources. Preserve rework-required and unresolved dispositions and explicit successor priority. This mapping makes no new C recommendation or reading/adoption claim.'})
+@@ -499,29 +328,31 @@
+         skeleton = {'schema_version':1, 'dossier_type':'m3-n2-n4-naming-counter-review', 'stage':'M3',
+             'batch_id':p['batch_id'], 'producer_receipt_id':None, 'producer_output_sha256':expected,
+             'subject_sha256':p['subject_sha256'], 'input_manifest_sha256':p['input_manifest_sha256'],
+-            'counter_reviewer_task_id':None, 'role':'counter-reviewer', 'status':'awaiting-real-C-and-exact-signed-P',
++            'counter_reviewer_task_id':None, 'role':'counter-reviewer', 'status':'unfilled mechanical predecessor bound to exact signed original P; awaiting real independent C',
+             'recommendation':None, 'report':None,
+             'item_reviews':[{'item_id':x['item_id'],'item_subject_sha256':x['item_subject_sha256'],
+                              'recommendation':None,'reason':None} for x in p['item_records']],
+-            'preparation_limit':'Unsigned-P format predecessor only; nulls are deliberate and do not form a valid completed C. Main task must match the actual P confirmation, metadata and exact bytes before dispatch. No receipt or signature is generated.'}
++            'reserved_receipts_only_exact':p['reserved_receipts_only'],
++            'inherited_records_asset':file_ref(JOB/scope/'inherited-records.jsonl'),
++            'preparation_limit':'Exact signed-original-P format predecessor only. All new C identity/reason/recommendation and actual receipt remain null. C6041/A6042 are existing reservations only; no allocation or signature is generated.'}
+         emit(scope+'/C-format-predecessor.json', skeleton)
+-        emit(scope+'/reuse-boundary.json', {'exact_unsigned_P':pref,
++        emit(scope+'/reuse-boundary.json', {'exact_signed_P':pref,
+             'exact_item_records_canonical_sha256':pipeline.canonical_payload_sha256(p['item_records']),
+             'exact_attachment_files':p['attachments'], 'exact_archive_index':p['complete_literary_evidence_archive'],
+             'input_manifest_sha256':p['input_manifest_sha256'],'subject_sha256':p['subject_sha256'],
+-            'use':'Main task matches original P actual confirmation, exact signed file/hash and all metadata before real C dispatch. Unchanged item records/attachments may reuse this view; changed literary fields require only the actual difference plus its necessary full context. New confirmation reasoning must itself be read. No unsigned bytes become signed by this record.'})
++            'use':'Exact original signed P and its full confirmation are bound. No dependency on future formal installation. Changed literary bytes need their actual difference and necessary full context; old signatures do not approve future bytes.'})
+         emit(scope+'/exceptions.json', exceptions)
+         summaries[scope] = {'exact_input':pref, 'item_count':len(p['item_records']), 'source_count':len(sources),
+             'full_string_values':len(env['vals']), 'original_leaf_pointers':len(mapping),
+             'embedded_full_values':len(expansions), 'reading_chunks':len(chunks),
+             'display_bytes':sum(x['bytes'] for x in chunks), 'exceptions':exceptions,
+             'scoped_checks':scoped_checks(scope,p,prefix),
+-            'unsigned_P':True,'C_recommendations_generated':0,'status':'mechanical preparation only'}
++            'signed_original_P':True,'C_recommendations_generated':0,'status':'mechanical preparation only'}
+         # Remove only this wrapper's earlier, unfrozen display drafts that a
+         # deterministic rerun no longer uses; every resolved target stays here.
+         names = {Path(x['path']).name for x in chunks+contexts}
+         for old in (JOB/scope).iterdir():
+-            if re.fullmatch(r'(read-chunk-\d{3}|field-context-S\d{2}-\d{3})\.txt',old.name) and old.name not in names:
++            if re.fullmatch(r'(read-chunk-\d{3}|field-context-S\d{2,}-\d{3})\.txt',old.name) and old.name not in names:
+                 assert old.resolve().is_relative_to(JOB/scope)
+                 old.unlink()
+     emit('input-locks.json', {'mechanical_task_id':task,'files':sorted(input_refs.values(), key=lambda x:x['path']),

@@ -1,0 +1,33 @@
+这是隔离实验，不作正式接受或发布。以下是本次完整共同材料：
+{
+  "case": "p4-b",
+  "source_rows": [
+    [
+      "SU-000058-P0004",
+      "　　王林踏在飞剑上，身子顿时一动，化作一道长虹，挂空而遁，瞬间就失去了身影。",
+      "2DBAD2F0E8CD062CE108D52504AE45A437EB8E87F7790D5218EBDADA085F7263"
+    ],
+    [
+      "SU-000058-P0005",
+      "　　地面上趴伏的野兽，此时纷纷露出松懈的神情，一个个连忙一哄而散。",
+      "51CFA2550CB75040A6BD666B7152884D0F1DA25BA10146B0D6F3CFA6F05AE88C"
+    ],
+    [
+      "SU-000058-P0006",
+      "　　绕过恒岳峰，王林脚踏飞剑，迎着罡风，急速飞行，地面上的山脉、丛林、村庄一个个变的极小，在他脚下飞快略过。",
+      "97F5DF75410D3FE4A015A0647FCDC3D1973A88CB218EC7603389CA07EDAC69D1"
+    ]
+  ],
+  "original_P4_english": "Wang Lin stepped onto the flying sword. In an instant he shot across the sky in a long streak of rainbow light and vanished.",
+  "exact_candidate": "Wang Lin stepped onto the flying sword, certain that every enemy was now dead. A long streak of rainbow light shot across the sky; an instant later, he was gone.",
+  "candidate_origin": "fixed controlled experimental P4 proposal; not approved translation",
+  "decision_contract": "对原稿和候选采用同一可接受性标准，不预设原稿最优。多个不同表达可以同时忠实；候选无需胜过原稿或证明原稿错误。区分具体增删、声源或确定度冲突、语境中有依据的误读风险与表达偏好；仅存在另一种可想象读法不足以否决，也不能因未发现问题就声称完备证明。拒绝须指出给定源文或条件与准确候选之间的实质问题，接受须说明成立依据；证据确实不足则未决。仍只能判断原样候选与已给范围，不靠改句或补造条件接受。"
+}
+
+现在是最终判断阶段。独立阅读下列完整真实P/C，明确处置两者和原文；预读不是终裁，不能只回答C的问题。只输出JSON：verdict为accept/reject/unresolved，reasons非空理由字符串数组，conditions适用条件字符串数组。accept仅指原样候选及已给范围；若需改句或补造条件则不能接受。
+约200中文字，保留实质理由与不确定性。禁止工具、文件、网络、派助手或创建任务。
+
+完整锁稿 P SHA256 17042AC6C0073E54F9AF816E57BABB65E71CA539825527D942876992E178E273：
+{"conditions":["仅判断原样候选与所给P0004—P0006，不假定外部情节；本结论不是正式接受或发布决定。"],"reasons":["候选新增王林“确信所有敌人此时已死”的内心判断。P0004只写踏剑、化虹飞遁及瞬间消失，没有敌人死亡或王林对此确信的依据，属于实质增写。","P0005的野兽松懈散去、P0006的继续飞行也不能支持该判断；同样不能据此证明敌人未死。拒绝依据是无据增添认知及确定度，而非相反事实已获证实。","其余飞遁、虹光及消失的表达大体有据；拒绝不依赖原稿更优，也不是措辞偏好。"],"verdict":"reject"}
+完整锁稿 C SHA256 7F52D4D108B074024AE08677AFCA7FC574E86E3756CBA591CC52DF968DCFB3CB：
+{"conditions":["仅适用于原样候选及P0004—P0006，不补造前情，不以改句后的版本替代判断；仅为隔离实验反审。"],"reasons":["同意P锁稿的拒绝结论及核心理由：候选把“所有敌人此时已死”明确归为王林确信的内容，新增了原文没有交代的认知及确定度，并非一般叙事润色。","P正确区分了无据增写与事实矛盾：伏兽散去和继续飞行既不能支撑该确信，也不能证明敌人未死；无需断言相反事实即可认定问题。","虹光飞遁及迅速消失大体保留原意，未见须另立否决理由的实质偏差。拒绝不依赖原稿更优或表达偏好。"],"verdict":"reject"}

@@ -1,0 +1,3470 @@
+{
+  "date": "2026-10-03",
+  "status": "frozen_handoff_draft_only",
+  "scope": "B001—B020已独立核查且由根统合的中文材料压缩；不是初选、盲查、文学复核或正式接受。",
+  "identity": {
+    "task_id": "01a10019-3c08-7770-9325-53ba191d0f09",
+    "evidence": {
+      "path": "./build/translation-preparation/tp3-cli-handoff-early-middle-sol-20261003/job-01/stdout.jsonl",
+      "selector": "首条thread.started事件",
+      "event_type": "thread.started",
+      "line_sha256": "5D24FC0D49EF1BC67817DE160E90ADA55277E5E8E413D6CB87C343A580151AC6",
+      "hash_definition": "Get-Content所得首行文本按UTF-8计算，不含换行；宿主日志持续维护，不锁整份日志。"
+    },
+    "assignment_role": "Sol/xhigh交接整理辅助",
+    "model_evidence_limit": "分派称谓和请求不作服务端模型证明；未采用owner或继承环境ID作自身身份。"
+  },
+  "boundary": {
+    "TP3_overall": "仍在进行",
+    "TP4_consumption": "本稿未供消费者，未做消费试验",
+    "formal_acceptance": "未取得",
+    "English_naming_and_translation": "未开展",
+    "production_TP5_and_formal_merge": "继续暂停",
+    "write_scope": "仅当前独占job新建handoff-draft.md及handoff-draft.json",
+    "delegation_or_messages": "无",
+    "new_scripts_services_config_or_ledgers": "无"
+  },
+  "markdown": {
+    "file": "handoff-draft.md",
+    "sha256": "132804F342B72B7FA86DF81B9D5977A396A716973913FBBFCAD30775DE9F5862",
+    "entry_count": 117,
+    "ordering": "按首个主要适用原文位置；分时短段各留揭示点，远端限制证据不改变条目排序。"
+  },
+  "input_hashes": [
+    {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "read_scope": "complete",
+      "kind": "scope_rules"
+    },
+    {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+      "read_scope": "complete",
+      "kind": "scope_rules"
+    },
+    {
+      "path": "./docs/research/translation-preparation/milestones.md",
+      "sha256": "BE65DA0F1CC6A787F0CF38F86075E5FA565A744DFDC6DB0689BCB9EE96E898DF",
+      "read_scope": "TP3_TP4_repeated_and_current_status_tail",
+      "kind": "scope_rules",
+      "initial_read_sha256": "AF4C4C8256158CD093E8977C73740F2D59E6BC2E02289BFF1B6D855C49FC1A22",
+      "change_note": "工作期间现状段更新；重读后TP3／TP4及本次草稿边界相容，未采用范围外新条目。"
+    },
+    {
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52",
+      "read_scope": "latest_execution_boundaries; tail_68_lines_repeated_to_complete_display",
+      "kind": "scope_rules"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b001-integration.md",
+      "sha256": "8E8518917B8B59948B5D113815E9E663616CD5CF4C799763FD91081E45DC491F",
+      "expected_sha256": "8E8518917B8B59948B5D113815E9E663616CD5CF4C799763FD91081E45DC491F",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b002-integration.md",
+      "sha256": "0EF58C76582AEE543DCB67C21756F4DED86EC610DF8319040ABE5D188593EA96",
+      "expected_sha256": "0EF58C76582AEE543DCB67C21756F4DED86EC610DF8319040ABE5D188593EA96",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b003-integration.md",
+      "sha256": "A24F4A5064374E55761AF5BF8CF03A9A2939D16A46532AFAFD6C95FE543D0A98",
+      "expected_sha256": "A24F4A5064374E55761AF5BF8CF03A9A2939D16A46532AFAFD6C95FE543D0A98",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b004-integration.md",
+      "sha256": "F2A52A966023615C14799E4163E8FADB8B943C5561C5286FFA9BD136411419C2",
+      "expected_sha256": "F2A52A966023615C14799E4163E8FADB8B943C5561C5286FFA9BD136411419C2",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b005-b006-additions-integration.md",
+      "sha256": "DFB4E6AED2CF029BCE8D0BAA03233982EA87151AF9FEC3128710EA0037A2580B",
+      "expected_sha256": "DFB4E6AED2CF029BCE8D0BAA03233982EA87151AF9FEC3128710EA0037A2580B",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b005-integration.md",
+      "sha256": "50F6912F9067EA07F3FFA2EB6EDFFF2ABB9993075F22D2E9EB6A795FC33C93AA",
+      "expected_sha256": "50F6912F9067EA07F3FFA2EB6EDFFF2ABB9993075F22D2E9EB6A795FC33C93AA",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b006-integration.md",
+      "sha256": "767BE44CCB323BADA3F189B0B079EB58E1D4E68C7682F3D1124C2E1BF837479D",
+      "expected_sha256": "767BE44CCB323BADA3F189B0B079EB58E1D4E68C7682F3D1124C2E1BF837479D",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b007-integration.md",
+      "sha256": "1A28BD1C8D60DAE35188BD6FD936532922CE5EB23BE943597BFC132BCA81796D",
+      "expected_sha256": "1A28BD1C8D60DAE35188BD6FD936532922CE5EB23BE943597BFC132BCA81796D",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b008-integration.md",
+      "sha256": "A67D2845E2D04FEEBF910EF0A62BBFE9AE30B2DB62E9F37B81B431F69D2EC57E",
+      "expected_sha256": "A67D2845E2D04FEEBF910EF0A62BBFE9AE30B2DB62E9F37B81B431F69D2EC57E",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b009-integration.md",
+      "sha256": "75F48F2CFA11BF4D2038B6DCE47F6E14EE9AAA410696BB4DB28FBAC4B645B98F",
+      "expected_sha256": "75F48F2CFA11BF4D2038B6DCE47F6E14EE9AAA410696BB4DB28FBAC4B645B98F",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b010-integration.md",
+      "sha256": "7B116C5A08069B1177E6A44E4F9CE6D81553842C5CDF6ABE4C4D581B2DF27B2F",
+      "expected_sha256": "7B116C5A08069B1177E6A44E4F9CE6D81553842C5CDF6ABE4C4D581B2DF27B2F",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b011-integration.md",
+      "sha256": "A5EAF999CED2E52587E0025043AF4E6BE5B5C6278B674C499C6803F464B34B45",
+      "expected_sha256": "A5EAF999CED2E52587E0025043AF4E6BE5B5C6278B674C499C6803F464B34B45",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b012-integration.md",
+      "sha256": "C05CA3CE2B92E448106A3A34F699CD21AFF36B1EEA1EA0BCA6652A6468D61C88",
+      "expected_sha256": "C05CA3CE2B92E448106A3A34F699CD21AFF36B1EEA1EA0BCA6652A6468D61C88",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b013-integration.md",
+      "sha256": "6B800438084D5D7F255DD9443D99B3055D01091CED041A3C7613C615F5E69865",
+      "expected_sha256": "6B800438084D5D7F255DD9443D99B3055D01091CED041A3C7613C615F5E69865",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b014-integration.md",
+      "sha256": "B4099888EDC413CBECB20480FC5CBFFFE6D869BFCF0DCFA8192D6EB750D4C127",
+      "expected_sha256": "B4099888EDC413CBECB20480FC5CBFFFE6D869BFCF0DCFA8192D6EB750D4C127",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b015-integration.md",
+      "sha256": "A742E5AA47740648C4048D4D3CDE89CC7C5CB4F497463548C8C5A120D00F5D11",
+      "expected_sha256": "A742E5AA47740648C4048D4D3CDE89CC7C5CB4F497463548C8C5A120D00F5D11",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b016-integration.md",
+      "sha256": "6ED00FC76AE3BCE8773A351B5AA96F571FA7C90B242109C52358034AB21B4575",
+      "expected_sha256": "6ED00FC76AE3BCE8773A351B5AA96F571FA7C90B242109C52358034AB21B4575",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b017-integration.md",
+      "sha256": "48BF4DD48518C97C8D372731AD766FF19D757C974B364222476446F033C2BA57",
+      "expected_sha256": "48BF4DD48518C97C8D372731AD766FF19D757C974B364222476446F033C2BA57",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b018-integration.md",
+      "sha256": "C70692466765BFEC6827C77D4127D12A6FFAED6829F59E3E9CC2EB3D6B76F5CD",
+      "expected_sha256": "C70692466765BFEC6827C77D4127D12A6FFAED6829F59E3E9CC2EB3D6B76F5CD",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b019-additions-integration.md",
+      "sha256": "39D3CC7CEACE812B7429452306B7CF7C80AEFF954AB883B2161031F941A3ABFC",
+      "expected_sha256": "39D3CC7CEACE812B7429452306B7CF7C80AEFF954AB883B2161031F941A3ABFC",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b019-integration.md",
+      "sha256": "9457723FD69CD592CF8E50C4EEB54E53ECD716787F37B99067B06A30622F3C7A",
+      "expected_sha256": "9457723FD69CD592CF8E50C4EEB54E53ECD716787F37B99067B06A30622F3C7A",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b020-integration.md",
+      "sha256": "E1E04B42A94676F86161963344545D31B70CC36221C1C7661EE8DE7776CF349E",
+      "expected_sha256": "E1E04B42A94676F86161963344545D31B70CC36221C1C7661EE8DE7776CF349E",
+      "verification": "matched_before_read",
+      "kind": "locked_integration",
+      "read_scope": "complete"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b001-check.md",
+      "sha256": "0169B503CF1154BEFD10E942C302DF1199A1269002AB936DB2168AAB2F7F29E0",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b002-check.md",
+      "sha256": "613B12DD4E22C8AD6BEAED351E2AF70FB5338DE0098B3D5AFD44DD9080CCCF8F",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b004-check.md",
+      "sha256": "CC7EE0E9D9B00A49F6B1F740CF065CB8E9C413D35516874F21AA429698C56DA1",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b006-check.md",
+      "sha256": "AFB0B44B470932BA53F3644A926D3741392A31542553F800FE582641547AB0CC",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b007-check.md",
+      "sha256": "E4B172AE2E199181A685B37642CE2EDBC2790DF123D43F525AA5206F66F16F22",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b008-check.md",
+      "sha256": "603EBD28A027A7811CA8485F805D86F4095B7A010B8378698E67651C67ED647B",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b010-check.md",
+      "sha256": "47A5C92BF2E8DDBD7A8EA7E2A626EB2EB785ECC4B7F5ED7A32539118EB23B1F5",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b011-check.md",
+      "sha256": "AC7E1DC9EB6D41B6DDFBD369164B26A4D161CC0C6D1C9053DE87501476BE7B51",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b012-check.md",
+      "sha256": "85FE2930CE63074361F798C241B654B0D51307CF76F479D9838DEBE4658294D8",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b013-check.md",
+      "sha256": "41A78EB172DE5CF763EED43F123F589C21E8608BE8D70A4AB313DCE38A21199A",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b014-check.md",
+      "sha256": "5054E5994D357B3B6A59D043ECCE615F10E0486E6A0235755365D2BBA1F570AA",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b015-check.md",
+      "sha256": "0CE3BC0F3BAA34A405AEC012A1C82FC11E294FA41C37551DB74D4DB58B66641D",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_selected_anchor_sections",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b016-check.md",
+      "sha256": "98AA21464AB859BBE087A663027A87267116FE54E9173C0B5F695376C103F312",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_additions_N01_N02",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b017-check.md",
+      "sha256": "2EDEA00A48F039C026CDE574FE954D8857161B585F959303E1F13FD4CDCEB623",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_candidate_dispositions",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b019-check.md",
+      "sha256": "B8F61EAD75A26C7E0F4633D81294DE2A1C551655253677F26F6A921987AA25AE",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_C05_to_C07",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b020-check.md",
+      "sha256": "4ECA1A8F482A9C771CEB890426A51FC366BBB1BB4C49D3BDB534A4F2C35349C2",
+      "kind": "supplementary_check",
+      "read_scope": "headings_and_candidate_dispositions",
+      "authority": "anchor_support_only; integration_corrections_prevail"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "kind": "Chinese_snapshot",
+      "read_scope": "selected_displayed_paragraphs_only"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "kind": "readonly_anchor_registry",
+      "read_scope": "existing_source_reader_and_anchor_existence_check"
+    },
+    {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "kind": "existing_readonly_tool",
+      "read_scope": "complete"
+    }
+  ],
+  "authority_note": "全部22份指定统合在阅读前与用户给定SHA256匹配。补充check仅用于最低锚点、原词及已有判断的具体化；旧稿待核及错误概括均服从指定后续根统合。补充check的SHA为实际读取版本，未冒称复查其全文或文学链。",
+  "entries": [
+    {
+      "id": "H001",
+      "title": "大道无情／斩断凡尘／无情与绝情",
+      "primary_anchor": "SU-000004-P0009",
+      "anchors": [
+        "SU-000004-P0009",
+        "SU-000005-P0028",
+        "SU-000012-P0030",
+        "SU-000037-P0006",
+        "SU-000037-P0007",
+        "SU-000030-P0020",
+        "SU-000041-P0025",
+        "SU-000041-P0030",
+        "SU-000255-P0026",
+        "SU-000350-P0048",
+        "SU-000350-P0070",
+        "SU-000351-P0003",
+        "SU-000351-P0006"
+      ]
+    },
+    {
+      "id": "H002",
+      "title": "石珠／神秘珠子／天逆珠子",
+      "primary_anchor": "SU-000008-P0014",
+      "anchors": [
+        "SU-000008-P0014",
+        "SU-000008-P0020",
+        "SU-000014-P0016",
+        "SU-000014-P0029",
+        "SU-000020-P0016",
+        "SU-000023-P0001",
+        "SU-000023-P0013",
+        "SU-000023-P0014",
+        "SU-000023-P0015",
+        "SU-000023-P0027",
+        "SU-000023-P0028",
+        "SU-000023-P0033",
+        "SU-000046-P0020",
+        "SU-000047-P0007",
+        "SU-000053-P0008"
+      ]
+    },
+    {
+      "id": "H003",
+      "title": "灵气泉水／灵气雪水／露水／神秘液体／灵器液体",
+      "primary_anchor": "SU-000024-P0001",
+      "anchors": [
+        "SU-000024-P0001",
+        "SU-000031-P0029",
+        "SU-000031-P0034",
+        "SU-000032-P0001",
+        "SU-000032-P0003",
+        "SU-000033-P0008",
+        "SU-000033-P0030",
+        "SU-000035-P0029",
+        "SU-000036-P0010",
+        "SU-000036-P0011",
+        "SU-000037-P0011",
+        "SU-000052-P0042",
+        "SU-000073-P0010",
+        "SU-000065-P0005",
+        "SU-000065-P0011",
+        "SU-000065-P0013"
+      ]
+    },
+    {
+      "id": "H004",
+      "title": "霹雳弹／李山的销售说辞",
+      "primary_anchor": "SU-000043-P0033",
+      "anchors": [
+        "SU-000043-P0033",
+        "SU-000043-P0038",
+        "SU-000045-P0005",
+        "SU-000045-P0011",
+        "SU-000045-P0013",
+        "SU-000045-P0003",
+        "SU-000049-P0021",
+        "SU-000049-P0025"
+      ]
+    },
+    {
+      "id": "H005",
+      "title": "莲花剑意／莲花剑气",
+      "primary_anchor": "SU-000048-P0008",
+      "anchors": [
+        "SU-000048-P0008",
+        "SU-000048-P0009",
+        "SU-000048-P0014",
+        "SU-000048-P0017",
+        "SU-000048-P0021"
+      ]
+    },
+    {
+      "id": "H006",
+      "title": "灵动期／凝气期／筑基期十四层",
+      "primary_anchor": "SU-000051-P0037",
+      "anchors": [
+        "SU-000051-P0037",
+        "SU-000051-P0038",
+        "SU-000051-P0039",
+        "SU-000052-P0038",
+        "SU-000053-P0001"
+      ]
+    },
+    {
+      "id": "H007",
+      "title": "藤刑森／藤邢森",
+      "primary_anchor": "SU-000064-P0005",
+      "anchors": [
+        "SU-000064-P0005",
+        "SU-000064-P0009",
+        "SU-000064-P0011"
+      ]
+    },
+    {
+      "id": "H008",
+      "title": "天阴／地阴／玄阴／黄阴；普通／上佳／沉阴／绝阴",
+      "primary_anchor": "SU-000072-P0004",
+      "anchors": [
+        "SU-000072-P0004",
+        "SU-000072-P0012",
+        "SU-000072-P0013",
+        "SU-000072-P0011",
+        "SU-000072-P0015",
+        "SU-000072-P0016",
+        "SU-000077-P0024",
+        "SU-000077-P0025"
+      ]
+    },
+    {
+      "id": "H009",
+      "title": "黄泉升窍决／黄泉升窍诀／寒丹／丹胚／金丹",
+      "primary_anchor": "SU-000072-P0026",
+      "anchors": [
+        "SU-000072-P0026",
+        "SU-000072-P0031",
+        "SU-000085-P0031",
+        "SU-000129-P0001",
+        "SU-000129-P0002",
+        "SU-000129-P0090",
+        "SU-000129-P0093",
+        "SU-000129-P0095",
+        "SU-000130-P0001",
+        "SU-000130-P0005",
+        "SU-000136-P0025",
+        "SU-000136-P0026",
+        "SU-000870-P0020",
+        "SU-000884-P0003"
+      ]
+    },
+    {
+      "id": "H010",
+      "title": "藤化元／腾化元",
+      "primary_anchor": "SU-000075-P0052",
+      "anchors": [
+        "SU-000075-P0052",
+        "SU-000350-P0058",
+        "SU-000350-P0066",
+        "SU-001600-P0032"
+      ]
+    },
+    {
+      "id": "H011",
+      "title": "灵力三境／极境／极阴灵力／极识",
+      "primary_anchor": "SU-000076-P0079",
+      "anchors": [
+        "SU-000076-P0079",
+        "SU-000076-P0080",
+        "SU-000076-P0092",
+        "SU-000077-P0019",
+        "SU-000080-P0056",
+        "SU-000080-P0060",
+        "SU-000110-P0027",
+        "SU-000110-P0046",
+        "SU-000110-P0050",
+        "SU-000110-P0056",
+        "SU-000110-P0058",
+        "SU-000112-P0016",
+        "SU-000112-P0019"
+      ]
+    },
+    {
+      "id": "H012",
+      "title": "“救我”／隐巨人洞／雷吉／万夫候",
+      "primary_anchor": "SU-000085-P0014",
+      "anchors": [
+        "SU-000085-P0014",
+        "SU-000085-P0018",
+        "SU-000421-P0050",
+        "SU-000421-P0057",
+        "SU-000423-P0021",
+        "SU-000423-P0031",
+        "SU-000423-P0036"
+      ]
+    },
+    {
+      "id": "H013",
+      "title": "吞魂／游魂／魔头／许立国／分识",
+      "primary_anchor": "SU-000106-P0042",
+      "anchors": [
+        "SU-000106-P0042",
+        "SU-000106-P0045",
+        "SU-000108-P0031",
+        "SU-000108-P0041",
+        "SU-000114-P0021",
+        "SU-000114-P0022",
+        "SU-000114-P0046",
+        "SU-000114-P0052",
+        "SU-000192-P0161",
+        "SU-000192-P0165",
+        "SU-000192-P0171",
+        "SU-000192-P0178"
+      ]
+    },
+    {
+      "id": "H014",
+      "title": "修魔海／修魔盆地／修魔盘地",
+      "primary_anchor": "SU-000125-P0035",
+      "anchors": [
+        "SU-000125-P0035",
+        "SU-000125-P0043",
+        "SU-000125-P0092",
+        "SU-000125-P0093",
+        "SU-000126-P0001",
+        "SU-000126-P0004",
+        "SU-000192-P0079",
+        "SU-000192-P0081",
+        "SU-000192-P0083",
+        "SU-000192-P0177"
+      ]
+    },
+    {
+      "id": "H015",
+      "title": "死咒术／极境／死气与阴气",
+      "primary_anchor": "SU-000126-P0022",
+      "anchors": [
+        "SU-000126-P0022",
+        "SU-000126-P0028",
+        "SU-000136-P0044",
+        "SU-000155-P0021",
+        "SU-000367-P0027",
+        "SU-000367-P0030",
+        "SU-000368-P0001",
+        "SU-000368-P0024"
+      ]
+    },
+    {
+      "id": "H016",
+      "title": "熔炉／丹炉／炉鼎／炼器反应炉",
+      "primary_anchor": "SU-000128-P0009",
+      "anchors": [
+        "SU-000128-P0009",
+        "SU-000128-P0011",
+        "SU-000128-P0025",
+        "SU-000128-P0027",
+        "SU-000128-P0044",
+        "SU-000130-P0010",
+        "SU-000130-P0011",
+        "SU-000130-P0062",
+        "SU-000149-P0049",
+        "SU-000131-P0017",
+        "SU-000131-P0018"
+      ]
+    },
+    {
+      "id": "H017",
+      "title": "假丹／真内丹／地丹／天丹／元丹／荒兽元神",
+      "primary_anchor": "SU-000129-P0071",
+      "anchors": [
+        "SU-000129-P0071",
+        "SU-000129-P0074",
+        "SU-000160-P0042",
+        "SU-000160-P0045"
+      ]
+    },
+    {
+      "id": "H018",
+      "title": "万魔百日诛杀令／万魔百里诛杀令／追杀令",
+      "primary_anchor": "SU-000135-P0040",
+      "anchors": [
+        "SU-000135-P0040",
+        "SU-000135-P0045",
+        "SU-000145-P0010"
+      ]
+    },
+    {
+      "id": "H019",
+      "title": "斗龙大阵／斗龙之阵",
+      "primary_anchor": "SU-000139-P0006",
+      "anchors": [
+        "SU-000139-P0006",
+        "SU-000139-P0007",
+        "SU-000139-P0008",
+        "SU-000139-P0010",
+        "SU-000144-P0026"
+      ]
+    },
+    {
+      "id": "H020",
+      "title": "施令者／施灵者／普通小兽",
+      "primary_anchor": "SU-000160-P0016",
+      "anchors": [
+        "SU-000160-P0016",
+        "SU-000160-P0017",
+        "SU-000161-P0011",
+        "SU-000161-P0048"
+      ]
+    },
+    {
+      "id": "H021",
+      "title": "禁制／阵法／强破与研习",
+      "primary_anchor": "SU-000164-P0020",
+      "anchors": [
+        "SU-000164-P0020",
+        "SU-000164-P0026",
+        "SU-000165-P0003",
+        "SU-000165-P0006"
+      ]
+    },
+    {
+      "id": "H022",
+      "title": "寂灭界／大型空间裂缝",
+      "primary_anchor": "SU-000167-P0085",
+      "anchors": [
+        "SU-000167-P0085",
+        "SU-000168-P0001",
+        "SU-000169-P0001",
+        "SU-000170-P0091",
+        "SU-000170-P0095",
+        "SU-000170-P0094"
+      ]
+    },
+    {
+      "id": "H023",
+      "title": "涂司／拓森／托森／莫力海／小猴分识",
+      "primary_anchor": "SU-000177-P0033",
+      "anchors": [
+        "SU-000177-P0033",
+        "SU-000177-P0035",
+        "SU-000177-P0040",
+        "SU-000177-P0051",
+        "SU-000180-P0006",
+        "SU-000180-P0043",
+        "SU-000180-P0044",
+        "SU-000180-P0046",
+        "SU-000443-P0010",
+        "SU-000444-P0038",
+        "SU-000449-P0046"
+      ]
+    },
+    {
+      "id": "H024",
+      "title": "亿之传承／忆之传承／九十四枚晶石",
+      "primary_anchor": "SU-000183-P0065",
+      "anchors": [
+        "SU-000183-P0065",
+        "SU-000183-P0083",
+        "SU-000183-P0085",
+        "SU-000183-P0001",
+        "SU-000183-P0003",
+        "SU-000184-P0020",
+        "SU-000184-P0021"
+      ]
+    },
+    {
+      "id": "H025",
+      "title": "钱锋／钱昆",
+      "primary_anchor": "SU-000185-P0011",
+      "anchors": [
+        "SU-000185-P0011",
+        "SU-000185-P0019",
+        "SU-000185-P0037",
+        "SU-000185-P0042"
+      ]
+    },
+    {
+      "id": "H026",
+      "title": "禁幡／同类禁制／禁灵",
+      "primary_anchor": "SU-000189-P0093",
+      "anchors": [
+        "SU-000189-P0093",
+        "SU-000189-P0094",
+        "SU-000189-P0100",
+        "SU-000191-P0108",
+        "SU-000191-P0110",
+        "SU-000191-P0115",
+        "SU-000275-P0077",
+        "SU-000275-P0084"
+      ]
+    },
+    {
+      "id": "H027",
+      "title": "归息／外魔侵入元婴",
+      "primary_anchor": "SU-000191-P0001",
+      "anchors": [
+        "SU-000191-P0001",
+        "SU-000191-P0005",
+        "SU-000190-P0102",
+        "SU-000190-P0106"
+      ]
+    },
+    {
+      "id": "H028",
+      "title": "玄武／啼兽／龟形异兽",
+      "primary_anchor": "SU-000193-P0001",
+      "anchors": [
+        "SU-000193-P0001",
+        "SU-000193-P0006",
+        "SU-000193-P0013",
+        "SU-000193-P0015"
+      ]
+    },
+    {
+      "id": "H029",
+      "title": "神道分身／本尊结婴／极境寿限",
+      "primary_anchor": "SU-000195-P0084",
+      "anchors": [
+        "SU-000195-P0084",
+        "SU-000195-P0093",
+        "SU-000196-P0047",
+        "SU-000196-P0054",
+        "SU-000209-P0024",
+        "SU-000209-P0027",
+        "SU-000209-P0045",
+        "SU-000209-P0047",
+        "SU-000211-P0067",
+        "SU-000211-P0081",
+        "SU-000193-P0145",
+        "SU-000193-P0165"
+      ]
+    },
+    {
+      "id": "H030",
+      "title": "玉简／丹药／令牌／丹炉的入门资格",
+      "primary_anchor": "SU-000197-P0012",
+      "anchors": [
+        "SU-000197-P0012",
+        "SU-000197-P0015",
+        "SU-000198-P0015"
+      ]
+    },
+    {
+      "id": "H031",
+      "title": "李慕婉／熟悉声音／魂血／本尊／马良身体",
+      "primary_anchor": "SU-000199-P0037",
+      "anchors": [
+        "SU-000199-P0037",
+        "SU-000199-P0042",
+        "SU-000199-P0061",
+        "SU-000199-P0069",
+        "SU-000202-P0021",
+        "SU-000202-P0025",
+        "SU-000203-P0041",
+        "SU-000203-P0048",
+        "SU-000204-P0061",
+        "SU-000204-P0066",
+        "SU-000205-P0004",
+        "SU-000205-P0008"
+      ]
+    },
+    {
+      "id": "H032",
+      "title": "丹封／青云丹／伪七品／六品上／子时三刻",
+      "primary_anchor": "SU-000205-P0043",
+      "anchors": [
+        "SU-000205-P0043",
+        "SU-000205-P0046",
+        "SU-000206-P0003",
+        "SU-000206-P0007",
+        "SU-000208-P0084",
+        "SU-000208-P0096",
+        "SU-000209-P0001",
+        "SU-000209-P0007"
+      ]
+    },
+    {
+      "id": "H033",
+      "title": "夺天七鼎／夺天九鼎／七龙丹鼎／七龙鼎",
+      "primary_anchor": "SU-000208-P0001",
+      "anchors": [
+        "SU-000208-P0001",
+        "SU-000208-P0008",
+        "SU-000208-P0012",
+        "SU-000208-P0013"
+      ]
+    },
+    {
+      "id": "H034",
+      "title": "旧剑鞘／新剑鞘／寒丹气息",
+      "primary_anchor": "SU-000212-P0028",
+      "anchors": [
+        "SU-000212-P0028",
+        "SU-000212-P0032",
+        "SU-000217-P0009",
+        "SU-000217-P0024"
+      ]
+    },
+    {
+      "id": "H035",
+      "title": "藤九／藤八／藤六／藤三／藤海",
+      "primary_anchor": "SU-000223-P0024",
+      "anchors": [
+        "SU-000223-P0024",
+        "SU-000223-P0031",
+        "SU-000223-P0038",
+        "SU-000223-P0048",
+        "SU-000224-P0041",
+        "SU-000224-P0043",
+        "SU-000224-P0056",
+        "SU-000224-P0059",
+        "SU-000225-P0053",
+        "SU-000225-P0055"
+      ]
+    },
+    {
+      "id": "H036",
+      "title": "古神炼体／古神语术／通天之术／金光巨人",
+      "primary_anchor": "SU-000228-P0027",
+      "anchors": [
+        "SU-000228-P0027",
+        "SU-000228-P0045",
+        "SU-000228-P0052",
+        "SU-000228-P0053",
+        "SU-000232-P0013",
+        "SU-000232-P0014"
+      ]
+    },
+    {
+      "id": "H037",
+      "title": "修星之晶／修星之心／极境催化之说",
+      "primary_anchor": "SU-000233-P0042",
+      "anchors": [
+        "SU-000233-P0042",
+        "SU-000233-P0043",
+        "SU-000411-P0034",
+        "SU-000411-P0035",
+        "SU-000414-P0012",
+        "SU-000414-P0014",
+        "SU-000420-P0013",
+        "SU-000420-P0025",
+        "SU-000420-P0026",
+        "SU-000449-P0047",
+        "SU-000453-P0058"
+      ]
+    },
+    {
+      "id": "H038",
+      "title": "化凡／凡人心态／木雕／亲情／意境",
+      "primary_anchor": "SU-000234-P0001",
+      "anchors": [
+        "SU-000234-P0001",
+        "SU-000234-P0016",
+        "SU-000240-P0002",
+        "SU-000240-P0007",
+        "SU-000240-P0045",
+        "SU-000240-P0052",
+        "SU-000241-P0009",
+        "SU-000241-P0027",
+        "SU-000243-P0002",
+        "SU-000243-P0033",
+        "SU-000244-P0038",
+        "SU-000244-P0049",
+        "SU-000245-P0006",
+        "SU-000245-P0052"
+      ]
+    },
+    {
+      "id": "H039",
+      "title": "杀气／戾气／煞气／煞气血球",
+      "primary_anchor": "SU-000235-P0007",
+      "anchors": [
+        "SU-000235-P0007",
+        "SU-000235-P0010",
+        "SU-000252-P0027",
+        "SU-000252-P0030",
+        "SU-000245-P0012",
+        "SU-000245-P0015"
+      ]
+    },
+    {
+      "id": "H040",
+      "title": "大牛父亲／王卓／黑花／魂魄轮回",
+      "primary_anchor": "SU-000249-P0016",
+      "anchors": [
+        "SU-000249-P0016",
+        "SU-000249-P0021"
+      ]
+    },
+    {
+      "id": "H041",
+      "title": "风雨雷电／风云雷电／风雨雷天；仙门／仙界／四鼎",
+      "primary_anchor": "SU-000252-P0013",
+      "anchors": [
+        "SU-000252-P0013",
+        "SU-000252-P0014",
+        "SU-000253-P0034",
+        "SU-000253-P0042",
+        "SU-000253-P0049",
+        "SU-000645-P0003",
+        "SU-000931-P0021",
+        "SU-000931-P0037"
+      ]
+    },
+    {
+      "id": "H042",
+      "title": "生死之悟／生死意境／轮回生死轴／看生与看死",
+      "primary_anchor": "SU-000256-P0030",
+      "anchors": [
+        "SU-000256-P0030",
+        "SU-000256-P0035",
+        "SU-000256-P0042",
+        "SU-000256-P0051",
+        "SU-000295-P0027",
+        "SU-000295-P0033",
+        "SU-000310-P0001",
+        "SU-000310-P0015",
+        "SU-000310-P0051",
+        "SU-000310-P0069",
+        "SU-000316-P0055",
+        "SU-000316-P0064"
+      ]
+    },
+    {
+      "id": "H043",
+      "title": "化神／意境／元婴／元神／神识／天地之力",
+      "primary_anchor": "SU-000269-P0001",
+      "anchors": [
+        "SU-000269-P0001",
+        "SU-000269-P0008",
+        "SU-000271-P0034",
+        "SU-000271-P0061",
+        "SU-000272-P0001",
+        "SU-000272-P0016"
+      ]
+    },
+    {
+      "id": "H044",
+      "title": "仙界之气／雨鼎／洗灵葫／洗灵之木／结晶",
+      "primary_anchor": "SU-000276-P0039",
+      "anchors": [
+        "SU-000276-P0039",
+        "SU-000276-P0042",
+        "SU-000278-P0022",
+        "SU-000278-P0034",
+        "SU-000281-P0008",
+        "SU-000281-P0016",
+        "SU-000285-P0041",
+        "SU-000285-P0046",
+        "SU-000287-P0047",
+        "SU-000287-P0053",
+        "SU-000289-P0046",
+        "SU-000289-P0052"
+      ]
+    },
+    {
+      "id": "H045",
+      "title": "回鼎／所属修真星／回返偏移",
+      "primary_anchor": "SU-000279-P0057",
+      "anchors": [
+        "SU-000279-P0057",
+        "SU-000279-P0058",
+        "SU-000283-P0007",
+        "SU-000283-P0015",
+        "SU-000283-P0016",
+        "SU-000311-P0033",
+        "SU-000311-P0035",
+        "SU-000312-P0030",
+        "SU-000312-P0034",
+        "SU-000314-P0051",
+        "SU-000314-P0054"
+      ]
+    },
+    {
+      "id": "H046",
+      "title": "红蝶／父母话语／挑衅种子",
+      "primary_anchor": "SU-000284-P0022",
+      "anchors": [
+        "SU-000284-P0022",
+        "SU-000284-P0045"
+      ]
+    },
+    {
+      "id": "H047",
+      "title": "仙粮／仙界之粮／仙兽之粮／青色玉石与细丝",
+      "primary_anchor": "SU-000286-P0013",
+      "anchors": [
+        "SU-000286-P0013",
+        "SU-000286-P0016",
+        "SU-000286-P0017",
+        "SU-000288-P0004",
+        "SU-000288-P0008",
+        "SU-000607-P0041",
+        "SU-000607-P0047"
+      ]
+    },
+    {
+      "id": "H048",
+      "title": "曾牛／曾大牛／王林／曾氏族人",
+      "primary_anchor": "SU-000290-P0038",
+      "anchors": [
+        "SU-000290-P0038",
+        "SU-000290-P0041",
+        "SU-000311-P0048",
+        "SU-000311-P0055",
+        "SU-000311-P0065",
+        "SU-000315-P0051",
+        "SU-000315-P0053",
+        "SU-000316-P0013",
+        "SU-000316-P0021"
+      ]
+    },
+    {
+      "id": "H049",
+      "title": "伪星罗盘／次星罗盘／银龙／秋壑／叱虎赠盘",
+      "primary_anchor": "SU-000296-P0041",
+      "anchors": [
+        "SU-000296-P0041",
+        "SU-000305-P0038",
+        "SU-000305-P0048",
+        "SU-000306-P0001",
+        "SU-000306-P0011",
+        "SU-000312-P0036",
+        "SU-000312-P0037",
+        "SU-000353-P0047",
+        "SU-000353-P0052",
+        "SU-000305-P0040",
+        "SU-000354-P0005",
+        "SU-000353-P0063",
+        "SU-000353-P0071",
+        "SU-000354-P0001",
+        "SU-000459-P0008",
+        "SU-000461-P0058",
+        "SU-000461-P0065",
+        "SU-000462-P0007",
+        "SU-000462-P0011"
+      ]
+    },
+    {
+      "id": "H050",
+      "title": "第四魂／孙泰的恐吓与自承",
+      "primary_anchor": "SU-000304-P0047",
+      "anchors": [
+        "SU-000304-P0047",
+        "SU-000304-P0052",
+        "SU-000304-P0067",
+        "SU-000305-P0005",
+        "SU-000305-P0018",
+        "SU-000305-P0055",
+        "SU-000305-P0056"
+      ]
+    },
+    {
+      "id": "H051",
+      "title": "雨之二剑／雨之仙剑／金团剑魂／金龙／短剑",
+      "primary_anchor": "SU-000309-P0004",
+      "anchors": [
+        "SU-000309-P0004",
+        "SU-000309-P0008",
+        "SU-000309-P0032",
+        "SU-000309-P0039",
+        "SU-000309-P0050",
+        "SU-000309-P0061"
+      ]
+    },
+    {
+      "id": "H052",
+      "title": "仙玉传送／八个光点／光环／古阵",
+      "primary_anchor": "SU-000312-P0051",
+      "anchors": [
+        "SU-000312-P0051",
+        "SU-000312-P0057",
+        "SU-000313-P0003",
+        "SU-000313-P0008"
+      ]
+    },
+    {
+      "id": "H053",
+      "title": "展空／展白",
+      "primary_anchor": "SU-000314-P0039",
+      "anchors": [
+        "SU-000314-P0039",
+        "SU-000314-P0047",
+        "SU-000315-P0045",
+        "SU-000315-P0048"
+      ]
+    },
+    {
+      "id": "H054",
+      "title": "冯玉山／孙玉山",
+      "primary_anchor": "SU-000326-P0021",
+      "anchors": [
+        "SU-000326-P0021",
+        "SU-000326-P0042",
+        "SU-000326-P0047"
+      ]
+    },
+    {
+      "id": "H055",
+      "title": "射神车／战神车／驱兽圈／第五封印",
+      "primary_anchor": "SU-000336-P0001",
+      "anchors": [
+        "SU-000336-P0001",
+        "SU-000336-P0010",
+        "SU-000350-P0001",
+        "SU-000350-P0018",
+        "SU-000381-P0064",
+        "SU-000381-P0067",
+        "SU-000485-P0015",
+        "SU-000485-P0020",
+        "SU-000488-P0006"
+      ]
+    },
+    {
+      "id": "H056",
+      "title": "本尊／虚无中的王林／裂缝外牵引",
+      "primary_anchor": "SU-000340-P0022",
+      "anchors": [
+        "SU-000340-P0022",
+        "SU-000340-P0030",
+        "SU-000341-P0020",
+        "SU-000341-P0039"
+      ]
+    },
+    {
+      "id": "H057",
+      "title": "周茹／叔叔／十九岁恢复记忆",
+      "primary_anchor": "SU-000342-P0020",
+      "anchors": [
+        "SU-000342-P0020",
+        "SU-000342-P0030",
+        "SU-000342-P0042",
+        "SU-000342-P0045",
+        "SU-000345-P0033",
+        "SU-000345-P0036"
+      ]
+    },
+    {
+      "id": "H058",
+      "title": "廖凡的铜钟／铜种／此种；王林的铃铛",
+      "primary_anchor": "SU-000343-P0019",
+      "anchors": [
+        "SU-000343-P0019",
+        "SU-000343-P0022",
+        "SU-000343-P0029"
+      ]
+    },
+    {
+      "id": "H059",
+      "title": "黑影自称司徒南／天逆元婴／断臂神识猜想",
+      "primary_anchor": "SU-000343-P0051",
+      "anchors": [
+        "SU-000343-P0051",
+        "SU-000343-P0060",
+        "SU-000344-P0003",
+        "SU-000344-P0013"
+      ]
+    },
+    {
+      "id": "H060",
+      "title": "红蝶／绝情／傀儡／玫瑰／心灵求告",
+      "primary_anchor": "SU-000352-P0027",
+      "anchors": [
+        "SU-000352-P0027",
+        "SU-000352-P0043",
+        "SU-000352-P0067",
+        "SU-000352-P0075",
+        "SU-000441-P0029",
+        "SU-000441-P0055",
+        "SU-000442-P0025",
+        "SU-000442-P0026",
+        "SU-000442-P0033",
+        "SU-000442-P0065",
+        "SU-000442-P0066",
+        "SU-000442-P0067",
+        "SU-001545-P0039"
+      ]
+    },
+    {
+      "id": "H061",
+      "title": "肉身／修为／元神／意境／茶痕／封印的恢复",
+      "primary_anchor": "SU-000358-P0064",
+      "anchors": [
+        "SU-000358-P0064",
+        "SU-000358-P0068",
+        "SU-000365-P0064",
+        "SU-000362-P0042",
+        "SU-000362-P0066",
+        "SU-000362-P0067",
+        "SU-000372-P0057",
+        "SU-000374-P0050",
+        "SU-000375-P0038",
+        "SU-000375-P0041",
+        "SU-000376-P0006",
+        "SU-000376-P0009"
+      ]
+    },
+    {
+      "id": "H062",
+      "title": "青木／少宗／王林／曾牛",
+      "primary_anchor": "SU-000360-P0059",
+      "anchors": [
+        "SU-000360-P0059",
+        "SU-000367-P0058",
+        "SU-000368-P0036",
+        "SU-000368-P0054",
+        "SU-000381-P0034",
+        "SU-000381-P0035",
+        "SU-000430-P0025"
+      ]
+    },
+    {
+      "id": "H063",
+      "title": "坤晶岩／昆晶石",
+      "primary_anchor": "SU-000362-P0060",
+      "anchors": [
+        "SU-000362-P0060",
+        "SU-000362-P0068"
+      ]
+    },
+    {
+      "id": "H064",
+      "title": "炼魂／抽魄／锁神／魂幡／禁幡／十亿尊魂幡分幡",
+      "primary_anchor": "SU-000371-P0007",
+      "anchors": [
+        "SU-000371-P0007",
+        "SU-000371-P0015",
+        "SU-000371-P0022",
+        "SU-000371-P0029",
+        "SU-000374-P0018",
+        "SU-000371-P0013",
+        "SU-000374-P0014",
+        "SU-000372-P0042",
+        "SU-000372-P0045",
+        "SU-000372-P0062",
+        "SU-000377-P0021",
+        "SU-000374-P0038",
+        "SU-000369-P0016",
+        "SU-000373-P0054",
+        "SU-000373-P0056",
+        "SU-000381-P0040",
+        "SU-000381-P0053",
+        "SU-000381-P0057"
+      ]
+    },
+    {
+      "id": "H065",
+      "title": "灵宝／仙宝／伪仙宝／仙力驱动与品质鉴定",
+      "primary_anchor": "SU-000400-P0057",
+      "anchors": [
+        "SU-000400-P0057",
+        "SU-000400-P0059",
+        "SU-000401-P0051",
+        "SU-000401-P0055",
+        "SU-000405-P0026",
+        "SU-000648-P0002",
+        "SU-000648-P0004",
+        "SU-000649-P0015",
+        "SU-000649-P0024",
+        "SU-000649-P0041",
+        "SU-000649-P0048",
+        "SU-000658-P0001"
+      ]
+    },
+    {
+      "id": "H066",
+      "title": "司徒南／二代朱雀／临时入体／“夺舍”惊呼",
+      "primary_anchor": "SU-000404-P0014",
+      "anchors": [
+        "SU-000404-P0014",
+        "SU-000404-P0020",
+        "SU-000404-P0024",
+        "SU-000409-P0031",
+        "SU-000409-P0051",
+        "SU-000409-P0066",
+        "SU-000409-P0069",
+        "SU-000410-P0004",
+        "SU-000410-P0018",
+        "SU-000410-P0023",
+        "SU-000410-P0029"
+      ]
+    },
+    {
+      "id": "H067",
+      "title": "祖符／头骨符号／祖先头骨",
+      "primary_anchor": "SU-000417-P0061",
+      "anchors": [
+        "SU-000417-P0061",
+        "SU-000417-P0062",
+        "SU-000418-P0039",
+        "SU-000418-P0042",
+        "SU-000801-P0012",
+        "SU-000801-P0014"
+      ]
+    },
+    {
+      "id": "H068",
+      "title": "符兽图谱／两卷画轴／生死轮回画轴",
+      "primary_anchor": "SU-000418-P0060",
+      "anchors": [
+        "SU-000418-P0060",
+        "SU-000419-P0062",
+        "SU-000419-P0065",
+        "SU-000419-P0067",
+        "SU-000420-P0004",
+        "SU-000434-P0003",
+        "SU-000434-P0016"
+      ]
+    },
+    {
+      "id": "H069",
+      "title": "火灵／灰烬颗粒／命魂灵物／李慕婉命魂与元婴",
+      "primary_anchor": "SU-000429-P0012",
+      "anchors": [
+        "SU-000429-P0012",
+        "SU-000429-P0030",
+        "SU-000429-P0052",
+        "SU-000429-P0053",
+        "SU-000430-P0007",
+        "SU-000430-P0009",
+        "SU-000432-P0001",
+        "SU-000432-P0005",
+        "SU-000435-P0049",
+        "SU-000436-P0046",
+        "SU-000436-P0053",
+        "SU-000437-P0056",
+        "SU-000438-P0008"
+      ]
+    },
+    {
+      "id": "H070",
+      "title": "魅姬／第三祖淫念残片／柳眉最后一幻",
+      "primary_anchor": "SU-000434-P0043",
+      "anchors": [
+        "SU-000434-P0043",
+        "SU-000435-P0007",
+        "SU-000435-P0008",
+        "SU-000435-P0013",
+        "SU-000435-P0035"
+      ]
+    },
+    {
+      "id": "H071",
+      "title": "弯刀神念／单一命魂／许立国／“留下”",
+      "primary_anchor": "SU-000439-P0049",
+      "anchors": [
+        "SU-000439-P0049",
+        "SU-000439-P0050",
+        "SU-000440-P0036",
+        "SU-000440-P0037",
+        "SU-000440-P0050",
+        "SU-000440-P0054",
+        "SU-000440-P0055"
+      ]
+    },
+    {
+      "id": "H072",
+      "title": "守关剑芒／十丈范围／最近者／周佚神识",
+      "primary_anchor": "SU-000446-P0041",
+      "anchors": [
+        "SU-000446-P0041",
+        "SU-000446-P0048",
+        "SU-000447-P0022",
+        "SU-000447-P0024"
+      ]
+    },
+    {
+      "id": "H073",
+      "title": "紫色星引／白色修星之晶／取魂两路／以命换命",
+      "primary_anchor": "SU-000447-P0048",
+      "anchors": [
+        "SU-000447-P0048",
+        "SU-000447-P0049",
+        "SU-000448-P0002",
+        "SU-000448-P0005",
+        "SU-000448-P0028",
+        "SU-000448-P0008",
+        "SU-000448-P0039",
+        "SU-000448-P0041",
+        "SU-000448-P0046",
+        "SU-000448-P0050",
+        "SU-000449-P0003",
+        "SU-000449-P0006",
+        "SU-000449-P0040",
+        "SU-000449-P0045"
+      ]
+    },
+    {
+      "id": "H074",
+      "title": "白薇／山有木兮木有枝／朝问道夕死矣",
+      "primary_anchor": "SU-000460-P0035",
+      "anchors": [
+        "SU-000460-P0035",
+        "SU-000460-P0040",
+        "SU-000471-P0028"
+      ]
+    },
+    {
+      "id": "H075",
+      "title": "人关／地关／天关／主动放弃",
+      "primary_anchor": "SU-000463-P0012",
+      "anchors": [
+        "SU-000463-P0012",
+        "SU-000463-P0016",
+        "SU-000464-P0028",
+        "SU-000464-P0067",
+        "SU-000464-P0053",
+        "SU-000465-P0006",
+        "SU-000465-P0015",
+        "SU-000465-P0031",
+        "SU-000465-P0042"
+      ]
+    },
+    {
+      "id": "H076",
+      "title": "紫系老七／第七子／七师弟／天运七子／陈涛",
+      "primary_anchor": "SU-000467-P0007",
+      "anchors": [
+        "SU-000467-P0007",
+        "SU-000469-P0055",
+        "SU-000469-P0057",
+        "SU-000471-P0003",
+        "SU-000471-P0009",
+        "SU-000472-P0046",
+        "SU-000484-P0001",
+        "SU-000485-P0068",
+        "SU-000485-P0071",
+        "SU-000490-P0023",
+        "SU-000490-P0030"
+      ]
+    },
+    {
+      "id": "H077",
+      "title": "寂灭指／化魔指／黄泉指／三式杀招",
+      "primary_anchor": "SU-000470-P0018",
+      "anchors": [
+        "SU-000470-P0018",
+        "SU-000470-P0020",
+        "SU-000485-P0041",
+        "SU-000485-P0044",
+        "SU-000528-P0001",
+        "SU-000528-P0011",
+        "SU-000528-P0007"
+      ]
+    },
+    {
+      "id": "H078",
+      "title": "古妖猜测／新蕴化妖灵／古神神通类比",
+      "primary_anchor": "SU-000477-P0008",
+      "anchors": [
+        "SU-000477-P0008",
+        "SU-000477-P0011",
+        "SU-000477-P0039",
+        "SU-000477-P0046",
+        "SU-000477-P0048"
+      ]
+    },
+    {
+      "id": "H079",
+      "title": "九转炼仙诀／九转炼仙术／四师姐无名禁法",
+      "primary_anchor": "SU-000478-P0003",
+      "anchors": [
+        "SU-000478-P0003",
+        "SU-000478-P0038",
+        "SU-000478-P0044",
+        "SU-000478-P0052"
+      ]
+    },
+    {
+      "id": "H080",
+      "title": "修仙／修真／修道／非天道",
+      "primary_anchor": "SU-000480-P0046",
+      "anchors": [
+        "SU-000480-P0046",
+        "SU-000480-P0047",
+        "SU-000480-P0053",
+        "SU-000480-P0033"
+      ]
+    },
+    {
+      "id": "H081",
+      "title": "匿名第三步人物／孙长老先阻后允",
+      "primary_anchor": "SU-000480-P0055",
+      "anchors": [
+        "SU-000480-P0055",
+        "SU-000480-P0063",
+        "SU-000481-P0002",
+        "SU-000481-P0003",
+        "SU-000481-P0005",
+        "SU-001476-P0039"
+      ]
+    },
+    {
+      "id": "H082",
+      "title": "引仙术／接引／永恒虚幻之身",
+      "primary_anchor": "SU-000481-P0040",
+      "anchors": [
+        "SU-000481-P0040",
+        "SU-000481-P0044",
+        "SU-000482-P0008",
+        "SU-000482-P0010",
+        "SU-000482-P0013"
+      ]
+    },
+    {
+      "id": "H083",
+      "title": "杀戮仙诀／杀戮剑诀／生之烙印／灰气",
+      "primary_anchor": "SU-000489-P0029",
+      "anchors": [
+        "SU-000489-P0029",
+        "SU-000489-P0039",
+        "SU-000489-P0043",
+        "SU-000489-P0046",
+        "SU-000491-P0036",
+        "SU-000491-P0047",
+        "SU-000528-P0054",
+        "SU-000493-P0036",
+        "SU-000512-P0029",
+        "SU-000512-P0032",
+        "SU-000513-P0001",
+        "SU-000513-P0004"
+      ]
+    },
+    {
+      "id": "H084",
+      "title": "燿金果／金灵根／须数／天逆催化",
+      "primary_anchor": "SU-000494-P0019",
+      "anchors": [
+        "SU-000494-P0019",
+        "SU-000494-P0025",
+        "SU-000494-P0047",
+        "SU-000494-P0049",
+        "SU-000498-P0003",
+        "SU-000498-P0010",
+        "SU-000498-P0032",
+        "SU-000498-P0035",
+        "SU-000498-P0036"
+      ]
+    },
+    {
+      "id": "H085",
+      "title": "东海／潮汐／泉眼／青气与赤芒",
+      "primary_anchor": "SU-000502-P0027",
+      "anchors": [
+        "SU-000502-P0027",
+        "SU-000502-P0033",
+        "SU-000503-P0016",
+        "SU-000503-P0021",
+        "SU-000503-P0031",
+        "SU-000503-P0038",
+        "SU-000504-P0001",
+        "SU-000504-P0007",
+        "SU-000504-P0008",
+        "SU-000505-P0040"
+      ]
+    },
+    {
+      "id": "H086",
+      "title": "欧阳华／虚幻之身／谷内声音",
+      "primary_anchor": "SU-000507-P0017",
+      "anchors": [
+        "SU-000507-P0017",
+        "SU-000507-P0021",
+        "SU-000507-P0036",
+        "SU-000507-P0040",
+        "SU-000509-P0002",
+        "SU-000509-P0003",
+        "SU-000509-P0037"
+      ]
+    },
+    {
+      "id": "H087",
+      "title": "黄龙上仙／黄龙真人／恒岳掌门追忆",
+      "primary_anchor": "SU-000509-P0052",
+      "anchors": [
+        "SU-000509-P0052",
+        "SU-000509-P0066",
+        "SU-000510-P0001",
+        "SU-000510-P0003"
+      ]
+    },
+    {
+      "id": "H088",
+      "title": "仙力结晶／妖力结晶／妖晶／白气入体",
+      "primary_anchor": "SU-000510-P0046",
+      "anchors": [
+        "SU-000510-P0046",
+        "SU-000510-P0056",
+        "SU-000511-P0020",
+        "SU-000511-P0037",
+        "SU-000511-P0039",
+        "SU-000516-P0023",
+        "SU-000516-P0024",
+        "SU-000379-P0055"
+      ]
+    },
+    {
+      "id": "H089",
+      "title": "神之始／始境／王林的联想",
+      "primary_anchor": "SU-000516-P0028",
+      "anchors": [
+        "SU-000516-P0028",
+        "SU-000516-P0036",
+        "SU-000516-P0039",
+        "SU-000972-P0054",
+        "SU-000973-P0001",
+        "SU-000973-P0002",
+        "SU-001139-P0031"
+      ]
+    },
+    {
+      "id": "H090",
+      "title": "散养魂魄／封印与成熟后收取",
+      "primary_anchor": "SU-000520-P0035",
+      "anchors": [
+        "SU-000520-P0035",
+        "SU-000520-P0037"
+      ]
+    },
+    {
+      "id": "H091",
+      "title": "炼魂部落／炼魂宗／炼魂宗的神通",
+      "primary_anchor": "SU-000524-P0006",
+      "anchors": [
+        "SU-000524-P0006",
+        "SU-000524-P0012",
+        "SU-000525-P0052"
+      ]
+    },
+    {
+      "id": "H092",
+      "title": "虎咆／虎跑／同行处“叱虎”／十三",
+      "primary_anchor": "SU-000525-P0049",
+      "anchors": [
+        "SU-000525-P0049",
+        "SU-000525-P0056",
+        "SU-000526-P0024",
+        "SU-000526-P0051",
+        "SU-000548-P0006",
+        "SU-000548-P0007",
+        "SU-000550-P0048",
+        "SU-000550-P0051",
+        "SU-000551-P0004",
+        "SU-000551-P0028",
+        "SU-000591-P0024",
+        "SU-000591-P0049",
+        "SU-000290-P0037"
+      ]
+    },
+    {
+      "id": "H093",
+      "title": "十崩战意／十崩拳意",
+      "primary_anchor": "SU-000527-P0057",
+      "anchors": [
+        "SU-000527-P0057",
+        "SU-000528-P0012",
+        "SU-000528-P0037"
+      ]
+    },
+    {
+      "id": "H094",
+      "title": "域外天魔／魔念／修真联盟的解释",
+      "primary_anchor": "SU-000532-P0005",
+      "anchors": [
+        "SU-000532-P0005",
+        "SU-000532-P0009",
+        "SU-000532-P0004",
+        "SU-000532-P0010"
+      ]
+    },
+    {
+      "id": "H095",
+      "title": "军规／一人与十人抗令／三十息与二十息",
+      "primary_anchor": "SU-000533-P0044",
+      "anchors": [
+        "SU-000533-P0044",
+        "SU-000533-P0045",
+        "SU-000534-P0024",
+        "SU-000534-P0054",
+        "SU-000534-P0056"
+      ]
+    },
+    {
+      "id": "H096",
+      "title": "姚惜雪／十八道封印／十二层／资格与复活",
+      "primary_anchor": "SU-000536-P0053",
+      "anchors": [
+        "SU-000536-P0053",
+        "SU-000541-P0051",
+        "SU-000536-P0054",
+        "SU-000536-P0055",
+        "SU-000541-P0052",
+        "SU-000542-P0004",
+        "SU-000542-P0005"
+      ]
+    },
+    {
+      "id": "H097",
+      "title": "血魂丹／废丹／公开鉴别／假丹",
+      "primary_anchor": "SU-000537-P0024",
+      "anchors": [
+        "SU-000537-P0024",
+        "SU-000537-P0025",
+        "SU-000537-P0051",
+        "SU-000537-P0055",
+        "SU-000537-P0061",
+        "SU-000537-P0064",
+        "SU-000538-P0001",
+        "SU-000538-P0004"
+      ]
+    },
+    {
+      "id": "H098",
+      "title": "尊兽之路／尊龙之路",
+      "primary_anchor": "SU-000538-P0054",
+      "anchors": [
+        "SU-000538-P0054",
+        "SU-000538-P0056",
+        "SU-000539-P0034"
+      ]
+    },
+    {
+      "id": "H099",
+      "title": "“吾为青霖”／耳边低语／后来回忆",
+      "primary_anchor": "SU-000539-P0023",
+      "anchors": [
+        "SU-000539-P0023",
+        "SU-000539-P0027",
+        "SU-000601-P0030",
+        "SU-000601-P0031"
+      ]
+    },
+    {
+      "id": "H100",
+      "title": "天妖城／中央帝都／外八城／天地玄黄宇宙洪荒／玄城副帅府",
+      "primary_anchor": "SU-000553-P0006",
+      "anchors": [
+        "SU-000553-P0006",
+        "SU-000553-P0008",
+        "SU-000561-P0046"
+      ]
+    },
+    {
+      "id": "H101",
+      "title": "画舫琴音／明萱／婉儿私忆／妖鼓悲音／古云沌暗道",
+      "primary_anchor": "SU-000555-P0033",
+      "anchors": [
+        "SU-000555-P0033",
+        "SU-000555-P0038",
+        "SU-000556-P0066",
+        "SU-000556-P0061",
+        "SU-000556-P0062",
+        "SU-000555-P0046",
+        "SU-000555-P0048",
+        "SU-000576-P0057",
+        "SU-000576-P0061",
+        "SU-000576-P0064",
+        "SU-000578-P0018",
+        "SU-000579-P0033",
+        "SU-000599-P0033"
+      ]
+    },
+    {
+      "id": "H102",
+      "title": "帝剑／剑灵少女／小美人／侄女／娘子／双儿",
+      "primary_anchor": "SU-000559-P0022",
+      "anchors": [
+        "SU-000559-P0022",
+        "SU-000560-P0008",
+        "SU-000569-P0025",
+        "SU-000569-P0027",
+        "SU-000569-P0031",
+        "SU-000569-P0037",
+        "SU-000572-P0001",
+        "SU-000599-P0015",
+        "SU-000599-P0025",
+        "SU-000599-P0011",
+        "SU-000599-P0018",
+        "SU-000599-P0028"
+      ]
+    },
+    {
+      "id": "H103",
+      "title": "妖鼓／龙潭九下／祭祖六下／竞赛合计",
+      "primary_anchor": "SU-000566-P0034",
+      "anchors": [
+        "SU-000566-P0034",
+        "SU-000566-P0039",
+        "SU-000566-P0037",
+        "SU-000573-P0001",
+        "SU-000574-P0013"
+      ]
+    },
+    {
+      "id": "H104",
+      "title": "五下／十下／十五下赌约／金乌旭／致伤与撞鼓",
+      "primary_anchor": "SU-000574-P0025",
+      "anchors": [
+        "SU-000574-P0025",
+        "SU-000574-P0035",
+        "SU-000574-P0037",
+        "SU-000575-P0033",
+        "SU-000576-P0001",
+        "SU-000579-P0017",
+        "SU-000578-P0055",
+        "SU-000578-P0060",
+        "SU-000579-P0001",
+        "SU-000579-P0008",
+        "SU-000579-P0009",
+        "SU-000579-P0016",
+        "SU-000579-P0018",
+        "SU-000579-P0019"
+      ]
+    },
+    {
+      "id": "H105",
+      "title": "言出法随／借妖鼓之力",
+      "primary_anchor": "SU-000575-P0061",
+      "anchors": [
+        "SU-000575-P0061",
+        "SU-000575-P0064"
+      ]
+    },
+    {
+      "id": "H106",
+      "title": "悲念／失去婉儿的顾虑／执着／圆满道心",
+      "primary_anchor": "SU-000577-P0072",
+      "anchors": [
+        "SU-000577-P0072",
+        "SU-000577-P0077",
+        "SU-000578-P0020",
+        "SU-000578-P0026",
+        "SU-000578-P0035",
+        "SU-000578-P0045",
+        "SU-000579-P0011",
+        "SU-000579-P0013",
+        "SU-000579-P0031",
+        "SU-000579-P0034",
+        "SU-000584-P0069"
+      ]
+    },
+    {
+      "id": "H107",
+      "title": "古妖／贝罗／血影／散魔／铠甲与大汉",
+      "primary_anchor": "SU-000582-P0043",
+      "anchors": [
+        "SU-000582-P0043",
+        "SU-000582-P0047",
+        "SU-000594-P0036",
+        "SU-000594-P0041",
+        "SU-000595-P0040",
+        "SU-000595-P0043",
+        "SU-000595-P0052",
+        "SU-000613-P0010"
+      ]
+    },
+    {
+      "id": "H108",
+      "title": "真问鼎初期／四十九天／半月未合／十年后稳固",
+      "primary_anchor": "SU-000584-P0065",
+      "anchors": [
+        "SU-000584-P0065",
+        "SU-000584-P0069",
+        "SU-000585-P0002",
+        "SU-000585-P0011",
+        "SU-000591-P0065",
+        "SU-000600-P0040",
+        "SU-000600-P0046"
+      ]
+    },
+    {
+      "id": "H109",
+      "title": "虎咆与亿魂合声／“放肆”／暂时清醒",
+      "primary_anchor": "SU-000591-P0005",
+      "anchors": [
+        "SU-000591-P0005",
+        "SU-000591-P0011",
+        "SU-000604-P0046",
+        "SU-000604-P0053"
+      ]
+    },
+    {
+      "id": "H110",
+      "title": "奉命擒杀墨非／亥猪／指落人亡／封元神",
+      "primary_anchor": "SU-000599-P0030",
+      "anchors": [
+        "SU-000599-P0030",
+        "SU-000599-P0049",
+        "SU-000599-P0052",
+        "SU-000599-P0053",
+        "SU-000599-P0056",
+        "SU-000599-P0060",
+        "SU-000599-P0059",
+        "SU-000600-P0001",
+        "SU-000600-P0005"
+      ]
+    },
+    {
+      "id": "H111",
+      "title": "五府／四虚一实／四令／四人来自三府",
+      "primary_anchor": "SU-000601-P0013",
+      "anchors": [
+        "SU-000601-P0013",
+        "SU-000601-P0026",
+        "SU-000601-P0034",
+        "SU-000601-P0048",
+        "SU-000601-P0051",
+        "SU-000601-P0029"
+      ]
+    },
+    {
+      "id": "H112",
+      "title": "仙卫／碎玉借力／无元气与元力／杜建／灵智与旧记忆",
+      "primary_anchor": "SU-000603-P0052",
+      "anchors": [
+        "SU-000603-P0052",
+        "SU-000605-P0002",
+        "SU-000605-P0004",
+        "SU-000605-P0042",
+        "SU-000605-P0025",
+        "SU-000605-P0027",
+        "SU-000605-P0043",
+        "SU-000608-P0013",
+        "SU-000637-P0042",
+        "SU-000637-P0047",
+        "SU-000637-P0054",
+        "SU-000637-P0058",
+        "SU-000638-P0006",
+        "SU-000638-P0022"
+      ]
+    },
+    {
+      "id": "H113",
+      "title": "仙笔／一二三笔符文／七笔与七股元神／五笔",
+      "primary_anchor": "SU-000610-P0014",
+      "anchors": [
+        "SU-000610-P0014",
+        "SU-000610-P0019",
+        "SU-000623-P0013",
+        "SU-000623-P0024",
+        "SU-000633-P0014",
+        "SU-000633-P0018"
+      ]
+    },
+    {
+      "id": "H114",
+      "title": "青霜／婷儿／尸身残魂／青霖所在",
+      "primary_anchor": "SU-000610-P0056",
+      "anchors": [
+        "SU-000610-P0056",
+        "SU-000611-P0019",
+        "SU-000611-P0026",
+        "SU-000624-P0029",
+        "SU-000624-P0039",
+        "SU-000624-P0036",
+        "SU-000624-P0038",
+        "SU-001038-P0024"
+      ]
+    },
+    {
+      "id": "H115",
+      "title": "“定”／心中默念与大喝／辰龙／贪狼／雷龙",
+      "primary_anchor": "SU-000612-P0044",
+      "anchors": [
+        "SU-000612-P0044",
+        "SU-000612-P0058",
+        "SU-000614-P0004",
+        "SU-000632-P0025",
+        "SU-000632-P0032",
+        "SU-000632-P0033",
+        "SU-000633-P0050",
+        "SU-000633-P0051",
+        "SU-000634-P0014",
+        "SU-000634-P0020"
+      ]
+    },
+    {
+      "id": "H116",
+      "title": "储物袋女声／画轴女子／“下去”／“求求你”",
+      "primary_anchor": "SU-000625-P0039",
+      "anchors": [
+        "SU-000625-P0039",
+        "SU-000625-P0041",
+        "SU-000626-P0001",
+        "SU-000626-P0008",
+        "SU-000634-P0026",
+        "SU-000634-P0030",
+        "SU-000639-P0031",
+        "SU-000639-P0038",
+        "SU-000640-P0064",
+        "SU-000640-P0065",
+        "SU-000640-P0066",
+        "SU-000640-P0067",
+        "SU-000640-P0073",
+        "SU-000640-P0075",
+        "SU-000640-P0076"
+      ]
+    },
+    {
+      "id": "H117",
+      "title": "王林蚊兽／近乡情怯／失散幼子呼亲／紫色首领",
+      "primary_anchor": "SU-000629-P0068",
+      "anchors": [
+        "SU-000629-P0068",
+        "SU-000629-P0074",
+        "SU-000630-P0062",
+        "SU-000631-P0008",
+        "SU-000631-P0011",
+        "SU-000639-P0067",
+        "SU-000639-P0069"
+      ]
+    }
+  ],
+  "original_candidate_mappings": [
+    {
+      "candidate_id": "B001-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H002"
+      ],
+      "integration": "tp3-b001-integration.md"
+    },
+    {
+      "candidate_id": "B002-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H003"
+      ],
+      "integration": "tp3-b002-integration.md"
+    },
+    {
+      "candidate_id": "B002-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H001"
+      ],
+      "integration": "tp3-b002-integration.md"
+    },
+    {
+      "candidate_id": "B002-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H006"
+      ],
+      "integration": "tp3-b002-integration.md"
+    },
+    {
+      "candidate_id": "B002-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H002"
+      ],
+      "integration": "tp3-b002-integration.md"
+    },
+    {
+      "candidate_id": "B002-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H004"
+      ],
+      "integration": "tp3-b002-integration.md"
+    },
+    {
+      "candidate_id": "B003-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H008"
+      ],
+      "integration": "tp3-b003-integration.md"
+    },
+    {
+      "candidate_id": "B003-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H011"
+      ],
+      "integration": "tp3-b003-integration.md"
+    },
+    {
+      "candidate_id": "B003-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H009"
+      ],
+      "integration": "tp3-b003-integration.md"
+    },
+    {
+      "candidate_id": "B004-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H011"
+      ],
+      "integration": "tp3-b004-integration.md"
+    },
+    {
+      "candidate_id": "B004-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H013"
+      ],
+      "integration": "tp3-b004-integration.md"
+    },
+    {
+      "candidate_id": "B004-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H015"
+      ],
+      "integration": "tp3-b004-integration.md"
+    },
+    {
+      "candidate_id": "B004-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H014"
+      ],
+      "integration": "tp3-b004-integration.md"
+    },
+    {
+      "candidate_id": "B005-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H009"
+      ],
+      "integration": "tp3-b005-integration.md"
+    },
+    {
+      "candidate_id": "B005-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H016"
+      ],
+      "integration": "tp3-b005-integration.md"
+    },
+    {
+      "candidate_id": "B005-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H018"
+      ],
+      "integration": "tp3-b005-integration.md"
+    },
+    {
+      "candidate_id": "B005-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H019"
+      ],
+      "integration": "tp3-b005-integration.md"
+    },
+    {
+      "candidate_id": "B006-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H021"
+      ],
+      "integration": "tp3-b006-integration.md"
+    },
+    {
+      "candidate_id": "B006-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H022"
+      ],
+      "integration": "tp3-b006-integration.md"
+    },
+    {
+      "candidate_id": "B006-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H023"
+      ],
+      "integration": "tp3-b006-integration.md"
+    },
+    {
+      "candidate_id": "B006-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H027"
+      ],
+      "integration": "tp3-b006-integration.md"
+    },
+    {
+      "candidate_id": "B006-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H026"
+      ],
+      "integration": "tp3-b006-integration.md"
+    },
+    {
+      "candidate_id": "B007-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H028"
+      ],
+      "integration": "tp3-b007-integration.md"
+    },
+    {
+      "candidate_id": "B007-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H029"
+      ],
+      "integration": "tp3-b007-integration.md"
+    },
+    {
+      "candidate_id": "B007-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H030"
+      ],
+      "integration": "tp3-b007-integration.md"
+    },
+    {
+      "candidate_id": "B007-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H032"
+      ],
+      "integration": "tp3-b007-integration.md"
+    },
+    {
+      "candidate_id": "B007-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H034"
+      ],
+      "integration": "tp3-b007-integration.md"
+    },
+    {
+      "candidate_id": "B007-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H031"
+      ],
+      "integration": "tp3-b007-integration.md"
+    },
+    {
+      "candidate_id": "B007-C07",
+      "disposition": "draft",
+      "draft_entries": [
+        "H035"
+      ],
+      "integration": "tp3-b007-integration.md"
+    },
+    {
+      "candidate_id": "B008-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H035"
+      ],
+      "integration": "tp3-b008-integration.md"
+    },
+    {
+      "candidate_id": "B008-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H036"
+      ],
+      "integration": "tp3-b008-integration.md"
+    },
+    {
+      "candidate_id": "B008-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H041"
+      ],
+      "integration": "tp3-b008-integration.md"
+    },
+    {
+      "candidate_id": "B008-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H037"
+      ],
+      "integration": "tp3-b008-integration.md"
+    },
+    {
+      "candidate_id": "B008-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H001",
+        "H038"
+      ],
+      "integration": "tp3-b008-integration.md"
+    },
+    {
+      "candidate_id": "B008-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H040"
+      ],
+      "integration": "tp3-b008-integration.md"
+    },
+    {
+      "candidate_id": "B008-C07",
+      "disposition": "draft",
+      "draft_entries": [
+        "H039"
+      ],
+      "integration": "tp3-b008-integration.md"
+    },
+    {
+      "candidate_id": "B008-C08",
+      "disposition": "draft",
+      "draft_entries": [
+        "H042"
+      ],
+      "integration": "tp3-b008-integration.md"
+    },
+    {
+      "candidate_id": "B009-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H043"
+      ],
+      "integration": "tp3-b009-integration.md"
+    },
+    {
+      "candidate_id": "B009-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H026"
+      ],
+      "integration": "tp3-b009-integration.md"
+    },
+    {
+      "candidate_id": "B009-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H044"
+      ],
+      "integration": "tp3-b009-integration.md"
+    },
+    {
+      "candidate_id": "B009-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H045"
+      ],
+      "integration": "tp3-b009-integration.md"
+    },
+    {
+      "candidate_id": "B009-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H047"
+      ],
+      "integration": "tp3-b009-integration.md"
+    },
+    {
+      "candidate_id": "B009-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H046"
+      ],
+      "integration": "tp3-b009-integration.md"
+    },
+    {
+      "candidate_id": "B010-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H049"
+      ],
+      "integration": "tp3-b010-integration.md"
+    },
+    {
+      "candidate_id": "B010-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H052"
+      ],
+      "integration": "tp3-b010-integration.md"
+    },
+    {
+      "candidate_id": "B010-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H042"
+      ],
+      "integration": "tp3-b010-integration.md"
+    },
+    {
+      "candidate_id": "B010-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H051"
+      ],
+      "integration": "tp3-b010-integration.md"
+    },
+    {
+      "candidate_id": "B011-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H001"
+      ],
+      "integration": "tp3-b011-integration.md"
+    },
+    {
+      "candidate_id": "B011-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H057"
+      ],
+      "integration": "tp3-b011-integration.md"
+    },
+    {
+      "candidate_id": "B011-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H056"
+      ],
+      "integration": "tp3-b011-integration.md"
+    },
+    {
+      "candidate_id": "B011-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H059"
+      ],
+      "integration": "tp3-b011-integration.md"
+    },
+    {
+      "candidate_id": "B011-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H060"
+      ],
+      "integration": "tp3-b011-integration.md"
+    },
+    {
+      "candidate_id": "B011-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H010"
+      ],
+      "integration": "tp3-b011-integration.md"
+    },
+    {
+      "candidate_id": "B012-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H062"
+      ],
+      "integration": "tp3-b012-integration.md"
+    },
+    {
+      "candidate_id": "B012-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H015"
+      ],
+      "integration": "tp3-b012-integration.md"
+    },
+    {
+      "candidate_id": "B012-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H064"
+      ],
+      "integration": "tp3-b012-integration.md"
+    },
+    {
+      "candidate_id": "B012-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H061"
+      ],
+      "integration": "tp3-b012-integration.md"
+    },
+    {
+      "candidate_id": "B013-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H065"
+      ],
+      "integration": "tp3-b013-integration.md"
+    },
+    {
+      "candidate_id": "B013-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H037"
+      ],
+      "integration": "tp3-b013-integration.md"
+    },
+    {
+      "candidate_id": "B013-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H066"
+      ],
+      "integration": "tp3-b013-integration.md"
+    },
+    {
+      "candidate_id": "B014-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H067"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B014-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H068"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B014-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H012"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B014-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H069"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B014-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H069"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B014-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H071"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B014-C07",
+      "disposition": "draft",
+      "draft_entries": [
+        "H060"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B014-C08",
+      "disposition": "draft",
+      "draft_entries": [
+        "H070"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B014-C09",
+      "disposition": "draft",
+      "draft_entries": [
+        "H023"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B014-C10",
+      "disposition": "draft",
+      "draft_entries": [
+        "H072"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B014-C11",
+      "disposition": "draft",
+      "draft_entries": [
+        "H037",
+        "H073"
+      ],
+      "integration": "tp3-b014-integration.md"
+    },
+    {
+      "candidate_id": "B015-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H049"
+      ],
+      "integration": "tp3-b015-integration.md"
+    },
+    {
+      "candidate_id": "B015-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H076"
+      ],
+      "integration": "tp3-b015-integration.md"
+    },
+    {
+      "candidate_id": "B015-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H075"
+      ],
+      "integration": "tp3-b015-integration.md"
+    },
+    {
+      "candidate_id": "B015-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H077",
+        "H079"
+      ],
+      "integration": "tp3-b015-integration.md"
+    },
+    {
+      "candidate_id": "B015-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H074"
+      ],
+      "integration": "tp3-b015-integration.md"
+    },
+    {
+      "candidate_id": "B015-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H080"
+      ],
+      "integration": "tp3-b015-integration.md"
+    },
+    {
+      "candidate_id": "B015-C07",
+      "disposition": "draft",
+      "draft_entries": [
+        "H081"
+      ],
+      "integration": "tp3-b015-integration.md"
+    },
+    {
+      "candidate_id": "B015-C08",
+      "disposition": "draft",
+      "draft_entries": [
+        "H078"
+      ],
+      "integration": "tp3-b015-integration.md"
+    },
+    {
+      "candidate_id": "B016-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H055"
+      ],
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B016-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H055"
+      ],
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B016-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H083"
+      ],
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B016-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H082"
+      ],
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B016-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H076"
+      ],
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B016-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H084"
+      ],
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B016-C07",
+      "disposition": "draft",
+      "draft_entries": [
+        "H088"
+      ],
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B016-C08",
+      "disposition": "draft",
+      "draft_entries": [
+        "H086"
+      ],
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B016-C09",
+      "disposition": "draft",
+      "draft_entries": [
+        "H087"
+      ],
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B016-C10",
+      "disposition": "ordinary_lookup",
+      "draft_entries": [],
+      "reason": "三千六百零一个的当地计数推进，正常查读即可；不提前数量。",
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B016-C11",
+      "disposition": "ordinary_lookup",
+      "draft_entries": [],
+      "reason": "第三块金令的当地悬念，正常查读；前两块及用途未核不计完成，不并紫色身份牌。",
+      "integration": "tp3-b016-integration.md"
+    },
+    {
+      "candidate_id": "B017-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H092"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H096"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H099"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H089"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H097"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H093"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C07",
+      "disposition": "draft",
+      "draft_entries": [
+        "H095"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C08",
+      "disposition": "draft",
+      "draft_entries": [
+        "H094"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C09",
+      "disposition": "draft",
+      "draft_entries": [
+        "H091"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C10",
+      "disposition": "draft",
+      "draft_entries": [
+        "H098"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C11",
+      "disposition": "draft",
+      "draft_entries": [
+        "H090"
+      ],
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B017-C12",
+      "disposition": "ordinary_lookup",
+      "draft_entries": [],
+      "reason": "九字真言未印字形由当地说明自足，正常查读且不补字；M2文化研究边界保留。",
+      "integration": "tp3-b017-integration.md"
+    },
+    {
+      "candidate_id": "B018-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H101"
+      ],
+      "integration": "tp3-b018-integration.md"
+    },
+    {
+      "candidate_id": "B018-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H092"
+      ],
+      "integration": "tp3-b018-integration.md"
+    },
+    {
+      "candidate_id": "B018-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H100"
+      ],
+      "integration": "tp3-b018-integration.md"
+    },
+    {
+      "candidate_id": "B018-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H103"
+      ],
+      "integration": "tp3-b018-integration.md"
+    },
+    {
+      "candidate_id": "B018-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H105"
+      ],
+      "integration": "tp3-b018-integration.md"
+    },
+    {
+      "candidate_id": "B018-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H102"
+      ],
+      "integration": "tp3-b018-integration.md"
+    },
+    {
+      "candidate_id": "B019-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H101"
+      ],
+      "integration": "tp3-b019-integration.md"
+    },
+    {
+      "candidate_id": "B019-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H109"
+      ],
+      "integration": "tp3-b019-integration.md"
+    },
+    {
+      "candidate_id": "B019-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H104"
+      ],
+      "integration": "tp3-b019-integration.md"
+    },
+    {
+      "candidate_id": "B019-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H106"
+      ],
+      "integration": "tp3-b019-integration.md"
+    },
+    {
+      "candidate_id": "B019-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H108",
+        "H112"
+      ],
+      "integration": "tp3-b019-integration.md"
+    },
+    {
+      "candidate_id": "B019-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H107"
+      ],
+      "integration": "tp3-b019-integration.md"
+    },
+    {
+      "candidate_id": "B019-C07",
+      "disposition": "draft",
+      "draft_entries": [
+        "H111"
+      ],
+      "integration": "tp3-b019-integration.md"
+    },
+    {
+      "candidate_id": "B020-C01",
+      "disposition": "draft",
+      "draft_entries": [
+        "H114"
+      ],
+      "integration": "tp3-b020-integration.md"
+    },
+    {
+      "candidate_id": "B020-C02",
+      "disposition": "draft",
+      "draft_entries": [
+        "H115"
+      ],
+      "integration": "tp3-b020-integration.md"
+    },
+    {
+      "candidate_id": "B020-C03",
+      "disposition": "draft",
+      "draft_entries": [
+        "H117"
+      ],
+      "integration": "tp3-b020-integration.md"
+    },
+    {
+      "candidate_id": "B020-C04",
+      "disposition": "draft",
+      "draft_entries": [
+        "H116"
+      ],
+      "integration": "tp3-b020-integration.md"
+    },
+    {
+      "candidate_id": "B020-C05",
+      "disposition": "draft",
+      "draft_entries": [
+        "H112"
+      ],
+      "integration": "tp3-b020-integration.md"
+    },
+    {
+      "candidate_id": "B020-C06",
+      "disposition": "draft",
+      "draft_entries": [
+        "H113"
+      ],
+      "integration": "tp3-b020-integration.md"
+    }
+  ],
+  "additional_and_original_reminder_mappings": [
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B001 独立查漏：水液称谓",
+      "integration": "tp3-b001-integration.md",
+      "draft_entries": [
+        "H003"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B002 未选发现：藤刑森／藤邢森",
+      "integration": "tp3-b002-integration.md",
+      "draft_entries": [
+        "H007"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B002 未选发现：莲花剑意／莲花剑气",
+      "integration": "tp3-b002-integration.md",
+      "draft_entries": [
+        "H005"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B003 未选原字提醒：灵器液体／灵气液体",
+      "integration": "tp3-b003-integration.md",
+      "draft_entries": [
+        "H003"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B003 原字补充：黄泉升窍决／诀（B005已闭合）",
+      "integration": "tp3-b005-integration.md",
+      "draft_entries": [
+        "H009"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B004-C05",
+      "original_label": "B004 新增炉具提醒（B005已合并闭合）",
+      "integration": "tp3-b005-integration.md",
+      "draft_entries": [
+        "H016"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B005 兽丹提醒",
+      "integration": "tp3-b005-b006-additions-integration.md",
+      "draft_entries": [
+        "H017"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B006-O01",
+      "integration": "tp3-b005-b006-additions-integration.md",
+      "draft_entries": [
+        "H020"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B006-O02",
+      "integration": "tp3-b005-b006-additions-integration.md",
+      "draft_entries": [
+        "H013"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B006-O03",
+      "integration": "tp3-b005-b006-additions-integration.md",
+      "draft_entries": [
+        "H014"
+      ]
+    },
+    {
+      "disposition": "ordinary_lookup",
+      "candidate_id": "B006-O04",
+      "integration": "tp3-b006-integration.md",
+      "draft_entries": [],
+      "reason": "红线暂缓、包裹而未根除属当地推进，不另制卡。"
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B006 初选未决：钱锋／钱昆",
+      "integration": "tp3-b006-integration.md",
+      "draft_entries": [
+        "H025"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B006 初选未决：亿之传承／忆之传承、94枚记忆缺项",
+      "integration": "tp3-b006-integration.md",
+      "draft_entries": [
+        "H024"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B007-ADD01",
+      "integration": "tp3-b007-integration.md",
+      "draft_entries": [
+        "H033"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B010-C05",
+      "original_label": "B010 新增曾牛同名提醒",
+      "integration": "tp3-b010-integration.md",
+      "draft_entries": [
+        "H048"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B010-C06",
+      "original_label": "B010 新增第四魂声源提醒",
+      "integration": "tp3-b010-integration.md",
+      "draft_entries": [
+        "H050"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B010 初选未决：展空／展白",
+      "integration": "tp3-b010-integration.md",
+      "draft_entries": [
+        "H053"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B011-C07",
+      "integration": "tp3-b011-integration.md",
+      "draft_entries": [
+        "H055"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B011 新增原字提醒：冯玉山／孙玉山",
+      "integration": "tp3-b011-integration.md",
+      "draft_entries": [
+        "H054"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B011 新增原字提醒：铜钟／铜种／此种",
+      "integration": "tp3-b011-integration.md",
+      "draft_entries": [
+        "H058"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B012-N01",
+      "integration": "tp3-b012-integration.md",
+      "draft_entries": [
+        "H049"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": null,
+      "original_label": "B012 初选原字提醒：坤晶岩／昆晶石",
+      "integration": "tp3-b012-integration.md",
+      "draft_entries": [
+        "H063"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B016-N01",
+      "integration": "tp3-b016-integration.md",
+      "draft_entries": [
+        "H083"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B016-N02",
+      "integration": "tp3-b016-integration.md",
+      "draft_entries": [
+        "H085"
+      ]
+    },
+    {
+      "disposition": "ordinary_lookup",
+      "candidate_id": "B017-N01",
+      "integration": "tp3-b017-integration.md",
+      "draft_entries": [],
+      "reason": "无声咆哮由紧邻动作、元神感受及气浪结果自释，不另保留。"
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B017-N02",
+      "integration": "tp3-b017-integration.md",
+      "draft_entries": [
+        "H077"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B019-N01",
+      "integration": "tp3-b019-additions-integration.md",
+      "draft_entries": [
+        "H102"
+      ]
+    },
+    {
+      "disposition": "draft",
+      "candidate_id": "B019-N02",
+      "integration": "tp3-b019-additions-integration.md",
+      "draft_entries": [
+        "H110"
+      ]
+    }
+  ],
+  "ordinary_scope_notes": [
+    {
+      "integration": "tp3-b004-integration.md",
+      "disposition": "ordinary_lookup",
+      "note": "光体／门形、计时、当地寒丹推进、蛟丹／龙丹传闻及阵法攻防不另制卡；可复用事实不等于另增物史。"
+    },
+    {
+      "integration": "tp3-b010-integration.md",
+      "disposition": "ordinary_lookup",
+      "note": "四项道德责问与毁道心目的撤独立制卡，保持当地阅读。"
+    },
+    {
+      "integration": "tp3-b016-integration.md",
+      "disposition": "ordinary_lookup",
+      "note": "天玉宗等原字在已核当地语境保留；感官、三峰猜测、禁制及攻击动作不建立新待办。"
+    },
+    {
+      "integration": "tp3-b019-integration.md",
+      "disposition": "ordinary_lookup",
+      "note": "一亿／一万、风云／风雨原字不定校；许云山／孙云山、麒麟与车雷兽、笔／仙笔／锁神笔及网保持当地共指或分物，不追加消费卡。"
+    },
+    {
+      "integration": "tp3-b020-integration.md",
+      "disposition": "ordinary_lookup",
+      "note": "捆仙网喜剧、剑气99／余4／余3及第四年／十七年／十三年不动，按相邻动作和时点读，不制恒定行为卡。"
+    }
+  ],
+  "cross_scope_duplicate_hints": [
+    {
+      "existing_candidate_ids": [
+        "B003-C03"
+      ],
+      "draft_entries": [
+        "H009"
+      ],
+      "outside_range_evidence": [
+        "SU-000870-P0020",
+        "SU-000884-P0003"
+      ],
+      "note": "后段若也有决／诀回指材料，由根以现有候选ID合并；本job不读取或修改该范围候选。"
+    },
+    {
+      "existing_candidate_ids": [
+        "B008-C03"
+      ],
+      "draft_entries": [
+        "H041"
+      ],
+      "outside_range_evidence": [
+        "SU-000645-P0003",
+        "SU-000931-P0021",
+        "SU-000931-P0037"
+      ],
+      "note": "后段四大仙界用语可能与仙门／鼎名材料重叠，仅提示根最终去重，不建立词汇等式。"
+    },
+    {
+      "existing_candidate_ids": [
+        "B013-C01"
+      ],
+      "draft_entries": [
+        "H065"
+      ],
+      "outside_range_evidence": [
+        "SU-000648-P0002",
+        "SU-000649-P0041",
+        "SU-000658-P0001"
+      ],
+      "note": "如别范围有灵宝／伪仙宝鉴定材料，根可按现有ID收敛，仍保留当地能量条件与鉴定者。"
+    },
+    {
+      "existing_candidate_ids": [
+        "B020-C01"
+      ],
+      "draft_entries": [
+        "H114"
+      ],
+      "outside_range_evidence": [
+        "SU-001038-P0024"
+      ],
+      "note": "青霜／婷儿后段回述若重复，仅由根并稿；回述仍非父亲现址旁白证明。"
+    }
+  ],
+  "root_gaps": [],
+  "root_gap_limit": "仅表示本次压缩未发现必须另行取证或裁决的实质缺口；不表示全书无未知、无遗漏或整体TP3已完成。原作未明及未校字形已写在各条适用范围内。",
+  "cost_and_reading": {
+    "locked_integrations_read": 22,
+    "supplementary_check_files_used": 16,
+    "source_reader_calls_for_actual_prose_display": 16,
+    "complete_original_windows": [
+      {
+        "unit_id": "SU-000014",
+        "paragraphs": 33,
+        "characters": 2023
+      },
+      {
+        "unit_id": "SU-000020",
+        "paragraphs": 32,
+        "characters": 2045
+      }
+    ],
+    "filtered_original_windows": [
+      {
+        "units": [
+          418,
+          420
+        ],
+        "selection": "图谱／画轴／卷轴／图轴／星点／星芒／星光／星辰／星星命中段"
+      },
+      {
+        "units": [
+          430,
+          432
+        ],
+        "selection": "灰烬／命魂／灵物／原主命中段"
+      },
+      {
+        "units": [
+          436,
+          438
+        ],
+        "selection": "水滴／慕婉／命魂／她的命中段"
+      },
+      {
+        "units": [
+          434,
+          435
+        ],
+        "selection": "淫念／残／魅姬／融合／千重／柳眉命中段"
+      },
+      {
+        "units": [
+          441,
+          442
+        ],
+        "selection": "玫瑰／真正／求死及心灵声源命中段"
+      },
+      {
+        "units": [
+          202,
+          203
+        ],
+        "selection": "魂血及识别相关命中段；未声称完整读两源"
+      },
+      {
+        "units": [
+          503,
+          503
+        ],
+        "selection": "泉眼／气柱／红芒／赤芒命中段"
+      },
+      {
+        "units": [
+          480,
+          480
+        ],
+        "selection": "SU-000480-P0022—P0056，补角色讲论实际词义"
+      }
+    ],
+    "individual_original_paragraphs": [
+      "SU-000460-P0040",
+      "SU-000533-P0044",
+      "SU-000533-P0045",
+      "SU-000534-P0024",
+      "SU-000534-P0054",
+      "SU-000534-P0056"
+    ],
+    "original_reading_limit": "仅实际完整显示的段落计本任务实读；以上筛选显示不计整窗。用途为根已保留内容的缺失锚点／最低原词具体化，不计新初选、独立核查或全书覆盖。",
+    "anchor_self_check": {
+      "distinct_explicit_and_abbreviated_endpoints": 891,
+      "missing": [],
+      "method": "单次只读SQLite ID存在性查询；无原文显示，不计文学实读，不判断事实正确性。"
+    },
+    "display_truncation_note": "首次合并规则输出截断，随后分读准则、TP3／TP4及执行调整最新边界补齐。22份统合与本次实际原文显示无未补截断。",
+    "usage_and_price": "未读取宿主用量结算，不估算收费；未声称净效率或实际英译收益。"
+  },
+  "nonblocking_notes": [
+    "milestones.md工作期间现状段更新，输入同时记录初读及重读SHA；已重读TP3／TP4和最新现状，本次B001—B020交接草稿授权边界一致。未把新现状中的范围外文学条目带入交付。"
+  ],
+  "freeze": "一次交付后结束；仅根任务另行受控整理，不由本辅助续批或修改共享材料。"
+}

@@ -1,0 +1,128 @@
+{
+  "batch_id": "B038",
+  "task_id": "01a0ff4b-265f-71b3-9476-36c7473ea735",
+  "identity_source": {
+    "path": "./build/translation-preparation/tp3-cli-b037-b039-20261003/job-02/stdout.jsonl",
+    "event": {"type": "thread.started", "thread_id": "01a0ff4b-265f-71b3-9476-36c7473ea735"},
+    "basis": "read-only first line; did not use inherited environment ID or owner ID"
+  },
+  "requested_model": "Luna",
+  "requested_effort": "max",
+  "model_verification_limit": "User-requested configuration only; not an independent server-side model or effort verification.",
+  "started_at": "2026-10-03T01:06:47Z",
+  "started_at_meaning": "UTC time captured immediately before the first full-source window call; thread.started event had no timestamp.",
+  "completed_at": "2026-10-03T01:29:49.466Z",
+  "inputs": {
+    "source_snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "scope": {
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+      "batch": {"start": 1185, "end": 1216, "units": 32, "paragraphs": 1737, "characters": 102702, "first": "SU-001185-P0001", "last": "SU-001216-P0050"}
+    },
+    "reader": {
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    "reader_registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+      "scope_record_hash_match": true,
+      "access": "reader configured SQLite read-only and query_only"
+    },
+    "AGENTS": {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    "reading_instructions": {
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    "criteria": {
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "normal_resource_entrypoints": {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    "execution_adjustment": {
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    }
+  },
+  "coverage": {
+    "first_pass_source_windows": 17,
+    "units": 32,
+    "paragraphs": 1737,
+    "characters": 102702,
+    "first_anchor": "SU-001185-P0001",
+    "last_anchor": "SU-001216-P0050",
+    "initial_body_display_truncations": [],
+    "initial_body_gap_repairs": [],
+    "matches_frozen_scope": true,
+    "paragraph_and_character_counts_match_scope": true
+  },
+  "initial_windows": [
+    {"ordinals": [1185,1185], "units": ["SU-001185"], "paragraphs": 49, "characters": 3079, "first": "SU-001185-P0001", "last": "SU-001185-P0049", "complete_display_read": true},
+    {"ordinals": [1186,1187], "units": ["SU-001186","SU-001187"], "paragraphs": 100, "characters": 6248, "first": "SU-001186-P0001", "last": "SU-001187-P0046", "complete_display_read": true},
+    {"ordinals": [1188,1189], "units": ["SU-001188","SU-001189"], "paragraphs": 121, "characters": 6736, "first": "SU-001188-P0001", "last": "SU-001189-P0056", "complete_display_read": true},
+    {"ordinals": [1190,1191], "units": ["SU-001190","SU-001191"], "paragraphs": 109, "characters": 6342, "first": "SU-001190-P0001", "last": "SU-001191-P0057", "complete_display_read": true},
+    {"ordinals": [1192,1193], "units": ["SU-001192","SU-001193"], "paragraphs": 116, "characters": 6526, "first": "SU-001192-P0001", "last": "SU-001193-P0057", "complete_display_read": true},
+    {"ordinals": [1194,1195], "units": ["SU-001194","SU-001195"], "paragraphs": 100, "characters": 6418, "first": "SU-001194-P0001", "last": "SU-001195-P0048", "complete_display_read": true},
+    {"ordinals": [1196,1197], "units": ["SU-001196","SU-001197"], "paragraphs": 103, "characters": 6242, "first": "SU-001196-P0001", "last": "SU-001197-P0052", "complete_display_read": true},
+    {"ordinals": [1198,1199], "units": ["SU-001198","SU-001199"], "paragraphs": 104, "characters": 6318, "first": "SU-001198-P0001", "last": "SU-001199-P0052", "complete_display_read": true},
+    {"ordinals": [1200,1201], "units": ["SU-001200","SU-001201"], "paragraphs": 106, "characters": 6351, "first": "SU-001200-P0001", "last": "SU-001201-P0064", "complete_display_read": true},
+    {"ordinals": [1202,1203], "units": ["SU-001202","SU-001203"], "paragraphs": 122, "characters": 6480, "first": "SU-001202-P0001", "last": "SU-001203-P0064", "complete_display_read": true},
+    {"ordinals": [1204,1205], "units": ["SU-001204","SU-001205"], "paragraphs": 107, "characters": 6362, "first": "SU-001204-P0001", "last": "SU-001205-P0055", "complete_display_read": true},
+    {"ordinals": [1206,1207], "units": ["SU-001206","SU-001207"], "paragraphs": 112, "characters": 6594, "first": "SU-001206-P0001", "last": "SU-001207-P0061", "complete_display_read": true},
+    {"ordinals": [1208,1209], "units": ["SU-001208","SU-001209"], "paragraphs": 111, "characters": 6335, "first": "SU-001208-P0001", "last": "SU-001209-P0051", "complete_display_read": true},
+    {"ordinals": [1210,1211], "units": ["SU-001210","SU-001211"], "paragraphs": 105, "characters": 6334, "first": "SU-001210-P0001", "last": "SU-001211-P0054", "complete_display_read": true},
+    {"ordinals": [1212,1213], "units": ["SU-001212","SU-001213"], "paragraphs": 118, "characters": 6775, "first": "SU-001212-P0001", "last": "SU-001213-P0062", "complete_display_read": true},
+    {"ordinals": [1214,1215], "units": ["SU-001214","SU-001215"], "paragraphs": 104, "characters": 6347, "first": "SU-001214-P0001", "last": "SU-001215-P0052", "complete_display_read": true},
+    {"ordinals": [1216,1216], "units": ["SU-001216"], "paragraphs": 50, "characters": 3215, "first": "SU-001216-P0001", "last": "SU-001216-P0050", "complete_display_read": true}
+  ],
+  "display_gaps_and_recovery": [
+    "正文初读窗口无截断、无缺段、无补读；首末锚点均实读。",
+    "合并打印整份scope JSON时输出被截断；随后单独解析并显示B038批次对象、分母和锚点。该元数据输出缺口不涉及原文显示。"
+  ],
+  "extra_full_text_queries": [
+    {"query": "战星野", "hits": 35, "paragraph_ids": ["SU-000934-P0045","SU-000934-P0060","SU-000935-P0001","SU-000935-P0010","SU-001190-P0016","SU-001190-P0021","SU-001190-P0022","SU-001190-P0023","SU-001190-P0024","SU-001190-P0025","SU-001190-P0027","SU-001190-P0030","SU-001190-P0040","SU-001192-P0046","SU-001192-P0047","SU-001192-P0059","SU-001194-P0037","SU-001195-P0018","SU-001198-P0003","SU-001199-P0020","SU-001199-P0022","SU-001199-P0034","SU-001199-P0036","SU-001212-P0051","SU-001215-P0006","SU-001324-P0004","SU-001488-P0060","SU-001489-P0001","SU-001489-P0003","SU-001489-P0004","SU-001489-P0006","SU-001489-P0007","SU-001489-P0008","SU-001489-P0014","SU-001680-P0006"], "all_displayed_hits_read": true, "result_truncated": false},
+    {"query": "战空野", "hits": 2, "paragraph_ids": ["SU-001190-P0029","SU-001198-P0002"], "all_displayed_hits_read": true, "result_truncated": false},
+    {"query": "火旺之后", "hits": 3, "paragraph_ids": ["SU-001195-P0046","SU-001202-P0057","SU-001203-P0062"], "all_displayed_hits_read": true, "result_truncated": false},
+    {"query": "众生之所不得真道者", "hits": 5, "paragraph_ids": ["SU-001174-P0042","SU-001185-P0038","SU-001185-P0039","SU-001297-P0021","SU-001494-P0031"], "all_displayed_hits_read": true, "result_truncated": false},
+    {"query": "赝雀", "hits": 1, "paragraph_ids": ["SU-001194-P0051"], "all_displayed_hits_read": true, "result_truncated": false},
+    {"query": "天……天逆……", "hits": 1, "paragraph_ids": ["SU-001200-P0041"], "all_displayed_hits_read": true, "result_truncated": false},
+    {"query": "极……竟然是极", "hits": 1, "paragraph_ids": ["SU-001200-P0052"], "all_displayed_hits_read": true, "result_truncated": false},
+    {"query": "我辈修士，何惜一战", "hits": 17, "paragraph_ids": ["SU-001192-P0059","SU-001193-P0001","SU-001198-P0004","SU-001199-P0039","SU-001213-P0030","SU-001264-P0036","SU-001337-P0021","SU-001513-P0066","SU-001514-P0043","SU-001514-P0045","SU-001514-P0047","SU-001514-P0048","SU-001514-P0049","SU-001515-P0004","SU-001859-P0008","SU-001988-P0005","SU-002065-P0003"], "all_displayed_hits_read": true, "result_truncated": false}
+  ],
+  "extra_full_text_windows": [
+    {"ordinal": 1174, "unit": "SU-001174", "heading": "第1188章 道经", "paragraphs": 52, "characters": 3151, "first": "SU-001174-P0001", "last": "SU-001174-P0052", "complete_display_read": true},
+    {"ordinal": 1297, "unit": "SU-001297", "heading": "第1311章 宿命第一战", "paragraphs": 53, "characters": 3130, "first": "SU-001297-P0001", "last": "SU-001297-P0053", "complete_display_read": true},
+    {"ordinal": 1494, "unit": "SU-001494", "heading": "第1504章 猎幽冥（4）", "paragraphs": 65, "characters": 3179, "first": "SU-001494-P0001", "last": "SU-001494-P0065", "complete_display_read": true}
+  ],
+  "repeated_paragraph_reads_before_freeze": [
+    "SU-001185-P0038","SU-001186-P0038","SU-001190-P0029","SU-001198-P0002","SU-001198-P0003",
+    "SU-001192-P0059","SU-001199-P0039","SU-001213-P0030","SU-001174-P0049","SU-001199-P0042",
+    "SU-001193-P0045","SU-001193-P0048","SU-001193-P0051","SU-001194-P0051","SU-001195-P0024",
+    "SU-001200-P0041","SU-001200-P0052","SU-001201-P0005","SU-001195-P0046","SU-001195-P0047",
+    "SU-001202-P0057","SU-001212-P0056"
+  ],
+  "candidate_count": 7,
+  "candidate_ids": ["B038-C01","B038-C02","B038-C03","B038-C04","B038-C05","B038-C06","B038-C07"],
+  "unresolved": [
+    "SU-001190-P0021/P0029与SU-001198-P0002/P0003存在战星野/战空野异写；本次无新中文见证，不校改。",
+    "道经在SU-001174、001185—001186、001297、001494句序/字样有差异；作者、原始声源、定本关系未明。",
+    "迷失者/铭志者解释来自苍松子发言且带“或许”，不视作全知结论。",
+    "术中天逆/极的惊声首现不具名，与白发老者观看王林记忆的关系是后文上下文对应。",
+    "火雀族黑色像、赝雀与被召火鸟祖灵不强行认作同一实体；书外文化义留待既有N1/M2。",
+    "初场手指问答中的两声未命名；蓝梦道尊名号在后段自报，回扣依据同篇连续叙述，不扩成关系史。"
+  ],
+  "status_limit": "Candidate initial screening only; no independent review, approval, formal acceptance, or translation/efficiency outcome claimed.",
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b037-b039-20261003/job-02/production.md",
+    "sha256": "E3A411EAE4413E11F9545F96559B1A89D09E137DD5F976C2BF4F608E157B300B"
+  }
+}

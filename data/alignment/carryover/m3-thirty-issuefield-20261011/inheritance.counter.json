@@ -1,0 +1,224 @@
+{
+  "task_id": "01a129ea-43a3-7b31-b685-e912d494e109",
+  "batch_id": "M1-V08-20",
+  "reviewed_new_producer": {
+    "path": "data/alignment/batches/M1-V08-20.m3-thirty-issuefield-20261011.production.json",
+    "sha256": "50ADB6AC2479FC15C3FDA7A98F806983476A0E6CB0AE84B12DF86CF9B34EB72E",
+    "bytes": 6410
+  },
+  "reviewed_producer_inheritance": {
+    "path": "data/alignment/carryover/m3-thirty-issuefield-20261011/inheritance.json",
+    "sha256": "6B71E1B3B3169378EB7C248E2E678425D5E048566915E111B497063C16C3916D",
+    "bytes": 3138
+  },
+  "original_chain_records_verbatim": [
+    {
+      "receipt_id": "RCP-20261011-1098",
+      "task_id": "01a129a8-9256-7811-967e-c3102c924add",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V08-20",
+      "input_sha256": "C345A5178F6D0A80ACEFC6F841F7C1C86D6E2470300672A38CFEF37D19DB0EE7",
+      "output_path": "data/alignment/batches/M1-V08-20.m3-thirty-20261011.production.json",
+      "output_sha256": "BABCAE1ECE39493477815326DBFE6243A64010A94553FAA4E0D99CAA87F99C85",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-10-11T06:46:54Z",
+      "notes": "真实有限M1后继P；继承已裁30段及旧接受责任；仅候选，未登记，待独立C/A。"
+    },
+    {
+      "receipt_id": "RCP-20261011-2098",
+      "task_id": "01a129bc-51d6-7152-88eb-afe2c47d9e57",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V08-20",
+      "input_sha256": "BABCAE1ECE39493477815326DBFE6243A64010A94553FAA4E0D99CAA87F99C85",
+      "output_path": "data/alignment/batches/M1-V08-20.m3-thirty-20261011.counter-review.json",
+      "output_sha256": "9C0BA93EA8FA3C53D8FA4EAC9B53FA123C2CA79F53A9D0D20985B83D9A124DCF",
+      "review_of_receipt_id": "RCP-20261011-1098",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-10-11T07:04:36Z",
+      "notes": "真实独立中文C；三十处已裁源修表示与未变M1继承；含670引号明确意见；候选未登记，待适格A。"
+    },
+    {
+      "receipt_id": "RCP-20261011-3098",
+      "task_id": "01a129cd-cb95-7b72-9d4e-39f8ebed86ad",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V08-20",
+      "input_sha256": "9C0BA93EA8FA3C53D8FA4EAC9B53FA123C2CA79F53A9D0D20985B83D9A124DCF",
+      "output_path": "data/alignment/batches/M1-V08-20.m3-thirty-20261011.adjudication.json",
+      "output_sha256": "982F6E2E6D50A663D1FEBBA5A3C56231C63E18D717A52AFF3D75599981F71B7C",
+      "review_of_receipt_id": "RCP-20261011-2098",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-10-11T07:21:35Z",
+      "notes": "实际独立中文A；采用准确三十处表示及未变继承；仅候选收据，未正式安装。"
+    }
+  ],
+  "common_adjudication": {
+    "path": "data/alignment/carryover/m3-thirty-20261011/adjudication.md",
+    "sha256": "F0EDEA9AF128656B7980A9217FF680BDCFA6B6B24671DBFDAA964AEDDEE08C7B",
+    "bytes": 15328
+  },
+  "original_batch_mapping": {
+    "path": "data/alignment/carryover/m3-thirty-20261011/batches/M1-V08-20.json",
+    "sha256": "123AC816D2A32946E52A408DC721618B7AFEC52EF9CBB6796C0A19F4BECCA8F5",
+    "bytes": 53678
+  },
+  "scope_reviews": [
+    {
+      "scope_id": "SU-001103",
+      "scope_subject_sha256": "DA2DB99156BABD4EC13053265EDD09454E5E7FC0A41F15B3736B63E3F55FFFEE",
+      "recommendation": "unresolvable",
+      "source_critical_sha256": "637E3F4D42062D85726B3FB51FF2875ABE19C91C3520B06A357285D9ECBA5F60",
+      "review_basis": "issue_ids表示差分及准确原链继承",
+      "notes": "同意只将BT-06/07从本unresolvable行issue_ids移出，保留TITLE。TITLE仍detected及unresolved-source-condition；两项修补仍approved及repair-applied，完整patch、lineage、notes及原P/C/A均保留。第1117章无题未解。P0001仅霖→霜；P0026仅首个发令名霜→霖，受令者青霜不变。原源hash、notes和状态不变，原校字判断按确切DX→EB→EE链继承，不作新校字。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": [
+        "issue_ids"
+      ]
+    },
+    {
+      "scope_id": "SU-001104",
+      "scope_subject_sha256": "26A369E6A2ED21FC3463063C6D5E2D460BD1AD82E97EA97CE984A109F8E1DB4D",
+      "recommendation": "approved",
+      "source_critical_sha256": "9A2DD1C9AA65F9CD67A501B43B536D72B241D9E24EAD99FEFF8769768762C711",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录及源hash逐字节不变，保PATCH-GLOBAL-0001说明与原approved。DX阶段已裁的邻接输入变化照确切链继承；本次完整manifest也未变，没有新增正文变动或全文阅读。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    },
+    {
+      "scope_id": "SU-001105",
+      "scope_subject_sha256": "355F63C55CACC263B61F06C44FD905CCC5FB1208B00EC7EEF355535A51DCBC11",
+      "recommendation": "approved",
+      "source_critical_sha256": "DC2F1F14D1B6328BC8996073C4F6E90CA7FACD6C65A6FD37C812A02B31169FBD",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录、源hash、空issue_ids和PATCH-GLOBAL-0001说明均不变；沿原批P/C/A继承approved及原阅读责任。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    },
+    {
+      "scope_id": "SU-001106",
+      "scope_subject_sha256": "DBB5BAE99F6834ACF55480EE0CF0E1F05401F2BF66CB5DD7EF0EE6C0F6130CE2",
+      "recommendation": "approved",
+      "source_critical_sha256": "D7EEA1793D090C69ED08FA7B670265AA743D398E3C29C1BFF8A77E87AD7A6960",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录、源hash、空issue_ids和PATCH-GLOBAL-0101说明均不变；沿原批P/C/A继承approved及原阅读责任。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    },
+    {
+      "scope_id": "SU-001107",
+      "scope_subject_sha256": "836BD99F85D90479FB83AE0877F3C5570FF7F0945F7A4189147C1B69F31E9B10",
+      "recommendation": "approved",
+      "source_critical_sha256": "583FEFB655A8E73E8710BE5F39AC14BF0675CF09FFF2508240DDE05606FCDBA3",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录不变，原无活动未决问题及approved判断按原链继承。notes中的全文阅读由原任务承担，不改署为本C的新全文审读。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    },
+    {
+      "scope_id": "SU-001108",
+      "scope_subject_sha256": "A0B0D0C01D305075C6648D745256ECB175D9E6C5C3F7B30209F08C4D8C402A74",
+      "recommendation": "approved",
+      "source_critical_sha256": "EAB30146BBAE7DD89EFA02CC50C250F6457A983EB9BB4FB19F99FE7947E3B48F",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录、源hash、空issue_ids和PATCH-GLOBAL-0100说明均不变；沿原批P/C/A继承approved及原阅读责任。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    },
+    {
+      "scope_id": "SU-001109",
+      "scope_subject_sha256": "94E227160DBF6A49EC80E1E0CC6377A1AA7AFB8387FA77914EB34C66C85FE5CD",
+      "recommendation": "approved",
+      "source_critical_sha256": "50071649639961738BB71056CECC49189CB95DDD18D37C5BF271DD0E84DBD78D",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录、源hash、notes及空issue_ids不变；原无活动未决问题的approved判断和旧阅读责任按准确原链继承。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    },
+    {
+      "scope_id": "SU-001110",
+      "scope_subject_sha256": "954007A447B15784AD03F65210F8DEB7EE5BA1777DA01DE93980F7B4BDA3514B",
+      "recommendation": "approved",
+      "source_critical_sha256": "360188088ED9781F8A88C43EA7BC31B1E960FBED6D46146D5254E47FB0ED3AC4",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录、源hash、notes及空issue_ids不变；原无活动未决问题的approved判断和旧阅读责任按准确原链继承。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    },
+    {
+      "scope_id": "SU-001111",
+      "scope_subject_sha256": "43C7344E7383ED9B9C07ADF080DC5AFAF56704F900C3D537ED641EDD5BEB2225",
+      "recommendation": "approved",
+      "source_critical_sha256": "574BF766ADD84BC27A179B72293F8D53EECBBEB39E531AF2BD2E6F398862131E",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录不变；PATCH-GLOBAL-0001与Preserved variants TYPO-CAND-0005说明两者均保，未把保留异文变成新增校字。approved及原阅读责任按原链继承。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    },
+    {
+      "scope_id": "SU-001112",
+      "scope_subject_sha256": "4464289055FB7933EB3DE9E6EB48B9D282038BC088C3337A546FFFA9D29B7D27",
+      "recommendation": "approved",
+      "source_critical_sha256": "4974AD0713E8E5E781CA1B1BA25DAD4E945E68913ABBC2EA26F1E7BDD2109FFB",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录、源hash、notes及空issue_ids不变；原无活动未决问题的approved判断和旧阅读责任按准确原链继承。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    },
+    {
+      "scope_id": "SU-001113",
+      "scope_subject_sha256": "59442A7D89DAE859BF5225A7155A9412667376F780935EC0D7D2B44FD8DE2E35",
+      "recommendation": "approved",
+      "source_critical_sha256": "9587129215B63300F6C8A7A6D4E4888D8D0BBDEC8A22B2305ECF14D3379F8BD4",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录、源hash、notes及空issue_ids不变；原无活动未决问题的approved判断和旧阅读责任按准确原链继承。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    },
+    {
+      "scope_id": "SU-001114",
+      "scope_subject_sha256": "E6C2F11F07AFBD79AA4FF22369BFD197FFEFF363A370C781F6E1410B7E611E2D",
+      "recommendation": "approved",
+      "source_critical_sha256": "8A4756DD87E2ED73B550CC894CCD470249C398889263D71D67AD7DB4B666CDCA",
+      "review_basis": "完整未变scope记录及准确原链继承",
+      "notes": "完整scope记录、源hash、空issue_ids和PATCH-NUM-0006说明均不变；沿原批P/C/A继承approved及原阅读责任，本次不新增题号修改。",
+      "inherited_producer_receipt_id": "RCP-20261011-1098",
+      "inherited_review_receipt_id": "RCP-20261011-2098",
+      "inherited_adjudication_receipt_id": "RCP-20261011-3098",
+      "governed_changed_fields": []
+    }
+  ],
+  "old_chain_lifecycle": "本C不改原1098/2098/3098；旧C2098只接原P1098，不接新P4001；正式生命周期交根。",
+  "new_chain": "P4001→本C4002；未生成A4003或任何未来身份。",
+  "earlier_chain": "2026-10-06本批1098/2098/3098及更早全文责任按原映射继承，不重署。",
+  "other_181_batches": "不重签、不作新文学反审；原manifest仅核锁。",
+  "original_reading_responsibility_unchanged": true
+}

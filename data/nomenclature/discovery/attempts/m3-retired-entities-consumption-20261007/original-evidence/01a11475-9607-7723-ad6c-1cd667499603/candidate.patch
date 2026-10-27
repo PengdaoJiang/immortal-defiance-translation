@@ -1,0 +1,46 @@
+diff --git a/scripts/novel_pipeline.py b/scripts/novel_pipeline.py
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -1767,6 +1767,10 @@
+             if unit is None:
+                 errors.append(f"{prefix}: unknown first_source_unit {unit_id!r}")
+                 continue
++            # A retired entity remains addressable as history and by foreign
++            # keys; only active naming records must match current spelling.
++            if table_name == "entities" and row["status"] == "deprecated":
++                continue
+             unit_text = critical_unit_text(unit)
+             if zh not in unit_text:
+                 critical_anchor_errors.append(
+@@ -1928,6 +1932,12 @@
+         },
+         "tables": {name: {"rows": len(rows)} for name, rows in tables.items()},
+         "canonical_owners": len(canonical_by_id),
++        "current_canonical_records": sum(
++            row["status"] != "deprecated" for _, row in canonical_by_id.values()
++        ),
++        "historical_canonical_records": sum(
++            row["status"] == "deprecated" for _, row in canonical_by_id.values()
++        ),
+         "legacy_candidate_audit": "retired-not-revalidated",
+         "warnings": warnings,
+         "errors": errors,
+@@ -1942,6 +1952,7 @@
+         f"- Result: **{'PASS' if report['valid'] else 'FAIL'}**",
+         f"- Foundation integrity: **{'PASS' if report.get('foundation_valid', report['valid']) else 'FAIL'}**",
+         f"- Current critical-anchor errors: {len(report.get('critical_anchor_errors', []))}",
+-        f"- Canonical owners: {report['canonical_owners']}",
++        f"- Current canonical records: {report['current_canonical_records']}",
++        f"- Deprecated historical records: {report['historical_canonical_records']}",
+         "- Legacy candidate count audit: retired; not revalidated.",
+         (
+@@ -18814,7 +18825,8 @@
+             records,
+         )
+         detail = (
+-            f"{termbase_report['canonical_owners']} canonical / "
++            f"{termbase_report['current_canonical_records']} current / "
++            f"{termbase_report['historical_canonical_records']} historical records / "
+             "legacy candidate count audit retired; not revalidated"
+         )
+         if not termbase_report["valid"]:

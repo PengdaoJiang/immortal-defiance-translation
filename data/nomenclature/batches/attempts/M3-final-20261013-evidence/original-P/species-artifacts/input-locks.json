@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "producer_task_id": "/root/m3_p_species_artifacts",
+  "date": "2026-10-13",
+  "status": "local producer preparation only",
+  "root": ".",
+  "input_count": 68,
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "94026F6BECFB6150A1D9569C35EB06D28E7B05BB70D47D13F924BCD940012EB1",
+      "bytes": 10036,
+      "read_scope": "complete governing instructions"
+    },
+    {
+      "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+      "sha256": "423640F5628517F02977E7523BB51BE3B320B8809DBBBDE3FA8467C49B5C1C53",
+      "bytes": 1311,
+      "read_scope": "complete current snapshot",
+      "expected_dispatch_sha256": "423640F5628517F02977E7523BB51BE3B320B8809DBBBDE3FA8467C49B5C1C53",
+      "matches_dispatch": true
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204",
+      "bytes": 80836323,
+      "read_scope": "only actual windows listed in producer-preparation; not whole novel"
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "sha256": "5D576AD3EFFECD21E2978E39969F470AE5D85ABCD01C01586BB0188C20FDB04A",
+      "bytes": 2302694,
+      "read_scope": "exact pending-field items and current successor notes only"
+    },
+    {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "sha256": "EC918E99D4DEDAB3C6FF9872E00E1026DDECA7447C6268DAAF8E12B811EEA43C",
+      "bytes": 8145686,
+      "read_scope": "exact NOM-002700 / NOM-002728 / NOM-003262 rows; no new external research"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/handoff.md",
+      "sha256": "C6570E75E403D046DF25422A78E44922A4AD799F3387BE0423F2789280DB2A8C",
+      "bytes": 1303,
+      "read_scope": "complete"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/reconciliation-report.md",
+      "sha256": "AB6C3A47AA9B023E3FFAC95079807340D79E88363AD4EAC0F2DBC0DCB3A49416",
+      "bytes": 4672,
+      "read_scope": "complete"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/output-locks.json",
+      "sha256": "4883559C0EA339A2606030069D8EDFE1C8E9A97384F222D106F2082E4E9BD4E3",
+      "bytes": 129972,
+      "read_scope": "outer job output lock, distinct from candidate output lock supplied in dispatch"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/termbase/terms.tsv",
+      "sha256": "F5A79724000A26E32CDC80BF94EFF9B6FFBE58C28C47BC2E071143B9F20E0004",
+      "bytes": 1370619,
+      "read_scope": "scope-specific rows and exact before-value/key checks; rest inherited"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/termbase/entities.tsv",
+      "sha256": "44ED39A1DBAEE80A6B8AD5F38F6A26D15D0C7DF09F01E5CFD20E9DF0BD3E42CC",
+      "bytes": 579683,
+      "read_scope": "scope-specific rows and exact before-value/key checks; rest inherited"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/nomenclature/english-main-selections.tsv",
+      "sha256": "125613C6C84E9435CAE7614AA8F76D6C6FCEFB24D9208304AE716C766AEDB01F",
+      "bytes": 1547109,
+      "read_scope": "scope-specific rows and exact before-value/key checks; rest inherited"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/nomenclature/rendering-candidates.tsv",
+      "sha256": "4F7BED5B519A041CC049EE15E473918A5C3CA7FF2F2DC83CC0DCD943955BE941",
+      "bytes": 5552293,
+      "read_scope": "scope-specific rows and exact before-value/key checks; rest inherited"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/nomenclature/english-precedents.tsv",
+      "sha256": "75A742C88995326138DA1CA64BC38BA4BBD50BDBCF3664FA74AF0318C4930F18",
+      "bytes": 1572360,
+      "read_scope": "scope-specific rows and exact before-value/key checks; rest inherited"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/research/sources.tsv",
+      "sha256": "49FEB2B34EB2D34C4B4582DC59F06C0AA4417D6EF0A698679CADC47D809CFB7D",
+      "bytes": 893658,
+      "read_scope": "scope-specific rows and exact before-value/key checks; rest inherited"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/materialization/owner-id-map.tsv",
+      "sha256": "DFA90269C4877CBE68EE022431711279ECDDE319B4FF1C2C185BF6ED587A5510",
+      "bytes": 1800679,
+      "read_scope": "scope-specific rows and exact before-value/key checks; rest inherited"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/materialization/local-to-standard-id-map.tsv",
+      "sha256": "55ED0F140AE81754E9D143DA57F41B2B73695D5DD588862BF26A26B11E9CE3D5",
+      "bytes": 930141,
+      "read_scope": "scope-specific rows and exact before-value/key checks; rest inherited"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-combination-independent-verification-20261011-fd/job-01/independent-verification.md",
+      "sha256": "C46F3BACA4570845DE66ECC2C6C19CD71F66ED5C6EF793D0B17B8BA4FDBCB747",
+      "bytes": 5800,
+      "read_scope": "complete",
+      "expected_dispatch_sha256": "C46F3BACA4570845DE66ECC2C6C19CD71F66ED5C6EF793D0B17B8BA4FDBCB747",
+      "matches_dispatch": true
+    },
+    {
+      "path": "build/cli-construction/m3-four-owner-representation-preparations-20261011-ey/job-02/build/handoff.md",
+      "sha256": "D9CF625BE3C1D574053F866443D1F6B4B751B0CF1A96E90D30EACD7556EDA894",
+      "bytes": 4586,
+      "read_scope": "complete"
+    },
+    {
+      "path": "build/cli-construction/m3-four-owner-representation-preparations-20261011-ey/job-02/build/representation-decisions.json",
+      "sha256": "2442D4AFDC85F521628804731E658EEC8E4E142BDD356972BA295ADCB3BF6754",
+      "bytes": 9260,
+      "read_scope": "complete"
+    },
+    {
+      "path": "build/cli-construction/m3-four-owner-representation-preparations-20261011-ey/job-02/build/FGS-source-representation.json",
+      "sha256": "2B10D51DDCD16E939C768693C1CEB8E7F286D609EF571193960723FEA7A36F16",
+      "bytes": 2614,
+      "read_scope": "complete"
+    },
+    {
+      "path": "build/cli-construction/m3-four-owner-representation-preparations-20261011-ey/job-02/build/inherited-term-status-proposal.tsv",
+      "sha256": "88BCBE977240E88F7A5582B6C2DCFAD6900093C13124BC1E2750402ECB8535A1",
+      "bytes": 6311,
+      "read_scope": "complete"
+    },
+    {
+      "path": "build/cli-construction/m3-four-owner-representation-preparations-20261011-ey/job-02/build/field-holds.jsonl",
+      "sha256": "182C1117CBE4477CAF5C7B114E777AEB3ABE1C45C17D2B9B2508B024424A4589",
+      "bytes": 22926,
+      "read_scope": "complete"
+    },
+    {
+      "path": "build/cli-construction/m3-four-owner-representation-preparations-20261011-ey/job-02/build/owner-preparation.tsv",
+      "sha256": "B15FBE65E4028FF5BC032C1F152AFA72B9A3DAFD4D0014437D21D7FE3AA443AB",
+      "bytes": 300362,
+      "read_scope": "all 399 rows: compact projection with item/zh/table/category/pinyin/English"
+    },
+    {
+      "path": "build/cli-construction/m3-four-owner-representation-preparations-20261011-ey/job-02/build/literary-evidence.jsonl",
+      "sha256": "F9680547229190E36D9FCF3893F36CD72E048C201077FD14A54890B83920A32D",
+      "bytes": 2314600,
+      "read_scope": "pending items' exact selected records and source excerpts; not all long records"
+    },
+    {
+      "path": "build/cli-construction/m3-four-owner-representation-preparations-20261011-ey/job-02/build/local-transliteration.tsv",
+      "sha256": "EFB1E25D5376A98F5BA3277B301B80B6DBE2E68BCD15EB37DBEE23D4AE0EA0A7",
+      "bytes": 70859,
+      "read_scope": "all corresponding 399 compact pinyin values with noted provenance; not a new author pronunciation claim"
+    },
+    {
+      "path": "build/cli-construction/m3-four-owner-representation-preparations-20261011-ey/job-02/build/scoped-use-payloads.jsonl",
+      "sha256": "57E33AF8994C751E786059A39D84F25903A9178256C7524C8B23EC2CDB452A23",
+      "bytes": 8500751,
+      "read_scope": "unchanged actual payload inherited via effective A / FB; no claim to new full read"
+    },
+    {
+      "path": "build/cli-construction/m3-four-owner-representation-preparations-20261011-ey/job-02/build/output-locks.json",
+      "sha256": "AF8319345656985DFD4480F4AA6FB148CB590A35C0D55528E77B6B381C0FBB7D",
+      "bytes": 13167,
+      "read_scope": "provided immutable representation lock"
+    },
+    {
+      "path": "build/cli-construction/m3-three-chinese-reading-preparations-20261011-fg/job-01/build/reading-notes.md",
+      "sha256": "67F80B2366386B3402D931E20467B9414A8E84BAB170614DD6626526A6724C41",
+      "bytes": 7671,
+      "read_scope": "complete; 3284 and MOE 还 outside adjudicated scope",
+      "expected_dispatch_sha256": "67F80B2366386B3402D931E20467B9414A8E84BAB170614DD6626526A6724C41",
+      "matches_dispatch": true
+    },
+    {
+      "path": "build/cli-construction/m3-three-chinese-reading-preparations-20261011-fg/job-01/build/pinyin-field-delta.tsv",
+      "sha256": "8055B50DF6E2DE294F2F5357790E8A7C9FD4A86C7FB2F83095B16EE23DCAF2EA",
+      "bytes": 573,
+      "read_scope": "complete; 3284 and MOE 还 outside adjudicated scope"
+    },
+    {
+      "path": "build/cli-construction/m3-three-chinese-reading-preparations-20261011-fg/job-01/build/input-locks.json",
+      "sha256": "DDB13C0DD479B9194E97CFFBB5507E96FEE05D831BB145CFE606C9900E3C9D6B",
+      "bytes": 15659,
+      "read_scope": "complete; 3284 and MOE 还 outside adjudicated scope"
+    },
+    {
+      "path": "build/cli-construction/m3-three-chinese-reading-preparations-20261011-fg/job-01/build/output-locks.json",
+      "sha256": "6FB0836AC58DD558B5715E1625BA8FDB151EBE339E63920A7CBB453C54296B64",
+      "bytes": 757,
+      "read_scope": "hash-locked input carrier"
+    },
+    {
+      "path": "build/cli-construction/m3-parallel-existing-payload-continuation-20261011-fn/job-02/build/correspondence.md",
+      "sha256": "29B3946FF575F7FC85B493E4540CC48CA172F790D88D2C96EBD99F4FFD040597",
+      "bytes": 10264,
+      "read_scope": "complete applicable correspondence/lock",
+      "expected_dispatch_sha256": "29B3946FF575F7FC85B493E4540CC48CA172F790D88D2C96EBD99F4FFD040597",
+      "matches_dispatch": true
+    },
+    {
+      "path": "build/cli-construction/m3-parallel-existing-payload-continuation-20261011-fn/job-02/build/input-output-locks.json",
+      "sha256": "4BC0E0B66657795447E7847DDBA3749ACE6A1EE3EAFD4489E5DE7F728CBB2678",
+      "bytes": 13009,
+      "read_scope": "complete applicable correspondence/lock",
+      "expected_dispatch_sha256": "4BC0E0B66657795447E7847DDBA3749ACE6A1EE3EAFD4489E5DE7F728CBB2678",
+      "matches_dispatch": true
+    },
+    {
+      "path": "build/cli-construction/m3-parallel-existing-payload-continuation-20261011-fn/job-02/build/localized-after-delta.jsonl",
+      "sha256": "80BA2F5B1C0A8DA42EC818F455C7E737412F81360965E8B2563277AF36AB32D5",
+      "bytes": 29091,
+      "read_scope": "complete exact three records for 2021/2578/3004; other package records excluded",
+      "expected_dispatch_sha256": "80BA2F5B1C0A8DA42EC818F455C7E737412F81360965E8B2563277AF36AB32D5",
+      "matches_dispatch": true
+    },
+    {
+      "path": "build/cli-construction/m3-parallel-existing-payload-continuation-20261011-fn/job-03/build/reconciliation.md",
+      "sha256": "1E1943C22EAB5FD70655DD8E537F8F34125364ED725ACB43F88A26EC10AF3AB2",
+      "bytes": 3622,
+      "read_scope": "complete; all 21 rows",
+      "expected_dispatch_sha256": "1E1943C22EAB5FD70655DD8E537F8F34125364ED725ACB43F88A26EC10AF3AB2",
+      "matches_dispatch": true
+    },
+    {
+      "path": "build/cli-construction/m3-parallel-existing-payload-continuation-20261011-fn/job-03/build/enpr-local-payload.tsv",
+      "sha256": "49DA7D99B7ACC55E07023A4AD28AD748AD3C61769B4CC8327A492B8E62BBD1A2",
+      "bytes": 20635,
+      "read_scope": "complete; all 21 rows",
+      "expected_dispatch_sha256": "49DA7D99B7ACC55E07023A4AD28AD748AD3C61769B4CC8327A492B8E62BBD1A2",
+      "matches_dispatch": true
+    },
+    {
+      "path": "build/cli-construction/m3-parallel-existing-payload-continuation-20261011-fn/job-03/build/input-locks.json",
+      "sha256": "42A3451A4E9453C1E5D9EA674F0D394F00449B7080E302739D1B90498169579D",
+      "bytes": 9411,
+      "read_scope": "version/lock reference"
+    },
+    {
+      "path": "build/cli-construction/m3-parallel-existing-payload-continuation-20261011-fn/job-03/build/output-locks.json",
+      "sha256": "C3655145C01BA2041E0659FA8989AC99D00C98AE899491CC2265E40277AA0CC3",
+      "bytes": 661,
+      "read_scope": "version/lock reference"
+    },
+    {
+      "path": "build/cli-construction/m3-en02-local-precedent-independent-verification-20261011-fp/job-01/independent-verification.md",
+      "sha256": "2D8A02CEB17E419BD7B77CB540A3FB573860222459EADA834CD8B64ADFC5C26D",
+      "bytes": 3848,
+      "read_scope": "complete",
+      "expected_dispatch_sha256": "2D8A02CEB17E419BD7B77CB540A3FB573860222459EADA834CD8B64ADFC5C26D",
+      "matches_dispatch": true
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-species-20261007-complete/adjudication.md",
+      "sha256": "0C09020A68CF94B37A2DEC0A3A88CA942721D7AD18521A7DC11C8790A0322163",
+      "bytes": 6654,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-abilities-20261007-complete/adjudication.md",
+      "sha256": "EE41A1A0801614C8FC8BD24418438E0DDC6FF74037C39421050DAD884F79C9FD",
+      "bytes": 3804,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-abilities-20261007-local-final/adjudication.md",
+      "sha256": "AEEAB83D4FCF0EDCB16D3381183BE2B7602DEC6E2118184F288D508EE68763C5",
+      "bytes": 3662,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-artifacts-20261007-complete/adjudication.md",
+      "sha256": "B97E6888523DBF6D60B1280D069FF2EB9371D8CF78C63A47F2FB42FD632A560B",
+      "bytes": 13681,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-counterwalker-20261011-local-final/adjudication.md",
+      "sha256": "CB757758A1F588D1187B50B2E7487F248F5BE858CEC6CD760F604016495E16B2",
+      "bytes": 7765,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261011-remaining/adjudication.md",
+      "sha256": "66A59021EB6C4E111836AAA862177DC67C7C3CA134B1F9F61E593E7A1E698CBC",
+      "bytes": 16976,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-artifacts-20261007-chinese-local-issues/adjudication.md",
+      "sha256": "D16B81D5B1264511AFD37537FE0AFEEF079BE175AE56E1197A4C23B0074252DF",
+      "bytes": 3761,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-artifacts-20261011-chinese-partial/adjudication.md",
+      "sha256": "93B1D46861EF05BC4B73F15FC273D6DF1E35915427F6CBE2C762CD998FE1038E",
+      "bytes": 5547,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-artifacts-20261011-chinese-remaining/adjudication.md",
+      "sha256": "705289C51FEC55C860CED8FB7BC6F5308157FD4598877F9757DFCA499ED01FC3",
+      "bytes": 7492,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-artifacts-20261011-two-notes-final/adjudication.md",
+      "sha256": "C2AB151CF5FE938B9A8A25BB14664771F6278F7C8D4CF0AA6675E09470123919",
+      "bytes": 8806,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/adjudication.md",
+      "sha256": "4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93",
+      "bytes": 22621,
+      "read_scope": "complete effective A; unchanged conclusions inherited, not re-adjudicated"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/evidence/streams/EN02/candidate/source-payloads/species-local-A/adjudication.md",
+      "sha256": "39A761F00AD77B82E449544431B4520BB09AC6323BD489CA5D709D688E1DDE7A",
+      "bytes": 3955,
+      "read_scope": "complete effective A; copied same locked bytes and inherited responsibility"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/evidence/streams/EN02/candidate/source-payloads/artifacts-local-A/adjudication.md",
+      "sha256": "2BBB1153F4F90F1C04DF3EB8B3B84398D6D74D6361275B64B81ADE3E1B080F99",
+      "bytes": 3984,
+      "read_scope": "complete effective A; copied same locked bytes and inherited responsibility"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/evidence/streams/EN02/candidate/source-payloads/consciousness-spirit-A/adjudication.md",
+      "sha256": "BB799F11924CA61BEF0E8D8182DDD5E27943EA69FF4DC8AF88B8158695DFA3B2",
+      "bytes": 10420,
+      "read_scope": "complete effective A; copied same locked bytes and inherited responsibility"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/evidence/streams/EN02/candidate/source-payloads/spirit-interfaces-A/adjudication.md",
+      "sha256": "1DDB0EC4B60A58C8B3E47358CCA166E4CC6EC60A75F04C177ED6DC69AAC6A7A5",
+      "bytes": 12945,
+      "read_scope": "complete effective A; copied same locked bytes and inherited responsibility"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/evidence/streams/EN02/candidate/source-payloads/realms-two-roots-A/adjudication.md",
+      "sha256": "1D628F8BD114426832066E40439756D0E3EDA4F3DE556D0C74C76AB5266C43DB",
+      "bytes": 16962,
+      "read_scope": "complete effective A; copied same locked bytes and inherited responsibility"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-species-20261007-complete/decisions-inherited.md",
+      "sha256": "51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984",
+      "bytes": 42619,
+      "read_scope": "2131/2314/3193 relevant complete rows and related scope"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-species-20261007-complete/item-review.md",
+      "sha256": "2E89571B087B709F6C7D985E1411031CD2911DAA973B5EAE32DEB429BF0057BA",
+      "bytes": 18507,
+      "read_scope": "2131 relevant complete C row"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-abilities-20261007-complete/producer-inherited.md",
+      "sha256": "F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412",
+      "bytes": 203589,
+      "read_scope": "2021/2578/3125/3310 applicable P rows and use paragraphs"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-abilities-20261007-complete/counter-item-review.md",
+      "sha256": "73330B1089772B430F86BEB0947B820F7971C6B85E7BEE4F1DFB3D21855D850B",
+      "bytes": 32469,
+      "read_scope": "2021/2578/3125/3310 relevant complete C rows"
+    },
+    {
+      "path": "build/cli-construction/m3-resume-natural-producers-20261007-ay/job-03/artifact-naming.md",
+      "sha256": "5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6",
+      "bytes": 182110,
+      "read_scope": "pending 1663/1793/2700/2719/2728/3262 and relevant use-group paragraphs; not complete 541 lines"
+    },
+    {
+      "path": "build/cli-construction/m3-three-natural-packages-producer-20261007-w/job-03/artifact-naming.md",
+      "sha256": "E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7",
+      "bytes": 225104,
+      "read_scope": "relevant inherited rows/use explanations, particularly Kunji/2728 and old 3004; old later superseded rows not adopted"
+    },
+    {
+      "path": "build/cli-construction/m3-three-local-and-artifacts-counters-20261007-br/job-04/review.md",
+      "sha256": "5F771756D05415414F04FC8072FC966793EEDC9B5033C5284966037DA9D3A72C",
+      "bytes": 26380,
+      "read_scope": "complete relevant group paragraphs 7-13 and16, not whole package new review"
+    },
+    {
+      "path": "build/cli-construction/m3-resume-natural-producers-20261007-ay/job-02/producer.md",
+      "sha256": "0B7B4B91B6DCFDEFA6101F369B640BC3F27FB629CCC9A7051EA9CE80C83BF78A",
+      "bytes": 118937,
+      "read_scope": "shared dependency 1335 line423 and3126 line441 with adjacent limits only"
+    },
+    {
+      "path": "build/cli-construction/m3-final-natural-producers-20261007-bp/job-02/literary.md",
+      "sha256": "F0BB3B134C3F598D8DC21E23EBED419F4FFE69C6608DD9A41113F61168012F9D",
+      "bytes": 60670,
+      "read_scope": "shared dependency1362 line78 plus local adjacent souls context only"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261011-remaining/P-BA-source-mapping.json",
+      "sha256": "B6993652625377475228F4673105945B035980BE6D226A81BC7C0039B7DF65F0",
+      "bytes": 9869,
+      "read_scope": "complete source mapping"
+    },
+    {
+      "path": "build/cli-construction/m3-0079-literary-counter-20261006-r/job-01/external-source-review.md",
+      "sha256": "4A7D7E8968B333617F40D3F87AC23CD33B7D0DFA8B8A0FBFD0F05CF294FA3396",
+      "bytes": 7826,
+      "read_scope": "complete C-S01-10 source-access review; original visits inherited"
+    },
+    {
+      "path": "build/cli-construction/m3-bounded-literary-counters-20261007-i/job-01/source-limits.md",
+      "sha256": "0A20153478B51A39A386C4C2D7F8AF7883D202FDD33672CD0B7249071911EB2E",
+      "bytes": 4438,
+      "read_scope": "complete source limits"
+    },
+    {
+      "path": "build/cli-construction/m3-owner-preparation-single-combination-20261011-fb/job-01/build/candidate-combination/output-locks.json",
+      "sha256": "4AB385BBCB54784765B29C4C00BE39F5D84D14A5943E124630372B3DCA6175CB",
+      "bytes": 117237,
+      "read_scope": "exact candidate-combination output lock supplied in dispatch; tree verification inherited from FD",
+      "expected_dispatch_sha256": "4AB385BBCB54784765B29C4C00BE39F5D84D14A5943E124630372B3DCA6175CB",
+      "matches_dispatch": true
+    }
+  ],
+  "notes": "Hashing is not a claim to full reading. Read_scope distinguishes full local artifacts, exact field/paragraph reads, and inherited effective payloads. Original source visits and identities remain in those inputs."
+}

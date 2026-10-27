@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-04T03:36:03.182451+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-04T03:04:05.471352+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m2-20261004-late219-counter.txt",
+      "prompt_sha256": "8ec7e6e589e11f3689c7c517bed5de31a2a3d6afc1745d13820a84f83b96d6f8",
+      "task_id": "01a104de-62de-7a03-aa01-17f3f6acadf4",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\8aaf1547b825b104\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\resume-m2-late219-counter-20261004-g\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\resume-m2-late219-counter-20261004-g\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 6296697,
+          "cached_input_tokens": 5978880,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 36722,
+          "reasoning_output_tokens": 13300
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 25012,
+      "exit_code": 0,
+      "result_sha256": "d07636d1e9aae70c72a268cba214c1bc98ee8415cf7e90f2a9ed6a397ca0bbdd",
+      "finished_at": "2026-10-04T03:36:03.180941+00:00",
+      "elapsed_seconds": 1917.718
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

@@ -1,0 +1,76 @@
+{
+  "record_version": "tp3-v3-batch-blind-reading/1",
+  "batch_id": "B008",
+  "status": "frozen_blind",
+  "codex_task_id": "01a0fd9d-ad9d-7e22-aa35-3ee05cd6bec5",
+  "model_identification": "unknown to this producer; root task may independently verify turn context",
+  "timing_utc": {
+    "completed_at": "2026-10-02T19:07:07Z",
+    "start_time": null,
+    "start_time_note": "No per-command start timestamp was captured."
+  },
+  "scope": {
+    "source_ids_in_required_order": ["SU-000225","SU-000240","SU-000256"],
+    "source_count": 3,
+    "paragraph_count": 187,
+    "body_character_count": 9588,
+    "first_paragraph": "SU-000225-P0001",
+    "last_paragraph": "SU-000256-P0063",
+    "scope_definition_source": "Parent task instruction; no B008 scope manifest was opened before blind freeze."
+  },
+  "context_disclosure": {
+    "prior_full_selection_batches_in_this_thread": ["B001","B003","B005"],
+    "prior_independent_check_background_in_this_thread": ["B004","B006"],
+    "not_a_fresh_context": true
+  },
+  "reading_method": {
+    "reader": "scripts/research/translation-preparation/source_read.py",
+    "python_flags": ["-B","-X","utf8"],
+    "full_text_invocations": 3,
+    "max_sources_per_invocation": 1,
+    "fixed_order_followed": true,
+    "sources": [
+      {"source_id":"SU-000225","first":"SU-000225-P0001","last":"SU-000225-P0062","paragraphs":62,"body_characters":3170,"fully_displayed_and_read":true,"display_token_count":2707,"truncated":false,"recovered_paragraphs":[]},
+      {"source_id":"SU-000240","first":"SU-000240-P0001","last":"SU-000240-P0062","paragraphs":62,"body_characters":3267,"fully_displayed_and_read":true,"display_token_count":2779,"truncated":false,"recovered_paragraphs":[]},
+      {"source_id":"SU-000256","first":"SU-000256-P0001","last":"SU-000256-P0063","paragraphs":63,"body_characters":3151,"fully_displayed_and_read":true,"display_token_count":2698,"truncated":false,"recovered_paragraphs":[]}
+    ],
+    "totals": {"paragraphs":187,"body_characters":9588},
+    "supplemental_queries": 0,
+    "truncation_recovery": {"required":false,"remaining_gap":false}
+  },
+  "blind_boundary": {
+    "B008_production_report_opened_before_freeze": false,
+    "B008_production_record_opened_before_freeze": false,
+    "root_task_notes_opened_before_freeze": false,
+    "other_B008_answers_opened_before_freeze": false,
+    "production_candidate_fingerprints_received_or_used": false
+  },
+  "selection": {
+    "candidate_count": 4,
+    "candidate_ids": ["B008-C01","B008-C02","B008-C03","B008-C04"],
+    "report": "docs/research/translation-preparation/tp3-b008-blind.md",
+    "report_sha256": "B31368B2551F36C2169BD3E714317AF091C437BD97B8C606F4AA7C925D6F0E31",
+    "status_note": "Independent Chinese-only screening candidates; not formal acceptance, translation, or M2 research."
+  },
+  "source_version": {
+    "snapshot_path": "[historical staging]/data/source/zh-critical.snapshot.txt",
+    "snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "registry_path": "[historical staging]/data/book-registry-v1/registry.sqlite3",
+    "registry_sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+  },
+  "input_sha256": {
+    "AGENTS.md": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+    "docs/research/translation-preparation/tp3-reading-instructions-v3.md": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C",
+    "docs/research/translation-preparation/criteria-v3.md": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20",
+    "docs/research/translation-preparation/v3-normal-resource-entrypoints.md": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+    "scripts/research/translation-preparation/source_read.py": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "仙逆.txt": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+  },
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b008-blind.md",
+    "report_sha256": "B31368B2551F36C2169BD3E714317AF091C437BD97B8C606F4AA7C925D6F0E31",
+    "record_path": "build/translation-preparation/tp3-v3/b008-blind.json",
+    "record_sha256": null,
+    "record_sha256_note": "Detached SHA-256 is returned to the parent task to avoid a self-referential record."
+  }
+}

@@ -1,0 +1,30 @@
+test_positive_no_additional_external_uses_project_chain_with_old_n0_incomplete (e_counter_fixture.ExternalRouteTests.test_positive_no_additional_external_uses_project_chain_with_old_n0_incomplete) ... FAIL
+test_positive_reuse_and_new_research_require_real_package_links (e_counter_fixture.ExternalRouteTests.test_positive_reuse_and_new_research_require_real_package_links) ... ok
+test_missing_duplicate_and_unknown_inputs_are_rejected (e_counter_fixture.ExternalRouteTests.test_missing_duplicate_and_unknown_inputs_are_rejected) ... ok
+test_locked_universe_cannot_be_redefined (e_counter_fixture.ExternalRouteTests.test_locked_universe_cannot_be_redefined) ... ok
+test_actual_addition_cannot_be_omitted (e_counter_fixture.ExternalRouteTests.test_actual_addition_cannot_be_omitted) ... ok
+test_required_package_without_acceptance_is_rejected (e_counter_fixture.ExternalRouteTests.test_required_package_without_acceptance_is_rejected) ... ok
+test_empty_external_claims_without_researched_chain_are_rejected (e_counter_fixture.ExternalRouteTests.test_empty_external_claims_without_researched_chain_are_rejected) ... ok
+test_same_person_project_or_n1_chain_is_rejected (e_counter_fixture.ExternalRouteTests.test_same_person_project_or_n1_chain_is_rejected) ... ok
+test_external_source_metadata_drift_invalidates_projection (e_counter_fixture.ExternalRouteTests.test_external_source_metadata_drift_invalidates_projection) ... ok
+test_english_and_platform_sources_and_candidate_structure_are_rejected (e_counter_fixture.ExternalRouteTests.test_english_and_platform_sources_and_candidate_structure_are_rejected) ... ok
+test_old_v1_remains_fail_closed_even_with_v2_dispositions_present (e_counter_fixture.ExternalRouteTests.test_old_v1_remains_fail_closed_even_with_v2_dispositions_present) ... ok
+test_assembler_and_receipt_preflight_use_new_version (e_counter_fixture.ExternalRouteTests.test_assembler_and_receipt_preflight_use_new_version) ... ok
+test_versioned_repair_transaction_preserves_m1_and_atomic_acceptance (e_counter_fixture.ExternalRouteTests.test_versioned_repair_transaction_preserves_m1_and_atomic_acceptance) ... ok
+test_skip_n0_and_seed_even_when_old_file_is_malformed (__main__.main.<locals>.Targeted.test_skip_n0_and_seed_even_when_old_file_is_malformed) ... ok
+test_v1_exact_report_and_markdown_match_base (__main__.main.<locals>.Targeted.test_v1_exact_report_and_markdown_match_base) ... ok
+test_v2_current_acceptance_and_projection_unchanged (__main__.main.<locals>.Targeted.test_v2_current_acceptance_and_projection_unchanged) ... ok
+
+======================================================================
+FAIL: test_positive_no_additional_external_uses_project_chain_with_old_n0_incomplete (e_counter_fixture.ExternalRouteTests.test_positive_no_additional_external_uses_project_chain_with_old_n0_incomplete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\tests\test_m2_external_route.py", line 210, in test_positive_no_additional_external_uses_project_chain_with_old_n0_incomplete
+    self.assertIn('历史 N0',p.nomenclature_markdown(report))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '历史 N0' not found in '# 中文书外依据筛选与挂接阶段报告\n\n路径：zh-external-screening-v2；数据契约：有效。\n输入需求处置：2/2；同一条目的锁定版本合并计数并保留全部来源。\n需书外研究的输入：0；所挂 N1 外证已具有效独立链的输入：0。\n中文结构准备完整：是；正式接受另须 PROJECT 审裁、snapshot 和 gate 锁。\n旧2093范围N0复审/恢复义务：已退役且未记为完成；现存N0台账保留，本报告不重验。\nTP 已完成的书内层及其限制直接继承；无需额外外源不等于穷尽考源。\n\n既有本书英译和小说平台目录仍在全部依据路径中排除。\n'
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.892s
+
+FAILED (failures=1)

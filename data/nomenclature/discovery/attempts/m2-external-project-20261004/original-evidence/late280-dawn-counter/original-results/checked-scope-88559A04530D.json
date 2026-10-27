@@ -1,0 +1,4478 @@
+{
+  "artifact": "bounded-attachment-checks",
+  "counter_task_id": "01a104f8-58b0-72b2-b341-59ad3d4ab616",
+  "producer_runtime": {
+    "task_id": "01a104d3-2dd7-71b1-b5d6-f1f45a3997ab",
+    "status": "completed",
+    "exit_code": 0,
+    "finished_at": "2026-10-04T03:15:01.963517+00:00",
+    "requested_model": "gpt-6-luna",
+    "requested_effort": "max"
+  },
+  "summary": {
+    "errors": 0,
+    "equality_checks": 850,
+    "field_differences": 13,
+    "new_forms": 5,
+    "identity_attachments": 8,
+    "used_old_payload_components": 12,
+    "dawn_paragraph_locks": 78,
+    "dawn_heading_locks": 2,
+    "retirement_current_anchors": 8
+  },
+  "pipeline_sha256": "31DF739E561D6E9020823F5BB3420B4BC43AA6475F787B2FB797CB5015480294",
+  "errors": [],
+  "file_locks": [
+    {
+      "path": "build/cli-construction/resume-m2-dawn-and-literary115-20261004-g/job-01/handoff.md",
+      "bytes": 5287,
+      "sha256": "B6D25350620B04D791E9B428B3B3FEB9A4C295CECB3FD196A96E94709DB0DE6F"
+    },
+    {
+      "path": "build/cli-construction/resume-m2-dawn-and-literary115-20261004-g/job-01/item-fields.patch.json",
+      "bytes": 35570,
+      "sha256": "86A2484657C8E757004BE622C38B52887CCDE309AD2D2F70B2939592EE86FEBD"
+    },
+    {
+      "path": "build/cli-construction/resume-m2-dawn-and-literary115-20261004-g/job-01/identity-attachments.json",
+      "bytes": 24684,
+      "sha256": "19F6A6224586C1B4D709EE1230E225D255313662AE2B55D83D3D086C8CE46225"
+    },
+    {
+      "path": "build/cli-construction/resume-m2-dawn-and-literary115-20261004-g/job-01/forms.append.tsv",
+      "bytes": 1196,
+      "sha256": "425623ACADC716C99ABC6514A50E50246B3C4FADBAAE87E469DBB19F29DBE342"
+    },
+    {
+      "path": "build/cli-construction/resume-m2-dawn-and-literary115-20261004-g/job-01/request.json",
+      "bytes": 1952,
+      "sha256": "1C233FB65A0B6217D66EEA2C121A6BA70E1F6825F97244A31EB926C1A199C6BA"
+    },
+    {
+      "path": "build/cli-construction/resume-m2-dawn-and-literary115-20261004-g/job-01/stdout.jsonl",
+      "bytes": 545314,
+      "sha256": "0ADCFF01BDF442DC076622FA55006F35B7C1B694544117FC3EBB9D43203E2CA4"
+    },
+    {
+      "path": "build/cli-construction/resume-m2-dawn-and-literary115-20261004-g/job-01/result.md",
+      "bytes": 1212,
+      "sha256": "5D1C4A78663E91C31B3002FF72E242E6267CDC183FF6A1EECC4F20FA3D88783B"
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "bytes": 830225,
+      "sha256": "31DF739E561D6E9020823F5BB3420B4BC43AA6475F787B2FB797CB5015480294"
+    },
+    {
+      "path": "build/staging/m2-external-20261004-current-candidate/nomenclature/items.tsv",
+      "bytes": 2244949,
+      "sha256": "BF0942E4B7C7D2ACEC4215A6F96B0D8F0615310C2527A2FA10C9FC68AE27B7FF"
+    },
+    {
+      "path": "build/staging/m2-external-20261004-current-candidate/nomenclature/forms.tsv",
+      "bytes": 121378,
+      "sha256": "4045C849B5422AE3CA057F01C1ADFC196D0CBF6CD379D58FF6811EECD09DCB04"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.md",
+      "bytes": 9741,
+      "sha256": "3F05E1D1413A353AB240E8BAF79B42B489DE274B57EDAAB931301116C409E15B"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+      "bytes": 136435,
+      "sha256": "590B19D59569C4E6BA0FAE2D228569E5B18DD88B7417173303568AD0DF796A92"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+      "bytes": 8714,
+      "sha256": "FF5AB1A600C2508D295DE1ABA5C95D0AAA06269C247CB62B3346134246C80E5E"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+      "bytes": 9605,
+      "sha256": "64167D2B40E75DE434706C9B53D51E3F4262CD81706B947E7E2CFDDF4EB3127A"
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-final-producer-retirement-literary-ledger.jsonl",
+      "bytes": 17750,
+      "sha256": "69052F0C9793D992B0659C122CE825895B8AD613CDAD67D9F33832D46E3C9293"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-retirements.counter-review.md",
+      "bytes": 10945,
+      "sha256": "5FAF0372EF0631E75351303FB1F486B6468C1333C0FAB6877DB83C3309100554"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260919-retirements.adjudication.md",
+      "bytes": 23030,
+      "sha256": "27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB"
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+      "bytes": 3891292,
+      "sha256": "E64BF1F2423844B1D038F3DC4167D4D2675EEDB7DC5A0E44C4478BA118DF1E98"
+    },
+    {
+      "path": "data/nomenclature/batches/M2-N1-0087.m2-repair-20260828.producer.json",
+      "bytes": 29010,
+      "sha256": "D4C11099F54E615A9C3D3D295B68342C5B97AA67E4119417B740BC8A4EDF7396"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "bytes": 20375172,
+      "sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "bytes": 80835223,
+      "sha256": "86572BC3DFF9B2AE4E7BAECEB4906BBE2F93E4B9FA67DB209E07F6AD9DBB6FDB"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "bytes": 1370066,
+      "sha256": "8DCBAE75A03321343D21F290B8DA3E9B5262866D620DCB47FC9A3C8D095E9E20"
+    }
+  ],
+  "field_checks": [
+    {
+      "item_id": "NOM-000875",
+      "field": "notes",
+      "before": "本书义：‘残夜’是王林观海上日出两月后自创的第一式神通：初阳诞生的万丈光芒撕裂黑夜，以‘海日生残夜’的意象把新生之力化为杀招。微明破暗的景象与其毁灭威力是一体两面。；构形：[残]＋[夜]。；义界：不把残夜解释成夜色尚未退尽的时间名，也不把“海日生残夜”只当装饰性诗句；日出撕夜的意象被王林炼成有毁灭力的第一式自创神通。；不确定性：观海两月、自创第一式、初阳万丈光芒及实际杀伤为高置信；后续完善程度、施术代价和与其他自创式的完整次序需结合后文。；证据锚：SU-000973#heading。",
+      "after": "本书义：‘残夜’是王林观海上日出两个多月后自创的第一式神通，把初阳诞生、万丈光芒撕裂黑夜的新生之力化为杀招，微明破暗与毁灭威力是一体两面。973题头先见短名，973 P50为诗句，974 P36才正文喊名施术。初创阶段975中，他非日初试施片刻即耗去一成多元力、自身不足完整施展，转在日初借天地之力而自身未耗；977 P39旁白明归规则之力。后期又有太初规则、不同修为和战况下的施展，不将初创日初条件固定为全书永久限制。；构形：[残]＋[夜]。；义界：不把残夜解释成夜色尚未退尽的时间名，也不把“海日生残夜”只当装饰性诗句；日出撕夜的意象被王林炼成有毁灭力的第一式自创神通。；不确定性：短名、第一自创式、初创耗力／借力对照与规则层均有直接内证；后期各次威力和消耗须按当场条件判断，不推无条件毁灭或永不耗力。王湾诗句的中文原典转录可定位，但本次未核影像、未穷尽‘残夜’最早词源；诗语既有来源与小说神通机制重组分层。；证据锚：SU-000973#heading。",
+      "component_key": "DR5-ITEM-C-875",
+      "component_sha256": "5DDE7357AEB987C1E58381DDAF9143F3B4CC8C3CF20895E42721F0F61F7555B4"
+    },
+    {
+      "item_id": "NOM-000877",
+      "field": "notes",
+      "before": "本书义：欲仙欲死是凤栾星一方所用的毒药：中毒者前三日陷入幻境而耗尽心神，后三日濒死，到第七日形神俱灭；药名同时借用了司徒南对自身遭遇的成语化抱怨。全文其他普通“欲仙欲死”感受句不都指这种毒。；构形：[欲仙]＋[欲死]。；义界：不把普通感受句中的成语“欲仙欲死”都归成毒药，也不因司徒南借词抱怨便否定器物实指；本项限凤栾星一方所用、七日致死的毒。；不确定性：前三日幻境耗神、后三日濒死、第七日形神俱灭为高置信；配方、解药和毒名究竟先于成语双关还是由使用者戏称未说明。；证据锚：SU-000979-P0047。",
+      "after": "本书义：欲仙欲死是979中司徒南查典籍得名、凤栾星一方曾对其使用的仙界遗留毒药。典籍所述常态为前三日幻境耗神、后三日濒死、第七日形神俱灭，并非任何状态下都必按七日死亡：980 P2司徒南以双修刺激压在欲仙阶段，989 P43又已找到不需女修随同的暂压办法。1081 P42–43所示蓝衣男子把从司徒南体内抽出的毒素转用于烈云子；烈云子归罪尸阴宗是人物判断，不等于已证制造者／施袭者。司徒南的成语化抱怨与毒名构成双关，未证明他临时造出此名。；构形：[欲仙]＋[欲死]。；义界：普通按摩、舒适或痛苦感受中的‘欲仙欲死’不是该毒；同毒的压制状态与转用实例不因没有七日死亡或非凤栾星施用而排除。烈云子的尸阴宗归罪不能独自证明毒的制造来源，暂压也不等于根治。；不确定性：毒名、典籍所述常态毒程及司徒南暂压、毒素转用有高置信内证；980所说解药应在仙界是人物推测。所读1042、1096及1106窗口不能亲证最终根治，不将‘解毒之后’当已经治愈；完整配方和最终解毒过程不在本次结论内，亦不声称全书没有解法。；证据锚：SU-000979-P0047。",
+      "component_key": "DR5-ITEM-C-877",
+      "component_sha256": "B922A1F1B4CD2B963A260A0247105B454B7ADC523B07207FADA8490285BEE291"
+    },
+    {
+      "item_id": "NOM-000878",
+      "field": "notes",
+      "before": "本书义：炼魂是妖灵之地一个新兴部落的专名；欧阳华、十三等人带领数百万族人以魂幡聚魂成兽，势力遍及九郡，并奉王林石像为老祖。这里不是一般“炼制魂魄”的动作，也不是赵国炼魂宗的省称。；构形：[炼魂（以魂幡聚魂炼魂的部落名根）]（组织专名）。；义界：不把炼魂部落与赵国炼魂宗合并，也不把一般“炼制魂魄”的动宾短语算作组织名；这里有欧阳华、十三、数百万族人与九郡势力。；不确定性：部落专名、成员领袖、魂幡战法和奉王林石像为祖为高置信；部落正式建制、与炼魂宗是否有间接传承及名称由谁所定未详。；证据锚：SU-000981-P0052。",
+      "after": "本书义：炼魂是王林在妖灵之地扶植的组织短名，524 P6由王林命定，P7的炼魂部落是同一组织长式。初期在二十里防护范围聚居，以王林独居禁谷为权力与精神中心；数百年后欧阳华、十三等领导数百万族人运魂幡作战，分支几乎遍及妖灵九郡，不等于统治全部九郡。984 P62明说发展部落为完成遁天师尊遗愿；986 P1起改称炼魂宗并延续原成员和领导，P5–6传全套炼魂宗功法而保留王林可取走所炼魂魄的控制破绽，另传九转炼仙诀。本项承接该妖灵组织的连续身份，不等同毗卢国旧炼魂宗。；构形：[炼魂（以魂幡聚魂炼魂的部落名根）]（组织专名）。；义界：不把术法NOM-000188的炼魂、炼制或磨炼魂魄的普通动作及毗卢国旧炼魂宗NOM-000189归入本组织。NOM-001729炼魂部落是本项同一部落阶段长式，不另存第二个活动组织概念；986后的炼魂宗是同一妖灵组织的改制称名，不能因同名或传功就并入毗卢旧宗。；不确定性：王林命名、短长式同指、遁天遗愿、传功与改制延续为高置信；部落全部治理制度、各分支具体权属和血缘构成仍未由这些窗口穷尽。活动中文研究owner取NOM-000878，1729保留历史编号与旧证据并退出重复活动项；不创建或改指M3 canonical_owner_id。；证据锚：SU-000524-P0006。",
+      "component_key": "DR5-ITEM-C-878",
+      "component_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+    },
+    {
+      "item_id": "NOM-000878",
+      "field": "first_source_unit",
+      "before": "SU-000981",
+      "after": "SU-000524",
+      "component_key": "DR5-ITEM-C-878",
+      "component_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+    },
+    {
+      "item_id": "NOM-000878",
+      "field": "context_anchor",
+      "before": "SU-000981-P0052",
+      "after": "SU-000524-P0006",
+      "component_key": "DR5-ITEM-C-878",
+      "component_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+    },
+    {
+      "item_id": "NOM-000878",
+      "field": "depth",
+      "before": "D",
+      "after": "C",
+      "component_key": "DR5-ITEM-C-878",
+      "component_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+    },
+    {
+      "item_id": "NOM-000878",
+      "field": "cultural_density",
+      "before": "low",
+      "after": "medium",
+      "component_key": "DR5-ITEM-C-878",
+      "component_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+    },
+    {
+      "item_id": "NOM-000878",
+      "field": "recurrence_scope",
+      "before": "single",
+      "after": "cross-volume",
+      "component_key": "DR5-ITEM-C-878",
+      "component_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+    },
+    {
+      "item_id": "NOM-000878",
+      "field": "mistranslation_risk",
+      "before": "medium",
+      "after": "critical",
+      "component_key": "DR5-ITEM-C-878",
+      "component_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+    },
+    {
+      "item_id": "NOM-000880",
+      "field": "notes",
+      "before": "本书义：‘火妖灵军’是火妖郡保留下来的精锐军队，成建制地听命作战，是妖灵之地诸郡战争中的兵力。名称指军团，不是由火焰幻出的无主灵体。；构形：[火妖（火妖郡省称）]＋[灵军（军队称名）]。；义界：不把火妖灵军理解为一群无主火焰精怪，也不与整个火妖郡混同；它是受指挥、成建制投入诸郡战争的精锐军团。；不确定性：火妖郡所属、军队性质与参战功能为高置信；兵员种族、人数、统帅和“妖灵”在军名中的具体制度含义未完整披露。；证据锚：SU-000983-P0035。",
+      "after": "本书义：‘火妖灵军’是火妖郡保留下来的精锐军队，成建制地听命作战，是妖灵之地诸郡战争中的兵力。名称指军团，不是由火焰幻出的无主灵体。；构形：[火妖（火妖郡省称）]＋[灵军（军队称名）]。；义界：不把火妖灵军理解为一群无主火焰精怪，也不与整个火妖郡混同；它是受指挥、成建制投入诸郡战争的精锐军团。；不确定性：火妖郡所属、精锐军队与参战功能为高置信；983 P36已明两位妖帅、八个妖将统领，P41点木韵、蝎金，不能把这部分统领信息列为未知。八将完整身份、兵员确数与种族未由此场完整说明；采用[火妖]＋[灵军]构形，连续子串‘妖灵’跨越该分界，不能仅凭字串认定独立制度构件，‘灵军’的具体制度含义仍未证。；证据锚：SU-000983-P0035。",
+      "component_key": "DR5-ITEM-C-880",
+      "component_sha256": "7AABACF0D03F0C08FBAA1ADCA15D2FD43FEAD22B1209A2BF6261BA94B9DD3AA1"
+    },
+    {
+      "item_id": "NOM-000881",
+      "field": "notes",
+      "before": "本书义：‘黑色石像’是部族以巨力搬运、视为祖先荣耀与信仰中心的庞大石像；它随军势出现，承载族群身份。它不是场景里一块普通黑石，也未被写成随意召出的法宝。同一锚内的“老祖石像”与黑色石像同指一物；“我主石像”带说话者领属，不是固定称形，SU-000989-P0012的“黑石石像”也由云妖残识、膜拜与贝罗交易的连续关系锁定为同一石像。；构形：[黑色]＋[石像]。；义界：不把黑色石像当路旁普通黑石，也不因随军出现便视为可随手召出的战斗法宝；族人以巨力搬运并把它作为祖先信仰中心。；不确定性：石质巨像、搬运场面、部族荣耀与祭祖意义为高置信；石像雕刻者、原始材质来源及是否具有主动神通尚无明文。；证据锚：SU-000983-P0039。",
+      "after": "本书义：‘黑色石像’是炼魂组织搬运、膜拜的王林像，是活着的组织老祖的精神象征，不能直接说成血缘死者祭祖。981 P63的黑石像是此物语义先现，983 P39才完整见黑色石像及老祖石像。986 P46–51说明十三等以普通石头按记忆雕刻，先粗糙略似，随膜拜渐变貌；987–988后揭云妖残识寄入，王林再炼为可控第二分身，当时无肉身、不能离像，攻击凭妖识。描述性器物、寄居妖识和后炼分身必须分阶段；983护像攻击来自十三，不是石像自行出手。同锚老祖石像与989 P12黑石石像仅作受限回指，我主石像仍是说话者领属短语。；构形：[黑色]＋[石像]。；义界：不把其他普通黑石、别处王林雕像、先前古妖之灵雕像或一般血缘祖先像自动归入。它并非随手召出的战斗法宝；膜拜力量、云妖残识和后炼分身不等于石材天生神通，十三护像及998仙风转护也不能挪作石像任意发功的证据。；不确定性：王林像身份、十三等雕刻、普通石质、膜拜改形及云妖残识／第二分身阶段有直接内证。具体取石地和以后完整成长史未在本组解决；初见时不提前披露寄居与分身后揭。黑石像、老祖石像、黑石石像只按已核同物场景登记，不推自由同义替换，也不据此改字。；证据锚：SU-000983-P0039。",
+      "component_key": "DR5-ITEM-C-881",
+      "component_sha256": "3FAFEB1708519DD4D4605A370F9E09DACBEB14FA98C077BCD6BA617DAFC076FE"
+    },
+    {
+      "item_id": "NOM-001729",
+      "field": "research_status",
+      "before": "zh-reviewed",
+      "after": "deprecated",
+      "component_key": "DR5-ITEM-C-1729-HISTORY",
+      "component_sha256": "5ECA346E977AE41A0C2D696A7AB92C9CDFDD122C2DEFD1BD73CFBA5F5116995F"
+    },
+    {
+      "item_id": "NOM-001729",
+      "field": "notes",
+      "before": "本书义：王林在妖灵之地扶植并传授炼魂口诀的新生部落；居民在阵法保护的二十里范围聚居，尊王林为守护老祖，禁谷成为其最高权力象征。炼魂部落只指王林建立并发展的部落阶段；SU-000986-P0001起，它改名为新炼魂宗并以宗门形态延续。毗卢国旧炼魂宗是同形异组织，不能沿改名关系并入。；构形：炼魂＋部落：王林所赐修炼标识加聚落组织。；义界：它与朱雀星上的炼魂宗不是同一组织，虽承用王林所传炼魂术，也没有宗门三峰架构。；不确定性：部落名称由王林命定，但其后续人口、血缘构成与治理细节需由后文另证。；证据锚：SU-000524-P0007。",
+      "after": "本书义：王林在妖灵之地扶植并传授炼魂口诀的新生部落；居民在阵法保护的二十里范围聚居，尊王林为守护老祖，禁谷成为其最高权力象征。炼魂部落只指王林建立并发展的部落阶段；SU-000986-P0001起，它改名为新炼魂宗并以宗门形态延续。毗卢国旧炼魂宗是同形异组织，不能沿改名关系并入。；构形：炼魂＋部落：王林所赐修炼标识加聚落组织。；义界：它与朱雀星上的炼魂宗不是同一组织，虽承用王林所传炼魂术，也没有宗门三峰架构。；不确定性：部落名称由王林命定，但其后续人口、血缘构成与治理细节需由后文另证。；证据锚：SU-000524-P0007。；本次中文同一性提案：历史编号NOM-001729保留，退出重复活动概念，活动研究owner为NOM-000878；炼魂部落以SU-000524-P0007受限长式登记。原初场事实与原作者／receipt历史不改，不把本历史行当新N1接受。",
+      "component_key": "DR5-ITEM-C-1729-HISTORY",
+      "component_sha256": "5ECA346E977AE41A0C2D696A7AB92C9CDFDD122C2DEFD1BD73CFBA5F5116995F"
+    }
+  ],
+  "form_checks": [
+    {
+      "record": {
+        "form_id": "FORM-000546",
+        "item_id": "NOM-000878",
+        "zh_form": "炼魂部落",
+        "relation_type": "alias-surface",
+        "first_source_unit": "SU-000524",
+        "context_anchor": "SU-000524-P0007",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "同P6王林所命炼魂的部落阶段长式；承接历史1729，不另建活动概念，不并普通修炼人群或毗卢旧宗。"
+      },
+      "component_key": "DR5-FORM-878-LONG",
+      "component_sha256": "7D7236028E4738D1D171D88B5601C8B5E59711A28DC6EE429E6784B709E4927B",
+      "same_item_surface_matches": [],
+      "id_used": false
+    },
+    {
+      "record": {
+        "form_id": "FORM-000547",
+        "item_id": "NOM-000878",
+        "zh_form": "炼魂宗",
+        "relation_type": "other",
+        "first_source_unit": "SU-000986",
+        "context_anchor": "SU-000986-P0001",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "同一妖灵组织回归后的改制称名；P2–6成员、功法和领导连续。非任意时点自由替换，也不归NOM-000189毗卢旧宗。"
+      },
+      "component_key": "DR5-FORM-878-RENAMED",
+      "component_sha256": "4FB5000064D9840AE12C14EDF87A8C45B23447B1C1B9E0AE697ED8B0EC4B9F5E",
+      "same_item_surface_matches": [],
+      "id_used": false
+    },
+    {
+      "record": {
+        "form_id": "FORM-000548",
+        "item_id": "NOM-000881",
+        "zh_form": "黑石像",
+        "relation_type": "other",
+        "first_source_unit": "SU-000981",
+        "context_anchor": "SU-000981-P0063",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "P64–65崇奉与期待老祖归来接983 P39同物；受限先现称形，不迁黑色石像canonical首见。"
+      },
+      "component_key": "DR5-FORM-881-PRECURSOR",
+      "component_sha256": "561FD223D8DCD08EB261CCB71DF0D3AB5C414CF2DEFD7F1E3718C79C4E3EEE97",
+      "same_item_surface_matches": [],
+      "id_used": false
+    },
+    {
+      "record": {
+        "form_id": "FORM-000549",
+        "item_id": "NOM-000881",
+        "zh_form": "老祖石像",
+        "relation_type": "other",
+        "first_source_unit": "SU-000983",
+        "context_anchor": "SU-000983-P0039",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "同段受控描述称形，指活着的王林这一组织老祖像，不据老祖二字判血缘死者祭祖；承接旧post-N0第78行正确关系。"
+      },
+      "component_key": "DR5-FORM-881-ELDER",
+      "component_sha256": "6F16EA8E5C1E2354B81B035478FDE9B2016EE9A3E0901D62C3359CA5B0D1D9E5",
+      "same_item_surface_matches": [],
+      "id_used": false
+    },
+    {
+      "record": {
+        "form_id": "FORM-000550",
+        "item_id": "NOM-000881",
+        "zh_form": "黑石石像",
+        "relation_type": "other",
+        "first_source_unit": "SU-000989",
+        "context_anchor": "SU-000989-P0012",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "仅P12竞争表层；云妖残识、膜拜、贝罗交易连续锁同物，不声明规范字形或自由替换，不改源文；承接旧post-N0第78行关系。"
+      },
+      "component_key": "DR5-FORM-881-COMPETING",
+      "component_sha256": "CE27244C473C837BD1339F973BCB68F64EE37B52ECC1F17B13DFA6E81E30AFBD",
+      "same_item_surface_matches": [],
+      "id_used": false
+    }
+  ],
+  "used_old_components": [
+    {
+      "proposal_key": "DR5-FORM-878-LONG",
+      "pointer": "/payload/new_forms/0",
+      "canonical_sha256": "7D7236028E4738D1D171D88B5601C8B5E59711A28DC6EE429E6784B709E4927B"
+    },
+    {
+      "proposal_key": "DR5-FORM-878-RENAMED",
+      "pointer": "/payload/new_forms/1",
+      "canonical_sha256": "4FB5000064D9840AE12C14EDF87A8C45B23447B1C1B9E0AE697ED8B0EC4B9F5E"
+    },
+    {
+      "proposal_key": "DR5-FORM-881-COMPETING",
+      "pointer": "/payload/new_forms/4",
+      "canonical_sha256": "CE27244C473C837BD1339F973BCB68F64EE37B52ECC1F17B13DFA6E81E30AFBD"
+    },
+    {
+      "proposal_key": "DR5-FORM-881-ELDER",
+      "pointer": "/payload/new_forms/3",
+      "canonical_sha256": "6F16EA8E5C1E2354B81B035478FDE9B2016EE9A3E0901D62C3359CA5B0D1D9E5"
+    },
+    {
+      "proposal_key": "DR5-FORM-881-PRECURSOR",
+      "pointer": "/payload/new_forms/2",
+      "canonical_sha256": "561FD223D8DCD08EB261CCB71DF0D3AB5C414CF2DEFD7F1E3718C79C4E3EEE97"
+    },
+    {
+      "proposal_key": "DR5-ITEM-C-1729-HISTORY",
+      "pointer": "/payload/item_field_successors/8",
+      "canonical_sha256": "5ECA346E977AE41A0C2D696A7AB92C9CDFDD122C2DEFD1BD73CFBA5F5116995F"
+    },
+    {
+      "proposal_key": "DR5-ITEM-C-875",
+      "pointer": "/payload/item_field_successors/0",
+      "canonical_sha256": "5DDE7357AEB987C1E58381DDAF9143F3B4CC8C3CF20895E42721F0F61F7555B4"
+    },
+    {
+      "proposal_key": "DR5-ITEM-C-877",
+      "pointer": "/payload/item_field_successors/1",
+      "canonical_sha256": "B922A1F1B4CD2B963A260A0247105B454B7ADC523B07207FADA8490285BEE291"
+    },
+    {
+      "proposal_key": "DR5-ITEM-C-878",
+      "pointer": "/payload/item_field_successors/2",
+      "canonical_sha256": "DD8932BEA6E15F3B7FE38313E7F8BFBC44E0430649E572C23DBF1B3147E70DE4"
+    },
+    {
+      "proposal_key": "DR5-ITEM-C-880",
+      "pointer": "/payload/item_field_successors/3",
+      "canonical_sha256": "7AABACF0D03F0C08FBAA1ADCA15D2FD43FEAD22B1209A2BF6261BA94B9DD3AA1"
+    },
+    {
+      "proposal_key": "DR5-ITEM-C-881",
+      "pointer": "/payload/item_field_successors/4",
+      "canonical_sha256": "3FAFEB1708519DD4D4605A370F9E09DACBEB14FA98C077BCD6BA617DAFC076FE"
+    },
+    {
+      "proposal_key": "DR5-RETIRE-1729-TO-878",
+      "pointer": "/payload/retirement_proposals/0",
+      "canonical_sha256": "DBA15D15B181A2BF47685EF3C6B722C5156E29D568BACE891748DE57C3561AAB"
+    }
+  ],
+  "dawn_paragraph_checks": [
+    {
+      "anchor": "SU-000101-P0028",
+      "source_line": 4369,
+      "locked_sha256": "7C458A5F2F6438CDC3899F20AB15EDA6E130214EAAF2B982A4E8CC6F3A27836F",
+      "current_sha256": "7C458A5F2F6438CDC3899F20AB15EDA6E130214EAAF2B982A4E8CC6F3A27836F",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000518-P0002",
+      "source_line": 33394,
+      "locked_sha256": "B5286BBAD340A05B69758BC153FFC0DA2769643CB0DBE0F5363C3567E7AF3543",
+      "current_sha256": "B5286BBAD340A05B69758BC153FFC0DA2769643CB0DBE0F5363C3567E7AF3543",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000518-P0035",
+      "source_line": 33427,
+      "locked_sha256": "7F688F1E2297B52ED018191B4E6230611C3FCEBF7ECB4C44887AAA1622280708",
+      "current_sha256": "7F688F1E2297B52ED018191B4E6230611C3FCEBF7ECB4C44887AAA1622280708",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000524-P0006",
+      "source_line": 33799,
+      "locked_sha256": "726E2173D079CB514571E00D3D46873A5C307A6F424DCAD8F331FC3599052CC5",
+      "current_sha256": "726E2173D079CB514571E00D3D46873A5C307A6F424DCAD8F331FC3599052CC5",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000524-P0007",
+      "source_line": 33800,
+      "locked_sha256": "7157C73B403ACBB1DF286A5ACBBD859C9A6A88FFC2716B09235FE3D0EB85C40D",
+      "current_sha256": "7157C73B403ACBB1DF286A5ACBBD859C9A6A88FFC2716B09235FE3D0EB85C40D",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000524-P0009",
+      "source_line": 33802,
+      "locked_sha256": "271D0C1D4C7ED7DCDDA222B5FFB645B7C4A6A86852D0275F8B738FB9D620807B",
+      "current_sha256": "271D0C1D4C7ED7DCDDA222B5FFB645B7C4A6A86852D0275F8B738FB9D620807B",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000524-P0012",
+      "source_line": 33805,
+      "locked_sha256": "09BA1ED3C372D4B7FBF762744BADE0FD3A9F84351DDFC89E565A12851A412A1C",
+      "current_sha256": "09BA1ED3C372D4B7FBF762744BADE0FD3A9F84351DDFC89E565A12851A412A1C",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000973-P0050",
+      "source_line": 61286,
+      "locked_sha256": "45FF13C271AE3BD5805D3AC13C00320E2DF484040E207D8BDD93C3F1C1E48851",
+      "current_sha256": "45FF13C271AE3BD5805D3AC13C00320E2DF484040E207D8BDD93C3F1C1E48851",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000973-P0051",
+      "source_line": 61287,
+      "locked_sha256": "D1192ECB679D251FA3AF28F47749F8063EF259B674A3327BA9639415064632F9",
+      "current_sha256": "D1192ECB679D251FA3AF28F47749F8063EF259B674A3327BA9639415064632F9",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000974-P0036",
+      "source_line": 61330,
+      "locked_sha256": "89950CAB624296AD84DC6D662997AD5F037693EA9E7AF20F10D73798D13E36E6",
+      "current_sha256": "89950CAB624296AD84DC6D662997AD5F037693EA9E7AF20F10D73798D13E36E6",
+      "patch_ids": [
+        "PATCH-GLOBAL-0100"
+      ]
+    },
+    {
+      "anchor": "SU-000974-P0037",
+      "source_line": 61331,
+      "locked_sha256": "1AA1F58B34A2E33943DF6D6DCD9A6D56CA9D8313BF58F4CE1C32D8616AD8F0C2",
+      "current_sha256": "1AA1F58B34A2E33943DF6D6DCD9A6D56CA9D8313BF58F4CE1C32D8616AD8F0C2",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000974-P0038",
+      "source_line": 61332,
+      "locked_sha256": "45FF13C271AE3BD5805D3AC13C00320E2DF484040E207D8BDD93C3F1C1E48851",
+      "current_sha256": "45FF13C271AE3BD5805D3AC13C00320E2DF484040E207D8BDD93C3F1C1E48851",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000975-P0027",
+      "source_line": 61383,
+      "locked_sha256": "3F7479CEED75B722B81C82C111B8C57F7741893AAE9AF5EB0453A83473AB7EB9",
+      "current_sha256": "3F7479CEED75B722B81C82C111B8C57F7741893AAE9AF5EB0453A83473AB7EB9",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000975-P0029",
+      "source_line": 61385,
+      "locked_sha256": "829F13E364E49C0E0294474A90218E9059E6B7C2A54FCB56408046A1463D2021",
+      "current_sha256": "829F13E364E49C0E0294474A90218E9059E6B7C2A54FCB56408046A1463D2021",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000975-P0030",
+      "source_line": 61386,
+      "locked_sha256": "9B7E499C0CD66CD194E26BFBB9C6AF7A1D87E110DD71F0E6969C95C29CF1FEAC",
+      "current_sha256": "9B7E499C0CD66CD194E26BFBB9C6AF7A1D87E110DD71F0E6969C95C29CF1FEAC",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000975-P0035",
+      "source_line": 61391,
+      "locked_sha256": "6D9EC62FF8F966CE51C8485CFCB269CF250BEED3B6DF4025B53A744F1D91CB40",
+      "current_sha256": "6D9EC62FF8F966CE51C8485CFCB269CF250BEED3B6DF4025B53A744F1D91CB40",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000975-P0039",
+      "source_line": 61395,
+      "locked_sha256": "47A8562B3ED25567180A6AB5CB96DD765F68E99B595F24CA2FC613E49EBBC45D",
+      "current_sha256": "47A8562B3ED25567180A6AB5CB96DD765F68E99B595F24CA2FC613E49EBBC45D",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000977-P0039",
+      "source_line": 61508,
+      "locked_sha256": "D9BDE01462FC94CAAEB76F04E9844212827306767841B8B1CEE6599E92EB2FAC",
+      "current_sha256": "D9BDE01462FC94CAAEB76F04E9844212827306767841B8B1CEE6599E92EB2FAC",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000979-P0047",
+      "source_line": 61631,
+      "locked_sha256": "858DEC0B596A69A96AD14BAF9FE0F4995D568011728EE4E703A3FA3045D084A1",
+      "current_sha256": "858DEC0B596A69A96AD14BAF9FE0F4995D568011728EE4E703A3FA3045D084A1",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000979-P0048",
+      "source_line": 61632,
+      "locked_sha256": "0B3E810EC6607B4E49D7168884F4D0C966247DB280EFACCD5823F826EC9D99DE",
+      "current_sha256": "0B3E810EC6607B4E49D7168884F4D0C966247DB280EFACCD5823F826EC9D99DE",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000979-P0049",
+      "source_line": 61633,
+      "locked_sha256": "7D67455AAFA5AFFE0230C8565249C1C448D7EF300EB19B7FD061E430BB7A7C0F",
+      "current_sha256": "7D67455AAFA5AFFE0230C8565249C1C448D7EF300EB19B7FD061E430BB7A7C0F",
+      "patch_ids": [
+        "PATCH-GLOBAL-0072"
+      ]
+    },
+    {
+      "anchor": "SU-000979-P0050",
+      "source_line": 61634,
+      "locked_sha256": "96EA4DA5500E62BCB0CEB6967ABD812FE0383D432F31E32570F93915ECD7D984",
+      "current_sha256": "96EA4DA5500E62BCB0CEB6967ABD812FE0383D432F31E32570F93915ECD7D984",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000979-P0051",
+      "source_line": 61635,
+      "locked_sha256": "BD6AF2388E5A64413FEB0169831D3A01CAC86D8FE2B0284FCD8EDCE46795CEEF",
+      "current_sha256": "BD6AF2388E5A64413FEB0169831D3A01CAC86D8FE2B0284FCD8EDCE46795CEEF",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000980-P0002",
+      "source_line": 61640,
+      "locked_sha256": "BBF0E015F6C80127B875014846FDA4B26163944A0F5069F40333FA7FAD96AEB3",
+      "current_sha256": "BBF0E015F6C80127B875014846FDA4B26163944A0F5069F40333FA7FAD96AEB3",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000980-P0007",
+      "source_line": 61645,
+      "locked_sha256": "178CD7B47C093CA24AD4FFCCA36D53E4956FB6068D51D34E001E3AD95C425A22",
+      "current_sha256": "178CD7B47C093CA24AD4FFCCA36D53E4956FB6068D51D34E001E3AD95C425A22",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000981-P0052",
+      "source_line": 61745,
+      "locked_sha256": "4A2D8645D0A8CED85986C3A289FEF4C39FD81EB8E7164A53A9CD21EF8DB5266C",
+      "current_sha256": "4A2D8645D0A8CED85986C3A289FEF4C39FD81EB8E7164A53A9CD21EF8DB5266C",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000981-P0059",
+      "source_line": 61752,
+      "locked_sha256": "F10108CC91081985E625D9D3B06364279FD087F624925C68B2E37D7E131C4276",
+      "current_sha256": "F10108CC91081985E625D9D3B06364279FD087F624925C68B2E37D7E131C4276",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000981-P0063",
+      "source_line": 61756,
+      "locked_sha256": "778E0BAC767A358F6E84B767E20DDC2B89780480691C7236900A492AB7CD80C1",
+      "current_sha256": "778E0BAC767A358F6E84B767E20DDC2B89780480691C7236900A492AB7CD80C1",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000981-P0064",
+      "source_line": 61757,
+      "locked_sha256": "BEB5FE6450FEF2AD817C28149E16716EB0A58949BBE85DDE50036482DE8B8EED",
+      "current_sha256": "BEB5FE6450FEF2AD817C28149E16716EB0A58949BBE85DDE50036482DE8B8EED",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000981-P0065",
+      "source_line": 61758,
+      "locked_sha256": "AACE7FF3F022864AAD0DADF251EC77819B75D7818B38A07EBDA3E8BE6A4046C9",
+      "current_sha256": "AACE7FF3F022864AAD0DADF251EC77819B75D7818B38A07EBDA3E8BE6A4046C9",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000983-P0035",
+      "source_line": 61861,
+      "locked_sha256": "805702F3439C5378F3A5B67475CF5539C2C415A07B8D374FEB50819854B1B3E4",
+      "current_sha256": "805702F3439C5378F3A5B67475CF5539C2C415A07B8D374FEB50819854B1B3E4",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000983-P0036",
+      "source_line": 61862,
+      "locked_sha256": "EDFFB8B4ED14AB4E9D2EDB4088526A7818DDDD0B78F95FCC9A1745EEA1C3E0D9",
+      "current_sha256": "EDFFB8B4ED14AB4E9D2EDB4088526A7818DDDD0B78F95FCC9A1745EEA1C3E0D9",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000983-P0039",
+      "source_line": 61865,
+      "locked_sha256": "735204A9EFCB0AD3E83DB1AB2A9BFF57A5E32E4979ADFF5C1CF66754BC216264",
+      "current_sha256": "735204A9EFCB0AD3E83DB1AB2A9BFF57A5E32E4979ADFF5C1CF66754BC216264",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000983-P0041",
+      "source_line": 61867,
+      "locked_sha256": "1B59F503A4EA44BAD46D51F96946D801AD05B4CE007C9DC1E5B785A1166624AA",
+      "current_sha256": "1B59F503A4EA44BAD46D51F96946D801AD05B4CE007C9DC1E5B785A1166624AA",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000983-P0049",
+      "source_line": 61875,
+      "locked_sha256": "9088E5736E650B1FA3A020057787BA745BFD5D818769C95C3252AE727C49744C",
+      "current_sha256": "9088E5736E650B1FA3A020057787BA745BFD5D818769C95C3252AE727C49744C",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000984-P0062",
+      "source_line": 61949,
+      "locked_sha256": "6C1F7D98728B24579472BC3465EC39FDD41133DE9D23C4FCA3F1990F34B460BD",
+      "current_sha256": "6C1F7D98728B24579472BC3465EC39FDD41133DE9D23C4FCA3F1990F34B460BD",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000985-P0034",
+      "source_line": 61991,
+      "locked_sha256": "87FAB70EDDF2DF5C4ECD4F4427A7DE07191B4D4850DFAF80C95904C0F368B61E",
+      "current_sha256": "87FAB70EDDF2DF5C4ECD4F4427A7DE07191B4D4850DFAF80C95904C0F368B61E",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000986-P0001",
+      "source_line": 62010,
+      "locked_sha256": "C4CE07BF7FE275E724C05CBA28CD2A027FB3DFEF222A20F177C30F970827F6C6",
+      "current_sha256": "C4CE07BF7FE275E724C05CBA28CD2A027FB3DFEF222A20F177C30F970827F6C6",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000986-P0004",
+      "source_line": 62013,
+      "locked_sha256": "D30A7DB4949773149AC87204FB85407F95EEEBE70C6B14F0675DAB48DFFA4879",
+      "current_sha256": "D30A7DB4949773149AC87204FB85407F95EEEBE70C6B14F0675DAB48DFFA4879",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000986-P0005",
+      "source_line": 62014,
+      "locked_sha256": "94AFFF00B951521D32A5E33D173AB3861DDF6F1D796DE95DF1DE871DB2509A4F",
+      "current_sha256": "94AFFF00B951521D32A5E33D173AB3861DDF6F1D796DE95DF1DE871DB2509A4F",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000986-P0006",
+      "source_line": 62015,
+      "locked_sha256": "6240516E41749167C3217023C7A0C2E49F0D9966980EBEE99E9273D30C1CD924",
+      "current_sha256": "6240516E41749167C3217023C7A0C2E49F0D9966980EBEE99E9273D30C1CD924",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000986-P0044",
+      "source_line": 62053,
+      "locked_sha256": "80A50F6F8B85ED26FA4F60F8843BCC81E4D81F3DCE23786471048E83DCE775E0",
+      "current_sha256": "80A50F6F8B85ED26FA4F60F8843BCC81E4D81F3DCE23786471048E83DCE775E0",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000986-P0046",
+      "source_line": 62055,
+      "locked_sha256": "6EF1ACC020EDAC4E1C75659FDADCB2857D161CAB5F7840145D4806436DE8B239",
+      "current_sha256": "6EF1ACC020EDAC4E1C75659FDADCB2857D161CAB5F7840145D4806436DE8B239",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000986-P0048",
+      "source_line": 62057,
+      "locked_sha256": "2F61A752EBB633A48925E5E94A40D8330466B26527ED5682BA47D05EFB3F50E5",
+      "current_sha256": "2F61A752EBB633A48925E5E94A40D8330466B26527ED5682BA47D05EFB3F50E5",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000986-P0049",
+      "source_line": 62058,
+      "locked_sha256": "3409AB677B38961566E317C6851BC870D0CC5B9B23A5902B85DCEB448587D543",
+      "current_sha256": "3409AB677B38961566E317C6851BC870D0CC5B9B23A5902B85DCEB448587D543",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000986-P0050",
+      "source_line": 62059,
+      "locked_sha256": "763182361F6662D49DA977C957D95B27484D5109D1F04707EE124DA43991B83A",
+      "current_sha256": "763182361F6662D49DA977C957D95B27484D5109D1F04707EE124DA43991B83A",
+      "patch_ids": [
+        "PATCH-GLOBAL-0001"
+      ]
+    },
+    {
+      "anchor": "SU-000987-P0002",
+      "source_line": 62070,
+      "locked_sha256": "CBBB8D5ABB3A4ED99833F6994A2A991F50F1179AA152AA8947010C7274BF81E0",
+      "current_sha256": "CBBB8D5ABB3A4ED99833F6994A2A991F50F1179AA152AA8947010C7274BF81E0",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000987-P0004",
+      "source_line": 62072,
+      "locked_sha256": "409366612135ACF35B04A43C481037B714D98FEF95A1327A3703F7B4CACBEC81",
+      "current_sha256": "409366612135ACF35B04A43C481037B714D98FEF95A1327A3703F7B4CACBEC81",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000987-P0048",
+      "source_line": 62116,
+      "locked_sha256": "E363B7C7868563397B249819D3465280F21872D3FD56E726AE56241C4F3D5C78",
+      "current_sha256": "E363B7C7868563397B249819D3465280F21872D3FD56E726AE56241C4F3D5C78",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000987-P0049",
+      "source_line": 62117,
+      "locked_sha256": "099DAED5EE6DFF1946078AA00DB53729F5B39B2F038D9A3A6ADF6FC55755FF37",
+      "current_sha256": "099DAED5EE6DFF1946078AA00DB53729F5B39B2F038D9A3A6ADF6FC55755FF37",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000988-P0004",
+      "source_line": 62131,
+      "locked_sha256": "2CB3AAC2B87C3E843F949AEB81F2855C44BB5A3198AF255A077A1937D3ECE360",
+      "current_sha256": "2CB3AAC2B87C3E843F949AEB81F2855C44BB5A3198AF255A077A1937D3ECE360",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000988-P0012",
+      "source_line": 62139,
+      "locked_sha256": "C3B604C5B6CEEFA0B828B4C07A68BBD260555904B3E738F30F7A54697B2EC163",
+      "current_sha256": "C3B604C5B6CEEFA0B828B4C07A68BBD260555904B3E738F30F7A54697B2EC163",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000988-P0026",
+      "source_line": 62153,
+      "locked_sha256": "795ED12AC66D55ECBBED0E53E6566593E040533977001B8C6E888DB7EDB23933",
+      "current_sha256": "795ED12AC66D55ECBBED0E53E6566593E040533977001B8C6E888DB7EDB23933",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000988-P0027",
+      "source_line": 62154,
+      "locked_sha256": "75F8B935A2D62F9C38C826209CF0CDF2939D7D78C7A9F19BD7F37303C20778F4",
+      "current_sha256": "75F8B935A2D62F9C38C826209CF0CDF2939D7D78C7A9F19BD7F37303C20778F4",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000988-P0029",
+      "source_line": 62156,
+      "locked_sha256": "B779EB95EFCB636DB4DEE917FB34078CA85B6D9C29791B3C7837EEFBB2A1C2EE",
+      "current_sha256": "B779EB95EFCB636DB4DEE917FB34078CA85B6D9C29791B3C7837EEFBB2A1C2EE",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000988-P0031",
+      "source_line": 62158,
+      "locked_sha256": "100E7215523B5B16F26F4A07FBDC5D9D0DE026DFAA0759CD1C362DF67C183D11",
+      "current_sha256": "100E7215523B5B16F26F4A07FBDC5D9D0DE026DFAA0759CD1C362DF67C183D11",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000989-P0012",
+      "source_line": 62197,
+      "locked_sha256": "A787E89C20E04083002714E818A814AB1A89D9D65CFA06CECE32B18FAD60B57F",
+      "current_sha256": "A787E89C20E04083002714E818A814AB1A89D9D65CFA06CECE32B18FAD60B57F",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000989-P0043",
+      "source_line": 62228,
+      "locked_sha256": "113EA5A863B1F34B6FCEC53F4F4ED8DC08AEFEB9637690ED81D784B96DD4195C",
+      "current_sha256": "113EA5A863B1F34B6FCEC53F4F4ED8DC08AEFEB9637690ED81D784B96DD4195C",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000998-P0010",
+      "source_line": 62763,
+      "locked_sha256": "F4CC6CE3C229F9F7F650F7207ABB27688EB8245A135CCB3B8EC17381B60C51ED",
+      "current_sha256": "F4CC6CE3C229F9F7F650F7207ABB27688EB8245A135CCB3B8EC17381B60C51ED",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000998-P0014",
+      "source_line": 62767,
+      "locked_sha256": "905A74C449CF7AE7EFC3EDFBB44EF83A99EA774476181D3CC1B5B7B76D5D19F0",
+      "current_sha256": "905A74C449CF7AE7EFC3EDFBB44EF83A99EA774476181D3CC1B5B7B76D5D19F0",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001042-P0004",
+      "source_line": 65428,
+      "locked_sha256": "8D1489F092F39E9295DB007AFDD818B4BD5B8D111BE7DA45291FA19CC9B02E86",
+      "current_sha256": "8D1489F092F39E9295DB007AFDD818B4BD5B8D111BE7DA45291FA19CC9B02E86",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001042-P0005",
+      "source_line": 65429,
+      "locked_sha256": "B12CFFDBEFEFFAD1AA916BBC18592954CAC1B72411F1C34F7B89DB333A17A161",
+      "current_sha256": "B12CFFDBEFEFFAD1AA916BBC18592954CAC1B72411F1C34F7B89DB333A17A161",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001081-P0040",
+      "source_line": 67680,
+      "locked_sha256": "98C5FE5644DB28CB22084899708882FD13FEB08A2E437968B4B52B7320FD5E5A",
+      "current_sha256": "98C5FE5644DB28CB22084899708882FD13FEB08A2E437968B4B52B7320FD5E5A",
+      "patch_ids": [
+        "PATCH-GLOBAL-0038"
+      ]
+    },
+    {
+      "anchor": "SU-001081-P0042",
+      "source_line": 67682,
+      "locked_sha256": "FFC1D2838E34B90A76EFAB695A2B0433249033519B14F26AAD1AE539C515E8B6",
+      "current_sha256": "FFC1D2838E34B90A76EFAB695A2B0433249033519B14F26AAD1AE539C515E8B6",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001081-P0043",
+      "source_line": 67683,
+      "locked_sha256": "D26CA56E84E358AAA804DBAF7995CA6F390D59C8FAE3C4D995DAC2C1894C32A4",
+      "current_sha256": "D26CA56E84E358AAA804DBAF7995CA6F390D59C8FAE3C4D995DAC2C1894C32A4",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001083-P0040",
+      "source_line": 67807,
+      "locked_sha256": "E2D2994F64F17217F31846B4BDEB62C7465D4ECCA236EF645D8FAA890A604C70",
+      "current_sha256": "E2D2994F64F17217F31846B4BDEB62C7465D4ECCA236EF645D8FAA890A604C70",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001096-P0020",
+      "source_line": 68544,
+      "locked_sha256": "94BC11B7499D59C52FF121396197931D40856FC0FA04F4731598EF69D0556C9C",
+      "current_sha256": "94BC11B7499D59C52FF121396197931D40856FC0FA04F4731598EF69D0556C9C",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001106-P0015",
+      "source_line": 69119,
+      "locked_sha256": "DB2E29B233C4CE580F03CC50B0180F70B7BF8E9AD67CD97BB1251308FF8C54AF",
+      "current_sha256": "DB2E29B233C4CE580F03CC50B0180F70B7BF8E9AD67CD97BB1251308FF8C54AF",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001106-P0019",
+      "source_line": 69123,
+      "locked_sha256": "C088ACC4944158F02096406E462CE5D6356A5BD7F0C20EB8E6E4618F7BA8C461",
+      "current_sha256": "C088ACC4944158F02096406E462CE5D6356A5BD7F0C20EB8E6E4618F7BA8C461",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001244-P0048",
+      "source_line": 77180,
+      "locked_sha256": "77374F2B4FB2B447DBA81D59852110B58D2EC797256C35E51840A222D509AF86",
+      "current_sha256": "77374F2B4FB2B447DBA81D59852110B58D2EC797256C35E51840A222D509AF86",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001244-P0049",
+      "source_line": 77181,
+      "locked_sha256": "09725F6678D151425ABF73521AD2BF6061B43D445E619405E13DCED4CB6FE12C",
+      "current_sha256": "09725F6678D151425ABF73521AD2BF6061B43D445E619405E13DCED4CB6FE12C",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001245-P0002",
+      "source_line": 77194,
+      "locked_sha256": "3E6A99ADEF4854DCCF8D121D752D0FEC515066C0AECFE15C09D3890D62A8FED4",
+      "current_sha256": "3E6A99ADEF4854DCCF8D121D752D0FEC515066C0AECFE15C09D3890D62A8FED4",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001245-P0005",
+      "source_line": 77197,
+      "locked_sha256": "3EF32731B342D6656F78E4926E3EECC5E2FDD66945047507B62B83972EFC6C39",
+      "current_sha256": "3EF32731B342D6656F78E4926E3EECC5E2FDD66945047507B62B83972EFC6C39",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001875-P0032",
+      "source_line": 114551,
+      "locked_sha256": "270FED66C59202DD60E43C213AB7AD1FB4368522AFC17A514FA8E64F3F330074",
+      "current_sha256": "270FED66C59202DD60E43C213AB7AD1FB4368522AFC17A514FA8E64F3F330074",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001875-P0040",
+      "source_line": 114559,
+      "locked_sha256": "31EE7C4824580E82A94664A0F7ED8C1F1E051B8CEC36CB02B2C895F8F4FC11F9",
+      "current_sha256": "31EE7C4824580E82A94664A0F7ED8C1F1E051B8CEC36CB02B2C895F8F4FC11F9",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001956-P0024",
+      "source_line": 119427,
+      "locked_sha256": "DAB4E1ADD4F621D40A1FDE23ACF9223BD1C2156EF10B79A81D527F51FEFF67AF",
+      "current_sha256": "DAB4E1ADD4F621D40A1FDE23ACF9223BD1C2156EF10B79A81D527F51FEFF67AF",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001971-P0041",
+      "source_line": 120375,
+      "locked_sha256": "5D2233DCF16A2DE07ADD51C6BC4E96BAC7868EA98F17573D05A12544D703B7CC",
+      "current_sha256": "5D2233DCF16A2DE07ADD51C6BC4E96BAC7868EA98F17573D05A12544D703B7CC",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-001971-P0043",
+      "source_line": 120377,
+      "locked_sha256": "0789C7C9E63CD3263E89DB6200202CC240817CEC5ED7516603878EDD46345AE0",
+      "current_sha256": "0789C7C9E63CD3263E89DB6200202CC240817CEC5ED7516603878EDD46345AE0",
+      "patch_ids": []
+    }
+  ],
+  "dawn_heading_checks": [
+    {
+      "anchor": "SU-000973#heading",
+      "heading_critical": "第987章 自创神通之残夜",
+      "critical_sha256_is_source_unit_hash": "FA6B315F53B069C68A8972E16A0B9469E9A25983D88A92EC8ECAAE32374F5F98",
+      "patch_ids": []
+    },
+    {
+      "anchor": "SU-000986#heading",
+      "heading_critical": "第1000章 诡异的黑色石像",
+      "critical_sha256_is_source_unit_hash": "F02F54DC0B72CF82A78143CCAC8BA2677C09A9D78141ABD545C100F8B3E2FBC9",
+      "patch_ids": []
+    }
+  ],
+  "retirement_unchanged_items": [
+    {
+      "item_id": "NOM-001189",
+      "current_record_sha256": "92CE7C53F742D63AEB95594089D52F3631E1F6DFF99360A7B8B4D16BF6F1661E",
+      "notes": "历史词项保留；中文全文同指链将其并入三命术（NOM-001289），不再承担独立指称。证据：封灭族的“三命之术”可被夺取并让修习者拥有三条命；王林集齐祭坛后，章题和修炼段稳定改称“三命术”，效果、族属、祭坛与三命机制完全相接。；义界：有“之”长形只归入封灭族这套三命法；其他保命术、分身、替死手段和泛称三条性命不并入。；历史保留：旧编号保存最早完整长称及其祭坛语境，随后作为三命术的受限表层留档，不再分占一项。",
+      "producer_record": {
+        "item_id": "NOM-001189",
+        "zh_form": "三命之术",
+        "disposition": "merge",
+        "target_item_id": "NOM-001289",
+        "target_zh_form": "三命术",
+        "governing_batch_id": "M2-N1-0065",
+        "source_anchors": [
+          "SU-001450-P0039",
+          "SU-001702#heading",
+          "SU-001702-P0038"
+        ],
+        "evidence": "封灭族的“三命之术”可被夺取并让修习者拥有三条命；王林集齐祭坛后，章题和修炼段稳定改称“三命术”，效果、族属、祭坛与三命机制完全相接。",
+        "boundary": "有“之”长形只归入封灭族这套三命法；其他保命术、分身、替死手段和泛称三条性命不并入。",
+        "historical_id_preservation": "旧编号保存最早完整长称及其祭坛语境，随后作为三命术的受限表层留档，不再分占一项。",
+        "source_helper_task_id": "/root/m2_novel_sense_helper",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      },
+      "producer_record_c": "1FDDA94EB0B365412541E8E99D910FBE2A03DC838BFE4EE021090D32CE53DB67",
+      "field_patch_count": 0
+    },
+    {
+      "item_id": "NOM-001199",
+      "current_record_sha256": "2C8208D70B9900A70EBEDEEF2E8A7479ED2A576CCDC9A8C117F13ECBC25D4F40",
+      "notes": "历史词项保留；中文全文同指链将其并入三命术（NOM-001289），不再承担独立指称。证据：古妖以“三命神通”诱王林寻找姚家秘密，后文王林明确把“三命神通”与“三命术死亡一次”并置，所指仍是封灭族给予三条命、可用一次死亡破局的同一法门。；义界：“神通”是对三命术的类别性扩称，不另成术；与姚家有关的线索、祭坛、三具分身及其他复生法各自保留。；历史保留：保留扩称旧编号以记录人物口语中的类别叫法，并把实际术法关系统一指向三命术。",
+      "producer_record": {
+        "item_id": "NOM-001199",
+        "zh_form": "三命神通",
+        "disposition": "merge",
+        "target_item_id": "NOM-001289",
+        "target_zh_form": "三命术",
+        "governing_batch_id": "M2-N1-0065",
+        "source_anchors": [
+          "SU-001487-P0055",
+          "SU-001702#heading",
+          "SU-001711-P0005"
+        ],
+        "evidence": "古妖以“三命神通”诱王林寻找姚家秘密，后文王林明确把“三命神通”与“三命术死亡一次”并置，所指仍是封灭族给予三条命、可用一次死亡破局的同一法门。",
+        "boundary": "“神通”是对三命术的类别性扩称，不另成术；与姚家有关的线索、祭坛、三具分身及其他复生法各自保留。",
+        "historical_id_preservation": "保留扩称旧编号以记录人物口语中的类别叫法，并把实际术法关系统一指向三命术。",
+        "source_helper_task_id": "/root/m2_novel_sense_helper",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      },
+      "producer_record_c": "EDC6D179585DE8879C2D3BAC185A2E83F501D57E10E08FB56D6151B1A6272728",
+      "field_patch_count": 0
+    }
+  ],
+  "retirement_current_anchor_checks": [
+    {
+      "anchor": "SU-001450-P0039",
+      "critical_sha256": "88A7356BE8AE8156D621E7835425963A504468C5988B40AF111774A8D6C029AD",
+      "patch_ids": [],
+      "text": "　　封灭族，除了其诡异的封印之力外，最为惊人的，便是其三命之术，此术可以被人夺走，用在自己身上。",
+      "historical_per_anchor_equality_claimed": false
+    },
+    {
+      "anchor": "SU-001450-P0040",
+      "critical_sha256": "4B1E8FB2F6657D312D781A9D282E4CB7B0763ECCCAAC94FF191BF9F88FBCB45B",
+      "patch_ids": [],
+      "text": "　　那妙音道尊就是抱着这个打算，才费劲周折，找到了一个封灭族之人，收为侍女，只不过获得三命之术的方法太过艰难，需去封灭族祭坛才可，且成功的可能不大，一旦失败，会引起反噬，再加上那祭坛失踪太久，故而便一直拖延下来。",
+      "historical_per_anchor_equality_claimed": false
+    },
+    {
+      "anchor": "SU-001702#heading",
+      "critical_sha256": "E98A91311EA2E60E3DD3108D5D68E7BE7D044AF75777B392F8F04651C7E92862",
+      "patch_ids": [],
+      "text": "第1712章 三命术！",
+      "historical_per_anchor_equality_claimed": false
+    },
+    {
+      "anchor": "SU-001702-P0037",
+      "critical_sha256": "CD0476250B1B10679A40C03930B82B473765F9D5FF157667527DD4C19BEF2BEA",
+      "patch_ids": [],
+      "text": "　　修行三命之术的方法，王林在道古墓地内，也从那封灭族女子记忆内获得，此刻略一沉吟，盘膝坐下。",
+      "historical_per_anchor_equality_claimed": false
+    },
+    {
+      "anchor": "SU-001702-P0038",
+      "critical_sha256": "63F2819373AFCF7A345F92FC97B31411854DF40D99771024D0459564BF057CE3",
+      "patch_ids": [],
+      "text": "　　“封灭族三命术，修炼会有危险……但与其成功后的好处相比，这点危险，值了！”王林右手抬起虚空一抓，立刻在他的手中就出现了一个散发幽光的族印！",
+      "historical_per_anchor_equality_claimed": false
+    },
+    {
+      "anchor": "SU-001702-P0039",
+      "critical_sha256": "5FA6EDE1F5D7BABD4BF107D8794CD0987522A72B1CCCB1CA211091D626CFC04B",
+      "patch_ids": [],
+      "text": "　　这个族印上，还沾染了一些干枯的褐色鲜血，此族印，正是封灭族族印！是当年在道古墓地，王林从那欲杀自己的封灭族女子眉心，生生的拽出！",
+      "historical_per_anchor_equality_claimed": false
+    },
+    {
+      "anchor": "SU-001487-P0055",
+      "critical_sha256": "62389827E2146AC5AB99F99354FCAC65A92F5944977EE51EA0AE1664A64EB931",
+      "patch_ids": [],
+      "text": "　　“不要杀我，我知道一个秘密！！一个惊天的秘密！！这秘密与姚家有关，你若能去往那里，可以让你获得一样神通，三命神通！！”古妖在这生死危机下，顿时惊恐的尖叫起来。",
+      "historical_per_anchor_equality_claimed": false
+    },
+    {
+      "anchor": "SU-001711-P0005",
+      "critical_sha256": "914AEA597FD42200640D7D3245316D705B2CF7F2D33393DAE1541916B851EE5D",
+      "patch_ids": [],
+      "text": "　　“三命神通，此术也绝非可以拓印之术，若我不惜一切废掉自己的分身，亦或者以三命术死亡一次，那么这天运子的一切算计都会崩溃！",
+      "historical_per_anchor_equality_claimed": false
+    }
+  ],
+  "history_limit": "The locked retirement P/C/A records cite AF047 global source/paragraph-manifest hashes and a selected-set digest, but do not carry per-anchor historical hashes for these seven paragraphs. Current D758 hashes are recorded; every cited paragraph and SU-001702 heading has no patch_ids. No local source change is indicated; do not claim direct per-anchor old-vs-current digest equality beyond the stored evidence.",
+  "equality_checks": [
+    {
+      "check": "file:scripts/novel_pipeline.py",
+      "equal": true
+    },
+    {
+      "check": "P.thread.started",
+      "equal": true
+    },
+    {
+      "check": "P.request.task_id",
+      "equal": true
+    },
+    {
+      "check": "P.request.status",
+      "equal": true
+    },
+    {
+      "check": "P.request.exit_code",
+      "equal": true
+    },
+    {
+      "check": "P.turn.completed.count",
+      "equal": true
+    },
+    {
+      "check": "P.failed.events",
+      "equal": true
+    },
+    {
+      "check": "P.result.lock",
+      "equal": true
+    },
+    {
+      "check": "C.thread.started.type",
+      "equal": true
+    },
+    {
+      "check": "P.and.C.distinct",
+      "equal": true
+    },
+    {
+      "check": "file:build/staging/m2-external-20261004-current-candidate/nomenclature/items.tsv",
+      "equal": true
+    },
+    {
+      "check": "identity.base.items",
+      "equal": true
+    },
+    {
+      "check": "identity.base.lock.items",
+      "equal": true
+    },
+    {
+      "check": "file:build/staging/m2-external-20261004-current-candidate/nomenclature/forms.tsv",
+      "equal": true
+    },
+    {
+      "check": "identity.base.forms",
+      "equal": true
+    },
+    {
+      "check": "identity.base.lock.forms",
+      "equal": true
+    },
+    {
+      "check": "file:data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.md",
+      "equal": true
+    },
+    {
+      "check": "file:data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.producer.json",
+      "equal": true
+    },
+    {
+      "check": "file:data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.counter-review.md",
+      "equal": true
+    },
+    {
+      "check": "file:data/nomenclature/discovery/r1-20260919-dawn-return-five-rework.adjudication.md",
+      "equal": true
+    },
+    {
+      "check": "old.payload",
+      "equal": true
+    },
+    {
+      "check": "patch.item.set",
+      "equal": true
+    },
+    {
+      "check": "patch.fields:NOM-000875",
+      "equal": true
+    },
+    {
+      "check": "patch.operation:NOM-000875",
+      "equal": true
+    },
+    {
+      "check": "patch.current.anchor:NOM-000875",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-875",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-875",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-875",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000875.notes",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000875",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000875",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000875",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000875.notes",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000875.notes",
+      "equal": true
+    },
+    {
+      "check": "patch.fields:NOM-000877",
+      "equal": true
+    },
+    {
+      "check": "patch.operation:NOM-000877",
+      "equal": true
+    },
+    {
+      "check": "patch.current.anchor:NOM-000877",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-877",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-877",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-877",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000877.notes",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000877",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000877",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000877",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000877.notes",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000877.notes",
+      "equal": true
+    },
+    {
+      "check": "patch.fields:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "patch.operation:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "patch.current.anchor:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000878.notes",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000878.notes",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000878.notes",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000878.first_source_unit",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000878.first_source_unit",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000878.first_source_unit",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000878.context_anchor",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000878.context_anchor",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000878.context_anchor",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000878.depth",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000878.depth",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000878.depth",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000878.cultural_density",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000878.cultural_density",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000878.cultural_density",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000878.recurrence_scope",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000878.recurrence_scope",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000878.recurrence_scope",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000878.mistranslation_risk",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000878.mistranslation_risk",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000878.mistranslation_risk",
+      "equal": true
+    },
+    {
+      "check": "patch.fields:NOM-000880",
+      "equal": true
+    },
+    {
+      "check": "patch.operation:NOM-000880",
+      "equal": true
+    },
+    {
+      "check": "patch.current.anchor:NOM-000880",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-880",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-880",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-880",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000880.notes",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000880",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000880",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000880",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000880.notes",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000880.notes",
+      "equal": true
+    },
+    {
+      "check": "patch.fields:NOM-000881",
+      "equal": true
+    },
+    {
+      "check": "patch.operation:NOM-000881",
+      "equal": true
+    },
+    {
+      "check": "patch.current.anchor:NOM-000881",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-881",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-881",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-881",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-000881.notes",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-000881",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-000881",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-000881",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-000881.notes",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-000881.notes",
+      "equal": true
+    },
+    {
+      "check": "patch.fields:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "patch.operation:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "patch.current.anchor:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-1729-HISTORY",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-1729-HISTORY",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-1729-HISTORY",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-001729.research_status",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-001729.research_status",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-001729.research_status",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-1729-HISTORY",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-1729-HISTORY",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-1729-HISTORY",
+      "equal": true
+    },
+    {
+      "check": "component.pointer:NOM-001729.notes",
+      "equal": true
+    },
+    {
+      "check": "component.target:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "component.path:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "component.file.lock:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "before:NOM-001729.notes",
+      "equal": true
+    },
+    {
+      "check": "adopted:NOM-001729.notes",
+      "equal": true
+    },
+    {
+      "check": "field.count",
+      "equal": true
+    },
+    {
+      "check": "1729.canonical_owner_id.stays.empty",
+      "equal": true
+    },
+    {
+      "check": "form.count",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.count",
+      "equal": true
+    },
+    {
+      "check": "form.allocated.ids",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-FORM-878-LONG",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-FORM-878-LONG",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-FORM-878-LONG",
+      "equal": true
+    },
+    {
+      "check": "form.entire.record:FORM-000546",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000546.form_id",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000546.item_id",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000546.zh_form",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.anchor:FORM-000546",
+      "equal": true
+    },
+    {
+      "check": "form.producer.lock:FORM-000546",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "form.no.duplicate.surface:FORM-000546",
+      "equal": true
+    },
+    {
+      "check": "form.id.available:FORM-000546",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.duplicate.count:FORM-000546",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.id.used:FORM-000546",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-FORM-878-RENAMED",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-FORM-878-RENAMED",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-FORM-878-RENAMED",
+      "equal": true
+    },
+    {
+      "check": "form.entire.record:FORM-000547",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000547.form_id",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000547.item_id",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000547.zh_form",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.anchor:FORM-000547",
+      "equal": true
+    },
+    {
+      "check": "form.producer.lock:FORM-000547",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "form.no.duplicate.surface:FORM-000547",
+      "equal": true
+    },
+    {
+      "check": "form.id.available:FORM-000547",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.duplicate.count:FORM-000547",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.id.used:FORM-000547",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-FORM-881-PRECURSOR",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-FORM-881-PRECURSOR",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-FORM-881-PRECURSOR",
+      "equal": true
+    },
+    {
+      "check": "form.entire.record:FORM-000548",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000548.form_id",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000548.item_id",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000548.zh_form",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.anchor:FORM-000548",
+      "equal": true
+    },
+    {
+      "check": "form.producer.lock:FORM-000548",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "form.no.duplicate.surface:FORM-000548",
+      "equal": true
+    },
+    {
+      "check": "form.id.available:FORM-000548",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.duplicate.count:FORM-000548",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.id.used:FORM-000548",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-FORM-881-ELDER",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-FORM-881-ELDER",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-FORM-881-ELDER",
+      "equal": true
+    },
+    {
+      "check": "form.entire.record:FORM-000549",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000549.form_id",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000549.item_id",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000549.zh_form",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.anchor:FORM-000549",
+      "equal": true
+    },
+    {
+      "check": "form.producer.lock:FORM-000549",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "form.no.duplicate.surface:FORM-000549",
+      "equal": true
+    },
+    {
+      "check": "form.id.available:FORM-000549",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.duplicate.count:FORM-000549",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.id.used:FORM-000549",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-FORM-881-COMPETING",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-FORM-881-COMPETING",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-FORM-881-COMPETING",
+      "equal": true
+    },
+    {
+      "check": "form.entire.record:FORM-000550",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000550.form_id",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000550.item_id",
+      "equal": true
+    },
+    {
+      "check": "form.metadata:FORM-000550.zh_form",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.anchor:FORM-000550",
+      "equal": true
+    },
+    {
+      "check": "form.producer.lock:FORM-000550",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "form.no.duplicate.surface:FORM-000550",
+      "equal": true
+    },
+    {
+      "check": "form.id.available:FORM-000550",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.duplicate.count:FORM-000550",
+      "equal": true
+    },
+    {
+      "check": "form.metadata.id.used:FORM-000550",
+      "equal": true
+    },
+    {
+      "check": "dawn.chain.producer.id",
+      "equal": true
+    },
+    {
+      "check": "dawn.chain.producer.md",
+      "equal": true
+    },
+    {
+      "check": "dawn.chain.producer.json",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "file:data/nomenclature/discovery/m2-final-producer-retirement-literary-ledger.jsonl",
+      "equal": true
+    },
+    {
+      "check": "file:data/nomenclature/discovery/r1-20260919-retirements.counter-review.md",
+      "equal": true
+    },
+    {
+      "check": "file:data/nomenclature/discovery/r1-20260919-retirements.adjudication.md",
+      "equal": true
+    },
+    {
+      "check": "attachment.items",
+      "equal": true
+    },
+    {
+      "check": "attachment.unique.count",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-875",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-875",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-875",
+      "equal": true
+    },
+    {
+      "check": "identity.component.item:NOM-000875",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file:NOM-000875",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file.lock:NOM-000875",
+      "equal": true
+    },
+    {
+      "check": "identity.current.anchor:NOM-000875",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-877",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-877",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-877",
+      "equal": true
+    },
+    {
+      "check": "identity.component.item:NOM-000877",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file:NOM-000877",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file.lock:NOM-000877",
+      "equal": true
+    },
+    {
+      "check": "identity.current.anchor:NOM-000877",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-880",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-880",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-880",
+      "equal": true
+    },
+    {
+      "check": "identity.component.item:NOM-000880",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file:NOM-000880",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file.lock:NOM-000880",
+      "equal": true
+    },
+    {
+      "check": "identity.current.anchor:NOM-000880",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-881",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-881",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-881",
+      "equal": true
+    },
+    {
+      "check": "identity.component.item:NOM-000881",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file:NOM-000881",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file.lock:NOM-000881",
+      "equal": true
+    },
+    {
+      "check": "identity.current.anchor:NOM-000881",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-878",
+      "equal": true
+    },
+    {
+      "check": "identity.component.item:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file.lock:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "identity.current.anchor:NOM-000878",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "878.proposed.anchor",
+      "equal": true
+    },
+    {
+      "check": "878.duplicated.form.metadata",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-ITEM-C-1729-HISTORY",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-ITEM-C-1729-HISTORY",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-ITEM-C-1729-HISTORY",
+      "equal": true
+    },
+    {
+      "check": "identity.component.item:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "identity.component.file.lock:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "identity.current.anchor:NOM-001729",
+      "equal": true
+    },
+    {
+      "check": "chain.path:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:counter_review",
+      "equal": true
+    },
+    {
+      "check": "chain.path:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.hash:adjudication",
+      "equal": true
+    },
+    {
+      "check": "chain.identity:adjudication",
+      "equal": true
+    },
+    {
+      "check": "retired.current.row:NOM-001189",
+      "equal": true
+    },
+    {
+      "check": "retired.field:NOM-001189.research_status",
+      "equal": true
+    },
+    {
+      "check": "retired.field:NOM-001189.first_source_unit",
+      "equal": true
+    },
+    {
+      "check": "retired.field:NOM-001189.context_anchor",
+      "equal": true
+    },
+    {
+      "check": "retired.field:NOM-001189.canonical_owner_id",
+      "equal": true
+    },
+    {
+      "check": "retired.target:NOM-001189",
+      "equal": true
+    },
+    {
+      "check": "retired.notes.lock:NOM-001189",
+      "equal": true
+    },
+    {
+      "check": "retirement.record:NOM-001189",
+      "equal": true
+    },
+    {
+      "check": "retirement.record.item:NOM-001189",
+      "equal": true
+    },
+    {
+      "check": "retirement.record.target:NOM-001189",
+      "equal": true
+    },
+    {
+      "check": "retirement.producer.identity:NOM-001189",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.record:NOM-001189",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.path:NOM-001189producer",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.id:NOM-001189producer",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.path:NOM-001189counter",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.id:NOM-001189counter",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.hash:NOM-001189counter",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.cited.line:NOM-001189counter",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.path:NOM-001189adjudicator",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.id:NOM-001189adjudicator",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.hash:NOM-001189adjudicator",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.cited.line:NOM-001189adjudicator",
+      "equal": true
+    },
+    {
+      "check": "retired.current.row:NOM-001199",
+      "equal": true
+    },
+    {
+      "check": "retired.field:NOM-001199.research_status",
+      "equal": true
+    },
+    {
+      "check": "retired.field:NOM-001199.first_source_unit",
+      "equal": true
+    },
+    {
+      "check": "retired.field:NOM-001199.context_anchor",
+      "equal": true
+    },
+    {
+      "check": "retired.field:NOM-001199.canonical_owner_id",
+      "equal": true
+    },
+    {
+      "check": "retired.target:NOM-001199",
+      "equal": true
+    },
+    {
+      "check": "retired.notes.lock:NOM-001199",
+      "equal": true
+    },
+    {
+      "check": "retirement.record:NOM-001199",
+      "equal": true
+    },
+    {
+      "check": "retirement.record.item:NOM-001199",
+      "equal": true
+    },
+    {
+      "check": "retirement.record.target:NOM-001199",
+      "equal": true
+    },
+    {
+      "check": "retirement.producer.identity:NOM-001199",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.record:NOM-001199",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.path:NOM-001199producer",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.id:NOM-001199producer",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.path:NOM-001199counter",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.id:NOM-001199counter",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.hash:NOM-001199counter",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.cited.line:NOM-001199counter",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.path:NOM-001199adjudicator",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.id:NOM-001199adjudicator",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.hash:NOM-001199adjudicator",
+      "equal": true
+    },
+    {
+      "check": "retirement.chain.cited.line:NOM-001199adjudicator",
+      "equal": true
+    },
+    {
+      "check": "component.key:DR5-RETIRE-1729-TO-878",
+      "equal": true
+    },
+    {
+      "check": "component.lock:DR5-RETIRE-1729-TO-878",
+      "equal": true
+    },
+    {
+      "check": "attachment.component.lock:DR5-RETIRE-1729-TO-878",
+      "equal": true
+    },
+    {
+      "check": "1729.exit.record",
+      "equal": true
+    },
+    {
+      "check": "1729.history.raw",
+      "equal": true
+    },
+    {
+      "check": "1729.history.record:n1_ledger",
+      "equal": true
+    },
+    {
+      "check": "1729.history.original.literal:n1_ledger",
+      "equal": true
+    },
+    {
+      "check": "1729.history.record:package_record",
+      "equal": true
+    },
+    {
+      "check": "1729.history.original.literal:package_record",
+      "equal": true
+    },
+    {
+      "check": "file:build/zh-critical.txt",
+      "equal": true
+    },
+    {
+      "check": "file:build/manifests/paragraphs.jsonl",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000101-P0028",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000101-P0028",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000101-P0028",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000101-P0028",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000518-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000518-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000518-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000518-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000518-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000518-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000518-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000518-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000524-P0006",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000524-P0006",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000524-P0006",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000524-P0006",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000524-P0007",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000524-P0007",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000524-P0007",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000524-P0007",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000524-P0009",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000524-P0009",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000524-P0009",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000524-P0009",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000524-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000524-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000524-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000524-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000973-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000973-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000973-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000973-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000973-P0051",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000973-P0051",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000973-P0051",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000973-P0051",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000974-P0036",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000974-P0036",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000974-P0036",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000974-P0036",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000974-P0037",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000974-P0037",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000974-P0037",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000974-P0037",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000974-P0038",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000974-P0038",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000974-P0038",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000974-P0038",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000975-P0027",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000975-P0027",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000975-P0027",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000975-P0027",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000975-P0029",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000975-P0029",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000975-P0029",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000975-P0029",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000975-P0030",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000975-P0030",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000975-P0030",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000975-P0030",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000975-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000975-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000975-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000975-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000975-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000975-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000975-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000975-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000977-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000977-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000977-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000977-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000979-P0047",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000979-P0047",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000979-P0047",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000979-P0047",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000979-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000979-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000979-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000979-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000979-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000979-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000979-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000979-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000979-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000979-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000979-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000979-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000979-P0051",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000979-P0051",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000979-P0051",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000979-P0051",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000980-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000980-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000980-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000980-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000980-P0007",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000980-P0007",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000980-P0007",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000980-P0007",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000981-P0052",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000981-P0052",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000981-P0052",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000981-P0052",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000981-P0059",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000981-P0059",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000981-P0059",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000981-P0059",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000981-P0063",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000981-P0063",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000981-P0063",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000981-P0063",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000981-P0064",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000981-P0064",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000981-P0064",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000981-P0064",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000981-P0065",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000981-P0065",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000981-P0065",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000981-P0065",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000983-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000983-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000983-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000983-P0035",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000983-P0036",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000983-P0036",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000983-P0036",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000983-P0036",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000983-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000983-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000983-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000983-P0039",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000983-P0041",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000983-P0041",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000983-P0041",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000983-P0041",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000983-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000983-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000983-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000983-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000984-P0062",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000984-P0062",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000984-P0062",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000984-P0062",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000985-P0034",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000985-P0034",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000985-P0034",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000985-P0034",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000986-P0001",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000986-P0001",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000986-P0001",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000986-P0001",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000986-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000986-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000986-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000986-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000986-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000986-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000986-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000986-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000986-P0006",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000986-P0006",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000986-P0006",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000986-P0006",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000986-P0044",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000986-P0044",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000986-P0044",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000986-P0044",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000986-P0046",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000986-P0046",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000986-P0046",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000986-P0046",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000986-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000986-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000986-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000986-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000986-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000986-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000986-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000986-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000986-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000986-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000986-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000986-P0050",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000987-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000987-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000987-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000987-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000987-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000987-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000987-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000987-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000987-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000987-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000987-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000987-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000987-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000987-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000987-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000987-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000988-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000988-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000988-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000988-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000988-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000988-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000988-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000988-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000988-P0026",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000988-P0026",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000988-P0026",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000988-P0026",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000988-P0027",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000988-P0027",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000988-P0027",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000988-P0027",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000988-P0029",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000988-P0029",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000988-P0029",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000988-P0029",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000988-P0031",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000988-P0031",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000988-P0031",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000988-P0031",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000989-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000989-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000989-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000989-P0012",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000989-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000989-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000989-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000989-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000998-P0010",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000998-P0010",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000998-P0010",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000998-P0010",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-000998-P0014",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-000998-P0014",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-000998-P0014",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-000998-P0014",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001042-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001042-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001042-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001042-P0004",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001042-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001042-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001042-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001042-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001081-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001081-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001081-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001081-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001081-P0042",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001081-P0042",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001081-P0042",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001081-P0042",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001081-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001081-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001081-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001081-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001083-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001083-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001083-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001083-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001096-P0020",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001096-P0020",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001096-P0020",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001096-P0020",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001106-P0015",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001106-P0015",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001106-P0015",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001106-P0015",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001106-P0019",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001106-P0019",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001106-P0019",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001106-P0019",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001244-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001244-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001244-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001244-P0048",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001244-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001244-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001244-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001244-P0049",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001245-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001245-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001245-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001245-P0002",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001245-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001245-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001245-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001245-P0005",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001875-P0032",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001875-P0032",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001875-P0032",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001875-P0032",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001875-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001875-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001875-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001875-P0040",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001956-P0024",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001956-P0024",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001956-P0024",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001956-P0024",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001971-P0041",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001971-P0041",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001971-P0041",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001971-P0041",
+      "equal": true
+    },
+    {
+      "check": "source.critical_sha256:SU-001971-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.source_line:SU-001971-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.hash.recomputed:SU-001971-P0043",
+      "equal": true
+    },
+    {
+      "check": "source.excerpt:SU-001971-P0043",
+      "equal": true
+    },
+    {
+      "check": "dawn.paragraph.count",
+      "equal": true
+    },
+    {
+      "check": "P.paragraph.summary",
+      "equal": true
+    },
+    {
+      "check": "heading.text:SU-000973#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.unit.hash:SU-000973#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.proposed.lock:SU-000973#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.proposed.patch:SU-000973#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.proposed.match:SU-000973#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.identity.lock:SU-000973#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.text:SU-000986#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.unit.hash:SU-000986#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.proposed.lock:SU-000986#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.proposed.patch:SU-000986#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.proposed.match:SU-000986#heading",
+      "equal": true
+    },
+    {
+      "check": "heading.identity.lock:SU-000986#heading",
+      "equal": true
+    },
+    {
+      "check": "retirement.current.hash:SU-001450-P0039",
+      "equal": true
+    },
+    {
+      "check": "retirement.no.patch:SU-001450-P0039",
+      "equal": true
+    },
+    {
+      "check": "retirement.proposed.patch:SU-001450-P0039",
+      "equal": true
+    },
+    {
+      "check": "retirement.identity.hash:SU-001450-P0039",
+      "equal": true
+    },
+    {
+      "check": "retirement.current.hash:SU-001450-P0040",
+      "equal": true
+    },
+    {
+      "check": "retirement.no.patch:SU-001450-P0040",
+      "equal": true
+    },
+    {
+      "check": "retirement.proposed.patch:SU-001450-P0040",
+      "equal": true
+    },
+    {
+      "check": "retirement.identity.hash:SU-001450-P0040",
+      "equal": true
+    },
+    {
+      "check": "retirement.current.hash:SU-001702#heading",
+      "equal": true
+    },
+    {
+      "check": "retirement.no.patch:SU-001702#heading",
+      "equal": true
+    },
+    {
+      "check": "retirement.proposed.patch:SU-001702#heading",
+      "equal": true
+    },
+    {
+      "check": "retirement.identity.hash:SU-001702#heading",
+      "equal": true
+    },
+    {
+      "check": "retirement.current.hash:SU-001702-P0037",
+      "equal": true
+    },
+    {
+      "check": "retirement.no.patch:SU-001702-P0037",
+      "equal": true
+    },
+    {
+      "check": "retirement.proposed.patch:SU-001702-P0037",
+      "equal": true
+    },
+    {
+      "check": "retirement.identity.hash:SU-001702-P0037",
+      "equal": true
+    },
+    {
+      "check": "retirement.current.hash:SU-001702-P0038",
+      "equal": true
+    },
+    {
+      "check": "retirement.no.patch:SU-001702-P0038",
+      "equal": true
+    },
+    {
+      "check": "retirement.proposed.patch:SU-001702-P0038",
+      "equal": true
+    },
+    {
+      "check": "retirement.identity.hash:SU-001702-P0038",
+      "equal": true
+    },
+    {
+      "check": "retirement.current.hash:SU-001702-P0039",
+      "equal": true
+    },
+    {
+      "check": "retirement.no.patch:SU-001702-P0039",
+      "equal": true
+    },
+    {
+      "check": "retirement.proposed.patch:SU-001702-P0039",
+      "equal": true
+    },
+    {
+      "check": "retirement.identity.hash:SU-001702-P0039",
+      "equal": true
+    },
+    {
+      "check": "retirement.current.hash:SU-001487-P0055",
+      "equal": true
+    },
+    {
+      "check": "retirement.no.patch:SU-001487-P0055",
+      "equal": true
+    },
+    {
+      "check": "retirement.proposed.patch:SU-001487-P0055",
+      "equal": true
+    },
+    {
+      "check": "retirement.identity.hash:SU-001487-P0055",
+      "equal": true
+    },
+    {
+      "check": "retirement.current.hash:SU-001711-P0005",
+      "equal": true
+    },
+    {
+      "check": "retirement.no.patch:SU-001711-P0005",
+      "equal": true
+    },
+    {
+      "check": "retirement.proposed.patch:SU-001711-P0005",
+      "equal": true
+    },
+    {
+      "check": "retirement.identity.hash:SU-001711-P0005",
+      "equal": true
+    },
+    {
+      "check": "form.current.surface:FORM-000546",
+      "equal": true
+    },
+    {
+      "check": "form.current.surface:FORM-000547",
+      "equal": true
+    },
+    {
+      "check": "form.current.surface:FORM-000548",
+      "equal": true
+    },
+    {
+      "check": "form.current.surface:FORM-000549",
+      "equal": true
+    },
+    {
+      "check": "form.current.surface:FORM-000550",
+      "equal": true
+    },
+    {
+      "check": "identity.critical.hash",
+      "equal": true
+    },
+    {
+      "check": "identity.paragraph.manifest.hash",
+      "equal": true
+    },
+    {
+      "check": "pipeline.metadata",
+      "equal": true
+    }
+  ],
+  "authority_limit": "Read-only equalities only; no literary re-adjudication, current PROJECT acceptance, M2 acceptance, or assembly."
+}

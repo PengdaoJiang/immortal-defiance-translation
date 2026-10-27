@@ -1,0 +1,83 @@
+{
+  "schema": "tp3-b005-check-v1",
+  "status": "frozen",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "task_id_source": "当前运行环境 CODEX_THREAD_ID",
+  "frozen_at_utc": "2026-10-02T19:02:10Z",
+  "checker_context": "同一检查者此前已完成 B001/B002/B003 盲抽和生产稿核对；B005盲读在查看B005生产稿前完成并冻结。非全新独立上下文。",
+  "phase_order": ["完整盲读 SU-000129、SU-000144、SU-000160 并冻结", "读取 B005 冻结生产稿和记录", "定向核对候选、盲读遗漏及授权跨批最小依赖"],
+  "source": {
+    "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_metadata_path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "reader_path": "scripts/research/translation-preparation/source_read.py",
+    "reader_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+  },
+  "inputs": [
+    {"path": "docs/research/translation-preparation/tp3-b005-production.md", "sha256": "E86F18A5ACA4DF32FAA17C77A321B1026CBCC627C4A68289A68CACB34B8B01A0"},
+    {"path": "build/translation-preparation/tp3-v3/b005-production.json", "sha256": "C8D112FE85DA807BA9A1D94C36B90E42D9481EF6A97F0588D740B85CE6B7AF3F"},
+    {"path": "docs/research/translation-preparation/tp3-b005-blind.md", "sha256": "6CBBB0D7A966B27F164B6ABED5D5DAD5F990586F54331573A52E6A58F9A44C71"},
+    {"path": "build/translation-preparation/tp3-v3/b005-blind.json", "sha256": "654E3FCD9D059D5F90B870150F925BD32160902093262CE3D256D692A67F8BF9"},
+    {"path": "docs/research/translation-preparation/tp3-b004-check.md", "sha256": "CC7EE0E9D9B00A49F6B1F740CF065CB8E9C413D35516874F21AA429698C56DA1", "read_scope": "只读 C05 段；该摘要及哈希由根任务提供"}
+  ],
+  "blind_stage_reads": [
+    {"source": "SU-000129", "paragraphs": 95, "characters": 6330, "first": "SU-000129-P0001", "last": "SU-000129-P0095", "complete": true, "truncation_recovery": null},
+    {"source": "SU-000144", "paragraphs": 53, "characters": 3128, "first": "SU-000144-P0001", "last": "SU-000144-P0053", "complete": true, "truncation_recovery": null},
+    {"source": "SU-000160", "paragraphs": 92, "characters": 6278, "first": "SU-000160-P0001", "last": "SU-000160-P0092", "complete": true, "truncation_recovery": null}
+  ],
+  "check_stage_complete_source_reads": [
+    {"source": "SU-000128", "paragraphs": 46, "characters": 3163, "first": "SU-000128-P0001", "last": "SU-000128-P0046", "complete": true, "purpose": "授权核 B004-C05 与 B005-C02 的局部合并"},
+    {"source": "SU-000130", "paragraphs": 100, "characters": 6212, "first": "SU-000130-P0001", "last": "SU-000130-P0100", "complete": true},
+    {"source": "SU-000131", "paragraphs": 48, "characters": 3183, "first": "SU-000131-P0001", "last": "SU-000131-P0048", "complete": true},
+    {"source": "SU-000135", "paragraphs": 45, "characters": 3052, "first": "SU-000135-P0001", "last": "SU-000135-P0045", "complete": true},
+    {"source": "SU-000136", "paragraphs": 46, "characters": 3149, "first": "SU-000136-P0001", "last": "SU-000136-P0046", "complete": true},
+    {"source": "SU-000139", "paragraphs": 47, "characters": 3169, "first": "SU-000139-P0001", "last": "SU-000139-P0047", "complete": true},
+    {"source": "SU-000140", "paragraphs": 49, "characters": 3146, "first": "SU-000140-P0001", "last": "SU-000140-P0049", "complete": true},
+    {"source": "SU-000142", "paragraphs": 48, "characters": 3050, "first": "SU-000142-P0001", "last": "SU-000142-P0048", "complete": true},
+    {"source": "SU-000143", "paragraphs": 55, "characters": 3104, "first": "SU-000143-P0001", "last": "SU-000143-P0055", "complete": true},
+    {"source": "SU-000145", "paragraphs": 47, "characters": 3116, "first": "SU-000145-P0001", "last": "SU-000145-P0047", "complete": true},
+    {"source": "SU-000149", "paragraphs": 100, "characters": 6172, "first": "SU-000149-P0001", "last": "SU-000149-P0100", "complete": true}
+  ],
+  "additional_exact_paragraph_reads": [
+    {"paragraph_id": "SU-000870-P0020", "text_sha256": "863A8FBF98771011C5D5C730DC1A3862DA944E676B3B6AA6695A5EBC08DC99E5", "purpose": "核 B003 晚期功法字形及回指"},
+    {"paragraph_id": "SU-000884-P0003", "text_sha256": "B3286C78A769EC161AA4FB6B0061B8B2FCEFE31B4FBD1510085B5770F9E5CEA2", "purpose": "核 B003 晚期功法字形及回指"}
+  ],
+  "complete_queries": [
+    {"query": "诛杀令", "hits": 25, "complete": true},
+    {"query": "追杀令", "hits": 11, "complete": true, "display_note": "初次输出编码异常，重跑后完整显示；两次调用均计入预算"},
+    {"query": "斗龙", "hits": 4, "complete": true}
+  ],
+  "reference_budget": {
+    "budget": 24,
+    "used": 17,
+    "remaining": 7,
+    "used_breakdown": {"additional_complete_source_windows": 11, "full_book_query_invocations_including_encoding_retry": 4, "exact_paragraph_reads": 2},
+    "free_required_blind_source_windows": 3,
+    "non_source_reader_reads": ["B005 生产稿及记录", "本检查者的 B005 盲稿及记录", "B004 检查稿 C05 段"]
+  },
+  "dispositions": [
+    {"candidate_id": "B005-C01", "decision": "保留；仅限本次丹胚至金丹突破，补记 SU-000129-P0001 措辞不齐，原字保留、不扩机制史。"},
+    {"candidate_id": "B005-C02", "decision": "保留并与 B004-C05 合并；局部区分炼丹炉品级要求和战神殿炼器反应炉功能，不建全书器具分类。"},
+    {"candidate_id": "B005-C03", "decision": "保留并限于百日事件；普通追杀令不得全局并名，SU-000145-P0010 的百里照录，异写原因未定。"},
+    {"candidate_id": "B005-C04", "decision": "保留；斗龙大阵名号、人物传闻、李慕婉机制解释及改制玉符来源分层。"}
+  ],
+  "unselected_checks": [
+    {"anchors": ["SU-000129-P0071", "SU-000129-P0074", "SU-000160-P0042", "SU-000160-P0045"], "decision": "建议最小补充兽丹阶类与修士丹境的区分，限于已读段落；不建全书兽类词表。"},
+    {"anchors": ["SU-000144-P0018", "SU-000144-P0019", "SU-000144-P0045", "SU-000144-P0049"], "decision": "不另立候选；按本地条件、说话者归属及不确定语气处理，不追建关系史或效力史。"}
+  ],
+  "cross_batch_note": {
+    "B004_C05": "与 B005-C02 合并的最小提醒已写入检查稿；B004 段落提案者与 B005 初选者身份相同，本次由不同检查任务核对。",
+    "B003_glyph": "SU-000870-P0020、SU-000884-P0003 均作黄泉升窍诀；保留早期所引决字，检索兼查决/诀；不改 B003 冻结稿。"
+  },
+  "limits": [
+    "未独立完整读取 B005 其余 29 源或全批；未读取其他批次的生产稿、B003 核查稿或根任务札记。",
+    "未对熔炉、丹炉、炉鼎建立全书类别关系；反应炉、丹炉的对照限于本次已读炼器／炼丹语境。",
+    "未裁定 SU-000145-P0010 百里是否源文讹字；未生成英文或改动生产/盲读稿。"
+  ],
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b005-check.md",
+    "report_sha256": "8A9FA3CAA8A0C8D11FAF8C75E999F64BEC9F728D45902F4D77EBB3EAB982D263",
+    "record_path": "build/translation-preparation/tp3-v3/b005-check.json",
+    "record_self_sha256": null
+  }
+}

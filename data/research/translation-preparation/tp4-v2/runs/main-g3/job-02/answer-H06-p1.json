@@ -1,0 +1,336 @@
+{
+  "format_version": "tp4-consumer-v2-chinese-memo-1",
+  "case": "H06",
+  "position": "p1",
+  "condition": "B",
+  "status": "frozen_research_candidate",
+  "formal_acceptance": false,
+  "chinese_only": true,
+  "identity": {
+    "task_id": "01a1009a-32d9-71f3-85a0-8875d2240f2a",
+    "source": "当前 job stdout.jsonl 首条 thread.started",
+    "inherited_owner_used": false,
+    "private_reasoning_read": false,
+    "requested_model": "GPT-6.1 Sol",
+    "requested_reasoning_effort": "xhigh",
+    "request_source": "用户分派文字",
+    "served_model": null,
+    "served_reasoning_effort": null,
+    "server_confirmation_available": false
+  },
+  "instructions": [
+    {
+      "path": "./AGENTS.md",
+      "sha256": null,
+      "read_complete": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp4-consumer-instructions-v2.md",
+      "sha256": "3BF8D245ACDD124FF2EF86BD1E27EAF86467D447D9F14A4FA800083F28B76DC8",
+      "hash_match": true,
+      "read_complete": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "hash_match": true,
+      "read_complete": true
+    }
+  ],
+  "independence": {
+    "fresh_context": true,
+    "participated_in_corresponding_material_writing": false,
+    "participated_in_material_checking": false,
+    "participated_in_material_repair": false,
+    "participated_in_material_synthesis": false,
+    "statement": "确认本人未参与本案对应材料的编写、核查、修补、统合；本上下文未接收他人聊天或旧答。"
+  },
+  "inputs": [
+    {
+      "path": "./build/translation-preparation/tp4-v1/source/H06-p1.txt",
+      "sha256": "99C0A869A80049714E94C329939CA2DB45133FBBE4D244B94747C9D70F14CB3D",
+      "hash_match": true,
+      "unit": "SU-001729",
+      "paragraphs": 60,
+      "characters": 3288,
+      "full_display": true
+    }
+  ],
+  "reading_order": [
+    "H05_jointly_frozen_before_H06_packet_read",
+    "H06_hash_then_packet_complete",
+    "H06-M1_and_H06-S1",
+    "H06-M2",
+    "H06-M3_and_H06-S2",
+    "H06-M4_H06-M5_and_H06-S3_H06-S4",
+    "H06-S5",
+    "self_check_and_freeze"
+  ],
+  "original_reading": {
+    "tool_path": "./scripts/research/translation-preparation/source_read.py",
+    "tool_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "runtime": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "calls": [
+      {
+        "event_id": "H06-S1",
+        "mode": "window",
+        "arguments": [
+          1730,
+          1730
+        ],
+        "unit": "SU-001730",
+        "displayed_paragraphs": 55,
+        "characters": 3209,
+        "complete": true
+      },
+      {
+        "event_id": "H06-S2",
+        "mode": "window",
+        "arguments": [
+          1728,
+          1728
+        ],
+        "unit": "SU-001728",
+        "displayed_paragraphs": 63,
+        "characters": 3143,
+        "complete": true
+      },
+      {
+        "event_id": "H06-S3",
+        "mode": "window",
+        "arguments": [
+          1697,
+          1697
+        ],
+        "unit": "SU-001697",
+        "displayed_paragraphs": 69,
+        "characters": 3256,
+        "complete": true
+      },
+      {
+        "event_id": "H06-S4",
+        "mode": "window",
+        "arguments": [
+          1731,
+          1731
+        ],
+        "unit": "SU-001731",
+        "displayed_paragraphs": 64,
+        "characters": 3202,
+        "complete": true
+      },
+      {
+        "event_id": "H06-S5",
+        "mode": "window",
+        "arguments": [
+          1719,
+          1719
+        ],
+        "unit": "SU-001719",
+        "displayed_paragraphs": 57,
+        "characters": 3182,
+        "complete": true
+      }
+    ],
+    "extra_call_count": 5,
+    "extra_call_limit": 16,
+    "extra_full_sources": 5,
+    "extra_full_source_reference": 8,
+    "extra_full_source_characters": 15992,
+    "assigned_characters": 3288,
+    "assigned_paragraphs": 60,
+    "extra_full_source_paragraphs": 308,
+    "displayed_paragraph_occurrences_including_repeats": 368,
+    "unique_paragraphs_including_assigned": 368,
+    "truncations": [],
+    "supplement_reads_required": 0,
+    "zero_exit_code_used_as_literary_verification": false
+  },
+  "materials": {
+    "pool_path": "./docs/research/translation-preparation/tp4-materials-v1.md",
+    "sha256": "EC1435E261B8AA0941C3F0D7F410D564D885E9F7CE6E77931679720DC175785E",
+    "hash_match": true,
+    "hash_verified_before_search": true,
+    "verification_reused": "本 job H05 开始前已核池哈希，全程只读",
+    "calls": [
+      {
+        "event_id": "H06-M1",
+        "mode": "rg -n",
+        "query": "SU-001729|云逸封",
+        "returned_lines": [
+          1641,
+          1643
+        ],
+        "display_complete": true,
+        "result": "SU-001729 无命中；云逸封命中 TP-361 后段旧评公众匿名条，非本处问题",
+        "adopted": false,
+        "reason": "未续读其限定，不用不完整或无关片段作本处结论"
+      },
+      {
+        "event_id": "H06-M2",
+        "mode": "rg -n",
+        "query": "玄罗|隔墙有耳|第三层",
+        "returned_lines": [
+          1565,
+          1567,
+          1569,
+          1571,
+          1595,
+          1617,
+          1627,
+          1631,
+          1875,
+          1885,
+          1895,
+          1911
+        ],
+        "display_complete": true,
+        "result": "玄罗命中 TP-345 收徒意向；隔墙有耳、第三层未见命中；其余条目片段记曝光而未续读"
+      },
+      {
+        "event_id": "H06-M3",
+        "mode": "rg -n",
+        "query": "家大人|蛮修|五行星|钉子",
+        "returned_lines": [
+          1583,
+          1585
+        ],
+        "display_complete": true,
+        "result": "五行星命中 TP-348；家大人、蛮修、钉子未见命中"
+      },
+      {
+        "event_id": "H06-M4",
+        "mode": "bounded_read",
+        "lines": [
+          1569,
+          1572
+        ],
+        "returned_line_count": 4,
+        "entry": "TP-345",
+        "complete_entry_and_qualifications": true,
+        "adopted": "取玄罗大天尊及条件性收徒意向，回核 SU-001697、SU-001728",
+        "not_adopted": "未从族叔推亲叔谱系；未读 SU-002002 后段、不前移已成师徒关系；其余称谓背景不扩写"
+      },
+      {
+        "event_id": "H06-M5",
+        "mode": "bounded_read",
+        "lines": [
+          1583,
+          1586
+        ],
+        "returned_line_count": 4,
+        "entry": "TP-348",
+        "complete_entry_and_qualifications": true,
+        "adopted": "取现位昆虚与外来来源区别、宗名大概释义，回核 SU-001719",
+        "not_adopted": "五彩极境与昆极鞭内容未用于本处；未续读交叉条或把此卡当书外五行典源"
+      }
+    ],
+    "call_count": 5,
+    "call_limit": 6,
+    "displayed_line_occurrences": 23,
+    "full_entries_read": 2,
+    "search_misses": [
+      "SU-001729",
+      "隔墙有耳",
+      "第三层",
+      "家大人",
+      "蛮修",
+      "钉子"
+    ],
+    "query_exposure_entries_not_fully_read": [
+      "TP-361",
+      "TP-344",
+      "TP-358"
+    ],
+    "ordinary_nomenclature_resources_used": [],
+    "pool_traversal": false
+  },
+  "exposure": {
+    "prior_case": "H05 已完成并冻结；其指定两位置、五章整源、红印四段与池检索片段均为已有曝光，未用于补写 H06 未读原文",
+    "other_unassigned_case_packets_read": false,
+    "research_directories_enumerated": false,
+    "design_or_criteria_cases_read": false,
+    "producer_reviewer_synthesis_documents_read": false,
+    "old_answers_or_other_chats_read": false,
+    "english_novel_or_catalog_or_candidates_used": false,
+    "incidental_material": "本案三次检索全部返回片段已实际曝光，只完整续读 TP-345、TP-348；未读材料所指后段或过程稿",
+    "stage_unlock_applied": false
+  },
+  "memo_body": "章题“隔墙有耳”在这里呼应星外旁观：第三层老者的侮辱随声音传出，被玄罗听见。内部可明说反讽在于老者不知自己已辱及在场的道古强者；当地保留末句“若知晓”“会不会”的揶揄设问，不改成他已发现玄罗、已经吓瘫或玄罗已经出手。星外不是实体墙后，也没有秘密传音的证据。\n\n“道古一脉最弱”“蛮荒野人”“杂野之修”都是老者的蔑称和断言，须留在其狂傲声口，不写成旁白确认的族群排名。“你家大人”借长辈贬低小辈，不坐实亲父或师父。玄罗此前说考虑收徒，后说“此子我要定了”，只确认意向转强；此处仍称玄罗大天尊，不补成王林已经拜师。声音“如雷”“仿若法则降临”保其压迫感，不添新的法则机制。\n\n王林的拜见与“地主之谊”在逼出外来修士的行动中有冷峻挑衅意味，表面仍平静，不改成热情款待。第二根“钉子”是相对于天运子的另一处暗藏力量；探明深浅是为制定寻第三魂的计划，不能写成魂已找到或敌人已铲除。\n\n旁白说出云逸封姓名，王林却明言不知。他记得古镜青年，旁白另认出天劫裂缝中的青年；不让王林拥有旁白的全部旧事。“势均力敌”限定于这一击，双方均受侵袭且恢复有先后，不外推全局实力相等。\n\n开头崩溃的是天空显出的五行星影像，实体星仍承载战斗。塔下部碎至第四层，上方三层尚在，不写全塔毁灭；其外来与后添结构保留“似”的判断。五行星现位于昆虚，归一宗释“五行归一”仅有“大概吧”的语气，不擅定宗名学说。",
+  "conclusions": [
+    {
+      "claim": "结尾反讽来自辱称者不知道玄罗在星外听见；末句仍是假设和揶揄设问",
+      "certainty": "当地叙述明示；反讽为有直接支持的局部文学解释",
+      "anchors": [
+        "SU-001729-P0058",
+        "SU-001729-P0059",
+        "SU-001729-P0060"
+      ]
+    },
+    {
+      "claim": "收徒意向转强不等于双方已拜师",
+      "certainty": "已读前文条件与意向明示；本处不补正式关系",
+      "anchors": [
+        "SU-001697-P0057",
+        "SU-001728-P0027"
+      ]
+    },
+    {
+      "claim": "云逸封之名由旁白揭出，王林不知其名",
+      "certainty": "原文明示",
+      "anchors": [
+        "SU-001729-P0030",
+        "SU-001729-P0033",
+        "SU-001729-P0044"
+      ]
+    },
+    {
+      "claim": "王林旨在逼出暗藏力量；钉子拔出不是全歼敌方",
+      "certainty": "前后局部原文明示",
+      "anchors": [
+        "SU-001729-P0021",
+        "SU-001729-P0022",
+        "SU-001731-P0041",
+        "SU-001731-P0042",
+        "SU-001731-P0064"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "question": "第三层辱称老者后续是否直接面对玄罗及具体后果",
+      "disposition": "本次未追读；局部已足以解释反讽，不把假设反问改成完成事件。",
+      "anchors": [
+        "SU-001729-P0060"
+      ]
+    },
+    {
+      "question": "归一宗命名的确定学说及五行星搬运神通",
+      "disposition": "已读原文为大概释义与王林不了解的神通；不强求典源或补机制。",
+      "anchors": [
+        "SU-001719-P0012",
+        "SU-001719-P0025"
+      ]
+    }
+  ],
+  "revisions": {
+    "pre_freeze": "合读指定全文与五个整源后定稿；保留叙述反问、意向和旁白／人物知情差别，无阶段解锁稿。",
+    "post_freeze_allowed": false
+  },
+  "scope_self_check": {
+    "old_construction_resumed": false,
+    "TP5_started": false,
+    "formal_merge_or_data_change": false,
+    "new_helpers_tasks_or_coordination_created": false,
+    "writes_current_job_only": true,
+    "host_files_modified": false,
+    "external_publication": false,
+    "body_anonymous_conditions": true,
+    "local_wording_does_not_add_later_identity": true,
+    "uncertainty_preserved": true
+  },
+  "body_han_character_count": 499,
+  "body_total_character_count": 583,
+  "frozen_at": "2026-10-03T15:20:54.560127+08:00",
+  "memo_md_sha256": "9422BC683EA899779F2915EA9A541D531B63199853F95510FBD072C59340E922"
+}

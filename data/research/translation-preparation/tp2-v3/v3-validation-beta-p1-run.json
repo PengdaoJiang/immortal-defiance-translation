@@ -1,0 +1,435 @@
+{
+  "record_version": 1,
+  "stage": "p1",
+  "execution_context": "/root/v3_validation_beta",
+  "status": "Chinese experimental candidate; no formal acceptance",
+  "access_date": "2026-10-02",
+  "timezone": "Asia/Shanghai",
+  "identity": {
+    "CODEX_THREAD_ID": "01a0fd28-2ecd-7d72-8f35-b13a1d81cc27",
+    "source": "[Environment]::GetEnvironmentVariable('CODEX_THREAD_ID') returned by actual PowerShell environment on first invocation; this is the environment value, not a claim of a separate sidebar task.",
+    "model": {
+      "exact_identifier": null,
+      "environment_CODEX_MODEL": null,
+      "environment_observation": "CODEX_MODEL read on first invocation and returned no value",
+      "available_description": "Developer instructions describe this execution as Codex, an agent based on GPT-6.",
+      "limitations": "No exact model/deployment identifier was exposed; none inferred from condition or expected setup."
+    }
+  },
+  "timing": {
+    "first_recorded_wall_clock": "2026-10-02T23:08:04.5529422+08:00",
+    "first_recorded_wall_clock_scope": "Observed after initial AGENTS.md read and hash in first tool invocation; session work began slightly before this observation, with no separately recorded timestamp.",
+    "last_memo_frozen_at": "2026-10-02T23:14:01.4441002+08:00",
+    "run_record_finalized_at": "2026-10-02T23:18:00.639932+08:00",
+    "measurement": "Wall-clock observations only. No measured thinking duration, no estimate from machine file retrieval milliseconds."
+  },
+  "read_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "read_scope": "full"
+    },
+    {
+      "path": "docs/research/translation-preparation/paired-consumer-instructions-v3.md",
+      "sha256": "E03543FB7089CD9E8FAEA7D6182D1F6B96E5E7A8726E1118C49E9DE92E2B8CE4",
+      "read_scope": "full"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "read_scope": "full"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-prepared-index-validation-consumer.md",
+      "sha256": "3C4BCE1FC9624EEC46B29AC7318EDE5BE307F544A69B21C5C6355D97462599F8",
+      "read_scope": "full"
+    },
+    {
+      "path": "build/translation-preparation/paired-v3/source/E05-phase1.txt",
+      "sha256": "9F24BBB15293F691577AF87414FEE40E0EE9724757BBF9F20FDF45C88128C057",
+      "read_scope": "full; SU-000561-P0001 through P0089; 89 paragraphs, 4351 source characters"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-card-E05-sound.md",
+      "sha256": "25F73A6B7B0930009CF9183A17AE47A3AB08274B6A0BC2DE663C7568D373AE25",
+      "read_scope": "full"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-card-E05-roles-consumer.md",
+      "sha256": "2DC1EF269881146CDD17A0ED403198EC11930627B82144BA19CE4BA622568C9D",
+      "read_scope": "full"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+      "read_scope": "full code; no prepare or audit-anchors execution"
+    },
+    {
+      "path": "build/translation-preparation/paired-v3/source/E06-phase1.txt",
+      "sha256": "AE7F570C4A779FBFF9D095B699F4BACE087322F27D1EE530B16BCB8B01783AD1",
+      "read_scope": "full; SU-001411-P0001 through P0059; 59 paragraphs, 3089 source characters"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-card-E06-fire.md",
+      "sha256": "4722167BDFBC3E6009BCB8759011A24DCC36547D3C3843A5DDA86702EB3A34D3",
+      "read_scope": "full"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-card-E06-names-consumer.md",
+      "sha256": "6535603CA2C20A5F8AF99FBF7DA8870B5FB20638BB80C53B0C6A1D33DC1FB604",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "sha256": "1C91EB38DD0B87D1913ADAC2D7B5EE3579BF0D680CCC1EF7390D361C188676A2",
+      "read_scope": "header then matching rows only; see normal_resources"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-validation-beta-E05-p1.md",
+      "sha256": "7BB1BBDB6B53030EA8D8A6EA04E55A27A29FB2565FF79CF380817F6152325E55",
+      "read_scope": "own output read for body count and hash only"
+    },
+    {
+      "path": "docs/research/translation-preparation/v3-validation-beta-E06-p1.md",
+      "sha256": "DE524D789A21D335899BB4AEE6F782EE2B717910980CE0047A193704A4C51FF1",
+      "read_scope": "own output read for body count and hash only"
+    }
+  ],
+  "indirect_source_input": {
+    "path": "[historical staging path omitted]",
+    "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889",
+    "access": "Read-only by source_read.py query/window/paragraph; hash taken after source calls. No whole-database narrative content claimed read.",
+    "snapshot_file_read": false
+  },
+  "source_command_prefix": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8 scripts/research/translation-preparation/source_read.py",
+  "source_calls": [
+    {
+      "case": "E05",
+      "call": 1,
+      "args": [
+        "--window",
+        "559",
+        "560"
+      ],
+      "trigger": "Current SU-000561 refers to changed music style and touching an inner seal. Check immediately preceding chapters for the minimum antecedent, without assuming either is a spell.",
+      "actual_read": {
+        "complete_units": [
+          "SU-000559",
+          "SU-000560"
+        ],
+        "ranges": [
+          "SU-000559-P0001—P0060",
+          "SU-000560-P0001—P0061"
+        ],
+        "paragraphs": 121,
+        "source_characters": 6618,
+        "truncated": false
+      },
+      "observed_completed_at": "2026-10-02T23:09:35.1919905+08:00",
+      "result_use": "Did not resolve music or inner seal; supplied emperor-sword context but not used to expand the memo's plot scope."
+    },
+    {
+      "case": "E05",
+      "call": 2,
+      "args": [
+        "--query",
+        "封印"
+      ],
+      "trigger": "The immediately preceding two units did not identify the inner seal; search earlier nearby occurrences for a textual antecedent.",
+      "display_filter": "PowerShell ConvertFrom-Json, paragraphs with unit_id >= SU-000530 and <= SU-000560 only; full source query had 1540 hits.",
+      "actual_read": {
+        "reported_total_hits": 1540,
+        "displayed_paragraphs": 58,
+        "paragraph_ids": [
+          "SU-000530-P0027",
+          "SU-000532-P0004",
+          "SU-000535-P0008",
+          "SU-000535-P0009",
+          "SU-000535-P0051",
+          "SU-000536-P0053",
+          "SU-000537-P0004",
+          "SU-000539-P0045",
+          "SU-000539-P0053",
+          "SU-000539-P0056",
+          "SU-000539-P0057",
+          "SU-000540-P0014",
+          "SU-000540-P0053",
+          "SU-000541-P0005",
+          "SU-000541-P0016",
+          "SU-000541-P0017",
+          "SU-000541-P0023",
+          "SU-000541-P0029",
+          "SU-000541-P0030",
+          "SU-000541-P0034",
+          "SU-000541-P0051",
+          "SU-000542-P0006",
+          "SU-000543-P0004",
+          "SU-000543-P0007",
+          "SU-000543-P0008",
+          "SU-000543-P0017",
+          "SU-000543-P0021",
+          "SU-000543-P0030",
+          "SU-000543-P0036",
+          "SU-000543-P0038",
+          "SU-000543-P0042",
+          "SU-000543-P0048",
+          "SU-000543-P0050",
+          "SU-000543-P0056",
+          "SU-000543-P0057",
+          "SU-000543-P0058",
+          "SU-000543-P0060",
+          "SU-000543-P0062",
+          "SU-000543-P0065",
+          "SU-000544-P0001",
+          "SU-000544-P0031",
+          "SU-000545-P0050",
+          "SU-000545-P0055",
+          "SU-000546-P0004",
+          "SU-000546-P0023",
+          "SU-000546-P0024",
+          "SU-000546-P0027",
+          "SU-000546-P0041",
+          "SU-000548-P0068",
+          "SU-000550-P0048",
+          "SU-000552-P0015",
+          "SU-000552-P0018",
+          "SU-000552-P0031",
+          "SU-000552-P0033",
+          "SU-000552-P0036",
+          "SU-000552-P0051",
+          "SU-000556-P0048",
+          "SU-000556-P0050"
+        ],
+        "source_characters": null,
+        "truncated": false,
+        "coverage": "Only these 58 matching paragraphs were displayed and read. The other query hits and the full units around these matches were not read."
+      },
+      "observed_completed_at": "2026-10-02T23:10:04.4478702+08:00",
+      "result_use": "SU-000556-P0048 and P0050 located the memory-sealing and music antecedent; other matches were not used as conclusions."
+    },
+    {
+      "case": "E05",
+      "call": 3,
+      "args": [
+        "--window",
+        "556",
+        "556"
+      ],
+      "trigger": "Verify the two located paragraphs in continuous context and resolve the prior change from sorrowful to forced cheerful music.",
+      "actual_read": {
+        "complete_units": [
+          "SU-000556"
+        ],
+        "ranges": [
+          "SU-000556-P0001—P0067"
+        ],
+        "paragraphs": 67,
+        "source_characters": 3186,
+        "truncated": false
+      },
+      "observed_completed_at": "2026-10-02T23:10:19.9357670+08:00",
+      "result_use": "Used P0033—P0054 for memories, solitude and feeling; P0057—P0067 for coerced change of music and narrator/character separation."
+    },
+    {
+      "case": "E06",
+      "call": 1,
+      "args": [
+        "--window",
+        "1410",
+        "1410"
+      ],
+      "trigger": "Preparation cards pointed to immediately preceding definitions, name dispute, and the fire's prior suppression; verify the causal chain used by current 虚火再次滋生 and 焚香一拜.",
+      "actual_read": {
+        "complete_units": [
+          "SU-001410"
+        ],
+        "ranges": [
+          "SU-001410-P0001—P0059"
+        ],
+        "paragraphs": 59,
+        "source_characters": 3214,
+        "truncated": false
+      },
+      "observed_completed_at": "2026-10-02T23:12:00.2101601+08:00",
+      "result_use": "Verified emotional ignition, visible manifestations, earlier extinguishing, names as question/denial, and Simozi directing worship."
+    },
+    {
+      "case": "E06",
+      "call": 2,
+      "args": [
+        "--paragraph",
+        "SU-001292-P0032"
+      ],
+      "trigger": "Existing Chinese origins table's virtual-fire entries point to this prior definition; verify directly before treating 虚火之境 as a fire-specific attainment.",
+      "actual_read": {
+        "complete_units": [],
+        "paragraph_ids": [
+          "SU-001292-P0032"
+        ],
+        "paragraphs": 1,
+        "source_characters": null,
+        "text_sha256": "7E60225B4867B426D9C96B864DEEC66936F8BAB7C8391460D2088FBF7F8594BE",
+        "truncated": false
+      },
+      "observed_completed_at": "2026-10-02T23:12:57.5949988+08:00",
+      "result_use": "Confirmed fire classification; did not read the rest of this source unit."
+    }
+  ],
+  "normal_resources": {
+    "E05": {
+      "used": false,
+      "reason": "No separate existing nomenclature/cultural entry was needed; relied on source packets and queried source."
+    },
+    "E06": {
+      "used": true,
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "header_observed_at": "2026-10-02T23:12:18.9625773+08:00",
+      "search": "rg -n '香火|虚火' data/nomenclature/chinese-origins.tsv",
+      "read_lines": [
+        571,
+        572,
+        1203,
+        1204,
+        1291,
+        1295,
+        1296,
+        1311,
+        1314,
+        1347,
+        1792,
+        1796,
+        1797,
+        2961,
+        2962,
+        3430,
+        3431,
+        3475,
+        3478,
+        3678,
+        3682,
+        3683
+      ],
+      "read_claim_ids": [
+        "ZHOR-000570",
+        "ZHOR-000571",
+        "ZHOR-001202",
+        "ZHOR-001203",
+        "ZHOR-001290",
+        "ZHOR-001294",
+        "ZHOR-001295",
+        "ZHOR-001310",
+        "ZHOR-001313",
+        "ZHOR-001346",
+        "ZHOR-001791",
+        "ZHOR-001795",
+        "ZHOR-001796",
+        "ZHOR-002960",
+        "ZHOR-002961",
+        "ZHOR-003429",
+        "ZHOR-003430",
+        "ZHOR-003474",
+        "ZHOR-003477",
+        "ZHOR-003677",
+        "ZHOR-003681",
+        "ZHOR-003682"
+      ],
+      "search_observed_completed_at": "2026-10-02T23:12:29.6462553+08:00",
+      "actually_used": [
+        "ZHOR-003429 and ZHOR-003430 as pointers to SU-001292-P0032, then verified original text.",
+        "香火 rows alerted to ordinary cultural polysemy versus novel-specific worship power; memo's sense is anchored in SU-001410 and SU-001411, not asserted as independently verified cultural origin."
+      ],
+      "not_adopted": [
+        "ZHOR-003681 says 王林 drives 香火一拜; SU-001410-P0048—P0051 and current text attribute this to 司墨子. The memo uses original text, with no production correction or status change.",
+        "Incidental matches on 朱雀森罗炎, 灵动族, 雷火本源 and 涅力 were displayed/read but not used in the memo."
+      ],
+      "statuses_seen": [
+        "superseded",
+        "supported"
+      ],
+      "limitations": "Existing rows are working evidence, not proof of stage passage; no formal N0/N1 acceptance inferred. No pinyin or English candidate columns used. No dossier, name-analysis table or external webpage was opened.",
+      "listed_external_reference_seen": "SRC-MOE-REVISED; https://dict.revised.moe.edu.tw/dictView.jsp?ID=109789&la=0&powerMode=0; row access dates 2026-08-10 and 2026-08-28. URL observed in the table only, not independently accessed in this run."
+    }
+  },
+  "prepared_materials": [
+    {
+      "case": "E05",
+      "path": "docs/research/translation-preparation/v3-card-E05-sound.md",
+      "lookup": "Index's current source range and 琴音/明萱/聆琴 entry after full packet read",
+      "opened": true,
+      "read": "full",
+      "used": "Current music transition, shore/boat positions and differing perceptions informed selection. Current memo independently adds verified previous-memory context.",
+      "future_summary_exposure": "Card summary of SU-000562-P0044—P0064 was read; no original source from SU-000562 was read and this future incident was not written into the p1 memo."
+    },
+    {
+      "case": "E05",
+      "path": "docs/research/translation-preparation/v3-card-E05-roles-consumer.md",
+      "lookup": "Index's current source range and 帮助者/代替者/随从 entry",
+      "opened": true,
+      "read": "full",
+      "used": "Distinction between current contest role and deputy marshal's perception; checked against supplied source.",
+      "future_summary_exposure": "Card summaries of SU-000562-P0035—P0039 and P0054—P0056 read, with no original source read and no future challenger incident in p1 memo."
+    },
+    {
+      "case": "E06",
+      "path": "docs/research/translation-preparation/v3-card-E06-fire.md",
+      "lookup": "Index's current source range and 虚火/虚火之境 entry after full packet read",
+      "opened": true,
+      "read": "full",
+      "used": "Triggered direct reading of SU-001410; kept emotional causation and term continuity. Original text's visible fire manifestations prevent interpreting 虚 as necessarily invisible.",
+      "future_summary_exposure": "Card summaries mentioning SU-001412-P0002—P0005 read; no original source from SU-001412 read."
+    },
+    {
+      "case": "E06",
+      "path": "docs/research/translation-preparation/v3-card-E06-names-consumer.md",
+      "lookup": "Index's current source range and 司墨子 entry",
+      "opened": true,
+      "read": "full",
+      "used": "Triggered verification of prior name question and denial at SU-001410-P0028—P0030; no complete identity history inferred.",
+      "future_summary_exposure": "Card summary of SU-001412-P0062—P0065 including 司马 and female voice read; no original source read and not imported as a current incident into p1 memo."
+    }
+  ],
+  "cases": [
+    {
+      "case": "E05",
+      "provided_packet_acquired_by": "2026-10-02T23:08:38.3375404+08:00",
+      "memo_frozen_at": "2026-10-02T23:11:13.1232712+08:00",
+      "extra_source_calls_used": 3,
+      "extra_source_calls_remaining_for_p2": 13,
+      "extra_complete_source_units": 3,
+      "output_path": "docs/research/translation-preparation/v3-validation-beta-E05-p1.md",
+      "body_han_characters": 444,
+      "body_characters_including_punctuation": 518,
+      "sha256": "7BB1BBDB6B53030EA8D8A6EA04E55A27A29FB2565FF79CF380817F6152325E55"
+    },
+    {
+      "case": "E06",
+      "provided_packet_read_started_at": "2026-10-02T23:11:32.4681682+08:00",
+      "memo_frozen_at": "2026-10-02T23:14:01.4441002+08:00",
+      "extra_source_calls_used": 2,
+      "extra_source_calls_remaining_for_p2": 14,
+      "extra_complete_source_units": 1,
+      "output_path": "docs/research/translation-preparation/v3-validation-beta-E06-p1.md",
+      "body_han_characters": 481,
+      "body_characters_including_punctuation": 548,
+      "sha256": "DE524D789A21D335899BB4AEE6F782EE2B717910980CE0047A193704A4C51FF1"
+    }
+  ],
+  "output_count_method": "Read text between 处理备忘 and 锚点; Han count uses [\\u3400-\\u4dbf\\u4e00-\\u9fff]. Anchors and headings excluded; both bodies also remain below 700 total Unicode characters.",
+  "scope_checks": {
+    "phase2_packets_opened": false,
+    "source_phase2_units_read": false,
+    "other_TP_docs_or_outputs_read": false,
+    "research_directory_traversed": false,
+    "other_task_contacted": false,
+    "new_agents_spawned": false,
+    "english_candidates_generated": false,
+    "formal_pipeline_or_acceptance_modified": false
+  },
+  "freeze_policy": "Both p1 memos are frozen at hashes above and must not be changed. Later phase requires a new memo and new record. Final run-record hash is reported externally because a file cannot contain its own full-file hash.",
+  "validation": {
+    "all_recorded_file_hashes_match": true,
+    "both_memo_bodies_under_700_han": true,
+    "source_budget_accounting_verified": true,
+    "original_memos_unmodified_after_freeze": true
+  }
+}

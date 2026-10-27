@@ -1,0 +1,13 @@
+# 已审词义的谱系未定来源资格技术裁定
+
+2026-10-04。A为01a0b8cd-4168-7bb2-a7fd-afa33b150d85。P为01a1053f-bce4-75e0-b741-29e2cc0ba029，C为01a10554-e3ff-7c60-aaad-b5a2fa2c080e；两job宿主均completed，三个真实任务不同。本A全文读取P交接及确切两处补丁、C完整反审与运行身份，复核下列输入输出锁，采用C建议的原补丁及其事实更正。此为技术采用待统一实施，不是文学或M2接受。
+
+P目录build/cli-construction/resume-m2-lineage-qualification-20261004-i/job-01，handoff锁7F3F219274674FE57589AE84E7A78DF8C7BB37E7AFE0AFD6ADECE4277004805A；补丁4CE74F26FF4BB9B1809D19DB3393426C59A91DDCEA77DB06FBB967A98F97D828。C目录build/cli-construction/resume-m2-two-finite-technical-counter-20261004-j/job-01，counter-review锁1F5E94895451C98BAEF1CA04AE2264C5D513153EB863D024634087EF574E9DE7；C的reviewed-candidate.patch与P逐字节相同；完整候选C2C86849067CFED1A9C21BB8BBF0678FB78200FBC1D04185D7C76791FCAAE0E1；integrity-manifest锁92F277D4B6CEE6C6490790FBE92E2BD9DDB4DFB16583979F38196C40AFCC6192。
+
+采用理由是两个明确条件把lineage=uncertain直接等同不合格来源，错误排除了已有真实P/C/A、确切claim/source、锚和当前projection的有限词义。计数处只复用原inherited_claim，资格处仅使用验证器发布的确切继承claim集合；不改词义或宗教分类，不改源tier/authority/language/locator，不放行同item未选兄弟claim，不改旧N1或TP-only规则。
+
+C实际在候选完整验证器运行P的14项和另18项独立测试，均通过；核实完整函数调用、反向条件和PROJECT漏项拒绝，不是以自写布尔条件替代。P与C所列缺链、失锁、错scope、低质／英语／本地／禁用来源、缺定位、重复身份、缺C/A及未完整PROJECT仍拒绝。格式有误时出现中间计数不等于整体有效，必须保最终error阻断。
+
+明确更正P的数量说明：j3缺211而不是报错截取显示的12；其complete=false、发布成员为0，不得声称已由补丁获准通过。C的合成前后对照证实条件混淆；实际root-l现已3765/3765、外层screening完整，可在统一合并后重新核这121条，但本裁定不预报未来结果。当前PROJECT仍须审核实际新包装的语义等价性；本技术C不代替文学判断。
+
+主pipeline31DF与successorFF7A仍冻结供在途任务使用；待相关任务完成后由根合并这一最小补丁、运行相关回归及全池验证。不得将此补丁扩大为其他receipt、历史链或来源标签问题的豁免，亦不新增规则层、白名单或恢复义务。

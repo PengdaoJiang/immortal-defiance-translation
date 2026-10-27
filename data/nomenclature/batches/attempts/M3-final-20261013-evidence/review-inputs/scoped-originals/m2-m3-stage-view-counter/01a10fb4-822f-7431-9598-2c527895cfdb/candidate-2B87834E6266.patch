@@ -1,0 +1,173 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -2952,6 +2952,7 @@
+     translation_qa = audit.get("translation_qa", {})
+     chinese_alignment = audit.get("chinese_alignment", {})
+     nomenclature = audit.get("nomenclature", {})
++    m2_nomenclature = audit.get("m2_nomenclature", nomenclature)
+     coverage = structure["coverage"]
+     lines = [
+         "# 中文底本自动审计报告",
+@@ -3011,10 +3012,10 @@
+           "",
+           "## 名词考据与英译命名设计",
+           "",
+-          f"- 数据契约：{'有效' if nomenclature.get('valid') else '无效'}；"
++          f"- 全阶段名词表数据契约：{'有效' if nomenclature.get('valid') else '无效'}；"
+           f"登记对象 {nomenclature.get('item_count', 0):,}。",
+           f"- N0–N1 中文名词考据："
+-          f"{'完成' if nomenclature.get('chinese_research_complete') else '未完成'}。",
++          f"{'完成' if m2_nomenclature.get('chinese_research_complete') else '未完成'}。",
+           f"- N2–N4 英译命名设计："
+           f"{'完成' if nomenclature.get('english_naming_complete') else '未完成'}。",
+           "",
+@@ -9415,15 +9416,18 @@
+     }
+ 
+ 
+-def nomenclature_markdown(report: dict[str, Any]) -> str:
++def nomenclature_markdown(
++    report: dict[str, Any], *, m2_report: dict[str, Any] | None = None
++) -> str:
++    m2_report = m2_report or report
+     if report.get("acceptance_profile") == M2_EXTERNAL_PROFILE:
+         screening = report["external_screening"]
+         return "\n".join([
+             "# 中文书外依据筛选与挂接阶段报告", "",
+-            f"路径：{M2_EXTERNAL_PROFILE}；数据契约：{'有效' if report['valid'] else '无效'}。",
++            f"路径：{M2_EXTERNAL_PROFILE}；全阶段数据契约：{'有效' if report['valid'] else '无效'}。",
+             f"输入需求处置：{screening['disposed_inputs']:,}/{screening['input_total']:,}；同一条目的锁定版本合并计数并保留全部来源。",
+             f"需书外研究的输入：{screening['external_required_inputs']:,}；所挂 N1 外证已具有效独立链的输入：{screening['external_satisfied_inputs']:,}。",
+-            f"中文结构准备完整：{'是' if report['chinese_research_complete'] else '否'}；正式接受另须 PROJECT 审裁、snapshot 和 gate 锁。",
++            f"中文结构准备完整：{'是' if m2_report['chinese_research_complete'] else '否'}；正式接受另须 PROJECT 审裁、snapshot 和 gate 锁。",
+             "历史 N0 台账保留，本报告不重验；旧2093范围N0复审/恢复义务已退役且未记为完成。",
+             "TP 已完成的书内层及其限制直接继承；无需额外外源不等于穷尽考源。", "",
+             "既有本书英译和小说平台目录仍在全部依据路径中排除。", "",
+@@ -9432,10 +9436,10 @@
+         [
+             "# 名词研究阶段报告",
+             "",
+-            f"数据契约：{'有效' if report['valid'] else '无效'}。",
++            f"全阶段数据契约：{'有效' if report['valid'] else '无效'}。",
+             f"N0 全量盘点冻结：{'是' if report['inventory_frozen'] else '否'}。",
+             f"N0–N1 中文名词考据完成："
+-            f"{'是' if report['chinese_research_complete'] else '否'}。",
++            f"{'是' if m2_report['chinese_research_complete'] else '否'}。",
+             f"N2–N4 英译命名设计完成："
+             f"{'是' if report['english_naming_complete'] else '否'}。",
+             f"已登记对象：{report['item_count']:,}；"
+@@ -12608,17 +12612,18 @@
+         has_work=bool(alignment.get("reviewed_scope_count", 0)),
+     )
+     nomenclature = audit.get("nomenclature", {})
+-    external_route = nomenclature.get("acceptance_profile") == M2_EXTERNAL_PROFILE
++    m2_nomenclature = audit.get("m2_nomenclature", nomenclature)
++    external_route = m2_nomenclature.get("acceptance_profile") == M2_EXTERNAL_PROFILE
+     profile_matches = (definitions["M2"]["machine_profile"] == "zh-nomenclature-external-screening-final-v2") == external_route
+-    coverage = nomenclature.get("external_screening" if external_route else "inventory_coverage", {})
++    coverage = m2_nomenclature.get("external_screening" if external_route else "inventory_coverage", {})
+     rows["M2"] = _milestone_row(
+         definitions["M2"],
+         machine_checks={
+-            "nomenclature_ledger_valid": bool(nomenclature.get("valid")),
++            "nomenclature_ledger_valid": bool(m2_nomenclature.get("valid")),
+             **({"route_profile_matches": profile_matches} if external_route or definitions["M2"]["machine_profile"] == "zh-nomenclature-external-screening-final-v2" else {}),
+             ("all_input_dispositions_complete" if external_route else "whole_corpus_inventory_complete"): bool(coverage.get("complete")),
+             "chinese_research_complete": bool(
+-                nomenclature.get("chinese_research_complete")
++                m2_nomenclature.get("chinese_research_complete")
+             ),
+             "chinese_stage_snapshot_valid": bool(
+                 audit.get("m2_nomenclature_snapshot", {}).get("valid")
+@@ -13006,7 +13011,7 @@
+             "valid", False
+         ),
+         "chinese_nomenclature_research_complete": audit.get(
+-            "nomenclature", {}
++            "m2_nomenclature", audit.get("nomenclature", {})
+         ).get("chinese_research_complete", False),
+         "chinese_nomenclature_snapshot_valid": audit.get(
+             "m2_nomenclature_snapshot", {}
+@@ -13109,8 +13114,14 @@
+         audit["critical"]["sha256"],
+     )
+     audit["nomenclature"] = nomenclature_report
++    m2_nomenclature_report = validate_nomenclature(
++        corpus,
++        audit["critical"]["sha256"],
++        _chinese_only=True,
++    )
++    audit["m2_nomenclature"] = m2_nomenclature_report
+     audit["m2_nomenclature_snapshot"] = validate_m2_nomenclature_snapshot(
+-        nomenclature_report,
++        m2_nomenclature_report,
+         audit["critical"]["sha256"],
+     )
+     audit["m3_naming_snapshot"] = validate_m3_naming_snapshot(
+@@ -13156,7 +13167,7 @@
+     )
+     atomic_write_text(
+         build_dir / "manifests" / "nomenclature-seed-obligations.tsv",
+-        nomenclature_seed_template(nomenclature_report),
++        nomenclature_seed_template(m2_nomenclature_report),
+     )
+     atomic_write_text(
+         build_dir / "manifests" / "n0-inventory-template.tsv",
+@@ -13316,7 +13327,7 @@
+     )
+     atomic_write_text(
+         build_dir / "reports" / "nomenclature-qa.md",
+-        nomenclature_markdown(nomenclature_report),
++        nomenclature_markdown(nomenclature_report, m2_report=m2_nomenclature_report),
+     )
+     write_json(build_dir / "reports" / "milestones.json", milestone_report)
+     atomic_write_text(
+@@ -13342,7 +13353,7 @@
+         "chinese_alignment_total_scopes": chinese_alignment["scope_total"],
+         "nomenclature_valid": nomenclature_report["valid"],
+         "nomenclature_items": nomenclature_report["item_count"],
+-        "chinese_nomenclature_complete": nomenclature_report[
++        "chinese_nomenclature_complete": m2_nomenclature_report[
+             "chinese_research_complete"
+         ],
+         "english_naming_complete": nomenclature_report["english_naming_complete"],
+@@ -17071,7 +17082,7 @@
+         _current_corpus_for_assembly()
+     )
+     current_report = validate_nomenclature(
+-        corpus, critical_sha256, receipt_path=registry_path
++        corpus, critical_sha256, receipt_path=registry_path, _chinese_only=True
+     )
+     current_snapshot = validate_m2_nomenclature_snapshot(
+         current_report, critical_sha256, receipt_path=registry_path
+@@ -18539,6 +18550,18 @@
+             args.accidental_prewrite_recovery_manifest
+         ),
+     )
++    if report.get("acceptance_profile") == M2_EXTERNAL_PROFILE:
++        print(
++            (
++                "M2 v2 Chinese-only repair candidate validated without formal writes: "
++                if report["dry_run"]
++                else "M2 v2 Chinese-only repair assembled atomically: "
++            )
++            + f"{report['item_count']} items / "
++            f"snapshot complete={report['snapshot_complete']} / "
++            f"formal acceptance={report['formal_acceptance']}"
++        )
++        return 0
+     print(
+         (
+             "M2 Chinese-only repair candidate validated without formal writes: "
+@@ -18950,9 +18973,10 @@
+ def command_nomenclature_qa(_: argparse.Namespace) -> int:
+     audit, _ = run_build(quiet=True)
+     report = audit["nomenclature"]
++    m2_report = audit.get("m2_nomenclature", report)
+     print(
+         f"Chinese N0-N1: "
+-        f"{'COMPLETE' if report['chinese_research_complete'] else 'INCOMPLETE'}; "
++        f"{'COMPLETE' if m2_report['chinese_research_complete'] else 'INCOMPLETE'}; "
+         f"English N2-N4: "
+         f"{'COMPLETE' if report['english_naming_complete'] else 'INCOMPLETE'}; "
+         f"{report['item_count']} items"

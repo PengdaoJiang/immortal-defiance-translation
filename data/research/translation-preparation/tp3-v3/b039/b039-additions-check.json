@@ -1,0 +1,321 @@
+{
+  "schema": "bounded-addition-check",
+  "candidate_id": "B039-N01",
+  "status": "异人知情补核完成；建议保留为收窄实验候选；最终取舍归现有主任务",
+  "task_id": "01a0ff94-8479-7a23-b152-59886d3c399a",
+  "identity": {
+    "basis": "本job stdout.jsonl首条thread.started",
+    "event": {
+      "type": "thread.started",
+      "thread_id": "01a0ff94-8479-7a23-b152-59886d3c399a"
+    },
+    "proposer_task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+    "different_from_proposer": true,
+    "proposer_basis": "用户派工及哈希绑定受审JSON task_id；未重审上游运行日志",
+    "owner_or_inherited_environment_id_used": false
+  },
+  "model": {
+    "requested": "gpt-6.1-sol",
+    "requested_effort": "xhigh",
+    "basis": "宿主request.json与派工指令",
+    "server_model_verified": false
+  },
+  "started_at_host": "2026-10-03T02:25:18.317063+00:00",
+  "frozen_at_utc": "2026-10-03T02:31:56.423418+00:00",
+  "access_date": "2026-10-03",
+  "context_disclosure": {
+    "kind": "知情有界异人补核，非盲查",
+    "proposal_seen_before_source": true,
+    "preliminary_blind_record_created": false,
+    "only_candidate_displayed": "B039-N01",
+    "excluded": "原九项候选、根统合、其他批答案；不重核全批、不继承上游实读覆盖"
+  },
+  "reviewed_input": {
+    "markdown": {
+      "path": "docs/research/translation-preparation/tp3-b039-check.md",
+      "sha256": "3B874438AF1983A129736F12BDCBBFE8FA0673638160F395117F2C395CE842DD"
+    },
+    "json": {
+      "path": "build/translation-preparation/tp3-v3/b039-check.json",
+      "sha256": "EB0CA1FA1568A3227169B4EA6C96240281D5485E0EB82F1A6F4E7507238A25B8"
+    },
+    "order": [
+      "先校验受审MD（c7f4c5）",
+      "再校验受审JSON（8e9013）",
+      "仅显示N01（5aee50）",
+      "仅显示JSON必要绑定元数据和N01（a5 follow-up: 8c19ba）"
+    ],
+    "unchanged_at_freeze": true
+  },
+  "versions": {
+    "source": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    "scope": {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "instructions": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+      },
+      {
+        "path": "docs/research/translation-preparation/execution-adjustment-20261003.md",
+        "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+      },
+      {
+        "path": "docs/research/translation-preparation/criteria-v3.md",
+        "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+      },
+      {
+        "path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+        "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+      },
+      {
+        "path": "scripts/research/translation-preparation/source_read.py",
+        "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+      }
+    ]
+  },
+  "public_reading": {
+    "tool": "既有source_read.py --window/--query；未用prepare",
+    "python": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "windows": [
+      {
+        "mode": "window",
+        "ordinals": [
+          1232,
+          1232
+        ],
+        "first": "SU-001232-P0001",
+        "last": "SU-001232-P0050",
+        "paragraphs": 50,
+        "characters": 3284,
+        "display": "a32700",
+        "complete_display_read": true
+      },
+      {
+        "mode": "window",
+        "ordinals": [
+          1233,
+          1233
+        ],
+        "first": "SU-001233-P0001",
+        "last": "SU-001233-P0051",
+        "paragraphs": 51,
+        "characters": 3178,
+        "display": "875ece",
+        "complete_display_read": true
+      },
+      {
+        "mode": "window",
+        "ordinals": [
+          1234,
+          1234
+        ],
+        "first": "SU-001234-P0001",
+        "last": "SU-001234-P0051",
+        "paragraphs": 51,
+        "characters": 3139,
+        "display": "60f0f5",
+        "complete_display_read": true
+      }
+    ],
+    "window_totals": {
+      "units": 3,
+      "paragraphs": 152,
+      "characters": 9601
+    },
+    "novel_text_truncation": false,
+    "novel_text_missing_ranges": [],
+    "instruction_truncation_note": "首次并行输出中的执行调整文件中段截断；最新职责/模型/接收三节已另完整显示阅读（a65c9a）；未将截断计为正文实读。",
+    "query": {
+      "phrase": "三块大陆",
+      "hits": 7,
+      "all_hit_text_displayed": true,
+      "display": "3cb72e",
+      "ids": [
+        "SU-001232-P0031",
+        "SU-001232-P0032",
+        "SU-001234-P0015",
+        "SU-001235-P0030",
+        "SU-001262-P0003",
+        "SU-001552-P0054",
+        "SU-001553-P0044"
+      ],
+      "use": "仅检索范围警戒；不等于新增源全文阅读，不据同词推同物或断言全书从未说明内三组成"
+    }
+  },
+  "decision": {
+    "recommendation": "保留",
+    "merge_ready_text": "1232先依所见称内三、外九为“大陆”；近处一块散出蚊兽后，才以“这哪里……这分明……”及“不是……更不是……而是……”改认聚兽。1234余八块散开，叙述才确认外九全部由蚊兽组成，内三不得随之改称。一路“不下数十万”与眼前递增估量须分开；眼前数十万随后明说只是感觉。1234“超过百万”是王林感受，“百万蚊群”是后段叙述概称，均保留原有语气，不写成已精确清点。",
+    "fact_disposition": "原提议核心得到中文证据支持；补充1234-P0017与P0034层次区分、一路所见与眼前估量分开、崩溃修正的局部范围",
+    "take_at": [
+      "SU-001232-P0030—SU-001232-P0041",
+      "SU-001234-P0015—SU-001234-P0017",
+      "SU-001234-P0034"
+    ],
+    "actual_text_choices": [
+      "先按大陆所见，再在最近一块蚊兽散出时保留反问与否定递进的改认；不回改此前所见，不添实体陆地变兽。",
+      "外九全体到1234-P0016才明确；内三不随之改称蚊群，初见守护保留似乎。",
+      "一路不下数十万、近处十万至甚至五十万、眼前模糊感觉不合成固定清点数。",
+      "超过百万的错乱保留人物感受；百万蚊群保留后段叙述概称，不统一降格为人物说法，也不强化为精确清点。",
+      "此刻不是崩溃/颤抖只回改眼前聚群；其他风界/大地颤抖崩溃及后段原词保留。"
+    ],
+    "preparation_value": "跨段、跨源揭示与话语层次会约束文字选择；合理用途假设，不因奇观本身或显眼重复制卡。",
+    "benefit_observed": false,
+    "net_benefit_proven": false,
+    "english_translation_performed": false
+  },
+  "key_evidence": [
+    {
+      "paragraph_id": "SU-001232-P0030",
+      "quote": "默默的计算出一路所见蚊兽不下数十万后，他看到了这风界最深处，三块漂浮的大陆！",
+      "use": "一路计算的范围独立于近处聚群",
+      "paragraph_sha256": "40342AAAB7F3F24AFF946AB9E5DD9E972E6B78685E4E12A14BC3AD165CE5BA5E",
+      "snapshot_line": 76495
+    },
+    {
+      "paragraph_id": "SU-001232-P0031",
+      "quote": "这三块大陆外，还漂浮着九块大陆，成环绕的形状，似乎在守护那深处三块大陆一般。",
+      "use": "外九内三与初见守护的似乎",
+      "paragraph_sha256": "3049FAD93C99128842E97B1B9A04E747955A0407EAC1218363E2F28E508C7CE0",
+      "snapshot_line": 76496
+    },
+    {
+      "paragraph_id": "SU-001232-P0032",
+      "quote": "被一股奇异的力量笼罩，使得王林目光落在那里，便立刻被扭曲，看不透彻。",
+      "use": "内三视线边界",
+      "paragraph_sha256": "9224BF5A839DB8043F8E841D8FB321A79F655F0F416573398452764EBC595AFB",
+      "snapshot_line": 76497
+    },
+    {
+      "paragraph_id": "SU-001232-P0037",
+      "quote": "这哪里是什么大陆，这分明就是由十万、二十万、三十万甚至五十万的蚊兽，彼此凝聚在一起，形成了一个无边无际的大陆！",
+      "use": "近处改认与递增估量",
+      "paragraph_sha256": "53152E855009F817DBE1EDA8B9319B01F6C237C708C8985DEFCAEC31FA71FD7D",
+      "snapshot_line": 76502
+    },
+    {
+      "paragraph_id": "SU-001232-P0038",
+      "quote": "此刻大陆也不是崩溃，更不是颤抖，而是其内的蚊兽在动，它们轰然散开，取代了天地间的一切！",
+      "use": "此刻回改观感，不回写或全局禁止崩溃",
+      "paragraph_sha256": "8BECA4A4CAA75D9A559E1186C99007499025B95E165FE0FFAA1E08AED0D8C88C",
+      "snapshot_line": 76503
+    },
+    {
+      "paragraph_id": "SU-001232-P0041",
+      "quote": "它们的数量，王林无法去计算，之前数十万之说，也只是模糊感觉，或许，会更多，或许，没有这些数量。",
+      "use": "眼前数量的双向不确定性",
+      "paragraph_sha256": "B1151FE7BBF5186F27456523E22528B19A186B8704E8F8179B33239CB24CDD41",
+      "snapshot_line": 76506
+    },
+    {
+      "paragraph_id": "SU-001232-P0043",
+      "quote": "露出了风界深处，那三块被守护的大陆",
+      "use": "内三受守护不证明组成",
+      "paragraph_sha256": "CA1323023862675BBB40182AC901720D027AFA3F79D54EE13D2D4C140C7F3BFE",
+      "snapshot_line": 76508
+    },
+    {
+      "paragraph_id": "SU-001232-P0047",
+      "quote": "整个风仙界，发出了剧烈的颤抖与轰鸣，大地竟然有了再次崩溃的迹象",
+      "use": "与聚兽观感修正分开",
+      "paragraph_sha256": "A912D2A00A23577F00B121A2ED3AE88321E9FE0E56EA643C2844F408C848360A",
+      "snapshot_line": 76512
+    },
+    {
+      "paragraph_id": "SU-001233-P0005",
+      "quote": "多的根本就计算不出具体的数量",
+      "use": "必要相邻源延续非精确计数",
+      "paragraph_sha256": "F0C09C15DD43631D5E623480BC4A9BB50F7B6FA756B8C339EBB45A4AAC2CC7FE",
+      "snapshot_line": 76523
+    },
+    {
+      "paragraph_id": "SU-001234-P0015",
+      "quote": "成守护状态的九块大陆中其余八块",
+      "use": "揭示扩到余八块的时点",
+      "paragraph_sha256": "901C2D51B12C47EED18CAF71541C3EB46EB0D47BB0725F3316C0930EEABE4232",
+      "snapshot_line": 76587
+    },
+    {
+      "paragraph_id": "SU-001234-P0015",
+      "quote": "竟然开始了崩溃，一只只蚊兽从其内飞出！",
+      "use": "后文再次崩溃保留",
+      "paragraph_sha256": "901C2D51B12C47EED18CAF71541C3EB46EB0D47BB0725F3316C0930EEABE4232",
+      "snapshot_line": 76587
+    },
+    {
+      "paragraph_id": "SU-001234-P0016",
+      "quote": "这九块大陆，赫然全部都是由蚊兽组成！",
+      "use": "外九全体的叙述确认",
+      "paragraph_sha256": "E9640FFDF9EFE5157945F2E07B3214CF201B87F104B20A5804C4F6EB6570B0A0",
+      "snapshot_line": 76588
+    },
+    {
+      "paragraph_id": "SU-001234-P0017",
+      "quote": "天地间，蚊兽的数量，已然达到了一个极为可怕的数目，王林无法去计算，但凭着感觉，却是有了一种超过百万的错乱。",
+      "use": "人物感受，不与后段叙述层次混同",
+      "paragraph_sha256": "752326270C801D32E7268E2AED443420CE418A1B5C5EA13D98BC59162A1DDD5B",
+      "snapshot_line": 76589
+    },
+    {
+      "paragraph_id": "SU-001234-P0034",
+      "quote": "它这一动，立刻身后百万蚊群，全部轰然而出，随之遮天盖地，密密麻麻之下，一同追了出去！",
+      "use": "叙述直接概称追击群，不添已清点",
+      "paragraph_sha256": "67BF0134ABFF2B9083C7D2096BAF9A58002C620756BEAE8EC6CD714CBBF71606",
+      "snapshot_line": 76606
+    }
+  ],
+  "self_check": {
+    "kind": "本执行者引用与事实对读自检，不冒称异人复审",
+    "verified_anchor_ids": [
+      "SU-001232-P0030",
+      "SU-001232-P0031",
+      "SU-001232-P0032",
+      "SU-001232-P0033",
+      "SU-001232-P0034",
+      "SU-001232-P0035",
+      "SU-001232-P0037",
+      "SU-001232-P0038",
+      "SU-001232-P0041",
+      "SU-001232-P0043",
+      "SU-001232-P0047",
+      "SU-001233-P0005",
+      "SU-001234-P0015",
+      "SU-001234-P0016",
+      "SU-001234-P0017",
+      "SU-001234-P0034"
+    ],
+    "anchor_existence_snapshot_line_text_and_paragraph_hash_match": true,
+    "quoted_substrings_exact": true,
+    "literary_checks": [
+      "最近一块散出后才改认；不将后文外九全体确认提前。",
+      "1234余八块与九块全部的集合范围明确；内三的组成不能由受守护推得。",
+      "人物估量和叙述概称分开，原字错乱/模糊感觉及双向不确定性保留。",
+      "此刻的自我纠正不抹去其他地方同词，也不倒改早先所见。"
+    ],
+    "no_exit_code_as_literary_evidence": true
+  },
+  "nonblocking_count_note": "附属计数限度仅在此备注：本补核记录三完整源152段/9601字符及窄查询七条实际显示；重复命中不增加全文覆盖。上游查询/字数登记未在本次复算，不宣称历史计数已追平；不改变全书分母、本任务身份版本或N01证据范围。",
+  "unresolved": {
+    "literary_fact_blockers_for_narrow_conclusion": [],
+    "source_preserved_limits": [
+      "本次证据未给精确蚊群总数；不得补造。",
+      "内三组成未由本次证据确认；不作全书未知断言，不扩为种群/大陆史待办。"
+    ],
+    "preparation_value": "尚无针对本材料的独立中文消费结果，不能宣称净收益或英译效果。"
+  },
+  "boundaries": "仅新建本job additions-check.md/json，不改宿主或旧锁稿；不派生/联络任务，不改配置/正式源表补丁receipt/gates；不读英译或平台目录；未获正式文学接受，旧施工/TP5/正式合并暂停。",
+  "artifact": {
+    "path": "additions-check.md",
+    "sha256": "2A71546D6BE1B91B9DAC4FAB7CD32E6436C5CBDF9D21D82EC16A42D5820012E7",
+    "frozen": true
+  }
+}

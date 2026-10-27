@@ -1,0 +1,183 @@
+# 当前M2候选：已裁中文身份差分的机械合入
+
+2026-10-04，主任务`01a0b8cd-4168-7bb2-a7fd-afa33b150d85`。本记录是实施说明，不是另一层文学审核或正式接受。目标仅为新候选`build/staging/m2-external-20261004-current-candidate/nomenclature/items.tsv`；原候选、正式items、底本、patch、收据均不变。
+
+合入前3317行、SHA256 `BDEAC5A970C9A28ACB41D654CF7F3AB0DC890E15785A9FA49555C132FBCA22A1`；合入后仍3317行、SHA256 `208246B503C185813D51C3C9E33862502ED774A7EB9F5AF863033F514E1F8288`。forms未改。
+
+## 沿用裁稿
+
+- `data/nomenclature/discovery/r1-20261004-material-kind.adjudication.md`，锁`B9E51C03449C0CC33BAD1C719B9D9E5609DE4EF2F646D1A6BCB393995B76151A`：33项类别、准确旧owner处置及完整C限制。
+- `data/nomenclature/discovery/r1-20261004-other-kind-form.adjudication.md`，锁`322230770A71B299316AFE9CECF04AADB2AB89378BDF92C3D9FC53732D612FE4`：50项类别、完整词形、993首锚及完整C限制。
+- `data/nomenclature/discovery/r1-20261004-yewuyou-identity.adjudication.md`，锁`FCEA2B995BC50A5BA0854E30DDE3D8EE8589C1FD42DB718D516BC6A729FD1E41`：813归514，当前resolved／issue及退休说明，514正式本地义继承。
+
+83项的机械差异见既有`build/cli-construction/root-m2-adjudicated-identity-20261004-c/identity-differences.json`，锁`65164C60648952B1777448BB00CC04DA25E71701E4C802E46A82317C5338F952`。正式参照items为C1清理后版本，锁`42689A5C62F8DA2498D024A8DE982BEDF8752585A2F8E8D0EA53B682834A918E`；该清理只动不相干notes，不改本批中文身份。
+
+## 实际实施
+
+以83项正式kind、owner、zh_form、首源单元、首锚、source_status、issue为参照，再施加两份A所裁差异；其余非notes字段不变。不能只执行“相对正式表发生变化”的键：原候选把568、1129、303、890、1362改错，故五项按A恢复正式类别／owner；1331由候选institution改采A的place。890恢复题名锚`SU-001002#heading`；993采用1289P21，700／844采用完整词形。267仍为未决源字，未借类别确定谭布。
+
+83行当前notes直接承接各自所锁C逐项完整“中文理由及限制”栏及P/C/A定位，不保候选已被否决的详尽释义为当前文字。263取材料A第二节的祭献来源区分，替代C栏中“按下文替换”的指令；1263加A的短形首锚／更早长称区分。完整C与A的优先关系始终有效，不以notes缩写解除任何声源、条件或披露限制。旧候选原字节仍在原路径，不回写历史来制造无差分稿。
+
+813仅改zh_form为叶无忧、research_status为deprecated、source_status为resolved、绑定既有ISSUE、清空旧owner，并在候选原notes后逐字追加C所给完整退休说明；仍留899P39历史定位。514只将候选扩展传记替换为裁稿要求的正式notes，保其他字段。合计85行发生变化，无增删ID。
+
+当前新候选仍只有items与forms初步两表；813相关claims／dossiers的历史状态将在这些表实际进入候选时按同一A处置，不能将本次items实施冒称其已完成。外源完整挂接、PROJECT独立接受及标准受控装配仍待完成。本记录不晋升M2，不启动M3或翻译。
+
+## 后续同日：仅追加实际新增21项
+
+继承现成三社会及十八项投影的items行，追加NOM-003338—003358，未分配新编号、未增加forms。新表3338行、3338个唯一ID，SHA256 `BF0942E4B7C7D2ACEC4215A6F96B0D8F0615310C2527A2FA10C9FC68AE27B7FF`。原3317行逐字段不变。来源为`build/cli-construction/root-m2-three-social-projection-20261004-b/items.tsv`与`root-m2-eighteen-known-projection-20261004-b/items.tsv`，其既有tracked投影脚本和锁定P/C/A仍为再现依据。
+
+追加时只移除三行notes中的“完整N1待独立审查／新N1待审”历史未来时，以及十八行相同的登记提案警告尾句；实际中文解释、声源、条件、A差分及字段值均保留。已完成的文学P/C/A不再被这些尾句变成重复研究义务；当前字段投影仍待真正PROJECT核对，research_status仍为zh-researching，不据本次录入批准kind、风险参数或来源登记。
+
+数量纠正：3317是旧候选的实际行数，不是最大编号；NOM-003318—003337二十项原本就在其中。主任务曾误派41项追加辅助`01a1045d-135d-7c43-a85d-89f28368e8b3`，发现编号与行数混淆后于该任务运行193秒时停止，未交成稿、无正式写入，真实failed执行记录保留在`resume-m2-current-additions-20261004-d`。未自动重试或重研这二十项；它们保持已有行，3336等后出裁差仍按实际对应链叠加。
+
+全池索引核对：十四份现有文化映射合计2016个不同输入，加既有负向1485、TP无需另查224、残余19，恰覆盖固定3317条目＋427 TP＝3744输入，无重号、遗漏或越界。这只是索引集合校验，不表示全部为正向外证、负向全部独立查过或PROJECT已接受。新增21项后实际候选输入应为3765；六接口后出C/A须覆盖原映射的待补标志，不能重复登记输入。
+
+## 同日：历史载体与首批实际挂接
+
+新候选已承接旧candidate的973姓名、7198中文claims及dossiers，正式N0/英语两表/2283receipt按原字节保存。旧状态不因此变成本次接受。按上述813 A，ZHOR7079由supported改superseded，DOS7105/7322由accepted改superseded，并分别追加确切裁定的历史/当前接受界限；原正文、定位、来源、日期、ID、receipt与旧文件保持。当前base origins锁 `A351AEB5D7B9C7F6B3AEC1C4986D6C9FE576DDE3B1E1F5ED950FF6B7287A22C1`，dossiers锁 `24F8C439675267F21C81D0469A3DC532AE084E93DBD67902D7EF7B24917AF4C9`。
+
+`scripts/research/translation-preparation/project_current_m2_dispositions.py` 生成1725个真实输入去向（1485有界排除＋224 TP无需另查＋16历史退出），22个身份/类别变化从负向大组拆出；保27实际已查与1458未逐项查之别，不伪造PROJECT pass。完整原TP迁移锁随当前screening保存。
+
+首388payload锁：origins `F443709489F85BB0656B56FBACB61FEEFA811E41F885F9FE952EB2489C9F1DC2`，sources `F4D3120F73E8B05153D10C7A9BF1068296A7065E800CC40B2D57E3E3E281E3A0`，dispositions `9FFD7EF3CD6371B8F393CCA51B54E513AB6616CA921CDD9438EE1CFB45611B20`。现根生成器 `assemble_current_m2_draft.py` 将两部分合到独立新build草稿，2113/3765输入，463组、336条真实继承成员，按当前源和name行重算投影；不是改写原helper包或形式接受。-f首次因receipt路径误用停在生成中，-f2/-f3为后续独立输出，不覆盖失败记录。
+
+## 当前草稿的两项有界载体修正（待当前PROJECT核对）
+
+原90条来源登记与正式74条重合部分逐字段一致。仅恢复当前历史claims实际引用的14个缺项，不把它们重新认证为当前采用来源。九个旧自定义source_kind不属于既有登记枚举，草稿映射为institutional-reference，原tier/authority、完整旧标签、页面性质、日期和限制留在notes及assembly-summary；其中SRC-CPC-12371-XINGHUO-LIAOYUAN保institutional权威，tier由旧不合约的primary-source投影为authoritative-reference，不冒称亲核经典原本。其余八条tier/authority不变。这是未接受的新载体提案，不重写旧90行、非本轮来源认证，也不能替当前外源文学链。
+
+草稿省去FORM545，保FORM214：同NOM1921/茶境；前者379P48只是后出再现，后者359P58为已立首锚。旧事故M2-ACCIDENTAL-PREWRITE-20260828已对同一对象、词形及两定位明确不得重复成行（当时编号215）；本次不声称旧A曾审核未来545编号，当前映射仍纳入PROJECT。base forms和原candidate保持字节，545编号不回收，不增新alias，也不改214证据。
+
+仅装配部分池时，标准screening因其余1652输入未交而整体无效，随后不授予直继承资格，产生旧batch/空receipt的连带诊断；这些不能被误派为旧N1全表恢复。实际源码中是否完整覆盖与继承状态须在全池到齐后复验。当前真实姓名结构缺口已限定派工；未宣称已解决。M2仍未接受，M3未开始。
+
+## 同日11:38：当前C/A差分进入新草稿
+
+原first388 P载荷不再作为当前输入；实际消费其已根裁的C三表及六项notes同步，中391消费完成C补正后的三表。称名结构采用其C修订323行，全部仍为proposed；NAME既有973行在-g2中不动，927/1497 items首锚按专门C/A迁移。四项结构／定位差分927、1413、1497、1498按实际对应输入标示当前PROJECT需核，不把其他未查排除项改为checked。-g2为2504/3765输入，完整差分见对应assembly-summary。各C/A均为真实锁稿，不以字段投影伪造旧作者签名。
+
+最后24由第三任务01a104eb-6cf4-7a71-a5d8-2f984e0b89d7裁定，原稿原字节复制到 `data/governance/incidents/m2-last24-payload-20261004.adjudication.md`，SHA256 `89AE674CCF8981222B73CC6DC14C8BC63479ADE28F9E7C5DFD43E08929A6EC52`。根全文读取A及C全部字段前后表，再次运行C复现verify，三payload与冻结锁相等。该A明确处理root此前生产／反审内容，根只受控实施，不自行再裁文学。
+
+新草稿 `build/cli-construction/root-m2-combined-20261004-h2` 采用最后24的C全载荷：新增56条claim（其中53为已分配真实新增的首次进入origins，不能误当base7198中已有），12条来源、24组。两items notes及NAME852四中文字段逐格断言before后采用；按独立A将NAME852的reviewed／旧RCP-20260828-0908退为proposed／空引用。旧表和C复现仍保原历史，新的有效审核只能由真正覆盖当前字段的PROJECT产生。该八格修改和当前投影重算均列在assembly-summary，不冒称新fragment仍等于原623251…字节。
+
+首次-h尝试在写任何输出前因上述53新claims不在base而中止，修正为核对当前完整C载荷的after值，再在全量附加时进入新表；未覆盖失败稿或调整文学结论。-h2为2528/3765输入、880组、664继承成员，尚缺1237个输入，不是M2验收。formal receipt、source、items以及底本、patch、M1不变；仍等剩余实际载荷和当前PROJECT独立签收。
+
+## 同日11:59：实际消费清退及dawn挂接
+
+当前-h4已并后219独立C/A：2747/3765、1099组、807继承成员。十项items有效解释与NAME831未定性别窄同步已按后219 A实施；NAME831置proposed、清旧收据，不把“她”继续作为当前性别结论。十三项dawn字段和五称形按旧独立A、当前相等反审FC4EDB696F761568D8A91B0F48CE4B73154154B5872459FA3E62211C3CCF0EF8落入草稿；根只实施，不重裁其旧C职责。
+
+当前dispositions已实际去掉逐项复制的整篇历史A尾文，并把208个非身份变化、非TP的无新增外源单项收缩成最小结案记录；已结束的书外关联正文不再作为后续生产上下文。1189／1199／1729三项从旧展开挂接压为historical-exit的ID、目标及独立A锁；原十六项最小退出记录保留。未来1240对应片段到齐也按其既裁同样消费，不另派退出研究。已保有的中文条目／称名和TP书内指导不因此删除，1725混合去向绝不一概清空。
+
+-h3初步去掉391处整篇复制尾文、156个关闭外源上下文，净减1295623字符；-h4先清掉三个退出记录后，余下388处整篇尾文移除、208个关闭外源上下文收缩、三个退出上下文移除，合计净减1331850字符。计数是文本消费删除量，不是新增研究结案或文学接受。原源稿、C/A、基表和旧草稿字节保留；新稿按实际内容重算投影，不冒用原fragment锁。
+
+现行接续入口也已删掉过时派工、旧稿交付和废弃待办的默认展开；清退前原字节仅保存在既有history目录，锁810521512A23A88DD58291D9C65FE9D9CB1571DCACE071601715805B320D0305，不默认下发。真正后续输入只读取当前采用字段、required_claim_ids及适用限制；旧claims/dossiers/候选整表只供机器历史核对，不能经摘要或历史链接重新成为生产材料。没有新增清理表、队列、评分或验收层。
+
+-h4标准screening仍只报缺1018个输入，无新增局部结构错误；整体诊断尚不授完整继承资格，不据连带旧收据错误重开旧N1恢复。明确尚未清退的点是M3稳定定义里的三条旧deliverables显示清单，实际消费者已撤；在有限后继完成前不得据清单恢复材料或默认读取。流水线31DF、底本0C714、patch CCF455、正式收据878894保持同锁，阶段状态未晋升。
+
+## 同日12:28：后280与梦道已裁组件
+
+后280采用独立C的291条claims、69来源、179正向及101无新增输入，根A为m2-late280-payload-20261004.adjudication.md；四条误挂claim不进入新稿，不复用编号。24条有效中文解释同步；NAME810删除从使者称谓推论授权／守护职责的字段，降为proposed并清旧receipt，新解释须经当前PROJECT。-h5实际3027/3765、1379组、986继承成员。当前清退为388处整篇A尾文、309个关闭书外上下文、三个退出条目展开，净减1389458字符；不是删除有用的无需外源条目或新增研究结案。
+
+dream新附件P为01a10500-ddef-7d72-8916-2f5ac4dd2f87，其item-fields.patch锁D00EBC53E6442D52C6900775C133B49EDCDE5A4E2FC7395DFE72BEB08A38B50E，forms.patch锁0F979CCD206EDD871FEAE7E1BE83FAC975673EFA36B89DEA0AEE1DA12A74F6DF，identity-attachments锁79A315138A592F0915D993FB24C9FD1C9486F990B0AE08F754DDD9C700A13DFA。根读取全部三个附件，按原producer精确组件canonical锁、before/after整行锁和当前20段／两完整unit锁执行；所有断言通过。只继承retirements旧独立A 27C506A4658ACF91D1C6DFE1E6277D3A037E185C7B1508FD34A9F3DCEFEB9BBB，不成为该结论第四研究者或自裁。
+
+五item字段区分781悟境／1169后创道术，FORM532/537各owner和notes四格改接1169，短形梦道新增唯一保留号FORM551；ZHOR6719仅status、历史说明两格变化，正文作者来源及旧receipt不动，不追加新local claim ID。781从42项负向共组拆为独立identity项，原其余41项不升级checked；1169已有正向组补相同身份边界。-i为3027/3765、1380组、986继承成员，正式表未安装。
+
+-i标准检查在部分池连带错误外明确新报781的kind=other与旧TERM0446术法owner分类不兼容；附件原本保留owner不代表该挂接已经可接受。此具体差异留给当前独立PROJECT链决定最小处理，不改回已裁悟境、不绕QA、不擅改旧英文／M3关系表。此次未宣称M2通过。第一次-i执行在输出前因工具函数名不存在退出，修为现有JSONL读取方式后同一尚不存在目标首次生成；没有覆盖旧产物。
+
+## 同日12:44：当前PROJECT生产提案中的单一解链
+
+根作为当前合并候选生产者提出，仅把781的canonical_owner_id从TERM-0446清为空，使已裁悟境不再绑定旧术法类别。此提案不是旧retirements A已经审批过该空值，也不是根再裁其原曾反审的文学结论；必须由后续当前PROJECT独立C与第三任务A检查实际新字段后才可接受。781本身、kind=other及全部中文义／锚不变；1169独立后创道术与其称形不变，不改TERM0446或其他旧英文／关系表，不新造英语名或owner。M2已有无英语owner的合法中文条目承载方式，因此解除不相容链接不需要把悟境改回术法或放宽校验。
+
+该提案以生成器显式参数--propose-unlink-dream-owner进入新build草稿，assembly-summary单列unaccepted_dream_owner_proposal，旧-i/-j与最初附件字节保持。最终PROJECT生产说明须突出此待独立处置项，不把技术校验消失冒为文学批准。
+
+## 同日13:15 中329四文化198及文学115挂接
+
+三份独立C输出经根读取并在各自m2-middle329-payload、m2-four198-payload、m2-literary115-payload的20261004.adjudication.md中裁定。中329采用201claims和三source，并把五份称名的宗教构式断言收回未定结构；欧阳子不再排除汉姓可能。六条中文解释和四接口保完整适用限制，当前称名改proposed、清不覆盖新稿的旧receipt，待PROJECT核实际行。四文化198采用C修正的133claims及74sources，但459/640/3191/1309四个原已限保而被包装漏掉的输入暂不接受，已单独有限补正；不将它们冒称已裁撤或自动认可其目前无外源去向。
+
+文学115采用C的33claims、110来源和115个去向（83复用含有限比较、32无需新增），不把83都解释成正向借用谱系。items2484、2227、3285及NAME851有效中文限界同步；宋五德的多义提醒不选择命名动机，既有宋姓结构不凭本次外源C新增认证。NAME851置proposed并清旧receipt。四组词义／来源书目修正、撤挂、日期和载体限制详见锁定C和根A，不将被撤正文带回当前入口。
+
+根草稿-k因文学115锁稿包含quoted multiline cells，被标准TSV写出拒绝；原C稿和-k残留不改。-k2只把这份确切锁稿的70个单元格行隔符换为空格（33claim_text、33evidence_excerpt_or_fact、4source allowed_use），文字和标点保持，逐格before/after摘要列于assembly-summary。属于待当前PROJECT核对的存储投影，不倒称C亲读未来单行稿；没有改变标准管线的TSV约束。-k2初次命令误用不存在的姓名文件名，在任何输出前失败，随后用既有锁中实际corrected.append路径首次生成。
+
+-k2实际3669/3765、2022组、1357继承成员，尚缺TP96。标准报告仍未valid；报错missing列表只展示前12个，不等于仅缺12，完整缺口按assembly-summary的96项。当前清退503处整篇A尾文、558无新增单项旧论证、四退出展开，净减1996408字符。另16处当前选中claim/group的精确旧notes复制同步到已裁中文义：只触被当前required_claim_ids选中的claim，未选历史行不动。上述清退量不是研究产量或M2验收。
+
+两处技术有限提案已经分别交独立C，主pipeline31DF和successorFF7A仍冻结。旧M3三项清单P为删除三行新增约205行及独立协议，根不接受原样扩张，C只应复用现有确切继承机制；来源资格提案只区分已验证继承链的谱系未定与来源不合格，不改变宗教归属、来源资格或三任务独立要求。正式表、底本、patch、receipt及M0/M1接受状态不变。
+
+## 同日13:40 全输入挂接与四限保补正
+
+TP96的C完整替换载荷已由m2-tp96-payload-20261004.adjudication.md采用并进入-l；实际13claims、9NOM、88TP-only组141条背景、100来源。根只读复现六件相等，TP274的019266实际补到浮生若梦、TP422两误挂从NOM移回TP-only；未新建NOM或扩大研究。-l为3765/3765、2118组、1445继承成员，external_screening valid/complete=true；这才消除部分池引起的连带诊断，不再以缺输入推测全部错误会自行消失。
+
+四限保由m2-four-retained-20261004.adjudication.md按独立C918FAA7F…采用，完整198载荷替换原片段，不重复增加输入。只有459／640／3191／1309四组补当前P/C/A证据，其他194组及原133claim与74source保持原采用版本。-m实际3765/3765、2118组、1449继承成员，外层screening仍valid/complete；全报告388错误与-l相同。清退数相应为503整篇A尾文、554无新增单项论证、四退出展开，净减1994781字符；四项恢复正向不再计入无新增清退。
+
+完整报告把真实剩余差异限定为121uncertain资格、91来源行的枚举/组合、106姓名旧receipt与文化C串线、13TP补充claims未接当前成员、0046历史附件被当现行整批重审等。各自有限处理，不重开全书N0/N1或回填伪receipt。另只读正式装配来源预检报SRC-CPC-12371-XINGHUO-LIAOYUAN被旧recall projection拒：正式74行前缀逐字段顺序不变，v2来源选择应沿当前真实已审链，不恢复旧来源生产义务。
+
+谱系未定及三行清单技术修正已分别独立C并根A采用（m2-lineage-qualification、legacy-m3-list的20261004.adjudication.md），各32／38定向检查通过，但两主代码仍冻结，正式清单仍未安装。主任务统一实施前须核确切before和在途任务状态，实施后再跑既有QA；尚未创建最终PROJECT接受链。底本0C714、patch CCF455、定本D758、正式2283receipt的878894锁再次相同。
+
+## 同日14:04 有限修复定向提模交接
+
+“架构和里程碑优化”用户在13:54对定向方案回复“调整”，主任务以只读聊天记录核实；没有改变施工范围或接受状态。OpenAI Docs仅用于核对明确目标模型及调用边界；沿既有临时执行器逐次指定gpt-6-astra/xhigh，不改全机／项目默认、effort上限或八辅助容量。
+
+来源安装Luna P 01a10565-212e-7003-89d7-90dd60116634于13:55自然完成，保留原补丁7F26E89731801B6FDD4FD6700083FAEC937FE2AC65F44C36DB6EF3565CAFEBA6及67检查。Astra C 01a1057e-90fe-7810-bd7c-e6dcace21d0a于13:59实际启动，job为resume-m2-v2-source-installation-counter-20261004-k/job-01；独立核有效TP-only选择、旧route隔离及实际候选追加来源，不自动采用P。
+
+关系衔接Luna P 01a10560-0714-7b90-8869-510895ab6685于14:02自然完成；保存diagnosis.md C9FF260A508FFD589BCE14122886BCB3AC8AE4654EEF1B28E5D9EDCE8F3AA2A3。提前安全交接检查曾检测到稿件仍在追加，故保护性检查拒绝终止命令，没有中断原作业。Astra接续01a10583-3695-79f0-ab78-32f481afadbd于14:04实际启动于resume-m2-fullpool-linkage-astra-20261004-k/job-01，先核原诊断，接着做最小技术返修。P所见106姓名的旧链不完整仍需独立核版本及实际必要中文审查，不能以新文化C替代或恢复58份旧研究。来源登记job-01仍Luna/max收尾，之后Astra C；当前合计三个运行辅助，无双写。
+
+## 同日15:22 有限技术合入与来源收口
+
+此前在途技术任务均完成，根读取各锁定P/C并明确裁定后统一实施。现pipeline锁65A396810D91DA96EEA6533D3044BE4FEBDBF4741CA45C7E0E412A9B2C7D0084，是谱系、v2来源安装、PROJECT衔接及未选历史源四个已裁补丁的精确组合，规范换行文本逐一复现相等，没有新增门禁。successor锁6B88C81286804E0BF92C2FAA82D33EB5C98ACB4EEB7B2C8DA10727D68701BEF6及milestones锁431772D89BB829A2677E6D07E2D11908C0DDEAA4568310F73B30C05B96FA4C72与C候选原字节一致；milestones仅在补丁后恢复被工具改变的三处行尾，先核规范文本完全相等，未作额外语义改动。原P/C/A及旧31DF/FF7A前态未改。
+
+组合验证：当前M2的132项测试通过；门禁投影7项通过；新增7个交叉测试核NOM/TP当前源选择、未选追加拒绝、invalid报告拒绝、未选历史源保留，以及治理receipt不入subject而历史文字/来源/状态仍入subject，全部通过。新增测试首次缺少复用夹具的replace_chain_texts方法，补接后通过，未改生产逻辑。继承姓名两项旧测试原以空receipt为有效，已改用完整合成P/C/A夹具并明确拒绝空/未知receipt；31项继承测试通过。所有合成ID只存在测试临时目录，不是正式编辑工作。
+
+最初全147项有11失败、2错误，其中姓名两项为上述预期变化；其余历史successor类15项内9失败、2错误，经原FF7A模块独立复跑完全复现，composite_authority与restore_registry_bytes的AST前后相等，原因是旧夹具用现正式registry喂旧精确边界。不是此次回归，也未改正式收据或放宽历史过渡。当前132项统计明确排除此历史类，不冒称全套147通过。另将已锁衔接C的31项原测试在内存对实际组合pipeline复跑，旧31DF由逆向四个精确补丁复原：原-m基线388与保存报告一致，组合仅重算106成员后225错误，TEST-*模拟挂接后余106来源字段错误，31项全通过；这是旧-m上的技术控制流，不是-o实际接受。
+
+来源字段A采用90行并给141个实际受影响组挂当前证据；17未选追加沿m2-unselected-source-tail-20261004.adjudication.md退出候选。3053的有限Luna P与独立Astra C经m2-3053-source-carrier-20261004.adjudication.md采用，五字段改为只选012903/030，明确声源、递进及条件；029作为确切第18项退出新候选，原012902历史行及原source/审裁不变，不新造经本研究。
+
+实际-o为3765/3765、2118组、1449继承成员、822来源，外层screening valid/complete；全报告119错误仅13条TP claim待真实PROJECT P、106条姓名待真实PROJECT C。dispositions锁B791664A88B598A794BFDB23CEB6F994F9F97CFEB712F490EB6992876407F7B3，sources锁BC698099FC9AED4E8542CE54A0CABEEE89404852DF096FC16C6345489628EBD7，validation锁286A89EF999C689585DEB9D5F3430FCECDFED9B8D1D464F58A5A766F8DAA3762；全部七张nomenclature TSV与-m原字节相等，origins仍9570CF7E9652D9C1973F883AAE14ED770E906A667CF62545C08712045D7ED135。正式2283receipt、74sources、origins、gate、底本、patch、D758均未改，正式milestones命令再核M0/M1 accepted、M2 in_progress、M3 blocked。
+
+106姓名P01a105a6-dfa1-78e1-a702-b268f04af314已completed，完整可读稿39CC83001CC4D3E6932BFC223DED174C2AA03C1CF3E1B41B4DEA982C50A874B6及七件交稿锁已核。P提16保留90修订、246中文字段、386实读锚，尚未采用；15:19在resume-m2-current-name106-counter-20261004-o/job-01启动独立Astra C01a105c7-f574-79d3-8597-d18bc3818cc6，全部106项审核，不作二轮全书筛查。只此一个辅助在途，无原生。根不预填106旧receipt或把技术投影当姓名审稿。
+
+根草稿工具已补最后装配所需的原N0 ledger逐字节携带及候选最终manifest标志选项，后者只在真实PROJECT P锁subject之前使用，不改正式状态。旧-o不回写，后继新候选才携入N0历史表B93C；只是保留标准事务要求的原历史字节，不复活N0生产义务。尚无最终PROJECT输出/receipt，下一步接姓名C/A和真实P→C→第三A，再走现有m2-repair-assemble。
+
+## 同日16:08 中文称名已裁及最终PROJECT交审
+
+106姓名C01a105c7-f574-79d3-8597-d18bc3818cc6完成，根已读完整C与106逐项理由，末次item-reviews锁375269B6D9780C6E6E4F8F2FDD7F2B9BCAF806AAA6DDD2E0F14AE7D5AB0594C5与先读一致；11件交稿锁全匹配，只读verify通过。根A m2-current-name106-20261004.adjudication.md锁6D31DF7B298DBFA1D0ECBDFE05A7786169971A9DDE057B02691623615028F91A采用103项精确P、三项五栏C纠正及九处当前接口同步。相对原-m仍16行保留、90行246格修订；C实际848栏/421锚，不宣称再访78外源或全负向复核。金叶图纹、朱雀觉醒者王林共指、河族全称未定及声源限制有可读明确裁定。
+
+新-p保全部3765/3765、2118组、1449成员、822源；required PROJECT1511组/输入。相对-o，items只有五notes、origins只有ZHOR012798.notes、name-analysis只有246中文格，forms/dossiers/两英语表无差分；所有姓名状态、receipt和英文列不动。九处精确before断言通过。生成器首试误把name-analysis当有zh_form列，在创建目标前退出；改为经item关联核称形后首次生成-p，不覆写旧稿。final candidate manifest标志先设，N0历史B93C原样携带；正式manifest与N0不动。
+
+-p screening valid/complete；全报告119错误纯为13条真实PROJECT P及106姓名真实PROJECT C尚未挂接，24风险提示保留。dispositions F7D0D2DB4D4141A8189C909598767CDDB975546F1747D20E899E42CA7D9B02CC，validation 5EB9BCD5F7BDB6E8A3CE05C571E202A55D2BD064BCFBA55F232D21A01A4D4B0B，中文projection 56072854BB15CEA239D9CB3F9671E4F62B0CACD1DFDD9838F4A3DD4F44238247，subject 010B970CB10A7000070E92B26055D33D2997AEAF7A390B1A4AA5A866DABC0B00。24提示中781/1169已按身份附件和具体解链提案处理，其余22落在无需追加去向；不把机器风险提示当重新开22项外源研究的文学判断，也不称关闭证明全无来源。
+
+根已完成并冻结data/nomenclature/discovery/m2-external-project-20261004.producer.json（9997E9A82429F59FAB12F58B9B78E06B1353196927ED362A361AFDD0AE816BC4）和.inputs.json（97268C895ED0DC2CA90716B0807306DFF2A2B1477C447B4B874BA6162D7A3B0F）。生产稿明确全部继承范围、实际差分、未读负向界限、781 owner解链和FORM545去重两当前提案，且不得由根自A。16:04按先预览后execute启动独立Astra/xhigh PROJECT C01a105f1-b039-72b0-9eb6-d05cacd23d40于resume-m2-final-project-counter-20261004-p/job-01；只此一个CLI辅助，无原生，不派额外持久任务。
+
+真实P输出存在后，08:05:54Z在独立append输入data/governance/m2-external-project-20261004.receipts.tsv发出RCP-20261004-0001。最小可复现stage_m2_project_receipts.py只核锁、复制到新build并填实际治理列，生成root-m2-project-p-receipted-20261004-q：候选2284receipts、13claim格改变，正式2283仍原锁；独立C/A尚不存在不造placeholder。-p和其raw input locks不再回写，避免未来receipt列造成锁循环。候选全验证在后台执行；完成后仍须真实C、第三A和既有m2-repair-assemble标准事务，尚未M2 accepted，M3未开始。
+
+-q随后标准验证完成：剩107错误为106姓名未知旧C及当前PROJECT尚无accepted A；13claim缺P错误已消失。subject仍精确010B970CB10A7000070E92B26055D33D2997AEAF7A390B1A4AA5A866DABC0B00，没有因真实P receipt填值漂移。16:10再次核底本0C714、patch CCF455、D758、正式receipt878894、sourceE546、origins1C91、N0 B93C、gate34D8及pipeline65A3全同先前锁。这里不把A缺失伪补为通过，正式状态不变。
+
+## 同日16:53 最终独立C交稿并转第三A
+
+PROJECT C01a105f1-b039-72b0-9eb6-d05cacd23d40已completed，运行2434.85秒。其完整JSON锁0AB6AEB6B96485082659B87096B66C033C8654B5B044E7000648CAB73EBEF579，counter-review.md锁48B9669ABFC5F2E9CF8FA070FB04C02B6549AE7B83D49B5CFDEC878A5233CDBF，接口判断6CC49FB19274D602AEB9109C334E7A17B3A8115FE85FDBB5E9D66DDF16526979。根读完整说明及接口判断并复算handoff-locks全部27件相符；不代第三A逐组裁定。C JSON原字节复制到data/nomenclature/discovery/m2-external-project-20261004.counter-review.json，没有改写其意见；里面附属相对路径明确仍以原job为基准。
+
+C逐组1511 required全pass：1457 reuse、34无需追加但须身份审理、20历史退出；另仅实查NOM1921茶境一项。它新实读5段为359P58、379P48、831P33、831P35、1281P20，保原27有限负向查漏及原1458未逐项查的历史边界；没有宣称本次重读所有排除项、822网页、427TP或全书。明确建议接受781旧TERM0446解链和去重复FORM545，但仍要求第三A。无实质返修要求。
+
+标准重现中实际表、dispositions、来源、N0历史及validation与-p逐字节相等；manifest仅输出目录路径不同，assembly-summary的246姓名差分仅列表次序不同，按记录键排序相等，其余字段相同。这是非语义诊断顺序，不另改已冻结生成代码或文学subject。35个只读核验相符，完整C保留119 pre-receipt错误而不造placeholder。
+
+真实C receipt RCP-20261004-0002已加入独立append输入。stage工具生成root-m2-project-pc-receipted-20261004-r：2285真实receipts、13claim及106name共119治理格挂接。标准全检仅余一错误——PROJECT尚无accepted A；subject仍精确010B970CB10A7000070E92B26055D33D2997AEAF7A390B1A4AA5A866DABC0B00，screening complete。正式registry、表、gate仍未改变。
+
+16:48独立第三PROJECT A01a10619-79fc-7dc3-a7e5-6568554afc31在resume-m2-final-project-adjudication-20261004-r/job-01启动，Astra/xhigh；需实读全C当前理由/限界、接口说明与P，原样重复引用可去重读取，不能以装载或计数冒实读。尚无A输出、receipt或阶段接受。另对build/audit/milestone共用默认全阶段nomenclature报告的跨阶段风险发出有限Luna/max诊断m2-m3-stage-view-diagnostic-20261004.txt，候选只写自身job，根pipeline及P/C锁保持。这个技术疑点不是新文学门槛，不阻塞第三A，也不提前启动英文研究；真实中文失败仍必须挡M3。
+
+## 同日17:14 第三裁完成，真实链进入标准预检
+
+第三A01a10619-79fc-7dc3-a7e5-6568554afc31已completed，1512组全部accepted、无实质返修；仅作本subject的文学裁定，未自行宣称阶段接受。根已读完整adjudication.md（D5A935339B10C3415DA189D9B7147F2BBD0D6E0556806B83BF3A82EC66ABE139）、JSON顶层及全部具体争议裁定、verification，并复核其8件最终交稿锁。JSON锁83653F5B7A42149D5D5156589B58C2960CD1A3270854825BFC9F7F0C79D1D1EB，原字节复制至data/nomenclature/discovery/m2-external-project-20261004.adjudication.json。A明确接受781旧owner解链及FORM545去重，不倒署旧A。它的额外原文核读和网页访问均为零，实际责任是完整读取锁P/C并裁定，不冒充第三遍研究。C handoff实际28件（含主JSON）；前述27件是概称口径错误，以清单逐件核对为准，不改任何原锁。
+
+09:12:23Z形成RCP-20261004-0003。首次-s装配副本在正式写入前被receipt验证拒绝：根误将A上下文记为isolated-context，实际A已读完整P/C，应为full-context。失败-s原样保留，含2286行registry候选锁9E8FCF690B11EFA80FC1D0F73F9ED6E9958920794CC6B966C3910B000C7A6501；该次未安装append输入锁ADA1CB5B70AD8D50A0EED930822D95E3FF5AF49F515C741AEEC31468D55CC206。只更正尚未安装候选的这一元数据格，任务身份、工件哈希、文学结论、既有P/C及正式registry均不动。重新生成-t有2286真实receipts及119治理格，receipt验证通过。
+
+现正调用标准novel_pipeline.assemble_m2_repair的dry_run预检，并将完整报告保存在-t。未使用旁路装配：该公开函数即m2-repair-assemble命令的完整事务实现。没有调用其CLI末尾摘要格式化，是因为v2返回值不含旧v1 replacement_scope_count，CLI在事务成功后还会为显示旧字段抛错；根仅打印v2实际字段，未改pipeline或放宽任何验证。预检通过之后才执行同一标准事务的正式写入。17:10核底本、patch、D758、原2283registry、74sources、gate、N0和pipeline均仍原锁。
+
+跨阶段显示诊断P真实ID01a1061c-0d0c-79c2-962b-b125dac2e585仍在自身job；当前仅此一辅助运行。只读计数另确认-p有效命名对象3318（3338条中20历史退出），M3不得沿用旧1970分母；此计数未开始N2–N4。
+
+## 同日17:29 正式M2接受与用户安全暂停
+
+暂停通知前，-t标准dry_run通过，valid／chinese_research_complete／snapshot_complete均true、零错误、24提示，subject仍010B；随后的同一公开assemble_m2_repair正式事务成功，写入后复验通过，formal_acceptance=true。完整报告分别为-t/dry-run.json、formal-assembly.json。正式registry2286行锁85C65096BD40C9983221D26401CF57317CD679F5B7F2B9DA3183F5DE33290C56，M2 snapshot captured锁104BB46B31D62A64D2AAC727DB822A62C08563DDC6D4506C3D2FB6739B9BD29B，gate锁DEB800E2C48A6D43B7C7B6FDABC23526973AA69F865631A2C3724D1A0EF9A92D。随后require_m2_external_acceptance_for_m3实际读取正式状态并成功返回M3_entry_permitted=true、valid=true、complete=true、3318 active，报告在-t/m3-entry-chinese-validation.json。M1、M2因此分别通过；这不是M3完成。
+
+来源822行BC698保持；items79EAC、forms02088、dossiers24F8、manifest6719与-p相同。正式origins950897BCE5CE873C9B4621FD5A6AB0A9310327FCB1329171D4F23D761446E41F、names8C9BC1EE2238ACD57FF86CC2823AC05B630EB0EA3F5DFA1EA419C51C42ADD209包含已披露119治理格。M2底本、patch、D758及N0历史没有改变。三任务真实PROJECT A已正式登记，不重签旧批或倒署旧根结论。
+
+阶段视图诊断P01a1061c-0d0c-79c2-962b-b125dac2e585自然completed，diagnosis锁86F8AFD8238D2E7300461BC005EFF573AF1A10BC9703E1BECC8EA3A3CED6E8EF，候选patch E398A4562734C580BA577D3940BC132EEDD0DE43CF749EF48ACA878D3FBE6B06，候选after E214F603601CCC9F3A00EB50C7FE05EA1B2CAB1655C58D6284CD2AC73FDBAAC6。两项隔离合成测试复现英文错误污染M2的同因问题，并保中文、M1、M2链及snapshot漂移拒绝；候选未实施，实际pipeline仍65A3。P文中A在途是其派工时状态，现以实际已完成链为准，不改P锁稿。
+
+17:26:58启动后继独立技术C01a1063c-ed1d-7532-a4b4-edc21a801443，提示data/cli-construction/m2-m3-stage-view-counter-20261004.txt；要求同时核显示视图及真实M3装配前置、保全英文验证，并可有限处理旧CLI摘要字段。尚未交稿或采用。M3文学方面只核历史元数据、18个现行复姓结构对象清单及两份旧M3说明，没有派定名生产、没有新英文候选或批准。
+
+17:28来源对话01a0b8c1-7ced-7c41-b368-e277ca11bdab转达用户明确“先停一下吧”。根立即停止一切新增推进；核唯一在途C的PID51184、完整job命令行和身份后终止该进程树（连同3704、23152、38140子进程），宿主随后自然记录failed／CLI exit 1、elapsed101.461秒；这是主动暂停，未完成C不能算completed、accepted或返修裁定。其job只有prompt/request/stdout/stderr，原日志保留；P/C/A已冻结工件未改。
+
+17:29已核本项目CLI辅助为0、原生辅助为0，根无活跃goal，装配及入口检查session均已结束；不设自动接续，不向来源任务回投消息。当前入口改为用户暂停，前17:16版原字节已归档history/continuation-20261004-before-m3.md（D8E412A5C39F283995B150166820C52400DAE285027703860A64EC8ECDA9B164）。恢复点是未完成的有限技术C及尚未开展的全3318对象M3命名工作，等待用户明确恢复；暂停后只保存此交接，无研究、审裁或正式合并。

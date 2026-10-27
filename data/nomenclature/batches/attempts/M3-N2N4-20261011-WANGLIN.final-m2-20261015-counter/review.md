@@ -1,0 +1,32 @@
+WANGLIN最终M2绑定：独立双语反审
+
+2026-10-15。建议支持本次准确P的15项最终M2绑定，无必需返修。全部旧有效15项判断、五alias与70副本、完整用法、条件和原责任继承。本轮没有重选名字，也没有把原计量未决变成可用整句；独立意见仅针对当前P确认及准确M2绑定的承接。
+
+本轮C真实task_id：`01a13f80-02bf-79e3-a875-21fc57a013bd`；`context_policy=isolated-context`。身份直接取本job首条`stdout.jsonl`的`thread.started.thread_id`，不是owner、原C、P或A。当前P为`/root/m3_p_places_materials`，二者不同。本文只支持准确当前版本；recommendation采用标准值`accepted`，本C的status为`completed`，不发行正式收据，也不作终裁或M3总接受。
+
+受审P：`build/native-construction/m3-p-places-materials-20261013/final-M2-v32-20261015/wanglin/producer.json`，SHA256 `BD4DB8EC089EFEF1C26CB81CC07ED6906BA64E33DA5D3A04CCE27AF9C845F515`。本人确认全文SHA256 `88FD7919D5EA6D63F6BE217467A0AFD7CFA66490F50F39D66D6C8ADF3C6C5A3C`。当前subject为`3FC536B279DE1EC603BB3E61297C473EDE8327560F64DA6F28DFF5C7F65B21D7`；canonical manifest为`1DFB735F2296CF0BB4E399BA818FEF5CD386BAC5D8B4DEAEF03FF4FD962ABE5A`。P7152/C7153仅按派单预留，正式发行归writer。
+
+当前绑定审查
+
+完整新读本轮P本人确认、actual_producer_confirmation和final_binding_and_inheritance。当前无M2/M3主体项变化，15项与旧实签的未变关系沿已成结果继承。实际manifest文件SHA B9CC0ED0…不同于canonical payload的概念；用既有pipeline纯canonical函数核得当前hash吻合，15项M2 subject与P逐项一致。快照为`4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418`，中文projection为`4A03BAC55B9A15BEF702AAFE49FC6C35BE1CE98300937D24DC2FFAB03E81BC48`；正式M2通过7004/5/6沿派单继承。
+
+旧6052/6053/6054保持原输入与身份；本轮新字节由真实当前P及本C负责，不能用旧签名提前通过。准备层pending及完整历史中的旧status不取代本轮P明确确认，也不取消必要新C/A。当前使用P准确candidate_local_path的build锁稿；本C未见证新正式目标安装，后续仅可原字节归档，不宣称build已经正式安装。
+
+恩公、完整条件与未决
+
+旧A E87B2D76…完整15项判断和优先说明已读，P本轮明确承接。新定点核actual-use-current L26：王林是施恩者，老人受恩并向王林拜谢；Benefactor!保持老人颤声、一次呼告及[3,6)，不与旁白姓名或后续使者混声。两条current-legacy-prose-priority完整BG selector保施受方向和“四音节”后继，旧“三音节”及错误referent只属历史。没有借这个定点核对重裁1479小说全文或其余50条。
+
+五完整条件的责任层次保持：condition1明确是额外AA MEASURES接口，不是王林身体表示；condition2完整51条只按有效BG后继覆盖；condition3保AA例外及后继优先；condition4仍指真实AA representation（6DA88C11…）；condition5保AX/BG完整表示、amended当前层和历史分层。新读了这些载体身份、必要当前字段和路由说明，其余文学全文按旧A及锁稿继承，没有把五载体摘要称作五全文新读。
+
+condition1的1969 overlay及实际current_content_utf8 /overrides/8均保：english=null、full_phrase_english=null、clean_sentence_use=false、known_components.modifier=null、numeral_precision_unresolved=true、partial_english=a hundred-zhang form。未加roughly/nearly/exactly、尺寸轴或补丁。这里支持未决状态的准确传递，整短语精度仍unresolved；本包的支持建议不补齐该空值。四处计量新源绑定仍归原MEASURES接口责任，本C不为包外另作文学裁判。
+
+旧A完整有效顺序继续适用：当前五alias与BX28—38各槽后继优先；恩公按BG两覆盖→AX其余有效增量→AA未覆盖例外→AA表示/choices→原图未覆盖中文义界及声源。旧AA反对Ascendant的历史理由不能复活；当前Ascendant与源有无跃、长短称、认可/册封、公众知名及力量/修为区别均保持。吕的ü、五forms及平儿/663许姓/2003王琳/2065受呼/2071双身等原含混和保源用法全部继承。
+
+五alias的70处是14个handoff里的同ID展示副本，不是新源用例，不能派生直接用法分配。ENT-0001仍Wang Lin，ENT-0014 Lumo独立；58绑定和全部实际长短式条件按原A继承，不由本轮再生产。
+
+逐项继承与交付边界
+
+15个item_review分别绑定当前item_subject并引用完整旧C、旧A对应项、原inherited-records同项及当前P；不是拿15个主名替代完整实际用法。旧C 48B58C9F…、旧A E87B2D76…和完整资产0B4EAE12…保各自身份、全文理由、原N2访问与限制。旧阅读声明不转署为本轮，本C未重读15项全部原始全文，未开展新外访或英语研究。
+
+复用已成35输入/24原包输出、21旧附件同hash、完整链可达性及3491FBE0…独立交付结果。本轮21直接输入锁已知hash零不符，未重扫原图、全树或3355池。真实guard是E5FDA9CE…所记C1历史窗口；canonical输入不含codehash，当前工具安装不等于本C新guard，本C未运行publicguard。有限标准字段/逐项覆盖检查及自身输出锁随稿；根继续正式安装检查。本包可立即交另一真实full-context A，本C不预签或模拟A。
+

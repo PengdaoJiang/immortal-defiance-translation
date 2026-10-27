@@ -1,0 +1,68 @@
+{
+  "tests_run": 8,
+  "failures": [
+    {
+      "test": "test_actual_complete_unchanged_allusions_must_not_reject_retained_history (__main__.SharedDependencyChecks.test_actual_complete_unchanged_allusions_must_not_reject_retained_history)",
+      "traceback": "Traceback (most recent call last):\n  File \".\\build\\native-construction\\m4-final-technical-verification-20261018\\cultural-transfer-correction\\m2-successor-technical-review-v1\\independent_checks.py\", line 173, in test_actual_complete_unchanged_allusions_must_not_reject_retained_history\n    self.check(full_package=True)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \".\\build\\native-construction\\m4-final-technical-verification-20261018\\cultural-transfer-correction\\m2-successor-technical-review-v1\\independent_checks.py\", line 167, in check\n    return p._m3_verify_unchanged_m2_dependencies(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        self.originals, self.item_ids if full_package else {\"NOM-000890\"},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        {\"chinese-origins\": origins or self.origins}, sources or self.sources)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".\\scripts\\novel_pipeline.py\", line 8545, in _m3_verify_unchanged_m2_dependencies\n    raise PipelineError(f\"M3 input inheritance cannot conceal a changed Chinese source: {source_id}\")\nscripts.novel_pipeline.PipelineError: M3 input inheritance cannot conceal a changed Chinese source: SRC-GMW-QINGYUAN-KANSHAN\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \".\\build\\native-construction\\m4-final-technical-verification-20261018\\cultural-transfer-correction\\m2-successor-technical-review-v1\\independent_checks.py\", line 179, in test_actual_complete_unchanged_allusions_must_not_reject_retained_history\n    self.fail(f\"Completely unchanged actual package is rejected: {exc}\")\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Completely unchanged actual package is rejected: M3 input inheritance cannot conceal a changed Chinese source: SRC-GMW-QINGYUAN-KANSHAN\n"
+    },
+    {
+      "test": "test_shared_group_other_member_claim_change_cannot_use_old_input (__main__.SharedDependencyChecks.test_shared_group_other_member_claim_change_cannot_use_old_input)",
+      "traceback": "Traceback (most recent call last):\n  File \".\\build\\native-construction\\m4-final-technical-verification-20261018\\cultural-transfer-correction\\m2-successor-technical-review-v1\\independent_checks.py\", line 200, in test_shared_group_other_member_claim_change_cannot_use_old_input\n    self.fail(\"Shared group is unchanged as JSON, but its other required claim changed without rejection\")\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Shared group is unchanged as JSON, but its other required claim changed without rejection\n"
+    },
+    {
+      "test": "test_shared_group_other_member_new_source_cannot_use_old_input (__main__.SharedDependencyChecks.test_shared_group_other_member_new_source_cannot_use_old_input)",
+      "traceback": "Traceback (most recent call last):\n  File \".\\build\\native-construction\\m4-final-technical-verification-20261018\\cultural-transfer-correction\\m2-successor-technical-review-v1\\independent_checks.py\", line 215, in test_shared_group_other_member_new_source_cannot_use_old_input\n    self.fail(\"An appended source selected by the shared group's other required claim was ignored\")\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: An appended source selected by the shared group's other required claim was ignored\n"
+    }
+  ],
+  "errors": [],
+  "observations": [
+    {
+      "finding": "F1",
+      "actual_package": "ALLUSIONS",
+      "no_mutation": true,
+      "error": "M3 input inheritance cannot conceal a changed Chinese source: SRC-GMW-QINGYUAN-KANSHAN",
+      "historical_claim": "ZHOR-003990",
+      "item": "NOM-002121",
+      "not_current_selected_source": "SRC-EDUCLOUD-DAYIN-CHAOSHI"
+    },
+    {
+      "finding": "F2",
+      "package": "ALLUSIONS local dependency subgraph",
+      "shared_group": "M2-SCREEN-TP96-0042",
+      "member_in_package": "NOM-000890",
+      "other_member": "NOM-002027",
+      "ignored_changed_claim": "ZHOR-019253"
+    },
+    {
+      "finding": "F2",
+      "shared_group": "M2-SCREEN-TP96-0042",
+      "ignored_claim_source_redirection": "ZHOR-019253",
+      "new_source_is_test_only": "SRC-OFFLINE-NEW-SHARED"
+    },
+    {
+      "signed_checker_connected": true,
+      "literary_validators": "stubs; no real P/C/A acceptance claimed"
+    }
+  ],
+  "actual_registry_valid": true,
+  "actual_name_count": 1299,
+  "formal_before": {
+    "data\\governance\\task-receipts.tsv": "BD351A6B65189A4A4894EAEA2FC52B55F189F9096E5D9600A6EEFDD1B1F5699A",
+    "data\\editorial\\m2-chinese-nomenclature-snapshot.json": "4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418",
+    "data\\editorial\\m3-english-naming-snapshot.json": "7B2F5B84A5A0041F13EDBBB6D93DF170180FD63E6FC3E20D3E82333572B24CE8",
+    "data\\editorial\\pilot-approval.json": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+    "data\\editorial\\style-freeze.json": "693B7C92869313488B1B415434BCC38FA9FC7BB6CAFCF6A55BD04DA28DA1BC80",
+    "data\\editorial\\gate.json": "A872656AE9BA65E139566D3146D92ADE39962284809B4A7A8ACC355A3241417A",
+    "scripts\\novel_pipeline.py": "6F9F9631B5DE21E82640CA39B7ED47008205486572547C5E0B889891C59FF2A0"
+  },
+  "formal_after": {
+    "data\\governance\\task-receipts.tsv": "BD351A6B65189A4A4894EAEA2FC52B55F189F9096E5D9600A6EEFDD1B1F5699A",
+    "data\\editorial\\m2-chinese-nomenclature-snapshot.json": "4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418",
+    "data\\editorial\\m3-english-naming-snapshot.json": "7B2F5B84A5A0041F13EDBBB6D93DF170180FD63E6FC3E20D3E82333572B24CE8",
+    "data\\editorial\\pilot-approval.json": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+    "data\\editorial\\style-freeze.json": "693B7C92869313488B1B415434BCC38FA9FC7BB6CAFCF6A55BD04DA28DA1BC80",
+    "data\\editorial\\gate.json": "A872656AE9BA65E139566D3146D92ADE39962284809B4A7A8ACC355A3241417A",
+    "scripts\\novel_pipeline.py": "6F9F9631B5DE21E82640CA39B7ED47008205486572547C5E0B889891C59FF2A0"
+  },
+  "protected_formal_files_unchanged": true
+}

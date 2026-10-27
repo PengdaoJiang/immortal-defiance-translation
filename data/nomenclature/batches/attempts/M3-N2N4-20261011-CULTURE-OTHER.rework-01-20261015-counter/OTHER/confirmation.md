@@ -1,0 +1,18 @@
+# 同一实际 C 的准确终稿确认
+
+2026-10-15，实际C `01a13f12-20cd-7453-8721-355395a4dacf`，来自本job首条thread.started。我确认现存准确标准稿是本人先写的三项后继判断及显式129项建议经现有formatter纯转写的结果；其附加字段只保原完整继承资产、链和已签/未签元信息差别，没有改变本人决定或理由。
+
+| 文件 | SHA-256 |
+|---|---|
+| counter-review.json | BD6B620C2BD1EF9A0CC1F81E23ECCCBEFF1A5659BE91F4BA1BA8B2B18E175BAE |
+| review.md | 8079903021D993ACCA51D0EDFB743BF9B3E5A83BBEC87FB877030654E72DAA34 |
+| item-opinions.md | BA0D3926C3E89C00B1C50EAB4F44DD215A0BD1BD834DFB7C71CCC80654594353 |
+| opinions-authored.tsv | 8E01FD199A7F731C7827333A26D35C4A344F95548ADFCB4249C4D58180D75193 |
+| input-locks.json | 7302F034B2A6D3F4EE024DBD28607387375632791D2DF8D3B84E864A7EB11038 |
+| applicable-qa.json | 8B12C79C51C2C94A3EF4CB75972CA84C33C2A921868E6109D26DB3230A9BDE02 |
+
+准确P SHA `34FDBFBF98B988FE740F8D8F38E1AA2A2D71DFFCD0B61CD189F7E2267F41B43F`、subject `A33B9DF19E88011F336CDC0379F224A59F42F7CD4F5E89E626C45E32FA8016FB`、manifest `B949E5C8BB718432572DBD9DF9B953422FAB09C8DF3ADB12843DD4DE0B72212D`均对应。我实际审1352/1524/1526的改动与必要七条用途，确认1352为空、1526完整禁项Sovereign Soul; Zhuhun及HAU两条analysis/excluded后继；pinyin记录与其他owner未因此禁用。
+
+本人建议129项采用；126未变项完整继承而非本轮全读，304用途字节未变，两个条件及九项Five Elements旧真实A处分保持。原127/2历史、原任务身份及原理由完整承入，新字节不冒旧签名。
+
+formatter产物与本人authored JSON全部原键值相同，标准键/成员/subject、旧链直连哈希和当前附件的有限QA通过。无新guard、外访或正式写入；C6123待主任务登记，A6124仅预留。此确认及本目录output-locks.json冻结准确交付，未来变动不沿本签名。不同真实A仍须独立终裁。

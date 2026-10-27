@@ -1,0 +1,70 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-outside-batch-scopes-drift-1.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence-summary",
+  "frozen_scan": {
+    "frozen_at": "2026-08-30T16:50:33+08:00",
+    "set_definition": "按实际导入 recall_specs.py 后合并 early/middle/late extension 的 runtime BATCH_SCOPES 并集筛选；只读三类权威候选文件，候选 recorded first_anchor 所属 scope 不在 runtime 并集、且原始 candidate key 不在上一批 outside-batch-scopes.jsonl 的25键中，才进入 drift-1。source_scope_id 不参与 scope 筛选。",
+    "authority_patterns": [
+      "m2-n0-post-inventory-new-item-candidates-helper-authoritative-*",
+      "m2-n0-post-candidates-producer-*",
+      "m2-n0-post-candidates-expected-order-authoritative-helper-*"
+    ],
+    "excluded_prior_candidate_key_count": 25,
+    "runtime_batch_count": 101,
+    "runtime_scope_entry_count": 1172,
+    "runtime_source_unit_scope_count": 1163,
+    "runtime_non_source_scope_count": 9,
+    "drift_candidate_count": 3,
+    "drift_first_scope_count": 2,
+    "source_files": [
+      "build/staging/m2-n0-post-candidates-expected-order-authoritative-helper-777-786.jsonl"
+    ],
+    "candidate_keys": [
+      "古妖九灵|SU-000983-P0035|SU-001048",
+      "九灵|SU-000987-P0043|SU-001048",
+      "九灵合一|SU-000987-P0038|SU-001048"
+    ]
+  },
+  "disposition_distribution": {
+    "new-item": 1,
+    "existing-form": 0,
+    "form-of-new-item": 1,
+    "merge-existing": 0,
+    "reject-generic": 1
+  },
+  "target_relations": [
+    {
+      "surface": "九灵",
+      "disposition": "form-of-new-item",
+      "target_item_id": "",
+      "target_candidate_key": "古妖九灵|SU-000983-P0035|SU-001048",
+      "projection_note": "正式producer为古妖九灵分配新NOM ID后，投影层回填target_item_id；当前不得杜撰编号。"
+    }
+  ],
+  "reopen_policy": "new-item与form-of-new-item均标 requires_batch_reopen=true：前者改变N0 canonical item分母，后者须在同一重开批次内把受限表层投影到新owner；reject-generic不触发重开。",
+  "requires_batch_reopen_row_count": 2,
+  "requires_batch_reopen_first_scopes": [
+    "SU-000983",
+    "SU-000987"
+  ],
+  "natural_review_batches_to_reopen": [
+    "M2-N0-V08-10"
+  ],
+  "literary_boundary_note": "九灵合一保留为古妖九灵九分体吞噬、融合、复原的叙事事实，但其正文句法仍是“九灵＋合一”的过程谓述，故拒绝将其强制术语化。",
+  "qa": {
+    "jsonl_rows": 3,
+    "unique_candidate_keys": 3,
+    "first_scope_count": 2,
+    "lf_only": true,
+    "utf8_bom": false,
+    "placeholder_count": 0,
+    "target_item_ids_exist_or_blank_by_contract": true,
+    "target_candidate_key_resolves_within_drift_batch": true,
+    "final_anchors_resolve_in_corpus_and_contain_surface": true,
+    "all_first_scopes_outside_runtime_batch_scopes": true,
+    "original_identity_fields_preserved_except_status_projection": true,
+    "new_nom_ids_created": false
+  },
+  "artifact_sha256": "280372A03341507C2CA78F3A4A9622E86805704507150B7DEDAC2ABD7066161C"
+}

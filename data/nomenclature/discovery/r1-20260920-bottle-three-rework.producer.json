@@ -1,0 +1,827 @@
+{
+  "artifact_id": "r1-20260920-bottle-three-rework.producer",
+  "date": "2026-09-20",
+  "producer_task_id": "/root",
+  "context_policy": "full-context",
+  "status": "proposed-awaiting-independent-review",
+  "subject_sha256": null,
+  "canonicalization": "C = uppercase SHA256 of UTF-8 JSON, ensure_ascii=False, sort_keys=True, separators=(comma,colon), no final newline.",
+  "input_locks": [
+    {
+      "path": "仙逆.txt",
+      "bytes": 20375366,
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "bytes": 20375175,
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "bytes": 80834594,
+      "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "bytes": 1370066,
+      "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE"
+    },
+    {
+      "path": "data/editorial/patches.json",
+      "bytes": 142020,
+      "sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE"
+    },
+    {
+      "path": "data/nomenclature/schema.md",
+      "bytes": 21960,
+      "sha256": "3986359D71B47A58E52297E5F009717E61EA768500C394F596AB7B24280C0AC6"
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-n1-final-producer-literary-ledger.jsonl",
+      "bytes": 3891292,
+      "sha256": "E64BF1F2423844B1D038F3DC4167D4D2675EEDB7DC5A0E44C4478BA118DF1E98"
+    },
+    {
+      "path": "data/nomenclature/batches/M2-N1-0045.m2-repair-20260828.producer.json",
+      "bytes": 32106,
+      "sha256": "2234A5D953ADB9ABB917BD2D2C967E2CFA61EC01B6E114F3F670337D04D1A3D0"
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-repair-20260828-literary-morphology-ledger.jsonl",
+      "bytes": 849827,
+      "sha256": "D69CBFB24F8F6B01386C9E8060CD1BBAF117BE22C294E66D25F4F873D63BE1A4"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260920-parallel-n1-bottle-servant-three.adjudication.md",
+      "bytes": 18356,
+      "sha256": "D5592017C3D2C980D88EAAD01DDE634A717C1B1F90561B313FBF3A27AD435CEE"
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "bytes": 1705292,
+      "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+      "bytes": 2261200,
+      "sha256": "A47C164CD62E64C4E46A5F843E80A66B28F9D628A7A68D76B303B8EA21DB7048"
+    },
+    {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "bytes": 2646755,
+      "sha256": "1C91EB38DD0B87D1913ADAC2D7B5EE3579BF0D680CCC1EF7390D361C188676A2"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv",
+      "bytes": 5308184,
+      "sha256": "A90018740A2E475041C18C6D2AC60E1844398900F3E587443DF4CF5829EA9000"
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/forms.tsv",
+      "bytes": 126633,
+      "sha256": "7FA69A4DEA1F02F751C5D914B30E3748390345D9ECDCA8E8E525B2BD16AEF26A"
+    },
+    {
+      "path": "data/research/sources.tsv",
+      "bytes": 39929,
+      "sha256": "E546C05DE99EA08F48C4BF4BAA974474D565754E0E9A4E2A577AF5DCAB41CE66"
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260920-parallel-n1-bottle-servant-three.counter-review.md",
+      "bytes": 19371,
+      "sha256": "ADFBE5B61CCDB0BF8E82A25B91A4841CD07FC186C7A9720AF9E9A04C47F6DB0E"
+    }
+  ],
+  "payload": {
+    "n1_proposals": [
+      {
+        "item_id": "NOM-000891",
+        "original_record": {
+          "item_id": "NOM-000891",
+          "batch_id": "M2-N1-0045",
+          "zh_form": "冥海",
+          "kind": "person-name",
+          "context_anchor": "SU-001002-P0063",
+          "anchor_excerpt": "“五行水散魔首仆冥海，杀了我，你有机会得到仙帝青霖山河图之大漠孤烟！”",
+          "morphology": "“冥海”（双字人物称名整体，姓氏结构未明）。",
+          "morphology_rationale": "说话者把“五行水散魔首仆”作为身份前缀并以冥海自指，后文又自称瓶中界灵；冥海是个人称名，不按汉姓强拆。",
+          "novel_sense": "五行水散魔的首仆、瓶中界灵冥海，守着青霖山河图中的大漠孤烟，以杀死自己作为取宝条件；他既是守关者，也主动把战斗变成传承考验。语法上五行水散魔首仆是前置职衔，冥海是其稳定个体名；次篇继续单独称冥海，且人物是受魔气碎片控制的青霖旧属与瓶中界灵。",
+          "counterexamples": "幽冥之海、海域地名、五行水散魔本体和瓶中界整体均不归入。",
+          "uncertainty_confidence": "高：首仆身份、名字、界灵身份与取宝条件由本人多次说明；成为界灵的经过未明。",
+          "producer_task_id": "/root/m2_178_200_close_read",
+          "status": "producer-reviewed"
+        },
+        "original_record_c": "A7F2844AB8800A6EAB473E407EDEEFB384F2443E136A674CB876A235918A0CD8",
+        "new_record": {
+          "item_id": "NOM-000891",
+          "batch_id": "M2-N1-0045",
+          "zh_form": "冥海",
+          "kind": "person-name",
+          "context_anchor": "SU-001002-P0063",
+          "anchor_excerpt": "“五行水散魔首仆冥海，杀了我，你有机会得到仙帝青霖山河图之大漠孤烟！”",
+          "morphology": "“冥海”（双字人物称名整体，姓氏结构未明）。",
+          "morphology_rationale": "说话者把“五行水散魔首仆”作为身份前缀并以冥海自指，后文又自称瓶中界灵；冥海是个人称名，不按汉姓强拆。",
+          "novel_sense": "冥海是“五行水散魔首仆”之后的双字整体人物名，姓氏结构未明；他后自称瓶中界灵，是受头内魔气碎片影响的青霖旧属。他说瓶内封着大漠孤烟图，以杀死自己作为有缘取图的必要条件，不保证杀后必得；画卷与青霖从图感悟的神通须分开。战斗中失望、认可资格及答问有考较意味和守关功能，但不足以确定整场由清醒旧臣主动安排传承。1005P35–47阻断魔气后，他恍若梦醒，自承私念魔化并自焚；这一转折不能被传承考验概括抹去。后来贝罗持画轴、王林推测其为大漠孤烟图，均不是冥海已授图王林。",
+          "counterexamples": "幽冥之海、海域地名、五行水散魔本体和瓶中界整体均不归入。",
+          "uncertainty_confidence": "高：首仆身份、名字、界灵身份与取宝条件由本人多次说明；成为界灵的经过未明。",
+          "producer_task_id": "/root",
+          "status": "proposed-awaiting-independent-review"
+        },
+        "field_deltas": [
+          {
+            "field": "novel_sense",
+            "old_value": "五行水散魔的首仆、瓶中界灵冥海，守着青霖山河图中的大漠孤烟，以杀死自己作为取宝条件；他既是守关者，也主动把战斗变成传承考验。语法上五行水散魔首仆是前置职衔，冥海是其稳定个体名；次篇继续单独称冥海，且人物是受魔气碎片控制的青霖旧属与瓶中界灵。",
+            "new_value": "冥海是“五行水散魔首仆”之后的双字整体人物名，姓氏结构未明；他后自称瓶中界灵，是受头内魔气碎片影响的青霖旧属。他说瓶内封着大漠孤烟图，以杀死自己作为有缘取图的必要条件，不保证杀后必得；画卷与青霖从图感悟的神通须分开。战斗中失望、认可资格及答问有考较意味和守关功能，但不足以确定整场由清醒旧臣主动安排传承。1005P35–47阻断魔气后，他恍若梦醒，自承私念魔化并自焚；这一转折不能被传承考验概括抹去。后来贝罗持画轴、王林推测其为大漠孤烟图，均不是冥海已授图王林。"
+          },
+          {
+            "field": "producer_task_id",
+            "old_value": "/root/m2_178_200_close_read",
+            "new_value": "/root"
+          },
+          {
+            "field": "status",
+            "old_value": "producer-reviewed",
+            "new_value": "proposed-awaiting-independent-review"
+          }
+        ]
+      },
+      {
+        "item_id": "NOM-000895",
+        "original_record": {
+          "item_id": "NOM-000895",
+          "batch_id": "M2-N1-0045",
+          "zh_form": "瓶中界",
+          "kind": "place",
+          "context_anchor": "SU-001004-P0029",
+          "anchor_excerpt": "“这里，是仙帝洞府第一层，瓶中界！本是仙帝收取仙气，酝化仙灵之处，之所以称之为瓶中界，正是因为这一界，全部都是在一个瓶子内，此瓶，则是仙帝早年至宝之一！",
+          "morphology": "[瓶中]＋[界]。",
+          "morphology_rationale": "原文显式解释‘这一界全部在一个瓶子内’，瓶中是处所限定，界是空间中心。",
+          "novel_sense": "‘瓶中界’是青霖洞府第一层、收在一只至宝瓶内的完整界域，内分九十九界，原用于收取仙气、酝化仙灵；大漠孤烟图也封在其中。它不是比喻性的狭小世界，众人确实被分送到瓶内不同界面。冥海说明它是青霖洞府第一层，整界存在于青霖早年至宝的瓶内，本用于收取仙气、酝化仙灵，共分九十九界；青霖受创后的大漠孤烟神念侵入，才使各界化作黑沙并产生灰气。",
+          "counterexamples": "不把瓶中界当“天地如瓶”的比喻，也不把九十九界中的任一分界等同于整体；众人确实被至宝瓶分别送入其中不同界面。",
+          "uncertainty_confidence": "青霖洞府第一层、瓶内完整界域、九十九分界及收仙气酝仙灵用途为高置信；宝瓶来历、各分界边界及毁损后结构未尽述。",
+          "producer_task_id": "/root/m2_178_200_close_read",
+          "status": "producer-reviewed"
+        },
+        "original_record_c": "19558B7C87A53C323BECD62DBB0D2CD6B9B7CF12BB6FF76F2876841384C7BBF2",
+        "new_record": {
+          "item_id": "NOM-000895",
+          "batch_id": "M2-N1-0045",
+          "zh_form": "瓶中界",
+          "kind": "place",
+          "context_anchor": "SU-001004-P0029",
+          "anchor_excerpt": "“这里，是仙帝洞府第一层，瓶中界！本是仙帝收取仙气，酝化仙灵之处，之所以称之为瓶中界，正是因为这一界，全部都是在一个瓶子内，此瓶，则是仙帝早年至宝之一！",
+          "morphology": "[瓶中]＋[界]。",
+          "morphology_rationale": "原文显式解释‘这一界全部在一个瓶子内’，瓶中是处所限定，界是空间中心。",
+          "novel_sense": "瓶中界是收在青霖宝瓶内的真实空间；冥海1004P29–32称它为仙帝洞府第一层，并解释瓶内整体、九十九分界、收仙气酝仙灵用途、青霖受创后神念带来黑沙灰气以及封存大漠孤烟图。上述层级称呼先保留为人物初述；1030P47–51王林据地图与现场辨认常规洞府第一层及下一层入口，并判断众人原应传送至此，却被散魔以白玉瓶干扰截入瓶中界、破界后又被引入葬仙池，不能将容器空间无条件等同常规第一层。瓶中界既作瓶内总空间之称，也在1008P3/P105/P113随破界情境指某一分界；部分不等于整体，但局部用例真实成立。1008P5–7虚空子还以猜测、传闻及典籍转述给出符文族圣物来历与功用线索，不升级为全知确认。1009P26各界瓦解、P32木塞碎而后仍从瓶口出入，不等于宝瓶本体全部毁灭；已展示多位来客分处不同界，云仙道侣的具体入出路径则仍有未明处。",
+          "counterexamples": "不是天地如瓶的纯修辞，不把任一分界实体等同整体，也不因此排除同一表层指局部的实际用法；不拆九十九个同名owner。冥海初述、王林地图后见、虚空子转述各有知识层级，不据不一致判源误或说谎，不无条件并为常规洞府第一层，也不反向断言瓶中界在任何入口意义上绝不可能属于第一层。",
+          "uncertainty_confidence": "高置信的是瓶内真实空间及九十九分界，和冥海所述收仙气、酝仙灵的原用途；第一层为冥海早述，须与1030地图及现场支持的常规层级／传送截入理解并存，非无条件地图身份。圣物来历与破封界能力仅按虚空子猜测／传闻／典籍层记录；具体炼化经过、分界边界及毁损后完整结构未尽述，云仙道侣入出未明。",
+          "producer_task_id": "/root",
+          "status": "proposed-awaiting-independent-review"
+        },
+        "field_deltas": [
+          {
+            "field": "novel_sense",
+            "old_value": "‘瓶中界’是青霖洞府第一层、收在一只至宝瓶内的完整界域，内分九十九界，原用于收取仙气、酝化仙灵；大漠孤烟图也封在其中。它不是比喻性的狭小世界，众人确实被分送到瓶内不同界面。冥海说明它是青霖洞府第一层，整界存在于青霖早年至宝的瓶内，本用于收取仙气、酝化仙灵，共分九十九界；青霖受创后的大漠孤烟神念侵入，才使各界化作黑沙并产生灰气。",
+            "new_value": "瓶中界是收在青霖宝瓶内的真实空间；冥海1004P29–32称它为仙帝洞府第一层，并解释瓶内整体、九十九分界、收仙气酝仙灵用途、青霖受创后神念带来黑沙灰气以及封存大漠孤烟图。上述层级称呼先保留为人物初述；1030P47–51王林据地图与现场辨认常规洞府第一层及下一层入口，并判断众人原应传送至此，却被散魔以白玉瓶干扰截入瓶中界、破界后又被引入葬仙池，不能将容器空间无条件等同常规第一层。瓶中界既作瓶内总空间之称，也在1008P3/P105/P113随破界情境指某一分界；部分不等于整体，但局部用例真实成立。1008P5–7虚空子还以猜测、传闻及典籍转述给出符文族圣物来历与功用线索，不升级为全知确认。1009P26各界瓦解、P32木塞碎而后仍从瓶口出入，不等于宝瓶本体全部毁灭；已展示多位来客分处不同界，云仙道侣的具体入出路径则仍有未明处。"
+          },
+          {
+            "field": "counterexamples",
+            "old_value": "不把瓶中界当“天地如瓶”的比喻，也不把九十九界中的任一分界等同于整体；众人确实被至宝瓶分别送入其中不同界面。",
+            "new_value": "不是天地如瓶的纯修辞，不把任一分界实体等同整体，也不因此排除同一表层指局部的实际用法；不拆九十九个同名owner。冥海初述、王林地图后见、虚空子转述各有知识层级，不据不一致判源误或说谎，不无条件并为常规洞府第一层，也不反向断言瓶中界在任何入口意义上绝不可能属于第一层。"
+          },
+          {
+            "field": "uncertainty_confidence",
+            "old_value": "青霖洞府第一层、瓶内完整界域、九十九分界及收仙气酝仙灵用途为高置信；宝瓶来历、各分界边界及毁损后结构未尽述。",
+            "new_value": "高置信的是瓶内真实空间及九十九分界，和冥海所述收仙气、酝仙灵的原用途；第一层为冥海早述，须与1030地图及现场支持的常规层级／传送截入理解并存，非无条件地图身份。圣物来历与破封界能力仅按虚空子猜测／传闻／典籍层记录；具体炼化经过、分界边界及毁损后完整结构未尽述，云仙道侣入出未明。"
+          },
+          {
+            "field": "producer_task_id",
+            "old_value": "/root/m2_178_200_close_read",
+            "new_value": "/root"
+          },
+          {
+            "field": "status",
+            "old_value": "producer-reviewed",
+            "new_value": "proposed-awaiting-independent-review"
+          }
+        ]
+      }
+    ],
+    "inherited_fangzhu": {
+      "original_record": {
+        "item_id": "NOM-000893",
+        "batch_id": "M2-N1-0045",
+        "zh_form": "方竹",
+        "kind": "artifact",
+        "context_anchor": "SU-001003-P0029",
+        "anchor_excerpt": "“此剑当年仙帝所赐，名为方竹！”冥海略有惆怅的声音响起，抬起头，手中小剑向前一甩。",
+        "morphology": "“方竹”（剑名整体）。",
+        "morphology_rationale": "正文只明称‘方竹小剑’，未提供方＋竹的稳定构形证据。",
+        "novel_sense": "‘方竹’是仙帝青霖赐给冥海的一柄小剑之名；冥海迎战王林时祭出，剑影带有远古剑意。名称属于具体兵器，眼前没有把它解释成竹材或人物。本篇写明它是青霖赐给冥海的三寸白色有灵小剑，能引下远古剑意，使天空显化古人舞剑与大量剑影，剑气强到可切开王林古神拳势。",
+        "counterexamples": "不把方竹当竹材、方形竹片或人物姓名，也不与远古剑意本身混称；它是青霖赐给冥海、迎战时祭出的具名小剑。",
+        "uncertainty_confidence": "赠剑者、持有者、兵器形态及剑影带远古剑意为高置信；“方竹”命名缘由、材质与完整威能没有交代。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      },
+      "original_record_c": "E09978F2DD70148CA614256456BC7F2A3ECA8977246141440378762D1A696612",
+      "authority": "data/nomenclature/discovery/r1-20260920-parallel-n1-bottle-servant-three.adjudication.md",
+      "disposition": "complete-old-literary-record-inherited-no-new-producer-substitution"
+    },
+    "package_literary_proposals": [
+      {
+        "item_id": "NOM-000891",
+        "original_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "幽冥之海、海域地名、五行水散魔本体和瓶中界整体均不归入。",
+          "item_id": "NOM-000891",
+          "item_subject_sha256": "79C2C3A7E244AE92C807AFE58E7A592ACAC8884144A62B1CD4CA5EECF5B4266B",
+          "morphology": "“冥海”（双字人物称名整体，姓氏结构未明）。",
+          "morphology_rationale": "说话者把“五行水散魔首仆”作为身份前缀并以冥海自指，后文又自称瓶中界灵；冥海是个人称名，不按汉姓强拆。",
+          "novel_sense": "五行水散魔的首仆、瓶中界灵冥海，守着青霖山河图中的大漠孤烟，以杀死自己作为取宝条件；他既是守关者，也主动把战斗变成传承考验。语法上五行水散魔首仆是前置职衔，冥海是其稳定个体名；次篇继续单独称冥海，且人物是受魔气碎片控制的青霖旧属与瓶中界灵。",
+          "search_scope": "中文校勘本完整表层证据锚：‘冥海’：审阅样本定位为SU-001002-P0063、SU-001005-P0016、SU-001009-P0004。",
+          "uncertainty_confidence": "高：首仆身份、名字、界灵身份与取宝条件由本人多次说明；成为界灵的经过未明。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘冥海’的中文上游；SU-001002-P0063只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "original_record_c": "D70424AAB8C500B969DC5B4CD5FE9E01A01249FB1BF40C2511EC1087921DA243",
+        "new_literary_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "幽冥之海、海域地名、五行水散魔本体和瓶中界整体均不归入。",
+          "item_id": "NOM-000891",
+          "morphology": "“冥海”（双字人物称名整体，姓氏结构未明）。",
+          "morphology_rationale": "说话者把“五行水散魔首仆”作为身份前缀并以冥海自指，后文又自称瓶中界灵；冥海是个人称名，不按汉姓强拆。",
+          "novel_sense": "冥海是“五行水散魔首仆”之后的双字整体人物名，姓氏结构未明；他后自称瓶中界灵，是受头内魔气碎片影响的青霖旧属。他说瓶内封着大漠孤烟图，以杀死自己作为有缘取图的必要条件，不保证杀后必得；画卷与青霖从图感悟的神通须分开。战斗中失望、认可资格及答问有考较意味和守关功能，但不足以确定整场由清醒旧臣主动安排传承。1005P35–47阻断魔气后，他恍若梦醒，自承私念魔化并自焚；这一转折不能被传承考验概括抹去。后来贝罗持画轴、王林推测其为大漠孤烟图，均不是冥海已授图王林。",
+          "search_scope": "冥海首名1002P63、1003P4；1004P15/P28–32核考较表现、封图及界灵自述；1005P1–56核魔化、阻气、清醒及自焚；1009P19–25与1017P28–29区分画轴事实和王林辨图推测。全书46段字面召回只定位，未声称全部连续核读。",
+          "uncertainty_confidence": "高：首仆身份、名字、界灵身份与取宝条件由本人多次说明；成为界灵的经过未明。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘冥海’的中文上游；SU-001002-P0063只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "field_deltas": [
+          {
+            "field": "novel_sense",
+            "old_value": "五行水散魔的首仆、瓶中界灵冥海，守着青霖山河图中的大漠孤烟，以杀死自己作为取宝条件；他既是守关者，也主动把战斗变成传承考验。语法上五行水散魔首仆是前置职衔，冥海是其稳定个体名；次篇继续单独称冥海，且人物是受魔气碎片控制的青霖旧属与瓶中界灵。",
+            "new_value": "冥海是“五行水散魔首仆”之后的双字整体人物名，姓氏结构未明；他后自称瓶中界灵，是受头内魔气碎片影响的青霖旧属。他说瓶内封着大漠孤烟图，以杀死自己作为有缘取图的必要条件，不保证杀后必得；画卷与青霖从图感悟的神通须分开。战斗中失望、认可资格及答问有考较意味和守关功能，但不足以确定整场由清醒旧臣主动安排传承。1005P35–47阻断魔气后，他恍若梦醒，自承私念魔化并自焚；这一转折不能被传承考验概括抹去。后来贝罗持画轴、王林推测其为大漠孤烟图，均不是冥海已授图王林。"
+          },
+          {
+            "field": "search_scope",
+            "old_value": "中文校勘本完整表层证据锚：‘冥海’：审阅样本定位为SU-001002-P0063、SU-001005-P0016、SU-001009-P0004。",
+            "new_value": "冥海首名1002P63、1003P4；1004P15/P28–32核考较表现、封图及界灵自述；1005P1–56核魔化、阻气、清醒及自焚；1009P19–25与1017P28–29区分画轴事实和王林辨图推测。全书46段字面召回只定位，未声称全部连续核读。"
+          }
+        ],
+        "removed_fields": [
+          "item_subject_sha256"
+        ],
+        "reason": "旧subject不冒充新文学后继subject；其他未改字段沿原责任继承。"
+      },
+      {
+        "item_id": "NOM-000893",
+        "original_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把方竹当竹材、方形竹片或人物姓名，也不与远古剑意本身混称；它是青霖赐给冥海、迎战时祭出的具名小剑。",
+          "item_id": "NOM-000893",
+          "item_subject_sha256": "DEF8FF1F2D910842A4B5C250EB6BEE9291707038FFD5CEAEE17D9BCA6C9E62B2",
+          "morphology": "“方竹”（剑名整体）。",
+          "morphology_rationale": "正文只明称‘方竹小剑’，未提供方＋竹的稳定构形证据。",
+          "novel_sense": "‘方竹’是仙帝青霖赐给冥海的一柄小剑之名；冥海迎战王林时祭出，剑影带有远古剑意。名称属于具体兵器，眼前没有把它解释成竹材或人物。本篇写明它是青霖赐给冥海的三寸白色有灵小剑，能引下远古剑意，使天空显化古人舞剑与大量剑影，剑气强到可切开王林古神拳势。",
+          "search_scope": "中文校勘本完整表层证据锚：‘方竹’：SU-001003-P0029、SU-001004-P0017、SU-001004-P0032、SU-001030-P0041、SU-001738-P0015。",
+          "uncertainty_confidence": "赠剑者、持有者、兵器形态及剑影带远古剑意为高置信；“方竹”命名缘由、材质与完整威能没有交代。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘方竹’的中文上游；SU-001003-P0029只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "original_record_c": "6F4630A8B21CF5C6DCF90B75A4650B7FFFC2A8F79D76531A07DD454625C762DC",
+        "new_literary_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把方竹当竹材、方形竹片或人物姓名，也不与远古剑意本身混称；它是青霖赐给冥海、迎战时祭出的具名小剑。",
+          "item_id": "NOM-000893",
+          "morphology": "“方竹”（剑名整体）。",
+          "morphology_rationale": "正文只明称‘方竹小剑’，未提供方＋竹的稳定构形证据。",
+          "novel_sense": "‘方竹’是仙帝青霖赐给冥海的一柄小剑之名；冥海迎战王林时祭出，剑影带有远古剑意。名称属于具体兵器，眼前没有把它解释成竹材或人物。本篇写明它是青霖赐给冥海的三寸白色有灵小剑，能引下远古剑意，使天空显化古人舞剑与大量剑影，剑气强到可切开王林古神拳势。",
+          "search_scope": "有效完整剑名证据锚仅SU-001003-P0029、SU-001004-P0017、SU-001004-P0032，均V08；SU-001030-P0041为前方＋竹林，SU-001738-P0015为下方＋竹林，均排除跨词子串。剑名首锚不变。",
+          "uncertainty_confidence": "赠剑者、持有者、兵器形态及剑影带远古剑意为高置信；“方竹”命名缘由、材质与完整威能没有交代。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘方竹’的中文上游；SU-001003-P0029只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "field_deltas": [
+          {
+            "field": "search_scope",
+            "old_value": "中文校勘本完整表层证据锚：‘方竹’：SU-001003-P0029、SU-001004-P0017、SU-001004-P0032、SU-001030-P0041、SU-001738-P0015。",
+            "new_value": "有效完整剑名证据锚仅SU-001003-P0029、SU-001004-P0017、SU-001004-P0032，均V08；SU-001030-P0041为前方＋竹林，SU-001738-P0015为下方＋竹林，均排除跨词子串。剑名首锚不变。"
+          }
+        ],
+        "removed_fields": [
+          "item_subject_sha256"
+        ],
+        "reason": "旧subject不冒充新文学后继subject；其他未改字段沿原责任继承。"
+      },
+      {
+        "item_id": "NOM-000895",
+        "original_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不把瓶中界当“天地如瓶”的比喻，也不把九十九界中的任一分界等同于整体；众人确实被至宝瓶分别送入其中不同界面。",
+          "item_id": "NOM-000895",
+          "item_subject_sha256": "740639ECE71F5334974E55DAB24C7EF6F486F18820316BCF0CFF1D2F69CE544A",
+          "morphology": "[瓶中]＋[界]。",
+          "morphology_rationale": "原文显式解释‘这一界全部在一个瓶子内’，瓶中是处所限定，界是空间中心。",
+          "novel_sense": "‘瓶中界’是青霖洞府第一层、收在一只至宝瓶内的完整界域，内分九十九界，原用于收取仙气、酝化仙灵；大漠孤烟图也封在其中。它不是比喻性的狭小世界，众人确实被分送到瓶内不同界面。冥海说明它是青霖洞府第一层，整界存在于青霖早年至宝的瓶内，本用于收取仙气、酝化仙灵，共分九十九界；青霖受创后的大漠孤烟神念侵入，才使各界化作黑沙并产生灰气。",
+          "search_scope": "中文校勘本完整表层证据锚：‘瓶中界’：审阅样本定位为SU-001004-P0029、SU-001008-P0105、SU-001048-P0027。",
+          "uncertainty_confidence": "青霖洞府第一层、瓶内完整界域、九十九分界及收仙气酝仙灵用途为高置信；宝瓶来历、各分界边界及毁损后结构未尽述。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘瓶中界’的中文上游；SU-001004-P0029只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "original_record_c": "38DC196DF68DF9868BE2E9D9613A85E3032FD35F16E60F7AF42D6E6E13DDAEA5",
+        "new_literary_record": {
+          "alignment_issue_ids": [],
+          "counterexamples": "不是天地如瓶的纯修辞，不把任一分界实体等同整体，也不因此排除同一表层指局部的实际用法；不拆九十九个同名owner。冥海初述、王林地图后见、虚空子转述各有知识层级，不据不一致判源误或说谎，不无条件并为常规洞府第一层，也不反向断言瓶中界在任何入口意义上绝不可能属于第一层。",
+          "item_id": "NOM-000895",
+          "morphology": "[瓶中]＋[界]。",
+          "morphology_rationale": "原文显式解释‘这一界全部在一个瓶子内’，瓶中是处所限定，界是空间中心。",
+          "novel_sense": "瓶中界是收在青霖宝瓶内的真实空间；冥海1004P29–32称它为仙帝洞府第一层，并解释瓶内整体、九十九分界、收仙气酝仙灵用途、青霖受创后神念带来黑沙灰气以及封存大漠孤烟图。上述层级称呼先保留为人物初述；1030P47–51王林据地图与现场辨认常规洞府第一层及下一层入口，并判断众人原应传送至此，却被散魔以白玉瓶干扰截入瓶中界、破界后又被引入葬仙池，不能将容器空间无条件等同常规第一层。瓶中界既作瓶内总空间之称，也在1008P3/P105/P113随破界情境指某一分界；部分不等于整体，但局部用例真实成立。1008P5–7虚空子还以猜测、传闻及典籍转述给出符文族圣物来历与功用线索，不升级为全知确认。1009P26各界瓦解、P32木塞碎而后仍从瓶口出入，不等于宝瓶本体全部毁灭；已展示多位来客分处不同界，云仙道侣的具体入出路径则仍有未明处。",
+          "search_scope": "瓶中界首锚1004P29及P28–32连续解释；1008P1–10/P19–24/P37–44/P99–118核总空间、分界称用、传闻与瓶外；1009P19–38/P47–51核瓦界、碎塞及出瓶；1030P35–53核常规层级与传送截入，1037P1–10核云仙道侣未明路线，1048P22–31仅核旧样本定位。全书28段字面召回只定位，未声称全部连续核读。",
+          "uncertainty_confidence": "高置信的是瓶内真实空间及九十九分界，和冥海所述收仙气、酝仙灵的原用途；第一层为冥海早述，须与1030地图及现场支持的常规层级／传送截入理解并存，非无条件地图身份。圣物来历与破封界能力仅按虚空子猜测／传闻／典籍层记录；具体炼化经过、分界边界及毁损后完整结构未尽述，云仙道侣入出未明。",
+          "upstream_or_no_source": {
+            "disposition": "local-authorial-recombination",
+            "rationale": "当前未登记支持完整表层‘瓶中界’的中文上游；SU-001004-P0029只证明本书中的词形与小说义，不作源流穷尽判断。"
+          }
+        },
+        "field_deltas": [
+          {
+            "field": "counterexamples",
+            "old_value": "不把瓶中界当“天地如瓶”的比喻，也不把九十九界中的任一分界等同于整体；众人确实被至宝瓶分别送入其中不同界面。",
+            "new_value": "不是天地如瓶的纯修辞，不把任一分界实体等同整体，也不因此排除同一表层指局部的实际用法；不拆九十九个同名owner。冥海初述、王林地图后见、虚空子转述各有知识层级，不据不一致判源误或说谎，不无条件并为常规洞府第一层，也不反向断言瓶中界在任何入口意义上绝不可能属于第一层。"
+          },
+          {
+            "field": "novel_sense",
+            "old_value": "‘瓶中界’是青霖洞府第一层、收在一只至宝瓶内的完整界域，内分九十九界，原用于收取仙气、酝化仙灵；大漠孤烟图也封在其中。它不是比喻性的狭小世界，众人确实被分送到瓶内不同界面。冥海说明它是青霖洞府第一层，整界存在于青霖早年至宝的瓶内，本用于收取仙气、酝化仙灵，共分九十九界；青霖受创后的大漠孤烟神念侵入，才使各界化作黑沙并产生灰气。",
+            "new_value": "瓶中界是收在青霖宝瓶内的真实空间；冥海1004P29–32称它为仙帝洞府第一层，并解释瓶内整体、九十九分界、收仙气酝仙灵用途、青霖受创后神念带来黑沙灰气以及封存大漠孤烟图。上述层级称呼先保留为人物初述；1030P47–51王林据地图与现场辨认常规洞府第一层及下一层入口，并判断众人原应传送至此，却被散魔以白玉瓶干扰截入瓶中界、破界后又被引入葬仙池，不能将容器空间无条件等同常规第一层。瓶中界既作瓶内总空间之称，也在1008P3/P105/P113随破界情境指某一分界；部分不等于整体，但局部用例真实成立。1008P5–7虚空子还以猜测、传闻及典籍转述给出符文族圣物来历与功用线索，不升级为全知确认。1009P26各界瓦解、P32木塞碎而后仍从瓶口出入，不等于宝瓶本体全部毁灭；已展示多位来客分处不同界，云仙道侣的具体入出路径则仍有未明处。"
+          },
+          {
+            "field": "search_scope",
+            "old_value": "中文校勘本完整表层证据锚：‘瓶中界’：审阅样本定位为SU-001004-P0029、SU-001008-P0105、SU-001048-P0027。",
+            "new_value": "瓶中界首锚1004P29及P28–32连续解释；1008P1–10/P19–24/P37–44/P99–118核总空间、分界称用、传闻与瓶外；1009P19–38/P47–51核瓦界、碎塞及出瓶；1030P35–53核常规层级与传送截入，1037P1–10核云仙道侣未明路线，1048P22–31仅核旧样本定位。全书28段字面召回只定位，未声称全部连续核读。"
+          },
+          {
+            "field": "uncertainty_confidence",
+            "old_value": "青霖洞府第一层、瓶内完整界域、九十九分界及收仙气酝仙灵用途为高置信；宝瓶来历、各分界边界及毁损后结构未尽述。",
+            "new_value": "高置信的是瓶内真实空间及九十九分界，和冥海所述收仙气、酝仙灵的原用途；第一层为冥海早述，须与1030地图及现场支持的常规层级／传送截入理解并存，非无条件地图身份。圣物来历与破封界能力仅按虚空子猜测／传闻／典籍层记录；具体炼化经过、分界边界及毁损后完整结构未尽述，云仙道侣入出未明。"
+          }
+        ],
+        "removed_fields": [
+          "item_subject_sha256"
+        ],
+        "reason": "旧subject不冒充新文学后继subject；其他未改字段沿原责任继承。"
+      }
+    ],
+    "item_field_proposals": [
+      {
+        "path": "data/nomenclature/items.tsv",
+        "item_id": "NOM-000893",
+        "original_row": {
+          "item_id": "NOM-000893",
+          "zh_form": "方竹",
+          "kind": "artifact",
+          "first_source_unit": "SU-001003",
+          "context_anchor": "SU-001003-P0029",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "cross-volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "ENT-0400",
+          "notes": "本书义：本书在SU-001003-P0029以‘“此剑当年仙帝所赐，名为方竹！”冥海略有惆怅的声音响起，抬起头，手中小剑向前一甩。’确立的法宝、器物、丹药或具名印记‘方竹’。；义界：本项义界以已锁定小说义“本书在SU-001003-P0029以‘“此剑当年仙帝所赐，名为方竹！”冥海略有惆怅的声音响起，抬起头，手中小剑向前一甩。’确立的法宝、器物、丹药或具名印记‘方竹’。”为准；凡不承担这一器物或法宝叙事功能的同形字串、子串、异主或异义用法均排除。；精确锚路线：locked-global-v3-literal-first-anchor；发现证据：data/nomenclature/discovery/m2-curated-b-items-v1.jsonl#M2B-ITEM-00227、data/nomenclature/discovery/m2-curated-b-counter-v1.jsonl#M2B-ITEM-00227、data/nomenclature/discovery/m2-global-counter-review-v1.jsonl#M2G-ITEM-000893、data/nomenclature/discovery/m2-global-counter-review-v2.jsonl#M2G-ITEM-000893"
+        },
+        "field": "recurrence_scope",
+        "old_value": "cross-volume",
+        "new_value": "volume"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000891",
+        "original_row": {
+          "item_id": "NOM-000891",
+          "zh_form": "冥海",
+          "kind": "person-name",
+          "first_source_unit": "SU-001002",
+          "context_anchor": "SU-001002-P0063",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "ENT-0399",
+          "notes": "本书义：五行水散魔的首仆、瓶中界灵冥海，守着青霖山河图中的大漠孤烟，以杀死自己作为取宝条件；他既是守关者，也主动把战斗变成传承考验。语法上五行水散魔首仆是前置职衔，冥海是其稳定个体名；次篇继续单独称冥海，且人物是受魔气碎片控制的青霖旧属与瓶中界灵。；构形：“冥海”（双字人物称名整体，姓氏结构未明）。；义界：幽冥之海、海域地名、五行水散魔本体和瓶中界整体均不归入。；不确定性：高：首仆身份、名字、界灵身份与取宝条件由本人多次说明；成为界灵的经过未明。；证据锚：SU-001002-P0063。"
+        },
+        "field": "notes",
+        "old_value": "本书义：五行水散魔的首仆、瓶中界灵冥海，守着青霖山河图中的大漠孤烟，以杀死自己作为取宝条件；他既是守关者，也主动把战斗变成传承考验。语法上五行水散魔首仆是前置职衔，冥海是其稳定个体名；次篇继续单独称冥海，且人物是受魔气碎片控制的青霖旧属与瓶中界灵。；构形：“冥海”（双字人物称名整体，姓氏结构未明）。；义界：幽冥之海、海域地名、五行水散魔本体和瓶中界整体均不归入。；不确定性：高：首仆身份、名字、界灵身份与取宝条件由本人多次说明；成为界灵的经过未明。；证据锚：SU-001002-P0063。",
+        "new_value": "本书义：冥海是“五行水散魔首仆”之后的双字整体人物名，姓氏结构未明；他后自称瓶中界灵，是受头内魔气碎片影响的青霖旧属。他说瓶内封着大漠孤烟图，以杀死自己作为有缘取图的必要条件，不保证杀后必得；画卷与青霖从图感悟的神通须分开。战斗中失望、认可资格及答问有考较意味和守关功能，但不足以确定整场由清醒旧臣主动安排传承。1005P35–47阻断魔气后，他恍若梦醒，自承私念魔化并自焚；这一转折不能被传承考验概括抹去。后来贝罗持画轴、王林推测其为大漠孤烟图，均不是冥海已授图王林。；构形：“冥海”（双字人物称名整体，姓氏结构未明）。；义界：幽冥之海、海域地名、五行水散魔本体和瓶中界整体均不归入。；不确定性：高：首仆身份、名字、界灵身份与取宝条件由本人多次说明；成为界灵的经过未明。；证据锚：SU-001002-P0063。"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000893",
+        "original_row": {
+          "item_id": "NOM-000893",
+          "zh_form": "方竹",
+          "kind": "artifact",
+          "first_source_unit": "SU-001003",
+          "context_anchor": "SU-001003-P0029",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "cross-volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "ENT-0400",
+          "notes": "本书义：‘方竹’是仙帝青霖赐给冥海的一柄小剑之名；冥海迎战王林时祭出，剑影带有远古剑意。名称属于具体兵器，眼前没有把它解释成竹材或人物。本篇写明它是青霖赐给冥海的三寸白色有灵小剑，能引下远古剑意，使天空显化古人舞剑与大量剑影，剑气强到可切开王林古神拳势。；构形：“方竹”（剑名整体）。；义界：不把方竹当竹材、方形竹片或人物姓名，也不与远古剑意本身混称；它是青霖赐给冥海、迎战时祭出的具名小剑。；不确定性：赠剑者、持有者、兵器形态及剑影带远古剑意为高置信；“方竹”命名缘由、材质与完整威能没有交代。；证据锚：SU-001003-P0029。"
+        },
+        "field": "recurrence_scope",
+        "old_value": "cross-volume",
+        "new_value": "volume"
+      },
+      {
+        "path": "build/staging/m2-repair-20260828-candidate/nomenclature/items.tsv",
+        "item_id": "NOM-000895",
+        "original_row": {
+          "item_id": "NOM-000895",
+          "zh_form": "瓶中界",
+          "kind": "place",
+          "first_source_unit": "SU-001004",
+          "context_anchor": "SU-001004-P0029",
+          "depth": "C",
+          "cultural_density": "low",
+          "recurrence_scope": "volume",
+          "mistranslation_risk": "medium",
+          "source_status": "clean",
+          "alignment_issue_ids": "",
+          "research_status": "rendering-review",
+          "canonical_owner_id": "ENT-0401",
+          "notes": "本书义：‘瓶中界’是青霖洞府第一层、收在一只至宝瓶内的完整界域，内分九十九界，原用于收取仙气、酝化仙灵；大漠孤烟图也封在其中。它不是比喻性的狭小世界，众人确实被分送到瓶内不同界面。冥海说明它是青霖洞府第一层，整界存在于青霖早年至宝的瓶内，本用于收取仙气、酝化仙灵，共分九十九界；青霖受创后的大漠孤烟神念侵入，才使各界化作黑沙并产生灰气。；构形：[瓶中]＋[界]。；义界：不把瓶中界当“天地如瓶”的比喻，也不把九十九界中的任一分界等同于整体；众人确实被至宝瓶分别送入其中不同界面。；不确定性：青霖洞府第一层、瓶内完整界域、九十九分界及收仙气酝仙灵用途为高置信；宝瓶来历、各分界边界及毁损后结构未尽述。；证据锚：SU-001004-P0029。"
+        },
+        "field": "notes",
+        "old_value": "本书义：‘瓶中界’是青霖洞府第一层、收在一只至宝瓶内的完整界域，内分九十九界，原用于收取仙气、酝化仙灵；大漠孤烟图也封在其中。它不是比喻性的狭小世界，众人确实被分送到瓶内不同界面。冥海说明它是青霖洞府第一层，整界存在于青霖早年至宝的瓶内，本用于收取仙气、酝化仙灵，共分九十九界；青霖受创后的大漠孤烟神念侵入，才使各界化作黑沙并产生灰气。；构形：[瓶中]＋[界]。；义界：不把瓶中界当“天地如瓶”的比喻，也不把九十九界中的任一分界等同于整体；众人确实被至宝瓶分别送入其中不同界面。；不确定性：青霖洞府第一层、瓶内完整界域、九十九分界及收仙气酝仙灵用途为高置信；宝瓶来历、各分界边界及毁损后结构未尽述。；证据锚：SU-001004-P0029。",
+        "new_value": "本书义：瓶中界是收在青霖宝瓶内的真实空间；冥海1004P29–32称它为仙帝洞府第一层，并解释瓶内整体、九十九分界、收仙气酝仙灵用途、青霖受创后神念带来黑沙灰气以及封存大漠孤烟图。上述层级称呼先保留为人物初述；1030P47–51王林据地图与现场辨认常规洞府第一层及下一层入口，并判断众人原应传送至此，却被散魔以白玉瓶干扰截入瓶中界、破界后又被引入葬仙池，不能将容器空间无条件等同常规第一层。瓶中界既作瓶内总空间之称，也在1008P3/P105/P113随破界情境指某一分界；部分不等于整体，但局部用例真实成立。1008P5–7虚空子还以猜测、传闻及典籍转述给出符文族圣物来历与功用线索，不升级为全知确认。1009P26各界瓦解、P32木塞碎而后仍从瓶口出入，不等于宝瓶本体全部毁灭；已展示多位来客分处不同界，云仙道侣的具体入出路径则仍有未明处。；构形：[瓶中]＋[界]。；义界：不是天地如瓶的纯修辞，不把任一分界实体等同整体，也不因此排除同一表层指局部的实际用法；不拆九十九个同名owner。冥海初述、王林地图后见、虚空子转述各有知识层级，不据不一致判源误或说谎，不无条件并为常规洞府第一层，也不反向断言瓶中界在任何入口意义上绝不可能属于第一层。；不确定性：高置信的是瓶内真实空间及九十九分界，和冥海所述收仙气、酝仙灵的原用途；第一层为冥海早述，须与1030地图及现场支持的常规层级／传送截入理解并存，非无条件地图身份。圣物来历与破封界能力仅按虚空子猜测／传闻／典籍层记录；具体炼化经过、分界边界及毁损后完整结构未尽述，云仙道侣入出未明。；证据锚：SU-001004-P0029。"
+      }
+    ],
+    "morphology_field_proposal": {
+      "original_record": {
+        "anchor_excerpt": "“这里，是仙帝洞府第一层，瓶中界！本是仙帝收取仙气，酝化仙灵之处，之所以称之为瓶中界，正是因为这一界，全部都是在一个瓶子内，此瓶，则是仙帝早年至宝之一！",
+        "batch_id": "M2-N1-0045",
+        "context_anchor": "SU-001004-P0029",
+        "governed_context_summary": "‘瓶中界’是青霖洞府第一层、收在一只至宝瓶内的完整界域，内分九十九界，原用于收取仙气、酝化仙灵；大漠孤烟图也封在其中。它不是比喻性的狭小世界，众人确实被分送到瓶内不同界面。",
+        "item_id": "NOM-000895",
+        "kind": "place",
+        "literary_rationale": "原文显式解释‘这一界全部在一个瓶子内’，瓶中是处所限定，界是空间中心。",
+        "morphology": "[瓶中]＋[界]。",
+        "producer_task_id": "/root/m2_novel_sense_helper",
+        "status": "producer-reviewed",
+        "zh_form": "瓶中界"
+      },
+      "field": "governed_context_summary",
+      "old_value": "‘瓶中界’是青霖洞府第一层、收在一只至宝瓶内的完整界域，内分九十九界，原用于收取仙气、酝化仙灵；大漠孤烟图也封在其中。它不是比喻性的狭小世界，众人确实被分送到瓶内不同界面。",
+      "new_value": "瓶中界是宝瓶内真实空间，总体内分九十九界，且表层可随语境指一个分界；冥海所述第一层、原用途与封图须标明人物解释，1030王林地图及现场辨认又把传送截入瓶中界与常规洞府第一层分开。不能把早述无条件写成地图身份，亦非纯修辞。"
+    },
+    "inherited_claim_rows": {
+      "data/nomenclature/chinese-origins.tsv": [
+        {
+          "claim_id": "ZHOR-003624",
+          "item_id": "NOM-000891",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-001002-P0063把“冥海”作为人物姓名使用；本书义限于正文在SU-001002-P0063以‘“五行水散魔首仆冥海，杀了我，你有机会得到仙帝青霖山河图之大漠孤烟！”’将‘冥海’锁定为人物本名或稳定个体名。反审义界：冥海是‘五行水散魔首仆’的整体称名，首见没有姓冥、名海证据。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-001002-P0063",
+          "evidence_excerpt_or_fact": "“五行水散魔首仆冥海，杀了我，你有机会得到仙帝青霖山河图之大漠孤烟！”",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0442",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+        },
+        {
+          "claim_id": "ZHOR-003626",
+          "item_id": "NOM-000893",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-001003-P0029把“方竹”作为器物或法宝使用；本书义限于本书在SU-001003-P0029以‘“此剑当年仙帝所赐，名为方竹！”冥海略有惆怅的声音响起，抬起头，手中小剑向前一甩。’确立的法宝、器物、丹药或具名印记‘方竹’。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-001003-P0029",
+          "evidence_excerpt_or_fact": "“此剑当年仙帝所赐，名为方竹！”冥海略有惆怅的声音响起，抬起头，手中小剑向前一甩。",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0442",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+        },
+        {
+          "claim_id": "ZHOR-003628",
+          "item_id": "NOM-000895",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-001004-P0029把“瓶中界”作为地理专名使用；本书义限于本书在SU-001004-P0029以‘“这里，是仙帝洞府第一层，瓶中界！本是仙帝收取仙气，酝化仙灵之处，之所以称之为瓶中界，正是因为这一界，全部都是在一个瓶子内，此瓶，则是仙帝早年至宝之…’确立的地理或宇宙空间专名‘瓶中界’。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-001004-P0029",
+          "evidence_excerpt_or_fact": "“这里，是仙帝洞府第一层，瓶中界！本是仙帝收取仙气，酝化仙灵之处，之所以称之为瓶中界，正是因为这一界，全部都是在一个瓶子内，此瓶，则是仙帝早年至宝之一！",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0442",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。"
+        }
+      ],
+      "build/staging/m2-repair-20260828-candidate/nomenclature/chinese-origins.tsv": [
+        {
+          "claim_id": "ZHOR-007095",
+          "item_id": "NOM-000891",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-001002-P0063把“冥海”作为人物姓名使用；本书义限于正文在SU-001002-P0063以‘“五行水散魔首仆冥海，杀了我，你有机会得到仙帝青霖山河图之大漠孤烟！”’将‘冥海’锁定为人物本名或稳定个体名。反审义界：冥海是‘五行水散魔首仆’的整体称名，首见没有姓冥、名海证据。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-001002-P0063",
+          "evidence_excerpt_or_fact": "“五行水散魔首仆冥海，杀了我，你有机会得到仙帝青霖山河图之大漠孤烟！”",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0571",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0045 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+        },
+        {
+          "claim_id": "ZHOR-007097",
+          "item_id": "NOM-000893",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-001003-P0029把“方竹”作为器物或法宝使用；本书义限于本书在SU-001003-P0029以‘“此剑当年仙帝所赐，名为方竹！”冥海略有惆怅的声音响起，抬起头，手中小剑向前一甩。’确立的法宝、器物、丹药或具名印记‘方竹’。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-001003-P0029",
+          "evidence_excerpt_or_fact": "“此剑当年仙帝所赐，名为方竹！”冥海略有惆怅的声音响起，抬起头，手中小剑向前一甩。",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0571",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0045 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+        },
+        {
+          "claim_id": "ZHOR-007099",
+          "item_id": "NOM-000895",
+          "claim_type": "novel-sense",
+          "lineage": "uncertain",
+          "claim_text": "critical文本在SU-001004-P0029把“瓶中界”作为地理专名使用；本书义限于本书在SU-001004-P0029以‘“这里，是仙帝洞府第一层，瓶中界！本是仙帝收取仙气，酝化仙灵之处，之所以称之为瓶中界，正是因为这一界，全部都是在一个瓶子内，此瓶，则是仙帝早年至宝之…’确立的地理或宇宙空间专名‘瓶中界’。",
+          "source_id": "SRC-LOCAL-CRITICAL",
+          "locator": "SU-001004-P0029",
+          "evidence_excerpt_or_fact": "“这里，是仙帝洞府第一层，瓶中界！本是仙帝收取仙气，酝化仙灵之处，之所以称之为瓶中界，正是因为这一界，全部都是在一个瓶子内，此瓶，则是仙帝早年至宝之一！",
+          "accessed_at": "2026-08-28",
+          "evidence_receipt_id": "RCP-20260828-0571",
+          "status": "supported",
+          "notes": "2026-08-28 M2-N1-0045 replacement draft：等义刷新原 supported 中文证据；不扩张原 claim 的来源角色或文学结论。；2026-08-28 M2-N1-0045 final-chain successor：中文来源、locator 与文学结论不变，仅治理链更新。"
+        }
+      ]
+    },
+    "inherited_bounded_form": [
+      {
+        "form_id": "FORM-000381",
+        "item_id": "NOM-000895",
+        "zh_form": "瓶中九十九界",
+        "relation_type": "other",
+        "first_source_unit": "SU-001008",
+        "context_anchor": "SU-001008-P0020",
+        "source_status": "clean",
+        "alignment_issue_ids": "",
+        "notes": "不是另一处独立世界，也不把九十九个分界拆成同名地点；只作为瓶中界整体结构的带数扩展表层。"
+      }
+    ],
+    "claim_proposals": [
+      {
+        "proposal_key": "R1-BOTTLE-MINGHAI-TURN",
+        "claim_id": null,
+        "item_id": "NOM-000891",
+        "claim_type": "novel-sense",
+        "lineage": "authorial-recombination",
+        "claim_text": "冥海表现考较并设取图条件，但头内魔气被阻后梦醒式清醒、自承魔化而自焚，故不可仅据战斗表现确定清醒旧臣主动安排传承；后见画轴与王林想必之辨不是已授图。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-001003-P0038；SU-001004-P0015/P0028–P0032；SU-001005-P0035–P0047；SU-001009-P0019–P0025；SU-001017-P0028–P0029",
+        "evidence_excerpt_or_fact": "冥海表现考较并设取图条件，但头内魔气被阻后梦醒式清醒、自承魔化而自焚，故不可仅据战斗表现确定清醒旧臣主动安排传承；后见画轴与王林想必之辨不是已授图。",
+        "accessed_at": "2026-09-20",
+        "evidence_receipt_id": null,
+        "status": "proposed",
+        "notes": "仅本书后揭、说话者和空间叙事关系；不宣称现实上游、作者首创或现有claim被覆盖。"
+      },
+      {
+        "proposal_key": "R1-BOTTLE-SPACE-LAYERS",
+        "claim_id": null,
+        "item_id": "NOM-000895",
+        "claim_type": "novel-sense",
+        "lineage": "authorial-recombination",
+        "claim_text": "瓶内真实空间、总称与分界用法并存；冥海初述第一层与王林后据地图、现场所认常规第一层和传送截入过程须分层。九十九界瓦解和瓶塞破碎不等于瓶体全部毁灭，个别人物路径尚未证明。",
+        "source_id": "SRC-LOCAL-CRITICAL",
+        "locator": "SU-001004-P0028–P0032；SU-001008-P0003/P0105/P0113；SU-001009-P0026–P0038/P0047–P0050；SU-001030-P0047–P0051；SU-001037-P0007",
+        "evidence_excerpt_or_fact": "瓶内真实空间、总称与分界用法并存；冥海初述第一层与王林后据地图、现场所认常规第一层和传送截入过程须分层。九十九界瓦解和瓶塞破碎不等于瓶体全部毁灭，个别人物路径尚未证明。",
+        "accessed_at": "2026-09-20",
+        "evidence_receipt_id": null,
+        "status": "proposed",
+        "notes": "仅本书后揭、说话者和空间叙事关系；不宣称现实上游、作者首创或现有claim被覆盖。"
+      }
+    ],
+    "composition_limits": [
+      "893完整旧ledger及morphology沿七号任务终裁，不为范围两个假锚重新生产主释义；新包只改search_scope并去旧subject。",
+      "891旧uncertainty_confidence原样保留，其高置信明确指身份与条件，不曾将传承动机列高；新novel_sense撤确定动机后相容。",
+      "895来历未尽述不是全文毫无记述，补传闻不新造全知事实；来源说明及构词骨架保留。",
+      "只改891／895候选notes：正式notes只有首锚引语识别，不含需撤的综合断言，继承其有限证明角色，不拿引语批准无条件第一层。",
+      "两态893复现范围改volume提案，owner、首锚、研究状态不变；不新增form或姓名结构，不研究既存英语字段。",
+      "原claims按身份称名／引语证明范围继承；新增两localclaims补后见，不改原ID或责任，不复活历史行。FORM381仅瓶中九十九界的结构称形。",
+      "这不是0045整包或全M2接受；无subject／receipt，无正式写表、补丁或装配。外部反审已按原字节保全至共享discovery，旧绝对路径不再作为新输入路径。"
+    ]
+  },
+  "reading": {
+    "windows": {
+      "1002": [
+        [
+          60,
+          63
+        ]
+      ],
+      "1003": [
+        [
+          1,
+          8
+        ],
+        [
+          27,
+          40
+        ]
+      ],
+      "1004": [
+        [
+          15,
+          32
+        ]
+      ],
+      "1005": [
+        [
+          1,
+          56
+        ]
+      ],
+      "1008": [
+        [
+          1,
+          10
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          37,
+          44
+        ],
+        [
+          99,
+          118
+        ]
+      ],
+      "1009": [
+        [
+          19,
+          38
+        ],
+        [
+          47,
+          51
+        ]
+      ],
+      "1017": [
+        [
+          23,
+          31
+        ]
+      ],
+      "1030": [
+        [
+          35,
+          53
+        ]
+      ],
+      "1037": [
+        [
+          1,
+          10
+        ]
+      ],
+      "1048": [
+        [
+          22,
+          31
+        ]
+      ],
+      "1738": [
+        [
+          11,
+          18
+        ]
+      ]
+    },
+    "unique_paragraphs": 225,
+    "projection_fields": [
+      "paragraph_id",
+      "source_line",
+      "critical_sha256"
+    ],
+    "projection_c": "51FF5DA569CB9FC8F17AB4E3658FAF1556C975D1F0D9BCB3CB90F46D120B7709",
+    "headings": []
+  },
+  "surface_search_hits": {
+    "冥海": [
+      "SU-001002-P0063",
+      "SU-001003-P0004",
+      "SU-001003-P0016",
+      "SU-001003-P0027",
+      "SU-001003-P0029",
+      "SU-001003-P0032",
+      "SU-001003-P0038",
+      "SU-001003-P0046",
+      "SU-001004-P0012",
+      "SU-001004-P0014",
+      "SU-001004-P0028",
+      "SU-001004-P0032",
+      "SU-001004-P0034",
+      "SU-001004-P0035",
+      "SU-001004-P0052",
+      "SU-001004-P0053",
+      "SU-001005-P0001",
+      "SU-001005-P0003",
+      "SU-001005-P0005",
+      "SU-001005-P0006",
+      "SU-001005-P0007",
+      "SU-001005-P0010",
+      "SU-001005-P0011",
+      "SU-001005-P0016",
+      "SU-001005-P0017",
+      "SU-001005-P0018",
+      "SU-001005-P0024",
+      "SU-001005-P0027",
+      "SU-001005-P0028",
+      "SU-001005-P0029",
+      "SU-001005-P0030",
+      "SU-001005-P0031",
+      "SU-001005-P0032",
+      "SU-001005-P0033",
+      "SU-001005-P0034",
+      "SU-001005-P0035",
+      "SU-001005-P0036",
+      "SU-001005-P0038",
+      "SU-001005-P0045",
+      "SU-001005-P0046",
+      "SU-001005-P0047",
+      "SU-001006-P0004",
+      "SU-001006-P0006",
+      "SU-001006-P0027",
+      "SU-001008-P0077",
+      "SU-001009-P0004"
+    ],
+    "方竹": [
+      "SU-001003-P0029",
+      "SU-001004-P0017",
+      "SU-001004-P0032",
+      "SU-001030-P0041",
+      "SU-001738-P0015"
+    ],
+    "瓶中界": [
+      "SU-001004-P0029",
+      "SU-001004-P0031",
+      "SU-001004-P0032",
+      "SU-001006-P0001",
+      "SU-001007-P0041",
+      "SU-001007-P0047",
+      "SU-001008-P0003",
+      "SU-001008-P0005",
+      "SU-001008-P0006",
+      "SU-001008-P0019",
+      "SU-001008-P0027",
+      "SU-001008-P0034",
+      "SU-001008-P0040",
+      "SU-001008-P0045",
+      "SU-001008-P0105",
+      "SU-001008-P0107",
+      "SU-001008-P0113",
+      "SU-001008-P0117",
+      "SU-001009-P0002",
+      "SU-001009-P0017",
+      "SU-001010-P0010",
+      "SU-001012-P0033",
+      "SU-001013-P0055",
+      "SU-001017-P0028",
+      "SU-001025-P0012",
+      "SU-001030-P0050",
+      "SU-001037-P0007",
+      "SU-001048-P0027"
+    ]
+  }
+}

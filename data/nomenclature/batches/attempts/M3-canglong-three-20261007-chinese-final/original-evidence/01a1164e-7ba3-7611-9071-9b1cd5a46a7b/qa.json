@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "artifact_type": "read_only_limited_qa",
+  "task_id": "01a1164e-7ba3-7611-9071-9b1cd5a46a7b",
+  "identity": {
+    "source": "stdout.jsonl",
+    "event": "thread.started",
+    "field": "thread_id",
+    "position": "first line",
+    "value": "01a1164e-7ba3-7611-9071-9b1cd5a46a7b",
+    "result": "pass"
+  },
+  "checks": [
+    {
+      "name": "task_input_locks",
+      "result": "pass",
+      "detail": "根B1裁定、P交接锁、C交接锁、C反审及用法反审的当前SHA-256均与派单锁相符。"
+    },
+    {
+      "name": "source_version_hashes",
+      "result": "pass",
+      "detail": "不可变底本、B571中文读本、当前正式patches.json及M2中文快照哈希均与指定版本相符。"
+    },
+    {
+      "name": "stable_paragraph_mapping",
+      "result": "pass",
+      "detail": "三个目标在B571按SU段号定位分别为SU-001253-P0016、第1267章；SU-001265-P0037、第1279章；SU-001406-P0024、第1417章。B571行数比底本多1行，三个对应段内容相同。"
+    },
+    {
+      "name": "baseline_patch_anchors",
+      "result": "pass",
+      "detail": "底本物理行77676、78359、86471分别对应三个目标段；每行的“苍龙”恰好出现1次，当前patches.json在这三行均无既存补丁。"
+    },
+    {
+      "name": "proposal_identifiers",
+      "result": "pass",
+      "detail": "三个提案ID均不与当前patches.json中的patch_id冲突。"
+    },
+    {
+      "name": "active_nomenclature_scope",
+      "result": "pass",
+      "detail": "当前NOM-002145与NOM-002146首锚均为SU-000260；未把三处疑字计作NOM-002145正向用例。NOM-003252锚为SU-001419-P0002，不移挂本地一代朱雀。"
+    },
+    {
+      "name": "write_boundary",
+      "result": "pass",
+      "detail": "新增内容均限本job内的中文P、补丁提案、有限QA及其交接锁；未写正式源文、正式patches.json、生成读本、旧锁、他人稿、已交审稿或冻结稿。"
+    }
+  ],
+  "scope_limit": "有限只读核验，不是全文审计，不是流水线验证，不表示接受或安装。"
+}

@@ -1,0 +1,340 @@
+{
+  "schema": "tp3-v3-bounded-source-first-observations-1",
+  "batch": "B016",
+  "phase": "阶段一：候选前固定原文先行",
+  "status": "冻结，等待生产稿精确指纹",
+  "task_id": "01a0fe19-f8a4-7ff3-b456-3b29f27d5f35",
+  "task_id_verified_from": "本阶段环境CODEX_THREAD_ID",
+  "runtime": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh",
+    "verification_source": "主任务已核验；本任务不另行研究配置",
+    "evidence_path": "build/translation-preparation/tp3-v3/runtime-handoff-verification-20261003.json",
+    "evidence_sha256": "06812442D93AF7CAD9D2C469597C07E3DC5797D9991BD5887BA9AB7C0559AE4E"
+  },
+  "context": {
+    "fresh_context": false,
+    "prior_batches": [
+      "B010",
+      "B012"
+    ],
+    "prior_exposure": "同一任务此前已读两批指定源、受审初选、本人核查及记录所载补充原文；不隐去既有文学判断背景。",
+    "current_batch_candidates_opened": false,
+    "current_batch_production_jobs_opened": false,
+    "parent_observations_opened": false,
+    "other_checks_or_synthesis_opened": false,
+    "belongs_to_b010_b012_calibration": false
+  },
+  "scope": {
+    "batch_start": 481,
+    "batch_end": 512,
+    "batch_sources": 32,
+    "batch_paragraphs": 1913,
+    "batch_characters": 101095,
+    "fixed_source_order": [
+      481,
+      486,
+      496,
+      503,
+      512
+    ],
+    "actual_full_sources": 5,
+    "actual_paragraphs": 271,
+    "actual_characters": 14795,
+    "other_batch_sources_read_in_full": 0,
+    "remaining_unread_full_source_count": 27,
+    "whole_batch_reread_claimed": false
+  },
+  "inputs": [
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    }
+  ],
+  "report": {
+    "path": "docs/research/translation-preparation/tp3-b016-blind.md",
+    "sha256": "F0EBEB7352C49AC6FA80822BF756A506743238E80BCE22C84F7A0E3C6F920B51"
+  },
+  "timing": {
+    "first_clock_utc": "2026-10-02 21:12:11 UTC",
+    "freeze_clock_utc": "2026-10-02 21:22:02 UTC"
+  },
+  "reading": {
+    "helper": "scripts/research/translation-preparation/source_read.py",
+    "runtime_command": "[historical staging]/nlp-py313/Scripts/python.exe -B -X utf8",
+    "calls": [
+      {
+        "sequence": 1,
+        "operation": "window",
+        "start": 481,
+        "end": 481,
+        "paragraphs": 64,
+        "characters": 3163,
+        "first": "SU-000481-P0001",
+        "last": "SU-000481-P0064",
+        "truncated": false
+      },
+      {
+        "sequence": 2,
+        "operation": "window",
+        "start": 486,
+        "end": 486,
+        "paragraphs": 57,
+        "characters": 3130,
+        "first": "SU-000486-P0001",
+        "last": "SU-000486-P0057",
+        "truncated": false
+      },
+      {
+        "sequence": 3,
+        "operation": "window",
+        "start": 496,
+        "end": 496,
+        "paragraphs": 57,
+        "characters": 3213,
+        "first": "SU-000496-P0001",
+        "last": "SU-000496-P0057",
+        "truncated": false
+      },
+      {
+        "sequence": 4,
+        "operation": "window",
+        "start": 503,
+        "end": 503,
+        "paragraphs": 38,
+        "characters": 2159,
+        "first": "SU-000503-P0001",
+        "last": "SU-000503-P0038",
+        "truncated": false
+      },
+      {
+        "sequence": 5,
+        "operation": "window",
+        "start": 512,
+        "end": 512,
+        "paragraphs": 55,
+        "characters": 3130,
+        "first": "SU-000512-P0001",
+        "last": "SU-000512-P0055",
+        "truncated": false
+      }
+    ],
+    "all_body_actually_displayed_and_read": true,
+    "first_fixed_read": {
+      "calls": 5,
+      "paragraphs": 271,
+      "characters": 14795
+    },
+    "repeat_calls": {
+      "calls": 0,
+      "paragraphs": 0,
+      "characters": 0
+    },
+    "display_recovery": {
+      "calls": 0,
+      "paragraphs": 0,
+      "characters": 0
+    },
+    "extra_content_calls": {
+      "calls": 0,
+      "queries": 0,
+      "windows": 0,
+      "paragraphs": 0,
+      "reference_allowance": 24,
+      "reference_is_hard_cap": false
+    },
+    "stage2_content_calls": 0,
+    "truncated": false,
+    "encoding_problems": false,
+    "failed_read_retries": 0,
+    "unique_paragraphs": 271,
+    "unique_characters": 14795,
+    "metadata_note": "输入哈希、任务ID、只读库长度与锚点核验不计原文阅读；503源完整显示38段，没有把短源当截断。",
+    "token_usage": "未取得可核的本阶段token用量，不以估计代替实读成本。"
+  },
+  "preparation_hypotheses": [
+    {
+      "id": "B016-O01",
+      "title": "紫系老七、天运七子及对手误认的称谓边界",
+      "anchors": [
+        "SU-000496-P0013",
+        "SU-000496-P0024",
+        "SU-000512-P0015",
+        "SU-000512-P0019",
+        "SU-000512-P0049",
+        "SU-000512-P0050",
+        "SU-000512-P0054"
+      ],
+      "minimum_judgment": "紫系老七在本场为王林称谓，天运七子封号则以反事实未获语气回顾；黑衣男子先误认大罗剑宗、后改认王林，不能改写先前认知。",
+      "proposed_use": "相关称谓出现时防止简称合并、归属混写与提前揭示。",
+      "limit": "封号竞争现场和选拔规则未读，不补七系组织结构。",
+      "status": "用途提议，待阶段二核候选"
+    },
+    {
+      "id": "B016-O02",
+      "title": "灰气调动、生之烙印与寂灭指的具体动作和数量",
+      "anchors": [
+        "SU-000512-P0011",
+        "SU-000512-P0029",
+        "SU-000512-P0032",
+        "SU-000503-P0024",
+        "SU-000503-P0025",
+        "SU-000496-P0043",
+        "SU-000496-P0054"
+      ],
+      "minimum_judgment": "512源三道中调两道化两层护体烙印；503源灰气化符抗压但未点名；496源寂灭指引回血手之力再灌入对手鬼头。不要凭灰色或生字增加同一性、治愈、复活或永久消耗规则。",
+      "proposed_use": "涉及计数、护体与攻击时保留动作者、受事及法名边界。",
+      "limit": "灰气获得、增长、转换、复用条件及全套机制未核，不将相隔源中的二道和三道直接编成已知增长史。",
+      "status": "用途提议，待阶段二核候选"
+    },
+    {
+      "id": "B016-O03",
+      "title": "东海潮汐的当地词义、物质与赤芒范围",
+      "anchors": [
+        "SU-000503-P0001",
+        "SU-000503-P0021",
+        "SU-000503-P0030",
+        "SU-000503-P0038"
+      ],
+      "minimum_judgment": "本场海、潮汐和似泉眼形象围绕星空漂浮之物与青气组织；赤芒牵动以其覆盖范围及无主为限制，残次与否不限，距离未明。",
+      "proposed_use": "防止补写海水海岸、把比喻直接实体化，或把范围扩大为全星空所有物。",
+      "limit": "未查其他场景是否补充海的物质性质；不制作空间图、周期机制和宝物史。",
+      "status": "用途提议，待阶段二核候选"
+    }
+  ],
+  "normal_reading_observations": [
+    {
+      "source": 481,
+      "anchors": [
+        "SU-000481-P0003",
+        "SU-000481-P0038",
+        "SU-000481-P0040",
+        "SU-000481-P0048",
+        "SU-000481-P0051",
+        "SU-000481-P0057",
+        "SU-000481-P0060"
+      ],
+      "judgment": "第三步唯一者限天运子见闻；引仙术历史为其自述；演示对象由凌天候转到弟子，保留礼语与动作。三转金仙之力与固有仙力交错，不推全体统一转化；不以站立表现做永久排名。"
+    },
+    {
+      "source": 486,
+      "anchors": [
+        "SU-000486-P0024",
+        "SU-000486-P0034",
+        "SU-000486-P0035",
+        "SU-000486-P0042",
+        "SU-000486-P0050",
+        "SU-000486-P0057"
+      ],
+      "judgment": "三峰与三叉戟相似、否认及反疑依次保留，不确认同一物；不瞬移为考验规则，碎仙之地限峰顶百步。寒气转心冷、浮行转破冰的感官推进照常处理。"
+    },
+    {
+      "source": 496,
+      "anchors": [
+        "SU-000496-P0004",
+        "SU-000496-P0008",
+        "SU-000496-P0025",
+        "SU-000496-P0027",
+        "SU-000496-P0030"
+      ],
+      "judgment": "瞬移危险不等绝禁，灰气穿入将成的空间波纹不证明无条件追踪。石方和矮老者的判断不同；放离一个不扩成全体，兑现结果未见。不同晚辈反应不统一。"
+    },
+    {
+      "source": 503,
+      "anchors": [
+        "SU-000503-P0008",
+        "SU-000503-P0017",
+        "SU-000503-P0028",
+        "SU-000503-P0032"
+      ],
+      "judgment": "保留声响累积、瞬间、青柱崩为非血色骄阳红的推进；不受旋转迷惑不等于免威压。暂不另做通用色彩卡。"
+    },
+    {
+      "source": 512,
+      "anchors": [
+        "SU-000512-P0004",
+        "SU-000512-P0005",
+        "SU-000512-P0021",
+        "SU-000512-P0024",
+        "SU-000512-P0053",
+        "SU-000512-P0055"
+      ],
+      "judgment": "禁幡补阵不换成魂幡收魂；多种兵器与招式的主体、时序分清。元神比较和胜负估量保持来源；保命法宝多一条命的比喻带差距条件，不增写必复活一次。"
+    }
+  ],
+  "exact_unknowns": [
+    {
+      "anchors": [
+        "SU-000481-P0011",
+        "SU-000481-P0012"
+      ],
+      "issue": "禁法与仙术对照中实写仙玉，未核内部回用及其他见证，不校字。"
+    },
+    {
+      "anchors": [
+        "SU-000481-P0063",
+        "SU-000481-P0064"
+      ],
+      "issue": "麒麟出现后尊魂幡回应咆哮，未确认具体魂及双方联系，不补同源亲缘。"
+    },
+    {
+      "anchors": [
+        "SU-000486-P0027",
+        "SU-000486-P0034"
+      ],
+      "issue": "三峰是否就是记忆中的三叉戟所化保持不确定，不追完整器物史。"
+    },
+    {
+      "anchors": [
+        "SU-000512-P0012",
+        "SU-000512-P0049",
+        "SU-000512-P0051"
+      ],
+      "issue": "黑衣男子完整姓名、封号竞争现场、禁法取得经过未核；只保留本源罗某及回顾程度。"
+    },
+    {
+      "anchors": [
+        "SU-000496-P0020",
+        "SU-000496-P0023",
+        "SU-000512-P0011",
+        "SU-000512-P0029",
+        "SU-000512-P0032"
+      ],
+      "issue": "灰气完整名称和生成转换复用未核；不把两道护体直接定义为永久消耗，三道灰气与三转之力或第三步不按数字强行对应。"
+    }
+  ],
+  "mechanical_validation": {
+    "status": "pass",
+    "anchors_including_full_source_range_interiors": 271,
+    "all_report_anchors_exist_and_within_fixed_read_scope": true,
+    "window_character_counts_verified": true,
+    "batch_counts_verified": true,
+    "input_hashes_verified": true
+  },
+  "constraints": {
+    "chinese_only": true,
+    "external_or_english_sources_used": false,
+    "prior_locked_files_modified": false,
+    "source_or_formal_outputs_modified": false,
+    "db_write_or_cache": false,
+    "only_assigned_outputs_written": true,
+    "no_codex_cli_started": true,
+    "no_config_changes": true,
+    "no_delegation_or_auxiliary_contact": true,
+    "formal_approval_claimed": false,
+    "tp3_complete_claimed": false
+  },
+  "next_action": "冻结后等待主任务提供精确生产稿及记录指纹，再按有界分派进入阶段二；不自行开始。"
+}

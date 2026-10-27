@@ -1,0 +1,515 @@
+{
+  "schema_version": 1,
+  "task_id": "01a12995-0033-79f0-908c-11f7f7f5b094",
+  "identity_source": "this job's stdout.jsonl first thread.started.thread_id",
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "BEEA3016B68396553EC7D3CEB39D5FDA505FA161B55B8870304EDF337D9D2D80",
+      "bytes": 10260,
+      "role": "workspace instructions"
+    },
+    {
+      "path": "build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-02/candidate/delivery.md",
+      "sha256": "84021AB1867C2E3480BF387232A1F7B8BD60A20DCDAEFBEBCE139A775942D8B7",
+      "bytes": 4491,
+      "role": "frozen candidate delivery statement"
+    },
+    {
+      "path": "build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-02/candidate/handoff-locks.json",
+      "sha256": "18587319442054AEBC3B63510798B91E9FCA5E974217B28032966409533CBA5E",
+      "bytes": 31058,
+      "role": "frozen candidate input/output lock"
+    },
+    {
+      "path": "build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-02/prepare_source_candidate.py",
+      "sha256": "7449A0F12D013B138625BC91C68513B7B2489D599A1C34A318778CA393C71C46",
+      "bytes": 92278,
+      "role": "frozen preparation script; local copy differs only at TASK_ID"
+    },
+    {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "bytes": 20375366,
+      "role": "immutable Chinese baseline"
+    },
+    {
+      "path": "data/editorial/patches.json",
+      "sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA",
+      "bytes": 170866,
+      "role": "current formal patch ledger"
+    },
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+      "bytes": 20375172,
+      "role": "current formal critical text"
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "4D6960D72CB039F5C23557820204448EAB82B8301E06C9F21AC8B3FEB40328BD",
+      "bytes": 80835297,
+      "role": "current formal paragraph manifest"
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "sha256": "8DCBAE75A03321343D21F290B8DA3E9B5262866D620DCB47FC9A3C8D095E9E20",
+      "bytes": 1370066,
+      "role": "current formal source-unit manifest"
+    },
+    {
+      "path": "data/editorial/m2-chinese-nomenclature-snapshot.json",
+      "sha256": "D82BBFAF5F9B75215B8B14554910505DEE2CC6DA500A3E3E5DF60ED7833245FA",
+      "bytes": 1308,
+      "role": "read-only M2 snapshot"
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "sha256": "B614575A80AB01119019D0C228A26513F5DC1909D8489F4886DADA2D937E761A",
+      "bytes": 846305,
+      "role": "unchanged standard source pipeline"
+    }
+  ],
+  "inherited_frozen_candidate_lock": {
+    "path": "build/cli-construction/m3-frozen-delivery-and-source-20261011-do/job-02/candidate/handoff-locks.json",
+    "sha256": "18587319442054AEBC3B63510798B91E9FCA5E974217B28032966409533CBA5E",
+    "bytes": 31058,
+    "verified_input_count": 57,
+    "verified_output_count": 64
+  },
+  "outputs": [
+    {
+      "path": "candidate-reproduction-01/baseline-patches.json",
+      "sha256": "7A44AE5DE77FC6EAD45235B8E885F72B08D7EE810AD1F063808ECFCFF01CF4CA",
+      "bytes": 170866,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/candidate-build/manifests/paragraphs.jsonl",
+      "sha256": "EBE43470FE1D43775AB76999A4E1C69BE93487AC96F20287F88C80C5C70C9204",
+      "bytes": 80836323,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/candidate-build/manifests/paratext.jsonl",
+      "sha256": "2F4F0903AF2A8308A7E7A96248DFC41B52C4304E703CF436B609CCFACCF157F6",
+      "bytes": 4812,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/candidate-build/manifests/patch-log.jsonl",
+      "sha256": "D4A67C788263CB54E1597ECEB0D72DD3DFDC54DD69A25FE58C61F45ED9004773",
+      "bytes": 113596,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/candidate-build/manifests/source-units.jsonl",
+      "sha256": "EA5035101542553EB03324434E023E7B57A21A11868B577740519E84A03FAB64",
+      "bytes": 1370066,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/candidate-build/manifests/volumes.jsonl",
+      "sha256": "7AF50FDDF0B3C4DC26473CA1BD4D2BC1EBA2B66218B885553C27046AD4DE3180",
+      "bytes": 3498,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/candidate-build/zh-critical.txt",
+      "sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+      "bytes": 20375178,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/candidate-patch-additions.json",
+      "sha256": "E1592C942B01F23B0559468FB0135151C25BADB025D387757E6167B3E9B2E641",
+      "bytes": 25002,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/candidate-patches.json",
+      "sha256": "EDEE72D5AE94D31E4DEF6242BD83AC677088E9AA59F22135D3B976ED4B653586",
+      "bytes": 194072,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/candidate-project.json",
+      "sha256": "AAB16D2F8D92E01108A57F79531FDC9480A9C851546EC31362D9BAD4F53C35B9",
+      "bytes": 1271,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/delivery.md",
+      "sha256": "3B05E02CC4E0C2CC69A084D676B732EDBB435A1DDD8208D283EF483FA928622B",
+      "bytes": 4507,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/non-source-dispositions.json",
+      "sha256": "8D9D2372EA359101491BAE817A1BC7A4DB73006A9C48C5933056D0A70533003E",
+      "bytes": 7349,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/pipeline-root/data/editorial/issues.tsv",
+      "sha256": "EC563CF6AD90FE6E7BD42C618ED15722907445924E3435C9691256AC3D33F78C",
+      "bytes": 62445,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/pipeline-root/data/source/baseline.json",
+      "sha256": "88539CA58C17B9B41A1C8054E7A4A843D627E9671787BB7D33DB65146D552EF2",
+      "bytes": 841,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/pipeline-root/source-cleaning-log.md",
+      "sha256": "9882E8104C0F2FFAA38F0D3CDA1C0B2AEF03BF936A0493610B7BCBDB180F3E8A",
+      "bytes": 11578,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/pipeline-root/仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3",
+      "bytes": 20375366,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/read-only-verification.json",
+      "sha256": "2C6FE2C616444B7AD01B1A46A735621072B876FA194EFE220CF0FD9DDBCB03FD",
+      "bytes": 6250,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-patch-lineage.json",
+      "sha256": "93DFF13C057F7356F06C2287D130D0D5A360478D5C9EED81FF06BA4F04310F7B",
+      "bytes": 194265,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-1518-camp-source-20261007-db/job-01/patch-candidate.json",
+      "sha256": "02AEC0C9A22C47DEC3B806AA4F66592EE22B75991EA988E5C1A9C4C160364F08",
+      "bytes": 3502,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-1518-camp-source-20261007-db/job-01/producer.md",
+      "sha256": "2B6BF9ECE3347A5511C407760992B2F1125B32319FBBDB995721A50A795F904B",
+      "bytes": 5947,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-1518-camp-source-20261007-db/job-01/reading-scope.md",
+      "sha256": "A8582ACA0C020CBDFD6AB1BDEB36CBF75403382D94E6690FA9B984D22B1FA094",
+      "bytes": 1635,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-670-container-evidence-20261007-cz/job-01/patch-candidate-670P55.json",
+      "sha256": "80C563F9E7A40B74CAC0F421D80A13A8CDEDF08389D52DBA87824B1AF0D4F788",
+      "bytes": 2408,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-670-container-evidence-20261007-cz/job-01/replacement-670P55.json",
+      "sha256": "A8FF0FAA53CCE775BD0A8BEC6F2195E02D3C4D99B472B9F6437E699B9B29ED28",
+      "bytes": 2461,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-670-container-evidence-20261007-cz/job-01/rework-670P55.md",
+      "sha256": "BADC9F27D299155D9E16BA714F7AC9F7A47743AE109C6A93D0C17C7956275626",
+      "bytes": 3942,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-canglong-three-occurrences-chinese-20261007-cm/job-01/p-review.md",
+      "sha256": "50A9FE2F904A11CC2A62F831F7B362B496591C9E1089D785DE70316B12B39D41",
+      "bytes": 12489,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-four-ready-successor-counters-20261007-da/job-04/counter-review.md",
+      "sha256": "C092FCB9CBFC6CB1F02E69D50131E421F83A05E044147DFEE95B75311EC4D7C1",
+      "bytes": 11105,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-measures-local-rework-producer-20261007-aq/job-02/patch-proposals.json",
+      "sha256": "D94AA75A30D3BF5AACD969B699F1C1C6751F474D4079BAE6E223D7389A48F6A2",
+      "bytes": 2505,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-measures-local-rework-producer-20261007-aq/job-02/producer.md",
+      "sha256": "09787A8475FADE76F7771BCCDFC4D99ACD935BAF540F4F0E6A58054931B8ABF2",
+      "bytes": 10766,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-measures-local-rework-producer-20261007-aq/job-02/scope-anchors.json",
+      "sha256": "B448180CEC40A74CB1DDE52C316FABEDCDC1F286237433DDEA1D8C6E82D1E886",
+      "bytes": 15218,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-org-chinese-titles-local-counter-20261007-cb/job-01/anchors.json",
+      "sha256": "8782C6CC4C330EFE160EAE8FFA0C88650DEF4707D5239AB4079A972939F0A928",
+      "bytes": 6385,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-org-chinese-titles-local-counter-20261007-cb/job-01/patch-proposals.json",
+      "sha256": "A2C1A92D266AE8E122209CF6EEC21D72E848E5C9BBAB36BD2EA409BAC0E586AD",
+      "bytes": 3563,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-org-chinese-titles-local-counter-20261007-cb/job-01/producer.md",
+      "sha256": "A9A1B81E4C872AA961E8F6760207AC1EB75FF2FED750FF16859FC985DEFD5DD6",
+      "bytes": 15999,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-persons-chinese-local-producer-20261007-bt/job-01/patch-anchors.json",
+      "sha256": "358790A92E5121E5819ED706A38CEE9CB9593D0577AEBA54023109606B0749EA",
+      "bytes": 26681,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-persons-chinese-local-producer-20261007-bt/job-01/patches.proposed.json",
+      "sha256": "3EE1199AD1969A0623CD4E3B337EE5ABF083D176D23E685B0724150F2A43E393",
+      "bytes": 11353,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-persons-chinese-local-producer-20261007-bt/job-01/producer.md",
+      "sha256": "71CDBCB36D4E9B7541DC36F20F2710E0C731257C023B4118EBC89FA09352FEE5",
+      "bytes": 20197,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-ready-counters-species-local-20261007-by/job-03/local-chinese-production.md",
+      "sha256": "1CCBE56F403BA40DF2B7E8BBB5C8CFA6D9F2B0567303A03AE201CE18BE7C8729",
+      "bytes": 11856,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-ready-counters-species-local-20261007-by/job-03/source-anchors.json",
+      "sha256": "035F894D10F75851BD29CDFAC1D0A1493623799F4654E2DF75672758B5567CCB",
+      "bytes": 11097,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-ready-counters-species-local-20261007-by/job-03/source-patches.proposed.json",
+      "sha256": "1CB7B913B475C17728A9870F0636F320DD6F5F6FF8A461A33879DF4B59D7CD5A",
+      "bytes": 4912,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-resumed-four-counters-20261011-dd/job-03/counter-review.md",
+      "sha256": "7733092DD91CC0F3C6FF0CFD7855C588D6DC3BEB945D4A9B9FEFB66C2440992B",
+      "bytes": 10313,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-six-ready-counters-20261007-cc/job-01/counter-review.md",
+      "sha256": "0AE85177775D604AF52811094641F1C0636778153CA674A3C143EA544A576AD1",
+      "bytes": 12235,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/build/cli-construction/m3-six-ready-counters-20261007-cc/job-05/counter-review.md",
+      "sha256": "1D02D3C035B6F74FE921B17F942346779E71FDB9DA368D1D0CD0A8FC7FB8D80E",
+      "bytes": 12901,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-1518-camp-20261011-chinese-final/adjudication.md",
+      "sha256": "D3A60A752E89DA5CCE8AD640848AB003A6DB0446E210A52FBB4FBFBAF43067EF",
+      "bytes": 4469,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-670-container-20261011-chinese-final/adjudication.md",
+      "sha256": "3DC2AE646515F33057147F260014C0461D4DFA1073605E8AA185104DF0EE39EB",
+      "bytes": 4806,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-brush-20261011-chinese-final/adjudication.md",
+      "sha256": "D9CF2D3493E97E6FE654ED00CBA374A5BCCDB082C46CA3E9DD0F93499148926E",
+      "bytes": 3100,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-canglong-20261007-chinese-local/adjudication.md",
+      "sha256": "A6C9590D3BE665B408F4140AA7EE6EBF129F1F37718BBBDA6440779147074961",
+      "bytes": 3234,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-canglong-three-20261007-chinese-final/adjudication.md",
+      "sha256": "DA770211533C9C7A6973FA28679B0AB5B20861BEA4BBFAC37DB98D69A0C5C14A",
+      "bytes": 4074,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-canglong-three-20261007-chinese-final/counter-review.locked.md",
+      "sha256": "D69AD6AD0D2D04FED93453E025CDD6BA52CB1B8EC23ED6803C0822D52C9A055C",
+      "bytes": 11737,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-canglong-three-20261007-chinese-final/patch-proposal.locked.json",
+      "sha256": "ADD599AB89562E5DF38764342AE1C1D64F79203694D99F3998B5073817BD48B3",
+      "bytes": 3093,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-ghost-illusion-20261007-chinese-final/adjudication.md",
+      "sha256": "25C6F641632856C33D2A084B52CB5F6770016AB5B08959F9617344E018507E5F",
+      "bytes": 3150,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-hualing-20261007-chinese-local/adjudication.md",
+      "sha256": "1519072FAA334495A015F310898D42A339EA010DBEA9EE677162B904B49A6243",
+      "bytes": 3265,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-ji-20261007-chinese-final/adjudication.md",
+      "sha256": "B62FF4CEF045D71B0FEBA2826347B77FBEABDEA603CB6D75E0F2F28D2FCBDF8D",
+      "bytes": 3423,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-measures-20261007-chinese-local/adjudication.md",
+      "sha256": "5E882D8B252C84820AA92046CEE2F63B1279B71A4519E394FD8ECD269B667F28",
+      "bytes": 3990,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-measures-20261007-chinese-local/counter-review.md",
+      "sha256": "0CB21A8884AF1159408D6A75B44E3265F861AD18894EB641CE41A978593F6DED",
+      "bytes": 17944,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-organizations-20261007-chinese-final/adjudication.md",
+      "sha256": "AA854C7646D36CAE2C49150CAE77E9A26748D2F8B10B1A086A2D62B345183CE4",
+      "bytes": 5591,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-organizations-additions-20261011-chinese-final/adjudication.md",
+      "sha256": "9401730D18118DF5B6C1B0DFC54B86E11D112503F75D2D3E491A59A6E0D733E3",
+      "bytes": 10557,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-organizations-additions-20261011-chinese-final/C-DD-counter-review.md",
+      "sha256": "4751D104D75A90C26B7ED48728EFCF784FBAC39460D80A8D7A7A53492267B82A",
+      "bytes": 8152,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-organizations-additions-20261011-chinese-final/P-CX-payload-proposals.jsonl",
+      "sha256": "6FD4E0E5B6001803F6893D018F3FBA6738103087140FDC16FF78D614599E9BD1",
+      "bytes": 32750,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-organizations-additions-20261011-chinese-final/P-CX-screening.md",
+      "sha256": "B6C071FEE59A31E446E21AD6CA34C7F8FF766061DF52EC9AF3B34145BC1B90EF",
+      "bytes": 18350,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-persons-20261007-chinese-local-final/adjudication.md",
+      "sha256": "225ED5EB75A36AB500DDCE0CAFF199893589EFC2E0B28E0BEE22C8ED51E227E1",
+      "bytes": 5762,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-persons-20261007-chinese-local-final/counter-review.md",
+      "sha256": "588A5850D8041AD7EB3CAB5E32AEA943C645AD48E7BA5EA6720533F9983E9DD1",
+      "bytes": 20389,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-places-20261007-chinese-partial/adjudication.md",
+      "sha256": "F790DEC8B10FB0231F4B544FE1921DB9465C021D921EA221B7CCFD752850A62B",
+      "bytes": 4344,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-qianfeng-20261007-chinese-local/adjudication.md",
+      "sha256": "19F1E964F792F50C389615A58B0E4F62FFE4C2F45975376F0E947F33AD66E1F5",
+      "bytes": 3450,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-records/data/nomenclature/batches/attempts/M3-species-20261007-chinese-local/adjudication.md",
+      "sha256": "0F83C5C2D854308F354E8B3A0E6C9C8096D4226127C1418FF1DE3E24DA37D337",
+      "bytes": 3933,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "candidate-reproduction-01/source-version-impact.json",
+      "sha256": "8F7FFEC531ABC119DB464E0E03C6EEBDC1B2207E6E3D0A7818C3BC3957D025EE",
+      "bytes": 26176,
+      "role": "mechanically reproduced candidate output"
+    },
+    {
+      "path": "verification.md",
+      "sha256": "63132BB7BEC25F304D8D44DDF00D1E308FFAA896AFCBFAE0ED68BBE588AF59B8",
+      "bytes": 6882,
+      "role": "independent mechanical verification report"
+    },
+    {
+      "path": "prepare_source_candidate.py",
+      "sha256": "88CF6605ADCE5C898B9C309E25F79D556B1ADD3F99C53EBD9FC5A6B85A5803FE",
+      "bytes": 92278,
+      "role": "local reproduction script; TASK_ID-only adaptation"
+    },
+    {
+      "path": "build/verify_candidate.py",
+      "sha256": "E4D920C66CD2DFDEC8FE3FA5C2F3257CC22ED02724C1529DE19CE82A01FA664A",
+      "bytes": 31003,
+      "role": "task-specific deterministic verification code"
+    },
+    {
+      "path": "build/lock_delivery.py",
+      "sha256": "0F362EE1BDDCEF718BA8F5F92E753EF241D6CB01787C051D6C295FEA0DAE1EF6",
+      "bytes": 8289,
+      "role": "task-specific input/output lock writer"
+    },
+    {
+      "path": "build/verification-results.json",
+      "sha256": "42B1DDB28391728ED8F298CB505F5C7A80238062EC0842886D09EBB82992606A",
+      "bytes": 43155,
+      "role": "read-only verification result"
+    },
+    {
+      "path": "build/patch-diff.json",
+      "sha256": "272E1BD3917B72A0CC3425D20A9995A010D964C07656F6BBA5D046CFA2B80F88",
+      "bytes": 105749,
+      "role": "exact patch and source-line differences"
+    },
+    {
+      "path": "build/source-unit-manifest-diff.json",
+      "sha256": "C0A37A74CA23EBFC2BA1BA05FCCFC0D76CA79FAB5A1AAFDD107D547BBF42BAD8",
+      "bytes": 25157,
+      "role": "exact source-unit manifest differences"
+    },
+    {
+      "path": "handoff-locks.json",
+      "sha256": "07B87DAE34B649CB93DA3C6C5F46D01640B463DAE0844E531358941B7F2A20B8",
+      "bytes": 71722,
+      "role": "job handoff and inherited input/output locks"
+    }
+  ],
+  "self_lock": "excluded because a file cannot contain its own final hash"
+}

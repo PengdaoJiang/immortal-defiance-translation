@@ -1,0 +1,77 @@
+{
+  "component_only": true,
+  "actual_27_outputs_pass": true,
+  "real_12_rows_and_complete_source_M1_precheck_pass": true,
+  "old_critical_standard_reconstruction": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+  "new_critical": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+  "actual_unchanged_M1_artifact_errors": [],
+  "changed_four_refusals": [
+    {
+      "batch_id": "M1-V01-01",
+      "rejected": true,
+      "error": "M1 source inheritance cannot replace a changed package or unbound ledger"
+    },
+    {
+      "batch_id": "M1-V01-04",
+      "rejected": true,
+      "error": "M1 source inheritance cannot replace a changed package or unbound ledger"
+    },
+    {
+      "batch_id": "M1-V01-05",
+      "rejected": true,
+      "error": "M1 source inheritance cannot replace a changed package or unbound ledger"
+    },
+    {
+      "batch_id": "M1-V02-01",
+      "rejected": true,
+      "error": "M1 source inheritance cannot replace a changed package or unbound ledger"
+    }
+  ],
+  "additional_refusals": [
+    {
+      "case": "missing reference",
+      "rejected": true,
+      "error": "M2 source predecessor requires the exact three source evidence paths"
+    },
+    {
+      "case": "outside workspace",
+      "rejected": true,
+      "error": "M2 source predecessor requires the exact three source evidence paths"
+    },
+    {
+      "case": "wrong prior critical",
+      "rejected": true,
+      "error": "M2 source predecessor old/new critical binding differs"
+    },
+    {
+      "case": "wrong after critical",
+      "rejected": true,
+      "error": "M2 source predecessor old/new critical binding differs"
+    },
+    {
+      "case": "same source is not this cross-source context",
+      "rejected": true,
+      "error": "M2 source predecessor old/new critical binding differs"
+    },
+    {
+      "case": "missing real four current M1 chains",
+      "rejected": true,
+      "error": "M1 source successor lacks actual accepted new chain: M1-V01-01"
+    },
+    {
+      "case": "old PROJECT cannot accept new source",
+      "rejected": true,
+      "error": "M2 source transaction requires the actual new PROJECT chain and exact 24 predecessors"
+    },
+    {
+      "case": "missing exact 24 predecessor set",
+      "rejected": true,
+      "error": "M2 source transaction requires the actual new PROJECT chain and exact 24 predecessors"
+    }
+  ],
+  "all_old_definitions_AST_unchanged": true,
+  "explicit_M1_call_shape_verified_not_executed_as_whole_QA": true,
+  "new_M2_PROJECT_positive": false,
+  "M2_M3_transaction_or_old_guard_run": false,
+  "formal_writes_or_build_guard_fullQA_assemble_Git": false
+}

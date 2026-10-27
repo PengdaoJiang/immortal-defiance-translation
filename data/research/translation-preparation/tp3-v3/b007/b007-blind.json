@@ -1,0 +1,51 @@
+{
+  "schema": "tp3-b007-blind-v1",
+  "status": "frozen",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "task_id_source": "当前运行环境 CODEX_THREAD_ID",
+  "frozen_at_utc": "2026-10-02T19:05:19Z",
+  "checker_continuity": "同一检查线程此前已完成 B001、B002、B003、B005 盲抽及相应生产稿核对；B005阶段还仅读过B004检查稿C05段。不是全新独立上下文。",
+  "phase_order": "先按预定顺序完整盲读三个源并冻结；本阶段未读取 B007 初选稿、记录、其他任务核查稿或根任务札记。",
+  "batch_metadata_only": {
+    "batch_id": "B007",
+    "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "ordinal_range": [193, 224],
+    "sources": 32,
+    "paragraphs_expected_for_batch": 2802,
+    "characters_expected_for_batch": 169453,
+    "first_anchor": "SU-000193-P0001",
+    "last_anchor": "SU-000224-P0088",
+    "preselected_sample_ordinals": [193, 208, 224],
+    "metadata_source": "data/research/translation-preparation/tp3-source-scope-v3.json; 代码仅提取 B007 范围字段"
+  },
+  "actual_reads": [
+    {"order": 1, "source": "SU-000193", "paragraphs": 167, "characters": 9321, "first": "SU-000193-P0001", "last": "SU-000193-P0167", "complete_display_verified": true, "truncation_recovery": null},
+    {"order": 2, "source": "SU-000208", "paragraphs": 107, "characters": 6314, "first": "SU-000208-P0001", "last": "SU-000208-P0107", "complete_display_verified": true, "truncation_recovery": null},
+    {"order": 3, "source": "SU-000224", "paragraphs": 88, "characters": 5198, "first": "SU-000224-P0001", "last": "SU-000224-P0088", "complete_display_verified": true, "truncation_recovery": null}
+  ],
+  "actual_totals": {"sources": 3, "paragraphs": 362, "characters": 20833, "reader_window_calls": 3, "additional_reference_calls": 0, "additional_reference_budget": 24},
+  "independent_observations": [
+    {"anchors": ["SU-000193-P0001", "SU-000193-P0008"], "assessment": "邱四平称龟形荒兽为玄武，王林按古神记忆称其为啼兽；保留说话者知识和称谓差异，不先做同义归并。"},
+    {"anchors": ["SU-000193-P0119", "SU-000193-P0129", "SU-000193-P0145", "SU-000193-P0165"], "assessment": "亲历的极境神识攻击金丹、残卷作者理论及王林个人推断须分层；不把单一残卷判断写成全书定律。"},
+    {"anchors": ["SU-000208-P0001", "SU-000208-P0008", "SU-000208-P0012", "SU-000208-P0013"], "assessment": "现称夺天七鼎、古卷传说的夺天九鼎和李慕婉所制七龙丹鼎须保留名称、数目与传说归属，不推补器具关系。"},
+    {"anchors": ["SU-000224-P0041", "SU-000224-P0043", "SU-000224-P0056", "SU-000224-P0059"], "assessment": "藤八、藤六是可在核心弟子挑战中转手的编号名；不默认是本名或出生排行，不扩成全族继承史。"}
+  ],
+  "not_selected": [
+    {"anchors": ["SU-000208-P0032", "SU-000208-P0034", "SU-000208-P0097", "SU-000208-P0104"], "assessment": "祭丹与血祭的本地差异已由邻文直接解释，普通段落处理足够，本轮不单立可复用约束。"},
+    {"anchors": ["SU-000208-P0086", "SU-000208-P0096"], "assessment": "丹封天时、地利和时间不准的限制均在本地文本明示；无需先追全套炼丹史。"}
+  ],
+  "input_hashes": [
+    {"path": "AGENTS.md", "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"},
+    {"path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md", "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"},
+    {"path": "docs/research/translation-preparation/criteria-v3.md", "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"},
+    {"path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md", "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"},
+    {"path": "data/research/translation-preparation/tp3-source-scope-v3.json", "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"},
+    {"path": "scripts/research/translation-preparation/source_read.py", "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"},
+    {"path": "build/zh-critical.txt", "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"}
+  ],
+  "outputs": [
+    {"path": "docs/research/translation-preparation/tp3-b007-blind.md", "sha256": "94E5307FF604F5ADC1314F164FF12856D346CE45D9DF60E558DCC89FF4B56A7F"},
+    {"path": "build/translation-preparation/tp3-v3/b007-blind.json", "self_sha256": null, "note": "记录自身哈希在冻结回报中提供，避免自引用。"}
+  ],
+  "limits": ["只实际完整阅读预定的 SU-000193、SU-000208、SU-000224 三源，不声称独立读完 B007 其余 29 源或全批 32 源。", "未读 B007 初选稿或生产记录，未做全书查询或外部检索，未生成英文。"]
+}

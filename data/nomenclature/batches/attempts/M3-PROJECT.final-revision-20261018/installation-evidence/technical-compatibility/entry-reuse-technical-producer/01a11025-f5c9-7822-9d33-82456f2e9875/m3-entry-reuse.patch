@@ -1,0 +1,129 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -23,6 +23,19 @@
+ from datetime import datetime, timedelta, timezone
+ from pathlib import Path
+ from typing import Any, Callable, Iterable, Sequence
++
++try:
++    from scripts.m3_m2_validation_reuse import (
++        M3M2AcceptanceReuseError,
++        M3M2AcceptanceReuseProof,
++        capture_m3_m2_acceptance_reuse,
++        require_or_reuse_m3_m2_acceptance,
++    )
++except ModuleNotFoundError:  # Direct execution: python scripts/novel_pipeline.py
++    from m3_m2_validation_reuse import (  # type: ignore[no-redef]
++        M3M2AcceptanceReuseError, M3M2AcceptanceReuseProof,
++        capture_m3_m2_acceptance_reuse, require_or_reuse_m3_m2_acceptance,
++    )
+ 
+ try:
+     from scripts import pipeline_governance as _pipeline_governance
+@@ -6130,6 +6143,34 @@
+     )
+ 
+ 
++def m3_n2n4_m2_input_projection(
++    item_owners: dict[str, dict[str, str]],
++    tables: dict[str, list[dict[str, str]]],
++) -> dict[str, Any]:
++    """Return an ephemeral M2-input witness; it does not alter manifest hashes."""
++    return {
++        "items": [
++            {key: value for key, value in item_owners[item_id].items() if key != "_line_number"}
++            for item_id in sorted(item_owners)
++        ],
++        "forms": sorted(
++            ({key: value for key, value in row.items() if key != "_line_number"}
++             for row in tables["forms"]),
++            key=lambda row: row.get("form_id", ""),
++        ),
++        "chinese_origins": sorted(
++            ({key: value for key, value in row.items() if key != "_line_number"}
++             for row in tables["chinese-origins"]),
++            key=lambda row: row.get("claim_id", ""),
++        ),
++        "name_analysis": sorted(
++            ({key: value for key, value in row.items() if key != "_line_number"}
++             for row in tables["name-analysis"]),
++            key=lambda row: row.get("name_analysis_id", ""),
++        ),
++    }
++
++
+ def m3_n2n4_batch_input_manifest_sha256(
+     batch_id: str,
+     item_ids: Sequence[str],
+@@ -6137,10 +6178,23 @@
+     item_owners: dict[str, dict[str, str]],
+     tables: dict[str, list[dict[str, str]]],
+     m2_snapshot_path: Path = M2_NOMENCLATURE_SNAPSHOT_PATH,
++    _m2_acceptance_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None,
+ ) -> str:
+     snapshot = load_json(m2_snapshot_path)
+     if snapshot.get("schema_version") == 2:
+-        require_m2_external_acceptance_for_m3(m2_snapshot_path)
++        proof, scope = _m2_acceptance_reuse or (None, None)
++        try:
++            require_or_reuse_m3_m2_acceptance(
++                require_m2_external_acceptance_for_m3,
++                proof=proof,
++                scope=scope,
++                snapshot_path=m2_snapshot_path,
++                pipeline_path=Path(__file__),
++                critical_sha256=snapshot.get("source_critical_sha256", ""),
++                input_projection=m3_n2n4_m2_input_projection(item_owners, tables),
++            )
++        except M3M2AcceptanceReuseError as exc:
++            raise PipelineError(f"M3 M2 acceptance reuse rejected: {exc}") from exc
+     if snapshot.get("status") != "captured":
+         raise PipelineError("M3 input manifest requires the captured M2 snapshot")
+     return canonical_payload_sha256(
+@@ -6182,6 +6236,7 @@
+     dossier_path: str,
+     subject_sha256: str,
+     m2_snapshot_path: Path = M2_NOMENCLATURE_SNAPSHOT_PATH,
++    _m2_acceptance_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None,
+ ) -> dict[str, Any]:
+     errors: list[str] = []
+     warnings: list[str] = []
+@@ -6213,5 +6268,6 @@
+         item_owners=item_owners,
+         tables=tables,
+         m2_snapshot_path=m2_snapshot_path,
++        _m2_acceptance_reuse=_m2_acceptance_reuse,
+     )
+     if producer_receipt.get("input_sha256") != expected_input_sha256:
+@@ -8252,7 +8308,24 @@
+         errors.append("data/research/sources.tsv is missing")
+     known_research_sources = set(research_source_metadata)
+ 
+-    for batch in m3_n2n4_batches(item_owners, tables["dossiers"]):
++    m3_batches = m3_n2n4_batches(item_owners, tables["dossiers"])
++    m3_m2_reuse_scope = object()
++    m3_m2_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None
++    if external_route and not _chinese_only and m3_batches:
++        try:
++            proof = capture_m3_m2_acceptance_reuse(
++                require_m2_external_acceptance_for_m3,
++                snapshot_path=effective_m2_snapshot_path,
++                pipeline_path=Path(__file__),
++                critical_sha256=critical_sha256,
++                input_projection=m3_n2n4_m2_input_projection(item_owners, tables),
++                scope=m3_m2_reuse_scope,
++            )
++        except M3M2AcceptanceReuseError as exc:
++            raise PipelineError(f"M3 current M2 validation failed: {exc}") from exc
++        m3_m2_reuse = (proof, m3_m2_reuse_scope)
++
++    for batch in m3_batches:
+         batch_id = batch["batch_id"]
+         item_ids = list(batch["item_ids"])
+         rows_for_batch = [m3_rows_by_item[item_id] for item_id in item_ids]
+@@ -8312,4 +8385,5 @@
+                     dossier_path=dossier_path,
+                     subject_sha256=subject_sha256,
+                     m2_snapshot_path=effective_m2_snapshot_path,
++                    _m2_acceptance_reuse=m3_m2_reuse,
+                 )

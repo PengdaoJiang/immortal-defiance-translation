@@ -1,0 +1,73 @@
+{
+  "scope_group": "H",
+  "input_root": "build/cli-construction/legacy-assets-20261004-inputs",
+  "proposals": [
+    {
+      "id": "H-01",
+      "path": "data/editorial/gate.json",
+      "input_sha256": "2220EE96D7A8264ACD22E02751E6D805179774E2F73974A7A1A2EE08A9EA86EF",
+      "operation": "replace",
+      "json_path": "$.notes",
+      "old": "The 2026-09-19 route revision is accepted only as M0 foundation policy by the new RCP-20260919-0001 through 0003 chain. M1 scope QA is complete, but its historical aggregate locks still require explicit recovery; this M0 revision does not relock M1. M2 now requires credible counter-review repair across the declared recovery scope, not merely the historical Earth-Escape cluster: refreshed hashes and generated review prose do not establish fresh independent reading. M2, M3 and dependent M4 remain closed. Preserve historical dossiers and receipt identities; replace the old recovery continuation only through an explicit successor explaining these governance changes. See docs/workflow/route-revision-20260919.md and docs/workflow/continuation-20260919.md. Existing English editions and external catalogs remain excluded. M5 has not started; publication, upload, distribution and commercial use remain unauthorized. 2026-10-03: The final 30-paragraph M1 composition has a new actual independent P/C/A chain; the five M1 locks are refreshed only after standard M1 assembly. Original M0 literary receipts remain unchanged under the fixed operational compatibility evidence. M2 remains unaccepted with historical and newly stale inputs preserved; no partial M2 promotion, M3 acceptance or translation is authorized by this merge.",
+      "new": "",
+      "reason": "Retire stale route/recovery prose from the active gate. Keep the required notes key as an empty string; leave all decision booleans and artifact locks byte-for-byte unchanged."
+    },
+    {
+      "id": "H-02",
+      "path": "data/editorial/milestones.json",
+      "input_sha256": "03DDB6FC687453802C1C2180253EAE58F3D26EB42C10B9DAA2B5B9CC2DC32E56",
+      "operation": "remove_array_element",
+      "json_path": "$.milestones[2].deliverables[5]",
+      "old": "data/nomenclature/n0-inventory-coverage.tsv",
+      "new": null,
+      "reason": "This is historical N0 coverage, not a current external-screening M2 deliverable. Preserve the file and its historical state; remove only the active output slot."
+    },
+    {
+      "id": "H-03",
+      "path": "data/editorial/milestones.json",
+      "input_sha256": "03DDB6FC687453802C1C2180253EAE58F3D26EB42C10B9DAA2B5B9CC2DC32E56",
+      "operation": "replace",
+      "json_path": "$.milestones[2].exit_criteria[3]",
+      "old": "全部处置由新PROJECT三任务链反审与裁定；漏输入、结构伪造、自审、文本或来源漂移、未齐必要外源与英语候选不得通过。",
+      "new": "新PROJECT由生产、独立反审和裁定三项真实任务身份组成，并如实绑定全输入及实际检查范围；首筛覆盖全部输入，反审覆盖所有拟采用外源结论和实质身份／词形／类别变化，对排除项按风险有限抽查。漏输入、结构伪造、自审、文本或来源漂移、缺少必要外源证据及引入英语候选不得通过。",
+      "reason": "Preserve PROJECT-level independent acceptance and all substantive blockers while stating the current bounded review policy; do not imply exhaustive item-by-item re-review of exclusions."
+    },
+    {
+      "id": "H-04",
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/manifest.json",
+      "input_sha256": "966F68446D988E10446DFDF1B7842AE50CB3A77C30F9175D7E4707B2D27533D2",
+      "operation": "replace",
+      "json_path": "$.notes",
+      "old": "2026-08-28 M2 repair candidate: N0 omission scopes and M2-N1-0012 Chinese-only package are prepared against the frozen critical text. Historical English/M3 rows remain immutable input; this staging manifest is not authority until distinct producer, counter-review, adjudication, and PROJECT chains pass.",
+      "new": "Historical schema-v1 staging manifest for the 2026-08-28 candidate prepared against AF047. Its N0 omission-scope and M2-N1-0012 package references, and the stored preparation flags, describe that candidate only; they do not impose a current M2 completion prerequisite or establish current M2 acceptance. Current M2 acceptance follows the D758 schema-v2 external-screening route and its independently reviewed PROJECT chain. Historical English/M3 rows remain immutable inputs.",
+      "reason": "Keep the candidate's schema, source, identity and historical values while ending any reading that its old N0 omission package or its separate candidate approval chain is an added prerequisite to current M2."
+    }
+  ],
+  "explicit_no_change": [
+    {
+      "path": "data/editorial/gate.json",
+      "input_sha256": "2220EE96D7A8264ACD22E02751E6D805179774E2F73974A7A1A2EE08A9EA86EF",
+      "json_paths": ["$.schema_version", "$.editorial_decisions", "$.artifact_locks"],
+      "reason": "Keep every stage state, including M1 true and M2/M3 false, and all source/version/hash locks, including the M2 prior snapshot witness."
+    },
+    {
+      "path": "data/editorial/milestones.json",
+      "input_sha256": "03DDB6FC687453802C1C2180253EAE58F3D26FCB9DAA2B5B9CC2DC32E56",
+      "json_paths": ["$.schema_version", "$.plan_id", "$.milestones[1]", "$.milestones[2].machine_profile", "$.milestones[2].progress_profile", "$.milestones[2].decision_names", "$.milestones[2].lock_groups", "$.milestones[2].exit_criteria[0]", "$.milestones[2].exit_criteria[1]", "$.milestones[2].exit_criteria[2]", "$.milestones[2].exit_criteria[4]", "$.milestones[3]"],
+      "reason": "Retain accepted M1's actual 2,093 scopes; current v2 M2 inputs, external-source requirements, historical disposition and separate M1/M2 acceptance; and full M3 scope, order and dependency."
+    },
+    {
+      "path": "data/nomenclature/manifest.json",
+      "input_sha256": "681EC28D97B5B29183D6716CB7EC818AF0E5121AED55ACE5BA053FB984053BC0",
+      "json_paths": ["$"],
+      "reason": "Keep the active D758 schema-v2 manifest, all current incomplete booleans, external-translation exclusion, acceptance profile and locked screening-evidence reference unchanged."
+    },
+    {
+      "path": "build/staging/m2-repair-20260828-candidate/nomenclature/manifest.json",
+      "input_sha256": "966F68446D988E10446DFDF1B7842AE50CB3A77C30F9175D7E4707B2D27533D2",
+      "json_paths": ["$.schema_version", "$.chinese_research_complete", "$.english_naming_complete", "$.inventory_frozen", "$.source_critical_sha256", "$.source_layer", "$.external_novel_translations"],
+      "reason": "Keep this as a schema-v1 AF047 historical candidate with its original boolean values; do not retrofit v2 or treat its true preparation flags as current acceptance."
+    }
+  ],
+  "review_boundary": "The historical 77 M3 synthesized batch acceptances and the five confirmed backcheck challenges remain downstream M3 review inputs. They are neither accepted by this proposal nor converted into a separate batch-count gate."
+}

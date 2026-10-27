@@ -1,0 +1,12 @@
+{
+  "attempt": 1,
+  "script_sha256": "8B18810C6CD5344D33D1B3E8D472CFD3E7CEE6E69F7B221BC9FBA1D24C46C4CD",
+  "result": "本C未冻结核验脚本的原提案嵌套相等断言失败",
+  "confirmed_before_failure": [
+    "1052个P输入锁及946个P输出锁相符",
+    "旧182批546条收据链和标准前态manifest相符",
+    "标准源候选重建字节相符；运行推进至第27条原提案形状核查"
+  ],
+  "failure": "苍龙两条original_producer_proposal_record是标准字段映射，原始proposal_id/old/new等记录在p_anchor_record；并非原文件同形嵌套对象",
+  "action": "补上准确映射逐字段比对；不改受审P或标准validator，不将失败算通过"
+}

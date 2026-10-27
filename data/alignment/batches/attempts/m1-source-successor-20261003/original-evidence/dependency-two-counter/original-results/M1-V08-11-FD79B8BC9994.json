@@ -1,0 +1,270 @@
+{
+  "batch_id": "M1-V08-11",
+  "scope_ids": [
+    "SU-000995",
+    "SU-000996",
+    "SU-000997",
+    "SU-000998",
+    "SU-000999",
+    "SU-001000",
+    "SU-001001",
+    "SU-001002",
+    "SU-001003",
+    "SU-001004",
+    "SU-001005",
+    "SU-001006"
+  ],
+  "original_chain_receipts_P_C_A": [
+    {
+      "receipt_id": "RCP-20260810-1088",
+      "task_id": "/root/m1_prod_b",
+      "role": "producer",
+      "stage": "M1",
+      "scope_id": "M1-V08-11",
+      "input_sha256": "3465D43353276780AE3E83C92A0C95B7CCDBA52CFD18301957C49390D5466E7B",
+      "output_path": "data/alignment/batches/M1-V08-11.production.json",
+      "output_sha256": "0565017BE461AE053CA8C65E4AC087D0A64A2E8C9E04611B6D5AF2CF74F8D259",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:21:02Z",
+      "notes": "Final M1 bounded-batch production accepted after independent pre-registration audit."
+    },
+    {
+      "receipt_id": "RCP-20260810-2088",
+      "task_id": "/root/m1_review_b",
+      "role": "counter-reviewer",
+      "stage": "M1",
+      "scope_id": "M1-V08-11",
+      "input_sha256": "0565017BE461AE053CA8C65E4AC087D0A64A2E8C9E04611B6D5AF2CF74F8D259",
+      "output_path": "data/alignment/batches/M1-V08-11.counter-review.json",
+      "output_sha256": "9EF7BA68685ACEC2B160B38ED31DA0BFAC4CEC4AD7D76943A6C2F18E9A44A15E",
+      "review_of_receipt_id": "RCP-20260810-1088",
+      "context_policy": "isolated-context",
+      "status": "completed",
+      "created_at": "2026-08-09T18:48:18Z",
+      "notes": "Independent M1 bounded-batch counter-review; scope-specific findings and recommendation recorded."
+    },
+    {
+      "receipt_id": "RCP-20260810-3088",
+      "task_id": "/root/m1_adjud_b",
+      "role": "adjudicator",
+      "stage": "M1",
+      "scope_id": "M1-V08-11",
+      "input_sha256": "9EF7BA68685ACEC2B160B38ED31DA0BFAC4CEC4AD7D76943A6C2F18E9A44A15E",
+      "output_path": "data/alignment/batches/M1-V08-11.adjudication.json",
+      "output_sha256": "AA6181FFF490FD708AD5DF023B5EABB36D37D14D3D5CED29C280EF380B8532AB",
+      "review_of_receipt_id": "RCP-20260810-2088",
+      "context_policy": "full-context",
+      "status": "accepted",
+      "created_at": "2026-08-09T19:13:02Z",
+      "notes": "Final M1 bounded-batch adjudication accepted after independent full-corpus audit."
+    }
+  ],
+  "original_output_locks_P_C_A": [
+    {
+      "path": "data/alignment/batches/M1-V08-11.production.json",
+      "length": 24220,
+      "sha256": "0565017BE461AE053CA8C65E4AC087D0A64A2E8C9E04611B6D5AF2CF74F8D259"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-11.counter-review.json",
+      "length": 23119,
+      "sha256": "9EF7BA68685ACEC2B160B38ED31DA0BFAC4CEC4AD7D76943A6C2F18E9A44A15E"
+    },
+    {
+      "path": "data/alignment/batches/M1-V08-11.adjudication.json",
+      "length": 9910,
+      "sha256": "AA6181FFF490FD708AD5DF023B5EABB36D37D14D3D5CED29C280EF380B8532AB"
+    }
+  ],
+  "original_subject_sha256": "2A4CE97CA404A07FDEF1143FE997B407E1D1451D365FE6F3EC9F04FBF8ECC1F7",
+  "original_manifest": {
+    "availability": "missing-body-in-locked-producer",
+    "sha256": "3465D43353276780AE3E83C92A0C95B7CCDBA52CFD18301957C49390D5466E7B",
+    "not_reconstructed_from_today": true
+  },
+  "actual_formal_prestate_manifest": "data/alignment/carryover/r1-source-merge-29-20261003/manifests/M1-V08-11.actual-formal-prestate.json",
+  "actual_formal_prestate_manifest_sha256": "0829B1A173C46BFC42D96E98DE158D00E114A01922AEA726017000DFE854AC81",
+  "candidate_29_manifest": "data/alignment/carryover/r1-source-merge-29-20261003/manifests/M1-V08-11.candidate-29.json",
+  "candidate_29_manifest_sha256": "F3CA1A7661006E46FAE129C34D7E6BDAC706A72BBFCB37416B55BA8DE37E544B",
+  "candidate_subject_sha256": "EDB3BF6077ADCF5C0066CACBC20F817FE10DC91D74E4F309C308876719C1C5EC",
+  "global_ledger_changes": [
+    {
+      "path": "data/editorial/patches.json",
+      "before_sha256": "D12ACAF61DE97180FD5F20DA21E71BAD45176F95C025B7D6D05B23EE68312FBE",
+      "after_sha256": "6F5A9CF3A831212BEE590684309E9520D91F63397A1C73B7B7A58A03A329A197"
+    },
+    {
+      "path": "data/editorial/issues.tsv",
+      "before_sha256": "534A7677D37F1C25AABA7D58D1C07B260E02EEFA68482FA5B52BCA29E076B56B",
+      "after_sha256": "1EF643D44DB29D2C8A85AEDA15424F3983C367CA5664D2BF31EBB2FA578549E9"
+    },
+    {
+      "path": "data/editorial/issue-scopes.tsv",
+      "before_sha256": "CC00DB4D12F9995660B2F2D3118E6DB2BEA35D0DB3985A242A6E789782D5A6F5",
+      "after_sha256": "524F13D318EFDB588BCAB0AE10D151E8F9585A3DE544D00B7CCE075159CC0A4F"
+    }
+  ],
+  "scope_payload_changes": [
+    {
+      "scope_id": "SU-000997",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "75793F4F9ACC83E4759EE8F2C9B9F3906AFCC13410A60F574C68C526CE6003B5",
+          "after": "1C47E785F951C975D3577E80B8874A448C8BA00F2F8CEA6D18345CC1B5A33E0B"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-SIX-Q01"
+        },
+        "notes": {
+          "before": "Preserved variants TYPO-CAND-0010,TYPO-CAND-0041.",
+          "after": "原scope札记（历史）：Preserved variants TYPO-CAND-0010,TYPO-CAND-0041. 本次承接：ISSUE-M1-R1-SIX-Q01：仅本行空虚子校虚空子；道号及本锚称形映射，不裁其他人名。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-000998",
+      "fields": {
+        "source_critical_sha256": {
+          "before": "B311FD9AB2BE4E8B3AE9D7BB3E7BFBFBF11A7A8609AF77F1136D422D4B2A7FEC",
+          "after": "A3778B69E7653761F1EC75330106B3548EAEA7A8656723C3C9C65C928CEBCD5A"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-SIX-Q02"
+        },
+        "notes": {
+          "before": "Preserved variants TYPO-CAND-0010.",
+          "after": "原scope札记（历史）：Preserved variants TYPO-CAND-0010. 本次承接：ISSUE-M1-R1-SIX-Q02：采用C的赵姓紫袍男子→孙姓紫袍男子，驳回P本处留疑；依据具名、同行、同次开府及宠兽回接，只将本锚有效孙姓称形接孙善。"
+        }
+      }
+    },
+    {
+      "scope_id": "SU-001006",
+      "fields": {
+        "review_status": {
+          "before": "approved",
+          "after": "unresolvable"
+        },
+        "source_critical_sha256": {
+          "before": "3F92306FCEA47466A202C2D4CF64741CF61FCA73514437A856EE9C05D067E0F1",
+          "after": "17F759F275695ADE0E981E113EBE94673186099F86718111981E74D3F4910C64"
+        },
+        "issue_ids": {
+          "before": "",
+          "after": "ISSUE-M1-R1-SIX-Q04"
+        },
+        "notes": {
+          "before": "Verified patches PATCH-GLOBAL-0120; Preserved variants TYPO-CAND-0005.",
+          "after": "原scope札记（历史）：Verified patches PATCH-GLOBAL-0120; Preserved variants TYPO-CAND-0005. 本次承接：ISSUE-M1-R1-SIX-Q03：仅火中取粟末字校栗，保王林冒险自取元力，不套为他人冒险无所得；147P17不寒而栗来自PATCH-GLOBAL-0052的critical，不是底本栗字见证；极为苦难等周边字不动。；ISSUE-M1-R1-SIX-Q04：完整保留第1020章 青霜？；有界不可唯一裁定结案，不认证题头正确、作者意图、青霜化身或青霖异名。"
+        }
+      }
+    }
+  ],
+  "scope_input_differences": [
+    {
+      "scope_id": "SU-000996",
+      "changed_fields": [
+        "following_scope"
+      ],
+      "changed_paragraph_ids": []
+    },
+    {
+      "scope_id": "SU-000997",
+      "changed_fields": [
+        "source_critical_sha256",
+        "following_scope",
+        "paragraphs",
+        "patch_ids"
+      ],
+      "changed_paragraph_ids": [
+        "SU-000997-P0013"
+      ]
+    },
+    {
+      "scope_id": "SU-000998",
+      "changed_fields": [
+        "source_critical_sha256",
+        "previous_scope",
+        "paragraphs",
+        "patch_ids"
+      ],
+      "changed_paragraph_ids": [
+        "SU-000998-P0027"
+      ]
+    },
+    {
+      "scope_id": "SU-000999",
+      "changed_fields": [
+        "previous_scope"
+      ],
+      "changed_paragraph_ids": []
+    },
+    {
+      "scope_id": "SU-001005",
+      "changed_fields": [
+        "following_scope"
+      ],
+      "changed_paragraph_ids": []
+    },
+    {
+      "scope_id": "SU-001006",
+      "changed_fields": [
+        "source_critical_sha256",
+        "paragraphs",
+        "patch_ids"
+      ],
+      "changed_paragraph_ids": [
+        "SU-001006-P0037"
+      ]
+    }
+  ],
+  "new_issue_scope_links": [
+    {
+      "issue_id": "ISSUE-M1-R1-SIX-Q01",
+      "scope_id": "SU-000997",
+      "relation": "repair-applied",
+      "notes": "限SU-000997-P0013；仅本行空虚子校虚空子；道号及本锚称形映射，不裁其他人名。 仅隔离候选，现行正式表与范围接受状态未改。"
+    },
+    {
+      "issue_id": "ISSUE-M1-R1-SIX-Q02",
+      "scope_id": "SU-000998",
+      "relation": "repair-applied",
+      "notes": "限SU-000998-P0027；采用C的赵姓紫袍男子→孙姓紫袍男子，驳回P本处留疑；依据具名、同行、同次开府及宠兽回接，只将本锚有效孙姓称形接孙善。 仅隔离候选，现行正式表与范围接受状态未改。"
+    },
+    {
+      "issue_id": "ISSUE-M1-R1-SIX-Q03",
+      "scope_id": "SU-001006",
+      "relation": "repair-applied",
+      "notes": "限SU-001006-P0037；仅火中取粟末字校栗，保王林冒险自取元力，不套为他人冒险无所得；147P17不寒而栗来自PATCH-GLOBAL-0052的critical，不是底本栗字见证；极为苦难等周边字不动。 仅隔离候选，现行正式表与范围接受状态未改。"
+    },
+    {
+      "issue_id": "ISSUE-M1-R1-SIX-Q04",
+      "scope_id": "SU-001006",
+      "relation": "unresolved-source-condition",
+      "notes": "限SU-001006#heading；完整保留第1020章 青霜？；有界不可唯一裁定结案，不认证题头正确、作者意图、青霜化身或青霖异名。 仅隔离候选，现行正式表与范围接受状态未改。"
+    }
+  ],
+  "bounded_authority_groups": [
+    "r1-20261003-six-source-questions"
+  ],
+  "inherited_scope_ids_with_identical_governed_payload": [
+    "SU-000995",
+    "SU-000996",
+    "SU-000999",
+    "SU-001000",
+    "SU-001001",
+    "SU-001002",
+    "SU-001003",
+    "SU-001004",
+    "SU-001005"
+  ],
+  "no_new_full_scope_reading": true,
+  "producer_receipt_id_reserved": "RCP-20261003-4088",
+  "successor_producer_path": "data/alignment/batches/M1-V08-11.r1-source-merge-29-20261003.production.json",
+  "counter_review_task_id": null,
+  "adjudicator_task_id": null,
+  "formal_acceptance": false
+}

@@ -1,0 +1,37 @@
+# Job 02 partial English materialization handoff
+
+This local candidate is not formal M3 acceptance and writes no receipt. It consumes the locked ED v7 delivery and preserves the exact existing P/C/A chain. No new REND, ENPR, TERM, FORM, ENT, NAME, ALIAS, or TERMVAR ID was allocated.
+
+## Frozen base and checked scope
+
+- ED handoff SHA-256: `894274D28EA482D7E913612A67C625B6E81847A75F97CC269A033915B9F077B9`.
+- ED manifest SHA-256: `059E932C53F1F4C5F43774BFA235548605A26CF9B7401DA0DAFEB4A98E55AB79`.
+- Selection and gap inputs are locked in `input-locks.json`; the candidate reports 687 selected values (106 species, 171 abilities, 316 artifacts, 94 in package 0079).
+- The three unfinished REND-link sets are 99 species, 167 abilities, and 282 artifacts (548 total). Four of these already have exact-form REND rows with `rejected` status; those old rows remain unchanged and each gets a separate local reference key. The other 544 had no exact rendering row.
+- 0079's existing 84 proposed REND rows, 28 term-owner mappings, 94 item decisions, and 9,666 actual-use records are inherited from ED and copied/linked exactly. The existing ED ID maps are reused as locked references; this job allocates none.
+- All 687 main values were checked against their exact locked selection source line and effective A file. The sole later main-form replacement found in this route is artifact NOM-001107: the local A after-value is `Mirror of Deadly Thunder`; the superseded ED value `Thunder-Slaying Mirror` remains visible as history in the local source payload.
+
+## Prepared payloads
+
+- `candidate/nomenclature/selected-main-values.tsv` carries the exact main after-value, producer locator, and effective A for every target item.
+- `candidate/nomenclature/rendering-additions.jsonl` carries 548 unnumbered local REND references, exact selected values, source lines, and exact A/P analysis. It does not fabricate the absent schema strategy/review fields.
+- `candidate/nomenclature/english-precedent-records.tsv` and `explicit-n2-source-bindings.tsv` carry existing exact source links; the per-item index reports 415 items without an ENPR row in ED. This means “no row in this candidate,” not “no English precedent exists.” No external research or negative claim was added.
+- `candidate/termbase/owner-projection.tsv` preserves existing owner IDs and all 28 inherited 0079 owner projections. 399 rows still have no owner value in the current projection; no owner identity was inferred.
+- `candidate/nomenclature/form-source-projection.tsv` preserves all 170 existing target FORM rows. `candidate/nomenclature/form-after-values.jsonl` carries nine exact existing-form after-values from locked local P/A sources: FORM-000021, FORM-000388, FORM-000402/407/502, FORM-000522/523, and inherited FORM-000530/531. FORM-000407 keeps both its main-name and context-bound short construction; the artifact forms retain their precise P limits. Other form rows receive no English form inferred from a main name.
+- The species map slice contains 13456 inherited rows from the earlier locked map and 2775 rows from the direct P map. The complete direct-P supplement and context maps are copied intact. Their original per-record coverage flags remain unchanged; they are not upgraded to full-book occurrence acceptance.
+- `candidate/materialization/local-A-after-values.jsonl` carries local after-values from the species, abilities, artifacts, spirit-interface, consciousness-spirit, and realms A chains.
+- The realms A delivery is applied to job-local copies: 20 item-field operations in `effective-items-after-realms-A.jsonl` and the matching AP projection; all 32 source operations are also applied to local P-source copies (the 8 route reasons and 4 exact R06 English units are applied to `derived-use-routing-after-realms-A.jsonl`). The 25 exact projection mirrors are applied to local copies of their JSON/text projections. All 81 A use dispositions retain their complete P after-record and A limits: 69 base assignments join by exact source line/item, four R06 English-unit overlays join by exact anchor/span/item, and eight reason-only rows preserve their route/ordinal unchanged without inventing an English phrase. The full 9,666-row use projection preserves other reader-status fields. The 383P77 “结期” unit remains bounded-unresolved. The existing 1126P51 FORM530/531 Ordeal forms and 9/7/1 gift distinction are retained as in the locked A payload; 元神 is not turned into a hierarchy.
+- NOM-000952 has no single item-level `use_policy` after-value in the locked A operations; its 13 exact use dispositions are present individually. Its `use_policy` field remains absent with the input pending marker visible, and no generic policy was inferred. FORM530/531 after-values are applied from their explicit A retention records. The 383P77 “结期” unit remains bounded-unresolved; the 9/7/1 gift distinction is retained from the locked A payload, and 元神 is not turned into a hierarchy.
+- The spirit-interface A contributes seven exact operations and ten bounded inheritances. The consciousness-spirit A contributes two exact operations and all 19 use dispositions. Their nine exact after-spans are applied to separate job-local copies of the P carrier files; each after record retains the exact A operation, source and line hashes, byte span, and resulting copy path. The original P files remain copied unchanged. The 1478 and 1628 spans remain English literary-carrier notes, not new M2 notes.
+
+## Remaining preparation and version limits
+
+- The 548 local REND references are ready for the single final assembler to combine with the official candidate schema and coordinate the shared ID outlet. They are not official rendering rows: any strategy or review field absent from the exact P/A payload remains for source-backed extraction, not inference from the main English string.
+- Existing ENPR coverage is incomplete in this candidate, as counted above; resolving it would require exact previously adjudicated linkage or new authorized research, so this job only carries current bindings.
+- Form rows are preserved with all current distinctions. A form-to-English rendering relation that the source/schema does not expressly encode remains unassigned here; no canonicalized compound or global form was invented.
+- These English P/A sources retain their recorded B571/D82B witness dependencies. The current ED source candidate is D9A4 and current M2 is stale; this handoff does not rebind old P/A testimony to a future accepted M1/M2 successor.
+- Artifact Chinese notes remain with the Chinese-successor stream. No Chinese payload, formal table, historic lock, receipt, or pipeline was edited. No standard full validation was used as an acceptance gate; the check here is targeted hash, scope, after-value, and join verification only.
+
+## Reproduction and verification
+
+From this job directory, run `python build/materialize_stream.py`. The script verifies all input locks before writing only under this job's `build/candidate-delivery/`. It checks selected source lines, 687-item scope, 548 gap coverage, 170 FORM rows, the 0079 84/28/9,666 input counts, all 32 exact source operations, all 25 exact projection mirrors, 69 base-use joins, four overlay joins, eight unchanged-route reason after-values, and local-only rendering references. `handoff-locks.json` locks the generated files and this script; no literature-review or acceptance claim is made.

@@ -1,0 +1,13 @@
+# 月噬族老者单处英语终裁
+
+2026-10-07。A为01a0b8cd-4168-7bb2-a7fd-afa33b150d85；采用SU-001195-P0003的现有锁定措辞an elderly man of the Devouring Moon Clan。只关闭1195P3单格，不签组织整包、未来表示或M3验收。
+
+P为01a11600-c1a2-7573-8069-b08c471507ae，build/cli-construction/m3-local-final-and-long-resume-20261007-bz/job-01，handoff 84A91E1AD29AA507CCFCF13754BF3CBBBF04ED5CE609511880D3486ECA2F225A，producer 3D6BCE47F6FB420024A96FC5D3F999406DC7889AE8A2EFA898BB49279AAD6C23。独立C为01a11617-3102-7ad1-b404-4a35f1b239ed，m3-six-ready-counters-20261007-cc/job-02，handoff 3513F73E651C3D3616CE9AC3C623080A561EE0E7B990D8DDC8B9F7C3282A0150，review AF385AF16A49C063FB292B84CA5532E73C6986F5AD3B8FFC50C4532B7A67403C。三个真实身份互异。
+
+根全文读P、唯一exact-delta、C及八段source-context；P/C交接分别11及10引用复核无差。前置local-second A EFB813C478148CC76152F7EAC4ABDC51C2652859324EC5DBB8905A12056051BA所裁17差分及其余39行继续有效，不由本次重签。C八段实读与39行继承之分保留，不把40源锚检查说成40个窗口重读。
+
+当地明文是每尊神像上一个月噬族老者。elderly man保年龄表征与男性，of短语保族属；不用在本包长老构式中容易产生职位义的elder。P1三名掌尊会长老、P2准入身份、P7九人天资修为不能互换为九人的共同职衔；也不据此断言九人一生从未任职。elderly略庄重但适合旁白，无额外衰弱或德望断言。
+
+单数不定式随每尊逐一分配，不把九人写到一尊上。原行声源、好似强行吸收、尝试及未完全成功等限度保持；族名不认证吸收成功。只叠加exact-delta的u15，所得40行表08F2B16BC42FEF3130438CAFF806DBD37732855AC73BDD1EE41CE417A4B8A6A8；原13产物只有该格需后继覆盖。1307明文长老、1309同一俘虏、874白雪及泛用elders不随此删改。
+
+无新外部结论或根外访；普通英语判断由本次P/C承担，既有构件资料保原URL、日期与层级，不能证明九人职位。B571、D82B/F0CA及源文、正式表、收据未变；原锁稿保留。受控合并须消费这一现存单格与前置17差分，后续全项目QA另行完成。

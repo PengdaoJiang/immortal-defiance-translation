@@ -1,0 +1,212 @@
+{
+  "schema": "tp4-consumer-v2-local-summary-1",
+  "status": "frozen_candidate_complete_stop",
+  "artifact_type": "中文消费者研究汇总",
+  "formal_acceptance": false,
+  "task_identity": {
+    "task_id": "01a1008c-0e25-7130-90f3-698ce297fe55",
+    "source": "本job stdout.jsonl首个type=thread.started事件",
+    "event_read_scope": "逐行只解析公开事件，找到首thread.started后停止；未显示、读取或使用私有推理内容。",
+    "inherited_owner_used": false
+  },
+  "conditions": {
+    "condition": "A",
+    "model_requested": "GPT-6.1 Sol/xhigh",
+    "server_model_verified": false,
+    "server_model_evidence": null,
+    "request_not_server_proof": true,
+    "elapsed_time_claim": null,
+    "only_assigned_cases": [
+      "H01",
+      "H02"
+    ],
+    "no_v1_stage_unlock": true,
+    "no_extra_tp_materials": true
+  },
+  "instructions_read": [
+    {
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737",
+      "read_in_full": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp4-consumer-instructions-v2.md",
+      "sha256": "3BF8D245ACDD124FF2EF86BD1E27EAF86467D447D9F14A4FA800083F28B76DC8",
+      "expected_hash_matches": true,
+      "read_in_full": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB",
+      "expected_hash_matches": true,
+      "read_in_full": true
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "H01",
+      "positions": [
+        "p1"
+      ],
+      "hanzi_counts": [
+        431
+      ],
+      "extra_original_calls": 2,
+      "extra_whole_source_attempts": 2,
+      "extra_whole_sources_fully_read": 2,
+      "assigned_source_paragraphs": 35,
+      "assigned_source_sha256": "3790325B04E902B1E425B50D04FA1C9902CC61A27A9BB9CD1966D9F2A168FEDF",
+      "normal_table_queries": 1,
+      "material_pool_calls": 0,
+      "frozen_utc": "2026-10-03T06:59:04.312809+00:00"
+    },
+    {
+      "case_id": "H02",
+      "positions": [
+        "p1",
+        "p2"
+      ],
+      "hanzi_counts": [
+        469,
+        462
+      ],
+      "extra_original_calls": 6,
+      "extra_whole_source_attempts_including_repairs": 5,
+      "extra_whole_sources_fully_read_unique": 3,
+      "original_query_hits_displayed_and_read": 55,
+      "assigned_source_paragraphs": [
+        95,
+        59
+      ],
+      "assigned_source_sha256": [
+        "D4FC2CFB48DB06915B249905C2F3220216F40415E98812C282F36872CDD288EC",
+        "CD8FEBCE65751D25C1EF2CAC0D8C224732033B7A6C2AEBBE7718C329AEB2B8E1"
+      ],
+      "truncation_repair_calls": 2,
+      "normal_table_queries": 0,
+      "material_pool_calls": 0,
+      "frozen_utc": "2026-10-03T07:03:39.498363+00:00"
+    }
+  ],
+  "actual_order": [
+    "先完整读项目规则、消费者说明与共同入口并核哈希",
+    "只解析本job首thread.started身份；读取source_read.py --help",
+    "核H01包哈希并完整显示阅读",
+    "H01补读SU-000024，与鸡肋词面表查询并行；各结果完整显示阅读",
+    "H01補读SU-000001完整章，核工具与表版本",
+    "形成H01终稿并冻结",
+    "核H02两包哈希，按p1、p2完整显示阅读",
+    "全书查询死咒术，55个完整命中段显示阅读",
+    "补读SU-000126、SU-000146、SU-000368；批量总输出发生截断",
+    "重读SU-000126及SU-000146，完整显示补齐",
+    "核两位置含义、声音与当地披露，形成H02两稿并一起冻结",
+    "仅精确读取本任务六份新交付文件核验哈希、JSON、正文与只读状态；写汇总后停止"
+  ],
+  "counts": {
+    "assigned_source_packages": 3,
+    "assigned_original_paragraphs_displayed_and_read": 189,
+    "assigned_source_characters_reported": 11205,
+    "extra_original_calls": 8,
+    "extra_whole_source_attempts_including_repairs": 7,
+    "extra_whole_sources_unique_fully_displayed_and_read": 5,
+    "extra_original_paragraphs_unique_excluding_assigned": 374,
+    "query_paragraphs_overlap_excluded_from_unique_count": true,
+    "material_pool_calls": 0,
+    "normal_resource_table_queries": 1,
+    "source_read_help_calls": 1
+  },
+  "exposure_and_independence": {
+    "confirmation": "本人确认未参与相应TP材料编写、核查、修补或统合。",
+    "scope": "本真实任务及当前可见上下文。",
+    "prior_experiment_answers_read": false,
+    "other_task_chats_read": false,
+    "tp_design_criteria_pool_producer_review_integration_read": false,
+    "english_novels_catalogs_naming_candidates_read": false,
+    "only_normal_table_rows_read": [
+      "ZHOR-000335",
+      "ZHOR-002746"
+    ],
+    "normal_table_use_limitation": "为鸡肋词面查读实际命中甲子原文旁引；未采用该条判断证明鸡肋源流，未将状态视为阶段通过。"
+  },
+  "checks": {
+    "all_assigned_hashes_match": true,
+    "all_assigned_full_display_and_actual_read": true,
+    "truncations_repaired_before_memos": true,
+    "all_memo_lengths_pass": true,
+    "all_frozen_md_matches_json_body": true,
+    "all_answer_hashes_match_initial_freeze": true,
+    "all_answer_files_read_only": true,
+    "H02_positions_freeze_same_time": true,
+    "per_case_original_call_limits_pass": true,
+    "whole_source_reference_budgets_not_exceeded_even_counting_repairs": true,
+    "literary_self_check": "已据显示原文核对猜测与叙述事实、术名误认、引语归属、视角、条件、称呼及悬止；并保留具体缺证，自动校验仅处理字数、身份与文件完整性。",
+    "independent_literary_counterreview_or_adjudication_performed": false
+  },
+  "write_scope": {
+    "directory": ".\\build\\translation-preparation\\tp4-cli-v2-main-g12-sol-20261003\\job-01",
+    "only_created": [
+      "answer-H01-p1.md",
+      "answer-H01-p1.json",
+      "answer-H02-p1.md",
+      "answer-H02-p1.json",
+      "answer-H02-p2.md",
+      "answer-H02-p2.json",
+      "summary.md",
+      "summary.json"
+    ],
+    "exclusive_create": true,
+    "existing_artifacts_overwritten": false,
+    "host_prompt_request_stdout_stderr_result_written": false,
+    "source_formal_tables_patches_receipts_gates_locked_research_written": false,
+    "production_or_TP5_resumed": false,
+    "formal_merge_performed": false,
+    "tools_tasks_helpers_coordination_created": false,
+    "source_prepare_used": false,
+    "published_uploaded_pushed": false,
+    "configuration_api_key_credit_actions": false
+  },
+  "artifacts": [
+    {
+      "file": "answer-H01-p1.md",
+      "bytes": 2392,
+      "sha256": "063F2911C9E9192C08E248CD1F9014B06C511C8514D808879538456945C0955B",
+      "read_only": true
+    },
+    {
+      "file": "answer-H01-p1.json",
+      "bytes": 9259,
+      "sha256": "5C9730716BEEC828613B30EB3D7E210D32EB007D9802274BEDE84E2A64E1A50C",
+      "read_only": true
+    },
+    {
+      "file": "answer-H02-p1.md",
+      "bytes": 2680,
+      "sha256": "1041493D40C12F3356D64E82ADA6A45171BC3D718988D6B6D53099F166EE3E45",
+      "read_only": true
+    },
+    {
+      "file": "answer-H02-p1.json",
+      "bytes": 13117,
+      "sha256": "C36C38F03C3C3C460FA401702411F517632B4DB9B1AB27F8CF5C4298F0131AB9",
+      "read_only": true
+    },
+    {
+      "file": "answer-H02-p2.md",
+      "bytes": 2713,
+      "sha256": "9FDAB0A83D03CCEA65238ECEE991636A5F2009184776832C40CDE31900AD6B77",
+      "read_only": true
+    },
+    {
+      "file": "answer-H02-p2.json",
+      "bytes": 13150,
+      "sha256": "6706E5E9D66789116F5503A648286BAC0E8AD89FD4A1F670DFB3C6935C7BE456",
+      "read_only": true
+    }
+  ],
+  "freeze": {
+    "utc": "2026-10-03T07:05:35.836305+00:00",
+    "summary_md_sha256": "91940973DAF236DD356E7A949C93F934503840F7EB56BEF984C5887F46AE3F81",
+    "policy": "summary.md/json同时exclusive-create后设只读；本JSON不含自指哈希，宿主可另核。"
+  },
+  "next_action": "停止；主任务另行受控整理。"
+}

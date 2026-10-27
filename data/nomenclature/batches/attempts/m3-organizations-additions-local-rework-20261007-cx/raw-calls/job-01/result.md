@@ -1,0 +1,5 @@
+返修 P 已冻结在本 job，真实 task ID 为 `01a11683-a07b-77e0-a839-9eb8f69698dd`。完整交接锁：[handoff-locks.json](./build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/handoff-locks.json)，SHA-256：`600C99F5B3EC74D04D64E7D5ECA2320494CBC03D127230F9D9090D88748F7B10`。
+
+产物包括[返修论证](./build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/screening.md)、[完整逐项处分](./build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/candidate-dispositions.tsv)、[待审载荷](./build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/payload-proposals.jsonl)、[R040两处用法补表](./build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/use-addenda.tsv)、[精确差分](./build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/exact-diff.jsonl)和[QA记录](./build/cli-construction/m3-organizations-additions-local-rework-20261007-cx/job-01/qa.json)。
+
+保留了44/22/3行；撤下 R004、R021 的独立对象载荷，37条剩余载荷仍待审、未分配正式 ID。R040补记1633P21战将自述与术法显化、P44虎灵心绪见先祖三层。限定只读 QA 通过；本稿**未接受**，仍须新独立中文 C 和根任务裁定。除本 job 外未写入其他产物；M3未通过。

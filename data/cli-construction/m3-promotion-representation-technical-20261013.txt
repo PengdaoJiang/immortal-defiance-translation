@@ -1,0 +1,16 @@
+本份是必要的最小技术表示准备，使用 GPT-6.1 Sol/xhigh，不是文学P/C/A，不是新的最终合成出口。主任务授权你在本job独立候选目录提出并测试现有pipeline的兼容补丁，绝不改正式scripts/docs/data、候选全表、原锁稿、收据、编号或接受状态；不派生辅助、不互投prompt。真实身份仅取自己的thread.started，不冒名。M1/M2已accepted，M3未accepted，M4/翻译不做。
+
+问题：scripts/novel_pipeline.py:9029–9077把canonical promotion限制为owner.en_preferred与selected REND字面相同、且中文owner表面必须等于item或已有alias/variant。真实原P已明确保留的名词/动词构式、大小写、冠词/单复数、全/短式会被错误拒绝；term-variants.tsv没有英文变体列，不能假定存在。不能用全局casefold、字符串近似、硬编码47条allowlist或简单true豁免绕过文学判断。
+
+有效输入：
+1. 当前pipeline SHA C1C084B790F4A75990EFA5B9AAC39B3918BD85D989605A63E6317FBB35F87750；data/governance/schema.md；docs/editorial/termbase-policy.md（全文）；现有validate_m3_n2n4_batch_artifacts、accepted_m3_membership、m3_item_promotion_projection与nomenclature_item_subject_sha256函数；scripts/pipeline_governance.py及必要现有tests。只读必要部分，不扫历史。
+2. 真culture P的明确表示提案：build/native-construction/m3-p-culture-techniques-20261013/final-standard-check-20261013/promotion-representation-proposal.md，promotion-representation-deltas.jsonl，promotion-representation-input-locks.json，promotion-representation-output-locks.json（锁SHA F3A6B3C031AA8C35BA6A38F290B8539FA80DC5202BA3ECF9E68EA30F1BAEC7C6）。全文读说明与本次实际内容；45项after的item/REND/owner、双方中英文、relationship、理由、条件和证据不由你改。它是现有producer.item_records[].n4_system_review.promotion_representation的可选明确载体，无规范表/ID/词义改动，仍待同一P准确确认和真实C/A。种类不是封闭文学本体，不据relationship枚举推导质量。
+3. 对照数据在build/native-construction/m3-final-combination-astra-20261013/culture-species-v3/candidate-root/；其output-locks.json在上一层，SHA04E011FF4694F89BB637D23CCE02E6E068CF4A9D550F1E2E487BE60BDDAAB8ED。promotion-representation-screen-v1/report.json及exact-predicate-false-records.jsonl目前47项里culture45。species53/138的准确原P说明尚在制作，不能自己造，但通用技术接口应可承TERM与ENT的真实声明。标准producer候选在standard-packages-culture-species-v2/installation-root/，仅用以明白现有JSON形状；草稿不构成授权，不能据它使promotion=true。
+
+设计要求：保留原合法字面一致路径；只对真实独立P/C/A链已验证、且同一精确subject绑定的可选逐item表示声明补一个严谨承载路径。核该声明确切item ID、selected rendering ID/英文、canonical owner ID/双方中文/owner英文与当前已获准表字节相同，owner应为approved且对应正确类型；不从自由文本猜同一性或自动词形变换。所声明的语义关系、理由和条件由文学P/C/A负责，代码仅核可追溯绑定；不把额外字段数量、字符长度或枚举当文学接受。最终producer输出哈希锁全文，C/A真的针对该P后继，旧链/草稿/错版本/未接受链不能授权。M3受管subject现在已覆盖所有相关表行与REND，不能为这次适配重写M2投影、旧subject或强迫全3355填新表。不要求每个无关对象添新字段。无精确声明而字面不等的对象仍不得自动通过。
+
+可采用的最小实现思路（可改进，不是必须照抄）：在现有标准artifact验证中读取并验证可选promotion_representation，仅从已验证完整链的package返回已绑定的声明，随后canonical promotion对这些item读取该准确关系。不能单从任意producer文件或不可信的caller字典置为accepted。必要附件hash/路径处理应沿既有方式，不新建治理层或服务。审查者必须能看清声明来自真实已验证P/C/A。更新termbase-policy的候选文字应只解释canonical词头与已裁受控表层的区别，不自行宣布45项accepted。
+
+交付只在本job：必要完整候选文件或可审最小patch、针对性tests与实际测试结果、handoff说明、输入/输出锁。允许复制当前脚本及所需模块到隔离候选树再apply_patch修改，避免root/import路径误指正式写入。测试必须覆盖正例（精确已接受声明/原字面路径）与负例（owner/REND/item/双方字符串漂移、未approved owner、缺链/旧链/错subject、草稿声明、漏条件或缺关系、跨item挪用、不声明的case差），不能只测你刚写的纯函数、不验证调用路径。测试fixture可用明确测试身份，不能写真实receipt/伪真实验收；不得mock实际正式M2 guard来宣称现行M2通过。候选单元测试不是正式安装验证，主任务独立核验后才会安装并真跑现有M2入口。未变代码哈希锁住；不热改正在执行的正式实现。
+
+这是让机械检查服务已明示文学关系，不是大量代码约束重建。优先简短、可维护的现有函数内增量；不要建新通用框架/大量规则引擎。若发现需要改变接受质量或authority，不擅自放宽，具体说明阻点。最终唯一Astra出口仍独占最终数据/编号，你只提供候选技术修正，主任务单一正式写入。

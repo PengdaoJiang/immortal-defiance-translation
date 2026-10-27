@@ -1,0 +1,634 @@
+{
+  "batch_id": "B034",
+  "task_id": "01a0ff26-b3f5-7da0-afd1-189cd4c28925",
+  "identity_source": {
+    "path": "./build/translation-preparation/tp3-cli-b033-b034-20261003/job-02/stdout.jsonl",
+    "event": "首条 thread.started 事件",
+    "thread_id_field": "thread_id",
+    "record_index": 1,
+    "owner_or_inherited_environment_id_used": false
+  },
+  "requested_model": "Luna",
+  "requested_effort": "max",
+  "model_verification_limit": "仅记录请求；服务端实际模型与推理强度未独立核实。",
+  "started_at": null,
+  "started_at_note": "准确起始时刻未捕获；首个可用绝对时钟读数为2026-10-03T00:33:57Z，且工作当时已开始。未倒填。",
+  "completed_at": "2026-10-03T00:55:24Z",
+  "inputs": [
+    {
+      "name": "project_AGENTS",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "name": "reading_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "name": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "name": "normal_resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "name": "execution_adjustment",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "name": "source_scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "name": "source_reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "name": "source_snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    }
+  ],
+  "scope": {
+    "source_numbers": [
+      1057,
+      1088
+    ],
+    "source_count": 32,
+    "paragraphs": 1828,
+    "body_characters": 101580,
+    "first_paragraph": "SU-001057-P0001",
+    "last_paragraph": "SU-001088-P0060",
+    "source_snapshot_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_file_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+  },
+  "initial_full_read_windows": [
+    {
+      "sources": [
+        1057,
+        1058
+      ],
+      "paragraphs": 97,
+      "characters": 6357,
+      "first": "SU-001057-P0001",
+      "last": "SU-001058-P0050",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1059,
+        1060
+      ],
+      "paragraphs": 99,
+      "characters": 6390,
+      "first": "SU-001059-P0001",
+      "last": "SU-001060-P0055",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1061,
+        1062
+      ],
+      "paragraphs": 83,
+      "characters": 5212,
+      "first": "SU-001061-P0001",
+      "last": "SU-001062-P0046",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1063,
+        1064
+      ],
+      "paragraphs": 113,
+      "characters": 6401,
+      "first": "SU-001063-P0001",
+      "last": "SU-001064-P0056",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1065,
+        1066
+      ],
+      "paragraphs": 118,
+      "characters": 6382,
+      "first": "SU-001065-P0001",
+      "last": "SU-001066-P0053",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1067,
+        1068
+      ],
+      "paragraphs": 121,
+      "characters": 6301,
+      "first": "SU-001067-P0001",
+      "last": "SU-001068-P0060",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1069,
+        1070
+      ],
+      "paragraphs": 136,
+      "characters": 6672,
+      "first": "SU-001069-P0001",
+      "last": "SU-001070-P0076",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1071,
+        1072
+      ],
+      "paragraphs": 122,
+      "characters": 6371,
+      "first": "SU-001071-P0001",
+      "last": "SU-001072-P0059",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1073,
+        1074
+      ],
+      "paragraphs": 120,
+      "characters": 6618,
+      "first": "SU-001073-P0001",
+      "last": "SU-001074-P0061",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1075,
+        1076
+      ],
+      "paragraphs": 120,
+      "characters": 6359,
+      "first": "SU-001075-P0001",
+      "last": "SU-001076-P0058",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1077,
+        1078
+      ],
+      "paragraphs": 121,
+      "characters": 6363,
+      "first": "SU-001077-P0001",
+      "last": "SU-001078-P0048",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1079,
+        1080
+      ],
+      "paragraphs": 115,
+      "characters": 6515,
+      "first": "SU-001079-P0001",
+      "last": "SU-001080-P0054",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1081,
+        1082
+      ],
+      "paragraphs": 121,
+      "characters": 6400,
+      "first": "SU-001081-P0001",
+      "last": "SU-001082-P0060",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1083,
+        1084
+      ],
+      "paragraphs": 110,
+      "characters": 6306,
+      "first": "SU-001083-P0001",
+      "last": "SU-001084-P0053",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1085,
+        1086
+      ],
+      "paragraphs": 109,
+      "characters": 6415,
+      "first": "SU-001085-P0001",
+      "last": "SU-001086-P0055",
+      "complete": true,
+      "display_truncated": false
+    },
+    {
+      "sources": [
+        1087,
+        1088
+      ],
+      "paragraphs": 123,
+      "characters": 6518,
+      "first": "SU-001087-P0001",
+      "last": "SU-001088-P0060",
+      "complete": true,
+      "display_truncated": false
+    }
+  ],
+  "initial_read_totals": {
+    "windows": 16,
+    "sources": 32,
+    "paragraphs": 1828,
+    "characters": 101580,
+    "display_truncated": false,
+    "coverage_gaps": []
+  },
+  "additional_full_context_windows": [
+    {
+      "sources": [
+        870,
+        871
+      ],
+      "paragraphs": 118,
+      "characters": 6226,
+      "first": "SU-000870-P0001",
+      "last": "SU-000871-P0056",
+      "complete": true,
+      "display_truncated": false,
+      "trigger": "核对李慕婉与王林的先前同句及场景"
+    },
+    {
+      "sources": [
+        973,
+        974
+      ],
+      "paragraphs": 114,
+      "characters": 6298,
+      "first": "SU-000973-P0001",
+      "last": "SU-000974-P0059",
+      "complete": true,
+      "display_truncated": false,
+      "trigger": "核对残夜及海日生残夜的先前铺陈"
+    },
+    {
+      "sources": [
+        932,
+        933
+      ],
+      "paragraphs": 119,
+      "characters": 6351,
+      "first": "SU-000932-P0001",
+      "last": "SU-000933-P0055",
+      "complete": true,
+      "display_truncated": false,
+      "trigger": "童谣前次完整场景；合并展示截断后单独重读"
+    },
+    {
+      "sources": [
+        980,
+        981
+      ],
+      "paragraphs": 117,
+      "characters": 6626,
+      "first": "SU-000980-P0001",
+      "last": "SU-000981-P0065",
+      "complete": true,
+      "display_truncated": false,
+      "trigger": "童谣在王林与司徒的前次复述；合并展示截断后单独重读"
+    }
+  ],
+  "additional_full_window_totals": {
+    "windows": 4,
+    "sources": 8,
+    "paragraphs": 468,
+    "characters": 25501
+  },
+  "additional_checks_in_execution_order": [
+    {
+      "kind": "query",
+      "selector": "塔基",
+      "reported_hits": 3,
+      "rendered_output_complete": true,
+      "displayed_ids": [
+        "SU-001057-P0036",
+        "SU-001059-P0012",
+        "SU-001062-P0012"
+      ],
+      "purpose": "核对本批字形及近邻称呼"
+    },
+    {
+      "kind": "query",
+      "selector": "烈空子",
+      "reported_hits": 4,
+      "rendered_output_complete": true,
+      "displayed_ids": [
+        "SU-000826-P0024",
+        "SU-000848-P0016",
+        "SU-001079-P0034",
+        "SU-001079-P0060"
+      ],
+      "purpose": "比对本批与较早命中，不推定同一人物"
+    },
+    {
+      "kind": "query",
+      "selector": "海日生残夜",
+      "reported_hits": 9,
+      "rendered_output_complete": true,
+      "displayed_ids": [
+        "SU-000973-P0050",
+        "SU-000974-P0038",
+        "SU-001058-P0028",
+        "SU-001058-P0050",
+        "SU-001059-P0005",
+        "SU-001060-P0007",
+        "SU-001061-P0035",
+        "SU-001062-P0002",
+        "SU-001244-P0049"
+      ],
+      "purpose": "核对短语命中；较早语境另以完整窗口阅读"
+    },
+    {
+      "kind": "query",
+      "selector": "就是王平",
+      "reported_hits": 3,
+      "rendered_output_complete": true,
+      "displayed_ids": [
+        "SU-000689-P0040",
+        "SU-001067-P0020",
+        "SU-002066-P0040"
+      ],
+      "purpose": "核对本批称谓揭示的命中句"
+    },
+    {
+      "kind": "query",
+      "selector": "李慕婉与王林",
+      "reported_hits": 2,
+      "rendered_output_complete": true,
+      "displayed_ids": [
+        "SU-000871-P0032",
+        "SU-001065-P0053"
+      ],
+      "purpose": "核对同句复现；前处另以完整窗口阅读"
+    },
+    {
+      "kind": "window",
+      "selector": "870 871",
+      "rendered_output_complete": true,
+      "read_range": "SU-000870-P0001–SU-000871-P0056",
+      "paragraphs": 118,
+      "characters": 6226,
+      "purpose": "完整跨章阅读"
+    },
+    {
+      "kind": "query",
+      "selector": "朱雀真灵之音",
+      "reported_hits": 1,
+      "rendered_output_complete": true,
+      "displayed_ids": [
+        "SU-001058-P0025"
+      ],
+      "purpose": "确认精确声称命中"
+    },
+    {
+      "kind": "query",
+      "selector": "朱雀之音",
+      "reported_hits": 56,
+      "rendered_output_complete": true,
+      "B034_relevant_ids": [
+        "SU-001061-P0010",
+        "SU-001061-P0011",
+        "SU-001061-P0012"
+      ],
+      "purpose": "核对本批声响/应和用语；56条命中均显示，非逐条跨段核读"
+    },
+    {
+      "kind": "query",
+      "selector": "第二元神",
+      "reported_hits": 53,
+      "rendered_output_complete": true,
+      "B034_relevant_ids": [
+        "SU-001085-P0008",
+        "SU-001085-P0013",
+        "SU-001085-P0017",
+        "SU-001085-P0021",
+        "SU-001085-P0023",
+        "SU-001085-P0026",
+        "SU-001085-P0028"
+      ],
+      "purpose": "核对术语用例及本批局部主体链"
+    },
+    {
+      "kind": "query",
+      "selector": "看透",
+      "reported_hits": 130,
+      "rendered_output_complete": false,
+      "display_truncated": true,
+      "B034_relevant_ids": [],
+      "purpose": "不据截断结果下结论，另以精确查询和完整初读核对"
+    },
+    {
+      "kind": "query",
+      "selector": "九玄第一变",
+      "reported_hits": 12,
+      "rendered_output_complete": true,
+      "B034_relevant_ids": [
+        "SU-001073-P0030",
+        "SU-001073-P0031",
+        "SU-001073-P0032",
+        "SU-001074-P0005",
+        "SU-001075-P0021",
+        "SU-001075-P0051",
+        "SU-001075-P0052",
+        "SU-001075-P0053",
+        "SU-001075-P0054",
+        "SU-001075-P0055",
+        "SU-001075-P0056"
+      ],
+      "purpose": "核对明确释义及所化之灵说明"
+    },
+    {
+      "kind": "window",
+      "selector": "973 974",
+      "rendered_output_complete": true,
+      "read_range": "SU-000973-P0001–SU-000974-P0059",
+      "paragraphs": 114,
+      "characters": 6298,
+      "purpose": "完整跨章阅读"
+    },
+    {
+      "kind": "query",
+      "selector": "你可看透",
+      "reported_hits": 1,
+      "rendered_output_complete": true,
+      "displayed_ids": [
+        "SU-001086-P0018"
+      ],
+      "purpose": "补足宽查询截断后的精确命中"
+    },
+    {
+      "kind": "query",
+      "selector": "我没有看透",
+      "reported_hits": 1,
+      "rendered_output_complete": true,
+      "displayed_ids": [
+        "SU-001086-P0019"
+      ],
+      "purpose": "补足宽查询截断后的精确命中"
+    },
+    {
+      "kind": "query",
+      "selector": "杏花树，开白花",
+      "reported_hits": 4,
+      "rendered_output_complete": true,
+      "displayed_ids": [
+        "SU-000932-P0056",
+        "SU-000933-P0011",
+        "SU-000980-P0046",
+        "SU-001086-P0015"
+      ],
+      "purpose": "核对童谣命中；旧语境另以完整窗口阅读"
+    },
+    {
+      "kind": "window_attempt",
+      "selector": "932 933",
+      "rendered_output_complete": false,
+      "display_truncated": true,
+      "full_read_range": null,
+      "purpose": "与980—981同时展示时输出被总长度截断，不计完整阅读"
+    },
+    {
+      "kind": "window_attempt",
+      "selector": "980 981",
+      "rendered_output_complete": false,
+      "display_truncated": true,
+      "full_read_range": null,
+      "purpose": "与932—933同时展示时输出被总长度截断，不计完整阅读"
+    },
+    {
+      "kind": "window",
+      "selector": "932 933",
+      "rendered_output_complete": true,
+      "read_range": "SU-000932-P0001–SU-000933-P0055",
+      "paragraphs": 119,
+      "characters": 6351,
+      "purpose": "截断后单独完整重读"
+    },
+    {
+      "kind": "window",
+      "selector": "980 981",
+      "rendered_output_complete": true,
+      "read_range": "SU-000980-P0001–SU-000981-P0065",
+      "paragraphs": 117,
+      "characters": 6626,
+      "purpose": "截断后单独完整重读"
+    }
+  ],
+  "additional_check_count": 19,
+  "paragraph_selector_calls": [],
+  "truncation_and_recovery": [
+    {
+      "event": "宽查询 --query 看透",
+      "reported_hits": 130,
+      "display_truncated": true,
+      "recovery": "不使用被截断部分作结论；以精确查询“你可看透”“我没有看透”及完整首读窗口SU-001085—SU-001086核对本批两段。"
+    },
+    {
+      "event": "合并展示 --window 932 933 与 --window 980 981",
+      "display_truncated": true,
+      "recovery": "两范围随后分别完整重读并实际阅读：SU-000932-P0001—SU-000933-P0055；SU-000980-P0001—SU-000981-P0065。"
+    },
+    {
+      "event": "B034初读16个窗口",
+      "display_truncated": false,
+      "recovery": "无缺口，无需补齐。"
+    }
+  ],
+  "candidate_count": 9,
+  "candidate_ids": [
+    {
+      "id": "B034-C01",
+      "topic": "塔基/塔珈字形与指称"
+    },
+    {
+      "id": "B034-C02",
+      "topic": "烈云子/烈空子称名差异"
+    },
+    {
+      "id": "B034-C03",
+      "topic": "木冰眉、柳眉与王平揭示时点"
+    },
+    {
+      "id": "B034-C04",
+      "topic": "李慕婉与王林同句复现"
+    },
+    {
+      "id": "B034-C05",
+      "topic": "海日生残夜/残夜术名"
+    },
+    {
+      "id": "B034-C06",
+      "topic": "朱雀来音与白色图腾应和"
+    },
+    {
+      "id": "B034-C07",
+      "topic": "九玄第一变局部释义及所化之灵"
+    },
+    {
+      "id": "B034-C08",
+      "topic": "第二元神与炼剑魂名动作链"
+    },
+    {
+      "id": "B034-C09",
+      "topic": "童谣复现与看透问答"
+    }
+  ],
+  "unresolved": [
+    "塔基/塔珈是否笔误、异文或异指；无新中文见证。",
+    "烈空子/烈云子是否讹字、异名或另指；未作人物合并。",
+    "SU-001065-P0053濒死所见的本体性质未明。",
+    "海日生残夜的书外出处与童谣原型未查。",
+    "九玄术法及元神关系仅按本批明示句法处理。",
+    "如云所述祖星地点称名与外部真实性未核。",
+    "准确started_at未捕获，保持null。",
+    "无独立复核；无批准或正式接受判断。"
+  ],
+  "scope_exclusions_confirmed": [
+    "未读取或使用既有英文小说、英文命名先例或译文。",
+    "未读取其他job或其他TP结论。",
+    "未修改原文、正式表、补丁、收据、门禁、锁稿或通用研究源库。",
+    "未运行prepare、未写数据库或缓存。"
+  ],
+  "report": {
+    "path": "./build/translation-preparation/tp3-cli-b033-b034-20261003/job-02/production.md",
+    "sha256": "90D9D08848E7D5B73E2C1D5CFBF7EED925DDCBF8967A9FF44D213A059551CCC3"
+  },
+  "artifact_status": "初选辅助稿；非批准或正式接受记录。"
+}

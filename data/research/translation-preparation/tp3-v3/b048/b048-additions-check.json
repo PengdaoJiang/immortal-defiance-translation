@@ -1,0 +1,159 @@
+{
+  "batch": "B048",
+  "task_id": "01a0ffe7-53eb-7122-93a8-a17d8085d65d",
+  "identity_evidence": "本job stdout.jsonl首个thread.started",
+  "proposer_task_id": "01a0ffc8-9d19-7403-abc4-4e37b1fb2bec",
+  "different_executor": true,
+  "contact_order": "已知N01；先串行验受审MD及JSON哈希，再显示N01与必要元数据，再实际读原文；不是盲查",
+  "requested_model": "gpt-6.1-sol",
+  "requested_effort": "xhigh",
+  "model_information_source": "本job request.json请求字段",
+  "server_model_independently_verified": false,
+  "access_date": "2026-10-03",
+  "host_started_at": "2026-10-03T03:55:45.364839+00:00",
+  "inputs": {
+    "source": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    "scope_v3": {
+      "path": ".\\data\\research\\translation-preparation\\tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "reviewed_md": {
+      "path": ".\\docs\\research\\translation-preparation\\tp3-b048-check.md",
+      "sha256": "884962CFD3482B1F8F75A8A53BB0834BDEF05968123B65DDBE57463DD9D7F17D"
+    },
+    "reviewed_json": {
+      "path": ".\\build\\translation-preparation\\tp3-v3\\b048-check.json",
+      "sha256": "ACE1F8AC80E56A8A5677989C614BB46BBC7DABAA95761B5F18CD2278B2E13BB2"
+    }
+  },
+  "actual_display_reads": [
+    {
+      "mode": "window",
+      "source_ordinal": [
+        1505,
+        1505
+      ],
+      "first": "SU-001505-P0001",
+      "last": "SU-001505-P0062",
+      "paragraphs": 62,
+      "characters": 3186,
+      "fully_displayed_and_read": true,
+      "truncated": false,
+      "purpose": "N01及充分邻文"
+    }
+  ],
+  "queries": [
+    {
+      "query": "道古化命",
+      "hits": 2,
+      "all_hits_displayed_and_read": true,
+      "anchors": [
+        "SU-001505-P0048",
+        "SU-001505-P0049"
+      ]
+    },
+    {
+      "query": "化命",
+      "hits": 2,
+      "all_hits_displayed_and_read": true,
+      "anchors": [
+        "SU-001505-P0048",
+        "SU-001505-P0049"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "B048-N01",
+      "fact_disposition": "事实成立，收窄用次结论",
+      "material_disposition": "普通建议；正常查证即可，不新增独立保留卡",
+      "retained_addition": false,
+      "merge_text": "1505 P43—52中，王林止住木冰眉自尽，抹杀水道子的魂，却保留与木冰眉性命相连的本命生机，再以道古化命术转给她；P49明说此术对李慕婉无用。P48的“一生只能施展三次”是鬼宗九星古妖以“传闻”说出。这里只核见本次施用，未给累计次数，不写“首次”“已用一次”或“尚余两次”，也不概括为任意复活。",
+      "concrete_text_choice": "区分杀魂、保留并转移生机；受者木冰眉；对李慕婉无用；保留鬼宗九星古妖的传闻声源；不添累计用次",
+      "use_points": [
+        "SU-001505-P0026",
+        "SU-001505-P0043",
+        "SU-001505-P0049",
+        "SU-001505-P0052"
+      ],
+      "boundary": "只能证本次施用；未定累计用次，不写首次或剩余次数；不延伸术效、复活全史",
+      "value_reason": "连续当地原句已明示所需角色与条件，未核见重复取用或跨章冲突；独立卡主要复述原句，作为批次说明即可",
+      "key_quotes": [
+        {
+          "paragraph_id": "SU-001505-P0026",
+          "quote": "我与木冰眉性命相连，你杀我，就是杀她！！",
+          "supports": "水道子提出性命相连的威胁；具体处置由后文确认",
+          "paragraph_text_sha256": "B3778849528B49E26624E95E8BA5D99290B93C1AA33611FCE2E1B439F4AEAD41"
+        },
+        {
+          "paragraph_id": "SU-001505-P0044",
+          "quote": "一字定身，木冰眉的右手骤然就停顿下来。",
+          "supports": "王林先止住木冰眉自尽的动作",
+          "paragraph_text_sha256": "5984452F1338DC6BE08D909732ECA8F0A6199FA8C9B232F24EDD6713A7639705"
+        },
+        {
+          "paragraph_id": "SU-001505-P0045",
+          "quote": "将其魂，直接抹杀！",
+          "supports": "被抹杀的是水道子的魂",
+          "paragraph_text_sha256": "2D23A0D6BE9719E46E1A292B62CEA748FA53116E544F65CA601FBD67A37DC6B9"
+        },
+        {
+          "paragraph_id": "SU-001505-P0047",
+          "quote": "唯独那隐隐散去的鬼宗九星古妖，在听到这口诀的一刹那，为之动容！",
+          "supports": "下一段惊呼的声源",
+          "paragraph_text_sha256": "7899F70BB7D68F1B128F47FEB4D381E031C7ACDB789B7F57E04CCFE0F9192007"
+        },
+        {
+          "paragraph_id": "SU-001505-P0048",
+          "quote": "传闻先祖古族，一生只能施展三次的化命之术！！",
+          "supports": "传闻措辞及三次上限，不是王林已用次数",
+          "paragraph_text_sha256": "02FAF35571F2FC0F7390D7C031BEE4D6CAE29A67283EE9F4A4F125B7766DB2E8"
+        },
+        {
+          "paragraph_id": "SU-001505-P0049",
+          "quote": "此术对李慕婉无用，但在此刻，却是可以将水道子的全部生机，转给与其相连的木冰眉！",
+          "supports": "明确的不能用于李慕婉及本次施受方向",
+          "paragraph_text_sha256": "B5B016DF1C304A8B31796C94BAF8A7A2DAA1E765D59775C2295DE0DE2D631ED5"
+        },
+        {
+          "paragraph_id": "SU-001505-P0050",
+          "quote": "他死的，是魂，但却保留下了本命生机",
+          "supports": "水道子死亡与其生机保留并存",
+          "paragraph_text_sha256": "0EFF6F0498FB2C3F471525BDE89EEC50374ACFC0DE8300F29397BD6F44B0E16A"
+        },
+        {
+          "paragraph_id": "SU-001505-P0052",
+          "quote": "水道子的全部生机，在刹那间就以一种特殊的方式融入其体内",
+          "supports": "生机实际融入被定身的木冰眉",
+          "paragraph_text_sha256": "298DFBDF6722E2CE5C812194DCE77765BF988A581FD728F96D83F74862DC371F"
+        }
+      ]
+    }
+  ],
+  "selfcheck": {
+    "kind": "本执行者自检，非第三方文学接受",
+    "identity_from_first_thread_started": true,
+    "distinct_from_both_named_proposers": true,
+    "all_bound_input_hashes_match": true,
+    "key_quotes_exact_substrings_mechanically_checked": true,
+    "quote_anchors_exist_in_bound_registry": true,
+    "subject_recipient_voice_limit_literarily_rechecked": true,
+    "real_display_no_unrepaired_truncation": true,
+    "full_batch_not_rechecked": true,
+    "other_batch_or_root_answers_not_read": true,
+    "checks_cannot_substitute_for_literary_reading": true
+  },
+  "nonblocking_notes": "仅一处备注见MD：哈希首显省略已补完整比对；附带同节两行既有处置摘要未核其候选；request task_id null不用于身份。重复机械查引文不新增实读范围。",
+  "unresolved": "累计已用次数未由本次证据给出；无需将其补成全史，本地文字保持不作累计断言即可。",
+  "necessary_source_display_gaps": [],
+  "status": "有界补核完成并冻结；仅实验建议，非正式接受",
+  "freeze_utc": "2026-10-03T04:00:14.102639+00:00",
+  "check_md_sha256": "EFD537CCA63CE28E232DF6D02C22D2C5262D1BAEA8B4B755D9551B692083C91E"
+}

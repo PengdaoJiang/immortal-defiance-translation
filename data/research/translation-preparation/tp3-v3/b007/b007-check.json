@@ -1,0 +1,93 @@
+{
+  "schema": "tp3-b007-check-v1",
+  "status": "frozen",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "task_id_source": "当前运行环境 CODEX_THREAD_ID",
+  "frozen_at_utc": "2026-10-02T19:20:34Z",
+  "checker_context": "同一检查线程此前已完成 B001、B002、B003、B005 的盲读与核查，并先行冻结 B007 盲稿；不是全新上下文。",
+  "phase_order": [
+    "按 SU-000193、SU-000208、SU-000224 顺序完整盲读并冻结",
+    "读取 B007 冻结生产稿及记录",
+    "定向核查全部 7 项候选、盲读遗漏及必要的同批依赖"
+  ],
+  "source": {
+    "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_metadata_path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "reader_path": "scripts/research/translation-preparation/source_read.py",
+    "reader_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+  },
+  "instruction_hashes": [
+    {"path": "AGENTS.md", "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"},
+    {"path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md", "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"},
+    {"path": "docs/research/translation-preparation/criteria-v3.md", "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"},
+    {"path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md", "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"}
+  ],
+  "inputs": [
+    {"path": "docs/research/translation-preparation/tp3-b007-production.md", "sha256": "DD85B4FD032E328202758BA5F390FE1A2ABA96285D320BC7CD1B49910FBB3CE6"},
+    {"path": "build/translation-preparation/tp3-v3/b007-production.json", "sha256": "E919570F22842651FB2E112B041BE45135EDAB567B483EFE2E1D414692B1E6C6"},
+    {"path": "docs/research/translation-preparation/tp3-b007-blind.md", "sha256": "94E5307FF604F5ADC1314F164FF12856D346CE45D9DF60E558DCC89FF4B56A7F"},
+    {"path": "build/translation-preparation/tp3-v3/b007-blind.json", "sha256": "BAEC1CCFAD80318B1500A864220D47A3DEA89FE0769854C723AE95BE28322A13"},
+    {"path": "build/zh-critical.txt", "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"},
+    {"path": "data/research/translation-preparation/tp3-source-scope-v3.json", "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"},
+    {"path": "scripts/research/translation-preparation/source_read.py", "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"}
+  ],
+  "blind_stage_reads": [
+    {"source": "SU-000193", "paragraphs": 167, "characters": 9321, "first": "SU-000193-P0001", "last": "SU-000193-P0167", "complete_display_verified": true, "truncation_recovery": null},
+    {"source": "SU-000208", "paragraphs": 107, "characters": 6314, "first": "SU-000208-P0001", "last": "SU-000208-P0107", "complete_display_verified": true, "truncation_recovery": null},
+    {"source": "SU-000224", "paragraphs": 88, "characters": 5198, "first": "SU-000224-P0001", "last": "SU-000224-P0088", "complete_display_verified": true, "truncation_recovery": null}
+  ],
+  "check_stage_complete_source_reads": [
+    {"source": "SU-000195", "paragraphs": 96, "characters": 6261, "first": "SU-000195-P0001", "last": "SU-000195-P0096", "complete": true},
+    {"source": "SU-000196", "paragraphs": 99, "characters": 6238, "first": "SU-000196-P0001", "last": "SU-000196-P0099", "complete": true},
+    {"source": "SU-000197", "paragraphs": 47, "characters": 3187, "first": "SU-000197-P0001", "last": "SU-000197-P0047", "complete": true},
+    {"source": "SU-000198", "paragraphs": 150, "characters": 9327, "first": "SU-000198-P0001", "last": "SU-000198-P0150", "complete": true},
+    {"source": "SU-000199", "paragraphs": 91, "characters": 5258, "first": "SU-000199-P0001", "last": "SU-000199-P0091", "complete": true},
+    {"source": "SU-000202", "paragraphs": 31, "characters": 2090, "first": "SU-000202-P0001", "last": "SU-000202-P0031", "complete": true},
+    {"source": "SU-000203", "paragraphs": 69, "characters": 4160, "first": "SU-000203-P0001", "last": "SU-000203-P0069", "complete": true},
+    {"source": "SU-000204", "paragraphs": 67, "characters": 4170, "first": "SU-000204-P0001", "last": "SU-000204-P0067", "complete": true},
+    {"source": "SU-000205", "paragraphs": 47, "characters": 3181, "first": "SU-000205-P0001", "last": "SU-000205-P0047", "complete": true},
+    {"source": "SU-000206", "paragraphs": 51, "characters": 3131, "first": "SU-000206-P0001", "last": "SU-000206-P0051", "complete": true},
+    {"source": "SU-000209", "paragraphs": 103, "characters": 6262, "first": "SU-000209-P0001", "last": "SU-000209-P0103", "complete": true},
+    {"source": "SU-000210", "paragraphs": 100, "characters": 6266, "first": "SU-000210-P0001", "last": "SU-000210-P0100", "complete": true},
+    {"source": "SU-000212", "paragraphs": 68, "characters": 4158, "first": "SU-000212-P0001", "last": "SU-000212-P0068", "complete": true},
+    {"source": "SU-000217", "paragraphs": 57, "characters": 3137, "first": "SU-000217-P0001", "last": "SU-000217-P0057", "complete": true},
+    {"source": "SU-000223", "paragraphs": 63, "characters": 3157, "first": "SU-000223-P0001", "last": "SU-000223-P0063", "complete": true}
+  ],
+  "complete_queries": [
+    {"query": "神道之术", "hits": 21, "complete": true, "purpose": "核对与分身计划直接相关的精确词面；不据此宣称不存在其他概念性后文。"}
+  ],
+  "reference_budget": {
+    "budget": 24,
+    "used": 16,
+    "remaining": 8,
+    "used_breakdown": {"additional_complete_source_windows": 15, "full_book_query_invocations": 1, "exact_paragraph_reads": 0},
+    "free_required_blind_source_windows": 3,
+    "truncation_recovery_calls": 0
+  },
+  "dispositions": [
+    {"candidate_id": "B007-C01", "decision": "保留并修正：邱四平称玄武，王林依据古神记忆称啼兽；被引段是古神记忆，不含涂司。"},
+    {"candidate_id": "B007-C02", "decision": "保留并补同批后续：分身成功、融合过程与 SU-000210 可见结婴结果按时点区分；融合成败初期不确定；极境止于结丹归属王林推断。"},
+    {"candidate_id": "B007-C03", "decision": "保留并修字：第四项原文为丹炉，非药鼎；入门与内门条件、丹药/令牌/丹炉待遇层次成立。"},
+    {"candidate_id": "B007-C04", "decision": "保留并收窄：丹封开封条件、时差与品级降等分属李慕婉典籍、分析、猜测和明确判断；删除无据的王林概率试验归属。"},
+    {"candidate_id": "B007-C05", "decision": "保留：两把相似剑鞘在局部被明确区分；不追查截断的全书剑鞘查询或建立器物史。"},
+    {"candidate_id": "B007-C06", "decision": "保留并细化：分身与本尊两次出现、魂血反应/无反应及玉简的确认层次；统一按原文称本尊。"},
+    {"candidate_id": "B007-C07", "decision": "保留：藤九、藤八、藤六是可易主的核心席位称呼；限于当段持有者回指。"}
+  ],
+  "unselected_checks": [
+    {"anchors": ["SU-000208-P0001", "SU-000208-P0008", "SU-000208-P0012", "SU-000208-P0013"], "decision": "盲读未选中的最小命名提醒：保留夺天七鼎、古卷传说夺天九鼎与七龙丹鼎的字面及传说归属，不推补器具关系；建议可选补充。"},
+    {"anchors": ["SU-000208-P0032", "SU-000208-P0034", "SU-000208-P0097", "SU-000208-P0104"], "decision": "祭丹与血祭在本地邻文已区分，普通段落处理即可，不增候选。"},
+    {"anchors": ["SU-000193-P0145", "SU-000193-P0165"], "decision": "盲读注意到的极境判断归属已并入 B007-C02，不另立条目。"}
+  ],
+  "limits": [
+    "本次实际完整读了盲读三源及 15 个定向单源窗口，不声称独立完整读取 B007 全批 32 源。",
+    "未重跑生产记录标明截断的剑鞘或蚊兽查询；精确查询也不证明不存在其他称谓或概念后文。",
+    "核查限于当前候选准备价值与已列原文，不建立神兽、器物、门派、人物或功法关系史；未生成英文，未改生产稿或盲稿。"
+  ],
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b007-check.md",
+    "report_sha256": "E4B172AE2E199181A685B37642CE2EDBC2790DF123D43F525AA5206F66F16F22",
+    "record_path": "build/translation-preparation/tp3-v3/b007-check.json",
+    "record_self_sha256": null
+  }
+}

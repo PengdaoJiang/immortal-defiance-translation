@@ -1,0 +1,42 @@
+test_changed_stale_prestate_is_rejected (__main__.SnapshotBoundary.test_changed_stale_prestate_is_rejected) ... ok
+test_explicit_option_is_required (__main__.SnapshotBoundary.test_explicit_option_is_required) ... ok
+test_invalid_captured_output_cannot_be_overwritten (__main__.SnapshotBoundary.test_invalid_captured_output_cannot_be_overwritten) ... ok
+test_missing_captured_archive_is_rejected (__main__.SnapshotBoundary.test_missing_captured_archive_is_rejected) ... ok
+test_new_project_subject_validator_is_real_and_complete (__main__.SnapshotBoundary.test_new_project_subject_validator_is_real_and_complete) ... ok
+test_non_m3_closed_chain_cannot_authorize_stale_replacement (__main__.SnapshotBoundary.test_non_m3_closed_chain_cannot_authorize_stale_replacement) ... FAIL
+test_required_exact_stale_bytes_are_preserved_before_replace (__main__.SnapshotBoundary.test_required_exact_stale_bytes_are_preserved_before_replace) ... FAIL
+test_reversed_old_roles_cannot_authorize_stale_replacement (__main__.SnapshotBoundary.test_reversed_old_roles_cannot_authorize_stale_replacement) ... FAIL
+test_control_transaction_rolls_back_archives_and_three_controls (__main__.TransactionAndInheritance.test_control_transaction_rolls_back_archives_and_three_controls) ... ok
+test_real_0079_carrier_origin_can_remain_explicit_not_immediate (__main__.TransactionAndInheritance.test_real_0079_carrier_origin_can_remain_explicit_not_immediate) ... ok
+
+======================================================================
+FAIL: test_non_m3_closed_chain_cannot_authorize_stale_replacement (__main__.SnapshotBoundary.test_non_m3_closed_chain_cannot_authorize_stale_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\technical-review\independent_checks.py", line 145, in test_non_m3_closed_chain_cannot_authorize_stale_replacement
+    self.fail("A hash-named synthetic archive and three closed M0 receipts authorized replacement")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: A hash-named synthetic archive and three closed M0 receipts authorized replacement
+
+======================================================================
+FAIL: test_required_exact_stale_bytes_are_preserved_before_replace (__main__.SnapshotBoundary.test_required_exact_stale_bytes_are_preserved_before_replace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\technical-review\independent_checks.py", line 124, in test_required_exact_stale_bytes_are_preserved_before_replace
+    self.assertTrue(stale_archive.exists(), "Exact stale raw bytes were overwritten without archival")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Exact stale raw bytes were overwritten without archival
+
+======================================================================
+FAIL: test_reversed_old_roles_cannot_authorize_stale_replacement (__main__.SnapshotBoundary.test_reversed_old_roles_cannot_authorize_stale_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\build\native-construction\m4-final-technical-verification-20261018\cultural-transfer-correction\technical-review\independent_checks.py", line 158, in test_reversed_old_roles_cannot_authorize_stale_replacement
+    self.fail("Old role/edge mismatch authorized replacement")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Old role/edge mismatch authorized replacement
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.252s
+
+FAILED (failures=3)

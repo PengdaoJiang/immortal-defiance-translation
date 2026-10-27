@@ -1,0 +1,427 @@
+{
+  "batch_id": "B040",
+  "stage": "blind_normal_reading_before_candidate",
+  "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+  "root_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "identity_evidence": {
+    "rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl",
+    "task_id_field": "first session_meta.payload.id",
+    "model_effort_fields": "turn_context.payload.model / effort",
+    "context_ordinal": 1104,
+    "context_utc": "2026-10-03T01:38:17.424Z",
+    "turn_id": "private-call-45b6965d7738b9890d",
+    "agent_path": "/root/tp3_sol_routine_a",
+    "not_inferred_from_inherited_model_fields": true
+  },
+  "frozen_at_utc": "2026-10-03T01:45:32Z",
+  "time_quality": "最终观察固定后、写入前的UTC时钟观测，保存和hash核验随后完成",
+  "fixed_read_order": [
+    1249,
+    1264,
+    1280
+  ],
+  "all_unselected_text_in_three_windows_read": true,
+  "no_sources_reselected_after_exposure_or_future_overlap": true,
+  "overall_batch_metadata": {
+    "source_ordinals": [
+      1249,
+      1280
+    ],
+    "units": 32,
+    "paragraphs": 1731,
+    "body_characters": 101081,
+    "first": "SU-001249-P0001",
+    "last": "SU-001280-P0054",
+    "scope_limit": "仅分派范围及只读registry计数；不表示本任务已经完整读32源"
+  },
+  "inputs": [
+    {
+      "role": "baseline",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "role": "critical",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "reader_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest_receive_rules",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    },
+    {
+      "role": "workspace_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    }
+  ],
+  "prior_exposure": {
+    "current_task_preceding_work": "B027、B023-C11、B025/B028/B031新增补核、B032先行及独立核查；有此前小说背景与中文全书查询，不声称全新全书上下文。",
+    "known_actual_source_in_this_batch": [
+      {
+        "chunk": "452f20",
+        "output_ordinal": 213,
+        "display_utc": "2026-10-02T23:45:37.036Z",
+        "paragraph_ids": [
+          "SU-001254-P0019"
+        ]
+      }
+    ],
+    "known_query": {
+      "term": "吞了他",
+      "hits": 7,
+      "complete": true,
+      "public_chunk": "452f20",
+      "output_ordinal": 213,
+      "display_utc": "2026-10-02T23:45:37.036Z",
+      "relevant_paragraph_id": "SU-001254-P0019"
+    },
+    "other_anchor_mention": {
+      "output_ordinal": 236,
+      "display_utc": "2026-10-02T23:47:58.857Z",
+      "paragraph_id": "SU-001254-P0019",
+      "not_counted_as_a_new_current_source_read": true
+    },
+    "scope": "only exact registry-matching complete paragraphs in prior actual public tool outputs; not a claim of never reading other Chinese plot context",
+    "current_fixed_three_sources_unchanged": true
+  },
+  "candidate_contact": {
+    "production_files_read_before_freeze": false,
+    "production_logs_read_before_freeze": false,
+    "candidate_or_other_task_answers_read_before_freeze": false,
+    "precise_producer_input": "尚未接稿，待根任务指定版本",
+    "not_inherited_blind_draft": true
+  },
+  "observations": [
+    {
+      "id": "O1",
+      "anchors": [
+        "SU-001249-P0002",
+        "SU-001249-P0003",
+        "SU-001249-P0004",
+        "SU-001249-P0005",
+        "SU-001249-P0009",
+        "SU-001249-P0030",
+        "SU-001249-P0031",
+        "SU-001249-P0035",
+        "SU-001249-P0036",
+        "SU-001249-P0037",
+        "SU-001249-P0053",
+        "SU-001249-P0054",
+        "SU-001249-P0055",
+        "SU-001249-P0056",
+        "SU-001249-P0057"
+      ],
+      "fact_observation": "王林感情限度、李倩梅公开对白和未告知的压力分层；手镯对白误会不直接裁感情已转变",
+      "use_hypothesis": "按声源与人物/读者知识分层取用，不作人物传。",
+      "status": "先行普通观察；不是新增候选，非已核文学结论，收益未经实测"
+    },
+    {
+      "id": "O2",
+      "anchors": [
+        "SU-001249-P0026",
+        "SU-001249-P0027",
+        "SU-001249-P0028",
+        "SU-001249-P0042",
+        "SU-001249-P0043",
+        "SU-001249-P0044",
+        "SU-001249-P0045",
+        "SU-001249-P0046",
+        "SU-001249-P0060",
+        "SU-001249-P0061"
+      ],
+      "fact_observation": "鱼鸟意象、留/遗忘与模糊前生回忆保留不确定；末段联想不直接给眼前女子定名",
+      "use_hypothesis": "意象再现的形式与披露边界；不预断两人前世、不追全关系。",
+      "status": "先行普通观察；不是新增候选，非已核文学结论，收益未经实测"
+    },
+    {
+      "id": "O3",
+      "anchors": [
+        "SU-001264-P0001",
+        "SU-001264-P0002",
+        "SU-001264-P0003",
+        "SU-001264-P0005",
+        "SU-001264-P0011",
+        "SU-001264-P0012",
+        "SU-001264-P0049",
+        "SU-001264-P0052",
+        "SU-001264-P0055",
+        "SU-001264-P0056",
+        "SU-001264-P0057",
+        "SU-001264-P0058"
+      ],
+      "fact_observation": "六星加规则星是好似七星；23拳后生机已尽靠血球，最终流月五千年完成百拳",
+      "use_hypothesis": "最小状态、力量来源和阶段串接；不立境界或血球史。",
+      "status": "先行普通观察；不是新增候选，非已核文学结论，收益未经实测"
+    },
+    {
+      "id": "O4",
+      "anchors": [
+        "SU-001264-P0014",
+        "SU-001264-P0015",
+        "SU-001264-P0023",
+        "SU-001264-P0024",
+        "SU-001264-P0031",
+        "SU-001264-P0032",
+        "SU-001264-P0036",
+        "SU-001264-P0039",
+        "SU-001264-P0042",
+        "SU-001264-P0046",
+        "SU-001264-P0050",
+        "SU-001264-P0052"
+      ],
+      "fact_observation": "水道子极限与可伤估量受当下七彩钉限制；王林自语似的有声发言和一生句式接拳数",
+      "use_hypothesis": "保持估量强度和声源、数量递进；不排战力或抄人物传。",
+      "status": "先行普通观察；不是新增候选，非已核文学结论，收益未经实测"
+    },
+    {
+      "id": "O5",
+      "anchors": [
+        "SU-001280-P0001",
+        "SU-001280-P0002",
+        "SU-001280-P0003",
+        "SU-001280-P0004",
+        "SU-001280-P0005",
+        "SU-001280-P0008",
+        "SU-001280-P0009",
+        "SU-001280-P0010"
+      ],
+      "fact_observation": "九幽龙所感三部分气息、妖宗三人关于战胜/收服、成年/未成年及伴生兽的话区别",
+      "use_hypothesis": "可能只需普通查读，若取用限在本处感知与发言来源，不追兽谱。",
+      "status": "先行普通观察；不是新增候选，非已核文学结论，收益未经实测"
+    },
+    {
+      "id": "O6",
+      "anchors": [
+        "SU-001280-P0032",
+        "SU-001280-P0033",
+        "SU-001280-P0034",
+        "SU-001280-P0035",
+        "SU-001280-P0036",
+        "SU-001280-P0038",
+        "SU-001280-P0039",
+        "SU-001280-P0041",
+        "SU-001280-P0044"
+      ],
+      "fact_observation": "五字接五符役灵印；血剑入体、身为剑及双指作用；左手欲撕与实际放下不同",
+      "use_hypothesis": "保存名称字形及器物/身体动作，勿造五术或补未发生撕封印。",
+      "status": "先行普通观察；不是新增候选，非已核文学结论，收益未经实测"
+    },
+    {
+      "id": "O7",
+      "anchors": [
+        "SU-001280-P0048",
+        "SU-001280-P0049",
+        "SU-001280-P0050",
+        "SU-001280-P0051",
+        "SU-001280-P0052",
+        "SU-001280-P0053",
+        "SU-001280-P0054"
+      ],
+      "fact_observation": "地图可追上、救下皆带希望；具体三日五时辰伤势指引、老者检查/道术判名与封印假设分层",
+      "use_hypothesis": "按伤势条件及说话者取用，不泛化所有道术的时限或替王林裁动机。",
+      "status": "先行普通观察；不是新增候选，非已核文学结论，收益未经实测"
+    }
+  ],
+  "actual_displays": [
+    {
+      "chunk": "f5017f",
+      "output_ordinal": 1122,
+      "display_utc": "2026-10-03T01:39:11.875Z",
+      "first": "SU-001249-P0001",
+      "last": "SU-001249-P0061",
+      "paragraphs": 61,
+      "characters": 3138,
+      "mismatches": [],
+      "truncated": false,
+      "exit_code": 0,
+      "read_sequence": 1,
+      "source_ordinal": 1249,
+      "call_ordinal": 1119,
+      "call_id": "call_kvrzbkx9rgwsariUfk2s9KIw",
+      "call_utc": "2026-10-03T01:39:11.336Z",
+      "complete_expected_contiguous_paragraph_sequence": true
+    },
+    {
+      "chunk": "770cea",
+      "output_ordinal": 1129,
+      "display_utc": "2026-10-03T01:39:24.649Z",
+      "first": "SU-001264-P0001",
+      "last": "SU-001264-P0058",
+      "paragraphs": 58,
+      "characters": 3159,
+      "mismatches": [],
+      "truncated": false,
+      "exit_code": 0,
+      "read_sequence": 2,
+      "source_ordinal": 1264,
+      "call_ordinal": 1126,
+      "call_id": "call_jGRD0tn2n9Ul0asFBlQl0Zr7",
+      "call_utc": "2026-10-03T01:39:24.210Z",
+      "complete_expected_contiguous_paragraph_sequence": true
+    },
+    {
+      "chunk": "f04382",
+      "output_ordinal": 1136,
+      "display_utc": "2026-10-03T01:39:44.210Z",
+      "first": "SU-001280-P0001",
+      "last": "SU-001280-P0054",
+      "paragraphs": 54,
+      "characters": 3138,
+      "mismatches": [],
+      "truncated": false,
+      "exit_code": 0,
+      "read_sequence": 3,
+      "source_ordinal": 1280,
+      "call_ordinal": 1133,
+      "call_id": "call_T7uqEdagSJO4SeYzwumz5GyA",
+      "call_utc": "2026-10-03T01:39:43.780Z",
+      "complete_expected_contiguous_paragraph_sequence": true
+    }
+  ],
+  "cost": {
+    "full_source_calls": 3,
+    "current_three_window_initial_reads": 3,
+    "paragraph_occurrences": 173,
+    "body_characters": 9435,
+    "full_text_queries": 0,
+    "extra_source_reads": 0,
+    "repeated_current_source_reads": 0,
+    "truncated_novel_displays": 0,
+    "recovery_source_reads": 0,
+    "characters_include_original_fullwidth_indents_exclude_anchors_and_wrapper": true
+  },
+  "self_audit": {
+    "scope": "本任务机械自检，不是不同task_id文学核查；实际显示先于计数或数据库核对",
+    "actual_public_displays_checked": true,
+    "source_text_mismatches": [],
+    "all_fixed_sources_fully_displayed_and_read": true,
+    "fixed_order_verified": true,
+    "quote_checks": [
+      {
+        "anchor": "SU-001249-P0035",
+        "quote": "这一切，她不说，王林是不知道的",
+        "exact_substring_match": true,
+        "actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001249-P0044",
+        "quote": "好似看到了前生",
+        "exact_substring_match": true,
+        "actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001264-P0005",
+        "quote": "好似七星古神",
+        "exact_substring_match": true,
+        "actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001264-P0031",
+        "quote": "百拳以上",
+        "exact_substring_match": true,
+        "actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001264-P0049",
+        "quote": "早在第二十三拳",
+        "exact_substring_match": true,
+        "actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001280-P0032",
+        "quote": "辰、皇、斗、仙、轰",
+        "exact_substring_match": true,
+        "actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001280-P0033",
+        "quote": "真真正正的役灵印",
+        "exact_substring_match": true,
+        "actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001280-P0050",
+        "quote": "第三日最后五个时辰",
+        "exact_substring_match": true,
+        "actual_complete_display": true
+      },
+      {
+        "anchor": "SU-001280-P0054",
+        "quote": "若是方才被他撕开封印",
+        "exact_substring_match": true,
+        "actual_complete_display": true
+      }
+    ],
+    "quote_check_public_chunk": "ef6617",
+    "missing_observation_anchors": [],
+    "version_bindings_checked": true,
+    "ancillary_exception": "一次公开输出自检解析把附属int计数当列表而失败，修正解析后确认同一实际显示；无源读取失败或覆盖影响，不追附属统计。"
+  },
+  "b032_locks_preserved": [
+    {
+      "path": "./docs/research/translation-preparation/tp3-b032-blind.md",
+      "sha256": "82317F29A7E5D0375D476052C014C780D71B4526796EE8429453A3185996889F",
+      "unchanged": true
+    },
+    {
+      "path": "./build/translation-preparation/tp3-v3/b032-blind.json",
+      "sha256": "109CDFC936764F3AEE490B5E2E52B388782AA3995AC3BC6B0CE1ED12781023FC",
+      "unchanged": true
+    },
+    {
+      "path": "./docs/research/translation-preparation/tp3-b032-check.md",
+      "sha256": "5DE602E90D1DF54B3A5EEC4D955E83DAC38A0DE84ED7467C7BB69AAF765E73E3",
+      "unchanged": true
+    },
+    {
+      "path": "./build/translation-preparation/tp3-v3/b032-check.json",
+      "sha256": "90CF374B33E44E36CB107201D935476C56399D045AEFC51E0C50AD6AC57BA4CF",
+      "unchanged": true
+    }
+  ],
+  "report": {
+    "path": "./docs/research/translation-preparation/tp3-b040-blind.md",
+    "sha256": "557EC0798C2A15D63974C405740A9DFDFEBEB7BEA9E490B001C6A478C88E670C"
+  },
+  "status": "先行稿冻结，候选尚未接触，等待根任务精确初选输入；全部观察仍为实验观察",
+  "safe_stop": true
+}

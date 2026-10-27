@@ -1,0 +1,189 @@
+{
+  "artifact": "build/staging/m2-candidate-dispositions-literary-helper-1424-1424.jsonl",
+  "helper_task_id": "/root/m2_candidate_triage",
+  "status": "helper-evidence-summary",
+  "frozen_input": {
+    "frozen_at": "2026-08-30T20:52:35.8104660+08:00",
+    "authority_scan": {
+      "file_count": 116,
+      "raw_rows": 1487,
+      "unique_candidate_keys": 1479,
+      "prior_unique_covered_candidate_keys": 1479,
+      "unhandled_unique_keys_before_freeze": 1,
+      "frozen_rows": 1,
+      "remaining_unhandled_unique_keys_after_this_ledger": 0,
+      "set_note": "修正账以自然键替换旧发现键；因此authority unique与prior unique同为1479，但集合相差一进一出。"
+    },
+    "position_accounting": {
+      "prior_continuous_ledger_rows": 1423,
+      "prior_outside_scope_ledger_rows": 56,
+      "this_continuous_positions": "1424-1424"
+    },
+    "candidate_key": "第二分身|SU-000987#heading|SU-000987",
+    "source": {
+      "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-10.jsonl",
+      "input_line": 22,
+      "raw_rows": 29,
+      "sha256": "61184fe1dd6343ed54d4c36d42bfaef1ffb4cf883e260b40a82a282dcc81e8aa"
+    },
+    "runtime_batch_scopes_definition": {
+      "batch_count": 101,
+      "scope_count": 1172,
+      "definition": "实际导入全部extension后的runtime BATCH_SCOPES；按final_first_anchor所属SU-000987判断。",
+      "coverage_path": "build/staging/m2-repair-20260828-candidate/nomenclature/n0-inventory-coverage.tsv"
+    },
+    "post_freeze_authority_files_deferred": [
+      {
+        "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V09-03.jsonl",
+        "rows": 24,
+        "sha256": "f2161d466759e8273db3c992e5ef34638ca18f7e9f67595b65bd5803532cd1c2",
+        "mtime": "2026-08-30T20:53:50.806356+08:00"
+      }
+    ]
+  },
+  "row_count": 1,
+  "disposition_distribution": {
+    "form-of-new-item": 1
+  },
+  "final_kind_distribution": {
+    "alias": 1
+  },
+  "first_scope_review_batch_distribution": {
+    "M2-N0-V08-10": 1
+  },
+  "requires_batch_reopen_distribution": {
+    "true": 1,
+    "false": 0
+  },
+  "requires_new_natural_batch_reopen": [
+    {
+      "review_batch_id": "M2-N0-V08-10",
+      "candidate_keys": [
+        "第二分身|SU-000987#heading|SU-000987"
+      ],
+      "discovery_owner_key": "第二分身|SU-000987#heading|SU-000988",
+      "natural_key_definition": "surface|final_first_anchor|真实首见scope。",
+      "three_account_reconciliation": {
+        "reopen_producer": {
+          "path": "build/staging/m2-n0-reopen-authoritative-producer-M2-N0-V08-10.jsonl",
+          "exists": true,
+          "rows": 12,
+          "sha256": "a2e9c281fbd218c0750022d521c95d455a40420893259ec90c8dc1806bccf5ec"
+        },
+        "existing_item_corrections": {
+          "path": "build/staging/m2-n0-existing-item-corrections-reopen-authoritative-producer-M2-N0-V08-10.jsonl",
+          "exists": true,
+          "rows": 3,
+          "sha256": "ce0374b3fdeeeb22386a92af967adfb84dbfe17a337139177c84ab4e0e4e2fe6"
+        },
+        "post_candidates": {
+          "path": "build/staging/m2-n0-post-candidates-reopen-authoritative-producer-M2-N0-V08-10.jsonl",
+          "exists": true,
+          "rows": 29,
+          "sha256": "61184fe1dd6343ed54d4c36d42bfaef1ffb4cf883e260b40a82a282dcc81e8aa"
+        },
+        "candidate_key_presence_in_post_candidates": {
+          "第二分身|SU-000987#heading|SU-000987": true
+        }
+      },
+      "action_required": false,
+      "status": "三账齐备且修正自然键已在post账；本行只完成同owner文学重录，不触发新的自然重开。"
+    }
+  ],
+  "dynamic_natural_reopen_increment_pending": [],
+  "carried_pending_natural_batches_not_part_of_this_freeze": [
+    {
+      "review_batch_id": "M2-N0-V07-16",
+      "candidate_keys": [
+        "逆道|SU-000833-P0006|SU-000833"
+      ]
+    },
+    {
+      "review_batch_id": "M2-N0-V09-15",
+      "candidate_keys": [
+        "南云子|SU-001291-P0024|SU-001291"
+      ]
+    },
+    {
+      "review_batch_id": "M2-N0-V09-27",
+      "candidate_keys": [
+        "香火之民|SU-001445-P0020|SU-001445"
+      ]
+    },
+    {
+      "review_batch_id": "M2-N0-V10-03",
+      "candidate_keys": [
+        "周德|SU-001498-P0054|SU-001498",
+        "云锋子|SU-001498-P0065|SU-001498",
+        "云烽子|SU-001503-P0014|SU-001503",
+        "云海荣耀|SU-001500-P0028|SU-001500"
+      ]
+    }
+  ],
+  "target_relations": [
+    {
+      "target": "candidate:第二分身|SU-000987#heading|SU-000988",
+      "row_count": 1,
+      "candidate_surfaces": [
+        "第二分身"
+      ]
+    }
+  ],
+  "live_authority_state_at_summary_write": {
+    "file_count": 117,
+    "raw_rows": 1511,
+    "unique_candidate_keys": 1503,
+    "duplicate_raw_rows_after_key_dedup": 8,
+    "manifest_sha256": "c90878c3da5fa8a63ce3f44113f2199c561aeca12352e0cfeff68adb06625c10",
+    "covered_candidate_key_universe_after_this_ledger": 1480,
+    "remaining_unhandled_unique_keys": 24,
+    "remaining_candidate_keys": [
+      "元兽|SU-001155-P0043|SU-001155",
+      "八阶离魂丹|SU-001129-P0046|SU-001147",
+      "凶兽之乱|SU-001154-P0042|SU-001154",
+      "剑狮兽|SU-001145-P0035|SU-001158",
+      "变异炼兽之法|SU-001147-P0030|SU-001147",
+      "司马令牌|SU-001147-P0019|SU-001147",
+      "吞丹茫道|SU-001147#heading|SU-001147",
+      "意境之道|SU-000812-P0011|SU-001149",
+      "星变木|SU-001147-P0003|SU-001147",
+      "朱雀之羽|SU-001158-P0051|SU-001158",
+      "杨玉|SU-001155-P0061|SU-001155",
+      "极才丹|SU-001152-P0059|SU-001152",
+      "炼兽之术|SU-001149-P0055|SU-001149",
+      "碎灭花|SU-001147-P0003|SU-001147",
+      "第一次凶兽之乱|SU-001154-P0042|SU-001154",
+      "紫蓝毒攻|SU-001148-P0003|SU-001148",
+      "蓬莱乱法|SU-001154-P0010|SU-001154",
+      "蓬莱坊市|SU-001154-P0008|SU-001154",
+      "血晶剑|SU-001158-P0032|SU-001158",
+      "道冶子|SU-001158-P0032|SU-001158",
+      "道随身动|SU-001149-P0013|SU-001149",
+      "鱼腥毒草|SU-001148-P0043|SU-001148",
+      "鱼腥草|SU-001148-P0043|SU-001148",
+      "龙腥草|SU-001147-P0003|SU-001147"
+    ],
+    "note": "live值仅披露冻结后漂移；自然批仍在产出，不生成全局final manifest。"
+  },
+  "qa": {
+    "expected_rows": 1,
+    "actual_rows": 1,
+    "unique_original_candidate_keys": 1,
+    "original_fields_preserved": true,
+    "target_item_ids_resolve": true,
+    "target_candidate_key_resolves_against_prior": true,
+    "anchor_exists_and_contains_exact_surface": true,
+    "coverage_batch_id_resolves": true,
+    "runtime_scope_flag_recomputed": true,
+    "jsonl_parse": true,
+    "utf8_no_bom": true,
+    "lf_only": true,
+    "no_cr": true,
+    "terminal_lf": true,
+    "forbidden_placeholders_absent": true,
+    "no_new_nom_id_allocated": true
+  },
+  "hashes": {
+    "artifact_sha256": "6513289cfb721cc7633946df8e6090d726acb0e245729e165cc3858a31cb9469"
+  }
+}

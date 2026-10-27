@@ -1,0 +1,249 @@
+{
+  "producer_task_id": "01a11475-9607-7723-ad6c-1cd667499603",
+  "source_critical_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+  "baseline_standard_termbase": {
+    "valid": false,
+    "foundation_valid": true,
+    "errors": [
+      "data/termbase/entities.tsv:349: '夜无忧' does not occur in recorded first unit SU-000899"
+    ]
+  },
+  "candidate_standard_termbase": {
+    "valid": true,
+    "foundation_valid": true,
+    "critical_anchor_errors": [],
+    "canonical_owners_compat_total": 1503,
+    "current_canonical_records": 1498,
+    "historical_canonical_records": 5,
+    "audit_distinguishes_history": true
+  },
+  "targeted_failure_checks": {
+    "invalid-entity-id": {
+      "failed_as_required": true,
+      "matched": "invalid entity_id 'ENT-X'"
+    },
+    "invalid-status-enum": {
+      "failed_as_required": true,
+      "matched": "unsupported status 'retired'"
+    },
+    "unknown-retired-first-unit": {
+      "failed_as_required": true,
+      "matched": "unknown first_source_unit 'SU-999999'"
+    },
+    "schema-header": {
+      "failed_as_required": true,
+      "matched": "does not match required schema"
+    },
+    "unknown-foreign-key": {
+      "failed_as_required": true,
+      "matched": "unknown entity_id 'ENT-9999'"
+    }
+  },
+  "deprecated_foreign_key_resolves": true,
+  "active_misanchor_still_fails": {
+    "valid": false,
+    "critical_anchor_errors": [
+      "data/termbase/entities.tsv:2: '王林' does not occur in recorded first unit SU-000001"
+    ]
+  },
+  "m3_item_promotion_projection": {
+    "retired_items_have_no_owner_projection": {
+      "NOM-000620": {
+        "owner_id": "",
+        "owner_table": "",
+        "owner_rows": [],
+        "matching_alias_rows": [],
+        "matching_variant_rows": [],
+        "entity_relation_rows": []
+      },
+      "NOM-000683": {
+        "owner_id": "",
+        "owner_table": "",
+        "owner_rows": [],
+        "matching_alias_rows": [],
+        "matching_variant_rows": [],
+        "entity_relation_rows": []
+      },
+      "NOM-000813": {
+        "owner_id": "",
+        "owner_table": "",
+        "owner_rows": [],
+        "matching_alias_rows": [],
+        "matching_variant_rows": [],
+        "entity_relation_rows": []
+      },
+      "NOM-001052": {
+        "owner_id": "",
+        "owner_table": "",
+        "owner_rows": [],
+        "matching_alias_rows": [],
+        "matching_variant_rows": [],
+        "entity_relation_rows": []
+      },
+      "NOM-001082": {
+        "owner_id": "",
+        "owner_table": "",
+        "owner_rows": [],
+        "matching_alias_rows": [],
+        "matching_variant_rows": [],
+        "entity_relation_rows": []
+      },
+      "NOM-001729": {
+        "owner_id": "",
+        "owner_table": "",
+        "owner_rows": [],
+        "matching_alias_rows": [],
+        "matching_variant_rows": [],
+        "entity_relation_rows": []
+      }
+    },
+    "six_active_target_projections_unchanged": {
+      "NOM-000431": true,
+      "NOM-000514": true,
+      "NOM-000530": true,
+      "NOM-000682": true,
+      "NOM-000878": true,
+      "NOM-000969": true
+    },
+    "active_items_referencing_five_retired_entities": []
+  },
+  "form_projection": {
+    "form_ids": [
+      "FORM-000409",
+      "FORM-000423",
+      "FORM-000533",
+      "FORM-000535",
+      "FORM-000536",
+      "FORM-000546",
+      "FORM-000547"
+    ],
+    "all_six_target_m2_subjects_unchanged": true,
+    "all_six_target_m3_subjects_unchanged": true,
+    "form_rows": [
+      {
+        "form_id": "FORM-000409",
+        "item_id": "NOM-000431"
+      },
+      {
+        "form_id": "FORM-000423",
+        "item_id": "NOM-000969"
+      },
+      {
+        "form_id": "FORM-000533",
+        "item_id": "NOM-000682"
+      },
+      {
+        "form_id": "FORM-000535",
+        "item_id": "NOM-000431"
+      },
+      {
+        "form_id": "FORM-000536",
+        "item_id": "NOM-000969"
+      },
+      {
+        "form_id": "FORM-000546",
+        "item_id": "NOM-000878"
+      },
+      {
+        "form_id": "FORM-000547",
+        "item_id": "NOM-000878"
+      }
+    ]
+  },
+  "english_precedent_verification_probe": {
+    "method": "three-row candidate passed standard english-precedents TSV schema loader; verified-only validation guard confirmed in the standard validator source",
+    "candidate_schema_errors": [],
+    "verified_only_guard": "if row[\"status\"] == \"verified\":",
+    "statuses_after": {
+      "ENPR-000752": "deprecated",
+      "ENPR-000948": "deprecated",
+      "ENPR-001229": "deprecated"
+    },
+    "all_other_fields_preserved": true,
+    "m2_english_view_permission_helper_result": false,
+    "full_validate_nomenclature_run": false,
+    "reason_full_english_view_not_run": "B614 permission helper returned false; task scope forbids reopening M2/closed compatibility work, so the authoritative accepted M2 state was not changed or re-adjudicated",
+    "shared_source_preserved": true,
+    "excluded_rows_not_in_candidate": [
+      "ENPR-000815",
+      "ENPR-001196"
+    ]
+  },
+  "m3_subject_hashes": {
+    "NOM-000431": {
+      "m2_unchanged": true,
+      "m3_unchanged": true,
+      "m3_before": "4362EC56C8230186B05E21FBD186A7A963955D945286E4C1B4E04D99BB1766FA",
+      "m3_after": "4362EC56C8230186B05E21FBD186A7A963955D945286E4C1B4E04D99BB1766FA"
+    },
+    "NOM-000514": {
+      "m2_unchanged": true,
+      "m3_unchanged": true,
+      "m3_before": "3ED44BFCB792BAB79CB2607A5878A7A82A4FE51F0DD7565B1415D21DB3DF73E7",
+      "m3_after": "3ED44BFCB792BAB79CB2607A5878A7A82A4FE51F0DD7565B1415D21DB3DF73E7"
+    },
+    "NOM-000530": {
+      "m2_unchanged": true,
+      "m3_unchanged": true,
+      "m3_before": "0618490812374F76B7E01D0B56FED3B6EE5CC368082198F8E9CCBB7A8E9C26C3",
+      "m3_after": "0618490812374F76B7E01D0B56FED3B6EE5CC368082198F8E9CCBB7A8E9C26C3"
+    },
+    "NOM-000620": {
+      "m2_unchanged": true,
+      "m3_unchanged": false,
+      "m3_before": "205CA7141EBCAE825711F6F8F74643E06AD19F527DDCC037CDA733D0A272A27F",
+      "m3_after": "42DBCD8F31AC36FF0EBB6A33FB40172F041619595CAFDF4786BF7D5431DE4BA1"
+    },
+    "NOM-000682": {
+      "m2_unchanged": true,
+      "m3_unchanged": true,
+      "m3_before": "FD60F43BAF25F5D3416A18C16FBD45FD2AEF6A51A599A45EA9EA6B396C70F008",
+      "m3_after": "FD60F43BAF25F5D3416A18C16FBD45FD2AEF6A51A599A45EA9EA6B396C70F008"
+    },
+    "NOM-000683": {
+      "m2_unchanged": true,
+      "m3_unchanged": true,
+      "m3_before": "4FE1AEDD144B5FA0768BE840140710FAA60EB3E8FC229AD190CC92CDA477C0D0",
+      "m3_after": "4FE1AEDD144B5FA0768BE840140710FAA60EB3E8FC229AD190CC92CDA477C0D0"
+    },
+    "NOM-000813": {
+      "m2_unchanged": true,
+      "m3_unchanged": false,
+      "m3_before": "4B25E29C6C1390773A0FA4C7EA14BA2A3F070FB0AA50436B16A53860ECE92875",
+      "m3_after": "7945846D2D4819DF290BC957C8B43ABD5E19C1E8DAD6E4A208E3F9B479853356"
+    },
+    "NOM-000878": {
+      "m2_unchanged": true,
+      "m3_unchanged": true,
+      "m3_before": "02498522BAF348BFCEFFC6B9EEC2FB027674C8204AAEA91CFE84C2F120387198",
+      "m3_after": "02498522BAF348BFCEFFC6B9EEC2FB027674C8204AAEA91CFE84C2F120387198"
+    },
+    "NOM-000969": {
+      "m2_unchanged": true,
+      "m3_unchanged": true,
+      "m3_before": "5F205A9BE41DEBF9F717A956D82BB4D6AE1C2E98AA9EA2E257958E03B63E03C5",
+      "m3_after": "5F205A9BE41DEBF9F717A956D82BB4D6AE1C2E98AA9EA2E257958E03B63E03C5"
+    },
+    "NOM-001052": {
+      "m2_unchanged": true,
+      "m3_unchanged": true,
+      "m3_before": "0268F5CBA85E5CB757B19F588119DB057911276C61B27071B22B4F0CD4ECF06A",
+      "m3_after": "0268F5CBA85E5CB757B19F588119DB057911276C61B27071B22B4F0CD4ECF06A"
+    },
+    "NOM-001082": {
+      "m2_unchanged": true,
+      "m3_unchanged": false,
+      "m3_before": "7B91CDBDAF8617BC5C4B5140FDBED5AE4BD5138D0F0D08A471A635FCB2CD3722",
+      "m3_after": "8F913D87AB64986839082C361C9A48E39401CC3F4183B3C96EFA7F5C0F655076"
+    },
+    "NOM-001729": {
+      "m2_unchanged": true,
+      "m3_unchanged": true,
+      "m3_before": "C911C28112A880F9C0599539C3D58C2AE0275E1476D8A604ECBDD5C8069C68A0",
+      "m3_after": "C911C28112A880F9C0599539C3D58C2AE0275E1476D8A604ECBDD5C8069C68A0"
+    }
+  },
+  "full_m3_qa_run": false,
+  "formal_tables_installed": false,
+  "formal_projection_written": false
+}

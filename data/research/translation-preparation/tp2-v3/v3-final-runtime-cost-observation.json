@@ -1,0 +1,64 @@
+{
+  "observed_utc": "2026-10-02T17:11:40.865864+00:00",
+  "actual_configurations": {
+    "reserved_reviewer": [
+      {
+        "model": "gpt-6-astra",
+        "effort": "xhigh"
+      }
+    ],
+    "root": [
+      {
+        "model": "gpt-6-astra",
+        "effort": "xhigh"
+      }
+    ]
+  },
+  "usage": {
+    "reserved_reviewer": {
+      "task_id": "01a0fd52-e002-7b03-9636-1ef69a749983",
+      "last_snapshot": {
+        "at": "2026-10-02T17:09:05.900Z",
+        "values": {
+          "input_tokens": 2335910,
+          "cached_input_tokens": 2191872,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 27455,
+          "reasoning_output_tokens": 8847,
+          "total_tokens": 2363365
+        }
+      }
+    },
+    "root": {
+      "task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+      "last_snapshot": {
+        "at": "2026-10-02T17:10:38.162Z",
+        "values": {
+          "input_tokens": 45065728,
+          "cached_input_tokens": 43772416,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 212060,
+          "reasoning_output_tokens": 89707,
+          "total_tokens": 45277788
+        }
+      },
+      "pre_v3_closed_snapshot": {
+        "input_tokens": 13346021,
+        "cached_input_tokens": 12964352,
+        "output_tokens": 68311,
+        "reasoning_output_tokens": 20195,
+        "total_tokens": 13414332
+      },
+      "v3_delta_at_observation": {
+        "input_tokens": 31719707,
+        "cached_input_tokens": 30808064,
+        "output_tokens": 143749,
+        "reasoning_output_tokens": 69512,
+        "total_tokens": 31863456
+      },
+      "note": "Root active snapshot before TP3; excludes closed old round by subtraction, not billing or exact total future work."
+    }
+  },
+  "completed_other_agents": "v3-completed-agent-usage-observation.json",
+  "limits": "Cached and reasoning subsets not added twice. Logging/context and experimental work are included. No pure cognition, billing or causal efficiency inferred."
+}

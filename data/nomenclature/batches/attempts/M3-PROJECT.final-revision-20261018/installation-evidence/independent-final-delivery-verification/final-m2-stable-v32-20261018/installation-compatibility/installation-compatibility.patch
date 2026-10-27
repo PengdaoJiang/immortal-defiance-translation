@@ -1,0 +1,275 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -6392,6 +6392,157 @@
+     )
+ 
+ 
++def _m3_locked_inherited_item_context(
++    producer: dict[str, Any], producer_receipt: dict[str, Any],
++    receipts: dict[str, Any], receipt_path: Path | None,
++) -> dict[str, Any]:
++    """Resolve one explicitly adopted prior P, not an identity allowlist.
++
++    This is a local binding check only. The public artifact validator must
++    still validate the actual current P/C/A before exporting any interface.
++    """
++    current_author = producer_receipt.get("task_id")
++    if producer.get("producer_task_id") != current_author:
++        raise PipelineError("current P author does not match its receipt")
++    confirmations = [producer.get(key) for key in (
++        "current_producer_confirmation", "actual_producer_confirmation", "producer_confirmation"
++    )]
++    confirmed = False
++    for value in confirmations:
++        if not isinstance(value, dict):
++            continue
++        identity_matches = value.get("task_id", current_author) == current_author
++        full_context = value.get("context_policy", producer.get("context_policy")) == "full-context"
++        explicit = any(value.get(key) is True for key in (
++            "confirmed", "item_records_and_all_governed_values_unchanged_from_exact_input",
++            "no_literary_payload_changed_in_this_signature",
++        ))
++        digest = value.get("exact_unsigned_input_sha256", value.get("exact_mechanical_input_sha256"))
++        confirmed |= bool(identity_matches and full_context and explicit
++                          and isinstance(digest, str) and re.fullmatch(r"[A-F0-9]{64}", digest))
++    inherited = producer.get("final_binding_and_inheritance")
++    if (not confirmed or not isinstance(inherited, dict)
++            or inherited.get("unchanged_valid_literary_reasoning_and_all_voice_conditions_directly_inherited") is not True):
++        raise PipelineError("current P does not explicitly confirm the unchanged inherited carrier")
++    reference = inherited.get("actual_prior_P")
++    prior_path = _m2_locked_reference({key: reference.get(key) for key in ("path", "sha256")}
++                                      if isinstance(reference, dict) else reference)
++    prior = load_json(prior_path)
++    if (not isinstance(prior, dict) or prior.get("batch_id") != producer.get("batch_id")
++            or prior.get("stage") != "M3" or not isinstance(prior.get("item_records"), list)):
++        raise PipelineError("locked prior P is not the same M3 package")
++    registry_rows = _read_exact_tsv_rows(
++        receipt_path or TASK_RECEIPTS_PATH, TASK_RECEIPT_HEADER,
++        label="M3 inherited carrier receipt registry", require_rows=True,
++    )
++    matches = [row for row in registry_rows if row["role"] == "producer"
++               and row["stage"] == "M3" and row["scope_id"] == producer.get("batch_id")
++               and row["output_path"] == reference.get("path")
++               and row["output_sha256"] == reference.get("sha256")]
++    if len(matches) != 1 or matches[0]["status"] not in {"completed", "superseded"}:
++        raise PipelineError("locked prior P does not resolve one actual historical producer receipt")
++    historical = matches[0]
++    supplied = receipts.get("by_id", {}).get(historical["receipt_id"], {})
++    if any(supplied.get(key) != historical[key] for key in TASK_RECEIPT_HEADER):
++        raise PipelineError("historical producer differs from the actual receipt registry")
++    witnessed = inherited.get("actual_prior_receipts_not_new_signatures")
++    immutable = set(TASK_RECEIPT_HEADER) - {"status", "notes"}
++    if (not isinstance(witnessed, list) or not any(
++            isinstance(row, dict) and all(row.get(key) == historical[key] for key in immutable)
++            for row in witnessed)):
++        raise PipelineError("current P does not identify the exact historical producer responsibility")
++    if prior.get("producer_task_id") != historical["task_id"]:
++        raise PipelineError("locked prior P author differs from its historical receipt")
++    records = prior["item_records"]
++    by_item = {row.get("item_id"): row for row in records if isinstance(row, dict)}
++    if len(by_item) != len(records):
++        raise PipelineError("locked prior P contains missing or duplicate item IDs")
++    return {"author": historical["task_id"], "records": by_item}
++
++
++def _m3_inherited_item_carrier_author(
++    context: dict[str, Any], record: dict[str, Any],
++    field_path: tuple[str, ...], declared_author: Any,
++) -> str:
++    """Require an exact unchanged carrier and its real signed prior author."""
++    prior = context["records"].get(record.get("item_id"))
++    if (not isinstance(prior, dict) or declared_author != context["author"]
++            or record.get("selected_rendering_id") != prior.get("selected_rendering_id")):
++        raise PipelineError("inherited carrier does not bind the exact prior item/REND/author")
++    current_value: Any = record
++    old_value: Any = prior
++    for key in field_path:
++        current_value = current_value.get(key) if isinstance(current_value, dict) else None
++        old_value = old_value.get(key) if isinstance(old_value, dict) else None
++    if current_value is None or current_value != old_value:
++        raise PipelineError("inherited carrier differs from the hash-locked prior P")
++    if field_path == ("n4_system_review", "promotion_representation"):
++        current_uses, old_uses = record.get("actual_uses"), prior.get("actual_uses")
++        if any(value is not None and not isinstance(value, dict) for value in (current_uses, old_uses)):
++            raise PipelineError("inherited actual-use carrier must remain an object")
++        current_carrier = current_uses.get("conditional_carrier") if isinstance(current_uses, dict) else None
++        old_carrier = old_uses.get("conditional_carrier") if isinstance(old_uses, dict) else None
++        if current_carrier != old_carrier:
++            raise PipelineError("inherited conditional carrier differs from the hash-locked prior P")
++    return context["author"]
++
++
++def _validate_m3_pinyin_source_applications(
++    n2: dict[str, Any], *, item: dict[str, str],
++    approved_renderings: list[dict[str, str]], precedents: list[dict[str, str]],
++    source_metadata: dict[str, dict[str, str]], expected_author: str,
++    orthographic_source_ids: set[str], label: str,
++) -> list[str]:
++    """Bind the actual structured N2 application; never invent justification."""
++    applications = n2.get("source_applications")
++    if not isinstance(applications, list) or not applications:
++        return [f"{label}.source_applications must retain explicit source applications"]
++    errors: list[str] = []
++    if len(approved_renderings) != 1:
++        errors.append(f"{label}.source_applications requires one exact approved REND")
++    selected = approved_renderings[0] if len(approved_renderings) == 1 else {}
++    seen: set[str] = set()
++    covered: set[str] = set()
++    for index, app in enumerate(applications):
++        prefix = f"{label}.source_applications[{index}]"
++        if not isinstance(app, dict):
++            errors.append(f"{prefix} must be an object")
++            continue
++        source_id, precedent_id = app.get("source_id"), app.get("precedent_id")
++        source = source_metadata.get(source_id, {}) if isinstance(source_id, str) else {}
++        matches = [row for row in precedents if row.get("precedent_id") == precedent_id]
++        if (not isinstance(precedent_id, str) or precedent_id in seen or len(matches) != 1
++                or source_id not in orthographic_source_ids or not _is_chinese_orthographic_reference(source)):
++            errors.append(f"{prefix} does not bind one distinct eligible orthographic ENPR/source")
++        seen.add(precedent_id if isinstance(precedent_id, str) else "")
++        row = matches[0] if len(matches) == 1 else {}
++        for key, expected in {
++            "item_id": item.get("item_id"), "producer_task_id": expected_author,
++            "english_form": selected.get("english_form"), "source_language": source.get("language"),
++            "source_kind": source.get("source_kind"), "accessed_at": source.get("accessed_at"),
++            "existing_evidence_type": "analytical-equivalent", "N2_disposition": "proper-name-pinyin-route",
++        }.items():
++            if not isinstance(expected, str) or app.get(key) != expected:
++                errors.append(f"{prefix}.{key} does not match the exact item/REND/source/author")
++        if (row.get("item_id") != item.get("item_id") or row.get("english_form") != selected.get("english_form")
++                or row.get("source_id") != source_id or row.get("status") != "verified"
++                or row.get("evidence_type") != "analytical-equivalent"):
++            errors.append(f"{prefix} differs from the actual verified analytical ENPR")
++        retained = app.get("retain_source_ids")
++        if (not isinstance(retained, list) or any(not isinstance(value, str) for value in retained)
++                or len(retained) != len(set(retained)) or set(retained) != set(n2.get("source_ids", []))
++                or app.get("ENPR_row_unchanged") is not True):
++            errors.append(f"{prefix} must preserve the exact declared source set and ENPR")
++        for key in ("source_role", "application", "not_claimed", "source_locator", "access_claim"):
++            if not isinstance(app.get(key), str) or not app[key].strip():
++                errors.append(f"{prefix}.{key} must retain the explicit source use and limits")
++        if isinstance(source_id, str):
++            covered.add(source_id)
++    if covered != orthographic_source_ids:
++        errors.append(f"{label}.source_applications does not cover the exact orthographic source set")
++    return errors
++
++
+ def validate_m3_n2n4_batch_artifacts(
+     *,
+     batch: dict[str, Any],
+@@ -6472,11 +6623,23 @@
+ 
+     promotion_representations: dict[str, dict[str, Any]] = {}
+     pinyin_source_routes: dict[str, dict[str, Any]] = {}
++    inherited_interface_ids: set[str] = set()
++    inherited_context: dict[str, Any] | None = None
++    review_records: dict[str, tuple[int, dict[str, Any]]] = {}
++    adjudication_records: dict[str, tuple[int, dict[str, Any]]] = {}
+     producer, artifact_errors = _read_m1_json_artifact(
+         dossier_path, label="M3 N2-N4 producer dossier"
+     )
+     errors.extend(artifact_errors)
+     if producer is not None:
++        def inherited_author(record: dict[str, Any], field_path: tuple[str, ...], author: Any) -> str:
++            nonlocal inherited_context
++            if inherited_context is None:
++                inherited_context = _m3_locked_inherited_item_context(
++                    producer, producer_receipt, receipts, receipt_path,
++                )
++            return _m3_inherited_item_carrier_author(inherited_context, record, field_path, author)
++
+         errors.extend(
+             _required_object_keys(
+                 producer,
+@@ -6580,7 +6743,25 @@
+                     if orthographic_source_ids:
+                         justification = n2.get("justification")
+                         if not isinstance(justification, str) or not justification.strip():
+-                            errors.append(f"{label}.n2_correspondence.justification must state the pinyin source application")
++                            try:
++                                apps = n2.get("source_applications")
++                                authors = {app.get("producer_task_id") for app in apps if isinstance(app, dict)} if isinstance(apps, list) else set()
++                                if len(authors) != 1:
++                                    raise PipelineError("structured source applications do not identify one inherited producer")
++                                author = inherited_author(record, ("n2_correspondence",), next(iter(authors)))
++                                application_errors = _validate_m3_pinyin_source_applications(
++                                    n2, item=item_owners[item_id],
++                                    approved_renderings=[row for row in renderings_by_item[item_id] if row["status"] == "approved"],
++                                    precedents=precedents_by_item[item_id], source_metadata=research_source_metadata,
++                                    expected_author=author, orthographic_source_ids=orthographic_source_ids,
++                                    label=f"{label}.n2_correspondence",
++                                )
++                                errors.extend(application_errors)
++                                if not application_errors:
++                                    pinyin_source_routes[item_id] = n2
++                                    inherited_interface_ids.add(item_id)
++                            except (PipelineError, OSError, ValueError, TypeError) as exc:
++                                errors.append(f"{label}.n2_correspondence inherited source application: {exc}")
+                         else:
+                             pinyin_source_routes[item_id] = n2
+                     depth = item_owners[item_id].get("depth")
+@@ -6681,12 +6862,20 @@
+                     )
+                     if "promotion_representation" in n4:
+                         declaration = n4["promotion_representation"]
++                        expected_author = producer_receipt.get("task_id", "")
++                        if isinstance(declaration, dict) and declaration.get("producer_task_id") != expected_author:
++                            try:
++                                expected_author = inherited_author(record,
++                                    ("n4_system_review", "promotion_representation"), declaration.get("producer_task_id"))
++                                inherited_interface_ids.add(item_id)
++                            except (PipelineError, OSError, ValueError, TypeError) as exc:
++                                errors.append(f"{label}.n4_system_review.promotion_representation inherited author: {exc}")
+                         declaration_errors = _validate_m3_promotion_representation(
+                             declaration,
+                             item=item_owners[item_id],
+                             approved_renderings=approved,
+                             termbase_tables=termbase_tables,
+-                            producer_task_id=producer_receipt.get("task_id", ""),
++                            producer_task_id=expected_author,
+                             label=f"{label}.n4_system_review.promotion_representation",
+                             nomenclature_tables=tables,
+                             item_record=record,
+@@ -6738,6 +6927,7 @@
+             label="M3 review item_reviews",
+             errors=errors,
+         )
++        review_records = indexed_records
+         for item_id in sorted(set(item_ids)):
+             indexed = indexed_records.get(item_id)
+             if indexed is None:
+@@ -6793,6 +6983,7 @@
+             label="M3 adjudication item_adjudications",
+             errors=errors,
+         )
++        adjudication_records = indexed_records
+         for item_id in sorted(set(item_ids)):
+             indexed = indexed_records.get(item_id)
+             if indexed is None:
+@@ -6829,6 +7020,25 @@
+                 errors.append(
+                     f"{label}.canonical_owner_id does not match the final ledgers"
+                 )
++    for item_id in inherited_interface_ids:
++        c_index, c_record = review_records.get(item_id, (-1, {}))
++        _, a_record = adjudication_records.get(item_id, (-1, {}))
++        for role, value in (("review", c_record), ("adjudication", a_record)):
++            if (value.get("item_subject_sha256") != item_subjects[item_id]
++                    or not isinstance(value.get("reason"), str) or not value["reason"].strip()):
++                errors.append(f"M3 inherited interface {item_id} lacks explicit current {role} disposition/reason")
++        if (a_record.get("disposition") != "accepted"
++                or a_record.get("selected_rendering_id") not in {row["rendering_id"] for row in renderings_by_item[item_id] if row["status"] == "approved"}):
++            errors.append(f"M3 inherited interface {item_id} is not explicitly adopted by the current A")
++        producer_indices = [index for index, row in enumerate(producer.get("item_records", [])) if row.get("item_id") == item_id] if producer else []
++        if len(producer_indices) == 1:
++            fragment = f"/item_records/{producer_indices[0]}"
++            for value in (c_record, a_record):
++                if "current_P_pointer" in value and value["current_P_pointer"] not in {fragment, dossier_path + "#" + fragment}:
++                    errors.append(f"M3 inherited interface {item_id} current P pointer has drifted")
++        c_fragment = f"/item_reviews/{c_index}"
++        if "current_C_pointer" in a_record and a_record["current_C_pointer"] not in {c_fragment, review_receipt["output_path"] + "#" + c_fragment}:
++            errors.append(f"M3 inherited interface {item_id} current C pointer has drifted")
+     if promotion_representations or pinyin_source_routes:
+         # This optional return must carry an accepted exact chain, even when
+         # this validator is called directly rather than by validate_nomenclature.

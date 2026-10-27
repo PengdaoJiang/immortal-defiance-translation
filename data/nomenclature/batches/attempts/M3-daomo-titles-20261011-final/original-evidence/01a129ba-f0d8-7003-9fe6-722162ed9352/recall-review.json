@@ -1,0 +1,35 @@
+{
+  "counter_task_id": "01a129ba-f0d8-7003-9fe6-722162ed9352",
+  "producer_task_id": "01a129ab-2e6b-7341-8a82-d662ff7a9061",
+  "role": "counter-reviewer",
+  "stage": "M3",
+  "status": "completed",
+  "context_policy": "isolated-context",
+  "formal_acceptance": false,
+  "input_sha256": "6D49504683C6601D6E2292B7B2067174D920DEA890B14BB12EC3C286D02F9C2F",
+  "reviewed_subject_sha256": "56015C7D128AFC086C03D658738F18949377D5DB440B87CEDFB6AE28F7D7A797",
+  "pattern": "(?:道魔宗|绿魔宗).{0,35}(?:宗主|老祖|老者)|(?:宗主|老祖).{0,35}道魔宗",
+  "meaning": "Finite cross-check of separated title/context words against P windows; not proof of absence of all implicit references.",
+  "extra_hits": [
+    {
+      "paragraph_id": "SU-001901-P0009",
+      "C_disposition": "exclude-other-person",
+      "C_reason": "金袍老者为守宗之人，非仍闭关宗主或尚未到场天尊老祖。"
+    },
+    {
+      "paragraph_id": "SU-001901-P0028",
+      "C_disposition": "exclude-other-person",
+      "C_reason": "金袍老者惊呼，紧接P29红袍男子另提天尊老祖；不能合人。"
+    },
+    {
+      "paragraph_id": "SU-001909-P0041",
+      "C_disposition": "contextual-coreference-no-new-title",
+      "C_reason": "赤发老者已实际到场并问毁宗；普通外貌回指，P45才完整职衔。"
+    },
+    {
+      "paragraph_id": "SU-001909-P0043",
+      "C_disposition": "contextual-coreference-no-new-title",
+      "C_reason": "两次本尊为赤发老者的个人自称；本案未扩到通用本尊的译法，未漏新的机构复合衔。"
+    }
+  ]
+}

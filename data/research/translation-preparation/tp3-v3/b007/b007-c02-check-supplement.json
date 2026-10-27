@@ -1,0 +1,65 @@
+{
+  "schema": "tp3-b007-c02-check-supplement-v1",
+  "status": "frozen",
+  "task_id": "01a0fd9e-a2bb-7542-b756-fc1cb00f678c",
+  "task_id_source": "当前运行环境 CODEX_THREAD_ID",
+  "frozen_at_utc": "2026-10-02T19:30:07Z",
+  "scope": "仅补核 B007-C02 的必要同批依赖；原 B007 检查稿和记录保持冻结不变。",
+  "source": {
+    "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+    "scope_path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+    "scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037",
+    "reader_path": "scripts/research/translation-preparation/source_read.py",
+    "reader_sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88",
+    "method": "python -B source_read.py --window 211 211"
+  },
+  "inputs": [
+    {"path": "docs/research/translation-preparation/tp3-b007-check.md", "sha256": "E4B172AE2E199181A685B37642CE2EDBC2790DF123D43F525AA5206F66F16F22", "relation": "被本补充单点修订的冻结检查稿；未改动"},
+    {"path": "build/translation-preparation/tp3-v3/b007-check.json", "sha256": "CC0CD89D983EB18A645EF0DF875CE3E0CB16A47996E9D8AE030812695E0042A7", "relation": "被本补充单点修订的冻结检查记录；未改动"},
+    {"path": "docs/research/translation-preparation/tp3-b007-production.md", "sha256": "DD85B4FD032E328202758BA5F390FE1A2ABA96285D320BC7CD1B49910FBB3CE6"},
+    {"path": "build/translation-preparation/tp3-v3/b007-production.json", "sha256": "E919570F22842651FB2E112B041BE45135EDAB567B483EFE2E1D414692B1E6C6"},
+    {"path": "AGENTS.md", "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"},
+    {"path": "docs/research/translation-preparation/tp3-reading-instructions-v3.md", "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"},
+    {"path": "docs/research/translation-preparation/criteria-v3.md", "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"},
+    {"path": "docs/research/translation-preparation/v3-normal-resource-entrypoints.md", "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"}
+  ],
+  "actual_reads": [
+    {"source": "SU-000211", "paragraphs": 134, "characters": 8349, "first": "SU-000211-P0001", "last": "SU-000211-P0134", "complete_display_verified": true, "truncation_recovery": null, "purpose_spans": ["SU-000211-P0065–P0081", "SU-000211-P0091–P0095"]}
+  ],
+  "reference_budget": {
+    "budget": 24,
+    "used_before_supplement": 16,
+    "additional_complete_source_windows": 1,
+    "used_cumulative": 17,
+    "remaining": 7,
+    "queries": 1,
+    "exact_paragraph_reads": 0
+  },
+  "updated_disposition": {
+    "candidate_id": "B007-C02",
+    "decision": "保留并修正阶段表述：SU-000210的外显婴形和旁观者判断不等于本尊按预想正常结婴；SU-000211明说并未全部成功，本尊未被分身修为带动结婴，改由压缩的分身元婴置于丹田代替。王林文本仍称已达元婴期、当前元婴初期巅峰；极境神识威力提升暂时且消耗神识/元婴之气，分身三十年寿限则合一后消失。保留这些并列层次，不写作稳定普通结婴。",
+    "anchors": [
+      "SU-000195-P0084–P0093",
+      "SU-000209-P0024–P0027",
+      "SU-000209-P0045–P0047",
+      "SU-000210-P0004–P0014",
+      "SU-000211-P0067–P0081",
+      "SU-000211-P0091–P0095"
+    ],
+    "confidence_scope": "195的计划、209当下等待与融合时未定、210外显征象及211回溯机制分别保留，不把后见说明倒置为早期人物当时已知。"
+  },
+  "extreme_description_supplement": {
+    "anchors": ["SU-000211-P0071–P0075", "SU-000211-P0079"],
+    "decision": "极境如另类天劫及修士不能提高其威力的说法，限于此次极境神识瓶颈说明；攻击成本含灵力、神识之力和元婴之气，反复使用造成大量元婴之气消耗。与原核查对残卷多种止境、王林个人推断的归属区分并存，不扩为完整极境史。"
+  },
+  "limits": [
+    "本次完整读取一个源窗，包含必要核心段和邻文；此前 B007 核查所列 SU-000195、SU-000209、SU-000210 读取范围没有重读。",
+    "此补充只调整 B007-C02 的阶段、机制、成本与陈述范围；不修改旧冻结稿/记录，不读 B009 生产稿，不扩人物或功法关系史。"
+  ],
+  "outputs": {
+    "report_path": "docs/research/translation-preparation/tp3-b007-c02-check-supplement.md",
+    "report_sha256": "DADE1245C97A5212F8007FFDE9378008437F7C98CD638C73D12A5BBEAFF81860",
+    "record_path": "build/translation-preparation/tp3-v3/b007-c02-check-supplement.json",
+    "record_self_sha256": null
+  }
+}

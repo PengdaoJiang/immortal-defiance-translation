@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "artifact_type": "bounded-independent-n0-counter-review",
+  "review_date": "2026-10-03",
+  "stage": "M2/N0",
+  "batch_id": "M2-N0-V08-12",
+  "status": "frozen-proposal",
+  "overall_disposition": "rework",
+  "accepted": false,
+  "counter_reviewer_identity": {
+    "task_id": null,
+    "binding": "本次真实身份仅由宿主本次thread.started记录关联；未使用owner、继承环境ID或原record路径字段代签。"
+  },
+  "scope_set": [
+    "SU-001007",
+    "SU-001008",
+    "SU-001009",
+    "SU-001010",
+    "SU-001011",
+    "SU-001012",
+    "SU-001013",
+    "SU-001014",
+    "SU-001015",
+    "SU-001016",
+    "SU-001017",
+    "SU-001018"
+  ],
+  "input_locks": [
+    {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "bytes": 20375175
+    },
+    {
+      "path": "build/manifests/paragraphs.jsonl",
+      "sha256": "11C2D4AC49306A2A6BD43838D88DB741D9DFB4E6C5B6F540377870FC3090E75C",
+      "bytes": 80834594
+    },
+    {
+      "path": "build/manifests/source-units.jsonl",
+      "sha256": "49FD153FA8C0647812DC5FE9B2306990DAD344F9F32B5DA8DAD8A2C6831455AE",
+      "bytes": 1370066
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-n0-final-producer-literary-ledger.jsonl",
+      "sha256": "ACBAE9E17235ECDFDDFBE89FAE2F568567F31F76DF9FD53047C72B6E21B4FC5F",
+      "bytes": 2077560
+    },
+    {
+      "path": "data/nomenclature/items.tsv",
+      "sha256": "72ACEAC00A61C131B08EDC2E6A11D80F6FB79BF9706DC5CEB0732B663CC3DB7F",
+      "bytes": 1705292
+    },
+    {
+      "path": "data/nomenclature/forms.tsv",
+      "sha256": "F3B0E4C186266D3DD126D66B13389C687141492FA9C7358EFB5DEACB00BB75EC",
+      "bytes": 61453
+    },
+    {
+      "path": "data/nomenclature/n0-inventory-coverage.tsv",
+      "sha256": "B93C2175CA90613D30191767C1403BE0E9CA6C7A1E4E324A9EE021DBBC91083A",
+      "bytes": 780322
+    },
+    {
+      "path": "data/nomenclature/batches/M2-N0-V08-12.producer.json",
+      "sha256": "650D57F5E9078B6D42B17DF3E3344F6C0AC1AA66245B70357765F13786363640",
+      "bytes": 23726
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-post-n0-accepted-additions-literary-ledger.jsonl",
+      "sha256": "67BE31E643F26759F55B610CF926D8AD7E8B031CDDB3EFFAC40C8CB2EC71AA8E",
+      "bytes": 3074363
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-post-n0-accepted-forms-literary-ledger.jsonl",
+      "sha256": "CA0C50C02B181AD8161D447144ED4508C2AD0FD5D82CC75998DE37289B32BD7E",
+      "bytes": 125007
+    },
+    {
+      "path": "data/nomenclature/discovery/m2-post-n0-candidate-dispositions-literary-ledger.jsonl",
+      "sha256": "1E0E06555CE081F4E043AF8D12951A268C41DCF748A67D8BD2C6969DAEBEA627",
+      "bytes": 2006665
+    },
+    {
+      "path": "data/nomenclature/discovery/r1-20260920-bottle-three-rework.adjudication.md",
+      "sha256": "DB99BDE1B3130C36B31DE072F2BE6AFBF7E836476E477668DC3EA10A934CD7C0",
+      "bytes": 12166
+    },
+    {
+      "path": "docs/workflow/nomenclature-research.md",
+      "sha256": "E95E741AD64A3D3F6789B28B891D63113BEBC56E043B72C2CEDC9485FD60E274",
+      "bytes": 22898
+    }
+  ],
+  "producer_record_hash_rule": "SHA256(raw UTF-8 JSONL record bytes excluding CR/LF); file hash locks all original bytes.",
+  "producer_record_locks": [
+    {
+      "line": 1000,
+      "raw_record_sha256": "4AD50DC103CA454D9254CFE70F37D5115E6F6ACD7C03E8276E236CCE96162CFC",
+      "record": {
+        "scope_id": "SU-001007",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "851C4E14D6F11382911C5AF0138AC6E7AD2D017B91DFDD44E7BA8EA5F59D69D9",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000896",
+          "NOM-001749",
+          "NOM-001750",
+          "NOM-001751"
+        ],
+        "findings": "题为《朱雀觉醒》。P0042同句说明王林是朱雀圣宗之人、鸣吼本名朱雀觉醒；P0043首次把独立表层朱雀之音用于令黑沙荒漠火焰沸腾的凤鸣；P0045写印记觉醒后朱雀本灵幻化，并把成功者指向未来四圣。",
+        "candidate_boundaries": "朱雀惊天之音在P0042与P0047两次完整出现，均指同一觉醒凤鸣，是朱雀之音的扩展称法而非另一种声力。朱雀觉醒是血脉印记开启的过程，朱雀本灵是由印记显出的灵性形态，二者不可因同场出现而合并。",
+        "exclusions": "P0040火红色朱雀是本灵显形前的描写；P0046序列者是朱雀序列中人的通称。黑沙荒漠、焚天之火、朱雀印记与四圣宗均已有链条，本章未给吸火动作另立术名。",
+        "rationale": "四个分配项分别锁定组织、觉醒过程、觉醒声响与灵性显化，正文对其作用逐层区分。唯一漏出的稳定表层是两度出现的朱雀惊天之音，宜作为朱雀之音的受限异称核入。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1001,
+      "raw_record_sha256": "50636F7E2084CB166B6E642A24A7A2CE07F52D686BC8FD3BA5D9E2D134B7CABC",
+      "record": {
+        "scope_id": "SU-001008",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "77A8E849CF323917A850F55F994A3F8F728CDC44AC39DEEF40E265BCCE8F1BB8",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000898",
+          "NOM-000899",
+          "NOM-001752",
+          "NOM-002512",
+          "NOM-002513",
+          "NOM-002514"
+        ],
+        "findings": "题为《溃！》。P0005称青霖从符文一族手中连杀三十九符文魂祖并夺族圣物，P0006说明瓶中界是聚仙气且可破封界之阵的重宝。P0035贝罗寻找大漠孤烟图；P0056-P0057引出从古流传的四圣觉醒口诀，P0058分别确认玄武圣宗与白虎圣宗，P0062定义朱雀灵体的内发觉醒机制。",
+        "candidate_boundaries": "符文一族是符族的扩展族称，并与仙遗族身份链相连；符文魂祖以三十九计，是该族多人可承的正式尊位。四圣觉醒口诀被叙述明确称为从古流传且道尽传承的话语。P0039封界四大圣兽之朱雀又把朱雀置入一个具名的四兽体系。大漠孤烟图是九副山河图之一，须与同形根的仙术及章题互文分立。",
+        "exclusions": "瓶中九十九界是瓶中界数量与整体范围的扩展回指，不另成地点；四圣觉醒者是觉醒者前加所属范围的透明组合。P0093朱雀一脉圣火与P0070朱雀图腾均回指已有圣火和印记，应记受限表层而非新力量。",
+        "rationale": "三个分配项的组织与体质边界均成立；本章还首次给出族称、魂祖尊位、传承口诀与封界四兽体系，并复现大漠孤烟图这一独立图类器物。数个稳定长表层则需连接既有项。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1002,
+      "raw_record_sha256": "6A6B0B0F4E82C60B5E70EC9B00BE5F48BF581549C7F3362A0D56B2376D003992",
+      "record": {
+        "scope_id": "SU-001009",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "84767A289EA3C5263805BDCB8AF4A888EF6A939DE1377D9EFB0A71097041688F",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-002515"
+        ],
+        "findings": "题为《破瓶而出》。P0001-P0028写火海击溃瓶中九十九界，贝罗把灰色画轴炼成绿色并带众人脱出。P0046贝罗逐字称铠甲人为昔日仙帝座下四大护卫之一的残刀，且说明他如今已被古魔炼成散魔。",
+        "candidate_boundaries": "残刀由知情者在旧日职属与今日身份的对照中直接点名，指向同一铠甲人物，具备稳定人物称名边界。仙帝座下四大护卫只说明职位集合，不是该四人的共同专名。",
+        "exclusions": "绿色画轴是大漠孤烟图被妖力重炼后的颜色变化；白玉瓶、木塞、黑塔与九十九界均承接瓶中界器物结构。铠甲、散魔和雾中人是残刀当下状态或外观，不另作姓名。",
+        "rationale": "空项遗漏了P0046直接点明、并以两段身份史限定的残刀。除这一人物名号外，本章主要完成旧场景崩解和既有人物脱困，没有第二个可靠新称名。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1003,
+      "raw_record_sha256": "035CC3C6549F8FA4D6E56B08AE1911ACCCB199076A2424EBB752C4AF5AB79BAF",
+      "record": {
+        "scope_id": "SU-001010",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "690D27B645706FD1E8EF4CB44A5D3791ADB1F9DACB1B28D6BF1C997F08B7FFD2",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-001681"
+        ],
+        "findings": "题为《葬仙中的她！》。P0001散魔以完整祭语借符族圣器开葬仙池，P0007称这里是青霖为来客准备的葬仙之处，P0022又由贝罗说明葬仙池曾名震仙界且其中死去仙人不可估计。P0027把血色符文认作仙遗族眉心祖符。",
+        "candidate_boundaries": "葬仙池在本章既是可被开启的封困设施，又表现为吞噬众人的巨大漩涡；到SU-001015-P0044-P0050显出十丈黑池实体、开裂并碎散，最终边界应按可毁器物而非地理区域处理。眉心祖符是既有祖符在身体部位上的扩展表层。",
+        "exclusions": "葬仙中的她是章题对未具名女子的悬置，不是人物称号。昆虚圣女仍以疑似出现；血海、煞气风暴和漩涡都是葬仙池发动后的形态。符族圣器在此只是白玉瓶的关系性描述，后文才见圣瓶表层。",
+        "rationale": "葬仙池词界和首见都可靠，但后文实体、裂纹与碎片证明现有地点类别不合。除此以外，本章只需补记眉心祖符与祖符的表层关系，女子身份由后续章节揭示。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1004,
+      "raw_record_sha256": "57A41B93BC41C195004992C0A9D47A70BA61D11920061A923E327D70797B7E6B",
+      "record": {
+        "scope_id": "SU-001011",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "246D6A42CA5FD905C46F3FD33FA0FCCBAB6DE931CE9CE4C4D853D0DE421D3648",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000900",
+          "NOM-000901",
+          "NOM-001732",
+          "NOM-001733",
+          "NOM-002516"
+        ],
+        "findings": "题为《符族圣祖》。P0038灰衣天运子喝出杀戮成界，亿道杀戮之气随即聚成界域；P0048再喝杀戮滔天，以杀戮旋风攻向女子。P0057同句区分天人第三衰被提前引来与天人第二衰中规则破绽。P0069-P0076女子询问符族后人并召塔山近前。",
+        "candidate_boundaries": "符族圣祖在章题首次完整出现，随后由女子询族人、秋瑶身份和多章复现共同锁定正式族内尊号。杀戮成界与杀戮滔天都有喝名、效果和先后关系；两个天人衰次则是不同阶段，均不能互作异称。",
+        "exclusions": "朱雀圣火已有NOM-001736；葬仙漩涡、黑色血海与血漩是葬仙池的运转形态。灰衣天运子是天运子分出之身的描述性回指，正文在本章没有给该分身另报姓名。",
+        "rationale": "四个分配项均由直接招语或同句阶段对照成立；章题及后续正文还稳定建立了符族圣祖这一尊号，空缺会抹去秋瑶在族内的制度身份。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1005,
+      "raw_record_sha256": "4F8BF1787D164FCE7EAF0F3C86AC400C9CF25A8413AC82D7DBB2116EFC80A36B",
+      "record": {
+        "scope_id": "SU-001012",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "1D20571F7FDA1EA18DFFC358A53633C76BDB09ED7171510C619000B9BECFD584",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000902",
+          "NOM-002517",
+          "NOM-002518"
+        ],
+        "findings": "题为《青霖，你骗我》。P0008女子以符族圣祖之名为塔山开启祖灵并授予符族圣纹，P0021回叙青霖曾许仙界与符界共存。P0032把晶光人影解释为青霖留下的禁制分神，并把符族圣祖姓名说全为秋瑶；P0033-P0034转写朱雀觉醒引发的宗门剧变。",
+        "candidate_boundaries": "秋瑶在P0032与尊号连用，人物姓名边界准确。符族圣纹是圣祖亲手刻在塔山眉心、以授予语句命名的族纹；符界由与仙界并列共存及另辟星域的许诺锁定一界名称。P0032逐字表层是禁制分神，青霖分神完整四字到下一章P0065才出现。",
+        "exclusions": "祖灵已有他义项，当前开启祖灵不足以把同形自动并入或另立。赤红之筋、红色光环和晶点人影先按封印形态出现；P0032确认其来源和职能，却不能把相隔的青霖与分神拼成连续表层。",
+        "rationale": "秋瑶分配准确；本章另漏符族圣纹和符界两个清楚称名。青霖分神现有SU-001013-P0065首锚符合逐字要求，本章只补充较早的语义前身禁制分神及其封印职能。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1006,
+      "raw_record_sha256": "167CE817335BC373B378BD7131B166CE00F99387D9C812EC6138C0F55B5ECE7B",
+      "record": {
+        "scope_id": "SU-001013",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "B76BBF3E0962B0FC53BBF85600AA0367DA295DFC30CDEC01D0351AD69CDE55BE",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000903",
+          "NOM-000904",
+          "NOM-001753",
+          "NOM-001754",
+          "NOM-001755",
+          "NOM-001756",
+          "NOM-002519",
+          "NOM-002564"
+        ],
+        "findings": "题为《朱雀圣星》。P0004把联盟不能掌控的数处地域称为死亡禁地；P0020命名燃烧星域为朱雀之地，并明说九颗星球都名为朱雀圣星。P0025确立九座朱雀圣像，P0041-P0059连续解释朱雀之变、圣皇序列意义及朱雀真灵出现，P0065首次完整出现青霖分神。",
+        "candidate_boundaries": "朱雀宗在P0033-P0040与朱雀圣宗交替指同一组织，是稳定简称；朱雀像早在SU-000886-P0045出现，本章再与朱雀圣像同段交替，是受限简称。P0072的朱雀觉醒者在后文再次用于保护命令，构成觉醒后身份称呼。",
+        "exclusions": "第一圣星只是九星中首颗的序数指代；九道火柱和火球是圣像异变过程。朱雀序列者虽是身份派生称法，但本章仅出现无前缀的序列者，不能把子串当成该完整表层新证。P0032所见禁制分神是较早语义前身，不是青霖分神四字逐字证。",
+        "rationale": "死亡禁地、朱雀之地、圣像、异变、真灵与青霖分神均有明确命名句，分配成立。现有朱雀圣星说明还应覆盖P0020明示的同系统九颗星球，不能只理解为SU-000886所见的一颗。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1007,
+      "raw_record_sha256": "72C902F2D706C6F97994A903696B80794D8F01D8C17E3DE7B3342974CDA57F3D",
+      "record": {
+        "scope_id": "SU-001014",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "E8C90ADD9530D562020F91655BED61356CCA05BE2354AC6F4BA0151A4FA5B27F",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-002520"
+        ],
+        "findings": "题为《定身术》。P0004-P0017秋瑶以赤色兽骨攻青霖，王林辨其外形近似子母道枯而明说法术不同。P0040-P0046确认青霖施展的是定身术并让王林获得印证；P0048-P0050九个印决成环组合，正文直接称其为九印之阵。",
+        "candidate_boundaries": "九印之阵有确定数量、组合过程、完整命名和困压效果，应按阵法独立收录。P0009首次完整出现青霖禁制分神，是青霖分神带封印职能的扩展回指，宜与既有分神项核作受限表层。",
+        "exclusions": "赤色兽骨只被王林拿来与子母道枯比较，且正文明确颜色与法术均不同，不能误归同术。音之风暴、印决符文、魂魄锁链都是交手中的形态；定身术及P0046列举的五门仙术均已有对应项。",
+        "rationale": "空项漏掉P0049直接命名、并由九印合阵及后续封困证明的九印之阵；青霖禁制分神还补出既有分神的长表层。其余新形态均缺少独立名称。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1008,
+      "raw_record_sha256": "BC7956DF98398350A05BBE432500305BAFD0172B2E2214545A7E2965741CA24B",
+      "record": {
+        "scope_id": "SU-001015",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "CBA418DD6E29097DF5A5F4EED15CCD246A26809460529DB37C1C5AF747CE9D0F",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000905",
+          "NOM-000906",
+          "NOM-001493",
+          "NOM-002521",
+          "NOM-002522"
+        ],
+        "findings": "题为《鸟散》。P0008首次出现掌尊；P0009秋瑶称青霖争夺我族至宝圣瓶，P0011自述曾被许为符妃，P0012-P0021说明历代圣祖双目所承太初之力又被用于奴印。P0029同句把枯符之术与其产物枯符分开。P0044-P0050显示葬仙池是十丈黑池实体，开裂后碎毁。",
+        "candidate_boundaries": "掌尊是界外高位称号，枯符之术是制作方法，枯符是制成符箓，三个分配项边界正确。圣瓶是符族至宝并承接前文族圣物、符族圣器；符妃是青霖许给秋瑶且后文复现的妃位。太初之力跨章复现并在SU-001060-P0043与初之规则作界外称法对照；本命符文也从SU-000793-P0060复现至本章。",
+        "exclusions": "我符族本源之力只作战争缘由的一次关系描述；太古之初一丝力量是太初之力的释义，不另立表层。鸟散是众人在爆炸冲击下四散的章题比喻；黑色池子、魂魄铁链和旋风均是葬仙池实体或发动形态。",
+        "rationale": "三个分配项准确并维持术法与产物分立；本章还稳定补出圣瓶、符妃、太初之力和本命符文。实体显形与最终碎裂同时坐实葬仙池应由地点改作器物。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1009,
+      "raw_record_sha256": "08B6769C8F5A0C5F419D385A47CC04843075AEC519B3C8C0BFE92B3171490B72",
+      "record": {
+        "scope_id": "SU-001016",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "672E059F236530D924EDD37D09D092F5C2F49609181A907B8D766F2A00CC8940",
+        "inventory_status": "inventoried",
+        "item_ids": [
+          "NOM-000907",
+          "NOM-001600",
+          "NOM-002524",
+          "NOM-002525"
+        ],
+        "findings": "题为《真与假之间的永恒》。P0006-P0015先写九十九盏烛台成阵、二十三盏熄灭并使地下男子吐血，P0025才把这些烛台完整称为生灵灯。P0017说明秋瑶取仙魂是为开启符族圣符，P0020-P0022又由青霖揭出封界、界外掌尊与通天之门的敌对背景。",
+        "candidate_boundaries": "章题凝结秋瑶与青霖两套往事的真假对照；通天之门是界外一方欲在封界废墟中寻找的稳定门类目标。封界在SU-000930-P0024已独立指阵内宇宙区域；符族圣符是需以仙魂开启的族宝；生灵灯则是与青霖生机相连、可以计数熄灭的烛灯实体。",
+        "exclusions": "SU-000221-P0082的千里封界是局部封锁，SU-000929-P0040打开封界仍指阵障，均不充作宇宙地域首锚；NOM-000897封界大阵是环界阵法，也不等同其所围区域。P0005紫色大殿、P0014黄色结晶和P0021花魂都在此处仅作既有场景或关系回指。",
+        "rationale": "两个分配项的词界与作用都成立，但正文还给出三个不能由普通描述代替的概念：内外对举的封界、符族需开启的圣符，以及熄灭即牵动青霖的生灵灯。三者分别是地域、族宝与生命系器物。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1010,
+      "raw_record_sha256": "954DD2D597B79930F4F89B2CCA7B6E6CAD7BB20A8D5D0964896428A5CBD00BB0",
+      "record": {
+        "scope_id": "SU-001017",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "390EF2673C4A97A037614D5BE2061AE95904998AAFC65B5CB930F42F4AE1D404",
+        "inventory_status": "no-new-items",
+        "item_ids": [],
+        "findings": "题为《枯符》。P0029再见山河图中的大漠孤烟图；P0041明说枯符威力分封、崩、遁、解四类，P0043确认手中黄纸就是枯符，P0049把它判为已经开启的遁类枯符，P0051-P0055以附剑试用证明其极端移速。",
+        "candidate_boundaries": "遁类枯符是NOM-001493枯符内部按功效划出的完整类别表层，不是NOM-000906枯符之术的另一名称。P0041四类是分类框架，P0049才给当前黄纸的完整类别称法；后文速符是按速度功能形成的更宽称呼。",
+        "exclusions": "P0001-P0028的海洋最终被证实只是露珠内所化之界，没有专名；查看枯符属于何类的印决只作一次动作说明。封、崩、遁、解四个单字在本段只列分类轴，不能各自扩成未见于正文的术名。",
+        "rationale": "空项遗漏了直接判断句中的遁类枯符。它既有上位器物枯符，又有四类体系和实测速度，不应被压成普通形容；同时仍须把器物类别与制作方法分开。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    },
+    {
+      "line": 1011,
+      "raw_record_sha256": "78AE4A70403FDCFEA8756582AF4D6058E1AF3B3539280CC4F83EB98AD66C0A14",
+      "record": {
+        "scope_id": "SU-001018",
+        "batch_id": "M2-N0-V08-12",
+        "source_critical_sha256": "4D4CD4C147E0F71E7BECD953E15F6A73988F0053398BA09EF902057925D33756",
+        "inventory_status": "no-new-items",
+        "item_ids": [],
+        "findings": "题为《错了么》。P0006-P0010写塔山吸收符文后获得仙卫往事记忆，并自述祖先圣符之力尚未全数吸收、却已明悟许多枯符之术。P0015-P0017王林再次察看黄色结晶；P0031以后转入姚惜雪与古妖寄居关系。",
+        "candidate_boundaries": "祖先圣符承接SU-001016-P0017符族圣符：前处说族宝需开启，当前塔山又说吸收其力，所指应核作同一圣符的另一关系称法。祖先二字限定传承来源，不把圣祖人物称号并入器物名称。",
+        "exclusions": "黄色结晶虽然多次回指同一物，当前仍只按颜色和形态描述，直到SU-001049-P0048才见元神结晶这一明确表层。之前主人的身影是塔山记忆中的人物回影；错了么只是围绕姚惜雪选择的章题疑问。",
+        "rationale": "本章没有独立新人物或地点，却补出了符族圣符的传承称法。两处圣符叙述以开启、吸收力量相衔，证据足以保留表层关系，不足以把塔山、秋瑶或符族圣祖混成器物。",
+        "producer_task_id": "/root/m2_178_200_close_read",
+        "status": "producer-reviewed"
+      }
+    }
+  ],
+  "source_unit_locks": [
+    {
+      "scope_id": "SU-001007",
+      "heading": "第1021章 朱雀觉醒",
+      "critical_sha256": "851C4E14D6F11382911C5AF0138AC6E7AD2D017B91DFDD44E7BA8EA5F59D69D9",
+      "paragraph_count": 54
+    },
+    {
+      "scope_id": "SU-001008",
+      "heading": "第1022章 溃！",
+      "critical_sha256": "77A8E849CF323917A850F55F994A3F8F728CDC44AC39DEEF40E265BCCE8F1BB8",
+      "paragraph_count": 118
+    },
+    {
+      "scope_id": "SU-001009",
+      "heading": "第1023章 破瓶而出",
+      "critical_sha256": "84767A289EA3C5263805BDCB8AF4A888EF6A939DE1377D9EFB0A71097041688F",
+      "paragraph_count": 58
+    },
+    {
+      "scope_id": "SU-001010",
+      "heading": "第1024章 葬仙中的她！",
+      "critical_sha256": "690D27B645706FD1E8EF4CB44A5D3791ADB1F9DACB1B28D6BF1C997F08B7FFD2",
+      "paragraph_count": 54
+    },
+    {
+      "scope_id": "SU-001011",
+      "heading": "第1025章 符族圣祖",
+      "critical_sha256": "246D6A42CA5FD905C46F3FD33FA0FCCBAB6DE931CE9CE4C4D853D0DE421D3648",
+      "paragraph_count": 76
+    },
+    {
+      "scope_id": "SU-001012",
+      "heading": "第1026章 青霖，你骗我",
+      "critical_sha256": "1D20571F7FDA1EA18DFFC358A53633C76BDB09ED7171510C619000B9BECFD584",
+      "paragraph_count": 34
+    },
+    {
+      "scope_id": "SU-001013",
+      "heading": "第1027章 朱雀圣星",
+      "critical_sha256": "B76BBF3E0962B0FC53BBF85600AA0367DA295DFC30CDEC01D0351AD69CDE55BE",
+      "paragraph_count": 81
+    },
+    {
+      "scope_id": "SU-001014",
+      "heading": "第1028章 定身术",
+      "critical_sha256": "E8C90ADD9530D562020F91655BED61356CCA05BE2354AC6F4BA0151A4FA5B27F",
+      "paragraph_count": 52
+    },
+    {
+      "scope_id": "SU-001015",
+      "heading": "第1029章 鸟散",
+      "critical_sha256": "CBA418DD6E29097DF5A5F4EED15CCD246A26809460529DB37C1C5AF747CE9D0F",
+      "paragraph_count": 70
+    },
+    {
+      "scope_id": "SU-001016",
+      "heading": "第1030章 真与假之间的永恒",
+      "critical_sha256": "672E059F236530D924EDD37D09D092F5C2F49609181A907B8D766F2A00CC8940",
+      "paragraph_count": 32
+    },
+    {
+      "scope_id": "SU-001017",
+      "heading": "第1031章 枯符",
+      "critical_sha256": "390EF2673C4A97A037614D5BE2061AE95904998AAFC65B5CB930F42F4AE1D404",
+      "paragraph_count": 55
+    },
+    {
+      "scope_id": "SU-001018",
+      "heading": "第1032章 错了么",
+      "critical_sha256": "4D4CD4C147E0F71E7BECD953E15F6A73988F0053398BA09EF902057925D33756",
+      "paragraph_count": 52
+    }
+  ],
+  "read_coverage": {
+    "body_paragraphs": 736,
+    "heading_count": 12,
+    "body_character_count_in_manifest": 41042,
+    "paragraph_identity_projection_sha256": "6C9B9F4F6C6CB7B575F5743C0BFF915C48E8F20F68FBD214E8A3CEC53B0C2EAA",
+    "hash_errors": [],
+    "source_unit_hash_match": true,
+    "method": "本次实际实读全部正文及题头；清单/hash仅核身份，不代替文学判断。",
+    "old_counter_inherited_as_reading_proof": false
+  },
+  "scope_reviews": [
+    {
+      "scope_id": "SU-001007",
+      "disposition": "rework",
+      "reason": "四项主干成立；朱雀觉醒已在题头逐字出现，正文首次明说与全范围首锚应分开。",
+      "changes": [
+        "NOM-001749首锚改提案为SU-001007#heading，P0042保留为正文解释锚。",
+        "朱雀惊天之音限定连接NOM-001750；保留未来四圣的条件与序列先后限制。"
+      ],
+      "new_candidates": []
+    },
+    {
+      "scope_id": "SU-001008",
+      "disposition": "rework",
+      "reason": "六项与族称等表层大体成立；遗漏小林子称呼责任、天衰的阶段边界，功效不祥需M1路由。",
+      "changes": [
+        "小林子按王林的关系性称呼承接，首见候选SU-000716-P0002，本组复现P0033；不新造人物。",
+        "P0060第三次天衰保留表层，不自动等同天人第三衰；次数与阶段分别处理。",
+        "瓶中界用途保留虚空子的猜测、传闻、典籍来源；四圣星域只为反事实改名。",
+        "功效不祥原字照存，交M1。"
+      ],
+      "new_candidates": []
+    },
+    {
+      "scope_id": "SU-001009",
+      "disposition": "ready",
+      "reason": "残刀唯一新稳定人物名号成立；护卫集合、画轴变色、铠甲和散魔不另造姓名；瓶体与瓶内界分层。",
+      "changes": [],
+      "new_candidates": []
+    },
+    {
+      "scope_id": "SU-001010",
+      "disposition": "rework",
+      "reason": "葬仙池词界、首锚及器物主类别成立；如同鬼域的文化名物尚无承接。",
+      "changes": [
+        "保留葬仙池器物兼封困空间功能，不把漩涡另造永久地域。",
+        "鬼域在P0006是比拟用的文化名词，登记当地义与文化路由，不宣称进入真实鬼域。"
+      ],
+      "new_candidates": [
+        {
+          "surface": "鬼域",
+          "anchor": "SU-001010-P0006",
+          "proposed_route": "文化比拟；新候选，无正式ID"
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-001011",
+      "disposition": "rework",
+      "reason": "五项主干成立；P0001九霄遗漏文化承接，不能仅因本章无新专名而跳过。",
+      "changes": [
+        "九霄共享文化词研究；本组P0001是高天意象，已知更早有效见证SU-000379-P0017，不倒移首见。",
+        "杀戮成界与杀戮滔天分立；尊号首锚保留题头。"
+      ],
+      "new_candidates": []
+    },
+    {
+      "scope_id": "SU-001012",
+      "disposition": "rework",
+      "reason": "秋瑶、符族圣纹与符界称形成立；开启祖灵的当前用法只被悬置，未形成可用的最小词义承接。",
+      "changes": [
+        "祖灵的当地开启／传承用法明确登记，暂不合并祖灵牌、祖灵树或早先仙遗族战场祖灵实体。",
+        "符界保持秋瑶所述许诺与青霖后述的来源区别，不以两个说话人的用词证明两套往事完全一致。",
+        "新刻圣纹与后转授秋瑶自身眉心符文分事件，不由传授动作自动证明同一物。"
+      ],
+      "new_candidates": []
+    },
+    {
+      "scope_id": "SU-001013",
+      "disposition": "rework",
+      "reason": "八项可保留；禁制分神段号错引，火毒与雷池文化异义漏承接，九霄需接共享判断。",
+      "changes": [
+        "exclusions所引P0032更正为SU-001012-P0032；本章P0032是弟子收功。",
+        "火毒首见候选P0019，作为灵气所含、能伤生灵的有害火性成分盘点；不自动断为医学病证或普通高温。",
+        "P0002雷池是界限比喻，区别小说雷电池域；P0021九霄接共享文化词。",
+        "燃烧星域在P0006及P0057完整出现，首锚成立；与朱雀之地同域，不虚构第二星域。"
+      ],
+      "new_candidates": [
+        {
+          "surface": "火毒",
+          "anchor": "SU-001013-P0019",
+          "proposed_route": "有害火性成分；新候选，无正式ID"
+        },
+        {
+          "surface": "雷池",
+          "anchor": "SU-001013-P0002",
+          "proposed_route": "界限比喻的当地异义；全书首锚归属仅作必要后继核定，不并入雷电池域"
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-001014",
+      "disposition": "rework",
+      "reason": "九印之阵及分神长形成立；森罗地狱虽在比拟中，仍是应承接的文化名物。",
+      "changes": [
+        "森罗地狱P0023按冥界文化比拟盘点；不等同葬仙池、轮回界或通天之门。",
+        "赤色兽骨与子母道枯仅形似，法术不同；保留原P排除。"
+      ],
+      "new_candidates": [
+        {
+          "surface": "森罗地狱",
+          "anchor": "SU-001014-P0023",
+          "proposed_route": "文化名物的比拟用法；新候选，无正式ID"
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-001015",
+      "disposition": "rework",
+      "reason": "五项及术／物分立可靠；太古之民与九霄需要明确承接，诸人物自述不得升为无条件历史事实。",
+      "changes": [
+        "太古之民P0012接较早SU-000972-P0011、P0014、P0024用法；仅核族群／时代称法，不重建族谱。",
+        "九霄P0040接共享文化词；太初之力与本命符文接已知早见及其当地用法，不作本章新首见。",
+        "掌尊的界外位置按本组原文保留；现items旧notes的界内说法不得回流。"
+      ],
+      "new_candidates": []
+    },
+    {
+      "scope_id": "SU-001016",
+      "disposition": "rework",
+      "reason": "四项词形均成立；符族圣符与祖先圣符同物关系未经证明，需限缩载荷。",
+      "changes": [
+        "NOM-002524最小义限为青霖所述秋瑶欲借仙魂开启的符族圣符；删除由塔山吸收力量推出同器的断言。",
+        "生灵灯P0025为完整称形，P0006—P0015为未命名先现；不升级成已证通行仪式。",
+        "符界、太初之力、通天之门等在该段均保留说话者与指控／解释层级。"
+      ],
+      "new_candidates": []
+    },
+    {
+      "scope_id": "SU-001017",
+      "disposition": "rework",
+      "reason": "遁类枯符作为既有枯符类别表层成立，本身不推翻零新item；独立大鹏文化名物与千斤坠比拟未盘点，现零新增结论不能维持。",
+      "changes": [
+        "保留遁类枯符为NOM-001493功效类别，不并入NOM-000906制作方法。",
+        "大鹏P0048按文化比拟盘点；更早金翅大鹏不自动算独立短称或同一神禽。",
+        "千斤坠P0008至少召回并限定为下沉动作比拟；N1可作有据有限处理，不强立王林新术。",
+        "露水中海洋是未命名禁制空间；四个分类单字不扩成原文未见的术名。"
+      ],
+      "new_candidates": [
+        {
+          "surface": "大鹏",
+          "anchor": "SU-001017-P0048",
+          "proposed_route": "文化名物的形似比拟；新候选，无正式ID"
+        },
+        {
+          "surface": "千斤坠",
+          "anchor": "SU-001017-P0008",
+          "proposed_route": "动作比拟候选，真实技法未证；无正式ID"
+        }
+      ]
+    },
+    {
+      "scope_id": "SU-001018",
+      "disposition": "rework",
+      "reason": "祖先圣符需保留表层而暂停同物合并；善男信女为独立文化称呼的否定比喻，原零新增有遗漏。",
+      "changes": [
+        "祖先圣符P0010最小义为塔山正在吸收的祖先所传圣符之力，先接SU-001015-P0024—P0026传授语境，不确定对应圣纹或另一符文。",
+        "撤回与NOM-002524的确定form-of关系，保留相关而未证同物；不校字。",
+        "善男信女P0034按宗教称谓在否定性借喻中的用法盘点，不赋予王林或姚惜雪宗教身份。",
+        "本章未明说古妖寄居，旧findings相应表述删去或另注明后证；黄色结晶保持未具名先现。"
+      ],
+      "new_candidates": [
+        {
+          "surface": "善男信女",
+          "anchor": "SU-001018-P0034",
+          "proposed_route": "宗教称谓的否定性借喻；新候选，无正式ID"
+        }
+      ]
+    }
+  ],
+  "zero_new_scope_responsibility": [
+    {
+      "scope_id": "SU-001017",
+      "original_inventory_status": "no-new-items",
+      "original_item_ids": [],
+      "disposition": "rework",
+      "decision": "遁类枯符仅为既有类别表层，可保持零新器物；大鹏文化名物与千斤坠比拟缺口使全类别零新增结论不成立。"
+    },
+    {
+      "scope_id": "SU-001018",
+      "original_inventory_status": "no-new-items",
+      "original_item_ids": [],
+      "disposition": "rework",
+      "decision": "祖先圣符先保留未证同物表层；善男信女文化称呼缺口使全类别零新增结论不成立。"
+    }
+  ],
+  "bounded_new_candidate_witnesses": [
+    {
+      "surface": "鬼域",
+      "anchor": "SU-001010-P0006",
+      "formal_item_id": null,
+      "status": "counter-proposed-not-accepted"
+    },
+    {
+      "surface": "火毒",
+      "anchor": "SU-001013-P0019",
+      "formal_item_id": null,
+      "status": "counter-proposed-not-accepted"
+    },
+    {
+      "surface": "森罗地狱",
+      "anchor": "SU-001014-P0023",
+      "formal_item_id": null,
+      "status": "counter-proposed-not-accepted"
+    },
+    {
+      "surface": "大鹏",
+      "anchor": "SU-001017-P0048",
+      "formal_item_id": null,
+      "status": "counter-proposed-not-accepted"
+    },
+    {
+      "surface": "千斤坠",
+      "anchor": "SU-001017-P0008",
+      "formal_item_id": null,
+      "status": "counter-proposed-not-accepted"
+    },
+    {
+      "surface": "善男信女",
+      "anchor": "SU-001018-P0034",
+      "formal_item_id": null,
+      "status": "counter-proposed-not-accepted"
+    }
+  ],
+  "m1_routes": [
+    {
+      "anchor": "SU-001008-P0006",
+      "literal": "此界功效不祥",
+      "decision": "源字疑点；保持字面，不代校为不详，不以不祥断言灾祸功效。正式issue由主任务按M1链建立／关联。"
+    },
+    {
+      "anchor": "SU-001009-P0038",
+      "literal": "大量的火焰从气馁汹涌喷发",
+      "decision": "位置语词疑点，留M1；不改变残刀称名的N0 ready判断。"
+    }
+  ],
+  "bounded_inheritance": {
+    "path": "data/nomenclature/discovery/r1-20260920-bottle-three-rework.adjudication.md",
+    "scope": "仅继承瓶中界整体/分界、来源层级与毁界后出瓶限制；未继承其阅读次数、完整N0接受或器物史。"
+  },
+  "package_access_limit": {
+    "readable_original": "data/nomenclature/batches/M2-N0-V08-12.producer.json",
+    "unreadable_repair": "data/nomenclature/batches/M2-N0-V08-12.m2-repair-20260828.producer.json",
+    "note": "维修包读取被文件访问规则拒绝；未改权限。受派原P为指定完整文学ledger十二record，本稿不对不可读原包的治理接受状态作认证。"
+  },
+  "external_sources": [
+    {
+      "id": "CR-MOE-SENLUODIAN",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=145019&la=0&powerMode=0",
+      "locator": "森羅殿条",
+      "access_date": "2026-10-03",
+      "limited_claim": "提供森罗词族的阎罗冥界背景，不能证明小说森罗地狱与森罗殿同名同地。"
+    },
+    {
+      "id": "CR-MOE-LEICHI",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=59689&la=0&powerMode=0",
+      "locator": "雷池条",
+      "access_date": "2026-10-03",
+      "limited_claim": "界限比喻与河川名分义；不能把本章成语义并入小说雷电池域。"
+    },
+    {
+      "id": "CR-MOE-JIUXIAO",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=92099&la=0&powerMode=0",
+      "locator": "九霄条",
+      "access_date": "2026-10-03",
+      "limited_claim": "高天义可支撑本组诗性用法，不证明九层宇宙结构。"
+    },
+    {
+      "id": "CR-MOE-DAPENG",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=40573&la=0&powerMode=0",
+      "locator": "大鵬条",
+      "access_date": "2026-10-03",
+      "limited_claim": "传说鸟类名有既有文化负载；本章仅形似，不证明其真实种属或与金翅大鹏同体。"
+    },
+    {
+      "id": "CR-MOE-SHANNAN",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=130955&la=0&powerMode=0",
+      "locator": "善男信女条",
+      "access_date": "2026-10-03",
+      "limited_claim": "宗教在家信众称谓背景；本章否定借喻不能自动解为宗教身份。"
+    }
+  ],
+  "limits": [
+    "新主张仍需不同任务裁定；本稿及候选不是自动accepted。",
+    "不接受整个M2、未生产N1完整结案、未进入英文阶段。",
+    "未改基线、正式表、补丁、收据、gate、旧锁稿或代码；未派生辅助。"
+  ]
+}
+

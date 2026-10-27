@@ -1,0 +1,779 @@
+{
+  "batch": "B035",
+  "phase": "独立中文候选核查",
+  "status": "experimental_candidates_not_approved",
+  "frozen_utc": "2026-10-03T01:24:02.326093Z",
+  "identity": {
+    "task_id": "01a0ff03-ccf5-7812-a488-b035249ca131",
+    "parent_task_id": "01a0fc9c-32f7-7112-a918-2293a1cedb48",
+    "session_meta_line": 1,
+    "session_meta_utc": "2026-10-02T23:47:14.894Z",
+    "public_rollout": "[local-profile]\\.codex\\sessions\\2026\\10\\03\\rollout-2026-10-03T07-47-14-01a0ff03-ccf5-7812-a488-b035249ca131.jsonl",
+    "runtime_model": "gpt-6.1-sol",
+    "runtime_effort": "xhigh",
+    "turn_context": {
+      "line": 762,
+      "utc": "2026-10-03T01:08:54.049Z",
+      "turn_id": "private-call-62727803e7b7d853b1",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    "note": "继承的基础说明来源标记不是本次执行模型；身份用本任务 session_meta 与本任务 turn_context，不使用根任务环境冒充。"
+  },
+  "scope": {
+    "batch_id": "B035",
+    "start": 1089,
+    "end": 1120,
+    "units": 32,
+    "paragraphs": 1756,
+    "characters": 100943,
+    "first_paragraph": "SU-001089-P0001",
+    "last_paragraph": "SU-001120-P0060",
+    "independent_source_first_units": [
+      1089,
+      1104,
+      1120
+    ]
+  },
+  "prior_exposure": "同一真实任务此前亲做B028、B029中文先行及核查，保有其已读原文、候选与核查记忆；曾做封仙石、一百一十二、符族、七夕之术、君不识妾、古神傀儡之术、月云贤药、成年挑战等全书窄查询，孤立命中可能涉及后段。不宣称全书零曝光。本批固定三整源为本人本次亲自初读；未继承其他作者盲稿，冻结前未打开B035初选、request、日志、接收或他任务答案。",
+  "blind": {
+    "md_path": "docs/research/translation-preparation/tp3-b035-blind.md",
+    "json_path": "build/translation-preparation/tp3-v3/b035-blind.json",
+    "frozen_utc": "2026-10-03T01:11:58.231459Z",
+    "md_sha256": "C8EE9EECB0D3F340DD266E42A006EFDAFA5353E6069FEB66A481B1CDAACAE0BD",
+    "json_sha256": "CFF4CA6B86CFD0E44553FBF8DE7024951EB451C4A74260678070963C8448C9E1",
+    "immutable": true
+  },
+  "input_hashes": {
+    "baseline": {
+      "path": "仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    "critical": {
+      "path": "build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "snapshot": {
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    "registry": {
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    "scope": {
+      "path": "data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "reader": {
+      "path": "scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    "criteria": {
+      "path": "docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    "execution_adjustment": {
+      "path": "docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "C4E864657F413F5724A7B42541BF6EF3431B24085DE7A189481153D55662DD52"
+    }
+  },
+  "production_receiving": {
+    "raw_path_base": ".",
+    "raw_job_relative": "build/translation-preparation/tp3-cli-b035-b036-20261003/job-01",
+    "producer_task_id": "01a0ff2f-914d-7381-9552-2f39f7321c5e",
+    "different_from_checker": true,
+    "canonical_original_bytes": true,
+    "raw_canonical_and_request_hashes": {
+      "docs/research/translation-preparation/tp3-b035-blind.md": "C8EE9EECB0D3F340DD266E42A006EFDAFA5353E6069FEB66A481B1CDAACAE0BD",
+      "build/translation-preparation/tp3-v3/b035-blind.json": "CFF4CA6B86CFD0E44553FBF8DE7024951EB451C4A74260678070963C8448C9E1",
+      "docs/research/translation-preparation/tp3-b035-production.md": "8FB48606384C7005F7379E2DFAC7A2315215262AA2F5431E21F63E3E11CEDDB7",
+      "build/translation-preparation/tp3-v3/b035-production.json": "3D4760B11C239CE1A2CB129BC8C6BB9F49906FE0FF2F16E57D6B8C854EBA5E15",
+      "build/translation-preparation/tp3-v3/b035-initial-coverage-audit.json": "1F143602848D0B14F5ACAC7C27D43DFE84C6B5016AA4F23A38929E24D32A6263",
+      "build/translation-preparation/tp3-cli-b035-b036-20261003/job-01/production.md": "8FB48606384C7005F7379E2DFAC7A2315215262AA2F5431E21F63E3E11CEDDB7",
+      "build/translation-preparation/tp3-cli-b035-b036-20261003/job-01/production.json": "3D4760B11C239CE1A2CB129BC8C6BB9F49906FE0FF2F16E57D6B8C854EBA5E15",
+      "build/translation-preparation/tp3-cli-b035-b036-20261003/job-01/request.json": "8098EED0C728D2CCC47F3E82A101FEE864166907D80F89896C775C2FCACED236"
+    },
+    "coverage_audit_path": "build/translation-preparation/tp3-v3/b035-initial-coverage-audit.json",
+    "coverage_audit_sha256": "1F143602848D0B14F5ACAC7C27D43DFE84C6B5016AA4F23A38929E24D32A6263",
+    "audit_run_count": 1,
+    "audit_necessary_result": {
+      "actual_thread_started_ids": [
+        "01a0ff2f-914d-7381-9552-2f39f7321c5e"
+      ],
+      "host_record_task_id": "01a0ff2f-914d-7381-9552-2f39f7321c5e",
+      "host_execution_status": "completed",
+      "turn_completed": true,
+      "failure_event_types": [],
+      "exact_complete_display": true,
+      "displayed_paragraphs": 1756,
+      "displayed_characters": 100943,
+      "missing_or_partial_ids": [],
+      "source_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "source_scope_sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    "producer_model": "请求gpt-6-luna/max；缺独立服务端模型证明，不称为实际实测模型。",
+    "initial_literary_responsibility": "初选32源文学阅读及选择责任为初选者；程序接收只检查公开全文显示与身份、绑定。",
+    "production_metadata_note": "必要覆盖及完成声明均通过；不追非实质次数或附属字数口径。"
+  },
+  "candidates": [
+    {
+      "id": "B035-C01",
+      "subject": "锁山呼声的听者范围",
+      "anchors": [
+        "SU-001098-P0060",
+        "SU-001098-P0061",
+        "SU-001099-P0006",
+        "SU-001099-P0007",
+        "SU-001099-P0008",
+        "SU-001099-P0025",
+        "SU-001099-P0026",
+        "SU-001100-P0029"
+      ],
+      "disposition": "保留，修正声源措辞",
+      "reasoning": "最初唯王林听到由叙述与司徒南反应相互支持；王林说许是幻觉，是暂时说法。P0025叙述明确这一次所有人听到，P0026长老认圣皇之声，P0029青龙圣皇解释封印听者限制。初选的另一声不宜表示另一人。",
+      "mergeable_chinese_text": "锁山最初的微弱呼救只被王林听到；他对同伴暂说可能是幻觉。金锁显现后，山下焦急呼救变为所有人可闻，要求集四圣之力、只抬七丈、勿放出另物。长老认出圣皇声音；脱困后青龙圣皇自述封印使原先呼救唯特殊之人可闻。前段不提前公开给全体听者。",
+      "specific_use": "处理引语、人物反应和救援警告时，保留听者范围改变及确认的先后。",
+      "scope_and_disclosure_limits": "不证明具体传声机制；不把另一番呼救写成另一说话人，也不把七丈指令说成实际全程恰好七丈。",
+      "measured_benefit": "未实测TP4，未形成译效或净效率结论。",
+      "status": "中文实验候选；非正式approved"
+    },
+    {
+      "id": "B035-C02",
+      "subject": "重复呼告与声源确认",
+      "anchors": [
+        "SU-001098-P0005",
+        "SU-001098-P0027",
+        "SU-001098-P0028",
+        "SU-001118-P0038",
+        "SU-001118-P0039",
+        "SU-001118-P0040",
+        "SU-001119-P0001"
+      ],
+      "disposition": "保留，补听者确认锚点",
+      "reasoning": "本人精确词串查询等你们前来只有两命中。后一次P0039还明写炎雷子已听两次，故不只是两个相似词串；先前拓森沙哑发声与投矛也是关联背景，但P0027本身不点名。",
+      "mergeable_chinese_text": "灭神矛离去时，沙哑呼告原字为“吾等你们前来！！”；后由漩涡透出的冰冷呼告为“吾，等你们前来！”。炎雷子此时认作第二次且更清晰，下一源叙述明指拓森之声。处理时可保留句式回声及渐明声源，前一处仍按沙哑声的当地呈现写，不倒填成已经点名。",
+      "specific_use": "保留重复句法、原有标点与听者认声的披露次序。",
+      "scope_and_disclosure_limits": "精确查询只支持该词串两处，不声称已穷尽所有变体呼告；不建立拓森全书声纹或发声机制。",
+      "measured_benefit": "未实测TP4，未形成译效或净效率结论。",
+      "status": "中文实验候选；非正式approved"
+    },
+    {
+      "id": "B035-C03",
+      "subject": "雨晶与元神结晶的当地命名链",
+      "anchors": [
+        "SU-001049-P0047",
+        "SU-001049-P0048",
+        "SU-001095-P0015",
+        "SU-001095-P0016",
+        "SU-001095-P0017",
+        "SU-001096-P0033",
+        "SU-001096-P0045",
+        "SU-001096-P0047",
+        "SU-001096-P0048",
+        "SU-001096-P0052",
+        "SU-001096-P0056",
+        "SU-001102-P0002",
+        "SU-001102-P0013",
+        "SU-001102-P0016",
+        "SU-001102-P0025",
+        "SU-001102-P0027",
+        "SU-001102-P0030",
+        "SU-001102-P0035",
+        "SU-001102-P0036",
+        "SU-001018-P0018",
+        "SU-001048-P0027"
+      ],
+      "disposition": "保留，纠正救醒对象并限制物件归属",
+      "reasoning": "三项句子首先是胡娟转述青霖，不是青霜直接开条件。1102P0027明确救青霖；1096P0033说明青霖醒后青霜才有复活机会。雨晶、开启雨界所用结晶和复苏阵中晶石是不同语境；早期黄色结晶纳青霖分神提供有据链索，但阵中晶石等于早期黄色结晶仍是衔接推定，不装成逐段直接点名。",
+      "mergeable_chinese_text": "胡娟转述青霖留下雨界尊殿、元神结晶、青霜之血三个词。这里首先用于救醒青霖，关系到青霜后续复苏。老圣皇带回雨晶，王林以仙气结晶开雨界；在尊殿中，与青霜肉身同出的晶石进入阵法，三项虽齐，青霖仍未醒，后加王林鲜血才起变化。雨晶与元神结晶按各自命名及用途链分辨，裸称晶体、结晶、晶石按场景取指，不因老圣皇元神消散后留下晶体就自动命名为元神结晶。",
+      "specific_use": "避免泛称晶体造成词义合并、救醒对象误置及三项条件充分性误写。",
+      "scope_and_disclosure_limits": "开启晶体为雨晶是相邻叙述衔接；复苏晶石对应元神结晶来自三项清单及阵法语境。黄色结晶的接续为有据推定，保留层级；不扩全物件流转史，不将三词清单写成充分条件。",
+      "measured_benefit": "未实测TP4，未形成译效或净效率结论。",
+      "status": "中文实验候选；非正式approved"
+    },
+    {
+      "id": "B035-C04",
+      "subject": "青霜与婷儿的称名距离",
+      "anchors": [
+        "SU-000306-P0025",
+        "SU-000306-P0026",
+        "SU-000306-P0027",
+        "SU-000306-P0028",
+        "SU-000306-P0029",
+        "SU-000624-P0029",
+        "SU-000624-P0037",
+        "SU-000624-P0039",
+        "SU-001038-P0024",
+        "SU-001038-P0035",
+        "SU-001102-P0053",
+        "SU-001102-P0054",
+        "SU-001102-P0055",
+        "SU-001102-P0058"
+      ],
+      "disposition": "保留，限制为情感称名与当前应答",
+      "reasoning": "306女子否认名字又喜欢并应声，是当时容许称呼而非当前永恒稳定别名；624王林最初青霜之名带如果我没有猜错，叙述残魂已散另有P0039，1038周佚也自述区别。1102当前反问与其旧称须分别保留。",
+      "mergeable_chinese_text": "周佚本批仍唤婷儿，眼前青霜反问“你唤谁婷儿！”，周佚承认婷儿已走；叙述写残魂已散，剩下青霜而非他的婷儿。早段女子曾说不叫婷儿，却喜欢该名字并应声；那一时的容许称呼不能抹平本次拒认。婷儿保留为周佚的情感称名，不直接登记为当前青霜稳定别名。",
+      "specific_use": "处理称呼、应答、人物情感距离，避免强制同名归并。",
+      "scope_and_disclosure_limits": "不补完整人物身份史；624王林最初猜测不改为当时完全确认。1102P0056原字青霖，记录字形，不静默改成青霜或用该异字单独裁定声源。",
+      "measured_benefit": "未实测TP4，未形成译效或净效率结论。",
+      "status": "中文实验候选；非正式approved"
+    },
+    {
+      "id": "B035-C05",
+      "subject": "吉穷传说限度与头数时点",
+      "anchors": [
+        "SU-001098-P0039",
+        "SU-001098-P0040",
+        "SU-001098-P0041",
+        "SU-001098-P0042",
+        "SU-001112-P0003",
+        "SU-001112-P0007",
+        "SU-001112-P0011",
+        "SU-001112-P0017",
+        "SU-001114-P0006",
+        "SU-001114-P0013",
+        "SU-001114-P0018",
+        "SU-001114-P0032",
+        "SU-001114-P0033"
+      ],
+      "disposition": "保留，补当前计数变化边界",
+      "reasoning": "太古起源及吞天地长头的说明处有传说未必可信的明确总限。三十六头来自涂司记忆画面，十八头为眼前初见；1114砍头后十七，后来新长王林面貌头，原候选的十八不能强制全战过程恒定。",
+      "mergeable_chinese_text": "吉穷的太古起源与长头说法由叙述标为传说未必可信，并明确不是天下唯一一头。王林经涂司记忆看到三十六头的一例，眼前初见为十八头；砍去一头后写十七头，随后又长出王林面貌的头。分别保留记忆、初见与后续时点，不凭同名或头数断定同一个体、固定成长阶段，亦不把传说等同已证实的普遍物种规律。",
+      "specific_use": "处理来源限定、数量词和时间，避免十八/十七被自动对齐或改字。",
+      "scope_and_disclosure_limits": "1114王林想起传说与当前攻击有关，不等于验证整套起源；不扩全物种、吞噬或能力史。",
+      "measured_benefit": "未实测TP4，未形成译效或净效率结论。",
+      "status": "中文实验候选；非正式approved"
+    }
+  ],
+  "new_items": [
+    {
+      "id": "B035-N01",
+      "subject": "古神之地现场石分身与本尊受益者",
+      "anchors": [
+        "SU-001114-P0034",
+        "SU-001114-P0035",
+        "SU-001114-P0043",
+        "SU-001114-P0044",
+        "SU-001118-P0030",
+        "SU-001118-P0034",
+        "SU-001119-P0055",
+        "SU-001119-P0056",
+        "SU-001120-P0009",
+        "SU-001120-P0020",
+        "SU-001120-P0023",
+        "SU-001120-P0031"
+      ],
+      "disposition": "新增整项，待不同真实任务核实",
+      "reasoning": "从先行O07出发，候选后1114补见第一次石分身之死与重新凝身，1118石身抵岁月；1119取心血受益本尊，1120老人明确分身。这个短跨章链会改变同名主语对应的身体与死亡/恢复的当地理解。本人补读不是新增项的盲读或异人复核。",
+      "mergeable_chinese_text": "古神之地现场王林为石分身：1114第一次分身被吞后，月星上的王林仍在并另凝石分身；1118明说现场岩石身，王林所说若本体前来会死是反事实判断。1119取古神心血是为本尊度第一损；1120燃烧又获恢复的是现场岩石身体，老人称分身，古神本尊另在王林理解中为五星。不能把一次分身死亡、另凝分身、现场获救和本尊受益写成同一肉身连续经历。",
+      "specific_use": "保留王林同名主语的身体指向、死亡范围和取血受益对象；只覆盖本批相关使用处。",
+      "scope_and_disclosure_limits": "本体、本尊、分身按原字保留，不裁定全书所有本体/本尊共指，不把月星王林擅定为古神本尊，不扩制造/分魂/身份史。",
+      "measured_benefit": "未实测TP4，未形成译效或净效率结论。",
+      "status": "pending_distinct_task_check",
+      "reviewed_by_distinct_task": false
+    }
+  ],
+  "own_observation_dispositions": [
+    {
+      "id": "O01",
+      "disposition": "当地阅读提示，不另新增研究项",
+      "reasoning": "幼王称法、香的控制与十九/十多均在1089同源显明，按原字及粗细精度读取即可；不需蚊兽全史。"
+    },
+    {
+      "id": "O02",
+      "disposition": "当地阅读提示，不另新增研究项",
+      "reasoning": "分开光罩/外青光阵与内部碎石阵；万无一失、御敌数日是人物所估。当地已给层次。"
+    },
+    {
+      "id": "O03",
+      "disposition": "当地条件提示，不另新增研究项",
+      "reasoning": "保留九玄变临时自封和引天劫的触发时点，不建境界变更总表。"
+    },
+    {
+      "id": "O04",
+      "disposition": "当地术名与计数边界，不另新增研究项",
+      "reasoning": "1103八星先碎三、1104余五全崩；九星古魔神通为喊出的神通称法，不能补九个现存星点。四欲一指/九欲指按本次与族术说明分层，不改四/九原字。"
+    },
+    {
+      "id": "O05",
+      "disposition": "当地授力与极限提示，不另新增研究项",
+      "reasoning": "青霖传道之力短暂；一滴是唤雨术极限而非此刻王林全部神通极限。只解释本战，不补力量谱。"
+    },
+    {
+      "id": "O06",
+      "disposition": "当地近称提示，不另新增研究项",
+      "reasoning": "古魔道纹/魔道纹/魔魂道纹同段取近称，攻击元神，若九星或许影响是王林条件发言；不扩三术或排名。"
+    },
+    {
+      "id": "O07",
+      "disposition": "转B035-N01，待异人核实",
+      "reasoning": "其跨章身体与受益者区分有具体中文使用处；阶段二补读明确两次石分身，不称其为盲读。"
+    },
+    {
+      "id": "O08",
+      "disposition": "保留本章身体与声源边界，不另新增研究项",
+      "reasoning": "1120拓森红发神魂显形、王族古神之魂称法和末段涂司巨肉身视角分开；不把拓森关于不修规则的发言当普遍客观规则。角色完整同一关系不是本项任务。"
+    },
+    {
+      "id": "O09",
+      "disposition": "当地声源提示并保留原字疑点，不另新增研究项",
+      "reasoning": "1103青霖从王林体内发声与王林脑内清水记忆声分开；P0026实际青霜字形保持。另1102P0056实际青霖字形保持；均不直接补改或立全书追索。"
+    }
+  ],
+  "reading": {
+    "counts": {
+      "phase1_reader_calls": 5,
+      "phase1_paragraph_occurrences": 274,
+      "phase1_character_occurrences": 16119,
+      "phase2_reader_calls": 18,
+      "phase2_window_calls": 16,
+      "phase2_query_calls": 2,
+      "phase2_paragraph_occurrences": 901,
+      "phase2_character_occurrences": 51908,
+      "all_reader_calls": 23,
+      "all_complete_window_calls": 21,
+      "all_query_calls": 2,
+      "all_paragraph_occurrences": 1175,
+      "all_character_occurrences": 68027,
+      "unique_displayed_paragraphs": 1170,
+      "unique_displayed_characters": 67721,
+      "full_window_repeat_calls": 0,
+      "reader_recovery_calls": 0,
+      "reader_source_truncation": false,
+      "nonwindow_query_repeat_note": "两次查询含重复命中，部分命中后再被1018整源显示；以实际段次计，总段次与唯一段数分别列出。",
+      "extra_24": "固定三源以外20次，参考非硬限；不追附属口径。",
+      "paid_model_tokens": "未提供本批独立计费数，不用根任务或累计量冒充。"
+    },
+    "actual_records": [
+      {
+        "kind": "window",
+        "subject": 1089,
+        "call_line": 732,
+        "output_line": 735,
+        "call_utc": "2026-10-03T01:04:03.636Z",
+        "chunk_id": "938c0f",
+        "paragraphs": 52,
+        "characters": 3136,
+        "first": "SU-001089-P0001",
+        "last": "SU-001089-P0052",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1104,
+        "call_line": 737,
+        "output_line": 740,
+        "call_utc": "2026-10-03T01:04:08.960Z",
+        "chunk_id": "12ef58",
+        "paragraphs": 49,
+        "characters": 3149,
+        "first": "SU-001104-P0001",
+        "last": "SU-001104-P0049",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1120,
+        "call_line": 742,
+        "output_line": 745,
+        "call_utc": "2026-10-03T01:04:14.337Z",
+        "chunk_id": "f75c07",
+        "paragraphs": 60,
+        "characters": 3448,
+        "first": "SU-001120-P0001",
+        "last": "SU-001120-P0060",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1103,
+        "call_line": 753,
+        "output_line": 757,
+        "call_utc": "2026-10-03T01:05:22.934Z",
+        "chunk_id": "511c4c",
+        "paragraphs": 57,
+        "characters": 3259,
+        "first": "SU-001103-P0001",
+        "last": "SU-001103-P0057",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1119,
+        "call_line": 753,
+        "output_line": 757,
+        "call_utc": "2026-10-03T01:05:22.934Z",
+        "chunk_id": "c89bd1",
+        "paragraphs": 56,
+        "characters": 3127,
+        "first": "SU-001119-P0001",
+        "last": "SU-001119-P0056",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1098,
+        "call_line": 806,
+        "output_line": 810,
+        "call_utc": "2026-10-03T01:13:44.756Z",
+        "chunk_id": "183d83",
+        "paragraphs": 61,
+        "characters": 3166,
+        "first": "SU-001098-P0001",
+        "last": "SU-001098-P0061",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1099,
+        "call_line": 806,
+        "output_line": 810,
+        "call_utc": "2026-10-03T01:13:44.756Z",
+        "chunk_id": "14eaf2",
+        "paragraphs": 49,
+        "characters": 3116,
+        "first": "SU-001099-P0001",
+        "last": "SU-001099-P0049",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1100,
+        "call_line": 814,
+        "output_line": 818,
+        "call_utc": "2026-10-03T01:13:59.730Z",
+        "chunk_id": "de203a",
+        "paragraphs": 46,
+        "characters": 3168,
+        "first": "SU-001100-P0001",
+        "last": "SU-001100-P0046",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1118,
+        "call_line": 814,
+        "output_line": 818,
+        "call_utc": "2026-10-03T01:13:59.730Z",
+        "chunk_id": "eb7ec0",
+        "paragraphs": 52,
+        "characters": 3054,
+        "first": "SU-001118-P0001",
+        "last": "SU-001118-P0052",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1095,
+        "call_line": 822,
+        "output_line": 826,
+        "call_utc": "2026-10-03T01:14:12.329Z",
+        "chunk_id": "3f875b",
+        "paragraphs": 57,
+        "characters": 3289,
+        "first": "SU-001095-P0001",
+        "last": "SU-001095-P0057",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1096,
+        "call_line": 822,
+        "output_line": 826,
+        "call_utc": "2026-10-03T01:14:12.329Z",
+        "chunk_id": "2d8bdf",
+        "paragraphs": 63,
+        "characters": 3509,
+        "first": "SU-001096-P0001",
+        "last": "SU-001096-P0063",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1049,
+        "call_line": 830,
+        "output_line": 834,
+        "call_utc": "2026-10-03T01:14:26.487Z",
+        "chunk_id": "4f06da",
+        "paragraphs": 53,
+        "characters": 3308,
+        "first": "SU-001049-P0001",
+        "last": "SU-001049-P0053",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1102,
+        "call_line": 830,
+        "output_line": 834,
+        "call_utc": "2026-10-03T01:14:26.487Z",
+        "chunk_id": "70bf67",
+        "paragraphs": 65,
+        "characters": 3262,
+        "first": "SU-001102-P0001",
+        "last": "SU-001102-P0065",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 306,
+        "call_line": 838,
+        "output_line": 842,
+        "call_utc": "2026-10-03T01:14:44.642Z",
+        "chunk_id": "45a80c",
+        "paragraphs": 73,
+        "characters": 3158,
+        "first": "SU-000306-P0001",
+        "last": "SU-000306-P0073",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 624,
+        "call_line": 838,
+        "output_line": 842,
+        "call_utc": "2026-10-03T01:14:44.642Z",
+        "chunk_id": "83bc7b",
+        "paragraphs": 65,
+        "characters": 3181,
+        "first": "SU-000624-P0001",
+        "last": "SU-000624-P0065",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1038,
+        "call_line": 848,
+        "output_line": 852,
+        "call_utc": "2026-10-03T01:15:00.497Z",
+        "chunk_id": "d999be",
+        "paragraphs": 53,
+        "characters": 3204,
+        "first": "SU-001038-P0001",
+        "last": "SU-001038-P0053",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1112,
+        "call_line": 848,
+        "output_line": 852,
+        "call_utc": "2026-10-03T01:15:00.497Z",
+        "chunk_id": "3b6e81",
+        "paragraphs": 55,
+        "characters": 3142,
+        "first": "SU-001112-P0001",
+        "last": "SU-001112-P0055",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1114,
+        "call_line": 856,
+        "output_line": 860,
+        "call_utc": "2026-10-03T01:15:13.899Z",
+        "chunk_id": "19fb99",
+        "paragraphs": 47,
+        "characters": 3134,
+        "first": "SU-001114-P0001",
+        "last": "SU-001114-P0047",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "query",
+        "subject": "等你们前来",
+        "call_line": 856,
+        "output_line": 860,
+        "call_utc": "2026-10-03T01:15:13.899Z",
+        "chunk_id": "404824",
+        "paragraphs": 2,
+        "characters": 108,
+        "first": "SU-001098-P0028",
+        "last": "SU-001118-P0039",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1048,
+        "call_line": 870,
+        "output_line": 874,
+        "call_utc": "2026-10-03T01:16:33.481Z",
+        "chunk_id": "2c5366",
+        "paragraphs": 47,
+        "characters": 3149,
+        "first": "SU-001048-P0001",
+        "last": "SU-001048-P0047",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1050,
+        "call_line": 870,
+        "output_line": 874,
+        "call_utc": "2026-10-03T01:16:33.481Z",
+        "chunk_id": "d3c175",
+        "paragraphs": 52,
+        "characters": 3211,
+        "first": "SU-001050-P0001",
+        "last": "SU-001050-P0052",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "query",
+        "subject": "黄色结晶",
+        "call_line": 878,
+        "output_line": 881,
+        "call_utc": "2026-10-03T01:16:48.630Z",
+        "chunk_id": "3fbc66",
+        "paragraphs": 9,
+        "characters": 643,
+        "first": "SU-001006-P0038",
+        "last": "SU-001048-P0027",
+        "full_display_and_registry_match": true
+      },
+      {
+        "kind": "window",
+        "subject": 1018,
+        "call_line": 885,
+        "output_line": 888,
+        "call_utc": "2026-10-03T01:16:57.169Z",
+        "chunk_id": "a22b23",
+        "paragraphs": 52,
+        "characters": 3106,
+        "first": "SU-001018-P0001",
+        "last": "SU-001018-P0052",
+        "full_display_and_registry_match": true
+      }
+    ],
+    "phase2_reads_are_not_blind": true,
+    "full_windows_including_unselected": true
+  },
+  "self_check": {
+    "type": "本任务公开输出机械自检，不是异人文学审查",
+    "identity_public_model_effort": {
+      "line": 762,
+      "utc": "2026-10-03T01:08:54.049Z",
+      "turn_id": "private-call-62727803e7b7d853b1",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    "fixed_order": [
+      1089,
+      1104,
+      1120
+    ],
+    "blind_freeze_utc": "2026-10-03T01:11:58.231459Z",
+    "earliest_phase2_hash_gate_utc": "2026-10-03T01:12:22.675Z",
+    "audit_call_utc": "2026-10-03T01:12:35.149Z",
+    "candidate_full_redisplay_utc": "2026-10-03T01:13:20.093Z",
+    "blind_before_all_phase2_access": true,
+    "all_23_reader_outputs_match_registry": true,
+    "all_candidate_and_new_item_anchors_personally_displayed": true,
+    "all_5_original_candidates_disposed": true,
+    "all_9_own_observations_disposed": true,
+    "quoted_raw_glyph_substrings_verified": [
+      [
+        "SU-001099-P0008",
+        "许是幻觉，无妨。"
+      ],
+      [
+        "SU-001099-P0025",
+        "只需把这山峰抬至七丈"
+      ],
+      [
+        "SU-001100-P0029",
+        "唯有特殊之人才可以听到"
+      ],
+      [
+        "SU-001098-P0028",
+        "“吾等你们前来！！”"
+      ],
+      [
+        "SU-001118-P0039",
+        "“吾，等你们前来！”"
+      ],
+      [
+        "SU-001102-P0027",
+        "青霖，你让我们来救你"
+      ],
+      [
+        "SU-001102-P0054",
+        "你唤谁婷儿！"
+      ],
+      [
+        "SU-000306-P0025",
+        "我不叫婷儿！"
+      ],
+      [
+        "SU-001098-P0040",
+        "传说未必可信"
+      ],
+      [
+        "SU-001114-P0035",
+        "分身"
+      ],
+      [
+        "SU-001114-P0044",
+        "四周碎石"
+      ],
+      [
+        "SU-001120-P0023",
+        "分身"
+      ],
+      [
+        "SU-001103-P0026",
+        "青霜的声音"
+      ],
+      [
+        "SU-001102-P0056",
+        "青霖皱起眉头"
+      ]
+    ],
+    "locked_and_input_hashes_unchanged": true,
+    "source_rows_read_in_memory_not_claimed_as_personal_literary_read": true,
+    "initial_producer_all32_not_claimed_as_reviewer_personal_read": true,
+    "public_event_proof": [
+      {
+        "call_line": 775,
+        "output_line": 778,
+        "call_utc": "2026-10-03T01:11:57.754Z",
+        "event": "冻结写入"
+      },
+      {
+        "call_line": 780,
+        "output_line": 783,
+        "call_utc": "2026-10-03T01:12:22.675Z",
+        "event": "串行hash门"
+      },
+      {
+        "call_line": 785,
+        "output_line": 788,
+        "call_utc": "2026-10-03T01:12:35.149Z",
+        "event": "现成audit唯一一次运行"
+      },
+      {
+        "call_line": 790,
+        "output_line": 793,
+        "call_utc": "2026-10-03T01:12:52.099Z",
+        "event": "候选打开或完整重显"
+      },
+      {
+        "call_line": 797,
+        "output_line": 800,
+        "call_utc": "2026-10-03T01:13:20.093Z",
+        "event": "候选打开或完整重显"
+      }
+    ],
+    "non_substantive_display_note": "首次合并打印audit与产稿过长，附属输出局部截断；随后完整重显production.md全部五候选。原文reader的23次显示均未截断；必要接收摘要已完整显示，不重跑audit、不追附属日志。"
+  },
+  "true_unresolved": [
+    "B035-N01为本任务新增整项，尚无不同真实任务核实。",
+    "早一处沙哑呼告未当场直接点名；锁山具体传声机制未说明。这些是使用边界，不立全书追索。",
+    "雨晶/开启结晶与元神结晶/阵中晶石分别依相邻语境对应；早期黄色结晶接续是有据推定，不声称所有裸称或全物史已经裁定。",
+    "吉穷传说与个体/成长阶段仍仅保留原文限定，不作为完成阻塞。",
+    "1102P0056青霖、1103P0026青霜的声源近名异字保持，未补改底本。"
+  ],
+  "benefit_status": "只陈述用途假设；没有TP4实测或正式批准。",
+  "safe_stop": "B035交付后停止，不自行续批；新N由根任务另派。"
+}

@@ -2,53 +2,51 @@
 
 ## 当前执行入口
 
-更新：2026-10-25。按最新额度指示安全暂停，覆盖局部修订与 M5；须明确恢复后才继续，不自动接下一件。授权范围仍只到局部修订与 M5。M1—M4、TP1—TP5 的有效成果直接继承；效率实验仍暂停，不是施工前置。完整权限与文学规则见 [AGENTS](../../AGENTS.md)。
-
-停稳状态：运行辅助 0；运行中的项目命令／安装事务 0。已完成的 M2 与既有 QA 不重放；本次未启动下一轮安装或完整检查。未完位置如下，部分审理笔记不冒正式接受。
+更新：2026-10-27（证据及读取元数据已归位；不改变2026-10-25安全暂停）。运行辅助 0、项目命令／安装事务 0；须明确恢复后才继续，不自动接下一件。继承有效 M1—M4、TP1—TP5，只完成既有局部修订与 M5；M6—M7未授权，效率研究仍暂停且不是前置。权限及文学规则见 [AGENTS](../../AGENTS.md)。
 
 ### 当前待办
 
-1. **next-locals 中文已正式安装，不重放。** [标准事务结果](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-next-locals-m2-standard-install-20261025-attempt2.json)已完成，session97307 exit0，13:39:21—13:58:09 UTC；valid／formal_acceptance／snapshot_complete均真，0错误、2897警告按实保留，24正式后态核同。报告SHA4251C62C…F4807。3399项／3826输入，真实7731—7733已正式入册，不另append。[唯一组合](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m2-final-bound-20261025/final-combination/handoff.md)及全部原文学责任保持。
-   - 三处消费者兼容已经[不同技术身份窄核](../../build/native-construction/m4-final-technical-verification-20261018/cultural-transfer-correction/m5-next-locals-m2-consumer-review-20261025/REPORT.md)后接入，代码raw3480D9B9…C37E4；未改锁稿或补造证据号。原失败、作者澄清和技术证据保留，不重启已结束的session或重验未变全池。
-2. **恢复后优先接续必要英语落地和 M4 后继。** 两原作者准确确认已齐、无必须修正；P1的[两包完整当前组合P](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-next-locals-m3-canonical-20261025/complete-p/handoff.md)已冻，103输入／16输出、两canonical输入及真实P7741／7744核同。八新P为85524F25…0EEEB；0080受限后继P为D72F27F6…3F692，279完整记录、199旧主名／九键／exact projection保持。根原样归档8件必要证据，未改active表或登记收据。C3[八新包不同C](../../build/native-construction/m4-bilingual-counter-20261018/m5-next-locals-m3-package-counter-20261025/new-eight/counter-review.md)及[0080不同C](../../build/native-construction/m4-bilingual-counter-20261018/m5-next-locals-m3-package-counter-20261025/0080/counter-review.md)均已冻、无必修；前者32输入／4输出及准确P边／8项subjects核同，后者根已读可读结论／读域并核24／4，JSON逐项接口尚待接续。NAME996的proposed仅为历史中文表示，现行approved／pinyin／Zhou Zihong不回退。两包真正A与15bindings／registry未齐，尚未启动新M3安装或完整检查；未变文学不重裁，八项与199不双挂，原作者、后14真链及寂灭原中文责任保留。
-   - A已保存[八新包审理停点](../../build/native-construction/m4-final-adjudicator-20261018/m5-next-locals-m3-package-20261025/new-eight/paused-reading.md)，SHA3A55A9CA…A449C。本人报告八项实质审理已完成、无已发现必修；正式A JSON／可读裁定／读域及双锁尚未生成，未发行accepted A。恢复由同一A按已存实质判断成形冻结，不重读原139用途或外访；0080 A尚未启动。根仅核存停点身份，不补签或代裁。
-3. **M5 与安装并行，回收局部阻塞。**
-   - SU217 已接回完整 57 段 draft：[作者说明](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su217-resumed-draft-20261025/production-notes.md)。P2 精确继承其英语最终 A；33 输入／3 输出及 57 有序源锚已核，单段接受不冒整章接受，不扩到 SU220。
-   - SU70P32／SU219P94／SU221P79的[三个亲称完整英语载体最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-li-xun-addresses-english-20261025/adjudication.md)已接受，SU70完整48段已入账。219[新当地hold](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-li-xun-resumed-drafts-20261025/production-notes-SU219.md)和221[新当地hold](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-li-xun-resumed-drafts-20261025/production-notes-SU221.md)已核收，分别24输入／2输出／109源锚、18／2／131；仍0draft。[三接口中文最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su219-221-local-chinese-20261025/adjudication.md)已接受；P2的[五完整英语载体P](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su219-221-local-english-20261025/producer-en.md)已冻，36输入／4输出及5准确源载体核同。[P1不同英语C](../../build/native-construction/m3-final-combination-astra-20261013/cultural-transfer-correction/m5-su219-221-local-english-counter-20261025/counter-review.md)已冻、无必修；根暂停收口仅核3输出，尚待完整核收其32输入／读域并交不同A，不预称已裁。元奎／元兲、搜身／搜神关系未定，不先改源或强分实体；Purple Cloud等正面许可不连坐。
-   - SU220P81紫府[完整英语最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su220-purple-palace-english-20261025/adjudication.md)已接受，根核收19输入／3输出；准确载荷已由P2取回，不再阻塞。恢复后的[当地hold](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su220-resumed-draft-20261025/production-notes.md)28输入／2输出、152有序源锚已核，仍0draft。六称形[中文最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su220-six-addresses-chinese-20261025/adjudication.md)及[七完整英语载体最终A](../../build/native-construction/m4-final-adjudicator-20261018/m5-su220-six-addresses-english-20261025/adjudication.md)均已接受；根已完整核收英语A／读域及24／3，P29／4、C27／3沿已核原链。P2恢复派单随预算暂停收回，本轮0新增译段；[准确停点](../../build/native-construction/m3-final-four-repairs-c-20261018/m5-su220-complete-draft-20261025/paused-work.md)已存。恢复先消费七新载荷的完整有效链，再与P81接回152段整章，不重扫有效旧读。全部中文条件／未知保留，不预签整章；藤玄／藤幽等正面许可不连坐。
-   - 219—221 已读 392 段，不能计作已交稿。其他已读待接单元沿各自已存 production-notes 和上述局部包恢复；不因本入口删去历史叙述而遗失旧 hold，也不重新扫描全文。完整稿以[现行台账](../../data/alignment/status.tsv)及真实单元校验为准。
+1. **next-locals 英语落地与必要 M4 后继优先。** [两包完整当前P](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/handoff/handoff.md)及[八新C](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/counter-review/counter-review.md)、[0080 C](../../data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.next-locals-20261025/counter-review/counter-review.md)已冻、无已发现必修；0080 C的JSON逐项接口待根接收。两包真正A、15 bindings／registry及正式安装尚未齐。
+   - [八新A停点](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/adjudication/paused-reading.md)仅为已存实质审理，尚无正式A JSON／可读裁定／读域及双锁。原A恢复可按本人停点成形冻结；若换真实任务，不能冒用旧身份或继承“本人已读”。0080 A尚未启动。
+   - 未变文学不重裁；八项与199旧主名不双挂，九键／exact projection、原作者和后14真链及寂灭中文责任沿P的准确交接继承。NAME996旧proposed表示不回退现行approved／pinyin／Zhou Zihong。完成A及唯一组合后才安装、PROJECT与必要M4后继，不以派单冒完成。
 
-### 有效版本与完成证据
+2. **SU219／221：补足五个英语载体的独立A，再恢复正文。** [中文A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su219-221/chinese/adjudication/adjudication.md)已接受；[英语P](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su219-221/english/producer/producer-en.md)和[不同英语C](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su219-221/english/counter-review/counter-review.md)已冻。根仅核C的3输出，待接收其32输入／读域并交不同A；不重做有效P／C。恢复分别沿[SU219当地hold](../../data/editorial/m5/local-20261025/su070-219-221/production-notes-SU219.md)、[SU221当地hold](../../data/editorial/m5/local-20261025/su070-219-221/production-notes-SU221.md)，109／131段已读、仍0draft。元奎／元兲、搜身／搜神关系未定，不先改源或强分实体；Purple Cloud等正面许可不连坐。
 
-- **new16 已正式闭合，不重做：** M3 19 包／3371 采用及 PROJECT、M4 后继均实际成功。[M3 安装](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-standard-install-20261025-attempt3.json)、[PROJECT](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m3-project-standard-closeout-20261025.json)、[M4](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-new16-m4-standard-closeout-20261025.json)保留完整返回及前后身份。
-- **最近已核正文：99 draft／4371 段**；[已存校验](../../build/native-construction/root-cultural-transfer-correction-20261018/m5-su070-validation-20261025.json)零错误／警告、全部完整覆盖。SU70、SU206、SU215、SU217已恢复入账；稿件仍非approved。新稿交付后替换此摘要，不累加历史流水。
-- 当前生成 critical 身份：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。
-- 当前M2 captured snapshot `3AD84CABB444662D56D9FD4D6172D5955666739DFB6DF954CAB6429BF5FA6CB9`；CN projection `84F06D09736BB8462EF19CF85316CACCAD33940AE61035A4A87A2E05FFA51B08`。
-- 当前registry `84E70AE52EC9FF3128EA8E11C446D8B11E2D6C5ACA959681FC14A0BA754A078A`（3683行，已正式）；gate `5EC54F5570AB827812F67CC45A15BA2C7F65329B0B04E9E47F6DDC678A88258A`。
-- M3 snapshot `BD51FC5E5510779D32F7A1A63CBD0F9A82DB306324CB6980F0507F3036E9BABC`、pilot `7CC3E381D1C95AD4D1F5DE5629D4F94AA240BD3BF50017F39B22E0589FB85DF6`、style `F5EB5C8597F47D9EC351F39D7D8FD64C16A74875CCBA86A929D861AE205D5AA8`现按新M2依赖标stale，待必要后继；旧三份准稿已按原hash归档，未变文学判断不撤销或重审。
+3. **SU220：先接已接受七新载荷，再恢复152段整章。** [准确停点](../../data/editorial/m5/local-20261025/su220/complete-draft/paused-work.md)保存，仍0draft；[当地hold](../../data/editorial/m5/local-20261025/su220/resumed/production-notes.md)保留既有读取。六称形[中文A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su220-six-addresses/chinese/adjudication/adjudication.md)、[七完整英语载体A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su220-six-addresses/english/adjudication/adjudication.md)及[P81紫府英语A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su220-purple-palace/english/adjudication/adjudication.md)均已核收接受。作者尚须消费七新载荷完整有效链，再与P81接回整章；不重扫有效旧读，不预签整章。中文条件／未知保留；藤玄／藤幽等正面许可不连坐。
+
+恢复后，其他未受实质变化影响的M5单元可按各自已存production-notes并行接续；不因本页精简而丢弃旧hold或重新扫描全书。219—221的392已读段不计交稿，实际完整稿以[台账](../../data/alignment/status.tsv)和单元校验为准。
+
+### 已完成与有效版本：只读继承，不再派工
+
+- **next-locals M2已正式安装**：[真实结果](../../data/editorial/history/m5-local-successors-20261025/m5-next-locals-m2-standard-install-20261025-attempt2.json)，3399项／3826输入、0错误／2897警告；7731—7733已入册。已完成的兼容窄修及该事务不重放，收据不重复append。
+- **new16已正式闭合**：M3 19包／3371采用及[安装](../../data/editorial/history/m5-local-successors-20261025/m5-new16-m3-standard-install-20261025-attempt3.json)、[PROJECT](../../data/editorial/history/m5-local-successors-20261025/m5-new16-m3-project-standard-closeout-20261025.json)、[M4](../../data/editorial/history/m5-local-successors-20261025/m5-new16-m4-standard-closeout-20261025.json)均成功，不重做。
+- **M5最近已核：99完整draft／4371段，0错误／警告**：[已存结果](../../data/editorial/history/m5-local-successors-20261025/m5-su070-validation-20261025.json)。SU70／206／215／217已入账，仍非approved；[SU217作者记录](../../data/editorial/m5/local-20261025/su217/production-notes.md)及[亲称英语A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/li-xun-addresses/english/adjudication/adjudication.md)按需要取。
+- 当前生成中文hash：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。M2 [snapshot](../../data/editorial/m2-chinese-nomenclature-snapshot.json)、[registry](../../data/governance/task-receipts.tsv)、[gate](../../data/editorial/gate.json)沿上述正式后态；准确hash／前后身份取原结果及锁单，不另抄一份易漂移总表。
+- M3 snapshot、pilot、style按新M2依赖为stale，待必要后继；旧准稿已归档，未变文学判断不撤销或重审。云端交接暂不推进；本机目录减负不恢复施工。
 
 ### 角色与输入
 
-主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` 唯一派工、正式写入及操作 Git index；只核范围、版本和跨包接口。最多 16 名辅助；当前运行时同时 4 槽含主任务。按实际就绪交接，不以此表宣称角色一定运行中。
+主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` 唯一派工、正式写入及操作Git index；只核范围、版本与跨包接口。最多16名辅助；最后本地运行时同时4槽含主任务，不据此宣称当前运行。辅助不再生辅助、不互投prompt；唯一提交不要求独立准备工作全串行。
 
-| 既有角色 | 模型／effort | 当前职责 |
+| 既有角色 | 模型／effort | 职责 |
 | --- | --- | --- |
-| `/root/m3_final_combination_astra` | Astra／xhigh／ordinary | 唯一组合与 ID 出口；next-locals 表示及真实 M2 后态后的 M3 接续 |
-| `/root/m3_final_four_repairs_c_20261018` | Astra／xhigh／ordinary | M5 正文恢复、已派局部生产／不同作者反审 |
-| `/root/m4_bilingual_counter_astra` | Astra／xhigh／ordinary | 局部英语与不同作者反审，按主任务当前准确派单 |
-| `/root/m3_final_places_wanglin_a_20261018` | Astra／xhigh／ordinary | 独立最终裁定；已裁未变直接继承 |
-| `/root/m3_install_compatibility_independent_sol` | 6.1 Sol／xhigh | 三处实际安装消费者窄修 |
-| `/root/m3_final_delivery_verification_sol` | 6.1 Sol／xhigh | 不同身份的技术窄核，不代文学审裁 |
+| `/root/m3_final_combination_astra` | Astra／xhigh／ordinary | 唯一组合、ID出口与M3接续 |
+| `/root/m3_final_four_repairs_c_20261018` | Astra／xhigh／ordinary | M5恢复、局部制作／不同作者反审 |
+| `/root/m4_bilingual_counter_astra` | Astra／xhigh／ordinary | 局部英语制作／不同作者反审 |
+| `/root/m3_final_places_wanglin_a_20261018` | Astra／xhigh／ordinary | 独立最终裁定 |
+| `/root/m3_install_compatibility_independent_sol` | 6.1 Sol／xhigh | 实际安装消费者窄修 |
+| `/root/m3_final_delivery_verification_sol` | 6.1 Sol／xhigh | 不同身份技术窄核，不代文学审裁 |
 
-每人只接本职准确版本、当前变更与必要证据；历史按具体依赖读取，不把本入口或旧流水全量塞给辅助。真正文学接受仍是三方不同身份 P→C→A；机械整理不产生文学作者身份。
+每人只取本职准确稿、必要原文／条件／用途和未决，不默认收整份入口、全池报告或历史流水。P→C→A仍为三个真实不同身份；机械准备不赋予文学作者身份，主任务不裁自己生产或反审的结论。
 
-### 机械接收与接续
+存储接续：新P／C／A可在 `build` 起草，但原件及必要输入／附件在首次冻结、交审前直接使用[领域位置](../../README.md#文本与证据)，复用已有原件，不复制整棵任务树。既有冻稿保持原字节和旧锁，未闭合唯一稿件必须保留。全局旧址兜底及旧兼容表已清退；当前角色显式选择领域目录／原已锁定附件声明，必要历史版本只用明确Git版本，不恢复旧build树、不新建兼容表。迁移须完整携带这些原件及可达Git历史，见[克隆与运行](../../README.md#克隆与运行)。施工仍暂停。
 
-使用现有 `scripts/pipeline_governance.py` 的轻量只读函数，不另搭逐件检查脚本：
+复核已锁定 SU221／Li-Xun 的旧 NAME 输入时，使用 [5B8ADC…准确历史原件](../../data/nomenclature/discovery/attempts/m2-source-version-history/locked-inputs/name-analysis-5B8ADC8149FA.tsv)，不把根目录的现行 NAME 表当作该旧版本；这不回滚当前正式表，也不改变既有稿件的接受状态。历史规则阅读记录同理按保存的领域原件取证，不要求重建当时整棵根工作区。
 
-- `handoff_file_refs(document, kind="inputs"|"outputs")` 明确集合；`verify_handoff_files(..., workspace_root=...)` 核所选当前引用的 hash／既有 bytes。输入兼容 files/inputs，输出兼容 files/outputs/output_files；缺失、空集合、冲突别名或重复引用拒绝，不能空循环算通过。历史已裁输入沿既有 pinned 读取，不要求与今日可变文件相同。
-- `declared_metadata_differences(summary, full, required_fields=...)` 核摘要实际声明字段及既有必要身份，不把小摘要与完整包装整体相等比较；不用于取代文学载荷比较。
-- `stored_translation_summary(raw_report)` 只读已保存的准确顶层结果，字段是 files，不是 units；记录器包装由调用者显式选择。Python JSON 日期保字符串；PowerShell 使用 `ConvertFrom-Json -DateKind String`。
-- 结果保存成功但摘要读取失败时，仅重读该结果；不为计数重跑 validator／语料构建。已核未变成果直接继承；只核实际变化和必要依赖。新的实际事务仍保留必要独立核验、真实返回及前后身份，不以轻量摘要替代正式验收。
+接收／存储：`--evidence-bindings` 已移除。安装只查新增直接正式地址，不递归重演冻结稿的全部历史路径；必要依赖由实际锁稿读取器检查，原子写入、核验及回滚不变。`--candidate-bindings` 仍供本次完整候选表免复制读取。当前已接受M2直接核领域原件、源与真实P／C／A后继承；后M2的M3安装前态使用 `--m2-predecessor-commit ce592febedd70fd88947b8b4da36a708eea02119`，24份原锁逐件相合。它只读本地Git，不checkout、不复制前态；不把工作流说明改版变成重验M0前置。两包缺A／完整候选仍是实际待办，[存储收尾记录](../../data/governance/incidents/build-storage-closeout-20261027.json)不是恢复施工指令。
 
-完成项只更新当前状态并指向原记录，不再把每次读取、计数、失败再贴进入口。精简前完整入口已保存在本地 Git `e1c660a` 的同一路径；原锁稿、真实读域、裁定与运行记录均未改。该历史仅用于具体遗留依赖，不是默认阅读前置。入口不改变任何文学接受状态。
+### 轻量接收
+
+复用 `scripts/pipeline_governance.py`：`verify_handoff_files(原输出锁, kind="outputs", workspace_root=根目录, domain_directory=当前角色领域目录)`；两包共同P另传 `archive_mapping="archive-mapping.json"`，只能消费原输出锁已签定的声明，不造新表。原输入锁、P→C→A边和必要当次输入另按其原锁核验；输出通过不冒充全部历史输入重放。当前已实读23包96完整输出、两P的52附件及3件当前中文源；缺A仍pending。缺件、空集合、冲突、重复引用不能当通过。摘要字段读取、实际安装返回与文学接受仍分开。
+
+结果已保存而摘要读取失败，只修读取；不为计数重跑validator／语料构建。真正新事务仍保留独立核验和实际返回，只核变化及必要依赖，不用旧摘要授予新接受。完整旧入口保存在本地Git `a40708796ff0dc88dad66f5a201a7a1ff3e7201c` 同一路径；只在具体取证时读，不作为默认前置。

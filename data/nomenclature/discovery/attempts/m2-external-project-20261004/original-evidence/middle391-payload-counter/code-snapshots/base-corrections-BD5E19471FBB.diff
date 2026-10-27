@@ -1,0 +1,63 @@
+--- build/cli-construction/resume-m2-middle391-payload-20261004-e/job-01/build_payload.py
++++ in-memory corrected base
+@@ -658,7 +658,7 @@
+     rows = input_ids_from_maps(middle_map, five_map)
+     middle_sources, five_sources = source_contexts(middle_map, five_map)
+     current_items = read_tsv(f"{CANDIDATE_DIR}/items.tsv")
+-    owner_by_id = {row["item_id"]: row for row in current_items if row["research_status"] != "deprecated"}
++    owner_by_id = {row["item_id"]: row for row in current_items}
+     formal_items = {row["item_id"] for row in read_tsv(f"{CANDIDATE_DIR}/items.tsv")}
+     if len(current_items) != 3338:
+         raise RuntimeError("current candidate item count drift")
+@@ -676,7 +676,7 @@
+     tp_inputs = {key: full_census[key] for key in tp_ids}
+     item_owners = {key: owner_by_id[key] for key in original_ids}
+     context_anchors = local_context_anchors(item_owners, tp_inputs)
+-    local_census = make_input_census(item_owners, tp_inputs)
++    local_census = {key: full_census[key] for key in [*(f"item:{i}" for i in sorted(item_owners)), *sorted(tp_inputs)]}
+ 
+     existing_source_rows = read_tsv("data/research/sources.tsv")
+     existing_sources = {row["source_id"]: row for row in existing_source_rows}
+@@ -739,7 +739,7 @@
+         a_text = (ROOT / a_path).read_text(encoding="utf-8")
+         a_excerpt = choose_a_excerpt(a_text, item_id, form, map_a_excerpt)
+ 
+-        positive_specs = [source_spec(key, middle_sources, five_sources) for key in selected_keys]
++        positive_specs = [spec for key in selected_keys for spec in expanded_source_specs(key, middle_sources, five_sources)]
+         if any(not spec["urls"] for spec in positive_specs):
+             raise RuntimeError(f"selected source lacks exact URL for {item_id}")
+         if any(not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", spec["accessed_at"]) for spec in positive_specs):
+@@ -804,7 +804,7 @@
+                 "mode": mode,
+                 "item_ids": targets,
+                 "required_claim_ids": claims_for_group,
+-                "rationale": f"锁定C逐项判断：{c_row}\nA局部裁定：{a_excerpt}\n采用的来源键：{', '.join(selected_keys)}。来源事实、资格日期及范围逐条沿来源映射所锁C原行；本组未将撤挂或仅作辨义参照的来源登记为正向claim。",
++                "rationale": f"锁定C逐项判断：{c_row}\nA局部裁定：{a_excerpt}\n采用的来源键：{', '.join(selected_keys)}。来源事实、资格日期及范围逐条沿来源映射所锁C原行；仅登记本项C/A明确采用的构件背景或辨义参照；撤挂来源不生成claim，所引来源不证明小说机制或整词出处。",
+                 "in_book_interpretation": c_row,
+                 "limits": f"A采用差分：{a_excerpt}\n当地词义、声源、条件及边界以C行原句为准；来源自身限制见对应claim与source notes。",
+                 "evidence": dedupe_refs(evidence),
+@@ -860,6 +860,7 @@
+     if origins and origins[-1]["claim_id"] > "ZHOR-011251":
+         raise RuntimeError("claim IDs exceed authorized range")
+ 
++    enrich_groups(groups, rows, middle_map, five_map, owner_by_id)
+     # Keep payload groups schema-clean; local validation uses the exact standard function.
+     for group in groups:
+         group.pop("_candidate_source_keys", None)
+@@ -872,7 +873,7 @@
+ 
+     screening = {
+         "schema_version": 2,
+-        "source_critical_sha256": p.sha256_file(ROOT / "build/zh-critical.txt"),
++        "source_critical_sha256": digest_file(ROOT / "build/zh-critical.txt"),
+         "input_locks": list(p.M2_EXTERNAL_INPUT_LOCKS),
+         "tp_source_migration": read_json("data/nomenclature/input-dispositions.json")["tp_source_migration"],
+         "prior_snapshot": read_json("data/nomenclature/input-dispositions.json")["prior_snapshot"],
+@@ -918,6 +919,7 @@
+                 )
+             finally:
+                 p.m2_external_input_census = original_census
++            write_json(JOB / "standard-local-report.json", report)
+             if not report["valid"] or not report["complete"] or report["disposed_inputs"] != 391:
+                 raise RuntimeError("standard local validator rejected payload: " + " | ".join(report["errors"][:20]))
+             validation = {

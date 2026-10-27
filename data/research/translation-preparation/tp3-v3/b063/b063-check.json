@@ -1,0 +1,1349 @@
+{
+  "batch_id": "B063",
+  "status": "experimental_candidates_checked_not_approved",
+  "frozen_utc": "2026-10-03T06:12:26Z",
+  "checker": {
+    "task_id": "01a0fee7-03ce-75e3-b930-0f02ff9c3e86",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "xhigh",
+    "public_context": {
+      "ordinal": 3047,
+      "timestamp": "2026-10-03T06:05:38.842Z",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "turn_id": "private-call-00c6e4a2b80bc8fe27"
+    },
+    "public_rollout": "[local-profile]/.codex/sessions/2026/10/03/rollout-2026-10-03T07-15-47-01a0fee7-03ce-75e3-b930-0f02ff9c3e86.jsonl"
+  },
+  "producer": {
+    "task_id": "01a1002d-2d35-7c32-bbe9-cf1ae0fbf615",
+    "distinct_from_checker": true,
+    "host_status": "completed",
+    "exit_code": 0,
+    "host_completed_utc": "2026-10-03T05:46:52.822558Z",
+    "production_record_completed_utc": "2026-10-03T05:46:21Z",
+    "requested_model": "gpt-6-luna",
+    "requested_effort": "max",
+    "server_model_verified": false
+  },
+  "raw_job": "build/translation-preparation/tp3-cli-b063-20261003/job-01",
+  "inputs": [
+    {
+      "role": "baseline",
+      "path": "./仙逆.txt",
+      "sha256": "0C71420FC041FAF60FF23CC4A1C10AB98A862BE243BC27D5F9CAB802F92012D3"
+    },
+    {
+      "role": "critical",
+      "path": "./build/zh-critical.txt",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "snapshot",
+      "path": "[historical staging path omitted]",
+      "sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46"
+    },
+    {
+      "role": "registry",
+      "path": "[historical staging path omitted]",
+      "sha256": "605F95BF81EF5FB531E8EA6DCC35F7A125821937FE625A132F780568A6075889"
+    },
+    {
+      "role": "criteria",
+      "path": "./docs/research/translation-preparation/criteria-v3.md",
+      "sha256": "631FF3020206B12E64B72322E4DEC09ED5858326FA5D98298C77C770D75DFD20"
+    },
+    {
+      "role": "reader_instructions",
+      "path": "./docs/research/translation-preparation/tp3-reading-instructions-v3.md",
+      "sha256": "1DD8625EFD741C3295B4687F6941E95EE7C64E216BA975974224B3A93F93C95C"
+    },
+    {
+      "role": "reader",
+      "path": "./scripts/research/translation-preparation/source_read.py",
+      "sha256": "FD3B69A07BE0A9B2921ADD89B84B8D378E6FF9248671C943111DCE3986E6CA88"
+    },
+    {
+      "role": "scope",
+      "path": "./data/research/translation-preparation/tp3-source-scope-v3.json",
+      "sha256": "F1FC1E7BC0FF9EE30997E50B36CE7B2897EED688B699964FD665F3DACE1AE037"
+    },
+    {
+      "role": "resource_entrypoints",
+      "path": "./docs/research/translation-preparation/v3-normal-resource-entrypoints.md",
+      "sha256": "BE78B1458E071E46F5EFC3FA7E6901D3FED836ED40E4AE9C616111C10B4AB8DB"
+    },
+    {
+      "role": "latest_receive_rules",
+      "path": "./docs/research/translation-preparation/execution-adjustment-20261003.md",
+      "sha256": "CB8B0852AC9ED295C438E54E7D7ADBA3FC451B8143F453CD0760647CE6FBF2FD"
+    },
+    {
+      "role": "workspace_rules",
+      "path": "./AGENTS.md",
+      "sha256": "A0572B083678F1C6AAC4CD91DFA5AE564B344F63469783BD3688D1661ADB7737"
+    },
+    {
+      "path": "./build/translation-preparation/tp3-cli-b063-20261003/job-01/production.md",
+      "sha256": "9BFF20ED63CBE66480975B1C57B003659F11B0678C310116BC26EA9752747130",
+      "role": "raw_production_md"
+    },
+    {
+      "path": "./build/translation-preparation/tp3-cli-b063-20261003/job-01/production.json",
+      "sha256": "E5512484DBFED9C71C3C84CE3B1C03F1F9A36CC5DF78F01977E0B8DD6143B3AF",
+      "role": "raw_production_json"
+    },
+    {
+      "path": "./build/translation-preparation/tp3-cli-b063-20261003/job-01/request.json",
+      "sha256": "FDE36D4C5947957FBFD3A94E6CD1147AF3C8105D9F5ED6C470C1226A16621F3B",
+      "role": "raw_request"
+    },
+    {
+      "role": "canonical_production_md",
+      "path": "./docs/research/translation-preparation/tp3-b063-production.md",
+      "sha256": "9BFF20ED63CBE66480975B1C57B003659F11B0678C310116BC26EA9752747130"
+    },
+    {
+      "role": "canonical_production_json",
+      "path": "./build/translation-preparation/tp3-v3/b063-production.json",
+      "sha256": "E5512484DBFED9C71C3C84CE3B1C03F1F9A36CC5DF78F01977E0B8DD6143B3AF"
+    },
+    {
+      "role": "initial_coverage_audit",
+      "path": "./build/translation-preparation/tp3-v3/b063-initial-coverage-audit.json",
+      "sha256": "E4965F765B8F78851A40A320E2B9CA68C2399E4D2DA6616A9C53418FFB15814E"
+    },
+    {
+      "role": "initial_audit_helper",
+      "path": "./scripts/research/translation-preparation/audit_cli_tp3_reading.py",
+      "sha256": "FFF4540444E5818A32628330EB5C782F6CEBADBF4A99DC3BFF0E80F6A0E2BF38"
+    },
+    {
+      "role": "own_blind_md",
+      "path": "./docs/research/translation-preparation/tp3-b063-blind.md",
+      "sha256": "8D04C813E8F141EBC6FB0E1F9361DC68A1BC68554929C5F947235D91E93B4EA4"
+    },
+    {
+      "role": "own_blind_json",
+      "path": "./build/translation-preparation/tp3-v3/b063-blind.json",
+      "sha256": "B9085C713511539D6098B53115F2D88FE22E5F22B62A746C2256407970B98D05"
+    },
+    {
+      "role": "post_blind_B064_blind_md",
+      "path": "./docs/research/translation-preparation/tp3-b064-blind.md",
+      "sha256": "5C2E04600D5F635DDA849FC40D1ABAFFED4A946C8C0A7DEE1CA406C73AD7245F"
+    },
+    {
+      "role": "post_blind_B064_blind_json",
+      "path": "./build/translation-preparation/tp3-v3/b064-blind.json",
+      "sha256": "3F74A9ABE171E87E2015C6A2C02DD5BFE3646CE8F12DC102562D1F2E8FC813A7"
+    }
+  ],
+  "blind": {
+    "frozen_utc": "2026-10-03T05:40:35Z",
+    "fixed_source_order": [
+      1985,
+      2000,
+      2016
+    ],
+    "md_sha256": "8D04C813E8F141EBC6FB0E1F9361DC68A1BC68554929C5F947235D91E93B4EA4",
+    "json_sha256": "B9085C713511539D6098B53115F2D88FE22E5F22B62A746C2256407970B98D05",
+    "unchanged": true,
+    "first_candidate_contact": {
+      "chunk_id": "adc09d",
+      "public_output_ordinal": 2998,
+      "timestamp": "2026-10-03T05:54:39.115Z"
+    },
+    "freeze_precedes_contact": true,
+    "prior_exposure": "沿自身先行旧跨批披露，不声称全书上下文全新。",
+    "post_blind_exposure": "B0642017→2032→2048自身先行；05:52:05Z冻结，早于本批候选接触。2032P56仅作后续宋致取用边界，不回填B063先行。"
+  },
+  "initial_coverage": {
+    "audit_sha256": "E4965F765B8F78851A40A320E2B9CA68C2399E4D2DA6616A9C53418FFB15814E",
+    "helper_run_count": 1,
+    "actual_display_complete": true,
+    "source_ordinals": [
+      1985,
+      2016
+    ],
+    "paragraphs": 1870,
+    "body_characters": 101958,
+    "last_paragraph_id": "SU-002016-P0059",
+    "missing_paragraphs": 0,
+    "own_reader_inherits_producer_reading": false
+  },
+  "items": [
+    {
+      "id": "C01",
+      "disposition": "保留并修正",
+      "title": "仙祖头颅：裂缝动作、诅术触发与替代镇压",
+      "anchors": [
+        "SU-001985-P0043",
+        "SU-001985-P0044",
+        "SU-001985-P0045",
+        "SU-001986-P0004",
+        "SU-001986-P0005",
+        "SU-001986-P0006",
+        "SU-001986-P0007",
+        "SU-001986-P0008",
+        "SU-001986-P0009",
+        "SU-001986-P0010",
+        "SU-001986-P0011",
+        "SU-001986-P0012",
+        "SU-001986-P0019",
+        "SU-001986-P0020",
+        "SU-001986-P0021",
+        "SU-001986-P0031",
+        "SU-001986-P0032",
+        "SU-001986-P0033",
+        "SU-001986-P0034",
+        "SU-001986-P0035",
+        "SU-001986-P0036",
+        "SU-001986-P0037",
+        "SU-001986-P0038",
+        "SU-001986-P0039",
+        "SU-001986-P0040",
+        "SU-001986-P0041",
+        "SU-001986-P0042",
+        "SU-001986-P0043",
+        "SU-001990-P0014",
+        "SU-001990-P0015",
+        "SU-001990-P0016",
+        "SU-001990-P0017",
+        "SU-001990-P0018",
+        "SU-001990-P0019",
+        "SU-001990-P0024",
+        "SU-001990-P0025",
+        "SU-001990-P0026",
+        "SU-001990-P0027",
+        "SU-001990-P0028",
+        "SU-001990-P0029",
+        "SU-001990-P0030",
+        "SU-001990-P0031",
+        "SU-001990-P0032",
+        "SU-001990-P0033",
+        "SU-001990-P0034",
+        "SU-001990-P0035",
+        "SU-001990-P0036",
+        "SU-001990-P0037",
+        "SU-001990-P0038",
+        "SU-001990-P0039"
+      ],
+      "conclusion": "仙皇先以掌刃斩出一道裂缝，继而改斩为拍，旁白明确说他没想完全斩开。此时斩裂已有血脉反噬及诅术；后来肉身自爆与久帝、道一、武封三术冲击使裂缝扩大，四人共同受诅，王林未沾。1990久帝说头颅被斩开、修为分散故失镇压，王林判断此说为真；不得用后一句覆盖前面动作。海子施术后连道非成大天尊，旁白继而写其永眠替代头颅、金峰成而大地恢复。久帝先前的器官及修为分配是提议，王林日后救疯子的誓言仍未兑现。",
+      "use": "保动作过程、四人受事、人物说明与旁白落实，区别许诺／施术／结果；不另创损坏阈值或把永眠扩写成全书绝无解除可能。",
+      "unresolved": "裂损到何程度必触诅、器官分配是否逐项兑现，本条不追加定义；保当地原文。"
+    },
+    {
+      "id": "C02",
+      "disposition": "保留并收窄未决",
+      "title": "神圣／妖圣／魔圣、二十七星与道古称号",
+      "anchors": [
+        "SU-001994-P0043",
+        "SU-001994-P0044",
+        "SU-001994-P0045",
+        "SU-001994-P0046",
+        "SU-001994-P0047",
+        "SU-001994-P0048",
+        "SU-001994-P0049",
+        "SU-001994-P0050",
+        "SU-001994-P0051",
+        "SU-001994-P0052",
+        "SU-001994-P0053",
+        "SU-001995-P0011",
+        "SU-001995-P0020",
+        "SU-001995-P0021",
+        "SU-001995-P0022",
+        "SU-001995-P0023",
+        "SU-001995-P0024",
+        "SU-001996-P0034",
+        "SU-001996-P0035",
+        "SU-001996-P0036",
+        "SU-001996-P0037",
+        "SU-001996-P0038",
+        "SU-001996-P0039",
+        "SU-002000-P0035",
+        "SU-002000-P0036",
+        "SU-002000-P0037",
+        "SU-001448-P0049",
+        "SU-001448-P0050",
+        "SU-001448-P0051",
+        "SU-001448-P0052",
+        "SU-001448-P0053",
+        "SU-001448-P0054",
+        "SU-001448-P0055"
+      ],
+      "conclusion": "1994城门守者实称九星古神形态王林为神圣；妖圣、魔圣先由王林推想，1995又有并列三称的实际台词。三种形态的星数不要与道古／极古／始古三脉国属一一对应。王林三古九星在1994旁白已明，1996他回想仙族数百年后圆满二十七星，2000旁白明确九人二十七星圆满后获道古称号。因此撤去初选笼统的“本批未给三俱九星合称”未决，改为本批有一般获称条件，所引处未见别人当场称王林道古。1448王林对道古烨寞的名称推问仍是当时推问，不能后知前移。",
+      "use": "同一字串道古的国属及称号取用分开；保神圣等已称与人物先猜的时点，不建完整等级表，不把猜王林尚在融妖炼魔的魔圣之言当客观状态。",
+      "unresolved": "不凭这些段落宣称全书唯一最终合称，亦不将早段道古烨寞全部强定为国属或等级。"
+    },
+    {
+      "id": "C03",
+      "disposition": "保留短注",
+      "title": "山顶铁链铃与皇后珠帘的似铃之声",
+      "anchors": [
+        "SU-002002-P0041",
+        "SU-002002-P0042",
+        "SU-002002-P0043",
+        "SU-002002-P0044",
+        "SU-002002-P0050",
+        "SU-002002-P0056",
+        "SU-002002-P0057",
+        "SU-002003-P0005",
+        "SU-002003-P0011",
+        "SU-002003-P0012",
+        "SU-002003-P0013",
+        "SU-002003-P0014",
+        "SU-002003-P0015",
+        "SU-002003-P0016",
+        "SU-002003-P0027",
+        "SU-002012-P0062",
+        "SU-002012-P0063",
+        "SU-002013-P0001",
+        "SU-002013-P0002",
+        "SU-002013-P0003",
+        "SU-002013-P0004",
+        "SU-002013-P0005",
+        "SU-002013-P0006",
+        "SU-002014-P0041"
+      ],
+      "conclusion": "2002四柱铁链实际悬铃，初写悦耳可祛杂念，随后声持续作用于王林、压抹仙修本源；2003玄罗温气抗铃，冷话先在王林心神中从铃间起，另一次声音从山顶塔回荡天地。2012王林耳边听到铃铛声，2013紧接校明并非铃儿，而是女子珠帘随步相撞。烦躁消失与女子出现同时叙写，不足以证明珠子施法、同山顶铃或同一法效。",
+      "use": "按物体／相似听感／声源及明确校示处理，勿把皇后首出时的听感改成已明珠声，也勿把山顶铃单一写成安抚或另造器物连续性。",
+      "unresolved": "珠碰与烦躁消失的独立法术因果未明，不追物史。"
+    },
+    {
+      "id": "C04",
+      "disposition": "保留并补明说话层",
+      "title": "宋致、婉儿残魂与读者／人物获知顺序",
+      "anchors": [
+        "SU-002004-P0003",
+        "SU-002004-P0004",
+        "SU-002004-P0005",
+        "SU-002004-P0006",
+        "SU-002004-P0007",
+        "SU-002004-P0008",
+        "SU-002004-P0009",
+        "SU-002004-P0010",
+        "SU-002004-P0011",
+        "SU-002004-P0012",
+        "SU-002004-P0013",
+        "SU-002004-P0014",
+        "SU-002004-P0015",
+        "SU-002004-P0016",
+        "SU-002004-P0017",
+        "SU-002004-P0018",
+        "SU-002004-P0019",
+        "SU-002004-P0020",
+        "SU-002004-P0021",
+        "SU-002004-P0022",
+        "SU-002004-P0023",
+        "SU-002004-P0024",
+        "SU-002004-P0025",
+        "SU-002004-P0026",
+        "SU-002004-P0027",
+        "SU-002004-P0028",
+        "SU-002004-P0029",
+        "SU-002004-P0033",
+        "SU-002004-P0034",
+        "SU-002004-P0035",
+        "SU-002004-P0036",
+        "SU-002004-P0037",
+        "SU-002004-P0038",
+        "SU-002004-P0039",
+        "SU-002004-P0040",
+        "SU-002004-P0041",
+        "SU-002004-P0042",
+        "SU-002004-P0043",
+        "SU-002004-P0044",
+        "SU-002004-P0048",
+        "SU-002004-P0049",
+        "SU-002004-P0050",
+        "SU-002004-P0051",
+        "SU-002004-P0052",
+        "SU-002004-P0053",
+        "SU-002004-P0054",
+        "SU-002004-P0055",
+        "SU-002010-P0042",
+        "SU-002010-P0043",
+        "SU-002010-P0044",
+        "SU-002010-P0045",
+        "SU-002010-P0046",
+        "SU-002010-P0047",
+        "SU-002010-P0048",
+        "SU-002010-P0049",
+        "SU-002010-P0050",
+        "SU-002010-P0051",
+        "SU-002013-P0006",
+        "SU-002013-P0013",
+        "SU-002013-P0014",
+        "SU-002013-P0015",
+        "SU-002013-P0016",
+        "SU-002013-P0017",
+        "SU-002013-P0018",
+        "SU-002013-P0019",
+        "SU-002013-P0020",
+        "SU-002013-P0021",
+        "SU-002013-P0022",
+        "SU-002013-P0023",
+        "SU-002013-P0024",
+        "SU-002013-P0029",
+        "SU-002013-P0030",
+        "SU-002013-P0031",
+        "SU-002013-P0032",
+        "SU-002013-P0033",
+        "SU-002013-P0034",
+        "SU-002013-P0035",
+        "SU-002013-P0046",
+        "SU-002014-P0008",
+        "SU-002014-P0009",
+        "SU-002014-P0010",
+        "SU-002014-P0028",
+        "SU-002014-P0029",
+        "SU-002014-P0030",
+        "SU-002014-P0031",
+        "SU-002014-P0032",
+        "SU-002014-P0033",
+        "SU-002014-P0034",
+        "SU-002014-P0035",
+        "SU-002014-P0036",
+        "SU-002014-P0037",
+        "SU-002014-P0038",
+        "SU-002014-P0039",
+        "SU-002014-P0040",
+        "SU-002014-P0041",
+        "SU-002014-P0042",
+        "SU-002014-P0043",
+        "SU-002014-P0044",
+        "SU-002014-P0045",
+        "SU-002014-P0046",
+        "SU-002014-P0047",
+        "SU-002014-P0048",
+        "SU-002014-P0049",
+        "SU-002014-P0050",
+        "SU-002014-P0051",
+        "SU-002014-P0052",
+        "SU-002014-P0053",
+        "SU-002014-P0054",
+        "SU-002014-P0055",
+        "SU-002014-P0056",
+        "SU-002014-P0057",
+        "SU-002014-P0058",
+        "SU-002014-P0059",
+        "SU-002014-P0060",
+        "SU-002032-P0056"
+      ],
+      "conclusion": "2004女梦碎镜、男女与自我追问尚未逐片署实名；醒后道古皇尊告诉她自己是其夫君、她是宋致。老者对双魂交缠、数年后彻底融合和重新埋记忆的说法，属于说明及计划，不是已经不可分。2010旁白向读者明确婉儿魂与宋致融合，且王林与女子都不知。2013王林认出宋致却判断只是气质似婉儿；帝关于残魂封印的说明及其或许、十有八九的判断，不能升级为帝早已全知。2014呼婉儿引女子反应未被众人察觉；王林由疑问到捏玉简，才看到残魂被取、交帝、宋致融合而明白，所见晶莹手及七彩模糊虚影不擅补实名。2032后文实写残魂离而宋致仍无伤，只用作后续边界校验。",
+      "use": "保梦中我、宋致原魂、婉儿残魂的分层与重复迷茫；读者先知不得转成人物先知，帝夫君自述不证明他就是梦中男子，2017及2032后知不回填初遇或本批梦境。",
+      "unresolved": "不为梦中每一碎片编制全身份表，不将“宋致不是婉儿”的人物误认当旁白定论；玉简承诺能推未来而本次见既事，保实际显示不校改性质。"
+    },
+    {
+      "id": "C05",
+      "disposition": "保留并补足本批终点",
+      "title": "九曲三相的名称、声源及未齐边界",
+      "anchors": [
+        "SU-002006-P0017",
+        "SU-002006-P0018",
+        "SU-002006-P0019",
+        "SU-002006-P0020",
+        "SU-002006-P0021",
+        "SU-002006-P0022",
+        "SU-002006-P0023",
+        "SU-002006-P0024",
+        "SU-002006-P0025",
+        "SU-002006-P0026",
+        "SU-002006-P0027",
+        "SU-002006-P0028",
+        "SU-002006-P0029",
+        "SU-002006-P0030",
+        "SU-002006-P0039",
+        "SU-002006-P0040",
+        "SU-002006-P0041",
+        "SU-002006-P0042",
+        "SU-002006-P0043",
+        "SU-002006-P0044",
+        "SU-002006-P0045",
+        "SU-002006-P0046",
+        "SU-002006-P0047",
+        "SU-002006-P0048",
+        "SU-002006-P0052",
+        "SU-002006-P0053",
+        "SU-002006-P0054",
+        "SU-002006-P0055",
+        "SU-002006-P0056",
+        "SU-002006-P0057",
+        "SU-002007-P0001",
+        "SU-002007-P0002",
+        "SU-002007-P0003",
+        "SU-002007-P0004",
+        "SU-002007-P0005",
+        "SU-002007-P0006",
+        "SU-002007-P0014",
+        "SU-002007-P0015",
+        "SU-002007-P0016",
+        "SU-002007-P0017",
+        "SU-002007-P0018",
+        "SU-002007-P0019",
+        "SU-002007-P0020",
+        "SU-002007-P0021",
+        "SU-002007-P0022",
+        "SU-002007-P0023",
+        "SU-002007-P0025",
+        "SU-002007-P0026",
+        "SU-002007-P0027",
+        "SU-002007-P0028",
+        "SU-002007-P0029",
+        "SU-002007-P0030",
+        "SU-002007-P0031",
+        "SU-002007-P0032",
+        "SU-002007-P0033",
+        "SU-002007-P0034",
+        "SU-002007-P0035",
+        "SU-002007-P0036",
+        "SU-002007-P0037",
+        "SU-002007-P0038",
+        "SU-002007-P0043",
+        "SU-002007-P0044",
+        "SU-002007-P0045",
+        "SU-002007-P0046",
+        "SU-002007-P0047",
+        "SU-002007-P0048",
+        "SU-002007-P0049",
+        "SU-002007-P0050",
+        "SU-002007-P0051",
+        "SU-002007-P0052",
+        "SU-002007-P0053",
+        "SU-002007-P0054",
+        "SU-002007-P0055",
+        "SU-002007-P0056",
+        "SU-002007-P0057",
+        "SU-002008-P0011",
+        "SU-002008-P0012",
+        "SU-002008-P0013",
+        "SU-002008-P0014",
+        "SU-002008-P0015",
+        "SU-002008-P0016",
+        "SU-002008-P0017",
+        "SU-002008-P0018",
+        "SU-002008-P0019",
+        "SU-002008-P0020",
+        "SU-002008-P0021",
+        "SU-002008-P0022",
+        "SU-002008-P0023",
+        "SU-002008-P0024",
+        "SU-002008-P0025",
+        "SU-002056-P0038",
+        "SU-002056-P0039",
+        "SU-002056-P0040",
+        "SU-002056-P0041",
+        "SU-002056-P0042",
+        "SU-002056-P0043",
+        "SU-002056-P0044",
+        "SU-002056-P0045",
+        "SU-002056-P0046",
+        "SU-002056-P0047",
+        "SU-002056-P0048",
+        "SU-002056-P0049",
+        "SU-002056-P0050",
+        "SU-002056-P0051",
+        "SU-002056-P0052",
+        "SU-002056-P0053",
+        "SU-002056-P0054",
+        "SU-002056-P0055",
+        "SU-002056-P0056",
+        "SU-002056-P0057",
+        "SU-002056-P0058",
+        "SU-002056-P0059",
+        "SU-002056-P0060",
+        "SU-002056-P0061",
+        "SU-002056-P0062",
+        "SU-002056-P0063",
+        "SU-002056-P0064",
+        "SU-002056-P0065",
+        "SU-002057-P0001",
+        "SU-002057-P0002",
+        "SU-002057-P0003",
+        "SU-002057-P0004",
+        "SU-002057-P0005",
+        "SU-002057-P0006",
+        "SU-002057-P0007",
+        "SU-002057-P0008",
+        "SU-002057-P0009",
+        "SU-002057-P0010",
+        "SU-002057-P0011"
+      ],
+      "conclusion": "2006先金天黑地，继苍穹风曲、天道雷音；2007第三凡尘云笛、第四雨声（万物润雨），第五天空轻吟、第六大地葬音，再第七自身动作体音（外人听不到、王林独闻）、第八五脏曲。玄罗将银目说为共有之物、三相第二相；塔中声说五曲二相，王林随后六曲二相，2008玄罗离去明确回顾八曲二相，未齐。九曲为古、三相为仙是2006旁白说明，继承者出现则玄罗所引传闻及疑问。2056以后才写皇宫第二次九曲全仍缺一相、第三次血脉曲九全，虚无分身合入后吼余音如婴啼，古道称第三相婴啼。",
+      "use": "保九曲的听者、形成物及数目递进；名称不是固定实物笛鼓，银目不能机械切成只仙。未来血脉曲、婴啼及第三次齐全不得塞入古道山首次八曲二相，也不将传闻提前写成认证。",
+      "unresolved": "局部声名有苍穹风曲／古脉苍穹曲等原字差别，按所在段保留，不据此造新曲或裁讹；不扩仙古力量全史。"
+    }
+  ],
+  "blind_observation_dispositions": [
+    {
+      "id": "O1",
+      "disposition": "普通查读",
+      "note": "海子身魂与族人数量当地已明，未新增隐身份或词界困难。",
+      "anchors": [
+        "SU-001985-P0001",
+        "SU-001985-P0002",
+        "SU-001985-P0003",
+        "SU-001985-P0004",
+        "SU-001985-P0005",
+        "SU-001985-P0006",
+        "SU-001985-P0007",
+        "SU-001985-P0008",
+        "SU-001985-P0009"
+      ]
+    },
+    {
+      "id": "O2",
+      "disposition": "普通查读",
+      "note": "灵庙备选、知情差异、悼亡族的仙祖原字限本处；不强定为仙族仙祖，不裁讹。",
+      "anchors": [
+        "SU-001985-P0013",
+        "SU-001985-P0014",
+        "SU-001985-P0015",
+        "SU-001985-P0016",
+        "SU-001985-P0017",
+        "SU-001985-P0018",
+        "SU-001985-P0019",
+        "SU-001985-P0020",
+        "SU-001985-P0021",
+        "SU-001985-P0022",
+        "SU-001985-P0023",
+        "SU-001985-P0024",
+        "SU-001985-P0025",
+        "SU-001985-P0027",
+        "SU-001985-P0028",
+        "SU-001985-P0029",
+        "SU-001985-P0030",
+        "SU-001985-P0031",
+        "SU-001985-P0032",
+        "SU-001985-P0033",
+        "SU-001985-P0034",
+        "SU-001985-P0035"
+      ]
+    },
+    {
+      "id": "O3",
+      "disposition": "普通查读；C01语义边界",
+      "note": "仙皇认王死与旁白王存活并行，顶层留物用途仍是王疑问。",
+      "anchors": [
+        "SU-001985-P0010",
+        "SU-001985-P0011",
+        "SU-001985-P0026",
+        "SU-001985-P0048",
+        "SU-001985-P0049",
+        "SU-001985-P0050",
+        "SU-001985-P0051",
+        "SU-001985-P0052",
+        "SU-001985-P0053"
+      ]
+    },
+    {
+      "id": "O4",
+      "disposition": "并C01的许诺／结果边界",
+      "note": "久帝分配及不死保证不升级为兑现或旁白保证；1990替镇结果另阶段记录。",
+      "anchors": [
+        "SU-001985-P0036",
+        "SU-001985-P0037",
+        "SU-001985-P0038",
+        "SU-001985-P0039",
+        "SU-001985-P0040",
+        "SU-001985-P0041",
+        "SU-001985-P0042",
+        "SU-001985-P0043",
+        "SU-001985-P0044",
+        "SU-001985-P0045",
+        "SU-001985-P0046",
+        "SU-001985-P0047"
+      ]
+    },
+    {
+      "id": "O5",
+      "disposition": "普通查读",
+      "note": "热茶及家的温暖是当地动作与比喻，仍陌生和长住条件保留即可。",
+      "anchors": [
+        "SU-002000-P0007",
+        "SU-002000-P0008",
+        "SU-002000-P0009",
+        "SU-002000-P0010",
+        "SU-002000-P0011",
+        "SU-002000-P0012",
+        "SU-002000-P0013",
+        "SU-002000-P0014",
+        "SU-002000-P0015",
+        "SU-002000-P0016",
+        "SU-002000-P0017",
+        "SU-002000-P0018",
+        "SU-002000-P0019",
+        "SU-002000-P0020",
+        "SU-002000-P0021",
+        "SU-002000-P0022",
+        "SU-002000-P0023",
+        "SU-002000-P0024",
+        "SU-002000-P0025",
+        "SU-002000-P0026",
+        "SU-002000-P0027",
+        "SU-002000-P0028",
+        "SU-002000-P0029",
+        "SU-002000-P0030",
+        "SU-002000-P0031",
+        "SU-002000-P0032",
+        "SU-002000-P0033",
+        "SU-002000-P0034"
+      ]
+    },
+    {
+      "id": "O6",
+      "disposition": "称号并C02，其余普通查读",
+      "note": "二十七星获道古称号补足C02；少尊／玄尊／皇尊、九人与近百不同群体。",
+      "anchors": [
+        "SU-002000-P0035",
+        "SU-002000-P0036",
+        "SU-002000-P0037",
+        "SU-002000-P0038",
+        "SU-002000-P0039",
+        "SU-002000-P0040",
+        "SU-002000-P0041",
+        "SU-002000-P0042",
+        "SU-002000-P0043",
+        "SU-002000-P0046",
+        "SU-002000-P0047",
+        "SU-002000-P0048",
+        "SU-002000-P0049",
+        "SU-002000-P0050",
+        "SU-002000-P0051",
+        "SU-002000-P0052",
+        "SU-002000-P0053",
+        "SU-002000-P0054",
+        "SU-002000-P0055",
+        "SU-002000-P0056",
+        "SU-002000-P0057",
+        "SU-002000-P0058"
+      ]
+    },
+    {
+      "id": "O7",
+      "disposition": "普通查读",
+      "note": "皇权、修为及玄罗转世守护为当地说明，王的或许与未知、跪拜／融魂命令未执行不替代。",
+      "anchors": [
+        "SU-002000-P0059",
+        "SU-002000-P0060",
+        "SU-002000-P0061",
+        "SU-002000-P0062",
+        "SU-002000-P0063",
+        "SU-002000-P0064",
+        "SU-002000-P0065",
+        "SU-002000-P0066",
+        "SU-002000-P0067",
+        "SU-002000-P0068",
+        "SU-002000-P0001",
+        "SU-002000-P0002",
+        "SU-002000-P0003",
+        "SU-002000-P0004",
+        "SU-002000-P0005",
+        "SU-002000-P0006"
+      ]
+    },
+    {
+      "id": "O8",
+      "disposition": "普通查读；不因未来转向回改效忠段",
+      "note": "九人全死与108禁一人未当场死不冲突；役灵印99到121再归十指非相加、非十掌。",
+      "anchors": [
+        "SU-002016-P0011",
+        "SU-002016-P0012",
+        "SU-002016-P0013",
+        "SU-002016-P0014",
+        "SU-002016-P0015",
+        "SU-002016-P0016",
+        "SU-002016-P0017",
+        "SU-002016-P0018",
+        "SU-002016-P0019",
+        "SU-002016-P0020",
+        "SU-002016-P0021",
+        "SU-002016-P0022",
+        "SU-002016-P0023",
+        "SU-002016-P0024",
+        "SU-002016-P0025",
+        "SU-002016-P0026",
+        "SU-002016-P0027",
+        "SU-002016-P0028",
+        "SU-002016-P0029",
+        "SU-002016-P0049",
+        "SU-002016-P0050",
+        "SU-002016-P0051",
+        "SU-002016-P0052",
+        "SU-002016-P0053",
+        "SU-002016-P0054",
+        "SU-002016-P0055",
+        "SU-002016-P0056",
+        "SU-002016-P0057",
+        "SU-002016-P0058",
+        "SU-002016-P0059"
+      ]
+    },
+    {
+      "id": "O9",
+      "disposition": "普通查读；保分阶段声源",
+      "note": "道古殿、城、宫听闻分阶段；弑皇警告分别属麾下老者及伤禁卫，非王宣言。",
+      "anchors": [
+        "SU-002016-P0001",
+        "SU-002016-P0002",
+        "SU-002016-P0003",
+        "SU-002016-P0004",
+        "SU-002016-P0005",
+        "SU-002016-P0006",
+        "SU-002016-P0007",
+        "SU-002016-P0008",
+        "SU-002016-P0009",
+        "SU-002016-P0018",
+        "SU-002016-P0040",
+        "SU-002016-P0041",
+        "SU-002016-P0042",
+        "SU-002016-P0043",
+        "SU-002016-P0044",
+        "SU-002016-P0045",
+        "SU-002016-P0046",
+        "SU-002016-P0047",
+        "SU-002016-P0048",
+        "SU-002016-P0059"
+      ]
+    },
+    {
+      "id": "O10",
+      "disposition": "并C04的人物判断／未恢复边界",
+      "note": "帝九成猜道侣与内心宠信设想不全知；宋致反应不等于完整记忆恢复。",
+      "anchors": [
+        "SU-002016-P0009",
+        "SU-002016-P0010",
+        "SU-002016-P0030",
+        "SU-002016-P0031",
+        "SU-002016-P0032",
+        "SU-002016-P0033",
+        "SU-002016-P0034",
+        "SU-002016-P0035",
+        "SU-002016-P0036",
+        "SU-002016-P0037",
+        "SU-002016-P0038",
+        "SU-002016-P0039",
+        "SU-002016-P0053",
+        "SU-002016-P0054",
+        "SU-002016-P0055",
+        "SU-002016-P0056"
+      ]
+    }
+  ],
+  "new_substantive_candidates": [],
+  "unresolved_material_gaps": [],
+  "cost": {
+    "stage_two_source_read_calls": 18,
+    "stage_two_paragraphs": 935,
+    "stage_two_body_characters": 49993,
+    "stage_two_outside_scope_calls": 3,
+    "stage_two_outside_scope_paragraphs": 151,
+    "stage_two_outside_scope_body_characters": 7527,
+    "book_query_calls": 0,
+    "recovery_calls": 0,
+    "failed_calls": 0,
+    "new_source_repeated_calls": 0,
+    "reused_own_blind_paragraphs": 180,
+    "reused_own_blind_characters": 9592,
+    "reused_post_blind_B064_2032_paragraphs": 57,
+    "reused_post_blind_B064_2032_characters": 3138,
+    "own_batch_total_source_calls": 21,
+    "own_batch_total_paragraphs": 1115,
+    "own_batch_total_characters": 59585,
+    "quote_verification_redisplays": {
+      "calls": 2,
+      "paragraph_displays": 21,
+      "counts_as_new_source": false,
+      "characters": "附属重示字数不追平；无覆盖或锚点影响。"
+    }
+  },
+  "self_check": {
+    "kind": "checker_mechanical_self_check_not_independent_literary_review",
+    "public_chunk": "c2bd88",
+    "actual_stage_two_displays": [
+      {
+        "chunk_id": "e758d7",
+        "public_output_ordinal": 3014,
+        "timestamp": "2026-10-03T05:57:20.785Z",
+        "range": [
+          "SU-001986-P0001",
+          "SU-001986-P0054"
+        ],
+        "paragraphs": 54,
+        "body_characters": 3255,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "b53ff3",
+        "public_output_ordinal": 3014,
+        "timestamp": "2026-10-03T05:57:20.785Z",
+        "range": [
+          "SU-001990-P0001",
+          "SU-001990-P0063"
+        ],
+        "paragraphs": 63,
+        "body_characters": 3154,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "d90088",
+        "public_output_ordinal": 3014,
+        "timestamp": "2026-10-03T05:57:20.785Z",
+        "range": [
+          "SU-001994-P0001",
+          "SU-001994-P0064"
+        ],
+        "paragraphs": 64,
+        "body_characters": 3130,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "454958",
+        "public_output_ordinal": 3029,
+        "timestamp": "2026-10-03T05:59:02.614Z",
+        "range": [
+          "SU-001995-P0001",
+          "SU-001995-P0032"
+        ],
+        "paragraphs": 32,
+        "body_characters": 1841,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "2bc467",
+        "public_output_ordinal": 3029,
+        "timestamp": "2026-10-03T05:59:02.614Z",
+        "range": [
+          "SU-001996-P0018",
+          "SU-001996-P0044"
+        ],
+        "paragraphs": 27,
+        "body_characters": 1646,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "a5cbf7",
+        "public_output_ordinal": 3029,
+        "timestamp": "2026-10-03T05:59:02.614Z",
+        "range": [
+          "SU-001448-P0040",
+          "SU-001448-P0059"
+        ],
+        "paragraphs": 20,
+        "body_characters": 1143,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "a879b9",
+        "public_output_ordinal": 3042,
+        "timestamp": "2026-10-03T06:00:08.966Z",
+        "range": [
+          "SU-002002-P0001",
+          "SU-002002-P0057"
+        ],
+        "paragraphs": 57,
+        "body_characters": 3156,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "f9a8d5",
+        "public_output_ordinal": 3042,
+        "timestamp": "2026-10-03T06:00:08.966Z",
+        "range": [
+          "SU-002003-P0001",
+          "SU-002003-P0036"
+        ],
+        "paragraphs": 36,
+        "body_characters": 1973,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "850226",
+        "public_output_ordinal": 3042,
+        "timestamp": "2026-10-03T06:00:08.966Z",
+        "range": [
+          "SU-002004-P0001",
+          "SU-002004-P0066"
+        ],
+        "paragraphs": 66,
+        "body_characters": 3166,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "e337e0",
+        "public_output_ordinal": 3064,
+        "timestamp": "2026-10-03T06:05:56.118Z",
+        "range": [
+          "SU-002010-P0025",
+          "SU-002010-P0063"
+        ],
+        "paragraphs": 39,
+        "body_characters": 1888,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "c2023d",
+        "public_output_ordinal": 3064,
+        "timestamp": "2026-10-03T06:05:56.118Z",
+        "range": [
+          "SU-002012-P0001",
+          "SU-002012-P0063"
+        ],
+        "paragraphs": 63,
+        "body_characters": 3358,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "468143",
+        "public_output_ordinal": 3064,
+        "timestamp": "2026-10-03T06:05:56.118Z",
+        "range": [
+          "SU-002013-P0001",
+          "SU-002013-P0050"
+        ],
+        "paragraphs": 50,
+        "body_characters": 3132,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "2f11f9",
+        "public_output_ordinal": 3073,
+        "timestamp": "2026-10-03T06:06:14.880Z",
+        "range": [
+          "SU-002014-P0001",
+          "SU-002014-P0063"
+        ],
+        "paragraphs": 63,
+        "body_characters": 3265,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "ba7333",
+        "public_output_ordinal": 3073,
+        "timestamp": "2026-10-03T06:06:14.880Z",
+        "range": [
+          "SU-002006-P0001",
+          "SU-002006-P0057"
+        ],
+        "paragraphs": 57,
+        "body_characters": 3121,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "b9076f",
+        "public_output_ordinal": 3073,
+        "timestamp": "2026-10-03T06:06:14.880Z",
+        "range": [
+          "SU-002007-P0001",
+          "SU-002007-P0058"
+        ],
+        "paragraphs": 58,
+        "body_characters": 3226,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "045e67",
+        "public_output_ordinal": 3084,
+        "timestamp": "2026-10-03T06:06:27.072Z",
+        "range": [
+          "SU-002008-P0001",
+          "SU-002008-P0055"
+        ],
+        "paragraphs": 55,
+        "body_characters": 3155,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "88776a",
+        "public_output_ordinal": 3084,
+        "timestamp": "2026-10-03T06:06:27.072Z",
+        "range": [
+          "SU-002056-P0001",
+          "SU-002056-P0065"
+        ],
+        "paragraphs": 65,
+        "body_characters": 3231,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "88c023",
+        "public_output_ordinal": 3084,
+        "timestamp": "2026-10-03T06:06:27.072Z",
+        "range": [
+          "SU-002057-P0001",
+          "SU-002057-P0066"
+        ],
+        "paragraphs": 66,
+        "body_characters": 3153,
+        "complete_actual_display_matches_registry": true
+      }
+    ],
+    "prior_displays_reused": [
+      {
+        "chunk_id": "9172be",
+        "public_output_ordinal": 2827,
+        "timestamp": "2026-10-03T05:31:31.519Z",
+        "range": [
+          "SU-001985-P0001",
+          "SU-001985-P0053"
+        ],
+        "paragraphs": 53,
+        "body_characters": 3106,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "fb2c40",
+        "public_output_ordinal": 2836,
+        "timestamp": "2026-10-03T05:32:42.157Z",
+        "range": [
+          "SU-002000-P0001",
+          "SU-002000-P0068"
+        ],
+        "paragraphs": 68,
+        "body_characters": 3176,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "96bbb1",
+        "public_output_ordinal": 2847,
+        "timestamp": "2026-10-03T05:33:31.629Z",
+        "range": [
+          "SU-002016-P0001",
+          "SU-002016-P0059"
+        ],
+        "paragraphs": 59,
+        "body_characters": 3310,
+        "complete_actual_display_matches_registry": true
+      },
+      {
+        "chunk_id": "9e21e3",
+        "public_output_ordinal": 2922,
+        "timestamp": "2026-10-03T05:44:13.497Z",
+        "range": [
+          "SU-002032-P0001",
+          "SU-002032-P0057"
+        ],
+        "paragraphs": 57,
+        "body_characters": 3138,
+        "complete_actual_display_matches_registry": true
+      }
+    ],
+    "critical_quotes": [
+      {
+        "anchor": "SU-001986-P0004",
+        "quote": "出现了一道裂缝"
+      },
+      {
+        "anchor": "SU-001986-P0008",
+        "quote": "没有想要完全斩开其祖头颅"
+      },
+      {
+        "anchor": "SU-001986-P0011",
+        "quote": "仙祖死前的诅术之力"
+      },
+      {
+        "anchor": "SU-001986-P0034",
+        "quote": "四人同时触犯"
+      },
+      {
+        "anchor": "SU-001986-P0042",
+        "quote": "王林没有沾染半点"
+      },
+      {
+        "anchor": "SU-001990-P0018",
+        "quote": "已经被仙皇斩开"
+      },
+      {
+        "anchor": "SU-001990-P0019",
+        "quote": "此事为真"
+      },
+      {
+        "anchor": "SU-001990-P0036",
+        "quote": "将永远沉睡，不会苏醒"
+      },
+      {
+        "anchor": "SU-001994-P0049",
+        "quote": "妖圣"
+      },
+      {
+        "anchor": "SU-001994-P0052",
+        "quote": "三古全部九星"
+      },
+      {
+        "anchor": "SU-001995-P0011",
+        "quote": "参见神圣城主，妖圣大人，魔圣大人"
+      },
+      {
+        "anchor": "SU-001996-P0039",
+        "quote": "是在仙族的这数百年"
+      },
+      {
+        "anchor": "SU-002000-P0036",
+        "quote": "获得了道古的称号"
+      },
+      {
+        "anchor": "SU-001448-P0053",
+        "quote": "而是称之为道古"
+      },
+      {
+        "anchor": "SU-002002-P0041",
+        "quote": "挂着许多铃铛"
+      },
+      {
+        "anchor": "SU-002002-P0042",
+        "quote": "祛除一切杂念"
+      },
+      {
+        "anchor": "SU-002003-P0011",
+        "quote": "眉心一点"
+      },
+      {
+        "anchor": "SU-002003-P0016",
+        "quote": "在王林心神中"
+      },
+      {
+        "anchor": "SU-002003-P0027",
+        "quote": "山顶高塔"
+      },
+      {
+        "anchor": "SU-002012-P0062",
+        "quote": "似心中的烦躁"
+      },
+      {
+        "anchor": "SU-002013-P0002",
+        "quote": "实际上并非铃儿传出"
+      },
+      {
+        "anchor": "SU-002013-P0005",
+        "quote": "女子出现的一瞬间"
+      },
+      {
+        "anchor": "SU-002004-P0035",
+        "quote": "宋致"
+      },
+      {
+        "anchor": "SU-002004-P0044",
+        "quote": "用不了几年"
+      },
+      {
+        "anchor": "SU-002010-P0049",
+        "quote": "与宋致融合后"
+      },
+      {
+        "anchor": "SU-002010-P0050",
+        "quote": "婉儿的魂"
+      },
+      {
+        "anchor": "SU-002010-P0051",
+        "quote": "也同样不知晓"
+      },
+      {
+        "anchor": "SU-002013-P0023",
+        "quote": "不可能是婉儿"
+      },
+      {
+        "anchor": "SU-002013-P0035",
+        "quote": "莫非"
+      },
+      {
+        "anchor": "SU-002013-P0046",
+        "quote": "十有八九"
+      },
+      {
+        "anchor": "SU-002014-P0010",
+        "quote": "此地的所有人都没有看到"
+      },
+      {
+        "anchor": "SU-002014-P0053",
+        "quote": "取走了李慕婉的残魂"
+      },
+      {
+        "anchor": "SU-002014-P0054",
+        "quote": "模糊虚影"
+      },
+      {
+        "anchor": "SU-002014-P0056",
+        "quote": "宋致，与此魂融合在了一起"
+      },
+      {
+        "anchor": "SU-002032-P0056",
+        "quote": "她还是宋致，没有受到丝毫的伤害"
+      },
+      {
+        "anchor": "SU-002006-P0027",
+        "quote": "金天黑地"
+      },
+      {
+        "anchor": "SU-002006-P0028",
+        "quote": "九曲为古，三相为仙"
+      },
+      {
+        "anchor": "SU-002006-P0044",
+        "quote": "九曲的第一音"
+      },
+      {
+        "anchor": "SU-002006-P0057",
+        "quote": "这只是一个传闻"
+      },
+      {
+        "anchor": "SU-002007-P0003",
+        "quote": "凡尘云笛"
+      },
+      {
+        "anchor": "SU-002007-P0020",
+        "quote": "万物润雨"
+      },
+      {
+        "anchor": "SU-002007-P0028",
+        "quote": "银目为共有之物"
+      },
+      {
+        "anchor": "SU-002007-P0032",
+        "quote": "五曲二相"
+      },
+      {
+        "anchor": "SU-002007-P0043",
+        "quote": "外人听不到，唯有王林可以听闻"
+      },
+      {
+        "anchor": "SU-002007-P0052",
+        "quote": "五脏曲"
+      },
+      {
+        "anchor": "SU-002008-P0025",
+        "quote": "八曲二相"
+      },
+      {
+        "anchor": "SU-002056-P0047",
+        "quote": "缺少了一曲与一相"
+      },
+      {
+        "anchor": "SU-002056-P0048",
+        "quote": "九曲全，但三相依旧缺一"
+      },
+      {
+        "anchor": "SU-002056-P0059",
+        "quote": "余音出现了奇异的变化"
+      },
+      {
+        "anchor": "SU-002056-P0065",
+        "quote": "第三相为婴啼"
+      }
+    ],
+    "quote_count": 50,
+    "quote_failures": [],
+    "anchors_checked": 520,
+    "anchors_not_displayed": [],
+    "input_bindings_checked": 22,
+    "input_binding_failures": [],
+    "display_complete": true,
+    "quote_drafts_corrected_before_freeze": true,
+    "rules_append_note": "C4E先行时版本保留；工作中发现13:58追加，实际只读当前CB8B085...，按原分派完成并保压缩语义限制。",
+    "first_candidate_after_blind": true
+  },
+  "report": {
+    "path": "docs/research/translation-preparation/tp3-b063-check.md",
+    "sha256": "56D833651C14B0CE455D42770FCA186F5DB17A2E454842D078FED437BD322672"
+  }
+}

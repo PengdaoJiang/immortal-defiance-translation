@@ -1,0 +1,23 @@
+# ORGANIZATIONS 当前绑定与R038独立双语复核
+
+本C建议采用当前P的248项及R038准确消费接口，要求返修0、无新增命名或祖系/同指判断。未变247项和3392未变部分依有效6D40…A连完整理由、声源、条件、实际用途和责任继承；9C09…的248项完整意见保为实际文学意见，不当合同接受。status=completed、recommendation=accepted是本C完成与建议，不是A接受。
+
+本人真实task_id为01a14c1d-93f7-73b1-9b93-58ee9478bff9，取当前job首条thread.started；context_policy=isolated-context。当前P为/root/m3_p_names_titles，本人未参与该P生产，不冒用旧暂停任务或旧A身份。派单指定GPT-6 Astra/xhigh，不冒称后端遥测。本job不发行收据，7131/7132/7133只是原预留。
+
+受审冻结P为build/native-construction/m3-p-names-titles-20261013/final-M2-v32-20261015/organizations/M3-N2N4-20261011-ORGANIZATIONS.final-m2-20261015.producer.json，SHA256 F1391AB1A5F4B16A18F0916BC59A68FEEBBA3AB989F8BCDF0A39BEB0DD3815BE；subject B8840F5A4F1B1EB8AFAA9BA4990DD736FCBF5480979E778E503E233DEFC04CC0；canonical input 1EF96F36EC3DB7E1CFD2A8B7850A10C63443886D563441F62EE2F4C0C02EB674。四输出及output-locks D4A7C2E6A396F50BC107FE1C274143A1CCEB3BFF3C6423109C18B2CE32C2EF5D核同。直接按build/candidate路径读取，不声称正式target已安装。
+
+本轮当前P本人确认与changes-and-inheritance明确：248主体同已确认R038后继073401080EF3F9E929A6AE61F49D5B80A454B0E2D106604C3E9C138823CC24A3，M2/M3 subject无改，无NAME治理镜像。M2 snapshot 4D4DC08565F74F1E07C38214E16FADFD005F968DC0DD60CC5DE67DEEF9DD5418与v32绑定沿已完成结果承接。原C 1475A178AE9FE3936A38BE741F176E5ECC13E65CBB36AFEA805499A174C761D6的完整报告和3392意见已读，所述接口与当前P相合。
+
+R038本次独立核读意见如下。1195P27的来历仍属无人知晓/最早传说，P28转折后叙述“一族，自名为朱雀”；a clan的不定引入、called itself的命名行为和Vermilion Bird的名称宾语吻合这一个中文单位。不能用规范主名Sacred Vermilion Bird Clan增加本地没有的圣字，也不能压成普通族名而删除自名。源段首空格参与计数，[34,42)完整消费，内部朱雀[40,42)不再输出。源key 1467E92A7453D9E110758AEC8C7128BF5EF33A6960091DDBB6CEA6CEE1503F46及源段hash 2474E578503B37407942598842484F6D5732603BA58DDCAF9A8540FA5600AFA0保留。
+
+声源是1195旁白报告该族命名行为，不是1391老朱雀直接引语。direct_item_ids=[]，routing_item_ids=[NOM-003392]只让读者找到这条有界用法，不赋予1195族群与1391祖族新同指、祖系或圣宗身份。规范首锚仍1391P42。两条原限制须与单位共同消费：Earlier local clan account, not a new accepted genealogy link.；Earlier clan self-name; does not settle co-reference with 1391.。REND-006966/ENT-1554只是既有规范导航，NOM-000896、002412和神鸟实体不合并。
+
+P29的血脉稀杂/觉醒减少保“似乎”，P30二次觉醒罕见，P31远古三次觉醒仍有“似乎”和“具体有没有，无人知晓”。同句时间、传说转折及单位外“浴火而生，久槃不灭”不因本命名单位而删改。P29/P30的两个旧完整用法已读，保各自原锚及bounded-earlier-clan-reference条件，不拿它们充当P28。
+
+当前source-unit C8D7EC2988CC2F52283425D6BE6A7B032BF34FED73780D50C2F12B510D92AEBF已完整读。actual-use第1248行、additional第137行、handoff第245行的当前完整payload机械核同，item_records[244]索引同键只一次；这些载体指一个用法，不是新增四例。旧37去向和1247/136前缀未变的既有P/C核验复用，未重扫全池。DN P 01a1297d-1162-70e3-b7ba-21fb1825e04c → DT C 01a129a2-1bd1-7552-8c99-f378d1f3aec5 → A 01a129b9-00ce-76c1-a92b-a0c0e08cc2da的原六条精确记录在完整单位中已读并按其效力继承；本C没有重新设计英文构式，也不把新跨度归旧DN作者。
+
+责任边界必须保真：旧最新意见9C09BBE95DA9F15C456295BD3C396209E3382C36195CC46267E018452B279AB6来自真实01a13f2a-d543-7942-aedd-419b337ef665。其报告、确认和reading-boundary均明确isolated-context，全文已读；本人支持其R038实质意见和全部未变意见的准确承入，但6127没有有效accepted，不能从它的status或本C推出接受。下一适用A必须由另一真实任务以full-context承接完整有效P/C链及实际用途并明确终裁，不新开中间A、不重审247未变项。本C没有替该A完成责任或把旧声明改成full-context。
+
+真正有效6D40FD682F3C53CBEE908DD680D764E638AE6CF130A1C3844D9F2BD7CB487A1B、真实01a13e97-cada-7131-a21d-d9f18f695268的完整248处分连报告继续适用于原未变范围。其对墨门/二女、松云不轻传、24为条目号、圣坛/Shengtan及寻栾/灵动限度的纠正优先于被限缩旧C。Five Elements School、长尊后继、四兽/clan证据资格、全部声源及未知关系按准确原范围继承，不因此次绑定提高为外部完整虚构族号先例或谱系证明。
+
+标准C每项同时引用有效6D40…A完整记录、1475…C完整记录和9C09…真实意见完整记录；三者的身份/读域/责任不合并。原URL、访问日、成功/失败和未读限度保留。此次实际直接读源8段，未新读247项逐项全文、全书或原网页；详细边界见reading-scope。本人确认当前新C意见和逐项引用，后续新字节不预签。止M3，不写正式表或宿主文件。

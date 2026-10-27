@@ -1,0 +1,161 @@
+{
+  "artifact_type": "combined-m1-m2-local-repair-diff",
+  "schema_version": 1,
+  "status": "candidate-unaccepted",
+  "producer_task_id": "01a11081-55b4-7210-8c5e-21d6c1b70d6f",
+  "candidate_critical_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+  "m1_patch_candidate_path": "m1-patch-candidates.json",
+  "m1_global_lock_effect": {
+    "current_locked_files": [
+      "data/editorial/patches.json",
+      "data/editorial/issues.tsv",
+      "data/editorial/issue-scopes.tsv",
+      "data/editorial/typo-candidates.tsv"
+    ],
+    "effect": "novel_pipeline.py locks complete-file SHA-256 for all four paths inside every deterministic M1 batch manifest. Adding the three proposed patches/issues/scope relations changes at least the first three file hashes, so all 182 batch manifest hashes change although only three source-unit scopes change text.",
+    "affected_source_scopes": [
+      "SU-000169",
+      "SU-000289",
+      "SU-000298"
+    ],
+    "batch_ids": [
+      "M1-V03-04",
+      "M1-V04-09",
+      "M1-V04-10"
+    ],
+    "batch_scope_counts": {
+      "M1-V03-04": 11,
+      "M1-V04-09": 12,
+      "M1-V04-10": 12
+    },
+    "formal_route": "Current m1-assemble requires a valid accepted producer/counter-review/adjudicator chain for every deterministic batch and has no candidate-root or dry-run option. Re-lock all 182 batch artifacts under current inputs; carry forward unaffected accepted scope conclusions only through real M1 chain review. This is a manifest/receipt rebind count, not a finding that all 2,093 scopes need textual rereading."
+  },
+  "m2_forms": [
+    {
+      "operation": "replace-existing-row",
+      "form_id": "FORM-000201",
+      "item_id": "NOM-001840",
+      "before": {
+        "zh_form": "八极魔君",
+        "relation_type": "title-surface",
+        "first_source_unit": "SU-000151",
+        "context_anchor": "SU-000151-P0006",
+        "source_status": "clean",
+        "notes": "端木极所持稳定尊号；只归人物owner，不把尊号机械拆成另一个姓名。"
+      },
+      "proposed_after": {
+        "zh_form": "八极魔君",
+        "relation_type": "title-surface",
+        "first_source_unit": "SU-000145",
+        "context_anchor": "SU-000145-P0047",
+        "source_status": "clean",
+        "notes": "端木极所持稳定尊号；首见SU-000145-P0047；SU-000151-P0006保留为八极魔君与端木极同位证据；只归人物owner，不把尊号机械拆成另一个姓名。"
+      },
+      "preserved_later_evidence": {
+        "anchor": "SU-000151-P0006",
+        "sha256": "959B2743605DAEA52B4DB11991C1656A49A50A030CD40385D843F0B4504D7B5E"
+      },
+      "item_subject_sha256": {
+        "before": "F800F00D065D0516C531BDAEC97F76DEAF38E73087D161D86066D2F55CC12E72",
+        "after": "5B76414B8A22EF4D1CA40E02B156BE33079A61717B649CB76A6143D42075714E"
+      }
+    },
+    {
+      "operation": "append-new-row",
+      "form_id": "FORM-000552",
+      "item_id": "NOM-001836",
+      "before": null,
+      "proposed_after": {
+        "zh_form": "黑衣魔君",
+        "relation_type": "title-surface",
+        "first_source_unit": "SU-000136",
+        "context_anchor": "SU-000136-P0032",
+        "source_status": "clean",
+        "notes": "上官墨既有称号；SU-000136-P0032为首见表层，SU-000136-P0037与上官墨同现；不另立人物。"
+      },
+      "supporting_anchors": [
+        {
+          "anchor": "SU-000136-P0032",
+          "sha256": "E204AB9D147FC95C5A18424A9B8881F9EBF10E51F8AD988DEA804BFB4882776A"
+        },
+        {
+          "anchor": "SU-000136-P0037",
+          "sha256": "6F8590FA46F6EBD9923386B2A21B9F344D8A4420AF14CD4972A069E3D5830D0A"
+        }
+      ],
+      "item_subject_sha256": {
+        "before": "0395D3025BBEDC84CF4F9319052BE784095BAF5C2EDF2F18FBDFD6782BC99E65",
+        "after": "DC84086FB0824F3958D3264C791E73DA309F4821EBCD157C4528ED0262C632F7"
+      },
+      "availability_checked_against_current_forms_tsv": true
+    }
+  ],
+  "m2_local_evidence_rebinds": {
+    "input_dispositions": {
+      "source_critical_sha256_before": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+      "proposed_source_critical_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+      "one_local_anchor_update": {
+        "group_id": "M2-SCREEN-F388-0203",
+        "input_id": "item:NOM-000604",
+        "mode": "reuse",
+        "required_claim_ids": [
+          "ZHOR-007524"
+        ],
+        "anchor": "SU-000289-P0026",
+        "sha256_before": "D0ECFCC08FED319C9A11304FC45F995162A33595DDCE72AC31942085104075AA",
+        "sha256_after": "47D38C1331E4AEA8270CE6CFA380B82B307ABA2E9B260364862FF3947FD8A9E9"
+      },
+      "other_exact_changed_paragraphs_have_no_M2_disposition_local_anchor": true,
+      "group_count_before": 2118,
+      "group_count_after_expected": 2118,
+      "input_count_before": 3765,
+      "input_count_after_expected": 3765,
+      "input_identity_and_membership_change": false
+    },
+    "supported_chinese_claim_quote_update": {
+      "path": "data/nomenclature/chinese-origins.tsv",
+      "claim_id": "ZHOR-006643",
+      "item_id": "NOM-000604",
+      "status": "supported",
+      "source_id": "SRC-LOCAL-CRITICAL",
+      "minimal_text_delta": {
+        "from": "从化身中期，立刻降低至元婴期。",
+        "to": "从化神中期，立刻降低至元婴期。"
+      },
+      "disposition": "rebind exact quoted critical text; preserve claim meaning, status, and scope"
+    },
+    "unchanged_m2_semantic_anchors": [
+      "NOM-000177/ ZHOR-006261 at SU-000091-P0007",
+      "NOM-000193/ ZHOR-006277 at SU-000103-P0058",
+      "NOM-000435 at SU-000298-P0024"
+    ],
+    "not_found_as_m2_disposition_local_anchors": [
+      "SU-000169-P0097",
+      "SU-000298-P0025"
+    ],
+    "prior_snapshot": {
+      "current_accepted_snapshot_sha256": "104BB46B31D62A64D2AAC727DB822A62C08563DDC6D4506C3D2FB6739B9BD29B",
+      "existing_stage_evidence_prior_sha256": "E32D51DD6AABAD758811C1184CD7CFA0253AC7C8406CC56917D1B3D4AF4F7504",
+      "candidate_requirement": "Do not use either as the new stale predecessor. First lifecycle-close the exact current captured snapshot, archive the exact resulting stale bytes, then bind path and SHA-256 of that archive; value is not yet knowable."
+    },
+    "tp_source_migration": {
+      "constant_from_critical_sha256": "AF04770D092587E455FE8B4D0A1D286EBC73A8B9312AC3E03337B3EB11FA9A46",
+      "currently_accepted_to_critical_sha256": "D7587CC49EF6DF29944F00F8FA821E2333D02A842CB28B13CF98A38037958D00",
+      "candidate_to_critical_sha256": "B57118A8A95AFE2F88562F6E3FE820AC99895927B1752D27B19FEE21139F1EB0",
+      "candidate_requirement": "Preserve the existing accepted migration evidence and update its target to the final current critical hash, with the accepted M1 repair chain as new evidence. Pipeline requires from=constant, to=current critical, and a nonempty locked evidence list. No TP/N0 reread or new external research."
+    }
+  },
+  "combined_rebind_order": [
+    "Complete controlled M1 patch acceptance and one full standard critical generation; establish current M1 gate/receipt state first.",
+    "Build one M2 candidate containing both FORM changes, the one ZHOR quote update, the one M2 local-anchor hash rebind, new current critical and TP migration target, exact archived stale prior_snapshot, and current input/table locks.",
+    "Run one new M2 PROJECT P/C/A chain over 3,765 inputs / 2,118 dispositions, explicitly inheriting unchanged groups and claims; then validate with m2-repair-assemble --dry-run before the authorized transaction.",
+    "After M1/M2 acceptance, downstream M3 package must bind the changed local uses and current critical version; no English proposal or acceptance is made here."
+  ],
+  "uncomputed_until_authorized_full_candidate_exists": [
+    "new M1 global lock hashes and 182 batch input-manifest subjects (IDs/content may be finalized by M1 P/C/A)",
+    "new M2 input-dispositions whole-file hash and screening hash",
+    "new M2 PROJECT input manifest and full Chinese projection/subject",
+    "new M2 snapshot hash and gate lock",
+    "exact stale predecessor archive path/hash"
+  ]
+}

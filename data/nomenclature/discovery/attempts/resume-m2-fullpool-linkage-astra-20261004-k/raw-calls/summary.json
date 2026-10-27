@@ -1,0 +1,67 @@
+{
+  "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "workers": 1,
+  "stopped": false,
+  "controller_error": null,
+  "finished_at": "2026-10-04T06:35:14.322332+00:00",
+  "jobs": [
+    {
+      "status": "completed",
+      "owner_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+      "started_at": "2026-10-04T06:04:07.560781+00:00",
+      "prompt_path": ".\\data\\cli-construction\\m2-fullpool-linkage-astra-continuation-20261004.txt",
+      "prompt_sha256": "e311988a2ee29818625f16c0135deb998b3f5efea0529fb90da4a875beb296fb",
+      "task_id": "01a10583-3695-79f0-ab78-32f481afadbd",
+      "requested_model": "gpt-6-astra",
+      "requested_effort": "xhigh",
+      "workflow": "construction",
+      "execution_access": "user-authorized invocation-local full access; scope is instruction-enforced",
+      "args": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\8aaf1547b825b104\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "danger-full-access",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"live\"",
+        "--cd",
+        ".\\build\\cli-construction\\resume-m2-fullpool-linkage-astra-20261004-k\\job-01",
+        "--output-last-message",
+        ".\\build\\cli-construction\\resume-m2-fullpool-linkage-astra-20261004-k\\job-01\\result.md",
+        "--json",
+        "--color",
+        "never",
+        "-"
+      ],
+      "usage": [
+        {
+          "input_tokens": 4267822,
+          "cached_input_tokens": 4104960,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 39333,
+          "reasoning_output_tokens": 12597
+        }
+      ],
+      "literary_status": "unaccepted construction output",
+      "pid": 53992,
+      "exit_code": 0,
+      "result_sha256": "35e5b0797f9becf4d9fb38df4a243aa79f8f96bd898c4361da6d9d84ce077be4",
+      "finished_at": "2026-10-04T06:35:14.320418+00:00",
+      "elapsed_seconds": 1866.768
+    }
+  ],
+  "note": "Execution evidence only; not literary coverage, acceptance, or per-request credit attribution."
+}

@@ -1,0 +1,48 @@
+--- a/tests/test_m2_recovery_successor.py
++++ b/tests/test_m2_recovery_successor.py
+@@ -3,6 +3,7 @@
+ 
+ import copy
+ import unittest
++from pathlib import Path
+ from unittest import mock
+ 
+ from scripts import novel_pipeline as pipeline
+@@ -15,16 +16,30 @@
+         cls.path = pipeline.M2_RECOVERY_ROUTE_SUCCESSOR_PATH
+         cls.successor = pipeline.load_json(cls.path)
+         cls.prior = pipeline.load_json(pipeline.M2_ACCIDENTAL_PREWRITE_CONTINUATION_PATH)
+-        cls.raw = pipeline.TASK_RECEIPTS_PATH.read_bytes()
++        # Exercise the exact historical M0 transition using the accepted M1
++        # merge's byte-locked predecessor, not the live post-M1 registry.
++        before_root = pipeline.ROOT / "build/cli-construction/root-m1-merge-20261003-a/before"
++        cls.raw = (before_root / "data/governance/task-receipts.tsv").read_bytes()
++        cls.gate_raw = (before_root / "data/editorial/gate.json").read_bytes()
++        assert pipeline.sha256_bytes(cls.raw) == cls.successor["current_governance_prestate"]["task_receipts"]["sha256"]
++        assert pipeline.sha256_bytes(cls.gate_raw) == cls.successor["current_governance_prestate"]["gate"]["sha256"]
+         cls.receipts = pipeline.validate_task_receipts()
+-        cls.gate = pipeline.load_json(pipeline.GATE_PATH)
++        cls.gate = __import__("json").loads(cls.gate_raw)
+ 
+     def authority(self, *, receipts=None, gate=None):
+-        return composite_authority(
+-            pipeline, self.path,
+-            self.receipts if receipts is None else receipts,
+-            self.gate if gate is None else gate,
+-        )
++        real_read = Path.read_bytes
++        def historical_read(path):
++            if path == pipeline.TASK_RECEIPTS_PATH:
++                return self.raw
++            if path == pipeline.GATE_PATH:
++                return self.gate_raw
++            return real_read(path)
++        with mock.patch.object(Path, "read_bytes", historical_read):
++            return composite_authority(
++                pipeline, self.path,
++                self.receipts if receipts is None else receipts,
++                self.gate if gate is None else gate,
++            )
+ 
+     def test_exact_prior_registry_bytes_reconstructed(self):
+         restored = restore_registry_bytes(self.raw, self.successor["registry_transition"])

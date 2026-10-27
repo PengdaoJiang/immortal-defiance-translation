@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/immortal-defiance/chinese-alignment-record.schema.json",
+  "title": "Chinese full-text alignment review record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scope_id",
+    "kind",
+    "volume_id",
+    "declared_chapter",
+    "declared_occurrence",
+    "review_status",
+    "source_critical_sha256",
+    "producer_receipt_id",
+    "review_receipt_id",
+    "adjudication_receipt_id",
+    "dossier_path",
+    "updated_at",
+    "issue_ids",
+    "notes"
+  ],
+  "properties": {
+    "scope_id": { "type": "string", "pattern": "^(PT-000001|V[0-9]{2}|SU-[0-9]{6})$" },
+    "kind": { "enum": ["paratext", "volume-heading", "source-unit"] },
+    "volume_id": { "type": "string" },
+    "declared_chapter": { "type": "string" },
+    "declared_occurrence": { "type": "string" },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "scanned",
+        "repaired",
+        "needs-review",
+        "unresolvable",
+        "approved"
+      ]
+    },
+    "source_critical_sha256": { "type": "string" },
+    "producer_receipt_id": { "type": "string" },
+    "review_receipt_id": { "type": "string" },
+    "adjudication_receipt_id": { "type": "string" },
+    "dossier_path": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "issue_ids": { "type": "string" },
+    "notes": { "type": "string" }
+  }
+}

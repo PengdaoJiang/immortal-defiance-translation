@@ -1,0 +1,77 @@
+{
+  "adjudicator_task_id": "01a13477-c492-7d42-9343-24d50b9a2281",
+  "status": "pass",
+  "scope": "local mechanical format, exact linkage, source-window equivalence and locked bytes only",
+  "checks": {
+    "identity_equals_own_host_event": true,
+    "three_distinct_real_tasks": true,
+    "exact_P_hash": true,
+    "exact_C_hash": true,
+    "exact_C_output_lock": true,
+    "exact_subject_binding": true,
+    "batch_subject_recomputed_from_P_item_hashes": true,
+    "manifest_canonical_recomputed": true,
+    "445_unique_items": true,
+    "445_exact_P_C_item_subject_pairs": true,
+    "445_exact_selected_REND": true,
+    "substantive_authored_reasons_all_present": true,
+    "exact_rework_members": true,
+    "443_accepted_2_rework": true,
+    "package_rework_closed_not_conditional": true,
+    "current_pipeline_A_root_required_keys": true,
+    "current_pipeline_A_item_required_keys": true,
+    "A_root_contract": true,
+    "TSV_exactly_matches_JSON": true,
+    "all_input_and_C_output_bytes_match": true,
+    "findings_match_A": true,
+    "F01_exact_conflicting_field_present": true,
+    "F02_exact_conflicting_field_present": true,
+    "905_aggregate_records": true,
+    "7_N4_records": true,
+    "8_P_operations": true,
+    "4_lineage_records": true,
+    "8_operations_match_current_fields": true,
+    "69_source_window_paragraphs": true,
+    "69_current_critical_text_matches": true
+  },
+  "errors": [],
+  "input_lock_entries": 234,
+  "input_hash_mismatches": [],
+  "C_output_files": 19,
+  "item_count": 445,
+  "counts": {
+    "accepted": 443,
+    "rework-required": 2
+  },
+  "substantive_issues_disposition": "F01/F02 remain real rework findings; a passing delivery-format check does not accept the attempted package.",
+  "pipeline_schema_constants": {
+    "M3_N2N4_ADJUDICATION_REQUIRED_KEYS": [
+      "batch_id",
+      "disposition",
+      "dossier_type",
+      "item_adjudications",
+      "producer_receipt_id",
+      "review_output_sha256",
+      "review_receipt_id",
+      "schema_version",
+      "stage",
+      "subject_sha256"
+    ],
+    "M3_N2N4_ITEM_ADJUDICATION_REQUIRED_KEYS": [
+      "disposition",
+      "item_id",
+      "item_subject_sha256",
+      "selected_rendering_id"
+    ]
+  },
+  "source_window_paragraphs": 69,
+  "checks_not_claimed": [
+    "full validate_m3_n2n4_batch_artifacts against installed formal tables and registered receipts",
+    "individual subject regeneration from formal tables",
+    "new M2 guard or whole M2 acceptance",
+    "literary truth by deterministic code",
+    "all-18-package delivery acceptance",
+    "M3 PROJECT acceptance"
+  ],
+  "output_hash_mismatches": []
+}

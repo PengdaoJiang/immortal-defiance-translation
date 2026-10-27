@@ -1,0 +1,53 @@
+{
+  "checks": {
+    "ap_94_literary_records_equal_n": true,
+    "94_distinct_choices_and_strategies": true,
+    "14_forms": true,
+    "all_strategies_legal": true,
+    "exact_28_empty_owners": true,
+    "66_existing_owner_pointers_equal_current": true,
+    "28_empty_owners_null_equals_empty_string": true,
+    "28_owner_identity_anchor_equal_current": true,
+    "28_owner_categories_compatible": true,
+    "owner_id_unique": true,
+    "B571_critical": true,
+    "D82B_snapshot": true,
+    "28_proposed_ids_clear_root_and_v": true,
+    "all_3_current_bindings": true,
+    "nine_old_rows_exist_and_same_english": true
+  },
+  "failed": [],
+  "binding_checks": [
+    {
+      "id": "M1-01",
+      "source_anchor": "SU-000289-P0026",
+      "selector_unique": true,
+      "span_exact": true,
+      "paragraph_hash_exact": true,
+      "patch_ids_exact": true
+    },
+    {
+      "id": "M1-02",
+      "source_anchor": "SU-000169-P0097",
+      "selector_unique": true,
+      "span_exact": true,
+      "paragraph_hash_exact": true,
+      "patch_ids_exact": true
+    },
+    {
+      "id": "M1-03",
+      "source_anchor": "SU-000298-P0025",
+      "selector_unique": true,
+      "span_exact": true,
+      "paragraph_hash_exact": true,
+      "patch_ids_exact": true
+    }
+  ],
+  "strategy_counts": {
+    "semantic-calque": 53,
+    "hybrid": 22,
+    "descriptive-compound": 13,
+    "literary-neologism": 6
+  },
+  "note": "No QA gate/subject/receipt, no literary verdict by code. A prior raw pointer comparison reported false because 28 ap nulls differ from formal empty strings; nonempty pointers are compared separately here."
+}

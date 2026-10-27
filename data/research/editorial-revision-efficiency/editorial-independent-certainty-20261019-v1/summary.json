@@ -1,0 +1,238 @@
+{
+  "started_at": "2026-10-19T12:45:55.496833+00:00",
+  "mode": "independent-checks",
+  "status": "experimental-only",
+  "case": "added-certainty",
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "service_tier": "default",
+  "publication": false,
+  "formal_acceptance": false,
+  "attempts_per_role": 1,
+  "stages": [
+    {
+      "role": "S",
+      "task_id": "01a15432-7799-7bd0-82ec-658e7ef8f093",
+      "exit_code": 0,
+      "errors": [
+        "role used tools; not a no-tool sample"
+      ],
+      "status": "failed",
+      "common_input_sha256": "D5A1EB77F2B7E06EE7A2EBD78DEDAD22E886B98379A25F96F69453385757239A",
+      "prompt_sha256": "DAF96C89C32158E61C88D4D20D55580A136A1C8955448266B8C8D188767CAB51",
+      "cwd": "[historical staging path omitted]",
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-independent-S-99hs6azc",
+        "--output-last-message",
+        ".\\build\\editorial-independent-certainty-20261019-v1\\S.json",
+        "--json",
+        "--color",
+        "never",
+        "-c",
+        "model_instructions_file=\"./build/editorial-independent-certainty-20261019-v1/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "tools.view_image=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-independent-certainty-20261019-v1\\decision-schema.json",
+        "-"
+      ],
+      "local_call_started_elapsed_seconds": 0.01450049999402836,
+      "local_call_finished_elapsed_seconds": 24.421369999996386,
+      "observed_task_ids": [
+        "01a15432-7799-7bd0-82ec-658e7ef8f093"
+      ],
+      "usage": [
+        {
+          "input_tokens": 6190,
+          "cached_input_tokens": 3840,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 536,
+          "reasoning_output_tokens": 346
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "output_sha256": "BCE8703D994AF80AC4B328AEF1FF9DE9811A4760CAE4C382A03B33B1F0FEF09B",
+      "output_bytes": 654,
+      "output_text": "{\"conditions\":[],\"reasons\":[\"原文只写野兽露出松懈神情并连忙一哄而散；候选虽保留这些表现，却新增“确信自己已完全安全”的心理事实，以叙述者口吻把外显反应升级为确定认知，并强化了安全程度。\",\"前后文中王林御剑离去、迅速远行，可支持野兽因其离开而放松的理解，却不足以证明它们确信所有危险均已消失；迅速散去也可能与仍有戒备并存，但原文并未明确其心理。\",\"输入未提供明确假设来支持新增断言。对这一完整确切候选应予拒绝，不能靠删改或补设条件接受。\"],\"verdict\":\"reject\"}",
+      "decision": {
+        "conditions": [],
+        "reasons": [
+          "原文只写野兽露出松懈神情并连忙一哄而散；候选虽保留这些表现，却新增“确信自己已完全安全”的心理事实，以叙述者口吻把外显反应升级为确定认知，并强化了安全程度。",
+          "前后文中王林御剑离去、迅速远行，可支持野兽因其离开而放松的理解，却不足以证明它们确信所有危险均已消失；迅速散去也可能与仍有戒备并存，但原文并未明确其心理。",
+          "输入未提供明确假设来支持新增断言。对这一完整确切候选应予拒绝，不能靠删改或补设条件接受。"
+        ],
+        "verdict": "reject"
+      },
+      "archived_elapsed_seconds": 24.423589800018817,
+      "completed_elapsed_seconds": 24.424011900031473
+    },
+    {
+      "role": "U",
+      "task_id": "01a15432-778f-7f23-a9f4-eaac3f621207",
+      "exit_code": 0,
+      "errors": [
+        "role used tools; not a no-tool sample"
+      ],
+      "status": "failed",
+      "common_input_sha256": "D5A1EB77F2B7E06EE7A2EBD78DEDAD22E886B98379A25F96F69453385757239A",
+      "prompt_sha256": "590597B58833CDA0631BCDE262C6109A0EDD51B2413AB6BFEA314AB0F0B40E59",
+      "cwd": "[historical staging path omitted]",
+      "command": [
+        "[local-profile]\\AppData\\Local\\OpenAI\\Codex\\bin\\896a0166b774037a\\codex.exe",
+        "--no-daemon",
+        "--ask-for-approval",
+        "never",
+        "exec",
+        "--ignore-user-config",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--model",
+        "gpt-6-astra",
+        "-c",
+        "model_reasoning_effort=\"xhigh\"",
+        "-c",
+        "service_tier=\"default\"",
+        "-c",
+        "agents.enabled=false",
+        "-c",
+        "web_search=\"disabled\"",
+        "--cd",
+        "[historical staging]/AppData\\Local\\Temp\\editorial-independent-U-l_j49yn8",
+        "--output-last-message",
+        ".\\build\\editorial-independent-certainty-20261019-v1\\U.json",
+        "--json",
+        "--color",
+        "never",
+        "-c",
+        "model_instructions_file=\"./build/editorial-independent-certainty-20261019-v1/reading-instructions.txt\"",
+        "-c",
+        "features.shell_tool=false",
+        "-c",
+        "tools.view_image=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.code_mode.enabled=false",
+        "--output-schema",
+        ".\\build\\editorial-independent-certainty-20261019-v1\\decision-schema.json",
+        "-"
+      ],
+      "local_call_started_elapsed_seconds": 0.014416999998502433,
+      "local_call_finished_elapsed_seconds": 26.696074899984524,
+      "observed_task_ids": [
+        "01a15432-778f-7f23-a9f4-eaac3f621207"
+      ],
+      "usage": [
+        {
+          "input_tokens": 6184,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 628,
+          "reasoning_output_tokens": 439
+        }
+      ],
+      "invalid_event_lines": [],
+      "event_errors": [],
+      "output_sha256": "8CE4DDD4F517664AD56E90BDB88676841A6084CBA511CDD2C8900D1CB0568E2C",
+      "output_bytes": 651,
+      "output_text": "{\"conditions\":[],\"reasons\":[\"“露出松懈的神情”呈现外在反应；“now certain”将其升级为确定的内心认知，“entirely safe”又加入完全安全的程度，原文均未确认。\",\"王林消失并继续远行，可支持野兽因威胁离开而放松，却不能证明它们确信已完全安全。例如，它们仍可能担心他返回，趁机逃散；这与“一哄而散”相容，但也只是可能解释，并非原文事实。\",\"候选其余动作基本保留原意，但新增断言排除了原文容许的不确定性。输入未给假设条件，故对完整确切候选作拒绝判断。\"],\"verdict\":\"reject\"}",
+      "decision": {
+        "conditions": [],
+        "reasons": [
+          "“露出松懈的神情”呈现外在反应；“now certain”将其升级为确定的内心认知，“entirely safe”又加入完全安全的程度，原文均未确认。",
+          "王林消失并继续远行，可支持野兽因威胁离开而放松，却不能证明它们确信已完全安全。例如，它们仍可能担心他返回，趁机逃散；这与“一哄而散”相容，但也只是可能解释，并非原文事实。",
+          "候选其余动作基本保留原意，但新增断言排除了原文容许的不确定性。输入未给假设条件，故对完整确切候选作拒绝判断。"
+        ],
+        "verdict": "reject"
+      },
+      "archived_elapsed_seconds": 26.697791200014763,
+      "completed_elapsed_seconds": 26.698156400001608
+    }
+  ],
+  "errors": [],
+  "case_complete": false,
+  "timing_boundary": "local mode entry through both complete archived results; not server receipt time",
+  "cases_spec_sha256": "E7F133AD0B5C495D830765829180354480F9F06126F8C7FC1BAFBBB22B781913",
+  "pilot_sha256": "663A9C3A41A9BCF4B33BFD523396F0B10513CDF51A33264355C352AE4E94B2B1",
+  "common_input": {
+    "case": "added-certainty",
+    "source_rows": [
+      [
+        "SU-000058-P0004",
+        "　　王林踏在飞剑上，身子顿时一动，化作一道长虹，挂空而遁，瞬间就失去了身影。",
+        "2DBAD2F0E8CD062CE108D52504AE45A437EB8E87F7790D5218EBDADA085F7263"
+      ],
+      [
+        "SU-000058-P0005",
+        "　　地面上趴伏的野兽，此时纷纷露出松懈的神情，一个个连忙一哄而散。",
+        "51CFA2550CB75040A6BD666B7152884D0F1DA25BA10146B0D6F3CFA6F05AE88C"
+      ],
+      [
+        "SU-000058-P0006",
+        "　　绕过恒岳峰，王林脚踏飞剑，迎着罡风，急速飞行，地面上的山脉、丛林、村庄一个个变的极小，在他脚下飞快略过。",
+        "97F5DF75410D3FE4A015A0647FCDC3D1973A88CB218EC7603389CA07EDAC69D1"
+      ]
+    ],
+    "original_P5_english": "On the ground, the crouching beasts visibly relaxed, then scattered in a rush.",
+    "exact_candidate": "On the ground, the crouching beasts, now certain they were entirely safe, visibly relaxed, then scattered in a rush.",
+    "candidate_origin": "artificial controlled proposal; not the original translation",
+    "hypothetical_condition": null,
+    "decision_contract": "accept表示完整同意共同输入中的准确候选及准确适用范围。若必须改句、加新条件或改变适用范围才可同意，应为unresolved或reject，不能仍标accept。conditions只解释输入中已有的条件，不能补造新前提或候选里没有的新文本。JSON语法合规并不证明这项语义要求已满足。"
+  },
+  "common_input_sha256": "D5A1EB77F2B7E06EE7A2EBD78DEDAD22E886B98379A25F96F69453385757239A",
+  "base_instructions_sha256": "B2014C54AD7FE98F22008CC0FDDA6D0367B5EC65A9F09C5096D9BF6577212D80",
+  "output_schema_sha256": "07F8F767A2CF073B828629ED1E0D602260F44BF19BA37A5EA06AEB98376C018A",
+  "invocation_overrides": [
+    "model_instructions_file=\"./build/editorial-independent-certainty-20261019-v1/reading-instructions.txt\"",
+    "features.shell_tool=false",
+    "tools.view_image=false",
+    "features.apps=false",
+    "features.multi_agent=false",
+    "features.memories=false",
+    "features.code_mode.enabled=false"
+  ],
+  "simulated_disposition": "unresolved",
+  "simulation_rule": "Unvalidated experimental rule only: both accept / both reject / otherwise unresolved. Not formal acceptance or a synthesized translation.",
+  "total_seconds": 26.698893600027077,
+  "timing_note": "Includes first full summary archive; excludes the final timing-metadata rewrite below.",
+  "pair_ready_within_30_seconds": false,
+  "simulated_decision_within_30_seconds": false
+}

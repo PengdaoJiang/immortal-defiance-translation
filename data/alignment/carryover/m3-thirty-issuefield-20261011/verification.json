@@ -1,0 +1,45 @@
+{
+  "task_id": "01a129e0-09df-7372-bcd4-245b735bda10",
+  "verification_kind": "producer self-check, not independent C/A",
+  "pipeline_sha256": "B614575A80AB01119019D0C228A26513F5DC1909D8489F4886DADA2D937E761A",
+  "standard_functions": [
+    "validate_baseline_manifest",
+    "read_and_validate_baseline",
+    "apply_patches",
+    "segment_corpus",
+    "chinese_alignment_scopes",
+    "chinese_alignment_batches",
+    "chinese_alignment_batch_input_manifest",
+    "governed_subject_sha256",
+    "chinese_alignment_batch_subject_sha256",
+    "validate_chinese_alignment"
+  ],
+  "batch_scope_count": 12,
+  "old_subject_sha256": "60D6CB3C72A43445C52A2AA5A826147D5F291871F36095D3938F045D4010682C",
+  "new_subject_sha256": "E719EA6E67EB4AD53B3F414D7A8FD8403709FCD0D406142715BDABD5C2045FC7",
+  "old_scope_subject_sha256": "7F187001844867029B5332F39DA6C433C30F7654DAD038332007C183A183C4A2",
+  "new_scope_subject_sha256": "DA2DB99156BABD4EC13053265EDD09454E5E7FC0A41F15B3736B63E3F55FFFEE",
+  "manifest_sha256": "C345A5178F6D0A80ACEFC6F841F7C1C86D6E2470300672A38CFEF37D19DB0EE7",
+  "candidate_critical_sha256": "D9A4BA1E983D8203C10B68246C46C6D9B4AC57178AB8D226A1EAE6D2E31F005A",
+  "other_11_scope_record_bytes_equal": true,
+  "all_notes_status_sourcehash_unchanged": true,
+  "only_governed_change": "SU-001103.issue_ids",
+  "source_patches_changed": 0,
+  "formal_files_written": 0,
+  "inherited_inputs_unchanged": true,
+  "validator_before_field_errors": [
+    "SU-001103.before.tsv:2: ISSUE-M3-PERSONS-ZH-20261007-BT-06 is not linked to SU-001103 as an unresolved source condition",
+    "SU-001103.before.tsv:2: ISSUE-M3-PERSONS-ZH-20261007-BT-06 is not an open/accepted unresolved issue",
+    "SU-001103.before.tsv:2: ISSUE-M3-PERSONS-ZH-20261007-BT-07 is not linked to SU-001103 as an unresolved source condition",
+    "SU-001103.before.tsv:2: ISSUE-M3-PERSONS-ZH-20261007-BT-07 is not an open/accepted unresolved issue"
+  ],
+  "validator_after_field_errors": [],
+  "validator_after_valid": false,
+  "validator_after_complete_for_translation": false,
+  "validator_after_remaining_errors": [
+    "M1-V08-20: final status is batch-atomic; nonfinal or missing scopes ['SU-001104', 'SU-001105', 'SU-001106', 'SU-001107', 'SU-001108', 'SU-001109', 'SU-001110', 'SU-001111', 'SU-001112', 'SU-001113', 'SU-001114']"
+  ],
+  "limitation": "仅一行字段核对，批剩余11scope未放入该临时表，完整batch与M1接受QA尚未运行；无新C/A。",
+  "m1_assemble_run": false,
+  "new_counter_or_adjudication_artifacts_created": false
+}

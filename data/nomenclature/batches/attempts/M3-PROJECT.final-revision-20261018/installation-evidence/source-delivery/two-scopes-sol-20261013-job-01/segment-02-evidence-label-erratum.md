@@ -1,0 +1,1 @@
+2026-10-13，task 01a1342b-842b-73c3-991b-4ffb0bdd8b6b。segment-02已冻字节不改。其evidence.json的键candidate_producer_sha256误标为producer，实为actual_use_path所指actual-use-current.jsonl文件SHA；请按同文件已记录的actual_use_path解释，该SHA不是producer签名。准确MEASURES producer仍是派单v8的3B96406FF4FBC8E2A62BCC7489816E7A84F432A8DD875EBDDBD04979D1FC9223。所保存第948行、五旧槽、五当前段及段锁不受此标签误写影响。

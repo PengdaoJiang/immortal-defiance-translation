@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "artifact": "Finite independent mechanical verification of DV candidate-delivery-v7",
+  "status": "verified within declared mechanical scope; not acceptance, receipt, P, C, or A",
+  "subject": {
+    "path": "build/cli-construction/m3-current-adjudications-consolidation-20261011-dv/job-01/candidate-delivery-v7",
+    "handoff_sha256": "27DDCEE58CCDD93AC6FD94D23611F4D8132A7CEEB9467ACA0C1685403480AAE6",
+    "delivery_sha256": "495EEA3FC78515C3DF6DC46C7F25F2A40F8949DBD6ED81831FC0AC13C4183395",
+    "input_locks_sha256": "4D9268B498C650E7D46BC47B833D3D913E1D9BCFCE51D9DDD2281F51B201FF34",
+    "mechanical_checks_sha256": "FC9780F7C943348F55286E1CE182BF1DFC658808AC1BB303D7E56FA7C9F336C0",
+    "original_reproduction_script_sha256": "7637DED6CF7E805CFF6B0DA9147E4D5C02DFCD5217B4271871BAD8AB2DF29274"
+  },
+  "checks": [
+    {
+      "id": "DV-input-lock",
+      "status": "match",
+      "observed": "104/104 inputs exist and match locked byte sizes and SHA-256 values"
+    },
+    {
+      "id": "DV-output-lock",
+      "status": "match",
+      "observed": "138/138 outputs exist and match locked byte sizes and SHA-256 values"
+    },
+    {
+      "id": "DM-source-lock",
+      "status": "match",
+      "observed": "200/200 source-lock paths exist and match SHA-256 values"
+    },
+    {
+      "id": "DV-preparation-checks",
+      "status": "match",
+      "observed": "29 passed, 0 failed, all recorded checks true"
+    },
+    {
+      "id": "DM-base-output-lock",
+      "status": "match_with_two_declared_extensions",
+      "observed": "98/100 base output locks remain byte-identical; candidate/research/sources.tsv has five A-mapped additions; delivery.md is replaced with the consolidated delivery note"
+    },
+    {
+      "id": "DM-field-operations",
+      "status": "match_after_path_normalization",
+      "observed": "1309 DV and DM operation rows are equal after normalizing only their V-root path; 859 row records differ textually only at row_diff_source.path"
+    },
+    {
+      "id": "DM-owner-and-retired-application",
+      "status": "match",
+      "observed": "171 owner records and 30 retired-field records are byte-identical to DM"
+    },
+    {
+      "id": "twelve-base-tables",
+      "status": "match_with_declared_source_additions",
+      "observed": "11/12 tables are byte-identical to DM; all 832 prior source rows are unchanged, with exactly five 0079 A-mapped rows appended"
+    },
+    {
+      "id": "A-layer-index",
+      "status": "locked_index_only",
+      "observed": "60 A-document references (18 package, 22 overlay, 19 Chinese, 1 mechanical); all 60 effective A source path/hash pairs are present in the input lock"
+    },
+    {
+      "id": "0079-item-and-form-scope",
+      "status": "match",
+      "observed": "94 item records, 94 AP projections, 14 current form IDs"
+    },
+    {
+      "id": "0079-actual-use-map",
+      "status": "byte_identical",
+      "observed": "9666 rows and exact SHA-256 B4B8E6A4AD00C5BDE767A294FD97D5D24D791954373B1E0A249EFAEA093F415B"
+    },
+    {
+      "id": "0079-route-layers",
+      "status": "match_with_separate_overlay",
+      "observed": "1638 inherited route rows; three A-approved replacements remain in the separately locked overlay; four R06 pending field masks preserve anchors, spans, surfaces, and paragraph hashes"
+    },
+    {
+      "id": "0079-BA-field-priority",
+      "status": "match",
+      "observed": "17 overrides; 27 set operations and 3 removals match both current item and AP records"
+    },
+    {
+      "id": "0079-rendering-projection",
+      "status": "job_local_with_one_explicit_hold",
+      "observed": "85 historical AP gaps; 94 current decisions, 84 local keys, 9 preserved exact rows, 1 revised AP proposal; NOM-000952 has no English and is not installable; no official REND/TERM ID allocated"
+    },
+    {
+      "id": "0079-source-projection",
+      "status": "match_with_bounded_exclusion",
+      "observed": "Five proposed A-mapped source rows; zero positive ENPR rows; Durrant-Williams excluded and unread"
+    },
+    {
+      "id": "CX-organization-payloads",
+      "status": "byte_structurally_identical",
+      "observed": "All 37 candidate payloads equal their CX P payloads; seven bounded keys remain separate dispositions; two R040 use addenda are byte-identical to CX"
+    },
+    {
+      "id": "DG-east-sea-successor",
+      "status": "single_field_applied",
+      "observed": "One successor, NOM-000544.notes; candidate table and candidate-row-changes match the C-reviewed/A-adopted value; no key overlap with the CX 37-row payload"
+    },
+    {
+      "id": "artifact-chinese-layer",
+      "status": "match",
+      "observed": "Six adopted notes, seven local-use attachments, two held notes; adopted bytes and attachment selectors match P payloads; both held hashes match the withheld P values"
+    },
+    {
+      "id": "isolated-replay",
+      "status": "match",
+      "observed": "independent02 rebuilt 104 inputs and 138 outputs; its 138/138 output locks validate and its 29 checks pass"
+    },
+    {
+      "id": "replay-output-byte-comparison",
+      "status": "metadata_only_differences",
+      "observed": "125 outputs byte-identical; 9 more byte-identical after job/path/task/time normalization; the four remaining differences are expected lock metadata"
+    },
+    {
+      "id": "full-M3-materialization-and-actual-use-QA",
+      "status": "not_claimed",
+      "observed": "60 A references and the 0079 sidecar do not establish a complete 3318-active-object table assembly or full actual-use QA"
+    }
+  ],
+  "limitations": [
+    "Mechanical identity, hashes, linkage, counts, exact sidecar projection, and reproducibility were checked; literary claims and English choices were not re-adjudicated.",
+    "The replay is isolated to this job. No m3-assemble, official table write, source patch install, formal receipt, M3 acceptance, M4/TP5, pilot translation, or translation output was produced.",
+    "The D9A4 source candidate remains separate and pending; the active baseline remains B571 / 7A44 / D82B / F0CA."
+  ]
+}
