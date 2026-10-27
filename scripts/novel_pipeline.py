@@ -12633,6 +12633,11 @@ def require_m2_external_acceptance_for_m3(snapshot_path: Path) -> dict[str, Any]
                 "chinese_research_complete": True, "acceptance_profile": M2_EXTERNAL_PROFILE,
                 "source_critical_sha256": critical_sha256, "chinese_projection_sha256": projection,
                 "item_count": len(item_owners), "external_screening": external,
+                # Exact inherited Chinese responsibility, from the already verified
+                # signed M2 original, not today's mutable NAME values or registry.
+                "inherited_name_review_receipt_ids": {
+                    row["name_analysis_id"]: row["review_receipt_id"]
+                    for row in signed_tables["name-analysis"]},
                 "m2_snapshot": {"valid": True, "status": "captured", "complete": True,
                                 "receipt_chain_accepted": True, "errors": []},
                 "historical_research_revalidated": False, "errors": []}
@@ -13961,6 +13966,30 @@ def _is_supported_numeric_title_name(
     )
 
 
+def _m3_inherited_current_receipt_inputs(
+    tables: dict[str, list[dict[str, str]]], m2_snapshot: dict[str, Any],
+    inherited_current_m2: dict[str, Any],
+) -> list[Any]:
+    """Select current English edges, not signed inherited Chinese history.
+
+    The caller has verified the real current M2 guard AND exact candidate
+    Chinese equality. Unknown new references remain explicit selections; this
+    never intersects IDs with a registry or treats a row's status as acceptance.
+    """
+    baseline = inherited_current_m2.get("inherited_name_review_receipt_ids")
+    if (inherited_current_m2.get("validation_scope") != "accepted-current-m2-inheritance"
+            or not inherited_current_m2.get("valid") or not isinstance(baseline, dict)
+            or any(row["name_analysis_id"] not in baseline for row in tables["name-analysis"])):
+        raise PipelineError("Current M3 receipt selection requires the exact verified M2 NAME responsibilities")
+    return [{
+        "dossiers": [row for row in tables["dossiers"]
+                     if row["stage"] == "M3" and row["status"] != "superseded"],
+        "rendering-candidates": [row for row in tables["rendering-candidates"] if row["status"] == "approved"],
+        "name-analysis": [row for row in tables["name-analysis"]
+                          if row["review_receipt_id"] and row["review_receipt_id"] != baseline[row["name_analysis_id"]]],
+    }, m2_snapshot]
+
+
 @_with_m3_receipt_evidence
 @_with_nomenclature_receipt_context
 def validate_nomenclature(
@@ -14079,13 +14108,11 @@ def validate_nomenclature(
         )
         for name in NOMENCLATURE_TABLE_SCHEMAS
     }
-    # The accepted-current M2 guard below independently checks Chinese
-    # inheritance. Its English successor consumes the actual current/candidate
-    # table references, not every retired output ever registered in the project.
-    receipts = (_validate_document_receipts(
-        [tables, load_json(effective_m2_snapshot_path)], receipt_path)
-        if inherit_current_m2 else validate_task_receipts(receipt_path))
-    if not receipts["valid"]:
+    # Inherited Chinese references belong to the verified current M2, not
+    # necessarily to the current M3 registry. Select English edges only after
+    # that guard and candidate Chinese equality have actually succeeded below.
+    receipts = None if inherit_current_m2 else validate_task_receipts(receipt_path)
+    if receipts is not None and not receipts["valid"]:
         errors.extend(f"Codex task receipts: {message}" for message in receipts["errors"])
     m3_m2_reuse_scope = object()
     m3_m2_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None
@@ -14154,6 +14181,11 @@ def validate_nomenclature(
             normalized, source_versions[1], external_screening=inherited_current_m2["external_screening"])
         if projection != inherited_current_m2["chinese_projection_sha256"]:
             raise PipelineError("M3 candidate changes the accepted M2 Chinese projection")
+        receipts = _validate_document_receipts(
+            _m3_inherited_current_receipt_inputs(
+                tables, load_json(effective_m2_snapshot_path), inherited_current_m2), receipt_path)
+        if not receipts["valid"]:
+            errors.extend(f"Codex task receipts: {message}" for message in receipts["errors"])
     successor_english_preserved = False
     if _m2_successor_candidate:
         if not external_route or not _chinese_only:
