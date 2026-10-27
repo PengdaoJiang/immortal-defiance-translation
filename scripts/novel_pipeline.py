@@ -160,6 +160,39 @@ def _with_nomenclature_receipt_context(function):
     return validate
 
 
+def _validate_document_receipts(
+    document: Any, receipt_path: Path | None = None,
+) -> dict[str, Any]:
+    """Check the registry, but open only this consumer's explicit receipt chains.
+
+    Nested sample chains are included. This selects evidence, not acceptance:
+    the caller must still check its scope, subject, status and independent roles.
+    No path search, lifecycle-status exclusion or historical-output fallback.
+    """
+    ids: set[str] = set()
+    def collect(value: Any) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if (isinstance(key, str) and (key == "receipt_id" or key.endswith("_receipt_id"))
+                        and isinstance(child, str) and child):
+                    ids.add(child)
+                elif isinstance(child, (dict, list)):
+                    collect(child)
+        elif isinstance(value, list):
+            for child in value:
+                collect(child)
+    collect(document)
+    malformed = {value for value in ids if not re.fullmatch(r"RCP-[0-9]{8}-[0-9]{4}", value)}
+    report = _pipeline_governance.validate_selected_task_receipts(
+        ids - malformed, receipt_path or TASK_RECEIPTS_PATH, workspace_root=ROOT,
+        include_review_ancestors=True,
+    )
+    if malformed:
+        report["errors"].append("Consumer has invalid receipt references: " + ", ".join(sorted(malformed)))
+        report["valid"] = False
+    return report
+
+
 def _receipt_output_path_is_staging(output_path: str) -> bool:
     """Re-export staging detection while honoring the active workspace root."""
     return _governance_receipt_output_path_is_staging(
@@ -3568,12 +3601,19 @@ def validate_translation_units(
     status_path: Path = ALIGNMENT_STATUS_PATH,
     pilot_entry_authorized: bool = True,
     formal_entry_authorized: bool = True,
+    validation_only: bool = False,
 ) -> dict[str, Any]:
     """Validate target-unit identity, source hashes, and paragraph coverage.
 
     Drafts may be partial. Review and approved units must cover every source
     paragraph at least once. Repeating a source paragraph across target
     segments is allowed for explicit one-to-many alignment.
+
+    Explicit validation-only calls inspect saved drafts without interpreting
+    today's global M4 state as their production history. They do not establish
+    local naming readiness, clear holds, or authorize new or revised drafts.
+    Source, alignment and status checks still apply; review/approved artifacts
+    retain the formal-entry requirement.
     """
     unit_by_id = {unit.source_unit_id: unit for unit in corpus.units}
     paragraph_ids_by_unit: dict[str, set[str]] = defaultdict(set)
@@ -3587,7 +3627,8 @@ def validate_translation_units(
     file_summaries: list[dict[str, Any]] = []
     seen_units: set[str] = set()
     file_documents: dict[str, dict[str, Any]] = {}
-    translation_dir.mkdir(parents=True, exist_ok=True)
+    if not validation_only:
+        translation_dir.mkdir(parents=True, exist_ok=True)
 
     for path in sorted(translation_dir.glob("*.json")):
         try:
@@ -3629,7 +3670,9 @@ def validate_translation_units(
             errors.append(f"{prefix}: invalid status {status!r}")
         elif status == "pilot-draft" and not pilot_entry_authorized:
             errors.append(f"{prefix}: pilot translation is forbidden before M3 acceptance")
-        elif status in {"draft", "review", "approved"} and not formal_entry_authorized:
+        elif (status in {"draft", "review", "approved"}
+              and not formal_entry_authorized
+              and not (validation_only and status == "draft")):
             errors.append(f"{prefix}: formal translation is forbidden before M4 acceptance")
         if not isinstance(segments, list):
             errors.append(f"{prefix}: segments must be an array")
@@ -3832,7 +3875,7 @@ def validate_translation_units(
     elif seen_units:
         errors.append(f"{status_path.name}: required when translation files exist")
 
-    return {
+    report = {
         "valid": not errors,
         "translation_files": len(file_summaries),
         "status_counts": dict(Counter(row["status"] for row in file_summaries)),
@@ -3840,6 +3883,13 @@ def validate_translation_units(
         "errors": errors,
         "warnings": warnings,
     }
+    if validation_only:
+        report.update({
+            "validation_only": True,
+            "entry_authorized": False,
+            "production_authorized": False,
+        })
+    return report
 
 
 def build_metadata_source(corpus: Corpus) -> dict[str, Any]:
@@ -10299,7 +10349,7 @@ def _m2_external_english_permission(snapshot_path: Path, receipt_path: Path | No
         doc = load_json(snapshot_path)
         if doc.get("schema_version") != 2 or doc.get("acceptance_profile") != M2_EXTERNAL_PROFILE or doc.get("status") != "captured":
             return False
-        receipts = validate_task_receipts(receipt_path)
+        receipts = _validate_document_receipts(doc, receipt_path)
         chain = validate_codex_artifact_receipts(doc, receipts, stage="M2", scope_id="PROJECT",
             producer_required=True, review_required=True, acceptance_required=True,
             subject_sha256=governed_subject_sha256(doc))
@@ -13154,7 +13204,24 @@ def _m3_verify_unchanged_m2_dependencies(
 def _m3_post_m2_successor_prestate(*, predecessor_commit_oid: str | None = None) -> dict[Path, bytes]:
     """Recognize only the immediate, signed and atomically invalidated state."""
     snapshot = load_json(M2_NOMENCLATURE_SNAPSHOT_PATH)
-    receipts = validate_task_receipts()
+    prior = load_json(_m2_locked_reference(snapshot.get("prior_snapshot")))
+    source = snapshot.get("source_critical_sha256")
+    if (isinstance(source, str) and re.fullmatch(r"[A-F0-9]{64}", source)
+            and prior.get("source_critical_sha256") == source):
+        # Same-source succession needs the exact new M2 P/C/A outputs. Closed
+        # predecessors remain checked as signed registry/control bytes below,
+        # not as unrelated physical dossiers. This does not grant acceptance.
+        ids = [snapshot.get(key) for key in
+               ("producer_receipt_id", "review_receipt_id", "adjudication_receipt_id")]
+        try:
+            receipts = _pipeline_governance.validate_selected_task_receipts(
+                ids, TASK_RECEIPTS_PATH, workspace_root=ROOT, include_review_ancestors=True)
+        except ValueError as exc:
+            raise PipelineError("M3 prestate requires explicit current M2 receipt IDs") from exc
+    else:
+        # A source transition has additional real M1/source evidence. Preserve
+        # that existing full route; never retry a failed scoped check as full.
+        receipts = validate_task_receipts()
     originals, candidates = _m2_accepted_successor_evidence(snapshot, receipts,
         **({"predecessor_commit_oid": predecessor_commit_oid} if predecessor_commit_oid is not None else {}))
     old_rows = list(csv.DictReader(io.StringIO(originals[TASK_RECEIPTS_PATH].decode("utf-8-sig")), delimiter="\t"))
@@ -13487,12 +13554,6 @@ def validate_nomenclature(
     errors: list[str] = []
     warnings: list[str] = []
     project_row_receipts: list[tuple[str, str, str]] = []
-    receipts = validate_task_receipts(receipt_path)
-    if not receipts["valid"]:
-        errors.extend(
-            f"Codex task receipts: {message}" for message in receipts["errors"]
-        )
-
     manifest = load_json(effective_manifest_path)
     external_route = _m2_external_route(manifest)
     if external_route and _chinese_only:
@@ -13566,6 +13627,14 @@ def validate_nomenclature(
         )
         for name in NOMENCLATURE_TABLE_SCHEMAS
     }
+    # The accepted-current M2 guard below independently checks Chinese
+    # inheritance. Its English successor consumes the actual current/candidate
+    # table references, not every retired output ever registered in the project.
+    receipts = (_validate_document_receipts(
+        [tables, load_json(effective_m2_snapshot_path)], receipt_path)
+        if inherit_current_m2 else validate_task_receipts(receipt_path))
+    if not receipts["valid"]:
+        errors.extend(f"Codex task receipts: {message}" for message in receipts["errors"])
     m3_m2_reuse_scope = object()
     m3_m2_reuse: tuple[M3M2AcceptanceReuseProof, object] | None = None
 
@@ -15053,7 +15122,8 @@ def validate_nomenclature(
                 f"{item_id}: no qualified upstream Chinese source is recorded; this is a research-risk warning, not a machine literary verdict"
             )
         if (
-            row["research_status"] == "approved"
+            not _chinese_only
+            and row["research_status"] == "approved"
             and row["depth"] != "D"
             and qualified_professional_research[item_id] == 0
         ):
@@ -15184,6 +15254,7 @@ def validate_nomenclature(
            }),
         "accepted_m3_dossiers": sum(accepted_english_dossiers.values()),
         "task_receipts_valid": bool(receipts["valid"]),
+        "task_receipt_output_scope": receipts.get("output_scope", "all"),
         "canonical_promotions": sum(canonical_promotions.values()),
         "accepted_promotion_representations": accepted_promotion_representations,
         "canonical_promotion_complete": canonical_promotion_complete,
@@ -15331,7 +15402,7 @@ def validate_m2_nomenclature_snapshot(
         )
         or document.get("captured_at") is not None
     )
-    receipts = validate_task_receipts(receipt_path)
+    receipts = _validate_document_receipts(document, receipt_path)
     if not receipts["valid"]:
         errors.extend(
             f"Codex task receipts: {message}" for message in receipts["errors"]
@@ -15532,7 +15603,7 @@ def validate_m3_naming_snapshot(
             )
         )
     )
-    receipts = validate_task_receipts(receipt_path)
+    receipts = _validate_document_receipts(document, receipt_path)
     if not receipts["valid"]:
         errors.extend(f"Codex task receipts: {message}" for message in receipts["errors"])
     receipt_validation = validate_codex_artifact_receipts(
@@ -15815,12 +15886,12 @@ def validate_pilot_approval(
     receipt_path: Path | None = None,
 ) -> dict[str, Any]:
     errors: list[str] = []
-    receipts = validate_task_receipts(receipt_path)
+    document = load_json(path)
+    receipts = _validate_document_receipts(document, receipt_path)
     if not receipts["valid"]:
         errors.extend(
             f"Codex task receipts: {message}" for message in receipts["errors"]
         )
-    document = load_json(path)
     expected_keys = {
         "schema_version",
         "status",
@@ -16201,12 +16272,12 @@ def validate_style_freeze(
     receipt_path: Path | None = None,
 ) -> dict[str, Any]:
     errors: list[str] = []
-    receipts = validate_task_receipts(receipt_path)
+    document = load_json(path)
+    receipts = _validate_document_receipts(document, receipt_path)
     if not receipts["valid"]:
         errors.extend(
             f"Codex task receipts: {message}" for message in receipts["errors"]
         )
-    document = load_json(path)
     expected_keys = {
         "schema_version",
         "status",
@@ -19266,6 +19337,7 @@ def run_build(*, quiet: bool = False) -> tuple[dict[str, Any], Corpus]:
         corpus,
         pilot_entry_authorized=pilot_entry_authorized,
         formal_entry_authorized=formal_entry_authorized,
+        validation_only=True,
     )
     metadata_qa = validate_metadata_translation(
         metadata_source,
@@ -23114,7 +23186,7 @@ def _prepare_m3_receipt_merge(
     """Return a validated, append-only M3 registry candidate as TSV text."""
     if candidate_path.resolve() == registry_path.resolve():
         raise PipelineError("M3 receipt candidate must differ from the official registry")
-    official_report = validate_task_receipts(registry_path)
+    official_report = _validate_document_receipts({}, registry_path)
     if not official_report["valid"]:
         raise PipelineError(
             "Cannot merge into an invalid official receipt registry: "
@@ -23838,7 +23910,7 @@ def assemble_m3_naming_system(
             candidate_receipts, registry_path=registry_path
         )
     else:
-        official_receipts = validate_task_receipts(registry_path)
+        official_receipts = _validate_document_receipts({}, registry_path)
         if not official_receipts["valid"]:
             raise PipelineError("M3 successor requires a valid official receipt registry")
         if not after_m2_successor:
@@ -23862,7 +23934,7 @@ def assemble_m3_naming_system(
         combined_text, prefix="m3-batch-receipts-"
     )
     try:
-        combined_receipts = validate_task_receipts(temporary_receipts)
+        combined_receipts = _validate_document_receipts(candidate_receipt_rows, temporary_receipts)
         if not combined_receipts["valid"]:
             raise PipelineError(
                 "Combined M3 package receipts failed validation: "
@@ -24091,7 +24163,7 @@ def _preflight_m3_project_receipts(receipt_path: Path) -> dict[str, Any]:
             "M3 PROJECT receipts require the complete formal N2-N4 projection "
             "and a current accepted M2 snapshot"
         )
-    receipts = validate_task_receipts(receipt_path)
+    receipts = _validate_document_receipts({}, receipt_path)
     by_id = receipts["by_id"]
     adjudication_ids = [
         receipt_id
@@ -24107,6 +24179,8 @@ def _preflight_m3_project_receipts(receipt_path: Path) -> dict[str, Any]:
             f"adjudication, found {len(adjudication_ids)}"
         )
     adjudication_id = adjudication_ids[0]
+    receipts = _validate_document_receipts({"adjudication_receipt_id": adjudication_id}, receipt_path)
+    by_id = receipts["by_id"]
     adjudication = by_id[adjudication_id]
     review_id = adjudication["review_of_receipt_id"]
     review = by_id.get(review_id)
@@ -24172,7 +24246,7 @@ def assemble_m3_task_receipts(
         combined_text, prefix="m3-project-receipts-"
     )
     try:
-        combined_report = validate_task_receipts(temporary_path)
+        combined_report = _validate_document_receipts(candidate_rows, temporary_path)
         if not combined_report["valid"]:
             raise PipelineError(
                 "Combined M3 receipt candidate failed validation: "
@@ -24250,7 +24324,7 @@ def _prepare_task_receipt_merge(
         raise PipelineError(
             f"Cannot read official receipt registry before preflight: {registry_path}"
         ) from exc
-    official_report = validate_task_receipts(registry_path)
+    official_report = _validate_document_receipts({}, registry_path)
     if not official_report["valid"]:
         raise PipelineError(
             "Cannot merge into an invalid official receipt registry: "
@@ -24394,14 +24468,15 @@ def assemble_m4_task_receipts(
         # Reuse the existing read-only receipt context, then rehash and exit
         # before any formal write. Distinct registry paths remain distinct.
         with _pipeline_governance.receipt_validation_context():
-            combined_report = validate_task_receipts(temporary_path)
+            pilot_document = load_json(PILOT_APPROVAL_PATH)
+            style_document = load_json(STYLE_FREEZE_PATH)
+            combined_report = _validate_document_receipts(
+                [_candidate_rows, pilot_document, style_document], temporary_path)
             if not combined_report["valid"]:
                 raise PipelineError(
                     "Combined M4 receipt candidate failed validation: "
                     + "; ".join(combined_report["errors"][:12])
                 )
-            pilot_document = load_json(PILOT_APPROVAL_PATH)
-            style_document = load_json(STYLE_FREEZE_PATH)
             current_ids = _m4_control_receipt_ids(pilot_document, style_document)
             missing_current_ids = current_ids - set(combined_report["by_id"])
             if missing_current_ids:

@@ -3,6 +3,8 @@ import copy
 import csv
 import io
 import json
+import os
+import subprocess
 import tempfile
 import unittest
 from contextlib import ExitStack
@@ -231,9 +233,9 @@ class CurrentM2InheritanceTests(unittest.TestCase):
 class DeclaredMilestoneInheritanceTests(unittest.TestCase):
     """Small retained-proof fixture; never generates a corpus or replays M0.
 
-    Capture only the direct finite proof's reads once, then alter isolated
-    copies. Large host stdout is deliberately represented by its first event,
-    the only byte range consumed by this technical identity check.
+    Capture the current finite proof once. The optional identity audit uses
+    its exact historical Git originals in disposable fixtures, not permanent
+    copies in the current checkout. Large stdout needs only its first event.
     """
     before = "FD9C9CB137A8590340A192563B64119822061D1B2EB43384938D7B0F5B328E02"
     after = "431772D89BB829A2677E6D07E2D11908C0DDEAA4568310F73B30C05B96FA4C72"
@@ -254,6 +256,22 @@ class DeclaredMilestoneInheritanceTests(unittest.TestCase):
         for name in names:
             with (real_root / name).open("rb") as handle:
                 cls.originals[name] = handle.readline() if name.endswith("stdout.jsonl") else handle.read()
+        # This is an explicit historical test input, never a runtime fallback
+        # or lookup table. The original paths and complete bytes remain in Git.
+        revision = "4eaa775bbaabd3e0e2be3fa1816f5569009d1d87"
+        environment = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
+        environment.update(GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+        for scope, files in (
+            ("resume-m2-four-retained-and-m3-list-20261004-i", ("stdout.jsonl", "request.json")),
+            ("resume-m2-two-finite-technical-counter-20261004-j", ("stdout.jsonl",)),
+        ):
+            for filename in files:
+                name = f"data/nomenclature/discovery/attempts/{scope}/raw-calls/job-02/{filename}"
+                raw = subprocess.run(["git", "--no-replace-objects", "-C", str(real_root),
+                    "cat-file", "blob", f"{revision}:{name}"], env=environment,
+                    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    check=True, timeout=30).stdout
+                cls.originals[name] = raw.splitlines(keepends=True)[0] if filename == "stdout.jsonl" else raw
         cls.constant_paths = {name: Path(getattr(p, name)).relative_to(real_root).as_posix()
             for name in ("TASK_RECEIPTS_PATH", "M2_RECOVERY_ROUTE_SUCCESSOR_PATH", "M0_OPERATIONAL_COMPATIBILITY_PATH")}
         # Isolate the original selected three-row chain. Unrelated current
@@ -283,8 +301,10 @@ class DeclaredMilestoneInheritanceTests(unittest.TestCase):
         for name in ("m0_foundation_payload", "build_audit", "validate_task_receipts"):
             context.enter_context(mock.patch.object(p, name, side_effect=AssertionError("full M0 replay forbidden")))
 
-    def check(self, before=None, after=None):
-        return recovery.verify_declared_milestones_inheritance(p, before or self.before, after or self.after)
+    def check(self, before=None, after=None, *, audit_identity_logs=False):
+        return recovery.verify_declared_milestones_inheritance(
+            p, before or self.before, after or self.after,
+            audit_identity_logs=audit_identity_logs)
 
     def test_exact_declared_successor_inherits_without_live_foundation(self):
         self.assertIsNone(self.check())  # No invented complete M0 report.
@@ -305,12 +325,69 @@ class DeclaredMilestoneInheritanceTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             self.check()
 
-    def test_actual_technical_producer_identity_must_match(self):
-        path = self.root / ("data/nomenclature/discovery/attempts/"
-            "resume-m2-four-retained-and-m3-list-20261004-i/raw-calls/job-02/stdout.jsonl")
-        path.write_text(json.dumps({"type": "thread.started", "thread_id": "/root/not-the-producer"}), encoding="utf-8")
-        with self.assertRaisesRegex(p.PipelineError, "actual task identity"):
-            self.check()
+    def test_missing_host_logs_do_not_reopen_accepted_identity_but_audit_requires_them(self):
+        logs = [name for name in self.originals if "/raw-calls/" in name]
+        self.assertEqual(3, len(logs))
+        for name in logs:
+            with self.subTest(path=name):
+                path = self.root / name
+                path.unlink()
+                try:
+                    self.assertIsNone(self.check())
+                    with self.assertRaises(FileNotFoundError):
+                        self.check(audit_identity_logs=True)
+                finally:
+                    path.write_bytes(self.originals[name])
+
+    def test_explicit_audit_requires_actual_technical_identities(self):
+        for name in self.originals:
+            if not name.endswith("stdout.jsonl"):
+                continue
+            with self.subTest(path=name):
+                path = self.root / name
+                path.write_text(json.dumps({"type": "thread.started", "thread_id": "/root/not-the-task"}), encoding="utf-8")
+                try:
+                    with self.assertRaisesRegex(p.PipelineError, "actual task identity"):
+                        self.check(audit_identity_logs=True)
+                finally:
+                    path.write_bytes(self.originals[name])
+
+    def test_explicit_audit_still_requires_completed_producer(self):
+        name = next(name for name in self.originals if "/raw-calls/" in name and name.endswith("request.json"))
+        path = self.root / name
+        request = json.loads(path.read_bytes())
+        request["status"] = "failed"
+        path.write_text(json.dumps(request), encoding="utf-8")
+        with self.assertRaisesRegex(p.PipelineError, "producer did not complete"):
+            self.check(audit_identity_logs=True)
+
+    def test_tampered_locked_producer_or_counter_cannot_inherit(self):
+        area = "data/nomenclature/discovery/attempts/m2-external-project-20261004/original-evidence/"
+        for name in (
+            area + "four-retained-and-m3-list/original-results/handoff-BC56E5038EEE.md",
+            area + "two-finite-technical-counter/original-results/technical-review-C4B035EC0C73.md",
+            area + "two-finite-technical-counter/original-results/counter-review-CF7B5A719F56.md",
+        ):
+            with self.subTest(path=name):
+                path = self.root / name
+                path.write_bytes(self.originals[name] + b"\nchanged")
+                try:
+                    with self.assertRaisesRegex(p.PipelineError, "exact original changed"):
+                        self.check()
+                finally:
+                    path.write_bytes(self.originals[name])
+
+    def test_other_live_milestone_changes_do_not_inherit(self):
+        path = self.root / "data/editorial/milestones.json"
+        original = path.read_bytes()
+        for changed in (original + b"\n", original.replace(b'"M4"', b'"M3"', 1)):
+            with self.subTest(sha256=p.sha256_bytes(changed)):
+                self.assertNotEqual(original, changed)
+                path.write_bytes(changed)
+                with self.assertRaisesRegex(p.PipelineError, "exact original changed"):
+                    self.check()
+                with self.assertRaisesRegex(p.PipelineError, "exact accepted successor"):
+                    self.check(after=p.sha256_bytes(changed))
 
     def test_inherited_m0_selected_chain_cannot_change_identity(self):
         successor = json.loads((self.root / self.constant_paths["M2_RECOVERY_ROUTE_SUCCESSOR_PATH"]).read_bytes())

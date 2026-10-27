@@ -12,9 +12,9 @@
 
 2. **SU219／221：补足五个英语载体的独立A，再恢复正文。** [中文A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su219-221/chinese/adjudication/adjudication.md)已接受；[英语P](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su219-221/english/producer/producer-en.md)和[不同英语C](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su219-221/english/counter-review/counter-review.md)已冻。根仅核C的3输出，待接收其32输入／读域并交不同A；不重做有效P／C。恢复分别沿[SU219当地hold](../../data/editorial/m5/local-20261025/su070-219-221/production-notes-SU219.md)、[SU221当地hold](../../data/editorial/m5/local-20261025/su070-219-221/production-notes-SU221.md)，109／131段已读、仍0draft。元奎／元兲、搜身／搜神关系未定，不先改源或强分实体；Purple Cloud等正面许可不连坐。
 
-3. **SU220：先接已接受七新载荷，再恢复152段整章。** [准确停点](../../data/editorial/m5/local-20261025/su220/complete-draft/paused-work.md)保存，仍0draft；[当地hold](../../data/editorial/m5/local-20261025/su220/resumed/production-notes.md)保留既有读取。六称形[中文A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su220-six-addresses/chinese/adjudication/adjudication.md)、[七完整英语载体A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su220-six-addresses/english/adjudication/adjudication.md)及[P81紫府英语A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su220-purple-palace/english/adjudication/adjudication.md)均已核收接受。作者尚须消费七新载荷完整有效链，再与P81接回整章；不重扫有效旧读，不预签整章。中文条件／未知保留；藤玄／藤幽等正面许可不连坐。
+3. **SU220：先接已接受七新载荷，再恢复152段整章。** [准确停点](../../data/editorial/m5/local-20261025/su220/complete-draft/paused-work.md)保存，仍0draft；[当地hold](../../data/editorial/m5/local-20261025/su220/resumed/production-notes.md)保留既有读取。六称形[中文A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su220-six-addresses/chinese/adjudication/adjudication.md)、[七完整英语载体A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su220-six-addresses/english/adjudication/adjudication.md)及[P81紫府英语A](../../data/nomenclature/batches/attempts/M5-local-naming-20261025/su220-purple-palace/english/adjudication/adjudication.md)均已核收接受。作者尚须消费七新载荷已裁的完整相关用法、条件与未知，再与P81接回整章；接收核链不转嫁为作者重裁上游，不重扫有效旧读、不预签整章。中文条件／未知保留；藤玄／藤幽等正面许可不连坐。
 
-恢复后，其他未受实质变化影响的M5单元可按各自已存production-notes并行接续；不因本页精简而丢弃旧hold或重新扫描全书。219—221的392已读段不计交稿，实际完整稿以[台账](../../data/alignment/status.tsv)和单元校验为准。
+明确恢复后，其他未受实质变化影响的M5单元按各自已存production-notes及实际准入检查接续；局部接续与全阶段验收分开，不凭全局stale重做未变文学，也不据本页声称单元已放行或代码已支持新路径。不丢弃旧hold、不重新扫描全书。219—221的392已读段不计交稿，实际完整稿以[台账](../../data/alignment/status.tsv)和单元校验为准。
 
 ### 已完成与有效版本：只读继承，不再派工
 
@@ -37,7 +37,7 @@
 | `/root/m3_install_compatibility_independent_sol` | 6.1 Sol／xhigh | 实际安装消费者窄修 |
 | `/root/m3_final_delivery_verification_sol` | 6.1 Sol／xhigh | 不同身份技术窄核，不代文学审裁 |
 
-每人只取本职准确稿、必要原文／条件／用途和未决，不默认收整份入口、全池报告或历史流水。P→C→A仍为三个真实不同身份；机械准备不赋予文学作者身份，主任务不裁自己生产或反审的结论。
+每人只取本职准确稿、必要原文／条件／用途和未决，不默认收整份入口、全池报告或历史流水。作者消费已裁的完整相关用法；接收者核版本与责任链接，反审／终裁按职责审有效锁稿和变化。ID、格式及继承准备交机械支持复用现成工具，不让文学角色各自搭建。新版本／新收据链不强制换三名执行者，但链内P→C→A仍为三个真实不同身份；机械准备不赋予文学作者身份，主任务不裁自己生产或反审的结论。
 
 存储接续：新P／C／A可在 `build` 起草，但原件及必要输入／附件在首次冻结、交审前直接使用[领域位置](../../README.md#文本与证据)，复用已有原件，不复制整棵任务树。既有冻稿保持原字节和旧锁，未闭合唯一稿件必须保留。全局旧址兜底及旧兼容表已清退；当前角色显式选择领域目录／原已锁定附件声明，必要历史版本只用明确Git版本，不恢复旧build树、不新建兼容表。迁移须完整携带这些原件及可达Git历史，见[克隆与运行](../../README.md#克隆与运行)。施工仍暂停。
 

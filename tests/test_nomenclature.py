@@ -493,6 +493,7 @@ class NomenclatureTests(unittest.TestCase):
         m2_n1_mutator=None,
         m2_n0_mutator=None,
         termbase_dir: Path | None = None,
+        chinese_only: bool = False,
     ) -> dict[str, object]:
         supplied_rows = copy.deepcopy(tables or {})
         table_rows = {
@@ -949,7 +950,18 @@ class NomenclatureTests(unittest.TestCase):
                     self.critical_sha256,
                     required_seed_forms=(None if use_production_seeds else {"修真"}),
                     termbase_dir=termbase_dir,
+                    _chinese_only=chinese_only,
                 )
+
+    def test_chinese_only_report_does_not_reissue_english_research_warnings(self) -> None:
+        inputs = {"tables": {"items": [self._item(research_status="approved", depth="B")]}}
+        english = self._validate(**inputs)
+        chinese = self._validate(**inputs, chinese_only=True)
+        marker = "no qualified professional English correspondence"
+        self.assertTrue(any(marker in warning for warning in english["warnings"]))
+        self.assertFalse(any(marker in warning for warning in chinese["warnings"]))
+        self.assertEqual(chinese["warnings"], [warning for warning in english["warnings"] if marker not in warning])
+        self.assertFalse(chinese["valid"])  # suppressing noise is never acceptance
 
     def test_header_only_templates_are_valid_but_incomplete(self) -> None:
         report = self._validate()

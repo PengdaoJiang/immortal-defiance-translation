@@ -520,8 +520,8 @@ class MilestoneTests(unittest.TestCase):
                     return_value=temporary_registry,
                 ),
                 mock.patch.object(
-                    pipeline, "validate_task_receipts", return_value=combined_report
-                ),
+                    pipeline, "_validate_document_receipts", return_value=combined_report
+                ) as selected_receipts,
                 mock.patch.object(
                     pipeline,
                     "load_json",
@@ -563,6 +563,9 @@ class MilestoneTests(unittest.TestCase):
                     fixture_root / "candidate.tsv", registry_path=registry_path
                 )
             self.assertIs(report, combined_report)
+            selected_receipts.assert_called_once_with(
+                [candidate_rows, pilot, style], temporary_registry
+            )
             registry_write.assert_called_once_with(registry_path, "combined registry\n", None)
 
     def test_m4_receipt_assembler_requires_every_current_reference(self) -> None:
@@ -604,8 +607,8 @@ class MilestoneTests(unittest.TestCase):
                     return_value=temporary_registry,
                 ),
                 mock.patch.object(
-                    pipeline, "validate_task_receipts", return_value=combined_report
-                ),
+                    pipeline, "_validate_document_receipts", return_value=combined_report
+                ) as selected_receipts,
                 mock.patch.object(
                     pipeline,
                     "load_json",
@@ -621,6 +624,9 @@ class MilestoneTests(unittest.TestCase):
                     pipeline.assemble_m4_task_receipts(
                         ROOT / "unused-candidate.tsv"
                     )
+                selected_receipts.assert_called_once_with(
+                    [[], pilot, style], temporary_registry
+                )
         finally:
             temporary_registry.unlink(missing_ok=True)
 
@@ -665,8 +671,8 @@ class MilestoneTests(unittest.TestCase):
                     return_value=temporary_registry,
                 ),
                 mock.patch.object(
-                    pipeline, "validate_task_receipts", return_value=combined_report
-                ),
+                    pipeline, "_validate_document_receipts", return_value=combined_report
+                ) as selected_receipts,
                 mock.patch.object(
                     pipeline,
                     "load_json",
@@ -705,6 +711,9 @@ class MilestoneTests(unittest.TestCase):
                         fixture_root / "candidate.tsv", registry_path=registry_path
                     )
             atomic_write.assert_not_called()
+            selected_receipts.assert_called_once_with(
+                [candidate_rows, pilot, style], temporary_registry
+            )
             self.assertEqual(registry_path.read_bytes(), b"concurrent append\n")
 
     def test_generic_receipt_merge_is_exposed_without_a_stage_contract(self) -> None:

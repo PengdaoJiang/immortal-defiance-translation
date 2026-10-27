@@ -41,6 +41,13 @@ class SelectedReceiptTests(unittest.TestCase):
     def full_report(self):
         return governance.validate_task_receipts(self.registry, workspace_root=self.root)
 
+    def dependency_report(self, ids=None, **options):
+        return governance.validate_selected_task_receipts(
+            (self.selected.adjudication_receipt_id,) if ids is None else ids,
+            self.registry, workspace_root=self.root,
+            include_review_ancestors=True, **options,
+        )
+
     def chain_errors(self, report, chain=None, **overrides):
         chain = chain or self.selected
         args = {**chain.artifact_fields(), "stage": "M2" if chain == self.selected else "M3",
@@ -260,6 +267,149 @@ class SelectedReceiptTests(unittest.TestCase):
         self.assertFalse(report["valid"])
         self.assertEqual(report["output_scope"], "selected")
         self.assertIsNone(report["registry_sha256"])
+
+    def test_dependency_selection_reads_exact_ancestors_not_other_accepted_chains(self):
+        counts = Counter()
+        original = Path.read_bytes
+
+        def counted(path):
+            counts[path] += 1
+            return original(path)
+
+        # Physical record order is not a dependency relation.
+        self.rows.reverse()
+        self.workspace._write_registry()
+        for row in self.rows:
+            if row["receipt_id"] in self.ids(self.other):
+                (self.root / row["output_path"]).unlink()
+        with mock.patch.object(Path, "read_bytes", counted):
+            report = self.dependency_report()
+        self.assertTrue(report["valid"], report["errors"])
+        self.assertEqual(report["output_scope"], "selected")
+        self.assertEqual(report["requested_output_receipt_ids"], [self.selected.adjudication_receipt_id])
+        self.assertEqual(report["validated_output_receipt_ids"], sorted(self.ids(self.selected)))
+        self.assertEqual(counts, Counter({self.registry: 1, **{
+            self.root / row["output_path"]: 1 for row in self.rows
+            if row["receipt_id"] in self.ids(self.selected)
+        }}))
+        self.assertEqual(self.chain_errors(report), [])
+        self.assertIn("not validated", "\n".join(self.chain_errors(report, self.other)))
+        self.assertFalse(self.full_report()["valid"])
+
+    def test_missing_selected_or_ancestor_output_rejects(self):
+        for row in self.rows[:3]:
+            with self.subTest(role=row["role"]):
+                path = self.root / row["output_path"]
+                raw = path.read_bytes()
+                path.unlink()
+                report = self.dependency_report()
+                self.assertFalse(report["valid"])
+                self.assertIn("missing or has drifted", "\n".join(report["errors"]))
+                self.assertNotIn(row["receipt_id"], report["validated_output_receipt_ids"])
+                path.write_bytes(raw)
+
+    def test_inherited_dependencies_are_explicit_and_lifecycle_does_not_skip_bytes(self):
+        for row in self.rows[3:]:
+            row["status"] = "stale"
+        self.workspace._write_registry()
+        seeds = (self.selected.adjudication_receipt_id, self.other.adjudication_receipt_id)
+        report = self.dependency_report(seeds)
+        self.assertTrue(report["valid"], report["errors"])
+        self.assertEqual(report["validated_output_receipt_ids"], sorted(
+            (*self.ids(self.selected), *self.ids(self.other))))
+        # Reading historical evidence neither restores its accepted status nor
+        # permits omitting it when the current consumer explicitly inherits it.
+        self.assertIn("must be completed", "\n".join(self.chain_errors(report, self.other)))
+        (self.root / self.rows[3]["output_path"]).unlink()
+        self.assertTrue(self.dependency_report()["valid"])
+        self.assertFalse(self.dependency_report(seeds)["valid"])
+
+    def test_ancestor_selection_does_not_infer_descendants_or_acceptance(self):
+        for seed, covered in (
+            (self.selected.producer_receipt_id, self.ids(self.selected)[:1]),
+            (self.selected.review_receipt_id, self.ids(self.selected)[:2]),
+        ):
+            report = self.dependency_report((seed,))
+            self.assertTrue(report["valid"], report["errors"])
+            self.assertEqual(report["validated_output_receipt_ids"], sorted(covered))
+            self.assertIn("not validated", "\n".join(self.chain_errors(report)))
+        empty = self.dependency_report(())
+        self.assertTrue(empty["valid"], empty["errors"])
+        self.assertEqual(empty["validated_output_receipt_ids"], [])
+        self.assertTrue(self.chain_errors(empty))
+
+    def test_dependency_chain_identity_subject_and_tampering_still_reject(self):
+        report = self.dependency_report()
+        self.assertIn("governed payload", "\n".join(self.chain_errors(report, subject_sha256="B" * 64)))
+        self.assertIn("stage or scope", "\n".join(self.chain_errors(report, scope_id="OTHER")))
+        self.rows[2]["task_id"] = self.rows[0]["task_id"]
+        self.workspace._write_registry()
+        self.assertIn("distinct Codex tasks", "\n".join(self.chain_errors(self.dependency_report())))
+        (self.root / self.rows[1]["output_path"]).write_bytes(b"changed C")
+        report = self.dependency_report()
+        self.assertFalse(report["valid"])
+        self.assertTrue(self.chain_errors(report))
+
+    def test_dependency_expansion_corrupt_graph_is_bounded_and_structure_stays_global(self):
+        original = copy.deepcopy(self.rows)
+        for index, field, value, message in (
+            (0, "review_of_receipt_id", self.selected.adjudication_receipt_id, "producer cannot review"),
+            (1, "review_of_receipt_id", "RCP-20260809-9999", "reviews unknown"),
+            (4, "input_sha256", "0" * 64, "breaks the chain"),
+            (3, "output_path", self.rows[0]["output_path"], "already owned"),
+        ):
+            with self.subTest(field=field, value=value):
+                self.rows[:] = copy.deepcopy(original)
+                self.rows[index][field] = value
+                self.workspace._write_registry()
+                report = self.dependency_report()
+                self.assertFalse(report["valid"])
+                self.assertIn(message, "\n".join(report["errors"]))
+        self.rows[:] = original
+        self.workspace._write_registry()
+        self.assertFalse(self.dependency_report(("RCP-20260809-9999",))["valid"])
+        for invalid in (1, "yes", None):
+            with self.assertRaises(ValueError):
+                governance.validate_selected_task_receipts((), self.registry,
+                    workspace_root=self.root, include_review_ancestors=invalid)
+
+    def test_dependency_selection_never_enters_full_cache_or_unions_coverage(self):
+        with governance.receipt_validation_context():
+            first = self.dependency_report()
+            first["validated_output_receipt_ids"].extend(self.ids(self.other))
+            first["by_id"][self.selected.producer_receipt_id]["_subject_sha256"] = "F" * 64
+            second = self.dependency_report((self.other.adjudication_receipt_id,))
+            self.assertEqual(second["validated_output_receipt_ids"], sorted(self.ids(self.other)))
+            fresh = self.dependency_report()
+            self.assertEqual(self.chain_errors(fresh), [])
+            self.assertIn("not validated", "\n".join(self.chain_errors(fresh, self.other)))
+            self.assertEqual(governance._active_receipt_context().results, {})
+            full = self.full_report()
+            self.assertNotIn("output_scope", full)
+            self.assertEqual(self.chain_errors(full, self.other), [])
+        with self.assertRaises(governance.ReceiptValidationDriftError):
+            with governance.receipt_validation_context():
+                self.dependency_report()
+                (self.root / self.rows[0]["output_path"]).write_bytes(b"changed after read")
+
+    def test_dependency_byte_reader_uses_one_registry_version_without_live_fallback(self):
+        registry_relative = self.registry.relative_to(self.root).as_posix()
+        inputs = {registry_relative: self.registry.read_bytes(), **{
+            row["output_path"]: (self.root / row["output_path"]).read_bytes()
+            for row in self.rows[:3]
+        }}
+        counts = Counter()
+
+        def reader(path):
+            counts[path] += 1
+            return inputs[path]
+
+        with mock.patch.object(Path, "read_bytes", side_effect=AssertionError("unexpected live read")):
+            report = self.dependency_report(byte_reader=reader)
+        self.assertTrue(report["valid"], report["errors"])
+        self.assertEqual(counts, Counter({path: 1 for path in inputs}))
+        self.assertEqual(report["registry_sha256"], governance._sha256_bytes(inputs[registry_relative]))
+        self.assertEqual(self.chain_errors(report), [])
 
 
 if __name__ == "__main__":

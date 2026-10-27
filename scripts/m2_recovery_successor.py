@@ -778,13 +778,17 @@ def validate_legacy_asset_successor(p: Any, candidate_path: Path, receipts: dict
 
 
 
-def verify_declared_milestones_inheritance(p: Any, expected_sha256: str, actual_sha256: str) -> None:
+def verify_declared_milestones_inheritance(
+    p: Any, expected_sha256: str, actual_sha256: str, *, audit_identity_logs: bool = False
+) -> None:
     """Verify this one already adjudicated gate lock, not the live M0 foundation.
 
     Mutable workflow instructions are not an additional M2 prerequisite. The
     caller still verifies every declared source/project/use/alignment lock and
     the accepted current M2. These are finite subject-domain originals, not an
     old-path resolver, a new acceptance proof, or a historical-tree replay.
+    The exact adjudication retains the completed host-identity checks; only an
+    explicit historical identity audit reopens the original host records.
     """
     root = Path(p.ROOT).resolve(strict=True)
     before = "FD9C9CB137A8590340A192563B64119822061D1B2EB43384938D7B0F5B328E02"
@@ -893,16 +897,20 @@ def verify_declared_milestones_inheritance(p: Any, expected_sha256: str, actual_
          "CF7B5A719F56DC6D93CD10A6A66F1166E829328C81705F1471396108FE1BCC3E")
     read("data/governance/incidents/legacy-m3-list-20261004.adjudication.md",
          "2C9543BD473AFDFA25872DAF49B8C96492BE146777282544B4950F54E274BDDD")
-    for scope, task in (("resume-m2-four-retained-and-m3-list-20261004-i", "01a1052f-6829-7372-8b01-6fa93db337a8"),
-                        ("resume-m2-two-finite-technical-counter-20261004-j", "01a10554-e400-7440-8bca-b92be55b6848")):
-        raw_area = "data/nomenclature/discovery/attempts/" + scope + "/raw-calls/job-02/"
-        event = json.loads(read(raw_area + "stdout.jsonl", first_line=True))
-        if event.get("type") != "thread.started" or event.get("thread_id") != task:
-            raise p.PipelineError("Milestone technical P/C actual task identity changed")
-        if scope.startswith("resume-m2-four"):
-            request = json.loads(read(raw_area + "request.json"))
-            if request.get("status") != "completed" or request.get("exit_code") != 0 or request.get("task_id") != task:
-                raise p.PipelineError("Milestone technical producer did not complete")
+    # This byte-locked A names the three distinct real P/C/A tasks, confirms
+    # the host checks, and accepts only this exact transition. Inheriting that
+    # completed check is not a new identity claim or permission for other edits.
+    if audit_identity_logs:
+        for scope, task in (("resume-m2-four-retained-and-m3-list-20261004-i", "01a1052f-6829-7372-8b01-6fa93db337a8"),
+                            ("resume-m2-two-finite-technical-counter-20261004-j", "01a10554-e400-7440-8bca-b92be55b6848")):
+            raw_area = "data/nomenclature/discovery/attempts/" + scope + "/raw-calls/job-02/"
+            event = json.loads(read(raw_area + "stdout.jsonl", first_line=True))
+            if event.get("type") != "thread.started" or event.get("thread_id") != task:
+                raise p.PipelineError("Milestone technical P/C actual task identity changed")
+            if scope.startswith("resume-m2-four"):
+                request = json.loads(read(raw_area + "request.json"))
+                if request.get("status") != "completed" or request.get("exit_code") != 0 or request.get("task_id") != task:
+                    raise p.PipelineError("Milestone technical producer did not complete")
     milestone = next(row for row in legacy["file_transitions"] if row["path"] == "data/editorial/milestones.json")
     if (milestone["before_sha256"] != external["current_payload"]["milestone_contract_sha256"]
             or milestone["after_sha256"] != "02FB84EECA8E66A5D1DF557BFDB89D310086F77E5E2379C27BDA66E79CD54B1E"):

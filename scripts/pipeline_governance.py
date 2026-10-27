@@ -476,6 +476,7 @@ def validate_selected_task_receipts(
     *,
     workspace_root: Path | None = None,
     byte_reader: Callable[[str], bytes] | None = None,
+    include_review_ancestors: bool = False,
 ) -> dict[str, Any]:
     """Check all registry structure, but read only explicitly selected outputs.
 
@@ -485,11 +486,21 @@ def validate_selected_task_receipts(
     An explicit byte_reader receives project-relative logical paths for the
     registry and selected dossiers. It is the sole byte source, not a fallback;
     its owner must recheck the frozen bindings before exposing the result.
+
+    With include_review_ancestors, expand only the registry's explicit
+    review_of_receipt_id edges in the same parsed byte version. Callers must
+    also select any other inherited dependency; status alone neither selects
+    nor excludes it. This does not discover artifact attachments or confer
+    chain acceptance: consumers still check scope, subject and distinct roles.
+    receipt_count/accepted_chains describe registry metadata, not output-check
+    coverage; only validated_output_receipt_ids names byte-checked outputs.
     """
     if isinstance(receipt_ids, (str, bytes)):
         raise ValueError("selected receipt IDs must be a collection, not a string")
     if byte_reader is not None and not callable(byte_reader):
         raise ValueError("selected receipt byte_reader must be callable")
+    if not isinstance(include_review_ancestors, bool):
+        raise ValueError("include_review_ancestors must be a boolean")
     selected = tuple(receipt_ids)
     if any(not isinstance(value, str) or not re.fullmatch(r"RCP-[0-9]{8}-[0-9]{4}", value)
            for value in selected):
@@ -498,6 +509,7 @@ def validate_selected_task_receipts(
         receipt_path, workspace_root=workspace_root,
         selected_receipt_ids=frozenset(selected),
         byte_reader=byte_reader,
+        include_review_ancestors=include_review_ancestors,
     )
 
 
@@ -507,6 +519,7 @@ def _validate_task_receipts_uncached(
     workspace_root: Path | None = None,
     selected_receipt_ids: frozenset[str] | None = None,
     byte_reader: Callable[[str], bytes] | None = None,
+    include_review_ancestors: bool = False,
 ) -> dict[str, Any]:
     """Validate Codex production -> counter-review -> adjudication receipts."""
     root = workspace_root or ROOT
@@ -517,6 +530,7 @@ def _validate_task_receipts_uncached(
     errors: list[str] = []
     validated_outputs: set[str] = set()
     registry_sha256: str | None = None
+    requested_receipt_ids = selected_receipt_ids
 
     def resolve_input(candidate: Path) -> Path:
         return candidate.resolve() if byte_reader is None else Path(os.path.abspath(candidate))
@@ -533,6 +547,8 @@ def _validate_task_receipts_uncached(
             result["output_scope"] = "selected"
             result["validated_output_receipt_ids"] = sorted(validated_outputs)
             result["registry_sha256"] = registry_sha256
+            if include_review_ancestors:
+                result["requested_output_receipt_ids"] = sorted(requested_receipt_ids)
         return result
 
     try:
@@ -564,6 +580,22 @@ def _validate_task_receipts_uncached(
             "by_id": {},
             "errors": [f"{path.name}: header must be {list(TASK_RECEIPT_HEADER)}"],
         })
+    if include_review_ancestors and selected_receipt_ids is not None:
+        # Expand from these exact registry bytes before reading any dossiers.
+        # Duplicate/malformed rows and cycles still fail the normal structural
+        # checks below; visiting each ID once also bounds corrupt graphs.
+        parents: defaultdict[str, set[str]] = defaultdict(set)
+        parent_column = TASK_RECEIPT_HEADER.index("review_of_receipt_id")
+        for values in raw_rows[1:]:
+            if len(values) == len(TASK_RECEIPT_HEADER) and values[parent_column]:
+                parents[values[0]].add(values[parent_column])
+        expanded = set(selected_receipt_ids)
+        pending = list(expanded)
+        while pending:
+            for parent_id in parents[pending.pop()] - expanded:
+                expanded.add(parent_id)
+                pending.append(parent_id)
+        selected_receipt_ids = frozenset(expanded)
     by_id: dict[str, dict[str, Any]] = {}
     output_owners: dict[str, str] = {}
     dossier_reads: dict[Path, tuple[str | None, str | None]] = {}
