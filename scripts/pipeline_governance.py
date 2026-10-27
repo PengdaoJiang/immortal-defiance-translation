@@ -376,7 +376,7 @@ class _ReceiptValidationContext:
     def __init__(self) -> None:
         self.owner = threading.get_ident()
         self.active = True
-        self.results: dict[tuple[Path, Path], dict[str, Any]] = {}
+        self.results: dict[tuple[Any, ...], dict[str, Any]] = {}
         self.locks: dict[Path, tuple[Path, str | None]] = {}
         self.failure: str | None = None
 

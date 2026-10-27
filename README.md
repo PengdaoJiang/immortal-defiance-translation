@@ -95,9 +95,17 @@ python -X utf8 -B -m unittest tests.test_project_paths tests.test_git_evidence_b
 
 `python -X utf8 -B scripts/novel_pipeline.py translation-qa` 现为只读已存正文检查，不构建整套报告。加 `--full-stage` 才进入原全局 QA；现存 draft 的机械 QA 不授权新生产、不解除当地 hold、不批准新稿。全局审计和 `run_build` 仍保留，不把日常检查冒充全文文学验收；当前暂停不变。
 
-缺席的已锁 M3 附件由调用者明确传 `--m3-evidence-commit 242df26b1efe6139c420bf3d34b7f1e602ccaccb` 读取原字节；该选项已接入 M3 安装／PROJECT／快照、M4 接收，以及 build、audit、nomenclature-qa、translation-qa 的 `--full-stage`、chinese-qa、gate、milestones、freeze-stage、master 的既有读取路径。命令列出不构成施工授权。它不替换 `--m2-predecessor-commit ce592febedd70fd88947b8b4da36a708eea02119` 的前态用途；不自动选HEAD、不搜索历史、不恢复旧树。错误版本／SHA／长度及仍在工作区却漂移的原件均拒绝。没有显式版本，不能假定缺件已从Git读取。暂停M5的特定旧输入用既有 `GitPinnedEditorialView` 与 `verify_handoff_files(byte_reader=view.read_bytes)`；可运行的六条边示例见 `tests/test_m5_git_carrier_inputs.py`，只核选择范围、不冒充整锁接受。
+缺席的已锁 M3 附件、确需前代稿及登记输出，由调用者明确传 `--m3-evidence-commit 242df26b1efe6139c420bf3d34b7f1e602ccaccb` 读取原字节；该选项已接入 M3 安装／PROJECT／快照、M4 接收，以及 build、audit、doctor、nomenclature-qa、translation-qa 的 `--full-stage`、chinese-qa、gate、milestones、freeze-stage、master 的既有读取路径。命令列出不构成施工授权。它不替换 `--m2-predecessor-commit ce592febedd70fd88947b8b4da36a708eea02119` 的前态用途；不自动选HEAD、不搜索历史、不恢复旧树。当前读取中的错误版本／SHA／长度及仍在工作区却漂移的原件均拒绝。没有显式版本，不能假定缺件已从Git读取。全历史收据校验仍校全体，只有缺席且明确登记为M3的输出可在此调用内读指定Git版本，登记表、现存输出与读期间漂移检查不跳过。
+
+暂停M5的特定历史输入仍按原锁用 `GitPinnedEditorialView` 与 `verify_handoff_files(byte_reader=view.read_bytes)`：上述242版本用于219—221原六条边及SU216／SU220两条旧载体边，见 `tests/test_m5_git_carrier_inputs.py`。M2旧根账／继承map在确需回读时固定 `a8cd685ea9a1ddde81716b18ee4ff2c9c371b436`，见 `tests/test_m2_git_history_inputs.py`；它们不再是日常M5前置。明确历史阅读不拿今天的同名新文件冒充旧版，也不把选择边的通过算作整锁或文学接受。
+
+M3快照接收只核登记结构和唯一当前PROJECT责任链，再由原验证检查范围、版本、完整命名与独立身份；M5—M7及final-QA控制只核自己声明的责任链。未启动控制不能借局部检查获得接受。`gate`／`milestones` 默认只读，缺少当前报告就明确返回“NOT CURRENT”；只有显式 `--refresh` 才允许原全局构建路径，暂停期间不要使用该选项。
+
+新鲜度中的六份M2签名表复用当前守卫的领域读取器：退役副本可由同字节正式原件供给，不因副本存在与否判失效；当前正式表仍独立参与新鲜度，真实变化不会被历史原件掩盖。本轮固定代码下，147件虚拟保留与实际清退的指纹一致。
 
 本批30件（四份成功报告、两份退役清点、一个暂停实验结果及23份当前附件）已由用户精确删除，随后核实全部缺席；完整原件仍在上述Git提交，重新读取后逐字节及原SHA／长度核对均通过。实际缺席后的3项当前消费测试及99份正文只读检查通过，新鲜度指纹与删除前一致。撤下307,866,881字节逻辑内容（293.60 MiB），按删除前NTFS分配量释放252,211,200字节文件占用（240.53 MiB，非含提交开销的全仓净减量）；空目录未动。范围与验证见已有[收尾记录](data/governance/incidents/build-storage-closeout-20261027.json)，它不是运行时寻址表。
+
+本次再实际撤下147件：12件M2旧台账／继承载体与重复整表、128件当前用法附件的工作区实体、7件旧载体／报告。完整原件在可达提交 `a8cd685ea9a1ddde81716b18ee4ff2c9c371b436` 的原相对路径，精确清单见本次提交的删除差分；M3实际读取继续使用上述242版本，覆盖此前23件和本轮128件共151附件及必要前代稿。必要内容及审裁条件没有丢弃。撤下283,246,442字节（270.13 MiB），按已核单链接文件分配量释放252,497,920字节（240.80 MiB，非全仓净减量）。实体缺席后的9项消费检查、99份正文只读QA及显式3683项收据校验通过；没有构建、安装或复工。详见同一收尾记录。
 
 M0 那次有限规则修订默认继承已锁裁定中的宿主身份核验；`verify_declared_milestones_inheritance(..., audit_identity_logs=True)` 才重读原始调用。三份旧日志已由用户精确删除，随后核实全部缺席；完整原字节仍在 `4eaa775bbaabd3e0e2be3fa1816f5569009d1d87`，已重新读取并核对SHA-256。历史审计测试直接读取该版本并在隔离夹具中复核，未建运行时兜底。删除后当前消费及历史证明11项测试通过；撤下803,533字节逻辑内容，按删除前NTFS分配量释放434,176字节文件占用（非全仓含提交开销的净减少量）。具体范围与实测见已有[收尾记录](data/governance/incidents/build-storage-closeout-20261027.json)。其他锁稿、暂停输入和整载体未因本次减负自动退役。
 
@@ -107,7 +115,7 @@ M0 那次有限规则修订默认继承已锁裁定中的宿主身份核验；`v
 
 - `build`、`audit`、其他 `*-qa` 及 `translation-qa --full-stage`：可能执行全量验证并生成文件；不带 `--full-stage` 的 `translation-qa` 例外，为上述只读检查。
 - `doctor`：包含较广的源文／治理检查，不只是环境探测。
-- `gate`、`milestones`、`search`：在某些状态下会重建派生物，不能当作必定只读。
+- `gate --refresh`、`milestones --refresh`：报告缺席或过时才执行显式全局刷新；不带该选项的状态查询不构建。`search` 在某些状态下仍会重建派生物。
 - assemble／capture／freeze／master：按各自权限和前置条件执行；不能因文档列出就启动。
 
 实际变化先定位范围与必要依赖，正式后继仍走适用的标准验证。已存报告不是永不过期的通行证；结果读错字段只修读取，不重复已完成事务，也不以摘要替代新验收。

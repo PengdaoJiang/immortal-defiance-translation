@@ -1,4 +1,4 @@
-"""Opt-in check of six paused-M5 historical edges, not complete input locks.
+"""Opt-in checks of selected paused-M5 historical edges, not complete locks.
 
 Run with IMMORTAL_CURRENT_READ_INTEGRATION=1. No installation, acceptance,
 restoration, global path fallback or modification of the frozen locks occurs.
@@ -30,6 +30,52 @@ LOCKS = (
 @unittest.skipUnless(os.environ.get("IMMORTAL_CURRENT_READ_INTEGRATION") == "1",
                      "opt-in paused-M5 historical-carrier read regression")
 class PausedM5GitCarrierInputsTests(unittest.TestCase):
+    def test_su216_old_P_and_su220_old_use_read_their_original_locks_from_git(self):
+        pairs = (
+            ("data/editorial/m5/local-20261025/su216-218-draft/original-evidence/m3-final-four-repairs-c-20261018/input-locks-SU216.json",
+             "data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.rework-01-20261015.producer.json"),
+            ("data/editorial/m5/local-20261025/su220/resumed/input-locks.json",
+             "data/nomenclature/batches/attempts/M3-N2N4-20261011-0078.final-20261013/actual-use-current.jsonl"),
+        )
+        originals = {name: (ROOT / name).read_bytes() for name, _ in pairs}
+        selected = {}
+        for lock, target in pairs:
+            refs = [ref for ref in governance.handoff_file_refs(json.loads(originals[lock]), kind="inputs")
+                    if ref["path"] == target]
+            self.assertEqual(len(refs), 1, lock)
+            selected[lock] = refs
+        self.assertEqual(sum(refs[0]["bytes"] for refs in selected.values()), 13406435)
+        view = delta.GitPinnedEditorialView(ROOT, [
+            {"path": refs[0]["path"], "storage_path": refs[0]["path"], "sha256": refs[0]["sha256"]}
+            for refs in selected.values()
+        ], commit_oid=COMMIT)
+        present = {target: (ROOT / target).read_bytes() for _, target in pairs if (ROOT / target).is_file()}
+        denied_paths = {os.path.normcase(os.path.abspath(ROOT / target)) for _, target in pairs}
+        denied = []
+        def block(original):
+            def opened(file, *args, **kwargs):
+                if (isinstance(file, (str, bytes, os.PathLike)) and
+                        os.path.normcase(os.path.abspath(file)) in denied_paths):
+                    denied.append(os.fsdecode(file))
+                    raise AssertionError("physical paused historical carrier read forbidden")
+                return original(file, *args, **kwargs)
+            return opened
+        with mock.patch("builtins.open", block(builtins.open)), \
+             mock.patch("io.open", block(io.open)), mock.patch("os.open", block(os.open)):
+            with self.assertRaisesRegex(AssertionError, "physical paused"):
+                (ROOT / pairs[0][1]).read_bytes()
+            denied.clear()
+            for lock, refs in selected.items():
+                with self.subTest(original_lock=lock):
+                    report = governance.verify_handoff_files(
+                        {"inputs": refs}, kind="inputs", workspace_root=ROOT, byte_reader=view.read_bytes)
+                    self.assertEqual(report, {"kind": "inputs", "checked_files": 1})
+            for target, raw in present.items():
+                self.assertEqual(view.read_bytes(target), raw)
+            view.verify()
+            self.assertEqual(denied, [])
+        self.assertEqual(originals, {name: (ROOT / name).read_bytes() for name, _ in pairs})
+
     def test_six_original_edges_read_three_git_carriers_without_live_files(self):
         originals = {name: (ROOT / name).read_bytes() for name in LOCKS}
         selected, unique = {}, {}

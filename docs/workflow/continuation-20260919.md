@@ -45,7 +45,7 @@
 
 接收／存储：`--evidence-bindings` 已移除。安装只查新增直接正式地址，不递归重演冻结稿的全部历史路径；必要依赖由实际锁稿读取器检查，原子写入、核验及回滚不变。`--candidate-bindings` 仍供本次完整候选表免复制读取。当前已接受M2直接核领域原件、源与真实P／C／A后继承；后M2的M3安装前态使用 `--m2-predecessor-commit ce592febedd70fd88947b8b4da36a708eea02119`，24份原锁逐件相合。它只读本地Git，不checkout、不复制前态；不把工作流说明改版变成重验M0前置。两包缺A／完整候选仍是实际待办，[存储收尾记录](../../data/governance/incidents/build-storage-closeout-20261027.json)不是恢复施工指令。
 
-当前 M3 历史附件单独使用 `--m3-evidence-commit 242df26b1efe6139c420bf3d34b7f1e602ccaccb`，接到安装、PROJECT及必要M4接收；它不是上述M2前态版本。219—221原锁中的6条 `current-assets` 输入（TECHNIQUES／CULTURE／TITLES，3份原件）由既有 `GitPinnedEditorialView` 固定该提交，按原path／SHA／bytes消费；[现成六条边读取示例](../../tests/test_m5_git_carrier_inputs.py)同时使用 `verify_handoff_files(byte_reader=...)`。其余输入仍沿各自领域读者，不把这6条通过算整锁审完，不恢复旧树。日常检查已有正文只用 `translation-qa`；全局验收另显式 `--full-stage`，不以QA解除暂停或当地hold。
+当前 M3 历史附件及确需的前代稿使用 `--m3-evidence-commit 242df26b1efe6139c420bf3d34b7f1e602ccaccb`；它不是上述M2前态版本。暂停M5原锁中的219—221六条附件边，以及SU216旧0080生产稿、SU220旧0078用法表，按原path／SHA／bytes用既有 `GitPinnedEditorialView` 与 `verify_handoff_files(byte_reader=...)` 读取该提交，见[准确读取示例](../../tests/test_m5_git_carrier_inputs.py)。确需回读M2旧根账／PROJECT继承map时明确使用 `a8cd685ea9a1ddde81716b18ee4ff2c9c371b436`，范围及原锁读取见[历史输入示例](../../tests/test_m2_git_history_inputs.py)；这不是每次接续的前置。其余输入仍沿各自领域读者，局部通过不等于整锁接受，不恢复旧树。日常已有正文只用 `translation-qa`；全局验收另显式 `--full-stage`，不解除暂停或当地hold。
 
 ### 轻量接收
 

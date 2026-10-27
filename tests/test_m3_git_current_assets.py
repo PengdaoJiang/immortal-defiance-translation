@@ -1,5 +1,6 @@
 """Exact Git storage for selected M3 originals; no new literary acceptance."""
 import copy
+import builtins
 import csv
 import io
 import json
@@ -8,12 +9,31 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
 from unittest import mock
 
 from scripts import editorial_delta as editorial
 from scripts import novel_pipeline as p
+from scripts import pipeline_governance as governance
 from tests.test_m3_successor import chain
+
+
+@contextmanager
+def _deny_physical_reads(paths):
+    """Guard exact test-owned paths, not a production relocation mechanism."""
+    denied = {os.path.normcase(os.path.abspath(path)) for path in paths}
+    observed = []
+    def block(original):
+        def checked(file, *args, **kwargs):
+            if (isinstance(file, (str, bytes, os.PathLike)) and
+                    os.path.normcase(os.path.abspath(file)) in denied):
+                observed.append(os.fsdecode(file))
+                raise AssertionError("retired physical evidence read forbidden")
+            return original(file, *args, **kwargs)
+        return checked
+    with mock.patch("builtins.open", block(builtins.open)), \
+         mock.patch("io.open", block(io.open)), mock.patch("os.open", block(os.open)):
+        yield observed
 
 
 class M3GitCurrentAssetTests(unittest.TestCase):
@@ -156,7 +176,7 @@ class M3GitRefreshCliTests(unittest.TestCase):
             for revision in (None, "2" * 40):
                 for fresh in (False, True):
                     with self.subTest(command=command, revision=revision, fresh=fresh):
-                        args = p.build_parser().parse_args([command] +
+                        args = p.build_parser().parse_args([command, "--refresh"] +
                             (["--m3-evidence-commit", revision] if revision else []))
                         config = {"build_dir": "build"}
                         with mock.patch.object(p, "load_config", return_value=config), \
@@ -191,7 +211,36 @@ class M3GitRefreshCliTests(unittest.TestCase):
 @unittest.skipUnless(os.environ.get("IMMORTAL_CURRENT_READ_INTEGRATION") == "1",
                      "opt-in read-only current project evidence check")
 class CurrentM3GitStorageIntegration(unittest.TestCase):
-    def test_all_23_current_assets_are_read_from_exact_git_with_physical_reads_forbidden(self):
+    def test_current_0080_actual_prior_P_retains_280_records_through_exact_git(self):
+        root = Path(p.ROOT).resolve()
+        revision = "242df26b1efe6139c420bf3d34b7f1e602ccaccb"
+        name = "data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.final-m2-20261015.producer.json"
+        original = (root / name).read_bytes()
+        producer = json.loads(original)
+        prior = producer["final_binding_and_inheritance"]["actual_prior_P"]
+        self.assertEqual(prior["path"], "data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.rework-01-20261015.producer.json")
+        self.assertEqual(prior["bytes"], 7111022)
+        with (root / "data/governance/task-receipts.tsv").open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        matches = [row for row in rows if row["output_path"] == name and row["role"] == "producer"]
+        self.assertEqual(len(matches), 1)
+        receipts = {"by_id": {row["receipt_id"]: row for row in rows}}
+        args = (producer, matches[0], receipts, None)
+        options = {"m3_evidence_commit_oid": revision}
+        expected = p._m3_locked_inherited_item_context(*args, **options)
+        target = root / prior["path"]
+        native_is_file = Path.is_file
+        def is_file(path):
+            return False if Path(path) == target else native_is_file(path)
+        with mock.patch.object(Path, "is_file", is_file), _deny_physical_reads([target]) as physical:
+            actual = p._m3_locked_inherited_item_context(*args, **options)
+            self.assertEqual(physical, [])
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual["author"], "/root/m3_p_names_titles")
+        self.assertEqual(len(actual["records"]), 280)
+        self.assertEqual((root / name).read_bytes(), original)
+
+    def test_all_151_current_attachments_read_git_including_remaining_128_without_physical_reads(self):
         root = Path(p.ROOT).resolve()
         revision = "242df26b1efe6139c420bf3d34b7f1e602ccaccb"
         with (root / "data/nomenclature/dossiers.tsv").open(encoding="utf-8-sig", newline="") as handle:
@@ -199,10 +248,13 @@ class CurrentM3GitStorageIntegration(unittest.TestCase):
                             if row["stage"] == "M3" and row["status"] == "accepted"})
         self.assertEqual(len(paths), 19)
         producers = [json.loads((root / path).read_text(encoding="utf-8-sig")) for path in paths]
-        selected = set()
+        selected = {}
         def select(value, locks):
             if isinstance(value, str) and value in locks:
-                selected.add(value)
+                if value in selected:
+                    self.assertEqual((selected[value]["sha256"], selected[value]["bytes"]),
+                                     (locks[value]["sha256"], locks[value]["bytes"]))
+                selected[value] = locks[value]
             elif isinstance(value, dict):
                 for child in value.values():
                     select(child, locks)
@@ -210,12 +262,14 @@ class CurrentM3GitStorageIntegration(unittest.TestCase):
                 for child in value:
                     select(child, locks)
         for producer in producers:
-            locks = {ref["formal_target_path"] for ref in producer["attachments"] if "formal_target_path" in ref}
+            locks = {ref["formal_target_path"]: ref for ref in producer["attachments"] if "formal_target_path" in ref}
             for item in producer["item_records"]:
                 select(item["actual_uses"], locks)
-        retired = {name for name in selected if "/current-assets/" in name}
-        self.assertEqual((len(selected), len(retired)), (151, 23))
-        absolute = {root / name for name in retired}
+        previous = {name for name in selected if "/current-assets/" in name}
+        remaining = set(selected) - previous
+        self.assertEqual((len(selected), len(previous), len(remaining)), (151, 23, 128))
+        self.assertEqual(sum(selected[name]["bytes"] for name in remaining), 81072034)
+        absolute = {root / name for name in selected}
         def arguments(producer):
             records = producer["item_records"]
             return dict(item_ids=[row["item_id"] for row in records],
@@ -227,25 +281,74 @@ class CurrentM3GitStorageIntegration(unittest.TestCase):
         # Before retirement this uses retained physical originals. Afterwards
         # the same check remains runnable against their explicit Git revision.
         expected = [p._m3_inherited_scope_metadata(producer, **arguments(producer)) for producer in producers]
-        native_is_file, native_read = Path.is_file, Path.read_bytes
+        native_is_file = Path.is_file
         pinned_read = editorial.GitPinnedEditorialView._read_bound
         observed = set()
         def is_file(path):
             return False if Path(path) in absolute else native_is_file(path)
-        def read_bytes(path):
-            if Path(path) in absolute:
-                raise AssertionError("retired attachment physical read forbidden: " + str(path))
-            return native_read(path)
         def read_git(view, logical):
             self.assertEqual(view._commit_oid, revision)
             observed.add(logical)
             return pinned_read(view, logical)
         with mock.patch.object(Path, "is_file", is_file), \
-             mock.patch.object(Path, "read_bytes", read_bytes), \
-             mock.patch.object(editorial.GitPinnedEditorialView, "_read_bound", read_git):
+             mock.patch.object(editorial.GitPinnedEditorialView, "_read_bound", read_git), \
+             _deny_physical_reads(absolute) as physical:
+            with self.assertRaisesRegex(AssertionError, "physical evidence"):
+                next(iter(absolute)).read_bytes()
+            physical.clear()
             actual = [p._m3_inherited_scope_metadata(producer, **arguments(producer)) for producer in producers]
+            self.assertEqual(physical, [])
         self.assertEqual(actual, expected)
-        self.assertEqual(observed, retired)
+        self.assertEqual(observed, set(selected))
+
+    def test_two_old_titles_and_three_historical_reports_are_not_live_cache_inputs(self):
+        root = Path(p.ROOT).resolve()
+        revision = "242df26b1efe6139c420bf3d34b7f1e602ccaccb"
+        base = "data/nomenclature/batches/attempts/"
+        producer = json.loads((root / (base + "M3-N2N4-20261011-TITLES.final-m2-20261015.producer.json")).read_text(encoding="utf-8-sig"))
+        titles = [base + f"M3-N2N4-20261011-TITLES.{version}/actual-use-current.jsonl"
+                  for version in ("final-20261013", "final-m2-20261015")]
+        bindings, sizes = [], {}
+        for name in titles:
+            refs = [ref for ref in producer["attachments"] if ref.get("formal_target_path") == name]
+            self.assertEqual(len(refs), 1)
+            bindings.append({"path": name, "storage_path": name, "sha256": refs[0]["sha256"]})
+            sizes[name] = refs[0]["bytes"]
+        archive = producer["complete_literary_evidence_archive"]
+        name = archive["formal_target_path"]
+        self.assertEqual(name, base + "M3-final-20261013-evidence/archive-index-v35.json")
+        bindings.append({"path": name, "storage_path": name, "sha256": archive["sha256"]})
+        sizes[name] = 14637121
+        report_inputs = (
+            (base + "M3-PROJECT.final-revision-20261018/counter-review/input-locks.json", "inputs",
+             "root-m3-final-install-20261018/installation-result.json",
+             base + "M3-PROJECT.final-revision-20261018/installation-evidence/formal-installation-20261018/installation-result.json", 18703986),
+            (base + "M3-N2N4-0080-20261006/original-evidence/01a11092-cbfa-7170-ab82-4317a746262f/handoff-locks.json", "outputs",
+             "english-output-audit.jsonl",
+             base + "M3-N2N4-0080-20261006/original-evidence/01a11092-cbfa-7170-ab82-4317a746262f/english-output-audit.jsonl", 11825401),
+        )
+        for lock, kind, suffix, storage, size in report_inputs:
+            refs = [ref for ref in governance.handoff_file_refs(
+                json.loads((root / lock).read_text(encoding="utf-8-sig")), kind=kind)
+                if ref["path"].endswith(suffix)]
+            self.assertEqual(len(refs), 1)
+            bindings.append({"path": refs[0]["path"], "storage_path": storage, "sha256": refs[0]["sha256"]})
+            sizes[refs[0]["path"]] = size
+        self.assertEqual((len(bindings), sum(sizes.values())), (5, 54545698))
+        originals = {row["path"]: (root / row["storage_path"]).read_bytes()
+                     for row in bindings if (root / row["storage_path"]).is_file()}
+        view = editorial.GitPinnedEditorialView(root, bindings, commit_oid=revision)
+        with _deny_physical_reads([root / row["storage_path"] for row in bindings]) as physical:
+            for row in bindings:
+                raw = view.read_bytes(row["path"])
+                self.assertEqual(len(raw), sizes[row["path"]])
+                if row["path"] in originals:
+                    self.assertEqual(raw, originals[row["path"]])
+            view.verify()
+            # This checks the live consumer boundary, not old literary acceptance.
+            digest = p.build_input_fingerprint(p.load_config(), m3_evidence_commit_oid=revision)
+            self.assertRegex(digest, r"^[A-F0-9]{64}$")
+            self.assertEqual(physical, [])
 
 
 if __name__ == "__main__":

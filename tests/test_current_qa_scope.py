@@ -113,8 +113,10 @@ class CurrentInputFingerprintTests(unittest.TestCase):
         producer_path = package / "producer.json"
         candidate_root = "build/retired-candidate"
         names = ("items", "forms", "chinese-origins", "name-analysis", "dossiers", "sources")
+        table_raw = b"signed table\n"
+        table_identity = p.sha256_bytes(table_raw)
         table_refs = [{"path": f"{candidate_root}/{'research' if name == 'sources' else 'nomenclature'}/{name}.tsv",
-                       "sha256": "A" * 64} for name in names]
+                       "sha256": table_identity} for name in names]
         proof_names = {"input_manifest": "PROJECT-input-manifest.json",
                        "candidate_output_locks": "candidate-output-locks.json",
                        "standard_calculation": "subject-calculation.json"}
@@ -130,7 +132,7 @@ class CurrentInputFingerprintTests(unittest.TestCase):
         locked = package / "locked-inputs"
         locked.mkdir()
         for name in names:
-            (locked / (name + "-" + "A" * 12 + ".tsv")).write_text("signed table\n", encoding="utf-8")
+            (locked / f"{name}-{table_identity[:12]}.tsv").write_bytes(table_raw)
         targets = [package / name for name in proof_names.values()] + list(locked.glob("*.tsv"))
         before = self.fingerprint()
         for target in targets:
@@ -151,6 +153,42 @@ class CurrentInputFingerprintTests(unittest.TestCase):
             self.assertEqual(before, self.fingerprint())
             old.unlink()
             self.assertEqual(before, self.fingerprint())
+
+    def test_m2_same_signed_formal_bytes_survive_retained_copy_retirement(self):
+        package = self.root / "data/nomenclature/discovery/attempts/current"
+        producer_path = package / "producer.json"
+        candidate_root = "build/retired-candidate"
+        raw = b"origin_id\nORIGIN-1\n"
+        identity = p.sha256_bytes(raw)
+        reference = {"path": f"{candidate_root}/nomenclature/chinese-origins.tsv",
+                     "sha256": identity, "bytes": len(raw)}
+        self.write(producer_path, {"candidate_root": candidate_root,
+            "input_manifest": {"path": "build/retired/PROJECT-input-manifest.json", "sha256": "A" * 64}})
+        self.write(package / "PROJECT-input-manifest.json", {"candidate_files": [reference]})
+        self.write(p.M2_NOMENCLATURE_SNAPSHOT_PATH, {
+            "schema_version": 2, "acceptance_profile": p.M2_EXTERNAL_PROFILE, "status": "captured",
+            "dossier_path": producer_path.relative_to(self.root).as_posix()})
+        retained = package / "locked-inputs" / f"chinese-origins-{identity[:12]}.tsv"
+        retained.parent.mkdir()
+        retained.write_bytes(raw)
+        formal = p.NOMENCLATURE_DIR / "chinese-origins.tsv"
+        formal.write_bytes(raw)
+        before = self.fingerprint()
+        retained.unlink()
+        self.assertEqual(before, self.fingerprint())
+        # The actual current guard also ignores a wrong retained copy when the
+        # formal copy has the exact signed bytes; this is not a hidden alias.
+        retained.write_bytes(b"unusable retained bytes")
+        self.assertEqual(before, self.fingerprint())
+        retained.write_bytes(raw)
+        formal.write_bytes(raw + b"changed current input")
+        self.assertNotEqual(before, self.fingerprint())
+        formal.write_bytes(raw)
+        retained.unlink()
+        formal.write_bytes(raw + b"no valid original remains")
+        self.assertNotEqual(before, self.fingerprint())
+        formal.unlink()
+        self.assertNotEqual(before, self.fingerprint())
 
     def current_asset(self):
         asset = self.root / "data/nomenclature/current-assets/actual.jsonl"
