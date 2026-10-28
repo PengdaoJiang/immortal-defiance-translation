@@ -17,3 +17,12 @@
 - 可译源张力透明保留：P59实源“杀了十万个，又有一百个，杀了一百万个，又有一千万个”，英语照保 hundred thousand → hundred → million → ten million，不擅校百万。P85“只要不超过元婴”照保not surpass the Primordial Infant Stage；不以他处极境限制反改本句，也不从这句另立全书保证。P43留字者不补身份／宗派；灰尘、足迹及孟驼子的关联按王林此时判断推进。
 
 本节准根路径除特别写明Git版本外均指 `data/nomenclature/batches/attempts/` 内现存原件或其明确当前原件；没有恢复旧build、重签历史P/A或改变源。冻结只对应当前SU157正文和此累计note，其余章继续实际制作。
+
+## SU153 — The Ancient God's Domain
+
+99段及题名由本人完整中文对回、连续英文顺读。开门、分配物品、入口阵势与蛇口危机保叙事节奏；六欲的介绍／记录说法和古帝、孟驼子各自的判断不变成无声源设定。48–52连续引语不提前封闭。十块石头分四／二／二／二及七人队伍照源，不添轮流取宝规则。
+
+- P14 Icewind Cover及P72 Realm of Tranquil Extinction：本轮实际消费新八包P/A第4、5项完整条件，以及同域actual-use-current第56、59行完整当地载体，英语原字接回并核同。前者是古帝对第一关的计划／预期；后者只是与王林曾到空间惊人相似，不认证两处同一，更不把寂灭写成个人境界。旧pending不复活。
+- 六欲称号／短称、Xu Liqing与Sang Muya、古帝、端木极／八极、孟驼子依既准owner；本轮另实读0080现P/A14、139及TITLES128／原AY147／AY05，Xu不拆成Xuli姓，早期Devilish Method of the Six Desires不倒填后期全术。古神之地用现PLACES28，古神身量／丹药／记录仍依说者及条件。P58天竺：本人完整消费同域 `local-issues-01/adjudication/adjudication.md`（33FF02A60EF4FC51D76E9F15D71E5D7E3D813CA3F604BFE51A430266386C3F12，7784B；真A `/root/adjudicate_su310_local_names`）。Tianzhu及P58完整载体无必修接受；原英文核同接回，必要P57–59／63邻接复核，继承先前99段完整自核，不重读未变全章。India有真实文化对应且非禁用，Tianzhu保历史旧名音形但损失英语读者即时识别India的联系；国家来源、数年寻找为六欲声源，可能效果保may，不认证青年身份／宗教或现实印度同一。本局部A不批准全章。
+- 可译源张力：P57“猛驼子”在连续同一行动者处承Hunchback Meng，不修中文或另立新人；P73原字“十块”照保These ten rocks，不擅校成石块。P88只组句very pinnacle of the Spirit Transformation Stage，不自造新的Great Perfection等级头。P91口含药不变吞服；P94众人先行的谨慎不漏。
+
