@@ -101,3 +101,26 @@ Scripture Pavilion实读前记Git242 PLACES exact handoff L6完整原W L22及当
 P20“来而不往非礼也”定点核既有ALLUSIONS item-adjudication／usage-adjudication／scope-dispositions及当前items／forms／chinese-origins未取到本锚旧指导，限于这些域而非全史无许可证明。原源语义足够，本章译为“it would be discourteous not to return the favor”，保礼貌反讽和接下原剑气回射；是本次普通文学组句，不冒已裁固定英语，不增经典出处、直引认证或古礼普遍教义。未据导航旧未取记录新设整章hold。
 
 P22十多张符确是immortal talismans，未纳入032／045两符付款或探亲低阶实例；火无引自燃、黑雾与剑气同时消耗、多数挡住而余下贯体连续。P26半数力量为柳风所述反射使用程度，不擅算一半剑气数量；P27八层门槛为红脸老者解释，非旁白普适战力表。负伤不致命、不提前写049旁观总结；喜色、嘲弄和末段紫衣未出现的反驳分声。完整draft，无新增命名或源义hold。
+
+
+## SU047有限称形自修与SU056 — Four Years：25段完成
+
+在056核山／峰实际依赖时发现本人047P16写成Hengyue Mountain，须回接既准Mount Hengyue。已向root报唯一raw-byte差分并另交`SU-000047-v2.json`，不覆盖已冻初稿；36段、题名及其他字段不动。本人已对该准确有限修正复核并冻结；旧v6叙述为当时交付历史，此处为后继。依据前记Git242 PLACES exact handoff L4／7的原W L20／23：Mount Hengyue与Hengyue Peak保山／峰层次，非现实恒山或组织别名；本批其他候选定点核未见同一旧短语。
+
+SU056源SHA `EF36BEE3AD4810A681FC1EBCA54022385144FAEE7DC315A394A1F02896E8BA2D`。实际读完整25段、SU055末5／SU057首5段；逐段对回、连续英语顺读并复核末次措辞修正完成。源declared chapter为71，不能由SU序号改56；题Four Years。8章最终250段（047取v2）schema、现成只读validator、critical hash／段数／逐段完整单映射均过，0 errors／0 warnings；临时fixture删除，不写正式台账。note v7完整前缀保留。
+
+后山完整组织头实际读当前PLACES P321的完整称形／中文范围／派生／条件与A321，并读前记`M5-local-naming-20261022/PLACES-additional-current-use-projections.jsonl` L12完整当前载体。the Rear Mountain of Hengyue School只改既准School头；短the Rear Mountain须对象已明；两中文active对象不合并。035说明声源以紫衣师兄为准，不沿旧摘要擅认张狂；056P24已被玄道宗取去的旧恒岳地名及说者抱怨并存，不新补地理连接、Hidden Realm或主权合法性判断。wind-eye cave承SU009已读原W L33本处明示复合形；Hengyue Peak沿本次原W L23，不混山名。
+
+尺璧寸阴实际读Git242 ALLUSIONS current use L142／316完整有效N3、G25、U101（前记SHA `0FBAD8AC3F46318FAA886447B45EBAE5A069BA5CD5B2E882C9E75DA538115D99`）及当前A141。接“A moment was worth more than jade, yet time flew; …”，保珍惜光阴／四年递进，不把玉当币制、不换秒、不作古句出处认证，也不改中文“不住不觉”。P7福天洞地按当地优越修炼处的普通修辞写heavenly retreats，不自立仙域名或补传统洞天体系。
+
+ink-crystal beast／sword spirit实读 `M3-species-20261007-complete/decisions-inherited.md` L13／76（SHA `51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984`）与 `producer-inherited.md` L9／21／87相关完整条件（SHA `0675DAA0D930A61DE68C9A5A44572EE26EA183FA0EECF186445315A24001674A`），当前SPECIES A2／60继承。兽不是黑曜石／晶体生命，择兽作剑灵仍未完成；本章三人为玄道宗现成员，徐女出身恒岳不等仍属恒岳。剑灵不并剑气／剑魂，也不保证每剑都有。
+
+Liu Mei实际读Git242 0080 exact handoff L4完整原P及当前A3，包含056P23明确Senior Sister Liu Mei；不把名字当眉毛、不泄后期身份关系。Senior Brother Liu Feng继承先前L167的本锚短称条件。Third Senior Brother实读Git242 TITLES L173原AH L264完整共享构式：本处玄道宗序称不并恒岳丹房那个三师兄，不补姓名。徐姓女子／八九岁少年均按本处已知称呼，不前补实名。
+
+半月居家与下一次归家的几年／一生疑问保，未认证永别。露水需备、木属性寻找、筑基目标均为计划，非已成；新洞有地下泉、无另出口且用Drawing Art堵入口顺序保。两道光虹携三人原数不校为三道；第三人到P17才明八九岁，P13未提前添年龄或坐剑分配。灵性高低不造定量等级；晋级／胜出保证属于少年和徐女的说法。柳风将到十三层、柳眉传闻十二层、徐女四到七各保；末句为何兽群聚集留给下一章回答。此章及本批无剩余源义／命名hold，全部仍为M5 draft，不冒整章独立C/A或正式登记。
+
+## SU056 P24称谓有限自修（v9后继）
+
+准备TR-V01卷级producer说明时，实际完整读取旧作者 `/root/m3_final_four_repairs_c_20261018` 的 `data/editorial/m5/local-20261022/v01/original-evidence/m3-final-four-repairs-c-20261018/production-notes.md`（SHA `935F193D346BF0CDA99A72152494C9579AEB5672935FE22955293AE118496563`），其L245明确SU050师祖／始祖当地一般辈分为grandmaster／ancestral master，不补开宗事实。随后只为这一衔接实际核SU050P13／P18现有工程译文及生成中文、SU056P24完整生成中文：前文是多位远出／归来的高辈修士，后文只说看中后山而索取，没有创立玄道宗的事实。定点TITLES继承载体未另取到这个普通称谓的专项，不能将本次处理冒称新发现的独立M3定名。
+
+因此另交 `SU-000056-v2.json`，唯一字节替换为P24两处 `founding ancestor` → `ancestral master`；原大小写Our／our及完整其他句文不变。回接的是既有当地关系用词，去掉本人初稿多添的创始含义，不新建专衔／姓名，也不把角色抱怨认证成宗门史。已对改后完整P24与其邻句再读、核同唯一两短语raw-byte差分；25段映射、题名、源hash、notes路径、状态及其他字段未变，原稿完整自核／只读QA继续有效。本人确认并冻结此v2及本累计v9准确字节；v8完整前缀保留，旧候选不覆盖。此有限自修不构成对旧48章的重新双语审读或文学接受，八章仍为M5 draft。

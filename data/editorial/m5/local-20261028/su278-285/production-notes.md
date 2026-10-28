@@ -27,3 +27,81 @@ role: M5 literary producer；full-context
 P12巨魔族各宗主按本句实际写出，不因早章族群／无宗叙述自行删宗主或编新组织结构。P19白衣女子仍比作冰雪之仙，P48才在王林视线中明确Red Butterfly；她未见其真容不写成她绝无可能察觉。P45五柱各一人，加王林为六；末段有人无表情、有三人防备，不硬把全部五人都说畏惧。P53“较为详细”在气息比较句中按明确相似关系组句，保下句较弱与本尊能遏制之限，不改中文；添嘴唇、多处一物、想他们靠拢、摇摇等可明源形自然落义，非新源补丁。未知妖兽幻影用普通fantastic beasts，不造新兽种；四门名只按源Wind／Rain／Thunder／Lightning并列，不以名证明幕后机制。
 
 当前SU278无待决文学称名依赖。后七章继续制作；当地薄P七记录十三载体仅是候选，不在本节预称接受。
+
+## SU284 — Battle with Red Butterfly：完成（本累计版仅签278及284）
+
+56段及题名已完整制作、逐段中文对回与连续英语顺读；critical `81312AA34E74CEB9F2925CF69EC2349889B0C4B78D2C7F1267A134817146DD15`。279—283／285尚不由本节签完成或解除其各自局部待裁。284不依这些待定新称形，已准组件可独立交draft。保幻相与真实偷袭的先混后辨、神识后期而修为初期、先域战后攻心、最终掌形虚有其表的场面因果；不把末掌写成已掌握真实杀术，源明“没有任何攻击力”保留。
+
+### 本章实际准用与限制
+
+- 无情意境：实读 `M3-abilities-20261007-complete/producer-inherited.md`144／158（SHA `F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412`）及counter-item-review.md70（SHA `73330B1089772B430F86BEB0947B820F7971C6B85E7BEE4F1DFB3D21855D850B`），又读当前ABILITIES cultural-20261022 A item63（SHA `11E33E1183839C29697B297ED07A91F00F7464AA6BB316D93889CA052232BB75`）的完整继承处分。当地用her unfeeling domain／其power，**不立NOM2135正式新别名，不强换Domain of Severed Feeling**；先天／后天区别和柳眉另对象不合并。逼出域力只为本次自救，未永久消灭红蝶意境。
+- 冰清决：实读TECHNIQUES m5-eight-source-20261023 P item245完整记录（Git242明确原件，SHA `E70E305BD0617ECD62BEA245B0B913242FF8751EC051C7F43030B25ECD1C40BB`）及现存同stem A item245（SHA `ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959`），原 `M3-techniques-20261011-delegated-final/original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv:247` 与根dispositions.tsv:247实际读。Ice-Clear Method，毁情目标不改温和的情绪管理；王林读过不等全修，冰雪／冰清源形不机械全局校齐。
+- 道心：本批补读CULTURE当前P item19的selection／正文与登记词头大小写表示及原义界、当前A19完整处分；原P-BZ-producer.md76与use-decisions.md253的284当地用法实际读。正文Dao-heart，不因terms表Dao-Heart词头大写强改正文，也不等道德或解剖心脏。此处裂隙为针对人物的攻心，不由一次动摇宣称全修为已失。
+- 轮回／轮回天道沿249已实读且未变原P62／64、当前CULTURE A9／40：the cycle of rebirth、the Heavenly Dao of Rebirth。P28／43父母仍在身后看是王林刺激她的言语及她的回想，**不是旁白证明死者确在身后**；P42一丝生死感悟是红蝶对其域的认识，不写掌握整个大道。Domain of Life and Death仍沿有效A44，无保证复活或生死两开关。
+- 驱兽圈短形Beast-Command Ring与雷蛙沿本批实际已读ARTIFACTS／SPECIES原用法及current A；禁幡普通restriction banner承同一现物，不合261破旧幡。红蝶／雪域国天之娇女、Primordial-Infant Transformation及Daniu沿本人前批实读有效称形，不凭当前词表重择名。
+
+### 声音与源张力
+
+P15“送钟”在当前父母生死／孝与送终语境自然写照料最后时日的责问，不译赠钟，也不改中文；英语问谁将照料而不预断其父母已亡。孝的指控属于王林的策略，不提升为全知道德裁决。P39只要种子未灭才不能婴变，P40又知凭红蝶天资不会久存，两个条件都保；不写永久毁道。P43童年回忆冒出、散去、言语又扰，P44抹灭与失机保先后。P50灵感结合旧掌印／幻相只是当下所得，P55穿身无异常、P56空样都明说。抓抓／彻响等可译源形不另造补丁。
+
+本章无未决命名／源义阻断。本人确认此unit和本累计notes准确字节，授权root准字节安装并按既定机制冻结；仅draft，不宣称新独立全文C/A或approved。
+
+## 局部七记录八称形：有效A接回（非全章独立审批）
+
+本作者全文实际消费 `data/editorial/m5/local-20261028/su278-285/local-issues/adjudication/adjudication.md`，16758B，SHA `EA78028034791F124DD507FAB9E23BB948CB598EC50D6E4698DD0419ABDEBCF1`；真实A `/root/adjudicate_m5_local_names`，C `/root/review_m5_local_names`，P为本作者，三身份互异。又逐一实读其接受的 `producer-v2/proposals.jsonl` 七完整载体组的13 target_en，SHA `9551E34D54E44524F87E323DA0F76154107A6948AEB434EA6AE252DE962A4D6A`，全部原字节接回279／280／283／285相应段。
+
+原P1、完整C1、P2与C2都按A准确锁保史，不覆盖。本人已实读完整C1及全文A，接受C1三必修：279P48补自语、280P35／38去无证男性代词；A确认P2已闭合。完整章逐段中文对回、连续英语顺读均完成，接回后又读三处修正段及其相邻英文，十三最终载体再逐段对源。本文不冒称本人重读全部C2原件或重裁其它M3；A已独立消费完整有效链，其明确条件全部继承。新增282Hurricane King另件待审，不连坐本已闭范围。
+
+## SU279 — A Show of Strength：完成
+
+58段及题名，critical `BC46999D5D53C377DFB68A161EF3F97DD1D33260117631EBDDAC4450172268BE`。保六柱星行、雨门掌痕的震动、争台者挨次退避与王林借雷蛙震慑同时藏真手段的节奏。黑衣青年、后来争台男子和各原同行人不串；雷蛙相当化神战力不因此拥有意境、王林修为不因他放出雷蛙而升级。原雨门／残平台整合仍是观察与推测，不补未知击门者身份。
+
+- 279P38／39／40依当地A用yin-yang wheel／wheel technique三个完整P2段。小写显形／法术而非实物法器，化去大半与顶回是此回实际效果，不作万能反弹；不由缺同一佛教身份一般排斥Dharma Wheel路线。其余阴阳组件沿原P61而不以组件冒全名旧许可。
+- **279P48按当前A撤本锚WANER-033的李慕婉确定归属／分组／解释**，保英文Wan'er、低叹自语与“当年那人”未名。278Ting'er与279Wan'er仍照原两字，不合李慕婉、不私校婷儿、不强断两名指两个女人；旧map原字节不改。本作者正文消费的是有责任的后继处分，不再声称旧map正确。
+- Return／Return Cauldron依本批实际读ARTIFACTS原W236／286及current P/A item150：279P58仅Return单字名，283才全文回鼎；一定区域可意念启用，约一炷香后才完全发动，不写瞬返、随处可用或必回任意想去之星。Hunyuan Beast-Command Ring及当地短形沿原W79／81与current item32；雷蛙沿SPECIES item16，环／蛙形态不等永恒驯服所有兽。
+- 雨门沿PLACES原use-review237—257与current item42；Rain字符为译其文字义，不写原门刻拉丁字母。古神涂司／雪域天之娇女及修炼阶序沿已读真实许可，元婴来客明确写cultivators at the Primordial Infant Stage，不混元婴实体。其余眼皮、闷酒、搏斗身体动作顺源，不添旁观者未写敌意。
+
+本章无剩余当地命名hold；draft只指完成章稿，不等approved。
+
+## SU280 — The Shattered Immortal Realm：完成
+
+43段及题名，critical `4CE193B1FDB1A957E2E0D47622B522C93923B57B71EC584CD4BE9DCC44A400E0`。先碎镜俯瞰、再落地死寂、灵石废宫与掌印余气，末段转为碑位置疑问；不因仙界已毁就把所有残片都写成空无一物，当前没找到仙气也不否定下一章隐存之气。
+
+P34／35／36／38准确采用本地A/P2：the Fifth Immortal King of Rain；Immortal Adept Tianhua／an immortal adept。第五为序非五品，不借后期second-grade；天华名根不拆姓，不从King／Adept推男性。碑铭／碑文大意／王林未知仙士确位的推想分层；P35仙王赐造、P38问天华建此两角度照源保，不擅统一施工者、先认证碑被谁搬移。十万li、阵法聚气、事半功倍保原义，不改精确效率定律。
+
+PLACES原use-review已明确本题The Shattered Immortal Realm；本章标题接有效先例非从平台目录取元数据。母子双峰为外形比喻，此处未立新山名。仙界在旧观念中神圣不可侵犯属此段震撼，不引入现实宗教神学。古代化神召升与当前破界状态分别保。精神感应掌印是尝试而非成功掌握；P32摇头离开，与284明说失败相容。宫殿材料是失力的spirit stones，不私改immortal jade或可供开采的现成财富。最后切碑、下半埋地、逐渐拔出逐步保留，不把仍埋之部提前凭空消失。
+
+## SU283 — Apparitions：完成
+
+54段及题名，critical `0F8DC08C329BA8E564CD04AB39426760865C75C32922B9BDD7C032695EBF4578`。宝剑限制三条一组三百组，不私算后插九百当原句，发现新结构不等立即掌握。储物袋三类物件、数百极品石、37处阵、两石启动各明；杀人夺宝的诱惑是王林的反应，未洗成公正取偿。
+
+- Mystic Wind Immortal Sword在P24按当地A完整载体原样接回；剑毁成风、裂空间均源时序，后见蓝剑／鞘幻相不提前认证三鞘来源／主人，更不说旧剑仍完好。题Apparitions承幻相与非真人，非新法术名。
+- supreme-grade spirit stone：实际补读MATERIALS原producer-choices.md83，current cultural P/A item74完整必要记录（P `21382EF533CFEF30D4B27F6162E8309AC0BBF56484D29CB28BDB9391EB590BCE`，A `779350E85D8269C1F452E2DA4B6EDFF9D587E41FC9DCF11BF99D1999624D9247`）。固定品级，不作perfect或新换算率；不因大罗有库存说该星极品随处可见。
+- Daluo School为大罗派当地短形，Daluo Sword School为剑宗／剑派全称，实际读ORGANIZATIONS producer-inherited.md218及use-review-inherited.md344、current P/A item29，宗派同指不由不同短形硬分组织。这里只某派探索37片，非仙界总数37。
+- 两个Return Cauldrons区分收放；缴获鼎可能送往何星仍是疑问，既不保证也不否认。传送图如碎镜，不变为现代界面图标说明。
+
+人物表象有说笑、争论而王林只听风；P48用appeared to speak不添可听对白。幼侍穿身后幻相确认，昔人确曾存在／神奇力量重现是王林推想。祥云只照外形称呼，原灵性／礼仪未知；仙风道骨写气度，不确认真实道士身份。最后七彩挡拳仅两人，掌碎剑而鞘裂未碎各保；不把巨掌预先认作后来任何具名人物。
+
+## SU285 — Immortal Jade：完成
+
+52段及题名，critical `78A97CD1F96CBD49C27041006528985D1816A94E8D519980B2A191F96D0C4599`。题名照源仙玉，正文末仅光团还未鉴定，不能为了题目强补“这就是仙玉”。284空掌耗尽灵力、丹药尚未全融即传送；红蝶“五级精英”只她的猜测，非旁白更正王林出身。第三片岩浆／裂缝风险、十丈相对安全而非绝安全、后跟二人探路的算计均保。
+
+- P21弥寻诀Pervasive Search Method、P30天盾Heavenshield Planet、P45／46洗灵葫Spirit-Cleansing Gourd按本地A/P2四完整载体原样接回。持续运诀与后文好似预察分层，不保证永远无裂缝；早天盾／后天运关系未定，不私校或并入Daluo Planet／Heavenly Fortune Planet，也不硬断三者永久异星。洗灵名象不证洗魂，省自行凝练不写葫内已有两晶；P44只是可凝两粒与最低要求的师兄陈述。
+- xianqi beast：在先前本批读旧decisions-inherited.md28及current P/A17后，又全文实读SPECIES cultural P item17含当前cultural_transfer_successor的实际理由，A17亦重新读对应完整处分（P `ABF978416DFB7437D24FFDD558CAC5FCDE2CCC5D5A735AEB60D9D3322F8902BA`；A `3CBE25BA5BE93CBF831334B6912045769D6CAC559289F252AED653529F4DA9D3`）。保整体名声形是文学选择，非因为少麟就否认麒麟意象、或因为小说非现实神兽就禁文化路线。P30得兽灵不是活体；P39仍同兽名。巨翼鸟雕不据邻近称名认证为仙麒的固定外貌。
+- Immortal Beast Abode沿PLACES原P/use-review与current item50；一处是16座之一、王林从名字和对话猜栖地，不先替他知道完整官署／动物园制度。始祖P26她、P30／46女称保留。Third Senior Brother／Sixth Junior Brother保师门辈序非血亲，不补人名或固定全门总人数。
+
+末P52“融合之光”有源面张力。为有限判读补读必要相邻286P1—10，只见光团有仙界气、后细丝弹出，没有可确认的融合机制；本章译a mingled radiance，保当前融合宽泛光感，**不擅校柔和而写soft，不添多种颜色或融合术**。root已确认按可译原字+透明说明处理，无已知相反已准处分，不作全史无处分证明。P32酝化保仍在发展／形成的王林猜想，不借后文追加卵体或同一种生殖机制。九转十八弯按繁复蜿蜒普通成语，不机械数九转、十八弯。
+
+以上四章与本累计说明的准确字节经本人确认冻结，旧10314B说明严格为前缀；可由root原样安装。至本版完成278、279、280、283、284、285共327段，281／282另待其窄边收口，不预签其接受；所有均M5 draft。
+
+## SU281 — Qi of the Immortal Realm：完成
+
+49段及题名，critical `2F9BB0E88AB7BC066E22B7C076F737A4645EA9D179BCC55752BDD46C750DF985`。全稿逐段中文对回与完整英语连续顺读完成。碑底湿样无水气→王林推断移碑→拔出余碑发现气→外来剑客争夺→毁阵眼绝后用→追敌，动机／推断／实物时序均保。地下现象是王林据此确定的想法，不另添现代地质解释；仙气固凝是自身元神炼化，不把灵石与气晶都合仙玉。
+
+CULTURE原P-BZ21／23及P-BL351、当前item41／47本批实读：qi of the Immortal Realm与immortal qi，P30散逸不可觉之气→一丝纯气转化按本处动态承接，不造两种互不相干的owner。题Qi of the Immortal Realm沿原PLACES use-review247与CULTURE原用途。本章大罗剑宗用Daluo Sword School，P19三千年前发现属本人威胁，P31显然与P32想必仍保推断层。王林认为无主是其立场，不写译者裁所有权；P34毁阵防其再培养高手是冷酷打算，不道德美化。
+
+雷蛙巅峰中期对等战力与无意境同时保，雷力天赋解释仅照本处，不因将来别的雷系机制改写。伤敌一千自损八百以两败俱伤的比喻传，不编数值伤害系统。游魂、雷球、禁气三层减剑气逐步：第一近五分之一、第二缩几倍、第三消余，不合成同时一击全灭。末敌方自称四人中最弱与两剑复仇仅威胁，不预断追杀实际成功。
+
+小成／顶级灵器按本处普通类别和程度组句：a spirit artifact of the highest grade、at lesser completion，不立新专名／owner，不将顶级强并极品灵石固定品质。已实读ARTIFACTS原W298完整限制，个／组与小成／大成必须各随当地源句，不为旧整句英语未取新增准入门槛；282的九百九十九组中成同理，不倒填本章为中成。当前未发现具体相反有效处分；先前向root问准确组件导航不是宣称有未决新称名，也不作全史无许可证明。
+
+本章无真正待决新名或不可译源义，依已准组件和当地普通构式交draft。本人确认本unit及累计notes准确字节并授权root原样安装冻结，不等approved。
