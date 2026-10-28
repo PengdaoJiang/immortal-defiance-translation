@@ -130,3 +130,25 @@ Rain Cauldron／Return Cauldron分别入界资格与返程器，沿本人253／3
 交易P24先问灵石、P26又说通常不收的张力保；P31店家说半块、P32旁叙明实给四分之一，照源留half／quarter，未“修净”双方估值。买方十日八张、城距万里、三张五品中两云天一沙漠、两月后十年一次拍卖逐数保留。P34毁店是店家先动手后果，不扩写全城屠尽；王林买礼物善意与行事威胁并存，不粉饰一方。
 
 末人自信王林只是元婴、羡恨曾牛断臂却又怕其雷蛙，留错误认知及滑稽反差，不让他提前知道二名同人。P49似不死与多虫身说明分开，不当全书无条件不死。king insect为当句王虫的普通等级构式，P63欲诞生／P66欲取得后诞生原阶段均保，不补雌虫／女王／卵或已得到；域升中期是其预期，非旁白认证。P60寄生美人威胁不弱化成善意共生，也不新增性行为。P67朱雀星辽阔令他自以难遇的判断后马上到云天，保与315开场衔接；不补全后来结局。
+
+## SU312 — Return：已完成
+
+57段及题头完整draft，全部逐段中文对回与连续英语顺读完成；unit critical=`A4FE409BA1A3CC8A91EAA3BFE5D47F23EED59AA56342C69525E37A4CD631DBF9`。先在待A2候选中按自己已冻P2完整句写P2并对回，不偷放行；真正A2到后实读并复读该完整句及邻接动作，未改A2字节，未重复全章。初次A中的P3／26仍原锁全文，P2只按后继完整载体替换，不用旧A假称已看过pouch。
+
+本人完整实读同正式局部域`counter-review/counter-review-v2.md`（3804B，FF26E48FBC8D6A7C962A9645611C0DBB643C058F3FADAC6116F4E99113046060）及`adjudication/pouch-correction.md`（4795B，F70A38ED8AF2052D3392EC4300B4B8B597DE084698BF2DF64EF0FF871BD21589）。同一不同C/A分别独立窄处置本人的P2（7337084F…），明确只storage bag→storage pouch，原八组其余十一载体、未知和条件完整继承。本句是中文完整储物袋的器类称形，不是对bag普通回指的全域否定；老者袋物不并王林那只。当前eight_trigrams_mirror_sword两称面及shuilu_state均真实accepted，可完整消费，不再有局部hold。
+
+Eight Trigrams Treasure Mirror在P2，Eight Trigrams Treasure Sword在P3，保持原镜／剑突变；八卦根既有，整器称形由此次局部A真裁，不捏造换宝／变剑／八卦阵启动。the state of Shuilu保水鲁不归真实鲁国，our属于老者对弟子本国话语；老者“若非拿错一定是高人”及三粒可引杀劫的强信留其声源。Earth-Shattering Pill已实读MATERIALS producer-choices40及current P/A /31（0BDF1AE6…／21382EF5…／779350E8…）；仅帮助结丹的此处陈述，不按药名增地震爆炸。P28多数被蚊兽吃掉是旁叙反差，不灌入师徒所知。
+
+本章Tuosen沿本人292已读PERSONS current-decisions17–18／75与current P/A /8，不Tuo Sen，不与Tusi合名；Tianyunzi沿该文件19/current A /9，称未来师父是王林期待与既有百年记名条件，不新增已正式师承／王林知其真境阶。古神之地补实读PLACES W producer114（B2512546…）、C7保留完整当前P /28及最新PLACES A /28（C7CB673C…／CB9D7C56…）：the Ancient God's Domain，总域与真正入尸层次不全并，不用先前未准Land of the Ancient God。Heavenly Fortune Planet、Daluo Sword School沿310准确边，听人话猜修为较天运子低与自己不知问鼎都留不确定。
+
+仙玉、star compass、Return Cauldron、straw hat、Restriction Banner沿本人既读准头与完整用途。罗盘在本星不能开启是现阶段所见，不倒证所有罗盘不能星内用；补角／补材后能否用、能否逃婴变均王林假设。雨之仙剑实读AY artifact-naming127（5340299A…）、current ARTIFACTS /138 P/A：Immortal Swords of Rain，此处两剑复数，不改一件固定独物或普通雨造剑；尸体与两剑在宝塔中，能否取出仍欲尝试。仙玉宝塔小写immortal-jade pagoda只是本件素材／形态组句，不新增专名或解释未知阵制。
+
+P44煞气晶石按当前已准物质可凝用法写小写baleful-aura crystals：本次实读OTHER P /5 NOM326完整item／selection及A /5（32202908…／99B699A5…），BP `M3-other-20261007-complete/original-evidence/01a115a4-fd20-7ed3-adef-4851dc6fbba5/literary.md`192（F0BB3B134C3F598D8DC21E23EBED419F4FFE69C6608DD9A41113F61168012F9D）。baleful aura可由凶威凝质，不每次都是意欲杀人，不换slaughter qi／demonic气；本句晶石由原气根＋晶体名词自然组句，不伪称完整新宝名已经登记。没有增凝炼步骤或材质配方。
+
+古传送阵与现消耗／崩毁沿313新实读FORMATION原P6／12和专列312–313认知推进条件；极品灵石沿317准确grade主形，少于二十、百万里、一月后、八个点均保。末阵裂、选点、仙玉弹回、人物消失、余阵飞灰按源各阶段保，不能把阵毁写传送失败或仙玉已消耗殆尽。P49普通短指用pouches，非因所有bag短指皆禁。
+
+月亮按原话“也是一个星球”作planet，不用现实天文学校词、不后出Moonworld入名；孤寂星球实为眼前可见月亮到P33才揭。荒无人烟与全无生气原两层叙述保，怪波是他的见闻、将来探查仍计划。P11“迎接”保反讽引号，P20直率送药不美化成师父完全恶人；P22天神仅老者对压迫力的比况，不给王林新神祇头衔。回乡礼物、修行清单、猜师父境阶与周佚托付的忧虑留原串行思绪，不擅回答未解问题。P17／19源他师父、P20口直心快等可译粗疏按已明确师徒／直率动作自然处理，原中文不改。
+
+## 本范围完成停点
+
+SU310–317八章 **528段**及八题头均已由本人完成M5英文draft、逐段中文对回及逐章连续英语顺读；无占位、跳段或仍待放行载体。现有效交付中311为另名pouch v002、310为另名Dao-heart v002，其余六unit为首次冻结稿；旧原件仍保留，root已获全部准确身份。八组十二载体及P2词级后继各有真实独立C/A；源竞争及未知按上述条件继续保留，不误报已修净。本文末版只累计实际完成记录，前32294B不变。根唯一正式写入／组合／Git及统一QA，不要求本人再做安装cmp或重复覆盖核验。本作者按派工完成八章后停止自扩，不触318或其他作者范围；全部仍draft，不升M6／approved。
