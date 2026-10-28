@@ -70,3 +70,16 @@ P15“元魂”当地用primal soul保元／魂词面，不静默校成元神ori
 P24保杀前察看无人为已夺舍肉身的理由，五元婴获免非普遍仁慈；P26–29化神仍王林推断。P33–36弱肉强食与结婴决心保近身思考，镜花水月保镜中花／水中月虚幻比况、不加典故出处。P37“第二次”照说者计数，不替其重数前文援助。P38–45连续评价属于老者：从怨到赏识、胆识／细心／意志／狡猾递进，不被压成一句总结。
 
 冻结 unit：`translation/en/units/SU-000150.json`，17583 bytes，SHA256 `F24958331157CEC31468EF073264ADFB06042B64A13574064038AC21B9F96A4B`。45源锚、schema和P13恰一词差分核合；旧11157 bytes notes前缀未动。
+
+
+## SU151 — 完成并冻结；本批六缺口收齐
+
+题名 *The Ancient Teleportation Formation*；50段实际逐段中文对回和全章连续英文顺读已完成。最后文学自核保P12雾在三丈外分开而不强限正前方、P42谨慎察看后慢慢入阵、P46几乎成为屏障；没有借机械检查替代实读。
+
+阴阳宗单项真实P/C/A已闭合：本域`local-issues-01/producer/producer.md`与`proposals.jsonl`，C `/root/review_two_ready_source_packets`，A `/root/adjudicate_su310_local_names`。本人完整消费C及A `local-issues-01/adjudication/adjudication.md`（7464 bytes，SHA256 `0D6F05E976C21A9B8BA561F0176A41B0A32FD820E52497EFBD0DF1E506A33B76`），接受Yin-Yang School及唯一P11完整载体、无必修。现稿P11与所接受target_en原字节核同，并重读P7–12必要邻接；不重复整章已有自核。第四级修真国仍未名，来历／修为／警告都在端木极私下传音中；sent down不增惩戒制度，组织不认证为历史阴阳家或固定双修门派。这是新完整组织名的真实局部接受，不由旧阴阳组件自动推导，亦非全章approved。
+
+本章必要新读边：ARTIFACTS当前P/A27及原artifact-naming第60–61行的Earth-Traversing Boat，保汪借给端木极而非泥土制船；MATERIALS当前P/A74及原producer-choices第83行的supreme-grade spirit stone，与high-grade区分而非无瑕品质。FORMATIONS当前P/A10及原formation-renderings第12行的ancient teleportation formation为小写类型，古不增等级。PLACES原W27／71／103与当前P/A14／15／223保Vermilion Bird State、Vermilion Bird Planet和Shattered-Star Chaos分别为国／星／会合地；不把阵直接送往最终秘地。Duanmu Ji称号后揭姓名沿本人既准0078边，Wang Qingyue沿本批已读0080项146，不误改汪字。
+
+P3灰色葛布袍与P7以后白衣的源面差异原样留，不统一衣色。2026-10-28实际读教育部《重编国语辞典修订本》[葛布](https://dict.revised.moe.edu.tw/dictView.jsp?ID=68290&la=0&powerMode=0)，按葛纤维织布义用gray robe woven from kudzu fiber，不添夏季／粗布／丝麻判断；不是本项A对衣料或全章衣色的处分。P25底端不见照译base out of sight，不默改山顶；P37粗越十丈按可译越义保over ten zhang across，不改源为约、不定义半径，也不宣布原字疑点已校定。P33先前换石入内／后得三石与P35本阵只到会合地的说法均留端木极声源，不额外消除其叙述层次。红雾的侵蚀、神识难逃、每年仅一日散开及修士通常选择该日都保各自限定。
+
+冻结unit：`translation/en/units/SU-000151.json`，17715 bytes，SHA256 `1CC7529C951AA126475C234215CA48AF6DA20842557951E354D79D65205C3F4C`。50稳定源锚、critical SHA、schema及正式notes指针核合。累计旧13426 bytes说明逐字不变；至此144／147／148／149 v2／150／151六缺口352段均为本人完整冻交的M5 draft，145／146及其他既存章未重译。无本批剩余制作阻塞，不自扩下一范围。
