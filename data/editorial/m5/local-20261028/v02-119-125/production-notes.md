@@ -58,3 +58,15 @@ P10宋姓人物关于祖先无法预知的辩解，与P19旁白防备火山爆�
 P43诗性图像由本人按当前完整句正常文学组句，不另造固定名或假称已有逐锚英语A。保地裂天倾/白虹穿日之威，后半以scene took on…poetry明确仍为“有了……味道”，不认证实际新星象、春季、天地创世或施法名称。有限外参（2026-10-28）：[教育部白虹贯日](https://dict.revised.moe.edu.tw/dictView.jsp?ID=13814&la=0&powerMode=0)、[斗转参横](https://dict.revised.moe.edu.tw/dictView.jsp?ID=43347&q=1&word=%E6%A9%AB)的完整词条文本；后者说明斗杓回转/参星横斜、临晓语义，并载相同对句。参星与Orion对应另参台北天文教育资料所载星体对应，故写Dipper/Orion，非把“参”读作three。已检到《盘洲文集》同句只作文化背景线索，不宣小说直接引该文，也不把古礼仪君王场景移入战阵。
 
 自核保留：十六兽→后续群聚、首次轻伤→眉心击杀、剑灵寄身不等真正祭炼；八天与迁移可能性、魂血方位才是决定因素；数千首攻/另两组约两千不擅每组加数。P37删去初稿put on，源只露余悸，不另断演戏；P53敌方选择和不惧十人保持王林判断。女子清脆/冷声与青玄朗声、追逃及战阵宏景的节奏分开。无本章未闭消费hold；119/121/125薄包仍各按实际C/A状态，不由本章交付放行。
+
+
+## v5 — SU121 完整 draft及始祖引用排界（2026-10-28）
+
+作者 `/root/complete_su220_draft` 已完成本章45段全源对回及最终连续英语顺读，题名The Middle-Aged Scholar；源hash `7F9A714BE84EAF203E8217D64FC0309E615BC4A2D92E1A9142FCF09CD0523275`。45/45映射、逐段与有效生成源核合、现成translation只读QA通过。仅draft，不因局部A而成全章approved。
+
+- 已本人全文读本域 `local-issues/adjudication/adjudication.md`（10532B，SHA `C94621A80F49E38C728688353EDD10C4082FB735CD6C6F5C83AD38EBACAE60B6`）。P10准确接回有效P3（the group）及不可删原完整segment.notes，两者逐字核同；河图们未决仍在，未补洛河门/新组织。P44 Hong'er完整已接受载体原样核同，亲称及反事实/授意责问条件沿本批实读链。
+- 凤栾与栾妹：实际完整读PERSONS文化P/A /102，原inherited-decisions.md L155；Fengluan不拆姓、不改鸾，Younger Sister Luan是夫妻亲呼，不添兄妹血缘。五彩凤车实际读ARTIFACTS当前P/A /23、原three-natural-packages/artifact-naming.md L413/437/463；five-colored phoenix carriage及短形，显化的是一只五色鸟，不是五鸟拖车，不加凤凰重生。
+- **更正v4始祖依据**：120P27的ancestral master是本人沿早期当地关系说明选择的普通假设措辞，不是M3 NOM2902的准用。后来实际完整读TITLES /298发现其仅为417P39“始师”，且明确不是始祖异写，不能借来覆盖本批。旧v4原字保留，本条纠正其“已核称谓构式”可能造成的过宽许可理解；120英语不变。凤栾的专门FORM67则沿PERSONS原current-decisions.md L74/98完整选择和当前102继承，保 **Founding Ancestor Fengluan**，不是把普通始祖词路无声套到她身上。称号有始/祖层次，不因当处没叙创立事件就废掉已接受尊号；也不因此添加她确曾开创宗门的历史事件、血缘或全书最高辈分。薄 `local-issues/producer/ancestral-title-proposal.json` 只保本职比较/排界记录；最终未改变旧有效选择，故不另开C/A，不冒新accepted或根任务新终裁。原判断及其责任继续继承。
+- P1按本处飞剑中的比拟写容貌与轻步之态，不落地、不含服朱丹、不认证刘兰芝身份。2026-10-28有限实际检索读到国家中小学智慧教育平台统编高中语文选择性必修下册《孔雀东南飞》原文及对应注，白嫩纤指/红润嘴唇的解释支持本处文学成句；只用该图像，不移入古诗人物命运或忠贞评价：[教材原件](https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/2de54e6d-1f82-4fdc-9f26-c94dfed9c5af.pkg/pdf.pdf)。这不是新专名或新增固定全句批准。
+
+源声义自核：P14神识一个月后发作，未即死；凤栾只保一次、之后债抵，不变终身庇护。P32未名老者到37才称周瑾，P40说明杨森关系/修为、42才现面；栾妹与Hong'er各守当地亲称对象。P24–30十六兽献身与全国变大、近一时辰/一时辰/不足两时辰、少于一incense-span均分清。P20“峰峦”按紧接发言的可辨回指处理，不增另一人或汉字补丁；P45元婴级只修饰玉符，不证制作者当年修为，保发话者保命承诺。全章无未闭消费hold；119P72新联合源注另待真正裁定，不由本章接收放行。
