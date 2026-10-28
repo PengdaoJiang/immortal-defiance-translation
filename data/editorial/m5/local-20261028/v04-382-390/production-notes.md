@@ -82,3 +82,25 @@
 **Meiji**实际已读 TITLES.cultural-20261022 P/A161及原 `M3-titles-20261011-delegated-final/item-adjudication.tsv`236（SHA `AA2A1CF7BC9ED7D5578807BCDF980B364EA3FF16A09B4A1BCCB4DB3E66A79D9D`）、AY producer151完整行。保整名不拆姓，不并239同字名、不提前三祖；当前文化A撤回“Enchantress必认证妖类”的过度排除理由，仍保Meiji取舍，继承该未变选择而非重裁。0080原NOM220的388P34 Brother Xu明确正面、SPECIES原141的fiend serving as the sword's soul及TITLES35仙子小妹妹条件实际消费；不把所有魂变成fiend，也不把情态亲称变亲缘。法轮用普通 magical wheel，当前指定器物域有限未取专头不增普通组句gate。
 
 王林初查无灵力不替后来作用作客观否定；仙子无修为是许立国急切自述。两次点醒、再陷魅惑、惧王胜过魅惑有递进，Spirit-Locking Art快速恢复不是从未受影响。源声量与语速如缓缓、怒吼、轻声落实，不靠全段副词；奴家／小妹以语气与第一人称处理，成年女魂引诱保持原含蓄，不加身体细节。P2只cun大小不擅定径长；P54留心声讥叹，妖孽之法不新造术名。无新增待裁接口。
+
+## SU389 冻交 — 2026-10-28T21:09:07Z
+
+完整 **57段＋Zhou Ru**，本人逐段对回全源与独立连续英语读完成；既有validator57/57非空、题名完整，0 errors / 0 warnings。冻结 `SU-000389.json` **18421 B**，SHA **FB3E43A9B702750D07EFDBC18C6B0C7E3CA876166F64FFDED67350AA0C199E6D**；source SHA **33037B9D8E647EEB6DDF2939DEF486B7865983C2C6A18D7F45B0F67F09786A55**。
+
+本轮实际完整消费 Little White 真A `v04-342-349/local-issues/adjudication/tea-tiger-referee-six.md`（17127 B / `966D085E3078EEBB0BD59E3F678A3855022B16E052F75FC3383DB5C8E4078A36`），及同域P1虎项十一完整载体、限制和P2全文。昵称来自周茹命名，不能据白断通体毛色、据拟人心声断性别；小紫另对象。本章虎为it，抱怨与母虎旧伴仍按源，不把原A扩大成已审389整章。
+
+小茹儿不是新名：本人实际读0080当前P/A30及 `remaining-originals/item-decisions-53F5ED65DA6B.jsonl` NOM454基本条件和389/390全部当地覆盖，再经既有 `read_record_bundle` 实取 `data/nomenclature/history/record-versions/0080-uses/bundle.json` 的final版本，准确绑定原 `M3-N2N4-20261011-0080.final-20261013/actual-use-current.jsonl` **3847177 B / DA2E4D3D035B232EBCD906DA0D3374B0FBD05DB28902F70D6240ED57C2FD3E61**。完整读67–88行有效P/C/A用法及条件：他称little Ru'er，自称按具体I/me，恐惧自我与第三人称不得混；389P35／390P48／P61的完整称名短句各保选中完整关系，不另造昵称。初次显示截断部分已以77–88行完整补读。本次实读不冒旧作者本人阅读。
+
+当前0080 P/A27 Zhou Yi、PERSONS118 Tieyan及各完整结构/披露条件，MATERIALS88 blood essence与原choices97实际读。仙玉宝塔按既准材料构件与普通器形作 immortal-jade pagoda，不为无独立旧整词新造专头门槛。
+
+女魂自身的“全无用”与前章王林短暂受撼保各自声源；元神分裂残魂为王林推想。孩子的依恋、害怕、强作放心与王林选择的残忍并存，不润成皆已得救。P39原先魂未成的叙述和P41怀疑形成自我质问，不由后见校齐；P42仍是若真如此。结尾三段是默想不是当面说话，十三岁孩子求不被遗弃不写成恋爱竞争。小人姐姐保体内小人及姐姐称呼，不误成妹妹；百里范围不添半径。无新增待裁接口。
+
+## SU390 冻交及本批收口 — 2026-10-28T21:12:30Z
+
+最后完整 **78段＋Little White** 已全源逐段对回，再独立连续英语顺读；本人冻结 `SU-000390.json` **21305 B**，SHA **21DF71376ED11E45D8704FF3D4229A32F82B02D9347A670D83F91C96B0F5D556**，source SHA **5D9251A637D56FD927F00CE88FC8724A0FDDD3D40BDEA64ECCE9D3B8FF97E31F**。既有validator对本批九候选共 **610/610段、610非空、九题名** 一次只读复核，0 errors / 0 warnings；九源hash和逐段原件关系核合。前八冻稿未改，累计v6完整前缀保留。
+
+390实际新增准用：PLACES245 **Moonworld** 当前P/A与原W producer262；PERSONS125 **Little Violet** 当前P/A与 `M3-persons-20261007-complete/inherited-decisions.md`35（SHA `C2DE3DDC8296CB157CA9E59E9B847524E38FC3D3D1A548D377E371E06578F966`）；MATERIALS95 **Infant-Shattering Fruit** 当前P/A与 `M3-materials-20261007-complete/producer-choices.md`104（SHA `0BDF1AE60E0C0CAECA41F0435E40F66470E7C5AFADFDA6B56FC24A1A86692579`），均完整实际读条件，不只接技术词头。小紫是当场对紫色坐骑的命名，不并小白、不给性别或花属；碎婴所指修炼元婴，不偷渡391未读后文药效或当前已吃结果。
+
+十三至十五岁、六年余期至四年、病一月和后两月保持原进程，不暗合计替源计时。王林自觉一向杀人问心无愧、此时却挣扎，不把自评当作者伦理结论；其唯一所爱和孩子被忽视的痛不软化，P62已有计划不等成功。P35是孩子心底话，P46／48是轻声对话；亲人愿望与Sister称呼不认证血缘，梳头只保孩子照护和渴求被看见，不加入恋爱意味。小白先受欺、后受爱、出走又带伤归来有情感变化，不添它口头说人话；最后挡在身前未写先攻击。火红明确修饰树枝，不无据给果子同色；病中梦未添发烧；境界比较只保相差不多，不判小紫必弱一档。
+
+本职范围382–390九章至此全部完成完整draft交付，均有实际全源对回及独立连续英读。五记录九载体真实局部A已完整消费；四处源疑的完整必注仍各随段，未宣中文/身份未知已解决。没有剩余阻碍本批draft的未裁问题；这不是M5全书接受或M6，不预签其他作者/后卷。root唯一接回/登记/Git，本人未写正式文件、未派辅助，未使用旧英语版本。
