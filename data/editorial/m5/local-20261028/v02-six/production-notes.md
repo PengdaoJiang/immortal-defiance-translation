@@ -1,0 +1,40 @@
+# V02 六缺单元：正文作者累计说明
+
+真实作者 `/root/complete_su220_draft`，调度指定 Astra／xhigh。本批范围仅SU057／059／060／062／063／065；058／061／064现有完整draft不重译。本说明只签实际完整交付单元；根唯一正式安放、登记、组合及Git，仓外冻结版本不覆盖。正式unit统一引用 `data/editorial/m5/local-20261028/v02-six/production-notes.md`。
+
+## 共享实际输入与继承
+
+AGENTS及当前guide／taste全文已由本人在V01批实际读取，未变规则直接继承，不冒旧作者已读。当前M4真实pilot608B／style9E2A绑定和有效条件刚于本人的TR-V01卷包收口实际消费；二风格正文仍为496018／27FE原字节。源继续取已核准确领域原件：`data/source/history/zh-critical-B180D6461297.txt` SHA `B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`、`paragraphs-BFB1F7BD9B4C.jsonl` SHA `BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`、`source-units-8E0A7047DCB2.jsonl` SHA `8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141`。用现成 `_current_critical_unit` 核实际交章源hash／段文，不重建build。
+
+已读 `data/editorial/m5/local-20261022/v02/original-evidence/m3-final-four-repairs-c-20261018/production-notes-SU61.md`、`production-notes-SU64.md`、`production-notes-SU66.md` 的完整本批停点及相邻场景说明；旧作者为 `/root/m3_final_four_repairs_c_20261018`。这些是有效导航及原责任，不能把其旧hold／旧全局状态当本批当前结论，也不将原先只读中文当完整英语。057／059两名有效英语A及062／065丹宝局部A由根集中给准确原边，须各自消费后完成正文；060P25确有未解残损，仍只hold060。当前先交无该残损依赖的063，不因同批其它待办停稿。
+
+## SU063 — Teng Family City：34段完整draft
+
+源SHA `F412E14A4506D0A1F28DFD589FE0CAEDC05B623BD0A4016937A05B5DD1F926FE`，declared chapter78。本人实际读完整063的34段、完整062的38段及061末5／064首5必要前后源；没有重译061／064。已逐段中英对回，再连续读完整34段英语；末次修正P1右手动作、P10沉声、P26神情及P27试探问句后回读相关句和完整英文。schema、源hash／生成段文一致、顺序完整单映射34/34、非空、题名与现成 `validate_translation_units(validation_only=True)` 全过，0 errors／0 warnings，临时fixture已删除。这是作者自核及机械验证，不是独立C/A。
+
+以下命名路径以 `data/nomenclature/batches/attempts/` 为前缀；退役载体用现成GitPinnedEditorialView显式Git `242df26b1efe6139c420bf3d34b7f1e602ccaccb` 按原path/fullSHA读取，不复原旧工作树。
+
+- Zhang Hu、Bai Zhan、Song Xing实际读Git `M3-N2N4-20261011-0080.final-20261013/exact-P-scope-handoffs.jsonl`（SHA `0B58346318A7AEB4760FA0BD6304C0473C6195DDBE2265C0F0159A1E8E824605`）L2／143／171的完整原P选择、六项理由、姓名／用法／披露条件；当前0080 next-locals A `adjudication/dot-20261028/adjudication.json` SHA `90C8F9E90978252ADD0820036D604B6EBCD63CC2308379A46CEB9D7F991BBEA4` 的对应1／142／170项确accepted继承。张虎不并张狂；白展到P24自述才补名，不倒填刚才的中年人；宋行的Xing为已选读法，Hang仍是词典层可行而未证其个人读音，不用本章死亡反造身世。
+- Liusan与Weasel实际读 `M3-persons-20261007-complete/inherited-decisions.md` L159／32完整原行（SHA `C2DE3DDC8296CB157CA9E59E9B847524E38FC3D3D1A548D377E371E06578F966`），当前PERSONS A SHA `6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9` 对应110／108项继承。柳三整体连写，不以“三”倒推排行；Weasel此处回指旧小册子的管理者贬称，不是真兽，也不添其本名。
+- Martial Might Escort Company实际读 `M3-organizations-20261007-complete/producer-inherited.md` L176完整原P（SHA `9B3C3579AD8AE3705EFC3557B4469D5EFD66ABB9398F3FEAD26BDBAE4A239E23`），当前ORGANIZATIONS A SHA `F493DE97C01BD7896F498EB209C224E9F8D8505AB2FF4783E591301F25B6354E` item147 accepted继承；是受托护运商号，不添军队／雇佣兵或社交服务含义。两宗School及常用早期境阶／物件用语沿本人前批已实际消费的未变有效条件。
+- Teng Family City实际读Git PLACES cultural current-assets内 `M3-N2N4-20261011-PLACES.final-20261013/exact-P-scope-handoffs.jsonl` L230完整原W L44（载体SHA `EB302A76D017398F74BB5712922645B88B62E22D3746E24EEC624836E20713E4`，原W SHA `B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE`）；City不因实际大小缩Town，家族与城不合owner。此章只在P31作为张虎拟避难处，保“想必／应该／只要不出去”条件，不提前写064收费、禁令与始祖事实。
+- Spirit-Shaping Art实际读Git TECHNIQUES cultural current-assets内 `M3-N2N4-20261011-TECHNIQUES.final-20261013/actual-use-current.jsonl` L11／470完整相关payload（SHA `96D659B5624C93B865466DA4FCED871167465447F326CE1CEF5760DCB030D135`）；原selections L12完整P（SHA `8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92`）及有效A条件都在其中，当前eight-source TECHNIQUES A SHA `ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959` item10继承。植念／抹忆同术，非Spirit Transformation境阶，不将名称缩成Memory Erasure；本处只表现这次抹忆，不补全书统一效果上限或精确擦去记忆范围。
+- Old Man Jimo沿本人222批实际读的TITLES完整原P及限制继承：Git TITLES cultural current-assets内 `M3-N2N4-20261011-TITLES.final-m2-20261015/exact-P-scope-handoffs.jsonl` SHA `DFC8C8CCDDD4F03B77C4BD9738DF1B4BFA410D272C17568CBF325B4E9FE03FCB` L145。此处没有Great Immortal仪仗称面；独立修士、结丹传闻、护短与追查危险均依张虎话语，不旁白提前认证未来追杀。P11六弟子照本处明文，不以别处排行改源。
+
+Zhangkuang的当前NEW16 P `/item_records/13`（SHA `8DA42A88F4322A7DA3056CBD71760CFCA3A691D315786242D4997CA585752113`）原完整选择／语法／名析及A13（SHA `A72EE73C4E9B1F2A203CD6641E60F776EB9417C186F1237C5AFC2A59D9592DB4`）继承本人V01实际消费；本轮又核其完整姓名结构／黑衣张师兄分立／披露条件。063P16明文回指本人交易所得口诀的同一对象，正常采用既准Zhangkuang，不拆Zhang Kuang或补Mr Zhang。旧21载体不是每句新译必须重复获批的门槛，也未冒其已经列出063本句；一次旧build准确Git边缺席已报根，不绕过断言或因此取消有效主选。这里的完整英文是本人新写，不将名称A说成整段批准。
+
+本章杀戮对象先黑衣众，连倒地宋行一并消灭；随后张虎再次举火才被阻止，不能将两波并成已杀镖局幸存者。吞金色血珠不是吞魂，六七人生还与毛发／皮肤受热并存；不借后者回填060残句。王林抹忆而非再次杀人，书生誓言和张虎抽魂风险各有声源。甘薯的温度与张虎轻描淡写中的艰辛同在，不因受奴役而洗掉刚才屠杀。P24毒物只写something poisonous／P25 the thing… died，不自造蛊种、具体器官或控制机制；死亡解除是张虎自述。P24—25同一长引语跨段，保开合与叙述回转。
+
+四至九层口诀全量、两轮三个火球、六七幸存者、十年与近十年、五分之二威力及“除他外须结丹才能再炼”各保原值／说者，不与前战表现拼成旁白战力定理。王林“还未筑基”当场答复保，恒岳名存实亡与张虎迁移反问不强调和；末段避谈、转问城市，接064回答而不抢写。完整34段draft无剩余本章源义／命名hold。本人确认冻结本次准确unit及说明字节；后续其它章以累计新版本追加，当前版本不覆盖。
+
+## SU057 — The Great Art of Foundation Seizure：35段完整draft
+
+源SHA `60207504B1EFD1E65617F7915DCDF13126675B10A5604A9C16DC19390670B57C`。本人实际读本章全部35段及058首5段，衔接本人已完成056结尾；逐段中英对回、完整英语连续顺读均完成。最后仅将P8面色大变的力度、P25白皙非病态苍白校准并复读。35/35顺序单映射、有效源hash及生成段文、schema、现成只读validator均过，0 errors／0 warnings；没有把完整姓名载体当整章已受独立审。
+
+本次实际完整消费两名真正英语A `data/editorial/pilots/attempts/M4-20261018/m5-su57-59-english-20261022/adjudication.md`（11262B，SHA `ABDFA374640E2A014F92CDB43D80AD4CFE895F7C3E543E620FCFDDC3325832C2`）及准确P `data/editorial/m5/local-20261022/su57-59-english/original-evidence/m4-bilingual-counter-20261018/english-proposals.jsonl`（7649B，SHA `BEE884F72C84BCDA8A873CE6EB107C9D112767A67E9B584193FCE5877FE42B22`）两完整record，结合已读原producer-en／counter-review。真实链为P `/root/m4_bilingual_counter_astra`、C `/root/m3_final_four_repairs_c_20261018`、A `/root/m3_final_places_wanglin_a_20261018`，不是沿P旧proposed字样继续hold或根代裁。本章P11逐字沿接受的actual_uses[0]；Lihai不拆Li Hai、不确认姓界／道号／寓意、不校历为厉、不并徐飞或莫／唐厉海。抱拳非祈祷，Senior加恭敬自报不另造宗内固定晚辈等级。根按现存局部接收方式接续这一真实A，本文不声称全局四表已新增owner。
+
+Xu Fei实际读Git242的0080 exact-P-scope-handoffs（完整路径／SHA同上）L53完整原P和当前next-locals A item52；Xu|Fei结构有据，音为标准选择非作者个人录音。Great Art of Foundation Seizure实际读原TECHNIQUES selections L242及Git current-use L241／700完整P/A条件，当前eight-source A item240继承。其炼肉／血／骨／魂／基步骤不是本章已执行事实；普通夺基动作不全变专术。ink-crystal beast及灵性反应、Heaven Defiance bead、Primordial Infant精华／境阶、Primordial-Infant Transformation Stage和两宗／Hengyue Peak沿本人已实读未变的056及V01有效规则；不复活旧Embryo类词或提前再揭珠名。
+
+此处灵穴在长老转述中是地底散气处，写underground pocket承前qi，不借词造独立宝物／洞府名。P9“关泽”、P12“反映”、P14“寒蝉若惊”、P18“怡声下气”按可确定当地语意作英语，不改immutable或暗称已批准中文patch。未知的威压者保持voice／long-haired man，P27才落Wang Lin；声音沧桑不变客观年龄。历海先救人、担心师父责罚又准备自保的转折保留，徐飞因姓获放行不补姻亲结论。四年闭关及二年前灵气出现不同时间点并存；约二十是外观，不补生日。
+
+末段王林对杀人夺基的踌躇、司徒南的成功保证／强食训言与归国比较都有说者。能否筑基、木属性升级、助擒所需机会、刚筑基对象与元婴精华代价均保条件；不把建议写成已夺基或旁白修炼定律。本人确认本章及累计v2准确bytes冻结，无本章剩余命名／源义hold。060的局部残损仍未被解除。

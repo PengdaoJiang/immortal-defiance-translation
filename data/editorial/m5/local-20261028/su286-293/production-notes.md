@@ -67,3 +67,19 @@ P14王林认为早被发现，P24—25却展开孙雷只在逃跑擦身时才察
 
 P2挪移按此处被同一束缚力打断的普通teleport动作处理，沿本批已读瞬移完整用途，不追加后期Greater Transposition名称。P26不但万不得已按上下句“除非万不得已不轻动”语义译Unless absolutely necessary；P35和在一起自然作together，不改源字。黑丝位置追失、崩埋逾半而非整座全灭、墙内禁幡埋伏、元神／神识词根与阶段都沿本批现行准边，未新增形象实体。
 
+## SU292 — The God-Felling War Chariot：已完成
+
+58段及题头完整draft，逐段中文对回与连续英文顺读完成，最后通读又精简P6抛片、P39光圈残影和P48兽魂自尊句，明确P52／58为王林心想。unit critical=`A3BCA55E675DC5C5605E9EC2174F40703D7BFFFC8069C31862D9815DE7EDAF3F`。290／291／293新四组仍待独立A，本章不消费它们，先冻结交付；不冒后章完成。
+
+射神车实际读W `m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md`465完整条及417、429—431、455限制（E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7），当前ARTIFACTS m5-eight-source P /46选择／owner与A /46（32064F5F…）：正文God-Felling Chariot，292原题射神战车专用The God-Felling War Chariot。三辆共享主称但各魂、封印、后出形态不串；名义为射落神灵之威称，不保证无条件杀死任何神、非现代炮车。不把未来蝶／矛态提前放进本章；源本章仅兽魂形貌与三车大小。
+
+天宝上人实际读AH `M3-titles-20261007-local-issues/original-evidence/01a1148f-9ada-7e61-858b-cb220212e74a/producer.md`146／161（4511FF606C1F70447404C362745BE24123BAC49F63520D3991898E769EA39134）及当前TITLES cultural P /29、A /29（3D8D169E…）：Venerable Tianbao，非Master叠称、不拆Tian Bao。铁片为其自名的来源，幻影必是其样貌、临终遗漏原因和车威估量分别保王林推断，不化全知传记。仙风道骨这里只写immortal bearing／immortal-looking外观，不独立确证幻影是本人复生或新受控仙人等级。
+
+古神涂司实读PERSONS `current-decisions.md`17—18／75（82C1E516…）、当前P /7完整选择／owner和A /7（6F33D5AF…）：Ancient God Tusi。整体个体名Tusi，不用初步定位时误拟Tu Si；拓森的Tuosen与他相关但非同义，本章无拓森不加。读取记忆不把王林正式改名，也不据未记某兽推古神必全知。原P身世关系不提前补到本章。
+
+P25尾如蛟已实际读AY `m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md`290及286—292邻文（5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6）：jiao dragon为保蛟类构件的文学构造，原作者明确未冒称该整词为某博物馆定译。本处tail resembled a jiao dragon，仅取既有形貌构件，不造活蛟实体、不定兽魂种名；头尾口鼻眼与似牛躯体保原。头大如斗是大小比况；有限检查现MEASURES cultural P18个item主形未见斗条，不声称全库无例。最终a triangular head as big as a grain measure保量器形象，撤初稿bushel-sized以免虚构英制等量，不换现代公升或给精密头围。
+
+原量保九可见／第十暗室、三车、四轮、约十丈、室数十丈、百余光圈与掌大。P30三尺、P32再前一尺、P34锁魂三丈各按原段，不为了数值统一校尺丈。P21上本部分按上下器形写upper portion；P50按照道路按本段理论与疑问写In theory，中文未改。魂链为当地soul chains普通构式，不另建法器专名，铁链现形、贯穿与拖回行为齐全。
+
+驱兽圈沿本批288完整准边，P50只是能否困住及吸灵是否承受得起的两重未知；王林最终放弃冒险而封车，绝无成功驯兽试验。三辆暂封让兽魂睡眠不等已掌控可用，婴变最低使用条件为天宝原想法，非王林已达其阶。P54免灵石而用魂力、P55消耗损伤乃至消散、P57临终漏录原因均留在王林思量声源；不把其“正常推测”宣布全书能源普律。片与幻影消失、洞府沉下又升回、收尽材料及末重新权衡邀约，连续动作与内外声源皆已逐段回核。
+
