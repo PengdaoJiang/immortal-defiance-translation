@@ -30,3 +30,55 @@
 幡内景→出宗→三个月预备→闯族保持时空推进；P18–20是叱虎矛盾心声，非客观为族祖开脱；P31是传出神念，非擅写普通吼声。P42五级跌三级与P44传闻均按现场说者，不拿后见修正。王林平淡/轻吐与族人齐吼、长老慢问/怒笑及叱虎悲痛有声线对比，不机械处处副词。方位、数值、约量沿本人已准 MEASURES 条件，不无据添半径。P54–55保当地集体作战方式，不增制度史。
 
 本章无待裁实质源义/称名接口。后章已实际发现的383“突破结期”、凤栾魂/法魂及斩情道等另作当地处理，未被本章准入顺带放行；本说明不预签383–390交付。
+
+## SU383／384／385 冻交 — 2026-10-28T20:54:13Z
+
+本人确认以下完整 draft 的准确字节并冻结；源逐段对回和另一次连续英语顺读已分别完成，383于20:39、384于20:44、385于20:49。既有只读 validator 对91/59/58段全部非空、题名及映射通过，均0 errors / 0 warnings。20:53–54本人完整消费真正A，核其11864 B / SHA及全部适用限制，九载体与原P逐字核合；现交三章的七载体及三条完整必注已原样接回，必要邻接再次实读，无新差分。A不冒全章批准。
+
+|完整稿|段数／题名|bytes|SHA256|
+|---|---|---:|---|
+|SU-000383.json|91／Chihu's Choice|27435|CDADEFF628B60092288824D18015CEAAC5904F07AA7FFB7528221A2A91C1E645|
+|SU-000384.json|59／The Ancestor Appears|19524|16643550C1136073BA85DD4DB850ACBDAFE93A25400BD009A89EF62A6D7BFE8D|
+|SU-000385.json|58／Xu Liguo|19893|20E9777FBE0E44057497689EDF3A6DF6D918B1C17A81A74B9B76DB9B542C2E59|
+
+对应源hash原样保存：383 `14466C8308D968AA74B381C4E3B767B250F2EBA686D5C0F6BE48E9BC8544A2FC`；384 `ED1997FA7DF06BC89AD8C9D11AD6A7CF557AC3C7E16C53BDD724E994542387C3`；385 `FBBBADFFFE5C8C9F7F636BDB0CBAC3DE1A601925939459D219962673C86E95B8`。208段一对一无遗漏，无中文改写。
+
+### 新局部A与实际接口
+
+同域 `local-issues/producer/proposals.jsonl` 21320 B / SHA `18112CCEAD6A9E5CF74CB68F1B42099DC183D2690C2DFDA1971FA305575FD7AB` 为本人原冻P；完整 `local-issues/adjudication/adjudication.md` 11864 B / SHA `98C507F349AC3043DAD7CBA727E4EA5D2D566C9D010E39FAC3D28D1DA2395E29` 为真实不同A `/root/adjudicate_new_name_packages`，不同C `/root/review_v04_envoys_and_heads`。383P77结期、385P5旁、385P47主幡的源未决保留，各自不可删整注随段。384P12–14及385P25采用新准 Fengluan soul／Fengluan artifact soul，既不补栾为鸾、不合并旧PERSONS妇人，也不抢先填写后出Meiji身份。A公平保留文化语义候选而选择此处完整未释称干；不是“非神鸟故不能译Phoenix”。386两载体虽同A已准，仍不预签其整章。
+
+本三章新增实际所读准用边（当前P经既有reading，当前A选项及所列原完整文学行；未逐章复制全套锁）：
+
+- **少宗／少族长**：TITLES.cultural-20261022 P/A31的 Junior Clan Chief，原AY `producer.md`81明确叱虎同一职位，结合PERSONS116与383P30/52现场责任，用 Junior Clan Chief；不借381 Young Master新A认证383，不改现任族祖或自动写已继承。AY全路径与SHA同上批说明对应原件，实际读本行。
+- **Xu Liguo、Liu Mei及祖辈自称**：0080当前10/3相关完整条件，保留 `item-decisions-53F5ED65DA6B.jsonl` NOM220 的本批385/388具体覆盖与基本限制；385P17采用当地准用 `me, your Grandpa Xu`，不认证祖孙。许爷是同一人自夸普通 Master Xu，不新造宗门职位。仙子小妹妹按TITLES35及AY144完整原行用 `my sweet little immortal beauty`，保徐立国谄媚、欲望与心声，不认证女魂成仙或年龄。
+- **Beast of Black Flame**：TECHNIQUES.m5-eight-source P/A269，原 `M3-techniques-20261011-delegated-final/dispositions.tsv`271及保留 `original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv`271；完整 Git242文化 `actual-use-current.jsonl`270/729（SHA `96D659B5624C93B865466DA4FCED871167465447F326CE1CEF5760DCB030D135`）实读。火把生出的术法形态不是自然物种，普通复现可小写black-flame beast，不倒灌所有火兽。
+- **千魂幡、外域战场、九叶术咒师、仙遗族**：原W artifact-naming345与PLACES W28；TITLES303当前P/A、AH127；SPECIES18当前P/A、`decisions-inherited.md`29与`producer-inherited.md`115/139/141完整相关用法实读。千魂幡不是尊魂主宝；老二老三保序位；第六十七代是族人代次不改第67任首领；族祖叙述的两个九叶者是历史说辞，不替他认证永久不死。
+- **天道轮回**：当前CULTURE9的FORM353 `the heavenly cycle of rebirth` 与CULTURE40另头及各A、`P-BZ-producer.md`56–68完整实读；两owner不合并。384P57沿本处反序原字及普通复现，不盲从另章把所有天道轮回统一为另一专门长形。本人同时实际读 `P-BZ-use-decisions.md`92，保原神死亡与后继作用可能分离的用法条件。
+
+叱虎救人与族内责任的冲突不简化为背叛；383轰鸣计数前后仍按源，不替源排齐；383阵柱依当下明确光柱不抄旧摘要石柱。族祖对剑魂自信与许立国外谄内惧并存，许之二年动摇不被“当前立即背叛”抹掉。384P57保除轮回威胁外此次“第二次”的源表达，不擅排唯一另一次；毁十二天与先前十二阵力不强行统一。385P10只斩向族祖，下一段断左臂不提前写全身贯穿；熊又非熊、斗大的头保原物象而不自换容积。各声源、喊声、平静短语与急变动作自然分配，不机械副词。
+
+383–385现无阻本draft的未裁接口；源残串及身份未知继续存在，不由可用draft抹去。386–390仍在本职制作，不预签其自核。
+
+## SU386 冻交 — 2026-10-28T20:57:53Z
+
+本人已完成全部61段逐源对回及独立连续英语顺读，题名 **Zhou Wutai**；既有validator 61/61、非空61，0 errors / 0 warnings。冻结 `SU-000386.json` **19699 B**，SHA **830FF2ADD66F745F92DF8CE33703943D5F2BC9A0970F0D480FFFBEC11D316C76**；source SHA `A5D416E0040BBAD0D73AA4A39B901CFD4409421EBD8FE89103BFED7F9C8CE5B1`。本批九载体A的P39完整新称面及P53正文＋不可删整注准确原样接回；A余项不能代整章文学判断。
+
+新实际消费：相邻正式 `v04-374-381/local-issues/adjudication/yunque-tiger.md` 9142 B / SHA `2CAC0F4ACFC3990089F315902F6B73D4A4A84FAFD1E165BACDBF83D11E45C27C` 全文，原P `producer/yunque-tiger.md` 9093 B / `FE9DA7F9AB50C7D6F914B108C24D3816B5C67BBEE3C41734568963CBF34B132C` 全文及P2 `yunque-tiger-02.md` 2163 B / `ED6E2D8EC07FC5387E24DA27327CA4CBFB1354B560B3C4BAF9577817F6D65501` 全文，继承 Yunquezi／Yunque 完整／短形及非血亲条件；旧377条件消息不是本章发生过的新保证。当前0080 P/A25及原NOM389姓名结构、披露限制再读，周某按第一人称，不在正文提前补全名。P33 Liming Straw Hat 的ARTIFACTS183当前P/A、AY206完整条件实读，只源具名处具名，离冥未释，不将草帽一律专名或保证无敌隐匿。
+
+新句正常应用旧准根，不冒旧A已审386全文。斩情道及师徒关系按源残酷张力，徒弟受苦与师父由悲入神分别指清，不把师徒爱写成没有感情。三丈多／三丈随原段，三分之一是肉身缩减不是剩三分之一；三分速度不硬算百分比。幡之虚幻分幡与十二魂等效修为、无数魂的可见场面不升级主宝全威。P28虽说是陈述性让步，保 though，不误作不确定是否分幡。族祖结尾似无生机仍未宣死亡。无新增未裁接口，P53主幡源差仍未决。
+
+## SU387 冻交 — 2026-10-28T21:00:42Z
+
+完整 **67段＋The Ancestor Falls**，本人全源对回与另一次连续英语顺读均已完成；现成只读validator67/67、非空67、0 errors / 0 warnings。冻结 `SU-000387.json` **20261 B**，SHA **4464B643D8EB5B71508D0E7716925A0F4EFF4AA737FF1C6201868277B7729560**，源hash **9B2901AE197952609879FD830ECD09B51575DB4AAE131B4C4965F7E3507F794B**。未改旧稿/源，全部逐段映射保留。
+
+当前 ARTIFACTS47/10 与各A、原W artifact-naming466/187完整实读，保 star compass 的当阶段星球内限制，Heaven-Defiance是天逆裸专名无the，不将后揭整器提前解释。TECHNIQUES26当前P/A及保留 selections.tsv28完整原行实际读，采用 Ancient God Method，功诀与普通古神神通不同；继承本人172—179实际已准Tusi／Ancient God inheritance条件，387P66只传记忆未传力量仍由本人修成，不把它写成非古神。0080当前159 Sun Tai 的完整姓名/披露及A本轮核读；Teng One沿本人223既有实际完整准用，不并藤化元。CULTURE40本处轮回天道用 the Heavenly Dao of Rebirth，与前384反序天道轮回的原owner接口分别使用，非全表强并。
+
+开场源明确祖斧威力未全开，魂幡能抵问鼎的说法不倒推本体完全在手；先祖原神消亡与天赋神通继续分开。阵法反制是382预设，星外逃离后半月抵近、小星十分之一不添直径/半径。P65主语源未明，不擅补“我曾使用”，保血液曾用于古神神通；斧魂确定语气是王林推断。旅途、炼体及清点战利品承接上一章血战，人物没有因安静段落变成全知讲解者。无本章新未裁接口。
+
+## SU388 冻交 — 2026-10-28T21:04:45Z
+
+完整 **64段＋Meiji**，本人全源对回及另一次连续英语顺读完成，当前生成源与逐段hash核合；既有validator64/64非空、题名完整，0 errors / 0 warnings。冻结 `SU-000388.json` **19343 B**，SHA **FC33C0A9DF90143F5CAD72C113475AB7F13CF1D5799A0E54CE7DFB8076196ED6**；source SHA **FA79E7837E9F9640435A941F1A6E9BED6C84745F62E79986EC035B7E082862AD**。
+
+**Meiji**实际已读 TITLES.cultural-20261022 P/A161及原 `M3-titles-20261011-delegated-final/item-adjudication.tsv`236（SHA `AA2A1CF7BC9ED7D5578807BCDF980B364EA3FF16A09B4A1BCCB4DB3E66A79D9D`）、AY producer151完整行。保整名不拆姓，不并239同字名、不提前三祖；当前文化A撤回“Enchantress必认证妖类”的过度排除理由，仍保Meiji取舍，继承该未变选择而非重裁。0080原NOM220的388P34 Brother Xu明确正面、SPECIES原141的fiend serving as the sword's soul及TITLES35仙子小妹妹条件实际消费；不把所有魂变成fiend，也不把情态亲称变亲缘。法轮用普通 magical wheel，当前指定器物域有限未取专头不增普通组句gate。
+
+王林初查无灵力不替后来作用作客观否定；仙子无修为是许立国急切自述。两次点醒、再陷魅惑、惧王胜过魅惑有递进，Spirit-Locking Art快速恢复不是从未受影响。源声量与语速如缓缓、怒吼、轻声落实，不靠全段副词；奴家／小妹以语气与第一人称处理，成年女魂引诱保持原含蓄，不加身体细节。P2只cun大小不擅定径长；P54留心声讥叹，妖孽之法不新造术名。无新增待裁接口。
