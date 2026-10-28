@@ -146,3 +146,97 @@ The full chapter's other retained distinctions remain my author responsibility: 
 ### Author freeze
 
 I, `/root/draft_su270_277_scenes`, personally confirm and freeze the exact SU197 JSON and cumulative notes version 03 after the checks above. Root may install these exact bytes without another cmp request. This local A accepts only its seven carriers and their naming/meaning issue, not the whole chapter, other chapters, M6 or publication. A later actual textual change requires an immutable successor and proportionate rechecking; unchanged checking is not reset.
+
+---
+
+## Cumulative appendix 04 — SU199 released after its actual final A
+
+All bytes of cumulative version 03, including the earlier prefixes, are preserved. This appendix adds SU199's release without changing the prior SU196/197/202 frozen drafts. SU198/200/203/204 retain their own pending local chains and do not delay this chapter. Actual author remains `/root/draft_su270_277_scenes`.
+
+### Complete-unit release
+
+- **SU-000199**, 91 generated source paragraphs / 91 nonempty English segments, each explicitly aligned to its stable source paragraph in order.
+- Heading: 第214章 惆怅 → **Melancholy**.
+- Unit critical SHA256: `95811D5CB9D5AAF36A97A48FFFA6E3FDDDD868300C8CDED32EC14AA4EBD17B4E`.
+- Unit source-anchor SHA256: `1A2244F60A38555450D42D74CCD5929E78AB680476BAFA2BE8493EC7099A7D81`.
+- Delivered `SU-000199.json`: **29436 bytes**, SHA256 **B4295553291A632AE2B10C3C794EAE41CC3E66E97CE13747F3527114977B06F5**.
+- Intended formal unit: `translation/en/units/SU-000199.json`, status **draft**, not approved; linked formal notes path remains the common destination.
+
+I had already completed the full 91-paragraph Chinese comparison, in P1–46 and P47–91 blocks, followed by a continuous reread of the whole revised English chapter. Those actual author checks remain valid. The present closure consumes the real final local decision and checks its changes and adjacency; it is not a repeated whole-chapter review or a transfer of another role's reading to me.
+
+### Entire final A consumed
+
+I read the complete formal A at `data/editorial/m5/local-20261028/v04-196-204/local-issues/adjudication/dragonrock-zhi-remnant-land.md`, **7410 bytes**, SHA256 **0AC3731D4B7F18865FB0809856D41AFE9EDA792D6A66A8A49F77F37CC489848F**. The actual distinct chain is P `/root/draft_su270_277_scenes`, C `/root/review_m5_local_names`, A `/root/adjudicate_m5_local_names`.
+
+A accepts **Dragonrock Zhi**, **the Broken-Stone Range**, and the complete P3 P72/P73 carriers, with **the Xianyi lands** inherited from its existing accepted route. It disposes of C1's overbroad “no mandatory literary repair” finding and accepts C2's correction after the gentle delivery and calm gaze have actually been restored. There is no remaining mandatory repair in this local scope. This acceptance does not extend to the entire chapter.
+
+All original P/C versions remain frozen. The effective P3 is `producer/dragonrock-zhi-remnant-land-p3.md`, 4799 bytes, SHA256 `699358B7CEE2C0D1B0BF45A8869A1A8B8AE57AD7B8E4CA651E6CEF426B1B3F1E`; C2 is `counter-review/dragonrock-zhi-remnant-land-c2.md`, 3071 bytes, SHA256 `FAF2D6A773D64FE95254C56184615A8C1ABBDD8370053661C699B945821FD8F6`, both within the same local domain. Earlier locked P1/P2 and C1 are those explicitly retained by A, not overwritten by this appendix. I do not claim to have freshly read every supporting file that A read; I consumed the entire actual final judgment and my own effective carriers.
+
+I restored P72's **he said gently** within the opening quotation and P73's **Her gaze calm,** before her action. All other carrier words remain exactly as the effective P2/P1 text. Both exported complete carriers were checked against P3. I reread generated P71–75 and the revised continuous English: P72's gentle speech now supports P74's still-gentle voice, while P73's calm gaze remains distinct from the cold flash at P75. His external manner does not prove sincerity or safety; her calm gaze neither identifies its target nor asserts absence of inner emotion. The changes are present in the prose itself, not merely claimed in these notes.
+
+### Naming, geographic and provenance boundaries
+
+Dragonrock Zhi preserves the compact image and the medication head; the actual purplish-red, arm-thick specimen remains a zhi fungus, not a certified real-world species, dragon-blood ingredient or proof of a rock-growing mechanism. Broken-Stone Range remains a mountain range, with its outskirts located within the wider Xianyi lands. It is not a single peak, the whole region, the ring of shattered rock or a site of a newly invented destruction event. His claim to have searched all Chu and found it there remains speech. The earlier mention one month ago does not establish one uninterrupted month of searching.
+
+I had actually read the applicable Xianyi P paragraph, C row and A row when retiring the unnecessary Land of Immortal Remnants candidate. The accepted form is not reopened here, and the withdrawn candidate is not a parallel alias. The exact original A file is `data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/additional-adjudication.tsv`, **22947 bytes**, actual SHA256 **3BA6ABEDA0319A256052A28FBC5A8FDDDE133103EF1BCD20093585580F0E41B7**. I verified that exact file's bytes after final A identified the extra leading **A** in my frozen P2's hash transcription. This is a citation typo, not a missing literary record or a changed decision. The original frozen P2 is not rewritten; this appendix explicitly corrects its hash reference. The earlier actual reading was of the proper path and applicable row, not of a fictional alternative hash.
+
+The Xianyi route still gives no immortal ancestry, abandoned population, particular underground level, whole Woods identity or political-state assertion. Senior Brother Sun enters only when Li Muwan says it; his full later name is not moved forward. Her refusal, already-found substitute and successful refining three days earlier remain intact. The current gift is not inserted into the already completed batch, and the man's later placing the box aside does not convert her refusal into acceptance.
+
+### Retained whole-chapter decisions
+
+The prior full check kept the approved Demonic Cultivation Pill / Sea of Demonic Cultivation wordplay within Cheng Xian's question, ignorance and reported story, not as an etymological fact or a new pill function. Xuanwu's counterattack stays within that account. The South Court restriction concerns people from other courts, not an automatic equation with the school's outer division. The mist changing from three zhang to one, the difference between original-body and clone detection, and the tension in approaching a recognized voice remain.
+
+P40's sustained beauty imagery is ordinary poetic composition: lotus, willow, autumn water, jade and breeze, reed shoots, pale smooth skin, gourd seeds, cicada brow and moth-feeler imagery lead into the parallel comparisons. No new person named Furong or invented quotation attribution is introduced. The instrument is an ordinary zither, not a new named magical object. Li Muwan's full present identity enters only at P47; Ma Liang's former appearance and the reply about Chu are not harmonized into premature recognition.
+
+Her furnace diagnosis and durability statement remain attributed to her, without guaranteeing failure on an invented numbered use. The Ma Liang address is her test, while the unresponsive soul blood and doubts preserve incomplete recognition. The retained strand protects escape; soul blood is not replaced by a newly invented blood weapon. His courtesy and coercion coexist. The later East Court route at P85/P89 is preserved despite the earlier West Court plan, with no silent directional correction. The two differently sized ape mounts, wine and the release of melancholy follow the encounter in source order. Buildings consistently called pavilions are not gratuitously renamed between adjacent actions.
+
+### Author freeze
+
+I personally confirm and freeze the exact SU199 JSON and cumulative notes version 04 after the stated checks. Root may install identical bytes without a further cmp request. Earlier versions remain intact. This release closes only the actual local dependencies affecting SU199; it does not approve the whole chapter, clear other units' holds, authorize M6 or publish anything. Any future substantive edit requires an immutable successor and necessary local rechecking, not a reset of unchanged completed work.
+
+---
+
+## Cumulative appendix 05 — SU200 released after its actual local A
+
+Version 04's entire byte prefix is preserved. This appendix adds SU200; previous frozen SU196/197/199/202 bytes remain untouched. SU198/203/204 await their own actual local chains. Author identity is still `/root/draft_su270_277_scenes`.
+
+### Complete-unit release
+
+- **SU-000200**, 101 generated source paragraphs / 101 nonempty English segments, stable one-to-one source mapping in source order.
+- Heading: 第215章 罗月 → **Luo Yue**.
+- Unit critical SHA256: `EB4FDADDF5D0B619C2C3C71FE28CE17F11B905B74199450978720290000D8C61`.
+- Unit source-anchor SHA256: `791905948FC51A2C80BAA6355B03E4BDD9A8D24142C6274352C2CEB10AD4A08B`.
+- Delivered `SU-000200.json`: **33032 bytes**, SHA256 **7EF868E54D633AA655A5809DFC25EF3CE3C5B4B9C0E1DBAE224FDE4E86C85F08**.
+- Intended formal unit: `translation/en/units/SU-000200.json`; status **draft**, not approved; common formal notes destination unchanged.
+
+All 101 paragraphs were previously personally compared with generated Chinese in three blocks, followed by a continuous reread of the entire revised English. The original P's historical “checking in progress” statement was true when it was written, not the release state. Later repairs found during my complete read were locally checked; this closure retains those actual completed author checks rather than repeating the whole chapter or borrowing A's reading.
+
+### Complete final A and three carriers consumed
+
+I read the entire formal A at `data/editorial/m5/local-20261028/v04-196-204/local-issues/adjudication/cheng-ling-cloud-bells.md`, **6342 bytes**, SHA256 **67EADEC133E8BA32D3539E368E71EF4B20DDDDF72D5A11144EE07135CD4CA99B**. Its real distinct identities are P `/root/draft_su270_277_scenes`, C `/root/review_m5_local_names`, A `/root/adjudicate_m5_local_names`.
+
+A accepts **Cheng Ling**, **the Cloud Bells**, P2's complete P12 and original P's complete P17/P22, with no remaining mandatory repair. The locked P1 is 7051 bytes / `6C1B43B7D8450FAD34E6A55D596604A24B302D01BF3874F7C6DE1ADDD0E8ED11`; P2 is 3806 bytes / `63B7AA5D68D403EBC199042F261CE7B6F5D3C6BC4B0A4591828D0E1C55E130F0`; final C is 5405 bytes / `4340F486C1F7A080591E188F35AACA7CC75825804C3D4D1F3D4EDBA3DDA6CB5D`, at the producer/counter-review addresses explicitly retained in A. None is overwritten or expanded into an unearned whole-chapter acceptance.
+
+P12's only textual successor is **I used to hold you when you were little. → I even held you when you were little.** I restored that full accepted carrier and verified the exported P12/P17/P22 against their exact effective P text. I reread generated P10–14, P17 and P21–23 with the corresponding English: the teasing, reaction, three generic bells and later named recognition still follow in order. The simple past retains a remembered experience without habitual frequency; even retains the insistence, and no once restricts the number. The coarse pee joke is intact, remains a childhood memory in his speech, and is neither a present act nor additional sexual contact. Shared village and surname do not advance the later cousin disclosure.
+
+Cloud Bells names this actual wrist-bell set after the source identifies it at P22, not at P17. The three observed bells justify local plural morphology, not a universal three-piece ontology or a new bracelet object. The name supplies no cloud material or weather mechanism. Cheng Xian's bitter amusement and “childhood puddle” explanation are his own free-indirect thought, not proof that she owes him affection or should tolerate his behavior.
+
+P21's hostile judgment is explicitly hers; half of the attack goes toward Wang Lin without narrator endorsement. The medicinal-fragrance ape, two living mounts and named bells remain separate. The fragrance figure rebounds the sound, while Wang Lin separately blocks his own share at weak points. Her injury is not rewritten as a direct blow from Wang Lin. Luo Yue's later wrist bell is not renamed a Cloud Bell merely because both are worn on wrists. The names do not automatically approve all later carriers or conflate different women and objects.
+
+### Actual nomenclature interfaces and ordinary composition
+
+Already consumed actual roots retained in this chapter include spiritual power / spiritual qi / spiritual consciousness, spirit liquid, storage pouch, alchemical furnace / alchemical cauldron, messaging jade slip, Essence-Nourishing Pill, Foundation Establishment Pill, Heaven-Defying Space and the five elements. I did not inherit SU201's legacy wording by mechanical copy. In particular, the ARTIFACTS original `m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md:129` actual message-carrier use supports messaging jade slip; P80 directs a thought into it rather than inventing a new divine-sense faculty. The MATERIALS fluid rule keeps spirit liquid distinct from P3's spirit-spring water and from fruit steeped to make wine.
+
+At P90 the source explicitly says **大培元丹**, then uses the short **培元丹** in the same comparison. I reread generated P89–91 and the exact accepted MATERIALS `M3-materials-20261007-complete/producer-choices.md:29` root **Essence-Nourishing Pill**. **Greater Essence-Nourishing Pills** preserves the 大 modifier; the later short reference remains Essence-Nourishing Pills. I consume this as ordinary local qualification of the accepted name root, not a new independently approved owner, a reconstructed recipe, a quantified size or a new mechanism. The comparative success rates remain in the full source sentence. The absence of an old whole English sentence is not made a new naming hold. Root was informed of this bounded treatment; no local P was created to re-approve a transparent modifier.
+
+### Retained full-chapter findings
+
+The East Court's supporting restriction and concealment remain separate functions. Cheng Xian's comment about almost all its cultivators being women stays his talk. P16's provocation is interrupted and is not completed with an invented sexual act. Luo Yue retains her disclosed presentation without being turned into a hidden adult; no unsupported numerical age is assigned to Cheng Ling. Familiar and honorific address shifts remain teasing, not formal promotions or biological age claims.
+
+Wang Lin's reluctance and old affection remain his uncertainty. Ma Liang can plausibly be investigated under that name, whereas Wang Lin's name would be striking; no premature definitive recognition is supplied. Ninety-three furnace uses, initial success near ten percent, improvement with spirit liquid, numbered Qi Condensation attainment and still-uncompleted Foundation Establishment are kept distinct. The earlier foundation-seizure memory concerns Teng Li and is not a new present plan.
+
+Cheng Xian's romantic success remains his claim. A promised three days and an actual visit on the second day are not harmonized; the ape's injured right foot and later bloody return while Wang Lin is away preserve the developing information gap. The two pills per batch, a day's work and thirteen pills after ten days stay as given, not mechanically repaired. Thirteen backups do not guarantee success for the clone's ordinary aptitude. Water/fire completion, seven wood leaves and absent metal/earth remain separate elemental states; the final result is conjectured, not already achieved. The exit toward the Heaven-Defying Space leads into the inherited SU201 without rewriting it.
+
+### Author freeze
+
+I personally confirm and freeze the exact SU200 JSON and cumulative notes version 05 after the checks above. Root may install identical bytes without another cmp request. Earlier versions and all local P/C/A retain their exact bytes. This is a complete M5 author draft, not independent whole-chapter approval, M6 or publication. Later substantive changes require an immutable successor and their actual necessary local checks, not a reset of valid completed work.

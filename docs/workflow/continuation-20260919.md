@@ -14,6 +14,8 @@
 
 2026-10-28 08:57 UTC：正式232份完整draft／12573段，新增129／191／195／196／197已按真实作者冻结稿接回；196／197局部A已接受。V03第二包及V04剩余实际局部链继续，077—082正文独立推进。既有e84aad1f的227稿备份已原始下载核SHA与bundle前提；65份当时候选快照也已逐成员回验。最新批次是否外备以对应RESTORE记录为准，不能据本句推定。
 
+2026-10-28 09:24 UTC：正式244份完整draft／13664段，V03的126—134八缺口523段与V04的186—195八缺口1007段已全部正式接回（不含既有132、188、190重译）；188只回接两处既准称形，原其他字节/作者保留。196／197／199／200及202已交；198／203／204沿实际局部后继待收口。077／080／082已交，078／079／081待当地A。原作者正推进207—211，下一V03连续缺口按实际就绪派工，不等全局局部修订。只计完整已安装draft，局部accepted不等于全章approved。
+
 ### 当前待办
 
 1. **next-locals 英语落地与必要 M4 后继优先。** [两包完整当前P](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/handoff/handoff.md)及[八新C](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/counter-review/counter-review.md)、[0080 C](../../data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.next-locals-20261025/counter-review/counter-review.md)已冻、无已发现必修；0080 C的JSON逐项接口已核接收。两包不同真实A已完成并冻接收：八新 `/root/adjudicate_next_locals_eight`（42输入／4输出）、0080 `/root/adjudicate_next_locals_0080`（47输入／5输出），分别见本范围 `adjudication/dot-20261028/`；均accepted、无必修。15 bindings／registry已按标准原子事务正式安装：20包／3379采用、0错误、2459警告，7份正式文件更新（6表＋registry），见[实际安装返回摘要](../../data/editorial/history/m5-local-successors-20261025/dot-next-locals-m3-install-20261028.json)。原P7741／7744与C/A0001—0004已登记；PROJECT新三真实角色已冻、0005—0007收据已登记，snapshot 7DE1C622…/A0007与M3 gate实际完成；必要M4后继已完成。首轮记录器set序列化失败发生在登记后，只读preflight恢复后capture成功，未重登收据，见本域dot-next-locals-project-capture-recovery-20261028.json。
