@@ -40,3 +40,33 @@ P15–18禁制不能带入／进入后失效与合作必要性照原层次；P33
 水镜门沿PLACES原W101及当前A24：外入口／各室门同类多实例，小写water-mirror gate，不是全书唯一物。神道沿前节G5版本边；原典移走、陈冲一成残摹、看后不能传述、理解后记忆变化分阶段。老者宝物强行分身与真正修炼分身不合成同一掌握：另实际读ABILITIES原`M3-abilities-20261007-complete/producer-inherited.md`211行本场边界。clone为本处普通结果描述，不新立其独立功法头；不提前给白衣人身份。鸡肋按“用处有限而难完全舍弃”的常用语义展开，不凭空补曹操等典故人物。P20不到三十／这三十保说者原数量表达。
 
 冻结 unit：`translation/en/units/SU-000148.json`，17944 bytes，SHA256 `1FE1E4AB52C2388DF6D4C401A0C479D900F5B4D2E6EE5F0F2D01E39ADA351EAE`。49源锚、schema、notes指针核同；旧5820 bytes前缀未改。
+
+## SU149 — 完成并冻结
+
+题名 *The Mysterious Remains*；100段完整中文对回、连续英语顺读完成。天罡国P10／P14两完整载体与本域actual-use第53／54行逐字核同。4876归属与融合预期、赵的弟弟被选为肉身、夜自在在赵体内发声／先前选身被夺，分别保施受关系，不新并人格。尸阴宗跨国身体交易与分部沿实际新读ORGANIZATIONS原`M3-organizations-20261007-complete/producer-inherited.md`161／172／173行、当前P/A7／141及A140；不由同英文Tiangang School合后期云海另一宗。Yezizai整名按PERSONS原inherited-decisions160行、当前P/A111，不拆姓或译佛名；Zhao Chuanliang按0080当前P/A145。上宗当地人际称呼用Honored Superior／our superior，表达宗内尊卑，不新设正式职衔、不补陈某全名。
+
+炼器三阶段沿前批已读且接受的Adjustment／Fusion／Union；本章Reverse-Flow Art另读TECHNIQUES dispositions第24行及当前A22，逆向拆解限此制法，非倒流时间。水镜门外入口／诸室／器胚与灵球两部件按PLACES原use-review120行与A24落实。P37原“水晶门”译crystal gate，P47原“水镜面”译water-mirror surface；不伪称这两源面有已裁完整英语，不默校为水镜门，不立新门类或证明晶体材质。P50–52拆后只石壁器胚，不仍称完整门。
+
+P36开光保持源“类似”比况：akin to consecrating a magical treasure。为核普通词义，2026-10-28实读教育部《国​​语辞典简编本》[开光](https://dict.concised.moe.edu.tw/dictView.jsp?ID=18160&la=1&powerMode=0)：完工后的启用／供奉典礼义支持此比况的仪式色彩；本译不把小说三阶段认证为佛／道实际仪轨，不加点眼程序、神像或神灵进入。普通语义组句，不新立独立功法名，也不宣称外部词典接受整句译文。
+
+P66–71尸骸供修炼／外人潜入由王林逐步猜测至确信，不升全知证明；P78未悟为他对外的说辞，与P23实际领悟后记忆持续并存。黑色金丝布袋不添加刺绣技术或器名；偷取前犹豫／自我解释和其后不敢当老者面查看均保留。尸阴阵30多人／5元婴／其余背棺、49光圈与八木保持，不由气息混乱编造附身人数。
+
+冻结 unit：`translation/en/units/SU-000149.json`，35623 bytes，SHA256 `43DA206A6268AF0D05F4C03E6EFC048F49CB36277AD91FBBBBB89F595530D96D`。100段稳定锚与schema核合；旧7679 bytes前缀保持。
+
+### SU149 P85 有界后继（同作者自查）
+
+进一步核土遁接口时发现上一冻稿该处写了未选 earth-escape art。现实际读TECHNIQUES当前P/A18、原selections20及dispositions20／587，沿已准行进构式travel through the earth，仅将句内 `even somewhat faster than Wang Lin's earth-escape art` 改为 `even somewhat faster than Wang Lin could travel through the earth`。保王林实际所学为伪末支，不借短形升成上古全法。该句已对回并与前后航行段重读；全章其他99段／题名／源锚／notes指针／原准载体字节不变，继承上节真实完整自核。
+
+旧稿43DA206A…仍冻结保留；正式应接回新候选SU-000149.v2.json（目标名仍SU-000149.json），35635 bytes，SHA256 `5EF3D3E106F77F2EF77EB506FDA18300F28BDEE714D1A760F293DF0BAB27FA33`。这是既准构式回接的本人词级校准，不新择名、不把v1旧冻结陈述改写成从无错误。前10178 bytes notes原样保留。
+
+## SU150 — 完成并冻结
+
+题名 *Tempted*；45段完整对回／连续英语顺读完成，题名与结尾保老者起收徒念的兴趣，不增爱情或已收徒事实。八极魔君主称Demon Lord of the Eight Extremes及未变称号边继承本人先前0078实读；本章同一连续人物普通回指the Demon Lord，不新增独立称号，不提前揭151端木极姓名。许立国本名用0080当前P/A10；天地老人用TITLES当前P/A145及原AY producer149行，整号Old Man of Heaven and Earth，魂灯推算可靠性保赵的断言，不增全知先知保证。Goldburn Range新读PLACES原W76与当前P/A18，不由名认现实黄金燃烧机制。
+
+P13承本域天罡国第55行完整载体，只依root明确许可作 **old man in green → old man in blue** 一处词级连贯差分：144追击至150护人／151才报本名是同一连续青衫老者；青可涵蓝绿，本批衣着叙述与144题名选择blue。原冻结P/A仍为green，未改签；本次完整句不是与旧A字节完全相同的新approved载体，只有国名及原所有声源、关系、层级与条件完整继承。非全书青字替换。
+
+P15“元魂”当地用primal soul保元／魂词面，不静默校成元神original spirit；不据这次不同词面立新本体类别或宣称与元神必同／必异。已另实际读CULTURE P-BZ-producer35–41及当前P/A25的元神限制，其original spirit许可不被自动延伸为所有元魂的固定主名。这里是赵对许立国魂体被擒的指控，不旁白新认证夺舍机制。修为通神按godlike普通夸称，非新增境阶。
+
+P24保杀前察看无人为已夺舍肉身的理由，五元婴获免非普遍仁慈；P26–29化神仍王林推断。P33–36弱肉强食与结婴决心保近身思考，镜花水月保镜中花／水中月虚幻比况、不加典故出处。P37“第二次”照说者计数，不替其重数前文援助。P38–45连续评价属于老者：从怨到赏识、胆识／细心／意志／狡猾递进，不被压成一句总结。
+
+冻结 unit：`translation/en/units/SU-000150.json`，17583 bytes，SHA256 `F24958331157CEC31468EF073264ADFB06042B64A13574064038AC21B9F96A4B`。45源锚、schema和P13恰一词差分核合；旧11157 bytes notes前缀未动。
