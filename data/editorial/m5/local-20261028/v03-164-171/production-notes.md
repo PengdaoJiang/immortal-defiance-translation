@@ -1,0 +1,26 @@
+# V03 SU164–171 — author production notes
+
+Author: `/root/complete_su219_221_drafts`. Intended formal location: `data/editorial/m5/local-20261028/v03-164-171/production-notes.md`. This is M5 literary production, not independent whole-chapter adjudication. Root alone installs formal units and records their status.
+
+## Source and actual scope
+
+The unchanged effective generated source is `data/source/history/zh-critical-B180D6461297.txt`, `paragraphs-BFB1F7BD9B4C.jsonl`, and `source-units-8E0A7047DCB2.jsonl`. This author read all 831 Chinese paragraphs in SU164–171 and the necessary preceding SU163 scene (54 paragraphs); no neighboring English translation was used. The eight formal target files were absent when checked. This first frozen installment certifies only SU164, not completion or readiness of the other seven units. Existing, unchanged nomenclature judgments previously read by this author are inherited, not represented as newly adjudicated.
+
+## SU164 — Studying Restrictions (99 paragraphs)
+
+All 99 paragraphs were drafted, individually compared with their effective Chinese, and read continuously in English. The final local corrections retained spiritual thought in P21, approximate rather than artificially exact movement count in P48, voice transmission and the collective ambush in P74, the survivors' competitive rush rather than added fighting in P75, and the accepted mountain name in P98. Title and paragraph alignment were checked. Status remains `draft`.
+
+Newly consumed effective dependencies, without reopening their unchanged judgments:
+
+- Warding Mountain: current PLACES `m5-three-existing-20261022` P/A item 27; original `M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md` L121 and `use-review.md` L139. The name covers 禁山／禁制山／禁制之山; warding includes harmful restrictions, not protection alone. It is not a name for every mountain bearing restrictions.
+- Art of Interleaving: current TECHNIQUES `m5-eight-source-20261023` P/A item 155 and `M3-techniques-20261011-delegated-final/dispositions.tsv` L157. P46 narratively identifies it; P47 preserves Wang Lin's ignorance of its name. Apparent slowness and actual precedence are not converted into time reversal.
+- Eyes of Spiritual Consciousness: current ABILITIES `cultural-20261022` P/A item 39, `M3-abilities-20261007-complete/producer-inherited.md` L217/L432, and `counter-item-review.md` L46. The learned visual faculty is not omniscience or an added physical organ.
+- Water-Passage Art and Earth-Traversing Boat: current TECHNIQUES item 146 / ARTIFACTS item 27, with the corresponding accepted A; original techniques dispositions L148 and `m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md` L61–67. P66 compares functions of different treasures; it does not identify the unnamed water treasure with the boat or Icewind Cover.
+
+The current P/A selections and their complete necessary meaning/usage fields were read from the exact retained originals at Git `340d9c4e502b9ae3a60f0f9593f50b4d82941674`; the named original W/use records above were read directly where present. This is not a claim to have reread every attachment or every item in those packages.
+
+P64 reproduces the accepted full English carrier at `data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/actual-use-current.jsonl` L58, under the already accepted new-eight P/A. The actual route through the glacial world, absence of the Ancient Emperor's Icewind Cover, and thousand-year preparation remain distinct from the different treasure acquired five hundred years earlier. The whole carrier was compared exactly, not merely its artifact head.
+
+The Six Desires cultivator's unnamed master is not prematurely named here. His appraisal of the young man as the key to the third trial remains his inference and plan, not an independently established mechanism. His even chance of passing the last hundred zhang is not a guarantee. P92 retains the source's statement about the Extreme Realm's endpoint without inventing a new universal cultivation hierarchy. P90's passing years and P93's unmelting ice are ordinary narrative images, not new named mechanisms. No unresolved new head blocks SU164.
+
+Frozen delivery is the complete JSON and this cumulative note version. Later installments may append; these signed bytes are not to be overwritten in the candidate directory.

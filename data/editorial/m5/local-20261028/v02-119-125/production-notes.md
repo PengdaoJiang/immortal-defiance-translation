@@ -44,3 +44,17 @@ P10宋姓人物关于祖先无法预知的辩解，与P19旁白防备火山爆�
 接续119实际读取技术原件时，发现本人123P45用了 `an earth-escape art`，没有准确回接既准头。故原冻稿保留，另交 `SU-000123-v2.json`，唯一raw-byte替换 `using an earth-escape art to head west.` → `using the Earth-Passage Art to head west.`。完整改后P45及P44/P46邻接已本人重新对回/顺读，原全章自核继续有效。P7/P9已接受完整载体、题名、源hash、映射及其余英文均未改。
 
 准确新实读：`M3-techniques-20261011-delegated-final/original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv` L17–20（SHA `8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92`），当前TECHNIQUES八源P /15–18及真实A同项；明确Git242的TECHNIQUES文化 `current-assets/M3-N2N4-20261011-TECHNIQUES.final-20261013/actual-use-current.jsonl` L475–478（SHA `96D659B5624C93B865466DA4FCED871167465447F326CE1CEF5760DCB030D135`）完整有效P/A用途/覆盖。土遁短形 **Earth-Passage Art** / earth passage / travel through the earth 可用于赶路、跟踪，不固定为escape或挖土；**Lesser Earth-Passage Art**的有效末支身份仍在，源省“伪”不表示已学上古全法。当前五行总组已为 **Five-Element Passage Arts**，不可回旧原行Five-Phase；旧pending是载体历史，不撤当前真A。此有限准根接回不是新命名或全章接受，v2说明全部原前缀保留。
+
+
+## v4 — SU120 完整 draft（2026-10-28）
+
+作者仍为 `/root/complete_su220_draft`。本章题头及53源段全部本人实读、完整逐段对回和最终连续英文顺读完成；与已实际读过的119结尾、121开端核连续场景，不读旧译。交付《Wind and Cloud Turn Pale》，源hash `AF429E110D1A3D787E8C2F53E7DB359C23ED0703A874A1828631DD995D16501C`，53/53一对一映射。源三原件仍本批既定版本；现成reader核生成正文/逐段hash及现成translation validator均通过，无空段/覆盖/题名错误。状态仅draft。
+
+新增实读及必要继承：
+- ALLUSIONS文化P/A /13，明确Git242的 `M3-N2N4-20261011-ALLUSIONS.cultural-20261022/current-assets/M3-N2N4-20261011-ALLUSIONS.final-20261013/actual-use-current.jsonl` L14/188（SHA `0FBAD8AC3F46318FAA886447B45EBAE5A069BA5CD5B2E882C9E75DA538115D99`）完整G03/U011。题名 **Wind and Cloud Turn Pale**、P42 **even wind and cloud paled**依当地既准威势用法；不造气象术、不将其他真实变色一律苍白化。
+- PERSONS文化P/A /3及原 `M3-persons-20261007-complete/inherited-decisions.md` L13：**Qingxuan**为完整姓名，不译Blue Mystery或并器物。土遁沿v3本人已实读当前准根 **Earth-Passage Art**，短称不表示掌握真正上古全法；**Xuanwu**沿本批实际读取PLACES文化exact-P-scope-handoffs L21/current A /20，不作玄武神兽。始祖沿本人已核称谓构式 **ancestral master**，不补创始事实。
+- SPECIES原decisions-inherited.md L21/producer-inherited.md L23及当前P/A /10实际已读；火兽短称沿岩浆兽同指链。为连续关系实读原作者118 production-notes（`data/editorial/m5/local-20261023/v02ae/original-evidence/m4-bilingual-counter-20261018/production-notes-SU118.md`），只继承其真实作者责任，未声称本人重读118全章。祖体 **ancestral fire spirit**与后代fire beasts分立；120P11旁白无魂不是把118王林推断倒改成当时已知，也不删除本章P3–5联合神识。
+
+P43诗性图像由本人按当前完整句正常文学组句，不另造固定名或假称已有逐锚英语A。保地裂天倾/白虹穿日之威，后半以scene took on…poetry明确仍为“有了……味道”，不认证实际新星象、春季、天地创世或施法名称。有限外参（2026-10-28）：[教育部白虹贯日](https://dict.revised.moe.edu.tw/dictView.jsp?ID=13814&la=0&powerMode=0)、[斗转参横](https://dict.revised.moe.edu.tw/dictView.jsp?ID=43347&q=1&word=%E6%A9%AB)的完整词条文本；后者说明斗杓回转/参星横斜、临晓语义，并载相同对句。参星与Orion对应另参台北天文教育资料所载星体对应，故写Dipper/Orion，非把“参”读作three。已检到《盘洲文集》同句只作文化背景线索，不宣小说直接引该文，也不把古礼仪君王场景移入战阵。
+
+自核保留：十六兽→后续群聚、首次轻伤→眉心击杀、剑灵寄身不等真正祭炼；八天与迁移可能性、魂血方位才是决定因素；数千首攻/另两组约两千不擅每组加数。P37删去初稿put on，源只露余悸，不另断演戏；P53敌方选择和不惧十人保持王林判断。女子清脆/冷声与青玄朗声、追逃及战阵宏景的节奏分开。无本章未闭消费hold；119/121/125薄包仍各按实际C/A状态，不由本章交付放行。
