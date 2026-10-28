@@ -109,3 +109,22 @@ P6／7／28／29四个Heaven-Chasm Stone完整载体按原P接受字节采用；
 源critical SHA `7ED906F5A6171AD7BE8ACE17233AD0679205A18819EB6E24AE2067D9D644DF73`；source anchor SHA `6BB29F1ACC318A5ADA3CD195096B498C494F5DB4158C7746E62AEF512D75712B`。冻结 `SU-000364.json`：23504 B，SHA `A08E13F4758C9578E5C07209A0EC7B83628FE12A034C8747166CAA60210E2AF4`，79稳定源段一一非空覆盖，draft，无余当地hold。
 
 本人确认并冻结上述三JSON及此累计notes05的准确字节；notes05保notes04完整原字前缀，未动360／365任何旧冻件。完成的是203段M5本职完整稿，不将局部A扩大成三章approved；361仅待许爷两个载体独立链，余已准判断／本职全核事实保留，不扩366之后。
+
+
+## 06 · SU361 / The Last Day of the Old Year / 66段；本批候选收口
+
+本人已实际完成本章全部66段的生成中文逐段对回与连续英文顺读。本次完整实际读本域 `local-issues/adjudication/xu-self-address.md`（8518 B，SHA 8DEBF64BCE31406A420855BDA052E2596F01CE421FFFA72031CDA9FBE3511940），并接回原P两个完整载体P17、P25，二者与获准英语准确同字。必要邻接P15–19、P24–26再对源复读；此前本职四魔童载体及P1–8已随notes05所记联合A消费／复读，无需再次重读全66段。
+
+Your Lord Xu—保讨好时脱口自抬，随即被瞪、自扇、改奴才；不是对方正式授爵、真实剑主或修炼头衔。P25从松气、自夸、担心救援、暂服软到骂敌和再宣忠诚，Your Lord Xu／your granddad／I, Lord Xu三个自居位置均保。granddad只当处拟长辈压人的内心骂语，非亲属、真龄或新永久别名。公开献媚称王林待他不好与心里说多年待他不薄的矛盾原样成立，未替他证明忠贞或保证未来救援／复仇兑现。
+
+本人已读current0080 /10的准名与继承条件，但未取到旧SHA 6A1031409A6449CA7698606D952DCD7242ED8FA7A53FF4493CFA5ABA2AA07F97载荷的五个具体stem；此缺口没有被新A伪装成已补读，也不将旧accepted宣无效。本地新判断仅覆盖此两完整句段。187较早亦有爷爷当地例，因此不能把Grandpa Xu概称成只见于后期；真正限制是不同源面／实际范围，早晚均不转授361许爷。Master及Grandpa都可有合适文学用法，本处未选不等于全书禁用；爵位与亲属词的可能联想真实存在，由角色自称、受制与内心声源加以限用。C/A的词典访问为各自实际责任，本人不冒外访。
+
+P3／4／6采用小写demon child，P5 it原样；与355另一实际作者的Demon Child当面呼令共同词面按联合A闭合，355并非旧A先占。魔童真实年龄、类别、名字性质与棺中机制未知，不认证新种族或并Giant Demon Clan；fiend仍可用于本章许立国这种已有受限魔头义，不建立全书fiend禁令。本人实际消费SPECIES.cultural-20261022 P/A /9及原decisions-inherited.md20（原SHA 51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984），万魔誓言与魔头类属性保原先声源和特殊反效果。OTHER.cultural-20261022 P/A /65及current-assets实际保留的完整原P166已读，故用sword-soul而非新无连字符主形；非初始剑魂使兵器难全发挥，是使用关系，不把剑魂自己说成持剑人。
+
+PLACES.m5-three-existing-20261022 P/A /227及原producer.md250已实际读取，the Lesser Northern Land of Utmost Flame保小北参照未明、天然禁制从星生即有、不归老祖创造；当前A SHA CB9D7C561C3D25F3550C6206BF458AF11DC57616C7CC90F1593B1FEB43F58E10。巨魔族老祖以原神逃、数月几近绕星、借险地才甩脱，不补杀死／驯服魔童。夺舍的clan member未定性别；肉身融合所需年数有差，不以术名强定完全体。老祖宣不封印与旁白刚施印但只痛无封痕并存，人物遮掩不变客观成功。
+
+返王林线时三日加一月、三旧石两尽一近尽、所余不足十五、只到筑基中期顶峰，不提前借364晋阶。房屋外观裂缝被修不保证结构全部恢复；停用灵石为免旁人察觉，不变成无石。旧年末日的冬暮、景与心境逐步开阔、明日新年的念头仍属此处人生感触，不补绝对历法。晚景下女子眼熟而未认不提前添柳眉身份，封印／珠内孩子等内外视角按原顺序切换。声量、缓语、惊讶、献媚和目光已从写稿保入，不另加机械全章再验。
+
+源critical SHA `F6430C8BF4886E1309580F58C5E07210B0DD1AC1BFADD404EAC2A8DCEAAC1FC4`；source anchor SHA `9457F6FF15C5A5DA145BE0CF1939051C2CC76EDF6FA0FB5C579DB1051BC0BDBD`。冻结 `SU-000361.json`：20525 B，SHA `7DAE3FA72ED555C5DEDBC8A1422B21B20BB19B20091E80E1291CA47AC6E38A83`；66稳定源段一一非空覆盖，状态draft，无余当地实质hold。本人确认并冻结准确JSON及累计notes06；notes06保notes05全部原字前缀，旧已交JSON／P／notes均不覆盖。
+
+本作者当前范围358–365八章539段已全部完成写稿、逐段中文对回、逐章连续英读并逐步冻交。姓名／日期与昆／坤完整必注都保在本累计正式意向notes中；局部接受不扩大为整章approved。本批作者工作到此，正式安装／QA／收据与Git仍归root，不自扩366之后，也不重复已交稿cmp。
