@@ -61,3 +61,33 @@ Actual local A feedback on SU169P53 exposed this author's missed inherited time-
 - `SU-000166.json` (7FB4F328F003C880BEE1C26BFB5AC558E26F889334B80DF1A8E9CA19EEEFBFDD) → `SU-000166-v2.json` (81E8947496CD98109D3532A1AF6974D2A0CA885F47239DB7ECFDA5D78392E1D7), only P52; all other raw bytes unchanged.
 
 The preceding 9893 bytes remain unchanged. This is a limited existing-root correction, not additional draft production or new measure adjudication. No units outside SU164–167 were scanned.
+
+## SU167 — Ancient God Tusi
+
+Completed all 102 paragraphs: this author compared every English paragraph with the current Chinese and then read the English continuously. The title and full unit are frozen as draft. The subsequent local-A consumption required no English change: P74 exactly matches the accepted producer carrier, checked again with P72–76; P85 exactly inherits the new-eight Realm of Tranquil Extinction carrier. Wang Lin's startled identification in P85 is not rewritten to anticipate the next chapter's narrator correction.
+
+The complete independent local A (`local-issues-01/adjudication/adjudication.md`, E02E634CBFD39BD9CB943BF0D16214150E8482333FAC6EE1CB4CA551A3D7F564) has now been actually read. It accepts the effective nine carriers: seven original, 170P21 from P2 and 169P53 from P3. Yi'er is inherited from its recovered earlier permission, not a new name created here. Later chapters are not signed as complete by this record. P74 uses Treasure Pavilion Tower; the accepted reversed Treasure Tower Pavilion in SU168 remains a source-surface distinction without deciding one or two buildings or identifying the inscription's writer as Duanmu Ji.
+
+Newly used original interfaces: TITLES original producer AY192 and current item 125 retain Comprehender / Grand Comprehender, including the fourth holder; PERSONS item 7 retains Tusi as one name. The restriction banner/Mojian Stone roots and their original conditions were read earlier in this batch. P46 preserves 999,999 restrictions rather than replacing it with a later route's threshold. P51's 首王 is carried minimally as “the king” in Wang Lin's recollection, without editing the Chinese or establishing a new formal title. P63's 宝光皮相 is ordinary outward brilliance of mastery, not a named rank, treasure, or a newly certified light-emission mechanism. P5's bone hypothesis and P6's rejection remain Wang Lin's reasoning; the source's later golden-finger-bone comparison does not prove a common owner.
+
+The preceding 11217 note bytes are unchanged. This entry signs only this completed chapter and the stated local consumption, not whole-package or whole-chapter approval.
+
+## SU168 — The Strange Turn Begins
+
+All 92 paragraphs have now been fully compared with the current Chinese and read continuously in English; title and unit are frozen as draft. P26 reproduces the local-A carrier exactly, with Duanmu Ji's remaining-use estimate and the reversed Treasure Tower Pavilion surface. P1/P7/P87 reproduce the new-eight accepted complete carriers exactly after reading their full conditions: the narrator's connected rift is not the realm itself; Wang Lin's later identification remains his reasoning; revival is conditional on the devouring soul's continued existence.
+
+Actual additional reading: CULTURE cultural P/A item 20 and original P-BL-producer L206–229 / use-decisions L156–164 retain “the laws of the realms,” recalled here rather than newly acting or acquiring a personified will. PLACES current P/A item 239 and original W L117 retain the Metal Domain, not a metal spirit or a new description of its terrain. Unchanged Five-Element Passage Arts, pill/stage, personal names and Death-Curse Art roots inherit this author's earlier actual reading. P14's newly made miniature mountain is ordinary restriction-work, not another site called Warding Mountain.
+
+Source tensions remain visible: P32's initial decision to try and P34's deferred commitment are both retained; P61 says outskirts, while P62 says teleportation stranded the Ancient Emperor in the middle. P62's 截然不动／随即性的 is understood through its explicit random-teleportation explanation, without altering Chinese or inventing a new unmoving-vortex mechanism. P52's permanent level loss is specifically early Spirit Transformation here; P53's anticipated pill success and freedom to roam remain Six Desires' confidence, not verified ingestion or an unconditional guarantee. P55–56 and P92 retain actual death language despite later reappearance. P88's heaven-ordained sip/morsel image and P91's ant/elephant and straw/camel rhetoric are translated as the narrator's figurative reflections, not external doctrinal or zoological proofs.
+
+The preceding 13389 note bytes are unchanged; SU169–171 are not signed as completed here.
+
+## SU169 — The Yao-God Blood Sea
+
+Completed all 104 paragraphs with full Chinese comparison and continuous English reading. P51/P52 reproduce the accepted original local carriers, P53 the accepted P3 (not the superseded incense phrase). P1/P9/P54/P65 exactly inherit the complete new-eight carriers, whose full conditions were read. P51 fills only the two formerly unresolved name slots of the older Heavenly Demon Recluse carrier; it is not claimed byte-identical to that earlier placeholder text. The deaths, witnesses and Ancient Emperor's recognition retain their original force without inventing feigned death or a revival explanation.
+
+Actual additional current P/A reading: PLACES m5-three-existing item 29, with original W L122, licenses the Yao-God Blood Sea and local Blood Sea; item 30 / W L123 licenses ordinary stone spires and the sky-reaching form, not portable awls or a supplied geological origin. The later effective acceptance is followed, not the original W's historical pending note. Yao God Tusi in P101 follows the already-read SPECIES item 44: this self-naming does not merge Hunchback Meng with the Ancient God, or with the next speaker. P97–99 preserve Six Desires' pill inference and immediate rejection, not actual ingestion.
+
+P7–8 southeast and P10 northwest remain as written. P26's awkward 寻找进入出口 is carried as finding the way to the exit, supported by the same paragraph's repeated 寻找出口 and P27's explicit entrance/exit distinction; the Chinese is untouched. P40's 古帝王 is a local continuation of the Ancient Emperor, not a new title-owner. P6's 九幽地狱 is a hell-depth simile, not the later Jiuyou Wilds or a certified nine-layer mechanism. P69's level-field image describes loss of outside advantage, not equal cultivation. Ordinary time comparisons retain incense-span, including plural and less-than-half, without a fixed-minute conversion.
+
+The preceding 15541 note bytes remain unchanged. SU170–171 are not signed as complete.
