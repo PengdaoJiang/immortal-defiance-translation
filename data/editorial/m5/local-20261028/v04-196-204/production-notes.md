@@ -240,3 +240,148 @@ Cheng Xian's romantic success remains his claim. A promised three days and an ac
 ### Author freeze
 
 I personally confirm and freeze the exact SU200 JSON and cumulative notes version 05 after the checks above. Root may install identical bytes without another cmp request. Earlier versions and all local P/C/A retain their exact bytes. This is a complete M5 author draft, not independent whole-chapter approval, M6 or publication. Later substantive changes require an immutable successor and their actual necessary local checks, not a reset of valid completed work.
+
+---
+
+## Cumulative appendix 06 — SU203 released after its actual local A
+
+The full version 05 byte prefix is preserved. This appendix adds SU203, retaining every previous frozen draft and notes version. SU198 and SU204 are not claimed released by this appendix; their actual closure is separate. Actual author remains `/root/draft_su270_277_scenes`.
+
+### Complete-unit release
+
+- **SU-000203**, 69 generated paragraphs / 69 nonempty, explicitly aligned English segments in source order.
+- Heading: 第218章 决然 → **Resolve**.
+- Unit critical SHA256: `FEBA271A68A79B53CE68FD33DCECE4C65F460DA7007926F97D6F1656E5D1F3E8`.
+- Unit source-anchor SHA256: `0D970EF21E6D4A3D76AF8C36E33BCCACBA8F60F5499358DCA8AEBF6BD0D1D0EF`.
+- Delivered `SU-000203.json`: **22588 bytes**, SHA256 **905C2232C5EFF5ADFC5A0F783943AECA063C83566E23CB815A0380180E2036C0**.
+- Intended formal unit: `translation/en/units/SU-000203.json`; status **draft**, not approved; common formal notes path unchanged.
+
+All 69 paragraphs had already received my actual Chinese comparison in two blocks and a continuous read of the revised English. Corrections found in that author work were checked locally, including the remorse/delivery repair later submitted as P2. Those completed author checks are retained, not asserted as a different task's reading or repeated whole-chapter review.
+
+### Complete A and effective four carriers
+
+I read the entire formal independent A at `data/editorial/m5/local-20261028/v04-196-204/local-issues/adjudication/gongsun-tong-lu-song-apes.md`, **7758 bytes**, SHA256 **E2F0F1994291AA5B73BBBAFDA0C293387509B4CE14CF5DB1EFB95781550B1CED**. Its distinct actual identities are P `/root/draft_su270_277_scenes`, C `/root/review_m5_local_names`, A `/root/adjudicate_m5_local_names`.
+
+A accepts **Gongsun Tong**, **Lü Song**, **Master Mu**, **Big Ape** and **Second Ape**, together with P1's complete P26/P28 and P3's complete P30/P33; no mandatory repair remains in that local scope. It accepts P2's regret and agitated-delivery repair and P3's removal of unsupported male ape pronouns. Locked P1/P2/P3 hashes are respectively `2CC83917FA9534D3CCD691142F73AB3AA3BA7A20F813D8C090036E556D11FE92`, `F049EBC9E82D51A16BAF6300F192D28EB12D7B639C8F34483AE22A2BD6798B68`, and `A415F1E13F1C6DE2BC7AC4485FF149197E9F2A5C5A3245567D4A0A67AF7788DA`; final C is 6506 bytes / `AAF921F58771C0F22B5216DEC212C571E80F1260FABFA2619A5DD2D5F99EA9A7`. They remain intact at A's listed local-domain addresses.
+
+All four exported carriers were checked against their exact effective P text. P30 retains **Regret filled Cheng Xian's face as he burst out**, rather than mechanically splitting 悔恨 into regret and hatred. For Big Ape/Second Ape only, his/He's/him become its/It's/it; the final human Lü Song **He's the one** stays unchanged. P33 likewise uses **if it's dead** and **die with it**. The immediate corpse source 201P45 uses 它 and there is no positive local sex evidence; personalized companionship does not establish maleness. This is a local evidential correction, not a ban on he/she for all animals. Regret, affection and anger remain possible with the impersonal pronoun.
+
+Big Ape's death remains **probably** within Cheng Xian's limited knowledge, even though Wang Lin has seen the corpse. Second Ape's fate still conditions the demand for retaliation. The speech does not accuse Lü Song of taking the core or Master Mu of ordering it. Gifted mounts, supposed purpose, actual core extraction, pre-school ownership and the school's beast-keeping practice remain separate; none becomes an invented permanent legal ownership verdict or informed consent to killing.
+
+### Necessary adjacency reread and three ordinary source restorations
+
+I reread generated P25–34 and the continuous revised English. Beyond the four locked accepted carriers, this necessary neighborhood check caught three remaining explicit delivery details in the still-unfrozen M5 prose. I restored them locally and reported them to root:
+
+- P25: **Wang Lin frowned.** → **Wang Lin frowned and said coldly,** to retain 冷淡的说道.
+- P29: **Wang Lin's gaze was calm.** → **His gaze calm, Wang Lin said slowly,** to retain both 目光平静 and 缓缓说道.
+- P32: **After a short silence, he looked at Cheng Xian.** → **After a short silence, he looked at Cheng Xian and asked evenly,** to retain 平淡的说道.
+
+The quotations in those three paragraphs are unchanged. The repaired introductions were read against their source and the surrounding exchange. These are ordinary M5 author corrections, not new names, source emendations or claims of independent acceptance. They do not alter the A-approved P26/P28/P30/P33 bytes, reopen the naming chain or imply the whole chapter has been reviewed by A. No full-book scan or repeated full-unit check was performed for them.
+
+### Name and disclosure limits
+
+Gongsun stays an undivided compound surname; Tong is not translated as a color epithet. The earlier source 王彤 and the current 公孙彤 are not silently corrected into each other or certified as aliases. Their narrative connection also does not justify adding “another woman.” Short Tong addresses follow their own source positions without deciding the unresolved surname relation. Lü retains the diacritic and is not converted to Lu or Lv; Song is not a Pine nickname.
+
+Master Mu conveys the local honorific without inventing a Mu Da personal name, a Grandmaster cultivation rank, a school-head office or a wood-element technique. Great Master Mu remains an intelligible unselected alternative rather than a banned expression. Big Ape / Second Ape preserve the source's asymmetric 大/二 labels, not First/Second or Big/Little. They are individual companion names, not species, a birth order, sibling relationship or sex evidence.
+
+### Other retained full-chapter decisions
+
+The restriction banner remains distinct from a soul flag, with the quarter-hour control limit and weaker state if left unattended. Wang Lin would abandon rescue if the relevant cultivator were middle-stage, but accepts the risk against early-stage strength; those conditions are not removed. The other cultivator senses him but hesitates for the pill, rather than being made wholly unaware. The teacher's forced feeding and protective humiliation, including the voiced misogynist proverb, are not converted into a narrator's rule. Wang Lin's mask, aura and claimed patronage do not prematurely disclose his identity or manufacture an actual commissioner.
+
+The three-sentence demand is retained without mechanically truncating later speeches. Li Muwan's threat to harm herself remains fictional dialogue, not diagnosis or advice; the life-preserving bottle is her claim. Wang Lin's threatened action on touching the storage pouch, Sun's perceived pressure and his conviction are distinct from an actual killing. **I threw it away** about the Azure Dragon Jade Slip remains a voiced claim, not an objective account of destruction. Its lifespan cost is real source information; his quasi-Primordial Infant threshold and condition for advancement remain distinct from an achieved breakthrough. The exact previously accepted quasi-Primordial Infant route described in appendix 01 is consumed here at P55, without claiming that old A approved this new paragraph.
+
+Three months until the ceremony here is not harmonized with the later two-month statement. Cutting congratulations, the subsequent apology and the emotional turn are kept without making Wang Lin already accept a partnership. Sun's intended exploitation of primal yin essence and sexual revenge remain the villain's thought, not narrator endorsement or a real-world physiological claim.
+
+### Author freeze
+
+I personally confirm and freeze the exact SU203 JSON and this cumulative notes version 06 after the checks above. Root may install identical bytes without another cmp request. Previous locked files remain untouched. This is a complete M5 author draft; local A acceptance does not confer whole-chapter approval, M6 or publication. Future actual edits need an immutable successor and proportionate checking, not a restart of unchanged valid work.
+
+---
+
+## Cumulative appendix 07 — final eight-gap delivery and bounded voice/gaze repair
+
+This final cumulative successor preserves every byte of version 06, including versions 01–05. Earlier release hashes above remain historical facts about those exact frozen versions; the final candidate table below supersedes them for current installation. All old unit JSONs and local P/C/A remain unchanged. Actual author throughout is `/root/draft_su270_277_scenes`.
+
+The assigned eight gaps — SU196, SU197, SU198, SU199, SU200, SU202, SU203, SU204 — now have complete final draft candidates covering **655 paragraphs**. SU201 remains the read-only inherited 52-paragraph chapter, not one of my new deliveries. This completes my assigned gap scope, not a claim that V04 or the whole book is DRAFT complete or independently approved. No new range is self-assigned.
+
+### SU198: complete final local A and first full-unit release
+
+- Heading: 第213章 故人 → **An Old Acquaintance**.
+- 150 source paragraphs / 150 nonempty English segments in stable source order.
+- Unit critical SHA256: `14C914DAFC5DEAFE14780376166D8BC9BAF9C05CF9977D2C06A1A20E5B757CC1`.
+- Unit source-anchor SHA256: `3A40BD804E3BBC0C69FFC1E3984AB638087BCC0FFAB36B429B53A771D6F46FA7`.
+- Full `SU-000198.json` is identified in the final table below; status **draft**.
+
+I read the complete actual final A at `data/editorial/m5/local-20261028/v04-196-204/local-issues/adjudication/wang-tong.md`, **7413 bytes**, SHA256 **662092A0F8449F63A4C776200F9EF032C102511C70E9FE9D1D0EBAC2CBA74E19**. The real distinct chain is P `/root/draft_su270_277_scenes`, C `/root/review_m5_local_names`, A `/root/adjudicate_m5_local_names`.
+
+It accepts **Wang Tong / Senior Sister Wang Tong**, the complete P4 P130/P145 and complete P3 P148 **only together with P2's full mandatory conflict note**. P4 (4791 bytes / `991F93B3009D16D41170F909319E7BBCB9C4D26B1F9995F491D72E46445BFEFC`) restores P130's smiling speech and P145's turn/look plus even delivery. P3 (5141 bytes / `961DDFEE8BB3E992C2F119838B7A3C672603651C63C404FF77E3C7217686B5A9`) restores P148's **grit their teeth and try to get in** modality without asserting actual tooth-clenching or successful entry. P2 and original P retain their exact bytes and the source conflict. Final C2 is 3219 bytes / `51F42752B33FBF026F6A4CB9A051A12F8A54409214525E2BA9E98D58A045844C`. Exact domain addresses and all predecessor locks remain those in A.
+
+I restored and verified all three complete accepted carriers against those exact effective P versions. The changed carriers and their necessary P128–131/P144–149 exchange were locally reread. P130's youth remains unnamed until P134; his avowal and praise are his speech, not a fact about exclusive love or Wang Tong's qualities. Wang Lin's dry “grand ideal” remains distinct from his actual even tone. Senior Sister is a school relation, not kinship or age certification. The source 王彤 is retained here, while 公孙彤 is retained where the later source uses it; the translation does not certify an alias, repair the surname or invent a second woman.
+
+#### SU198P148 — mandatory source-conflict note (accepted complete text; retain permanently)
+
+> SU198P148 source-label conflict: the effective Chinese explicitly ends 周林一脸感慨的说道 (“Zhou Lin said wistfully”), while P141 and P144–147 continue Wang Lin's conversation with Cheng Xian about Zhou Lin, with no intervening arrival by Zhou Lin. The English uses “he said wistfully” rather than silently inserting Cheng Xian or inventing an entrance by Zhou Lin. This is a locally documented pronoun treatment of conflicting source evidence, not a correction of the Chinese or a certified identification of the intended speaker. The explicit original label and the contextual conflict remain preserved here.
+
+This is not expendable process history. It remains linked to the unit through its notes field and to the stable paragraph above. The pronoun naturally follows the dialogue and is an editorial intervention with direction, not proof that the explicit label has been neutrally reproduced. The source ambiguity remains unresolved; the documented translation treatment is accepted. A one-line “suspected typo” or deleting this note would not satisfy the accepted joint carrier. P148 without this complete note is outside A's acceptance.
+
+I previously wrote all 150 English paragraphs, compared them to generated Chinese in three 50-paragraph blocks and completed a continuous English reread. Those are my actual completed author checks, not a claim about A's reading. The later bounded category repair below restores six ordinary presentation cues outside the three approved carriers. My original chapter findings remain: present identity is not revealed through remembered Li Muwan/Liu Mei comparisons; the source's admission counts are not harmonized; the girl's special later exception differs from the normal route; the clone's actual low cultivation and feigned fear remain distinct; pill testing on a beast and the two-month observation remain; room furnaces, courtyard cauldron and prior gift are different objects. Fine control concerns dynamic stability, not only power. The original body assists the linked restrictions/Mojian stones without making every such stone intrinsically teleporting. Spirit liquid, pills and time differential co-contribute to advancement. School addresses and changed forms of address do not create biological age or formal promotion. The final Elder Li rumor is not pre-resolved.
+
+### SU204: accepted-name consumption and first full-unit release
+
+- Heading: 第219章 两个月 → **Two Months**.
+- 67 source paragraphs / 67 nonempty English segments in stable source order.
+- Unit critical SHA256: `72AF57FF556E5B2E961AEEC75BBF7EEF248E01EE6D3B009913D0AB101A9BB718`.
+- Unit source-anchor SHA256: `9F92F5BB13923EC4AAF24147A7381CE77BAEBABD85F588D027C61BDD020D27C3`.
+- Full `SU-000204.json` is identified in the final table below; status **draft**.
+
+I consume the full actual Cheng Ling/Cloud Bells A documented in appendix 05 and the full Gongsun Tong/Lü Song/Master Mu/ape-name A documented in appendix 06 for their relevant same referents. This is not a claim that those adjudicators approved all of SU204. The local original PERSONS identity boundary already read for this batch connects 灵儿 to 程灵 at this source position; **Ling'er** is the affectionate short address here, not a different person or a replacement of her full name earlier. P16 explicitly identifies her as Cheng Ling; Lü Song's references remain in the women's speech. Gongsun Tong is not backfilled before the later full-name source position, and neither full name repairs the earlier Wang Tong source form.
+
+After consuming those actual judgments, I locally reread the necessary SU204 P14–19 and P50 name/disclosure sequence against the English. The soft/languid and trembling voices remain their local forms. Deception, the need for an inner core, tomorrow's intended handling of Lü Song and the promise of “sweetness” remain voiced statements, not an invented completed later act. Nothing spoken in this scene is inserted into Cheng Xian's earlier knowledge. The name continuity neither adds numerical ages nor a new explicit sexual act.
+
+The full 67-paragraph Chinese comparison and continuous English reread were previously completed by me. They remain valid; I have not repeated the whole chapter. Retained decisions include the less-than-quarter-hour timing, restrictions laid before entry, almost all cranes reacting, rainbow bridge and immortal-maiden comparisons without declaring actual immortal identity, and the East Court's western portion not becoming the West Court. P11's entry into the room and P18's going no farther preserve the screen boundary rather than inventing a second contradictory entrance. The source's intimacy is translated without added graphic detail; Xu Liguo's unreported offscreen actions are not supplied. Two souls and stored bodies remain separate events; the ape's death is his message.
+
+The banner's time limit, sequential pursuers, ordinary flower-basket treasure, split/rejoining restrictions and destabilized rather than wholly destroyed supporting array remain. The third pursuer's own mid-stage status is not reclassified as a clone. Wang Lin's bounded consciousness attack cannot kill Primordial Infant-or-above cultivators by that method, not proof of universal invulnerability. The linked Mojian restriction returns his original body to the cave; no new separation mechanism is invented. Public rumor does not automatically know the original/clone identity. Investigation is not an infallible truth machine, and the unknown reason for ending the inquiry stays unknown. The invitations' two-month interval after half a month is not repaired against the earlier three months. Sun's father enters only at P55. The returned Azure Dragon Jade Slip is not a new item, recognition does not prove a new device power, and the promise to kill Sun remains conditional on enough strength to protect both throughout Chu.
+
+### Requested bounded voice/gaze author correction — closed scope
+
+Root requested one evidence-defined review of this class within the eight assigned gaps after the genuine local omissions in SU198/199/203. I completed that finite category set, including one bounded supplement for gaze/cry verbs missed by the initial navigation. It is now closed. This was neither a fresh all-655 full reading nor a whole-book scan, and it did not start M6 or a new per-paragraph acceptance chain.
+
+The separate author-confirmed record is intended at **`data/editorial/m5/local-20261028/v04-196-204/voice-gaze-repair.md`**. It gives every inspected candidate position, the exact **27** ordinary changed carriers, each stable paragraph critical hash, source cue, exact before/after English fragment and reason, plus examples where existing natural English was sufficient and intentionally unchanged. Its delivered bytes/hash are recorded in the handoff. It is a closed difference set, not a new standing gate or permission for any further unlisted edit.
+
+The exact ordinary corrections by chapter are:
+
+- SU196: P57/P68/P80.
+- SU197: P6.
+- SU198: P2/P22/P29/P95/P113/P129.
+- SU199: P52/P85.
+- SU200: P32/P34/P35/P40/P41/P64/P82.
+- SU202: P12/P15/P28.
+- SU203: P19/P40/P66. The earlier P25/P29/P32 corrections were already in the frozen version documented in appendix 06 and are not counted again.
+- SU204: P44/P63.
+
+The six existing frozen unit candidates receive immutable **r2** successors; SU198/SU204 are first complete frozen JSONs. After construction I reread all 27 complete changed carriers against generated Chinese, plus the three accepted SU198 carriers and the necessary SU204 name/disclosure carriers. Sentence punctuation and voice/gaze attachments were checked in the final English, not only as isolated lookup strings. The previous full-unit continuous reads remain my actual completed work; I do not claim another full read now.
+
+All already accepted local carriers stay exact: SU196 P4/P5; SU197 P27–33; SU199 P72/P73; SU200 P12/P17/P22; SU203 P26/P28/P30/P33. SU198 is assembled with the exact newly accepted P4/P3 carriers and the complete mandatory note above. SU202's accepted-root threshold P5 stays unchanged. Metadata, titles, source hashes, stable segment/source IDs, order and paragraph counts remain unchanged by the category repair. No immutable Chinese or existing SU201 file is changed.
+
+A calm gaze is not indiscriminately replaced by a claim about inner peace; voice gentleness, low volume and slow pace remain distinguishable. Where the existing English already conveyed the cue through a natural verb, action and spoken sentence, I did not add redundant adverbs or anatomically literal eyes phrases. Conversely, a pause before speech did not excuse omitting the pace of the speech itself, and an expression on the face did not automatically replace explicit voice information. This is the author's responsibility for faithful continuous prose. Future drafting should preserve these cues while composing each scene, not rely on a routine end-of-batch sweep to repair losses.
+
+### Final freeze and stopping boundary
+
+I personally confirm and freeze the exact eight final unit candidates listed below, the exact bounded repair record, and this final cumulative notes version 07. All 655 paragraphs have their earlier complete source comparison and continuous English author reading, with the actual later changes and their necessary context rechecked as stated. All genuine local naming/source-label issues now have actual distinct accepted chains; their precise limits and the unresolved Chinese speaker conflict remain preserved.
+
+Root alone may technically verify the declared difference set and atomically install the exact candidate bytes, final common notes and repair record. No repeated author cmp is necessary for unchanged bytes. Earlier frozen versions remain available; no history is rewritten to pretend they were originally complete. This completes my assigned eight-gap production and bounded repair. I stop here rather than self-expanding. Nothing in this note declares a complete volume, PROJECT acceptance, whole-chapter independent approval, M6 or publication.
+
+## Final exact unit manifest
+
+| Source unit | Delivered candidate basename | Bytes | SHA256 |
+|---|---|---:|---|
+| SU-000196 | SU-000196-r2.json | 32878 | 739EAE15C6D33E14AE7D4014281962FADE5B35089E15397A9FEDEFFF49196C86 |
+| SU-000197 | SU-000197-r2.json | 16048 | A9700A2DCC32AEF75FE61E092432CE5F87D8D9E6BACF4B1F42CFE05713754781 |
+| SU-000198 | SU-000198.json | 49117 | AE71A3F6AB26D1CB6E8513C123A1E501FD5FB3BCC6C51A56CE278E2C4441374B |
+| SU-000199 | SU-000199-r2.json | 29461 | 3D4DDE36D4FD4D3D06A7206FEB2580D67CC1EAA0007DC47F1BDEA712E9BF4D2C |
+| SU-000200 | SU-000200-r2.json | 33144 | 14BA11240F2CD8253BA892333D78EF78C70B59731239C0DF2070EC5CA22837DC |
+| SU-000202 | SU-000202-r2.json | 11039 | 21663400BF3DDEC6F779D6BEB93F1A5464106361C62680A7D44006B28E4F9AB0 |
+| SU-000203 | SU-000203-r2.json | 22641 | 3A4F2DBCF9B8E4E0173E8543D0EB6F203C34713577F2789B148DD4D3A2FCEB8A |
+| SU-000204 | SU-000204.json | 21909 | F295F08F76CCA3887BFD99473B5C1750F58A72D891D709DCD50BE1E6C2914A0A |
+
+Bounded repair record candidate `voice-gaze-repair-01.md`: 18077 bytes; SHA256 36E154D892A8AD0E716A0AAD99B825171EAFBCC021038BF8B7031893032BE492. Intended formal address is the project-relative voice-gaze-repair.md path stated above.
