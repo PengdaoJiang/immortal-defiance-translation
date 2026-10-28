@@ -70,3 +70,17 @@ whip-snake本次实际完整读当前ART reading item179（原P SHA `6F8B859A26F
 复读有效MEASURES共享构式时发现本人已交059两句有可避免的数量偏移；已立即报根，另存SU-000059-v2.json，原稿保持字节。原件 `data/nomenclature/batches/attempts/M3-measures-20261007-complete/producer.md`（SHA `9764B39B54F78874A0BA6BE83C811536E71B84947718A9DD48C88093B27B2EF4`）“共享英语构式”1–2完整条件规定：十几／十多为ten-odd，三五概数不能自动改闭区间。已实际完整读此共享1–8及shichen本项。
 
 仅P9 `a dozen or more wagons` → `ten-odd wagons`，P17 `Three to five men` → `Three or five men`。两完整中英段已重新对回，邻段逻辑未变；其余35段、题名、源hash、notes指针与mapping完全相同，有限JSON比较仅[9,17]。这不是源修、改名或重新全章审读；原全章自核及其它有效判断沿用，以上两数修正取代旧误形。本人确认并冻结v2准确bytes与累计v5；根可据该有限差分接入，原版保史。
+
+## SU065 — Blood Refinement：36段完整draft
+
+源SHA `D90E6F17FE7280BB91E52AF81AB13AAF42B519527040C33391BBC7C0014476EE`，declared chapter80。本章36段与064末5／066首4中文为本人实际新读；旧064／066不重译。全段中英对回、完整英语连续顺读及局部手势句自修回读完成；36/36顺序单映射、当前源hash／段文、schema、现成只读validator均过，0 errors／0 warnings。
+
+P15／16原字接入上节已实际完整读并由真A9894…接受的丹宝第4／5载荷，不截掉必要伴段。probably与must have留司徒南不同强度的推断；Late Elixir Formation Stage的人在结婴过程冒险制作，并非已证成功元婴者，也不由“超上品”新造全书器阶。Bai Zhan受制作人助炼，不是制作人。其肉身若在／现无办法／But拖腔完整，P15长引语跨段至P16闭合按原接受字节保留。该剑属Core-Forged Treasure，不连带其鞘；前章P22制作人首解已在正确原位交付。
+
+blood refinement沿本人前批实际读TECHNIQUES selections L13及Git current-use L12／471完整有效P/A和当前eight-source A item11；血炼之术／法不强造另一大写专名，title依英语题名大小写，blood-refined只承具体被炼物，不把动作误成净化血液。Teng Family City／Zhang Hu／Bai Zhan及普通cultivation用语沿本批已实读未变判断；jiao dragon沿本人243批完整消费的既准构件，本处明确两道金光“如”龙，不写两只活兽出现。
+
+天逆空间为本处首次明确场所称名，本人实际读Git242 PLACES handoff L268的完整 `full_inherited_P_line`／`condition_successors`（载体SHA EB302…同前），即原W L46（SHA B251…同前）；当前PLACES A `M3-N2N4-20261011-PLACES.cultural-20261022-adjudication/adjudication.json` SHA `08F7F6E7EA0B4FA00451AD6FDBAD33327E58A9F2DCD24119BE523A776787E8BA` item267确accepted继承。采用the Heaven-Defying Space及in构式、与real world对照，不倒灌早期梦境空间，不认证宗教天堂／反神组织。早原P对器物词根的待协调提示保史，当前两个独立已准称面不由本人全局归一；本句没给珠owner新签，也没有已知相反当地覆盖。曾整行显示截断后，明确窄读上述完整字段，未将截断全链算全文。
+
+shichen实际消费MEASURES共享1–8及本项六测：数个为several shichen，不换现代钟点；数十口several dozen、三葫芦、三次瞬移、十年现实而非空间、第三日清晨及再三日后的月初集会各保。P11“灵器液体”依P5／P13和连续饮用的同物语义处理spiritual-qi liquid，不造液态器物或宣中文已校；不回改原字。
+
+张虎守门的行为与王林谢意保动作，不添宣誓；司徒南爱吊胃口、索女人／旁观的粗鄙要求、不置可否与后来才告血腥代价均不洗白，也不写已兑现或王林答应。快成的诱惑、受损连带数倍风险、数时辰实际操作、血雾／符号／白气与成功后血味依次展开。持有者灵力决定瞬移距离是张虎解释，不能改无敌瞬杀；剑鞘未明品级和王林由“一体”到发现差异、末段模糊剑象都留当处知识范围，后续066图景不抢先填。本章无剩余实质命名／缺损hold；本人确认本章及累计v6准确bytes冻结。本批已完整交5章180段，060的35段另待残句薄案闭合，不冒六章全部完成。
