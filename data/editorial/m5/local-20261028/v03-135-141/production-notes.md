@@ -27,3 +27,25 @@ Phantom Infant Realm实读0079当前P/A第82项、remaining原A第23行，及Git
 P35/P37/P47 Iron Pillar：新读既有wanglin原selected-appellation-map第2行确含140三锚、choices第8行及representation亲子自称规则；母亲乡土婚事、父亲插话、儿子第三人称小名与血泪连续读，不改英雄战号。P42珠与P43空间仍分别Heaven-Defiance Bead／the Heaven-Defying Space；P46源梦境空间用the dream space，新读PLACES原P第46行、use-review第63/115行保表面轮换，不并另一空间或倒灌命名。司徒短称不补Nan；婴变沿0079第9项及remaining原A第23行，未来脱困承诺不提前写成复活／夺舍既成。
 
 两炷香半数已耗、退距／护甲一滞／两指夹剑保因果；归降只到随后暗杀才揭穿，不提前旁白判假。掌教先众人迎王林、后王林指上官墨任职，身份时间不合并。前3656B notes前缀逐字不变。
+
+## SU141 — 已完成46段及题名
+
+本人逐段中文对回与连续英文顺读完成，局部顺句后复核变化；46段／题名 *I'll Fight Him!* 准字节冻结为draft，schema／锚核过。此时本批138—141四章187段已完成，不预称135/136已闭。
+
+新实读current0080 P/A第126项Zhou Jin，保火焚国战神殿旧赠玉符者，不并后期同名；TECHNIQUES第11项／原dispositions第13行blood refinement，不换旧Blood-Refining Method。CULTURE第20项及原P-CU-item-index第22行the laws of the realms保持越界压力语境，不缩为世俗法规；SPECIES原decisions-inherited第59行及current A第43项devouring soul保“魂为施事、吞噬对象不限魂”，王林前身份压力与能力残留不写现在失去人格。
+
+未名画轴不倒填后期Rune-Beast Register；等级以王林推断／检查时序写，裂袋后物存、格子门锁比喻与未来可能取回不写已找回剑鞘。灵力驳杂／五行失衡及配合服法是李慕婉所闻，尚无实际炼法，不立新技术头。P9极境终点元婴后期保当处旁白与王林尚未知，不拿后续剧情覆写。
+
+两处可译源面张力明记而不改源：P38“自己都被发现就……”句法不整，按前后魔头装作才发现结丹的未完自辩译 *I've only just found out…*，不新增恢复记忆内容或在源改被／没；P42“缩小了一般”保金丹变小的最低可译义 *looked smaller*，不擅写缩半或校成一半。惩罚后半炷香会碎丹仍反事实，下一章才数吐魂，本章不提前数字。前4963B notes前缀原字节不变。
+
+## SU135／SU136 — 最后两章91段完成；六缺口278段齐
+
+本作者此前已完成两章全源逐段对回及连续英文顺读。现完整消费正式 `local-issues-01/adjudication/adjudication.md`（12697B，SHA B034875E183349C087285DA5AC2ED000172C442EE588E5DEC578383140E56C49），并将Chen Hai原两载体和Five Strongmen Peak P2四载体原字节接回正文；五处山名称面及135P14–19/P28–33、136P9–12必要邻接新核，未重复未变整章／整链阅读。实际P为本人，C为`/root/review_v03_two_names`，A为`/root/adjudicate_new_name_packages`；我读的是完整A及自己P/P2，不冒称另全文新读最终C。
+
+文化后继采用Five Strongmen Peak，原Wuding主选与“需剧情同指才可文化适配”的旧前提均已撤，不混为双主选。本人曾独立读教育部五丁词条，实际比较与证据/日期保在正式producer/revision-v2.md；A独立接受全部六载体、无剩余必修。保一峰／旧门派所在／后来的斗邪分部，千年不是分部建立年代，不插五位力士建峰故事、现实地理同一或直接借典认证。
+
+135题名 *Kill*、45段；136题名 *The Myriad-Demon Hundred-Day Death Warrant*、46段。修丹供体是祭献者，不误作每次被通缉目标；令牌碎后血字悬头、百日生存条件与角色所知层次保留。135P32源乾坤仍Qiankun，其余钱坤Qian Kun，沿上一批真A的异形处理、不修中文；135P7三追者已死二人保持昆桑所思，132死亡／134受伤回叙的同一性张力未解决，未补复活或替身。
+
+136P32先Black-Clad Demon Lord、P34才Shangguan Mo、P37同位、P40死咒误认；玉佩裂后本人仍活，不继承旧概要“一指击杀”的错误。P42师母普通关系称语译Master's wife／Mistress，保上官为求活套近乎的自说，不认证李慕婉已婚或王林已收徒；妻称与亲昵声源不被旁白改事实。源中后续随用Master保人物说法。
+
+六章均完成本人全段对回、连续英文顺读及必要变化局部检查；各45/46/45/47/49/46段合278，题名全齐。仅schema、ID、段锚顺序、源单元hash与完整载体相等由代码核合；没有让代码生成文学判断。共享notes此前6580B完整前缀不变，所有已冻候选和P/C/A原件不覆盖。整章仍draft，不因六载体局部A升为approved。至此本批作者交付完成，137旧稿未动，不自行扩范围。
