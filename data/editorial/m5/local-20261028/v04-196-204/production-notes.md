@@ -64,3 +64,85 @@ After this positive route arrived, I changed only the working P5 designation/app
 ### Freeze
 
 I personally confirm and freeze the delivered SU202 JSON bytes and this exact cumulative notes version 01 after the checks above. Root may install identical bytes without asking me to compare them again. A substantive revision would get a newly named immutable successor; this notes file is not overwritten. Later versions must preserve its entire prefix and append actual new dispositions. No claim of M6, public release or full-chapter independent approval is made.
+
+---
+
+## Cumulative appendix 02 — SU196 released after its actual local A
+
+This appendix preserves every byte of cumulative version 01 above. Version 01's “only SU202” is its historical release state, now superseded for SU196 by this appendix. SU202 has been formally installed by root without changes; its frozen candidate is not rewritten. The other six unclosed chapters remain pending their own local chains. Actual author remains `/root/draft_su270_277_scenes`.
+
+### Complete-unit release
+
+- Source unit: **SU-000196**, 99 source paragraphs / 99 nonempty English segments, in source order with one explicit stable source ID per segment.
+- Heading: 第211章 云天宗 → **Cloudheaven School**.
+- Unit critical SHA256: `39FEE84A2493F12A78541DE2ECAD35CFE343F32F9E1A809E02D02E04A5FE3E39`.
+- Unit source-anchor SHA256: `30659AC4B0BB8F0B86030BBCEE5FF57D367814CF7905269A511E25F4CBA073A4`.
+- Delivered `SU-000196.json`: **32847 bytes**, SHA256 **A6942721D8752385EF468BDEE336C40EBBA4F6207DBDA3CF1B44F7898CD1B00D**; status **draft**, not approved.
+- Intended formal unit: `translation/en/units/SU-000196.json`. Its notes field names the common formal production-notes destination, not a temporary workspace.
+
+I had already personally written all 99 paragraphs, compared every paragraph with the generated Chinese, and read the entire English chapter continuously. I inherit those actual completed author checks; I did not repeat them or claim another identity's reading. This release closes the only outstanding SU196 naming issue with its real independent A. Local edits after the original full reads were themselves checked against their complete source carriers: numbered Qi Condensation uses level at P31/P60, and P53 uses the actually accepted fluid expression spirit liquid. Neither changes a cultivation number, invents a new liquid or reopens SU201's inherited wording.
+
+### Heaven-Loss Pill: complete A consumed and exact carriers restored
+
+I read the **entire** formal independent adjudication:
+
+`data/editorial/m5/local-20261028/v04-196-204/local-issues/adjudication/tiansun-pill.md`, **7397 bytes**, SHA256 **55D7AFA1718A9721C0497A21C989BE7F9C5F8E09D08D5CBC64BEF0A6CF748804**.
+
+The actual distinct chain is P `/root/draft_su270_277_scenes`, C `/root/review_su306_local_names`, A `/root/adjudicate_m5_local_names`. The locked original P, C1, P2 and C2 remain unchanged at the local domain paths named by A. Their hashes are respectively `729D4BB0C5AAC3B1B1CB3ED387B9E36CF43738FD3A0B3E428F52288272DEBBE6`, `7F627803AD252B0F94F90210DAC9456F8B2C40CE179EB8A60AF4F38CF2B9EF91`, `C3F262F61754F2206DBEA4B6DF85A8FCF3AF2EBD034D7A5AE941C1C98306F483` and `9EAF4F6B144B2BE0217531283DCD832BD421834736B73B7B1019841E34E6F3F1`. This is actual A consumption, not a claim that I authored or freshly reread all of A's supporting domain records.
+
+A accepts **Heaven-Loss Pill**, original P1's complete P4 and P2's complete P5, with no remaining mandatory correction. I retain P4 exactly and restore the complete accepted P5: the sole difference from my earlier working P5 is **Giant Demon clan → Giant Demon Clan**. This is the established named group, not a rule that all ordinary clans must be capitalized. Both complete English carriers in the exported JSON were checked against their locked accepted P carriers.
+
+For this closure I reread actual generated P1–7 and their English continuity, including the changed P5 and P4/P6 adjacency. The opening treasure rumors remain rumors; the later pill is not declared to be that treasure or to come from the abandoned cave. The pill's lower tier of the fifth grade is a quality designation, not a fifth cultivation stage. The Primordial Infant threshold includes that stage and above. Restoring a disintegrated physical body without possessing another body is not creation of a person whose soul has been extinguished. “Capable of” states the source's attributed capacity; it does not invent a witnessed treatment, patient or successful experiment. Heaven-Loss preserves an unexplained name image, not proof of an agent, mechanism, price, doctrine or perfectly identical ambiguity in both languages. Alternative renderings are unselected, not globally banned.
+
+P5 keeps collective political usage, all surrounding third-rank states taking notice, the secret agreement, the array laid before departure and its comparative defensive strength. The full price is unknown; the array is not asserted to be the sole consideration. Difficulty of forcing entry is not an actual battle or absolute invulnerability. These limits follow the complete accepted carrier, not just the name string.
+
+### Retained chapter-level decisions
+
+The previous full check preserved the calendar year 134,500, three-day radiance, thirty-year admission cycle, ten-day ceremony and the source's object/admission counts without arithmetic repair. Three Chinese characters in a candidate's name are not turned into three English words. Sibling ages remain 20 and 27 or 28. Wang Lin's name, clone status and physical condition enter only when the source supplies them; no later alchemical or personal identity is advanced.
+
+Original body versus clone capacities and lifespan, the cave's glow, the earlier conditional plan to seize an alchemist and the fact that no completed kidnapping is shown remain distinct. The six-shichen deadline and three already elapsed, seized candidates' treasures and their conditional return are preserved. The first girl's choice does not prove prior knowledge of the jade slip's hidden form; the man's announcement follows inspection. Ordinary gold-patterned woodcarving describes markings, not solid gold, a manufacturing mechanism or a newly named artifact. The Gongsun clan heirloom does not prove any later character's familial identity. Simple restrictions available to this cultivation level are not promoted to a powerful complete ancient circle. P23 preserves the source's counterfactual living parents and speaking of their repose after death, without inventing resurrection.
+
+### Author freeze
+
+I personally confirm and freeze the exact SU196 JSON and this new cumulative notes version 02 after the checks stated above. Root may install identical bytes without a further comparison request. Frozen version 01 and all local P/C/A remain untouched. No whole-chapter independent approval, M6 work or publication is claimed; any later actual textual change needs its own immutable successor and proportionate local checking.
+
+---
+
+## Cumulative appendix 03 — SU197 released after its actual local A
+
+The whole byte prefix of version 02 is preserved, including version 01. Root has now installed SU196 and SU202 without changes. This appendix releases SU197; SU198/199/200/203/204 remain pending only their actual separate local issues. No earlier frozen P, notes or unit is overwritten.
+
+### Complete-unit release
+
+- **SU-000197**, 47 source paragraphs / 47 nonempty English segments in stable source order.
+- Heading: 第212章 奢侈 → **Extravagance**.
+- Unit critical SHA256: `8E2442A96BFA7225E3EAFE69898598C7FB03BD17E584BF892589AF7F295EA39D`.
+- Unit source-anchor SHA256: `2572C294A8C120D3B9393BE9AA0FA1BF5464A74D1D739103AEC81D776BD38CE7`.
+- Delivered `SU-000197.json`: **16041 bytes**, SHA256 **37B5746A6CDC0189F4714440C9A7A96A88B3B5FBFB227EFD03FC29E5D199A7E3**.
+- Intended formal unit: `translation/en/units/SU-000197.json`; status **draft**, not approved; common formal notes path unchanged.
+
+I previously personally completed all 47 source-to-English comparisons and a continuous English reread of the full chapter. Those actual unchanged checks are retained. This closure does not repeat the full chapter or falsely substitute A's local reading for mine.
+
+### Complete A and effective carriers consumed
+
+I read the entire formal independent A at `data/editorial/m5/local-20261028/v04-196-204/local-issues/adjudication/dragon-child-cauldron.md`, **9027 bytes**, SHA256 **47CB73E656853CF070852E9174B26C3A3727B2F453320578DB2BF40BE53AEDE5**. Its true identities are P `/root/draft_su270_277_scenes`, C `/root/review_su306_local_names`, A `/root/adjudicate_m5_local_names`.
+
+A accepts **a child cauldron / the Dragon-Child Cauldron** and all seven complete P27–33 carriers, P31 as P2 and the other six as original P1, with P3's rationale correction effective and no remaining mandatory repair. The original locked P1/P2/P3 and sole final C are retained at the local domain paths in A; their respective hashes are `0BBF8CA809E8CC08ED27E240CED4974BE7DDEB15139AC68D77041D2C4922592A`, `C1BA28FBF506DAD74B4C1BE0D83EF45D75CADBC71BCC67069FD0D548473C1FA7`, `2E280DC4A06EE0D96630C15AEE57D0EDBCC44A04AE94EB7E85A90088208B452C` and `A8C50E5A673BC5606C7B22A741E48CCA94DB1F94978451D8B654EE44FAFAD08B`. The two preliminary reviewer requests were not two separately frozen reviews; this notes appendix does not invent them.
+
+I restored the complete P2 P31, whose only textual change is **The man's eyes grew grave. → The middle-aged man's eyes grew grave.** All seven exported carriers were checked against their exact effective locked P text. I reread generated P26–34 and the continuous corresponding English, including the altered recognition between Wang Lin's perception and the cauldron's retreat. The speaker remains the still-unnamed middle-aged man, not Wang Lin; no later Zhou Lin identification is moved forward.
+
+P3 changes reasoning only. P29 has always said that the force spread **from the mist**, and its carrier remains unchanged. The cauldron's contemporaneous emergence does not establish that it causes the force; withdrawing that unsupported claim does not establish that it cannot be the cause. The uncertainty is preserved, not replaced by a contrary mechanism.
+
+The name's repeated child gives the recognition its two-step connection; it does not mean a small cauldron, a minor-age creature, male dragon progeny, a numbered mythological son or a proved master-device relationship. The capitalized full designation identifies this referent without certifying universal uniqueness. Unselected phonetic or semantic routes remain legitimate alternatives, not global prohibitions.
+
+### Scene and chapter limits retained
+
+P27 exposes only a corner of the mountain-sized cauldron. P28's dragon and chains are carved imagery; **it seemed** preserves the roar/burst-out simile rather than reporting a living dragon's escape. P29's protection covers the man and Wang Lin, not an invented explanation for the frail youth's ability to remain. P30 uses the accepted running expression **his eyes of spiritual consciousness**, without transferring the original body's cultivation to the clone or inventing an eye implant. A glow deepening as the vessel emerges does not prove why it retreats.
+
+P32's retreat and token appearance remain adjacent concurrent developments; the boy receives a token, not the cauldron. P33 describes the man's recurrent observation at admission cycles, not a single emergence lasting thirty years or proof that success is impossible. Only six historical successful cauldron recipients are stated; this near-success does not create a seventh. Later courtyard cauldrons, seven displayed cauldrons and room furnaces are not automatically this same object.
+
+The full chapter's other retained distinctions remain my author responsibility: Wang Lin's two restrictions slow the jade and divert the pill without being noticed; the fire pill goes to another boy, and his water-pill choice seeks the prospective teacher's favor. Admission by pill, testing by slip, inner admission and third-grade training by token, and the school-head discipleship promise conditioned on a cauldron remain different routes. Source count anomalies are not silently repaired. The speeding ascent and passengers, jade buildings, at least eighty-percent qualification and one-day versus three-day cultivation estimate remain as given. Zhou Lin's name enters only at P43. The crane-riding young girl's age and ordinary descriptive presentation are not advanced or embellished.
+
+### Author freeze
+
+I, `/root/draft_su270_277_scenes`, personally confirm and freeze the exact SU197 JSON and cumulative notes version 03 after the checks above. Root may install these exact bytes without another cmp request. This local A accepts only its seven carriers and their naming/meaning issue, not the whole chapter, other chapters, M6 or publication. A later actual textual change requires an immutable successor and proportionate rechecking; unchanged checking is not reset.
