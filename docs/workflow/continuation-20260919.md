@@ -10,6 +10,8 @@
 
 用户进一步授权持续优化架构及施工／审查制度，必要时更新实际受影响的历史里程碑部分，以全书信、达、雅为目标，不把既有流程视为不可挑战；改进须有实际质量或交付依据，不虚报审读、接受及完成，不自动重开全部历史。
 
+2026-10-28 08:41 UTC：原 dot 主任务 `/root` 恢复持续施工。此前把定时只读汇报的结束误作施工主任务的结束，导致协调停顿；定时汇报仅为旁路快照，不撤销用户持续完成 M5 的授权，不作为暂停节点。当前实际227份完整draft／12082段，SU071／072四处局部A已接回正文；129／191已冻候选尚未安装，V03／V04真实局部审裁继续。先保护现存新增成果，实际备份以外部回验记录为准，不以本句冒称已完成。
+
 ### 当前待办
 
 1. **next-locals 英语落地与必要 M4 后继优先。** [两包完整当前P](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/handoff/handoff.md)及[八新C](../../data/nomenclature/batches/attempts/M3-N2N4-M5-NEXT-LOCALS-20261025/counter-review/counter-review.md)、[0080 C](../../data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.next-locals-20261025/counter-review/counter-review.md)已冻、无已发现必修；0080 C的JSON逐项接口已核接收。两包不同真实A已完成并冻接收：八新 `/root/adjudicate_next_locals_eight`（42输入／4输出）、0080 `/root/adjudicate_next_locals_0080`（47输入／5输出），分别见本范围 `adjudication/dot-20261028/`；均accepted、无必修。15 bindings／registry已按标准原子事务正式安装：20包／3379采用、0错误、2459警告，7份正式文件更新（6表＋registry），见[实际安装返回摘要](../../data/editorial/history/m5-local-successors-20261025/dot-next-locals-m3-install-20261028.json)。原P7741／7744与C/A0001—0004已登记；PROJECT新三真实角色已冻、0005—0007收据已登记，snapshot 7DE1C622…/A0007与M3 gate实际完成；必要M4后继已完成。首轮记录器set序列化失败发生在登记后，只读preflight恢复后capture成功，未重登收据，见本域dot-next-locals-project-capture-recovery-20261028.json。

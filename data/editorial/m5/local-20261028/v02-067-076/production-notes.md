@@ -79,3 +79,53 @@ Teng Huayuan实际读上述Git0080 handoff L6完整原P及当前A item5；保藤
 三次各一份三分之一的用量、二次开窍失控、第三次成寒丹、提前试第四层而百余次失败、日亮失补充均保。原法要求巩固前三层与眼前被迫越级并存，不替主角纠正成按部就班。千丈内外与三千丈人物距离分清，不换算；扩张两组数列每项保。P44源“几乎多了一倍有余”写nearly doubled, if not more，保近倍增及有余的松动量感，不改成精确2倍；P43几乎彻底／完全也并存。风险降低只是王林的信念，非旁白保证安全。
 
 末景藤化元想不惊扰强者只属其自我判断；毁天灭地气息不写真的天地已毁。棺中未知说者与“我的主人”、再临百年期限／弃肉逃走的前次陈说保原悬念，不提前补076具体主体或断主人已死。此章无剩余实质消费hold。本人冻结unit及累计v5，v4完整前缀保留；本批至此五章269段完整交付，071／072及076尚未交齐。
+
+
+## SU076 — Extreme Yin Power：96段完整draft
+
+源SHA `D9A6BA013087395A9947CC505C7F60C32D02D85F3747C10ED0F220EEC18E358C`，declared chapter91。完整中文及075连续前景本人已读；96段中英逐段对回、完整英语连续读及两处自修回读完成。96/96顺序单映射、源hash与全部生成段文、schema、现成只读validator通过，0 errors／0 warnings。P58／60／62／65—70／72十段与上节三窍真A所锁完整英语载体逐字相等，逐段源hash同一；四品质九处完整当地用途及条件已实读，保原品级数列、时序、约数和两条分类轴。全章仍draft，不把这些局部真A冒成整章审定。
+
+本章新增实际消费（路径除另注均在 `data/nomenclature/batches/attempts/`）：
+- Extreme Realm／Dao Realm／Origin Realm：`M3-N2N4-0079-20261011-remaining/P-n-item-choices.jsonl` L19／21／82三个完整record（215454B，SHA `71385459C112CF883708F83C6C5E6683AED6961B753DCEB72BE1A851C96A4563`）；同域 `P-BA-producer.md` 全文（8303B，SHA `8A3D6BABFAB6831333A0092F07326457FF71D33850DB35BB2C10A659843AD1E3`）、`P-BA-rendering-decisions.tsv` L20／22／83（SHA `EE8EE21EC5AC83164516DAF031DAC1D09B460D6EF60E9310F3C2835A3DE8AA25`），原A `adjudication.md` 相关L25／39／63（SHA `66A59021EB6C4E111836AAA862177DC67C7C3CA134B1F9F61E593E7A1E698CBC`）。当前0079 P（SHA `A8FB247C0A65C171992640A70AF2271A1B2372702AF3D19B1AFFDF54E43A088B`）items18／20／81相关选择与继承字段、当前A（SHA `485A43C101921E58CCE3E09941E9F477160824601B32E34DE677650C840C7203`）对应完整accepted项已核，未把旧unread候选标记当新hold。
+- 明确Git `242df26b1efe6139c420bf3d34b7f1e602ccaccb`，`M3-N2N4-20261011-0079.cultural-20261022/current-assets/M3-N2N4-20261011-0079.final-20261013/actual-use-current.jsonl`（49914248B，SHA `D51004F4B8832BCF4FF3220088315B5DA91CCD1AB6B747C5B1F23ABD18B2D988`）已按原锁读：完整实际/current_projection/payload选区为L788—789、793—794、798—799、801—804、807—810的076三境锚，及L10136／10138／10199三个完整current_literary_record与所处P/A投影。只计此选区实际阅读，不把一次宽字符串匹配造成的截断输出算全载体已读。三境是灵力属性的不同去向，不是人人按序升级的境阶；Extreme保攻击优势和化神障碍，Dao助入化神仍legend，Origin生死对举不变入门境，也不并神之始／后期极劫之雷。P79缩称保Extreme／Dao／Origin，不另造三个owner。
+- Heaven-Defiance Bead：`m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md` L187完整原P及相关whole／part限制（SHA `E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7`），当前ARTIFACTS eight-source P item10（SHA `6F8B859A26F2A3ED8CE789524CB3F9ECE471187A8F3B55925F393FC22B42F7DD`）完整有效选择／继承项、A item10（SHA `32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6`）已读accepted继承。此处天逆珠子确是珠；采用该头，不因065已准Heaven-Defying Space反向改器物名，不提前添加整盘来历。法宝比拟还实读同resumed-natural-producers原P L443（SHA `5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6`），P86力量即宝保修辞，非新器物。
+- 尸魅／尸魔沿本批已实读SPECIES L80及当前A：corpse spirit的肉身新生灵智、干尸般男子、逃离的主人元婴三者不混同；后者的条件许诺只may consider helping，吞元婴求自由是该说者意图，不作已发生事实。阴寒气／力及题名沿上节本人已读CULTURE／ABILITIES完整用途，题名准Extreme Yin Power而正文不提前替主角命名其尚不知之力。
+
+开场藤化元被中期力量逐退，兽皮救命却仍受指风伤；不写他成功攻击、全身无伤或已经寻到并抓住王林。转入遗体与旧主的秘密，再回遗城测量／谨慎观察／修炼，保各场信息隔离。P29源以距离估总面积的千分之一，照其估算保留不修为另一比例。P38原明写直径，故保diameter；三百多／三十多保odd与约量，P61／64无轴方圆只expanse／region，不推半径。P36明确尚未过上佳，P41才到沉阴；午夜前一品、午夜五品，不改成普通总序列。
+
+本次强开的是气海，不是祖窍；原灵力吞新生力，不倒转主体、不抢写第二寒丹已成。石块先看似冰雕，碎开才证内部全变，非只覆冰壳。远古讲述中的强断言与旁白传说层次各保，不用后文知识纠正本章；王林与假设苏醒的司徒南均不知当前变化，普通修士现重境阶不等于本书永远无人关注灵力。P95源“往里”据P92—94明确连续主语用his回指，不制造新人物／方位，也不声称已做中文补丁。本章无剩余实质消费hold；本人冻结unit及累计v6，v5完整前缀保留。本批六章365段已交，071／072的四点源面未决仍待其独立A接回。
+
+
+## SU071／072 — 四点联合方案闭合及两章完整交付
+
+本人完整实读本批 `local-issues/adjudication/source-residue-adjudication.md`（12953B，SHA `BA1814B36BDB66753A4D84471BD0D87282493C03D975DDE5E0F3D781E40563D7`）。实际P本人、C `/root/review_m5_local_names`、A `/root/adjudicate_m5_local_names` 三者不同；不是用060或067—069的类似处理代审。其有效P1 `producer/source-residue-proposals.jsonl`（23257B，SHA `67C2FEBF46CCAD15609F628A589DF3FB728035A1CE2D7B354E63557F538070E5`）与薄P2 `producer/source-residue-proposal-v2.json`（4142B，SHA `A24F19FB6C32266372A9324B63B8FC3085155B4759E66FE603D5FEFB5AC2B0F3`）均保史不覆写。完整C1（10423B，SHA `296902486DAA9A74A3FBFF238815EFFB7B365D4AF749CD44731812B5C3BFB906`）及C2（4012B，SHA `3BDC144D326E46D5146745EDFCBC752741D5DBB0C5B350C24886599E3FE002EE`）已实际消费，分别在同域 `counter-review/source-residue-counter-review.md`／`source-residue-counter-review-v2.md`。
+
+P15两处large按C唯一必修改回后获A接受；其它三段及四份整注不改。完整联合对象已逐字段接回：071T0005／T0017和072T0038取P1，071T0015取P2；各 `target_segment_id`、`source_paragraph_ids`、`en`、**完整notes** 均核等。四源原串未恢复，只有实际翻译消费hold关闭：
+- 发痴嗞嗞：保可辨声响及触环后血消散，不添烧灼／蒸发／发呆；环随后仍在。
+- 不大体会：Before long为有注、无计量的局部短时读法，不私改中文成不大一会；两只大手仍比拟，大坑深不可见不成客观无底。
+- 定期凝神：保凝神与梳理、身体迈向筑基；没有写频率不能排除周期义，定期未落实的信息由整注承担，不补定气或固定练功日程。
+- 无神识的：保记住后思考与间歇描画，不强定无意识／不用神识两机制。上述ABILITIES L189旧排界仅防误造能力，不代本处完整英语新裁定。
+
+四注必须随各自segment保存可取，不是安装时清除的施工评论；本文不规定未来出版注释版式，更不宣布源已校复或全章approved。
+
+### SU071 — Ruins in the Forest：56段
+
+源SHA `ADA970F00A3B75A693F77B6000D2AC7DCEAD95AA42FC61D01BBCE5319A5CCBE6`，declared chapter86。完整中文及必要070末段前景已读；本章非争议段逐源自核完成后，在真A到达时只接三完整联合对象并读变化邻接，再完成全章英语连读及首段轻微语法自修回读。56/56单映射、非空、题名、全部源文／hash、schema、现成只读validator均通过，0 errors／0 warnings。
+
+血／肉／骨／魂入环次序、最后血入与威压引来异兽、王林先跑后潜土、三年后才自认筑基保原进程，不让P17提前完成。司徒南三年前大量损精华、掩咒更弱与已沉睡两年多是不同时间量，不抹平。张虎存亡仍未知，祈祷不是确认生还。Great Art of Foundation Seizure、Drawing Art、Primordial Infant essence、Zhang Hu及基础构件沿本人前批完整实读的有效用途继承；神秘珠子保the mysterious bead，塔顶两丈异物是stone sphere，不能混同天逆珠。后者词形及披露又实际读上节ARTIFACTS原件L154／186—187；magic implement沿已读L443／493保本处objects resembling magical implements的推断。
+
+遗址金属残骸与后见巨大石柱均保，不替换成单一建材或凭现代废墟感补史前科技。治疗之光的阳光来源是王林推断，陌生温流不是他已认出的灵力；数秒疗兽伤、半shichen再现、全天不下二十只、约三十丈结构／两丈直径分别保。石珠太大、未知拆下是否失效导致克制，不替人物宣告无法收纳一切大器物。瓷器内黑物只提供末段所见，灾害餐桌猜测留072开头。
+
+### SU072 — Yellow Springs Cold Cores：57段
+
+源SHA `BAD3458200A42F6A28CB5796AB36B8822DA73A1D3A1FE21C76394F556203C8B7`，declared chapter87。完整中文已读，并新读073P1—4必要衔接，不读／重译073旧英文。P38真A接回后已完成最后完整英语连读与首段轻微时间表达回读；其它56段先前逐源自核继承。57/57单映射、非空、题名、全部源文／hash、schema、现成只读validator通过，0 errors／0 warnings。P29仍与三窍A所锁完整英语逐字相等，源段hash核同。
+
+四类型／四品质的本批完整实际载体沿上文本人实读P/A，不再次裁名。Heaven／Earth／Dark／Yellow Yin为来源类型，violet／blue／silver／red相应；ordinary／superior／deep yin／absolute yin为每类型共用的品质四tier，各十grade。三品普通及八品普通的两个最低条件不同；五次闪烁为普通五品，分成两球各一闪为上佳一品。千万人与最佳黄类地为王林猜测，非客观人口调查，也不因此授absolute yin。探查先数百丈再数百丈，受不了便退到普通五品，质量与吸收数量不混。
+
+Great Art of Core Seizure另实际读上述TECHNIQUES原 `selections.tsv` L264完整P（SHA `8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92`），当前eight-source A item262 accepted继承；本句只是举更快但需活捉结丹者的危险选择，并未施术。Teng Family City本次复读上述Git242 PLACES handoff L230完整原W L44及当前主形：保Family和City，不随规模改Town、不另创Teng City为主形。book为a detailed exposition of formations，镇旗为flags to anchor the formation，皆本处常规组句；不因没有独立整句译例而新增专名hold。Lesser Lost-Path Formation／Drawing Art沿已读完整P/A，未造新阵名或引力物理机制。
+
+九层每三层一寒丹、三丹合并只给结丹机会；P30的概述不抢改后文三次开窍过程，也不把寒丹写吞服药物。P36买书“两年前”及P48地底“两年”与071明确三年存在源面张力，原数保留，不自行选一个统一。先记住不等于懂阵法，P39才勉强理解；随后依图石块布阵、缺旗粗陋、王林估计只能困凡人，未凭多阵即保证防护。长吸短呼的短呼仅吸气时长五分之一，非五次吐气；身体冰冷、血缓／心缓保，气团初成与灵力尚不相交，不提前写吞并。吸收改善的三解释均王林所想，未强判夺灵根是唯一原因。073黄泉濒死之解释留其原章，不倒灌本章名义。
+
+## 本批冻结终点
+
+八缺067／068／069／071／072／074／075／076现均本人完成完整draft，共478段；070／073既有成果不动，未冒其阅读或批准。三窍共35本批完整载体全部原样回接，067—069四完整局部载体及068／069必保注、071／072四完整联合对象及四注均按各真实A落实。旧源异常和本说明所列时间／语义张力继续保留，没有剩余阻断性消费hold；不是全V02或整书新审。本人确认并冻结两新unit及累计v7准确字节，v6完整前缀保留，前六已交unit不变。到此按派定八缺范围停止，不扩新章、正式写入或Git。
