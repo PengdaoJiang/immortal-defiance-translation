@@ -24,3 +24,40 @@ P64 reproduces the accepted full English carrier at `data/nomenclature/batches/a
 The Six Desires cultivator's unnamed master is not prematurely named here. His appraisal of the young man as the key to the third trial remains his inference and plan, not an independently established mechanism. His even chance of passing the last hundred zhang is not a guarantee. P92 retains the source's statement about the Extreme Realm's endpoint without inventing a new universal cultivation hierarchy. P90's passing years and P93's unmelting ice are ordinary narrative images, not new named mechanisms. No unresolved new head blocks SU164.
 
 Frozen delivery is the complete JSON and this cumulative note version. Later installments may append; these signed bytes are not to be overwritten in the candidate directory.
+
+## SU165 — The Ancient Emperor's Misfortune (142 paragraphs)
+
+All 142 paragraphs and the title are complete. This author compared every paragraph with the effective Chinese, then read the complete English continuously. The local revisions clarified who stands on the rock in P47, removed a misleading quantifier from the Ancient Emperor's changing suspicion in P128, and corrected the subject of the final sentence in P142. The JSON schema and ordered one-to-one alignment were checked.
+
+The Warding Mountain / Eyes of Spiritual Consciousness uses continue the effective judgments recorded above. The Primordial-Infant Transformation Pill in P65 inherits this author's already consumed MATERIALS item 12 and original choices L21, recorded in the preceding v03-144-151 notes; here the reward and advance remain the Ancient Emperor's conditional hope. No guaranteed ingestion or promotion is added. The ring of afterimages is an ordinary description of Wang Lin's locally explained method, not an invented capitalized technique name.
+
+P48 retains five years without harmonizing it to the surrounding seven-year account; P96 retains more than one hundred jade slips. The different mistaken suspicions of Six Desires and the Ancient Emperor stay distinct. P134–135 render the two qualities 快／诡 as speed and guile, preserving the subsequent explanation rather than inventing a formal two-stage system. P138–139 retain the witnessed destruction of both the earlier cultivator's body and merged Primordial Infant; the unnamed victim is not identified with later recalled figures. The comic escalation of genuine traps and decoys remains cumulative, not summarized away.
+
+This installment adds only SU165 to the completed scope: SU164–165, 241 paragraphs, both draft. The four local proposals affecting later units remain pending independent review and do not block these two chapters. The preceding 4438 bytes of this cumulative note are unchanged.
+
+### SU165 bounded successor: inherited stage-root alignment
+
+A later concrete local C finding identified the unlicensed short stage root in SU170P21. This author then personally read current 0079 cultural P/A item 10 and the accepted full root Primordial-Infant Transformation Stage. The same known wording occurs in SU165P65: this successor changes only `an Infant Transformation cultivator` to `a cultivator at the Primordial-Infant Transformation Stage`. No other byte of SU165 is changed. Original SU165 SHA ADE4E06D83AB3FB6FEE28569EFE3BB2BD9E9F40970D4526951D0DBC58518E96B remains preserved as the frozen predecessor.
+
+The complete affected Chinese/English paragraph and its local conditional hope were rechecked; the preceding full-chapter self-check is inherited, not falsely repeated. This is correction to the existing stage head, not a new stage selection or whole-chapter approval. Source, title, alignment and notes pointer are unchanged. The preceding 6395 bytes of this cumulative note are retained exactly.
+
+## SU166 — The Restrictions Erupt (143 paragraphs)
+
+All 143 paragraphs were individually compared with their Chinese, then the whole English chapter was read continuously. Final local adjustments preserved the thought attribution in P55/P115, the low forceful call in P69, the threatened forcible soul-refinement without an added living-body claim in P74, and the school-guarding rather than globally supreme function of the flags in P120. Schema, title and all paragraph anchors were checked. Completed scope is now SU164–166, 384 paragraphs; status remains draft.
+
+Actual additional dependencies consumed: CULTURE cultural P/A item 93, Inner-Demon Oath, and original `M3-cultural-20261011-complete/P-BL-producer.md` L79–108 / `P-BL-use-decisions.md` L91–127. The oath's highest rank is local to the Sea of Demonic Cultivation; its blood/flame exchange is narrated, but no unspoken punishment or guaranteed consequence is added. Belly Desire follows the now-read current TECHNIQUES P/A item 156 and original dispositions L158: the yellow qi becomes a sword, but the word does not establish ordinary appetite or a canonical six-desire list.
+
+P54 reproduces the full accepted Heavenly Demon Recluse carrier, new-eight actual-use L67, exactly. Recognition of the earlier master's restriction stays in the Ancient Emperor's viewpoint, with no later revelation imported. The ordinary short address Brother Gu preserves 古兄 here without supplying Gu Lan or asserting a surname lineage.
+
+P23–27 retain the source's overlapping staging: the ring is put away and the exit described, then the action is narrated with the man still more than halfway along the path. No missing intermediate action is invented and no Chinese is changed. P31's four flags, P105's eight and P133's sacrifice of four remain distinct. P131 preserves a permanent fall by one level, not an unsupported fall through an entire named stage; the later actual source clarifies the middle-to-early difference. P134 identifies the particular pouch holding living creatures, not a property of all storage pouches. P131–142 preserve the source's arm/hand-bone/finger-bone wording at each point: Wang Lin recalls the earlier golden finger bone, but the comparison is not rewritten as proof of common ownership or identity.
+
+This cumulative successor preserves the preceding 7417 bytes exactly. Later-unit local proposals remain independently pending and are not prerequisites for this completed chapter.
+
+### SU165/SU166 bounded successors: incense-span alignment
+
+Actual local A feedback on SU169P53 exposed this author's missed inherited time-unit root. The relevant original MEASURES P L58–59/L99–103 and current cultural P/A item 5 have now been read. In the just-completed batch, SU165P20/P29 and SU166P52 use the same time unit: each successor changes only `incense stick's time` to `incense-span`, retaining nearly, the elapsed-time relation, and one-more respectively. These three complete local carriers were checked against their Chinese; no physical incense or fixed modern duration is added. The previous whole-chapter self-checks remain valid and are not claimed as rerun.
+
+- `SU-000165-v2.json` (4D0D7EFDE8465F04309F7F73915E5A041C7E611A0D21401FA930EECE9900F42D) → `SU-000165-v3.json` (65FAD4F805C1E7E5CFB019DB13FD16F1D3B691ACEFD8296FA89D1E848B3725B7), only P20/P29; all other raw bytes unchanged.
+- `SU-000166.json` (7FB4F328F003C880BEE1C26BFB5AC558E26F889334B80DF1A8E9CA19EEEFBFDD) → `SU-000166-v2.json` (81E8947496CD98109D3532A1AF6974D2A0CA885F47239DB7ECFDA5D78392E1D7), only P52; all other raw bytes unchanged.
+
+The preceding 9893 bytes remain unchanged. This is a limited existing-root correction, not additional draft production or new measure adjudication. No units outside SU164–167 were scanned.

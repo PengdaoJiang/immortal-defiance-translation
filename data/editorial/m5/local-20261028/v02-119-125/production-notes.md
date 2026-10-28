@@ -70,3 +70,33 @@ P43诗性图像由本人按当前完整句正常文学组句，不另造固定�
 - P1按本处飞剑中的比拟写容貌与轻步之态，不落地、不含服朱丹、不认证刘兰芝身份。2026-10-28有限实际检索读到国家中小学智慧教育平台统编高中语文选择性必修下册《孔雀东南飞》原文及对应注，白嫩纤指/红润嘴唇的解释支持本处文学成句；只用该图像，不移入古诗人物命运或忠贞评价：[教材原件](https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/2de54e6d-1f82-4fdc-9f26-c94dfed9c5af.pkg/pdf.pdf)。这不是新专名或新增固定全句批准。
 
 源声义自核：P14神识一个月后发作，未即死；凤栾只保一次、之后债抵，不变终身庇护。P32未名老者到37才称周瑾，P40说明杨森关系/修为、42才现面；栾妹与Hong'er各守当地亲称对象。P24–30十六兽献身与全国变大、近一时辰/一时辰/不足两时辰、少于一incense-span均分清。P20“峰峦”按紧接发言的可辨回指处理，不增另一人或汉字补丁；P45元婴级只修饰玉符，不证制作者当年修为，保发话者保命承诺。全章无未闭消费hold；119P72新联合源注另待真正裁定，不由本章接收放行。
+
+
+## v6 — SU120 P36数量限度自修（2026-10-28）
+
+119逐段对回中复核“十多”界限，发现本人已冻120P36初稿将“十多道”译成more than a dozen streaks，把下界从十提高到十二。原件保留，另交SU-000120-v2.json，唯一raw-byte差分为 `more than a dozen streaks of swordlight` → `more than ten streaks of swordlight`。本人已完整复核P36及P35/P37连贯；原53段全源/连续英读与其余内容不变，P42/43、题名、所有映射及source hash均原字。没有新单元、源修或命名裁定；本v6保v5全部前缀。
+
+
+## v7 — SU119 完整 draft（2026-10-28）
+
+作者 `/root/complete_su220_draft` 已完成94段全部逐源对回及连续英文顺读；《A Nation in Flight》，源hash `E25ABCCD6AEF25A687695A1905FAC6E3353E484375FA2CDA198EA8909E117D7C`。94/94映射/逐段hash与有效生成中文核合，现成translation只读QA通过。以下真实局部A到达后只核有效载体/完整注及必要邻接，不重做已完成全章劳动；未把局部accepted称整章approved。
+
+- **丹宝P34–36**依本批已全文实读A9894CFA…的三完整载体逐字核同，Core-Forged Treasure不改Elixir-Forged；maker at the Elixir Formation Stage保正式境根，一击一次仅此黄纸。P35“定会不会”的具体英语亦属该已接受整载体，不另擅校中文。
+- **形貌P45/P46/P49**本人全文消费本域 `local-issues/adjudication/appearance.md`（12397B，SHA `782A19196B8B09802257E122BB4D800547A7D58C886DB53E984DD63C898A0EA5`），三完整英文与原P逐字核同。枯颈黄面/瘦腰早白/平长眼高额阔深嘴分别保外貌，不添古人身份、饥病履历或品德；P49 lake只是此句有界诗性解释，非“含泽”唯一训诂，无需假造源损注。六尺三寸不依外部古人身高改数。文士自负、女子反驳、卢某推测分声源。
+- **反应炉P72**本人全文消费本域 `local-issues/adjudication/reaction-furnace-source.md`（10893B，SHA `35C71E67F3A694654A97D0439A67C76B8714D27A5A49AFBEDE8CE469DA611735`）。完整英语和 `reaction-furnace-source-proposal.json` 原完整mandatory_segment_notes均逐字核同，注随segment保存；几率不过的精确谓语/程度仍未决，不补低成功率、不以这一次失败反推常规概率、不修汉字。
+
+新增/实际相关准用：Asura Art of Great Freedom、Lesser Earth-Passage Art、Five-Element Passage Arts及Earth-Passage Art沿v3实读的完整当前TECHNIQUES P/A与用途；不回旧Five-Phase，伪末支是有效而非诈骗，初学成功不等上古全法或瞬移。reaction furnace及jade slip on artifact crafting实际读ARTIFACTS当前122和原three-natural-packages/artifact-naming.md L133/L224/L226/L285（E2F8873…）；本章失败不倒灌130品级成功。primal beast实际读SPECIES原decisions-inherited L83、producer-inherited L71及当前相应A，局部条件不扩全书统一演化。普通lost-path formations保迷踪路径义、小写复数；本轮实读FORMATIONS当前P/A /3的Lesser Lost-Path Formation边界，**未把119泛称强认成072小迷踪那个实体或添Lesser**。False-Elixir Threshold、Drawing Art、Extreme consciousness等沿本人086/前批有效实读责任，假丹不实体化为体内假核。
+
+自核保：东门保eastern entrance，不默改洞门；一个三块按明确三件且随后一/二/三枚列举，不增第四枚。十多人/十多种改为more than ten，不错误提高至十二；三丈开外保more than three zhang。P37珠上五叶、已齐水火/半木/余金土及未知真正威力，不改人物进境。蛇尸来源与灵宠身份仅王林推测，是否灵兽仍疑似。调/融/合只是当处三个工艺过程，不造术名；P59在模中烘烧，不把烧模具本身当机制。119P55知灾可能、P81不知已剧变依原各处知识层保，不自行合并成全知。民众迁移、各派决策与末尾七八人被杀的三种尺度清楚；题名Flight是举国逃迁，不指人人已经会飞。119本地消费hold现均闭合，源残句未知与强制注继续保留。
+
+## v8 — SU125 完整 draft及本批收齐（2026-10-28）
+
+作者仍为 `/root/complete_su220_draft`。本章106段全部源文对回及最后连续英语顺读实际完成，题名 **The Sea of Demonic Cultivation**，源hash `F6D2BE72993C2DF591CDCD71A3502E0882F77E70EC55930D8A65F2901DE97CE7`。106/106逐段映射、源段hash与现有效生成中文核合，现成translation只读QA无错/无警告；状态仅draft。安全就绪五章已分别冻结，本章完成后本批六章共392段，不把真实局部A扩大成完整章approved，也不声称重读其他作者的V02旧稿。
+
+- P26/P31/P32完整英文与本域 `local-issues/producer/proposals-v2.jsonl` 中Zhou An的三载体逐字核同，消费v5所记已本人全文读的真正A `local-issues/adjudication/adjudication.md`。Zhou An是此处汉名转写，不判与周紫虹亲属、不合并其他同名；P31成人原源性行为照译而不增描写，P32半个月效力不倒改121徐思一个月。P18仍逐字核合本职始祖接口记录中的既准 **Founding Ancestor Fengluan**；v5排界继续有效，母女关系在本段明确才呈现，不倒灌Hong'er早先亲称。
+- 新实际名用读取：当前PLACES P/A /21，明确Git242的PLACES文化 `current-assets/M3-N2N4-20261011-PLACES.final-20261013/exact-P-scope-handoffs.jsonl` L22完整原P（SHA `EB302A76D017398F74BB5712922645B88B62E22D3746E24EEC624836E20713E4`）；**the Zhouwu Continent**为大洲而非国或周武王，不并后文同名大陆。当前0080 P/A /13及明确Git242 `M3-N2N4-20261011-0080.final-20261013/exact-P-scope-handoffs.jsonl` L14完整原选择（SHA `0B58346318A7AEB4760FA0BD6304C0473C6195DDBE2265C0F0159A1E8E824605`）：**Li Muwan**保李/慕婉，不从慕造爱情解释，不随意换亲称Wan'er。当前ORGANIZATIONS文化P/A /143及 `M3-organizations-20261007-complete/producer-inherited.md` L175（SHA `9B3C3579AD8AE3705EFC3557B4469D5EFD66ABB9398F3FEAD26BDBAE4A239E23`）实读：**Order of Paired Cultivation**是玄武当地宗门，非泛修行方式，不因这位长老行为扩为全门教义、也不替他补姓名。
+- Great Country-Sealing Formation、Heaven-Parting Pill、fire beasts、Huofen Alliance、Five-Element Passage Arts / Lesser Earth-Passage Art等沿本批已实际读完整条件，不回旧Five-Phase或以普通土遁省称认证掌握上古全法。FORMATIONS当前用途本批已实际覆盖P1/P73；Li Muwan到P73才得知破阵，王林早知，不把双方信息拉齐。原器物 `m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md` L224（SHA `E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7`）完整读：P90/P105 **walking alchemical furnace**保王林将人当炼丹工具的眼光，不造真实器物分类或性采补炉鼎。
+
+声义与连续性自核：P30消费当前半个时辰有效源，不回旧错字；周紫虹允送地图而另由炼气女弟子实际送来，不擅补解释。地图所述远古蒸海/生物适应/一年一个月复水保其叙述层；P69时间推算不自行算出新的精确总时长。李慕婉说明洛河所有天离丹为半成品、半时辰可完工，成品一年内使用，不由此修掉123古丹叙述。王林先不救人、被攻击才带走、以丹和生存计利益，女修恐惧和后文旁白纠偏分别保持；P87给保命法宝是较大生机而非绝对救援。追者自称已杀小队十三人照声源保，不改十二或另十三。P83不能连续三天遁地是她对筑基能力的判断，不排更高境阶；结尾结丹后自信婴下最强是他的求生计划，不提前认证成就。三天、三时辰、半月、一年及空间边界各守原处；海比火焚大数千倍，不强按地图比例改数。
+
+普通诗性组句不增专名门槛：P15蛾眉有限实查[教育部重编词条](https://dict.revised.moe.edu.tw/dictView.jsp?ID=146714&la=0&powerMode=0)与[简编词条](https://dict.concised.moe.edu.tw/dictView.jsp?ID=39391&la=0&powerMode=0)（2026-10-28；实际读返回完整释义），取细长弯眉而非蛾翅，稿内为slender, arched brows lightly penciled；P18贝齿及P44柳眉/春华/莲花仙子保当处比拟，不认证神仙或古人身份。P44最后仅润英语词序为an immortal maiden of the lotus，完整该段及43/45邻接重新读核，含义未变。无本章待闭消费hold；121河图们及119几率不过的源未知和不可删注仍在各自已冻稿中，不因本批收齐宣中文已修。

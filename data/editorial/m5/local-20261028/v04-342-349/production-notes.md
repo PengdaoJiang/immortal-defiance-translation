@@ -51,3 +51,66 @@ God-Felling Chariot沿本人此前306实际已消费当前常规/46与原完整P
 P4“太贵诡异”、P47“王林山前上空”、P63先“剑仙”后“绕过仙剑”是当地粗字；英语沿明确的惊惧、巨人跃到王林前上空、手中剑被鞭绕过的连续动作表达，不声称有已批准中文补字，也不新造剑仙人物。与343真词界未决不同，这些片段未提供可成立的另一角色/称名竞争。
 
 源critical SHA `C8273932FCE0FC95AA7C796FB56808F8FE138BE697F450B6728852EF4E2AEFE5`；source anchor SHA `010CD4498EDAFCD760C90AF453DB88537E7F15BC6E95AFC216D675BA2B69B26B`。`SU-000349.json` 21221 B，SHA `5DEC1BB226202DEB07A5AF3353CFC8BD488F9B683EA88BDF2486FC028BD197F6`。71个稳定段一一非空覆盖；本人确认冻结准确JSON与累计notes03，无本章剩余阻断，仅M5 draft。
+
+## 04 · SU346 / The Vermilion Bird State / 73段
+
+本人已完成本章全部73段中文对回和全章连续英语顺读；本次实际完整消费本域 `local-issues/adjudication/bai-xue.md`（13411 B，SHA 70CC90F9893BC057F2D43B700081DB1F7C3ED4379E31CD9A4B4BD29BC692E084），按已接受P的本章15完整载体原字接回，并复读自报／安顿、亲称／转述、猜测师尊的必要邻接。347P29为同一A第16载体，也保持原字，但347仍待另一实际依赖，不由本章交付放行。此前完整自核不重复冒充新一轮全章审查。
+
+346P28“姓白，名雪”明确分写Bai Xue；旧accepted Baixue及原整体前提、后期范围、owner不在本次改写，具体局部新判断及原根按本域Bai P/C/A精确原件继承。Little Sister Red Butterfly是亲近称呼，不新增同门师妹或血亲；未来入派apparently、选路probably、尚未召见Presumably及347来客身份probably均不升级成事实。
+
+本批实读的地理／组织接口：PLACES当前A /54 Vermilion Bird Continent、/207 Azure Dragon State、/307 state of Pilu；原places local-issues `original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/use-review.md` L301（SHA C4F6AFC44A94F82CDCBAD9AC9F37DE137ABEC9AFE9FC8DB787684464444F8A9B）明确本段Azure Dragon / Thousand Illusions / Pilu三名实际短称。大陆／国家分层及朱雀国占半大陆、另三五级国保留，不因Thousand Illusions是普通已准构件另立新P。三学校沿ORGANIZATIONS151–153及原producer-inherited.md227–229；Rendaoxian School不是仙人种，师尊的immortal residence不是学校主址，护山阵遮内貌不写绝对禁入。
+
+冯玉山／孙玉山沿本人本批实际完整读的326–333本域 `local-issues/producer/envoy-and-title.md`（SHA 9E0AD31F60B2538686A489A65CBDBBD23120338A81BE9988F6D79261AC9511AE）、同stem C（8BDAA6227017A20A8FA75EECC99B6FBBF4FBB40FC19122C53B26F0E1107FF583）、A（C7D002710DF90B9278BA6D9BE9FEE9CC19020A8B829AD33F3E77CF1C7ED86F9A）。本章Feng Yushan至P25、P36原孙写Sun Yushan；不静默修源、不证明两人或固定别名，也不冒旧12载体已审本章新整段。title of Vermilion Bird保称号层次，未补某人姓名。
+
+巨魔族晋升五级是修真国级别与婴变实力的政治事件，不把全族每人升境；旧传闻此时才证实，叱虎带回仙玉的已知事与未知后效分别保。Chihu沿当前PERSONS116及原current-decisions.md58的整体准形，不拆Chi Hu。三宗各问鼎老怪、山上唯一问鼎后期称号者的本段数量原样，不扩大成星球一切未明强者的穷尽规则。白雪衣裙蝶纹不新增活蝶／材质机制；半个月后日期不改前章说法。红蝶空袖寒意、王林冷眼警惕、轻声问答、孤独和夜间三声敲门均自然保留，结尾不前揭来人。
+
+源critical SHA `72D02483A824943382FAE2A78914DF7F180DF0CDEB7C4410668E51560BC361F7`；source anchor SHA `F74BA15784E74EF0A700CA47698E76103B02A0C438156F8E421FDD2A7DC13EC0`。冻结`SU-000346.json`：21689 B，SHA `298FF43BBAF5ABC83D8E9E4B9B7787816C7EE4A6953F3B897875F0C8EA74ECEC`。73个稳定源段一一非空覆盖；本人确认并冻结本准确JSON与累计notes04（完整保留notes03此前字节前缀）。本章无剩余局部阻断，仅M5 draft，不是整章approved。
+
+## 05 · 最后四章接回共同说明
+
+本人已完成344、345、347、348全部286段生成中文逐段对回及连续英文顺读，连同前交四章，本批八章565段均完成本职全文自核。此次实际完整消费本域 `local-issues/adjudication/tea-tiger-referee-six.md`（17127 B，SHA 966D085E3078EEBB0BD59E3F678A3855022B16E052F75FC3383DB5C8E4078A36），保其15有效完整载体；345P55只用已接受P2，其余14处原P不动。准确P1/P2/C及各项解释按A输入表原件继承，不另抄整链。四项A只准这些载体，不批准全章或全书同字。
+
+本人复读茶名品饮、廖凡报告／发令、虎追及／下地、裁者发言／入门、天劫识别／六女回收的实际必要邻接；不再重做已存全章自核。344两处廖凡载体原样接回先前已完整读过的A（见01节）；347P29按本人已完整消费的白雪A原字保留（见04节）。未把此局部采用误称旧整个词库已更新。以下四稿均首次冻结，无覆盖旧冻JSON；工作稿中此前完成的普通语义／句式润正由本作者负责，不让局部A代签。
+
+### SU344 · Breathing Space · 66段
+
+Heavenly Palace Feather-Silk按新A的茶名意象使用，不据羽／丝说实有这些成分，不补产区、药效或宫阙现实所在地；闻香、偶得、稀少与邀品都在人物话内。茶先苦后香的两次冲泡仍是邻文过程，不由名字解释。中年男子未名，寺殿内的老人／老妪、三杯茶及其心疼浪费彼此清楚；Temple of Ice and Snow沿本批实际读TITLES当前158／A，不新增门派结构或法宝身份。
+
+Heaven-Defiance Bead／within Heaven-Defiance沿本批实际读ARTIFACTS10及原three-natural-packages/artifact-naming.md187准用，不改为Heaven-Defying。内有司徒南元婴与父母魂魄发光安抚的场景，与他猜原身体被炼、产生意识的大胆假说区别；不把黑气之人的司徒南自称认证为真，也不增加原身／分身机制。title of Vermilion Bird与他对最强者的判断按其声音保持。山谷死敌计划、友人怀疑star compass、婴变后期能擒与两婴变修士行动均按报告／将来层次，不写计划已经达成。
+
+五年之后周茹十岁、铁岩四年前归来而未化神、王林现在才入化神中期，时点原样；不修先前境阶或年龄。十年约期、接使十日后、阵法半年前布且仅一次使用按各句保，不和346半月战期擅自算成一致。成为核心弟子仍是王林判断，未成机构公文。冯玉山Feng Yushan沿04节已消费的真实局部链，不以同音或一致性修源。缓慢、冷淡、轻笑、低声及目光均与当地说话／动作保留。
+
+### SU345 · The Ten-Year Agreement · 69段
+
+Little White只作周茹所起虎昵称；P1黑纹不推白色底毛，it/its不从拟人心理定雄性。小祖宗用普通诙谐little tyrant，不立名或祖先身份。三百年修炼、约筑基、害怕两位修士与孩子折磨的幽默保，倒立行走与仅倒立的两处动作分别译，不一律添walk。P28“Wan… Miss Ru'er”保称呼中断，不使叙述者确认孩子已是婉儿。
+
+345P55落实本人P2的完整追及结果：It immediately bounded forward with her on its back and caught up with Wang Lin. 原P只追随末句已退出，不再并用；P56下虎来身边、P57含笑柔声顺接。此唯一真正C必修的窄后继不改其余14载体。
+
+对铁岩说最多八年与对孩子说几天分别保，未统一期限或增加“说谎”评语。周茹依恋、性格与李慕婉不同、王林自责／疑问仍在他的限度内，魂与元婴不混，保童声也不美化其自私。地下original body是准词族原身，非临时shadow／clone；雷蛙与铁岩的信任比较仍为王林内心。荣辱、寻道意志和旧泪／新泪的悲伤与思念平行不转成身份或来世实证。末尾巨魔族受仙玉而晋境、战前一个月宣称五级国，接346确认，不把全族个人一并升境。
+
+### SU347 · Battle with Red Butterfly · 79段
+
+Gongsun Po按新A保复姓公孙／单名破，不由复姓创造与其他人物的亲缘。四竹椅四白发老人已有源，只有其中一人自报；其冰冷目光、本战裁定职责与光门发令保，未增永久审判官职业或余三人姓名。347P29白雪A准载体原字保，男子修为certainly与身份probably不合并。茶水两字“Lose. Die.”保无声威胁而不加男子台词。
+
+截去半舌的少年仍微笑，所有所见仆人半舌与三日只见小厮两个源说法并存；不擅改成“除仆人外没有客人”来消矛盾。王林灵识受限、禁制难解、来客无声压力与十日静修各有作用，不添施虐者身份。普通句自润P14以something strange保“一丝诡异”而不加强为deeply；P16snapped his eyes open保猛然睁眼。
+
+红蝶往日遭暗袭、归咎王林、欲复Dao-heart是她的心理；heaven-favored daughter不指真天神血亲，叙述天资、骄傲与薄情不替她作公正裁判。Dao-heart沿本批实际读CULTURE19／原P-BZ-use-decisions253，与前章自称更圆满不强行归一。图景静美与断臂空袖的破缺保。门疑为transfer formation是王林推断，场外能看内景与进去后荒野不同观察位置。Ice God为准宝名／冰巨人战形，不新造神明或真冰族；五百年炼制仍为红蝶话。树／蟒受拳波及，禁气成龙聚拳不是另增真龙。
+
+### SU348 · The Kunji Whip · 72段
+
+三花瓣依次布丝网、扩大包裹、化九剑；剩六瓣变六女，召回后仍六影，后爆毁六影；计数和动作阶段均保。“Six, return to one!”按新A只为此召语，不替元强定本源／元素／元神类别，也不宣以后永远不能有正式术名。公孙破识别天劫与红蝶召语各归本人，phantom/clone不混（正文为phantoms）。
+
+P27 symbols of cultivation arts沿本批实际读CULTURE原P-CU-producer.md20及use-decisions15／27的普通道法接口，不把这里升为后期专门Dao art。ordinary邪异笑容用unsettling，不新增古妖族性质。石茧的红蝶断臂与司徒南黑臂不同，不能借形貌相同合并。
+
+P36是旧损禁幡，尚差一道禁制引劫；与本战初损的新幡、349再用的另幡分开。沿ARTIFACTS31及03节所述原完整用途；禁气译streams of restriction power，雷劫锁此力，先攻闪电争时再令幡散，幡灰尽而禁气仍在巨人体内引雷，不误写直接以剑击红蝶或雷只追冰巨人。红蝶想瞬移却不能、六影爆炸只减弱不阻止、她入巨人体内、鞭影现而劫丝再弱的条件相连。P56自润明确是restriction power遇雷消散，避免双it把闪电误指为先消失。P61voice cracked with the strain自然保撕裂声，不只留命令。P14原无声无息间呼啸以with no sound to warn him／came whistling保两层，未改中文。P37“禁幡之声”按明确印上旗的动作处理，不另造声音载体；不可据此抹343真实词界联合注。
+
+Kunji Whip沿既准ARTIFACTS166，不前提后名。末尾巨大嘴里声音实属红蝶，抽离的是Wang Lin的original spirit而身体落地，仙剑光同时伤巨人腰，不补死生或下一章过程。数量、似可开天辟地的模态、缓缓低语、冷笑、厉声、痛吼及神态均自然入正文。
+
+### 四稿准确冻结身份与本批结束
+
+- `SU-000344.json`：21162 B，SHA `AFA1BEA1605B26C86DF918910AEDB3CFF2CDA81B6FE1C6603CFD2CDDC9ECBF7F`；66段。源critical `7CFF15DA0DDFE77DC3906818A5C4F5E0C817D0D721617E7C5CDF34032106F29E`；source anchor `FD1A656B1FCA31AF9D89DFC8FC1EE83810AF476474875B4812853D8BFC96883B`。
+- `SU-000345.json`：20790 B，SHA `671852CD585A42A42FE9C34F52B1C1E58B8A2C465B203A9337DFADB3034D5D8A`；69段。源critical `0E015F2B832B9D9A0AA384DA850ABFC40BF526127B8768809D66DCA353C93B83`；source anchor `880CA7317F9F4F366086E18F35961E94B2AAA1AA906E8C0962E33599BE0BE763`。
+- `SU-000347.json`：22139 B，SHA `7295CF88C71AA42E3B25FE3AE964F42827769F2C240100293A18E707053A08FC`；79段。源critical `5335642CE96E4B34C074A46BD3CAB345425AD19C93B65922B29AF5C00E53613E`；source anchor `808FDFB42C52C5400CAE4051A60B5CB760514DCA4BED3377EE6241D67F9905C2`。
+- `SU-000348.json`：21387 B，SHA `F67A5D4DD549331999C99A7C4C1CD5FF01AF1C6982F3420ABFA9D00AF00F25A3`；72段。源critical `FEE03E5BA99CAD92B5A690F1D1614B92F73E2601429237279DA5D209E33F8A3D`；source anchor `83B113A45A2BBFE139A457CACED0628802219452FA6AC0875202F8BD0DA186FC`。
+
+本人确认并冻结以上四份准确JSON和本累计notes05；各章稳定段一一非空覆盖，状态draft、标题及源hash准确。notes05完整保留notes04已有字节前缀，包括343P11不可删联合注。本批342–349八章565段已全部交付，无本批剩余命名／源义阻断；旧P和各已冻稿不覆写，外部英译未用、原源未改、正式域及Git未写。局部接受不冒全章／全卷／全书approved。授权范围至此结束，不自行扩大。
