@@ -1,0 +1,49 @@
+# V05 SU415–422 — production notes
+
+作者：`/root/complete_su219_221_drafts`。正式意向：`data/editorial/m5/local-20261028/v05-415-422/production-notes.md`。本记录累计只签实际完成章；后章不因在派工范围内即算完成。M5 draft，不是整章独立接受或M6。
+
+## 输入与责任
+
+沿现行M5完整正文合同。本人核正式415–422均无旧稿，实际读此八章497段及八题，并读414P38–66必要尾景；未依赖前作者尚未交付的英文。有效生成中文为 `data/source/history/zh-critical-B180D6461297.txt`、`paragraphs-BFB1F7BD9B4C.jsonl`、`source-units-8E0A7047DCB2.jsonl`。各unit锁本章准确critical SHA，逐段一对一对应，不改源。既读未变一般根沿本人前批有效阅读，不冒重新全链或他人全文阅读。
+
+## SU415 — The Executor
+
+59段及题名已本人完整制作、逐段中文对回并连续英文顺读。交付 `SU-000415.json`，19125 B，SHA 2B673E4D3B683F6834F75C3B558C2531959D69B7044202ABC1E0BDA49C48B8BF；当前没有未解决的本章文学依赖。
+
+本章新实读范围及使用：
+- 云雀子／云雀沿 `v04-374-381/local-issues/adjudication/yunque-tiger.md`（2CAC0F4ACFC3990089F315902F6B73D4A4A84FAFD1E165BACDBF83D11E45C27C）及其P/P2完整有关判断：Yunquezi／Yunque，保整名和当地短呼，不断姓界、宗教身份或帽的固有名。旧六载体及题名之A不冒作本章整句A。
+- TITLES.cultural-20261022 P/A当前292、293、296、162的准确记录及原producer.md L108、131–137本人读：executor of the plan／the executor、First Ancestor、ten-leaf ancestral spirit、Ancestor Xu。题名The Executor不改Executioner；序祖不是血亲证明，Xu不是姓氏结论。OTHER同文化包104当前P/A及原literary.md L149：the Vermilion Bird plan是人物长期布局，不升级科研工程。
+- SPECIES当前56及`M3-cultural-transfer-20261022-evidence/P-self/rebirth-trees-and-mirrors/v2/producer.md`、同族A v2完整条件本人读：ancestral-spirit rebirth trees；两树、两未来祖灵不合并。P19 within a month是云雀子的肯定预计，不变成必须满月后或已降临，当前五人／预期七人与三个月的另层谋算都保留。
+- ARTIFACTS.m5-eight-source当前42、50、183 P/A及原resumed-natural-producers/artifact-naming.md L147/206/294/314、three-natural-packages同名L344：Cultivation-Star Crystal／Exalted Billion-Soul Banner／straw hat。P22源后半“修晶之星”依原L294明确当地回指，仍译同晶名；中文竞争保在本记录，不伪造星球新物，也不改源。帽为同类多件，四人各获帽，不串成同顶流转；P53云雀帽作当地所有／授予关系的自然表达“the hat Yunquezi gave you”，不立新固名，不移植仅明名处的Liming Straw Hat，不冒本整串已有A。
+- TECHNIQUES.m5-eight-source37当前P/A及原selections.tsv L39：Vermilion Bird Method，夺舍只是云雀子的怀疑；当前条目备注写遁天不能压过本源实际说话人。PERSONS.cultural16当前P/A、inherited-decisions.md L132：Zixin，未知作者芯字读音不装已证。
+- 生死轮回意境不是NOM156：本人实读forms.tsv FORM156→NOM1734、ABILITIES原producer-inherited.md L101、counter-form-review.md L17，以及当前44准确承接。用Domain of Life, Death, and Rebirth，未把轮回删去、添佛教证果或保证复活。Rain Cauldron原three-natural-packages L238/278用途本次读回，沿同类多件／周武泰旧物的界限。
+
+声音／连续性：保楚云飞缓问、云雀子平静的威胁与自负解释、朱雀子愤怒和自语；第一候选仍未揭名。P36晶对本族的影响未知，灾难是条件推演，不认证已经发生。P45酒／人仍同而心态变、随后两句物人对换的源内张力照保，不替周武泰改说辞。后半杯酒和帽的试探收束于半壶讨酒，未把“棋子”关系替角色和解。
+
+## SU417 — The Ancestral-Rune Skull
+
+65段及题名已本人完整制作、逐段中文对回、连续英文顺读。`SU-000417.json`，19381 B，SHA 6D09D5DD955D0D7EE26EE4DEBE878A9367856638CCF3BDBBC7514562FFEB7B4F。416仍单独待果名局部链，本章不依赖该果称面；不因先交417而预签416。
+
+新增实际使用边：TITLES当前298/299/300及原P L108/131–137已读的Ancestral Master／Fifth Ancestor／Third Ancestor，始师不补创派；仍保幸存者认出而王林不追问，祖序非血亲。ARTIFACTS当前171及原resumed-natural-producers/artifact-naming.md L260，ancestral rune是高阶符纹类名，不是纸符，不把这位八叶者的头骨并作后来的虚祖头骨。题名以已准符根组成对本章头骨的描述，不新增独立宝物身份。祖灵树／轮回树按实际源分别用ancestral-spirit tree／rebirth tree，不因吸血疗伤就一律改成轮回祖灵树。
+
+保六叶受冲击后符力不稳／稍失便死、八叶原已重伤，以及王林这一掌近似本体三星一拳的限定，不推广全等级强弱；P44后半不把来袭王林写成前句的婴变后期。P58源表层“右手食者”在点眉心动作内按右手食指理解，译right index finger，记录这一最小语境推读，不改冻结中文、不声称独立源校勘已经通过。取魂秘术与实际无魂的反差、骨不熔和黑符破损均保留，不补魂已逃或骨的机制。
+
+## SU417P58 当地后继待裁（覆盖上节“无hold”含意）
+
+root指出食者并非食指明文，原index具体化不能只注后即当无hold交付。原417稿及上节原字保留，尚未安装；本人撤回该具体化，已冻结独立`local-issues-01/producer/producer-finger.md`及`proposals-finger.jsonl`（正式意向），提a finger of his right hand及必要源注供不同C/A。未借408别锚许可；其余64段已完成的自核不重做。实际新417后继将另冻，不把旧稿预称当前accepted。
+
+## SU418 — She Is the Third Ancestor
+
+65段及题名已本人完整制作、全段中文对回、连续英文顺读。`SU-000418.json`，19863 B，SHA C36D39D39015841CB6628DFF5FCD662D9243264C8C82934699BE7E9D90842D6E。不依416果名或417P58指头问题，当前本章无待裁新称名。
+
+保六亿多／26主魂与此次五亿／十多主魂的数目区别，十亿尊魂幡旧名不改现存库存；合魂只到问鼎初期、非真正问鼎修士且有时限与损耗，杀十九八叶以均伤重为条件，不改修为阶位。P41–44本由叙述揭示联盟圈养榨取异族，保直陈力度，不无据软成王林猜测或把残酷解释成善意。王林本人此前仍不知道骨用途。
+
+轮回树、祖灵树、两相似画轴不混；本章不提前给后来才揭的Rune-Beast Register称名。P57源由女子转“女尸”仍保female corpse，不悄改成普通女人或解释她真的已经死亡；P58九点与下一章十点将各保源，不自行统一。美貌、缓睁眼与魅惑感保原叙事，不添情色描写；许立国“小妹妹”作Little immortal sister保刻意熟昵而非真实亲属。题名按三祖是她保揭示，不补魅姬名字到章前。
+
+## SU419 — Are You Willing?
+
+69段及题名已本人完整制作、逐段中文对回及连续英文顺读。`SU-000419.json`，20219 B，SHA 57C5E3DBC5B8098CEF090157FCED60D6F4780FE303A11A8FFFDD5E8F4EF54E32。无本章待裁新依赖。
+
+Meiji沿本人239等实际读过的TITLES文化后继157，不恢复旧“Enchantress必是魔女”错误理由；此处Third Ancestor／Meiji称呼距离按本批已读TITLES原P L106及当前300保留，女性不变Patriarch、不每次添Lady。许立国由假亲昵“big brother Xu”骤变辱骂“grandpa Xu”，都是自称和挑衅，不立血亲事实。魅姬的诱惑是带封出口／追捕／吸取之威胁的对话，未写成王林同意的恋爱，也未添加原文以外性描写。王林一成仙力只是其宣称，内心无把握仍在P24；放残魂承诺与后续实际不还分别保，不为他说谎预改本句。
+
+Rune-Beast Register沿本次实读ARTIFACTS.m5-eight-source172 P/A与原resumed-natural-producers/artifact-naming.md L261，覆盖过程旧Talisman-Beast Register；两卷同外观不同持有、九点／十点／一点按段保，问句不认证卷的流失来历。419P46荒兽只气息“几乎相当”，本人读SPECIES.cultural67 P/A、decisions-inherited.md L83取primal beast，不认证这条蛟龙属于荒兽。剑光穿透而含仙力禁制后能约束的张力按原动作及王林疑问保，未泛说仙力必无效。

@@ -100,6 +100,26 @@ def read_dossier_subject_sha256(path: Path) -> str | None:
     return _parse_dossier_subject_sha256(raw, suffix=path.suffix)
 
 
+def _parse_dossier_scalar_field(raw: str, name: str) -> str | None:
+    """Read one exact plain or dash-list field, not prose or an identity alias.
+
+    Count declarations before checking their values so a malformed duplicate
+    cannot disappear. A single balanced inline-code pair is presentation only.
+    """
+    normalized = raw.replace("\r\n", "\n").replace("\r", "\n")
+    matches = re.findall(
+        r"(?m)^(?:-[ \t]+)?" + re.escape(name) + r":[ \t]*([^\r\n]*)$",
+        normalized,
+    )
+    if len(matches) != 1:
+        return None
+    value = matches[0].strip(" \t")
+    if "`" in value:
+        quoted = re.fullmatch(r"`([^`\r\n]+)`", value)
+        return quoted[1] if quoted else None
+    return value or None
+
+
 def _parse_dossier_subject_sha256(raw: str, *, suffix: str) -> str | None:
     """Parse a digest from already-read text without reopening its dossier."""
     value: Any = None
@@ -111,11 +131,7 @@ def _parse_dossier_subject_sha256(raw: str, *, suffix: str) -> str | None:
         if isinstance(document, dict):
             value = document.get("subject_sha256")
     else:
-        matches = re.findall(
-            r"(?m)^subject_sha256:\s*`?([A-F0-9]{64})`?\s*$", raw
-        )
-        if len(matches) == 1:
-            value = matches[0]
+        value = _parse_dossier_scalar_field(raw, "subject_sha256")
     return (
         value
         if isinstance(value, str) and re.fullmatch(r"[A-F0-9]{64}", value)
