@@ -84,3 +84,31 @@ blood refinement沿本人前批实际读TECHNIQUES selections L13及Git current-
 shichen实际消费MEASURES共享1–8及本项六测：数个为several shichen，不换现代钟点；数十口several dozen、三葫芦、三次瞬移、十年现实而非空间、第三日清晨及再三日后的月初集会各保。P11“灵器液体”依P5／P13和连续饮用的同物语义处理spiritual-qi liquid，不造液态器物或宣中文已校；不回改原字。
 
 张虎守门的行为与王林谢意保动作，不添宣誓；司徒南爱吊胃口、索女人／旁观的粗鄙要求、不置可否与后来才告血腥代价均不洗白，也不写已兑现或王林答应。快成的诱惑、受损连带数倍风险、数时辰实际操作、血雾／符号／白气与成功后血味依次展开。持有者灵力决定瞬移距离是张虎解释，不能改无敌瞬杀；剑鞘未明品级和王林由“一体”到发现差异、末段模糊剑象都留当处知识范围，后续066图景不抢先填。本章无剩余实质命名／缺损hold；本人确认本章及累计v6准确bytes冻结。本批已完整交5章180段，060的35段另待残句薄案闭合，不冒六章全部完成。
+
+
+## SU060 — Meeting an Old Friend Again：35段完整draft；本批六缺收齐
+
+源SHA `399210C00A4F21CD7DA98EBAE202D2B8A097BD90954E9000CFAEDB494701B93C`，declared chapter75。本章35段完整生成中文、已完成059末景及061必要承接为本人实际读域；未重译061。先前working只是完整草拟，不冒作已自核。两项真实A到齐后，本次完整逐段中英对回35段、连续通读完整英文及P25注，最后将P8不自然的voice tearing改为voice raw并回读。35/35顺序单映射、目标ID、题名、当前源hash／全部生成段文、schema及现成只读validator均过，0 errors／0 warnings；临时fixture已删除。保draft，非approved。
+
+### 两条真实局部A的实际回接
+
+本人已核下列正式A的准确bytes／SHA并逐份全文读完，连同其接受的完整P载体／必要限制实际消费；不以根摘要或A标签代读。本轮两条链均为真实P `/root/complete_su220_draft`、C `/root/review_m5_local_names`、A `/root/adjudicate_m5_local_names`。已读旧中文A的P/C/A仍归其原任务，不冒作本轮源修。
+
+- `data/editorial/m5/local-20261028/v02-six/local-issues/adjudication/adjudication.md`，11115B，SHA `B3DC04F6073E5BEC1BEA51FB88B12C3C0CDB39076D44EB3AEFCB50277D5EBD86`。其锁定的同域 `producer/proposals.jsonl`，6806B，SHA `94A37840EC239B988ED17C9E53241AB18C30467DD94094F98B0434D2867B82E9`，完整 `/complete_target_segment` 已逐字段原样回接T0025/P0025：两句正文与完整 `segment.notes` 联合保留，机械比较全对象相等。注不是可删的施工痕迹；残串、毛／弯曲的有限词义线索、不能重建部位／动作以及仅瞭→燎已改、余损未决，均不截去。正文只写周围护卫显露受热影响；不补毛发卷曲、眉毛、痛容、烧伤程度、弯腰或死亡，不把相邻恐惧／退后分摊给每人。P22已死护卫与P25周围在场护卫区分，不借063后次攻击回填。此A准本段翻译消费hold闭合；**中文残损仍unresolved**，不宣源文恢复或全章独立接受。
+- 同域 `adjudication/nickname-adjudication.md`，12612B，SHA `722194787D8C0B02369976CE06B61E6AB1817EB595F1368C4EA6F48E0C4EA31F`。接受的 `producer/nickname-proposal-v2.json`，11066B，SHA `6AEE72889ED3D73F9F9AC9D7E91BE7E4A84AD889C2E45C6BF934B1B20462A2C0`，三完整actual_uses已原字进入P13／15／20并逐一核等。旧P及C历史保留，未覆写。P15藏参者明确Liusan，内心猜疑仍属柳三，不认证王林为奸细。Song Xing the Vulture承既定ENT-0902秃鹫／秃鹰同人链；P12仍无名，P13才由柳三揭示；源只称宋行处不强加绰号。the Vulture仅为同人清楚后的获准短呼构式，本章三载体皆用完整附名式，不冒称审过其它短呼场景。外号词义依据及其鸟意象／人物比拟收益接受，不推出真实物种、秃头、食性、招式或起号原因，也不把全书所有秃鹰全局替换。chief为既有中文首领身份的普通组句，非新制度化专号；不能借此提前补张虎姓名。
+
+旧中文A `data/editorial/pilots/attempts/M4-20261018/m5-su60-local-interfaces-20261022/adjudication.md`（9089B，SHA `79AAF435A0CF3168BB0CE1B57AC77191C49A19061B4A9F571F67C10636C3C9EE`）及中文P三完整record此前已实际消费；本次未重开。P20／21／28大当家及P25燎为当前生成源已有批准patch，非本轮临时补字。P25当前critical SHA `D77F4F447B3E269E2343A8C478B4CC9F1563D273D832BEA03144040F4AE7648B`，不是旧瞭字版F859…；正文与不可删注绑定正确源锚。
+
+### 实际命名继承与场景自核
+
+既有Song Xing本名完整Git242 handoff L171与当前0080 A item170、Yang Sen／Liusan／Martial Might Escort Company／Mr Wang和bare sir、face reading、血光之灾等沿本批前文列明的本人实读原边及未变条件；不因新增Vulture重裁本名、不冒全局四表已新增外号owner。Ergou另实际读PERSONS inherited-decisions L91完整原行及当前A item129（文件／SHA同本说明前文）；二狗为童年称名，二不证排行，哥的亲热哀痛不强证血亲。P8亲属式自称保声腔，不据其补家谱。
+
+Mountain-Splitting Palm：已实际读 `data/nomenclature/batches/attempts/M3-persons-20261007-complete/current-decisions.md` L81完整P，SHA `82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478`；并读TECHNIQUES `M3-techniques-20261011-delegated-final/original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv` L243完整P（SHA8207…已列）。P12按Liusan of the Mountain-Splitting Palm呈江湖名号，不断言能劈开实际山峰或造修仙境阶。
+
+P5修罗地狱：实际完整读 `data/nomenclature/batches/attempts/M3-cultural-20261011-complete/P-BL-producer.md` L37–54（SHA `7A73C0747FC0142E010EAE0790D6D082E80BFDDBA0EFE0FC39B9702556E784F4`）和同域 `P-BL-use-decisions.md` L29–47（SHA `F11CF34B3658F73D03253F4D1339F671B3DDDD6FFABFCBFDDAA66452B9CF0F65`）；当前CULTURE A `M3-N2N4-20261011-CULTURE.cultural-20261022-adjudication/adjudication.json` item13（SHA `EDA46B39BBF684565392E57376C1EE9CBFAB107E56A5C342B3B4949DB72D206C`）accepted继承已核。此处用a hell of carnage，保尸山血海的震骇，不写真实asura族群、宇宙刑罚机制或恶魔身份。曾超长载体显示截断，随后读了上述完整有关原件选区，不冒整包读完。
+
+P3班门弄斧依已接受中文背景作当地普通比喻：司徒南承认书生对凡人而言有相术本领，又从修士视角嘲其逞能；不是书生自谦、全盘揭穿相术诈骗或一件新斧头。传给书生的是司徒南自己杀人灭门的记忆，不移给王林；这段声音只入王林耳中。P4畏惧与作揖、P5可能杀身均留当处，不追加身份认证。P14真人面前不说假话是识破秘密的对敌俗语，不升Daoist Perfected称号；红货按押运财物，五百年人参的年龄只随宋行陈说。P21“一动”按众人跟随齐呼的明确动作处理，P26“下神识”按无意识退步的明确句意处理，不自改源或称新patch。
+
+场景由露营相面的惊惧转巡逻者被杀、江湖威吓／奸细疑心、修士火球压制，再转王林识面与夺盒。杨森误认暗器、黑脸汉子由童年测试联想到仙术、宋行得意宣称、众人畏缩各留不同知识层次，不统一为旁白预先揭穿。P31先推不高于凝气三层，P32才见二层巅峰近突破，非待修冲突；二十八九是外貌估计，尚不填姓名。一次杀一名护卫及其武器、后来三火球悬停不混成已杀四人。末段盒刚着地即升起、反向飞入王林手中，接061而不抢写其重逢认名。
+
+本人确认并冻结 `SU-000060.json` 与本累计v7准确bytes；v6的23156B完整前缀逐字保留，旧五章及既成交付判断不动。相较未交working，英文只在P8自然声腔及P15已裁藏参者澄清两处变化，P25正文／注原已在working，此次按真正A确认消费。六单元现共215段完整候选全部交齐；SU060已知两条翻译消费问题依准确A闭合，无剩余本章制作hold，源残损仍明示未决。正式安装／台账变更由root执行；本章和本批均仍M5 draft，不越至approved或M6。
