@@ -38,3 +38,29 @@ Xu Fei实际读Git242的0080 exact-P-scope-handoffs（完整路径／SHA同上�
 此处灵穴在长老转述中是地底散气处，写underground pocket承前qi，不借词造独立宝物／洞府名。P9“关泽”、P12“反映”、P14“寒蝉若惊”、P18“怡声下气”按可确定当地语意作英语，不改immutable或暗称已批准中文patch。未知的威压者保持voice／long-haired man，P27才落Wang Lin；声音沧桑不变客观年龄。历海先救人、担心师父责罚又准备自保的转折保留，徐飞因姓获放行不补姻亲结论。四年闭关及二年前灵气出现不同时间点并存；约二十是外观，不补生日。
 
 末段王林对杀人夺基的踌躇、司徒南的成功保证／强食训言与归国比较都有说者。能否筑基、木属性升级、助擒所需机会、刚筑基对象与元婴精华代价均保条件；不把建议写成已夺基或旁白修炼定律。本人确认本章及累计v2准确bytes冻结，无本章剩余命名／源义hold。060的局部残损仍未被解除。
+
+## SU059 — A Portent of Bloodshed：37段完整draft
+
+源SHA `DB426AA0E1916AB1E5047F7D58D47147D60059E99002240983BFB3354811E98B`，declared chapter74。本人实际读全部37段、058末6段及060首5段，接问路而非重译058。全章逐段中英对回、完整英语连续顺读完成；微闭眼的自然英语与姻缘不保证已举行婚礼作有限自修后再读。37/37顺序单映射、当前源hash／生成段文、schema、现成只读validator均过，0 errors／0 warnings。
+
+P15沿上节完整实读并真accepted的两名P/A中 `EN-SU5759-02/actual_uses/0` 原句，非只借称名。the House of Crimson Splendor的颜色／华饰是已接受的有代价文学展开，不能推出红墙、楼层、女子数量、档次、既成消费；未另批短称。near Tianshui City与once we're back保翌日附近／后来回城的区别，damn及find ourselves a few women保柳三粗俗自得的许诺，不添具体性行为。原P/C/A及其未知均完整继承，不将旧proposed误作未裁，也不宣全局四表新增owner。
+
+姓名／场所实际原边：0080 handoff L120的Yang Sen完整P及当前A item119；PERSONS inherited-decisions L159／90的Liusan与Fifth Liu完整P、对应当前A item110／128；PLACES handoff L9完整Tianshui City原W L25；TITLES handoff L186完整Mr Wang原AH L195，当前TITLES A SHA `3D8D169E8DA9B892C0D419852AD672191B70D2A13220A31CBE04AD12C67D306C` item185本次实核accepted。各载体路径／SHA沿前述；原AH SHA `4511FF606C1F70447404C362745BE24123BAC49F63520D3991898E769EA39134`。Yang Sen不并后期同形修士，Liusan不拆姓界；Fifth Liu排行绰号不补五兄弟或年龄，直到源P32才以其称面发话。Mr Wang无句点，不是Master Wang师徒关系，更不并Wang Lin；无姓呼语依当地sir。Old Liu只按原短称使用。Martial Might Escort Company和chief escort沿已读完整P；通俗敬亲称呼不证明血缘。
+
+face reading实际读TECHNIQUES原selections L10与Git current-use L9／468完整有效P/A：看面相推运，不是变脸或只观察性格。血光之灾实际读Git `M3-N2N4-20261011-ALLUSIONS.cultural-20261022/current-assets/M3-N2N4-20261011-ALLUSIONS.final-20261013/actual-use-current.jsonl`（SHA `0FBAD8AC3F46318FAA886447B45EBAE5A069BA5CD5B2E882C9E75DA538115D99`）L9／183的完整有效N3／P-A语境，含原item-adjudication L15（SHA `FDA4226A565EEB6ECB378D7D39B3F3FD17A59302A57AE31E4861E90AEB356FB9`）。题名沿A Portent of Bloodshed；P32 faint signs、P33常业风险、P34两次、P35遍众、P36复问分别承接，不造Bloodlight Curse实体或无条件客观预言。
+
+场景由盘问转善意收留、同行夸谈／露营戏谑，再由婚运请求骤变惊惧。王林不识骑马、称遇劫及学艺来源各保表层，不替他说谎作旁白定论。四日到城与一日后说明日到范围原样保区别，不重编路程；十多辆空车、三五巡逻、两窥伺者、三个月与渡劫条件不漏。P24“古人云”仅人物引述，神庭／天庭按额面、龙形按相者的比拟语气，不认证经典出处、天宫、真龙血统或术法等级。书生胸口灵力流眼是王林当处观察，祖传从未失误只是书生声称；P37未知“你……”不补下一章解释或改成施害事实。本人确认本章及累计v3准确bytes冻结，无本章待决命名／源义hold；060残句仍另案。
+
+## SU062 — Old Man Jimo：38段完整draft
+
+源SHA `D39AE351FCE06117B41E0754D620276D4E411244FF93E73684CD8CF9958AA3D5`，declared chapter77。本章38段完整中文及061末5／063首2必要邻景已实际读；逐段中英对回、完整英语连续顺读完成。38/38顺序单映射、源hash／生成段文、schema、现成只读validator均过，0 errors／0 warnings。063已完成的余波不倒填本章中年人的名字。
+
+丹宝实际读完整P `data/nomenclature/batches/attempts/M5-local-naming-20261023/danbao-component/original-evidence/m3-final-four-repairs-c-20261018/producer.md`（12474B，SHA `B8F56D0C77D9BA061F55BA954D12E392F5E2C18B8AA6970838ABCE143EB1033A`）、同目录 `actual-use-proposals.jsonl`（15205B，SHA `4DDA3011245120530ED3F5B3DFFD8E49C9E749DF7EE7C84A3DD0C6996A1D318E`）及真正A `data/editorial/pilots/attempts/M4-20261018/m5-danbao-component-20261023/adjudication.md`（11642B，SHA `9894CFA9353B4C622D4518F7B0402D85F0E963BAED469317A67A4B72767B1080`）。整份P/A和十一record均读，其中本批实际适用前五；后六不是本人新交正文。真实P `/root/m3_final_four_repairs_c_20261018`、C `/root/m4_bilingual_counter_astra`、A `/root/m3_final_places_wanglin_a_20261018`。
+
+本章P13／21／22沿A接受的三个完整目标字节。主名Core-Forged Treasure保留；原Core仅为Core Formation缩称的旧解释已失效。P22原位保Situ Nan知识来源、any magical treasure、made by和Elixir Formation Stage制作人关系，不删首解、不提前至P13、不把正式境根改回Core或临时换Elixir-Forged。器形、材料、次数、品质、持有人与制造者不能由类名相互推出；P13单击威力只属此玉符，P34才明确原先一次攻击被拆为九份。两次说明并存而非类别普遍一次性；防御玉简不是这张玉符，鞘也未随剑纳入此类。读取并沿真A不是自行重裁或宣称全部M3治理安装已做。
+
+whip-snake本次实际完整读当前ART reading item179（原P SHA `6F8B859A26F2A3ED8CE789524CB3F9ECE471187A8F3B55925F393FC22B42F7DD`）及当前A item179（SHA `32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6`），再按根准确导航实读领域原件 `data/nomenclature/batches/attempts/m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md`（225104B，SHA `E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7`）L539完整六测及061／062用途。旧build精确Git边一次缺席已报，不绕断言；领域原件核同后解除该读取障碍。小写连字符、黑木条拼成／断散、非活蛇／蛇皮鞭／树种均保。Drawing Art沿本人V01实读有效条件，本次又读TECHNIQUES selections L6完整原P（SHA同前8207…）：隔空牵控，可draw/lift/hold/guide，不是Gravity或只准操物。Old Man Jimo、Zhang Hu、Zhou Peng、Sun Dazhu及Situ Nan沿本人已实读未变原边；称即墨是临死求援的话语，不替作者认证能力或补Great Immortal。
+
+剑本体、红虚影、蓝转黑、两金珠入剑、五分之二入鞘和两组金符动作分别对回。九符：三困剑、六攻人；三攻符造成分段伤亡，其余三回收；困剑三中二散一回。没有压成九符全毁，也不因旧P“单击之力”删去P34机制。P29七窍明确流血，英语列eyes/ears/nose/mouth按实文，不借此反补他章残句。储物袋与人同灰、剑鞘无损、飞剑另被困的空间关系保留。
+
+源张力透明保留：P6蓝幕后即称青幕，P7又说蓝转青，译文各依其字面，不自添第二次变色原因；P18先称玉符后说符号从玉简透出，正文仍两称，不静默统一或将两器合成一件事实；P11“修仙之后第一场战斗”与已有交手及本章P35“最为艰难的一次”都按原义，未加first real来替源协调。P33“收王林召唤”按明了的受召回返动作表达，不改中文。司徒南不出手理由、成长益处和鞘更珍贵均保其说者，严肃不变无条件可靠导师。上述张力不阻清楚动作的完整draft；本人确认本章与累计v4准确bytes冻结，无剩余本章命名／实质缺损hold。

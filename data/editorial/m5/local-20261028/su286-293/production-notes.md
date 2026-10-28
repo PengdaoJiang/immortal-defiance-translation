@@ -83,3 +83,61 @@ P25尾如蛟已实际读AY `m3-artifact-naming-20261007/resumed-natural-producer
 
 驱兽圈沿本批288完整准边，P50只是能否困住及吸灵是否承受得起的两重未知；王林最终放弃冒险而封车，绝无成功驯兽试验。三辆暂封让兽魂睡眠不等已掌控可用，婴变最低使用条件为天宝原想法，非王林已达其阶。P54免灵石而用魂力、P55消耗损伤乃至消散、P57临终漏录原因均留在王林思量声源；不把其“正常推测”宣布全书能源普律。片与幻影消失、洞府沉下又升回、收尽材料及末重新权衡邀约，连续动作与内外声源皆已逐段回核。
 
+## SU290 — The Might of the Wandering Souls：已完成
+
+59段及题头完整draft，逐段中文对回与连续英文顺读完成；独立A到后将所锁290P2完整载体原字接回，复读该句及承接，没有重跑未变全章自核。unit critical=`72293F33A6836D442E23DF597E6B94DCF18F49E92676451BB12D1875D7EE319A`。此前等待状态保史；本节完成不把M5正文升approved。
+
+本次四组局部独立链已完整实读C和A：`data/editorial/m5/local-20261028/su286-293/local-issues/counter-review/counter-review.md`（10548B，5DA33FB379FAFA03A6085A50C031B19A10793EAB089D40FC9ECE77C85E20C47B），同域`adjudication/adjudication.md`（11980B，B5D3287466A33EC2723B3FD35D87E6E880E44F4836BB1C940A25EBEF636D550C）。P为本人`producer/proposals.jsonl`（11523B，2510778554128593AEFBE4208C1DFCBDF1623DF9A2C2A029EBB0D0A2227F095F），C=/root/review_m5_local_names，A=/root/adjudicate_m5_local_names，三实际任务互异。四组／六载体accepted，无文本必修；英语接回仅对应六锚，不新增全局owner。
+
+290P2 Law of Extinction及完整载体按A准字节接回。本人明确接受C/A对原P比较理由的修正：Law of Nirvana并不必然认定同一宗教终境，文化对应可借入虚构；不能以非同一性概括禁止。此处选Extinction只因冷峻、直接传归灭与有限脱出阻滞语境，不声称别路线总错。法则干扰、费尽心机与侥幸同在；不知道来源、全范围、触发、灭魂率，未把王林写成已掌控法则，也不因灭字宣布零幸存。
+
+许立国实读保留n原件`M3-N2N4-0080-20261007-bounded/original-evidence/01a11438-38e4-70f3-97a4-b78922e15bee/remaining-originals/item-decisions-53F5ED65DA6B.jsonl`11姓名选择／六检／通用披露／use绑定与当章无局部override，当前next-locals reading /10所指`M3-N2N4-20261011-0080.final-20261013.producer.json` /10选择与actual_uses元数据，加dot-20261028 A /10（90C8F9E9…）：Xu Liguo，Xu姓、Liguo名。未把巨大未来称呼表的截短显示冒全部实读；其旧actual-use-current原件本地未取得，不声称新读逐锚map。290P7原段实际已读，直接姓名按当前有效接受链与本地声源使用，无新全链验证。
+
+魔头另实读SPECIES `producer.md`37／67／69／73（255F004B…）、`decisions-inherited.md`20及`adjudication.md`13（51B40B01…／0C09020A…），当前P/A /9：fiend，a fiend／fiends，非头颅或全书邪修辱称，许立国现在的fiend与后剑灵阶段不抹。游魂真来自outer-region battlefield，P4／20明与魔头比较的敢战和抗术性按当处保，不由共享源体或名字硬删差别。古帝Ancient Emperor沿本人229已经读过的有效称形，P6只说肉身遭噬，不另宣永死。
+
+Chihu实读PERSONS `current-decisions.md`58及`inherited-producer.md`75、当前P/A /116：整名不拆Chi Hu，Brother Chihu源关系外接；P37自报之前仅族人。Giant Demon Clan实读SPECIES decisions16和当前P/A /5，不troll、不保证同姓、非地狱种族。Zeng Niu实读WANGLIN `counter-review.md`37及当前final-m2-promotion P /2选择／A /2完整继承（B045A0D8…）：假名姓名外壳、Brother Zeng，不能据假姓确认家世。
+
+Heavensoul／the state of Heavensoul实读PLACES W producer210／use-review255及当前m5-three-existing /241所指保留C7CB673C原P选择／owner、当前A /241（CB9D7C56…）。王林摇头不语，叱虎仍推他是五级国核心弟子；这只是叱虎的推断，不偷偷给王林增曾家出身。巨魔族作为四级国的本处政治转喻，不把所有clan都变国家。
+
+P1上万、P3逾十万收集／只带出这一万依源保，不校成上一章一致；P18约三分之一御火、其余三分之二扑人、七八魂入体、火灭三丈、有人魂战死均保。法宝小鼎被夺后灰衣人改投漩涡而失败，未说已启动成功回星。P51神念记录图像按当地功能写picture recorded through a thought，不造神识实物、不冒全书神念＝spiritual consciousness；所见三剑仅相似，仙玉整棺为王林条件判断，尚未揭记录者姓名。P55数珠植物保plants而不校源新数；邀约地点未发现之断言仍由叱虎担责。
+
+## SU291 — The Dwelling's Location：已完成
+
+86段及题头完整draft，逐段中文对回与连续英文顺读完成；独立A到后将291P65／75完整载体原字接回并复读其声源／承接，未变全章不重复自核。unit critical=`E6CAE5341DA02507140EBE7E5A33A9CFD29536691F96D6F4B5BB1DB53A361D48`。
+
+新两名依本批前节已完整实读的正式P／C／A接受：Mallow Water School保源葵字意象，不暗校成癸水／Yin Water，不指定植物种或证明葵癸绝无竞争；Shattered Silver Planet仅星名，不宣星球已毁、盛产银矿或银质地理。P65自报门属与P75未来有机会造访才款待分开，visit us on不是宗门统治／出生证据。六载体独立A均accepted无文本必修，本章接入不外溢成无锚别名。
+
+Sima Yun实读`M3-N2N4-20261011-0078.final-m2-20261015.producer.json` /11（40F771FC8945E16F997A1D27CB0EEEC772D1552B77771F20106C69B24C04E666）、同stem A /11（1E4EC7984E46F836EDFC44AB53C3B2E48F3CB1BA5AF927B0D6B7B64ABB53B67F），及`M3-N2N4-0078-20261007-representation/counter-review.md`35（ADB5533327B5634ADEB8170532C05FF9C6EBFA75C4641E6D385AF99DFAD601DC）。本章P65唯一独立自报，不计司马云南前缀、不并别司马；此前白衣青年不提前用名。另一嗜血青年全章未自报，未偷填后出身份。
+
+问鼎实读当前0079 cultural P／A /28 NOM355、保留`M3-N2N4-0079-20261011-remaining/P-n-item-choices.jsonl`的NOM355完整条（71385459C112CF883708F83C6C5E6683AED6961B753DCEB72BE1A851C96A4563）及同adjudication.md25／59（66A59021EB6C4E111836AAA862177DC67C7C3CA134B1F9F61E593E7A1E698CBC）：Tripod-Questioning Stage，保问与权势意味，不Tripod Quest寻器旅程。当前A /28（485A43C1…）完整继承。此为P14实境阶，普通问鼎天下竞争或晶石器物不是该阶；不借不相干的False Completion条改大圆满措辞。
+
+元神／仙气／仙界之气与仙玉沿本批已实读的CULTURE、MATERIALS完整边：P7 original spirit出体，从其眉心逼出米粒晶体，神色萎靡后回肉身，隔许久才肉身睁眼，未混神识／元婴。P11只有化神后期尝试婴变才试吸仙气，当前化神初期反如毒物；P15危害不因上一章得晶就变安全升级。BL producer351／353的本段阶段限制实读，晶体作crystal of immortal qi普通构式，不把每种气晶都改仙玉。P13万年门派存量／天资弟子及长老配给各保条件，不补无限仙玉；P19婴变后不再吸灵气沿当地原说，不扩大成所有阶段普律。
+
+天宝上人／射神车沿本批292节记录的实际完整AH、W与当前P／A准边。P24孙雷先前猜铁片是防御仙器被现在所见否定，不倒改287猜想；P27若铁片记述真实才价值连城保条件。P29起自铁片自署，P30为延寿炼器而飞升、不热衷修炼的动机是记载；P31器名复数不提前泄三车，P32灾变前离开且生前未回不擅补死因。P35大多材料已绝而现在无法重造，不发永久无替材的全书规则。
+
+P40想往西但落点随机，反复尝试才至西部；P43漩涡之上平台与前上下表述不强校，写platform at the vortex保同一通行节点。P5阵发依明显传送语境作teleportation formation，P44随即的落点承前保随机，P85空空入洗写stripped bare，均未改源字。P53大手擒住后对方身形散成虫逃脱，非已死或出现新分身实体；P57／58各称晶石属己，保持争执无旁白裁产权。P63轻蔑弃晶和P77little bastard辱骂强度保，不据辱称判少年年龄／种属。
+
+图样P69三十多块、P70二十多、P72二十一块／八重叠／五属西面各按源，不算成另一个净数来校原。复制后抹去多余只为与对方数目相当；P81第三块西部碎片、虎形断峰两半与裂口洞府保持。空洞表面未找到物品不提前泄第十暗室。拿晶归还、交换图样、青年恨意、查洞无获、末目光骤凝的动作与认识顺序已经逐段核清。
+
+## SU293 — In Love with a Corpse：已完成
+
+64段及题头完整draft，逐段中文对回与连续英文顺读完成；独立A到后将293P58／59／61完整载体原字接回并复读说者／指代与相邻承接，未变段不重做全章。unit critical=`5A1DCC423852ED101714FE4ED45B9E4A12C47D10DED74F54357B491A11BBC7CE`。题名保恋与女尸的骇人并置，不改临床诊断或温情避称。
+
+Founding Ancestor Xiyu与Ancestor Xi沿本批已经完整实读的正式P／C／A；源P58习语始祖、P59／61习祖确为所据表形，未私校别字。Xiyu整体结构未知，Xi仅此处短称、不判已知姓；Founding Ancestor是其族尊称，不证生物祖系、唯一始祖或已死。P58亲自复制为叱虎声称，P61亲眼所见可信为红蝶判断，非旁白证明玉简绝无误。比她师父辈分大不改成她师父的师父；他老人家支持he／his。本批C/A接受的六载体全接回，仍不由局部命名接受把章稿升approved。
+
+Ting'er实读PERSONS `M3-persons-20261007-complete/inherited-decisions.md`162（C2DE3DDC8296CB157CA9E59E9B847524E38FC3D3D1A548D377E371E06578F966）、`inherited-producer.md`73（3162554030AF5E430D97F93AFE24011A8CDF2310493117B2B27939C005E52F16），当前cultural P／A /115（766E0B82…／6F33D5AF…）：Ting'er亲称，不Little Grace。P14中年人自选此名，P28初遇已尸，妻与相伴来自他的独白，不造女方认可／结婚事实／出生本名，也不提前灌入青霜残魂。前31段中年人仍无名，不提前用后名。
+
+P4／9／11／25明确自语，P15／31低声呢喃，英语保对尸体说话与自说的声源。P11首次明确死亡不回避；P12肤白红润可误作活人仅比况，非复活。P18／31your husband在其自称之内，旁白不认证夫妻。P16my position of power in the school不补掌门头衔／宗名；背叛师门不擅给罪状。P19画眉，P20—23连续喝问独立成段且保递增力度；P24扔笔摇晃尸身的暴烈不软化，P25三声kill保重复。“I know I'm not mad”属于人物，不给医学诊断或代旁白认定。
+
+P26家中术法不等尸体有命；P27秀床仅bed不编绣物；P11／19神情按完整爱慕语境自然译，不改源字或另造粗疏审裁。P28长久相伴仍由其说，P29抚摸未增性行为。前景三人争仙气晶粒、蓝衣人制止纷争、尸床独白转王林洞府，叙事切换完整，不让两场角色互认。
+
+后半保王林当前化神初期、后期可再试吸晶的条件，P34司徒南或能在以后婴变醒来未改成现已醒。Situ Nan沿本人256实际读过0078 /0完整边；Li Muwan沿既读0080 /13，未因是旧角色声称重读未读逐锚。P35水到渠成作When the time was ripe, everything would fall naturally into place普通比况，不额外设道法名。P36药草为李慕婉炼丹提高她的修为，P37当前王林重在感悟，P38仙丹另论；Pills were not the Great Dao是当地判断，不写所有人物所有丹药无效。
+
+P42七日、期间杀来窥伺者不另造fiend魂实体；P44七成把握留他的估量。邀友P47先未名，女修P52现形，叱虎P54心中辨认明确标为he thought，P55才开口称Red Butterfly。红蝶完整PERSONS /10边沿本人265实读，不Hongdie；P56雪域国天之骄女不变字面的Heaven之女实体。
+
+雪域族the Snowlands people已实际读PLACES W `use-review.md`257／342（C4F6AFC44A94F82CDCBAD9AC9F37DE137ABEC9AFE9FC8DB787684464444F8A9B），与既读current /41雪域国共享根，不抹族／国差别或保证全员同血脉。P59仅在Vermilion Bird Planet上这两修真国以部落形态存在，不宣全宇宙只有两族；P60联盟为其政治关系，不合两owner。P62叱虎担忧红蝶取棺后自己想取三剑会让曾牛落空，仍是打算而非分赃已定；P63提出再邀一人、P64红蝶问谁，保末悬念不添答案。
+
+## 本批收束
+
+SU286—293八单元共505段均已由本人完成完整英文draft、逐段中文对回及连续英文顺读。五个先行单元不含后出四组依赖；四组现经真实独立C／A接受，290／291／293六载体已原字接回并复核当地声源与承接。所有unit仅draft，正式notes同一地址。源及旧冻结版本未改；本累计版逐字保留前版前缀。交付不等于M6认可；本职不写正式表、不写Git、不为八章另建PCA或锁包。
+
