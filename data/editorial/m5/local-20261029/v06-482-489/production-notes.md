@@ -59,3 +59,41 @@ TECHNIQUES.m5-eight-source P/A /226、/362及原selections／dispositions L228�
 P11地龙之筋在被杀妖龙与抽筋炼鞭上下文作普通 earth-dragon sinew，不另建立物种owner／神器名、不从“地”补地元素机制。源P15“第五道”与后P20／24／35“第一道”封印竞争均保，不替作者统一顺序或把后段五链说成另一套已证机制。P56前提、P61指名、P62长意境名与P70中期揭示各守其时点；未以源数目张力虚构额外封印史。
 
 2026-10-29T02:42:59Z：本人确认新增SU484／485完整JSON（142段、两题）和本累计说明准确冻结；前7373 B严格保留。现本批实际已冻六章380段／六题，488／489虽有全篇工作稿，尚待自核与具体局部边，不预签。
+
+## SU488 — One Too Many
+
+74段与题名完整；本人逐源对回于2026-10-29T02:44:22Z完成，连续英语顺读于02:49:42Z完成。03 A到后本次仅核P6完整载体及P5—7邻接；新共享阴阳准形只在P10核必要邻接，不重跑未变全章。
+
+本次全文实际消费 `local-issues-03/adjudication/adjudication.md`（12709 B，SHA256 `68B3F3E0D4C54042128D6351BFB7514D5D3A7AAE7B4524F00B7C50CA0B1E3887`），P6原target_en逐字接回。War-God Chariot是在本次明确保战字、保未知的有界接续，不冒旧W条件早已无条件解除；常规God-Felling Chariot不改，三辆不并，当前回指已有车而不新建第四件。第一封印仍按本句，485第五／第一竞争不被倒修。
+
+P9银龙罗盘沿ARTIFACTS /47及原three-natural artifact-naming.md L419的the star compass in its silver-dragon form，非活龙或另立一个大写Silver Dragon Compass头。Nine-Turn Immortal-Refining Method本场确九转，不能用王林先前五转或虚张六转截断；Golden Immortal power与Immortal-Devil Body沿此前已实读准根，各施术者不同。三千六百与另多一人、初见闭目静坐到后现杀机的次序保持，未提前替灰衣者解身份。原本尊的杀机与眼前所见差距为王林比较，不写全书无上战力。
+
+### 488P6 完整不可删源注
+
+The Chinese calls the chariot ‘War-God’ here, rather than the usual ‘God-Felling.’ The passage points back to the chariot already in use; the difference in wording is retained, not resolved as a different artifact or a correction of the Chinese.
+
+## SU489 — Slaughter Sword Method
+
+68段与题名完整；本人逐源对回于02:48:08Z完成，连续英语顺读于02:49:42Z完成。题名Slaughter Sword Method／正文Immortal Slaughter Method沿TECHNIQUES.m5-eight-source P/A /44／43及原selections／dispositions L46／45，保同一传承的源面差别，不另造第二套法门。imprints of life沿ABILITIES /15及原P L241／245／408、C-item L22；当前防守与星毁不伤之说仍属灰衣人，不提升成译者认证永生。Stellar Affairs Office沿TITLES /194、原AH P272／A AH07及item-A113，职司与所在赤系峰分别表达，不加联盟全制；Spiritmount沿PLACES /269、原W L315。独山之角沿原PLACES use L435普通the corner of the lone mountain beyond the Eastern Sea，不另造独山名。
+
+P45完整target_en逐字接回03 A准载体；该A新确认时间字面在幻想语句中可成立，斗转星移亦有时序联想，不能以未述具体机制排除time。surroundings是有损的场景重心选择，非“无损最低义”或证时间错字；本人继承此独立A的限制，不冒已亲读A所用外部词典。触碰／视野变化／回塔先后保留，原时间表面与未知必须连下面整注。
+
+P48关于第二元神与分出的缘由仍为天运子解释，P49王林未全信；不凭通顺认定身份真相。P38飞灰按出雾、灰芒飞至面前的可辨动作译，不额外补飞回；P52手上／入袋依句内取舍保不戴而收，无中文改字。P51紫系老二保Second，不换前章排行或追加孙云姓名；P56六级以下按sixth rank or lower，实际选第五级不反证上界，红星日不加日期机制。杀戮出手不留活口要求、王林拒学、对方转而给简均保原次序，不替人物调和动机。
+
+### 489P45 完整不可删源注
+
+The Chinese reads ‘the seven-colored time around him.’ ‘Surroundings’ follows the spatial sequence here and the preceding ‘seven-colored world’; it is a contextual reading, not a correction of the Chinese. Whether ‘time’ is intentional remains unresolved.
+
+## 488P10／489P48：共享阴阳扩面的实际应用与完整必注
+
+本人03:18时段全文读 `data/editorial/m5/local-20261029/v06-498-505/local-issues-02/adjudication/adjudication.md`（13855 B，SHA256 `5FA3E60F335A145F7EB9DFC3C396985CF88C9BFE232C30027EB988332805121F`），并实际读其P1第一完整record的三载体／整注／理由、P2与P4全文，及原CULTURE P-BZ-use-decisions.md L208完整。没有冒读P1另外两记录原件、P3或C全文；共享A的其他题不转署本作者。准确P1 SHA为EDE98556DDF7C870B3F3DB4B1FD8424C07955379A1E99771169C36285CE2DC99，后继及旧准根身份沿该A准确表，不重抄全链。
+
+两处同是四构件／二意的复合应用，采用 **the paired understandings of yin and yang, of the insubstantial and the substantial**；相对旧working只two→paired、第二对前补of。488保摸索／领悟／三涅层次，489保分化的原谓词，不移501的stepping beyond，不偷换阴虚／阳实境名或Second Step，也不把元神指定为哪一侧。因此是相同准形的本职新句应用，不冒共享A已经逐字审过488／489。原完整共注如下，两锚共同适用：
+
+Terminological uncertainty: 阴阳虚实二意 combines yin/yang with the insubstantial/substantial and explicitly speaks of two understandings. The English retains both pairs and the number two without resolving their internal correspondence. It does not silently substitute the later names of individual stages, identify yin with the insubstantial and yang with the substantial, or equate this expression with the whole Second Step of Cultivation. The source's local claims about entry, progress, and lifespan remain as stated.
+
+Local application: In 488P10, exploration and comprehension remain distinct in the comparison with cultivators beyond Tripod-Questioning; no stepping-beyond predicate is imported from 501P30. In 489P48, the division of these understandings and the separation of a second primordial spirit remain Tianyunzi's account, which Wang Lin does not wholly believe. The English does not identify either spirit with a particular member of either pair or specify the mechanism of separation.
+
+## 本批完成冻结
+
+2026-10-29T03:29:50Z：本人确认新增SU488／489两完整JSON（142段、两题）及本累计说明准确冻结。旧10032 B说明前缀原字不动；本批SU482—489八章522段／八题至此全部完成本人完整中文对回、连续英读和实际局部接续，均为M5 draft，非整章／全卷approved。原P、后继、C/A和中文均未改；root唯一正式组合、登记和提交，无需未变字节的重复post-copy cmp。停止自扩，等下一明确范围。
