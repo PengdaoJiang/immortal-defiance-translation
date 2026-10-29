@@ -112,3 +112,38 @@ The raw JSON delta is exactly one deletion of `folding ` in P56; all other bytes
 SU705P51 source SHA `4F39C807AC730489AD22C89730CD10A5C74B967B8DB1E779F83685BB58900B8F` reads `贪狼获得的，自然并非是真正的山河天道图，而是拓印在了一座屏风上的印本。` Its unfrozen full English now reads: **What Greedy Wolf had obtained was, of course, not the true Mountains-and-Rivers Picture of the Heavenly Dao, but an impression copied onto a screen.** Only the same `folding ` deletion was made. The previously frozen four-source P does not contain P51 and is unchanged. This is not a new fifth source-issue carrier.
 
 Five units are now delivered (700,701-r2,702,704,707). The remaining three complete/selfchecked units (703,705,706) depend only on the four exact source-surface proposals already frozen; none is called accepted before genuine C/A. Old frozen candidates and all earlier notes remain intact.
+
+
+## SU703 / SU705 / SU706 — actual independent A consumed; final three drafts, 2026-10-29 16:13 UTC
+
+I, `/root/draft_su270_277_scenes`, personally read the entire effective four-source A and the complete original P at 16:12, then compared the effective carriers with their unchanged worktexts and the complete Chinese neighbors: 703P52–55, 705P9–12, 706P60–64. I inherit my genuine whole-chapter source comparisons and continuous English readings documented above and in the original stop record; I have not claimed a second reading of the unchanged 195 paragraphs. The three worktext hashes are unchanged from that stop. All four accepted English carriers are already exact in them, and the accepted heading is used verbatim.
+
+Formal A: `local-issues/adjudication/adjudication.md`, 13744 B, SHA `F188321A1A545342B82BEA1B0AD01E0C71C564FD5934BA09214FC28A4BC3B51B`; distinct adjudicator `/root/adjudicate_m4_local_successor`. Its effective C is `local-issues/counter-review/counter-review.md`, 12808 B, SHA `CC319E77EC72B868B1A5511FEED9F9B3DC1CF1145BD055B3B81712B96FF72BCA`, actual C `/root/adjudicate_new_name_packages` (the task name does not change its role here). P remains 11823 B / `3C13BA45C2B27E3E38377D4D6DFA5E1529B51F8380BE0791AAF6DE250126D8FB`. No new whole-chapter approval is claimed.
+
+The A accepts four English-plus-complete-note joint objects, with no required revision. I preserve its actual distinctions: the 703 opening discrepancy is not proved to be a typo; innate/acquired remains a legitimate alternative. The extra 天 in the 705 heading is omitted in running English, not adjudged meaningless, and Heavenly Greedy Wolf remains a possible modifier rather than necessarily a new identity. Soul arts preserves 法 but does not establish a new named art or a world mechanism. The printed Wang Lin is retained without certifying a separate soul; a transparent Wang Ping reading remains defensible, and P63's two is not necessarily a total census of the bead. No Chinese, source anchor or accepted name root is changed.
+
+### Four complete inseparable reader-facing source notes
+
+**SU703P54**
+
+> At SU703P54, the Chinese opening reads 雷分先后与后天, with 先后 (“earlier and later”), while the explanation in the same paragraph subsequently contrasts 后天 with 先天. The English follows that paragraph's explicit distinction between thunder manifested by supernatural powers and thunder arising naturally from heaven and earth. It does not resolve or amend the different opening characters; the literal “earlier and later” wording is not represented in the running sentence.
+
+**SU705 heading**
+
+> The SU705 heading reads 天逆吸收与天贪狼之宝. The English title leaves unrepresented the 天 immediately before 贪狼 and uses the already established Greedy Wolf for the character whose treasures are examined in this chapter. Whether that additional 天 is intentional, belongs to a different segmentation, or is a textual error remains unresolved; the Chinese heading has not been corrected.
+
+**SU705P11**
+
+> SU705P11 prints 魂法, literally “soul arts,” whereas the immediately preceding paragraph describes 魂魄, “souls,” coming from the banner. The English preserves the printed 法 rather than replacing it with 魄. It does not establish that these are a separate named art or certify how arts could become chief souls; whether the wording is intentional or a textual error remains unresolved.
+
+**SU706P62**
+
+> SU706P62 names 婉儿 and 王林—Wan'er and Wang Lin—as the souls within the Heaven-Defiance Bead, and P63 refers to “those two souls.” The translation retains that printed name. SU707P24 separately names Li Muwan's Primordial Infant and the souls of Wang Ping and Qingyi as still within the bead. The difference is unresolved here: Wang Lin has not been silently changed to Wang Ping, and no separate soul of Wang Lin, newly identified occupant, or corrected total is being certified.
+
+### Exact frozen complete-unit handoff
+
+- `SU-000703.json`: **19075 B**, SHA **A951027BAFCC83FDFA24741BC59278860C6C6CAF572E4BF752C50CC0EC6703F2**; 60 segments; title **The Lightning Prison**; critical `69C6A1B35E6CA66637202002D7ADB3FFDA72B22C1B51F5D82CCC36163E5D7444`; source anchor `D747CBE99376B626B2CF0691A6217A2DBFCC1E828BFEFD034776CB3C726902DF`. Intended formal target `translation/en/units/SU-000703.json`.
+- `SU-000705.json`: **20442 B**, SHA **B1FE9FCD2A541E9E7E0F7915B46F412AD6FD08C9F4F3C54EC2337F16AC72B9FD**; 65 segments; title **Heaven-Defiance's Absorption and Greedy Wolf's Treasures**; critical `0F94257A710F94E591E8F973BA87216FB8A5E4AF484D06174E820BBD3E94417E`; source anchor `E44F14724E6816AD358ED6F1D3D81C925D947E7D3C4026813731A4AFFD2A7242`. Intended formal target `translation/en/units/SU-000705.json`.
+- `SU-000706.json`: **20338 B**, SHA **9FE884634EB47DAC4652955B8889D60BA95C7E2460843D557761237E4674085B**; 70 segments; title **Heaven-Defiance Made Complete**; critical `5A4979FEDEDE6F178E35892FF016851AF5BAF5EDFC06E9127EC0E24AF675D4B4`; source anchor `76EA77ECB2CADF20CCE21622D15D091BCAE8869B7AACD54C28451755727FCBFC`. Intended formal target `translation/en/units/SU-000706.json`.
+
+I personally confirm and freeze these exact three JSON byte sequences and this cumulative notes successor. All eight units / 513 paragraphs are now author-delivered; root alone installs them. Prior frozen JSON, worktexts, P and notes remain untouched. This notes06 preserves the entire notes05 prefix. Each draft carries the stable notes pointer above, including the four mandatory complete source notes; none is represented as whole-chapter approved. No local hold remains in this batch. New SU708–715 work is independent and has not been counted as complete.
