@@ -47,3 +47,22 @@ Nine-Turn Immortal-Refining Method是真术名，无名禁法是仿法。当前A
 源面记录：P40原“下品下术”未改。准确当前TECH40 item已明确处分本锚为下品仙术、师尊传授仿法，本译沿此当地意义写low-grade immortal art，保四师姐记录内转述声源。P52原“九转炼仙术”写小写描述 `this nine-turn immortal-refining art`，保术面和当前练习过程，不新建或冒已裁正式Art别名，也不据此让王林忽获真本。P44判禁法为真是他排除欺骗的判断，不是取消P39–41仿法性质。P3“月前”译a month ago，P5／P15三个月照三个月保留，不为了时间连贯擅校中文或改成同一说法。P5赢变在当场已明阶段承Primordial-Infant Transformation，未新立异阶。
 
 PLACES57／58的实际薄ref已按明确340d9c4e原字读取至C7CB673C39D4D91A5441E290A7F29361AD65BDAA70F1224D27D31A45FA4EAC6A对应两项及currentA，原W producer301／303、use416–420实读：Purple Lin Pavilion为原居所改名后，Ziwei Pavilion是另一住处，不译成植物／星座或凭薇字宣称取自白薇。MEASURES currentP/A3完整实际读：shichen；incense-span沿本人已读准根，不折成分钟或double-hour。全部神识逐处spiritual consciousness。
+
+## SU474 — The Birthday Feast（57段＋题名）
+
+- 本人先前已完成全源逐段对回；本次只接回实际新裁载体和必要邻接，再于2026-10-29T01:21Z完成全章连续英语顺读。前三个月吸收仙力、赵星煞自语、金魔子来访和七系／总宗宴席由同一章连续承接。仍是完整draft，不是整章approved。
+- 本域local-issues-01/adjudication/adjudication.md（8306 B，4B7D430900777B06D10A9EFC4727442E9156D9FF7509C9C68CA893F7DE20F35C）已全文消费：P29原完整英文及整注原样接回。必留源注：474P29原字为“你我本我怨仇”，本译据紧接“但你千不该万不该，与我抢夺这天运七子封号”及赵星煞自语，把前句理解为原本无怨；英语否定是有注的当地释读，不是已获中文改字，也不将赵的自我辩解认证为双方事实上从无冲突。肯定旧怨的竞争解释仍存在，不称源字已经修复。
+- 本域local-issues-02/adjudication/adjudication.md（8860 B，D63844338C796909EAFF9BC42E37F28BE509D3C09FB486D5B0C2A8E21E5327EE）已全文消费：P30采用proposals-p2.jsonl的完整target_en，首句emerge from不再沿旧choose指定紫系选任主体。the Heavenly Prison为惩罚去处，不证天界地理／司法制度；百年闭关、第五第六性别未知及赵自认必得封号均保。P29链不重开。
+- P43实际继承新准局部判断：data/editorial/m5/local-20261029/v06-458-465/local-issues-03/producer/proposals.jsonl（11362 B，A66CDF6B726BE6921AB9216B9DB1FD3A41BAE52FDADAE5B5FF71BF69401C8206）中461P19整条及必要邻域，与adjudication/adjudication.md（10054 B，2CD1DA70E84C9696BECE1B09802C68F129F3EBF9348EB294A311F43774754502）虚实完整处分均本人实际消费；不把他人461全章阅读归己，不称旧A已审474整句。小写the paired understandings of the insubstantial and the substantial保二向修炼领会，不新建独立境阶。
+  本锚必须保留的范围说明：虚实二意与别的修炼门槛的精确对应仍未确定，不能默换阴虚／阳实或阴阳二意，也不等于整个Second Step of Cultivation。P43的“超过”与“那一步”保金魔子修为的传闻口吻，不替他鉴定明确境界或补出第三步名称。原461另述Nirvana Shattering的已准span不转入本段；其全部未决限制沿用。
+- 当前赵星煞／金魔子／云罗宗、天运七子及七色分支准根，实际读取与未变继承见前节475—478。另已读CULTURE /51及P-BL-use-decisions.md L202：P11仙环是饱和仙力之reserve构式，不另命名神器或补循环机制。P33缓缓接近／后句速度快均原样保有，不擅消解；P50将七星组织驻地写作star-like points，不另造绕行行星。新局部词句不是旧A整章认可。
+- 本人准确冻结UTC：2026-10-29T01:22:40Z。本累计版本严格保此前10664 B前缀；只新增本章已完成事实。
+
+## SU481 — Lingtianhou Again（64段＋题名）
+
+- 本人完成实际新源阅读、完整制作，2026-10-29T01:23Z逐段中文对回及连续英语顺读完成；接480讲道尾端，三天讲道至仙术示范，再到凌天候到来／弟子被摄升／麒麟与魂幡回应，未借482后果倒填。
+- 实际消费TECHNIQUES.m5-eight-source现P/A /41及原selections.tsv L43，必要item通过明确Git340d9c4原TECHNIQUES.final P（51EEEA60290C2F1CEB057847EC2943C5759D31854241E7F35488A46B9823182C）/item_records/41/exact_current_projection/item读取。Immortal-Guiding Art保天运子自述在废弃星球取得、研究得古时引度修士之用；不写召来某位仙人、不保证现世仍完成原用途。middle-grade是这次明确仙术品级，非修者境阶。P58引度为当地施术喝令Guide them across!，不是另立新术名或已完成抵达。
+- 实际消费ARTIFACTS.m5-eight-source P/A /232、/138及resumed-natural-producers/artifact-naming.md L134/L127（5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6）。Second Sword of Rain为481明确认出的蛇形个体，Immortal Swords of Rain为系列；剑与剑魂分开，不据309喝令把天墨子／凌天候两条取得链合并，不补编号第一的另一剑。沿当前owner的具体后继限制，不把原item历史说明当推翻后继。
+- 实际消费SPECIES.cultural P/A /11及decisions-inherited.md L22（51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984）：qilin beast保实体、魂、城体拟形分别，不译unicorn，不强加仁兽性格；本段是光化巨兽，不并早期城体或仙麒兽。P64只写尊魂幡发出咆哮，不替原句指出幡内出声者。Golden Immortal power、魂幡和人名／组织准根按本批前节及本人未变旧读继承，不重宣481整句已独立审裁。
+- 必留源面说明：481P12生成中文确为“仙玉”（段SHA192E6B20CD97DC0B9A5AAEC686A51D673603A62D9351143E7EBD281134EB9577），前后P11/P13均谈仙术。本译保immortal jade，不默校为immortal arts，不补两者为何可相比的机制；这种上下文张力仍未解决。此为忠实保留可译原字，不冒中文修复或另件旧A处分。P28个人修为／宗派实力的比较对象依源保天运宗，不暗改天运子。P54六宗按已准七支体系继承为branches，非新六个独立门派。
+- 本人准确冻结UTC：2026-10-29T01:24:22Z；累计旧13585 B前缀不变。此单元完整draft就绪，479/480尚未冻交，不随本节预签。
