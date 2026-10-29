@@ -86,3 +86,20 @@
 P2—4原文三层／三印坏一与上一章二印二层的张力原样保，不暗补第三道发动或改数字；普通显性冲突保留无需替源裁新字。P40先震开数百丈再写百丈空区，P41百丈大小、P42距百丈分别保，不偷偷定半径／直径；P46胸→右臂→左臂的原路径也不因异常而校左右。P47无声与P48肉耳不闻但元神感受成解释关系，不删任一层。P36骨／髓侵扰比喻保追逐者难摆脱的声源，不认证病理或另造术；罗某仍第一人称，直系弟子按普通承传关系，不与registered disciple或已登正式名号混并。P25—26对方退却原因是王林推测；强有保命物的假定不成作者额外保证。末段只到鬼影吞剑光、弯刀穿体无效及本体丝护，未扩514。
 
 当前冻交为506、509、510、511、512、513六完整章345段；507／508完整工作稿共125段已各自全源对回和连续英读，仍只等两源点真实独立C/A。既准输入的本批必要全文用途现已消费，507禁法之矛已回接准确复数Spear of Restrictions，不把名头许可当长毛→矛源修裁定。未冻结两章不计交付。
+
+
+## SU507 / The Valley Elder；SU508 / Breaking the Formation — 2026-10-29T06:04Z
+
+两章本人完整工作稿原全源对回及连续英语顺读已完成：507在03:48—03:49Z，508在03:51—03:52Z；04:18Z又核必要准根／邻接，04:19Z只读映射QA通过。此次没有把等待裁定冒作已交，也没有重做125段。06:03Z实际全文消费本域 `local-issues/adjudication/adjudication.md`（12294 B，SHA `7C8CA1793D7BBFFC988630CB55D06ACB3712E391453AFA63B729B2351C13FC38`），真实A `/root/adjudicate_su310_local_names`，C `/root/review_v04_envoys_and_heads`；本人P身份仍 `/root/complete_su220_draft`。之后只对有效段、完整必注及507P52—58／508P9—12必要双语邻接实核，未冒全章新A。
+
+- **507P55**：准确采用本域 `local-issues/producer/source-proposals.jsonl`（10405 B，SHA `0DABA4736318C29C9BCF3B4735574F82E89DD775930FCE4BC50EC3964DB55D97`）第2记录的完整句和完整必注。毛的毛发图像由必注保留；连续凝矛／此矛／投矛只支持本地spear读法，未修毛→矛、未认定材质、未增毛发武器机制。黑色／三zhang／臂粗／右手均与源相合。P52 **Spear of Restrictions** 沿本人此前完整读TECH387准边，不由本A新择术名。
+- **508P11**：采用 `local-issues/producer/source-proposals-p2.json`（5683 B，SHA `BBEA5A8B6A4C450479D836C099DFE824A7C4A76EACC287D720CB90B1BD5FA6F6`）的完整正文和整注；P1该段旧地名已退役，不与新注混接。血字残串／blood characters字面／学自竞争重建继续公开，未造媒介、老师或血字术。PATCH-GLOBAL-0153只已修盘膝坐下，不修血字。回溯推衍起点与连古修也只是掌握非自创的叙述层次保留。
+- **the Ancient God's Domain**：05:50Z本人实际读当前PLACES.m5-three-existing P28全记录与当前A28（P `D0792B0B36D25608C3D5231BCB552126C6B3408459702C967A22EC16CCF32948`／A `CB9D7C561C3D25F3550C6206BF458AF11DC57616C7CC90F1593B1FEB43F58E10`），原W `M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md` L114（`B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE`）、同域 `use-review.md` L135（`C4F6AFC44A94F82CDCBAD9AC9F37DE137ABEC9AFE9FC8DB787684464444F8A9B`）。正文与注的唯一P2改动回此既准称面；单数关联／总域与关卡尸内层次保留，不重裁源残接。
+
+两章其余已自核部分按原工作停点继承：507谷中出击与防御的前后手、Ouyang Hua／Luojia Valley对象及被迫试探保各自知识；508推衍—破阵—制伏／留手的动作推进、Heavenly Dao的当地概念不改后见宇宙实体。神识spiritual consciousness、元神original spirit、神通supernatural powers及仙力／妖力区别按本批实读准用；不使用旧Land变体，不以限制术通类组句冒命名新owner。
+
+06:04Z现成 `validate_translation_units(..., validation_only=True)` 再核两份最终准确JSON：60/60与65/65，一段一映射、题名齐、全部非空，各0 errors／0 warnings；实际critical结构、manifest源hash和每源段hash重核一致。最终冻结：
+- `SU-000507.json`：19253 B，SHA `C9D7A4A0BD271ABC7A28CAEB31EFF6B732364FFA37CBCD8815E33E873BD78130`；源 `247CDF16F234DD0F689347B5AA306711F84F437E4D3B0829EECC7B7670473F9F`；60段完整draft。
+- `SU-000508.json`：19867 B，SHA `E9E0D61E7182F763ABD4830D233F5243A9CCCB58460D616667768C29290BFC59`；源 `312AFCAA2BAB329D263D5C31FF29C9E4541080EB51DC5EEEEACEB55A8278170F`；65段完整draft。
+
+本人确认以上准确最终字节及不可删segment.notes，供root唯一安装；本批八章470段现全部完整冻交，仍为draft非approved。两个消费hold闭合而源面未知不消失。506P2/Tusi是此前真正旧许可继承，不列作此次A新裁；先前六稿及本说明v6完整前缀均不改。后续新批530—537另域，不并入本批完成数。
