@@ -29,3 +29,14 @@ Newly consumed exact current roots: TECHNIQUES.m5-eight-source P/A52 (NOM601, Th
 The title uses ordinary transformation language, not a newly named mutation category or modern biological diagnosis. The thunder's apparent snakes/dragons and the ghost/wolf sounds remain similes. No substantive local hold remains for this chapter. The preceding4596 bytes remain unchanged; no completion claim is made for636–641.
 
 Author freeze: 2026-10-29T11:10:31Z. SU-000635.json: 12569 B / 852031AF0C4D8E3BCA94C879E50AE038F2216828A615A1350D826AF77A208391. Validator35/35, title present, no errors or warnings.
+
+## SU637 — Refining an Immortal Guard（本次完成）
+
+本人完成59段与题名逐段中文对回、随后连续纯英语顺读；冻结UTC 2026-10-29T11:28:23Z。634/635已交段不重做。636的66段也已完成两种自核，但其中P25/P31仍待本批local-issues-01真实独立处分，未列作已交稿。
+
+- 637继续636的证词，不把灰衣身份或吞孙云的记忆升为客观认证。P1保“不似说谎”；杜建把所在误作王林密府是其内心判断。问鼎赌命、救命之后的仇/谢/悔/惧并存；千年自由有“若不死”条件，王林没有正面回答能否保神智。不将受胁迫的杜建与忠从换修为者写成一律自愿。
+- 新实际消费ARTIFACTS当前P/A55（NOM619）完整必要item/selection/promotion/A，沿AY原`m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md` L362/375（5340299A…53F6）实际完整读域：immortal guard、lower-grade；不把后章金银铜铁肉身强度压成分品。本章毁神识留灵智，最后定义不冒全书mindless准则；三步炼身/磨神/枯器官保先后和失败条件。
+- 本次实读CULTURE当前P/A74、76：original qi / primal power；原`M3-cultural-20261011-complete/P-BZ-producer.md` L28–29及`P-BZ-use-decisions.md` L9/109/133，后者SHA9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D。L9直接处置637P30/P38气/力交称：各保原面，不添加第三转化阶段，也不反推杜建已进第二步；fire of original qi只本次反噬。L109/133保spiritual consciousness与responsive intelligence，不把神/识/智全压soul。
+- 637P24“阴阳虚实境界”、P41“阴阳虚实二意”沿本人已读且本次复核的共享A `data/editorial/m5/local-20261029/v06-498-505/local-issues-02/adjudication/adjudication.md`（5FA3E60F…8121F），按本处分别用realm和paired understandings。四构件仍未裁定内部配对，不偷换Yin-Void/Yang-Substance固定阶段，不移501的beyond谓词；“半只脚”及chance均保，原共享A未审本章整句。
+
+本章是完整M5 draft，不是独立整章approved。unit原准根的局部应用不另立名词审层；形式验证只核结构、题名与59段覆盖，未代文学自核。
