@@ -63,3 +63,46 @@
 - P22 **planetary abodes**沿原W producer287本次完整实读；星府不等五附属星，也不强套恒星／行星／卫星体系。Tide／Tidal Phenomenon沿已读CULTURE135及BL155，现场比喻不把界外漂浮物强变海水。
 
 人数先天运子加九弟子共十，王林后到才成十弟子，三女六男只修饰他身边另九人。贪狼的退让与凌天候胁迫、陈涛等待与他人冷淡、两老者似曾相识均保声源和认识程度，不提前认明王林身份。P9“未走修真星”按此星际往来对照最小表达尚未离星，未登记为补“出”或新增星际机制。P45命运之宝仍是或许；P59—60对昔日东海的推想仍归见过潮汐者，未认证原仙府传闻。
+
+## SU502 已准神通根窄后继 — 2026-10-29T02:55:00Z
+
+本职随后核500相同普通类术接口，实际重读当前ABILITIES.cultural P/A1及原producer-inherited394／counter-item-review8，确认神通准根为supernatural power(s)，不是divine ability。502 P22唯一正文词组 **divine abilities → supernatural powers**，完整句仍保可以说／绝大部分／七级country等，其他所有JSON字节不变；原冻件不覆盖。准确后继 `SU-000502-v2.json` **19720 B，SHA `916C0E5E9C899DE06264662CB664CB4CF31FB08638B6207454165D0BD7A125A6`**，本人确认冻结。原19717B／33BFE6…8866C为被替版本，不新增章数；原全源自核与顺读沿用，已复核本句准确差分。未交499P4／500P41／503P11工作稿同步回既准类术，未扩扫其他作者或全书。
+
+## SU499／500／501／505 四章闭合冻交 — 2026-10-29T03:21:51Z
+
+|完整稿／题名|段数|字节|SHA256|
+|---|---:|---:|---|
+|SU-000499／Destination: the Eastern Sea|56|19677|28AB289F36E1DEC764B7171825C11B656E569029D4C91A47CBABACC3FEDF4C52|
+|SU-000500／What Is the Eastern Sea?|56|20874|BC328E9A8285C1B933304BF2B72A6D7201CFD750E12E170B1BF9E15FB2F5B7D6|
+|SU-000501／Greedy Wolf's Journey|67|21215|7F8521B7D1BBE6AC6D869AE890188FBD85AD4BEDD1726E1CF9100FBFFD73432A|
+|SU-000505／The Yao-Spirit Lands of the Eastern Sea|53|18538|B6C96D16CD9292C0CBFCDB06630565A37FBB8601267AB431FB4F5B7EF6C33EBA|
+
+源hash分别为499 `F833627A812A69B435A013CBF204A2434BFFEA143F7D7EEEB3DAFD96F8CC35C2`；500 `18D393F6D8FFBB905F1ED1F3952129F1D9C2D7C3F1A567B9273D91554C15CCD2`；501 `5954D909FA703C66100E0F0FF1C1CC83ACAE44CA748F439CE238B8A860294ECE`；505 `FBDA52654DA8B4CDF25755FAAB09B5DDA2DE2FEC4D1C9C257BC96A20497FB4A6`。本人各章完整逐源对回／连续英语顺读实际完成于02:22—23、02:55—56、03:00—01、03:04—05Z；499P4既准根窄修于03:08另核源与邻接。03:07已用现成pipeline核全部源映射与critical结构。接A后03:18只核有效完整正文、整注及必要前后邻句，不重做全章或冒称新全卷审读。四份最终JSON现成只读QA共232／232、四题名齐、0 errors／0 warnings。本人确认表列准确字节冻结，仍draft。
+
+### 真正02 A的实际接收
+
+03:16本人完整实读本域 `local-issues-02/adjudication/adjudication.md`，13855 B、SHA `5FA3E60F335A145F7EB9DFC3C396985CF88C9BFE232C30027EB988332805121F`，并核域字节；A真实身份 `/root/adjudicate_m5_local_names`。采用其唯一有效组合：499P18＝P1；500P25＝P2；500P8＝P3；501P30＝P4；505P46＝P1。五整注全部原样入segment.notes；接受只及联合载体，不是整章approved。
+
+- 阴阳／虚实两对构件和“二意”都保，内部对应不配定、不代后期境阶表。499是老者有条件的许益，can／might even及数万年不变；500只是just begun to explore，与下一段问鼎上限并列不调和；501保踏出方向 **stepping beyond**，扩展整注公开499迈入的门槛竞争，不能恢复旧into。
+- 归墟用 **Abyss of Return**，不再Returning Abyss；传闻内的if／would certainly be able保进入条件及定可能力强度，不升旁白担保。本人先前实际读MOE《重編國語辭典》归墟双义，原P及A保准确URL；没有把ctext访问失败当已读原典。汇归深壑与终结义并存，之状不是同址／真海水／无底井认证。
+- 505P46保 **Sun Yushan**及原玉／云差异整注，不静改Sun Yunshan、不凭英文不同造新人物或新增已决alias。五百年回想是先前听闻与决定，不变已经度过、绝对安全或必能成功。
+- 500P50另沿本人已完整实读的01 A `source-adjudication.md`（03F4786F…84E7），只用P2的plant完整正文＋新整注，非旧presence。植物型比拟保一株，百灵具体物种仍未定，不借下一章明确声音如百灵的lark比喻反校本句。
+
+### 新实际必要边与章内判断
+
+下列仅记本次确切新读／实际调用，未变基础根与前几版相同，不复抄整套链。
+
+1. **499的授力／术法**：实际读CULTURE P/A136，原 `N/M3-cultural-20261011-complete/P-BL-producer.md`149—158／use-decisions135—140；Git242 CULTURE current-use（SHA `45E3CC9969331C3BF4B06E169555A1BB2C9C31CA16E5CC5719CC4E252D9FE704`）144／350完整字段。Yao-Spirit Empowerment在出门时，老者的贪念／许益不变成功率保证。TECH P/A273、原dispositions275／selections275及Git242 TECH current-use（96D659B5…D135）274／733完整实际用法，**Art of Threefold Spiritual-Consciousness Division**分神识非三元神；三次保命是他解释，不增无限再生。杀戮仙诀TECH43与生之烙印ABILITIES15的完整条件及原P／C实际读，**Immortal Slaughter Method／imprints of life**不窄成仅护盾或无敌复活；小成与505拟达大成分开。
+2. **闻道夕死**：ALLUSIONS P/A22、Git242当前use23／197完整载荷，及原usage-adjudication U017／U133实际读。499P17仅保听闻道／黄昏死这一源短形，不补原句不存在的生于朝、足矣或统一新境阶。传言、老者介绍与王林保命筹划都不因借典升级为教义证明。
+3. **地域与机构**：PLACES当前P/A60／271、原W use429—444、446—468已实际完整读；499标题、50011 Heavenly Fortune Eastern Sea及505地域标题沿相应435／453／457明示接口。Earth Planet当前222、Blood Planet272、Daluo Planet53的完整P/A及原W317／331／236另实读。地星非现实地球，大罗星非五副星或宗门本体，血星之祖按当地人物称谓组句而不把行星当血祖。ORG5／31完整P/A及原producer150／400、item-opinions7／33实读：Cultivation Alliance的制度权力不变泛修士联盟；School of the Profound Abyss不改Dark Abyss Sect。50018—21排外一致是该场立场，联盟未争取此处不变全宇宙无权。
+4. **姓名／称呼**：孙／许云山、姚惜雪、若南的0080完整原P分别来自Git242 exact-P-scope-handoffs44／46／184，均实际解码读取并核当前P/A；501P8全形Sun Ruonan、P9自报名 **Ruonan**不回填姓。Xuanyi当前PERSONS142及inherited43实际读，第一人称me只改英语语用，不改其人名。Blood Ancestor／Yao Xinghai依PERSONS28、原current29／85，晚到本名不提前代仅称尊号的句子。Tuosen等沿本人172—179已实读且未变根，不重选或把旧全章责任冒本次新读。
+5. **类别／数量**：传送阵当前FORMATIONS4及Git242文化exact-P-scope-handoffs第5行/full_inherited_P_line与current_original_P_operations实际读（完整载体SHA `D34F7983D6E83B58A420D29B7709F720FB8E86720CEC95AE9D3045953C04669D`）。**teleportation formation**不回退Transport／transportation，不造wormhole、门、固定承载机制；501牵引传送玉简仅按本处功能普通组句。qilin beast、fierce beast分别实读SPECIES11／3及decisions-inherited22／14，宽类不新增统一阶级。剑气ABILITIES6／原P399／C13实读，**sword qi**不等剑意／实剑。神通统一实际准根supernatural powers或原准短power，未机械替神念／仙识。shichen、zhang、li保单位与量级；方圆百里不加半径／直径／平方单位。
+6. **505后段计划**：Great Wealth原W器物39—43整块本次再次实际读（E2F8873E…A8E7），43明确505P53 **if it really was Great Wealth**，现在仍不是认定同剑；剑魂之技不改成已学会。周佚意境助寻与救出后的攻力都是王林条件判断。九（九）归一在凌天候自语保nine nines return to one的数目／归一图像，未登记新术名、未补81个妖灵或具体炼法。骨卜动作不自套Heavenly Divination。P42神识准确spiritual consciousness；五百年是所闻停留期／自我计划，不认证时间已流逝。
+
+### 保留的源面与连续场景
+
+500数月潮汐陈述与相邻短瞬场景分别保原，不添协调机制；第三次探索少于一半生还、二老沉默及两种起源传闻不合成一个确证故事。白衣／血玉反差、姚惜雪先静坐后认出、血祖圈养土著供血的暴力不淡化。许／孙表层按既准同指override保留，非误分两位少宗。
+
+501P23储物措辞不完备，正文只写stored belongings，不补“袋”成源已存在；右手、玉简入掌和立即动作都保。P21几乎大半天空仍以原约量表达，不编比例；P29寿命／永恒比较与P30两向竞争不校成一致年代表。P54女君作该说者的the lady称呼，不加姓名或未明品阶。505P15依P16同一半时辰收回四剑的邻接，保入口开放、陆续进入和半时辰后人数，不增第二个等待半时辰。P22第三令牌／两百年再聚／五百年试炼分清，九弟子被散开不写死亡或已知目的地。
+
+本累计说明至此只签本批七完整章407段；503的38段虽已完成自核和只读映射QA，03包仍待真实C/A，不在此预签。503 P2已另冻两精准后继，旧P保持。
