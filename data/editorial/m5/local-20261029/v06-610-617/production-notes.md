@@ -90,3 +90,33 @@ Immortal-Washing Pool只本地材料来源之池，不推洗浴/净化/成仙机
 战斗层次自核：百万合一的杀气与长枪互耗、退百丈、只恢复少许；谷内分身只是部分神识的问鼎后期，不等本体总实力；取一道剑气而非已用光两道，剑气之声不变成实物剑。天空/雾中两声喝止、后方妖头/上方妖爪、体内仙力进像、像碎后骨出现，位置与次序齐。Beiluo的两次救命/求一次回报、两次传承收益承诺保声源，不给普遍收益担保。
 
 55/55源段、完整题名The Gray Figure、current critical与逐段hash/映射、现成只读QA均通过，零错警。本章无未闭制作hold，原源/术义未知照注保留。本人确认冻结准确JSON与累计说明：2026-10-29T11:30:52.341415+00:00。累计610–615六章；仅616/617正文与最终自核尚待本职完成，不扩范围。
+
+
+## 累计v7：SU616完整58段
+
+11:39完成58段全源对回及连续英语顺读，P52逐字核入已读local-issues-02真A接受的完整Chou Ox载体；外表婴变后期/实问鼎初期、丑牛隐藏实中期、辰龙威望与最高修为不等同。既准姓名是人物，不倒用剑名或兽魂接口；五人蓝衣与正中贪狼各自计数，不把九人总进入数强改成当前围坐人数。
+
+本职补实读current 0080 /41及A41与53F5ED65DA6B原孙云完整记录（准确领域路径同v1既存0080原件），Sun Yun保姓/名、不并孙芸/孙云山或补名义；大罗剑宗current ORGANIZATIONS /29/A29、M3-organizations-20261007-complete/item-opinions.tsv L31（91308E59E2C2DBB07FB2BE035ED378B487B4E11E7B717466242DE0F3DC30AAD6）及producer-inherited.md L218（同已列9B3C…根）用Daluo Sword School，保高天文化回声但不认证真实宗派/大罗金仙阶。
+
+current OTHER /116/A116与原M3-other-20261007-complete/original-evidence/01a115a4-fd20-7ed3-adef-4851dc6fbba5/literary.md L29（F0BB3B134C3F598D8DC21E23EBED419F4FFE69C6608DD9A41113F61168012F9D）完整实读：P35古短形依同段分离三支回指the Ancient Clan，不造名为Gu的独立人物，保持Beiluo族源说法非外部史实。王族current TITLES /41/A41、原item-adjudication.tsv L204及AY producer L83完整实读（AA2A1CF7…/A41EF6D7…原锁承前）：royal lineage/one of royal lineage，非世俗皇室、不是新royal god职位；royal will为同段传承意志回指。八/九星仍Beiluo推断，王族意志为其隐瞒的必要条件，不反写早话为完整事实，不在此断王林确属某谱系。
+
+PLACES /68/A68与原W producer L349/use-review L532（B2512546…/C4F6AFC4…准确既存领域承前）实读，the Tidal Abyss空间通道非海沟，六入口/唯一火妖出口、晶石借视野的赠言声源保留；没有把未知通道终点补成某界。SPECIES /13/A13和原decisions-inherited.md L24（51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984）mosquito beast；末段王林是假设在场会认出，不让他提前亲见，黑毛群体与既有紫金个体分开，口器/翅/目色不按现实蚊体推额外习性。
+
+两次数月依原保，贝罗仅这次融合后能独离；百年再融七妖为计划、不提前完成。一次领悟限制与此前求再传承的说法张力保人物声源，不另改算次数。百丈空地不加半径/横轴；死气、神识、心神与仙力分义。58/58 current critical源hash、逐P hash/映射与现成只读validator零错警；题名Its Companions不提前替原代词揭兽群。
+
+本人确认准确SU616及累计说明，冻结：2026-10-29T11:40:47.693957+00:00。累计610–616七完整章，617尚在本职写作/自核，不预签整批。
+
+
+## 累计v8：SU617完整61段；本批八章464段闭合
+
+11:43全61段源对回，11:44连续英语顺读，11:45–46只补准根/相关邻接回读。P1/P2/P10逐字接已实读local-issues-02真A有效三完整载体，P2末羊/未羊整注、P10申候/申猴整注逐字完整保留。Mo Sheep不静修Wei；Shen Monkey本处依同一困局同一死者的连续证据，不以生肖表替源字裁改；Shen Hou仍是A认可可比较路线，不复活原P过强排除。P6后出Chou Ox按同人职能与队伍划分使用，不冒A读过此整段。九人当初进入、三人另路与外留两人、此刻五人围贪狼没有合成新总人数。
+
+本职实际消费CULTURE current /74/A74 NOM595完整意义/主选及采用边（同包P F450433C…/A EDA46B39…原锁），原P-BL-producer.md L17/359与P-BL-use-decisions.md L204（7A73C0747FC0142E010EAE0790D6D082E80BFDDBA0EFE0FC39B9702556E784F4 / F11CF34B3658F73D03253F4D1339F671B3DDDD6FFABFCBFDDAA66452B9CF0F65），以及P-BZ-use-decisions.md L9/63（9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D）：P33准确original qi of heaven and earth，未采工作稿primordial qi；元神original spirit、元气original qi、后出元力primal power不能按字根同译。BL1202当地明确气神融合后烙印改变联系，本处不另造第三转化阶段。
+
+普通比喻：P36 gu worm保蛊文化字面和源已明说的寄生/吸尽营养/破体，不把现实蛊固定定义为生物寄生虫，不并SPECIES47 gu-soul beast（原decisions-inherited L63排界已取）。P49九幽沿本人614同处声寒比喻the nine nether depths，不添九层地理或并九幽龙物种；不是新的专名承认。岁月临身是虚拟感悟的时间经验，不借具名Passing Years意境。
+
+PLACES /69/A69、原W producer L385（B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE）已完整实际取用：the Land of the Cloud Sea、当地短the Cloud Sea为水妖郡西部区域，不并星域；无数里裂缝不添精确长度。P24/27郡内出口与P55郡外并存，依原W use-review L532保当地外字、不静统一行政位置；跟踪禁制非杀阵、足够高修为例外与不慎留记条件齐。Great Wealth沿本人439实际已读ART7/W L39–43准根，这次为王林回忆曾见，不改成此刻已取宝；东海界面与潮汐深渊不同层。
+
+声音/意义自核：贪狼轻淡话声在听者耳中如雷、各退辰龙不退，恭敬外语与瞬闪杀机并置；死蛋供修只辰龙猜测，洞中所得仍疑，百年后师尊必来是贪狼担保。P5可以说保模态。王林千万杀戮演绎是虚幻感，不把当前百万变千万实存；烙印先切身神联系、三息内融元神、再吞生机、破体化一道真实杀气，层次/数量/即时义齐。P38是真正杀气的体验性揭示，P41不能辨真假/隐约感到不假、P50疑惧、P54自止偏执与知遇之恩全保，不预判天运子客观阴谋或双方已经决裂；题名明确只是决裂萌芽。后续求解而未化解、预布追踪而非攻阵、全力救周佚的欠恩动机不省。
+
+61/61逐P映射/源hash与完整题名、current critical同源、现成只读validator零错警。本人确认冻结准确SU617及本累计说明：2026-10-29T11:47:10.743867+00:00。本职SU610–617八完整draft共464段已交齐；611/614有效版本为v2，其他沿原冻结文件，原版本保留；不存在本批未闭制作hold，但段注所记源字/身份与解释未知不因此消失。609已实际只读必要尾景而未重译，618未读写；非卷/全书M5批准。
