@@ -81,3 +81,26 @@ Immortal-Slaying Formation接受含诛的杀伐动作、仙受事、军阵术式
 正文另保两酒坛第一处初未明意图、后明确试探的披露次序；六兵斗法与30甲以上；Thirteen带伤护主、Hupao压怒到并肩、王林乡思被魔念放大而瞬时清醒接532。不提前把匿名酒楼统领报成Sima Yan。阴沉指表情，不定肤色；魔念与既准devil's conviction的源义分布不机械同替。本章无新增源损必注。
 
 现成只读QA、66/66源映射、逐段hash及current critical结构全过，无errors/warnings。累计本批六完整章361段，仍缺535/537共136段待紫妖事件真实A；工作态QA不算交付。本人冻结本章与v5说明，v4完整前缀保。冻结时刻：2026-10-29T06:40:35.598887+00:00。
+
+
+## 累计 v6：SU535 / SU537，本批八章闭合
+
+两章完整自核停点分别为535全72段于06:33–06:34、537全64段于06:34–06:35：全部逐源对回、连续英语顺读已完成。06:58–06:59仅按新到共享A接535P39/537P32的名字、复核535P36–42及537P29–35必要邻接，不重做未变136段。题名分别 Yao Xixue／The Blood-Soul Pellet；critical SHA分别 `EA38CDF99287FDBFCFBDD7AE8075394F35B91875CC21FF13A0552786978492F2`、`F6E26C0D4EC98ED4D2C688BD58690E32E1172E0169305877B3C599883D144A7F`。
+
+### 共享新名真实消费
+
+本人已于06:39读 `data/editorial/m5/local-20261029/v06-538-545/local-issues-01/producer/proposals.jsonl` 的538P19/P35/P44三个完整相关P载体/条件（全文件25204 B，SHA `9C91C9A4E6B24A292297CB898AFFCA1B351BDC561C2883BC5895B873FA4DAA58`），当时未预先接受。06:58全文实际读同域 `adjudication/adjudication.md`（19502 B，SHA `86263525EB0F3CA2FCBFAC2DF78D085E641CD68FF27392F034FB43C70539CA41`），真实P `/root/complete_su219_221_drafts`、C `/root/review_heavenly_prison`、A `/root/adjudicate_m5_local_names`。
+
+沿真正已接受 **Rise of Violet Yao Radiance** 接回两处。Rise是光耀兴起，非妖族升阶或月体上升；每半年一次不任意改成年内不等距两次；不并每三月 Night of the Yao Spirits，也不擅断两者永不同时。535天地相连接仍古老传闻，紧接P40无人明白不删；三天后约会与半年的关系不补历法协调。共享A仅审其22英语载体，535/537是所读中文适用依赖而非旧整句批准；本两完整英语由我实际负责。其余尊兽/血君/府灵称形不借此提前写入未明的本章。
+
+537P32 **at the third ke of the Rise of Violet Yao Radiance** 沿本人06:31实际读当前MEASURES准确逐锚操作，不采用旧工作态three ke into或现代钟点。明确Git242 `data/nomenclature/batches/attempts/M3-N2N4-20261011-MEASURES.cultural-20261022/current-assets/M3-N2N4-20261011-MEASURES.final-m2-20261015/actual-use-current.jsonl`，SHA `EE9DCFFD2F84E07795D0F4A30E0CDC91A54725FB4579677DFC282E8EC797336B`，L22 `/current_projection/payload/ke_followup/uses/4` 的SU537P32时点处置；原 `M3-measures-20261007-complete/producer.md` L12/L75–79与current /1 P/A完整条件亦实读。跨项天象名只由上述真实新链接，不反称量名旧A已定天象。
+
+### 当地声音与连续性
+
+535父亲“炼制”保 Father made，与536所说 obtained 不调和；死后合身体/灵魂的演示不前灌药效全真。军营五百／大半、未发一令／前章逐出十人的表面张力照源，不增行政例外消冲突。Cao Yidou 的门神是普通比况、不造神祇身份；作为灵魂能否吞药仍他的判断。537欠条威胁、还价与表演试丹各保话语；姚给的废丹及蓝血毒性按叙述披露，不使王林当时已知。血魂丹极品／圣级乃当地归类和王林比较，can rank保可能/资格强度，不认证所有修真国唯一前三。门口半只脚没有扩大为整脚出门。
+
+Blood-Soul Pellet完整535–537旧用途已于05:55–05:58读 ART current /52 P/A、原AY `artifact-naming.md` L52、W `three-natural-packages/artifact-naming.md` L658。活人非吞服、眉心/肉身/元神代死次序、四废丹实耗四死不改、十三不是剩余数，均按本段所在披露。white-lizard wax 是同原用途的材料构式，不认证动物分类或全书药方。
+
+两份最终JSON与源逐段SHA/current critical结构核同，现成validator72/72、64/64映射通过，errors/warnings空。至此本批530–537八完整draft共497段全部由本人冻交，不等于整卷produced或approved。新554–561另批独立制作，不计在此。
+
+冻结：2026-10-29T06:59:30Z。v1–v5全部字节前缀原样保留；本人确认两完整JSON及本累计说明准确字节，交root唯一核同正式安装。
