@@ -21,3 +21,16 @@
 SU613 critical SHA 6625948A899DA992C5A1758724F3542C6E8167835D9B9BB9C44CA47AD2E862AE；45/45非空源覆盖、段hash及现成validate_translation_units(validation_only=True)通过，errors/warnings均空。本章无制作hold。610P21、615P20两个真实源义P已另冻交，只有实际对应单元待独立C/A，不能据此阻613；其它单元继续制作/准边消费，不预签全批完成。
 
 本人确认准确JSON及本说明，冻结 2026-10-29T10:58:00Z；候选冻结后不原位覆盖。
+
+
+## 累计v2：SU614完整52段
+
+2026-10-29 11:13完成52段逐源对回，11:14连续英语顺读；本次新增交付SU614，不重签SU613。标题Battle with an Ancient Yao。现成源结构、52段文字/hash、完整映射及validate_translation_units只读验证均通过，零errors/warnings。
+
+本章重新实际读ARTIFACTS current P/A280及原AY artifact-naming.md L191（同v1 attempts域，SHA 5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6）：demon armor，需明散魔来源时armor of the dispersed demon。614P19据其对象接口写a dispersed demon serving an Ancient Demon，不把散魔抬为新修炼等级，源本次没有部件数量；披甲不自动证明认主。该件统一demon armor，Devil-Transforming Finger既准术名及其魔气的普通战斗表达不因armor名机械全局改写。PERSONS176当前完整P/A与current-decisions.md L62（SHA 82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478）所准Ancient Demon组件不混Ancient Yao，也不提前把本处泛称补塔珈身份。
+
+实际读TECHNIQUES current P/A393及原selections.tsv L395（SHA 8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92），本处Yao Art—Devil Slaying不并后期刀术。道化黄泉/寂灭指/化魔指既准52/61/62及先前完整实际用法不重裁，本处短口令随实际省称，非新术名。定身术已读当前55及原L57，保两次试用后隐匿、保命条件，不认证无限定身。Beiluo及Yao Valley继承已实际消费的准确本地边，原W producer388/use530所限城内谷不校妖古源字。
+
+文学自核保百万多点同时破封、虚影/岩浆天地/血身/残魂承载分层、右手攻击和左手结印、连进十丈/五十丈门槛、七十多万崩而再凝以及对手先轻视后警惕。P3可以说保模态；P41天运子等会动容是反事实比较，不当在场观战。P51古神血与神识联系为对手当时解释，不前灌后章皇族血条件。P2十年与613百年差异照面并透明segment.notes留存，不做源修；九幽在声音比喻中作the nine nether depths，非新增地图实体。方圆百丈保区域、不添radius/每方向等轴。完整稿为draft，无本章新制作hold。
+
+本人确认本次准确JSON与累计说明，冻结2026-10-29T11:14:45Z；v1原字节为完整前缀，旧冻件不覆盖。
