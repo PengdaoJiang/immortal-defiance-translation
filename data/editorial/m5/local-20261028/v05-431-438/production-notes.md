@@ -41,3 +41,50 @@
 
 驼背老人是仙遗之地追杀者、八叶术咒师，不并早已定名Hunchback Meng或一祖。水命魂女子先后两位，后者仅貌似李慕婉，内部含婉儿命魂；不把整个灵物直接叫Li Muwan。六融合主魂高于婴变后期却未问鼎，不拿此前另一融合数量／力量覆盖。本体血口、符文围在前方的囚圈、主魂追击和围困分流、灵物关于不死的自夸与崩晶后真死亡均照源。Cultivation-Star Heart碎裂触发Crystal开始崩溃，二物不合称；P9杀人比较保近最高、不改为全族全部总数。祖灵符文作普通ancestral-spirit runes组合，不移成祖符专名或新增祭祀机制。除这场需核的真实依赖外，根沿本人已读431／415—422记录，不重审整表。
 
+## 434／435／436／438局部A回接及最终冻结 — 2026-10-29T00:29:39Z
+
+本次只追加，前8391 B保持。四章231段及四题此前均由本人完整制作、逐段中文对回和连续英语顺读（2026-10-29 00:01—00:04 UTC），安全工作稿与自核停点已存；本次不冒重复全章审读。本人现已完整实际读本域`local-issues-01/adjudication/adjudication.md`（20580 B，SHA `63E202A0218A57F7FF807CD8E44E5431DBBC8A329FD88825052031CD591259E2`），并核有效原P六载体、P2完整436P5、P3完整436P19。真P为本人、C为`/root/review_v02_bounded_names`、A为`/root/adjudicate_su310_local_names`，不是本人自裁。
+
+本次对回实际有效载体与434P11—13／55—57、435P25—27、436P4—6／18—20、438P10—14／24—26必要邻接，435题名亦对回当前manifest。原工作稿仅436P5补取回life-soul、P19改registered disciple两处接有效后继；其余正文保持已自核版本。八个完整有效target_en含题名均原字接回；两条完整required_source_note如下保留。旧P、P2、P3、旧工作稿及原累计notes不覆盖。局部accepted不代表四整章approved，最终仍为draft。
+
+### SU434 — The Final Illusion
+
+`SU-000434.json`，57段，18589 B，SHA `43EE35B6BE6568AAD7DBC883F7269E02D295912822690822C3B4CE6C7ECAEB57`。
+
+归墟按本句已裁a return to nothingness，保失去空间意象的代价，不反推词典本义就是虚无或宇宙必灭；符文之神为a spirit of runes，不另造神格。三祖对一祖肉身留在底层、出窍后可能受墓影响仍是疑问，P57与独立意境之丝的关系不提前解答。P8源为“苍老”，前P1／4为“苍龙”，本稿用It延续眼前攻击主体的最低承指；不改中文、不新立老者身份，也不将普通azure dragon并入既准苍龙阵对象。孔雀幻象、灰气和画轴的颜色变化、无情与绝情的比较按现场保留。P43明确Meiji's soul possessing and devouring Liu Mei；情欲被灌入的强制性与叙述者谴责不删，不额外描写性行为。
+
+### SU435 — The Way of a Thousand Illusions
+
+`SU-000435.json`，59段，19114 B，SHA `20A596D996997751F8333850A16288A5A4C62AB57FE9CA82AEB8088A44B70DAE`。
+
+题名是本A接受的无阶段限定共有称面，只在本题，不提前指定Passionate，不建立全书自由别名。P26已裁the clouds and rain of Mount Wu保视觉与文化暗示；不将神话故事认证为小说直引、实在地点或双方同意。原P／A所指教育部两词条和汉典词义的实际访问与比较保在当地原件，不再复制网页或另扩研究。源“巫山雨云”“笼罩再来”未改字。P3无法间接毁灭仍译cannot destroy indirectly，与其他命魂叙述的张力未擅修；P31天道宗沿本人本批实读ORGANIZATIONS.cultural P/A24及`M3-organizations-20261007-complete/item-opinions.tsv` L26为School of Heaven's Way，不并Tianyun School或天道门。P36长意境沿FORM156／NOM1734；P44真实转名为Way of a Thousand Passionate Illusions，前段旧名保留。
+
+P58沿本人本批实际读CULTURE P/A49与`M3-cultural-20261011-complete/P-BL-producer.md` L242（SHA 7A73C0747FC0142E010EAE0790D6D082E80BFDDBA0EFE0FC39B9702556E784F4）的“To know the Dao at dawn, to die by dusk”，保小说省可与死亡风险，不还原为足矣式自愿许可。P59朱雀子不得取魂是规制／后果，不写成物理上绝不可能。粉雾内外失神、挣扎和事后红痕均不增加自愿或贞洁证明；修为仍待仙玉和生死考验，不以意境完成替代进阶。
+
+### SU436 — Wan'er's Life-Soul
+
+`SU-000436.json`，62段，19338 B，SHA `F99150029431F72E2CC7EC28DD53FF4D75F5CB6E255DBE19EFEE0047C2897AD2`。
+
+P5有效P2补回the chance to retrieve one's life-soul at Tripod-Questioning，原取魂机会不再省宾语；P19有效P3用a registered disciple for a hundred years，保列名身份与期限，不是nominal／in name。本人已实读TITLES.cultural P/A169、原AH producer.md L261及delegated-final/item-adjudication.tsv L102；运仙阁Yunxian Pavilion保内部构词未知，不认证运输仙人或仙运机制。自语中当年关口感悟、百年收徒、今日感应和失望条件均是天运子回忆／猜测，不代叙述者认证眼前境界。标题婉儿在此明确李慕婉，不借别场同形裁并。
+
+**436P5完整必要源注（与有效完整英语联合）：**
+
+436P5源字为“七级、八极修真主星”，本译据相邻七级／六级及修真主星的等级论述，将“八极”在此理解为第八等级；这是有注的当地英语理解，并非校改中文或宣称已获源修，不并八极魔君／八极大天尊等专名。
+
+P35入岩三分采用穿入石头的当地动作表达，洞深仍按源明载one chi；P36半尺湿／半尺干不改，不将前句三分另立第二个实际洞深或校源。P57巨大神念形体写form of thought，与原神识spiritual consciousness分开；本体短暂停顿、随后移到后方仍照源，不解释为新增瞬移。水灵女子貌似婉儿但内含其命魂，不把整个水灵认成完整Li Muwan；抽魂险境、灵物不死之说及其攻击按声源保留。
+
+### SU438 — Tuosen's Emissary
+
+`SU-000438.json`，53段，17623 B，SHA `DE34E9C6A0C127807D13BDF2D088424C87989CBC9C14C752739F0C285DECE51A`。
+
+P11已裁runic original spirit保元字，P25Army Breaker是意义整名，不证北斗化身、破敌战绩或姓界；P29才显Greedy Wolf，不提前揭名。PERSONS.cultural P/A9／12／18／44及`M3-persons-20261007-complete/current-decisions.md` L19／21／24／36（SHA 82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478）本批实际读：Tianyunzi、Lingtianhou、Greedy Wolf、the Sword Venerable各守称面，Lingtianhou不译Marquis。PLACES P/A223及原use-review.md L381／394的the Shattered-Star Chaos保入口／内部差别；一人离开与另一人进入不合并行程。
+
+**438P11完整必要源注（与有效完整英语联合）：**
+
+438P11原文明确说失去符文元神，P10／12—14仍叙其元神离体、逃走并被裂缝吞噬；英语保两种表面及两次事件，不擅改“失去”为“受伤”，不解释为两个已证独立元神，也不将此驼背老人并为434一祖。
+
+CULTURE P/A27与原P-BL-producer.md L270本批实际读，inheritance of memory／memory inheritance沿原链；最后crystal仍在Tuosen手中，Wang Lin尚未全得。P37the art of exchanging souls按透明当地功能组句，不声称已有旧完整专名许可，不增加交换对象／已成功脱困。P40帮族升十二叶并破封是Tuosen陈述的既成因果，P44八星是脱困后的意图，不前移实现。Heaven-Defying Space与Heaven-Defiance Bead各守准根，dimensional fissure承437已读条件，先知般闪避只是比况。猿猴使者与另场两猴不自动同一。
+
+## 本批收口
+
+至此八章477段／8题均已由本人实际完整制作与自核；431／432／433／437先交，本次补齐434／435／436／438。已准名与当地应用责任分开：七项八载体仅本地有界A接受，其余普通组句为本职draft判断，不伪称全部句子已获独立A。既列源张力与称名未知仍保留，无待解决的本地必修阻本次四稿交付。root可按上述准确字节及累计前缀安装；无正式写入、ID分配或Git写入，无439以后扩展。

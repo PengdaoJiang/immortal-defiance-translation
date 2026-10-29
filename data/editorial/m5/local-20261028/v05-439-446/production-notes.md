@@ -93,3 +93,16 @@
 **本批SU439—446共8完整draft／505段／8题名全部由本作者完成全源对回与连续英读。** 本次末尾另作薄机械总检：当前critical的8个unit SHA与505段完整字节／段SHA均对合；现成validate_translation_units对这8份候选返回完整覆盖505/505、8题名、0 errors／0 warnings。该只读QA不代文学审裁或授予approved。438尾景此前实际读，不将别的作者前章全稿冒记为本人读；439—445已冻字节没有原位改动。
 
 三真正源义疑问的独立P/C/A已被准确消费，442P16、443P8、444P48三个完整必注随段，中文时间山／铭伟／最低价仍未决。除此无本批新未闭英语消费hold。正式安装、登记与后续卷级组合由root唯一执行；本职此范围交付完成，不自行扩章。
+
+## 神识准根窄后继 — 2026-10-29T00:41:35Z
+真实作者仍 `/root/complete_su220_draft`。卷级producer在必要接缝阅读发现本人漏接既准神识根；此处承认并修正原稿及v7所写divine sense，不以新择名或未决称谓掩盖制作错误。root授权范围仅本人V05两批SU407—414、SU439—446共16单元的两个字符串 `divine sense`／`divine consciousness`。本人实际逐个读取命中完整英文及对应有效中文，11处均为神识，无神念／仙识命中；407—414及444／445无这两个字符串，未改。没有扫描别作者或扩成整卷命名重审。
+实际消费当前 `data/nomenclature/batches/attempts/M3-N2N4-20261011-ABILITIES.cultural-20261022.producer.json` /item_records/4（SHA `2B8F45C8A6AFCBCB0C89209A99EC96185AD746B36D2B661FF44D7B6345480955`）及同stem-adjudication/adjudication.json /item_adjudications/4（SHA `11E33E1183839C29697B297ED07A91F00F7464AA6BB316D93889CA052232BB75`），连同原 `M3-abilities-20261007-complete/producer-inherited.md` 神识48完整行（SHA `F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412`）及counter-item-review.md:11（SHA `73330B1089772B430F86BEB0947B820F7971C6B85E7BEE4F1DFB3D21855D850B`）。准根为 **spiritual consciousness**，可a strand of；兼感知、主体痕迹与吞噬，不能压成单纯sense或并soul。此范围不涉及灵识162／707的特殊限制，也不据相同英语机械替神念／仙识。
+本后继对六JSON仅作下列11处 `divine sense` → `spiritual consciousness` 的原始字节替换。本人逐处对回源、重读完整修后英文，并核JSON差分、原始字节精确差分与全部其他字段不变；沿原已完成全章源对回／连续英读，不冒新全卷双语复审。题名、源hash、段映射、状态draft、unit.notes与442／443既准完整源疑注均原样，未修改任何中文。原冻稿保留，不原位覆盖；此累计v8保留v7全部19295字节前缀，新增说明仅纠正这项准根应用与实际责任，不将旧说明误称当时已正确。
+- SU-000439 P1／3／9: 原 18831 B / `27C7C8B04D62A131DD4F68C06C998B3BCCA836CC8563B7B342FF92138D1AB392` → v2 18864 B / `ABFE1C350B782B49EC782AE855879E304B4ABB90814E4CCAF9808ED89FBE49DC`。
+- SU-000440 P25: 原 17989 B / `9C440246D5E8DCBD9E1EEFFE5828EE49774970171F2B89B2D221F5BE16707FD5` → v2 18000 B / `2D5B5AEE50F9D88ACB661E716D0D2DF2399FD38302A187E826FC0BED4B38816A`。
+- SU-000441 P1: 原 18856 B / `ACADF2B9394E4B14AA57451CFF7058EB20DA070F45783D96906A44880BAB5F72` → v2 18867 B / `D0F94C379DC9BF49A8A6B48302656CEF0DB01D865FF73ED068B0996692F01359`。
+- SU-000442 P25／33: 原 20264 B / `A5A7DD34712A52572A07542E8CF2004425D614A1FE80BE712D3C0DAED00F04ED` → v2 20286 B / `DBA90B92D74C9BCDAE44F13FE0A3613B3DFA0289B9285C94C3C8A486A6E3A3B9`。
+- SU-000443 P21: 原 19585 B / `5B08ACFBA7A5AABEC9C807A902A1D23ED98EF91B8223D6BF424C0145ED21F02A` → v2 19596 B / `65AEC6858E809772EE5BCF2F09B1F5BBDECBB048E2730028FE0D1FD06B562FE4`。
+- SU-000446 P38／39／48: 原 17717 B / `065138485DA9FE17EAD6B07E2E6D24F10DE15D299E64FB4A3CA982A300D5EA83` → v2 17750 B / `BA5B88CEB78D607564D169A38BA42D3DD931BD69002CEEAD56D2724FF31CA450`。
+
+本人在上述时点确认冻结这六份准确v2 JSON与本累计说明；沿既准未变名头的制作修复，不新增文学P/C/A或新增单元计数。正式替换、旧字节历史保存、卷级manifest与登记仍仅root执行。
