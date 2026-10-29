@@ -1,0 +1,133 @@
+{
+  "kind": "Independent narrow V06 root intake technical review, not literary re-review/acceptance",
+  "reviewer_task_id": "/root/verify_v02_registration_script",
+  "at_utc": "2026-10-29T14:10:49.932124+00:00",
+  "candidate": {
+    "path": "[historical staging path omitted]",
+    "bytes": 21709,
+    "sha256": "885135B0D9A7104B9472BA740427F59C2EF4F9C97DE4388AF9BF8D0C152D2A5F"
+  },
+  "actual_default_preflight_report": "[historical staging path omitted]",
+  "actual_default_preflight_exit_code": 0,
+  "actual_summary": {
+    "control_sha256": "38CC1A8DD7E50D85EB1BCE177D3697DCD2013E9F3613DD3758D41E6735338651",
+    "direct_paragraphs": 3587,
+    "direct_units": 58,
+    "executed": false,
+    "inherited_paragraphs": 7847,
+    "inherited_units": 128,
+    "m5_complete": false,
+    "m5_produced_packages": 7,
+    "m5_subject_sha256": "5B4BE013D14EB9DA5E1C765F64C28475F08B469CF5F45EB9BE0E301537D2CBD6",
+    "m6_approved_packages": 0,
+    "m6_complete": false,
+    "m6_reviewed_packages": 0,
+    "manifest_sha256": "F3A03B1E3D0FB8A851ECA6725BB2EEAE628CB9EBFBC403B6B6D7D6BA07E383BE",
+    "paragraphs": 11434,
+    "preserved_produced_scopes": [
+      "TR-V01",
+      "TR-V02",
+      "TR-V03",
+      "TR-V04",
+      "TR-V05",
+      "TR-META"
+    ],
+    "receipt_id": "RCP-20261029-0002",
+    "registry_sha256": "2274166AD48A0772FF41041C47CA32D783EB06D5607C905F4A3FE255CA39BB31",
+    "required_titles": 185,
+    "scope_id": "TR-V06",
+    "units": 186,
+    "validation_scope": "Native V06 unit QA + native seven selected producer receipts; exact six prior receipt/manifest/dossier preservation. No old unit QA or all-volume package QA asserted."
+  },
+  "formal_before_after_bytes_unchanged": true,
+  "code_dependencies_observed": [
+    {
+      "path": "[historical staging path omitted]",
+      "bytes": 13573,
+      "sha256": "E8BFA9C1B437351DE690001C5BFDA368ACA80218D6612C96E87F79F29A122780",
+      "matches_reported_exact_dependency": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "bytes": 30817,
+      "sha256": "F219CACA7F175FE47F889F5FBB707ACDE52F31B5E7CB3193E3A7E4078AD51977",
+      "matches_reported_exact_dependency": true
+    },
+    {
+      "path": "[historical staging path omitted]",
+      "bytes": 16085,
+      "sha256": "328FA05B4B4A74204D326338809234C233EA331D7E8EB7AB2C7C512660CEF025",
+      "matches_reported_exact_dependency": true
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "bytes": 1368420,
+      "sha256": "67DC5192E24FA3C4DD36B78FC2E50A0B98BBB9F66805DF6A2D9D7E6014EA00C5",
+      "matches_reported_exact_dependency": true
+    },
+    {
+      "path": "scripts/pipeline_governance.py",
+      "bytes": 55170,
+      "sha256": "62E58F463C382A6FF59A622EC8A40BEB81B566677CC05F21099C834856981E38",
+      "matches_reported_exact_dependency": true
+    }
+  ],
+  "checked_static_invariants": [
+    {
+      "lines": "25–31,176–197,281–288",
+      "result": "OnlyTR-V06, exactr2path/hash, realproducer, actualP outputhash/task/role/stage/scope/input/subject/target/freeze; native governedsubject independently recomputed. Not rawmanifestsha mistaken forliterarysubject."
+    },
+    {
+      "lines": "225–253,289–303",
+      "result": "UnusedprovidedID and noexistingV06producer/scope; sixexactpriorreceipts/manifests/dossiers bound, V01/V03/V04 real literarydossiers additionally checked; nooldvolumeunitQA invoked."
+    },
+    {
+      "lines": "199–223,301–303",
+      "result": "14derivedscopes/order/shape, onlyV06m5changed, alloldscope rowvalues and V06m6preserved; noC/A/M6/PROJECTacceptance invented. Wholeexistingregistryprefix kept."
+    },
+    {
+      "lines": "279,296–308,316–321",
+      "result": "Default operateswithtemporaryregistry and scopedtemporaryQA files. Explicitexecuteonly uses existing native _atomic_replace_file_set onregistry/control, verification and in-process rollback. Noformalexecute performed bythisreview; no claimofcrash-atomicmulti-filecommit."
+    },
+    {
+      "lines": "preview38–107",
+      "result": "ExistingnativeV06unitQA only:186units/11434paragraphs/185requiredtitles, exactsourcecoverage, 24notes,14commoninputs, scopedledger evidence and real58/3587direct+128/7847inheritedpartition. Actualcurrentpreflightpassed. RealPclaims not independentlytranslated/reviewed by thistechnicalrole."
+    }
+  ],
+  "finding": [
+    {
+      "severity": "nonblocking for actual same-day supplied inputs; unnecessary compatibility restriction",
+      "path": "[historical staging path omitted]",
+      "line_1_based": 187,
+      "code": "require(args.receipt_id[4:12] == args.confirmed_at[:10].replace('-',''), 'Receipt date differs from actual freeze')",
+      "problem": "Adds equality between receiptIDdate and actualPfreezeUTCdate; existing governancecontract/nativevalidator only require IDshape and actualUTCtimestamp separately. Conflicts with prior instruction nottoaddcross-dayrules, and wouldreject otherwisevalidrootallocatednext-dayIDforunchangedactualfreeze. No subject/identity relaxation involved in removing it.",
+      "smallest_fix": "Delete onlyL187; change corresponding narrow test expectation so date inequality alone isnot rejected. Do not change actualfrozenP/manifest/confirmationtime or allocate receiptID.",
+      "evidence": [
+        {
+          "path": "data/governance/schema.md",
+          "lines": [
+            13,
+            24
+          ]
+        },
+        {
+          "path": "scripts/pipeline_governance.py",
+          "lines": [
+            669,
+            734,
+            748
+          ]
+        },
+        {
+          "path": "data/governance/task-receipts.tsv",
+          "exact_fields": {
+            "receipt_id": "RCP-20260810-0001",
+            "created_at": "2026-08-09T17:41:18Z"
+          }
+        }
+      ],
+      "note": "An earlier message misremembered7693 asacross-day; explicitly corrected to parent. That example isnot usedhere."
+    }
+  ],
+  "limits": "31-testreport read and code reviewed, not represented as independently rerun31tests. Realdefaultpreflight ran with actual root-supplied ID and actual frozen dossier, noexecute/noallocation/noGit/index/formalwrites, nofake receipt/literaryevidence oroldwholevolumeQA. Root alone decides exactcandidatefix and finalexecution."
+}

@@ -130,3 +130,16 @@ Huzi／Erniu是此试境当地称面，姓名结构／排行／实际世系未�
 P12弱冠与童子并存保boy of about twenty、后稚嫩声及随后长成青年，不默校未冠或删年龄；原源仍只作原源。P50原装的局部句法按恢复先前场景表达，未改中文原状；P60桃园保peach garden，与别段世外桃源的secluded paradise等普通图像区别，不补古籍作者／直接引文认证。毛尾草保金黄毛状穗的本处描写，不补狗字或确指foxtail植物种。幻景老人身份不定，祖孙／母子等关系限当地声源。八十三日／八十三轮、八十四轮前预计、又十日及结尾不足百生／不足千年各依原数／表达，不为统一计时改源。P62才揭王林，P67才出现Sun Yun及其八十四年比较，不倒灌早段。
 
 本版完整保v6全部23727字节前缀。**本批SU458—465八完整draft共511段已由本人全部冻交**：458采用v2、其余各本次最终JSON。四局部包的有效载体／必要整注均已实际消费并准确接回；源义、花义和姓名结构等在相应完整注／生产说明中继续未决，不把准用等同汉字修复或全章approved。未扩466后范围，未写正式目录／Git／台账，唯一安装仍root。
+
+## 2026-10-29 — precise Heaven-Defiance root successor
+
+Same real original producer `/root/complete_su220_draft`, frozen 2026-10-29T13:03:04Z. During TR-V06 boundary reading I found the old Heaven-Defying Bead wording at 498P2. A read-only check confined to this author's 58 V06 units and that exact English string found five occurrences: 461P47, 498P2/P36, 499P42, 501P64. I compared all five complete source/English carriers and their immediate neighbors. No other author or term was scanned, and no unchanged full-chapter selfcheck is newly claimed.
+
+I actually consumed current ARTIFACTS.m5-eight-source-20261023 P/A10 (NOM-000091) and the complete original W row in `data/nomenclature/batches/attempts/m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md` L187, file SHA `E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7`. Current P SHA `6F8B859A26F2A3ED8CE789524CB3F9ECE471187A8F3B55925F393FC22B42F7DD`, A SHA `32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6`. The accepted long name is **the Heaven-Defiance Bead**; bare 天逆 is **Heaven-Defiance**, without an extra article, and its possessive is **Heaven-Defiance's**. The rejected adjectival candidate is not a licensed local variant.
+
+The narrow changes are therefore long-name corrections at 498P2/501P64, and bare-name corrections at 461P47/498P36/499P42. The explicit Bead is not mechanically retained at the bare-name anchors. All surrounding facts, pronouns, tense, conditions and words remain unchanged, including the hope rather than guarantee of Wan'er's awakening. The second ordinary bead reference within 498P36 remains ordinary. No later compass history, new mechanism, owner or source amendment is introduced. This is accurate use of an existing accepted root, not a new local naming approval.
+
+Only the following replacements belong to this batch note; the other batch carries its own appendix:
+- `translation/en/units/SU-000461.json`: old 21564 B / `6C33E47E37A1C675418592337F1EFFE85373244107127634874B552C30A6695A`; successor 21556 B / `BDF9E4A8D10CB8D5D5340DE7438A4867F6AA1344916CBC09820B00A3F55B7C95`; only P47.
+
+All former frozen units and the entire earlier note prefix remain retained. The raw comparisons verify only the enumerated phrase substitutions; every source hash, paragraph mapping, title, status, mandatory note and metadata field is unchanged. The actual local reread confirms the correction in context. Root alone installs these exact successors; this does not add draft coverage, approve a chapter, or rewrite earlier producer history.

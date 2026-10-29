@@ -128,3 +128,18 @@
 P34 **Vermilion Bird Master, Zhou Wutai**沿本批02:27Z已实读TITLES P/A34、原AY producer244／item-adjudication283及0080当前P/A25；既定称号与当地现任人物分开，不移植王林任职、不换Lord／Son。凌天候／剑尊沿已读PERSONS12／44，普通神通沿ABILITIES1、神识沿ABILITIES4。盘膝、几乎、两种声音、气体先扩后聚与神识受压的条件均保，不补谁已进入内域或死者名单。
 
 至此本批SU498—505八完整draft共445段全部由本人实际完成逐源对回和连续英读，并逐份冻结交付；502采用已冻v2，其余已交七稿不再改动。无剩余本批交付hold；源义／姓名竞争等已载完整注的未知继续保留。这只是本批M5 draft交付，不是八章approved、卷包登记或全书M5完成；正式安装／登记由root负责。
+
+## 2026-10-29 — precise Heaven-Defiance root successor
+
+Same real original producer `/root/complete_su220_draft`, frozen 2026-10-29T13:03:04Z. During TR-V06 boundary reading I found the old Heaven-Defying Bead wording at 498P2. A read-only check confined to this author's 58 V06 units and that exact English string found five occurrences: 461P47, 498P2/P36, 499P42, 501P64. I compared all five complete source/English carriers and their immediate neighbors. No other author or term was scanned, and no unchanged full-chapter selfcheck is newly claimed.
+
+I actually consumed current ARTIFACTS.m5-eight-source-20261023 P/A10 (NOM-000091) and the complete original W row in `data/nomenclature/batches/attempts/m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md` L187, file SHA `E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7`. Current P SHA `6F8B859A26F2A3ED8CE789524CB3F9ECE471187A8F3B55925F393FC22B42F7DD`, A SHA `32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6`. The accepted long name is **the Heaven-Defiance Bead**; bare 天逆 is **Heaven-Defiance**, without an extra article, and its possessive is **Heaven-Defiance's**. The rejected adjectival candidate is not a licensed local variant.
+
+The narrow changes are therefore long-name corrections at 498P2/501P64, and bare-name corrections at 461P47/498P36/499P42. The explicit Bead is not mechanically retained at the bare-name anchors. All surrounding facts, pronouns, tense, conditions and words remain unchanged, including the hope rather than guarantee of Wan'er's awakening. The second ordinary bead reference within 498P36 remains ordinary. No later compass history, new mechanism, owner or source amendment is introduced. This is accurate use of an existing accepted root, not a new local naming approval.
+
+Only the following replacements belong to this batch note; the other batch carries its own appendix:
+- `translation/en/units/SU-000498.json`: old 18773 B / `B2E2A8AF16E64B194F8598107A3B9DED66D8EDE71C74C5B6BA68FCB0F613F52E`; successor 18766 B / `D4A0B92A2F38F5494AC3E63D17EF3E7C704CF146FCC8D5362D804D5204A45038`; only P2/P36.
+- `translation/en/units/SU-000499.json`: old 19677 B / `28AB289F36E1DEC764B7171825C11B656E569029D4C91A47CBABACC3FEDF4C52`; successor 19669 B / `CD4FBA054A27D94DA95C76A5063129A1733B3AB42CF66AAC084FBDDE588B81D8`; only P42.
+- `translation/en/units/SU-000501.json`: old 21215 B / `7F8521B7D1BBE6AC6D869AE890188FBD85AD4BEDD1726E1CF9100FBFFD73432A`; successor 21216 B / `F634BBAB9F06CD3EE636839DE2757C17A93831B89F3882E8CE988C17A6EB41BE`; only P64.
+
+All former frozen units and the entire earlier note prefix remain retained. The raw comparisons verify only the enumerated phrase substitutions; every source hash, paragraph mapping, title, status, mandatory note and metadata field is unchanged. The actual local reread confirms the correction in context. Root alone installs these exact successors; this does not add draft coverage, approve a chapter, or rewrite earlier producer history.
