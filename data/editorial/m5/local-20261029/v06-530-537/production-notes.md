@@ -40,3 +40,44 @@ P43明确一副两行分列帘门，旧 either side 歧义已由P2关闭。十�
 Thirteen旧伤/抢先试险与Hupao未旧伤但体弱不同；祖宗比拟没有新增亲属认证。万人十个千人方队、至少三十甲、几乎所有/有些数百的量级和杀气凝视全部保。阴沉表情不是肤色，已在本职源对回改为 gloomy expression。
 
 本章现成只读 validator、59/59逐源映射、逐段hash及current critical全文结构均核同，无errors/warnings；无本章实质未决新增hold。冻结准确完整draft及此累计说明，v1全部字节保前缀。冻结时刻：2026-10-29T06:22:15.939520+00:00。root唯一安装；仍draft非approved。
+
+
+## 累计 v3：SU536（60 段）
+
+06:28 UTC 完成全60段源对回与连续英语顺读；题名 The Bargain，critical SHA `9B4D90A1ED4FC621283DF1B9DB5FEF4039D3786FC9D579DF1BCA5C3AD45F07FD`。本批累计530/532/536共178段。其余五章完整工作稿尚不计交付。
+
+Drum Mountain：本人实际读 PLACES原 W `M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/use-review.md` L479（SHA `C4F6AFC44A94F82CDCBAD9AC9F37DE137ABEC9AFE9FC8DB787684464444F8A9B`）、同local-issues下 `original-evidence/01a11617-3144-7942-ac64-85f15ffa55a8/additional-uses.md` L23（SHA `D7271E09D4D3DFCD939CE9E08C1CA209FFC4525FC5E10C39714DAF8A8FFE013C`），以及 `M3-places-20261011-delegated-final/adjudication.md` L5/L11的真实旧继承；结合current PLACES父项273的用法承接，不把山并城、不因无独立新行重立名。三更为 third watch，不换现代钟点；千里营外的距离不换半径。姚惜雪发约但王林从未同意，不能写成违约，怒气/冷淡/有求压怒的对话过程保。
+
+Blood-Soul Pellet：actual current ARTIFACTS /52 P/A，以及 `m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md` L52（SHA `5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6`）和 `three-natural-packages/artifact-naming.md` L658（SHA `E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7`）完整535–537用途已实际消费。四失败/四死/四丹、十三总量/大多在她手中不改成十三剩余；本章“获得”和前章“父亲炼制”的不同叙法原样保，不代源消冲突。她隐瞒失败即死的条件属于叙述者向读者披露，不提前当她对王林的承诺。十八封印/只破到十一及有帮助应能破全均保持量级与信心模态；转轮之法依原FORMATIONS L81不是后期三本源转轮阵，不造新固定术名。
+
+536全稿没有依赖未裁 Sima Yan 或紫妖升耀的新称面。original spirit为元神承载声音，不用 divine sense；姚惜雪面上煞气依OTHER已读准用写 baleful look，不由此定魔族。借兵抢仙玉是王林未实行的打算；补到问鼎初期的总报酬、先给婴变后期、回来补余的条件保；仙玉不替天道感悟，四个月是推迟答复而非已约出发。本章P23进入/P26再开门的源重复不强补另一层门或校顺。无新源义修复、无额外必注。
+
+现成只读validator及60/60映射/逐段hash/current critical结构均通过，errors/warnings空。本人确认准确完整draft与累计说明冻结，v2全字节前缀保留。冻结时刻：2026-10-29T06:29:56.820191+00:00。
+
+
+## 累计 v4：SU533／534（57＋60段）
+
+两完整章已于06:31–06:33完成全部逐源对回及连续英语顺读，06:38仅核新A有效载体/必要邻接。题名 The Terror of Silence／Establishing Authority，critical SHA分别 `A95ECC31090288BFAA001A3F30873E00371DCC9E26F3BA2881E94DEE0767DB21`、`A1038E77772D72EFF58F6B44AD1741FEFDCAF774927D65E73E505B36505BD9CA`。累计交付530/532/533/534/536共295段。
+
+本人完整消费本域 `local-issues-02/adjudication/adjudication.md`（11492 B，`2FA3FDB1F177FD156F015E5DD9BCAC08136E729C2DA4E8C660B54F3681C86180`）。真实P本人、C `/root/review_heavenly_prison`、A `/root/adjudicate_su310_local_names`。原 `producer/proposals.jsonl`（9368 B，`F28682FDBE0658B283B8C3F8748D1EA0FA334BF1B817A845AD8EC2565619BD17`）四完整载体533P2/7/8/54逐字核入，无必修。司马是本地短姓—职位—全名链支持的复姓，不并旧PERSONS124/历史君主；Sima Yan到P8才报、P10摘盔才明酒楼同人。P2 Commander、P7参军刻意Deputy、P54私人聚会部下仍Commander各保声源，不为整齐统一副职。Zhou Kai仅本处人名，未证性别/缺席动机，不与Xu You合并。后续534同人称面正常应用，不冒A审了整后章。
+
+本职其它实读必要边：0080 Luo Yun原完整handoff L255及current /254、Xu You /46/L47；SPECIES current /61与原 `decisions-inherited.md` L77（SHA `51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984`）明确 an Ancient Yao大写族类，结合原producer L163，仅军功所得融合机会、不保证实现。Thirteen练巨魔族炼体神通不因此改族。神识用spiritual consciousness。匿名/统队群体不无据全加男性；533P45累计十人不偷换一人十次违令。
+
+统队/统领/都统沿实际普通职能分别 unit captain／commander／chief commander，不新造全书现代军阶表。Captain Sun仅源孙姓加当前职位，不捏给名或与同姓旧人合并。534P56 immortal-slaying-grade formation沿原FORMATIONS L81现准构式，并不是531诛仙阵整头新P的预先放行。第8/13/2条军规、30/20息退阵的条件均保；杀人吸妖力与用法条逼退的进程不缩成抽象夺权。
+
+源叙张力明留而不校字：533P43每郡妖帝未改妖将；533已有Dismissed而534P15称半月第一次说话仍照源；534P43死超过半数，与后535/536报五百不对齐算数；534P60已过13息后16/15/14/13原数保留，不补17。王林未起身杀人与参军未到时司马先秘传消息均保持；三统队退后不误写九人全退。这些可直接读出的矛盾没有被译者暗修，也未另造来源已裁结论。
+
+本次2文件现成只读QA、117/117源映射、逐段hash及current critical结构全过，无errors/warnings。本人确认两准确完整draft和v4累计说明冻结；v3完整字节前缀保留，不重复既成劳动。冻结时刻：2026-10-29T06:39:02.751634+00:00。
+
+
+## 累计 v5：SU531（66段）
+
+本章全源对回06:20–21、连续英语顺读06:28已成；06:39实际完整读本域 `local-issues-03/counter-review/counter-review.md`（10127 B，`2A1AC8A9AE8C253E9D64A07A746B3C2901B7AC11D365D40FFB16072AA7BDBCAB`）及 `adjudication/adjudication.md`（10833 B，`322C470730B4032D581F3BAE1C3D9CA242391D2A55BCF26B3EF8723C816B3A06`）。真实C `/root/review_v04_envoys_and_heads`，A `/root/adjudicate_m5_local_names`。完整题名 Yao Soldiers，critical SHA `D59F6D20FBE33BA6D82B963F6EBA14A935152A8F775B5F0091B6EE177E2972E2`。
+
+有效P：同域 `producer/proposals-p2.json`（2064 B，`C0987D9C937C9C0424B6BEA05AF5748346C93D7D9575F28D590F95FD1A6C846B`）完整P29＋ `producer/proposals.jsonl`（5709 B，`98638B66EA6CF745C3D86D9B2403CE94196063CF5E0B525D78B0DE3A4BC560E8`）完整P36，逐字核入。唯一C必修 has killed his share数量夸增已精确改为 Outsiders have died at this commander's hands before；非零先例与本统领自称保，未改具体统计。有效两段和P28–30/35–37邻接已窄复核，未重读未变66段。
+
+Immortal-Slaying Formation接受含诛的杀伐动作、仙受事、军阵术式，不因名保证实杀仙人或既已施阵。若强才用与对内用后妖将知晓可能受罚分层保；恢复正职/承担后果都是人物将来打算而非事实担保。C/A实读《封神》同名背景及MOE诛义的正面文化论证本人已消费，不冒本人另访网页；文化语义可适配而四剑/四门/宗派等不移植。execute并非必然合法判决，原P过强排除按A限定，不禁止未来证据支持的路线。
+
+正文另保两酒坛第一处初未明意图、后明确试探的披露次序；六兵斗法与30甲以上；Thirteen带伤护主、Hupao压怒到并肩、王林乡思被魔念放大而瞬时清醒接532。不提前把匿名酒楼统领报成Sima Yan。阴沉指表情，不定肤色；魔念与既准devil's conviction的源义分布不机械同替。本章无新增源损必注。
+
+现成只读QA、66/66源映射、逐段hash及current critical结构全过，无errors/warnings。累计本批六完整章361段，仍缺535/537共136段待紫妖事件真实A；工作态QA不算交付。本人冻结本章与v5说明，v4完整前缀保。冻结时刻：2026-10-29T06:40:35.598887+00:00。
