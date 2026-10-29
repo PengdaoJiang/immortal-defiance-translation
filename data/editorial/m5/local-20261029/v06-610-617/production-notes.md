@@ -1,0 +1,23 @@
+# V06 SU610–617：M5本职生产说明（累计v1）
+
+实际作者 /root/complete_su220_draft；调度Astra/xhigh普通速率，不作内部模型自测声明。正式说明目标 data/editorial/m5/local-20261029/v06-610-617/production-notes.md；root唯一正式安装/Git/登记出口。本次首交SU613完整45段，不把另七章已读/工作稿计交付，不是approved。
+
+## 实际输入与继承
+
+2026-10-29 10:44–10:45 UTC分段完整实读610–617全部464段有效中文及609P45–54必要尾景；八章正式稿当时均不存在。现行docs/workflow/translation-production.md的M5卷级合同、data/editorial/translation-work-packages.json TR-V06实际记录已读。继承本人已实际读的未变M4/本卷声线与准根，不冒邻作者本人阅读。
+
+源原件仍data/source/history/zh-critical-B180D6461297.txt、paragraphs-BFB1F7BD9B4C.jsonl、source-units-8E0A7047DCB2.jsonl，此前本任务核过完整SHA；本章另对当前critical结构、逐段文字及每段SHA实际核同，不恢复旧build。各单元稳定源锚与完整题名分别绑定。
+
+## SU613准用及文学判断
+
+- 本次完整读刚正式接受的data/editorial/m5/local-20261029/v06-594-601/local-issues-01/adjudication/adjudication.md（15424 B，SHA 1A0718AB6A4E1E3558E6A3C9BD304BBB74E6A4F684139D04141D6AAC0F097D4D），与同域P producer/proposals.jsonl Beiluo两完整中英载体。实际继承连续同一古妖的Beiluo整称，不强拆姓、不把古妖族类、血身承载、古魔主人合实体；旧A仅审594/595，不冒已审613新整句。新A中Yao Emperor组件/声源限度亦实际读，当前本章是火妖郡帝者，不并鲲虚或古云沌，不强制全书Yao/Demon军职替换。
+- 实读SPECIES current P/A61及原data/nomenclature/batches/attempts/M3-species-20261007-complete/producer-inherited.md L163–169（SHA 0675DAA0D930A61DE68C9A5A44572EE26EA183FA0EECF186445315A24001674A）：Ancient Yao与血身/残魂/分身分别承载；613P1游魂只是比拟，九者分体背景不把每个都变无关族类。本章Beiluo与敌对当地古妖分开，不补对手人名。
+- 实读ABILITIES原M3-abilities-20261007-complete/producer-inherited.md L640/644/648（SHA F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412，同attempts前缀），保杀心/杀意的心理层与murderous qi／slaughter qi外化。612骸骨death qi灰雾与613明确非雾的杀气不合物；神识为spiritual consciousness，元神original spirit，大神通依既准supernatural powers，不泛换divine sense。
+- Yao-Spirit Lands普通地域接口重新实际读原W M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md L338（SHA B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE）；门/内域不混。Heavenly Yao City、Fire Yao Commandery、Soul-Refining Tribe、Immortal Slaughter Method沿本人本卷实际已读未变根与条件；本段无国名/宗籍改制新结论。
+- 45段完整逐源对回及连续英语顺读于10:55–10:56完成。荒城脚步—封印试探—散兵同现—十万汇聚—百万破幕的声音节奏保留；被教化者为古妖恢复自身妖力之工具，不误作民众自己受益。源P22“五个字”在本句用五词Let the slaughter qi gather!承口令与平缓声口，不另添动作；后数量十万/二十万/十倍/百万都保，不以反复再分作算术修源。P25老祖是族人激动呼称，不认世俗血亲；P6全赴战场的叙述保全量，不自加幸存者。后章十年/本章百年的源张力待各自照面，不以本稿校中文。
+
+## 冻结与剩余范围
+
+SU613 critical SHA 6625948A899DA992C5A1758724F3542C6E8167835D9B9BB9C44CA47AD2E862AE；45/45非空源覆盖、段hash及现成validate_translation_units(validation_only=True)通过，errors/warnings均空。本章无制作hold。610P21、615P20两个真实源义P已另冻交，只有实际对应单元待独立C/A，不能据此阻613；其它单元继续制作/准边消费，不预签全批完成。
+
+本人确认准确JSON及本说明，冻结 2026-10-29T10:58:00Z；候选冻结后不原位覆盖。
