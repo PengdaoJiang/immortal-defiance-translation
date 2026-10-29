@@ -21,3 +21,29 @@
 局部文学处理：保王林已在P7明名、P10再揭示的原顺序；保阵幕两次复原、紫火三息烧尽与三寸距离，普通阵幕不添专名。突破为实际中期 Primordial-Infant Transformation Stage，不删 Primordial。曹一斗是被收为随从、以将来寻得新身体为约定的向导，非已兑现新躯。传送回程的西向、三十余万里及次日下午不压缩。P43不先犯人但被犯必杀的独白保有条件与杀意。七日席宴、次日讲道、紫黄两支各争席与全月寿庆不混成同一时长。来宾个人高修为与所属宗门弱小的座次理由并存。P51“王林不再”按此处不在席的上下文译 absent，不改中文，也不解释为已死。
 
 其余已读准根与本批薄P仍按各自范围处理：474P29源“本我怨仇”的否定释读正在真实独立链中，本章不依赖它。首章475不因该局部问题或其它未完章连坐。
+
+## 已完成 SU476（63段、1题）
+
+题名 `Storming the Feast`。00:51 UTC 完成63段逐段中文对回、局部语气补足和连续英文顺读；标题、段序、全覆盖自核完成。本章无依赖474薄P的新增未决。
+
+本次新增实际读域：TECHNIQUES当前 P/A350 的完整必要记录，及上述原 selections.tsv352，接受 Great-Freedom Heaven-and-Earth Method；白环是其显效而非另一件神器，不把大自在转成神格，也不预先并后来妖灵。ABILITIES当前 P/A46、原 producer-inherited.md103–105／239／439与相应C，明保 Immortal-Devil Body／FORM161完整喝名 `Forbidden Art—Immortal-Devil Body!`；这是禁术身体状态，不改物种或写成一切攻击免疫。ARTIFACTS当前 P/A46／166及原 `m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md`465／538完整条：God-Felling Chariot、Kunji Whip。昆极不拆姓、不添昆仑／因果改造，当前鞭长跟随目光的具体能力来自本段，不冒旧逐锚句已审；驱兽圈变战车保本处连续持物，不强并全书三辆同称物。Sun Yun 当前0080 P41的完整姓名、排除及原n记录和A41已实际读；仍为孙姓云名，同门议论不升级旁白生死认定。
+
+人物语气及声源：王林两次被犯的杀意、平淡威胁与赵的低沉劝止分开；P17宣称争位、P19称并非今日相互对抗，不替任何一方裁为叙事实况。宾客的魔火识别／七弟猜测保为宾客话。二师兄先指控硬闯、后借师尊寿宴恐吓；元神入幡后赵称“杀了老二”，不据此把刚才收魂另改成魂灭。四师姐冷静拒援、三月前还情与不争七席承诺均保留。P33“千丈之内再无任何修士”的原绝对表达不擅改，后续王林动作仍接原顺序。P45源“那跑不掉”在追逃对话中译作对目标的“You will not get away”，不改源、不新认第三人。P36“多处仙剑”、P59“那边让你”依紧接动作自然成句，未新增道具或空间去向。
+
+## 已完成 SU477（56段、1题）
+
+题名 `Ancient Yao`。00:56–00:57 UTC 全56段逐段中文对回、连续英读完成；P20随后仅并句消除英语指代笨重，已当地复核。
+
+新实际准根：SPECIES.cultural P/A61 Ancient Yao、OTHER.cultural95 yao spirit、TITLES.cultural260 Heavenly Venerable Jiang、ORGANIZATIONS.cultural187 Watercloud Order、PERSONS.cultural168 Chilie；均实际消费完整必要item／owner／selection及当前A，并读各自原行：species decisions-inherited.md77；other original-evidence/01a115a4-fd20-7ed3-adef-4851dc6fbba5/literary.md84；titles item-adjudication.tsv341（旧C定位列Celestial不覆盖当前Heavenly）；organizations item-opinions.tsv189；persons inherited-decisions.md57。姜是姓、天尊尊号不并宗门职衔；赤裂整名不拆赤姓，先红袍人后师叔称名，不前揭。题名可确立概念，但姜的正文识别仍先疑问、再“很像”；不能把标题倒灌成他已完全确认。
+
+妖灵与古妖类名不强并个体身份，不因相同yao根认作贝罗等他者；OTHER旧item关于魔火施者的摘要与本章实际中文不合，本译按实际源中王林魔火、赵施妖灵区分，未改原台账。P13先赵动而虚影随动、P22后虚影动而赵似失控随动，顺序和模态保留。P20无情道／绝情术为比较性的修炼路径／术，不补柳眉红蝶名字或新立整套专名。P21沿作者391–398已消费CULTURE天道／使者准用，保王林既见目光的回忆，不让使者同古妖。P29喝声来自总宗但未具名；P33才来醉老者，不能提前把两者并一说者。源P30“放魂兽立刻”据松手和P32被放开译释放，不改原字；兽返车、车回圈的连续对象来自本次实际动作。Chilie辱骂“老不死”保粗豪老辈口吻，不写成确证不死能力；老道自称保身份语域。P48–51宾客对反噬、师尊看重与未来七席的推论仍属他们，未判王林胜负已定。
+
+## 已完成 SU478（64段、1题）
+
+题名 `The Nine-Turn Immortal-Refining Method`。01:01–01:02 UTC 全64段中文对回与连续英文顺读完成。当前TECHNIQUES P/A40、54及原selections.tsv／dispositions.tsv42、56实际读；沿准确original_record_ref另读原TECHNIQUES.final-20261013 P（SHA51EEEA60290C2F1CEB057847EC2943C5759D31854241E7F35488A46B9823182C）对应完整item。Greater Transposition的自封、瞬间多次挪移、解封叠加、失准入裂缝风险与本次十万里实测分别保留，不混普通瞬移或次元缝隙名。
+
+Nine-Turn Immortal-Refining Method是真术名，无名禁法是仿法。当前ABILITIES P/A124完整owner及原producer-inherited.md241／522、counter-item-review.md131已实际读：仿九威力抵真三，王林本次只练成三转，不是仿法上限；一转后已称Golden Immortal power，金色／锐痛／左手隔离按各段发生，不认证宗教金仙阶位。旧item摘要“实际只有三转”由当前owner的明确条件优先，不倒用摘要。
+
+源面记录：P40原“下品下术”未改。准确当前TECH40 item已明确处分本锚为下品仙术、师尊传授仿法，本译沿此当地意义写low-grade immortal art，保四师姐记录内转述声源。P52原“九转炼仙术”写小写描述 `this nine-turn immortal-refining art`，保术面和当前练习过程，不新建或冒已裁正式Art别名，也不据此让王林忽获真本。P44判禁法为真是他排除欺骗的判断，不是取消P39–41仿法性质。P3“月前”译a month ago，P5／P15三个月照三个月保留，不为了时间连贯擅校中文或改成同一说法。P5赢变在当场已明阶段承Primordial-Infant Transformation，未新立异阶。
+
+PLACES57／58的实际薄ref已按明确340d9c4e原字读取至C7CB673C39D4D91A5441E290A7F29361AD65BDAA70F1224D27D31A45FA4EAC6A对应两项及currentA，原W producer301／303、use416–420实读：Purple Lin Pavilion为原居所改名后，Ziwei Pavilion是另一住处，不译成植物／星座或凭薇字宣称取自白薇。MEASURES currentP/A3完整实际读：shichen；incense-span沿本人已读准根，不折成分钟或double-hour。全部神识逐处spiritual consciousness。
