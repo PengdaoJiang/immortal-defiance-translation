@@ -68,3 +68,25 @@ P2“右手先前一指”最小保右手指点动作，不断原字已校向前
 太古雷龙/雷灵沿本批本人已实读SPECIES当前P/A /23、/45与原decisions-inherited34/61（旧61的offshoot已由最终稿/A覆盖，见后续雷灵专记），分别为primordial thunder dragon/thunder spirit；孩童/幼子是王林感知中的成人对孩童比况，不认证雷灵人类年龄/性别。雷威、蛇状/若龙各保形象与物种分别，不将蛇状先判真蛇。雷池仅本地Lightning Pool Square的设施短指，非Thunder Prison。
 
 赠玉的羞赧、王林察知防护作用、收入衣内而未启用、表哥隐藏敌意各按原发生次序；不把收下玉简写成接受恋情或施用护身法宝。十次鼓/三丈与初次鼓/三寸分开；第十五声后的攻击和修士弹出均照源，不替赛制补淘汰原因。此前罗素战伤与姚冰云旧患确切痊愈，而融合程度本章未宣布全成，留后章明说。P27“看不都不看”最低可译义为不看众人，不声称校源。51/51覆盖及格式QA通过，无本章待裁实质hold。
+
+## SU852/853/854 仙界准根五跨度后继
+
+2026-10-29T22:22:37+00:00：在858本职雷灵/雷狱实际用法核读中发现此前凭误忆写Thunder Immortal Realm，现实际读PLACES当前P/A /71 NOM635（沿本批已锁P D0792B…/A CB9D7C…）与原W producer.md400，主the Immortal Realm of Thunder、允许短the Thunder Realm；不是Thunder Immortal Realm。已对852P41/P53、853P7、854P7/P10五完整中英载体及必要邻接实际窄核，统一回完整主形，不更改雷仙界/雷之仙界的中文表面。当前机构r2五处之外及所有metadata保持原样；本次原始字节差分严格只有五个名称串。旧r2三稿由root明确存Git b5d411fcf4ed441e11e92597f54b01600e7bc7be，候选亦不覆盖。准确旧新hash/完整替换边界见本域realm-root-correction.json。此为本人准根失误更正，不假称旧A接受过错误词串，不扩大查别批。前11376 B保持。
+
+同次实际读PLACES当前P/A /87 NOM699及W producer440，雷狱主the Lightning Prison，不是Thunder Prison；本批既交英文正文没有该错误串，旧note的区分性临时称呼不构成正式准名。858实际回忆使用the Lightning Prison，与雷池、仙界、殿各分。
+
+## SU858 — Who Devours Whom?
+
+2026-10-29T22:24:01+00:00：54段及题名已完整中文对回与连续纯英顺读，冻结draft；前12593 B不变。题面“谁吞谁章”的章在此作为章标，不另译作故事对象，不声称源题已校；问句保互吞悬念。
+
+雷灵边实际消费本批已锁当前SPECIES45与LOCAL-EY02、最终decisions-final.md61（F900FFF6F16BAD9AB62E6704F70FDA6BA412D1BD3E40E478A51DF4BBFF9958E8）、form-review.md19（C4546E2788E3C99FAA7124C8CA1E925EDF85B20A588C20D0765F7FD8A82BDEAC）、adjudication.md21（0C09020A68CF94B37A2DEC0A3A88CA942721D7AD18521A7DC11C8790A0322163）：明确FORM339用the thunder spirit's avatar、覆盖旧offshoot。本章P3/P9只是分离出的雷魂/本地雷灵，采用普通separated out而不将所有雷魂都强加分身专称；守界本体与本地个体不合并。P3仍王林隐约感受，P8仙人何法未知；此处未使用被覆盖的offshoot。
+
+P22原写雷龙，本稿保thunder dragon，与邻段thunder spirit的表面竞争透明保留，不据此认证已化龙或静校雷灵；P47/P54贪欲之声仍如同灵魂中的声音，不新造外来操控者。P51未完全融合及若全合后才尽掌雷力严格保留。P32“雾气弥补”按明确三丈浓雾阻雷的空间最低义filled承接，不声称校字。雷狱/仙界按前节已实际读PLACES87/71完整准根，机构沿ORG36，天道另实际读CULTURE18当前P/A及本批既读用途，主the Heavenly Dao。所有姓名、原神、量距沿已读未变根；蓝衣表哥与绿玉各保本批连续色面。54/54格式及覆盖QA通过。
+
+## SU859 — Authority over Thunder；本批收口
+
+2026-10-29T22:28:23+00:00：37段及题名全源对回、连续纯英顺读完成，完整draft冻结。题名及P17沿本人本批已实读ABILITIES当前P/A /80 NOM2388、原counter-item-review.md87/counter-form-review.md42的authority over thunder；权力是雷龙行雷权能，不另造政治权利对象。原神通用supernatural power，元神用original spirit；前节说明中“原神”二字只是notes笔误，此处更正为“元神”，不改旧冻结字节。
+
+P3双方未完整造成当次相当，P4/P7半身吞入/碾碎、P32其余半身最后吞尽均保局部过程，不提前写整只消失。P33由五分之一增至近一半，不写全融；P34掌天下雷力明确只是此刻心中感觉，不能越过比例改为客观全掌。P12实际再取CULTURE当前P/A /29 NOM319 heavenly tribulation，源仍as though，不认证本场真降天劫；不是雷术新名。P15雷声仿佛永恒的比况不改成时间穿越。炎雷子欲阻又忌清水而罢、许霆沉默心念、战空烈首次显同样崇敬以及末段与罗素被杀后的静场对照，都保各自声源/时点。
+
+本批SU852–859共410段/8题，均本人完成全源对回和连续英读；不冒全章独立approved。最后一次现成validator对当前组合（852–854 r3、855 r2、856–859初冻）8/8、410/410、8题通过，零errors/warnings。前14198 B保持。两次真实准根偏离更正责任及原字节历史已在前节/两薄差分记录，不以此次QA掩去。当前无待裁局部hold，不扩860。
