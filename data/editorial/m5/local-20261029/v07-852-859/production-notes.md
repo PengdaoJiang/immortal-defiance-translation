@@ -28,3 +28,21 @@
 月兽沿本人已读Moongazer物种的受限Moon Beast短称，原SPECIES decisions-inherited.md36于本次复取确认；非雷兽或雷龙。人之关沿上一节原AY31的Trial of Humanity。两炷香用two incense-spans，非点香实物；神识成形与被迫出体的original spirit分层。原碑传闻、炎雷子的解释、罗素尚未揭明第二目的和人物评价均保各自声源，不提前将传闻变史实或私仇变已揭露。
 
 P23源“在体内幻化”保within his body及随后放出，不因外见巨人倒改体外；P40“天空传送者内”按本场传送阵已明处所自然承接transfer formation，不修改中文或宣布校字。人物每次迟慢即被伤、十息门槛、四成通过和原325减一均保持。无本章待裁局部hold；格式/65段完整覆盖验证通过。
+
+## SU854 — Disqualified (2)
+
+2026-10-29T22:00:56Z：35段及题名全源对回、连续纯英顺读完成，冻结完整draft。原题本章不带叹号，沿系列词干而保本题差异；前4857 B说明不改。
+
+实际本章沿本人已准已读根：Luo-Severing Sword Form（TECH56）、Zimu Daoku骨（ART63）、Immortal-Sealing Seal（ART66）、Kunji Whip（ART166）；呼风沿本人v07-764-771/production-notes.md中已实读ABILITIES20及counter-item-review.md27的Call the Wind / the art of Calling the Wind，不回误忆Wind-Calling或擅固龙数。此次两龙、九巨人及毁三都照源。罗素的族弟用younger kinsman，不添亲弟；身世消息与谋杀计划在本章才揭。
+
+P2“右手先前一指”最小保右手指点动作，不断原字已校向前或附先前新时点。P26逆鳞承不容触犯的愤怒阈值，以touched the one thing he would not tolerate表达普通习语作用，不添真实龙鳞器官/机制。P22三寸离体即收回与不伤肉身严格分；王林无把握胜中期和清水在场使其无惧都保本人视点，非旁白保证胜局。本章无实质待裁hold；35/35格式覆盖验证通过。
+
+## SU855 — Arts of Spiritual Consciousness
+
+2026-10-29T22:04:58Z：66段及题名完整对回、连续纯英顺读，冻结draft；前6032 B不变。
+
+本次实际消费TECH当前P/A /67及原dispositions.tsv69：Spirit-Damaging Seal针对受术元神，非自损遁法；本章元力/神识混合与罗素纯神识是本处明示比较，不凭名字增加全书优劣规则。ART当前P/A /60及原AY resumed-natural-producers/artifact-naming.md177：Ancient-God Hide Armor，非普通兽皮衣或统一无敌机制。P34–43局部挡住攻击与P62仍有震动传入元神都保，不将罗素惊疑的“毫发无伤”升为旁白终极能力。其余鞭、呼风、定身、尊魂幡短形、极境与姓名沿本人有效未变根。尊主是当地尊呼My lord，不另立新境阶。
+
+源张力原样保留：854P30九巨人、P33毁三；855P1/P2却明写剩七，本章仍seven，P4仍累计毁四，未按算术静校六或增造新巨人。P63元神/神识/元力攻击防御分工照本段字面，不用前文甲的机制改写。P50神念恢复按当场震惊后恢复concentration，是本职功能组句而非将神念全局同神识。P12“如对方虽说”、P20“盘膝坐在”、P36“看不都看”各按明确当前动作/引述最低义自然承接，不补新对象、不声称中文已修。P44“此声长绝”保延长鼓声与下一段骤停，不添永久持续。
+
+66/66完整覆盖及格式QA通过，无需新增局部审裁；后续章仍独立完成。
