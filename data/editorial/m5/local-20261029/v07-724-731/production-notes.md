@@ -35,3 +35,35 @@ P8 Leidaozi沿本人已实读的新共享真A（`data/editorial/m5/local-2026102
 P13明确源“逼退”，保driving him back这一局部打算，不静改“避退”成王林自身逃走，也不保证对更高境者必能逼退。P20魔影是此前脚下显象，无另添真魔实体；P26入体与包裹两个叙述动作均保，不为顺畅自改成仅触表面。P35分二为对手眼见，比太阳不是物理恒星。P42死亡是青年有条件预感；P48金光耗尽与灵性如泄尽、P52枪雨失灵分别按本处写，不倒推仙卫全书无灵智。P50仅黑色虚幻莲花，未把次章明名提前倒入。P51自报中断保留，不替他补五千年被迫做了什么。
 
 全部52锚顺序一对一、非空，标准validation-only通过；本章M5 draft就绪，不是独立全章approved。累计旧4221B前缀逐字保留；后六章未由此签完成。
+
+
+## SU726：55段＋A Peerless Battle of Dao-Intent
+
+全部55段由本人完成中文对回与连续纯英顺读。当前只将P22有效载体/必注及必要邻接窄接，未重复全章。本人完整消费`local-issues-01/adjudication/adjudication.md`（5743B，SHA4FE342CF853F6791E32A43E01B2F666777EA9889B7113E8C569E08338E0457D5）与C（4969B，SHAC4D8C664A2DE2062A8CEFCDB12764E95EC4095891529729B1C2B4BE4045369F1），原P22正文与整注联合接受无必修；A只审此段，不批准相邻异常或全章。
+
+### SU726P22 必保完整源注
+
+SU726P22 begins 距离的漩涡, literally a vortex qualified by “distance.” The English leaves that uncertain modifier unstated and retains the vortex and its movements. P20 has already described the same vortex as huge, but this does not establish that 距离 should be corrected to 巨大, 剧烈, or any other wording. A spatial reading such as “the distant vortex” remains possible; the present rendering does not preserve that possible distance qualification. The generated Chinese has not been changed.
+
+正文与原P target_en准确一致。terrifyingly保叙述威势，不能倒写P23王林已惊慌；空间限定的代价不被A抹消。
+
+其它实际边：本批已实读ABILITIES.cultural P/A18及原`M3-abilities-20261007-complete/producer-inherited.md` L118/251/411/676、counter-item-review.md L25，devil lotus／Dao-Transformed Devil Lotus保道念所化，非独立植物或永久宝莲。凝聚泉魂与第三式黄泉之力沿本人已读TECH53/286原完整条件，河、魂、第三式不一概改叫同一术。
+
+因果之鞭新得到的是准确旧正面，不另新选：ARTIFACTS.m5-eight当前P/A166完整继承主Kunji Whip；本次实际读`m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md`（E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7）L483/487/538：717炼入、726眉心出鞭、738–739抽因果采用Whip of Cause and Effect，非全局替换主器名；已向root回报有限技术未取并不等无旧许可。
+
+青灵星实读取PLACES当前P/A90及原W producer.md L452，selection/W主选Azure Spirit Planet；owner投影另留Azure-Spirit，正文沿准确既裁选择，不自行重命名或改表。P24凡人怨念来源不变具体仙魂。P17–19对方推断跌境/本体傀儡属于其自信误读，不作叙述认证。P4–5第二步/尚未真正第二步两层按源并存；不擅改阴虚体系。P23大运满在725P37/38已明确问鼎大圆满的连续状态中译great perfection，记录原字仍大运满，不新造运境或静改中文。P47某种存在继续不明，不释成固定阶层或新空间法则。
+
+55/55全覆盖、非空、有题，标准validation-only通过。此章draft就绪，旧6249B累计前缀不变；剩余章尚未由此签完成。
+
+
+## SU727：62段＋The Dove Takes the Magpie’s Nest
+
+本人完成全部62段中文对回与连续纯英顺读，源锚顺序完整；题名及P4譬喻保鸠/鹊，不换杜鹃。实际读ALLUSIONS当前P/A24及原`M3-allusions-20261011-delegated-final/item-adjudication.md` L31；并以明确Git242df26b1efe6139c420bf3d34b7f1e602ccaccb读同文化包current-assets内ALLUSIONS.final-20261013/actual-use-current.jsonl第199行（SHA0FBAD8AC3F46318FAA886447B45EBAE5A069BA5CD5B2E882C9E75DA538115D99）的实际用途处分。现象是道念侵入、对手惊认，典喻非真实鸟类活动，也不倒证上一章他的全部推断正确。
+
+本次已实际消费TECHNIQUES.m5-eight P/A287及原dispositions.tsv L289，Primal Power Becomes a Devil God!保元力化形，不改为元神成魔或认证新物种。PERSONS.cultural P/A28、原current-decisions.md L29（SHA82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478）保Yao Kong本名与the Blood Ancestor称号；0080.next-locals P/A189保父名Yao Luodong。本章先不为未自报男子补名，P51自报、P56叙述称号按出现顺序保留。
+
+P16恢复一口吞入；P26斩下如开天地为气势比拟，非新增创世事实。P30许封寒确死，P34噬魂黑雾作用与P35莲中不明东西分别保留，不提前确定后者身份。P39 two bolts of half-immortal lightning不误作两道半数量；primal-power slash只是本处元力一斩，不新命名或私并罗式。P40修炼速度不是保证境阶晋升。P48仙气、仙玉、魔气、妖气按源分开。
+
+P53判出沿离开本家后求重返的明确叙事作broke with the clan，不增逐出判决/原因，也不把中文静改为叛。P54 Luotian stone按本地地域材料构式正常应用；另实际读原formation-decisions.md L83对642P17的限定：旧阵罗天石不能换仙玉。此是前M5应用/材料区别参考，不虚称独立整名N3。P62卜算及命令保持祖父声源与时间条件，不给未名祖父或星球补名。
+
+全62段非空一对一，标准validation-only通过；仅本章draft就绪，非全章approved。旧9077B notes前缀原样保留，未签后四章。
