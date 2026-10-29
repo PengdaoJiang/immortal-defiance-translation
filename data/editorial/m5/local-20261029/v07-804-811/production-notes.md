@@ -44,3 +44,39 @@
 补入上一节投影核验准确正式引用：`data/editorial/m5/local-20261029/v07-804-811/persons145-projection-check.md`，7919B/809F57B10060F8A07B5192FE8E9CBFE9455E5AC5756F333C48F53157F803CDC8；19:20 UTC本人完整读该技术核验。它只解释现P/C/A继承优先及矛盾投影，不是新身份A，804/805冻结文学字节不变。
 
 本章冻结UTC：2026-10-29T19:21:18Z；82/82完整覆盖、题名/段序/非空与既有validator validation-only均通过。旧6897B前缀严格保持。
+
+## SU807：44段及题名完成
+
+题名 **Xu Mu!**。19:25 UTC完成逐段中文对回；19:26 UTC完成修后连续纯英顺读。画像辨认、贪赏报讯、王林疑虑折返、使者有条件许诺与突袭收束按原顺序，未提前认证三人安全或许木必死。
+
+- 本人实际读PLACES当前P/A /97及原W producer L495，Darkdust Planet为星名，不由字义给赭色星体添黑尘。欧阳兄/P21欧阳群明示姓与姓名结构，按既准普通拼音规则Ouyang Qun；Brother Chen仅源明陈姓，不新造全名或并旧人物。
+- 本人实际读TITLES当前P/A /209及原AH producer L401/403/417/430：P21采用精确当地vocative **Sky-Vault envoy of the Yao clan**。L403已排除“持令特权”错误推论，P32只保上报/属实则奖。该既准职形与上节ART /68 **Firmament Warrant**分别按当前有效领域选择消费，未为了同中文苍穹而私改成Firmament envoy或Sky-Vault Warrant；原AH的跨域协调提示不冒作已完成统一。没有新身份/持令许可，也不宣旧A审了本次整句。
+- P5画像玉简由搜寻者刻制，非苍穹令本体；P26先祖老祖按连续同老者the clan's old ancestor，不凭叠称造两个祖先。P30–31三步融入天地是三次步伐，不写已达第三步境界。P19无毒不丈夫保狠心语气，未引现实固定格言；P35木已成舟保木/舟比喻并自然说明无法挽回，不认证实际造舟。
+- P37目光先落书生身后，继而恐惧、王林现身，保揭示次序；P42肉身崩溃与元神逃出/被捉分开。神识/神念按实际作用分层，未把普通心念都造为spiritual consciousness。
+
+冻结UTC：2026-10-29T19:29:45Z。44/44覆盖、题名/段序/非空与既有validator validation-only通过；本稿为本人完整draft而非全章approved。旧9989B notes前缀严格保持。
+
+## SU811：67段及题名完成（808/810局部仍分开待裁）
+
+题名 **Xueshenzi's Intentions (2)**，与本职810拟(1)相承；不把后章揭秘提前写进本章。19:39 UTC逐段全中文对回，19:40 UTC修后连续纯英顺读完成。
+
+- 本人实际读PERSONS.cultural当前P/A /29及原current-decisions.md L30，Xueshenzi整称，不误并the Blood Ancestor，也不从子添血神之子。0080当前P/A /69姚长东按正文Yao Changdong，非因809题名而反改本章；当前完整原限制保留。
+- MATERIALS.cultural当前P/A /70及 `M3-materials-20261007-complete/producer-choices.md` L79/158、producer-usage.md L7（S102–108）实读：**Immortal's Golden Elixir**，短the golden elixir。拳大外置、旋转吸击、祖赐后捏碎；不写成姚长东自体内丹或口服药，也不因Elixir就造液体形制。P13先比修士金丹，P15才完整称头，不提前揭名。
+- TECHNIQUES当前P/A /166–170及原dispositions.tsv L168–172/529–530实读：**Void Collapse / Shadow-Following Collapse / Nineteen Souls / Cloud Tribulation / Six Turns of the Blood Soul**；**Blood-Soul Immortal Art**总称与**Nineteen Turns of the Blood Soul**最高数分开。十九婴魂来源未知，不并前章十九剑或十九转；云劫是施术防护，不认证自然天劫；两崩相接但不自行定独立传承系统。每个仙术喝名保源低喝/动作与出场先后。
+- ARTIFACTS当前P/A /196及原AY resumed-natural-producers/artifact-naming.md L266完整读：**Imperial Immortal Talisman**，口令沿原有效例Imperial Immortal Talisman—kill him!；不改Immortal Emperor's所有权。王林两相似纸符与祖赐符不同件，抗符只剩指甲片仍原符余片，不另命封印符。此时仅王林认出仙遗族符力并惊疑强度，保Immortal-Forsaken Clan，不并本批Immortal-Chosen Clan。
+- 810末展开规则与本章P1斩开规则按各实际源面分别成句，本章cleaved不回改上章unfolded，也未认证两种新规则机制。P4“展开的漩涡裂缝”按明确裂缝空间the opening，不额外确定攻击目标空间实体。P19自信可杀任何阳实、P20揣测另有仙术均保王林认知，不改客观全书实力表。
+- 祖传说法保It was said；P32自愿舍丹/承受责罚是决意非已被罚。两次各吞两阴虚元神照源，不倒算虚构幡存量。P61封全元力及元神、P63塔山左手托住、P64蝶仍扇翼与P65诸宝停止都保原关系，不擅补供能例外。P67指中眉心才肉身/元神俱亡为条件悬念，非已死亡。
+
+冻结UTC：2026-10-29T19:40:58Z；67/67全覆盖、题名/段序/非空及既有validator validation-only通过。旧11841B notes前缀保持；仅本节完整811交付，未把待裁808/810升为完成。
+
+## SU809：59段及题名完成
+
+19:35 UTC本人59段完整中文对回与修后连续英语顺读均完成。题名 **Yao Changkong**，正文P59 **Yao Changdong**；保题/文竞争，不静统一也不另造第二个人。
+
+- 本人实际读0080.next-locals当前P/A /69完整item/selection/owner/当前继承判断，FORM-000009，原 `M3-N2N4-0080-20261006/original-evidence/01a1104f-6785-7731-b60f-70ba601f1344/item-decisions.jsonl` L68完整记录（951794B/6A1031409A6449CA7698606D952DCD7242ED8FA7A53FF4493CFA5ABA2AA07F97），其local_use_overrides已明确Yao Changkong题形与Yao Changdong正文；原C同域01a11092-cbfa-7170-ab82-4317a746262f/counter-review.md L37、representation/counter-review.md L62及该域adjudication.md完整有效继承边实读。旧n53F5ED…整体未在本批重新逐项阅读，不伪称本轮新审标题；当前A69明确未变旧实际用法继承，所需正面题形已在有效原P/C。长的其他字音可能仍未知，不认证人物发音史。
+- 本人实际读PLACES当前P/A /210与原W producer L506，灵冥星准名 **Spiritshade Planet**，不是凭拼音自造Lingming Planet。P32逃遁元神声称全星所有家族不再介入，保其求生承诺，不认证他能代表全星或协议已兑现。
+- P5二十二、P22十三、P36九、P37八＋另战老者均照各源明数，不为与808二十八/杀人数算术协调而改数、补隐形死者或删敌。P25最后三阳实之一仍源说法，不擅扣除远处峰阶者。P8“站在一处”以came together保相接位置，P9才明确激战，不校成战字。
+- 银铃干扰天地之力只是可能久用造成停滞，不升级已破缩地神通；回声/轻摇、突现/瞬间、视线与轻声保节奏。Immortal-Sealing Seal金符收破元神且两符似活，保王林初见惊讶，不先立新器魂机制。Tashan本处不动容如精铁是比况，不抹其灵智或自证完全无痛。
+- Xu Liguo的惧意、粗口、自我鼓劲与讨好分开；“鸟的”作Damn it普通粗口，不新增鸟称。王林不追先逃的Spiritshade元神是原行动，不加仁慈/政治保证；末姚长东兴奋与老者自认完任务均保声源，不先断其必胜。
+
+冻结UTC：2026-10-29T19:42:12Z；59/59覆盖、题名/段序/非空及既有validator validation-only均通过。旧14620B notes前缀保持。
