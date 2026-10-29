@@ -72,3 +72,33 @@ SU636P31 reads 镇痛, normally “relief of pain.” The draft reads a twinge i
 - P66普通`the tidal corridor`保持潮汐修饰与回廊所指，不把它静改成the Tidal Abyss或另建命名owner。本人实读PLACES当前P/A68及W producer L390、use L547/551（原B2512546…55C6EE/C4F6AFC4…F8A9B）：回廊连其它入口、中央更深坑与整体深渊不同层。前作者普通corridor仅连续阅读参考，不冒他审本章；无需等待不存在的旧整句英语。蚊兽近三年守候和幼子比况不补血亲/真实幼龄。
 
 两章最终冻结UTC 2026-10-29T11:41:51Z；结构验证分别66/66、69/69与题名通过。本职完整draft非整章approved。640/641仍未在此节签完成。
+
+## SU639P23 — 本人准根词级后继（旧冻结记录不回写）
+
+在641本职逐段对回时，本人实际消费CULTURE当前P/A19（NOM198）及原`M3-cultural-20261011-complete/P-BZ-producer.md` L76（16596B0CB965E5DC203183CBB178064FB729C4FE20CE4A480D69A80D00E2AAD9）：主形Dao-heart，决心语境可用resolve/conviction in one's Dao；不将我的heart for the Dao冒称现准主形。就已写639P23及P22–24必要邻接再核，作唯一词组后继`an unwavering heart for the Dao` → `an unwavering Dao-heart`；原源、69段其它文字、题名、元数据、notes指针均不变。不是新名审裁，也不重称整章已获A。
+
+旧冻结`SU-000639.json`20859 B / 8B42D62B5640F751863D5CE94319345D973D2843EE0500F9EA62EC8C96F48DF4保持；当前候选`SU-000639.dao-heart-successor.json`20851 B / 159F86D419DE897FC1D919CD92791D95684807CF3BAF558DE1640502ECC7A166意向替换正式同名unit。此前全章对回和纯英顺读继承，仅词级实际差分与邻接新核。上节“逐字接回”针对636有效局部载体，并未由此授639新整句字节接受。641P31未冻稿直接沿同准根Dao-heart，不新增全书替换规则。
+
+## SU641 — Unraveling the Scroll's Secret（本次完成）
+
+本人实际完成48段和题名逐段中文对回、随后连续纯英顺读；冻结UTC 2026-10-29T11:50:12Z。八百余年冷静被一线复活希望击碎是本章情感轴：女子的保证、珠子来历和复活方法只为她的说辞，王林“不愿辨真假”不译成已验证；叙述从冷静拒绝转到失控和执念，不补救人已成功或珠中姓名。声音的轻、沙哑、颤抖与目光/抓紧动作均按本处保留；P22四个英语词接P23四字修辞，不机械另加说明。
+
+- 罗天星域实际消费PLACES当前P/A70（NOM634）及W producer L398（B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE），用the Luotian Star Domain；保星域层级，不并罗天星/雷仙界、不解为现实神学诸天。P48仍是女子自称家乡，不先认证所有血缘或地理秘密。
+- P13端倪保不具体的anything amiss，不补她/他哪件行为已被天运子发现。P30heartless storage pouch保原无情的物象转喻与等待开启，不擅补袋内指示、死亡安排或让袋子具有施事意识；current storage pouch与original spirit按真实对应使用，神/元神不相互机械替换。
+- P42原为“短暂的回廊”，按短暂显现写A corridor briefly showed itself，不静校“短小”或指定廊长，也不由此断言实体消失机制。P41一天/月/年的不确定时感不另计总历时；P44局部吸扯无感与外侧吸力增大并存，P45仿佛穿透仍留seemed，不替叙述确认另世界的本体。P10/31可读句法张力按本地语义自然成句，不改不可变中文。
+
+SU641 JSON 13920 B / 9F999964D5BFBF7C117ECC83D2F6A6F5F1DBDC381E6C299CADFB109C3F413266。现有validator核641 48/48与639后继69/69、两题名、无错误/警告；结构验证不是文学审裁。全稿仍M5 draft。640的76段全源对回/纯英顺读已经完成，但P66仍待local-issues-02独立处分，本节不签640交付；不扩642。累计旧15084 B前缀逐字不变。
+
+## SU640 — The Third Form（局部A后本批收口）
+
+本人完整消费本域`local-issues-02/adjudication/adjudication.md`，5129 B / F662233F1C738E176EE1221677CF3161569E2EEA4156C1727274D83A2737C700，真A `/root/adjudicate_su310_local_names`、C `/root/review_heavenly_prison`、P本人。唯一P66完整target_en及完整required_source_note联合接受，无必修。沿此前已完成76段及题名全源对回、连续纯英顺读的停点，仅核P64–69实际载体/接缝；最终P66与原P准英语逐字相同。A自身所读辞书不是我的新亲读声明。
+
+clifftop始终在as though比况内，不说王林真的回到崖顶；无神通仅此踏，不否认吸力仍在。鼎器图像是可读竞争而不是已认定错字，同音顶不能修复不可变中文；比况的departure point亦非实景测绘。原接受整注如下，不能脱离正文删去：
+
+SU640P66 reads 悬崖之鼎, literally a cauldron or tripod associated with a cliff. The draft reads the departure point as a clifftop in the surrounding scene of stepping into empty air and falling. 顶 (top), pronounced like 鼎, is a possible competing reading, not an accepted correction; the Chinese remains unchanged. The English does not retain the cauldron/tripod image.
+
+本章其余完整自核重点：玉简在风中消散是所取限制，不把第三式当已有完整法诀；手影/主人厉吼保王林感悟层，不新增实际控风者。向下吸力与P51原明向上涌的比况各保，不静改方向。P35/36大半保most of the way；P53天地停止存在仍在感受中。先四年、随后三年三年五年、总十七年与身体十三年未动按原分层，不混成一个年数。第三式沿已实际读TECH286 Power of the Yellow Springs，河/魂/深渊比况不全换成术名。
+
+P19在未冻自核稿中，依本人新实读ABILITIES当前P/A15（NOM551）和原`M3-abilities-20261007-complete/producer-inherited.md` L408及13/241/245（F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412），用imprints of life，非life imprints自由新变体；实际回核P18–20。保护作用非绝对坚不可摧，不由本章全部碎裂抹去原根其它用途，百万杀戮气/印关系保原。
+
+最终冻结UTC 2026-10-29T11:51:49Z。SU-000640.json 24259 B / 49E67D1F86FE62D16FF51928F0C3DDC2DE79678E0DE6EB3634CBA580F3414958，现有validator核76/76、题名、无错误/警告。至此634–641八章469段与八题名均由本人完成源对回、连续英语自读并冻结交付；639使用上节词级后继，旧原件保留。均M5 draft，不因两个局部A而整章approved；没有扩642。累计旧18299 B前缀逐字不变。
