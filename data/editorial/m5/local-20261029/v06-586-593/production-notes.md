@@ -69,3 +69,18 @@ ABILITIES原producer-inherited.md L640实际读到本处590无自我意识凭本
 - PERSONS current P/A188、189的 Fengyin / Dimo 及原 inherited-decisions.md L64–65已完整消费；补实读164 / L53 Xielian，明确仅相似，不同人/亲缘认证；TITLES199及AH原L362的妖卫可女性、召出/自报按本地，无统称全部男性。P53 devil-servant 沿上一节实际所读普通省形，无后期身份。PLACES W原 use-review.md L509 保 Myriad Yao Mountain 与两郡接壤、Fire Yao本城，不混 Heavenly Yao。
 - 自核时 P37 回接 FORMATIONS current P/A4 的 teleportation formation，并实际读显式Git242文化 exact-P-scope-handoffs.jsonl L5 `/full_inherited_P_line` 和 `/current_original_P_operations`：普通阵类小写、the formation省形，不扩门洞/现代装置/任意距离与能源；完整载体SHA D34F7983D6E83B58A420D29B7709F720FB8E86720CEC95AE9D3045953C04669D，路径 `data/nomenclature/batches/attempts/M3-N2N4-20261011-FORMATIONS.cultural-20261022/current-assets/M3-N2N4-20261011-FORMATIONS.final-m2-20261015/exact-P-scope-handoffs.jsonl`。总管按普通职能chief steward，未并 TITLES254 的 Chief Steward Jin/天妖郡人物。
 - P35/36十三万与P43十万分别保源并透明注，未补损耗因果；P61“不下上亿”保no fewer than a hundred million。副帅死亡、妖帝怒令和塔中黑甲老者召卫依原时序及说者，不从后文补名/机制。63/63结构/hash自核、现成只读QA零 errors / warnings。本章为draft。
+
+## 2026-10-29T09:32:41Z — SU-000587 frozen (72 paragraphs)
+
+- 本人原72段全源逐段对回及连续英语顺读已在08:48–08:54实际完成；本次不重做无变全章。09:30完整读并核同本域 `local-issues/adjudication/adjudication.md`（15322 B，SHA `3672CB7F7478FCCD151B746D3378806EAB2CC79816EF6978AA404D506A5DE648`），实际接受真实P `/root/complete_su220_draft`、C `/root/review_v02_bounded_names`、A `/root/adjudicate_su310_local_names` 的人物称面链。P原件 `local-issues/producer/proposals.jsonl`（9408 B，SHA `961A67ABAC8204D9A2E4E7B655C9F40BE7B39EC690FC4A8B507119DEA5CE9C5A`）两完整载体精确核同。本次仅以已准 Zi-Rat／Zi-Rat's 接占位、核P46原载体及所有换名处必要邻接；后587同人据连续当地行为指认，不凭英形并人。
+- Zi-Rat是生肖式位号承担个人指称，不证姓子、本名、授号制度或鼠族。Zishu作为严肃竞争保留在原论证，不在新正文任意双主称；既准 Zi-Rat Sword／条件领属与原ABILITIES L642剑气接口分层，赠气、剑体、人物不互吞。A后段同人研究不被冒作本人读过597–598或旧A审了本章全部。未把未具名师兄填成藤云，不添复活机制。
+- 都统按本批实际读 `data/editorial/m5/local-20261029/v06-522-529/production-notes.md` L115–128（SHA `2D2A33280E973727243AA4664E67CDE9B665E4D59B7D8C6EE30A6A71B174CA8F`）的普通职阶接续为commandant，区分commander及vice-marshal；不是新M3头或现代制度等值。另实际补读ORGANIZATIONS current P/A29与原 `M3-organizations-20261007-complete/producer-inherited.md` L218、`item-opinions.tsv` L31的Daluo Sword School完整条件，保持大罗文化余响而不认证现实天界位置/境阶；其它准根沿本人已消费未变判断。
+- 标题 `Frenzied Battle Lust`。P8神识仍工作不等神智清醒；神念／神识分别保divine thought／spiritual consciousness。P31更快狂暴同时保速度与暴烈，P34身体已死/元神崩溃但未散和恢复过程照源保张力，不校成将死。P62甩剑/惊怔/擦身同刻关系、P66半炷香及三万烙印保，不为子鼠另强加总数。人物对重伤机会的贪念、迟疑与铤险各归声源。
+- 72/72完整映射、所有段hash及当前critical结构核同；现成只读validate_translation_units零errors/warnings。critical SHA `388235DB2398AB995252724AFFEA83A391E624D61CECA2C65F7469CB26995CBD`。准确JSON和累计v7由本人冻结，v6原字节前缀不变；本章draft非approved。
+
+## 2026-10-29T09:32:41Z — SU-000588 frozen (64 paragraphs); 本批539段收齐
+
+- 既有64段逐源对回与连续英语顺读停点真实保留，本次只接Zi-Rat及其P1完整接受句，重新核P1–2和必要依赖/邻接。P1严格等于本域P的actual_uses[1].complete_en；A允许地面状态／随后半空落地的原叙次张力直接保留，不加回忆/第二身体/复生解释，也不造已修源注。标题 `Murderous Qi…` 依本人本批已实读ABILITIES原producer-inherited.md L640的明确当地题义；不是给一切杀意都变为气。
+- P9沿已实际读current0079 P/A39及显式Git242 `M3-N2N4-20261011-0079.cultural-20261022/current-assets/M3-N2N4-20261011-0079.rework-01-20261013/actual-use-current.jsonl` L5179（与本说明592同一领域载体/fullSHA）直接588P9用途：Yin-Void Stage为问鼎之后的过渡，不是问鼎内部等级或医学阴虚。正文把此已准M2边界明说，整段注保原压缩串“问鼎阴阳虚实的阴虚”与未知机制；虚/实用先前真实已准insubstantial/substantial构件，不导入原句没有的“两意”数量。莫域、莫祖均按已实读准根分地域与自称，不据莫认姓或合并莫厉海。
+- P24嘴鼻及七窍均保；P51近三十万妖力原无甲，不补jia；P63都统与前章同用commandants。尹东按本批实际读0080 current P/A261及Git242 exact-P-scope-handoffs L262完整原P使用Yin Dong（姓在前，无新增族谱）。元神死亡与额眉金芒仅并置，不说明魂仍活；塔中主客称呼和白甲老者的猜测各归声源。
+- 64/64源映射、段hash、当前critical结构和现成只读validator均核同，零errors/warnings。critical SHA `7345F1825296DA49E22A4836A1785948280129C56E699A03D878259D66320BD3`。本人确认准确JSON及累计v8冻结，v7及此前完整字节前缀保留。至此586–593八章539段全部完成本职全源对回/连续英读并冻交；局部称名消费hold闭合，源中已列张力/未知并未消失，全批仍draft非approved，不扩594。
