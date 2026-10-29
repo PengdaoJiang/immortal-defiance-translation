@@ -135,3 +135,53 @@ I confirm and freeze `SU-000470.json`: **19430 B**, SHA **7948B13B7EE56F423278FB
 I confirm and freeze `SU-000473.json`: **18513 B**, SHA **0B65D4D74FCDFDA4CA79F6FC9D1546F2F410FF8211C2847F298ECF5C1E02C0F4**. Complete **draft**, not independent chapter approval. Root may install the exact bytes.
 
 The entire previously delivered notes03-r2 byte prefix remains unchanged. The unhanded provisional notes03 is not part of the effective cumulative chain; notes04 extends03-r2. No frozen JSON or note is overwritten.
+
+
+## Delivery05 · SU468 / SU471 · accepted source-surface objects reconnected
+
+I actually read the complete independent formal A `local-issues/adjudication/source-adjudication.md`,11865B/SHAD1C7BB5C777CD8DE731679C42C5935B1CB27BBF1CF1007790A16214FDB382D32. It accepts each complete original carrier and its entire original indispensable note, without required revision. It does not certify Chinese corrections, remove the uncertain字形/guess, or approve the whole chapters. The separate three-combat A already fully consumed innotes03 remains effective.
+
+I retained the already completed full source comparison and continuous English self-reading for all60 paragraphs of468 and all62 of471. After this A, I actually reread generated468P27–31 plus their English, and471P25–30 plus their English, reconfirming the complete accepted carriers unchanged. I also reconnected the effective three-combat468P37/P45 with their necessary36–38/44–46 neighborhoods. The full unit carries **Abyss of Return**, not the withdrawnReturn to Ruin. All source paragraph IDs, ordered mappings, critical hashes and titles are preserved. No whole-chapter re-reading is falsely attributed to this narrow final connection.
+
+### SU468P29 · entire indispensable accepted source-surface note
+
+The source writes **白伟** in the final spoken address of468P29, whereas the narrative in this paragraph and the surrounding scene uses **白薇**. Both are represented here by the unmarked English spelling **Bai Wei**. That spelling does not resolve whether伟 is a textual error, a deliberate alternate form, or another feature of this address; no Chinese character has been corrected. The speaker plainly addresses the person he has just looked at, andP30 records that person's objection, but the English does not claim a newly proved personal-name variant, identical spoken intonation, a second person, or a newly disclosed gender identity. The precise薇/伟 distinction must remain in this note rather than disappear behind the romanization.
+
+### SU471P28 · entire indispensable accepted source-surface note
+
+The effective Chinese reads **朝问道**, not朝闻道, and **甚至连是失解重修的可能都没有**. “Question the Dao at dawn”preserves问 rather than silently restoring the familiar闻 wording. The phrase“shed the body and cultivate anew”is a **bounded conjectural reading** of the anomalous是失解重修 sequence as pointing toward尸解重修; it is not a declaration that the Chinese has been corrected or that an exact original has been recovered. The uncertain原字是失解 remains recorded here. In the local speech, this possible recourse is denied, not performed or guaranteed. The English introduces no attained immortality, replacement body, surviving-soul mechanism, successful resurrection or independently named new cultivation stage. Other readings of the malformed surface remain open; this interpretation must not become a global rule for失/尸 or解.
+
+### Scope and prose responsibility retained
+
+The468 man looks atBai Wei, makes his cold accusation and insinuation, receives the taboo response, then turns back toWang Lin. The source does not settle the exact taboo trigger. His“killed”is not narrator certification of Fifth Sister's final death. The accepted command carriers keep the identical golden-thumb response and multiplying swords in subsequent paragraphs rather than retroactively adding them to the spoken names. The rival's count of three moves is his argument, not a repair ofWang Lin's different count, and his claim to act forMaster does not prove authorization.
+
+471's escalating benefits, the prospect of land and possibly another planet, unlimited jade and thousand-/ten-thousand-year rewards remainBai Wei's speech. The master's help improves a chance, not certainty;“thirty percent”does not define percentage points or a precise baseline. Li Shengnan is the reportedAzure Branch example, not physically present. Wang Lin's comparison withAncient Gods remains bounded by what he knows, and **his original body** is not the same as his current body or a new unmentioned clone. Bai Wei's alluring presentation, soft laugh and voice, hurt-looking expression, tiny eye-flash and concealed hostility retain their local contrasts; no diagnosis or history is invented.
+
+**Seventh Ancestor** at471P53 (and the corresponding472 addresses) is my ordinary school-lineage construction from the already actually consumedAncestor component and the actual rank七. The adjacent source explicitly explains entry-order seniority, not blood relationship or pure strength. It is not a new claim of seven school founders, a precise number of blood generations, or an oldA's complete approval of this compound. The **seven Ancestors** in472's monthly-allowance speech refers locally to these seven senior disciples, not automatically the cross-branch institutional title **the Tianyun Seven**.
+
+468 sourcecriticalF25D663CEE353F68A4E4662A6A6DAD67545B0D9765E242B08FD15F55465ADFA7; anchorBDAB4F3D1C691209A9FEBF1350D63CF7388CAD97351D130079BFD950375E4294.471 sourcecriticalB9D3BB496B6D00C415C9E2601439F1662BE8586D3397F73E6F7CB548A2884B68; anchor47F5C19EE539710BDC6F93FD9C0C509FE4658B8D0DEE218A9AD0A78F5929245D.
+
+### Immutable delivery05 and remaining stop point
+
+I confirm and freeze `SU-000468.json`: **19395 B**, SHA **42F629710E7F9729E0B8DC2BDF679D2EA3A2256FB81C2ABFEFFAB3E3B0512580**. Complete **draft** with its mandatory note in this cumulative record. Root may install these exact bytes, not remove the note or upgrade chapter acceptance.
+
+I confirm and freeze `SU-000471.json`: **20615 B**, SHA **2AE92F9188C7542043234A7E07F2626B5ABE7484ADA2E10FC7BE56644E46EBCF**. Complete **draft** with its mandatory note in this cumulative record. Root may install these exact bytes, not remove the note or upgrade chapter acceptance.
+
+The complete notes04 byte prefix is retained. Seven of the eight assigned complete units are now frozen and handed off; root installation status is root's responsibility. **Only472 remains**, with all55 English paragraphs written, fully compared to source and continuously read. Its sole remaining issue is the exactP50 English-plus-note object already frozen in the formal producer domain. The working full English is `SU-000472.en.txt`,10204B/SHAB85824F18F18D041F8A1BF595AF199B48BDEB8C5A22A32E47FD6384F588EF9F2; this is a safe producer stop point, not a formally delivered unit JSON. When the independentA arrives, only that carrier/full note and necessary adjacency need reconnecting. No474+ scope is begun and no old frozen file is overwritten.
+
+
+## Final successor · notes06 · SU472 closure
+
+2026-10-29 UTC. Same actual producer `/root/draft_su270_277_scenes`. I actually read the complete formal `local-issues/adjudication/gleam-adjudication.md` (7624 B, SHA 9EF75C6AEFE065E9465BAD95FAF56692E9B8B4C65688A4640B6DD83B9530A1F5), its complete effective producer carrier and note (P 5931 B, SHA D29CFCB084184D9CBCE8A68C7CE75ABBF892513162AD79E81EAE3B7640509B6C), and reconnected source/English P49–53. Independent A is `/root/adjudicate_new_name_packages`; C is `/root/review_v04_envoys_and_heads`. A accepts the exact complete P50 English jointly with the entire mandatory note, with no required repair. I do not claim to have personally reread the separate full C file in this closure pass.
+
+The accepted English remains byte-for-byte the English already fully written, compared to all55 generated source paragraphs, and continuously read at the prior safe stop. No untouched paragraph was retranslated or newly claimed as independently approved. The full-unit critical SHA is F76B34367C82B77D08EB9A43C1D3E0FFA512496981A15A24D2BC7845F3A2699F; anchor SHA CD68D230FB3B5663B9F18D40A25E6B40E166B8C51E6F8BBBFC31C0FA30C75B71. Title Sword Intent, all55 ordered stable source IDs and nonempty segments are retained.
+
+A's important qualification is expressly consumed: 有过 has potential experiential/time information. Leaving its damaged linkage unresolved in the flowing English has a real informational cost; it is not lossless grammar tidying. The complete note below retains that unresolved possible history without silently adopting 从未有过 or certifying a prior occurrence. Neighboring shock, greedy self-assessment and recovery cannot decide it. No source correction, new mechanism or whole-chapter approval follows.
+
+### Mandatory accepted full note · SU472P50
+
+The effective Chinese at SU-000472-P0050 writes **一丝从而有过的精芒**, including **从而有过**, whose temporal/experiential modifier is syntactically unclear here. The English retains the appearance of a keen glint in Wang Lin's eyes but leaves unresolved whether it had ever appeared before or was unprecedented. It does not silently adopt **从未有过**, affirm a prior occurrence, or amend the Chinese. The surrounding shock, greed, haste and later recovery remain in their own source positions; they do not resolve the damaged modifier's history claim.
+
+### Completed producer scope
+
+All eight assigned units466–473,474 paragraphs, now have complete producer-draft JSONs frozen in this candidate scope. Seven had already been handed off; this successor hands off only472 and the final cumulative notes. All original accepted source-surface notes and judgments remain in the exact notes05 prefix. No local naming/source-meaning hold remains in this batch. This records full M5 producer writing and self-check, not M6, whole-volume DRAFT-complete or approved translation. New490–497 is separately dispatched and has a separate evidence domain.
