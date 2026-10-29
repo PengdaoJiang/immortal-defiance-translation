@@ -41,3 +41,55 @@
 - 持枪、右手挥鞭、退身掐诀、怪风反卷、气浪凝冰再碎、握斧／雷光顺臂流转等动作源对回，百丈／三丈／数里保尺度。仙剑此刻失剑魂不能发其神通是当地武器状态，不推广所有仙剑定律；尊魂幡不愿用非客观不能用。题与后章“如蝶”的图像连贯，不为普通文学题加名词gate。
 
 本章无新增待裁项；三源疑仅442／443／444继续各自待决，未计这些整章交付。
+
+## SU442／443 冻交 — 2026-10-29T00:10:19Z
+
+本人 `/root/complete_su220_draft` 确认两份完整draft与本累计说明的准确字节冻结：
+
+- **SU442：72段＋Like a Butterfly**，20264 B，SHA `A5A7DD34712A52572A07542E8CF2004425D614A1FE80BE712D3C0DAED00F04ED`；源unit SHA `256C6780D95E5892059A9D1AFB6B1836D2E8B6C0D2CDA184D232111857BA8778`。
+- **SU443：66段＋The Gathering**，19585 B，SHA `5B08ACFBA7A5AABEC9C807A902A1D23ED98EF91B8223D6BF424C0145ED21F02A`；源unit SHA `EF3B307B9B5312F0F83DA1DEADB08486885F5D8701545F3AAA13E6FFCA9656CA`。
+
+两章全源逐段对回及独立连续英读分别已在23:55／23:59完成；现全文实际消费三源疑真实A后，只接有效完整载体、整注及必要邻接，不冒称新一轮全章审裁。当前critical结构／逐段字节与hash／一对一顺序复核，既有只读QA72/72、66/66、完整题名，均0 errors／0 warnings。v3前缀不动；本批已冻五章322段。
+
+**实际局部链**：本域 `local-issues/producer/source-proposals.jsonl` 9582 B，SHA `5484D1034FA9BAEBD7A544A49CCAE2B72C8D2C6810469081AF703C3529E45716`（本人实际cmp确认）；真实C `/root/review_v04_envoys_and_heads` 的 `counter-review/counter-review.md` 与真实A `/root/adjudicate_new_name_packages` 的 `adjudication/adjudication.md`，后者9617 B，SHA `2ED375D596B962A978A2A0F39874326F90ED8B60416B6CEE88A3CD1D6D3FA458`。本人本次完整实读A和接受条件，非以摘要替读。442P16与443P8的en严格等于原P完整 `complete_en`，segment.notes严格等于原 `mandatory_segment_notes`；时间山／老夫铭伟仍未决，未删注、未改中文、未造Time Mountain或合名Mingwei／Molihai。444P48亦获局部接受，但该章本职最后自核尚未完成，本条不计其交付。
+
+- 442：红蝶的傲气、短暂神智、自求结束、师父卜出的结劫者与真正致劫者的反转，均依说者和显现时序。远北蓝玫瑰是临终承诺，不写已开；末三段是她留在玉简中的领悟，**不是朱雀子在此解释**。本人实际读 `M3-cultural-20261011-complete/P-BZ-use-decisions.md`96、256（SHA `9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D`）及P-BZ-producer69–86；旧use256的声源概括不替代本处完整生成源。domain／Heavenly Dao用当前CULTURE38／18准根；limitless desire仅本处描述，不新造独立专号。吞意境与取得感悟的解释张力保留，不擅改成术理定论。
+- 443：墓、外部、内部、入口、灵山及初代墓室不混层；历次坍塌范围和30breaths、one shichen保原序。云雀子忆述与当下不同、晶体／墓异常，是人物疑惑而非译者补出答案。Molihai沿本次已实际读PERSONS19及inherited-decisions69，且只落P10自报，铭伟原串问题仍在P8整注。
+- **rune puppet／eight-leaf spell adept**实际消费当前ARTIFACTS164、TITLES159完整P/A与原AY artifact-naming384、AH producer113–137（SHA `4511FF606C1F70447404C362745BE24123BAC49F63520D3991898E769EA39134`）。尸身／符文、术士与战士、叶数及祖称的边界保留；不把此处傀儡当纸符或仍具原人自主身份，也不据保护用途认证任何环境绝对安全。Zixin不拆姓，不将她的仇恨、乾风痛苦挣扎及克制写成已经和解或已杀人。
+
+两章仍为M5 draft，不是approved。下一工作444最后自核及445／446完整制作，范围不扩。
+
+## SU444 冻交 — 2026-10-29T00:11:35Z
+
+**65完整段＋A Man of Iron and Stone**，20091 B，SHA `D068D3B071CAB7D2A06FF0613F8016AA17ABA3A9847B170BEAB15DA8C8004EA8`；源unit SHA `67DF69BF635FAE30A34CE1054D9D6E455F9D86820581950409B4C474638E3A43`。本人全源逐段对回和独立连续英语顺读此时已完成；源critical结构／段字节及hash对合，既有只读QA65/65、完整题名、0 errors／0 warnings。本人确认冻结本JSON和累计说明，v4前缀不动；本批六章387段，不计445／446。
+
+- P48完整正文与完整segment.notes严格继承刚实际完整读过的三源疑A和原P（准确域／锁见v4）；最低价的价格竞争未被证明错误，rudimentary仅有注的局部语境选择，不静改阶、不建立术法级别或成本。拓森拥有全部力量而只能用一小部分、约五星可发挥极限与所承八星、王林三星期望至少七星，数字及性质不混。
+- **the inheritance of memory／the inheritance of power**沿本人172—179实读CULTURE27／BL270及use172—179；并继承本次A明确核到原BL270直接444边。记忆包括术法知识与星图却非力量，拓森／涂司的来源关系按此处叙述，不由名字把老者、猴、真身三者合一。王林识别由熟悉笑容发展到猜想与观察；末尾晶体解封作用仍疑问，不提前认证目的或完全脱困。
+- **Ancient God Method、Ancient God's Domain、Blood Sea、Demon Lord of the Six Desires、Hunchback Meng、Ancient Emperor**均继承本人既有实际已读相应准用和披露限制，不回填本名Gu Lan／Meng Qingfan，不另造血修士正式族类。七星灭星只是记忆中能力门槛，不是当下王林已能实施。
+- 铁石之人／妇人之仁／逆鳞按本地普通比喻成句，保铁石、冷情与不可触犯的鳞片图像及触之杀人的说明；不认证经典直接借用、真实龙族身份或新专名。柳眉话语想坏道心、王林看梦境为阴差阳错、乾风估计机会加倍均保声源；不替叙述消解人物残忍或给感情加新事实。明确低声／冰冷与讥刺通过自然话语和必要声态保留。
+
+三源疑至此只闭本地英语消费hold，三处中文未决及整注继续存在；整章状态仍draft。下一仅445／446，未扩范围。
+
+## SU445 冻交 — 2026-10-29T00:14:49Z
+
+**64完整段＋The Man in Golden Armor**，18498 B，SHA `F9F0CA96800F37E4311F88DE4F4B170C834C7002D4BF4361E625B757C463BCCA`；源unit SHA `8B611B4E571425998E10CBD5EAF5310189DA6743F01C087C1E9F63EF65ABA63B`。本人已全源逐段对回及独立连续英读，随后仅局部润顺／恢复百丈之外下界／避免二人缩为男性，已逐处复核；当前critical结构、段字节及hash核同，既有只读QA64/64、完整题名、0 errors／0 warnings。本人确认冻结JSON及本累计版，v5前缀保留。已冻七章451段。
+
+- **Heavenly-Devil Method of the Six Desires**准确消费TECHNIQUES.m5-eight-source当前P/A231与原 `M3-techniques-20261011-delegated-final/dispositions.tsv`233（SHA `12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F`），并实际读同域original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv233（SHA `8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92`）。不把299早称Devilish Method或另属玄天的Mysterious Heaven Devil-Desire Method自动混成此名。此处两个低声词Greed／delusion不补全六项、不认证固定宗教教目；被引发自爆是受制结果，不改成族人自愿牺牲。
+- 草帽这里只普通straw hat，不补Liming具名；金甲大汉为当地外貌称面，不偷并245的Goldie或建立具名新实体。蓝绿／紫两光、老人和猴的红光与金海分开；虚影看不出男女，用apparition／it而不由中文他强定男性。
+- 此轮60breaths、少于30zhang／10zhang、眼光多于1chi后多于3chi、百丈与百丈多、退至百丈之外均对回。Yunquezi先到、猴超前、王林第四入的原叙述顺序保留，不为第三名补人。宫殿／金海／灵山大门层次和岛屿被淹先后连贯。
+- 金甲者的测试用意、问鼎一击判断、合在一起只受一剑均依王林所见和推理发展，不提前写446才推得的具体十丈选近规则。与源末句相同，周／紫能活成为不欲杀人的判断依据，而非所有场合绝不会伤人的保证。
+
+本章无新增真正局部待裁项；三处源疑整注在已冻442／443／444保留。剩余仅446，仍不扩范围。
+
+## SU446／本批收束 — 2026-10-29T00:18:07Z
+
+**54完整段＋Killing Intent**，17717 B，SHA `065138485DA9FE17EAD6B07E2E6D24F10DE15D299E64FB4A3CA982A300D5EA83`；源unit SHA `C7882B0CB2D662C5A5BF1CC041913CC844928601213D373EF10BDCB981498BE2`。本人全源逐段对回、独立连续英读完成，读后仅把P46危险中的“he”明确为Wang Lin并复核，未改变动作或动机。本人确认冻结准确JSON与本累计说明；v6完整前缀不动。
+
+- 元神／命魂／神识不混：**original spirit**沿本人实际读CULTURE25准根与BZ灵魂用途；周佚塔上仅一丝早期问鼎divine sense，既不是本人到场也不是已完整夺取元神。P26灵威以本地普通spiritual might写压迫感，未把相似感觉升级成同一力量或具名术法。Soul-Refining School保已准连字符；十亿尊魂幡保Exalted Billion-Soul Banner，与问鼎之魂层次分开。
+- **Qian Feng**沿本批实际读PERSONS13完整条件，P30乾某用“I”，听似帮助而是杀人夺宝企图；其一开始确想合作、临近又变卦与王林预判都保。P8只说企图先抢晶，不让未得晶变既成。柳眉的犹豫、冷念及未来少一个inner demon按本处心理／修行障碍写，未套心魔之誓的地域制度或造新誓约。
+- 十丈之内、持续保持十丈、十丈之外、三人三角阵形与两道剑芒按每步动作核对。周佚神识仅短暂阻缓，王林收塔后继续保持距离，乾风临时成为最近目标；柳眉末段只是猜得大半、正欲瞬移，让王林处于上方的打算未写成已经成功。本章没有预用447后文。
+- P28原“十亿尊魂魂”按前后明确同器物回指既准Banner，未另造第二魂或静改中文；P54“再其上方”按完整临近动作与所欲最近目标关系成句，亦不声称中文在字已获源修。两处无新实体／实际竞争意义需另裁，原字保持。八成把握译eight in ten，不误当实际胜率记录。
+
+**本批SU439—446共8完整draft／505段／8题名全部由本作者完成全源对回与连续英读。** 本次末尾另作薄机械总检：当前critical的8个unit SHA与505段完整字节／段SHA均对合；现成validate_translation_units对这8份候选返回完整覆盖505/505、8题名、0 errors／0 warnings。该只读QA不代文学审裁或授予approved。438尾景此前实际读，不将别的作者前章全稿冒记为本人读；439—445已冻字节没有原位改动。
+
+三真正源义疑问的独立P/C/A已被准确消费，442P16、443P8、444P48三个完整必注随段，中文时间山／铭伟／最低价仍未决。除此无本批新未闭英语消费hold。正式安装、登记与后续卷级组合由root唯一执行；本职此范围交付完成，不自行扩章。
