@@ -81,3 +81,31 @@ critical SHA `23E52878ED6FED4586258E193E3E857DDA2A7266B44D480CE57194365FEE6D2F`�
 数量/范围：四场一日，>三丈厚雾、约百丈或以上、千丈高、五十/七十/数百丈，3792道全保。P30不到五十而P31五十按源两表述保，不擅调数；P58唯一未崩溃者与P59王林/黑发者二人按叙事对象范围保。P34血色的时间保 blood-red stretch of time，不把560另一处已裁world推读全局倒灌；未定流逝时长不补日数。
 
 源hash/当前critical结构和60/60非空映射核同，现成只读validator通过、errors/warnings空。v4完整字节前缀保留；作者冻结2026-10-29T07:26:45Z，draft非approved。
+
+
+## 累计 v6：SU560，61段
+
+07:29–07:30完成全源对回及连续英语顺读，题名 The Emperor's Sword Feels Wronged 保器物人格、受辱后迁怒的喜剧声源。critical `37ECC382FFEE2FB76BBCAC9C6C37C77CC698EFC5FA49578204623B5EDE1ABBB4`。P4按已全文实读真A158A2A…FB68消费P1完整world载体与不可删原整注；时间字面路线有原字正面，不反称添词，不自动把559同串改world。
+
+本人07:20实际全文读邻批城市有效P2/C2/A：`data/editorial/m5/local-20261029/v06-546-553/local-issues/producer/city-labels-war-surface-02.md`（FBB21B6E…7389）、`counter-review/city-labels-counter-review-p2.md`（6FFDB8BC…5156）、`adjudication/city-labels-adjudication-p2.md`（13399 B，SHA `8577FC0C997A87E02867A19A7D52C2EEA5E6C8D8A7DE6AB79FF913A6306944E4`）。Space是宇的已准城市标签，P25按同一八城当场城市语法写Space City，不改旧Xuan/Hong、不认证时空能力；旧A并未审本完整段。Earth Marshal依本人实际已读TITLES307/AH378既准职标签，不拿城市A替职称许可。
+
+本章补读PLACES current /277与/62完整item/selection/owner及A，W producer L354/L332、use L480–486，Fire Yao Commandery保九郡地域、不把Mo Fei边界驻军写成必属敌郡；Heavenly Yao全城/中央帝都/皇宫剑阁分层，sword pavilion不并早期剑灵阁。Mo Fei current0080 /185及原L186已实际读，本章P29才明名；P30只认证同貌，不合并牢底人身份。Sun Tao准链未改孙陈，二负剑人不增姓名或共同师父断言。
+
+3792道与三千多层、数日体会、半incense-span、约千丈沟、近月毁修循环均核回；剑自认必杀/食物/尊严与旁观猜测分别保。逃出时仍受血气震荡，不以护印写毫发无伤；Mo尽力遮掩与王已先入珠两层因果不抹其徒劳。P55李慕婉元婴是primordial infant，不错作original spirit。神识准spiritual consciousness。贵妃楼按场所consort's pavilion，不替未名女子增品秩/具体身份。
+
+61/61逐段hash/非空映射与当前critical结构核同，现成只读validator过、errors/warnings空。累计七完整章429段，尚余561未交，不把三源A当全章批准。v5原字节完整前缀保留；作者冻结2026-10-29T07:31:00Z。
+
+
+## 累计 v7／本批完成：SU561，89段
+
+07:35–07:37实际完成全89段逐源对回与连续英语顺读，题名 Wang Lin, Strike Me with All Your Strength!，critical `4BB9C37B5D2CFF05278C15BBB7F62AD3CE71FD2A8933AC450C0B2278066D084E`。本批八章合计518段均完整draft，三源联合整注保留；这不是整卷/全书approved，也不是全书M5完成。未派562后不扩。
+
+561P45保W use485已准府邸表面 The Xuan Vice-Marshal's Residence；P46/68按TITLES /307、/39及原AH378/351保八帅语义标签和Dark Vice-Marshal。已实际全文消费的553城市有效P2/C2/A（见v6准确边）允许同字标签对应而非全局改名。本职P46英文以same eight naming characters明确原同字关系，另随段Naming note显释玄=Xuan城/Dark职、洪=Hong城/Vast职；两旧正面不误拆成两人，也不宣所有用例无条件互换。八帅各称与各城/任职人不合并实体，不把Space/Time追加时空能力。此整句/本职接口注是本人按已准构件与实际源制作，不冒553真A审过561英语；不为这个未变准接口另设全链gate。
+
+实际必要补接：PLACES62 Heavenly Yao Commandery与原W332（见v6）；MATERIALS current P/A /38及原 `M3-materials-20261007-complete/producer-choices.md` L47完整three-jia度量接口、L185妖晶短形均实读。561P66 nearly a million jia of yao power是该单位在实际数量句的正常应用，不等晶体数量、不并甲子年数或下文妖甲护幕；L185只给短形，不把它冒作百万甲整句旧准载体。
+
+P41另窄读553P44/P48必要路线：玄/洪都是西门所在之城，故写进入西门一侧的Xuan City，不凭原西门的玄城补必经某城西门。余已准姓名、境阶、术物根继承本人本批/前批实际阅读。画舫青年只留二十七八岁外观/无妖力波动，不预揭真实身份或判无修为；Ming Xuan仍未看见，王林仍不识容貌。琴音的表欢藏悲转为真悲、两听者所悟不同而牵引、隔岸举酒都保。
+
+副帅独立职位、并非现任妖帅；晋阶在即但尚远不及中期不协调成已中期。四成→九成、增加五成按十份概率的加量，不误算相对增加50%。近百万甲保near；2000出手不是3792全放；右手、七cun距体护幕→将至三cun→崩溃→入体一周→召回毛孔，及离开后吐血/三月闭关逐项回核。冷淡无视与轻蔑明确区分；爱花与亲自践花成反讽，不预加恶人道德定性。
+
+89/89源映射/非空段、逐段hash和当前critical结构核同，现成只读validator通过、errors/warnings空。已冻前七章不覆写；v6完整原字节前缀保留。本职确认准确JSON与最终累计说明冻结于2026-10-29T07:37:20Z，root唯一正式接收/登记。
