@@ -80,3 +80,29 @@
 - Xu Liguo的惧意、粗口、自我鼓劲与讨好分开；“鸟的”作Damn it普通粗口，不新增鸟称。王林不追先逃的Spiritshade元神是原行动，不加仁慈/政治保证；末姚长东兴奋与老者自认完任务均保声源，不先断其必胜。
 
 冻结UTC：2026-10-29T19:42:12Z；59/59覆盖、题名/段序/非空及既有validator validation-only均通过。旧14620B notes前缀保持。
+
+## SU808／SU810：115段及两题完成；局部真A消费
+
+本职同一作者沿已完成停点：808的58段逐段中文对回与连续纯英顺读于19:33 UTC完成；810的57段同项于19:38 UTC完成。此后未重做无变全文。20:47 UTC实际完整读本域 `local-issues-01/adjudication/adjudication.md`（8615 B / 3405A5A88B2AF3728B347849FB9388E1349708C0168B2A54C39C956C95A4D08C），并重新核808P51–55、810P3–7中英必要邻接；原808P53＋P2完整810P4及各自整注准确接回。A仅接受两有损源面消费，不改中文、登记新阶或批准两章。原P/C/P2与A保留各自真实责任。
+
+### SU808 — Two Incense-Spans
+
+- 58段完整，题名按既准incense-span成句。Spirit-Searching Art与Soul-Searching Art分；Shrink the Earth to an Inch沿TECH /23及原dispositions L25，名称中的inch不据此认证落点实距或任意瞬移。Myriad-Demon Hundred-Day Death Warrant沿ART /156原AY L258，不并本批Firmament Warrant。
+- P20四大家主仍是four great clan heads，保Yao clan与家主类别张力，不静校家主→家族。P22–25内心判断与对姚家动机的多项猜测不改作者定论；P36受雇猎杀者身份是王林据迹推断。P43三人灭亡与P44两声爆响各照源，不补第三响或改死亡数。P54双指剑击后心保明确动作，不预写穿体。P57曾窥第三步与已达第三步有别；本场战斗优势不写全书无敌。
+- P53唯一源面取读的完整必要注如下，保持有效原字：
+
+SU808P53 calls this opponent 阳虚, literally “Yang-Void,” whereas P54 immediately calls the same man 阳实 (“Yang-Substance”) and continues the same attack. The English follows that immediate continuity and uses Yang-Substance here. It therefore does not retain the literal 阳虚 form or establish that the Chinese is erroneous; the competing stage expression remains unresolved, and the Chinese is unchanged.
+
+### SU810 — Xueshenzi's Intentions (1)
+
+- 57段完整，题干与已交811(2)一致。Xueshenzi沿PERSONS /29，Yao Changdong沿0080 /69；姚长东担心姚冰云抢功仍是他的认识/恐惧，不将她写成已到场。P4远来窥涅者与当前阳实老者分开，P5才说early。P35抱拳与P46右手施出先前气息的动作不添加肢体或自体崩解。
+- P57“展开规则”仍为unfolded the rules，811P1“斩开规则”仍为cleaved；按各原文表面保留，不校展开为斩开，也不借此认证两种新规则机制。下一章已有实际续接检查继承，不为本次局部A重读全章。
+- P4有效P2完整必要注如下；两个阳的异常表面没有被暗中认证为中文错误：
+
+SU810P4 reads 阳阳虚实, with two occurrences of 阳 (“yang”), before saying that the approaching man has reached 窥涅. The English reads this as the paired Yin-Void and Yang-Substance stages, in the light of P5–7, which distinguish the newcomer at early Nirvana Glimpsing from Wang Lin and the remaining Yang-Substance opponent. This does not preserve the repeated 阳 or prove a correction to 阴阳虚实. A different or damaged construction remains possible; the Chinese is unchanged.
+
+### 既准Nirvana Glimpsing字形回接与811局部责任
+
+810P4及其注使用有效P2无连字符准形；810P5另两处及已冻811P19一处按当前0079 /36同根恢复 `Nirvana Glimpsing`，不改变Yin-Void / Yang-Substance。当前准确责任/旧新hash/唯一raw差分另记本域 `nirvana-glimpsing-alignment.md`。811原23508 B稿与Git c795644251db07abbb0c7ecd4a5fdb2558d9b076不覆盖；r2仅P19一个连字符换空格，其余全部字节不变。20:48 UTC本人核P18–20实际源与英语后继，继承原67段全核，不冒本次A审811整段。
+
+本次冻结UTC：2026-10-29T20:49:52Z。两新稿58＋57＝115段及2题全部覆盖、顺序/非空正确；既有validator validation-only对808/810/811r2三件通过。完整804–811八章482段均已由本人完成交付，811r2不另计一章。16971 B历史notes前缀严格保持，旧“待裁”语句为当时真实状态，以本追加记录当前闭合；没有改写旧冻结声明。全部为draft，非整章approved。
