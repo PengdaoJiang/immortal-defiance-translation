@@ -104,3 +104,10 @@ The initially insubstantial hand is not given an owner; its later near-solidity 
 P71 transparently reads昆虚修真总 through the same Kunxu School of Cultivation and Venerable Xuling planetary-refining context, retaining the source surface in a local note rather than asserting an approved Chinese correction or new institution. 祭火 is **refining fire**, not an invented altar flame. P76 preserves both火凤 and朱雀 in the local black-flame image, with a note against treating this as a global phoenix/Vermilion Bird species merger. Lingtianhou's fear idiom is not literal death or soul destruction; spiritual consciousness, original spirit and original body retain their separate source uses.
 
 All eight955–962 drafts are now complete. The sole newly independently adjudicated carrier in this batch is961P44, with its entire mandatory note retained; the accepted944 reading is only locally applied at955, and ordinary source-bound compositions are not misrepresented as additional adjudications. Unresolved source and identity limits recorded above remain. No further local consumption hold is pending in this batch.
+
+
+## Series numeral typography — 2026-10-30T11:55:50Z
+
+I checked SU962’s exact source title and the actual adjacent title. Under the root-directed series consistency repair, only `Heaven-Defiance Opens Again (I)` → `Heaven-Defiance Opens Again (1)` changes. This is Arabic rather than Roman numeral styling, not a new title meaning or a change to the Chinese chapter number. The title stem, complete body, source hash, mappings and all notes remain byte-identical. No new naming or source adjudication is asserted.
+
+The exact old/new raw locks and title values are in this batch’s `title-numeral-successor.json` (864 B, SHA `20DAD1D2E5A08F81DAB420603922E26100E5871F43CF30F7E2D31F4E83E7B547`). `SU-000962-r2.json` is 26442 B, SHA `EBAF07D1683053C9D7FFB129DEDC87CC2F1B4E6D5003972C3F694F3BAAF58DAB`; old 26442 B / `1EF49AF6F05AC659A7E47077A409FE9B8BB501282D4BCA274E007E2874880199` remains preserved. This successor does not replace or repeat the earlier full-chapter self-check. The entire preceding production note remains an exact prefix.

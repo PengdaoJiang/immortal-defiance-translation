@@ -160,3 +160,17 @@ Unchanged personally consumed roots continue, including Battle-Character Scrolls
 confirmed_at_utc: 2026-10-30T10:11:10Z
 
 I freeze the complete SU1081 candidate and this cumulative v8 note, preserving every byte of v7 as its prefix. All eight assigned units / 477 source paragraphs are now delivered as complete M5 drafts, not approved translations. The former local class-name wait is closed for this draft's consumption; source and upstream limits remain. Root alone performs formal installation and registration.
+
+
+## Narrow accepted-root successor — 2026-10-30T11:54:30Z
+
+I personally reread SU1082P44–46 and the complete P45 English. The spoken 师兄清水 is the established person **Qingshui**. The already personally consumed current PERSONS cultural P/A /30 remains unchanged; original `M3-persons-20261007-complete/current-decisions.md` L31 was read again (SHA `82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478`), including the Senior Brother relationship, distinction from Qinglin and ordinary water, and lack of a spaced-name exception. This is my draft's misapplication, not a new spelling choice.
+
+Only P45's single **Qing Shui → Qingshui** span changes. The promise to seek news, gentle manner, right hand, crown-of-head contact and ruined-game metaphor remain untouched, as do P54's accepted complete carrier and mandatory note. `qingshui-root-successor.json` in this formal batch domain (2204 B, SHA `5F953E6819F38AD463DD07D53F8D3AD6245E00703757736CD8B23CFE9347B6D2`) records the complete old/new paragraph and raw locks. SU-001082-r2.json is 21419 B, SHA `547BD36CBC04D6204D00581688101A3BFD9366C3A74C4A5390BE105F36A2A208`. All other raw bytes remain identical. Earlier frozen versions and notes are not overwritten; this is neither a whole-chapter retranslation nor a new global name acceptance.
+
+
+## Series numeral typography — 2026-10-30T11:55:50Z
+
+I checked SU1075’s exact source title and the actual adjacent title. Under the root-directed series consistency repair, only `The New Sacred Emperor (II)` → `The New Sacred Emperor (2)` changes. This is Arabic rather than Roman numeral styling, not a new title meaning or a change to the Chinese chapter number. The title stem, complete body, source hash, mappings and all notes remain byte-identical. No new naming or source adjudication is asserted.
+
+The exact old/new raw locks and title values are in this batch’s `title-numeral-successor.json` (854 B, SHA `F629BA24239EBFC5DF38CEBA0CA719665B28B89B10976FB4AFFB7C61AF676F68`). `SU-001075-r2.json` is 20514 B, SHA `2E45EF0047316FABE3FC80145FE51CF00DA8965ABAA457D991448BF041D8C571`; old 20515 B / `B912F50ADD7B6C4063C7AAC9B562CBD3A3C534E1E77492577E72305E0A68BDD1` remains preserved. This successor does not replace or repeat the earlier full-chapter self-check. The entire preceding production note remains an exact prefix.
