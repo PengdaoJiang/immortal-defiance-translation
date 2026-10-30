@@ -1,0 +1,41 @@
+# SU1384 — complete M5 draft after exact independent local closure
+
+Actual producer `/root/resume_1307_1314_drafts`; 2026-10-30 20:58 UTC. Proposed domain `data/editorial/m5/local-20261030/v09-1379-1386/production-SU1384.md`. Root placement and my personal cmp/bytes/SHA confirmation required before formal installation. M5 draft, not approved whole translation.
+
+## Current effective closure
+
+I personally read the complete effective P, complete independent C and complete independent final A, including all dispositions and reservations. Exact domain prefix `data/editorial/m5/local-20261030/v09-1379-1386/local-issues/`:
+
+- P `producer/1384-two-surfaces-P.md`, 7136 B / `A7338B47C6FCFDFFDD120CC8F7D0D33B4317572040012E76DA6AAB03C31E8339`, actual author this producer.
+- C `counter-review/1384-two-surfaces-C.md`, 7067 B / `833B256EA0F6F1CC2B4DD2B166D4625FAD8EBF5FED1C804C9F5E81814CFA943B`, actual C `/root/review_1334_source_control`.
+- A `adjudication/1384-two-surfaces-A.md`, 9345 B / `8E0385F169AC91BF4E58E8BBE2A8D60E0EB9E49AD95884E96EFF97E41B686DC0`, actual A `/root/adjudicate_v09_pending_chains`; root conveyed A's personal formal-domain freeze.
+
+A accepts both **complete** P17/P39 paragraphs and their **entire** actual notes, no required changes. I compared both full en and full segment.notes against the locked P and confirmed them exactly present in the final JSON. P17 retains a somewhat awkward approximate threshold, not a fixed thirty-day deadline or a computed calendar. I expressly inherit C/A's correction to my earlier alternatives argument: `less than a month` is a real fluent competitor, not intrinsically wrong or an exact-day assertion. Current wording is accepted for its own intelligible rough threshold, not because every competitor fails. The two mentions of two-plus months do not create two successive periods.
+
+P39 preserves shock, lowering his head and not looking a second time. C/A retain the strong fear/deference inference and `did not dare` as a real competitor; lack of a written 敢 does not disprove fear. The chosen observable-action sentence is not a claim that the whole scene is fear-free. Source-explicit fear in P34 remains, as do the still-unstable mere trace of another cultivator's immaterial fire and all later authority/punishment relations. No repeated 看 is silently certified as 敢. Both notes remain mandatory joint carriers, not optional apparatus or source patches.
+
+The previously completed whole54 bilingual comparison and separate continuous-English reading remain valid. Only exact local combination and full-chain consumption are new; no repeated whole-unit self-check is claimed. A's own additional source and terminology reading is its responsibility, not transferred to me. The local chain does not independently accept the other52 paragraphs or approve the whole chapter.
+
+Final complete `SU1384.json`: **19693 B / SHA256 `4346F092FADDDA5F2F91D928C2F5469FCBFE6761D6C313E483E8A544A74814E7`**, exactly the original working prose bytes; local hold is now closed by actual A rather than an unrecorded wording change. 54 one-to-one source/target paragraphs. Critical unit SHA256 `68025FC01A0D2702373233F3BDDB5EEF3B847BE5E7AB8C3BDC4BE10C74948051`; English title **The Wind Rises**. Top-level notes points to this formal domain. No 神通 paragraph occurs in this unit's source in the separate bounded batch check; this final was not changed by that root restoration. No new source/identity/naming claim, English-edition use, source rewrite, M6/M7 or formal-writer action.
+
+## Earlier author record, preserved verbatim
+
+The following authentic record remains the unchanged self-check evidence. Its earlier pending-C/A language is superseded only by the explicit current closure above; completed work and actual responsibility remain intact.
+
+# SU1384 completed author-check stop
+
+Actualproducer `/root/resume_1307_1314_drafts`;2026-10-30 20:20UTC,M5. All54 source paragraphs/heading read, full54 drafted, paired bilingual pass completed20:19 and complete continuous English pass completed20:19:11. Only localP17/P39 unresolved, exact2 carriers/notes in7136B/SHA256A7338B47C6FCFDFFDD120CC8F7D0D33B4317572040012E76DA6AAB03C31E8339 candidate1384-two-surfaces-P.md. Rootplacement requested, not yet frozen. Wholeunitchecks remain reusable after independentC/A.
+
+SU1384-working.json19693B/SHA2564346F092FADDDA5F2F91D928C2F5469FCBFE6761D6C313E483E8A544A74814E7. Unitcritical68025FC01A0D2702373233F3BDDB5EEF3B847BE5E7AB8C3BDC4BE10C74948051. TitleThe Wind Rises,54one-to-one source/targetparagraphs, no sourcechange.
+
+Wang's resolve replaces priorhesitation; violent refining is not softened. P1 personally corrected seeming-capability-only into actual sound driving into mind, while penetratingforce remains seems. Firefly/brightmoon direct taunt retains image and unequal challenge, no namedstar/cultivationgrade or asserted external quotation/origin. Bounded currentALLUSIONSitemhead and originalusage lookup didnotlocate this exactphrase; no positive cultural/source claim or universalabsence inferred. P3explicitAncientDemon souls versus ordinarydevil-souls follows CU34; soulcollective's threateningvoice remains their own, not narrator's guarantee. Daoart—Fuse! and Lanmeng's DaoartofFusion use actual currentCULTUREoriginalP-BZ-use-decisions.mdL398 expressly1365/1384 plus already-readTECH179; no generic philosophical understanding substituted. Bloodrefinement currentTECH11 exactitem/selection/A read20:16 and originaltechniquesuse-rulesL32 permits objects other thanearlyflyingsword, bloodasmedium notmaterialbeingrefined. No claimthis souloperation has identical backlashmultipliers toearliermethod. P11AncientGodheart'sblood containsOrigin, not newgenericbloodsacrifice.
+
+Sevencontinuousdays, bloodsuppression, redwisps, count3000souls, moremist, thenmonth remain fullsequence. Clone soul still prospective, nota created3rdclone prematurely. Shadowed scene cut marks events duringseclusion; no inventedidentity ofblueflameemitter. P19halfincense-span not fixedminutes; allfirecultivators' power abouttoemerge, seeminghomage/summons—notnecessarilyactualbowingbodyactions. P20撕斗 retainedviolentstruggles without certifying厮correction; doesnoterasecombat. FlamebirdeldersenseOrigin almostidentical soulpill, notfoundperson/solvedplot. Nativeclanbriefing distinctfromDianluobranch,3escorts remain3, chiefplanetunnameddescriptive notnewproperplace. Flamebirdstatues not automaticallyVermilionBirds, no newmythspeciesidentity.
+
+Formalrankvoice: outwardoldchief defersto middleagedAncestor; no biologicalage explanation inserted. Sourcepurple clothing preservedP33. FearP34 explicitly seemednotdaretouch, correctedweakerunwilling; onlyP39ambiguouslookclauseheld. Longwait, distinctbrowpurple/rightblue/leftfaintfire and triangularposition, instability ofimmaterialfire allpreserved. Coldpupils versusfirecontrast, sternpunishment underthirdclanrule without inventingmethod. Authority'scomposure breaks intoincredulity;hundredsscans,lick,bodilyjolts,thenforcefulreturnhand. Exactright handforbloodretrieval andleftforgraspchief maintained. Ancient'schangedpraisecontrasts earlierdissatisfaction; no apologyorautomaticcancelledpunishmentadded. Finalcost-at-any-priceorder then waryplotquestion retained. NotconvenienttoenterDianluo notassertedimpossibility/reason; peripheralreception retained,noexistingconspiracycertified.
+
+Newactual currentitem/selection/fullA read:TECH11bloodrefinement;ABIL28immaterialfire;TITLES22Ancestor;PERSONS61DaoVenerableLanmeng/TITLES72DaoVenerable;ORG76FlamebirdClan,94DarkScorpionClan,95LuoshengAssembly;PLACES138theDianluoRegion. AlreadyactuallyreadMEASURES5fullnestedA andotherunchangedCU/SPECIES/ART roots inherited fromthisbatch'svalidwork, notnewclaimwholepackage read. ABILoriginalproducer-inheritedL299 specifically1384/1390otherholders' immaterialfire, notWang'spersonalmanifestation. Currentroots notoldcandidateBlood-RefiningMethod,IllusoryFire,DianluoLands. No newreligious/culturalclaim, English edition,sourcepatch, formalwriter action,M6/M7.
+
+## 20:22 formal producer freeze
+
+Root placed the exact reported 1384-two-surfaces-P.md in its proposed formal producer domain. I personally verified cmp/bytes/SHA and froze it for independent C. Placement is no longer pending; C/A is still pending. The completed whole54 author checks remain unchanged.

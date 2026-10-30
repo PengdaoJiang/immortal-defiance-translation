@@ -93,3 +93,53 @@ Both the left-eye/left-hand nine-colored fire and right-eye/right-hand thunder a
 At P63 the current PERSONS actual-use L114 specifically retains the intimate address **“Sima... come home with me... please?”**. This is not silently expanded to Sima Mo, converted to Simozi or changed to “Brother” before the later memory establishes the relationship. The next plea preserves “we,” giving the cultivation back to an unnamed “him,” and going home together. No narrator's identification of that pronoun or certainty that the plea comes from an autonomous returned soul is added. The closing breath and named art give the cliffhanger without preempting the next two chapters' uncertainty.
 
 No reader-facing segment note is added. Final candidate **SU-001412.json: 20578 B / SHA256 `A810C3BA5830F8B6D17AB323350A0132882DAAC395F07142057AD6B9FD5460AB`**. Native candidate-only validation now covers 2 complete draft files / 127 paragraphs, zero errors or warnings. Final English status remains draft; this is not whole-chapter independent acceptance.
+
+## SU1412 — narrow successor restoring the accepted royal-blood construction
+
+Actual producer `/root/resume_1331_1338_drafts`. The prior 22873 B notes02 prefix, SHA256 `C69B9199986080C2349BDA39953F6DE97FE3EDC514625650CF75706CEA4FA553`, is preserved byte-for-byte. Root has retained the installed first version and its notes in Git `c9a454d00d4ad58449e937962d6c7d4091aed8ce`; no previous freeze is withdrawn or overwritten as history.
+
+The bounded current SPECIES0 check made while closing the older SU1392 case exposed my own noncanonical royal construction in SU1412. I apply the existing **Ancient God of royal blood / Ancient Gods of royal blood** construction, not a new name, rank, lineage or artifact. The current producer `data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.cultural-20261022.producer.json`, SHA256 `ABF978416DFB7437D24FFDD558CAC5FCDE2CCC5D5A735AEB60D9D3322F8902BA`, item0, and current adjudication `data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.cultural-20261022-adjudication/adjudication.json`, SHA256 `3CBE25BA5BE93CBF831334B6912045769D6CAC559289F252AED653529F4DA9D3`, item0, were personally read with the applicable complete old P line L11 in `data/nomenclature/batches/attempts/M3-species-20261007-complete/decisions-inherited.md`, 42619 B / SHA256 `51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984`. That line explicitly provides the article/plural forms and 王族用 of royal blood. The species is not an ordinary old god; no interpretation of the older P38's negative surface is involved here.
+
+The existing **Heavenly Sovereign Furnace** artifact name is unchanged. I checked the current ARTIFACTS88 head; one specifically selected earlier naming carrier was unavailable at the already selected historical revision, so I do not claim to have read it or infer new approval from its absence. That does not erase the current accepted artifact name or make the independent species-construction inheritance uncertain. P20's elliptical command “Royal artifact—open the furnace!” stays unchanged: no Ancient God species phrase is present there, and I do not mechanically inject one. SU1411 has no corresponding royal-blood wording. This is a bounded actual-use correction, not a whole-book search or a new local meaning chain.
+
+### Exact changed carriers
+
+**SU-001412-P0014**, source_line 86843, critical SHA256 `A05E4ABF39F7C82462A2D361EA5BFF8FAE96938B4AAFF9261F05DBE18AFFB1D9`. Complete critical text (generated leading indentation omitted for reading only):
+
+> 王族古神法器，天皇炉！
+
+Prior complete English:
+
+> The Heavenly Sovereign Furnace—an artifact of the royal Ancient Gods!
+
+Final complete English:
+
+> The Heavenly Sovereign Furnace—an artifact of Ancient Gods of royal blood!
+
+**SU-001412-P0033**, source_line 86862, critical SHA256 `F9756C0870A8399912C37DC10D540A47C62F41536D23CEA32A4C797AEB8D985B`. Complete critical text (generated leading indentation omitted for reading only):
+
+> 这天皇炉是古神王族法器，威力惊天动地，此刻被王林这个王族古神操控，却是爆发出了极强之力！
+
+Prior complete English:
+
+> The Heavenly Sovereign Furnace was an artifact of the royal Ancient Gods, its might enough to shake heaven and earth. Now, in the hands of Wang Lin, himself a royal Ancient God, it unleashed tremendous power!
+
+Final complete English:
+
+> The Heavenly Sovereign Furnace was an artifact of Ancient Gods of royal blood, its might enough to shake heaven and earth. Now, in the hands of Wang Lin, himself an Ancient God of royal blood, it unleashed tremendous power!
+
+**SU-001412-P0056**, source_line 86885, critical SHA256 `6B7AEC29EC93B1338061EB0EB7BB23061F5B63E3AADEB3620708CE0F7661F011`. Complete critical text (generated leading indentation omitted for reading only):
+
+> 拿着此瓶，王林咬破舌尖，一口古神之血喷出，落在其上，口中低喝：“以吾王族古神之名，召三万古魔，助我炼化！”
+
+Prior complete English:
+
+> Holding it, Wang Lin bit the tip of his tongue and spat a mouthful of Ancient God blood over it. “In my name as a royal Ancient God, I summon thirty thousand Ancient Demons to aid my refining!”
+
+Final complete English:
+
+> Holding it, Wang Lin bit the tip of his tongue and spat a mouthful of Ancient God blood over it. “In my name as an Ancient God of royal blood, I summon thirty thousand Ancient Demons to aid my refining!”
+
+The change is precisely four string spans in three paragraphs: twice `an artifact of the royal Ancient Gods` → `an artifact of Ancient Gods of royal blood`; once `himself a royal Ancient God` → `himself an Ancient God of royal blood`; once `In my name as a royal Ancient God` → `In my name as an Ancient God of royal blood`. All other bytes, source anchors, title, status and fields are unchanged. The complete three source carriers and their old/new English were personally read back; no full-chapter self-check is repeated. The prior complete bilingual comparison and separate continuous English reading at 20:48 UTC remain valid inherited producer work, not independent approval.
+
+Original complete JSON: **20578 B / SHA256 `A810C3BA5830F8B6D17AB323350A0132882DAAC395F07142057AD6B9FD5460AB`**. Final complete `SU-001412-r2.json`: **20608 B / SHA256 `5CB6480F001AC946601AD8C281C0A6FBDF6DDB4205B8D1AC37C7A5C1AAAD0C71`**, 68 stable paragraphs. The exact raw reconstruction proof is destined for `data/editorial/m5/local-20261030/v09-1411-1418/technical/1412-r2-exact-spans.json`. It demonstrates only the stated substitutions, not literary acceptance. Root alone performs formal replacement after placement and my exact-byte confirmation.
