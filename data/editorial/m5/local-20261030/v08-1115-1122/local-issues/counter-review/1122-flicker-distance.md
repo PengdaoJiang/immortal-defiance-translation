@@ -1,0 +1,31 @@
+# SU1122P24 — independent counter-review
+
+task_id: /root/review_flicker_distance_carrier
+role: counter-reviewer
+stage: M5
+scope_id: SU-001122-P0024
+producer_task_id: /root/draft_su228_230_scenes
+formal_target: data/editorial/m5/local-20261030/v08-1115-1122/local-issues/counter-review/1122-flicker-distance.md
+confirmed_at_utc: 2026-10-30T11:07:00Z
+
+## Exact inputs and actual reading
+
+I read AGENTS.md's applicable source, independence, single-writer and retained-original rules. I independently read the complete producer original, including its complete English carrier, complete mandatory note and stated alternatives/limits: `data/editorial/m5/local-20261030/v08-1115-1122/local-issues/producer/1122-flicker-distance.md`, **3947 bytes, SHA256 879B0ED86BA6A07C46286D7AFDD9C5A9CF57CCFE15558333CDC85B980803AD85**. Root's retained original is byte-identical to the initially read candidate; I checked that equality rather than treating its placement as a new literary version.
+
+I read generated Chinese P16–25 and necessary adjoining P15/P26 in `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`, SHA256 **BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD**, and checked the local passage against `data/source/history/zh-critical-B180D6461297.txt`, SHA256 **B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0**. P24 critical SHA256 is **EB48A7A1A0BE0F4F495C0C24A496EC1EDFA9F95112F119A53B0EA01BBAF80671**; its patch list is empty. The actual surface remains “晶光闪烁更为距离”. This review covers only that local source choice as carried by the entire proposed P24 and its original complete mandatory note. It is not a P63/title review, whole-unit review, nomenclature reopening or whole-history search. No existing English edition was consulted.
+
+## Independent comparison and disposition
+
+**Recommend accepting the exact proposed carrier only together with the exact complete mandatory source note.** This is a consciously lossy local interpretation, not a literal rendering of 距离, a correction to 剧烈, or proof that the spatial alternative is false.
+
+1. 距离 supplies genuine spatial-distance material; “more violently” supplies none of it. This loss cannot be explained away by saying the word is plainly a typo. A spatial version such as “the flickering light reached farther” would retain that material more substantially than the proposed carrier, without needing to stipulate an outward direction. Its own cost is the supplied relation: the original does not identify what distance increases, between which points, or whether the light's reach rather than its location or separation is meant. The sword's expressly measured distance cannot fill that gap. Conversely, “flickered more in distance” preserves conspicuous difficulty but leaves English without an intelligible relation. These are real competing ways of bearing an underspecified source, not alternatives disproved by an exciting battle.
+
+2. The intensity choice makes the existing “更为” govern the flashing's degree and yields a coherent local sentence, but it obtains that coherence by abandoning 距离's lexical content. P16's 爆闪 and P17's threatened collapse give the increased agitation an actual local antecedent; they do not establish the later word's correct spelling. P24's separate peak supports increasing light activity, yet a peak could coexist with increasing reach and cannot decide the lexical question. “Violently” also chooses energetic agitation rather than merely brighter light; here it need not assert a measured flashing frequency, a completed collapse or a violent action by Wujizi. I find that restricted choice defensible for readable English, not uniquely compelled. The full note is necessary because the fluent carrier alone conceals this uncertainty. No replacement carrier is proposed by this C.
+
+3. I compared the whole carrier, not just the disputed adverb. Its first light belongs to the fourth star; Wujizi only **seemed** to be trying to escape, with neither success nor an exact mechanism asserted. The broken sword, not the light, tears through every barrier and comes within ten zhang of that star. “Just as … just as …” retains the conjunction of its approach and the fourth light's peak, without claiming that the sword caused that peak. The abrupt contrasting third-star flashing remains between Tuosen's brows; “as well” retains 同样. “Began” gives the event its narrated onset at that instant, not a claim that the third star had never shone before. The following figure steps out through that third star's light; no identity or new speech/sound source is supplied. The exclamation carries the sudden emergence without identifying it as Wujizi's successful escape. “Within ten zhang” here preserves the less-than-ten-zhang approach, not a ten-zhang light radius or an exact distance. The adjacent P25's subsequent step toward the sword has not been pulled forward into P24. I find no separate actor, degree, timing or causal drift requiring rejection of the full carrier.
+
+4. I accept the producer's complete original note as an indispensable qualification, not an optional condensed disclaimer. It explicitly records the distance-word loss, allows spatial expansion/changed spacing and unresolved wording to compete, forbids using the nearby sword-distance to rule those readings out, and disclaims both Chinese correction and certainty of escape. Its appeal to the peak and P17 is admissible as motivation for this English choice only; it is not evidence that the Chinese ought to read 剧烈. The producer's separate claim that no old anchor acceptance is asserted does not confer any new acceptance and is not expanded here into a historical negative finding.
+
+## Boundary and freeze
+
+The exact proposed carrier plus the complete original mandatory note may proceed to distinct independent A under the above limits. Dropping/abbreviating that note or treating this as an established source correction is outside this recommendation. Chinese bytes remain unchanged. I neither install the carrier nor release a hold, assign IDs, create receipts, or approve the other67 paragraphs. This C is frozen for root's byte-identical placement at the declared formal target; only root is the formal writer. No additional gate or auxiliary review is requested.
