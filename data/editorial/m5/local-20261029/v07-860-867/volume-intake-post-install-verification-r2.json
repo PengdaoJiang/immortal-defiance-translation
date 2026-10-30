@@ -1,0 +1,80 @@
+{
+  "checked_at_utc": "2026-10-29T23:49:45.495073+00:00",
+  "reviewer_task_id": "/root/verify_v07_registration",
+  "result": "PASS: independent narrow post-install saved-state check",
+  "scope": "Single read of actual registry/control plus exact r2 manifest/dossier byte locks; compare preserved pre-install Git bytes, no re-execution/preflight/full QA",
+  "preinstall_evidence": {
+    "git_commit": "83144e911741838d2f7c944c75328a7a4f2bd785",
+    "registry_sha256": "2274166AD48A0772FF41041C47CA32D783EB06D5607C905F4A3FE255CA39BB31",
+    "control_sha256": "38CC1A8DD7E50D85EB1BCE177D3697DCD2013E9F3613DD3758D41E6735338651"
+  },
+  "actual_installed_state": {
+    "registry_path": "data/governance/task-receipts.tsv",
+    "registry_sha256": "0BE68AE56D031D271C5D5A46775FEC664B240EF28D383DD6DE1E192683471D50",
+    "control_path": "data/editorial/translation-work-packages.json",
+    "control_sha256": "3B112765D93A6A969FB62939F9465E4436426FFD5AAEBDD5B9BB48D6B90B9CD3",
+    "receipt": {
+      "receipt_id": "RCP-20261029-0003",
+      "task_id": "/root/complete_su220_draft",
+      "role": "producer",
+      "stage": "M5",
+      "scope_id": "TR-V07",
+      "input_sha256": "0660E2FC543D03B0A707979589526081802F1C5A14ACC739D20BD3596FAAF2A6",
+      "output_path": "data/editorial/m5/local-20261029/v07-860-867/volume-producer-dossier.md",
+      "output_sha256": "86DE9E30F5BDB66AA9E7E06E335135335D896CDEB2BF16BB472361BABD1EC90C",
+      "review_of_receipt_id": "",
+      "context_policy": "full-context",
+      "status": "completed",
+      "created_at": "2026-10-29T23:36:41Z",
+      "notes": "Actual TR-V07 M5 producer;231 draft units/13152 paragraphs; direct56/3280 inherited175/9872; original authors retained; not M6/PROJECT acceptance."
+    },
+    "v07_m5_control": {
+      "status": "produced",
+      "producer_receipt_id": "RCP-20261029-0003",
+      "review_receipt_id": null,
+      "adjudication_receipt_id": null,
+      "dossier_path": "data/editorial/m5/local-20261029/v07-860-867/volume-producer-dossier.md",
+      "updated_at": "2026-10-29T23:36:41Z",
+      "notes": "Actual volume producer completed; exact231-unit draft/13152 paragraphs only; direct56/3280 inherited175/9872; no M6 or whole-book M5 acceptance."
+    },
+    "m5_produced_packages": 8,
+    "total_packages": 14,
+    "m5_complete": false,
+    "m6_reviewed_packages": 0,
+    "m6_approved_packages": 0
+  },
+  "preservation_checks": {
+    "all_preexisting_registry_bytes_exact_prefix": true,
+    "exactly_one_receipt_appended": true,
+    "all_receipt_ids_unique": true,
+    "v07_producer_receipt_count": 1,
+    "seven_previous_produced_package_rows_unchanged": [
+      "TR-V01",
+      "TR-V02",
+      "TR-V03",
+      "TR-V04",
+      "TR-V05",
+      "TR-V06",
+      "TR-META"
+    ],
+    "other_13_package_rows_unchanged": true,
+    "all_14_m6_rows_unchanged": true,
+    "control_top_level_and_v07_non_m5_fields_unchanged": true,
+    "new_m5_review_and_adjudication_not_invented": true
+  },
+  "actual_bound_outputs": {
+    "manifest_path": "data/editorial/m5/local-20261029/v07-860-867/volume-input-manifest-r2.json",
+    "manifest_bytes": 141288,
+    "manifest_sha256": "0660E2FC543D03B0A707979589526081802F1C5A14ACC739D20BD3596FAAF2A6",
+    "dossier_path": "data/editorial/m5/local-20261029/v07-860-867/volume-producer-dossier.md",
+    "dossier_bytes": 17866,
+    "dossier_sha256": "86DE9E30F5BDB66AA9E7E06E335135335D896CDEB2BF16BB472361BABD1EC90C",
+    "m5_subject_sha256": "308CDFC4F27FD7B18175883DD61DEDFE39F1CFC619E0E09CD5FAA8937E6F824B"
+  },
+  "findings": [],
+  "limits": [
+    "Produced draft registration only, not approved translation, whole-book M5 acceptance or M6",
+    "No repeated intake preflight, package installation, literary review, full text QA, old-volume QA or receipt allocation",
+    "No formal repository or Git write; only this external candidate report created"
+  ]
+}
