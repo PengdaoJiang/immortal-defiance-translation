@@ -153,3 +153,37 @@ SU918.json 20034 B，SHA256 222BF8616F104EDF34E152E241FBF7B53525F4E00AEDD219B3C1
 P13确写“仙君崩溃逃离时”，英语保at an Immortal Lord's collapse，不默校仙界，不补该仙君身份或崩溃物态；只保此句所说的逃离旧事。P21“炼化台”译a refining platform，P23“莲花台”译the lotus pedestal：保两面，不认证另有第二实体，也不因同一女子而校字。P22“摇摇”原面留存，不硬添实际摇头或手势；英语cast a glance依本句目光动作，远处已在P21。P24葱葱玉手保slender, jade-like hand的形貌比拟，不认证玉质肢体。P25“解”“封”两字化两道封印的原中文计数保two characters，不声称英语Unseal有两词；P3原作“四个词”，four-word command亦承原语计数，和919“四字”不替中文统一。
 
 P27金尸化血肉巨龙到此才发生，不倒灌前章；解除封印与原五符仍限制尸身的并存照原时点，不擅判解封全部无约束。P28一路拉近魂兵是面对仙术的应变，不补每兵自愿；P36无与伦比的杀气、P39嗜血与P40本场择路保清水具体反应。P47王林由脚进入体内，不和众人经口强并入口。P53炎雷子未进入、要留主战；P55 can keep you safe是人物许诺的能力，不改为已确保安全；P56猜到用意/P57未再思索的边界并存，不认证全部动机。P61只开始找散落修士，不写已集结。Extreme Realm、Origin、immortal essence/immortal qi、original spirit、spiritual consciousness、storage pouch等沿本人此前实读有效根及本处义项，不引旧变体。无新独立称名或未经接受源校；此说明不把整个draft升级approved。
+
+
+## SU921 — The Aggrieved Thunder Beast（完整 draft；2026-10-30T00:53:24Z）
+
+本人实际读全题头与50段，逐段中文对回，继而连续英语顺读；冻前保尘埃被吸入的动作、不把无意帮助量化成little，并按准确既准根将P49回接that scourge。SU921.json 17753 B，SHA256 650CB8BCDC3A2BEB06F4BFB8F1CFCBA0299A0751645641D2C32B2EBA8377CE19；源critical 19B87C2508ED4C33A83B6834E2F08C061E246D79ECA490D315E27B311A382E45；正式意向 translation/en/units/SU-000921.json。本人冻结完整draft，无本章实质hold。
+
+必要实际新消费共前缀 data/nomenclature/batches/attempts/：ORGANIZATIONS current P/A /37 School of the Sacred Four、原producer-inherited.md L271及item-opinions.tsv L39，use-review-inherited.md L596明确黄龙对机会/尸阴筹谋的分析声源；PLACES current P/A /243 Four Saints Planet、/294 the Realm of the Void、/333 the Vermilion Bird Tomb及原W producer.md L251/564/273和use-review.md L777（B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE / C4F6AFC44A94F82CDCBAD9AC9F37DE137ABEC9AFE9FC8DB787684464444F8A9B）。L777明确921黄龙政治“我”用Four Saints Planet，不由星名合并School或朱雀星；School of the Sacred Four保四数/圣称、不前揭全部四支，不认证现实教会。Realm of the Void限本处破空下层，后当地the void可短；不是所有普通虚空、也非空性哲学。Tomb整体葬域不等朱雀山入口或内部首代墓。
+
+Huanglong沿本人888已读PERSONS100同人物，不套0080异人的Huang Long；Corpse Yin School沿本人883原读ORG7；Xu Liguo沿原0080/10完整本名根，不从本处剑灵阶段新改名。WANGLIN current P/A /0与实际原representation.md L58/60（6DA88C11402F0F480CAC652778127BFEC9E955B1A2E79285F537E041278E7148，物理在original-evidence/01a1147c-705c-70d2-ae67-85a815da90fc/）已读，P49煞星that scourge，普通名词小写且不无源加damned；原A FA962C7B1E9089833900F878AB8089A06D6DEAC5437233927FBCB28327068F5A的有效保留范围及当前后继/0完整用途继承均实际核，不把旧R1–R6待修外溢成此不变称形hold，也不假称全部旧返修本轮重读。
+
+P3叙述无胜负与P8黄龙判断联盟败了保两个声源，不调和。P10九级星会否干预、P11炎雷子应识印记、P12希望战事加剧均人物猜想/欲求，不认证全部政治因果或王林知情加入。P14乾坤为另一世界的普通构式；P23/24绝元大阵按明示隔绝元力、仿佛和问句写a ... formation that cut off primal power，不造具名新阵或确证天然来源，P25人为仅极少数人不敢碰触的猜测。P21旧事险些使仙界崩溃不是后来实际崩溃同一事件的认证；P22 Nirvana Shattering的great perfection也仍会耗尽，不增境阶。P27望月几乎不受限保几乎。
+
+P31主魂承920当地作用的普通soul that held sway there，不挪魂幡或七彩owner。黑刀之魂为形貌/依附说明，不造新的固定Black Saber名。P29纸符原是挂着、P30所用工具未知；未补镣铐锻材、穿孔方法或所有者折磨细节。P36源“不在低吼”按明确后续安静反应成stopped growling，中文不校；P49许是太用力保may。雷兽近哭、狐疑、渐得意/几乎笑与强大并存，不删喜剧转折，也不因母体读法推此兽性别。王林慰语略生硬，许立国自夸Grandpa Xu不证实际血缘/年龄，雷兽与其具体交流内容仍未知；spiritual consciousness三处作用和普通内心话不混。原中文全保，draft非approved。
+
+
+## SU922 — The Fisherman（完整 draft；2026-10-30T00:57:56Z）
+
+本人实际读全题头与53段，完成逐段中文对回及连续英语顺读。SU922.json 17393 B，SHA256 F19D5097DAE3818275D226ACB1C5496331CC7F80DB842CCF36C50BB411C6AA0B；源critical 5C7C76BB6B35835BE403245D7D9A68EDE154A1C7FB46D33D63C9CB4810BEB5FC；正式意向 translation/en/units/SU-000922.json。本人冻结完整draft；本批八单元55/53/56/65/63/61/50/53合456段及八题均由本人实际全源对回、连续英语顺读后交付，不冒全卷或approved。916/918真正局部A已按各载体接回，其余无新实际hold。
+
+### 本章必要新准用
+
+TECHNIQUES m5-eight-source-20261023 P/A /309 NOM2450 One Piece of Wood, One World! 完整item、owner、selection及有效A实际读；原 selections.tsv L311（8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92）、dispositions.tsv L311（12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F）保木条而非整棵树、逗号、好似另界。P40指头大小木条、P41放大与绿光、P42形成封印但仿若另界均保；不宣真正独立宇宙生成，不补华严引用或一花一世界原句。现A ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959 /309继承完整条件。
+
+0080 next-locals-20261025当前A /10与原n item-decisions-53F5ED65DA6B.jsonl L11（完整路径见此前本人引用，本次实取相关载荷）D0407/D0408给921P49自称Grandpa Xu与922P3 I, Little Xu；新P3不把小许子造独立人/年龄判定。仅读相关表形及共享条件，不冒全977锚重读。TITLES cultural-20261022 P/A /21 Grand Elder、原AY producer.md L183（A41EF6D7F488A4DDC883A6AE8C4C5193604C4DA62756666D61FA647CFD7AB405）与item-adjudication.tsv L249（AA2A1CF7BC9ED7D5578807BCDF980B364EA3FF16A09B4A1BCCB4DB3E66A79D9D）实际读，不因Grand假定独一人数，也不把一木子提及的委托者合并他处同职者。上述领域路径共data/nomenclature/batches/attempts/。其余本批已经完整消费的姓名、古神、仙遗族、法力/神通及神识等不重抄全链。
+
+### 原面张力与声音
+
+P11“感受不但半点”源面保留；前P10明确不能察觉、后P12先惊后发现受压，本段英语承该否定观察，不替中文校字。P48“另星空崩溃”、P49“收到丝毫影响”原字不改，按能使星空崩溃、力量不受影响的当地明确语法成句，不改施者或程度。
+
+**P52不可默同一**：原作“不多时，缭绕王林元神的飞剑，冲出了洞口……”。正文用“the flying sword coiling about Wang Lin's original spirit”保原先行名词飞剑的缭绕动作和元神；没有自动改成附近P46–48/51的spiritual consciousness，也没有写成原神缭绕剑来倒置字面关系。英文保留因此产生的空间怪异：此前王林原地盘坐、以一丝神识入剑，P52却有元神与缭绕关系表面变化。未认证他整具元神离体，未证明源字应为神识；近邻连续性仍待源层，不据熟悉机制校正。冻前撤去尚未冻结的wreathed in被动转向，改回这句字面，非新accepted校字案。
+
+P7/8当年大量小望月与现全死保时点；P11似消失到P12认出封印是认识变化，不能用后一解释抹去惊讶。P13外面更快是推测，P19所有可吸气息被封、P20他人同受、P25耗力越多优势越大均王林判断；身体测试支持当下古神体不受影响，不建立万法豁免规则。P32小娃娃是贬称而非真实幼童年龄，狗屁仙人保damned强度/说者，不能把不取仙人判成客观人非仙。P35一根巨木/P40另一小木条分别呈现，不合成同一器。P44不到三息开始巨响/P45三息后散尽分别保源计时，不偷偷精算为同一绝对秒数。
+
+题The Fisherman与P49the fisherman who profits from their struggle保渔翁形象及当前坐待别人乱战后收利的语核；不补未写鹬蚌、钓具/水域或宣源直接引某篇古文，亦不消去“或许”而承诺得利。P23游鱼、P28出鞘剑、P48蝼蚁各是动作/力量比况，不创物种/兵器。P53未见清水等人在外不证明全部死去或所有人同处。无新审批门槛、无中文改动；后继由root唯一安装。
