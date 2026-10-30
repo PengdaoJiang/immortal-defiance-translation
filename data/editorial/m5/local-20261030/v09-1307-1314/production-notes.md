@@ -53,3 +53,10 @@ The torture is neither softened nor embellished: both preliminary injuries are r
 P28 literally describes the original spirit as 紧闭, with no eyes named. Its actual segment note preserves that unspecified closure rather than silently supplying 双目; no new sealing mechanism is inferred. P5's already explicit sitting posture is expressed naturally without attributing a cross-legged posture to the head itself. P20's 想差 is rendered as the clear comparison in the sentence, not a new meaning or an alleged approved Chinese correction. There are no other mandatory local-A notes for this unit.
 
 Frozen unit: translation/en/units/SU-001309.json; 20703 B; SHA A7E9D5C953C3D1DA3309FF54D6DBE7E63AE01AA00C3AD04D70A60F64B07A7781.
+
+
+### SU1309 narrow pre-installation successor
+
+At 2026-10-30T17:45:15Z, actual PLACES current P/A338 and original W producer.md L401 revealed that the full source form four great immortal realms requires the accepted full name the Four Great Immortal Realms, not my shortened Four Immortal Realms. Only P13/P14 gain Great; all other bytes of their prose and every other segment/field remain unchanged. Old frozen unit and notes are retained. I read both changed sentences against their source and in their paragraph flow; the prior53-paragraph self-check is inherited, not falsely rerun. Current P/A71 and W400 also establish the Immortal Realm of Thunder; the still-unfrozen1308 P45 will use that exact full form. No whole-book search or new A is undertaken. This successor supersedes the two incorrect full-name spans, not the literary judgment for the rest of1309.
+
+Frozen replacement: translation/en/units/SU-001309.json; 20715 B; SHA C94761E8D09A8A589A2FF8A481B486F7322B3655E39BDB53C2F975CEFD0EB897.
