@@ -39,3 +39,32 @@ CULTURE当前P/A49/184/186及BL242/297–298实消费coming to know the Dao、de
 P18 Spirit Yao Commandery是本职对灵妖郡的透明构件应用：既准Yao Commandery结构（W332/354，AY39/52与郡/城层级用途）加普通spirit保灵；未取该整名旧英语，不冒已有独立head或新owner接受。源地名/郡级保留，不将居民判纯灵体或新机制。root02:13明确此类无新文化/身份判断不另设命名gate；真实后出同名/灵义冲突仍限定处理。
 
 光柱四方/第三第二第一府分开；首近三成再被压到百里是进程，不整平数量。树恢复原形非灭树；black/white虎不新立族名，草青色以green自然描景。九霄普通最高天空，乾坤普通heaven and earth不新命宇宙。
+
+
+## SU998 — The Immortal Residence Opens
+
+68段及题名本人完整制作，02:22:34 UTC全中文逐段对回、02:23:03 UTC纯英连续顺读；2026-10-30T02:23:48Z冻结，validator零错。unit 20905 B／SHA256 339B76B1302F619D7C8B8C0C32D87EA13D17A91EA3AAC77E03D268BEA6CA3A78；累计265段。
+
+实际消费ORGANIZATIONS cultural current P/A57 NOM878及原producer-inherited246/357、item-opinions59、G09和最终A：986后同一妖灵组织改宗用Soul-Refining School，FORM547承此时段；与毗卢旧NOM189同英文但不同组织，未借189替它获得许可，也不倒填早期tribe。当前P52ECD26D18CC5DBA02764FC1B231CA454CB8F5E7BB9C75D1D11024B83E94EE16／AF493DE97C01BD7896F498EB209C224E9F8D8505AB2FF4783E591301F25B6354E；原P9B3C3579AD8AE3705EFC3557B4469D5EFD66ABB9398F3FEAD26BDBAE4A239E23／原AFF44D2670607A5582682B89FA6960F55014E079D913DE404E13E158386CEAC16。
+
+PERSONS141 Qianqin（千琴，非倩琴）完整current P/A及原inherited165，TITLES61 Sacred Lady of Kunxu及原AY185本次实读，保持整名/疑似，不提前确认身份。原P/A指纹沿本批既引同族准确根。Cloud Immortal Couple在王林此时才推认；周佚眼神示意只保理解、不补讯息。天运自称自然第一人称My greetings，不变机构或另造别名。九条紫龙构成nine-dragon formation为本处透明描述，无新独立owner；万丈/九/四方/三风的层级保。
+
+P14仙风仿有意志只呈现助护，不把王林定为施事；P57–59不补遮蔽者姓名/性别，即使读者可据前段推测；P62贝罗身上保原仙气，不静校妖气。魂幡群体不用固定每人仅一幡推量。平淡/平静、看向/微闪及初次开口在各句自然保留；无新源义hold。
+
+
+## SU999 — A Demonic Shadow
+
+65段/题名本人完成，02:26:45全中文逐段对回；短暂环境断连未执行的工作稿一处修改经恢复后实际检查再做，02:27:48纯英连续顺读完成。2026-10-30T02:28:20Z冻结，validator零错。unit 19732 B／SHA256 1094E9636F40DBBC53353CAAEC52BE89A5B7927F787179AFE0B1A1C7F56E0449；累计330段。
+
+TECH current P/A23、364完整实核，原dispositions25/366与最后A继承：Shrink the Earth to an Inch一般不定实际一寸终点，但本P26明说仅一寸，不能凭通名限制抹掉本地受阻；Swordburst!首剑引爆/群剑碎裂仅此实例，不造永恒引信规则。两同族P/A锁沿995准确引用。ABILITIES current P/A20 NOM751＋原producer255/413、C27及最终A实读：Call the Wind／the art of Calling the Wind，不回Art of Summoning Wind旧候选，四龙为本场数量非术名固定四。原P F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412／C73330B1089772B430F86BEB0947B820F7971C6B85E7BEE4F1DFB3D21855D850B／AEE41A1A0801614C8FC8BD24418438E0DDC6FF74037C39421050DAD884F79C9FD，当前P2B8F45C8A6AFCBCB0C89209A99EC96185AD746B36D2B661FF44D7B6345480955／A11E33E1183839C29697B297ED07A91F00F7464AA6BB316D93889CA052232BB75。
+
+古神鼎/青光盾/灭神矛沿本人准确已读ART69/77/205最终根；矛是幻影、鼎数十次消耗不使全能力无效。神识外放范围与似乎众人分散各保力度；两次攻击后数量数十/十多/数百及大剑数十到十多原面均留，不为算术统一改源。P32大半作much of the sky保大片而不误成不足半数；P38要着按明确停旋风的清楚句法自然组句，不改中文。桥上形貌/瓶内物未揭，不添明海姓名；魔域保比况，不造地名。
+
+
+## SU1000 — Pursuit! (1)
+
+56段和源题本人完整制作，02:30:15全中文逐段对回、02:30:43纯英连续顺读完成；2026-10-30T02:31:17Z冻结，validator零错。unit 18125 B／SHA256 711A8AF5694AD7928BDF6F5A3F0AC4931F7FE74D888F2DE3CEDF73E5292CFCAF；累计386段。
+
+继承本人本轮及前批实际有效读根，不新重裁：ART69古神鼎/77 Azure-Light Shield、50短Exalted Soul Banner（原W344–345）、PLACES28 the Ancient God's Domain（W114/use135）、0079当前Nirvana Clarity/Shattering，CULTURE25 original spirit、MEASURES90 incense-span，均保已读最后A/具体用途。P53 dispersed demon沿本人594已读ART280原AY191的散魔对象接口及当年回忆；不是由魔气就认证新散魔等级，魔修普通修者也非独立族类。
+
+P13/14/17三/九/十五旋风逐场保原，不按上一章数目校算；P49第二魂测试二十丈与前不足十丈的亲身遭遇不统一阈值。P32–34可能/直觉与P39隐约所见、P40可怕感分层，未把所有环境机制全知解释。神念本处分别thread of spiritual insight和mental command，实际留置/外放的是spiritual consciousness，不机械全并神识；魂被炼失神智仍恭敬漂浮保原并置。P25自称初次如此伤势不扩大到从未受伤；P51司徒获益是如果，非已经发生。末段百丈范围不固定直径。
