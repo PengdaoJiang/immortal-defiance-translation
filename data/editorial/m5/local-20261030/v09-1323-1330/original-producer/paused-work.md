@@ -1,0 +1,2 @@
+Same author /root/complete_su220_draft. 2026-10-30T17:59:50Z.
+1323/1324/1325/1327 complete frozen and delivered with notes v4. 1326 complete58-paragraph source-paired and continuous English self-reading; working JSON holds P31 only pending local A, proposed mandatory note already in segment.notes. 1328–1330 Chinese read; English next. Local P1326P31/1329P3 frozen source-proposals.jsonl, no A received yet. Do not overwrite frozen candidates or repeat completed full self-reading.
