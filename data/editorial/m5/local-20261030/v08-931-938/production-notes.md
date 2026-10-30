@@ -145,3 +145,16 @@ P27 writes **一直天空** after the right-hand seal gesture. The English uses 
 I, `/root/draft_su270_277_scenes`, confirm and freeze this complete JSON after both actual selfchecks. Formal target `translation/en/units/SU-000938.json`; **draft**, not whole-chapter approved. This cumulative notes file retains all preceding frozen notes bytes as an unchanged prefix, including the song's complete mandatory note.
 
 SU938: 18760 bytes; SHA256 `7505DB20CBF4558610F06168477F9D8BE7BDEE5D26F99C9A762EADB51C38F2F3`; 54 segments.
+
+
+## Narrow M5 reader-note attachment — SU932P56
+
+Actual author dot, `/root/draft_su270_277_scenes`, 2026-10-30. At root's explicit request following the V08 producer's actual output inspection, I read the current formal932 JSON and the complete original P2 note plus effective A again. The unit-level `notes` value is only a dossier path; it does not itself carry the mandatory note into the source segment. This is an attachment repair, not a new interpretation or a rewrite of the song.
+
+Exact old formal JSON:19914 bytes, SHA9BAA433DBC45DB3BC20C291C3B86F54CD3DCC652E186E5831271EEA4FDAB2001. Old formal cumulative notes:33384 bytes, SHA5DBCDCBD8BB2F1E520CE696FECDB6B38E649CD310813256D4B7D40804D26761F. Both historical candidates remain unchanged; root retains the formal old version under its sole Git authority.
+
+The sole data change in the successor is addition of string `notes` to `segments[55]`, target `SU-000932-T0056` / source `SU-000932-P0056`. Its value is copied verbatim from the complete mandatory-note section of `local-issues/producer/village-song-p2.md`,4178 bytes, SHA1EFD6F3E99259EEB1F701A57BB322565A417262749F84AC7272BCADE6855AF86. The actual A remains `local-issues/adjudication/village-song-adjudication.md`,6740 bytes, SHAE45E1768D3FAD2350A001A1CF2408D840DA82C26809ED5AEC1D942F0CA61C124, which accepts the complete original song jointly with this entire P2 note. The note is not shortened, paraphrased, replaced by the rejected original, or recast as a certified Chinese correction.
+
+I verified that removing only the new segment.notes field recovers the exact original parsed JSON and that the original JSON's serialization round-trip is byte-identical; every en string and all other fields are untouched. This note successor preserves the full prior notes08/formal prefix byte-for-byte. The previously completed full64-paragraph source comparison and continuous English selfreading stand; no new whole-chapter review is claimed.
+
+The complete accepted note is now embedded in the M5 body JSON. Any separate M7 renderer's display behavior remains an output-layer issue for the authorized main task to record; I do not start M7 work or claim a renderer fix. I personally confirm and freeze this narrow candidate and its cumulative note successor for root's exact installation.
