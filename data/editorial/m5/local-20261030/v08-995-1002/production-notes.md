@@ -68,3 +68,35 @@ TECH current P/A23、364完整实核，原dispositions25/366与最后A继承：S
 继承本人本轮及前批实际有效读根，不新重裁：ART69古神鼎/77 Azure-Light Shield、50短Exalted Soul Banner（原W344–345）、PLACES28 the Ancient God's Domain（W114/use135）、0079当前Nirvana Clarity/Shattering，CULTURE25 original spirit、MEASURES90 incense-span，均保已读最后A/具体用途。P53 dispersed demon沿本人594已读ART280原AY191的散魔对象接口及当年回忆；不是由魔气就认证新散魔等级，魔修普通修者也非独立族类。
 
 P13/14/17三/九/十五旋风逐场保原，不按上一章数目校算；P49第二魂测试二十丈与前不足十丈的亲身遭遇不统一阈值。P32–34可能/直觉与P39隐约所见、P40可怕感分层，未把所有环境机制全知解释。神念本处分别thread of spiritual insight和mental command，实际留置/外放的是spiritual consciousness，不机械全并神识；魂被炼失神智仍恭敬漂浮保原并置。P25自称初次如此伤势不扩大到从未受伤；P51司徒获益是如果，非已经发生。末段百丈范围不固定直径。
+
+
+## SU1001 — Pursuit! (2)
+
+66段/题名本人完整制作，02:33:55全中文逐段对回、02:34:18纯英连续顺读；2026-10-30T02:35:01Z冻结，validator零错。unit 20631 B／SHA256 50AD066A3A0AA5431113D17E70BE3FC4AA6FF6BDB203D302D852FE4CE5C7AA42；累计452段。
+
+02:31:28本人完整消费本域local-issues-01/adjudication/adjudication.md（6095 B／B5A7B5ACD76038E1EF58323710123D2A8562C5DBE23D0E6C2F96DD9F0BFEDA50），其P两原完整载体/整注随后实际复读。P4原target_en原字回接，必要P1–8及远扫/回收/闭眼行走完整核。A不是校升为上，来自王林处升起仍可能，非认证由他发出；注的读法代价保留，不能借限高试验宣布此地绝对不得离地。本章全制作/自核责任仍本人，不以两句A升章approved。
+
+### SU1001-P0004 — required source note（准原字）
+
+The Chinese reads shengkong (升空, ‘rise into the air’) in the phrase following ‘Wang Lin.’ The translation takes this as a spatial reference above him, in light of the approaching consciousness and its return past him in P7; shangkong (上空, ‘overhead’) would express that reading, but no emendation is established. This loses the written sense of upward movement. A reading in which the consciousness rises from Wang Lin remains possible, though its relation to the stated distant origin is unclear; the translation does not establish that Wang Lin himself ascends or specify the consciousness's height.
+
+TECH current P/A62、148完整记录与原selections64/150、dispositions64/150/469及最后A G7实读：Devil-Transforming Finger／短Devil Transformation，blood transit／blood-transit art，血遁本场追敌不是escape词暗示逃走；损身体换短爆发保，不能倒造之前何以未用的无限遁能。P42一指化魔同场名根正常动词组句，不另造术。
+
+P10过去数十年/百年孤独更甚的比较按原方向保；独孤字面按清楚寂寞语境译loneliness，不作人名或校中文。两月→半年、又回顾半年前的时间表面均留，不自行统一算法。P45以spiritual consciousness锁对方mental presence保神识/神念两个功能层；P21防魔气入元神与P54已有魔念不擅互相抵销。第二第三步只是计划步骤非境阶；神识需留魔气内的限制归当前判断和实验，不成为全书无条件机制。
+
+
+## SU1002 — A Lone Plume over the Desert
+
+63段/题名本人完整制作，02:43:29全中文逐段对回、02:44:13纯英连续顺读完成；2026-10-30T02:45:25Z冻结，validator零错。unit 20541 B／SHA256 1E14784B372485A59F7D2BA7529622F1B50B1E12F5759AD06148F8724BAF2CA1。本批八章515段均完成本职draft，不宣全章approved。
+
+本人此前完整已读本域01 A与两载体，现P50原target_en逐字核回，整注如下；不补比较对象、不把一般强度声称当原缺失比较的逻辑等价。必要P46–53强弱、死亡、32减1及王林杀意声源已核。
+
+### SU1002-P0050 — required source note（准原字）
+
+The Chinese says that each has cultivation ‘not inferior to …,’ but supplies no comparison after yu (于, ‘to’). ‘Considerable cultivation’ preserves a general impression of strength while losing that incomplete comparative relation. The missing standard is not supplied: neither Wang Lin nor the dead old man, nor a particular cultivation stage, is established as its referent. The Chinese text is unchanged.
+
+本章实际新依赖完整current P/A和必要原用法已读：PLACES315 the Sanmo Tower，原BS producer51–55/69、use273及最后A（4FA65140…），两座同类非旧塔迁移；塔内散魔仍沿此前已读对象接口dispersed demon，不据混合塔名宣布所有散魔统一另名。MATERIALS41 Immortal Bliss Fruit，原choices50/usage64–68＋有效最后A保刺激/非飞升保证。ART123 Mountains-and-Rivers Picture原AY220/255与最终A，区别屏风投影及九图/九十九瓶界。TITLES273 current完整条件采用chief servant of the Five-Element Water Sanmo（不是旧Five-Phases），P46 Lord Devil-Servant先呼/P63 Minghai后自报，不提前揭瓶灵；PERSONS53原inherited142保Minghai整名无姓界。
+
+题/画/术实分域：ALLUSIONS current P/A53、原最终G17及U038保本题A Lone Plume over the Desert，不能反向覆盖别域头。ART177原AY264/最终A12准画名Lone Smoke over the Great Desert；TECH259原dispositions261及current完整P/A准术名Lone Smoke in the Great Desert。P63按U038明确的2027术/图接口承接后者，保来自仙帝山河图的关系及“有机会”，不把两owner同形静并，不先替王林取得，不补“直”或战争起源。以上current锁沿本批前节对应领域引用，未复署全包判断。
+
+P6九散魔是贝罗旧说；P8–14推断/疑问不升客观仙史，P15压伤不是治愈。P29/45二十丈限制和P62十丈塔高各保。四龙生角/残甲与P40魔攻是此场变化和王林判断，不改Call the Wind主术名；第五龙只矛的比况。P53三十一人合施不是固定人数规则。P48一口吞、P59–61冲击后碎影/施者崩溃与取首次序保原，不补存活或复生。
