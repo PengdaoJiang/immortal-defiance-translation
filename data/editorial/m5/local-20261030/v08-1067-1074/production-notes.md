@@ -77,3 +77,29 @@ SU1073P59 reads 并一定是圣皇, with no negative 不. The translation reads 
 本章九图腾、八次压缩、九世象征及第一变层次沿已完整消费TECH87/88与R5；第八图腾此处开，不写九变已全成。P24消散与P26压缩各依源不统一物理解释；P21仿若将要融化了一半保半/将要/仿若，不静校为一般。P34随机在此依显然时间接续表达then，不造成随机选择程序；P35在没有多说承不再说话，不补新事件。
 
 雨界仙晶沿本批已读ART287／AY345的Rain-Realm Immortal Crystal回称；名字不同于泛晶材，取得仍未来且清水消息仅perhaps。P9全杀与往往击杀、P16众知与P17–19不服者同时保；不能将团结传承气氛写成全员认可。P43恐怕三个月与P44第三衰必死分句强度各保。P47不瞑目保身体意象与未竟传承忧惧，P48含笑九泉作go smiling to his grave，取死亡归宿的普通修辞，不立九层冥界或证实死后状态。唯一已裁源面已闭，本章无余hold；1072仍独立待P49，不连坐本章。
+
+## SU1072 已完成
+
+完整59段及题名 News of Qing Shui。本人09:31逐段中文对回、09:32纯英连续顺读已完成；09:42完整消费新独立A后只核P47–51接缝及原P49逐字一致，未重做无变全文。59/59现有结构验证通过。
+
+本域 `local-issues-02/adjudication/lifetime-source-surface.md`（5890B，94563CBF926ED7D0677E6BDC1507507F19B6FD6131A76FFD7D6EF3AE3E95B601）接受原完整P49＋原完整必注共同使用；此为有代价时间取读，不是新校字或延寿、完成首变保证。连续引语P48开/P50闭不变。以下完整必注是读者译文随附说明，不能仅作内部理由或删去：
+
+SU1072P49 reads 在老夫有生之前, literally ‘before this old man has life,’ not ‘while I still live.’ The translation takes the phrase as referring to his remaining lifetime in light of P48's fear that he cannot last much longer and P56's account of his decline. This replaces the expressed ‘before’ relationship with a period of continued life; a literal before-life or before-birth reading is not retained in the English. The Chinese has not been corrected, and this choice does not establish a rebirth or return-to-life event.
+
+P4分身/本体各留；P16火肉身、木骨、元力血脉只本次运转形象，不推通用解剖规则。P25司徒自称封印早已解除保被动，不添解除施事；P40相隔百丈、毒仅压制而非治愈。司徒粗话保持个人声源，不转叙述者评价。P56第三衰/仅放心不下而强撑保声源及条件。
+
+本章当前准根沿本批实际已读ART287的Rain-Realm Immortal Crystal（钥匙才可开启/钥匙在联盟控制）与PLACES334 Fengluan Planet完整用法；TECH77 Waning Night不回旧误形，Vermilion Bird Fire Armor沿本人已读器物原AY184。玄冰为普通mystic ice，不另立器名或将其写成已治好清水。原P49局部hold已闭，本章为完整draft而非全章approved；1074仍未交不预签。
+
+## SU1074 已完成；本批八章齐稿
+
+完整61段及题名 The New Sacred Emperor (1)。本人09:46完成全段中文对回，09:47纯英连续顺读；去掉未明的塔山站姿，保中途离开王林而转看各人物、再回痛苦的叙事层次。61/61现有结构验证通过。本批1067–1074共499源段、8题均已实交完整draft，1070以r2为有效候选；不称全章或全批approved。
+
+P28新实际消费的是后出CULTURE current P/A82 NOM923，非旧BL64的renewal/rebirth主选。已读本域M3-cultural-transfer-20261022-evidence/P-self/nirvana-power/producer.md（44738B0A758A5F3F938A980704E5F15B78FAF38AB258103E9BAAD67BC0678889）与A/nirvana-power/adjudication.md（B346AABA983AF91C4F3150167EE8FDD868789672746B442D798F08B3A42914B7）完整处分，current A EDA46B39BBF684565392E57376C1EE9CBFAB107E56A5C342B3B4949DB72D206C/82继承。采用小写undergoing nirvana，只限雷吉/大头隐约感受、凤凰比况，不把它认证宗教成就、已死复活或新境阶。未新访外源，不冒读了该家族所有历史附件。
+
+SU1074P28 retains the Chinese 欲火 as ‘flames of desire,’ rather than silently replacing 欲 with 浴 and writing ‘bathed in fire.’ This remains inside Lei Ji and Big Head's dimly perceived phoenix comparison; it does not establish desire as the physical cause of Wang Lin's flames or identify a particular desire. The accepted nirvana construction does not correct the surrounding Chinese.
+
+SU1074P60 reads 器体内, retained as ‘from within the artifact.’ The artifact is not explicitly identified in this phrase. The nearby armor offers a possible connection, but the translation does not replace 器 with 其 to make the phrase unambiguously ‘inside his body,’ or declare that the armor is the only possible referent. This unresolved surface is retained, not repaired.
+
+灵儿当前PERSONS46及原current-decisions37实读，Ling'er不并程灵或前红蝶；炼魂宗ORG11原producer165与current P/A保Soul-Refining School称面但不借同名强并毗卢旧组织。P47 Chendaozi沿本人已完整消费1059–1066两姓名真A（FDDDBFC8300B9C846AB090FFB8D713E364C426D0D9A25BE59ABE835BAF76D08D）；不增同指裁断，继续保Chendaozi／Fenchenzi／Fufengzi关系未决。本章仅复现前者，不补老二老三的姓名或死亡事实。
+
+九图腾开至八世、九世整体方法、两次觉醒和首变分层依本批已读TECH87/88；P59按重述P25既已打开一图腾的时态衔接，未凭重复另算第九世已开。P34原火海而非花海照译sea of fire；P53不远听按绕道避嘈声的当场语意作unwilling to listen，不改中文为愿、不新增距离度量。许立国的王大爷/小许子/许爷爷依当地自贬求饶与自大辱骂普通称呼处理，不立全局新名；火毒苦与吸收剑意的益处并存，末句不得写已完成首变。无本章未闭局部hold。
