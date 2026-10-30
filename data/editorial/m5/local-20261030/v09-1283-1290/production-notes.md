@@ -1,0 +1,20 @@
+# V09 SU1283–1290 本职累计制作记录
+
+P：`/root/complete_su219_221_drafts`，同一Astra/xhigh ordinary。正式意向`data/editorial/m5/local-20261030/v09-1283-1290/production-notes.md`，root唯一正式出口。只签实际完成单元，draft非approved。
+
+## 准确输入及实际开始
+
+16:34核8正式稿均缺席、manifest本批432段/8题（51/57/46/63/53/52/56/54），V09。本人已完整读本批432段及1282P40–58中文接缝；不承他人英语/阅读声明。使用现行M5合同与本人已读未变AGENTS；生成history三原件同前：paragraphs-BFB1F7BD9B4C.jsonl，SHA BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD；source-units-8E0A7047DCB2.jsonl，SHA8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141；critical正文B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0。未改源，不恢复旧build、不取既有英译。
+
+## SU1284 首完整稿
+
+2026-10-30T16:50:47Z，57段逐源对回、连续纯英语顺读完成，局部校准后必要句再核，题Tearing Open the Seal!；源单元EEDE95B612D259083A559FC8DCF2B538F2D7C4969E4DB79E60162C1CBC7219E2。此章不依1283P36极性待裁，先交；不能以已读432段宣全部已制作。
+
+- 新实读PERSONS.cultural-20261022 P61/66完整必要selection/owner/既有条件及当前A61/66：Dao Venerable Lanmeng、Violetblood，不以旧草拟拼音Zixue/Blue-Dream路线替当前接受。原current-decisions.md L43（82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478）、inherited-decisions.md L76（C2DE3DDC8296CB157CA9E59E9B847524E38FC3D3D1A548D377E371E06578F966）已亲读。Lanmeng与孤女关系只是王林推测，救她只是他唯一希望；Violetblood为赐名、普通紫血另物。当前PERSONS P766E0B82A7CB18CB918AE7BF5DD019F28198F8634AD450B94BF4B78ABD46D21E/A6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9；未重读旧A无变全文。
+- ARTIFACTS.m5-eight-source P/A64/115必要完整原件本次实读：blood sword小写、Dao Fruit实体；原AY resumed-natural-producers/artifact-naming.md L55/89/93/116（5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6）、W three-natural-packages同名L499/668（E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7）实际用法消费。血剑与先前他物分开，Blood-Bane Sword晚名不提前，器魂只seemed慢醒；鞭影为蝎影不套Kunji Whip。Dao Fruit余力解封增益不是抽象悟道成就。当前P6F8B859A26F2A3ED8CE789524CB3F9ECE471187A8F3B55925F393FC22B42F7DD/A32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6与本人旧同版判断锁未变。
+- ABILITIES.cultural P/A20、原producer-inherited L255/413及counter-item-review L27实读：Call the Wind（可cast），八黑龙为本段数量不固定旧一龙。CULTURE P/A13及P-BL-use-decisions L29–46（F11CF34B3658F73D03253F4D1339F671B3DDDD6FFABFCBFDDAA66452B9CF0F65）用a hell of carnage保修罗地狱比况，不认证实体地狱。SPECIES.cultural P/A74及decisions-inherited L95/producer-inherited L50/67实读：king beast / king beasts，the king of the mosquito beasts；裂缝多个种属不据词头造宇宙统一品阶。
+- 末句帝妃以本地既准Immortal Consort身份组件加Primeval限定，未提前加Yiyue姓名；TITLES P/A258必要完整条件及原AY producer L120、item-adjudication L224再次窄核，1286自报与九妃/后八妃不同组。身体/血色/伤势与所效忠身份不合并她和主上。未把这一新完整句冒旧A逐句审过。
+- 本人已读同版准根沿v09-1267-1274及前批原记录：Li Qianmei、Tuosen、the Wind Realm、the Outer Realm、Nirvana Cleansing/Shattering、primal power、supernatural power等。P22道境为此十年悟道状态，非古代Dao Realm层级；P33神念为wisp of thought不机械神识化。净涅圆满→碎涅初期→中期有顺序，未提前授更高境；天劫未入裂缝只条件将来，不写此处已渡。
+- 全量/即时/方位逐段保：两鞭一前一后、第一碎/第二左握、右抱；一切兽吼被压与全部近圈死亡、每存活者凶性；七窍/环状血雾、八龙/九鞭/九尾、上万减五千。镜碎为比况不增真实镜器，剑饮血/器魂醒仍似乎。P35风势按剑行风声承欢呼，不校字；P41但眼按清楚转折时间成句，不增加眼术或改中文。无人新增读者强制注，本章无需借内部notes掩盖局部源义改判。
+
+1283已写51段并已完成逐源对回/纯英顺读，只有P36完整carrier与必注待独立链，不算本次交付；其余1285–90尚未写全，不预签。
