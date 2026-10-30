@@ -1,0 +1,30 @@
+# SU1052P4 — independent counter-review
+
+Actual C: `/root/review_ninth_clone_carrier`, assigned Astra/xhigh; actual P: `/root/draft_su270_277_scenes`. Scope: the complete SU-001052-P0004 English carrier and its complete mandatory note. Candidate only; intended formal target `data/editorial/m5/local-20261030/v08-1051-1058/local-issues/counter-review/ninth-clone-source-surface.md`. Root alone writes the domain original. This is independent C, not acceptance or hold release.
+
+## Exact actual reading
+
+- Complete P, including the complete carrier, note, alternatives and limits: `data/editorial/m5/local-20261030/v08-1051-1058/local-issues/producer/ninth-clone-source-surface.md`, 4972 bytes, verified SHA256 `0AACFCD6D5402D8914CD81E544A1DBB6ACD95BF67708815A92F65B8B7DA33A4F`.
+- Effective Chinese: `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`, verified SHA256 `BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`; complete SU1052 P1–P10 actually read. P4 critical SHA `C8162FBCF8B53E747104BB8C657773985647AE1829789D2748DD77E1259B3719`, no attached patch. I do not claim P's 395-paragraph reading.
+- Ordinary body-word interface: `data/nomenclature/batches/attempts/M3-wanglin-20261007-complete/original-evidence/01a1147c-705c-70d2-ae67-85a815da90fc/representation.md`, verified SHA `6DA88C11402F0F480CAC652778127BFEC9E955B1A2E79285F537E041278E7148`, lines 66–79 with immediate context. This supports clone/original-body/true-body distinctions, not a Wang Lin owner for another person's clone.
+- Person interfaces: exact Git revision `242df26b1efe6139c420bf3d34b7f1e602ccaccb`, `data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.next-locals-20261025.producer.json`, 9160934 bytes, verified SHA `D72F27F656EFB435A9371730016CECBD140B9347A391718214B20D3D5803F692`; `/item_records/3`, `/30`, `/78` (Liu Mei, Zhou Ru, Mu Bingmei): complete current item, selection, name-analysis, promotion/owner and N4 fields read. Corresponding complete `/item_adjudications/3`, `/30`, `/78` read in `data/nomenclature/batches/attempts/M3-N2N4-20261011-0080.next-locals-20261025/adjudication/dot-20261028/adjudication.json`, verified SHA `90C8F9E90978252ADD0820036D604B6EBCD63CC2308379A46CEB9D7F991BBEA4`. These unchanged acceptances retain Zhou Ru and the distinct Liu Mei/Mu Bingmei manifestation–original relation, not global alias substitution. This is bounded interface consumption, not full-package or inherited-history rereview.
+
+## Disposition and independent reasons
+
+**Support the unchanged complete English carrier; require only the note-tail correction below before distinct A.** No whole-chapter acceptance is claimed.
+
+1. P2 explicitly predicates destruction in the tribulation of this ninth clone; P4 returns to that clone and assigns the cause to “him.” That is positive local support for an end-of-clone reading, not proof that isolated 涅 means 毁, that 槃 is missing, or that transformation/nirvana/incompleteness can be excluded. “Came to its end” still selects cessation: its mild wording is not semantic neutrality. This selection is defensible only with the entire uncertainty/loss note. The subject remains the ninth clone, not Mu Bingmei herself.
+2. The selected English really loses the distinctive 涅 surface and any religious, transformative or rebirth force. “Was destroyed” strengthens the P2 echo without restoring that loss; “underwent nirvana” chooses an unexplained process; opaque *nie* preserves sound while potentially inventing a technical head. None is rejected merely because no old English carrier was found. No Chinese correction, resurrection, stage or mechanism follows from the present choice.
+3. The complete carrier retains the causal link, unavoidable confrontation, rescue of Zhou Ru and the elder's retrospective recognition. “Already” preserves prior disturbance; “unsettled your heart” suits the local emotional entanglement without creating a cultivation disorder. The little-girl wording, inward sigh, airborne position, raised head and gaze into the void remain. Ordinary “I” does not reproduce 老夫 lexically, but the old-man frame keeps its attribution; no owner, relationship or Wang Lin name is newly inserted.
+4. Both claims belong to the elder, not an omniscient narrator. 内心暗叹 remains an inward sigh. Since the English adds no “he said,” it need not newly decide that every quoted word is audible; the note should identify attribution rather than harden audibility into a separate fact.
+5. “Face it” does not force “face him” or a meeting with Wang Lin. It nevertheless supplies *it*, favoring the matter/predicament, where 面对 leaves the object unexpressed and can include direct personal confrontation. P's “no object is supplied” therefore overstates preservation. This mild narrowing is acceptable if acknowledged; it does not require a new English paragraph.
+
+## Minimum mandatory note correction
+
+Replace only the existing note's final sentence with:
+
+> Both statements remain attributed to the elder, not certified by the narrator. “Face it” supplies a broad situational object where 面对 leaves the object unexpressed; it does not identify Wang Lin as that object and is less open than the Chinese to a direct-person reading.
+
+Retain every other condition in the complete note: printed 因他而涅; P2-supported selection; no Chinese correction or certified missing character; nirvana/transformative/incomplete-expression competition; the lost religious, transformative or rebirth implication; no annihilation of the original person or new cultivation stage. The note is inseparable from this carrier, not optional installation history.
+
+P's bounded unsuccessful search remains bounded negative evidence, not whole-history absence. I used no existing English edition, external search, whole-book/history sweep, new naming decision, receipt, helper, formal write or hold release. Remaining action: P confirms this precise note-tail successor; distinct A disposes of the complete effective P/C chain. The original P's exact bytes remain intact.

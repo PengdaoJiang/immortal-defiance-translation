@@ -30,3 +30,32 @@ The chapter keeps its looks, roars, sudden timing, laughter and whispered mental
 ### Remaining work, not delivered
 
 1052–1058 source is read but English writing/self-check is not yet complete. Their actual later use and any source interpretation remain local responsibilities; none is counted as a delivered unit. The old 1046/1047 chain has separately closed and does not affect this batch.
+
+
+## 2. SU1053 — Clash
+
+All 47 paragraphs have been compared individually against their complete generated Chinese and then read in continuous English. Critical SHA F81E58D20445DCF64E1913CDFF3BAFC7E65182E0D565EA04B078B74BC330D70E; source-anchor SHA 16806A2C6620E4DF4CBEB2B3937D36A15D7DE8AB9C52E63B3A492339FA02DF46. Notes01 is the complete byte prefix. This unit does not depend on the separate 1052P4 predicate choice.
+
+### Newly consumed actual roots and restrictions
+
+SPECIES.cultural /81 NOM2542, complete current item/selection/owner/A at the SPECIES locks in §1, selects **fire-dragon spirit**. Original decisions-inherited.md:102 explicitly includes 火灵龙 as the same local reversed surface, not a second species. Its effective A specifically separates 1053P24's fire-dragon spirit from the person **Rahu** in that same paragraph. I read the original producer-inherited.md:221 complete use: the black-clad man's mark and later original spirit become a **flame dragon**, distinct from the lava's **fire dragon** and the Vermilion Bird. The corresponding PERSONS101 cultural Rahu decision and its actual 1053 direct-address route were personally consumed for 1050 and remain unchanged (exact paths/locks in that batch's §6); they are not reduced to legacy Luohou or a beast name.
+
+ABILITIES.cultural /110 NOM2547, complete current item/selection/owner/A newly read, accepts **seed of fire Origin**; /109 NOM2546 accepts **power of returning to antiquity**, consumed for the preceding work unit. P SHA 2B8F45C8A6AFCBCB0C89209A99EC96185AD746B36D2B661FF44D7B6345480955; A SHA 11E33E1183839C29697B297ED07A91F00F7464AA6BB316D93889CA052232BB75. Original producer-inherited.md:277/507–508 (SHA F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412) and counter-item-review.md:116–117 (SHA 73330B1089772B430F86BEB0947B820F7971C6B85E7BEE4F1DFB3D21855D850B) were actually read. Here the seed is still condensing, not complete merely because Beiluo names it. His all-fire control expectation and the incomplete-possession opportunity remain his thoughts and conditions. The seed is neither a torch nor an ordinary firebrand.
+
+TECHNIQUES.m5-eight-source /323 NOM2548 **Ancient Yao Star-Shattering**, complete current item/selection/owner/A and dispositions.tsv:325 actually read. P SHA E70E305BD0617ECD62BEA245B0B913242FF8751EC051C7F43030B25ECD1C40BB; A SHA ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959; original dispositions SHA 12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F. It destroys the user's own yao stars, not celestial stars, and remains distinct from the Ancient God technique. Current /321–322 and their complete original dispositions323–324 were also read: Devilish Heaven-Burning and Devilish Heaven-Burning and Sea-Boiling remain the demon-powered Qinglin-derived forms, not wholesale replacements for Qinglin's original art. Their ordinary descriptive reprise here does not newly name every burning sea.
+
+ORGANIZATIONS current /43 NOM724 **Yao clan** complete item/selection/owner/A read at P 52ECD26D18CC5DBA02764FC1B231CA454CB8F5E7BB9C75D1D11024B83E94EE16 / A F493DE97C01BD7896F498EB209C224E9F8D8505AB2FF4783E591301F25B6354E. It is the previously pursuing family organization, not generic yao beings or a new household.
+
+### Source, voice and continuous action
+
+Five visible stars, one outshining the other four, the speck of dust, passage through six levels into the seventh, and the original-spirit target remain separate. The falling star only seems to fall in P4; later narration gives its actual trajectory. Xukongzi's temporary surge and rapid dissipation do not certify successful survival. Tajia's possible dispersed demon remains conditional on success, not an automatic new rank.
+
+The dragon's familiarity with Wang Lin does not imply recognition of his identity. Its pride, choice to die rather than be devoured, final living roar and resulting infusion remain explicit; the later dragon shadow is not silently made a revived independent creature. Rahu's greed, grateful thought, lack of urgency, shock and caught retreat remain his, while Tajia's calm gift is not the narrator granting ownership. Fire dragon / flame dragon / Vermilion Bird are kept distinct throughout.
+
+P19 prints 魔还 amid the continuously described 魔海. English carries the same enclosing **devil sea**, not a new return/reincarnation technique and not a Chinese patch. P25's imperfect 冲出魔火内 is carried as shooting forward **through the devil fire** toward the weak dragon; it does not invent an entry/exit boundary absent from that mixed phrasing. P35's common root of these fires is expressed as their root, not a premature declaration that the later seed is already complete. The dying candle flame fed with oil remains a candle image rather than being silently converted to a lamp.
+
+One star shatters, then a second; Beiluo can act but still cannot escape the fire. The two distant forces collide only at the end, leaving the result to the next unit. Murmurs, roars, raised heads, gazes, shudders, sweat and resolve remain in the continuous English. I confirm and freeze this complete draft and notes02 for root's sole formal installation.
+
+### Accurate pending stop
+
+1052's 49 paragraphs now have complete writing, full Chinese comparison and final continuous English self-reading; only P4's proposed predicate plus inseparable note remains in independent C/A. The complete work file is not yet a delivered JSON. Its actual current TECH26 Ancient God Method, PLACES15 Vermilion Bird Planet and the source's lower-versus-complete integration distinction were separately checked; no adjacent name was inferred from a legacy illustrative spelling. C has flagged only a possible note wording issue so far; the original frozen P remains untouched pending the actual complete decision. Other units continue.

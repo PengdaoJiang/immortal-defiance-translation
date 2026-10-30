@@ -15,3 +15,37 @@ TITLES current P/A62 NOM862与原AY producer L51/63（A41EF6D7F488A4DDC883A6AE8C
 保仙君惊骇→狂笑→去向不明，不补识破缘由或死讯；P42真实战场是本场叙述，未认证真实时空穿越机制。盾完全碎裂、戟尚在、王林无再战能力与对手仍不敢上前并存。P51平静发言不改成咆哮；P55此前已到只公开此处测试动机，不添旁听全部对话。P58排斥为好似的比况。P60 primordial sacred artifact承前批ART81/AY194的单件用法，石化血显相不新造另一器。
 
 1067P6/1073P59另在本域local-issues-01待真实C/A，仅阻其实际载体；本章不依两处取读，无未闭局部hold。后续章尚未签交。
+
+## SU1067 已完成
+
+完整61段和题名 Dream Back to Antiquity。09:05逐段中文对回及纯英连续顺读已完成；09:13–09:14实际完整消费本域 `local-issues-01/adjudication/two-source-carriers.md`（5952B，841F752E408787456CD865A3AFC40FC774D5F2027AFB4C6415B120F3A3E87057），按完整原P6＋必注＋limits接回，核P4–8必要邻接；未重读未变全章。P8摆阵作“Form up!”而不重复拗口formation；准确61/61结构验证通过。
+
+P6补宾取读依本次真实P/C/A有条件接受，不冒原中文有宾语或已校文；原完整英语逐字同P。完整必注如下：
+
+SU1067P6 ends with 没有任何人会放弃, literally ‘not one would give up,’ without an expressed object. This translation supplies ‘what they now had’ from the contrast between their former deference to Qinglin and their present power. The addition resolves the sentence in favor of retaining that power; it narrows the Chinese's open object and does not reproduce a possible reading in which they refuse to abandon a return to the former situation. The Chinese has not been emended.
+
+该A也处理1073P59，但此处不预签1073全章；其首变充分性/必要性限制到当地完整应用。
+
+本章实际核TECHNIQUES current P/A86及原dispositions88，Dream Back to Antiquity为古神当年留术，盾毁与无法再借并存，不补自主穿越机制；FORMATIONS current P/A71与原renderings73/formation-decisions35、100及完整旧A（01CE8576A62D41E95F68BF9F03F5569953EA4D51F8DEA6555709AE644BAC0309）允许Dao-Refining Formation／Refine the Dao!，九光剑百里是本阵用法，不泛称修道行为。TITLES current P/A321与原AY159 qi adept保练/炼同面、非Qi Condensation阶。当前完整末A继承及适用条件已读，旧行不越末裁。
+
+P21“王平刀倒罢”按明确提及王平的句法接续，未把多出的刀造为刀具事件；后句刀割心比况仍保，不改源。近百／上百在不同段分别保数量强度；P54说话者未明不补姓名，P56昆虚老者的疑问保声源。青霖昔日威势、诸仙既得利益及古魔必须抹杀为本场叙事，不补供奉制度。
+
+## SU1069 已完成
+
+完整60段和题名 The Four Sacred Artifacts。09:08完成全段中英对回；09:13–09:15连续英语顺读并核必要修改，P3补同时、P38消除紧跟天运子后的错误he回指、P49保四器同处光中而不提前写成P53合体。60/60结构验证通过。
+
+本章实际读ART current P/A81、285、286及原AY194–196（5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6）；Four Sacred Artifacts／Four Primordial Sacred Artifacts，成员Sacred Artifact of the Vermilion Bird／of the Dark Warrior及真器/替品、should的限度继承。原AY194把1069末段话概括为青龙所说，与实际P59–60明确昆虚老者不符；正文按实际源保昆虚老者声源，未动旧原件，也未借该摘要把应是认证为事实。本职已向root报告此窄接口。
+
+OTHER current P/A120–122及W literary54–56完整条件实际消费：Tianyun's Seven-Coloured Tiger/Dragon/Dark Warrior Spirit，三个造出之灵不等四圣兽，不从颜色补第四灵。TECHNIQUES current P/A294/295、412–420与原dispositions296/297、414–422、FORM527／528及R5末A已读；Art of the Three Burials／Sun Burial保名列日月星而实际星→月→日，日为第一最强。Three Seal Formulas of Heaven, Earth, and Spirit与此场先灵后地不强统一；Bing/Jia/Geng/Ren Spirit，Ding/Yi/Xin/Gui Earth依准名，不按五行说明把Earth改成Fire等。天干配木金火水为原讲说，不补第五方神兽。
+
+P38原“朱雀圣宗摇头”按P39身边王林/P40朱雀圣皇明确的人身发言语境落实为The Sacred Emperor，既不让宗门实体摇头，也不错误承前天运子；不改中文。P60昔日玄武圣皇以既准Sacred Emperor职系＋本场Dark Warrior属相普通组合，非新接受全局别称，不把组织Black Tortoise和圣器Dark Warrior机械全换。P35数千丈→P36/P47千丈→P48万丈，各保源数量，未规范成一尺寸。P48青霖法术被占身施用与P30古魔自身记忆识器分层；P58慕冰眉目光与不再关注动作保留。无未闭局部hold；draft非全章approved。
+
+## SU1070 已完成
+
+完整76段与题名 An Ill-Fated Bond，末句与题名同悲叹语气。09:20完成逐段中文对回，再完成纯英语连续顺读；补P35右手、明确P26族与个人层次，避免P65把恩情误写为欠还一粒实物。76/76结构验证通过。
+
+本章实读TECHNIQUES current P/A225及原dispositions227/508：By Heaven's Mandate, Receive Its Fortune! 与FORM163整呼，不补世俗诏书身份；P6只赤色、后原文明列七色才完整列出。FORMATIONS current P/A72和原renderings74为Divination Figure of Heaven's Course，采用完整最后英语选择而非旧working decisions里的Heaven's-Fortune形式；三木甲保plates，卦象仍as though，不补三爻/六爻。Borrow Fortune, Attain the Dao!／Fire Heaven沿本批已读TECH421/422与原dispositions423/424完整条件。P15关于天运的解释严格留在昆虚老者话语；P17气息只是几乎相同。
+
+P17葬仙深渊按本处深渊描述作小写immortal-burial abyss，继承本人已读PLACES219及原AY use64/72–77的毁后坑址/往事边，不把Pool改为新全局Abyss主头或重建已毁池，也不声称旧A已审1070整句。P18单开朱雀器第三重，不让另三器自动同阶；P28未完“太古天道……”保断语，不替古魔补足物类解释。P33源玄武之戟仍halberd，与1069斧的表面差异保留，未擅校为axe。
+
+P43昆虚老者衡量/害怕血祭是其当场思虑，不认证已用血祭。P50–62逐项请求/承诺未写成完成治愈、复身或青霖复活；周佚需要的是青霖复活这一条件，不改成当场复活周佚。P65两重救命债与拒绝母亲见子并存，未写已偿还；P69–73情绪节奏从恳求到失控、昏厥，保伤势与心血。P72所有人按源未擅收窄名单，随后昆虚二人另离的叙述继续保留。孽缘为本场痛苦纠葛的普通叹语，未认证前生业报机制。无未闭局部hold。
