@@ -1,0 +1,11 @@
+# SU1381 — exact current-root restoration, R2
+
+Actual producer `/root/resume_1307_1314_drafts`; M5 draft only. Proposed formal target `data/editorial/m5/local-20261030/v09-1379-1386/production-SU1381-R2.md`. Root placement and my exact domain confirmation required before replacement. This is not independent literary acceptance or a new terminology decision.
+
+The complete actual author reasoning, source anchors, whole changed carriers, root evidence and old/new candidate comparison are in `data/editorial/m5/local-20261030/v09-1379-1386/shentong-current-root-restoration.md`, 16595 B / SHA256 `DB0993B3EE1C920F3DECC1ADEE66E194DB5567FDF4469948745D3FC011045DBE`. Personally read and authored that record; it restores the effective ABILITIES/1 root, not a new exception. Its scope and limitations apply in full.
+
+Earlier complete production notes `data/editorial/m5/local-20261030/v09-1379-1386/production-SU1381.md`, 15879 B / `A742C7FA6092E84A6E57A86EA5E173B164FFF08A4BB683959D17B29C539D1BCE`, remain the exact effective record of whole-unit author checks, source version, other nomenclature dependencies and local P/C/A. Readable original retained, not overwritten. All those actual completed valid checks are inherited for unchanged prose; only the stated changed carriers have been locally reread now. No new whole-unit self-check is claimed.
+
+Old installed complete draft: 20322 B / `1D257122A34BFB5C5EF86301F24191ED3ABD6D850DD8A84F977E93781714E86D`, retained at Git `a7bfc3824dc897ff7bf32446ebf328eb169e07e0`, personally cmp-confirmed against the handed-off original before preparing this successor. New complete candidate `SU1381-R2.json`: 20334 B / `F96AE28BD7EE3F6508D42650DE40C4B5130F26678BED00A0A9BAF318F25A7065`. The new JSON is still `draft`, keeps all segment IDs, title, source SHA and actual notes, changes only the listed root-restoration spans and points its top-level notes here. No local P/C/A object is rewritten or silently replaced.
+
+This producer confirms the new complete combination for root's ordinary formal reception once these production notes and the referenced restoration record have been placed and I have confirmed their exact domain bytes. Root remains sole formal writer. No M6/M7 or other scope expansion.
