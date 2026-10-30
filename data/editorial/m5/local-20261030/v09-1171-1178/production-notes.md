@@ -48,3 +48,54 @@ P46–48才由搜得记忆揭示苍松子随意取洞府、真实司马墨洞府
 本人制作1174、实读ALLUSIONS原G08时发现1172原题已有准确NOM995许可；先交As It Should Be是本职未消费该确切题名根的偏离，前述把题名只承末句的说明不再支配当前选择，不涂改历史。现本人已实读current ALLUSIONS cultural P/A63（P原SHA662F3E6CF0034D1A17905DB6E67FA5A760A1A88F81641135EEC2B1C761889C73，A59AC8E5AE2FFF2E30310F0ED967430CB607CC1C1CB77F33A7EE93C7CF0EED840）完整item/selection/owner及原M3-allusions-20261011-delegated-final/item-adjudication.md L70、group-adjudication.md G08：**Such Should Be the Way**，保应的should而非is，修真求生原则而非新功法／唯一教义。
 
 SU-001172-r2.json仅chapter_title_en由As It Should Be改为Such Should Be the Way；63段en、所有源锚／metadata／notes指针一字未变。旧冻JSON（20253B／5FA90BB305C8A1DBBA05AD6130A16125DCBE0E2FFB0AAF47DC4A57C21D7F7834）保留在原候选文件，不覆盖；root负责正式版本保存和替换。此为本职回接已接受准根，不新裁／不重做63段自核／不新增章数。本累计说明严格接8013B旧前缀。
+
+
+## SU1175 — 完整57段／题名（2026-10-30T13:10:33Z冻结）
+
+本人完成全部57段逐源对回与连续纯英语顺读；P12神通准根、P14沉声、P36破禁锥动作主语和P28对白时序已局部复核。题名 **Cangsongzi’s Many Treasures** 是本处多宝描述，不立多宝尊号。1174三段铭志吟诵的真实局部链仍待C/A，未计1174交付；本章独立就绪，不借待裁句形。
+
+本次实际完整消费ALLUSIONS cultural P/A21、22及22的item.notes／english_precedents／linked_sources，原M3-allusions-20261011-delegated-final的G08、U017、item-adjudication L28–29及主A L66：1175P4保 **Those who hear the Way: born at dawn, dead by dusk—and that is enough!**，不把朝生校朝闻、不添without regret；足矣仅本段所见，闻知／死亡风险并存，不许诺一天寿命，也不冒Legge原话、直接阅读或唯一经典来源。ENPR000537为analytical-equivalent，旧15.40只是历史。当前ALLUSIONS P原SHA662F3E6CF0034D1A17905DB6E67FA5A760A1A88F81641135EEC2B1C761889C73、A59AC8E5AE2FFF2E30310F0ED967430CB607CC1C1CB77F33A7EE93C7CF0EED840。P3问鼎丹按已准Tripod-Questioning境根＋普通pill构式，未取独立全头正面，故不冒已有整药名A，也不补保晋阶／配方机制。
+
+**Restriction-Breaking Awl** 已实读ARTIFACTS m5-eight-source P/A259 NOM2916完整记录及原AY artifact-naming.md L428（5340299…F53F6）：四件锥仍要辅物，一成风险不消除、不变一件四刃。PERSONS59 the Willbound／TECH93 Restriction of the Passing Years和90 Spirit-Subjugating Seal均本批已实际读完整当前P/A及原用途。旧有效OTHER825 **Secondary Emptiness-Nirvana**文化后继沿本人已读保，不回Secondary Void旧形；前两件只有气息，P51才明第三玉佩真等级，P23/28是赵的识认声源，P52/53惊叹不替旁白抹此差别。四成／五层／七成／七层依同段机会尺度作百分比，保原中文字，不把层当新境阶。
+
+保赵四十貌→二十貌、四锥分角、第一锥毁、两物爆毁→真玉佩、十丈口子仍自愈，以及王林末段先在外布禁再入。原P12/13连续引语按英语跨段引号处理，不省请求／取得兽魂条件；Cangsongzi声称看经的目标未提前代入1176真实取瓶揭示。无本章新增mandatory reader-note裁定对象。本版严格追加v04的9180B原前缀，只签1175完整draft，不预签后章／approved。
+
+
+## SU1176 — 完整53段／题名（2026-10-30T13:14:17Z冻结）
+
+全部53段本人逐源对回、连续纯英语顺读完成。**The Bottle Beneath the Bones**不补骨主身份／瓶功效。兽魂确有、经确在与苍松子欺骗动机分层，到P29–30才揭真实取瓶目的；P45是若门合拢后的困境，不写赵已经读经或死亡。近千封印元神相串、十息被吸／四金剑钉阵与其后化金液／金雨保动作次序；元神全用original spirit，神念发言／兽魂波动按thought实际功能，未机械并神识。P24上本身、P42四把金光小金依本段上半具骸骨／前后四剑连续指向作普通清楚句法应用，不改中文、不添加第五物。四旬赵与另老妪各自出现，不提前替1177数出未显四身。
+
+实际已读TECHNIQUES m5-eight-source P/A372 NOM2850完整记录、原forms.tsv L119 FORM462及最终dispositions.tsv L564：**Art of Taking Yang, Gathering Yin, and Returning to the Ancestor**，短the ancestral-returning art，仅此长称义界；后期Four-Ancestor Cultivation Method不可吞掉本章实际长称。原forms物理域M3-techniques-20261011-delegated-final/original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/forms.tsv，SHA B0F775DD410BB5F75B0DF78ADC54F9B9C5B2FC46D7203F3908D0A44DADC97DFF；原C对应form-review L119及最终A的完整采用界已读。本场逐代孕女／母女同体与双修保源，不补伴侣性别、性交细节或现实生物机制。
+
+0079 cultural P/A84 NOM2917完整当前记录与原remaining A中第四祖身状态边已实际读；本章**Third-Ancestor State**按同一已准状态构式的源三祖应用，不擅改四、不称本段另获全句A，不并仙遗祖职。当前0079 P A8FB247C0A65C171992640A70AF2271A1B2372702AF3D19B1AFFDF54E43A088B，A485A43C101921E58CCE3E09941E9F477160824601B32E34DE677650C840C7203；原A66A59021EB6C4E111836AAA862177DC67C7C3CA134B1F9F61E593E7A1E698CBC的旧Nie其他头不借此恢复，现准根仍沿各自最后A。铭志者one of the Willbound及bound resolve承本批实际PERSONS59，不添自愿守誓者身份。无本章新实质hold或mandatory reader-note；累计只加已完成事实，严格保持v05前缀。
+
+
+## SU1177 — 完整56段／题名（2026-10-30T13:19:55Z冻结）
+
+本人完成56段完整逐源对回与连续纯英语顺读，P4指向句法／P11抓取未遂表达已局部复核。题名 **Heaven’s Fortune Reappears**沿眼前已准天运一指的天运意象及末段认出，不声称天运子本人已肉身现身；P53关联仍是王林识认／推断。TECHNIQUES当前P/A85 NOM916主选 **Finger of Heaven’s Fortune**（不是早选Heaven’s Fortune Finger或音写Tianyun Finger），本次实读完整原选择／当前A及最终dispositions L87，保名字回声、借魂与本主施术差异，不擅把七彩巨指另立器物。
+
+本章还实际消费TECH P/A383、384与原最终dispositions L385–386：**Life, Life, Death!**／**Life, Death, Life!**，前者神念喝令、后者沙哑发声及各三禁组合保，重复life与字序不合并。PERSONS current P/A158及current-decisions L104的 **Summon the Counterwalkers!**已完整读：两次珠子分别出闪电／巨指，不添一个真实人物被召至此，不回旧Regressors历史形。青山／青衫当地连续人物按明示复指，不新造山中老妇；第四祖状态与本章三身／三元神并存，严格承上一节原2850／2917限制，不补看不见第四个身体来填计数。
+
+P5明确血光小人像元婴而绝非元婴；后续短呼用infant-like figure保持外形而不推翻该否定，也不改成某人的original spirit。真正三元神分合用original spirit；左手接瓶→毒蚀断臂→瓶飞出→王林夺走、两丈到一丈缝、两速符、裂口外既布禁的回扣均保。禁制神通显supernatural power，神识仍spiritual consciousness；P18法宝信心不是作者普遍战力定论。无本章新增mandatory reader-note或实质hold；只签完整draft，保v06累计前缀。
+
+
+## SU1174 — 完整52段／题名（2026-10-30T13:34:44Z冻结）
+
+本人此前完成52段逐源对回及连续纯英语顺读；本次实际完整消费本域 local-issues-01/adjudication/scripture-carriers-A.md（8216B，4157A991C027B1EEEB9154C2FA20A9FB81C6ADEB25275A2F03D806C1617A01BB）后，只接有效P40–42与必要P39–44邻接，不冒重读无变全文。准确组合为原P40＋P2 P41＋原P42正文；P2完整共注真实进入P42 segment.notes，覆盖紧邻三段，不仅存本内部说明。原P/C/C2锁保留；真A仅此联合对象接受，不把整章draft升approved。
+
+P41明确追述众生有此念，三个不定式是目标不是已经完成；补ages/held及念统摄范围有真实收窄，抽象无量前、天之念属格和祈使整读不被消除。P42亡／朝的败亡、灭绝、属格和dark dawn竞争保在完整注，诗性doomed fate/nether court不认证天亡或冥府实体。没有提前指示后文真我释义。三段铭志、三次已准尾声、省略与多个来源不明声音分别保留；苍松子所述血化经是传闻，老妪发问仍疑问，不代旁白认证来历。
+
+题名Scripture of the Way与In devotion, walk the path of truth承本批已读ALLUSIONS64/62最终G15/U045/U047；Willbound及the way of bound resolve承PERSONS59。四大禁制、Art of Emptiness与文化Void tier各沿本批已读TECH/CULTURE准确范围，不以英文同词替代不同根；Li Yuan关于合四禁及从无人做到仍是其记忆／陈述，不将王林期待写成已达。Heaven/Earth/Dark/Yellow仅本段四等级普通构件，不并别处八帅职称。P18鸠占鹊巢留dove/magpie意象及禁制借用，不先写陷阱已经触发。Divine School、Spirit-Subjugating Seal、Four Great Restriction Arts及各禁名称均沿本批实读根。
+
+本次仅签1174完整draft；1178全55段自核已完成而P43距离／强度联合对象仍待独立裁定，未计交。累计严格保持v07原15670B前缀。
+
+
+## SU1178 — 完整55段／题名（2026-10-30T13:43:22Z冻结）
+
+本人完成55段全源对回与连续纯英语顺读；本次完整实际消费 local-issues-01/adjudication/1178-roars-A.md（5892B，BD5C8307F20C84093FC7FC46EA988A6697685879AC14D180C216752022D665C0），仅窄接P43准确P2全文／整注及P40–45必要邻接，不重读其余54段。必注真实逐字附于P43 segment.notes。恢复这一刻、禁制内老妇声源／处所，并拆开光与轰声；强度仍是有损取读，距离增大／听来更远两竞争保，未校剧烈、未认证逃走或新声学机制。原P/C及C2锁保持；只该联合对象获局部接受，不冒整章approved。
+
+标题The Trident沿本次实读ARTIFACTS原W three-natural-packages/artifact-naming.md L531对1178题的明确许可；当前ART P/A146 NOM1748及W493/537同时保完整Tianyun Trident与当地bare trident。本章只有短称，不倒添后章涂司制造／缺器灵／启动条件。三龙是戟尖显象、三个印记及取回力量的次序保；P53正欲吞剑而非已经吃掉，水晶剑不与1175黑晶石混物。五清晰星与第六模糊星、三百余丈身体与四百余丈戟不强调和为六星已成。
+
+P5王林有把握应对两人，与P47不能同时战两人的当地判断并存，不替作者定普遍战力。P36苍松子戒心来自赵，未提前识破王林禁制；P44引军入瓮保jar／诱敌比喻，不据此造真实容器或校军为君。P46上万金光显数量感，后刀光／蟒形与临近取瓶各有先后。瓶不可收入储物的条件保，不为后续右拳／戟动作补未写的持瓶手。PLACES原AY producer L122明确1178P48 Penglai Planet的当地星／大陆竞争接口，沿该已读正面，不全局把大陆改星。其余名物承本批前节已读有效根。
+
+至此本职1171–1178八完整draft、452段及8题均实际冻交；1172标题准根r2为现行后继，旧冻稿保留。累计严格保v08的17644B前缀。本句仅记录作者实际交稿，不代root安装、全卷M5登记或M6审查。
