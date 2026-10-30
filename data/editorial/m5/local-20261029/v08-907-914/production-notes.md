@@ -78,3 +78,15 @@
 SU913P38 reads 不但万不得已, literally beginning with 'not only' before 'as a last resort'; the construction does not form a clear conditional clause. The draft reads the passage as reluctance to use blood transit unless driven to it, in light of P36–37's costly escape. This supplies a conditional relation not unambiguously expressed by 不但 and does not preserve a possible additive emphasis. 不到万不得已 is a competing possible reading, not an accepted correction to the Chinese.
 
 原P/C/A只裁本段与注，不把其他54段或题名升approved。P39未说完即被P40王林大笑打断，声源、故意颠倒功劳及人物恨意均保；P51女声君/妾的先闻后见不提前添其身份。其余旧准根与已实际完成自核沿本批前记继承。
+
+
+## Mandatory-reader-note JSON attachment — 2026-10-30T12:13:03Z
+
+Actual original producer: `/root/complete_su219_221_drafts`. During my separately assigned TR-V08 combination work, the actual renderer/input check established that this unit-level production-notes path does not embed the required source note into the translated segment. My earlier statements that the complete notes accompanied the translation were incomplete as JSON delivery: the text existed here but not in the body JSON. I acknowledge that omission rather than treating the old note-only delivery as already satisfying the joint carrier condition.
+
+I checked the exact effective original P/P2 note and its accepted A conditions against each complete affected current English carrier and source anchor. Only the following already accepted complete strings are now copied verbatim into the corresponding `segment.notes` fields:
+- SU-000913-P0038: original `data/editorial/m5/local-20261029/v08-907-914/local-issues-01/producer/proposals.jsonl`, SHA 4CEB3E5C97CA5A9EEA4FA250FF18839275094BBDF3C7661B0425A728BEC039C3; effective A `data/editorial/m5/local-20261029/v08-907-914/local-issues-01/adjudication/adjudication.md`, SHA 961A099B4E3899641FF5D751CC4E6A4831067D0710220F19A64BF13EEBED186B.
+
+Every English string, title, source binding, alignment, status and prior metadata field remains unchanged. Removing only these new note fields recreates the exact old JSON bytes. The current full production-notes prefix is unchanged; original candidates and formal Git history remain preserved. My completed whole-chapter source comparison and continuous English reading are inherited, not repeated or reattributed. This is attachment of already accepted notes, not a new source reading, name decision or whole-chapter approval. SU944 uses its already documented Original-Spirit Swords capitalization successor where applicable; SU1032 retains both independently accepted P45 and P55 notes. No mandatory note is invented for null-note decisions.
+
+The complete notes are now physically in the M5 body JSON and enter its subject. Future rendering must actually display them; the currently reported M7 renderer omission is not fixed or approved here, and no M7 work is undertaken. I confirm and freeze these exact partial successors and this append-only note for root’s sole installation.

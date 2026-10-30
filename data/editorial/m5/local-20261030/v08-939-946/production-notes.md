@@ -81,3 +81,15 @@ Ghost Eye Market / Ghost-Eye Market 已查明不是未修机械冲突。原AY pr
 
 P1/P31源烛火保candle flame，P4灯油保lamp oil，与前章油灯称面张力不静校；中间清楚短指用flame。山动/心动为王林观照而不是旁白确认山体位移或另认宗教身份。P24他人所见正常微动与P25本人所见骤变、停住分开。P29第三目没有射红光、只仿佛吸收某物，不先填吸收对象。P33消散的暂拟说法由P34叙述修正为放大，保观察推进，不补粒子/化学机制；P35交错碰撞的元力不译成原子。P30尚无痛与P39眉心突痛的时序保留。P11三更不换算精确现代钟点，末P43只柔和声音呼Seventh，未提前给来人身份或性别。
 
+
+
+## Mandatory-reader-note JSON attachment — 2026-10-30T12:13:03Z
+
+Actual original producer: `/root/complete_su219_221_drafts`. During my separately assigned TR-V08 combination work, the actual renderer/input check established that this unit-level production-notes path does not embed the required source note into the translated segment. My earlier statements that the complete notes accompanied the translation were incomplete as JSON delivery: the text existed here but not in the body JSON. I acknowledge that omission rather than treating the old note-only delivery as already satisfying the joint carrier condition.
+
+I checked the exact effective original P/P2 note and its accepted A conditions against each complete affected current English carrier and source anchor. Only the following already accepted complete strings are now copied verbatim into the corresponding `segment.notes` fields:
+- SU-000944-P0033: original `data/editorial/m5/local-20261030/v08-939-946/local-issues-01/producer/proposals-p2.jsonl`, SHA B97ADC0D65781602C7787ABC5CE668736F9274FCCAD613FD01476B3240B623B1; effective A `data/editorial/m5/local-20261030/v08-939-946/local-issues-01/adjudication/adjudication.md`, SHA AC0D57C35298ED6EE24FF332022FF1DB067EE337B9E9884B13F8C1E695E70A6C.
+
+Every English string, title, source binding, alignment, status and prior metadata field remains unchanged. Removing only these new note fields recreates the exact old JSON bytes. The current full production-notes prefix is unchanged; original candidates and formal Git history remain preserved. My completed whole-chapter source comparison and continuous English reading are inherited, not repeated or reattributed. This is attachment of already accepted notes, not a new source reading, name decision or whole-chapter approval. SU944 uses its already documented Original-Spirit Swords capitalization successor where applicable; SU1032 retains both independently accepted P45 and P55 notes. No mandatory note is invented for null-note decisions.
+
+The complete notes are now physically in the M5 body JSON and enter its subject. Future rendering must actually display them; the currently reported M7 renderer omission is not fixed or approved here, and no M7 work is undertaken. I confirm and freeze these exact partial successors and this append-only note for root’s sole installation.

@@ -100,3 +100,16 @@ The Chinese says that each has cultivation ‘not inferior to …,’ but suppli
 题/画/术实分域：ALLUSIONS current P/A53、原最终G17及U038保本题A Lone Plume over the Desert，不能反向覆盖别域头。ART177原AY264/最终A12准画名Lone Smoke over the Great Desert；TECH259原dispositions261及current完整P/A准术名Lone Smoke in the Great Desert。P63按U038明确的2027术/图接口承接后者，保来自仙帝山河图的关系及“有机会”，不把两owner同形静并，不先替王林取得，不补“直”或战争起源。以上current锁沿本批前节对应领域引用，未复署全包判断。
 
 P6九散魔是贝罗旧说；P8–14推断/疑问不升客观仙史，P15压伤不是治愈。P29/45二十丈限制和P62十丈塔高各保。四龙生角/残甲与P40魔攻是此场变化和王林判断，不改Call the Wind主术名；第五龙只矛的比况。P53三十一人合施不是固定人数规则。P48一口吞、P59–61冲击后碎影/施者崩溃与取首次序保原，不补存活或复生。
+
+
+## Mandatory-reader-note JSON attachment — 2026-10-30T12:13:03Z
+
+Actual original producer: `/root/complete_su219_221_drafts`. During my separately assigned TR-V08 combination work, the actual renderer/input check established that this unit-level production-notes path does not embed the required source note into the translated segment. My earlier statements that the complete notes accompanied the translation were incomplete as JSON delivery: the text existed here but not in the body JSON. I acknowledge that omission rather than treating the old note-only delivery as already satisfying the joint carrier condition.
+
+I checked the exact effective original P/P2 note and its accepted A conditions against each complete affected current English carrier and source anchor. Only the following already accepted complete strings are now copied verbatim into the corresponding `segment.notes` fields:
+- SU-001001-P0004: original `data/editorial/m5/local-20261030/v08-995-1002/local-issues-01/producer/proposals.jsonl`, SHA 233AA79285EA2FD6F698992F55811131DDDD7A6FE5FA143EC4272CA8A8789CCE; effective A `data/editorial/m5/local-20261030/v08-995-1002/local-issues-01/adjudication/adjudication.md`, SHA B5A7B5ACD76038E1EF58323710123D2A8562C5DBE23D0E6C2F96DD9F0BFEDA50.
+- SU-001002-P0050: original `data/editorial/m5/local-20261030/v08-995-1002/local-issues-01/producer/proposals.jsonl`, SHA 233AA79285EA2FD6F698992F55811131DDDD7A6FE5FA143EC4272CA8A8789CCE; effective A `data/editorial/m5/local-20261030/v08-995-1002/local-issues-01/adjudication/adjudication.md`, SHA B5A7B5ACD76038E1EF58323710123D2A8562C5DBE23D0E6C2F96DD9F0BFEDA50.
+
+Every English string, title, source binding, alignment, status and prior metadata field remains unchanged. Removing only these new note fields recreates the exact old JSON bytes. The current full production-notes prefix is unchanged; original candidates and formal Git history remain preserved. My completed whole-chapter source comparison and continuous English reading are inherited, not repeated or reattributed. This is attachment of already accepted notes, not a new source reading, name decision or whole-chapter approval. SU944 uses its already documented Original-Spirit Swords capitalization successor where applicable; SU1032 retains both independently accepted P45 and P55 notes. No mandatory note is invented for null-note decisions.
+
+The complete notes are now physically in the M5 body JSON and enter its subject. Future rendering must actually display them; the currently reported M7 renderer omission is not fixed or approved here, and no M7 work is undertaken. I confirm and freeze these exact partial successors and this append-only note for root’s sole installation.

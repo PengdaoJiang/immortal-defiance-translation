@@ -173,3 +173,27 @@ P1/P42/P46 **Mao shichen / Chen shichen** preserve the source's adjoining named 
 P25's dangling source time clause is completed syntactically across the same two paragraphs throughP26'sIn that instant, with no lost stage or reversed action. P29反坑 is understood through the immediately explicit对天运子的反抗 as resistance; the Chinese坑 remains unchanged, and no new pit artifact/technique or certified corrected witness is proposed. P30逆 is ordinary defiance in the narrator's comparison, not an independently certified cultivation status for Bai Wei. P36–37lifelessness and the **eternal** ice statue remain;P41also retains the source's broad restoration of everything the yin qi froze. That tension is not resolved by inventing resurrection, making the statue melt explicitly or declaring it a special exception.
 
 P8Heaven's anger, P15the pearl string, P35sunlight, P43the trident, P44realm of immortals, P45an immortal encounter, P47time in the eyes, P56the black hole andP57mountains/ravines retain their stated simile/illusion force. Ordinary岁月 is not the named Passing Years domain. Wind/clouds in space follow the fantasy source rather than being silently replaced with modern astrophysics. Almost all the power, almost instantaneous emergence, tens of thousands versus countless tens of thousands of li, and the finger's hundred-zhang thickness/thousand-zhang length remain distinct; no metric conversion or absolute all-power claim. P19 retains some difficulty, not near incapacity. The invisible rain-cover, entrance restriction and expanding breach keep their local sequence without being made into new artifacts. Bai Wei's hate, grief, resistance and release coexist; his final declaration does not establish that Tianyunzi has already miscalculated. Tianyunzi's speech is his own ambition, not the producer's doctrine of universal fate.
+
+## 2026-10-30T12:12:11Z — actual mandatory-note preservation successor
+
+Producer `/root/draft_su228_230_scenes`. Only the specified previously accepted complete-carrier/complete-note combinations were checked against their original P/P2 and final A. No source wording, English carrier, prior field or literary judgment is changed. This is not a new whole-chapter reading or M6 review.
+
+### SU947P21
+
+Exact complete note copied into this segment's `notes` from `data/editorial/m5/local-20261030/v08-947-954/local-issues/producer/947-xiuxing-surface.md` (5520 B / B6010E9560AAD00CFCCDF5AA09D1A1150E3F2606042C926237A43626887B76FD); Markdown blockquote syntax, where present, is not part of the note text. The effective A `data/editorial/m5/local-20261030/v08-947-954/local-issues/adjudication/947-xiuxing-adjudication.md` (5374 B / 59ACE4260AF90CEB656C0BB1370D6C5009B181FED5717095129E1C875C83B61D) expressly requires this entire note with the carrier. Current carrier checked locally and unchanged.
+
+Old unit 19003 B / D8D846B3C5E13483A7BC096D8D8C79D64C7A30959A9F1337A5F4896DD4ADFCA5; successor 19642 B / 0B75000A88694223388FA32D6221E3F51300D7EDBE035AAECEF8213AA40B2418; target `translation/en/units/SU-000947.json`.
+
+### SU948P7
+
+Exact complete note copied into this segment's `notes` from `data/editorial/m5/local-20261030/v08-947-954/local-issues/producer/948-mark-and-cry.md` (8541 B / D3739BCDD01383184C959141FF2F331175099CBE3B033CAEDF689957D102B799); Markdown blockquote syntax, where present, is not part of the note text. The effective A `data/editorial/m5/local-20261030/v08-947-954/local-issues/adjudication/948-mark-adjudication.md` (5604 B / 1F2A50BF1CBBE6FB2AAEBF56A2E12B0560E90152062C849571BFB421167E73C6) expressly requires this entire note with the carrier. Current carrier checked locally and unchanged.
+
+Old unit 22876 B / FCF7E6E1DFF396256BE29A1719FE9652E063AD73A8725528315BAAADC41BE381; successor 23463 B / C704DA7A8FD1F8E9A65E26E662FD77712A603739E9B59CEEF1C9536B11664121; target `translation/en/units/SU-000948.json`.
+
+### SU953P46
+
+Exact complete note copied into this segment's `notes` from `data/editorial/m5/local-20261030/v08-947-954/local-issues/producer/953-intent-surface-p2.md` (2565 B / 3A31B720E73F8067A4BFF749D55658A96FE03C0A32C75B7741B7ACBB6F71BCC5); Markdown blockquote syntax, where present, is not part of the note text. The effective A `data/editorial/m5/local-20261030/v08-947-954/local-issues/adjudication/953-intent-adjudication.md` (5631 B / 04B6E4AAA351D30A1BB3C02FABD4138C5ECBAE6588DBEE3218AB30DB66F915B0) expressly requires this entire note with the carrier. Current carrier checked locally and unchanged.
+
+Old unit 18422 B / 5CB57ACD9F414630FC1F49771DCBA178644A50732EF2D5A7E82B1066888CFDF4; successor 19343 B / 1FA5698E2F0421AC77C8578DDAB27FCA980FFF8310753B83D49694A7AC4B127C; target `translation/en/units/SU-000953.json`.
+
+The entire current 49665-byte cumulative notes prefix (0047CB6253C5D70399B0062509738AB5D0D4E5B362DE05EB8DBF95483671C5FF) is preserved. I freeze these exact new candidate bytes; root alone installs. JSON now preserves the required reader-facing text, but a downstream renderer reportedly still ignores segment.notes: that output limitation remains recorded, not repaired under an unauthorized M7 task.

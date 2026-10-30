@@ -187,3 +187,15 @@ P11“感受不但半点”源面保留；前P10明确不能察觉、后P12先�
 P7/8当年大量小望月与现全死保时点；P11似消失到P12认出封印是认识变化，不能用后一解释抹去惊讶。P13外面更快是推测，P19所有可吸气息被封、P20他人同受、P25耗力越多优势越大均王林判断；身体测试支持当下古神体不受影响，不建立万法豁免规则。P32小娃娃是贬称而非真实幼童年龄，狗屁仙人保damned强度/说者，不能把不取仙人判成客观人非仙。P35一根巨木/P40另一小木条分别呈现，不合成同一器。P44不到三息开始巨响/P45三息后散尽分别保源计时，不偷偷精算为同一绝对秒数。
 
 题The Fisherman与P49the fisherman who profits from their struggle保渔翁形象及当前坐待别人乱战后收利的语核；不补未写鹬蚌、钓具/水域或宣源直接引某篇古文，亦不消去“或许”而承诺得利。P23游鱼、P28出鞘剑、P48蝼蚁各是动作/力量比况，不创物种/兵器。P53未见清水等人在外不证明全部死去或所有人同处。无新审批门槛、无中文改动；后继由root唯一安装。
+
+## 2026-10-30T12:12:11Z — actual mandatory-note preservation successor
+
+Producer `/root/draft_su228_230_scenes`. Only the specified previously accepted complete-carrier/complete-note combinations were checked against their original P/P2 and final A. No source wording, English carrier, prior field or literary judgment is changed. This is not a new whole-chapter reading or M6 review.
+
+### SU918P49
+
+Exact complete note copied into this segment's `notes` from `data/editorial/m5/local-20261029/v08-915-922/local-issues/producer/918-juexiang.md` (4215 B / 6DC89CC8D54030B3797CA8F9204DE9425BD1F92541567343854730D95E9B381E); Markdown blockquote syntax, where present, is not part of the note text. The effective A `data/editorial/m5/local-20261029/v08-915-922/local-issues/adjudication/918-juexiang-adjudication.md` (4849 B / 2219532B2E662FB655157E85A8E00C689A3A02615A74DB7144E16037043B3A15) expressly requires this entire note with the carrier. Current carrier checked locally and unchanged.
+
+Old unit 20034 B / 222BF8616F104EDF34E152E241FBF7B53525F4E00AEDD219B3C1664D517893C3; successor 20627 B / 9CA9DBB0E6CE28DE3403A8905B43B6145B0A6CAB54853A32DF1C788D50DA3E8A; target `translation/en/units/SU-000918.json`.
+
+The entire current 41566-byte cumulative notes prefix (A549EE6E3620D3114581C47140B744F151F0765346A825AF2690F23993E51379) is preserved. I freeze these exact new candidate bytes; root alone installs. JSON now preserves the required reader-facing text, but a downstream renderer reportedly still ignores segment.notes: that output limitation remains recorded, not repaired under an unauthorized M7 task.

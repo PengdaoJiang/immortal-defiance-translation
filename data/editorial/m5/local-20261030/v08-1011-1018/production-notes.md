@@ -176,3 +176,29 @@ Recognition comes by voice at P33, not by an earlier unearned name. The retrospe
 SU1011–1018 now has eight complete authored M5 draft candidates covering exactly 452 generated source paragraphs. Each full unit received my actual complete source comparison and continuous English reading; the three source-A carriers retain their complete mandatory notes and the explicit 1015 capacity/feasibility condition in §4. This is complete draft production, not M6, whole-unit approved translation or a claim that formal installation has occurred before root performs it.
 
 I confirm and freeze the exact SU1017/SU1018 JSON files, the external-evidence excerpt record, and this cumulative notes05. Notes04 is the complete unchanged byte prefix; all earlier frozen candidates remain intact. No source text, formal repository file, shared ledger or Git state was written by me. No remaining local hold is asserted for this assigned batch, and no work beyond SU1018 is included.
+
+
+## Bounded V08 mandatory-note attachment repair — 2026-10-30
+
+Actual original producer: dot, `/root/draft_su270_277_scenes`, Astra/xhigh/default ordinary. Root explicitly authorized this one bounded check of my existing V08 accepted joint objects, not a new literary review or M6 sweep. The previously accepted meanings, complete English carriers, source anchors, metadata, status, titles, and unit-level notes paths are unchanged. Only the missing exact complete notes are attached to the corresponding `segments[].notes` strings. Removing each newly added field reproduces the previous parsed unit exactly; standard serialization of the unmodified input reproduces its exact previous bytes. Old frozen files are preserved. This is a JSON attachment repair, not a new draft count or new acceptance.
+
+The finite checked author scopes were 899–906, 931–938, 963–970, 987–994, 1011–1018, 1043–1050, 1051–1058 and 1107–1114. Their existing local A objects identify twelve explicitly inseparable mandatory-note anchors: 932P56, 990P57, 993P40, 1013P78, 1014P35, 1015P5, 1046P25, 1047P44, 1052P4, 1054P11, 1057P9 and 1111P43. At this check, 932P56 and 1111P43 already contain the exact earlier attachment successors in the formal JSON and are not changed again. The other ten lacked segment notes and receive only that missing field. SU902P21 expressly requires no reader footnote; SU1057P6 and SU1113P8 likewise have no mandatory reader note, so their ordinary naming rationales are not copied into prose JSON. Scope 963–970 has no local accepted joint-note case. Ordinary production commentary is not transferred, and this check does not assert a whole-book or other-author audit.
+
+I actually read the complete effective A decisions for these selected cases and the exact effective P/P2 note texts needed for attachment. Existing full-unit source comparisons and continuous English readings are inherited as my real prior work, not repeated or newly claimed. SU1015P5 additionally carries the existing production-notes paragraph headed “Mandatory A condition, carried in full substance with that note” verbatim after the exact P note: the capacity/feasibility threshold is not reduced to a simple small-chance/near-success dichotomy. This attaches an existing acceptance condition without changing it. No M7 renderer change or claim of visible rendering is made.
+
+### Exact unchanged literary inputs for this scope
+
+- A `data/editorial/m5/local-20261030/v08-1011-1018/local-issues/adjudication/three-source-surfaces-adjudication.md`: 7667 bytes; SHA256 `74AAD37FE9DD49E860FB8FD2D13938BAD11723325FBD7F53BEF207EF67C7E8BB`.
+- Effective note source `data/editorial/m5/local-20261030/v08-1011-1018/local-issues/producer/three-source-surfaces.md`; SHA256 `4561B049B34DCA5219696681640EC5627145074842F654FC37B3B81FFD05FA5F`. Attached note for SU1013P78: 509 UTF-8 bytes; SHA256 `633900985BF76C8B79A4669F8BE6BE0A73DF2EF5EC5FD29464405DDAEE11A91A`.
+- Effective note source `data/editorial/m5/local-20261030/v08-1011-1018/local-issues/producer/three-source-surfaces.md`; SHA256 `4561B049B34DCA5219696681640EC5627145074842F654FC37B3B81FFD05FA5F`. Attached note for SU1014P35: 740 UTF-8 bytes; SHA256 `F26B763DB94B5D6CD79DC4327AD8AEFE77A54B499A37D3540AEB177F34941E73`.
+- Effective note source `data/editorial/m5/local-20261030/v08-1011-1018/local-issues/producer/three-source-surfaces.md`; SHA256 `4561B049B34DCA5219696681640EC5627145074842F654FC37B3B81FFD05FA5F`. Attached note for SU1015P5: 1505 UTF-8 bytes; SHA256 `8641300614DE462088DBCB8D5F92C91FD5A15D01206467751623E0727AA69457`.
+
+### Exact unit successors
+
+| Unit / segment field | Previous formal bytes / SHA256 | Frozen successor bytes / SHA256 |
+|---|---|---|
+| SU1013 / segments/77/notes | 24648 / `BA32CF1EEC97FB2AE8865412141D0181B4EA3CE954795FF17B37E0F51CCA4102` | 25176 / `80D2B82823B69B8363A64AEFCDD6401A0F105C7F763D9B0721FF97954DCD9E91` |
+| SU1014 / segments/34/notes | 16796 / `77B751F0BBEB4F5BEC118A102978A6B5BC528D3B4B0008C8974C9C67D2746523` | 17555 / `8C1FA26FD99EEC33C572953E3C37994D55BCCFFBDB3F290B0A9AF4AE03BF635C` |
+| SU1015 / segments/4/notes | 24710 / `7E141850061F746E7D81FCDC8DDE444820ADAC0B853D5C6119CEF16E77808F8D` | 26236 / `EAB1F43B0B176CE8270EF44D31DBFA041C9FA3337FEB000D4C623B0ADBF485A3` |
+
+The previous formal production notes (38595 bytes; SHA256 `A8FB91FADBAAD843EF869E84785A376547A862502CFCDAB929157734DA38215A`) remain the complete exact byte prefix of this successor. I personally confirm and freeze these precise candidate JSON bytes and this cumulative notes successor for root alone to install at the existing formal unit/notes paths. No other field or accepted wording changes.

@@ -95,3 +95,16 @@ The Chinese uses Chendaozi (尘道子) in SU1064P56 and Fenchenzi (粉尘子) in
 - SU-001064：19045 B／5D3B683EFE11C5B43BEB01AE549BD165B2E44A6ED6D9F66BE2795BC193A96AAC。
 
 - SU-001065：20309 B／D74647B9530B6D9FBDA78FBF96BCC85DBC50B0FA4E8592F5346655276E4DEDC6。
+
+
+## Mandatory-reader-note JSON attachment — 2026-10-30T12:13:03Z
+
+Actual original producer: `/root/complete_su219_221_drafts`. During my separately assigned TR-V08 combination work, the actual renderer/input check established that this unit-level production-notes path does not embed the required source note into the translated segment. My earlier statements that the complete notes accompanied the translation were incomplete as JSON delivery: the text existed here but not in the body JSON. I acknowledge that omission rather than treating the old note-only delivery as already satisfying the joint carrier condition.
+
+I checked the exact effective original P/P2 note and its accepted A conditions against each complete affected current English carrier and source anchor. Only the following already accepted complete strings are now copied verbatim into the corresponding `segment.notes` fields:
+- SU-001064-P0056: original `data/editorial/m5/local-20261030/v08-1059-1066/local-issues-01/producer/proposals.jsonl`, SHA C61D7B95862B88A2824352AAFA12848D72C1EC779B143E29EFAAE78B7F842770; effective A `data/editorial/m5/local-20261030/v08-1059-1066/local-issues-01/adjudication/two-name-surfaces.md`, SHA FDDDBFC8300B9C846AB090FFB8D713E364C426D0D9A25BE59ABE835BAF76D08D.
+- SU-001065-P0012: original `data/editorial/m5/local-20261030/v08-1059-1066/local-issues-01/producer/proposals.jsonl`, SHA C61D7B95862B88A2824352AAFA12848D72C1EC779B143E29EFAAE78B7F842770; effective A `data/editorial/m5/local-20261030/v08-1059-1066/local-issues-01/adjudication/two-name-surfaces.md`, SHA FDDDBFC8300B9C846AB090FFB8D713E364C426D0D9A25BE59ABE835BAF76D08D.
+
+Every English string, title, source binding, alignment, status and prior metadata field remains unchanged. Removing only these new note fields recreates the exact old JSON bytes. The current full production-notes prefix is unchanged; original candidates and formal Git history remain preserved. My completed whole-chapter source comparison and continuous English reading are inherited, not repeated or reattributed. This is attachment of already accepted notes, not a new source reading, name decision or whole-chapter approval. SU944 uses its already documented Original-Spirit Swords capitalization successor where applicable; SU1032 retains both independently accepted P45 and P55 notes. No mandatory note is invented for null-note decisions.
+
+The complete notes are now physically in the M5 body JSON and enter its subject. Future rendering must actually display them; the currently reported M7 renderer omission is not fixed or approved here, and no M7 work is undertaken. I confirm and freeze these exact partial successors and this append-only note for root’s sole installation.

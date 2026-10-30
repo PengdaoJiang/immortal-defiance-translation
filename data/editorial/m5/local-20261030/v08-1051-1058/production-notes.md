@@ -194,3 +194,31 @@ P37 prints 谣言的星光. The draft retains starlight while withholding the an
 The river/mountain image, the troubling loss behind her beauty, cold calm, restrained grief, wildly laughing coercion and underlying caution remain. Human crucible is the accepted ordinary CULTURE15 construction, not consent or an added sexual act. Tajia's claim of Qinglin's death remains his. Xukongzi's apparent physical decline preserves the original bodily images without anticipating the next chapter's revelation of original-spirit manifestations. P43's apparent formation and P45's beginning collapse are not converted to certain structure or completed destruction. The sky's apparent seal and the final arrival close the unit without anticipatory explanation.
 
 I personally confirm and freeze this complete draft and notes08, which preserves every byte of notes07 as its prefix. All eight units/395paragraphs are now frozen and delivered; the only local cases have been consumed with their complete notes. All remain M5 draft, not M6 or whole-unit approved. SU1107–1114 is a separate authorized active batch and does not alter these locked bytes.
+
+
+## Bounded V08 mandatory-note attachment repair — 2026-10-30
+
+Actual original producer: dot, `/root/draft_su270_277_scenes`, Astra/xhigh/default ordinary. Root explicitly authorized this one bounded check of my existing V08 accepted joint objects, not a new literary review or M6 sweep. The previously accepted meanings, complete English carriers, source anchors, metadata, status, titles, and unit-level notes paths are unchanged. Only the missing exact complete notes are attached to the corresponding `segments[].notes` strings. Removing each newly added field reproduces the previous parsed unit exactly; standard serialization of the unmodified input reproduces its exact previous bytes. Old frozen files are preserved. This is a JSON attachment repair, not a new draft count or new acceptance.
+
+The finite checked author scopes were 899–906, 931–938, 963–970, 987–994, 1011–1018, 1043–1050, 1051–1058 and 1107–1114. Their existing local A objects identify twelve explicitly inseparable mandatory-note anchors: 932P56, 990P57, 993P40, 1013P78, 1014P35, 1015P5, 1046P25, 1047P44, 1052P4, 1054P11, 1057P9 and 1111P43. At this check, 932P56 and 1111P43 already contain the exact earlier attachment successors in the formal JSON and are not changed again. The other ten lacked segment notes and receive only that missing field. SU902P21 expressly requires no reader footnote; SU1057P6 and SU1113P8 likewise have no mandatory reader note, so their ordinary naming rationales are not copied into prose JSON. Scope 963–970 has no local accepted joint-note case. Ordinary production commentary is not transferred, and this check does not assert a whole-book or other-author audit.
+
+I actually read the complete effective A decisions for these selected cases and the exact effective P/P2 note texts needed for attachment. Existing full-unit source comparisons and continuous English readings are inherited as my real prior work, not repeated or newly claimed. SU1015P5 additionally carries the existing production-notes paragraph headed “Mandatory A condition, carried in full substance with that note” verbatim after the exact P note: the capacity/feasibility threshold is not reduced to a simple small-chance/near-success dichotomy. This attaches an existing acceptance condition without changing it. No M7 renderer change or claim of visible rendering is made.
+
+### Exact unchanged literary inputs for this scope
+
+- A `data/editorial/m5/local-20261030/v08-1051-1058/local-issues/adjudication/ninth-clone-source-surface.md`: 5481 bytes; SHA256 `30DA9EB725E86B8A1E5F15D488123C37D238DD17472D59E3A655FDF9BAA85318`.
+- A `data/editorial/m5/local-20261030/v08-1051-1058/local-issues/adjudication/fire-whirlwind-source-surface-A.md`: 3450 bytes; SHA256 `C3B8AD85CD18A64831E10FE9233E90C2EC1D3787C8D0B0058583A8F848F8CF56`.
+- A `data/editorial/m5/local-20261030/v08-1051-1058/local-issues/adjudication/lanyun-tianyun-comparison.md`: 7775 bytes; SHA256 `67E8EAA1BC2A2E8865BCE4E2AD48A99AAB4CDB79DC09B0A5A3A77519EE54AB79`.
+- Effective note source `data/editorial/m5/local-20261030/v08-1051-1058/local-issues/producer/ninth-clone-source-surface-p2.md`; SHA256 `A43F5AB00067A28C98E5F6ECFA23D795C2DFAFE796538F4E767BA28E9275BA05`. Attached note for SU1052P4: 878 UTF-8 bytes; SHA256 `6BAEC19B739145498571F3B8DFD96E3FF373A908F317B4992D6E85F404F178AE`.
+- Effective note source `data/editorial/m5/local-20261030/v08-1051-1058/local-issues/producer/fire-whirlwind-source-surface.md`; SHA256 `92F0D8367F16E4BE7404D9E01BD75B4459EF1D9816353F96069AF459FF6D551F`. Attached note for SU1054P11: 745 UTF-8 bytes; SHA256 `3A9CF1A557BFC415A58518952860B8F961FA2A9AD98D52419E298DA06F752964`.
+- Effective note source `data/editorial/m5/local-20261030/v08-1051-1058/local-issues/producer/lanyun-tianyun-comparison-p2.md`; SHA256 `34799D5D6E59624D0954CCDA6FDFAF34E5CBBCD155E6CE4F770783FC760D731E`. Attached note for SU1057P9: 601 UTF-8 bytes; SHA256 `1802599AC15CD990BFE89BB30BF38A08088FAF5EEE5B36D1E933C6993EAE15EA`.
+
+### Exact unit successors
+
+| Unit / segment field | Previous formal bytes / SHA256 | Frozen successor bytes / SHA256 |
+|---|---|---|
+| SU1052 / segments/3/notes | 17561 / `FDB04F41CF1964A8DA79C9CEF1BBCBD211146B723592B7CF2C083754E02A2A00` | 18458 / `67EE8AF1CE2CD79061217D06FB091D7F228266E9A417A9F28EE9DC78E9722630` |
+| SU1054 / segments/10/notes | 16748 / `4959D4249C04A78F7A32307693F0DD8A34126036EB2AC2D5EF4B5C3DA716F1D7` | 17512 / `9C8E23D7628CADFC4F0F2CABC4520AD718F9DDE7053BB02F2BEB7F16831D7ED7` |
+| SU1057 / segments/8/notes | 17327 / `5AD34CF5DC889E7108D9DA1734BF409F9C71A36E44B8203D7D4EA6B13599085F` | 17947 / `FC276ED14D9480BF305F55FA76647AC6993246A29398C90D3C18F1EC88EBA704` |
+
+The previous formal production notes (41957 bytes; SHA256 `A5C4DA825CE1CF2CF5D33BA389D8CC4CD455B065FC471BD60C61EC4FB3EAA316`) remain the complete exact byte prefix of this successor. I personally confirm and freeze these precise candidate JSON bytes and this cumulative notes successor for root alone to install at the existing formal unit/notes paths. No other field or accepted wording changes.
