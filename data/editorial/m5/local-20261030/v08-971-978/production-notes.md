@@ -51,3 +51,23 @@
 - 本批新实消费ARTIFACTS当前P/A69、77（原W281/248/252及AY419、原A采用器物界）与ABILITIES75及原C82/A：the ancient god's great cauldron、Azure-Light Shield、Exchange Places；不把显形变新铸、不混单向移物。CULTURE15当前P/A及BL45–47/use48–57实读：human crucible保物化与此场欲掳声源，不美化成伴侣、不把所有用法性化。PLACES334当前P/A与W274/use374保Fengluan Planet的栾字未释；0080最新P/A214保Zhao Xue与师门界。准确文件及锁沿本批已列同域current原件；未称这些A已裁本章全文。
 - 尸卫仅采用控制手段，材料灭绝／不能炼成完整尸卫保留；琵琶骨延用已核shoulder blades，盘骨用pelvic bone、黑色按同句黑蛇明确回指，不修中文。三月与大半月两时段、数千出行惯例与本次数百随行不整平。司徒的粗俗自夸、寻友推论和末句旁人误解分声源；护山大阵普通构式，不另命名。
 - unit SHA256 1DD738BE3D79D6943ABB299DF91AAB44016ADC77E909D14CD3439FCCB533238D；18065 B。本节只签976，不预签977/978。
+
+
+## SU977 — Reunion (1)
+
+本人完成58段及题名，01:50:15 UTC完整中文逐段对回、01:50:30 UTC纯英连续顺读；2026-10-30T01:51:03Z冻结，validator零错，draft。原句神识／神念分别spiritual consciousness／mental transmission；王林心神连尸使探查只见尸的除外条件不省，司徒不知王林在内不前揭。
+
+新实读TECH现P/A61、362及原dispositions63/364/599–609、最终A G7：Finger of Quiescent Extinction／Yellow Springs Finger、实际三个短形与Quiescent Extinction—Transform!，不把后三指计成又三次黄泉；食指按本场，不被初用拇指说明覆盖。CULTURE77现P/A及BL215/use158–164：the power of rules保压缩质变、极少见于净涅及王林残夜同类，非所有净涅都已掌握。元力primal power，天地之力按普通power of heaven and earth不全部冒同一名词。
+
+护星／护山的中文受限同物与976异物界已实际消费r1-20260920-reunion-three-arts原P/C/A（准确锁见本域local-issues-01/producer/known-chinese-boundaries.md）；本章普通描述构式the great planet-guarding formation、P46 mountain-guarding formation不另立英语canonical或抹源表面，三令三层／两轮破阵保序。旁白解释、司徒狂傲自辩、女子自愿替师妹而仍被强掳分层；末尾仅准备离去，不倒填978相认。
+
+unit 19352 B／SHA256 31A75DED176D7C77051477A0B289BCB6D5BF0D67741D4C07F3C9865D83478067。累计已完971–977共390段；97851段仍制作，独立薄P待裁，不预签。
+
+
+## SU978 — Reunion (2)
+
+本人51段及题名完整制作，01:53:13 UTC全中文逐段对回、01:53:35 UTC纯英连续顺读。02:00实际完整消费本域local-issues-01/adjudication/adjudication.md（8846 B／A5224CE7C905D53367C616F0B2ABEA4EC5501A7ECE3814945F20C5FB931BC879），仅七载体和必要邻接再核。Immortal-Trapping Finger、Mountain Stirring／Mountain-Stirring Finger按原P七完整target_en逐字接回，无正文变化，无必加注；保一山虚影→群山魂、不搬实体山、不补六指序位，perfected是说者完善自述非初创认证。A对moving等路线的非必然排除限制一并接受，不沿P较强排他理由。
+
+P36大水意象沿本人已实读r1-20260920-reunion-three-idioms原P/C/A第二项（P2B8446DB321423819D7EA602D95D87BA8F098F6B898C32F31B584789DBEAFABB；C8DE5A8B6E4DE16132B4D5B421CE6763D70983D3956A4B65049FEE2E2A418E391；A2A8CBA30CB2B0C30803E6A3B10D55AAC569AC69DBFD85008528E4DC960CA1565）和MOE https://dict.revised.moe.edu.tw/dictView.jsp?ID=41701&la=0&powerMode=0 当场义，作A flood washing into the Dragon King's own temple…；不补歇后语下半句，不认证现实庙址／信仰事件，不将相认后的试招改成仍认仇敌。此为既准中文边的本职英语应用，不冒新增独立英语A。
+
+隔代晚辈不用descendant增血亲；原气／元力分词，P14借黄泉力量不新增本场实际入阴间。全文自核成果继承，未再次全章复读。2026-10-30T02:00:52Z冻结；validator零错误，仍draft非全章approved。unit 17339 B／SHA256 AD9020783802E0B9793FEAECEA9D230523F9EF9D7F1C7ECDE217E481E9DADCA7。本批971–978共441段、8题完整交付。
