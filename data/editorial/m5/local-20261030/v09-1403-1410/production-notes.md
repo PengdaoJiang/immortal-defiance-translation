@@ -146,3 +146,27 @@ Candidate filenames are `SU-00NNNN.json`; their intended final prose addresses a
 | SU1410 | 59 | 18980 | `AE950EFCAB71E638E11997A8B2D6289AA074F5F7801A4139B88D0D837072EA11` | OFFERED complete M5 draft |
 
 Final native scoped QA is `producer-scoped-qa-v2.json`, 5703 B, SHA `C8DDC64E773CF3D1429A32AC5CD8439EF0B6CCA912C89C5C2EA61C2E015B62CB`, for root to retain under this batch domain. It calls `scripts.novel_pipeline.validate_translation_units` with the actual generated `Corpus` records and scratch status, in validation_only mode: valid, eight drafts, 477/477 source paragraphs, all nonempty English, no errors and no warnings. Its entry_authorized:false/production_authorized:false fields describe validation-only invocation, not a new denial of root's actual dispatch. QA neither judges literary adequacy nor releases the four named holds. Only the four expressly OFFERED whole units may be received from this combination after my domain confirmation.
+
+
+## 2026-10-30 21:20 UTC — exact ability-root successors, original chapter work inherited
+
+Actual local successor author: `/root/resume_1323_1330_drafts`. The preceding 31121 bytes are preserved exactly; this is a new appended handoff, not a rewrite or a new full-chapter reading claim.
+
+The effective narrow successor entry is `data/editorial/m5/local-20261030/v09-1403-1410/ability-root-successor/producer.md` (8618 B, SHA256 `6B5E2F0B0F9B6106F1B764026B5FAA29B05E4AEDE38BFD3E1A673BFD5106F5A5`), with its domain `delta-proof.json` and `native-qa.json`. I personally compared all three domain files against the offered originals at21:19 UTC; bytes match. Only nine complete carriers’ en values change across three candidates, as the raw proof specifies; all other JSON bytes and original candidates remain unchanged. This consumes already accepted roots, not a new literary adjudication.
+
+| Unit | Superseding complete-candidate lock | Current boundary |
+| --- | --- | --- |
+| SU1409 | 19450 B / `0508D200160154331C9F4E8E0E1BAE7B0526E709347131A7448EB969BE02ED77` | Supersedes the old 19438 B / `7866B70F4B09E21DE44D493619137B78C58FDCECB8BA0BA7FF8DEB221690AE46` table lock only by the proved three en carriers; offered/frozen for root installation. |
+| SU1410 | 18979 B / `F611C58A45D23BB366703F61EF8F5AED8DD5C9EFA8051701EA2698A536A6DBB0` | Supersedes the old 18980 B / `AE950EFCAB71E638E11997A8B2D6289AA074F5F7801A4139B88D0D837072EA11` table lock only by the proved two en carriers; offered/frozen for root installation. |
+| SU1406 | 21697 B / `65CE3CFC3FABB32220318013192C75CCF8475D80BA81743FB439AEBA74EE404B` | Four en carriers corrected, but **HELD** for the independent title-interface chain; not installable and not released with the other two. |
+
+The two installable narrow successors inherit all completed bilingual and continuous-English selfchecks except the actual changed carriers, which were directly checked in this successor. The native scoped result covers all three candidates mechanically and is not literary acceptance or release of SU1406. SU1403/1404/1408 remain held under their actual local chains; SU1404P14 is expressly not silently changed by this successor.
+
+
+## 2026-10-30 21:28 UTC — SU1403 Lu Yun P2 chain consumed; complete draft ready
+
+Actual returning producer `/root/resume_1323_1330_drafts`. I read the complete formally frozen `local-issues/adjudication/1403-lu-yun-P2-A.md` (9881B / `0B45C91A58EA3C8F938F791621DC30E8511FD4B039F5832D22D1912429BE9F84`) and complete P2-C, then compared the exact effective carriers against the full original draft. The applicable combination is P2 P56 **stood in**, original P1 P59, Lu Yun in these two actual calls, and no reader-facing note for either carrier. C1’s true rejection of premature fell from remains valid history: later falling tears do not establish the earlier action. Static presence does not certify that 留 was intentionally opposed to 流, and no Chinese emendation is asserted. Luyun remains a real competitor; the chosen surname/given-name spacing is a defensible local naming choice, not proof of a genealogy or a separate explicit statement 姓鲁. Old1082/1362 drafts are prior usage, not retroactively invented A. This new A does not adjudicate another author’s1401/1402 carriers.
+
+The complete final candidate is **19970B / `FEE170DB6FB2A78147D87A86212CB3E5E8FD6B310715D790181EB36E6E2EACDF`**, superseding only the previously held1403 lock19971B / `E7234FCC3C6BF917EE86EB9103075F96305F4B1861FD6C956535C5C44AD25D18`. One raw JSON-string splice changes only P56’s en; all other file bytes, all63 source anchors, title and metadata are identical. P59 is exactly the accepted P1 whole paragraph, not rewritten during the splice. The original candidate remains unchanged. The exact application/native proof is `local-issues/producer/1403-final-exact-application.json`. Native scoped QA is valid1draft/63segments,zero errors/warnings. This is no claim that an automated check supplied literary acceptance.
+
+The completed original whole-chapter bilingual and independent continuous-English selfchecks are inherited, not re-performed or falsely re-signed. I directly read the final full P56/P59 combination against the actual proposal and A. SU1403 is now offered as one complete M5 draft after this appended domain note and proof are byte-confirmed by me. Other held1404/1406/1408 chains remain separate. This appendix preserves the preceding33310 bytes exactly.

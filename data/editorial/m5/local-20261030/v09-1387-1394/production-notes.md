@@ -217,3 +217,75 @@ I therefore apply the already accepted SPECIES0 form **an Ancient God** and its 
 The two altered P57 forms and P53 bottle carrier were reread. All original source IDs, other prose and fields remain exactly unchanged. Preserved intermediate `SU-001391-r2.json` is **19444 B / SHA256 `57C8E883807C328934779973CEFDA51FF52C36051326C6338253C443FD0D64DB`**. It precedes the P57 case changes and is not the final candidate. The final r3 identity follows.
 
 **Final r3 identity: 19444 B / SHA256 `5D81085F346A6201B52726768F413D7B9F974DC5C2D6B11BEE8BE1175A3E3C6B`.** Relative to original `SU-001391.json` (19442 B / `750482FF62964BEAF14945C5BD3034062443557863DE663520DCDB74D1AC9452`), only P53 vial→bottle and the two P57 Ancient God case changes differ. This remains a complete M5 draft, not an independently approved chapter.
+
+## SU1392 — accepted P2/A joint payload and separate Ancient God actual-use correction
+
+Actual producer `/root/resume_1331_1338_drafts`. This appendix preserves the exact 57495 B preceding notes08 bytes, SHA256 `952B1CDA51BEE389E03FD12A7F12CC73DB0548D84D7983E44D0A7AEE956B7888`, including the real SU1391 process corrections. Actual heading 第1403章 以力入道; title Entering the Dao Through Strength; 55 stable paragraphs; unit critical SHA256 `E6B73DFFA762453D80E6999BB442C196D9CF774C969F06B5406B735A77CD0D84`. The complete producer bilingual comparison at 20:13 UTC and continuous English reading at 20:15 UTC on 2026-10-30 are inherited valid work. They were not redone or represented as independent review.
+
+### Full local chain actually consumed
+
+Permanent common base `data/editorial/m5/local-20261030/v09-1387-1394/local-issues/`:
+
+- Original P by me: `producer/1392-negative-surface-P.md`, 5568 B / `B50A0AD498620E37296443BE953E8F56BF2B9D20E63FED998D83250B28299863`.
+- Original C by `/root/review_1334_source_control`: `counter-review/1392-negative-surface-C.md`, 6442 B / `637238D80DD0A1BBA69B977588A0AF3F333B98B5D0D89C20DD813998E4E578DB`; complete reading at 20:52 UTC.
+- My P2: `producer/1392-negative-surface-P2.md`, 5338 B / `ADCADA65A312DEB25D10F5DC64199D00908CB2571ABB43195573251B35774910`; personally domain-compared and frozen at 20:54 UTC.
+- Same C's narrow closure: `counter-review/1392-negative-surface-P2-C.md`, 2047 B / `726E0A0E497CE1BFB9F53831BD7B828B1E2B73CFC3DA1BC354CBDD41B70E6E26`.
+- Distinct A `/root/adjudicate_v09_pending_chains`: `adjudication/1392-negative-surface-P2-A.md`, 9139 B / `6A0CB9933712DB4E70D12BD43AC59586CEC41FE188A2C71B87F40F837BBA84F5`.
+
+Root relayed A's actual domain-byte freeze. I personally read the complete C2 and A at 21:09 UTC, not just their disposition lines, and reread the complete P2 payload. The final P38 English and entire segment note have been extracted from P2 and compared exactly to the chapter candidate. Both match. The true original C return is preserved: it supported the disclosed source interpretation but rejected the lowercase species form. P2 closed the latter; no claim of an originally unanimous chain is made.
+
+### Accepted interpretation and its real cost
+
+The A accepts only the complete P2 P38 plus its mandatory note. The negative force of the received 未有 is genuinely not reproduced literally in the English. That loss is neither hidden nor excused merely by the existence of a note. The positive grounds are the awkward actual 未有…才可…手段 syntax together with the local distinction between a method not belonging to the category of supernatural powers and a method describable only as supernatural. The preceding lesson concerns force, rebound and water/vapor; the conclusion concerns its special value to Wang Lin's Ancient God body. The English preserves that contrast rather than declaring the force-use an actual named supernatural power.
+
+The genuine negative alternative—no supernatural power can describe this method—can express awe and preserve a negative, but itself needs a reallocation of the grammatical relation and does not straightforwardly account for 才可. It is not declared impossible. Replacing describe by match would introduce another evaluative claim. The accepted reading is not proof that the author's manuscript had 唯有, not a Chinese emendation and not permission to change other 未有 instances. The clear negative previously restored in SU1368 stays untouched. The entire note records received wording, the interpretive as-if reading and unresolved textual irregularity; deleting or converting it into a confident typo correction would change the accepted joint object.
+
+The carrier remains Wang Lin's understanding submitted to the elder's confirmation, not narrator-certified knowledge of the elder's whole intention. Multiplying the blow's power supplies no exact factor. State of matter follows the explicit local discussion of water, vapor and 态/物质形态; it does not certify real-world physics or import heat, molecules or a scientific model. The old man's response and desire to preserve senior dignity are not replaced by independent scientific verification. The final superiority comparison concerns Wang Lin's benefit, not a universal power ranking. Fist-and-foot fighting is the source narrator's generalization here, not an added assertion that the entire novel contains no unarmed cultivation battles.
+
+The chapter preserves the palm demonstration, Wang Lin's testing and his changing understanding rather than collapsing them into a ready-made theory. The elder's outward authority and later private embarrassment coexist; no early denial of his real power is inserted. The changes of water's form remain those actually described. No scientific footnote or invented technique label is added.
+
+### Separate exact inherited-species spans
+
+The final five changed paragraph carriers are reproduced below to distinguish the one A-reviewed paragraph from the other existing-root corrections. There are exactly **six** occurrences of `ancient god` → `Ancient God`: two in P19 and one each in P22, P38, P39 and P41. All are the established Ancient God body/species or its memory/strength, not ordinary elderly deities. All complete source carriers and English were personally read at 20:55 UTC and their final actual forms checked again at 21:09. The non-P38 forms are my direct return to current SPECIES0 and its applicable P article/plural/possessive construction; they were not objects of this P38 A. The complete current root identities and applicable old P L11 are stated in the preceding SU1391 appendix and P2 above. No root/owner is altered, no new casing exception asserted, and the independent A is not enlarged to the whole chapter.
+
+**SU-001392-P0019**, source_line 85589, critical SHA256 `2D385760C25F9262EBB68000120E81EA7A6FE43D25701277DA53F71A9824AD8A`.
+
+> 他与旁人不同，王林是古神，古神一族，除却神通不说，最强大的就是肉身之力，一拳开天，足以崩溃一颗修真星，这样的惊天之力，便造就了古神那无法想象的强大！
+
+Final complete English:
+
+> He was unlike others. Wang Lin was an Ancient God. Apart from their supernatural powers, the Ancient Gods' greatest strength lay in their flesh. A single heaven-splitting punch could shatter a cultivation planet. Such world-shaking strength made them unimaginably powerful!
+
+**SU-001392-P0022**, source_line 85592, critical SHA256 `FA461CB53EAE9B215C731C76DC9425C1B2A5EF0DCB3CFA75BF0A9BDBE52D418D`.
+
+> 莫说是石块，就算是古神躺在那里，悠久的岁月之后，那神通法术都无法破开的肉身，也会被这水滴穿透！”王林眼中露出明悟，站起身子，看向老者。
+
+Final complete English:
+
+> Not just stone—even if an Ancient God lay there, after long ages those drops would pierce the flesh that spells and supernatural powers could not break! Understanding showed in Wang Lin's eyes. He rose and looked at the old man.
+
+**SU-001392-P0038**, source_line 85608, critical SHA256 `B7409C51A595FBAD58EEEEA445CF08DACA54E5EC23E78109D4A92159242F9F9F`.
+
+> “前辈这一掌，要教晚辈的，就是如何运用这股反震之力，从而使得一拳挥出，借反震之力杀敌，威力爆增！甚至改变物质形态，这虽说不是神通，但却未有神通才可形容的手段！前辈，晚辈说的可对？”王林目光明亮，眼中有喜悦之色闪过，这种力量的运用，对别人或许作用不大，毕竟修士斗法，不会拳脚肉搏，但王林是古神，这对他来说，堪比一切神通！
+
+Final complete English:
+
+> “What you meant to teach me with that palm was how to use this rebounding force: to strike out and borrow it to kill an enemy, multiplying the blow's power! Even to change the state of matter! It isn't a supernatural power, yet only ‘supernatural’ can describe such a method! Senior, am I right?” Wang Lin's eyes shone, a flash of joy passing through them. Such a use of strength might be of little help to others. Cultivators, after all, did not settle their battles with fists and feet. But Wang Lin was an Ancient God. To him, this rivaled any supernatural power!
+
+**SU-001392-P0039**, source_line 85609, critical SHA256 `1690D16FF5A1DD2015950C5F31FC322DC6B8C18DBF2D13EC4AE7ADD13C629417`.
+
+> 在王林的古神记忆内，没有这样的力量运用之术，这一次老朱雀的传授，对于王林意义实在是太大！
+
+Final complete English:
+
+> There was no such method of using strength in Wang Lin's Ancient God memories. What the old Vermilion Bird had taught him this time was of tremendous significance!
+
+**SU-001392-P0041**, source_line 85611, critical SHA256 `84BC5D010ED7FE35917B5530683EC5B90C4A9E2E3AE1A1CFE2017404F5604EC0`.
+
+> 说他只会古神蛮力，丝毫不过分！
+
+Final complete English:
+
+> To say he knew only an Ancient God's brute strength was no exaggeration!
+
+All other English, fields, source anchors and the already present full P38 note are byte-identical to the original candidate. Exact raw replacement reconstruction confirmed this, not merely a diff display. Original complete JSON: **20258 B / `A296BBAD38C4AAFBEFA0C04F67F83E33E97241BBC86C1164EB43C1EDC15B44DC`**. Final complete `SU-001392-r2.json`: **20258 B / `24D92725F32F6F826956FCEC1E7CA3FAD00C522007BEFCB70479BA296743432F`**. Native exact-candidate validation covers all 55 source paragraphs, valid with zero errors or warnings; it is not literary acceptance. After root places this append-only note and I confirm domain bytes, the complete draft is ready for formal installation. This closes my local production dependency for the old eight-unit range, not full-chapter independent approval or M6.
