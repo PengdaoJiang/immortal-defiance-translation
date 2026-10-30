@@ -49,3 +49,31 @@ P38原“朱雀圣宗摇头”按P39身边王林/P40朱雀圣皇明确的人身�
 P17葬仙深渊按本处深渊描述作小写immortal-burial abyss，继承本人已读PLACES219及原AY use64/72–77的毁后坑址/往事边，不把Pool改为新全局Abyss主头或重建已毁池，也不声称旧A已审1070整句。P18单开朱雀器第三重，不让另三器自动同阶；P28未完“太古天道……”保断语，不替古魔补足物类解释。P33源玄武之戟仍halberd，与1069斧的表面差异保留，未擅校为axe。
 
 P43昆虚老者衡量/害怕血祭是其当场思虑，不认证已用血祭。P50–62逐项请求/承诺未写成完成治愈、复身或青霖复活；周佚需要的是青霖复活这一条件，不改成当场复活周佚。P65两重救命债与拒绝母亲见子并存，未写已偿还；P69–73情绪节奏从恳求到失控、昏厥，保伤势与心血。P72所有人按源未擅收窄名单，随后昆虚二人另离的叙述继续保留。孽缘为本场痛苦纠葛的普通叹语，未认证前生业报机制。无未闭局部hold。
+
+## SU1070 准根窄后继 r2
+
+09:22制作1071时读取ORG原producer334发现本人的1070P26错误写回Three Ancient Races，立即停本章安装请root暂缓并核current ORG P/A62 NOM918。现P选Three Ancient Clans，现A F493DE97C01BD7896F498EB209C224E9F8D8505AB2FF4783E591301F25B6354E完整继承，原P334（9B3C3579AD8AE3705EFC3557B4469D5EFD66ABB9398F3FEAD26BDBAE4A239E23）明确三族非生物分种或一体组织。此为本职准根偏离，不是新命名裁定。
+
+仅P26 Three Ancient Races→Three Ancient Clans、随句普通复指a race→a clan；其余字节、所有metadata/题名/notes指针均不变。准确旧JSON C11E92EF6BF175575F93321DB79FE5E1ADDE80AE11D0A06D896C358B87ABC6E6（23354B）保留候选原件，另冻SU-001070-r2.json。不回写旧notes“已完成”原记录，而在此承担更正责任。仅核本批1067–1070实际完整载体，只有1070P26命中；新P26及P25–27源/指称窄核完成，不重读全章，不扫描其它旧批。
+
+## SU1071 已完成
+
+完整63段及题名 Two Years，09:26全源逐段对回后连续纯英顺读，保十多个为more than ten、不用more than a dozen新增下界；去原未明老者坐姿。63/63结构验证通过。
+
+新实读PLACES current P/A355/356与原AY producer74–75（0B7B4B91B6DCFDEFA6101F369B640BC3F27FB629CCC9A7051EA9CE80C83BF78A）：the Cloudrise State / the Reedflute State为八级政域非单星，不由名字添气候/乐俗。ORG current P/A203/204、原producer336–337、item-opinions205–206及G02/G03：Tianren Hall / Baleful Earth Order是旧中坚吞并后新势力，不是建筑或互相隶属；当前203文化后继完整P理由已读，旧“语义译必锁佛教”的绝对理由不继承。
+
+MEASURES current P/A8 NOM275、原P117–121/C52及原A限制已读：sixty-year cycle保时长周期，不自造甲子纪年。现P3379C1C3F4013FFBB4216F15731018200F7FB9C9D6988F051D33559843B2625B／A2BB806B41EF8574183924C3AD7A47E0E3C4FFD25B6EE949EB1369694750248D0继承，不复活旧整包返修状态来挡已准该项。联盟长老团ORG49与原P363 Council of Elders条件已核；P44源却明写罗天长老团，正文保Luotian，不私换Alliance，不据此增全局组织owner或认证联盟能授敌方职位。
+
+P6“封印苏醒仙帝”明确谣传，不改成客观已复活；P15–16是等待者的两种推想。P34东部归四圣尚无确证，直到P52叙述确认才去不确定。各月数、一年半、近两年及两年各保，不强算同一起点。P41–45连续公告保不提前闭引号，Demonic Adept／Zhengpin Thunder Immortal与life-soul沿本人当前准根。P49多数命魂被收/越高阶越强征，不写全体统一交魂；P54恩怨未因均衡消解。末段训练术沿本批TECH87完整R5条件，不称王林已完成九变。无未闭局部hold。
+
+## SU1073 已完成
+
+完整59段及题名 The First Mysterious Transformation!，09:35全源逐段对回、纯英连续顺读完成；P58 no less excited保比较下界，P51不把一千多缩成little over。59/59结构验证通过。
+
+P59原完整carrier逐字接本域 `local-issues-01/adjudication/two-source-carriers.md`（5952B，841F752E408787456CD865A3AFC40FC774D5F2027AFB4C6415B120F3A3E87057），本人09:13已完整读其全部处分，现在按本章完整语境及P58–59核适用。该裁定是有条件采用：补not否定觉醒的充分性，不证明首变为全书唯一必要条件；原肯定面可在当前两醒者语境重申归属，不宣错字。完整必注如下：
+
+SU1073P59 reads 并一定是圣皇, with no negative 不. The translation reads the contrast with 但…则必 as ‘did not necessarily,’ supplying a negative that is absent from the Chinese. The affirmative alternative—that awakening itself certainly makes one Sacred Emperor—remains a genuine competing reading, even though it makes the following contrast less distinct. The source is unchanged; the English does not establish a corrected Chinese text or a general rule beyond this narrative statement.
+
+本章九图腾、八次压缩、九世象征及第一变层次沿已完整消费TECH87/88与R5；第八图腾此处开，不写九变已全成。P24消散与P26压缩各依源不统一物理解释；P21仿若将要融化了一半保半/将要/仿若，不静校为一般。P34随机在此依显然时间接续表达then，不造成随机选择程序；P35在没有多说承不再说话，不补新事件。
+
+雨界仙晶沿本批已读ART287／AY345的Rain-Realm Immortal Crystal回称；名字不同于泛晶材，取得仍未来且清水消息仅perhaps。P9全杀与往往击杀、P16众知与P17–19不服者同时保；不能将团结传承气氛写成全员认可。P43恐怕三个月与P44第三衰必死分句强度各保。P47不瞑目保身体意象与未竟传承忧惧，P48含笑九泉作go smiling to his grave，取死亡归宿的普通修辞，不立九层冥界或证实死后状态。唯一已裁源面已闭，本章无余hold；1072仍独立待P49，不连坐本章。
