@@ -61,3 +61,31 @@ Call the Wind / Summon the Rain本次有效ABILITIES20/22、原P255/413/415和C2
 剑鞘沿本批已读AY85/95/126：本场五把/试第三把照原，不补第五所得、不替成另一个Spirit-Offering Sheath。锈斑四处，左手锈灰和第三目本源两种试验分开；可灭禁不等破解全部禁制。禁眼沿本人731实读CULTURE175 the eye of a restriction，本次八处与机会条件皆保，不变通用八眼阵。
 
 P1花絮依种植/各色与P13花丛花海作flowers普通本职用法，不静改中文；P13所以/顺序间依同句顿时及动作承接自然成句，不凭字面造新时间排序机制。P37仅如村姑外观，不补门派/真实农女身份；P40大师姐归粉衣女子且should非担保。P59女子对战力/修为隐藏或突破的疑问、P63–65所见与假设拆障视野、P71似在学习都保声源/模态。两人压声争宝到王林弃宝急走的叙述节奏已连续检查。
+## SU1033：Fighting Back（32段，先于待裁1032交付）
+
+本人04:43:10Z完整消费本域local-issues-01/adjudication/adjudication.md真A（4633 B／C822D72EC9F50FECD40EE101BA6CC86BAE2B26A1A70CA47020ED47F604F88E06）；P11准确原target_en接回。随后完成整章32段制作，04:48:27Z逐段全中文对回，P5位置/P9主语与P18/32即时动作局部清晰化，04:48:42Z连续纯英顺读完成。2026-10-30T04:49:20Z冻结完整draft，unit 11998 B／C5726EA74CE2FCB0650A5FC7EE001022001397012F031CBEB1E304371D421257，validator零错误；局部A不升整章approved。1032仍仅P45待独立链，不冒已交。
+
+P11必保原整注：
+
+The Chinese has shenkeng (深坑, ‘deep pit’) in the phrase ‘a memory of a deep pit.’ The translation retains the pit image but recasts the phrase as a comparison of depth. An emphatic ‘lasting’ or ‘profound’ memory, as shenke (深刻) would suggest, is a possible reading, not an established correction. The earlier pit remains a possible contextual echo; neither a literal return to it nor a new act of digging is established. The Chinese is unchanged.
+
+比况新添深度关系、原属格/记忆内容关系的损失按真A公开保留。既有实体深坑是可能回响，不证本处回坑/新挖坑；深刻竞争不校中文，未来杀局不是已失败事实。原P/A准确字节不改。
+
+本章实际新核ALLUSIONS current161 NOM3341完整P/A、原最终G28/U120（1033P10无杀尾）及补U151：If others do me no harm, I do them none，不添I will kill them。现P662F3E6CF0034D1A17905DB6E67FA5A760A1A88F81641135EEC2B1C761889C73，原最终A3A75912A1AB36DCAE529406F4B02A1772487B5520D5C8DDDD3ABB82AFEF7D8E9；item FDA4226A565EEB6ECB378D7D39B3F3FD17A59302A57AE31E4861E90AEB356FB9。这只是具体人物反击原则，非叙者伦理认证。
+
+Xukongzi PERSONS51、Ancient-God Hide Armor ART60、Sacred School of the Vermilion Bird ORG59已于本批完整current P/A及必要原用途实读；本次另读ART原AY177和ORG item-opinions7，保护甲受创/非不死、组织非全地区。其它未变准根沿本批前节及本人有效先读。P1护盾抵七成照原，与前章表面张力不擅统一；P8八成杀意判断、P9入口暂知/P15可能赶不及各保限定。P18眼楼局部按可辨眼中杀机叙述，不校中文；P28仿若层层掀去/半透明是似象，不认证肉层剥离。P29许是与第三步理解的自信仍在虚空子声源，P30传奇本源不译成已踏第三步。源中神通全称使用supernatural power、元神original spirit、神识spiritual consciousness，未回旧误形。
+
+## SU1032：Xukongzi's Killing Intent（56段，局部A闭合后交付）
+
+本人56段全源对回04:42:36Z完成，P15长期、P21 qi及P30手印局部措辞后，04:43:00Z连续纯英语顺读完成。04:50:09Z实际完整消费本域local-issues-01/adjudication/source-addition-adjudication.md（5436 B／DD1B999FBF2E67C5E74A00044B24CEF88C045A4F12CE8460E0D8AC69848F782A）及必要P42–48中英邻接。P45准确原target_en未改，整注如下原字保留。2026-10-30T04:50:44Z冻结全稿，unit 18124 B／CB4697CA1C7C0BC17344C8B09641D3106CEFAE1A53376F97D047BC0ED45C5374，validator零错；未重读未变全章，不冒局部A即全章approved。
+
+P45必保原整注：
+
+The Chinese reads bu di (不低, “not lower” or “not inferior”) in Wang Lin's account of the fight. The translation takes the clause as an inability to match his opponent, as the similar-sounding 不敌 would express, following his immediate justification for fleeing. This reverses the literal comparative reading; “not inferior, yet choosing to flee” remains possible, especially in a self-serving account. Neither the Chinese wording nor the factual balance of strength is corrected or settled here.
+
+不低→不能匹敌是实际极性选择，不当自然typo修复；自辩也可能保面子说不逊却逃，这个真竞争与人物姿态代价不删。红丝人形战力不由随后对虚空子的比较证明，兽类/相遇说辞仍王林声源。中文不改。相遇后辩解、暗退与注视错位按全文保留。
+
+本章实际新核PERSONS current51完整P/A与原current-decisions39：Xukongzi整名，不另造Void Master。TITLES Flower Consort根沿本人996有效current阅读，本次实读原AY121；P31只是at the Flower Consort's回忆，不添府邸专名。CULTURE62 devil qi承本人已读现文化后继，不回旧Demonic Qi；神识spiritual consciousness/元神original spirit与本批前节准根一致。Immortal-Burial Pool/Ancient-God Hide Armor等完整实际原用法与current本批已读引用前节，不重抄全链。
+
+P30两雕像结手印非持实物印；P33黑龙记号露、P34王林见、P35对方不知身份泄露的视角差别保留。P43如怕女子仅表象，P45目锁虚空子，P48所谓机会属对方威迫话语。P52护盾未起阻挡和下一章七成被抵两面忠实保留，不暗作同义修补。P55虽说等可辨普通让步按完整句自然表达；P56原朱雀死亡照源为朱雀，不擅改元神，仍虚空子预期，不认证王林死去。
+
