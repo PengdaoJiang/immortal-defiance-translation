@@ -32,3 +32,19 @@
 新实读0078 final-m2-20261015当前P/A第5项NOM970完整选择／继承条件：**Sima Mo**，复姓司马与名墨分界，不并司马老者或把后期司墨子倒入；current P原SHA40F771FC8945E16F997A1D27CB0EEEC772D1552B77771F20106C69B24C04E666，A原SHA1E4EC7984E46F836EDFC44AB53C3B2E48F3CB1BA5AF927B0D6B7B64ABB53B67F。P52洞府归属只在苍松子话内，未旁白认证；后续真实洞府揭示未提前。
 
 P49原“快不走去”按完整动作语境作hurried toward it，不校中文、不新设否定动作；P62“担心其安慰”用well-being保关切借口与护法请求，不把字形改安危，也不增受袭事实。这两处均为清楚局部动作／普通宽义应用，不冒已有源修A。吕称依已准姓名的Lü拼写及眼前借名声源，不并真实吕子浩；庞姓此章仍不补全名。无本章新增mandatory-note裁定对象，未签后六章完成。JSON status保持draft，正式操作仍仅root。
+
+
+## SU1173 — 完整59段／题名（2026-10-30T12:52:59Z冻结）
+
+本人全部逐段中文对回与连续纯英语顺读完成，P6戒指在手不增戴于指、P14忌惮声腔、P39重复句法经局部再核。**A Rich Harvest!**保题名收获／掠夺反讽。庞的肉身被毁、半元神被吞、余半仍活且被拘分层；P23/51斩杀按眼前被击倒而非取消P30尚未死亡，P56仍保王林“killing him”自语。P32命简只是王林防备推测、记忆中未得证，普通**life slip**不添玉材／魂名或并命魂玉简。神念如常写mind remained unperturbed，不静改神色或把所有神念当神识；其余神识用spiritual consciousness、元神用original spirit。
+
+实际新读MATERIALS cultural当前P/A51 NOM979完整记录，主选 **origin crystal**（不是凭元力根拼primal crystal），原`M3-materials-20261007-complete/producer-choices.md`L60和`producer-usage.md`L72–74：雾兽生成／凝实则散、交易报价与各场量分别限定，不增固定汇率。当前P原SHA21382EF533CFEF30D4B27F6162E8309AC0BBF56484D29CB28BDB9391EB590BCE，A779350E85D8269C1F452E2DA4B6EDFF9D587E41FC9DCF11BF99D1999624D9247，完整继承原A。数十万仙玉／五六万元晶、两地图和口诀印记分开；不把封印未开的短剑提前认成具体旧器，鹿形骨及熟悉气息仍未知。
+
+P46–48才由搜得记忆揭示苍松子随意取洞府、真实司马墨洞府另处，不倒写1172对白；P39/41“为王林／还给王林”保叙述讽意，不认证庞原愿赠。指环七层已开、八层大半到本章完整打开，未写第九已破；五彩护光与七彩界不混。P59散魔铠甲沿已读3108 demon armor，不替换回Shenmo Armor抹称面。无新增实质命名／源义hold或mandatory-note对象；本版只加已完成1173事实，前版原字节保持，draft不升approved。
+
+
+## SU1172题名准根后继（2026-10-30T12:54:42Z）
+
+本人制作1174、实读ALLUSIONS原G08时发现1172原题已有准确NOM995许可；先交As It Should Be是本职未消费该确切题名根的偏离，前述把题名只承末句的说明不再支配当前选择，不涂改历史。现本人已实读current ALLUSIONS cultural P/A63（P原SHA662F3E6CF0034D1A17905DB6E67FA5A760A1A88F81641135EEC2B1C761889C73，A59AC8E5AE2FFF2E30310F0ED967430CB607CC1C1CB77F33A7EE93C7CF0EED840）完整item/selection/owner及原M3-allusions-20261011-delegated-final/item-adjudication.md L70、group-adjudication.md G08：**Such Should Be the Way**，保应的should而非is，修真求生原则而非新功法／唯一教义。
+
+SU-001172-r2.json仅chapter_title_en由As It Should Be改为Such Should Be the Way；63段en、所有源锚／metadata／notes指针一字未变。旧冻JSON（20253B／5FA90BB305C8A1DBBA05AD6130A16125DCBE0E2FFB0AAF47DC4A57C21D7F7834）保留在原候选文件，不覆盖；root负责正式版本保存和替换。此为本职回接已接受准根，不新裁／不重做63段自核／不新增章数。本累计说明严格接8013B旧前缀。
