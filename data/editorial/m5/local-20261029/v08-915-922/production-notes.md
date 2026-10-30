@@ -85,3 +85,71 @@ Final comparison restored the exact whole spelling **Lingtianhou**, kept the Ven
 P15“崛空而起”、P22“向前前方”、P45“练成一片”、P47“一生咆哮”原字不动；英语依本段可明的风暴升起、前方目标、四道金光围成环、张口咆哮自然成句，没有替中文校成其他字，也不另造修炼法。P38 “未亡之魂”保为人物讥刺的 soul ... escaped ... alive，不认证辰龙已失肉身；并保王林此时不杀而非无力杀。P18–21 两类法宝相似是王林观察/震惊，不认证黑蝶与其五彩蝶是同一件，也不补玄宝真实身份。P28–29 仅初融、尚未显露全部威力；不把对手若不退的死亡推感写成已经死亡。P43 传承仍是等待机会的目标，P44 女子身份仍未知。P53 约三十多丈/P55 三十丈分别保其表达；P54 震慑源头是血迹，不因箭名将其力量全部改归箭体。六棱、七尺、紫羽及金甲四人/黑蝶九只保持。
 
 SU917 无新增实质 hold。916P18 的独立局部链继续，不宣其已接受。
+
+
+## SU916P18 独立接受后接回；SU916完整稿释放（2026-10-30T00:33:13Z）
+
+本人完整读了本域 local-issues/adjudication/916-mang-robe-adjudication.md（8122 B，2ACF60AE6038D8FF750642EFE24225537D6B6772BE175C7F7940FC6F6523C98E），并消费 counter-review/916-mang-robe-counter-review.md（B2FC6269249C13AE22FE0F936C1DAB53C2411EF14BCF467193751760CD18D2BB）相关完整载体、五路竞争与限度。实际 A /root/adjudicate_su310_local_names 与 P/C 互异。完整 P18 原样接受，无必修；不是整章 approved。
+
+沿本人既完成的53段全源对回/连续英读停点，只回核 P18 及 P17/19/P34 必要邻接。正文未改，SU916.json 仍18492 B、SHA256 9224459A6D7D263556B8C0D1CEA1C9BA4BBADA9A4AF0744262FEE7F5AF79F3A6，现准确冻结供 translation/en/units/SU-000916.json 安装。旧 v002/v003 不抹除；此前“无未决”的过早覆盖已经先限缩，现由这次真实 A 而不是作者自释解除 P18 hold。
+
+serpentine dragons 是本处有代价的龙纹显化，增加蛇形轮廓感、弱化独立服类标签；不是两条辞典已经鉴定本物，也不能完整编码蟒袍/龙袍的制度差别。礼服路线并非因为现场争夺便逻辑不可能，P先前该竞争理由据C/A收紧为不必要地突出用途。纹样数、爪数、底色、刺绣工艺、朝代、爵位和实际龙种全未认证；P18修士/P34金尸不并人并物。后出需依真实语境，不全书机械套译。保完整推视与动作：看似伸手取尸、却好似攻击，不删除“好似”，不从P19嘲讽认定王林动机。
+
+SU916由此已无本案未决，可作为完整draft接回；本批918P49另案只待其实际一句，不受本A覆盖。
+
+
+## SU919 — Qingshui Arrives（完整 draft；2026-10-30T00:36:13Z）
+
+本人实际读全题头及63段，并完成全段中文对回和独立连续英语顺读；校回法宝自行断开心神联系的完整范围，不添加“部分”限定，P32四字保four-character command而不谎称英语恰四词。SU919.json 19755 B，SHA256 54E85E130AC9780FE12953A127C5E1077B7A2BCFB447E9B089C190AA36FD96E1；源critical EBC35CB050EEA70272035B37A7A058677209636C400D64C02B98585283BEBE42；正式意向 translation/en/units/SU-000919.json。本人冻结，不称approved。本章无实际新hold；918P49另链仍待，不相互连坐。
+
+必要新消费（以下路径共 data/nomenclature/batches/attempts/）：
+
+- TECHNIQUES当前m5-eight-source-20261023 P/A /308 Nine Butterflies Become One!、/65 Scatter Beans into Soldiers，实际原 selections/dispositions L310/L67；dispositions.tsv SHA12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F，现A ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959。九蝶逐一合并为一只、四彩后发，不造九个蝶种；散光成魂兵而非从招名强添实体豆子，不固定所有施者兵数，本场数千。
+- ABILITIES当前cultural-20261022 P/A /20 Call the Wind、/22 Summon the Rain；原 producer-inherited.md L255/413/415 与 counter-item-review.md L27/29（F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412 / 73330B1089772B430F86BEB0947B820F7971C6B85E7BEE4F1DFB3D21855D850B）完整用法已读。两门独立术，本地合述不新造另一固定“呼风唤雨”术；形态为实际风雨时自然回指，不每句硬重复全名。
+- ABILITIES /91现P/A Emptiness-Nirvana of Laws及前述emptiness-family exact-field-deltas.json NOM2445完整后继实际读：919P31完整术名，不嵌Realm；P30/35**两翼先后脱落**，不是扇两次翅膀；第一翼粉末使术消失，第二翼连蝶体消散后使诸术复现并转归玄宝。另source-bound-constructions.json（616A63C00834FE923C6A1D33B6C7814594DBAA66AFC116023350D43D4840FC17）919P31实际对应，不将918向箭口令当本术。现A /91明确接受这些v2过程与文化后继。
+- CULTURE当前cultural-20261022 P/A /22 Origin、/143 immortal essence，原P-CU-item-index.tsv L24/L145（C0FE404AF887B498C69B32543EEB2C51A53573EC4A3910496240C6EC5364C280）完整载荷及 P-BZ-use-decisions.md L273（9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D）实际读。L273明确本章所有法宝皆有本源是玄宝的陈说；不升级全知宇宙分类。仙元/仙气分作immortal essence/immortal qi，不混本源。末段只有一丝本源中些许散出，不耗尽或凭空添加新本源类别。
+- PLACES currentP/A /95 the Thunder Realm，保清水本君的在场自称，不凭该句并为雷仙殿，不证明唯一统治者。Venerable Tianbao/God-Felling Chariot沿本人此前已实际消费有效原边；师兄弟关系在本章P24/27才显，不回填917的未知身份。古神一臂沿已读ABILITIES90原producer488/C97：由触须凝成的臂与挥拳，不写成整尊古神真正降临。极境仍本人既准Extreme Realm，不换旧Apex。
+
+P5–6穿越古时的景象保王林恍惚/好似，不证明真时间旅行。P16“一直天空”、P30“刹那间间”、P36“这是这一次”、P43“看到远处王林”、P50“到卷”源字不改；根据本句明确施者/动作及近邻按指天、瞬间、这次转属、远观震动、倒卷风雨自然成句，不另校源。P28无数万年、P24数十万近百万、七龙/九蝶/四彩/两翼次序均留。P38、P40是失箭反事实与预计地位下跌，不写已真正失位；P51昔日故友为玄宝识认，不补姓名或生死全传。P57法宝之祖是仿若；储物袋全称一律storage pouch，P60不松手之毁灭为条件，未写王林元神实际灭亡。
+
+
+## SU918 — The Qi of an Ancient God（完整 draft；2026-10-30T00:47:47Z）
+
+本人已实际读全题头与65段并完成全源对回、连续英语顺读。现完整消费本域 local-issues/adjudication/918-juexiang-adjudication.md（4849 B，2219532B2E662FB655157E85A8E00C689A3A02615A74DB7144E16037043B3A15）及 counter-review/918-juexiang-counter-review.md（2567 B，8E582088BEC9101D808D3A8FDF10B7F1548D080025DEB8511043EBCAF4C774E8）。真实不同A /root/adjudicate_su310_local_names 接受 P49 完整英语与原不可删整注，无必修；仅此载体，不是全章approved。沿旧全核停点核P48–51/P54必要邻接，P49保持原句。另核P18–20，依据已准SPECIES母体不推性别的限制，未冻结正文P19的mother改为the parent Moongazer，既准根校回而非新文化选择。没有重做其余已完全文。
+
+SU918.json 20034 B，SHA256 222BF8616F104EDF34E152E241FBF7B53525F4E00AEDD219B3C1664D517893C3；源critical B8103FC66C85B4C4B3930013F43BF02B8B6DA431165FC2A0E259338116C15646；正式意向 translation/en/units/SU-000918.json。本人冻结完整draft，当前本章已无待裁局部。
+
+### P49 必留完整源注
+
+918P49 原作“绝响”，保留原字。英语取该段惨叫响彻星空的局部声音呈现，没有写成望月的最后一次吼叫或死亡宣告；P50 指向此声，P51 仍写惨叫回荡，P54 又写吼叫达到巅峰，是这一选择的近邻依据。但“绝响”的终止、绝后或独一声音意味并未完整进入英语；它也可能只是本次叫声终止而后又起，不能因后文续叫就证明原词不可成立。此为有损的局部取舍，不是中文校字结论，也不认证原字应改为“回响”“响彻”或任何别字。
+
+接受上述C/A的收紧：源“绝”本身可支撑本次止息、后又起，不把该竞争斥作无源新增，也不以望月未死否定声音终止。现英语确实损失该可能组织。辞典仅词义范围，不证明作者借用或校字。实际查阅的教育部重编辞典“绝响” https://dict.revised.moe.edu.tw/dictView.jsp?ID=97395&la=0&powerMode=0 （2026-10-30）不替小说判定。旧小字典检索未成功取得正文，不冒作已读正证。
+
+### 必要新准根与本章条件
+
+以下原件均在 data/nomenclature/batches/attempts/；current P/A承接本人已读同版，不复制旧全链。
+
+- PERSONS cultural-20261022 P/A /27 Chongxuanzi：完整现行文化后继及原 inherited-decisions.md L135已读；保整体号音，不拆姓。Twofold Mystery是具有文化理由的竞争路线，不因道教背景便禁止；当前保音损失显义。宋儿不并名。
+- SPECIES current P/A /25 Moongazer；原 M3-species-20261007-complete/adjudication.md L15（0C09020A68CF94B37A2DEC0A3A88CA942721D7AD18521A7DC11C8790A0322163）明确小体/母体不推母体性别，已实读用于P19窄校。小型多只不是另获新物种；P34过半死亡到P51剩余全部死亡分阶段，不把主望月也判死。
+- TECHNIQUES m5-eight-source-20261023 /68 Ancient God Star-Shattering，原 selections/dispositions L70完整条件已读，当前A ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959继承。七颗星点在其身体外显现、随后一颗崩溃，不凭术名把外显七点改成天体星辰或新增永久星级。
+- ARTIFACTS /113、OTHER /14现行Emptiness-Nirvana后继与 source-bound-constructions.json（616A63C00834FE923C6A1D33B6C7814594DBAA66AFC116023350D43D4840FC17）实际918P26/27对应已读：箭属secondary Emptiness-Nirvana grade，P27“极”保ultimate treasure而不校“级”；原说九品、失去八成、尚可炼成八品三层各留，不拿别物的二品构式套本段。数与炼制前景是重玄子说明，不认证客观必成。P2口令Emptiness-Nirvana!不并919P31另一完整法术。
+
+题头qi为普通古神之气，不创另术。P20“汗毛…全部打开”保every fine hair ... open up的原面怪异，不悄换毛孔；P21第四星仅有凝实迹象，非已成四星。P24近实质手指、P25可崩裂纹路，和P26自信/P61伤势估计依说者时点，不调成统一全知力量表。P39箭壳碎裂、P42内箭三寸对外箭三十丈保持；暗血鲜艳是好似新染，不替源证新鲜血。P30集体吐血包含王林；P19数百上千为hundreds, even thousands，不扩大成几千倍。P63暴怒致伤是炎雷子对前辈的劝说，非永恒规律。当前P/C/A的接回不校中文、不升级本draft为approved。
+
+
+## SU920 — Pursuit into the Moongazer's Maw（完整 draft；2026-10-30T00:48:43Z）
+
+本人实际读全题头及61段，完成全段中文对回与连续英语顺读；冻前仅消除P16双重所有格，Ancient God's arm保实际归属，邻接不添施者。SU920.json 19203 B，SHA256 B2702A6BD977ECC4CDD7599CB0AA071144BC305F68F14AE68C84B7A7EB1FF05A；源critical 21938F04FE851596A2810F79495949BA4081AC67C9D7C6A3A2A6634E35C696C4；正式意向 translation/en/units/SU-000920.json。本人准确冻结draft，无本章新增实质hold。
+
+必要新读（共 data/nomenclature/batches/attempts/）：
+- ABILITIES cultural-20261022 P/A /92 Emptiness-Nirvana of Spellpower，消费现完整item及emptiness-family/exact-field-deltas.json（FEDBEC87DA38EA626954F7849A1BA3734CADEFF9DC5FE3A5ABF0C112024B51D7）NOM2446完整后继、原producer-inherited.md L490/C99。源法宝爆散成白气向魂兵攻击，不混Emptiness-Nirvana of Laws、不添Realm或普遍绝灭机制。/93 Poison Fire、/94 Burial Earth的完整现P/A及原C100/101已读，毒火不从名字即宣致死，葬土是本场术而非普通埋葬或另一刀名。
+- PERSONS cultural-20261022 P/A /104 Yimuzi及原inherited-decisions.md L157实际读：整体号音，不拆Yi姓/一棵树物种。罗天远古修仙家族第九长老为当场自报职位，不改为九阶修为或族中仅九长老。
+- ARTIFACTS m5-eight-source-20261023 P/A /203 Eight-Petal Lotus Pedestal及原AY artifact-naming.md L333实际读，八瓣/摘一为七瓣的同物关系，不造八座莲台或外加坛城。本章“炼化台”没有由这根取得校成“莲花台”的许可。
+- SPECIES cultural-20261022 P/A /22 thunder beast及原decisions-inherited.md L33实际读：具体形态/演变依时点，银角金角不泛立等级；本章王林手上雷兽、清水拟形及后雷仙殿关联不全并实体。
+- OTHER cultural-20261022 /8 chief soul完整现P/A及原BP literary.md L163（F0BB3B134C3F598D8DC21E23EBED419F4FFE69C6608DD9A41113F61168012F9D）限魂幡主魂；/50 principal soul当前所指另七彩三魂。P58非该两物，用普通功能句the powerful soul that held sway within the fragment保“主”与想来推断，不冒继承同owner或新立类名。此乃具体叙述，不因没有整旧英文增gate。
+
+### 源面、条件与叙述范围
+
+P13确写“仙君崩溃逃离时”，英语保at an Immortal Lord's collapse，不默校仙界，不补该仙君身份或崩溃物态；只保此句所说的逃离旧事。P21“炼化台”译a refining platform，P23“莲花台”译the lotus pedestal：保两面，不认证另有第二实体，也不因同一女子而校字。P22“摇摇”原面留存，不硬添实际摇头或手势；英语cast a glance依本句目光动作，远处已在P21。P24葱葱玉手保slender, jade-like hand的形貌比拟，不认证玉质肢体。P25“解”“封”两字化两道封印的原中文计数保two characters，不声称英语Unseal有两词；P3原作“四个词”，four-word command亦承原语计数，和919“四字”不替中文统一。
+
+P27金尸化血肉巨龙到此才发生，不倒灌前章；解除封印与原五符仍限制尸身的并存照原时点，不擅判解封全部无约束。P28一路拉近魂兵是面对仙术的应变，不补每兵自愿；P36无与伦比的杀气、P39嗜血与P40本场择路保清水具体反应。P47王林由脚进入体内，不和众人经口强并入口。P53炎雷子未进入、要留主战；P55 can keep you safe是人物许诺的能力，不改为已确保安全；P56猜到用意/P57未再思索的边界并存，不认证全部动机。P61只开始找散落修士，不写已集结。Extreme Realm、Origin、immortal essence/immortal qi、original spirit、spiritual consciousness、storage pouch等沿本人此前实读有效根及本处义项，不引旧变体。无新独立称名或未经接受源校；此说明不把整个draft升级approved。

@@ -66,3 +66,15 @@
 - OTHER74 current原raw／旧W47是Five-Phase，但本人实际读后出`M3-N2N4-20261011-OTHER.final-20261013-adjudication/adjudication.json`（16C3DD21A329FA7A4D0DC3936170C37E2483BC0B47E2B06015DA2BAF7D748E0B）/74的独立明确Five-Element spirit constitution接受及同域use-adjudication／n2-adjudication必要体质、Elements和专业比较条件。现文化A74继承它，非机械错/非本轮重裁；P44仍王林识认，尸身a body层面与体质／五战灵／红蝶分开。
 - Summon the Rain沿912新读ABIL22及原producer255/415；P8明确首次真正亲自施展，不从既有晶体／尝试提前承完整掌握。P16雷意thunder intent没有用普通thunderous抹去意；本章未再开882旧已闭链。元力／仙元／仙气分别primal power／immortal essence／immortal qi；P15天地逆转及雨之生死为比况，不添星空真实地面或时间术。
 - P34所有尸的窥涅后期陈述与P40银尸净涅初期并存，照当地展开不静加at least／重排十八具数量。P40两条链保原数而不添分配规则；P42明五纸符不泛金符皆纸。P50原一条道理在追击／铁链强开路径中作a path，属清楚动作语境取读，不修改中文、不借成一般“道理”新术；P54绝响作当地耳边尖声，不认证绝唱或死亡预告。P49仅拟夺力之传承，未添古神幼子已死或已得手。
+
+## SU913 — You Do Not Know Me（本批最终补交）
+
+55段及题名原已于2026-10-30 00:19完成逐段全源对回、连续纯英顺读。00:36本人实际完整消费本域 `local-issues-01/adjudication/adjudication.md`（4551 B，SHA961A099B4E3899641FF5D751CC4E6A4831067D0710220F19A64BF13EEBED186B），按原P唯一完整P38/limits接回，核P36–40必要连续性与完整注，不重跑未变55段。P38正文与原P target逐字一致。冻结UTC 2026-10-30T00:37:47Z。source SHA `BB6A471E49F3E4FE459139C03882863E10FC8231E35739CEE8D552919A85E80E`；JSON 18379 B / SHA256 `F26DF2A4D448C9EB0679229D20A0D082D6E91EF78FD432A35E5235F8C4A2FD67`；validation-only零错误。至此本批8章452段均由本人完整制作、自核并交付draft，非全章独立approved。
+
+有效A为 `/root/adjudicate_su310_local_names`，C为 `/root/review_heavenly_prison`，P为本人；conditional关系补义、递进损失/竞争不被accepted消除。blood transit/blood-transit art继承TECH148/FORM65，不换Blood Escape、不并欲念血遁成本；Thread of Sky仍当地旧试场回忆，不另造峡谷或当下重赛。P20 Exchange Places已有ABIL75完整原用法；P21–23时间似停明确只是错觉；P41双鱼形的Dao-intent不改为另一元神，P47主身/分身所用Origin层次保。
+
+### P38 必保完整源注
+
+SU913P38 reads 不但万不得已, literally beginning with 'not only' before 'as a last resort'; the construction does not form a clear conditional clause. The draft reads the passage as reluctance to use blood transit unless driven to it, in light of P36–37's costly escape. This supplies a conditional relation not unambiguously expressed by 不但 and does not preserve a possible additive emphasis. 不到万不得已 is a competing possible reading, not an accepted correction to the Chinese.
+
+原P/C/A只裁本段与注，不把其他54段或题名升approved。P39未说完即被P40王林大笑打断，声源、故意颠倒功劳及人物恨意均保；P51女声君/妾的先闻后见不提前添其身份。其余旧准根与已实际完成自核沿本批前记继承。
