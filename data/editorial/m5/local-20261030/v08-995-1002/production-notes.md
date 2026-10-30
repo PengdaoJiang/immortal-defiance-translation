@@ -1,0 +1,41 @@
+# V08 SU995–1002 production notes
+
+真实正文作者 /root/complete_su219_221_drafts，Astra/xhigh/ordinary；仅本人实际制作、自核与依赖记录。当前M5完整draft合同沿docs/workflow/translation-production.md；非全章独立approved、非M6。root唯一正式安装出口。
+
+## 输入及范围
+
+2026-10-30 01:54:33–52 UTC本人完整实读995–1002八题515段及994P45–62接缝，核八稿正式缺席。生成原件仍data/source/history/zh-critical-B180D6461297.txt（B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0）、paragraphs-BFB1F7BD9B4C.jsonl（BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD）、source-units-8E0A7047DCB2.jsonl（8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141）。不使用既有英语版；后章尚未交不预签。
+
+## SU995 — Whose Statue?
+
+本人67段/题名完整制作，02:03:07逐段中文全对回，02:03:33纯英连续顺读并回核自修细节；2026-10-30T02:04:30Z冻结，validator零错。unit 19759 B／SHA256 3A0401620A045A5E13C695C4C5065FE669EC9C1F1C8F360D75F810D69F4ECA80。
+
+本批新增实消费TECHNIQUES.m5-eight-source-20261023当前P/A363（P E70E305BD0617ECD62BEA245B0B913242FF8751EC051C7F43030B25ECD1C40BB；A ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959），原delegated-final/dispositions.tsv365、准确original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv365和最终A G1完整条件：Immortal Art: Void Rending保当场低喝、空间攻势/穿身无效，不并破虚传承、不因名称认定有效伤害。原A 7C4313198B3431E229A969D097ACF803B271142E86B1464A3F6D2D323D5AE2D6；dispositions12E86B52AD642C3C472ADD23BFF405784CAE7F982A39C2DEDC424C1463E9838F。定身术沿本人原已读准根并本次核57行Immobilization Art，非Body-Stilling。
+
+PERSONS当前P/A23、31及原current-decisions27/32本次实核Qingshuang/Yanleizi；保整名、尸体与原人层次，不预揭女子身份。当前P766E0B82A7CB18CB918AE7BF5DD019F28198F8634AD450B94BF4B78ABD46D21E／A6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9，原件82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478。Origin及primal power/spiritual consciousness、无连字Nirvana阶段沿本人已读未变有效根；本次核BZ77和PLACES W398的Luotian Star Domain，未把技术Origin泛成一切根源。此前同作者971–978真实读取记录可作未变根导航，不宣别人已读为本人。
+
+司徒援手的回叙/未言信任、女子杀意消退但仍危险、王林独入和比较第三步老者的主观感受保留。九雕像八围一中，不提前点出青霖；雕像不可知材料、静止龙纹的威势不写成活龙。P24原『白碎裂』按同场白玉瓶碎片自然成句；P30『在哪里』、P38『之前』按完整句清楚指向当地与两人之间承源，不修改中文字或赋新机制。声量/即时动作随实际语境保，P19不新增侧向移动。
+
+
+## SU996 — The Flower Consort
+
+本人71段与题名完整制作，02:09:01 UTC逐段全中文对回、02:09:19 UTC纯英连续顺读；2026-10-30T02:10:00Z冻结，validator零错。unit 20809 B／SHA256 9D35A82D10498DD50D9D1E8683DFE30E47D403BD82D90095262702EF7DAAA4B4；累计138段。
+
+本次实际消费TITLES cultural当前P/A64、272及原AY producer121/组共同限制、最终A AY04（P8D258916231180A046F56A01C8894987694F81857F4C2F45EF88212FDA34845D；A3D8D169E8DA9B892C0D419852AD672191B70D2A13220A31CBE04AD12C67D306C）：Eight Consorts为群体，Flower Consort为个人旧衔，The Flower Consort is dead保身体死亡/身份绝断歧义，不替她解释成仅弃妃位。Hanyan沿本人939既准链并本次实核PERSONS157/原49，整名不拆姓；称号P的韩烟字样不拿来校源含烟。SPECIES89当前P/A、原decisions-inherited110/producer52及最后A完整必要覆盖：flower immortal小写类名且有灵性毒物，不能拿称号包接口Flower Immortal冒物种专名或把花妃全局等同所有花仙；她不能离府及王林感知不到的视角限制保留。
+
+CULTURE当前P/A49/184/186及BL242/297–298实消费coming to know the Dao、defiant cultivator与本场dare defy the Dao：朝生夕死保born at dawn, dead by dusk，不改经典闻道足矣、不给三次实步升第三步境阶。既本人旧有效文化根继续，非再裁整包。ART当前P/A75及AY218/250：key to the immortal mansion表面、化青烟入黑石、黑石非令牌，不全改Token或强并别处水晶/紫令。当前P6F8B859A26F2A3ED8CE789524CB3F9ECE471187A8F3B55925F393FC22B42F7DD／A32064F5F3B5EAAD29B1B097C17D9A3A75E537604916615353E016410CE6C2CC6，AY5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6。
+
+衣光/花变与星景非虚幻分别归叙述及说者，四入口同开仍条件；只此府操控除大厅，不能扩大到全真府无敌。P1不补雕像石材，P65不补伏卧姿态，P61运转不自动物理旋转。无新增局部hold；1001/1002另案不影响本章。
+
+
+## SU997 — The Heavenly Realm of Immortal Spirits
+
+59段/题名本人完整制作，02:13:56全源逐段对回、02:14:27纯英文连续顺读；2026-10-30T02:15:12Z冻结，validator零错。unit 18915 B／SHA256 3BB5FE29CEEAB22875FE3EDD19E5BB768E414EDE663BE6C7D75CD43138F48E80；累计197段。
+
+本批实取消费PLACES current P/A114（P D0792B0B36D25608C3D5231BCB552126C6B3408459702C967A22EC16CCF32948／A CB9D7C561C3D25F3550C6206BF458AF11DC57616C7CC90F1593B1FEB43F58E10），原AY producer53及use-review的7081/7083–7093/7096–7099组、最后A采用顺序：Heavenly Realm of Immortal Spirits是同域旧名/恢复名，非第五大仙界，Immortal Spirits不认证居民皆独立魂体。原AY producer0B7B4B91B6DCFDEFA6101F369B640BC3F27FB629CCC9A7051EA9CE80C83BF78A；最终A4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93。P55似乎/后几处顽固妖气及P56景观总说全部保留，不能由恢复制名删例外。
+
+0080 next-locals current P/A53/54实读Wang Wei/Hu Juan（P D72F27F656EFB435A9371730016CECBD140B9347A391718214B20D3D5803F692／最新dot-20261028 A90C8F9E90978252ADD0820036D604B6EBCD63CC2308379A46CEB9D7F991BBEA4），原姓/名各自人物界保留；PERSONS51/原current-decisions39 Xukongzi，TITLES原AY251/最后AY07 Cloud Immortal Couple，读者已知而王林后才认出不提前添加。紫影本章只熟悉感不揭周佚。
+
+P18 Spirit Yao Commandery是本职对灵妖郡的透明构件应用：既准Yao Commandery结构（W332/354，AY39/52与郡/城层级用途）加普通spirit保灵；未取该整名旧英语，不冒已有独立head或新owner接受。源地名/郡级保留，不将居民判纯灵体或新机制。root02:13明确此类无新文化/身份判断不另设命名gate；真实后出同名/灵义冲突仍限定处理。
+
+光柱四方/第三第二第一府分开；首近三成再被压到百里是进程，不整平数量。树恢复原形非灭树；black/white虎不新立族名，草青色以green自然描景。九霄普通最高天空，乾坤普通heaven and earth不新命宇宙。
