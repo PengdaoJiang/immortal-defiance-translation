@@ -2,6 +2,10 @@
 
 ## 当前执行入口
 
+2026-10-30 18:28 UTC：可写仓安全提交 0f16c3e2cccd99a8a0ea63a6471ad5523d33a4bf（1322 / 77671）已完成 Drive 原字节回验。Git 增量 15ZlqEffMgzPyAVUHBHrjEdJXabXiea1a，170198 B / SHA 926ac33448859fcf35734a7a9609bfed25dbfdf70b280e89175f7f6dcca53d35；WIP 14yziQizIAoB6kRrEd4RHcy1URHrnQERA，187932 B / SHA 526399ac082b881955e1095b2bb68ea8c962115c407ce8eae8eaa834d4932c17，48成员核合，依第十五及1816 WIP。回执 1bEt-sljbmFNwR_mnERnzwnREAlwCG4Hh 已raw核同。捕 18:25:00.941967–03.062105 UTC，末变/新文件0。Git仅需第十五固定HEAD→本增量，不存在1816 Git增量。
+
+当前唯一仓在 .，最新备份输出 [historical staging path omitted]，旧仓只读。新备份工具 [historical staging path omitted] 已根实捕使用、独立技术窄核，SHA 78fb2bc9f509265a8aac56e38ca356bfd7e154025b43414bf245e365afdd2010；不再执行旧工具的旧仓捕获。shared旧候选键不变，新恢复候选只明列目录，需增加新范围时准确添加，禁止宽扫tmp/home。1318/1322已捕后正式接回，1324份 / 77772段，后出另备。1339–1346只给 /root/resume_1315_1322_drafts 新作者，未交不计。
+
 2026-10-30 18:24 UTC：环境恢复后，原四作者任务不在可接续列表，旧身份 followup 返回不存在。原 root 继续作为唯一主任务与正式写口；新四名 Astra/xhigh 作者分别接续 1307–1314、1315–1322、1323–1330、1331–1338，保原作者锁和已完成核读责任，不冒原身份。独立 C/A 同样使用真实不同新身份，已有有效 A 不重裁。
 
 旧仓位置不在新会话可写根内，升级执行两次均在命令启动前失败（执行器 bwrap setup）。未变权限或读禁止目录。将完整仓库复制到当前授权可写工作区 .：35628 文件逐 SHA-256 全同，Git refs、HEAD、status 在写前相同，完整历史/LFS 保留。此后仅本路径为正式施工仓；旧 [historical staging path omitted] 副本保留只读，不再写入，不启动第二主任务。领域引用仍项目相对路径，Git 历史读取不改。
