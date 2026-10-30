@@ -77,3 +77,21 @@ PLACES104 NOM835当前完整P/A、原W producer566/572实读：the Kunxu Star Do
 P5原后背刀，本处只写the blade in his right hand保刀物、持手、横扫动作，不把后背强译为背后持刀位置；本人另对1058P15、1062P26明确厚背刀作当地连续参照，但本句未补thick-backed，也未校后为厚，后背这一不稳定修饰未显译，非另造兵器身份判断。P15铺展空按已明竹简展开的普通句法写unfurled in the air；P31他在连续木冰眉内心/短剑动作中用she，未另造男子；P36/P44柳眉仍Liu Mei，不擅统一Mu Bingmei或重裁关系。P28这些年与P29无数年来照各自量感，不改年限。
 
 P39八星保命击威力未知/想来不弱，P40即使两半未合也可用但须足量古神之力；P41长时分身/本尊分开方案未实行，P46后五颗星依序黯淡但不碎，P49可补充条件仍保，不称降为零星/已获整八星修为。P51几乎与千丈范围保，P53只当场目光压塌抬起的百里地面，不提前认证之后击杀。普通旧original spirit、primal power/original qi、Azure-Light Shield等准根继承本人先前有效阅读，不冒本章整句旧A已审。
+
+## SU1064／SU1065：两名真A闭合后的完整交付
+
+本人1064全56段05:28:14Z逐源对回／05:28:34Z纯英文连续顺读，1065全65段05:32:22Z逐源对回／05:32:43Z纯英文连续顺读的真实停点继承。两章工作稿英语未在等待中改写。2026-10-30 09:01 UTC本人完整读本域 `local-issues-01/adjudication/two-name-surfaces.md`（10385 B／FDDDBFC8300B9C846AB090FFB8D713E364C426D0D9A25BE59ABE835BAF76D08D），核准确P两完整载体原字及必要1064P27–31/P54–56、1065P10–14邻接；未重复全章。局部A接受不提升整章approved，本人以完整draft交付。
+
+Chendaozi／Fenchenzi保准确两源面，1064P56浮风子与另一伤者的局部二人不删，跨段同指未知不反写成同人或确定不同人物。P2/P4误报锚已早撤，本次确为1064P56／1065P12。完整共用必保注如下，对这两载体共同适用，不仅是音写注：
+
+The Chinese uses Chendaozi (尘道子) in SU1064P56 and Fenchenzi (粉尘子) in SU1065P12. Both name forms are retained. The surrounding battle provides context, but their relation to one another and to Fufengzi is not settled here. The translation neither corrects a name nor establishes that these are separate people.
+
+天运色当地旧正面已本人实际读：`M3-persons-20261007-complete/use-review.md` L39（BBA64C564E273F7C5D2E9BFBD1327655040A5741FF248EEA6CC33D888131124E），同目录原A（3415B2C2D81753D6548150B3CB2C43CF9FA16E29CE108C437821808AE61DE2C1）的采用/排除全段，及最新PERSONS cultural A9（6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9）的完整继承。1064P29首提Tianyunzi、后his/he沿明确同指，不造Tianyunse，不校中文字或全局新alias。根技术定位为导航，非冒本职未读。
+
+1064保敌先分数十／后十几个、雷吉在元神身后阻挡、护剑碎而四花瓣仍被包未知，并非自动全毁；Nine Springs死亡习语沿原BL-use17写beyond the grave，不另接黄泉术。ART81单件primordial sacred artifact与912 Void-grade宝物和825 secondary Emptiness-Nirvana分别继承，不回退不同根。1065塔山受传承是Sacred Ancestor of the Talisman Clan，current TITLES246/原AY57及final item193已读；P28/P31均二十六保原数。P44 Little Lin沿本人先读WANGLIN当前0完整有效用途，P53父母后源仍王林，英文仍Wang Lin，不暗校Wang Ping、不添实在第二肉身判断。末句先杀权为愤怒发话，不赞许或改成保护承诺。
+
+本轮只接已准局部和整注；原两工作稿及P/C/A不覆盖。最终结构验证两章121段/两题全覆盖、源SHA/顺序无误。与前交292段合本批八章413段全部本职完整交付，非全卷P或M6。
+
+- SU-001064：19045 B／5D3B683EFE11C5B43BEB01AE549BD165B2E44A6ED6D9F66BE2795BC193A96AAC。
+
+- SU-001065：20309 B／D74647B9530B6D9FBDA78FBF96BCC85DBC50B0FA4E8592F5346655276E4DEDC6。
