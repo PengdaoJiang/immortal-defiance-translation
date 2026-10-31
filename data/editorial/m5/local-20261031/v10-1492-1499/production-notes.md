@@ -1,0 +1,93 @@
+# M5 V10 SU1492–1499：当前作者生产说明
+
+实际作者 `/root/resume_1323_1330_drafts`。本轮沿原真实身份；root唯一派工、正式写入、ID及commit出口。候选目录仅本批scratch，拟正式说明域 `data/editorial/m5/local-20261031/v10-1492-1499/`。不得把本文件或native valid当独立整章文学接受，不启动M6/M7、全局改根或未授范围。此前SU1468–1475的冻结稿/说明/原责任全部不动，已装8稿488段本人10:42只读逐文件cmp全同。
+
+## 版本、实际范围与已完成阅读
+
+10:43实际读M5合同 `docs/workflow/translation-production.md` 及卷计划TR-V10：SU1468–1603、136单元/8010段；当前只获派SU1492–1499。10:43–44只读调用原生 `_current_corpus_for_assembly()`，当前生成critical总SHA B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0。选定9单元全部元数据/段落与既有历史原件逐字段同，未另改中文。有效源原件：
+- `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`，80836528B / BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD。
+- `data/source/history/source-units-8E0A7047DCB2.jsonl`，1370066B / 8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141。
+
+| SU | 实际章 | 原题 | 段数 |
+|---|---:|---|---:|
+|1492|1502|猎幽冥（2）|54|
+|1493|1503|猎幽冥（3）|63|
+|1494|1504|猎幽冥（4）|65|
+|1495|1505|炼！|58|
+|1496|1506|本命之兽|56|
+|1497|1507|封灭族祭坛|62|
+|1498|1508|卑鄙！|67|
+|1499|1509|这一战！！|70|
+
+合计495段；SU号不是章号。全部heading normal/flags空不意味着段落无patch：1493P30 GLOBAL-0129、1494P45 GLOBAL-0112、1495P17 GLOBAL-0188、1499P49 GLOBAL-0196按当前生成字节消费。各source.json为scratch精确阅读视图，正式证据仍以上领域原件；不将阅读视图变另一永久原件体系。
+
+本人10:44:04–10:44:13实际读完全部495段生成中文及1491P30–58完整前接：王林单独搜雾，因怕受惊缩隐不用灵动/周瑾联合神识；矿石实为经年排泄物为王林有据推断；取得本命兽需外体、内体和魂三封。后续凶兽反常、吞七彩界、命兽成功、古妖祭坛诈局及水道子布置报复依原次序，不能把后来解释塞入猎取开场。
+
+当前M4 `docs/editorial/translation-style-guide.md`已实际全文读；自然美式文学英语、源声源/条件/比拟不抹、段落稳定对齐。此前本人有效根读的责任及完整准边继承在 `data/editorial/m5/local-20261031/v10-1468-1475/production-notes.md`，以及本职v09各批原说明；不为本批复做全部历史。nav机械命中仅定位，不能把子串血化/神震/地星等误套当前普通句。
+
+## 10:49 首完整稿：SU1492，54段
+
+标题 **Hunting the Nether Beast (2)**，真实第1502章；当前完整候选 `SU-001492.json`，**17647 B / D7F6EB23080FAFD491C6893967218F7CE5200FD49CAF876B14C296D119B8A532**，source critical **2C74FCA66B7FEA0CA61AC3B96256E7B78D4097A23A5A4FF0BE1D8F50AC083626**。无reader note，无本章待决新名/源义链。正文不是因为无注而免审，而是实际未以新读法替换明确有竞争的源字。
+
+实际生产10:46–47；10:47:50完整54段逐段中英自核；随后按源微调烟丝simile、P13“我古神”归王林而非兽的新身份、P21声音不增听者、P41砰砰不误骨裂、P50数万丈不添特定轴长。10:48:34另轮独立连续英文全读，确认猎者收束—冲刺—掌封—角力—抛兽—貌似怯逃而眼露睿智的节奏。两轮为本人真实阅读，不由代码生成声明。`producer-scoped-qa-v1.json`本54段native全覆盖非空无警误；entry_authorized/production_authorized false是validation_only报告，不代实际root授权，更非A。
+
+### 现行准根的实际适用与必要新读
+
+- spiritual qi / spiritual consciousness / supernatural power(s) / Ancient God / Daogu aura / Master Lu / the Luotian Star Domain沿本人前批已完整读的实际当前根，不复活spiritual energy/divine ability，也不把普通岁月变Passing Years技名。P2以灵指引为用手上qi引路的当场呼令，不凭一句命令造固定术名；气息作可追踪aura而非另灵魂。P4没有生机灵动的灵动为动画活性，绝非Venerable Lingdong人物子串。
+- 10:44–45实际读当前SPECIES cultural item29 NOM759完整M2、设计、当前C/A及原 `M3-species-20261007-complete/decisions-inherited.md` L40（51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984）；主形 **nether beast**，活体承载空间非地狱地点。原完整A `adjudication.md`（0C09020A68CF94B37A2DEC0A3A88CA942721D7AD18521A7DC11C8790A0322163）已实读；其旧P短称“仍待核”由原后继实读用途消费，不独拿早期一句当门槛或空白许可。准确旧用法 `producer-inherited.md`（0675DAA0D930A61DE68C9A5A44572EE26EA183FA0EECF186445315A24001674A）L269/271/273完整段已定点补显实读，含本1492–96实际用途：似鲸非现代whale改名、兽灵惊叹非真换种、三封未全不可提前已驯、幽冥呼语可Nether Beast/普通回指beast。标题及P17幽冥是同场猎物省称，采用已准全兽名回指，不译成猎阴间地点，Title Case仅章题语法，正文保持小写。
+- 当前OTHER item26/NOM1200完整M2/P/C/A，及原 `M3-other-20261007-complete/original-evidence/01a115a4-fd20-7ed3-adef-4851dc6fbba5/literary.md` L128，SHA F0BB3B134C3F598D8DC21E23EBED419F4FFE69C6608DD9A41113F61168012F9D，和usage.md L64已实读。**life-bound beast**是兽与主体的本命关系，非种类/familiar宠物；少之字不改种，1492三封未成仍是目标/宣告。原完整A `M3-other-20261007-complete/adjudication.md` 88BE5C33E5D969608D411F2DAE71A19CBFC3ECAA7BCBF1190AE13BF646FA4375已读，不把其它历史返回项当本条否决。P53 life-bound aura为此封掌所携本命气息的当地描述，不追加一个独立宇宙能量种。
+- 当前TITLES item41/NOM622完整M2/P/C/A及旧A行204已读；完整原AY L83并非整P已恢复，而是准确Git **340d9c4e502b9ae3a60f0f9593f50b4d82941674** 下 `data/nomenclature/batches/attempts/M3-N2N4-20261011-TITLES.cultural-20261022/current-assets/M3-N2N4-20261011-TITLES.final-m2-20261015/exact-P-scope-handoffs.jsonl` 一基record42 `/effective_sources/strategy_P/complete_line`。本次实读完整原行：an Ancient God of royal lineage、相邻a royal Ancient God；非royal god职位、非世俗Wang imperial clan。P33准形嵌入本人封兽宣告，Daogu传承力量不造新王族等级。
+- 当前FORMATIONS item27/NOM897完整M2/P/C/A及旧原 `M3-formations-20261007-complete/original-evidence/01a11487-b554-7472-adff-ac8376b8e09c/formation-renderings.tsv` L29（BB950FEB08F51DF3E605389AD57AAF03CF7B0BB838E9489FF443F10B8E5CEBA7）和原完整A 01CE8576A62D41E95F68BF9F03F5569953EA4D51F8DEA6555709AE644BAC0309已读。**Great Realm-Sealing Formation**在P38为隐约出现的网状阵体，不添初建者或把此刻网已完全毁掉。封界之阵描述短形另有明载，非主头自动截断；战争同字不套阵。
+- 预读后文需要的OTHER27/NOM1202完整当前项及同literary L98、usage L89：魂的giant-mouth形与兽体、内界不同；Nether Beast在该旧P明确只是相邻兽名接口候选，实际正文按当前SPECIES小写及已准the beast's soul/its soul，不因两个头表大小写差异另造全局兼容表。此为后续生产准备，不先声称已产1493–96。
+
+### 完整文学判断与留白
+
+P1–12从矿石抽取有痕迹的qi，以气息追踪而不是复活石头或给其新生命；气如烟保比拟。收窄神识是怕引注意，不说神识失效或威压实体变新人物。P13自信、P14仿佛睡、P20仿佛蓄势各保主体与似；猎强者越值是王林心态，非叙述普适法则。压力圈层与上方假设视点保，未转成另有观察者。
+
+冲刺快过声音，后声音追到掌击在P31才发生；不给超声几何另做现实物理修正。P24数十万丈、P50数万丈的实际不同数量照源，不为和谐抬高后数或降低前数，不补缩身原因。此为两个明确数字表面的继承，不是需要推定唯一应校值的新门槛。P29距兽递减至三丈与P49推兽的递增距离不同，不混为同一度量。王林千丈与巨兽大小悬殊照源，不以“抱不住”合理化改掌抓点；P44才具体扣嘴，前抱身的表面亦保。
+
+P33封体宣告有古神王系与道古传承，采用有节制仪式句，不强加thou/thee或神学造物；P34三封全部完成才真正生命相连。P53保本神骄傲自称this god，后me为同人代词，不抹源的身份声气、不写已支配天地事实（命令是未来姿态）。本命气息入体是第一掌延续，不增加第二种封印已成。
+
+兽怒吼如第三步supernatural power不等已测定第三步境；冲击先使王林退数百丈，角力又退千丈，后才反推，不写始终无退。吐血两处保，战意笑声不替他洗成毫无风险。P47似无法抵抗仍保seemed，P52当时恐惧与P54显睿智并列，真正诈逃由下一章明说；不能提前在本章旁白把它标作pretending。这里保cunning是眼神智计，不新判兽已修成人。
+
+## 后续实际工作边界
+
+其余7章源已读，正文尚继续；真问题只按实际承载单位薄P，不连坐1492。当前已识别需比较的源面包括1493P11幽冥之后/口，1496P21八百万丈与双手深处，1498P45金色的灵动/铃铛；未在此擅改中文或凭透明注自接受。1494铭志道经、1495炼空间、1497祭坛、1498/99称衔地名以必要当前完整准根消费，不能从nav头形推全新缩称。完整ready件即时交root；本批未完不把首章交接当结束。正式域放notes与QA后本人cmp冻结1492完整组合，root唯一安装。
+
+
+## 2026-10-31 11:02 UTC — SU1492 formally confirmed; SU1493 held; SU1494 complete offered
+
+Actual producer remains `/root/resume_1323_1330_drafts`. SU1492 was formally installed by root and personally compared byte-for-byte at 10:57:01 UTC: 54 paragraphs, unchanged D7F6EB23080FAFD491C6893967218F7CE5200FD49CAF876B14C296D119B8A532 / 17647 B. This is a draft, not whole-chapter independent acceptance or a claim about a backup boundary.
+
+### SU1493 (actual chapter1503), full63 paragraphs — HELD only for P11
+
+Title **Hunting the Nether Beast (3)**. Entire source read before production; full bilingual63/63 self-check at10:57:18 and separate continuous English read at10:57:34. Polished P4 to retain the narrator's categorical ten-thousand-year maxim, P18 to avoid power-of-power awkwardness while preserving supernatural power, and P46 to keep the Lingdong statue rather than invent a god he worships. P11 full carrier+note is the exact frozen local proposal `local-issues/producer/1493-nether-maw-P.json` (11667B /157DAF0CA7528EDB50E4A7D59EDD80FF28D111BB677882CD4F453110740BFB3D), personally domain-cmp frozen10:57:44; different C/A still pending. No Chinese corrected. P48 literal血浪 remains **waves of blood**, not blood wolf. This is not a new species decision or an asserted script error. Proposal notes are string-valued segment.notes in the candidate.
+
+Narrative choices: the opening exposes the feigned fear; beast spirit is incredulous comparison, not a registered species promotion. The physical mouth expands from100 to8000 toover100000zhang; soul-mouth comparable to a whole star domain appears onlyP37–38. The planets' apparent shrinking and Wang Lin's river/fish perception keep seeming/illusion markers. Soul, physical body, and inner supernatural realm stay three distinct things. A voluntary open mouth is not itself the eventual interior seal; two companions enter the inner realm, temporarily obstructing its entrance, while Wang Lin remains in the soul-mouth. His original calculation failed at the expected flight but regains its objective, not an all-knowing master plan. Three mighty cultivators' combined strike only approaches Emptiness-Spirit power; no cultivation promotion asserted. P63 royal-lineage grammatical form inherits TITLES41, not a new god-office.
+
+Actually read current PERSONS77 NOM1180 plus current-decisions L47: **Venerable Lingdong**, short **Lingdong**, no Abbot or retroactive Gunuzi. Actually read both same-surface 0080 next-locals indices126/136: this is NOM1622/ENT0868 **Zhou Jin**, Fengtian Wolf Clan third-step figure, explicitly not NOM1553/ENT0858 War God Hall earlier cultivator. Name surname/given structure and pinyin source limits retained. Current ABILITIES26/27/31 complete bindings, exact old C rows33/34/38 and full old A read: **thunder Origin / fire Origin / thunder pattern** with owner/development and graphic-formation limits, not the retired diagram/head. Current ARTIFACTS91 complete binding and full old artifacts A read: **Ancient-Breath Leaf** as sealing leaf, not a generic leaf or guarantee of absolute sealing. Old AY selected row323 itself was not located in that item view; no pretense of reading its whole541-line original. No substantive carrier conflict was found in the effective full item/A limits; a missing historical alias alone is not a new hold.
+
+### SU1494 (actual chapter1504), full65 paragraphs — OFFERED
+
+Title **Hunting the Nether Beast (4)**. Full65/65 bilingual self-check11:01:30; local polish to avoid making the companions' cost an explicit voluntary surrender and to make the hand sweep readable; separate entire continuous English read11:01:42. Reader note atP31 is mandatory exact inherited full note, not only this internal rationale. No unresolved new local meaning/name conflict remains in this unit; old recitation acceptance is applied only within its genuine unchanged literary scope, not falsely extended to a whole new paragraph or chapter.
+
+The suspense gives each of stars5/6/7 its own beat; both body and soul seals can fade after apparent success, and only two of three are complete. The apparent iceberg is a comparison, not an actual iceberg. Seven-hued light is ordinary manifestation, while **a Seven-Hued Realm** atP38 preserves一处 and subsequent **the Seven-Hued Realm** recalls that local swallowed space; current PLACES128 M2 excludes assuming all seven-colored spaces one referent. Current SPECIES25/28 full item/selection/A and exact old decisionsL36/39 read: **Moongazer**, not Moon Beast free alias; **Immortal-Chosen Clan**, not Chosen People, not immortal descent. Current PERSONS59 and original L145 preserve **the Willbound**, no volunteer oathkeepers.
+
+P39–63 is the narrator's comic flashback: timid immense beast and trapped Daoist frighten one another; a hundred years staring, ten more years, and later centuries remain distinct without repairing the Daoist's rounded hundred-year outcry. Eyes hundreds ofzhang wide can remain withinonezhang ofthe opening; the asymmetry is deliberate grotesque scale, not normalized. The beast likes the colors twice, thinks a very very long time, and stares; these repetitions carry the joke rather than inefficiency to compress away. The second retreat remains tens ofthousands ofzhang and is explicitly not as far, even with the narrator's tentative memory explanation. Wang LinP64 does not know the entire humorous episode; he infers process/result. The blood-written scripture at the end is a threat, not proof of its rumored divine origin.
+
+#### Exact preexisting recitation P/C/A, no new duplicated adjudication
+
+Current ALLUSIONS62/64 complete records and exact original N3L92/94, U045/U047 plus full delegated A/G15 and old C U045/U047 were actually read. Those originally approve the refrain **In devotion, walk the path of truth**, **Scripture of the Way**, and disclosure limits, not every opaque internal syntax. A targeted necessary look at the project's own1174 draft revealed a later actual independent M5 chain. Allseven complete files of `data/editorial/m5/local-20261030/v09-1171-1178/local-issues-01/` P/P2/C/C2/A and payloads were then personally read10:59:35–54. Their old author/reviewer/adjudicator remain their own real identities; I do not impersonate or re-sign them.
+
+The accepted combination is P1P40+P2P41+unchangedP42 plusP2 full joint reader note. Current1494P29 contains the identical first quotation with new narrator sentence after it; P30 is byte-identical source; P31 differs in terminal exclamation instead ofellipsis only. The English keeps those exact accepted words and the source-specific exclamation, adds only the current scene's explicit sound-source narration, and carries the complete note atP31. See `1494-scripture-exact-inheritance.json` for full exact source relations, all prior locks, complete new carriers, note and limitations. This mechanical relation does not create new literary A; it confirms the genuinely unchanged accepted choice being inherited. PresentWillbound are explicitly speaking, but neither the scriptural author nor an objective cosmological history is supplied. The old P41 syntax rejection and old future-self-disclosing note remain retired.
+
+The full accepted poetic carriers retain **Heaven's Way** and **measureless tribulations** in this recitation. Do not globally harmonize them into the general Heavenly Dao or the special Boundless Ordeal head. Current CULTURE139 complete item/selection/A and full original indexed P row141 were also read: technical singular **the Boundless Ordeal**, proverbial plural use and kalpa/time contrast are conditional, not a global textual replacement license. This present inherited complete poetic choice does not authorize a changed title/root elsewhere. No oldA is claimed to have read1494; the complete new chapter and its added narration are my actual M5 authorship.
+
+### Current candidate locks and mechanical QA
+
+- SU-001493: 63 paragraphs, 19860 B / `9D57842A526C37EB79D8A1EA15927358BBA9D703D51313A83A157F2E7515FC37`, HELD P11 independent chain.
+- SU-001494: 65 paragraphs, 21035 B / `970B8C6F55FF2B8E5C6D967A8ABF75020AB34478B8D80D91E45BE51EC4BF8B0D`, OFFERED after domain confirmation.
+- Exact inheritance proof: 7212 B / `1B06CDFE42D708D9C27EBC5346DED6FB8E35DBA94331D6B317EFF8F9E29D76B1`.
+- Producer scoped QA-v2: 2302 B / `C2CEE7175E8E8F2F99C2F353D006842D23AAFCB3C70F0145B9ACE82164556D4D`. Native scoped validation valid, no errors/warnings; confirms all128 source paragraphs accounted for, not literary approval. Only1494 offered;1493held;1495–99 still production.
+
+Preserves the entire prior9858-byte notes prefix byte-for-byte. Root alone places these notes/proof/QA in the formal domain; I then personallycmp/freeze the exact offered combination. Root alone installs; no source/nomenclature/governance/shared formal file was edited by this producer.
