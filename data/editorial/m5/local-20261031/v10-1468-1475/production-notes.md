@@ -238,3 +238,19 @@ P47惋惜毁法不增已经学会/复制；P50具名我王林保自宣，冷淡�
 对完整carrier额外消费A限度：devotion把狂热角度转到投注之人，但fervor/only respect/as though同段仍留力度与比喻；all the devotion并不取消后文日益浓烈或永久剥夺情感。P46poor in较“并非很足”正面、直接，保not especially rich in真竞争与A接受的有限压缩；desolate非无人、most非全数、small非指定最低天体、光非定周期或核能、depths非宇宙绝对中心。两整注必随，不以注替这些判断免责。
 
 `local-issues/producer/1470-body-A-exact-application.json`只闭正文两hold、保现整稿20048B/3E8D36B8…字节。原全章两轮自核继续有效，不再重读62段。1470#heading新文化薄P/no注尚待不同C/A，故完整稿仍不可装；待该唯一标题链闭合时再报告完整ready组合。1473/74/75原薄链仍各自held，与此A无连带接受。
+
+## 08:35 UTC追加：1474唯一源面A完整消费，63段完整稿可接
+
+此前46084字节全部保留；原作者仍`/root/resume_1323_1330_drafts`，root唯一正式写口。本人08:33完整实读同批1474-crater-P、完整C及A，P5439B/5C19FB4AEF0B33363D6C88F164A0E7A6BE28A29599BB312083CCD690EA8DB4FC；C11262B/AFDA636056B5AE5E4F8B3206CEE64CF5932E4E168276AE1618EE4B026EC8803A；A12462B/4BC2785377C46BE12485EA2426457B03E16F6E702512F00A2186CC8E7B9AA458。三个真实角色沿原件，不代C/A署名。其接受仅P58完整carrier及原整注，不是全章A。
+
+准确比较最终JSON的P58 en/notes全等获准P，源锚、criticalSHA和空patch_ids同原件；原稿无需改字。候选`SU-001474.json`实际第1484章 Master Lu's Mistake!，63段，19586B / **97AD1228B8E7642C16FB79757AAE234C17030AFA8F1506B1269F44FF5526D5B1**。保原07:40:10全63段双语及07:40:24另轮连续英文核读，未重复未变全文。native仅本63段全覆盖、非空且无警误；QA不是独立文学接受。全章无其他hold，说明域放且本人cmp后即可由root唯一安装；目前不冒称已装。
+
+本人接受A的全部实质限度：拳坑—那坑—灌水的连续性优于另层空天结构，但不凭物理不可能或必须有明比喻词排除天空深入地下。crater牺牲真实天空意象可能，原整注只公开选择，不能无损补回；tiankong/tiankeng不成为已证校字。six-tenths保数与向内，不补半径、直径、地壳分母；血腥不造blood-qi。海水连续主语较有据，原“震离的地面”不静改、也不另外造地块飞起。星未爆与更强海啸并存，被牵引不补操水者；大部入北坑、余部如雨，across不等每寸全淹，the sea不保证全海洋离地，海雨不混先前血影血雨。Donglin裸称、the planet及东林/东临的同场指向依原具体准边继承，不全局删Planet、不新建异名。整注必随，所有中文及段patch保原。
+
+接稿证据：`local-issues/producer/1474-final-exact-application.json`与`producer-scoped-qa-v6-1474.json`给完整锁、准确载荷相等和本职责任。此后仍待1470标题、1473及1475局部链；三稿不得借1474A放行。
+
+### 1473 C的实际短形退回：当前作者更正
+
+本人08:33:58完整读`counter-review/1473-two-surfaces-C.md`20374B/0B553B81AE066FFE98C893CC94BD466046801CEE0FF7F8954C57F1F600A2AEBA，08:34定点复读当前WANGLIN item6及complete/producer.md的明确优先级。此前本notes及P称旧use-review L52短形经t片继承而现行已准，这一说法现明确撤回：t片保旧锚/声源/所指/条件和阅读归属，不让已退休英语与choices/representation/local-exceptions并行；item6保既有用法的总体规则没有独立提供Thunder Immortal短式的准确许可。旧L52真实存在但仅可作历史方案，主形Zhengpin Thunder Immortal也不能自动截短。原P/notes所有旧字节保留，本条才是作者当前认识，不假称先前已经承认。
+
+将按同一C提出的窄路径给P5完整carrier＋原整注另名P2，本次由我实际承担Thunder Immortal当地英语短职号提案，非新中文门槛、非重开全包、非强制补源上没有的Zhengpin。联盟/界内及整注、Li Muwan/Xiang clan及其余P5叙事支持保留；P47完整句＋整注支持亦不重开，仍待不同A。全1473继续held，不因措辞未改就提前准。
