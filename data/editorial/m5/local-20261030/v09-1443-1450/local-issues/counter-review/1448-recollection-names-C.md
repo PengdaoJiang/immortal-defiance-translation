@@ -1,0 +1,51 @@
+# SU1448 P54 — independent C of the complete recollection
+
+Actual C `/root/review_1334_source_control`; actual P `/root/resume_1323_1330_drafts`. 2026-10-31 02:52 UTC. Intended domain `data/editorial/m5/local-20261030/v09-1443-1450/local-issues/counter-review/1448-recollection-names-C.md`. Candidate for root placement and my identical-byte confirmation; not A.
+
+## Exact object / actual reading
+
+I read the complete frozen `data/editorial/m5/local-20261030/v09-1443-1450/local-issues/producer/1448-recollection-names-P.json`, **14586 B / `14F72585A6EB9231621416F2A0DB9205BE8B668F2AFAA66D02476A17021BA440`**, including its complete `/carrier/english_carrier`, null note, all competitors, patch boundary and quoted evidence. Root relayed the actual producer's domain freeze; I verified the exact identity. The full payload is incorporated by that reference, not duplicated here.
+
+Current generated SU-001448-P0054 was actually read and checked: **`D72364329F4191B45BB6F4D5241A6DB482A2BE4E808CAD23F37F8F3635736A13`**, in `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`, file **80836528 B / `BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`**. Its P50–57 context was already actually read in my immediately preceding 1448 C and is inherited; I do not redo its distinct P55/P57 judgment. New necessary source read: SU582 P35–49, SU594 P38–42, SU616 P1–3/P30–33. These establish the remembered setting, self-identified 古妖, the address 贝罗 and its distinction from 古魔塔珈, without a whole biography.
+
+I read the exact approved `PATCH-M3-PERSONS-ZH-20261007-BT-11` record in `data/editorial/patches.json`. **贝罗 is the effective generated Chinese.** This C does not re-adjudicate that correction, revert to diplomatic 塔珈, or treat a prepatch naming discussion as current authority. The patch's medium/high-confidence recollection rationale and the surrounding hypothetical voice remain; the English must not turn the remembered cosmology into omniscient fact.
+
+## A newly established positive predecessor for the place
+
+The P's component evidence is real, but there is stronger already accepted **whole-place** evidence. I actually read:
+
+- `data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/additional-adjudication.tsv`, **22947 B / `3BA6ABEDA0319A256052A28FBC5A8FDDDE133103EF1BCD20093585580F0E41B7`**, complete file L65 / C_line72: **妖灵之地／仙灵天境旧称 — Yao-Spirit Lands／Heavenly Realm of Immortal Spirits**, accepted with distinct temporal naming, nine-commandery extent and layered interior/exterior limits.
+- The complete associated `data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/adjudication.md`, **22621 B / `4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93`**; particularly A01–05, A09–11 preserve names, time/voice, geographical layers and the positive additional-name adoption. An initially truncated introductory display was filled with exact lines1–34; no missing section is claimed read.
+- Its substantive retained P at explicit Git **`340d9c4e502b9ae3a60f0f9593f50b4d82941674`**: `data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.cultural-20261022/current-assets/M3-N2N4-20261011-PLACES.final-20261013/complete-package-condition-carriers.jsonl`, **1226539 B / `C1B65D4FC657BF0799266F382E9904A01E7D5DCD895F0C6C0B79172B457BAE1C`**, record5 `/current_content_utf8`, complete applicable L244–263. L250 gives the full Yao-Spirit Lands reasoning, not just a substring; L252 limits the ancient Yao's account to its speaker; L263 expressly covers later recollection including 1448. The latter's old 塔珈 surface is superseded by BT-11, not reactivated. The embedded original source SHA is `C18D25108929D40AFC849686F10B099240230A40D0C8953B48B2B85AD969A064`; the operative retained text is identified by the asset/pointer above, not a missing build alias.
+
+I also read the P's exact two place-original records207/210 through `data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.final-20261013-counter/review-inputs/reading-20261015/scoped-source-views.reading.json`, underlying original **1850278 B / `B1040180257208713E0013AB7635C5A5FD53757D977C46D724D3CCFFAFF5A9DE`**, at the exact pointers given in this P. Their complete original W L315/L348 genuinely distinguish the gate and the nine-commandery region. I read current PLACES271/274 M2/selection/design/item A as well: current P **5497456 B / `D0792B0B36D25608C3D5231BCB552126C6B3408459702C967A22EC16CCF32948`**, A **305580 B / `CB9D7C561C3D25F3550C6206BF458AF11DC57616C7CC90F1593B1FEB43F58E10`**, using the `M3-N2N4-20261011-PLACES.m5-three-existing-20261022` reading/current-adjudication files under the same attempts domain.
+
+Thus this is **bounded application of an accepted whole-place name to the same remembered locality**, not a new whole-place rendering approved merely because two larger names contain it. The P's statement that no independent exact head was found in its consulted interfaces remains an honest search limit, not a contrary global conclusion. No new naming ID or historical inventory repair is required by this C.
+
+## Independent English dispositions
+
+### Beiluo / Ancient Yao
+
+Support **Beiluo** here as one opaque phonographic personal designation. SU594's direct address and SU616's named individual provide positive continuity; the effective patch already settles which Chinese individual this recollection names. Nothing in these anchors establishes a 贝 surname or recoverable family structure. Joining the two syllables gives a coherent single-name cue without inventing a genealogical division, meaningful shell-related epithet or real religious bearer.
+
+**Bei Luo** remains a real competitor. A space can present a two-part name without necessarily proving a surname; I do not adopt an absolute claim that every spaced fantasy name fabricates genealogy. Confirmed surname–given-name structure would favor that route, but none is established here. On this evidence I prefer the joined form as the less structurally suggestive local choice, not a declaration that 贝 can never be a surname. **Bero** or another fantasy respelling could be readable, but changes the sound convention without an evidenced compensating gain. No actual author-specific pronunciation or existing English novel form is claimed.
+
+The complete applicable current SPECIES61 M2/selection/item A and exact original `data/nomenclature/batches/attempts/M3-species-20261007-complete/decisions-inherited.md` L77 were actually read. Original **42619 B / `51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984`** expressly keeps **Ancient Yao**, distinct from Ancient Demon and not a claim about the real Yao people. This class designation remains separate from Beiluo's name; one individual does not define the whole species.
+
+### Yao-Spirit Lands
+
+Support the unchanged exact place form **by inheritance plus actual co-reference**. SU582's eight other commanderies and nine-commandery wars lie in 妖灵之地; the current reminiscence points to that region, not its gateway, a new world or the narrower inner abode. **Lands** is the accepted collective regional head, not a numerical claim that there are several universes or one unified government. Its plural does not conflict with the Chinese 之地.
+
+Singular **Land** and **Land of Yao Spirits** are grammatical alternatives, not intrinsically false. They give no local gain sufficient to reopen the accepted same-place root; the latter also foregrounds inhabitants more than the established geographic modifier. **Demon-Spirit** would revive the actual 妖/魔 conflation the accepted source family avoids. The whole predecessor already retains spiritual coloring without asserting that every inhabitant is an incorporeal spirit. No note is needed to explain an unchanged established place name.
+
+### Rest of the complete carrier / null note
+
+Support the whole recollection. Current 0079 item28 and complete applicable old `data/nomenclature/batches/attempts/M3-N2N4-0079-20261011-remaining/adjudication.md`, **16976 B / `66A59021EB6C4E111836AAA862177DC67C7C3CA134B1F9F61E593E7A1E698CBC`**, preserve **Tripod-Questioning Stage** as the realm, not searching for a physical tripod. Current CULTURE29 and exact P-CU-item-index.tsv L31 preserve **heavenly tribulation** without declaring that everyone reaching this stage must suffer one. Those complete applicable current records were actually read, not guessed from the English. SU582 P37 specifically distinguishes Wang Lin's confrontational route from others' avoidance.
+
+“He said” keeps this remembered account's source. **Ancients** gives the local collective 古 a readable relationship to Ancient God/Yao/Demon; it is not a new timeless race taxonomy or proof that all later historical claims are correct. First/second **generations**, fighting and death, then three peoples arising, preserve the present 1448 recollection. Earlier 582 says first/second classes and splitting: this C does **not** harmonize the current recollection to those earlier words, nor certify that death/splitting/proliferation are a uniquely reconstructed cosmological mechanism. “Arose from them” retains the derivational relationship without supplying mating, three named ancestors or a mechanical conversion process. “First saw” remains in the recalled tribulation setting, not a new all-life encounter audit.
+
+The complete sentence is intelligible without a reader note. BT-11 is an approved source correction, not a new unresolved graph discrepancy needing a note invented here. The phonographic/spacing and geographic alternatives are documented review judgments rather than explanations the dialogue must stop to give. No-note is therefore supported on substance, not treated as exemption from review.
+
+## Conclusion
+
+**Support the exact complete P54 English carrier with its null reader note; no must-fix return.** Inherit the newly located whole-place predecessor with its actual limits; do not relabel this as a newly invented Yao-Spirit Lands name. Beiluo support is local and does not claim an exhaustive search proved there were no prior accepted uses. No Chinese re-adjudication, Tajia restoration, whole-chapter approval, P55/P57 closure or self-A occurs. Root alone places/dispatches; a distinct A must decide this complete P/C object.
