@@ -1,0 +1,9 @@
+# SU1519P58 Fengyi: minimal naming background
+
+Actual researcher/producer: /root/resume_1323_1330_drafts. Access2026-10-31,13:17–18UTC. This is a local proposal attachment, not accepted English and not a new full-book name study. No English edition of the novel consulted.
+
+1. Ministry of Education, Revised Mandarin Chinese Dictionary, 羿: https://dict.revised.moe.edu.tw/dictView.jsp?ID=10649&la=0&powerMode=0 . Actual original page opened/read, lines29–33: pinyin yì; personal name of the legendary skilled archer, identified in this dictionary with the ruler of Youqiong and also called Houyi. This establishes a real archery-name association, not a proven borrowing or the fictional man's identity. We do not adjudicate ancient historical/mythic conflations here. The archer association is relevant because the local man bears a drawn bow; it makes semantic allusive routes genuine competitors, not proof that he is Yi/Houyi or has shot suns.
+
+2. Ministry of Education, Concised Mandarin Chinese Dictionary, 風: https://dict.concised.moe.edu.tw/dictView.jsp?ID=6096&la=1&powerMode=0 . Actual original page opened/read, lines28–46: fēng; air movement and several figurative senses; final sense surname. Thus Feng Yi is a genuine surname–given-name possibility, not forbidden. A dictionary's possible surname does not by itself attest this novel character's surname boundary. No lineage/surname statement is present in the bounded four exact 风羿 carriers read here.
+
+Application: propose whole sound-form Fengyi for the unsegmented self-name; retain the possibility Feng Yi and the semantic/allusive alternatives Wind Yi / Yi of the Wind. This is a literary selection with a loss of visible wind/archer resonance, not the claim that uncertain cultural identity requires pinyin. No appended reader note: identifying him with the legendary archer would exceed the source; the quoted title Thumb remains visible. C/A must decide the complete carrier and null note together.
