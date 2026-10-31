@@ -209,3 +209,199 @@ SU1572/73原自核及held范围不变；SU1579仍未写，仅全部源先读有�
   }
 }
 ```
+
+
+## 第三次完整交付：SU1573 / SU1577，111 段；2026-10-31 18:12 UTC
+
+同一真实作者 `/root/resume_1323_1330_drafts`。原23078B说明逐字节保前缀，历史held/尚未写状态仅由本节更新。SU1574/53段和SU1578/56段均已正式且本人cmp；本次不重复它们。当前全8稿436段已写完，逐段源英实核与另轮连续英语均实际完成；1579最后45段两轮分别18:08:54及18:09:20，不把代码覆盖当语义阅读。新可接只有1573/59与1577/52，其余1572/1575/1576/1579仍实际held。
+
+### 1573 P34 A 的完整消费，不止末尾称衔
+
+本人18:05–18:06完整读原P、正式C及正式A。P8545B/E6ADF81B…、C14624B/7850E920…、A17786B/02AC703EF07654C650346962BB9A842AC846A9087A0E33A656DA8D99057B2757全部准锁核同；P34完整407B/A637A88004E78D9773259241DE8CBAA756719B5E2E713A32CFD7D76DFA7C9867与null原样留在当前draft，不改all为myriad、不增bearer、不添说明注。本章59段既有17:28:24逐段核和17:28:41连续英读继承，不再宣称新全章核。
+
+**Immortal Heavenly Sovereign**只本次女子惊惧问句的完整新称，保仙/天/皇三构件而有两修饰语的庄严沉重及分组选择。FORM417旧Immortal Sovereign不准删天，不认证同人/父子/出生地，不证明二者必定不同。她看到半成不灭体毁后重凝，以传说解释而惊恐；另一妃偷学说仍是真竞争，不由作者替谁确证。
+
+实际接受A对P/C理由的收紧：of Heaven不必然领土化，克制释注也不必然冻结身份，未选只属本次结构/节奏比较，不靠强排。C更偏myriad的量象保留仍记录；all在压缩传说式万仙叩拜中的威势有正面语用支撑，但总括增幅是真成本，不作万字通用规则。before which明确body为先行，possess/you连续可承持者转喻，却不证明源唯一句法或离身肉身崇拜。native减土人可能轻蔑，末问少到底/多重叹号力度；关系仍未限定亲缘。仙雷比况保持脑海内，不造实际雷法。null按整个无读者注英语本身承担这些成本，不靠内部说明免责。
+
+### 同一五脏接口已经完整消费，非仅见文件存在
+
+收到root明确A本人域冻后，本人18:09–18:10完整读邻P14326B/5303F798…、C29466B/7622C824…、A44716B/BD7E3A8718D6F240E0A9EDBE2CBF5D5ACD1D5CB07E9D4FB277DA18FF8F7AA89F与研究4523B/F5983B4D…；四原完整载体、P49整264B必注及三个null、全部竞争和来源实际可见层级均消费。没有宣称本人重访WHO全文，继承的是已独立实审的专业对应及条件。冰封A组也完整读，但本批不冒将其末令强套任何新冰术。
+
+有效主名 **Immortal Dao of the Five Viscera** 是当前同一女子攻击的完整准名；five viscera是传统五类，不是五件现代独立解剖物。kidney/lung/spleen可类别单数，两肾仍两肾；抽象传统功能不抹具体肉体毁坏。Five Zang Organs/Five Solid Organs真专业竞争、viscera泛指和冷硬距离、failure/溃与结果式的收紧都继承，不借注消解正文代价。原P49必注留其首现，不拆、不删除；后继是否再注按实际语境负责，不一律重抄或一律免。
+
+本人定点再读自己的完整P9/P10/P16源英。1573P9是刚才第一仙妃的五脏奇术回指，P10是已经受伤的五类消散；不是新术名、也非别的内脏集合。将两处未冻 **five organs → five viscera**，保 **uncanny art** 为源奇术的普通描述，不把没有仙道的源强扩成全正式术名。前后语义只同场既有攻击后果，没有新指法或新分类。P10 lie at death’s door保濒危而非完成死亡；P9后来占卜攻击对比痛苦，不把两种法术合为一式。继承原全章其余根：神通supernatural powers，神识spiritual consciousness；原神/魂/不灭身体各边、古神血与仙血不等材质全球互换、琴音形体和预测话语都按实际源层次。此案不重新裁旧roots。
+
+1577P16是同一受伤者失去仙体/仙血后回古神体、排斥消失、失去五脏隐现的恢复。原文已明五类且紧承前伤，**five viscera**既有当前稿不改。began dimly to reappear保隐隐出现，不宣布全部瞬间完好；wounds healed faster still保加速不说完全康复。Ancient God body再现不新增族属，失仙血并非本体永远失去一切仙能力。前章注已解释同一集合，在这身体恢复段再抄长注会切断追击节奏且无新类数疑问，故本职保null。邻A没签我的此段；是我读准边后的实际适用判断，不另开重复主根、不冒邻载体批准等于我的全句已A。
+
+### 1577 整52段本职文学责任
+
+逐段17:52:30、连续英读17:52:47完成有效。此章以王林被围、转换身体逃遁、对方赶尽杀绝推进，保各攻击者声源及旁观/施术的区别；身体和血被觊觎炼宝是对方设想，不说已经成器。Earth Mansion沿ARTIFACTS125/旧AY L325的可携府藏和三魂条件，不译宗教地狱，不添全世界内部地图。古之三族恢复与蓝梦既承诺后又出手之责不替人物洗白；P27被擒者和P37来者未在本锚命名，不先给Qin Jiuyan或后出身份。七彩长枪沿TECH144既准Long Spear物相分支，不自动把七彩任何光都命名独立器物。实际封印/跨步与逃遁的时序完整保留，没有为顺滑消掉险境或改后果。正文52段均null，未发现需另起新源/名/文化P的其他载体；这不是normal/no flags推无补丁的捷径。
+
+### 旧字节、精确差分和剩余hold
+
+两处1573英文span改变外，其余原始JSON字节完全相同，包括P34接受载荷、title、source绑定、段IDs和note态。旧draft留 **SU-001573.pre-viscera-root.json**；1577未改字。另在仍held1572的P5/P21作相同两处准根替换，旧字节留 **SU-001572.pre-viscera-root.json**；它不在本次ready之列。
+
+1572P1肝句的源其三与前章脾其三重复如实保，不擅改第四；P6无心无道新增完整关系不在邻A，正在另最薄P，非重审同一五脏术名。其原月术/天空/黄泉歌四carrier案照旧未决。1575三对象及1576P30仍待自己的独立链。1579两处实际源面选择正在另P，其既准Ru’er、旧诵辞U036/U057、梦道艺术与state分域不重开。不得把这些完整已写/双核/派单计为正式交付。
+
+### 当前完整锁与native QA
+
+native validation只机械确认本次111段source绑定、覆盖、英文非空、标题及schema；它不授全章独立文学接受、不增阶段权限。原生成中文未动，正式稿安装仍root唯一口。
+
+```json
+{
+  "ready": [
+    {
+      "unit": 1573,
+      "filename": "SU-001573.json",
+      "bytes": 19136,
+      "sha256": "31E6DC7252B3606A60679A6E10E15693322F8541C8E7C3E33FB5B17008F13CC3"
+    },
+    {
+      "unit": 1577,
+      "filename": "SU-001577.json",
+      "bytes": 17348,
+      "sha256": "9BB92E106B07356552B50A88DCD90ECDBC009E54276D6AF2E5DF388663062B15"
+    }
+  ],
+  "proof": {
+    "filename": "1573-1577-final-exact-application.json",
+    "bytes": 6374,
+    "sha256": "64F1346A6D252BDC429325E3A623145B3217DF964FCCAFE8E03E9CB2EDDC3D94"
+  },
+  "qa": {
+    "filename": "producer-scoped-qa-v3.json",
+    "bytes": 1973,
+    "sha256": "8EF7856B0ADBB11C7BB46CC93722BB9E5F69AB6C624F467B5E9564E8D25C1484"
+  },
+  "old_prefix": {
+    "bytes": 23078,
+    "sha256": "B93D064B78B43B510F79791F56797866FD221D9A7B960B241FC466BC501083A9"
+  }
+}
+```
+
+
+## 全8稿436段实际双核保存／四已装220段＋四held216段
+
+2026-10-31，同一真实P `/root/resume_1323_1330_drafts`。前30547B全保。SU1573与1577正式原子安装后于18:15:55本人只读cmp全同，连前1574、1578共四稿220段正式；不是整批已交付。四held为1572/59、1575/55、1576/57、1579/45，共216。当前所有稿均已实际逐段中英核对及另轮连续英文读；见QA的每章时间，不用native的覆盖替代义读。
+
+### 1572 后继两完整呼令：只新增实际未准载体
+
+`local-issues/producer/1572-last-two-calls-P.json` 7497B/39C893B7C90C52ADFE1EF3E1062EE2411A4A0701181476BA76B31B957CB5352F 已由root原字节放域，本人18:15:55实际cmp冻结。仅P1/P6两段/null，旧主术名/五类与首现必注由已准1571链继承，不重复名根研究。P1原其三和前章脾其三同样保third，不擅校第四；P4融化是dissolves正证，shatters仍属她呼令而非旁白已证碎片。原未冻Let it…换为声明式It dissolves and shatters，避免施为语法与源声明无说明错位，旧字节另存。
+
+P6心有P8心停止/石化的肉体正证，heart仍容心志回声；No heart, no Dao不补无道等永远失去修为、宇宙大道不存在或必定死亡。源未定具体关系，新完整英语须独立C/A，不以既有Dao主头免审。她最后拇指和拳来自实见顺序，不从现实医学指图推；stumble改retreat只去除未证步态，不重译其余57段。当前两null也在提案范围，不替A先准。原P1/P6初稿及本轮前稿保留，正式未安装，不碰既冻P33/P35/P49/P51四carrier。
+
+### 1579 完整45段：末尾转梦、纪念声源与两处源面hold
+
+实际第1589章《梦仙，还是仙梦》，heading normal，45段，无标题/正文补丁；这结论由实际每段patch读取，不从normal外推。标题 **An Immortal in a Dream—or an Immortal's Dream?** 是当前本职文学展开：保梦/仙倒置和或然疑问，使末P45梦见成仙与“仙所做的梦”均可读；不称某固定术名、不先回答梦与现实真假或强译长生不死。正文P38/39另有真实自创梦道术，不混普通梦句或标题。
+
+P1–14回到朱雀星外尘埃崩碎；众人陆续而非同到，神识找不到气息，红杉子实际称形Hongshanzi说“没死”仍是他悲哀中的话，不代叙述者保证。正文拼名沿此前已实际查到AY相应准用，不从Blood-Robed Boy主头任切新名。Qinglin对界外传播和众人凶多吉少的担心也保判断层。Qingshui以王林面目闭关、放弃找女儿/自由成为象征，非王林真实重现；冷漠气质只是几分神似，不保证所有人永远不识伪装。
+
+P11豁出一起在完整复仇誓言里取risk everything，增加明确全量对象，可能一起/共同冒险仍保真竞争，不能由单人发话逻辑排除他人；全句保最小机会、所有参与者、本人自报和藏悲哀，不保证胜果。该新源读与完整必注正式送P，不把plain phrase冒成早准。P10站台按紧接P9战台的同地点日常照应处理，不造铁路站台、不改中文。P12计划长期避过感应不替任何人增故意失职原因。
+
+P15–30用反复Several days later保时序与哀悼巡回，先原熟人不知事件，再雕像前各自表态。Zhou Wutai坐的是朱雀雕像；后来巨大持斧像和墓/旧屋分开，不将王林雕像等于真本人。皇祖城仍具体城、其内祖宅与坟不等整座城；酒来自曾家而非另造专门商标。十三自称由既准person形与自称边继承，不变Shisan/第十三位；他的最高处公开宣称是未来承诺，不增已站巅峰。Zhou Ru说Uncle及your little Ru’er是真旧本锚覆盖，不从姓名拼出无据爱称。魁梧醉汉仍不命名，不补Situ Nan；Mu Bingmei只在P28源揭名时明示；粉裙女子不提前叫Liu Mei或发明已婚/妾身份。水罗裙以flowing pink gauze skirt保罗的轻纱裙与水般流动观感，是普通服饰描写取舍，不称固定布种鉴定，水的专属质地未被独立证实。
+
+P31–40从纪念切黑暗虚无，未知时长仍未知；两残体总叙与疯子外体无伤/魂受伤分层，不将不灭体当魂亦不可伤。他身旁七彩是前枪造成的伤而非第八枪或新器物。金血滴形成血色带金光圈，二人都包裹其中；王林短暂醒来并不恢复完好。他勉强抬右手数次才开储物，三Dao Fruits缩成三光携庞杂道念入口，非同时悟透各道。左手抓疯子、食指点自己眉心保身体方向；P40右手垂下不必倒补P37裸食指为另一个未经说明手势。第三自创神通是梦道，主体明确王林；梦回千年只是本次回溯，不强改为另一个命名Dream Back to Antiquity。
+
+P39三个本源是欲在梦中彻底大成的目标，不提前叙已完成。完整读当前ABILITIES24/25及OTHER93有效设计/选择/C/A、原P因果/生死L417/418及原OTHER P L110/C L100：Origin of Life and Death、Origin of Cause and Effect、Origin of truth and illusion；因此当前共享复数头的并列 **three Origins—Life and Death, Cause and Effect, and truth and illusion** 准确保三主形的属性大小写，不全球风格和谐。truth/illusion为能力名选择，不证明所有“假”仅光学幻觉；true/false论理句仍另分。旧essence版本不覆后继Origin，原A有效条件继承。无需改当前P39正文或新增术名链。
+
+P41–45移入客栈，青年未先补Wang Lin姓名，乡野普通“young sir”不造族称/亲属。P42打样选择close保客栈工作语用，但sample活动并非因地点是inn就逻辑不可能；mandatory note保这一源面代价。店伙不是已证业主，This inn不强写my property；main road压缩官路官方性，blue cloth/short jacket不添朝代制服；爬在桌子取醉态趴伏而非有意爬行，源仍原字。P43“两杯就如此”保揶揄，不替旁白判定青年学籍。P44旧诵辞完整英语继承，保源好诗重复，虽外源体裁可非诗也不替醉青年纠错；P45成仙是其梦述，不升级仙身份或宣告整部小说从未真实发生。
+
+### 1579 精确既有用途，不把头项当完整旧许可
+
+- **0080** 当前item30姓名边、当前真实latest A `...0080.next-locals-20261025/adjudication/dot-20261028/adjudication.json` item30实际核；旧representation `use-review.tsv` **L396/D0339明确本1579P23** whole I’m Zhou Ru/your little Ru’er，旧P局部覆盖与完整A早已实读。没有以失效旧alias补件冒全文重获。
+- **PERSONS143 / Thirteen**旧current-decisions L61明确自称可I/Thirteen依强调，当前item实际读；不添姓氏/人数/年龄意义。
+- **ALLUSIONS48/79**完整current条与 `M3-allusions-20261011-delegated-final/usage-adjudication.md` **U036 L285–291、U057 L453–459** 真本锚覆盖实际读，G02及有效A承；P30标准You do not know me, yet I know you不把妾当身份。P44完整“天地逆旅/百代过客/浮生若梦/两问欢”连原对应获准，不删后倒问，不重访英文小说。
+- **TECHNIQUES108/NOM1169**当前全条及旧 `use-rules.md` L42、C counter-review L91、A L108、dispositions L110/FORM532 L574/FORM551 L580都实际读，明确1579自施术与早OTHER13/NOM781的梦道状态区别，保Dreaming the Dao / Art of Dreaming the Dao，不只按主头截取短形。
+- **ARTIFACTS115/NOM1494**原AY `resumed-natural-producers/artifact-naming.md` L55明确1579吞三果，原182110B/5340299A…；当前full条/A承实体道果，非抽象证道成就。**ARTIFACTS48/NOM437**当前full P/C/A，原W完整L532及旧A保多实例、雕像、封阵与叱虎器分别；这里持斧像可用Heaven-Opening Axe，不造Pangu/CreationAxe，不认与叱虎那把必同件。原W225104B/E2F8873E…身份已核，只必要行实读。
+- **PLACES100**当前full设计/义界/A保Imperial Ancestor City为Zhao的城而非殿/祖宅；旧W549在当前准确选择链指向，本文不冒本轮重获整W/全文新读。未变实际界由有效完整链继承，无需全史负搜或新造城市义。
+
+`local-issues/producer/1579-vow-and-inn-P.json` 7563B/C5E7D64623F689F93B2D91132C04D6BEFF4F7DF4E30A0A37C8C036C7F014401A 已18:15:55本人域cmp冻。P11/P42各整英语+各整必注是独立审对象；其余旧准用不因此重审。所有未冻本职变化保初稿/另名备份；既冻薄P不可悄改。
+
+### 其他held与恢复条件
+
+1575三对象P11288B/8936C5C2…本人域冻，等待各实际完整C/A；1576 P30 P5307B/2D0F585F…本人域冻，生成P56 PATCH-M1-FOR-F069与P30新选择明确分开。它们全章双读有效，后链来时只完整消费C/A及精确载荷/注态，不重做未变段读。1572两条不同scope的P各有效，不能凭其中一件accepted就清全章。1579只本次两个源面held，不借已准诵辞连带放。
+
+现native validation对全8/436覆盖、schema、source binding、英文非空零错误/警告；它不释放任何文学hold，不给M6/M7权限。作者保持原责任，后续真实C/A由root原身份followup接回。所有候选只有本目录，root仍唯一正式写/提交口；本次无新范围。
+
+### 全部当前候选及QA锁（不是四held可安装许可）
+
+```json
+{
+  "current_candidates": [
+    {
+      "unit": 1572,
+      "paragraphs": 59,
+      "filename": "SU-001572.json",
+      "state": "HELD",
+      "bytes": 19417,
+      "sha256": "AD5C3980E8AF6C65A3AE55345E379976DB84B9F8D496A61436ED8E0D721D06A0"
+    },
+    {
+      "unit": 1573,
+      "paragraphs": 59,
+      "filename": "SU-001573.json",
+      "state": "INSTALLED-personal-cmp",
+      "bytes": 19136,
+      "sha256": "31E6DC7252B3606A60679A6E10E15693322F8541C8E7C3E33FB5B17008F13CC3"
+    },
+    {
+      "unit": 1574,
+      "paragraphs": 53,
+      "filename": "SU-001574.json",
+      "state": "INSTALLED-personal-cmp",
+      "bytes": 18110,
+      "sha256": "5EB032F84EE0E32E1A81C219A134CA86DC575A66E2233BD01335955B3D4A557F"
+    },
+    {
+      "unit": 1575,
+      "paragraphs": 55,
+      "filename": "SU-001575.json",
+      "state": "HELD",
+      "bytes": 18188,
+      "sha256": "DC6CC10B69EB3ED0183E887127988362ED47111F51A0AAED6E9D4B426EDBAF30"
+    },
+    {
+      "unit": 1576,
+      "paragraphs": 57,
+      "filename": "SU-001576.json",
+      "state": "HELD",
+      "bytes": 19530,
+      "sha256": "82FECD9204CA71B73B1DB55DC2D2B6BA417643CCC44D54427E5DD917575A93FB"
+    },
+    {
+      "unit": 1577,
+      "paragraphs": 52,
+      "filename": "SU-001577.json",
+      "state": "INSTALLED-personal-cmp",
+      "bytes": 17348,
+      "sha256": "9BB92E106B07356552B50A88DCD90ECDBC009E54276D6AF2E5DF388663062B15"
+    },
+    {
+      "unit": 1578,
+      "paragraphs": 56,
+      "filename": "SU-001578.json",
+      "state": "INSTALLED-personal-cmp",
+      "bytes": 18297,
+      "sha256": "635D51787C038C44FA08DB138B795013A989030DE38BF8BC8A5188A876F5C25D"
+    },
+    {
+      "unit": 1579,
+      "paragraphs": 45,
+      "filename": "SU-001579.json",
+      "state": "HELD",
+      "bytes": 14578,
+      "sha256": "B2C27FE3DA89AF79F9EBF5373CA68E7FB98F28D43253AF6B0182322098CC69C8"
+    }
+  ],
+  "qa": {
+    "filename": "producer-scoped-qa-v4-held.json",
+    "bytes": 6609,
+    "sha256": "61C0C33DA5E5138FF9B2889C8D9BA923958AE6D4EA483EC27437CB006FC20ECB"
+  },
+  "preserved_notes_prefix": {
+    "bytes": 30547,
+    "sha256": "2D0EA5C04891314E038E1D09249807A0B0A34558E71EBB796178508DEECAC344"
+  }
+}
+```

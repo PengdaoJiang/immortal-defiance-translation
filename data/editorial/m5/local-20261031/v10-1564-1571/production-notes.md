@@ -315,3 +315,254 @@ The apparent murderous chill in P51/P56 follows the threatening local scene; 萧
 The existing candidate-only wrapper called standard `scripts.novel_pipeline.validate_translation_units` at17:49:57. Five current complete drafts, **289 paragraphs**, had exact full coverage, nonempty English, translated titles and zero errors/warnings. Four installed units are included for mechanical validation, not counted again as new coverage; only1568's57 paragraphs are newly ready. Held1566/1570/1571 English-only candidates are not counted as ready JSONs. Full8/458 completed self-checks are not substituted for their local C/A closures.
 
 Mechanical comparison confirms all57 final English strings equal the completed original text, source IDs/order/unit hash are unchanged, no reader-note text exists, and the P43 whole188 B hash matches the actual accepted carrier. Root alone will place the exact cumulative notes, after which I personally compare/freeze the delivery; formal installation and its own post-install cmp are not preclaimed. This is a complete M5 draft with one closed local cultural interface, not independent acceptance of the entire chapter, volume or book. No helper, existing English edition, source rewrite, formal project mutation, Git operation or M6/M7 work was performed by me.
+
+## SU-001570 — complete 57-paragraph draft, 2026-10-31 18:08 UTC
+
+Actual continuing producer `/root/resume_1331_1338_drafts`. The existing 82231 B canonical notes (`AF6C17EED74901AA271F4BE9CDA40B10754D6E13DC614BC3FF80852FB1C2CEAD`) remain an exact byte prefix. This delivery adds only SU1570's 57 paragraphs. The five installed complete units are not counted again. The separate1566 P23 successor and1571 invocation groups retain their actual independent-chain status; neither is released by this chapter's three accepted local objects.
+
+### Exact source, output and valid self-check history
+
+- Source identity `SU-001570`, actual heading 第1580章 激战, normal occurrence1; title source_line96598, prose96599–96655, 57 paragraphs. Unit critical SHA256 `A08893ED315C46E5E2C438C92CC5494116BFA0F95B9CECAD1BBAD7032EB2B08D`.
+- English title **Fierce Battle**. Complete **`SU-001570.json`,19810 B / `66A85E34ABB38B7316321B97FC413D54ACD53757963483A1521539F8DAE865BF`**. Status draft, 57 ordered nonempty English segments, one-to-one stable source IDs, canonical unit-level notes pointer to this batch's production-notes.md. Only P3 and P39 have reader notes; P5's accepted no-note/null state is explicit in production responsibility, not a pending placeholder.
+- P38 alone has an actual paragraph patch, `PATCH-M1-FOR-F068`: source_line96636, diplomatic `9F149E234AAA5941D9634343934C4CA965E97D7BC5DB945EE0C4E88315060203`, critical `A7D0A87CB679771A7B66DC1C3000828609A0CD12D02E8C7DEFAE57A098C8164C`. The approved operation changes `纷纷纷纷面色一变` to `纷纷面色一变`, once. It does not delete the later `纷纷退后` and does not touch P3's再起 or P39's再. All other paragraph patch arrays, including P3/P5/P39, are empty. The heading and unit-level patch arrays are not used as proof that this entire unit is unpatched.
+
+The complete generated Chinese was read in the initial assigned batch and again17:08:31. The entire English draft was written17:14:04. All57 full bilingual pairs were actually compared17:15:21, followed by a separate continuous English-only reading17:15:42. Afterwards only P21/P23's controlled incense souls short form was restored against the actual accepted use paragraphs and locally reread17:27:46. The three local independent objects remained held despite those completed self-checks. Their accepted exact bodies and note states are already present in the current text; assembly changes no paragraph string.
+
+P5's complete P/C/A and research were actually consumed17:52–17:53, as recorded in the original saved intake. This return inherits that valid reading and its limits, not a fresh independent adjudication. At18:07–18:08 I actually read the complete P3/P39 P/C/A; an initial combined display truncated, so the missing A tail and C beginning were separately displayed and read, including A§5.2 and§6–8. Only after that completion were the objects treated as consumed. The final P3/P4 and P38–40 source/English connections were locally read18:08:07. No second full57-paragraph or458-paragraph self-check is claimed or required.
+
+### Two source-surface objects: complete accepted payloads and real responsibility
+
+Formal prefix `data/editorial/m5/local-20261031/v10-1564-1571/local-issues/`. P is `/root/resume_1331_1338_drafts`, independent C `/root/review_1470_1475_surfaces`, independent A `/root/adjudicate_1401_1402_surfaces`. Their identities and reading remain distinct. Root's actual domain freeze handoffs and personally checked current bytes establish the originals, without rewriting their retained drafting-time statements.
+
+| Original | Bytes | SHA256 |
+|---|---:|---|
+| `producer/1570-two-source-surfaces-P.md` | 7623 | `6746C5F2A91125B1CC39F6EEB81261D72FDD7B37E8EE36B0840337307F6BCF2E` |
+| `counter-review/1570-two-source-surfaces-C.md` | 23911 | `2AFC91C48F4C7BE49DF3751A5FB34DD42BF0EC01DB719E1E8D2C57E46BA2AECD` |
+| `adjudication/1570-two-source-surfaces-A.md` | 28543 | `3BAE4BADAB82554BB895C71BAC4FB569EBC98E02F4BC373A323DB0B50498F679` |
+
+#### P3: accepted181 B whole English plus290 B whole mandatory note
+
+`SU-001570-P0003`, source_line96601, critical/diplomatic `905BC1F88FBA04D139D9B90B8E3F790160F3804C6475932F82124BB537BA83F9`, unpatched:
+
+> 那灰衣老者目光一闪，在王林这役灵印来临的瞬间，右手抬起向前一挥，立刻再起手中就出现了一个圆形的瓶子。
+
+English181 B / `6377ADE6959AB26DCBD64CD8F0851ACBC710D6FE908C85455D36CAB569192D69`:
+
+> The old man in gray's eyes flashed. As Wang Lin's Spirit-Subjugating Seal approached, he raised his right hand and swept it forward. A round bottle immediately appeared in his hand.
+
+Mandatory note290 B / `A28F30E6C8FED7CDE23B3E1818B45E4C05F73CFD4003D6503949602119683F1C`:
+
+> The source has zai qi shouzhong (再起手中), an irregular phrase that includes “again” and “rise.” The translation follows the raised-hand action into the bottle’s appearance in that hand; it does not establish 在其手中 as a corrected reading or assert a second appearance.
+
+I consume this as the A's **more conditional support**, not proof that the repeated appearance or another hand-raising has been disproved. The explicit right-hand raise/forward sweep, hand/bottle/appearance words, and subsequent crushing support the current action and location. They do not prove a first-ever bottle, only one appearance or impossibility of another gesture. In particular the existing raised translates the earlier明确抬起; it cannot also be counted as complete restitution of the disputed later起. The possible extra repetition/rising remains a real loss in the body.
+
+Again appearing in the raised hand has positive再 evidence and need not be rejected because a prior bottle was not displayed. Another raising can also follow a sweep without contradiction. Both require choosing how the irregular fragment attaches; their added definiteness is a real choice, not a charge of groundless invention. The accepted main text instead tracks the best-defined present action without assigning the irregular repeated-event signal to one specific event. It is not a generic rule allowing deletion of a clear, grammatical again elsewhere. Sound preservation or a visible crux would expose the unresolved relation more strongly but interrupt the battle's executable action sequence. None of those competitors is declared impossible.
+
+The complete A additionally accepts the long possessive's mild awkwardness, the separate eye-flash beat, omission of explicit this, and approached's slightly less sharply instantaneous timing than 来临的瞬间. Immediately still makes the bottle's appearance prompt; the seal is not said to have struck already. Round does not specify glass, jade, neck or a spherical solid, and appeared is not creation from nothing. His hand locally continues the right hand without a new side. The Spirit-Subjugating Seal is the approaching technique's visible palm-form, not a permanent seal artifact in the old man's hand.
+
+The whole note shows再起 and again/rise, states the translation's chosen continuity and denies certified在其 correction. It does not explicitly enumerate every second-gesture option and is less direct about the surviving repetition than the P39 note; A accepted that limited but sufficient disclosure, not a claim of exhaustive explanation. It is longer than the body, disrupts combat flow and puts an attractive unproven alternative spelling before the reader. The explicit denial of an established correction must remain. The note's transparency is not itself the evidence that makes the omission tolerable; the bounded action and attachment reasoning are. No shortened or null version is installed.
+
+#### P39: accepted41 B whole English plus248 B whole mandatory note
+
+`SU-001570-P0039`, source_line96637, critical/diplomatic `B90C4D397FCEE49E50E736A7441007FC15E2D922800A787C626ABBE70D27F17B`, unpatched:
+
+> 再抛出中，右手，消散了。
+
+English41 B / `FF1D1CFAACCB450AEF1D47E6964B2DDDCC09C615363CE239F07ACD7E09C9877F`:
+
+> As it threw him, the right hand vanished.
+
+Mandatory note248 B / `F7972A76DCE92EFAA4224C0C4FADDB6A1E6B2998818ABA592F78D28606B11722`:
+
+> The source writes zai (再, “again”). The translation takes this as continuation of the throw just described, rather than a distinct second throw; a repeated action remains a possible reading. No correction of the Chinese to 在 is established.
+
+Here P38's grab/downward throw, P39's final hand state and P40's landing give stronger positive event-continuity support than P3's irregular attachment. 中 supplies a process relation without needing再→在. The actual English makes disappearance occur during the throw, not beforehand, after landing, or while escorting Wang Lin all the way under water. It refers to the apparition's remaining right hand, not Wang Lin's own hand or the old man's earlier hand; him is Wang Lin. The pronoun-first construction depends on the adjacent explicit participants and does not invent another recipient.
+
+Even this stronger chain does not disprove another throw. Again has source support; a repeated impulse need not require a complete imagined chase/re-grasp sequence. An unchanged landing point does not determine the count. Conversely, saying an additional force was applied would itself specify a mechanism not independently written. The accepted choice presents a recap within the already described throw and therefore loses the overt repetition in the main line. The exact note preserves the written signal and viable rival, not a corrected source or a supposed impossible competitor.
+
+I also retain A's new whole-sentence costs. Vanished is a result expression with less dissipating texture than 消散; the adjacent progressive loss of the apparition constrains the risk of reading it as teleportation, permanent cosmic erasure or a person's death. The English omits the source's extra pause between right hand and vanished, weakening the lingering beat over the final remnant while preserving a very short paragraph and final emotional stop. No forever, sacrifice or farewell is added from P40's grief. The248 B note is much longer than its41 B body and interrupts that emotional close if read immediately. Its limited source-choice transparency was independently weighed against that cost; it is mandatory here, not a model requiring a long note for every short source sentence.
+
+### Separate P5 complete invocation: earlier actual A consumed, not borrowed for P3/P39
+
+Under the same formal local-issues prefix:
+
+| Original | Bytes | SHA256 |
+|---|---:|---|
+| `producer/1570-zero-burial-P.md` | 7070 | `FD1B671BA87774FD4F2F7595E96DC2287D60834C0EA49D380C9F254594AE28C1` |
+| `counter-review/1570-zero-burial-C.md` | 12447 | `5FF324C8A9B5565EE94EA525A99817344C3A02E5638D3AE76BAA7B357421B7A9` |
+| `adjudication/1570-zero-burial-A.md` | 21768 | `8317003F509268BACE7560EDC1BBBCA99BE18E0836CC3BE6E4BD843266A62C7F` |
+
+Necessary research is `data/research/m5/local-20261031/1570-zero-burial-P-sources.md`,2078 B / `3F4254A963C3E5BC1CFE32CEAF7676A106CD649589103D4570D32D8CB339D4B5`. The actual independent C is `/root/review_1334_source_control`; actual A is `/root/adjudicate_1401_1402_surfaces`. My full17:52–17:53 consumption remains effective and is now incorporated into this complete delivery; I did not reassign either review to myself.
+
+`SU-001570-P0005`, source_line96603, critical/diplomatic `5FC4C33F09A3AE2C16100917468266CF288B47BF5AC8AEEE0536539C0CA7F615`, unpatched “大地本源，葬零！” maps to the exact36 B / `FC959475B2A225FBFC9440B1699EC59E025D305409E4E14FB1642B1ED15BFBA6`:
+
+> “Origin of earth—Zero Burial!”
+
+Reader-note state **null**, intentionally not a hidden placeholder. Punctuation and the full Origin-of-earth construction are part of the accepted object, not only two isolated name words. Current technical Origin and the actual manipulation of earth support the prefix; an old fire Origin example did not automatically approve this complete new shout. Earth remains lower-case land/material rather than planet Earth, deity or Earth Mansion, with大地's breadth compressed. The article-free invocation and stronger dash give a two-beat call, not a narrator sentence about world origins or an added I invoke.
+
+Zero genuinely chooses the numeric sense and loses falling/scattered echoes. The name can provoke mathematical/reset, zero-level, modern fantasy or reduction-to-nothing expectations. Calling it a name does not suppress those associations. A accepted this odd recognizable semantic component at a short naming utterance, where the adjacent earth action provides concrete orientation, not because a literal arithmetic effect was proven. No total annihilation, absence of residue, permanent cancellation of being or return to a cosmological starting state is asserted. The three-person combined attack and later qualified似有土化 cannot certify such a mechanism or be wholly credited to this one invocation.
+
+I accept the C/A limit on my former directional rationale: the first upward movement does **not** refute Falling or Scattering. A name can pick a later collapse, the target's fall or an entire process; the actual later shattering/falling supplies positive competition. These routes lose the numeric strangeness but gain a less mathematical tie to the scene, and remain defensible. The current choice prioritizes that strange number image, not the claim of uniquely recovering the author's sense.
+
+Burial preserves death/covering associations but nominalizes葬 and places Zero as compound modifier. It is less object-defining than Burial of Zero and less explicitly process-making than Zeroing Burial, but is not structurally neutral. There is no actual funeral, corpse, coffin or rite added. Bury to Naught / Burial into Nothingness have real cadence and clarity advantages, at the cost of a more fixed result-direction; ordinary nothingness is not automatically the registered Void. Earth Burial is immediately tangible but replaces零 with the already given material. Zangling offers genuine sound-preserving semantic openness but hides both visible burial and numerical/falling imagery from English readers. Spirit Burial would require an unsupported零→灵 move and mix the woman's separate ghost attack into the gray man's earth. No such correction is made.
+
+My original direct dictionary read was the Ministry of Education's零 entry at17:10 on2026-10-31 (https://dict.revised.moe.edu.tw/dictView.jsp?ID=3708&la=0&powerMode=0). It established available numeric, remainder, falling and scattered senses and a separately contextualized pronunciation, not a historical whole术名, religion, authorial borrowing or complete English professional correspondence. This return inherits that actual research and the accepted new literary judgment; it does not claim another web visit or full historical search.
+
+A brief reader note could have real explanatory value; it is not categorically intrusive. Here a polysemy catalogue would interrupt a short shouted name without settling the fictional sense. Null was independently accepted because the body retains the strange component without a secret source correction and the adjacent action is readable. It does not restore lost nonnumeric senses or create an all-technique-names-no-notes rule. The other three commands and P3/P39 were never included in P5's acceptance.
+
+### Remaining full-chapter decisions and actual inherited interfaces
+
+The valid whole self-check preserved the golden seal's increased radiance as intensity, not falsely measured beam-length. P4 is nearly ten thousand zhang in size without an invented axis; P6's ten-thousand-zhang earth mass retains the source's separate description rather than harmonizing numbers. Nine nails and ghosts standing as if on flying swords retain their actual number and analogy without an explanatory new causal clause. The blood-ice seal is not given a new artifact name. The three later speaker commands—Earth, crumble! / Souls, kill! / Ice, stir!—address the actually present materials/figures; they are not silently enrolled as new named derivatives of Zero Burial, and the kill imperative does not report Wang Lin's soul already killed. Their near-simultaneous declaration precedes the palm's collapse, then the nails/cold/earth injury effects. No recovery is added.
+
+Wang Lin reaches for his pill bottle but does not successfully swallow before the renewed attack. Gray attacker left, woman right and white attacker in front remain separate; right index, woman's palm, crown, chest and brow targets are not interchanged. His suspicion that there may be more enemies is not omniscient proof of their already entering. Ruling Venerable and the ancient Immortal Consort are not said to have personally attacked yet. The furnace and shield buy only brief resistance; their failure is not a reason to rename the objects. The Ancient-God Armguard appears, with the source's later wristguard reference retaining the accepted controlled body-part variant of the same object.
+
+The damaged Ancient God apparition, warmth, downward seeming glance and apparent stopped time remain subjective visual relations, not objective time-control mechanics. All its stars burst; the legs/body vanish before the hand. P38's source patch removes only the duplicated opening紛紛. P39's accepted short result does not remove Wang Lin's grief, body aura, impact or sinking in P40. Later the water fist freezes/breaks before his actual punch. The Daogu-head apparition and repulsive power's cost stay visible. The white-robed man is called young man at the actual青年 passages P45/P47/P48, despite the earlier middle-aged forms; this is not age harmonization or a new character.
+
+Right-eye lightning/right-hand pointing precedes left-eye fire/left-palm strike. P48 uses explicit finite gesture/action connections, not the previously returned “At a point...” construction. P50's recognition of immortal power occurs there rather than being retroactively imported earlier. The source's two-word emphasis is reflected by immortal power without an invented Chinese orthographic explanation. The final realm-burning fire parasol is a descriptive continuation of the real technique, not a forecast of certain victory.
+
+The actual inherited artifact interfaces remain those previously read complete uses, not head-derived new compounds: ARTIFACTS289's Ancient-God Armguard/Wristguard under original AY L161/192; Heavenly Sovereign Furnace under original W L283 and current ARTIFACTS88; blood/immortal/Daogu distinctions retained. Exact original AY artifact file `data/nomenclature/batches/attempts/m3-artifact-naming-20261007/resumed-natural-producers/artifact-naming.md`,182110 B / `5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6`, and W sibling `three-natural-packages/artifact-naming.md`,225104 B / `E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7`; effective artifact A `B97E6888523DBF6D60B1280D069FF2EB9371D8CF78C63A47F2FB42FD632A560B` with its full applicable limits. These own valid reads are inherited, not claimed newly performed18:08.
+
+Spirit-Subjugating Seal's exact use in P3 is now also within the actual new whole-carrier A. Its current TECHNIQUES90 identity, owner and predecessor distinction were completely consumed in that judgment: current P `E70E305BD0617ECD62BEA245B0B913242FF8751EC051C7F43030B25ECD1C40BB`, C `039DA784ECDB38021E2AA1B38F152875AB23C3BDF37B262117AD5D70A6AA8029`, A `ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959`, exact originals and reader path in its§3. My earlier direct original P/C row92 and governing G1 reading remains valid; I do not claim to have repeated the new adjudicator's entire current-root or historical-source lookup this return. The old Spirit-Commanding Seal/early artifact metadata is not an interchangeable current form. Visible palm manifestation remains a technique, not a portable印玺; imitation/true seal/missing patterns/finger counts/constructive use retain their actual stages. The same current name in other paragraphs does not turn those whole paragraphs into objects of this P3 A. Light-Form Shield likewise retains my previously read complete TECHNIQUES151 use and governing P/C/A, without automatic reflection or a second light-and-shadow substance.
+
+The Yellow Springs simile in P23 retains CULTURE12's actual full use: current complete selection/A read17:09:30, original `data/nomenclature/batches/attempts/M3-cultural-20261011-complete/P-BL-producer.md` L334 and P-CU item-index L14 read17:12:46; complete `P-BL-use-decisions.md` L5–18 and `C-DD-item-review.md` L23 read17:12:50. Locks respectively `7A73C0747FC0142E010EAE0790D6D082E80BFDDBA0EFE0FC39B9702556E784F4`, `F11CF34B3658F73D03253F4D1339F671B3DDDD6FFABFCBFDDAA66452B9CF0F65`, `485163DC7FCC2924BE7959C9A8AFD4F53E96F7E4D86FCBFFAACBC0DD3C092E44`; previously read full cultural A `0C955D9F32300971225CB56BFA9E8208F5C65E215AD555D58B334A9341FDA2C3` inherited. It is a death-world comparison, not actual entry, a Greek river or the Earth Mansion artifact.
+
+P21/P23 **incense souls** use the explicitly licensed local short form in `P-BZ-use-decisions.md` L299/303,143649 B / `9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D`, actually read17:15:42 and the two corrected full bilingual carriers locally reread17:27:46. This does not invent a different soul species or derive a new construction merely by deleting words from incense-offering power. These unchanged roots and ordinary prefreeze restorations are separate from the three local A objects.
+
+### Exact assembly and QA boundary
+
+The standard `scripts.novel_pipeline.validate_translation_units` candidate-only check ran18:08:37 through the existing wrapper: six complete current drafts, **346 paragraphs**, complete coverage and nonempty English, zero errors/warnings. Five installed drafts are included only for mechanical validation; newly ready coverage is57. The1567r2 JSON, not its obsolete text predecessor, remains the valid version in this check. Held1566/1571 text-only files are not counted as ready units.
+
+Final assembly preserves every current57 English paragraph and exactly the two complete reader notes. Mechanical payload checks confirm P3 181/290 B, P5 36 B/null, P39 41/248 B against their respective accepted locks; source ID/order/critical hash and canonical notes address are correct. Root alone places these exact cumulative notes; the producer then cmp/freezes the combination before root installs. Formal installation and own post-install cmp are not preclaimed. This is a complete M5 draft with three independently closed local objects, not a full-chapter independent approval or whole-book completion. No Chinese correction, helper, existing English edition, formal repository write, Git operation or M6/M7 work was performed by this producer.
+
+## SU-001571 — complete 55-paragraph draft, 2026-10-31 18:17 UTC
+
+Actual continuing producer `/root/resume_1331_1338_drafts`. The previous 105128 B canonical production notes, `F233CDBCE12F012FA139938ADCD163C89915C86BFDBB0564F5793A441172763F`, remain an exact byte prefix. SU1570 has actually been installed and my formal-byte comparison closed at18:13:06. This addition delivers only SU1571's55 paragraphs. It neither recounts the six installed chapters nor releases1566: that chapter's new A2 must still be actually consumed after this delivery, with the original P23 return preserved.
+
+### Complete source, output, actual checks
+
+- `SU-001571`, actual source heading 第1581章 杀一人, normal occurrence1, heading source_line96658, prose96659–96713. The ordinal1571 and printed1581 are different source facts, not a numbering repair. Unit critical SHA256 `71C3AFE3D512FB63281F412EB1AAD9365354EEB74F133B1C1A250A46E9C3C19F`.
+- English title **Killing One**. Complete `SU-001571.json`,18773 B / `E4DE6EDC99E0A5D49949E4D680EC37831EF6480854A148E7007B7FE6E08E4C03`, status draft,55 ordered nonempty segments with one-to-one stable source paragraph IDs and the formal canonical notes reference.
+- All55 individual source paragraph patch arrays are empty. This was checked at paragraph level, not inferred from a normal heading or empty unit patch list. No Chinese correction is made.
+- The complete Chinese was read in the initial assigned batch and again17:09:15; the entire English was written17:18:58. All55 bilingual pairs were actually checked17:21:11, followed by a separate continuous English-only reading17:21:46. Those completed readings remain valid. P1's world-destroying fire and P54's faint, ethereal rather than spatially distant voice were settled before the original local P freeze.
+- On this return I actually consumed the full frozen A in three untruncated ranges, all362 lines,18:13:06–21; the full C in two ranges, all235 lines,18:13:21–26; then the complete P and its research18:13:26. The four accepted payloads and bounded P12–14/P48–55 source/English connections were checked18:13:49. These are genuine new local-chain consumption and local rereading, not a second full55- or458-paragraph self-check.
+- Assembly18:16:47 preserves every paragraph string of `SU-001571-en.txt` (10530 B / `A8B80DDF1141CE3DFC766C2CF2232A4D0C27A8CDDB56CEE44977F0101F406448`). The only reader note is P49's264 B mandatory whole note. P13/P54/P55 have the accepted null/no-reader-note state, not an unresolved placeholder. Byte-level comparison18:16:53 confirmed all55 strings and exact four payload locks.
+
+### Exact independent chain and responsibility
+
+Formal prefix `data/editorial/m5/local-20261031/v10-1564-1571/local-issues/`:
+
+| Original | Bytes | SHA256 |
+|---|---:|---|
+| `producer/1571-two-invocations-P.md` | 14326 | `5303F7985A02EB9C15E5EFF71368A9BE4AFFFF4D9161AEE5484F88343A037E27` |
+| `counter-review/1571-two-invocations-C.md` | 29466 | `7622C824E917C84420AA375CA5791D242FDFC1D77A5FB078BC1C88316099C690` |
+| `adjudication/1571-two-invocations-A.md` | 44716 | `BD7E3A8718D6F240E0A9EDBE2CBF5D5ACD1D5CB07E9D4FB277DA18FF8F7AA89F` |
+
+Necessary research: `data/research/m5/local-20261031/1571-five-viscera-P-sources.md`,4523 B / `F5983B4D3F7BC62B32E9A740FAA89F3F706201B73488D2F32540F9848E2B863A`.
+
+P is the actual continuing `/root/resume_1331_1338_drafts`; C is `/root/review_1416_1420_surfaces`; A is `/root/adjudicate_1416_1420_surfaces`. Root's formal handoff and my current byte verification identify the actual frozen originals. They do not retroactively change the drafting-time statements in those originals. A accepts both groups' four complete carriers with the precise note states below. This is not A approval of all55 paragraphs or of any neighboring author's English.
+
+### Group A — P13 complete ritual invocation and standing comparison
+
+`SU-001571-P0013`, source_line96671, critical/diplomatic `4E596C5B3F2172590F0801772E6CE95901985CE8F3C247DC512233793753BBC5`:
+
+> “以老夫寿元为道，以冰雪之魂为天，以寒封虚无为引，冰封万古！”那中年男子身份显然高于另外二人，即便是在太古星辰，也是仅次于太古五尊之类的人物。
+
+Accepted entire English321 B / `AC306CB13CCA23E1DD3DBBC67153646E7253A126E8D26EC732F0E74775562AB9`:
+
+> “With my lifespan as the Dao, the soul of ice and snow as heaven, and cold that seals the void as the guide—Seal the Ages in Ice!” The middle-aged man's standing was clearly higher than the other two's. Even in the Primordial Starfield, he ranked just below the likes of the Five Venerables of the Primordial Stars.
+
+Reader note **null**. The following actual C/A dispositions qualify this whole object, not merely its last five words.
+
+The three with/as clauses retain different ritual roles: lifespan as Dao, ice-and-snow soul as heaven, and cold sealing the void as guide. They are the speaker's invocation, not narrator-certified cosmology or a claim of an attested religious ritual. They are not recast as three indistinguishable offerings. My lifespan compresses 老夫's elderly self-regard; it does not alter the narration's middle-aged appearance or establish age, an amount of life spent, or exhaustion of his entire lifespan. Cold that seals the void centers a force/medium more than the whole-event alternative the sealing of the void in cold. That grammatical choice has a cost and does not assert that space was already permanently sealed. Guide broadly retains directing/initiating force but has a personal-guide association and less mechanical precision than catalyst, trigger or conduit. Lure and those other alternatives remain real competitors; modern or scientific associations do not automatically invalidate them. No additional guide-person is created.
+
+Seal the Ages in Ice chooses the ages as the command's poetic object. Duration-first **Seal … in Ice for All Ages** or **Be Icebound for All Ages** have genuine positive 万古 support and are not reduced to the less command-like Eternal Ice Seal. The adopted line is shorter and forceful but less explicit about enduring freezing. The later ice breaking does not disprove an eternal name, a boast or a failed aspiration; I retain the A's rejection of that overstrong exclusion. A poetic freezing of ages also does not demonstrate an actual power over all history or time. There is no guaranteed permanence, unbreakability or universal temporal mechanism. Freeze the Ages weakens封, Ten Thousand Ages risks a fixed count, All Antiquity narrows toward the past, and sound preservation would obscure salient imagery; none is declared intrinsically impossible. The null note avoids interrupting the threat with an unsupported not-really-eternal qualification, but leaves the duration loss in the body rather than pretending it has been restored.
+
+Standing concerns身份/social position here, not measured combat strength or age. Ranked just below the likes of preserves a qualified comparison, not an exact numbered ladder or sixth-strongest designation. It does not make this man a member of the Five Venerables or name their roster. The Primordial Starfield is the separately accepted place form; Five Venerables of the Primordial Stars is the separately accepted title. Their different English headwords are not harmonized. Neither old root alone had approved this new entire invocation; this local independent chain now does so within the stated limits.
+
+### Group B — complete Five Viscera invocation and three linked calls
+
+#### P49: complete169 B English and264 B mandatory note
+
+`SU-001571-P0049`, source_line96707, critical/diplomatic `7A94279E651045499AAD55C7AFDD6F9873A83FB19858D84DDF2EFB6002A480BF`:
+
+> “五脏仙道！其一为肾，肾衰而伤！”那女子声音轻柔，但随着话语出口，其小指一弯，碰在了掌心。
+
+English169 B / `8AAF95781568151ADD96D7551D3CB36831E69F91072C0EB92A74E1308A7A8ED9`:
+
+> “Immortal Dao of the Five Viscera! The first is the kidney. Its failure brings injury!” Her voice was gentle. As she spoke, her little finger bent to touch her palm.
+
+Mandatory entire note264 B / `EC5B342698E88CB3DF3C9568167BF5D34D88DF65F89C7AACDCEB5EC4CB2E094E`:
+
+> “Five viscera” refers to the traditional grouping of heart, liver, spleen, lung, and kidney, counted as categories rather than individual anatomical organs. The attack’s finger sequence and destructive effects belong to the novel, not to a medical procedure.
+
+#### P54: entire177 B English, null note
+
+`SU-001571-P0054`, source_line96712, critical/diplomatic `C66BB02A7D7618555992C7BB92FE131BE0F29F6D6DD0C64A7E74A7DDDD2503D3`:
+
+> “其二为肺，肺死而终！”那女子声音渺渺，指向王林的手掌内，无名指随着小指之后，弯曲下来。
+
+English177 B / `F0CFCE61BECEF476FAE97D210145C0487E2C4AA4727782D3CC594CDE49748186`:
+
+> “The second is the lung. With its death comes the end!” Her voice was faint and ethereal. On the hand directed toward Wang Lin, her ring finger bent after her little finger.
+
+Reader note **null**.
+
+#### P55: entire130 B English, null note
+
+`SU-001571-P0055`, source_line96713, critical/diplomatic `7C9554EE847AFC5F2FFB8013335832DE0B6C76490E6682BE584E6D351D0FF0DD`:
+
+> “其三为脾，脾溃而腐！”无名指后，这女子的中指，弯曲触掌。
+
+English130 B / `60D0620B3E3039899529FF093F015031BCEC77570BEAB71556599AE3164B8690`:
+
+> “The third is the spleen. Its collapse brings decay!” After the ring finger, the woman's middle finger bent to touch her palm.
+
+Reader note **null**.
+
+### Actual Group B disposition, professional competition and costs
+
+Immortal Dao of the Five Viscera is a new complete invoked name accepted through this local chain, not an ordinary description exempted from review or a construction automatically licensed by three old headwords. Immortal does not establish the woman's species, origin or immortality. Dao keeps an abstract Way/combat-art tension that simply substituting Art would narrow. Of marks the name's scope, not five immortals each possessing a separate Dao.
+
+Five viscera has positive professional usage, but ordinary English can be broader entrails rather than precisely the traditional five categories; its Latinate clinical distance is a real literary cost. That cold bodily register can serve the gentle yet destructive voice without making the attack medically true. **Five Zang Organs** is a strongly evidenced professional competitor, not an inferior option merely because unfamiliar. It makes the traditional category clearer while adding a learned term and a more didactic register. **Five Solid Organs** also has positive professional support: cavities in the heart or lungs do not refute it as a traditional classification. The ordinary physical-solid reading remains a risk, not proof that the terminology is false. Five Internal Organs is more immediately legible but less specific and could itself use an explanatory note. Immortal Art loses Dao; Five-Viscera Immortal Dao makes a denser head-final name; Wuzang Xiandao conceals accessible images. Divine Way has rhetorical possibilities, but divine is not the adopted generic仙 root here. Way is not rejected merely because it can mean a road. The actual A weighed these forms rather than treating pinyin or a note as an automatic exemption.
+
+The five are categories, not five separate anatomical pieces. The kidney and the lung are type-singular invocations, not left/right selection; the following source's destruction of both kidneys remains in the chapter. The traditional functional categories are not exactly modern anatomical organs, but that difference cannot erase this novel's explicit bodily destruction. The newer WHO indexed spleen/pancreas terminology does not authorize changing this source's 脾 to pancreas. The precise fictional finger sequence and lethal effects are not certified traditional treatment.
+
+Failure chooses a more complete functional breakdown than decline/weakening in衰 and can sound clinical. The following explicit bodily ruin supports its threatening force, not a diagnosis, permanent chronic condition or universal equivalence for every衰. Brings injury chooses a causal relation for而. A parallel organ's own hurt/injury remains a viable construction; I do not repeat an overstrong claim that injury must be outside the named organ. P49's gentle voice juxtaposed with the action loses the explicit but while retaining the contrast. Bent to touch depicts actual palm contact here, not merely an attempt or a new left/right hand.
+
+With its death comes the end keeps the fatal threat of 死/终 without announcing that Wang Lin is already dead, his soul annihilated or the fight over. The woman's formulaic present states her asserted effect, not narrator-backed clinical law. A more parallel ending of the organ itself is a genuine alternative. No later outcome is imported to prove which event终 uniquely names. Faint and ethereal treats 渺渺 as voice quality, not a distant location, a ghostly identity or bodiless woman. The quieter timbre can coexist with an exclamatory threat. Hand is broader than掌, a minor anatomical-focus loss accepted in the full sentence. The ring finger bends after the little finger: **P54 does not add palm contact**, which the source does not explicitly give at that step, or permanently immobilize the preceding finger.
+
+P55's collapse emphasizes structural failure, whereas breakdown, disintegration or ulceration could bring out other溃 textures. Decay retains腐 without specifying a disease, whole-body rot or a supernatural corpse state. The two-stage phrasing is not flattened to a single generic harm. After the ring finger is a temporal sequence, not a position behind it. The middle finger actually touches the palm here. No fourth/fifth action, completion of all five fingers, or universal relation between fingers and organs is supplied.
+
+The whole P49 note is mandatory. It explains category-counting and separates this novel's attack from medical procedure; it is not a complete textbook description. Its second sentence concerns **this attack's** finger sequence and destructive effects, not a claim that no traditional practice ever links fingers and organs. That narrower scope must remain. The note is longer than the body and interrupts the first attack; naming heart and liver in the conventional set is explanatory but does not assign later fingers or guarantee later plot events. Transparency alone does not rescue a defective main line: the independent disposition rests on the actual word senses, grammar and fictional actions as well as the disclosed classification. P54/P55's null notes depend on the retained P49 explanation in this chapter; they are not a blanket ban on future notes or an automatic exemption for every subsequent construction.
+
+### Research access and limits — actual roles retained
+
+Research was necessary for a culturally defined bodily grouping and complete new invocation; it was not undertaken to prove a specific historical origin of this fictional spell. On2026-10-31 the original P actually opened MOE 五臟 at17:21 and the NHC-hosted explanatory article at17:10. WHO evidence in that P was publisher-indexed excerpts: the old PDF returned403; the newer PDF returned400/timeout. No full WHO PDF reading or mirror retrieval is claimed. This return reads the preserved complete research and the actual C/A treatment, not a fresh web visit.
+
+- MOE 五臟: https://dict.revised.moe.edu.tw/dictView.jsp?ID=159630&la=0&powerMode=0 — the traditional grouping, not a modern anatomical count or this fictional finger attack.
+- NHC-hosted, China Daily-credited2016-12-08 explanatory article: https://en.nhc.gov.cn/2016-12/08/c_46482.htm — positive five solid organs terminology, not clinical testing of the novel.
+- WHO older publisher PDF/index: https://iris.who.int/bitstream/handle/10665/206952/9789290612487_eng.pdf — indexed p22,entry1.3.6 five viscera. Actual direct access failed; full PDF contents were not read.
+- WHO newer publisher PDF/index: https://iris.who.int/bitstream/handle/10665/352306/9789240042322-eng.pdf — P indexed p6 five zang organs; C/A additionally considered indexed p5,entry55 spleen/pancreas. I consume that added evidence as C/A's actual reported access, not as a P full-PDF reading. A's direct attempts to both PDFs also returned403.
+- MOE related idiom 萬古千秋: https://dict.revised.moe.edu.tw/dictView.jsp?ID=161882&la=0&powerMode=0 — C's search excerpt with direct unexpected-status failure and A's later successful direct reading are different actual access events. The latter does not retroactively turn C's failure or my current preserved-document reading into a direct successful visit. This supports lasting duration as a real alternative, not a dictionary certification of the entire fictional冰封万古 syntax.
+
+The professional positive evidence must not be erased in favor of a generic fantasy defense. Conversely, it does not establish borrowing, a real historical Five Viscera spell, the exact five-finger technique, clinical efficacy, or universal absence of similar finger correspondences in all traditions. No medical advice is being offered.
+
+### Exact inherited roots and the remaining whole-chapter literary responsibility
+
+The title/place difference in P13 was actually checked against separate effective boundaries before the local P froze. TITLES210, `M3-N2N4-20261011-TITLES.cultural-20261022`, current P `8D258916231180A046F56A01C8894987694F81857F4C2F45EF88212FDA34845D`, C `2A8DE2BB0BD20E02AB9199409FFCA42C6F9F4D9EEEB3BBF8203CBA4B2C775F43`, A `3D8D169E8DA9B892C0D419852AD672191B70D2A13220A31CBE04AD12C67D306C`: current selection and A actually read17:09:30; original AY P L110 read17:12:24 and original C L214 read17:12:46. The exact original P is `data/nomenclature/batches/attempts/M3-titles-20261007-local-issues/original-evidence/01a1154b-065c-7313-91c7-d8c2073b81ee/producer.md`,117131 B / `A41EF6D7F488A4DDC883A6AE8C4C5193604C4DA62756666D61FA647CFD7AB405`; original C is the same local-issues package's `original-evidence/01a115c3-0f74-7f70-af99-79e0ecbfbb49/item-review.tsv`,70906 B / `53D368819E0EE484EFB3C3A92278588BC9D8AAAFC8850B62F28D49D3B248715A`. Original delegated-final A is `data/nomenclature/batches/attempts/M3-titles-20261011-delegated-final/adjudication.md`,26156 B / `7BA062F77A19B9AF1892FC9B58EF44114F8A07A366E022F76A6AFA286811DAA6`, AY04. Five Venerables is a bounded five-seat group, not all尊 merged, five creation gods, Five Strongest or a supplied future membership list.
+
+PLACES129's current `M3-N2N4-20261011-PLACES.m5-three-existing-20261022` P/C/A locks remain `D0792B0B36D25608C3D5231BCB552126C6B3408459702C967A22EC16CCF32948` / `6CA67EBC9D670DCCDD7CB3A8A11109795530CE91A52836616FAEEAA2465BDBF1` / `CB9D7C561C3D25F3550C6206BF458AF11DC57616C7CC90F1593B1FEB43F58E10`. My earlier actual1542 and current-batch bounded consumption of the original AY L125/330 and full applicable A is inherited: `data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1154b-0615-7310-a33f-60e1ccc150a7/producer.md`,118937 B / `0B7B4B91B6DCFDEFA6101F369B640BC3F27FB629CCC9A7051EA9CE80C83BF78A`; delegated-final A22621 B / `4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93`. The Primordial Starfield is not Dianluo Region, a single planet or any generic outer world. Those originals/readings are retained evidence, not a new all-history search.
+
+Earlier actual full-carrier evidence for Ancient Parasol of Realm-Burning, TECH110/original P/C row112, remains applicable to the same artifact and generic parasol reprises. The manuscript does not give every flame a new proper technique name. Current supernatural powers, spiritual consciousness, immortal power and original spirit apply to their real source usages; Ancient God species and ancient god blood material are not mechanically harmonized. Existing Dao, Venerable of the Sealed Realm and applicable Immortal Consort forms retain their own actual scopes. None licenses the new invocation without the local chain above.
+
+The complete chapter's other decisions remain my production responsibility, not the local A's signature. Killing One and the old woman's apparent death retain the source's already explicit projection/original-body relation; killing a projection wounds the original without silently declaring the original dead or rewriting every killing word as merely injury. Assertions of the Venerable's killing capacity remain the relevant character voices. The Ancient Parasol's origin, Wang Lin's incomplete understanding, immense vitality costs, aging face and cold determination remain distinct. The snow mark is raised/extracted/thrown before the invocation. Frozen sky/water and later fire do not prove eternal unbreakability. The source's torrential melting rain and icicles are not repaired to a preferred physical model; ice breaks sky, earth and layers in order, with another great vitality expenditure.
+
+The old woman's projection fails before the well displays the originals; the aged voice is not given an invented name. Two fire streams and the later recap of the last stream are not expanded into a third target. The gray-clad man's resistance, earthen sphere's collapse, jade slip and disappearance keep their sequence; illusory blood and the original body's bleeding are not merged. Ice/fire around the other attacker are not declared one substance. Zhang distances remain controlled source measures rather than SI conversions. Weakening vitality weakens the parasol; defiance of death is not a permanent renunciation of cultivation. The new woman's blurred form and coldness do not identify her by a later name, marriage or species. Bodily transparency is hypothetical; the following loss of both kidneys is actual within the narrated attack. The third call does not itself report destruction of all the other organs.
+
+This consumption does not sign SU1572P1/P6, SU1577P16 or any other neighboring English carrier. Those were not read as production objects here. A subsequent producer may inherit the accepted same-art root and category-singular distinction under its actual conditions, but remains responsible for a new complete sentence, 无心无道 or remaining finger/organ actions. That is neither a duplicated root review nor a blanket approval of unseen carriers.
+
+### Actual mechanical QA and delivery boundary
+
+At18:16:47 the existing standard-library pipeline validator ran in the candidate-only QA view: **7 complete draft files,401 covered source paragraphs,0 errors,0 warnings**. This includes the current1567r2, not its preserved old hours reading. It does not count held1566 plain text as a ready draft. All55 current1571 English strings, exact four accepted payloads and P49 whole-note-only placement were compared18:16:53; the105128 B formal canonical base matched the previous candidate byte-for-byte before appending this record.
+
+After root places this cumulative successor in the formal notes domain, I must personally compare its bytes and freeze the actual complete1571 combination; root alone may then install it, followed by my read-only formal unit comparison. Those later events are not preclaimed here. Automated completeness checks do not replace the valid bilingual/continuous English readings or independent local dispositions. The chapter remains an M5 draft, not an approved full translation, and the whole-book M5 task is not complete.
