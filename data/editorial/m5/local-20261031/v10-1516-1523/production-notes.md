@@ -196,3 +196,50 @@ All435 paragraphs have received actual paired source/English reading and a separ
 |SU-001521.json|1531|66|13:34:01|13:34:43|HELD_NOT_FOR_INSTALLATION|23790|ADD32EED4274718BF8258634AF2BC8A95B5C145AA6A73E0233145DF81635D706|
 |SU-001522.json|1532|51|13:50:00|13:50:20|HELD_NOT_FOR_INSTALLATION|18023|7971AF34E75F7A5AA9835723D6511566AEDF265679D2406D06A327F81B291644|
 |SU-001523.json|1533|56|13:50:30|13:53:38|HELD_NOT_FOR_INSTALLATION|18818|9EAFCEEC05135E348A8B2BDE8ED3864EA893FA4A51ABC1604F395538A409F6F7|
+
+
+## 2026-10-31 14:17 UTC — SU1521 complete exact offer after independent three-surface A
+
+The preceding 47317 bytes are preserved without any revision. SU1520 was actually installed and I personally cmp-confirmed its complete 12654 B / 7353B84039D9A81A8572DCA8CB74293851F6712B6774145240F625B2D8DA3295 file at 14:01:07. The five units SU1516–1520, 262 paragraphs, are installed and personally confirmed. Earlier held/ready descriptions remain their genuine time-stamped history.
+
+This append offers only **SU1521, declared chapter 1531, The Bow Is Right Here, 66 paragraphs**. I am still the actual producer `/root/resume_1323_1330_drafts`. The all-paragraph bilingual check completed at 13:34:01 and the separate continuous English read at 13:34:43 remain valid; neither is replaced by code or claimed redone. I read the entire formal A in two bounded displays at 14:16:07–14:16:11, then the entire formal C at 14:16:14–14:16:20, and checked the three complete source/English/whole-note combinations at 14:16:27. No new whole-chapter literary acceptance by C or A is claimed.
+
+### Effective independent chain and exact application
+
+All three documents are under this batch's `local-issues/`:
+
+- `producer/1521-three-surfaces-P.json`: 26229 B / 02F9611C7471B965753E5E7E0C4A0EC6E429D120A679D54AA4E257283F6FC9A4, my original frozen P.
+- `counter-review/1521-three-surfaces-C.md`: 26560 B / C61BAC98459D24DEF9C4757AAD4C826AA1BFECE14FF04334148E99A104B8C279, actual `/root/review_1470_1475_surfaces`.
+- `adjudication/1521-three-surfaces-A.md`: 32584 B / F717285D549579C57FB4CD2B7D3753C7EF844DA67A0F7997F49B1A34ACE711C5, actual `/root/adjudicate_1416_1420_surfaces`.
+
+The three roles are genuinely distinct. A accepts P15, P36 and P62, each as its complete original paragraph plus its own whole mandatory note. The existing candidate already matches every accepted text and note exactly. Final application therefore changes **zero JSON bytes**, not merely zero selected words; the other 63 paragraphs, title, anchors and metadata are unchanged. `local-issues/producer/1521-final-exact-application.json` records the complete file, source and per-carrier locks. There is no source patch: 白色之间, 并未没有结束 and 界为 remain the generated Chinese, not silently rewritten as 箭, a single negative or 界内.
+
+### P15: actual object continuity, not elimination of spatial meaning
+
+I consume the explicit C/A limitation: a white interval or space is not logically impossible in this world, and a color expression need not name two separate white objects before it can have a spatial reading. Other damage is not ruled out by a second witness. The selected white arrow is supported instead by P10–14's continuous struggle, particularly P12's unambiguous 白色之箭 and the repeated demonstrative and defensive method. A spatial object would introduce a different, locally undeveloped resistance target. The gain is continuous action; the cost is removal of 间's spatial possibility from the English body. White force and a lighter pronoun would also be viable, with their respective losses. The original note states the anomalous surface and chosen reference; it does not turn the English interpretation into Chinese collation.
+
+The first arrow remains the object being resisted while the man outside the formation draws again; the second is not yet released here. All this took long to tell preserves narrated-time versus event-time without inventing an on-scene teller. The complete clause darkened is accepted as a compressed human expression/mood shift, not skin, clothing or supernatural darkness. I retain A's additional cost: it omits the explicit facial-expression noun and makes the source state more dynamic. A's Oxford darken reading is its own newly researched evidence, which I have consumed through the full A, not a web visit I claim personally to have made. The dictionary does not by itself certify the entire man-as-subject construction. The explicit expression alternative remains real. No earlier happy state or causal motive is added. Again means another drawing, not an already fired or successful shot.
+
+### P36: the two-crisis competition remains genuine
+
+The first arrow's destruction is positive evidence that its particular danger has ended. A second danger can begin immediately after a first one ends. Thus the arrival of the second arrow cannot logically exclude a positive reading of the source double negative; I do not repeat such an exclusion. The selected danger was not over takes danger as Wang Lin's overall present predicament, not the continued existence of the first shaft. The source's 但, the same-sentence arrival and the nearby continuing death peril support this scope more directly than a switch between separately numbered dangers, while not proving a unique original wording.
+
+The English makes a real semantic choice against the double negative's possible affirmative result. The whole original note discloses that choice. Its brief second-arrow rationale is a local cue, not a deductive disproof of two crises; the full C/A adjudication supplies the stronger scope and discourse reasoning. I do not remove the note because the prose reads smoothly or add an unapproved first-danger/second-danger distinction. The bang and remnant refer to the first arrow, the sweat marks Wang Lin's already drenched state, the shrieking is the second arrow's sound, and toward him does not assert impact. The previous cry still belongs to a captive rather than Wang Lin.
+
+### P62: a locally licensed geographical address, with real compressions
+
+The paragraph's explicit Inner Realm audience, P61's declaration and P64's opposing parties support the chosen regional address. The old Inner Realm root only supplies its applicable spatial term; it did not approve this damaged-source qualifier or whole new challenge. A non-geographic All you mighty cultivators is a strong, less reconstructive alternative and would not lose the audience altogether, since the next sentence names it. The chosen version lets the speaker voice the territorial opposition in the address, at a cost of greater certainty than 界为 alone. Neither alternative proves a one-character Chinese repair. The original whole note keeps the written surface and explains the current audience interpretation without declaring the original text clear.
+
+I expressly retain A's full-carrier costs. May does not translate 随时's explicit temporal freedom word for word. The invitation is still presently open to anyone with confidence, with no new waiting period or mandatory immediate action, but the emphasis is compressed. Later limited chances are not a retrospective excuse for deleting that emphasis, nor does 随时 become perpetual, unlimited ownership. Merely is the shooter's minimizing display claim, not narrator-certified harmlessness, sole intent or proof that no one was meant to die. Cupped his hands preserves a salutation toward the stated audience but is less exact about fist-and-palm geometry; this local acceptance is not a global ritual license. Beyond the formation is oriented from the outside speaker toward the Inner Realm side, not a reversal of the audience's location.
+
+Simply tossed retains the direct public gesture, with less violent force than a full hurl; it is not accidental loss or a newly summoned bow. Flew out and hung motionless preserves the actual displayed object outside the breach. The separately explicit 立刻 is compressed into consecutive action rather than individually stated, a real accepted loss. Hung is not a rope, outside is not through into the Inner Realm, and the offer does not complete a transfer. The note does not restore these timing or gesture details and is not used to waive their independent judgment. All three mandatory notes remain intact in the deliverable.
+
+### Remaining boundary and mechanical result
+
+`producer-scoped-qa-v6.json` uses the native pipeline to validate only this unchanged complete 66-paragraph candidate: exact source coverage, title and segment integrity pass without errors or warnings. These checks are not literary reading or a new whole-chapter A. The previous ordinary composing decisions, actual root consumption and completed two readings recorded in the preserved prefix continue under my responsibility.
+
+SU1522 (51 paragraphs) and SU1523 (56), **107 paragraphs total**, remain HELD under `1522-1523-abode-seal-P.json` and `1523-seal-and-exception-P.json`. Their frozen full drafts, P carriers and research remain unchanged; neither is included in this offer. After actual root installation of SU1521, this batch will have six installed units / 328 paragraphs, not eight. Root is the sole formal writer; this candidate handoff does not itself claim installation, a new range, or M6/M7 authorization.
+
+| Newly ready file | Bytes | SHA-256 | Segments |
+|---|---:|---|---:|
+| SU-001521.json | 23790 | ADD32EED4274718BF8258634AF2BC8A95B5C145AA6A73E0233145DF81635D706 | 66 |
