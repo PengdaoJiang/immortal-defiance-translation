@@ -1,0 +1,27 @@
+# SU1461 P47 — independent C of the chair challenge
+
+Actual C `/root/review_1334_source_control`; actual P `/root/resume_1307_1314_drafts`. 2026-10-31 06:41 UTC. Intended formal domain: `data/editorial/m5/local-20261030/v09-1459-1467/local-issues/counter-review/1461-chair-surface-C.md`. Candidate awaits root's exact placement and my byte confirmation. This is C, not A, and concerns only P47's complete English and mandatory whole note.
+
+## Exact object and actual reading
+
+Complete P, its complete carrier, entire proposed note, competitors and supplied context read: `data/editorial/m5/local-20261030/v09-1459-1467/local-issues/producer/1461-chair-surface-P.md`, **10296 B / `D683E0545A68C32418457D4E6FC00F259977068AE1695318E7CCE838CEC27AFA`**. Root relayed actual P's domain freeze; I independently checked this lock. The exact P reference incorporates the full body/note; no shortened note or detached word option is substituted.
+
+Actual generated source read: **SU1461 P5/P9/P17/P20–26/P42–54**, in `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`, **80836528 B / `BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`**. P47 SHA **`E7A14A9515C520F8C0755450D7405252E8BEC62DC2E3344CA7619F12939D007A`**. I did not inherit P's full-chapter reading as my own.
+
+I read complete applicable current PERSONS75 Yemo and PERSONS8 Tuosen M2/name structures, selected designs and item A through `data/nomenclature/batches/attempts/M3-N2N4-20261011-PERSONS.cultural-20261022.producer.reading.json` (original **3574418 B / `766E0B82A7CB18CB918AE7BF5DD019F28198F8634AD450B94BF4B78ABD46D21E`**) and matching current adjudication (**142149 B / `6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9`**). The exact original P at `data/nomenclature/batches/attempts/M3-persons-20261007-complete/current-decisions.md`, SHA **`82C1E516B181FB5DE9019B432651E8E0DCE7ADAC38A5681C6E5FA19020E4E478`**, L18/L46/L78 was actually read. It expressly preserves **Daogu Yemo**, FORM-000098, with the lineage qualifier outside the indivisible name. Previously completed reading of the applicable old PERSONS A boundaries remains inherited. This is a genuine current-form application, not a new name or an inference that every Daogu is Yemo.
+
+## Independent disposition
+
+**Support the complete proposed English together with its entire mandatory note. No compulsory change is identified.** The physical situation supplies affirmative evidence for sitting/occupying this chair: P9 makes expulsion the loss of his opportunity; P17 explicitly seats him; P20 attempts to drive him out; P42 leaves his surviving upper body on the chair; P45 expressly compares what would happen if Tuosen **坐在这里**. P47 then opens with this particular chair and contrasts Yemo's ability with Wang Lin's determination. The chosen seat-action follows that concrete struggle, not simply a guess that homophonous 做 should be corrected to 坐.
+
+The cost remains real. **Do it** is fluent and could retain a broader challenge to endure the ordeal, claim the inheritance or exercise the same agency. It is not meaningless merely because it leaves the action implicit. The P's **sit** narrows that range and makes the chair's occupancy explicit. **Make this chair** can also be read from the topic plus 做; fantasy does not make such manufacture impossible. But there is no present act of building, copying or completing a chair here, whereas expulsion and continued occupancy recur directly. That local asymmetry makes sit preferable in this carrier without disproving every other sense of 做.
+
+The note accurately reports three occurrences of 做 and identifies the different sit graph; the actual source confirms the count. Its formulation that the English **takes** occupancy as the intended action reports an interpretive choice, not proof of an emendation. The specific surrounding struggle and Tuosen comparison are genuine. The final broader-doing/manufacture caveat keeps the meaningful alternatives visible. Its transparency is necessary for this proposed normalization but is not my reason for accepting it: the independent positive context is.
+
+## Whole utterance and limits
+
+“You, Daogu Yemo” and “I, Wang Lin” keep the overt self/other contrast rather than flattening the shout to anonymous pronouns. **Could** locates Yemo's demonstrated prior capacity in the comparison; it need not claim he is now dead or powerless. The second clause's ellipsis carries the same sitting predicate, so three confrontational propositions remain even though sit is not mechanically printed three times.
+
+**I will sit here** reads as insistence on holding this place despite expulsion, not as a newly invented exit and return or ordinary future arrival. With only his upper body remaining, sitting here is still the seat-occupancy challenge; the wording does not restore lost limbs. **Let me see how you stop me** retains provocation and defiance, not narrator-certified equality of cultivation or assurance that Yemo cannot stop him. The source's violent rhetorical force survives the English question, declaration and final challenge.
+
+This support licenses neither a 做→坐 source patch nor automatic treatment of similar future characters. It does not settle the repeated seventeenth-breath chronology, other bodily actions or any other paragraph. Existing name roots, old locks and the genuine broader-doing competitor remain unchanged. Root alone places this C and sends the complete effective chain to a distinct A.
