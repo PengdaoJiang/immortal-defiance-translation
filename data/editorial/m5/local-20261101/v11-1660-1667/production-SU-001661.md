@@ -1,0 +1,77 @@
+# SU-001661《是左眼么！》完整 M5 draft 生产说明
+
+原作者 `/root/resume_1315_1322_drafts`；2026-11-01 UTC。实际显示第1671章，52源段；英题 **Is It the Left Eye?** 保王林的疑问，既不把身份判作已证，也不以显示章号替换稳定SU。拟正式 `data/editorial/m5/local-20261101/v11-1660-1667/production-SU-001661.md`。root唯一正式放域、安装、收据、Git出口。三处局部独立A并非全章accepted；本件交完整draft，其他章真实held不连放。
+
+## 准源、真实双核与最终组合
+
+源历史 `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`80836528 B/BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD；unit表 `data/source/history/source-units-8E0A7047DCB2.jsonl`1370066 B/8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141。实际generated critical总锁 B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0，本unit 0C62B8C19A323F656D52130466A644F87C714068460230FF7AEC59FF29F7E281。本人本批逐段检查patch_ids，本章52段全空，不由normal题头推定正文无patch。中文疑字不静改。
+
+09:29:38全52中文实际读，前1660全54及必要1659全52已读。09:36:30完整逐段源英核；09:37:03另轮连续英文全52读。修P4过早的祖兽归属（P21才明确）、P16近乎震碎程度、P37委屈而非身体受伤、P40无据休息时长；后窄读P14–17，P16去of his own accord，改He actually spat保居然，不写吐血出于自愿。有效双核仍由本人负责，不因局部A返回重做或冒领C/A的全章阅读。
+
+09:39–41实际核OTHER936完整现行边及CL终裁，把未装初稿P49 Ancient Devils恢复Ancient Demons；其他任何字段不变。09:56:47完整实际读新C/A，全部三对象真实竞争与A收窄C理由均消费。09:57准字节核三carrier全en/notes相同；当前根版本raw逆向一次Ancient Demons→Ancient Devils完全还原旧JSON。最终 `final/SU-001661.json`18301 B/7456F53C2621E3D44CE1C31575643688AE1A6C1B550D40FD7700849CB1A2E995，与current-forms-01/units同名文件完全相同；旧 `candidates/SU-001661.json`18301 B/EDFA64745A636A87B026679C75EBF4D1922060D9DE7402E77D51FE49022035A2保原字节，不冒它已准根正确。
+
+## 完整叙事与声源责任
+
+开场阵外兽魂攻阵与阵内幽冥兽显形分开；P2虚影到P3迅速凝实的过程，不把一开始即写成全实体填满宇宙。来自魂深记忆的恐惧先只属凶兽，P21才把祖辈曾被吞噬的记忆明写，不从后句倒灌P4。凡人望庞然物的震慑、修士听不出吼声恐惧、王林知道此兽怕战斗等视点各有归属。夸大体型和窒息感不补现实天文学解释。
+
+P8小于一丈与P9/P13一丈前后的源表面保，不用量尺替作者修齐；王林从兽头近处伸入肉身与兽依恋王林仍区分。P14玄劫力量者惊呼、P16震惊到吐血而逃，居然不是吐血主动自伤的意思；源未明意图不添有意喷血。逃走代价和避让不提前判为绝对必死。
+
+此兽怕自己的食物，是本章滑稽与威压并行的核心；不把胆怯改成伪装策略，也不以后期强大否定眼前真实感受。P28王林当时不知道皮肉柔软的缘由，P40叙述再解释惊惧，二者不能倒置成他早已知道。几乎软倒、颤抖、恐惧不自动等于真正昏死。
+
+P32王林命令它只吞十多个兽魂而不吞修士，P33上方张开的幽冥之口是当处异象；本稿a nether mouth为普通名词组句，不新立永久术名，也不把另处有界soul-mouth强加本次。P34吞噬对象、旁观数万人和五大能不混；P35若吞修士则可能多年睡眠的条件，P36吞兽魂不会入睡，与P40需要休息均保持，不合并为本次已多年沉睡。P37简称beasts继源当段，前兽魂条件继续有效，不另增活体兽二次吞噬。
+
+后半由灰影唤醒祖灵进入棺木反转。P41石碑变化、P43九道气息沿铁链、P44九盖先碎、P45头发蔓出、P46/47棺木吸血、P48九具棺身再爆分层保；不能提前把所有棺身在P44毁掉。P49三族气息形成Daogu power不等于确认具体尸体就是活着的烨寞；P50众修士献血也不把他们已经全部死去当源事实。P51–52王林认出熟悉气息而震惊，结尾左眼仍是疑问，不把未来完整肉身或父子身份放在此处。
+
+神通一般supernatural power(s)、神识spiritual consciousness、元神original spirit、修为realm/step遵当前已实际读全条件，普通恐惧与灵体意志不被改写成新神通机制。尺度zhang、状态虚影/凝实、听觉轰鸣/尖叫/打嗝各按实际声源，不为英文变化任造新名称。
+
+## 当前准根与有界继承
+
+未变完整读责继承本人正式 `data/editorial/m5/local-20261031/v11-1604-1611/production-shared-inputs.md`21765 B/19B90E083CD6306B5AFE67C4B1769BB77232A646D5AA6534D262ADE4A0BC1DB9及 `data/editorial/m5/local-20261101/v11-1636-1643/production-shared-inputs.md`18811 B/43C8CC80FE604F7C59588A41EE3245F5F055A04440112335FAEEBE17D2DA99ED，不将旧读责变成本轮全书重读。本批实际新增适用原件定点读，而非以裸头项免审。
+
+current共同前缀`data/nomenclature/batches/attempts/M3-N2N4-20261011-`，一般P为stem`.producer.json`、C为stem`-counter/counter-review.json`、A为stem`-adjudication/adjudication.json`；现存reader显式pin的原件沿其Git340d9c4e502b9ae3a60f0f9593f50b4d82941674取完整record，不恢复旧工作树或全史hash找。
+
+### nether beast、Jiqiong与当前胆怯边
+
+SPECIES.cultural-20261022 NOM759/index29、NOM934/index32完整P/C/A及实际旧边已读：P ABF978416DFB7437D24FFDD558CAC5FCDE2CCC5D5A735AEB60D9D3322F8902BA；C075E52C8D4C69802E9A17C3A20EE564223F5D7FB514A665C2436A9B1402B6087；A3CBE25BA5BE93CBF831334B6912045769D6CAC559289F252AED653529F4DA9D3。旧 `M3-species-20261007-complete/decisions-inherited.md`L40/L43，51B40B013E0ADB7330A8D54D8421CFC72ACD8DA14CC26B8BE75898F049CEC984；producer-inherited.md L273，0675DAA0D930A61DE68C9A5A44572EE26EA183FA0EECF186445315A24001674A；producer.md L103，255F004B32CFEE16D723A1C519B2563B5FA4DAC5A4479F22C7F098F5AF9A32E7；旧完整A0C09020A68CF94B37A2DEC0A3A88CA942721D7AD18521A7DC11C8790A0322163保持原接受。
+
+nether兽活体/腹内空间、有条件吞噬、借主威与自身胆怯均沿实际根，不作地狱产地，排除旧分析候选Netherworld Beast。旧概括“昏厥”不授本章新增真昏倒；小至芥子是当处大小，非借此建立须弥佛理。Jiqiong的猎食记忆身份不被重新音译命名。
+
+### Yemo、Daogu及Primordial Sovereign God
+
+PERSONS.cultural-20261022 NOM1166/index75完整本名，P766E0B82A7CB18CB918AE7BF5DD019F28198F8634AD450B94BF4B78ABD46D21E，CF0EF86B4F3F6FF8AD3B136DB9DCF812134C75D65F1C0AF7C3B2596570C2B242E，A6F33D5AFAF8A067939CC9C4C269C37DE7B05FD85B8A9E2E0900120E27E67AFF9。旧current-decisions.md L46/L78、C item-review.md L82及完整A3415B2C2D81753D6548150B3CB2C43CF9FA16E29CE108C437821808AE61DE2C1实际已读；Yemo是整体姓名，不拆Ye姓或译字义孤焰。Daogu Yemo组合沿FORM98而不自动宣布当前棺中人身份。
+
+OTHER.cultural-20261022 NOM1195/index25 Daogu aura及普通同根power，P32202908C1388C2217375D6D8CD060FD5E4B370FEA8269171DD8C570E5984F20；CB69715BED474B636955A618B77035DD43C811DA85FDB5CE36053E8A8D6DA4672；A99B699A52B122948C61166EA12C6F57FC3655EA999BC7835A28184BF44881F9A。旧BP原 literary.md L198、旧C item-review第32项与usage-review.md整适用边已读，旧全A88BE5C33E5D969608D411F2DAE71A19CBFC3ECAA7BCBF1190AE13BF646FA4375沿有效原责任。气息相似不等身世同一。
+
+TITLES.cultural-20261022 NOM2741/index270 Primordial Sovereign God当前完整与旧AY P345、C342、A AY08已本轮读：P8D258916231180A046F56A01C8894987694F81857F4C2F45EF88212FDA34845D；C2A8DE2BB0BD20E02AB9199409FFCA42C6F9F4D9EEEB3BBF8203CBA4B2C775F43；A3D8D169E8DA9B892C0D419852AD672191B70D2A13220A31CBE04AD12C67D306C。它是当场所称祖灵/神称，不把冥冥召唤全改冥府神。
+
+TECHNIQUES.m5-eight-source-20261023 NOM1530/index148 blood transit及blood-transit art，现PE70E305BD0617ECD62BEA245B0B913242FF8751EC051C7F43030B25ECD1C40BB、C039DA784ECDB38021E2AA1B38F152875AB23C3BDF37B262117AD5D70A6AA8029、AECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959；旧P selections.tsv150、C同条、完整A7C4313198B3431E229A969D097ACF803B271142E86B1464A3F6D2D323D5AE2D6已读。不把遁解释保证逃脱/传送瞬达，也不补献祭新机制。
+
+### P49 Ancient Demons：真正当前根，不借局部A代签
+
+旧初稿误用Ancient Devils。本轮直接读OTHER936当前完整、旧BP126/C26的返修关系及 `data/nomenclature/batches/attempts/M3-other-20261011-local-final/adjudication.md`§4，SHA7CDD4CB9E9B85475E0CAC84068ED56C320A02723E9147861150F400B33E3EFFB，实际最终选Ancient Demon；该完整适用边包括1626古魔/古妖/古神雕像气息，不只眼中星印。CULTURE完整旧A0C955D9F32300971225CB56BFA9E8208F5C65E215AD555D58B334A9341FDA2C3明确消费同CL后继，当前TECH D035也保持Demon。不能捡旧BP Devil作为自由别名。
+
+本章P49恰为三族气息同现，故只把Ancient Devils这一span改Ancient Demons，Ancient Gods与Ancient Yao照有效族根大写。没有泛改普通devil、魔头或任何姓名。1660/1661/1662其他已有准确Demon字节不动。按root要求对本人已装1636–43仅核明确同形问题，唯一普通1636P42 became a devil为魔头人物话语，不是Ancient Demon族类，无需换根；不宣全书无误或全局扫描完成。
+
+正式拟证明附件本批 `current-forms-01/1661-P49-proof.json`1170 B/3050D2B1EAA89441D4606BC113AB91CF43480C4305F41F82D8B026B81AD92306保完整旧新P49、两个全JSON锁、raw可逆及三冻joint未触。它是作者既准恢复而非新独立A；本章C/A明确不代签P49。原冻P和候选不覆盖。最终稿只有这一根span相对初稿变化，全部段注及章级notes一字未动。
+
+## 三个完整联合的接受与实际限缩
+
+正式本批 `local-surfaces-02/`：
+- P `producer/1661-P37-P40-P44-P.md`9401 B/BD43F4AA6A73C86391B6BF77FDEC34E5C3B5FD4958FC0B958172A920B5FD46A6，作者本人。
+- `producer/carriers.jsonl`2534 B/BFCE71558D487C1DD241E1A2AF18D70255C021EC0626BC43888D315C073B0904。
+- C `counter-review/1661-P37-P40-P44-C.md`15121 B/CBE6F86C774DC2D2DAB2833380C5913C26B6B5497E955BD873B5EB8B1FB15620，实际`/root/review_1661_three_surfaces`。
+- A `adjudication/1661-P37-P40-P44-A.md`16851 B/971707D8AC992B563E728DF0E2E6976D3ACBE32019D60ED86389489957E579D8，实际`/root/adjudicate_1661_three_surfaces`。root已通知其本人正式cmp冻，本人此次完整实读。
+
+P37原368B整en/8BF756D5FDEF43FD3575363CD96BDE4410BE1905E91524F26DA265CB493E7801及236B整必注/3E5CC26A96A0DF88F0FF0305F1D6FC358A6BCF878FFD3D46E561B889A824F1C3；P40原118B/A5F2A5F9B67CB224F42B950F4C820515C27C5C25EE9F0A45B448D1D3C8302130及226B/6D0520661A572035D7884BC9DE8391DB1703E57696EF86DE9A573D0AF25B6F73；P44原152B/F004FBF423579656C4C66DE398713E4C5E35F7A1C3DFB6384D28B012FB38470E及216B/7679515295404E6B05A88C262E68E0CD9C0ED7C39260417A934B5FA39652226C。全部最终JSON按字段精确核同，未去注。
+
+P37在此可空间/篇章节点指示，again独立由本段闭—开支持，不需校再次；失去的是指示维度而非无据重复。包裹的真实围合场景仍可能成立，甚至普通修士拥强者的图像可以想象但不能补其求保护动机。including选择共同受惊，P23/P24分别强弱皆怕为正证，**并未证明空间关系不存在**。观众怕兽、兽怕食物的反差保持，却牺牲围合场景密度；Before不指定新军阵。整注rather than new spatial relations只描述当前英文选择，不宣布中文空间读法错误；注不补回正文失图。
+
+P40扔非still词义。至今/平息/休息整句已给延续关系；以still保这层，却明确是一项实质释读，不签扔→仍校源。throw路线须新构造抛心施受而源无，去掉持续又丢至今；因此当前取舍较强，但不立全书同音通换。This outing贴兽狼狈视点非自愿游玩，almost limp非真正完全昏死，a good rest非多年睡眠。完整注原样保留。
+
+P44掘天是天被侵入/挖开的一种陌生化意象，burst skyward只保突发强声向上，确有图像损失。A明确收窄C的一个理由：**保掘不必拖慢**，可以瞬发掘破，不能拿某个dug its way候选的渐进感排掉所有字面路线。本稿准许基于整体听觉起势、方向、九盖同时轰碎的集中度，并非唯一好译/最保守无损。they承P43九道气息；succession of thuds在极短时刻可复响，不固定九声；thunderous非雷术；lids not coffins保后续吸血与棺身爆开的条件。整注给掘/dig及损失，不称应校冲/撼，不抽去注使释读伪装原文唯一意义。
+
+## native验证与交接
+
+既返exit0的native会话98151，对3稿170段机械验证valid=true、errors=[]、warnings=[]；本章输入正是当前7456…版本，全52覆盖、52非空英文、题译齐，不以旧EDFA…冒过检。09:57本章final与该QA输入cmp同；保存本章交接时结果 `qa-1661-reception.json`1182 B/955E29DB750AFCCB58D98E553C78CF17AA6DAC14EB5DF15A7125FE53DCA98ABE。另外两稿在此报告通过机械并不解除局部hold，也不构成正式安装。validation_only的授权字段为false是仅候选校验模式，不冒formal entry。
+
+root需先放本说明、P49证明和该QA快照至本批相应正式路径；本人cmp冻结后才锁完整组合供root接52段。JSON只取final/同名7456…版本，绝不取初稿。三必注之外native无注缺键合法，不塞null。root实际装后本人只做最终cmp，不重做已有效全章双核；本稿仍为draft而非全章独立文学accepted。
