@@ -377,3 +377,106 @@ Final-intake把三个源锚与各完整en/notes状态独立核同，并记录整
 拟正式 `data/editorial/m5/local-20261101/v11-1652-1659/technical/1656-candidate-qa-report.json`：546B/`CAF1CBA305D766B87B88C2AB6AA215C8D3158C5AD1B63CC98DB81252917A0BFC`。本轮实际native已执行，同字节report反映相同结构；全JSON与joint锁另行核，不以report alone代语义接受。
 
 目前本批1652r2/1653/1654/1655四稿211段已正式个人cmp闭；当前1656完整50只ready、尚未安装，不提前计交付。其余1657/58/59三稿173段仍分别依真正新文化/称形链held，未受此A连带放行。root须先原字节放本notes05和technical，我本人cmp冻结组合后root标准安装、再本人末cmp；只有真实落位后才记录5稿261段正式。旧固定备份/报告不倒填这50段。M5draft非wholechapteraccepted，无新范围/M6/M7/helpers/正式写入由本P执行。
+
+
+## Delivery06 — SU1657完整57段；三joint实裁消费，1659仅保局部准边
+
+2026-11-01 UTC。P仍为 `/root/resume_1331_1338_drafts`，root唯一正式放域、安装、ID/Git出口。本说明严格追加于当前76716B/`45277CEFEEA75E862589FFD3E59075C441BBBA740B5B40D4BAA43DD65A02FEC6`原canonical字节之后。原P/补P、研究、C/A、所有旧说明与回退史保留，不用本次接回重写旧责任。唯一完整交稿是SU1657；同A中的1659P37已实消费但其整章仍依另件Xizi链，不提前ready。
+
+### 完整稿与实际已完成核读
+
+- **SU-001657 / 第1667章 重划此界 / Redrawing This Realm**，57源段/57英文段，源critical `5913193B87DC6EB20403D6F103E53768F132BAF85449E78A4FA780E16015FE2F`。唯一完整候选 `SU-001657.json`，**19611B/`C26D0C924CFA9362048224CE5F6A7D603185BF30F5205537E82DB0DC41D9994A`**。
+- 候选目录仍 `[historical staging path omitted]`；正式消费者只依项目相对`translation/en/units/SU-001657.json`，不将scratch变永久原件。当前整JSON与原held锁全字节相同；新A无正文mandatory revision，不伪造r2、空差分修复或新作者。title、57个en、原ID、sourcecritical、全部note/缺省、首notes与所有其余字段未变。
+- P39有唯一207B reader必注，P38无注；其余55段亦无note键，共56段缺省。无JSONnull/空串/空数组。unit-level notes照指本批canonical production-notes.md，不冒充读者注。
+- 原57英文10:26:24完成，完整源英P5–57于10:26:55读，首次展示截断的P1–4于10:27:26另完整实读后才算全57；独立连续英文10:27:58完成，native10:28:15已有效。不能把截断当读完，更不能把本轮C/A直接署成我又全章复读。未ready稿的P21模态、P34Ancient God's Domain、P38第五衰主形、P39display不用unfurl、P41wife/body关系与P46血脉帮助均当时本职核读收口，旧候选保，不冒本次返修。
+- 本轮11:24:08最终native实际执行50以外的正确本单元57/57覆盖、57非空、题译、errors0/warnings0；即使用同一结构report字节，实际运行与全JSON/joint锁分别证实。candidate-only status、validation_only和入口授权false不构成正式安装，也不作文学接受。
+- unit.patch_ids[]与paragraph patch_ids逐项实际核：本章只有P31 `PATCH-GLOBAL-0100`，至始至终→自始至终已在生成批判文本，P38/P39均[]。不是由heading normal空patch推全段无patch，不静改诏曰、空傀或其他中文。
+
+### 三个独立对象与完整链消费
+
+11:23:03完整实读新C，11:23:07完整实读新A；11:23:17重读原1657P、1659补P及研究全文。每份实质推理、竞争、文体代价和限制实际阅读，不只抄三行accepted。11:23:49核全部角色件原锁；11:24:07逐各P对象小节核三英文和各自注/无注态，未用全文件任意membership代锚绑定。独立实际角色P `/root/resume_1331_1338_drafts`、C `/root/review_1657_1659_edict_puppet`、A `/root/adjudicate_1657_1659_edict_puppet`，三者不同；A本人正式cmp已由root准确通知。
+
+| 原件 | 正式项目相对地址 | 字节/SHA256 |
+| --- | --- | --- |
+| P两对象 | data/editorial/m5/local-20261101/v11-1652-1659/local-issues/producer/1657-puppet-edict-P.md | 13483 / AC705AB3A719AABFB10A6B4127E4108133540F4FD875E55F8613051C48E4AC3B |
+| P新增一对象 | data/editorial/m5/local-20261101/v11-1652-1659/local-issues/producer/1659-edict-light-P-supplement.md | 11202 / C1C4E4CCDFD8E89A03B61D4EBB2CEFDAEB5A86ED4B977AC51C76BBE9DE819A44 |
+| C | data/editorial/m5/local-20261101/v11-1652-1659/local-issues/counter-review/1657-1659-edict-puppet-C.md | 24066 / A1E10D5BE4C1F0FEC34292E7142EA9EF1CA1E5C14B8DD72127DB64730ED6B6AC |
+| A | data/editorial/m5/local-20261101/v11-1652-1659/local-issues/adjudication/1657-1659-edict-puppet-A.md | 25111 / 3F14DD69BDFE0B0FE33A51147AC707C1592B3ECDBB17B8D785C496FBD9987228 |
+| 研究 | data/research/m5/local-20261101/1657-puppet-edict-P-sources.md | 3400 / 4184EF3751AB01BCE61BFF5DB21AD2774032FD189D0B18C35D49DBE13F1CE81D |
+
+| 精确源锚与critical | 完整英文UTF-8 | 真实reader-note状态 | 本次接稿 |
+| --- | --- | --- | --- |
+| SU-001657-P0038 / line101691 / F6AFC6FABC5E8E9BA160E8820B26F58DA0A523624DE814C976DEDB0D1A572B8D | 282B/79CE25F93E68043887AA94C3E5B39D709CDEAF77270C23FF8C1097F17CF5DB4A | notes键不存在 | 随1657整稿 |
+| SU-001657-P0039 / line101692 / 0FDEF1A72DBAB73BE2FBE8FDE8916CFCA3EF2F77015559C6C05EC33303A14F43 | 168B/0EF64E9D55BE7F33804661045DC3362B2A4F805D8E43297C909E87DC4D4D4E91 | 207B/CB6C4B5E0B81857C91C4D73491695786598E33927E510D008D9E79C4BD4DE7B7必注 | 随1657整稿 |
+| SU-001659-P0037 / line101817 / 28E9A42EFE31FCB9670DA68D00B6E587AB0F48F863F9687762719A7926B4E430 | 331B/D3686389FDF0352A6453C15F480034D52E7BD44D618B72D2026BFDEED3F95F9D | 208B/FEE676BC7BAA8DAEA28C244343EB9B1C80036273AF6F19612BCE97CD048CF5BA必注 | 仅局部准边已消费，整1659未交 |
+
+以上三源段实际patch_ids[]。各整note只绑自己的完整paragraph，不互换、合并成泛泛疑误注或偷省；无注只适用P38。完整字符串的永久原件就是两个P，不再复刻全链镜像。对应original held JSON只作当前精确对照，不替正式角色原件；后续任何字符串改变不能冒原A自动准。
+
+### P38：受炼产品方向的接受与剩余未知
+
+我接受A对into的独立判断而非只因Emptiness/puppet各词头已准。P36先调会内剩力，P37召现有空之大能，P38另召第五衰修士“速去…接受…秘炼”；同一受令者既去会又受炼，空傀是该过程拟得产品，比领取一个现成物件或学习制造别物更合这一受事结构。into确是方向显化，不是中文逐字已有介词；把强迫加工修士的残酷目标说清，同时收窄复合标签的弹性，这是接受的实质成本。
+
+undergo the secret Emptiness-puppet refinement仍是真强竞争，少明确产品关系而留较大开放度；但英语名词堆也可能读成修行课程/炼他物工艺。refinement of empty puppets可能把空作中空又把修士改加工者，当前无两点正证；Void有奇幻意味却离当地既准Emptiness回声，kongkui保音不自动解受事；Emptiness cultivators删傀，更容易把强炼写成真正独立修行成功。A没有给全书这些词设禁令，只裁当地句。
+
+全282B句被准，不只是into。at the Fifth Celestial Decline是处该末序阶段，不是已渡过；All/every tribe保全体分布；速去/接受与I command保持命令和受施。If…refuse to go or obey仍惩不赴/不遵，entire tribe保全族，shall是发令者未来威胁，不是叙述者已执行屠族。secret refinement只保秘与炼，不证明冶金、炼丹、木尸材料或机器。
+
+**不推出炼成、真正晋阶、具体四境子阶、必成功、死活、丧失意识/全部人格或永久奴役机制。** puppet保被工具化和控制的张力，不抹掉修士身份。后面的十万人血不是本句自动秘炼配方；1659献寿十万人也没有从人数相同就并成这批第五衰修士。没有加一个机制注去填未知，无注是经实际完整句判断的选择，不是免责。
+
+### P39：名物化、display和全命令分开承担
+
+取秘诏、集血、展诏曰是源中明给的处理链；引语结尾没有随后诏文，硬接“诏书说：”会无内容。1659上/存在的后证增加承载物读法的可靠度，但不是已证明本P39物理操作方式。原英文the ancient proclamation将曰的说话公式吸入名物，保权威宣告色彩而丢逐字says；这个损失须随207B整注公开，不把曰校为令/书，也不宣称诏曰在历史汉语本是固定器名。
+
+edict/proclamation双词会增加瞬时回指负担，proclamation更显公开宣告而弱些物体感，确有代价。the ancient edict一词到底是最强竞争，回指更稳、权威更集中；但原稿没有another/second，最近唯一可取对象仍同一诏，未实际另造第二神器，因此A保原两词，不以个人词汇偏好强制successor。quoted The Edict Says另造正式标题；let…speak添发声/有灵；what…says更趋文本内容，均须承认其所增信息。
+
+display另外被实裁，不是名物化通过后的附赠。展可展开、施展、陈列，取出后使之呈现具有源明基础。display较invoke/unleash少定启动/释放，较unfold/unfurl/unroll少定物理展幅/卷轴；它又可能先让英语读者想公开展示，法术目的稍弱，这是当地接受成本。**不认证已经卷开、宣读、激活、出光或完成执行，不建立展=display全书等式。** 后文出光不能倒灌精确动作到现在的命令。
+
+完整命令保持开库、取诏、集血、展诏次序及严厉节奏。treasury有库藏义，不添议会制度或一位历史皇帝；ancient/secret只保远古/秘。a hundred thousand cultivators的blood保物质与数量，不等杀死十万人、抽尽每人血或全体自愿供献，亦不说血来自空傀。感叹号不是完成结果认证。
+
+207B注明确源末为远古诏曰，给says表层、交代所选名物而非无内容引令开头并否定中文改字。其语文学说明打断召令势头的成本保留；透明不自行证明正文，正证仍是当地动作/句法。本次正因为完整段/整注共同接受，不能日后只把关键词当许可删掉注。
+
+### 1659P37：完整已消费，不能替其另链放行
+
+11:24:07为这一联合A的新限度，局部核P31、P33–34、P36–42、P49完整源英。既有52段完整双核不重做；这只是补P真载体与必要眼前后文，没给其余51句新增A。其三名/短称局部仍等待真实C/A，当前整稿状态held。
+
+上和存在使远古诏曰承载光，不只是“诏书说某种光”。borne upon保相依载体而稍弱化来自的运动方向，外层summon仍带由其唤来；不添丝、纸、卷、文字记录、封印、存储空间或传输装置。recorded in、sealed in、preserved there since各有更顺/更具体的优点却多说机制或连续保存史。原稿在未冻阶段已去掉preserved since，此A准的是现在331B，并非回追旧草稿。
+
+寿元作代价、光作拟召来结果，由P33换来一击、P34衰老、P38–40合雾/漩涡/金光出现这一实际序列支撑；make an offering to summon显化目的衔接，非祭献出逐字对应。offer up the light更近表层却易把光变贡物而混淆代价/所得。us hundred thousand略压缩、不如the hundred thousand of us舒展，是A接受的语体成本，不据微小偏好再造P2。仍保集体自指和十万，不加自愿；P31元神未死/P34衰老不能直接改成所有人立刻死亡。
+
+破折号后的the light of the ancient Immortal Venerable's time将中文个人当年关联略展为时代关联；P36同声源已经述其召光，the light仍是该次光回指，不是年代一切光或不间断古代保存。an→the Immortal Venerable不识别一位现时已命名人物，也不把老者创世叙事认证成全知旁白历史。
+
+Radiance of Sentient Beings保本次攻击的既准招语自名，普通create living beings不新造固定创生术。天灵译heavenly spirits保天/灵两面但灵体性更显，beings of heaven较少灵体限定是真竞争；这里无击头/身体定位，不用skull/head天灵盖。只准老者所宣称的宽泛毁灭对象，不立技术物种/神阶/全书分类。can保持能力说法，P41仿若停止/P42仿若消散尚非已全毁；P44掌尊态度和P49王林承认光能造化却否认能抹己保持并列声源，不能合成宇宙最终法则。
+
+句末白发老者howled、voice distorted仍为叙述尾，不混入咒文或给光作吼叫施事。208B整注专门释出这一次诏曰加上及bearing关系，again只是与1657词面呼应，不声称古代固定器名；不同于207B注，不能互换。原English与note及各真实代价全部独立接受，未借旧光词头代签完整句。
+
+### 1537两个current误注的明确用途排除，已本人直接核
+
+11:23:30和11:23:49本人定点读取当前`data/nomenclature/batches/attempts/M3-N2N4-20261011-ABILITIES.cultural-20261022.producer.reading.json`的以下两个具体字段，并直接实读锁定generated的1537P19–23：
+
+- `/document/item_records/101/exact_current_projection/item/notes`
+- `/document/item_records/101/exact_current_projection/promotion/owner_rows/0/definition_or_scope`
+
+两字段误称1537P21“界外一方…以远古秘诏召来远古之光”。真实P20/source_line94622为青霖仙帝出雨界并带界内修士；P21/source_line94623，critical **FE02D525FC270A918AF4BA2B87D052218597C13517ED7C7C0F61BEAB3A7D06B4**，写青霖仙帝施展远古仙术、召光轰杀并封七彩界与界外连接；P23是界外欲破光需时间。该实际小窗没有秘诏。误注错置施术方和手段，不能因current accepted标签当正确事实。
+
+本P明确与C/A一同**排除这两处误注作为1537有秘诏、诏上承光、界外传承/施术、或1657展的精确操作证据**。这不是语气粗疏而已，不能日后从current摘要重新导回已排除理由。原P311写1537青霖往事的有效实际记录与P135/499的两光名/1659自称并不依赖该错注；1657取/展、1659上/存在直接支持本新局部解释，故不撤Light of Antiquity或Radiance of Sentient Beings。
+
+我未修任何上游JSON、旧签字或术名，没有分配上游修复ID，也不声称误注已正式改完。这里只准确保留冲突位置、直接正证和不可使用的用途；改上游不是本三joint接受的隐藏前置门槛。原补P没有复述该1537秘诏错误，所以当前EN/notes无需为错误说明另改。后续只要消费本次许可，必须一起消费这个用途排除，而非脱离限度拿摘要头当全局保证。
+
+### 有效旧根和外证责任保持
+
+本批已实际读过的完整current适用item/owner及必要原P/C/A仍按原责任继承。本轮C/A的额外读法不等我新全包阅读；读包整锁也不冒文学全读。尤其：
+
+- Emptiness完整族P10758B/75892C2C8484C72BACCFF8A6667F6E76123A963FFBF0F3DD9DD9CB1AB9D2B262、C12508B/62904EC5D7C7F87A97DB5224DEA4470CEC36FAB8DC196B433A4882E7DEA563B6、A14178B/3250DC641D1BB44F2FC35C41626E4CCEFB1291C9F980AED42A2869FBAF5559B1，普通空/虚、境器术、气息与晋境的分界不变。本次新into/空傀产品关系是实际独立增量，不假词头自动准。
+- ORGANIZATIONS50/NOM831/ENT0358当前Changzun Council完整conditional载体已读，current originalP2899365B/52ECD26D18CC5DBA02764FC1B231CA454CB8F5E7BB9C75D1D11024B83E94EE16；这不是reading wrapper本身的字节锁。历史Assembly of Elder Venerables和excluded Changzun Society都不覆盖当前，Council不添议会章程/个人Changzun。旧A FF44D2670607A5582682B89FA6960F55014E079D913DE404E13E158386CEAC16保旧责任；本段趋向及其库不新造组织身份。
+- 0079/54/NOM1090 Fifth Celestial Decline的完整固定末序及原P-n-item-choices L55有效，非传统五症新解释，非已渡过的自动晋级。ARTIFACTS41/NOM373及原AY完整artifact-naming.md L374（182110B/5340299ABAFFC96D408DBE7A81149DBD263840F7388CC7208210BC7E0FEC53F6）许可puppet受控但不限木/尸/人形；其修士伦理张力保，不能与别的人傀/器物owner并一。
+- ABILITIES101/NOM2473/TERM1677当前完整selection与原P-inherited L135/311/499、C108、全旧A有效。P203589B/F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412，C32469B/73330B1089772B430F86BEB0947B820F7971C6B85E7BEE4F1DFB3D21855D850B，A3804B/EE41A1A0801614C8FC8BD24418438E0DDC6FF74037C39421050DAD884F79C9FD。两光名限同次攻击/招语，不互换所有普通古光，不造Primordial Life Creation；源头叙述仍声源限定，上述1537误注明确另排。
+- the Primordial Starfield、Ruling Venerable、Ancient God's Domain、神识spiritual consciousness等未变根按当前实际owner，不新命名、不跨族字符串清洗。原全章双核对三年、二/三位关系、连续命令仍未来、妻身/魂与血脉帮助等原细节责任保；局部A不是整57句逐句签章。
+
+原研究MOE诏/展及国博/Ashmolean的edict用法访问10:26:55–10:28:27已有效；C/A各自再次直接外站阅读是他们的新责任，本轮只读原附件与裁定，不冒自己重新网页验证。诏的权威语域不认证虚构发行者历史皇帝，展的多个义项保真正竞争；具体1752文书的丝织/卷轴形制不成为所有edict的必然材料或unfurl凭据。CTP直开403仍记失败、未采用的二手项仍未采用，不改成成功，也不因已经独立接受还为旧拒访反复重试。没有外源证明小说“远古诏曰”为历史固有器名，没有欧洲傀儡机制或宗教等同的引申。
+
+### 最终technical、接收与剩余两稿
+
+拟正式`data/editorial/m5/local-20261101/v11-1652-1659/technical/1657-final-intake.json`，7141B/`987DC69BA3ACD5C453CF4C8B970334753DE5F7D1F64A092D1A5FDC33B729C6DA`。该件区分当前1657两个ready对象与1659一个局部accepted但整章deferred对象，保存完整原件/研究锁、三锚/三注态、1537两个具体错注字段及直接源锚、整JSON无改和实际QA责任；没有伪造修复span。
+
+拟正式`data/editorial/m5/local-20261101/v11-1652-1659/technical/1657-candidate-qa-report.json`，546B/`0C1AABEEDCEB70CD8666FFAE0A23F0BC361EF867D7F1577022DD0B103753B87B`。结构QA不是独立语义审裁，全部joint逐锚精确锁与完整A消费另成立。
+
+当前本批五完整261段已正式个人cmp；这57仅ready，未安装前不计正式。其余1658/1659两稿116段仍依Xizi/孽缘真实链held，虽然1659P37本身已准，仍不能整52夹带放行。root原字节放notes06和technical后由本人cmp冻结，标准安装实际成功后本人末cmp，才改本批为六完整318段。旧备份/固定报告不回填新57段，无新范围、无helpers/M6/M7、无正式项目写入由本P执行。
