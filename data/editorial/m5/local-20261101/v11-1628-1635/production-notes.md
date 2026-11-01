@@ -128,3 +128,246 @@ All applicable previously read roots in Delivery01 remain effective: the Ancient
 ### Exact remaining work and reception state
 
 Only SU1628 is now ready for root's standard installation after this cumulative note is placed and personally compared. As of this append, SU1635alone is already formally cmp-closed; source/English doublechecks are actually complete for1628–1632 plus1635 (285paragraphs). SU1629newfinger, SU1630localrumor and sharedfinger use, SU1631twoactualsource readings, and SU1632newtigerart/cultural use are not auto-cleared by the guardsA. SU1633/1634English remains in production; none is counted as delivered. No oldfullchapter is retranslated or re-approved and no M6/M7 is begun.
+
+
+## Delivery03 — SU1629 / displayed第1639章 仙人忆 / An Immortal's Memories
+
+Actual producer remains `/root/resume_1331_1338_drafts`. This cumulative candidate preserves the entire28540B Delivery02 prefix. It is prepared for sequential receipt after1628, not counted as formally installed by being prepared. The accepted new interface is the finger art; no unrelated local source/cultural chain is released.
+
+### Exact complete unit / QA
+
+Complete candidate `SU-001629.json`, intended `translation/en/units/SU-001629.json`: 17820B / `6700FDDE6C65CE5657071611DEB9FFD23C6C1A68AF2C8D0F740228B714E0514E`. All50 source paragraphs and target segments are in original order, source critical `B628986EACD2C2C1F43240AE4457B7F8C6DBB565201B6E1667ED8D357B0100EF`, draft status, title **An Immortal's Memories**. All50 segment notes are deliberately absent. No field or English string changed from the actually self-checked held candidate at this intake.
+
+Native validation report `data/editorial/m5/local-20261101/v11-1628-1635/technical/1629-candidate-qa-report.json`,546B / `7B269B963E0F970BA83D5EB94798356DFC34838E9B718A5EEE0DEF7E73EE6679`, covers50/50 with zero errors/warnings. It supplies no whole-chapter literary acceptance. The final anchored intake record is `data/editorial/m5/local-20261101/v11-1628-1635/technical/1629-final-intake.json`; it verifies the exact eight full strings and no-note states against their own P sections, not membership in a whole multi-object file. It does not mix another paragraph's English or note into these objects.
+
+### Actual reading and effective independent chain
+
+Actual full paragraph-by-paragraph Chinese/English self-check completed07:21:12, independent continuous English reading07:21:51, native QA07:22:11. These valid checks are inherited from this same producer's actual work, not redone when the A arrives. P26's earlier surplus almost before beyond-description had been removed before that final check; the surviving scarcely/almost qualifiers correspond to the source's separate几乎 in their own clauses. All subsequent narrative bytes remain unchanged.
+
+I actually read the complete new C and complete A in one untruncated output07:40:18. The prior complete P was my own production and exact domain freeze; current domain hashes were independently matched in this intake. Distinct C `/root/review_1629_finger_art`, A `/root/adjudicate_1629_finger_art`; neither is this producer. Old “candidate/waiting-placement” prose in these now personally domain-frozen files is retained, not rewritten or used to deny the root-confirmed actual freeze.
+
+|Formal input under this batch|B|SHA256|
+|---|---:|---|
+|`local-issues/producer/1629-undying-finger-P.md`|15381|`5DE210434E99957E79B926581E1593EE4FDDD016C5425E917A0A46A1E70E96E7`|
+|`local-issues/counter-review/1629-undying-finger-C.md`|15350|`9C2CC2C6EFF748CBF895F74C112FD9987DEC083C10B224B2C5A8CD27BF25849F`|
+|`local-issues/adjudication/1629-undying-finger-A.md`|16593|`4ABA8C4BDAAE26A60F1B97C5DAA4F33A199CE15FEBCBA4B2036B3364DD0EE39F`|
+
+The eight accepted English/no-note objects are P12/P13/P14/P17/P24/P25/P33/P40. Source P15/P16/P18/P19 are explanatory context, not independently signed English. P23 is expressly outside this A. Titles and other sentences remain original producer responsibility. C/A need not reproduce my entire P in their files; their exact anchors and matching fingerprints identify the full objects actually read. No new null serialization demand is introduced.
+
+### Actual adopted naming decision and cost
+
+The complete new art is **the Undying Finger of the Ancient Clans**; source short 不灭指 is **the Undying Finger**. P40sourceactually omits指, so its accepted **the undying power of the Ancient Clans wielded by Wang Lin** is descriptive, not a third fixed name or a new claim that all Ancient Clans power is undying. The old OTHER34 owner explicitly excludes this particular named technique; hence this independent chain was necessary and does not retroactively enlarge that old owner. Generic power still uses its own root.
+
+Imperishable is a genuinely strong rival. It would repeat the exact adjective in the already accepted **imperishable Immortal body**, making the inspiration immediately audible. The A accepts a real loss of that sound/form echo in choosing Undying. The explicit sentence connecting body experience with new technique preserves the causal link but does not magically replace the lost echo. I retain that conclusion rather than writing “no loss” or pretending the body root forbids use of Imperishable elsewhere.
+
+Undying carries continued re-formation through destruction, not an invulnerable finger. The mechanism says restoration cannot be stopped and eventually outruns destruction; it does not say the finger never actually breaks. Indestructible could sharpen the apparent paradox, a real advantage, but risks centering a failed hardness guarantee rather than the explanation of persistence. Deathless is forceful but gives a more personified death to a body part. Ancient-Clan Undying Finger is compact but less clearly plural in this three-branch combination; source short forms already solve the long name's recurrence. Guzu Bumie Zhi would preserve sound yet obscure the repeated meaning of不灭 in the naming/explanation cycle; it was not rejected by a blanket anti-pinyin policy.
+
+Of the Ancient Clans can suggest inherited clan ownership or an old communal technique if isolated. P13/P17explicitly state WangLin's own devising, with the gathered three-clan forces in his Daogu inheritance, so this does not become a technique jointly authored or transmitted by all three clans. “All” is limited to his inherited combination, not the strength of every member in the universe. His body inspiration, actual AncientClansenergy and the finger's limited scope remain separate. No Buddhist nirvana, traditional deathless religious attainment or external divine-finger origin is imported; no external whole-name attestation was asserted.
+
+P12deserved to be called is a forceful narratorial naming gesture, not a public naming ceremony or proof against future damage. P13seventhform excludes Origin-based supernatural powers rather than making a seventhOrigin. P14astonishing has less explicit fear than骇然, a real accepted shift within the paired fearsome offense/extraordinary restoration description. P17's separate sentences preserve inspirationbeforecreation and independent energy source without changing the body name.
+
+P24preserves both repeated sequences onehundredthousand/onemillion/tenmillion, and would describes repeated action, not an unfulfilled condition. In turn has a possible sequential flavor, but the immediately explicit simultaneous dissolving/reforming sentence governs; the accepted wording does not make every full destruction stop before restoration begins. P25's short naming sentence keeps the rhetorical landing without mechanically repeating AncientClans.
+
+P33personifies the design: it had met WangLin instead of the original施计者's他. C/A explicitly judged this transfer of subject, not just the术名. It retains the irony of clever planning defeated by thisopponent without making a conscious artifact or identifying the planner as the gauntoldman. Breaking the seal is a completed action; preserving the memories requires the separately named Spirit-Immobilizing Art. No future installer may quietly “improve” this accepted string under cover of a root choice.
+
+P40keeps the three forces: WangLin's AncientClansundyingpower, immortalbloodlinepower, and the sealpower mixed in from the man represented by the seven-coloredstatue. It neither adds a fourth source nor merges that figure with the different ZhaoheSeven-HuedRealm person. Shaking heaven and earth is not the assertion that all worlds have been destroyed.
+
+Eightno-note is an actual literary disposition. The immediate source explains the paradox, the one-finger limitation and creation. Adding a misleading “indestructible” gloss would conflict with it, while a new history/religious note would supply unneeded unproved lore. Absence of a note does not erase the alternatives and costs retained in thisprocesschain.
+
+### Remaining full-chapter source responsibilities, including excluded P23
+
+P1–11 preserve the three power branches and the actual source sides: P3places AncientYao in the left eye and AncientDemon in the right. The English does not “correct” them from a general remembered mechanism. The Daoguhead, stars, radiance and concentration on the right indexfinger remain sequential localimages. White/black/gold light is not converted into new namedcultivationpowers. The poweroftheAncientClans and the imperishableImmortalbody retain the exact OTHER34/31 complete conditions already read07:08:30/07:18:57 and listed in Delivery01; source generic immortal remains lowercase.
+
+P15–18keep the emphatic mechanism and its limit. The wholebody cannot yet share that degree of persistence; only onefinger can. The claim of effect equal to a true imperishableImmortalbody does not erase the different scope or energy source. P19–22retain the threecun boundary, apparentlyslowbutlightningfast entry, actual destructive speed and simultaneous reconstruction. P21irreversibility refers to the earlier inability to penetrate that localized boundary, not a global ban on regrowing portions outside it already shown in1628P45.
+
+**P23 excluded from the new A:** the Chinese actually has 手中 twice, not 手指. The candidate already has **his hand** twice, with the continuous rapid restoration and increased destruction as it penetrates the same threecun space. This was not replaced with finger during intake. I retain responsibility for its local English carrier, not claim the fingerA authorized it. The phrase is read as the hand being acted upon at the point of that penetration; it does not announce that his entire body or every part of the hand independently acquired the new technique. The source's awkward locative 中 is not rewritten in Chinese, nor is its anatomical wording normalized to remove the contrast with the finger-focused adjacent description. No new note is attached because the English retains hand rather than silently substituting finger; no claim is made that P23 has independent A approval. The actual local pair was checked again07:42:44 only to confirm this exclusion is respected, not to manufacture a newwholechapterpass.
+
+P26–31preserve the gradual increase, almostcontact before actualcontact, restoration finallyoutpacingdestruction, and the collision at the man'sbrow. P29explicitlycollapses the seaofconsciousness and body; P37narrates the physicalcollapseagain after WangLinreturns. Both passes remain in source order, not merged or reordered to tidy chronology. P30其神一震 is rendered shuddered, not an invented separatelyextractedoriginalspirit.
+
+P31–36keep the fist-sized palegoldcrystal, cracks and threatenedmemorydestruction. Sealing the memories and destroyingthem aftersealcollapse are two aspects of the scheme, not a promise that the finger itself preserves them. P35“Hold!” inherits the actual accepted immobilization imperative and P36momentarilystops the crystal before the originalspirit wraps and carriesitout. Source元神/神识 remain distinct where written; safe return is an event here, not a rule of permanentimmortality.
+
+P37–40retain the elder's violent death, the shatteredstatues and the sleepingimmortals killed beforeopeningtheireyes. This is not euphemized as a harmlessrelease or written as deliberateindividualexecution beyond the source. P41–48keep shockedfourgeneralresponses, their priorbelief that the sealwasunbreakable, changedplans and uncertainVermilionBirdsilence. GrandVenerables are not promoted to GreatHeavenlyVenerables; source core-disciple privilege and the sealcreator remain actualcharacterclaims with their limits. P49–50finish with WangLin'scoldsmile and long-standing awareness of the fourobservers, not an invented mindreadingofalltheirplans.
+
+The source title and all50paragraphs have no actualpatch; this comes from checked paragraph patch_ids, not from the heading alone. Names, realm forms, ancient-domain geography and Spirit-ImmobilizingArt retain the complete inherited roots already actually read. The accepted newfullname does not authorize unrelated future compounds, ownermerges or allinstancesof不灭 becomingcapitalized.
+
+### Sequential receipt
+
+Root remains the only formalwriter. This50paragraphdraft is ready once this cumulative version is personally domain-cmpfrozen in the ordered1628→1629 sequence. Other unfinishedorheldunits are not released by thisreceipt; previousbody/force/immobilization decisions are not reopened. Alloriginal P/C/A bytes and genuine costs remain permanent. No extra current-gate, globalcleansing, wholehistorysearch, formalcommit or M6/M7 action was made by thisproducer.
+
+
+## Delivery04 — SU1630 / displayed第1640章 七道宗 / The School of the Seven Ways
+
+Actual producer `/root/resume_1331_1338_drafts`, continuing the same authorship. This cumulative candidate preserves the complete41473B Delivery03 prefix; receipt follows1629 in order. It releases only this complete53-paragraph draft, not any other unit's unresolved source/cultural objects. No English or JSON field was changed at this final intake.
+
+### Exact complete candidate and effective reading
+
+`SU-001630.json`, intended `translation/en/units/SU-001630.json`:19079B / `B62C90B18840B15BEA372114D7A2A1AFC0531D20ED9D14AAA271B374344D61C0`; source critical `E414BE55F458FF89D2EFBA5DB6E1A0231C90EEAF68153071E21869CE263E91FC`; all53 original source paragraphs in order, draft status, title **The School of the Seven Ways**. P15 alone has its mandatory nonempty note; the other52 deliberately omit segment notes. Unit-level notes continue to point to this canonical production-notes.md.
+
+Actual paragraph-by-paragraph source/English comparison07:30:19 and separate continuous English reading07:30:34 remain valid. The final local P15 note was read with P13–15 and its full English paragraph before original P freeze. Prefreeze ordinary repairs to P33's inquiry wording and P36's almost restored actual source content before that final candidate was handed off; neither was an adjudicated carrier subsequently changed. These are inherited real checks, not another claimed full-chapter rereading when A arrives.
+
+New complete ordeal C and A were actually read in full, untruncated,07:49:27; own P and research had already been actually read and frozen. The earlier guards whole P/C/A and finger whole P/C/A readings are precisely recorded in Delivery02/03 and inherited, not newly claimed as repeated work. The actual P1/P15/P19/P20/P28 source/English pairs and note state were narrowly inspected07:50:01 for this intake. Native validation rerun07:50:28 remains valid,53/53,zero errors/warnings. Its report is `data/editorial/m5/local-20261101/v11-1628-1635/technical/1630-candidate-qa-report.json`,546B / `F4211822D02F98F34B200772967ABC3D5176CF815D4188998BD5DBEA6804D4FC`. It is structural QA, not whole-chapter literary approval.
+
+The anchored technical record `data/editorial/m5/local-20261101/v11-1628-1635/technical/1630-final-intake.json`,3317B / `F2058AB222FBCC3097BF4BBF4B36B3A81F5C6A59C02C4F2D3B731A2A218C6737`, verifies the three actual whole local objects by paragraph identity and exact English/note fingerprint. It verifies all52 no-note states and unchanged full JSON. A matching substring elsewhere in a multi-object P would not satisfy the paragraph-specific checks.
+
+### Newly consumed P15 complete decision
+
+Formal files under this batch:
+
+- `local-issues/producer/1630-boundless-ordeal-P.md`:8072B / `496BC76F4A5EC47162315AF2A561930059CCF71575F52B4BF2984475183C08B3`.
+- `local-issues/counter-review/1630-boundless-ordeal-C.md`:10446B / `310AD38D90A4071B609B5BD02395414BE521CD069A198E28AEAECC13F2543AF7`, actual C `/root/review_1630_ordeal`.
+- `local-issues/adjudication/1630-boundless-ordeal-A.md`:14206B / `EFAE339A942A51BC9903F618483480D35BA1B65A3E0B759158310E2DA689C095`, actual A `/root/adjudicate_1630_ordeal`.
+- Research `data/research/m5/local-20261101/1630-boundless-ordeal-P-sources.md`:2531B / `CD6D8267206C41B63DC99A400600C4FD1378A88C3034C9786A228FB9C7DF463C`.
+
+The three actual tasks are distinct. Root reports A's actual formal-domain personal freeze; its older candidate/pending-placement process wording is preserved, not edited or confused with current status. The A accepts precisely P15's138B English / `FD8FF302AF88D215382076B36E59AF0CA5154B25A39B05B652ECB17B6BFC1B36` together with233B mandatory note / `5DEB90C7C5B17057DEEA0D89E8DAE51BEB2778441C170A6FC3EE9B2BBDA3D13A`. Nothing requires C/A to duplicate the complete strings; their exact anchor/fingerprints and actual readings identify the complete P object.
+
+The critical surface is **无量量劫**, with both consecutive量 retained in Chinese. Current CULTURE139 and its original BL/DD/A whole-use restrictions supplied a disaster vocabulary, not advance acceptance of this doubled expression. The separate MEASURES11 time-owner remains real. I adopt the A's inference for **a boundless ordeal**, indefinite and lower-case: the complete ninth-limit/tenth-sun warning suggests affliction arising for Xiangang without specifying destruction mechanics. It is not a new fixed title or a declaration that this is the previously named Boundless Ordeal.
+
+I also adopt C/A's limitation of any overstrong argument: no specified years and the word将起 do **not** disprove a time reading. An age can begin without a numerical duration. **An immeasurable kalpa** or **a boundless cosmic age** preserves the second量's possible role in量劫 and first-read time/cycle resonance better. **A boundless cataclysm** makes cosmic calamity more forceful, at the cost of sharper violent devastation. The selected ordeal can be collective affliction, not necessarily an individual test successfully passed, yet it is less overtly catastrophic. These are genuine competing benefits and losses, not defeated alternatives merely because an inherited root exists.
+
+The chosen prose loses visible doubled measurement and immediate temporal resonance. The mandatory whole note explicitly exposes the doubled text, labels this as the rendering's interpretation, retains the rumor's attribution, and keeps a kalpa-related reading possible. It compensates without eliminating the loss. Its “not a specified span of cosmic time” does not assert that every temporal sense needs exact years. The note neither calls a character erroneous nor invents a Sanskrit equivalent, authorial borrowing, fixed age length or destruction stages. Removing/truncating it changes the accepted combination.
+
+The two-sentence English paragraph keeps **Rumor held** as the discourse frame. The immediately adjacent conditional **If … ever … would** continues that report; the full stop does not independently certify a new cosmic law. Nine remains the limit and tenth remains hypothetical; ever preserves indefinite future possibility, above fits the preceding sky setting, and would arise preserves predicted onset. The later two nocturnal suns in P23–26 are not corrected to ten or treated as proof this prophecy came true. The exclamation retains the warning's force. No promised outcome, specific victims or duration is added.
+
+The DILA professional glossary and 梁麗玲 time/disaster semantic discussion were actually read for the original P, with their bounded use recorded in the frozen research attachment. Their professional time vocabulary and coexistence of senses support considering a real alternative; neither attests this complete novel expression or establishes the tenth-sun mechanism. C/A independently checked those pages; I do not turn their checks into a claim of another new personal visit. A's separately absent obsolete actual-use-current.jsonl address is candidly acknowledged in A, not falsely claimed read by me, and does not replace the retained BL/DD/A originals and current generated paragraph actually supplying the necessary evidence. There is no all-history recovery obligation.
+
+### Already accepted guards and new local application of the finger root
+
+P19 and P28 are **the exact original full strings** independently accepted in the guards A, not new constructions inferred from a headword. P19 is205B / `3EA2F3FC879D06E70C66AF777B76AC6701EB4998D3874B9BE996C7A648A09F4A`; P28 is425B / `B0FA3A3957671BD0FD379BCAF5B842AE55405495F29AA4295AB02B8CB49A7AAB`; both deliberately no-note. Full immutable chain locks are in Delivery02 and the intake. The current use remains **immortal guardsmen / the hundred guardsmen**, the same elder's service group, not the separate already named immortal-guard puppet category. The countability of guard, real UK/US Guards and gender associations of guardsman, and the limits of the collision rationale remain exactly as A judged; lowercase does not erase those associations or prove all members male.
+
+P19's passage of years and eventual membership are retained, not made an inborn species. P28's missing Dao companion is not identified with one of the several Immortal Consorts. Seals and imprints visibly opens the compound, and even bringing out somewhat weakens不惜's willingness/cost: both real whole-sentence costs were independently accepted, not silently classified as pure terminology. The several unseen magical treasures, closed cave abode, disciples and four generals remain in their actual roles. Neither P20 nor the whole chapter was signed by that A.
+
+P1 applies the newly accepted **Undying Finger** short form to the very same right forefinger used across1629→1630, still breaking apart and reforming while slashing a gap through the impact. This is my own bounded full-sentence implementation, not a claim that1629A signed1630P1. No new mechanism or owner is introduced: destruction remains real, regeneration is continuous, and Wang Lin exits through the gap. The source has no full-clan appellation here; the accepted short form is appropriate. The Imperishable echo advantage and Undying's real cost remain in Delivery03; no new committee review of the unchanged root is manufactured.
+
+### Other complete-chapter producer responsibilities
+
+The original full check retains source order, number, memory viewpoint and uncertainty. P12–15 sky/suns/palaces are introduced as the memory's legend rather than a narrator-certified taxonomy; Great Heavenly Venerables are not collapsed into Grand Venerables. The old man's promotion, source school hierarchy and access to methods/elixirs are distinguished from a claim that he created those things. P20 keeps only the four named battle generals above him in this account; that is not an omniscient universal power-ranking rule. Its Dao-spirit modifier remains source content, not a newly claimed official drug title.
+
+The School of the Seven Ways inherits the complete ORGANIZATIONS109 owner and actual use conditions already read, rather than an ad-hoc Seven Dao Sect. Four battle generals retain the accepted human officer group, not the separate petrified beast forms or every later Sacred Emperor. The Ancient Immortal Domain, Xiangang Continent, Zhaohe Seven-Hued Realm and Primordial Starfield, where actually used, keep their own finite place-owner boundaries; no neighboring term supplies a blanket substitution. Source七彩仙尊/七彩尊者/七彩道人 distinctions are not mechanically erased under one title. The special immortal Consorts title and ordinary Dao companion relation remain separate.
+
+The attack in the memories, terror at the two suns, the departure and return, silence about the missing companion, sealing the cave and later plight remain the elder's limited experience. Unseen magical treasures are not named by later knowledge. P33's lack of daring to ask preserves the actual social fear; P36's almost preserves the limit of emotional overwhelm. The closing plans, Wang Lin's appraisals and proposed confrontation keep their speakers and deductions, not the memory owner's certain prophecy. The Dao-artifact compass component is not silently identified with the Heavenly Dao. No later information is supplied as a new fact at this point.
+
+This source unit has no actual paragraph patches; that statement follows the real paragraph patch_ids already examined, not heading metadata alone. No Chinese was corrected. Existing complete nomenclature/voice conditions read in Delivery01–03 are inherited; unrelated modern cultural associations are not used to license new names. All53 paragraphs have already received the producer's real bilingual and continuous English work. Only three whole local objects have the cited independent acceptance; the full unit remains M5 draft, not approved translation.
+
+Root is the sole installer. This ready candidate is handed off in the actual sequence after1629; no preparation or domain placement is counted as installed coverage. Other remaining source/cultural holds remain separate. Original P/C/A and all accepted tradeoffs are retained without amended signatures, duplicate role identities or retroactive approval of merely similar strings.
+
+
+## Delivery05 — SU1630 r2, one-byte inherited-root spelling repair, no new coverage
+
+Actual producer `/root/resume_1331_1338_drafts`. This is an explicitly reported producer error and its narrow correction, not a new naming adjudication. Delivery04 and its original19079B JSON remain unchanged in their retained history. The complete53775B canonical prefix is preserved; no old signature or assertion is silently rewritten. The old description of inherited accurate roots did not make the actual missing hyphen correct.
+
+### Exact extent and protected bytes
+
+Only `SU-001630-P0004` changes **Emptiness Spirit → Emptiness-Spirit**. A single ASCII space becomes a hyphen; nothing else changes, including title, all53paragraphs' ordering, source-critical binding, native note states, the P15 whole mandatory note, the already accepted P19/P28 carriers, and the first unit-level canonical notes reference. Full original candidate `SU-001630.json` is retained byte-for-byte. New independent candidate is **`SU-001630-r2.json`**, not falsely described as the earlier filename.
+
+- Old complete JSON:19079B / `B62C90B18840B15BEA372114D7A2A1AFC0531D20ED9D14AAA271B374344D61C0`, personally compared to the actual installed formal file before generating the successor.
+- New complete JSON:19079B / `38694C2DF22B1E9FE3CDDD5574BA04591CCE3FBE98D7A0BA8A36F21B002DFE31`.
+- Formal proposed proof: `data/editorial/m5/local-20261101/v11-1628-1635/technical/1630-r2-exact-span.json`,2449B / `301B16326AD255F3502F5A868CB0162208D892E485710F834561799213CA604D`. It gives the exact zero-based raw offset, old/new byte and reversible reconstruction, whole old/new paragraph strings and fingerprints. It asserts only actual exact rebuilds, not approximate diff alignment.
+- Formal proposed QA: `data/editorial/m5/local-20261101/v11-1628-1635/technical/1630-r2-candidate-qa-report.json`,546B / `F4211822D02F98F34B200772967ABC3D5176CF815D4188998BD5DBEA6804D4FC`. Native validation actually ran against the r2 candidate08:00:06, all53segments covered,zero errors/warnings. Its same report bytes as the earlier valid report reflect unchanged structural results, not absence of a new actual run.
+
+Root alone will replace the formal unit after exact placement and personal confirmation. Replacement-only, zero added units/paragraphs; the current narrative is not counted twice.
+
+### Exact authoritative form and genuine local applicability
+
+The valid cultural successor, not an incidental old P prose variant, explicitly chooses **Emptiness-Spirit / Emptiness-Mystery** as hyphenated compound roots, with actual stage/context conditions. Retained domain originals:
+
+1. `data/nomenclature/batches/attempts/M3-cultural-transfer-20261022-evidence/P-self/emptiness-family/producer.md`,10758B / `75892C2C8484C72BACCFF8A6667F6E76123A963FFBF0F3DD9DD9CB1AB9D2B262`. Full selection/competition and thirteen-item inherited scope, including NOM1009 and1056. It expressly explains the hyphenated morphology; ordinary non-realm空灵 is excluded.
+2. `data/nomenclature/batches/attempts/M3-cultural-transfer-20261022-evidence/C/emptiness-family/counter-review.md`,12508B / `62904EC5D7C7F87A97DB5224DEA4470CEC36FAB8DC196B433A4882E7DEA563B6`. True C `/root/m4_bilingual_counter_astra`; complete members and source-use restrictions, including local Emptiness-Spirit.
+3. `data/nomenclature/batches/attempts/M3-cultural-transfer-20261022-evidence/A/emptiness-family/adjudication.md`,14178B / `3250DC641D1BB44F2FC35C41626E4CCEFB1291C9F980AED42A2869FBAF5559B1`. True A `/root/m3_final_places_wanglin_a_20261018`, distinct from original P `/root/m3_final_combination_astra` and that C. A-E01/A-E02 accept the full compound morphology and boundaries, not only a cultural word component.
+
+These complete valid files were already consumed for my1612–19 production, as documented there; P was actually reread here07:58:51 and full C/A07:59:37 when checking this newly noticed discrepancy, with current actual hashes verified08:00:06. This did not reopen their literary judgment or claim a new outside-source visit. A bounded attempted REALMS wrapper filename lookup did not yield a file; it is not cited as a read input or as proof of no realm policy. The directly retained complete effective cultural P/C/A provides the operative positive morphology, without requiring a guessed wrapper path or whole-history restoration.
+
+The actual1630P4 Chinese is:
+
+他的白发飘动，衣衫吹打，但神色却是极为平静，显露出其身为第三步空灵中期大能，那种一代宗师的风姿。
+
+It explicitly reports a third-step cultivator's middle-stage空灵, not ordinary ethereal appearance. The compound therefore applies; the surrounding great-master bearing does not turn the named cultivation level into a non-realm adjective. The revised complete English, locally reread against this source08:00:06, is:
+
+His white hair streamed and his clothes whipped in the wind, yet his expression was utterly calm. He bore the presence of a great master—a mighty third-step cultivator at the middle stage of Emptiness-Spirit.
+
+Realm is not mechanically appended inside middle stage of; the accepted local short root serves that real stage construction. Nothing changes the level or implies a new advancement in this scene. The original53paragraph bilingual/continuous-English work remains valid; only this actual spelling span and its complete local carrier were rechecked, not a fabricated second full-chapter pass.
+
+### Uninstalled candidates, separately bounded
+
+The same exact existing root was restored in the already found uninstalled candidates only:1631P22 one Emptiness-Mystery,1632P1 one Emptiness-Mystery andP19 one Emptiness-Spirit,1633P17 one of each. Thus these are **five additional spans in four paragraphs**, separate from the one installed1630span. Old whole candidate bytes were saved under the explicit `SU-001631/1632/1633-before-root-spacing.json` filenames in scratch before modification. All frozen local P carriers, including both1631source objects and allten1632–33tiger objects, remain identical. No new semantic choice or old C/A responsibility is assigned to these spelling inheritances.
+
+The finite spelling lookup was confined to this eight-unit batch; only the four actually affected units were changed. There was no whole-book scan, and no other author's prose was touched. These uninstalled drafts remain held for their own actual local chains, not for the corrected old root. Later complete ready handoffs must identify their new actual whole-file hashes. This note does not pretend the previously reported held candidate hashes remain current or that their earlier structural QA by itself verifies new bytes.
+
+
+## Delivery06 — SU1631 r2 / displayed第1641章 仙人不外如此 / So Much for Immortals
+
+Actual producer `/root/resume_1331_1338_drafts`, continuing the same authorship. This cumulative version preserves the complete60477B Delivery05 canonical prefix. It hands off the complete38paragraph draft after actual local P2/C2/A2 closure. It does not release the unrelated tiger, mountain or Azure Dragon Finger objects, and does not count this prepared candidate as formally installed.
+
+### Exact complete final combination and mechanical proof
+
+Complete final candidate **`SU-001631-r2.json`**, intended `translation/en/units/SU-001631.json`:13485B / `F60801593810196CC1C204AF2CA8F81FFE3E69945060ED108344DE008AAA8A70`. Source critical `61DD946D37FA8344B403864F55D403295DC3FE89AB515A8BD22A2567F0DAD6A4`; draft status; all38paragraphs in original order; title **So Much for Immortals**. Exactly two nonempty mandatory segment notes, P5 andP33; the other36 omit segment notes. The original first unit-level canonical notes reference remains unchanged.
+
+There are two distinct one-byte operations relative to the original fully self-checked held JSON, not one opaque combined literary revision:
+
+1. P5 **three→Three**, the exact full new English/original-note object accepted under the new P2/C2/A2. From the already hyphen-restored intermediate, this is the **only** change; the other37segments and every note/field remain identical.
+2. P22 **Emptiness Mystery→Emptiness-Mystery**, the earlier original producer's inherited-root restoration under the actual valid Emptiness-family P/C/A, already accurately documented in Delivery05. It is not signed by this source-surface A2. Relative to the original pre-spacing JSON, these two operations leave all other36segments and all other bytes unchanged.
+
+Original retained held JSON `SU-001631-before-root-spacing.json`:13485B / `38E27FE0C7E7C54D5ED35A285D8D3C49D384651F119F5B3B7230513FFEA073D8`. Intermediate retained `SU-001631.json`:13485B / `329B345727B059F5DD63C477D939E117F6EC153F256190ADE310FE28C05F5325`. Neither is silently overwritten or relabeled as the finalr2. The earlier P/C/A and P5-only technical proof also remain untouched.
+
+Formal proposed technical records:
+
+- `data/editorial/m5/local-20261101/v11-1628-1635/technical/1631-r2-exact-spans.json`:3264B / `A46A9AE82BEC3BA200FF1B68B26A14ACF315E1A97639CE71D136342C691B7196`. Exact whole old/intermediate/final identities, source anchors, complete old/new English, one-byte offsets and reversible raw reconstruction. It distinguishes P5's independent whole-object acceptance from P22's prior-root implementation. No approximate diff grouping substitutes for the raw proof.
+- `data/editorial/m5/local-20261101/v11-1628-1635/technical/1631-final-intake.json`:2506B / `4788806D1DF4A2529D780A8848ED512B7EA1777606D6B3606FCB3C6485C37592`. Complete chain identities, accepted P5 andP33 string/note states, actual reading dates, true final filename and scope.
+- `data/editorial/m5/local-20261101/v11-1628-1635/technical/1631-r2-candidate-qa-report.json`:546B / `91146095270FD0BE8400F3EB42F7963F1810CE6493273D29A851905D2534E88B`. Native validation actually rerun against this finalr2 on08:16:27,38/38covered,zero errors/warnings. Same report bytes as an earlier structurally valid version do not mean the final bytes were not checked. Mechanical QA does not constitute whole-chapter literary acceptance.
+
+### Actual effective readings and exact independent chain
+
+The original full paragraph-by-paragraph bilingual pass07:33:39 and independent continuous English pass07:33:59 remain valid. The original two complete notes were locally read after addition. Original whole C/A were actually consumed08:05:06, and the true NOM918 complete current and retained original conditions were read08:05:26 as recorded in P2. This intake does not invent another full38paragraph pass.
+
+New A2 was actually read completely08:15:20; the full P2 and full C2 were actually read completely08:15:25, with no output truncation. The complete accepted strings, notes and narrow P22/P34 source interfaces were read in the final assembly output08:16:27. The exact fingerprints were checked against each paragraph's own original object, not by finding any string anywhere in a multi-object file.
+
+All following paths are under this batch:
+
+|Input|B|SHA256|
+|---|---:|---|
+|`local-issues/producer/1631-distance-surfaces-P.md`|9314|`78C4552631E3B7D8BBA573A0801C0C4380CC8C984D13B58B415BBB7256C10994`|
+|`local-issues/counter-review/1631-distance-surfaces-C.md`|12749|`77805E047AB88BE29695F7A1DCBAE7D6E2F3367BA9E062BE972AA178A23EFB11`|
+|`local-issues/adjudication/1631-distance-surfaces-A.md`|14730|`D0785F29DAF9C3FE87BE9686820E188B39AF4CE984734B00656459FA1D4476FF`|
+|`local-issues/producer/1631-distance-surfaces-P2.md`|8841|`00FD7306FF794B040ADB07ADBADBF034A2D4F43C1C78BF018649D9DD2A3EAD06`|
+|`technical/1631-P5-P2-exact-span.json`|1438|`BB3BB4C70B29CF5FA2081E2074B3D7BE7821232EB77E7AFA4F2422C1E0904A29`|
+|`local-issues/counter-review/P5-C2.md`|6409|`A6648EA1CC174176B06368B088BC62DB7A7D03FD2F7E6EEBB2F49B8E4A74D051`|
+|`local-issues/adjudication/P5-A2.md`|6373|`BEB15C530F8EE8A83677C62527C54843F0140A5ABF68D1B2B8D0BB69375AA19F`|
+
+Actual independent C/C2 `/root/review_1631_surfaces`, A/A2 `/root/adjudicate_1631_surfaces`, distinct from this continuing P. Root has reported the true formal-domain personal freezes. The old pending-placement wording inside their frozen artifacts is kept as historical process text, not changed or mistaken for an unresolved literary verdict.
+
+P5 complete accepted English244B / `4F9AE96AD7C3B96B23CA86B5668EFD23936BACF00CAAB395AC42D76CE0280836` with whole mandatory note251B / `0FCE02A95B5CE300606635C4BCA32FF1F810621C3CC317FA2E23F3B3637B3138`. The old244B English / `95069480A408D05AB2D5BD49B6ED8E873024E62BE280A7125DC3B62BE89B94D0` is **not** retroactively accepted by this successor.
+
+P33 original accepted English328B / `FAB56ECC66772AFB003B8CD150FE0028B8A1A48A6C97F6CD66DD81766F1EF70B`, whole mandatory note236B / `E583E3D73FC3B0766C83667380FB1919CC34BF77D382868F5C4AB9B72AB7DBCB`, both unchanged. This is inherited original A acceptance, not a new P33 judgment by A2.
+
+### P5 final source-reading disposition and real costs
+
+The generated source still reads **除了数百万里后**, not出了; no Chinese patch was requested or applied. Continuous forward travel before后 and the preceding destroyed region provide positive support for the selected **After traveling several million li**, while the second distance group locates surviving statues beyond the devastated region. Those are related but not interchangeable relations. The English does not say he went several million li farther from the ruin's edge, nor does stretch specify radius, width, area or a precise straight-line route. The second li is a locally grounded recovery of the immediately established unit, not a general rule for every omitted measure.
+
+I retain the independent C/A's genuine competing readings. Exclusion follows the written除 most directly, but has no stable contrasted remainder/event in this syntax. Clearing/removal fits the destructive scene, yet would supply a completed clearing action where the explicit continuing verb is travel and the already existing ruins came from a prior impact. A pure beyond-distance location is a real less committed rival, with the advantage of not asserting the exact travel amount, but it weakens后's temporal link to疾驰. The selected travel reading is justified locally, not proven uniquely correct. The mandatory note keeps the actual字面 and interpretive choice visible; it does not turn interpretive English into a corrected Chinese witness.
+
+The full carrier retains the sleeve sweep, wind and storm toward surviving statues. Great sleeve is somewhat weighty but follows大袖. A roar compresses the repeated轰轰 sound; 地面 is not separately expressed. Both are actual losses accepted by C/A within the whole local scene, not nullified by the note. I did not add those details while repairing a capital, since that would create another unreviewed whole-object change.
+
+The new **Three Ancient Clans** restores the complete selected collection at its actual source use. NOM918/ENT0414 denotes Ancient God, Ancient Yao and Ancient Demon, not a single unified institution or Daogu/Shigu/Jigu royal lineages. The retained original P's continuous-sentence **one of the Three Ancient Clans**, complete current owner/selection and actual source all support the capital here. The accepted bare-head lower-case rule for clan does not license splitting the retained full name. That reasoning is not a global rule that all numbers must be capitalized, that ordinary counts are forbidden, or that every future string absent from a table requires a new chain.
+
+### P33 final source-reading disposition and real costs
+
+The source remains **摇摇**, not遥遥, with no patch. The accepted **from afar** selects a distance reading supported by the earlier four auras being far away and Wang Lin's subsequent travel to the four statues. The remembered search occurred before the meeting. It does not claim that the now face-to-face speakers are still separated by millions of li.
+
+Motion or wavering perception remains a real rival. The elder's confidence and his sensing everything do not logically prove every sensed detail was perfectly clear; C/A explicitly refused that overstrong inference. The text does not specify what was swaying, nor add indistinct/uncertain perception markers, whereas the prior spatial relationship is positively given. Omitting the adverb entirely would avoid selecting either meaning but lose its presence, not offer a magically lossless neutral solution. I keep all these costs in the process record and the original exact note, not a declaration that the written摇 was wrong.
+
+The complete English preserves his darkened expression, lack of surprise, past remote sensing, earlier internal sneer, familiarity with the Immortal Venerable's seal and the final **in his view** restriction. Everything is scoped to the recalled memory-search event, not general omniscience or access to all of Wang Lin's private memories. Knew compresses the source's reason-question “为何会知道”, and At first gives the prior attitude a contrast with his present reaction. Neither makes him foresee the subsequent breach or turns his belief in the seal's invulnerability into narrator-certified law. Removing either exact mandatory note would change the accepted literary combination.
+
+### Distinct inherited-root implementation and full-chapter responsibility
+
+P22sourceexplicitly states **空玄初期** cultivation revealed by the giant tiger's pressure. The final **early stage of Emptiness-Mystery** restores the accepted compound and preserves that early-stage claim; no new advance or bodily species change is added. The full Emptiness-family P/C/A paths, locks and actual readings are already in Delivery05: P10758B/75892C2C…, C12508B/62904EC5…, A14178B/3250DC64…. The exact joint proof carries this one-byte operation separately from the P5 A2 change. That earlier family decision is valid here because this is an actual realm-stage term, not an ordinary ethereal adjective. I do not pretend the source-surface C/A adjudicated P22.
+
+P34's **immortal guardsman's** is the same elder whose memories and role are independently established in the accepted unique1628–1630guards chain. Its actual complete pair was locally checked08:16:27. The current phrase carries the already accepted role root into this direct reference; it neither creates a new title nor claims that the guards A signed this entire new sentence. The countability/gender/Guard-association costs, separation from immortal-guard puppets and absence of a new all-male roster remain in Delivery02/04. No separate speculative clan identity is supplied.
+
+The original full literary check retains the scene's movement toward the statues, their suffering occupants, source numbers, distant auras, appearance and dialogue. P6's包裹其内 is the actual contained-inside relation, not a silent包括 correction. P7/P18seven or eight stays approximate, not a reconciled fixed count. P15's **PATCH-GLOBAL-0001 一摸一样→一模一样** is the sole actual patch in this chapter; it affects the written sameness expression, not the inference that one aura is a clone or which one. Other paragraph patches are empty; this was checked per paragraph, not inferred from an unpatched heading.
+
+P14's Vermilion Bird progenitor wording does not expand into ancestor of every member of a newly named universal species. P17's vast/noble might is source aura/force, not proof of moral righteousness or a newly invented qi category. P23's clenched fist is kept even though the next chapter calls the exchange a palm; no continuity rewrite is made. The human White Tiger battle general and the emerging beast phantom remain distinct referents where source makes them so. His superior attitude, spoken insult and startled knowledge all retain their voices, not retrospective narration guaranteeing his claims.
+
+The title's dismissive **So Much for Immortals** expresses the local confrontation without turning immortal into a capitalized new race name or certifying every immortal weak. The source's final assessment and threats keep their context; later attacks and later identity revelations are not preloaded. All38paragraphs' original self-checks stand. The final two actual corrections were each narrowly reread in their complete source/English context; no full-chapter independent approval is claimed for producer self-check or structural QA.
+
+### Ordered receipt boundary
+
+This is a newly ready complete38paragraph unit, not replacement of an installed1631. Root alone places the cumulative notes/technical bytes, producer personally cmp-confirms, then root alone performs the standard atomic installation. At this handoff current actual formal coverage in my batch remains four units/199paragraphs until root reports the new installation. The other three units' tiger/mountain/finger chains remain genuinely unresolved, and no preliminary C summary has been applied to their frozen P objects. No new range, whole-book cleanup, Chinese patch, helper, Git operation or M6/M7 work was begun.
