@@ -1,0 +1,54 @@
+# SU1659P37 — separate complete edict/light carrier supplement
+
+Producer remains `/root/resume_1331_1338_drafts`, 2026-11-01 UTC. Proposed formal `data/editorial/m5/local-20261101/v11-1652-1659/local-issues/producer/1659-edict-light-P-supplement.md`. This **adds one complete English paragraph and its mandatory note** to the pending same-root1657 edict discussion. It does not alter, replace or claim acceptance for `data/editorial/m5/local-20261101/v11-1652-1659/local-issues/producer/1657-puppet-edict-P.md`,13483B/`AC705AB3A719AABFB10A6B4127E4108133540F4FD875E55F8613051C48E4AC3B`, personally domain-cmp frozen10:31:48. That P's P38 puppet command is a separate object, not covered by the present supplement. P39's original English/note remain exactly frozen. Root alone places this new file; personal cmp precedes distinct C/A.
+
+## New complete object, not a word-head approval
+
+`SU-001659-P0037`, source_line101817, critical `28E9A42EFE31FCB9670DA68D00B6E587AB0F48F863F9687762719A7926B4E430`, patch_ids[]. SU1659 displays第1669章酒温，还不够;52paragraphs; no unit or paragraph patches.
+
+> 以吾等十万人的寿元，祭献出那来自远古诏曰上，存在的远古仙尊当年的那道光！此光，为众生之芒，它可造出众生，亦可毁灭天灵！”那白发老者声音扭曲，嘶吼而出。
+
+Complete English 331 B / `D3686389FDF0352A6453C15F480034D52E7BD44D618B72D2026BFDEED3F95F9D`:
+
+> “With the lifespans of us hundred thousand, we make an offering to summon the light borne upon the ancient proclamation—the light of the ancient Immortal Venerable's time! This is the Radiance of Sentient Beings. It can create living beings and destroy heavenly spirits!” the white-haired old man howled, his voice distorted.
+
+Mandatory complete note 208 B / `FEE676BC7BAA8DAEA28C244343EB9B1C80036273AF6F19612BCE97CD048CF5BA`:
+
+> The source again uses 诏曰, literally ‘the edict says,’ here followed by 上 (‘upon’). The English reads it as the proclamation bearing the light; it does not change the Chinese to a different noun.
+
+The quotation continues P36's speech; the conventional repeated opening quote does not create a new speaker. The narrative howled/voice distorted remains part of the complete carrier. No other1659 paragraph is submitted as a new literary object here; the necessary context below is evidence, not retroactive approval of the full52-paragraph draft.
+
+## Exact source and retained research
+
+Current generated critical source `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`80836528B/`BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD`; units `data/source/history/source-units-8E0A7047DCB2.jsonl`1370066B/`8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141`; actual hashes09:22:49. Necessary shared cultural research remains `data/research/m5/local-20261101/1657-puppet-edict-P-sources.md`,3400B/`4184EF3751AB01BCE61BFF5DB21AD2774032FD189D0B18C35D49DBE13F1CE81D`, personally frozen10:31:48. Its actual MOE诏/展 and official-museumedict evidence, access failures and limits are inherited, not rewritten or claimed newly researched. No new general主根 research and no existing English novel were used.
+
+## What this occurrence adds
+
+1657P39 ordered the secret edict taken from the treasury, cultivators' blood gathered, and远古诏曰 displayed. That frozen proposal explicitly acknowledged nominalization of a speech formula. The new1659P37 is a materially different carrier: **来自远古诏曰上，存在的…光** puts上 after the formula and treats it as something upon which the old light exists. This is positive evidence for an object-like reading, stronger than merely finding repeated诏曰. It is not evidence that Chinese曰 was a typo for令/书 or that the original object must be a rolled scroll. No source character is edited.
+
+Immediate chronology also matters. P31 says the hundred thousand original spirits survived the first failed sword attack. P33 offers all the cultivators' remaining lifespans for another ancient strike; P34 shows their bodies aging, not yet a statement that all are dead. P36 recounts an ancient Immortal Venerable bringing light to a dark lifeless world to create living beings. P37 invokes that light by offering the hundred thousand lifespans. P38–40 turns their original spirits into fog, then a vortex, and brings golden light from the far-end black hole. P41 says the wheel nearly stops; P42 says the resentful souls seem about to disperse. Neither is rewritten as a completed annihilation. P44's indifference to cave-abode cultivator lives belongs to the Ruling Venerable. P49 Wang Lin says the light can create living beings but cannot erase him; he opposes it with spear and parasol.
+
+These details support **we make an offering to summon** rather than an assertion that the group literally hands over a physical light as tribute. The sacrifice is their lifespan, and the invoked result is the ancient light. **borne upon the ancient proclamation** keeps the carrier relation of上 without specifying silk, stone, ink, a hidden scroll or a storage-device mechanism. The appositive **the light of the ancient Immortal Venerable's time** preserves当年 without adding a definite unbroken preservation history. An earlier unfrozen draft's preserved there since his time was tightened before final assembly for that reason.
+
+The change from formula to nominal object is still real. The note expressly exposes诏曰 and上; it is not a claim that English has translated each character literally. The new local object may be reviewed together with1657P39 for consistency, but each complete joint needs its own disposition. The previous paragraph's world-creation story and this paragraph's claimed destructive range remain the old man's words. A later invoked radiance does not prove every element of his cosmogony or identify its original Immortal Venerable with a named contemporary character.
+
+## Actual inherited light name, not a new nominalization licence
+
+I actually read current ABILITIES.cultural-20261022 `/item_records/101` NOM2473/TERM1677 and its complete selection/owner, current C101/A10110:39:37. P1550878B/`2B8F45C8A6AFCBCB0C89209A99EC96185AD746B36D2B661FF44D7B6345480955`, via `data/nomenclature/batches/attempts/M3-N2N4-20261011-ABILITIES.cultural-20261022.producer.reading.json`. Current counterpart/adjudication are `M3-N2N4-20261011-ABILITIES.cultural-20261022-counter/counter-review.json` and `M3-N2N4-20261011-ABILITIES.cultural-20261022-adjudication/adjudication.json`, same attempts directory. They inherit the complete old effective judgment, not a new judgment on this English paragraph.
+
+The exact old full applicable lines were read10:39:46–10:40:00: `data/nomenclature/batches/attempts/M3-abilities-20261007-complete/producer-inherited.md`,203589B/`F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412`, L135,311,499. They explicitly give **Light of Antiquity** and **Radiance of Sentient Beings（众生之芒）**, with **summon the radiance** for this lifespan-offering attack. L499 keeps the latter as the invocation's self-description, not proof of the light's true origin; the proposed Primordial Life Creation is rejected as an invented fixed mechanism. C `counter-item-review.md`,32469B/`73330B1089772B430F86BEB0947B820F7971C6B85E7BEE4F1DFB3D21855D850B`,L108, supports both forms for the same attack, not all ordinary ancient light. Old full `adjudication.md`/`EE41A1A0801614C8FC8BD24418438E0DDC6FF74037C39421050DAD884F79C9FD` was already validly read and actually revisited in full10:40:00; it accepts unaffected roots and actual-use constraints while preserving the separate known ability revisions. Those revisions do not change2473.
+
+Thus **Radiance of Sentient Beings** is inherited here with its exact self-naming/attack context. I am not opening a second主根 or relying only on a candidate head. The ordinary **create living beings** also follows the already actually read CULTUREP-BZ L321 exact1659造化 use, not a new fixed creation-technique name. **heavenly spirits** retains天灵's two components as the old man's claimed target, without asserting a named species, anatomy/天灵盖, a number of souls, or an independently certified divine hierarchy. The narration does not say Wang Lin has actually been erased.
+
+## Real competitors and remaining costs
+
+1. **the ancient edict** is a strong alternative: it keeps one object word throughout and its command-register resonance. **proclamation** helps distinguish the nominalized诏曰 from1657's秘诏, but can imply a public declarative document more strongly than the obscure magical carrier itself warrants. I do not assert two physical objects merely because English uses two related words.
+2. **the ancient “The Edict Says”** would preserve曰 audibly but turn the formula into a formal quoted title not explicitly marked as such. **what the ancient edict says** preserves a clause and might construe the light as described rather than borne; it pays for that by weakening the actual上/local carrier relation. Neither is ruled out by a dictionary alone.
+3. **summon the light recorded in the ancient edict** is smooth but adds a record/text mechanism and softens existence upon it; **release the light sealed in the edict** adds a seal that this source never states. **offer up the light** follows祭献出 more directly but makes light, rather than lifespan, sound like the offered price, against P33–40's immediate sequence. These are substantive choices for independent judgment.
+4. **borne upon** is deliberately less mechanistic than stored/preserved continuously, but it still resolves a compressed syntactic surface into a carrier relationship. The mandatory note does not erase that cost. The apposition slightly redistributes当年 to English light/time; no precise ancient date is supplied.
+5. **Radiance of Sentient Beings** has the recognized sentience and Buddhist-adjacent register of the inherited accepted form, whereas generic light of life would lose that form and could collapse the invocation into a new creation mechanism. The shared root does not license removal of the old man's speech frame.
+6. 天灵 might be smoothed toward beings of heaven; **heavenly spirits** makes the spiritual aspect explicit and remains broad. I do not silently replace it with all living things to force symmetry with众生, or turn毁灭 into merely injure. C/A should judge that actual complete clause as part of this joint, not regard the inheritedlightname as permission for every remaining word.
+
+## Actual checks and status
+
+Complete1659 Chinese reread10:31:14; complete52English drafted10:41:49, full52pairedread10:42:02, separate uninterruptedEnglishread10:42:30, native52pass10:42:45 with zeroerrors/warnings. P37's final English/note match the assembled held candidate exactly. P10/P51's source-shortened Xizi addresses are a separate new proposal; their unresolved status is not hidden by this supplement. No new fullchapter reread is demanded when unchanged pieces are later accepted. No formal prose is installed by this P; this one joint and the older1657joints remain pending actual distinct C/A.
