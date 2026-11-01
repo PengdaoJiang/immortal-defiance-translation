@@ -315,3 +315,51 @@ his有最近headless figure的真实竞争，不能说孤立英语绝无歧义�
 候选`SU-001475.json`，实际第1485章 The Ancient Edict Decrees，61段，**19119 B / 9B8F228348582C9574C92872FC6C90F39D33DE7A7D5961C520BC38D2D56990A8**。本章无其他hold；题U076及其威胁界等准根不由P39A重审或扩批。原07:40:30全61段逐段双语自核、07:40:48另轮连续英文读取完整有效，全部488源已06:47–06:48首次读齐；本次不重复已完全文、不把机械比较替代那两轮首次义读。
 
 `local-issues/producer/1475-final-exact-application.json`保准确载荷/源锁/角色范围，`producer-scoped-qa-v8-1475.json`本61段native全覆盖非空无警误。QA不代表独立整章文学接受，status=draft保持。root放本说明及两件后本人cmp冻结最终组合，再由唯一口安装61段；只收到实际落地通知后才报本批8稿488段全装。到此本批所有完整稿生产/双核/真实局部链已闭，后续范围须root唯一另派，不自启新批，不进入M6/M7，也不把本批完成当整个M5停止。
+
+
+## 2026-11-01 窄追加：1470说明人名澄清与1471既准Glimpsing准确后继
+
+本人仍为原实际作者 `/root/resume_1323_1330_drafts`。本次是root唯一派给本人的两处窄收口，不是新范围、整章返工或新命名审裁；原8稿488段已完成全文双核与正式安装的事实不变。原canonical **60271 B /8A2B4AFB41BE1AA68704D3EFFED78DC7E146F4E1E0EEC800D74BA1A93D9B6790**全部作为原字节前缀保存，旧原文/准锁表不涂改；本节指向当前准确后继，不追认原错误用形。
+
+### 1470：只澄清说明L188，不动正文或段注
+
+原L188的“P15申公虎只有敬重”是我说明中的人名误称，应读作“P15战空烈只有敬重”。本次实际核generated P15/P19及正式英语：P15两次战空烈，英语Zhan Konglie一直准确；P19才说申公虎也受那人影响，并由战空烈忆及双方竞争。两人没有合并。`local-issues/producer/1470-note-identity-clarification.json`列原完整说明行、两完整源锚/既有英段与当前formal锁，供卷P准确引用。
+
+1470正式JSON仍 **20048 B /3E8D36B8357EDBC9DC3E1503BFF1F7ABF7264DA8479CDFF5B80BFFA3D50E3713**，无字节改动。P15不用/不同的原整必注及独立有效A不重开；不因后台说明纠正去改中文、正文或旧冻结L188。这个澄清承认作者实错，不冒原说明本已正确。
+
+### 1471P19：本锚明确准名，只Glimpse→Glimpsing
+
+本人04:55:58实读当前0079 producer.reading `/document/item_records/36`全部实质语义及原条件；只未展开311个机械hash索引，未声称读311处全文。04:56:06完整读nirvana-three-realms家族A；04:56:14读当前C/A第36项与完整适用说明、Git340d9c4e502b9ae3a60f0f9593f50b4d82941674的actual-use-current.jsonl完整L8335/L8336。不是只看main截短、旧英文记忆或泛祖根推用。
+
+NOM505 / TERM0310 / REND006991明确固定头形 **Nirvana Glimpsing**；cultivator是句法头，不把专名改成Glimpse。L8335的source_key **C692C2A149602A68ADC33C46AAA6672A512366980131A62892249D24240A1495**恰是本段窥涅，而L8336净涅仍为Nirvana Clarity。保留用途载荷历史unread/proposed标签，不用它们冒当年已经读并准本次M5完整英文；实际当前名称/源键后继由完整家族与current组合A接受，本P负责本锚准确应用。
+
+原P19“**In domain and Dao-intent alone**”限定比较域，P18肉身脆弱与P20只修意境为近证；不能把谢青写成整体修为/战力已达到对应境阶。**pointed straight toward Nirvana Clarity**和**first glimpsing the rules**原样保留，不变已掌握规则，不把资格/感知当实际入境或完全成就。普通小写glimpsing不是本次专名替换对象。Nirvana文化根不证明佛教教义身份或新宗教证悟，也不由本次再作外部研究。全源、初窥、净涅及两句限制均未改。
+
+原完整稿 **19923 B /B6733FED610F275AEB7A7748F4CF46ED6C4E1EB6DEFCD4FD1B2163FC5D6AA679**，另名新候选 **SU-001471.glimpsing-successor.json，19925 B /20EEA450E1DBF5C3AB1252CDC1BDA8CDD2C21367C7CC21D0858454C963E5E6A7**。原候选与单独pre-glimpsing副本都保留，不覆盖原冻结字节。唯一raw变化在0基字节offset5922把e(1B)换ing(3B)，即完整词Glimpse→Glimpsing；前后字节逐一相同，回还该en后parsed全对象也相同。
+
+其他59段、所有metadata/标题/源锚、原first notes链接及全部段注状态无任何变化，P19仍省略可选notes字段而不另加null或注。`local-issues/producer/1471-glimpsing-successor.json`给原/新全文、source/hash、当前必要P/C/A路径锁、两准确旧use记录与单span证明；本节为原notes链接提供明确后继入口，因此JSON首notes字段无需改址。
+
+原全60段逐段双语2026-10-31 07:15:00、另轮连续英读07:15:26有效继承；全488不重读。本次新P19仅04:58:18再完整源英核，04:58:22另轮单段纯英语读，确认专名＋cultivator通顺及限制完整。新候选仅用既有native validator做60段结构/覆盖核，全部非空、零errors/warnings；见 `producer-scoped-qa-1471-glimpsing-successor.json`。机器核不替文学首次读或旧独立A，也不重签整个章。
+
+当前是本人准确既准根后继候选，需root正式放说明/proof/QA后本人cmp冻结，再由root唯一原子替换1471并本人末cmp；不得另改任何已有A整载体。本次没有新名根或新C/A要求，不全书扫描、不扩全卷和谐、不启M6/M7。所有原作者/审者与原错形责任原样保留。
+
+```json
+{
+  "1470-note-identity-clarification.json": {
+    "bytes": 5278,
+    "sha256": "ABFD8545A1064754E0D4972BAF8BB86729E77C2E332D9EA180F67DDD7077FD10"
+  },
+  "1471-glimpsing-successor.json": {
+    "bytes": 8946,
+    "sha256": "0779F7E71D0E7CBC190B95340099401D48ACA7C107789BE8E66CFA41EF38DB04"
+  },
+  "producer-scoped-qa-1471-glimpsing-successor.json": {
+    "bytes": 2135,
+    "sha256": "9247A9900083D64A5F10845DFEB2AB06A7ADCD9C906DFC6C7E481C7624FC7C15"
+  },
+  "SU-001471.glimpsing-successor.json": {
+    "bytes": 19925,
+    "sha256": "20EEA450E1DBF5C3AB1252CDC1BDA8CDD2C21367C7CC21D0858454C963E5E6A7"
+  }
+}
+```

@@ -348,3 +348,93 @@ There is now no remaining local dependency hold within SU1516–1523. The seven 
 | SU-001521.json | 1531 | 66 | 23790 | ADD32EED4274718BF8258634AF2BC8A95B5C145AA6A73E0233145DF81635D706 | INSTALLED_PERSONAL_CMP |
 | SU-001522.json | 1532 | 51 | 18023 | 7971AF34E75F7A5AA9835723D6511566AEDF265679D2406D06A327F81B291644 | INSTALLED_PERSONAL_CMP |
 | SU-001523.json | 1533 | 56 | 18818 | 9EAFCEEC05135E348A8B2BDE8ED3864EA893FA4A51ABC1604F395538A409F6F7 | NEWLY_READY |
+
+
+## 2026-11-01 窄追加：1523主形拼写准确后继（题＋六段，共七spans）
+
+原实际作者 `/root/resume_1323_1330_drafts` 承担此处旧稿偏离已准主形的责任。原8稿435段正式安装/本人cmp闭合与全文双核记录完整继承；此次只响应root明确分派的1523，不开新章、不查改另作者1505/1506或1510。原canonical **78765 B /D096D630DE54D0F5462B8E2056304B176EDAFAB589D7C09B339E2C950E638116**全前缀逐字节保留；旧标题、哈希表与既准P4/P15/P35处分不回写。以下是当前准确后继入口，不追认旧连写已经获准。
+
+### 准边实读与连写的准确责任
+
+05:06:11完整读当前SPECIES producer.reading `/document/item_records/29`实质内容：NOM759、TERM0436、REND004828的selection/owner明确 **nether beast**。机械319个source-key索引不当作319处全文已读。05:06:19读当前C `/item_reviews/29`、A `/item_adjudications/29`及完整继承/范围说明，接受的是所指旧有效判断，不是本次创造新名；同时读旧 `M3-species-20261007-complete/decisions-inherited.md`完整L40、`producer-inherited.md`必要L269/271/273/275。05:06:27补完整读6654B旧adjudication.md，并读本章题/六完整源英段及本批1516P53同物近证。第一次打印机械hash列表截断不冒完整文学阅读；一次超过旧producer文件末行的IndexError不冒未执行的旧A读取，该A随后完整返回已实际读。
+
+L40明确 **nether beast / nether beasts / inside the beast**，保幽暗色彩与承载族群空间的活体，不是地狱、地点或玄阴鼎雾兽。旧P L269/271讨论中偶有netherbeast散文用形，但没有将其处分为并行构式；当前完整selection/owner及其旧准确形式行仍分词。读到的适用准边未见连写批准，故本人恢复明确主形，不另作命名审裁。0B conditional文件确为空，但不据空索引证明全史绝无其他用法，亦未进行全书负搜。
+
+L273给金风暴与同一兽的局部指涉，L275进一步明确1516–1533中吞金风暴后无反应/沉睡、被王林共感痛苦唤醒、吐原风暴；1516P53正式已用nether beast，生成中文也为相同事件的无反应状态。这是本批近场同物核，不把另段draft本身冒成词根A，也不增加无成本任意吞噬、固定全族性情或时间控制能力。旧A的早期怯弱/后期冷漠、时地声源和吞噬上限仍保，不把后期天道关系泄入本题或正文。
+
+### 七处而已，不动已准整载体
+
+标题 **The Netherbeast Awakens → The Nether Beast Awakens**。生成题仍“第1533章 幽冥醒”；旧英语已经有beast头，本次仅恢复分词及通常标题式Beast大写，不是新增题义或将正文种类词一律专名化。正文P38/P39/P40/P42/P43/P54每段一处netherbeast→nether beast，正文继续小写；P39所有格弯撇号和s原样保。
+
+P38共感痛苦/骤醒，P39幽光扩张与出体，P40似忘恐惧/不是吞噬而吐光，P42未消化原风暴及喷吐，P43掌尊反应，P54吞王林与弓/化芥子等原文语义完全未修。P42中文本身用代词，既有英语早已写named noun，本次没有补新实体或新的回指解释。其他beast/it不作机械全局和谐。
+
+新完整候选 **SU-001523.nether-beast-successor.json，18825 B /66DFF67BF44CD990F9FED5E8DCAD6545CBA170E5405F556FD9B007EA61DEB57B**；旧完整稿 **18818 B /9EAFCEEC05135E348A8B2BDE8ED3864EA893FA4A51ABC1604F395538A409F6F7**保原候选及另名pre-spelling副本。七旧word-span各11B→12B，净增7B；raw按旧offset逆序splice与新字节完全相等，无JSON重新序列化。所有未列字节、50个其他段、全部段注和metadata都相同；title是唯一改变的metadata值。
+
+特别核P4/P15/P35整对象（完整en及原注态）严格相等，不重新消费/改动那些独立A的联合载体；first production notes链接也保持原串，通过本节追加给原地址提供新准锁入口。原旧标题与全批锁表作为历史保留，当前1523锁以后继为准。详细完整字段、源锚、准边路径/锁及7个原始byte span见 `local-issues/producer/1523-nether-beast-spelling-successor.json`。
+
+原56段全双语13:50:30与另轮连续英读13:53:38（2026-10-31）仍有效，不重做整章/435段。此次只对新题和六个完整受影响段05:08:28源英再核、05:08:37单独纯英读，分词/所有格/标题读法自然且无语义增量。另以既有native validator做56段结构/覆盖QA，零errors/warnings，见 `producer-scoped-qa-1523-nether-beast-successor.json`；机器检查不替文学判断，不称新全章C/A或M6。
+
+此后继须root正式放本追加/proof/QA后本人cmp冻结，再由唯一口replacement-only替换完整1523，不追加新章数。本人收到实际安装通知后末cmp才闭此窄范围；未派新范围，不动共享正式仓、不分配ID或提交。
+
+```json
+{
+  "SU-001523.nether-beast-successor.json": {
+    "bytes": 18825,
+    "sha256": "66DFF67BF44CD990F9FED5E8DCAD6545CBA170E5405F556FD9B007EA61DEB57B"
+  },
+  "1523-nether-beast-spelling-successor.json": {
+    "bytes": 18480,
+    "sha256": "84588DB4B96572EE72AC2262F4D7E6C5D54F9C661C7089463047AA8FE75D7F0C"
+  },
+  "producer-scoped-qa-1523-nether-beast-successor.json": {
+    "bytes": 2053,
+    "sha256": "69E6B9A7472B37AF4EE8775355557972791F7B25B8D0E795B4EC714CB218B2C3"
+  }
+}
+```
+
+
+## 2026-11-01 顺序窄追加：1516P9当地Cloud Sea主形后继
+
+前一1523题＋六段拼写后继已由root标准原子替换实际落地，本人05:14:27 formal cmp=0，root05:14:41确认；其18825B/66DFF67B…准锁继续有效。现才追加1516P9，不串此前未装版本。当前canonical **84153 B /A6815BEE86AA35D49F0A10A1959F183315575044B32A9ADD19B6EE77E7AA3B60**全前缀保；更早78765B原说明及所有旧锁/原稿责任不动。真实P仍`/root/resume_1323_1330_drafts`，仅我旧批1516，不新派章或重做435段。
+
+### 适用准边而非词面全局和谐
+
+05:14:41完整实读当前PLACES producer.reading `/document/item_records/120` NOM930 / ENT0418 / REND004937，包括完整原P操作及其嵌入L569；05:15:02读当前C/A第120项与完整范围/继承说明。当前主形the Cloud Sea Star Domain、当地短形the Cloud Sea均须按场景分辨，不能凭词头同形吞并水妖郡局地。空actual-use索引不是无用法证明。
+
+原W `M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md` 实核 **114646 B /B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE**，与当前所需原锁完全同。05:15:45实际读其完整L569及L385/立即相邻行，未冒全文114646B义读；旧A适用处分/优先序与相关空间/形式限度在05:15:45、05:16:03实读，不重审369项。
+
+L569明确云海星域与当地the Cloud Sea，独立于Alliance，不是623局地或687星。L385另属NOM623云海之地/水妖郡西部局地，其Sea of Clouds只可作普通景象比较；它不是NOM930星域的并行名称，也不能给本P9区域修士自动授权倒序。查到的完整适用条件没有本锚Sea of Clouds另许可，不声称全史排空。
+
+P9源为“这是在云海修士死伤惨重下，一场生命最璀璨的光芒！”；P8以战争中斩敌将为光荣战功，P10接界外修士退缩。本锚云海是区域修士群体，非飘云景象。必要同场判断沿既有完整源读，不凭英文邻稿作为新的命名A。此前导航遇到的package carrier record4其实不是W原件，其source/hash/行数不同，没有拿该文本假作W L385/L569；最终采用上述真正原件及当前嵌入准确原行。
+
+### 唯一13B→9B span及完整保留
+
+原P9：Amid the grievous losses the **Sea of Clouds** cultivators had suffered, this was life blazing at its most brilliant.
+
+新P9：Amid the grievous losses the **Cloud Sea** cultivators had suffered, this was life blazing at its most brilliant.
+
+只在0基byte offset3343以Cloud Sea（9B）替Sea of Clouds（13B），净减4B；前后raw完整同，未JSON重排版。旧完整稿 **18828 B /5ABD8475D1070E7CBFF8C449DE81A99273C13E2FF78EEA84DD60FF5D9591F92A**保原候选及另名pre-cloud-sea副本；新另名 **SU-001516.cloud-sea-successor.json，18824 B /805516012C8746A35EAB67A8E10B9B63966D782D39C1CCFCD637FDF7B0B04985**待root唯一replacement。
+
+the、cultivators、grievous losses、时态及life blazing比喻全部不改；不添死亡人数、新战果、人物或疆图。P9仍省略可选notes字段，无注态不变。全部其他54段/题Nanzhao Falls/metadata/源锚/段注与first production-notes链接原字节不变，P5/P22/P27已准联合载体完全保持。原哈希表为历史，本节仅给当前1516准锁后继入口，不重签原A。
+
+原55段双语2026-10-31 12:53:27与另轮连续英读12:54:19继承有效。新P9完整源英05:17:37及单独纯英05:17:42实际核过，区域修饰自然；无整章重读。既有native validator仅核新55段结构/完整覆盖，零errors/warnings，文学意义不由代码裁。
+
+`local-issues/producer/1516-cloud-sea-successor.json`载完整新旧P9、源锚、准边原锁及raw单span证明；`producer-scoped-qa-1516-cloud-sea-successor.json`为native报告。本人待root域放后cmp冻结，root才能replacement-only装此旧章，原章数不增加。1523不重装、其他同形不全卷扫改；没有新命名C/A、M6/M7或新范围。
+
+```json
+{
+  "SU-001516.cloud-sea-successor.json": {
+    "bytes": 18824,
+    "sha256": "805516012C8746A35EAB67A8E10B9B63966D782D39C1CCFCD637FDF7B0B04985"
+  },
+  "1516-cloud-sea-successor.json": {
+    "bytes": 8964,
+    "sha256": "15C4730A46219531F505A6A0A9F25B7605FF203F9BAFCCB23F7ACC1036AB91EE"
+  },
+  "producer-scoped-qa-1516-cloud-sea-successor.json": {
+    "bytes": 1919,
+    "sha256": "B4E0542D11223EFAA813B1610F40108A0DCCF3FDCF3CAA47E1C36152D5A0C114"
+  }
+}
+```
