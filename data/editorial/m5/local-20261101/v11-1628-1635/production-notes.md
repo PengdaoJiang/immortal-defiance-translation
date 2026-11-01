@@ -436,3 +436,89 @@ The actual four battle-general names, the applicable Origin families and all oth
 ### Ordered handoff
 
 Only the above17712B complete48paragraph candidate is ready. Root places this exact cumulative note and the three technical files; I compare and personally freeze those formal bytes before root alone installs through the standard entry. Coverage at this handoff is still five formal personal-cmp units/237paragraphs;1632 is not counted installed before root's actual report. SU1633 remains held for its two returned objects and mountainP33;SU1634 remains held for its two named-finger carriers. No full-book sweep, reopened root, helper, formal write, Git operation, new source patch, new range, M6/M7 or publication was performed.
+
+## Delivery08 — SU1634 / displayed第1644章 静！ / Silence!
+
+Actual continuing producer `/root/resume_1331_1338_drafts`; root alone formally installs. This append preserves the whole89142B notes07 prefix, SHA256 `866F08190DAE3363A5F17A02723911C5214D3A378DC219F2C888D389570050C6`. SU1632's48paragraph formal candidate was personally cmp-closed08:34:16 after root's actual installation. Thus six units/285paragraphs are already formally closed in this batch; the present54paragraph unit is offered independently of SU1633's remaining P33 return. This remains M5 draft production, not whole-chapter independent approval or a new scope.
+
+### Exact complete candidate and actual QA
+
+- Candidate `SU-001634.json`, proposed formal `translation/en/units/SU-001634.json`:19429B / `093EC594C65A91E6CC865BE11C797A63961B75E4D9AB1FCB0AD5E1FD879D917A`.
+- Source unit critical `EA28986E1E229033BD3470B9038DAB6E4227917C02F0D7F7B7F303202E25E080`; actual displayed heading第1644章 静！; English title **Silence!**. Exactly54 source/target paragraphs in source order, draft status. All54 reader-note fields are deliberately absent; the first/unit notes remains the canonical project-relative batch path. No JSON null or empty note is inserted. No explanatory title note is proposed.
+- Native report `data/editorial/m5/local-20261101/v11-1628-1635/technical/1634-candidate-qa-report.json`:546B / `D17F43C02C771E5ACF651BE8BD777ACB1A755DD21F2A39D267CFB01139AD6B24`. Native validation-only actually reran08:51:44, valid54paragraphs, no errors/warnings; identical report bytes to the prior valid run do not pretend a new literary review occurred.
+- `data/editorial/m5/local-20261101/v11-1628-1635/technical/1634-final-intake.json`:2921B / `1836F972D428F2A37247EC47AA677C963104FA240894954624ED9FC775E2159F`. This binds each complete accepted English/no-note object to its own original P subsection, source paragraph and exact fingerprint. There are zero whole-JSON byte changes at this intake.
+
+The complete54paragraph English was produced07:58:15, every source/English pair was actually checked07:58:24, and a separate continuous English-only reading completed07:58:42. The original candidate passed native QA08:01:04. These effective own-producer checks are inherited, not redone or transferred from an adjudicator. The complete P was my own actual production and formal-domain personal freeze08:07:05. I read the entire new C/A08:50:49 and actually reconnected the precise local source/English P18/P19/P24/P26/P42/P49 at08:51:10; this does not claim a second whole-chapter reading. Root's explicit actual A personal freeze governs current status despite the locked A's preserved historical pre-placement wording.
+
+**Hyphen scope is exact:** the previous held-root-spacing proof covers1631P22,1632P1/P19 and1633P17, not1634. It was inspected again as a list of those four paragraph records. No Emptiness-family correction is being silently inserted into this unit, no imaginary1634hyphen proof is supplied, and no frozen local carrier changed. The future1633 final composition must still preserve its actual priorP17 two hyphens separately from its two tiger replacements and P33 response.
+
+### Complete operative independent chain
+
+Under `data/editorial/m5/local-20261101/v11-1628-1635/local-issues/`:
+
+|Input|B|SHA256|
+|---|---:|---|
+|`producer/1634-azure-dragon-finger-P.md`|10355|`9C09CBB97B9D674D5EAA95B9E0F82F62725BCA94A0609F8D28D53CF861C15CF1`|
+|`counter-review/1634-azure-dragon-finger-C.md`|16842|`99DC14A41A8AE57368703B4363D4149D8C37A3458A4AC80B9146058E59C26DEF`|
+|`adjudication/1634-azure-dragon-finger-A.md`|17592|`BA9D4C7D43AEFF345FC99DFD4798AF668D0E05464FB66922AFC0B71C87314993`|
+
+The actual independent C is `/root/review_remaining_v11_names`; A is `/root/adjudicate_remaining_v11_names`; P is myself. Their current actual full conclusions are consumed, not merely their accept table. This chain is independent of that pair's mountain case: support or rejection of one does not grant the other's objects acceptance.
+
+|Accepted complete object|Actual source anchor|EN B/SHA256|Note state|
+|---|---|---|---|
+|SU-001634-P0018|source_line100378 / `86CC4950D4AA0E4C33DCE51A23888D4B486E183F5D6D3F2208972D90B408521E`|247 / `F38CE921EE762EBCA52BCC428980C3B48C9C060D777DB77BB245BA8E668DD58A`|none; native field omitted|
+|SU-001634-P0024|source_line100384 / `81E16A57483CA46703DD135E93CE9854C4A031412073E9B4C69D139C29B9EE45`|320 / `44DECA2A07462C3BBAF271841FBA666B132CAFC43A2D5D58F13C8A4C70A4092B`|none; native field omitted|
+
+The headings and all54 actual paragraph patch_ids are separately empty; no inference from a normal heading substitutes for that check. Source originals remain the two locked history files recorded in the first delivery. No Chinese characters were corrected at intake.
+
+### New name and cultural construction: actual acceptance, not inherited by proximity
+
+The A independently accepts **Azure Dragon Finger** in the two complete local strings. The old four-generals chain supplied the person's Azure Dragon name and category boundaries; it never automatically accepted this whole new finger-art construction. Here the local positive evidence is the right forefinger pressing at the opponent, the dragon-shaped force merging into the finger, and the repeated full source称形青龙指 inP18/P24. These jointly support an actual technique name rather than capitalizing an ordinary body part just because no current head was found.
+
+`Finger of the Azure Dragon` is a strong, dignified competitor with clear syntax. It loses here becauseP18 already has the battle-general possessive andP24 places it alongside **the Undying Finger of the Ancient Clans**; a second extendedof-chain slows the exchange. The concise Dragon/Finger stress preserves the image and action. `Azure Dragon's Finger` has a natural physical-owner reading, especially when the man's own name is Azure Dragon, but that very overlap weakens the distinction between his anatomical finger and the repeated named technique. `Azure Dragon Finger Strike` supplies an explanatory attack head not in the source and leans toward a single strike rather than the continuing resistance/destruction. `Qinglong Finger` preserves sound while separating the audible name from the same scene's Azure Dragon person and manifestation; `Green Dragon Finger` is not inherently impossible for青, but this actual scene gives no reason to split the accepted symbolic/name root merely from ordinary color words. Clothes or light elsewhere are not mechanically recoloredazure by the proper name.
+
+The accepted English compound has more obvious genre-technique labeling than a Chinese phrase without an explicit术head; that is a real cost of the chosen form, not cured by capitalization. The particular transformation and two full uses carry it. This is no universal permission to name every finger or transparent compound without review.
+
+C/A independently read the Henan Museum four-spirits account and Hong Kong Space Museum glossary. Their supported cultural componentAzure Dragon can be adapted into this fictional power without declaring the person a directional deity or a real astronomical region. Their page visits remain their own responsibility; this intake does not claim that I newly accessed those pages or found a historic technique calledAzure Dragon Finger. No seven mansions, eastern-season mechanism, healing point, lineage of martial instruction or ritual efficacy is supplied from the external association. The complete judgments distinguish professional component support from the novel's new construction.
+
+### P18 full-carrier conditions actually consumed
+
+The old English247B is retained without polishing. Long laugh, right hand raised, forefinger extended and movement toward the opponent's technique remain sequential; **pressing it straight toward** is still an approach, not an early report that the collision ofP22 has happened. Forefinger/finger refer to the same finger, not two.
+
+**The Azure Dragon battle general's Azure Dragon Finger** is deliberately repetitive. It distinguishes the first explicit technique designation and its owner, as the adjacent Chinese does. Replacing it with his technique would erase a meaningful full first naming merely to make the sentence shorter; current repetition is not mistaken identity fusion.
+
+The A specifically accepts the referential chain in **As he did so ... his finger**: Wang Lin remains the main action subject, while the opponent occurs inside the object-side possessive. The Daogu head merges into Wang Lin's raised finger, not the enemy's. A nearest-name moment of interference is acknowledged; explicitly repeatingWang Lin's would be clearer but is not a mandatory repair. This is not permission to leave genuinely hanging pronouns elsewhere.
+
+The head is distorted and above; **hurtled down** converts the given upper position plus sudden approach to the present finger into a downward movement. Down is not a literal separate Chinese word, but the actual spatial relation licenses it here. It does not claim a dead head falling, new cosmic arrival or a personified independent will. **Merged into** remains fusion rather than collision. No reader note is needed to rescue the reference; the action syntax itself was independently found sufficient.
+
+### P24 full-carrier conditions actually consumed
+
+**Held the mightiest strike of Wang Lin's Daogu power** is the least light-footed phrase, with some figurative compression in treating a strike as something contained in a technique. C/A considered **embodied** a smoother real competitor; **delivered** would shift蕴含 toward an already completed delivery. The retained sentence can carry the local idea of the technique embodying his strongest Daogu attack without inventing another stored reserve blow. Mightiest is bounded to this person's Daogu power, not a universal all-world ranking. The accepted wording is not rewritten solely because another readable phrasing exists.
+
+**Would not collapse for good** denies permanent loss, not actual destruction. The adjacent **kept restoring itself as it broke apart** explicitly keeps dissolution and restoration concurrent. It is not several hundred failures followed by one delayed whole repair. Would expresses the past-narrative property, not speculative uncertainty. Only that finger is described;P26's wounded body and internal pain remain fully present.
+
+**Powerful though** keeps the rival attack's strength even while reporting its defeat. **Only a few hundred times** preserves real destruction at an approximate hundred-scale and the relative belittling of也只是/而已; it is not merely a few blows, not thousands, not exactly300, and not only surface cracks. The past perfect belongs to the just-described exchange being explained, not a newly invented earlier fight.
+
+**Far short of the Immortal Venerable's seal** is a genuine compressed comparison: the immediate destroyed ... a few hundred times supplies the performance dimension, andP21 has just established the seal as reference. A fuller clause about damage inflicted would be more explicit, but the current dash does not naturally mean a physical distance still to travel to a remote seal. The A accepts the ellipsis only within this local destruction/restoration comparison, not as a permanent overall ranking of both combatants, and not as a claim that the seal created Wang Lin's art. No footnote is used to turn a poorly specified sentence into a different result; the actual full sentence is accepted as readable.
+
+Both no-note decisions are independent local literary judgments. P18 is preceded by the dragon/finger demonstration, P24 explains restoration in its own two sentences, andP26 distinguishes body from finger. A note importing a classical fingertip doctrine or overexplaining “undying” would either add unsupported mechanisms or repeat the source's own contrast. No-note is not inherited merely from the person's accepted name.
+
+### Previously effective roots and producer-only neighboring responsibility
+
+The complete valid **Undying Finger of the Ancient Clans / Undying Finger** P/C/A was actually consumed by me in this batch, final `local-issues/adjudication/1629-undying-finger-A.md`16593B/`4ABA8C4BDAAE26A60F1B97C5DAA4F33A199CE15FEBCBA4B2036B3364DD0EE39F`. Its creation-by-Wang-Lin, three-clan energy, only-a-finger, actual destruction/reformation andImperishable-vs-Undying echo costs remain effective. Those prior eight accepted carriers did not already sign1634P24; the present A does. P20's actual repeated invocation is my own bounded implementation of that unchanged accepted name, not a new unrelated art or a separately attributed earlier A signature.
+
+ORG107's **Daogu lineage** and source-explicit adjectivalDaogu head/power do not collapse the manifested head, all clan members and imperial lineage into one entity. OTHER34's **power of the Ancient Clans** does not automatically accept a particular finger technique or erase sourceDaogu's specificity. These complete current/old applicable interfaces were actually read earlier and are inherited. C/A's later own root reading is not claimed as my new full reading. **Seven-Colored Immortal Venerable** is the actual title;P21's full mention permitsP24's local short reference to the Immortal Venerable's seal without supplying a new personal name or a universal realm rank. **Imperishable Immortal body** does not mean immunity to wounds. **Heaven-Cleaving Saber**, spiritual consciousness, applicable Origins and ordinary cultivator/immortal forms keep their actual prior roots and limits, not incidental excluded English precedents.
+
+Several neighboring source-explicit choices remain my own full production responsibility, expressly outside this two-object A:
+
+- P19's **右目右眼内** is left as the given same right-eye location for the Ancient Demon and Ancient Yao stars; it is not harmonized to a presumed left/right cosmological pattern. This English does not add two right eyes. Ancient God stars remain at the brow. No Chinese correction is asserted by the repeated-location compression.
+- P26's **all his internal organs** is ordinary五脏六腑 in bodily injury, not the named Five-Viscera Immortal Dao or a new anatomical ritual. Pain, blood and the finger/body contrast stay in the text.
+- P42 **掘天地而起** is rendered **tore up through heaven and earth**, retaining violent upward imagery. It is not quietly declared a Chinese撼correction. The storm, saber shuddering/shattering and six palm-prints striking the chest follow the actual sequence.
+- The six palm-print order is fire, thunder, cause/effect, life/death, truth/illusion and slaughter; it does not create a seventh Origin from a seventh form mentioned elsewhere. Ordinary chaotic qi is source-bound descriptive imagery, not a new proper cosmic entity or a newly installed doctrine; the actual finite current interfaces checked at production did not justify a separate named owner, and lack of an exact head alone was not used to generate a hold.
+- P49 draws the bow fully and manifests an ancient arrow slowly on the string. It does not release an arrow. The ensuing silence and address are kept in that actual confrontation, not a report of a shot's result or an extra ceremonial title.
+
+These ordinary choices were part of the original completed bilingual and separate English checks, with the narrow actual pairs reconnected at this intake as stated. Neither C nor A is falsely assigned all those English decisions merely because it read nearby Chinese or my process note. There is no remaining unresolved local interface for the complete54paragraph1634 candidate after the two actual accepted full objects are accurately consumed.
+
+### Sequential receipt boundary
+
+Root alone places this cumulative notes08 and the exact two technical files; I personally cmp-freeze them before root standard installation. Current formal producer coverage stays six/285 until actual installation and personal finalcmp. Only1634's54paragraphs are offered now, not the remaining1633's47. That latter unit's new tiger title/P39 were actually accepted in their ownA2; its P33 original262B was separately returned and a truthful249B/no-note P2 has been submitted, not pre-approved. All old returns, exact originals and actual authors remain. No whole-book scan, new scope, formal write/commit, helper, source patch, M6/M7 or publication occurred.
