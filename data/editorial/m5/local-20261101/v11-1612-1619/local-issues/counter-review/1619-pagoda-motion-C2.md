@@ -1,0 +1,49 @@
+# SU1619 P29 — independent narrow counter-review C2
+
+Actual continuing counter-reviewer `/root/review_1619_artifact_names`; actual continuing producer `/root/resume_1331_1338_drafts`; original adjudicator `/root/adjudicate_1619_artifact_names`. 2026-11-01, approximately 06:45 UTC. Intended formal original: `data/editorial/m5/local-20261101/v11-1612-1619/local-issues/counter-review/1619-pagoda-motion-C2.md`. Root alone places it; I personally compare the placed bytes before freezing.
+
+## Decision
+
+**Recommend accepting the complete new P29 English carrier, 341 B / DEEECC817E1D8DAE3B0D509E02E29386A659E804AC0A103981F3A89095831955, with the notes key absent.** No further mandatory change is outstanding in this narrow successor. The changed wording **bore down on** is natural with a target place and retains the forceful attack in progress without announcing P35's completed enclosure. The less explicit purpose of restraint is a small real cost, acceptable in this complete paragraph and its immediate source sequence.
+
+This is a new independent judgment of the producer-frozen complete successor, not an automatic approval of a phrase I mentioned in the earlier C. Original A's two-name acceptances, four other complete-carrier acceptances and no-note decisions are inherited unchanged. Neither the original C's more tolerant verdict nor the original A's rejection of that tolerance is erased or re-signed.
+
+## Actual inputs and checks
+
+I read the complete following formal originals and checked their byte identities:
+
+| Input | Bytes | SHA256 |
+| --- | ---: | --- |
+| `data/editorial/m5/local-20261101/v11-1612-1619/local-issues/producer-successor/1619-pagoda-motion-P2.md` | 9927 | CFE0CD9E1D96FAEA4AA3C585679A4BF1768A22AEB68C61142E18A26F2FFB881E |
+| `data/editorial/m5/local-20261101/v11-1612-1619/technical/1619-pagoda-motion-P2-exact-span.json` | 1646 | C89E0924385C412C62B5B8D1289DFDE41525582CABA49190D9E0C8C031FB7282 |
+| `data/editorial/m5/local-20261101/v11-1612-1619/local-issues/adjudication/1619-whisk-pagoda-A.md` | 21010 | 708FAEB378DA2C8895EB485A6C2EC525A48B83CEEA636BC1D8272FEC42262831 |
+
+The retained original P is `data/editorial/m5/local-20261101/v11-1612-1619/local-issues/producer/1619-whisk-pagoda-P.md`, **13908 B / 66E875028F7EC1792A19EA549038745FA260F8FB81E0AA0FC9EA112613628CAA**. My original C is `data/editorial/m5/local-20261101/v11-1612-1619/local-issues/counter-review/1619-whisk-pagoda-C.md`, **17638 B / 782D25157CC1B59EA2A355A503F810FEFDF153AA6650606FD734CC6A04495824**. Their complete readings and dispositions remain as actually recorded in the prior turn; I do not claim a new whole-package reading simply to repeat them. In this turn I specifically compared the old complete P29 string in retained P with the successor's old-string record.
+
+I independently extracted the new complete English string from P2 and found it identical to the technical attachment's new_en. Its UTF-8 length/hash independently recompute to **341 B / DEEECC817E1D8DAE3B0D509E02E29386A659E804AC0A103981F3A89095831955**. The old complete string independently recomputes to **350 B / C2669CDD02E01662461AD6B1F4551507BA26728E76043B1D7D8FA10DC2D2D82C**. There is exactly one occurrence of the old span, and replacing **descended to pin down** with **bore down on** yields the whole new string exactly; all other characters are unchanged. The technical proof establishes scope and identity, not literary acceptance.
+
+The native submitted note state is still **notes absent**, not null or an empty string. I have reviewed that specified complete combination. No assembled successor whole-unit JSON yet forms part of this C2, so this is not a claim that a future assembly's segment state has already been validated.
+
+I newly reread the complete current **SU1619 P28–35** source window, eight paragraphs, from `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl` (the unchanged source snapshot previously checked at **80836528 B / BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD**). All eight records have empty patch_ids. P29 is source_line **99607**, critical SHA **58DD4DE9F1D0946B6D79B2A2A42770281B75826D407B51E39C8AA2461BA37B49**. I read its entire Chinese paragraph against the entire new English paragraph. This is not a new full-chapter review; the other four accepted carriers, two names, external correspondences and ring interface are not reopened.
+
+## Independent disposition of the A rejection and P2 reasoning
+
+My original C judged the old physical metonymy intelligible enough to tolerate. A agreed that context defeated a sustained locating-place interpretation, but rejected the unnecessary transfer of bodily restraint from a location to its occupant. I acknowledge that substantive literary disagreement exactly: the original C was an acceptance recommendation, not a hidden rejection. A's later ruling controls the held carrier. P2 now independently supplies a new producer sentence; the present question is whether that actual successor removes the defect without another loss requiring repair.
+
+**The successor removes the defect.** Bear down on naturally describes forceful advance against a target, including a location. The pagoda, rather than a nominal place, supplies the aggressive movement; Wang Lin is still identified as the occupant of the threatened position. No transfer from restraining a place to restraining its occupant is needed to parse the verb. The original target-place structure therefore remains without its old collocational hitch.
+
+**Direction, force and narrative timing remain sufficient.** In isolation, bore down on can describe an approach rather than a literal vertical descent. Here the enormous pagoda, down and the stated oppressive might give it an appropriate downward force in the source's 镇压过去 sequence. The phrase is stronger than merely moved toward and is not a neutral approach. The past tense narrates the attack's movement; it does not entail successful contact, trapping, crushing, or complete enclosure. P35 remains the later explicit enclosure and ensuing stillness. P28 already supplies the concealment in the light of the other powers, so the unchanged final clause does not newly make this the pagoda's emitted beam.
+
+**Purpose is less explicit, and the tradeoff is acceptable.** The old to pin down directly named an intended result. Bore down on does not separately spell out an intention to immobilize. The source, however, gives a suppressive action directed toward Wang Lin's location, not a distinct mental-purpose statement that English must render with an infinitive. In the new complete carrier, supreme oppressive might and forceful downward movement retain the suppressive character; the immediate P31 declaration explicitly retains pinning down his body. This is not using later information to fabricate a missing action: it is judging the actual local relation of the attack and its paired summary. The new paragraph remains readable on its own as a violent pressure-bearing threat. The gain in idiomatic force outweighs the small loss of separately lexicalized restraint-purpose.
+
+**The full unchanged material still fits the revised sentence.** Simultaneity, another object emerging from the rift, one nine-storied pagoda, all-over gold, overwhelming force, flying then drifting, spontaneous enlargement and tens of thousands of zhang remain. The unspecified dimension is not converted into a precise height. The rumble remains audible during the motion; Wang Lin remains the target at that location and his figure remains obscured by golden light. Neither the proper name nor a maker is supplied early. The revised action does not undermine the generic pagoda reference or any accepted numeral distinction.
+
+**Competitors do not require another revision.** Descended upon Wang Lin to pin him down could state the purpose with a restrainable object, but would move away from the explicitly retained location construction; it is not necessarily a completed contact, and I do not reject it categorically. The submitted location-directed attack is already adequate. Pinned him down or trapped/enclosed him would advance an accomplished result; crushed the place would invent destruction. Approached alone would understate the pressure. No alternative is installed as an optional interchangeable string by this C2: the recommendation concerns the exact complete 341-byte proposal only.
+
+**No reader annotation remains appropriate.** The repair is ordinary action prose, not an unresolved name, textual variant or newly asserted cultural explanation. A footnote about the earlier editorial disagreement would not improve the story and would not cure a defective verb. Here the revised sentence needs no such repair; the prescribed missing notes key remains part of the recommended combination.
+
+## Scope and next action
+
+Completed: full P2 and proof reading, original A's full reasoning and narrow retirement boundary, eight necessary source paragraphs, the entire new English paragraph, exact-span/whole-string verification and independent disposition of the purpose tradeoff. No new research or name decision is needed. The initially attempted technical-file path was corrected to its actual batch technical address and the stated file/hash verified; no path uncertainty or denied access remains.
+
+Pending: root places this C2 at the stated formal counter-review address; I personally compare the domain bytes; the same genuinely distinct A disposes of the complete locked P2/C2 successor. Until that decision, this recommendation is not P29 or whole-unit acceptance. Root alone assembles and validates any eventual successor unit. My old C remains unchanged, as do the original P/A and four already accepted full carriers. No source patch, receipt, formal nomenclature mutation, whole-unit write, external publication or M6–M7 work is performed here.
