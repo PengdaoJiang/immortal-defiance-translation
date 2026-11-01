@@ -1121,3 +1121,57 @@ A2只独立核新旧完整目标载荷，不冒它已经独立raw审全章；本
   }
 }
 ```
+
+
+## 2026-11-01 SU1598P1 时辰的单span既准后继
+
+原实际作者 `/root/resume_1323_1330_drafts`。本批8稿500段均已正式、本人cmp闭；既有全部逐段源英与另轮连续英语阅读继承，不重复。现canonical **101748 B /3C5CA0E9FF874CBC5F00D92A73798476803FBC0853CB15F234A722071B4EB7D3**全部原字节保作本追加前缀，原L53“一个时辰已本职改Two hours”不抹掉；这句是本人旧准根应用错误，不是旧独立A特许。下述真正后继修正该责任说明和唯一正文span，不把错误推给别的原作者。
+
+1572P11和1579P36另批两拼写后继先已root放域、本人cmp冻，再于05:50:46实际见两正式JSON新锁并cmp=0。本次才建立1598另一候选/累计版本，不串另批canonical；1598候选不在root实际替换前冒已安装。
+
+### 当处是一段经过的传统时间，不是现代整钟时
+
+05:46:30实际读生成1598P1全段和必要P2及旧英语。P1 source_line98301、critical **96A496C273B7287DBF0637415EE4C54FEA0FF915F1601B1DFD8A12FE3034B09D**、patch[]：“一个时辰后，那虚幻的画面，渐渐地消散在了商船上的众人前方，消散在了王林的眼中。那些凡人船员们，一个个还有余悸，纷纷沉默。”
+
+一个时辰是经过的单个单位，后是时间关系；不是约定的时点，也没有此处现代钟时校准。P2只是船员对幻象火山和石块的恐惧回忆，不给现代120分钟常数。新句只把开头 **Two hours** 换为 **A shichen**，成为“A shichen later, …”；A明确单数一个，并非several或模糊some time，later照旧保后。渐渐消散、众人前方与王林眼中的重复镜头、余悸/沉默、主语时态和标点全部照旧，无新声音或成因。
+
+### 已准完整根与实际优先级，不单凭词头
+
+05:46:37完整实读当前 `M3-N2N4-20261011-MEASURES.cultural-20261022.producer.json` 的item_records/3，NOM38／TERM0036／REND97，包括M2义界、所有候选比较、selection/owner、actual uses、local source-binding及继承限制。05:46:47读当前C3、A3及旧完整5712B `M3-measures-20261007-complete/adjudication.md`。当前A3接受有效旧链及selected shichen、保全部实际用途/声源/条件，不能只看english_main。
+
+旧A文件当时确是rework-required，针对八个其他英语关系修复及五个源成分；它支持主选而未当时净包接受。本人保这个真实历史，未把它改称旧净包accepted，也不以它取消后来的当前已接受链。此次不重做八项历史案或全度量根。
+
+随后读 `M3-N2N4-20261011-MEASURES.final-m2-20261015/complete-package-condition-carriers.jsonl` 的record5保留完整P之NOM38专节L87–91、selection L14、priority L7和共享构式L54–63。record5保留的是其明示DF00…后继P原文，不冒同旧A所引9764…早稿全文相同，更不追缺失build。实际必要section和contract均完整输出后读，首次附件全量输出中截断的无关对象未冒全读。
+
+其时辰专节明确：double-hour有专业解释价值，two hours会暗示确定现代钟时，hour又削半；主选 **shichen**，可作为传统日内时段；形态half a shichen／several shichen／a two-shichen wait，不变复数。语义保周期、半量、约数、剩余与额外，时间叙述/抱怨/命令皆可，不指星辰/品级。1529P9十二时辰是该原P本地对照而非本次派单，不倒推出非现实空间恒速；不去改1529。
+
+record3 current_content_utf8的representation_contract及共享quantity-and-bound真正明确 **no unit conversion**，保存当地数值/边界/关系。准确逐锚override可优先于共享构式；本人读该priority并定点核SU1598P1，未见该锚override。NOM38现列特例是已patch的125P30半个时辰，仍half a shichen later且禁现代小时，不可借给1598强换单位。实际选中当前条、完整相关P条件和明确覆盖表没有本锚Two hours阳性许可；这是有界核，不是全历史不存在的证明，不用空conditional索引推无用法。
+
+不新增英语文化研究或声称本人重访旧专业网页；继承已准对应及限度。保double-hour作为有意义专业说明的竞争，拒绝的只是无本锚许可的现代常数写入。恢复shichen不偷增注内“恰好两小时”，不算额外时长、不抹一个、不校中文。
+
+### 只9B替9B，所有其余字节／注／first edge保留
+
+旧完整18586 B /D439DB1E687715F0E5E52B55BAC5960154F0F4F139BAA83B54AACA5B10A38C28保原SU-001598.json及另名pre-shichen-successor。新完整 **SU-001598.shichen-successor.json，18586 B /C974918532B87B083407894ABF50853F00591292C52E1E53565D04B9011C3490**。
+
+仅P1 en中Two hours→A shichen（9B→9B，净0），raw prefix/suffix逐字节相等，逆还唯一en即全parsed对象复原；不是JSON重排。其余55段、章节题、全部metadata/段IDs/源hash、所有段注、first production-notes链接原串保留。原P13整194B＋143B必注、P27整213B＋137B必注及所有海歌/典故用途均在未变字节内，不重开它们独立A或玄理/不甘竞争。本P1仍无notes字段，不因准单位恢复造新必注。
+
+原全56双语2026-10-31 19:15:22／另轮连续英读19:15:31有效。05:52:01新P1完整源英实读，05:52:07另轮完整纯英实读；单位改变后仍是短起句与原镜头节奏，不改其他措辞。native对新整56段覆盖/结构/源绑定核零errors/warnings，机器不替义读，不代表新全章独立A或M6。
+
+`local-issues/producer/1598-shichen-successor.json`给准确当前/旧链锁、实际读取范围、优先级与有限负检、完整新旧段和raw单span证明；`producer-scoped-qa-1598-shichen-successor.json`给native报告。root按指定域原字节放两说明和本追加，本人cmp冻结后root唯一replacement-only替换；末cmp才闭此窄任务。没有新章、全卷换算、全量现代化或M6/M7。
+
+```json
+{
+  "SU-001598.shichen-successor.json": {
+    "bytes": 18586,
+    "sha256": "C974918532B87B083407894ABF50853F00591292C52E1E53565D04B9011C3490"
+  },
+  "1598-shichen-successor.json": {
+    "bytes": 13763,
+    "sha256": "1A9448043082D954371BC8A20F4F33703E26C678623AD5F237AD2E95F6D1A198"
+  },
+  "producer-scoped-qa-1598-shichen-successor.json": {
+    "bytes": 2632,
+    "sha256": "AF821E48CC865D55249E882FF24F1648160C8A82C5ABA5F8E8022720CB9127D2"
+  }
+}
+```

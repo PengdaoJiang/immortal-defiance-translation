@@ -1,0 +1,119 @@
+{
+  "producer_task_id": "/root/resume_1323_1330_drafts",
+  "formal_target": "data/editorial/m5/local-20261031/v10-1572-1579/producer-scoped-qa-1572-1579-spelling-successors.json",
+  "scope": "Two existing complete units,59+45=104 paragraphs; exactly two spelling spans",
+  "candidates": [
+    {
+      "filename": "SU-001572.spelling-successor.json",
+      "formal_path": "translation/en/units/SU-001572.json",
+      "bytes": 19418,
+      "sha256": "A26A592B6A58CE00914F17AEE533B9BCE8E0A639E0300634877E1BE01D512075"
+    },
+    {
+      "filename": "SU-001579.spelling-successor.json",
+      "formal_path": "translation/en/units/SU-001579.json",
+      "bytes": 14578,
+      "sha256": "2457955A1B3A211ADCC43870FC141E994021F2A118B4A0D1D914C7AE16303E44"
+    }
+  ],
+  "application": {
+    "path": "data/editorial/m5/local-20261031/v10-1572-1579/local-issues/producer/1572-1579-spelling-successors.json",
+    "bytes": 18564,
+    "sha256": "572D791621D1D7A3290E933A2D60B05C42ED99A31CDB001D5ABDAFE8FAD2DF28"
+  },
+  "native_report": {
+    "valid": true,
+    "translation_files": 2,
+    "status_counts": {
+      "draft": 2
+    },
+    "files": [
+      {
+        "source_unit_id": "SU-001572",
+        "status": "draft",
+        "segments": 59,
+        "source_paragraphs_covered": 59,
+        "source_paragraphs_total": 59,
+        "complete_source_coverage": true,
+        "nonempty_english_segments": 59,
+        "empty_english_segments": 0,
+        "title_translated": true
+      },
+      {
+        "source_unit_id": "SU-001579",
+        "status": "draft",
+        "segments": 45,
+        "source_paragraphs_covered": 45,
+        "source_paragraphs_total": 45,
+        "complete_source_coverage": true,
+        "nonempty_english_segments": 45,
+        "empty_english_segments": 0,
+        "title_translated": true
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "validation_only": true,
+    "entry_authorized": false,
+    "production_authorized": false
+  },
+  "raw_checks": [
+    {
+      "source_unit_id": "SU-001572",
+      "field": "segments[10].en",
+      "word_old": "netherbeast",
+      "word_new": "nether beast",
+      "word_offset_zero_based_bytes": 3696,
+      "minimal_offset_zero_based_bytes": 3702,
+      "removed_utf8": "",
+      "inserted_utf8": " ",
+      "removed_bytes": 0,
+      "inserted_bytes": 1,
+      "prefix_identical_bytes": 3702,
+      "suffix_identical_bytes": 15715,
+      "raw_equation": "new = old[:minimal_offset] + inserted + old[minimal_offset+removed_bytes:]",
+      "raw_splice_equal": true,
+      "parsed_restore_one_en_equals_old": true,
+      "net_bytes": 1,
+      "all_other_raw_bytes_title_metadata_notes_first_production_edge_unchanged": true,
+      "other_segments_unchanged": 58
+    },
+    {
+      "source_unit_id": "SU-001579",
+      "field": "segments[35].en",
+      "word_old": "Dao intents",
+      "word_new": "Dao-intents",
+      "word_offset_zero_based_bytes": 11439,
+      "minimal_offset_zero_based_bytes": 11442,
+      "removed_utf8": " ",
+      "inserted_utf8": "-",
+      "removed_bytes": 1,
+      "inserted_bytes": 1,
+      "prefix_identical_bytes": 11442,
+      "suffix_identical_bytes": 3135,
+      "raw_equation": "new = old[:minimal_offset] + inserted + old[minimal_offset+removed_bytes:]",
+      "raw_splice_equal": true,
+      "parsed_restore_one_en_equals_old": true,
+      "net_bytes": 0,
+      "all_other_raw_bytes_title_metadata_notes_first_production_edge_unchanged": true,
+      "other_segments_unchanged": 44
+    }
+  ],
+  "original_full_checks": {
+    "SU1572": {
+      "bilingual_UTC": "2026-10-31 17:23:24",
+      "continuous_English_UTC": "2026-10-31 17:23:54"
+    },
+    "SU1579": {
+      "bilingual_UTC": "2026-10-31 18:08:54",
+      "continuous_English_UTC": "2026-10-31 18:09:20"
+    },
+    "reference": "data/editorial/m5/local-20261031/v10-1572-1579/production-notes.md original78269B prefix"
+  },
+  "meaning_boundary": "Native schema/source/coverage does not replace literary reads; unchanged original436-paragraph selfchecks inherited, not redone.",
+  "changed_paragraph_reading_UTC": {
+    "target_and_adjacent_generated_ZH_and_old_EN": "2026-11-01 05:38:14",
+    "new_complete_carriers_bilingual": "2026-11-01 05:40:56",
+    "separate_new_English": "2026-11-01 05:41:47: both complete new English paragraphs actually read independently of Chinese; no full-chapter reread"
+  }
+}

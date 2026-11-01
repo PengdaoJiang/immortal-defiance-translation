@@ -810,3 +810,59 @@ root原字节放下列三说明、本人cmp冻结后可唯一接末45段。实�
   ]
 }
 ```
+
+
+## 2026-11-01 两个既准拼写的精确后继：1572P11／1579P36
+
+同一真实原P `/root/resume_1323_1330_drafts`，不是另一作者或新文学审裁。前述全8稿436段均已正式且本人cmp闭合，旧78269 B /9C8EB44F8568083AD173942D6EEB4525B4864354BE6C3133AA4E171045632E87说明保完整原字节前缀。旧表/各历史held记录不覆盖，当前仅以下两个JSON锁由本追加后继；无新增章段。
+
+1548 P6/P25 Black Tortoise两span已在另一批独立完成root标准替换与本人cmp，才开始本批。root限定1572P11，05:37:33另明确加同批1579P36，不借此全卷统一。随后待核的1598P1属于另一canonical，此追加没有代其处分。
+
+### 1572P11：召唤同一幽冥兽，只补一个空格
+
+05:38:14实读生成P10–12及正式英语。P11 source_line96727、critical EFC9F486D70D1C93DE8674A83FF71C923425A8D6F725CE33C3D5A4061D4640D7、patch[]。原句明确尝试传送玉简未成，再召唤幽冥兽亦失感应；这是被阻断联系的同一活物，不是幽冥处所、称号或新复合概念。只把 **summon the netherbeast** 改为 **summon the nether beast**，后面的the beast、Cloud Sea、失败/力量/联系各关系与时序原样保留，不补结论。
+
+继承本人05:06已经实际完整读的SPECIES/29 NOM759、REND004828之selection/owner、当前C29/A29、旧decisions-inherited.md L40、producer-inherited.md L269/271/273/275及完整旧A；其精确路径/全锁由producer/1523-nether-beast-spelling-successor.json（另一原批的18480B/84588DB4…）记录，本次逐件核锁未变。该记录是本人准边读取证据，不是旧1523载体A自动签本段。主形 **nether beast**、复数 **nether beasts**，同物内/召唤/活兽范围明确。旧P散文偶见连写，不构成明文批准变体，更不能覆盖选形与grammar。没有在实读有效链里找到本锚连写特许；不声称全史排空。
+
+此物不是随意冥府地名，也不新增幽冥兽与Heavenly Dao的完整身份、吞界/时间能力、关系或主人合并。早场畏缩/后场神秘的声源边依旧；修复拼写不改变表现。本章其他58段、题、所有注和源绑定完全不动，已独立准P1/P6/P33/P35/P49/P51联合载体、五脏呼令及Black Warrior口诀也完全保留。
+
+### 1579P36：不同道念复数，只把分隔空格换连字符
+
+05:38:14实读生成P35–37及正式英语。P36 source_line97164、critical C325EBA2B183FB8D2BEEA47B4F0038112CAA37B3735647F23A9FAF6ADF0EAB19、patch[]。三个道果缩成三道光，内有庞大驳杂道念；**disparate Dao intents** 的复数依不同道念是准确的，只欠既准连字符，改 **disparate Dao-intents**。Three Dao Fruits、三道光、缩小/吸入口的关系及全部语法不改，不把意念替为神识、普通想法、泛意志或新境阶。
+
+CULTURE/71 NOM590、REND004723及原适用P/C/A早已在本人1599准根应用中实际完整读；同批1599说明原L35、1603P6应用及producer/1599-existing-root-application.json保真实记录。本次05:38必要核当前71 selection与A71仍继承原A；再读旧P-BZ-producer.md完整L83及P-CU L73：明确 **Dao-intent**，只分属不同意念时复 **Dao-intents**；实体外放、凝莲、碎念、信物及承诺有其具体条件，不偷带进本吞果段。原BZ-use262/281/284/301/313、C-DD U1/L73及完整旧A有效阅读继承，不重新全根研究。
+
+“驳杂”给当前复数的正证，不从三枚果机械推出三种固定道念，也不说明果已被完全参悟。当前阴影、凝形或远处信物的规则不能越到本段。旧后章同三果的准确用法可作正面连续参照，不冒它是对1579整句新签名。实读有效选形及该行没有本同义无连字许可；这个有限结论不是全书查无。所有其他Dao词、原P11/P42已准整载体和两必注均不动。
+
+### 原字节证明与读取责任
+
+1572旧完整19417 B /AD5C3980E8AF6C65A3AE55345E379976DB84B9F8D496A61436ED8E0D721D06A0；新完整19418 B /A26A592B6A58CE00914F17AEE533B9BCE8E0A639E0300634877E1BE01D512075。仅P11 en插入1B空格，其余字节等原。
+
+1579旧完整14578 B /B2C27FE3DA89AF79F9EBF5373CA68E7FB98F28D43253AF6B0182322098CC69C8；新完整14578 B /2457955A1B3A211ADCC43870FC141E994021F2A118B4A0D1D914C7AE16303E44。仅P36 en用1B连字符替1B空格，其余字节等原。
+
+两旧原候选完全未改，另名pre-spelling-successor亦原样保。proof给两完整新旧段、逐段生成锚、最小raw offset/splice、全JSON旧新锁；逆还唯一en即还全parsed对象，且raw非JSON重序列化。所有title/metadata/源hash/IDs/段注以及first production-notes链接原串相同。
+
+原1572全59双语2026-10-31 17:23:24／连续英语17:23:54、1579全45双语18:08:54／连续英语18:09:20继续有效。新两个完整段05:40:56逐源英读，05:41:47另轮纯英实际读，准名与连字符不伤句意/语气；不是重复436段。native对两整单位104段做覆盖/结构/绑定核，零errors/warnings，不代文学判断或M6。
+
+`local-issues/producer/1572-1579-spelling-successors.json`给适用链、责任与最小证明；`producer-scoped-qa-1572-1579-spelling-successors.json`给native报告。root先原字节放这两说明及累计notes，本人cmp冻结后由root唯一replacement-only替换既有两稿；末cmp后闭窄scope。不在候选阶段冒已安装，不新立命名C/A、不全卷扫或增加正式计数。
+
+```json
+{
+  "SU-001572.spelling-successor.json": {
+    "bytes": 19418,
+    "sha256": "A26A592B6A58CE00914F17AEE533B9BCE8E0A639E0300634877E1BE01D512075"
+  },
+  "SU-001579.spelling-successor.json": {
+    "bytes": 14578,
+    "sha256": "2457955A1B3A211ADCC43870FC141E994021F2A118B4A0D1D914C7AE16303E44"
+  },
+  "1572-1579-spelling-successors.json": {
+    "bytes": 18564,
+    "sha256": "572D791621D1D7A3290E933A2D60B05C42ED99A31CDB001D5ABDAFE8FAD2DF28"
+  },
+  "producer-scoped-qa-1572-1579-spelling-successors.json": {
+    "bytes": 4358,
+    "sha256": "4B0C7560D7ED9DA71F2C1ED36C58E56E7D6C1C864DD61C28EDDFD82D88A88CAF"
+  }
+}
+```
