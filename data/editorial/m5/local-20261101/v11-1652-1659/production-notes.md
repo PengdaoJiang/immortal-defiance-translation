@@ -480,3 +480,168 @@ Radiance of Sentient Beings保本次攻击的既准招语自名，普通create l
 拟正式`data/editorial/m5/local-20261101/v11-1652-1659/technical/1657-candidate-qa-report.json`，546B/`0C1AABEEDCEB70CD8666FFAE0A23F0BC361EF867D7F1577022DD0B103753B87B`。结构QA不是独立语义审裁，全部joint逐锚精确锁与完整A消费另成立。
 
 当前本批五完整261段已正式个人cmp；这57仅ready，未安装前不计正式。其余1658/1659两稿116段仍依Xizi/孽缘真实链held，虽然1659P37本身已准，仍不能整52夹带放行。root原字节放notes06和technical后由本人cmp冻结，标准安装实际成功后本人末cmp，才改本批为六完整318段。旧备份/固定报告不回填新57段，无新范围、无helpers/M6/M7、无正式项目写入由本P执行。
+
+
+## Delivery07 — SU1658完整64段；西子短称与孽缘忆语两组分判准接
+
+2026-11-01 UTC，原P仍 `/root/resume_1331_1338_drafts`。root唯一正式放域/安装/Git出口。本次先交SU1658完整64段，严格保留94756B/`18E344A096651C7DBC3D9EC324E3F71175E487AAB4F0EB98D060D423A476631A`的canonical原前缀。各旧说明与P/C/A原字节不回写；末SU1659另按下一顺序交，不把候选或A结论冒成正式落位。无新范围，原434段有效双核不重做。
+
+### 当前完整稿与真实原生产
+
+- 源单元 **SU-001658 / 第1668章 属于西子的一年**，题译 **A Year for Xizi**，64源段/64非空英文段；unitcritical `8F7FCBDF27D4D9C4E8368383C73A3ADD1CE71AFF4CE1DE565FD9CA8F66D5A9CC`。
+- 唯一完整候选`SU-001658.json`，**20137B/`7B09995C20A9B888536040610DF7FFAE4F6D53FC365B0DD9E4DAC4E45102C8D4`**，与先前held锁全字节相同。本A无返修，故不造r2、不做空差分proof；title、64en、sourcecritical、IDs、全部notes/缺省及其他字段原样保。
+- 唯一reader必注在P43，完整204B；其他63段无notes键，title无文学注。unit-level notes仍指本批canonical production-notes.md，它不是读者脚注。没有给短称补“即西施”注，没有JSONnull/空注替代。
+- 候选目录原定 `[historical staging path omitted]`；正式小说路径仅由root写`translation/en/units/SU-001658.json`。根位置不是另一文学作者或新永久依赖。
+- 完整英文10:38:57保存，64段源英逐段核10:39:05，另轮连续英文10:39:16实际完成，native10:39:26有效。未ready自核曾删P2无源straight、P27按柔弱保fragile而非额外slender体形、P34then/now避免误成两恋人；这些在原held锁前完成，旧候选仍保，不冒本轮A返修。
+- 本轮最终native11:33:22实际跑64/64、64非空、title已译、0errors/0warnings，candidate-only、validation_only、entry/production_authorized=false。结构检验不代文学接受、不自行安装。64原全读责任继承，本A实际只审标题/P43和相邻另一单元两称呼，不偷换成完整章accepted。
+
+### 完整有效P/C/A与研究实读
+
+11:32:47读完整C、11:32:51读完整A、11:32:56读原P和原研究全文；没有截断未补处，也非据root摘要预作结论。11:33:22核三角色原文件锁，逐四完整对象与native实际注态核同，并直接从C两个完整JSON代码块复算组A812B/组B542B。原C/A不同真正任务：C `/root/review_1658_1659_xizi_nieyuan`、A `/root/adjudicate_1658_1659_xizi_nieyuan`，与P不同。
+
+| 正式原件 | 字节/SHA256 |
+| --- | --- |
+| data/editorial/m5/local-20261101/v11-1652-1659/local-issues/producer/1658-1659-xizi-nieyuan-P.md | 11785 / C3B1040097AE91B526747FBAFBA261A7712D9A9DF44DF5DA0DB8950FED4338B0 |
+| data/editorial/m5/local-20261101/v11-1652-1659/local-issues/counter-review/1658-1659-xizi-nieyuan-C.md | 18170 / A3BFBD82E75E88A700A2476DE577D660D48B1E1336C90785D641929F857BD0B3 |
+| data/editorial/m5/local-20261101/v11-1652-1659/local-issues/adjudication/1658-1659-xizi-nieyuan-A.md | 18410 / 5D10818132654CB2E78528483AC5C674FE947C64A207F2C3A538B182F28ED21B |
+| data/research/m5/local-20261101/1658-1659-xizi-nieyuan-P-sources.md | 3310 / BBE94A148CCA31585742EDD3E3A09CFC648B4BB213CB1E617A3C668BC86C3D02 |
+
+**组A：812B/947E975DD274995538F9A438FA667EEE769E026DA4BB608C0E793817A5C4274A**，含完整1658题15B/FA08B989BF66790EB778C829CDA304CCD389CA8B078E0BD41C8F841FCE7D178D、1659P10整166B/7B647400F82E954F6AA613FBC82167F017148BD0E17FBC7B3AE52FF5771BF48D、1659P51整62B/BA417B39F7BCD6C9A6CBEED675AA6CB72340A9CAC385B68F24BBF169398B4DC0。三处无文学注。标题源line101713，heading/source-anchor8F5C8ED304D6E64EB14FD91640A71A2A01224A889E1E307D026E633227657520；另两段锚及整carrier在原P A节和C组A完整记录，非只锁Xizi词头。
+
+**组B：542B/4C4025B3797703D1122D218F6BD9FEE0F5E68A29A29AE9E98BA6B55A03C4E73B**，含SU-001658-P0043整93B/C39DB6848615B5CF374BB11E162791B7672516E7D031528C39C922AFAF6AECB0及必注204B/CA1DFA501B1C74CCA915474415DC6DC9D01E4BC08D2AE9E04E16712E9B5023A0。直接源line101756，criticalF196BF338CDDD79ADB954F353E0EEC6BC3BCD5ACD92F37EBE2EF68BF5DA9EEC2，patch_ids[]。
+
+两个组的JSON只描述受审joint；复算按C/A指定ensure_ascii=False、sort_keys=True、无空格separators、UTF-8无末尾LF，不将新字段塞native。每个对象匹配各自源锚、原P对应完整小节与自己的注，不能从同文件任取字符串，也不互补A/B意义不足。P43的注不可换成诏曰那条或缩成通用“文化义”注。全JSON对原held锁同值证实非本次对象的其他63段及字段全未变。
+
+两单元/全部64+52源paragraph的patch_ids均实际空，不靠heading normal推断。源仍是已实锁current generated paragraph80836528B/BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD与source-units1370066B/8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141；没有改孽缘、西子、source题、中文标点或额外校字。
+
+### 组A：全名继承与当前短称真实增量
+
+Xi Zifeng的旧有效姓界是西｜子凤，不是西子｜凤。当前0080.next-locals-20261025的NOM752/ENT0314/REND001751、完整P9160934B/D72F27F656EFB435A9371730016CECBD140B9347A391718214B20D3D5803F692、C310835B/2AB8A2561E1EB36E109A7AB02B0637053FF792DB6193D8B37D52533229613704、A365226B/90C8F9E90978252ADD0820036D604B6EBCD63CC2308379A46CEB9D7F991BBEA4本P09:29:40–09:30:34实际必要整项消费仍有效。10:31:39已实读固定Git340d9c4e502b9ae3a60f0f9593f50b4d82941674中0080.final-20261013/exact-P-scope-handoffs.jsonl L69的完整complete_selection_source_record；完整文件5876549B/0B58346318A7AEB4760FA0BD6304C0473C6195DDBE2265C0F0159A1E8E824605。
+
+原根把源缩称置于canonical full-name morphology之外，local address另论。空shortlist不是全史无准证明；144候选映射不是144个直接文学批准。旧缺失use-map未复建，不全史追hash。当前短称是这次真正新局部构式的正面实审，不是从头项自动截字，更不是重立全名。
+
+11:33:22实际局部核了1658P27/P34–37/P39–52及1659P8–11/P50–52的完整源英和连续称呼衔接；不是新64+52全读。P27起是明确西子凤，P47给一年/P51回应，1659P8人已在侧，P10呼西子后P11她应答，P50回她身旁再P51呼称。身份闭合由动作与应答，不凭共享西子字串。**Xizi仅本次题与这两处对白**，不改Xi Zifeng姓界，不另人物/新姓，不发布所有含姓缩名须连写的拼音规范。
+
+Xizi作为整体呼称保源可听缩短与紧密节奏；Xi Zi更显姓界且易从全名认出，却也像新的完整两段名，是真正有优点的竞争而非错拼。全名Xi Zifeng虽辨人稳却删除缩短，Zifeng虽英语常见亲称却删了源保的西、留下源删的凤，改造称呼动作。短称初读可能被误认另人，是用近接完整名/应答消解的成本，不增解释性句子。
+
+### 西子文化回声及完整标题/动作，不将联想变身份
+
+原MOE西施条实际访问10:37:35支持西子别称与美人联想；C/A又各自直接读过，这是他们独立责任，我本轮只完整消费其研究处分，不冒新外站访问。原独立西子链接cache miss不改记为成功。旧全名条不认西施同人，不是永久禁止短称有文化回声；两者不能互相滥用。
+
+此情境的温柔/美丽让Beauty of the West或Western Beauty确有文学收益，不因人物虚构就禁止文化翻译。但它们会把潜在回声前置为王林当场明确恭维，Western又可能添地理族群色彩；源未有释名或比西施的话。Xizi保声失去无背景英语读者可听美人意象，是A明确接受的有损选择，不是认定无联想。不给历史同一、作者命名动机、已认证典故或人物自身新发音证明。
+
+标题A Year for Xizi的for将一年给这名受益者，较逐字所属轻，却准确接“一年，给你”；不是把王林作所有物、不是婚约、配偶称号或永远承诺。Xizi's Year/更长所属句各有凝练或叙事回望优点，但原题并非须改。P52两女子此前默契只属于她们，不由题或王林对西子凤说的一年变成他已向每人许同约。
+
+A组另两完整carrier一并已准：1659P10keep warming为继续温酒，不再倒酒；平和话语不添爱语誓言，His/he有上段起身的王林为明主语。说后迈步、白衣动态与untrammeled grace舒展从容各保，后者略文雅不成自由哲学或境阶。P51not warm yet/a little longer指温好未成与再温一会，非酒少、已凉、换壶。三无注经比较后成立，不是以拼音免审；无需突然插“即西施”去抬高源未定联想。这两段将在1659顺序最终组合，当前不把它们算成已正式交付。
+
+### 组B：负面判词和“似”的真实修饰范围
+
+P34–37久恋/单方位置的推测及求一年，P39–42拒绝/泪水使师尊旧话在此刻刺回。ill-fated有坏命运/不祥甚至必败的压力，不是温和unhappy；源孽缘本也能郑重甚至断然发出这个判断，不能因为怕认证结局就软化成“也许是孽缘”。
+
+**A特定限度已实际消费：似仅修饰当下似仍在耳边回响，不修饰师尊当年的断语。** 当前完整English把seemed放在words…echo谓述，93B原句没有maybe an ill-fated bond。师尊当年可以重判，源也没有要求我们证明他犹疑。另一方面，Her master's words from long ago明确过去发言者，in her ears/seemed still保她此时记忆经验，不是现时真鬼声、主动施咒或全知旁白定未来结局。
+
+bond保关联、牵连，不要求相爱相许/婚姻；ill-fated真正给这段关联沉重的负面判断。它丢了孽的恶业/偿还直接明示，这是损失而非“宗教不适用”的排除。An ill-fated karmic bond是最强竞争，文化保留更显；但本处两字突然忆起的痛点若连加两重修饰，会把不祥性质更紧地定为一次明确业因诊断。后者不是非法，只是原短句和必注的平衡在本声口中可取。
+
+A karmic entanglement能保因果纠缠而稍钝判词；A bond of ill karma更解释原因；unhappy attachment更轻且偏单方心理；nieyuan保标签却让情绪断点变待释名词。cursed/sinful并非宗教词绝禁，但此处较易定为实际受诅/道德禁忌，比现源唯一证实的机制具体。不能由本词补前世欠债、谁施咒、禁忌恋、某人罪行、必死或永远不幸，也不能反向断言全书绝无这些可能。
+
+204B必注首句用can mean并列业报与不美满情缘两路，属于词义解释而非两人已婚/已有前生债事实。第二句remembered teacher's judgment保声源，does not establish限制本句证明力，不证明师尊错、人物无辜、小说没有业因。a curse upon不是否定判词的不祥重量，只拒从单词跳出一次确实施咒的事件。
+
+正文先以完整归声和主观回响确立边界，注再披露被短句收敛的文化层，不靠脚注抢救无主命运宣判。删掉归声后留注不可沿用本A；反过来删注又失去本选择明确保留的文化层。后来答应一年既不证明师尊错、也不证明预言真，更不改变当前她泪中听旧话的主观现场。
+
+### 两组研究与既有全文责任的继承
+
+MOE孽缘与孽原实际读分别10:37:43/10:37:35，保持业报/不美满姻缘和恶因/坏的负面向，不把无关庶生义带入人物。Cambridge ill-fated原11月1日10:42:45是官方搜索返回的完整词义块，10:42:53直接open403；C/A也各自如实限定此类证据，不能以“有搜索结果”改成直接页成功。该英语词成分依据不是孽缘整词既成专业对译；有限检索无其他采用源不等全史不存在。原research3310B保失败和边界，不在本轮重复无必要拒访。
+
+原全64段源英与连续英读的责任还包括：九大陆七亮二暗不校数；P6若王林在场的假设不改当前见到；未名第三人不因后知补名；自称第三妃与相关术者认识分声源；吞噬两Emptiness-Arcane修士炼炉的条件/未来不改已做；P25不到千丈/P27千丈逐处忠实，不强行数字统一；P26独孤按源中孤独语境不凭同形添Dugu名；P35应该/或许不改叙述者断无情；P37迥然内外反差保源不静改字；P47复活/离洞府/自死三个未知保；P52女子默契不扩其人承诺；年中三个月、沸酒/冷风以及外来人数/车体大小等按原source保，不以现实物理或整齐数字校小说。旧有效名字/四境hyphen/材料owner使用都已有本职准确准根核，没因新A对标题准形又清洗全章。
+
+以上为已完成本P生产责任的清楚继承，不是声称这些另62句由本次C/A实审、也不是新全章复读。所有本地实质hold在1658已闭；draft仍非wholechapteraccepted。别人的源章、上游表和既有P/C/A不动，无现成英语版本或目录输入。
+
+### Technical及接回顺序
+
+拟正式`data/editorial/m5/local-20261101/v11-1652-1659/technical/1658-final-intake.json`：5386B/`3B9AFB6AF9DA4C5CAD85C5468799CAA8F23C02F9700F03DF4D7A43847E9932D5`。记录两组hash、当前1658题/P43实际串/注态、其他组A成员已核但未装、两组独立限制、原全读/新局部读与wholeJSON不变，不伪造修复proof。
+
+拟正式`data/editorial/m5/local-20261101/v11-1652-1659/technical/1658-candidate-qa-report.json`：546B/`4D20F617D16C45D369652877F8004E87F9D2CA3830CDECF2223014B1055595BB`。native只证结构/覆盖；局部文学已准另凭实际完整链，不以QA代签。
+
+当前正式六稿318段；本64只ready，root原字节放域、本人cmp冻结、标准安装实际回执及本人末cmp后才记录七稿382。1659局部文学链亦已齐，但还有自身完整最终组合/QA与下一notes08顺序接口，不将这一操作顺序说成新文学hold，不先冒末52已装。下一canonical必须以此次原字节新版本为前缀，不抢串版；最后实际八稿齐后才做已锁覆盖闭合，仍非全书M5完工。无新范围、helpers、M6/M7、上传或正式写入由本P执行。
+
+
+## Delivery 07b — SU1658当前人物根一处继承修复（2026-11-01 UTC11:42）
+
+实际P仍`/root/resume_1331_1338_drafts`。root标准preflight因P6清水误写Qing Shui拒旧7B09候选，未进入原子安装；formal1658不存在。本P原notes07的准确准根概括对此处遗漏，明确追加更正，不重写旧签字或假定已装。
+
+本人有界核1652–1659八单元，仅1658P6同人物一处；1652–1657六正式与各冻结候选比同且无此误，1659无。未全书搜索、未改普通清水或别作者、无已安装稿replacement需求。current PERSONS /30 NOM744/ENT0309/REND1735完整P/C/A、exact handoff31及旧完整P决定31/C37/旧A已实际读，接受整名Qingshui，不拆清姓/水名；人物/国名/水及声源限保。只有清水现有姓名拼写继承，无新语义/C/A案。
+
+完整真实阅读、原责任/限度、旧新全载体及字节证明见`data/editorial/m5/local-20261101/v11-1652-1659/local-issues/producer-successor/1658-qingshui-root-successor.md`，8696B/`2C1EB67BEE93E3DC6C0B86ACFD829B219E9E217752E365A6CF5A29B7E4056B02`。P5–P7源英本次窄复核与连续衔接已做，旧完整64双核及题/P43独立A消费保持，不重复通章或冒A审P6。
+
+当前最终候选`SU-001658-r2.json`20136B/`3000547068600058CDF9FB2B8FA3E3DCFFC58CBB23E273F97D0A2C09AA8DFE4F`；旧20137B/`7B09995C20A9B888536040610DF7FFAE4F6D53FC365B0DD9E4DAC4E45102C8D4`保。唯一raw spanQing Shui→Qingshui（删空格及S→s、净-1B），其余63段、题、P43 mandatory204B注、各段其余字段、first notes和所有元数据字节不变。
+
+新technical `1658-r2-qingshui-exact-span.json`3827B/`66122C27E662693C9B1D90C0201086745617C5570308EA04A594A9A42C4DA635`；`1658-r2-candidate-qa-report.json`546B/`4D20F617D16C45D369652877F8004E87F9D2CA3830CDECF2223014B1055595BB`，均拟同批technical。11:42:30实际native64/64零错警，新报告与旧同SHA仅因结构摘要相同，并非没新跑。旧native过却漏名字错误的事实保，QA不代文学准根。
+
+本追加以完整108970B notes07为原字节前缀；旧intake/notes07只对应旧候选历史，不改旧行。本次待root放说明后本人cmp冻结再标准接30005470；未装前仍正式6/318。本稿64非整章accepted；1659亦已准本地链但最终notes08在实际接收后顺序推进，无新增文学hold，无新范围。
+
+
+## Delivery 08 — SU1659完整52段：西子两呼语与诏曰上之光的准确合接（2026-11-01 UTC）
+
+实际P仍`/root/resume_1331_1338_drafts`。本节仅末稿1659；1658 r2已在root实际标准安装之后本人末cmp，才以notes07b111340B/`00B6CEBC2AC05A9E77D23EC836A88419035DAA0FAC7537DFC8700DCE1B099074`为完整原字节前缀追加本节。1658旧Qing Shui稿被preflight拒、随后Qingshui既准根继承修复的过程完整保留，绝不在新尾注抹掉该实际遗漏。本1659经同一有界本批检查没有该同名用例，未为全书清洗扩大范围。
+
+### 完整源、当前成稿与原全读责任
+
+当前generated source SU-001659，V11，实际显示第1669章《酒温，还不够》，heading_kind=normal、occurrence1；52段，source_line101780–101832。标题原中文与逗号事实保，不因英语流畅改源。源unit critical `BF60A5600C3714D382539E7AF779B7C8718A83B86D745617178B632E61E623B6`，heading anchor `78A71BDB56D70D3036D0649471F7329CA9BF4F8252722DA0B1627014178A13B8`。不仅unit patch_ids=[]，52个paragraph patch_ids也均[]；不是看normal标题就宣称正文无patch。
+
+完整英语题The Wine Is Not Warm Enough。当前`SU-001659.json`18803B/`5317F8523BBE8EFF134E241F49975BAA2F61A394E21DCF1B66FE7F29A97D8245`，原held整稿全部字节不变，不虚造r2。源英逐段实际全读10:42:02和另轮连续英语全读10:42:30有效继承；本轮只接后来独立C/A、实际受限局部和机械精确组合，未重复52全篇通读。此前八稿434段有效全读责任各按真实时间记录继承，不冒全部独立accepted。
+
+本稿52目标段/52源段，52非空，原first notes仍指本批canonical；唯一读者必注在P37，另51段native省略notes键，不写null、不用空串代无注。题的文学无注也不等于要移除单元生产元数据。完成本稿仍status draft，不把局部A准三joint等于整章文学验收。
+
+### 准组合一：西子两呼语，独立链原样落位
+
+完整Xizi/孽缘C、A分别于11:32:47/11:32:51实际读，原P/研究11:32:56核回；11:33:22实际复核1659P8–11/P50–52上下文及完整英语衔接。原链是`data/editorial/m5/local-20261101/v11-1652-1659/local-issues/producer/1658-1659-xizi-nieyuan-P.md`11785B/`C3B1040097AE91B526747FBAFBA261A7712D9A9DF44DF5DA0DB8950FED4338B0`，C同stem18170B/`A3BFBD82E75E88A700A2476DE577D660D48B1E1336C90785D641929F857BD0B3`，A同stem18410B/`5D10818132654CB2E78528483AC5C674FE947C64A207F2C3A538B182F28ED21B`。这里C/A位于本批counter-review/adjudication目录，不是临时缓存。精确全路径也列本稿intake，不以C支持直接代A。
+
+A组是1658标题加本稿P10/P51的三无注联合对象812B/`947E975DD274995538F9A438FA667EEE769E026DA4BB608C0E793817A5C4274A`，原C完整结构JSON在实际锚上核算，不从同文件任意段抓同串便认通过。1658题已由其原P全稿实际接收，当前仅以下两完整载体属于本稿：
+
+- SU1659P10，source_line101790，critical `AC8D63F39FDF92B0C38E80F7294B2624AA3069523B494973DBCEABD040C582B0`；166B/`7B647400F82E954F6AA613FBC82167F017148BD0E17FBC7B3AE52FF5771BF48D`，确定无注：
+
+> “Xizi, keep warming the wine.” His voice was calm. As he finished speaking, he stepped forward, his white robes fluttering, an air of untrammeled grace about him.
+
+- SU1659P51，source_line101831，critical `E15449BEEED6F0CEB50807D36639764E2CE42EC87664D45C2DE111858AA6E59F`；62B/`BA417B39F7BCD6C9A6CBEED675AA6CB72340A9CAC385B68F24BBF169398B4DC0`，确定无注：
+
+> “The wine is not warm yet. Xizi, warm it a little longer.”
+
+Xizi是本次已审三处实际短称，不等同按名字词头可自由拆切所有西子凤用法。既准完整Xi Zifeng（西姓、子凤名）和人物同指保；不造Xizi Feng、不合并另人物、不把短称改成古代西施本人。Xi Zi、全名或Zifeng以及释出beauty语义路线都是真实竞争，Xizi音写损失西子古典美人回声并非不存在；主选不凭“不是同一个人”把文化路线一概禁掉。仅当前关系/发话实际容此短形，不证作者有意用典、人物有西施身份或新别号全书恒定。
+
+两个祈使都由王林对当面对象说：继续温酒/再温一会儿的动作和时长保，不因亲密短称替人物断言婚姻、拥有关系、承诺或情爱互许。前章一年赠予、她心中喜悦与现在呼语的连续性不等于把所有未来结局认定。全称owner不重立，原结构root与必要旧P/C/A阅读已经真实完成，不能因本局部短称新准而清洗其他全名。
+
+B组1658P43孽缘忆语及204B必注已另稿原样接受；当前不搬该注到1659，亦不删旧必注。师尊过去“孽缘”断语本有不祥判断，似仅修饰当下回响，不把断语软化为师尊当年试探；不认证最终命运、前生业债或诅咒也不等全局排除这些可能。此有损处分仍作为人物关系上下文限制继承，不用后来温酒或赠一年反证师言真伪。
+
+### 准组合二：P37完整呼令、诏曰上与原208B必注
+
+另一真实独立链与短称无互代：原1657 P13483B/`AC705AB3A719AABFB10A6B4127E4108133540F4FD875E55F8613051C48E4AC3B`及本稿独立supplement `local-issues/producer/1659-edict-light-P-supplement.md`11202B/`C1C4E4CCDFD8E89A03B61D4EBB2CEFDAEB5A86ED4B977AC51C76BBE9DE819A44`；C `local-issues/counter-review/1657-1659-edict-puppet-C.md`24066B/`A1E10D5BE4C1F0FEC34292E7142EA9EF1CA1E5C14B8DD72127DB64730ED6B6AC`；A `local-issues/adjudication/1657-1659-edict-puppet-A.md`25111B/`3F14DD69BDFE0B0FE33A51147AC707C1592B3ECDBB17B8D785C496FBD9987228`。全部以本批正式域为根。
+
+C11:23:03/A11:23:07完整实际读，P/supplement/研究11:23:17核回。11:24:07已实际读本稿P31/P33/P34/P36–P42/P49源英局部，未等短称链就偷偷宣整章ready；此前仅P37局部accepted的准确阶段保。如今短称另链也闭，才原样组整52。
+
+SU1659P37，source_line101817，critical `28E9A42EFE31FCB9670DA68D00B6E587AB0F48F863F9687762719A7926B4E430`，patch[]。英文331B/`D3686389FDF0352A6453C15F480034D52E7BD44D618B72D2026BFDEED3F95F9D`：
+
+> “With the lifespans of us hundred thousand, we make an offering to summon the light borne upon the ancient proclamation—the light of the ancient Immortal Venerable's time! This is the Radiance of Sentient Beings. It can create living beings and destroy heavenly spirits!” the white-haired old man howled, his voice distorted.
+
+必须随段的整208B注，`FEE676BC7BAA8DAEA28C244343EB9B1C80036273AF6F19612BCE97CD048CF5BA`：
+
+> The source again uses 诏曰, literally ‘the edict says,’ here followed by 上 (‘upon’). The English reads it as the proclamation bearing the light; it does not change the Chinese to a different noun.
+
+原源诏曰后接上形成实质句法接口，主选proclamation是载物理解，不以中国经典诏曰引语公式自动把这部小说的句法补成新说话者。本注明确读法与未校字；古汉语公式/字面引语路线仍是真对手，注透明不能自动为任意补义免责。旧1657展示诏曰的display只展示、不增卷开/激活/执行；本1659borne upon只表达本段光与载体关联，不增记录、封印、永久储藏或另一件物。P39旧注不会挪作本P37注，两个mandatory对象独立绑定。
+
+“With the lifespans ... make an offering to summon”区分付出的寿元与召来的光，不把寿命本身说成被召的光；十万人的数和老人呼令声源保。ancient Immortal Venerable's time只保其声称的年代关系，不认证光实际创世起源。Radiance of Sentient Beings及其他已有光名依各完整owner/场景条件继承，不凭本字串把所有古光合名。“can create ... destroy ...”还是白发老人宣称的能力，不变全知旁白保证；heavenly spirits保词面而不指定解剖天灵盖、额骨或新增固定物种。P41几乎静止、P42仿若消散的限度不借此呼令改成所有人已死、时间全停或必然湮灭。
+
+此A同时认可1657P38 into所示受炼目标及P39展示场景，但本稿不倒灌炼法、修成、死活、意识、级别或血液就是傀儡配方；三载体同链不等三段都说了同件事。英文/注各有具体代价和范围，不因名字旧准就把新诏物句法豁免审读。
+
+### 必须保留的证据更正与研究限度
+
+先前ABI101 current producer item notes及owner definition_or_scope有把SU1537写成界外秘诏召光的实际误述。11:23:30/49本P已读这两个完整相关字段及当前generated SU1537P19–P23：P20是青霖带界内修士，P21写远古仙术，这一实际窗口没有诏物。具体P21 source_line94623、critical `FE02D525FC270A918AF4BA2B87D052218597C13517ED7C7C0F61BEAB3A7D06B4`。所以不以该错误既准说明当本稿proclamation物态、界外来历或展示机制的正证；不是因为current被接收就强行维护其错误实例解释。已有光名的独立准根不改，上游文件也未由本P写回。intake保实际wrapper两字段与源锚，旧冻结P说明保历史，不悄悄修正原签字。
+
+两份研究仍为原实际读取与锁：Xizi/nieyuan `data/research/m5/local-20261101/1658-1659-xizi-nieyuan-P-sources.md`3310B/`BBE94A148CCA31585742EDD3E3A09CFC648B4BB213CB1E617A3C668BC86C3D02`；edict `data/research/m5/local-20261101/1657-puppet-edict-P-sources.md`3400B/`4184EF3751AB01BCE61BFF5DB21AD2774032FD189D0B18C35D49DBE13F1CE81D`。本轮没新造外访。MOE的孽缘/孽字义保业报与不美满姻缘竞争，不挟无关庶生义；Cambridge原10:42:45的官方搜索词义、10:42:53直接403按原研究和notes07的实际访问时间继承，不新增本轮成功网页。英语ill-fated成分词义不冒整词专业对译。C/A各自的新访问归其实际身份，不归本P。旧原研究日期、失败/成功及范围不篡改。
+
+### 结构QA、准锁与最终八稿边界
+
+本稿11:37:10已对18803B不变字节实际重跑native validation_only：52/52、零错误、零警告，且三局部对应完整EN/注态逐锚核同；目前字节未再变，不重复调用假装新增文学检查。`data/editorial/m5/local-20261101/v11-1652-1659/technical/1659-candidate-qa-report.json`546B/`DAE9A33972A7F370AEC6D096A85AA590FB4982E621B96DAD522C6336BCE1BF09`。没有native null违规、空注或漏必注，结构验证不代A处分。
+
+`data/editorial/m5/local-20261101/v11-1652-1659/technical/1659-final-intake.json`8554B/`B46D2AF9E6AD9E59193C0CFA7E7F73E18D20A31381E691B96C0F1EB54D5DF29D`逐一绑定P10/P37/P51，保两不同完整独立链、读时/研究限度、唯一P37必注、排除的1537误证、原全稿byte不变、wholechapter非accepted。没有实际文本修改便不交空的r2/patchproof充修复；与1658r2真实根修明确区分。
+
+当前本批七正式382（1652r2/1653/1654/1655/1656/1657/1658r2），本1659完整52待root域放说明、本人cmp冻结、root标准原子安装与本人正式末cmp。只有那时才记八稿434正式全覆盖闭合；原notes07旧ready但被拒的过程不冒成早已382。最终所有局部P/C/A、真实窄退与P2、拼写继承后继保留；无新未交薄P/无孤件/无跨章待裁条件被遗漏，ready不等于已装或整卷produced。全书M5尚按root任务继续，P本人不自行开新范围、更不M6/M7、派助手、上传、正式写或提交。
