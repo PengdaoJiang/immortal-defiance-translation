@@ -294,3 +294,86 @@ Final-intake把三个源锚与各完整en/notes状态独立核同，并记录整
 拟正式technical `data/editorial/m5/local-20261101/v11-1652-1659/technical/1655-final-intake.json`，3480B/`0553BE2500766F28A9014A24D8A13FC39D9A93C3CC40F0577E6E4DC6B51E1F23`，记录三个完整文件锁、source锚、原223B/170Bjoint、本次局部消费与wholeJSON unchanged，未把无变化叫作修复。native report `data/editorial/m5/local-20261101/v11-1652-1659/technical/1655-candidate-qa-report.json`，546B/`6BA08A914D4422E7AD989AB1EE9A2D486833A47F011E3890E82B58722D64D575`；结构覆盖/无错仅为nativeQA，不冒文学accepted。
 
 写本说明时，1652r2/1653/1654已正式个人cmp闭合3稿162段；1655完整49刚ready、尚未安装，不提前计新增。其他1656/1657/1658/1659四稿223段的具体局部链仍各自held（名字、空傀/诏曰、Xizi/孽缘、补充光载体），不由本1655处置放行。root将此notes04与technical按原字节放域后，我本人cmp冻结组合；只有root标准安装并给实际回执后，才本人末cmp正式稿，才将本批正式覆盖改成4稿211段。任何备份快照保持它原采样时刻，不把本候选或后安装稿倒计进旧固定备份。无正式项目写入/提交由本P执行，无新范围、无M6/M7。
+
+
+## Delivery05 — SU1656完整50段；三姓名/整独白无注的独立准接
+
+2026-11-01 UTC。原P `/root/resume_1331_1338_drafts` 继续同一生产责任；root唯一正式出口。本次仅接SU1656整稿，严格追加于62718B/`EED7DB3F9F496BC3F7FACE2AE483021FBF917B34D02648B64F7E3581349E6999`的canonical原字节之后，旧说明、旧P签字及历史未决状态不覆写。原8/434实际完成的双核继续有效，不改成全批accepted、不扩新范围、不以当前小节倒签任何旧候选。
+
+### 整稿身份、无注结构与真实生产停点
+
+- 源单元 **SU-001656 / 第1666章 祭奠**，英文题 **In Remembrance**。完整50源段对应50英文段，unitcritical `BB1B477B26C4C844EB2E34495231C9A52ABFBC232A453A4DC95B81032DADA2A2`。该源题没有改成别章标题，显示号/源单元号各自保留。
+- 最终唯一候选 `SU-001656.json`，**18309B/`1B8EFD60525A8C94FA9417647226AEDFFB5C158D29E6C920B55E46A86A2D0907`**。与原held整JSON全字节相同，没有r2或实际正文修改。candidate根仍 `[historical staging path omitted]`；正式项目相对落位 `translation/en/units/SU-001656.json` 由root写入。
+- 所有50个segment都无reader-notes键，明确含本次P38的无注。不是将无注存成空字符串、数组或null；不把C/A的审阅描述四键塞进native schema。unit-level首notes仍指 `data/editorial/m5/local-20261101/v11-1652-1659/production-notes.md`。title、sourcecritical、50段en、ID、全部其他字段和首notes都未改。
+- 原全文英文完成10:20:26；真正完整逐段源英核是10:20:40，使用zh_critical。之前错误字典键显示None那一次没有成功展示中文，不计作双核。独立连续英文通读10:21:07、完整native10:21:17均实际有效，本次继承，不重复50段阅读。原未ready自核本职收口P6行礼位置、P12否定/让步、P43guilt而非无条件事实定罪、P44未被察觉的流星受事；其旧候选过程仍保，不能以本次A补签当时过程。
+- 当前A仅审了P38完整470B与无注以及必要直接上下文；其他49句的原生产/双核责任仍由我承担，不借这条局部A变成全章独立审过。
+- 11:16:12完整native验证对相同整JSON返回50/50全覆盖、50非空、title已译、0errors/0warnings。candidate-only目录、status、validation_only及entry/production_authorized=false保持；此检验不直接安装、不代文学意义裁断。
+
+### 实际完整消费与精确接回
+
+11:15:43实际完整读原P和新A；同次C展示有截断，故没有把那次当完整C阅读。11:15:51已另取未截断完整C并实际读完，也重读正式研究附件全文；这闭合真正完整有效链的消费，不以摘要补足未见文字。研究里的初次实际外源访问10:13:49–10:14:19/10:18:41仍是原责任，不冒本轮又浏览六个外站。C/A各自额外核读网页、当前映射和源的工作仍属他们，不转署成我本轮阅读。
+
+11:16:12再次实算完整P/C/A/研究原件锁，对候选P38逐锚核原P完整独白，无注字段实际缺省；并按C/A明定四键与JSON序列化口径复算独立审阅joint。原件全部保原字节。
+
+| 输入 | 正式项目相对地址 | 字节/SHA256 |
+| --- | --- | --- |
+| P | data/editorial/m5/local-20261101/v11-1652-1659/local-issues/producer/1656-three-names-P.md | 10478 / 8EDE58D1F176E880FA75AB8BBA24F3AEA57CDFECB56AFC186DD1B21F805C4C00 |
+| C | data/editorial/m5/local-20261101/v11-1652-1659/local-issues/counter-review/1656-three-names-C.md | 15579 / C32DE356FD02F2073B2AF18FAB03FF93C6FC4EED819BCAD2E8F9028C30191E64 |
+| A | data/editorial/m5/local-20261101/v11-1652-1659/local-issues/adjudication/1656-three-names-A.md | 15639 / 5238C4ACC08A50ECE0440AFAF55EACB2340894F190A9DF133308CCD244FB32E1 |
+| 研究 | data/research/m5/local-20261101/1656-three-names-P-sources.md | 4078 / A638AA187A2E54073619D2671C8E63B45542F78856539447494649FFB1EA680A |
+
+实际不同角色是P `/root/resume_1331_1338_drafts`、C `/root/review_1656_three_names`、A `/root/adjudicate_1656_three_names`。root已转A本人正式cmp冻结，非我替A冻结或以C代终裁。
+
+原source **SU-001656-P0038 / line101638 / critical05AD3F41EABC2D0CC0F2C8EEDDCD28B3A87ED8BF2ECBF9BFB997077CEBA79D7C / patch_ids[]** 绑定完整英文 **470B/3393D98B4328BC7696DA3F2D94C87BA5860EDF4E53F39D99D093B09A20EB0A8C**。完整正式carrier仍在P的Complete submitted object小节；不从同文件其他段取串，不只锁三个名字忽略全独白。无注是本次文学决定的一部分。
+
+四键 `notes_state=absent`、`paragraph_id=SU-001656-P0038`、原source_critical_sha256、text_en原470B字符串，依C/A的ensure_ascii=False、sort_keys=True、无空格separators和无末尾LF序列化，确为 **632B/3988F5DC65228410E6DCDFF031AE27E95F196B7420EB8C1B10EE0BE431B985D2**。该描述hash只为审阅对象复核，不修改native文件/字段，也不是新增文学关卡。
+
+当前该unit与全部50paragraph的patch_ids[]均直接检查，非heading_kind正常就推定无patch。原锁sourcehistory paragraph file80836528B/BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD、unit file1370066B/8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141见本说明前缀，继续有效，不静校姓名汉字或引语，不另用现成英译小说。
+
+### 三个姓名的实际接受，不是拼音自动豁免
+
+本段三组二字呼告之后接你们、战死、共同疑问和共同誓言；这个人的谓述链是姓名/词界的正面依据。MOE词条只检验音读、姓氏可能及真实字义，不独自证明三人族谱。吕|才、李|东、常|易的姓先名后本地分析被独立接受；才、东、易也可作姓，恰好说明不能从字典单项机械决定词界。这里不补同军编制、同场战死、亲属、排行、性别或授名礼。
+
+**Lü Cai**保lǚ去声调后仍有的ü。u/ü区分不是声调符，不能为了ASCII方便改Lu；稿件UTF-8没有Lyu技术替写必要，也无角色自己选择罗马字的证据。Talented Lü会将才的字义变成明确称赞/绰号。与历史吕才同字，只能保留可能联想的有限性，不能认成历史同人、音乐家、宗教人物或作者有意典故。未做全史身份研究不是“证明绝无典故”，也不自动造一个新传记追猎hold。
+
+**Li Dong**保普通并列姓名的声音/分词层次。East Li/Eastern Li真能保东的即时方位义，却在原文未释名时突出方向标签或来历；保Dong确实丢这层可见义，不说是零损失。李的植物义也不能转成角色绰号或补出象征。
+
+**Chang Yi**牺牲常/易可能的恒常—变化张力。Constant Change是真有文学意味的竞争，不是可随意嘲作荒唐；但当地既无释名又无经典标记，把第三人变成英文抽象命题会改变三位被追忆者的称名层级。易有《易》简称的字典背景不等这人被源认证经典身份，也不能由名字推哲学人格。
+
+我沿实际P/C/A接受这些取舍，不再重开同一根。无注同样是比较后的具体选择：独白的重心是念旧人、幸存者悔恨和背誓，字义/历史注会使未证可能联想变成对读者的解释命令并打断语流。未加注不表示省了必要研究或把拼音当自动免责；也不授权未来有明确释名场景时仍机械省略。
+
+### 本次收窄原P的alone理由，正文保持原锁
+
+我明确采纳C及A对原P理由的纠正：P37/source_line101637只写空旷星空中的战老鬼与漂过的魂，没有排除这片空间/世界的一切其他生者。原P用alone最多是“镜头此时只写他”的场景概述；不能把它当“宇宙只有他”或“周围绝无任何他人”的事实证明。此收窄只在新增生产说明承担，不回写已冻10478B原P，不改它的旧签字或假称原解释全无问题。
+
+11:16:12实际局部重读P37–43完整源英并连续听取这段独白的衔接：当前P37英文写empty stretch、人物所见，没有added alone；P38也没有这个词。故这是理由限缩，不是假造一个必须改EN的r2。P37的empty stretch保源空旷而不等宇宙人口统计；P38的Only I紧承三位旧人的死亡，范围是旧同伴幸存对照。
+
+现前漂魂只触发追忆，**are you here as well…?继续为问**。未给三位可识别魂影、应答、走向或已经融阵的确认，也不把长期战死改成已复活。名字只属于这三个呼告主体，不与另一吕/Li/Chang自动合一。任何下游如果要把人物真实在场写成肯定，都超出本准joint。
+
+### 完整话语的责任、时序与后见限度
+
+- `You died in battle so long ago`保旧日战死及长时间距离，不给新确年或改成自然死亡。`Only I am still in this world`是此群人相对幸存，不加of all living beings之类全域排他。
+- `we too wondered why`保昔日一起未明战争缘由；相对猜测，推想动作的显式程度略弱是实际成本，不改成当时已知秘密。`What a cruel turn of fate`将没想到的惊悔融入感叹，不再逐字重说未预料；其后Now/责任反转仍在。无命运神格或外力被动免责。
+- `a driving force behind`承认他现在主动推动战争，既不是无辜旁观者也不是唯一发动者。rage and resentment保当年愤怒/怨恨双层，不能因P42后来受体内力量牵制，就替他抹去本段自述责任。
+- `We swore together that we would`是共同过去誓言，统领改变这一切、毁阵、让界内走出天地三个欲为目标。不能把这三项写成现在都已完成。`break free of this world`由毁封界阵的限制语境承接集体/地域转喻，仍在人物旧愿里，不认证今天已达仙罡、已离洞府或正确实现自由。
+- P38的开放引语是真实跨段语流：省略号与呼名后独白继续到P39秘密，再闭引号。当前无P38末闭引号不是漏符，不能机械修复。P39秘密具体内容、P42力量身份未在这里说明，未借后续中文知识提前命名或宣判其全部动机。
+- P40他仍是洞府内出生的人、P41受到英魂呼唤刺痛、P42似有力量、P43克制牵制仍拜下，各原段责任和模态保原；本局部A不签这六段新全文，也不替全书战老鬼人物弧作清白/有罪总判。
+- P50马师伯是另一个姓与关系辈分称呼，不在这个470B对象。其普通源明关系生产不被这次新姓名审裁误并成新增全姓名/传记，也不由本A代签它的整个英文段。
+
+### 已实际读过的根与全章有效工作
+
+下列是本P已经有效消费、在原批/原P列明的直接适用根，本次不把C/A新读当自己又读全包，不重开已有判断，不用excluded english_precedents撑当前英语。
+
+1. CULTURE造化弄人原`data/nomenclature/batches/attempts/M3-cultural-20261011-complete/P-BZ-use-decisions.md`完整L321，143649B/9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D，实际1656路线fate's cruel turn已经本P09:48:52/10:23:47读；全原C/A有效。其普通声源、不物化、英魂非一概香魂等边界不变，What a cruel turn of fate是这条路线的实际句法表达，不今天新创一位Fate实体。旧wholeA13044B/0C955D9F32300971225CB56BFA9E8208F5C65E215AD555D58B334A9341FDA2C3保全部责任。
+2. FORMATIONS27/NOM897/TERM0487的Great Realm-Sealing Formation依当前完整owner/selection与有效原P29/C29/wholeA。当前P4B966005B42AFFB5C3AA978A81526D11F53FECA07288B95F30979192F8F0602B、C C7F72F51E03A47C775DB053CB7908921D29B1E80BA7F8B69839E1917C92AB019、A2AA405828C394150451AD3754369D95A66C30424BA7D554526FAF7D812BFD409的适用边继承。1508战争义不是此处阵名的改写令。P38追述毁旧阵之誓，不与当前英魂加入的无名wheel formation强并。
+3. PLACES中Kunxu Star Domain、Blue Mountain及Ancient Immortal Domain等按已实际当前/原P/C/A的各自owner和长短称条件；P16源明四大仙界不因一个AncientImmortalDomain专名许可抹掉四的枚举，或逆推四地全成为同一实物。Inner/Outer Realm保持地区与战争双方的源文转喻，不增加新地理或全宇宙量化。
+4. 原全50段双核包括死者是否返生与不可返生的区分、P16四域字面、P17叙述者当前第一次纪念声源、P30转乱在有效无名轮阵描述边、P43愧疚感及P44真正未察觉的受事。现三姓名A没有冲掉这些原本职选择，也不把所有英魂做香火供养同义词。
+5. 神通/神识、元神/灵魂、普通虚空与Emptiness族、可选称号和古神类/材料的现准边仍按实际owner继承，不机械根间拼写和谐。本轮没有新全书清洗、全史负证、既准处重新立案或额外未解接口。
+
+### 交付准锁及真实顺序
+
+拟正式technical `data/editorial/m5/local-20261101/v11-1652-1659/technical/1656-final-intake.json`：4371B/`0891CFA54B06E57DEA4A00F8DBDD94C0A4AE3342D769662471828E01ED053AF7`。它记录四输入锁、470B正文/无注、632Breview joint、实际源锚、旧解释alone限缩、最终整JSON无变化和两次有效文学检查责任；不伪造正文返修proof。
+
+拟正式 `data/editorial/m5/local-20261101/v11-1652-1659/technical/1656-candidate-qa-report.json`：546B/`CAF1CBA305D766B87B88C2AB6AA215C8D3158C5AD1B63CC98DB81252917A0BFC`。本轮实际native已执行，同字节report反映相同结构；全JSON与joint锁另行核，不以report alone代语义接受。
+
+目前本批1652r2/1653/1654/1655四稿211段已正式个人cmp闭；当前1656完整50只ready、尚未安装，不提前计交付。其余1657/58/59三稿173段仍分别依真正新文化/称形链held，未受此A连带放行。root须先原字节放本notes05和technical，我本人cmp冻结组合后root标准安装、再本人末cmp；只有真实落位后才记录5稿261段正式。旧固定备份/报告不倒填这50段。M5draft非wholechapteraccepted，无新范围/M6/M7/helpers/正式写入由本P执行。
