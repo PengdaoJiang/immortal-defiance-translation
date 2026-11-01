@@ -263,3 +263,15 @@ Besides validpriorwholeedges,1695requiredseveralnew exact boundedreads13:43–13
 ## Handoff and current scope
 
 Allactual1695dependenciesare nowresolvedfor thisfinalr2wholecandidate; it isready,notformallyinstalledorwhole-chapteraccepted. Rootplacesnotes04andthethree technicalfiles at exactdeclaredpaths,afterwhichI personallycmp/freeze. The subsequentstandardinstallation is firstcoverage59,not aformalreplacementjob. Original19002B andalloldnotesremainpreserved. SU1696–1699 remain theonlyunfinishednewEnglishportionofmyassignedrange; no newrange,helpers,formalwrite,Git,sourcechangeorM6/M7 follows.
+
+
+## Current-root correction after Delivery04 — same producer, no added coverage
+
+Actual producer /root/resume_1331_1338_drafts. At14:59–15:01UTC I found and verified my prior whole-world root misuse at the bounded current-batch anchors. Detailed actual reading, semantic scope, exact full fields, unaffected frozen joints and native QA are in data/editorial/m5/local-20261101/v11-1692-1699/local-issues/producer-successor/1692-1699-abode-world-root-successor.md (8594 B / DD829223F0AEA91F5F023127282257825B178402C98ACA13EB170CAAEC618F1A). This corrects earlier process assertions that cave-abode realm/world or Cave-Realm was an inherited current form; it does not rewrite those historical signed bytes. The positive PLACES149/NOM1248 AY316 full original operation selects the Abode World, and current C/A explicitly inherit it. This is not a new name or a new literary adjudication.
+
+- SU-001692 successor SU-001692-r3.json: 17801 B / C65E9C96D8124BE0CE1510E19A119CA3307893776021D0F04712F30F908A236C; replacement-only of installed unit, zero coverage. Source/EN fields and raw reversibility are in technical/1692-1699-abode-world-exact-spans.json.
+- SU-001693 successor SU-001693-r2.json: 18209 B / 5550CD5CE282666E5D31E6C30814C3EBE79095E4FF592A21E55C0B818FAF26F9; replacement-only of installed unit, zero coverage. Source/EN fields and raw reversibility are in technical/1692-1699-abode-world-exact-spans.json.
+- SU-001695 successor SU-001695-r3.json: 18993 B / 003FA10071068D71BDD5634CEEEB8750047B52D1E2182A343DB794B8F3808028; replacement-only of installed unit, zero coverage. Source/EN fields and raw reversibility are in technical/1692-1699-abode-world-exact-spans.json.
+- SU-001697 successor SU-001697-r2.json: 21153 B / A6B24085AEE16EC81CB7AB68CACEC3EA8A4574F5D1CD7A984899E9B11D76E02C; uninstalled held candidate, not delivered. Source/EN fields and raw reversibility are in technical/1692-1699-abode-world-exact-spans.json.
+
+All original JSONs, first notes, unit/segment identifiers, all other fields and frozen local carrier bytes are preserved. The three formal replacements have not yet been installed at this writing; root alone may do so after domain confirmation. The prior full self-checks stay valid and are not claimed newly performed. 1698 is still being finished; its unique-owner article change will be explicitly reported with that first complete candidate. No global search, source patch or earlier-batch expansion occurred.
