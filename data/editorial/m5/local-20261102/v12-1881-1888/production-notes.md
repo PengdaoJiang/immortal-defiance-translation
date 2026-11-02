@@ -410,3 +410,70 @@ production_formal_target: data/editorial/m5/local-20261102/v12-1881-1888/product
 原整稿、P/C、P2/C2和三joint A全保，首次准确whole和目标确认后由root技术接收；无作者post-cmp/同态QA、无正式/Git/桌面/助手/M6M7写入。另四旧V11普通元神后继实际安装与卷stale状态已由root报告，不在本说明伪签新卷组合；未来真实manifest到后另依原卷职责处理。
 
 confirmed_at_utc: 2026-11-02T20:30:08Z
+
+## Delivery08：SU1888 完整53首次最终稿；本批末稿交付
+
+原P task_id: /root/resume_1331_1338_drafts
+whole_composed_at_utc: 2026-11-02T20:31:50Z
+
+严格追加于Delivery07原60887B（DDD5DF7B1CE8CA42C1DED16232CCBBF562788696ED24AAA064D9F608B6C8F603）；06→07→08顺序完整保留，未把1887仍在root接收队列的事实写成已安装。父端20:31前已报1886实际exit0，当前本P生成08时仅能确定1881–1886六稿305段正式；其余首确认不计正式，实际接收以root后续回执为准。
+
+SU-001888，display1897/occ1《绿魔炉！》，英文题 Green Demon Furnace!，unit critical D8323DC6FCBDC36D396FCC1B8946A414680A144C0704A82E4A894F91F96A98C8。全53中文19:29:46、逐段源英19:33:41、独立连续英文19:34:11已经真实完成；本轮只P17新词组及前后呼名/投料关系复读，不重53/386全文。P7实际GLOBAL0132不由的→不由得；其余源面/原始段字节不作静校，不以unit空数组替段级读责。
+
+### 最终候选及有效后继组成
+
+SU-001888-r3.json：**18261B / EE82127423A1B218505ED72222190E14A275FD2D22B7A742D07ED3F881CF8451**。
+
+以已保存SU-001888-r2.json（18262B / 823B2D85F0D51D86EA86DF0C386820844DC05704F27CD396158CC9C22E6B47CD）为底稿，仅P17完整31B旧EN改为30B新EN，即“Dao-Heart Melting Liquid!”→“Dao-Heart Fusion Liquid!”。确定无注native缺notes键，未添空串/null；其余四准完整联合原字节、所有注态及其余字段不改。无从摘要换Immortal为Celestial，亦不换Hidden Water的语序或Fluid头词。
+
+本章五个普通原神根字段P4/P40/P44/P45/P46此前已在r2恢复，现全部保。P40首处their original spirits；后处The spirits breathed great quantities of their qi…准确回指同一元神所出之气，不误成元神又吐出自己的元神或无所有者气。该变动与其它四普通字段均非五新物称joint，沿本批03a及1883-1888-original-spirit-root-successor.md的实际current CULTURE25/完整P-C-A读责；不把本次五材A借作原神准根依据。原P旁注“current primal spirit”的错误仍原件留史，由独立后继明示撤回，未覆盖原P签字行。
+
+### 实际完整消费的P/C/P2/C2/A
+
+共同前缀data/editorial/m5/local-20261102/v12-1881-1888/local-issues/：
+- producer/1888-five-water-materials-P.md，11076B / BC07FE2AA5CDA66EB1470F548EAE73767BBE23A6D743663816EC30079B27707F，原本人五完整载体。
+- counter-review/1888-five-water-materials-C.md，15740B / 503F51C423B9AC0734FFA9E7596DF4710B8974DF6B6BCFEB7359D9722C636547，本人19:56:59实际完整读，唯一P17返项已给后继。
+- producer-successor/1888-P17-P2.md，5401B / E1B0A48E904955D4C11053D72B00C4DF4C863201CAAB455164342E97CF5ED021，原本人19:58:13新联合。
+- counter-review/1888-P17-C2.md，7665B / 7ACE06860B98F4E7970EA83E783008F991AD94239A06A1FEBC164CD0DB08F777。
+- adjudication/1888-five-materials-A.md，17974B / 913F4FF111A97BCE88EA15391C6BD1A93723BF87A82886526124DEEAF380E51F。
+
+后两完整件本轮20:31:36实际读完，五处分逐项及全部条件均消费，不因已final释放槽前A消息到达便冒当时已读；本轮明确resume后才真正接读。C2不是自动批准原C建议Fusion Fluid，A也不签全53、Green Demon Furnace根或元神普通修复。
+
+必要研究原件data/research/m5/local-20261102/1888-five-water-materials-P-sources.md，2449B / AF35B63E43A46F7C17EAA3821ABF2A268EE1252E22F72A2B603809DB01C0E46A，为本人原轮MOE幽/融/水仙实际词条阅读及失败边界。此次不重外访、不冒本人另读A本轮的母字两外源。词义给竞争方案正证，不给五虚构整名专业现成英译凭证；C失败的水仙古籍页不冒已得证据。
+
+### 五整段/呼名无注载体的独立处分消费
+
+**P12 原301EN／无注，Immortal Sea Soul-Mother。** 源“母”可带生成根体与人格称谓张力，Soul-Mother的奇异感能与看不清内物同在，连字符不自动消除女性/母神联想。Soul Matrix of the Immortal Sea更明确基质但先替故事分类；Soul Essence丢母，Mother-Soul易转关系，整保音藏透明词面。接受当前形式不登记母神、特定海域或实际产地，不认证魂数量/性别。
+
+完整段his回投料老人，声音回旋、dim光团、极纯water-Origin power、内物看不清、气息笼罩时绿色空间波纹都保。dim不添黑青，复数ripples spread through保扩散连续而不强逐字层层；“不知内物”不等“不知称名”。無注选择是不替未明物解释身份，不是丢工作。原锁301B/FCA66B192ED33437AF0D8381A608699D01BD3D8F9C81714ED2F61A04298BBC97；实际用Immortal不是A之外的Celestial。
+
+**P15 原179EN／无注，Hidden Water of Mortal Dreams。** P16形成说明使Mortal Dreams指凡人之梦而非低俗/普通程度；Hidden取幽的隐微，真实弱化深远和昏暗。Dark是强对案，不能由瓶黑逻辑证明水不黑；但唯一明说容器颜色而无水色，Dark会强化未明液色。Deep倾向深度，Secluded倾向地点，Netherwater加入死界，皆有可读处而不是全局禁词。当前Hidden在本场信息边界更合适，不借词典独占幽义。
+
+完整段同一老者左手一挥、第二件物奔王林、黑瓷瓶内唯一一滴液体皆保；末liquid不复water仍与题名/P16水材关系相接。没有把一滴数外推其它四物，不提前搬入梦的凝聚机制。原锁179B/7914DA6E6F7BE2EB1112544CF463299FEF196973594EAE62947BBC47C0E1A8E6。
+
+**P17 新30EN／无注，Dao-Heart Fusion Liquid。** 本人接受旧Melting对液体用途/施受过定的实际异议并在P2撤回“只是名字可免责”的理由。Melting置Liquid前，再连Dao-Heart，容易明定熔解道心的液剂；P20诸材共同融血不能倒证这个单物的功能或制造过程。旧31B联合204CF6A35F7A896F9B910A932631D93775F069084DF4CE681640B023BA13E674不追认。
+
+Fusion名词关联仍保融意，但不再把Liquid直接设为熔解施动者；用途、生成、所融对象都未填实，不宣称零语义或绝对无机制联想。原C的Fusion Fluid仅强备选，P2自己选较窄液态Liquid；相比Fluid略弱流动声韵，但三组重音保连喊，未变工序标签。Dao-Heart Melt偏完成产物/原料，Melding仍偏液剂作用，省融失词面，Rong混音不是无真实语义可承担才唯一退路。新30B/1BFA104234130C7D10B8AD4807DFA00FAE4F47AFCCA9AD4852E928DEB9D4DD98是唯一采用版本，不并Fluid。
+
+Dao-Heart组件沿本人已读current CULTURE19、完整旧BZ使用边界及C/A；道心不是可摘肉心或恒定德性。整体新名不由组件自动得准，不推出多道心合一、器官取出、抹意志或核物理。无注避免用解释或否认再填本来未定的方向；不是先过定再靠注免责。P16梦水说明不挪给P17，P20诸材动作只作外层，局部呼名序列已读通。
+
+**P18 原27EN／无注，Water-Immortal Blood。** 植物水仙有实读MOE正面词义，Narcissus Blood在幻想可是真实花材名/汁的血喻或特殊物质；不能以植物没有血或同列水本源材料排掉它。所选Water-Immortal保水/仙可懂幻想形，却增加仙属供体联想，也损植物义分支，并非纯保留全部歧义。当前没有花叶根/汁来源也没有特定仙人取血事件，两路均有具体化代价。无冠词复名可在来源未明的珍材连续点名中承担此取舍，不登记人/种族/一次杀害。Shuixian保存分叉而藏透明词面；Water Spirit/Essence又丢仙或血。今后真实出处有证需再处理，不能引用本A证明永不可能植物。原锁27B/5F85FA9B54B99894335803D5959048AF5FF195D2C326ACF6836B9162651BD9BA；无注不为任何出处盖章。
+
+**P19 原36EN／无注，Heaven-and-Earth Water Source。** 这是材料点名而非本源分类。天地成对、Source保源头关系，稍重的构式靠末Source收束喊名；不改Water Origin、不给当前材料注册一个个人技术Origin。Sourcewater会滑向出某源的水，Wellspring实化泉眼；它们顺口不抵新增图像。当前可有宇宙生成夸大感而不认宇宙所有水由此诞生，不添地点、容器、剂量。完整36B/A1CA19789C7335FFE318E3F0D92D9107CD314297D67143043A65AC5291114AED，无注，与其余物一起入体不是已知泉眼地理。
+
+五个准确native notes均缺省，不是null或删待补注。前二长段/后三短喊的节奏与源一致，不为整齐改五同形态或都一滴；P12/15全段及P17新完整一声是判断单位，而非拆词复用许可。
+
+### 其余48段与原有效完整根的原P责任
+
+Green Demon Furnace旧ART109及原W258/262/264/284实际完整许可按此前读责继承，不能由已准炉名给五新材背书，也不把两使者现炼炉形误作早先材料储器。current CULTURE19只准Dao-Heart组件且原BZ347专分器物名与道心被融动作；这条正面边保，未重裁整包。初P的有限未命中不升级全史不存在；C所记current-assets入口缺读没有被本P虚报补齐，必要新材料依准确native现场及真实P/C/A成立。
+
+原整53双核的其它层次保持：P4条件下刀意/甲，不因后证先认证当前完成；P26/27两个八年、两次口血照源而不合算改叙；P29第四具水本源真身到P31缺意志、沉睡/未全用的边界不被材料功效抢前。P34 better part与储存补足的自核先前已完成，不定新分数；四五成余量不拉齐。P40真实元神吐其气再燃火的准根恢复见独立旧边，不以气是元神本体、另一个魂或无主火替代。P51百年无人到过与末三道新长虹不强说三人已经站场。已完成量、时序、声源的文学责任仍在本P，不移给五材A或root机械接收。
+
+final_candidate: [historical staging path omitted]
+formal_target: translation/en/units/SU-001888.json
+production_candidate: [historical staging path omitted]
+production_formal_target: data/editorial/m5/local-20261102/v12-1881-1888/production-notes.md
+
+至此本批8/386均有准确完整首次final责任与真实局部链；不把其中尚待root实际安装的稿计为正式、不提前宣V12 produced。旧1883disperse、1886After、1887inner-spirit、1888Melting及原神误形/旁注历史全保，所有既成双核不再重复。没有未交新P或本批未决文学返项；root顺序接收后才算全8实际闭合。只候选写入，无正式/Git/备份/桌面/助手/M6M7或机械QA/post-cmp。新范围、V11新manifest与其重组均待root唯一准确授权，不自扩。
+
+confirmed_at_utc: 2026-11-02T20:33:46Z
