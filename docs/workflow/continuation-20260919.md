@@ -2,11 +2,11 @@
 
 ## 当前执行入口
 
-更新：2026-11-02 11:46 UTC。本节是唯一有效现状；修改此节，不再向文件追加逐轮流水账。旧入口完整字节保存在本地 Git `99feea92eba84746931e07d01d1b30bdcdac5583` 的同一路径，仅具体取证时读取。
+更新：2026-11-02 11:50 UTC。本节是唯一有效现状；修改此节，不再向文件追加逐轮流水账。旧入口完整字节保存在本地 Git `99feea92eba84746931e07d01d1b30bdcdac5583` 的同一路径，仅具体取证时读取。
 
 ### 当前待办与下一步
 
-- 原主线程 `01a18e02-e00c-767f-a547-37009dc16015`、实际 `/root` 继续已授权修订和 **M5**。正式已接 **1794 个完整 draft / 104376 源段**，accepted 0，已产出包 12/14。数量以 [正式台账](../../data/alignment/status.tsv) 与 `translation/en/units/` 为准；派单、已读、局部通过和候选不计交付。
+- 原主线程 `01a18e02-e00c-767f-a547-37009dc16015`、实际 `/root` 继续已授权修订和 **M5**。正式已接 **1795 个完整 draft / 104434 源段**，accepted 0，已产出包 12/14。数量以 [正式台账](../../data/alignment/status.tsv) 与 `translation/en/units/` 为准；派单、已读、局部通过和候选不计交付。
 - `/root/resume_1331_1338_drafts`：V11真实卷组合已登记 `RCP-20261102-0001`，181/9999 produced；仅技术签名格式两次预检在事务前拒绝，原P确认唯一scalar版后native原子落库，文学责任/原11:40:49首次时刻及旧稿保。现在唯一V12新范围1801–1808/437段（56/58/61/53/51/52/54/52），仅1804P7 GLOBAL0194；8目标派工时全空，候选不计交付。
 - `/root/resume_1307_1314_drafts`：当前唯一V12 1793–1800，共442段。1793全57及八载体有效C/A已消费并正式接稿；康仁/虚云由此P唯一负责。1794全53已消费P5后继C2/A2正式接稿；1795全52独立C运行、1796全58四接口P已接待C，1797实际制作继续。
 - `/root/resume_1315_1322_drafts`：当前唯一V12 1785–1792，共431段。1785–1791共375段正式接稿；全8/431已实际双读，仅1792/56真实held，P50原C2/A2收口、普通P40准根恢复另责。1789–1790血身/两源面及1790–1791风水命格各独立C运行，其他局部待槽；本源分身幻景新实体不借血身或projected double跨签。其余不被局部hold连坐，候选不计交付。
@@ -17,11 +17,7 @@
 ### 有效输入与必要证据
 
 - 中文原生 critical：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`；**2079单元 /120697源段**，23元数据另列。只用 `scripts/novel_pipeline.py` 原生语料及每段实际patch，不静改中文、不用既有英文版。
-- 当前文学证据按相应领域原件读取：
-  - [1716–1723](../../data/editorial/m5/local-20261101/v11-1716-1723/)：P32 `local-issues/{producer,counter-review,adjudication}/1723-transmission-*.md`、`technical/1723-final-intake-r1a.json`；1720已准P2/C2/A2与历次退史保。
-  - [1724–1731](../../data/editorial/m5/local-20261101/v11-1724-1731/)：每章production说明、`production-shared-inputs.md`、`technical/final-formal-cmp-470.json`；1730 P46 P2/C2/A2及P1/P12、1731 P15/P51整联合均在原 `local-surfaces-*` 域，不扩大局部A到全章accepted。
-  - [1732–1739](../../data/editorial/m5/local-20261101/v11-1732-1739/)：每章production说明和 `local-issues/` 的有效P/C/A；1736两整必注不可拆，1737整联合已准且正式接稿。
-  - 1740–1747正式域 `data/editorial/m5/local-20261102/v11-1740-1747/`：全8/449已接；1745有效P2/C2/A2仅准本地Yisi称名联合，不自动扩傀灵种类。
+- 当前文学证据按领域原件读取：V11已实际 produced 的 [准确组合与原作者索引](../../data/editorial/m5/local-20261102/v11-1780-1784/volume-input-manifest.json)、同域 `volume-producer-dossier.md`；V12实际生产/局部有效P/C/A在 `data/editorial/m5/local-20261102/{v12-1785-1792,v12-1793-1800,v12-1801-1808}/`，只看本职真实依赖，不把历史退件当现行hold或全章accepted。
 - 已完成M1–M4及TP有效结论按 [gate](../../data/editorial/gate.json)、[M2快照](../../data/editorial/m2-chinese-nomenclature-snapshot.json)、[责任收据](../../data/governance/task-receipts.tsv) 与各领域原件继承，不恢复旧“PROJECT/M4尚待”的过时待办。
 - 必要历史输入用原reader声明的准确path/hash/bytes和明确Git版本，现有reading表示可用 `editorial_delta.py --read-evidence`；常用原件固定 `340d9c4e502b9ae3a60f0f9593f50b4d82941674` 仍须按具体reader选择，不能泛代所有原件。旧M3附件明确用 `242df26b1efe6139c420bf3d34b7f1e602ccaccb`，M2已签输入 `e237f01bb8ce60911514b29dbae5487f9e495177`，确需其前态才用 `ce592febedd70fd88947b8b4da36a708eea02119`。不建别名表、隐式兜底或重建旧任务树。
 
@@ -35,7 +31,7 @@
 
 ### 备份与定报：当前一个恢复边界
 
-- 已核私有Drive文件夹 `private-drive-e1183a6a53f816037b`。最新安全固定点 **c185a1aeafded6e70fda1f6a2bd207487a7b56e8（1130）**，1792稿/104267段；WIP短链 **standalone27＋2增量（3档）**。回执 `1Ws8Kg7JmXBiLv_ev39ScveaZyP-13IHp` /工作区 `backups/RESTORE-increment-c185a1ae-20261102-1130.md`，Git/WIP/回执真实raw及40新成员/self-index核同。底座WIP逻辑清单 `17M75AjyBgOUIbE3BxfHYmd4D2vxtp6b9`，累计Git清单 `1RKGQ3WchAgXtq9Yff2jGK6Y_3eWwoLc0`，自然恢复回执 `1IuG1QInxuw8QPUwkI4-AqTdsQ6wMUmnE`。原26＋8等旧链保留；1130 WIP上传ConnectError后先准确文件名/私有父目录查询确认无件才重试一次，实际远端raw核验成功，不盲重。采集11:31:16逐文件非原子，final audit/1790说明等后到文件明确排除。
+- 已核私有Drive文件夹 `private-drive-e1183a6a53f816037b`。最新安全固定点 **ff883c9d0124cba6785fe16cd40feb1b51ce88cc（1146）**，1794稿/104376段及12/14 produced；WIP **standalone27＋3增量（4档）**。回执 `1eXFBh3pB0IDY7Dg_c-_H1R_c1J41b7I0` /工作区 `backups/RESTORE-increment-ff883c9d-20261102-1146.md`，Git/WIP/回执真实raw及48新成员/self-index核同；真实V11 receipt/manifest/dossier已受保。底座WIP逻辑清单 `17M75AjyBgOUIbE3BxfHYmd4D2vxtp6b9`，累计Git清单 `1RKGQ3WchAgXtq9Yff2jGK6Y_3eWwoLc0`，自然恢复回执 `1IuG1QInxuw8QPUwkI4-AqTdsQ6wMUmnE`。原26＋8等旧链保留，最多8增量再自然合成。采集11:47:27逐文件非原子，后到1796正式A和1797全稿等不冒纳固定点。
 - 实际使用路径已切为 `scripts/backup/m5_backup.py`，邻接 `archive_transport.py` 和单一 `backup-scope.json`；0529及0548真实Git/WIP增量、remote raw与新成员/self-index已核同；0548继承11929份未变payload身份，未重新hash或重复旧完整恢复。新格式首次用实际远端材料单次恢复13830文件/288540854 B并回读通过；旧 `[historical staging path omitted]` 仍留作已知可用回退，不再日常复制每轮代码。增量只检新增与恢复边界，合成自然节点作一次真正远端恢复；工具变化/实际缺陷才补对应测试，不重复证明未变历史。0716自然节点已用同工具实际合成，经2清单/8part真实远端下载组装、单WIP恢复及baseline＋cumulative新bare恢复通过；不再追加旧底座第9增量，不重复此未变完整恢复。
 - 闭合临时副本只有在领域原件/独立判断已归位、实际读依赖解除且明确Git/LFS/授权Drive可恢复后退出新WIP；未完成/独有/差异/未决材料保留。退出新WIP不删旧本地/Drive备份。本轮不批量删除、不更改共享权限。
 - 原三小时定报与静默检查保留，检查结束不停止原主。最后已发定报：2026-11-02 11:30，实际采集11:30:25.869472Z，固定 `c185a1aeafded6e70fda1f6a2bd207487a7b56e8`，1792/104267，86.38739985252326%；immutable raw SHA `7809605d85581835c87a4b3b1b9c8b1278ea16af44047db3387657cf55144584`，11:35:34发送 `Sentinel_b1c8e46b9a888191a60ca196f2c988e4`，见 [本期报告](../../data/editorial/m5/local-20261102/progress-report-1130.json)。相邻08:30实际窗口2.996521954小时，净27/1502、+1.244438553百分点，501.247788段/小时，相较前速534.960311下降6.301874%。下一14:30以本固定1792/104267和本真实速度为相邻基线，不用检查/临问替代。报告对应备份fixed c185，链27＋2（3档），回执 `1Ws8Kg7JmXBiLv_ev39ScveaZyP-13IHp`，Git/WIP/回执raw及40成员核同，原始定报快照已在WIP。final audit和后到SU1790/production不冒纳固定点。
