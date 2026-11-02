@@ -105,3 +105,56 @@ Unfrozen author self-edits before final full read are not independent A rulings:
 ### Final readiness boundary
 
 All58 paragraphs are complete, original bilingual and independent English reviews remain effective; only necessary changed-joint rereading occurred. There are no remaining1781 local holds. The full unit remains M5 draft, with only title/P41/P54 independently accepted; upstream/root inheritance and remaining sentences remain original producer responsibility. 1782–84 not released by this item. No new mechanical tools, repeatQA or author post-installcmp required. Root may perform its existing technical intake against this first exact final file and formal target.
+
+
+## Delivery 03 — SU-001783 / actual chapter1792, complete53 original final draft
+
+Original P `/root/resume_1331_1338_drafts`, 2026-11-02 UTC10:56. First final exact confirmation: `v11-1780-1784-resumed/SU-001783.json`, **19370 B / B819778C8509360B059DC54D6ACD8287AE5BE76052B7333C5B07186C078CAAF8**, formal English target `translation/en/units/SU-001783.json`. This is the original complete candidate with both accepted local objects already exactly present; no fictionalr2/revision is asserted. Full unit stays M5 draft, not whole accepted. Append-only production target `data/editorial/m5/local-20261102/v11-1780-1784/production-notes.md`, preserving the entire existing17439-byte prefix. Root already reported1780/81 actually installed, no repeated authorcmp/QA.
+
+### Actual production and source responsibility
+
+Full generated Chinese53 read10:25:48. Full source–English paragraph comparison10:32:21; independent continuous English-only read completed before10:35 boundary. These valid complete reads are inherited, not repeated after A. P50 note was then formulated and read with the full paragraph, and the title/P50 actual local P submitted10:38. At10:55:33 I actually read full independent C and A; no textual revision is requested or made after that disposition.
+
+Native actualheading `第1792章 今夕王家送投胎！`, occurrence1; titleline109116/anchor3DAE1956577A10586265EB82D82B8BAE0A3131EBC3E036C1ADC10D7F3E67E7D5. Unitcritical332E1FEA05118DECA092DA87EB9959369905D811FFAE8D3A689FB401DA7B42E6. WholeChineseB180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0. Title and each of53 paragraphpatch lists actually empty, not inferred from unit.patch. SourceP50line109166/A1F6E1D87C0D47853C526D403432BEB78DE1AD6EF7AC2F8B0EC7CCB125ECC324.
+
+### Valid complete local chain actually consumed
+
+Under `data/editorial/m5/local-20261102/v11-1780-1784/local-issues/`:
+- producer/1783-house-seven-cun-P.md5307B/B7B9784F61CD5EEF03EA4E47FE9F114C616FB21D5ABDCBACC4F268A70F1D30AC, originalP complete twoobjects, not automatic namehead permission.
+- counter-review/1783-house-seven-cun-C.md11110B/494662C8D7384835D80DAF8F681FAC74C66080ABFCF46C837FB32386E031B4B5.
+- adjudication/1783-house-seven-cun-A.md13526B/4BC06DC0D11EA33B67C9DC645D0A51F863F15250738255AC2575410F1C0FDE42.
+Research `data/research/m5/local-20261102/1783-house-seven-cun-P-sources.md`1877B/951A4DD550C5C6D744632891C95E89320B766B1E3D0B8E71879F448DB2007894. I actually opened/read the MOE idiom entry at10:29 and exactpageagain10:36, not a claimed English attestation or biological paper. C/A also read it independently; their visits are not counted as my own.
+
+Exact accepted title: **Tonight, the House of Wang Sends You to Rebirth!**,48B,8BFEDC03D8CCDF541BDF13FBE74DACEE4B4A2D425180136E9C15742CC2A72B48, no literarynote. Exact P50:236B English,4F476CA317D581A9AA6C9F60E33F0231B5EA902BB129EC48E5DC9CF4058C783B, with entire226B mandatorynote,B8AA5357C0D0BB09DDDFFD163A414789832FDB9775169A38473ABCBAF012C174. These are fieldfingerprints from effectiveA, notwholefilehashes. No null placeholder or additionaltitle annotation. P50 is the only paragraph with literarynote; other52 are no-note.
+
+### Actual title judgment and bounded inheritance
+
+A accepted the source's家 as a heightened surname-as-house announcement, not an established Wangclan/dynasty or literal group of relatives. House carries a real, stronger impression of distinguished lineage, and later one-man action cannot undo the initial sound. Keeping this title's family-signboard layer wins locally over the strong moredirect Wang Sends You… alternative; Family also keeps家 but suggests a concrete household acting collectively. None is dismissed as impossible. This choice does not license every future王家, does not expand WangLin's givenname in the heading, and does not create anorganizationowner.
+
+Tonight remains the source今夕 despite the five-day request inP16 and今日 inP53; not silently corrected by chronology. Sends/You form a direct title declaration to the recipients without identifying a specific extra person or threatening the realreader. Rebirth keeps the actual service and threatening sound together: P36/P41 explicitlynotkill, NineHeavensmishearskill, P53samephrase. Xuanluo's real role in the procedure remains; titleHouse does not reassign all rebirth magic to WangLin's family. No note excuses these costs; A actually accepted the complete no-note title.
+
+### P50 function/number tradeoff and mandatory disclosure
+
+Miaoyin's actual bite is preserved as a targeted vulnerable point, followed by one fierce suck, extraction ofallbodyessence, instantaneous whitebones and throwingthem aside. It is neither abstract“graspingthekey” nor generalbiting, notblooddrinking or wholesnakeswallowing. Vulnerable does not predeclare the bite alone fatal; the ensuing extraction still matters.
+
+The source七寸 has positive cultural association with a snake's vitalpoint, supported by MOE's打蛇打七寸 idiom. But a real bite in this novel is not the same as an abstractproverb, and that evidence neither identifies anatomy nor proves a directclassicalquotation. The strong alternative seven-cun point withnote retains a traditional position and numericalimage without requiring a modernmeasurement. The hundred-zhang snake is **not** evidence that七寸cannotname a specific place. No addedbelowthehead/startpoint, heart, neck or acupuncturepoint; no seveninches unit substitution.
+
+Accepted loss remains threefold in the prose: sevenandcun disappear, a seeminglylocatable traditionalposition becomes unspecified vulnerability, and the fixedphrase is less directlyrecognizable. The note listingseven cun does not put those elements back into the maintext. A nevertheless preferred functioninthisquickaction over a novel-seeming anatomicalterm needingdefinition; this is not a blanket license to omitnumbers. The whole226B note explicitlystates translatorchoice andnumericloss. Its nearparagraphlength interrupts action, a real cost accepted rather than hidden. It cannot be shortened or removed under this A.
+
+Source仍在一旁 is retained inChinese; tossed aside is the accepted local处置/action reading from what remains after extraction, not a fabricatedpatch to扔. Nofuturebiologicalcertainty or recoverycompletion inferred.
+
+### Necessary actual root readings and author responsibility elsewhere
+
+PERSONS63/NOM1046 fullcurrent and originalcurrent-decisions L44 support Dao Venerable Miaoyin / source Immortal Venerable Miaoyin, shortMiaoyin; sourceP43/44仙尊 versusP46–48道尊 remains. PERSONALrank is not silently harmonized. PERSONS73/NOM1122 current complete selection/morphology and matchingC/A support Demonic Venerable of the Nine Heavens and unambiguous NineHeavens, expressly including1783–84mishearingrebirth. CurrentA acceptedREND007008; speculation,originalbody/clonephase and sky九天exclusions remain. I attempted only the three exact pinned original paths and received missing/unreadableobjects; those old threefiles were **not read** and are not claimed read. Root explicitlyallowed inheritance of the complete positivecurrentcondition rather than full-historyretrieval/newnamecase. No guarantee of a globalNineHeavensroot outside thisowner.
+
+TITLES84/NOM1234 fullcurrent Phantom Spirit Heavenly Venerable /PhantomSpirit, retaining originalbody/clonechronology; TITLES210/NOM2321 fullcurrent plus oldAY110 Five Venerables of the Primordial Stars/localFiveVenerables, explicitlocal1783list notfivecreationgods or strongestofalltime. TECH122/NOM1264 fullcurrent plus originalBZ selectionsL124 Heaven-Rending Art; eye-visiblethingscanbeheaveninlocalart, notproofallhomonymssharelineage. WholeeffectiveoldTITLES/TECHC/A already actually consumed in priorwork and unchangedscope inherited, not a fresh blankcheck.
+
+FORMATIONS40/NOM1305 wholecurrent and original `M3-formations-20261007-complete/producer-handoff.md` L63/83, counter-reviewL36/40, item-review.tsv42/form-review.tsv3/A23 were actually read10:30:40. Five Flowers and Eight Gates is the namedformation, notordinary五花八门idiom, not40gates; internalnumbertensions kept. Valid oldA01CE8576A62D41E95F68BF9F03F5569953EA4D51F8DEA6555709AE644BAC0309 effectivefullread inherited.
+
+PLACES143/NOM1168 fullcurrent and originalAY225: realm of incense worship, clearlocalincense realm; differentowners notoneSimoziproperty, noeverywhereincenseburning/actualancestorsadded. ExactretainedAYpath `data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1154b-0615-7310-a33f-60e1ccc150a7/producer.md`. PLACES129/NOM1006 Primordial Starfield,146Xiangang Continent,149AbodeWorld andvalidoldAY125/currentconditions inherited actualowner; neverAncientStarExpanse/ImmortalAstral/abodeinteriorautomatically. Emptiness-Spirit/Emptiness-Mystery hyphenatedrealms along actualpriorfullroot; ABIL1 supernaturalpower/4spiritualconsciousness notallart/divinewords globallyreplaced. Daogu cultivationinheritance versusdifferentnamedarts notmerged.
+
+### Whole literary self-review decisions, not disguised A coverage
+
+P3Evenifmemoriesdonotawaken preserves condition not a promisedawakening. P6 source门外 disappearance remains outsidegate, P7–8 uncertainty aboutSitunan'sprincelybirth stays. P17 killingspare is WangLin/narrator's localjudgment, not translator's moralcertification. P21 cultivationpeakEmptiness-Spirit distinguished fromlateEmptiness-Mysterycombatstrength. P26 occasionalblackblood notcontinuous; P27 breathinghealing not everybreathquantification. P31 chillinglycold not moralmerciless. P34fearidiom not literalspiritannihilation. P41lastwordsheard leads sealing/storage, not death. P48hundredyearrecovery andstrivingshorten coexist. P50P note carries actualsourceinterpretation; P53 sendsrebirth notkills. Allthese remain originalP responsibility, not ascribed to the two-objectA.
+
+Complete53 draft now ready with no remaininglocalhold. Onlytitle andP50joint have this specific independentA; remainingwork/roots andwholefullreview are originalP responsibility. No new mechanicalQA/scripts/diffs or repeatfullread; root's existing intake will perform technicalreceipt. 1782P15and1784P42 remain separate realholds, not released here. V11tail scope ends1784.
