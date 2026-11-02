@@ -65,3 +65,49 @@ P23 three cun与P26/27 three shichen按原单位，无现代换算；P12两个�
 ### 当前整体停点
 
 1858这一完整54段首次ready；1857完整56已双核，但仅P3/P7已交两joint待不同C/A，未交全章。1859–64尚在本职后续制作，不把本8source extraction称8全稿或已正式。root技术接收后才能计正式draft；本P不运行新机械QA、重复cmp或正式安装脚本，也不把本声明当根收据。
+
+
+## Delivery 02 — SU1857 完整56段首次最终确认
+
+confirmed_at_utc: 2026-11-02T17:14:02Z
+formal_target: translation/en/units/SU-001857.json
+candidate: [historical staging path omitted]
+bytes: 19572
+sha256: EDDA30B735064DA3D341A763D3F47202015B6C9C2C6BB3E5C76D35E6E924AD79
+English title: The Lantern!
+
+本版严格接在Delivery01的9725原字节之后，1858已root实际exit0安装54，不再称它候选待接。本次只确认1857完整56段draft，不是accepted，不签其它六未交单元。原P身份仍/root/resume_1331_1338_drafts，root唯一正式出口。
+
+### 实际制作与本次接回
+
+本章完整56中文已实际阅读，16:54:36逐段源英对照、16:55:26另轮连续英语读有效继承。2026-11-02 17:12本次完整实际读正式C13119B及A15739B，未重做56双核，不把C/A局部接受冒全章accepted。原P11407B的P3/P7全文及整注原样接回；其余54仍由本P原制作承担。当前P2普通pool of lightning为首确认前自核恢复，未触任何冻结联合：已读PLACES原C use-review L51明确1856–57临时雷池与专名雷池的区别，不能从同字套旧proper Thunder Pool。原未冻初拟thunder pool不作为许可；既有源英核的事件和所有冻结joint不变。P52原自核clawed保手抓，不以挥扫替爪抓。
+
+### 本次独立P/C/A准确边
+
+均在data/editorial/m5/local-20261102/v12-1857-1864/local-issues/：
+
+- producer/1857-lantern-surfaces-P.md，11407B / EB1EE5C5784CEFBF654A4735E5C48D5B82B254A5547394D40EE88FB30B746F84。
+- counter-review/1857-lantern-surfaces-C.md，13119B / 9F24707832E69C99A9B0E126B248AB63D5FCAF25181ED4B8BF014D4DA515881E。
+- adjudication/1857-lantern-surfaces-A.md，15739B / 84C777E7CF746BED28D4F9B6FEC16DDCB24FA6BFD3CF1550B3D5AC736B8ADEAE。
+
+P3完整146B EN+243B必注：enveloped取已形成包围状态，较spread around减少铺展/扩散动势并加重整体围护感；不是全很已校全身，更不是密闭壳、每寸皮肤或光由体内出。理由为本段一层光与P4体外护光，不靠注替正文造依据。吐血、苍白、狼狈与受力快速倒卷均保；bedraggled不证明衣物浸水。原P说明“喷水”属说明笔误，A明确源与冻结英文都是吐血；此追加排除水义，不覆原P，也未修改正文。全注公开quan hen、采用关系和非确认校文三层，不可摘。
+
+P7完整282B EN+232B必注：许是staring与倒卷主体，王林是抬手/指去/低吼/不顾反噬主体；普通连续句法不是靠注补主语。顶持读与头顶灯正证有更简洁动作线的真实优势，保盯有视线空间处理成本，但头顶有灯不证明无法观看，不可单为顺畅删掉源明写动作。没有补抬头、转颈、观察焰强或后文恐惧动机。the instant保抢时机，was about to保施术未成，heedless不表示免疫反噬。全注认真公开顶近音竞争而不校中文、不称原字必无误；整联合准，不是所有疑字一律照字规则。
+
+P3en SHA4DBB63104B91DBD60F3E9A2169F3CF3F3B57B3670E2F02673C1F3C010B69F712；note6264D9AB6464DE5DA8DB3E4151EEEF65182A2FC7BBD1423EFF4936B0F962D2CB。
+P7en SHA000D76DD0C73381CB87E03D91DE01338E7E8112D45699DA50844051988CFAC07；noteAFBA4BC2ACB05D06164FC15CA08DB1BBCB96E74CED37BCDCA080FDD6D1549AFA。
+只有这两段有编辑注，其余notes absent。native两段patch实际均[]；未以unit空数组代段核。
+
+### 已读完整根及本章实际用法责任
+
+首版已列的TECH当前/144、/65、/176、/191、/192、/411与ABIL20/22/34/41及完整原BZ/CG/A继续按实际owner继承。本章不是以主头组成新呼令：Seven-Hued Art有原BZ discovered-surfaces.tsv L64和CG surface-review.tsv L64的明确1857双枪条件；两枪不误写七枪，第二火源缠绕不混其它施主/法轮。白凡联呼有BZ use-rules L40、CG完整六术意见及A G9，Call the Wind; Summon the Rain本联语许可实际已读；其后Mountain Collapse/Earth Rending/The Shadowed Moon Finds Clear Skies按源当场次序，不依总表重排，也不合为Realm of Called Wind and Summoned Rain。相关完整A为M3-techniques-20261011-delegated-final/adjudication.md，7C4313198B3431E229A969D097ACF803B271142E86B1464A3F6D2D323D5AE2D6，原完整实读G3/G6/G9和其余裁限有效。
+
+鬼术current TECH411/NOM3122及BZ/CG L413完整条件明确本处鬼为媒介、被迷人类与1857两次Hold节奏。第一次定身脑/念冻结与第二次末后恢复、鬼已显的差别保，不把所有后续源攻击都写成幻觉。实际1844P40–57中文仅支撑鬼帆/鬼媒介线，不拿ART190他owner鬼脸帆给此ghost sail改proper名。Realm-Burning Fire Parasol沿1750P2/C2/A2已经完整有效的同物具现条件，不用本次两源面A替代旧器物准根。
+
+0080 nextlocals/105 Liu Zhiyuan、/107 Xu Decai、/191 Bai Fan完整当前投影、准确C继承和原representation完整A F011570CA49C31B70A3C48F67B9738D6704ACCA7A8C534A963A7D90312BF0211实际读责保。Xu旧P操作九字段已完整内嵌读，不冒未取得旧build；同名不作德才白凡字义新释。Yisi沿1753原P2/C2/A2及1745同称条件，本时点身体残臂和傀体行为依当前源，不倒灌早章未知功能。P49略病句仅使已司成为三方中第一个临近者，未添加另一角色；P52黑气与剧痛仍不退、再扑抓为连续不同动作。
+
+已实际完整的Emptiness-Ordeal family、original spirit/embodied Origin、water Origin与三intangible Origins、生死/因果/真假、普通supernatural power(s)、Hold!及神通反噬条件全部继承。此章P2临时雷池按上段修根，不复活错误proper。P3/7源面A不替本段以外的完整新英文签C/A；相关源英、叙事连贯和量数取舍均为原P责任。
+
+### 当前准确状态
+
+1858/54已正式；1857/56本次首次最终确认，尚须root实际接稿后计正式。1859已全中文读，P7特殊量patch原P/C/A已实读，后续英文与真实P30/P49接口在制作；1860–64未完成，不能声称458全读。没有同态全量QA/同物cmp/正式写入/Git/助手/桌面/M6/M7或现成英译检索。
