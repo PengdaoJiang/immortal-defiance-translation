@@ -2,23 +2,22 @@
 
 ## 当前执行入口
 
-更新：2026-11-02 18:44 UTC。仅本节为有效现状，后续就地更新；完成流水账退回既有领域记录与 Git。原大入口完整字节在 `99feea92eba84746931e07d01d1b30bdcdac5583` 同一路径；本次再收敛前状态在 `2a59ea0f`，不改冻结证据或 AGENTS 链接。
+更新：2026-11-02 18:50 UTC。仅本节为有效现状，后续就地更新；完成流水账退回既有领域记录与 Git。原大入口完整字节在 `99feea92eba84746931e07d01d1b30bdcdac5583` 同一路径；本次再收敛前状态在 `2a59ea0f`，不改冻结证据或 AGENTS 链接。
 
 ### 当前待办与唯一派工
 
 - 原主线程 `01a18e02-e00c-767f-a547-37009dc16015`、实际 `/root` 继续已授权修订和 M5，是唯一派工、正式写入、组合/ID、Git提交与私有Drive上传出口。实际正式 **1869 个完整 draft /108556 源段**，accepted 0，已产出包12/14；非连续单元，计数以[正式台账](../../data/alignment/status.tsv)与`translation/en/units/`为准。候选、派单、阅读、局部准入不算整稿交付。V11组合已登记`RCP-20261102-0001`，不再重复该包生产验收。
-- P `/root/resume_1315_1322_drafts`：旧1849–1856全8/442已实装闭合，P53真返后完整C2/A已实际消费。唯一新范围1873–1880/457段（63/56/46/59/59/52/62/60），display1882–1889 occ1，派工8正式目标全空；实际段patch1874P37 GLOBAL0001、1875P7 M1-FOR-F076B-F091、1876P22 GLOBAL0042、1879P50 GLOBAL0001。候选`v12-1873-1880-resumed`，正式过程同名领域；1873全63已实际接稿，原P已消费两完整有效C/A；1874全56双核成，P35后得同锚Hun–Yi Edict阳性后P2/C2/A已实接，旧P35拒史保；P7因1876真实五末字正证另P2交原C2，旧P7不再闭合，P28/P40未变支持继承，不能沿旧P7整稿；1875三joint C中；1875制作。
-- P `/root/resume_1331_1338_drafts`：旧1857–1864全8/458已实际闭合。唯一新范围1881–1888/386段（51/46/46/49/60/53/28/53），display1890–1897 occ1，8正式目标全空实核；实际段patch1882P10 M1-FOR-F081、P24 GLOBAL0100，1883P8/P44与1884P1 GLOBAL0001，1887P22 M1-R1-L115220，1888P7 GLOBAL0132。候选`v12-1881-1888-resumed`，正式过程同名领域；已真实提取8原生单元并读1881全51/1880必要前接，未冒整稿交付。
-- P `/root/resume_1307_1314_drafts`：1841–1848全8/454已实装闭合，旧拒史在领域原件。唯一新范围1865–1872/456段（55/60/53/52/61/60/58/57），display1874–1881 occ1；派工8目标全空已实核，实际段patch1865P27 GLOBAL0001、1867P33 GLOBAL0101。候选`v12-1865-1872-resumed`，正式过程同名领域；1865整55已实际接稿，P23仅P2新联合与原题/P31/P37经完整链由原P实际消费；1866全60已实际接稿，五源面完整C/A已由原P实际消费；1867整53已实际接稿，原P消费完整有效A，1868全52已实际接稿，原P消费完整有效C/A；1869四载体P已接待C，1870制作，1869制作，未冒交付。
+- P `/root/resume_1315_1322_drafts`：唯一当前1873–1880/457段（63/56/46/59/59/52/62/60），display1882–1889 occ1。段patch1874P37 GLOBAL0001、1875P7 M1-FOR-F076B-F091、1876P22 GLOBAL0042、1879P50 GLOBAL0001。候选`v12-1873-1880-resumed`，正式过程同名领域。1873整63已实装；1874 P35仅新P2/C2/A有效，P7因1876五末字正证新P2/C2/A2已接，旧P7/P35拒史保，其余四joint原边继承，原P待消费组整56；1875三joint A中，1876六joint P已接待C，1877制作。
+- P `/root/resume_1331_1338_drafts`：唯一当前1881–1888/386段（51/46/46/49/60/53/28/53），display1890–1897 occ1。段patch1882P10 M1-FOR-F081/P24 GLOBAL0100，1883P8/P44及1884P1 GLOBAL0001，1887P22 M1-R1-L115220，1888P7 GLOBAL0132。候选`v12-1881-1888-resumed`，正式过程同名领域。1881全51双核成、四joint C中；1882全46双核成、五源面/三术面P已接待C；1883制作。未有本批完整正式稿。
+- P `/root/resume_1307_1314_drafts`：唯一当前1865–1872/456段（55/60/53/52/61/60/58/57），display1874–1881 occ1。段patch1865P27 GLOBAL0001、1867P33 GLOBAL0101。候选`v12-1865-1872-resumed`，正式过程同名领域。1865–1868四稿220段已实际接稿，原P均实际消费完整有效局部链；1869全61双核成、四载体C中，1870制作。未交候选不计正式。
 - 每批新的P/C/A结果由root核其**明确formal_target**、准确首确认字节、版本及依赖后接域；完成后及时由原P实际消费有效裁决并组合整稿。C/A真实三身份，不由root文学自裁；收到结果≠已安装，以原子安装实际exit0/目标字节/台账为证。工具结果不明先核后续，上传不明先查是否已有成功对象，不盲重传。
-- 本期已完成的修复不再挂为待办：元神仅1809P55/P56、1814P1、1816P45四普通EN恢复original spirit，3稿净覆盖0，证据`v12-1825-1832/production-current-roots-01.md`；1839仅P31恢复the Origin of restrictions，原事务完成后replacement-only实装，旧稿/累计说明原留，证据`v12-1833-1840/production-notes.md`及Git。两者发生在14:30定报之后，不回填基线。历史offshoot修复、容量接续与旧批完成过程按现有领域记录/Git读，不放回当前流水账。
 
 ### 有效输入与必要证据
 
 - 中文原生critical：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`；全书2079单元/120697源段，23元数据另列。用现有`novel_pipeline.py`及`data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`、`source-units-8E0A7047DCB2.jsonl`按ID读取`zh_critical`/真实段patch；`source_line`不是JSONL物理行。不静改中文、不用既有英文版。
 - M1–M4与TP有效结论按[gate](../../data/editorial/gate.json)、[M2快照](../../data/editorial/m2-chinese-nomenclature-snapshot.json)、[责任收据](../../data/governance/task-receipts.tsv)及领域原件继承。V11准确组合/原作者索引在`data/editorial/m5/local-20261102/v11-1780-1784/volume-input-manifest.json`与同域dossier；V12过程在对应`data/editorial/m5/local-20261102/v12-*`，只读本职真实依赖，旧拒件不能混成当前准件。
 - reading表示可能只有`original_record_ref`，不是没搜到词头就无准。按其准确path/hash/bytes/pointer及明确Git版本取必要原件；可只读`editorial_delta.py --read-evidence`或指定版本的`git show`，禁止助手Git写入/提交/checkout旧树。常用明确旧版本`340d9c4e502b9ae3a60f0f9593f50b4d82941674`不泛代所有原件；旧M3附件按所指`242df26b1efe6139c420bf3d34b7f1e602ccaccb`，M2按`e237f01bb8ce60911514b29dbae5487f9e495177`，确需旧前态才读`ce592febedd70fd88947b8b4da36a708eea02119`。不建别名表、隐式兜底或旧任务树镜像。
-- 后得同锚已准边须沿准确旧P/C/A继承，不重复裁根：例如1843P44 Broken Heaven Peak由旧AY433/CC49/终A附行确认，旧Sky候选退史、原P2恢复并经当前whole-joint C2/A后已装。组件准入、同表面名称、旧局部A都不能自动授权新owner/新完整句。
+- 后得同锚已准边按准确旧P/C/A继承；实际新整句/解码依赖冲突仍回原责任人后继。组件准入、同名词头或旧局部A不得扩成新owner/新完整句许可，旧拒件不能混为当前准件。
 
 ### 角色、局部hold与暂停边界
 
@@ -29,8 +28,8 @@
 
 ### 当前安全备份与定报基线
 
-- 私有Drive文件夹`private-drive-e1183a6a53f816037b`。最新安全固定点 **6f79e498a89b2fd96e3ec50e9f2f24cc3a1519d1（1830）**：1868稿/108504段、12/14 produced。WIP **standalone29＋8增量（9档）**；回执`1i1Y6rV8S3x99S45tNB7b9kj6Q99ij9cL`及工作区`backups/RESTORE-increment-6f79e498-20261102-1830.md`，Git/WIP/回执真实raw核同、53新成员/self-index通过。采集18:30:20–18:30:58逐文件非全局原子，变后/新后空；当前自然合成checkpoint30，实际远端恢复通过前保留此可用旧链，不加第9增量。
-- 底座累计Git清单`16tBNvNcrD5HxQB09XNwbL7hF5U3vR8cb`，WIP逻辑清单`1-SJCxCgo6kEaETu4o4UfVdOwMb4GdraI`；自然恢复回执`1eAWC0jiTyF8u2iBt3e2a_6kRYlNd1v1F`。实际远端2清单8part组装、单WIP恢复15339文件/326172274 B、新805Git对象/41301连接、旧变字段/11独立原件通过；不冒空库重新恢复。proof r2只修两Drive定位误拼及溯源，不重做恢复，旧证明/旧28+8及全部历史备份保。
+- 私有Drive文件夹`private-drive-e1183a6a53f816037b`。最新安全固定点 **bd37b303a6c032eaf339005f7e43ff3e0d178ca6（1834）**：1868稿/108504段、12/14 produced。WIP **standalone30（单档）**，自然远端恢复已实际通过且root核验后切换；回执`1cI2Pk4GSbxymSQF1G6v861YTdIASYe4t`及`backups/RESTORE-natural-bd37b303-20261102-1834.md`真实raw核同，旧29+8配置/所有旧备份保留。后续1868整稿不冒纳。
+- 底座累计Git清单`19diNCJFDEuUKOfArDWDuuw7Xn6tTjPNG`，WIP逻辑清单`1xDzX9gYx4x7_tkAmlqf9rOB0UsCfHNY0`。实际远端2清单8parts组装、单WIP恢复15647文件/332332887 B、新717Git对象/39292连接、25新稿1422段及9必要独立原件边可读；旧1843稿OID/180inputs/LFS继承实证，不冒空库全恢复。采集18:34:31–18:35:05逐文件非原子，变后/新后空不涵盖后到成果；恢复后自由空间1037299712 B，无物理删除。
 - 唯一现用工具`scripts/backup/m5_backup.py`、邻接`archive_transport.py`与`backup-scope.json`已实际采集/增量/合成/恢复使用；日常只核新内容和必要恢复边界，自然合成节点一次真正远端恢复，未变工具/旧史/LFS/180必要Git输入继承实证。工具真实变更/缺陷才补相应测试；不复制第N次脚本/目录清单/逐档嵌套证明。旧`[historical staging path omitted]`保作可用回退；新路径验证前不弃旧路径，最多8增量后自然合成、不加第9增量。
 - 仅在实际读依赖解除、准确领域原件/独立判断归位且明确Git/LFS/授权Drive可恢复后，闭合临时副本退出**新WIP**。已验证1692–1699/1700–1707/1708–1715三根414文件6462844 B退出，新恢复仍保72历史差异。其它未完/独有/冲突/必要审裁材料留；退出不等删除历史，本轮不批量删除Drive旧档或物理旧恢复路径，不改权限。
 - 最后已发**17:30定报**：actual`2026-11-02T17:30:26.264143Z`，fixed`f562c101ec53749e23c58712eb7afd4f026e4254`，1852/107594，89.1438892433%；raw SHA`0ae7a72b301c4dacd57485b50f9998673e721fe71e144f2ad7248528de2b479b`。17:35:00已发送`Sentinel_bc21f7f8714c8191be8254939d6872d1`，见[正式本期报告](../../data/editorial/m5/local-20261102/progress-report-1730.json)。相邻实际3.0007795669h净29/1599、+1.32480509百分点，532.86153292段/h，较前576.12865646减速7.50997595%。旧3稿4字段修订净覆盖0；后到1848/1852不回填。
