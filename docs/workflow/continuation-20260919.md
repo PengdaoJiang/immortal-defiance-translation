@@ -2,14 +2,14 @@
 
 ## 当前执行入口
 
-更新：2026-11-02 07:15 UTC。本节是唯一有效现状；修改此节，不再向文件追加逐轮流水账。旧入口完整字节保存在本地 Git `99feea92eba84746931e07d01d1b30bdcdac5583` 的同一路径，仅具体取证时读取。
+更新：2026-11-02 07:34 UTC。本节是唯一有效现状；修改此节，不再向文件追加逐轮流水账。旧入口完整字节保存在本地 Git `99feea92eba84746931e07d01d1b30bdcdac5583` 的同一路径，仅具体取证时读取。
 
 ### 当前待办与下一步
 
-- 原主线程 `01a18e02-e00c-767f-a547-37009dc16015`、实际 `/root` 继续已授权修订和 **M5**。正式已接 **1754 个完整 draft / 102142 源段**，accepted 0，已产出包 11/14。数量以 [正式台账](../../data/alignment/status.tsv) 与 `translation/en/units/` 为准；派单、已读、局部通过和候选不计交付。
-- `/root/resume_1331_1338_drafts`：当前SU1748–1755全8/429文学双核已完，1748–1752及1754/1755共374段正式；唯一1753 P41原dead释读已真退，保Yisi称名的P2/C2/A2现准，待原P精准消费后交55，不重全章。闭后下一唯一范围拟1772–1779，尚不提前开。
-- `/root/resume_1307_1314_drafts`：当前唯一SU1756–1763，native56/63/55/54/58/55/60/51共452段，显示1765–1772，实际段patch已抽。1756全56首稿已存并在双核收口；其他单元继续，不把抽源或首稿计交付。前1732–1739全8/432正式闭合。
-- `/root/resume_1315_1322_drafts`：当前唯一SU1764–1771，native55/59/61/56/54/54/51/56共446段，显示1773–1780，只有1771P9 GLOBAL0132；实际开始必要前接及1764源读。前1740–1747全8/449正式闭合。
+- 原主线程 `01a18e02-e00c-767f-a547-37009dc16015`、实际 `/root` 继续已授权修订和 **M5**。正式已接 **1755 个完整 draft / 102197 源段**，accepted 0，已产出包 11/14。数量以 [正式台账](../../data/alignment/status.tsv) 与 `translation/en/units/` 为准；派单、已读、局部通过和候选不计交付。
+- `/root/resume_1331_1338_drafts`：1748–1755全8/429正式闭合；1753 P41已消费有效P2/C2/A2并实际接稿，未变确认继承。当前唯一1772–1779，native51/58/54/56/52/68/57/64共460段，已实际抽源，1772制作中；不自动跨1779。
+- `/root/resume_1307_1314_drafts`：当前唯一1756–1763，共452段。1756五接口P已正式接，独立C正在收口；1757双核已完，局部P制作中。只hold对应依赖，其他单元继续。
+- `/root/resume_1315_1322_drafts`：当前唯一1764–1771，共446段。1764两称面P已接、独立C运行；1765两源面P已接待独立C槽位，Yisi新复合P在制；1766中文已读，不计交付。
 - 新局部问题只hold真实依赖稿，由root派不同C/A；未变已裁成果继承，不重审全章。正在运行批次不因本页整理或技术减负停止。
 - 本轮落实用户2026-11-02减负：精简本入口、技术接收承继未变确认、收敛现用备份工具、核明闭合副本后退出新WIP。技术候选必须接入下一真实备份后才称“实际使用通过”；不新增管理体系或重启效率研究。
 
@@ -19,7 +19,7 @@
 - 当前文学证据按相应领域原件读取：
   - [1716–1723](../../data/editorial/m5/local-20261101/v11-1716-1723/)：P32 `local-issues/{producer,counter-review,adjudication}/1723-transmission-*.md`、`technical/1723-final-intake-r1a.json`；1720已准P2/C2/A2与历次退史保。
   - [1724–1731](../../data/editorial/m5/local-20261101/v11-1724-1731/)：每章production说明、`production-shared-inputs.md`、`technical/final-formal-cmp-470.json`；1730 P46 P2/C2/A2及P1/P12、1731 P15/P51整联合均在原 `local-surfaces-*` 域，不扩大局部A到全章accepted。
-  - [1732–1739](../../data/editorial/m5/local-20261101/v11-1732-1739/)：每章production说明和 `local-issues/` 的有效P/C/A；1736两整必注不可拆，1737仍未准。
+  - [1732–1739](../../data/editorial/m5/local-20261101/v11-1732-1739/)：每章production说明和 `local-issues/` 的有效P/C/A；1736两整必注不可拆，1737整联合已准且正式接稿。
   - 1740–1747正式拟域 `data/editorial/m5/local-20261102/v11-1740-1747/`；未安装前不可据拟路径认交付。
 - 已完成M1–M4及TP有效结论按 [gate](../../data/editorial/gate.json)、[M2快照](../../data/editorial/m2-chinese-nomenclature-snapshot.json)、[责任收据](../../data/governance/task-receipts.tsv) 与各领域原件继承，不恢复旧“PROJECT/M4尚待”的过时待办。
 - 必要历史输入用原reader声明的准确path/hash/bytes和明确Git版本，现有reading表示可用 `editorial_delta.py --read-evidence`；常用原件固定 `340d9c4e502b9ae3a60f0f9593f50b4d82941674` 仍须按具体reader选择，不能泛代所有原件。旧M3附件明确用 `242df26b1efe6139c420bf3d34b7f1e602ccaccb`，M2已签输入 `e237f01bb8ce60911514b29dbae5487f9e495177`，确需其前态才用 `ce592febedd70fd88947b8b4da36a708eea02119`。不建别名表、隐式兜底或重建旧任务树。

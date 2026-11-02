@@ -337,3 +337,73 @@ P19不足百丈/P27百丈之处分别保within a hundred与a hundred zhang，不
 ## 首次最终确认与余项
 
 本完整53原whole/准确正式目标、原P43整英必注及本累计追加说明首次最终确认可供root标准首次安装；没有改变任何文学字符串，不存在本稿r2或formal replacement。当前本批1748–1752及1755的321段已获root真实安装回执；加本53为待首次接稿，不冒已安装。剩1753唯一P41新受祭称谓后继仍待原C2/A2及共享1745主形有效条件，P4原准不失效。原8/429文学双核保，未开新范围，不派助手。
+
+# Delivery 08 — SU-001753 / 小决战；本批最后完整稿
+
+原P `/root/resume_1331_1338_drafts`，2026-11-02 07:19 UTC。实际第1762章“小决战”，occurrence1，55段，英文题 `A Lesser Showdown`；unit critical `3806359CF6E90AB6D56096D09B1BD7D5B527E29C4D0D61253A554DD52D9BA0B7`。本55段实际patch_ids均空，源仍全本criticalB180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0；不是以heading normal或unit空列表推断段无补丁。
+
+本人首次最终确认完整 `SU-001753-r2.json` **19179 B / C35FD47EFCD496AE81484415E5176E4818975BF63AE9490936A4DA3F42574193**，准确正式目标 `translation/en/units/SU-001753.json`。本累计说明目标 `data/editorial/m5/local-20261102/v11-1748-1755/production-notes.md`，只在已正式Delivery07的55478B后追加。r2是未正式初稿的文学后继，root将首次完整接55，不是formal replacement。原初稿19350B/0E23441CF60F51D793BEF14853DD78A35B3CB96DBA8F98A657B2F793B7D446A7及原P/C/A保留，不覆盖旧dead拒史。
+
+## 实际读责与唯一变化
+
+全源实读06:23:18、英文初稿06:27:15、逐段源英核06:27:39、另轮连续英读06:28:04均有效，不重做全55。06:54完整读原C/A，06:57读必要native1745P23–25及1761P1–8，06:58读1753P38–43局部连续性和共享1745P2。07:16完整实际读本案C2/A2和共享1745A2，原有效全稿与旧准根不重开。
+
+最终r2仅把P41.en内 `the dead` 改为 `Yisi`，删除P41原整个notes字段。新253B整英文与确定无读者注精确组合；其他54段、标题、源ID/critical、第一unit notes正式指针及其他字段不改。P4原259B英文及169B整必注原字保留，现在全稿仅P4一条段注。无注省键不存null，不留旧注片段。未新增机械diff/QA/intake脚本，root现有标准入口核首次结构、源绑定、覆盖及实际变化，不把未运行检查说成已过。
+
+## 本案实际有效链
+
+下列均本批正式 `local-issues/` 原件：
+- 原P `producer/1753-search-offerings-P.md`8804B/DECC6B42AD6A944D7AB3CF17EFD7489698C81A26A0D74C19183E5AA0A040A19A，本人真实制作。
+- 原C `counter-review/1753-search-offerings-C.md`10938B/C8B196AC7AB3CB374D440CCBB0919BB6461B537E7C1B11D8DB7F79B3081BAF88，真实 `/root/review_1753_search_offerings`。
+- 原A `adjudication/1753-search-offerings-A.md`9184B/77E2F25EED8EE6EB8496577A0AEFAE53251C17B80782FF62BC4840A07952CAD0，真实 `/root/adjudicate_1753_search_offerings`。
+- 本人P2 `producer-successor/1753-offerings-P41-P2.md`9448B/BC0E6B3BBAAB873E8F667EF1B44ABC1A1842D68348A491E9A587ECF013912B63。
+- 原C2 `counter-review/1753-search-offerings-C2.md`9792B/6B66E54BD7286320B7DDE54B0003E0322F4C5072BB88CC643CD6F892D9135F5F。
+- 原A2 `adjudication/1753-search-offerings-A2.md`9762B/F60465720312E70EBCB093EA947D7DA5808161315DDC87737F8BB7D5506E9FA4。
+
+原A独立准P4、退P41；原C2/A2审准新P41，真实身份不变。不能倒签旧dead或把一段A2说成55全章accepted。
+
+### P4 原准与必注不动
+
+SU-001753-P0004/source_line107345/critical12E15121D735310CEB1A22A90D912420459835508EDD479B0B294F583888F51D/patch[]。完整英文259B/E16D6348265B755B073402358690287D4CD9EDA98309AFE7EEF71262E1C9A7B4＋整必注169B/A66BF95BA0D2D75F2AF9967F58478F1229D4673E1B8E7AF979D47632461F4D55，准确原样。
+
+searching carefully around him保向外搜索关系，未把甚是散开的主体指定为spiritual consciousness。散开的动态被范围化、甚是未单译是真损失，整注公开，不因此自动免责。后面的鼻动只如闻到什么，不把此前全搜索倒写用鼻完成或确定嗅到目标；中年、紫袍、另一界修真星、盘坐、眼闪、立即消失均在。1761P1另处神识散开不是校这里甚是的许可。P4源面异常仍需注，与P41新无注互不替代。
+
+### P41 新准、旧退与本人的真实改判
+
+SU-001753-P0041/source_line107382/critical801B6E936B3484C861FE83D4516F35D3B59EDDCF71E8DC359BE9EDC4C04FA7E1/patch[]。新完整253B/BC4D41D4258FA6BA1986C85AFF8E5D5996CC47F8AE0499D7E8534F02601BC383，无读者注。
+
+旧257B/CF225FA553BA9F0DED4280607794F143FB7ACAC2CA0BF79C1E49D20CECA4ECD5与旧148B/6E3FDEF250B73E59EC2B422685359302E335DD322A89C839C5DCA4C1396DCAD0不是仅文风欠佳：the dead把可回认对象换成死者集合，未指明哪位死者也仍改了对象类别。注诚实说按已死读，不代采纳正据。本人接受原实质退回并撤回原理由，而非将原P倒写成从来支持音写。
+
+直接native1761P4“已司之傀”、P5逐人杀戮祭魂与那对象增联系、P6独立已司指称，给1753受祭对象可回认的正证。P6八成只限当前气息所在地识别，P7墓地用途/来历仍有猜测；不升级全知。后证仅防当前丢指称，英文不加入puppet、construct、制造者、主人、控制、滋养、墓地层数、最强杀招或人物同一性。
+
+as offerings to Yisi把拟杀之人放在供献一侧、已司放在受献一侧，来自本句杀几人祭祀的结构及1761回述，不靠姓名形状猜关系。to比for更明指向，但不保证已成功、对象已吞魂或具体成分怎样送达。kill明写暴力，offerings不变善意赠礼，整句仍王林杀意自述，不是叙述者伦理认可。I wonder/how many/can/here/this time保不知、能力与人数未定、此地此次，不添my/his归属或效忠。
+
+as sacrifices to Yisi确为可行真对手，当前固定offerings因为kill已有杀戮力度、后词保供献口气，不据此准任意替换；to honor加敬意，to feed提前功能，单as sacrifices再删受体。dead/my dead/复仇均不复活。Yisi可能暂诱发人物名联想，这是剩余成本，但不是提前补对象类别的理由。
+
+英文余部抬头凝视、天幕轰鸣如浪翻滚、七彩道人→其后战老鬼→所有已入者原顺序保。behind him是空间关系，不与P38几乎同时入星相冲突；had entered不拉入仍在外面的马姓等人。heaved in rolling waves不另立举动→涌动中文patch或新法术。P40战意→P41问祭→P42开伏连贯，不夹入称名讲解。
+
+整撤旧148B注是因为它说已司按已死，已不符合新正文。新无注不掩藏另一校字，而是保存完整两字标识且没有新中文改读。另注“尚未解释”只是重复当前阅读状态，说明后来是什么会前泄，列already/govern构件义会让未证复合词源获得说明权威。无注仍失字形/潜在联想且不特别提示不是人物名，真成本保；源此刻也未揭类别，没有必须现在补出的确定信息。C2/A2审准的是253B全段加明确无注，不能只摘四字母名称或反过来删P4的注。
+
+## 共享Yisi主根：实际准条件而非循环互证
+
+07:16本人完整实际读 `data/editorial/m5/local-20261102/v11-1740-1747/local-surfaces-04/adjudication/1745-P24-A2.md`12174B/FA9DCEAD442C1AD4B9F372AD2717238FBD23B5E8E66D960D4ADC044201307B8E，真实 `/root/adjudicate_1745_body_invocation`；此前完整读同案原P2，8559B/F81137820863F1F2422FE151B9F057E162C48BEA14B9109C79C1E7DE4D6ED889。消费其已准准确形式和条件，不声称本人另重审1745全部P/C/A。该主形A2只签原body呼令，本1753受祭句和注态由本案独立C2/A2另裁，不互相以未经批准的P自证。
+
+Yisi保已/司两音整体连写，不证Yi姓Si名；首大写不证出生名、性别、人类或物种，不改己/巳字或Ji音。没有组合释义正证时不造Already-Governing/Overseer/Governed-One等确定职能/时态名。该主根不把后文烨寞被杀与傀儡大成解释为已司就是烨寞。P2成件时写共享A2尚待是实际旧状态，现在依赖已解决只记此后继，不倒改锁P时间。
+
+当前四family有限入口未命中仍不证明全史无准；共同形式只这条真实主链，不另造宗教神名/术名或全书自由异写。这里从原生证实该保标识、由共享A2给准确形、再由本A2裁本处完整应用，三层职责分清。
+
+## 本完整章其他准确旧准边及声音
+
+P42 Ancient Parasol of Realm-Burning—Let the Parasol Refine All Living Beings!沿已实际读完整TECH110与旧表层许可。准确旧 `data/nomenclature/batches/attempts/M3-techniques-20261011-delegated-final/original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/discovered-surfaces.tsv` L51明确1753伏击呼令；CG `original-evidence/01a11632-d628-74a0-9637-ec56e528431c/surface-review.tsv` L51及旧A完整G1实读，A7C4313198B3431E229A969D097ACF803B271142E86B1464A3F6D2D323D5AE2D6有效继承。All保角色夸势而不认证全场/全书必被炼死；第一伏是序号，不造第一种伞。此旧准不由P41A2反向扩签。
+
+ORGANIZATIONS109/NOM1250 School of the Seven Ways当前完整P/C/A、oldproducer-inherited L40与use-review L29/L39实际读，旧A FF44D2670607A5582682B89FA6960F55014E079D913DE404E13E158386CEAC16本人有效完整读继承。本宗/洞府门人归属各照源声口，不擅改School为Sect。TITLES65/NOM905 Ruling Venerable当前和旧AY producer L307实读，原侍役历史不降改现号。
+
+PERSONS61/NOM1023 Dao Venerable Lanmeng/短Lanmeng，完整current P/C/A、olddecisions L43和item-review L68已读；不拆Lan Meng或翻Blue Dream。Lanmeng被王林挡外与杀场入者分开，不借情义给全体作道德判分。ABILITIES28/NOM1077 immaterial fire当前整项与oldproducer L283/L421、counter-item-review L35实读，无形非虚假、不写illusory/void fire，情绪来源也不否认实害。
+
+Wang Lin、Seven-Colored Daoist、Old Ghost Zhan、四战将具体owner/适用短称、各Immortal Consort、Five-Element Planet、Abode World、Li Guang's bow等沿本人有效旧完整边；不复活Qing Shui/Suzaku/Cave World/netherbeast错变体，不因同字自动并人。P13猜测仍guessed，P40热血仿若仍seemed，不补生理燃血；当前P41拒史与未变有效名形分开，不连坐全稿。
+
+## 全批实际停点与首次确认
+
+root已报告1748/1749/1750/1751/1752/1754/1755七完整稿374源段标准实装；本最后1753r2完整55现首次ready，待root短捕获完成后原单一标准出口安装。实际加齐才是本批8/429正式覆盖，不冒已经安装、不说全书M5完成或全批accepted。
+
+全部8/429原源英逐段核和独立连续英文读有效，真实P/C/A各局部已闭，当前无未交孤件或新文学待裁。首次准确文学稿/目标确认后由root继承未变技术接收，无新机械脚本/同态QA/重复作者cmp。原身份和全部拒史保留，未开新范围、不派助手、不M6/M7。一次notes写入尝试因Python缩进语法错误在执行前失败，未产生文件；随后明确修正写法形成当前候选，不涉及拒绝或不明正式写入。
