@@ -490,3 +490,15 @@ There is no remaining actual literary hold in this complete57-paragraph draft. A
 - `SU-001691.json` — 18644 B / **3FD12D89B01BB9D32F208DEAD1BD010855665412C37D3E332DC96F9C4907EB06**.
 
 - `data/editorial/m5/local-20261101/v11-1684-1691/technical/1691-candidate-qa-report.json` — 546 B / **5A98436E4C6140F3F6D6C67EF74B179BA1F221900D0BB15849F9F0F287D920CA**.
+
+## 2026-11-02 原作者有界元神根恢复：1690-1691
+
+严格保本累计原113638B全部字节。原作者 /root/resume_1331_1338_drafts 实际消费当前CULTURE25及完整有效P/C/A，确认original spirit；撤回此前本说明中primal spirit作为元神既准形的误称，历史原文保留不重签。仅root列明SU1690 P29; SU1691 P6/13/14/30/31普通EN，旧/新完整字段及精确whole锁、冻joint无交叉说明在local-issues/producer-successor/1690-1691-original-spirit-root-successor.md，7261B/BEED3222E7288161089E324EA9FCA331E8ACF1C28D72A4E014E82F4D67F7EDD2。
+
+SU1690：旧formal 19550B/0E3DAAE5500FA6D4111337A9C82B766D9C7E8F9435887C57D28647C26BDC086D → 新SU-001690-r2.json 19552B/1CAC1022B6C7603F529CBD37214D175EB11F6BF83A2826B433DE75E0525F9CAD，唯一正式目标translation/en/units/SU-001690.json。
+
+SU1691：旧formal 18644B/3FD12D89B01BB9D32F208DEAD1BD010855665412C37D3E332DC96F9C4907EB06 → 新SU-001691-r2.json 18654B/9D404D682FFBBB7C726BFEDDEF778701C63BEA2C4491D5FCDBE2F1212AFE0DF2，唯一正式目标translation/en/units/SU-001691.json。
+
+保第一notes指针和其它字段、原C/A/初稿/完整读责；仅root标准replacement-only，覆盖增量0，不post-cmp、不重全章。当前1881–88的19字段另在其本批说明，不串旧批canonical。
+
+confirmed_at_utc: 2026-11-02T19:55:13Z

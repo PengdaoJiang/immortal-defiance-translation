@@ -586,3 +586,15 @@ The final intake records both the exact newly accepted P22 and the bounded P16/U
 This cumulative production-notes-08-1698.md strictly preserves the prior107009B notes07 canonical prefix. At handoff seven units/411paragraphs are formally installed and personally cmp-closed; this final55draft is ready for domain confirmation and root's first installation, not yet claimed formally present. All original466paragraph dual readings are effective and no other local unit depends on an unresolved object from this batch. After actual installation I will mechanically compare this final file and the eight exact formal locks, without rereading the literary batch. Until then the count is not eight formally complete.
 
 Root remains sole formal writer/installer/Git outlet. I have changed only authorized candidate artifacts; all old locked P/C/A, rejected joints and candidate versions are retained. No new range, other producer's full paragraph, Chinese text, sharing settings, existing English edition, upload, helper or M6/M7 work is involved. This closes only the original local M5 draft scope after true formal intake, not the whole book or volume's independent status.
+
+## 2026-11-02 原作者有界元神根恢复：1692-1694
+
+严格保本累计原131902B全部字节。原作者 /root/resume_1331_1338_drafts 实际消费当前CULTURE25及完整有效P/C/A，确认original spirit；撤回此前本说明中primal spirit作为元神既准形的误称，历史原文保留不重签。仅root列明SU1692 P8/9/10/12/18/28/30; SU1694 P29普通EN，旧/新完整字段及精确whole锁、冻joint无交叉说明在local-issues/producer-successor/1692-1694-original-spirit-root-successor.md，9157B/668A210F32EE51FCEF3B064D1341CB0D428640302E8591496CDB363B3653DF04。
+
+SU1692：旧formal 17801B/C65E9C96D8124BE0CE1510E19A119CA3307893776021D0F04712F30F908A236C → 新SU-001692-r4.json 17849B/42E8DFF348F2BAEB5FF3105B01F51203AE5B4A68E04B1D94F0DAA9E0B763037D，唯一正式目标translation/en/units/SU-001692.json。
+
+SU1694：旧formal 17981B/917B179890AAA1ABC83EF71F9D2103E4BBC0923BF36D0C1364C17C398732B2F3 → 新SU-001694-r2.json 17983B/CAE812A38BA2A14CB1118EE44F849F8270A21227A425A61460F50E62B3B7B688，唯一正式目标translation/en/units/SU-001694.json。
+
+保第一notes指针和其它字段、原C/A/初稿/完整读责；仅root标准replacement-only，覆盖增量0，不post-cmp、不重全章。当前1881–88的19字段另在其本批说明，不串旧批canonical。
+
+confirmed_at_utc: 2026-11-02T19:55:13Z
