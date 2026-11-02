@@ -293,3 +293,92 @@ Half a shichen, half an incense stick's burning, and half a ke inP15/16/27 remai
 This notes05 appends to the entire actually installed notes04-1835 prefix46273B/8017C4ED2F32229D5DA6F3A39D40225BB7F313FFDBC8990EEBFBCFB4E06AA3E2. The prior signed1833/34/36/35 explanations and their actual delivery order remain unchanged. No prior acceptance is retroactively enlarged. At this confirmation four units/208paragraphs are actually formal; this new49 is ready for root, not yet counted installed by me.1838 has its own full50 dual read and four-object P, separately held;1839/40 are not disguised as completed delivery. This responsibility statement does not change their scope.
 
 I first confirm the exact complete JSON and this exact cumulative candidate for root's named targets. Root remains the sole formal installer and sole Git/backup writer. I have neither performed an installation nor advanced accepted/M6 status. No post-install identical author cmp or duplicate full-chapter QA is requested. Only a genuine changed literary object/target would require a new author confirmation.
+
+
+# Delivery06 — SU1839 / 第1848章 潜伏 / 59 complete draft paragraphs
+
+producer_task_id: /root/resume_1331_1338_drafts
+stage: M5
+confirmed_at_utc: 2026-11-02T15:57:07Z
+formal_unit_target: translation/en/units/SU-001839.json
+formal_production_target: data/editorial/m5/local-20261102/v12-1833-1840/production-notes.md
+
+## First exact final, real source and readings
+
+Final candidate `SU-001839.json`: **18622 B / D6225D32D97A92005685329E8E4469CD43BE1991C2F2C54FA75005947D7FE470**. Title **Lying in Wait**,59complete English segments, all paragraph notes absent. Sourcecritical **FB76B4FC86B05F5F9FF9EA75457FBFEAADBC178957CCF0878D61A03D7875F383**, display1848/occurrence1. All59 actual paragraph patch_ids were empty in the native extraction; this is not an inference from the unit list. The full Chinese source was read15:50:22, English written15:53:55, all59 source–English pairs actually read15:54:06, and the separate continuous English-only reading of the whole final prose completed15:55:01 after the ordinary pre-freeze refinements below. No already frozen local joint was altered.
+
+This chapter introduces no new unresolved literary interface requiring a separate local P. That judgment follows the actual complete source and root conditions, not a claim that a lack of an exact registry head makes ordinary prose pre-approved. The 59paragraph draft remains my original literary production, not full-chapter independent A acceptance. Root will perform the native structural/source/coverage intake; no author-side duplicate QA, new checking machinery or post-install identical cmp was created or requested.
+
+## Shared current roots and actual later uses
+
+The complete effective roots recorded in prior deliveries remain valid: PLACES167 Pill Sea,165 Green Demon Province,156 Celestial Bull Province,146 Xiangang Continent and149 Abode World, with their distinct owners, geographic levels and actual conditions. P10's political violence comparison retains the single Abode World and does not revive a cave-world variant. P3's merging with heaven and earth is the narrated movement; the English does not gratuitously supply a named teleportation art.
+
+Current Emptiness-family conditions were already fully consumed in the original1801–08 production and inherited in this batch. Thus P5/P13 use **Emptiness-Profound**, not a revived tribulation/space variant or bare adjective applied to generic void. Second and third steps are actual cultivation stages inP4; the existence of a few third-step cultivators is not converted into the majority. The four experts inP13 occupy the four cardinal directions. Their being **like an imperial escort** is a simile; it does not establish an emperor in the drum or make the later woman royal.
+
+The actual1833 three-names P/C/A was fully consumed earlier, with the whole-name/owner limitations preserved in deliveries01–05. Its P11/P19/P29/P31 approvals do not sign any new1839 sentence. In this chapter I myself traced the physical controlling compass from the woman's hand through its green markers and alarm, keeping it distinct from Wang Lin's earlier illusory internal map. P31 identifies the same actual controlling object; P37/38 give its anomaly ripples and no white marker, not an omniscient complete absence of Wang Lin. Its existence does not certify his confidence that taking it will ensure escape.
+
+P49's **Green Demon Guards** refers to the same recruited serving group under this woman's orders; it is not a new demon species, an emissary title, every Green Demon Province cultivator, or a new generic guard root. P29 still uses lower-case ordinary guards as a likeness. P49's 封命 is construed in the explicit 执行/完成/回来的 assignment sentence as her assigned task. This does not edit the native word to 奉命, introduce a magical sealing command, or treat the women/men as a historic imperial bureaucracy. P48/50–52/58 retain the returning group's roughly-dozen scale without fixing an exact twelve-member roll.
+
+Yunkong retains PERSONS91/NOM1344 and the full current/old whole-name conditions actually read earlier in this batch. Senior Brother is the local address established by these disciples and the previous all-three-schools account, not a new family relationship. P56's **Senior Brother Zhao** preserves only the explicit surname and address; it does not invent a given name or merge him with an earlier Zhao. The fan-bearing jade-faced young man is the previously encountered character identified by this scene, not a newly researched proper-name entity. Master inP57 is the woman's own master who taught the method; the English does not assign that teacher's identity to Yunkong.
+
+## Wronged souls and ordinary cultural diction
+
+At15:51–52 I actually consumed current SPECIES.cultural-20261022 item6/NOM172's full item/selection plus its C/A, then retained original `M3-species-20261007-complete/decisions-inherited.md` L17, `producer-inherited.md` L57, independent `item-review.md` L15/form-review's relevant rule, and the complete effective `adjudication.md`0C09020A68CF94B37A2DEC0A3A88CA942721D7AD18521A7DC11C8790A0322163. The accepted **wronged soul** retains victimhood rather than necessarily revenge; a real apparition and a sound simile are not interchangeable. P16 expressly supplies the surrounding souls and their action, so **wronged souls** is a literal local apparition here, not a new species or an invented vengeful intent. “Roaring without sound” keeps the source's visual/paradoxical action; the ripples are not recast as audible sonic attacks. The drum's projecting beast reliefs inP15 are not extra living monsters. I changed an unfrozen overstrong “countless” there to **a host of** for大量, reserving countless for P16's actual无数.
+
+P11's净土 is rendered **haven of peace** in the reflection about violence between schools/provinces and deterrence by a stronger cultivator. I do not capitalize it into a Buddhist Pure Land, identify a named sacred realm or infer an afterlife. The image of a pure/untroubled place is reduced to the live social-peace sense; that is ordinary contextual metaphor handling, not a new global replacement for净土. The absolute statement followed by an “even if” qualification remains rather than being tidied into a logically uniform claim. P41's疑神疑鬼 is ordinary suspicion/dismissal, **Stop imagining things**, not new gods or ghosts. Its reassurance remains the young man's speech, contradicted by the hidden observer; no narrator guarantee is added.
+
+## Action, chronology, quantitative and source-form responsibility
+
+P1's barrier aids concealment, yet P2 explicitly retains his caution. P6 states confidence only for a short while; it is not permanent perfect disguise. P7 is specifically the seventh mist layer; P18's being in mist and stillness do not create another transformation after the earlier one. P19 retains “seemed” for the cultivator/drum merger, while P21 is Wang Lin's reaction; neither proves irreversible fusion or a future artillery mechanism.
+
+P22 says eight such drums in all over the ensuing observation and does not add an editorial ninth to settle the reference. Other large-area treasures are described as **with broad areas of effect**, not narrowed to a modern weapons category or every attack-only function; this was an ordinary unfrozen refinement during the paired pass. Their size is about/nearly a hundred zhang as locally written, with no feet/meters conversion. Nearly a hundred bearers inP17 is not exactly a hundred. The nine vortices ofP46 are not inferred from or merged with the eight drums, and their slow turning here is not pre-empted by the later chapter's faster motion.
+
+The defensive-artifact inference inP35 remains Wang Lin's should-be judgment. It describes three banners as one defensive artifact arrangement without silently deciding each is a separately named artifact or providing a formation name. P34's speed/no escape/no warning is a planned ruthless attack, not a falsely softened rescue motive or a completed massacre. P32's compass requirement remains his tactical reasoning, not a universe-wide inability to locate anyone without it.
+
+P31 actually has 本源禁制, whereas P6 has 禁制本源. I preserve the former as **Origin restrictions** rather than silently reorder its Chinese or assert a newly coined technique; the latter remains **restriction Origin**. Both stay within this scene's already established possession/use relation. I do not invent a second permanent Origin or read the local word order as a new confirmed ontological system. P19's影藏 andP57's交给 remain unchanged in Chinese; their ordinary contextual hiding place and a taught method are translated, not registered as source patches. P57's点在罗盘 is rendered tapping the compass after the left-hand seal; it is not transformed into a newly named art, and the male helper's right hand remains pressed to her back.
+
+P37's claim of no outsiders belongs to the woman, while P38 says only green dots and no white light. P53 gives an actual sudden震动, so the English shudder here does not import movement into an absent predicate as in unrelated earlier source-surface cases. P55's should-be deduction is kept as her **must have** inference, not the narrator's new rule for all alarms. The earlier detection failure and now brief warning remain different instants. P51 has the protagonist become smoke and enter an ear; P52 only describes the host's interruption, confusion, calm and movement. It does not pre-name a soul-possession technique or assert that the host is dead. P59 preserves the stealthy murderous gaze and intermittent appearance rather than claiming the concealed strike has already happened.
+
+## Actual prefix and handoff boundary
+
+This notes06 appends the whole notes05-1837 **58394 B /F57C52A4730E63F1D0634F4ED6A895171A66A2F839D08C78C1A45CEC075EF8FE**, now actually installed by root. Its original records and all earlier signed bytes remain. At first confirmation,1833–37 are5/257formal, this59 is ready for first root installation,1838's four independently submitted joints remain held, and1840 is still in production. No pending unit is counted delivered or accepted.
+
+I confirm this exact complete JSON and cumulative production file for the named formal targets. This is original producer work; root is the sole formal/Git/backup writer. No M6/M7, helper, desktop operation, external English edition or unauthorized source modification is part of this work. Unchanged technical relocation after this first confirmation does not need an additional author-side signature.
+
+
+# Bounded installed-root successor — SU1839P31 only; zero new coverage
+
+producer_task_id: /root/resume_1331_1338_drafts
+stage: M5
+confirmed_at_utc: 2026-11-02T16:00:47Z
+formal_unit_target: translation/en/units/SU-001839.json
+formal_production_target: data/editorial/m5/local-20261102/v12-1833-1840/production-notes.md
+
+The first-final original was already in root's standard atomic transaction when my15:57:53 pause message arrived. Root correctly did not kill that in-flight transaction and subsequently reported its actual exit0. This is therefore an installed-chapter **replacement-only** successor, not a revised first installation and not59new paragraphs. The original18622B JSON/D6225D32D97A92005685329E8E4469CD43BE1991C2F2C54FA75005947D7FE470 and original notes06 69019B/F78A94653B4155DAABD613EC14A4515FBB0EBB4DC0A0C319E21A441756703820 remain historical evidence. This notes06a appends to that entire69019B prefix; it does not silently replace its mistaken producer explanation.
+
+The actual correction is confined to P31.en, replacing **He possessed Origin restrictions** with **He possessed the Origin of restrictions**. Candidate `SU-001839-r2.json` is **18629 B /7489DCC23D1B04AC48B7803C53AE097CECDDEABA305F8A8147022320C33906E9**. The other58 English segments, the whole P31 surrounding quote and its remaining words, all source IDs, title/status/source binding, absent paragraph note states and original document-level notes pointer are unchanged. There is no independently frozen local joint in this chapter and no change to1838's held objects. Root, not this producer, performs the necessary technical exact-field/byte verification and atomic replacement.
+
+## Old and new complete P31 fields
+
+Old:
+
+“That's the compass! Once I have it, I won't need to hide inside the formation. It's the only thing that can detect my entry into the Pill Sea...” He possessed Origin restrictions and had studied the formation, so he understood the key to it all.
+
+New:
+
+“That's the compass! Once I have it, I won't need to hide inside the formation. It's the only thing that can detect my entry into the Pill Sea...” He possessed the Origin of restrictions and had studied the formation, so he understood the key to it all.
+
+## Actual newly found positive prior use and producer responsibility
+
+While reading the immediately relevant1840 invocation conditions at15:57:30, I actually encountered the retained original **P-BZ-use-decisions.md L341**: it explicitly addresses1839 本源禁制 as the same restriction-Origin mechanism, giving **his Origin of restrictions**; the same full paragraph also gives1840's **Disperse, Origin!** as a dispersal action rather than a new name. At15:58:29 I read the wholeL335–343 context, not an isolated keyword, and locally read the new complete P31. At15:59:49 I read the entire C-DD U1 and effective A's Dao/Origin section: technical Origin is counted/capitalized with local stage/ownership constraints, no new universal philosophy or other-package permission.
+
+Relevant retained exact inputs:
+- `data/nomenclature/batches/attempts/M3-cultural-20261011-complete/P-BZ-use-decisions.md` 143649 B /9FD09E47B3944C5E8ADE80B95B073A8CD84864362771A6B4E5F3D1D146DADC9D
+- `data/nomenclature/batches/attempts/M3-cultural-20261011-complete/C-DD-use-review.md` 15930 B /3E4F3180D557975684D17EAE9B33DB21EAEC4A7FD53B7800605D15F1F25A6461
+- `data/nomenclature/batches/attempts/M3-cultural-20261011-complete/adjudication.md` 13044 B /0C955D9F32300971225CB56BFA9E8208F5C65E215AD555D58B334A9341FDA2C3
+
+The current CULTURE22/NOM210 full P/C/A had already been genuinely consumed for this batch, including the applicable original P-CU24/C-DD24/U1 and the final A. This newL341 is an additional positive exact-use condition, not a new naming root or a reason to repeat the whole inherited chain. It is now expressly included in my actual reading responsibility. The final construction uses the definite article after possessed; the possessive in the prior illustrative phrase is grammatical context, not an instruction to write “possessed his” awkwardly.
+
+My notes06 explanation that preserving the Chinese word order justified an English head of plural restrictions was inadequate. That changes the center from the same technical Origin to a plurality of restrictions, whereas the actual already-approved local condition identifies the same mechanism. The revised **the Origin of restrictions** keeps the source's visible ordering without changing the English conceptual head. The current Chinese 本源禁制 is untouched; it is not changed to 禁制本源. P6's restriction Origin remains correctly unmodified. This restores the existing bound usage; it does not approve all reversed compounds or a new capability.
+
+The original full59 paired and independent continuous English readings remain valid. Only the new complete P31 and its local wording were revisited; there was no repeated whole-chapter read, new C/A, invented nativeQA output or mechanical proof script. The error, discovery, pause request and actual installed status are stated rather than recast as a successful pre-install intervention. First confirmation of this exact r2 and appended notes06a authorizes only root's zero-coverage replacement at the same targets. No subsequent unchanged author cmp is requested.
