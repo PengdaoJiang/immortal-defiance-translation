@@ -454,3 +454,91 @@ The other47English paragraphs remain my complete source/English and continuous-r
 At this first confirmation, root has reported formal1833/34/35/36/37/39: six complete drafts/316paragraphs. This new complete1838 adds50only when root's standard installation actually succeeds; it is not already formal merely because this file exists. SU1840's complete57paragraph draft has finished its real paired and independent continuous English readings, but its two new local objects are only a submitted P and remain held. The complete original8/423literary work is not a claim that every chapter is formally delivered or accepted. There is no new unit beyond1840 and no handoff of another original author's responsibility.
 
 Root alone may install the exact whole and cumulative production at the stated targets, perform the existing technical source/structure checks and manage the formal transaction. With content/target unchanged, this accurate first confirmation carries forward; no new authorcmp/hashcycle, duplicatedQA, backup, Git write, helper, desktop use or M6/M7 action is requested or performed.
+
+
+# Delivery 08 — SU1840 final57, original two local joints accepted
+
+producer_task_id: /root/resume_1331_1338_drafts
+stage: M5
+confirmed_at_utc: 2026-11-02T16:41:16Z
+formal_target: data/editorial/m5/local-20261102/v12-1833-1840/production-notes.md
+
+## Exact first final and unchanged complete literary draft
+
+I first finally confirm the complete candidate **`SU-001840.json`,18856 B / EB7320BC22F03A3643F57A62A9DADC4E8749EBA8340FB3586D75280DA4BB0059**, to the exact formal target **`translation/en/units/SU-001840.json`**. Its title is **The Pill Sea's Immortal Pill!** This is the same actual whole drafted and held before C/A, now eligible for first formal delivery after both independent local judgments have been consumed. There is no r2, no post-A word change, and no replacement of an existing formal1840. The target status remains **draft**, not whole-unit accepted, not a volume-produced assertion, and not M6.
+
+This cumulative production file preserves every byte of the current88686B `production-notes-07-1838.md` prefix, SHA256 **7AED3CAAA7A2A331EF1749A69A83DA7BC8593FF587B5D12CB7997954D4983202**. Root has reported the actual1838 exit0, so that prefix is the current formal history, not merely a prospective next note. Earlier1839 initial delivery and its replacement-only correction remain visible in the retained prefix. Neither history nor the originalP/C/A files is overwritten here.
+
+The native unit is SU-001840, V12, 第1849章 丹海仙丹！, occurrence1,57paragraphs; unit critical **B5B03B3A06768BF6FFFB59B5AAC15B9517D0AFA62FC990677C9B4B9A8DA63A1A**. The full native text and paragraph patch fields were actually read from the extracted original records; the absence of a unit-level patch was not used to infer every paragraph's state. Whole critical input remains **B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0**. Source_line identifies the original textual line, not a JSONL row. No Chinese is changed.
+
+## Actual readings and present intake
+
+The full57native paragraphs were actually read15:51:03UTC; the complete English was written16:11:50; all57source/English pairs were actually read16:12:29; a separate continuous English-only pass was completed16:13:10. Unfrozen ordinary self-edits before the independentEnglishpass madeP30's双目血丝弥漫 **his eyes grew bloodshot** andP32's三五 **a few ... perhaps three to five**, retaining a small approximate count rather than two artificially exclusive totals. These were not changes to a frozen carrier. The full localP and primary-source record were first-confirmed16:16:13 and delivered16:16:40. The held record correctly distinguished finished literary work from unreceived local judgments and formal installation.
+
+On resumption today I actually read the complete independent C and A, including all dispositions, alternatives, evidence limits, scope statements and note-state decisions. The first combined tool output truncated a small part of A's opening; I then explicitly read A lines1–72 to recover that missing text rather than claiming an unseen section was consumed. Complete intake was finished **16:38:22UTC**. I also actually read the final candidate's P12–14 andP55–57 source/English junctions, including the whole mandatoryP13note and exactP56speech/tail. No changed English requires a new full57pass; those earlier actual paired and continuous readings remain valid. The other55paragraphs remain my own production responsibility, not C/A's claimed whole-chapter reading.
+
+## Complete effective local inputs and exact adopted objects
+
+Process paths are relative to `data/editorial/m5/local-20261102/v12-1833-1840/local-issues/` unless a full research path is stated.
+
+|Input|Bytes / SHA256|Actual role|
+|---|---|---|
+|`producer/1840-smoke-temple-P.md`|14137 /02F345A1CE27C618CE949C0220FB209158BD97964B26A94EF23B2EF804DDAD54|OriginalP `/root/resume_1331_1338_drafts`|
+|`counter-review/1840-smoke-temple-C.md`|18591 /16E91927B51208B697B5C58B42754A2766460FDEA59CDDD40308FB214C0D9C49|IndependentC `/root/review_1840_smoke_temple`|
+|`adjudication/1840-smoke-temple-A.md`|21798 /6279CD56984FE98FA67B2210F476594E62939E9F937C6EE5CA338BE296B770B5|IndependentA `/root/adjudicate_1840_smoke_temple`|
+|`data/research/m5/local-20261102/1840-smoke-temple-P-sources.md`|2669 /05370C0A06E7A5EB72D379FBC2E6C44252E36F783FB2FD3A2EE82A67CDF3FD75|Bounded primary-source usage research; not an emended novel source|
+
+|Adopted joint|Exact complete English|Exact reader-note state|
+|---|---|---|
+|SU-001840-P0013|209 B /FFD10FB6C503A7EA0857E83E7E49BA20A5C2D7E6C463FDCAA2D3F5BA7AA8DB07|Mandatory whole264 B /EBF43F25F13E0D22F43B7E9F307E42EC72FE5875F4F2325714785037AA6245CF|
+|SU-001840-P0056|442 B /A77E773431E14E8B231ED86EBE15040FADF72EEC79ACC57B07D9D694D90D4032|Absent; optional notes key omitted, not null/empty or an unrecorded explanatory note|
+
+Both original complete joints were accepted without a successor. P13 is the only reader note in the whole draft, and every sentence of that264Bnote is retained. The original title and all other55paragraphs are unchanged by intake; their lack of reader notes is not inferred fromP56's independent local no-note decision.
+
+Actual native anchors: P13 source_line112441, critical **CAB199930389CC2946D04540B46336AC0499DDF9AA09B8319985921C7D00EC1F**, patch_ids[]; P56 source_line112484, critical **CDD57F01D28643177E67138A31372880E05F7BCCDF58BF9286FD46C56640D7EC**, patch_ids[]. These are the literal算出 and compressed去仙族皇城中州 sources, not silently normalized versions.
+
+## P13: the accepted interpretation is limited and genuinely lossy
+
+I consume C/A's correction to the strength of my own original reasoning: **出 alone does not prove an outward motion in算出**. The ordinary calculation/result reading remains real; no isolated character, prior钻出, battle speed or guessed typography proves a correction to窜/钻/散. My originalP is preserved, not edited to pretend it already stated every later restriction.
+
+The independent positive basis is the actual event chain: the wisp leaves the first host and enters the middle-aged man's eyes inP3, forcible control is explicit inP5, that host's body collapses and the wisp becomes Wang Lin inP13, andP14 continues with Wang Lin's appearance. **Emerged** gives this minimum visible transition, without a specified exit from eyes/brow/mouth, a flight distance or direction, shooting speed or a new resurrection mechanism. The original calculation content of算 is not represented in the English. This is not a claim that算 had no meaning or that uncertainty is only about movement speed.
+
+A calculation-preserving construction is not ruled out because a fantasy wisp cannot calculate; the local difficulty is the absence of a supplied calculator/result/object relation. A version retaining only the wisp becoming Wang Lin is the strongest conservative rival and need not strand it inside an intact body, since the body has collapsed. It reduces commitment but compresses the appearance transition into became. Explicit editorial interruption could show the anomaly sooner but break the same-instant sequence. Shot/darted out adds a mode the positive chain does not select. C/A accept the actual209Bwhole as one supported, not uniquely lossless, choice.
+
+The speaker remains the controlled middle-aged man; his body is the host's, not Wang Lin's body being killed. Almost at the same moment preserves the overlap with the woman's shriek, and the low roar/crash do not exchange speakers or add an external collision. The unseparated立刻 and partly compressed赫然 are acknowledged beat/intensity costs, not added delay or future uncertainty. The short clauses keep the immediate succession without inventing a long process.
+
+The **whole264Bnote is essential**, and its statement that this rendering takes an outward/appearance reading is an account of the translator's choice, not dictionary proof. Its last sentence about uncertain precise motion cannot erase the unresolved text/meaning or the explicit unrendered算. It is longer than the English209Bparagraph, interrupts the attack and leaves a non-Chinese reader without an English gloss of the calculation sense. These are real burdens and transparency limits. A nevertheless accepts its truthful disclosure; I do not shorten it to a generic “source doubtful,” delete the unrendered-character clause, or use the smoothly read paragraph without it. The note does not supply the missing evidence after the fact.
+
+## P56: bounded ancestral institution, not a new global name
+
+The accepted **the ancestral temple** is the common-noun institution in this political Immortal Clan's imperial-city ambition. It preserves ancestral association, a place that can be entered and an entry qualification. It does not assert one founder versus many ancestors, burials/tablets, a Confucian doctrine, a ceremony, a precise layout, currently performed worship or a power-bestowal mechanism. The definite article follows the speaker's identifiable target, not proof of one unique temple in the entire fictional world. Lowercase is not cultural neutrality or an exemption from independent judgment.
+
+The oldAncient royal-lineage Ancestral Temple atPLACESAY517 is a different owner and does not authorize this use. This A does not merge those sites or register祖庙 as one universal name. The previously read currentPoliticalImmortalClan chain remains a component boundary, not prior acceptance of this new whole speech.
+
+**Ancestral shrine** remains a strong professional alternative. The primary Beijing-government example supports temple for an imperial ancestral complex; UNESCO's Jongmyo example supports shrine for a substantial royal ancestral complex. Neither makes shrine necessarily private/small/non-enterable, and neither proves what ritual the novel has borrowed. I accept C/A's limitation that temple's spatial convenience is a stylistic preference, not a uniquely decisive semantic advantage. Both words have cultural coloring; temple is adopted here because its ancestral-place center reads coherently within this ambition, not because every competing word has been disproved. Temple of the ancestors is viable but more expanded; phoneticzumiao imposes a new unfamiliar label; baretemple loses祖. No global ban on later justified proper-name use is created.
+
+The entire442Bcarrier, including its tail narration, is retained. The master's commission, fame above **the other three** prodigies, proposed foremost standing, journey and qualification remain **Yunkong's stated confident plan**, not narrator-certified attainment. Then/as/Ican organize his envisioned sequence; they do not add a formal examination, invitation, accession or completed entry. EasternRegion/CentralRegion remain macroregions, and the city is **in** theCentralRegion, not identical to it. ImmortalClan marks this political community, not ORG51's ancient-lineage owner or ORG232's dispersed-spirit group.
+
+After the quotation, the glance and water contraction are actual narration. The sequence100000→50000→30000zhang is preserved, including the middle value, with no assumed radius/diameter/area/volume or modern conversion. The compressed “zhang of water” follows the source's range depiction and its context; omitted repetition oftheunit at the final coordinated value does not change units. Again/shrinking/then preserve the two reductions with less repeated intensity than赫然/再次. PillSea's pill remains the current condensation goal, not a premature identity certificate for the origin legend.
+
+**P56 has no reader note** by a positive local decision. The ancestral place's minimum meaning is carried by the prose; a history-of-rites note would import unsupported setting, and merely listing temple/shrine does not serve a necessary reader task. No-note here does not generalize toP13 or authorize droppingancestral.
+
+## Stable roots and the remaining55paragraphs remain the original P's work
+
+CurrentCULTURE22/NOM210 complete conditions and originalBZ-use-decisionsL341 explicitly supply **Disperse, Origin!** and **his Origin of restrictions**. The originalU1review and effectiveA **0C955D9F32300971225CB56BFA9E8208F5C65E215AD555D58B334A9341FDA2C3** were actually consumed; the root controls do not turn ordinary origins/qi into a technicalOrigin. P30–31 use that ownedOrigin construction, not the original1839 mistaken word order. No new command case is opened by the present A.
+
+CurrentTECH55/NOM618 completeP/C/A, originalBZselectionsL57 and effectiveG3 support **Hold!** for the immobilization command inP21. An older looseBindparaphrase elsewhere cannot overwrite it. P22–23bind these two bodies/hand in the actual source; the English does not freeze the world or time itself. CurrentARTIFACTS64/NOM753 and originalAYartifact-namingL116 support **blood sword** for this same artifact inP25, without replacing it by a later expanded identity or merging the other same-surface swords. Currentcompletecondition readings, not a missing inferred historical path, are the evidence retained.
+
+PLACES158/159 with fullcurrentC/A and actualAYL392 plus the relevant surrounding hierarchy preserveCentralRegion/EasternRegion and the city-within-region distinction. OriginaluseL463 is a location condition, not by itself a full-sentence license. The actualcomplete1710P13/P17/P40chain (A15754B/91FF4A27AB1758ED934A18300DEA74F5D3CBB59D5A608FC1F2F7685C71395A3A) was fully consumed in my1722 work and remains the political-owner permission, not the new祖庙 judgment. Yunkong/Yisi, PillSea, the two provinces, Emptiness-Nirvana, measures andDaosouls preserve the earlier full effective conditions already recorded in this cumulative production.
+
+The newly accepted1833liquid name is used atP9 for the same shown drop, with its extravagant lexical force and maker/user boundaries, not as a new item or a signature for the entire new paragraph. Yisi appears already one-armed and later breaks the remaining two banners with the left arm; no lost limb is regenerated. P27's一口 is one gulp, not an omitted drinking manner. P25aim at the head does not alone certify the kill; the deaths are explicit inP28. P32small approximate green-point count is not made an exact census, P33otherpoints are above the surface, and P38sacrifice remains a possible avoidance rather than already spent/restored Dao souls.
+
+P39's explicit eight outer vortices and one central ninth governP40's component arrangement;八分 is not silently changed in the Chinese. The later three-stage contraction remains spatially unmeasured beyond its givenzhang. Wang Lin is waiting to attack at condensation; the barrier is not yet destroyed, the pill is not prematurely treated as finished, and Yunkong's unseen realm remains unknown despite visible swordqi/swordintent. The creatures die atP57as actually narrated, not because an unreported successful attack onYunkong has occurred. These constraints arose from my complete57paired reading and separateEnglishreading, not an A which did not sign those55paragraphs.
+
+## Closing this unique batch without inventing formal success
+
+Root has already reported actual installation of1833–1839: **seven complete drafts/366paragraphs**, including1838's exactD successor and1839's separate zero-coverage root replacement. This firstfinal is the last57of my unique1833–1840range. **All8/423source/English and independent continuousEnglish readings are complete**, but the last57become formally delivered only when root's standard transaction actually succeeds. This document does not itself record that future result, announceV12produced, claim whole-chapteracceptance or assign any1841+work.
+
+Both1840local dependencies are now actually closed. There are no remaining unsubmitted P successors, orphaned mandatory notes or undisclosed local holds within this range. Original1838D438 and original1839D622history remain intact, and their successful successors do not retroactively approve them. Prior actual installation receipts are inherited without another authorcmp.
+
+Root is the sole formal/Git/backup outlet. This first exact whole-and-target confirmation is sufficient for its existing technical reception; unchanged content does not require a second authorhash, finalcmp, all423QA or a new validation tool. I wrote only the candidate and this appended production, used no helpers, desktop, existing English novel or new full-history search, and made no M6/M7 or wider-range action.
