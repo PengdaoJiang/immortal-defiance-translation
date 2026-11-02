@@ -2,13 +2,13 @@
 
 ## 当前执行入口
 
-更新：2026-11-02 12:05 UTC。本节是唯一有效现状；修改此节，不再向文件追加逐轮流水账。旧入口完整字节保存在本地 Git `99feea92eba84746931e07d01d1b30bdcdac5583` 的同一路径，仅具体取证时读取。
+更新：2026-11-02 12:09 UTC。本节是唯一有效现状；修改此节，不再向文件追加逐轮流水账。旧入口完整字节保存在本地 Git `99feea92eba84746931e07d01d1b30bdcdac5583` 的同一路径，仅具体取证时读取。
 
 ### 当前待办与下一步
 
-- 原主线程 `01a18e02-e00c-767f-a547-37009dc16015`、实际 `/root` 继续已授权修订和 **M5**。正式已接 **1798 个完整 draft / 104603 源段**，accepted 0，已产出包 12/14。数量以 [正式台账](../../data/alignment/status.tsv) 与 `translation/en/units/` 为准；派单、已读、局部通过和候选不计交付。
+- 原主线程 `01a18e02-e00c-767f-a547-37009dc16015`、实际 `/root` 继续已授权修订和 **M5**。正式已接 **1799 个完整 draft / 104656 源段**，accepted 0，已产出包 12/14。数量以 [正式台账](../../data/alignment/status.tsv) 与 `translation/en/units/` 为准；派单、已读、局部通过和候选不计交付。
 - `/root/resume_1331_1338_drafts`：V11真实卷组合已登记 `RCP-20261102-0001`，181/9999 produced；仅技术签名格式两次预检在事务前拒绝，原P确认唯一scalar版后native原子落库，文学责任/原11:40:49首次时刻及旧稿保。现在唯一V12新范围1801–1808/437段（56/58/61/53/51/52/54/52），仅1804P7 GLOBAL0194；8目标派工时全空，候选不计交付。
-- `/root/resume_1307_1314_drafts`：当前唯一V12 1793–1800/442段全8已完成实际双核；1793–1798全6/333段正式接稿，1796已实际消费P20 C2/A2；1799完整C/A已域准待原P接稿，1800两joint C收口；原完整链必须实际消费，候选不计交付。1793康仁/虚云及1795姓名/两术/同阵短称仅按有效条件向后用继承，不并行重根。
+- `/root/resume_1307_1314_drafts`：当前唯一V12 1793–1800/442段全8已完成实际双核；1793–1799全7/386段正式接稿；1800两joint C已域、独立A收口，只有末56仍held；原完整链必须实际消费，候选不计交付。1793康仁/虚云及1795姓名/两术/同阵短称仅按有效条件向后用继承，不并行重根。
 
 - `/root/resume_1315_1322_drafts`：1785–1792全8/431正式接稿，原P/C2/A2的两真后继及1792普通P40根恢复分责不混。当前唯一新V12范围1809–1816/454段（60/55/58/61/58/53/58/51），display1818–1825/occ1，1809P46 GLOBAL0132、1816P3 GLOBAL0100；8目标派工时全空，已实际提取/阅读启动，不计交付。
 
@@ -33,7 +33,7 @@
 
 ### 备份与定报：当前一个恢复边界
 
-- 已核私有Drive文件夹 `private-drive-e1183a6a53f816037b`。最新安全固定点 **ff883c9d0124cba6785fe16cd40feb1b51ce88cc（1146）**，1794稿/104376段及12/14 produced；WIP **standalone27＋3增量（4档）**。回执 `1eXFBh3pB0IDY7Dg_c-_H1R_c1J41b7I0` /工作区 `backups/RESTORE-increment-ff883c9d-20261102-1146.md`，Git/WIP/回执真实raw及48新成员/self-index核同；真实V11 receipt/manifest/dossier已受保。底座WIP逻辑清单 `17M75AjyBgOUIbE3BxfHYmd4D2vxtp6b9`，累计Git清单 `1RKGQ3WchAgXtq9Yff2jGK6Y_3eWwoLc0`，自然恢复回执 `1IuG1QInxuw8QPUwkI4-AqTdsQ6wMUmnE`。原26＋8等旧链保留，最多8增量再自然合成。采集11:47:27逐文件非原子，后到1796正式A和1797全稿等不冒纳固定点。
+- 已核私有Drive文件夹 `private-drive-e1183a6a53f816037b`。最新安全固定点 **00b1e3628f36a78e243bef3b9308b77cbfc35bad（1205）**，1798稿/104603段及12/14 produced；WIP **standalone27＋4增量（5档）**。回执 `1hN69_iKWEvPrckXaWkgIgLmJh8fucf8P` /工作区 `backups/RESTORE-increment-00b1e362-20261102-1205.md`，Git/WIP/回执真实raw及43新成员/self-index核同。底座WIP逻辑清单 `17M75AjyBgOUIbE3BxfHYmd4D2vxtp6b9`，累计Git清单 `1RKGQ3WchAgXtq9Yff2jGK6Y_3eWwoLc0`，自然恢复回执 `1IuG1QInxuw8QPUwkI4-AqTdsQ6wMUmnE`。旧链保留，最多8增量再自然合成。采集12:06:24逐文件非原子，changed/new-after为空；后到1799正式稿、1809局部P及新审裁不冒纳固定点。
 - 实际使用路径已切为 `scripts/backup/m5_backup.py`，邻接 `archive_transport.py` 和单一 `backup-scope.json`；0529及0548真实Git/WIP增量、remote raw与新成员/self-index已核同；0548继承11929份未变payload身份，未重新hash或重复旧完整恢复。新格式首次用实际远端材料单次恢复13830文件/288540854 B并回读通过；旧 `[historical staging path omitted]` 仍留作已知可用回退，不再日常复制每轮代码。增量只检新增与恢复边界，合成自然节点作一次真正远端恢复；工具变化/实际缺陷才补对应测试，不重复证明未变历史。0716自然节点已用同工具实际合成，经2清单/8part真实远端下载组装、单WIP恢复及baseline＋cumulative新bare恢复通过；不再追加旧底座第9增量，不重复此未变完整恢复。
 - 闭合临时副本只有在领域原件/独立判断已归位、实际读依赖解除且明确Git/LFS/授权Drive可恢复后退出新WIP；未完成/独有/差异/未决材料保留。退出新WIP不删旧本地/Drive备份。本轮不批量删除、不更改共享权限。
 - 原三小时定报与静默检查保留，检查结束不停止原主。最后已发定报：2026-11-02 11:30，实际采集11:30:25.869472Z，固定 `c185a1aeafded6e70fda1f6a2bd207487a7b56e8`，1792/104267，86.38739985252326%；immutable raw SHA `7809605d85581835c87a4b3b1b9c8b1278ea16af44047db3387657cf55144584`，11:35:34发送 `Sentinel_b1c8e46b9a888191a60ca196f2c988e4`，见 [本期报告](../../data/editorial/m5/local-20261102/progress-report-1130.json)。相邻08:30实际窗口2.996521954小时，净27/1502、+1.244438553百分点，501.247788段/小时，相较前速534.960311下降6.301874%。下一14:30以本固定1792/104267和本真实速度为相邻基线，不用检查/临问替代。报告对应备份fixed c185，链27＋2（3档），回执 `1Ws8Kg7JmXBiLv_ev39ScveaZyP-13IHp`，Git/WIP/回执raw及40成员核同，原始定报快照已在WIP。final audit和后到SU1790/production不冒纳固定点。
