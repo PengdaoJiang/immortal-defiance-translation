@@ -1,0 +1,85 @@
+"""Small synthetic compatibility/change/exit/restore tests; no canonical Git writes."""
+from pathlib import Path
+import hashlib, importlib.util, io, json, subprocess, tarfile, tempfile
+
+ROOT = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('m5_backup', ROOT / 'm5_backup.py')
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+checks = []
+def check(name, ok):
+    assert ok, name
+    checks.append(name)
+def run(*args):
+    return subprocess.check_output(['python', str(ROOT / 'm5_backup.py'), *map(str, args)]).decode()
+def fixture_archive(path, files):
+    rows = []
+    with tarfile.open(path, 'w:gz') as t:
+        for key, data in files.items():
+            ti=tarfile.TarInfo(key);ti.size=len(data);t.addfile(ti,io.BytesIO(data))
+            rows.append({'path':key,'bytes':len(data),'sha256':m.sha(data)})
+        raw=json.dumps({'required_wip_base':None,'required_wip_deltas':[],'files':rows,'formal_base':'fixture'}).encode()
+        ti=tarfile.TarInfo('RESTORE-WIP.json');ti.size=len(raw);t.addfile(ti,io.BytesIO(raw))
+with tempfile.TemporaryDirectory(prefix='bounded-', dir=ROOT) as temp:
+    tmp=Path(temp); shared=tmp/'shared'; shared.mkdir(); w=tmp/'workspace';w.mkdir();repo=w/'repo';repo.mkdir()
+    subprocess.run(['git','init','-q',str(repo)],check=True)
+    subprocess.run(['git','-C',str(repo),'config','user.name','Synthetic test'],check=True)
+    subprocess.run(['git','-C',str(repo),'config','user.email','test@example.invalid'],check=True)
+    (repo/'formal').write_text('fixed')
+    subprocess.run(['git','-C',str(repo),'add','formal'],check=True)
+    subprocess.run(['git','-C',str(repo),'commit','-qm','fixture'],check=True)
+    head=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD']).decode().strip()
+    prior_head=head
+    (repo/'formal').write_text('next fixed')
+    subprocess.run(['git','-C',str(repo),'add','formal'],check=True)
+    subprocess.run(['git','-C',str(repo),'commit','-qm','fixture next'],check=True)
+    head=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD']).decode().strip()
+    active=w/'active';active.mkdir();(active/'a').write_bytes(b'old active')
+    closed=w/'closed';closed.mkdir();(closed/'c').write_bytes(b'closed original')
+    cfg=tmp/'scope.json'
+    c={'schema':m.BASE_SCHEMA,'canonical_repo':'{workspace}/repo','shared_discovery':{'prefixes':[],'volume_candidate_pattern':'^never$','volume_role_pattern':'^never$','extra_names':[]},'recovery_dirs':{'recovery/active':'{workspace}/active','recovery/closed':'{workspace}/closed'},'recovery_files':{},'retired_roots':[]}
+    cfg.write_text(json.dumps(c))
+    base=tmp/'base.tar.gz';fixture_archive(base,{'recovery/active/a':b'old active','recovery/closed/c':b'closed original'})
+    prefix=['--workspace',w,'--shared',shared,'--scope',cfg]
+    common=['--base',base,'--base-drive-id','BASE','--base-sha256',m.sha(base.read_bytes())]
+    bundle=tmp/'increment.bundle'
+    gb=json.loads(run(*prefix,'git-bundle','--base',prior_head,'--target',head,'--output',bundle))
+    check('generic Git bundle uses exact prerequisite and target',gb['prerequisite']==prior_head and gb['target']==head and gb['verified'])
+    check('generic Git bundle is materialized',bundle.is_file() and bundle.stat().st_size>0)
+
+    d1=tmp/'delta1.tar.gz'
+    out=json.loads(run(*prefix,'increment',*common,'--formal-base',head,'--stamp','20261102-0001','--output',d1))
+    check('legacy bootstrap + increment',out['formal_base']==head)
+    check('delta member verification',json.loads(run('verify',d1))['verified_members']>=3)
+    meta=m.read_manifest(d1);check('flat index created',meta['schema']==m.SCHEMA and 'active_index' in meta)
+    c['retired_roots']=[{'prefix':'recovery/closed','evidence':'Synthetic exact closure and dependency release'}];cfg.write_text(json.dumps(c))
+    (active/'a').write_bytes(b'new active');(closed/'new').write_bytes(b'do not back up')
+    d2=tmp/'delta2.tar.gz'
+    run(*prefix,'increment',*common,'--parent-delta',d1,'D1','--formal-base',head,'--stamp','20261102-0002','--output',d2)
+    meta=m.read_manifest(d2)
+    check('precise closed root excluded from new WIP',not any('recovery/closed' in x['path'] for x in meta['files']))
+    check('closed root excluded from active restore index',not any('recovery/closed' in k for k in meta['active_index']))
+    check('changed previous bytes preserved',any(x['path'].endswith('recovery/active/a') and x['path'].startswith('prior-wip/') for x in meta['files']))
+    d3=tmp/'delta3.tar.gz'
+    run(*prefix,'increment',*common,'--parent-delta',d1,'D1','--parent-delta',d2,'D2','--formal-base',head,'--stamp','20261102-0003','--output',d3)
+    meta3=m.read_manifest(d3)
+    check('unchanged payloads inherited without repeated content hash',meta3['incremental_reuse']['unchanged_payloads_not_rehashed']>=3)
+    check('unchanged content not re-emitted',not any(x['path']=='recovery/active/a' for x in meta3['files']))
+    outdir=tmp/'restore';run(*prefix,'restore',*common,'--parent-delta',d1,'D1','--parent-delta',d2,'D2','--parent-delta',d3,'D3','--output',outdir)
+    check('new separate scratch restores latest bytes',(outdir/'recovery/active/a').read_bytes()==b'new active')
+    check('closed copies not restored in active WIP view',not (outdir/'recovery/closed').exists())
+    merged=tmp/'consolidated.tar.gz';run(*prefix,'consolidate',*common,'--parent-delta',d1,'D1','--parent-delta',d2,'D2','--parent-delta',d3,'D3','--formal-base',head,'--stamp','20261102-0004','--output',merged)
+    mergedmeta=m.read_manifest(merged);check('natural consolidation resets chain',mergedmeta['required_wip_base'] is None and mergedmeta['required_wip_deltas']==[])
+    final=tmp/'restored-consolidated';run(*prefix,'restore','--base',merged,'--base-drive-id','MERGED','--base-sha256',m.sha(merged.read_bytes()),'--output',final)
+    check('single consolidated restore works',(final/'recovery/active/a').read_bytes()==b'new active')
+    check('prior actual byte version retained',any(p.read_bytes()==b'old active' for p in (final/'prior-wip').rglob('*') if p.is_file()))
+    try:
+        m.safe('../escape')
+    except ValueError:check('unsafe archive path rejected',True)
+    else:raise AssertionError('path escape allowed')
+    bad=tmp/'bad.tar.gz';bad.write_bytes(base.read_bytes()+b'bad')
+    fail=subprocess.run(['python',str(ROOT/'m5_backup.py'),*map(str,prefix),'restore','--base',str(bad),'--base-drive-id','BAD','--base-sha256',m.sha(base.read_bytes()),'--output',str(tmp/'bad-restore')],capture_output=True)
+    check('changed ancestor SHA rejected before restore',fail.returncode!=0 and not (tmp/'bad-restore').exists())
+    require_head=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD']).decode().strip()
+    check('synthetic canonical boundary unmodified',require_head==head)
+(ROOT/'test-results.json').write_text(json.dumps({'passed':checks,'count':len(checks),'scope':'Small synthetic byte transport only; no canonical project writes, uploads, literary adjudication or full real restore.'},indent=2)+'\n')
+print(json.dumps({'passed':len(checks)}))
