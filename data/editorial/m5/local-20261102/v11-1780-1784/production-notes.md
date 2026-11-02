@@ -158,3 +158,61 @@ PLACES143/NOM1168 fullcurrent and originalAY225: realm of incense worship, clear
 P3Evenifmemoriesdonotawaken preserves condition not a promisedawakening. P6 source门外 disappearance remains outsidegate, P7–8 uncertainty aboutSitunan'sprincelybirth stays. P17 killingspare is WangLin/narrator's localjudgment, not translator's moralcertification. P21 cultivationpeakEmptiness-Spirit distinguished fromlateEmptiness-Mysterycombatstrength. P26 occasionalblackblood notcontinuous; P27 breathinghealing not everybreathquantification. P31 chillinglycold not moralmerciless. P34fearidiom not literalspiritannihilation. P41lastwordsheard leads sealing/storage, not death. P48hundredyearrecovery andstrivingshorten coexist. P50P note carries actualsourceinterpretation; P53 sendsrebirth notkills. Allthese remain originalP responsibility, not ascribed to the two-objectA.
 
 Complete53 draft now ready with no remaininglocalhold. Onlytitle andP50joint have this specific independentA; remainingwork/roots andwholefullreview are originalP responsibility. No new mechanicalQA/scripts/diffs or repeatfullread; root's existing intake will perform technicalreceipt. 1782P15and1784P42 remain separate realholds, not released here. V11tail scope ends1784.
+
+
+## Delivery 04 — SU-001782 / 显示第1791章，完整53段最终draft
+
+原 P `/root/resume_1331_1338_drafts`，2026-11-02 UTC11:01。首次准确 final 确认：候选 `v11-1780-1784-resumed/SU-001782-r2.json`，**19122 B / 0E7A84AF4001567BD8D12FC336F646A11F3CFAFC2E33DFD164F10546499C7532**，正式目标 `translation/en/units/SU-001782.json`。过程目标为本批 `production-notes.md`，严格保留此前27690 B全部前缀。这是1782首次完整稿接收，不是替换已装正式稿；整章仍M5 draft，非whole accepted。题名 **Four Spirits Pave the Way; Dreaming the Dao Is at Hand** 仍由原P承担本职责任，不冒五对象A签过标题。
+
+### 实际读责与修订范围
+
+全53中文实读10:04:15；英文初稿10:17完成；逐段源英核10:18:04–10:18:34；独立连续英语读10:18:51。后来完整读1781 C/A而改变新四名的数序选择，未冻结pinyin草稿另件保；四兵补P原样正式提交前，新名置入本完整候选并局部复读。这些实际有效核读继承，不重新宣称又读完整53或284。
+
+原五对象C/A于10:51:37完整实读，四兵准、P15返。自己的P15 P2于10:52生产确认，10:53:07再实际读P14–16源英衔接；新C2/A2于10:59:54完整实读。现在r2仅P15英语与完整必注两个字段变更，四兵及其余所有原字段不动。旧完整JSON、Long原联合及全部原分歧保留。
+
+Native unit critical `4A7FE86E39104A29A0340904ECD1B1C6C7961150D4E823055898BF4C1412C216`，显示1791/occurrence1；whole Chinese `B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。题与53个段级patch列表均实际核为空，不从unit.patch推全段。中文没有改写。
+
+### 实际完整有效链
+
+下列均相对本批正式 `local-issues/`：
+- `producer/1782-four-weapons-P-supplement.md`，10124 B / `1031427FCEA05FF64579E95705EAE4AB8933C479683A854975C222C9375BA8BE`。
+- `producer/1782-slow-long-road-P.md`，4081 B / `BA882E309F2589B24246619FFD3E32F1933442F6962BFA64190EF289711299F6`。
+- `counter-review/1782-local-joints-C.md`，17146 B / `F8E2C893AB669AAE643644B0C39D7FDD0378FD6A6B2D4F111B377EADFC012E43`。
+- `adjudication/1782-local-joints-A.md`，18164 B / `D2E94A0C5E1A1645EBE208CD02BC2DD50F00D54AA1B8C2779C81905F529C2609`。
+- `producer-successor/1782-P15-P2.md`，6194 B / `6B2E166E3DF22BEC6A1BAF6E813E9996DD2859B7E055C8BF3DF4B99A1E37AD42`。
+- `counter-review/1782-P15-C2.md`，8607 B / `950F981BDEFE4AEA512D72EFC32202F0118E5D148909F84DB5BFDBC2BFC2C301`。
+- `adjudication/1782-P15-A2.md`，9067 B / `593978A4B72EE181CCAC1BCDAA29FDF0A9D3C48A9BBD82169D24ECA130D98E65`。
+
+原A分别接受P1/P7/P12/P16四完整英文及确定无注，拒原P15；A2只接受新P15整293 B EN＋209 B mandatory note，不追认Long。P15源line109075/hash `5FE25B9CB0B837F15458811638C1EB871C9EB76816D164552A8F021581D5AEED`。接受的英文字段hash `3F63DA991EDAC90338E5E9AC7204DF1825CCABA00836CF18E583A993D23A0C37`、注字段hash `6F88039F2DDF160213B34CCAE60D95CD1BCC3092B5D175DC7360CC140904DE44`，是有效A2字段指纹，不是整文件锁。P15是本候选唯一文学段注，其余52段无注，native不造null。
+
+### P15真实改变判断，保所有成本
+
+原Long路线确有深裂缝、数万丈龙路、冰和剑气沿纵深铺展等正面证据，且英语流畅；但这些只能证明长路意象，不能排慢行。长与慢可并存，源路代行程比另读一个漫字更少承担。我实质接受这个比较，不是把审稿人的方向词机械贴进去。
+
+新 **Though passage along the road was slow** 保速度与让步，不加might/perhaps削弱源肯定，也不把叙述过去时was写成全程已经测量、旅人已抵达。passage本有空间/过程歧义，但along the road和slow使通行读法自然优先，不造第二条路。新从句的passage主语令后句it回指road比旧句略松；首句持续建立路的构造与防护，从句再明写the road，defended承同一路，C2/A2实际审过此完整句法而接受成本。
+
+**gave it an edge** 仍有剑锋/优势双义，不另造实体路刀；**apart from the laws of Xiangang** 留规则这个例外，**every possible mishap** 与 **greatly reducing the danger** 不合成零风险。P14玄罗的保证、P15叙述减险与P16继续抗规则三个声口/功能并存，不由译者调成一种绝对保证。入口瞬间消失与梦道准备时间不等全程速度证明。
+
+新209 B整注明确源慢慢、当前通行义、漫漫仍可能却未采用；它不否认道路可以很长，不假造另一见证或patch。旧where this translation reads漫漫整注不得沿用。无注更流畅且正文现在可独立成立，是实际强对手；现必注保本处异常搭配与真实另一读法，阅读中断成本被实际接受。不得删/缩注再称同一A2联合。旧Long理由与拒史均保。
+
+### 四兵各完整无注联合的实质限制
+
+**P1 Dragon Emperor Whip**：承1781同兽之魂、身、骨炼兵及现龙缩鞭，不是另一个皇帝的武器或完整复活。右手抬起、前挥、呼啸、幽光、如巨龙冲门并抽里面均在；反复方向叙述不增第二次独立抽击，不改后P4九下。门属Abode World，门不是全世界。它是本案独立完整句接受，不是从1781题名自动衍生。
+
+**P7 Mountain Yao Heaven-Two**：山/妖与Spirit of的灵分层保留。Mountain Spirit熟悉但压平两层；Mountain Demon可读但更强凶恶预设，均真实竞争。Yao陌生成本由随即幻景/雪山及炼制说明约束，不扩成全书妖必保音。双手间Thunder rolled是声响，不增天上雷暴或闪电；幻景和立刻都保。
+
+**P12 Sword Immortal Heaven-Three**：可能先令人听成剑修，是源先人格化、同句再现掌大剑的实际代价；Immortal Sword更早指器但改剑仙关系。未把供魂众仙合成一个名天三的人复活。左手、眉心、裂缝、紫光、掌大剑的次序与指代保持。
+
+**P16 Wind Devil Heaven-Four**：保风/魔但不凭风字补气流。Wind Demon较流畅且减某些宗教联想，是真对手；当前紧邻P18–19邪念凝成有灵智、又明非古魔，使Devil可与普通devil qi当地回认，不冒Ancient Demon族类。不是撒旦或新神学体系；Wind Fiend亦有性情评价偏重成本。1696哲学true demon局部A不自动扩到本新名。准备仍继续、off-continent rebirth、chief concern与withstand规则均按原全句，未说无需到大陆或已克服法则。
+
+Heaven-One/Two/Three/Four保数序而非实力排行、制成先后或宗教宇宙论；P20最强三兵不能把Four变第四强。Spirit of、玄罗自名与command/manifest保灵的呼告、权威和显现，不添复活、传送、自愿来临。老夫字面年龄有压缩，由庄严自名声口部分承担。四原无注全段均被本1782 A独立审裁，没有借1781 A预签。
+
+### 已准根及原P其余文学责任
+
+本轮已实际读的TITLES89/NOM1272完整current＋原AY318，支持九阳尊全形/一员 **one of the Great Heavenly Venerables of the Nine Suns**，不套物理九日或古今固定席位；TITLES86保Great Heavenly Venerable。TECH108/NOM1169完整current＋原BZ selections L110/use-rules L42/L52支持此自创 **Dreaming the Dao**，不说每次都种心魔。标题Is at Hand取此时可用，不表示永恒存在。
+
+MATERIALS88原producer L97 blood essence；OTHER25 Daogu aura与ORG107 Daogu lineage分开；CULTURE38 domain为个人道悟而非普通空间；ABILITIES1 supernatural power(s)按实际类型，不扫改全部art/divine。PLACES146 Xiangang Continent、149 Abode World、CULTURE92 laws of Xiangang自然规则、PERSONS87 Xuanluo同owner，沿已实读完整有效P/C/A条件继承；精确原件路径在本前两次delivery的有效根记录保持，不冒英语precedents excluded为定名许可。
+
+未冻自核修文均属原P，不冒局部A：P3快速收缩不添已闭；P14凶煞不添杀戮事件；P21物能成印不换施事为玄罗；P32问句保；P11备好道路与P23完成转生分阶段。P19三次转生/三十六亿原数保；P20三最强与P25四件极强不强齐排名；P22记忆掩藏限定、P33梦记几乎真实而非造世界、P45似有深意不认证情爱、P48两或许不许诺重逢。这些只是全稿作者责任，不称A另审剩余48段。
+
+完整53无剩余局部hold，first final可交root标准技术接收。既有效文学双核和未变认可继承，不新造机械QA/diff脚本或事后作者cmp。1780/81/83已正式，唯一1784P42仍独立待链；不越1785、不M6/M7。
