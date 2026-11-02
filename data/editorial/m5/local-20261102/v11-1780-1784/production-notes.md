@@ -63,3 +63,45 @@
 本人首次确认上列完整r2字节锁、正式英文目标与本production首版目标。完整58双核、实际有效P20链已闭，**ready供root标准接**；不把待接说成已装、不写whole accepted。旧SU-001780.json及原P/C/A原字节保留。未冻原稿独立P5/P9等自核恢复与P20后继责任区分；P2说“其他57不改”限定它自身两个字段后继，不掩盖此前未冻自核实际修改。
 
 1781完整58双核已完仅P41/P54后继待；1782完整53双核已完，新四载体补P及P15慢慢解释分别待；1783/1784仍待本职完成，皆不夹此首稿放行。无全量机械QA/cmp/新脚本；未变首次确认由root技术接收继承，真实字节/目标变才回原作者。
+
+
+## Delivery 02 — SU-001781 / actual chapter1790, complete58 final draft
+
+Original P `/root/resume_1331_1338_drafts`, 2026-11-02 UTC10:39. First exact final confirmation: candidate `v11-1780-1784-resumed/SU-001781-r2.json` → `translation/en/units/SU-001781.json`, **19707 B / 4EB0F95FC88D628A228C21376B4D96F91575E48B51EACCA13FAA51CEF6F3954D**. Title **The Dragon Emperor Appears; Xiangang Opens**. Not whole-unit accepted; root remains sole installer. This addition preserves the original9573-byte production prefix, including1780 signed history. Actual1780 installation receipt received; no duplicate authorcmp/QA.
+
+### Actual literary work and source
+
+Native whole Chinese58 read09:56:37, all58 source–English comparison10:05:59, separate continuous English reading10:06:31. Existing complete review is inherited; this final does not pretend another full review. At10:38:22 I actually read complete P2/C2/A2 and reread the two final changed paragraphs in their source/English context. Only P41/P54 each Tianyi→Heaven-One changes this final versus the retained original wholeJSON. The old whole and original P/C/A remain; title acceptance is inherited from A1, not newly adjudicated by A2.
+
+Source current unit critical `6D78B6901245AACC366A836AE7BAD87939220708F1B0595FE691EA7CAD0744B4`, wholeChinese B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0. Actual display1790/occurrence1. I checked paragraph patch lists, not just emptyunitpatch: P8 PATCH-GLOBAL-0150凭填→平添; P47 PATCH-GLOBAL-0134想象的到→想象得到. Other56 lists empty. No silent new Chinese correction.
+
+### Complete valid naming chain actually consumed
+
+Under `data/editorial/m5/local-20261102/v11-1780-1784/local-issues/`:
+- producer/1781-dragon-emperor-P.md8194B/7F5CDA8A6EE6525221108AB9DBEFDA561325C83CE40467D80F377E6E67AF3A31.
+- counter-review/1781-dragon-emperor-C.md13042B/D6B4F8AE42E0A7AFED6F71DD6693860DA832558B26D226A781B540B2235AFD96 and adjudication/1781-dragon-emperor-A.md13642B/0E51120C3F38CB0A8460676B9B9C704D3B03422367207B464AC14F498A549120, complete actual read10:22:11. Title accepted, both old Tianyi paragraphs rejected; old C alternative not a pre-approved P.
+- producer-successor/1781-P41-P54-P2.md5065B/F550D82D2E36F8F2E7C5FA51D54CC30556BBEE307CD99AEE0C0249EA7CA4AF97, my real changed judgment and two full carriers.
+- counter-review/1781-P41-P54-C2.md8163B/E3778F238442C15767285998631FCA733B2D72D49F46B57FF2A0245CBA9010CE.
+- adjudication/1781-P41-P54-A2.md8402B/5EE06161B4D42B1BC513FB525B10BC2918AA1ECF75F17C38E258C89510DED4A2.
+
+New C2/A2 accept exactly the two P2 full paragraphs, both **no note**. Their whole text has been applied, not a detached namehead. P41 source_line109040 / FFDF9377F06E237C3E94DC2D52FA92C05F26D3D6782A91780FF28AD798AB01EA; P54 source_line109053 /57F877F8109062509E7E7BCEDB48D9544D0C7671DEABBD963D0EB71FF7CE3FEF. Both no paragraphpatch. P54 opening quote continues intoP55; no closing quote invented.
+
+### Real change of judgment and limitations
+
+My old argument that no strength ranking was proved did not justify hiding a visible naming sequence. Native1782's parallel Two/Three/Four is positive evidence for numerical recognition without proving rank, manufacturing sequence or a unique heavenly deity. Heaven-One keeps the first numeral now, without pre-explaining subsequent names. Tianyi's brevity and Heavenly One's fluency are real competitors; the accepted form carries coined-title stiffness. Neither old Perfected Tianyi nor mythological assumptions licenses this beast/weapon name.
+
+P41 Spirit of keeps the addressed spirit attached to the same dragon object. Manifest is not resurrection, voluntary allegiance or a newly defined technical species of artifact spirit. Xuanluo's naming authority/command, power in his voice, renewed rumbling, countless ripples and sudden spinning vortex all remain. Seen from afar and seemed about to limit the apparent pull of the entire sky; it is not already swallowed. P54 identifies the present dragon as one of nine weapons, not strongest/first of nine; its eastern wilds origin and one-among-mightiest beasts remain. The later killing, taking soul, refining body and extractingbone/whip explanation is not brought forward. This is crown-imagery/continuous object, not a new dragon court. Both no-note states remain native omitted notes; no null or added mythology/numbering lecture. A2 does not approve1782 new complete carriers.
+
+### Actual existing roots and self-review responsibility
+
+Read full current ARTIFACTS10/NOM91 and actual original W187: Heaven-Defiance Bead, bare Heaven-Defiance where source bare; not old HeavenDefying. W348 ghost-faced sail is lowercase vessel sail, not banner/canvas; several weapon/root items were checked only as their actual items/conditions, not a license to all new objects. W exact retained `data/nomenclature/batches/attempts/m3-artifact-naming-20261007/three-natural-packages/artifact-naming.md`, E2F8873E0B71A12959B5545343580273CFA3BAEEFF70793A8539AD7958EEA8E7; valid original A B97E6888523DBF6D60B1280D069FF2EB9371D8CF78C63A47F2FB42FD632A560B inherited from actual prior complete reading.
+
+TITLES65 current+AY307 supports Ruling Venerable, not Palm; original AY retained `M3-titles-20261007-local-issues/original-evidence/01a1154b-065c-7313-91c7-d8c2073b81ee/producer.md` A41EF6D7F488A4DDC883A6AE8C4C5193604C4DA62756666D61FA647CFD7AB405, valid A7BA062F77A19B9AF1892FC9B58EF44114F8A07A366E022F76A6AFA286811DAA6 inherited. OTHER25/NOM1195 Daogu aura fullcurrent andBP198 valid P/C/A, distinct fromORG107 Daogu lineage; MATERIALS88 originalproducer97 blood essence, OTHER5 baleful aura not coined BalefulQi. PERSONS82 current/originalinherited152 Chihunzi wholemononym, not CrimsonSoulMaster; old personA3415B2C2D81753D6548150B3CB2C43CF9FA16E29CE108C437821808AE61DE2C1 remains its bounded valid edge.
+
+PLACES92 wholecurrent andW468 supports Immortal Realm of Wind / locally Wind Realm; PLACES138 Dianluo Region is not a license for Primordial Starfield, andPLACES146 Xiangang Continent remains the continent. W exact retained `M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md` B2512546D88AE5277E11EB1612C416BE17F8DEF43E0B1C15362B9D296455C6EE; oldA4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93 inherited within actualowner. Own1542–44 valid four-symbol chain supplies matching Vermilion Bird battle general, not planet or emperor conflation. AY243's1781 death/succession inference is inference, not omniscient proof of the first general's fate.
+
+Unfrozen author self-edits before final full read are not independent A rulings: P13 Daogu aura; P19 Ruling Venerable and firm will; P22 bareHeaven-Defiance; P55 current has mid-stage Emptiness-Tribulation strength rather than past capability. P40 conjunction was corrected in the actualJSON after an attempted nonexistentfilename failed; resolved before delivery, not a second formal revision. P14 perhaps until life's end retains mortality horizon, not death guarantee. P42 reads source相同 as similarity/anotherworld, not silently相通 portal. P28dozenslights andP33fewerthan20people preserved separately, not reconciled. P54source claim andP55later explanation maintain narrative sequencing.
+
+### Final readiness boundary
+
+All58 paragraphs are complete, original bilingual and independent English reviews remain effective; only necessary changed-joint rereading occurred. There are no remaining1781 local holds. The full unit remains M5 draft, with only title/P41/P54 independently accepted; upstream/root inheritance and remaining sentences remain original producer responsibility. 1782–84 not released by this item. No new mechanical tools, repeatQA or author post-installcmp required. Root may perform its existing technical intake against this first exact final file and formal target.
