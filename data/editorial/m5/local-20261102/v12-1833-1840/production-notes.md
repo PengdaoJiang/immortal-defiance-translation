@@ -72,3 +72,53 @@ Specific ordinary literary decisions remain my own rather than local A's signatu
 This first final releases SU1833 alone,50paragraphs. SU1834 full54 and SU1835 full56 have actual source-English and separate continuous-English passes, but are still not ready:1834P39 is under an independent source-surface chain;1835P38 has the separate local Boundless School same-name/unknown-affiliation case. Their material/guard recurrences can now be assessed by this original P under the actual newly accepted name conditions; the A did not sign those later sentences in advance. SU1836–1840 have native sources saved and counts/patches recorded, not falsely reported as fully translated or double-read.
 
 Root remains the sole formal installer/committer. This dossier and whole are first exact confirmations, not proof of completed installation. No post-receipt author cmp or duplicate same-state QA is required. No new range, assistant, desktop action, backup, M6/M7 or external English novel has been used.
+
+---
+# Delivery 02 — SU1834 complete draft / original P final
+
+producer_task_id: /root/resume_1331_1338_drafts
+confirmed_at_utc: 2026-11-02T15:12:32Z
+formal_target: data/editorial/m5/local-20261102/v12-1833-1840/production-notes.md
+english_formal_target: translation/en/units/SU-001834.json
+
+## Exact complete object and actual work
+
+Candidate `[historical staging path omitted]`, **18540 B / 89977CA18E2145901EDFAECB05DA388903C1BFD38953BE0DFA330721678732B6**; title **Breakthrough!** Complete54 source-bound segments, draft status, P39's mandatory note present and every other segment notes key absent. This is its first complete final confirmation for the stated formal target, not a revision to an already installed unit. No English or annotation changed on consuming the independent acceptance.
+
+Native SU-001834 is display1843《突破！》, occurrence1,54 paragraphs, critical SHA256 `87E7093EF5715EE54EA33CB95566DFC1B761F984E80032BC943639235A7E3D59`. Source histories and whole-critical binding are those already recorded above. Actual paragraph patch P27 is PATCH-GLOBAL-0100: 至始至终→自始至终. 非绿魔洲 was already present; the earlier held-production shorthand is not an account of the patch. No Chinese was changed here. P39 itself has no patch and still reads一般.
+
+Full native Chinese, paired source-English reading and a separate uninterrupted English reading were completed before/at14:46UTC on2026-11-02, as contemporaneously recorded in the candidate held-production file. Those original full54 readings remain effective. At15:12UTC I actually read the entire effective C and A, including the portion initially clipped from a combined tool output by reading that portion separately. I then reread the exact P39 joint and the actual later material/guard contexts P15/P19/P29/P42 against source. This was targeted intake, not a fabricated new full-chapter literary pass. The older held status remains historical, not the current final state.
+
+The original14795B production-notes-01-1833.md is retained as the complete byte prefix of this cumulative successor. Root has reported1833's actual standard installation; this section does not restamp its first confirmation or claim1834 has already been installed.
+
+## P39 effective independent joint
+
+Under this batch's `local-issues/`:
+
+- P `producer/1834-map-half-surface-P.md`,6291B / `A52B338C226597E955EF249A5F3C8F0BF0FDD0A350EC0EAB3E889CB1CD152293`, original P `/root/resume_1331_1338_drafts`.
+- C `counter-review/1834-map-half-surface-C.md`,12326B / `58BA35FE978E3E08494F51B86A727E23F4A72DD80CD78FF846B2E2C2A778A90C`, `/root/review_1834_map_surface`.
+- A `adjudication/1834-map-half-surface-A.md`,14951B / `2E9A77AE9FB384CAEBDC26BA874725196C10932B17AD25C280889A3D861A553B`, `/root/adjudicate_1834_map_surface`.
+
+Accurate adopted P39 English159B / `18DF7919C7C9BE8F1EF0DA329AA8E5FB68D90EE09E2546608CF2699F5FE954C5`, and mandatory whole note250B / `E69FBBDAD6D681866EC2BBF6A6110CF7B0D35026D87D52C6EAB792F6C165D01C`, remain the original full strings in the delivered JSON. Neither the local A nor this intake signs an unannotated version or a shortened note. The independent A covers this joint alone, not the other53 segments.
+
+Half is an interpretive identification of the already established blackened half-region. Its positive basis is the same sea/map relationship in P22–23, P33's other half, P38's return to the same woman and half-black sea, and P40's repeated half-region. It is not the dictionary meaning of一般, not a homophone proof of error, and not an assertion of exactly50.000percent throughout receding. P21's几乎大半 and P23's几乎一半 remain different approximations; the map is not recast as a modern precision instrument.
+
+The strongest omission alternative remains fully viable: simply describing the blackness receding would not necessarily expand it to the whole sea. I adopt the C/A's explicit limitation of my earlier overstrong reason. Current half earns its place by re-identifying the established region as the camera returns to the compass, not by pretending all other choices fail. A literal resemblance/status rendering of一般 also remains a real competitor; adding epistemic doubt about whether blackening occurred would have its own cost, but resemblance as a surface is not impossible. The current English chooses quantity and does not separately realize that resemblance layer.
+
+On the compass keeps the map/display relationship rather than physical ink on the entire instrument. Receding favors diminution over a word-for-word dispersal, without imposing direction or endpoint. Visibly/to the naked eye is slightly repetitive; sudden and the woman's response carry surprise while却见/居然 lose separate lexical realization. Almost made her gasp is not an actual gasp, unlike P38's actual hand trembling. Those whole-clause costs were explicitly accepted. The note states the exact source form and the contextual inference and denies Chinese emendation. It reveals an already defensible choice; it is not the evidence that makes the body valid.
+
+## Shared names: this producer's actual later-use responsibility
+
+The complete1833 three-name P/C/A listed in Delivery01 was actually consumed, with all owner distinctions and reductions, before applying the same roots here. This chapter's whole later sentences are not pre-signed by that earlier A.
+
+P15 repeats the same woman's named liquid, **the Liquid That Turns All Purity to Filth**, in an order to use it ahead of schedule. Same physical material, same rhetorical all, no new magical taxonomy or ritual guilt. P19's source shortens the name to万净化污; the English descriptively resumes **this liquid that turns purity to filth**, not a newly registered shorter capitalized title. It retains the speaker's prediction of death rather than proving universal efficacy. The source's different degree of naming is not flattened into repetition of the long name everywhere.
+
+P29 and P42 use **Green Demon guards** for the same compass-directed units, thirty squads and fifty squads respectively. Offensive duties and military connotations remain; lowercase alone is not the justification. These are not Green Demon emissaries or a demon species. P29'skill this— remains cut off by Wang Lin's disappearing point; P42's half of the several thousand does not retrospectively assign a fixed modern squad size. None of these four later full carriers needs an added reader note merely because the first-use chain has notes absent; their absence follows the actual unchanged type of named object and intelligible local speech, not a blanket rule.
+
+The chapter's ordinary compass and Pill Sea inherit the previously read ARTIFACTS43/PLACES167 complete current selections, owners and retained W445/464 and AY425/use-review conditions. The P39 A's read scope does not replace my earlier actual root work or certify all1834 uses. All valid exclusions remain, including distinct physical/remote compass objects, the map's limited report, white dots as non-Green-Demon rather than automatically all Celestial Bull people, and the sea versus half-pill distinction.
+
+## Ordinary whole responsibility and stop
+
+The human generals retain their already read Four Symbols chain; beast-word names do not make them animals. School of the Seven Ways, Abode World and Xiangang Continent keep their actual current forms. P4 retains the tree/wind image without inventing a filial-parent story; lifelong companions in the Dao are not made spouses. P6 recollection is White Tiger's speech. P12 green domination and a few white lights are not made a precise percentage. P21/P23 approximate quantities stay unequal. P22 no harm is the contextual sense of收到伤害, with no Chinese patch fabricated. P27–28 one speech and P29 the interrupted order stay connected. P31 数日 is not normalized to exactly two days. P36 thirty-six thousand pores, P38 actual trembling, P39 almost gasp, ninth water cycle and eighth Origin remain distinct. Restored flesh/body/primordial spirit and breakthrough retain their staged order; peak Emptiness-Spirit is not already Emptiness-Mystery. P54 remains the character's declaration, not editorial physics.
+
+Those decisions and the full54 literary responsibility remain the original producer's, not the local reviewers'. No new structural tool, same-state whole QA, repeated hash loop or post-receipt author cmp was used or requested. Root alone installs to the exact target.1835 remains held only for its independently submitted Boundless School local-owner use;1836's full draft has been written and is in its actual paired/continuous reading stage;1837–40 are not falsely called completed. No range extension, assistant, desktop, Git, backup, M6/M7 or existing English version was used.
