@@ -257,3 +257,67 @@ P47源无色仍译colorless，与前后五色矛盾保源、不私校；P60帝�
 ## 精确交接状态
 
 原held及root-restored均保。最终五原联合直接原样，不需任何新局部签名；六普通同殿字段属于未正式首稿的本职协调，不是formal replacement。顶层notes更新实际complete draft，其它源绑定/段ID不变。当前1961–64四稿已正式，1966本次首次交，不冒已安装；1965 P8与1967/1968真独立链继续等待，8/464既有完整双核不重复。
+
+
+# Delivery06 — SU1967 完整59稿首次final
+
+producer_task_id: /root/resume_1331_1338_drafts
+role: producer
+stage: M5
+scope_id: SU-001967
+confirmed_at_utc: 2026-11-03T13:23:32Z
+formal_target: translation/en/units/SU-001967.json
+candidate: [historical staging path omitted]
+bytes: 21334
+sha256: 96EC2B3B31C55788429EE4320EE44FCBBDF971B32CD3222E0A268C46E052F77C
+state: complete M5 draft, not accepted
+
+严格续notes05原35915 B前缀。root已实际接收1966全62并提交d6ea43f8，未变确认继承；本次仅首交1967完整59，不重确认前稿，不等1965/1968。原held及原P35 transport载体保留，首次准稿不是正式replacement。root唯一安装者，当前不冒已安装或accepted。
+
+## 源与实际完成读责
+
+SU1967/native第1976章《疯子！》、occurrence1，59段；题The Madman!保源人物称法，非医学诊断。critical BEACF4591C9E8DF91D2D34BEFE300A0433743D1EE778EBE0BB60BF23E2730989，anchor E5328F5C0525579E61C5CC8EFAA08E7E6BEC6343B8513633F52BBC8D652C21D6。整书critical B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0。12:30:37全中文、12:37:39–46全源英逐段及12:38:12独立连续英语读已实际完成，原P11目光/P12modal/P14施事普通自修在当轮连续读前完成。P29实际PATCH-GLOBAL-0001一摸一样→一模一样保，其余本11局部目标patch空，不扩为其它源面校字许可。
+
+13:12:07–15新完整消费正式1967-nicknames-fall-A/C及P35 P2；13:12:47新完整消费1967-charge-nonbeing-C/A；13:21:15新完整消费1967-three-source-surfaces-C/A。三组原P为本人实际制作的完整论证与载体，并非仅收摘要；本次11准联合精确查看、P34–38改点邻接英语实际顺读，同殿七处对应中文/英文实际复看。全59及8/464不重复核读，无新机械QA或作者post-cmp。
+
+## 第一组：招式与nonbeing的局部概念
+
+有效正式P/C/A均在本批local-issues：producer/1967-charge-nonbeing-P.md（5677 B / 4E11833BF690B2CE5B4503F1849703B64A955039BACFA97D8A55BA717A3605EC），counter-review/1967-charge-nonbeing-C.md（9763 B / 310F2A592B41E568A1BA3D6B27A6107D403294E160ED082C9DAA44C0247FEAF9），adjudication/1967-charge-nonbeing-A.md。原研究data/research/sources/reading-extracts/20261103-su1967-nonbeing.md（1739 B / 6E9B6BF813352A0A5DA7D5972069E0A72D8DE4EC60CC3F9569133EE4556CDFD0）实际访问边界不改。
+
+P22原22 B / 447CC245122E11D7234E91880C2C32A884F08CE1201027E820D2B061A90D3E2E，P28原234 B / F51F63685C154FD32A2792850C7B6111CE08F7B3F492676E4768BF8B70AFE091，P29原110 B / F09080B9D599D23CD34495B4A75D2E5636494D5E45E3D20347B9E591D507EB00均保缺notes键，不添null或空串。
+
+Celestial Bull Charge!的Charge由头顶双手、前撞及牛影两角撞击的连续动作担当，组件天牛真准不自动批准整术。Collision/Headbutt/Ram等有实际收益，现选保主动冲势但自身不写角；相邻实景承担其成本。无引号、say或shout，不造王林口诵或命真实牛冲锋，P26似巧合也不因此变故意袭国师。OTHER114/43和ART105完整条件沿本人真实旧读，牛影、魂甲、分魂、主魂与封身不混，散影不等主魂灭或真身脱封。
+
+P28把无列为大道一种并自释存在后失去；nonbeing保定义声口但带英语形而上学的抽象成本，nothingness/absence仍强竞争。a thing/we call的语法补足不生成学派或普遍共识，one form不等大道全部或新境阶。As说话中消影、unhurried悠悠、before him国师身前、like smoke比喻都保，不添实体烟。P29先有后消失与解释复述不删为摘要；his words就近国师，不写王林发明、天牛本体灭尽或全宇宙虚无。
+
+A所说明与1969 absence的真实接口已消费：该后锚为王林模糊感受、附254 B整注；此锚是国师正面命名兼现场自释，可分别局部选择，不建立两种道力或固定“无”专名两套。我未凭本A转述冒称本人另读1969原A全文，也未改邻章或删其注。原教育百科/国家教育研究院有生於無实读用于防止把小说先有后失反校为现实生成论，不证明小说借典或nonbeing唯一正译；CTEXT403未绕过、未声称读到原典全文。本次没有重复外访。
+
+## 第二组：昵称、假死动作与P35完整后继
+
+正式原P producer/1967-nicknames-fall-P.md（9736 B / 93D40ED05C0EEA7043FC29338B6AE184525A0D59C38857B38B021ABB78852E53）、后继producer-successor/1967-P35-formation-P2.md（3555 B / B656EAD490E67DA49982ACE4D80D5795900AB8E78DA214CDD28A0DF41EAE76CC）、counter-review/1967-nicknames-fall-C.md（16960 B / D435445C5D1A3FE33CCE0570813A2EF3537D9137C6EFFE745CE3405B1E0B2BC7）、adjudication/1967-nicknames-fall-A.md完整有效组合。
+
+唯一P35新202 B / FD5D2EF8454A5B723A26BFE690703F99BB1D4253A676FE0D4FB532DFBD7F4CA7、notes缺键；原198 B transport版本不追认。current FORMATIONS4/NOM157/TERM0117/REND004441的完整P/C/A与原操作明确teleportation formation，非旧Transport可并列。本人12:48–49实际读原form-renderings6、decisions54、handoff及C/D2必要条件、完整旧A 01CE8576A62D41E95F68BF9F03F5569953EA4D51F8DEA6555709AE644BAC0309，具体访问限度留在P2。这里九门外阵光中出现一群人符合传送机制，不承诺距离、人数、能源或自由宫禁。C读时另件1965-P8-P2缺件不作为本锚准据，root13:13明确补接该件2e3ba2eb；本P35依直接有效根及自身C/A准，不待未闭1965来代签。
+
+Little Red/Green/White/Blue保平行亲昵而轻慢的使唤，音写仍真反案。Green缩青谱域，不因Blue并列逻辑排除Azure，不把青衣少年自动配Little Green，更不替四人编服色/年龄/身份。P35仍先只列名，P40呼告并踢许立国才落实Little Red于他；不合其它兽类Little Red owner。开道是命人让路，不是开空间术；原P34续引语到P35的段首开号/句末闭号不改。
+
+P40原541 B / 2E3933FB0A1BC73F19C721CE459E0D12A32DA7ED0AC6AC3BF626DA2CCE03E0DF＋252 B整必注 / D866B73FA9A9BB788CD985693060E8480EF63BB75ABCA5AF8B1FD1F722C4C500。到底→fell to the ground靠P44地上/P55依旧倒地等连续位置，不能证跌落恰在这两字或字已校。注明确补动作不稳由原两字表达，convulsed/lay motionless也是真减量反案。吐一口血、两手抓痛处、做出豁出去样子都保，不认证真死、昏厥/骨折或青年知其假死。make you pay是威胁不是财务交易，回去后处罚未实施。
+
+P48原284 B / 19C86A2CADBED421781858D64145F8A419F9F61105489EBA7888B35581251E16；P49原235 B / 8CF3103475DE255AACA8A155FAC58CA4E2F2D510362C9967E3CC68B31E55B455；P53原300 B / 6A2AD13671751DB5F47607F34044459754B9EE280CCD5D04681C497B5E627227，三者缺notes键。选妃是猜问，old man Luo是现场粗熟姓式称呼不并别罗姓；wilted调侃老衰不真植物。Little Blossom保花意和小称，但花花重叠声音减损，Little Flower-Flower/Xiaohuahua均真反案。my与grandfather保角色所说亲近和祖孙，不增配偶/女儿/恋人/性别。Damn it不生真实祖母，扇风非武器。P53误指国师欺负老者仍在人物引语，未替他改正确王林；少年抱腿、青年拖少年、as though要掐死都不升级已扼颈或死亡。1968同场实际后用只能承这些有限指称条件，不能借此预签其新Luo Gong/Fiend联合。
+
+## 第三组：三个源面解释和完整必注
+
+正式producer/1967-three-source-surfaces-P.md（5828 B / F04564204C11475CE56EF2DD32B483C2D2EF76D7BF1AA898778854D784E87320）、counter-review/1967-three-source-surfaces-C.md（10378 B / 93EC0387E2895A9EBB2C85EBF9BE9D664F621DC76AEB4BC7E31B1D9EF4BF2812）、adjudication/1967-three-source-surfaces-A.md原三联合接受，无新正文返修。
+
+P33 146 B EN / 1E4CC28051A0E42C72279E7FF4591EE2E9D366B8C216729A0C1D731F0E8CB2A3＋219 B注 / F420BDD2300491423A065093DFD0794BFC8DE2A8C9988EA98D7C1BAF1209B8AB。不泛有人→some只保有人最低肯定，潜在不乏/数量强调损失真实，不由总场数万证明察觉者多。All of them回紧邻注意者，不扩全广场；at once/群体皱眉不增认出身份或敌意。注arrival由接下来出现说明，不是正文提前实名来者，不把不泛校不乏。
+
+P39 198 B EN / F2F7003643D466F3C358E8EBEF7D627D701A2F9C6605112099F439B37CDE10AB＋247 B注 / CE402C1D9FE6CAE0F8E1E4514F29E34FF5EABD2ABB3671CBC57BA06A2CFC4936。doesn't mean a damn thing是对皇宫礼禁顾忌的蔑视，不是宫殿不存在或王朝无权的全知结论；prince/you lackey和粗话整体保老子声口，非老子哲人/父亲。原鸟图像和算了不顺被语域替代，To hell with、A bird、nothing各有所长，不认证damn为鸟唯一等价。A本人新增MOE鸟条粗秽/禽类双义证据已据完整裁决消费，我没有冒自己新外访。原注literally involving a bird仅表层普通字义，不能扩大成鸟字没有粗话用法或本句必读某音/器官。抓推施事青年、受事少年不变。
+
+P47 148 B EN / 604ABC367EE33AD0C3647DC9835E841B73B2C4F2DBD6B5094BDBD3F38C50842A＋248 B注 / 9C56842AA8ACB5D2D207D1DCE55F77477C2CAC85F6DAE83F901BEF264F766A08。得以→pleased with himself靠嚣张/大摇大摆和连续参见，不因通常得意搭配而校中文；得以能力义仍被舍弃，不添超凡成就。immensely保程度，不增笑容；他自满与旁人苦笑退让可并存，greetings不证众人真心拥戴。kept muttering边走边嘀咕不提前补P48话。三注均完整随段，不能因另外昵称注已在而合并或删。
+
+## 普通后用、组合边界
+
+本稿P3/P7/P25/P32/P50/P55/P56原即Hall of the Immortal Way，本次未改字节。实际回看对应源及英语：帝从殿内发声、国师在殿前、牛影冲殿外、叫嚷走向及帝制止，均同一封典空间。两真旧根ORG131/NOM1425与PLACES180/NOM1427的完整条件及1965有效同场P51新联合已消费，选择原同殿名由本人承担，不把三组1967A扩成普通七段批准。上玄道照Shangxuandao源序，P56道非局部短呼与PERSONS80实际条件保持，不类推连姓拆名。
+
+最终与原held相比仅P35.en由198 B替为202 B准确完整P2，另外58段及四条必注字段原字节保；顶层notes从held改complete draft。源、patch、段ID不变，七个局部无注仍缺键。普通已读准根不重审，原whole/P35旧联合和全部C/A历史保。
+
+当前本批1961–64及1966五稿294段已实际正式；1967本次首交59，尚不计已装。1965 P8后继已接原链，1968两组各待独立处分；原8/464双核全有效，未跨新范围。
