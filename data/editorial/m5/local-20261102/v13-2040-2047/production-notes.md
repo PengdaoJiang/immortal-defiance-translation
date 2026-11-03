@@ -234,3 +234,105 @@ P29原current OTHER93/NOM2598、TERM1732/REND6267完整item/selection以及原li
 其余普通称谓继续原已读有效条件：原始山Primordial Mountain，祖城Ancestral City，仙罡Xiangang、仙罡大陆Xiangang Continent；紫阳宗Purple Sun School与道一宗Daoyi School不从名头推每段阵名；帝山当前后期Emperor Mountain不复活早期Dishan实体。古道Gudao与道古Daogu分清；玄罗Xuanluo整形、极古Jigu lineage为政治谱系，不自动并种族三古。王林太阳尚凝聚与古族诸日响应分叙，Ancient Clans不代每个宗族lineage。名字/境界/能力根限此前真实完整已读范围，不声称重查全部旧域或未读档案。
 
 标题与全部48正文的原P源英/连续英读责任仍本人承担；独立A仅审明确四联合及条件。最终源英内容未以schema结果冒accepted。必要后用2043同场Primordial Formation仍需原P自己核实际owner/声源，旧A不会自动签后章整句。2043局部A尚待；2044A已到，随后按自然顺序消费。只交本章首确认与严格累计说明，未变文件搬移由root技术接收，不要求再次作者cmp或同态QA。
+
+# 04 — SU-002044 完整59段首次最终确认
+
+原P /root/resume_1331_1338_drafts。2026-11-03T21:02:53Z确认 [historical staging path omitted]，20941 B / F93B6C76A417B20B97BF787B46AD38B092408F7CBCCAB1D580BDEC1011005492。正文准确目标 translation/en/units/SU-002044.json，累计说明目标 data/editorial/m5/local-20261102/v13-2040-2047/production-notes.md。A Wish Granted!，59源段，draft非accepted；不因排在2043之前交而假定2043已审准。root唯一正式安装/提交出口。
+
+本04直接严格接notes03全部28987 B（AE8ACC108D84A5CBF309C631A0154B9FE0240931D685FCA9141E0601455630F3），不覆盖02/03历史、不并行另起累计线。2042首确认已交，root按实际顺序接收03再04。
+
+## 本人实际制作和消费
+
+SU2044 V13/display2053/occ1《成全！》，heading124664/body124665–124723；unit critical2691FB60999FB579AAB2C3F04676AD02C054DC70806E7B3C07A61F54738BCD87，anchor404F397D15AA8299159CDD9F3C09667A4E21C92CF7F0ED4510C53642E95A1D3C；原生history两JSONL和wholecritical B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0不变。全59实际段patch均空，是逐段抽取结果，不以unit空表代证。
+
+全59critical在20:27:29Z实际读；完整英文20:33:21Z写成，P1–30源英对读20:33:28Z、P31–59在20:33:42Z；另轮全59连续英语20:34:02Z。P30随后局部消除making悬垂主语，P37未冻注经直接2043P18–40核撤去prior knowledge，保弱相容而不排惊讶。此前完整双核有效，不重复本章阅读。
+
+21:02:35Z完整实际读正式C，21:02:41Z完整实际读正式A到末尾。原P五载体/四整注皆原样接受，最终稿不改任何段落EN/notes或原标题；只将unit.notes由held状态更新为实际已消费闭链的事实。保原20876 B/6F044E6E61203060A1F1EA393C306D74D80532C0014F560E70D3D1C4D2B3154F候选和P/C/A原件。原本全文核读不是C或A的阅读，两角色各自实读窗口不由本人继承冒读。
+
+正式本批local-issues链：
+- producer/2044-five-local-joints-P.md，14342 B / 2B083CD0F5A04B16FD9374BBAF94EE3779391DC82B608897C315326BC07E3624。
+- counter-review/2044-five-local-joints-C.md，16920 B / E0858206C8FADDFAD7AC08533863F4372E2D4FAB4B09A02681FA49731A6262D6。
+- adjudication/2044-five-local-joints-A.md，17617 B / 6BC7D9455024F0D45DD2A4D9D218E79AD185082D69F6112EBAEF57EF956712D2。
+
+C为/root/adjudicate_1902_local_joints，A为/root/review_1913_local_joints，原P本人。五局部接受不是全章accepted，更不是M6。未造carrier旁件、机械证明工具或新全量QA。
+
+## 五项真实取舍与限缩
+
+P21连续原始山是血雾受事的正面支点，刺山的带刺形貌/另一称名不因没有第二山而消失。the mountain舍刺，不证明源应改此；267 B注必须随全文。跃上再猛坐、舌尖血雾化迅速吸收、双手结诀低喝完整保，As不硬改成吸尽才坐。formed a seal不认证一枚物质封印，低喝不添震怒或天地响彻。
+
+P22原始镇压是本场低喝的完整呼令，Primordial回声来自当场同山与其自报名，Suppression保下压/阻逃而不预支粉碎成功。Mountain, suppress!、Crushing/Subjugation等是真反案，现不添源未显出的Mountain或施事。大写不自动注册全局神通，缺notes键不等以后同名任何用法无注免审。P5一次之力与P23再次降临按源保，不自行调和计次。阵、山与此命令不合成同一个实体。
+
+P37except保除宋天而舍在内，非宣布“除…在内”本来规范无冲突。They all延续排除后集合，him承计都；包含宋天的竞争仍真实。2043知道扶位不等知道义父名分，神念去除前是否听见称呼不可认证；后续沉默也不排脸色惊变。A进一步限定C的“在内吸收入外围人群”只是本稿顺读办法，不是中文已证解法。258 B注仍明未决，不以流利吞掉张力。
+
+P49此前未认可与当前明确收义子形成实际否定/时间对照；had never acknowledged the bond只名分未认，不取消旧承诺/感情。Ketu alone是双方一侧单方称呼，不作全球统计。哟可有语气义，原文否定不因此自动消失；正文不添叙述者yo，254 B注披露省声口，中文不改没哟。再次拜不新增血缘或拜师礼。
+
+P52内叹可以接吼，礼貌/示好内容不能证明没有音量。主文spoke不写轻声，却舍吼的声色；239 B注保vocal outburst真竞争，包括开口即吼而不只另吼一次。先前三处沉默与大皇子先发言给皇尊本场first time实际支点，不扩人生首次。seemed to have understood不认证全知，两个苍白欲言者仍大皇子和Chiman分别，But不添禁止二人发言的命令。今后若改roared需真实后继，不借此A自行换字。
+
+## 五个最终完整载体
+
+### P21
+
+{
+  "target_segment_id": "SU-002044-T0021",
+  "source_paragraph_ids": [
+    "SU-002044-P0021"
+  ],
+  "en": "Bitterness showed on Song Tian's face, but he gritted his teeth and leaped up onto Primordial Mountain. He bit the tip of his tongue and spat out a mouthful of fresh blood. As the blood turned to mist and was swiftly absorbed by the mountain, he abruptly sat cross-legged, formed a seal with both hands, and gave a low cry.",
+  "notes": "The source calls the absorbing object 刺山 (“piercing/thorn mountain”), where “this mountain” would be 此山. The English follows the continuing Primordial Mountain referent but does not retain 刺 as a feature or a separate name. The Chinese is unchanged."
+}
+EN 323 B；notes 267 B，完整必随。
+
+### P22
+
+{
+  "target_segment_id": "SU-002044-T0022",
+  "source_paragraph_ids": [
+    "SU-002044-P0022"
+  ],
+  "en": "“Primordial Suppression!”"
+}
+EN 29 B；notes 键缺省，确定无注，不改空串或null。
+
+### P37
+
+{
+  "target_segment_id": "SU-002044-T0037",
+  "source_paragraph_ids": [
+    "SU-002044-P0037"
+  ],
+  "en": "At his kneeling and those words, the expressions of everyone around him except Song Tian abruptly changed. They all fixed their gazes on him in disbelief and astonishment.",
+  "notes": "The source combines 除宋天 (“except Song Tian”) with 在内 (“included”). The English follows the exception, not an inclusive reaction by Song Tian. His later silence fits this choice but does not rule out surprise. The wording remains unresolved."
+}
+EN 171 B；notes 258 B，完整必随。
+
+### P49
+
+{
+  "target_segment_id": "SU-002044-T0049",
+  "source_paragraph_ids": [
+    "SU-002044-P0049"
+  ],
+  "en": "Ketu drew a deep breath. Until now, Wang Lin had never acknowledged the bond; Ketu alone had been calling him Foster Father. At Wang Lin's words, he bowed again.",
+  "notes": "The source has 没哟 before “acknowledged this,” rather than the usual 没有 (“had not”). The English follows the negative contrast with Wang Lin’s present acceptance. It does not voice 哟 as an exclamation; the Chinese has not been amended."
+}
+EN 161 B；notes 254 B，完整必随。
+
+### P52
+
+{
+  "target_segment_id": "SU-002044-T0052",
+  "source_paragraph_ids": [
+    "SU-002044-P0052"
+  ],
+  "en": "The eldest prince and Chiman had gone pale and seemed about to speak again. But the old man in imperial robes, the Shigu Imperial Venerable, seemed to have understood. With an inward sigh, he spoke for the first time.",
+  "notes": "The source has 吼 (“roar”) after “gave an inward sigh.” The English links the inward sigh with his first speech and does not give him a separate roar. A vocal outburst remains a literal competing reading; the Chinese is unchanged."
+}
+EN 217 B；notes 239 B，完整必随。
+
+## 普通字段与原根使用责任
+
+PLACES190/NOM1461 Primordial Mountain完整当前/原AY正面条件沿本人已读链：可升起移动缩小不因此变名，2046原位写法不补归还；并非Primordial Divine Realm的山。当前术TECH133 conviction art、140 Finger of the Ancient Ancestor及旧P135/142/use规则实际已读，普通展开由原P负责，五局部A不替其签整章。Song Tian当前0080 next-locals114/115及完整姓名/尊号边、Chiman2033同owner正式P/C/A、Ketu星曜转用完整P/C/A实际已读继承；不拆姓、造神话身份或并Rahu。当前Imperial Venerable政治尊头与Great Heavenly Venerable战力尊头分开，早Daogu主人不自动等同本Shigu皇袍老者，本章明确当地持位者及未来继位计都才决定指称。
+
+原普通字段自核已保P30动作主语、义父名分承接、王某/宋某本场自称和称呼敬语，未把王林自述或他人拜谢前置为普遍境界事实。所有原已有效源英及连续英读责任保留；未展开的新旧路径如实不冒全史已读。2043所需同山阵名已由2042有效A有界确定，但2043另一源面A仍待；2045/46局部P已交，2047正在本职制作，不被本59接受连带签准。
+
+本次按已有正式schema完成一次基本结构初验，非另一轮文学核验或卷验收。首准确whole与过程目标确认后，未变字节搬移由root技术接收，不要求事后作者cmp/同态全QA。
