@@ -95,3 +95,51 @@ P19肉也可见原普通译法flesh at the wound visibly healed并未借新A获�
 ## 交付与未决隔离
 
 此次只首确认SU1963完整55及本累计说明，非accepted。当前1962已实际正式，1961P52P3、1964P37P2/箭阁协调、1965P51P2、1966五源面各自独立待链，不阻本55；1967/68尚未完成制作，不算已读/交付。无同物搬移再确认要求，root按准确目标接收即可。
+
+
+# Delivery03 — SU1961 完整58稿首次final
+
+producer_task_id: /root/resume_1331_1338_drafts
+role: producer
+stage: M5
+scope_id: SU-001961
+confirmed_at_utc: 2026-11-03T12:34:59Z
+formal_target: translation/en/units/SU-001961.json
+candidate: [historical staging path omitted]
+bytes: 20644
+sha256: DEA5AA35F0E964DCCE7EA5370CEAD4B1E6DD9261E79D973B65E829E65054D86C
+state: complete M5 draft, not accepted
+
+严格承notes02 12680 B原字节前缀，1962及1963已有首次确认/实际正式接收不回填为本次工作。本次首交1961完整58，非正式replacement；原held及P/P2/P3/旧C/A均保，root唯一正式出口。
+
+## 已完成文学读责及当前真实新工作
+
+SU1961/native显示1970/occ1《仙族第一城！》，题The Immortal Clan’s Foremost City!。源critical DF2940F88F436B56CC6F0B59EA8596ABA15C807C544C91569C3428014B760D56；整书critical B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0。原生全58与必要1960末6段11:09真实读，逐段patch实际各空；11:18:51全源英核、11:20:21独立连续英读完成。未冻自核P3/16/37/45/48/54及P14慢声、P55力、P57约定规则的局部再次合读当时已做，不在此重译全章。
+
+12:13实际完整消费姓名A、源面原A和C2，另读PERSONS87完整currentP/C/A及必要旧明确Xuanluo准边后，原P生产P52P3。12:33:28–35此次完整读姓名C和P52新C3/A2，再看原heldP21/P51–53/P57完整源英，当前新联合与相邻入城动作连续成立。姓名A此前全文已读，今回只复看必要处分，不能把输出截断的复看算第二次全文阅读。未再做全58双核、同态QA/作者post-cmp。
+
+## P21姓名两历史真实接续
+
+本批producer/1961-name-continuity-P.md 7323 B / F873592D8D4C9910ADB2AF643BC6F1010EC2661BD4A03D87BA419A03BA98AC6C；counter-review/1961-name-continuity-C.md 11558 B / 1F87FD65CC474FE998B9C56EF2FB5BCDFEC3DAB7A350A184F92426693272F87A；adjudication/1961-name-continuity-A.md均实际消费。保原213 B EN / AA510D3A696279CF9F8D80ACE52A363BC9AFB63CDC09BDAF448103D5EE830DA9、notes缺键，完整两句已接受，不把姓名head当全句批准。
+
+本锚Lian Daozhen承1954实际分写，同时明确旧1907P54 Liandaozhen真准史。两条不是仅字节空格差，而是姓界选择。1952自称/1954直呼/本段旁白确立同人在位全名，不等明说“我姓连”；普通连＋道真与1954实际读者线索足以使本锚选分写，旧整体形保不定姓界及与弟弟Liandaofei一致的优势不被抹去。旧1907原P/C/A本人前面已经实际重读，1954完整链也已读；不因日期后到就自动覆盖，不在这里修旧正式稿、不并连云决，也不把Shangdaoxuan拆姓。C原是1952未裁句的P，其披露已完整读并按A边界排除该未准英文作为第三票。
+
+此句宗派命名不等创立、现任宗主不等皇帝本人、重臣不增宰相/军事统帅。ORGANIZATIONS129 Order of the Way与PERSONS93整名/国师外衔的完整有效条件保持实际读责；学院/物理门/远古仙皇不同owner都未串入。本句无注不向读者编造两个人名别名剧情，编辑历史留此说明。
+
+## P52从原退到唯一新准的完整路径
+
+原producer/1961-gate-dragon-surfaces-P.md 8945 B / E05D4C0FDB3CDDC5416610B35DC83AC3C1056050659549232B7F8398FF0F9D5A；counter-review/1961-gate-dragon-surfaces-C.md 12957 B / F54E8E0A0283D6CE46CAB56BA9D0AD530AACAE7D5C8B0AC90C68AC1CBD9851AF，原否定311EN/237注被窄退。P2 5771 B / 1EFFFCFC34DEF962997A721F90DE5B2EBB3BC885DF5F408A2B1BCA3D115CDF9D恢复愿的正面；C2 6322 B / B4B7A484D258F81E6D5219221A2AC8C3EB8953761488E45A5C51280BC6104F93虽支持，原A 15626 B / A63E7F4A66D795F094013C74A688595A5F99EFFBD6F3A81F6A43FD310387076C实际指出两处Xuan Luo误分。肯否成立不使旧307/247整联合准入。
+
+原P新producer-successor/1961-P52-P3.md 3428 B / 015FB3E6CE7B66B08B00E96D8C09EC1C01D877CAF431AD8BFD597ADF7B0B9669；新counter-review/1961-P52-C3.md 6591 B / EC5EEB4ED4EBFABC1C0AF83C543AC776366F8721C5ADBBAC0FDF494B94A7BD09及adjudication/1961-P52-A2.md完整有效消费，准确最终为306 B EN / 2247D742417B59DDEC95B3D6FEE1F55CC9CB39624AC6D1D4D7245765BC34B5FB＋246 B整必注 / 8BB2EEA981B47928349711AC5D7EF0B6C71FFF6F3F51B707717BE036011D7A99。
+
+PERSONS87 NOM1273/ENT0595/REND002867的完整当前条件与旧current-decisions51/item-review94明确Xuanluo，弃Xuan Luo/Dark Net。原P自己实读后恢复正文/注同名，不是拿另人Lian分写类推。本轮C3也撤回先前“名形有效”的越界断言，旧C2原字节不覆。A2澄清C3“P57一并返回”不是P57返修；原A从来接受P57，不因一个说明歧义造新文学hold。
+
+新肯定愿意仍对强城威慑有张力，否定在修辞上有力却不能逻辑排除愿意到来。P54益处只说明威压与吸引可共存，不新增玄罗动机。would readily come兼正面愿/易、非已来；apart from Gudao和双Even的不顺保而未解，不写古道不来/不受约束、不移例外给玄罗。城中两尊者与道门不变成当时联合施法或第三人。246 B注完整承positive willingness、although、例外未解释及没有补否定，打断叙事代价保；注不许换回旧否定说明、缩成名称注或删掉。
+
+## P57有效原联合不重开
+
+原246 B EN / 028693EA334D42B2792C785866F85FD9CEE1259F96EE90EB1876009FB4D89F67，notes缺键，按原完整A接受继承。龙盘/虎趴/强者守约是王林带反问的约束图景，不是南京地形/族类新名、也不是旁白认证所有龙真的伏地。三次Even递进、crouch low的姿态及末问接“不包括我”保。原研究2537B及其实际访问边界未改，不借文化常识扩签全城所有规则。
+
+## 装配边界
+
+与旧held相比，文学字段仅P52.en和P52.notes采用上述有效新整组；P21/P57原串、其余55所有段落字段保持。顶层productionstate更新为已组合complete draft而非旧held。没有source/patch/中英文段数变动，没有新增全章接受标签。当前其他单元局部held各自仍待准确链；已准1962/63不重读，1967/68剩余制作继续。
