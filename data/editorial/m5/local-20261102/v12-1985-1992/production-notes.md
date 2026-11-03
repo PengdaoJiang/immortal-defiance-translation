@@ -300,3 +300,70 @@ OTHER39/40/46/93与ABILITIES24/25/34的完整有效条件按原读责：Five-Ele
 现current original spirit、Daoyi、Jiudi、Twin、Haizi和同政治owner仙皇各按本人本批已实际完整消费的有效根与声源使用，不由新A回头改旧人名或作者关系。旧界限里未实际新读的内容不补全史证明。
 
 只有四完整联合在独立审裁范围内，其他64段及题的原全稿双核仍属本人；本首确认不是全章accepted或卷produced。1989已实际接稿，1990/1991剩余真实A待结果，1992仍暂停。后续未变搬移由root技术接收，无需作者post-cmp/同态全量QA，不新增正式写口。
+
+
+# Delivery 06 / SU1990 完整63段首次最终确认
+
+producer_task_id: /root/resume_1331_1338_drafts
+role: producer
+stage: M5
+confirmed_at_utc: 2026-11-03T16:35:37Z
+formal_target: data/editorial/m5/local-20261102/v12-1985-1992/production-notes.md
+status: complete_chapter_draft_ready_for_root_intake_not_accepted
+
+## 输出与严格前缀
+
+候选：[historical staging path omitted]。
+准确正式目标：translation/en/units/SU-001990.json。
+完整63段，题The Song Ends, All Depart; Sorrow Alone at Dusk!，status=draft。
+whole 20925 B / ED00571D18FEBF07FBEBC83B1FE8A433454E5D702F46482292080046078C28F3。
+
+production-notes-06.md严格继承已正式05的全部40440 B（SHA256 0D9F8B326BF495179C9BD8FCD1AFDB1D19D7DF85BEE7EBC939EFD82E715B3755），只追加本节。1988已由root实际接稿7a7b18ab，不再核同物；既有前缀和旧稿不回写。1991将依本次实际接收顺序再交，不并行覆盖。
+
+所有63 EN、题及段notes原样继承已双核working，四局部准联合没有A后改文。仅unit.notes从held候选事实更新为独立链已闭的生产事实字符串；目标ID原已native，源ID对应不动。现有jsonschema依据正式translation-unit.schema.json基本结构验证PASS，不新建机械QA脚本，也不把此验证当全文文学核读。旧held/working原件保留，本次是首次完整接稿而非formal replacement。
+
+## 原生绑定与实际读责
+
+SU1990为V12/display1999/occurrence1《曲终人散空愁暮！》，heading121447/end121510，63段；critical FC8AD0668C2945A31484EDFEE8C81769908068D3E7E9B1271CBF034787B2E1D0；anchor E6EC8158A638AD7819EDDFFB53DB8A0185DF532B5EB9CE376B2773A13F44BC30。原生history paragraphs-BFB1F7BD9B4C/source-units-8E0A7047DCB2及整书critical B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0不变。原逐段抽源实际核本63 patch均空，不以unit空数组代段级判断。
+
+本人15:29:34完整源读，15:35:52按源制作全英文，15:37:37落盘，15:37:44/P1–32及15:38:03/P33–63源英逐段核，15:38:39独立连续英读与三注核；原未冻自修均已有记录。正式C于15:57:25全文实际消费；本轮2026-11-03T16:33:40Z完整正式A实际消费，16:34:02仅看四有效载体与既有记录。没有重做63双核，没有把A另读41源段、其主源访问和旧根补读转署为本人新阅读。
+
+## 有效独立链
+
+- 本批local-issues/producer/1990-dusk-head-respect-P.md：11595 B / B47760BE0684D53E2F15A311BA1DFC0B102637445F3E3E0F05D3FFA601856E89。
+- 同域counter-review/1990-dusk-head-respect-C.md：14981 B / ACD06C2BB6A823ED74287EE5A8C0DB7AE3454846428B6D70BF6E774232C35DF3。
+- 同域adjudication/1990-dusk-head-respect-A.md：18512 B / CD01420BE2C44404213F947607B11A4A7AC47D3542A5314F715106BE3485A4FC。
+- data/research/m5/local-20261102/1990-title-pronoun-sources.md：2031 B / 0E70C2DDE915D013C5C848F9DE7CF3E62D9115802985DE4065CDE5224A0C22AF。
+
+本批共同正式过程前缀data/editorial/m5/local-20261102/v12-1985-1992/。原P本人；C /root/review_1913_local_joints；A /root/adjudicate_1902_local_joints。四项不等全63 accepted，余60正文段仍由本人原双核负责。
+
+题48 B/293FF626D96CDEE408C811F95D11ACDD0B5CDDA8FF000750E6DD083FAD694713，无单独notes键。
+P2 171 B/2D83B202D4BF7EE19E870C6D4BA4C63354632E24EC021E67BB7E298BE49CC926，249 B必注/18822EA170C77A9709537052894EA3BD751D10E32CBA7A3915B7D46E79731F2C。
+P10 381 B/F732C6BB2C9DDAF859DF28152835C8E865154BF5834A0E4939B1461FDCB90F49，254 B必注/8EECA9C2B79CD2053C55FA03BEA78BC5E24778967ADA504B984FF8844B114993。
+P31 177 B/B076C5A6D92F18A0B56B27EA145306EFA38A6F792B9BA38CBE2AA9FF6D69FFA8，192 B必注/87E8CF082631864436E92BE4FC6FF9C9C3F85886CD59EE0BE1A4839A694E11BB。
+
+三段整注均PRESENT且必须全文随正文，不删注、不改空串/null。题无注不意味着unit.notes生产事实字段也要删除；两层不同。
+
+## 完整处分和真实损失
+
+题曲终/人散是离散概括，不宣实际歌会。All Depart不能被转述为人物逐一全走，因为海子、久帝尚在，连道非未醒；Sorrow Alone择仅余愁绪，损空的徒劳/空洞余味。Vain Sorrow是真强反案，王林救不走疯子已有无力和徒然的支点，不能用旁白未谴责悲伤排除它。当前诗题在散场与暮色中留下悬置情绪，本身可读，不靠隐藏P说明补事件，故准无注；不认定某首既有诗歌出处或终局归宿。
+
+P2从未的否定和历史时域在英文and make中真实失去，不以有注声称保全。1989P55刚以停压诅术和日后极难恢复作威胁，1990“如其话语所说”正回到这项具体行为及代价，是结果读的正面理由，不只是强者应自保常识。negative/historical竞争仍在；后P62难压只证当前危险，不证明久帝过去从未自伤、将来必不兑现。Wang Lin的不信仍是他判断，stop suppressing非解咒，so difficult非永不可复。249 B注承cong wei/never、后果择读和中文未改，不作未来从未一律改肯定的许可。
+
+P10海子Our clan为悼亡族，所不欲毁的Immortal Clan是另一政治共同体。第二次仙族头颅仍确写族而非祖；其所属实体头/政治首脑两种读法保留，不能用相近字形默校。P8–13头的镇压、选择沉睡替代者，P18旧头已失功能，P36旁白再说替代祖头，构成回同一实物的正据；in its place因此可采用，却损第二次族属及首领关联。254 B整注正面披露这一差别，不宣绝无政治含意。
+
+A对计划时序的限定亦继承：After dividing…, we intended to choose受前句Our clan's original plan约束，承原方案内先分头再选人，不证明分完后才首次生出意图，更不说全部步骤在发话前已完成。someone不提前塞下段人名，sleep here保当地沉睡而非登基，七十二洲灵不扩全世界。完整句接海子多段话的引号与省略不擅闭合改声口。
+
+P31英文you本身不能保您/你词形差；原叙述filled with respect及192 B注共同负担，而非注使英语突然成为有敬称代词的语言。nin保音是可行反案却引陌生词仍需释义；Sir/Master/Lord会添身份或位阶，大写You亦可能增神学联想。recalled和had left保王林当前回忆及过去遗言，each time只限被忆话语，不扩此人终生。extraordinary man为天骄普通赞称，不立制度阶位。P28–30筹划/预见的猜测不因敬词变成事实或预言认证。
+
+三源面没有中文静校、新patch或无注偷渡；受审题与三整段原字节保持，原P/C/A论据历史也不覆写。
+
+## 普通有效根与导航限度
+
+本人本批已完整实读的PLACES182 Forbidden Palace、159 Eastern Region，TITLES105/NOM1401 Haizi整体名及Heavenly Venerable Haizi称形，PERSONS80 Liandaofei/Daofei有界短式，TITLES101 Twin一尊两体、102 Jiudi，ORG113 Great Soul Order/114 Purple Sun School/132 Mourning Clan及旧P/use/C/A有效条件继承。实际读取时间、subject和原件导航见原P，不新查全史，也不将A本轮新展开的领域阅读署为本人。
+
+采用A对Jiudi旧AY定位的纠正：L326才为Jiudi，C所写L327属道魔宗天尊老祖；原C不覆，准确指针沿1989 A已给的直接核验。本章政治Immortal Clan与Our clan按真实owner/当前完整联合判断，不把旧早期族条的编号独自当该政治语境整句许可证。
+
+Haizi不能拆Hai姓，不预泄后名Yiting；Twin分体后双女孩/合体女身按源声口不新增人物数。Hanhan/Wawa/Little Wolf沿本人1944及1693已读同人有效链，昵称不倒推普通狼种。Great Soul Order不复活旧连字符候选，不与Mourning Clan、藏魂阁或魂魔舟合并；您的敬词不替组织根预签人物预知。
+
+root唯一正式写/提交，本首确认不冒installed、accepted或卷produced。原1985–89实际接稿责任保；1991三联合A已通知，将在此顺序后实际消费，不让未读A的通知代替阅读。1992跨V13仍暂停，不自行改域。
