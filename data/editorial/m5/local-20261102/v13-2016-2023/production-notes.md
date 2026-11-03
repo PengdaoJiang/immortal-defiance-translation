@@ -270,3 +270,65 @@ Great Soul Order currentORG113/NOM1270完整item/owner/currentC/A及旧P/C/A本�
 - P53 EN 252 B / FFB91E010F3545687E54ADE1E2667CC3B25CFE286AB96FF1848FB833161D554A; ABSENT_KEY。
 
 原P首次确认上述完整55及本文准确目标。root唯一安装/正式写，非已装/accepted。未新增网页阅读，C/A引教育部訣的实际访问归各原角色，不冒本人本轮另读。没有后置重复cmp或重跑已成schema。
+
+
+# Delivery 06 — SU2022 / 首次完整50段
+
+producer_task_id: /root/resume_1331_1338_drafts
+stage: M5
+confirmed_at_utc: 2026-11-03T18:32:03Z
+final_candidate: SU-002022.final.json
+formal_target: translation/en/units/SU-002022.json
+final_bytes: 18357
+final_sha256: 0E16717928A541F7724CA8826DA26BA4B5834CEA4775B649B71D2333F09CCCA9
+status: COMPLETE_DRAFT_READY_FOR_ROOT_RECEPTION_NOT_ACCEPTED
+
+本文严格继承notes05全部35178 B / 5F3DDEEE19BA7F146341E8CD31D95D7AB7D95393F27B393C111C0761B1D37953。交接顺序依实际就绪，不按章号把仍待P1裁定的2021插入正式历史；这是2022首次全稿，不是2021已装或整章accepted。
+
+## 实际范围、读责与组合
+
+SU-002022，V13，display2031 occurrence1《冲冠一怒！（10）》，50段；source_line123403–123453。critical D8743A29C0AB8FF47DB6C949D56D689F9E695199892A4BD34305DE52261D9603；anchor 16E714CCD1D09D126A279FA3EFC748085435E92C7F9A90047FF8E1A021635BA9。最初逐段patch数组均实际读取为空，不从unit空数组推广。标题A Fury to Lift the Crown! (X)沿已完整消费的ALLUSIONS106系列条件。
+
+本章完整中文、原创英语、逐段源英核已于18:04:35完成，另轮完整连续英语于18:05:08完成；必要一次schema初验已于18:07完成。保留initial、原英语文本及selfchecked-working。今天18:31实际全文读正式2022 C/A，接着只读P9–11、P13–15、P30–32的源英局部连续关系，未重做全50或另跑同态QA。三个原完整联合及其准确注态原样入final，其他47段文学字段不因final改写；unit.notes仅以字符串更新真实完成状态。
+
+同批2018原群名完整有效链由本人先前实际消费且已正式落地；本章后用的Seventy-Two Saints、Thirty-Six Fiends等仍在此同一Daogu宫廷人员范围，原P负新句适用责任，不把2018A扩签本章或认证所有135人等于眼前近千人。2020术名链也已闭，其条件不替代本章灵魂怒吼的新比喻。没有另一个未决依赖阻断2022，2021P1和2023新联合各自保留独立状态。
+
+## 三完整联合实际处分与不能消掉的损失
+
+P10保471EN＋238整必注。Heaven's baleful lone star不是纯寂寞的顺译：Heaven's增加所属构式，baleful仍有不祥、有害和凶暴意味，不能借注洗成无害的lonely man。源先自述杀戮与奸诈遇合，后列妻儿恩友分离，凶暴孤人和凶星命运两侧都有依据。Could I be保莫非疑问，未把星宿身份或致亲友灾祸判为叙事事实。Heaven-cursed会加施咒者，doomed to bring calamity则过定因果，ferocious loner失天与星；当前浓缩陌生感与悲愤声口的代价已独立接受。整注会打断悲语，却须保留对实存星宿/因果误认的限制，非可删装饰。
+
+完整P10中的wife died与soul scattered、son trapped in the cycle of rebirth分别保各状态，不加儿子死亡/永久不可脱困。Situ's whereabouts unknown与I do not know where Qingshui has gone是当前自述未知，不认证宇宙无人知晓或已经消失。Situ原复姓短称不补Nan，Qingshui不退Qing Shui。everyone ... parted承当场但凡总括而不把分离一律变死亡。Most承大都。P10引语不闭接P11/P12同人发言，非漏闭号。
+
+P14保366EN＋299整必注，两次解释分开承担。皇权之上字面可把族体置于帝王之上，族体高于君权并不与实际听令逻辑矛盾；当前stood above all确反转高位主体并补all，不能称无损。新锚正证是本应立刻执行、后文皇权与良心的选择以及幼年灌输；沉默之所以成为反常，依赖常态皇命优先。2016实际至上与2017已准同构只作辅助，不自动批准2022整句。above all限此政治秩序常态，不武力最高、压过古祖/古道或绝无反抗；不偷弱化成只有皇帝自己的幻觉。
+
+包裹可真实画出群众包围复活者且共同沉默，文法和场面并非不通。including舍空间关系，选择将复活者纳入沉默群体；本段近千冲者与其余众人的对照、P15观看全过程、P16再有人冲出的关系为当前取舍正证，不证明实际未包围。299注披露两项损失且明确中文不改，不能只留皇权说明而删去包裹竞争。nearly one thousand只第一波，tens of thousands是周围群体，only仅当刻；不可拿后来数千倒灌当前数量。silent不变永久不动或已废君权，occupied不添外族占领史。Ancient Clan与Daogu支系不是三种身体族或姓氏。
+
+P31保173EN／notes缺键。惊天到绝天是同一吼声的修辞升级，Heaven-rending比普通loud cry保更强图像，也比原抽象的绝更具体；silenced Heaven会加止声结果，defiance又减天/绝，当前选择有代价而非唯一字典义。from his soul不是灵魂被吼出或P27元神又爆一次；P32仿若暗下不能作物理裂天证明。未另注册Heaven-rending技术、未加art/technique类别或成功结果。无注保存爆发节奏是受审注态，不用本说明回灌新脚注/空串/null。
+
+## Yedao当前owner的直接准边与旧错误撤回
+
+2021原P附语误把1700被召老者等同本皇的说法此前已向root和原C明确撤回，2021P2/2022P也透明记载；本次不以它作任何身份正证。1700原P38有效链及native37–40本人原已读：皇袍者发令，黑袍老者跪答卑职。整拼形Yedao在那里有效，却不能转成当前发令皇帝同一owner；反过来也不能证明必为异人。无分身、转世、夺位或作者错字补说。
+
+本轮另按2021A的精确导航实际读2000-local-designations原P的C04/P56、C05/P61，原C相应完整判断、旧案边和载体，原A的A04/A05完整判断、两接受载体与结束边（最后载体及结束边18:31前补齐）。未重读无关茶/少尊等另三项，也不冒此前只看过标题就已读。2000 P56皇袍者自名、P57当场皇帝识别及P61道古皇尊再自名，是同一当前声源的直接依据。现在2021父亲/玄罗呼告及2022P31直呼、P33道古皇尊退步命杀，独立承担本句受话对象；不是借1700官属来补。
+
+2000正式路径：data/editorial/m5/local-20261102/v13-2000-2007/local-names-01/{producer/2000-local-designations-P.md,counter-review/2000-local-designations-C.md,adjudication/2000-local-designations-A.md}。原P8875 B / 9265857B5BA98508745312E897C60A16BCB482770AF8A4B0FB6A2B6F4E74F46C；C18943 B / DD0CD942F7EFC10FAEFFA036E8F1C06E3C43383238F9221909223825EF5CBB02；A16970 B / 3E571C333FAE5E30114EB998A90426D6C10C7F750FF7B5BEDD042A2863E18788。P56 238EN/P61 303EN两原显式空注是旧载体状态，不把它复制成当前P31的空串。2000A纠我道古一脉的我仅是our，不是原文已有I guessed主语，论据纠正亦消费。Yedao整名不拆Ye姓；1786/1700受命者与2000皇帝的跨锚关系依旧未决。
+
+## 其余原P责任与外证范围
+
+原未冻自核已把Qingshui不知去向保成当前未知，P20舍身的决意不软化，P38被火吞没不偷添火的施者，P44玄罗视点不宣绝对全史首次杀大天尊。shared current original spirit、spiritual consciousness、Waning Night、Three-Life Art、conviction art与本章Yellow Springs均依本人先前完整有效根条件使用。P32比凶神从黄泉走出，不认证真正冥府出入，也不把baleful fiend当已立新种族或Fiends宫廷成员。普通soul和original spirit不全局一刀切。已完成完整两轮阅读的其他普通段仍为本P职责，不由本三项A代签。
+
+P阶段本人的MOE煞星/煞实际短释义阅读和研究文件保留：能支持凶厉人义的竞争，不是天煞孤星全语固定英译或某套命理系统。C、A各自后来网页访问归其本人；本轮未另访问六壬、三才图会、命理文章或既有英语小说，也未把有限current未命中说成全史无准。
+
+## 准确输入与注态标注差异
+
+- 本批local-issues/producer/2022-star-authority-cry-P.md：11938 B / 09B415B18315308CEEC3537E440A16ABAE5CF4BD2E0F79C32B306C70847BF679。
+- 本批local-issues/counter-review/2022-star-authority-cry-C.md：19208 B / E19D2F312DB7A535BD70573C7390B0D02501F6AD961FEEAC7D88D72799549012。
+- 本批local-issues/adjudication/2022-star-authority-cry-A.md：19512 B / E8344883BE60B13288206F60BFDB13DFBACDC8DF86BA0CFE5E34F38EDDCE21EE。
+- research/m5/local-20261102/2022-star-authority-cry-P-sources.md（data/下）：2538 B / 2CB3FEFFACCC7D7264A24CDC5E7F9D52F786FEA7194A9D51AEAB1B706A9138C9。
+- P10 EN471 / 9782A7DE97A75ABBA7B34EC46AA6E73E412C8B6BACBEB17DA1049D3B2B14EA14；notes PRESENT_REQUIRED238 / 0C2CA9D825D7989DF425ACEE84D3926C64E9F5634F255CCACFAF74175EE75DD6。
+- P14 EN366 / 5DD507B8367D589F85C9D6B437487620CA0FF8E6055D467F67E0B472048BF532；notes PRESENT_REQUIRED299 / 0BA285DDECA3CB94AD48B4408A48AD2821AD6AC0D5F895971EC42BEE853522A1。
+- P31 EN173 / BC5281D026481464B7DCDCF68FBFB0F677DA8B8D21F93005941B02199AB05540；notes ABSENT_KEY。
+
+A逐项结论、正文论证和最后安装界限均明确接受原238/299 B注；仅两处载体小标题标成239/300及8F62…／EFE0…hash。本次实际核到后者恰为原注字符串末尾另计一个LF的统计。当前final保原P/C字符串，没有加LF或改任一文字。此是文件显示/统计边界差异，不借机删注/增注，也不伪称A原件已修。已向root透明回报，旧A保持原字节，若其需技术归档纠正由原角色负责；不是新的文学hold。
+
+原P首次确认完整50最终稿及本累积说明的准确目标，root单一正式安装。没有写正式库或Git，未把候选、局部A或数据完整性当accepted。
