@@ -321,3 +321,70 @@ P47 148 B EN / 604ABC367EE33AD0C3647DC9835E841B73B2C4F2DBD6B5094BDBD3F38C50842A�
 最终与原held相比仅P35.en由198 B替为202 B准确完整P2，另外58段及四条必注字段原字节保；顶层notes从held改complete draft。源、patch、段ID不变，七个局部无注仍缺键。普通已读准根不重审，原whole/P35旧联合和全部C/A历史保。
 
 当前本批1961–64及1966五稿294段已实际正式；1967本次首交59，尚不计已装。1965 P8后继已接原链，1968两组各待独立处分；原8/464双核全有效，未跨新范围。
+
+
+# Delivery07 — SU1965 完整52稿首次final
+
+producer_task_id: /root/resume_1331_1338_drafts
+role: producer
+stage: M5
+scope_id: SU-001965
+confirmed_at_utc: 2026-11-03T13:31:42Z
+formal_target: translation/en/units/SU-001965.json
+candidate: [historical staging path omitted]
+bytes: 20076
+sha256: 151CF134D30506C31916C970B006B96CE6D3CA57431397589933C79A4B609AD8
+state: complete M5 draft, not accepted
+
+严格保notes06原46536 B字节前缀。1967已root实际安装fc0a228c；本稿按真实接收顺序排为07，没有从05并出分叉或把尚未装时冒成正式。1965当前首次首交，不是formal replacement，原held/root-restored/r2及所有局部旧P/C/A保留。root唯一正式写入口，未变字节/目标无作者post-cmp。
+
+## 实际完成与新消费
+
+SU1965/native第1974章《岁月的鱼尾》、occurrence1，52段。critical A974377081807C6AF64A13CA83098F8FE4BE86F2EF9949179A4EE8D89E0BA565；anchor E2BD71CE0C0D690DEFD1A153AB785B3449D9715CFB08F3C9A44084335F83D461；整书critical B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0。原12:01:16全中文、12:04:08逐段源英核、12:04:48独立连续英文读真实完成；逐段patch实际皆空，不从unit推得。
+
+原完整1965-fishtails-sun-eyes-C在12:27制作P51P2前实读；原完整A于12:48实际消费。当前13:28:34新完整读P8 C2/A2和P2，13:29:00新完整读P51 C2/P2；原A三准处分和既读全文责任继承，此次仅回看必要章节导航，不宣第二次全文阅读。13:29:14准确组合后读P7–9/P15–17/P20–21/P24/P49–52实际英语，确认光、设施、同殿、踉跄施事及三整注随段；未重做52全文或8/464。
+
+P8 P2此前已实际首次交但root漏接，13:12只检其明确正式目标缺席后报告，root13:13正式补接2e3ba2eb再交原C2/A2。这是传递接口修复，不作文学新读或重写P2；原A真实返史保留，不把排队期间的未准whole计已装。
+
+## 四个实际有效联合
+
+原producer/1965-fishtails-sun-eyes-P.md、counter-review/1965-fishtails-sun-eyes-C.md（16423 B / 15208CDD4496FF2EECA75A1A7493AC8296F939F6A3CCA8AF8C96C97965103374）和adjudication/1965-fishtails-sun-eyes-A.md（原A SHA 0428291E11BB165517FA69144A0305566F20A2F058EC4169827A03DEBC7B3CE4）均按实际完整有效版本消费。题名、P24及P51P2原A采用，P8仅新A2闭合；这不是原四项一并无条件通过。
+
+### 题名与P24
+
+题The Fishtails of Time为21 B、题注缺省。标题先给鱼尾陌生图像、到P24眼角/creases才落为纹，延迟是真成本；The Crow's Feet of Time有现成英语和诗化优势，Time's Wrinkles会删动物，Fish-Tail Marks则加原题没有的中心词。原题不能脱离本章准P24及229 B注拿作全书鱼尾唯一译法，也不声称已查明作者刻意不写纹。
+
+P24原275 B EN / C98DA565051521D38B720ED8772BCFDB00DE7B7A6744A049F6B052056D116243＋229 B整必注 / 983AF4DC5C3505C93928DC348EF682F5A52233BF9F95D46C0AA2E97AC697094C完整保。fishtail creases先明线纹类别，those fishtails回题而不变真实肢体；容颜仍年轻与心疲、走路无悔同时存在，不增医学诊断或时间精确年数。crow's feet是真惯用强反案，原实际MOE/Cambridge有限研究及访问限制沿原记录，未再次访问或拿未读小说英译证明。注明选择保鱼而非否认已有英语对应，不能删为单一词汇脚注。
+
+### P51同殿后继与横开
+
+producer-successor/1965-P51-P2.md（4782 B / CBC69570B4406FB8815E7AE490777D1FEDC2301CCE27A7AFFB9F68807394525D）和counter-review/1965-P51-C2.md（6122 B / 53464839D3433F6F78CF3E77268FC76645A9A01B167D7C284E22802805DAB25F）经原A有效接受。新345 B EN / 9FA415CEC01CF3A7B90233D26C84D06A18E93E500A958314F1DF97EBD305BF7C，原253 B必注 / 82B3A991D420143DD9A0AFBD992A44A93FACFFF8AF45D671EDC20522BAF333C4。原338 B正文不追认。
+
+Hall of the Immortal Way与Immortal Dao Hall都是实际旧准同一殿接口。ORG131/NOM1425/ENT0685/REND5265的完整原producer29/item-opinions133/G03/use235及A FF44D2670607A5582682B89FA6960F55014E079D913DE404E13E158386CEAC16，与PLACES180/NOM1427/ENT0686/REND5267的旧AY producer492/C189及A4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93已实际消费，不把category登记差异虚构成不同建筑/机构。选择Way保道的语义，较Dao更长且可泛化道路/生活方式是真成本；不因此许诺永生、认现实教义或撤另条旧根。at位置仍殿前，不移进室内。
+
+P51整段先王林瞳孔微缩/看甲、穿十万修士/余下八门、落在老者前；末句眼突然开和惊退属青衣老者，不移王林。P32此前闭眼支撑突然开，横的方向没有独立译出，sideways look强反案完整留注；stumbled比连退更具体的踉跄是代价，不加跌倒/伤害。三百四十五字节整句与原253 B注共同准，不能因名已协调删横注或改中文睁。
+
+### P8唯一有效P2/C2/A2
+
+producer-successor/1965-P8-P2.md（4995 B / 9089A08E5CEB29040735548E4300923BB79626DB575DA78CA0EE25528041DC0D）；counter-review/1965-P8-C2.md（7878 B / C0B581058B103B015FC361481817D4A44A59081BD57EBBAD8F3346D8DF1EE590）；adjudication/1965-P8-A2.md为有效后继。唯一准新281 B EN / CDB878A12DD982A729307EA6B983DE9F4C94A7611B2F52C8C1FC304C2096780B＋原248 B整必注 / 0487814BBE5AA939841AA9CDF591A2A7D21CE948086B7028D84B67712FDF0706。
+
+旧277 B / DD1A681A16384DD1D8D820984F79959E1A51707C0C76B2EAC6E5F9BA9CA9C2E6仍退。原C误把transport说成current准根，C2已明确纠正；注可用不使旧全句倒签。FORMATIONS4/NOM157/TERM0117/REND4441的完整current selection和原P操作明确撤Transport preferred而用teleportation formation，excluded旧先例不是另一路小写可选。本人12:48–49完整必要原链和旧A01CE8576A62D41E95F68BF9F03F5569953EA4D51F8DEA6555709AE644BAC0309实际读责沿P2记录；不把打印截断部分冒整包已读，不重9194锚。
+
+此处跨城观礼者从阵走到宫外，非普通车辆运输；teleportation formations小写复数不生成新专术。leading to the outside不进殿内，almost any other day保近最高程度而非全史精确纪录，seeming不变绝对无间歇，kept stepping out保连续到来，未增速限/容量/能源或免宫禁许可。
+
+阳关晨光读有P2/P6真实日光连续正证，P9九门仍使门/关隘竞争真实。不能凭同音即校关为光，也不能无据注册Sun Pass或具体第几门。248 B整注明yangguan/yangguang、原表面/所选晨光、gate/pass反案与中文未校。长词根修复不添阳光能源、不改变这一源面取舍，整注原样且必随。
+
+## 本章普通字段原P收口
+
+本次以已存root-restored-r2为底，不动四受审joint的准字节；P8/P51只按上述后继精确组入。普通字段实际变化早在有界本章源英核后独立列清：
+
+- P49恢复the soul of the Celestial Bull，保图腾由面散全身、出拳及魂铠消失动作。完整OTHER43 current P/C/A及旧literary77/usage94–96/C50和完整A88BE5C33E5D969608D411F2DAE71A19CBFC3ECAA7BCBF1190AE13BF646FA4375已实读；本体/魂/甲/影分清，不复活Heavenly Bull，不证明主魂被灭或自由出封。此非鱼尾A新增批准。
+- P16/P21普通传送之芒由transport light恢复teleportation light，均当场设施出现之光，不是任意transport一刀切；两完整源英13:05实际看，同机制条件由原P承担。P8已冻载体没有走这条普通修复捷径，而是真P2/C2/A2。
+- P16/P34具体家门修饰由of House of Li恢复of the House of Li。PLACES178完整House社会主体/Residence地点及旧AY477/505、CC187/G6、旧A实际条件继承，P16是李家众人而非门匾字词，P34是该家门尊者。不泛改所有所有格。
+- 普通P5/P9/P12/P16/P17/P19/P29/P32同殿回称恢复Hall of the Immortal Way：都是本次封典同一广场/门/使者或广播所在物理殿。两旧根真竞争及P51局部有效理由如上，新八段实际由原P承担，没有借A预签它们，也没有改历史旧章。
+
+原52双核里的其它选择保：P19清晨风月与前阳光张力不静校风云；P12两队与P13两侧各五万、P19十万保原数，不机械对齐。九门距离、黑光通道、P50无人死仍按原源，不把场面推成杀人。原title/三注不因普通修复而重开。
+
+## 接收边界
+
+最终是全52 source-bound draft，原完整中文/段ID/patch未改，三强制注准确在位，题不另加注。ordinary恢复只本章已明字段，冻联合仅两真实后继，不新增全书扫描或准根复审。当前1961–64/1966/1967共6/353已正式，1965本次首交52尚不计已装；1968唯一最后59仍待两独立链，8/464既有双核全有效。
