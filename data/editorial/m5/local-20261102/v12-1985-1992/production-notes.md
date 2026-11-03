@@ -123,3 +123,45 @@ P53：110 B原EN＋259 B新整必注。At this moment损with/and诗性伴随陌�
 02及final-r2已首交但root安装预检因TR-SU-001986-Pnnnn目标段ID拒，尚未写入正式。本r3仅将54个target_segment_id改为schema要求SU-001986-Tnnnn，全文EN/notes/源ID对应及所有其它字段不变，旧r2/02原件保。02a替换本未安装Delivery02的输出路径和锁，并追加本真实拒史；已正式01a全9419 B原前缀不动。本人已实际读正式schemas/translation-unit.schema.json，并使用现有jsonschema Draft202012Validator对本最终JSON基本结构验证通过，无新QA脚本/文学再审。后续本批候选在首交前同样作基本schema检查，避免此类重复阻断；此检查不代源英或连续英文核读。
 
 本r3与02a是最终准确首确认的技术后继，root唯一正式接收，仍非accepted。
+
+
+# Delivery 03 / SU1987 完整53段首次最终确认
+
+producer_task_id: /root/resume_1331_1338_drafts
+role: producer
+stage: M5
+confirmed_at_utc: 2026-11-03T15:26:47Z
+formal_target: data/editorial/m5/local-20261102/v12-1985-1992/production-notes.md
+status: complete_chapter_draft_ready_for_root_intake_not_accepted
+
+候选 [historical staging path omitted]，18352 B / C0F8057F362C3FA54D11FABC2E71196438B7DCB95BB5692A0F88E48D7E67E83F；准确正式目标 translation/en/units/SU-001987.json。完整53段，题Insolence!，status=draft。生产说明production-notes-03.md严格继承02a全部17281 B原字节；02a已首次交接的格式修复/原拒史不回写，不分叉为旧02。
+
+## 真实阅读、源绑定与首确认
+
+SU1987 V12/display1996/occ1《放肆！》，heading121259/end121312；53段critical0136F56B90D82B21FA17F3FEADAD429BD81C28270D261CE3A6EB695F4066EA11，anchorE854778495E02695DF68548E9666D483DCB408B60CC360FE7486A02D400155E2。沿原生paragraphs/source-units精确ID抽取，全53各patch实际空，不以单元patch空代逐段检查；wholecriticalB180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0。
+14:41:03全源阅读，14:45写完全稿，14:45:32/53逐段源英对应核，14:46:15独立连续英语读；局部三P于14:48首交。此轮15:25:40完整C、15:25:45完整A实际消费，没有重做原53双读。最终EN及segment notes逐字沿已核working；三联合无新返修。仅结构target_segment_id采用SU-001987-Tnnnn及unit.notes事实字符串，按root明确要求用正式translation-unit.schema.json现有jsonschema基本验证PASS；不造新机械QA或代文学核读。
+
+## 有效链原件
+
+- data/editorial/m5/local-20261102/v12-1985-1992/local-issues/producer/1987-spirit-curse-farewell-P.md：8018 B / 37E7C53030A97050BD82EF67859063636407704281D5D9B4FF280DD6191C5983。
+- data/editorial/m5/local-20261102/v12-1985-1992/local-issues/counter-review/1987-spirit-curse-farewell-C.md：16608 B / 5AD608E3E068CB3F27193DE3ABD1C67F81B50AA5AB2CA8192A7056B783CC3E42。
+- data/editorial/m5/local-20261102/v12-1985-1992/local-issues/adjudication/1987-spirit-curse-farewell-A.md：16333 B / A56C33D965E8F71B6E228CAC19CB17BF636258495FC673D863412252E0CDF146。
+- data/research/m5/local-20261102/1987-spirit-farewell-sources.md：2170 B / 7C8598BD4A708934C30636AAAC7D27D2E5D1988AA8F958A31F60AE44151C2459。
+
+原P本人 /root/resume_1331_1338_drafts，独立C /root/review_1913_local_joints，独立A /root/adjudicate_1913_1914_joints。P研究的本人访问沿原记录，C/A各新外证访问与旧根阅读不冒成本人访问。原两缺键及一整注不是可拆零件；只三个完整联合独立准，其他50段与题由本人真实全稿双读负责。
+
+## 三项实际限定
+
+P14：187 B EN/notes缺键。heavenly spirit为当场王林整体强比定，At this moment/he was保就是的强度与时点，不弱化seemed，也不造成新获神位事件。天灵整体神灵与头顶两义存在；相邻祖头不能将其强并解剖。celestial deity有真实整词义证，不能因无神籍就说禁止；heavenly spirit较宽、减弱明确神祇类别，但小写仍保天域及超常联想。embodying更具身，气息并列保slaughter/silent extinction，burst压轰然可听声响与满头范围是实际成本。未补两套全术名/本源实体，不以本比定建立全书天灵种族或永生战力。无读者注仍可读，原缺键保持。
+
+P35：305 B EN＋266 B整必注。broken open不删open变解除，四人分担包括仙皇，不能因帝魂已收去减人数，也不添王林第五；shared不推等额分配。triggered/unleashed有旧机制阳性但损破开图像，补seal又造未明受事，现较生硬搭配以整注揭其breach非destruction。at his death说死亡时遗留状态，死前临死发咒条件未改；此比had cast before he died更少显时序，是损失，不能日后拿来证明死后施咒。知觉来自此前收魂，not worried是此刻心态不是普遍免疫。注中distribution不量化比例，三句全保。
+
+P44：366 B EN/notes缺键。P42–45斩耳、给耳、接收、退步、离开使不送取不送行。并非辞书规定所有不送都冷逐；here is what you need不增交易/慈善，I won't see you off保否定和拒陪送而略刻意，Farewell丢否定，See yourself out更命令且内室路线。them的双耳前项明确，不换成眼或全头；right hand/put away/retreated several steps动作顺序保，未逐字raised压缩不增动作。unwilling是意愿非无能力，as soon as possible/drive out in seclusion仍是未来目标，不证明咒已驱成功。abode普通住处不升Abode World。
+
+## 直接根和说明纠限
+
+OTHER28/47完整当前P/C/A与旧literary103/109、对应C与完整A按本人14:41–42实际已读继承；current Origin of slaughter/Origin of silent extinction不回退essence或excluded Silent-Annihilation。此气息实际不用硬加Origin全称。TECH139完整current/旧P-C-A/G1与必要临死诅法根按本人原本职已读继承，curse不同口头咒语单项；不以词头准式代破开新句。
+TITLES94 Wufeng/102 Jiudi、Great Heavenly Venerable同owner省称条件保持；晚期Immortal Emperor来自已闭1905该政治owner；Immortal Ancestor的同头直接依据1977P3及连续原文，不借远古帝名或别族祖。
+特别记录A准确纠限：C散文写“ORG132／仙祖”不能当根导航；ORG132实际Mourning Clan，不是Immortal Ancestor。本人1985/86已按两owner分开生产，此处不继承错误缩写，不覆C旧件。必要旧A分别OTHER88BE5C33E5D969608D411F2DAE71A19CBFC3ECAA7BCBF1190AE13BF646FA4375、TECH7C4313198B3431E229A969D097ACF803B271142E86B1464A3F6D2D323D5AE2D6、TITLES7BA062F77A19B9AF1892FC9B58EF44114F8A07A366E022F76A6AFA286811DAA6，本人有效完整读责继承，不借A的新查行冒本人再查全史。
+
+全稿original spirit/Current Emptiness族、Liandaofei等各实际普通根按本人当前读责，不跨owner静改。三准联合以外无新A后改文。仅root正式写入，首次fullfinal非installed/accepted/卷produced；其它1988返项与1989新P各自held，不连坐本53，1992仍暂停。
