@@ -218,3 +218,48 @@ The opening is obscure. 'Bind and extinguish' reads suo wang as paired actions; 
 1937P29明确两碑不同字迹气息；相同经辞与不同书写者可并存，不推同物/同凶手/Tianyunzi活着。新增叙事权重是读者能听出同一行话，不用字面一致率取代文学理由。1935/36另作者自己的叙述壳与注态必须以新有效复诵条件自行承担，不由本件预签。本人不改相邻稿，也不新扫全书所有真道/碑辞。
 
 root应只按上述两字段和准确新whole做replacement-only，旧字节/史继续留，覆盖净增0；未安装前不声称当前正式已改。原作者首次准确最终确认后由root单口技术接收，不再post-cmp/同态QA。当前1941/P40/P42与1942四joint各held，1943/44尚未全读；本修订不新增无关hold。
+
+
+## Delivery 05：SU1941 Return!
+
+confirmed_at_utc: 2026-11-03T10:31:46Z
+
+严格以production-notes-04a-1937-r2.md完整31536 B为原字节前缀追加；root已回执1937唯一P18正式修订2f935c01，本文不回写原04a或旧首稿/旧裁决。本次首交1941全57，实际display1950《再临！》、occurrence1，unit critical EB6313BAC3646F1220C6E62FF28CFD0D60B7B5F7E4CE0AA5B6E69B8EF1859A1D。原生逐段无patch，不静校形/献或其它汉字。
+
+准确全稿SU-001941-final.json：20424 B / 30B92FC3867F63F50773869E4332E646BC09862434610AFB1E8D7D7AB79AD937；唯一正文目标translation/en/units/SU-001941.json。累计说明目标data/editorial/m5/local-20261102/v12-1937-1944/production-notes.md。原P实际task_id /root/resume_1331_1338_drafts；此次首次确认完整draft及准确目标，非accepted，非正式replacement；root负责技术接收与唯一正式安装。
+
+### 实际阅读与两准确联合
+
+全中文09:49:20、全源英对应09:54:09、独立连续英文09:54:27实际完成；原P生产论证及全部原稿责任继承，不重57。10:29:25读取正式完整C及A；工具合并返回中段截断，10:29:32另读A第58–148行补齐，与前后段衔接完整，不把被截断的部分假称已读。随后直接局部源英P19、P39–43、P47–50及1942必要承接核普通后继。
+
+- local-issues/producer/1941-memory-blood-P.md，10037 B / AF3A80881622BBC4E982F7B59B19F42835CFBD3675B19FD50F3BAB864AB143AD。
+- local-issues/counter-review/1941-memory-blood-C.md，14676 B / A8096EC98E17D8A19BF501AEDFB5DF4C68D333DB5C12780F4250C41BB118C196。
+- local-issues/adjudication/1941-memory-blood-A.md，17977 B / FBABFC33C1C15CD99A181E82146183B31745FF51A72FA51ECB881B22AEC0F0C2。
+
+P40完整101 B EN / E2FC6B7E43E32396AFA667392865C6918784397C8DE03797DE891707754B92BC，确定无注，native缺notes键，不以空串/null代替。P42完整199 B EN / 50DEAAC7CF2B3AA02540174AF16DD358978C7900E56BFE0CFEE54A7B968338B4，必须携原239 B整注 / E835B8719576F8F342128F72BD68818182FF092712111E3603898A58B8CFECD7。两者从原held完整组合保持，未再改任何文学字节。A只签这两个联合，不代本人确认其余55或章题。
+
+### P40梦障和P42献血的取舍保留
+
+P40以形为成形/赋形谓语，shaping将梦障衍化与记忆幻象陪伴相接，不先补成字。veil取障的遮蔽面，确实柔化硬隔阻与三短拍；dream barrier仍真实竞争，delusion会较快定为认知错误。小写不定冠词不把它术语化，had grown回顾已有梦景，不增首次施法时间或永久定型。his/him沿P37–39指留在死宗的老人，不变成王林造梦，不因似有叹息认证现实复活。旧ALLUSIONS103/NOM1411题Rebirth Behind the Veil of Dreams只有组件参考，原根唯题owner不能代签此句；本新完整C/A实际担任这里的语法和无注判断。
+
+P42保could not let go的不能放下，恨/疯狂藏在悲哀深处、似化血、逐笔临摹均在。even after向长久回望侧重，损失即便向未来开放的一部分；一千/一万不加成定年。tracing延续化形的朦胧施事，不凭空加刀伤、流血程序或初写碑辞的身份。原碑字早已干枯只支持不用fresh，不足证献必为鲜；老人临摹与凶手最初写碑分开，也不并两碑作者。
+
+献的给予/献奉色彩在blood主文里确实减量，offering of blood是真强反案，不因没祭台或受赠者就排除。当前主图像是情绪化血而描字，尚未落实交付/献给谁；主文保材料，整注承担损失披露。注中xianxue本身不区别同音，offering blood不可删；sacrificial overtone remains possible不认证祭祀或制度。239 B注长于199 B正文，拖慢三情绪的收束是真成本，仍须整条保留。没有把透明注当作任意删词的通行证。
+
+P39→P40→P41→P42→P43实际英语由原作者局部连续核：惆怅远景、孤独生幻、悲哀默守、执着化血、王林已去，三因由声口保持；C/A明确未拿到P41全文而不签它，其文学责任仍归本人。此处不复诵碑辞，因此没有回退1937新有效211/264联合。
+
+### 原作者普通准根恢复，不冒本地A签字
+
+未装held旧字节另存SU-001941-held-before-consciousness.json与1941-en-before-consciousness.txt；早先一鸣惊人自核前whole亦保。最终正文仅普通P19/P47/P50由divine sense恢复spiritual consciousness，P48由普通拟句恢复已准一鸣惊人结构；都不交叉P40/P42。顶层责任notes更新为实际已接链的完整draft说明，原held保旧待裁状态。
+
+ABILITIES current4/NOM48/TERM0010的完整selection、owner和必要P/C/A实际读于10:24–25：spiritual consciousness是现准，不复活旧spiritual sense或divine sense。原M3-abilities-20261007-complete/producer-inherited.md L55明确1914–1919探查/凝体及a body formed from his spiritual consciousness，另L215/578/592/650保神识承载与神念消息/物化不同；producer-continuation.md及counter-item-review.md对应行、完整有效A EE41A1A0801614C8FC8BD24418438E0DDC6FF74037C39421050DAD884F79C9FD按此前已完整实读条件继承，此轮只读取必要相关条目/总约束，不冒重读全包。
+
+P19本体意识强压真身融合、P47头顶凝无形体、P50意识升九霄，均属直接神识本职同owner机制，没有新分身实体或神念全局合并。后章1942P14/P20神念分别处理传意/凝念到场，不用这三处根恢复自动统一。普通P48一鸣惊人沿ALLUSIONS31及完整U025实际准边：astound everyone at a stroke；保此时王林的意志呼声，不由标题批准倒推已完成惊人结果。
+
+### 全章其余制作责任与承接
+
+1940光/默灭新有效十联合的完整P/C/A已实读，当前十三年初掌太初、默灭仍未全悟，由本人按其实际有界条件继承，不冒1940 A已签1941新句。Origin of primordial light/Origin of silent extinction与旧Beginning强竞争已在前件透明保，不又无理由全局换根。P6含雷霆自身的四/五与P30体内四特殊本源计数按源关系分清。10:31:46为说明准确性又局部核P17–38源英：P23禁制困力、P24旧平衡崩溃、P25光与禁制新封印、P26凡人掌火、P28危机未消、P30四源回融、P31才实际突破到mid Emptiness-Ordeal Grand Venerable；不把早段初掌默灭补成全悟，也不因危机仍在而否认后来的明确突破。
+
+P34刘金彪在Abode World与Xiangang Continent敬畏不变，P35恢复大半而非全复；P36抱拳深拜、P37王林谢恩及其死亡陈述各保，后方似有叹息不消除叙事悬置。P47–50进入Nirvana Trials以spiritual consciousness凝身，body不等把主身体搬走；旧天尊涅完整family的试炼/登堂/层级准条件保留。题Return!是再次到场，不改成复活老人。其它现准人物、Donglin School/Pool、embodied Origins、Xiangang Continent、original spirit、Emptiness族按实际既根，不重全史或现成英文版。
+
+1942/1943原全50/63双核已完成但各薄P未获最终链；1944全53源英已核，正在独立连续英读及真实局部案制作，尚不称全8ready。未变搬移不要求作者post-cmp/同态QA；不正式写、Git、桌面、助手或M6/M7。
