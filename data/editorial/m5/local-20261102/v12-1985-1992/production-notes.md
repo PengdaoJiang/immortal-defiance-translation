@@ -367,3 +367,76 @@ P31英文you本身不能保您/你词形差；原叙述filled with respect及192
 Haizi不能拆Hai姓，不预泄后名Yiting；Twin分体后双女孩/合体女身按源声口不新增人物数。Hanhan/Wawa/Little Wolf沿本人1944及1693已读同人有效链，昵称不倒推普通狼种。Great Soul Order不复活旧连字符候选，不与Mourning Clan、藏魂阁或魂魔舟合并；您的敬词不替组织根预签人物预知。
 
 root唯一正式写/提交，本首确认不冒installed、accepted或卷produced。原1985–89实际接稿责任保；1991三联合A已通知，将在此顺序后实际消费，不让未读A的通知代替阅读。1992跨V13仍暂停，不自行改域。
+
+
+# Delivery 07 / SU1991 完整62段首次最终确认
+
+producer_task_id: /root/resume_1331_1338_drafts
+role: producer
+stage: M5
+confirmed_at_utc: 2026-11-03T16:38:03Z
+formal_target: data/editorial/m5/local-20261102/v12-1985-1992/production-notes.md
+status: complete_chapter_draft_ready_for_root_intake_not_accepted
+
+## 最终输出与单一累计顺序
+
+候选：[historical staging path omitted]。
+正式英文目标：translation/en/units/SU-001991.json。
+完整62段；题A Plea from Ages Past!；status=draft。
+whole 21432 B / 6D0F70EAFF8146F4DEED71DC6F5C500CA91F681865DB11E8814C9A8332768D8E。
+
+累计production-notes-07.md保notes06全部48498 B原前缀，SHA256 76DEFF9C65E9212FF925DBF30BB3888F2F830EB675A96282D5B40BCF07A89B86，只追加本节。root已回执1990实际接稿2ae5ba6e，故06是实际正式前缀，本07不与此前版并行替换，也不覆写任何历史误引或技术拒史。
+
+全62 EN、题、段notes与已双核working均无文学改动；三个准确联合原样。仅unit.notes更新为实际独立链齐的生产事实字符串，原已native的目标ID及源对应不动。现有jsonschema依正式translation-unit.schema.json基本结构PASS；不造新QA工具，不重原全文或要求作者post-cmp。旧held/working与原P/C/A全部保留。这是首次完整接稿，不是已正式单元的replacement。
+
+## 原生输入与真实核读
+
+SU1991 V12/display2000/occ1《来自万古岁月前哀求！》，heading121513/end121575，62段；critical532DA736D590C044C51D4BF5EFC1CC8515A61A90573CB907C9A4C45F92AFDD9A；anchor08A2327B816A4C4F73002AADA06F80A495788367361F642448C0881812E8ABE7。源为history paragraphs-BFB1F7BD9B4C/source-units-8E0A7047DCB2；整书criticalB180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0。原本职抽源实际核本62段patch皆空，不用unit空字段代查。
+
+本人15:41:52完整中文首读，15:49:55全源再次消费后写英，15:52:08整稿落盘；15:52:40/P1–32及15:52:59/P33–62逐段源英核；15:53:19独立连续英读及三注；15:53:32局部P5未来条件再核。此轮2026-11-03T16:35:55Z将正式C与A两个完整文件实际读完，16:36:14查看三个准确英文/整注与最终working，不重全62。原P的未冻自修、外证访问和必要旧准根责任继承；C/A各自24段源窗、外部访问及旧根新读不转称本人阅读。
+
+原P初确认前纠正的ORG current112指针已在正式P，后续只用该有效件。未对初稿未确认中间hash冒正式历史，也不把原末节缺具体研究路径说成已无材料。
+
+## 完整独立链与准确注态
+
+正式共同过程前缀：data/editorial/m5/local-20261102/v12-1985-1992/local-issues/。
+- producer/1991-ears-meditation-thought-P.md：12635 B / F4F50112F5EB66A85E523FF8BFF50E954B7E9ACD22D6DE4A5C3606446AF91823。
+- counter-review/1991-ears-meditation-thought-C.md：14265 B / BDD233ACF6847B40D34F650A2DE0343C01D1B31F645C1FD8C0099FAA1584F46D。
+- adjudication/1991-ears-meditation-thought-A.md：17344 B / 157B9FB345569D8E359C950BFCECC2EEC64B7021DC89BB27E8353EBF8E19082C。
+- 研究正式完整路径为data/research/m5/local-20261102/1991-ears-meditation-thought-sources.md：2671 B / DED52340F909E82727D130821DAA264DD5EE8CA45BF5B1603215700FDC1AFC95。原P末段“路径见头”但头中未列的导航省略，在此明确补指，不回写冻结P；研究原件不是本轮补造。
+
+原P本人；C /root/review_1913_local_joints；A /root/adjudicate_1902_local_joints。三角色相互独立，本生产消费不代替C/A原职责。
+
+P5：289 B EN / F8906D86304A1DE0DC5331B3EFBBF7E625664D506D8854A94277C68F05D9052B；258 B整必注 / 293CD2DAA848DD195C7F7DF7B090FF08EE1368759EE13F2189C86861806AE7BB。
+P43：246 B EN / 7279447E8C59EFE3C651737BF83FBED3C2AD9528A6F21FD7B5439EEEEB58C79E；254 B整必注 / 8F63B07734B6925ED5DE78AEABFFE1DC5946DA18A7A64063286DE07FEBAAEB6E。
+P60：129 B EN / 8ABE895B85A9286CC90FF064B5FCA95C37891B19C6EBF697B673DA8547AABA54；252 B整必注 / A3E038455C924C1D45CE41D813DB1448435ABF36F1B57B0C6D7E96231CBBCDA6。
+
+三notes键均PRESENT且非空，三整注须原样随全文；不删成缺键、空串或null。其它59段及题不是这条局部A新准范围，由本人原完整双核和真实准根应用负责。
+
+## 处分实际消费
+
+P5取耳已成而驱咒/修为进益未成。句首不出手限中咒后该战斗，P4冰封驱咒的实际进行不被英文否认；比较道一/久帝容易些，不写必胜或已解。Once…would保过去叙述中的将来条件。末“与仙祖双耳，他的修为”仍有并列、悬置关系的真反案；with those ears取耳对进益有贡献，是有选择而非零解释。正据为同句“在加上他获得了”与后面明确将进益，不拿注本身充证。英文不加absorb/assimilate/fuse、不证吸尽祖力，ear复数按明确双耳承对象。258 B注披露关系未足及未升级，不静改在/再、与/以。
+
+P43真实七、八、九、十层顺次全保，不凭Soul Archive Pavilion之名把阁变牢。had once said与even he保青牛旧说和能力限制，Perfected尊号不担保推算全对，更不将所说的另一位旧祖并成他本人。源“那里是”可由旁白另加，英文非限制性where也仍可投射叙述者补充；不能以一个关系句当唯一声源的机械证明。完整联合依旧说框架＋254 B注明确选择报告内读法，承王林疑生死与寻答案的当前认识，但不取消旁白直陈这一反案。
+
+died seated in meditation保坐化死亡与端坐/修行文化，passed away会减坐姿，sat in transformation会遮真死亡义。旧词的坐与后见跪骨、死亡语与被囚之魂确有张力，不能自造先坐后跪、移动尸骨、复活、青牛撒谎等情节补平。meditation不添盘膝角度、peacefully、成佛或魂灭；整注解释传统义而不认证真实物理过程。长注打断登楼节奏为真实代价，仍须保，不宣问题因注而消失。
+
+P60保“魂就是念”的身份句，而不是魂在想某事。That soul was a thought及冒号后复现a thought保持突转和求恕的逐层落定；thought较认知、可瞬逝，yearning较情绪且持久、intent较意向，均是真反案。原252 B注承此代价，后接pleading for forgiveness及前P59久求给持续/声情支撑，不拿名词辞典项证明思想全义唯一。此处陈述式不被前段似求的“似”统摄，也不把王林P54说一笔勾销改为P60魂已释放。骸骨拘此魂、魂为求恕念是本锚揭示，不立全书所有灵魂的统一材料或佛教心识理论；不添囚禁施术者、术法机制或永久不赦。
+
+三个原完整联合全部接受，没有需原P再造的返项；本全稿也不因接受而把source不齐静校。
+
+## 普通根实际责任
+
+本人原P15:42–45实际读PLACES163 Soul Archive Pavilion和168 Northern Region的完整current/必要旧P/C/A，Northern候选被截尾已单独补读；阁可入分层，不等组织、图书馆或魂牢，Northern Region不降Province。帝山按旧AY P474、CC additional-uses54及有效A01的晚期同久帝实例为Emperor Mountain，非古Dishan王国，不能只凭同字头并owner。真实原件、subject及原完整A读责均在原P保留。
+
+PERSONS85/86/90 Fanshanmeng/Fanshanlu/Yanluan按完整current及旧有效use边：1991矾珊璐后形有明确旧实际用法，不能拿M2排除摘要反禁已准后形；不拆Fan姓，不把曾服务倒写成自愿，当前谅解与旧怨相分。TECH127 Multi-Layered Illusion Art完整九层记录不等掌握九层，旧帆与脱帆施用条件不删；不得从旧P的随手primal spirit复活已被current original spirit取代的普通形。
+
+Du Qing用0080 next-locals101/NOM1319完整有效名；TITLES91 Perfected Qingniu与92 Ancestor Qingniu同人不同称法不混旧祖身份；Haizi整体称形不提前泄Yiting。ORG112 School of Return to the One、113 Great Soul Order、118 Daoyi School、132 Mourning Clan各按真实组织关系，不称宗门是血亲daughter；现帝Lian Daozhen与Liandaofei不同人。P28原神已用original spirit，P48普通神通用supernatural powers，不把本三joint A当这些普通字段的新根裁定。
+
+C/A所说明的旧Jiudi准确行326而非327、Great Soul Order与青牛祖称关系按其限定理解；本次未为同物重新查史或签全包。source_line从来不是JSONL行，不新增假本地QA工具或历史重建。
+
+## 本批准确停点
+
+本候选根虽然沿最初1985–1992命名，root后来明确1992跨V13暂缓；实际本职完成的是1985–1991七单元共411段，不报八稿或跨卷完成。root回执已装1985、1986、1987、1989、1988、1990，共六稿349段；1991此62段只有首确认交接，待root实际标准接收后才计七稿411正式。
+
+七稿原全源英核和独立连续英读均已真实完成，相关局部链现齐。旧数组/目标ID预检拒史、同身P63返史和各文化歧义/整注限度都保。此停点不是accepted或V12 produced，更不自动授权1992或其他新范围。root唯一正式/Git/备份出口，未变迁移不要求作者post-cmp；本人不另写正式库、不启助手、桌面或M6/M7。
