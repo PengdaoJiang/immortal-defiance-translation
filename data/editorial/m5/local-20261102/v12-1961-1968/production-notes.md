@@ -143,3 +143,59 @@ PERSONS87 NOM1273/ENT0595/REND002867的完整当前条件与旧current-decisions
 ## 装配边界
 
 与旧held相比，文学字段仅P52.en和P52.notes采用上述有效新整组；P21/P57原串、其余55所有段落字段保持。顶层productionstate更新为已组合complete draft而非旧held。没有source/patch/中英文段数变动，没有新增全章接受标签。当前其他单元局部held各自仍待准确链；已准1962/63不重读，1967/68剩余制作继续。
+
+
+# Delivery04 — SU1964 完整59稿首次final
+
+producer_task_id: /root/resume_1331_1338_drafts
+role: producer
+stage: M5
+scope_id: SU-001964
+confirmed_at_utc: 2026-11-03T13:05:06Z
+formal_target: translation/en/units/SU-001964.json
+candidate: [historical staging path omitted]
+bytes: 21678
+sha256: 59B0A33C1A6C54DF59CC4DD6CEE7839FD07B8D5E82519F6AB8F43882333871BB
+state: complete M5 draft, not accepted
+
+本累计严格承notes03原18842 B字节前缀；1961/1962/1963已有实际正式安装，不回填为本次工作。本次首次确认1964全59准确稿和上述目标，root唯一正式接收/写入者。原held、root-restored、所有P/C/A与P37旧201 B联合保留，不作正式replacement，不重复同物cmp或同态QA。
+
+## 原有效全文读责与本次实际消费
+
+源单元SU1964，native显示第1973章《白发跃天尊！》、occurrence1，59段。critical 7F2160B5229A3BD69A7019B60540F90882E4652E933C71000FD3943A9857FDA0；整书critical B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0。原11:47全中文，11:58:15逐段源英核，11:58:31独立连续英语读均真实完成。实际段级P21 PATCH-GLOBAL-0047将如雷灌耳为如雷贯耳，未用unit空patch冒无段patch；本次六局部源段均无patch。题White-Haired Ascendant Heavenly Venerable!继承已完整消费的current WANGLIN11及BX/九称谓规则，非由此次两A扩签。
+
+本轮12:59:21完整读两份正式A；12:59:31完整读箭阁C和P37 C2/P2。原三源面C此前12:14已完整读，原P及直接有效领域原件的实际读责继承，没有重做59段或8/464。13:02–13:03准确取P37/三Arrow完整载体并局部重读P30–33、P36–39、P45–47、P54–59连续英语，核新增the与阁名衔接、末段封诏/姓名声口；这是改点相邻复看，不宣第二轮全章核读。
+
+## 三源面有效联合与限度
+
+正式本批local-issues/producer/1964-three-source-surfaces-P.md（9526 B / 6D3D89DDB20B94FAEA894FBC7F7EE421CE774357A77744341A5ECB9999B1EABD）、counter-review/1964-three-source-surfaces-C.md（14833 B）和adjudication/1964-three-source-surfaces-A.md依实际正式原件消费。此处C指纹以正式文件为准，下文载体指纹直接标识最终联合；不以摘要替完整A。
+
+P11保142 B EN / B52EC6752E3BCCA2FC65469724F8C74A8CB3D947D101AA9FA90810797A3C23E4及266 B整必注 / 6FD820524865BE7C541698B91350E4F24F1178AC39AB0B75475BE6625EA4E28E。这段的字面“this passage/section”仍是源面事实；分出数份、下段同样折断及后续弓身未断而弦断区分支持连接动作broke，不证明字形错误。breaking比单纯separating更定，注披露这一补足，不借注使任意断裂读法自动成立。
+
+P37仅采用producer-successor/1964-P37-P2.md（2615 B）所声明的新整英文与原整注，以及有效counter-review/1964-P37-C2.md和上述A的完整接受。有效EN205 B / 67B0D99DC75980BA6BFF5C0230E673029B0B0E8EC91890834A1F3E2ECF07FA18；必注283 B / A69959C86637610C78B0717966905CB13B74D87FCA88835A14B4CCAA9FE77804。新增the只恢复具体家门叙述主语，并非英文族名注册改制；原201 B旧联合不追认。压住是高下不是物理压制，过去反事实和never dared索还保留。装做不做的feigned ignorance取读有前置知晓正证，但feigned inaction仍强竞争；全文注明确不确定性，不校中文、不把两读代价抹去。
+
+P58原194 B EN / 5542BFA75CBD751F9B228B81C421884BECB1E2FABA673AD7CB1C25C205169594及258 B整必注 / 24F872C543774AFC6B95C8F5789CD77432FC027E8985415223A9EDE8BE67931A原样保。甩修并非袖字，sleeve-sweeping是情绪和离去动作的有限解释；原文未改，修炼/修整字面没有被假称不存在。His在短时有代词歧义，整段持诏、念诏、留诏与不满离去的连续施动链支持使者，不把王林安排成甩袖离去者。保整注的叙事打断成本。
+
+## 箭阁三完整联合协调
+
+实际完整消费producer/1964-arrow-pavilion-coordination-P.md（6072 B / 505CF4FFD487317F66E2AA6483FD17E367C618792A58A9871E76FCD6A8AF9850）、counter-review/1964-arrow-pavilion-coordination-C.md（14100 B / E5CADD3F24C0CD7AF324AB7AF14003000C473BD2F2CEB1D970FB578CF8542090）及adjudication/1964-arrow-pavilion-coordination-A.md。
+
+三全段分别P32 282 B / AD111EE995F11267C1F27D1DE3C53CA21414D87FDC2ED8E158A6C4EC4BE95C48，P38 219 B / 58D5090887A8B0A3B8BD42FB5B38F841661C311E73D2EC571E06EE75EEAEB08E，P46 266 B / F5092FC93680410D8F760C3809D7F3F06A3AFCDC24E43AF6C5E9E9C6BEC83655。三处notes均缺键，不插入管理争议注，不用null或空串替代。
+
+旧ORG130/NOM1424（ENT0684/REND003194）原M3-organizations-20261007-complete/producer.md L28、item-opinions.tsv L132、group-opinions G03、use-review L235及有效旧A FF44D2670607A5582682B89FA6960F55014E079D913DE404E13E158386CEAC16，和旧PLACES原01a1154b-0615-7310-a33f-60e1ccc150a7/producer.md L503、CC additional-uses附58、A additional-adjudication附58均是真阳性。前者Arrow Pavilion，后者the Archery Pavilion；不是不同地方或ORG机械压过PLACES。旧Archery完整准边不消失、不回写历史。
+
+本三段用Arrow Pavilion，因为P32紧接祖传archery Dao、P46明确studied，容纳箭具/防御建筑误会的解释成本而仍交代功能。an首次存在句不声称全世界唯一；the后指同阁。P38his ancestor短暂歧义保，前段our ancestor、老者期待收弓及P39–45归还条件支撑李祖，不称绝无误读。P46只是学习，不提前掌握全部箭道、取得弓所有权或恢复许立国记忆。李府/李家普通冠词的恢复属原作者下述责任，不拿此局部A统签全59。
+
+## 普通字段原作者责任与准根后用
+
+原root-restored稿已在12:15按实际明确的社会家门主语恢复P2/P6/P22/P26两处/P27/P29/P30/P34/P38/P44/P46/P47/P50的the/The；P37冻结原串当时未碰，本次仅真实P2后才应用。PLACES178/NOM1418完整current P/C/A、旧AY L477/L505、CC187/G6及A 4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93的House社会家门与Residence地点分工已实际消费。裸词头不能免叙述主语冠词，所有格实际构式条件仍保，不全书清洗。本次三Arrow载体使用已含冠词的确切准串。
+
+P55从before the Immortal Dao Hall改为before the Hall of the Immortal Way，其他字词不变。不是新全局改名，也非因ORG分类机械胜PLACES：原ORG131/NOM1425旧producer29/item-opinions133/G03/use235与A FF44D267…、PLACES180/NOM1427旧同AY producer492、C189及A4FA65140…确实双准同一物理殿，不拆虚构制度与建筑。1965-fishtails-sun-eyes-A.md已于12:48全文实际读，其同场P51新联合选择Hall of the Immortal Way、保另一旧Immortal Dao Hall有效历史；此处是七日后同一封典的明确预告，同场owner和殿前位置符合已读条件。新P55完整句由我自行承担实际后用，不冒1965A预签本段。P55仍不听细节、只听诏告，未提前封典举行或增帝的动机。
+
+P59原来已是Lian Daozhen，本次无字节改动。按1961姓名完整有效新链及1954原P/C/A同在位皇帝条件继承，旧1907整体Liandaozhen有效史保；不以同连字把Liandaofei强拆姓。current PERSONS80及其短称条件、上玄道/上道玄词序条件、Dark Dao Venerable、家门与府邸不同功能均沿实际已读边；没有另造名案。P31原源两次皇城的衔接不静改皇宫。第一层英句自核既有成果继承，不在此次扩大检查。
+
+## 组合范围与下一停点
+
+本次最终以root-restored为基础，只P32/P38/P46换有效Arrow三完整串，P37补有效the，P55同殿条件协调；三个源面必注全保，其他段落字段未改，顶层制作状态由held转完整draft。原源ID/源hash/段数/patch未改。root唯一正式接收，首次确认以后未变字节/目标无须作者再次cmp。
+
+本批8/464完整源英双核已真实完成；1961/62/63已正式，1964本次首交，不冒已装。1965 P8 teleportation formation后继、1966五联合、1967三组及P35后继、1968两组均各自待独立链，未决不连坐本59。当前仅原范围，不新增章节或角色。
