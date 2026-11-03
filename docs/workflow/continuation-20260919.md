@@ -30,7 +30,7 @@
 
 ### 当前安全备份与定报基线
 
-- 私有Drive文件夹`private-drive-e1183a6a53f816037b`。最新安全固定点 **34b8eb9edc0c14b5759740f38d3028b01e392d2c（20:33采集）**：1887稿/109519段、11/14 produced（V11待重组）。WIP **standalone30＋4增量（5档）**；回执`1hgDQM_e--k_Mnz9JuLMjYIAQllr4frzx`及`backups/RESTORE-increment-34b8eb9e-20261102-2033.md`已真实raw核同，32新成员/self-index通过。采集20:33:38–20:34:09逐文件非原子；1888 notes08、1889 firstdraft及1897–1904新源工作件new-after未纳，后到1888正式/1702修订不冒纳。
+- 私有Drive文件夹`private-drive-e1183a6a53f816037b`。最新安全固定点 **5b626bd393ff3e8893ae7ed0629d5e3379445a12（20:50采集）**：1888稿/109572段、12/14 produced（V11准确后继已登记）。WIP **standalone30＋5增量（6档）**；回执`1xouQpL4yDDUFNbgXJKH5KKZfmzejo14G`及`backups/RESTORE-increment-5b626bd3-20261102-2050.md`已真实raw核同，52新成员/self-index通过。采集20:50:29–20:51:02逐文件非原子；1890 firstdraft两件new-after未纳，后到审裁不冒纳；20:30定报不回填。
 - 底座累计Git清单`19diNCJFDEuUKOfArDWDuuw7Xn6tTjPNG`，WIP逻辑清单`1xDzX9gYx4x7_tkAmlqf9rOB0UsCfHNY0`。实际远端2清单8parts组装、单WIP恢复15647文件/332332887 B、新717Git对象/39292连接、25新稿1422段及9必要独立原件边可读；旧1843稿OID/180inputs/LFS继承实证，不冒空库全恢复。采集18:34:31–18:35:05逐文件非原子，变后/新后空不涵盖后到成果；恢复后自由空间1037299712 B，无物理删除。
 - 唯一现用工具`scripts/backup/m5_backup.py`、邻接`archive_transport.py`与`backup-scope.json`已实际采集/增量/合成/恢复使用；日常只核新内容和必要恢复边界，自然合成节点一次真正远端恢复，未变工具/旧史/LFS/180必要Git输入继承实证。工具真实变更/缺陷才补相应测试；不复制第N次脚本/目录清单/逐档嵌套证明。旧`[historical staging path omitted]`保作可用回退；新路径验证前不弃旧路径，最多8增量后自然合成、不加第9增量。
 - 仅在实际读依赖解除、准确领域原件/独立判断归位且明确Git/LFS/授权Drive可恢复后，闭合临时副本退出**新WIP**。已验证1692–1699/1700–1707/1708–1715三根414文件6462844 B退出，新恢复仍保72历史差异。其它未完/独有/冲突/必要审裁材料留；退出不等删除历史，本轮不批量删除Drive旧档或物理旧恢复路径，不改权限。
