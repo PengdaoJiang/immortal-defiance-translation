@@ -165,3 +165,69 @@ TITLES94 Wufeng/102 Jiudi、Great Heavenly Venerable同owner省称条件保持�
 特别记录A准确纠限：C散文写“ORG132／仙祖”不能当根导航；ORG132实际Mourning Clan，不是Immortal Ancestor。本人1985/86已按两owner分开生产，此处不继承错误缩写，不覆C旧件。必要旧A分别OTHER88BE5C33E5D969608D411F2DAE71A19CBFC3ECAA7BCBF1190AE13BF646FA4375、TECH7C4313198B3431E229A969D097ACF803B271142E86B1464A3F6D2D323D5AE2D6、TITLES7BA062F77A19B9AF1892FC9B58EF44114F8A07A366E022F76A6AFA286811DAA6，本人有效完整读责继承，不借A的新查行冒本人再查全史。
 
 全稿original spirit/Current Emptiness族、Liandaofei等各实际普通根按本人当前读责，不跨owner静改。三准联合以外无新A后改文。仅root正式写入，首次fullfinal非installed/accepted/卷produced；其它1988返项与1989新P各自held，不连坐本53，1992仍暂停。
+
+
+# Delivery 04 / SU1989 完整58段首次最终确认
+
+producer_task_id: /root/resume_1331_1338_drafts
+role: producer
+stage: M5
+confirmed_at_utc: 2026-11-03T16:13:31Z
+formal_target: data/editorial/m5/local-20261102/v12-1985-1992/production-notes.md
+status: complete_chapter_draft_ready_for_root_intake_not_accepted
+
+## 准确输出与继承前缀
+
+英文候选：[historical staging path omitted]。
+准确正式目标：translation/en/units/SU-001989.json。
+完整58段；题 Leave Daofei Here!；status=draft。
+最终whole：19964 B / 8884E49B95C88B544158436EA37BF5C81B22F721DDF1CBE28ACAA641F0EDC35A。
+
+本说明候选production-notes-04.md严格以已确认03的全部23506 B原字节为前缀（SHA256 5F10E295657AA0F954C0F8589871C9143B2B590E5E273A302DB545F4641423AA），只追加本节。1988尚待P63独立A，不占用本notes顺序，也不将本交稿混作1988已接。此前01/01a、02/02a的技术拒史及03原确认不回写。
+
+全稿58 EN及段notes沿已经源英核/独立连续英读的working逐字继承。三局部完整联合均无A后改文，所有其它段原注态保。只把旧working的TR-SU-001989-Pnnnn目标ID按正式schema改为SU-001989-Tnnnn，并将unit.notes更新为真实已双核、三联合闭链及非accepted的生产事实字符串；源ID和源对应不变。这是未正式单元首次完整接稿，不是formal replacement。旧working/held原件保留。
+
+按root明确要求，用现有jsonschema Draft202012Validator及正式schemas/translation-unit.schema.json作这份新final基本结构检查，结果PASS；不新搭QA工具，不拿schema证明文学质量，不再做同态全章核读或要求事后作者cmp。
+
+## 实际制作和此轮消费
+
+原生SU1989为V12/display1998/occ1《留下道非！》，heading121386/end121444，58段，anchor9796249B48C4E74F429C9C72198DCBBF9F33AC76D7C04F328CE2BCE426CDC816，critical85FA84BC5B4473FFD102A6088357851BE9FD0E197F535AE84505CB44305BD483。源来自history paragraphs-BFB1F7BD9B4C/source-units-8E0A7047DCB2，完整critical底本B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0。原抽源逐段patch已核，不由unit空数组推导；本三个源锚各patch[]。
+
+本人原全58中文/源英逐段对应核与另轮连续英文读已在2026-11-03T15:24:44Z记录完成。15:57:14完整C实际消费，15:57:25按其导航异议实际看必要P19起句及近邻，未重复整58。本轮2026-11-03T16:11:15Z完整正式A实际消费，随后仅查看三个有效全文/整注与最终组合，无文学改句，未重新冒认全章双读。P原研究访问及旧完整文学根按真实既读责任继承，A本轮外部网页和旧根重新读取不是本人再次访问。
+
+## 唯一有效三项链
+
+- data/editorial/m5/local-20261102/v12-1985-1992/local-issues/producer/1989-three-local-joints-P.md：9880 B / 871F4E1400B6016F8CB50E6481434A81932A374D7D1C154E900174B4250249FC。
+- 同域counter-review/1989-three-local-joints-C.md：12216 B / EBF8EC3429393B60CA057303DA653D65087EC55B72E5E6DD0FEB97EC42211E65。
+- 同域adjudication/1989-three-local-joints-A.md：17134 B / BE7B985C2E6B7183D8C680B36744C6127B4616E912C43D5284EB8FD5622923EB。
+- data/research/m5/local-20261102/1989-three-joints-sources.md：1667 B / 2AE08173F3F52D3F3E459D9A6DAB12435FF0047D333926DE7ACF1DC4C8638E25。
+
+原P本人，C为/root/review_1913_local_joints，A为/root/adjudicate_1902_local_joints。原P/C/A都不覆写。独立接受只及三完整载体，余55与题仍由本人既有全稿双核负责。
+
+P18：224 B EN / 6715D6253254A1CD98EC4B47BC8E0C4B7CAEDD75AC09AC0CBEF4DA805D3A01DE；244 B整注 / 86E7808D690B8986507A7EFC0845DF3F5C30B77811D32BA3C419B12A1057CD41。
+P27：180 B EN / A0BAD9E08F9DC6BBEA90DF67C0CE9AE802B95CCE69A0C382808172C118161520；246 B整注 / 5ABF041C4EB54C67A45FA7FBB7FBFD08FCA1BB9E5A9953F9D0158F906EB08DEA。
+P34：320 B EN / 90911D5037F22BC37C53BAB8ED08B43853980637CF3152558FF50190C069F0DA；250 B整注 / 833D01FD5E4448E42983A8BD0CC7AAA9821FBEE215F4A462DABBCC9F56FCC135。
+
+三notes键均存在且非空；无缺键/空串替代许可，也不能只附其中一半以提高顺畅。
+
+## 完整处分和必要说明纠正
+
+P18的接近解释按实际同一追击/抵达链成立，不是把临济字典直接等同临近。宗派名是真实文化联想，济的救助/渡越也非凭空，但本锚意图及动作对象不支持救助道一或突然提宗派。closing on仍处趋近，P19一步来临和P21–22交锋不能全部压成一个到身前动作。黑气更浓、腐肉开始大量脱落、久帝仓促阻拦失败都保；vapor的形象具体化不建新的技术气种。244 B注如实保源字和解释，不认证中文已修。
+
+生产论据有两处源段误引在此明确更正：P16是久帝关于阳的判断，P17才是负伤王林上冲、久帝跟上；原P不是准确P16上冲。P19确以“一步来临”起句，所以注中next paragraph's arrival in a single step有真实依据，不因C对整段的概要省略该词便误改注。研究“到身前”比该起句更具体，本次只取来临及后继交锋；P21再凝身前并非唯一首次趋近。旧P/研究/完整C都保原文，后出说明不伪作初稿从未误引。
+
+P27的新命令在当前海子救道一的声口中独立成立；既准1984P33–35及ORG132仅提供族名、思念歧义和Let what exists continue to exist回响，不能把四取、香火产物、return to nothingness或死者已复意识加进本句。transform有受词但无into结果，是源未写变化终点的悬置，不等病句必须补产物；化生作生成的反案继续保。两个thoughts损思/念质地差别，of the dead在英语里偏向死者所有，注披露remembrance并未撤销正文偏置。这里接受有根据、有代价的选择，不称完整保尽歧义。halt here为命令意向，不能据蓝波有限阻滞或后续失败推所有死者都停散/复活。
+
+原P后续场景论据也在此纠正：P28是海子蓝波使追来王林如入淤泥；P29是黑丝穿透波纹并凝成王林。该窗口无原P所说蛛网，也不是“道一周身如泥”。三已准完整译文没有依此错加蛛网，故纠正说明、不改载体。
+
+P34保微增右脚力、黑气再次大量弥漫、疯狂开始散去、疼痛与踩下羞辱的连续链。life是道一个人经验范围解释，非一声的逐字译法；P30惨叫给“这一声”以真实声音正证，不把声音反案当不可通。250 B注正面承认声音择读，未拿音近证明错字。Under this provocation略添被挑动感，但脚压有实际动作，不新添言语侮辱；began to scatter非痊愈，deep within him不物化成original spirit，trampled beneath不凭单词增多次跺踏。三个完整准句均原样保。
+
+## 既准根和范围
+
+普通Daoyi/Jiudi采用本人既读的TITLES90/102同owner短称；不是拆Dao姓、在位第九帝或提前明周洛久。A进一步校清旧AY Jiudi在L326而非C所说L327（后者是道魔宗天尊老祖），本生产说明只采用这一准确导航，不回写C、不冒该行由本人本轮另查。currentGreat Heavenly Venerable、OTHER48阳的全短形按当前有效选择/阶段边继承；临时轮廓不认证完成晋阶，不复活排除的Grand Heavenly Exalt Sun。
+
+ORG132/NOM1434 Mourning Clan为同一受封共同体，与天灵、仙祖分开；PERSONS80/NOM1227 Liandaofei及这里道非短用按实际同人承接，题名不另造人物。Wang Lin、Hai Zi及当处诸尊遵本批已实际消费的各自当前完整根条件；original spirit不复活primal，现Emptiness族/Ancestral City/Abode World诸owner既有限定保，不将本局部A扩为所有这些普通字段再签。
+
+1984三旧联合的完整必要P/C/A已由本人在本P制作时消费，其所保生者寄托/死者思绪双读和命令未成结果边继续有效；A的新外证和窗口仍归A，不冒成本人的访问。其它未准1988/1990/1991独立hold不连坐本58，1992仍按root跨包指令暂停。
+
+本首次确认只将准确候选和过程说明交root唯一安装；在root实际回执前不称已正式，不称accepted或卷produced。无正式目录/Git写入，未做全书查改或已完成章的重新双核。
