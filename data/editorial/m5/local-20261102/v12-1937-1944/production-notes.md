@@ -175,3 +175,46 @@ came to understand that primordial light is followed by silent extinction采内�
 Waning Night TECH77的自创/后信念/此时转实、Art of the Dao of Deception、Dreaming the Dao、Xiangang Continent PLACES146、Abode World149、Donglin School/Pool及人物声源沿原已实读完整当前与必要旧链，不因本件重新审全根。长Origin of primordial light与默灭长形仍按实际层级，不把本地裸形自动扩签其它题/声口。1941同owner后续深化由本人按此A条件自行适用，不称1940 A已审其整句。
 
 目前1937–39 root均已实际接稿，1937P18 P2仍待后继审裁，不与1940互绑。1941全57双核已成，仅P40/P42薄P待独立链；1942已写全50英语尚待两轮完整核，1943/44只提取不冒完成。未变正式搬移由root技术接收，不再作者post-cmp/同态QA；无正式/Git写入、桌面、助手、M6/M7或现成英文版。
+
+
+## Delivery 04a：1937P18复诵协调的正式修订候选，新增覆盖0
+
+confirmed_at_utc: 2026-11-03T10:09:48Z
+
+严格追加于刚交且root已回执5baba5b6实际安装的notes04完整26469 B前缀；旧1937首稿/首说明及所有P/C/A不回写。此次只有既已正式SU-001937的P18整EN与整note，原57全双核继承，非新增完整稿计数。原正式whole19492 B / 158A1FE1D078E0D5C41B1099488165F60DF3BA2026FD56E8EA18E0F6D933B916保留；新candidate SU-001937-r2-final.json 19492 B / 80878B58B578557A5B0196EA12DEEC2DD9E2E3BCA816238784399B7B444E014D，正式同目标translation/en/units/SU-001937.json。其它56段、题、顶层和所有非目标字段原样。包括顶层旧责任notes也留原历史文字，不用更新它顺手改第三字段；新责任在此追加说明。
+
+### 完整有效后继与真实读责
+
+2026-11-03 10:08:51实际全文读P2/C2/A2，10:09:03局部源英P17–19核血字→引文→干血/似遮天视角，未重读57段或原1174全章。此前09:41–42本人完整读1174七件P/C/P2/C2/A及必要源窗的责任继承，不再假记此刻重读；原1937P/C/A实际完整阅读亦不重做。
+
+- P2 local-issues/producer-successor/1937-P18-recurrence-P2.md，8223 B / 3123DC715C2CA1E82C52875FBF7172AA0B2B27A6C66CF791D8A3FA905A8CDA54。
+- C2实际正式原件local-issues/counter-review/1937-P18-recurrence-C2.md，13174 B / D7945C00435E3F121E974798F3BFAC52F28039CBBF0CE7788D6E0DD6F4DD8416。其正文formal_target另写counter-review-successor，这是显示地址差异；本说明只用root实际接收的counter-review地址和准确原件，不另造兼容副本或改冻结C2。
+- A2 local-issues/adjudication/1937-P18-recurrence-A2.md，按原正式完整件，SHA256 999E9F254ADD35A7A0A82ABCB9C43550450DC03F082B42FC8D6EDBE776867C86，独立/root/adjudicate_1913_1914_joints。
+
+旧1174有效组合仍是原P40＋P2 P41＋原P42EN＋P2整共注，完整A4157A991C027B1EEEB9154C2FA20A9FB81C6ADEB25275A2F03D806C1617A01BB确实裁第三节。原1937曾准216/259并非没经判断；此次新证把同段经辞可回认性带入真实权衡，才转选P2。不是新字典证伪旧读，不改旧1174或其共注/作者。
+
+### 唯一变更的完整联合
+
+旧EN216 B / 1B418D1BDD33100690FBAA4F89F25B09298BBCE5703AA3D22D1A027F8875FCA7：
+
+"Bind and extinguish Heaven's destiny; seal the dark court. Those among all beings who cannot attain the true Dao ever sink in the sea of suffering and forever lose the true Dao. In devotion, walk the path of truth!"
+
+新EN211 B / DDA3EC876389639B3FAA336C240BC06112FA86AAE78053D392EF9631B090ABE3：
+
+"Lock away Heaven's doomed fate; seal the nether court. Those among all beings who cannot attain the true Way sink ever in the sea of suffering, forever losing the true Way. In devotion, walk the path of truth!"
+
+旧整note259 B / C20E018E646D149F52806AE74D3693248492978578E694676848B5146786B517：
+
+The opening is obscure. 'Bind and extinguish' reads suo wang as paired actions; 'dark court' takes ming chao as a realm rather than a dark dawn. The middle echoes the Scripture of Purity and Tranquility but differs in wording. No missing clauses are supplied.
+
+新整note264 B / D608C2B35D1C6BDFBDD96C1E6DD8ABE5FFC4559E3FFEA8FEA716C34426D941B9：
+
+'Heaven's doomed fate' and 'the nether court' are interpretive readings; binding and extinguishing Heaven's fate and a dark dawn remain alternatives. The middle echoes the Scripture of Purity and Tranquility but differs in wording. No missing clauses are supplied.
+
+这不是纯拼写。doomed fate把亡由独立灭绝动作变为命运败亡倾向，nether court较dark court增幽下意味；true Way减Dao音形却复现先行经辞，sink ever/forever losing保常沉/永失持续过程。字面双动作、fallen-Heaven属格、dark dawn仍真竞争，整注不穷列不等排除。经辞不是旁白宇宙终局认证，不注册冥府王朝，不把苦海变地图。新注比正文长53 B的停顿成本真实接受，不能因别处已有注而删短。
+
+源1937无铭志、显式不能得、感叹号与1174不同，全保本锚；不复制旧开头Inscribe resolve或省略号，不补经典的妄心欲求因果链。尾句devotion/path of truth原准不动，也不提前True Self后解。1171P1这句话直接承第一节，不泛化为第三节任意变译通行证。
+
+1937P29明确两碑不同字迹气息；相同经辞与不同书写者可并存，不推同物/同凶手/Tianyunzi活着。新增叙事权重是读者能听出同一行话，不用字面一致率取代文学理由。1935/36另作者自己的叙述壳与注态必须以新有效复诵条件自行承担，不由本件预签。本人不改相邻稿，也不新扫全书所有真道/碑辞。
+
+root应只按上述两字段和准确新whole做replacement-only，旧字节/史继续留，覆盖净增0；未安装前不声称当前正式已改。原作者首次准确最终确认后由root单口技术接收，不再post-cmp/同态QA。当前1941/P40/P42与1942四joint各held，1943/44尚未全读；本修订不新增无关hold。
