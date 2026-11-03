@@ -388,3 +388,83 @@ producer-successor/1965-P8-P2.md（4995 B / 9089A08E5CEB29040735548E4300923BB796
 ## 接收边界
 
 最终是全52 source-bound draft，原完整中文/段ID/patch未改，三强制注准确在位，题不另加注。ordinary恢复只本章已明字段，冻联合仅两真实后继，不新增全书扫描或准根复审。当前1961–64/1966/1967共6/353已正式，1965本次首交52尚不计已装；1968唯一最后59仍待两独立链，8/464既有双核全有效。
+
+
+# Delivery 08 — SU1968 最后59段首次准确整稿
+
+producer_task_id: /root/resume_1331_1338_drafts
+stage: M5
+confirmed_at_utc: 2026-11-03T14:00:28.865503+00:00
+source_unit_id: SU-001968
+candidate: [historical staging path omitted]
+formal_target: translation/en/units/SU-001968.json
+bytes: 21013
+sha256: 7779A5EBFD7D2411B0CBAD5B67074C1B854AE7C0EE8DB60BAA1ABE54EDFDD784
+state: complete M5 draft, not accepted
+production_formal_target: data/editorial/m5/local-20261102/v12-1961-1968/production-notes.md
+
+本版严格原字节追加notes07的55298 B前缀（F04874FBC0E23328D2268E8334E0615CB3E80B74413E96BC51B23D62E647D2FB），不回写此前七章说明。1965已经root实际接收a70f690f，当前1961–1967七稿405段正式；本1968为首次完整59交付，尚不能提前计已装8/464。此前所有held/working/旧P/旧C与后继独立保留，不把旧Fiend正文倒签。root唯一正式写/Git入口，未变确认不再作者post-cmp。
+
+## 原始范围与已完成真实读责
+
+SU1968，V12，native显示第1977章《风雪隐中杀！》，occurrence1，59段；heading120158/end120217，unit critical D281FDD7B22076721D02EEA35E0A2921BCEA757056BB5ABEDC39D4FB8E4ECFA6，source anchor B70ABAD5989D1C99C05D2AA1B1965BBF2CFE262951448CEA7FDB147381F7A5C8。整书critical B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0仍原版本。
+
+2026-11-03 12:43:06全中文实际读，12:53:29–12:54:03全段源英对应核，12:54:04独立连续英文读真实完成；不把后续局部审裁再计为第二次全章核。段级实际P24 GLOBAL0101为于此同时→与此同时，其余目标五joint各patch_ids[]，不是由unit空数组推全部无补丁。源面不静校。
+
+未冻原作者自核曾处理P24从抓衣到放手的动作、P31福气语词、P32将增修为的承诺肯定、P45天气加重及P49响应的陈述语法，已在原完整双读中消化，不冒后出A授权这些普通段。原题Killing Intent Hidden in Wind and Snow!保风雪中隐杀，未新增题注。
+
+本轮新读：13:41:51首组完整C；13:42–13:45必要当前WANGLIN item0完整P/C/A及准确旧原件、有效A与R1；13:45 P17–19局部源英接读并制作P18 P2。13:52:56–13:53:01新读P8完整A、第二组完整C/A及P18完整C2；13:58:10新读P18完整A。所有正式有效A均已本人实际消费，而非仅接root摘要。13:58:20实际调出已存五个完整joint，核本次准确组合的全文与注态；没有再读全59或跑同态QA。
+
+## 第一组：Luo Gong和破碎熟称，分别闭合
+
+正式过程共同前缀为本批local-issues。原producer/1968-luo-gong-fiend-P.md 5907 B／6FB5F3B30127E27829B00B363CD0C4BB76D38C6A5C287972F1FCAD92577F0540；counter-review/1968-luo-gong-fiend-C.md 11626 B／30A1EF61296C56E13F266FF614E4C6CD640C7569515089A4DD334E1F0F3A8A4E。原C一准一返，不能概称原两句均准。
+
+### P8 原完整313 B、无注
+
+adjudication/1968-P8-Luo-Gong-A.md正式root提交1cd4d456，完整实际消费。准EN 313 B／285E07436C6BB3395DC311363E6A1CA02330E2E24F0A7E7B7667FA4C96EF961B，notes键缺省。
+
+罗工分写Luo Gong依据1967罗老头、1968同一受伤败者/罗家老者/皇帝称名的现场回指，不是拿普通罗姓表或Luo Residence直接授权姓名。Luogong整体号保结构不定是真反案，本处具体家门称呼支持分写；工不译职业、Lord或工程称谓，不并其他罗姓人物，不推小花花性别或配偶关系。缺注因本场姓界明确，不用词源注添工的职业。
+
+Daofei是已准局部短称，不倒推Liandaofei一定姓连。原current PERSONS80及原P/C/A完整实际条件此前已消费；现长名未知内部姓界保留。Hall of the Immortal Way承已实际闭合1965P51同殿协调，PLACES180旧Immortal Dao Hall并非从未准；两旧链及有损局部协调仍留，不扩成全书单形。
+
+if…again仍未来条件重复关押，不写已执行；challenged your benefactor and lost的施事是Luo Gong，败战归因否定国师仍是仙皇的话，不是全知调查结论。Stand down发向Daofei，不证他已服从。with what sounded like a trace of anger保听声似怒和轻微程度，不变确然暴怒。当世册封仪典不换远古仙皇owner。全313字节句法及缺注态原样。
+
+### P18 只用P2新199 B、无注，旧197 B保退
+
+新producer-successor/1968-P18-P2.md 8183 B／EE0B75DFF854A93FCC34708CCF0690DAC23A4ECE6168F54A32130E72E14B330F；counter-review/1968-P18-C2.md 4708 B／9E80C25EE1026DEBFB6B5E0F686358FC0493A9C9AA02D70E6C96031FFC8300E1；adjudication/1968-P18-A.md正式root提交44f1c895。新完整199 B EN／A67296E99912E96EF112C9F45F85F82CFD350C69F2649CF05B355DEFA278BEA0，notes缺键。旧197 B／49C179F0A1EA5402ED52EAE54057F64743BBDFE8C3973EED4C1DB2A3FB0CF49A仍RETURN_P。
+
+唯一小说正文变化为Fiend→Scourge，增2 B；Mas…、其余句法/施受/状态全部保持。C实际指出原有限TITLES/CULTURE/OTHER检索漏掉WANGLIN的同锚正据，原P虽未宣全史无准，仍未充分面对既准熟称。本人已如实补读，并在P2说明纠正，不覆原P的有限声明或倒称早已读到。
+
+直接原P data/nomenclature/batches/attempts/M3-wanglin-20261007-complete/original-evidence/01a1147c-705c-70d2-ae67-85a815da90fc/representation.md L52–63，特别L58冠词/owner条件与L60明确1968P18 Scourge… Mas…，旧C同complete/counter-review.md L44–55特别L51实际支持；完整旧A FA962C7B1E9089833900F878AB8089A06D6DEAC5437233927FBCB28327068F5A及local-rework完整A实际读。R1后继修1974疯子师尊声源，不撤1968许立国本锚；必要原R1 P/C节另读，不扩大未来人物记忆。
+
+当前M3-N2N4-20261011-WANGLIN.final-m2-promotion-20261018 producer item0、counter item_reviews0、adjudication item_adjudications0完整展开含嵌入前代C/A。NOM000005/ENT0001/REND000010本名Wang Lin不自动授权外号，但实际完整旧链继承且结构actual_uses空不抹除旧representation。item subject CD6940024C701932D1DA475143155ABBC750E004C1821310EFB6C30A866D4E9A；上一A767BA25060238D8A63AD8A28ADFFCF060A135A7B6DF1E7E5991F94D18D17EE51的嵌入本项实读，不冒另开旧全文件或读所有15项/全书用例。
+
+Fiend仍能有力表现凶恶/恐惧，不被判为辞义错误；它更偏邪恶性质，Scourge更保给许立国带来灾祸压迫的关系熟称。两词都损星象，不能把损失只归Fiend；Scourge也可显正式/抽象，不称完全无损。反复称呼参与记忆欲醒的具体叙事，胜过原临时换词的理由。
+
+裸呼语不加that/you是明确同锚条件，不推广所有叙述用法；大写仅句首，不造固定尊号。主字可作完整Master而省略号不必每次截音，故Master…反案保留；本源没有新正证迫使推翻同锚Mas…，保其半醒未完而不先补完整关系。as though/some/were about to保似有所醒，不认证记忆已恢复；unconsciously是下意识而非昏迷诊断。花衫青年仍为抓肩猛摇的施事，不添故意阻止恢复的动机。无注是本联合已审明确缺键，不是null或漏注，不能借短句删除已准的另外三整注。
+
+## 第二组：三原完整联合及三整必注
+
+producer/1968-brother-command-snow-P.md 7255 B／5C726C3B72DC42EB85AA5E0E85586EE41A227CF65F8B720A87B7CF9E6A47660C；counter-review/1968-brother-command-snow-C.md 13636 B／BFB972998CA9200A5A2CC5A8103EF0C97F9BDB80A346402D33FC41B48AF26300；adjudication/1968-P35-P48-P50-A.md正式提交2c8f4a03。保存研究data/research/sources/reading-extracts/20261103-su1968-fiend-command.md 2247 B／3DD6E67BCFA0F1EF1E516853845ADBBF4ECF1C69CC1F6D17D2CB9F27BC4E9B28；原实际外访及限度继承，本轮未重访或冒C/A作者的外访为本人新读。
+
+P35：80 B EN／44FF146B67454DD9787D9EE22234D5F89231CEC7BCE713BC3BD993F9B7DD3D32＋245 B整注／06CF899F2CD8C349396DC21C8B2C1D00083DBAAB6DF84F7F1C1BD7293F610CB4。only、this、一和道非回指支持单指，only younger brother仍仙皇自称，不证皇室全部家谱/唯一亲人。一个个真实可分配，未直接称重字错敲；each of these会添本场未显多个对象，one,one会添口吃。整注准确披露量词重复/所选独占/额外量词未单译/中文未校，不删为无注。soft sigh只保声音不添真诚或后悔。
+
+P48：201 B EN／FD1BD125BE3C5B67074E2DAD49B980B086E2B8DC105B575909496D12E3E07237＋246 B整注／8F87AEB90D9A2D2476B5697EBA042FA5CCFCA063CCF8BBB4BC8C9A0D0DCF455C。师命邀请的主语海子、师父命令、王林受邀不倒置，P49仅证明王林如此回应，不全知认证久帝实发命令。封的封闭/授予或玄幻动作潜力真实，at my master's command舍掉这层，不能用封奉近音或无实物把反案取消。整注保seal/bestow和字面封印可能、中文不动。怎么不去变yet haven't visited少显式why问力，A承受提醒/邀请功能下的损失，不写曾拒绝拜访；末visit省重复山名不换泛目的地。
+
+P50：305 B EN／F523E97EC489D6D52F5B5B63F17E0CA4BD4B436CF18DC02F1638DB3F6894C7ED＋243 B整注／06882C9EF86B0068B7DD96AF5F0FC4DF779B1C7BF96F8A7E44A83A7DCCD9D6EA。许是因和连续雪势支持有限因果而不证明行人变少真因；远古深时义损失在整注明说，幻想中的古老雪不是逻辑不可能，只是当前缺关系支点。不称缘故错字已证。人影渐少非瞬间全失；four long lines保四行，不据两人校两行或补左右脚机制。soon faintly covered保轻微掩覆，不变全抹痕或保证不可追踪，风雪掩月不添月灭/术者。
+
+三注均非空、全文随各自段，不能拆联合或将P8/P18无注态挪来。封/奉、远古/缘故、个个/个都没有静校中文。
+
+## 普通后用与范围限制
+
+既有效1967三组P/C/A条件已实际消费。1968 P7/P10/P14/P20/P26 Little Blossom指同一未在场昵称，祖孙声口不给性别/配偶新说；P14 Little Red继续许立国装死的同owner，不与其他色名动物合并。这些普通后用13:36:27实际逐命中源英读，原串本来已合条件，没有借1967 A预签新句。
+
+同一Hall of the Immortal Way的P8发话、P24出殿及P39封典散场，实际owner/空间连续由原P核；P8另有本锚A，另两普通新句归原P责任，不能冒本P8的A跨签。现前后仍同殿，旧Immortal Dao Hall有效历史不抹。当前原spirit/Emptiness及人物姓名条件按原实际双读读责继承，不进行全书替换。
+
+Haizi整体名与Heavenly Venerable Haizi完整称号、Jiudi短名、Ancestral City及Emperor Mountain均按此前实际完整有效根，不凭字面提前Haizi后世身份/师父幕后动机。帝山是1926后真实山体的具体P/C/A，不套早期Dishan政域。新A纠其查询TITLES原C物理L326越界、以完整AY08取实际条件，后续说明不复制“物理326已读”的误导航；本人原正确有效根读责不由此抹除。
+
+## 最终准确组合与出口
+
+本全稿仅P18.en按新P2/C2/A改Fiend→Scourge；其他58段全部字段、题和三强制注不变。顶层notes由held描述更新为实际完整draft/局部链已消费的状态说明，不混入小说旁注。原held与旧联合保留，正式稿此前尚无，不作formal replacement。
+
+首次最终文件和目标以本节开头准确锁为准。三必注／两无注联合、所有原段ID/源绑定和中文版本完整继承；原8/464双读责任不重做，不造新QA工具，不把A判局部当全章accepted。全59原P现在确认可供root首次正式接收，root实际成功后本批才全8/464正式闭合；本次无新范围或M6/M7工作。
