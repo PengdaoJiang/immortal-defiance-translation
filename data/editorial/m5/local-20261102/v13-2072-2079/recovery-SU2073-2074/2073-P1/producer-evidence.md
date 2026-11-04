@@ -1,0 +1,58 @@
+# SU-002073: new M5 producer candidate
+
+Producer: `/root/draft_unit_2073`. Date: 2026-11-04 UTC. English title: **An Alarming Change**. Scope: all 63 source paragraphs, P0001–P0063, with 63 one-to-one target segments.
+
+This is new P work under the parent's bounded missing-record redo assignment. It is not signed as the missing former producer, not independent review, not accepted, and not M6/M7. The JSON's `draft` is only the proposed schema state. This handoff is **unfrozen**. The parent is the sole formal writer. Place the exact candidate and necessary evidence in the existing domain area, then obtain this producer's exact-byte confirmation before freezing. Nothing in this directory changes the official repository, receipts, issue ledger, or stage state.
+
+## Recovery and effective source
+
+A bounded name search under recovered-wip found only `recovery-candidates/workspace/v13-2072-2079-resumed/SU-002073-source.json`. A content search for this exact source-unit key also found `recovery-candidates/tmp/resume-1411-1418/exact-use-query.json`: its two SU2073 records are literal 空劫 lookup hits at P0033/P0041, labeled unread candidates, not English prose or a complete old P. No formal `translation/en/units/SU-002073.json` existed at this inspection. No complete earlier P was found, no usable old prose was replaced, and no historical-hash search was attempted.
+
+Read AGENTS.md, the current M5 production contract in `docs/workflow/translation-production.md`, and `docs/editorial/translation-style-guide.md`. Read the complete recovered critical unit and compared it mechanically to the retained generated formal originals:
+
+- `data/source/history/source-units-8E0A7047DCB2.jsonl`: the SU2073 object equals the recovered unit object.
+- `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`: all 63 ordered SU2073 paragraph objects equal the recovered paragraph objects, including both Chinese readings, paragraph hashes and patch arrays.
+- Unit critical SHA-256: `3A8EF4BDA91B26800F8DFAB1F2D70C681FCD006EA03C4CC70D4C49662427B142`.
+
+P0011 has **PATCH-GLOBAL-0002**, diplomatic 摸样 → critical 模样. Its critical hash is `0CF5B69FB161D3C1A09DBCC6E7F637D3B13D46698C1E9060DA5F392459379573`; diplomatic hash `BE51DBCC381753EA504D18542222107041001966E17C1720A1580195FFBF9400`. The unit-level patch list is empty, but this does not erase the paragraph patch. All other paragraph patch arrays are empty. The English follows the critical reading.
+
+Necessary continuity: full SU2072 critical text and SU2074 P0001–P0015 were read. SU2072 P0043–P0052 formal English was checked for the immediate shared title/territory/wall-of-seawater interfaces. Further source-bound excerpts located by the concrete temple/palace/ancestor/basin expressions were inspected, including SU1999 P0050, the Daogu palace scenes, SU2057's basin/ancestor uses, and SU2076 P0016–P0017 plus SU2077 P0001/P0015 and SU2079 P0005 for the Shigu ancestral temple. These are specific continuity queries, not a claim to have reread those whole units or their literary chains. Later temple information is not disclosed in the present chapter.
+
+No existing external English edition, platform metadata/catalog, fan terminology, or external research was consulted. Repository drafts were used only for bounded continuity, never as proof of source meaning.
+
+## Naming and actual-use boundaries
+
+Read the relevant present item→owner and approved entity/term rows. The operative interfaces include Ancient Clan (ENT0270, not a generic old family), Immortal Clan (ENT0359, not the distinct self-named freed group ENT1542), Imperial Venerable (ENT0417), Primordial Divine Realm (ENT0494), Xiangang Continent (ENT0571), Liandaofei (ENT0572: existing whole-name form, no new surname split), Xuanluo (ENT0595), Daoyi (ENT0596), Jigu lineage (ENT0603), Song Tian (ENT0700), Great Heavenly Venerable of Jigu (ENT0711), Great Heavenly Venerable (TERM0656), Golden Venerable (TERM0708), Ascendant Heavenly Venerable (TERM0710), Heavenly Venerable (the late system's TERM0746), and Third Step of Cultivation (TERM0782, local Third Step).
+
+The following necessary effective chains and local conditions were read rather than substituting a bare word list:
+
+- `data/nomenclature/batches/attempts/M3-titles-20261011-delegated-final/adjudication.md`, AY08, D01 and retained interfaces, with its relevant title rows: Heavenly / Great / Ascendant are the current coordinated heads. Earlier Grand Celestial / Leaping Celestial wording visible inside inherited Wang Lin material is history, not the present title choice. Jigu denotes the lineage, not an unknown person's personal name; no gender or private name is added here. Wufeng and Jiudi remain whole-name roots. The Twin Great Heavenly Venerable is one title seat and is referred to as **she** here, exactly as P0049–P0050 present her, without adding sisters or two persons.
+- The five-field title explanation A in `M3-titles-20261007-explanation-final/adjudication.md` was read for the bounded Jigu distinction. SU2075's different **Dao Venerable of Jigu** must not replace SU2073's explicit Great Heavenly Venerable title, nor vice versa.
+- `M3-wanglin-20261007-complete/original-evidence/01a1147c-705c-70d2-ae67-85a815da90fc/representation.md`, relevant social-address and title interfaces: **Venerable Wang**, **Master**, **Wang Lin**. Their social relations do not grant a new rank. Formal declarations retain self-naming where the source supplies it, but ordinary narration need not repeat the whole name every time.
+- `M3-cultural-transfer-20261022-evidence/A/emptiness-family/adjudication.md`, A-E02 for NOM1054: **Emptiness-Ordeal** is the fourth member of that realm family, not a cosmic kalpa, the Fourth Step, a generic spatial disaster or the old Kong Jie rendering. The relevant current term row and source P0033/P0041 were read.
+- P0061: `M3-cultural-transfer-20261022-evidence/P-self/heavenly-nirvana-trials/source-bound-constructions.json`, record 172 / CT-HEAVENLY-NIRVANA-U173, and the source-specific current PLACES actual-use entries were read. The exact source is **天尊涅之地**, consumed once as **the grounds of the Heavenly Venerable’s Nirvana Trials**. The family A `M3-cultural-transfer-20261022-evidence/A/heavenly-nirvana-trials/adjudication.md` and current installed PLACES cultural A's NOM001390 disposition accept that successor, REND007011 / ENT0662. The nineteen-level trial system and its grounds remain different objects; the possessive denotes the participant class, not one proprietor. U09 retains recognition of old faces without supplying identities or revisiting trial history. The older Nie choice and proposed-at-the-time statuses inside preserved P bytes do not override the current accepted successor.
+
+The vast basin, the Shigu ancestral temple and the Daogu imperial palace retain their compositional descriptive/local place interfaces, not newly registered English proper names. Immortal Ancestor and Ancient Ancestor remain the existing descriptive short titles. Liandaofei's present **Immortal Sovereign** is not conflated with NOM1063's **Primeval Immortal Sovereign** merely because the Chinese short form is the same.
+
+## Literary decisions and complete author self-check
+
+All 63 source-target pairs were read again together after drafting. This author check is not a counter-review. One unnecessary standing posture at P0040 was removed; the source merely has Wang Lin beside Xuanluo. The ritual response at P0022 was adjusted to a direct address while retaining the self-name. P0023 preserves the observers' remembered appearances-versus-respect contrast rather than weakening it with an extra subset qualification.
+
+P0001–P0006 distinguish the mass army mobilization from the selected participants who arrive later. The war is not declared inevitable without conditions: the power balance, the Immortal Clan's **suspicion** about Gudao, and the possibility of Ancient Clan withdrawal all remain. P0007's **seemed** is not upgraded to a certain age for the realm. P0011 remains Wang Lin's unanswered counterfactual; it does not explain the secret plan from later chapters.
+
+P0012–P0028 move from formal acknowledgment of power to sincere gratitude. Xuanluo is about to bow; Wang Lin bows first, preventing the reversal. Song Tian and Jigu's reaction is grounded in what they have seen, not a new universal claim that every strong disciple is ungrateful. The earlier severing of master-disciple ties remains explicit. Wang Lin's possible greater future strength remains **might**, while his refusal to betray kindness remains firm. P0027's explanation for the changed deference is **perhaps**, not certified motive.
+
+P0029–P0043 distinguish the onset fifteen days before opening, the usual week-before onset, the Third Step death threshold and final-day Emptiness-Ordeal threshold. The source's one-week comparison is not recomputed to eight days. Growing noise, the gate seeming to loosen, and the imagined force battering inside have different evidential strength. Xuanluo's worried prediction stays his speech. Twenty-seven stars, their rendering insubstantial and fusion, and the comparison to Golden Venerables are kept; no extra star distribution, mechanism, permanent office or new realm is supplied.
+
+P0044–P0063 preserve arrival order and space: the Ancient Clan people behind Xuanluo, the Immortal Clan arrivals behind Jiudi, opposite sides of the seawater wall, and all six Great Heavenly Venerables present. The Twin Great Heavenly Venerable and Liandaofei stay behind. Jiudi remains silent, Wufeng receives Wang Lin's small warmth, and Daoyi bows immediately. Wang Lin's calm is distinct from the others' anxiety. P0062 keeps the **perhaps** of the auras causing instability and the **as though** of impending collapse. Spatial rifts do appear; actual total collapse does not.
+
+## Source reservations, not hidden corrections
+
+Two material readings remain unresolved and prevent this P from being represented as unqualified installation-ready prose:
+
+1. **P0029: 足以将犯人震死.** The formal critical source says **犯人**, not 凡人. Prisoners have not been introduced in the scene; 凡人 is a plausible correction given the ensuing low-cultivator contrast, but this task does not approve a Chinese patch. The candidate intentionally says **kill prisoners outright** and marks the exact source reservation. A source decision is needed; changing it directly to mortals would silently repair the source.
+2. **P0034: 在四周的一切未知.** The formal critical source says **未知**, not 位置. The parallel sky/ground/surroundings invites a locative reading, but 位置 remains an unapproved conjecture. The candidate retains **through all that was unknown around them**, a deliberately unresolved and awkward rendering. It is not a new claim about mysterious geography. Neither deletion of the anomaly nor silent translation as every surrounding location is authorized by this P.
+
+Lower-level source forms are also retained and disclosed in segment notes: P0003 再次会的攀升, P0019 赶到喜悦, P0030 传入其内, and P0038 此出现. The English expresses only the meaning already clear from their full clauses. In P0030, neutral **entering** does not invent a teleportation mechanism or assert a 闯入 source patch. These are not recorded as accepted Chinese emendations.
+
+No patch, formal issue row, name record, official receipt, acceptance, commit, upload, or M6/M7 work was performed. The parent should carry the two material source reservations into the existing local issue process, retain the other disclosed readings, and send the actual candidate through the applicable independent chain. Coverage and hashes in verification.json are mechanical facts only.
