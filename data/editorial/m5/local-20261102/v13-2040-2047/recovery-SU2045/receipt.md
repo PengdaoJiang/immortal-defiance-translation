@@ -1,0 +1,7 @@
+# SU-002045 recovery receipt
+
+The original producer /root/resume_1331_1338_drafts self-checked the 67-segment whole and locked original-P-held.json SHA256 b16e8aa6cc3c9310be8216f0ce05b4f82dc4b4f88f62093ac1bdbae9deac61dc in the retained original P record. Original C /root/adjudicate_1902_local_joints reviewed the six local joints; the remaining 61 segments remain original P responsibility. Both original domain records and supporting research are retained unchanged.
+
+The old A bytes could not be recovered. With the user's authorization to redo missing work, /root/adjudicate_unit_2071 supplied a new independent A; this is not represented as recovery of the old A. The local decisions are retained in data/nomenclature/batches/attempts/m5-local-SU2045-surfaces-20261104/adjudication.md, SHA256 d21c9042f7fb321ac611324ce5c1a77ff37defc5122345f2a090ae987e23289b.
+
+The original held note was superseded only at the top-level notes field by new inheriting P /root/draft_unit_2072, without altering any segment or paragraph note. P-successor.json SHA256 404df8b73bbc5a3737e3141f4fd925d0392e9c6bbe14df494cfff4f84e5d56b1. The inheriting P confirmed its exact domain carrier, and the new A read the successor and verified the sole metadata change; neither claims original P read the new A. Four required notes, two missing note keys, the P26 note and P56–57 connection remain intact. This is an M5 draft, not an accepted or independently counter-reviewed whole chapter.
