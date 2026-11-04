@@ -5,7 +5,7 @@ No network, credentials, Git writes, publication, literary judgment, or deletion
 A scope exit affects NEW WIP only; previous archives remain historical evidence.
 """
 from pathlib import Path, PurePosixPath
-import argparse, datetime, hashlib, io, json, os, re, subprocess, tarfile
+import argparse, datetime, hashlib, io, json, os, re, subprocess, tarfile, tempfile
 
 FORBIDDEN = {'.aws', '.codex', '.orbit-os', '.git', '.config', '.ssh'}
 SCHEMA = 'immortal-defiance-wip-v2'
@@ -61,7 +61,7 @@ class Scope:
         self.config = json.loads(self.config_bytes)
         require(self.config.get('schema') == BASE_SCHEMA, 'Wrong backup scope schema')
         self.anchors = {'workspace': str(workspace.resolve()), 'shared': str(shared.resolve()),
-                        'tools': str(tools.resolve()), 'temporary': '[historical staging path omitted]'}
+                        'tools': str(tools.resolve()), 'temporary': str(Path(tempfile.gettempdir()).resolve())}
         self.workspace = workspace.resolve()
         self.shared = shared.resolve()
         self.tools = tools.resolve()
@@ -69,12 +69,20 @@ class Scope:
         self.dirs = {safe(k): self.expand(v) for k, v in self.config['recovery_dirs'].items()}
         self.files = {safe(k): self.expand(v) for k, v in self.config['recovery_files'].items()}
         self.exits = []
+        self.exit_locks = {}
         for row in self.config.get('retired_roots', []):
             prefix = safe(row['prefix'])
             require(prefix in self.dirs, 'Retired root was not an existing explicit directory: ' + prefix)
             require(isinstance(row.get('evidence'), str) and row['evidence'].strip(),
                     'Scope exit needs the existing closure/recovery evidence')
             self.exits.append(prefix)
+            locks = row.get('locked_files', {})
+            require(isinstance(locks, dict), 'Invalid retired file locks: ' + prefix)
+            for rel, digest in locks.items():
+                safe(rel)
+                require(isinstance(digest, str) and re.fullmatch('[0-9a-f]{64}', digest),
+                        'Invalid retired file SHA256: ' + prefix + '/' + rel)
+            self.exit_locks[prefix] = locks
 
     def expand(self, text):
         require(isinstance(text, str), 'Invalid scope source')
@@ -120,7 +128,35 @@ class Scope:
             for p in sorted(d.rglob('*')):
                 if p.is_file():
                     files[safe(p.relative_to(self.shared).as_posix())] = p
-        changed = git(self.repo, 'diff', '--name-only', '-z', 'HEAD', '--').split(b'\0')
+        # Check each Git edge: comparing HEAD to the working tree alone can hide
+        # staged work cancelled by an unstaged edit (MM with net zero diff).
+        changed = git(self.repo, 'diff', '--cached', '--no-renames', '--name-only', '-z', 'HEAD', '--').split(b'\0')
+        changed += git(self.repo, 'diff', '--no-renames', '--name-only', '-z', '--').split(b'\0')
+        # A scope exit may omit old untracked candidates, never hide later tracked work.
+        for raw in set(changed) - {b''}:
+            key = 'repo-wip/' + safe(raw.decode())
+            require(not self.retired(key), 'Retired WIP prefix contains a tracked change: ' + key)
+        # A prefix exit can omit only explicit locked bytes. Any unknown,
+        # changed, or symlinked material stops the capture.
+        for prefix in self.exits:
+            root = self.dirs[prefix]
+            require(not root.is_symlink(), 'Symlinked retired root: ' + prefix)
+            if not root.exists():
+                continue
+            require(root.is_dir(), 'Retired root is not a directory: ' + prefix)
+            def walk_error(err):
+                raise err
+            for current, directories, names in os.walk(root, onerror=walk_error, followlinks=False):
+                for name in directories:
+                    require(not (Path(current) / name).is_symlink(), 'Symlink in retired root: ' + prefix)
+                for name in names:
+                    path = Path(current) / name
+                    rel = safe(path.relative_to(root).as_posix())
+                    require(not path.is_symlink(), 'Symlink in retired root: ' + prefix + '/' + rel)
+                    expected = self.exit_locks[prefix].get(rel)
+                    require(expected is not None, 'Unknown file in retired root: ' + prefix + '/' + rel)
+                    require(file_identity(path)['sha256'] == expected,
+                            'Retired file bytes changed: ' + prefix + '/' + rel)
         changed += git(self.repo, 'ls-files', '--others', '--exclude-standard', '-z').split(b'\0')
         for raw in set(changed) - {b''}:
             key = safe(raw.decode())
@@ -279,7 +315,13 @@ def write_archive(output, payloads, meta):
             'formal_base': meta['formal_base'], 'restore_chain_archives': len(meta['required_wip_deltas']) + 2 if meta['required_wip_base'] else 1}
 
 
+def require_clean_index(scope):
+    require(not git(scope.repo, 'diff', '--cached', '--name-only', '-z', '--'),
+            'Git index has staged changes; preserve or commit them before WIP capture')
+
+
 def capture(args, scope):
+    require_clean_index(scope)
     require(git(scope.repo, 'rev-parse', 'HEAD').decode().strip() == args.formal_base, 'Actual HEAD differs')
     rows = parent_inputs(args)
     require(args.command != 'increment' or len(rows) <= 8, 'Eight deltas reached; consolidate before another')
@@ -311,6 +353,7 @@ def capture(args, scope):
     ended = now()
     after = [p for p, st in captured.items() if not Path(p).exists() or signature(Path(p)) != st]
     new = [str(p) for key, p in scope.selected().items() if key not in initial]
+    require_clean_index(scope)
     require(git(scope.repo, 'rev-parse', 'HEAD').decode().strip() == args.formal_base, 'HEAD changed during capture')
     if args.command == 'consolidate':
         # A natural checkpoint: read each necessary current/history byte once, not a full workspace clone.
@@ -362,8 +405,8 @@ def verify_archive(path):
 
 
 def restore(args, scope):
+    # Restore the archive's own historical index, never today's retirement policy.
     rows = parent_inputs(args); index, _ = load_chain(rows)
-    index = {k: v for k, v in index.items() if not scope.retired(k)}
     require(args.output.is_absolute() and not args.output.exists(), 'Restore only into a NEW explicit scratch directory')
     args.output.mkdir()
     # Each necessary input archive is opened once, never once per member.
@@ -383,13 +426,76 @@ def restore(args, scope):
                     f.write(b)
                 require(dest.read_bytes() == b, 'Restored bytes differ')
     return {'restored_files': len(index), 'restored_bytes': sum(r['bytes'] for r in index.values()),
-            'input_archives': len(rows), 'output': str(args.output), 'retired_roots_excluded': scope.exits}
+            'input_archives': len(rows), 'output': str(args.output), 'retired_roots_excluded': [],
+            'restore_scope': 'archive historical index; no filtering by current retired roots'}
+
+
+def check_git_chain(args, scope):
+    """Reuse the existing archive-input list; inspect real bundle boundaries, not a counter."""
+    baseline = scope.config.get('git_original_baseline')
+    require(isinstance(baseline, str) and re.fullmatch('[0-9a-f]{40}', baseline),
+            'Scope needs the exact original Git baseline')
+    require(args.base != args.target, 'Git target must advance beyond its prerequisite')
+    if args.base == baseline:
+        require(not args.inputs_json, 'A baseline cumulative needs no predecessor chain')
+        return {'original_baseline': baseline, 'increments_after_cumulative': 0, 'parents': []}
+    require(args.inputs_json, 'Git increment needs the actual cumulative and preceding increments via --inputs-json')
+    cfg = json.loads(args.inputs_json.read_bytes())
+    require(cfg.get('schema') == 'immortal-defiance-consolidation-inputs-v1', 'Wrong Git input schema')
+    rows = cfg.get('archives')
+    require(isinstance(rows, list) and rows, 'Supply the actual cumulative first')
+    require(len(rows) <= 8, 'Eight Git increments reached; build a new original-baseline cumulative')
+    seen = set(); verified = []; previous = baseline
+    for row in rows:
+        require(isinstance(row, dict), 'Invalid Git archive input')
+        locator = row.get('drive_id')
+        require(isinstance(locator, str) and locator.strip() == locator and locator and locator not in seen,
+                'Every Git parent needs a unique exact Drive locator')
+        seen.add(locator)
+        require(type(row.get('bytes')) is int and row['bytes'] > 0 and
+                isinstance(row.get('sha256'), str) and re.fullmatch('[0-9a-f]{64}', row['sha256']),
+                'Git parent requires exact bytes and SHA256')
+        path = Path(row['path']).resolve(); before = signature(path); identity = file_identity(path)
+        require(all(identity[k] == row[k] for k in ('bytes', 'sha256')), 'Git parent identity differs: ' + str(path))
+        prerequisites = []; targets = []
+        with path.open('rb') as f:
+            require(f.readline() == b'# v2 git bundle\n', 'Expected the existing SHA1 v2 Git bundle')
+            for _ in range(64):
+                line = f.readline(65537)
+                require(line and len(line) <= 65536, 'Invalid or excessive Git bundle header')
+                if line == b'\n':
+                    break
+                raw = line.decode('utf-8').rstrip('\n')
+                if raw.startswith('-'):
+                    oid = raw[1:].split(' ', 1)[0]
+                    require(re.fullmatch('[0-9a-f]{40}', oid), 'Invalid Git prerequisite')
+                    prerequisites.append(oid)
+                else:
+                    fields = raw.split(' ')
+                    require(len(fields) == 2 and re.fullmatch('[0-9a-f]{40}', fields[0]) and
+                            fields[1] in ('HEAD', 'refs/heads/main'), 'Unexpected Git bundle reference')
+                    targets.append(fields[0])
+            else:
+                raise ValueError('Excessive Git bundle header')
+        require(prerequisites == [previous] and len(targets) == 1,
+                'Git parent chain is missing, out of order, or does not start at original baseline')
+        target = targets[0]
+        require(target != previous, 'Git parent does not advance')
+        git(scope.repo, 'bundle', 'verify', path)
+        git(scope.repo, 'merge-base', '--is-ancestor', previous, target)
+        require(before == signature(path), 'Git parent changed during verification')
+        verified.append({'path': str(path), 'drive_id': locator, **identity,
+                         'prerequisite': previous, 'target': target})
+        previous = target
+    require(previous == args.base, 'Git parent chain endpoint differs from requested prerequisite')
+    return {'original_baseline': baseline, 'increments_after_cumulative': len(rows), 'parents': verified}
 
 
 def build_git_bundle(args, scope):
     require(re.fullmatch('[0-9a-f]{40}', args.target) and re.fullmatch('[0-9a-f]{40}', args.base), 'Exact Git OIDs required')
     require(git(scope.repo, 'rev-parse', 'HEAD').decode().strip() == args.target, 'Actual HEAD differs from target')
     git(scope.repo, 'merge-base', '--is-ancestor', args.base, args.target)
+    chain = check_git_chain(args, scope)
     require(args.output.is_absolute() and not args.output.exists(), 'Use a new explicit bundle output')
     # Same named-HEAD route already used by daily increments; no repository/ref/index write.
     git(scope.repo, 'bundle', 'create', args.output, 'HEAD', '^' + args.base)
@@ -398,18 +504,18 @@ def build_git_bundle(args, scope):
     require(heads.strip() == args.target + ' HEAD', 'Unexpected bundle ref/target')
     return {'path': str(args.output), **file_identity(args.output), 'target': args.target,
             'prerequisite': args.base, 'target_tree': git(scope.repo, 'rev-parse', args.target + '^{tree}').decode().strip(),
-            'verified': True, 'bundle_ref': 'HEAD', 'mode': 'increment or cumulative selected solely by explicit prerequisite OID',
+            'verified': True, 'bundle_ref': 'HEAD', 'git_chain': chain, 'mode': 'increment or cumulative selected solely by explicit prerequisite OID',
             'restore': 'Restore original complete Git baseline, then this bundle if its prerequisite is the original baseline; for an incremental bundle use the explicitly listed preceding cumulative/increments. Fetch HEAD into a new isolated repository, verify target/tree. No source repository fallback.'}
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--workspace', type=Path, default=Path.cwd())
-    p.add_argument('--shared', type=Path, default=Path('[historical staging path omitted]'))
+    p.add_argument('--shared', type=Path, help='Explicit shared work directory on this machine')
     p.add_argument('--scope', type=Path, default=Path(__file__).with_name('backup-scope.json'))
     sub = p.add_subparsers(dest='command', required=True)
     sub.add_parser('inventory')
-    g = sub.add_parser('git-bundle'); g.add_argument('--base', required=True); g.add_argument('--target', required=True); g.add_argument('--output', type=Path, required=True)
+    g = sub.add_parser('git-bundle'); g.add_argument('--base', required=True); g.add_argument('--target', required=True); g.add_argument('--output', type=Path, required=True); g.add_argument('--inputs-json', type=Path)
     for cmd in ('increment', 'consolidate', 'restore'):
         s = sub.add_parser(cmd)
         s.add_argument('--inputs-json', type=Path)
@@ -425,6 +531,7 @@ def main():
     if a.command == 'verify':
         result = verify_archive(a.archive.resolve())
     else:
+        require(a.shared is not None, '--shared is required for operations that read the current work scope')
         scope = Scope(a.scope, a.workspace, a.shared, Path(__file__).resolve().parent)
         if a.command == 'git-bundle':
             result = build_git_bundle(a, scope)

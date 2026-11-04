@@ -37,6 +37,7 @@ with tempfile.TemporaryDirectory(prefix='bounded-', dir=ROOT) as temp:
     closed=w/'closed';closed.mkdir();(closed/'c').write_bytes(b'closed original')
     cfg=tmp/'scope.json'
     c={'schema':m.BASE_SCHEMA,'canonical_repo':'{workspace}/repo','shared_discovery':{'prefixes':[],'volume_candidate_pattern':'^never$','volume_role_pattern':'^never$','extra_names':[]},'recovery_dirs':{'recovery/active':'{workspace}/active','recovery/closed':'{workspace}/closed'},'recovery_files':{},'retired_roots':[]}
+    c['git_original_baseline']=prior_head
     cfg.write_text(json.dumps(c))
     base=tmp/'base.tar.gz';fixture_archive(base,{'recovery/active/a':b'old active','recovery/closed/c':b'closed original'})
     prefix=['--workspace',w,'--shared',shared,'--scope',cfg]
@@ -51,9 +52,23 @@ with tempfile.TemporaryDirectory(prefix='bounded-', dir=ROOT) as temp:
     check('legacy bootstrap + increment',out['formal_base']==head)
     check('delta member verification',json.loads(run('verify',d1))['verified_members']>=3)
     meta=m.read_manifest(d1);check('flat index created',meta['schema']==m.SCHEMA and 'active_index' in meta)
-    c['retired_roots']=[{'prefix':'recovery/closed','evidence':'Synthetic exact closure and dependency release'}];cfg.write_text(json.dumps(c))
+    (repo/'formal').write_text('staged exclusive')
+    subprocess.run(['git','-C',str(repo),'add','formal'],check=True)
+    (repo/'formal').write_text('next fixed')
+    staged_out=tmp/'staged-blocked.tar.gz'
+    blocked=subprocess.run(['python',str(ROOT/'m5_backup.py'),*map(str,prefix),'increment',*map(str,common),'--parent-delta',str(d1),'D1','--formal-base',head,'--stamp','test','--output',str(staged_out)],capture_output=True)
+    check('staged-only bytes block WIP capture even if working tree matches HEAD',blocked.returncode!=0 and not staged_out.exists())
+    subprocess.run(['git','-C',str(repo),'restore','--staged','formal'],check=True)
+    c['retired_roots']=[{'prefix':'recovery/closed','evidence':'Synthetic exact closure and dependency release','locked_files':{'c':m.sha(b'closed original')}}];cfg.write_text(json.dumps(c))
     (active/'a').write_bytes(b'new active');(closed/'new').write_bytes(b'do not back up')
+    old_restore=tmp/'restore-historical-base'
+    historical_result=json.loads(run(*prefix,'restore',*common,'--output',old_restore))
+    check('historical base restores its own retired-today file',(old_restore/'recovery/closed/c').read_bytes()==b'closed original')
+    check('historical restore reports no current-retirement filtering',historical_result['retired_roots_excluded']==[] and historical_result['restore_scope']=='archive historical index; no filtering by current retired roots')
     d2=tmp/'delta2.tar.gz'
+    blocked=subprocess.run(['python',str(ROOT/'m5_backup.py'),*map(str,prefix),'increment',*map(str,common),'--parent-delta',str(d1),'D1','--formal-base',head,'--stamp','20261102-0002','--output',str(d2)],capture_output=True)
+    check('unknown retired file fails before WIP output',blocked.returncode!=0 and not d2.exists())
+    (closed/'new').unlink()
     run(*prefix,'increment',*common,'--parent-delta',d1,'D1','--formal-base',head,'--stamp','20261102-0002','--output',d2)
     meta=m.read_manifest(d2)
     check('precise closed root excluded from new WIP',not any('recovery/closed' in x['path'] for x in meta['files']))
