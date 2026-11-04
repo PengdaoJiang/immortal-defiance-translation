@@ -1,0 +1,5 @@
+# SU-002062 recovery receipt
+
+The earlier P/C/A could not be recovered. With the user's authorization to redo missing work, independent P /root/draft_unit_2075, C /root/review_unit_2075 and A /root/adjudicate_unit_2062 supplied this new chain, without claiming lost roles. Each confirmed the retained domain carriers match their handoff; A confirmed its disposition applies to P3. P3.json SHA256 2f6fa2cebb62271c08ae9950314f2762c94963fbae47b4b78c01f044e685f829. P46 retains the source-bound grounds of the Heavenly Venerable's Nirvana Trials, rumor attribution and unattempted status; the P/C/A record preserves the original competing readings.
+
+The six bounded Matao/Shenbao uses and P31 Nanni inherited source-bound chain are recorded in data/nomenclature/batches/attempts/m5-local-SU2062-names-20261104/return.md, SHA256 a5cb72f83b5b4bbefcf945e2aaf280d538435ae100b108597e9984cbd93c5bb3. Surname boundaries are not asserted and Nanni is not misbound to an unrelated owner. This is an M5 draft, not literary acceptance.
