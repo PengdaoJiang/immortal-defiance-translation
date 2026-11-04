@@ -1,0 +1,5 @@
+# SU-002047 recovery receipt
+
+Original producer /root/resume_1331_1338_drafts authored the held whole and P33 materials, preserved as original-P-held.json and existing local producer/research domain records. The original C/A outputs were not recovered. With the user's authorization, /root/review_unit_2075 supplied a new independent C and /root/adjudicate_unit_2047 a new independent A; neither claims to be the lost role. Inheriting producer /root/draft_unit_2072 consumed the new C and supplied the bounded successor. C corrected its own initial Ketu/Jidu version error in C-successor.md; current Ketu remains in all four uses.
+
+P-successor.json SHA256 70f3980f9e78ce0b9de205f4ae833b156d908fccdc741b9c3c2bb6914d7fd399. The inheriting P and new A confirmed their exact domain carriers and applicable version. A.md retains P33's original 415-byte prose and 243-byte integral note, the first-ba ambiguity and all source/reading limits. The candidate's await-adjudication wording records its state when authored; the subsequent A is this receipt's retained evidence. This is an M5 draft, not literary acceptance.
