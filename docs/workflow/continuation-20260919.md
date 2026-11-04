@@ -7,7 +7,7 @@
 ### 当前状态与待办
 
 - 全书 2079 个单元、120697 个源段已有完整英文 draft，另有 23 条元数据；draft 不等于 accepted。实际状态见 `data/alignment/status.tsv` 和 `translation/en/units/`。M5 工作包 14/14 已完成 producer 登记；V12、V13 真实 producer 收据分别为 `RCP-20261104-4202`、`RCP-20261104-4201`，见 `data/governance/task-receipts.tsv` 和各卷领域档案。这不是全书 M5 accepted。
-- 按现有 M5 合同完成全书 PROJECT 真实 P→C→A、必要验证和正式接收；目前 PROJECT 尚未 accepted。阶段冻结依赖须用现行有效输入与适用的原管线核实，不能以候选工具、模拟结果或局部收据代替成功的全书验收。M6/M7 未授权。
+- M5 全书 PROJECT 已完成真实独立 P→C→A 并正式 accepted；准确收据为 RCP-20261104-4203/4204/4205，见 `data/editorial/full-draft-approval.json`、`data/editorial/delivery-gate.json` 及 `data/editorial/m5/project-20261104/`。阶段快照与有界核验见 `data/editorial/m5-full-draft-snapshot.json`；这不代表读者版已认证。按用户边界停在 M5，M6/M7 未授权。
 - 三处未决字面源疑为 `SU-002073-P0029`、`SU-002073-P0034`、`SU-002074-P0001`：真实源 A 已同意在既有 M5 局部路径准确登记和处理，程序分类补充已正式留存于 `data/alignment/batches/attempts/m1-v13-07-recovery-source-issues-20261104/2073-A/procedural-classification-addendum.md` 和 `data/alignment/batches/attempts/m1-v13-07-recovery-source-issues-20261104/2074-A/procedural-addendum-m5-local.md`；具体解释、完整读者可见源注及其实际接收条件见 `data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/local-source-issues.json` 与所指真实 P/C/A 原件。中文保持原貌，字面修复仍未决；不将猜测当修复或把局部处置扩大为全书接受。旧 M1/M2 重建候选未安装，不是当前 M5 的必做前置；若以后确有新证据或实际依赖冲突，按原责任链处理。
 
 ### 有效输入与责任
