@@ -1,0 +1,57 @@
+# SU2068 P candidate
+
+Producer /root/draft_unit_2075; 2026-11-04 UTC. M5 P only. Unfrozen temporary candidate, not accepted, not formally installed. No formal repository edit, source patch, commit, upload, receipt allocation or M6/M7. Root is sole formal writer; independent C/A required.
+
+## Inheritance check and reading
+
+Search of recovered-wip and formal repository by2068 filename found only the recovered source extraction, plus unrelated research filenames. Restored v13-2064-2071-resumed contains complete source extractions2064–71 but English working artifacts only for2064. Git log --all for translation/en/units/SU-002068.json returned no history; wider *2068* returned only the portable-storage history commit. A bounded search of recovered progress/handoff/manifest files found no2068 completed-P claim; a generic progress JSON match was a numerical percentage, not this unit. No reading-progress.md exists in this restored batch directory. This establishes the available bounded evidence, not a claim that all unavailable history was searched. No completed translation was found to inherit; none overwritten.
+
+Read full SU2067 (62 critical paragraphs) and SU2068 (51 critical paragraphs). The former establishes Li Qianmei discussion, Shisan's killing of the red-robed disciple, Chihunzi's mistaken attack and the dragon's sudden enlargement; this unit begins from that shock. Same AGENTS, full M5 production/style contract and schema already read remain binding. No existing external English translation or platform consulted.
+
+SU2068/display2077/title认识道一！, source lines126216–126266. Unit critical SHA F666E34DF7FAB4B1D40268F246489D205A739A5F4CE383DE639A9813E4E9E780. Recovered unit object and all51 paragraph objects compared equal to formal retained generated source in data/source/history/source-units-8E0A7047DCB2.jsonl and paragraphs-BFB1F7BD9B4C.jsonl. I individually inspected paragraph patch arrays: P38 alone has PATCH-GLOBAL-0103, 说道这里→说到这里, critical SHA480AE6D6E29B133EDC2BC1AD9463FFF4E75A96666A5FC9DF04F07AAA9EE7D530. The other50 are empty. Unit-level empty patches is not used as a proxy. source-verification.json retains the exact inventory and equality check.
+
+## Actual names and source-use checks
+
+Canonical rows consulted for Golden Venerable, Heavenly Venerable/Ascendant Heavenly Venerable/Great Heavenly Venerable, Chihunzi, Daoyi, Daoyi School, Liu Jinbiao, Xu Liguo, Nanyunzi, Dao Venerable Lanmeng and Grand Elder. Prior working roots Xiangang Continent/Abode World/Immortal Clan/spiritual consciousness/original spirit remain distinct. Sea dragon is a common creature description with Golden Venerable rank, not a new species head; formal1905 actual prose was inspected for that combination. Eastern Continent likewise has existing formal1957 prose; this does not independently prove a fully read place-root chain.
+
+Read the exact late-use paragraph in data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1154b-0615-7310-a33f-60e1ccc150a7/producer.md lines527/529, and the corresponding A row2067P55/2068P28 in M3-places-20261011-delegated-final/adjudication.md. It permits only the bounded “returned” fragment for the contradictory 从洞府界回来, requiring the surrounding Chihunzi belief, knowledge of Great Heavenly Venerables and hoped-for intimidation to remain. P28 follows precisely that limit; it does not silently rewrite the source to 从仙罡大陆回来. The P root also explicitly maps2064–69's shortened仙界 to the New Immortal Realm and2053–75苍茫盆地 to the vast basin. I use Immortal Realm as the source's short form, not force New into every sentence. Sea-wall wording is the wall of seawater, not a newly named Cangmang Basin.
+
+Inspected relevant current title interface explanations distinguishing Great Heavenly Venerable from obsolete Grand Celestial/Grand Heavenly variants. These limited inspections and canonical rows are not represented as a fresh complete P/C/A consumption for every ordinary root. Some broad search output was truncated; only relevant displayed complete passages count as read. Independent A must consume any still-required effective chains. No inference from a matching table alone grants new literary acceptance.
+
+### Naming gap: 旬山青
+
+P25 source says Chihunzi's 师叔 is 旬山青. Exact bounded search in names/forms/terms/entities, naming Markdown and retained source found only this one source occurrence and no usable existing independent English approval. Candidate Xunshanqing preserves the three syllables as one unpartitioned name; it does not claim 旬 is or is not a surname. A competing Xun Shanqing would imply a surname division requiring evidence. No real person, title, mountain identity or alternative source spelling is invented. This candidate is explicitly pending local naming disposition before formal installation, unless the actual existing root is located and consumed. No naming ID or approval is allocated here.
+
+“Martial uncle” preserves the school-generation relation, not a biological uncle; the whole relationship is Chihunzi's boast, subsequently denied by Daoyi. No uncle's actual presence or loyalty is certified. P50 denies that any serving Heavenly Venerable knows this man, not that the named person exists nowhere.
+
+## Literary reasoning
+
+P1–11 calibrates ranks from Chihunzi's knowledge and terror. The nine Great Heavenly Venerables are his inherited understanding; P35 later explicitly says originally nine. No timeline correction is imported. Golden Venerable applies to a beast as well as cultivators. The dragon is ten thousand zhang long, not converted to meters or reduced to immeasurable size. Here the snake is thumb-thick while preceding2067 calls it finger-thick: keep the current wording. Original spirit destabilizes as though to collapse; it does not actually shatter. The desire to bow is a feeling, not a narrated mass prostration.
+
+P12–16 is self-serving reasoning in Chihunzi's own voice, not an objective explanation of Wang Lin's rank or Liu Jinbiao's master. The successive deductions remain quoted thought: low apparent cultivation, hidden aura, presumed friendship, presumed invitation, presumed Heavenly Venerable master. “Bearing of an immortal” carries 仙风道骨's appearance without certifying immortality, Taoist ordination, actual bones or superior moral character. Repetition preserves how he keeps building on the same false premise.
+
+P17–24 keeps his address aimed at Liu Jinbiao, not Wang Lin or the dragon. His flattery, direct-disciple assumption and bribe all remain attempts rather than agreed bargains. He has not paid or delivered his savings. The Eastern Continent cache is his assertion. The threat deprives him even of courage to flee, not proof that every escape route is physically sealed. Astonishment followed by Xu Liguo's laughter and Liu Jinbiao's dry cough gives the humiliation without added jokes or audience mockery.
+
+P25–31 shifts from bribery to connections, threatened retaliation and promised patronage. 亲/嫡系 disciple relationship is direct disciple without inventing eldest/heir. 护短 means protective of one's own here, not an omniscient ethical judgement newly inserted by the translator. P31's 一步登天 stays an “as though” sudden-ascent image in his promise, not attainment of the separately named Heaven-Treading Realm. Admission as disciple and a cultivation breakthrough remain contingent, not accomplished. “Wield your power freely” carries叱咤 without adding an empire, official dominion or victory over everyone.
+
+P32–42 contrasts his escalating fear with Wang Lin's calm. The ant judgement belongs explicitly to Wang Lin's view; it does not entitle deleting Chihunzi's speech. Lanmeng's frown and Nanyunzi's wavering show observers still uncertain. P35 originally nine is not rewritten to a current number. P38's power over living beings is Wang Lin's concessive claim, followed by his counterclaim. P39 I doubt he would dare retains 恐怕; no formal cosmic rank chart is added. 王某 self-reference becomes I/me without invented “this sovereign.” He does not strike yet because an easy death would not appease his anger, not because he is merciful or constrained.
+
+P43–47 preserves right-hand sweep, retreat of the sea dragon, vortex, starry connection and apparent breach through the emptiness containing the Xiangang laws. The two 似 qualifications remain as though/seemingly; they are not flattened into a new portal mechanism. Daoyi's memory of the sea-wall storm and fear supply the remote scene cut. P46 explicitly extracts spiritual consciousness, not his original spirit, soul or physical body. He sees an unfamiliar land through the vortex; he is not said to arrive bodily. P47's feeling that one thought could kill him remains a perception/comparison.
+
+P48–51 returns to Chihunzi. He recognizes an aura sensed from afar in the past; no prior personal audience with Daoyi is invented. Daoyi's bitter, hesitant respect is heard through the vortex. Venerable Wang is the short honorific actually spoken, not a longer Great Heavenly Venerable title. Chihunzi's final repeated “false/impossible” preserves denial; this unit does not yet narrate his death or punishment.
+
+Title candidate “Knowing Daoyi!” keeps the ambiguous relationship in the heading without supplying a first-person “I know” or naming the person whose claimed acquaintance will be tested. “Acquainted with Daoyi!” is possible but stiffer. This title is a local P sentence proposal, not a new name entry.
+
+## Proposed textual notes and unresolved choices
+
+P28 note preserves the written source's “returned from the Abode World,” points out that the local accepted fragment uses returned without origin, and does not claim a Chinese change. Its complete sentence retains Chihunzi's belief, knowledge and confidence exactly as required by the local A. A/C may decide whether this reader note is needed or the conflict belongs solely in editorial evidence.
+
+P47 source has 别王林一手掌控. Candidate treats it as the locally intelligible “held entirely in Wang Lin's hand”; note records that the character is 别, not an approved 被 substitution. The feeling of life hanging by a thread and one-thought death make the controlling-agent interpretation strong. A literal “separate Wang Lin” would not form coherent English, but no corrected Chinese is asserted. The full paragraph-plus-note remains for C/A.
+
+P10 额头泌出汗水 and 他怎么无法去想象 are rendered by their clear perspiration/inability functions. No medically specific secretion, extra how-question or Chinese repair is introduced; the irregular grammar does not change the event enough to require a third reader note here.
+
+No note is used to disguise the Xunshanqing naming gap: it is recorded explicitly as a formal handoff issue, not presented as approved. No universal cultural derivation or external allusion claim is made for 仙风道骨/一步登天; their local appearance/simile functions are kept, with applicable cultural-root verification still bounded as above.
+
+## Output
+
+51/51 ordered one-to-one nonempty target segments, title and current unit critical binding. bilingual.md contains full critical source and English with proposed notes; english.txt is a prose view. Schema/coverage/equality and hashes in handoff-manifest.json. Exact patch evidence in source-verification.json. Candidate remains unfrozen pending domain placement and producer confirmation, independent C/A and resolution of actual naming/dependency questions.
