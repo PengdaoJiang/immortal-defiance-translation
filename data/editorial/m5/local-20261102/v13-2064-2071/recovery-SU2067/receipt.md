@@ -1,0 +1,3 @@
+# SU-002067 recovery production receipt
+
+The old complete producer and review evidence was not recovered. With the user's authorization to redo missing work, independent P /root/draft_unit_2066, C /root/review_unit_2066 and A /root/adjudicate_unit_2067 supplied this new chain; none claims to be the lost original role. Each confirmed their retained domain bytes and identity. P2.json SHA256 958b10a22a30d3574374b38144d541e4dc32ab160393a0c07fbc270832be1900. P55 follows the previously adjudicated A05 minimum returned wording; the source S01 geographical contradiction remains unresolved. P42's approved source patch and P45's speech-source limits remain in P/C/A. This is an M5 draft, not literary acceptance.
