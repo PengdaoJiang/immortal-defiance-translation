@@ -1,0 +1,3 @@
+# SU-002061 recovery receipt
+
+The original P /root/resume_1315_1322_drafts remains responsible for the underlying manuscript and original joints. New inheriting P /root/draft_unit_2072 consumed A and confirmed the complete 66-paragraph candidate. Independent new C /root/review_unit_2061 and A /root/adjudicate_unit_2061 reviewed the manuscript and confirmed P2 address-only correction, preserving all text and note states. P2 SHA256 ef807fc547b704f8e2dff4e1cb27e264862f0570d780462ba38a3b11cbc2b3a7; P1 explicit empty note and P25 202-byte note retained; source uncertainty and interpretation limits remain. Complete draft only, not accepted.
