@@ -1,0 +1,13 @@
+# SU2075 domain confirmation and ordinary-root navigation
+
+Producer /root/draft_unit_2075, 2026-11-04 UTC. All five placed files were compared byte-for-byte against my deliveries and matched. I confirm the exact domain P/P2 artifacts and my P identity, with current candidate P2.json SHA256 9D7264D6716C7E29AD3A80DF3FC69D45FA80F11C6C3D224998ED3329F0774682. This does not confer acceptance. No repository write performed.
+
+ordinary-root-locator-inventory.json supplies specific reader pointers, subject hashes, selection records and exact original_record_ref destinations for ordinary names needed by this chapter. The 0080 and PLACES redirected original file hashes were actually verified before reading their selections. The selection records and locators were read, not all original operations, actual-use assets or complete P/C/A. The first Dongmei full-record display was truncated near its end; it is not claimed a complete record read. This inventory is a handoff aid, not a new registry or substitute for literary consumption.
+
+Important discrimination: the inventory includes both Immortal Clan homographs because the mechanical selection saw both. SU2075 uses NOM000833/ENT0359, not NOM003380/ENT1542, the self-named liberated group. That second entry is an exclusion warning, not an inherited root for this scene.
+
+Existing detailed reading reports already actually read for this unit: SU2075 independent C and SU1997 P/C/A relevant Auntie Chang/Dongmei/Song Zhi passages. C provides positive exact-local P/C/A evidence for Dao Venerable of Jigu and the vast basin, and full-unit dispositions. Its own incomplete operation21 reading and other ordinary-root gaps are not made complete by my byte confirmation. The newly listed ordinary-root pointers show where their current records are; they do not certify everything linked has been reread.
+
+Outstanding before acceptance: responsible effective-root consumption for any ordinary roots not already legitimately inherited by the actual downstream reader; local Ancient bloodline disposition; current whole paragraph/note A. Ancestor and Immortal Emperor descriptive interfaces are not magically covered by searching long-name heads. Older build paths preserved inside original selection metadata were not recreated, globally searched by hash, or treated as live required addresses. Use exact current domain original edges, which are retained in the inventory where supplied.
+
+Root can pass this concise evidence to the independent A without attributing the A's future reading to P. Frozen older literature remains unchanged and should not be redone merely because this P did not personally reread every inherited root. No broad all-root-closed claim is made.
