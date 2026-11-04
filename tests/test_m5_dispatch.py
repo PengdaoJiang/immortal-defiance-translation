@@ -48,7 +48,6 @@ class DispatchTests(unittest.TestCase):
         end=next(i for i,n in enumerate(original.body) if assign_name(n)=='bilingual_machine_facts')
         self.assertEqual([ast.dump(n, include_attributes=False) for n in original.body[start:end]],
                          [ast.dump(n, include_attributes=False) for n in extracted.body[1:-1]])
-if __name__=='__main__': unittest.main()
 
 class StatusRaceTests(unittest.TestCase):
     def test_approval_read_is_exact_guarded_bytes_and_drift_rejected(self):
@@ -56,10 +55,10 @@ class StatusRaceTests(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp); (root/'translation/en/units').mkdir(parents=True)
-            approval=root/'approval.json'; approval.write_text('{"version":"old"}')
-            snapshot=root/'snapshot.json'; snapshot.write_text('{"status":"not-started"}')
-            gate=root/'gate.json'; gate.write_text('{}')
-            delivery_path=root/'delivery.json'; delivery_path.write_text('{}')
+            approval=root/'approval.json'; approval.write_bytes(('{"version":"old"}').encode('utf-8'))
+            snapshot=root/'snapshot.json'; snapshot.write_bytes(('{"status":"not-started"}').encode('utf-8'))
+            gate=root/'gate.json'; gate.write_bytes(('{}').encode('utf-8'))
+            delivery_path=root/'delivery.json'; delivery_path.write_bytes(('{}').encode('utf-8'))
             archive=root/'archive.zip'
             with patch.object(p,'ROOT',root), patch.object(p,'FULL_DRAFT_APPROVAL_PATH',approval), \
                  patch.object(p,'M5_TARGET_SNAPSHOT_PATH',snapshot), patch.object(p,'M5_TARGET_ARCHIVE_PATH',archive), \
@@ -67,7 +66,7 @@ class StatusRaceTests(unittest.TestCase):
                 guard=b.ReadGuard(p); guard.record_units(); seen=[]; original=guard.add
                 def racing_add(name, expected=None):
                     raw=original(name,expected)
-                    if name=='approval.json': approval.write_text('{"version":"new"}')
+                    if name=='approval.json': approval.write_bytes(('{"version":"new"}').encode('utf-8'))
                     return raw
                 guard.add=racing_add
                 prepared=SimpleNamespace(guard=guard,upstream_row={'state':'accepted','evidence_digest':'F'*64},critical='A'*64,
@@ -86,3 +85,7 @@ class StatusRaceTests(unittest.TestCase):
                      patch.object(p,'_evaluate_m5_stage',return_value=({'state':'in_progress'},{},{})):
                     with self.assertRaises(p.PipelineError): p._command_bounded_m5_status()
                 self.assertEqual(seen,[{'version':'old'}])
+
+
+if __name__ == '__main__':
+    unittest.main()

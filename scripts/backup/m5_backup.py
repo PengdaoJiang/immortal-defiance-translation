@@ -4,8 +4,9 @@
 No network, credentials, Git writes, publication, literary judgment, or deletion.
 A scope exit affects NEW WIP only; previous archives remain historical evidence.
 """
-from pathlib import Path, PurePosixPath
-import argparse, datetime, hashlib, io, json, os, re, subprocess, tarfile, tempfile
+from pathlib import Path
+import argparse, datetime, hashlib, io, json, os, re, subprocess, tarfile, sys
+from portable_paths import safe_name, validate_names, destination
 
 FORBIDDEN = {'.aws', '.codex', '.orbit-os', '.git', '.config', '.ssh'}
 SCHEMA = 'immortal-defiance-wip-v2'
@@ -26,10 +27,7 @@ def now():
 
 
 def safe(name):
-    require(isinstance(name, str) and name and not PurePosixPath(name).is_absolute()
-            and all(x not in ('', '.', '..') for x in name.split('/')) and '\\' not in name,
-            'Unsafe archive path: ' + str(name))
-    return name
+    return safe_name(name)
 
 
 def signature(path):
@@ -55,13 +53,17 @@ def git(repo, *args):
 
 
 class Scope:
-    def __init__(self, config, workspace, shared, tools):
+    def __init__(self, config, workspace, shared, tools, temporary=None):
         self.config_path = config.resolve()
         self.config_bytes = config.read_bytes()
         self.config = json.loads(self.config_bytes)
         require(self.config.get('schema') == BASE_SCHEMA, 'Wrong backup scope schema')
         self.anchors = {'workspace': str(workspace.resolve()), 'shared': str(shared.resolve()),
-                        'tools': str(tools.resolve()), 'temporary': str(Path(tempfile.gettempdir()).resolve())}
+                        'tools': str(tools.resolve())}
+        if temporary is not None:
+            require(temporary.is_absolute() and temporary.is_dir() and not temporary.is_symlink(),
+                    'Temporary evidence root must be an explicit existing directory')
+            self.anchors['temporary'] = str(temporary.resolve())
         self.workspace = workspace.resolve()
         self.shared = shared.resolve()
         self.tools = tools.resolve()
@@ -86,6 +88,8 @@ class Scope:
 
     def expand(self, text):
         require(isinstance(text, str), 'Invalid scope source')
+        require('{temporary}' not in text or 'temporary' in self.anchors,
+                'Scope references temporary evidence: supply its exact --temporary source root')
         p = Path(text.format(**self.anchors))
         require(p.is_absolute(), 'Scope source must resolve absolutely')
         return p
@@ -97,14 +101,19 @@ class Scope:
     def allowed(self, path):
         a = path.absolute()
         z = path.resolve()
-        require(not any(x in FORBIDDEN or x == '.env' or x.startswith('.env.')
+        require(not any(x.casefold() in FORBIDDEN or x.casefold() == '.env' or x.casefold().startswith('.env.')
                         for x in (*a.parts, *z.parts)), 'Configuration path is outside scope')
-        explicit = {self.config_path, Path(__file__).resolve(), self.tools / 'archive_transport.py',
+        explicit = {self.config_path, Path(__file__).resolve(), self.tools / 'archive_transport.py', self.tools / 'portable_paths.py',
                     *self.files.values()}
         if a in explicit:
-            return not path.is_symlink()
-        return any(a.is_relative_to(d) and z.is_relative_to(d)
-                   for d in [self.shared, self.repo, *self.dirs.values()])
+            return not path.is_symlink() and a == z
+        for root in [self.shared, self.repo, *self.dirs.values()]:
+            if a.is_relative_to(root) and z.is_relative_to(root):
+                try:
+                    return destination(root, a.relative_to(root).as_posix()) == a
+                except ValueError:
+                    return False
+        return False
 
     def stable_read(self, path):
         require(self.allowed(path), 'Outside declared scope or symlink: ' + str(path))
@@ -181,15 +190,22 @@ class Scope:
         files['tools/backup/m5_backup.py'] = Path(__file__).resolve()
         files['tools/backup/backup-scope.json'] = self.config_path
         files['tools/backup/archive_transport.py'] = self.tools / 'archive_transport.py'
+        files['tools/backup/portable_paths.py'] = self.tools / 'portable_paths.py'
+        validate_names(files)
         # Keep predecessor only when still explicitly selected by existing scope.
         return {k: p for k, p in files.items() if include_retired or not self.retired(k)}
 
 
 def read_manifest(path):
     with tarfile.open(path, 'r:*') as t:
+        members = t.getmembers()
+        validate_names(m.name for m in members)
+        require(all(m.isfile() for m in members), 'Nonregular archive member')
         m = t.extractfile('RESTORE-WIP.json')
         require(m is not None, 'Archive has no restore manifest')
-        return json.load(m)
+        meta = json.load(m)
+        validate_names(f['path'] for f in meta['files'])
+        return meta
 
 
 def parent_inputs(args):
@@ -249,6 +265,7 @@ def load_chain(rows):
         for v in index.values():
             if v['archive'] == 'SELF':
                 v['archive'] = rows[-1]['drive_id']
+        validate_names(index)
         return index, last.get('necessary_git_inputs', [])
     index = {}
     refs = {}
@@ -268,6 +285,7 @@ def load_chain(rows):
             key = (ref['commit_oid'], ref['path'])
             require(key not in refs or refs[key] == ref, 'Conflicting inherited Git reference')
             refs[key] = ref
+    validate_names(index)
     return index, list(refs.values())
 
 
@@ -301,6 +319,7 @@ def read_index_payloads(index, rows):
 
 
 def write_archive(output, payloads, meta):
+    validate_names([*payloads, 'RESTORE-WIP.json'])
     require(output.is_absolute() and not output.exists(), 'Use a new explicit output archive')
     require(output.parent.is_dir() and not output.parent.is_symlink(), 'Output directory missing/relocated')
     with output.open('xb') as raw_output, tarfile.open(fileobj=raw_output, mode='w:gz') as t:
@@ -383,7 +402,11 @@ def capture(args, scope):
 
 def verify_archive(path):
     with tarfile.open(path, 'r:*') as t:
+        members = t.getmembers()
+        validate_names(m.name for m in members)
+        require(all(m.isfile() for m in members), 'Nonregular archive member')
         meta = json.load(t.extractfile('RESTORE-WIP.json'))
+        validate_names([f['path'] for f in meta['files']] + ['RESTORE-WIP.json'])
         expected = {safe(f['path']): f for f in meta['files']}
         members = t.getmembers()
         require(len({m.name for m in members}) == len(members), 'Duplicate tar member')
@@ -394,6 +417,7 @@ def verify_archive(path):
             require(len(b) == row['bytes'] and sha(b) == row['sha256'].lower(), 'Member integrity differs: ' + key)
     if meta.get('schema') == SCHEMA:
         origins = {r['drive_id'] for r in meta['parent_archives']} | {'SELF'}
+        validate_names(meta['active_index'])
         for key, row in meta['active_index'].items():
             safe(key); safe(row['member'])
             require(row['archive'] in origins, 'Index origin outside declared chain')
@@ -408,7 +432,9 @@ def restore(args, scope):
     # Restore the archive's own historical index, never today's retirement policy.
     rows = parent_inputs(args); index, _ = load_chain(rows)
     require(args.output.is_absolute() and not args.output.exists(), 'Restore only into a NEW explicit scratch directory')
+    validate_names(index)
     args.output.mkdir()
+    restore_root = args.output.resolve(strict=True)
     # Each necessary input archive is opened once, never once per member.
     for source in rows:
         wanted = {k: r for k, r in index.items() if r['archive'] == source['drive_id']}
@@ -421,7 +447,9 @@ def restore(args, scope):
                 m = members[row['member']]; require(m.isfile(), 'Needed member is not regular')
                 b = t.extractfile(m).read()
                 require(len(b) == row['bytes'] and sha(b) == row['sha256'], 'Needed restore bytes differ')
-                dest = args.output / safe(key); dest.parent.mkdir(parents=True, exist_ok=True)
+                dest = destination(restore_root, key)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest = destination(restore_root, key)
                 with dest.open('xb') as f:
                     f.write(b)
                 require(dest.read_bytes() == b, 'Restored bytes differ')
@@ -509,9 +537,12 @@ def build_git_bundle(args, scope):
 
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--workspace', type=Path, default=Path.cwd())
     p.add_argument('--shared', type=Path, help='Explicit shared work directory on this machine')
+    p.add_argument('--temporary', type=Path, help='Exact existing root of the selected temporary evidence; no machine default')
     p.add_argument('--scope', type=Path, default=Path(__file__).with_name('backup-scope.json'))
     sub = p.add_subparsers(dest='command', required=True)
     sub.add_parser('inventory')
@@ -530,9 +561,11 @@ def main():
     a = p.parse_args()
     if a.command == 'verify':
         result = verify_archive(a.archive.resolve())
+    elif a.command == 'restore':
+        result = restore(a, None)
     else:
         require(a.shared is not None, '--shared is required for operations that read the current work scope')
-        scope = Scope(a.scope, a.workspace, a.shared, Path(__file__).resolve().parent)
+        scope = Scope(a.scope, a.workspace, a.shared, Path(__file__).resolve().parent, a.temporary)
         if a.command == 'git-bundle':
             result = build_git_bundle(a, scope)
         elif a.command == 'inventory':

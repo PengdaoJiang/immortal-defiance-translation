@@ -12,6 +12,7 @@ import unittest
 from contextlib import contextmanager, redirect_stdout
 from unittest import mock
 
+from scripts import m5_bounded_freeze
 from scripts import editorial_delta as editorial
 from scripts import novel_pipeline as p
 from scripts import pipeline_governance as governance
@@ -73,7 +74,7 @@ class M3GitCurrentAssetTests(unittest.TestCase):
             precedents_by_item={"one": []}, source_metadata={})
 
     def git(self, *arguments):
-        return subprocess.run(["git", "-C", str(self.root), *arguments], env=self.environment,
+        return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}", "-C", str(self.root), *arguments], env=self.environment,
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
 
     def read(self, **kwargs):
@@ -163,6 +164,16 @@ class M3GitRefreshCliTests(unittest.TestCase):
                 with self.subTest(command=command, revision=revision):
                     args = p.build_parser().parse_args(command +
                         (["--m3-evidence-commit", revision] if revision else []))
+                    if command == ["freeze-stage", "M5"] and revision is None:
+                        # Default M5 now has its own bounded entry. Stop there,
+                        # rather than letting a wiring test read the real checkout.
+                        with mock.patch.object(m5_bounded_freeze, "prepare", side_effect=RuntimeError("stopped at bounded freeze")) as bounded, \
+                             mock.patch.object(p, "run_build") as build:
+                            with self.assertRaisesRegex(RuntimeError, "stopped at bounded freeze"):
+                                args.func(args)
+                            bounded.assert_called_once()
+                            build.assert_not_called()
+                        continue
                     with mock.patch.object(p, "run_build", side_effect=RuntimeError("stopped at build")) as build:
                         with self.assertRaisesRegex(RuntimeError, "stopped at build"):
                             args.func(args)

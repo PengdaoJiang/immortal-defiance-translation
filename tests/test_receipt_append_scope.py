@@ -36,8 +36,7 @@ class ReceiptAppendScopeTests(unittest.TestCase):
     def split(self, count):
         self.work._rows = copy.deepcopy(self.all_rows[:count])
         self.work._write_registry()
-        self.candidate.write_text(p._tsv_rows_text(p.TASK_RECEIPT_HEADER, self.all_rows[count:]),
-                                  encoding="utf-8", newline="")
+        self.candidate.write_bytes((p._tsv_rows_text(p.TASK_RECEIPT_HEADER, self.all_rows[count:])).encode('utf-8'))
 
     def append(self, **options):
         with mock.patch.object(p, "validate_task_receipts", side_effect=AssertionError("full-history replay")):
@@ -46,7 +45,7 @@ class ReceiptAppendScopeTests(unittest.TestCase):
     def git_revision(self, path):
         env = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
         def git(*args):
-            return subprocess.run(["git", "-c", "core.autocrlf=false", "-C", str(self.root), *args], env=env, check=True,
+            return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}", "-c", "core.autocrlf=false", "-C", str(self.root), *args], env=env, check=True,
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.decode().strip()
         git("init", "-q")
         git("add", path.relative_to(self.root).as_posix())

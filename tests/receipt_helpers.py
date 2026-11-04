@@ -76,31 +76,22 @@ class ReceiptWorkspace:
         producer_path = dossier_dir / f"{safe_label}_producer.md"
         review_path = dossier_dir / f"{safe_label}_counter_review.md"
         adjudication_path = dossier_dir / f"{safe_label}_adjudication.md"
-        producer_path.write_text(
-            "# Producer dossier\n\n"
+        producer_path.write_bytes(("# Producer dossier\n\n"
             f"subject_sha256: {subject_sha256}\n\n"
             "This substantive synthetic dossier records the governed literary "
             "payload, its source alignment, and the reasoning required for the "
-            "test acceptance boundary.\n",
-            encoding="utf-8",
-        )
-        review_path.write_text(
-            "# Counter-review findings\n\n"
+            "test acceptance boundary.\n").encode('utf-8'))
+        review_path.write_bytes(("# Counter-review findings\n\n"
             f"Upstream producer receipt: {producer_id}\n\n"
             "This independent synthetic counter-review challenges completeness, "
             "semantic fidelity, continuity, and the claimed literary disposition "
-            "before acceptance.\n",
-            encoding="utf-8",
-        )
-        adjudication_path.write_text(
-            "# Adjudication\n\n"
+            "before acceptance.\n").encode('utf-8'))
+        adjudication_path.write_bytes(("# Adjudication\n\n"
             f"Producer receipt: {producer_id}\n"
             f"Counter-review receipt: {review_id}\n"
             "Disposition: accepted\n\n"
             "This synthetic adjudication considers the governed artifact and the "
-            "counter-findings, then records an accepted disposition with reasons.\n",
-            encoding="utf-8",
-        )
+            "counter-findings, then records an accepted disposition with reasons.\n").encode('utf-8'))
         producer_relative = producer_path.relative_to(self.root).as_posix()
         review_relative = review_path.relative_to(self.root).as_posix()
         adjudication_relative = adjudication_path.relative_to(self.root).as_posix()
@@ -184,13 +175,10 @@ class ReceiptWorkspace:
         dossier_dir = self.root / "data" / "governance" / "dossiers"
         dossier_dir.mkdir(parents=True, exist_ok=True)
         producer_path = dossier_dir / f"{safe_label}_producer.md"
-        producer_path.write_text(
-            "# Producer dossier\n\n"
+        producer_path.write_bytes(("# Producer dossier\n\n"
             f"subject_sha256: {subject_sha256}\n\n"
             "This substantive synthetic dossier records the continuous literary "
-            "work package, exact source coverage, and production judgments.\n",
-            encoding="utf-8",
-        )
+            "work package, exact source coverage, and production judgments.\n").encode('utf-8'))
         producer_relative = producer_path.relative_to(self.root).as_posix()
         self._rows.append(
             {
@@ -223,4 +211,4 @@ class ReceiptWorkspace:
         header = self.pipeline.TASK_RECEIPT_HEADER
         lines = ["\t".join(header)]
         lines.extend("\t".join(row[field] for field in header) for row in self._rows)
-        self.registry_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        self.registry_path.write_bytes(("\n".join(lines) + "\n").encode('utf-8'))

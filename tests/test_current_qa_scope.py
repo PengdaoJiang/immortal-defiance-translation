@@ -39,7 +39,7 @@ class CurrentInputFingerprintTests(unittest.TestCase):
 
     def write(self, path, value):
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(value), encoding="utf-8")
+        path.write_bytes((json.dumps(value)).encode('utf-8'))
 
     def fingerprint(self):
         with mock.patch.object(p, "validate_task_receipts", side_effect=AssertionError("full history read")):
@@ -207,8 +207,7 @@ class CurrentInputFingerprintTests(unittest.TestCase):
         dossier = dict.fromkeys(p.NOMENCLATURE_TABLE_SCHEMAS["dossiers"], "")
         dossier.update(stage="M3", status="accepted", producer_receipt_id=self.chain.producer_receipt_id,
                        dossier_path=producer.relative_to(self.root).as_posix())
-        (p.NOMENCLATURE_DIR / "dossiers.tsv").write_text(
-            p._tsv_rows_text(p.NOMENCLATURE_TABLE_SCHEMAS["dossiers"], [dossier]), encoding="utf-8")
+        (p.NOMENCLATURE_DIR / "dossiers.tsv").write_bytes((p._tsv_rows_text(p.NOMENCLATURE_TABLE_SCHEMAS["dossiers"], [dossier])).encode('utf-8'))
         return asset
 
     def test_selected_current_asset_bytes_and_absence_are_not_just_its_lock(self):
@@ -248,7 +247,7 @@ class CurrentInputFingerprintTests(unittest.TestCase):
         raw = asset.read_bytes()
         env = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
         def git(*args):
-            return subprocess.run(["git", "-C", str(self.root), *args], env=env, check=True,
+            return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}", "-C", str(self.root), *args], env=env, check=True,
                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.decode().strip()
         git("init", "-q")
         git("add", asset.relative_to(self.root).as_posix())
@@ -336,7 +335,7 @@ class WorkPackageReceiptScopeTests(unittest.TestCase):
         self.stack.enter_context(mock.patch.object(p, "validate_task_receipts", side_effect=AssertionError("full history read")))
         self.metadata_path = self.root / "metadata.json"
         self.document = {"status": "approved", "segments": []}
-        self.metadata_path.write_text(json.dumps(self.document), encoding="utf-8")
+        self.metadata_path.write_bytes((json.dumps(self.document)).encode('utf-8'))
         scope = {"scope_id": "TR-META", "kind": "metadata", "metadata_source_ids": []}
         subject = p.translation_work_package_subject_sha256(milestone_id="M6", scope=scope, documents=[self.document])
         self.chain = self.workspace.add_accepted_chain(stage="M6", scope_id="TR-META", subject_sha256=subject, label="current")
@@ -351,7 +350,7 @@ class WorkPackageReceiptScopeTests(unittest.TestCase):
         self.path = self.root / "packages.json"
 
     def validate(self):
-        self.path.write_text(json.dumps({"schema_version": 1, "packages": [self.package], "notes": ""}), encoding="utf-8")
+        self.path.write_bytes((json.dumps({"schema_version": 1, "packages": [self.package], "notes": ""})).encode('utf-8'))
         return p.validate_translation_work_packages(
             object(), {"rows": []}, {"items": []}, {},
             {"present": True, "complete_source_coverage": True, "empty_english_segments": 0, "status": "approved"},

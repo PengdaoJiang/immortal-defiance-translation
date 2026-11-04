@@ -35,7 +35,7 @@ class JudgmentReferenceTests(unittest.TestCase):
         (self.root / "data/judgments").mkdir(parents=True)
         (self.root / self.original_name).write_bytes(self.original_raw)
         (self.root / self.source_name).write_bytes(self.source_raw)
-        (self.root / ".gitattributes").write_text("* -text\n")
+        (self.root / ".gitattributes").write_bytes(b"* -text\n")
         self.env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
         self.git("init", "-q")
         self.git("add", ".")
@@ -53,7 +53,7 @@ class JudgmentReferenceTests(unittest.TestCase):
         self.save()
 
     def git(self, *args):
-        return subprocess.run(["git", "-C", str(self.root), *args], check=True,
+        return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}", "-C", str(self.root), *args], check=True,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=self.env).stdout
 
     def ref(self, pointer, **extra):
@@ -61,7 +61,7 @@ class JudgmentReferenceTests(unittest.TestCase):
                                  "pointer": pointer, **extra}}
 
     def save(self):
-        self.view_path.write_text(json.dumps(self.view, ensure_ascii=False), encoding="utf-8")
+        self.view_path.write_bytes((json.dumps(self.view, ensure_ascii=False)).encode('utf-8'))
 
     def read(self, **changes):
         args = {"root": self.root, "view_path": self.view_path, "expected_path": self.original_name,

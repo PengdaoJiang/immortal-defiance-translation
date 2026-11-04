@@ -115,7 +115,7 @@ class M3ConfirmationDomainInputTests(unittest.TestCase):
     def git_original(self, logical, raw):
         environment = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
         def git(*arguments):
-            return subprocess.run(["git", "-C", str(self.root), *arguments], env=environment,
+            return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}", "-C", str(self.root), *arguments], env=environment,
                 check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
         git("init", "-q")
         git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",

@@ -27262,7 +27262,16 @@ def command_freeze_stage(args: argparse.Namespace) -> int:
     entries = _target_tree_entries(corpus)
     if any(row["sha256"] is None for row in entries):
         raise PipelineError(f"{stage} target tree contains missing files")
+    output_root = ROOT
     if bounded is not None:
+        # Keep writes and serialized relative paths on the guard's effective root.
+        # Do not resolve output paths: that would hide linked output components.
+        output_root = bounded.guard.root
+        try:
+            archive_path = bounded.guard._path(archive_path.relative_to(ROOT).as_posix())
+            snapshot_path = bounded.guard._path(snapshot_path.relative_to(ROOT).as_posix())
+        except ValueError as exc:
+            raise PipelineError("M5 output path escapes the configured project root") from exc
         bounded.guard.verify()
     transaction = (m5_bounded_freeze.output_transaction(bounded.guard, (archive_path, snapshot_path))
                    if bounded is not None else nullcontext())
@@ -27276,7 +27285,7 @@ def command_freeze_stage(args: argparse.Namespace) -> int:
             "source_critical_sha256": critical_sha256,
             "upstream_acceptance_digest": rows[prerequisite]["evidence_digest"],
             "translation_snapshot_sha256": _target_tree_digest(entries),
-            "archive_path": archive_path.relative_to(ROOT).as_posix(),
+            "archive_path": archive_path.relative_to(output_root).as_posix(),
             "archive_sha256": sha256_bytes(archive_path.read_bytes()),
             "file_count": len(entries),
             "files": sorted(entries, key=lambda row: str(row["path"])),

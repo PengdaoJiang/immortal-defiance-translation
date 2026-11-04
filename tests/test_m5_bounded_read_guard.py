@@ -59,7 +59,10 @@ class GuardTests(unittest.TestCase):
         self.guard.add('one')
         self.file.unlink()
         (self.root / 'other').write_bytes(b'original')
-        self.file.symlink_to(self.root / 'other')
+        try:
+            self.file.symlink_to(self.root / 'other')
+        except (OSError, NotImplementedError) as exc:
+            self.skipTest(f'native symlinks unavailable: {exc}')
         with self.assertRaises(Problem):
             self.guard.verify()
 

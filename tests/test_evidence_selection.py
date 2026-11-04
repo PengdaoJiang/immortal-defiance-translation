@@ -77,10 +77,10 @@ class EvidenceSelectionTests(unittest.TestCase):
     def test_exact_git_history_does_not_use_or_recreate_working_copy(self):
         env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
         def git(*args):
-            return subprocess.run(["git", "-C", str(self.root), *args], check=True,
+            return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}", "-C", str(self.root), *args], check=True,
                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env).stdout
         git("init", "-q")
-        (self.root / ".gitattributes").write_text("* -text\n")
+        (self.root / ".gitattributes").write_bytes(b"* -text\n")
         git("add", ".")
         git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
             "commit", "-qm", "exact original")

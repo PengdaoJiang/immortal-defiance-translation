@@ -88,7 +88,7 @@ class RecentScopeTests(unittest.TestCase):
         self.write(self.current_screening, screening_raw)
         self.write(self.root / screening_ref["path"], screening_raw)
         environment = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
-        git = lambda *args: subprocess.run(["git", "-C", str(self.root), *args], env=environment,
+        git = lambda *args: subprocess.run(["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}", "-C", str(self.root), *args], env=environment,
             check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
         git("init", "-q")
         git("add", "build/frozen/input-dispositions.json")

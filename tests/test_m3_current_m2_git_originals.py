@@ -5,6 +5,7 @@ or corpus/install fixture. Test the production guard and atomic writer directly.
 """
 import copy
 import json
+import os
 import subprocess
 import unittest
 from unittest import mock
@@ -37,7 +38,7 @@ class CurrentM2GitOriginalTests(unittest.TestCase):
         self.after = p._tsv_rows_text(p.NOMENCLATURE_TABLE_SCHEMAS['dossiers'], [row]).encode()
 
     def git(self, *args):
-        return subprocess.run(['git', '--no-replace-objects', '-C', str(self.root), *args],
+        return subprocess.run(['git', '-c', 'core.autocrlf=false', '-c', f'core.attributesFile={os.devnull}', '--no-replace-objects', '-C', str(self.root), *args],
             check=True, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
 
     def guard(self, oid=None):
@@ -143,7 +144,7 @@ class CurrentM2EvidenceForwardingTests(unittest.TestCase):
         self.addCleanup(fx.doCleanups)
         root = fx.root
         def git(*args):
-            return subprocess.run(['git', '--no-replace-objects', '-C', str(root), *args],
+            return subprocess.run(['git', '-c', 'core.autocrlf=false', '-c', f'core.attributesFile={os.devnull}', '--no-replace-objects', '-C', str(root), *args],
                 check=True, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
         git('init', '-q')
         git('-c', 'user.name=fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--allow-empty', '-qm', 'explicit fixture revision')
@@ -171,8 +172,8 @@ class CurrentM2EvidenceForwardingTests(unittest.TestCase):
             for name, path in {**paths, **controls}.items():
                 stack.enter_context(mock.patch.object(p, name, path))
             for path in controls.values():
-                path.write_text(json.dumps({'status': 'stale'}))
-            fx.snapshot.write_text(json.dumps({'schema_version': 2, 'chinese_projection_sha256': 'B'*64}))
+                path.write_bytes((json.dumps({'status': 'stale'})).encode('utf-8'))
+            fx.snapshot.write_bytes((json.dumps({'schema_version': 2, 'chinese_projection_sha256': 'B'*64})).encode('utf-8'))
             manifest = json.dumps({'schema_version': 2, 'acceptance_profile': p.M2_EXTERNAL_PROFILE}).encode()
             for target in (nomenclature / 'manifest.json', fx.candidate / 'nomenclature/manifest.json'):
                 target.write_bytes(manifest)
@@ -261,10 +262,10 @@ class CurrentM2EvidenceForwardingTests(unittest.TestCase):
         fx.rows = copy.deepcopy(fx.work._rows)
         fx.split()
         pilot_path, style_path = fx.root / 'pilot.json', fx.root / 'style.json'
-        pilot_path.write_text(json.dumps(pilot.artifact_fields()))
-        style_path.write_text(json.dumps(style.artifact_fields()))
+        pilot_path.write_bytes((json.dumps(pilot.artifact_fields())).encode('utf-8'))
+        style_path.write_bytes((json.dumps(style.artifact_fields())).encode('utf-8'))
         manifest = fx.root / 'manifest.json'
-        manifest.write_text(json.dumps({'schema_version': 2, 'acceptance_profile': p.M2_EXTERNAL_PROFILE}))
+        manifest.write_bytes((json.dumps({'schema_version': 2, 'acceptance_profile': p.M2_EXTERNAL_PROFILE})).encode('utf-8'))
         with mock.patch.object(p, 'PILOT_APPROVAL_PATH', pilot_path), \
              mock.patch.object(p, 'STYLE_FREEZE_PATH', style_path), \
              mock.patch.object(p, 'NOMENCLATURE_MANIFEST_PATH', manifest), \

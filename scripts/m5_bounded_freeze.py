@@ -117,39 +117,81 @@ class ReadGuard:
 
 
 
+def _cleanup_output_backups(backups: list[tuple[Path, Path | None]]) -> list[str]:
+    """Try every disposable backup; never hide an earlier cleanup failure."""
+    errors = []
+    for path, backup in backups:
+        if backup is not None:
+            try:
+                backup.unlink(missing_ok=True)
+            except BaseException as exc:
+                errors.append(f"cleanup output={path}, backup={backup}: {type(exc).__name__}: {exc}")
+    return errors
+
+
 @contextmanager
 def output_transaction(guard: ReadGuard, paths: tuple[Path, ...]):
-    """Restore prior output bytes if freeze, validation, or final watch fails."""
+    """Prepare all backups before writes, then restore each output independently.
+
+    A failed restore retains its backup for manual recovery. Cleanup after a
+    successful commit is deliberately outside the rollback exception handler.
+    """
     backups: list[tuple[Path, Path | None]] = []
+    path: Path | None = None
+    backup: Path | None = None
     try:
         for output in paths:
+            path, backup = output, None
             relative = output.relative_to(guard.root).as_posix()
             path = guard._path(relative)
             path.parent.mkdir(parents=True, exist_ok=True)
             if path.exists():
                 fd, name = tempfile.mkstemp(prefix=".m5-rollback-", dir=path.parent)
-                os.close(fd)
                 backup = Path(name)
-                try:
-                    shutil.copyfile(path, backup)
-                except Exception:
-                    backup.unlink(missing_ok=True)
-                    raise
+                # Register even a partial backup so preparation failures clean it.
                 backups.append((path, backup))
+                os.close(fd)
+                shutil.copyfile(path, backup)
             else:
                 backups.append((path, None))
+    except BaseException as exc:
+        # The body has not run: replacing originals here would itself mutate them.
+        errors = _cleanup_output_backups(backups)
+        detail = f"M5 output backup preparation failed output={path}, backup={backup}: {type(exc).__name__}: {exc}"
+        if errors:
+            detail += "; " + "; ".join(errors)
+        raise guard.p.PipelineError(detail) from exc
+
+    try:
         yield
-    except BaseException:
+    except BaseException as exc:
+        errors = []
         for path, backup in reversed(backups):
-            if backup is None:
-                path.unlink(missing_ok=True)
-            else:
-                os.replace(backup, path)
+            try:
+                if backup is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    os.replace(backup, path)
+            except BaseException as restore_exc:
+                errors.append(
+                    f"restore output={path}, backup={backup}: "
+                    f"{type(restore_exc).__name__}: {restore_exc}"
+                    + ("; backup retained for recovery" if backup is not None else "")
+                )
+        if errors:
+            # Do not clean retained backups, even when a different restore failed.
+            raise guard.p.PipelineError(
+                f"M5 output transaction failed: {type(exc).__name__}: {exc}; "
+                + "; ".join(errors)
+            ) from exc
         raise
-    finally:
-        for _, backup in backups:
-            if backup is not None:
-                backup.unlink(missing_ok=True)
+    else:
+        errors = _cleanup_output_backups(backups)
+        if errors:
+            raise guard.p.PipelineError(
+                "M5 outputs committed successfully; backup cleanup failed (outputs were not rolled back): "
+                + "; ".join(errors)
+            )
 
 
 def _json(raw: bytes, p: Any) -> dict[str, Any]:

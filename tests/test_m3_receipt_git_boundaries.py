@@ -38,7 +38,7 @@ class AssemblyGitBoundaryTests(unittest.TestCase):
         self.producer = self.root / self.chain.dossier_path
         env = {k:v for k,v in os.environ.items() if not k.upper().startswith("GIT_")}
         def git(*args):
-            return subprocess.run(["git","-c","core.autocrlf=false","-C",str(self.root),*args],
+            return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}","-c","core.autocrlf=false","-C",str(self.root),*args],
                 env=env,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE).stdout.decode().strip()
         git("init","-q")
         git("-c","user.name=fixture","-c","user.email=fixture@example.invalid","commit","--allow-empty","-qm","without original")
@@ -50,7 +50,7 @@ class AssemblyGitBoundaryTests(unittest.TestCase):
         self.producer.unlink()
         self.snapshot = self.root / "data/editorial/m2.json"
         self.snapshot.parent.mkdir(parents=True)
-        self.snapshot.write_text(json.dumps({"schema_version":1,"chinese_projection_sha256":"B"*64}))
+        self.snapshot.write_bytes((json.dumps({"schema_version":1,"chinese_projection_sha256":"B"*64})).encode('utf-8'))
         self.coverage = self.root / "data/nomenclature/n0-inventory-coverage.tsv"
         self.coverage.parent.mkdir(parents=True)
         self.coverage.write_bytes(b"unchanged fixture coverage\n")
@@ -65,7 +65,7 @@ class AssemblyGitBoundaryTests(unittest.TestCase):
 
     def split(self):
         self.work._rows=[]; self.work._write_registry()
-        self.incoming.write_text(p._tsv_rows_text(p.TASK_RECEIPT_HEADER,self.rows),encoding="utf-8")
+        self.incoming.write_bytes((p._tsv_rows_text(p.TASK_RECEIPT_HEADER,self.rows)).encode('utf-8'))
 
     def package(self, *, revision=None):
         options={} if revision is None else {"m3_evidence_commit_oid":revision}
@@ -133,8 +133,8 @@ class AssemblyGitBoundaryTests(unittest.TestCase):
         style=self.work.add_accepted_chain(stage="M4",scope_id="PROJECT-M4-STYLE",subject_sha256="B"*64,label="style")
         self.rows=copy.deepcopy(self.work._rows);self.split()
         pilot_path=self.root/"pilot.json";style_path=self.root/"style.json"
-        pilot_path.write_text(json.dumps(pilot.artifact_fields()))
-        style_path.write_text(json.dumps(style.artifact_fields()))
+        pilot_path.write_bytes((json.dumps(pilot.artifact_fields())).encode('utf-8'))
+        style_path.write_bytes((json.dumps(style.artifact_fields())).encode('utf-8'))
         for chosen in (None,self.revision):
             with self.subTest(revision=chosen), \
                  mock.patch.object(p,"PILOT_APPROVAL_PATH",pilot_path), \

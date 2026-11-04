@@ -46,7 +46,7 @@ class ArchiveGuardTests(unittest.TestCase):
              'archive_sha256': p.sha256_bytes(self.archive.read_bytes()), 'file_count': len(self.entries),
              'files': self.entries, 'machine_facts': {'fact': True},
              'captured_at': datetime.now(timezone.utc).isoformat(), 'notes': 'isolated test'}
-        self.snapshot.write_text(json.dumps(d))
+        self.snapshot.write_bytes((json.dumps(d)).encode('utf-8'))
         return p.validate_target_stage_snapshot(self.snapshot, milestone_id='M5', quality_profile='full-draft-v1',
                 corpus=self.corpus, critical_sha256='A'*64, upstream_acceptance_digest='B'*64,
                 current_machine_facts={'fact': True}, historical_acceptance=False)

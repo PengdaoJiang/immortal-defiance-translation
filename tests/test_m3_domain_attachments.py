@@ -77,7 +77,7 @@ class SelectedDomainAttachmentTests(unittest.TestCase):
         environment = {key: value for key, value in os.environ.items()
                        if not key.upper().startswith("GIT_")}
         def git(*arguments):
-            return subprocess.run(["git", "-C", str(self.root), *arguments],
+            return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}", "-C", str(self.root), *arguments],
                 env=environment, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
         git("init", "-q")
         git("add", "build/retired-job/producer.md")

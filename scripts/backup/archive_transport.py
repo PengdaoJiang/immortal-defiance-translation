@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import re
+from portable_paths import safe_name, validate_names, destination
 
 LIMIT = 32 * 1024 * 1024
 PART_BYTES = 16 * 1024 * 1024
@@ -39,8 +40,8 @@ def file_info(path):
 
 
 def basename(name):
-    require(isinstance(name, str) and name not in ('', '.', '..') and
-            '/' not in name and '\\' not in name, 'Unsafe transport filename')
+    safe_name(name)
+    require('/' not in name, 'Unsafe transport filename')
     return name
 
 
@@ -80,10 +81,12 @@ def prepare(archive, manifest):
     require(archive.is_absolute() and manifest.is_absolute(), 'Use explicit absolute paths')
     require(manifest.parent.resolve() == archive.parent.resolve(), 'Keep manifest beside archive/parts')
     require(not manifest.exists(), 'Refusing existing manifest')
+    basename(manifest.name)
     logical = {'name': basename(archive.name), **file_info(archive)}
     mode = 'binary-parts' if logical['bytes'] >= LIMIT else 'single-file'
     count = (logical['bytes'] + PART_BYTES - 1) // PART_BYTES if mode == 'binary-parts' else 1
     destinations = [archive.parent / (archive.name + f'.part{i:03d}') for i in range(1, count + 1)]
+    validate_names([archive.name, manifest.name] + ([p.name for p in destinations] if mode == 'binary-parts' else []))
     if mode == 'binary-parts':
         require(not any(p.exists() for p in destinations), 'Refusing existing part (no overwrite or deletion)')
     rows = []
@@ -110,7 +113,7 @@ def prepare(archive, manifest):
         'lineage': 'The completed manifest Drive ID is the opaque logical required_wip_base locator. --base and --base-sha256 still mean the complete reconstructed tar.gz and its whole SHA256, never part001.',
         'upload_state': 'Not uploaded by this tool. Fill every transport_files[].drive_id, upload the completed manifest, record its returned Drive ID separately. No self-referential manifest hash/ID.',
     })
-    with manifest.open('x') as out:
+    with manifest.open('x', encoding='utf-8', newline='\n') as out:
         json.dump(meta, out, ensure_ascii=False, indent=2)
         out.write('\n')
     return verify(manifest)
@@ -126,7 +129,7 @@ def verify(manifest, expected_sha256=None):
     whole = hashlib.sha256()
     size = 0
     for row in meta['transport_files']:
-        path = manifest.parent / row['name']
+        path = destination(manifest.parent, row['name'])
         require(file_info(path) == {k: row[k] for k in ('bytes', 'sha256')}, 'Missing/changed transport file: ' + row['name'])
         with path.open('rb') as source:
             while block := source.read(BLOCK):
@@ -148,7 +151,7 @@ def assemble(manifest, output, expected_sha256):
     meta = validate_manifest(json.loads(raw))
     with output.open('xb') as out:
         for row in meta['transport_files']:
-            with (manifest.parent / row['name']).open('rb') as source:
+            with destination(manifest.parent, row['name']).open('rb') as source:
                 while block := source.read(BLOCK):
                     out.write(block)
     require(file_info(output) == {k: meta['logical_archive'][k] for k in ('bytes', 'sha256')},

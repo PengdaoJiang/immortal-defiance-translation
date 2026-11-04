@@ -20,11 +20,13 @@ class ProjectPathError(ValueError):
 
 
 def _relative(value):
-    if not isinstance(value, str) or not value or "\\" in value or ":" in value or "\0" in value:
+    if not isinstance(value, str) or not value or "\\" in value or ":" in value or any(ord(c) < 32 or ord(c) == 127 or c in '<>"|?*' for c in value):
         raise ProjectPathError("paths must be canonical repository-relative POSIX paths")
     parts = value.split("/")
     reserved = getattr(os.path, "isreserved", lambda part: PureWindowsPath(part).is_reserved())
-    if any(part in {"", ".", ".."} or part != part.rstrip(" .") or reserved(part) for part in parts):
+    if any(part in {"", ".", ".."} or part != part.rstrip(" .") or reserved(part)
+           or re.fullmatch(r"(?i:CON|PRN|AUX|NUL|CLOCK\$|CONIN\$|CONOUT\$|COM[1-9¹²³]|LPT[1-9¹²³])", part.split(".")[0].rstrip(" ."))
+           for part in parts):
         raise ProjectPathError("unsafe or ambiguous project path")
     return parts
 

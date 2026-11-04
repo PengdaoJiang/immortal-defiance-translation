@@ -19,7 +19,7 @@ from tests import test_current_qa_scope as fingerprint_fixture
 def git(root, *arguments):
     environment = {key: value for key, value in os.environ.items()
                    if not key.upper().startswith("GIT_")}
-    return subprocess.run(["git", "-C", str(root), *arguments], env=environment,
+    return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}", "-C", str(root), *arguments], env=environment,
         check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.decode().strip()
 
 
@@ -33,9 +33,9 @@ def commit(root):
 def judgment_view(root, name, raw, revision):
     from scripts import judgment_references
     target = root / name.replace(".json", ".reading.json")
-    target.write_text(json.dumps({"kind": judgment_references.KIND,
+    target.write_bytes((json.dumps({"kind": judgment_references.KIND,
         "original": {"path": name, "sha256": p.sha256_bytes(raw), "bytes": len(raw)},
-        "source_git_commit": revision, "document": json.loads(raw)}), encoding="utf-8")
+        "source_git_commit": revision, "document": json.loads(raw)})).encode('utf-8'))
     return target.relative_to(root).as_posix()
 
 
@@ -165,7 +165,7 @@ class M3ExactOriginalReaderTests(unittest.TestCase):
     def test_receipt_reader_view_only_never_falls_back_for_unselected_output(self):
         registry = self.root / "data/governance/task-receipts.tsv"
         registry.parent.mkdir(parents=True)
-        registry.write_text(p._tsv_rows_text(p.TASK_RECEIPT_HEADER, self.rows), encoding="utf-8")
+        registry.write_bytes((p._tsv_rows_text(p.TASK_RECEIPT_HEADER, self.rows)).encode('utf-8'))
         selected = []
         for row in self.rows:
             path = self.root / row["output_path"]
@@ -188,7 +188,7 @@ class M3ExactOriginalReaderTests(unittest.TestCase):
     def test_view_only_receipt_scope_still_rejects_registry_drift(self):
         registry = self.root / "data/governance/task-receipts.tsv"
         registry.parent.mkdir(parents=True)
-        registry.write_text(p._tsv_rows_text(p.TASK_RECEIPT_HEADER, self.rows), encoding="utf-8")
+        registry.write_bytes((p._tsv_rows_text(p.TASK_RECEIPT_HEADER, self.rows)).encode('utf-8'))
         row = self.rows[0]
         path = self.root / row["output_path"]
         selected = judgment_view(self.root, row["output_path"], path.read_bytes(), self.revision)

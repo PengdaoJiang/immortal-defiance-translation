@@ -30,7 +30,7 @@ class DomainSuccessorReadTests(unittest.TestCase):
             path.write_bytes(self.before[path])
         environment = {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_")}
         self.git = lambda *args: subprocess.run(
-            ["git", "-C", str(self.root), *args], env=environment, check=True,
+            ["git", "-c", "core.autocrlf=false", "-c", f"core.attributesFile={os.devnull}", "-C", str(self.root), *args], env=environment, check=True,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
         self.git("init", "-q")
         self.git("add", "data")
