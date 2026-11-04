@@ -19229,41 +19229,13 @@ def compute_pretranslation_milestones(
     }
 
 
-def evaluate_milestones(
-    audit: dict[str, Any],
-    corpus: Corpus,
-    contract: dict[str, Any],
-    volume_plan: dict[str, Any],
-    pretranslation: dict[str, Any],
-    *,
-    input_fingerprint: str,
-) -> dict[str, Any]:
-    rows = dict(pretranslation["rows"])
-    if "M4" not in rows:
-        raise PipelineError("M4 cannot be evaluated without pilot and style reports")
-    definitions = {
-        milestone["milestone_id"]: milestone for milestone in contract["milestones"]
-    }
-    delivery = validate_delivery_gate()
-    decisions = {**pretranslation["decisions"], **delivery["decisions"]}
-    locks = {
-        "verified": {
-            **pretranslation["artifact_locks"]["verified"],
-            **delivery["artifact_locks"]["verified"],
-        },
-        "states": {
-            **pretranslation["artifact_locks"]["states"],
-            **delivery["artifact_locks"]["states"],
-        },
-    }
-    translation_report = audit["translation_qa"]
-    translation_issues = audit.get("translation_issues", {})
-    metadata = translation_report.get("metadata", {})
-    volume_rollup = build_translation_volume_rollup(
-        corpus, translation_report, volume_plan
-    )
-    totals = volume_rollup["totals"]
-    snapshot = translation_snapshot_sha256()
+def _evaluate_m5_stage(*, audit: dict[str, Any], corpus: Corpus,
+                       volume_plan: dict[str, Any], rows: dict[str, Any],
+                       definitions: dict[str, Any], delivery: dict[str, Any],
+                       decisions: dict[str, Any], locks: dict[str, Any],
+                       translation_report: dict[str, Any], translation_issues: dict[str, Any],
+                       metadata: dict[str, Any], totals: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """The existing M5 milestone evaluator, shared by global and bounded reads."""
     draft_machine_facts = _stage_machine_facts(
         quality_profile="full-draft-v1",
         corpus=corpus,
@@ -19323,6 +19295,50 @@ def evaluate_milestones(
             or m5_snapshot.get("has_work")
             or full_draft_approval.get("has_work")
         ),
+    )
+    return rows["M5"], full_draft_approval, m5_snapshot
+
+
+def evaluate_milestones(
+    audit: dict[str, Any],
+    corpus: Corpus,
+    contract: dict[str, Any],
+    volume_plan: dict[str, Any],
+    pretranslation: dict[str, Any],
+    *,
+    input_fingerprint: str,
+) -> dict[str, Any]:
+    rows = dict(pretranslation["rows"])
+    if "M4" not in rows:
+        raise PipelineError("M4 cannot be evaluated without pilot and style reports")
+    definitions = {
+        milestone["milestone_id"]: milestone for milestone in contract["milestones"]
+    }
+    delivery = validate_delivery_gate()
+    decisions = {**pretranslation["decisions"], **delivery["decisions"]}
+    locks = {
+        "verified": {
+            **pretranslation["artifact_locks"]["verified"],
+            **delivery["artifact_locks"]["verified"],
+        },
+        "states": {
+            **pretranslation["artifact_locks"]["states"],
+            **delivery["artifact_locks"]["states"],
+        },
+    }
+    translation_report = audit["translation_qa"]
+    translation_issues = audit.get("translation_issues", {})
+    metadata = translation_report.get("metadata", {})
+    volume_rollup = build_translation_volume_rollup(
+        corpus, translation_report, volume_plan
+    )
+    totals = volume_rollup["totals"]
+    snapshot = translation_snapshot_sha256()
+    rows["M5"], full_draft_approval, m5_snapshot = _evaluate_m5_stage(
+        audit=audit, corpus=corpus, volume_plan=volume_plan, rows=rows,
+        definitions=definitions, delivery=delivery, decisions=decisions, locks=locks,
+        translation_report=translation_report, translation_issues=translation_issues,
+        metadata=metadata, totals=totals,
     )
     bilingual_machine_facts = _stage_machine_facts(
         quality_profile="bilingual-approved-v1",
@@ -27085,7 +27101,58 @@ def command_nomenclature_qa(args: argparse.Namespace) -> int:
     return 0 if report["english_naming_complete"] else 1
 
 
+def _command_bounded_m5_status() -> int:
+    try:
+        from scripts import m5_bounded_freeze
+    except ModuleNotFoundError:
+        import m5_bounded_freeze  # type: ignore[no-redef]
+    prepared = m5_bounded_freeze.prepare(sys.modules[__name__])
+    guard = prepared.guard
+    gate = load_json(GATE_PATH)
+    upstream_decisions = validate_editorial_decisions(gate)
+    upstream_locks = validate_gate_artifact_locks(gate, upstream_decisions)
+    delivery = validate_delivery_gate()
+    # Capture the precise M5 receipt and files consumed by the original evaluator.
+    approval = m5_bounded_freeze._json(
+        guard.add(FULL_DRAFT_APPROVAL_PATH.relative_to(ROOT).as_posix()), sys.modules[__name__])
+    m5_bounded_freeze._watch_receipts(sys.modules[__name__], guard, approval)
+    snapshot_doc = m5_bounded_freeze._json(
+        guard.add(M5_TARGET_SNAPSHOT_PATH.relative_to(ROOT).as_posix()), sys.modules[__name__])
+    if snapshot_doc.get("status") == "frozen" or M5_TARGET_ARCHIVE_PATH.exists():
+        guard.add(M5_TARGET_ARCHIVE_PATH.relative_to(ROOT).as_posix())
+    delivery_doc = load_json(DELIVERY_GATE_PATH)
+    for refs in delivery_doc.get("artifact_locks", {}).values():
+        for ref in refs:
+            guard.add(ref["path"])
+    decisions = {**upstream_decisions, **delivery["decisions"]}
+    locks = {"verified": {**upstream_locks["verified"], **delivery["artifact_locks"]["verified"]},
+             "states": {**upstream_locks["states"], **delivery["artifact_locks"]["states"]}}
+    rows = {"M4": prepared.upstream_row}
+    contract = validate_milestone_contract()
+    definitions = {row["milestone_id"]: row for row in contract["milestones"]}
+    plan = validate_translation_volume_plan(prepared.corpus)
+    totals = build_translation_volume_rollup(prepared.corpus, prepared.translation, plan)["totals"]
+    # This transient container carries actual outputs; it is not a historic QA report.
+    audit = {"critical": {"sha256": prepared.critical}}
+    row, approval_report, snapshot_report = _evaluate_m5_stage(
+        audit=audit, corpus=prepared.corpus, volume_plan=plan, rows=rows,
+        definitions=definitions, delivery=delivery, decisions=decisions, locks=locks,
+        translation_report=prepared.translation, translation_issues=prepared.issues,
+        metadata=prepared.translation["metadata"], totals=totals)
+    guard.verify()
+    print(json.dumps({"scope": "M5-current-bounded-only", "milestone": row,
+                      "snapshot_complete": snapshot_report.get("complete"),
+                      "approval_complete": approval_report.get("complete"),
+                      "note": "Current signed M4 successor is bounded-verified; the old M4 row digest is compatibility evidence, not a current global M0-M4 report. M6/M7 not evaluated."},
+                     ensure_ascii=False, sort_keys=True))
+    return 0 if row["state"] == "accepted" else 2
+
+
 def command_milestones(args: argparse.Namespace) -> int:
+    if getattr(args, "m5_only", False):
+        if getattr(args, "editorial_store", None) is not None or getattr(args, "m3_evidence_commit", None) is not None or getattr(args, "refresh", False):
+            raise PipelineError("--m5-only cannot be combined with global refresh, editorial-store, or alternate M3 evidence")
+        return _command_bounded_m5_status()
     if getattr(args, "editorial_store", None) is not None:
         if getattr(args, "refresh", False):
             raise PipelineError("--refresh does not rebuild an isolated editorial store")
@@ -27140,12 +27207,28 @@ def _write_deterministic_target_archive(
 
 
 def command_freeze_stage(args: argparse.Namespace) -> int:
-    audit, corpus = run_build(quiet=True,
-        **({"m3_evidence_commit_oid": args.m3_evidence_commit}
-           if getattr(args, "m3_evidence_commit", None) is not None else {}))
     stage = args.stage.upper()
-    report = load_json(ROOT / "build" / "reports" / "milestones.json")
-    rows = {row["milestone_id"]: row for row in report["milestones"]}
+    bounded = None
+    if stage == "M5" and getattr(args, "m3_evidence_commit", None) is None:
+        try:
+            from scripts import m5_bounded_freeze
+        except ModuleNotFoundError:
+            import m5_bounded_freeze  # type: ignore[no-redef]
+        bounded = m5_bounded_freeze.prepare(sys.modules[__name__])
+        corpus = bounded.corpus
+        rows = {"M4": bounded.upstream_row}
+        critical_sha256 = bounded.critical
+        translation_report = bounded.translation
+        issue_report = bounded.issues
+    else:
+        audit, corpus = run_build(quiet=True,
+            **({"m3_evidence_commit_oid": args.m3_evidence_commit}
+               if getattr(args, "m3_evidence_commit", None) is not None else {}))
+        report = load_json(ROOT / "build" / "reports" / "milestones.json")
+        rows = {row["milestone_id"]: row for row in report["milestones"]}
+        critical_sha256 = audit["critical"]["sha256"]
+        translation_report = audit["translation_qa"]
+        issue_report = audit["translation_issues"]
     delivery = validate_delivery_gate()
     if stage == "M5":
         decision_name = "full_draft_accepted"
@@ -27165,9 +27248,7 @@ def command_freeze_stage(args: argparse.Namespace) -> int:
         )
     if rows[prerequisite]["state"] != "accepted":
         raise PipelineError(f"{stage} cannot freeze before {prerequisite} is accepted")
-    translation_report = audit["translation_qa"]
     metadata_report = translation_report.get("metadata", {})
-    issue_report = audit["translation_issues"]
     machine_facts = _stage_machine_facts(
         quality_profile=quality_profile,
         corpus=corpus,
@@ -27181,39 +27262,48 @@ def command_freeze_stage(args: argparse.Namespace) -> int:
     entries = _target_tree_entries(corpus)
     if any(row["sha256"] is None for row in entries):
         raise PipelineError(f"{stage} target tree contains missing files")
-    _write_deterministic_target_archive(archive_path, entries)
-    snapshot_document = {
-        "schema_version": 1,
-        "milestone_id": stage,
-        "quality_profile": quality_profile,
-        "status": "frozen",
-        "source_critical_sha256": audit["critical"]["sha256"],
-        "upstream_acceptance_digest": rows[prerequisite]["evidence_digest"],
-        "translation_snapshot_sha256": _target_tree_digest(entries),
-        "archive_path": archive_path.relative_to(ROOT).as_posix(),
-        "archive_sha256": sha256_bytes(archive_path.read_bytes()),
-        "file_count": len(entries),
-        "files": sorted(entries, key=lambda row: str(row["path"])),
-        "machine_facts": machine_facts,
-        "captured_at": datetime.now(timezone.utc).isoformat(),
-        "notes": f"Reproducible {stage} target-stage archive awaiting Codex counter-review and adjudication.",
-    }
-    write_json(snapshot_path, snapshot_document)
-    validated = validate_target_stage_snapshot(
-        snapshot_path,
-        milestone_id=stage,
-        quality_profile=quality_profile,
-        corpus=corpus,
-        critical_sha256=audit["critical"]["sha256"],
-        upstream_acceptance_digest=rows[prerequisite]["evidence_digest"],
-        current_machine_facts=machine_facts,
-        historical_acceptance=False,
-        volume_plan=validate_translation_volume_plan(corpus),
-    )
-    if not validated["complete"]:
-        raise PipelineError(
-            f"generated {stage} receipt failed validation: {validated['errors'][:3]}"
+    if bounded is not None:
+        bounded.guard.verify()
+    transaction = (m5_bounded_freeze.output_transaction(bounded.guard, (archive_path, snapshot_path))
+                   if bounded is not None else nullcontext())
+    with transaction:
+        _write_deterministic_target_archive(archive_path, entries)
+        snapshot_document = {
+            "schema_version": 1,
+            "milestone_id": stage,
+            "quality_profile": quality_profile,
+            "status": "frozen",
+            "source_critical_sha256": critical_sha256,
+            "upstream_acceptance_digest": rows[prerequisite]["evidence_digest"],
+            "translation_snapshot_sha256": _target_tree_digest(entries),
+            "archive_path": archive_path.relative_to(ROOT).as_posix(),
+            "archive_sha256": sha256_bytes(archive_path.read_bytes()),
+            "file_count": len(entries),
+            "files": sorted(entries, key=lambda row: str(row["path"])),
+            "machine_facts": machine_facts,
+            "captured_at": datetime.now(timezone.utc).isoformat(),
+            "notes": (m5_bounded_freeze.evidence_note(bounded, machine_facts)
+                      if bounded is not None else
+                      f"Reproducible {stage} target-stage archive awaiting Codex counter-review and adjudication."),
+        }
+        write_json(snapshot_path, snapshot_document)
+        validated = validate_target_stage_snapshot(
+            snapshot_path,
+            milestone_id=stage,
+            quality_profile=quality_profile,
+            corpus=corpus,
+            critical_sha256=critical_sha256,
+            upstream_acceptance_digest=rows[prerequisite]["evidence_digest"],
+            current_machine_facts=machine_facts,
+            historical_acceptance=False,
+            volume_plan=validate_translation_volume_plan(corpus),
         )
+        if not validated["complete"]:
+            raise PipelineError(
+                f"generated {stage} receipt failed validation: {validated['errors'][:3]}"
+            )
+        if bounded is not None:
+            bounded.guard.verify()
     print(
         f"{stage} stage frozen: {len(entries)} files / "
         f"archive SHA-256 {snapshot_document['archive_sha256']}"
@@ -27587,6 +27677,8 @@ def build_parser() -> argparse.ArgumentParser:
         "milestones",
         help="Show computed project milestone states and evidence progress",
     )
+    milestones.add_argument("--m5-only", action="store_true",
+                            help="read-only M5 status using the signed current bounded M4 inheritance; does not evaluate M0-M4, M6 or M7")
     milestones.add_argument("--refresh", action="store_true",
                             help="explicitly rebuild global validation when the cached report is absent or stale")
     milestones.add_argument("--editorial-store", type=Path,
