@@ -1,0 +1,5 @@
+# SU-002055 recovery receipt
+
+Original producer /root/resume_1307_1314_drafts authored and self-checked the recovered 54-segment whole, retained as original-P-held.json SHA256 a63e26983dd18940e42c62b3a0375cdadfcaad04a9d95bd5bed37d1eadb165cd. Original P evidence and research remain intact in their established domains. Old C and A were not recovered; with user authorization, independent C /root/review_unit_2055 and A /root/adjudicate_unit_2055 supplied the new chain, without claiming the lost identities.
+
+New inheriting producer /root/draft_unit_2072 consumed the new chain and supplied a notes-only successor to replace an unavailable production-note pointer, preserving all 54 segment objects. P-successor.json SHA256 a090063a28ac205221603c090caa2d7a0ff96994884c85ea7b0becbd7dd4cccb. Each current role confirmed its exact retained carrier; A confirmed the sole notes-field change, P33 and P48 integral notes, and six missing note keys. Original P is not represented as having read the new chain. P33's missing units and P48's competing readings remain recorded in C/A. This is an M5 draft, not literary acceptance.
