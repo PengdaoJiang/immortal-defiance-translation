@@ -1,0 +1,73 @@
+{
+  "schema": "M6-local-producer-output-locks",
+  "producer_task_id": "01a1af47-93ef-7b93-bf6d-e5d1e9bec8f4",
+  "stage": "M6",
+  "role": "producer",
+  "scope_id": "TR-V12",
+  "assigned_source_units": [
+    "SU-001789",
+    "SU-001790",
+    "SU-001791",
+    "SU-001792"
+  ],
+  "status": "first-frozen-producer-candidate-ready-for-independent-C",
+  "producer_confirmation_at_utc": "2026-11-06T05:35:31Z",
+  "producer_confirmation": "I have personally completed all 214 bilingual paragraph readings, four source/target headings and every note, then a separate continuous reading of the exact full English candidate. I reread producer-reading.md, changes.json and input-locks.json in full and confirmed their final values; the two final wording clarifications in the reading record were also reread before this first freeze. I confirm the exact three en replacements and all unchanged scoped text/notes as my P candidate, not as C/A acceptance.",
+  "candidate_definition": "The four exact raw bases locked in input-locks.json plus only the three complete en replacements in changes.json. No full-unit mirror or proposed raw JSON serialization. SU1791 and SU1792 unchanged.",
+  "frozen_outputs": [
+    {
+      "path": "data/editorial/m6/v12/read-1789-1792-20261106/job-01/producer-reading.md",
+      "bytes": 14433,
+      "sha256": "1AEB43FE546BD02B36E9BD5EBA47A7A2AD0C286BABA584F545ABBF820B552ACC"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1789-1792-20261106/job-01/changes.json",
+      "bytes": 4327,
+      "sha256": "43C008DA633584D1AB98A84BD06055D41DD7CD52E947B38D71B83936636107C4"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1789-1792-20261106/job-01/input-locks.json",
+      "bytes": 47864,
+      "sha256": "CE0826A6AC87F6C2DB193826315257C4B2E202FE3E95FEB63AD27BEE0E1031CF"
+    }
+  ],
+  "verification": {
+    "scope": "selected direct input byte identities and three proposed fields only",
+    "selected_direct_inputs_checked": 114,
+    "input_identity_mismatches": [],
+    "complete_bilingual_paragraph_counts": [
+      49,
+      54,
+      55,
+      56
+    ],
+    "continuous_candidate_english_paragraph_counts": [
+      49,
+      54,
+      55,
+      56
+    ],
+    "four_source_and_target_headings_read": true,
+    "unit_notes_read": 4,
+    "segment_notes_read": 14,
+    "segment_notes_counts": [
+      2,
+      4,
+      2,
+      6
+    ],
+    "changed_en_fields": [
+      "SU-001789/segments/44/en",
+      "SU-001789/segments/46/en",
+      "SU-001790/segments/46/en"
+    ],
+    "before_target_sourceIDs_source_hash_matches": true,
+    "all_other_fields_and_note_key_presence_identical": true,
+    "formal_target_files_changed": false,
+    "full_repository_QA_tests_or_installation_run": false
+  },
+  "unresolved_limits": "All inherited source uncertainties, full notes, genuine competing interpretations and local P/C/A conditions remain. No new source/naming conflict requiring an additional dependent hold was found. This handoff does not release unrelated holds.",
+  "handoff": "Main task 01a0b8cd-4168-7bb2-a7fd-afa33b150d85 alone receives these existing domain originals, dispatches distinct C and A, combines, assigns formal IDs and installs. This producer stops here.",
+  "acceptance": "Not M6 literary acceptance, a formal receipt, neighboring-unit approval, whole-volume acceptance or authorization for M7/remote work.",
+  "manifest_self_hash_policy": "This manifest intentionally does not contain its own recursive hash; its actual byte identity is reported on handoff."
+}
