@@ -2532,7 +2532,7 @@ def read_and_validate_baseline(
         "characters_excluding_newlines": len(without_crlf),
         "blank_lines": sum(1 for line in lines if line == ""),
         "nonblank_lines": sum(1 for line in lines if line != ""),
-        "han_characters": len(HAN_RE.findall(text)),
+        "han_characters": HAN_RE.subn("", text)[1],
         "ends_with_crlf": True,
         "utf8_bom": False,
     }
@@ -2721,6 +2721,97 @@ def validate_patch_ledger(
     return approved
 
 
+def _global_patch_count_text(records: list[LineRecord], patches: list[dict[str, Any]]) -> str | None:
+    """Join records only when a separator cannot occur in any expected phrase.
+
+    Then no match can cross a record boundary. str.count's non-overlapping
+    semantics equal the sum of per-record counts. Applying the same ordered
+    replacements preserves that invariant, even if a replacement contains the
+    separator: all future expected phrases still exclude it. If none of these
+    separator characters is safe, keep the original per-record algorithm.
+    """
+    if not patches:
+        return None
+    separator = next((value for value in ("\0", "\x01", "\x02", "\x03", "\x1f", "\uffff")
+                      if all(value not in patch["expected"] for patch in patches)), None)
+    if separator is None:
+        return None
+    return separator.join(record.text for record in records)
+
+
+def _global_patch_hit_view(
+    records: list[LineRecord], patches: list[dict[str, Any]],
+) -> tuple[str | None, dict[str, list[int]] | None]:
+    """Build a disposable exact view from actual records, never from a cache."""
+    from itertools import accumulate
+    if not patches:
+        return None, None
+    separator = next((value for value in ("\0", "\x01", "\x02", "\x03", "\x1f", "\uffff")
+                      if all(value not in patch["expected"] and value not in patch["replacement"]
+                             for patch in patches)
+                      and all(value not in record.text for record in records)), None)
+    if separator is None:
+        return _global_patch_count_text(records, patches), None
+    # The final virtual separator is harmless: no match can include it, and
+    # every valid text position maps to exactly one original record.
+    lengths = [len(record.text) + 1 for record in records]
+    return separator.join(record.text for record in records), {
+        "lengths": lengths, "ends": list(accumulate(lengths)),
+    }
+
+
+def _global_patch_hit_rows(
+    records: list[LineRecord], text: str | None, expected: str,
+    actual_count: int, view: dict[str, list[int]] | None,
+) -> list[int] | None:
+    """Use offsets only to propose rows; real per-row counts prove coverage."""
+    from bisect import bisect_right
+    if view is None or text is None or not expected:
+        return None
+    try:
+        ends = view["ends"]
+        if len(ends) != len(records):
+            return None
+        found, indexes, position = 0, set(), text.find(expected)
+        while position != -1:
+            index = bisect_right(ends, position)
+            if index >= len(records):
+                return None
+            start = ends[index - 1] if index else 0
+            if (position < start or position + len(expected) > ends[index] - 1
+                    or not records[index].text.startswith(expected, position - start)):
+                return None
+            indexes.add(index)
+            found += 1
+            position = text.find(expected, position + len(expected))
+        ordered = sorted(indexes)
+        # Counts are nonnegative and the joined view's total is exact. Equality
+        # proves there cannot be a matching record outside this candidate set.
+        if found != actual_count or sum(records[index].text.count(expected) for index in ordered) != actual_count:
+            return None
+        return ordered
+    except (IndexError, KeyError, TypeError, ValueError):
+        return None
+
+
+def _update_global_patch_hit_view(
+    records: list[LineRecord], indexes: Sequence[int], view: dict[str, list[int]],
+) -> bool:
+    from itertools import accumulate
+    try:
+        changed = False
+        for index in indexes:
+            length = len(records[index].text) + 1
+            if length != view["lengths"][index]:
+                view["lengths"][index] = length
+                changed = True
+        if changed:
+            view["ends"] = list(accumulate(view["lengths"]))
+        return True
+    except (IndexError, KeyError, TypeError, ValueError):
+        return False
+
+
 def apply_patches(
     original_lines: list[str], config: dict[str, Any]
 ) -> tuple[list[LineRecord], list[dict[str, Any]]]:
@@ -2732,17 +2823,24 @@ def apply_patches(
     ]
     patch_log: list[dict[str, Any]] = []
 
+    # Each replacement retains its original source_line. After every anchor,
+    # concatenating these sparse groups in original line order is exactly the
+    # old spliced record list. Defer physical splicing until the anchor phase
+    # ends: later anchors address source_line, never a shifted list position.
+    record_groups: dict[int, list[LineRecord]] = {}
     # Line-anchored changes are evaluated before corpus-wide exact phrases.
     for patch in (p for p in approved if p["kind"] != "replace_global"):
         patch_id = patch["patch_id"]
         source_line = int(patch["source_line"])
-        indexes = [i for i, record in enumerate(records) if record.source_line == source_line]
-        if len(indexes) != 1:
+        if source_line not in record_groups:
+            record_groups[source_line] = ([records[source_line - 1]]
+                                          if 1 <= source_line <= len(records) else [])
+        line_records = record_groups[source_line]
+        if len(line_records) != 1:
             raise PipelineError(
-                f"{patch_id}: expected one record for source line {source_line}, got {len(indexes)}"
+                f"{patch_id}: expected one record for source line {source_line}, got {len(line_records)}"
             )
-        index = indexes[0]
-        record = records[index]
+        record = line_records[0]
         kind = patch["kind"]
         if kind == "replace_line":
             if record.raw != patch["expected"] or record.text != patch["expected"]:
@@ -2760,7 +2858,7 @@ def apply_patches(
                 )
                 for part, value in enumerate(replacements)
             ]
-            records[index : index + 1] = new_records
+            record_groups[source_line] = new_records
             applied_occurrences = 1
             output_records = len(new_records)
         elif kind == "replace_text":
@@ -2788,12 +2886,15 @@ def apply_patches(
             }
         )
 
+    if record_groups:
+        records = [current for original in records
+                   for current in record_groups.get(original.source_line, (original,))]
+    global_patches = [patch for patch in approved if patch["kind"] == "replace_global"]
+    count_text, hit_view = _global_patch_hit_view(records, global_patches)
     initial_global_counts = {
-        patch["patch_id"]: sum(
-            record.text.count(patch["expected"]) for record in records
-        )
-        for patch in approved
-        if patch["kind"] == "replace_global"
+        patch["patch_id"]: (count_text.count(patch["expected"]) if count_text is not None else
+                           sum(record.text.count(patch["expected"]) for record in records))
+        for patch in global_patches
     }
     applied_patch_ids = {entry["patch_id"] for entry in patch_log}
     for patch in (p for p in approved if p["kind"] == "replace_global"):
@@ -2812,18 +2913,31 @@ def apply_patches(
                 f"{patch_id}: expected count differs from the initial global layer; "
                 "declare the earlier patch dependency explicitly"
             )
-        actual_count = sum(record.text.count(patch["expected"]) for record in records)
+        actual_count = (count_text.count(patch["expected"]) if count_text is not None else
+                        sum(record.text.count(patch["expected"]) for record in records))
         if actual_count != expected_count:
             raise PipelineError(
                 f"{patch_id}: expected {expected_count} global occurrences of "
                 f"{patch['expected']!r}, got {actual_count}"
             )
         touched_lines = 0
-        for record in records:
+        hit_rows = _global_patch_hit_rows(records, count_text, patch["expected"], actual_count, hit_view)
+        candidates: Iterable[LineRecord]
+        if hit_rows is None:
+            hit_view = None
+            candidates = records
+        else:
+            candidates = (records[index] for index in hit_rows)
+        for record in candidates:
             if patch["expected"] in record.text:
                 record.text = record.text.replace(patch["expected"], patch["replacement"])
                 record.patch_ids.append(patch_id)
                 touched_lines += 1
+        if count_text is not None:
+            count_text = count_text.replace(patch["expected"], patch["replacement"])
+        if hit_view is not None and hit_rows is not None:
+            if not _update_global_patch_hit_view(records, hit_rows, hit_view):
+                hit_view = None  # Keep the exact record/count view; abandon only the accelerator.
         patch_log.append(
             {
                 "patch_id": patch_id,
@@ -3517,7 +3631,8 @@ def _corpus_search_code_fingerprint(source: str | None = None) -> str:
         "structure_signature", "structure_topology_signature", "create_sqlite_index",
         "inspect_search_index", "_corpus_search_code_fingerprint",
         "corpus_search_input_fingerprint", "ensure_corpus_search_index",
-        "_corpus_search_index_matches",
+        "_corpus_search_index_matches", "_global_patch_count_text",
+        "_global_patch_hit_view", "_global_patch_hit_rows", "_update_global_patch_hit_view",
     }
     tree = ast.parse(source if source is not None else Path(__file__).read_text(encoding="utf-8"))
     selected = {}

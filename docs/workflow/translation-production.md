@@ -126,3 +126,9 @@ M5 和 M6 的冻结分别使用 `python -X utf8 scripts/novel_pipeline.py freeze
 ## 收据规模
 
 卷包数量由当前受控工作包计划派生。M5 卷包保留其 producer 收据，M6 卷包保留完整三任务链；M5/M6 全书 PROJECT 接受各保留独立链。返工追加新链并保留旧链，机器单元只作覆盖映射，不为每个单元重复创建同一责任链。
+
+## 实际源准备的等价优化（2026-11-06）
+
+从 [Drive 项目适配来源]([private-drive-link]) 的 `676cd0d2 → 8650f916` 补丁中，仅吸收汉字计数和 `apply_patches` 的无持久缓存优化：稀疏原始行锚、保持顺序的全局计数，以及经过真实匹配数核实的命中行定位。定位不确定时回到原逐行处理，保留原错误、补丁日志与全部来源标记；新的 helper 纳入既有搜索代码指纹。没有接入研究包的依赖图、RAM 会话、指针发布器或另一套存储。Drive 文件只是来源，不是运行依赖。
+
+本机以 Git `d48d33125ab6d99265c09cf1bdbeda1cdee7df55` 的两个原函数对照当前实现，完整原始字节、文本、行、统计、记录、补丁日志及 Corpus 直接相等：429 条补丁、126984 条记录、2079 单元、120697 段。一轮顺序实测源准备为 13.296 → 4.363 秒；不是稳定性能分布，也不等于文学审读吞吐提升三倍。18 项算法差分测试（含 1050 组固定种子案例、Unicode 全码点及回退）通过。复现窄测试用 `python -X utf8 -B -m unittest tests.test_apply_patches_equivalence tests.test_source_statistics_equivalence`；可选真实输入分版本对照用 `python -X utf8 -B tests/benchmark_apply_patches.py`，仅在临时目录准备输入、不改变正式数据。M5/M6 原有接受、冻结与独立审裁合同不变。
