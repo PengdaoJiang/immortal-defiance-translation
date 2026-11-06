@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "kind": "M6_producer_delivery_lock",
+  "producer_task_id": "01a1aeda-b360-7f80-b4f3-b9f918ebf0b6",
+  "identity_source": {
+    "path": "data/editorial/m6/v13/read-1992-1995-20261106/job-01/stdout.jsonl",
+    "event": "thread.started",
+    "field": "thread_id"
+  },
+  "confirmed_local_date": "2026-11-06",
+  "scope": [
+    "SU-001992",
+    "SU-001993",
+    "SU-001994",
+    "SU-001995"
+  ],
+  "status": "frozen_for_distinct_counter_review_then_adjudication",
+  "literary_acceptance_claimed": false,
+  "producer_confirmation": {
+    "artifact": "data/editorial/m6/v13/read-1992-1995-20261106/job-01/producer-reading.md",
+    "complete_bilingual_paragraphs": 221,
+    "separate_complete_candidate_english_paragraphs": 221,
+    "titles": 4,
+    "unit_notes": 4,
+    "segment_notes": 11,
+    "actual_changes": 3,
+    "unchanged_effective_whole_joints": 27,
+    "adjacent_reading": 0
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v13/read-1992-1995-20261106/job-01/producer-reading.md",
+      "bytes": 15852,
+      "sha256": "E3D6A48493DF1B182C8499A77498BADCE526F2685364727E1044E172D6D50BB8"
+    },
+    {
+      "path": "data/editorial/m6/v13/read-1992-1995-20261106/job-01/changes.json",
+      "bytes": 3897,
+      "sha256": "84A1EE6542B412A75402493328B87DE0D51D0523370F2AB024FBC4F71896264E"
+    },
+    {
+      "path": "data/editorial/m6/v13/read-1992-1995-20261106/job-01/input-locks.json",
+      "bytes": 18348,
+      "sha256": "45AFD5C9A8771358DED2D9B24DC835951F7A8FB7F5D8ED8FC3260FB178AC1255"
+    }
+  ],
+  "candidate_representation": {
+    "base_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "inputs": "data/editorial/m6/v13/read-1992-1995-20261106/job-01/input-locks.json",
+    "delta": "data/editorial/m6/v13/read-1992-1995-20261106/job-01/changes.json",
+    "byte_recipe": "Read locked base UTF-8 JSON bytes. For each change verify pointer, target and source IDs and exact before; replace the unique JSON string encoding of before with that of after (ensure_ascii=false), leaving every other byte untouched. Parse resulting bytes and verify only the three specified en fields differ. No candidate whole-unit mirror saved or formal file written.",
+    "units": [
+      {
+        "path": "translation/en/units/SU-001992.json",
+        "base_bytes": 19888,
+        "base_sha256": "87904951185E0C5828D047F3D5953DE5AFF766FA23E8E459C3EEFD4E019E42F3",
+        "git_exact": true,
+        "candidate_bytes": 19888,
+        "candidate_sha256": "87904951185E0C5828D047F3D5953DE5AFF766FA23E8E459C3EEFD4E019E42F3",
+        "paragraphs": 52,
+        "source_unit_critical_sha256": "DF3F86C36F2BA267A3131987E9E9A4D493EED4EE6A1B24221CC5083A88F30CF9"
+      },
+      {
+        "path": "translation/en/units/SU-001993.json",
+        "base_bytes": 19044,
+        "base_sha256": "1B84F6411B10C2A7EACE158ABE18926F75C45F5CE3AFDCDD4AB36977DE9A452A",
+        "git_exact": true,
+        "candidate_bytes": 19044,
+        "candidate_sha256": "1B84F6411B10C2A7EACE158ABE18926F75C45F5CE3AFDCDD4AB36977DE9A452A",
+        "paragraphs": 50,
+        "source_unit_critical_sha256": "F06CB2DE040A7401B2B79AF82ADC446DCEA74D1D247A2D9E81870687CF5F4817"
+      },
+      {
+        "path": "translation/en/units/SU-001994.json",
+        "base_bytes": 21394,
+        "base_sha256": "CED04511833A5C7F5FD45767EB033D28A177AC766E6333F512BB8F4720773294",
+        "git_exact": true,
+        "candidate_bytes": 21392,
+        "candidate_sha256": "2E002AAED6F5D4EFD04650994C9E5E2C1730FB51BB31D20EABD8D8B38337762F",
+        "paragraphs": 64,
+        "source_unit_critical_sha256": "374221072DE290C7EC6EA6CCBF776E361727FA3F69BE50AC96E23A0D850ECAB5"
+      },
+      {
+        "path": "translation/en/units/SU-001995.json",
+        "base_bytes": 20349,
+        "base_sha256": "029699D65AF458CAEC5A7770D86FFCAF895C209E2FC05F6862FF7C1331F90CA7",
+        "git_exact": true,
+        "candidate_bytes": 20351,
+        "candidate_sha256": "F5A7330AA7DAA5BA7B2FBB8776B610B178BC3CE239E4DA468B401DB98ABD94D8",
+        "paragraphs": 55,
+        "source_unit_critical_sha256": "2A42E77373416CFEEA38B3E6FB6EB7F06854168C35361C955C36B9CAEDBB6EC4"
+      }
+    ]
+  },
+  "validation": {
+    "input_files_hash_matched": 48,
+    "exact_git_bases": 4,
+    "source_paragraphs": 221,
+    "titles": 4,
+    "unit_notes_preserved": 4,
+    "segment_notes_preserved": 11,
+    "segment_note_ids": [
+      "SU-001992-P0001",
+      "SU-001992-P0038",
+      "SU-001992-P0042",
+      "SU-001993-P0043",
+      "SU-001994-P0012",
+      "SU-001994-P0014",
+      "SU-001994-P0049",
+      "SU-001995-P0005",
+      "SU-001995-P0022",
+      "SU-001995-P0039",
+      "SU-001995-P0054"
+    ],
+    "unchanged_effective_whole_joints": 27,
+    "changes": 3,
+    "patched_source_records": {
+      "SU-001992-P0021": [
+        "PATCH-GLOBAL-0103"
+      ],
+      "SU-001993-P0031": [
+        "PATCH-GLOBAL-0056"
+      ],
+      "SU-001995-P0007": [
+        "PATCH-M1-FOR-F086"
+      ]
+    },
+    "outside_scope_paragraphs_read": 0,
+    "no_formal_writes": true
+  },
+  "handoff": "Existing TR-V13 chain only. Main task 01a0b8cd-4168-7bb2-a7fd-afa33b150d85 alone dispatches, combines, assigns formal IDs, installs and commits. Producer stops here; no receipt or acceptance.",
+  "manifest_self_hash": "Intentionally external to this manifest to avoid circularity; reported with delivery. This manifest is not subsequently rewritten."
+}

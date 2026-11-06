@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "work_package": "TR-V12",
+  "role": "producer",
+  "producer_task_id": "01a1aeda-b345-7b23-91cc-34b417e38d73",
+  "status": "P_COMPLETE_READY_FOR_INDEPENDENT_C",
+  "freeze_date": "2026-11-06",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/producer-reading.md",
+      "bytes": 14861,
+      "sha256": "D52DA7369623474D835DAABF987422D4A8E86DDFACF2B333E09FDE424F6015BA"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/changes.json",
+      "bytes": 5626,
+      "sha256": "6D4C5637D9B227715A6AF5819DF0C712E0D176B6EA9196A9577503BF871AD6B8"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/input-locks.json",
+      "bytes": 22064,
+      "sha256": "08909909DD6E3F23C50525BBA3520F878A2EF3CB4A3D83D6356E5898129CC2A1"
+    }
+  ],
+  "candidate_reconstruction": {
+    "baseline_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "change_artifact": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/changes.json",
+    "recipe": "Start with each locked baseline file byte-for-byte. For each change in listed order for that path, assert the JSON pointer, target ID and sourceIDs, then replace its exactly-once UTF-8 JSON string token json.dumps(before, ensure_ascii=False) with json.dumps(after, ensure_ascii=False). Preserve every other byte. Do not serialize or normalize the whole file. Candidate identities below describe this in-memory recipe, not an installed artifact.",
+    "units": [
+      {
+        "path": "translation/en/units/SU-001785.json",
+        "baseline_bytes": 18593,
+        "baseline_sha256": "DFE39DEB35928671114CB22254701A89AFBA82EAA37BB5FAD490DA225588D624",
+        "candidate_bytes": 18593,
+        "candidate_sha256": "DFE39DEB35928671114CB22254701A89AFBA82EAA37BB5FAD490DA225588D624",
+        "changed_en_fields": 0,
+        "materialization": "in memory only; formal target not written"
+      },
+      {
+        "path": "translation/en/units/SU-001786.json",
+        "baseline_bytes": 20314,
+        "baseline_sha256": "43521898A2A491429B2DA92E27432FCAF4229458A08D6918073FECFE67E1AA3D",
+        "candidate_bytes": 20314,
+        "candidate_sha256": "43521898A2A491429B2DA92E27432FCAF4229458A08D6918073FECFE67E1AA3D",
+        "changed_en_fields": 0,
+        "materialization": "in memory only; formal target not written"
+      },
+      {
+        "path": "translation/en/units/SU-001787.json",
+        "baseline_bytes": 19375,
+        "baseline_sha256": "B50EE6E16EA956061F462F2FCA127B72C59E0A279090B8678B9BFC2753E808EC",
+        "candidate_bytes": 19379,
+        "candidate_sha256": "C5AC6A0FB12E562F2A175698FD6E50731A48B4B687EBA5D99C482F9A6ED54C95",
+        "changed_en_fields": 2,
+        "materialization": "in memory only; formal target not written"
+      },
+      {
+        "path": "translation/en/units/SU-001788.json",
+        "baseline_bytes": 18812,
+        "baseline_sha256": "EFEAE1C7DB4143E2C3395B99A2FA0FE82774CAB1A1A2C8C95168CD11F8DA46E9",
+        "candidate_bytes": 18814,
+        "candidate_sha256": "CBB444EA08A25003B4874AD3EB60ADFB1747E6E207BD7F1E5271D6552C5B5568",
+        "changed_en_fields": 2,
+        "materialization": "in memory only; formal target not written"
+      }
+    ]
+  },
+  "changed_field_identities": [
+    {
+      "path": "translation/en/units/SU-001787.json",
+      "pointer": "/segments/3/en",
+      "target": "SU-001787-T0004",
+      "sourceIDs": [
+        "SU-001787-P0004"
+      ],
+      "before_utf8_bytes": 88,
+      "before_sha256": "7B2573CD1B1382595FD92777B91636029B30E4E6F94AA74ED14891110F59809A",
+      "after_utf8_bytes": 88,
+      "after_sha256": "924B756D2561E836A41C003CB7337A875840C981B93A3DD24E98E4143A2C7A4C"
+    },
+    {
+      "path": "translation/en/units/SU-001787.json",
+      "pointer": "/segments/48/en",
+      "target": "SU-001787-T0049",
+      "sourceIDs": [
+        "SU-001787-P0049"
+      ],
+      "before_utf8_bytes": 416,
+      "before_sha256": "B58EF3F98EEFC1C8A86A80E4B5E530620BC69F9A69FD5DF5749F6EBC50E4AED2",
+      "after_utf8_bytes": 420,
+      "after_sha256": "4A45A369830DAF3863A736EBA6F3E7ADDFA7C878E8C6464E35986DA91017DFBE"
+    },
+    {
+      "path": "translation/en/units/SU-001788.json",
+      "pointer": "/segments/31/en",
+      "target": "SU-001788-T0032",
+      "sourceIDs": [
+        "SU-001788-P0032"
+      ],
+      "before_utf8_bytes": 210,
+      "before_sha256": "8BA76F4BEFF3BF5B94ECBB015C207095A5BFEF8E4FC8DA4E693B5869E108A774",
+      "after_utf8_bytes": 209,
+      "after_sha256": "4A429D1DDC1E4D3558F1840A7B78A80AA4E5636142A832EE007D81D45019614E"
+    },
+    {
+      "path": "translation/en/units/SU-001788.json",
+      "pointer": "/segments/38/en",
+      "target": "SU-001788-T0039",
+      "sourceIDs": [
+        "SU-001788-P0039"
+      ],
+      "before_utf8_bytes": 277,
+      "before_sha256": "D9E672E9BCDBCB6038D3749ED2161218C9E7A484A9BE4AC2019838BA3F9DAA3E",
+      "after_utf8_bytes": 280,
+      "after_sha256": "3EF197073457F1F806D9A7A67C5945F8E7876B521205F911052EF8D560610A5D"
+    }
+  ],
+  "author_confirmation": {
+    "bilingual_paragraphs_read": 217,
+    "complete_English_candidate_paragraphs_read": 217,
+    "unit_paragraph_counts": [
+      51,
+      58,
+      53,
+      55
+    ],
+    "chapter_titles_read": 4,
+    "unit_notes_targets_read": 4,
+    "segment_notes_read_and_preserved": 9,
+    "neighbor_paragraphs_read_separately": 4,
+    "neighbor_scope": "SU-001784-P0059..P0062 only",
+    "next_unit_1789_read": false,
+    "all_existing_local_joint_fields_preserved": true,
+    "no_new_dependent_holds": true,
+    "source_and_formal_targets_untouched": true
+  },
+  "narrow_verification": {
+    "selected_worktree_input_file_locks_passed": 49,
+    "four_exact_before_after_and_source_anchors_passed": true,
+    "only_four_en_fields_differ": true,
+    "title_unit_notes_segment_notes_absence_state_status_source_mapping_preserved": true,
+    "output_JSON_parsed": true,
+    "full_repository_QA_or_stage_freeze_run": false
+  },
+  "handoff": "Construction main alone dispatches a distinct C and then A distinct from P and C; this producer package confers no independent literary acceptance, formal installation, receipt, volume approval or M7 authorization. Stop at SU1788.",
+  "manifest_identity": "This manifest cannot contain its own hash; its actual bytes and SHA-256 are reported separately in the final delivery."
+}
+

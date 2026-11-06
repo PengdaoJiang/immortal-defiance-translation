@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "producer_task_id": "01a1aed5-8f30-7b00-ba61-87138c88336e",
+  "identity_source": {
+    "path": "data/editorial/m6/v05/read-404-411-20261106/job-01/stdout.jsonl",
+    "event": "first thread.started"
+  },
+  "status": "frozen-producer-handoff-for-independent-review-with-one-local-hold",
+  "frozen_at_utc": "2026-11-06T03:30:41.986155+00:00",
+  "producer_confirmation": "The producer personally confirms the exact base-plus-diff candidate, complete bilingual reading of520 paragraphs/eight titles/all notes, complete candidate English reread, independent new reasons and unresolved408P54 dependency recorded in producer-reading.md.",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v05/read-404-411-20261106/job-01/producer-reading.md",
+      "bytes": 20091,
+      "sha256": "EFBCAB91236E9473272080F04B5BAD2C1971FC78CEF8CF5547D3EA47F00D7A71"
+    },
+    {
+      "path": "data/editorial/m6/v05/read-404-411-20261106/job-01/changes.json",
+      "bytes": 36197,
+      "sha256": "13C9D6B819E7C5D18F0D7498DE6BB65E5B21E40B682EF0EE50F65487C0C41D91"
+    },
+    {
+      "path": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json",
+      "bytes": 29486,
+      "sha256": "35E755F56C3CBD823FC292248795964C71FA3E1CF89894392AC47C2F78DE757F"
+    }
+  ],
+  "candidate": {
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "base_byte_locks": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json#/base_targets",
+    "changes": "data/editorial/m6/v05/read-404-411-20261106/job-01/changes.json#/changes",
+    "change_count": 33,
+    "scope": "SU-000404–SU-000411",
+    "unchanged": "All non-en fields and all unlisted en values remain exactly the base; all titles/unit notes/segment notes retained.",
+    "logical_digest_encoding": "Python json.dumps(candidate, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8'); logical document digest only, not an installed file-byte hash.",
+    "logical_sha256_by_unit": {
+      "translation/en/units/SU-000404.json": "EE0363B6C9C785A4887C6A3660266C29C73EDAAB7196A68E73FBA8C446D69A07",
+      "translation/en/units/SU-000405.json": "CAD268DD2BE69F6B5A36C9131F8C980FED4A385E6F71AA9AB92E65F97F4C50E3",
+      "translation/en/units/SU-000406.json": "EF1BD584321EE55D0852B149992E6B5AFE8A65DAF406334297E6465A439904E3",
+      "translation/en/units/SU-000407.json": "5A7FEE8C2B0CDB0B2AC3F22A13985E424D1681F85460FD9DAC1ECC86A10D4C99",
+      "translation/en/units/SU-000408.json": "2D10FB7314AD1E7F9850E5891867187F8D57C4891DDF2B86E8B487B264128986",
+      "translation/en/units/SU-000409.json": "EB4FB50AE4EB2DFD5A31013955EE602294956865BEE8E3D74E3EAC793EEDDF04",
+      "translation/en/units/SU-000410.json": "6C60B39D15F4D06E6F97159FF722A9B39AFCC098217201942B2130E13D63F841",
+      "translation/en/units/SU-000411.json": "AF27C45BAD5042E5F94DDB488EB6ABAE67FC813FFFD499E19C28D576A6BDD459"
+    }
+  },
+  "validation": {
+    "method": "Existing scripts/novel_pipeline.py::validate_translation_units(validation_only=True), selected in-memory eight-unit source/status/candidate projection; no file writes.",
+    "valid": true,
+    "units": 8,
+    "source_paragraphs": 520,
+    "nonempty_english_segments": 520,
+    "titles": 8,
+    "errors": [],
+    "warnings": [],
+    "exact_before_and_unique_pointers_verified": true,
+    "all_non_en_fields_preserved": true,
+    "effective_five_source_carriers_and_complete_notes_equal": [
+      "SU-000407-P0046",
+      "SU-000407-P0060",
+      "SU-000408-P0040",
+      "SU-000409-P0050",
+      "SU-000410-P0041"
+    ],
+    "current_403_required_hash_verified": true,
+    "inputs_rechecked_before_freeze": 64,
+    "does_not_confer_literary_acceptance": true
+  },
+  "local_hold": {
+    "source_paragraph_id": "SU-000408-P0054",
+    "candidate_retains_base": true,
+    "reason": "阵眼 source surface versus unannotated pinprick reading. P49/P55 support needle-hole context but do not themselves authorize source repair. Await exact valid inherited disposition or bounded existing local source chain; hold only this carrier's final literary installation.",
+    "other_changes_independently_reviewable": true
+  },
+  "handoff": {
+    "recipient": "Construction main01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "next_role": "Main assigns independent counter-reviewer with a distinct real task_id, followed by third distinct adjudicator; neither is invented or assigned by this producer.",
+    "formal_installation": false,
+    "receipt_written": false,
+    "literary_acceptance": false,
+    "producer_stops_here": true
+  },
+  "manifest_rule": "This manifest locks the three listed role outputs; its own bytes are not self-hashed. Frozen originals must not be rewritten. No host-maintained log is locked or modified."
+}

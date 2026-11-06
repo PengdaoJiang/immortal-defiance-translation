@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "producer_task_id": "01a1aeda-b363-7f93-97ad-e209aef3fcce",
+  "identity_source": {
+    "path": "data/editorial/m6/v11/read-1604-1607-20261106/job-01/stdout.jsonl",
+    "event_type": "thread.started",
+    "field": "thread_id"
+  },
+  "stage": "M6",
+  "scope_id": "TR-V11",
+  "source_units": [
+    "SU-001604",
+    "SU-001605",
+    "SU-001606",
+    "SU-001607"
+  ],
+  "status": "frozen-producer-delivery-awaiting-independent-C-and-A",
+  "producer_confirmation": "I confirm the exact base-plus-changes candidate after complete bilingual reading and a separate complete sequential English reading. The three files below are my final frozen output bytes; this manifest records their identities. This is producer completion only.",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v11/read-1604-1607-20261106/job-01/producer-reading.md",
+      "bytes": 19138,
+      "sha256": "29FC2831F0C6154F5818924F3EFF7AAB040408302FC9EB446B5163477F8EF698"
+    },
+    {
+      "path": "data/editorial/m6/v11/read-1604-1607-20261106/job-01/changes.json",
+      "bytes": 2766,
+      "sha256": "2C234DF35C7DF8E1E10E0280865DE295C52FD6879C4EF5FD70D4DAAF038E6335"
+    },
+    {
+      "path": "data/editorial/m6/v11/read-1604-1607-20261106/job-01/input-locks.json",
+      "bytes": 25794,
+      "sha256": "1467BF905EF0A43B161D55F360D7AC16B7334C507818BD47B3B30E62209B9A2D"
+    }
+  ],
+  "candidate": {
+    "base_git_commit": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "accepted_m5_git_commit": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+    "critical_corpus_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "overlay": "data/editorial/m6/v11/read-1604-1607-20261106/job-01/changes.json",
+    "changed_fields": 2,
+    "exact_changed_pointers": {
+      "translation/en/units/SU-001607.json": [
+        "/segments/4/en",
+        "/segments/6/en"
+      ]
+    },
+    "virtual_serialization": "UTF-8 JSON, ensure_ascii=false, indent=2, final LF; base serialization verified exact. These identities describe virtual candidates; no formal unit files were written.",
+    "units": [
+      {
+        "path": "translation/en/units/SU-001604.json",
+        "bytes": 14139,
+        "sha256": "8ECDD8197E3CEC4C3682562887B7E6DFEC4AA19915AC961EED8207AA6285A01E",
+        "segment_count": 43,
+        "source_critical_sha256": "AA4D9BEB5B5317C7C521ACF8708CCCE8C02751B767B4BE3887C0D7C0CD86E362",
+        "virtual_only": true
+      },
+      {
+        "path": "translation/en/units/SU-001605.json",
+        "bytes": 21326,
+        "sha256": "6965311F0B8B3B25621B66B7D940EB6AE542A360E66585EC8AAE2EDE248AEB02",
+        "segment_count": 61,
+        "source_critical_sha256": "20EAAA1B8A7723AEDA0633E94553E93A8A09EFFFA35B156610A968820C7F6172",
+        "virtual_only": true
+      },
+      {
+        "path": "translation/en/units/SU-001606.json",
+        "bytes": 19811,
+        "sha256": "81699536DA5EA8DA2D68E6BFB4EE5B583C620FA62D54D35AFD433FE3335EFF2E",
+        "segment_count": 60,
+        "source_critical_sha256": "DADD052A075656E744E0621AD787CF0A2CC8D89A4FCDB475821EA457B87519F3",
+        "virtual_only": true
+      },
+      {
+        "path": "translation/en/units/SU-001607.json",
+        "bytes": 19503,
+        "sha256": "45E14F4BCB55CEA7E126B979371B2704BD347A148FBCCA7EB5BCECA14BA41E39",
+        "segment_count": 54,
+        "source_critical_sha256": "8EEACAECEEA182187BCA7BA2190D23DFFE2C63A85D212C2FE64A7880AAA06A14",
+        "virtual_only": true
+      }
+    ]
+  },
+  "reading": {
+    "bilingual_paragraphs": 218,
+    "paragraph_counts": [
+      43,
+      61,
+      60,
+      54
+    ],
+    "chapter_titles": 4,
+    "complete_unit_production_notes": 4,
+    "complete_segment_notes": 12,
+    "separate_complete_candidate_English_read": true,
+    "complete_named_local_P_C_A_and_P31_successor_read": true,
+    "inherited_joints_unchanged": 10,
+    "rejected_P31_predecessor_preserved_as_history": true,
+    "left_neighbor": {
+      "unit": "SU-001603",
+      "paragraphs": "P0067-P0072",
+      "count": 6,
+      "counted_in_218": false,
+      "approved_here": false
+    },
+    "right_neighbor_read": false
+  },
+  "verification": {
+    "exact_base_Git_bytes": true,
+    "direct_input_file_identities_rechecked": 45,
+    "source_paragraph_hashes_and_order_verified": 218,
+    "all_12_note_fields_exact_and_missing_keys_preserved": true,
+    "actual_diff_only_two_en_pointers": true,
+    "native_full_repository_QA_run": false,
+    "native_installation_run": false,
+    "freeze_stage_run": false,
+    "formal_prose_written": false
+  },
+  "disposition": {
+    "new_source_or_naming_hold": false,
+    "inherited_source_uncertainties_and_mandatory_note_limits_preserved": true,
+    "independent_counter_review": "pending; main task dispatch only",
+    "independent_adjudication": "pending; a third real distinct task identity required",
+    "literary_accepted": false,
+    "volume_approved": false,
+    "formal_receipt_created": false,
+    "main_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "stop": "SU-001607; no self-dispatch, SU1608 work, M7, remote action or Git writing"
+  },
+  "manifest_self_identity": "Reported externally in the final delivery; this manifest does not hash itself."
+}
