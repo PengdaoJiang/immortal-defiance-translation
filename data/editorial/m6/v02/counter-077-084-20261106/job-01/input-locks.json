@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "subject": "TR-V02",
+  "role": "counter-review",
+  "task_id": "01a1af1e-2b2a-7d80-80d5-b1362843ceca",
+  "identity_source": "data/editorial/m6/v02/counter-077-084-20261106/job-01/stdout.jsonl:first thread.started",
+  "producer_task_id": "01a1af04-da62-7313-b713-73cdfb7773e4",
+  "construction_main_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "date": "2026-11-06",
+  "scope": {
+    "source_unit_ids": [
+      "SU-000077",
+      "SU-000078",
+      "SU-000079",
+      "SU-000080",
+      "SU-000081",
+      "SU-000082",
+      "SU-000083",
+      "SU-000084"
+    ],
+    "paragraph_counts": [
+      60,
+      58,
+      60,
+      63,
+      50,
+      46,
+      45,
+      44
+    ],
+    "source_paragraph_count": 426,
+    "bilingual_reading": "all 426 paragraphs, eight titles, all unit notes and complete segment notes",
+    "separate_English_reading": "all 426 assembled candidate paragraphs in unit order",
+    "changed_segments": 7,
+    "retained_segments": 419
+  },
+  "accepted_M5_baseline": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+  "producer_outputs": [
+    {
+      "path": "data/editorial/m6/v02/read-077-084-20261106/job-01/producer-reading.md",
+      "bytes": 11966,
+      "sha256": "43CDF383C175DA44A754807580A666C69A4AD4EEDB555FC5D7BC5256C88F7C89"
+    },
+    {
+      "path": "data/editorial/m6/v02/read-077-084-20261106/job-01/changes.json",
+      "bytes": 10691,
+      "sha256": "2B3D2DF74957A1A356C12D5F99FB5F15B3D123F12CC68E19097E2E7F0F026C53"
+    },
+    {
+      "path": "data/editorial/m6/v02/read-077-084-20261106/job-01/input-locks.json",
+      "bytes": 37138,
+      "sha256": "928B2CCF1AB36F19F0BA259C0E22BBA49C84448A20410F8C24536DB89366252F"
+    },
+    {
+      "path": "data/editorial/m6/v02/read-077-084-20261106/job-01/output-locks.json",
+      "bytes": 3305,
+      "sha256": "E6532B3268C08F4D21600703E6D5F7AD613CD1FAB9E2B702DF51649571BE1920"
+    }
+  ],
+  "exact_input_table_reference": {
+    "path": "data/editorial/m6/v02/read-077-084-20261106/job-01/input-locks.json",
+    "bytes": 37138,
+    "sha256": "928B2CCF1AB36F19F0BA259C0E22BBA49C84448A20410F8C24536DB89366252F",
+    "selectors": [
+      "/inputs",
+      "/pinned_originals_resolved_by_existing_reader"
+    ],
+    "input_count": 75,
+    "pinned_original_count": 5,
+    "contract": "Use the existing exact domain paths, bytes/SHA and explicit Git revisions in these tables. This is a reference to those retained tables, not a new relocation map. File hashing does not assert whole-file literary reading; C's actual read scopes are declared below and in reading-scope.md."
+  },
+  "actual_read_scopes": {
+    "record": "data/editorial/m6/v02/counter-077-084-20261106/job-01/reading-scope.md",
+    "input_table_scopes": "Independently performed the relevant reading_scope selections at /inputs/0 through /inputs/74, with the overrides below. This does not inherit P's reading or claim the complete novel or nomenclature packages.",
+    "overrides": [
+      {
+        "input_pointer": "/inputs/4",
+        "scope": "All SU77–84 zh_critical paragraphs; SU76 P0094–P0096 and SU85 P0001–P0004 only. No SU76 P0001–P0004 reading."
+      },
+      {
+        "input_pointer": "/inputs/7",
+        "scope": "Current installed SU76 T0094–T0096 only, plus displayed title and unit note. No SU76 T0001–T0004 reading or neighboring-unit approval.",
+        "path": "translation/en/units/SU-000076.json",
+        "bytes": 30590,
+        "sha256": "6CAB5190221B47B2A90D09F1C2E54BB4305A307D2F8DECBDFC08B9F3DFF70BB6"
+      },
+      {
+        "input_pointers": [
+          "/inputs/8",
+          "/inputs/9",
+          "/inputs/10",
+          "/inputs/11",
+          "/inputs/12",
+          "/inputs/13",
+          "/inputs/14",
+          "/inputs/15"
+        ],
+        "scope": "Exact baseline read from the specified edb8 Git revision, then seven complete en after-values applied in memory. Both bilingual and separate English reading use that full candidate. No full-chapter mirror saved."
+      },
+      {
+        "input_pointer": "/inputs/46",
+        "scope": "Item 0 complete literary fields excluding the actual_uses index block; items 9/10/11 current selection, item, promotion and effective-chain fields. Full applicable stage P and entity-use reasoning read through inputs 49/50/53/63/64. No whole source-key-array rereading claim."
+      },
+      {
+        "input_pointer": "/inputs/73",
+        "scope": "Only full_inherited_P_line and condition_successors at JSONL lines 8,10,229,231–235 are claimed as complete reading. Initial whole-row display truncated and was replaced by complete field-selected reading."
+      }
+    ],
+    "complete_notes": [
+      "SU-000078-P0020",
+      "SU-000081-P0003",
+      "SU-000081-P0009"
+    ],
+    "boundary": "Adjacent title/unit-note fields were read but their linked outside dossiers were not followed; no SU76/SU85 whole-unit approval."
+  },
+  "candidate": {
+    "baseline_git_commit": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "base_path_pattern": "translation/en/units/SU-000077.json through SU-000084.json",
+    "base_identity_table": "data/editorial/m6/v02/read-077-084-20261106/job-01/input-locks.json#/inputs/8 through /inputs/15",
+    "delta_path": "data/editorial/m6/v02/read-077-084-20261106/job-01/changes.json",
+    "delta_sha256": "2B3D2DF74957A1A356C12D5F99FB5F15B3D123F12CC68E19097E2E7F0F026C53",
+    "delta_pointer": "/changes",
+    "assembly": "For each change, assert path, pointer, full before, target/source IDs and source_anchors; replace only that en with the complete after. Preserve all other fields, titles and notes. Retain the array unit order SU77 through SU84.",
+    "changed_segment_ids": [
+      "SU-000077-T0012",
+      "SU-000080-T0022",
+      "SU-000081-T0010",
+      "SU-000081-T0048",
+      "SU-000083-T0025",
+      "SU-000083-T0035",
+      "SU-000084-T0039"
+    ],
+    "object_list_sha256": "7400E39FF6B7B9769B7B85DA7C1629C8C84A0AB5BF8DEC83A358854F36D18A0A",
+    "object_list_sha256_rule": "SHA256 of UTF-8 JSON encoding of the ordered list of eight fully assembled unit objects, ensure_ascii=False, sort_keys=True, separators=(',', ':'); computed in memory only, not a formal candidate ID."
+  },
+  "source": {
+    "paragraphs_input_pointer": "/inputs/4",
+    "source_units_input_pointer": "/inputs/5",
+    "critical_identity_input_pointer": "/inputs/6",
+    "critical_text_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "reading": "zh_critical by stable paragraph_id; source-units heading_critical and bindings. The full critical text file was identity-checked only. No Chinese changes."
+  },
+  "historical_evidence_access": {
+    "reader": "scripts.editorial_delta.read_evidence_selection",
+    "pinned_P_original_git_commit": "340d9c4e502b9ae3a60f0f9593f50b4d82941674",
+    "selected_actual_use_git_commit": "242df26b1efe6139c420bf3d34b7f1e602ccaccb",
+    "selected_actual_use_inputs": [
+      "/inputs/64",
+      "/inputs/73"
+    ],
+    "rule": "Retained domain originals or these exact pinned Git bytes only; no old build paths made runtime prerequisites. Historical locked P/C/A responsibility and unresolved limits remain with the original artifacts."
+  },
+  "narrow_verification": {
+    "necessary_input_versions_checked": 80,
+    "version_conflicts": [],
+    "P_frozen_files_match": 3,
+    "base_raw_matches": 8,
+    "paragraphs": 426,
+    "changed_segments": 7,
+    "retained_segments": 419,
+    "complete_segment_notes_preserved": 3,
+    "unit_notes_and_titles_preserved": 8,
+    "ordered_one_to_one_source_mapping": true,
+    "exact_source_hashes_and_anchors": true,
+    "only_declared_en_values_changed": true,
+    "result": "pass",
+    "limit": "Mechanical verification only; no full QA, source regeneration or literary acceptance."
+  },
+  "holds": [],
+  "unresolved_limits": [
+    "Three inherited whole-book source uncertainties remain at accepted limits; no new source adjudication.",
+    "Complete SU78P20, SU81P3 and SU81P9 notes remain with their paragraphs.",
+    "Inherited name/identity, number/color, speaker and disclosure limits remain; see counter-review.md.",
+    "Independent distinct A and main-task formal reception remain necessary."
+  ]
+}
