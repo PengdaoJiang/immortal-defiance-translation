@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "artifact": "M6 independent counter-review input locks",
+  "counter_reviewer_task_id": "01a1aefc-e153-70f0-83b3-da9b562ff20f",
+  "producer_task_id": "01a1aeda-b2d1-7e23-9354-76e11b354b3f",
+  "date_local": "2026-11-06T12:05:17+08:00",
+  "timezone": "Asia/Shanghai",
+  "scope": {
+    "package": "TR-V10",
+    "units": "SU-001468–SU-001475",
+    "paragraphs": 488,
+    "titles": 8,
+    "unit_notes": 8,
+    "segment_notes": 7,
+    "changed_en": 13,
+    "unchanged_en": 475,
+    "neighbor_interface_paragraphs": 22
+  },
+  "identity_evidence": {
+    "path": "data/editorial/m6/v10/counter-1468-1475-20261106/job-01/stdout.jsonl",
+    "selector": "first physical line; thread.started",
+    "event": {
+      "type": "thread.started",
+      "thread_id": "01a1aefc-e153-70f0-83b3-da9b562ff20f"
+    },
+    "selected_raw_bytes_including_line_ending": 77,
+    "selected_raw_sha256": "B4E6C12D05BDFC35E2E3E08C2BE73D3CFDEBBDE9C4BB0EE1FE82CF7087324646",
+    "mutable_whole_log_not_locked": true
+  },
+  "direct_producer_originals": [
+    {
+      "path": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/producer-reading.md",
+      "bytes": 18107,
+      "sha256": "D381D6D645436CCC2091785CB9CE75F98ACC65D8730D6C50EBAD30F47162EABC",
+      "read_scope": "complete original"
+    },
+    {
+      "path": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/changes.json",
+      "bytes": 14781,
+      "sha256": "0457EA43F8568213C3B212ED06A8E4CA11017751D691AFFF47F2EBB6B212326F",
+      "read_scope": "complete original"
+    },
+    {
+      "path": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/input-locks.json",
+      "bytes": 37152,
+      "sha256": "91B6B9B66CAFCE7270860B22377290C0D34D64E4F631BA62CAFD2A642675A67E",
+      "read_scope": "complete original"
+    },
+    {
+      "path": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/output-locks.json",
+      "bytes": 3191,
+      "sha256": "42CA63FE5DA21994184ACA180F2EBC95907E888AC2F17FE12ADC3499B80BDE15",
+      "read_scope": "complete original"
+    }
+  ],
+  "effective_input_catalog": {
+    "path": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/input-locks.json",
+    "sha256": "91B6B9B66CAFCE7270860B22377290C0D34D64E4F631BA62CAFD2A642675A67E",
+    "reader": "Resolve only the selected /inputs entries below. Read their exact path bytes, or the explicit same-path Git blob for target_baseline and neighbor_context; assert bytes and sha256 from that entry. Do not recurse into embedded provenance or navigation paths.",
+    "selected_zero_based_input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "all_48_selected_input_byte_identities_verified": true,
+    "actual_read_scope": "reading-scope.md defines actual human-readable coverage. Whole-file hashing is not a claim of whole-file literary reading.",
+    "excluded_navigation_only_indices": [
+      24,
+      25
+    ],
+    "bounded_git_navigation_not_consumed": true,
+    "selected_source_reading": "/inputs/12 and /inputs/13, selected IDs only, zh_critical. source_line is a source anchor, never a physical JSONL line.",
+    "selected_legacy_full_reading": "/inputs/14,/inputs/16,/inputs/26 through /inputs/49",
+    "selected_responsibility_reading": "/inputs/15, lines 1–58 only",
+    "selected_measure_reading": "/inputs/17 through /inputs/21 with selectors stated in reading-scope.md",
+    "neighbor_byte_reader": "edb8cca217b424e02b647f79716cbddfaba9e7fc at the exact /inputs/22 and /inputs/23 paths; verified equal to those catalog byte identities"
+  },
+  "candidate_recipe": {
+    "base_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "paths": [
+      "translation/en/units/SU-001468.json",
+      "translation/en/units/SU-001469.json",
+      "translation/en/units/SU-001470.json",
+      "translation/en/units/SU-001471.json",
+      "translation/en/units/SU-001472.json",
+      "translation/en/units/SU-001473.json",
+      "translation/en/units/SU-001474.json",
+      "translation/en/units/SU-001475.json"
+    ],
+    "changes_original": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/changes.json#/changes",
+    "reader": "For each named change assert path, JSON pointer, target_segment_id, source_paragraph_ids, exact before, and source_binding critical_sha256/source_line/patch_ids, then replace only that en scalar in memory.",
+    "candidate_digest_catalog": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/input-locks.json#/reconstruction/candidate_locks",
+    "canonicalization": "Entire reconstructed per-unit JSON object, UTF-8, ensure_ascii=false, sort_keys=true, separators comma and colon without whitespace, no final newline. Python json.dumps(..., ensure_ascii=False, sort_keys=True, separators=(\",\", \":\")).encode(\"utf-8\"). This is a content identity, not a claim about future formal file formatting.",
+    "all_8_candidate_content_identities_recomputed_equal": true,
+    "candidate_mirror_written": false,
+    "changed_paths_exactly_13_declared_en_scalars": true,
+    "source_record_and_title_catalog": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/input-locks.json#/coverage",
+    "all_8_unit_record_digests_recomputed_equal": true,
+    "all_488_source_critical_paragraph_hashes_verified": true,
+    "source_target_order_and_ids_verified": true,
+    "preserved_title_unit_note_catalog": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/input-locks.json#/preserved_title_and_unit_notes",
+    "all_8_title_and_unit_note_string_hashes_recomputed_equal": true
+  },
+  "complete_joint_carriers": [
+    {
+      "target_segment_id": "SU-001469-T0056",
+      "original": "data/editorial/m5/local-20261031/v10-1468-1475/local-issues/producer/1469-urgency-P.json",
+      "selector": "/carrier",
+      "exact_en_note_and_source_binding_equal": true
+    },
+    {
+      "target_segment_id": "SU-001470-T0015",
+      "original": "data/editorial/m5/local-20261031/v10-1468-1475/local-issues/producer/1470-two-surfaces-P.json",
+      "selector": "/carriers/0",
+      "exact_en_note_and_source_binding_equal": true
+    },
+    {
+      "target_segment_id": "SU-001470-T0046",
+      "original": "data/editorial/m5/local-20261031/v10-1468-1475/local-issues/producer/1470-spiritual-qi-P2.json",
+      "selector": "/carrier",
+      "exact_en_note_and_source_binding_equal": true
+    },
+    {
+      "target_segment_id": "SU-001473-T0005",
+      "original": "data/editorial/m5/local-20261031/v10-1468-1475/local-issues/producer/1473-thunder-immortal-P2.json",
+      "selector": "/carrier",
+      "exact_en_note_and_source_binding_equal": true
+    },
+    {
+      "target_segment_id": "SU-001473-T0047",
+      "original": "data/editorial/m5/local-20261031/v10-1468-1475/local-issues/producer/1473-two-surfaces-P.json",
+      "selector": "/carriers/1",
+      "exact_en_note_and_source_binding_equal": true
+    },
+    {
+      "target_segment_id": "SU-001474-T0058",
+      "original": "data/editorial/m5/local-20261031/v10-1468-1475/local-issues/producer/1474-crater-P.json",
+      "selector": "/carrier",
+      "exact_en_note_and_source_binding_equal": true
+    },
+    {
+      "target_segment_id": "SU-001475-T0039",
+      "original": "data/editorial/m5/local-20261031/v10-1468-1475/local-issues/producer/1475-right-hand-P.json",
+      "selector": "/carrier",
+      "exact_en_note_and_source_binding_equal": true
+    }
+  ],
+  "local_rework_bindings": [
+    {
+      "path": "translation/en/units/SU-001468.json",
+      "target_segment_id": "SU-001468-T0051",
+      "json_pointer": "/segments/50/en",
+      "source_paragraph_ids": [
+        "SU-001468-P0051"
+      ],
+      "source_line": 90325,
+      "zh_critical_sha256": "F15BACA5FE6EAD91BEC1D97885C96D2069D91DEA55451605C594D357D3BF991E",
+      "patch_ids": [],
+      "reviewed_en_utf8_sha256": "1BAA8EB60F50E51B14ADB4CE692FEC03CBA18387F9B9656EC091587D364AC30D",
+      "disposition": "local rework required; no replacement text produced by C"
+    },
+    {
+      "path": "translation/en/units/SU-001473.json",
+      "target_segment_id": "SU-001473-T0024",
+      "json_pointer": "/segments/23/en",
+      "source_paragraph_ids": [
+        "SU-001473-P0024"
+      ],
+      "source_line": 90615,
+      "zh_critical_sha256": "23185B681C9C86BB5DC4107AB4FEE63EEA75E8BB5F02D75514C1B116EE0C00B5",
+      "patch_ids": [],
+      "reviewed_en_utf8_sha256": "623F3B5F4DBABE385B85B2047009EA75BB7CEEC2E39658BEB41DC1D21189D48A",
+      "disposition": "local rework required; no replacement text produced by C"
+    },
+    {
+      "path": "translation/en/units/SU-001473.json",
+      "target_segment_id": "SU-001473-T0053",
+      "json_pointer": "/segments/52/en",
+      "source_paragraph_ids": [
+        "SU-001473-P0053"
+      ],
+      "source_line": 90644,
+      "zh_critical_sha256": "659741B0C08B085565217026300DC90F05708538F2FF0BAC6683D6738E651521",
+      "patch_ids": [],
+      "reviewed_en_utf8_sha256": "09C372F4B0282A36BEBBF49D4A868FFCA747FB8962B266293FCF467385AF8F4F",
+      "disposition": "local rework required; no replacement text produced by C"
+    }
+  ],
+  "reading_result": {
+    "bilingual_complete": 488,
+    "separate_continuous_english_complete": 488,
+    "independent_change_dispositions": 13,
+    "supported_changed_en": 13,
+    "supported_unchanged_en": 472,
+    "rework_unchanged_en": 3,
+    "neighbor_reading_is_acceptance": false
+  },
+  "limits": [
+    "Only selected domain originals and explicit same-path Git bytes consumed. No full-chain copy or chapter mirror.",
+    "No missing old 1473P24 k3 per-use row read or permission claimed. Shared rules are not an adjudication of that specific occurrence.",
+    "Inherited authors and valid adjudications retain their identities and conditions; C neither produces installation-ready after text nor adjudicates.",
+    "No stage freeze, all-library QA, source rebuild, formal write, receipt or Git mutation. Byte checks are scoped and do not grant literary acceptance."
+  ],
+  "inherited_m5_accepted_revision": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+  "source_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0"
+}

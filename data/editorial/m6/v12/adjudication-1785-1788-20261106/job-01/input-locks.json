@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "work_package": "TR-V12",
+  "role": "adjudicator",
+  "adjudicator_task_id": "01a1aefe-6cf7-7a12-a1af-6952413b09db",
+  "producer_task_id": "01a1aeda-b345-7b23-91cc-34b417e38d73",
+  "counter_reviewer_task_id": "01a1aeea-de13-7c83-8f0b-b5b6ab66b3eb",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v12/adjudication-1785-1788-20261106/job-01/stdout.jsonl",
+    "event": {"type": "thread.started", "thread_id": "01a1aefe-6cf7-7a12-a1af-6952413b09db"},
+    "scope": "First host thread.started only; mutable log is not frozen as a whole. P and C first events independently checked. No owner or environment identity used."
+  },
+  "authority": {
+    "construction_main_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "accepted_M5_revision": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+    "dispatch": "User's exact SU1785-1788 final-A assignment and current status excerpt; no full entry read.",
+    "write_scope": "data/editorial/m6/v12/adjudication-1785-1788-20261106/job-01/",
+    "limits": "This delegated A makes the final literary decision within assigned scope. Main alone combines, installs, allocates IDs and receipts, and commits. No M7, remote action, efficiency research, helpers or automation."
+  },
+  "locked_role_manifests": [
+    {
+      "path": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/output-locks.json",
+      "bytes": 6397,
+      "sha256": "4AC185C952DF5D58CFDA52A09601A61D08FD4485D16A91B1BB58CC0F2663C15B",
+      "reader": "Read full manifest and all three exact originals in /outputs: producer-reading.md, changes.json, input-locks.json. Independently verify each listed bytes/SHA. All four fully read."
+    },
+    {
+      "path": "data/editorial/m6/v12/counter-1785-1788-20261106/job-01/output-locks.json",
+      "bytes": 4336,
+      "sha256": "E53CDEDCFC297CE0259C4953AA4788B9A943386BFCFB458D05CB568B3F0BC314",
+      "reader": "Read full manifest and all three exact originals in /outputs: counter-review.md, reading-scope.md, input-locks.json. Independently verify each listed bytes/SHA. All four fully read."
+    }
+  ],
+  "producer_changes": {
+    "path": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/changes.json",
+    "bytes": 5626,
+    "sha256": "6D4C5637D9B227715A6AF5819DF0C712E0D176B6EA9196A9577503BF871AD6B8",
+    "pointer": "/changes",
+    "read_scope": "Full object and every before/after/reason; four changes only."
+  },
+  "selected_original_identity_table": {
+    "path": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/input-locks.json",
+    "bytes": 22064,
+    "sha256": "08909909DD6E3F23C50525BBA3520F878A2EF3CB4A3D83D6356E5898129CC2A1",
+    "pointer": "/files",
+    "entries_checked": 49,
+    "reader": "Resolve the 49 exact entries by zero-based index. For entries with git_revision, read that exact Git blob; otherwise read the named domain file. Independently compare bytes and SHA-256. Literary scopes are explicitly stated in this A's reading-scope.md and correspond to the selection reference below; do not recursively expand embedded historical addresses."
+  },
+  "read_selection_reference": {
+    "path": "data/editorial/m6/v12/counter-1785-1788-20261106/job-01/input-locks.json",
+    "bytes": 10834,
+    "sha256": "30995D8046917F1C7E6CF060667C5AC107C4652CEAFD4DD390EAE9C560FC68AB",
+    "pointer": "/actual_read_groups",
+    "reader": "Reuse the exact index and line/pointer selection table, not C's claim of reading. A independently read the same specified necessary domain scopes; A's own account and display limits are in reading-scope.md. For /files/8, A only reads SU1784 P59-P62 and note absence, not the neighbor's unit-notes target.",
+    "selected_git_original": {
+      "pointer": "/selected_git_originals/0",
+      "reader": "Use this entry's exact path, revision, bytes/SHA and all four read_pointers. Read-only git show; actual content independently read and identity checked."
+    }
+  },
+  "candidate": {
+    "baseline_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "paths": ["translation/en/units/SU-001785.json", "translation/en/units/SU-001786.json", "translation/en/units/SU-001787.json", "translation/en/units/SU-001788.json"],
+    "identity_reference": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/output-locks.json#/candidate_reconstruction",
+    "field_identity_reference": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/output-locks.json#/changed_field_identities",
+    "recipe": "In memory, assert each changes pointer, field=en, exact before, target against target_segment_id and sourceIDs against source_paragraph_ids. Replace each exactly-once UTF-8 JSON string token with exact after; preserve every other byte. Never serialize the entire file.",
+    "four_candidate_whole_identities_match": true,
+    "changed_en_fields": 4,
+    "unchanged_en_fields": 213,
+    "all_non_en_fields_and_note_absence_states_preserved": true,
+    "effective_local_carriers_and_three_naming_successor_fields_match": true,
+    "installed": false
+  },
+  "source_and_read_scope": {
+    "whole_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "binding_limit": "Inherited whole-critical identity; exact history files and selected paragraph/unit bindings verified, no corpus regeneration.",
+    "paragraph_file": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+    "unit_file": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+    "unit_identity_reference": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/input-locks.json#/units",
+    "paragraph_ranges": ["SU-001785-P0001..P0051", "SU-001786-P0001..P0058", "SU-001787-P0001..P0053", "SU-001788-P0001..P0055"],
+    "counts": [51, 58, 53, 55],
+    "total_bilingual": 217,
+    "separate_complete_English_read": 217,
+    "titles": 4,
+    "unit_notes_targets_read_in_full": 4,
+    "segment_notes_read_in_full": 9,
+    "segment_note_identity_reference": "data/editorial/m6/v12/read-1785-1788-20261106/job-01/input-locks.json#/existing_segment_notes",
+    "all_217_critical_hashes_and_empty_patch_ids_checked": true,
+    "neighbor": "SU-001784-P0059..P0062 bilingual and note absence only; four separately counted paragraphs, no neighboring approval",
+    "SU1789_read": false
+  },
+  "limits": "References reuse accurate retained originals and identity tables, not another whole-chain copy. Literary reasoning, explicit P/C dispositions, current-use conditions and unresolved losses are in adjudication.md. No formal prose/source/table/receipt/Git mutation, full-repository QA or stage acceptance."
+}

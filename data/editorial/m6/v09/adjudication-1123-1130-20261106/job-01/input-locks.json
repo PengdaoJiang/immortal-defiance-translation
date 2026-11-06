@@ -1,0 +1,122 @@
+{
+  "adjudicator_task_id": "01a1aefc-e149-7832-80ca-5ee7b7a852ab",
+  "producer_task_id": "01a1aed5-8f80-7171-bb29-9e91ea17e997",
+  "counter_reviewer_task_id": "01a1aee6-fc15-7b40-98cd-8458fcac3dae",
+  "role": "independent-final-adjudicator",
+  "scope_id": "TR-V09",
+  "domain_directory": "data/editorial/m6/v09/adjudication-1123-1130-20261106/job-01",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v09/adjudication-1123-1130-20261106/job-01/stdout.jsonl",
+    "selector": "first thread.started record",
+    "thread_id": "01a1aefc-e149-7832-80ca-5ee7b7a852ab",
+    "host_owned_stream_not_frozen": true,
+    "P_and_C_first_thread_started_records_also_read_and_distinct": true
+  },
+  "m5_accepted_baseline": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+  "base_git_commit": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+  "scope": {
+    "first_unit": "SU-001123",
+    "last_unit": "SU-001130",
+    "paragraph_counts": [53, 49, 44, 56, 59, 51, 58, 54],
+    "assigned_paragraphs": 424,
+    "titles": 8,
+    "complete_nonempty_segment_notes": 3,
+    "adjacent_reading_only": ["SU-001122-P0064..P0068", "SU-001131-P0001..P0003"]
+  },
+  "locked_counter_chain": [
+    {
+      "path": "data/editorial/m6/v09/counter-1123-1130-20261106/job-01/counter-review.md",
+      "bytes": 17633,
+      "sha256": "ED85BDEF932A2FEFCB339950D38DD988C24BB1F8E7E438F3ED8C77003150B2F6",
+      "read_scope": "complete, with all conclusions explicitly disposed by this A"
+    },
+    {
+      "path": "data/editorial/m6/v09/counter-1123-1130-20261106/job-01/reading-scope.md",
+      "bytes": 7726,
+      "sha256": "19270D3241D446DF69B12C093BF20ABD9484EFE776DDA6EA991398CD62A1ACA7",
+      "read_scope": "complete"
+    },
+    {
+      "path": "data/editorial/m6/v09/counter-1123-1130-20261106/job-01/input-locks.json",
+      "bytes": 20101,
+      "sha256": "B80E07C178BE5BFC8AD7459120D977BF6F86EC9624DDBCD595B7CAFCE7C59071",
+      "read_scope": "complete; exact identity tables referenced below, not copied"
+    },
+    {
+      "path": "data/editorial/m6/v09/counter-1123-1130-20261106/job-01/output-locks.json",
+      "bytes": 3680,
+      "sha256": "50155B8349F7C90389415B1B0D4F3E65320A9077A50E71F709D41C846F086A88",
+      "read_scope": "complete"
+    }
+  ],
+  "exact_input_table_reference": {
+    "path": "data/editorial/m6/v09/counter-1123-1130-20261106/job-01/input-locks.json",
+    "bytes": 20101,
+    "sha256": "B80E07C178BE5BFC8AD7459120D977BF6F86EC9624DDBCD595B7CAFCE7C59071",
+    "selected_identity_tables": [
+      {"pointer": "/producer_outputs", "selection": "all four exact domain originals, completely read by A"},
+      {"pointer": "/inputs", "selection": "all listed direct files; actual literary/technical scopes in A reading-scope.md"},
+      {"pointer": "/explicit_judgment_readers", "selection": "all four; original bytes and source_git_commit as explicitly bound in each row"},
+      {"pointer": "/english_bases", "selection": "all eight, read as explicit edb8cca217b424e02b647f79716cbddfaba9e7fc Git bytes"},
+      {"pointer": "/adjacent_inputs", "selection": "both exact domain files, only eight assigned interface paragraphs"}
+    ],
+    "reference_semantics": "These exact existing tables supply path/bytes/SHA identities without another full-chain mirror. A independently opened the selected domain originals or explicit Git bytes, read the scopes stated in A reading-scope.md, and verified their locks. This reference neither transfers C authorship/reading to A nor recursively promotes every historical path inside a locked artifact into a live dependency.",
+    "direct_disk_records_verified": 35,
+    "explicit_git_english_bases_verified": 8
+  },
+  "source_reading": {
+    "paragraph_path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+    "paragraph_file_sha256": "BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD",
+    "paragraph_selector": "all 424 assigned IDs and only the eight adjacent IDs; consume zh_critical by paragraph_id",
+    "unit_path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+    "unit_file_sha256": "8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141",
+    "unit_selector": "complete eight source_unit_id records SU-001123 through SU-001130",
+    "critical_text_identity_only": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "whole_file_identity_is_not_whole_book_reading": true
+  },
+  "candidate": {
+    "base_git_commit": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "changes_path": "data/editorial/m6/v09/read-1123-1130-20261106/job-01/changes.json",
+    "changes_bytes": 3744,
+    "changes_sha256": "230EC1C6B45D5C6BDCA2B57C03BE442D496583284EED9E9DC387A4CA15810D48",
+    "changes_pointer": "/changes",
+    "definition": "Eight exact Git base unit objects plus only the four full en after fields in the original P changes array; every unlisted field, title and note stays exact base.",
+    "producer_manifest_path": "data/editorial/m6/v09/read-1123-1130-20261106/job-01/output-locks.json",
+    "producer_manifest_bytes": 5690,
+    "producer_manifest_sha256": "4898F4F2FB14EFE99EEA1BFB3AE63D65C25325105A7602AF9BAB15F400417E1C",
+    "logical_identity_pointer": "/candidate_units",
+    "logical_serialization_pointer": "/candidate_digest_serialization",
+    "eight_candidate_digests_independently_recomputed": true,
+    "changed_target_segments": ["SU-001124-T0012", "SU-001125-T0009", "SU-001126-T0022", "SU-001128-T0001"],
+    "no_whole_unit_candidate_files_written": true
+  },
+  "actual_reading": {
+    "bilingual_pairs": 424,
+    "separate_continuous_english_groups": [102, 100, 110, 112],
+    "separate_continuous_english_total": 424,
+    "all_titles_unit_notes_segment_notes": true,
+    "local_four_realms_complete_P_C_A_and_pair": true,
+    "M5_production_notes_complete_with_effective_r2_and_final_closure": true,
+    "explicit_readers_original_equivalence_verified": 4,
+    "reading_scope_path": "data/editorial/m6/v09/adjudication-1123-1130-20261106/job-01/reading-scope.md",
+    "judgment_path": "data/editorial/m6/v09/adjudication-1123-1130-20261106/job-01/adjudication.md"
+  },
+  "bounded_verification": {
+    "source_unit_bindings": 8,
+    "per_paragraph_critical_hashes": 424,
+    "ordered_unique_source_ids": 424,
+    "exact_change_preconditions_pointers_and_ids": 4,
+    "changed_en_fields": 4,
+    "unchanged_en_fields": 420,
+    "all_unlisted_fields_titles_notes_unchanged": true,
+    "four_realms_carrier_note_source_equal_proposal": true,
+    "formal_pipeline_QA": false,
+    "source_rebuild": false,
+    "installation_stage_freeze_git_write": false
+  },
+  "disposition": "accept-exact-candidate-with-inherited-conditions",
+  "new_dependent_holds": [],
+  "required_new_producer_revisions": [],
+  "preserved_limits": "Four-realms complete carrier/note and three limits; Xu/Sun and Lu Hai/Lu Di source surfaces with complete notes; perception/disclosure, r2 art roots, realm/object-grade and true-false/attributed-use conditions. Existing global source uncertainties and mandatory notes retain their accepted limits. Acceptance is scoped literary A judgment, not installation, whole-volume completion or M6 PROJECT acceptance.",
+  "handoff": "Main task 01a0b8cd-4168-7bb2-a7fd-afa33b150d85 alone performs formal reception/combination/IDs/QA/installation/receipts/Git. This helper stops after this one handoff."
+}
