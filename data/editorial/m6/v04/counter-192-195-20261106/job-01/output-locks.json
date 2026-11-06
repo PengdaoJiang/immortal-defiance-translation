@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "role": "counter-reviewer",
+  "task_id": "01a1ae91-4f71-7391-bd8c-60ef4a71059b",
+  "producer_task_id": "01a1ae78-ac5f-74d0-a24e-53da4ffd5067",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v04/counter-192-195-20261106/job-01/stdout.jsonl",
+    "record": "first thread.started",
+    "field": "thread_id",
+    "record_bytes": 77,
+    "record_sha256": "737B7418E4B57090A3EC270D08BA0101019B488DE9F52FC5A25C36B0290C12CA",
+    "limit": "Only the first event bytes identify this task. The host-maintained complete log is mutable and is not frozen here."
+  },
+  "status": "locked-C-local-rework-required",
+  "locked": true,
+  "confirmation_path": "data/editorial/m6/v04/counter-192-195-20261106/job-01/counter-review.md",
+  "confirmation": "I confirm the exact three stored artifacts as my independent C output after complete bilingual reading, complete candidate English reading and verifying the stored text against my authored documents. This locks C evidence only and performs no stage freeze.",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v04/counter-192-195-20261106/job-01/counter-review.md",
+      "bytes": 16455,
+      "sha256": "44BC74F2FA74E2C3D0FA7D0D8A337DA96B944F9DC558F7B010B9A37CE24CE80B"
+    },
+    {
+      "path": "data/editorial/m6/v04/counter-192-195-20261106/job-01/reading-scope.md",
+      "bytes": 5066,
+      "sha256": "45E621A3C5EE1AC96416BDDAC3090C5004600AF1D1E01BB3176DC3346704A308"
+    },
+    {
+      "path": "data/editorial/m6/v04/counter-192-195-20261106/job-01/input-locks.json",
+      "bytes": 17702,
+      "sha256": "BEAF7BC0155C040B94C9E5B62AFE56D6AA7528E84BEAD93747C28C810F97A8E9"
+    }
+  ],
+  "input_manifest": "data/editorial/m6/v04/counter-192-195-20261106/job-01/input-locks.json",
+  "direct_input_policy": "The locked input manifest contains bytes/SHA256 and consumed scope for all 36 direct domain originals plus one explicitly pinned Git blob. All 36 direct current files were rechecked unchanged before this lock. The selected pinned blob was read and hash-verified through its exact reader/revision; old embedded paths do not become recursive runtime dependencies.",
+  "producer_output_lock_sha256": "0003EE88F84F0BCB781CDDC00049B011E8841CE6A064ECFF26162181EBB95776",
+  "scope": {
+    "package": "TR-V04",
+    "source_unit_ids": [
+      "SU-000192",
+      "SU-000193",
+      "SU-000194",
+      "SU-000195"
+    ],
+    "paragraph_counts": [
+      211,
+      167,
+      55,
+      96
+    ],
+    "total_source_paragraphs": 529,
+    "titles": 4,
+    "notes": "complete assigned sections of the unit-referenced M5 production-notes; no segment notes",
+    "boundary_paragraphs": 11
+  },
+  "reading_confirmation": {
+    "complete_bilingual_source_paragraphs": 529,
+    "complete_candidate_english_paragraphs": 529,
+    "complete_titles": 4,
+    "complete_assigned_notes": true,
+    "boundary_source_paragraphs": 11,
+    "boundary_not_counted_in_529": true,
+    "seven_changes_read_in_complete_scenes": true
+  },
+  "candidate_canonical_json_sha256": [
+    {
+      "path": "translation/en/units/SU-000192.json",
+      "sha256": "9015201E5A9AE2CBC32EE9F0A30BBD955C282EAF1DD0F31553AFB14CFF408736"
+    },
+    {
+      "path": "translation/en/units/SU-000193.json",
+      "sha256": "C017E5097DFD6D9B82FE13D572B7ABC7AD3B975EB0BD90174FD20636F4F11B6E"
+    },
+    {
+      "path": "translation/en/units/SU-000194.json",
+      "sha256": "1F8980067833816E3F6407FCF6F0806831D6D85D5533CB3451F433D23BB62E19"
+    },
+    {
+      "path": "translation/en/units/SU-000195.json",
+      "sha256": "22F95F81946EC7467AF9A18930077F8A9F01539A6E6CC9710096FED92F3D647C"
+    }
+  ],
+  "verification": {
+    "paragraphs": 529,
+    "unique_segments": 529,
+    "exact_changes": 7,
+    "unchanged_segments": 522,
+    "xu_liguo_replacement_tokens": 4,
+    "accepted_complete_carriers_unchanged": [
+      "SU-000192-P0182",
+      "SU-000194-P0004",
+      "SU-000195-P0052",
+      "SU-000193-P0028",
+      "SU-000192-P0092",
+      "SU-000192-P0094",
+      "SU-000192-P0095",
+      "SU-000192-P0098",
+      "SU-000192-P0099",
+      "SU-000192-P0100",
+      "SU-000193-P0089",
+      "SU-000193-P0102",
+      "SU-000192-P0202"
+    ],
+    "source_hashes_match": true,
+    "all_input_locks_match": true,
+    "all_candidate_digests_match": true,
+    "notes_titles_non_en_fields_unchanged": true
+  },
+  "disposition": {
+    "supports_all_seven_producer_changes": true,
+    "other_supported_paragraphs_including_changes": 528,
+    "required_local_revisions": [
+      {
+        "source_paragraph_id": "SU-000195-P0033",
+        "target_segment_id": "SU-000195-T0033",
+        "field": "en",
+        "part": "first sentence",
+        "reason": "Restore the source-qualified recollection expressed by 似乎 before the subsequent map confirmation.",
+        "severity": "medium",
+        "formal_issue_id": null
+      }
+    ],
+    "titles_and_assigned_notes": "retain with inherited limits and the explicit historical-summary qualifications in counter-review.md"
+  },
+  "holds": [
+    {
+      "source_paragraph_id": "SU-000195-P0033",
+      "target_segment_id": "SU-000195-T0033",
+      "field": "en",
+      "scope": "first sentence: uncertainty in recollection",
+      "rationale": "The source 似乎 qualifies the earlier memory. recalled seeing asserts it; somewhere preserves only indeterminate location. Restore the qualified memory without changing later map confirmation.",
+      "severity": "medium",
+      "required": true,
+      "limits": "C recommendation only; hold this wording and acceptance of a combination containing the unresolved wording, not independent seven changes or upstream naming/source work. No formal issue ID allocated."
+    }
+  ],
+  "acceptance_limit": "Independent C only; no accepted whole slice/volume or new name approval. Only unresolved T0033 wording and acceptance of a combination containing it remain held. Main task dispatches any exact P successor and distinct A, allocates formal IDs and installs. This C does not rewrite P, preapprove future bytes, register receipts, perform Git writes, publish, upload, spawn helpers or enter M7.",
+  "manifest_integrity": "Locks the three actual output artifacts by bytes/SHA256, including the direct input manifest. No recursive self-hash; manifest hash is reported separately after creation."
+}

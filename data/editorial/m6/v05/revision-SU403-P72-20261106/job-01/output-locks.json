@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "role": "producer",
+  "producer_task_id": "01a1aea2-b676-7e62-b16e-5079229585aa",
+  "scope": "TR-V05/SU-000403-P0072 bounded successor only",
+  "status": "confirmed-P-locked-for-independent-C-A",
+  "literary_acceptance": false,
+  "files": [
+    {
+      "path": "data/editorial/m6/v05/revision-SU403-P72-20261106/job-01/producer-reading.md",
+      "bytes": 7288,
+      "sha256": "43283BEB4323246709A0DC785349FF93E9838A1A999A7C00EF71D89DBCAE0FD3"
+    },
+    {
+      "path": "data/editorial/m6/v05/revision-SU403-P72-20261106/job-01/changes.json",
+      "bytes": 1172,
+      "sha256": "B0B485C35DC950C994B89777B0D4786E8483560EB91055705086FDDAD6096AEC"
+    },
+    {
+      "path": "data/editorial/m6/v05/revision-SU403-P72-20261106/job-01/input-locks.json",
+      "bytes": 8565,
+      "sha256": "80BE486CD794E83A32F3AC00F9A0938E6512C72B5786642792BC037F2E2DE8A1"
+    }
+  ],
+  "direct_input_manifest": {
+    "path": "data/editorial/m6/v05/revision-SU403-P72-20261106/job-01/input-locks.json",
+    "bytes": 8565,
+    "sha256": "80BE486CD794E83A32F3AC00F9A0938E6512C72B5786642792BC037F2E2DE8A1",
+    "pointer": "/files",
+    "file_count": 17,
+    "rechecked_before_lock": true,
+    "identity_event_separately_rechecked": true
+  },
+  "candidate_definition": {
+    "base_path": "translation/en/units/SU-000403.json",
+    "base_bytes": 21714,
+    "base_sha256": "6B8BEF9CA710DA3CBE75F4DA8E56689AB2F379BED7922EBEE9576DCDACCE9920",
+    "target_baseline_commit": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "operation": "data/editorial/m6/v05/revision-SU403-P72-20261106/job-01/changes.json#/changes/0",
+    "target_segment_id": "SU-000403-T0072",
+    "source_paragraph_ids": [
+      "SU-000403-P0072"
+    ],
+    "json_pointer": "/segments/71/en",
+    "after_utf8_bytes": 186,
+    "after_utf8_sha256": "9A036EA2BA40E000ABF38E3097553010E37068F9DE3A91E6E1735DCA4AA23581",
+    "after_hash_method": "SHA256 of the decoded complete after string encoded as UTF-8, no trailing newline; not a formal unit-file hash",
+    "changed_sentences": "second sentence only; first and last sentences identical to exact before",
+    "inherited_five_operations": "data/editorial/m6/v05/read-397-403-20261106/job-01/changes.json#/changes",
+    "original_P_output_manifest": "data/editorial/m6/v05/read-397-403-20261106/job-01/output-locks.json",
+    "original_P_output_sha256": "81338D19F5D673C979E381681B676C40CC89D5DC4DA405D30603315157177C1D",
+    "original_C_output_manifest": "data/editorial/m6/v05/counter-397-403-20261106/job-01/output-locks.json",
+    "original_C_output_sha256": "E176B8567B906724F128DA3AE9D7824DCAB3C0865331BF43C35DDB87BC4F71DF",
+    "eventual_combined_changed_paragraphs": 6,
+    "new_changed_paragraphs": 1,
+    "combination_authority": "Main task only; no assembled whole-package mirror or formal text written by this P"
+  },
+  "actual_reading": {
+    "complete_direct_P_C_artifacts": 8,
+    "bilingual_context_paragraphs": 7,
+    "source_ranges": [
+      "SU-000403-P0069--P0072",
+      "SU-000404-P0001--P0003"
+    ],
+    "continuous_successor_English": "The same seven paragraphs with only the new P72 after substituted, plus the two titles",
+    "complete_title_and_unit_metadata_records": [
+      "SU-000403",
+      "SU-000404"
+    ],
+    "complete_notes": "data/editorial/m5/local-20261028/v05-399-406/production-notes.md",
+    "other450_paragraphs": "Inherited original responsibility and C dispositions; not newly read in full by this successor P"
+  },
+  "response_to_C": {
+    "finding": "Dangling Having witnessed all this attached to Wang Lin's eyes",
+    "disposition": "Adopt repair requirement; new actual P independently selects a finite Wang Lin had witnessed clause and a glimmer of fervor in his eyes",
+    "limits": "Prior observation, slight visible fervor, unchanged banner-name self-address, and the unchanged final character-viewpoint question retained; no omnipotence guarantee",
+    "author_confirmation": "I confirm the exact complete after in changes.json and these three locked outputs after actual source/context reading; no self-counter-review or self-adjudication"
+  },
+  "verification": {
+    "original_P_C_lock_identities": true,
+    "seventeen_direct_file_identities": true,
+    "first_thread_started_identity": true,
+    "exact_before_target_source_mapping": true,
+    "first_and_last_sentences_unchanged": true,
+    "local_only": true,
+    "whole_repository_QA": false,
+    "stage_freeze": false,
+    "formal_installation": false
+  },
+  "local_holds": [
+    {
+      "source_paragraph_id": "SU-000403-P0072",
+      "scope": "Only this successor paragraph and the unresolved independent disposition",
+      "status": "Pending distinct real C and A; not released by P completion; no hold added to other450 paragraphs"
+    }
+  ],
+  "retained_limits": "Original P five changes and C support, seven titles/all notes, M5/earlier P-C-A responsibility, naming/voice/cultural limits, preserved source uncertainties and mandatory notes remain with their exact domain originals.",
+  "handoff": "Main 01a0b8cd-4168-7bb2-a7fd-afa33b150d85 alone dispatches the next independent roles, combines, assigns formal IDs, installs, records and commits. This P stops on delivery.",
+  "self_hash_policy": "No self-hash field. The final delivery reports the exact SHA256 of this manifest's finished bytes."
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "role": "counter-reviewer",
+  "task_id": "01a1ae91-4f65-7c23-817a-9c6335a0b4c0",
+  "producer_task_id": "01a1ae78-ac5f-7b52-859c-db6242e115e3",
+  "scope": "TR-V05/SU-000397--SU-000403",
+  "status": "frozen-C-complete-local-revision-required",
+  "literary_acceptance": false,
+  "files": [
+    {
+      "path": "data/editorial/m6/v05/counter-397-403-20261106/job-01/counter-review.md",
+      "bytes": 16029,
+      "sha256": "2869EAC7DC0EF3C419670EB3FB29AC3B59163F9F0CA8DFF34B952B8163B477AD"
+    },
+    {
+      "path": "data/editorial/m6/v05/counter-397-403-20261106/job-01/reading-scope.md",
+      "bytes": 6827,
+      "sha256": "2EBA02B1D0209FE6CB6EDCA138BE35E20D273937B1CB8D5D2D24B50C2719170E"
+    },
+    {
+      "path": "data/editorial/m6/v05/counter-397-403-20261106/job-01/input-locks.json",
+      "bytes": 17387,
+      "sha256": "878E2BE9F7A906968805FACFF0BFC129BD5F9DD596BD1D2EF4690CD9BFA29721"
+    }
+  ],
+  "reviewed_candidate": {
+    "path": "data/editorial/m6/v05/read-397-403-20261106/job-01/output-locks.json",
+    "bytes": 4403,
+    "sha256": "81338D19F5D673C979E381681B676C40CC89D5DC4DA405D30603315157177C1D",
+    "pointer": "/candidate_definition",
+    "definition": "Seven exact locked target originals plus five exact en replacements; all other content inherited unchanged. No revised C candidate or full-text mirror."
+  },
+  "direct_input_manifest": {
+    "path": "data/editorial/m6/v05/counter-397-403-20261106/job-01/input-locks.json",
+    "bytes": 17387,
+    "sha256": "878E2BE9F7A906968805FACFF0BFC129BD5F9DD596BD1D2EF4690CD9BFA29721",
+    "pointer": "/files",
+    "file_count": 50,
+    "rechecked_before_lock": true
+  },
+  "coverage": {
+    "bilingual_paragraphs": 451,
+    "unit_paragraph_counts": [
+      67,
+      66,
+      68,
+      60,
+      56,
+      62,
+      72
+    ],
+    "titles": 7,
+    "notes": "complete two cumulative notes; all unit notes bindings unchanged; no segment notes",
+    "continuous_candidate_english": "all451 plus7 titles, in source order, separate from bilingual pass",
+    "outside_scope_neighbors": [
+      "SU-000396-P0069--P0076 (8)",
+      "SU-000404-P0001--P0003 (3)"
+    ]
+  },
+  "dispositions": {
+    "producer_changes_supported": 5,
+    "paragraphs_without_required_revision": 450,
+    "unchanged_paragraphs_without_required_revision": 445,
+    "titles": "retain all7",
+    "notes": "retain complete locked originals and all mandatory source limits",
+    "new_findings": [
+      {
+        "source_paragraph_id": "SU-000403-P0072",
+        "target_segment_id": "SU-000403-T0072",
+        "target_path": "translation/en/units/SU-000403.json",
+        "json_pointer": "/segments/71/en",
+        "disposition": "requires local producer revision or explicit independent adjudication of disagreement",
+        "severity": "localized English syntax; not high-severity plot/source/naming error",
+        "reason": "Having witnessed all this has Wang Lin as intended experiencer, but attaches grammatically to Wang Lin's eyes.",
+        "evidence": "counter-review.md: 新增局部返修",
+        "replacement_prose_produced_by_C": false
+      }
+    ]
+  },
+  "local_holds": [
+    {
+      "source_paragraph_id": "SU-000403-P0072",
+      "scope": "Only this unresolved syntax disposition and its eventual changed English; no hold on other450 paragraphs or five P deltas.",
+      "bounded_recheck_context": [
+        "SU-000403-P0069--P0072",
+        "SU-000404-P0001--P0003"
+      ],
+      "no_preapproval_of_future_after": true
+    }
+  ],
+  "retained_limits": "Original M5 authorship and unchanged prior judgments remain; notes and preserved source uncertainties are not closed here. See counter-review.md and reading-scope.md for the full substantive dispositions and actual reading limits.",
+  "author_confirmation": "I confirm the exact three outputs and direct-input identities in this manifest. This freezes this C delivery only, not formal translation, a stage, volume approval, or M6 acceptance.",
+  "handoff": "Main 01a0b8cd-4168-7bb2-a7fd-afa33b150d85 alone dispatches, assigns formal IDs, combines, installs, records or commits. No helper spawning, formal edits, external upload or M7.",
+  "self_hash_policy": "This manifest does not hash itself. The delivery message reports its final exact byte SHA256."
+}
