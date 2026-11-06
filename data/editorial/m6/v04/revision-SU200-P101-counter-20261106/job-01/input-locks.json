@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "package": "TR-V04",
+  "role": "counter-reviewer",
+  "counter_reviewer_task_id": "01a1af13-a92f-72e2-8c6e-c147f2556d11",
+  "producer_task_id": "01a1af02-0084-7182-b141-fdb9c41bc7c7",
+  "prior_producer_task_id": "01a1aece-5dde-7f92-bff2-add001077b7e",
+  "prior_counter_reviewer_task_id": "01a1aee6-fc00-7363-99f2-a0df572ade98",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v04/revision-SU200-P101-counter-20261106/job-01/stdout.jsonl",
+    "record": 1,
+    "event": "thread.started",
+    "thread_id": "01a1af13-a92f-72e2-8c6e-c147f2556d11",
+    "reader": "本job首事件实际读取；非owner或继承环境ID。宿主追加流不冻结、不改写。"
+  },
+  "accepted_m5_baseline": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+  "exact_target_base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+  "new_producer_outputs_read_in_full": [
+    {"path": "data/editorial/m6/v04/revision-SU200-P101-20261106/job-01/producer-reading.md", "bytes": 8537, "sha256": "E4372890D1467F5BD6C8ED8CD22979C92A8C06EEDB75537B46D2CE865BDCD8D9"},
+    {"path": "data/editorial/m6/v04/revision-SU200-P101-20261106/job-01/changes.json", "bytes": 2071, "sha256": "73348C93541BDF9755DF795880B9FB284B67B273C972595A5862B0BD4C9F2BB5"},
+    {"path": "data/editorial/m6/v04/revision-SU200-P101-20261106/job-01/input-locks.json", "bytes": 8146, "sha256": "7009BF18413614311A77867F7288D34B436E83F31806B6D4FA7EE4ED4EBB8ACA"},
+    {"path": "data/editorial/m6/v04/revision-SU200-P101-20261106/job-01/output-locks.json", "bytes": 3843, "sha256": "D120D0551FAAD2D71B1B8CC4FDD19B18D582AEC496284CB556C5159363775880"}
+  ],
+  "prior_chain_reader": {
+    "manifest": "data/editorial/m6/v04/revision-SU200-P101-20261106/job-01/input-locks.json",
+    "manifest_sha256": "7009BF18413614311A77867F7288D34B436E83F31806B6D4FA7EE4ED4EBB8ACA",
+    "identity_pointer": "/effective_chain_read_in_full",
+    "reader": "八条明确领域原件全部全文实读并核bytes/SHA，含原P四件与原C四件。读取files或locked_outputs的实际锁定列表，不改字段、不复制整表。其各自阅读声明不转署本C。"
+  },
+  "reused_input_identity_manifest": {
+    "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/input-locks.json",
+    "bytes": 28410,
+    "sha256": "ED29456FABB11962CBC49517A2E1832F1061E8BDD5DAE807281D0FD1A9D41337",
+    "reader": "下列pointer指此准确已读原件。沿path/bytes/sha256及明确Git读取；不全局寻hash、不恢复旧build，不将旧read_scope当本C阅读证明。"
+  },
+  "direct_input_selections": [
+    {"identity_pointer": "/authority_and_editorial_inputs/0", "read_scope": "AGENTS全文，核同版"},
+    {"identity_pointer": "/authority_and_editorial_inputs/1", "read_scope": "production全文"},
+    {"identity_pointer": "/authority_and_editorial_inputs/2", "read_scope": "style全文"},
+    {"identity_pointer": "/authority_and_editorial_inputs/3", "read_scope": "taste全文"},
+    {"identity_pointer": "/authority_and_editorial_inputs/6", "read_scope": "production-notes全文，包括321–323完整mandatory note及末尾有效后继"},
+    {"identity_pointer": "/authority_and_editorial_inputs/7", "read_scope": "voice-gaze第152–157行P82完整记录"},
+    {"identity_pointer": "/chinese_source_files/0", "read_scope": "按ID取200P79–101和201P1–6，完整zh_critical及patch_ids；29段"},
+    {"identity_pointer": "/chinese_source_files/1", "read_scope": "SU200/SU201两条完整记录"},
+    {"identity_pointer": "/target_units/4", "git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc", "read_scope": "题/notes/元数据、T79–101；P92原P after，P101新P after；其余原样"},
+    {"identity_pointer": "/seam_inputs/1", "read_scope": "18641B/8D94D321…准确领域原件的题/notes/元数据及T1–6；只作接口"},
+    {"identity_pointer": "/nomenclature_readers/2", "read_scope": "kind/original/source_git_commit"},
+    {"identity_pointer": "/nomenclature_readers/2/pinned_original", "git_revision": "340d9c4e502b9ae3a60f0f9593f50b4d82941674", "read_scope": "/item_records/267完整项"},
+    {"identity_pointer": "/nomenclature_current_adjudications/2", "read_scope": "/item_adjudications/267完整项"},
+    {"identity_pointer": "/nomenclature_necessary_originals/14", "read_scope": "第29、168完整行"},
+    {"identity_pointer": "/nomenclature_necessary_originals/15", "read_scope": "第21完整行，连同R2修正消费"},
+    {"identity_pointer": "/nomenclature_necessary_originals/16", "read_scope": "第26、44完整行"},
+    {"identity_pointer": "/nomenclature_necessary_originals/17", "read_scope": "第1–17行；采用R2，不重开其他问题"}
+  ],
+  "additional_direct_inputs": [
+    {"path": "data/editorial/m5/local-20261025/su200-202-draft/original-evidence/m3-final-four-repairs-c-20261018/production-notes-SU201.md", "bytes": 4421, "sha256": "A26DD07F371D4608239112093DF83F3431E755AD7FE06AD4DDA366D8B80E4D15", "read_scope": "全文；根派工明确定位的现领域原件，只消费SU201接口条件，不授邻章接受"},
+    {"path": "data/governance/schema.md", "bytes": 11503, "sha256": "A74DB9D32A986C969C61755EE8DCA4A578564ECF241E4F6FFFE6D93E36569CC4", "read_scope": "全文；不写收据"}
+  ],
+  "candidate": {
+    "base_identity_pointer": "/target_units",
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "inherited_delta": "data/editorial/m6/v04/read-196-200-20261106/job-01/changes.json",
+    "inherited_delta_sha256": "61A4108CFA1E1B2DF613EAB02D27C8EE86E27E3C29343485859CC225ABD28713",
+    "local_delta": "data/editorial/m6/v04/revision-SU200-P101-20261106/job-01/changes.json",
+    "local_delta_sha256": "73348C93541BDF9755DF795880B9FB284B67B273C972595A5862B0BD4C9F2BB5",
+    "new_target_segment_id": "SU-000200-T0101",
+    "target_path": "translation/en/units/SU-000200.json",
+    "json_pointer": "/segments/100/en",
+    "source_paragraph_ids": ["SU-000200-P0101"],
+    "source_critical_sha256": "83367B3CCADCBFA11C4E5C41185E4AE3DA399647E7003E209CF46BD87E3860B4",
+    "source_patch_ids": [],
+    "method": "准确五基底在内存先应用七旧en、再应用一新en；逐项唯一target、完整source数组和before严格断言，field=en；新项不重锚。正文与旧理由均留原件，不存全文镜像。"
+  },
+  "actual_reading": {
+    "bilingual_paragraphs": 29,
+    "continuous_candidate_english_reread_paragraphs": 29,
+    "ranges": ["SU200P0079–P0101", "SU201P0001–P0006"],
+    "titles": 2,
+    "new_en_review_count": 1,
+    "inherited_prior_review_paragraphs": 487,
+    "whole_488_new_read_claim": false,
+    "boundary_acceptance": false,
+    "reading_scope_artifact": "data/editorial/m6/v04/revision-SU200-P101-counter-20261106/job-01/reading-scope.md"
+  },
+  "narrow_verification": {
+    "effective_chain_files_verified": 12,
+    "direct_input_selections_verified": 17,
+    "explicit_git_base_units_verified": 5,
+    "original_seven_after_preserved": true,
+    "only_one_new_en_delta": true,
+    "exact_before_target_source_pointer_match": true,
+    "source_anchor_and_empty_patch_ids_match": true,
+    "context_source_target_links_verified": 29,
+    "combined_changed_paragraphs": 8,
+    "combined_unchanged_paragraphs": 480,
+    "all_non_en_fields_titles_notes_preserved": true,
+    "global_qa_run": false,
+    "source_rebuilt": false
+  },
+  "dispositions_and_limits": {
+    "local_candidate_supported": true,
+    "further_producer_repair_requested": false,
+    "final_independent_adjudication_required": true,
+    "final_acceptance": false,
+    "prior_487": "沿原P/C完整责任与处置继承，非本C全片新读；五旧链和十九声源后继不重开。",
+    "documentation_typos": "沿原C纠正大培元丹／荒兽，实际after正确，冻结原P不改写。",
+    "mandatory_note": "SU198P148完整注和he有方向的处置联合保留，源周林标签与连续对话冲突未决；三源疑及全部适用条件继续有效。",
+    "prior_notes_gap": "本C直接读根明确领域SU201 notes补足接口消费；新P旧build读取失败仍保留为历史，不重签、不复活旧址。",
+    "authority": "只交根01a0b8cd-4168-7bb2-a7fd-afa33b150d85；本job四件之外不写，C不正式组合/安装/分配ID/写收据/Git，不派生或互投。完成本份即停。"
+  }
+}

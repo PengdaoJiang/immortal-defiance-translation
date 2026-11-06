@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "role": "counter-reviewer",
+  "counter_reviewer_task_id": "01a1af16-3de4-7921-ab71-7182c7e2135a",
+  "producer_task_id": "01a1af04-da74-7be2-ab1b-c6d36d283861",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v07/counter-652-659-20261106/job-01/stdout.jsonl",
+    "record_type": "thread.started",
+    "record_position": "first nonempty record",
+    "field": "thread_id",
+    "host_maintained": true,
+    "whole_stream_not_frozen": true
+  },
+  "scope": {
+    "first_unit": "SU-000652",
+    "last_unit": "SU-000659",
+    "paragraph_counts": [64, 56, 47, 59, 63, 62, 60, 57],
+    "paragraph_count": 468,
+    "title_count": 8,
+    "notes": "All unit notes and all segment fields; complete common production notes and inseparable SU659P54 original note.",
+    "adjacent_reading": "Only current SU651 P51–55 and header; no SU660 prose."
+  },
+  "producer_artifacts": [
+    {
+      "path": "data/editorial/m6/v07/read-652-659-20261106/job-01/producer-reading.md",
+      "bytes": 15116,
+      "sha256": "71585BBFA5A966AFCF3DF1C66A839552CA7401AFB0688FD22B2ADC2ED890B692",
+      "read_scope": "complete"
+    },
+    {
+      "path": "data/editorial/m6/v07/read-652-659-20261106/job-01/changes.json",
+      "bytes": 8549,
+      "sha256": "C7DBB9A5F7075B0F410C35A1B58042A4B18B6AB32765CFDD7CAD24AC453B920F",
+      "read_scope": "complete object; /changes/0 through /changes/5, six full before/after values and all fields"
+    },
+    {
+      "path": "data/editorial/m6/v07/read-652-659-20261106/job-01/input-locks.json",
+      "bytes": 22552,
+      "sha256": "915B7F2E8982F60C69518660B537816231BC1C4BD56C9D13E9A8E7247D9111B6",
+      "read_scope": "complete manifest; original table reused by exact reference, not copied"
+    },
+    {
+      "path": "data/editorial/m6/v07/read-652-659-20261106/job-01/output-locks.json",
+      "bytes": 6443,
+      "sha256": "FD66AE04BCBE4B2255EC5232A402D93016EC9EAE1BECD08F72F724F472392073",
+      "read_scope": "complete; three output locks and all eight candidate byte identities verified"
+    }
+  ],
+  "shared_inputs_by_exact_reference": {
+    "manifest_path": "data/editorial/m6/v07/read-652-659-20261106/job-01/input-locks.json",
+    "manifest_sha256": "915B7F2E8982F60C69518660B537816231BC1C4BD56C9D13E9A8E7247D9111B6",
+    "selectors": ["/targets/0 through /targets/8", "/references/0 through /references/43"],
+    "artifact_count": 53,
+    "reader": "Use each selected record's exact path, bytes, sha256 and retrieval. For git retrieval use only its explicit git_revision and path. The manifest's read_scope and this C's reading-scope.md identify the actually read fields/lines. Whole-file hashing is not whole-file literary reading.",
+    "verification": "All 53 raw identities matched. Source whole-text identity only; paragraphs and source units selected by stable IDs. All assigned prose read, not only six changes.",
+    "scope_override": "Volume producer dossier was read in full as responsibility/conditions evidence, without following its other prose inputs. SU651 notes beyond the header reference were not read. All other source and nomenclature selections match the manifest's stated local selections."
+  },
+  "candidate": {
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "base_unit_locks": "data/editorial/m6/v07/read-652-659-20261106/job-01/input-locks.json#/targets/1 through /targets/8",
+    "changes": "data/editorial/m6/v07/read-652-659-20261106/job-01/changes.json#/changes",
+    "rule": "Read eight exact Git base byte streams; require each complete before at its pointer and exact source/target arrays; replace only six en values in memory. All other fields unchanged. Raw unique JSON-string substitutions must parse identically to the pointer-applied candidate.",
+    "verified_candidate_identities": "data/editorial/m6/v07/read-652-659-20261106/job-01/output-locks.json#/verification/candidate_units",
+    "all_eight_candidate_byte_identities_match": true,
+    "installed_or_accepted_by_this_task": false
+  },
+  "preceding_interface": {
+    "path": "translation/en/units/SU-000651.json",
+    "bytes": 20018,
+    "sha256": "388600E6ECF0378757330D7248F902442A6AF8DB79777BBC1EC5672586A15CE2",
+    "read_scope": "P51–55 and header only; authorized installed M6 successor, not old edb8 baseline"
+  },
+  "mandatory_note": {
+    "path": "data/editorial/m5/local-20261029/v07-652-659/production-notes.md",
+    "heading": "Mandatory source note — verbatim, inseparable from SU659P54",
+    "original_path": "data/editorial/m5/local-20261029/v07-652-659/local-issues/producer/659-enmity-phrase.md",
+    "original_heading": "Inseparable proposed source note",
+    "encoding": "UTF-8, exact paragraph text without trailing newline",
+    "bytes": 833,
+    "sha256": "EC7448DDD7C9FA0F2DDFBB759DFABD63A30B045981B905942C9A776194C80F20",
+    "verbatim_equality_verified": true,
+    "source_polarity_remains_unresolved": true
+  },
+  "limits": [
+    "Independent C only; different real A still required.",
+    "Unchanged valid M5 P/C/A responsibility inherited, never re-signed.",
+    "No new source repair, nomenclature change, dependency hold or installable English after proposed.",
+    "No full-chain mirror, source rebuild, global QA, formal file/receipt modification, Git mutation, remote operation or M7.",
+    "Pinned Git retrieval reads only two specified historical use originals; no old tree restoration or global hash search.",
+    "Input references bind real originals; reading claims are explicitly bounded in reading-scope.md and counter-review.md."
+  ]
+}

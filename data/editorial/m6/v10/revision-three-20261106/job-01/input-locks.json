@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "artifact": "M6 V10 three-anchor successor producer input locks",
+  "producer_task_id": "01a1af15-5c8d-78b0-be1d-3ce1d50479e9",
+  "date_local": "2026-11-06",
+  "timezone": "Asia/Shanghai",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v10/revision-three-20261106/job-01/stdout.jsonl",
+    "selector": "first physical line; thread.started",
+    "event": {"type": "thread.started", "thread_id": "01a1af15-5c8d-78b0-be1d-3ce1d50479e9"},
+    "selected_raw_bytes_including_line_ending": 77,
+    "selected_raw_sha256": "F04B716DFBAEE950E6AC2C4C84FD83BF3CAED75F9710439D009AB5A3A873D0A3",
+    "mutable_whole_host_log_not_locked_or_modified": true
+  },
+  "authority": {
+    "main_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "new_authorship": ["SU-001468-T0051/en", "SU-001473-T0024/en", "SU-001473-T0053/en"],
+    "prior_producer_task_id": "01a1aeda-b2d1-7e23-9354-76e11b354b3f",
+    "prior_counter_reviewer_task_id": "01a1aefc-e153-70f0-83b3-da9b562ff20f",
+    "status": "producer only; different C and whole-slice different final A still required; no acceptance or installation",
+    "inherited_m5_accepted_revision": "676cd0d2361d45efea7d6967ba5e46fd247fc569"
+  },
+  "direct_counter_originals": [
+    {"path": "data/editorial/m6/v10/counter-1468-1475-20261106/job-01/counter-review.md", "bytes": 21246, "sha256": "4B1C1182CB597E19A6669EC744569F5BB1511375BEA56CA5C7874EBDDEAFC189", "read_scope": "complete"},
+    {"path": "data/editorial/m6/v10/counter-1468-1475-20261106/job-01/reading-scope.md", "bytes": 10856, "sha256": "BC947C08C35985BDE164344EAEBB837B6284C6136E1C1377B29D5434CC6CCBEE", "read_scope": "complete"},
+    {"path": "data/editorial/m6/v10/counter-1468-1475-20261106/job-01/input-locks.json", "bytes": 10477, "sha256": "0EE20097AE0F9E01FC8D20143D34A55009A8C3F93DB46ACE1F7ABEA2A0E93108", "read_scope": "complete"},
+    {"path": "data/editorial/m6/v10/counter-1468-1475-20261106/job-01/output-locks.json", "bytes": 3960, "sha256": "15AAAF5CD25A87B15B5FE56B3D369DA5500F82CBE7F50B7FD7AF4C78A3934FCE", "read_scope": "complete"}
+  ],
+  "direct_producer_original_reader": {
+    "catalog": "data/editorial/m6/v10/counter-1468-1475-20261106/job-01/input-locks.json#/direct_producer_originals",
+    "catalog_file_sha256": "0EE20097AE0F9E01FC8D20143D34A55009A8C3F93DB46ACE1F7ABEA2A0E93108",
+    "selected_entries": "all four entries, exact path/bytes/SHA256",
+    "read_scope": "All four complete P originals, including all input and output locks; not only the three disputed judgments.",
+    "all_four_original_identities_and_both_role_output_manifests_verified": true
+  },
+  "effective_input_catalog": {
+    "path": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/input-locks.json",
+    "bytes": 37152,
+    "sha256": "91B6B9B66CAFCE7270860B22377290C0D34D64E4F631BA62CAFD2A642675A67E",
+    "selected_zero_based_input_indices": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17,18,19,20,21,26,29,30,37,38,39,40,41,42,45,49],
+    "reader": "Resolve exactly these 31 /inputs entries and assert their recorded bytes and SHA256. For indices 0 through 7 use their exact same-path Git revision. For other selected entries use the named retained domain original. Do not recursively follow embedded old paths. The bounded reading scopes below supersede the original P's larger read_scope claims for this new producer.",
+    "all_31_selected_byte_identities_verified": true,
+    "read_scopes": {
+      "0_through_7": "Exact baseline bytes for reconstruction and preservation checks. Literary reading is limited to the ranges and isolated carriers below, all eight English titles/unit notes, and the original thirteen complete change records; no new full-488 reading.",
+      "8_through_11": "Complete AGENTS, production, style and taste instructions, same byte versions as catalog.",
+      "12": "Only the 83 unique source IDs declared below, zh_critical with critical hash verification. Full-file hash is a content identity, not full-book reading.",
+      "13": "Complete SU-001468 and SU-001473 records; both canonical record hashes verified against catalog coverage.",
+      "14": "Complete production-notes.md, all 365 lines including final 2026-11-01 clarification/successor.",
+      "17": "/item_records/2: all substantive fields except actual_uses mechanical index; selection, candidates, design, projection and effective inherited literary chain. No claim of reading all indexed uses or the whole package.",
+      "18": "Complete /item_reviews/2 and applicable review_scope inheritance statement.",
+      "19": "Complete /item_adjudications/2 and applicable adjudication_scope inheritance statement.",
+      "20": "Complete historical rework-required adjudication; not relabelled then-accepted.",
+      "21": "One-based record5 /content_utf8_exact lines7,13-14,54-63; record3 /current_content_utf8 parsed representation_contract and shared_rules complete. Exact SU-001473-P0024 query in overrides returned no entry. No missing k3 row recovered or claimed.",
+      "26_29_30_42_45": "Only the complete necessary joint carriers selected by C input-locks#/complete_joint_carriers: /carrier, /carriers/0, /carrier, /carrier, /carrier respectively; compared to exact baseline en/notes and generated zh_critical. Other old P/C/A prose not claimed newly read.",
+      "37_through_41": "Complete five-artifact 1473 effective P1/P2/C1/C2/A chain, preserving the local title permission, full geographical note and P47 whole carrier/note. No upstream recursive rereading or new A.",
+      "49": "Complete 1471-glimpsing-successor.json; exact new_complete_en and absent optional segment notes matched to pinned baseline. No recursive reopening of its accepted naming chain."
+    }
+  },
+  "source_contract": {
+    "paragraphs": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+    "unit_records": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+    "exact_byte_locks": "effective_input_catalog selects /inputs/12 and /inputs/13",
+    "source_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "reader": "ID lookup, zh_critical only; source_line is source metadata, never a physical JSONL row selector.",
+    "three_rework_bindings": "data/editorial/m6/v10/counter-1468-1475-20261106/job-01/input-locks.json#/local_rework_bindings",
+    "new_change_bindings": "data/editorial/m6/v10/revision-three-20261106/job-01/changes.json#/changes",
+    "source_patch_preserved_in_read_range": "SU-001473-P0023: PATCH-M1-FOR-U014A; no new Chinese correction"
+  },
+  "actual_reading": {
+    "required_paired_ranges": [
+      {"first": "SU-001468-P0014", "last": "SU-001468-P0018", "count": 5},
+      {"first": "SU-001468-P0046", "last": "SU-001468-P0062", "count": 17},
+      {"first": "SU-001473-P0017", "last": "SU-001473-P0055", "count": 39}
+    ],
+    "required_paired_count": 61,
+    "additional_continuous_paired_range": {"first": "SU-001473-P0001", "last": "SU-001473-P0016", "count": 16, "reason": "P5 title and complete geographical note in actual recall context; P4 explicit distance comparison for P24."},
+    "additional_isolated_paired_carriers": ["SU-001469-P0056","SU-001470-P0015","SU-001470-P0046","SU-001471-P0019","SU-001474-P0058","SU-001475-P0039"],
+    "total_unique_source_paragraphs_read_and_hash_checked": 83,
+    "separate_english_after_three_values_written": {"count": 77, "ranges": ["SU-001468-T0014-T0018","SU-001468-T0046-T0062","SU-001473-T0001-T0055"], "titles_and_applicable_complete_notes_included": true, "subsequent_after_change": false},
+    "unread_remainder_not_reassigned": "No claim of new full488, whole-unit reading, or blanket reading of the 427 paragraphs outside the required61. Original P/C coverage and unchanged authorship remain theirs. Six isolated carrier checks are not complete scene rereadings."
+  },
+  "reconstruction": {
+    "base_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "base_paths": "Exact /inputs/0 through /inputs/7 same paths in effective_input_catalog",
+    "prior_changes": {"path": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/changes.json", "selector": "/changes", "bytes": 14781, "sha256": "0457EA43F8568213C3B212ED06A8E4CA11017751D691AFFF47F2EBB6B212326F", "count": 13},
+    "new_changes": {"path": "data/editorial/m6/v10/revision-three-20261106/job-01/changes.json", "selector": "/changes", "count": 3, "exact_bytes_locked_by": "output-locks.json"},
+    "reader": "Parse each exact Git baseline. Assert each complete before, zero-based JSON pointer and target/source IDs; apply the original13 and new3 disjoint en scalars in memory only. New before also equals original baseline. No other field may change; no formal combined file is written here.",
+    "canonicalization": "Whole per-unit object as Python json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\")).encode(\"utf-8\"); no final newline. Content identity only, not future formal file formatting.",
+    "all_eight_original_candidate_identities_verified": true,
+    "original_candidate_catalog": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/input-locks.json#/reconstruction/candidate_locks",
+    "combined_affected_unit_content_locks": [
+      {"source_unit_id": "SU-001468", "canonical_json_bytes": 16941, "canonical_json_sha256": "3E920B512AA2B3926F6DEE16D717DD8C9E183F3DE214CAD9B2C2B4F2AF5AC9F8"},
+      {"source_unit_id": "SU-001473", "canonical_json_bytes": 16857, "canonical_json_sha256": "6D0C9C0363D6D60C23C05BBA449AC44F133030C652D47DCF4A51BD03DF96F829"}
+    ],
+    "other_six_candidates": "Unchanged original_candidate_catalog entries; original thirteen after-values retain their real producer.",
+    "new_string_identities": [
+      {"target_segment_id": "SU-001468-T0051", "before_utf8_sha256": "1BAA8EB60F50E51B14ADB4CE692FEC03CBA18387F9B9656EC091587D364AC30D", "after_utf8_bytes": 339, "after_utf8_sha256": "C80C080BC1C4B2098D37C9AD41C41B6E2EDF80C2988C0CF1150844E23E184E52"},
+      {"target_segment_id": "SU-001473-T0024", "before_utf8_sha256": "623F3B5F4DBABE385B85B2047009EA75BB7CEEC2E39658BEB41DC1D21189D48A", "after_utf8_bytes": 116, "after_utf8_sha256": "979A728602367829A6A709BA895301F68A80A27B9A4BD1ABB17DED38139F9F96"},
+      {"target_segment_id": "SU-001473-T0053", "before_utf8_sha256": "09C372F4B0282A36BEBBF49D4A868FFCA747FB8962B266293FCF467385AF8F4F", "after_utf8_bytes": 217, "after_utf8_sha256": "21294AB9D30C9213CAB5A9095B69AC9A7FA6C4636D073CF374E29FCB2BF5CA8D"}
+    ]
+  },
+  "preservation_checks": {
+    "new_three_disjoint_from_original_thirteen": true,
+    "new_before_equals_baseline_and_C_reviewed_en": true,
+    "reverting_new_three_restores_exact_original_candidate_objects": true,
+    "all_other_fields_source_ids_order_titles_unit_and_segment_notes_unchanged": true,
+    "seven_complete_joint_carriers_reader": "data/editorial/m6/v10/counter-1468-1475-20261106/job-01/input-locks.json#/complete_joint_carriers",
+    "seven_exact_en_notes_and_generated_source_bindings_equal": true,
+    "1471_glimpsing_successor_exact_new_complete_en_and_absent_segment_note_preserved": true,
+    "two_source_unit_record_canonical_hashes_equal_catalog": true,
+    "candidate_mirror_written": false,
+    "full_pipeline_QA_or_source_rebuild_claimed": false,
+    "literary_acceptance": false
+  },
+  "limits": [
+    "Producer authors only the three en after-values. Original thirteen and unchanged prose/old P/C/A remain with their real identities.",
+    "No missing1473P24 k3 row read, old tree restored, whole-history search, or prior per-use adjudication claimed; this is a new contextual P judgment.",
+    "Seven whole notes, local title permission, full heading conditions, three global source uncertainties, and all voice/disclosure limits remain. Family Ancestor/clan is not a new hold.",
+    "Retained originals and explicitly pinned Git bytes are the only selected necessary inputs; embedded provenance does not create recursive runtime dependencies.",
+    "No formal target/source/ledger/receipt/code/host-file edit, helper dispatch, Git mutation, remote action, M7 or efficiency experiment. Stop after this single producer handoff."
+  ]
+}

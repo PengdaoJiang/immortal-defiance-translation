@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "producer_task_id": "01a1af15-5c8d-78b0-be1d-3ce1d50479e9",
+  "state": "producer candidate; exact freeze governed by output-locks.json; awaiting distinct C and final A, not accepted",
+  "scope": "TR-V10 local successor: only SU-001468-T0051, SU-001473-T0024 and SU-001473-T0053 en",
+  "base_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+  "prior_changes": {
+    "path": "data/editorial/m6/v10/read-1468-1475-20261106/job-01/changes.json",
+    "selector": "/changes",
+    "bytes": 14781,
+    "sha256": "0457EA43F8568213C3B212ED06A8E4CA11017751D691AFFF47F2EBB6B212326F",
+    "producer_task_id": "01a1aeda-b2d1-7e23-9354-76e11b354b3f",
+    "scope": "All thirteen original after-values remain that producer's exact output. They do not overlap these three pointers."
+  },
+  "changes": [
+    {
+      "path": "translation/en/units/SU-001468.json",
+      "target_segment_id": "SU-001468-T0051",
+      "source_paragraph_ids": ["SU-001468-P0051"],
+      "field": "en",
+      "json_pointer": "/segments/50/en",
+      "before": "When he reappeared, he was in the region of the fifth map, outside the sealed place where the Ancient-Breath Leaves grew. It was just as he had left it, without a trace of damage. After a brief inspection, he waved his right hand, pressing an Ancient-Breath Leaf against the seal. As the entrance opened, he retrieved the leaf and went in.",
+      "after": "When he reappeared, he was in the region of the fifth map, outside the sealed place where the Ancient-Breath Leaves were. It was just as he had left it, without a trace of damage. After a brief inspection, he waved his right hand, pressing an Ancient-Breath Leaf against the seal. As the entrance opened, he retrieved the leaf and went in.",
+      "reason": "所在只给封地与叶的位置关系；were维持这一从句，不赋生长、栽培、保管或取得来源。保第五图、封地未损、右手印叶、入口开启即取叶进入。P16收叶和P56连漩涡取走封地均照原次序。撤grew会失去具体生长图景，但该图景不是本处已述事实；不反推叶绝不会生长。完整竞争及范围见producer-reading.md。",
+      "source_binding": {
+        "paragraph_id": "SU-001468-P0051",
+        "critical_sha256": "F15BACA5FE6EAD91BEC1D97885C96D2069D91DEA55451605C594D357D3BF991E",
+        "source_line": 90325,
+        "patch_ids": []
+      }
+    },
+    {
+      "path": "translation/en/units/SU-001473.json",
+      "target_segment_id": "SU-001473-T0024",
+      "source_paragraph_ids": ["SU-001473-P0024"],
+      "field": "en",
+      "json_pointer": "/segments/23/en",
+      "before": "The light of the restrictions shot into the sky. Flickering violently, it blazed for ten thousand zhang, bright as a sun!",
+      "after": "The light of the restrictions shot into the sky. Flickering violently, it blazed with dazzling radiance, like a sun!",
+      "reason": "本段由惊天而起、剧烈闪烁到光芒万丈及太阳明喻，选择强光读法；dazzling radiance承极盛光辉，不给万丈终点。保shot into the sky、Flickering violently及like a sun的实体动作和日喻。实际损失是万丈数词及其空间巨量意象未逐字呈现；超自然光确可延展的竞争不被宣称不可能。此为本人逐用例新判断，不借缺失旧k3行或共享规则冒已有此锚A，不推广所有光丈。",
+      "source_binding": {
+        "paragraph_id": "SU-001473-P0024",
+        "critical_sha256": "23185B681C9C86BB5DC4107AB4FEE63EEA75E8BB5F02D75514C1B116EE0C00B5",
+        "source_line": 90615,
+        "patch_ids": []
+      }
+    },
+    {
+      "path": "translation/en/units/SU-001473.json",
+      "target_segment_id": "SU-001473-T0053",
+      "source_paragraph_ids": ["SU-001473-P0053"],
+      "field": "en",
+      "json_pointer": "/segments/52/en",
+      "before": "Aboveground, indescribable terror filled the eyes of the surviving black-robed old man. Without a moment's hesitation, he formed a seal with his right hand. A black jade slip swiftly took shape in it.",
+      "after": "Aboveground, indescribable terror filled the eyes of the black-robed old man who had spat blood. Without a moment's hesitation, he quickly formed a seal with his right hand. A black jade slip swiftly took shape in it.",
+      "reason": "had spat blood承接P48的已发生伤情，不增持续吐血，也不以surviving把另一人的肉身毁默认作死亡。P48两人均吐血，本定语不声称只有一人受伤；由这名老者继续行动承接所指。quickly明承迅速掐诀，右手、黑玉简急速显化与后段传令保持。P41肉身与元神俱毁的死亡明说不推广至P48；不补另一元神必存或复活。较surviving更长且不再替读者作生死筛选，是本处必要取舍。",
+      "source_binding": {
+        "paragraph_id": "SU-001473-P0053",
+        "critical_sha256": "659741B0C08B085565217026300DC90F05708538F2FF0BAC6683D6738E651521",
+        "source_line": 90644,
+        "patch_ids": []
+      }
+    }
+  ],
+  "unchanged_content": "Reconstruct only in memory from the exact same-path Git baseline, applying the original thirteen and these three disjoint en replacements after exact before assertions. All other fields, titles, full notes, source bindings and inherited responsibility remain unchanged. No formal combination, installation or new acceptance is performed here."
+}
