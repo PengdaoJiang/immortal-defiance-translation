@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "role": "counter-review",
+  "counter_reviewer_task_id": "01a1af4d-3ea8-7032-ac63-29d95002f0cd",
+  "producer_task_id": "01a1af35-f569-7940-ba2f-6bbf27aa4ed2",
+  "construction_main_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "identity_source": {
+    "path": "data/editorial/m6/v06/counter-466-473-20261106/job-01/stdout.jsonl",
+    "record": "first thread.started; host-maintained; not locked as an output"
+  },
+  "date": "2026-11-06",
+  "timezone": "Asia/Shanghai",
+  "inherited_M5_acceptance_baseline": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+  "scope": {
+    "source_units": [
+      "SU-000466",
+      "SU-000467",
+      "SU-000468",
+      "SU-000469",
+      "SU-000470",
+      "SU-000471",
+      "SU-000472",
+      "SU-000473"
+    ],
+    "paragraph_counts": [
+      69,
+      59,
+      60,
+      60,
+      55,
+      62,
+      55,
+      54
+    ],
+    "paragraphs": 474,
+    "changed": 16,
+    "unchanged": 458,
+    "titles": 8,
+    "interfaces_only": [
+      "SU-000465-P0060..P0069",
+      "SU-000474-P0001..P0003"
+    ]
+  },
+  "producer_originals": [
+    {
+      "path": "data/editorial/m6/v06/read-466-473-20261106/job-01/producer-reading.md",
+      "bytes": 15921,
+      "sha256": "743B3C105060CC6F7D67CDCA05A1FE8BC24B65C994DCF52CF302F1A53E0F3BD7"
+    },
+    {
+      "path": "data/editorial/m6/v06/read-466-473-20261106/job-01/changes.json",
+      "bytes": 18560,
+      "sha256": "2CA5163AB7EFC5A983D49DEBFD84CDEE6F75CBA9DF9F3CB79C8F1B5AD3B8E7DE"
+    },
+    {
+      "path": "data/editorial/m6/v06/read-466-473-20261106/job-01/input-locks.json",
+      "bytes": 44058,
+      "sha256": "40EFF457C26D18F360ADDFF6B64C922C8084790603C96281C2F38B063B74A0E8"
+    },
+    {
+      "path": "data/editorial/m6/v06/read-466-473-20261106/job-01/output-locks.json",
+      "bytes": 3250,
+      "sha256": "5FF3F113D62D5AFD67049326252582227A5DC8FD525A31F45CDF12CD94E91D96"
+    }
+  ],
+  "exact_reference_contract": {
+    "manifest": {
+      "path": "data/editorial/m6/v06/read-466-473-20261106/job-01/input-locks.json",
+      "bytes": 44058,
+      "sha256": "40EFF457C26D18F360ADDFF6B64C922C8084790603C96281C2F38B063B74A0E8"
+    },
+    "meaning": "Each identity_ref below is a JSON Pointer in this exact locked producer manifest. That record directly names the domain original, whole-file bytes/SHA and explicit git_commit when present. The reference does not relocate anything and does not replace actual reading.",
+    "selected_reading_evidence": "reading-scope.md",
+    "complete_dispositions": "counter-review.md",
+    "inherited_read_claims": "Not adopted as C reading. Only the actual scopes below and in reading-scope.md are claimed."
+  },
+  "candidate": {
+    "target_base_git_commit": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "targets": [
+      {
+        "path": "translation/en/units/SU-000466.json",
+        "identity_ref": "/target_locks/0",
+        "read_scope": "all paragraphs, complete source/title record and full unit-linked notes"
+      },
+      {
+        "path": "translation/en/units/SU-000467.json",
+        "identity_ref": "/target_locks/1",
+        "read_scope": "all paragraphs, complete source/title record and full unit-linked notes"
+      },
+      {
+        "path": "translation/en/units/SU-000468.json",
+        "identity_ref": "/target_locks/2",
+        "read_scope": "all paragraphs, complete source/title record and full unit-linked notes"
+      },
+      {
+        "path": "translation/en/units/SU-000469.json",
+        "identity_ref": "/target_locks/3",
+        "read_scope": "all paragraphs, complete source/title record and full unit-linked notes"
+      },
+      {
+        "path": "translation/en/units/SU-000470.json",
+        "identity_ref": "/target_locks/4",
+        "read_scope": "all paragraphs, complete source/title record and full unit-linked notes"
+      },
+      {
+        "path": "translation/en/units/SU-000471.json",
+        "identity_ref": "/target_locks/5",
+        "read_scope": "all paragraphs, complete source/title record and full unit-linked notes"
+      },
+      {
+        "path": "translation/en/units/SU-000472.json",
+        "identity_ref": "/target_locks/6",
+        "read_scope": "all paragraphs, complete source/title record and full unit-linked notes"
+      },
+      {
+        "path": "translation/en/units/SU-000473.json",
+        "identity_ref": "/target_locks/7",
+        "read_scope": "all paragraphs, complete source/title record and full unit-linked notes"
+      }
+    ],
+    "changes": {
+      "path": "data/editorial/m6/v06/read-466-473-20261106/job-01/changes.json",
+      "sha256": "2CA5163AB7EFC5A983D49DEBFD84CDEE6F75CBA9DF9F3CB79C8F1B5AD3B8E7DE",
+      "pointer": "/changes",
+      "count": 16
+    },
+    "method": "Assert every base raw identity, full before and pointer, target/source IDs and source critical hash. Replace only complete segment.en with after. All other segments, fields, titles and notes remain byte-value identical as JSON strings/values to base. In-memory reading candidate only.",
+    "payload_hash_method": "scripts.novel_pipeline.canonical_payload_sha256; semantic JSON hash, not installed raw bytes",
+    "semantic_payloads_ref": "/verification/candidate_payloads",
+    "separate_continuous_English_reread": "All eight units in order after complete bilingual pass."
+  },
+  "source": {
+    "corpus_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "paragraph_identity_ref": "/domain_inputs/4",
+    "unit_identity_ref": "/domain_inputs/5",
+    "reader": "Stable IDs and ordinal; zh_critical, critical_sha256, patch_ids; source_line never treated as JSONL line number",
+    "patch_ids_seen": [
+      "PATCH-GLOBAL-0001",
+      "PATCH-GLOBAL-0103",
+      "PATCH-GLOBAL-0132"
+    ],
+    "source_rebuilt": false
+  },
+  "domain_readings": [
+    {
+      "identity_ref": "/domain_inputs/0",
+      "path": "AGENTS.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/1",
+      "path": "docs/workflow/translation-production.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/2",
+      "path": "docs/editorial/translation-style-guide.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/3",
+      "path": "docs/editorial/taste-profile.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/4",
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "actual_read_scope": "474 assigned zh_critical/patch_ids records plus 13 interface records; whole-file identity only"
+    },
+    {
+      "identity_ref": "/domain_inputs/5",
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "actual_read_scope": "complete eight assigned unit records; two neighbor unit records for anchors only"
+    },
+    {
+      "identity_ref": "/domain_inputs/7",
+      "path": "data/editorial/m5/local-20261029/v06-642-643/volume-producer-dossier.md",
+      "actual_read_scope": "L1-37,63-76,103-110,132-144"
+    },
+    {
+      "identity_ref": "/domain_inputs/8",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/production-notes.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/9",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/ancestor-bounded-correction.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/10",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/producer/three-combat-calls.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/11",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/producer/three-combat-calls-02.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/12",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/producer/three-combat-calls-03.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/13",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/counter-review/counter-review.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/14",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/adjudication/adjudication.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/15",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/producer/two-source-surfaces.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/16",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/counter-review/source-counter-review.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/17",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/adjudication/source-adjudication.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/18",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/producer/gleam-source-surface.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/19",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/counter-review/gleam-counter-review.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/20",
+      "path": "data/editorial/m5/local-20261029/v06-466-473/local-issues/adjudication/gleam-adjudication.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/21",
+      "path": "data/editorial/m5/local-20261029/v06-458-465/production-notes.md",
+      "actual_read_scope": "L74-85,109"
+    },
+    {
+      "identity_ref": "/domain_inputs/22",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md",
+      "actual_read_scope": "L300-306"
+    },
+    {
+      "identity_ref": "/domain_inputs/23",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/use-review.md",
+      "actual_read_scope": "L416-421"
+    },
+    {
+      "identity_ref": "/domain_inputs/24",
+      "path": "data/nomenclature/batches/attempts/M3-titles-20261011-delegated-final/item-adjudication.tsv",
+      "actual_read_scope": "L80,102,280"
+    },
+    {
+      "identity_ref": "/domain_inputs/25",
+      "path": "data/nomenclature/batches/attempts/M3-titles-20261011-delegated-final/adjudication.md",
+      "actual_read_scope": "L1-30,47-60"
+    },
+    {
+      "identity_ref": "/domain_inputs/26",
+      "path": "data/nomenclature/batches/attempts/M3-titles-20261007-local-issues/original-evidence/01a1154b-065c-7313-91c7-d8c2073b81ee/producer.md",
+      "actual_read_scope": "L241"
+    },
+    {
+      "identity_ref": "/domain_inputs/27",
+      "path": "data/nomenclature/batches/attempts/M3-persons-20261007-complete/current-decisions.md",
+      "actual_read_scope": "L17"
+    },
+    {
+      "identity_ref": "/domain_inputs/28",
+      "path": "data/nomenclature/batches/attempts/M3-persons-20261007-complete/item-review.md",
+      "actual_read_scope": "L14"
+    },
+    {
+      "identity_ref": "/domain_inputs/29",
+      "path": "data/nomenclature/batches/attempts/M3-persons-20261007-complete/adjudication.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/30",
+      "path": "data/nomenclature/batches/attempts/M3-abilities-20261007-complete/producer-inherited.md",
+      "actual_read_scope": "L391-400,439,618"
+    },
+    {
+      "identity_ref": "/domain_inputs/31",
+      "path": "data/nomenclature/batches/attempts/M3-abilities-20261007-complete/counter-item-review.md",
+      "actual_read_scope": "L12,53"
+    },
+    {
+      "identity_ref": "/domain_inputs/32",
+      "path": "data/nomenclature/batches/attempts/M3-abilities-20261007-complete/adjudication.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/33",
+      "path": "data/nomenclature/batches/attempts/M3-techniques-20261011-delegated-final/dispositions.tsv",
+      "actual_read_scope": "L56,594-595"
+    },
+    {
+      "identity_ref": "/domain_inputs/34",
+      "path": "data/nomenclature/batches/attempts/M3-species-20261007-complete/decisions-final.md",
+      "actual_read_scope": "L19"
+    },
+    {
+      "identity_ref": "/domain_inputs/36",
+      "path": "data/nomenclature/batches/attempts/M3-cultural-20261011-complete/P-BZ-producer.md",
+      "actual_read_scope": "L76,96"
+    },
+    {
+      "identity_ref": "/domain_inputs/37",
+      "path": "data/nomenclature/batches/attempts/M3-cultural-20261011-complete/P-BZ-use-decisions.md",
+      "actual_read_scope": "L254-262,425-429"
+    },
+    {
+      "identity_ref": "/domain_inputs/38",
+      "path": "data/nomenclature/batches/attempts/M3-cultural-20261011-complete/C-DD-item-review.md",
+      "actual_read_scope": "L25,30"
+    },
+    {
+      "identity_ref": "/domain_inputs/39",
+      "path": "data/nomenclature/batches/attempts/M3-cultural-20261011-complete/adjudication.md",
+      "actual_read_scope": "full"
+    },
+    {
+      "identity_ref": "/domain_inputs/43",
+      "path": "scripts/editorial_delta.py",
+      "actual_read_scope": "L7766-7836; existing reader used"
+    },
+    {
+      "identity_ref": "/domain_inputs/44",
+      "path": "scripts/novel_pipeline.py",
+      "actual_read_scope": "L3090-3133; existing hash helpers used"
+    }
+  ],
+  "nomenclature_readings": [
+    {
+      "identity_ref": "/nomenclature_selected_inputs/0",
+      "package": "PLACES.m5-three-existing-20261022",
+      "zero_based_indices": [
+        56,
+        57
+      ],
+      "producer_scope": "exact_current_projection/item and selection",
+      "counter_review_scope": "complete /item_reviews/i for each listed i",
+      "adjudication_scope": "complete /item_adjudications/i for each listed i",
+      "reader": "scripts.editorial_delta.read_evidence_selection; explicit original/commit and whole SHA from identity_ref"
+    },
+    {
+      "identity_ref": "/nomenclature_selected_inputs/1",
+      "package": "TITLES.cultural-20261022",
+      "zero_based_indices": [
+        22,
+        139
+      ],
+      "producer_scope": "exact_current_projection/item and selection",
+      "counter_review_scope": "complete /item_reviews/i for each listed i",
+      "adjudication_scope": "complete /item_adjudications/i for each listed i",
+      "reader": "scripts.editorial_delta.read_evidence_selection; explicit original/commit and whole SHA from identity_ref"
+    },
+    {
+      "identity_ref": "/nomenclature_selected_inputs/1",
+      "package": "TITLES.cultural-20261022",
+      "zero_based_indices": [
+        169
+      ],
+      "producer_scope": "complete item_records/169",
+      "counter_review_scope": "complete /item_reviews/i for each listed i",
+      "adjudication_scope": "complete /item_adjudications/i for each listed i",
+      "reader": "scripts.editorial_delta.read_evidence_selection; explicit original/commit and whole SHA from identity_ref"
+    },
+    {
+      "identity_ref": "/nomenclature_selected_inputs/2",
+      "package": "ABILITIES.cultural-20261022",
+      "zero_based_indices": [
+        5
+      ],
+      "producer_scope": "top-level except actual_uses and exact_current_projection; projection item, selection, name_analysis, promotion",
+      "counter_review_scope": "complete /item_reviews/i for each listed i",
+      "adjudication_scope": "complete /item_adjudications/i for each listed i",
+      "reader": "scripts.editorial_delta.read_evidence_selection; explicit original/commit and whole SHA from identity_ref"
+    },
+    {
+      "identity_ref": "/nomenclature_selected_inputs/2",
+      "package": "ABILITIES.cultural-20261022",
+      "zero_based_indices": [
+        46
+      ],
+      "producer_scope": "exact_current_projection/item and selection",
+      "counter_review_scope": "complete /item_reviews/i for each listed i",
+      "adjudication_scope": "complete /item_adjudications/i for each listed i",
+      "reader": "scripts.editorial_delta.read_evidence_selection; explicit original/commit and whole SHA from identity_ref"
+    },
+    {
+      "identity_ref": "/nomenclature_selected_inputs/3",
+      "package": "PERSONS.cultural-20261022",
+      "zero_based_indices": [
+        7
+      ],
+      "producer_scope": "top-level except actual_uses and exact_current_projection; projection item, selection, name_analysis, promotion",
+      "counter_review_scope": "complete /item_reviews/i for each listed i",
+      "adjudication_scope": "complete /item_adjudications/i for each listed i",
+      "reader": "scripts.editorial_delta.read_evidence_selection; explicit original/commit and whole SHA from identity_ref"
+    },
+    {
+      "identity_ref": "/nomenclature_selected_inputs/4",
+      "package": "CULTURE.cultural-20261022",
+      "zero_based_indices": [
+        14,
+        19
+      ],
+      "producer_scope": "top-level except actual_uses and exact_current_projection; projection item, selection, name_analysis, promotion",
+      "counter_review_scope": "complete /item_reviews/i for each listed i",
+      "adjudication_scope": "complete /item_adjudications/i for each listed i",
+      "reader": "scripts.editorial_delta.read_evidence_selection; explicit original/commit and whole SHA from identity_ref"
+    },
+    {
+      "identity_ref": "/nomenclature_selected_inputs/6",
+      "package": "TECHNIQUES.m5-eight-source-20261023",
+      "zero_based_indices": [
+        54
+      ],
+      "producer_scope": "exact_current_projection/item and selection",
+      "counter_review_scope": "complete /item_reviews/i for each listed i",
+      "adjudication_scope": "complete /item_adjudications/i for each listed i",
+      "reader": "scripts.editorial_delta.read_evidence_selection; explicit original/commit and whole SHA from identity_ref"
+    },
+    {
+      "identity_ref": "/nomenclature_selected_inputs/8",
+      "package": "SPECIES.cultural-20261022",
+      "zero_based_indices": [
+        15
+      ],
+      "producer_scope": "exact_current_projection/item and selection",
+      "counter_review_scope": "complete /item_reviews/i for each listed i",
+      "adjudication_scope": "complete /item_adjudications/i for each listed i",
+      "reader": "scripts.editorial_delta.read_evidence_selection; explicit original/commit and whole SHA from identity_ref"
+    }
+  ],
+  "additional_git_reading": {
+    "identity_ref": "/additional_git_inputs/0",
+    "line_1_based": 170,
+    "pointer": "/effective_sources/strategy_P",
+    "actual_read_scope": "complete AH261 original P reasoning",
+    "git_commit": "242df26b1efe6139c420bf3d34b7f1e602ccaccb"
+  },
+  "boundaries": [
+    {
+      "path": "translation/en/units/SU-000465.json",
+      "bytes": 21450,
+      "sha256": "1F1964B4549B2AD3DF0674548F610FB42CA67836CFD252EBC368A433AF292A0B",
+      "identity_ref": "/boundary_inputs/0",
+      "actual_read_scope": "P0060-P0069 only",
+      "neighbor_approval": false
+    },
+    {
+      "path": "translation/en/units/SU-000474.json",
+      "bytes": 18528,
+      "sha256": "A9C034E1E4FA6E3FF4B3194FB0A295FFA3B318277D3FBD2E9C160A0DF45E314F",
+      "identity_ref": "/boundary_inputs/1",
+      "actual_read_scope": "P0001-P0003 only",
+      "neighbor_approval": false
+    }
+  ],
+  "independent_narrow_verification": {
+    "scope": "only assigned source/target anchors, locked originals, boundaries and candidate fields",
+    "passed": true,
+    "paragraphs": 474,
+    "unchanged_paragraphs": 458,
+    "unique_replacements": 16,
+    "titles": 8,
+    "unit_notes": 8,
+    "segment_notes": 0,
+    "interface_paragraphs": 13,
+    "candidate_payloads": [
+      {
+        "source_unit_id": "SU-000466",
+        "paragraph_count": 69,
+        "changed": 0,
+        "payload_sha256": "8DFEDB4FF0586C15B207C8E11523E3294544AB93F2FB191D780DA5D52208C383"
+      },
+      {
+        "source_unit_id": "SU-000467",
+        "paragraph_count": 59,
+        "changed": 0,
+        "payload_sha256": "574A533CF753983DF16C007C37BEB7A6534FDC1820D4C352DE36D47240580C9B"
+      },
+      {
+        "source_unit_id": "SU-000468",
+        "paragraph_count": 60,
+        "changed": 0,
+        "payload_sha256": "3CF4AFB5D3EF51FC6FED32A47E1F4B9F5EB44E4E7D8E9DC14A61A16CB24D0A11"
+      },
+      {
+        "source_unit_id": "SU-000469",
+        "paragraph_count": 60,
+        "changed": 3,
+        "payload_sha256": "0089534E1B9327A161922AACCA309958C55DF374329DD4065E75E731F7FCAE7E"
+      },
+      {
+        "source_unit_id": "SU-000470",
+        "paragraph_count": 55,
+        "changed": 7,
+        "payload_sha256": "442895E67001BBEDC27647606AF8AB2188652D27ADB201DFB45BA01826DB79B4"
+      },
+      {
+        "source_unit_id": "SU-000471",
+        "paragraph_count": 62,
+        "changed": 2,
+        "payload_sha256": "F5F24F78A2E193263246986965B0FD0BBB1C2945C64A0DD2B7C664FA9CD67E79"
+      },
+      {
+        "source_unit_id": "SU-000472",
+        "paragraph_count": 55,
+        "changed": 1,
+        "payload_sha256": "24732CFB3E4A64F4A6579F7A3567538301BC32AF14F2A134293E683B189C7B64"
+      },
+      {
+        "source_unit_id": "SU-000473",
+        "paragraph_count": 54,
+        "changed": 3,
+        "payload_sha256": "17D31D3926436B7044E25DE9929324B4C8B0326069713D819E11133CE65FD4F2"
+      }
+    ],
+    "paragraph_patch_ids": [
+      "PATCH-GLOBAL-0001",
+      "PATCH-GLOBAL-0103",
+      "PATCH-GLOBAL-0132"
+    ],
+    "base_git_commit": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "source_corpus_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "selected_domains_checked": 40,
+    "selected_nomenclature_files_checked": 21,
+    "additional_pinned_originals_checked": 1
+  },
+  "unchanged_work": "Valid old P/C/A retained with actual identities, responsibility, conditions and unresolved disagreement; C is not re-signing those roles.",
+  "disposition": {
+    "changes_supported": 16,
+    "unchanged_paragraphs_supported": 458,
+    "titles_retained": 8,
+    "mandatory_notes_retained": "full, including effective successor limits",
+    "required_revisions": [],
+    "new_local_holds": [],
+    "remaining_uncertainties": [
+      "SU468P29 Bai Wei surface/intonation bounds",
+      "SU471P28 damaged phrase and bounded conjectural reading",
+      "SU472P50 unresolved temporal/experiential modifier and acknowledged prose loss"
+    ]
+  },
+  "authority_limit": "C only. Distinct actual A still required. No formal installation, governance receipt, Git writing, neighbor/full-volume/M6 acceptance or work beyond SU473."
+}
