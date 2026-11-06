@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "producer",
+  "producer_task_id": "01a1af7b-6325-7d01-add5-e1d181575a67",
+  "date": "2026-11-06",
+  "timezone": "Asia/Shanghai",
+  "status": "first-producer-freeze-for-independent-counter-review",
+  "literary_acceptance": false,
+  "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+  "scope": {
+    "source_unit_ids": [
+      "SU-000201",
+      "SU-000202",
+      "SU-000203",
+      "SU-000204",
+      "SU-000205",
+      "SU-000206",
+      "SU-000207",
+      "SU-000208"
+    ],
+    "paragraph_counts": [
+      52,
+      31,
+      69,
+      67,
+      47,
+      51,
+      100,
+      107
+    ],
+    "paragraph_count": 524,
+    "changed_paragraph_count": 16,
+    "retained_paragraph_count": 508,
+    "titles_retained": 8,
+    "unit_notes_retained": 8,
+    "segment_notes_absent_retained": 524
+  },
+  "producer_confirmation": "I confirm the complete after strings in changes.json and the complete unchanged range stated in producer-reading.md. I read all 524 Chinese critical paragraphs against their English baseline, all eight titles and unit notes with necessary effective local evidence, then separately read the complete candidate English. I reread all three output texts before this first freeze, including corrected draft reading-note names. Mechanical verification does not confer literary acceptance.",
+  "narrow_verification": {
+    "host_thread_started_identity": "matched first host event",
+    "input_identities": "54 exact selected inputs stable",
+    "base_units": "eight current byte sequences matched exact edb8cca Git bytes",
+    "coverage": "524 paragraph IDs and report dispositions without gaps or overlaps; 16 changes, 508 retains",
+    "changes": "exact baseline bytes/SHA, full before, target IDs, source IDs, source_line/critical hash/patch anchors and en-only pointers matched",
+    "preservation": "all unlisted en and all other fields unchanged in memory; protected inherited carriers unchanged; missing segment.notes keys preserved",
+    "formal_units_written": false,
+    "whole_repository_qa_or_tests_run": false
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v04/read-201-208-20261106/job-01/producer-reading.md",
+      "bytes": 26684,
+      "sha256": "18AF6E0EC6CD8A96AE6DC3D9AADC54B3CDC3ECE1F7E4ED49B7C18EBE151E452E"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-201-208-20261106/job-01/changes.json",
+      "bytes": 26043,
+      "sha256": "B9C8A050C5F2CEADE9E851377693B56D5FB226BB0760342C66839B033F18A21F"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-201-208-20261106/job-01/input-locks.json",
+      "bytes": 35413,
+      "sha256": "B10C988D9B7E3B799DA255AFD1F5F8F59CCCD46BD8A15ADD5AE09C22E9281B86"
+    }
+  ],
+  "lock_boundary": "Only these three producer artifacts are locked here. No host file is locked or rewritten. This lock file is not self-hashed; its own bytes/SHA256 are reported separately in the handoff. No previous frozen output has been replaced.",
+  "handoff": "Main task alone dispatches the next distinct C and later distinct A. Effective candidate is the eight exact base units plus the listed full en replacements. No installation, receipt, ID allocation, Git change, M7 or SU209 continuation is performed by this producer."
+}
