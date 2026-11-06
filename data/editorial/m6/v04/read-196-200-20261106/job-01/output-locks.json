@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "package": "TR-V04",
+  "role": "producer",
+  "producer_task_id": "01a1aece-5dde-7f92-bff2-add001077b7e",
+  "status": "producer-frozen-awaiting-independent-counter-review",
+  "confirmed_at_utc": "2026-11-06 03:22:20 UTC",
+  "scope": {
+    "source_unit_ids": [
+      "SU-000196",
+      "SU-000197",
+      "SU-000198",
+      "SU-000199",
+      "SU-000200"
+    ],
+    "paragraph_count": 488,
+    "title_count": 5,
+    "changed_segment_count": 7,
+    "unchanged_segment_count": 481,
+    "boundary_paragraphs_read_separately": 11
+  },
+  "producer_confirmation": "本人已完整双语审读488段、五题及全部适用notes，完整消费必要有效局部链，并完整顺读按changes.json合成的五单元候选英语。确认以下三件准确字节为本人最终P交付；冻结后不改写。文学判断及遗留限制见producer-reading.md，不以机械验证替代C/A。",
+  "files": [
+    {
+      "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/producer-reading.md",
+      "bytes": 14664,
+      "sha256": "0C6A9714915EACEF4C981465A32DA122B0101099BAFDBCE32C02F1008BC0E6E8"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/changes.json",
+      "bytes": 7373,
+      "sha256": "61A4108CFA1E1B2DF613EAB02D27C8EE86E27E3C29343485859CC225ABD28713"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/input-locks.json",
+      "bytes": 28410,
+      "sha256": "ED29456FABB11962CBC49517A2E1832F1061E8BDD5DAE807281D0FD1A9D41337"
+    }
+  ],
+  "candidate_reconstruction": {
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "base_locks": "data/editorial/m6/v04/read-196-200-20261106/job-01/input-locks.json",
+    "delta_path": "data/editorial/m6/v04/read-196-200-20261106/job-01/changes.json",
+    "method": "按path和target_segment_id唯一定位，核source_paragraph_ids及完整before严格相等后，仅将en置为完整after；其余字段与五基底原样保留。没有输出整章镜像。"
+  },
+  "verification": {
+    "target_files_equal_explicit_git_base": true,
+    "all_seven_exact_before_values_match": true,
+    "source_target_links_preserved": true,
+    "all_titles_and_notes_preserved": true,
+    "current_direct_input_hashes_verified": true,
+    "reader_pinned_git_originals_verified": true,
+    "global_QA_run": false,
+    "formal_files_modified": false,
+    "git_mutation_performed": false
+  },
+  "remaining_limits": [
+    "SU198P148既有源标签冲突继续保留完整强制注，未认定作者本意说话者。",
+    "尚需与本P不同的真实任务身份完成C，再由独立A处置；本件不授TR-V04或M6接受。",
+    "只交本份SU196–200；不接SU201。"
+  ],
+  "manifest_identity": "本manifest自身bytes/SHA256另在最终交付消息报告，不内嵌自身哈希。",
+  "handoff": "交主任务统一接收并派独立C；正式合成、ID、安装、收据与Git由主任务处理。"
+}
