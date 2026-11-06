@@ -234,7 +234,7 @@ class ApplyPatchesEquivalenceTests(unittest.TestCase):
                 self.assertEqual(current, [row["text"] for row in result[1]])
 
     def test_search_code_lock_includes_new_counting_helper(self):
-        source = p.Path(p.__file__).read_text()
+        source = p.Path(p.__file__).read_text(encoding="utf-8")
         modified = source.replace('return separator.join(record.text for record in records)',
                                   'return separator.join(record.raw for record in records)', 1)
         self.assertNotEqual(p._corpus_search_code_fingerprint(source), p._corpus_search_code_fingerprint(modified))
