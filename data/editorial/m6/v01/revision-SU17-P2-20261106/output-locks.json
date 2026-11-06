@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "artifact_type": "m6_local_producer_output_locks",
+  "producer_task_id": "/root/m6_metadata_adjudicator_astra",
+  "role": "producer",
+  "scope_id": "TR-V01",
+  "date": "2026-11-06",
+  "frozen_at_utc": "2026-11-06T03:13:02.5362975Z",
+  "status": "frozen_local_producer_candidate_pending_distinct_C_A",
+  "scope": {
+    "source_unit_id": "SU-000017",
+    "source_paragraph_id": "SU-000017-P0002",
+    "target_segment_id": "SU-000017-T0002",
+    "path": "translation/en/units/SU-000017.json",
+    "field": "/segments/1/en",
+    "changed_paragraphs": 1,
+    "other_original_slice_paragraphs_unchanged": 451,
+    "original_slice_titles_and_notes_unchanged": 14,
+    "new_bilingual_paragraphs": 12,
+    "new_continuous_candidate_english_paragraphs": 12,
+    "new_full_slice_reading": false
+  },
+  "candidate": {
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "base_sha256": "5210D205C11D9042DD489FA8F904B76ECC138808E1AADE1ED242175200E293E6",
+    "base_bytes": 10339,
+    "source_paragraph_critical_sha256": "0ADBE4B8114CEB50FE0747FEA177684494E515A997160D91DB91055EDF470423",
+    "changes_ref": "data/editorial/m6/v01/revision-SU17-P2-20261106/changes.json",
+    "exact_replacement_sentence": "From this day on, I, Sun Dazhu, am your master.",
+    "rest_of_complete_paragraph_unchanged": true
+  },
+  "inputs": {
+    "manifest": "data/editorial/m6/v01/revision-SU17-P2-20261106/input-locks.json",
+    "direct_file_count": 28,
+    "all_listed_SHA256_and_bytes_verified": true,
+    "original_producer_output_locks_sha256": "559F24F68DF4E5FD77A47F3704071412BF0BF58098CF1B590E4AC1B305798C60",
+    "original_counter_output_locks_sha256": "70E29603F459EF13EC44149CBF422435FE2D175491843B041B213E0E65B56035",
+    "original_three_outputs_per_chain_verified": true,
+    "pinned_target_git_blob_checks": 2,
+    "validation_limit": "Scoped identity, exact before/after and one-field change checks only; not global QA or stage freeze."
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v01/revision-SU17-P2-20261106/producer-reading.md",
+      "bytes": 10382,
+      "sha256": "F2D2707610B02543EE80D86B91E5170193563CB0007B0F50216365B0660CBE85"
+    },
+    {
+      "path": "data/editorial/m6/v01/revision-SU17-P2-20261106/changes.json",
+      "bytes": 2133,
+      "sha256": "7A3F53F269402C1FF0675681105C36A121E59E2DADF4B251D6E24D792F7EC0B3"
+    },
+    {
+      "path": "data/editorial/m6/v01/revision-SU17-P2-20261106/input-locks.json",
+      "bytes": 14052,
+      "sha256": "A630A96892A398285BC7E54B3E8FFAFEA11E017749065693871684BACA9D838F"
+    }
+  ],
+  "producer_confirmation": {
+    "task_id": "/root/m6_metadata_adjudicator_astra",
+    "statement": "I personally confirm the exact complete candidate, producer-reading and necessary input-lock manifest at these three SHA-256 and byte lengths. The files were also compared byte-for-byte as UTF-8 text against my exact authored final content before this lock was created. I am the producer of this local after only, not its reviewer or adjudicator.",
+    "inherited_responsibility": "Original M6 full-slice P is 01a1aeaf-2dab-7552-8459-d5141003c345, original C is /root/m6_v01_counter_astra; unchanged M5 authors and accepted naming judgments retain their true responsibility and limits.",
+    "pending": "The original mandatory finding has a producer response, not an adjudicated closure. Different C and A must examine the locked successor and effective chain.",
+    "stop_boundary": "Return these four files to parent and stop. No formal text, source, control table, receipt, Git mutation, installation, M7 or remote action."
+  },
+  "self_lock": false
+}
