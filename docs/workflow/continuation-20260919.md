@@ -2,23 +2,25 @@
 
 ## 当前执行入口
 
-本节是现行入口，就地维护；完成过程和证据留在既有领域记录与 Git，不新建状态页。以下是 2026-11-04 已核状态；后续以正式台账、有效责任收据和实际安装结果为准。
+本节是现行入口，就地维护；完成过程和证据留在既有领域记录与 Git，不新建状态页。2026-11-06 用户授权在本机修通 M6 入口后恢复既有施工主任务；以下以已同步的 M5 正式结果为基底，不接回原桌面任务记忆中的旧待办。
 
 ### 当前状态与待办
 
-- 全书 2079 个单元、120697 个源段已有完整英文 draft，另有 23 条元数据；draft 不等于 accepted。实际状态见 `data/alignment/status.tsv` 和 `translation/en/units/`。M5 工作包 14/14 已完成 producer 登记；V12、V13 真实 producer 收据分别为 `RCP-20261104-4202`、`RCP-20261104-4201`，见 `data/governance/task-receipts.tsv` 和各卷领域档案。这不是全书 M5 accepted。
-- M5 全书 PROJECT 已完成真实独立 P→C→A 并正式 accepted；准确收据为 RCP-20261104-4203/4204/4205，见 `data/editorial/full-draft-approval.json`、`data/editorial/delivery-gate.json` 及 `data/editorial/m5/project-20261104/`。阶段快照与有界核验见 `data/editorial/m5-full-draft-snapshot.json`；这不代表读者版已认证。按用户边界停在 M5，M6/M7 未授权。
-- 三处未决字面源疑为 `SU-002073-P0029`、`SU-002073-P0034`、`SU-002074-P0001`：真实源 A 已同意在既有 M5 局部路径准确登记和处理，程序分类补充已正式留存于 `data/alignment/batches/attempts/m1-v13-07-recovery-source-issues-20261104/2073-A/procedural-classification-addendum.md` 和 `data/alignment/batches/attempts/m1-v13-07-recovery-source-issues-20261104/2074-A/procedural-addendum-m5-local.md`；具体解释、完整读者可见源注及其实际接收条件见 `data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/local-source-issues.json` 与所指真实 P/C/A 原件。中文保持原貌，字面修复仍未决；不将猜测当修复或把局部处置扩大为全书接受。旧 M1/M2 重建候选未安装，不是当前 M5 的必做前置；若以后确有新证据或实际依赖冲突，按原责任链处理。
+- M5 已正式 accepted：2079 个正文单元／120697 个源段、23 条元数据及 14/14 producer 包齐备。全书真实独立 P→C→A 收据为 RCP-20261104-4203/4204/4205，见 `data/editorial/full-draft-approval.json`、`data/editorial/delivery-gate.json` 与 `data/editorial/m5/project-20261104/`。不可变初稿在 `data/editorial/m5-full-draft-snapshot.json` 和 `data/editorial/history/M5-full-draft.zip`。当前英文及状态账本的 `draft` 不等于 M6 approved；不改写或重冻 M5 来迎合后续修订。
+- 当前任务为 M6 全书双语反审、必要修订及独立裁定，完成 M6 后停止，M7 未授权。启动时 14 个 M6 包均为 `not-started`，没有 M6 正式收据；后续进度以 `data/editorial/translation-work-packages.json`、`data/alignment/status.tsv` 和实际登记结果为准。旧桌面 99 单元进度、SU219/220/221、命名安装待办均不能直接复活，实际有效后继已在同步基底中。
+- 首项接管：核当前 M5 接受及本机 M6 窄入口，按既有十三卷与 TR-META 安排连续场景的全覆盖双语审读；已锁定的就绪稿交独立 C，再将完整有效 P/C 链交适格 A，主任务只核接口、版本和正式安装。每个源段必须进入独立双语审读，风险决定补核深度而非是否覆盖；不以抽样、已派发或机械通过代替完成。先让一批已有明确输入的任务实际运行，再滚动补齐就绪角色，不等全书重建或全卷同时完成才接续。
+- 技术接续复用 `python -X utf8 -B scripts/novel_pipeline.py milestones --m6-only`，不走 `--refresh` 的全局旧史重建。它核 M5 不可变归档与当前 M6 稿，输出 `entry_authorized=true` 只代表阶段前置通过；M6 尚未接受时退出码 2 是未完成状态，不是要求重开 M5。M6 改稿后的 M5 历史状态读取此输出的 `upstream_m5`，不用旧 `--m5-only` 对当前改稿重判原初稿。默认 `freeze-stage M6` 已接同一有界入口、有效根和输出回滚，只有真正满足原 M6 出口条件才可冻结；不要在开工时运行冻结命令。冻结不是文学接受，最终三身份与审批锁仍独立保留。旧 `--m3-evidence-commit` 是显式全局诊断，不作为正常 M6 接续或失败兜底。
+- 三处未决字面源疑为 `SU-002073-P0029`、`SU-002073-P0034`、`SU-002074-P0001`：已接受的具体英文及完整源注、程序后补和真实 P/C/A 由 `data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/local-source-issues.json` 定位。中文保持原貌，唯一修复仍未决，不能删注或把猜测当修复。旧 M1/M2 重建候选不是 M6 全局前置；只有新的实质证据或具体依赖冲突才沿原责任链局部处理。一般 mandatory notes 也须作为所审稿一部分完整传递，不把当前存有 JSON 当作 M7 读者版渲染已认证。
 
 ### 有效输入与责任
 
 - 中文原生 critical SHA-256：`B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0`。用现有 `scripts/novel_pipeline.py` 和 `data/source/history/paragraphs-BFB1F7BD9B4C.jsonl`、`source-units-8E0A7047DCB2.jsonl` 按 ID 读取 `zh_critical` 与实际段 patch；`source_line` 不是 JSONL 物理行。不得静改中文或使用既有英文版。
 - 继承 M1–M4 与 TP 已有效结论及其范围、条件和真实责任；依据 `data/editorial/gate.json`、相关领域快照及 `data/governance/task-receipts.tsv` 定位原件。按 assigned scope 仅读本职必要的准确有效输入及局部 hold，历史仅在实际依赖时读取；`original_record_ref` 按准确 path/hash/bytes/pointer 和所指 Git 版本读取，勿以未搜到词头推断没有准件。不建别名表或旧任务树镜像。
-- 文学工作仅用用户指定的 Astra；P、C、A 必须是真实独立身份，C 实读锁定 P，A 实读完整有效 P/C 链并逐项处分。原 P 必须实际消费有效新裁决。主任务仅核正式目标、首次作者确认字节、版本、实际变化及必要依赖，技术检查不能代替文学判断或代签。组件准入、同名词头和旧局部 A 不自动扩成新完整句或整章许可；旧拒件不能混作当前准件。
+- 沿已验证分工：文学审读、P／返修、独立 C、A 及复杂合成用 Astra／xhigh；必要技术核验或分包整理用 6.1 Sol／xhigh，Luna／max 仅做窄机械工作，不代判文学。原生与 CLI 辅助合计最多 16 名，不含主任务；按就绪情况滚动并行，优先复用现有 CLI，实际模型/effort 须核实，不静默降级。P、C、A 必须是真实独立身份，C 实读锁定 P，A 实读完整有效 P/C 链并逐项处分，原 P 实际接回有效裁决。主任务不审裁自己生产或反审的结论。辅助只拿本份范围、准确有效输入和必要边界，不读整页历史，不派生、不互投指令；随读保存，结论与完整依据留在既有领域，未变原件明确引用，不复制整包旧史。
 - 准确文学稿的字节与目标未变时继承有效确认、判断和 QA；不另设搬移后重复作者确认、同态全量 QA 或机械工具门。新内容、目标绑定变更或具体冲突回相应责任人；仅 hold 真正依赖该问题的稿。安装须核实际新增或改变内容及必要依赖，原子验证/回滚；候选或工具返回不明时先核正式目标、台账及实际结果，不盲重试。
 
 ### 唯一出口、恢复与暂停边界
 
-- 实际 `/root` 是唯一派工、正式写入、组合/ID、Git 提交及授权私有 Drive 备份出口；其他角色不派工、不互相发消息、不写正式库。本机及原桌面主任务/助手保持用户指定的暂停，不擅自唤醒或恢复；本入口更新本身不是恢复授权。用户不承担编辑、核读或签核劳动。
-- 备份沿用 `scripts/backup/m5_backup.py`、`archive_transport.py` 与 `backup-scope.json`，只保必要原件、独有差异及恢复边界；新增内容和必要依赖按现有流程核验，自然合成时实际验证恢复，未变旧史不重复证明。延续最多 8 个增量后自然合成、不加第 9 个的边界；以最近实际验证的恢复清单确定基点和顺序，不猜测或沿用过期基点。新 Git 包及 LFS 上传至私有目录 `1a0yH5HyG7viIzAQbOiTo6Mdoh8NQ0KjF`，必要 WIP 上传至 `1QkuvhgTOStd-xAhwcB4zrCYgjB2QrE5J`，恢复入口留在既有项目根；按 ID 读取，上传后读回核验。工具本身不上传，调用者须明确选择这些目录。项目相关存储目标低于 5 GiB，但存储优化已暂停；未完、独有、冲突及必要审裁材料继续保留，不主动清理或改 Drive 权限。
-- 仅授权完成现有局部修订及 M5，之后停止。GitHub 推送、发布、共享权限变更、M6/M7 和效率研究均未授权；不因技术验证或入口整理启动这些工作。
+- 本机施工主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` 是本轮 M6 唯一派工、正式写入、组合/ID 和文学 Git 提交出口。本对话先完成入口技术小修与本地提交，再交其施工；不形成第二文学写入者。Dot 不与本机并行施工。其他旧任务不自动唤醒，辅助仅由施工主任务按实际需要派发；不建常驻协调任务、邮箱或自动化。用户不承担编辑、核读或签核劳动。
+- 稳定成果与必要证据沿现有 Git 本地提交，不复制整份工作树。既有 Drive 恢复记录和历史/LFS 保留，存储清退与效率研究仍暂停；本次本机复工不自动触发 GitHub 推送、Drive 上传或权限变更。确需远端备份另按用户当前授权执行，继续使用原工具与恢复链，不另建备份体系。
+- 授权止于 M6 完成；M7、发布、共享权限变更未授权。仅 hold 实际受影响范围，已裁未变直接继承；不为机械迁移重签文学稿、不重跑同态整包核验。发现真实阻塞先给出准确范围与已保存接续点，不恢复旧全局前置。

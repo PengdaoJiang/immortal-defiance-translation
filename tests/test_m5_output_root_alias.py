@@ -1,5 +1,6 @@
 """Synthetic root-alias regression; never reads or freezes the actual project."""
 import contextlib
+import errno
 import io
 import json
 import sys
@@ -17,10 +18,11 @@ class OutputRootAliasTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name) / 'Long Repository Name'
+        temporary_root = Path(temp.name).resolve()
+        self.root = temporary_root / 'Long Repository Name'
         self.root.mkdir()
         (self.root / 'translation/en/units').mkdir(parents=True)
-        self.alias = Path(temp.name) / 'LONGRE~1'
+        self.alias = temporary_root / 'LONGRE~1'
         # Simulate Windows long/short root spelling without requiring Windows.
         # Only the root resolution is aliased; child links remain fully checked.
         resolve = Path.resolve
@@ -61,7 +63,10 @@ class OutputRootAliasTests(unittest.TestCase):
         self.assertEqual(document['archive_path'], self.archive_relative)
         self.assertEqual(document['archive_sha256'], p.sha256_bytes(archive.read_bytes()))
         self.assertEqual(self.validated.call_args.args[0], snapshot)
-        self.assertFalse(self.alias.exists())
+        # NTFS may expose this spelling as the directory's real 8.3 alias.
+        # An existing alias is valid only when it names the same directory.
+        if self.alias.exists():
+            self.assertTrue(self.alias.samefile(self.root))
         self.assertEqual(list(self.root.rglob('.m5-rollback-*')), [])
 
     def test_output_escape_remains_rejected_before_writes(self):
@@ -83,8 +88,12 @@ class OutputRootAliasTests(unittest.TestCase):
         outside.mkdir()
         try:
             (self.root / 'data').symlink_to(outside, target_is_directory=True)
-        except OSError as exc:
-            self.skipTest(f'OS cannot create a test symlink: {exc}')
+        except (OSError, NotImplementedError) as exc:
+            if (isinstance(exc, NotImplementedError) or
+                    getattr(exc, 'errno', None) in (errno.EPERM, errno.EACCES, errno.ENOSYS, errno.ENOTSUP) or
+                    getattr(exc, 'winerror', None) in (50, 1314)):
+                self.skipTest(f'OS cannot create a test symlink: {exc}')
+            raise
         with self.assertRaisesRegex(p.PipelineError, 'linked'):
             self.freeze()
         self.assertEqual(list(outside.iterdir()), [])

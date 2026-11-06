@@ -18,7 +18,7 @@ class OutputTransactionTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.root = Path(tmp.name).resolve()
         self.paths = tuple(self.root / name for name in ('archive', 'snapshot', 'third'))
         for path in self.paths:
             path.write_bytes(b'old:' + path.name.encode())

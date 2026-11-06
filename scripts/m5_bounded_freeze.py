@@ -224,12 +224,12 @@ class PreparedM5(NamedTuple):
     guard: ReadGuard
 
 
-def evidence_note(prepared: PreparedM5, machine_facts: dict[str, bool]) -> str:
+def evidence_note(prepared: PreparedM5, machine_facts: dict[str, bool], *, stage: str = "M5") -> str:
     """Record what was actually checked; the old row is compatibility evidence only."""
     guard = prepared.guard
     guard.verify()
     payload = {
-        "contract": "m5-current-bounded-inheritance-v1",
+        "contract": f"{stage.lower()}-current-bounded-inheritance-v1",
         "critical_sha256": prepared.critical,
         "m4_original_row": {"path": M4_HISTORY, "file_sha256": M4_HISTORY_SHA,
                             "row_sha256": M4_ROW_SHA,
@@ -241,9 +241,11 @@ def evidence_note(prepared: PreparedM5, machine_facts: dict[str, bool]) -> str:
         "historical_git_files": list(guard.git_bindings),
         "watched_current_files": [{"path": name, "sha256": info[0]}
                                    for name, info in sorted(guard.files.items())],
-        "m5_machine_facts": dict(machine_facts),
-        "limitations": "Does not assert M0-M3 full revalidation, historical B180 report recovery, or M5 literary acceptance.",
+        f"{stage.lower()}_machine_facts": dict(machine_facts),
+        "limitations": f"Does not assert M0-M3 full revalidation, historical B180 report recovery, or {stage} literary acceptance.",
     }
+    if stage == "M6":
+        payload["accepted_m5_evidence_digest"] = prepared.upstream_row["evidence_digest"]
     return json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
@@ -259,7 +261,7 @@ def prepare(p: Any) -> PreparedM5:
         raise p.PipelineError("M5 bounded editorial evidence invalid: " + str(exc)) from exc
 
 
-def _prepare(p: Any, editorial: Any) -> PreparedM5:
+def _prepare_upstream(p: Any, editorial: Any) -> tuple[Any, str, dict[str, Any], ReadGuard, dict[str, Any]]:
     guard = ReadGuard(p)
     # These exact executable validator sources are part of the checked read set.
     for code in ("scripts/novel_pipeline.py", "scripts/m5_bounded_freeze.py",
@@ -434,6 +436,12 @@ def _prepare(p: Any, editorial: Any) -> PreparedM5:
             or row.get("lock_groups") != {name: locks["states"][name] for name in definition["decision_names"]}
             or row.get("lock_state") != "verified" or row.get("machine_pass") is not True or row.get("blockers") != []):
         raise p.PipelineError("M5 actual retained M4 milestone does not match current verified M4 facts")
+    return corpus, critical, row, guard, volume_plan
+
+
+def _read_current_target(p: Any, corpus: Any, volume_plan: dict[str, Any], guard: ReadGuard,
+                         *, m5_historical: bool) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Read today's target without binding it to an earlier accepted draft."""
     guard.record_units()
     entries = p._target_tree_entries(corpus)
     if len(corpus.units) != 2079 or len(corpus.volumes) != 13 or len(entries) != 2083:
@@ -447,15 +455,77 @@ def _prepare(p: Any, editorial: Any) -> PreparedM5:
     metadata_source = p.build_metadata_source(corpus)
     translation = p.validate_translation_units(corpus, pilot_entry_authorized=True, formal_entry_authorized=True, validation_only=True)
     metadata = p.validate_metadata_translation(metadata_source, pilot_entry_authorized=True, formal_entry_authorized=True)
-    packages = p.validate_translation_work_packages(corpus, volume_plan, metadata_source, translation, metadata, m5_historical=False)
-    if packages.get("expected_packages") != 14 or packages.get("m5_produced_packages") != 14:
+    packages = p.validate_translation_work_packages(corpus, volume_plan, metadata_source, translation, metadata, m5_historical=m5_historical)
+    if not m5_historical and (packages.get("expected_packages") != 14 or packages.get("m5_produced_packages") != 14):
         raise p.PipelineError("M5 bounded production requires all 13 volumes and metadata packages")
     translation["metadata"], translation["work_packages"] = metadata, packages
     translation["valid"] = translation["valid"] and metadata["valid"] and packages["valid"]
     issues = p.validate_translation_issues(corpus)
-    facts = p._stage_machine_facts(quality_profile="full-draft-v1", corpus=corpus,
-        translation_report=translation, metadata_report=metadata, translation_issues=issues)
     guard.verify()
+    return translation, issues
+
+
+def _prepare(p: Any, editorial: Any) -> PreparedM5:
+    corpus, critical, row, guard, volume_plan = _prepare_upstream(p, editorial)
+    translation, issues = _read_current_target(p, corpus, volume_plan, guard, m5_historical=False)
+    facts = p._stage_machine_facts(quality_profile="full-draft-v1", corpus=corpus,
+        translation_report=translation, metadata_report=translation["metadata"], translation_issues=issues)
     if not all(facts.values()):
         raise p.PipelineError("M5 quality profile is incomplete: " + str([name for name, ok in facts.items() if not ok]))
     return PreparedM5(corpus, critical, row, translation, issues, guard)
+
+
+def prepare_m6(p: Any) -> PreparedM5:
+    """Inherit the accepted immutable M5 tree; inspect the separate current M6 tree.
+
+    The native historical snapshot validator replays M5's archive and receipts.
+    Current M6 edits are not compared to M5's old target hashes or producer subject.
+    Incomplete M6 quality is reportable here and still prevents actual freezing.
+    """
+    try:
+        from . import editorial_delta as editorial
+    except ImportError:
+        import editorial_delta as editorial
+    try:
+        corpus, critical, m4_row, guard, plan = _prepare_upstream(p, editorial)
+        delivery = p.validate_delivery_gate()
+        if not (delivery["decisions"]["full_draft_accepted"]
+                and delivery["artifact_locks"]["verified"]["full_draft_accepted"]):
+            raise p.PipelineError("M6 requires the actual locked M5 acceptance")
+        delivery_doc = _json(guard.add(p.DELIVERY_GATE_PATH.relative_to(p.ROOT).as_posix()), p)
+        for ref in delivery_doc["artifact_locks"]["full_draft_accepted"]:
+            guard.add_ref(ref)
+        approval = _json(guard.add(p.FULL_DRAFT_APPROVAL_PATH.relative_to(p.ROOT).as_posix()), p)
+        _watch_receipts(p, guard, approval)
+        snapshot = _json(guard.add(p.M5_TARGET_SNAPSHOT_PATH.relative_to(p.ROOT).as_posix()), p)
+        guard.add(p.M5_TARGET_ARCHIVE_PATH.relative_to(p.ROOT).as_posix())
+        if (snapshot.get("status") != "frozen" or approval.get("status") != "approved"
+                or approval.get("translation_snapshot_sha256") != snapshot.get("translation_snapshot_sha256")):
+            raise p.PipelineError("M6 inherited M5 approval does not bind its exact frozen target")
+        # Watch the actual archived M5 production outputs as well as today's M6
+        # outputs; historical validation below checks their complete native chains.
+        with p.zipfile.ZipFile(p.real_read_path(p.M5_TARGET_ARCHIVE_PATH), "r") as archive:
+            archived_packages = _json(archive.read("data/editorial/translation-work-packages.json"), p)
+        _watch_receipts(p, guard, archived_packages)
+        translation, issues = _read_current_target(p, corpus, plan, guard, m5_historical=True)
+        gate = _json(guard.add(p.GATE_PATH.relative_to(p.ROOT).as_posix()), p)
+        upstream_decisions = p.validate_editorial_decisions(gate)
+        upstream_locks = p.validate_gate_artifact_locks(gate, upstream_decisions)
+        decisions = {**upstream_decisions, **delivery["decisions"]}
+        locks = {"verified": {**upstream_locks["verified"], **delivery["artifact_locks"]["verified"]},
+                 "states": {**upstream_locks["states"], **delivery["artifact_locks"]["states"]}}
+        definitions = {row["milestone_id"]: row for row in p.validate_milestone_contract()["milestones"]}
+        totals = p.build_translation_volume_rollup(corpus, translation, plan)["totals"]
+        row, approval_report, snapshot_report = p._evaluate_m5_stage(
+            audit={"critical": {"sha256": critical}}, corpus=corpus, volume_plan=plan,
+            rows={"M4": m4_row}, definitions=definitions, delivery=delivery,
+            decisions=decisions, locks=locks, translation_report=translation,
+            translation_issues=issues, metadata=translation["metadata"], totals=totals,
+            stable_historical_progress=True)
+        guard.verify()
+        if row["state"] != "accepted":
+            raise p.PipelineError("M6 inherited M5 validation failed", report={
+                "milestone": row, "approval": approval_report, "snapshot": snapshot_report})
+        return PreparedM5(corpus, critical, row, translation, issues, guard)
+    except (editorial.EditorialDeltaError, OSError, p.zipfile.BadZipFile, KeyError) as exc:
+        raise p.PipelineError("M6 bounded evidence invalid: " + str(exc)) from exc

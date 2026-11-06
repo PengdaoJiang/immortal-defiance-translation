@@ -2,7 +2,7 @@
 
 本项目依赖 M0→M1/M2→M3→M4→M5→M6→M7；M1 与 M2 是相互独立的中文前置阶段，均须分别通过后才进入 M3。M2 承接已完成 TP 的书内准备及既有条目；M4 是全面翻译的放行点。排程可以重叠，文学接受条件不能互相替代。机器完整性、可读文学判断、独立审理链与锁定证据共同决定阶段接受。
 
-当前执行授权见[唯一入口](continuation-20260919.md#当前执行入口)：2026-10-22用户授权继承已接受M1—M4及已完成TP1—TP5，优先完成既有文化修订，并行开展未受实质变化影响的M5正文，完成本批修订与M5后停止。效率研究暂停，不是开工前置；本页M6—M7定义不构成本轮开工授权。
+当前执行授权见[唯一入口](continuation-20260919.md#当前执行入口)：2026-11-06 用户授权修通入口后，由本机既有施工主任务继承已接受 M5 及有效上游，组织并行 M6；完成 M6 后停止。不得恢复过时 M5 待办或重开已接受阶段。效率研究暂停，M7 未授权；各阶段原文学接受条件不变。
 
 ## 定义与运行状态分离
 
@@ -207,7 +207,7 @@ M7 的产物只是本地主母版。它不构成版权裁定，也不自动授�
 - 既有种子清单 `data/nomenclature/m2-seed-obligations.tsv` 保留输入与 owner 承接责任，不从会被 M3 扩充的 termbase 动态重算，不另派全书召回。合法的 M3 owner／alias／variant 晋升不改变 M2 中文投影；冻结输入或中文依据的实质改变仍须复验。
 - M3 冻结 `data/editorial/m3-english-naming-snapshot.json` 所记录的 M2 输入快照 hash、完整 English projection、active item／batch／rendering／promotion 计数及独立 `PROJECT` 三任务链。任一 N2–N4 状态、来源元数据、逐项 disposition、canonical owner 或 termbase promotion 漂移都会使 M3 快照失效并阻断 M4–M7。
 - M4 control 声明的试译类别与文本直接作为选段快照保存在 `pilot-approval.json`。它锁定源段落 ID、源哈希、英文选段及对应三任务收据链，不把当前类别数、样本 ID、顺序或段落配额硬编码成永久合同，也不锁定随后会扩写和编辑的正式整章文件。
-- M5 与 M6 分别使用 snapshot JSON 及 `build/stage-snapshots/` 下的完整 ZIP 归档冻结历史 target-tree 收据。接受前，归档必须逐文件等于当前译文树；接受后，流水线仍会从归档重放该阶段的 translation QA、metadata QA 与目标问题账本，而不是相信可手填的 `machine_facts`。下游获准的编辑不改写上游历史收据，但源文本、上游接受链、归档或审批漂移仍会使其失效。
+- M5 与 M6 分别使用 snapshot JSON 及 `data/editorial/history/` 下的完整 ZIP 归档冻结历史 target-tree 收据。接受前，归档必须逐文件等于当前译文树；接受后，流水线仍会从归档重放该阶段的 translation QA、metadata QA 与目标问题账本，而不是相信可手填的 `machine_facts`。下游获准的编辑不改写上游历史收据，但源文本、上游接受链、归档或审批漂移仍会使其失效。
 - M7 的 checksum 清单必须完整覆盖 `build/master/` 的递归文件集合，并至少包含规范英文纯文本、双语对齐 JSONL 和母版 manifest；最终 QA、文学档案、独立反审与裁定另行锁定。
 
 运行状态只能由流水线计算，合同中不得手填。状态词汇固定为 `not_started`、`in_progress`、`awaiting_acceptance`、`accepted`、`blocked`、`stale`；未启用的空锁显示为 `inactive`，不显示为已验证。

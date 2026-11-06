@@ -17,11 +17,16 @@ class DispatchTests(unittest.TestCase):
             with self.assertRaises(Sentinel):
                 p.command_freeze_stage(SimpleNamespace(stage='M5', m3_evidence_commit='abc123'))
             call.assert_called_once_with(quiet=True, m3_evidence_commit_oid='abc123')
-    def test_m6_still_uses_original_run_build(self):
-        with patch.object(p, 'run_build', side_effect=Sentinel) as call:
+    def test_m6_default_uses_bounded_not_global(self):
+        with patch.object(b, 'prepare_m6', side_effect=Sentinel) as prepared, patch.object(p, 'run_build') as global_build:
             with self.assertRaises(Sentinel):
                 p.command_freeze_stage(SimpleNamespace(stage='M6', m3_evidence_commit=None))
-            call.assert_called_once_with(quiet=True)
+            prepared.assert_called_once(); global_build.assert_not_called()
+    def test_m6_alternate_evidence_keeps_explicit_global_route(self):
+        with patch.object(p, 'run_build', side_effect=Sentinel) as call:
+            with self.assertRaises(Sentinel):
+                p.command_freeze_stage(SimpleNamespace(stage='M6', m3_evidence_commit='abc123'))
+            call.assert_called_once_with(quiet=True, m3_evidence_commit_oid='abc123')
     def test_m5_default_uses_bounded_not_global(self):
         with patch.object(b, 'prepare', side_effect=Sentinel) as prepared, patch.object(p, 'run_build') as global_build:
             with self.assertRaises(Sentinel):
@@ -30,24 +35,29 @@ class DispatchTests(unittest.TestCase):
     def test_extracted_m5_original_statements_unchanged(self):
         baseline = ROOT.parent/'baseline/scripts/novel_pipeline.py'
         if baseline.is_file():
-            original_source = baseline.read_text()
+            original_source = baseline.read_text(encoding='utf-8')
         else:
             try:
                 original_source = subprocess.check_output(
                     ["git", "-C", str(ROOT), "show", "f26565635bd34db32db4b5543f86ccb5627872df:scripts/novel_pipeline.py"],
-                    stderr=subprocess.DEVNULL, text=True)
+                    stderr=subprocess.DEVNULL, text=True, encoding='utf-8')
             except (OSError, subprocess.CalledProcessError):
                 self.skipTest("Exact f265656 M5 evaluator baseline is not available in Git")
         old = ast.parse(original_source)
-        new = ast.parse((ROOT/'scripts/novel_pipeline.py').read_text())
+        new = ast.parse((ROOT/'scripts/novel_pipeline.py').read_text(encoding='utf-8'))
         original = next(n for n in old.body if isinstance(n, ast.FunctionDef) and n.name=='evaluate_milestones')
         extracted = next(n for n in new.body if isinstance(n, ast.FunctionDef) and n.name=='_evaluate_m5_stage')
         def assign_name(n):
             if isinstance(n, ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0], ast.Name): return n.targets[0].id
         start=next(i for i,n in enumerate(original.body) if assign_name(n)=='draft_machine_facts')
         end=next(i for i,n in enumerate(original.body) if assign_name(n)=='bilingual_machine_facts')
-        self.assertEqual([ast.dump(n, include_attributes=False) for n in original.body[start:end]],
-                         [ast.dump(n, include_attributes=False) for n in extracted.body[1:-1]])
+        permitted = ast.parse('if stable_historical_progress and m5_historical and m5_snapshot["complete"]:\n'
+                              '    totals = m5_snapshot["replayed_totals"]\n').body[0]
+        permitted_dump = ast.dump(permitted, include_attributes=False)
+        current = [ast.dump(n, include_attributes=False) for n in extracted.body[1:-1]]
+        self.assertEqual(current.count(permitted_dump), 1)
+        current.remove(permitted_dump)
+        self.assertEqual([ast.dump(n, include_attributes=False) for n in original.body[start:end]], current)
 
 class StatusRaceTests(unittest.TestCase):
     def test_approval_read_is_exact_guarded_bytes_and_drift_rejected(self):
