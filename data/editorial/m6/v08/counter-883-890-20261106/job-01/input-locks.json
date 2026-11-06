@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "artifact_type": "m6-continuous-scene-counter-review-input-locks",
+  "task_id": "01a1af62-e36f-7390-9379-c24d2b64bb44",
+  "role": "counter-reviewer",
+  "date": "2026-11-06",
+  "package": "TR-V08",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v08/counter-883-890-20261106/job-01/stdout.jsonl",
+    "selector": "first host thread.started /thread_id",
+    "value": "01a1af62-e36f-7390-9379-c24d2b64bb44",
+    "not_frozen": "Host log is mutable and is neither edited nor included in output locks; no owner/environment ID used."
+  },
+  "visible_requested_configuration": {
+    "model": "gpt-6-astra",
+    "effort": "xhigh",
+    "service_tier": "default",
+    "evidence": "data/editorial/m6/v08/counter-883-890-20261106/job-01/request.json",
+    "selector": "requested_model, requested_effort, args model/model_reasoning_effort/service_tier",
+    "limit": "Requested launch configuration only; no hidden backend telemetry assertion; host request not frozen."
+  },
+  "producer_task_id": "/root/m6_v01_adjudicator_astra",
+  "adjudicator_task_id": null,
+  "responsibility": "Independent C only; a distinct A is to be assigned by root 01a0b8cd-4168-7bb2-a7fd-afa33b150d85. Original M5 and inherited nomenclature P/C/A retain their actual responsibility.",
+  "m5_accepted_commit": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+  "producer_originals": [
+    {
+      "path": "data/editorial/m6/v08/read-883-890-20261106/producer-reading.md",
+      "bytes": 22772,
+      "sha256": "35D53512F2B27F33607177CF6DC9ABAEDDACAD320A01E423B097A5E593512759"
+    },
+    {
+      "path": "data/editorial/m6/v08/read-883-890-20261106/changes.json",
+      "bytes": 2117,
+      "sha256": "6BBBB7DEB946948C0A85CB28703904FB0D9A097F57765F5704CD59CEB902E7E1"
+    },
+    {
+      "path": "data/editorial/m6/v08/read-883-890-20261106/input-locks.json",
+      "bytes": 46332,
+      "sha256": "61B6308A9EAD767BFA43869C47C744F3A8E2F636FDE34483164E9CC8196CB0A2"
+    },
+    {
+      "path": "data/editorial/m6/v08/read-883-890-20261106/output-locks.json",
+      "bytes": 4211,
+      "sha256": "5A3BF87BD6D71A9DD9C7EB82AE6CCC0BDEC850EBDA058B2502F0879059FCE2F2"
+    }
+  ],
+  "referenced_exact_input_set": {
+    "manifest": {
+      "path": "data/editorial/m6/v08/read-883-890-20261106/input-locks.json",
+      "bytes": 46332,
+      "sha256": "61B6308A9EAD767BFA43869C47C744F3A8E2F636FDE34483164E9CC8196CB0A2"
+    },
+    "selector": "/files/0 through /files/73 inclusive",
+    "entry_count": 74,
+    "verification": "All 74 direct entries independently byte/SHA verified through their exact reader. This is not a recursive audit of every path embedded in old locked prose.",
+    "identity_reader": "Each selected /files/i supplies the actual domain path, bytes, sha256 and current-file or explicit git-show reader. For reading views, also consume its original and source_git_commit. No alternate path lookup or new relocation map.",
+    "reading_scope": "reading-scope.md; C personally read the stated scopes and the complete assigned candidate, not merely the P reading assertions.",
+    "scope_overrides": {
+      "0-3": "All four rule/style/taste files fully read by this C; not inherited personal reading from P.",
+      "6-13": "Actual candidate bases read directly at the explicit Git commit in candidate_base; current-file bytes also compared equal.",
+      "33-34": "TITLES 220 and 221 complete current P entries and matching A entries additionally read.",
+      "65": "1-28,49-62,67-74,79-100,127-143 and terminal LF; declared line144 is EOF empty field.",
+      "66": "1-77,129-151 and terminal LF; declared line152 is EOF empty field."
+    }
+  },
+  "candidate_base": {
+    "git_commit": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "reader": "git show <commit>:<path>, read-only",
+    "units": [
+      {
+        "unit": "SU-000883",
+        "path": "translation/en/units/SU-000883.json",
+        "bytes": 18463,
+        "sha256": "792CC5AD75000BE6A68BEC0709E4FC74886EB27910D447663D47487E7DD12F0B",
+        "paragraphs": 52,
+        "source_critical_sha256": "A554B9ABC45F36345154D2E6DFE298945772F83D085ECEF3ADA6F677EDF60E84"
+      },
+      {
+        "unit": "SU-000884",
+        "path": "translation/en/units/SU-000884.json",
+        "bytes": 17722,
+        "sha256": "ECD0B08AD3F1CC7C20162EE62AEAEEFE98D9AACC3F1A9AE79EABC6CACFCAD2B9",
+        "paragraphs": 51,
+        "source_critical_sha256": "33689A5616CF90CB9EB644BC9A22501D742F48EA894436D1FD0E528178C5B3F1"
+      },
+      {
+        "unit": "SU-000885",
+        "path": "translation/en/units/SU-000885.json",
+        "bytes": 18044,
+        "sha256": "73345FEFD1AFEC81D722FA3F396B33BEFAB8A84C870DF53FAB719B114337D452",
+        "paragraphs": 50,
+        "source_critical_sha256": "6A379CBFA1C55EE7DBA958FD81F849E0504601FAABEE934FA57FAEB3287FAF59"
+      },
+      {
+        "unit": "SU-000886",
+        "path": "translation/en/units/SU-000886.json",
+        "bytes": 18498,
+        "sha256": "D56A0ED4D46E3851711FC4B4C4AB0FDEBF026D21F325C48B38CDDD1AEE6CC4F6",
+        "paragraphs": 51,
+        "source_critical_sha256": "C63F52436B8BA9BAFE22E4F05CC6BFEEA39EA1CA90D957F4167B97A283D0B6F5"
+      },
+      {
+        "unit": "SU-000887",
+        "path": "translation/en/units/SU-000887.json",
+        "bytes": 19646,
+        "sha256": "0EF838CB4B5167906119822675238C74479D1BCF56A5FEAB49BB217E63373323",
+        "paragraphs": 57,
+        "source_critical_sha256": "E208BF9B88CC334DA383A0D69AA2BFFECD6990FB64C1351A3A286E62E6CE3A4D"
+      },
+      {
+        "unit": "SU-000888",
+        "path": "translation/en/units/SU-000888.json",
+        "bytes": 18890,
+        "sha256": "A54C36A65AC6CD6DF8E54321695AFC7E49188AD2227B95F44DC8848691E5A4A2",
+        "paragraphs": 55,
+        "source_critical_sha256": "F2128A14E16FE888DE81A0970C5BA2DEB298DC5A54473FC5860A2060084C7CE7"
+      },
+      {
+        "unit": "SU-000889",
+        "path": "translation/en/units/SU-000889.json",
+        "bytes": 14075,
+        "sha256": "E2C3B5FA6729140974DE3BDC27B1517350F7A6EE5B206716EB0546387212AABC",
+        "paragraphs": 41,
+        "source_critical_sha256": "41BB90F825BA7E517FA02E249313DF35BCB0A201387AE6A8DEC7F1558AC22BA2"
+      },
+      {
+        "unit": "SU-000890",
+        "path": "translation/en/units/SU-000890.json",
+        "bytes": 18760,
+        "sha256": "483C6205F610CA93B63CFD376093532F94DAFD08235624E651E8C21C2382C62B",
+        "paragraphs": 55,
+        "source_critical_sha256": "49B7D4492F8F901FECC5451376D0FC41BF40D769F2ABD0E1B934AE83B54B1D24"
+      }
+    ]
+  },
+  "candidate_delta": {
+    "manifest_file": {
+      "path": "data/editorial/m6/v08/read-883-890-20261106/changes.json",
+      "bytes": 2117,
+      "sha256": "6BBBB7DEB946948C0A85CB28703904FB0D9A097F57765F5704CD59CEB902E7E1"
+    },
+    "selector": "/changes/0",
+    "after_reader": "/changes/0/after full string",
+    "path": "translation/en/units/SU-000885.json",
+    "field": "/segments/17/en",
+    "target_segment_id": "SU-000885-T0018",
+    "source_paragraph_ids": [
+      "SU-000885-P0018"
+    ],
+    "source_critical_sha256": "05973C912B007BE62B0AF47D7856BB37DC9DF4FB2B05A047DC8B74FB7357663C",
+    "source_line": 56040,
+    "patch_ids": [],
+    "before_utf8_sha256": "133C9AFE975F29F6B9C7DEAC08C7F93A6EE23C80DD395067C76EAB5365D3FB00",
+    "after_utf8_sha256": "0BDCF02969409D655F609129DA1E1EA8C93AA2916665CA323AE3CA354465B2F0",
+    "invariant": "Only the exact en pointer changes; all 411 other en strings, eight titles, notes, source bindings, other fields and paragraph boundaries stay the base. No complete chapter mirror."
+  },
+  "source_carriers": [
+    {
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "bytes": 80836528,
+      "sha256": "BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD",
+      "scope": "SU-000883—SU-000890 complete IDs/zh_critical/patch_ids plus SU-000882-P0035—P0053 and SU-000891-P0001—P0004 interfaces; not full corpus read",
+      "reader": {
+        "kind": "current-file"
+      }
+    },
+    {
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "bytes": 1370066,
+      "sha256": "8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141",
+      "scope": "SU-000883—SU-000890 complete unit records and SU-000882/SU-000891 interface metadata",
+      "reader": {
+        "kind": "current-file"
+      }
+    }
+  ],
+  "source_reading": "Only assigned 412 zh_critical/patch/ID records and eight complete unit/title records, plus stated 23 interface paragraphs and two interface unit records. Whole carrier hash does not imply whole-corpus reading.",
+  "critical_text_identity_inherited": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+  "critical_text_identity_limit": "Inherited generated critical-text identity; this C did not rebuild or hash a complete generated corpus.",
+  "interfaces": [
+    {
+      "input_pointer": "/files/5",
+      "unit": "SU-000882",
+      "paragraphs": "P0035-P0053",
+      "count": 19,
+      "bytes": 19083,
+      "sha256": "22055987E08AB285A35BF6ED80BC63944380C0935162D0B0538CA2432F719136"
+    },
+    {
+      "input_pointer": "/files/14",
+      "unit": "SU-000891",
+      "paragraphs": "P0001-P0004",
+      "count": 4,
+      "bytes": 19845,
+      "sha256": "4BABB4F9687C67DA6D26A80C41B8066C9138117BFCE6813A6F23902AA362D210"
+    }
+  ],
+  "necessary_judgment_readers": {
+    "yunque_complete_chain": "Referenced input /files/15-18, complete P/P2/C/A; original identities remain theirs.",
+    "wanglin_current_complete": "/files/41 /item_records/6; /files/42 /item_reviews/6; /files/43 /item_adjudications/6.",
+    "wanglin_necessary_history": "/files/56 complete; /files/57 explicit 242df26b1efe6139c420bf3d34b7f1e602ccaccb same-path Git bytes, physical JSONL line7 /full_inherited_P_line only.",
+    "selected_current_roots": "Producer input /selected_current_judgment_reading/0-11: exact 63 indices and listed fields, full matching A entries; actual uses independently reviewed within assigned candidate.",
+    "existing_view_reader": "scripts/judgment_references.py:read_judgment_view; each view original path/bytes/SHA and source_git_commit verified, no old tree restoration.",
+    "necessary_original_lines": "Referenced input /files/44-55,58-61,64-66,69-73: all complete specified physical lines; EOF clarifications above.",
+    "inherited_scope_limit": "Unchanged valid original conclusions, conditions, uses, voices and actual P/C/A remain inherited. Not a claim that C reread their entire whole-book evidence or newly adjudicated those packages."
+  },
+  "actual_reading": {
+    "bilingual_paragraphs": 412,
+    "separate_continuous_candidate_english_segments": 412,
+    "titles": 8,
+    "unit_notes": 8,
+    "segment_notes_present": 0,
+    "full_shared_m5_notes": true,
+    "additional_interface_paragraphs": 23,
+    "scope_record": "reading-scope.md"
+  },
+  "narrow_verification": {
+    "base_current_equals_pinned_git": true,
+    "paragraph_ids_order_and_source_hashes": 412,
+    "candidate_delta_count": 1,
+    "other_en_unchanged": 411,
+    "titles_and_notes_unchanged": 8,
+    "all_other_fields_unchanged": true,
+    "source_anchor_verified": true,
+    "scope": "narrow in-memory verification; no source rebuild, formal writes, global QA or tests"
+  },
+  "literary_disposition_reader": "counter-review.md",
+  "limits": [
+    "C recommendation only; no acceptance or installation.",
+    "No extra English replacement, source emendation or new dependent hold.",
+    "Source losses, mandatory notes, existing three source uncertainties and naming conditions retained; M5 note misreference at SU887-P18 is explicitly rejected in C reasoning without altering its locked original.",
+    "Only four permitted job outputs; no receipts, formal unit changes, Git writes, helpers, automation, M7 or remote work."
+  ]
+}
