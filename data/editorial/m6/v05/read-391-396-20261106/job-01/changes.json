@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "producer-confirmed exact candidate; independent C/A pending",
+  "task_id": "01a1ae5a-ea30-7e80-a53a-e5d26bf5e7df",
+  "package": "TR-V05",
+  "scope": {
+    "source_unit_ids": [
+      "SU-000391",
+      "SU-000392",
+      "SU-000393",
+      "SU-000394",
+      "SU-000395",
+      "SU-000396"
+    ],
+    "expected_paragraphs": 441
+  },
+  "base_git": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+  "unchanged_text": "Exact baseline target bytes listed in input-locks.json; apply only explicitly listed segment edits.",
+  "changes": [
+    {
+      "target_path": "translation/en/units/SU-000391.json",
+      "target_segment_id": "SU-000391-T0037",
+      "field": "en",
+      "source_paragraph_ids": [
+        "SU-000391-P0037"
+      ],
+      "before": "An immense crash echoed over the entire planet. As though ripped apart by invisible hands, the golden net split in two.",
+      "after": "An immense crash echoed over the entire planet. As though ripped apart by a pair of huge invisible hands, the golden net split in two.",
+      "change_kind": "source_detail",
+      "reason": "原文一双无形大手的成对与巨大尺度在旧句未完整显露；补回比况中的pair/huge，不把无形巨手写成实际出现，也不提前P36破网结果。",
+      "source_paragraph_sha256": "F358E0E56D29E2EC03E19490A58A4EDCEDBDCFE7B795CF5AB3F2EC8B39ABE0C5"
+    },
+    {
+      "target_path": "translation/en/units/SU-000392.json",
+      "target_segment_id": "SU-000392-T0016",
+      "field": "en",
+      "source_paragraph_ids": [
+        "SU-000392-P0016"
+      ],
+      "before": "As the Immortal-Forsaken Clan went into action, four spell adepts above the nine-leaf rank appeared among them. With strength comparable to cultivators at the Tripod-Questioning Stage, they fought a bitter, protracted war against the planet's cultivation countries.",
+      "after": "As the Immortal-Forsaken Clan went into action, four spell adepts at or above the nine-leaf rank appeared among them. With strength comparable to cultivators at the Tripod-Questioning Stage, they fought a bitter, protracted war against the planet's cultivation countries.",
+      "change_kind": "logical_boundary",
+      "reason": "九叶以上包含九叶；above严格排除九叶，改at or above。四人数量、当句与问鼎强度比较以及spell adept职类不变；不外推统一跨体系等级表。",
+      "source_paragraph_sha256": "0EC9A79163B8EC712FE21687F2A07A1F9EAEC7406D883051E5AAFB69638D65E1"
+    },
+    {
+      "target_path": "translation/en/units/SU-000394.json",
+      "target_segment_id": "SU-000394-T0030",
+      "field": "en",
+      "source_paragraph_ids": [
+        "SU-000394-P0030"
+      ],
+      "before": "Zhou Ru was about to speak again when a breeze stirred around them, warm against the skin. She paused and looked about. “Little White, isn't it strange?” she said quietly. “Every three or five days or so, this warm breeze comes along. Whenever it blows over me, I feel warm inside too. I don't get hungry, even without eating.”",
+      "after": "Zhou Ru was about to speak again when a breeze stirred around them, warm against the skin. She paused and looked about. “Little White, isn't it strange?” she said quietly. “Every three to five days or so, this warm breeze comes along. Whenever it blows over me, I feel warm inside too. I don't get hungry, even without eating.”",
+      "change_kind": "temporal_expression",
+      "reason": "三五天是约三至五天的频次，不是three or five的两个离散日数；改to并保or so的约略，不把温风改成持续作用。",
+      "source_paragraph_sha256": "CB128B0CE17C5D606EC8F4BFD71C50A201F455C0F0064F257D8DDFC8C74C0629"
+    },
+    {
+      "target_path": "translation/en/units/SU-000394.json",
+      "target_segment_id": "SU-000394-T0034",
+      "field": "en",
+      "source_paragraph_ids": [
+        "SU-000394-P0034"
+      ],
+      "before": "He looked up at the sky. His eyes were brighter than they had ever been, with a gaze that seemed able to pierce the human heart and see through to the essence of life and death.",
+      "after": "He looked up at the sky. His eyes were brighter than they had ever been, with a gaze that could pierce the human heart and see through to the essence of life and death.",
+      "change_kind": "narrative_modality",
+      "reason": "原文那是一种可以穿透人心、看破生死本质的目光为叙述性描写，未有似乎；移除seemed able的额外保留，保could所承的能力意象，不增另一个读心术名或已施术结果。",
+      "source_paragraph_sha256": "FDA45C4FC000DC900122F22F154E1B488768A7D1B29BB876286A0E7D509E0D7D"
+    },
+    {
+      "target_path": "translation/en/units/SU-000394.json",
+      "target_segment_id": "SU-000394-T0050",
+      "field": "en",
+      "source_paragraph_ids": [
+        "SU-000394-P0050"
+      ],
+      "before": "Had he known now, Wang Lin's journey to Heavenly Fortune Planet would have meant far more than a hundred years as a nominal disciple. He would become a true disciple, with certain privileges within the Tianyun School.",
+      "after": "If he knew of it now, Wang Lin's journey to Heavenly Fortune Planet would mean far more than a hundred years as a registered disciple. He would become a true disciple, with certain privileges within the Tianyun School.",
+      "change_kind": "governed_usage_and_time",
+      "reason": "记名弟子沿TITLES现行NOM-001991及完整当地准用恢复registered disciple，不能用nominal暗示徒有其名；保百年期限而不移入恒岳灰衣杂务。If he knew of it now / would mean也使现在的假设与将来赴星后果相接，原Had he known now / would have meant混成过去反事实。现时天运子并未获知，后果仍为假设。",
+      "source_paragraph_sha256": "6E0E2502EA2450523777F3AAA47176D34A9139D8B4D19C9EF28892110EEBACD1"
+    }
+  ],
+  "input_locks_path": "data/editorial/m6/v05/read-391-396-20261106/job-01/input-locks.json",
+  "not_a_full_volume_subject": true
+}

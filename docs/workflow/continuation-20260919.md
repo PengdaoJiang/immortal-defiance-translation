@@ -12,7 +12,7 @@
 
 ### 当前在办范围与技术交付
 
-四路文学 CLI 已于 2026-11-06 08:51（Asia/Shanghai）分别产生真实 `thread.started`、`turn.started` 并开始工作；显式执行 Astra／xhigh、ordinary，无 API-key 回退。下表是当前分片派工，不是新增验收层或文学接受。每片在既有卷包中滚动；未改 M5 原文、历史锁或正式状态。
+首批六份 P 已完成并本人冻结，覆盖31个正文单元／1946段及全部23项metadata；主任务已接收，输入、候选锚点及真实身份的窄机械核验通过。下表保留准确P入口；完整文学判断仍由实际C/A负责。文学 CLI 显式执行 Astra／xhigh、ordinary，无 API-key 回退，启动参数已核；不冒独立服务端遥测。M5归档和历史锁不改。
 
 | 范围与下一安全交付 | 实际任务 | 当前领域原件目录 |
 | --- | --- | --- |
@@ -23,9 +23,24 @@
 | TR-V04，SU186—191，537 段；滚动新增卷首片，锁定 P 交不同 C | `01a1ae5a-ea2f-7f33-bc75-04f417840f64` | `data/editorial/m6/v04/read-186-191-20261106/job-01/` |
 | TR-V05，SU391—396，441 段；滚动新增卷首片，锁定 P 交不同 C | `01a1ae5a-ea30-7e80-a53a-e5d26bf5e7df` | `data/editorial/m6/v05/read-391-396-20261106/job-01/` |
 
-技术辅助 `/root/m6_entry_support_sol`（6.1 Sol／xhigh）已交[现有接口与首批输入说明](../../data/editorial/m6/technical-20261106/package-interface-and-first-inputs.md)并停下：首批19单元hash、完整分母、领域读者均已窄核，无需恢复旧build地址。`notes`属于文学subject；分片不得提前登记整卷in-review/approved。该技术结论不代文学审读。
+2026-11-06 09:31（Asia/Shanghai）接续点：
 
-当前六路文学在办，共31个正文单元／1946段及23项元数据；以上是已派范围，不能计作审读完成。六进程的实际启动参数与Astra／xhigh请求一致，属于本机配置核验，不冒独立服务端身份证明。CLI由当前会话65907／11211／38770／43442／71790／17007承接；会话号仅供本轮接续，持久依据为各目录实际request／stdout与确认稿。辅助不写正式译文或表、不配ID、不派生；主任务唯一合成、登记和Git出口。就绪后滚动增加独立C/A及下一连续场景，辅助合计不超过16，不预建等待任务。
+| 卷包 | 首片独立链当前状态 | 同卷下一连续片 |
+| --- | --- | --- |
+| TR-V01 | C `/root/m6_v01_counter_astra` 已完整审285段；A `/root/m6_v01_adjudicator_astra`已报告接受六改及279未改段，保留两项解释限定，待主任务核接。C原件为 `v01/counter-001-006-20261106/`，A为 `v01/adjudication-001-006-20261106/` | SU7—14／256段的P `01a1ae69-228b-7113-9450-760fd72952f1` 已报告冻结，`v01/read-007-014-20261106/job-01/`待接收交不同C |
+| TR-V02 | C `01a1ae67-33d3-7300-a612-e813929995b4` 已完整审255段，无必修；A `01a1ae78-ac61-7ef2-9fb0-35634cc527f9` 在 `v02/adjudication-057-063-20261106/job-01/` 实际启动 | SU64—70／320段，P `01a1ae69-228a-7c20-9a21-afa719c28c1e` 在 `v02/read-064-070-20261106/job-01/`在办 |
+| TR-V03 | C `01a1ae67-33dd-7c41-9c6a-2b63c8169b39` 已完整审428段，四改支持，SU128P35新增一处必修。`/root/m6_v01_counter_astra`现仅在不重叠V03范围作局部后继P，写 `v03/revision-SU128-P35-20261106/`；不冒原CLI P身份，不担本链C/A | SU132—139／380段的P `01a1ae69-228b-7761-b831-2136b1a39834` 已报告冻结，`v03/read-132-139-20261106/job-01/`待接收交不同C |
+| TR-V04 | C `01a1ae73-0a29-70d1-a73f-3827bacd287a` 在 `v04/counter-186-191-20261106/job-01/`完整审537段 | SU192—195／529段，P `01a1ae78-ac5f-74d0-a24e-53da4ffd5067` 在 `v04/read-192-195-20261106/job-01/`实际启动 |
+| TR-V05 | C `01a1ae73-3235-77a2-babf-5cedf453f5c9` 在 `v05/counter-391-396-20261106/job-01/`完整审441段 | SU397—403／451段，P `01a1ae78-ac5f-7b52-859c-db6242e115e3` 在 `v05/read-397-403-20261106/job-01/`实际启动 |
+| TR-META | C `/root/m6_metadata_counter_astra`与A `/root/m6_metadata_adjudicator_astra`均完整审23项；A已接受准确候选，原件在 `metadata/adjudication-20261106/`，output-lock SHA `6B5658E5E0660C2DFF370927BEA9468D5A62B58419D780CE514C16BA7F7FE663` | 主任务待完成现有subject读取器的受控字段兼容、正式登记/QA/安装；目前尚未升级正式包状态 |
+
+表内短路径均接 `data/editorial/m6/`。首片C原件分别在同卷 `counter-057-063-20261106/job-01/`、`counter-126-131-20261106/job-01/`等所列领域。SU128P35只须去掉英文无据的神奇程度排序，不改中文或重开上游；另保留C对M5说明第43行“吞丹/吐还”误记不入SU129事实的限定，旧原件不改。其余已读未变范围及真实原责任继续继承，不把一处返修扩成全片重审。
+
+技术辅助 `/root/m6_entry_support_sol`（6.1 Sol／xhigh）已交[接口说明](../../data/editorial/m6/technical-20261106/package-interface-and-first-inputs.md)、[首三份P接收](../../data/editorial/m6/technical-20261106/first-three-producer-reception.md)及[V04/V05接收与metadata登记说明](../../data/editorial/m6/technical-20261106/v04-v05-producer-reception-and-metadata-registration.md)。当前只修现有subject reader对原P已确认的 `candidate_subject_sha256` 的有界兼容，不冒名续起ephemeral P、不回写锁稿、不以字段拼写要求重审文学。`notes`仍属于文学subject；兼容不替代真实P/C/A、实际subject重算与安装核验。
+
+主任务已核首片C：metadata 3输出/47输入；V01 3输出/36当前＋6明确Git输入；V02 3输出/60输入；V03 3输出/39输入。V03输入锁的 `inputs` 是对 `files` 的说明对象，消费其明确39件 `files`，不改原锁或强套同名数组。metadata A的3输出/51输入亦核合。哈希通过不是文学接受；分片不提前登记整卷in-review/approved。用户补授权只限必要项目档案当前用户读权限；示例M2-N1-0001.counter-review.json已可读，Git blob与676基底同为 `4bded10c12f05ee480149a30f65c4c05e6067c79`，本次未作ACL修改。
+
+原生与CLI按就绪工作滚动，辅助合计不超过16，不预建等待任务。已完成进程不重跑；持久身份和结果以各领域准确request、公开thread.started及本人确认稿为准。辅助不写正式译文或表、不配ID、不派生；主任务唯一合成、登记和Git出口。
 
 ### 阶段边界与源疑
 - 技术接续复用 `python -X utf8 -B scripts/novel_pipeline.py milestones --m6-only`，不走 `--refresh` 的全局旧史重建。它核 M5 不可变归档与当前 M6 稿，输出 `entry_authorized=true` 只代表阶段前置通过；M6 尚未接受时退出码 2 是未完成状态，不是要求重开 M5。M6 改稿后的 M5 历史状态读取此输出的 `upstream_m5`，不用旧 `--m5-only` 对当前改稿重判原初稿。默认 `freeze-stage M6` 已接同一有界入口、有效根和输出回滚，只有真正满足原 M6 出口条件才可冻结；不要在开工时运行冻结命令。冻结不是文学接受，最终三身份与审批锁仍独立保留。旧 `--m3-evidence-commit` 是显式全局诊断，不作为正常 M6 接续或失败兜底。
