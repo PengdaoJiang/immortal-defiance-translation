@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "package": "TR-V04",
+  "role": "final-adjudicator",
+  "adjudicator_task_id": "01a1af2a-c44a-7b11-abda-789f875995de",
+  "date": "2026-11-06",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v04/adjudication-196-200-20261106/job-01/stdout.jsonl",
+    "reader": "首条 type=thread.started 的 thread_id；追加中的宿主日志不锁为固定输入字节",
+    "thread_id": "01a1af2a-c44a-7b11-abda-789f875995de"
+  },
+  "scope": {
+    "source_unit_ids": [
+      "SU-000196",
+      "SU-000197",
+      "SU-000198",
+      "SU-000199",
+      "SU-000200"
+    ],
+    "paragraph_counts": [
+      99,
+      47,
+      150,
+      91,
+      101
+    ],
+    "bilingual_paragraphs": 488,
+    "separate_continuous_english_paragraphs": 488,
+    "titles": 5,
+    "unit_notes": "完整读取同一领域原件",
+    "segment_notes_count": 0,
+    "interface_only_paragraphs": 11,
+    "neighbor_acceptance": false
+  },
+  "accepted_m5_baseline": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+  "effective_role_chains": [
+    {
+      "role": "original-producer",
+      "task_id": "01a1aece-5dde-7f92-bff2-add001077b7e",
+      "manifest": {
+        "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/output-locks.json",
+        "bytes": 2972,
+        "sha256": "BD2E309CA9D37B5C1376693EA1325C606667722498DC81F996FDFF8E95989EF3"
+      },
+      "reader": "/files 全部三件的 path/bytes/sha256；三件及 manifest 均全文实读并按原格式核验"
+    },
+    {
+      "role": "original-counter-reviewer",
+      "task_id": "01a1aee6-fc00-7363-99f2-a0df572ade98",
+      "manifest": {
+        "path": "data/editorial/m6/v04/counter-196-200-20261106/job-01/output-locks.json",
+        "bytes": 2766,
+        "sha256": "1E58724E889B043B030E56E68D6BF92CF4236CDCF7A00EC086C4817FC78E0648"
+      },
+      "reader": "/locked_outputs 全部三件；三件及 manifest 均全文实读并核验"
+    },
+    {
+      "role": "revision-producer",
+      "task_id": "01a1af02-0084-7182-b141-fdb9c41bc7c7",
+      "manifest": {
+        "path": "data/editorial/m6/v04/revision-SU200-P101-20261106/job-01/output-locks.json",
+        "bytes": 3843,
+        "sha256": "D120D0551FAAD2D71B1B8CC4FDD19B18D582AEC496284CB556C5159363775880"
+      },
+      "reader": "/locked_outputs 全部三件；三件及 manifest 均全文实读并核验"
+    },
+    {
+      "role": "revision-counter-reviewer",
+      "task_id": "01a1af13-a92f-72e2-8c6e-c147f2556d11",
+      "manifest": {
+        "path": "data/editorial/m6/v04/revision-SU200-P101-counter-20261106/job-01/output-locks.json",
+        "bytes": 3998,
+        "sha256": "4CE898219826B712CDBB1DDD57717E782C31C277D097CB4048803AF75A8B8030"
+      },
+      "reader": "/locked_outputs 全部三件；三件及 manifest 均全文实读并核验；不误用 /files"
+    }
+  ],
+  "necessary_originals_identity_manifest": {
+    "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/input-locks.json",
+    "bytes": 28410,
+    "sha256": "ED29456FABB11962CBC49517A2E1832F1061E8BDD5DAE807281D0FD1A9D41337"
+  },
+  "candidate": {
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "base_identity_reader": "necessary_originals_identity_manifest /target_units：五条 path、bytes、sha256、source_critical_sha256。使用明确 Git 原字节，不依赖当前五工作文件状态。",
+    "deltas": [
+      {
+        "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/changes.json",
+        "bytes": 7373,
+        "sha256": "61A4108CFA1E1B2DF613EAB02D27C8EE86E27E3C29343485859CC225ABD28713",
+        "reader": "/changes 全部七项完整 before/after"
+      },
+      {
+        "path": "data/editorial/m6/v04/revision-SU200-P101-20261106/job-01/changes.json",
+        "bytes": 2071,
+        "sha256": "73348C93541BDF9755DF795880B9FB284B67B273C972595A5862B0BD4C9F2BB5",
+        "reader": "/changes/0 唯一完整 before/after；/segments/100/en"
+      }
+    ],
+    "method": "按 path、target_segment_id、source_paragraph_ids 与完整 before 精确匹配，先原七改、再新一改，仅置 en 为完整 after；其余480段、五题、notes及所有非en字段保持。候选只在内存合成。",
+    "changed_target_segment_ids": [
+      "SU-000196-T0047",
+      "SU-000198-T0080",
+      "SU-000198-T0090",
+      "SU-000199-T0001",
+      "SU-000200-T0001",
+      "SU-000200-T0072",
+      "SU-000200-T0092",
+      "SU-000200-T0101"
+    ],
+    "changed_count": 8,
+    "unchanged_count": 480,
+    "p101_source": {
+      "paragraph_id": "SU-000200-P0101",
+      "zh_critical_sha256": "83367B3CCADCBFA11C4E5C41185E4AE3DA399647E7003E209CF46BD87E3860B4",
+      "patch_ids": []
+    }
+  },
+  "necessary_originals_readers": [
+    {
+      "pointer": "/chinese_source_files",
+      "reader": "两件完整文件身份；paragraphs 只按段ID读本片488及接口11的zh_critical/patch_ids；source-units读本片五条完整记录。source_line非物理行。"
+    },
+    {
+      "pointer": "/seam_inputs",
+      "reader": "当前安装195P92—96与201P1—6；所列whole-unit字节/SHA限定输入，未接受邻章。"
+    },
+    {
+      "pointer": "/authority_and_editorial_inputs",
+      "reader": "规范四件全文、卷registration全文、dossier限定行、production-notes全文、voice-gaze限定行及十九载体；实际行域见reading-scope.md。"
+    },
+    {
+      "pointer": "/effective_local_chain_inputs",
+      "reader": "五条issue下的files：5+5+7+6+4=27件全部全文；读取实际最终P/C/A和撤回、纠正、完整注，不复制旧整表。"
+    },
+    {
+      "pointer": "/nomenclature_readers",
+      "reader": "四reader元数据；各pinned_original的明确Git340d9c4e502b9ae3a60f0f9593f50b4d82941674字节及指定记录；0080排除大型嵌套历史数组的读域限制详见reading-scope.md。"
+    },
+    {
+      "pointer": "/nomenclature_current_adjudications",
+      "reader": "ARTIFACTS10、TECHNIQUES14/374、PLACES267相应item_adjudications完整记录。"
+    },
+    {
+      "pointer": "/nomenclature_necessary_originals",
+      "reader": "十八件按reading-scope.md列明行域读完整相关记录并核身份；0080 representation A全文；非全包阅读/重审。"
+    },
+    {
+      "pointer": "/luo_yue_actual_use_original",
+      "reader": "明确Git340d9c4e502b9ae3a60f0f9593f50b4d82941674的准确原件，L43/44/530/531/1015/1016六条完整记录。"
+    }
+  ],
+  "additional_direct_input": {
+    "path": "data/editorial/m5/local-20261025/su200-202-draft/original-evidence/m3-final-four-repairs-c-20261018/production-notes-SU201.md",
+    "bytes": 4421,
+    "sha256": "A26DD07F371D4608239112093DF83F3431E755AD7FE06AD4DDA366D8B80E4D15",
+    "reader": "全文；仅消费201P1—6接口必要条件。保留新P旧地址读取失败及旧锁，不恢复旧build、不重签。"
+  },
+  "mandatory_note_reader": "necessary_originals_identity_manifest /authority_and_editorial_inputs/6，production-notes.md的L321—323完整SU198P148 mandatory source-conflict note；63364B/62A40515CCC15DED106CBF19334015621ABA8CFBC1320475E8FF577576FDE525。本文概要不能代注。",
+  "scope_and_storage_limits": [
+    "所有锁定manifest及上述所选直接原件或明确Git原字节已读取核验；引用旧整表不代替实际阅读。文件SHA不扩张read_scope。",
+    "仅四个指定M6锁manifest通过各自files/locked_outputs读取选定必要输入；不递归把继承artifact里的每条旧路径变成新运行依赖。",
+    "完整旧P/C/A保持原字节、真实责任与未决；M5 accepted不代替M6文学裁决。",
+    "前三件自有最终输出本人完整回读后另锁；本输入表没有锁临时build、整章镜像或追加宿主日志。",
+    "未重建源、全库QA、全球hash寻址、外查、推送或Git改动；全部持久路径为项目相对路径。"
+  ]
+}

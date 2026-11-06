@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "role": "delegated independent final adjudication",
+  "adjudicator_task_id": "01a1af2a-ec3d-7662-8ad7-24e26941d9f5",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v13/adjudication-1992-1995-20261106/job-01/stdout.jsonl",
+    "selector": "first thread.started event /thread_id",
+    "thread_id": "01a1af2a-ec3d-7662-8ad7-24e26941d9f5",
+    "host_maintained": true,
+    "entire_mutable_log_not_hashed": true
+  },
+  "role_chain": [
+    {
+      "role": "original M6 producer",
+      "task_id": "01a1aeda-b360-7f80-b4f3-b9f918ebf0b6",
+      "directory": "data/editorial/m6/v13/read-1992-1995-20261106/job-01",
+      "output_lock_array": "outputs"
+    },
+    {
+      "role": "original M6 counter-reviewer",
+      "task_id": "01a1aeec-8fa7-7d10-9ecb-ddfa84f5cceb",
+      "directory": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01",
+      "output_lock_array": "frozen_outputs"
+    },
+    {
+      "role": "five-anchor successor producer",
+      "task_id": "01a1af02-009a-7ea1-9c18-7164f4a4d66f",
+      "directory": "data/editorial/m6/v13/revision-1992-1993-measures-20261106/job-01",
+      "output_lock_array": "frozen_outputs"
+    },
+    {
+      "role": "five-anchor successor counter-reviewer",
+      "task_id": "01a1af13-d0f0-7a31-ade8-86e5839670f3",
+      "directory": "data/editorial/m6/v13/revision-1992-1993-measures-counter-20261106/job-01",
+      "output_lock_array": "frozen_outputs"
+    }
+  ],
+  "role_identity_reader": "Each directory/stdout.jsonl first thread.started /thread_id read; all four identities and this A distinct. Host logs are identity selectors, not frozen whole-log dependencies.",
+  "accepted_M5_revision": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+  "exact_target_base_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+  "source_corpus_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+  "source_identity_limit": "Assigned corpus identity inherited; no corpus rebuild. The retained source files and selected four complete unit records and 221 zh_critical paragraphs were read and their direct identities verified. source_line is not physical JSONL line.",
+  "scope": {
+    "package": "TR-V13",
+    "units": [
+      "SU-001992",
+      "SU-001993",
+      "SU-001994",
+      "SU-001995"
+    ],
+    "paragraph_counts": [
+      52,
+      50,
+      64,
+      55
+    ],
+    "total_paragraphs": 221,
+    "new_bilingual_paragraphs_read": 221,
+    "separate_continuous_English_paragraphs_read": 221,
+    "titles": 4,
+    "unit_notes": 4,
+    "whole_segment_notes": 11,
+    "missing_segment_note_keys": 210,
+    "adjacent_source_or_English_paragraphs_read": 0
+  },
+  "input_identity_table_reference": {
+    "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/input-locks.json",
+    "bytes": 28530,
+    "sha256": "4DA02EFC86A0E66B62888C1B334CAD84416F367880643DAD352D4235DFB44C9E",
+    "pointer": "/files",
+    "records": 53,
+    "projection": "Reuse exact path, bytes, sha256, reader and optional git_revision from all 53 records. Do not import the old C's read_scope as this A's reading claim.",
+    "reader": "Read this retained JSON once, then the named domain originals directly. For records 6/8/10/12 use git show edb8cca217b424e02b647f79716cbddfaba9e7fc:<path>, not working tree or old build addresses.",
+    "actual_reading_scope": "This job reading-scope.md gives this A's actual full and selected reading. Records 0-3 full; 4-5 selected four units/221 paragraphs; 6/8/10/12 all fields and eight-change candidate; 7/9/11/13 full; 14 L1-45; 15-40 full; 41 non-actual_uses fields of items0/2/5 plus selected navigation/priority/override limits; 42-43 items0/2/5 full; 44 candidates of items0/2/5 full; 45 L16,54-63,99-103; 46 L49; 47 full; 48-51 full; 52 physical record7 metadata/overlays and current_content_utf8 L951-960."
+  },
+  "additional_direct_inputs": [
+    {
+      "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/counter-review.md",
+      "bytes": 18795,
+      "sha256": "E42110F333E0952C512D1E5616E0C33E50E13C7DB50747BAAB6B97730D7999E4",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/reading-scope.md",
+      "bytes": 10220,
+      "sha256": "CF5002FC3913D1BD7CB5261ED726041369D4FA1F65A44F52D07D865A8A09A818",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/input-locks.json",
+      "bytes": 28530,
+      "sha256": "4DA02EFC86A0E66B62888C1B334CAD84416F367880643DAD352D4235DFB44C9E",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/output-locks.json",
+      "bytes": 5007,
+      "sha256": "06C580588553894153565953B7E9534BF081D879EE7114FB8BD1787E2882F3B6",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/revision-1992-1993-measures-20261106/job-01/producer-reading.md",
+      "bytes": 13144,
+      "sha256": "6DDD3AE400BDCE5C9F280C163F49DB253321D4E9C1A0B9365A55B4070DDBC8A7",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/revision-1992-1993-measures-20261106/job-01/changes.json",
+      "bytes": 6929,
+      "sha256": "10CBBCC64BA44D6B7A8DCFD107AF25774E04C1AFEC97646CCF5691BB92827BD2",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/revision-1992-1993-measures-20261106/job-01/input-locks.json",
+      "bytes": 22197,
+      "sha256": "288B772C1A229E203C71597194BC9DE7B8DC8CE35F21899CC818F3C964A1B747",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/revision-1992-1993-measures-20261106/job-01/output-locks.json",
+      "bytes": 4933,
+      "sha256": "43A02EB65C40BC7DF64E10B6F307B53BA4134EAB62822B129C7D6C643F81F0C5",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/revision-1992-1993-measures-counter-20261106/job-01/counter-review.md",
+      "bytes": 12843,
+      "sha256": "7CD68CC8E5BA6C38F49C249C54C5646BCCE1BB882FF28809DA9561EC23A3477D",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/revision-1992-1993-measures-counter-20261106/job-01/reading-scope.md",
+      "bytes": 7981,
+      "sha256": "D6F22D17A85762DA12B5B233FD6721B046D1F94CB3E7E89233CEE3ED9206221E",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/revision-1992-1993-measures-counter-20261106/job-01/input-locks.json",
+      "bytes": 11646,
+      "sha256": "DF44D445206360F29782B416275E0F0B90FED7E2416A0191DEC8DD8CA8C5B881",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/editorial/m6/v13/revision-1992-1993-measures-counter-20261106/job-01/output-locks.json",
+      "bytes": 4387,
+      "sha256": "C0357CD4CF6C40290B79BD5122EBC3AA965DE1455032FC7A8F1ACD90201E7D24",
+      "reader": "retained domain original; UTF-8 JSON/text",
+      "read_scope": "full"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-PROJECT.final-revision-20261018/installation-evidence/source-delivery/two-scopes-sol-20261013-job-01/package-inventory.json",
+      "bytes": 213359,
+      "sha256": "42C8104911C54442098A9D5B90913A14C6F61181E787C75A157C9920070B5D89",
+      "reader": "retained domain original; JSON pointer",
+      "read_scope": "/8/first_item/exact_current_projection/rendering_candidates/first full only"
+    }
+  ],
+  "candidate_recipe": {
+    "base_reader": "git show <exact_target_base_revision>:translation/en/units/SU-001992.json through SU-001995.json; no checkout",
+    "delta_inputs": [
+      {
+        "path": "data/editorial/m6/v13/read-1992-1995-20261106/job-01/changes.json",
+        "bytes": 3897,
+        "sha256": "84A1EE6542B412A75402493328B87DE0D51D0523370F2AB024FBC4F71896264E",
+        "pointer": "/changes",
+        "count": 3,
+        "anchors": [
+          "SU-001994-P0029",
+          "SU-001994-P0032",
+          "SU-001995-P0040"
+        ]
+      },
+      {
+        "path": "data/editorial/m6/v13/revision-1992-1993-measures-20261106/job-01/changes.json",
+        "bytes": 6929,
+        "sha256": "10CBBCC64BA44D6B7A8DCFD107AF25774E04C1AFEC97646CCF5691BB92827BD2",
+        "pointer": "/changes",
+        "count": 5,
+        "anchors": [
+          "SU-001992-P0004",
+          "SU-001992-P0008",
+          "SU-001993-P0004",
+          "SU-001993-P0006",
+          "SU-001993-P0020"
+        ]
+      }
+    ],
+    "method": "In memory, validate full before, target_segment_id, source_paragraph_ids and en pointer. Encode before/after with json.dumps(ensure_ascii=False); require one exact before JSON-string occurrence and replace once in pinned bytes. Parse and verify all non-en values and key sets unchanged.",
+    "exact_four_candidate_identities_reference": {
+      "path": "data/editorial/m6/v13/revision-1992-1993-measures-20261106/job-01/input-locks.json",
+      "bytes": 22197,
+      "sha256": "288B772C1A229E203C71597194BC9DE7B8DC8CE35F21899CC818F3C964A1B747",
+      "pointer": "/review_reconstruction",
+      "records": 4,
+      "fields": "path, base_bytes, base_sha256, review_reconstruction_bytes, review_reconstruction_sha256, source_unit_critical_sha256, new_P_en_changes, prior_P_en_changes"
+    },
+    "all_four_reconstructed_identities_independently_matched": true,
+    "no_candidate_file_written": true,
+    "identity_limit": "These bind the exact literary reading candidate, not a new formal installation serialization."
+  },
+  "narrow_verification": {
+    "direct_unique_file_identities_verified": 66,
+    "retained_table_records": 53,
+    "additional_direct_records": 13,
+    "complete_M6_chain_files_read": 16,
+    "exact_git_bases": 4,
+    "nonoverlapping_en_changes": 8,
+    "other_en_unchanged": 213,
+    "all_non_en_values_and_key_sets_unchanged": true,
+    "ordered_unique_source_anchors": 221,
+    "old_effective_joint_EN_whole_string_and_SHA_matches_in_actual_A_originals": 27,
+    "required_segment_note_whole_string_and_SHA_matches_in_actual_A_originals": 11,
+    "unit_notes_unchanged": 4,
+    "notes_absence_preserved": 210,
+    "patched_source_records": {
+      "SU-001992-P0021": [
+        "PATCH-GLOBAL-0103"
+      ],
+      "SU-001993-P0031": [
+        "PATCH-GLOBAL-0056"
+      ],
+      "SU-001995-P0007": [
+        "PATCH-M1-FOR-F086"
+      ]
+    },
+    "not_a_literary_judgment_substitute": true
+  },
+  "disposition": "accepted exact eight-change combination, all 221 paragraphs and four titles with full notes and inherited limits",
+  "new_required_revisions": [],
+  "new_dependent_holds": [],
+  "reference_policy": "Selected necessary originals already reside in domain areas. Reuse the pinned identity table and exact candidate table without embedding whole prose or chains. No generic mirror, relocation alias, recursive old-path recovery or global hash search. Identity hashes cover whole files; actual reading remains bounded as explicitly stated.",
+  "limits": [
+    "All four roles' conclusions and actual uses are explicitly disposed in adjudication.md; this A's full reading is independent.",
+    "Old M5 P/C/A responsibilities remain inherited; their aliases or root IDs do not sign this A. M5 PROJECT acceptance does not substitute for M6 bilingual approval.",
+    "Keep all 11 full notes, 210 absent-note states, 1969/1810 bounded unresolved states and three terminal source uncertainties at2073/2074. No source conjectural repair.",
+    "No full-book research or source reading, external edition/catalog use, new web verification, whole-book QA or source regeneration.",
+    "Only root performs formal combination/ID/installation/receipts/Git. This A is ready for reception, not a fourth-judge request or whole-volume/stage acceptance.",
+    "Only the four authorized job files written through apply_patch. No helpers, automation, remote operation, M7 or efficiency research."
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "role": "adjudicator",
+  "adjudicator_task_id": "01a1af2d-424c-7e30-bfce-772616485b60",
+  "producer_task_id": "01a1af04-da74-7be2-ab1b-c6d36d283861",
+  "counter_reviewer_task_id": "01a1af16-3de4-7921-ab71-7182c7e2135a",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v07/adjudication-652-659-20261106/job-01/stdout.jsonl",
+    "record": "first thread.started",
+    "field": "thread_id",
+    "host_maintained": true,
+    "whole_stream_not_frozen": true,
+    "all_three_role_identities_verified_from_own_host_streams": true
+  },
+  "scope": {
+    "first_unit": "SU-000652",
+    "last_unit": "SU-000659",
+    "paragraph_counts": [64, 56, 47, 59, 63, 62, 60, 57],
+    "paragraph_count": 468,
+    "titles": 8,
+    "notes": "All unit notes and segment fields; complete shared production notes and inseparable SU659P54 note.",
+    "reading_record": "data/editorial/m6/v07/adjudication-652-659-20261106/job-01/reading-scope.md"
+  },
+  "direct_role_inputs": [
+    {
+      "path": "data/editorial/m6/v07/read-652-659-20261106/job-01/producer-reading.md",
+      "bytes": 15116,
+      "sha256": "71585BBFA5A966AFCF3DF1C66A839552CA7401AFB0688FD22B2ADC2ED890B692",
+      "read_scope": "complete"
+    },
+    {
+      "path": "data/editorial/m6/v07/read-652-659-20261106/job-01/changes.json",
+      "bytes": 8549,
+      "sha256": "C7DBB9A5F7075B0F410C35A1B58042A4B18B6AB32765CFDD7CAD24AC453B920F",
+      "read_scope": "complete; all six full before/after values and fields"
+    },
+    {
+      "path": "data/editorial/m6/v07/read-652-659-20261106/job-01/input-locks.json",
+      "bytes": 22552,
+      "sha256": "915B7F2E8982F60C69518660B537816231BC1C4BD56C9D13E9A8E7247D9111B6",
+      "read_scope": "complete; original input table reused by exact reference"
+    },
+    {
+      "path": "data/editorial/m6/v07/read-652-659-20261106/job-01/output-locks.json",
+      "bytes": 6443,
+      "sha256": "FD66AE04BCBE4B2255EC5232A402D93016EC9EAE1BECD08F72F724F472392073",
+      "read_scope": "complete, including locks and all candidate identities"
+    },
+    {
+      "path": "data/editorial/m6/v07/counter-652-659-20261106/job-01/counter-review.md",
+      "bytes": 16162,
+      "sha256": "3BAF255C114C42AA0DEBA2E4906BEAE96D18268CD60B005FB624AF044E9516BA",
+      "read_scope": "complete; all substantive opinions disposed of in adjudication.md"
+    },
+    {
+      "path": "data/editorial/m6/v07/counter-652-659-20261106/job-01/reading-scope.md",
+      "bytes": 7831,
+      "sha256": "46D8D73D40AD599FB7F76B2E97C99A12FCF2C6DF9ACFF7914AEE935F255BC62C",
+      "read_scope": "complete; C reading claims remain C's own"
+    },
+    {
+      "path": "data/editorial/m6/v07/counter-652-659-20261106/job-01/input-locks.json",
+      "bytes": 5580,
+      "sha256": "2E44D72E8223D5DCE90BC8BB82FFF13EA40A2F7C1980BF7F529058B6AC78E3C8",
+      "read_scope": "complete"
+    },
+    {
+      "path": "data/editorial/m6/v07/counter-652-659-20261106/job-01/output-locks.json",
+      "bytes": 4669,
+      "sha256": "8B5A06B1A58007EE562EE7C8A7A10C4A5C61C50F487B0EA2026C75072B397963",
+      "read_scope": "complete; original outputs array consumed without format conversion"
+    }
+  ],
+  "shared_inputs_by_exact_reference": {
+    "manifest_path": "data/editorial/m6/v07/read-652-659-20261106/job-01/input-locks.json",
+    "manifest_sha256": "915B7F2E8982F60C69518660B537816231BC1C4BD56C9D13E9A8E7247D9111B6",
+    "selectors": ["/targets/0 through /targets/8", "/references/0 through /references/43"],
+    "artifact_count": 53,
+    "reader": "Read each reference at its exact domain path and explicit retrieval/git_revision; verify original bytes and sha256. Targets 1 through 8 are read at the exact base Git revision below. Target 0 is the current installed SU651 interface. Reading-scope.md specifies actual literary selections; full-file hashing does not claim full-file literary reading.",
+    "actual_reading_scope": "All locally assigned prose, P/C artifacts and M5 local chain complete; nomenclature pointers and line selections as explicitly recorded. Volume dossier fully read as responsibility/conditions evidence only. Whole Chinese text identity only; actual source through selected zh_critical objects. No recursive historical-tree reconstruction.",
+    "all_53_original_identities_matched": true
+  },
+  "candidate": {
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "accepted_M5_git_revision": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+    "base_locks": "data/editorial/m6/v07/read-652-659-20261106/job-01/input-locks.json#/targets/1 through /targets/8",
+    "changes": "data/editorial/m6/v07/read-652-659-20261106/job-01/changes.json#/changes",
+    "application": "Require exact full before at each actual pointer and exact source_paragraph_ids/target_segment_ids arrays. Apply six en values in memory only; every other field remains unchanged. Unique raw JSON-string substitutions parse identically to the pointer-applied candidate.",
+    "identity_manifest": "data/editorial/m6/v07/read-652-659-20261106/job-01/output-locks.json",
+    "identity_pointer": "/verification/candidate_units",
+    "all_eight_candidate_identities_matched": true,
+    "candidate_units_saved_by_this_task": false
+  },
+  "source_reader": {
+    "paragraphs": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+    "units": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+    "rule": "Stable paragraph_id/source_unit_id selection; zh_critical and titles read. source_line is provenance only, not a physical JSONL line.",
+    "whole_source_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0"
+  },
+  "preceding_interface": {
+    "path": "translation/en/units/SU-000651.json",
+    "bytes": 20018,
+    "sha256": "388600E6ECF0378757330D7248F902442A6AF8DB79777BBC1EC5672586A15CE2",
+    "read_scope": "P51–55 and necessary header only, current installed successor; not old edb8 whole-unit drift comparison"
+  },
+  "mandatory_note": {
+    "path": "data/editorial/m5/local-20261029/v07-652-659/production-notes.md",
+    "heading": "Mandatory source note — verbatim, inseparable from SU659P54",
+    "original_path": "data/editorial/m5/local-20261029/v07-652-659/local-issues/producer/659-enmity-phrase.md",
+    "original_heading": "Inseparable proposed source note",
+    "encoding": "UTF-8 exact paragraph without trailing newline",
+    "bytes": 833,
+    "sha256": "EC7448DDD7C9FA0F2DDFBB759DFABD63A30B045981B905942C9A776194C80F20",
+    "complete_note_read_and_verbatim_equality_verified": true,
+    "source_polarity_still_unresolved": true
+  },
+  "limits": [
+    "Final A for this exact local candidate; not whole-volume or all-book M6 acceptance.",
+    "Unchanged valid prior literary responsibility and full original conditions inherited without reopening or resigning.",
+    "Three preserved source uncertainties, all mandatory notes, actual voices and disclosure limits remain effective.",
+    "No new source correction, naming head, required revision or dependent hold.",
+    "No formal installation, receipt, code, old-lock or host-file modification, Git mutation, global QA, source rebuild, M7 or remote action.",
+    "Only the construction main receives, combines, assigns formal IDs, installs, records receipts and commits."
+  ]
+}

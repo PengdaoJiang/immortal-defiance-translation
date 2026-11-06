@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "role": "adjudicator",
+  "adjudicator_task_id": "01a1af2d-424c-7e30-bfce-772616485b60",
+  "producer_task_id": "01a1af04-da74-7be2-ab1b-c6d36d283861",
+  "counter_reviewer_task_id": "01a1af16-3de4-7921-ab71-7182c7e2135a",
+  "construction_root_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "status": "frozen_final_adjudication_accepts_exact_local_candidate",
+  "frozen_at_utc": "2026-11-06T04:57:14.861008+00:00",
+  "scope": {
+    "source_units": [
+      "SU-000652",
+      "SU-000653",
+      "SU-000654",
+      "SU-000655",
+      "SU-000656",
+      "SU-000657",
+      "SU-000658",
+      "SU-000659"
+    ],
+    "paragraph_counts": [
+      64,
+      56,
+      47,
+      59,
+      63,
+      62,
+      60,
+      57
+    ],
+    "total_paragraphs": 468,
+    "titles": 8,
+    "notes": "All applicable unit notes and the inseparable SU659P54 mandatory source note; no segment has a notes key.",
+    "adjoining_units": "SU651 header and P51-P55 read only as preceding interface; no acceptance of SU651 or SU660."
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v07/adjudication-652-659-20261106/job-01/adjudication.md",
+      "bytes": 18474,
+      "sha256": "A1A4234871C88082B71D103FC06FE0C51B41D3C025A2397820F8FB0FC25604EB"
+    },
+    {
+      "path": "data/editorial/m6/v07/adjudication-652-659-20261106/job-01/reading-scope.md",
+      "bytes": 7999,
+      "sha256": "A87AFB4FE0F9F74A9A5553D0BE482F3618BF2B5B49595E89AB947FC68F194B50"
+    },
+    {
+      "path": "data/editorial/m6/v07/adjudication-652-659-20261106/job-01/input-locks.json",
+      "bytes": 7282,
+      "sha256": "E5A7C662E16D10217AC09F3A474D52DE44E9EDC95A68A82E7A0FADD6F6646DD7"
+    }
+  ],
+  "first_freeze_confirmation": {
+    "own_three_outputs_personally_reread_before_freeze": true,
+    "own_final_wording_refinement_reread_before_freeze": true,
+    "exact_domain_originals_used": true,
+    "identity_source": "Each role's own host stdout.jsonl first thread.started; the three actual thread IDs are distinct.",
+    "complete_effective_p_and_c_artifacts_read": 8,
+    "complete_bilingual_paragraphs_read": 468,
+    "separate_continuous_english_paragraphs_read": 468,
+    "literary_reasoning": "adjudication.md",
+    "detailed_actual_reading_scope": "reading-scope.md"
+  },
+  "accepted_candidate": {
+    "git_base": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "base_path_pattern": "translation/en/units/SU-000652.json through SU-000659.json",
+    "changes": {
+      "path": "data/editorial/m6/v07/read-652-659-20261106/job-01/changes.json",
+      "bytes": 8549,
+      "sha256": "C7DBB9A5F7075B0F410C35A1B58042A4B18B6AB32765CFDD7CAD24AC453B920F",
+      "reader": "/changes; six exact full en values at the actual pointers and target_segment_ids, with matching before values and source anchors.",
+      "accepted_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "candidate_unit_identities": {
+      "path": "data/editorial/m6/v07/read-652-659-20261106/job-01/output-locks.json",
+      "bytes": 6443,
+      "sha256": "FD66AE04BCBE4B2255EC5232A402D93016EC9EAE1BECD08F72F724F472392073",
+      "reader": "/verification/candidate_units",
+      "disposition": "All eight exact candidate byte/SHA identities verified and accepted; reuse this original table."
+    },
+    "accepted_revisions": 6,
+    "accepted_unchanged_paragraphs": 462,
+    "whole_unit_candidate_mirrors_written": false
+  },
+  "disposition": {
+    "result": "accept",
+    "mandatory_revisions": [],
+    "new_dependency_holds": [],
+    "inherited_conditions": [
+      "Retain all three existing source uncertainties and their accepted limits and complete mandatory notes.",
+      "SU659P54 retains P2 and its full inseparable source note; the damaged Chinese has not been corrected or resolved, and the positive-enmity reading remains a genuine competitor.",
+      "Inherited M5 and nomenclature responsibility, conditions, voice and disclosure limits remain effective."
+    ],
+    "mandatory_su659p54_note": {
+      "utf8_bytes_without_line_ending": 833,
+      "sha256": "EC7448DDD7C9FA0F2DDFBB759DFABD63A30B045981B905942C9A776194C80F20",
+      "originals": [
+        "data/editorial/m5/local-20261029/v07-652-659/production-notes.md",
+        "data/editorial/m5/local-20261029/v07-652-659/local-issues/producer/659-enmity-phrase.md"
+      ],
+      "reader": "The complete note under the respective Mandatory source note / Inseparable proposed source note headings, as specified in input-locks.json.",
+      "equality_verified": true
+    }
+  },
+  "narrow_verification": {
+    "direct_p_and_c_artifact_identities_verified": 8,
+    "shared_p_input_manifest_identities_verified": 53,
+    "p_and_c_original_output_lock_formats_preserved": true,
+    "source_unit_counts_and_source_to_target_links_verified": true,
+    "six_change_before_values_pointers_target_arrays_and_source_anchors_verified": true,
+    "eight_candidate_byte_and_sha256_identities_verified": true,
+    "five_inherited_complete_english_carriers_verified": true,
+    "mandatory_note_equality_verified": true,
+    "current_su651_interface_identity_verified": true,
+    "no_claim_of_recomputing_every_individual_zh_hash": true,
+    "broad_pipeline_tests_or_source_rebuild_run": false
+  },
+  "handoff": {
+    "recipient_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "status": "This is the assigned local final literary adjudication; formal combination, ID allocation, installation, receipts and Git remain root-only.",
+    "formal_installation_performed": false,
+    "volume_or_project_acceptance_conferred": false,
+    "further_helper_work": "Stop after this single handoff; no M7, remote operations or efficiency research."
+  }
+}
