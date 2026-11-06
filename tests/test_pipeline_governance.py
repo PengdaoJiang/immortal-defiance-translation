@@ -211,6 +211,79 @@ class ReceiptReadReuseTests(unittest.TestCase):
         self.assertFalse(self._validate()["valid"])
         self.assertIsNone(governance.read_dossier_subject_sha256(self.paths[0]))
 
+    def _m6_frozen_subject_manifest(self) -> dict:
+        return {
+            "stage": "M6",
+            "scope_id": "TR-META",
+            "role": "producer",
+            "frozen": True,
+            "producer_confirmation": "I confirm these exact frozen outputs.",
+            "candidate_subject_sha256": "A" * 64,
+            "outputs": [{"path": "data/producer-reading.md", "sha256": "B" * 64, "bytes": 1}],
+        }
+
+    def test_frozen_m6_subject_alias_preserves_receipt_and_subject_checks(self) -> None:
+        document = self._m6_frozen_subject_manifest()
+        for scope in ("TR-META", "TR-V01", "TR-V13"):
+            with self.subTest(scope=scope):
+                document["scope_id"] = scope
+                self.assertEqual(governance._parse_dossier_subject_sha256(
+                    json.dumps(document), suffix=".json"), "A" * 64)
+        document["scope_id"] = "TR-META"
+        self.paths[0] = self.paths[0].with_suffix(".json")
+        self.rows[0]["output_path"] = self.paths[0].relative_to(self.root).as_posix()
+        for row in self.rows:
+            row.update(stage="M6", scope_id="TR-META")
+        self._set_output(0, json.dumps(document).encode())
+        report = self._validate()
+        self.assertTrue(report["valid"], report["errors"])
+        self.assertEqual(governance.read_dossier_subject_sha256(self.paths[0]), "A" * 64)
+        errors = governance.validate_producer_receipt(
+            report, producer_receipt_id=self.rows[0]["receipt_id"], stage="M6",
+            scope_id="TR-META", dossier_path=self.rows[0]["output_path"],
+            subject_sha256="C" * 64,
+        )
+        self.assertIn("producer dossier subject_sha256 does not match the governed payload", errors)
+        self.paths[0].write_bytes(self.paths[0].read_bytes() + b" ")
+        self.assertIn("has drifted", "\n".join(self._validate()["errors"]))
+
+    def test_m6_subject_alias_requires_frozen_producer_output_lock_shape(self) -> None:
+        replacements = (
+            ("stage", "M5"), ("role", "counter-reviewer"),
+            ("scope_id", "TR-V00"), ("scope_id", "TR-V14"), ("scope_id", None),
+            ("frozen", False), ("frozen", 1),
+            ("producer_confirmation", "  "), ("producer_confirmation", None),
+            ("outputs", []), ("outputs", [{"path": "data/output.md", "sha256": "bad"}]),
+            ("candidate_subject_sha256", "a" * 64),
+            ("candidate_subject_sha256", "A" * 63), ("candidate_subject_sha256", 42),
+        )
+        for key, value in replacements:
+            with self.subTest(key=key, value=value):
+                document = self._m6_frozen_subject_manifest()
+                document[key] = value
+                self.assertIsNone(governance._parse_dossier_subject_sha256(
+                    json.dumps(document), suffix=".json"))
+        self.assertIsNone(governance._parse_dossier_subject_sha256(
+            json.dumps({"candidate_subject_sha256": "A" * 64}), suffix=".json"))
+        self.assertIsNone(governance._parse_dossier_subject_sha256(
+            f"The candidate_subject_sha256 is {'A' * 64}.", suffix=".md"))
+
+    def test_subject_alias_conflicts_and_duplicates_cannot_fall_back(self) -> None:
+        for canonical in ("B" * 64, "a" * 64, None, 42):
+            with self.subTest(canonical=canonical):
+                document = self._m6_frozen_subject_manifest()
+                document["subject_sha256"] = canonical
+                self.assertIsNone(governance._parse_dossier_subject_sha256(
+                    json.dumps(document), suffix=".json"))
+        document = self._m6_frozen_subject_manifest()
+        document["subject_sha256"] = "A" * 64
+        self.assertEqual(governance._parse_dossier_subject_sha256(
+            json.dumps(document), suffix=".json"), "A" * 64)
+        for key in ("candidate_subject_sha256", "subject_sha256"):
+            with self.subTest(duplicate=key):
+                raw = json.dumps(document)[:-1] + f', "{key}": "' + "A" * 64 + '"}'
+                self.assertIsNone(governance._parse_dossier_subject_sha256(raw, suffix=".json"))
+
     def test_standalone_subject_reader_keeps_missing_and_utf8_failures(self) -> None:
         self.paths[0].unlink()
         self.assertIsNone(governance.read_dossier_subject_sha256(self.paths[0]))

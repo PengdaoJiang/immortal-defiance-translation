@@ -130,6 +130,36 @@ def _parse_dossier_subject_sha256(raw: str, *, suffix: str) -> str | None:
             return None
         if isinstance(document, dict):
             value = document.get("subject_sha256")
+            if "candidate_subject_sha256" in document:
+                # Preserve this observed frozen-output spelling, not arbitrary
+                # JSON aliases or prose. Receipt/subject validation stays outside
+                # this representation reader, including all actual byte reads.
+                pairs = json.loads(raw, object_pairs_hook=list)
+                keys = [key for key, _ in pairs]
+                if keys.count("candidate_subject_sha256") != 1 or keys.count("subject_sha256") > 1:
+                    return None
+                candidate = document["candidate_subject_sha256"]
+                if "subject_sha256" in document:
+                    if value != candidate:
+                        return None
+                else:
+                    scope = document.get("scope_id")
+                    confirmation = document.get("producer_confirmation")
+                    if not (
+                        document.get("stage") == "M6"
+                        and document.get("role") == "producer"
+                        and isinstance(scope, str)
+                        and re.fullmatch(r"TR-(?:META|V(?:0[1-9]|1[0-3]))", scope)
+                        and document.get("frozen") is True
+                        and isinstance(confirmation, str) and confirmation.strip()
+                        and isinstance(document.get("outputs"), list) and document["outputs"]
+                    ):
+                        return None
+                    try:
+                        handoff_file_refs(document, kind="outputs")
+                    except ValueError:
+                        return None
+                    value = candidate
     else:
         value = _parse_dossier_scalar_field(raw, "subject_sha256")
     return (
