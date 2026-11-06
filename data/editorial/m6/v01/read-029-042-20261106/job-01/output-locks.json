@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "producer_task_id": "01a1af30-b709-7c33-bea9-1030cf33eb9d",
+  "role": "producer",
+  "stage": "M6",
+  "scope_id": "TR-V01",
+  "local_scope": {
+    "first_unit": "SU-000029",
+    "last_unit": "SU-000042",
+    "source_paragraphs": 475,
+    "titles": 14,
+    "notes_fields": 14,
+    "neighbor_paragraphs": 8
+  },
+  "frozen_at_utc": "2026-11-06T05:07:24Z",
+  "status": "producer-confirmed-frozen-for-independent-counter-review",
+  "producer_confirmation": "I confirm the exact candidate defined by the fourteen locked bases plus all eight complete en replacements in changes.json. I personally read all 475 bilingual paragraph pairs, fourteen source/target titles and full notes, then separately read all candidate English in order. I have now also read producer-reading.md, changes.json and input-locks.json completely in their final form and confirm the exact three byte sequences below as my P output. Mechanical preparation does not substitute for these literary judgments.",
+  "identity_ref": {
+    "path": "data/editorial/m6/v01/read-029-042-20261106/job-01/stdout.jsonl",
+    "selection": "first thread.started record",
+    "task_id": "01a1af30-b709-7c33-bea9-1030cf33eb9d",
+    "selected_sha256": "BAE57D15D711E8FF74E33ACAD7D085C6A840238C5C08CAA9413B79AA2E5B69C6"
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v01/read-029-042-20261106/job-01/producer-reading.md",
+      "bytes": 16870,
+      "sha256": "A06E9630EC4FB75F1E7B8A1D81E64226D3144B779EA7C37017EBA4BD18BE2BEA"
+    },
+    {
+      "path": "data/editorial/m6/v01/read-029-042-20261106/job-01/changes.json",
+      "bytes": 9865,
+      "sha256": "1B82AFFB8F2FCEB4FDAF99F86375E741B2F517BE6737EEC0F69915F5B6BE3AE4"
+    },
+    {
+      "path": "data/editorial/m6/v01/read-029-042-20261106/job-01/input-locks.json",
+      "bytes": 27321,
+      "sha256": "16CB894EDB97C6D1AEBB1A87084977B258378A4C9210D25077ADBC8EC95A43C7"
+    }
+  ],
+  "candidate": {
+    "definition": "Exact target_bases in input-locks.json plus eight unique before/after replacements in changes.json; all other fields retained. Pinned Git edb8cca217b424e02b647f79716cbddfaba9e7fc supplies the same bases if current files later change. No formal candidate chapter files written.",
+    "change_count": 8,
+    "changed_unit_count": 5,
+    "unchanged_segment_count": 467
+  },
+  "checks": "all 27 selected current input files, 14 target base files and two boundary files retain locked bytes; first identity event matches; scoped source/coverage/diff checks already passed",
+  "handoff_limit": "P handoff only within existing TR-V01 responsibility. Distinct real independent C/A and root final complete-candidate QA/combination/install/receipts remain pending. No new local source/naming hold; inherited uncertainties, mandatory notes and limits remain. No formal source/prose/status/receipts/code/Git/remote changes. Stop after SU42.",
+  "manifest_note": "This manifest locks exactly three outputs and does not self-hash; its raw SHA is reported after final verification."
+}
