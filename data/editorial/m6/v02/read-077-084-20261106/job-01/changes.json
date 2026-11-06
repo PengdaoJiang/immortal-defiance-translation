@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "role": "producer",
+  "producer_task_id": "01a1af04-da62-7313-b713-73cdfb7773e4",
+  "subject": "TR-V02",
+  "scope": {
+    "source_unit_ids": [
+      "SU-000077",
+      "SU-000078",
+      "SU-000079",
+      "SU-000080",
+      "SU-000081",
+      "SU-000082",
+      "SU-000083",
+      "SU-000084"
+    ],
+    "paragraph_counts": [
+      60,
+      58,
+      60,
+      63,
+      50,
+      46,
+      45,
+      44
+    ],
+    "source_paragraph_count": 426
+  },
+  "status": "P candidate; independent C and A required",
+  "input_locks": "data/editorial/m6/v02/read-077-084-20261106/job-01/input-locks.json",
+  "composition_rule": "Use each exact current target raw input locked in input-locks.json; assert full before at pointer; replace only the listed en value with full after. Every unlisted field, title, note and paragraph remains exactly unchanged in value. Formal serialization and installation belong to the construction main.",
+  "changes": [
+    {
+      "path": "translation/en/units/SU-000077.json",
+      "source_unit_id": "SU-000077",
+      "target_segment_id": "SU-000077-T0012",
+      "source_paragraph_ids": [
+        "SU-000077-P0012"
+      ],
+      "pointer": "/segments/11/en",
+      "before": "Only several successive flashes of the strange symbols covering his body allowed him to barely contain the chill. Otherwise, his whole body would already have frozen stiff.",
+      "after": "Only after the strange symbols covering his body flashed several times did he manage to contain the chill, and then only barely. Otherwise, his whole body would probably already have frozen stiff.",
+      "reason": "保留连续数次闪烁才勉强压住阴寒的因果，理顺英语主语和节奏；补回“恐怕”，不把未发生的冻僵写成确定事实。",
+      "source_anchors": [
+        {
+          "paragraph_id": "SU-000077-P0012",
+          "source_line": 3164,
+          "critical_sha256": "AB8B1B55E22704A0AC86366605A5C0B1D7705B9A2FA02F3F6E6383E92AD00D23"
+        }
+      ]
+    },
+    {
+      "path": "translation/en/units/SU-000080.json",
+      "source_unit_id": "SU-000080",
+      "target_segment_id": "SU-000080-T0022",
+      "source_paragraph_ids": [
+        "SU-000080-P0022"
+      ],
+      "pointer": "/segments/21/en",
+      "before": "The young man seemed to sense something. He patted the coffin, and the corpse immediately closed its eyes. Smiling at Wang Lin, he said, “Senior, my master gave me this corpse puppet. He said it was collected while clearing the outer-region battlefield. Not only are its five senses and spiritual consciousness extraordinarily keen, its killing intent is far too strong. It took me a great deal of effort to refine it successfully.”",
+      "after": "The young man seemed to sense something. He patted the coffin, and the corpse immediately closed its eyes. Smiling at Wang Lin, he said, “Senior, my master gave me this corpse puppet. It's said to have been collected when the outer-region battlefield was being cleared. Not only are its five senses and spiritual consciousness extraordinarily keen, its killing intent is far too strong. It took me a great deal of effort to refine it successfully.”",
+      "reason": "“据说”未把消息来源明确指定为家师；改为无指定报告者的传闻句，同时消除 collected while clearing 的悬置施事。尸傀、赠予、五感神识、杀气与祭炼代价全部保留。",
+      "source_anchors": [
+        {
+          "paragraph_id": "SU-000080-P0022",
+          "source_line": 3361,
+          "critical_sha256": "5FDC76B30AD5B73BB87FDA0A588D8AE3FE75ADCC5A58B0E2183FC3BCA6C09525"
+        }
+      ]
+    },
+    {
+      "path": "translation/en/units/SU-000081.json",
+      "source_unit_id": "SU-000081",
+      "target_segment_id": "SU-000081-T0010",
+      "source_paragraph_ids": [
+        "SU-000081-P0010"
+      ],
+      "pointer": "/segments/9/en",
+      "before": "You must have had another purpose in sending Wang Lin with this message… At that thought, Yezizai swept out his spiritual consciousness, then gave a soft exclamation. To him, Wang Lin's cultivation method seemed very much like the Corpse Yin School's, with the same yin and cold attributes. After a moment's thought, he understood his junior brother's intent.",
+      "after": "You probably had another purpose in sending Wang Lin with this message… At that thought, Yezizai swept out his spiritual consciousness, then gave a soft exclamation. To him, Wang Lin's cultivation method seemed very much like the Corpse Yin School's, with the same yin and cold attributes. After a moment's thought, he understood his junior brother's intent.",
+      "reason": "“恐怕另有深意”仍是夜自在先行推测；将 must 换为 probably，保留随后神识探查才明白师弟用意的推进。",
+      "source_anchors": [
+        {
+          "paragraph_id": "SU-000081-P0010",
+          "source_line": 3415,
+          "critical_sha256": "EF90B2F63BBC226C56F4862CB72450975CDC3CA51ADDFF20CBBBF84696D0AE30"
+        }
+      ]
+    },
+    {
+      "path": "translation/en/units/SU-000081.json",
+      "source_unit_id": "SU-000081",
+      "target_segment_id": "SU-000081-T0048",
+      "source_paragraph_ids": [
+        "SU-000081-P0048"
+      ],
+      "pointer": "/segments/47/en",
+      "before": "Yezizai's face darkened. He stared at the figure and sneered. “Until you have completely devoured me, don't dream of giving me orders. As for this so-called Lord Zi, I will help neither Wu Yu nor him. Whether he can swallow my junior brother depends on his own ability.”",
+      "after": "Yezizai's face darkened. He stared at the figure and sneered. “Until you have completely devoured me, don't dream of making me obey your orders. As for this so-called Lord Zi, I will help neither Wu Yu nor him. Whether he can swallow my junior brother depends on his own ability.”",
+      "reason": "“休想让我听从”拒绝的是服从命令。原 giving me orders 容易改成禁止对方发令；明确 obey，保完全吞噬前的抗拒和两不相帮。",
+      "source_anchors": [
+        {
+          "paragraph_id": "SU-000081-P0048",
+          "source_line": 3453,
+          "critical_sha256": "D4087EFC26FC51E7DD531E39B0210A473C45C39DF83E95A6346F1C7A0CF598D6"
+        }
+      ]
+    },
+    {
+      "path": "translation/en/units/SU-000083.json",
+      "source_unit_id": "SU-000083",
+      "target_segment_id": "SU-000083-T0025",
+      "source_paragraph_ids": [
+        "SU-000083-P0025"
+      ],
+      "pointer": "/segments/24/en",
+      "before": "Before long, more than a dozen others arrived, Teng Huayuan among them. Yezizai came last. The instant he entered the thousand-li radius around the tower, the fat envoy gave a quiet exclamation of surprise and looked into the distance. His lips moved slightly in a curious smile.",
+      "after": "Before long, ten-odd others arrived, Teng Huayuan among them. Yezizai came last. The instant he came within a thousand li of the tower, the fat envoy gave a quiet exclamation of surprise and looked into the distance. His lips moved slightly in a curious smile.",
+      "reason": "“十多人”依现行度量规范保为 ten-odd，避免把下界具体化成十二人以上。原句明确以通天塔为参照的千里之内，采用 within N of；去除 radius 的几何化表述，千里数值、先后和使者反应不变。",
+      "source_anchors": [
+        {
+          "paragraph_id": "SU-000083-P0025",
+          "source_line": 3532,
+          "critical_sha256": "0E73282B6680CCFCC4EC4B0BC93A6366E967E02C2DD746BA758635083777E166"
+        }
+      ]
+    },
+    {
+      "path": "translation/en/units/SU-000083.json",
+      "source_unit_id": "SU-000083",
+      "target_segment_id": "SU-000083-T0035",
+      "source_paragraph_ids": [
+        "SU-000083-P0035"
+      ],
+      "pointer": "/segments/34/en",
+      "before": "Punanzi was the first to recover. His face was pale. He knew that giant form well: a powerful member of the Giant Demon Clan from the outer-region battlefield. Cultivators of that clan increased their cultivation by devouring others. The Hengyue School founder had been swallowed by one of them before he revealed his true form.",
+      "after": "Punanzi was the first to recover. His face was pale. He knew that giant form well: a powerful member of the Giant Demon Clan from the outer-region battlefield. Cultivators of that clan relied entirely on devouring others to increase their cultivation. One of them had swallowed the Hengyue School founder before revealing his true form.",
+      "reason": "补回“全靠”的排他强度，仍置于本段朴南子熟知与回忆的声源。末句改主动语序，让尚未显出本体的主体明确是吞人的巨魔族高手，避免 he 被读成恒岳始祖；不增后续族群机制。",
+      "source_anchors": [
+        {
+          "paragraph_id": "SU-000083-P0035",
+          "source_line": 3542,
+          "critical_sha256": "B02E185001878123838D6BDE074C0C540BD6ABA5B132C616C706AE33BFF6D093"
+        }
+      ]
+    },
+    {
+      "path": "translation/en/units/SU-000084.json",
+      "source_unit_id": "SU-000084",
+      "target_segment_id": "SU-000084-T0039",
+      "source_paragraph_ids": [
+        "SU-000084-P0039"
+      ],
+      "pointer": "/segments/38/en",
+      "before": "Normally, his present spiritual consciousness could easily cover a thousand-zhang radius. But the resistance from the surrounding walls was so strong that it confined his spiritual consciousness entirely to the cavern.",
+      "after": "Normally, his present spiritual consciousness could easily cover a thousand-zhang area. But the resistance from the surrounding walls was so strong that it confined his spiritual consciousness entirely to the cavern.",
+      "reason": "按度量规范的空间轴限制，“方圆千丈”保为 a thousand-zhang area，撤去未经源文确定的 radius；保现有神识能力与当地洞壁阻力的对照。",
+      "source_anchors": [
+        {
+          "paragraph_id": "SU-000084-P0039",
+          "source_line": 3594,
+          "critical_sha256": "A3AADED0BF7D6188A0189BFC5A2704FF06F0598E8A50E36D0488080B4423A0A3"
+        }
+      ]
+    }
+  ],
+  "unchanged_disposition": {
+    "paragraphs": 419,
+    "units_with_no_changes": [
+      "SU-000078",
+      "SU-000079",
+      "SU-000082"
+    ],
+    "all_eight_source_and_target_titles": "retain",
+    "all_unit_and_segment_notes": "retain complete exact strings; no deletion, splitting or normalization",
+    "all_unlisted_segments": "read in full bilingually and retain; inherited literary authorship unchanged"
+  },
+  "holds": []
+}
