@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "status": "counter-review-frozen-awaiting-distinct-adjudicator",
+  "role": "counter-reviewer",
+  "counter_reviewer_task_id": "01a1aebe-7a50-7470-82e3-85c1e7ef0437",
+  "producer_task_id": "01a1aeb0-3c0e-74b0-a898-feb275b38903",
+  "scope_id": "TR-V02",
+  "confirmed_at": "2026-11-06T10:57:45+08:00",
+  "identity_source": {
+    "path": "data/editorial/m6/v02/counter-071-076-20261106/job-01/stdout.jsonl",
+    "selector": "first thread.started event; host log remains growing and unmodified",
+    "event": {
+      "type": "thread.started",
+      "thread_id": "01a1aebe-7a50-7470-82e3-85c1e7ef0437"
+    },
+    "event_line_bytes": 77,
+    "event_line_sha256": "09420DF57DE565C4FD16A2CF7B4E6F3E7658F82C6149845A6511CD6AC597AC98"
+  },
+  "scope": {
+    "units": [
+      {
+        "source_unit_id": "SU-000071",
+        "paragraphs": 56,
+        "changed": 3
+      },
+      {
+        "source_unit_id": "SU-000072",
+        "paragraphs": 57,
+        "changed": 0
+      },
+      {
+        "source_unit_id": "SU-000073",
+        "paragraphs": 58,
+        "changed": 0
+      },
+      {
+        "source_unit_id": "SU-000074",
+        "paragraphs": 52,
+        "changed": 0
+      },
+      {
+        "source_unit_id": "SU-000075",
+        "paragraphs": 57,
+        "changed": 1
+      },
+      {
+        "source_unit_id": "SU-000076",
+        "paragraphs": 96,
+        "changed": 0
+      }
+    ],
+    "bilingual_paragraphs": 376,
+    "separate_full_english_read_paragraphs": 376,
+    "titles": 6,
+    "unit_notes": 6,
+    "segment_notes": 4,
+    "extra_seam_paragraphs": 8,
+    "extra_seams_excluded": true
+  },
+  "candidate": {
+    "baseline_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "base_paths": [
+      "translation/en/units/SU-000071.json",
+      "translation/en/units/SU-000072.json",
+      "translation/en/units/SU-000073.json",
+      "translation/en/units/SU-000074.json",
+      "translation/en/units/SU-000075.json",
+      "translation/en/units/SU-000076.json"
+    ],
+    "producer_changes": "data/editorial/m6/v02/read-071-076-20261106/job-01/changes.json",
+    "changes_sha256": "7A984176AA05E46C7D1B131861A2061514A2D87C4CB8530732095AB256505288",
+    "producer_output_lock_sha256": "1C18D63FDE0534FB24D2DC6BECD5C9D765524BDB47E43BA68527079E79886D05",
+    "application": "Exactly four complete en replacements after exact before/source/target/path assertions; in-memory only; all 372 other segments, six titles and all notes/non-en fields unchanged"
+  },
+  "disposition": {
+    "recommendation": "support-exact-complete-candidate",
+    "supported_changes": 4,
+    "supported_unchanged_segments": 372,
+    "mandatory_target_revisions": [],
+    "new_dependent_holds": [],
+    "producer_scene_description_errors_requiring_rejection": [],
+    "producer_status_qualification": "P's statement about not consuming preceding candidates/pending A records its own reading limit, not current predecessor status. Current SU64-70 installation/final A govern that interface.",
+    "limits": "Four complete source-residue joint targets and mandatory notes remain; inherited genuine objections, source uncertainty, chronology/number tensions, naming conditions, speaker attribution and disclosure limits persist. No new source restoration or naming route."
+  },
+  "files": [
+    {
+      "path": "data/editorial/m6/v02/counter-071-076-20261106/job-01/counter-review.md",
+      "bytes": 18289,
+      "sha256": "DB000468418B86157C544A9557D350BAECE32E34A44011F7BB3D709537E723E0"
+    },
+    {
+      "path": "data/editorial/m6/v02/counter-071-076-20261106/job-01/reading-scope.md",
+      "bytes": 5326,
+      "sha256": "B803DF3DC096EFE3AA6643EEFC5F9F717B83F824332ED9A5E1FBABB20172945A"
+    },
+    {
+      "path": "data/editorial/m6/v02/counter-071-076-20261106/job-01/input-locks.json",
+      "bytes": 23224,
+      "sha256": "769E33534AE0175E43E5CD6CB895A1901B8915BD98C55867BB6633957BA048E6"
+    }
+  ],
+  "verification": {
+    "direct_inputs_verified_before_lock": 45,
+    "payload_exact_content_readback_confirmed": true,
+    "real_identity_event_verified": true,
+    "producer_and_counter_ids_distinct": true,
+    "source_paragraph_hashes_and_order": 376,
+    "unit_critical_hashes": 6,
+    "exact_before_matches": 4,
+    "complete_joint_targets_equal": 4,
+    "complete_aperture_targets_equal": 35,
+    "quality_source_records_equal": 17,
+    "formal_mutations": 0,
+    "whole_repository_QA": false,
+    "pipeline_or_stage_freeze": false,
+    "installation": false
+  },
+  "confirmation": "I confirm the three payloads at their exact existing domain addresses and the recorded bytes/SHA-256 as my complete independent C output. They are frozen for handoff. This manifest is the fourth frozen item; no self-hash is recursively embedded. Its own raw byte count and SHA-256 are reported in the final handoff.",
+  "handoff": {
+    "formal_receiver_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "distinct_A_required": true,
+    "whole_volume_acceptance": false,
+    "M6_acceptance": false,
+    "formal_text_source_table_receipt_changes": false,
+    "Git_or_remote_actions": false,
+    "helper_spawn_or_peer_messages": false,
+    "M7_or_efficiency_research": false,
+    "stop_after_handoff": true
+  }
+}
+

@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "role": "counter-reviewer",
+  "counter_reviewer_task_id": "01a1aebe-7a50-7470-82e3-85c1e7ef0437",
+  "producer_task_id": "01a1aeb0-3c0e-74b0-a898-feb275b38903",
+  "scope_id": "TR-V02",
+  "status": "Independent full C; no formal acceptance",
+  "authority": {
+    "main_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "M5_accepted_baseline": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+    "scope": "M6 SU71-76 only; no pause; sole main formal writer; stop on handoff",
+    "limits": "No helper spawn or peer messaging; no source/formal text/table/receipt mutation; no installation, Git mutation, stage freeze, whole-repository QA, M7, remote action or efficiency research"
+  },
+  "identity_source": {
+    "path": "data/editorial/m6/v02/counter-071-076-20261106/job-01/stdout.jsonl",
+    "selector": "first thread.started event; host log remains growing and unmodified",
+    "event": {
+      "type": "thread.started",
+      "thread_id": "01a1aebe-7a50-7470-82e3-85c1e7ef0437"
+    },
+    "event_line_bytes": 77,
+    "event_line_sha256": "09420DF57DE565C4FD16A2CF7B4E6F3E7658F82C6149845A6511CD6AC597AC98"
+  },
+  "producer_identity_source": {
+    "path": "data/editorial/m6/v02/read-071-076-20261106/job-01/stdout.jsonl",
+    "selector": "first thread.started event",
+    "event": {
+      "type": "thread.started",
+      "thread_id": "01a1aeb0-3c0e-74b0-a898-feb275b38903"
+    },
+    "limit": "Event verified; growing whole log not locked"
+  },
+  "scope": {
+    "units": [
+      {
+        "source_unit_id": "SU-000071",
+        "paragraphs": 56,
+        "changed": 3
+      },
+      {
+        "source_unit_id": "SU-000072",
+        "paragraphs": 57,
+        "changed": 0
+      },
+      {
+        "source_unit_id": "SU-000073",
+        "paragraphs": 58,
+        "changed": 0
+      },
+      {
+        "source_unit_id": "SU-000074",
+        "paragraphs": 52,
+        "changed": 0
+      },
+      {
+        "source_unit_id": "SU-000075",
+        "paragraphs": 57,
+        "changed": 1
+      },
+      {
+        "source_unit_id": "SU-000076",
+        "paragraphs": 96,
+        "changed": 0
+      }
+    ],
+    "total_bilingual_paragraphs": 376,
+    "separate_complete_english_read": 376,
+    "titles": 6,
+    "unit_notes": 6,
+    "segment_notes": 4,
+    "additional_bilingual_seams": [
+      {
+        "unit": "SU-000070",
+        "paragraphs": "P0045-P0048",
+        "count": 4
+      },
+      {
+        "unit": "SU-000077",
+        "paragraphs": "P0001-P0004",
+        "count": 4
+      }
+    ],
+    "seams_excluded_from_376": true
+  },
+  "candidate": {
+    "baseline_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "delta": "data/editorial/m6/v02/read-071-076-20261106/job-01/changes.json",
+    "delta_sha256": "7A984176AA05E46C7D1B131861A2061514A2D87C4CB8530732095AB256505288",
+    "apply": "Assert exact complete before and path/target/source/field, then change exactly four en values in memory; all 372 other segments and every non-en field unchanged",
+    "changed_targets": [
+      "SU-000071-T0014",
+      "SU-000071-T0047",
+      "SU-000071-T0053",
+      "SU-000075-T0014"
+    ],
+    "no_candidate_mirror": true
+  },
+  "source": {
+    "paragraphs": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+    "units": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+    "reader": "paragraph_id / zh_critical; source_line is not a JSONL row number",
+    "critical_corpus_identity_inherited": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "limit": "Retained generated paragraphs and unit identities used; whole critical txt not reread"
+  },
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 17784,
+      "sha256": "6D2C7E8AE0C00BFDA33BA204A02C269C840CCE51F0BDCB0429E170372EBBDFB7",
+      "read_scope": "full current file"
+    },
+    {
+      "path": "docs/workflow/translation-production.md",
+      "bytes": 18053,
+      "sha256": "BC981416898491A53E378339355FB96F2E7C1E7BDDA484B8D2048B5C05C7BB02",
+      "read_scope": "full current file; role, M6 coverage and local succession"
+    },
+    {
+      "path": "docs/editorial/translation-style-guide.md",
+      "bytes": 11558,
+      "sha256": "4960182605C21AA274A8819762B7212E61F6EC078F8589B9CB50011E6729ABFC",
+      "read_scope": "full current file"
+    },
+    {
+      "path": "docs/editorial/taste-profile.md",
+      "bytes": 9071,
+      "sha256": "27FE5DE28633C9691273549FDB95C5312B426739159B7DA1A95CCFEDACEDB930",
+      "read_scope": "full current file"
+    },
+    {
+      "path": "data/editorial/m5/local-20261028/v02-119-125/volume-producer-dossier.md",
+      "bytes": 27316,
+      "sha256": "FCEEAB375EFF9523274C18F82F00E12445A7EBA97BA470839ADEC71BA351172B",
+      "read_scope": "Full responsibility dossier; inherit actual M5 authorship and only applicable SU71-76 conditions; no other chapters reread"
+    },
+    {
+      "path": "data/editorial/m5/local-20261028/v02-067-076/production-notes.md",
+      "bytes": 36440,
+      "sha256": "A47BEC457E423C3A5754BA472F2E53123255AD118800149C666982AEE31D37BC",
+      "read_scope": "Full shared M5 production notes; apply SU71/72/74/75/76 and common conditions only"
+    },
+    {
+      "path": "data/editorial/m5/local-20261022/v02b/original-evidence/m4-bilingual-counter-20261018/production-notes-SU73.md",
+      "bytes": 6575,
+      "sha256": "05A0B1CBF7695D9BE2E48217CCC17D1D73DC8BD09B93D9466A99CCD3FC5D566C",
+      "read_scope": "full SU73 original"
+    },
+    {
+      "path": "data/editorial/m5/local-20261028/v02-067-076/local-issues/producer/source-residue-proposals.jsonl",
+      "bytes": 23257,
+      "sha256": "67C2FEBF46CCAD15609F628A589DF3FB728035A1CE2D7B354E63557F538070E5",
+      "read_scope": "full effective four-issue P1/P2/C1/C2/A chain; 71P5/P15/P17 and 72P38"
+    },
+    {
+      "path": "data/editorial/m5/local-20261028/v02-067-076/local-issues/producer/source-residue-proposal-v2.json",
+      "bytes": 4142,
+      "sha256": "A24F19FB6C32266372A9324B63B8FC3085155B4759E66FE603D5FEFB5AC2B0F3",
+      "read_scope": "full effective four-issue P1/P2/C1/C2/A chain; 71P5/P15/P17 and 72P38"
+    },
+    {
+      "path": "data/editorial/m5/local-20261028/v02-067-076/local-issues/counter-review/source-residue-counter-review.md",
+      "bytes": 10423,
+      "sha256": "296902486DAA9A74A3FBFF238815EFFB7B365D4AF749CD44731812B5C3BFB906",
+      "read_scope": "full effective four-issue P1/P2/C1/C2/A chain; 71P5/P15/P17 and 72P38"
+    },
+    {
+      "path": "data/editorial/m5/local-20261028/v02-067-076/local-issues/counter-review/source-residue-counter-review-v2.md",
+      "bytes": 4012,
+      "sha256": "3BDC144D326E46D5146745EDFCBC752741D5DBB0C5B350C24886599E3FE002EE",
+      "read_scope": "full effective four-issue P1/P2/C1/C2/A chain; 71P5/P15/P17 and 72P38"
+    },
+    {
+      "path": "data/editorial/m5/local-20261028/v02-067-076/local-issues/adjudication/source-residue-adjudication.md",
+      "bytes": 12953,
+      "sha256": "BA1814B36BDB66753A4D84471BD0D87282493C03D975DDE5E0F3D781E40563D7",
+      "read_scope": "full effective four-issue P1/P2/C1/C2/A chain; 71P5/P15/P17 and 72P38"
+    },
+    {
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "bytes": 80836528,
+      "sha256": "BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD",
+      "read_scope": "zh_critical, patch_ids and identities by paragraph_id: SU71 P1-56; SU72 P1-57; SU73 P1-58; SU74 P1-52; SU75 P1-57; SU76 P1-96. Extra seam only: SU70 P45-48; SU77 P1-4"
+    },
+    {
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "bytes": 1370066,
+      "sha256": "8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141",
+      "read_scope": "Six full records SU71-76: complete Chinese headings, boundaries, counts, flags, source and critical identities"
+    },
+    {
+      "path": "translation/en/units/SU-000071.json",
+      "bytes": 19503,
+      "sha256": "BB383F536583B83C8817F4B4099484254076D42B4894D1A2E6BF309386C438FA",
+      "read_scope": "All segments, title and complete unit/segment notes; independent full bilingual reading and separate complete sequential English reading of exact P four-change overlay; pinned Git base"
+    },
+    {
+      "path": "translation/en/units/SU-000072.json",
+      "bytes": 19927,
+      "sha256": "6139F59A6786523FD34DFC5745A2E4F71B5A13257A13511A2BE1C1F4C7F58047",
+      "read_scope": "All segments, title and complete unit/segment notes; independent full bilingual reading and separate complete sequential English reading of exact P four-change overlay; pinned Git base"
+    },
+    {
+      "path": "translation/en/units/SU-000073.json",
+      "bytes": 19478,
+      "sha256": "3CA644BDE0B65F011EA365BB72B1E05EF57008C13D1D9FFB43459DC577DD6C92",
+      "read_scope": "All segments, title and complete unit/segment notes; independent full bilingual reading and separate complete sequential English reading of exact P four-change overlay; pinned Git base"
+    },
+    {
+      "path": "translation/en/units/SU-000074.json",
+      "bytes": 18612,
+      "sha256": "EBBC47F792F530A56C3A6033D18DB144F87211005AD0CCF7379D4B9182749F8A",
+      "read_scope": "All segments, title and complete unit/segment notes; independent full bilingual reading and separate complete sequential English reading of exact P four-change overlay; pinned Git base"
+    },
+    {
+      "path": "translation/en/units/SU-000075.json",
+      "bytes": 20001,
+      "sha256": "68B45C844E87A325E414A886B53B3BD25A450ACCD932A9DD0C442B60898796D0",
+      "read_scope": "All segments, title and complete unit/segment notes; independent full bilingual reading and separate complete sequential English reading of exact P four-change overlay; pinned Git base"
+    },
+    {
+      "path": "translation/en/units/SU-000076.json",
+      "bytes": 30590,
+      "sha256": "6CAB5190221B47B2A90D09F1C2E54BB4305A307D2F8DECBDFC08B9F3DFF70BB6",
+      "read_scope": "All segments, title and complete unit/segment notes; independent full bilingual reading and separate complete sequential English reading of exact P four-change overlay; pinned Git base"
+    },
+    {
+      "path": "translation/en/units/SU-000070.json",
+      "bytes": 18362,
+      "sha256": "CFCFADC15A2E1C5D905A3DDFE242FB0A7EEA7386E12149C14E9B57A18665096E",
+      "read_scope": "T45-48 only, seam read; current bytes, not predecessor M6 candidate; outside 376"
+    },
+    {
+      "path": "translation/en/units/SU-000077.json",
+      "bytes": 19850,
+      "sha256": "AD1D49DD8A4537F22292477A95DDDF67DBBAE8356B65338CFA7FBD4A95DD55BF",
+      "read_scope": "T1-4 only, seam read; outside 376; no production"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M5-local-naming-20261023/three-apertures/english/producer/english-proposals.jsonl",
+      "bytes": 6898,
+      "sha256": "F88212729BA983E6821D7EAD57FB3C19BA6BAA9CBBB353609DDF11556D36BCB8",
+      "read_scope": "all three records with complete conditions"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M5-local-naming-20261023/three-apertures/english/producer/aperture-uses-en.jsonl",
+      "bytes": 35002,
+      "sha256": "80B1B6FD0FCA5377D045CC49C55C882C6A90E0F01038F09B19715A8B47DAB864",
+      "read_scope": "35 complete records in SU72/74/75/76; exclude SU77P51"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M5-local-naming-20261023/three-apertures/english/adjudication/adjudication.md",
+      "bytes": 10232,
+      "sha256": "6B4970553966F48D96D53FBACC64C93C6A6F81BC2922128CCDCAB7F92B128BB9",
+      "read_scope": "full A; inherit accepted three proposals and applicable 35 full uses without reopening"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M5-local-naming-20261023/seven-components/original-evidence/m3-final-four-repairs-c-20261018/four-qualities/producer-en.md",
+      "bytes": 10777,
+      "sha256": "0DB86388D861CE7B9D8ABBAAF0A633F8EF52AE9E0DEB735B7E27DFF0126FC500",
+      "read_scope": "full file"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M5-local-naming-20261023/seven-components/original-evidence/m3-final-four-repairs-c-20261018/four-qualities/english-proposals.jsonl",
+      "bytes": 2435,
+      "sha256": "65251378B2F26DB06BBE04C7E13B7E79CE2004F8E1818729FD5B707DBC54F376",
+      "read_scope": "full file"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M5-local-naming-20261023/seven-components/original-evidence/m3-final-four-repairs-c-20261018/four-qualities/quality-uses.jsonl",
+      "bytes": 13116,
+      "sha256": "BCE983B21F40788AF41EC651531C847EBEE1E4C0232D79D76A97F52F9192AE49",
+      "read_scope": "17 complete records in SU72/75/76; other seven records not read"
+    },
+    {
+      "path": "data/editorial/pilots/attempts/M4-20261018/m5-seven-components-20261023/four-qualities/adjudication.md",
+      "bytes": 9713,
+      "sha256": "CEC797A8DEEB32E56CAA6E429388142A24D36B2B0115E964809936B8BFE00452",
+      "read_scope": "full A; applicable 17 records consumed; no other chapters produced"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-techniques-20261011-delegated-final/original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv",
+      "bytes": 72456,
+      "sha256": "8207C440F29FD55F49473B9A7754C0CA50190D1F05AE1F9D444CFC0D5FA2EA92",
+      "read_scope": "complete L228 NOM-001758"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-techniques-20261011-delegated-final/original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/forms.tsv",
+      "bytes": 18159,
+      "sha256": "B0F775DD410BB5F75B0DF78ADC54F9B9C5B2FC46D7203F3908D0A44DADC97DFF",
+      "read_scope": "complete L70 FORM-000178 uncanny method; bound to this method, not all uncanny arts"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-TECHNIQUES.m5-eight-source-20261023-adjudication/adjudication.json",
+      "bytes": 367117,
+      "sha256": "ECDFDDF3FB0B7E81558AE4996D1DC7793858E7027C1F3DFEA196759950D49959",
+      "read_scope": "complete /item_adjudications/226 NOM-001758; accepted inherited condition chain"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-abilities-20261007-complete/producer-inherited.md",
+      "bytes": 203589,
+      "sha256": "F35FCD4EBC0F38B5C35CC8CBA3C3E227B3B21CFF455596BAB977A848B81F2412",
+      "read_scope": "complete L189 naming exclusion only; not an alternative adjudication of 72P38"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M5-local-naming-20261025/li-xun-addresses/english/producer/producer-en.md",
+      "bytes": 4429,
+      "sha256": "06D6087ABB6FCA88FDB8D35F2849253E55350A8A86DC72714A5AB5D2351D67F1",
+      "read_scope": "full file; apply only existing Li'er form and limits at SU75P51"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M5-local-naming-20261025/li-xun-addresses/english/adjudication/adjudication.md",
+      "bytes": 8637,
+      "sha256": "215B97CD8484E7E0BA195EB93EE10A448A7A3D9374EF3D4E362C6ECF40695D63",
+      "read_scope": "full file; inherited Li'er conditions; original whole-paragraph approval does not encompass SU75"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261011-remaining/P-n-item-choices.jsonl",
+      "bytes": 215454,
+      "sha256": "71385459C112CF883708F83C6C5E6683AED6961B753DCEB72BE1A851C96A4563",
+      "read_scope": "complete L19 NOM-000151, L21 NOM-000153, L82 NOM-002810; applicable choices, exclusions and conditions"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261011-remaining/P-BA-producer.md",
+      "bytes": 8303,
+      "sha256": "8A3D6BABFAB6831333A0092F07326457FF71D33850DB35BB2C10A659843AD1E3",
+      "read_scope": "full file; inherited unchanged three-realm choices only, historical other-name choices not adopted"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261011-remaining/adjudication.md",
+      "bytes": 16976,
+      "sha256": "66A59021EB6C4E111836AAA862177DC67C7C3CA134B1F9F61E593E7A1E698CBC",
+      "read_scope": "L25-64 complete displayed lines; apply only Extreme/Origin/Dao distinction and inherited limits, not unrelated historical choices"
+    },
+    {
+      "path": "data/editorial/m6/v02/read-071-076-20261106/job-01/producer-reading.md",
+      "bytes": 19365,
+      "sha256": "DE6247878E0F7BA97B18E340C4DD9DBD287D36F936E10C9E31F59F7747C96A25",
+      "read_scope": "Full file, all fields and conclusions; locked P input for independent C"
+    },
+    {
+      "path": "data/editorial/m6/v02/read-071-076-20261106/job-01/changes.json",
+      "bytes": 3734,
+      "sha256": "7A984176AA05E46C7D1B131861A2061514A2D87C4CB8530732095AB256505288",
+      "read_scope": "Full file, all fields and conclusions; locked P input for independent C"
+    },
+    {
+      "path": "data/editorial/m6/v02/read-071-076-20261106/job-01/input-locks.json",
+      "bytes": 17478,
+      "sha256": "B1CAD4341AA8A8E9A886E03E34E5DA4E7768BE38E4808D6D9D6ACCD0A619AB16",
+      "read_scope": "Full file, all fields and conclusions; locked P input for independent C"
+    },
+    {
+      "path": "data/editorial/m6/v02/read-071-076-20261106/job-01/output-locks.json",
+      "bytes": 2004,
+      "sha256": "1C18D63FDE0534FB24D2DC6BECD5C9D765524BDB47E43BA68527079E79886D05",
+      "read_scope": "Full file, all fields and conclusions; locked P input for independent C"
+    },
+    {
+      "path": "data/editorial/m6/v02/installation-064-070-20261106.md",
+      "bytes": 2589,
+      "sha256": "3106312249CDB2B72230F6E09444A20B06AD1C86CC62D471CDA6A63814CEBDD7",
+      "read_scope": "Full installation record, seam/version status only; no new SU64-70 adjudication"
+    },
+    {
+      "path": "data/editorial/m6/v02/adjudication-064-070-20261106/job-01/adjudication.md",
+      "bytes": 20378,
+      "sha256": "D8C97E848E836F79F7B02D4746B4DEE74771B2B83BFFC2C2F1E44F86CE6B739C",
+      "read_scope": "Only rg-selected complete lines matching ^#|70|71|接缝|处分|结论: 1,3,5,7,9,11,13,15,17,19,46,50,66,70,80,84,86,88,90,95,99,105,107,109; applicable SU70 seam and final disposition only"
+    },
+    {
+      "path": "data/editorial/m6/v02/adjudication-064-070-20261106/job-01/output-locks.json",
+      "bytes": 8831,
+      "sha256": "37FF01E33EC5C312621A3883651F30AAD4D48354F35D431738FB9660D0F4DD4A",
+      "read_scope": "Full manifest for exact predecessor A identity and scope, not fresh literary review of predecessor candidate"
+    }
+  ],
+  "git_edges": [
+    {
+      "revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+      "path": "translation/en/units/SU-000071.json",
+      "bytes": 19503,
+      "sha256": "BB383F536583B83C8817F4B4099484254076D42B4894D1A2E6BF309386C438FA",
+      "current_bytes_equal": true,
+      "reader": "git show revision:path, raw subprocess bytes"
+    },
+    {
+      "revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+      "path": "translation/en/units/SU-000072.json",
+      "bytes": 19927,
+      "sha256": "6139F59A6786523FD34DFC5745A2E4F71B5A13257A13511A2BE1C1F4C7F58047",
+      "current_bytes_equal": true,
+      "reader": "git show revision:path, raw subprocess bytes"
+    },
+    {
+      "revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+      "path": "translation/en/units/SU-000073.json",
+      "bytes": 19478,
+      "sha256": "3CA644BDE0B65F011EA365BB72B1E05EF57008C13D1D9FFB43459DC577DD6C92",
+      "current_bytes_equal": true,
+      "reader": "git show revision:path, raw subprocess bytes"
+    },
+    {
+      "revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+      "path": "translation/en/units/SU-000074.json",
+      "bytes": 18612,
+      "sha256": "EBBC47F792F530A56C3A6033D18DB144F87211005AD0CCF7379D4B9182749F8A",
+      "current_bytes_equal": true,
+      "reader": "git show revision:path, raw subprocess bytes"
+    },
+    {
+      "revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+      "path": "translation/en/units/SU-000075.json",
+      "bytes": 20001,
+      "sha256": "68B45C844E87A325E414A886B53B3BD25A450ACCD932A9DD0C442B60898796D0",
+      "current_bytes_equal": true,
+      "reader": "git show revision:path, raw subprocess bytes"
+    },
+    {
+      "revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+      "path": "translation/en/units/SU-000076.json",
+      "bytes": 30590,
+      "sha256": "6CAB5190221B47B2A90D09F1C2E54BB4305A307D2F8DECBDFC08B9F3DFF70BB6",
+      "current_bytes_equal": true,
+      "reader": "git show revision:path, raw subprocess bytes"
+    }
+  ],
+  "inherited_chain_limits": [
+    "Complete source-residue P1/P2/C1/C2/A read directly, including superseded omissions and explicit reasoning limit; actual four whole target objects equal accepted P1/P2 versions.",
+    "Unchanged naming judgments inherited through specified exact original selections, actual applicable uses and accepted A dispositions of original C. No fresh whole-family adjudication or external source verification.",
+    "All bytes/hashes are raw file identities. read_scope records actual literary reading; a whole-file hash is not a whole-file reading claim.",
+    "Old build references inside frozen originals remain provenance. Actual necessary originals are consumed at listed domain paths; no old tree, hash search, relocation table or expanded chain mirror.",
+    "Predecessor SU64-70 installation and final A establish current version and seam disposition only; predecessor full prose/P/C chain not newly read. Source uncertainties and mandatory notes retain accepted limits.",
+    "SU73 historical unit.notes build address preserved unchanged; actual necessary production-notes-SU73.md domain original directly read.",
+    "Only current job C originals are written; no change to P, other roles or frozen history."
+  ],
+  "narrow_mechanical_verification": {
+    "units": [
+      {
+        "source_unit_id": "SU-000071",
+        "paragraphs": 56,
+        "changed": 3
+      },
+      {
+        "source_unit_id": "SU-000072",
+        "paragraphs": 57,
+        "changed": 0
+      },
+      {
+        "source_unit_id": "SU-000073",
+        "paragraphs": 58,
+        "changed": 0
+      },
+      {
+        "source_unit_id": "SU-000074",
+        "paragraphs": 52,
+        "changed": 0
+      },
+      {
+        "source_unit_id": "SU-000075",
+        "paragraphs": 57,
+        "changed": 1
+      },
+      {
+        "source_unit_id": "SU-000076",
+        "paragraphs": 96,
+        "changed": 0
+      }
+    ],
+    "paragraphs": 376,
+    "unique_source_mapping_and_source_hashes_verified": 376,
+    "unit_critical_identities_verified": 6,
+    "exact_before_matches": 4,
+    "en_changes": 4,
+    "unchanged_segments": 372,
+    "unchanged_titles": 6,
+    "unchanged_unit_notes": 6,
+    "unchanged_segment_notes": 4,
+    "complete_joint_targets_equal": 4,
+    "complete_aperture_targets_equal": 35,
+    "quality_source_records_equal": 17,
+    "direct_inputs": 45,
+    "all_direct_input_bytes_and_sha256_verified": true,
+    "formal_mutations": 0,
+    "whole_repository_QA": false,
+    "pipeline_stage_freeze": false,
+    "installation": false,
+    "candidate_only_in_memory": true
+  },
+  "literary_disposition": {
+    "recommendation": "support-exact-candidate",
+    "supported_changes": 4,
+    "supported_unchanged_segments": 372,
+    "mandatory_target_revisions": [],
+    "new_dependent_holds": [],
+    "final_A_still_required": true
+  }
+}
+
