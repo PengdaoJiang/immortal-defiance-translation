@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "role": "counter-review",
+  "task_id": "01a1af77-2609-7880-95d7-eccf26307aa5",
+  "producer_task_id": "01a1af5a-da6a-77f3-bb0b-9a3f2c48e64e",
+  "identity_basis": {
+    "path": "data/editorial/m6/v03/counter-149-156-20261106/job-01/stdout.jsonl",
+    "selector": "first host thread.started event",
+    "thread_id": "01a1af77-2609-7880-95d7-eccf26307aa5",
+    "host_file_is_not_frozen": true
+  },
+  "requested_execution": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh",
+    "service_tier": "default",
+    "basis": "host request.json; request evidence only"
+  },
+  "direct_inputs": [
+    {
+      "path": "data/editorial/m6/v03/read-149-156-20261106/job-01/producer-reading.md",
+      "reader": {
+        "kind": "current-file"
+      },
+      "bytes": 21412,
+      "sha256": "B41A5D538CC0498F947DED11C14213C093D211806AACA6790FDD0BBDDBCE5F14",
+      "read_scope": "complete"
+    },
+    {
+      "path": "data/editorial/m6/v03/read-149-156-20261106/job-01/changes.json",
+      "reader": {
+        "kind": "current-file"
+      },
+      "bytes": 30160,
+      "sha256": "93B31AB4E89CD28B8F8DFCB192798D4F807DC1EE19A526DC08ADBDFD65EC6A79",
+      "read_scope": "complete"
+    },
+    {
+      "path": "data/editorial/m6/v03/read-149-156-20261106/job-01/input-locks.json",
+      "reader": {
+        "kind": "current-file"
+      },
+      "bytes": 44413,
+      "sha256": "3E18635144D205FD75D269391202817964445DD3B22381A1F8EA1FBBE6BC213F",
+      "read_scope": "complete"
+    },
+    {
+      "path": "data/editorial/m6/v03/read-149-156-20261106/job-01/output-locks.json",
+      "reader": {
+        "kind": "current-file"
+      },
+      "bytes": 2546,
+      "sha256": "96CD757D4340283DBC53E90A889AE8283D1BC4F8346E0016D0E1042503558620",
+      "read_scope": "complete"
+    }
+  ],
+  "referenced_reader_manifest": {
+    "direct_input_pointer": "/direct_inputs/2",
+    "selector": "/inputs/0 through /inputs/99 inclusive",
+    "reader_rule": "Each referenced entry supplies its exact path, current-file or explicit git-show reader, bytes, SHA256 and original selector. No HEAD fallback, global hash lookup, alias or revived historical tree.",
+    "all_100_content_identities_independently_verified": true,
+    "literary_read_scope": "reading-scope.md gives actual complete versus selected-field and line-range reading. Identity verification is not a whole-file literary-reading claim.",
+    "unchanged_inherited_acceptance": "Original effective P/C/A reasoning, identities, conditions and unresolved limits are inherited, not re-signed or asserted newly reread beyond the declared selectors."
+  },
+  "candidate": {
+    "base_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "unit_paths": [
+      "translation/en/units/SU-000149.json",
+      "translation/en/units/SU-000150.json",
+      "translation/en/units/SU-000151.json",
+      "translation/en/units/SU-000152.json",
+      "translation/en/units/SU-000153.json",
+      "translation/en/units/SU-000154.json",
+      "translation/en/units/SU-000155.json",
+      "translation/en/units/SU-000156.json"
+    ],
+    "exact_base_locks_in_referenced_manifest": "/inputs/26 through /inputs/33 inclusive",
+    "change_artifact_pointer": "/direct_inputs/1",
+    "change_selector": "/changes/0 through /changes/16 inclusive; match paragraph_id and exact before; install complete after only at its en pointer",
+    "candidate_scope": "All 537 segments, 8 chapter titles, 8 unit.notes and all remaining fields",
+    "unchanged_en_segments": 520,
+    "modified_en_segments": 17,
+    "all_segment_notes_keys_absent": true,
+    "other_fields": "Preserve every other field exactly from the pinned base; no other post-base differences.",
+    "serialization_limit": "No new whole-unit byte serialization or mirror is made; subject is the exact pinned base plus the locked complete replacements."
+  },
+  "source": {
+    "paragraph_reader_pointer": "referenced manifest /inputs/23",
+    "unit_reader_pointer": "referenced manifest /inputs/24",
+    "paragraph_selector": "SU-000149-P0001 through SU-000156-P0044 within each complete unit; plus interface selectors below",
+    "unit_selector": "source_unit_id SU-000149 through SU-000156; interface context SU-000148 and SU-000157",
+    "fields_read": [
+      "zh_critical",
+      "critical_sha256",
+      "patch_ids",
+      "paragraph_id",
+      "source_unit_id",
+      "ordinal",
+      "source_line",
+      "unit heading and critical binding"
+    ],
+    "source_line_limit": "source_line is an anchor property, not a physical JSONL line number"
+  },
+  "reading_counts": [
+    {
+      "source_unit_id": "SU-000149",
+      "segments": 100,
+      "changed": 1,
+      "retained": 99,
+      "bilingual_complete": true,
+      "separate_final_candidate_english_complete": true
+    },
+    {
+      "source_unit_id": "SU-000150",
+      "segments": 45,
+      "changed": 0,
+      "retained": 45,
+      "bilingual_complete": true,
+      "separate_final_candidate_english_complete": true
+    },
+    {
+      "source_unit_id": "SU-000151",
+      "segments": 50,
+      "changed": 1,
+      "retained": 49,
+      "bilingual_complete": true,
+      "separate_final_candidate_english_complete": true
+    },
+    {
+      "source_unit_id": "SU-000152",
+      "segments": 52,
+      "changed": 3,
+      "retained": 49,
+      "bilingual_complete": true,
+      "separate_final_candidate_english_complete": true
+    },
+    {
+      "source_unit_id": "SU-000153",
+      "segments": 99,
+      "changed": 1,
+      "retained": 98,
+      "bilingual_complete": true,
+      "separate_final_candidate_english_complete": true
+    },
+    {
+      "source_unit_id": "SU-000154",
+      "segments": 52,
+      "changed": 0,
+      "retained": 52,
+      "bilingual_complete": true,
+      "separate_final_candidate_english_complete": true
+    },
+    {
+      "source_unit_id": "SU-000155",
+      "segments": 95,
+      "changed": 2,
+      "retained": 93,
+      "bilingual_complete": true,
+      "separate_final_candidate_english_complete": true
+    },
+    {
+      "source_unit_id": "SU-000156",
+      "segments": 44,
+      "changed": 9,
+      "retained": 35,
+      "bilingual_complete": true,
+      "separate_final_candidate_english_complete": true
+    }
+  ],
+  "interfaces": [
+    {
+      "reader_pointer": "referenced manifest /inputs/25",
+      "selector": "SU-000148-P0035 through SU-000148-P0049",
+      "segments": 15,
+      "current_bytes_equal_pinned_git": true
+    },
+    {
+      "reader_pointer": "referenced manifest /inputs/34",
+      "selector": "SU-000157-P0001 through SU-000157-P0012",
+      "segments": 12,
+      "current_bytes_equal_pinned_git": true
+    }
+  ],
+  "narrow_checks": {
+    "eight_unit_source_hashes_match": true,
+    "537_source_paragraph_hashes_and_stable_links_match": true,
+    "17_exact_before_source_and_pointer_matches": true,
+    "non_en_fields_unchanged": true,
+    "scope_limit": "Read-only identity, anchor and candidate-composition checks. No repository-wide QA, tests, source regeneration, final QA or installation."
+  },
+  "status_limit": "Completed independent C for the specified candidate only; no A, acceptance, formal IDs/receipts, installation, Git or remote action.",
+  "captured_at_utc": "2026-11-06T06:22:40.869008+00:00"
+}
