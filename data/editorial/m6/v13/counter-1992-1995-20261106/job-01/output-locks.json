@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "role": "independent counter-review",
+  "counter_reviewer_task_id": "01a1aeec-8fa7-7d10-9ecb-ddfa84f5cceb",
+  "producer_task_id": "01a1aeda-b360-7f80-b4f3-b9f918ebf0b6",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/stdout.jsonl",
+    "selector": "first thread.started event /thread_id",
+    "host_maintained": true
+  },
+  "date": "2026-11-06",
+  "timezone": "Asia/Shanghai",
+  "status": "counter-review complete; author confirmed and first three outputs frozen; five local returns to original P",
+  "author_confirmation": "本人01a1aeec-8fa7-7d10-9ecb-ddfa84f5cceb确认已完整读准确候选221段双语、另一次221段连续英语、四题、四条unit notes、十一条segment notes，以及reading-scope.md明确的全部有效锁链；前三件为本人独立C判断及范围记录。以本清单的精确bytes/SHA首次冻结，冻结后不改。未以owner或环境身份代签。",
+  "frozen_outputs": [
+    {
+      "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/counter-review.md",
+      "bytes": 18795,
+      "sha256": "E42110F333E0952C512D1E5616E0C33E50E13C7DB50747BAAB6B97730D7999E4",
+      "role": "independent complete literary counter-review and dispositions",
+      "frozen": true
+    },
+    {
+      "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/reading-scope.md",
+      "bytes": 10220,
+      "sha256": "CF5002FC3913D1BD7CB5261ED726041369D4FA1F65A44F52D07D865A8A09A818",
+      "role": "actual reading scope and necessary direct readers",
+      "frozen": true
+    },
+    {
+      "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/input-locks.json",
+      "bytes": 28530,
+      "sha256": "4DA02EFC86A0E66B62888C1B334CAD84416F367880643DAD352D4235DFB44C9E",
+      "role": "exact inputs, candidate identities and return anchors",
+      "frozen": true
+    }
+  ],
+  "scope": {
+    "package": "TR-V13",
+    "units": [
+      "SU-001992",
+      "SU-001993",
+      "SU-001994",
+      "SU-001995"
+    ],
+    "paragraph_counts": [
+      52,
+      50,
+      64,
+      55
+    ],
+    "paragraphs": 221,
+    "titles": 4,
+    "unit_notes": 4,
+    "segment_notes": 11,
+    "missing_segment_note_keys": 210,
+    "adjacent_source_or_English_paragraphs_read": 0
+  },
+  "reviewed_candidate": {
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "changes_path": "data/editorial/m6/v13/read-1992-1995-20261106/job-01/changes.json",
+    "changes_bytes": 3897,
+    "changes_sha256": "84A1EE6542B412A75402493328B87DE0D51D0523370F2AB024FBC4F71896264E",
+    "candidate_identity_reader": {
+      "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/input-locks.json",
+      "sha256": "4DA02EFC86A0E66B62888C1B334CAD84416F367880643DAD352D4235DFB44C9E",
+      "pointer": "/candidate_units"
+    },
+    "method_reader": {
+      "path": "data/editorial/m6/v13/counter-1992-1995-20261106/job-01/input-locks.json",
+      "sha256": "4DA02EFC86A0E66B62888C1B334CAD84416F367880643DAD352D4235DFB44C9E",
+      "pointer": "/candidate_recipe"
+    },
+    "actual_formal_installation_bytes_not_claimed": true
+  },
+  "disposition": {
+    "overall": "return-to-P-limited-scope; no final acceptance",
+    "supported_new_P_changes": [
+      "SU-001994-P0029",
+      "SU-001994-P0032",
+      "SU-001995-P0040"
+    ],
+    "return_unchanged_anchors": [
+      "SU-001992-P0004",
+      "SU-001992-P0008",
+      "SU-001993-P0004",
+      "SU-001993-P0006",
+      "SU-001993-P0020"
+    ],
+    "reason": "两处已判非计量意象被实测化、一处无源体长轴、两处方圆范围产生径向距离暗示；见counter-review.md的逐锚独立理由。只返原P局部修复，不代写完整after，不重开整包。",
+    "other_unchanged_paragraphs_without_new_C_objection": 213,
+    "inherited_exact_old_joints": 27,
+    "all_11_whole_segment_notes_and_210_absent_keys_retained": true,
+    "source_uncertainties_and_existing_limits_retained": true,
+    "no_piece_volume_or_M6_acceptance": true
+  },
+  "verification": {
+    "direct_input_versions": 53,
+    "unique_source_anchors": 221,
+    "exact_before_checks": 3,
+    "unique_JSON_string_replacements": 3,
+    "en_changes_only": 3,
+    "all_other_fields_and_key_sets_unchanged": true,
+    "old_joint_en_matches_to_actual_effective_A": 27,
+    "whole_note_matches": 11,
+    "no_global_QA_or_pipeline_freeze_stage": true
+  },
+  "handoff": {
+    "sole_receiving_main_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "next_authorized_role_work": "主任务经既有责任链安排原P五锚局部后继和独立C/A；本C停止，不派工。",
+    "literary_producer_after_not_authored_by_C": true,
+    "formal_translation_source_tables_receipts_installation_Git_not_written": true,
+    "helpers_spawned": 0,
+    "remote_actions": 0,
+    "completed_helper_run_does_not_accept_literature": true
+  },
+  "self_identity_policy": "本清单不自含自身哈希；四件各自的bytes/SHA在最终交付报告列出。"
+}
+

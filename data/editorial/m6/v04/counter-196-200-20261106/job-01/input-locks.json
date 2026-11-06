@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "package": "TR-V04",
+  "role": "counter-reviewer",
+  "counter_reviewer_task_id": "01a1aee6-fc00-7363-99f2-a0df572ade98",
+  "producer_task_id": "01a1aece-5dde-7f92-bff2-add001077b7e",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v04/counter-196-200-20261106/job-01/stdout.jsonl",
+    "event": "thread.started",
+    "thread_id": "01a1aee6-fc00-7363-99f2-a0df572ade98",
+    "reader": "宿主首条 thread.started；非 owner／继承环境。此宿主流会追加，不作为冻结文学输入或改写对象。"
+  },
+  "scope": {
+    "source_unit_ids": [
+      "SU-000196",
+      "SU-000197",
+      "SU-000198",
+      "SU-000199",
+      "SU-000200"
+    ],
+    "paragraph_counts": [
+      99,
+      47,
+      150,
+      91,
+      101
+    ],
+    "bilingual_paragraph_count": 488,
+    "continuous_candidate_english_reread_count": 488,
+    "title_count": 5,
+    "unit_notes": "全部；均指向本范围 production-notes.md",
+    "segment_notes": "全部检查；488个segment均无独立notes字段",
+    "boundary_paragraph_count": 11,
+    "boundary_approval": false
+  },
+  "accepted_m5_baseline": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+  "producer_outputs": [
+    {
+      "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/producer-reading.md",
+      "bytes": 14664,
+      "sha256": "0C6A9714915EACEF4C981465A32DA122B0101099BAFDBCE32C02F1008BC0E6E8",
+      "read_scope": "完整原件"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/changes.json",
+      "bytes": 7373,
+      "sha256": "61A4108CFA1E1B2DF613EAB02D27C8EE86E27E3C29343485859CC225ABD28713",
+      "read_scope": "完整原件"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/input-locks.json",
+      "bytes": 28410,
+      "sha256": "ED29456FABB11962CBC49517A2E1832F1061E8BDD5DAE807281D0FD1A9D41337",
+      "read_scope": "完整原件"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/output-locks.json",
+      "bytes": 2972,
+      "sha256": "BD2E309CA9D37B5C1376693EA1325C606667722498DC81F996FDFF8E95989EF3",
+      "read_scope": "完整原件"
+    }
+  ],
+  "reused_input_identity_manifest": {
+    "path": "data/editorial/m6/v04/read-196-200-20261106/job-01/input-locks.json",
+    "bytes": 28410,
+    "sha256": "ED29456FABB11962CBC49517A2E1832F1061E8BDD5DAE807281D0FD1A9D41337",
+    "reader": "以下 JSON Pointer 均指此已锁领域原件。每个条目的 path/bytes/sha256 与明确 git_revision 或 pinned_original 指明必要原件；沿明确路径或 git show <revision>:<path> 读取。未复制既有整表；不全局找hash、不恢复旧build、不递归扩展历史。原manifest中P的read_scope不是C阅读证明；本C实际范围另记于reading-scope.md。"
+  },
+  "candidate": {
+    "exact_target_base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "target_identity_table": "/target_units",
+    "explicit_target_paths": [
+      "translation/en/units/SU-000196.json",
+      "translation/en/units/SU-000197.json",
+      "translation/en/units/SU-000198.json",
+      "translation/en/units/SU-000199.json",
+      "translation/en/units/SU-000200.json"
+    ],
+    "change_document": "data/editorial/m6/v04/read-196-200-20261106/job-01/changes.json",
+    "change_json_pointer": "/changes",
+    "application": "只按七对象 target_segment_id 匹配唯一segment，断言完整source_paragraph_ids及before，field必须en，替换为after。不得更动其他字段或题注。候选仅内存合成，无另存完整单元。",
+    "changed_target_segment_ids": [
+      "SU-000196-T0047",
+      "SU-000198-T0080",
+      "SU-000198-T0090",
+      "SU-000199-T0001",
+      "SU-000200-T0001",
+      "SU-000200-T0072",
+      "SU-000200-T0092"
+    ],
+    "unchanged_segment_count": 481
+  },
+  "chinese_source": {
+    "dispatch_declared_generated_critical_text_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "identity_table": "/chinese_source_files",
+    "paragraph_reader": {
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "selection": "逐paragraph_id选SU196–200全部488段及195P92–96、201P1–6；读zh_critical与patch_ids；source_line不是物理行。"
+    },
+    "unit_reader": {
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "selection": "SU196–200五条完整source-unit记录，包括题、段数、critical及anchor身份。"
+    },
+    "no_whole_book_reread_claim": true
+  },
+  "boundaries": {
+    "identity_table": "/seam_inputs",
+    "selection": "SU195P92–96使用已装33340B/CFC96E60…版本；SU201P1–6使用表中明确版本；分别5段和6段，均双语，不批准邻章。"
+  },
+  "effective_input_selections": [
+    {
+      "json_pointer": "/authority_and_editorial_inputs",
+      "reader": "按8条明确领域路径读取；AGENTS、production/style/taste及registration全文；dossier责任选段、production-notes和voice-gaze本范围全部有效后继，准确行域在reading-scope.md。"
+    },
+    {
+      "json_pointer": "/effective_local_chain_inputs",
+      "reader": "五组共27件files均完整实读，不只A；对读17个最终整段en及所有相关实际场景。",
+      "groups": [
+        {
+          "issue": "tiansun-pill",
+          "file_count": 5,
+          "actual_uses": "SU196P4–P5；最终 P1/P2 载体及完整有效处置"
+        },
+        {
+          "issue": "dragon-child-cauldron",
+          "file_count": 5,
+          "actual_uses": "SU197P27–P33；最终 P1/P2 与 P3 撤回说明"
+        },
+        {
+          "issue": "wang-tong",
+          "file_count": 7,
+          "actual_uses": "SU198P130/P145/P148；P4/P3 最终载体及完整 source-conflict note"
+        },
+        {
+          "issue": "dragonrock-zhi-remnant-land",
+          "file_count": 6,
+          "actual_uses": "SU199P72–P73；P3 最终载体与旧候选撤回"
+        },
+        {
+          "issue": "cheng-ling-cloud-bells",
+          "file_count": 4,
+          "actual_uses": "SU200P12/P17/P22；P2/P1 最终载体"
+        }
+      ]
+    },
+    {
+      "json_pointer": "/nomenclature_readers",
+      "reader": "四个reader的元数据；按各pinned_original的准确领域路径及Git版本读下列字段。",
+      "selected_original_fields": [
+        {
+          "index": 0,
+          "fields": [
+            "/item_records/10"
+          ],
+          "completeness": "完整相关项"
+        },
+        {
+          "index": 1,
+          "fields": [
+            "/item_records/14",
+            "/item_records/374"
+          ],
+          "completeness": "完整相关项"
+        },
+        {
+          "index": 2,
+          "fields": [
+            "/item_records/267"
+          ],
+          "completeness": "完整相关项"
+        },
+        {
+          "index": 3,
+          "fields": [
+            "/item_records/21",
+            "/final_binding_and_inheritance"
+          ],
+          "completeness": "21项的有效选择、结构、理由及限制和完整final_binding；未逐字读effective_inherited_literary_chain内嵌历史数组，未宣称整包重审。"
+        }
+      ]
+    },
+    {
+      "json_pointer": "/nomenclature_current_adjudications",
+      "reader": "三个明确领域adjudication.json的相关完整项：ARTIFACTS /item_adjudications/10；TECHNIQUES /14和/374；PLACES /267。"
+    },
+    {
+      "json_pointer": "/nomenclature_necessary_originals",
+      "reader": "18件明确领域原件中的必要P/C/A全文或完整相关行，实际行域及继承／撤回处置见reading-scope.md和counter-review.md；不是18件均全文。",
+      "index_read_scopes": [
+        "0: artifact-naming.md第187行完整条目及154/162/168等相关限制",
+        "1: artifacts C review.md第21、104行",
+        "2: literary-tradeoffs.md第9行",
+        "3: artifacts A第1–22行",
+        "4: techniques A G5第76–81行",
+        "5: use-rules.md第30行",
+        "6: selections.tsv第16、376行",
+        "7: producer.md第37行",
+        "8: counter-review.md第81行",
+        "9: item-review.tsv第16、376行",
+        "10: 0080 representation A全文27行",
+        "11: places P use-review.md第159行",
+        "12: places C additional-uses.md第21行",
+        "13: additional-adjudication.tsv第14行",
+        "14: materials producer-choices.md第29、168行",
+        "15: producer-usage.md第21行",
+        "16: materials C第26、44行",
+        "17: materials A第1–17行"
+      ]
+    },
+    {
+      "json_pointer": "/luo_yue_actual_use_original",
+      "reader": "按明确Git340d9c4e502b9ae3a60f0f9593f50b4d82941674原件读第43、44、530、531、1015、1016行六条完整记录；不把历史许可短句强替当前全场景笑点。"
+    }
+  ],
+  "mandatory_note": {
+    "path": "data/editorial/m5/local-20261028/v04-196-204/production-notes.md",
+    "bytes": 63364,
+    "sha256": "62A40515CCC15DED106CBF19334015621ABA8CFBC1320475E8FF577576FDE525",
+    "lines": [
+      321,
+      323
+    ],
+    "disposition": "完整注实读并沿单元notes保留；SU198P148周林标签与连续对话冲突未决，he并非中性消歧。"
+  },
+  "mechanical_verification": {
+    "producer_manifest_file_records_checked": 74,
+    "identity_failures": 0,
+    "target_before_source_arrays_match": true,
+    "unique_ordered_source_ids": 488,
+    "source_unit_critical_hashes_and_counts_match": true,
+    "only_seven_en_changes": true,
+    "all_other_fields_unchanged": true,
+    "voice_gaze_final_after_fragments_matched": 19,
+    "local_chain_final_full_en_carriers_matched": 17,
+    "scope_qa_only": true,
+    "does_not_confer_literary_acceptance": true
+  },
+  "dispositions": {
+    "submitted_changes_supported": 7,
+    "unchanged_segments_supported": 480,
+    "unchanged_segments_requiring_local_producer_revision": 1,
+    "revision_source_id": "SU-000200-P0101",
+    "revision_target_id": "SU-000200-T0101",
+    "revision_source_critical_sha256": "83367B3CCADCBFA11C4E5C41185E4AE3DA399647E7003E209CF46BD87E3860B4",
+    "revision_scope": "恢复末尾离去匆促；不改空间名，不自补事件原因；本C不生成或预审后继英文。",
+    "producer_documentation_corrections": [
+      "producer-reading.md第53行大养元丹应按源读大培元丹",
+      "changes.json第95行reason原兽应按源读荒兽"
+    ],
+    "final_acceptance": false
+  },
+  "reading_scope_artifact": "data/editorial/m6/v04/counter-196-200-20261106/job-01/reading-scope.md",
+  "independent_judgment_artifact": "data/editorial/m6/v04/counter-196-200-20261106/job-01/counter-review.md",
+  "storage_and_authority_limits": "仅本job四件输出；原件与冻结链不改写。当前M6无暂停，止M6；主任务唯一正式写入及Git。无辅助派生、外传、全库QA、新协调系统或临时整链镜像。"
+}

@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "role": "independent-counter-review",
+  "counter_reviewer_task_id": "01a1aef0-555e-7171-bc6c-8e9312c07796",
+  "identity_source": {
+    "path": "data/editorial/m6/v05/counter-404-411-20261106/job-01/stdout.jsonl",
+    "event": "first thread.started",
+    "verified": true,
+    "host_log_locked": false
+  },
+  "producer_task_id": "01a1aed5-8f30-7b00-ba61-87138c88336e",
+  "producer_identity_source": {
+    "path": "data/editorial/m6/v05/read-404-411-20261106/job-01/stdout.jsonl",
+    "event": "first thread.started",
+    "verified": true,
+    "host_log_locked": false
+  },
+  "distinct_producer_and_counter_reviewer": true,
+  "construction_main_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "inherited_M5_accepted_revision": "676cd0d2361d45efea7d6967ba5e46fd247fc569",
+  "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+  "source_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+  "reference_rule": "All paths are repository-relative. The pinned producer input catalog supplies exact domain paths/bytes/SHA and explicit Git readers only; it does not transfer the producer's reading or validation claims to C. C's actual selectors and limits are recorded here and in reading-scope.md. No full tables or expanded chain copies are embedded.",
+  "locked_producer_outputs": [
+    {
+      "path": "data/editorial/m6/v05/read-404-411-20261106/job-01/producer-reading.md",
+      "bytes": 20091,
+      "sha256": "EFBCAB91236E9473272080F04B5BAD2C1971FC78CEF8CF5547D3EA47F00D7A71",
+      "read_scope": "Complete."
+    },
+    {
+      "path": "data/editorial/m6/v05/read-404-411-20261106/job-01/changes.json",
+      "bytes": 36197,
+      "sha256": "13C9D6B819E7C5D18F0D7498DE6BB65E5B21E40B682EF0EE50F65487C0C41D91",
+      "read_scope": "Complete object and all 33 complete before/after/reason records."
+    },
+    {
+      "path": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json",
+      "bytes": 29486,
+      "sha256": "35E755F56C3CBD823FC292248795964C71FA3E1CF89894392AC47C2F78DE757F",
+      "read_scope": "Complete catalog; only C-selected dependencies below actually consumed."
+    },
+    {
+      "path": "data/editorial/m6/v05/read-404-411-20261106/job-01/output-locks.json",
+      "bytes": 4762,
+      "sha256": "BE1B3BB34B7333250A0979471C3B1FD2C5E8542C7800D07864956EB1E8D37F34",
+      "read_scope": "Complete; three output locks and exact candidate logical digests verified. Producer validator claim is technical evidence only."
+    }
+  ],
+  "candidate": {
+    "base_byte_locks": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json#/base_targets",
+    "source": "Explicit git show of each of eight units at base_git_revision; no assumption that current working-tree targets are the reviewed candidate.",
+    "changes": "data/editorial/m6/v05/read-404-411-20261106/job-01/changes.json#/changes",
+    "change_count": 33,
+    "operation": "Only replace each exact before with its complete after at the declared en pointer; all unlisted en values and all other fields remain base-exact.",
+    "logical_digest_locks": "data/editorial/m6/v05/read-404-411-20261106/job-01/output-locks.json#/candidate/logical_sha256_by_unit",
+    "logical_digest_encoding": "Python json.dumps(candidate, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')",
+    "all_eight_logical_digests_verified": true,
+    "physical_candidate_copy_written": false
+  },
+  "coverage": {
+    "complete_bilingual_paragraphs": 520,
+    "by_unit": {
+      "SU-000404": 67,
+      "SU-000405": 62,
+      "SU-000406": 60,
+      "SU-000407": 60,
+      "SU-000408": 74,
+      "SU-000409": 69,
+      "SU-000410": 68,
+      "SU-000411": 60
+    },
+    "complete_source_unit_records": 8,
+    "complete_titles": 8,
+    "complete_unit_note_fields": 8,
+    "complete_segment_notes": 5,
+    "complete_candidate_english_reread": true,
+    "changed_paragraphs_reviewed": 33,
+    "unchanged_paragraphs_reviewed": 487,
+    "local_hold_paragraphs_among_unchanged": 1,
+    "supported_non_dependent_paragraphs": 519,
+    "separate_neighbor_paragraphs": 7,
+    "scope_artifact": "data/editorial/m6/v05/counter-404-411-20261106/job-01/reading-scope.md"
+  },
+  "source_dependencies": {
+    "catalog": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json#/source_inputs",
+    "paragraph_selector": "paragraph_id / zh_critical for SU404P1-67,405P1-62,406P1-60,407P1-60,408P1-74,409P1-69,410P1-68,411P1-60; also403P69-72 and412P1-3.",
+    "source_unit_selector": "Complete actual records for source_unit_id SU-000404 through SU-000411.",
+    "source_line_is_not_jsonl_line_number": true,
+    "whole_file_digest_is_not_whole_book_reading": true
+  },
+  "governing_documents": {
+    "catalog": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json#/governing_documents",
+    "selected_zero_based_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "read_scope": "Complete current AGENTS, production, style, taste documents, with exact content identities verified. Only the user-provided current-entry state/pause excerpt; not the full continuation or other-role backlogs."
+  },
+  "neighbor_dependencies": {
+    "catalog": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json#/neighbor_targets",
+    "selections": [
+      {
+        "catalog_index": 0,
+        "paragraphs": "SU-000403-P0069 through SU-000403-P0072",
+        "read_scope": "Complete bilingual seam only, current installed 21728 B / A9CE4223BA60747086812F61EAE07BBC44063ED27F4153BC6038E83897BB6E5C."
+      },
+      {
+        "catalog_index": 1,
+        "paragraphs": "SU-000412-P0001 through SU-000412-P0003",
+        "read_scope": "Complete bilingual seam only, 19506 B / 0AEEC5A526C666D82E9BB0F61A8F030E6CB7AB16462F19FAD06EB5DF5A05B59F."
+      }
+    ],
+    "new_neighbor_chapter_coverage": false
+  },
+  "inherited_M5_domain_chain": {
+    "catalog": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json#/m5_domain_originals",
+    "all_twenty_file_identities_verified": true,
+    "complete_artifact_read_indices": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "partial_artifact_reads": [
+      {
+        "catalog_index": 2,
+        "lines": [
+          "1-29",
+          "85-90",
+          "150-176"
+        ],
+        "purpose": "Responsibility and applicable interfaces/conditions only; no whole-volume literary review."
+      }
+    ],
+    "complete_chain_groups": [
+      {
+        "catalog_indices": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "scope": "Five local names P/P2/C/A; six complete carriers, with only405P25/406P12/406P13 inside new review scope."
+      },
+      {
+        "catalog_indices": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "scope": "405P23 banner-host P/P2/C/A, inseparable from complete production-notes P2 note."
+      },
+      {
+        "catalog_indices": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "scope": "Five-source P1/P2/P3/C/A, all five effective carriers and complete notes."
+      },
+      {
+        "catalog_indices": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "scope": "local-issues-02 complete P/P2/C/A, eight carriers;409P21/411P49 and continuous Sima actual uses in scope; six outside carriers are chain evidence only."
+      }
+    ],
+    "required_annotations": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json#/required_annotations",
+    "note_405P23": {
+      "catalog_index": 0,
+      "section": "Required complete P2 note · inseparable from P23",
+      "lines": "146-148",
+      "complete_note_read": true,
+      "inseparable": true
+    },
+    "effective_five_source_versions": {
+      "SU-000407-P0046": "P2",
+      "SU-000407-P0060": "P1",
+      "SU-000408-P0040": "P2",
+      "SU-000409-P0050": "P1",
+      "SU-000410-P0041": "P3"
+    },
+    "all_five_effective_en_and_complete_notes_equal_candidate": true,
+    "does_not_cover_408P54": true
+  },
+  "nomenclature_dependencies": {
+    "catalog": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json#/nomenclature_existing_readers",
+    "expansion_reader": "scripts/judgment_references.py::read_judgment_view",
+    "reader_script_lock": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json#/bounded_search_and_verification_inputs/4",
+    "script_read_scope": "Complete existing script; called read-only with bytecode writes disabled.",
+    "explicit_source_git_commit": "340d9c4e502b9ae3a60f0f9593f50b4d82941674",
+    "selections": [
+      {
+        "catalog_index": 0,
+        "package": "TITLES",
+        "record_indices": [
+          15
+        ],
+        "producer_read": "Complete exact_current_projection.",
+        "adjudication_read": "Complete corresponding item."
+      },
+      {
+        "catalog_index": 1,
+        "package": "OTHER",
+        "record_indices": [
+          8,
+          4
+        ],
+        "producer_read": "8 complete exact_current_projection;4 item/selection/promotion.",
+        "adjudication_read": "Complete corresponding items."
+      },
+      {
+        "catalog_index": 2,
+        "package": "ARTIFACTS",
+        "record_indices": [
+          2
+        ],
+        "producer_read": "item/selection/promotion.",
+        "adjudication_read": "Complete corresponding item."
+      },
+      {
+        "catalog_index": 3,
+        "package": "0079",
+        "record_indices": [
+          9,
+          10,
+          18,
+          20,
+          29,
+          32,
+          81
+        ],
+        "producer_read": "item/selection.",
+        "adjudication_read": "Complete corresponding items."
+      },
+      {
+        "catalog_index": 4,
+        "package": "CULTURE",
+        "record_indices": [
+          8,
+          18
+        ],
+        "producer_read": "item/selection.",
+        "adjudication_read": "Complete corresponding items."
+      },
+      {
+        "catalog_index": 5,
+        "package": "SPECIES",
+        "record_indices": [
+          19,
+          56
+        ],
+        "producer_read": "item/selection, together with full inherited M5 local conditions.",
+        "adjudication_read": "Complete corresponding items."
+      }
+    ],
+    "indices_are_zero_based": true,
+    "FORMATIONS_negative_search_not_reperformed_by_C": true,
+    "no_new_external_research_claim": true
+  },
+  "retained_nomenclature_originals": {
+    "catalog": "data/editorial/m6/v05/read-404-411-20261106/job-01/input-locks.json#/nomenclature_relevant_retained_originals",
+    "selections": [
+      {
+        "catalog_index": 0,
+        "lines": [
+          "49-58"
+        ]
+      },
+      {
+        "catalog_index": 1,
+        "lines": [
+          "7"
+        ]
+      },
+      {
+        "catalog_index": 2,
+        "lines": [
+          "29-32"
+        ]
+      },
+      {
+        "catalog_index": 3,
+        "lines": [
+          "163",
+          "191"
+        ]
+      },
+      {
+        "catalog_index": 4,
+        "lines": [
+          "1-42"
+        ]
+      },
+      {
+        "catalog_index": 5,
+        "lines": [
+          "489"
+        ]
+      },
+      {
+        "catalog_index": 6,
+        "lines": [
+          "45"
+        ]
+      },
+      {
+        "catalog_index": 7,
+        "lines": [
+          "19-35"
+        ]
+      },
+      {
+        "catalog_index": 8,
+        "lines": [
+          "10",
+          "20"
+        ],
+        "scope_delta_from_P": "C also read complete L10 five-elements row."
+      },
+      {
+        "catalog_index": 9,
+        "lines": [
+          "17"
+        ]
+      }
+    ],
+    "all_ten_file_identities_verified": true,
+    "claim": "Only selected complete rows/paragraphs/sections read, not whole-package rereading."
+  },
+  "narrow_verification": {
+    "selected_direct_file_identities_verified": 54,
+    "direct_file_count_definition": "P first3 + source2 + governing4 + M5 originals20 + neighbors2 + retained nomenclature10 + selected reader/A files12 + reader script1.",
+    "producer_manifest_identity_separately_verified": true,
+    "explicit_git_baseline_files_verified": 8,
+    "unique_change_pointers_and_exact_before_verified": 33,
+    "all_520_source_ids_counts_and_paragraph_hashes_verified": true,
+    "all_titles_notes_and_non_en_fields_preserved": true,
+    "effective_five_source_carriers_and_notes_verified": true,
+    "hold_carrier_unchanged_unannotated_and_absent_from_diff_verified": true,
+    "full_pipeline_QA_repeated": false,
+    "producer_scoped_validator_is_not_C_literary_acceptance": true,
+    "bounded_patch_issue_searches_not_reperformed_by_C": true
+  },
+  "local_hold": {
+    "source_paragraph_id": "SU-000408-P0054",
+    "target_pointer": "translation/en/units/SU-000408.json#/segments/53/en",
+    "source_surface": "一个个阵眼大小的伤口",
+    "candidate_surface": "Pinprick-sized wounds",
+    "candidate_retains_base": true,
+    "existing_segment_note_absent": true,
+    "disposition": "Context supports a needle-hole interpretation but does not establish source-repair authorization or a valid existing local adjudication. Do not certify current unannotated carrier as resolved. Root separately arranges exact local successor and independent check/final A.",
+    "dependency_limit": "This carrier only; other33 changes and486 unchanged nondependent paragraphs remain independently reviewable.",
+    "replacement_prose_or_note_produced_by_C": false,
+    "no_whole_history_negative_claim": true
+  },
+  "limits": {
+    "no_final_acceptance": true,
+    "no_formal_target_source_receipt_or_old_lock_writes": true,
+    "no_git_mutations_installation_stage_freeze_remote_or_M7": true,
+    "no_helper_spawn_or_other_role_messaging": true,
+    "only_current_job_four_artifacts_written_with_apply_patch": true
+  }
+}

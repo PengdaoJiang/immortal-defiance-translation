@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "producer_task_id": "01a1aef0-5590-7680-bd41-cc20b2f13601",
+  "identity_source": {
+    "path": "data/editorial/m6/v05/source-SU408-P54-20261106/job-01/stdout.jsonl",
+    "event": "first thread.started",
+    "host_log_not_locked": true
+  },
+  "role": "producer",
+  "stage": "M6",
+  "status": "frozen-producer-handoff-for-independent-review; not literary acceptance",
+  "frozen_at_utc": "2026-11-06T03:49:36.318689+00:00",
+  "scope": {
+    "source_unit_id": "SU-000408",
+    "source_paragraph_id": "SU-000408-P0054",
+    "target_segment_id": "SU-000408-T0054"
+  },
+  "producer_confirmation": "I personally confirm the exact full en plus full notes joint candidate in changes.json, the independent comparisons and unresolved limits in producer-reading.md, complete bilingual reading of408P32-74 (43 paragraphs), title and all existing notes, and the complete43-paragraph candidate English reread including the new note. I freeze these three originals at the exact bytes below.",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v05/source-SU408-P54-20261106/job-01/producer-reading.md",
+      "bytes": 12181,
+      "sha256": "11464455A736086E1D2A479E00FBE4235C164E05FE481B91EA0729E62210E9A9"
+    },
+    {
+      "path": "data/editorial/m6/v05/source-SU408-P54-20261106/job-01/changes.json",
+      "bytes": 5213,
+      "sha256": "44755E88F514D15379598F425E6F9B23F192293749AF209889EB57A91BC6EAE1"
+    },
+    {
+      "path": "data/editorial/m6/v05/source-SU408-P54-20261106/job-01/input-locks.json",
+      "bytes": 16450,
+      "sha256": "E6060DBA5BD4EDFE07DD6B77AD3814391466A8BC30EB03AD8206277E0FD2C0C5"
+    }
+  ],
+  "candidate": {
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "base_target": {
+      "path": "translation/en/units/SU-000408.json",
+      "bytes": 24675,
+      "sha256": "1A95AA4FE4807CA3C363F623185CF081B4BD12B60098B4CE776B84801A796099"
+    },
+    "changes_path": "data/editorial/m6/v05/source-SU408-P54-20261106/job-01/changes.json",
+    "joint_carrier": "/changes/0/en plus /changes/0/notes",
+    "new_field_operations": 1,
+    "operation": "add /segments/53/notes; member previously absent",
+    "en_replacements": 0,
+    "source_changes": 0,
+    "preceding_candidate": "Retain all33 exact prior en changes at data/editorial/m6/v05/read-404-411-20261106/job-01/changes.json, locked in input-locks.json. That producer and the separately assigned full C retain their scope/responsibility.",
+    "composition": "Named Git base plus the six prior SU408 en substitutions, then the local notes addition; other27 prior changes belong to other units and remain unchanged by reference.",
+    "logical_digest_encoding": "Python json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8'); logical document digest, not installed file-byte identity.",
+    "base_plus_local_note_logical_sha256": "DEA4A96D6F8CBA1846F8AE52F79259FDF72FFE372D8CDBD7094128B119099B38",
+    "base_plus_prior_su408_changes_plus_local_note_logical_sha256": "2099F23519DF71C053B2D886C984268CDDBB3CF1465F2C40AC1FB38C3802DD85",
+    "unchanged": "Every other field, chapter title, unit note and P40 complete mandatory segment note retained exactly."
+  },
+  "validation": {
+    "method": "Existing scripts/novel_pipeline.py::validate_translation_units(validation_only=True), actual SU408 source-unit/74 paragraph/status records projected in memory with the composed candidate. No whole-unit file copy, formal installation or whole-repository QA.",
+    "report": {
+      "valid": true,
+      "translation_files": 1,
+      "status_counts": {
+        "draft": 1
+      },
+      "files": [
+        {
+          "source_unit_id": "SU-000408",
+          "status": "draft",
+          "segments": 74,
+          "source_paragraphs_covered": 74,
+          "source_paragraphs_total": 74,
+          "complete_source_coverage": true,
+          "nonempty_english_segments": 74,
+          "empty_english_segments": 0,
+          "title_translated": true
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "validation_only": true,
+      "entry_authorized": false,
+      "production_authorized": false
+    },
+    "interpretation": "The validator's entry_authorized/production_authorized=false values denote validation-only mode; technical validation itself grants no production or acceptance authority. Task authorization comes from the user dispatch.",
+    "input_files_verified": 37,
+    "identity_verified": true,
+    "only_new_field": "/segments/53/notes",
+    "notes_missing_before": true,
+    "existing_notes_preserved": true,
+    "source_unchanged": true,
+    "current_formal_target_byte_equal_to_named_base": true,
+    "prior_su408_changes_verified": [
+      "SU-000408-T0029",
+      "SU-000408-T0042",
+      "SU-000408-T0050",
+      "SU-000408-T0051",
+      "SU-000408-T0057",
+      "SU-000408-T0064"
+    ],
+    "mechanical_74_not_literary_read_count": true
+  },
+  "reading_limits": {
+    "new_bilingual_paragraphs": 43,
+    "range": "SU-000408-P0032 through SU-000408-P0074",
+    "title_and_all_notes": true,
+    "prior_m6_four_artifacts": "Complete actual reading; prior33 changes referenced, not reproduced or reattributed.",
+    "m5_chain": "Complete stated local source P1/P2/P3/C/A and production-notes read; none contains P54.",
+    "m1_lookup": "Only SU408 exact current-to-original index/record pointers. General M1 alignment approval inherited; no exact P54 阵眼 interpretation or emendation located in this checked scope.",
+    "not_full_history_absence_proof": true,
+    "other_519_not_claimed": true,
+    "ongoing_counter_drafts_not_read": true,
+    "external_editions_not_used": true
+  },
+  "unresolved": {
+    "source_word": "阵眼 retained; origin and intended comparison unresolved.",
+    "literary_proposal": "Contextual pinprick-sized rendering only with the complete mandatory new note. This P does not establish a copying error, a Chinese repair, formation anatomy or a wound-size unit.",
+    "hold": "SU-000408-P0054 final literary installation remains held until distinct independent C and A dispose of the exact proposed joint carrier.",
+    "inherited_limits": "All old mandatory notes, the three inherited whole-book source uncertainties, and voice/disclosure conditions remain."
+  },
+  "handoff": {
+    "recipient_main_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+    "next": "Main alone assigns independent C and then a third distinct real A; neither identity is invented or delegated by this P.",
+    "formal_installation": false,
+    "receipt_written": false,
+    "git_mutation": false,
+    "literary_acceptance": false,
+    "producer_stops": true
+  },
+  "manifest_rule": "Locks the three listed role outputs only. This manifest cannot hash itself; its own final bytes/SHA-256 are reported in the final handoff. No frozen original or host-maintained file is rewritten."
+}
+

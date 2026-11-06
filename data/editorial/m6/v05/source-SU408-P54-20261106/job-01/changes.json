@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "producer_task_id": "01a1aef0-5590-7680-bd41-cc20b2f13601",
+  "role": "producer",
+  "stage": "M6",
+  "scope": "SU-000408-P0054 / SU-000408-T0054 only",
+  "status": "producer-proposal-for-independent-counter-review-and-adjudication; not accepted",
+  "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+  "base_target": {
+    "path": "translation/en/units/SU-000408.json",
+    "bytes": 24675,
+    "sha256": "1A95AA4FE4807CA3C363F623185CF081B4BD12B60098B4CE776B84801A796099"
+  },
+  "source": {
+    "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+    "file_sha256": "BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD",
+    "source_unit_id": "SU-000408",
+    "unit_critical_sha256": "AFB8973309FF1BA5AC4852D2F9B8210AA5CD22A4BAC29CB1336BDFA4B2579B14",
+    "paragraph_id": "SU-000408-P0054",
+    "critical_sha256": "7575EE03D4806FFB7CEC941E5EF2B13CDC462C20474C902B4399BB53114B51E2",
+    "zh_critical": "　　朱雀子身子不断后退，双手在身前迅速点动，但听阵阵砰砰之声接二连三的传来，朱雀子退后的速度也越来越快。他身体上，多处位置出现一个个阵眼大小的伤口，鲜血留下。",
+    "patch_ids": [],
+    "selector": "paragraph_id, not source_line as file line number"
+  },
+  "changes": [
+    {
+      "path": "translation/en/units/SU-000408.json",
+      "source_unit_id": "SU-000408",
+      "target_segment_id": "SU-000408-T0054",
+      "source_paragraph_ids": [
+        "SU-000408-P0054"
+      ],
+      "en": {
+        "pointer": "/segments/53/en",
+        "operation": "retain",
+        "before_present": true,
+        "before": "The Vermilion Bird Master kept retreating, both hands darting before him. A rapid succession of bangs rang out, and he withdrew faster and faster. Pinprick-sized wounds appeared in various parts of his body, blood running from them.",
+        "after_present": true,
+        "after": "The Vermilion Bird Master kept retreating, both hands darting before him. A rapid succession of bangs rang out, and he withdrew faster and faster. Pinprick-sized wounds appeared in various parts of his body, blood running from them."
+      },
+      "notes": {
+        "pointer": "/segments/53/notes",
+        "operation": "add",
+        "before_present": false,
+        "before": null,
+        "before_representation": "Absent JSON member; null is only this diff's absence sentinel, not a stored null or empty string.",
+        "after_present": true,
+        "after": "The source here reads 一个个阵眼大小的伤口, with 阵眼, not 针眼. Read compositionally, 阵眼 suggests 'the eye of a formation'; this passage supplies no size for that comparison. 'Pinprick-sized' follows the local puncture imagery: SU-000408-P0049 explicitly describes a 针眼-sized wound through the palm, and SU-000408-P0055 calls the successive wounds 针眼. It is a contextual interpretation of the injury, not a recovered source reading. It neither establishes that 阵 is a copying error nor authorizes its replacement by 针, and it does not posit formation features in the body or a fixed unit of wound size. The reason for the differing written word remains unresolved; the Chinese is retained unchanged."
+      },
+      "joint_requirement": "The complete retained en and the complete new notes string are one proposed literary object. The note is mandatory if this contextual reading is accepted; neither the note nor this P grants acceptance or a Chinese repair.",
+      "reason": "Choose the narrated puncture-size reading supported separately by P49 and P55, while exposing the distinct P54 阵眼 surface. Literal formation-eye size has no defined local magnitude; generic wounds would drop the comparison; attributing uncertainty to the character would change the narrative voice. The English is retained after substantive comparison, not treated as already approved."
+    }
+  ],
+  "composition": {
+    "preceding_producer_task_id": "01a1aed5-8f30-7b00-ba61-87138c88336e",
+    "preceding_changes_path": "data/editorial/m6/v05/read-404-411-20261106/job-01/changes.json",
+    "preceding_changes_bytes": 36197,
+    "preceding_changes_sha256": "13C9D6B819E7C5D18F0D7498DE6BB65E5B21E40B682EF0EE50F65487C0C41D91",
+    "preceding_change_count": 33,
+    "apply_order": "Exact named Git bases plus all 33 prior en substitutions, referenced unchanged, then this sole notes addition. No prior substitution addresses P54. Those33 remain the preceding P's work and await their own full C/A.",
+    "this_job_new_field_operations": 1,
+    "this_job_en_replacements": 0,
+    "unit_note": "Retain exact base /notes; do not append to or replace it.",
+    "source_changes": 0
+  },
+  "limits": [
+    "Only P54 is proposed for local disposition; its final installation hold remains until distinct C/A dispose of the exact joint candidate.",
+    "The other519 paragraphs and the ongoing full counter-review remain their original roles' responsibility.",
+    "All existing mandatory notes and the three inherited whole-book source uncertainties retain their accepted limits.",
+    "No source patch, nomenclature head, formal ID, receipt, installation, Git mutation, M7 or remote action."
+  ]
+}
+
