@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "role": "final-independent-adjudicator",
+  "task_id": "01a1aeb2-9f59-76c0-9497-12d7731eba5c",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v04/adjudication-192-195-20261106/job-01/stdout.jsonl",
+    "bytes": 77,
+    "sha256": "9201846B6130CD611A8CFAFFA22796EE727B794535F351D71E866DBA6DBB9B0A",
+    "task_id": "01a1aeb2-9f59-76c0-9497-12d7731eba5c",
+    "record": "first thread.started",
+    "field": "thread_id",
+    "limit": "Pin only the exact first raw newline-terminated event; host-maintained whole log is mutable."
+  },
+  "status": "frozen-final-A-accepted-scoped-combination",
+  "frozen": true,
+  "frozen_at_utc": "2026-11-06 02:45:41 UTC",
+  "confirmation_path": "data/editorial/m6/v04/adjudication-192-195-20261106/job-01/adjudication.md",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v04/adjudication-192-195-20261106/job-01/adjudication.md",
+      "bytes": 17209,
+      "sha256": "DCA3568EC0965DC527E9C81506ED60E4D14728A555EB2BBCEEB0CE10FD6369B9"
+    },
+    {
+      "path": "data/editorial/m6/v04/adjudication-192-195-20261106/job-01/reading-scope.md",
+      "bytes": 7298,
+      "sha256": "9648E1B3003EC9142649CECAE2C952323617C7CC44E8CD0BEC93AE45E9F7AEB0"
+    },
+    {
+      "path": "data/editorial/m6/v04/adjudication-192-195-20261106/job-01/input-locks.json",
+      "bytes": 30485,
+      "sha256": "0C2EA42DF4AC4A2E5701745DE5CCF202EE7094BEA3B98E15A3203975573E5579"
+    }
+  ],
+  "input_manifest": "data/editorial/m6/v04/adjudication-192-195-20261106/job-01/input-locks.json",
+  "scope": {
+    "package": "TR-V04",
+    "source_unit_ids": [
+      "SU-000192",
+      "SU-000193",
+      "SU-000194",
+      "SU-000195"
+    ],
+    "paragraph_counts": [
+      211,
+      167,
+      55,
+      96
+    ],
+    "source_paragraphs": 529,
+    "titles": 4,
+    "notes": "All four full assigned chapter notes plus necessary source/chain interfaces; no segment notes.",
+    "additional_boundary_paragraphs": 11
+  },
+  "effective_chain": [
+    {
+      "role": "original-producer",
+      "task_id": "01a1ae78-ac5f-74d0-a24e-53da4ffd5067",
+      "scope": "Full slice, seven changes",
+      "directory": "data/editorial/m6/v04/read-192-195-20261106/job-01/",
+      "output_lock_sha256": "0003EE88F84F0BCB781CDDC00049B011E8841CE6A064ECFF26162181EBB95776"
+    },
+    {
+      "role": "original-counter-reviewer",
+      "task_id": "01a1ae91-4f71-7391-bd8c-60ef4a71059b",
+      "scope": "Full 529; supports seven, requires memory qualification at T33",
+      "directory": "data/editorial/m6/v04/counter-192-195-20261106/job-01/",
+      "output_lock_sha256": "7F9F203567EF59029BAECD70F8D418B3F9F305C5F53BB70678C4C05875265FB9"
+    },
+    {
+      "role": "bounded-successor-producer",
+      "task_id": "/root/m6_v01_counter_astra",
+      "scope": "Only new T33; new source reading P29–44 (16), remaining responsibility inherited",
+      "directory": "data/editorial/m6/v04/revision-SU195-P33-20261106/",
+      "output_lock_sha256": "B9CB5BB833BDC570939571B78350945D7E50C1D2A5A5EDA7519125CA9CAFCCFC",
+      "identity_basis": "Explicit dispatch and retained canonical native task identity, not reassigned by A."
+    },
+    {
+      "role": "bounded-successor-counter-reviewer",
+      "task_id": "/root/m6_v03_counter_next_astra",
+      "scope": "Only new T33; new source reading P29–44 (16), remaining responsibility inherited",
+      "directory": "data/editorial/m6/v04/revision-SU195-P33-counter-20261106/",
+      "output_lock_sha256": "3A78DB2F4D8DB7DEBC5EFDCFD782C55FDF2ADE31C584C7AA2C3613D5143157E3",
+      "identity_basis": "Explicit dispatch and retained canonical native task identity, not reassigned by A."
+    }
+  ],
+  "candidate_definition": {
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "original_changes": {
+      "path": "data/editorial/m6/v04/read-192-195-20261106/job-01/changes.json",
+      "sha256": "F7CBBAF4EECA0927CE438FBCC1F8008D9060D16677B2B13186F1E4627E78D8A1",
+      "pointer": "/changes",
+      "count": 7
+    },
+    "successor_changes": {
+      "path": "data/editorial/m6/v04/revision-SU195-P33-20261106/changes.json",
+      "sha256": "E3986BBB4902906F3AA306DB6EB22D4AE70065A01C47EC903E61D28D3C7C9C8D",
+      "pointer": "/0",
+      "count": 1
+    },
+    "combined_distinct_target_count": 8,
+    "overlap": false,
+    "canonical_json_digest": "SHA256(json.dumps(candidate_unit, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')).hexdigest().upper()",
+    "units": [
+      {
+        "path": "translation/en/units/SU-000192.json",
+        "paragraphs": 211,
+        "canonical_sha256": "9015201E5A9AE2CBC32EE9F0A30BBD955C282EAF1DD0F31553AFB14CFF408736",
+        "changes": [
+          "SU-000192-T0070"
+        ],
+        "base_bytes": 67912,
+        "base_sha256": "1B77952B6F876846F255B4FD1C59F9C0AFAC3A68F6DAC8800F60CE4BDA98762D",
+        "source_critical_sha256": "60A06C91CCCA940C717FBEDC76626DEBE62380573FFEFFB20C418A5B040BD4CC",
+        "title": "Killing for Cores"
+      },
+      {
+        "path": "translation/en/units/SU-000193.json",
+        "paragraphs": 167,
+        "canonical_sha256": "C017E5097DFD6D9B82FE13D572B7ABC7AD3B975EB0BD90174FD20636F4F11B6E",
+        "changes": [
+          "SU-000193-T0062",
+          "SU-000193-T0125"
+        ],
+        "base_bytes": 52399,
+        "base_sha256": "3324F556F0B017119FE2236F68B8A187B67138162C4A01B5D7EB7F2EBE501656",
+        "source_critical_sha256": "BC9510F9EB0846FE5A1230F4A89D4E2D74E74C32FDD79F0A898F82B528AA12AE",
+        "title": "The End of the Extreme Realm"
+      },
+      {
+        "path": "translation/en/units/SU-000194.json",
+        "paragraphs": 55,
+        "canonical_sha256": "1F8980067833816E3F6407FCF6F0806831D6D85D5533CB3451F433D23BB62E19",
+        "changes": [],
+        "base_bytes": 17778,
+        "base_sha256": "B7C3F84D55BC47CFEE486A1651DEC2A1FD8F0E70DDA3D0ACF430E1F70874DBD4",
+        "source_critical_sha256": "AE31777BD6B7121D4F171945668BF355DB7572B863EE112FA1CF71330AABC89A",
+        "title": "A Way to Avoid Dispersing His Cultivation"
+      },
+      {
+        "path": "translation/en/units/SU-000195.json",
+        "paragraphs": 96,
+        "canonical_sha256": "CE73A4AA972D3A9EC363EEBCA523419C096701EF9171E1A1C633E398210BA12B",
+        "changes": [
+          "SU-000195-T0005",
+          "SU-000195-T0033",
+          "SU-000195-T0070",
+          "SU-000195-T0072",
+          "SU-000195-T0074"
+        ],
+        "base_bytes": 33299,
+        "base_sha256": "4CD8845CA05DA1D7DCD81BC653929BF425236D43391D63BFC25CD01F6F50DFAA",
+        "source_critical_sha256": "F157B3097CDC7E82ABE074311007A153994FD702DADC79B007F61C0A92EF0206",
+        "title": "Condensing a Clone"
+      }
+    ],
+    "limit": "Content identity of in-memory candidate, not final installed formatting bytes."
+  },
+  "final_disposition": {
+    "kind": "accepted-scoped-literary-combination",
+    "accepted_changed_segments": 8,
+    "accepted_unchanged_segments": 521,
+    "titles": "retain all four",
+    "notes": "retain exact historical bytes with explicit factual qualifications in adjudication.md",
+    "closed_hold": {
+      "target_segment_id": "SU-000195-T0033",
+      "source_paragraph_id": "SU-000195-P0033",
+      "scope": "memory uncertainty in first sentence",
+      "basis": "Exact locked successor after independently adjudicated; second sentence unchanged."
+    },
+    "new_required_revisions": [],
+    "new_holds": []
+  },
+  "reading_confirmation": {
+    "new_bilingual_paragraphs": 529,
+    "new_continuous_candidate_english_paragraphs": 529,
+    "additional_boundary_paragraphs": 11,
+    "complete_16_role_artifacts": true,
+    "complete_four_assigned_note_sections": true,
+    "details": "reading-scope.md"
+  },
+  "verification": {
+    "all_49_direct_file_identities_match": true,
+    "all_four_role_output_manifests_match": true,
+    "all_four_base_files_equal_explicit_git_bytes": true,
+    "old_191_lock_read_at_explicit_git_revision": true,
+    "source_paragraph_hashes_match": true,
+    "source_unit_hashes_and_metadata_match": true,
+    "ordered_unique_source_paragraphs": 529,
+    "nonempty_ordered_target_segments": 529,
+    "exact_changes": 8,
+    "unchanged_segments": 521,
+    "titles_notes_and_non_en_fields_unchanged": true,
+    "accepted_complete_carriers_unchanged": [
+      "SU-000192-P0182",
+      "SU-000194-P0004",
+      "SU-000195-P0052",
+      "SU-000193-P0028",
+      "SU-000192-P0092",
+      "SU-000192-P0094",
+      "SU-000192-P0095",
+      "SU-000192-P0098",
+      "SU-000192-P0099",
+      "SU-000192-P0100",
+      "SU-000193-P0089",
+      "SU-000193-P0102",
+      "SU-000192-P0202"
+    ],
+    "xu_liguo_tokens_corrected": 4,
+    "full_repository_QA": false,
+    "pipeline_QA": false,
+    "installation": false
+  },
+  "author_confirmation": "I confirm the exact three stored outputs after personally reading all 529 source/candidate bilingual paragraphs, all 529 candidate English paragraphs continuously, the full effective 16-artifact P/C chain and necessary retained evidence. Each stored UTF-8 text was read back and compared exactly with my authored text before computing the listed bytes/SHA. All 49 direct inputs and three first-event identities were rechecked unchanged; my identity is distinct from all four P/C identities. This is the actual final A for the exact slice, not another recommendation to root.",
+  "preserved_limits": "Retain all effective old source uncertainties, mandatory notes, actual P/C/A responsibility, voice/disclosure conditions and legitimate alternatives. Historical notes remain exact bytes; factual-summary qualifications in adjudication.md travel with this result. No new compulsory revision or local hold remains.",
+  "formal_boundary": "Only the assigned slice is finally adjudicated. Main 01a0b8cd-4168-7bb2-a7fd-afa33b150d85 alone performs formal synthesis, technical reception, ID/receipt, installation and Git. No TR-V04/M6 stage acceptance, pipeline/global QA, installation, stage freeze, source change, remote action, helper dispatch or M7 is claimed. Stop after this handoff.",
+  "manifest_integrity": "Locks the three actual outputs and their input manifest. No recursive self-hash; manifest SHA reported separately at handoff."
+}

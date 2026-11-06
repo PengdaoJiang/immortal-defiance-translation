@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "stage": "M6",
+  "scope_id": "TR-V07",
+  "producer_task_id": "01a1aeb8-0d2e-7bc3-9473-d3d808494746",
+  "confirmed_on_local_date": "2026-11-06",
+  "timezone": "Asia/Shanghai",
+  "status": "producer-confirmed-locked-for-independent-counter-review",
+  "scope": {
+    "source_units": "SU-000644–SU-000651",
+    "source_paragraphs": 462,
+    "target_segments": 462,
+    "chapter_titles": 8,
+    "unit_note_fields": 8,
+    "nonempty_segment_note_fields": 2,
+    "changed_en_fields": 5,
+    "changed_units": 3,
+    "neighbor_paragraphs_read_only": 4
+  },
+  "producer_confirmation": "I confirm the exact candidate defined by the locked eight base unit documents in input-locks.json and these five changes.json replacements, after full bilingual reading and complete sequential English rereading. The three raw-byte artifacts below are my selected fixed producer output for independent C.",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v07/read-644-651-20261106/job-01/producer-reading.md",
+      "bytes": 14399,
+      "sha256": "41C46037480CC861FCC126947CE9F6DCE00B860667CA344E5AE96A9FFA75CC71"
+    },
+    {
+      "path": "data/editorial/m6/v07/read-644-651-20261106/job-01/changes.json",
+      "bytes": 6008,
+      "sha256": "3E7BA721D7F278507E6F254C6827C1CC54D34398BD218D892C4A5442790063C1"
+    },
+    {
+      "path": "data/editorial/m6/v07/read-644-651-20261106/job-01/input-locks.json",
+      "bytes": 25055,
+      "sha256": "36BE5ABACE269897040C7DAC6AD13AEC6D8BD3C0DDFD4C9D7DE6BC68C1CDE871"
+    }
+  ],
+  "lock_policy": "SHA-256 covers raw bytes at existing domain paths. These three outputs must not be rewritten after this handoff. This manifest does not hash itself; its own raw bytes/SHA can be reported externally.",
+  "inherited_limits": [
+    "645P57 Sun Yunshan/Sun Xueshan full note retained, with identity/alias/source-correction question unresolved.",
+    "651P25 four components retained without adding 二意/paired understandings; whole note and unresolved internal correspondence retained.",
+    "All effective old naming/source conditions and mandatory notes remain; no source emendation, new name acceptance or M1–M5 reopening.",
+    "Necessary 643P62–63/652P1–2 reading is outside 462 and confers no adjacent-unit M6 acceptance."
+  ],
+  "new_producer_holds": [],
+  "acceptance_limit": "Producer candidate only. Independent C and A with real distinct task identities and formal scoped QA remain required. No receipt/status, formal translation, source, installation, stage freeze or Git mutation is performed by this job.",
+  "boundary": "Stop after this assigned slice; main task alone coordinates the next role. No self-dispatch, SU652 production, M7 or remote action."
+}

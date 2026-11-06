@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "producer_task_id": "01a1aeaf-2dab-7552-8459-d5141003c345",
+  "role": "producer",
+  "stage": "M6",
+  "scope_id": "TR-V01",
+  "local_scope": {
+    "first_unit": "SU-000015",
+    "last_unit": "SU-000028",
+    "source_paragraphs": 452,
+    "titles": 14,
+    "notes_fields": 14,
+    "neighbor_paragraphs": 8
+  },
+  "frozen_at_utc": "2026-11-06T02:40:46Z",
+  "status": "producer-confirmed-frozen-for-independent-counter-review",
+  "producer_confirmation": "I confirm the exact unchanged candidate identified by input-locks.json and the final three output byte sequences listed below. I completed all 452 bilingual paragraph pairs, 14 titles and full notes, followed by continuous reading of the complete candidate English. Change count is zero.",
+  "identity_ref": {
+    "path": "data/editorial/m6/v01/read-015-028-20261106/job-01/stdout.jsonl",
+    "selection": "first thread.started record",
+    "task_id": "01a1aeaf-2dab-7552-8459-d5141003c345",
+    "selected_sha256": "DD53278EFB5118053B4C8D22392EB4E2D7E33DDF15EA9C71FBDCCEAB6B9E1A66"
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v01/read-015-028-20261106/job-01/producer-reading.md",
+      "bytes": 17706,
+      "sha256": "3BA093F09661595C1C7C88C78B4DB5811824C88DBECCCF4E302F76A0B4F22686"
+    },
+    {
+      "path": "data/editorial/m6/v01/read-015-028-20261106/job-01/changes.json",
+      "bytes": 665,
+      "sha256": "160549FCAA99F3813FA6058CB295BD1096EB36838E5B0059C18350EE4B9FEA9A"
+    },
+    {
+      "path": "data/editorial/m6/v01/read-015-028-20261106/job-01/input-locks.json",
+      "bytes": 25948,
+      "sha256": "70024A43C31491E5560734D8630130ED13D00283FCAF5A8AC8F07E5DA086F0E9"
+    }
+  ],
+  "candidate": {
+    "definition": "Exact target_bases in input-locks.json; changes.json has no changes. Pinned Git bytes can supply the same candidate if current files later change.",
+    "change_count": 0
+  },
+  "checks": "all selected input/neighbor hashes unchanged; identity record matches; JSON parse and zero-delta candidate definition pass; 452 count pass",
+  "handoff_limit": "Producer handoff only within existing TR-V01 responsibility. Independent counter-review and adjudication are pending. No formal prose/status/receipt/installation/Git/remote changes. Existing source uncertainties and mandatory-note limits remain. Stop after this slice.",
+  "manifest_note": "This manifest locks exactly three outputs. It does not self-hash; its own raw SHA is reported after final verification."
+}
