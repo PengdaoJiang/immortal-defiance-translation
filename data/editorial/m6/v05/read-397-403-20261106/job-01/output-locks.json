@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "role": "producer",
+  "producer_task_id": "01a1ae78-ac5f-7b52-859c-db6242e115e3",
+  "scope": "TR-V05/SU-000397--SU-000403",
+  "status": "frozen-P-for-independent-C",
+  "literary_acceptance": false,
+  "files": [
+    {
+      "path": "data/editorial/m6/v05/read-397-403-20261106/job-01/producer-reading.md",
+      "bytes": 10096,
+      "sha256": "4A65364205B02BA6845C3A16C46964E1468A16B274683B8867A96647E449998E"
+    },
+    {
+      "path": "data/editorial/m6/v05/read-397-403-20261106/job-01/changes.json",
+      "bytes": 3940,
+      "sha256": "A6AFF2EF05DDECE75918E4B0AF76606DD2BCDF2C5E84CF2D5F002E8D62E5CD33"
+    },
+    {
+      "path": "data/editorial/m6/v05/read-397-403-20261106/job-01/input-locks.json",
+      "bytes": 19503,
+      "sha256": "260BA9E8A5A4911D0621A8327D4FEE11B7B8F4B94C4CFB3270C6788437611CB2"
+    }
+  ],
+  "candidate_definition": {
+    "base": "input-locks.json targets",
+    "operations": "changes.json changes, exact en-field replacements only",
+    "unmodified_content": "all titles, notes, source mappings and other fields inherited from locked domain originals",
+    "hash_method": "SHA256 of UTF-8 json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(',', ':')), no trailing newline; JSON-value identity, not formal file-byte hash",
+    "units": [
+      {
+        "path": "translation/en/units/SU-000397.json",
+        "candidate_json_value_sha256": "DA0F5AF89A43374F268F765E43815E6DA28DDF5B0E4B54D179A79ABCEF638054",
+        "segments": 67,
+        "unchanged_fields": "all except listed exact /segments/N/en replacements"
+      },
+      {
+        "path": "translation/en/units/SU-000398.json",
+        "candidate_json_value_sha256": "B8896FC52EAED0EBD05B753F536FC0E02ABA6438F2C0571D218BB11E37EA8B09",
+        "segments": 66,
+        "unchanged_fields": "all except listed exact /segments/N/en replacements"
+      },
+      {
+        "path": "translation/en/units/SU-000399.json",
+        "candidate_json_value_sha256": "1939855055883B57F135E6958466B4F06F3423AD45EA674647780EED3AF5A5E0",
+        "segments": 68,
+        "unchanged_fields": "all except listed exact /segments/N/en replacements"
+      },
+      {
+        "path": "translation/en/units/SU-000400.json",
+        "candidate_json_value_sha256": "B2ABCA68E2E748A1C54F8BE100798F646257A89822155D9A1F42CF0640920013",
+        "segments": 60,
+        "unchanged_fields": "all except listed exact /segments/N/en replacements"
+      },
+      {
+        "path": "translation/en/units/SU-000401.json",
+        "candidate_json_value_sha256": "4B0C2AA78D24B6080BE56DD6A41A35C15D5E0205623CE57FF502D8896DAE6BAC",
+        "segments": 56,
+        "unchanged_fields": "all except listed exact /segments/N/en replacements"
+      },
+      {
+        "path": "translation/en/units/SU-000402.json",
+        "candidate_json_value_sha256": "1F71E0B53811ABE8DE77D43C6B01C7E54A06FE2387D304BEDBBA970AF5746A16",
+        "segments": 62,
+        "unchanged_fields": "all except listed exact /segments/N/en replacements"
+      },
+      {
+        "path": "translation/en/units/SU-000403.json",
+        "candidate_json_value_sha256": "D9F444E3A9E3FD203339ADC1667DD088F114B57DFE51334FC42E9B1290FBE1DF",
+        "segments": 72,
+        "unchanged_fields": "all except listed exact /segments/N/en replacements"
+      }
+    ]
+  },
+  "verification": {
+    "expected_paragraphs": 451,
+    "covered_paragraphs": 451,
+    "units": 7,
+    "titles": 7,
+    "changed_segments": 5,
+    "baseline_identity": true,
+    "exact_before_and_mapping": true
+  },
+  "coverage": {
+    "bilingual": {
+      "unit_range": "SU-000397--SU-000403",
+      "paragraphs": [
+        67,
+        66,
+        68,
+        60,
+        56,
+        62,
+        72
+      ],
+      "total": 451,
+      "chapter_titles": 7,
+      "notes": "complete"
+    },
+    "continuous_english": "all451 exact candidate segments plus7 titles, source order",
+    "outside_scope_boundary_only": [
+      "SU-000396-P0069--P0076 (8)",
+      "SU-000404-P0001--P0003 (3)"
+    ]
+  },
+  "local_holds": [],
+  "retained_limits": "See producer-reading.md and exact unchanged M5 notes; no automatic M6 acceptance.",
+  "handoff": "Main task only dispatches distinct C, allocates IDs, installs or registers. No helper spawning or C/A signature.",
+  "self_hash_policy": "This manifest does not hash itself. Its exact bytes are final; external delivery SHA256 may identify it."
+}

@@ -1,0 +1,82 @@
+{
+  "status": "producer-frozen; not accepted; independent counter-review and adjudication required",
+  "freeze_kind": "scoped producer domain output only; no pipeline stage freeze or installation",
+  "producer_task_id": "01a1ae69-228a-7c20-9a21-afa719c28c1e",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v02/read-064-070-20261106/job-01/stdout.jsonl",
+    "event_type": "thread.started",
+    "thread_id": "01a1ae69-228a-7c20-9a21-afa719c28c1e"
+  },
+  "confirmed_at": "2026-11-06T01:29:07.989098+00:00",
+  "scope": {
+    "parent_work_package": "TR-V02",
+    "source_units": [
+      "SU-000064",
+      "SU-000065",
+      "SU-000066",
+      "SU-000067",
+      "SU-000068",
+      "SU-000069",
+      "SU-000070"
+    ],
+    "complete_bilingual_paragraphs": 320,
+    "complete_english_candidate_paragraphs": 320,
+    "titles": 7,
+    "all_unit_notes": 7,
+    "all_segment_notes": 2,
+    "changed_segments": 22,
+    "unchanged_segments": 298,
+    "neighbor_reads_excluded_from_coverage": [
+      "SU-000063-P0030 through SU-000063-P0034",
+      "SU-000071-P0001 through SU-000071-P0003"
+    ]
+  },
+  "candidate_definition": {
+    "literary_baseline_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "baseline_paths": "translation/en/units/SU-000064.json through translation/en/units/SU-000070.json",
+    "baseline_current_bytes": "individually locked in input-locks.json; verified equal to exact revision",
+    "difference_file": "data/editorial/m6/v02/read-064-070-20261106/job-01/changes.json",
+    "application": "Replace only the22 recorded exact /segments/index/en values after exact-before checks; all remaining fields inherited unchanged. In-memory reconstruction checked; formal files not written."
+  },
+  "files": [
+    {
+      "path": "data/editorial/m6/v02/read-064-070-20261106/job-01/producer-reading.md",
+      "sha256": "FE118C183A66834DC153576CD1A69E66A5BBDB67A4B08E93C629E47D149863CD",
+      "bytes": 17468
+    },
+    {
+      "path": "data/editorial/m6/v02/read-064-070-20261106/job-01/changes.json",
+      "sha256": "2D584994B2AE7DE41240E35C18EDED180D26A5A9497916DDD4664F9094102949",
+      "bytes": 21144
+    },
+    {
+      "path": "data/editorial/m6/v02/read-064-070-20261106/job-01/input-locks.json",
+      "sha256": "14360E3F10458939F60783784EB7C024FE643B1A2F61C72622FCD510DA182148",
+      "bytes": 28062
+    }
+  ],
+  "verification": {
+    "current_input_hashes_and_lengths_matched": 55,
+    "source_paragraph_identity_order_and_critical_hash_checks": 320,
+    "target_source_unit_hashes_matched": 7,
+    "unique_exact_before_after_replacements": 22,
+    "unchanged_paragraphs": 298,
+    "unchanged_titles": 7,
+    "unchanged_unit_note_fields": 7,
+    "unchanged_segment_note_fields": 2,
+    "accepted_complete_local_carriers_preserved": [
+      "SU-000067-T0043",
+      "SU-000068-T0010",
+      "SU-000068-T0011",
+      "SU-000069-T0018"
+    ],
+    "accepted_danbao_full_texts_preserved": [
+      "SU-000065-T0015",
+      "SU-000065-T0016"
+    ],
+    "accepted_li_er_full_text_preserved": "SU-000070-T0032",
+    "boundary": "Scoped read-only and in-memory verification, not full-repository QA or literary acceptance."
+  },
+  "unresolved_limits": "Inherited source uncertainties, mandatory notes, voice/disclosure and naming limits remain as detailed in producer-reading.md and exact domain originals. No new upstream conflict/hold found in this scope. Independent C/A remains outstanding.",
+  "manifest_note": "This manifest locks the three necessary producer originals at their authorized domain paths. It does not self-hash, rewrite inherited locks, assign formal IDs or sign counter-review/adjudication."
+}

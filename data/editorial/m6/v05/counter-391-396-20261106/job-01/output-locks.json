@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "frozen independent counter-review; actual adjudication pending",
+  "role": "counter-reviewer",
+  "task_id": "01a1ae73-3235-77a2-babf-5cedf453f5c9",
+  "producer_task_id": "01a1ae5a-ea30-7e80-a53a-e5d26bf5e7df",
+  "identity_source": {
+    "path": "data/editorial/m6/v05/counter-391-396-20261106/job-01/stdout.jsonl",
+    "event": "thread.started",
+    "field": "thread_id",
+    "matching_event_count": 1
+  },
+  "confirmed_at_utc": "2026-11-06T01:34:25.466234+00:00",
+  "package": "TR-V05",
+  "scope": {
+    "source_unit_ids": [
+      "SU-000391",
+      "SU-000392",
+      "SU-000393",
+      "SU-000394",
+      "SU-000395",
+      "SU-000396"
+    ],
+    "paragraph_counts": [
+      67,
+      80,
+      74,
+      70,
+      74,
+      76
+    ],
+    "paragraphs": 441,
+    "titles": 6,
+    "notes": "all unit notes and all segment fields inspected; exact unit.notes original retained",
+    "changed_segments": 5,
+    "unchanged_segments": 436,
+    "adjacent_paragraphs_read_not_counted": 29
+  },
+  "base_git": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+  "candidate_definition": "Only the exact six baseline files plus the five exact en replacements from the locked producer changes.json. The C suggestion for SU-000394-P0032 is not included.",
+  "counter_reviewer_confirmation": "I independently read every assigned Chinese and candidate English paragraph (441), all six titles and all notes, the specified effective local chain and uses, and then reread the complete candidate English continuously. I confirm these three exact outputs as my frozen C delivery. All five exact P changes are supported. There are no mandatory revisions or new holds. SU-000394-P0032 has one nonblocking suggestion not included in the candidate and awaiting explicit A disposition.",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v05/counter-391-396-20261106/job-01/counter-review.md",
+      "bytes": 15021,
+      "sha256": "6C1B25E9943B7B445F3F16B9E9A83FC21B9091909A25B0F7F3EC95E4ABA1B9FE"
+    },
+    {
+      "path": "data/editorial/m6/v05/counter-391-396-20261106/job-01/reading-scope.md",
+      "bytes": 8685,
+      "sha256": "F5ABB7FABA219DDFC1C0FA7C526EE41703BEC20C2BDD921CD2EB1E04D5C5F256"
+    },
+    {
+      "path": "data/editorial/m6/v05/counter-391-396-20261106/job-01/input-locks.json",
+      "bytes": 14429,
+      "sha256": "6412B881A4B6AB0A7AFEBA57EF0679D94CD312BDCE5136D15C3C55AA72468CF9"
+    }
+  ],
+  "necessary_direct_inputs": {
+    "manifest": {
+      "path": "data/editorial/m6/v05/counter-391-396-20261106/job-01/input-locks.json",
+      "bytes": 14429,
+      "sha256": "6412B881A4B6AB0A7AFEBA57EF0679D94CD312BDCE5136D15C3C55AA72468CF9"
+    },
+    "locked_file_entries": 40,
+    "explicit_git_originals": 1,
+    "verification": "All 40 directly listed file byte counts and SHA256 values rechecked before freezing; specified TITLES Git original validated via existing read_judgment_view. No recursive historical dependency expansion."
+  },
+  "disposition_summary": {
+    "five_proposed_changes": "support all five exact after values",
+    "mandatory_revisions": [],
+    "new_local_holds": [],
+    "nonblocking_suggestions": [
+      {
+        "source_paragraph_id": "SU-000394-P0032",
+        "scope": "second-sentence locative attachment only",
+        "included_in_candidate": false,
+        "A_disposition_pending": true
+      }
+    ],
+    "not_A_or_volume_acceptance": true
+  },
+  "limits": [
+    "Not A, chapter approval, whole TR-V05 approval or M6 completion.",
+    "Main task alone dispatches, allocates formal IDs, installs and records receipts.",
+    "No full-unit prose mirrors; candidate exists only by exact baseline plus five replacements.",
+    "No edits to source, formal translation, existing frozen inputs, control tables, receipts or Git.",
+    "No full-library QA, stage-freeze command, upload, push or helper delegation.",
+    "Preserved source uncertainties and mandatory notes remain in force.",
+    "Stop after this six-unit C delivery."
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "role": "producer",
+  "task_id": "01a1ae78-ac5f-74d0-a24e-53da4ffd5067",
+  "identity_evidence": {
+    "path": "data/editorial/m6/v04/read-192-195-20261106/job-01/stdout.jsonl",
+    "record": "first thread.started",
+    "field": "thread_id"
+  },
+  "status": "frozen-P-awaiting-independent-C",
+  "frozen": true,
+  "confirmation_path": "data/editorial/m6/v04/read-192-195-20261106/job-01/producer-reading.md",
+  "scope": {
+    "package": "TR-V04",
+    "source_unit_ids": [
+      "SU-000192",
+      "SU-000193",
+      "SU-000194",
+      "SU-000195"
+    ],
+    "paragraph_counts": [
+      211,
+      167,
+      55,
+      96
+    ],
+    "source_paragraphs": 529,
+    "titles": 4,
+    "notes": "complete assigned notes"
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v04/read-192-195-20261106/job-01/producer-reading.md",
+      "bytes": 13779,
+      "sha256": "0E6CDBE714C93D9A33255EFA1F1D2AAA7D32F80C0609D55C61FF53A6903509A6"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-192-195-20261106/job-01/changes.json",
+      "bytes": 6696,
+      "sha256": "F7CBBAF4EECA0927CE438FBCC1F8008D9060D16677B2B13186F1E4627E78D8A1"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-192-195-20261106/job-01/input-locks.json",
+      "bytes": 11320,
+      "sha256": "7DB78F32DFBB56883EC7707F4E93030782C696C100D554F5244AAAD66D6FD807"
+    }
+  ],
+  "candidate_definition": {
+    "target_base_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "input_manifest": "data/editorial/m6/v04/read-192-195-20261106/job-01/input-locks.json",
+    "changes": "data/editorial/m6/v04/read-192-195-20261106/job-01/changes.json",
+    "application": "Read each locked base unit; for each matching path, require exact target_segment_id, source_paragraph_ids, field=en and before value, then replace only that en value with after. Keep all other values, segment order, titles and notes unchanged. Unchanged units and passages are consumed directly from the exact domain originals, not duplicated here.",
+    "canonical_json_digest": "SHA256(json.dumps(candidate_unit, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')).hexdigest().upper()",
+    "digest_limit": "These canonical JSON content digests identify the exact in-memory candidate, not file-format bytes of a new formal installation.",
+    "units": [
+      {
+        "path": "translation/en/units/SU-000192.json",
+        "base_sha256": "1B77952B6F876846F255B4FD1C59F9C0AFAC3A68F6DAC8800F60CE4BDA98762D",
+        "source_critical_sha256": "60A06C91CCCA940C717FBEDC76626DEBE62380573FFEFFB20C418A5B040BD4CC",
+        "paragraphs": 211,
+        "title": "Killing for Cores",
+        "candidate_canonical_json_sha256": "9015201E5A9AE2CBC32EE9F0A30BBD955C282EAF1DD0F31553AFB14CFF408736",
+        "changed_segments": [
+          "SU-000192-T0070"
+        ]
+      },
+      {
+        "path": "translation/en/units/SU-000193.json",
+        "base_sha256": "3324F556F0B017119FE2236F68B8A187B67138162C4A01B5D7EB7F2EBE501656",
+        "source_critical_sha256": "BC9510F9EB0846FE5A1230F4A89D4E2D74E74C32FDD79F0A898F82B528AA12AE",
+        "paragraphs": 167,
+        "title": "The End of the Extreme Realm",
+        "candidate_canonical_json_sha256": "C017E5097DFD6D9B82FE13D572B7ABC7AD3B975EB0BD90174FD20636F4F11B6E",
+        "changed_segments": [
+          "SU-000193-T0062",
+          "SU-000193-T0125"
+        ]
+      },
+      {
+        "path": "translation/en/units/SU-000194.json",
+        "base_sha256": "B7C3F84D55BC47CFEE486A1651DEC2A1FD8F0E70DDA3D0ACF430E1F70874DBD4",
+        "source_critical_sha256": "AE31777BD6B7121D4F171945668BF355DB7572B863EE112FA1CF71330AABC89A",
+        "paragraphs": 55,
+        "title": "A Way to Avoid Dispersing His Cultivation",
+        "candidate_canonical_json_sha256": "1F8980067833816E3F6407FCF6F0806831D6D85D5533CB3451F433D23BB62E19",
+        "changed_segments": []
+      },
+      {
+        "path": "translation/en/units/SU-000195.json",
+        "base_sha256": "4CD8845CA05DA1D7DCD81BC653929BF425236D43391D63BFC25CD01F6F50DFAA",
+        "source_critical_sha256": "F157B3097CDC7E82ABE074311007A153994FD702DADC79B007F61C0A92EF0206",
+        "paragraphs": 96,
+        "title": "Condensing a Clone",
+        "candidate_canonical_json_sha256": "22F95F81946EC7467AF9A18930077F8A9F01539A6E6CC9710096FED92F3D647C",
+        "changed_segments": [
+          "SU-000195-T0005",
+          "SU-000195-T0070",
+          "SU-000195-T0072",
+          "SU-000195-T0074"
+        ]
+      }
+    ]
+  },
+  "reading_confirmation": {
+    "complete_bilingual_source_paragraphs": 529,
+    "complete_candidate_english_paragraphs": 529,
+    "all_titles_and_notes": true,
+    "changed_scenes_reread": true
+  },
+  "scoped_verification": {
+    "source_paragraphs": 529,
+    "unique_target_segments": 529,
+    "changes": 7,
+    "xu_liguo_tokens_corrected": 4,
+    "all_before_values_match": true,
+    "titles_notes_and_non_en_fields_unchanged": true,
+    "accepted_quasi_and_fruit_carriers_match": true,
+    "all_four_target_files_equal_base_git": true
+  },
+  "holds": [],
+  "acceptance_limit": "Producer output only. No counter-review, adjudication, receipt allocation, formal installation, volume acceptance or M7 authorization. Main task alone dispatches the next distinct reviewer. Existing upstream source/naming and disclosure limits remain effective.",
+  "manifest_integrity": "This manifest locks the three listed producer artifacts. It intentionally does not contain a recursive self-hash."
+}

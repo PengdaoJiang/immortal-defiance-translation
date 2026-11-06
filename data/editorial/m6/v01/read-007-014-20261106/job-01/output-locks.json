@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "frozen producer slice for independent counter-review; not accepted",
+  "role": "producer",
+  "task_id": "01a1ae69-228b-7113-9450-760fd72952f1",
+  "identity_source": "host stdout.jsonl thread.started.thread_id",
+  "frozen_at_utc": "2026-11-06T01:23:00.892676+00:00",
+  "work_package": "TR-V01",
+  "scope": {
+    "source_units": [
+      "SU-000007",
+      "SU-000008",
+      "SU-000009",
+      "SU-000010",
+      "SU-000011",
+      "SU-000012",
+      "SU-000013",
+      "SU-000014"
+    ],
+    "source_paragraphs": 256,
+    "chapter_titles": 8,
+    "notes": "complete notes in all eight pinned base files",
+    "changed_segments": 7,
+    "unchanged_segments": 249,
+    "boundary_reads_not_counted": [
+      "SU-000006-P0026",
+      "SU-000015-P0001"
+    ]
+  },
+  "files": [
+    {
+      "path": "data/editorial/m6/v01/read-007-014-20261106/job-01/producer-reading.md",
+      "sha256": "B42BF86FA813ED5829F8E703064E4643DC5EFC0EAC27B1DCA188D6322FB9C7BF",
+      "bytes": 15413
+    },
+    {
+      "path": "data/editorial/m6/v01/read-007-014-20261106/job-01/changes.json",
+      "sha256": "8660605BD571A9114887D9A8663B059EBB3389F4076DFC6318AC2968700F4E2A",
+      "bytes": 6516
+    },
+    {
+      "path": "data/editorial/m6/v01/read-007-014-20261106/job-01/input-locks.json",
+      "sha256": "7CA0871312A8624354419AF1D6E764779131CEB5DB40277C75B5AF0F24B97DC5",
+      "bytes": 17834
+    }
+  ],
+  "candidate": {
+    "base_git_revision": "edb8cca217b424e02b647f79716cbddfaba9e7fc",
+    "delta_path": "data/editorial/m6/v01/read-007-014-20261106/job-01/changes.json",
+    "unchanged_content": "Exact pinned Git originals as enumerated in input-locks.json; no whole-chapter or whole-chain mirrors",
+    "per_unit_content_hashes_ref": "data/editorial/m6/v01/read-007-014-20261106/job-01/input-locks.json#/validation/candidates",
+    "hash_kind": "canonical JSON content hashes from the existing pipeline, not raw installed-unit or whole-volume subject hashes"
+  },
+  "producer_confirmation": "I confirm the exact seven replacements and complete eight-unit candidate after full bilingual reading, affected-scene rereading and continuous English reading. The three listed files are frozen at these exact domain paths.",
+  "validation": {
+    "implementation": "scripts/novel_pipeline.py::validate_translation_units(validation_only=True)",
+    "scope": "in-memory eight-unit candidate and eight-row current status projection",
+    "errors": 0,
+    "warnings": 0,
+    "paragraphs_covered": 256,
+    "nonempty_segments": 256,
+    "titles_present": 8
+  },
+  "open_local_holds": [],
+  "authority_limit": "No receipt or formal ID allocated; no C/A signature; no official prose, source, status or M5 lock edited; no install, stage freeze, Git mutation or next-slice work. Independent C/A and main-task reception remain pending."
+}
