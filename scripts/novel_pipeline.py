@@ -64,6 +64,11 @@ try:
 except ModuleNotFoundError:  # Direct execution: python scripts/novel_pipeline.py
     import m2_recall_projection as _m2_recall_projection  # type: ignore[no-redef]
 
+try:
+    from scripts.translation_presentation import PresentationError, validate_presentation
+except ModuleNotFoundError:  # Direct execution: python scripts/novel_pipeline.py
+    from translation_presentation import PresentationError, validate_presentation
+
 TASK_RECEIPT_CONTEXT_POLICIES = _pipeline_governance.TASK_RECEIPT_CONTEXT_POLICIES
 TASK_RECEIPT_HEADER = _pipeline_governance.TASK_RECEIPT_HEADER
 TASK_RECEIPT_ROLES = _pipeline_governance.TASK_RECEIPT_ROLES
@@ -1353,6 +1358,7 @@ TRANSLATION_SEGMENT_KEYS = {
     "source_paragraph_ids",
     "en",
     "notes",
+    "presentation",
 }
 TRANSLATION_REQUIRED_KEYS = {
     "schema_version",
@@ -4177,6 +4183,11 @@ def validate_translation_units(
                 empty_english_segments += 1
             if "notes" in segment and not isinstance(segment["notes"], str):
                 errors.append(f"{segment_prefix}: notes must be a string")
+            if "presentation" in segment:
+                try:
+                    validate_presentation(english, segment["presentation"])
+                except PresentationError as exc:
+                    errors.append(f"{segment_prefix}: {exc}")
             expected_target_id = f"{source_unit_id}-T{index:04d}"
             if target_id != expected_target_id:
                 errors.append(

@@ -159,7 +159,7 @@ def prepare_existing_adjudication(snapshot,adjudication_lock):
    need(all(k in c for k in ('op','before_present','after_present','before','after')),'notes require explicit presence and operation')
    operation={k:c[k] for k in ('op','before_present','before','after_present','after')};operation['pointer']=pointer
   output[path]=apply_content_changes(output[path],[operation])
-  normalized.append({'path':path,'pointer':pointer,'field_kind':field,'operation':operation['op'],'before_present':operation['before_present'],'after_present':operation['after_present'],'target':target,'source_ids':sourceids,'source_critical_sha256':c['source_critical_sha256'],'before_sha256':sha(c['before'].encode()) if type(c['before'])is str else None,'after_sha256':sha(c['after'].encode()) if type(c['after'])is str else None,'delta_pointer':'/changes/'+str(index),'native_mutation_supported':field=='en' and 'notes' not in seg})
+  normalized.append({'path':path,'pointer':pointer,'field_kind':field,'operation':operation['op'],'before_present':operation['before_present'],'after_present':operation['after_present'],'target':target,'source_ids':sourceids,'source_critical_sha256':c['source_critical_sha256'],'before_sha256':sha(c['before'].encode()) if type(c['before'])is str else None,'after_sha256':sha(c['after'].encode()) if type(c['after'])is str else None,'delta_pointer':'/changes/'+str(index),'native_mutation_supported':field=='en' and 'notes' not in seg and 'presentation' not in seg})
  patches={}
  for path,new in output.items():
   if new==base_docs[path]:continue
@@ -220,13 +220,52 @@ def apply_content_changes(document,changes):
   need((op=='add' and not present and change['after_present']) or (op=='replace' and present and change['after_present']) or (op=='remove' and present and not change['after_present']),'operation presence semantics')
   if change['after_present']:
    need(type(change['after'])is str,'current target schema requires string content')
-   if key=='en':need(change['after'].strip(),'nonempty en')
+   if key=='en':
+    need('presentation' not in container,'en revision with presentation requires the separate responsible carrier route')
+    need(change['after'].strip(),'nonempty en')
    container[key]=change['after']
   else:
    need(key=='notes' and change['after']is None,'only optional notes may be removed');del container[key]
  return output
 
-def projection_policy(unit_git_blob,projection_unit_git_blob,operation_paths=()):
- """Explicitly refuse stale/native-inexpressible views; Git stays authoritative."""
- valid=unit_git_blob==projection_unit_git_blob and not operation_paths
- return {'literary_authority':'current_exact_Git_domain_original','native_projection_available':valid,'reason':None if valid else 'current_domain_version_not_represented','native_is_literary_authority':False,'fallback':'read_current_exact_Git_domain_original' if not valid else None}
+def _native_projection_document(value):
+ """Shape check only; byte identity below binds it to the selected Git unit."""
+ required={'schema_version','source_unit_id','source_critical_sha256','status','segments'}
+ optional={'chapter_title_en','notes'}
+ if type(value)is not dict or not required<=set(value)<=required|optional:return False
+ unit=value['source_unit_id'];segments=value['segments']
+ if type(value['schema_version'])is not int or value['schema_version']!=1:return False
+ if type(unit)is not str or not UNIT.fullmatch(unit):return False
+ if type(value['source_critical_sha256'])is not str or not re.fullmatch(r'[A-F0-9]{64}',value['source_critical_sha256']):return False
+ if type(value['status'])is not str or value['status']not in {'pilot-draft','draft','review','approved','stale'}:return False
+ if any(type(value[key])is not str for key in optional if key in value):return False
+ if type(segments)is not list or not segments:return False
+ for index,segment in enumerate(segments,1):
+  required_segment={'target_segment_id','source_paragraph_ids','en'}
+  if type(segment)is not dict or not required_segment<=set(segment)<=required_segment|{'notes','presentation'}:return False
+  if segment['target_segment_id']!=f'{unit}-T{index:04d}' or type(segment['en'])is not str:return False
+  try:segment['en'].encode('utf-8')
+  except UnicodeError:return False
+  ids=segment['source_paragraph_ids']
+  if type(ids)is not list or not ids or any(type(item)is not str or not re.fullmatch(re.escape(unit)+r'-P[0-9]{4}',item) for item in ids):return False
+  if len(ids)!=len(set(ids)) or ('notes'in segment and type(segment['notes'])is not str):return False
+ return True
+
+def projection_policy(unit_git_blob,projection_unit_git_blob,operation_paths=(),*,unit_document=None,unit_bytes=None):
+ """Fail closed unless exact selected Git bytes prove the carrier was checked.
+
+ A nonempty no-carrier dict alone is not evidence: unrelated or partial domain
+ documents cannot certify the selected unit. No native state is read/mutated.
+ """
+ valid=False;reason='missing_or_unbound_current_domain_document'
+ if (type(unit_git_blob)is str and OID.fullmatch(unit_git_blob) and type(projection_unit_git_blob)is str and OID.fullmatch(projection_unit_git_blob)
+     and type(unit_bytes)is bytes and hashlib.sha1(f'blob {len(unit_bytes)}\0'.encode()+unit_bytes).hexdigest()==unit_git_blob):
+  try:
+   selected=strict_json(unit_bytes)
+   bound=_native_projection_document(selected) and type(unit_document)is dict and canonical(unit_document)==canonical(selected)
+  except (ValueError,TypeError,UnicodeError):bound=False
+  if bound:
+   has_presentation=any('presentation'in segment for segment in selected['segments'])
+   valid=unit_git_blob==projection_unit_git_blob and type(operation_paths)in (tuple,list) and not operation_paths and not has_presentation
+   reason=None if valid else ('native_presentation_carrier_not_supported' if has_presentation else 'current_domain_version_not_represented')
+ return {'literary_authority':'current_exact_Git_domain_original','native_projection_available':valid,'reason':reason,'native_is_literary_authority':False,'fallback':'read_current_exact_Git_domain_original' if not valid else None}
