@@ -71,7 +71,7 @@ python -B scripts/optimized_translation/provision/native_use.py query --runtime 
 
 `BUILD_RETURNED_HOST_SHA` 必须使用本次独立 build 返回并保留的 SHA，不能照抄另一台机器的值或临时重算一个未知 HOST 来冒认证。N0 为 `ec54f7cf495154a5232b75f70d33959ac1b07b3a`，M 为 `1296168aa686fe1a65fd09019e5cb0274aaf7db9`，两者均须匹配独立预期；实例身份与 checkpoint SHA 则按本次实际产生。普通命令不调用构建命令、不重读全书、不作全量 replay。
 
-若正式主线仍是同一未安装数据，M 即其完整正文投影。若已有正式新修订，必须依据当前 Git 对象对齐；不能把 M 当作任意未来 main 的当前版本。当前 `INSTALLED_TARGET_REPLAY.json` 已随本地正式稿更新，描述十份实际最终 A 的109处准确 en 修订（原V08/V12四处，加本日V01/V02/V03/V04/V05一百零五处）。必须满足其准确已安装 units tree 与源基底条件，再调用同步；实际文学事实由对应Git领域原件与安装记录承担，历史接口不转为递归日常校验。未知更新明确停止，不能静默套用旧 manifest。本地这109个不同target的已知prefix热对齐已完成；P57真实零改保留通过领域P/C/A接收，不制造native修订。新实例仍须一次明确完整build，再按这些已知prefix热施用，不宣称本日重新跑过完整fresh-build。
+若正式主线仍是同一未安装数据，M 即其完整正文投影。若已有正式新修订，必须依据当前 Git 对象对齐；不能把 M 当作任意未来 main 的当前版本。当前 `INSTALLED_TARGET_REPLAY.json` 已随本地正式稿更新，描述十一份实际最终 A 的111处准确 en 修订（原V08/V12四处，加本日V01/V02/V03/V04/V05一百零七处）。必须满足其准确已安装 units tree 与源基底条件，再调用同步；实际文学事实由对应Git领域原件与安装记录承担，历史接口不转为递归日常校验。未知更新明确停止，不能静默套用旧 manifest。本地这111个不同target的已知prefix热对齐已完成；P57真实零改保留通过领域P/C/A接收，不制造native修订。新实例仍须一次明确完整build，再按这些已知prefix热施用，不宣称本日重新跑过完整fresh-build。
 
 
 ### 2026-11-09 真实日常续作实测
@@ -81,3 +81,5 @@ V03 537段、V02/V05合937段、V04 524段的普通prepare分别1.813、2.575、
 V02 SU93—100本次普通prepare2.269秒，局部QA274段一次，安装阶段新增QA0；8处同实例热对齐8.417秒，增量pack90352B、host/checkpoint/journal55087B，0cold/全源重建/查询缓存。本次仍只覆盖已证明的不同target且无segment note的en替换，整注仍由Git精确保全。
 
 V05 SU420—427本次普通prepare1.400秒，局部QA449段一次；14处同实例热对齐13.329秒，增量pack192696B、host/checkpoint/journal97059B，0cold/全源重建/查询缓存。
+
+V01末片SU51—56普通prepare1.188秒，局部QA228段一次；两处同实例热对齐1.989秒，增量pack21674B、host/checkpoint/journal13630B，0cold/全源重建/查询缓存。V01全卷逐片覆盖完成不等于整卷正式接受。
