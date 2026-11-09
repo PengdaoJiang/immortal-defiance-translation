@@ -1,0 +1,3 @@
+# Sole-parent independent static-data review
+
+Reviewer /root/continue_m6_translation read the exact three-line diff and complete author validation. Independently removed the three exact added rows and recovered every original helper byte, then checked each volume/first/last/previous tuple and current target counts972/995/1008. No function or nonmapping logic changed. Inherit the prior independent algorithm review and mandatory external legacy-pyc precheck plus fresh-prefix/-B launch. No new acceptance or fixed literary delta is created. These copies are historical evidence, not relocated executable addresses. The live helper remains in the literal H subdirectory beside the project. No old test suite or actual A/prepare/QA/check/install was run for this review.
