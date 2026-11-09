@@ -29,7 +29,7 @@ GitHub是多端版本与证据交换通道；全项目同一时刻只由当前�
 ### 当前状态与待办
 
 - M5 在 `676cd0d2361d45efea7d6967ba5e46fd247fc569` 已 accepted：2079正文单元、120697源段、23项元数据。真实全书 P/C/A 收据 `RCP-20261104-4203/4204/4205`，见 `data/editorial/full-draft-approval.json`、`delivery-gate.json` 与 `m5/project-20261104/`。不可变初稿为 `data/editorial/m5-full-draft-snapshot.json` 和 `data/editorial/history/M5-full-draft.zip`，不随 M6 改稿重冻。
-- TR-META 23项已正式 `approved`，收据 `RCP-20261106-0001/0002/0003`，见[正式接收记录](../../data/editorial/m6/metadata/installation-20261106.md)。十三卷正文包仍 `not-started`；片段裁定/安装不提前批准整卷。整卷正式状态以 `data/editorial/translation-work-packages.json`、`data/alignment/status.tsv` 及实际接收结果为准。
+- TR-META 23项已正式 `approved`，收据 `RCP-20261106-0001/0002/0003`，见[正式接收记录](../../data/editorial/m6/metadata/installation-20261106.md)。TR-V01已由真实整卷P/C/A正式接收为 `approved`（56单元/1951段，见v01/installation-volume-20261110.md）；其余十二卷仍 `not-started`，片段裁定/安装不提前批准整卷。整卷正式状态以 `data/editorial/translation-work-packages.json`、`data/alignment/status.tsv` 及实际接收结果为准。
 - 接管文学基底 `edb8cca217b424e02b647f79716cbddfaba9e7fc`；M6窄准入已通过，不重复开工检查。按原十三卷和TR-META全覆盖双语审读，以连续场景滚动分片，不另建逐段/逐章接受链。优先顺序为：**已裁待安装 → 已审待裁 → 已交P待独立C**；单份就绪即接下游，不等整批，不为填槽追加上游冗余。
 
 ### 2026-11-09 当前汇总候选与本地接续结果
@@ -107,3 +107,5 @@ Drive最近已下载核SHA的231916B增量至440e197，覆盖253单元，依赖0
 2026-11-09 V03本次23处native热对齐已完成，46次前后认证query，28.924160秒；460对象增量pack315180B（SHA256 aa933e03e1a10808ce7a9b406ec702ade61c8be540716e2ac85d24dc4d4169a5），没有全书replay/full pack/query-cache。八次合计只新增技术投影，不新增文学批准。停止新整片派工，先收齐当前已派小范围P/C/A；等待新增备份/远端写入授权，不删除本地成果。
 
 2026-11-10接续：V02 SU101–108真实最终A的5改及V05 SU428–435/427P51组合A的7改已准确本地安装。新增16单元/911源段，累计307单元/17398源段（14.41%），380处en改变、1处完整notes新增；没有新增整卷或M6批准。V05邻接SU427不重复计覆盖。GitHub第35批在明确仅两份锁清单新增的核查后仍被审核拒绝，已知未执行；停止该传输，不绕路。远端main仍2dc14fd/213单元；Drive已下载核验30fa6a4/291单元增量，后续成果未冒已备份。V01整卷准确接收准备与V03下一连续片继续，V04四次书题斜体仍未落实，M7未启。
+
+2026-11-10正式接收TR-V01整卷：准确11处新en已安装，56单元/1951段及对应alignment行approved，真实三收据RCP-20261110-0001/0002/0003绑定原P/C/A。最终subject644274EC…79C7EAB，一次范围内final-approved QA零错误/警告；其余包/M5/元数据及旧收据保持。累计覆盖仍307单元17398段，不重复增加首卷；累计391处en及1处notes新增。正文卷批准1/13，整个M6未接受，M7未启。native新增23处文本热对齐待完成，旧投影不可称当前。
