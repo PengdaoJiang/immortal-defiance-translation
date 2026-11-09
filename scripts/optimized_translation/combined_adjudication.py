@@ -175,6 +175,8 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         _id(delta, 'producer_task_id', producer)
         changes = delta.get('changes')
         b.need(type(changes) is list and changes, 'nonempty component changes')
+        if 'base_git_revision' in delta:
+            b.need(type(delta['base_git_revision']) is str and b.OID.fullmatch(delta['base_git_revision']), 'explicit delta base revision provenance')
         if 'change_count' in delta:
             b.need(type(delta['change_count']) is int and delta['change_count'] == len(changes), 'component declared change count')
         accepted = component.get('accepted_change_pointers')
@@ -183,7 +185,11 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         for pointer in accepted:
             change = changes[int(CHANGE.fullmatch(pointer)[1])]
             b.need(type(change) is dict, 'change record')
-            b.need(not any(key == 'source_anchors' or key == 'base_git_revision' or key.startswith('base_file_') for key in change), 'unsupported V04 source/base identity fields; explicit adapter required')
+            v04_fields = {'source_anchors', 'base_git_revision', 'base_file_bytes', 'base_file_sha256'}
+            b.need(not any(key.startswith('base_file_') and key not in v04_fields for key in change), 'unsupported explicit base file identity field')
+            if set(change) & v04_fields:
+                b.need(v04_fields <= change.keys(), 'complete observed V04 source/base identity fields required')
+                b.need(type(change['base_git_revision']) is str and b.OID.fullmatch(change['base_git_revision']) and change['base_git_revision'] == delta.get('base_git_revision'), 'change and delta base revision provenance conflict')
             path = change.get('path')
             field_pointer = change.get('pointer', change.get('field'))
             b.need(type(path) is str and TARGET.fullmatch(path) and path in bases, 'change outside exact target allowlist')
@@ -234,6 +240,18 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         b.need(source_ids[0] in paragraphs and paragraphs[source_ids[0]]['source_unit_id'] == TARGET.fullmatch(path)[1], 'source paragraph unit correspondence')
         paragraph = paragraphs[source_ids[0]]
         source_hash = paragraph['critical_sha256']
+        if 'source_anchors' in change:
+            anchors = change['source_anchors']
+            b.need(type(anchors) is list and len(anchors) == 1 and type(anchors[0]) is dict and set(anchors[0]) == {'source_paragraph_id', 'source_line', 'critical_sha256', 'patch_ids'}, 'one exact V04 source anchor required')
+            anchor = anchors[0]
+            b.need(anchor['source_paragraph_id'] == source_ids[0] and type(anchor['source_line']) is int and anchor['source_line'] == paragraph.get('source_line'), 'V04 source anchor paragraph or line mismatch')
+            b.need(type(anchor['critical_sha256']) is str and anchor['critical_sha256'].lower() == source_hash.lower() and anchor['patch_ids'] == paragraph['patch_ids'], 'V04 source anchor hash or patches mismatch')
+            b.need(type(change['base_file_bytes']) is int and change['base_file_bytes'] == bases[path]['bytes'] and type(change['base_file_sha256']) is str and change['base_file_sha256'].lower() == bases[path]['sha256'].lower(), 'V04 current target base identity mismatch')
+        if 'zh_critical' in change:
+            b.need(type(change['zh_critical']) is str and change['zh_critical'] == paragraph['zh_critical'], 'explicit critical source text mismatch')
+        for value_field, hash_field in (('before', 'before_utf8_sha256'), ('after', 'after_utf8_sha256')):
+            if hash_field in change:
+                b.need(type(change.get(value_field)) is str and type(change[hash_field]) is str and b.sha(change[value_field].encode()) == change[hash_field].lower(), 'explicit ' + hash_field + ' mismatch')
         if 'source' in change:
             explicit_source = change['source']
             b.need(type(explicit_source) is dict and set(explicit_source) <= {'path', 'selector', 'critical_sha256', 'zh_critical', 'patch_ids', 'source_line'} and explicit_source.get('path') == index['files']['paragraphs']['path'] and explicit_source.get('selector') == {'paragraph_id': source_ids[0]}, 'explicit source reader correspondence')
@@ -269,6 +287,8 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
             operation['pointer'] = pointer
         output[path] = b.apply_content_changes(output[path], [operation])
         normalized.append({'path': path, 'pointer': pointer, 'field_kind': kind, 'operation': operation['op'], 'before_present': operation['before_present'], 'after_present': operation['after_present'], 'target': target, 'source_ids': source_ids, 'source_critical_sha256': source_hash, 'before_sha256': b.sha(change['before'].encode()) if type(change['before']) is str else None, 'after_sha256': b.sha(change['after'].encode()) if type(change['after']) is str else None, 'component_id': component_id, 'producer_task_id': producer, 'counter_reviewer_task_id': counter, 'delta_path': delta_path, 'delta_pointer': delta_pointer, 'native_mutation_supported': kind == 'en' and 'notes' not in segment})
+        if 'source_anchors' in change:
+            normalized[-1].update(base_git_revision_provenance=change['base_git_revision'], historical_base_object_read=False)
     patches = {}
     for path, document in output.items():
         if document == base_docs[path]:

@@ -150,6 +150,19 @@ class Fixture(b.Snapshot):
         self.put(path, delta); self.seal_component(0)
         return self
 
+    def make_V04(self):
+        for index,component in enumerate(self.components):
+            path='fixture/'+component['component_id']+'/P/changes.json';delta=self.doc(path)
+            revision='e'*40 if index==0 else self.commit;delta['base_git_revision']=revision
+            change=delta['changes'][0]
+            paragraph_id=change.pop('source_paragraph_ids')[0]
+            change['sourceIDs']=[paragraph_id];change['target']=change.pop('target_segment_id')
+            change.update(base_git_revision=revision,base_file_bytes=self.evidence(TARGET)['bytes'],base_file_sha256=self.evidence(TARGET)['sha256'],source_anchors=[{'source_paragraph_id':paragraph_id,'source_line':100+index,'critical_sha256':PARAGRAPH_HASH,'patch_ids':[]}])
+            if index:
+                change.update(zh_critical='源文',before_utf8_sha256=b.sha(change['before'].encode()),after_utf8_sha256=b.sha(change['after'].encode()))
+            self.put(path,delta);self.seal_component(index)
+        return self
+
     def prepare(self):
         with tempfile.TemporaryDirectory() as folder:
             index_path = pathlib.Path(folder) / 'index.json'
@@ -278,10 +291,60 @@ class CombinedReaderTests(unittest.TestCase):
         f=Fixture().make_V03();path='fixture/old/P/changes.json';d=f.doc(path);second=copy.deepcopy(d['changes'][0]);second.update(pointer='/segments/1/en',paragraph_id=UNIT+'-P0002',before='Second old.',after='Second accepted.');second['source'].update(selector={'paragraph_id':UNIT+'-P0002'},source_line=101);d['changes'].append(second);d['change_count']=2;f.put(path,d);f.components[0]['accepted_change_pointers'].append('/changes/1');f.seal_component(0);plan,_=f.prepare()
         self.assertEqual(len(plan['changes']),2);self.assertEqual(len(f.git_calls),0);self.assertEqual(len(plan['historical_target_provenance']),1)
 
-    def test_unimplemented_V04_identity_fields_explicitly_rejected(self):
-        for field, value in [('source_anchors',[]),('base_file_bytes',1),('base_file_sha256','F'*64),('base_git_revision','e'*40),('base_file_unknown','unsafe')]:
+    def test_observed_V04_original_local_components_exact_source_and_base_fields(self):
+        f=Fixture().make_V04();plan,patches=f.prepare()
+        self.assertEqual([r['base_git_revision_provenance'] for r in plan['changes']], ['e'*40,f.commit])
+        self.assertTrue(all(not r['historical_base_object_read'] for r in plan['changes']))
+        self.assertEqual([r['source_ids'] for r in plan['changes']], [[UNIT+'-P0001'],[UNIT+'-P0002']])
+        self.assertEqual(len(patches),1)
+        self.assertEqual(f.git_calls,[])
+
+    def test_V04_anchor_cardinality_and_exact_fields_rejected(self):
+        for anchors in ([],[{},{}],[{}],[{'source_paragraph_id':UNIT+'-P0001','source_line':100,'critical_sha256':PARAGRAPH_HASH,'patch_ids':[],'extra':'unverified'}]):
+            with self.subTest(anchors=anchors):
+                f=Fixture().make_V04();f.change(0,source_anchors=anchors);self.reject(f,'one exact V04 source anchor')
+
+    def test_V04_anchor_identity_conflicts_rejected(self):
+        for field,value in [('source_paragraph_id',UNIT+'-P0002'),('source_line',999),('source_line',True),('critical_sha256','F'*64),('patch_ids',['fake'])]:
+            with self.subTest(field=field,value=value):
+                f=Fixture().make_V04();path='fixture/old/P/changes.json';d=f.doc(path);d['changes'][0]['source_anchors'][0][field]=value;f.put(path,d);f.seal_component(0);self.reject(f,'V04 source anchor')
+
+    def test_V04_current_base_bytes_and_hash_conflicts_rejected(self):
+        for field,value in [('base_file_bytes',1),('base_file_bytes',True),('base_file_sha256','F'*64),('base_file_sha256',None)]:
+            with self.subTest(field=field,value=value):
+                f=Fixture().make_V04();f.change(0,**{field:value});self.reject(f,'current target base identity')
+
+    def test_V04_partial_identity_group_rejected(self):
+        for field in ('source_anchors','base_git_revision','base_file_bytes','base_file_sha256'):
             with self.subTest(field=field):
-                f=Fixture();f.change(0,**{field:value});self.reject(f,'unsupported V04 source/base identity fields')
+                f=Fixture().make_V04();path='fixture/old/P/changes.json';d=f.doc(path);del d['changes'][0][field];f.put(path,d);f.seal_component(0);self.reject(f,'complete observed V04')
+
+    def test_V04_unsupported_extra_base_identity_field_rejected(self):
+        f=Fixture().make_V04();f.change(0,base_file_unverified='unsafe');self.reject(f,'unsupported explicit base file')
+
+    def test_V04_revision_provenance_conflicts_rejected(self):
+        for revision in ('not-a-commit','d'*40):
+            with self.subTest(revision=revision):
+                f=Fixture().make_V04();f.change(0,base_git_revision=revision);self.reject(f,'revision provenance conflict')
+
+    def test_V04_root_revision_provenance_format_rejected(self):
+        f=Fixture().make_V04();path='fixture/old/P/changes.json';d=f.doc(path);d['base_git_revision']='invalid';f.put(path,d);f.seal_component(0);self.reject(f,'delta base revision provenance')
+
+    def test_V04_unavailable_old_revision_does_not_require_history(self):
+        f=Fixture().make_V04()
+        with mock.patch.object(f,'git',side_effect=AssertionError('old Git must not be read')):
+            plan,_=f.prepare()
+        self.assertEqual(plan['changes'][0]['base_git_revision_provenance'],'e'*40)
+
+    def test_V04_local_explicit_source_text_and_byte_hash_conflicts_rejected(self):
+        for field,value in [('zh_critical','wrong'),('before_utf8_sha256','F'*64),('after_utf8_sha256','F'*64),('source_critical_sha256','F'*64),('source_unit_critical_sha256','F'*64)]:
+            with self.subTest(field=field):
+                f=Fixture().make_V04();f.change(1,**{field:value});self.reject(f,'explicit|source paragraph anchor|source unit anchor')
+
+    def test_V04_target_and_source_alias_conflicts_rejected(self):
+        for updates in ({'target_segment_id':UNIT+'-T9999'},{'source_paragraph_ids':[UNIT+'-P0002']},{'paragraph_id':UNIT+'-P0002'}):
+            with self.subTest(updates=updates):
+                f=Fixture().make_V04();f.change(0,**updates);self.reject(f,'contradictory|paragraph ID')
 
     def test_observed_counter_task_id_and_outputs_alias_supported(self):
         f = Fixture()

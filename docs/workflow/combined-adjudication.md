@@ -1,7 +1,7 @@
 # Narrow combined A contract
 
-Examples: [combined-A-example.json](../../scripts/optimized_translation/examples/combined-A-example.json) (final output-locks) and
-[combined-A-inputs-example.json](../../scripts/optimized_translation/examples/combined-A-inputs-example.json) (its one locked input manifest). They are
+Examples: `combined-A-example.json` (final output-locks) and
+`combined-A-inputs-example.json` (its one locked input manifest). They are
 illustrations with explicit placeholders, not evidence, not valid input and not
 prefilled author attestations. V05 uses its actual analogous old6/local1 paths
 and role IDs. Never copy or rewrite the P payloads or frozen P/C originals.
@@ -72,6 +72,24 @@ instructions or runtime dependencies. No old Git object is required or read;
 `historical_target_provenance` records the exact original descriptor, current
 base evidence and `historical_object_read: false`.
 
-V04's observed `source_anchors`, per-change `base_git_revision` and `base_file_*`
-fields are not supported in this version and are explicitly rejected before
-candidate construction. This contract must not be taken as V04 adaptation.
+## Observed V04 original and local source/base reader
+
+V04 retains the actual original16/local1 P/C components. Changes use a string
+`target`, `sourceIDs`, and exactly one `source_anchors` row with exactly
+`source_paragraph_id`, `source_line`, `critical_sha256` and `patch_ids`.
+Every value must agree with the one selected source paragraph and current
+segment binding. Extra anchor fields, no/multiple anchors and conflicts reject.
+
+The complete observed group `source_anchors`, `base_git_revision`,
+`base_file_bytes` and `base_file_sha256` is required together. The per-change
+revision must be a full commit-shaped identity and equal that exact delta's
+root revision. It is retained solely as provenance. Bytes/hash must equal A's
+explicit current base, already verified against the current Git blob. Old Git
+objects remain unnecessary and unread. Unknown `base_file_*` identity fields
+are rejected rather than ignored.
+
+Where the local P explicitly includes `zh_critical`, `before_utf8_sha256` or
+`after_utf8_sha256`, those values must match the selected source text and exact
+before/after UTF-8 bytes. Existing paragraph/unit-hash checks remain in force.
+The normalized change records `base_git_revision_provenance` and
+`historical_base_object_read: false`, without changing either frozen P delta.
