@@ -120,8 +120,14 @@ def _parse_dossier_scalar_field(raw: str, name: str) -> str | None:
     return value or None
 
 
-def _parse_dossier_subject_sha256(raw: str, *, suffix: str) -> str | None:
-    """Parse a digest from already-read text without reopening its dossier."""
+def _parse_dossier_subject_sha256(
+    raw: str, *, suffix: str, expected_producer_task_id: str | None = None,
+) -> str | None:
+    """Parse already-read text; bind the observed volume freeze when supplied.
+
+    Standalone reads check that freeze's internal author confirmation only.
+    Receipt readers supply the actual selected receipt's task identity.
+    """
     value: Any = None
     if suffix.lower() == ".json":
         try:
@@ -129,37 +135,91 @@ def _parse_dossier_subject_sha256(raw: str, *, suffix: str) -> str | None:
         except json.JSONDecodeError:
             return None
         if isinstance(document, dict):
+            pairs = json.loads(raw, object_pairs_hook=list)
+            keys = [key for key, _ in pairs]
+            if keys.count("subject_sha256") > 1:
+                return None
+            whole_volume_freeze = any(
+                key == "role" and item == "actual whole-volume literary producer"
+                for key, item in pairs
+            )
+            if whole_volume_freeze:
+                # Inspect original declarations before JSON last-wins can
+                # disguise this controlled representation as a legacy one.
+                def unique_object(pairs):
+                    result = {}
+                    for key, item in pairs:
+                        if key in result:
+                            raise ValueError("duplicate volume-freeze object key")
+                        result[key] = item
+                    return result
+
+                try:
+                    json.loads(raw, object_pairs_hook=unique_object)
+                except ValueError:
+                    return None
+                if "candidate_subject_sha256" not in document:
+                    return None
             value = document.get("subject_sha256")
             if "candidate_subject_sha256" in document:
-                # Preserve this observed frozen-output spelling, not arbitrary
-                # JSON aliases or prose. Receipt/subject validation stays outside
-                # this representation reader, including all actual byte reads.
-                pairs = json.loads(raw, object_pairs_hook=list)
-                keys = [key for key, _ in pairs]
-                if keys.count("candidate_subject_sha256") != 1 or keys.count("subject_sha256") > 1:
+                # An equal canonical declaration cannot bypass an alias's
+                # controlled shape or the new volume freeze's author binding.
+                if keys.count("candidate_subject_sha256") != 1:
                     return None
                 candidate = document["candidate_subject_sha256"]
-                if "subject_sha256" in document:
-                    if value != candidate:
-                        return None
-                else:
-                    scope = document.get("scope_id")
-                    confirmation = document.get("producer_confirmation")
+                if "subject_sha256" in document and value != candidate:
+                    return None
+                scope = document.get("scope_id")
+                confirmation = document.get("producer_confirmation")
+                if document.get("role") == "producer":
+                    # Keep the older TR-META/volume string-confirmation form.
                     if not (
                         document.get("stage") == "M6"
-                        and document.get("role") == "producer"
                         and isinstance(scope, str)
                         and re.fullmatch(r"TR-(?:META|V(?:0[1-9]|1[0-3]))", scope)
                         and document.get("frozen") is True
                         and isinstance(confirmation, str) and confirmation.strip()
-                        and isinstance(document.get("outputs"), list) and document["outputs"]
                     ):
                         return None
-                    try:
-                        handoff_file_refs(document, kind="outputs")
-                    except ValueError:
+                elif document.get("role") == "actual whole-volume literary producer":
+                    # This is the retained first-freeze representation, not an
+                    # inference from arbitrary status text or a new signature.
+                    producer_id = document.get("producer_task_id")
+                    nested_scope = document.get("scope")
+                    if not (
+                        type(document.get("schema_version")) is int
+                        and document["schema_version"] == 1
+                        and document.get("stage") == "M6"
+                        and isinstance(scope, str)
+                        and re.fullmatch(r"TR-V(?:0[1-9]|1[0-3])", scope)
+                        and document.get("status") == (
+                            "completed-and-first-frozen-producer-proposal; "
+                            "independent-whole-volume-C/A-and-formal-reception-pending"
+                        )
+                        and _parse_timezone_aware_iso8601(document.get("first_frozen_at_utc")) is not None
+                        and isinstance(producer_id, str)
+                        and is_canonical_codex_task_id(producer_id)
+                        and (expected_producer_task_id is None or producer_id == expected_producer_task_id)
+                        and isinstance(confirmation, dict)
+                        and confirmation.get("confirmed_by") == producer_id
+                        and isinstance(confirmation.get("statement"), str)
+                        and confirmation["statement"].strip()
+                        and confirmation.get("complete_own_four_files_read_back_before_first_freeze") is True
+                        and isinstance(nested_scope, dict)
+                        and nested_scope.get("scope_id") == scope
+                        and nested_scope.get("kind") == "volume"
+                        and nested_scope.get("volume_id") == scope.removeprefix("TR-")
+                    ):
                         return None
-                    value = candidate
+                else:
+                    return None
+                if not isinstance(document.get("outputs"), list) or not document["outputs"]:
+                    return None
+                try:
+                    handoff_file_refs(document, kind="outputs")
+                except ValueError:
+                    return None
+                value = candidate
     else:
         value = _parse_dossier_scalar_field(raw, "subject_sha256")
     return (
@@ -788,7 +848,8 @@ def _validate_task_receipts_uncached(
                     subject_text = None
                 if subject_text is not None:
                     subject_digest = _parse_dossier_subject_sha256(
-                        subject_text, suffix=subject_path.suffix
+                        subject_text, suffix=subject_path.suffix,
+                        expected_producer_task_id=row["task_id"],
                     )
             if subject_digest is None:
                 errors.append(
