@@ -71,4 +71,9 @@ python -B scripts/optimized_translation/provision/native_use.py query --runtime 
 
 `BUILD_RETURNED_HOST_SHA` 必须使用本次独立 build 返回并保留的 SHA，不能照抄另一台机器的值或临时重算一个未知 HOST 来冒认证。N0 为 `ec54f7cf495154a5232b75f70d33959ac1b07b3a`，M 为 `1296168aa686fe1a65fd09019e5cb0274aaf7db9`，两者均须匹配独立预期；实例身份与 checkpoint SHA 则按本次实际产生。普通命令不调用构建命令、不重读全书、不作全量 replay。
 
-若正式主线仍是同一未安装数据，M 即其完整正文投影。若已有正式新修订，必须依据当前 Git 对象对齐；不能把 M 当作任意未来 main 的当前版本。当前 `INSTALLED_TARGET_REPLAY.json` 只描述两份既有 A 的准确四处修订，必须先满足其正式已安装 units tree/证据条件，再调用同步。未知更新明确停止，不能静默套用旧 manifest。
+若正式主线仍是同一未安装数据，M 即其完整正文投影。若已有正式新修订，必须依据当前 Git 对象对齐；不能把 M 当作任意未来 main 的当前版本。当前 `INSTALLED_TARGET_REPLAY.json` 已随本地正式稿更新，描述六份实际最终 A 的77处准确 en 修订（原V08/V12四处，加本日V02/V03/V04/V05七十三处）。必须满足其准确已安装 units tree 与源基底条件，再调用同步；实际文学事实由对应Git领域原件与安装记录承担，历史接口不转为递归日常校验。未知更新明确停止，不能静默套用旧 manifest。本地热对齐已完成；新实例仍须一次明确完整build，再按这些已知prefix热施用，不宣称本日重新跑过完整fresh-build。
+
+
+### 2026-11-09 真实日常续作实测
+
+V03 537段、V02/V05合937段、V04 524段的普通prepare分别1.813、2.575、1.929秒，各一次已有pipeline scoped QA，安装复用不再跑。同实例73处新en热对齐分别55.218与16.873秒，逐目标当前查询与durable prepare/apply，无cold/全源重建/全库QA、无query-cache增长。两份增量transport pack分别669662B和230898B，不重建约139.6MB全包；这些是具体实测，非全平台性能保证。实际可恢复host/checkpoint和journal在各运行实例单独保留，不作可移植checkpoint。必要摘要在 `data/editorial/m6/technical-20261106/current-native-alignment-20261109/`。
