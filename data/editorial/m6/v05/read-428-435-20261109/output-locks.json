@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "role": "producer",
+  "task_id": "/root/integrate_optimized_mainline/produce_v05_428_435",
+  "producer_task_id": "/root/integrate_optimized_mainline/produce_v05_428_435",
+  "status": "completed-literary-production; frozen candidate for independent C/A; not installed",
+  "input_commit": "33fba60a6fd7ce3aacdd6e5c81bad25b00477ea2",
+  "base_git_revision": "33fba60a6fd7ce3aacdd6e5c81bad25b00477ea2",
+  "frozen_at_utc": "2026-11-09T13:12:15.130100+00:00",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v05/read-428-435-20261109/producer-reading.md",
+      "bytes": 22874,
+      "sha256": "8515720192bbd19bc8c3459b1e47b3346c5282ffade0b221b6f3d0d8504a2fb3"
+    },
+    {
+      "path": "data/editorial/m6/v05/read-428-435-20261109/changes.json",
+      "bytes": 13822,
+      "sha256": "3a7afdd0ae85f562d0dbc9be055525c6072663b1c2ae4446b5e880467f1bbf0d"
+    },
+    {
+      "path": "data/editorial/m6/v05/read-428-435-20261109/input-locks.json",
+      "bytes": 41239,
+      "sha256": "6c42396d7c5653c250f9e2e14622095ac13a2f03525bf1542a407b024282e1f8"
+    }
+  ],
+  "candidate": {
+    "change_file": {
+      "path": "data/editorial/m6/v05/read-428-435-20261109/changes.json",
+      "bytes": 13822,
+      "sha256": "3a7afdd0ae85f562d0dbc9be055525c6072663b1c2ae4446b5e880467f1bbf0d"
+    },
+    "changed_en_count": 5,
+    "changed_notes_count": 0,
+    "changed_titles_count": 0,
+    "target_paragraphs": 480,
+    "unchanged_en_count": 475,
+    "recommended_retain_unchanged_count": 475,
+    "unresolved_unchanged_source_ids": [],
+    "unresolved_local_dependencies": [],
+    "local_holds": 0,
+    "installed": false,
+    "independent_counter_review": false,
+    "independent_adjudication": false
+  },
+  "author_confirmation": {
+    "confirmed_by": "/root/integrate_optimized_mainline/produce_v05_428_435",
+    "actual_reading": "All eight titles, 480 critical/current-English paragraphs and all unit/segment notes states read bilingually, including both complete referenced production-notes files. Separate continuous-English pass covered all 480; final two revisions were then read in a complete 63-paragraph SU-000433 continuous-English reread.",
+    "scope": {
+      "target_units": [
+        "SU-000428",
+        "SU-000429",
+        "SU-000430",
+        "SU-000431",
+        "SU-000432",
+        "SU-000433",
+        "SU-000434",
+        "SU-000435"
+      ],
+      "unique_target_bilingual_paragraphs": 480,
+      "interfaces": [
+        {
+          "source_unit_id": "SU-000427",
+          "range": [
+            44,
+            58
+          ],
+          "paragraphs": 15
+        },
+        {
+          "source_unit_id": "SU-000436",
+          "range": [
+            1,
+            8
+          ],
+          "paragraphs": 8
+        }
+      ],
+      "unique_interface_bilingual_paragraphs": 23,
+      "unique_bilingual_paragraphs_total": 503,
+      "source_api_materialized_paragraphs": 600,
+      "source_api_materialization_is_not_literary_coverage": true
+    },
+    "own_outputs_reread": "I fully reread producer-reading.md, changes.json and input-locks.json before this first freeze, including corrected report wording and every revised scope field. Truncated displays were completed with bounded follow-up displays. This output lock is read back before handoff.",
+    "freeze": "First P freeze after actual reading and own-output rereading; no earlier frozen candidate overwritten.",
+    "limits": "Only P for SU-000428-435. No C/A role, no formal text installation, no volume acceptance, no source correction or external-source revisit claimed. Existing local A and complete source-note unions remain bounded to their exact accepted objects.",
+    "final_checks": {
+      "current_target_and_interface_bytes_match_fixed_commit": true,
+      "necessary_current_domain_inputs_match_fixed_commit": true,
+      "historical_original_identity_verified": true,
+      "source_target_bindings_checked": 480,
+      "distinct_en_deltas_checked": 5,
+      "retained_en_fields_checked": 475,
+      "title_and_notes_states_unchanged": true,
+      "observed_head": "ce1d99849ae5638110a3dd11744aa20af3564226",
+      "formal_writes_performed": false
+    }
+  }
+}
