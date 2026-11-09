@@ -104,7 +104,7 @@ V02 SU85—92／417段、V03 SU149—156／537段、V05 SU412—419／520段已�
 
 2026-11-09当前汇总候选截止本地 `56f3c0484ff73e37a6f7269b39e94695b47ac8f2`：283单元/15682段（12.99%）已逐片独立终裁安装，345处en改动、1处完整notes新增、153个unit文件、39片。V01全56单元/1951段逐片覆盖已齐；真实整卷综合P `/root/integrate_optimized_mainline/produce_v01_volume_synthesis` 正在处理完整组合及跨片连续性，之后仍需真实独立C/A和正式卷收据，十三卷状态没有提前批准。
 
-当前滚动工作：V02已装至108，109—116由/root/resume_m6_work/produce_v02_109_116新P完整审读；V03已装至172，173—180由/root/resume_m6_work/produce_v03_173_180新P首次冻结；V04已装至208，209—216最终文字A已齐但四次斜体呈现pending须受限接收/具体修复；V05已装至435。旧任务继续停。V04 216P38/P43书题斜体要求仍完整在有效U088/继承准件，当前纯文导出没有落实，真实C/A需处分该有限未完成条件，不能擅签呈现或归M7。213P51具体主体歧义正由C处理，不提前声称修复。
+当前滚动工作：V02已装至108，109—116由 `/root/continue_m6_translation/produce_v02_next_slice` 真实新P完整审读；V03已装至172，173—180由 `/root/continue_m6_translation/produce_v03_next_slice` 在保留前任未冻结草稿的前提下完成自身新P。V04已装至208，209—216原最终文字A的13改/690留已齐，213P51的C-R1已经该A处分闭合；四处U088书题斜体C-P1仍未落实，由 `/root/continue_m6_translation/implement_v04_presentation` 作有限技术候选及 `/root/continue_m6_translation/produce_v04_presentation` 作新呈现P，后续仍需真实独立C/A。最终文字A原件不变，不提前签呈现或归M7。V05已装至435。旧任务继续停。
 
 native已热对齐当前134个不同target至c660d7b9e4addc256e0f5b8256ca8d71746a53ad；本日新增130处共135.771秒，八份增量pack总1650235B，必要host/checkpoint/journal895979B。日常0cold、0全源重建、0全库QA、0query-cache增长；新实例一次完整准入不因此省略，未知未来操作不能冒已支持。P57真实零改由领域判断保留，不制造native写入。
 
