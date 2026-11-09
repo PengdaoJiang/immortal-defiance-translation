@@ -1,0 +1,509 @@
+{
+  "author_task_id": "/root/integrate_optimized_mainline/research_v03_p57_culture",
+  "role": "producer",
+  "context_policy": "isolated-context",
+  "status": "中文文化新P提案；待真实独立C/A；未接受、未安装",
+  "scope": {
+    "source_unit_id": "SU-000162",
+    "paragraph_id": "SU-000162-P0057",
+    "phrase_zh": "出师未捷身先死",
+    "source_line": 8222,
+    "critical_sha256": "071415AE049553854BFFC67FEAB0284F2D86700D4F0D52491BE2C3B69DA7AFD0"
+  },
+  "search_and_access_log": [
+    {
+      "sequence": 1,
+      "tool": "mcp__codex_apps__chat_search_web_run",
+      "operation": "search",
+      "request": {
+        "system2_search_query": [
+          {
+            "q": "\"蜀相\" \"出师未捷身先死\" site.edu.cn"
+          },
+          {
+            "q": "\"蜀相\" \"出师未捷身先死\" site.gov.cn"
+          }
+        ],
+        "response_length": "long"
+      },
+      "outcome": "完成两项中文出处检索，发现教材与诗文参考线索；仅作为导航。",
+      "retained_result": "仅保留此次调用的实读范围及结果说明；所用外证短引文另列，不保存整份搜索页或现代教辅正文。"
+    },
+    {
+      "sequence": 2,
+      "tool": "mcp__codex_apps__chat_search_web_run",
+      "operation": "open",
+      "request": {
+        "open": [
+          {
+            "ref_id": "https://mirror1.dsedj.gov.mo/tplan/2023/plan/C012.pdf"
+          },
+          {
+            "ref_id": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/2de54e6d-1f82-4fdc-9f26-c94dfed9c5af.pkg/pdf.pdf"
+          }
+        ],
+        "response_length": "long"
+      },
+      "outcome": "两个PDF正文均未成功打开：澳门地址TimeoutError，cbern assets_document地址不可访问。",
+      "retained_result": "仅保留此次调用的实读范围及结果说明；所用外证短引文另列，不保存整份搜索页或现代教辅正文。"
+    },
+    {
+      "sequence": 3,
+      "tool": "mcp__codex_apps__chat_search_web_run",
+      "operation": "search",
+      "request": {
+        "system2_search_query": [
+          {
+            "q": "蜀相 杜甫 出師未捷 site.edb.gov.hk"
+          },
+          {
+            "q": "出師未捷身先死 site.moedict.tw OR site.dict.revised.moe.edu.tw OR site.dict.idioms.moe.edu.tw"
+          },
+          {
+            "q": "蜀相 出师未捷 site.pep.com.cn"
+          }
+        ],
+        "response_length": "long"
+      },
+      "outcome": "完成三项中文权威来源定位查询，发现官方辞书、识典古籍、中文精读等页面。",
+      "retained_result": "仅保留此次调用的实读范围及结果说明；所用外证短引文另列，不保存整份搜索页或现代教辅正文。"
+    },
+    {
+      "sequence": 4,
+      "tool": "mcp__codex_apps__chat_search_web_run",
+      "operation": "open",
+      "request": {
+        "open": [
+          {
+            "ref_id": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=32528&la=0&powerMode=0"
+          },
+          {
+            "ref_id": "https://www.shidianguji.com/book/SBCK133/chapter/SBCK133_317"
+          },
+          {
+            "ref_id": "https://www.classicalchineseliterature.org/article.php?article=%E8%9C%80%E7%9B%B8"
+          }
+        ],
+        "response_length": "long"
+      },
+      "outcome": "成功打开官方辞书、识典古籍目标诗、中文精读目标诗页面。正式采用仅官方辞书；其余保留查阅范围及不采用说明。",
+      "retained_result": "仅保留此次调用的实读范围及结果说明；所用外证短引文另列，不保存整份搜索页或现代教辅正文。"
+    },
+    {
+      "sequence": 5,
+      "tool": "mcp__codex_apps__chat_search_web_run",
+      "operation": "open",
+      "request": {
+        "open": [
+          {
+            "ref_id": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets/2de54e6d-1f82-4fdc-9f26-c94dfed9c5af.pkg/pdf.pdf"
+          },
+          {
+            "ref_id": "https://www.classicalchineseliterature.org/"
+          }
+        ],
+        "response_length": "long"
+      },
+      "outcome": "cbern assets地址不可访问；成功打开中文精读首页，读取网站署名。",
+      "retained_result": "仅保留此次调用的实读范围及结果说明；所用外证短引文另列，不保存整份搜索页或现代教辅正文。"
+    },
+    {
+      "sequence": 6,
+      "tool": "mcp__codex_apps__chat_search_web_run",
+      "operation": "search",
+      "request": {
+        "system2_search_query": [
+          {
+            "q": "蜀相 出師未捷 身先死",
+            "domains": [
+              "edb.gov.hk"
+            ]
+          },
+          {
+            "q": "蜀相 出师未捷 杜甫",
+            "domains": [
+              "pep.com.cn"
+            ]
+          },
+          {
+            "q": "蜀相 出师未捷 杜甫",
+            "domains": [
+              "nankai.edu.cn",
+              "pku.edu.cn"
+            ]
+          }
+        ],
+        "response_length": "long"
+      },
+      "outcome": "完成带域限定的三项定位检索，找到香港教育局诗歌PDF与人民教育出版社教辅PDF。",
+      "retained_result": "仅保留此次调用的实读范围及结果说明；所用外证短引文另列，不保存整份搜索页或现代教辅正文。"
+    },
+    {
+      "sequence": 7,
+      "tool": "mcp__codex_apps__chat_search_web_run",
+      "operation": "open",
+      "request": {
+        "open": [
+          {
+            "ref_id": "https://cd.edb.gov.hk/chi/resource/ncs/download/js_list/JS_shuxiang.pdf"
+          },
+          {
+            "ref_id": "https://stkw.pep.com.cn/xzzq/ckda/gyxxrwdy/202309/P020250822429338327062.pdf"
+          }
+        ],
+        "response_length": "long"
+      },
+      "outcome": "成功打开教育局1页诗歌PDF和人教47页教辅PDF。实际采用教育局全诗页和教辅《蜀相》局部。",
+      "retained_result": "仅保留此次调用的实读范围及结果说明；所用外证短引文另列，不保存整份搜索页或现代教辅正文。"
+    },
+    {
+      "sequence": 8,
+      "tool": "mcp__codex_apps__chat_search_web_run",
+      "operation": "screenshot",
+      "request": {
+        "screenshot": [
+          {
+            "ref_id": "turn31view0",
+            "pageno": 0
+          },
+          {
+            "ref_id": "turn31view1",
+            "pageno": 7
+          }
+        ],
+        "response_length": "long"
+      },
+      "outcome": "请求两页截图，仅返回ImageDisplayed文本标记；无可检查图像载荷，不计为视觉核验。",
+      "retained_result": "仅保留此次调用的实读范围及结果说明；所用外证短引文另列，不保存整份搜索页或现代教辅正文。"
+    }
+  ],
+  "additional_opened_sources_not_used": [
+    {
+      "url": "https://www.shidianguji.com/book/SBCK133/chapter/SBCK133_317",
+      "read_scope": "《蜀相》全诗的网页文本，15行",
+      "disposition": "目标句可交叉核对，但前文‘锦宫／频繁’异文不属本任务；不把该页当本次校勘本或另加必要依据。"
+    },
+    {
+      "url": "https://www.classicalchineseliterature.org/article.php?article=%E8%9C%80%E7%9B%B8",
+      "read_scope": "目标诗及中文注释、导赏、署名",
+      "disposition": "该中文网页附署甘玉贞；其北伐次数表述有页面内不一致，且非本任务必要。已有官方辞书及出版社材料，不采用该页的次数、生平、具体史地或情感解释作为结论依据。"
+    },
+    {
+      "url": "https://www.classicalchineseliterature.org/",
+      "read_scope": "网站署名／版权标识",
+      "disposition": "仅查网站性质，观察到国粹文化有限公司标识。不是古诗史实依据。"
+    }
+  ],
+  "access_limitations": [
+    "澳门政府域C012.pdf打开超时；国家中小学智慧教育平台的两个已发现PDF地址均未成功打开。不把搜索摘要冒充已经读过的正文，不以其为本提案必要依据。",
+    "最后请求E1页面0、E3页面7的截图，工具仅返回ImageDisplayed文本标记而未提供可检查图像载荷；不宣称已视觉核验，实质依据为成功打开的PDF抽取文本。",
+    "搜索命中条目仅用于定位。本件不复制搜索结果页或整份现代教辅；保留所有实际采用的短引文、相关读取摘要、URL和读取日志。日志描述实际请求与结果，不是原网页或PDF文件身份凭据。",
+    "未检索、读取或使用《仙逆》既有英译或平台目录，未检索或采用英文诗译，未设计英文候选。"
+  ],
+  "local_source_read": {
+    "commit": "34d6d0070f4a5a7fb8f1a43d4480dc96d5dd55f3",
+    "reader": "scripts/optimized_translation/scoped_source.py:read(Snapshot(root, commit), index, index_sha, [SU-000162])",
+    "index_name": "pinned-source-index-v2.json",
+    "index_sha256": "9F66429F65707362A264A8958255D9AB15A64EE0939BA8EFC5A4701690B2A0CA",
+    "index_bytes": 539241,
+    "index_location_note": "调度者提供的检出根目录同级机械索引；不作为新文学证据或永久接受层。",
+    "read_bytes": 72496,
+    "loaded_paragraph_count": 102,
+    "actual_reasoned_scope": "实际展开通读P28–60共33段和题头；API加载102段不等于全章文学实读。",
+    "source_unit": {
+      "source_unit_id": "SU-000162",
+      "ordinal": 162,
+      "volume_id": "V03",
+      "volume_number": 3,
+      "volume_title_zh": "扬名修魔海",
+      "declared_start": 177,
+      "declared_end": 177,
+      "declared_occurrence": 1,
+      "heading_kind": "normal",
+      "title_zh": "毒王鼎",
+      "heading_critical": "第一百七十七章 毒王鼎",
+      "heading_diplomatic": "第一百七十七章 毒王鼎",
+      "source_line_start": 8165,
+      "source_line_end": 8267,
+      "paragraph_count": 102,
+      "character_count": 6053,
+      "source_anchor_sha256": "C81C07180B051CA33FA47A981099072A98BC1D32C1C9CF497ACE13AE4D08EA43",
+      "critical_sha256": "13AC6C14361DDF0239C2D045A3B89DCB26E6668C18B4CE325F22E7DBDBC45730",
+      "flags": [],
+      "patch_ids": []
+    },
+    "selected_ranges": [
+      {
+        "kind": "paragraphs",
+        "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+        "git_blob": "8cd1269448fddc7eb07cd40cf13cd9e3a488d08c",
+        "bytes": 71827,
+        "offset": 5373851,
+        "rows": 102,
+        "sha256": "fb802215226b49d6e812e5d005542e4bc58606c49e995aeae301ab1210327981"
+      },
+      {
+        "kind": "units",
+        "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+        "git_blob": "7f758782301b3b461025d0588a3020750e0bb96a",
+        "bytes": 669,
+        "offset": 106093,
+        "rows": 1,
+        "sha256": "f20b16332319fa11c9c5cdf700574d40def27ac1ad638bbb5cd07a44ef020a87"
+      }
+    ],
+    "source_text_pointer": "/governed_payload/local_source_evidence",
+    "not_line_lookup": "source_line不是JSONL物理行号；未全源扫描或重建。"
+  },
+  "governed_payload": {
+    "scope": {
+      "source_unit_id": "SU-000162",
+      "paragraph_id": "SU-000162-P0057",
+      "phrase_zh": "出师未捷身先死",
+      "source_line": 8222,
+      "critical_sha256": "071415AE049553854BFFC67FEAB0284F2D86700D4F0D52491BE2C3B69DA7AFD0"
+    },
+    "external_evidence": [
+      {
+        "evidence_key": "E1",
+        "title": "《蜀相》参考版本",
+        "publisher": "香港教育局中文教育资源",
+        "source_type": "政府教育网站发布的古典诗歌原文参考版本",
+        "url": "https://cd.edb.gov.hk/chi/resource/ncs/download/js_list/JS_shuxiang.pdf",
+        "access_date": "2026-11-09",
+        "read_method": "web.open，PDF共1页，实际读页面0的全部6行",
+        "locator": "PDF页面0，L0–L5",
+        "quoted_content": "蜀相 杜甫\n丞相祠堂何處尋？錦官城外柏森森。\n映階碧草自春色，隔葉黃鸝空好音。\n三顧頻煩天下計，兩朝開濟老臣心。\n出師未捷身先死，長使英雄淚滿襟！",
+        "quoted_content_kind": "古典诗歌原文，公共领域；保留该网页繁体原字",
+        "supports": [
+          "杜甫《蜀相》归属及成句的确切文字",
+          "该句位于尾联；原诗有祠堂凭吊、辅佐两朝及英雄泪满襟的上下文"
+        ],
+        "limitations": "该页自限为坊间资料的一个参考版本，不是版本校勘定本，也不证明最早用例或小说作者的直接借用。诗歌整体背景只供研究，不要求小说补全整诗。",
+        "tool_result_key": "turn31view0",
+        "quoted_content_utf8_bytes": 209,
+        "quoted_content_sha256": "5FD39905E7FC51DA58ACECA4ECF34F88CE48E4E91C49579E4BC8E5E6E9406A0E",
+        "hash_limit": "引文hash锁本件实际保存的字符串，不是远端网页或PDF原文件hash。"
+      },
+      {
+        "evidence_key": "E2",
+        "title": "〈出師〉，教育部《國語辭典簡編本》2021",
+        "publisher": "台湾教育部",
+        "source_type": "官方中文辞书",
+        "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=32528&la=0&powerMode=0",
+        "access_date": "2026-11-09",
+        "read_method": "web.open，实际读词头及两条释义",
+        "locator": "L18–L44，主要为L43",
+        "quoted_content": "出兵。 例出師未捷身先死，長使英雄淚滿襟。（唐．杜甫〈蜀相〉詩）",
+        "supports": [
+          "诗句中出师属于出兵义",
+          "辞书明示同一句的杜甫《蜀相》归属，独立交叉核对E1"
+        ],
+        "limitations": "词条还列学徒艺成义，但这不是该引例的义项；本条没有判定《仙逆》该处修辞，不能以辞书义直接给小说添加战争。",
+        "tool_result_key": "turn28view0",
+        "quoted_content_utf8_bytes": 94,
+        "quoted_content_sha256": "B87C317E99962D1C213D258F9F635DBE593A11599508455FA0F62B34C5268022",
+        "hash_limit": "引文hash锁本件实际保存的字符串，不是远端网页或PDF原文件hash。"
+      },
+      {
+        "evidence_key": "E3",
+        "title": "《高中语文学习任务导引·选择性必修下册·参考答案》〈蜀相〉",
+        "publisher": "人民教育出版社",
+        "source_type": "出版社官方网站的中文教学参考资料，属二级解释",
+        "url": "https://stkw.pep.com.cn/xzzq/ckda/gyxxrwdy/202309/P020250822429338327062.pdf",
+        "access_date": "2026-11-09",
+        "read_method": "web.open，实际读《蜀相》内容把握及手法鉴赏的局部；不宣称读完47页",
+        "locator": "PDF页面7，印刷页6，L145–L177；并见页面8开头L179–L180",
+        "quoted_fragments": [
+          {
+            "text": "蜀相指的是诸葛亮。",
+            "locator": "L147",
+            "utf8_bytes": 27,
+            "sha256": "0DCB2FE6BD7A84545DFF93FD9C379DDE7F5ADCCB96888B39F6EF0DCA0D91ADE6"
+          },
+          {
+            "text": "功业未竟",
+            "locator": "L165",
+            "utf8_bytes": 12,
+            "sha256": "C179CDBDF6691357AD20A5925CB019B8D1851E291A8DD6D2B3C1C7035437AA30"
+          },
+          {
+            "text": "感伤与叹惋",
+            "locator": "L174",
+            "utf8_bytes": 15,
+            "sha256": "295DB3406A6E07318E4A62B5FF90BAD2BD22CF39AA0C2B6EC26D60D27B1E674A"
+          }
+        ],
+        "read_summary": "该页将诗中的蜀相识别为诸葛亮，将目标句解释为伐魏尚未获胜而病死军中；前联写辅佐刘备、刘禅，后联表达对未竟功业的惋惜。这是对原诗指涉和情感的解释，不是关于《仙逆》作者意图的文献。",
+        "supports": [
+          "原诗对象为诸葛亮，军事事业未成而死亡",
+          "原诗确有敬仰、惋惜等情感，不能被简化为无情感死亡记事"
+        ],
+        "limitations": "不是史料原本或诗学争议的全面综述。只采纳本任务所需的原诗对象、未竟而死及惋叹，不移植全部忠君报国、仁人志士或诗人自况。未采用数字化版本的日期推测。",
+        "tool_result_key": "turn31view1",
+        "hash_limit": "引文hash锁本件实际保存的字符串，不是远端网页或PDF原文件hash。"
+      }
+    ],
+    "local_source_evidence": [
+      {
+        "paragraph_id": "SU-000162-P0029",
+        "source_unit_id": "SU-000162",
+        "source_line": 8194,
+        "critical_sha256": "F5E9CC43849BD88B86D939A1C8E01C8F10CB2F293EC7841118DFF25EF412A033",
+        "zh_critical": "　　另一个储物袋，则就是他刚刚抢自孟驼子之物，这上面的神识，已经彻底消失，由此可见孟驼子定是身亡。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0030",
+        "source_unit_id": "SU-000162",
+        "source_line": 8195,
+        "critical_sha256": "F468B2603C421DAE34869553D8BE47D6E509DBB4E3EC533ED02C19A97ED9E7C3",
+        "zh_critical": "　　王林内心冷笑，打开一看，不由得双眼一亮。不愧是化神期修士数千年的积累，储物袋内，仅仅是灵石，就有不下三十万块，密密麻麻在储物袋堆积如山，而且这些灵石，全部都是上品。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0049",
+        "source_unit_id": "SU-000162",
+        "source_line": 8214,
+        "critical_sha256": "EB8EB116625F47E03ADD1136A2289BFEC2742F4DA846D1DBED454F4254072D95",
+        "zh_critical": "　　王林把储物袋内所有东西，都一一放在自己储物袋内，随后把孟驼子的这个储物袋扔在地上。接着他拿起一物，表情凝重起来。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0050",
+        "source_unit_id": "SU-000162",
+        "source_line": 8215,
+        "critical_sha256": "18222DECF072D2A4814506F1144F33D197DE4CBF871F0D3FDD4C95BBA7E40D73",
+        "zh_critical": "　　这一物，正是孟驼子的本命法宝绿色小鼎。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0051",
+        "source_unit_id": "SU-000162",
+        "source_line": 8216,
+        "critical_sha256": "4E25FD726DA755C98B22F9B1A97B4484C09F3FF29C475AF6758DF118F42B55F5",
+        "zh_critical": "　　此鼎虽然一碎为二，但其上仍然有磅礴的灵力散发出来，只不过这灵力中，充满了毒素，尤其是那可灭杀神识的绿雾，让王林查看时，极为谨慎。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0052",
+        "source_unit_id": "SU-000162",
+        "source_line": 8217,
+        "critical_sha256": "F2384F90D46FC85F04E069F8EC9D8A3590AD6AD78561D807B46001CA2C592451",
+        "zh_critical": "　　他知道，若说孟驼子储物袋内，最珍贵之物，除了冥决玉简与极品灵石外，绝对当属这绿鼎，毕竟此鼎是孟驼子化神期修为的本命法宝，被其以体火祭炼数千年。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0053",
+        "source_unit_id": "SU-000162",
+        "source_line": 8218,
+        "critical_sha256": "D819D69E5D99DA830CE7861F02D53C67E5C0C5821FC42B5BE6C6FD8B87C730A2",
+        "zh_critical": "　　刚才他查看玉简时，里面就有对着绿色小鼎的介绍，当冥决修炼到第二层时，就需要体内有一种致毒之物来作为震慑毒身的宝物。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0054",
+        "source_unit_id": "SU-000162",
+        "source_line": 8219,
+        "critical_sha256": "F0911371C093D4B4D90FE04902E9DA83A8DB093FBCF47B1070D6EB020969EF94",
+        "zh_critical": "　　这小鼎本是那传说中的神宝药王鼎的仿制品，虽说是仿制而成，但比之真正的药王鼎，在材料上却是不差，差的，只是药王鼎那数万栽吸收草木灵气的精华罢了。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0055",
+        "source_unit_id": "SU-000162",
+        "source_line": 8220,
+        "critical_sha256": "E5339D856CE2D433313CCF243EB4AC55C061F754CAF2E31BE037A22EA9BA0168",
+        "zh_critical": "　　此鼎本是某个三级修真国的至宝，被孟驼子耗费心机历时数百年，拜入其山门，最终凭着过人的天资成为掌门弟子，这才有了接近的机会，随后他取鼎杀师，一路逃入修魔海，并以此鼎作为本命法宝。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0056",
+        "source_unit_id": "SU-000162",
+        "source_line": 8221,
+        "critical_sha256": "6F4BC8264F4463A0723B29BB58F536F3D59675B643C0A7FE840B19239673A547",
+        "zh_critical": "　　硬是把一个药王鼎，生生的炼成了毒王鼎，若他不死，一直修炼到冥决第九层，此鼎虽说还是无法比之传说中的神宝药王鼎，但却也相差不远，可称为真正的毒王鼎。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0057",
+        "source_unit_id": "SU-000162",
+        "source_line": 8222,
+        "critical_sha256": "071415AE049553854BFFC67FEAB0284F2D86700D4F0D52491BE2C3B69DA7AFD0",
+        "zh_critical": "　　可惜，出师未捷身先死，因缘巧合，此鼎现在落在了王林手中。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0058",
+        "source_unit_id": "SU-000162",
+        "source_line": 8223,
+        "critical_sha256": "2A6804C1239EE13519CE956DD4728226D5829AE836C92F4B727F992FEB592AB0",
+        "zh_critical": "　　王林脑中回荡玉简上对于此鼎的描述，沉默片刻，这等宝贝，若是他同样修炼冥决，炼到一定程度后，到是可以吞下成为本命法宝，可惜现在王林已经没有了修炼冥决的打算，这绿鼎就有些不好处理了。"
+      },
+      {
+        "paragraph_id": "SU-000162-P0059",
+        "source_unit_id": "SU-000162",
+        "source_line": 8224,
+        "critical_sha256": "9A59D5002D29B65B7FA73E6310409C430A7024D8C9A8191976F42488E32BB74B",
+        "zh_critical": "　　这等宝贝，若是无法使用，王林颇为不甘心，费尽周折，不就是为了可以让自己变强么，虽然还没到结婴的时候，此鼎也对结婴没什么增加效果，但他身处这等险地，若是可以用着绿鼎，其生存的几率定然会攀升一个高度。"
+      }
+    ],
+    "conclusions": [
+      {
+        "claim": "出处",
+        "judgment": "七字句可证见杜甫《蜀相》尾联上句，原诗对象是诸葛亮。",
+        "sources": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "limit": "不证明小说作者直接阅读或借用某版本，不证明最早用例。"
+      },
+      {
+        "claim": "原义与原诗语气",
+        "judgment": "出师为出兵，原诗写伐魏未获成功而病死军中，并有功业未竟的惋叹。",
+        "sources": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "limit": "不将诸葛亮身份、忠贞报国或整首诗的情感强度转给孟驼子。"
+      },
+      {
+        "claim": "当地对象及范围",
+        "judgment": "未成先死者是孟驼子，最近承接P56未实现的九层修炼及鼎的潜能，转到鼎现归王林。",
+        "sources": [
+          "SU-000162-P0055",
+          "SU-000162-P0056",
+          "SU-000162-P0057"
+        ],
+        "limit": "不抹去此前取鼎炼鼎等已成之事，不将未捷限定成真实战争或某一次探险。"
+      },
+      {
+        "claim": "声源与时间",
+        "judgment": "本句为当前叙述概括，不是玉简预言、孟驼子遗言或王林出口吟诗；P29据神识消失推死与P57叙述断言分层保留。",
+        "sources": [
+          "SU-000162-P0029",
+          "SU-000162-P0053",
+          "SU-000162-P0057",
+          "SU-000162-P0058"
+        ],
+        "limit": "不以邻段玉简信息把P57整句划作玉简原文，不借未读后文倒改当前。"
+      },
+      {
+        "claim": "感情色彩",
+        "judgment": "可惜明确支持惋叹，前人费力未成而物归后来者有叙事落差。",
+        "sources": [
+          "SU-000162-P0030",
+          "SU-000162-P0055",
+          "SU-000162-P0056",
+          "SU-000162-P0057"
+        ],
+        "limit": "强讥嘲、报应判词、英雄挽歌均无足够当地依据；轻微冷峭或反讽只作有条件的读者效果。"
+      },
+      {
+        "claim": "文化作用及边界",
+        "judgment": "成句的书面凝缩、未竟而先死和惋叹有处理价值，不能降为普通死亡记事。",
+        "sources": [
+          "E1",
+          "E2",
+          "E3",
+          "SU-000162-P0056",
+          "SU-000162-P0057"
+        ],
+        "limit": "不要求正文补杜甫、诸葛亮、伐魏、全诗或下句，不强制脚注、韵体、命名条目或英文路径。"
+      }
+    ],
+    "hold_disposition": "旧hold原样保留，只有待独立C/A的新P中文提案，不倒记旧闭合、不自动接受M2或M6、不扩大其余623段。"
+  },
+  "prepared_at_utc": "2026-11-09T11:00:49Z"
+}
