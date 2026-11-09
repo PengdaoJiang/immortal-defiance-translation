@@ -1,0 +1,280 @@
+"""Narrow one-or-two-component final-A reader, with Git originals as sole authority.
+
+Preparation only: no Git objects, index, refs, worktree, native state or literary
+records are written. Components retain their real P/C identities and exact own
+frozen deltas. This is deliberately not a general artifact/schema framework.
+"""
+import copy
+import hashlib
+import pathlib
+import re
+import time
+
+import mainline_bridge as b
+import scoped_source as source
+
+FORMAT = 'combined-final-adjudication/v1'
+PINNED_SOURCE_INDEX_SHA256 = '9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca'
+FINAL_STATUSES = {
+    'final-A-accepted-exact-candidate-with-stated-limits-ready-for-root-formal-reception',
+    'completed-final-literary-adjudication; exact selected candidate accepted; not installed',
+}
+TARGET = re.compile(r'translation/en/units/(SU-[0-9]{6})\.json\Z')
+CHANGE = re.compile(r'/changes/(0|[1-9][0-9]*)\Z')
+HEX64 = re.compile(r'[0-9a-fA-F]{64}\Z')
+
+
+def _rows(snapshot, rows, label, *, nonempty=True):
+    b.need(type(rows) is list and (bool(rows) or not nonempty), label + ' rows')
+    result = {}
+    for row in rows:
+        b.need(type(row) is dict and {'path', 'bytes', 'sha256'} <= row.keys(), label + ' exact row')
+        path = b.safe_path(row['path'])
+        b.need(path not in result, label + ' duplicate path')
+        b.need(type(row['bytes']) is int and row['bytes'] >= 0 and type(row['sha256']) is str and HEX64.fullmatch(row['sha256']), label + ' content identity')
+        snapshot.verify(row)
+        if 'git_blob' in row:
+            b.need(snapshot.ref(path) == row['git_blob'], label + ' Git identity')
+        # A historical commit is provenance, never an instruction to read another
+        # tree. The selected bytes must be present in this exact current tree.
+        result[path] = row
+    return result
+
+
+def _same(left, right):
+    return left['path'] == right['path'] and left['bytes'] == right['bytes'] and left['sha256'].lower() == right['sha256'].lower()
+
+
+def _id(document, field, expected):
+    fields = (field, 'counter_task_id', 'task_id') if field == 'counter_reviewer_task_id' else (field, 'task_id')
+    present = [document[name] for name in fields if name in document]
+    b.need(present and all(value == expected for value in present), 'locked role identity correspondence or task identity disagreement')
+
+
+def _role(snapshot, lock_row, identity, field):
+    _rows(snapshot, [lock_row], 'role root')
+    b.need(lock_row['path'].endswith('/output-locks.json'), 'exact role output lock path')
+    lock = snapshot.doc(lock_row['path'])
+    _id(lock, field, identity)
+    b.need(not ('files' in lock and 'outputs' in lock), 'ambiguous role output list')
+    outputs = _rows(snapshot, lock.get('files', lock.get('outputs')), 'role output')
+    inputs = [path for path in outputs if path.endswith('/input-locks.json')]
+    b.need(len(inputs) == 1, 'one exact role input manifest')
+    return lock, outputs, snapshot.doc(inputs[0])
+
+
+def _selected_edges(snapshot, selected, input_manifest):
+    b.need(type(selected) is list and selected, 'selected role direct input rows')
+    candidates = list(b.collect_rows(input_manifest))
+    for row in selected:
+        b.need(type(row) is dict and {'path', 'bytes', 'sha256'} <= row.keys() and any(_same(row, candidate) for candidate in candidates), 'unstated role direct input')
+    return _rows(snapshot, selected, 'selected role direct input')
+
+
+
+def _git_show_target(snapshot, descriptor, current_base, selected):
+    """Observed V03 historical reader is provenance, not an old-object dependency.
+
+    A explicitly selects the current base. Exact matching bytes/hash prove that
+    it supplies the frozen target descriptor's payload without opening old Git.
+    """
+    required = {'reader', 'revision', 'path', 'bytes', 'sha256'}
+    b.need(type(descriptor) is dict and set(descriptor) == required, 'exact git-show target descriptor fields')
+    b.need(descriptor['reader'] == 'git-show' and type(descriptor['revision']) is str and b.OID.fullmatch(descriptor['revision']), 'explicit git-show target reader and revision')
+    b.need(type(descriptor['sha256']) is str and _same(descriptor, current_base), 'explicit git-show target base identity')
+    _rows(snapshot, [descriptor], 'explicit git-show target base')
+    key = (descriptor['revision'], descriptor['path'])
+    if key not in selected:
+        selected[key] = {'original_target_descriptor': copy.deepcopy(descriptor), 'current_base': snapshot.evidence(descriptor['path']), 'historical_object_read': False}
+
+
+def _index(snapshot, index_path, index_sha256):
+    b.need(index_sha256 == PINNED_SOURCE_INDEX_SHA256, 'unsupported source index identity; exact admitted v2 index required')
+    raw = pathlib.Path(index_path).read_bytes()
+    b.need(b.sha(raw) == index_sha256, 'external source index hash')
+    index = b.strict_json(raw)
+    b.need(index.get('format') == 'pinned-source-ranges/v1', 'source index format')
+    b.need(snapshot.admission_guards and snapshot.admission_guards == index['guards'], 'snapshot admission correspondence')
+    b.need(snapshot.admitted == {row['path']: row for row in index['files'].values()}, 'snapshot admitted source correspondence')
+    source.check_basis(snapshot)
+    return index
+
+
+def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index_sha256):
+    """Read one explicit final whole-slice A over at most two frozen P deltas.
+
+    A selects current direct edges; frozen role input manifests are inspected for
+    correspondence, not recursively followed. The caller must independently
+    choose the actual final A through the project's sole formal outlet.
+    """
+    start = time.monotonic()
+    index = _index(snapshot, index_path, index_sha256)
+    a = snapshot.doc(adjudication_lock)
+    b.need(a.get('format') == FORMAT, 'unsupported combined A format')
+    b.need(a.get('status') in FINAL_STATUSES, 'unfinished combined A disposition')
+    adjudicator = a.get('adjudicator_task_id')
+    b.need(type(adjudicator) is str and adjudicator, 'actual adjudicator ID')
+    _id(a, 'adjudicator_task_id', adjudicator)
+    confirmation = a.get('author_confirmation', {})
+    b.need(confirmation.get('confirmed_by') == adjudicator and confirmation.get('complete_effective_assigned_P_C_chain_read') is True and confirmation.get('actual_final_literary_adjudication') is True, 'A author confirmation')
+    outputs = _rows(snapshot, a.get('outputs'), 'A output')
+    input_paths = [path for path in outputs if path.endswith('/input-locks.json')]
+    b.need(len(outputs) >= 3 and len(input_paths) == 1 and adjudication_lock not in outputs, 'A exact direct outputs and one input manifest')
+    ai = snapshot.doc(input_paths[0])
+    b.need(type(ai.get('target_bases')) is list and all(type(row) is dict and type(row.get('path')) is str and TARGET.fullmatch(row['path']) for row in ai['target_bases']), 'candidate target allowlist')
+    bases = _rows(snapshot, ai['target_bases'], 'A target base')
+    b.need(type(ai.get('source_inputs')) is list and all(type(row) is dict and type(row.get('path')) is str for row in ai['source_inputs']) and {row['path'] for row in ai['source_inputs']} == {row['path'] for row in index['files'].values()}, 'exact admitted source inputs required')
+    source_rows = _rows(snapshot, ai['source_inputs'], 'A source input')
+    interfaces = _rows(snapshot, ai.get('interfaces'), 'A interface', nonempty=False)
+    b.need(not (set(interfaces) & set(bases)), 'target base cannot be an interface')
+    candidate = a.get('candidate', {})
+    for field in ('new_mandatory_revisions', 'new_local_holds', 'extra_English_edits'):
+        b.need(type(candidate.get(field)) is int and candidate[field] == 0, 'pending A requirements or extra edits')
+    b.need(candidate.get('pending_requirements') == [] and candidate.get('unresolved_holds') == [], 'pending A requirements or unresolved holds')
+    components = candidate.get('components')
+    b.need(type(components) is list and 1 <= len(components) <= 2, 'one or two explicit candidate components supported')
+    direct = ai.get('direct_P_C_inputs')
+    b.need(type(direct) is list and len(direct) == len(components), 'explicit participating role direct inputs')
+    edge_components = {}
+    for entry in direct:
+        b.need(type(entry) is dict and type(entry.get('component_id')) is str and entry['component_id'] not in edge_components, 'unique direct-input component')
+        edge_components[entry['component_id']] = entry
+    evidence_paths = {adjudication_lock, *outputs, *bases, *source_rows, *interfaces}
+    role_ids = [adjudicator]
+    component_ids = set()
+    delta_paths = set()
+    provenance = []
+    pending_changes = []
+    occupied = set()
+    for component in components:
+        b.need(type(component) is dict, 'explicit component')
+        component_id = component.get('component_id')
+        b.need(type(component_id) is str and component_id and component_id not in component_ids and component_id in edge_components, 'unique matching component identity')
+        component_ids.add(component_id)
+        producer = component.get('producer_task_id')
+        counter = component.get('counter_reviewer_task_id')
+        b.need(all(type(value) is str and value for value in (producer, counter)), 'actual participating P/C IDs')
+        b.need(len({producer, counter, adjudicator}) == 3, 'three distinct actual P/C/A IDs per component')
+        role_ids.extend([producer, counter])
+        plock, poutputs, pinputs = _role(snapshot, component['producer_output_lock'], producer, 'producer_task_id')
+        clock, coutputs, cinputs = _role(snapshot, component['counter_output_lock'], counter, 'counter_reviewer_task_id')
+        b.need(clock.get('producer_task_id') == producer, 'C-to-P locked identity correspondence')
+        if 'input_freeze_ref' in clock:
+            b.need(type(clock['input_freeze_ref']) is dict and {'path', 'bytes', 'sha256'} <= clock['input_freeze_ref'].keys() and _same(clock['input_freeze_ref'], component['producer_output_lock']), 'C explicit upstream freeze mismatch')
+        b.need(any(_same(component['producer_output_lock'], row) for row in b.collect_rows(cinputs)), 'C must name the exact locked P root')
+        selected = edge_components[component_id]
+        pedges = _selected_edges(snapshot, selected.get('producer_inputs'), pinputs)
+        cedges = _selected_edges(snapshot, selected.get('counter_inputs'), cinputs)
+        delta_row = component['change_file']
+        _rows(snapshot, [delta_row], 'component delta')
+        delta_path = delta_row['path']
+        b.need(delta_path not in delta_paths, 'duplicate candidate delta')
+        delta_paths.add(delta_path)
+        b.need(delta_path in poutputs and _same(delta_row, poutputs[delta_path]), 'delta must be its producer exact frozen output')
+        delta = snapshot.doc(delta_path)
+        _id(delta, 'producer_task_id', producer)
+        changes = delta.get('changes')
+        b.need(type(changes) is list and changes, 'nonempty component changes')
+        if 'change_count' in delta:
+            b.need(type(delta['change_count']) is int and delta['change_count'] == len(changes), 'component declared change count')
+        accepted = component.get('accepted_change_pointers')
+        b.need(type(accepted) is list and all(type(pointer) is str and CHANGE.fullmatch(pointer) for pointer in accepted), 'explicit accepted change pointers')
+        b.need(len(accepted) == len(changes) and {int(CHANGE.fullmatch(pointer)[1]) for pointer in accepted} == set(range(len(changes))), 'all exact component changes accepted once; no unstated or duplicate changes')
+        for pointer in accepted:
+            change = changes[int(CHANGE.fullmatch(pointer)[1])]
+            b.need(type(change) is dict, 'change record')
+            b.need(not any(key == 'source_anchors' or key == 'base_git_revision' or key.startswith('base_file_') for key in change), 'unsupported V04 source/base identity fields; explicit adapter required')
+            path = change.get('path')
+            field_pointer = change.get('pointer', change.get('field'))
+            b.need(type(path) is str and TARGET.fullmatch(path) and path in bases, 'change outside exact target allowlist')
+            b.need(type(field_pointer) is str and b.FIELD.fullmatch(field_pointer), 'scoped existing segment content only')
+            key = (path, field_pointer)
+            b.need(key not in occupied, 'duplicate or overlapping changes')
+            occupied.add(key)
+            pending_changes.append((component_id, producer, counter, delta_path, pointer, change))
+        evidence_paths.update([component['producer_output_lock']['path'], component['counter_output_lock']['path'], delta_path, *poutputs, *coutputs, *pedges, *cedges])
+        provenance.append({'component_id': component_id, 'producer_task_id': producer, 'counter_reviewer_task_id': counter, 'producer_output_lock': snapshot.evidence(component['producer_output_lock']['path']), 'counter_output_lock': snapshot.evidence(component['counter_output_lock']['path']), 'change_file': snapshot.evidence(delta_path), 'accepted_change_pointers': accepted})
+    b.need(set(edge_components) == component_ids, 'exact participating component correspondence')
+    role_ids = list(dict.fromkeys(role_ids))
+    base_docs = {path: snapshot.doc(path) for path in bases}
+    unit_ids = [TARGET.fullmatch(path)[1] for path in bases]
+    selected_source = source.read(snapshot, index_path, index_sha256, unit_ids)
+    source_units = {row['source_unit_id']: row for row in selected_source['units']}
+    paragraphs = {row['paragraph_id']: row for row in selected_source['paragraphs']}
+    b.need(len(source_units) == len(unit_ids) and set(source_units) == set(unit_ids), 'source unit coverage')
+    for path, document in base_docs.items():
+        unit = TARGET.fullmatch(path)[1]
+        b.need(document.get('source_unit_id') == unit, 'target unit identity')
+        b.need(document.get('source_critical_sha256', '').lower() == source_units[unit]['critical_sha256'].lower(), 'target source unit basis mismatch')
+    output = copy.deepcopy(base_docs)
+    normalized = []
+    historical_targets = {}
+    for component_id, producer, counter, delta_path, delta_pointer, change in pending_changes:
+        path = change['path']
+        pointer = change.get('pointer', change.get('field'))
+        match = b.FIELD.fullmatch(pointer)
+        segment_index = int(match[1])
+        b.need(segment_index < len(base_docs[path]['segments']), 'segment bounds')
+        segment = base_docs[path]['segments'][segment_index]
+        descriptor = change.get('target')
+        if type(descriptor) is dict:
+            _git_show_target(snapshot, descriptor, bases[path], historical_targets)
+            target = change.get('target_segment_id', segment['target_segment_id'])
+        else:
+            target = change.get('target_segment_id', descriptor)
+            if 'target' in change and 'target_segment_id' in change:
+                b.need(descriptor == change['target_segment_id'], 'contradictory explicit target binding')
+        source_ids = change.get('source_paragraph_ids', change.get('sourceIDs'))
+        if 'source_paragraph_ids' in change and 'sourceIDs' in change:
+            b.need(change['source_paragraph_ids'] == change['sourceIDs'], 'contradictory source ID bindings')
+        if 'paragraph_id' in change:
+            b.need(type(change['paragraph_id']) is str and (source_ids is None or source_ids == [change['paragraph_id']]), 'explicit paragraph ID binding')
+            source_ids = [change['paragraph_id']]
+        b.need(type(source_ids) is list and len(source_ids) == 1 and type(source_ids[0]) is str and segment['source_paragraph_ids'] == source_ids and segment['target_segment_id'] == target, 'exact target and source binding')
+        b.need(source_ids[0] in paragraphs and paragraphs[source_ids[0]]['source_unit_id'] == TARGET.fullmatch(path)[1], 'source paragraph unit correspondence')
+        paragraph = paragraphs[source_ids[0]]
+        source_hash = paragraph['critical_sha256']
+        if 'source' in change:
+            explicit_source = change['source']
+            b.need(type(explicit_source) is dict and set(explicit_source) <= {'path', 'selector', 'critical_sha256', 'zh_critical', 'patch_ids', 'source_line'} and explicit_source.get('path') == index['files']['paragraphs']['path'] and explicit_source.get('selector') == {'paragraph_id': source_ids[0]}, 'explicit source reader correspondence')
+            if 'source_line' in explicit_source:
+                b.need(type(explicit_source['source_line']) is int and explicit_source['source_line'] == paragraph.get('source_line'), 'explicit source line mismatch')
+            b.need(type(explicit_source.get('critical_sha256')) is str and explicit_source['critical_sha256'].lower() == source_hash.lower() and explicit_source.get('zh_critical') == paragraph['zh_critical'] and explicit_source.get('patch_ids') == paragraph['patch_ids'], 'explicit source content mismatch')
+        if 'target_baseline' in change:
+            baseline = change['target_baseline']
+            b.need(type(baseline) is dict and {'path', 'bytes', 'sha256'} <= baseline.keys() and _same(baseline, bases[path]), 'explicit target baseline mismatch')
+            _rows(snapshot, [baseline], 'explicit target baseline')
+        if 'source_critical_sha256' in change:
+            b.need(type(change['source_critical_sha256']) is str and change['source_critical_sha256'].lower() == source_hash.lower(), 'source paragraph anchor mismatch')
+        if 'source_unit_critical_sha256' in change:
+            b.need(type(change['source_unit_critical_sha256']) is str and change['source_unit_critical_sha256'].lower() == base_docs[path]['source_critical_sha256'].lower(), 'explicit source unit anchor mismatch')
+        if 'source_patch_ids' in change:
+            b.need(change['source_patch_ids'] == paragraph['patch_ids'], 'source patch identity mismatch')
+        if 'source_unit_id' in change:
+            b.need(change['source_unit_id'] == TARGET.fullmatch(path)[1], 'explicit change unit identity mismatch')
+        kind = match[2]
+        if 'field' in change:
+            b.need(change['field'] in (kind, pointer), 'contradictory change field selector')
+        if kind == 'en':
+            b.need(type(change.get('before')) is str and type(change.get('after')) is str and change['before'] != change['after'], 'changed exact en delta')
+            operation = {'op': 'replace', 'pointer': pointer, 'before_present': True, 'before': change['before'], 'after_present': True, 'after': change['after']}
+            if 'op' in change:
+                b.need(change['op'] == 'replace', 'en replace only')
+            for field in ('before_present', 'after_present'):
+                if field in change:
+                    b.need(change[field] is True, 'en presence semantics')
+        else:
+            b.need({'op', 'before_present', 'before', 'after_present', 'after'} <= change.keys(), 'notes require exact presence and operation')
+            operation = {field: change[field] for field in ('op', 'before_present', 'before', 'after_present', 'after')}
+            operation['pointer'] = pointer
+        output[path] = b.apply_content_changes(output[path], [operation])
+        normalized.append({'path': path, 'pointer': pointer, 'field_kind': kind, 'operation': operation['op'], 'before_present': operation['before_present'], 'after_present': operation['after_present'], 'target': target, 'source_ids': source_ids, 'source_critical_sha256': source_hash, 'before_sha256': b.sha(change['before'].encode()) if type(change['before']) is str else None, 'after_sha256': b.sha(change['after'].encode()) if type(change['after']) is str else None, 'component_id': component_id, 'producer_task_id': producer, 'counter_reviewer_task_id': counter, 'delta_path': delta_path, 'delta_pointer': delta_pointer, 'native_mutation_supported': kind == 'en' and 'notes' not in segment})
+    patches = {}
+    for path, document in output.items():
+        if document == base_docs[path]:
+            continue
+        newline = '\r\n' if b'\r\n' in snapshot.read(path) else '\n'
+        patches[path] = (b.json.dumps(document, ensure_ascii=False, indent=2) + '\n').replace('\n', newline).encode()
+    plan = {'format': 'exact-existing-combined-adjudication-plan/v1', 'base_commit': snapshot.commit, 'adjudicator': adjudicator, 'role_ids': role_ids, 'existing_A_status': a['status'], 'adjudication': snapshot.evidence(adjudication_lock), 'components': provenance, 'direct_inputs': [snapshot.evidence(path) for path in sorted(evidence_paths)] + [snapshot.identity_ref(path) for path in sorted(snapshot.admission_guards)], 'changes': normalized, 'scope_units': list(bases), 'target_outputs': {path: {'before_git_blob': snapshot.ref(path), 'bytes': len(raw), 'sha256': b.sha(raw), 'git_blob': hashlib.sha1(f'blob {len(raw)}\0'.encode() + raw).hexdigest()} for path, raw in patches.items()}, 'historical_target_provenance': list(historical_targets.values()), 'source_index_sha256': index_sha256, 'source_selected_bytes': selected_source['read_bytes'], 'formal_installation': False, 'new_approval': False, 'native_pending_resolution': False, 'recursive_history_revalidation': False, 'read_bytes': snapshot.read_bytes, 'prepare_seconds': time.monotonic() - start}
+    snapshot.unchanged_head()
+    return plan, patches

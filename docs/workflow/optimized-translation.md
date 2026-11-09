@@ -31,7 +31,9 @@ python -B scripts/optimized_translation/entry.py --repository . --expected-head 
 
 源索引首次读取约 82 MB，之后入口只读取选定源范围与有界直接输入。index 的外部 SHA 与源 basis Git blob 都必须匹配。`prepare` 仅生成准确 payload、plan、QA 与未发布 Git tree；不修改正式 worktree/index/ref。实际使用的 pipeline Python 原件也与该 Git 快照核对，不能让脏工作树代码改变 QA 含义。
 
-当前实证 A adapter 覆盖两份 V08/V12 已冻协议，另有同一直接协议下新增、替换、删除 segment notes 的合成完整 P/C/A 试验。未知格式停止，不能猜测接受。missing、null、空串是三个不同原值状态；当前新 notes 按现有 schema 要求为字符串。native 暂不支持 note 新增/删除/改绑定；发生这些合法领域动作时，保留准确 Git 事实并失效相关投影，不静默丢弃。不得把这个窄接入宣称任意未来 A/source/schema 都已支持。
+新增 `combined_adjudication.py` 有界读取一或两份准确 P delta，分别保留真实 P/C 和同一独立整片 A；契约见[组合候选](combined-adjudication.md)。已观察 V02/V05 两来源及 V03 单来源格式的小测试和独立技术审查通过，真实最终 A 的 prepare／scoped QA 仍逐批记录；不把这些合成测试当实际安装。旧 target revision 只保历史出处，核对当前同路径准确字节，不强迫复活旧 Git 对象。暂不支持的 V04 `source_anchors` 格式明确停止。
+
+原实证 A adapter 覆盖两份 V08/V12 已冻协议，另有同一直接协议下新增、替换、删除 segment notes 的合成完整 P/C/A 试验。未知格式停止，不能猜测接受。missing、null、空串是三个不同原值状态；当前新 notes 按现有 schema 要求为字符串。native 暂不支持 note 新增/删除/改绑定；发生这些合法领域动作时，保留准确 Git 事实并失效相关投影，不静默丢弃。不得把这个窄接入宣称任意未来 A/source/schema 都已支持。
 
 ## 新机器的一次性配置
 

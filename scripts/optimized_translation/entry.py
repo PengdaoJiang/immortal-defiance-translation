@@ -4,6 +4,7 @@ import argparse,hashlib,json,pathlib,sys,tempfile
 from mainline_bridge import Snapshot,canonical,sha,need,literature_read,prepare_existing_adjudication
 from scoped_source import build,qa
 from git_install import prepare_tree
+from combined_adjudication import FORMAT as COMBINED_A_FORMAT, prepare_combined_adjudication
 
 def verify_pipeline(snapshot):
  # Verify actual imported Python source, not merely a clean HEAD label. Do not
@@ -30,7 +31,11 @@ def main():
   snapshot=Snapshot(repo,a.expected_head);snapshot.unchanged_head();result=build(snapshot,output);snapshot.unchanged_head();print(json.dumps(result));return
  snapshot=Snapshot(repo,a.expected_head,a.source_index,a.source_index_sha256);snapshot.unchanged_head();plans=[];patches={}
  for lock in a.final_a_lock:
-  plan,files=prepare_existing_adjudication(snapshot,lock);need(not (set(files)&set(patches)),'overlapping batches require independent exact combination');plans.append(plan);patches.update(files)
+  if snapshot.doc(lock).get('format')==COMBINED_A_FORMAT:
+   plan,files=prepare_combined_adjudication(snapshot,lock,a.source_index,a.source_index_sha256)
+  else:
+   plan,files=prepare_existing_adjudication(snapshot,lock)
+  need(not (set(files)&set(patches)),'overlapping batches require independent exact combination');plans.append(plan);patches.update(files)
  # Use the project's existing validator, without invoking the whole build or
  # turning validation-only output into permission/approval.
  code=verify_pipeline(snapshot)

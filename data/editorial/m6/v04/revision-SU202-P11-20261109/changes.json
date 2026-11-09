@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "producer-local-successor",
+  "producer_task_id": "/root/integrate_optimized_mainline/revise_v04_202_p11",
+  "date": "2026-11-09",
+  "status": "producer-candidate-pending-fresh-local-counter-review-and-whole-slice-adjudication",
+  "base_git_revision": "2dc14fd65a4ffaef07b53bbef02ccd6a115ec058",
+  "scope": {
+    "source_unit_ids": [
+      "SU-000202"
+    ],
+    "source_paragraph_ids": [
+      "SU-000202-P0011"
+    ],
+    "changed_paragraph_count": 1
+  },
+  "inherited_change_set": {
+    "path": "data/editorial/m6/v04/read-201-208-20261106/job-01/changes.json",
+    "bytes": 26043,
+    "sha256": "B9C8A050C5F2CEADE9E851377693B56D5FB226BB0760342C66839B033F18A21F",
+    "producer_task_id": "01a1af7b-6325-7d01-add5-e1d181575a67",
+    "change_count": 16,
+    "non_overlap_checked": true,
+    "contract": "Reference exact old delta unchanged; do not copy, re-sign or replace its authorship. Effective slice candidate combines old 16 changes with this one additional en replacement, pending C/A."
+  },
+  "application_contract": "Match the exact current baseline bytes/SHA, target ID, source IDs, critical source anchor and complete before. Replace only /segments/10/en. Composition with the old SU202P30 delta is non-overlapping. Formal installation belongs only to the parent; no other field, note or source change is authorized here.",
+  "notes_preservation": {
+    "unit_notes": {
+      "pointer": "/notes",
+      "present": true,
+      "type": "string",
+      "value": "data/editorial/m5/local-20261028/v04-196-204/production-notes.md"
+    },
+    "changed_segment_notes": {
+      "pointer": "/segments/10/notes",
+      "present": false,
+      "state": "missing"
+    },
+    "all_unit_segment_notes": {
+      "count": 31,
+      "state": "all keys missing"
+    },
+    "contract": "Preserve key presence and exact value. Missing, present null and present empty string are distinct; do not coerce or add a notes key."
+  },
+  "changes": [
+    {
+      "path": "translation/en/units/SU-000202.json",
+      "source_unit_id": "SU-000202",
+      "target": "SU-000202-T0011",
+      "sourceIDs": [
+        "SU-000202-P0011"
+      ],
+      "pointer": "/segments/10/en",
+      "field": "en",
+      "base_git_revision": "2dc14fd65a4ffaef07b53bbef02ccd6a115ec058",
+      "base_file_bytes": 11039,
+      "base_file_sha256": "21663400BF3DDEC6F779D6BEB93F1A5464106361C62680A7D44006B28E4F9AB0",
+      "source_anchors": [
+        {
+          "source_paragraph_id": "SU-000202-P0011",
+          "source_line": 11899,
+          "critical_sha256": "83636FD5DCDC90D8555BD97B0C5DB4F5AFEEE0579D73BD3368C48824A104E042",
+          "patch_ids": []
+        }
+      ],
+      "source_critical_sha256": "83636FD5DCDC90D8555BD97B0C5DB4F5AFEEE0579D73BD3368C48824A104E042",
+      "source_unit_critical_sha256": "5000EE90665BEC1DBFE8F87B718EADA19A72AAAD3F9D45AA9E8442052C9341CA",
+      "zh_critical": "　　王林深吸口气，他身子并未停留，而是如同幽灵一般飘到了院子内那灵猿的身体旁，他正要处理了这尸体，突然目光一凝，在那尸体上看了一眼，喃喃自语道：“不愧是下品灵兽，以我分身的修为，居然没有看出此兽魂能尚在。”",
+      "before": "He drew a deep breath without slowing, drifting like a ghost to the ape's corpse in the courtyard. He was about to dispose of it when his gaze sharpened. Looking closely, he murmured, “A low-grade spirit beast indeed. My clone's cultivation was too low to see that its soul still remained.”",
+      "after": "He drew a deep breath without slowing, drifting like a ghost to the ape's corpse in the courtyard. He was about to dispose of it when his gaze sharpened. Looking closely, he murmured, “A low-grade spirit beast indeed. My clone's cultivation was too low to see that its soul energy still remained.”",
+      "before_utf8_sha256": "C0491ABFFFA11E52B1A11B327A9001725F02E2B917E640EE642A7242E7267774",
+      "after_utf8_sha256": "CAB707122660EA5D22163AEBD4E8E6CAC0C07428520BA5460681EAEBF9C3640A",
+      "reason": "补回“魂能”的能量义，遵守此兽／魂能词界；只加 energy，仍由王林对分身未能察觉作判断。魂魄抽出、第三魔头的生存条件和既有声眼均不提前或改写。",
+      "issue_id": "C-20261109-202P11"
+    }
+  ]
+}
