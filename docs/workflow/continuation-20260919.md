@@ -66,7 +66,7 @@ V02 SU85—92／417段、V03 SU149—156／537段、V05 SU412—419／520段已�
 | TR-V12 | 首片SU1785—1788／217段已裁并安装四改，见 `v12/installation-1785-1788-20261106.md` | SU1789—1792／214段既有最终A `/root/m6_v01_counter_astra`的准确三改及211保留已安装当前draft，见 `v12/installation-1789-1792-20261109.md`；0新必修/hold。本卷累计8单元431段、7处en改动；下一片1793起未派发。有效标题/境名/P50及九宗后继和十四整注继承，1788接当前稿 |
 | TR-V13 | 首片SU1992—1995／221段已裁并安装八改，见 `v13/installation-1992-1995-20261106.md`；五度量必修关闭 | 27旧有效联合、1992P24/1994P61准确后继和十一整注/原缺注态保留；末卷三源疑未关闭，下一片1996起未派发 |
 
-本轮本地累计307单元、17398源段已完成独立终裁并写入当前稿（TR-V01为approved，其余已装片为draft），按全书120697源段计落稿覆盖14.41%；实际391处en改动、1处完整notes新增。不等于全卷或M6正式接受。SU17P2、128P35、139P33、146P51、195P33、200P101、403P72、408P54、459P27、879P35、V10三锚及V13五度量锚已终裁并安装关闭。旧说明误记按各C/A明确限用，旧原件不改，未重开整命名/源阶段。
+本轮本地累计315单元、18101源段已完成独立终裁并写入当前稿（TR-V01为approved，其余已装片为draft），按全书120697源段计落稿覆盖15.00%；实际404处en改动、1处完整notes新增。不等于全卷或M6正式接受。SU17P2、128P35、139P33、146P51、195P33、200P101、403P72、408P54、459P27、879P35、V10三锚及V13五度量锚已终裁并安装关闭。旧说明误记按各C/A明确限用，旧原件不改，未重开整命名/源阶段。
 
 本轮本地四十片已安装准确最终after，各自有效scoped QA直接复用，保护源/M5/台账/完整注。V08/V12共626段已在2dc远端；新V02/V03/V05共1474段与V04共524段已本地准确安装，不再列作待裁。87P27、414P31、202P11均由真实新局部P/C及各整片A闭合，旧锁不改。下表保留11月6日停工来源，当前以本日安装记录为准。旧辅助继续停止，仅当前新出口及所派真实新角色施工。
 
@@ -123,3 +123,5 @@ Drive最近已下载核SHA的231916B增量至440e197，覆盖253单元，依赖0
 2026-11-10 Drive增量已完成并下载核验：307单元/17398段与TR-V01正式整卷批准，cut dd66da20a369a0070a8f9ab0b2f07457845f358f，1376533B，SHA256 3fd76582a56db53f6c01a53a823744ca8f936aa27501a6ac5dfdd85db6a290c7，fileIDprivate-drive-c0a202689770dee802。依赖291包fileID1a_mp3XCElOg4bX0z6t5RBY0To6nxskpK及既有前链，不替代完整历史/LFS。目录与文件都核为当前账户仅owner未共享；首次权限信息不足拒绝后，基于新增实际元数据同一操作重试成功，未绕路。准确项目记录见technical-20261106/drive-backup-307-20261110.json；其后未冻结P不冒已备份。
 
 2026-11-10 后续检查点已沿原频率保存Drive并下载核SHA：d4663da61，811925B，SHA256 1b27d9464cbedecd9fb17ff23d601b74aa916380da7db0c2b60a6128906a9bb7，fileIDprivate-drive-ec5ba7f529f3400e80，依赖dd66da20／fileIDprivate-drive-c0a202689770dee802。包含新V02 109—116／V03 173—180真实P与V04有限呈现技术候选及独立核验，不冒新增安装；累计仍307单元17398段、正文整卷1/13。V04呈现P在此cut之后冻结，未冒已备份。目标目录及文件核为当前账户仅owner未共享；首次拒绝后补齐具体所有权资料，同一上传一次重试成功，没有换路。GitHub保持2dc14fd，拒绝写入不重试。
+
+2026-11-09T22:44:37+00:00 V04 SU209-216 reception: actual sole outlet `/root/continue_m6_translation` received successor A `data/editorial/m6/v04/presentation-adjudication-20261110/output-locks.json`, installed exact13 inherited en changes and2 presentation properties/4 italic runs across8 units703 paragraphs.690 en retained. Current cumulative 315 units/18101 source paragraphs/404 en changes; existing notes additions unchanged. Four-use C-P1 closure is limited to that actual successor/carrier/offline visual evidence, with old text A byte-identical. No new volume/M6 approval or M7. En-only native presentation unavailable; no cold/rebuild or false current claim. Exact installation evidence: `data/editorial/m6/v04/installation-209-216-presentation-20261110.md`. No GitHub/Drive write; parent still owns the local commit.
