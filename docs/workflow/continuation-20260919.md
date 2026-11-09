@@ -66,7 +66,7 @@ V02 SU85—92／417段、V03 SU149—156／537段、V05 SU412—419／520段已�
 | TR-V12 | 首片SU1785—1788／217段已裁并安装四改，见 `v12/installation-1785-1788-20261106.md` | SU1789—1792／214段既有最终A `/root/m6_v01_counter_astra`的准确三改及211保留已安装当前draft，见 `v12/installation-1789-1792-20261109.md`；0新必修/hold。本卷累计8单元431段、7处en改动；下一片1793起未派发。有效标题/境名/P50及九宗后继和十四整注继承，1788接当前稿 |
 | TR-V13 | 首片SU1992—1995／221段已裁并安装八改，见 `v13/installation-1992-1995-20261106.md`；五度量必修关闭 | 27旧有效联合、1992P24/1994P61准确后继和十一整注/原缺注态保留；末卷三源疑未关闭，下一片1996起未派发 |
 
-本轮本地累计331单元、19118源段已完成独立终裁并写入当前稿（TR-V01为approved，其余已装片为draft），按全书120697源段计落稿覆盖15.84%；实际442处en改动、1处完整notes新增。不等于全卷或M6正式接受。SU17P2、128P35、139P33、146P51、195P33、200P101、403P72、408P54、459P27、879P35、V10三锚及V13五度量锚已终裁并安装关闭。旧说明误记按各C/A明确限用，旧原件不改，未重开整命名/源阶段。
+本轮本地累计339单元、19887源段已完成独立终裁并写入当前稿（TR-V01为approved，其余已装片为draft），按全书120697源段计落稿覆盖16.48%；实际453处en改动、1处完整notes新增。不等于全卷或M6正式接受。SU17P2、128P35、139P33、146P51、195P33、200P101、403P72、408P54、459P27、879P35、V10三锚及V13五度量锚已终裁并安装关闭。旧说明误记按各C/A明确限用，旧原件不改，未重开整命名/源阶段。
 
 本轮本地已安装片段均保留准确最终after，各自有效scoped QA直接复用，保护源/M5/台账/完整注。V08/V12共626段已在2dc远端；新V02/V03/V05共1474段与V04共524段已本地准确安装，不再列作待裁。87P27、414P31、202P11均由真实新局部P/C及各整片A闭合，旧锁不改。下表保留11月6日停工来源，当前以本日安装记录为准。旧辅助继续停止，仅当前新出口及所派真实新角色施工。
 
@@ -104,7 +104,7 @@ V02 SU85—92／417段、V03 SU149—156／537段、V05 SU412—419／520段已�
 
 2026-11-09当前汇总候选截止本地 `56f3c0484ff73e37a6f7269b39e94695b47ac8f2`：283单元/15682段（12.99%）已逐片独立终裁安装，345处en改动、1处完整notes新增、153个unit文件、39片。V01全56单元/1951段逐片覆盖已齐；真实整卷综合P `/root/integrate_optimized_mainline/produce_v01_volume_synthesis` 正在处理完整组合及跨片连续性，之后仍需真实独立C/A和正式卷收据，十三卷状态没有提前批准。
 
-当前滚动工作：V02已装至116，本片真实最终A已按准确候选接收，完整限制继承，片段仍draft；V03已装至180，本片真实最终A已按准确候选接收，完整限制继承，片段仍draft。V04已装至216：原13改/690留与四次U088书题斜体经新呈现P/C/A于eae148771准确安装，C-P1仅在精确载体和已观察离线呈现范围闭合；纯文投影或不支持该载体的native不冒呈现已认证。V04下一片217—224真实P已冻结11改/758留，真实C已冻结并由 `/root/continue_m6_translation/adjudicate_v04_next_slice` 独立A中，未安装。V02卷尾117—125由 `/root/continue_m6_translation/produce_v02_volume_tail` 新P；V03卷尾181—185真实P4改/371留已冻结，由 `/root/continue_m6_translation/review_v03_volume_tail` 独立C，均未批准。V05已装至435；新连续436—451由 `/root/continue_m6_translation/produce_v05_continuous_slice` P，16单元995段完整审读，未接受。V06新连续474—489由 `/root/continue_m6_translation/produce_v06_continuous_slice` P，16单元1008段，旧V06任务不恢复。旧任务继续停，未通过整卷的片段仍draft。
+当前滚动工作：V02已装至116，本片真实最终A已按准确候选接收，完整限制继承，片段仍draft；V03已装至180，本片真实最终A已按准确候选接收，完整限制继承，片段仍draft。V04已装至224：原13改/690留与四次U088书题斜体经新呈现P/C/A于eae148771准确安装，C-P1仅在精确载体和已观察离线呈现范围闭合；纯文投影或不支持该载体的native不冒呈现已认证。V04 217—224真实最终A的11改/758留已准确接收，30共同段、SU222P79完整源注和所有限制继承，不新增呈现表面或整卷批准。V02卷尾117—125真实P2改/582留已冻结，由 `/root/continue_m6_translation/review_v02_volume_tail` 独立C；V03卷尾181—185真实P4改/371留已冻结，由 `/root/continue_m6_translation/adjudicate_v03_volume_tail` 独立A，均未批准。V05已装至435；新连续436—451由 `/root/continue_m6_translation/produce_v05_continuous_slice` P，16单元995段完整审读，未接受。V06新连续474—489由 `/root/continue_m6_translation/produce_v06_continuous_slice` P，16单元1008段，旧V06任务不恢复。旧任务继续停，未通过整卷的片段仍draft。
 
 native已热对齐当前134个不同target至c660d7b9e4addc256e0f5b8256ca8d71746a53ad；本日新增130处共135.771秒，八份增量pack总1650235B，必要host/checkpoint/journal895979B。日常0cold、0全源重建、0全库QA、0query-cache增长；新实例一次完整准入不因此省略，未知未来操作不能冒已支持。P57真实零改由领域判断保留，不制造native写入。
 
@@ -135,3 +135,5 @@ Drive最近已下载核SHA的231916B增量至440e197，覆盖253单元，依赖0
 2026-11-10 本地331单元19118段两片准确接收已提交，V03 a8e6b9755、V02 453c9365f；旧native仍是307单元历史投影，不能表示当前Git稿且不支持V04呈现，禁止PASS_CURRENT误报。新两片实际prepare/check/install已采用经过独立复现的进程内source-only启动约束（-B并先选全新不存在的外部pycache_prefix），保留28项技术测试及缓存风险/异常回滚边界，不删缓存、不改全局设置、不重开文学P/C/A。记录在technical-20261106/next-slice-reception-20261110/。
 
 2026-11-09T23:23Z 安全推进调整：就绪P/C/A单份立即接下游或准确安装，Drive原频率备份不阻断新文学阅读，native不在当前文学关键路径。V04新C在23:22冻结后即转独立A；V02/V03卷尾P及V05新增16单元连续P并行。只用现有native资源，不启动CLI辅助绕过并发限制。观察新窗口的实际落稿/段分母、A至安装延迟、返修质量与备份大小，不恢复暂停效率实验、不新增监控/调度服务。
+
+2026-11-09T23:42:14+00:00 v04-217-224 exact reception: sole outlet `/root/continue_m6_translation` received actual A `data/editorial/m6/v04/adjudication-217-224-continuation-20261110/output-locks.json`; 8 new units/769 paragraphs, 11 exact en changes/758 retained, full titles/notes/source/TIDs/presentation/draft states preserved. Current cumulative 339 units/19887 source paragraphs/453 en changes/1 complete-note additions. No whole-volume/M6 approval or M7. Prior native projection is not current; V04 presentation unsupported. Installation evidence `data/editorial/m6/v04/installation-217-224-continuation-20261110.md`. No helper commit, GitHub/Drive or native write.
