@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "producer_task_id": "/root/integrate_optimized_mainline/produce_v01_051_056",
+  "role": "producer",
+  "stage": "M6",
+  "scope_id": "TR-V01",
+  "first_unit": "SU-000051",
+  "last_unit": "SU-000056",
+  "base_git_revision": "c4d386fa96f496c868ccc864035131f3dc65fb72",
+  "status": "completed producer reading and exact candidate; independent C/A and formal reception not completed",
+  "frozen_at_utc": "2026-11-09T12:10:42.335708+00:00",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v01/read-051-056-20261109/producer-reading.md",
+      "bytes": 17682,
+      "sha256": "976B7294000C8FDA81F3602CEF2C7DE2C0368E875777815E29140932380F711E"
+    },
+    {
+      "path": "data/editorial/m6/v01/read-051-056-20261109/changes.json",
+      "bytes": 4562,
+      "sha256": "C34F9D01798A083B50FFA7C2E99EFB4CDB516A33C30C3298C67025FA9F9D9BBE"
+    },
+    {
+      "path": "data/editorial/m6/v01/read-051-056-20261109/input-locks.json",
+      "bytes": 49209,
+      "sha256": "4413F940D08219E9BA23C542C50BF27CDC8B5C357BC2C7EC2316A1448D900BC1"
+    }
+  ],
+  "author_confirmation": {
+    "confirmed_by": "/root/integrate_optimized_mainline/produce_v01_051_056",
+    "first_freeze": true,
+    "producer_reading_md_final_exact_bytes_personally_reread_in_full": true,
+    "changes_json_final_exact_bytes_personally_reread_in_full": true,
+    "input_locks_json_final_exact_bytes_personally_reread_in_full": true,
+    "full_target_bilingual_read_completed": true,
+    "separate_continuous_candidate_english_read_completed": true,
+    "confirmation": "本人在首次冻结前回读三件最终文本，确认实际阅读、候选、来源用途和限制相符；本锁不代替独立C/A。"
+  },
+  "candidate": {
+    "change_file": {
+      "path": "data/editorial/m6/v01/read-051-056-20261109/changes.json",
+      "bytes": 4562,
+      "sha256": "C34F9D01798A083B50FFA7C2E99EFB4CDB516A33C30C3298C67025FA9F9D9BBE"
+    },
+    "proposed_change_pointers": [
+      "/changes/0",
+      "/changes/1"
+    ],
+    "changed_en_count": 2,
+    "retained_en_count": 226,
+    "candidate_bases_pointer": "input-locks.json#/target_bases_and_full_reads",
+    "notes_operations": 0,
+    "title_operations": 0,
+    "source_operations": 0,
+    "new_local_holds": 0,
+    "formal_installation": false
+  },
+  "reading_coverage": {
+    "target_units": 6,
+    "target_paragraphs": 228,
+    "target_titles_and_complete_unit_notes": 6,
+    "target_segment_notes_missing_keys_preserved": 228,
+    "left_interface": "SU-000050-P0035 through SU-000050-P0039",
+    "right_interface": "SU-000057-P0001 through SU-000057-P0005",
+    "boundary_bilingual_paragraphs": 10,
+    "neighbor_acceptance": false
+  },
+  "bounded_technical_check": {
+    "result": "pass",
+    "method": "Fixed Snapshot and authenticated scoped_source.read; in-memory apply_content_changes only",
+    "target_and_boundary_base_files": 8,
+    "all_eight_current_files_equal_fixed_base": true,
+    "direct_domain_input_identities_checked": 45,
+    "selected_reading_view_identities_checked": 8,
+    "all_three_executed_reader_files_equal_fixed_base": true,
+    "selected_source_bytes": 207803,
+    "delta_before_after_utf8_hashes_and_source_anchors_checked": 2,
+    "only_two_selected_en_fields_changed": true,
+    "all_other_document_fields_preserved": true,
+    "source_scan_or_rebuild": false,
+    "full_book_qa": false,
+    "recursive_history_revalidation": false,
+    "git_or_formal_target_writes": false
+  },
+  "limits": [
+    "These are P proposals, not independent counter-review, final adjudication, formal installation, volume acceptance or M6 stage acceptance.",
+    "The parent /root/integrate_optimized_mainline remains the sole formal writer, installer and ID outlet.",
+    "No approval is newly granted to SU50, SU57 or prior naming/cultural packages.",
+    "This final continuous slice does not discharge package-level responsibility or any later necessary continuity acceptance.",
+    "No M7 entry or external existing English translation/catalogue use."
+  ]
+}
