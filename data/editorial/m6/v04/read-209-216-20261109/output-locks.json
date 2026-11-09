@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "producer",
+  "task_id": "/root/integrate_optimized_mainline/produce_v04_209_216",
+  "producer_task_id": "/root/integrate_optimized_mainline/produce_v04_209_216",
+  "parent_task_id": "/root/integrate_optimized_mainline",
+  "status": "completed P;12 proposed English changes;independent C/A required;not installed;two title-carrier presentation requirements remain pending",
+  "base_git_revision": "ae578869d86c16257ef1e148367c841d44bc300a",
+  "frozen_at_utc": "2026-11-09T12:28:38.384033+00:00",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v04/read-209-216-20261109/producer-reading.md",
+      "bytes": 17459,
+      "sha256": "ff7863f522fed43fd03de862aaa7d4310c6063321d9cb2631fd58a5f6b6c9feb"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-209-216-20261109/changes.json",
+      "bytes": 26197,
+      "sha256": "95e730325516692e2dee3ff5467e0013d79e5a1407eeb561ae5ae63262269904"
+    },
+    {
+      "path": "data/editorial/m6/v04/read-209-216-20261109/input-locks.json",
+      "bytes": 58812,
+      "sha256": "039d840633214c78efabd61ecfa7ca80d812c4fdde6fe8c8b945515d3184ce41"
+    }
+  ],
+  "candidate": {
+    "change_file": {
+      "path": "data/editorial/m6/v04/read-209-216-20261109/changes.json",
+      "bytes": 26197,
+      "sha256": "95e730325516692e2dee3ff5467e0013d79e5a1407eeb561ae5ae63262269904"
+    },
+    "changed_en_count": 12,
+    "changed_notes_count": 0,
+    "changed_title_count": 0,
+    "target_paragraphs": 703,
+    "unchanged_en_count": 691,
+    "recommended_retain_unchanged_count": 691,
+    "pending_presentation_source_ids": [
+      "SU-000216-P0038",
+      "SU-000216-P0043"
+    ],
+    "semantic_hold_source_ids": [],
+    "installed": false,
+    "independent_counter_review": false,
+    "independent_adjudication": false
+  },
+  "unresolved_local_dependencies": [
+    {
+      "kind": "presentation-format",
+      "status": "pending; no verified en italic encoding or M6/M7 ownership; not a semantic hold",
+      "source_ids": [
+        "SU-000216-P0038",
+        "SU-000216-P0043"
+      ],
+      "requirement": "Preserve effective ALLUSIONS U088 italics for all three full titles at P38 and repeated complete Structural Diagrams title at P43. Unperformed formatting is not passed.",
+      "evidence_path": "data/nomenclature/batches/attempts/M3-allusions-20261011-delegated-final/usage-adjudication.md",
+      "evidence_selector": "U088; U141 distinguishes book and map jade-slip objects",
+      "blocked_en_changes": [],
+      "requested_notes_operation": null
+    }
+  ],
+  "author_confirmation": {
+    "confirmed_by": "/root/integrate_optimized_mainline/produce_v04_209_216",
+    "actual_reading": "Personally read complete critical/current English of703 target paragraphs and8 titles, all8 complete unit notes and703 missing segment-notes states; then separately read all703 candidate English paragraphs continuously. Read23 additional bilingual interface paragraphs without conferring neighboring-unit acceptance.",
+    "full_artifact_readback_before_first_freeze": [
+      "producer-reading.md complete",
+      "changes.json complete: header, all12 full records and pending presentation requirement",
+      "input-locks.json complete: header, source ranges, all8 bases, both interfaces, all8 scope records, all68 input records and all limitations; interface acceptance wording clarified and read back before freeze"
+    ],
+    "first_freeze": true,
+    "literary_judgment_by_actual_producer": true,
+    "code_role": "Authentication, exact anchors, counts, hashes, before/after and preservation checks only; no simulated literary judgment.",
+    "formal_targets_or_notes_changed": false,
+    "source_or_global_state_changed": false,
+    "git_or_drive_changed_by_producer": false,
+    "M7_started": false
+  },
+  "handoff_limit": "Only this P is frozen. The sole formal outlet must obtain independent C then A. Preserve inherited U088 italics at216P38/P43 without claiming unperformed presentation passed or expanding to a semantic/full-chapter hold."
+}
