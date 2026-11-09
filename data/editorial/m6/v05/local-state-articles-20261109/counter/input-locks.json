@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "role": "counter-reviewer",
+  "task_id": "/root/integrate_optimized_mainline/review_v05_state_articles",
+  "counter_reviewer_task_id": "/root/integrate_optimized_mainline/review_v05_state_articles",
+  "producer_task_id": "/root/integrate_optimized_mainline/repair_v05_state_articles",
+  "input_commit": "1d559a460421635bf8939136952bd6a92555b42b",
+  "producer_input_commit": "511907f279acc82ad21c6bea26b0f8e152293971",
+  "context_policy": "isolated-context; parent assignment plus exact domain originals; no sibling exchange or helper",
+  "exact_P_root": {
+    "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+    "path": "data/editorial/m6/v05/local-state-articles-20261109/producer/output-locks.json",
+    "git_blob": "cc1e0390aa02a1af0068fb4d6d517e517eaaf5dd",
+    "bytes": 3878,
+    "sha256": "0177254969bef3880f8187b46c586a1e3a85366123705d0f5a3ffebbfcb2f090",
+    "actual_C_read_scope": "Complete original read and externally supplied root byte count/SHA checked."
+  },
+  "complete_P_direct_outputs": [
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/local-state-articles-20261109/producer/producer-reading.md",
+      "git_blob": "d03850475d69cb95a757111b3d8fcd752bef8189",
+      "bytes": 7867,
+      "sha256": "99774ded8982cca13e363d1e3dd4e6a66ac8cd5e5d8023784f0ddf9579f4f360",
+      "actual_C_read_scope": "Complete exact original read, not a summary, and independently verified against the P root."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/local-state-articles-20261109/producer/changes.json",
+      "git_blob": "8b85d3a1593ff82185a9f7e4a015bfd51bd06639",
+      "bytes": 6639,
+      "sha256": "e5f4fc09892658ccaa13430648ac3aef98d56d6076ebbd80b723acf3a7439245",
+      "actual_C_read_scope": "Complete exact original read, not a summary, and independently verified against the P root."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/local-state-articles-20261109/producer/input-locks.json",
+      "git_blob": "10da9834b4b30cca2b8b48dfed414cd0a84d6ab9",
+      "bytes": 21776,
+      "sha256": "b7bbd45cc13d0c420595089985f591f3be7c6cb0d76b9942affe5e4dde4347bb",
+      "actual_C_read_scope": "Complete exact original read, not a summary, and independently verified against the P root."
+    }
+  ],
+  "governing_documents": [
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "AGENTS.md",
+      "git_blob": "7d90612139b86f9df8c11440847f71bafefe7331",
+      "bytes": 21510,
+      "sha256": "e78235dc258605d853c6c0e6c9fa4f289b791f0875d4fddf561693028a2826f9",
+      "actual_C_read_scope": "Complete governing document read; technical instruction does not confer literary approval."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "docs/editorial/taste-profile.md",
+      "git_blob": "63bbff3203591922a003874598b11e8c934cfb5d",
+      "bytes": 9071,
+      "sha256": "27fe5de28633c9691273549fdb95c5312b426739159b7da1a95ccfedacedb930",
+      "actual_C_read_scope": "Complete governing document read; technical instruction does not confer literary approval."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "docs/editorial/translation-style-guide.md",
+      "git_blob": "1b76a386807b0db2b869efc8ce96a7b80b5cf0c7",
+      "bytes": 11558,
+      "sha256": "4960182605c21aa274a8819762b7212e61f6ec078f8589b9cb50011e6729abfc",
+      "actual_C_read_scope": "Complete governing document read; technical instruction does not confer literary approval."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "docs/workflow/optimized-translation.md",
+      "git_blob": "1f5bd8f8e2818ecf25dab8c97a75857d25d48fbb",
+      "bytes": 12400,
+      "sha256": "b755e0eb41ddcd4757457a89203c9951d0b6c2b18b1ed7f6aca381c50e0e3e5c",
+      "actual_C_read_scope": "Complete governing document read; technical instruction does not confer literary approval."
+    }
+  ],
+  "source_access": {
+    "method": "Snapshot(repo, fixed_commit, external_index, external_index_sha) plus scoped_source.read for only SU-000427 and SU-000428",
+    "external_index": {
+      "location": "checkout-parent/pinned-source-index-v2.json",
+      "bytes": 539241,
+      "sha256": "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca"
+    },
+    "materialized_paragraphs": 115,
+    "selected_read_bytes": 78093,
+    "materialization_is_not_literary_coverage": true,
+    "source_line_is_original_line_not_JSONL_physical_line": true,
+    "whole_source_read": false,
+    "cold_or_build_called": false
+  },
+  "source_inputs": [
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "git_blob": "8cd1269448fddc7eb07cd40cf13cd9e3a488d08c",
+      "bytes": 80836528,
+      "sha256": "bfb1f7bd9b4cc9c5e24f211e1ba83b0241c9d18cf65c034afbb8931b7e1d60ad"
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "git_blob": "7f758782301b3b461025d0588a3020750e0bb96a",
+      "bytes": 1370066,
+      "sha256": "8e0a7047dcb2b6a968360736c9c8f6b8f2ce8a27a87b0ecb0be37d7a449e6141"
+    }
+  ],
+  "source_guards": [
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "仙逆.txt",
+      "git_blob": "128eb21cc9cfd7aa96adfa24d10ca186d237f092"
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/patches.json",
+      "git_blob": "17f019d870cd577768d581daca411ccf934eec46"
+    }
+  ],
+  "source_ranges": [
+    {
+      "kind": "paragraphs",
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "source_unit_id": "SU-000427",
+      "bytes": 38390,
+      "offset": 17582400,
+      "rows": 58,
+      "sha256": "ba8bc081277cf5fd04d014e4bd2597ca0f0de69716a6e2e006dd64c0b243b4b9"
+    },
+    {
+      "kind": "paragraphs",
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "source_unit_id": "SU-000428",
+      "bytes": 38354,
+      "offset": 17620790,
+      "rows": 57,
+      "sha256": "8057f0e309a9116931dc5d6a1f971f7d14c9d39c3f75e0b379ae6b68a2497da3"
+    },
+    {
+      "kind": "units",
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "source_unit_id": "SU-000427",
+      "bytes": 697,
+      "offset": 278815,
+      "rows": 1,
+      "sha256": "927d8fcb9ccbfa6bc18bdfd645db65e86a558af44023598d10747d45b1916ae7"
+    },
+    {
+      "kind": "units",
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "source_unit_id": "SU-000428",
+      "bytes": 652,
+      "offset": 279512,
+      "rows": 1,
+      "sha256": "4a3a37195b1424c8ffd4902923fa22b55f9733a1f665d20ba505fd7759c6703f"
+    }
+  ],
+  "target_bases": [
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "translation/en/units/SU-000427.json",
+      "git_blob": "81ef668a3c25e62e39719fb2e7fedd4ce083b78f",
+      "bytes": 19237,
+      "sha256": "0bdb8b9e6af31e29b1b34ce882540635e7d67a4b507eabec7fc5335a1a551403",
+      "actual_C_read_scope": "Complete declared 15- or 17-paragraph scene read bilingually and in a separate continuous-English pass with the two final P afters; unit title/notes and every selected segment notes state read.",
+      "literary_read_selectors": [
+        "/chapter_title_en",
+        "/notes",
+        "/segments/43",
+        "/segments/44",
+        "/segments/45",
+        "/segments/46",
+        "/segments/47",
+        "/segments/48",
+        "/segments/49",
+        "/segments/50",
+        "/segments/51",
+        "/segments/52",
+        "/segments/53",
+        "/segments/54",
+        "/segments/55",
+        "/segments/56",
+        "/segments/57"
+      ]
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "translation/en/units/SU-000428.json",
+      "git_blob": "cc1aaddd1b0e5c5ca33598143b9305c5a42534f2",
+      "bytes": 19084,
+      "sha256": "73eeddc2f397026b936077a19031107ce9a9bc0c6802e9427117b771c9141662",
+      "actual_C_read_scope": "Complete declared 15- or 17-paragraph scene read bilingually and in a separate continuous-English pass with the two final P afters; unit title/notes and every selected segment notes state read.",
+      "literary_read_selectors": [
+        "/chapter_title_en",
+        "/notes",
+        "/segments/0",
+        "/segments/1",
+        "/segments/2",
+        "/segments/3",
+        "/segments/4",
+        "/segments/5",
+        "/segments/6",
+        "/segments/7",
+        "/segments/8",
+        "/segments/9",
+        "/segments/10",
+        "/segments/11",
+        "/segments/12",
+        "/segments/13",
+        "/segments/14",
+        "/segments/15",
+        "/segments/16"
+      ]
+    }
+  ],
+  "complete_notes": [
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m5/local-20261028/v05-423-430/production-notes.md",
+      "git_blob": "2ed00f5e255c24ae9878879957c5f145c0d9beee",
+      "bytes": 39264,
+      "sha256": "fc67dc7bc3d9b3911d6a19beea26a5ab8d41961a1239d051bc5e1cfc288feff9",
+      "actual_C_read_scope": "Complete 144 lines read. Three mandatory source notes and 428P44 limits preserved; this is not a claim of new source reading or acceptance at off-scope anchors."
+    }
+  ],
+  "effective_PLACES_inputs": [
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022.producer.reading.json",
+      "git_blob": "77b2b2896132c64d66962b0a335d128de61905be",
+      "bytes": 272961,
+      "sha256": "c8f7d232a69bebbaaeeb4fdfc2072e744bab5aba860c585dc509ba3a45a696d4",
+      "actual_C_read_scope": "Original descriptor and selected item14 locator; not used as a substitute for the explicitly pinned full original record.",
+      "literary_read_selectors": [
+        "/original",
+        "/source_git_commit",
+        "/document/item_records/14"
+      ]
+    },
+    {
+      "commit": "340d9c4e502b9ae3a60f0f9593f50b4d82941674",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022.producer.json",
+      "git_blob": "35482e92ab6c59cb0ef4d0f00f0c914acf5a2977",
+      "bytes": 5497456,
+      "sha256": "d0792b0b36d25608c3d5231bcb552126c6b3408459702c967a22ec16ccf32948",
+      "actual_C_read_scope": "Complete item14, including every N2/N3/N4 field, projection, candidates, actual-use fields and inherited responsibility/limits; no all-family or all-appearance coverage.",
+      "literary_read_selectors": [
+        "/item_records/14"
+      ]
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022-counter/counter-review.json",
+      "git_blob": "dc8dc5168689d930ec3ede21d117dd81059c2e7b",
+      "bytes": 123083,
+      "sha256": "6ca67ebc9d670dccdd7cb3a8a11109795530ce91a52836616faeeaa2465bdbf1",
+      "actual_C_read_scope": "Exact current P linkage, real C identity, review-scope/inherited limits and complete item14 disposition.",
+      "literary_read_selectors": [
+        "/task_id",
+        "/exact_confirmed_producer",
+        "/review_scope",
+        "/prior_counter_review",
+        "/prior_adjudication",
+        "/item_reviews/14"
+      ]
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022-adjudication/adjudication.json",
+      "git_blob": "6661d9eaa97f75afb716ee4d47daaa2b7767538d",
+      "bytes": 305580,
+      "sha256": "cb9d7c561c3d25f3550c6206bf458af11dc57616c7cc90f1593b1feb43f58e10",
+      "actual_C_read_scope": "Exact current P/C linkage, real final A identity, current acceptance/inheritance boundaries and complete item14 disposition.",
+      "literary_read_selectors": [
+        "/task_id",
+        "/exact_confirmed_producer",
+        "/exact_counter_review",
+        "/prior_adjudication",
+        "/adjudication_scope",
+        "/item_adjudications/14"
+      ]
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md",
+      "git_blob": "2728972d0def05f7fc23c0cedc6bb07d113adebd",
+      "bytes": 114646,
+      "sha256": "b2512546d88ae5277e11eb1612c416be17f8def43e0b1c15362b9d296455c6ee",
+      "actual_C_read_scope": "Complete named-country construction and adjacent political/location contrasts.",
+      "literary_read_line_ranges": [
+        [
+          1,
+          30
+        ]
+      ]
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/use-review.md",
+      "git_blob": "1c9b8412917897f701adff40c4d8517f8536020b",
+      "bytes": 150236,
+      "sha256": "c4f6afc44a94f82cdcbad9ac9f37de137abec9afe9fc8db787684464444f8a9b",
+      "actual_C_read_scope": "Named-country actual-use limits and the continuous local tomb/country/planet relation; historical use reading is inherited, not newly read Chinese at every historical anchor.",
+      "literary_read_line_ranges": [
+        [
+          20,
+          20
+        ],
+        [
+          73,
+          73
+        ],
+        [
+          94,
+          94
+        ],
+        [
+          176,
+          176
+        ],
+        [
+          244,
+          245
+        ],
+        [
+          294,
+          300
+        ],
+        [
+          332,
+          399
+        ]
+      ]
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a11617-3144-7942-ac64-85f15ffa55a8/review-index.md",
+      "git_blob": "cbbbff57363aba252b1680b5f45b462ff6940a33",
+      "bytes": 91282,
+      "sha256": "ecc68663970c4d1711abe5e28121edbad9bf2edc37539ae5bf5cf67efacc5c74",
+      "actual_C_read_scope": "Original independent C item195 opinion with introduction and exact P locator.",
+      "literary_read_line_ranges": [
+        [
+          1,
+          28
+        ]
+      ]
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a11617-3144-7942-ac64-85f15ffa55a8/counter-review.md",
+      "git_blob": "d94bd7726cf3350700ab9ed67ecfd1cdd1b62a59",
+      "bytes": 20859,
+      "sha256": "90a12672c69c6b625f9d441f603917d10b10b065e1e69a1b2fc70e0a8c2f47c8",
+      "actual_C_read_scope": "Original C identity/version/priority and complete G1–G8 conditions. Other inspected exception sections are background, not reopened.",
+      "literary_read_line_ranges": [
+        [
+          1,
+          21
+        ],
+        [
+          79,
+          101
+        ]
+      ]
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/adjudication.md",
+      "git_blob": "e940c4d6288037a0470d48fed9adcde875d2037b",
+      "bytes": 22621,
+      "sha256": "4fa65140ca996f25b771ba44551c5b224f95d1cce9dd1a10aa73abb421eb9a93",
+      "actual_C_read_scope": "Original final A identity/priority and full applicable A01–A05, A10 and terminal limits; not whole 369-item re-adjudication.",
+      "literary_read_line_ranges": [
+        [
+          1,
+          75
+        ],
+        [
+          127,
+          151
+        ]
+      ]
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/item-form-adjudication.tsv",
+      "git_blob": "146e70627159c7b444209de4a0f4a6f24078fda7",
+      "bytes": 144383,
+      "sha256": "5696b33b6d6b1ee1fbf0b71e209150dde5466ae95efb2bbb6763a388593f466c",
+      "actual_C_read_scope": "Exact NOM-000195 row, header and original A identity; no other rows receive new literary approval.",
+      "literary_read_selectors": [
+        "row[id=NOM-000195]"
+      ]
+    }
+  ],
+  "prior_P_C_boundary_inputs": [
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/read-428-435-20261109/output-locks.json",
+      "git_blob": "bc967c4a6ce35be0455a0c93643bf9c6b2d25a1c",
+      "bytes": 4174,
+      "sha256": "b4609aa28823c7570b03526bd5597180251224f3f6c3a56cada30a2d2736b36f",
+      "actual_C_read_scope": "Complete root read; all its directly bound outputs identity-verified. Historical role/scope boundary only, not fresh review of that whole combination."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/read-428-435-20261109/producer-reading.md",
+      "git_blob": "17df6e81fcde3e22f7323ff60464f0272c88f49a",
+      "bytes": 22874,
+      "sha256": "8515720192bbd19bc8c3459b1e47b3346c5282ffade0b221b6f3d0d8504a2fb3",
+      "actual_C_read_scope": "Selected prior P authority, scope, State and interface passages only; not the full report.",
+      "literary_read_lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        19,
+        20,
+        23,
+        25,
+        29,
+        31,
+        33,
+        83,
+        97,
+        99,
+        103,
+        123
+      ]
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/read-428-435-20261109/changes.json",
+      "git_blob": "aad0455943cef2379e8138b09ae31d6f6df97f2e",
+      "bytes": 13822,
+      "sha256": "3a7afdd0ae85f562d0dbc9be055525c6072663b1c2ae4446b5e880467f1bbf0d",
+      "actual_C_read_scope": "Identity verification against the historical role root only; not newly literary-read or approved."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/read-428-435-20261109/input-locks.json",
+      "git_blob": "1fed5c06241ae922c9b00f34633ba76c1d967f06",
+      "bytes": 41239,
+      "sha256": "6c42396d7c5653c250f9e2e14622095ac13a2f03525bf1542a407b024282e1f8",
+      "actual_C_read_scope": "Identity verification against the historical role root only; not newly literary-read or approved."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/counter-428-435-20261109/output-locks.json",
+      "git_blob": "5ee74244b10e9e68f038e1bf6f0713a5b3eeace3",
+      "bytes": 4330,
+      "sha256": "435e3a7491fdb8a7984eab4f93d31836a248b97a2f312c97e09b3ad0df872b4a",
+      "actual_C_read_scope": "Complete root read; all its directly bound outputs identity-verified. Historical role/scope boundary only, not fresh review of that whole combination."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/counter-428-435-20261109/counter-review.md",
+      "git_blob": "1f867c93fba57f9e88e7b80191072ad050d55e10",
+      "bytes": 13944,
+      "sha256": "115c50b98d3e882c2722005fcb0a836998809a5e51206fef50e8d18d2f8c0473",
+      "actual_C_read_scope": "Complete prior C report read, including two State findings and the exact five-change/474-retention boundary. Its unrelated source judgements are prior reasoning, not my own source reading."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/counter-428-435-20261109/reading-scope.md",
+      "git_blob": "8be9ff17e5959519ac91e089a0f5115ac81a3db4",
+      "bytes": 5964,
+      "sha256": "ce57f2f851e28f712c903036139eb9af45165ec43d97b43033232e29995f4d59",
+      "actual_C_read_scope": "Identity verification against the historical role root only; not newly literary-read or approved."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/counter-428-435-20261109/input-locks.json",
+      "git_blob": "fc788cd9696170dcd063d98babd52c28a242957a",
+      "bytes": 46097,
+      "sha256": "eab422dfa4c6bf576cfe6d02dfa4fa5cd8b6de940333c3bed6074ac4c8b92edd",
+      "actual_C_read_scope": "Identity verification against the historical role root only; not newly literary-read or approved."
+    }
+  ],
+  "installed_prior_scope_boundary": [
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/installation-420-427-20261109.md",
+      "git_blob": "def26fc4efd37b76e3061df5469c58ef5486aa9d",
+      "bytes": 2445,
+      "sha256": "ba1d8e87096bd9fe14df752f21a4792a2c752656637a486eee25cb36ae3c3789",
+      "actual_C_read_scope": "Complete prior installation statement, retained as installed-scope boundary, not new approval."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/adjudication-420-427-20261109/output-locks.json",
+      "git_blob": "0c7f2550f448d0777b9367ebdf099809fcc352cf",
+      "bytes": 5557,
+      "sha256": "f37cc81d179611de49fa120fe866301c0a93ce268392831103c6c09e9b72f050",
+      "actual_C_read_scope": "Original final A identity and direct immutable outputs; not authority over these new after bytes."
+    },
+    {
+      "commit": "1d559a460421635bf8939136952bd6a92555b42b",
+      "path": "data/editorial/m6/v05/adjudication-420-427-20261109/adjudication.md",
+      "git_blob": "5e82f277090e7473dca04a4898f244ebc3e67f17",
+      "bytes": 20718,
+      "sha256": "5fb7f55acd81db204a0c7110752d00b881b76b211e5273cd6e9c9e9889e22774",
+      "actual_C_read_scope": "Initial exact-combination/authority statement and complete SU427 disposition; other prior chapters not newly approved.",
+      "literary_read_line_ranges": [
+        [
+          1,
+          17
+        ],
+        [
+          88,
+          97
+        ]
+      ]
+    }
+  ],
+  "exact_new_after_dispositions": [
+    {
+      "change_pointer": "/changes/0",
+      "target_path": "translation/en/units/SU-000428.json",
+      "target_pointer": "/segments/0/en",
+      "target_segment_id": "SU-000428-T0001",
+      "source_paragraph_id": "SU-000428-P0001",
+      "source_line": 27621,
+      "source_critical_sha256": "F661915B3513798F721F66FDC2AC77C494B5023DF40450C515E0F55993863CF4",
+      "source_unit_critical_sha256": "DF68E56644F81855851ACB178666770383B5A6BED29B3BF57E2F93519C0344B1",
+      "before_utf8_sha256": "ee15c299df521db05a619932af3a48c01019383568c82d8ac56d4f0759cd944f",
+      "after_utf8_sha256": "180b271b6c428a601efd9516508ba3ea289979d0f991c0f0ce9478b9057aaa06",
+      "C_disposition": "support exact P after; independent final A required"
+    },
+    {
+      "change_pointer": "/changes/1",
+      "target_path": "translation/en/units/SU-000427.json",
+      "target_pointer": "/segments/50/en",
+      "target_segment_id": "SU-000427-T0051",
+      "source_paragraph_id": "SU-000427-P0051",
+      "source_line": 27610,
+      "source_critical_sha256": "39F2745681B97FF996EEB4408727A731CACBC80BC2E8A8FEA763A02082965AEC",
+      "source_unit_critical_sha256": "E5D6C55E26584F919D19E99C0E40833B76D5A6D5A6D0FC5D4354B54ED3CE00F6",
+      "before_utf8_sha256": "fad75108220f619685c222eb2bb49a752903d3b0211e83a017e9ea997d183245",
+      "after_utf8_sha256": "c99d7d3a51e064381a89305edd545591033b44d30b0327822d04735f621d8fc0",
+      "C_disposition": "support exact P after; independent final A required"
+    }
+  ],
+  "actual_reading": {
+    "bilingual_scene_ranges": [
+      {
+        "unit": "SU-000427",
+        "range": [
+          44,
+          58
+        ],
+        "paragraph_count": 15
+      },
+      {
+        "unit": "SU-000428",
+        "range": [
+          1,
+          17
+        ],
+        "paragraph_count": 17
+      }
+    ],
+    "distinct_bilingual_paragraphs": 32,
+    "separate_continuous_English_paragraphs": 32,
+    "changed_target_paragraphs": 2,
+    "necessary_context_paragraphs": 30,
+    "title_pairs": 2,
+    "selected_segment_notes_absent": 32,
+    "whole_427_or_428_or_volume_rereading_claimed": false
+  },
+  "verified_limits": {
+    "selected_current_worktree_files_equal_fixed_snapshot": true,
+    "P_source_and_target_bases_match_fixed_snapshot": true,
+    "new_deltas": 2,
+    "each_delta_only_adds_the_space": true,
+    "new_en_deltas_authored_by_C": 0,
+    "notes_or_titles_changed": false,
+    "mandatory_rework": [],
+    "unresolved_local_dependencies": [],
+    "formal_writes": false,
+    "whole_corpus_QA": false,
+    "existing_English_or_platform_catalogue_consulted": false
+  }
+}
