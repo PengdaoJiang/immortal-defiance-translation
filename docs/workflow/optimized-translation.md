@@ -1,0 +1,72 @@
+# 优化接入：领域原件与有界运行时
+
+这是 GitHub 项目内的实现，不以某一种操作系统、某一台电脑或旧实验目录为领域契约。Python、Git 与 SQLite 是显式运行依赖；操作系统机制位于独立平台适配层。内容身份、P/C/A、源绑定、note presence、当前版本与恢复语义不随适配器改变。能力探测判断具体文件系统/进程能力；不能满足某项写入保证时，应在写入前明确拒绝，不冒成功，也不暗中退回日常全书重校验。
+
+## 硬边界
+
+- 日常读取/修订/重启不重新扫描全书、回放全部历史或重走旧文学责任链。新实例首次全书导入是独立的、显式的一次性动作，不是普通命令的失败兜底。
+- 一次小修订只增加局部内容页、树路径和必要技术事件，不复制全书原文或重新导出 full pack。普通查询默认不向 SQLite 累存每个 root 的完整结果；该无用副本也不成为隐藏的日常增长来源。全书导入输入和完整 pack 是可重建本机工作数据，不提交 GitHub。
+- Git 领域原件是唯一文学事实权威。native 的 UNKNOWN/pending 不能授予或取消责任、批准、实际采用或 hold。M5 冻结证据、当前 M6、已冻未安装稿和源疑保留原状。
+- 接入工具不产生新文学判断、不授权安装、不任命新作者。正式文学写入仍由当前工作流指定的唯一出口完成。
+- Git 文学提交与 native 投影不是一个跨库原子事务。Git 先决定当前事实；投影不匹配当前版本时不可作为当前正文读取。明确报不可用或读当前 Git 原件，绝不返回旧 native 内容冒充当前。
+
+## 文件分层
+
+- `scripts/optimized_translation/mainline_bridge.py`：精确 Git 快照、真实 P/C/A 直接证据、内容变更语义、外部 plan 身份。
+- `scoped_source.py`：已准入源版本的按 ID 范围索引。源/patches 改变时拒绝沿用旧源历史；不把重新索引旧 JSONL 当成新源准入。
+- `entry.py`：读领域事实、首次源索引、准备正式候选；调用现有 pipeline 的 scoped validator，不另立文学判断工具。
+- `git_install.py`：准备 tree 与精确 commit/ref 绑定、备份和 CAS；拒绝推进已被工作树检出的分支。
+- `runtime/`：内容寻址的局部图、不可变版本、局部依赖传播和小型 checkpoint；平台机制另层提供。
+- `provision/`：从已 pin 的 Git 对象重建全书导入原件、一次新实例构建、热使用与持久操作恢复。没有旧绝对目录依赖。
+
+## 普通文学操作
+
+从仓库根运行，所有 HEAD/hash 都从这次实际读取结果中保留，不手填猜测值：
+
+```text
+python -B scripts/optimized_translation/entry.py --repository . --expected-head EXACT_HEAD read --unit SU-000885
+python -B scripts/optimized_translation/entry.py --repository . --expected-head EXACT_HEAD admit-source --output NEW_SOURCE_INDEX.json
+python -B scripts/optimized_translation/entry.py --repository . --expected-head EXACT_HEAD prepare --source-index NEW_SOURCE_INDEX.json --source-index-sha256 RETURNED_SHA --final-a-lock data/editorial/m6/v08/adjudication-883-890-20261106/job-01/output-locks.json --final-a-lock data/editorial/m6/v12/adjudication-1789-1792-20261106/output-locks.json --output NEW_PREPARATION_DIRECTORY
+```
+
+源索引首次读取约 82 MB，之后入口只读取选定源范围与有界直接输入。index 的外部 SHA 与源 basis Git blob 都必须匹配。`prepare` 仅生成准确 payload、plan、QA 与未发布 Git tree；不修改正式 worktree/index/ref。实际使用的 pipeline Python 原件也与该 Git 快照核对，不能让脏工作树代码改变 QA 含义。
+
+当前实证 A adapter 覆盖两份 V08/V12 已冻协议，另有同一直接协议下新增、替换、删除 segment notes 的合成完整 P/C/A 试验。未知格式停止，不能猜测接受。missing、null、空串是三个不同原值状态；当前新 notes 按现有 schema 要求为字符串。native 暂不支持 note 新增/删除/改绑定；发生这些合法领域动作时，保留准确 Git 事实并失效相关投影，不静默丢弃。不得把这个窄接入宣称任意未来 A/source/schema 都已支持。
+
+## 新机器的一次性配置
+
+1. 正常 clone/fetch 项目，保留指定基底 commit `9f9d13d94eac30731142fdc1577bb298eb5ff2b9` 的 Git 对象。运行能力检查与小型合成流程。平台名称不是通过条件，报告只证明本次实际能力和已运行测试。
+2. 用 `provision/rebuild_capture.py` 从上述精确 Git 对象重建 2079 owners 的原始导入输入。源、当前 target 和 M5 archive 的所有字节/hash 都核对；不从历史工作目录复制缓存。
+3. 用 `provision/build_runtime.py build` 在新目录执行一次完整 native 构建。supervisor 必须观察 worker 正常退出，核对 source inventory、对象计数、独立 expected roots、checkpoint、grant、完整 pack 的实际 hash，再签发本实例 BUILD_HOST。失败不签发，保留日志，不自动循环重试。
+4. 普通使用走 `native_use.py query/prepare/apply/recover`，保留外部 host/operation SHA 与 expected latest。不要把旧实例 checkpoint 复制到新实例上使用，不重签旧证据。
+5. 若指定唯一出口随后安装了这两份确切 A，`sync_installed_targets.py` 仅在当前 Git units tree、最终 A/源/接口 identities 都匹配时，按明确四步 manifest 热同步。零变更分支也认证实际 native ref/host/checkpoint。主线有其它新内容时明确拒绝，交给实际当前范围对齐；不会悄悄回退到旧稿。
+
+## 两阶段本机恢复
+
+`prepare` 在 CAS 前持久写入 parent checkpoint、journal 和 operation envelope，返回独立 SHA。调用方先保留这个 SHA，再允许 `apply`。输出目录必须事先可新建；普通参数错误不能先推进真实 ref 才报错。
+
+中断后读取实际 ref，用原 operation SHA 调用 `recover`。它只接受准确 parent 或准确 candidate：parent 时完成一次 CAS，candidate 时验证已完成并重新导出本实例 checkpoint。第三种状态停止，不强推，不猜测成功。重复恢复必须保持相同 root/state。备份与失败证据保留；正式 Git 回滚用新 revert commit，不强制倒退共享 main。
+
+## 验证边界
+
+完整全书构建、真实四个已裁 target 修订与 before/after-CAS 恢复已有实测，具体代码身份/数据身份/大小结果见本入口相邻的技术验收报告。平台重构前的证据保留为历史结果，不伪称新版代码已跑。只把最终新版实际完成的测试写入发布报告。性能数字用于描述已测场景，不能代替“不日常全量重验、不小改全量膨胀”的行为测试。
+
+技术合并基底为 `436828e73b44c0422f3e06e8b29bd6a4a0c68503`。它相较捕获基底 `9f9d13d94eac30731142fdc1577bb298eb5ff2b9` 仅变更 AGENTS、README 与续作入口，源/正文/领域数据对象均相同，因此不重复复制或重新准入同字节文学资产。正式文学主任务可按现行交接规则跨端承接，不永久绑定旧桌面任务；技术合并本身不替代接管记录。
+
+当前全书三处源疑、M5 接受、M6 整体未接受、十三卷正文包与 TR-META 状态继续以原领域原件为准。新安装与新批准必须分别有真实事实，不能由技术报告推导。
+
+## 可重复的新实例命令
+
+这些命令供获授权的项目执行任务使用；不是要求用户承担编辑或签核工作。以下 `build/optimized` 是可重建工作目录，已被项目忽略；若既有目录存在，先查清其结果，不覆盖或自动重试。
+
+```text
+python -c "from pathlib import Path; Path('build/optimized').mkdir(parents=True, exist_ok=True)"
+python -B scripts/optimized_translation/provision/check_capabilities.py --runtime scripts/optimized_translation/runtime --runtime-sha256 616c7d97ef4313e207f8a86fa19772de3f4e8b32965cf0a531d8fe128fdd8c75 --scratch-root build/optimized
+python -B scripts/optimized_translation/provision/rebuild_capture.py --repository . --expected-base 9f9d13d94eac30731142fdc1577bb298eb5ff2b9 --runtime scripts/optimized_translation/runtime --runtime-sha256 616c7d97ef4313e207f8a86fa19772de3f4e8b32965cf0a531d8fe128fdd8c75 --output build/optimized/capture
+python -B scripts/optimized_translation/provision/build_runtime.py build --runtime scripts/optimized_translation/runtime --runtime-sha256 616c7d97ef4313e207f8a86fa19772de3f4e8b32965cf0a531d8fe128fdd8c75 --capture build/optimized/capture --output build/optimized/native
+python -B scripts/optimized_translation/provision/native_use.py query --runtime scripts/optimized_translation/runtime --runtime-sha256 616c7d97ef4313e207f8a86fa19772de3f4e8b32965cf0a531d8fe128fdd8c75 --repository build/optimized/native/native.git --expected-latest 1296168aa686fe1a65fd09019e5cb0274aaf7db9 --host build/optimized/native/BUILD_HOST.json --host-sha256 BUILD_RETURNED_HOST_SHA --checkpoint build/optimized/native/checkpoint.json --target SU-000885-T0018
+```
+
+`BUILD_RETURNED_HOST_SHA` 必须使用本次独立 build 返回并保留的 SHA，不能照抄另一台机器的值或临时重算一个未知 HOST 来冒认证。N0 为 `ec54f7cf495154a5232b75f70d33959ac1b07b3a`，M 为 `1296168aa686fe1a65fd09019e5cb0274aaf7db9`，两者均须匹配独立预期；实例身份与 checkpoint SHA 则按本次实际产生。普通命令不调用构建命令、不重读全书、不作全量 replay。
+
+若正式主线仍是同一未安装数据，M 即其完整正文投影。若已有正式新修订，必须依据当前 Git 对象对齐；不能把 M 当作任意未来 main 的当前版本。当前 `INSTALLED_TARGET_REPLAY.json` 只描述两份既有 A 的准确四处修订，必须先满足其正式已安装 units tree/证据条件，再调用同步。未知更新明确停止，不能静默套用旧 manifest。

@@ -1,0 +1,11 @@
+--- frozen-platform/core/native/kernel_base.py
++++ nocache-platform/core/native/kernel_base.py
+@@ -1506,7 +1506,7 @@
+         out=_publish(r,plan,session=session);session_advance(session,plan);return out
+ 
+ 
+-def query(r,request,trusted_commit,code,schema,cache=True,session=None):
++def query(r,request,trusted_commit,code,schema,cache=False,session=None):
+     """Caller supplies an externally trusted root separately from the request selector.
+ 
+     This API cannot create authorization: the trusted host must obtain trusted_commit
