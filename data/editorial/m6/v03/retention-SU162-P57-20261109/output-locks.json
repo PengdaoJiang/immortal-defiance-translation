@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "role": "actual English producer",
+  "task_id": "/root/integrate_optimized_mainline/assess_v03_p57_english",
+  "producer_task_id": "/root/integrate_optimized_mainline/assess_v03_p57_english",
+  "context_policy": "isolated-context",
+  "base_git_revision": "0b7456ed58eb9ef3783755c3470406f0109b70ea",
+  "pinned_commit": "0b7456ed58eb9ef3783755c3470406f0109b70ea",
+  "status": "completed actual English P; exact current paragraph recommended for retention; independent English C and full-slice A required; not installed",
+  "frozen": true,
+  "first_freeze": true,
+  "frozen_at_utc": "2026-11-09T11:30:54.149949+00:00",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v03/retention-SU162-P57-20261109/producer-assessment.md",
+      "bytes": 10358,
+      "sha256": "8E4DE5AAEDAE0E90FBF94960DADCA471BE0611C9F6688CF139C189D5C86E7589"
+    },
+    {
+      "path": "data/editorial/m6/v03/retention-SU162-P57-20261109/changes.json",
+      "bytes": 2095,
+      "sha256": "272BB78704EA548879B4254360BCC9C4EBBEABD231CF51071883F7895324C7C4"
+    },
+    {
+      "path": "data/editorial/m6/v03/retention-SU162-P57-20261109/input-locks.json",
+      "bytes": 18991,
+      "sha256": "1855A74B091EE8E59BDE942CA61F9FF3D6E53668143A0A0D837C38B096B83C6D"
+    }
+  ],
+  "retention_proposal": {
+    "path": "translation/en/units/SU-000162.json",
+    "pointer": "/segments/56/en",
+    "target_segment_id": "SU-000162-T0057",
+    "source_paragraph_ids": [
+      "SU-000162-P0057"
+    ],
+    "source_anchors": [
+      {
+        "source_paragraph_id": "SU-000162-P0057",
+        "source_line": 8222,
+        "critical_sha256": "071415AE049553854BFFC67FEAB0284F2D86700D4F0D52491BE2C3B69DA7AFD0",
+        "patch_ids": []
+      }
+    ],
+    "en_utf8_bytes": 135,
+    "en_utf8_sha256": "CB38C4840E4B85D1BD372C77391867ABA3FE563CD9E663C9FCDEC139CB4C0D77",
+    "assessment_path": "data/editorial/m6/v03/retention-SU162-P57-20261109/producer-assessment.md",
+    "assessment_sha256": "8E4DE5AAEDAE0E90FBF94960DADCA471BE0611C9F6688CF139C189D5C86E7589",
+    "changed_en_count": 0,
+    "changed_notes_count": 0,
+    "synthetic_before_after_change": false,
+    "existing_English_C_approval": false,
+    "full_slice_A_approval": false,
+    "installed": false
+  },
+  "author_confirmation": {
+    "confirmed_by": "/root/integrate_optimized_mainline/assess_v03_p57_english",
+    "identity_source": "Actual canonical task identity supplied in this task runtime, not a former P/C/A identity.",
+    "statement": "I read and compared the actual complete English carrier against the scoped critical source and bounded accepted Chinese A. I recommend retention for the literary reasons in producer-assessment.md. I reread the complete final report, changes.json and input-locks.json before creating this first output lock.",
+    "actual_reading": "Heading and P28–60 bilingual; four full paragraph formulations in P55–58 continuous English; selected unchanged P28–60 continuous English reread; complete Chinese A four artifacts; only specified full-slice P/C interfaces, current notes and style inputs.",
+    "limits": "I am not Chinese P/C/A, full-slice P/C or English C/A. No old hold, other 623 paragraphs or seven earlier changes re-signed. Formal reception remains solely with /root/integrate_optimized_mainline, stop at M6."
+  },
+  "mechanical_checks": {
+    "all_selected_direct_file_inputs_match_fixed_snapshot_and_local_bytes": true,
+    "exact_retained_target_TID_sourceIDs_pointer_and_UTF8_identity_match": true,
+    "source_anchor_and_zh_critical_hash_match": true,
+    "source_selected_ranges_reverified_before_freeze": true,
+    "full_current_target_base_bound": true,
+    "segment_notes_missing_and_complete_unit_notes_preserved": true,
+    "report_changes_and_inputs_consistent": true,
+    "technical_checks_confer_literary_acceptance": false
+  },
+  "handoff": "Counter-review must read and lock the report retaining this exact complete English, not infer acceptance from the empty delta. Independent English C and full-slice A, then formal reception, remain outstanding."
+}

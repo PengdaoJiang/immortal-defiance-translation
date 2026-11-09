@@ -71,6 +71,27 @@ def _selected_edges(snapshot, selected, input_manifest):
     return _rows(snapshot, selected, 'selected role direct input')
 
 
+def _retained_scope(snapshot, declaration, bases, poutputs, pedges, cedges, delta_path):
+    """Bind A's zero-delta selection to current P inputs and one locked judgment.
+
+    The actual P/C/A read and dispose of the readable domain original. This
+    verifies its direct ownership/selection only, never its literary meaning.
+    """
+    b.need(type(declaration) is dict and set(declaration) == {'target_bases', 'producer_retention_output'}, 'explicit retained scope and P judgment required')
+    rows = declaration['target_bases']
+    b.need(type(rows) is list and rows and all(type(row) is dict and type(row.get('path')) is str and row['path'] in bases for row in rows), 'nonempty retained current target scope')
+    retained = _rows(snapshot, rows, 'retained target base')
+    for path, row in retained.items():
+        b.need(path in bases and _same(row, bases[path]) and path in pedges and _same(row, pedges[path]), 'retained scope must match A and selected P current target bases')
+    carrier = declaration['producer_retention_output']
+    b.need(type(carrier) is dict and type(carrier.get('path')) is str and carrier['path'] in poutputs and carrier['path'] != delta_path and not carrier['path'].endswith('/input-locks.json'), 'retention judgment must be a nonempty own locked P output')
+    selected = _rows(snapshot, [carrier], 'P retention judgment')
+    carrier_path = next(iter(selected))
+    b.need(carrier['bytes'] > 0 and _same(carrier, poutputs[carrier_path]), 'retention judgment must be a nonempty own locked P output')
+    b.need(carrier_path in cedges and _same(carrier, cedges[carrier_path]), 'C must select exact locked P retention judgment')
+    return {'target_bases': [snapshot.evidence(path) for path in retained], 'producer_retention_output': snapshot.evidence(carrier_path)}
+
+
 
 def _git_show_target(snapshot, descriptor, current_base, selected):
     """Observed V03 historical reader is provenance, not an old-object dependency.
@@ -146,6 +167,7 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     provenance = []
     pending_changes = []
     occupied = set()
+    retained_paths = set()
     for component in components:
         b.need(type(component) is dict, 'explicit component')
         component_id = component.get('component_id')
@@ -174,7 +196,7 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         delta = snapshot.doc(delta_path)
         _id(delta, 'producer_task_id', producer)
         changes = delta.get('changes')
-        b.need(type(changes) is list and changes, 'nonempty component changes')
+        b.need(type(changes) is list, 'explicit component changes')
         if 'base_git_revision' in delta:
             b.need(type(delta['base_git_revision']) is str and b.OID.fullmatch(delta['base_git_revision']), 'explicit delta base revision provenance')
         if 'change_count' in delta:
@@ -182,6 +204,12 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         accepted = component.get('accepted_change_pointers')
         b.need(type(accepted) is list and all(type(pointer) is str and CHANGE.fullmatch(pointer) for pointer in accepted), 'explicit accepted change pointers')
         b.need(len(accepted) == len(changes) and {int(CHANGE.fullmatch(pointer)[1]) for pointer in accepted} == set(range(len(changes))), 'all exact component changes accepted once; no unstated or duplicate changes')
+        retained = None
+        if not changes:
+            retained = _retained_scope(snapshot, component.get('retained_scope'), bases, poutputs, pedges, cedges, delta_path)
+            retained_paths.update(row['path'] for row in retained['target_bases'])
+        else:
+            b.need('retained_scope' not in component, 'retained scope is only for an exact zero-change component')
         for pointer in accepted:
             change = changes[int(CHANGE.fullmatch(pointer)[1])]
             b.need(type(change) is dict, 'change record')
@@ -200,7 +228,10 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
             pending_changes.append((component_id, producer, counter, delta_path, pointer, change))
         evidence_paths.update([component['producer_output_lock']['path'], component['counter_output_lock']['path'], delta_path, *poutputs, *coutputs, *pedges, *cedges])
         provenance.append({'component_id': component_id, 'producer_task_id': producer, 'counter_reviewer_task_id': counter, 'producer_output_lock': snapshot.evidence(component['producer_output_lock']['path']), 'counter_output_lock': snapshot.evidence(component['counter_output_lock']['path']), 'change_file': snapshot.evidence(delta_path), 'accepted_change_pointers': accepted})
+        if retained is not None:
+            provenance[-1]['retained_scope'] = retained
     b.need(set(edge_components) == component_ids, 'exact participating component correspondence')
+    b.need(pending_changes or retained_paths == set(bases), 'zero-change candidate must explicitly retain every A target base')
     role_ids = list(dict.fromkeys(role_ids))
     base_docs = {path: snapshot.doc(path) for path in bases}
     unit_ids = [TARGET.fullmatch(path)[1] for path in bases]

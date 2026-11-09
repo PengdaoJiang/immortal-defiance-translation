@@ -1,0 +1,85 @@
+{
+  "format": "retained-candidate-reader-technical-candidate/v1",
+  "status": "frozen-for-independent-read-only-review-not-integrated",
+  "proposed_production_code_changes": [
+    "scripts/optimized_translation/combined_adjudication.py"
+  ],
+  "original_helper_sha256": "669a36b4463c87d266cf8d9ba699a216c5075f90a88b36f735d084b2debcaa13",
+  "candidate_helper_sha256": "78a1bdf6ce009e65a046fa9d839a1c890b21a9f2836030d87a139262754ea4b3",
+  "original_helper_bytes": 23801,
+  "candidate_helper_bytes": 26225,
+  "helper_added_bytes": 2424,
+  "tests": {
+    "command": "TMPDIR=\"$PWD/.tmp\" PYTHONDONTWRITEBYTECODE=1 python -m unittest test_combined_adjudication test_content_changes test_existing_single_protocols test_notes_adjudication test_retained_candidates -v",
+    "total": 106,
+    "unchanged_existing": 84,
+    "new": 22,
+    "passed": 106,
+    "failed": 0,
+    "test_output_sha256": "a64b16d591a85b227ff765c6c6b69d5de0604df0cf487e0e68697f12ba8aff73"
+  },
+  "synthetic_real_route": {
+    "snapshot": "actual unchanged Snapshot",
+    "candidate_tree": "actual unchanged candidate_tree",
+    "prepare_tree": "actual unchanged prepare_tree",
+    "qa": "actual unchanged scoped_source.qa",
+    "validator": "actual unchanged scripts.novel_pipeline.validate_translation_units",
+    "validator_calls": 1,
+    "selected_target_files": 2,
+    "unselected_target_files": 1,
+    "patch_count": 0,
+    "tree_equals_base": true,
+    "head_index_worktree_unchanged": true,
+    "full_source_git_blob_read": false,
+    "recursive_history_read": false,
+    "real_literary_prepare_or_QA": false,
+    "native_or_cold_or_fullbook": false
+  },
+  "unchanged_test_dependencies": [
+    {
+      "path": "mainline_bridge.py",
+      "sha256": "ab6eb5771a25af5747adecc641d93a8d71448c28bcb969a0a2504a874beb7e67",
+      "unchanged_copy": true
+    },
+    {
+      "path": "scoped_source.py",
+      "sha256": "acae28342e59e9cd7ca8ad1538d11709d9326bbc56cbd9300c00a57fbcc600d8",
+      "unchanged_copy": true
+    },
+    {
+      "path": "git_install.py",
+      "sha256": "bfa1edf446f471913531ce7bb2f912159622503142bf4bef2c979daa9ebe6064",
+      "unchanged_copy": true
+    },
+    {
+      "path": "entry.py",
+      "sha256": "875bb0f9191d60a775432ce60162511dc00396fc4ec54297c7c1dbd7347099ac",
+      "unchanged_copy": true
+    },
+    {
+      "path": "test_combined_adjudication.py",
+      "sha256": "36e179688c6d6d6b27cd9d36ca6763bf722ee8af770c71d08b0b651e69e14449",
+      "unchanged_copy": true
+    },
+    {
+      "path": "test_content_changes.py",
+      "sha256": "e1a9edc5875ecdda99eaeed2ad8650faa4b77a49516c6ad1a26d91a784e8ec38",
+      "unchanged_copy": true
+    },
+    {
+      "path": "test_existing_single_protocols.py",
+      "sha256": "2f38c837b847536a38b8c277262b717428b54ce6b756b863ee4baf6491b748d3",
+      "unchanged_copy": true
+    },
+    {
+      "path": "test_notes_adjudication.py",
+      "sha256": "ab1bec19c83b13b8f03c3147f837a128037ac45f79e24bdbd655ae520397e3ab",
+      "unchanged_copy": true
+    }
+  ],
+  "limits": [
+    "Synthetic fixtures only; no real literary approval or source admission conferred.",
+    "Retained target file identities do not establish whole-chapter or per-paragraph literary approval.",
+    "No repository integration, Git update, Drive action, native instance action or real corpus prepare/QA was performed."
+  ]
+}
