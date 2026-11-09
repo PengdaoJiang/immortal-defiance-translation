@@ -66,7 +66,7 @@ V02 SU85—92／417段、V03 SU149—156／537段、V05 SU412—419／520段已�
 | TR-V12 | 首片SU1785—1788／217段已裁并安装四改，见 `v12/installation-1785-1788-20261106.md` | SU1789—1792／214段既有最终A `/root/m6_v01_counter_astra`的准确三改及211保留已安装当前draft，见 `v12/installation-1789-1792-20261109.md`；0新必修/hold。本卷累计8单元431段、7处en改动；下一片1793起未派发。有效标题/境名/P50及九宗后继和十四整注继承，1788接当前稿 |
 | TR-V13 | 首片SU1992—1995／221段已裁并安装八改，见 `v13/installation-1992-1995-20261106.md`；五度量必修关闭 | 27旧有效联合、1992P24/1994P61准确后继和十一整注/原缺注态保留；末卷三源疑未关闭，下一片1996起未派发 |
 
-本轮本地累计323单元、18660源段已完成独立终裁并写入当前稿（TR-V01为approved，其余已装片为draft），按全书120697源段计落稿覆盖15.46%；实际421处en改动、1处完整notes新增。不等于全卷或M6正式接受。SU17P2、128P35、139P33、146P51、195P33、200P101、403P72、408P54、459P27、879P35、V10三锚及V13五度量锚已终裁并安装关闭。旧说明误记按各C/A明确限用，旧原件不改，未重开整命名/源阶段。
+本轮本地累计331单元、19118源段已完成独立终裁并写入当前稿（TR-V01为approved，其余已装片为draft），按全书120697源段计落稿覆盖15.84%；实际442处en改动、1处完整notes新增。不等于全卷或M6正式接受。SU17P2、128P35、139P33、146P51、195P33、200P101、403P72、408P54、459P27、879P35、V10三锚及V13五度量锚已终裁并安装关闭。旧说明误记按各C/A明确限用，旧原件不改，未重开整命名/源阶段。
 
 本轮本地已安装片段均保留准确最终after，各自有效scoped QA直接复用，保护源/M5/台账/完整注。V08/V12共626段已在2dc远端；新V02/V03/V05共1474段与V04共524段已本地准确安装，不再列作待裁。87P27、414P31、202P11均由真实新局部P/C及各整片A闭合，旧锁不改。下表保留11月6日停工来源，当前以本日安装记录为准。旧辅助继续停止，仅当前新出口及所派真实新角色施工。
 
@@ -104,7 +104,7 @@ V02 SU85—92／417段、V03 SU149—156／537段、V05 SU412—419／520段已�
 
 2026-11-09当前汇总候选截止本地 `56f3c0484ff73e37a6f7269b39e94695b47ac8f2`：283单元/15682段（12.99%）已逐片独立终裁安装，345处en改动、1处完整notes新增、153个unit文件、39片。V01全56单元/1951段逐片覆盖已齐；真实整卷综合P `/root/integrate_optimized_mainline/produce_v01_volume_synthesis` 正在处理完整组合及跨片连续性，之后仍需真实独立C/A和正式卷收据，十三卷状态没有提前批准。
 
-当前滚动工作：V02已装至108，109—116真实P/C/A已冻结，21改待准确接收，A另存source_line技术描述更正而不改冻结原件；V03已装至180，本片真实最终A已按准确候选接收，完整限制继承，片段仍draft。V04已装至216：原13改/690留与四次U088书题斜体经新呈现P/C/A于eae148771准确安装，C-P1仅在精确载体和已观察离线呈现范围闭合；纯文投影或不支持该载体的native不冒呈现已认证。V04下一片217—224真实P已冻结11改/758留，待独立C/A，未安装。V05已装至435。旧任务继续停，未通过整卷的片段仍draft。
+当前滚动工作：V02已装至116，本片真实最终A已按准确候选接收，完整限制继承，片段仍draft；V03已装至180，本片真实最终A已按准确候选接收，完整限制继承，片段仍draft。V04已装至216：原13改/690留与四次U088书题斜体经新呈现P/C/A于eae148771准确安装，C-P1仅在精确载体和已观察离线呈现范围闭合；纯文投影或不支持该载体的native不冒呈现已认证。V04下一片217—224真实P已冻结11改/758留，待独立C/A，未安装。V05已装至435。旧任务继续停，未通过整卷的片段仍draft。
 
 native已热对齐当前134个不同target至c660d7b9e4addc256e0f5b8256ca8d71746a53ad；本日新增130处共135.771秒，八份增量pack总1650235B，必要host/checkpoint/journal895979B。日常0cold、0全源重建、0全库QA、0query-cache增长；新实例一次完整准入不因此省略，未知未来操作不能冒已支持。P57真实零改由领域判断保留，不制造native写入。
 
@@ -129,3 +129,5 @@ Drive最近已下载核SHA的231916B增量至440e197，覆盖253单元，依赖0
 2026-11-10 最新315单元/18101段稳定检查点e07ea887已沿既有频率上传Drive并下载逐项校验：fileIDprivate-drive-ff5d9606071d84206a，451919B，SHA256 85d0d339675d7209925e800d58e2033181b3dddc403f388798afffda89110983，依赖d4663da／fileIDprivate-drive-ec5ba7f529f3400e80。包含V04精确安装及呈现P/C/A、未安装V02/V03新片A和V04下一片P；正文整卷仍1/13，M6未完成。目录和文件均当前账户仅owner未共享。用户已要求停止主动GitHub上传，等待再次明确要求。
 
 2026-11-09T23:11:02+00:00 v03-173-180 exact reception: sole outlet `/root/continue_m6_translation` received actual A `data/editorial/m6/v03/adjudication-173-180-continuation-20261110/output-locks.json`; 8 new units/559 paragraphs, 17 exact en changes/542 retained, full titles/notes/source/TIDs/presentation/draft states preserved. Current cumulative 323 units/18660 source paragraphs/421 en changes/1 complete-note additions. No whole-volume/M6 approval or M7. Prior native projection is not current; V04 presentation unsupported. Installation evidence `data/editorial/m6/v03/installation-173-180-continuation-20261110.md`. No helper commit, GitHub/Drive or native write.
+
+2026-11-09T23:12:29+00:00 v02-109-116 exact reception: sole outlet `/root/continue_m6_translation` received actual A `data/editorial/m6/v02/adjudication-109-116-continuation-20261110/output-locks.json`; 8 new units/458 paragraphs, 21 exact en changes/437 retained, full titles/notes/source/TIDs/presentation/draft states preserved. Current cumulative 331 units/19118 source paragraphs/442 en changes/1 complete-note additions. No whole-volume/M6 approval or M7. Prior native projection is not current; V04 presentation unsupported. Installation evidence `data/editorial/m6/v02/installation-109-116-continuation-20261110.md`. No helper commit, GitHub/Drive or native write.
