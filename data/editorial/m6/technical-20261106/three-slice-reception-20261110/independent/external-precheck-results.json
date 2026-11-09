@@ -1,0 +1,42 @@
+{
+  "status": "PASS_EXTERNAL_PRECHECK_5_SYNTHETIC_CASES_AND_ACTUAL_READ_ONLY_ABSENCE",
+  "no_real_helper_check_or_install": true,
+  "cases": [
+    {
+      "case": "empty scripts allowed",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stderr": ""
+    },
+    {
+      "case": "existing __pycache__ retained and allowed",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stderr": ""
+    },
+    {
+      "case": "legacy package cache blocks",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "stderr": "Legacy project bytecode must be inspected before launch: [historical staging path omitted]"
+    },
+    {
+      "case": "dangling legacy module symlink blocks",
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "stderr": "Legacy project bytecode must be inspected before launch: [historical staging path omitted]"
+    },
+    {
+      "case": "failed scan blocks",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "stderr": "find: \u2018[historical source locator omitted]\u2019: No such file or directory\nCannot establish absence of project legacy bytecode; do not launch."
+    },
+    {
+      "case": "actual scripts read-only observation",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "legacy_pyc_found": false
+    }
+  ]
+}

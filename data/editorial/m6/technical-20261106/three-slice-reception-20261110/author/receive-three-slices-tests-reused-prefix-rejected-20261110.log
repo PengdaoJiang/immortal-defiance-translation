@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 12, in <module>
+    h = importlib.util.module_from_spec(spec); spec.loader.exec_module(h)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "[historical staging path omitted]", line 43, in <module>
+    LAUNCH_PYCACHE_PREFIX = require_fresh_external_pycache()
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 39, in require_fresh_external_pycache
+    raise RuntimeError('pycache_prefix must be an absolute normalized never-existing external path without symlink ancestors')
+RuntimeError: pycache_prefix must be an absolute normalized never-existing external path without symlink ancestors
