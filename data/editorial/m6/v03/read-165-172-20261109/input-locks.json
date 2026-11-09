@@ -1,0 +1,739 @@
+{
+  "schema_version": 1,
+  "role": "producer",
+  "task_id": "/root/integrate_optimized_mainline/produce_v03_165_172",
+  "input_commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+  "status": "exact current P inputs; no M6 acceptance",
+  "source_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+  "scoped_reader": {
+    "api": "Snapshot + scoped_source.read",
+    "files": [
+      {
+        "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+        "path": "scripts/optimized_translation/mainline_bridge.py",
+        "git_blob": "8adee004249ad2cdfff7f35cab203ed1118f6a66",
+        "bytes": 17934,
+        "sha256": "ab6eb5771a25af5747adecc641d93a8d71448c28bcb969a0a2504a874beb7e67"
+      },
+      {
+        "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+        "path": "scripts/optimized_translation/scoped_source.py",
+        "git_blob": "6f6304e1a7e96ce2e7cc4d51b3f86e12d8f34746",
+        "bytes": 6048,
+        "sha256": "acae28342e59e9cd7ca8ad1538d11709d9326bbc56cbd9300c00a57fbcc600d8"
+      }
+    ],
+    "script_read_scope": "scoped_source.py complete; mainline_bridge.py Snapshot and relevant read/prepare interface, not every installer function",
+    "source_line_semantics": "original baseline source line, not JSONL line number",
+    "no_full_source_scan_or_rebuild": true
+  },
+  "external_source_index": {
+    "path": "../pinned-source-index-v2.json",
+    "external_to_repo": true,
+    "bytes": 539241,
+    "sha256": "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca",
+    "signature_checked_before_source_read": true
+  },
+  "source_basis_guards": {
+    "data/editorial/patches.json": "17f019d870cd577768d581daca411ccf934eec46",
+    "仙逆.txt": "128eb21cc9cfd7aa96adfa24d10ca186d237f092"
+  },
+  "source_inputs": [
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "git_blob": "8cd1269448fddc7eb07cd40cf13cd9e3a488d08c",
+      "bytes": 80836528,
+      "sha256": "bfb1f7bd9b4cc9c5e24f211e1ba83b0241c9d18cf65c034afbb8931b7e1d60ad"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "git_blob": "7f758782301b3b461025d0588a3020750e0bb96a",
+      "bytes": 1370066,
+      "sha256": "8e0a7047dcb2b6a968360736c9c8f6b8f2ce8a27a87b0ecb0be37d7a449e6141"
+    }
+  ],
+  "target_bases": [
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "translation/en/units/SU-000165.json",
+      "git_blob": "e0e2d15dcd7acd88eebaba290cc889c8eba20653",
+      "bytes": 50067,
+      "sha256": "65fad4f805c1e7e5cfb019db13fd16f1d3b691acefd8296fa89d1e848b3725b7",
+      "read_scope": "complete current JSON: all segment fields, title, complete unit notes value, every segment notes state",
+      "paragraph_count": 142,
+      "chapter_title_en": "The Ancient Emperor's Misfortune",
+      "source_unit_critical_sha256": "A4E0F056D0DC45640941092ED31DB192852E33E7E92734218318B65414D23904",
+      "notes_state": {
+        "unit_notes_present": true,
+        "unit_notes": "data/editorial/m5/local-20261028/v03-164-171/production-notes.md",
+        "segment_notes_missing": 142,
+        "segment_notes_null": 0,
+        "segment_notes_empty": 0,
+        "segment_notes_nonempty": 0
+      }
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "translation/en/units/SU-000166.json",
+      "git_blob": "60e3439b479334bbd2622dc34cc7070c6ab67be4",
+      "bytes": 50716,
+      "sha256": "81e8947496cd98109d3532a1af6974d2a0ca885f47239db7ecfda5d78392e1d7",
+      "read_scope": "complete current JSON: all segment fields, title, complete unit notes value, every segment notes state",
+      "paragraph_count": 143,
+      "chapter_title_en": "The Restrictions Erupt",
+      "source_unit_critical_sha256": "2EC7F4AB0B21D679EED0E52792615EBE05163561F7B15CC8238B398CC858B708",
+      "notes_state": {
+        "unit_notes_present": true,
+        "unit_notes": "data/editorial/m5/local-20261028/v03-164-171/production-notes.md",
+        "segment_notes_missing": 143,
+        "segment_notes_null": 0,
+        "segment_notes_empty": 0,
+        "segment_notes_nonempty": 0
+      }
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "translation/en/units/SU-000167.json",
+      "git_blob": "5df8cb97558a1a67f73a82aeddeac246ce36daab",
+      "bytes": 34125,
+      "sha256": "4c30e8a213e476dcac80965f3d391097139b17d1c484b0d52c0e769c177b3689",
+      "read_scope": "complete current JSON: all segment fields, title, complete unit notes value, every segment notes state",
+      "paragraph_count": 102,
+      "chapter_title_en": "Ancient God Tusi",
+      "source_unit_critical_sha256": "24F77BE963C232CC522C5BE06496B2AB33FC99C714C22DFEE3BBF4AAAAE6FC60",
+      "notes_state": {
+        "unit_notes_present": true,
+        "unit_notes": "data/editorial/m5/local-20261028/v03-164-171/production-notes.md",
+        "segment_notes_missing": 102,
+        "segment_notes_null": 0,
+        "segment_notes_empty": 0,
+        "segment_notes_nonempty": 0
+      }
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "translation/en/units/SU-000168.json",
+      "git_blob": "e77fd70c00c4b4dc40a06d7cbed1dc3fb87d2b25",
+      "bytes": 34654,
+      "sha256": "bbd155fa3b1ae667ccfb8ed77040388857a816e8fa50add03cfeb613f1227cb1",
+      "read_scope": "complete current JSON: all segment fields, title, complete unit notes value, every segment notes state",
+      "paragraph_count": 92,
+      "chapter_title_en": "The Strange Turn Begins",
+      "source_unit_critical_sha256": "216EF8863169082DF458FA8FA8D099A7F42C697851E5F4A8F51A5B877D17C99F",
+      "notes_state": {
+        "unit_notes_present": true,
+        "unit_notes": "data/editorial/m5/local-20261028/v03-164-171/production-notes.md",
+        "segment_notes_missing": 92,
+        "segment_notes_null": 0,
+        "segment_notes_empty": 0,
+        "segment_notes_nonempty": 0
+      }
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "translation/en/units/SU-000169.json",
+      "git_blob": "a6d1302ca86edb22c5022fef1f7016a6648bf796",
+      "bytes": 37204,
+      "sha256": "97a99c94d4ff8c70230cd521341302ddb3abf0c549997a84bce9085b9a2b0e88",
+      "read_scope": "complete current JSON: all segment fields, title, complete unit notes value, every segment notes state",
+      "paragraph_count": 104,
+      "chapter_title_en": "The Yao-God Blood Sea",
+      "source_unit_critical_sha256": "1EB4A3664FFA5AC3C5D724C5342BF002065B30923CB826E3352BCE0662AD6F61",
+      "notes_state": {
+        "unit_notes_present": true,
+        "unit_notes": "data/editorial/m5/local-20261028/v03-164-171/production-notes.md",
+        "segment_notes_missing": 104,
+        "segment_notes_null": 0,
+        "segment_notes_empty": 0,
+        "segment_notes_nonempty": 0
+      }
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "translation/en/units/SU-000170.json",
+      "git_blob": "725b241d1891b14ec5b7a4b24f0c78502af19646",
+      "bytes": 33411,
+      "sha256": "8b2bff9ca815b8bbefd1c96a1f7d6486036868a47c0c766e4a7ce2a957446dee",
+      "read_scope": "complete current JSON: all segment fields, title, complete unit notes value, every segment notes state",
+      "paragraph_count": 99,
+      "chapter_title_en": "The Master of the Blood Sea",
+      "source_unit_critical_sha256": "A0A0C1E99C63552A54579F21C2A5D250FB9D92F6EE6E6DF5F9D69377152047C4",
+      "notes_state": {
+        "unit_notes_present": true,
+        "unit_notes": "data/editorial/m5/local-20261028/v03-164-171/production-notes.md",
+        "segment_notes_missing": 99,
+        "segment_notes_null": 0,
+        "segment_notes_empty": 0,
+        "segment_notes_nonempty": 0
+      }
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "translation/en/units/SU-000171.json",
+      "git_blob": "5eaadf18f65cb4324f3dc5eeb74df87c9102fadd",
+      "bytes": 16793,
+      "sha256": "59e69980576abc9a04ef12064ed6389db95a7ab9233c40e8605b2eea79c615a1",
+      "read_scope": "complete current JSON: all segment fields, title, complete unit notes value, every segment notes state",
+      "paragraph_count": 50,
+      "chapter_title_en": "Outside the Sea of Qi",
+      "source_unit_critical_sha256": "85813714C7295437BB7C468F6DCE5A6EA9559945CA5154A84CBC0F7E01002ECA",
+      "notes_state": {
+        "unit_notes_present": true,
+        "unit_notes": "data/editorial/m5/local-20261028/v03-164-171/production-notes.md",
+        "segment_notes_missing": 50,
+        "segment_notes_null": 0,
+        "segment_notes_empty": 0,
+        "segment_notes_nonempty": 0
+      }
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "translation/en/units/SU-000172.json",
+      "git_blob": "27f24fa64dc1376d531d78af27d0451fd6b16da0",
+      "bytes": 28076,
+      "sha256": "f5a8bdfaf9c89e54899b460eebd69a3fc5213cc84128d9ba2115b97bbd817945",
+      "read_scope": "complete current JSON: all segment fields, title, complete unit notes value, every segment notes state",
+      "paragraph_count": 73,
+      "chapter_title_en": "Ancient God Inheritance (I)",
+      "source_unit_critical_sha256": "026FC83DEF9005E85F97C313A5ED65BB0E224200E18C9C400B71ABF635EE784E",
+      "notes_state": {
+        "unit_notes_present": true,
+        "unit_notes": "data/editorial/m5/local-20261028/v03-172-179/production-notes.md",
+        "segment_notes_missing": 73,
+        "segment_notes_null": 0,
+        "segment_notes_empty": 0,
+        "segment_notes_nonempty": 0
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "translation/en/units/SU-000164.json",
+      "git_blob": "03f56d2e5d80000e3f8b19aa8a3f1ab8d4ea4c95",
+      "bytes": 33685,
+      "sha256": "94dd4470b16547e5e4b914e228f981c596d1b7e997b0ff8bfc8447790d313f55",
+      "read_scope": "complete bilingual paragraphs P90–P99 only, plus upper metadata/title/notes value; no whole-neighbor literary approval",
+      "source_paragraph_ids": [
+        "SU-000164-P0090",
+        "SU-000164-P0091",
+        "SU-000164-P0092",
+        "SU-000164-P0093",
+        "SU-000164-P0094",
+        "SU-000164-P0095",
+        "SU-000164-P0096",
+        "SU-000164-P0097",
+        "SU-000164-P0098",
+        "SU-000164-P0099"
+      ],
+      "paragraphs_read": 10,
+      "source_unit_critical_sha256": "34A9A8A2F2166FF37798D9BAA2D10F7FE542166CF1630E0250F383D117A0A485",
+      "status_role": "installed M6 left interface"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "translation/en/units/SU-000173.json",
+      "git_blob": "3d680782f7930592cb730fca2e5afff6035a91e3",
+      "bytes": 25197,
+      "sha256": "54376ba7ed0ad87df717b112946c5bf83cd2c1840f03e5e9a0ac52f63f45f922",
+      "read_scope": "complete bilingual paragraphs P1–P12 only, plus upper metadata/title/notes value; no whole-neighbor literary approval",
+      "source_paragraph_ids": [
+        "SU-000173-P0001",
+        "SU-000173-P0002",
+        "SU-000173-P0003",
+        "SU-000173-P0004",
+        "SU-000173-P0005",
+        "SU-000173-P0006",
+        "SU-000173-P0007",
+        "SU-000173-P0008",
+        "SU-000173-P0009",
+        "SU-000173-P0010",
+        "SU-000173-P0011",
+        "SU-000173-P0012"
+      ],
+      "paragraphs_read": 12,
+      "source_unit_critical_sha256": "015DF074AF3CDCF959E12B19C720791160F71E9A0318D61B6961020539180856",
+      "status_role": "current M5 draft right interface"
+    }
+  ],
+  "actual_reading_scope": {
+    "target_units": [
+      "SU-000165",
+      "SU-000166",
+      "SU-000167",
+      "SU-000168",
+      "SU-000169",
+      "SU-000170",
+      "SU-000171",
+      "SU-000172"
+    ],
+    "target_paragraphs": 805,
+    "source_unit_headers": [
+      {
+        "source_unit_id": "SU-000165",
+        "ordinal": 165,
+        "volume_id": "V03",
+        "volume_number": 3,
+        "volume_title_zh": "扬名修魔海",
+        "declared_start": 180,
+        "declared_end": 180,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "倒霉的古帝",
+        "heading_critical": "第一百八十章 倒霉的古帝",
+        "heading_diplomatic": "第一百八十章 倒霉的古帝",
+        "source_line_start": 8429,
+        "source_line_end": 8571,
+        "paragraph_count": 142,
+        "character_count": 9029,
+        "source_anchor_sha256": "895A7C7DF9EE81C36B9BC7CB3C5CFDB214EB56D0138F4C1C56A2029A1D605E4C",
+        "critical_sha256": "A4E0F056D0DC45640941092ED31DB192852E33E7E92734218318B65414D23904",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000166",
+        "ordinal": 166,
+        "volume_id": "V03",
+        "volume_number": 3,
+        "volume_title_zh": "扬名修魔海",
+        "declared_start": 181,
+        "declared_end": 181,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "禁制大爆发",
+        "heading_critical": "第一百八十一章 禁制大爆发",
+        "heading_diplomatic": "第一百八十一章 禁制大爆发",
+        "source_line_start": 8574,
+        "source_line_end": 8717,
+        "paragraph_count": 143,
+        "character_count": 9029,
+        "source_anchor_sha256": "13276DE7C0CFCBE6E3102F70E2BBFDA136F5A6C57F77DE0360AC09E3F6025D6F",
+        "critical_sha256": "2EC7F4AB0B21D679EED0E52792615EBE05163561F7B15CC8238B398CC858B708",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000167",
+        "ordinal": 167,
+        "volume_id": "V03",
+        "volume_number": 3,
+        "volume_title_zh": "扬名修魔海",
+        "declared_start": 182,
+        "declared_end": 182,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "古神涂司",
+        "heading_critical": "第一百八十二章 古神涂司",
+        "heading_diplomatic": "第一百八十二章 古神涂司",
+        "source_line_start": 8720,
+        "source_line_end": 8822,
+        "paragraph_count": 102,
+        "character_count": 6011,
+        "source_anchor_sha256": "36B2212D213BAD22EEE35CA5753BD550F4773A32D73D6941488EF31C8EFE6ED8",
+        "critical_sha256": "24F77BE963C232CC522C5BE06496B2AB33FC99C714C22DFEE3BBF4AAAAE6FC60",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000168",
+        "ordinal": 168,
+        "volume_id": "V03",
+        "volume_number": 3,
+        "volume_title_zh": "扬名修魔海",
+        "declared_start": 183,
+        "declared_end": 183,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "异变初始",
+        "heading_critical": "第一百八十三章 异变初始",
+        "heading_diplomatic": "第一百八十三章 异变初始",
+        "source_line_start": 8825,
+        "source_line_end": 8917,
+        "paragraph_count": 92,
+        "character_count": 6236,
+        "source_anchor_sha256": "E61792ACA576E21406B85F5C4D5A04199F7EE2DA5EFAD413134874E834FDF77A",
+        "critical_sha256": "216EF8863169082DF458FA8FA8D099A7F42C697851E5F4A8F51A5B877D17C99F",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000169",
+        "ordinal": 169,
+        "volume_id": "V03",
+        "volume_number": 3,
+        "volume_title_zh": "扬名修魔海",
+        "declared_start": 184,
+        "declared_end": 184,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "妖神血海",
+        "heading_critical": "第一百八十四章 妖神血海",
+        "heading_diplomatic": "第一百八十四章 妖神血海",
+        "source_line_start": 8920,
+        "source_line_end": 9024,
+        "paragraph_count": 104,
+        "character_count": 6991,
+        "source_anchor_sha256": "28FDF432907E9BDE4F7AFE731B53FBF6045F70E8507FE8E52E3BCF52BB185018",
+        "critical_sha256": "1EB4A3664FFA5AC3C5D724C5342BF002065B30923CB826E3352BCE0662AD6F61",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000170",
+        "ordinal": 170,
+        "volume_id": "V03",
+        "volume_number": 3,
+        "volume_title_zh": "扬名修魔海",
+        "declared_start": 185,
+        "declared_end": 185,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "血海之主",
+        "heading_critical": "第一百八十五章 血海之主",
+        "heading_diplomatic": "第一百八十五章 血海之主",
+        "source_line_start": 9027,
+        "source_line_end": 9126,
+        "paragraph_count": 99,
+        "character_count": 6014,
+        "source_anchor_sha256": "60FCEE97FC1349738B7C3DF0C5DD52D2FB0C95EEEF0ED13980ED24D285DB7305",
+        "critical_sha256": "A0A0C1E99C63552A54579F21C2A5D250FB9D92F6EE6E6DF5F9D69377152047C4",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000171",
+        "ordinal": 171,
+        "volume_id": "V03",
+        "volume_number": 3,
+        "volume_title_zh": "扬名修魔海",
+        "declared_start": 186,
+        "declared_end": 186,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "气海之外",
+        "heading_critical": "第一百八十六章 气海之外",
+        "heading_diplomatic": "第一百八十六章 气海之外",
+        "source_line_start": 9129,
+        "source_line_end": 9179,
+        "paragraph_count": 50,
+        "character_count": 3126,
+        "source_anchor_sha256": "33BD81D64065D6FB19C7C491726CA71642D2AC0A725831213D04343E46573B20",
+        "critical_sha256": "85813714C7295437BB7C468F6DCE5A6EA9559945CA5154A84CBC0F7E01002ECA",
+        "flags": [],
+        "patch_ids": []
+      },
+      {
+        "source_unit_id": "SU-000172",
+        "ordinal": 172,
+        "volume_id": "V03",
+        "volume_number": 3,
+        "volume_title_zh": "扬名修魔海",
+        "declared_start": 187,
+        "declared_end": 187,
+        "declared_occurrence": 1,
+        "heading_kind": "normal",
+        "title_zh": "古神传承（一）",
+        "heading_critical": "第一百八十七章 古神传承（一）",
+        "heading_diplomatic": "第一百八十七章 古神传承（一）",
+        "source_line_start": 9182,
+        "source_line_end": 9255,
+        "paragraph_count": 73,
+        "character_count": 5002,
+        "source_anchor_sha256": "39F458FF05B0DE320AAE5954F2BCA06E9008572649E3DC6ED891B5471552D4C9",
+        "critical_sha256": "026FC83DEF9005E85F97C313A5ED65BB0E224200E18C9C400B71ABF635EE784E",
+        "flags": [],
+        "patch_ids": []
+      }
+    ],
+    "titles_read": 8,
+    "bilingual_complete": true,
+    "separate_continuous_English_pass_complete": true,
+    "final_local_reread": "After continuous pass, final referent edit at167P62 reread in167P58–66; Primordial Infant casing edits reread in172P22–41/P56–62. Entire changed paragraphs also reread in final delta.",
+    "interface_paragraphs": 22,
+    "notes_states_preserved": true
+  },
+  "literary_and_routing_inputs": [
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "AGENTS.md",
+      "git_blob": "7d90612139b86f9df8c11440847f71bafefe7331",
+      "bytes": 21510,
+      "sha256": "e78235dc258605d853c6c0e6c9fa4f289b791f0875d4fddf561693028a2826f9",
+      "read_scope": "complete",
+      "role": "repository instructions"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "docs/workflow/optimized-translation.md",
+      "git_blob": "df26faa6b6a97a81aca42795909d9169ff0cca37",
+      "bytes": 11642,
+      "sha256": "f53140a6f56adced2e4933b9424ce837390e52bf477d4ab4e98d2bf32e6b200a",
+      "read_scope": "complete",
+      "role": "scoped workflow"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "docs/editorial/taste-profile.md",
+      "git_blob": "63bbff3203591922a003874598b11e8c934cfb5d",
+      "bytes": 9071,
+      "sha256": "27fe5de28633c9691273549fdb95c5312b426739159b7da1a95ccfedacedb930",
+      "read_scope": "complete",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "docs/editorial/translation-style-guide.md",
+      "git_blob": "1b76a386807b0db2b869efc8ce96a7b80b5cf0c7",
+      "bytes": 11558,
+      "sha256": "4960182605c21aa274a8819762b7212e61f6ec078f8589b9cb50011e6729abfc",
+      "read_scope": "complete",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/editorial/m5/local-20261028/v03-164-171/production-notes.md",
+      "git_blob": "9b3eeeafef80f2913ae6a109f3ee8b8d6d963842",
+      "bytes": 22834,
+      "sha256": "abfff8e5ed0fb37bc8796a9f346791ddd764371eb06bcd0f244112c9b6147dda",
+      "read_scope": "complete cumulative notes, including eight chapter sections and local-issues completion; historical M5 self-reading, not M6 approval",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/editorial/m5/local-20261028/v03-172-179/production-notes.md",
+      "git_blob": "7c390ed00479d5cbd26d53014272111de3528298",
+      "bytes": 26129,
+      "sha256": "6b18ae67488e3cbeddc474521fce85fcb15858a76e0b9b69eefe0fd35b848bf6",
+      "read_scope": "complete SU172 and SU173 sections only; later chapter sections not used as authority or target reading",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/editorial/m5/local-20261028/v03-164-171/local-issues-01/adjudication/adjudication.md",
+      "git_blob": "35042624fcecab4c5aabec6f8ee86fa9a002528e",
+      "bytes": 19221,
+      "sha256": "e02e634cbfd39bd9cb943bf0d16214150e8482333fac6ee1cb4ca551a3d7f564",
+      "read_scope": "complete effective local A; inherit its named complete carriers and stated limits, not whole-chapter acceptance",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/editorial/m5/local-20261028/v03-164-171/local-issues-02/adjudication/adjudication.md",
+      "git_blob": "de1b0f827d4d799cc038342a787ddec259acc6b7",
+      "bytes": 13553,
+      "sha256": "f82c105c1c56078d3393afa428f96d50ac8d0c5d3e86980956152daae39989c3",
+      "read_scope": "complete effective local A; inherit its named complete carriers and stated limits, not whole-chapter acceptance",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/editorial/m6/v03/installation-157-164-20261109.md",
+      "git_blob": "be25a9a81768f0641298c54752f6afc9112577f0",
+      "bytes": 2998,
+      "sha256": "69168de87a4cc2490abf91109b9ad663707236c6d2783919352d0ff5ce865b73",
+      "read_scope": "complete; left neighbor current installed state and P57 closure",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/editorial/m6/v03/adjudication-157-164-20261109/adjudication.md",
+      "git_blob": "ad553a6cddaec86284f4c321d60b63ab5056962c",
+      "bytes": 22190,
+      "sha256": "cf7e0e3c2ffae5b994695c7b684501a936dac0bba2903cd6ebaddd39edcf15ba",
+      "read_scope": "complete effective A; no reopening of unchanged decisions, no claim of reading all predecessor target paragraphs",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/editorial/m6/v03/adjudication-157-164-20261109/reading-scope.md",
+      "git_blob": "2995aa87a5d58b09593ed120e42ca6582ce20590",
+      "bytes": 6538,
+      "sha256": "162253561e0a68c8a8ffd232df6e3a4243db87348e68a530223c41d71c700ca8",
+      "read_scope": "complete",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/editorial/m6/v03/adjudication-157-164-20261109/output-locks.json",
+      "git_blob": "ae5db3293196ddddc497c9ad2bbccfd3756ea327",
+      "bytes": 8536,
+      "sha256": "dfccefed43ed74b3a1a49260a57457b4e2d2633dcaaf203f52014610f03e3561",
+      "read_scope": "complete; effective A root and responsibility boundaries",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-0079.cultural-20261022.producer.reading.json",
+      "git_blob": "0674bae1b55262aa49a9b5aa40cb49bff2d9e6c8",
+      "bytes": 1832636,
+      "sha256": "b59816ec81bbb5354e60a10d539052b3e2a0f6831f914a37e275cdeaeb5cb745",
+      "read_scope": "/document/item_records/0,4,5,25: complete relevant current item/selection/promotion/design/effective-chain fields; actual-use asset directions, not all aggregate hashes or all records",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-0079.cultural-20261022-adjudication/adjudication.json",
+      "git_blob": "99de9488fc6a70ec6c093b6bbc9b771fbe17c13f",
+      "bytes": 70502,
+      "sha256": "485a43c101921e58cce3e09941e9f477160824601b32e34de677650c840c7203",
+      "read_scope": "complete current disposition records at item_adjudications indices 0,4,5,25 and responsibility/status fields; unchanged exact effective A inheritance, not new review of other items",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.cultural-20261022.producer.reading.json",
+      "git_blob": "56a75e09772f14b95882360a45453fba50ba7f9b",
+      "bytes": 1947311,
+      "sha256": "5b4b5d773860e527b2348423c178db64e519071d25eba6f76b37e3e8cd8cff06",
+      "read_scope": "/document/item_records/9: relevant item/selection/promotion/design/effective-chain fields and use-asset directions",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.cultural-20261022-adjudication/adjudication.json",
+      "git_blob": "38d1d6feed0cf6994cebe8019ff7a1649a8f4894",
+      "bytes": 78387,
+      "sha256": "3cbe25ba5be93cbf831334b6912045769d6cac559289f252aed653529f4da9d3",
+      "read_scope": "complete current disposition records at item_adjudications indices 9 and responsibility/status fields; unchanged exact effective A inheritance, not new review of other items",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-OTHER.cultural-20261022.producer.reading.json",
+      "git_blob": "fbc52a9d4ddfa5cca7d7a43d7ec85b867cf40c2d",
+      "bytes": 953948,
+      "sha256": "7760a0fa631d7bf0c8ea58b9b59c40beae09907573b055393102d85a0fc7ac1b",
+      "read_scope": "/document/item_records/1: complete current record except aggregate actual-use hash lists; actual-use asset directions included",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-OTHER.cultural-20261022-adjudication/adjudication.json",
+      "git_blob": "76b5fcfe3180d193be007b10671ea5bb39b3a3f2",
+      "bytes": 94017,
+      "sha256": "99b699a52b122948c61166ea12c6f57fc3655ea999bc7835a28184bf44881f9a",
+      "read_scope": "complete current disposition records at item_adjudications indices 1 and responsibility/status fields; unchanged exact effective A inheritance, not new review of other items",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-0079-20261011-remaining/adjudication.md",
+      "git_blob": "f85bf16084aca6b2cd2a1e7ff1470783426be854",
+      "bytes": 16976,
+      "sha256": "66a59021eb6c4e111836aaa862177dc67c7c3ca134b1f9f61e593e7a1e698cbc",
+      "read_scope": "complete; applicable Elixir Formation/Primordial Infant meanings and constraints inherited, unrelated historical returns not reopened",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-0079.rework-01-20261013/original-P-producer-rework.md",
+      "git_blob": "069ac1c9087d70e6fed9bd7c123c38d1a0ffbb76",
+      "bytes": 9254,
+      "sha256": "f766ebf1161f3603f6cf83dc0e1bfc6f4c949e584a6e0357a710bc4b56f8b27a",
+      "read_scope": "complete, particularly F03 embodied Primordial Infant and F02 current 169P97 late Spirit Transformation source-bound carrier",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-species-20261007-complete/adjudication.md",
+      "git_blob": "13a78ff5cb22347db5284290100e2bc7609ffea2",
+      "bytes": 6654,
+      "sha256": "0c09020a68cf94b37a2dec0a3a88ca942721d7ad18521a7dc11c8790a0322163",
+      "read_scope": "complete; fiend/wandering soul/devouring soul distinctions and conditional original responsibilities",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-species-20261007-complete/producer-inherited.md",
+      "git_blob": "7de852e4a1d9df01e98aaab4177f8351b451492a",
+      "bytes": 122921,
+      "sha256": "0675daa0d930a61de68c9a5a44572ee26ea183fa0eecf186445315a24001674a",
+      "read_scope": "lines99–111 complete selected sequential-use paragraphs; lines9,91,93,95,97 and selected later navigation paragraphs inspected; literary application confined to servant fiends and current 165–172 scene, no future information imported",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-species-20261007-complete/decisions-inherited.md",
+      "git_blob": "9e3bbf49322c440192a802f70cf50bac3ef61e35",
+      "bytes": 42619,
+      "sha256": "51b40b013e0adb7330a8d54d8421cfc72acd8da14cc26b8be75898f049cec984",
+      "read_scope": "lines15–23, especially complete NOM-000203 line20",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-other-20261007-complete/adjudication.md",
+      "git_blob": "4904659bfddf229c2c56488fe95c78d48fe44d75",
+      "bytes": 12603,
+      "sha256": "88be5c33e5d969608d411f2dae71a19cbfc3ecaa7bcbf1190ae13bf646fa4375",
+      "read_scope": "complete; golden core/cold core physically embodied object policy with non-global exceptions",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022.producer.reading.json",
+      "git_blob": "77b2b2896132c64d66962b0a335d128de61905be",
+      "bytes": 272961,
+      "sha256": "c8f7d232a69bebbaaeeb4fdfc2072e744bab5aba860c585dc509ba3a45a696d4",
+      "read_scope": "original metadata and exact reference directions for item_records14/15; actual records read from its explicit historical source",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022-adjudication/adjudication.json",
+      "git_blob": "6661d9eaa97f75afb716ee4d47daaa2b7767538d",
+      "bytes": 305580,
+      "sha256": "cb9d7c561c3d25f3550c6206bf458af11dc57616c7cc90f1593b1feb43f58e10",
+      "read_scope": "complete item_adjudications14/15 plus task/status/prior-A fields; preserve complete inherited use limits",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/adjudication.md",
+      "git_blob": "e940c4d6288037a0470d48fed9adcde875d2037b",
+      "bytes": 22621,
+      "sha256": "4fa65140ca996f25b771ba44551c5b224f95d1cce9dd1a10aa73abb421eb9a93",
+      "read_scope": "complete; planetary/state distinction and contextual constructions, full old authority with time limits not transplanted as present target approval",
+      "role": "literary input"
+    },
+    {
+      "commit": "85b009d27ff030eeb279abb6ba3fb2d19307542c",
+      "path": "data/nomenclature/batches/attempts/M5-local-naming-20261024/tianmo-sanren/english/adjudication/adjudication.md",
+      "git_blob": "7c9c6bc391604ac07592a760bcf591ed0bc67c7e",
+      "bytes": 12062,
+      "sha256": "8c89e6df0f0e872a1762c5e7234b43dfdd2974b8304d66b236eb0fa0c345732c",
+      "read_scope": "complete actual English A: accepted whole-use carriers in 166/169/170/172 inherited with their limits; no claim that local A accepted neighboring whole chapters",
+      "role": "literary input"
+    }
+  ],
+  "historical_provenance": [
+    {
+      "commit": "340d9c4e502b9ae3a60f0f9593f50b4d82941674",
+      "path": "data/nomenclature/batches/attempts/M3-cultural-transfer-20261022-evidence/original-evidence/final-combination-20261022/M3-N2N4-20261011-PLACES.producer-C7CB673C39D4.json",
+      "git_blob": "caded2db40023a1e2f7f17ab28d3dbf5110df232",
+      "bytes": 5473642,
+      "sha256": "c7cb673c39d4d91a5441e290a7f29361ad65bdaa70f1224d27d31a45fa4eac6a",
+      "read_scope": "item_records14/15: complete meaning, selection, candidates, system relation, effective-chain and use-asset directions; not all referenced use payloads",
+      "role": "explicit historical provenance only; never a current target base"
+    },
+    {
+      "commit": "340d9c4e502b9ae3a60f0f9593f50b4d82941674",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-SPECIES.cultural-20261022/current-assets/M3-N2N4-20261011-SPECIES.final-20261013/actual-use-current.jsonl",
+      "git_blob": "228f0a166c46fc8b21ac251ed58b6d926febb066",
+      "bytes": 46479778,
+      "sha256": "b30472acd8acbfd835a0f0843b59a2b0bf70e857a77690c615e65833fbdac087",
+      "read_scope": "complete row1189, current_projection record665 / SU167P60, and complete visible rows for 167P94/P101,168P5/P85,169P61/P76; broader truncated navigation is not claimed complete",
+      "role": "explicit historical provenance only; never a current target base"
+    }
+  ],
+  "reading_summary": "805 complete current bilingual paragraphs and eight titles/notes; then 805-paragraph continuous English candidate pass, followed by final local rereads. All 23 changes are segment en only; 782 unchanged paragraphs retained with reasons in producer-reading.md. No C/A yet.",
+  "limitations": [
+    "No re-signing of old P/C/A or old hold history.",
+    "No notes edits, no source changes, no M5 snapshot change, no formal installation or project/volume completion.",
+    "Current selected domain records are consumed with complete applicable effective-A restrictions; discovery misses and truncated aggregate navigation are not evidence of upstream failure.",
+    "No existing novel English translation, platform catalogue, whole-source scan/rebuild, cold QA, or recursive old job reconstruction."
+  ]
+}
