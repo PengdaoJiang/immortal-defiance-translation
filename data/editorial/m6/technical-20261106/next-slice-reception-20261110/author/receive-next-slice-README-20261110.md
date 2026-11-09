@@ -1,0 +1,32 @@
+# One-slice M6 reception helper
+
+`receive_next_slice_20261110.py` prepares reception for the sole parent `/root/continue_m6_translation`. Select **one** of `v02-109-116` and `v03-173-180` as soon as its real final A and existing authenticated `entry.py prepare` are complete. It never creates or substitutes an A. The parent must read the actual final literary dispositions and limits before selecting the final root. Default mode is `check`, with no formal-project or operation-directory writes. Only explicit parent `--mode install` uses the existing pipeline evidence-handoff/atomic file-set writer. Parent owns the later commit. The helper never stages, commits, changes refs, synchronizes native, publishes or uploads.
+
+Required external pins: `--expected-head`, `--prepared`, `--prepared-sha256`, `--qa-sha256`, `--plan-sha256`, `--final-a-lock`, `--scope-input`, `--scope-sha256`, `--totals`, `--totals-sha256`, `--output` (fresh external directory), `--formal-outlet /root/continue_m6_translation`, and `--slice`. Preparation must be external to `latest-main` and contain exactly the one selected completed plan in `PREPARED.json`, with `plan-1.json`, `QA.json` and exact payloads. Retain hashes independently from the actual successful prepare. Never replace them automatically on failure.
+
+`--scope-input` is explicit JSON with **exactly** these fields:
+
+- `format`: `m6-next-slice-reception-scope/v1`.
+- `base_commit`: exact successful-prepare HEAD.
+- `slice`: the selected supported slice string.
+- `scope_units`: all eight ordered project-relative target paths for that slice.
+- `scope_paragraphs`, `en_changes`, `changed_unit_files`, `preserved_missing_segment_notes`, `preserved_present_segment_notes`, `notes_additions`: nonnegative integer actual counts, never booleans. Paragraph count must be positive; notes additions must be zero for this en-only helper.
+- `scope_previously_counted`: literal false.
+- `final_a_lock`: the exact current selected final A evidence row with **exactly** `commit`, `path`, `bytes`, lowercase `sha256`, and `git_blob`.
+- `role_ids`: the actual ordered distinct role IDs of that accepted combined-A plan, without invented/reassigned identities.
+
+Derive this contract only after inspecting the real A and completed actual prepare. The currently frozen P proposals are V02:458 paragraphs/21 en/437 retained/457 missing notes/1 present note; V03:559/17/542/557/2. These are test observations, **not final A acceptance or fixed helper deltas**. Both presently span eight units. Real accepted deltas, changed-file counts and the full preservation census must agree with the explicit contract. If final A needs revisions, stop for those actual revisions/new A/new prepare and pins. Unsupported notes/presentation/source/status edits stop; this helper does not expand that domain route.
+
+`--totals` is JSON with exactly `format: m6-next-slice-reception-totals/v1`, `base_commit`, integer `units`, `paragraphs`, `en_changes`, `notes_additions`, and `continuation_evidence` (the exact path/bytes/SHA256 row for the current continuation document). It must match the single primary `本轮本地累计…` summary, including rounded coverage percent. The selected current rolling boundary must still be V02 through108 or V03 through172, and no prior reception addresses may exist. The helper updates only that slice's rolling clause and primary totals, preserving the other slice's state. If both real As accept the current proposals, either installation order gives315/18101/404/1 →323/(18559 or18660)/(425 or421)/1 →331/19118/442/1. These arithmetic examples are not installed status.
+
+Run from this external parent directory, substituting independently retained actual values:
+
+    python -B receive_next_slice_20261110.py --slice v02-109-116 --mode check --expected-head EXACT_PREPARE_HEAD --prepared ACTUAL_EXTERNAL_PREPARE --prepared-sha256 RETAINED_PREPARED_SHA --qa-sha256 RETAINED_QA_SHA --plan-sha256 RETAINED_PLAN_SHA --final-a-lock ACTUAL_PROJECT_RELATIVE_FINAL_A_ROOT --scope-input PINNED_ACTUAL_SCOPE_JSON --scope-sha256 RETAINED_SCOPE_SHA --totals PINNED_CURRENT_TOTALS_JSON --totals-sha256 RETAINED_TOTALS_SHA --output FRESH_EXTERNAL_OPERATION_DIR --formal-outlet /root/continue_m6_translation
+
+Parent may change only `--mode check` to `--mode install` with the same pins after a successful actual check and unchanged prestate. A changed HEAD requires new authenticated prepare/current totals and new pins. An existing operation directory or reception address requires inspection of the prior outcome, never a blind retry. Installation's result explicitly awaits parent commit. Existing writer rollback covers process verification failure, not a multi-file power-loss transaction.
+
+Checks cover exact HEAD/index/worktree prestate, authenticated actual pipeline source/index, external PREPARED/QA/plan/scope/totals pins, existing narrow combined-A adapter and `recheck_plan`, real selected P/C/A/source/base/input identities, exact payload and prepared-tree identity, complete inverse scope preservation, strict QA count types and complete per-unit coverage. Rebinding compares every plan field except the two variable observation fields `read_bytes` and `prepare_seconds`; these two still require valid types. Source/M5/receipts/packages/metadata/code/selected locked originals and all notes/title/source/TID/presentation/draft states are protected. No double counting or whole-volume/M6 status promotion. No extra QA, cold/fullbook checks or rebuild. V04 presentation remains unsupported in native; prior native is never described as current.
+
+Validation:15 pure/read-only unit tests passed, with the real frozen P proposal strings and synthetic QA/totals dictionaries clearly marked non-evidence. Tests cover full scope, preservation attacks, exact operations, all count-type attacks, either slice alone, both orders, stale/count-again rejection, observed plan fields, external pins and default-check/no-mutator behavior. **No final A was invented, authenticated prepare/QA run, runtime preflight completed, formal installation attempted, or native/remote action performed while preparing this helper.** Real final-A end-to-end preflight and explicit installation remain for the parent after those actual inputs exist.
+
+Exact artifact SHA256 values are in `receive-next-slice-artifact-sha256-20261110.txt`; this README's own hash is recorded there. Test log: `receive-next-slice-tests-20261110.log`.

@@ -1,0 +1,5 @@
+# Retained next-slice reception evidence
+
+Exact author and independent review originals for the existing two-slice technical helper. These are archival source/test evidence, not a new runtime address or permission to execute a relocated helper. Historical absolute paths within the locked originals are provenance, not new required dependencies. The two formal installations consume their own project-relative PREPARED/QA/plan/SCOPE/TOTALS/checks and real frozen P/C/A domain originals. No generic acceptance or coordination system is introduced.
+
+Independent P2 cached-code finding is retained in full. Actual source-only launch constraint and post-commit verification are recorded in actual/. No source changes or global interpreter settings were required; no real caches were deleted. The helper is limited to the two stated exact slices; future slices require their actual accepted evidence and appropriate bounded support, not invented approval. Ordinary exception rollback is not interruption/power-loss atomicity; inspect uncertain outcome rather than retrying blindly.

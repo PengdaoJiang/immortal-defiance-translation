@@ -1,0 +1,35 @@
+{
+  "status": "PASS_PREPARATION_ONLY_15_PURE_TESTS",
+  "observed_formal_head": "9e0f06d725e13e3d09f9963933c8a3cacdbf0f85",
+  "tracked_worktree_and_index_clean": true,
+  "helper_ast_parses": true,
+  "helper_file_writes_only_inside_explicit_install_function": [
+    {
+      "line": 289,
+      "method": "mkdir",
+      "function": "install"
+    },
+    {
+      "line": 290,
+      "method": "write_bytes",
+      "function": "install"
+    },
+    {
+      "line": 303,
+      "method": "write_bytes",
+      "function": "install"
+    }
+  ],
+  "real_final_A_created": false,
+  "authenticated_prepare_or_QA_run": false,
+  "runtime_preflight_run": false,
+  "formal_installation_run": false,
+  "git_mutation_run": false,
+  "native_or_remote_action_run": false,
+  "limitations": [
+    "Real final A and authenticated one-slice preparation are required before actual parent preflight/install.",
+    "This en-only helper stops for notes/presentation/source/binding/status changes.",
+    "Existing atomic writer provides process-failure rollback, not a multi-file power-loss transaction.",
+    "V04 native presentation remains unsupported; prior native is not current."
+  ]
+}
