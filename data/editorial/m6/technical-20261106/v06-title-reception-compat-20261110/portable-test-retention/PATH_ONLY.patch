@@ -1,0 +1,42 @@
+--- a/test_title_reception.py
++++ b/scripts/optimized_translation/test_title_reception.py
+@@ -1,4 +1,5 @@
+ """Pure in-memory protocol tests. No real A, pipeline QA, Git writes or install."""
++import argparse
+ import ast
+ import copy
+ import pathlib
+@@ -8,17 +9,21 @@
+ from unittest import mock
+ 
+ D = pathlib.Path(__file__).resolve().parent
+-R = D.parent / 'latest-main'
++R = D.parent.parent
+ prefix = sys._xoptions.get('pycache_prefix')
+ assert sys.flags.dont_write_bytecode and '-B' in sys.orig_argv and prefix
+ assert not pathlib.Path(prefix).exists() and not pathlib.Path(prefix).is_symlink()
+-sys.path[:0] = [str(D / 'proposal'), str(R / 'scripts/optimized_translation')]
++sys.path[:0] = [str(D)]
+ import mainline_bridge as b
+ import combined_adjudication as c
+ import scoped_source as source
+ from test_combined_adjudication import Fixture, ROOT, TARGET, UNIT, UNIT_HASH
+ 
+-RECEIVER = D / 'proposal/receive_title_aware_rolling_slices_20261110.py'
++_receiver_parser = argparse.ArgumentParser(add_help=False)
++_receiver_parser.add_argument('--receiver', required=True)
++_receiver_args, _unittest_args = _receiver_parser.parse_known_args()
++sys.argv = [sys.argv[0], *_unittest_args]
++RECEIVER = pathlib.Path(_receiver_args.receiver).resolve()
+ receiver_ast = ast.parse(RECEIVER.read_text())
+ names = {'strict_count', 'scope_for', 'check_scope_input', 'census', 'validate_qa'}
+ nodes = [node for node in receiver_ast.body if isinstance(node, ast.FunctionDef) and node.name in names or isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'SLICES' for t in node.targets)]
+@@ -277,7 +282,7 @@
+             with self.subTest(field=field),self.assertRaises(b.Rejected):r['validate_qa'](bad,contract,before)
+ 
+     def test_static_single_validator_call_and_existing_atomic_installer_preserved(self):
+-        source_ast=ast.parse((D/'proposal/scoped_source.py').read_text())
++        source_ast=ast.parse(pathlib.Path(source.__file__).read_text())
+         qa=next(n for n in source_ast.body if isinstance(n,ast.FunctionDef) and n.name=='qa')
+         calls=[n for n in ast.walk(qa) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='validate_translation_units']
+         self.assertEqual(len(calls),1);self.assertTrue(any(k.arg=='validation_only' and isinstance(k.value,ast.Constant) and k.value.value is True for k in calls[0].keywords))

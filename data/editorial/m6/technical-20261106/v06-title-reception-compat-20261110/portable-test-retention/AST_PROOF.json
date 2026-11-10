@@ -1,0 +1,54 @@
+{
+  "format": "test-retention-path-only-ast-proof/v1",
+  "original_test": {
+    "bytes": 22662,
+    "sha256": "462e874ab54b3fc5c1b8842ca44cad2192f7f5afe01f4ea585e2f9bc77de6913"
+  },
+  "adapted_test": {
+    "bytes": 22827,
+    "sha256": "667ce3440436467da2218a38ec059cd81570d19d334af68b7972869effa44b29"
+  },
+  "path_only_patch": {
+    "bytes": 2387,
+    "sha256": "a7bdb5df7774d21eab5ba844ca007472a21e747720955d38b3b1043763d2e647"
+  },
+  "test_cases": [
+    "TitleReaderTests.test_exact_body_plus_title_same_output_and_all_other_fields_unchanged",
+    "TitleReaderTests.test_complete_31_body_plus_one_title_in_16_units_989_paragraphs_purely_synthetic",
+    "TitleReaderTests.test_A_omission_empty_duplicate_or_wrong_title_pointer_refuses",
+    "TitleReaderTests.test_A_row_tamper_refuses",
+    "TitleReaderTests.test_C_title_edge_omission_refuses",
+    "TitleReaderTests.test_C_unstated_title_edge_refuses",
+    "TitleReaderTests.test_current_P_target_or_source_direct_edge_required",
+    "TitleReaderTests.test_title_anchor_and_identity_tampering_refuses",
+    "TitleReaderTests.test_before_is_exact_even_with_recomputed_hash",
+    "TitleReaderTests.test_after_is_full_payload_not_substring",
+    "TitleReaderTests.test_empty_after_unknown_field_wrong_role_and_wrong_producer_refuse",
+    "TitleReaderTests.test_undeclared_title_output_refuses",
+    "TitleReaderTests.test_existing_en_only_protocol_unchanged",
+    "TitleReaderTests.test_QA_heading_check_is_not_a_fabricated_paragraph",
+    "TitleReaderTests.test_QA_heading_hash_unit_hash_line_and_text_tamper_refuse",
+    "ReceiverTests.test_census_accepts_exact_selected_title_and_preserves_notes",
+    "ReceiverTests.test_census_rejects_missing_title_operation_or_wrong_hash",
+    "ReceiverTests.test_census_rejects_unselected_field_note_source_status_or_title_presence_change",
+    "ReceiverTests.test_en_only_scope_rejects_title_candidate",
+    "ReceiverTests.test_receiver_keeps_latest_mappings_and_adds_exact_v06",
+    "ReceiverTests.test_receiver_QA_separates_total_paragraph_and_title_anchors",
+    "ReceiverTests.test_static_single_validator_call_and_existing_atomic_installer_preserved",
+    "ReceiverTests.test_scope_contract_requires_exactly_one_title_for_v06"
+  ],
+  "all_23_case_names_unchanged": true,
+  "all_assertion_ASTs_unchanged": true,
+  "all_fixtures_and_helpers_unchanged": true,
+  "only_one_case_body_file_loader_expression_changed": "ReceiverTests.test_static_single_validator_call_and_existing_atomic_installer_preserved",
+  "all_23_case_ASTs_equal_after_normalizing_that_one_file_loader": true,
+  "allowed_bootstrap_changes": [
+    "add argparse import",
+    "R = D.parent.parent",
+    "sys.path imports runtime modules from D",
+    "consume explicit required --receiver PATH before unittest",
+    "static scoped-source read uses pathlib.Path(source.__file__)"
+  ],
+  "runtime_source_modifications": false,
+  "original_test_modifications": false
+}
