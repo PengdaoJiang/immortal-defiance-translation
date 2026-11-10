@@ -1,0 +1,15 @@
+--- a/scripts/optimized_translation/check_role_draft.py
++++ b/scripts/optimized_translation/check_role_draft.py
+@@ -103,9 +103,11 @@
+         root_doc = document(read(root))
+         identity(root_doc, role, task, root=True)
+         need(type(root_doc.get('status')) is str and bool(root_doc['status'].strip()), 'explicit status string')
+-        outputs = rows(root_doc.get('outputs'))
++        outputs = root_doc.get('outputs')
++        need(type(outputs) is list, 'identity row list')
+         if len(outputs) > 3:
+             raise NotApplicable('more than three own children: outside local check bound; no acceptance disposition')
++        outputs = rows(outputs)
+         need((len(outputs) == 3 if role != 'counter-reviewer' else len(outputs) >= 2), 'local minimal own-output count')
+         need(all(path(item[0]).parent == root_path.parent and item[0] != root for item in outputs), 'only distinct immediate own children permitted')
+         need(any(path(name).suffix == '.md' and size > 0 for name, size, _ in outputs), 'nonempty own readable judgment carrier required')

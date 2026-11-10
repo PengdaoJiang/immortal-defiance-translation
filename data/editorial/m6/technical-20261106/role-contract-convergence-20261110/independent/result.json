@@ -1,0 +1,154 @@
+{
+  "scope": "14 independent synthetic probes only; no receiver, project module, QA, source/prose, native, cold, Git command or author suite executed",
+  "cases": [
+    {
+      "case": "canonical_p_complete_notes_replace",
+      "state": "ok",
+      "read_files": 4,
+      "read_bytes": 1311,
+      "seconds": 0.0012364089488983154,
+      "issues": []
+    },
+    {
+      "case": "canonical_c",
+      "state": "ok",
+      "read_files": 3,
+      "read_bytes": 1480,
+      "seconds": 0.0009020629804581404,
+      "issues": []
+    },
+    {
+      "case": "canonical_a_unfinished_false_statements_external_unbounded_pointer",
+      "state": "ok",
+      "read_files": 4,
+      "read_bytes": 2801,
+      "seconds": 0.001489260932430625,
+      "issues": []
+    },
+    {
+      "case": "wrong_dispatched_identity",
+      "state": "issue",
+      "read_files": 1,
+      "read_bytes": 634,
+      "seconds": 0.0002229770179837942,
+      "issues": [
+        "role-specific ID disagreement or omission"
+      ]
+    },
+    {
+      "case": "legacy_alias",
+      "state": "issue",
+      "read_files": 1,
+      "read_bytes": 647,
+      "seconds": 0.00020978692919015884,
+      "issues": [
+        "legacy identity/packaging aliases are not new-draft canonical fields"
+      ]
+    },
+    {
+      "case": "bad_pointer",
+      "state": "issue",
+      "read_files": 4,
+      "read_bytes": 1312,
+      "seconds": 0.0008679520105943084,
+      "issues": [
+        "P target path and canonical field pointer"
+      ]
+    },
+    {
+      "case": "boolean_row_bytes",
+      "state": "issue",
+      "read_files": 1,
+      "read_bytes": 636,
+      "seconds": 0.00021816999651491642,
+      "issues": [
+        "identity row types"
+      ]
+    },
+    {
+      "case": "boolean_count",
+      "state": "issue",
+      "read_files": 4,
+      "read_bytes": 1333,
+      "seconds": 0.0008559030247852206,
+      "issues": [
+        "P change_count type/count"
+      ]
+    },
+    {
+      "case": "traversal_child",
+      "state": "issue",
+      "read_files": 1,
+      "read_bytes": 639,
+      "seconds": 0.0002686759689822793,
+      "issues": [
+        "unsafe path"
+      ]
+    },
+    {
+      "case": "external_child",
+      "state": "issue",
+      "read_files": 1,
+      "read_bytes": 634,
+      "seconds": 0.0003452020464465022,
+      "issues": [
+        "only distinct immediate own children permitted"
+      ]
+    },
+    {
+      "case": "symlink_child",
+      "state": "issue",
+      "read_files": 1,
+      "read_bytes": 634,
+      "seconds": 0.00037192204035818577,
+      "issues": [
+        "symlink input forbidden"
+      ]
+    },
+    {
+      "case": "four_children_root_only",
+      "state": "not_applicable",
+      "read_files": 1,
+      "read_bytes": 769,
+      "seconds": 0.0002626068890094757,
+      "issues": []
+    },
+    {
+      "case": "four_children_bad_row_wrongly_issue",
+      "state": "issue",
+      "read_files": 1,
+      "read_bytes": 771,
+      "seconds": 0.000538473017513752,
+      "issues": [
+        "identity row types"
+      ]
+    },
+    {
+      "case": "reduced_2048_boundary",
+      "state": "issue",
+      "read_files": 2,
+      "read_bytes": 2683,
+      "seconds": 0.0009005010360851884,
+      "issues": [
+        "local file exceeds 1 MiB check bound"
+      ]
+    }
+  ],
+  "cli": {
+    "acceptance_checked": false,
+    "applicable": true,
+    "author_statements_verified": false,
+    "dependency_files_read": 0,
+    "issues": [],
+    "kind": "local-draft-structure-only",
+    "read_bytes": 1480,
+    "read_files": 3,
+    "seconds": 0.000716852955520153,
+    "wall_seconds": 0.13268892699852586,
+    "returncode": 0
+  },
+  "max_artifact_files": 4,
+  "max_artifact_bytes": 2801,
+  "finding": "Valid-root outputs length >3 with malformed row returns applicable:true/issue instead of not_applicable because rows() precedes count check.",
+  "not_tested": "Real literary end-to-end, authenticated source/base/member checks, true identity/authorship, full default 1MiB payload, concurrency/TOCTOU, OS-wide syscall trace. Artifact audit wraps Path.open; static review confirms all checker artifact opens use it."
+}

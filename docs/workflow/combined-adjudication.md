@@ -202,3 +202,91 @@ scope files, a third deliberately unselected unit, no patches, unchanged base
 tree and HEAD/index/worktree, no whole-source Git blob read and no old-chain
 read. It does not run prepare/QA against any real literary library, install a
 formal result, touch native state, run cold/fullbook checks or alter pins.
+
+## New P/C/A drafts: canonical spelling before first freeze
+
+For new, unfrozen M6 segment-change/retention work, use this existing
+receiver-compatible subset. It is not a new schema, acceptance gate or
+migration. Frozen originals stay byte-for-byte unchanged. Existing `files`,
+`counter_task_id`, `C_task_id`/`P_task_id`, `worker`/`producer`, role-group and
+flat-chain variants remain historical read compatibility, not new dispatch
+options. Do not invent more role-ID, packaging or dependency-selection aliases.
+
+- Common root: `output-locks.json` has integer `schema_version: 1`, `role`
+  exactly `producer`, `counter-reviewer` or `adjudicator`, own `task_id` and
+  equal role-specific ID (`producer_task_id`, `counter_reviewer_task_id` or
+  `adjudicator_task_id`), actual `status`, `author_confirmation`, `outputs`.
+  IDs come from real dispatch, never fabricated role labels. Each P/C/A chain
+  has three distinct actual IDs. Omit unassigned future-role IDs.
+- `outputs`: only exact own children, never the root; each row has safe
+  project-relative `path`, nonnegative integer `bytes` (not boolean), 64-hex
+  `sha256`. Include one `input-locks.json` and a nonempty readable judgment.
+  The minimal local form has three children for P/A, two or three for C.
+  Optional root `input_lock` equals the selected own input-manifest row.
+- Every own input manifest has integer `schema_version: 1`, canonical `role`
+  and own `task_id`; optional own role-specific ID agrees. P's manifest has
+  explicit `target_bases`. C's has `producer_task_id`, `producer_output_lock`
+  and `producer_children`; its exact P root row equals C root's
+  `input_freeze_ref`, and root/manifest name the same dispatched P.
+- P's `changes.json`: integer `schema_version: 1`, `role: producer`, own
+  `producer_task_id`, `changes` list; optional `task_id` agrees and optional
+  integer `change_count` equals list length. New segment rows use `path`,
+  `pointer` (`/segments/N/en` or `/segments/N/notes`), `target_segment_id`,
+  `source_paragraph_ids`, `op`, `before_present`, `before`, `after_present`,
+  `after`. Keep all applicable existing exact source/base anchors and presence
+  semantics; complete notes replacement remains one typed operation. These
+  names do not replace their checks. Empty changes retain
+  the actual readable P judgment, not an invented edit.
+- A: keep the existing combined root format, final statuses, components,
+  exact P/C root and delta rows, `/changes/N` selections, author statements
+  and zero-change `retained_scope` contract above. Its own manifest uses
+  `format: combined-final-adjudication-inputs/v1`, own `adjudicator_task_id`,
+  `target_bases`, both authenticated `source_inputs`, `interfaces` and
+  `direct_P_C_inputs`. Each direct entry has exactly `component_id`,
+  `producer_inputs`, `counter_inputs`, selecting existing exact rows in the
+  corresponding locked role manifests. Repeated participating IDs agree with
+  every component. Do not flatten historical dependencies into current ones.
+
+P/C confirmations name their own `actual_author`; A keeps `confirmed_by`.
+Only the actual role supplies its statements after personally doing the
+reading, dispositions and final readback, then first-freezes exact originals
+at their assigned domain addresses. Never prefill another author's statements,
+relocate/re-sign an old lock, or copy entire prose/tables/chain mirrors.
+
+Structural references, not templates or approvals:
+`data/editorial/m6/v09/read-1163-1178-continuation-20261110/output-locks.json`,
+`data/editorial/m6/v09/counter-1163-1178-continuation-20261110/output-locks.json`,
+and canonical A
+`data/editorial/m6/v07/adjudication-724-739-continuation-20261110/output-locks.json`.
+Existing separate title work keeps its dedicated contract; A uses its existing
+`title_change_file` and `accepted_title_change_pointers: ["/changes/0"]`. More
+than three necessary own children is outside the optional tool below, not a
+reason to remove evidence, merge carriers or rewrite an old original.
+
+### Optional local check, not formal reception
+
+Before first freeze a dispatch may run:
+
+```text
+python3 -B -X pycache_prefix=[historical staging path omitted] scripts/optimized_translation/check_role_draft.py --repository . --root data/editorial/m6/VOLUME/OWN-DRAFT/output-locks.json --role producer --task-id ACTUAL_DISPATCHED_P_ID
+```
+
+C adds `--pair ACTUAL_P_ID ACTUAL_C_ID`; A supplies one or two ordered pairs
+matching `candidate.components`; P takes none. The command reads only the root
+and at most three immediate own children, rejects symlinks, caps each file at
+1 MiB plus one rejection-detection byte, and reports only to stdout. Its
+`read_files`/`read_bytes` measure artifact content reads, excluding interpreter
+imports. It never modifies inputs, writes reports/caches, follows dependencies,
+reads source/formal prose or calls real prepare/QA/native/cold.
+
+Exit 1 reports a local shape issue. More than three children yields exit 2,
+`applicable: false`, after reading only the root; this is not literary rejection.
+Exit 0 means only no checked local shape issue: canonical fields/types,
+dispatched-ID equality, pointer spelling and own child byte identities.
+Unfinished statuses, nonzero pending counters and false author statements can
+have valid types. Task syntax is not authentication. External pointer bounds,
+selected-row membership, source/base identities, actual reading, literary
+quality, acceptance and installation remain unchecked. Roles still personally
+read, read back and first-freeze; the unchanged existing receiver and one
+applicable scoped QA retain their jobs. This optional check is not another
+mandatory gate or a new acceptance layer.

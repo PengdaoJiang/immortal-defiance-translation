@@ -1,0 +1,54 @@
+{
+  "passed_calls": 4,
+  "cases": [
+    {
+      "case": "four_rows_one_bool_bytes",
+      "entry": "check",
+      "exit_code": null,
+      "read_files": 1,
+      "read_bytes": 770,
+      "function_seconds": 0.00022827403154224157,
+      "call_wall_seconds": 0.0002620950108394027,
+      "applicable": false,
+      "issues": []
+    },
+    {
+      "case": "four_rows_one_bool_bytes",
+      "entry": "main",
+      "exit_code": 2,
+      "read_files": 1,
+      "read_bytes": 770,
+      "function_seconds": 0.0004271439975127578,
+      "call_wall_seconds": 0.001012525986880064,
+      "applicable": false,
+      "issues": []
+    },
+    {
+      "case": "nonlist_four_keys",
+      "entry": "check",
+      "exit_code": null,
+      "read_files": 1,
+      "read_bytes": 787,
+      "function_seconds": 0.0001514679752290249,
+      "call_wall_seconds": 0.0001657189568504691,
+      "applicable": true,
+      "issues": [
+        "identity row list"
+      ]
+    },
+    {
+      "case": "three_rows_one_bool_bytes",
+      "entry": "check",
+      "exit_code": null,
+      "read_files": 1,
+      "read_bytes": 632,
+      "function_seconds": 0.00020329596009105444,
+      "call_wall_seconds": 0.0002169869840145111,
+      "applicable": true,
+      "issues": [
+        "identity row types"
+      ]
+    }
+  ],
+  "scope": "one ordering fix only; micro synthetic root files only; v1 27-test suite and real reader/QA/native/cold not run"
+}

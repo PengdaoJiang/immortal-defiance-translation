@@ -1,0 +1,44 @@
+{
+  "source_bytes": 15110,
+  "source_sha256": "8d09af6943c455d123c180f41cd0d1e97b082133b9aca51f6414589a082a785a",
+  "calls": [
+    {
+      "case": "four_bad_row",
+      "read_files": 1,
+      "read_bytes": 696,
+      "applicable": false,
+      "issues": [],
+      "main_return": null
+    },
+    {
+      "case": "four_bad_row_main",
+      "read_files": 1,
+      "read_bytes": 696,
+      "applicable": false,
+      "issues": [],
+      "main_return": 2
+    },
+    {
+      "case": "nonlist_four_keys",
+      "read_files": 1,
+      "read_bytes": 716,
+      "applicable": true,
+      "issues": [
+        "identity row list"
+      ],
+      "main_return": null
+    },
+    {
+      "case": "three_bad_row",
+      "read_files": 1,
+      "read_bytes": 559,
+      "applicable": true,
+      "issues": [
+        "identity row types"
+      ],
+      "main_return": null
+    }
+  ],
+  "scope": "Four affected-boundary calls only; main invoked in-process. No children exist/read; no project reader, literary file, QA/native/cold or author suite. Synthetic roots unchanged.",
+  "pass": true
+}
