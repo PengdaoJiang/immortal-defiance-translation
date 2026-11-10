@@ -1,0 +1,10 @@
+--- a/receive_rolling_slices.py
++++ b/receive_rolling_slices.py
+@@ -52,6 +52,7 @@
+ CONTINUATION = 'docs/workflow/continuation-20260919.md'
+ SUMMARY = re.compile(r'^本轮本地累计(?P<units>[0-9]+)单元、(?P<paragraphs>[0-9]+)源段(?P<middle>[^\n]*?)按全书120697源段计落稿覆盖(?P<percent>[0-9]+\.[0-9]+)%；实际(?P<en_changes>[0-9]+)处en改动、(?P<notes_additions>[0-9]+)处完整notes新增。', re.M)
+ SLICES = {
++    'v07-852-867': {'volume': 'v07', 'first': 852, 'last': 867, 'previous': 851},
+     'v08-1051-1066': {'volume': 'v08', 'first': 1051, 'last': 1066, 'previous': 1050},
+     'v11-1612-1627': {'volume': 'v11', 'first': 1612, 'last': 1627, 'previous': 1611},
+     'v10-1476-1491': {'volume': 'v10', 'first': 1476, 'last': 1491, 'previous': 1475},
