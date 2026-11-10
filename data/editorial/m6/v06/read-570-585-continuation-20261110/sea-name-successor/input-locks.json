@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "role": "producer",
+  "task_id": "/root/advance_translation_m6/produce_v06_570_585",
+  "base_git_revision": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+  "observed_head_at_input_verification": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+  "status": "exact bounded successor inputs only; not literary acceptance",
+  "source_basis_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+  "external_source_index": {
+    "path": "../pinned-source-index-v2.json",
+    "bytes": 539241,
+    "sha256": "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca"
+  },
+  "source_inputs": [
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "git_blob": "8cd1269448fddc7eb07cd40cf13cd9e3a488d08c",
+      "bytes": 80836528,
+      "sha256": "bfb1f7bd9b4cc9c5e24f211e1ba83b0241c9d18cf65c034afbb8931b7e1d60ad"
+    },
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "git_blob": "7f758782301b3b461025d0588a3020750e0bb96a",
+      "bytes": 1370066,
+      "sha256": "8e0a7047dcb2b6a968360736c9c8f6b8f2ce8a27a87b0ecb0be37d7a449e6141"
+    }
+  ],
+  "source_basis_guards": [
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/editorial/patches.json",
+      "git_blob": "17f019d870cd577768d581daca411ccf934eec46"
+    },
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "仙逆.txt",
+      "git_blob": "128eb21cc9cfd7aa96adfa24d10ca186d237f092"
+    }
+  ],
+  "authenticated_ranges": {
+    "paragraphs": {
+      "SU-000580": {
+        "bytes": 40524,
+        "offset": 23701166,
+        "rows": 63,
+        "sha256": "657b42cab66197cd47b94258ef410f0255c2ceb3b0e0f87c2f5177f6f81e19da"
+      }
+    },
+    "units": {
+      "SU-000580": {
+        "bytes": 697,
+        "offset": 378381,
+        "rows": 1,
+        "sha256": "bc116addc05fb924c113b2ef156cfa26d1df053afeff62d35f17c629d5ec662a"
+      }
+    }
+  },
+  "source_read_scope": {
+    "authenticated_units": 1,
+    "authenticated_paragraphs": 63,
+    "authenticated_bytes": 41221,
+    "actual_new_bilingual_read": "SU580P31–40 complete, 10 paragraphs",
+    "actual_candidate_english_read": "both proposed whole paragraphs P33/P37, separately reread in full after drafting",
+    "unread_this_successor": "other 53 SU580 paragraphs not newly claimed read; original 1030-paragraph P reading remains inherited",
+    "method": "Snapshot + scoped_source.read; every project import uses a fresh nonexistent /tmp pycache_prefix and python3 -B"
+  },
+  "target_bases": [
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "translation/en/units/SU-000580.json",
+      "git_blob": "1a5b36b174623876ad7351ad2cf9083877475c1b",
+      "bytes": 20386,
+      "sha256": "3352ad85794b305dfa08d81a8c9f44de6d2a96a909881f66dcee4aad8e137b39"
+    }
+  ],
+  "target_notes": {
+    "unit_notes": "data/editorial/m5/local-20261029/v06-578-585/production-notes.md",
+    "unit_notes_operation": "preserve complete existing value",
+    "P33_segment_notes": "missing key, preserved",
+    "P37_segment_notes": "missing key, preserved",
+    "title_operation": "unchanged; not reopened"
+  },
+  "original_frozen_P": {
+    "role": "producer",
+    "task_id": "/root/advance_translation_m6/produce_v06_570_585",
+    "root_and_children_exact_unchanged": [
+      {
+        "path": "data/editorial/m6/v06/read-570-585-continuation-20261110/output-locks.json",
+        "bytes": 4781,
+        "sha256": "60ed6f1ae2c8e58de22b5658e9bce3406a27b60e5653a79be19395172318207b"
+      },
+      {
+        "path": "data/editorial/m6/v06/read-570-585-continuation-20261110/producer-reading.md",
+        "bytes": 8410,
+        "sha256": "263b48f87d71782838f0785eb8c3173325d8cd9b1640c9c2f0cf397ceadc848b"
+      },
+      {
+        "path": "data/editorial/m6/v06/read-570-585-continuation-20261110/changes.json",
+        "bytes": 44225,
+        "sha256": "74b94021369081508f1eea0db3f2095fe91b6475fcc44faa8ba97306f30f05c3"
+      },
+      {
+        "path": "data/editorial/m6/v06/read-570-585-continuation-20261110/input-locks.json",
+        "bytes": 56880,
+        "sha256": "df83e1300b87da52f458ad69e1f7ce18f0ea61bf45f0255d7fa51892e435ad5d"
+      }
+    ],
+    "reading_status": "original reading and limits inherited; exact original frozen byte identities verified, not rewritten",
+    "original_base_git_revision": "11ecc1f49692210f66d1492371e60016a2f82e53",
+    "same_target_blob": "1a5b36b174623876ad7351ad2cf9083877475c1b"
+  },
+  "direct_dependencies": [
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022.producer.reading.json",
+      "git_blob": "77b2b2896132c64d66962b0a335d128de61905be",
+      "bytes": 272961,
+      "sha256": "c8f7d232a69bebbaaeeb4fdfc2072e744bab5aba860c585dc509ba3a45a696d4",
+      "actual_read_scope": "/document/item_records/17 complete reference record; /document/current_local_successor_scope; /document/inherited_predecessor_current_cultural_transfer_scope reference only",
+      "purpose": "latest local successor is other items; NOM-000212 inherited; no new Devil value"
+    },
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.cultural-20261022.producer.reading.json",
+      "git_blob": "d09ff9b5c626e5e9b686126084b479d4ab5d7dd3",
+      "bytes": 240478,
+      "sha256": "92a87563adf92b4a0600b480d780b8ec95a7a82904797683eacba09166ab6cfa",
+      "actual_read_scope": "/document/item_records/17 complete reference record only",
+      "purpose": "same actual /item_records/17 pointer, not a claim that reference alone supplies full literary reading"
+    },
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/nomenclature/batches/attempts/M3-cultural-transfer-20261022-evidence/original-evidence/final-combination-20261022/M3-N2N4-20261011-PLACES.producer-C7CB673C39D4.json",
+      "git_blob": "caded2db40023a1e2f7f17ab28d3dbf5110df232",
+      "bytes": 5473642,
+      "sha256": "c7cb673c39d4d91a5441e290a7f29361ad65bdaa70f1224d27d31a45fa4eac6a",
+      "actual_read_scope": "/item_records/17 complete actual record including item, selection, owner, three rendering candidates, inherited original and use conditions",
+      "purpose": "actual current semantic root and exclusions; named region not necessarily permanent water, with the demonic-cultivation route legible"
+    },
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022-adjudication/adjudication.json",
+      "git_blob": "6661d9eaa97f75afb716ee4d47daaa2b7767538d",
+      "bytes": 305580,
+      "sha256": "cb9d7c561c3d25f3550c6206bf458af11dc57616c7cc90f1593b1feb43f58e10",
+      "actual_read_scope": "/item_adjudications/17 complete; /prior_adjudication, /adjudication_scope, /current_M4_inheritance",
+      "purpose": "effective latest A retains full unchanged older judgment; other successor items do not rename this owner; M4 excerpt not a new M4 review"
+    },
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.cultural-20261022-adjudication/adjudication.json",
+      "git_blob": "44af9e992dfbd07ed0b3e20864758e4c38fb6026",
+      "bytes": 258349,
+      "sha256": "08f7f6e7ea0b4fa00451ad6fdbad33327e58a9f2dcd24119be523a776787e8ba",
+      "actual_read_scope": "/item_adjudications/17 complete; /prior_adjudication and /adjudication_scope",
+      "purpose": "accepted older exact inheritance, not a broad reread of the full nomenclature table"
+    },
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1146c-1b1a-74d2-b4c8-9b0d8c312534/producer.md",
+      "git_blob": "2728972d0def05f7fc23c0cedc6bb07d113adebd",
+      "bytes": 114646,
+      "sha256": "b2512546d88ae5277e11eb1612c416be17f8def43e0b1c15362b9d296455c6ee",
+      "actual_read_scope": "L68–78 including complete original W L74; grep L224 was navigation only",
+      "purpose": "actual literary choice and constraints: demonic cultivation, no nonhuman inhabitants or Devil's Sea/Satan owner; short Sea allowed only when clear"
+    },
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/nomenclature/batches/attempts/M3-places-20261011-delegated-final/adjudication.md",
+      "git_blob": "e940c4d6288037a0470d48fed9adcde875d2037b",
+      "bytes": 22621,
+      "sha256": "4fa65140ca996f25b771ba44551c5b224f95d1cce9dd1a10aa73abb421eb9a93",
+      "actual_read_scope": "L1–72; operative acceptance/inheritance order and full A01–A04 read, visible opening A05 rows only",
+      "purpose": "effective old A retains W choice unless expressly superseded; stable name can survive changing sea geography"
+    },
+    {
+      "commit": "7b45536bfcd5398c4b0d1fd4b68912805c3d3c96",
+      "path": "data/editorial/m5/local-20261029/v06-578-585/production-notes.md",
+      "git_blob": "7735e8f595f624b61b6c36f885b18cf6da26ecde",
+      "bytes": 46253,
+      "sha256": "ad2d0cf901e4bb686ccb102094b1dd8e8cc09bc2f36a8565f2e8062696e3eb7a",
+      "actual_read_scope": "complete reading inherited from original P; successor exact targeted search for 修魔海 / Sea of Devil / Sea of Demonic had no match",
+      "purpose": "no contrary locally authorized naming successor in the already fully read unit notes; no universal whole-history absence claim"
+    }
+  ],
+  "non_authorizing_trigger": "Parent relayed independent C finding; this original P independently verified source, current exact record, actual W original and effective A before proposing both after-values. C does not author these paragraphs.",
+  "navigation_limits": [
+    "Read file names in the bounded PLACES namespace to locate latest record.",
+    "Targeted grep of four existing original-evidence producer.md files located W L74; the incidental AY L291 hit and W L224 are navigation, not new direct literary bases.",
+    "Attempted old item-adjudication.tsv locator did not exist; no such file is claimed read or locked.",
+    "No full nomenclature table, whole old P/C/A chain, external source/English edition, QA, prepare, formal write, Git/index/remote change or delegation."
+  ]
+}
