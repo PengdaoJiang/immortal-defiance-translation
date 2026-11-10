@@ -1,0 +1,140 @@
+--- a/receive_rolling_slices.py
++++ b/receive_rolling_slices.py
+@@ -65 +65,2 @@
+-    'v06-522-537': {'volume': 'v06', 'first': 522, 'last': 537, 'previous': 521},
++    'v06-522-537': {'volume': 'v06', 'first': 522, 'last': 537, 'previous': 521,
++                    'title_replacements': [{'path': 'translation/en/units/SU-000531.json', 'pointer': '/chapter_title_en'}]},
+@@ -71 +72,3 @@
+-    'v08-907-922': {'volume': 'v08', 'first': 907, 'last': 922, 'previous': 906},
++    'v08-907-922': {'volume': 'v08', 'first': 907, 'last': 922, 'previous': 906,
++                    'title_replacements': [{'path': 'translation/en/units/SU-000912.json', 'pointer': '/chapter_title_en'}],
++                    'note_additions': [{'path': 'translation/en/units/SU-000914.json', 'pointer': '/segments/53/notes'}]},
+@@ -74,2 +77,5 @@
+-    'v07-692-707': {'volume': 'v07', 'first': 692, 'last': 707, 'previous': 691},
+-    'v09-1131-1146': {'volume': 'v09', 'first': 1131, 'last': 1146, 'previous': 1130},
++    'v07-692-707': {'volume': 'v07', 'first': 692, 'last': 707, 'previous': 691,
++                    'title_replacements': [{'path': 'translation/en/units/SU-000704.json', 'pointer': '/chapter_title_en'}]},
++    'v09-1131-1146': {'volume': 'v09', 'first': 1131, 'last': 1146, 'previous': 1130,
++                      'note_additions': [{'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/18/notes'},
++                                         {'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/38/notes'}]},
+@@ -80 +86,4 @@
+-    'v09-1147-1162': {'volume': 'v09', 'first': 1147, 'last': 1162, 'previous': 1146},
++    'v09-1147-1162': {'volume': 'v09', 'first': 1147, 'last': 1162, 'previous': 1146, 'en_changes': 0,
++                      'note_additions': [{'path': 'translation/en/units/SU-001147.json', 'pointer': '/segments/48/notes'},
++                                         {'path': 'translation/en/units/SU-001148.json', 'pointer': '/segments/13/notes'},
++                                         {'path': 'translation/en/units/SU-001160.json', 'pointer': '/segments/24/notes'}]},
+@@ -86 +95,2 @@
+-    'v06-586-601': {'volume': 'v06', 'first': 586, 'last': 601, 'previous': 585},
++    'v06-586-601': {'volume': 'v06', 'first': 586, 'last': 601, 'previous': 585,
++                    'note_replacements': [{'path': 'translation/en/units/SU-000589.json', 'pointer': '/segments/42/notes'}]},
+@@ -115,0 +126,24 @@
++def slice_config(name):
++    """Only the selected small SLICES row; never literary authorization."""
++    b.need(type(name) is str and name in SLICES, 'only explicitly mapped M6 slices are supported')
++    row = SLICES[name]
++    base = {'volume', 'first', 'last', 'previous'}
++    b.need(type(row) is dict and base <= set(row) <= base | {'title_replacements', 'note_additions', 'note_replacements', 'en_changes'}, 'known explicit slice configuration keys only')
++    b.need(type(row['volume']) is str and re.fullmatch(r'v(0[1-9]|1[0-3])', row['volume']), 'exact configured volume')
++    b.need(all(type(row[key]) is int for key in ('first', 'last', 'previous')) and 1 <= row['first'] <= row['last'] <= 2079 and row['previous'] == row['first'] - 1, 'exact configured unit range and previous boundary')
++    b.need(name == '%s-%d-%d' % (row['volume'], row['first'], row['last']), 'configured name matches exact range')
++    scope = {'translation/en/units/SU-%06d.json' % number for number in range(row['first'], row['last'] + 1)}
++    selected = set()
++    for key in ('title_replacements', 'note_additions', 'note_replacements'):
++        if key not in row: continue
++        choices = row[key]
++        b.need(type(choices) is list and bool(choices), 'explicit nonempty configured selection: ' + key)
++        for choice in choices:
++            b.need(type(choice) is dict and set(choice) == {'path', 'pointer'} and type(choice['path']) is str and choice['path'] in scope and type(choice['pointer']) is str, 'exact configured scoped path/pointer: ' + key)
++            address = (choice['path'], choice['pointer'])
++            b.need(address not in selected and (choice['pointer'] == '/chapter_title_en' if key == 'title_replacements' else re.fullmatch(r'/segments/(0|[1-9][0-9]*)/notes', choice['pointer'])), 'unique correctly typed configured address: ' + key)
++            selected.add(address)
++    if 'en_changes' in row: strict_count(row['en_changes'], 'configured en_changes')
++    return row
++
++
+@@ -117,2 +151 @@
+-    b.need(name in SLICES, 'only explicitly mapped M6 slices are supported')
+-    selected = SLICES[name]
++    selected = slice_config(name)
+@@ -123 +156 @@
+-    row = SLICES[name]
++    row = slice_config(name)
+@@ -131,0 +165,20 @@
++def check_operation_scope(selected, contract):
++    """Match external actual counts/selections to configured supported operations."""
++    scope = scope_for(selected)
++    row = SLICES[selected]
++    b.need(type(contract) is dict and contract.get('slice') == selected and contract.get('scope_units') == scope, 'exact configured ordered operation scope')
++    strict_count(contract.get('notes_additions'), 'notes_additions')
++    b.need(contract['notes_additions'] == len(row.get('note_additions', [])), 'exact configured complete-note addition count')
++    for count, choices in (('title_changes', row.get('title_replacements', [])), ('note_replacements', row.get('note_replacements', []))):
++        b.need((count in contract) == bool(choices), 'only configured operation count field: ' + count)
++        if choices:
++            strict_count(contract[count], count)
++            b.need(contract[count] == len(choices), 'exact configured operation count: ' + count)
++    for key, choices in (('accepted_note_additions', row.get('note_additions', [])), ('accepted_note_replacements', row.get('note_replacements', []))):
++        b.need((key in contract) == bool(choices) and (not choices or contract[key] == choices), 'exact configured complete-note selection: ' + key)
++    if 'en_changes' in row:
++        strict_count(contract.get('en_changes'), 'en_changes')
++        b.need(contract['en_changes'] == row['en_changes'], 'exact configured en count restriction')
++    return row
++
++
+@@ -132,0 +186 @@
++    configured = slice_config(selected)
+@@ -137,3 +191,3 @@
+-    if selected in ('v06-522-537', 'v08-907-922', 'v07-692-707'): required.add('title_changes')
+-    if selected in ('v08-907-922', 'v09-1131-1146', 'v09-1147-1162'): required.add('accepted_note_additions')
+-    if selected == 'v06-586-601': required.update(('note_replacements', 'accepted_note_replacements'))
++    if configured.get('title_replacements'): required.add('title_changes')
++    if configured.get('note_additions'): required.add('accepted_note_additions')
++    if configured.get('note_replacements'): required.update(('note_replacements', 'accepted_note_replacements'))
+@@ -142 +196,2 @@
+-    b.need(contract['scope_units'] == scope_for(selected) and contract['scope_previously_counted'] is False, 'exact assigned uncounted ordered slice scope')
++    b.need(contract['scope_previously_counted'] is False, 'explicitly uncounted slice scope')
++    check_operation_scope(selected, contract)
+@@ -146,13 +200,0 @@
+-    if selected == 'v08-907-922':
+-        b.need(contract['notes_additions'] == 1 and contract['accepted_note_additions'] == [{'path': 'translation/en/units/SU-000914.json', 'pointer': '/segments/53/notes'}], 'only explicitly selected complete V08 SU914 P54 missing-note addition')
+-    elif selected == 'v09-1131-1146':
+-        b.need(contract['notes_additions'] == 2 and contract['accepted_note_additions'] == [{'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/18/notes'}, {'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/38/notes'}], 'only explicitly selected complete V09 SU1141 P19 and P39 missing-note additions')
+-    elif selected == 'v09-1147-1162':
+-        b.need(contract['en_changes'] == 0 and contract['notes_additions'] == 3 and contract['accepted_note_additions'] == [{'path': 'translation/en/units/SU-001147.json', 'pointer': '/segments/48/notes'}, {'path': 'translation/en/units/SU-001148.json', 'pointer': '/segments/13/notes'}, {'path': 'translation/en/units/SU-001160.json', 'pointer': '/segments/24/notes'}], 'only explicitly selected complete V09 SU1147 P49, SU1148 P14 and SU1160 P25 missing-note additions; no en changes')
+-    else:
+-        b.need(contract['notes_additions'] == 0, 'complete notes preserved in old scopes')
+-    if selected == 'v06-586-601':
+-        strict_count(contract['note_replacements'], 'note_replacements')
+-        b.need(contract['note_replacements'] == 1 and contract['accepted_note_replacements'] == [{'path': 'translation/en/units/SU-000589.json', 'pointer': '/segments/42/notes'}], 'only explicitly selected complete existing V06 SU589 P43 note replacement')
+-    if selected in ('v06-522-537', 'v08-907-922', 'v07-692-707'):
+-        b.need(type(contract['title_changes']) is int and contract['title_changes'] == 1, 'exact complete body-plus-one-title candidate required')
+@@ -170 +212,2 @@
+-    """Inverse every field; note additions and one existing-note replacement differ."""
++    """Inverse every field; count supported operation types separately."""
++    configured = check_operation_scope(scope_contract.get('slice'), scope_contract)
+@@ -175,13 +218,2 @@
+-    selected_notes = scope_contract.get('accepted_note_additions', [])
+-    b.need(type(selected_notes) is list, 'explicit note-addition selection list')
+-    selected_replacements = scope_contract.get('accepted_note_replacements', [])
+-    b.need(type(selected_replacements) is list, 'explicit note-replacement selection list')
+-    if selected_replacements or scope_contract.get('note_replacements', 0) or scope_contract.get('slice') == 'v06-586-601':
+-        b.need(scope_contract.get('slice') == 'v06-586-601' and scope == scope_for('v06-586-601') and scope_contract.get('notes_additions') == 0 and not selected_notes and 'title_changes' not in scope_contract and scope_contract.get('note_replacements') == 1 and selected_replacements == [{'path': 'translation/en/units/SU-000589.json', 'pointer': '/segments/42/notes'}], 'only exact explicitly selected existing V06 SU589 P43 note replacement; no additions/title changes')
+-    if selected_notes or scope_contract.get('notes_additions', 0) or scope_contract.get('slice') == 'v09-1147-1162':
+-        if scope_contract.get('slice') == 'v09-1131-1146':
+-            b.need(scope == scope_for('v09-1131-1146') and scope_contract.get('notes_additions') == 2 and selected_notes == [{'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/18/notes'}, {'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/38/notes'}], 'only exact explicitly selected V09 P19 and P39 note scope')
+-        elif scope_contract.get('slice') == 'v09-1147-1162':
+-            b.need(scope == scope_for('v09-1147-1162') and scope_contract.get('en_changes') == 0 and 'title_changes' not in scope_contract and scope_contract.get('notes_additions') == 3 and selected_notes == [{'path': 'translation/en/units/SU-001147.json', 'pointer': '/segments/48/notes'}, {'path': 'translation/en/units/SU-001148.json', 'pointer': '/segments/13/notes'}, {'path': 'translation/en/units/SU-001160.json', 'pointer': '/segments/24/notes'}], 'only exact explicitly selected V09 SU1147 P49, SU1148 P14 and SU1160 P25 note scope; no en/title changes')
+-        else:
+-            b.need(scope_contract.get('slice') == 'v08-907-922' and scope == scope_for('v08-907-922') and scope_contract.get('notes_additions') == 1 and selected_notes == [{'path': 'translation/en/units/SU-000914.json', 'pointer': '/segments/53/notes'}], 'only exact explicitly selected V08 note scope')
++    selected_notes = configured.get('note_additions', [])
++    selected_replacements = configured.get('note_replacements', [])
+@@ -193,2 +225,2 @@
+-        if is_title and scope_contract.get('slice') == 'v07-692-707':
+-            b.need(scope == scope_for('v07-692-707') and key == ('translation/en/units/SU-000704.json', '/chapter_title_en'), 'only exact explicitly selected V07 SU704 title')
++        if is_title:
++            b.need({'path': key[0], 'pointer': key[1]} in configured.get('title_replacements', []), 'only exact configured title replacement address')
+@@ -202 +234 @@
+-        b.need(key not in expected and key[0] in scope and type(key[1]) is str and ((is_title and key[1] == '/chapter_title_en' and scope_contract.get('title_changes') == 1) or (is_note and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/notes', key[1])) or (row['field_kind'] == 'en' and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en', key[1]))), 'unique scoped accepted content pointer')
++        b.need(key not in expected and key[0] in scope and type(key[1]) is str and ((is_title and key[1] == '/chapter_title_en') or (is_note and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/notes', key[1])) or (row['field_kind'] == 'en' and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en', key[1]))), 'unique scoped accepted content pointer')
+@@ -246 +278 @@
+-    if scope_contract.get('slice') == 'v06-586-601': found['note_replacements'] = note_replacements
++    if 'note_replacements' in scope_contract: found['note_replacements'] = note_replacements

@@ -1,0 +1,118 @@
+{
+  "status": "PASS_INDEPENDENT_BOUNDED_SYNTHETIC_AND_STATIC",
+  "inputs": [
+    {
+      "path": "advance-586-note-and-next-scopes-reception-20261110/receive_rolling_slices.py",
+      "bytes": 43714,
+      "sha256": "b3902f100f815b161156d6f6fd4ec2400a8569b7bb3ff218cd918cb92568d4bd"
+    },
+    {
+      "path": "configured-reception-20261110/receive_rolling_slices.py",
+      "bytes": 44151,
+      "sha256": "22a64296c37a1c743b4b77b69f37afbdee21adfb647d356e4a8f1d91ea1d8ab4"
+    },
+    {
+      "path": "configured-reception-20261110/SCOPE.patch",
+      "bytes": 13285,
+      "sha256": "6dc80c9d89bbeacd4f23a38e313efc00828cad89ffec754703ebd7d02d17c3e5"
+    },
+    {
+      "path": "latest-main/data/editorial/m6/technical-20261106/v06-522-537-reception-20261110/plan.json",
+      "bytes": 48073,
+      "sha256": "f072010eaca3031a4549432d7784345b46974fec84929b950f0f4cbf6bbf4fde"
+    },
+    {
+      "path": "latest-main/data/editorial/m6/technical-20261106/v08-907-922-reception-20261110/plan.json",
+      "bytes": 29433,
+      "sha256": "5b2cb8bf793955efa3d7485ebf003a95cfe09a7a37ce03c7244f9f566dfb4742"
+    }
+  ],
+  "explicit_input_bytes": 178656,
+  "elapsed_seconds": 0.054329,
+  "checks": [
+    "old legal exact title retained: v06-522-537",
+    "formerly count-only wrong title rejected: v06-522-537",
+    "old legal exact title retained: v08-907-922",
+    "formerly count-only wrong title rejected: v08-907-922",
+    "in-memory two full-note additions plus 1 actual en; unselected null/empty retained",
+    "unknown config key",
+    "bool boundary",
+    "out-of-book range",
+    "noncanonical note pointer",
+    "out-of-scope address",
+    "duplicate exact note",
+    "cross addition/replacement duplicate",
+    "bool en count",
+    "unregistered scope",
+    "wrong full-note count",
+    "extra operation contract key",
+    "wrong selected note address",
+    "bool actual en count",
+    "unselected unit note changed",
+    "unselected null note removed",
+    "source binding changed",
+    "presentation changed",
+    "draft promoted",
+    "new note whitespace only",
+    "addition nonbool presence",
+    "addition remove operation",
+    "addition wrong full hash",
+    "en wrong old full hash",
+    "old configured full-note replacement plus en retains exact baseline proof and separate ledgers",
+    "replacement full old hash",
+    "replacement genuine bool presence",
+    "replacement cannot become addition"
+  ],
+  "check_count": 32,
+  "unchanged_function_AST": [
+    "checked_totals",
+    "git",
+    "identity",
+    "install",
+    "main",
+    "parser",
+    "pinned",
+    "plain_target",
+    "preflight",
+    "require_fresh_external_pycache",
+    "semantic_plan",
+    "strict_count",
+    "validate_qa"
+  ],
+  "changed_existing_functions_only": [
+    "addresses",
+    "census",
+    "check_scope_input",
+    "scope_for"
+  ],
+  "new_functions_only": [
+    "check_operation_scope",
+    "slice_config"
+  ],
+  "patch_exact_reconstruction": true,
+  "line_delta": {
+    "added": 76,
+    "removed": 44
+  },
+  "old_registered_scopes": 34,
+  "temporary_future_registration_survives": false,
+  "real_reader_prepare_QA_install_native_cold_Git_calls": 0,
+  "project_imports": 0,
+  "literary_source_or_unit_reads": 0,
+  "author_suites_or_old_50_12_rerun": false,
+  "runtime_file_IO_during_pure_tests": 0,
+  "title_plan_addresses": {
+    "v06-522-537": [
+      {
+        "path": "translation/en/units/SU-000531.json",
+        "pointer": "/chapter_title_en"
+      }
+    ],
+    "v08-907-922": [
+      {
+        "path": "translation/en/units/SU-000912.json",
+        "pointer": "/chapter_title_en"
+      }
+    ]
+  }
+}

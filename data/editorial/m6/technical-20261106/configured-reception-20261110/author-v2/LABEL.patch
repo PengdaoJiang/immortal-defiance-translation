@@ -1,0 +1,5 @@
+--- a/receive_rolling_slices.py
++++ b/receive_rolling_slices.py
+@@ -285 +285 @@
+-    preserved = 'unit_titles_unselected_full_notes_source_bindings_presentation_draft_status_preserved' if note_replacements else ('unselected_unit_titles_and_notes_source_bindings_presentation_draft_status_preserved' if notes_additions else ('unselected_unit_titles_full_notes_source_bindings_presentation_draft_status_preserved' if title_changes else 'unit_titles_full_notes_source_bindings_presentation_draft_status_preserved'))
++    preserved = ('unselected_unit_titles_and_notes_source_bindings_presentation_draft_status_preserved' if title_changes else 'unit_titles_unselected_full_notes_source_bindings_presentation_draft_status_preserved') if note_replacements else ('unselected_unit_titles_and_notes_source_bindings_presentation_draft_status_preserved' if notes_additions else ('unselected_unit_titles_full_notes_source_bindings_presentation_draft_status_preserved' if title_changes else 'unit_titles_full_notes_source_bindings_presentation_draft_status_preserved'))
