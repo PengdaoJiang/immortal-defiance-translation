@@ -75,7 +75,7 @@ V02 SU85—92／417段、V03 SU149—156／537段、V05 SU412—419／520段已�
 | TR-V12 | 首片SU1785—1788／217段已裁并安装四改，见 `v12/installation-1785-1788-20261106.md` | SU1789—1792／214段既有最终A `/root/m6_v01_counter_astra`的准确三改及211保留已安装当前draft，见 `v12/installation-1789-1792-20261109.md`；0新必修/hold。本卷累计8单元431段、7处en改动；下一片1793起未派发。有效标题/境名/P50及九宗后继和十四整注继承，1788接当前稿 |
 | TR-V13 | 首片SU1992—1995／221段已裁并安装八改，见 `v13/installation-1992-1995-20261106.md`；五度量必修关闭 | 27旧有效联合、1992P24/1994P61准确后继和十一整注/原缺注态保留；末卷三源疑未关闭，下一片1996起未派发 |
 
-本轮本地累计407单元、24232源段已完成独立终裁并写入当前稿（TR-V01、TR-V03为approved，其余已装片为draft），按全书120697源段计落稿覆盖20.08%；实际527处en改动、1处完整notes新增。不等于全卷或M6正式接受。SU17P2、128P35、139P33、146P51、195P33、200P101、403P72、408P54、459P27、879P35、V10三锚及V13五度量锚已终裁并安装关闭。旧说明误记按各C/A明确限用，旧原件不改，未重开整命名/源阶段。
+本轮本地累计423单元、25109源段已完成独立终裁并写入当前稿（TR-V01、TR-V03为approved，其余已装片为draft），按全书120697源段计落稿覆盖20.80%；实际538处en改动、1处完整notes新增。不等于全卷或M6正式接受。SU17P2、128P35、139P33、146P51、195P33、200P101、403P72、408P54、459P27、879P35、V10三锚及V13五度量锚已终裁并安装关闭。旧说明误记按各C/A明确限用，旧原件不改，未重开整命名/源阶段。
 
 本轮本地已安装片段均保留准确最终after，各自有效scoped QA直接复用，保护源/M5/台账/完整注。V08/V12共626段已在2dc远端；新V02/V03/V05共1474段与V04共524段已本地准确安装，不再列作待裁。87P27、414P31、202P11均由真实新局部P/C及各整片A闭合，旧锁不改。下表保留11月6日停工来源，当前以本日安装记录为准。旧辅助继续停止，仅当前新出口及所派真实新角色施工。
 
@@ -113,7 +113,7 @@ V02 SU85—92／417段、V03 SU149—156／537段、V05 SU412—419／520段已�
 
 2026-11-09当前汇总候选截止本地 `56f3c0484ff73e37a6f7269b39e94695b47ac8f2`：283单元/15682段（12.99%）已逐片独立终裁安装，345处en改动、1处完整notes新增、153个unit文件、39片。V01全56单元/1951段逐片覆盖已齐；真实整卷综合P `/root/integrate_optimized_mainline/produce_v01_volume_synthesis` 正在处理完整组合及跨片连续性，之后仍需真实独立C/A和正式卷收据，十三卷状态没有提前批准。
 
-当前滚动工作：V02已装至125，69单元3541段逐片覆盖，整卷P/C已真实首冻，`/root/continue_m6_reading/adjudicate_v02_volume` 正在独立整卷A，正式仍not-started。V03已装至185，60单元4164段已在692d5200d经真实整卷P/C/A及一次approved scoped QA正式approved；15新after和86旧after、两完整注及P57零改条件保留，实际原P已完成接回。V04已装至240，225—240的11改/961留已准确安装；新241—256的P/C已冻11改/866留，由 `/root/continue_m6_reading/adjudicate_v04_241_256` 独立A。U088四次书题斜体仅在原精确SU216P38/P43载体和原offline见证内闭合，native不支持且不冒当前认证。V05已装至457，全67单元4267段已逐片覆盖，尾452—457的3改/408留已在671ad1c6a安装，完整生产注及乾风源疑保留；原P已完成接回，`/root/continue_m6_reading/produce_v05_volume` 正在真实整卷P，独立C/A及接收仍待，正式not-started。V06已装至489，474—489的25改/983留已安装；新490—505的34改/875留P/C已冻，`/root/continue_m6_reading/adjudicate_v06_490_505` 正在独立A。V07已装至659，新连续660—675的940段由 `/root/continue_m6_reading/produce_v07_660_675` 真实P审读；V08至890、V09至1130、V10至1475、V11至1611、V12至1792、V13至1995的既有真实分片安装保持。旧任务不恢复；除V01/V03以外的已装片仍draft，片级覆盖不冒整卷批准。
+当前滚动工作：V02已装至125，69单元3541段逐片覆盖，整卷P/C已真实首冻，`/root/continue_m6_reading/adjudicate_v02_volume` 正在独立整卷A，正式仍not-started。V03已装至185，60单元4164段已在692d5200d经真实整卷P/C/A及一次approved scoped QA正式approved；15新after和86旧after、两完整注及P57零改条件保留，实际原P已完成接回。V04已装至256，241—256经真实新独立A准确安装11改/866留、16单元877段，完整源疑/notes与文化边界保留；下一片257—272待新P。U088四次书题斜体仅在原精确SU216P38/P43载体和原offline见证内闭合，native不支持且不冒当前认证。V05已装至457，全67单元4267段已逐片覆盖，尾452—457的3改/408留已在671ad1c6a安装，完整生产注及乾风源疑保留；原P已完成接回，`/root/continue_m6_reading/produce_v05_volume` 正在真实整卷P，独立C/A及接收仍待，正式not-started。V06已装至489，474—489的25改/983留已安装；新490—505的34改/875留P/C已冻，`/root/continue_m6_reading/adjudicate_v06_490_505` 正在独立A。V07已装至659，新连续660—675的940段由 `/root/continue_m6_reading/produce_v07_660_675` 真实P审读；V08至890、V09至1130、V10至1475、V11至1611、V12至1792、V13至1995的既有真实分片安装保持。旧任务不恢复；除V01/V03以外的已装片仍draft，片级覆盖不冒整卷批准。
 
 native已热对齐当前134个不同target至c660d7b9e4addc256e0f5b8256ca8d71746a53ad；本日新增130处共135.771秒，八份增量pack总1650235B，必要host/checkpoint/journal895979B。日常0cold、0全源重建、0全库QA、0query-cache增长；新实例一次完整准入不因此省略，未知未来操作不能冒已支持。P57真实零改由领域判断保留，不制造native写入。
 
@@ -182,3 +182,7 @@ Drive最近已下载核SHA的231916B增量至440e197，覆盖253单元，依赖0
 2026-11-10T01:33Z V05卷尾SU452–457准确安装：3改408留、6单元411段，累计407单元24232段527处en改/1整注新增，20.08%覆盖。V05分片已覆盖全卷391–457但整卷仍须新真实P/C/A，不能冒整卷批准。A首冻至安装221.461787秒；一次scoped QA、安装零重复QA，完整生产注与457P20乾风源疑保留，C摘要“止/亲自前来”由实际A收窄为源“合/送请柬”，正确正文不添修订。正文正式卷仍2/13；Drive待原频率下一包，native历史307非当前；GitHub未上传。
 
 2026-11-10T02:19:52.703257+00:00 Drive沿原频率接续备份已上传、重新下载逐成员核SHA：407单元24232段、527处en改/1整注新增、正文正式2/13（V01/V03）；cut3e6c25b09bfc3530eebf93c84d073921212362ad，fileIDprivate-drive-39d186290d1d2911f9，1546979B，SHA256 d6516e68612caf6aeae3f9397ae459bd096a52a28f9fcb633f199449ef097a69。依赖前401包private-drive-624697be74b7046b8a与cut7f77b6b9。114变更文件/230Git对象，包含V03正式整卷与V05尾片、真实C原件及单一出口接管；未冻结新辅助草稿不纳入。目录/文件仅当前账户owner未共享。传输期间V02整卷A、V04/V06片A与V05整卷P/V07新片P持续；GitHub未主动上传，native历史307非当前。
+
+2026-11-10T02:36:40+00:00 v04-241-256 exact reception: sole outlet `/root/continue_m6_reading` received actual A `data/editorial/m6/v04/adjudication-241-256-continuation-20261110/output-locks.json`; 16 new units/877 paragraphs, 11 exact en changes/866 retained, full titles/notes/source/TIDs/presentation/draft states preserved. Current cumulative 423 units/25109 source paragraphs/538 en changes/1 complete-note additions. No whole-volume/M6 approval or M7. Prior native projection is not current; V04 presentation unsupported. Installation evidence `data/editorial/m6/v04/installation-241-256-continuation-20261110.md`. No helper commit, GitHub/Drive or native write.
+
+2026-11-10T02:36:40+00:00 V04 241—256已准确接收：累计423单元25109段（20.80%），538处en改/1整注新增；A首冻后70.243137秒安装，一次scoped QA、安装零重复QA。正式正文卷仍2/13；新片晚于Drive407 cut，沿原频率下包保存，不冒已备份；GitHub未上传。
