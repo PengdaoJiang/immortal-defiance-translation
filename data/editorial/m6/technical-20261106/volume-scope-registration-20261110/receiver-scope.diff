@@ -1,0 +1,20 @@
+--- a/receive_volume.py
++++ b/receive_volume.py
+@@ -23,7 +23,7 @@
+ 
+ sys.dont_write_bytecode = True
+ Path = pathlib.Path
+-WRITER = '/root/continue_m6_reading'
++WRITER = '/root/advance_translation_m6'
+ INDEX_SHA = '9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca'
+ INDEX_BYTES = 539241
+ FORMAT = 'reviewed-volume-reception-byte-set/v1'
+@@ -177,7 +177,7 @@
+         strict_count(code[key], key, positive=True)
+     scope = contract['scope']
+     need(type(scope) is dict and set(scope) == {'scope_id', 'kind', 'volume_id', 'source_unit_ids'}
+-         and scope['kind'] == 'volume' and scope['volume_id'] in ('V02', 'V03', 'V05')
++         and scope['kind'] == 'volume' and scope['volume_id'] in ('V02', 'V03', 'V04', 'V05', 'V06')
+          and scope['scope_id'] == 'TR-' + scope['volume_id'], 'supported exact volume scope')
+     units = scope['source_unit_ids']
+     need(type(units) is list and units and all(type(x) is str and re.fullmatch('SU-[0-9]{6}', x)
