@@ -1,0 +1,96 @@
+test_bootstrap_stale_HEAD_and_launch_before_import (__main__.IndependentReuseTests.test_bootstrap_stale_HEAD_and_launch_before_import) ... ok
+test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer (__main__.IndependentReuseTests.test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer) ... 
+  test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer (__main__.IndependentReuseTests.test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer) (kind='head') ... ERROR
+  test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer (__main__.IndependentReuseTests.test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer) (kind='prestate') ... ERROR
+  test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer (__main__.IndependentReuseTests.test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer) (kind='payload') ... ERROR
+  test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer (__main__.IndependentReuseTests.test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer) (kind='qa') ... ERROR
+test_mock_apply_real_writer_success_zero_QA (__main__.IndependentReuseTests.test_mock_apply_real_writer_success_zero_QA) ... ERROR
+test_mock_apply_real_writer_verifier_Exception_restores_all_bytes (__main__.IndependentReuseTests.test_mock_apply_real_writer_verifier_Exception_restores_all_bytes) ... ERROR
+test_real_V03_selected_retention_address_shape_only (__main__.IndependentReuseTests.test_real_V03_selected_retention_address_shape_only) ... ok
+test_real_frozen_P_member_ownership_diagnostic (__main__.IndependentReuseTests.test_real_frozen_P_member_ownership_diagnostic) ... ok
+test_status_subject_semantics_and_complete_notes (__main__.IndependentReuseTests.test_status_subject_semantics_and_complete_notes) ... ok
+
+======================================================================
+ERROR: test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer (__main__.IndependentReuseTests.test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer) (kind='head')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 297, in test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer
+    self.apply_fixture(Path(temp), drift=kind)
+  File "[historical staging path omitted]", line 217, in apply_fixture
+    receipts.append(dict(zip(p.TASK_RECEIPT_HEADER, [c['receipt_ids'][i], c['roles'][i]['task_id'],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zip() argument 2 is shorter than argument 1
+
+======================================================================
+ERROR: test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer (__main__.IndependentReuseTests.test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer) (kind='prestate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 297, in test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer
+    self.apply_fixture(Path(temp), drift=kind)
+  File "[historical staging path omitted]", line 217, in apply_fixture
+    receipts.append(dict(zip(p.TASK_RECEIPT_HEADER, [c['receipt_ids'][i], c['roles'][i]['task_id'],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zip() argument 2 is shorter than argument 1
+
+======================================================================
+ERROR: test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer (__main__.IndependentReuseTests.test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer) (kind='payload')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 297, in test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer
+    self.apply_fixture(Path(temp), drift=kind)
+  File "[historical staging path omitted]", line 217, in apply_fixture
+    receipts.append(dict(zip(p.TASK_RECEIPT_HEADER, [c['receipt_ids'][i], c['roles'][i]['task_id'],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zip() argument 2 is shorter than argument 1
+
+======================================================================
+ERROR: test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer (__main__.IndependentReuseTests.test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer) (kind='qa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 297, in test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer
+    self.apply_fixture(Path(temp), drift=kind)
+  File "[historical staging path omitted]", line 217, in apply_fixture
+    receipts.append(dict(zip(p.TASK_RECEIPT_HEADER, [c['receipt_ids'][i], c['roles'][i]['task_id'],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zip() argument 2 is shorter than argument 1
+
+======================================================================
+ERROR: test_mock_apply_real_writer_success_zero_QA (__main__.IndependentReuseTests.test_mock_apply_real_writer_success_zero_QA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 286, in test_mock_apply_real_writer_success_zero_QA
+    calls = self.apply_fixture(Path(temp))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 217, in apply_fixture
+    receipts.append(dict(zip(p.TASK_RECEIPT_HEADER, [c['receipt_ids'][i], c['roles'][i]['task_id'],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zip() argument 2 is shorter than argument 1
+
+======================================================================
+ERROR: test_mock_apply_real_writer_verifier_Exception_restores_all_bytes (__main__.IndependentReuseTests.test_mock_apply_real_writer_verifier_Exception_restores_all_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 292, in test_mock_apply_real_writer_verifier_Exception_restores_all_bytes
+    self.apply_fixture(Path(temp), fail_verify=True)
+  File "[historical staging path omitted]", line 217, in apply_fixture
+    receipts.append(dict(zip(p.TASK_RECEIPT_HEADER, [c['receipt_ids'][i], c['roles'][i]['task_id'],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zip() argument 2 is shorter than argument 1
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.027s
+
+FAILED (errors=6)
+{
+  "candidate": "[historical staging path omitted]",
+  "bytes": 53504,
+  "sha256": "93e969af935933a1dc3cdac3212e2f67d7383c610c3a57c47bcc5b0d620d103e",
+  "authenticated_head_at_import": "a1ca4a6187c92e4b358520c975fa0687d916cc01",
+  "authenticated_pipeline": {
+    "scripts_tree": "fe8ceb9c8743fd8acc4691f8d88d59db8fae5859",
+    "source_files": 75,
+    "source_bytes": 3091041
+  },
+  "fresh_pycache_prefix": "[historical staging path omitted]"
+}
+F1 reproduced: authentic real P input member rejected solely because root member omits optional git_blob.

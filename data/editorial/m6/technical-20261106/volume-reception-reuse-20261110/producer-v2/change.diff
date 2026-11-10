@@ -1,0 +1,27 @@
+--- volume-reception-reuse-20261110/receive_volume.py	2026-11-10 09:39:43.512509883 +0900
++++ volume-reception-reuse-20261110/v2/receive_volume.py	2026-11-10 09:44:08.819896232 +0900
+@@ -261,6 +261,15 @@
+             left['sha256'].lower() == right['sha256'].lower())
+ 
+ 
++def same_frozen_input_member(member, external):
++    """Own-output membership is content identity; external Git pin is separate."""
++    return (type(member) is dict and type(external) is dict and
++            all(member.get(k) == external.get(k) for k in ('path', 'bytes')) and
++            type(member.get('sha256')) is str and type(external.get('sha256')) is str and
++            member['sha256'].lower() == external['sha256'].lower() and
++            ('git_blob' not in member or member['git_blob'] == external.get('git_blob')))
++
++
+ def verify_row(snapshot, repo, row):
+     snapshot.verify(row)
+     need(snapshot.ref(row['path']) == row['git_blob'], 'external domain Git-blob pin mismatch')
+@@ -586,7 +595,7 @@
+         verify_row(snapshot, repo, CONTRACT['roles'][i]['input_lock'])
+         governance.verify_handoff_files(root, kind='outputs', workspace_root=repo)
+         outputs = root.get('outputs', root.get('files'))
+-        need(type(outputs) is list and sum(same_row(row, CONTRACT['roles'][i]['input_lock'])
++        need(type(outputs) is list and sum(same_frozen_input_member(row, CONTRACT['roles'][i]['input_lock'])
+              for row in outputs) == 1, 'one exact frozen role input lock required')
+         frozen = datetime.fromisoformat(root['first_frozen_at_utc'].replace('Z', '+00:00'))
+         need(frozen.tzinfo is not None and created >= frozen, 'receipt time predates role freeze')

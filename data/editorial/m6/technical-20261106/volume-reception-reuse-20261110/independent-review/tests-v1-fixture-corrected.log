@@ -1,0 +1,48 @@
+test_bootstrap_stale_HEAD_and_launch_before_import (__main__.IndependentReuseTests.test_bootstrap_stale_HEAD_and_launch_before_import) ... ok
+test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer (__main__.IndependentReuseTests.test_mock_apply_HEAD_prestate_payload_QA_drift_before_writer) ... ok
+test_mock_apply_real_writer_success_zero_QA (__main__.IndependentReuseTests.test_mock_apply_real_writer_success_zero_QA) ... ok
+test_mock_apply_real_writer_verifier_Exception_restores_all_bytes (__main__.IndependentReuseTests.test_mock_apply_real_writer_verifier_Exception_restores_all_bytes) ... ok
+test_real_V03_selected_retention_address_shape_only (__main__.IndependentReuseTests.test_real_V03_selected_retention_address_shape_only) ... ok
+test_real_frozen_P_member_ownership_diagnostic (__main__.IndependentReuseTests.test_real_frozen_P_member_ownership_diagnostic) ... ok
+test_status_subject_semantics_and_complete_notes (__main__.IndependentReuseTests.test_status_subject_semantics_and_complete_notes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.057s
+
+OK
+{
+  "candidate": "[historical staging path omitted]",
+  "bytes": 53504,
+  "sha256": "93e969af935933a1dc3cdac3212e2f67d7383c610c3a57c47bcc5b0d620d103e",
+  "authenticated_head_at_import": "a1ca4a6187c92e4b358520c975fa0687d916cc01",
+  "authenticated_pipeline": {
+    "scripts_tree": "fe8ceb9c8743fd8acc4691f8d88d59db8fae5859",
+    "source_files": 75,
+    "source_bytes": 3091041
+  },
+  "fresh_pycache_prefix": "[historical staging path omitted]"
+}
+{
+  "installed": true,
+  "head_unchanged": "1111111111111111111111111111111111111111",
+  "scope_id": "TR-V03",
+  "subject_sha256": "DA62734BC95E231D9F0537C5E0553EDF54E8F88DB414ACB2A1462CE40831754F",
+  "receipt_ids": [
+    "RCP-20990101-0001",
+    "RCP-20990101-0002",
+    "RCP-20990101-0003"
+  ],
+  "counts": {
+    "units": 2,
+    "paragraphs": 2,
+    "changed_en": 0,
+    "changed_unit_files": 0,
+    "present_segment_notes": 1,
+    "missing_segment_notes": 1,
+    "retained_installed_afters": 0,
+    "receipts": 3,
+    "formal_payloads": 5
+  },
+  "installation_record": "Separate record remains the sole parent responsibility."
+}
+F1 reproduced: authentic real P input member rejected solely because root member omits optional git_blob.
