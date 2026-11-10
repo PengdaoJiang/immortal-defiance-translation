@@ -14,6 +14,11 @@ FIELD = re.compile(r'/segments/(0|[1-9][0-9]*)/(en|notes)\Z')
 ROLES = {'producer': 'producer_task_id', 'counter-reviewer': 'counter_reviewer_task_id', 'adjudicator': 'adjudicator_task_id'}
 ALIASES = {'files', 'C_task_id', 'P_task_id', 'worker', 'producer', 'canonical_task_id', 'counter_task_id', 'P_root', 'exact_producer_root', 'target_inputs', 'complete_locked_P_C_chain'}
 LIMIT = 1024 * 1024  # Per file, including oversized-input detection; at most four files.
+FINAL_STATUSES = {
+    'completed-final-literary-adjudication; exact selected candidate accepted; not installed',
+    'completed-final-literary-adjudication; exact selected whole-volume candidate accepted; not installed',
+    'final-A-accepted-exact-candidate-with-stated-limits-ready-for-root-formal-reception',
+}
 
 
 class NotApplicable(ValueError):
@@ -103,6 +108,8 @@ def check(repository, root, role, task, pairs):
         root_doc = document(read(root))
         identity(root_doc, role, task, root=True)
         need(type(root_doc.get('status')) is str and bool(root_doc['status'].strip()), 'explicit status string')
+        if role == 'adjudicator':
+            need(root_doc['status'] in FINAL_STATUSES, 'unsupported final adjudicator status')
         outputs = root_doc.get('outputs')
         need(type(outputs) is list, 'identity row list')
         if len(outputs) > 3:

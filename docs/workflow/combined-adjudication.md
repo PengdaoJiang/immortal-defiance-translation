@@ -7,9 +7,10 @@ prefilled author attestations. V05 uses its actual analogous old6/local1 paths
 and role IDs. Never copy or rewrite the P payloads or frozen P/C originals.
 
 Final output-lock `/format` is exactly `combined-final-adjudication/v1`.
-`/status` is exactly either:
+`/status` is exactly one of:
 
 - `completed-final-literary-adjudication; exact selected candidate accepted; not installed`
+- `completed-final-literary-adjudication; exact selected whole-volume candidate accepted; not installed`
 - `final-A-accepted-exact-candidate-with-stated-limits-ready-for-root-formal-reception`
 
 Only the actual A records its own `/author_confirmation/confirmed_by`,
@@ -283,8 +284,9 @@ Exit 1 reports a local shape issue. More than three children yields exit 2,
 `applicable: false`, after reading only the root; this is not literary rejection.
 Exit 0 means only no checked local shape issue: canonical fields/types,
 dispatched-ID equality, pointer spelling and own child byte identities.
-Unfinished statuses, nonzero pending counters and false author statements can
-have valid types. Task syntax is not authentication. External pointer bounds,
+Unfinished P/C status strings can pass the nonempty check; canonical A status
+must exactly match one of the three final values above. Nonzero pending counters
+and false author statements can still have valid types. Task syntax is not authentication. External pointer bounds,
 selected-row membership, source/base identities, actual reading, literary
 quality, acceptance and installation remain unchecked. Roles still personally
 read, read back and first-freeze; the unchanged existing receiver and one

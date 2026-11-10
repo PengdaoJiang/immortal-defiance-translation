@@ -1,0 +1,250 @@
+{
+  "scope": "candidate only; structure, never literary acceptance",
+  "candidate_code": {
+    "combined_adjudication.py": {
+      "bytes": 67166,
+      "sha256": "ce4a0f54b5579a3e2b3a0e86f3055d4707b697ee9136719d1a57e8554707514e",
+      "baseline_bytes": 67058,
+      "baseline_sha256": "7047663dc71ce57a0bce1ff59e0db5a70b1c8fa1ea5b7d760ea33879f16bb3b7"
+    },
+    "check_role_draft.py": {
+      "bytes": 18376,
+      "sha256": "61fe17ef00d84818449d5b8cac4dea10245f039b3024ddefd852c82be406c2f7",
+      "baseline_bytes": 17932,
+      "baseline_sha256": "cf9a658de184c34efb54bf0897465c426ce7cb0bcfb833d501480f300dc6cd46"
+    }
+  },
+  "patch": {
+    "bytes": 1964,
+    "sha256": "c89d7d18e6afec5863ee7c24f678ddb94d08a3bbad2e4c01286a2001ecc720f0"
+  },
+  "assertions": {
+    "combined_AST_except_FINAL_STATUSES_unchanged": true,
+    "combined_status_delta_exactly_one": true,
+    "checker_AST_except_identical_status_constant_and_A_only_guard_unchanged": true,
+    "checker_and_reader_finite_status_values_equal": true,
+    "P_C_existing_nonempty_logic_unchanged": true,
+    "candidate_syntax_compiled_without_bytecode": true,
+    "original_four_files_before_after_identical": true,
+    "formal_two_scripts_before_after_identical": true,
+    "no_actual_prepare_QA_install_governance_index_or_git_operations": true,
+    "all_cases_dependency_files_read_zero": true,
+    "all_cases_acceptance_checked_false": true,
+    "all_cases_author_statements_verified_false": true,
+    "all_unexpected_open_attempts_rejected": true
+  },
+  "allowed_statuses": [
+    "completed-final-literary-adjudication; exact selected candidate accepted; not installed",
+    "completed-final-literary-adjudication; exact selected whole-volume candidate accepted; not installed",
+    "final-A-accepted-exact-candidate-with-stated-limits-ready-for-root-formal-reception"
+  ],
+  "original_four_files": {
+    "data/editorial/m6/v04/volume-adjudication-20261110/output-locks.json": {
+      "bytes": 12698,
+      "sha256": "ac966cc2fc2d936b789921bc2757c253e3b08c85fb2f42205e35f011811f8b44"
+    },
+    "data/editorial/m6/v04/volume-adjudication-20261110/adjudication.md": {
+      "bytes": 27722,
+      "sha256": "3a736e1bf51527a9632e53271e911fc56ec3d7e50804f1e374e2b0637dc9b3cd"
+    },
+    "data/editorial/m6/v04/volume-adjudication-20261110/reading-scope.md": {
+      "bytes": 12602,
+      "sha256": "c694a6356f8c7cc6f622b6affd60f7efd6917d1389967d0126f1644bc6f33adc"
+    },
+    "data/editorial/m6/v04/volume-adjudication-20261110/input-locks.json": {
+      "bytes": 160955,
+      "sha256": "cfaf0e2485e3a4808e25349c5e81d8ac474aa67cd96b5acab8a026c1709c5a9b"
+    }
+  },
+  "cases": [
+    {
+      "case": "A whole-volume exact status, real four-file synthetic I/O",
+      "issues": [],
+      "logical_read_files": 4,
+      "logical_read_bytes": 2534
+    },
+    {
+      "case": "A exact allowed completed-final-literary-adjudication; exact selected candidate accepted; not installed",
+      "issues": [],
+      "logical_read_files": 4,
+      "logical_read_bytes": 2521
+    },
+    {
+      "case": "A exact allowed final-A-accepted-exact-candidate-with-stated-limits-ready-for-root-formal-reception",
+      "issues": [],
+      "logical_read_files": 4,
+      "logical_read_bytes": 2517
+    },
+    {
+      "case": "A rejects unknown",
+      "issues": [
+        "unsupported final adjudicator status"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1600
+    },
+    {
+      "case": "A rejects misspelled",
+      "issues": [
+        "unsupported final adjudicator status"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1690
+    },
+    {
+      "case": "A rejects trailing whitespace",
+      "issues": [
+        "unsupported final adjudicator status"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1692
+    },
+    {
+      "case": "A rejects empty",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1591
+    },
+    {
+      "case": "A rejects whitespace",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1596
+    },
+    {
+      "case": "A rejects null",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1593
+    },
+    {
+      "case": "A rejects boolean",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1593
+    },
+    {
+      "case": "A rejects integer",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1590
+    },
+    {
+      "case": "A rejects float",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1592
+    },
+    {
+      "case": "A rejects list",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1591
+    },
+    {
+      "case": "A rejects object",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1591
+    },
+    {
+      "case": "A rejects list containing allowed",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 1693
+    },
+    {
+      "case": "producer permits unfinished nonempty status",
+      "issues": [],
+      "logical_read_files": 4,
+      "logical_read_bytes": 970
+    },
+    {
+      "case": "producer rejects empty",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 613
+    },
+    {
+      "case": "producer rejects whitespace",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 616
+    },
+    {
+      "case": "producer rejects wrong type",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 616
+    },
+    {
+      "case": "counter-reviewer permits unfinished nonempty status",
+      "issues": [],
+      "logical_read_files": 4,
+      "logical_read_bytes": 1313
+    },
+    {
+      "case": "counter-reviewer rejects empty",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 825
+    },
+    {
+      "case": "counter-reviewer rejects whitespace",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 828
+    },
+    {
+      "case": "counter-reviewer rejects wrong type",
+      "issues": [
+        "explicit status string"
+      ],
+      "logical_read_files": 1,
+      "logical_read_bytes": 828
+    }
+  ],
+  "cost_boundary": "Measured explicit payload reads/writes and elapsed wall time of this runner. Includes candidate creation, AST checks, original four-file before/after hashes, one physical tiny four-file fixture, in-memory variants, and final formal-script reread. Excludes prior instruction/code inspection, Python/stdlib/interpreter/metadata I/O, runner-script creation/read, and tool overhead. In-memory logical reads are reported separately; not OS total I/O. No full-repository scan.",
+  "costs": {
+    "physical_payload_read_operations": 18,
+    "physical_payload_read_bytes": 686010,
+    "physical_payload_unique_files": 12,
+    "in_memory_read_operations": 34,
+    "in_memory_read_bytes": 31059,
+    "candidate_code_and_patch_written_bytes": 87506,
+    "fixture_files": 4,
+    "fixture_bytes": 2534,
+    "seconds_to_validation_complete": 0.2494155429303646
+  },
+  "scratch_runner": "[historical staging path omitted]",
+  "unused_pycache_prefix": "[historical staging path omitted]",
+  "legacy_root_precheck": "Historical actual root local_draft_structure_check.invocations=0: optional precheck was omitted, not executed and missed. This task did not call check() on that legacy root. Future canonical drafts only get the finite-status guard."
+}

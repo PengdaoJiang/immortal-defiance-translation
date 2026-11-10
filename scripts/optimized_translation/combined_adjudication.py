@@ -18,6 +18,7 @@ PINNED_SOURCE_INDEX_SHA256 = '9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5
 FINAL_STATUSES = {
     'final-A-accepted-exact-candidate-with-stated-limits-ready-for-root-formal-reception',
     'completed-final-literary-adjudication; exact selected candidate accepted; not installed',
+    'completed-final-literary-adjudication; exact selected whole-volume candidate accepted; not installed',
 }
 TARGET = re.compile(r'translation/en/units/(SU-[0-9]{6})\.json\Z')
 CHANGE = re.compile(r'/changes/(0|[1-9][0-9]*)\Z')

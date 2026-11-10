@@ -1,0 +1,163 @@
+{
+  "result": "PASS_NARROW_TECHNICAL_REVIEW_ONLY",
+  "reviewer": "/root/continue_m6_project/review_v04_status_contract",
+  "candidate": "v04-final-status-candidate-20261110",
+  "candidate_baselines_and_hashes_match_author": true,
+  "candidate_exact_text_delta_and_AST_assertions": true,
+  "candidate_code_growth_bytes": 552,
+  "candidate_syntax_compiled_without_bytecode": true,
+  "combined_existing_rejection_guards_AST_unchanged": true,
+  "combined_isolated_status_predicate_cases": 4,
+  "optional_checker_full_function_virtual_cases": [
+    {
+      "case": "A exact completed-final-literary-adjudication; exact selected candidate accepted; not installed",
+      "pass": true,
+      "issues": [],
+      "own_virtual_reads": 4,
+      "own_virtual_read_bytes": 2545
+    },
+    {
+      "case": "A exact completed-final-literary-adjudication; exact selected whole-volume candidate accepted; not installed",
+      "pass": true,
+      "issues": [],
+      "own_virtual_reads": 4,
+      "own_virtual_read_bytes": 2558
+    },
+    {
+      "case": "A exact final-A-accepted-exact-candidate-with-stated-limits-ready-for-root-formal-reception",
+      "pass": true,
+      "issues": [],
+      "own_virtual_reads": 4,
+      "own_virtual_read_bytes": 2541
+    },
+    {
+      "case": "A unknown still rejected",
+      "pass": true,
+      "issues": [
+        "unsupported final adjudicator status"
+      ],
+      "own_virtual_reads": 1,
+      "own_virtual_read_bytes": 1638
+    },
+    {
+      "case": "A list type rejected before membership",
+      "pass": true,
+      "issues": [
+        "explicit status string"
+      ],
+      "own_virtual_reads": 1,
+      "own_virtual_read_bytes": 1716
+    },
+    {
+      "case": "A empty rejected before membership",
+      "pass": true,
+      "issues": [
+        "explicit status string"
+      ],
+      "own_virtual_reads": 1,
+      "own_virtual_read_bytes": 1614
+    },
+    {
+      "case": "P arbitrary nonempty unchanged",
+      "pass": true,
+      "issues": [],
+      "own_virtual_reads": 4,
+      "own_virtual_read_bytes": 1023
+    },
+    {
+      "case": "C arbitrary nonempty unchanged",
+      "pass": true,
+      "issues": [],
+      "own_virtual_reads": 4,
+      "own_virtual_read_bytes": 1385
+    },
+    {
+      "case": "P empty rejected unchanged",
+      "pass": true,
+      "issues": [
+        "explicit status string"
+      ],
+      "own_virtual_reads": 1,
+      "own_virtual_read_bytes": 654
+    },
+    {
+      "case": "C null rejected unchanged",
+      "pass": true,
+      "issues": [
+        "explicit status string"
+      ],
+      "own_virtual_reads": 1,
+      "own_virtual_read_bytes": 881
+    }
+  ],
+  "virtual_fixture_files_per_case": 4,
+  "physical_fixture_files_written": 0,
+  "virtual_read_total_bytes": 16555,
+  "original_A_root_only": {
+    "bytes": 12698,
+    "sha256": "ac966cc2fc2d936b789921bc2757c253e3b08c85fb2f42205e35f011811f8b44",
+    "status": "completed-final-literary-adjudication; exact selected whole-volume candidate accepted; not installed",
+    "local_draft_structure_check_invocations": 0,
+    "canonical_new_draft_schema": false,
+    "checker_called_on_original": false,
+    "original_input_manifest_read": false
+  },
+  "author_evidence_reviewed": {
+    "reported_cases": 23,
+    "runner_source_inspected": true,
+    "runner_reexecuted": false,
+    "report_and_validation_consistent": true
+  },
+  "receiver_identity_only_proposals": [
+    {
+      "receiver": "../volume-scope-candidate-20261110/receive_volume.py",
+      "constant": "WRITER",
+      "baseline_bytes": 67274,
+      "baseline_sha256": "12be9a167e6724c7b363adea0b6eae647efe687d5b8c61b98ff790f3b5b4788c",
+      "proposed_bytes": 67271,
+      "proposed_sha256": "abcf027552292916fda3bed427ec67e78bb7b6db1cd585d365aacbd133f001da",
+      "one_literal_only": true,
+      "AST_except_identity_constant_identical": true,
+      "runtime_import_or_invocation": false
+    },
+    {
+      "receiver": "../advance-v07-820-reception-20261110/receive_rolling_slices.py",
+      "constant": "OUTLET",
+      "baseline_bytes": 50629,
+      "baseline_sha256": "843f9d33c4e05fe498476d00bb2c912477ffd13b373b83c1625f3eea28ab0aa8",
+      "proposed_bytes": 50626,
+      "proposed_sha256": "758c428d7a41208baac4f95e0da9109756a2e04f140365dca0264d0f83b96a29",
+      "one_literal_only": true,
+      "AST_except_identity_constant_identical": true,
+      "runtime_import_or_invocation": false
+    }
+  ],
+  "scope_limits": {
+    "real_prepare": 0,
+    "real_QA": 0,
+    "receiver_invocations": 0,
+    "source_or_native_or_whole_corpus": 0,
+    "formal_script_writes": 0,
+    "original_A_writes": 0,
+    "git_commands": 0,
+    "remote_actions": 0,
+    "helpers_spawned": 0
+  },
+  "bounded_payload_reads_this_runner": {
+    "operations": 15,
+    "bytes": 485643,
+    "unique_files": 11,
+    "exclusions": "Prior targeted inspection reads, Python/stdlib/metadata I/O, shell/tool overhead, and final report writes. Not whole-task or OS-wide I/O."
+  },
+  "seconds_to_validation": 0.34184673393610865,
+  "documentation_proposal": {
+    "path": "docs/workflow/combined-adjudication.md",
+    "baseline_bytes": 18865,
+    "baseline_sha256": "f6da3769f48de5c9c9504a51e87f727d1f03d27e714b801a7d296c7c463e9534",
+    "proposed_bytes": 19089,
+    "proposed_sha256": "320f512011652575fc1571583abd6eeabe99e01a0eef7084157310d204ae60ed",
+    "two_replacements_only": true,
+    "applied": false
+  },
+  "reviewed_at_utc": "2026-11-10T18:31:34.474630+00:00"
+}
