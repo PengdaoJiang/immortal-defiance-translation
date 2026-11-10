@@ -152,6 +152,70 @@ def _index(snapshot, index_path, index_sha256):
     return index
 
 
+def _title_delta(snapshot, component, plock, poutputs, pedges, cedges,
+                 bases, index, producer, delta_paths):
+    """One observed separate title original, explicitly selected by real A.
+
+    The P root declares its exact own output. C and A directly select those
+    bytes. Omission is a failure, never permission to install body-only.
+    """
+    candidate = plock.get('candidate', {})
+    b.need(type(candidate) is dict, 'P candidate declaration')
+    declared = candidate.get('title_change_file')
+    title_outputs = [path for path in poutputs if path.endswith('/title-change.json')]
+    selected_fields = {'title_change_file', 'accepted_title_change_pointers'}
+    if declared is None:
+        b.need(not title_outputs and not (selected_fields & set(component)), 'undeclared or unselected separate title output')
+        return None
+    b.need(selected_fields <= component.keys(), 'A must explicitly select declared P title candidate')
+    row = component['title_change_file']
+    b.need(type(row) is dict and type(declared) is dict and {'path', 'bytes', 'sha256'} <= row.keys() and {'path', 'bytes', 'sha256'} <= declared.keys() and _same(row, declared), 'A title selection must match declared P original')
+    selected = _rows(snapshot, [row], 'selected title delta')
+    path = next(iter(selected))
+    b.need(title_outputs == [path] and path not in delta_paths and path in poutputs and _same(row, poutputs[path]), 'title must be one distinct own locked P output')
+    b.need(path in cedges and _same(row, cedges[path]), 'C must directly select exact locked P title original')
+    b.need(component['accepted_title_change_pointers'] == ['/changes/0'], 'A must accept the one exact title pointer once')
+    delta = snapshot.doc(path)
+    _id(delta, 'producer_task_id', producer)
+    b.need(type(delta.get('schema_version')) is int and delta['schema_version'] == 1 and delta.get('role') == 'producer', 'observed separate title delta schema')
+    b.need(type(delta.get('base_git_revision')) is str and b.OID.fullmatch(delta['base_git_revision']), 'title delta base revision provenance')
+    changes = delta.get('changes')
+    b.need(type(changes) is list and len(changes) == 1 and type(changes[0]) is dict, 'one exact title change')
+    change = changes[0]
+    required = {'path', 'pointer', 'source_unit_id', 'source_heading_anchor',
+                'source_line', 'source_title_zh', 'heading_critical',
+                'source_anchor_sha256', 'source_unit_critical_sha256',
+                'base_git_revision', 'base_file_bytes', 'base_file_sha256',
+                'base_git_blob', 'before', 'after', 'before_utf8_sha256',
+                'after_utf8_sha256', 'reason'}
+    b.need(set(change) == required and change['pointer'] == '/chapter_title_en', 'exact observed title fields; no segment or source mutation')
+    target = change['path']
+    b.need(type(target) is str and TARGET.fullmatch(target) and target in bases, 'title outside exact target allowlist')
+    b.need(target in pedges and _same(pedges[target], bases[target]), 'P must directly select current title target base')
+    source_path = index['files']['units']['path']
+    b.need(source_path in pedges and _same(pedges[source_path], index['files']['units']), 'P must directly select authenticated source units original')
+    b.need(type(change['base_git_revision']) is str and change['base_git_revision'] == delta['base_git_revision'], 'title change and delta base revision provenance conflict')
+    b.need(type(change['base_file_bytes']) is int and change['base_file_bytes'] == bases[target]['bytes'] and type(change['base_file_sha256']) is str and change['base_file_sha256'].lower() == bases[target]['sha256'].lower(), 'title current target base identity mismatch')
+    b.need(type(change['base_git_blob']) is str and b.OID.fullmatch(change['base_git_blob']) and change['base_git_blob'] == snapshot.ref(target), 'title current target Git identity mismatch')
+    for name in ('before', 'after'):
+        b.need(type(change[name]) is str and type(change[name + '_utf8_sha256']) is str and b.sha(change[name].encode()) == change[name + '_utf8_sha256'].lower(), 'title exact UTF-8 content identity')
+    b.need(change['before'] != change['after'] and bool(change['after'].strip()), 'title requires exact nonempty changed strings')
+    delta_paths.add(path)
+    return row, change
+
+
+def _title_operation(change, source_unit, document):
+    """Pure complete heading binding, independent of paragraph anchors."""
+    unit = source_unit['source_unit_id']
+    b.need(change['source_unit_id'] == unit and change['source_heading_anchor'] == unit + '#heading', 'title exact source heading identity')
+    b.need(type(change['source_line']) is int and change['source_line'] == source_unit['source_line_start'], 'title source heading line mismatch')
+    b.need(type(change['source_title_zh']) is str and change['source_title_zh'] == source_unit['title_zh'] and type(change['heading_critical']) is str and change['heading_critical'] == source_unit['heading_critical'], 'title source heading text mismatch')
+    b.need(type(change['source_anchor_sha256']) is str and change['source_anchor_sha256'].lower() == source_unit['source_anchor_sha256'].lower() == b.sha(source_unit['heading_critical'].encode()), 'title source heading hash mismatch')
+    b.need(type(change['source_unit_critical_sha256']) is str and change['source_unit_critical_sha256'].lower() == source_unit['critical_sha256'].lower() == document['source_critical_sha256'].lower(), 'title authenticated source unit basis mismatch')
+    return {'op': 'replace', 'pointer': '/chapter_title_en', 'before_present': True,
+            'before': change['before'], 'after_present': True, 'after': change['after']}
+
+
 def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index_sha256):
     """Read one explicit final whole-slice A over at most two frozen P deltas.
 
@@ -197,6 +261,7 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     delta_paths = set()
     provenance = []
     pending_changes = []
+    pending_titles = []
     occupied = set()
     retained_paths = set()
     for component in components:
@@ -258,12 +323,24 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
             b.need(key not in occupied, 'duplicate or overlapping changes')
             occupied.add(key)
             pending_changes.append((component_id, producer, counter, delta_path, pointer, change))
+        title = _title_delta(snapshot, component, plock, poutputs, pedges, cedges,
+                             bases, index, producer, delta_paths)
+        if title is not None:
+            b.need(not pending_titles, 'at most one separate title delta per combined candidate')
+            title_row, title_change = title
+            key = (title_change['path'], '/chapter_title_en')
+            b.need(key not in occupied, 'duplicate or overlapping title changes')
+            occupied.add(key)
+            pending_titles.append((component_id, producer, counter, title_row, title_change))
         evidence_paths.update([component['producer_output_lock']['path'], component['counter_output_lock']['path'], delta_path, *poutputs, *coutputs, *pedges, *cedges])
         provenance.append({'component_id': component_id, 'producer_task_id': producer, 'counter_reviewer_task_id': counter, 'producer_output_lock': snapshot.evidence(component['producer_output_lock']['path']), 'counter_output_lock': snapshot.evidence(component['counter_output_lock']['path']), 'change_file': snapshot.evidence(delta_path), 'accepted_change_pointers': accepted})
+        if title is not None:
+            provenance[-1].update(title_change_file=snapshot.evidence(title_row['path']),
+                                  accepted_title_change_pointers=['/changes/0'])
         if retained is not None:
             provenance[-1]['retained_scope'] = retained
     b.need(set(edge_components) == component_ids, 'exact participating component correspondence')
-    b.need(pending_changes or retained_paths == set(bases), 'zero-change candidate must explicitly retain every A target base')
+    b.need(pending_changes or pending_titles or retained_paths == set(bases), 'zero-change candidate must explicitly retain every A target base')
     role_ids = list(dict.fromkeys(role_ids))
     base_docs = {path: snapshot.doc(path) for path in bases}
     unit_ids = [TARGET.fullmatch(path)[1] for path in bases]
@@ -363,6 +440,26 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         normalized.append({'path': path, 'pointer': pointer, 'field_kind': kind, 'operation': operation['op'], 'before_present': operation['before_present'], 'after_present': operation['after_present'], 'target': target, 'source_ids': source_ids, 'source_critical_sha256': source_hash, 'before_sha256': b.sha(change['before'].encode()) if type(change['before']) is str else None, 'after_sha256': b.sha(change['after'].encode()) if type(change['after']) is str else None, 'component_id': component_id, 'producer_task_id': producer, 'counter_reviewer_task_id': counter, 'delta_path': delta_path, 'delta_pointer': delta_pointer, 'native_mutation_supported': kind == 'en' and 'notes' not in segment and 'presentation' not in segment})
         if 'source_anchors' in change:
             normalized[-1].update(base_git_revision_provenance=change.get('base_git_revision', change.get('base_commit')), historical_base_object_read=False)
+    for component_id, producer, counter, title_row, change in pending_titles:
+        path = change['path']
+        unit = TARGET.fullmatch(path)[1]
+        operation = _title_operation(change, source_units[unit], base_docs[path])
+        output[path] = b.apply_content_changes(output[path], [operation])
+        normalized.append({'path': path, 'pointer': '/chapter_title_en',
+                           'field_kind': 'chapter_title_en', 'operation': 'replace',
+                           'before_present': True, 'after_present': True,
+                           'target': unit, 'source_ids': [unit + '#heading'],
+                           'source_critical_sha256': change['source_anchor_sha256'],
+                           'source_unit_critical_sha256': change['source_unit_critical_sha256'],
+                           'source_line': change['source_line'], 'source_title_zh': change['source_title_zh'],
+                           'heading_critical': change['heading_critical'],
+                           'before_sha256': b.sha(change['before'].encode()),
+                           'after_sha256': b.sha(change['after'].encode()),
+                           'component_id': component_id, 'producer_task_id': producer,
+                           'counter_reviewer_task_id': counter, 'delta_path': title_row['path'],
+                           'delta_pointer': '/changes/0', 'native_mutation_supported': False,
+                           'base_git_revision_provenance': change['base_git_revision'],
+                           'historical_base_object_read': False})
     patches = {}
     for path, document in output.items():
         if document == base_docs[path]:

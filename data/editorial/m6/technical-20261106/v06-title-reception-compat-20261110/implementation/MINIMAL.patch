@@ -1,0 +1,292 @@
+--- a/scripts/optimized_translation/combined_adjudication.py
++++ b/scripts/optimized_translation/combined_adjudication.py
+@@ -150,6 +150,70 @@
+     b.need(snapshot.admitted == {row['path']: row for row in index['files'].values()}, 'snapshot admitted source correspondence')
+     source.check_basis(snapshot)
+     return index
++
++
++def _title_delta(snapshot, component, plock, poutputs, pedges, cedges,
++                 bases, index, producer, delta_paths):
++    """One observed separate title original, explicitly selected by real A.
++
++    The P root declares its exact own output. C and A directly select those
++    bytes. Omission is a failure, never permission to install body-only.
++    """
++    candidate = plock.get('candidate', {})
++    b.need(type(candidate) is dict, 'P candidate declaration')
++    declared = candidate.get('title_change_file')
++    title_outputs = [path for path in poutputs if path.endswith('/title-change.json')]
++    selected_fields = {'title_change_file', 'accepted_title_change_pointers'}
++    if declared is None:
++        b.need(not title_outputs and not (selected_fields & set(component)), 'undeclared or unselected separate title output')
++        return None
++    b.need(selected_fields <= component.keys(), 'A must explicitly select declared P title candidate')
++    row = component['title_change_file']
++    b.need(type(row) is dict and type(declared) is dict and {'path', 'bytes', 'sha256'} <= row.keys() and {'path', 'bytes', 'sha256'} <= declared.keys() and _same(row, declared), 'A title selection must match declared P original')
++    selected = _rows(snapshot, [row], 'selected title delta')
++    path = next(iter(selected))
++    b.need(title_outputs == [path] and path not in delta_paths and path in poutputs and _same(row, poutputs[path]), 'title must be one distinct own locked P output')
++    b.need(path in cedges and _same(row, cedges[path]), 'C must directly select exact locked P title original')
++    b.need(component['accepted_title_change_pointers'] == ['/changes/0'], 'A must accept the one exact title pointer once')
++    delta = snapshot.doc(path)
++    _id(delta, 'producer_task_id', producer)
++    b.need(type(delta.get('schema_version')) is int and delta['schema_version'] == 1 and delta.get('role') == 'producer', 'observed separate title delta schema')
++    b.need(type(delta.get('base_git_revision')) is str and b.OID.fullmatch(delta['base_git_revision']), 'title delta base revision provenance')
++    changes = delta.get('changes')
++    b.need(type(changes) is list and len(changes) == 1 and type(changes[0]) is dict, 'one exact title change')
++    change = changes[0]
++    required = {'path', 'pointer', 'source_unit_id', 'source_heading_anchor',
++                'source_line', 'source_title_zh', 'heading_critical',
++                'source_anchor_sha256', 'source_unit_critical_sha256',
++                'base_git_revision', 'base_file_bytes', 'base_file_sha256',
++                'base_git_blob', 'before', 'after', 'before_utf8_sha256',
++                'after_utf8_sha256', 'reason'}
++    b.need(set(change) == required and change['pointer'] == '/chapter_title_en', 'exact observed title fields; no segment or source mutation')
++    target = change['path']
++    b.need(type(target) is str and TARGET.fullmatch(target) and target in bases, 'title outside exact target allowlist')
++    b.need(target in pedges and _same(pedges[target], bases[target]), 'P must directly select current title target base')
++    source_path = index['files']['units']['path']
++    b.need(source_path in pedges and _same(pedges[source_path], index['files']['units']), 'P must directly select authenticated source units original')
++    b.need(type(change['base_git_revision']) is str and change['base_git_revision'] == delta['base_git_revision'], 'title change and delta base revision provenance conflict')
++    b.need(type(change['base_file_bytes']) is int and change['base_file_bytes'] == bases[target]['bytes'] and type(change['base_file_sha256']) is str and change['base_file_sha256'].lower() == bases[target]['sha256'].lower(), 'title current target base identity mismatch')
++    b.need(type(change['base_git_blob']) is str and b.OID.fullmatch(change['base_git_blob']) and change['base_git_blob'] == snapshot.ref(target), 'title current target Git identity mismatch')
++    for name in ('before', 'after'):
++        b.need(type(change[name]) is str and type(change[name + '_utf8_sha256']) is str and b.sha(change[name].encode()) == change[name + '_utf8_sha256'].lower(), 'title exact UTF-8 content identity')
++    b.need(change['before'] != change['after'] and bool(change['after'].strip()), 'title requires exact nonempty changed strings')
++    delta_paths.add(path)
++    return row, change
++
++
++def _title_operation(change, source_unit, document):
++    """Pure complete heading binding, independent of paragraph anchors."""
++    unit = source_unit['source_unit_id']
++    b.need(change['source_unit_id'] == unit and change['source_heading_anchor'] == unit + '#heading', 'title exact source heading identity')
++    b.need(type(change['source_line']) is int and change['source_line'] == source_unit['source_line_start'], 'title source heading line mismatch')
++    b.need(type(change['source_title_zh']) is str and change['source_title_zh'] == source_unit['title_zh'] and type(change['heading_critical']) is str and change['heading_critical'] == source_unit['heading_critical'], 'title source heading text mismatch')
++    b.need(type(change['source_anchor_sha256']) is str and change['source_anchor_sha256'].lower() == source_unit['source_anchor_sha256'].lower() == b.sha(source_unit['heading_critical'].encode()), 'title source heading hash mismatch')
++    b.need(type(change['source_unit_critical_sha256']) is str and change['source_unit_critical_sha256'].lower() == source_unit['critical_sha256'].lower() == document['source_critical_sha256'].lower(), 'title authenticated source unit basis mismatch')
++    return {'op': 'replace', 'pointer': '/chapter_title_en', 'before_present': True,
++            'before': change['before'], 'after_present': True, 'after': change['after']}
+ 
+ 
+ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index_sha256):
+@@ -197,6 +261,7 @@
+     delta_paths = set()
+     provenance = []
+     pending_changes = []
++    pending_titles = []
+     occupied = set()
+     retained_paths = set()
+     for component in components:
+@@ -258,12 +323,24 @@
+             b.need(key not in occupied, 'duplicate or overlapping changes')
+             occupied.add(key)
+             pending_changes.append((component_id, producer, counter, delta_path, pointer, change))
++        title = _title_delta(snapshot, component, plock, poutputs, pedges, cedges,
++                             bases, index, producer, delta_paths)
++        if title is not None:
++            b.need(not pending_titles, 'at most one separate title delta per combined candidate')
++            title_row, title_change = title
++            key = (title_change['path'], '/chapter_title_en')
++            b.need(key not in occupied, 'duplicate or overlapping title changes')
++            occupied.add(key)
++            pending_titles.append((component_id, producer, counter, title_row, title_change))
+         evidence_paths.update([component['producer_output_lock']['path'], component['counter_output_lock']['path'], delta_path, *poutputs, *coutputs, *pedges, *cedges])
+         provenance.append({'component_id': component_id, 'producer_task_id': producer, 'counter_reviewer_task_id': counter, 'producer_output_lock': snapshot.evidence(component['producer_output_lock']['path']), 'counter_output_lock': snapshot.evidence(component['counter_output_lock']['path']), 'change_file': snapshot.evidence(delta_path), 'accepted_change_pointers': accepted})
++        if title is not None:
++            provenance[-1].update(title_change_file=snapshot.evidence(title_row['path']),
++                                  accepted_title_change_pointers=['/changes/0'])
+         if retained is not None:
+             provenance[-1]['retained_scope'] = retained
+     b.need(set(edge_components) == component_ids, 'exact participating component correspondence')
+-    b.need(pending_changes or retained_paths == set(bases), 'zero-change candidate must explicitly retain every A target base')
++    b.need(pending_changes or pending_titles or retained_paths == set(bases), 'zero-change candidate must explicitly retain every A target base')
+     role_ids = list(dict.fromkeys(role_ids))
+     base_docs = {path: snapshot.doc(path) for path in bases}
+     unit_ids = [TARGET.fullmatch(path)[1] for path in bases]
+@@ -363,6 +440,26 @@
+         normalized.append({'path': path, 'pointer': pointer, 'field_kind': kind, 'operation': operation['op'], 'before_present': operation['before_present'], 'after_present': operation['after_present'], 'target': target, 'source_ids': source_ids, 'source_critical_sha256': source_hash, 'before_sha256': b.sha(change['before'].encode()) if type(change['before']) is str else None, 'after_sha256': b.sha(change['after'].encode()) if type(change['after']) is str else None, 'component_id': component_id, 'producer_task_id': producer, 'counter_reviewer_task_id': counter, 'delta_path': delta_path, 'delta_pointer': delta_pointer, 'native_mutation_supported': kind == 'en' and 'notes' not in segment and 'presentation' not in segment})
+         if 'source_anchors' in change:
+             normalized[-1].update(base_git_revision_provenance=change.get('base_git_revision', change.get('base_commit')), historical_base_object_read=False)
++    for component_id, producer, counter, title_row, change in pending_titles:
++        path = change['path']
++        unit = TARGET.fullmatch(path)[1]
++        operation = _title_operation(change, source_units[unit], base_docs[path])
++        output[path] = b.apply_content_changes(output[path], [operation])
++        normalized.append({'path': path, 'pointer': '/chapter_title_en',
++                           'field_kind': 'chapter_title_en', 'operation': 'replace',
++                           'before_present': True, 'after_present': True,
++                           'target': unit, 'source_ids': [unit + '#heading'],
++                           'source_critical_sha256': change['source_anchor_sha256'],
++                           'source_unit_critical_sha256': change['source_unit_critical_sha256'],
++                           'source_line': change['source_line'], 'source_title_zh': change['source_title_zh'],
++                           'heading_critical': change['heading_critical'],
++                           'before_sha256': b.sha(change['before'].encode()),
++                           'after_sha256': b.sha(change['after'].encode()),
++                           'component_id': component_id, 'producer_task_id': producer,
++                           'counter_reviewer_task_id': counter, 'delta_path': title_row['path'],
++                           'delta_pointer': '/changes/0', 'native_mutation_supported': False,
++                           'base_git_revision_provenance': change['base_git_revision'],
++                           'historical_base_object_read': False})
+     patches = {}
+     for path, document in output.items():
+         if document == base_docs[path]:
+--- a/scripts/optimized_translation/scoped_source.py
++++ b/scripts/optimized_translation/scoped_source.py
+@@ -43,15 +43,30 @@
+   need(sha(row['zh_diplomatic'].encode()).upper()==row['diplomatic_sha256'],'diplomatic paragraph hash')
+  out['read_bytes']=read_bytes;out['index_bytes']=len(raw);return out
+ 
++def candidate_source_anchors(plans, selected_source):
++ """Pure binding check for paragraph anchors and the one exact title heading."""
++ by_id={r['paragraph_id']:r for r in selected_source['paragraphs']}
++ by_unit={r['source_unit_id']:r for r in selected_source['units']}
++ paragraphs=titles=0
++ for plan in plans:
++  for change in plan['changes']:
++   if change.get('field_kind')=='chapter_title_en':
++    unit=change.get('target');need(unit in by_unit,'candidate title source unit missing');row=by_unit[unit]
++    need(change.get('pointer')=='/chapter_title_en' and change.get('path')=='translation/en/units/'+unit+'.json' and change.get('source_ids')==[unit+'#heading'],'candidate title heading identity mismatch')
++    need(type(change.get('source_line'))is int and change['source_line']==row['source_line_start'] and change.get('source_title_zh')==row['title_zh'] and change.get('heading_critical')==row['heading_critical'],'candidate title source heading mismatch')
++    need(type(change.get('source_critical_sha256'))is str and change['source_critical_sha256'].lower()==row['source_anchor_sha256'].lower()==sha(row['heading_critical'].encode()),'candidate title source heading hash mismatch')
++    need(type(change.get('source_unit_critical_sha256'))is str and change['source_unit_critical_sha256'].lower()==row['critical_sha256'].lower(),'candidate title source unit hash mismatch');titles+=1
++   else:
++    need(type(change.get('source_ids'))is list and len(change['source_ids'])==1,'this candidate protocol requires one exact paragraph anchor')
++    need(change['source_ids'][0] in by_id and by_id[change['source_ids'][0]]['critical_sha256'].lower()==change['source_critical_sha256'].lower(),'candidate source paragraph anchor mismatch');paragraphs+=1
++ need(titles<=1,'at most one candidate title heading')
++ return {'candidate_source_anchors_checked':paragraphs+titles,'candidate_paragraph_anchors_checked':paragraphs,'candidate_title_anchors_checked':titles}
++
+ def qa(snapshot,plans,patches,pipeline,index_path,index_sha,output):
+  """One scoped validation call for a prepared final candidate, no authority change."""
+  import tempfile
+  units=list(dict.fromkeys(p.rsplit('/',1)[1][:-5] for plan in plans for p in plan['scope_units']));source=read(snapshot,index_path,index_sha,units)
+- by_id={r['paragraph_id']:r for r in source['paragraphs']}
+- for plan in plans:
+-  for change in plan['changes']:
+-   need(len(change['source_ids'])==1,'this candidate protocol requires one exact paragraph anchor')
+-   need(by_id[change['source_ids'][0]]['critical_sha256'].lower()==change['source_critical_sha256'].lower(),'candidate source paragraph anchor mismatch')
++ anchors=candidate_source_anchors(plans,source)
+  corpus=pipeline.Corpus(volumes=[],units=[pipeline.SourceUnit(**r) for r in source['units']],paragraphs=[pipeline.Paragraph(**r) for r in source['paragraphs']],paratext_paragraphs=[],coverage={})
+  with tempfile.TemporaryDirectory(prefix='bounded-literature-qa-') as td:
+   folder=pathlib.Path(td);targets=folder/'units';targets.mkdir()
+@@ -61,5 +76,7 @@
+   with (folder/'status.tsv').open('w',newline='',encoding='utf-8') as f:
+    writer=csv.DictWriter(f,reader.fieldnames,delimiter='\t');writer.writeheader();writer.writerows(selected)
+   start=time.monotonic();result=pipeline.validate_translation_units(corpus,translation_dir=targets,status_path=folder/'status.tsv',pilot_entry_authorized=False,formal_entry_authorized=False,validation_only=True);seconds=time.monotonic()-start
+- result['scope_units']=units;result['source_selected_bytes']=source['read_bytes'];result['source_index_bytes']=source['index_bytes'];result['qa_seconds']=seconds;result['calls']=1;result['candidate_source_anchors_checked']=sum(len(p['changes']) for p in plans);result['new_approval']=False
++ result['scope_units']=units;result['source_selected_bytes']=source['read_bytes'];result['source_index_bytes']=source['index_bytes'];result['qa_seconds']=seconds;result['calls']=1;result['candidate_source_anchors_checked']=anchors['candidate_source_anchors_checked'];
++ if anchors['candidate_title_anchors_checked']:result.update(anchors)
++ result['new_approval']=False
+  pathlib.Path(output).write_bytes(canonical(result));need(result['valid'],'scoped existing QA failed');return result
+--- a/H/receive_continuing_rolling_slices_20261110.py
++++ b/H/receive_title_aware_rolling_slices_20261110.py
+@@ -62,6 +62,7 @@
+     'v05-452-457': {'volume': 'v05', 'first': 452, 'last': 457, 'previous': 451},
+     'v06-490-505': {'volume': 'v06', 'first': 490, 'last': 505, 'previous': 489},
+     'v04-257-272': {'volume': 'v04', 'first': 257, 'last': 272, 'previous': 256},
++    'v06-522-537': {'volume': 'v06', 'first': 522, 'last': 537, 'previous': 521},
+     'v06-506-521': {'volume': 'v06', 'first': 506, 'last': 521, 'previous': 505},
+     'v07-660-675': {'volume': 'v07', 'first': 660, 'last': 675, 'previous': 659},
+     'v04-273-288': {'volume': 'v04', 'first': 273, 'last': 288, 'previous': 272},
+@@ -115,12 +116,15 @@
+                 'en_changes', 'changed_unit_files', 'preserved_missing_segment_notes',
+                 'preserved_present_segment_notes', 'notes_additions', 'scope_previously_counted',
+                 'final_a_lock', 'role_ids'}
++    if selected == 'v06-522-537': required.add('title_changes')
+     b.need(type(contract) is dict and set(contract) == required, 'exact explicit actual-scope input contract')
+     b.need(contract['format'] == 'm6-next-slice-reception-scope/v1' and contract['base_commit'] == snapshot.commit and contract['slice'] == selected, 'current actual-scope selection')
+     b.need(contract['scope_units'] == scope_for(selected) and contract['scope_previously_counted'] is False, 'exact assigned uncounted ordered slice scope')
+     for key in ('scope_paragraphs', 'en_changes', 'changed_unit_files', 'preserved_missing_segment_notes', 'preserved_present_segment_notes', 'notes_additions'):
+         strict_count(contract[key], key, positive=key == 'scope_paragraphs')
+-    b.need(contract['changed_unit_files'] <= len(scope_for(selected)) and contract['notes_additions'] == 0, 'bounded en-only reception; complete notes preserved')
++    b.need(contract['changed_unit_files'] <= len(scope_for(selected)) and contract['notes_additions'] == 0, 'bounded content reception; complete notes preserved')
++    if selected == 'v06-522-537':
++        b.need(type(contract['title_changes']) is int and contract['title_changes'] == 1, 'V06 exact complete body-plus-one-title candidate required')
+     row = contract['final_a_lock']
+     b.need(type(row) is dict and set(row) == {'commit', 'path', 'bytes', 'sha256', 'git_blob'} and row['commit'] == snapshot.commit and row['path'] == b.safe_path(final_a_lock), 'externally selected exact current final A root')
+     strict_count(row['bytes'], 'final A bytes', positive=True)
+@@ -132,24 +136,31 @@
+ 
+ 
+ def census(before, after, changes, scope_contract):
+-    """Inverse the complete scope, allowing all and only real selected en edits."""
++    """Inverse every scoped field, allowing only exact selected en/title edits."""
+     scope = scope_contract['scope_units']
+     b.need(list(before) == scope and list(after) == scope, 'exact ordered selected-unit census scope')
+     b.need(type(changes) is list, 'explicit accepted operation list')
+-    expected = set()
++    expected = {}
+     for row in changes:
+-        b.need(type(row) is dict and row.get('field_kind') == 'en' and row.get('operation') == 'replace' and row.get('before_present') is True and row.get('after_present') is True, 'only accepted exact en replacements; no note/presentation changes')
++        b.need(type(row) is dict and row.get('field_kind') in ('en', 'chapter_title_en') and row.get('operation') == 'replace' and row.get('before_present') is True and row.get('after_present') is True, 'only accepted exact en/title replacements; no note/presentation changes')
+         key = (row.get('path'), row.get('pointer'))
+-        b.need(key not in expected and key[0] in scope and type(key[1]) is str and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en', key[1]), 'unique scoped accepted en pointer')
+-        expected.add(key)
++        is_title = row['field_kind'] == 'chapter_title_en'
++        b.need(key not in expected and key[0] in scope and type(key[1]) is str and ((is_title and key[1] == '/chapter_title_en' and scope_contract.get('title_changes') == 1) or (not is_title and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en', key[1]))), 'unique scoped accepted en/title pointer')
++        expected[key] = row
+     actual = set()
+-    paragraphs = missing = present = 0
++    paragraphs = missing = present = title_changes = 0
+     changed_files = set()
+     for path, old in before.items():
+         new = after[path]
+         b.need(type(old) is dict and type(new) is dict and type(old.get('segments')) is list and type(new.get('segments')) is list and len(old['segments']) == len(new['segments']), 'unchanged complete segment array')
+         reverse = copy.deepcopy(new)
+         paragraphs += len(old['segments'])
++        b.need(('chapter_title_en' in old) == ('chapter_title_en' in new), 'title presence unchanged')
++        if old.get('chapter_title_en') != new.get('chapter_title_en'):
++            key = (path, '/chapter_title_en')
++            b.need(key in expected and type(old['chapter_title_en']) is str and type(new['chapter_title_en']) is str and b.sha(old['chapter_title_en'].encode()) == expected[key].get('before_sha256') and b.sha(new['chapter_title_en'].encode()) == expected[key].get('after_sha256'), 'exact selected complete title before/after identities')
++            actual.add(key); changed_files.add(path); title_changes += 1
++            reverse['chapter_title_en'] = old['chapter_title_en']
+         for index, (left, right) in enumerate(zip(old['segments'], new['segments'])):
+             b.need(type(left) is dict and type(right) is dict and type(left.get('en')) is str and type(right.get('en')) is str, 'exact English paragraph strings')
+             b.need(('notes' in left) == ('notes' in right) and ('notes' not in left or b.canonical(left['notes']) == b.canonical(right['notes'])), 'complete segment notes and missing/null/empty presence unchanged')
+@@ -159,23 +170,28 @@
+                 actual.add((path, '/segments/%d/en' % index))
+                 changed_files.add(path)
+                 reverse['segments'][index]['en'] = left['en']
+-        b.need(b.canonical(reverse) == b.canonical(old), 'entire unit preserved except exact accepted en: titles/full notes/source/TIDs/presentation/status')
++        b.need(b.canonical(reverse) == b.canonical(old), 'entire unit preserved except exact accepted en/title: full notes/source/TIDs/presentation/status')
+         b.need(old.get('status') == new.get('status') == 'draft', 'no status promotion')
+-    b.need(actual == expected, 'all and only the exact accepted operation pointers')
+-    found = {'scope_paragraphs': paragraphs, 'en_changes': len(actual), 'changed_unit_files': len(changed_files),
++    b.need(actual == set(expected), 'all and only the exact accepted operation pointers')
++    found = {'scope_paragraphs': paragraphs, 'en_changes': len(actual) - title_changes, 'changed_unit_files': len(changed_files),
+              'preserved_missing_segment_notes': missing, 'preserved_present_segment_notes': present, 'notes_additions': 0}
++    if 'title_changes' in scope_contract: found['title_changes'] = title_changes
++    else: b.need(title_changes == 0, 'no title edits in en-only scope')
+     for key, value in found.items():
+         strict_count(scope_contract.get(key), key)
+         b.need(scope_contract[key] == value, 'actual-scope count mismatch: ' + key)
+     b.need(missing + present == paragraphs, 'whole-scope notes census')
+-    return {**found, 'scope_units': len(scope), 'unchanged_en_paragraphs': paragraphs - len(actual), 'unit_titles_full_notes_source_bindings_presentation_draft_status_preserved': True}
++    preserved = 'unselected_unit_titles_full_notes_source_bindings_presentation_draft_status_preserved' if title_changes else 'unit_titles_full_notes_source_bindings_presentation_draft_status_preserved'
++    return {**found, 'scope_units': len(scope), 'unchanged_en_paragraphs': paragraphs - found['en_changes'], preserved: True}
+ 
+ 
+ def validate_qa(qa, scope_contract, before):
+     b.need(type(qa) is dict and qa.get('valid') is True and qa.get('new_approval') is False and qa.get('validation_only') is True and qa.get('production_authorized') is False and qa.get('entry_authorized') is False and qa.get('errors') == [] and qa.get('warnings') == [], 'completed scoped validation-only QA flags')
+-    for key, expected in [('calls', 1), ('translation_files', len(before)), ('candidate_source_anchors_checked', scope_contract['en_changes'])]:
++    for key, expected in [('calls', 1), ('translation_files', len(before)), ('candidate_source_anchors_checked', scope_contract['en_changes'] + scope_contract.get('title_changes', 0))]:
+         strict_count(qa.get(key), key)
+         b.need(qa[key] == expected, 'exact QA count: ' + key)
++    if scope_contract.get('title_changes', 0):
++        b.need(type(qa.get('candidate_paragraph_anchors_checked')) is int and qa['candidate_paragraph_anchors_checked'] == scope_contract['en_changes'] and type(qa.get('candidate_title_anchors_checked')) is int and qa['candidate_title_anchors_checked'] == scope_contract['title_changes'], 'separate exact paragraph/title QA anchor counts')
+     for key in ('source_selected_bytes', 'source_index_bytes'):
+         strict_count(qa.get(key), key, positive=True)
+     counts = qa.get('status_counts')
+@@ -318,9 +334,9 @@
+     records = [('PREPARED.json', state['prepared_raw']), ('QA.json', state['qa_raw']), ('plan.json', state['plan_raw']),
+                ('SCOPE_INPUT.json', state['scope_raw']), ('TOTALS_INPUT.json', state['totals_raw']), ('INSTALLATION_CHECKS.json', b.canonical(proof))]
+     for name, raw in records: payloads[plain_target(state['technical'] + '/' + name)] = raw
+-    record = ('# M6 %s exact local reception\n\nUTC %s. Sole formal outlet `%s` receives actual final A `%s`, with real role IDs %s. The helper creates no literary judgment. The complete readable final adjudication and selected original P/C chain retain their own dispositions, actual uses, source uncertainties, cultural/naming alternatives, voice/disclosure limits and full notes unchanged. No original is rewritten or re-signed.\n\nExact actual scope: %d new units/%d source paragraphs, %d accepted en replacements in %d target files, %d unchanged en paragraphs. All %d absent segment-note keys and %d present complete segment notes preserve their exact values/presence; complete unit notes, all titles, source/TID bindings, presentation fields and draft statuses are unchanged. Read-only interfaces are not additional approved coverage. No whole-volume/M6 acceptance or M7 work is inferred.\n\nAuthenticated preparation base `%s`, plan SHA256 `%s`. Existing scoped QA ran once over the complete assigned scope with zero errors/warnings; installation adds zero QA, cold/fullbook/source rebuild or native operations. Evidence: `%s/`. Current cumulative totals, checked against the single primary continuation summary: %s -> %s. This scope was explicitly uncounted and its existing rolling boundary was verified.\n\nThe existing pipeline evidence-handoff and atomic file-set writer provide exact-byte verification and ordinary-Exception rollback, not KeyboardInterrupt/crash/power-loss multi-file atomicity. INTENT and RESULT remain outside the file-set transaction; inspect uncertain outcomes before any retry. Parent owns synchronizing stale P/C dispatch prose and the subsequent local commit. Source, M5, receipts, packages, metadata, code, current approvals and selected locked originals remain unchanged. No staging, commits, refs, native or remote writes by helper. V04 presentation remains unsupported in native; prior native projection is not claimed current.\n' % (args.slice, when, OUTLET, plan['adjudication']['path'], ', '.join('`%s`' % role for role in plan['role_ids']), state['proof']['scope_units'], state['proof']['scope_paragraphs'], state['proof']['en_changes'], state['proof']['changed_unit_files'], state['proof']['unchanged_en_paragraphs'], state['proof']['preserved_missing_segment_notes'], state['proof']['preserved_present_segment_notes'], s.commit, args.plan_sha256, state['technical'], json.dumps(state['totals_before'], sort_keys=True), json.dumps(state['totals_after'], sort_keys=True))).encode()
++    record = ('# M6 %s exact local reception\n\nUTC %s. Sole formal outlet `%s` receives actual final A `%s`, with real role IDs %s. The helper creates no literary judgment. The complete readable final adjudication and selected original P/C chain retain their own dispositions, actual uses, source uncertainties, cultural/naming alternatives, voice/disclosure limits and full notes unchanged. No original is rewritten or re-signed.\n\nExact actual scope: %d new units/%d source paragraphs, %d accepted en replacements plus %d exact title replacements in %d target files, %d unchanged en paragraphs. All %d absent segment-note keys and %d present complete segment notes preserve their exact values/presence; complete unit notes, all unselected titles, source/TID bindings, presentation fields and draft statuses are unchanged. Read-only interfaces are not additional approved coverage. No whole-volume/M6 acceptance or M7 work is inferred.\n\nAuthenticated preparation base `%s`, plan SHA256 `%s`. Existing scoped QA ran once over the complete assigned scope with zero errors/warnings; installation adds zero QA, cold/fullbook/source rebuild or native operations. Evidence: `%s/`. Current cumulative totals, checked against the single primary continuation summary: %s -> %s. This scope was explicitly uncounted and its existing rolling boundary was verified.\n\nThe existing pipeline evidence-handoff and atomic file-set writer provide exact-byte verification and ordinary-Exception rollback, not KeyboardInterrupt/crash/power-loss multi-file atomicity. INTENT and RESULT remain outside the file-set transaction; inspect uncertain outcomes before any retry. Parent owns synchronizing stale P/C dispatch prose and the subsequent local commit. Source, M5, receipts, packages, metadata, code, current approvals and selected locked originals remain unchanged. No staging, commits, refs, native or remote writes by helper. V04 presentation remains unsupported in native; prior native projection is not claimed current.\n' % (args.slice, when, OUTLET, plan['adjudication']['path'], ', '.join('`%s`' % role for role in plan['role_ids']), state['proof']['scope_units'], state['proof']['scope_paragraphs'], state['proof']['en_changes'], state['proof'].get('title_changes', 0), state['proof']['changed_unit_files'], state['proof']['unchanged_en_paragraphs'], state['proof']['preserved_missing_segment_notes'], state['proof']['preserved_present_segment_notes'], s.commit, args.plan_sha256, state['technical'], json.dumps(state['totals_before'], sort_keys=True), json.dumps(state['totals_after'], sort_keys=True))).encode()
+     payloads[plain_target(state['installation'])] = record
+-    extra = '\n%s %s exact reception: sole outlet `%s` received actual A `%s`; %d new units/%d paragraphs, %d exact en changes/%d retained, full titles/notes/source/TIDs/presentation/draft states preserved. Current cumulative %d units/%d source paragraphs/%d en changes/%d complete-note additions. No whole-volume/M6 approval or M7. Prior native projection is not current; V04 presentation unsupported. Installation evidence `%s`. No helper commit, GitHub/Drive or native write.\n' % (when, args.slice, OUTLET, plan['adjudication']['path'], state['proof']['scope_units'], state['proof']['scope_paragraphs'], state['proof']['en_changes'], state['proof']['unchanged_en_paragraphs'], *(state['totals_after'][key] for key in COUNT_KEYS), state['installation'])
++    extra = '\n%s %s exact reception: sole outlet `%s` received actual A `%s`; %d new units/%d paragraphs, %d exact en changes/%d retained, %d exact title changes; all other titles/full notes/source/TIDs/presentation/draft states preserved. Current cumulative %d units/%d source paragraphs/%d en changes/%d complete-note additions. No whole-volume/M6 approval or M7. Prior native projection is not current; V04 presentation unsupported. Installation evidence `%s`. No helper commit, GitHub/Drive or native write.\n' % (when, args.slice, OUTLET, plan['adjudication']['path'], state['proof']['scope_units'], state['proof']['scope_paragraphs'], state['proof']['en_changes'], state['proof']['unchanged_en_paragraphs'], state['proof'].get('title_changes', 0), *(state['totals_after'][key] for key in COUNT_KEYS), state['installation'])
+     payloads[plain_target(CONTINUATION)] = (state['updated_continuation'] + extra).encode()
+     b.need(not git('diff', '--name-only') and not git('diff', '--cached', '--name-only'), 'clean prestate immediately before sole writer')
+     b.recheck_plan(s, plan, args.plan_sha256)
