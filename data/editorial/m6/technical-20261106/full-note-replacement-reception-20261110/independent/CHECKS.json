@@ -1,0 +1,94 @@
+{
+  "status": "PASS_BOUNDED_INDEPENDENT_TECHNICAL_REVIEW_NOT_LITERARY_ACCEPTANCE",
+  "groups": [
+    {
+      "name": "patch_identity",
+      "result": "PASS",
+      "detail": "16 exact hunks reconstruct candidate in memory; zero source copies"
+    },
+    {
+      "name": "unchanged_trust_and_atomic_boundary",
+      "result": "PASS",
+      "detail": "all other functions/globals/scopes and complete install verification/writer tail AST-identical"
+    },
+    {
+      "name": "simultaneous_en_note_and_variable_en_count",
+      "result": "PASS",
+      "detail": "0/2/7 en operations accepted by exact census; same paragraph en+notes remain separate; 4=3+1 present, 975 missing"
+    },
+    {
+      "name": "strict_contract_and_counts",
+      "result": "PASS",
+      "detail": "10 count/key/selection mutations rejected"
+    },
+    {
+      "name": "whole_value_hash_presence_and_operation",
+      "result": "PASS",
+      "detail": "8 exact before/after hash, suffix, presence and operation mutations rejected"
+    },
+    {
+      "name": "missing_null_empty_delete_and_noop",
+      "result": "PASS",
+      "detail": "13 nonstring/empty/missing/no-op mutations rejected"
+    },
+    {
+      "name": "exact_address_duplicates_and_omissions",
+      "result": "PASS",
+      "detail": "6 wrong operation/selection address, duplicate and omitted operation mutations rejected"
+    },
+    {
+      "name": "whole_unit_inverse_preservation",
+      "result": "PASS",
+      "detail": "9 unselected unit/segment/source/TID/presentation/status/note mutations rejected"
+    },
+    {
+      "name": "existing_QA_anchor_count",
+      "result": "PASS",
+      "detail": "2 en + 1 notes = 3 operations including same paragraph; 2/4 rejected; real QA calls zero"
+    },
+    {
+      "name": "legacy_differential_support",
+      "result": "PASS",
+      "detail": "four representative en/title/addition scopes equal exact baseline result; all reject replacement fields"
+    },
+    {
+      "name": "summary_and_previous_boundary",
+      "result": "PASS",
+      "detail": "585 -> 601 only; cumulative additions stay 7, en increments 2 not 3; unrelated text retained"
+    },
+    {
+      "name": "installation_record_only_rendering",
+      "result": "PASS",
+      "detail": "notes replacement separately named/addressed, additions/en unchanged; install adds QA0 remains literal; no install execution"
+    }
+  ],
+  "explicit_script_inputs": [
+    {
+      "input": "receive_rolling_slices.py",
+      "bytes": 43550,
+      "sha256": "6db87b226033ed257d3fbacf42b0bd78452d587479ce9b6ec856362e222921a2"
+    },
+    {
+      "input": "baseline/receive_rolling_slices.py",
+      "bytes": 39449,
+      "sha256": "0da548c900240a6e22683ff4e26bb1bc7cb3fd9ff2c6566eece7f31a051a1ff1"
+    },
+    {
+      "input": "SCOPE.patch",
+      "bytes": 7090,
+      "sha256": "6d8384db1f48aed6ff7ebac0401b0b776521cae7a2d92cbc76933087e1687c94"
+    }
+  ],
+  "explicit_script_input_bytes": 90089,
+  "elapsed_seconds": 0.516,
+  "candidate_growth_bytes": 4101,
+  "synthetic_new_scope_units": 16,
+  "synthetic_new_scope_paragraphs": 979,
+  "synthetic_new_scope_before_bytes_in_memory": 97647,
+  "legacy_synthetic_examples": 4,
+  "real_data_reader_prepare_QA_install_native_cold_Git_calls": 0,
+  "source_or_real_unit_reads": 0,
+  "project_module_imports": 0,
+  "source_copies_written": 0,
+  "pycache_created": false
+}

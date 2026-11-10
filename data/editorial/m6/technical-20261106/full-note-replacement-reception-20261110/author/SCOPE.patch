@@ -1,0 +1,59 @@
+--- a/receive_rolling_slices.py
++++ b/receive_rolling_slices.py
+@@ -85,0 +86 @@
++    'v06-586-601': {'volume': 'v06', 'first': 586, 'last': 601, 'previous': 585},
+@@ -135,0 +137 @@
++    if selected == 'v06-586-601': required.update(('note_replacements', 'accepted_note_replacements'))
+@@ -149,0 +152,3 @@
++    if selected == 'v06-586-601':
++        strict_count(contract['note_replacements'], 'note_replacements')
++        b.need(contract['note_replacements'] == 1 and contract['accepted_note_replacements'] == [{'path': 'translation/en/units/SU-000589.json', 'pointer': '/segments/42/notes'}], 'only explicitly selected complete existing V06 SU589 P43 note replacement')
+@@ -163 +168 @@
+-    """Inverse every field; only selected V08/V09 permit one full missing-note add."""
++    """Inverse every field; note additions and one existing-note replacement differ."""
+@@ -169,0 +175,4 @@
++    selected_replacements = scope_contract.get('accepted_note_replacements', [])
++    b.need(type(selected_replacements) is list, 'explicit note-replacement selection list')
++    if selected_replacements or scope_contract.get('note_replacements', 0) or scope_contract.get('slice') == 'v06-586-601':
++        b.need(scope_contract.get('slice') == 'v06-586-601' and scope == scope_for('v06-586-601') and scope_contract.get('notes_additions') == 0 and not selected_notes and 'title_changes' not in scope_contract and scope_contract.get('note_replacements') == 1 and selected_replacements == [{'path': 'translation/en/units/SU-000589.json', 'pointer': '/segments/42/notes'}], 'only exact explicitly selected existing V06 SU589 P43 note replacement; no additions/title changes')
+@@ -185 +194,4 @@
+-            b.need(row.get('operation') == 'add' and row.get('before_present') is False and row.get('after_present') is True and row.get('before_sha256') is None and {'path': key[0], 'pointer': key[1]} in selected_notes, 'only exact selected missing-to-full-note addition')
++            if row.get('operation') == 'replace':
++                b.need(row.get('before_present') is True and row.get('after_present') is True and {'path': key[0], 'pointer': key[1]} in selected_replacements, 'only exact selected present-to-present complete-note replacement')
++            else:
++                b.need(row.get('operation') == 'add' and row.get('before_present') is False and row.get('after_present') is True and row.get('before_sha256') is None and {'path': key[0], 'pointer': key[1]} in selected_notes, 'only exact selected missing-to-full-note addition')
+@@ -191 +203 @@
+-    paragraphs = missing = present = title_changes = notes_additions = 0
++    paragraphs = missing = present = title_changes = notes_additions = note_replacements = 0
+@@ -210,0 +223,4 @@
++            elif 'notes' in left and 'notes' in right and b.canonical(left['notes']) != b.canonical(right['notes']):
++                b.need(note_key in expected and expected[note_key]['field_kind'] == 'notes' and expected[note_key]['operation'] == 'replace' and type(left['notes']) is str and bool(left['notes'].strip()) and type(right['notes']) is str and bool(right['notes'].strip()) and b.sha(left['notes'].encode()) == expected[note_key].get('before_sha256') and b.sha(right['notes'].encode()) == expected[note_key].get('after_sha256'), 'exact selected complete existing note before/after identities; no missing/null/empty substitute')
++                actual.add(note_key); changed_files.add(path); note_replacements += 1
++                reverse['segments'][index]['notes'] = left['notes']
+@@ -221 +237 @@
+-        b.need(b.canonical(reverse) == b.canonical(old), 'entire unit preserved except exact accepted en/title/note addition: unselected full notes/source/TIDs/presentation/status')
++        b.need(b.canonical(reverse) == b.canonical(old), 'entire unit preserved except exact accepted en/title/note operations: unselected full notes/source/TIDs/presentation/status')
+@@ -224 +240 @@
+-    found = {'scope_paragraphs': paragraphs, 'en_changes': len(actual) - title_changes - notes_additions, 'changed_unit_files': len(changed_files),
++    found = {'scope_paragraphs': paragraphs, 'en_changes': len(actual) - title_changes - notes_additions - note_replacements, 'changed_unit_files': len(changed_files),
+@@ -227,0 +244,2 @@
++    if scope_contract.get('slice') == 'v06-586-601': found['note_replacements'] = note_replacements
++    else: b.need(note_replacements == 0, 'no existing-note replacement in old scopes')
+@@ -231,2 +249,3 @@
+-    b.need(missing + present + notes_additions == paragraphs, 'whole-scope notes census including only selected additions')
+-    preserved = 'unselected_unit_titles_and_notes_source_bindings_presentation_draft_status_preserved' if notes_additions else ('unselected_unit_titles_full_notes_source_bindings_presentation_draft_status_preserved' if title_changes else 'unit_titles_full_notes_source_bindings_presentation_draft_status_preserved')
++    b.need(missing + present + notes_additions + note_replacements == paragraphs, 'whole-scope notes census separating additions, replacements and retained notes')
++    if note_replacements: found.update(original_present_segment_notes=present + note_replacements, accepted_note_replacements=selected_replacements)
++    preserved = 'unit_titles_unselected_full_notes_source_bindings_presentation_draft_status_preserved' if note_replacements else ('unselected_unit_titles_and_notes_source_bindings_presentation_draft_status_preserved' if notes_additions else ('unselected_unit_titles_full_notes_source_bindings_presentation_draft_status_preserved' if title_changes else 'unit_titles_full_notes_source_bindings_presentation_draft_status_preserved'))
+@@ -238 +257 @@
+-    paragraph_operations = scope_contract['en_changes'] + scope_contract['notes_additions']
++    paragraph_operations = scope_contract['en_changes'] + scope_contract['notes_additions'] + scope_contract.get('note_replacements', 0)
+@@ -381,0 +401,2 @@
++    if state['proof'].get('note_replacements', 0):
++        proof['native_projection'] += '; existing-note replacements also unsupported'
+@@ -386,0 +408,2 @@
++    if state['proof'].get('note_replacements', 0):
++        record += ('\nExisting full-note census: %d originally present segment notes; %d exact complete existing-note replacements at %s, %d retained complete notes and %d retained missing keys. Replacement is counted separately from complete-note additions and en changes, and is unsupported in native.\n' % (state['proof']['original_present_segment_notes'], state['proof']['note_replacements'], json.dumps(state['proof']['accepted_note_replacements'], sort_keys=True), state['proof']['preserved_present_segment_notes'], state['proof']['preserved_missing_segment_notes'])).encode()
+@@ -388,0 +412,2 @@
++    if state['proof'].get('note_replacements', 0):
++        extra += ('Complete existing-note replacements in this scope: %d at %s; separate from cumulative complete-note additions. Native note replacement unsupported.\n' % (state['proof']['note_replacements'], json.dumps(state['proof']['accepted_note_replacements'], sort_keys=True)))
