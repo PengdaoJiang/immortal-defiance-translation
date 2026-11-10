@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 69, in <module>
+    snapshot.unchanged_head()
+  File "[historical staging path omitted]", line 74, in unchanged_head
+    def unchanged_head(self):need(self.git('rev-parse','HEAD').strip().decode()==self.commit,'checkout advanced; prepare from current exact Git commit')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: checkout advanced; prepare from current exact Git commit

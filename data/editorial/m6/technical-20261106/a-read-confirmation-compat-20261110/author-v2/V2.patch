@@ -1,0 +1,28 @@
+--- v1/scripts/optimized_translation/combined_adjudication.py
++++ v2/scripts/optimized_translation/combined_adjudication.py
+@@ -60,6 +60,16 @@
+     """
+     b.need(field in ('counter_reviewer_task_id', 'producer_task_id'), 'C lock identity field')
+     fields = ('counter_reviewer_task_id', 'counter_task_id', 'task_id') if field == 'counter_reviewer_task_id' else ('producer_task_id',)
++    if any(name in document for name in ('C_task_id', 'P_task_id', 'P_root')):
++        b.need(type(document.get('schema_version')) is int and document['schema_version'] == 1
++               and document.get('role') == 'independent M6 counter-review'
++               and not any(name in document for name in ('schema', 'worker', 'producer')),
++               'unsupported or mixed C_task_id/P_task_id alias protocol')
++        b.need(all(type(document.get(name)) is str and COUNTER_TASK_ID.fullmatch(document[name]) for name in ('C_task_id', 'P_task_id')),
++               'C_task_id/P_task_id require exact canonical task identities')
++        b.need(document['C_task_id'] != document['P_task_id'], 'C_task_id/P_task_id require distinct P/C identities')
++        b.need('P_root' in document, 'C explicit P_root upstream freeze missing')
++        fields += ('C_task_id', 'canonical_task_id') if field == 'counter_reviewer_task_id' else ('P_task_id',)
+     if 'worker' in document or 'producer' in document:
+         b.need(document.get('schema') == 'm6-independent-counter-review-output-locks-v1' and document.get('role') == 'independent C', 'unsupported C identity alias schema or role')
+         b.need(all(type(document.get(name)) is str and COUNTER_TASK_ID.fullmatch(document[name]) for name in ('worker', 'producer')), 'C aliases require exact canonical task identities')
+@@ -73,7 +83,7 @@
+ 
+ def _counter_producer(document, producer, producer_root):
+     _counter_lock_id(document, 'producer_task_id', producer)
+-    for field in ('input_freeze_ref', 'exact_producer_root'):
++    for field in ('input_freeze_ref', 'exact_producer_root', 'P_root'):
+         if field in document:
+             row = document[field]
+             b.need(type(row) is dict and {'path', 'bytes', 'sha256'} <= row.keys() and type(row['path']) is str and type(row['bytes']) is int and type(row['sha256']) is str and HEX64.fullmatch(row['sha256']) and _same(row, producer_root), 'C explicit upstream freeze mismatch')

@@ -1,0 +1,195 @@
+{
+  "candidate": {
+    "bytes": 58806,
+    "sha256": "30269964d567909e7a4cea99cfe9f3f53b4bd3accbd7bd86f10b47fb82b1ad32"
+  },
+  "case_count": 25,
+  "expected_outcomes_met": 22,
+  "unexpected_acceptances": [
+    "P_root_git_blob_0000000000000000000000000000000000000000",
+    "P_root_git_blob_None",
+    "P_root_commit_None"
+  ],
+  "results": [
+    {
+      "name": "exact_observed_C_protocol",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "missing_C_task_id",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C_task_id/P_task_id require exact canonical task identities"
+    },
+    {
+      "name": "missing_P_task_id",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C_task_id/P_task_id require exact canonical task identities"
+    },
+    {
+      "name": "missing_P_root",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C explicit P_root upstream freeze missing"
+    },
+    {
+      "name": "bad_schema_version_True",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "unsupported or mixed C_task_id/P_task_id alias protocol"
+    },
+    {
+      "name": "bad_schema_version_1",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "unsupported or mixed C_task_id/P_task_id alias protocol"
+    },
+    {
+      "name": "bad_role_counter-reviewer",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "unsupported or mixed C_task_id/P_task_id alias protocol"
+    },
+    {
+      "name": "bad_role_independent C",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "unsupported or mixed C_task_id/P_task_id alias protocol"
+    },
+    {
+      "name": "bad_worker_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "unsupported or mixed C_task_id/P_task_id alias protocol"
+    },
+    {
+      "name": "bad_producer_/root/old_p",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "unsupported or mixed C_task_id/P_task_id alias protocol"
+    },
+    {
+      "name": "bad_schema_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "unsupported or mixed C_task_id/P_task_id alias protocol"
+    },
+    {
+      "name": "bad_C_task_id_",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C_task_id/P_task_id require exact canonical task identities"
+    },
+    {
+      "name": "bad_P_task_id_False",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C_task_id/P_task_id require exact canonical task identities"
+    },
+    {
+      "name": "bad_C_task_id_/root/other",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "locked role identity correspondence or task identity disagreement"
+    },
+    {
+      "name": "bad_P_task_id_/root/old_c",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C_task_id/P_task_id require distinct P/C identities"
+    },
+    {
+      "name": "bad_counter_reviewer_task_id_/root/other",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "locked role identity correspondence or task identity disagreement"
+    },
+    {
+      "name": "bad_producer_task_id_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C-to-P locked identity correspondence"
+    },
+    {
+      "name": "bad_canonical_task_id_/root/other",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "locked role identity correspondence or task identity disagreement"
+    },
+    {
+      "name": "P_root_path_fixture/old/P/input-locks.json",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C explicit upstream freeze mismatch"
+    },
+    {
+      "name": "P_root_bytes_True",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C explicit upstream freeze mismatch"
+    },
+    {
+      "name": "P_root_sha256_0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C explicit upstream freeze mismatch"
+    },
+    {
+      "name": "P_root_git_blob_0000000000000000000000000000000000000000",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "P_root_git_blob_None",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "P_root_commit_None",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "matching_canonical_and_alias_identities",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    }
+  ],
+  "actual_full_reader_reruns": 0,
+  "formal_QA_calls": 0,
+  "install_calls": 0,
+  "project_mutations": false,
+  "inherits_v1_review_findings": true
+}

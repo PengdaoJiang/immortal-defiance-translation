@@ -1,0 +1,615 @@
+{
+  "candidate": {
+    "bytes": 61502,
+    "sha256": "90e46073f6108b5926245fe8a03cca72b81b5713c624423a260df9376c6dc157"
+  },
+  "cases": 75,
+  "matching_expected": 75,
+  "unexpected": [],
+  "results": [
+    {
+      "name": "flat_exact_two_unit_selection_extra_read_scope_remains_legal",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "all_roles_select_target_only_no_extra_scope_required",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "A_selects_other_real_admitted_unit_only",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain target requires an explicitly selected source range",
+      "source_read_calls": 0
+    },
+    {
+      "name": "all_roles_select_other_real_admitted_unit_only",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain target requires an explicitly selected source range",
+      "source_read_calls": 0
+    },
+    {
+      "name": "A_target_covered_but_extra_selection_differs",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain A/P/C selected source ranges disagree",
+      "source_read_calls": 0
+    },
+    {
+      "name": "pi_extra_selection_differs",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain A/P/C selected source ranges disagree",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ci_extra_selection_differs",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain A/P/C selected source ranges disagree",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ai_source_0_selection_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain explicit selected source ranges required",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ai_source_0_target_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain target requires an explicitly selected source range",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ai_source_1_selection_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain explicit selected source ranges required",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ai_source_1_target_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain target requires an explicitly selected source range",
+      "source_read_calls": 0
+    },
+    {
+      "name": "pi_source_0_selection_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain explicit selected source ranges required",
+      "source_read_calls": 0
+    },
+    {
+      "name": "pi_source_0_target_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain target requires an explicitly selected source range",
+      "source_read_calls": 0
+    },
+    {
+      "name": "pi_source_1_selection_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain explicit selected source ranges required",
+      "source_read_calls": 0
+    },
+    {
+      "name": "pi_source_1_target_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain target requires an explicitly selected source range",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ci_source_0_selection_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain explicit selected source ranges required",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ci_source_0_target_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain target requires an explicitly selected source range",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ci_source_1_selection_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain explicit selected source ranges required",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ci_source_1_target_missing",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain target requires an explicitly selected source range",
+      "source_read_calls": 0
+    },
+    {
+      "name": "source_selection_order_does_not_change_same_explicit_set",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "ai_canonical_target_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ai_canonical_target_[]",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ai_canonical_target_False",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ai_canonical_target_'bad'",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ai_matching_canonical_targets",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "pi_canonical_target_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "pi_canonical_target_[]",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "pi_canonical_target_False",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "pi_canonical_target_'bad'",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "pi_matching_canonical_targets",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "ci_canonical_target_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ci_canonical_target_[]",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ci_canonical_target_False",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ci_canonical_target_'bad'",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "canonical target base rows",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ci_matching_canonical_targets",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "A_root_producer_task_id_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A root participating role identity disagreement",
+      "source_read_calls": 0
+    },
+    {
+      "name": "A_root_producer_task_id_/root/wrong",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A root participating role identity disagreement",
+      "source_read_calls": 0
+    },
+    {
+      "name": "A_root_counter_reviewer_task_id_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A root participating role identity disagreement",
+      "source_read_calls": 0
+    },
+    {
+      "name": "A_root_counter_reviewer_task_id_/root/wrong",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A root participating role identity disagreement",
+      "source_read_calls": 0
+    },
+    {
+      "name": "A_root_matching_P_C_ids",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "a_canonical_task_conflict",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A canonical task identity disagreement",
+      "source_read_calls": 0
+    },
+    {
+      "name": "a_canonical_task_matches",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "ai_canonical_task_conflict",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain A canonical task identity disagreement",
+      "source_read_calls": 0
+    },
+    {
+      "name": "ai_canonical_task_matches",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "A_input_lock_wrong_SHA",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A input_lock and selected input manifest disagree",
+      "source_read_calls": 0
+    },
+    {
+      "name": "P_input_lock_wrong_SHA",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "role input_lock and selected input manifest disagree",
+      "source_read_calls": 0
+    },
+    {
+      "name": "C_input_lock_wrong_SHA",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "role input_lock and selected input manifest disagree",
+      "source_read_calls": 0
+    },
+    {
+      "name": "A_input_lock_git_blob_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A declared input_lock Git identity",
+      "source_read_calls": 0
+    },
+    {
+      "name": "A_input_lock_git_blob_0000000000000000000000000000000000000000",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A declared input_lock Git identity",
+      "source_read_calls": 0
+    },
+    {
+      "name": "A_input_lock_commit_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A input_lock commit provenance",
+      "source_read_calls": 0
+    },
+    {
+      "name": "A_input_lock_bytes_True",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A input_lock and selected input manifest disagree",
+      "source_read_calls": 0
+    },
+    {
+      "name": "A_input_lock_valid_old_commit_provenance",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "P_input_lock_git_blob_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "role declared input_lock Git identity",
+      "source_read_calls": 0
+    },
+    {
+      "name": "P_input_lock_git_blob_0000000000000000000000000000000000000000",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "role declared input_lock Git identity",
+      "source_read_calls": 0
+    },
+    {
+      "name": "P_input_lock_commit_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "role input_lock commit provenance",
+      "source_read_calls": 0
+    },
+    {
+      "name": "P_input_lock_bytes_True",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "role input_lock and selected input manifest disagree",
+      "source_read_calls": 0
+    },
+    {
+      "name": "P_input_lock_valid_old_commit_provenance",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "C_input_lock_git_blob_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "role declared input_lock Git identity",
+      "source_read_calls": 0
+    },
+    {
+      "name": "C_input_lock_git_blob_0000000000000000000000000000000000000000",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "role declared input_lock Git identity",
+      "source_read_calls": 0
+    },
+    {
+      "name": "C_input_lock_commit_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "role input_lock commit provenance",
+      "source_read_calls": 0
+    },
+    {
+      "name": "C_input_lock_bytes_True",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "role input_lock and selected input manifest disagree",
+      "source_read_calls": 0
+    },
+    {
+      "name": "C_input_lock_valid_old_commit_provenance",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "producer_output_lock_git_blob_0000000000000000000000000000000000000000",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "C explicit upstream freeze Git identity",
+      "source_read_calls": 0
+    },
+    {
+      "name": "producer_output_lock_git_blob_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "C explicit upstream freeze Git identity",
+      "source_read_calls": 0
+    },
+    {
+      "name": "producer_output_lock_commit_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "C explicit upstream commit provenance",
+      "source_read_calls": 0
+    },
+    {
+      "name": "producer_output_lock_sha256_0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "C explicit upstream freeze mismatch",
+      "source_read_calls": 0
+    },
+    {
+      "name": "P_root_git_blob_0000000000000000000000000000000000000000",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "C explicit upstream freeze Git identity",
+      "source_read_calls": 0
+    },
+    {
+      "name": "P_root_git_blob_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "C explicit upstream freeze Git identity",
+      "source_read_calls": 0
+    },
+    {
+      "name": "P_root_commit_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "C explicit upstream commit provenance",
+      "source_read_calls": 0
+    },
+    {
+      "name": "P_root_sha256_0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "C explicit upstream freeze mismatch",
+      "source_read_calls": 0
+    },
+    {
+      "name": "observed_C_alias_without_optional_Git_fields",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "P_root_valid_current_blob_and_old_commit",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches": true,
+      "reason": "",
+      "source_read_calls": 1
+    },
+    {
+      "name": "source_ids_still_disagree",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "contradictory explicit source_ids binding",
+      "source_read_calls": 1
+    },
+    {
+      "name": "source_guard_still_disagrees",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "flat-chain A/P source basis guards",
+      "source_read_calls": 0
+    },
+    {
+      "name": "canonical_read_false_still_cannot_fallback",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches": true,
+      "reason": "A author confirmation",
+      "source_read_calls": 0
+    }
+  ],
+  "actual_reader_reruns": 0,
+  "formal_QA_calls": 0,
+  "old_author_suite_reruns": 0,
+  "repository_mutations": false
+}

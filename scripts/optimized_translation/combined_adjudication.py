@@ -60,6 +60,16 @@ def _counter_lock_id(document, field, expected):
     """
     b.need(field in ('counter_reviewer_task_id', 'producer_task_id'), 'C lock identity field')
     fields = ('counter_reviewer_task_id', 'counter_task_id', 'task_id') if field == 'counter_reviewer_task_id' else ('producer_task_id',)
+    if any(name in document for name in ('C_task_id', 'P_task_id', 'P_root')):
+        b.need(type(document.get('schema_version')) is int and document['schema_version'] == 1
+               and document.get('role') == 'independent M6 counter-review'
+               and not any(name in document for name in ('schema', 'worker', 'producer')),
+               'unsupported or mixed C_task_id/P_task_id alias protocol')
+        b.need(all(type(document.get(name)) is str and COUNTER_TASK_ID.fullmatch(document[name]) for name in ('C_task_id', 'P_task_id')),
+               'C_task_id/P_task_id require exact canonical task identities')
+        b.need(document['C_task_id'] != document['P_task_id'], 'C_task_id/P_task_id require distinct P/C identities')
+        b.need('P_root' in document, 'C explicit P_root upstream freeze missing')
+        fields += ('C_task_id', 'canonical_task_id') if field == 'counter_reviewer_task_id' else ('P_task_id',)
     if 'worker' in document or 'producer' in document:
         b.need(document.get('schema') == 'm6-independent-counter-review-output-locks-v1' and document.get('role') == 'independent C', 'unsupported C identity alias schema or role')
         b.need(all(type(document.get(name)) is str and COUNTER_TASK_ID.fullmatch(document[name]) for name in ('worker', 'producer')), 'C aliases require exact canonical task identities')
@@ -71,12 +81,15 @@ def _counter_lock_id(document, field, expected):
     b.need(present and all(value == expected for value in present), label)
 
 
-def _counter_producer(document, producer, producer_root):
+def _counter_producer(snapshot, document, producer, producer_root):
     _counter_lock_id(document, 'producer_task_id', producer)
-    for field in ('input_freeze_ref', 'exact_producer_root'):
+    for field in ('input_freeze_ref', 'exact_producer_root', 'P_root', 'producer_output_lock'):
         if field in document:
             row = document[field]
             b.need(type(row) is dict and {'path', 'bytes', 'sha256'} <= row.keys() and type(row['path']) is str and type(row['bytes']) is int and type(row['sha256']) is str and HEX64.fullmatch(row['sha256']) and _same(row, producer_root), 'C explicit upstream freeze mismatch')
+            if 'commit' in row:
+                b.need(type(row['commit']) is str and b.OID.fullmatch(row['commit']), 'C explicit upstream commit provenance')
+            _rows(snapshot, [row], 'C explicit upstream freeze')
 
 
 def _role(snapshot, lock_row, identity, field):
@@ -91,6 +104,12 @@ def _role(snapshot, lock_row, identity, field):
     outputs = _rows(snapshot, lock.get('files', lock.get('outputs')), 'role output')
     inputs = [path for path in outputs if path.endswith('/input-locks.json')]
     b.need(len(inputs) == 1, 'one exact role input manifest')
+    if 'input_lock' in lock:
+        row = lock['input_lock']
+        b.need(type(row) is dict and {'path', 'bytes', 'sha256'} <= row.keys() and type(row['path']) is str and type(row['bytes']) is int and type(row['sha256']) is str and HEX64.fullmatch(row['sha256']) and _same(row, outputs[inputs[0]]), 'role input_lock and selected input manifest disagree')
+        _rows(snapshot, [row], 'role declared input_lock')
+        if 'commit' in row:
+            b.need(type(row['commit']) is str and b.OID.fullmatch(row['commit']), 'role input_lock commit provenance')
     return lock, outputs, snapshot.doc(inputs[0])
 
 
@@ -185,6 +204,126 @@ def _role_group_edges(snapshot, ai, component, groups, poutputs, pinputs,
         b.need(metadata == ('100644 blob ' + row['git_blob'] + '\t' + path + '\0').encode(), 'historical original exact Git mode type path and blob identity mismatch')
     return (_selected_edges(snapshot, pedge_rows, pinputs),
             _selected_edges(snapshot, list(prows.values()), cinputs))
+
+
+
+def _flat_chain_edges(snapshot, ai, component, plock, poutputs, pinputs,
+                      clock, coutputs, cinputs, adjudicator, index, index_identity):
+    """Observed explicit A chain and matching P/C direct partitions only.
+
+    No reading boolean selects dependencies, and no selected support document's
+    internal references are followed. Recorded commits remain provenance;
+    exact current blob/bytes/SHA identities are checked by the existing reader.
+    """
+    b.need(type(ai.get('schema_version')) is int and ai['schema_version'] == 1
+           and ai.get('role') == 'adjudicator' and 'format' not in ai,
+           'observed flat-chain A input format')
+    _id(ai, 'adjudicator_task_id', adjudicator)
+    if 'canonical_task_id' in ai:
+        b.need(ai['canonical_task_id'] == adjudicator, 'flat-chain A canonical task identity disagreement')
+    b.need(all(ai.get(field) == component[field] for field in ('producer_task_id', 'counter_reviewer_task_id')),
+           'flat-chain A participating role identities')
+    for document, role, field, identity in (
+            (plock, 'producer', 'producer_task_id', component['producer_task_id']),
+            (pinputs, 'producer', 'producer_task_id', component['producer_task_id']),
+            (clock, 'counter-reviewer', 'counter_reviewer_task_id', component['counter_reviewer_task_id']),
+            (cinputs, 'counter-reviewer', 'counter_reviewer_task_id', component['counter_reviewer_task_id'])):
+        b.need(document.get('role') == role, 'flat-chain actual role mismatch')
+        _id(document, field, identity)
+        if 'canonical_task_id' in document:
+            b.need(document['canonical_task_id'] == identity, 'flat-chain canonical task identity disagreement')
+    b.need(cinputs.get('producer_task_id') == component['producer_task_id'], 'flat-chain C-to-P input identity correspondence')
+
+    def rows(value, label):
+        b.need(type(value) is list, label + ' rows')
+        for row in value:
+            b.need(type(row) is dict, label + ' exact row')
+            if 'commit' in row:
+                b.need(type(row['commit']) is str and b.OID.fullmatch(row['commit']), label + ' commit provenance')
+            if 'git_blob' in row:
+                b.need(type(row['git_blob']) is str and b.OID.fullmatch(row['git_blob']), label + ' Git identity')
+        return _rows(snapshot, value, label)
+
+    expected = {component['producer_output_lock']['path']: component['producer_output_lock'],
+                component['counter_output_lock']['path']: component['counter_output_lock'],
+                **poutputs, **coutputs}
+    rows(list(expected.values()), 'flat-chain actual roots and children')
+    chain = rows(ai.get('complete_locked_P_C_chain'), 'A complete P/C chain')
+    b.need(len(expected) == 8 and set(chain) == set(expected)
+           and all(_same(row, expected[path]) for path, row in chain.items()),
+           'A complete chain must select the exact two roots and all six own children')
+    prows = rows(cinputs.get('producer_artifacts'), 'C selected P artifacts')
+    expected_p = {component['producer_output_lock']['path']: component['producer_output_lock'], **poutputs}
+    b.need(set(prows) == set(expected_p) and all(_same(row, expected_p[path]) for path, row in prows.items()),
+           'C must select exact P root and every own output')
+    access = cinputs.get('source_access')
+    b.need(type(access) is dict and access.get('guard_git_blobs') == snapshot.admission_guards,
+           'flat-chain C source basis guards')
+    source_selections = []
+    required_units = {TARGET.fullmatch(row['path'])[1] for row in ai['target_inputs']}
+    for document, declaration in ((ai, ai.get('external_source_index')),
+                                   (pinputs, pinputs.get('external_source_index')),
+                                   (cinputs, access.get('external_index'))):
+        if document is not cinputs:
+            b.need(document.get('source_guard_git_blobs') == snapshot.admission_guards,
+                   'flat-chain A/P source basis guards')
+        b.need(type(declaration) is dict and set(declaration) == {'path', 'bytes', 'sha256'}
+               and type(declaration['path']) is str and bool(declaration['path'].strip())
+               and type(declaration['bytes']) is int and declaration['bytes'] == index_identity['bytes']
+               and type(declaration['sha256']) is str and declaration['sha256'].lower() == index_identity['sha256'],
+               'flat-chain explicit external source index identity')
+        source_inputs = document.get('source_inputs')
+        b.need(type(source_inputs) is list, 'flat-chain explicit source input rows')
+        selection = {}
+        for row in source_inputs:
+            b.need(type(row) is dict and type(row.get('path')) is str, 'flat-chain source input row')
+            entries = [(kind, entry) for kind, entry in index['files'].items() if entry['path'] == row['path']]
+            b.need(len(entries) == 1, 'flat-chain source kind correspondence')
+            kind, entry = entries[0]
+            if 'kind' in row:
+                b.need(row['kind'] == kind, 'flat-chain explicit source kind mismatch')
+            b.need('selected_ranges' in row, 'flat-chain explicit selected source ranges required')
+            if 'selected_ranges' in row:
+                ranges = row['selected_ranges']
+                b.need(type(ranges) is list and ranges, 'flat-chain explicit selected source ranges')
+                units = set()
+                for selected_range in ranges:
+                    b.need(type(selected_range) is dict and set(selected_range) == {'source_unit_id', 'offset', 'bytes', 'rows', 'sha256'},
+                           'flat-chain exact selected source range fields')
+                    unit = selected_range['source_unit_id']
+                    b.need(type(unit) is str and unit in entry['ranges'] and unit not in units,
+                           'flat-chain unique admitted source range unit')
+                    units.add(unit)
+                    admitted_range = entry['ranges'][unit]
+                    b.need(all(type(selected_range[field]) is int and selected_range[field] == admitted_range[field] for field in ('offset', 'bytes', 'rows'))
+                           and type(selected_range['sha256']) is str and selected_range['sha256'].lower() == admitted_range['sha256'],
+                           'flat-chain selected source range identity')
+                b.need(required_units <= units, 'flat-chain target requires an explicitly selected source range')
+                b.need(row['path'] not in selection, 'flat-chain duplicate source selection file')
+                selection[row['path']] = units
+        source_selections.append(selection)
+    b.need(source_selections[0] == source_selections[1] == source_selections[2],
+           'flat-chain A/P/C selected source ranges disagree')
+    selected = []
+    for afield, role_field in (('source_inputs', 'source_inputs'), ('target_inputs', 'target_inputs'),
+                               ('interfaces', 'interface_inputs'), ('selected_support_inputs', 'selected_support_inputs'),
+                               ('inherited_previous_A', 'inherited_previous_A')):
+        declared = rows(ai.get(afield), 'A explicit ' + afield)
+        for manifest in (pinputs, cinputs):
+            actual = rows(manifest.get(role_field), 'role explicit ' + role_field)
+            b.need(set(actual) == set(declared) and all(_same(row, actual[path]) for path, row in declared.items()),
+                   'A/P/C explicit direct partition correspondence: ' + afield)
+        selected.extend(declared.values())
+    b.need(len(selected) == len({row['path'] for row in selected}), 'duplicate flat-chain direct dependency across partitions')
+    # Every present canonical target list is an assertion, never a fallback.
+    for document in (ai, pinputs, cinputs):
+        if 'target_bases' in document:
+            canonical = rows(document['target_bases'], 'canonical target base')
+            targets = rows(document.get('target_inputs'), 'alias target input')
+            b.need(set(canonical) == set(targets) and all(_same(row, targets[path]) for path, row in canonical.items()),
+                   'target_bases and target_inputs disagree')
+    return (_selected_edges(snapshot, selected, pinputs),
+            _selected_edges(snapshot, [*prows.values(), *selected], cinputs))
 
 
 def _retained_scope(snapshot, declaration, bases, poutputs, pedges, cedges, delta_path):
@@ -322,14 +461,32 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     adjudicator = a.get('adjudicator_task_id')
     b.need(type(adjudicator) is str and adjudicator, 'actual adjudicator ID')
     _id(a, 'adjudicator_task_id', adjudicator)
+    if 'canonical_task_id' in a:
+        b.need(a['canonical_task_id'] == adjudicator, 'A canonical task identity disagreement')
     confirmation = a.get('author_confirmation', {})
-    b.need(confirmation.get('confirmed_by') == adjudicator and confirmation.get('complete_effective_assigned_P_C_chain_read') is True and confirmation.get('actual_final_literary_adjudication') is True, 'A author confirmation')
+    reading_fields = ('complete_effective_assigned_P_C_chain_read',
+                      'complete_effective_P_C_two_roots_and_six_children_personally_read')
+    b.need(type(confirmation) is dict and confirmation.get('confirmed_by') == adjudicator
+           and confirmation.get('actual_final_literary_adjudication') is True
+           and any(field in confirmation for field in reading_fields)
+           and all(confirmation[field] is True for field in reading_fields if field in confirmation),
+           'A author confirmation')
+    two_roots_six_children = reading_fields[1] in confirmation
     outputs = _rows(snapshot, a.get('outputs'), 'A output')
     input_paths = [path for path in outputs if path.endswith('/input-locks.json')]
     b.need(len(outputs) >= 3 and len(input_paths) == 1 and adjudication_lock not in outputs, 'A exact direct outputs and one input manifest')
+    if 'input_lock' in a:
+        row = a['input_lock']
+        b.need(type(row) is dict and {'path', 'bytes', 'sha256'} <= row.keys() and type(row['path']) is str and type(row['bytes']) is int and type(row['sha256']) is str and HEX64.fullmatch(row['sha256']) and _same(row, outputs[input_paths[0]]), 'A input_lock and selected input manifest disagree')
+        _rows(snapshot, [row], 'A declared input_lock')
+        if 'commit' in row:
+            b.need(type(row['commit']) is str and b.OID.fullmatch(row['commit']), 'A input_lock commit provenance')
     ai = snapshot.doc(input_paths[0])
-    b.need(type(ai.get('target_bases')) is list and all(type(row) is dict and type(row.get('path')) is str and TARGET.fullmatch(row['path']) for row in ai['target_bases']), 'candidate target allowlist')
-    bases = _rows(snapshot, ai['target_bases'], 'A target base')
+    flat_chain = 'complete_locked_P_C_chain' in ai or 'target_inputs' in ai
+    b.need(not flat_chain or 'direct_P_C_inputs' not in ai, 'ambiguous flat-chain and canonical direct inputs')
+    target_rows = ai.get('target_inputs') if flat_chain else ai.get('target_bases')
+    b.need(type(target_rows) is list and all(type(row) is dict and type(row.get('path')) is str and TARGET.fullmatch(row['path']) for row in target_rows), 'candidate target allowlist')
+    bases = _rows(snapshot, target_rows, 'A target base')
     b.need(type(ai.get('source_inputs')) is list and all(type(row) is dict and type(row.get('path')) is str for row in ai['source_inputs']) and {row['path'] for row in ai['source_inputs']} == {row['path'] for row in index['files'].values()}, 'exact admitted source inputs required')
     source_rows = _rows(snapshot, ai['source_inputs'], 'A source input')
     interfaces = _rows(snapshot, ai.get('interfaces'), 'A interface', nonempty=False)
@@ -340,11 +497,17 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     b.need(candidate.get('pending_requirements') == [] and candidate.get('unresolved_holds') == [], 'pending A requirements or unresolved holds')
     components = candidate.get('components')
     b.need(type(components) is list and 1 <= len(components) <= 2, 'one or two explicit candidate components supported')
+    for field in ('producer_task_id', 'counter_reviewer_task_id'):
+        if field in a:
+            b.need(all(type(component) is dict and component.get(field) == a[field] for component in components),
+                   'A root participating role identity disagreement')
+    if two_roots_six_children or flat_chain:
+        b.need(len(components) == 1, 'A two-root/six-child reading requires one component')
     direct = ai.get('direct_P_C_inputs')
     role_groups = type(direct) is list and any(type(entry) is dict and 'role' in entry for entry in direct)
-    b.need(type(direct) is list and (len(components) == 1 and len(direct) == 2 if role_groups else len(direct) == len(components)), 'explicit participating role direct inputs')
+    b.need(flat_chain or (type(direct) is list and (len(components) == 1 and len(direct) == 2 if role_groups else len(direct) == len(components))), 'explicit participating role direct inputs')
     edge_components = {}
-    if role_groups:
+    if flat_chain or role_groups:
         b.need(type(components[0]) is dict and type(components[0].get('component_id')) is str, 'role groups require one exact component')
         edge_components[components[0]['component_id']] = None
     else:
@@ -372,10 +535,20 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         role_ids.extend([producer, counter])
         plock, poutputs, pinputs = _role(snapshot, component['producer_output_lock'], producer, 'producer_task_id')
         clock, coutputs, cinputs = _role(snapshot, component['counter_output_lock'], counter, 'counter_reviewer_task_id')
-        _counter_producer(clock, producer, component['producer_output_lock'])
+        if two_roots_six_children or flat_chain:
+            # The observed attestation names two roots and all six own children,
+            # not an arbitrary component count or a shared/partial output set.
+            paths = {component['producer_output_lock']['path'], component['counter_output_lock']['path'], *poutputs, *coutputs}
+            b.need(len(poutputs) == len(coutputs) == 3 and len(paths) == 8,
+                   'A two-root/six-child reading requires two distinct roots and three distinct own children each')
+        _counter_producer(snapshot, clock, producer, component['producer_output_lock'])
         b.need(any(_same(component['producer_output_lock'], row) for row in b.collect_rows(cinputs)), 'C must name the exact locked P root')
         selected = edge_components[component_id]
-        if role_groups:
+        if flat_chain:
+            pedges, cedges = _flat_chain_edges(snapshot, ai, component, plock, poutputs, pinputs,
+                                              clock, coutputs, cinputs, adjudicator, index,
+                                              {'bytes': pathlib.Path(index_path).stat().st_size, 'sha256': index_sha256})
+        elif role_groups:
             pedges, cedges = _role_group_edges(snapshot, ai, component, direct, poutputs, pinputs, coutputs, cinputs, adjudicator)
         else:
             pedges = _selected_edges(snapshot, selected.get('producer_inputs'), pinputs)
@@ -475,6 +648,8 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         if 'paragraph_id' in change:
             b.need(type(change['paragraph_id']) is str and (source_ids is None or source_ids == [change['paragraph_id']]), 'explicit paragraph ID binding')
             source_ids = [change['paragraph_id']]
+        if 'source_ids' in change:
+            b.need(change['source_ids'] == source_ids, 'contradictory explicit source_ids binding')
         b.need(type(source_ids) is list and len(source_ids) == 1 and type(source_ids[0]) is str and segment['source_paragraph_ids'] == source_ids and segment['target_segment_id'] == target, 'exact target and source binding')
         if 'target_segment_ids' in change:
             b.need(type(change['target_segment_ids']) is list and change['target_segment_ids'] == [target], 'explicit target segment IDs mismatch')

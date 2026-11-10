@@ -1,0 +1,221 @@
+{
+  "candidate": {
+    "bytes": 57854,
+    "sha256": "5d4643ce2389aa442ec80b21cbd1f0708d70bb7e1c7e04918595b410f19ce77b"
+  },
+  "formal": {
+    "bytes": 48544,
+    "sha256": "0f6a952d370346c0eccf7b54da23c40a3ed5e15185127fd9533d71b06834e073"
+  },
+  "case_count": 27,
+  "expected_outcomes_met": 16,
+  "unexpected_acceptances": [
+    "A_source_selects_only_other_unit_reader_must_not_fill_target",
+    "all_roles_source_select_only_other_unit",
+    "pi_bad_canonical_target_bases_must_not_fallback",
+    "ci_bad_canonical_target_bases_must_not_fallback",
+    "A_input_canonical_task_id_conflicts",
+    "A_root_P_identity_conflicts",
+    "C_root_explicit_P_root_conflicts",
+    "A_root_C_identity_conflicts",
+    "A_root_input_lock_conflicts",
+    "P_root_input_lock_conflicts",
+    "C_root_input_lock_conflicts"
+  ],
+  "results": [
+    {
+      "name": "observed_flat_alias_own_fixture",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "canonical_and_alias_both_true",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "canonical_false_does_not_fallback",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A author confirmation"
+    },
+    {
+      "name": "unknown_reading_alias_alone",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A author confirmation"
+    },
+    {
+      "name": "canonical_target_bases_null_no_fallback",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A canonical target base rows"
+    },
+    {
+      "name": "canonical_direct_inputs_null_no_fallback",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "ambiguous flat-chain and canonical direct inputs"
+    },
+    {
+      "name": "wrong_ai_role",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "observed flat-chain A input format"
+    },
+    {
+      "name": "wrong_ai_identity",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "locked role identity correspondence or task identity disagreement"
+    },
+    {
+      "name": "bad_selected_git_blob",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A explicit selected_support_inputs Git identity"
+    },
+    {
+      "name": "bad_selected_commit_type",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A explicit selected_support_inputs commit provenance"
+    },
+    {
+      "name": "duplicate_chain_root",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A complete P/C chain duplicate path"
+    },
+    {
+      "name": "missing_explicit_support_no_boolean_fill",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A explicit selected_support_inputs rows"
+    },
+    {
+      "name": "source_range_invalid_hash",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "flat-chain selected source range identity"
+    },
+    {
+      "name": "explicit_source_ids_conflict",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "contradictory explicit source_ids binding"
+    },
+    {
+      "name": "A_source_selects_only_other_unit_reader_must_not_fill_target",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "all_roles_source_select_only_other_unit",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "pi_bad_canonical_target_bases_must_not_fallback",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "ci_bad_canonical_target_bases_must_not_fallback",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "A_input_canonical_task_id_conflicts",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "A_root_P_identity_conflicts",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "C_root_explicit_P_root_conflicts",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "pi_canonical_identity_conflict",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "flat-chain canonical task identity disagreement"
+    },
+    {
+      "name": "ci_canonical_identity_conflict",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "flat-chain canonical task identity disagreement"
+    },
+    {
+      "name": "A_root_C_identity_conflicts",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "A_root_input_lock_conflicts",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "P_root_input_lock_conflicts",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    },
+    {
+      "name": "C_root_input_lock_conflicts",
+      "expected": "REJECT",
+      "actual": "ACCEPT",
+      "matches_expectation": false,
+      "reason": ""
+    }
+  ],
+  "actual_full_reader_reruns": 0,
+  "formal_QA_calls": 0,
+  "install_calls": 0,
+  "author_test_suite_reruns": 0,
+  "project_mutations": false
+}

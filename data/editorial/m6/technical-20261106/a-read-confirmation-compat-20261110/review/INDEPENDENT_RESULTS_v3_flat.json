@@ -1,0 +1,216 @@
+{
+  "candidate": {
+    "bytes": 61502,
+    "sha256": "90e46073f6108b5926245fe8a03cca72b81b5713c624423a260df9376c6dc157"
+  },
+  "formal": {
+    "bytes": 48544,
+    "sha256": "0f6a952d370346c0eccf7b54da23c40a3ed5e15185127fd9533d71b06834e073"
+  },
+  "case_count": 28,
+  "expected_outcomes_met": 28,
+  "unexpected_acceptances": [],
+  "results": [
+    {
+      "name": "observed_flat_alias_own_fixture",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "canonical_and_alias_both_true",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "A_source_selects_only_other_unit_reader_must_not_fill_target",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "flat-chain target requires an explicitly selected source range"
+    },
+    {
+      "name": "all_roles_source_select_only_other_unit",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "flat-chain target requires an explicitly selected source range"
+    },
+    {
+      "name": "pi_bad_canonical_target_bases_must_not_fallback",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "canonical target base rows"
+    },
+    {
+      "name": "ci_bad_canonical_target_bases_must_not_fallback",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "canonical target base rows"
+    },
+    {
+      "name": "A_input_canonical_task_id_conflicts",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "flat-chain A canonical task identity disagreement"
+    },
+    {
+      "name": "A_root_P_identity_conflicts",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A root participating role identity disagreement"
+    },
+    {
+      "name": "C_root_explicit_P_root_conflicts",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C explicit upstream freeze mismatch"
+    },
+    {
+      "name": "A_root_C_identity_conflicts",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A root participating role identity disagreement"
+    },
+    {
+      "name": "A_root_input_lock_conflicts",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A input_lock and selected input manifest disagree"
+    },
+    {
+      "name": "P_root_input_lock_conflicts",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "role input_lock and selected input manifest disagree"
+    },
+    {
+      "name": "C_root_input_lock_conflicts",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "role input_lock and selected input manifest disagree"
+    },
+    {
+      "name": "v3_valid_only_target_source_selected",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_target_covered_but_extra_range_mismatch",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "flat-chain A/P/C selected source ranges disagree"
+    },
+    {
+      "name": "v3_ai_missing_source_selection",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "flat-chain explicit selected source ranges required"
+    },
+    {
+      "name": "v3_ai_matching_canonical_targets",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_pi_missing_source_selection",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "flat-chain explicit selected source ranges required"
+    },
+    {
+      "name": "v3_pi_matching_canonical_targets",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_ci_missing_source_selection",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "flat-chain explicit selected source ranges required"
+    },
+    {
+      "name": "v3_ci_matching_canonical_targets",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_same_explicit_range_set_different_order",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_A_root_matching_P_C_IDs",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_AI_matching_canonical_ID",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_A_root_matching_input_lock",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_A_root_canonical_conflict",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "A canonical task identity disagreement"
+    },
+    {
+      "name": "v3_A_root_canonical_match",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_canonical_two_components_direct_neighbor",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    }
+  ],
+  "actual_full_reader_reruns": 0,
+  "formal_QA_calls": 0,
+  "install_calls": 0,
+  "author_test_suite_reruns": 0,
+  "project_mutations": false
+}

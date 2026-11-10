@@ -1,0 +1,72 @@
+{
+  "candidate": {
+    "bytes": 61502,
+    "sha256": "90e46073f6108b5926245fe8a03cca72b81b5713c624423a260df9376c6dc157"
+  },
+  "case_count": 8,
+  "expected_outcomes_met": 8,
+  "unexpected_acceptances": [],
+  "results": [
+    {
+      "name": "exact_observed_C_protocol",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "P_root_git_blob_0000000000000000000000000000000000000000",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C explicit upstream freeze Git identity"
+    },
+    {
+      "name": "P_root_git_blob_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C explicit upstream freeze Git identity"
+    },
+    {
+      "name": "P_root_commit_None",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C explicit upstream commit provenance"
+    },
+    {
+      "name": "matching_canonical_and_alias_identities",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_P_root_exact_3_fields_only",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_P_root_valid_git_current_and_old_commit_provenance",
+      "expected": "ACCEPT",
+      "actual": "ACCEPT",
+      "matches_expectation": true,
+      "reason": ""
+    },
+    {
+      "name": "v3_bad_optional_parallel_producer_root",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "matches_expectation": true,
+      "reason": "C explicit upstream freeze mismatch"
+    }
+  ],
+  "actual_full_reader_reruns": 0,
+  "formal_QA_calls": 0,
+  "install_calls": 0,
+  "project_mutations": false,
+  "inherits_v1_review_findings": true
+}
