@@ -1,0 +1,113 @@
+{
+  "purpose": "Focused differential check of newly added delta_file-presence selector on otherwise valid legacy flat evidence rows; all variants in memory only. No project import, QA, prepare or install.",
+  "fresh_absent_pycache_prefix": "[historical staging path omitted]",
+  "never_created": true,
+  "baseline_sha256": "d056016f0dc28441783cea881a7ba2588b752c67ed25e859be12330adb81da14",
+  "candidate_sha256": "1e488329e277bf8b338721adb0811edf409e3430be21785189a4f8295347193e",
+  "results": [
+    {
+      "volume": "v02",
+      "case": "unmodified_actual",
+      "actual_prior_delta_path": "data/editorial/m6/v02/read-057-063-20261106/job-01/changes.json",
+      "selected_count": 4,
+      "baseline": {
+        "accepted": true,
+        "paths": [
+          "data/editorial/m6/v02/read-057-063-20261106/job-01/changes.json"
+        ]
+      },
+      "candidate": {
+        "accepted": true,
+        "paths": [
+          "data/editorial/m6/v02/read-057-063-20261106/job-01/changes.json"
+        ]
+      }
+    },
+    {
+      "volume": "v02",
+      "case": "flat_with_nonidentity_delta_file_metadata",
+      "actual_prior_delta_path": "data/editorial/m6/v02/read-057-063-20261106/job-01/changes.json",
+      "selected_count": 4,
+      "baseline": {
+        "accepted": true,
+        "paths": [
+          "data/editorial/m6/v02/read-057-063-20261106/job-01/changes.json"
+        ]
+      },
+      "candidate": {
+        "accepted": false,
+        "exception": "RuntimeError",
+        "message": "supported exact V05 retained manifest"
+      }
+    },
+    {
+      "volume": "v02",
+      "case": "flat_with_same_identity_delta_file",
+      "actual_prior_delta_path": "data/editorial/m6/v02/read-057-063-20261106/job-01/changes.json",
+      "selected_count": 4,
+      "baseline": {
+        "accepted": true,
+        "paths": [
+          "data/editorial/m6/v02/read-057-063-20261106/job-01/changes.json"
+        ]
+      },
+      "candidate": {
+        "accepted": false,
+        "exception": "RuntimeError",
+        "message": "supported exact V05 retained manifest"
+      }
+    },
+    {
+      "volume": "v03",
+      "case": "unmodified_actual",
+      "actual_prior_delta_path": "data/editorial/m6/v03/read-126-131-20261106/job-01/changes.json",
+      "selected_count": 4,
+      "baseline": {
+        "accepted": true,
+        "paths": [
+          "data/editorial/m6/v03/read-126-131-20261106/job-01/changes.json"
+        ]
+      },
+      "candidate": {
+        "accepted": true,
+        "paths": [
+          "data/editorial/m6/v03/read-126-131-20261106/job-01/changes.json"
+        ]
+      }
+    },
+    {
+      "volume": "v03",
+      "case": "flat_with_nonidentity_delta_file_metadata",
+      "actual_prior_delta_path": "data/editorial/m6/v03/read-126-131-20261106/job-01/changes.json",
+      "selected_count": 4,
+      "baseline": {
+        "accepted": true,
+        "paths": [
+          "data/editorial/m6/v03/read-126-131-20261106/job-01/changes.json"
+        ]
+      },
+      "candidate": {
+        "accepted": false,
+        "exception": "RuntimeError",
+        "message": "supported exact V05 retained manifest"
+      }
+    },
+    {
+      "volume": "v03",
+      "case": "flat_with_same_identity_delta_file",
+      "actual_prior_delta_path": "data/editorial/m6/v03/read-126-131-20261106/job-01/changes.json",
+      "selected_count": 4,
+      "baseline": {
+        "accepted": true,
+        "paths": [
+          "data/editorial/m6/v03/read-126-131-20261106/job-01/changes.json"
+        ]
+      },
+      "candidate": {
+        "accepted": false,
+        "exception": "RuntimeError",
+        "message": "supported exact V05 retained manifest"
+      }
+    }
+  ]
+}

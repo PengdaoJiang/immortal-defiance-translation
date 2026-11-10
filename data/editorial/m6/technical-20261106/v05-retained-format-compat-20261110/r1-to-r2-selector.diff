@@ -1,0 +1,16 @@
+--- r1-1e488329/receive_volume.py
++++ r2/receive_volume.py
+@@ -544,11 +544,10 @@
+     accepted = {(x['path'], x['pointer']): x for x in changes}
+     aoutputs = {x['path']: x for x in aroot['outputs']}
+     for row in rows:
+-        nested = type(row) is dict and 'delta_file' in row
++        nested = (VOLUME_ID == 'V05' and selection == {'role_input_index': 2,
++                  'pointer': '/installed_delta_preservation_checks'})
+         forms.add(nested)
+         if nested:
+-            need(VOLUME_ID == 'V05' and selection == {'role_input_index': 2,
+-                 'pointer': '/installed_delta_preservation_checks'}, 'supported exact V05 retained manifest')
+             identity, indices, retained, replacements, joint = nested_retained_selection(row)
+             for i, value in enumerate((len(indices), len(retained), len(replacements))):
+                 nested_totals[i] += value
