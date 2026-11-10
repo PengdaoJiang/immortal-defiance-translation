@@ -1,0 +1,64 @@
+--- a/scripts/optimized_translation/combined_adjudication.py
++++ b/scripts/optimized_translation/combined_adjudication.py
+@@ -22,6 +22,7 @@
+ TARGET = re.compile(r'translation/en/units/(SU-[0-9]{6})\.json\Z')
+ CHANGE = re.compile(r'/changes/(0|[1-9][0-9]*)\Z')
+ HEX64 = re.compile(r'[0-9a-fA-F]{64}\Z')
++COUNTER_TASK_ID = re.compile(r'(?:/root(?:/[a-z0-9_]+)*|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\Z')
+ 
+ 
+ def _rows(snapshot, rows, label, *, nonempty=True):
+@@ -51,11 +52,41 @@
+     b.need(present and all(value == expected for value in present), 'locked role identity correspondence or task identity disagreement')
+ 
+ 
++def _counter_lock_id(document, field, expected):
++    """Read worker/producer only on the observed independent-C root protocol.
++
++    Canonical IDs still bind to the externally selected component. Task syntax
++    is not proof of authenticity; neither prose nor other manifests supply IDs.
++    """
++    b.need(field in ('counter_reviewer_task_id', 'producer_task_id'), 'C lock identity field')
++    fields = ('counter_reviewer_task_id', 'counter_task_id', 'task_id') if field == 'counter_reviewer_task_id' else ('producer_task_id',)
++    if 'worker' in document or 'producer' in document:
++        b.need(document.get('schema') == 'm6-independent-counter-review-output-locks-v1' and document.get('role') == 'independent C', 'unsupported C identity alias schema or role')
++        b.need(all(type(document.get(name)) is str and COUNTER_TASK_ID.fullmatch(document[name]) for name in ('worker', 'producer')), 'C aliases require exact canonical task identities')
++        b.need(document['worker'] != document['producer'], 'C aliases require distinct P/C identities')
++        b.need('exact_producer_root' in document, 'C explicit upstream freeze missing')
++        fields += ('worker',) if field == 'counter_reviewer_task_id' else ('producer',)
++    present = [document[name] for name in fields if name in document]
++    label = 'locked role identity correspondence or task identity disagreement' if field == 'counter_reviewer_task_id' else 'C-to-P locked identity correspondence'
++    b.need(present and all(value == expected for value in present), label)
++
++
++def _counter_producer(document, producer, producer_root):
++    _counter_lock_id(document, 'producer_task_id', producer)
++    for field in ('input_freeze_ref', 'exact_producer_root'):
++        if field in document:
++            row = document[field]
++            b.need(type(row) is dict and {'path', 'bytes', 'sha256'} <= row.keys() and type(row['path']) is str and type(row['bytes']) is int and type(row['sha256']) is str and HEX64.fullmatch(row['sha256']) and _same(row, producer_root), 'C explicit upstream freeze mismatch')
++
++
+ def _role(snapshot, lock_row, identity, field):
+     _rows(snapshot, [lock_row], 'role root')
+     b.need(lock_row['path'].endswith('/output-locks.json'), 'exact role output lock path')
+     lock = snapshot.doc(lock_row['path'])
+-    _id(lock, field, identity)
++    if field == 'counter_reviewer_task_id':
++        _counter_lock_id(lock, field, identity)
++    else:
++        _id(lock, field, identity)
+     b.need(not ('files' in lock and 'outputs' in lock), 'ambiguous role output list')
+     outputs = _rows(snapshot, lock.get('files', lock.get('outputs')), 'role output')
+     inputs = [path for path in outputs if path.endswith('/input-locks.json')]
+@@ -180,9 +211,7 @@
+         role_ids.extend([producer, counter])
+         plock, poutputs, pinputs = _role(snapshot, component['producer_output_lock'], producer, 'producer_task_id')
+         clock, coutputs, cinputs = _role(snapshot, component['counter_output_lock'], counter, 'counter_reviewer_task_id')
+-        b.need(clock.get('producer_task_id') == producer, 'C-to-P locked identity correspondence')
+-        if 'input_freeze_ref' in clock:
+-            b.need(type(clock['input_freeze_ref']) is dict and {'path', 'bytes', 'sha256'} <= clock['input_freeze_ref'].keys() and _same(clock['input_freeze_ref'], component['producer_output_lock']), 'C explicit upstream freeze mismatch')
++        _counter_producer(clock, producer, component['producer_output_lock'])
+         b.need(any(_same(component['producer_output_lock'], row) for row in b.collect_rows(cinputs)), 'C must name the exact locked P root')
+         selected = edge_components[component_id]
+         pedges = _selected_edges(snapshot, selected.get('producer_inputs'), pinputs)

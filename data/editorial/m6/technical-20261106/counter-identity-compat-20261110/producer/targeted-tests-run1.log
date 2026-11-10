@@ -1,0 +1,38 @@
+test_agreeing_canonical_and_alias_declarations_all_work (__main__.CounterIdentityCompatibilityTests.test_agreeing_canonical_and_alias_declarations_all_work) ... ok
+test_alias_only_exact_C_root_prepares_synthetic_candidate_without_mutation (__main__.CounterIdentityCompatibilityTests.test_alias_only_exact_C_root_prepares_synthetic_candidate_without_mutation) ... ok
+test_alias_root_does_not_replace_exact_P_root_in_C_manifest (__main__.CounterIdentityCompatibilityTests.test_alias_root_does_not_replace_exact_P_root_in_C_manifest) ... ok
+test_aliases_never_authorize_other_roles_or_global_id_helper (__main__.CounterIdentityCompatibilityTests.test_aliases_never_authorize_other_roles_or_global_id_helper) ... ok
+test_aliases_require_both_exact_canonical_task_values (__main__.CounterIdentityCompatibilityTests.test_aliases_require_both_exact_canonical_task_values) ... ok
+test_canonical_and_alias_synthetic_payloads_are_identical (__main__.CounterIdentityCompatibilityTests.test_canonical_and_alias_synthetic_payloads_are_identical) ... ok
+test_conflicting_or_empty_canonical_counter_declarations_never_fall_back (__main__.CounterIdentityCompatibilityTests.test_conflicting_or_empty_canonical_counter_declarations_never_fall_back) ... ok
+test_conflicting_or_empty_canonical_producer_declaration_never_falls_back (__main__.CounterIdentityCompatibilityTests.test_conflicting_or_empty_canonical_producer_declaration_never_falls_back) ... ok
+test_correct_schema_alone_cannot_supply_missing_producer_identity (__main__.CounterIdentityCompatibilityTests.test_correct_schema_alone_cannot_supply_missing_producer_identity) ... ok
+test_direct_role_output_identity_checks_unchanged (__main__.CounterIdentityCompatibilityTests.test_direct_role_output_identity_checks_unchanged) ... ok
+test_each_explicit_root_identity_and_both_root_spellings_must_agree (__main__.CounterIdentityCompatibilityTests.test_each_explicit_root_identity_and_both_root_spellings_must_agree) ... ok
+test_empty_external_component_IDs_rejected (__main__.CounterIdentityCompatibilityTests.test_empty_external_component_IDs_rejected) ... ok
+test_explicit_producer_root_missing_or_malformed_rejected (__main__.CounterIdentityCompatibilityTests.test_explicit_producer_root_missing_or_malformed_rejected) ... ok
+test_external_component_counter_and_producer_IDs_still_bind (__main__.CounterIdentityCompatibilityTests.test_external_component_counter_and_producer_IDs_still_bind) ... ok
+test_isolated_candidate_and_scratch_locations (__main__.CounterIdentityCompatibilityTests.test_isolated_candidate_and_scratch_locations) ... ok
+test_no_root_identity_is_not_recovered_from_input_manifest (__main__.CounterIdentityCompatibilityTests.test_no_root_identity_is_not_recovered_from_input_manifest) ... ok
+test_same_P_C_A_identity_rejected (__main__.CounterIdentityCompatibilityTests.test_same_P_C_A_identity_rejected) ... ok
+test_task_path_and_lowercase_UUID_syntax_do_not_normalize_identity (__main__.CounterIdentityCompatibilityTests.test_task_path_and_lowercase_UUID_syntax_do_not_normalize_identity) ... ok
+test_unknown_or_missing_schema_role_cannot_enable_aliases (__main__.CounterIdentityCompatibilityTests.test_unknown_or_missing_schema_role_cannot_enable_aliases) ... ok
+test_exact_original_roots_outputs_and_C_to_P_edges_parse_without_real_A (__main__.RealRootReadOnlyTests.test_exact_original_roots_outputs_and_C_to_P_edges_parse_without_real_A) ... ERROR
+test_two_real_components_same_target_preserve_provenance_and_all_other_fields (test_combined_adjudication.CombinedReaderTests.test_two_real_components_same_target_preserve_provenance_and_all_other_fields) ... ok
+test_legacy_files_local_outputs_and_future_null_roles_are_preserved (test_combined_adjudication.CombinedReaderTests.test_legacy_files_local_outputs_and_future_null_roles_are_preserved) ... ok
+test_missing_exact_P_root_in_C_input_rejected (test_combined_adjudication.CombinedReaderTests.test_missing_exact_P_root_in_C_input_rejected) ... ok
+test_C_to_P_identity_mismatch_rejected (test_combined_adjudication.CombinedReaderTests.test_C_to_P_identity_mismatch_rejected) ... ok
+
+======================================================================
+ERROR: test_exact_original_roots_outputs_and_C_to_P_edges_parse_without_real_A (__main__.RealRootReadOnlyTests.test_exact_original_roots_outputs_and_C_to_P_edges_parse_without_real_A)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 295, in test_exact_original_roots_outputs_and_C_to_P_edges_parse_without_real_A
+    self.assertEqual((delta['change_count'], len(delta['changes'])), (25, 25))
+                      ~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'change_count'
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.138s
+
+FAILED (errors=1)

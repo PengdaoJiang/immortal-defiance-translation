@@ -83,3 +83,9 @@ V02 SU93—100本次普通prepare2.269秒，局部QA274段一次，安装阶段�
 V05 SU420—427本次普通prepare1.400秒，局部QA449段一次；14处同实例热对齐13.329秒，增量pack192696B、host/checkpoint/journal97059B，0cold/全源重建/查询缓存。
 
 V01末片SU51—56普通prepare1.188秒，局部QA228段一次；两处同实例热对齐1.989秒，增量pack21674B、host/checkpoint/journal13630B，0cold/全源重建/查询缓存。V01全卷逐片覆盖完成不等于整卷正式接受。
+
+### 2026-11-10 有限C根兼容与当前投影边界
+
+combined读入器新增仅精确独立C根协议的worker/producer字段兼容，保留外选三身份、准确C→P根及inputs、冻结字节、源锚与before检查。作者24项窄测及独立9项检查通过，原真实P/C八件不变；不代替实际最终A或后续一次scoped QA。证据见 `data/editorial/m6/technical-20261106/counter-identity-compat-20261110/`。
+
+当前已安装稿为369单元，native认证仍限历史307单元，V04四处斜体载体尚不支持，不得作当前交付或PASS_CURRENT。源basis未变，已认证source index v2仍可准确读取当前Git对应中文范围，不因此重新准入/重建全源。
