@@ -1,0 +1,156 @@
+test_02_valid_but_conflicting_historical_blob_rejected (__main__.RedundantGitPinTests.test_02_valid_but_conflicting_historical_blob_rejected) ... FAIL
+test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) ... 
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value='ffffffffffffffffffffffffffffffffffffffff') ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value='broken') ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value=None) ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value=False) ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value=[]) ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value={}) ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value='ffffffffffffffffffffffffffffffffffffffff') ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value='broken') ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value=None) ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value=False) ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value=[]) ... FAIL
+  test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value={}) ... FAIL
+
+======================================================================
+FAIL: test_02_valid_but_conflicting_historical_blob_rejected (__main__.RedundantGitPinTests.test_02_valid_but_conflicting_historical_blob_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 61, in test_02_valid_but_conflicting_historical_blob_rejected
+    with self.assertRaisesRegex(b.Rejected,'Git mode type path and blob'): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value='ffffffffffffffffffffffffffffffffffffffff')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value='broken')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='existing_exact_dependency_index', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value='ffffffffffffffffffffffffffffffffffffffff')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value='broken')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob (__main__.RedundantGitPinTests.test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob) (field='authenticated_ranges_reference', value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 94, in test_06_both_manifest_references_reject_conflicting_or_malformed_optional_blob
+    with self.assertRaises(b.Rejected): run_helper(f)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.013s
+
+FAILED (failures=15)

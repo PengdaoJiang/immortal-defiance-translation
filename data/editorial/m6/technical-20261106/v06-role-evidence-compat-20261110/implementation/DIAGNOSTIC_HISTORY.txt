@@ -1,0 +1,4 @@
+1. Initial new synthetic run: the in-memory test fixture lacked identity_ref, causing three positive-test fixture errors. Added identity_ref to the synthetic fixture only. No pass was claimed for that run.
+2. Final new synthetic run: all 17 tests pass.
+3. Initial real observation preflight: expected initial HEAD 3c0a65a, actual parent HEAD 28f42dd. unchanged_head rejected before prepare_combined_adjudication was called. Retained in HEAD_PREFLIGHT_REJECTION.txt.
+4. After parent explicitly fixed HEAD 28f42dd and selected original-byte recheck, exactly one actual A in-memory construction completed. QA calls remained zero. No real plan or payload was persisted.

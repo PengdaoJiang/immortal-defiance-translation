@@ -1,0 +1,23 @@
+test_complete_explicit_selection_preserves_full_payload_and_history_boundary (__main__.RoleGroupTests.test_complete_explicit_selection_preserves_full_payload_and_history_boundary) ... ERROR
+
+======================================================================
+ERROR: test_complete_explicit_selection_preserves_full_payload_and_history_boundary (__main__.RoleGroupTests.test_complete_explicit_selection_preserves_full_payload_and_history_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 118, in test_complete_explicit_selection_preserves_full_payload_and_history_boundary
+    f = Fixture(); before = copy.deepcopy(f.data); plan, payloads = f.prepare()
+                                                                    ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 108, in prepare
+    result = c.prepare_combined_adjudication(self, A + 'output-locks.json', 'unused-index', 'unused-hash')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 259, in prepare_combined_adjudication
+    b.need(type(direct) is list and len(direct) == len(components), 'explicit participating role direct inputs')
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: explicit participating role direct inputs
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

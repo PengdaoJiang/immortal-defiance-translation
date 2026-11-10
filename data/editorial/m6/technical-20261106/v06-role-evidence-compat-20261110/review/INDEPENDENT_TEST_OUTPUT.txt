@@ -1,0 +1,42 @@
+test_01_full_positive_preserves_bytes_roles_and_no_history (__main__.IndependentReview.test_01_full_positive_preserves_bytes_roles_and_no_history) ... ok
+test_02_role_reorder_and_reading_text_cannot_select_extra_edges (__main__.IndependentReview.test_02_role_reorder_and_reading_text_cannot_select_extra_edges) ... ok
+test_03_base_rejects_exact_role_group_positive (__main__.IndependentReview.test_03_base_rejects_exact_role_group_positive) ... ok
+test_04_legacy_shape_plan_and_payload_exact_equivalence (__main__.IndependentReview.test_04_legacy_shape_plan_and_payload_exact_equivalence) ... ok
+test_05_role_shape_root_children_and_identity_rejections (__main__.IndependentReview.test_05_role_shape_root_children_and_identity_rejections) ... ok
+test_06_A_selector_exact_integer_complete_boundary (__main__.IndependentReview.test_06_A_selector_exact_integer_complete_boundary) ... ok
+test_07_C_selectors_cannot_omit_expand_or_retarget (__main__.IndependentReview.test_07_C_selectors_cannot_omit_expand_or_retarget) ... ok
+test_08_stale_pins_and_missing_selected_inputs_rejected (__main__.IndependentReview.test_08_stale_pins_and_missing_selected_inputs_rejected) ... ok
+test_09_targets_interfaces_sources_guards_match (__main__.IndependentReview.test_09_targets_interfaces_sources_guards_match) ... ok
+test_10_history_content_reader_pointer_bounds_no_reopening (__main__.IndependentReview.test_10_history_content_reader_pointer_bounds_no_reopening) ... ok
+test_11_finality_holds_before_source_and_pointers_unchanged (__main__.IndependentReview.test_11_finality_holds_before_source_and_pointers_unchanged) ... ok
+test_12_historical_valid_but_conflicting_blob_pin_must_reject (__main__.IndependentReview.test_12_historical_valid_but_conflicting_blob_pin_must_reject) ... FAIL
+test_13_locked_manifest_optional_conflicting_blob_pin_must_reject (__main__.IndependentReview.test_13_locked_manifest_optional_conflicting_blob_pin_must_reject) ... FAIL
+
+======================================================================
+FAIL: test_12_historical_valid_but_conflicting_blob_pin_must_reject (__main__.IndependentReview.test_12_historical_valid_but_conflicting_blob_pin_must_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 196, in test_12_historical_valid_but_conflicting_blob_pin_must_reject
+    f=Memory(); f.h['git_blob']='f'*40; f.seal(); self.no(f)
+                                                  ^^^^^^^^^^
+  File "[historical staging path omitted]", line 121, in no
+    with self.assertRaises(b.Rejected): f.run()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+======================================================================
+FAIL: test_13_locked_manifest_optional_conflicting_blob_pin_must_reject (__main__.IndependentReview.test_13_locked_manifest_optional_conflicting_blob_pin_must_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 199, in test_13_locked_manifest_optional_conflicting_blob_pin_must_reject
+    f=Memory(); f.ai['existing_exact_dependency_index']['locked_manifest']=dict(f.ai['existing_exact_dependency_index']['locked_manifest'],git_blob='f'*40); f.seal_a(); self.no(f)
+                                                                                                                                                                         ^^^^^^^^^^
+  File "[historical staging path omitted]", line 121, in no
+    with self.assertRaises(b.Rejected): f.run()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rejected not raised
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.066s
+
+FAILED (failures=2)

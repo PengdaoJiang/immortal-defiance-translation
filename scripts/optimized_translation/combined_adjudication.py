@@ -102,6 +102,91 @@ def _selected_edges(snapshot, selected, input_manifest):
     return _rows(snapshot, selected, 'selected role direct input')
 
 
+def _role_group_edges(snapshot, ai, component, groups, poutputs, pinputs,
+                      coutputs, cinputs, adjudicator):
+    """Observed single-component A role groups plus its explicit P selectors.
+
+    Reading attestations never select edges. Only the locked A indices and C
+    manifest selectors do. Historical originals retain their exact declared
+    readers through selected current reading views, without replaying history.
+    """
+    b.need(ai.get('format') == 'combined-final-adjudication-inputs/v1' and ai.get('role') == 'adjudicator', 'observed role-group A input format')
+    _id(ai, 'adjudicator_task_id', adjudicator)
+    b.need(all(ai.get(field) == component[field] for field in ('producer_task_id', 'counter_reviewer_task_id')), 'A input participating role identities')
+    roles = {}
+    for group in groups:
+        b.need(type(group) is dict and set(group) == {'role', 'task_id', 'root', 'children', 'actual_reading'} and group['role'] in ('producer', 'counter-reviewer') and group['role'] not in roles, 'exact unique actual role group')
+        roles[group['role']] = group
+    b.need(set(roles) == {'producer', 'counter-reviewer'}, 'one actual P and C role group')
+    for role, field, root_field, outputs, inputs in (
+            ('producer', 'producer_task_id', 'producer_output_lock', poutputs, pinputs),
+            ('counter-reviewer', 'counter_reviewer_task_id', 'counter_output_lock', coutputs, cinputs)):
+        group = roles[role]
+        b.need(group['task_id'] == component[field], 'role-group task identity mismatch')
+        roots = _rows(snapshot, [group['root']], 'A role-group root')
+        b.need(len(roots) == 1 and _same(group['root'], component[root_field]), 'A role-group selected root mismatch')
+        children = _rows(snapshot, group['children'], 'A role-group child')
+        b.need(set(children) == set(outputs) and all(_same(row, outputs[path]) for path, row in children.items()), 'A role-group must select every exact own role output')
+        b.need(type(group['actual_reading']) is str and bool(group['actual_reading'].strip()), 'role-group reading statement')
+        b.need(inputs.get('role') == role, 'role-group input role mismatch')
+        _id(inputs, field, component[field])
+    pmanifest = next(row for path, row in poutputs.items() if path.endswith('/input-locks.json'))
+    def same_manifest(row):
+        return (type(row) is dict and {'path', 'bytes', 'sha256'} <= row.keys()
+                and type(row['bytes']) is int and type(row['sha256']) is str
+                and HEX64.fullmatch(row['sha256']) and _same(row, pmanifest)
+                and ('git_blob' not in row or (type(row['git_blob']) is str
+                     and b.OID.fullmatch(row['git_blob'])
+                     and row['git_blob'] == snapshot.ref(pmanifest['path']))))
+    dep = ai.get('existing_exact_dependency_index')
+    b.need(type(dep) is dict and set(dep) <= {'locked_manifest', 'current_direct_inputs_pointer', 'selected_current_indices', 'historical_originals_pointer', 'selected_historical_indices', 'current_identity_rows_verified', 'historical_identity_rows_verified_at_recorded_commit', 'actual_A_reading_scope', 'clarifications'} and same_manifest(dep.get('locked_manifest')), 'A selected P dependency manifest mismatch')
+    b.need(dep.get('current_direct_inputs_pointer') == '/current_direct_inputs' and dep.get('historical_originals_pointer') == '/historical_selected_originals', 'exact A dependency pointers')
+    selected = {}
+    for field, indices_field in (('current_direct_inputs', 'selected_current_indices'), ('historical_selected_originals', 'selected_historical_indices')):
+        rows, indices = pinputs.get(field), dep.get(indices_field)
+        b.need(type(rows) is list and rows and type(indices) is list and all(type(value) is int for value in indices) and indices == list(range(len(rows))), 'explicit complete ordered A dependency selection')
+        selected[field] = [rows[value] for value in indices]
+    current = _rows(snapshot, selected['current_direct_inputs'], 'A selected current dependency')
+    cselection = cinputs.get('selected_producer_manifest')
+    b.need(type(cselection) is dict and set(cselection) <= {'path', 'sha256', 'current_direct_inputs_selectors', 'target_bases_selector', 'interface_bases_selectors', 'historical_selected_originals_selectors', 'source_inputs_selector', 'source_basis_guards_selector', 'authenticated_ranges_selector', 'identities_checked', 'no_whole_chain_mirror'} and cselection.get('path') == pmanifest['path'] and type(cselection.get('sha256')) is str and cselection['sha256'].lower() == pmanifest['sha256'].lower(), 'C selected P dependency manifest mismatch')
+    for field in ('current_direct_inputs', 'historical_selected_originals'):
+        b.need(cselection.get(field + '_selectors') == ['/' + field + '/' + str(value) for value in range(len(selected[field]))], 'C and A dependency selections must match exactly')
+    pedge_rows = list(current.values())
+    for field in ('target_bases', 'source_inputs', 'interfaces'):
+        declared = _rows(snapshot, pinputs.get(field), 'P explicit ' + field, nonempty=field != 'interfaces')
+        rows = ai[field]
+        b.need(len(rows) == len(declared) and all(row['path'] in declared and _same(row, declared[row['path']]) for row in rows), 'A and P direct source target interface correspondence')
+        pedge_rows.extend(rows)
+    b.need(cselection.get('target_bases_selector') == '/target_bases/0 through /target_bases/' + str(len(ai['target_bases']) - 1) and cselection.get('interface_bases_selectors') == ['/interfaces/' + str(value) for value in range(len(ai['interfaces']))], 'explicit complete C target and interface selectors')
+    b.need(all(cselection.get(field + '_selector') == '/' + field for field in ('source_inputs', 'source_basis_guards', 'authenticated_ranges')), 'explicit C source and range selectors')
+    guards = pinputs.get('source_basis_guards')
+    b.need(type(guards) is list and guards == ai.get('source_basis_guards') and all(type(row) is dict and {'path', 'git_blob'} <= row.keys() and type(row['path']) is str and type(row['git_blob']) is str and b.OID.fullmatch(row['git_blob']) for row in guards), 'role-group source basis guard rows')
+    b.need(len(guards) == len(snapshot.admission_guards) and {row['path']: row['git_blob'] for row in guards} == snapshot.admission_guards, 'role-group source basis guards correspondence')
+    ranges = ai.get('authenticated_ranges_reference')
+    b.need(type(ranges) is dict and same_manifest(ranges.get('locked_manifest')) and ranges.get('pointer') == '/authenticated_ranges' and type(pinputs.get('authenticated_ranges')) is dict, 'A explicit authenticated range reader correspondence')
+    prows = _rows(snapshot, cinputs.get('producer_files'), 'C selected P files')
+    expected = {component['producer_output_lock']['path']: component['producer_output_lock'], **poutputs}
+    b.need(set(prows) == set(expected) and all(_same(row, expected[path]) for path, row in prows.items()), 'C must select exact P root and every own output')
+    histories = selected['historical_selected_originals']
+    historical_paths = set()
+    views = [snapshot.doc(path) for path in current if path.endswith('.reading.json')]
+    for row in histories:
+        b.need(type(row) is dict and {'path', 'bytes', 'sha256', 'commit', 'git_blob', 'selected_record_pointers'} <= row.keys(), 'explicit historical original reader')
+        path = b.safe_path(row['path'])
+        b.need(path not in historical_paths and type(row['bytes']) is int and row['bytes'] >= 0 and type(row['sha256']) is str and HEX64.fullmatch(row['sha256']) and all(type(row[name]) is str and b.OID.fullmatch(row[name]) for name in ('commit', 'git_blob')), 'historical original content and Git identities')
+        historical_paths.add(path)
+        pointers = row['selected_record_pointers']
+        b.need(type(pointers) is list and pointers and all(type(pointer) is str and re.fullmatch(r'/item_records/(0|[1-9][0-9]*)', pointer) for pointer in pointers) and len(set(pointers)) == len(pointers), 'explicit unique historical record selectors')
+        matches = [view for view in views if type(view.get('original')) is dict and {'path', 'bytes', 'sha256'} <= view['original'].keys() and type(view['original']['sha256']) is str and _same(view['original'], row)]
+        b.need(len(matches) == 1 and matches[0].get('kind') == 'literary-judgment-reading-v1' and matches[0].get('source_git_commit') == row['commit'], 'selected current reading view must bind exact historical original reader')
+        records = matches[0].get('document', {}).get('item_records')
+        b.need(type(records) is list and all(int(pointer.rsplit('/', 1)[1]) < len(records) for pointer in pointers), 'historical selectors require their explicit current reading-view records')
+        metadata = snapshot.git('ls-tree', '-z', row['commit'], '--', path)
+        b.need(metadata == ('100644 blob ' + row['git_blob'] + '\t' + path + '\0').encode(), 'historical original exact Git mode type path and blob identity mismatch')
+    return (_selected_edges(snapshot, pedge_rows, pinputs),
+            _selected_edges(snapshot, list(prows.values()), cinputs))
+
+
 def _retained_scope(snapshot, declaration, bases, poutputs, pedges, cedges, delta_path):
     """Bind A's zero-delta selection to current P inputs and one locked judgment.
 
@@ -256,11 +341,16 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     components = candidate.get('components')
     b.need(type(components) is list and 1 <= len(components) <= 2, 'one or two explicit candidate components supported')
     direct = ai.get('direct_P_C_inputs')
-    b.need(type(direct) is list and len(direct) == len(components), 'explicit participating role direct inputs')
+    role_groups = type(direct) is list and any(type(entry) is dict and 'role' in entry for entry in direct)
+    b.need(type(direct) is list and (len(components) == 1 and len(direct) == 2 if role_groups else len(direct) == len(components)), 'explicit participating role direct inputs')
     edge_components = {}
-    for entry in direct:
-        b.need(type(entry) is dict and type(entry.get('component_id')) is str and entry['component_id'] not in edge_components, 'unique direct-input component')
-        edge_components[entry['component_id']] = entry
+    if role_groups:
+        b.need(type(components[0]) is dict and type(components[0].get('component_id')) is str, 'role groups require one exact component')
+        edge_components[components[0]['component_id']] = None
+    else:
+        for entry in direct:
+            b.need(type(entry) is dict and type(entry.get('component_id')) is str and entry['component_id'] not in edge_components, 'unique direct-input component')
+            edge_components[entry['component_id']] = entry
     evidence_paths = {adjudication_lock, *outputs, *bases, *source_rows, *interfaces}
     role_ids = [adjudicator]
     component_ids = set()
@@ -285,8 +375,11 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         _counter_producer(clock, producer, component['producer_output_lock'])
         b.need(any(_same(component['producer_output_lock'], row) for row in b.collect_rows(cinputs)), 'C must name the exact locked P root')
         selected = edge_components[component_id]
-        pedges = _selected_edges(snapshot, selected.get('producer_inputs'), pinputs)
-        cedges = _selected_edges(snapshot, selected.get('counter_inputs'), cinputs)
+        if role_groups:
+            pedges, cedges = _role_group_edges(snapshot, ai, component, direct, poutputs, pinputs, coutputs, cinputs, adjudicator)
+        else:
+            pedges = _selected_edges(snapshot, selected.get('producer_inputs'), pinputs)
+            cedges = _selected_edges(snapshot, selected.get('counter_inputs'), cinputs)
         delta_row = component['change_file']
         _rows(snapshot, [delta_row], 'component delta')
         delta_path = delta_row['path']

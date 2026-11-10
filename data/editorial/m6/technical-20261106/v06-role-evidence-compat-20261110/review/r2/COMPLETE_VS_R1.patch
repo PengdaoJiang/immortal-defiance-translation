@@ -1,0 +1,23 @@
+--- ../v06-role-evidence-review-20261110/candidate_combined_adjudication.py	2026-11-10 15:01:25.077987474 +0900
++++ ../v06-role-evidence-review-20261110/r2/candidate_combined_adjudication.py	2026-11-10 15:15:58.039965404 +0900
+@@ -134,7 +134,10 @@
+     def same_manifest(row):
+         return (type(row) is dict and {'path', 'bytes', 'sha256'} <= row.keys()
+                 and type(row['bytes']) is int and type(row['sha256']) is str
+-                and HEX64.fullmatch(row['sha256']) and _same(row, pmanifest))
++                and HEX64.fullmatch(row['sha256']) and _same(row, pmanifest)
++                and ('git_blob' not in row or (type(row['git_blob']) is str
++                     and b.OID.fullmatch(row['git_blob'])
++                     and row['git_blob'] == snapshot.ref(pmanifest['path']))))
+     dep = ai.get('existing_exact_dependency_index')
+     b.need(type(dep) is dict and set(dep) <= {'locked_manifest', 'current_direct_inputs_pointer', 'selected_current_indices', 'historical_originals_pointer', 'selected_historical_indices', 'current_identity_rows_verified', 'historical_identity_rows_verified_at_recorded_commit', 'actual_A_reading_scope', 'clarifications'} and same_manifest(dep.get('locked_manifest')), 'A selected P dependency manifest mismatch')
+     b.need(dep.get('current_direct_inputs_pointer') == '/current_direct_inputs' and dep.get('historical_originals_pointer') == '/historical_selected_originals', 'exact A dependency pointers')
+@@ -178,6 +181,8 @@
+         b.need(len(matches) == 1 and matches[0].get('kind') == 'literary-judgment-reading-v1' and matches[0].get('source_git_commit') == row['commit'], 'selected current reading view must bind exact historical original reader')
+         records = matches[0].get('document', {}).get('item_records')
+         b.need(type(records) is list and all(int(pointer.rsplit('/', 1)[1]) < len(records) for pointer in pointers), 'historical selectors require their explicit current reading-view records')
++        metadata = snapshot.git('ls-tree', '-z', row['commit'], '--', path)
++        b.need(metadata == ('100644 blob ' + row['git_blob'] + '\t' + path + '\0').encode(), 'historical original exact Git mode type path and blob identity mismatch')
+     return (_selected_edges(snapshot, pedge_rows, pinputs),
+             _selected_edges(snapshot, list(prows.values()), cinputs))
+ 
