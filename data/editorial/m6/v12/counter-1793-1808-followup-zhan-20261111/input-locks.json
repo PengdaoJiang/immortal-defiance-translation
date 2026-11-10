@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "role": "counter-reviewer",
+  "task_id": "/root/resume_m6_pipeline/review_v12_1793_1808",
+  "counter_reviewer_task_id": "/root/resume_m6_pipeline/review_v12_1793_1808",
+  "producer_task_id": "/root/resume_m6_pipeline/produce_v12_1793_1808",
+  "formal_receiver_task_id": "/root/resume_m6_pipeline",
+  "stage": "M6",
+  "scope_id": "TR-V12",
+  "base_git_revision": "db7fd406e0cafb12c59059e20ea6a453d7d84588",
+  "producer_output_lock": {
+    "path": "data/editorial/m6/v12/read-1793-1808-followup-zhan-20261111/output-locks.json",
+    "bytes": 2722,
+    "sha256": "67e40ef2c0d337241d98d55c5abb735ef697e1432a1ad7c50ba8f097eed0a411"
+  },
+  "producer_children": [
+    {
+      "path": "data/editorial/m6/v12/read-1793-1808-followup-zhan-20261111/changes.json",
+      "bytes": 2383,
+      "sha256": "fbe71a8e2c8c07b8096e55372e2deaa509391374ab98edf701621d368dd3400d"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1793-1808-followup-zhan-20261111/producer-reading.md",
+      "bytes": 4934,
+      "sha256": "e941c7705f5ca275b4cbed6da8ef3baaf0609f581258d81911b3ab4e16987292"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1793-1808-followup-zhan-20261111/input-locks.json",
+      "bytes": 6364,
+      "sha256": "25c2eb60b457e49c87caf7009058cc478a620104b055ca46e42c51bb626b70da"
+    }
+  ],
+  "prior_producer_output_lock": {
+    "path": "data/editorial/m6/v12/read-1793-1808-continuation-20261111/output-locks.json",
+    "bytes": 2467,
+    "sha256": "efeabeb35529648a1b63c72c758cc0a4c2886dc6f65e3b5eb3b3014a97d2908a"
+  },
+  "prior_counter_output_lock": {
+    "path": "data/editorial/m6/v12/counter-1793-1808-continuation-20261111/output-locks.json",
+    "bytes": 3781,
+    "sha256": "38a1abd3c080d81e235d68fea3de104e11f0a44f1610de2c97febbc1c0e5913e"
+  },
+  "inherited_original_scope": {
+    "paragraphs": 879,
+    "original_full_reading_repeated": false,
+    "supported_en_changes": 6,
+    "supported_new_notes": 1,
+    "supported_retained_en": 872,
+    "original_single_mandatory_revision": "SU-001797-P0024 en; now reviewed against the exact new producer change, not silently removed from old C"
+  },
+  "target_bases": [
+    {
+      "path": "translation/en/units/SU-001797.json",
+      "bytes": 19895,
+      "sha256": "8107164b46f0048c6621f110af5f7395eecb7a553492a32d87b9edc98e7cdfd3",
+      "git_blob": "ee905f889c2b140323402d911da27c9ea82a5a61",
+      "read_scope": "P21–27 bilingual and separate continuous candidate English; only P24 en changes; notes absent throughout this window"
+    }
+  ],
+  "interfaces": [
+    {
+      "path": "translation/en/units/SU-001802.json",
+      "bytes": 20279,
+      "sha256": "32dbf0dead012dc91e683d6fdcbf2df467e0b561394804eec2adcf31b4bac826",
+      "git_blob": "c587fe0c0d265a6a3e0d6dd4c15d0149462fb07c",
+      "read_scope": "P31–37 bilingual and separate continuous English; no change"
+    },
+    {
+      "path": "translation/en/units/SU-001803.json",
+      "bytes": 19728,
+      "sha256": "c9133e7afa8afa1af4e51b067d3996ffd5b2a3f759cd5e60fbbce324eaed7a15",
+      "git_blob": "13cbac3d46c99a5e332bddd135bb4b269f3bf519",
+      "read_scope": "P50–54 bilingual and separate continuous English; no change"
+    }
+  ],
+  "source_inputs": [
+    {
+      "bytes": 80836528,
+      "git_blob": "8cd1269448fddc7eb07cd40cf13cd9e3a488d08c",
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "sha256": "bfb1f7bd9b4cc9c5e24f211e1ba83b0241c9d18cf65c034afbb8931b7e1d60ad",
+      "identity_basis": "Inherited from authenticated pinned index; not a new whole-source hash"
+    },
+    {
+      "bytes": 1370066,
+      "git_blob": "7f758782301b3b461025d0588a3020750e0bb96a",
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "sha256": "8e0a7047dcb2b6a968360736c9c8f6b8f2ce8a27a87b0ecb0be37d7a449e6141",
+      "identity_basis": "Inherited from authenticated pinned index; not a new whole-source hash"
+    }
+  ],
+  "source_admission": {
+    "index_locator": "../pinned-source-index-v2.json",
+    "index_bytes": 539241,
+    "index_sha256": "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca",
+    "source_guards": {
+      "data/editorial/patches.json": "17f019d870cd577768d581daca411ccf934eec46",
+      "仙逆.txt": "128eb21cc9cfd7aa96adfa24d10ca186d237f092"
+    },
+    "reading_method": "scoped_source.read authenticated selected byte ranges only",
+    "identity_statement": "Each source_inputs path/bytes/sha256/git_blob is inherited from the authenticated index, not newly computed by a whole-source hash."
+  },
+  "selected_source_ranges": [
+    {
+      "source_unit_id": "SU-001797",
+      "paragraphs": {
+        "bytes": 38855,
+        "offset": 69952116,
+        "rows": 58,
+        "sha256": "6ef48a64c58a8b0abaf71162f22250fbb0ce997e12ae977ac34948cd0b4bf7ab"
+      },
+      "units": {
+        "bytes": 690,
+        "offset": 1180980,
+        "rows": 1,
+        "sha256": "bce517512dce993287d5afd044f7a13b18f67c20796569926c01fc4caac39587"
+      },
+      "literary_read_scope": "P21–27"
+    },
+    {
+      "source_unit_id": "SU-001802",
+      "paragraphs": {
+        "bytes": 38549,
+        "offset": 70141620,
+        "rows": 58,
+        "sha256": "887166ee6024dc69164c7200dace0d601c0cbc843d429047837daccf269e5e0a"
+      },
+      "units": {
+        "bytes": 672,
+        "offset": 1184376,
+        "rows": 1,
+        "sha256": "f2b4480416d0f32e328e3dd11ae7e8561fec4c139b82c88c73ae2903f71ee6eb"
+      },
+      "literary_read_scope": "P31–37"
+    },
+    {
+      "source_unit_id": "SU-001803",
+      "paragraphs": {
+        "bytes": 39419,
+        "offset": 70180169,
+        "rows": 61,
+        "sha256": "6c75836ffab05ca6ea8f3fe1b44b0d48a14fd0dfec4d3a6c7f30fe29159b2230"
+      },
+      "units": {
+        "bytes": 681,
+        "offset": 1185048,
+        "rows": 1,
+        "sha256": "8a27ac2bc21dbb7dd986d068c25e6d44137710119634249c21c999d03316e731"
+      },
+      "literary_read_scope": "P50–54"
+    }
+  ],
+  "changed_carrier_binding": {
+    "path": "translation/en/units/SU-001797.json",
+    "pointer": "/segments/23/en",
+    "target_segment_id": "SU-001797-T0024",
+    "source_paragraph_ids": [
+      "SU-001797-P0024"
+    ],
+    "source_critical_sha256": "2D1FBDE900F8AD52017BD7027B15FC2FAE9B4FB5A6D8E7437A16D4B4264F0D74",
+    "source_line": 109951,
+    "patch_ids": [],
+    "base_git_revision": "db7fd406e0cafb12c59059e20ea6a453d7d84588",
+    "base_file_bytes": 19895,
+    "base_file_sha256": "8107164b46f0048c6621f110af5f7395eecb7a553492a32d87b9edc98e7cdfd3",
+    "base_git_blob": "ee905f889c2b140323402d911da27c9ea82a5a61",
+    "before_utf8_sha256": "438cc0890377b66aa3ffa0d7f1f6804be679f725fb901ee99d602c1b518ca72c",
+    "after_utf8_sha256": "ddf84feec7ee86a45ac41920aa8cc65431f2d54e0fcf3027cdc7c531e4491dd7"
+  },
+  "reading_scope": {
+    "new_bilingual_paragraphs": 19,
+    "new_separate_candidate_english_paragraphs": 19,
+    "new_existing_segment_notes": 0,
+    "new_absent_segment_note_keys": 19,
+    "new_full_titles_or_unit_notes_read": 0,
+    "windows": [
+      "SU-001797-P0021—P0027",
+      "SU-001802-P0031—P0037",
+      "SU-001803-P0050—P0054"
+    ],
+    "original_title_note_and_879_reading": "Inherited unchanged from the prior C root; not newly repeated."
+  },
+  "verification": "New P root and three children authenticated and personally read. Old P/C identities checked without relabeling old literary reading as new. No source-wide hash or formal QA.",
+  "limits": "Local same-person naming continuity only. No claim of direct global canonical-name authorization. No new historical search or external visit; no formal acceptance or installation."
+}
