@@ -1,0 +1,52 @@
+--- a/receive_takeover_volume_20261110.py
++++ b/receive_takeover_volume_v05_successor_20261110.py
+@@ -572,6 +572,21 @@
+                  'preflight/protected-file drift: ' + rel)
+ 
+ 
++def producer_freeze_fields(root, governance, expected_producer_task_id):
++    """Read observed P fields from strict Snapshot.doc/js, never accept prose."""
++    need(type(root) is dict and root.get('role') == 'actual whole-volume literary producer',
++         'exact actual whole-volume P role required')
++    candidate = governance._parse_dossier_subject_sha256(
++        json.dumps(root, ensure_ascii=False, allow_nan=False), suffix='.json',
++        expected_producer_task_id=expected_producer_task_id)
++    need(candidate is not None, 'unknown/conflicting/unfrozen whole-volume P representation')
++    nested = 'frozen_at_utc' in root
++    frozen = root['frozen_at_utc' if nested else 'first_frozen_at_utc']
++    current = (root['candidate']['current_installed_subject_sha256'] if nested
++               else root['current_installed_subject_sha256'])
++    return frozen, current, candidate
++
++
+ def prepare(args, repo, out, modules):
+     b, combined, source, verify_pipeline = modules
+     need(args.head == CONTRACT['head'], 'exact contract HEAD')
+@@ -590,6 +605,7 @@
+     status_check(snapshot)
+     p, governance = load_pipeline(repo)
+     roots = [snapshot.doc(x) for x in ROLE_PATHS]
++    producer_fields = producer_freeze_fields(roots[0], governance, ROLE_IDS[0])
+     for i, (path, root) in enumerate(zip(ROLE_PATHS, roots)):
+         verify_row(snapshot, repo, CONTRACT['roles'][i]['output_lock'])
+         verify_row(snapshot, repo, CONTRACT['roles'][i]['input_lock'])
+@@ -597,7 +613,8 @@
+         outputs = root.get('outputs', root.get('files'))
+         need(type(outputs) is list and sum(same_frozen_input_member(row, CONTRACT['roles'][i]['input_lock'])
+              for row in outputs) == 1, 'one exact frozen role input lock required')
+-        frozen = datetime.fromisoformat(root['first_frozen_at_utc'].replace('Z', '+00:00'))
++        frozen = datetime.fromisoformat((producer_fields[0] if i == 0
++            else root['first_frozen_at_utc']).replace('Z', '+00:00'))
+         need(frozen.tzinfo is not None and created >= frozen, 'receipt time predates role freeze')
+     need([roots[0]['producer_task_id'], roots[1]['counter_reviewer_task_id'],
+           roots[2]['adjudicator_task_id']] == ROLE_IDS, 'actual distinct P/C/A identities changed')
+@@ -609,8 +626,7 @@
+     for root in roots:
+         if 'scope' in root:
+             need(root['scope'] == scope, 'role root scope disagrees')
+-    need(roots[0]['current_installed_subject_sha256'] == BASE_SUBJECT and
+-         roots[0]['candidate_subject_sha256'] == FINAL_SUBJECT,
++    need(producer_fields[1] == BASE_SUBJECT and producer_fields[2] == FINAL_SUBJECT,
+          'whole-volume P exact current/candidate literary subject pins')
+     plan, en_patches = combined.prepare_combined_adjudication(
+         snapshot, ROLE_PATHS[2], index_path, INDEX_SHA)

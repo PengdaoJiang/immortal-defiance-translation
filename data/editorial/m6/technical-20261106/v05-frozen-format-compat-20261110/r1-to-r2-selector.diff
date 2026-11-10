@@ -1,0 +1,35 @@
+--- r1/scripts/pipeline_governance.py
++++ r2/scripts/pipeline_governance.py
+@@ -143,11 +143,28 @@
+                 key == "role" and item == "actual whole-volume literary producer"
+                 for key, item in pairs
+             )
+-            v05_freeze = any(key in document for key in (
+-                "author_confirmation", "first_freeze", "frozen_at_utc",
+-            )) or (isinstance(document.get("candidate"), dict) and any(
++            # Generic metadata is not a global format marker. Select this
++            # observed dialect only with controlled V05/whole-volume context.
++            producer_id = "/root/continue_m6_reading/produce_v05_volume"
++            author_prefix = f"I am {producer_id}, the actual new volume Producer. "
++            v05_author = any(key == "author_confirmation" and isinstance(item, str)
++                             and item.startswith(author_prefix) for key, item in pairs)
++            v05_producer = any(key == "producer_task_id" and item == producer_id for key, item in pairs)
++            nested_scope = document.get("scope")
++            v05_scope = isinstance(nested_scope, dict) and (
++                nested_scope.get("scope_id") == "TR-V05" or nested_scope.get("volume_id") == "V05")
++            v05_status = any(key == "status" and item == (
++                "frozen Producer proposal; independent whole-volume counter-review and "
++                "adjudication pending; not installed or accepted") for key, item in pairs)
++            nested_subject = isinstance(document.get("candidate"), dict) and all(
+                 key in document["candidate"] for key in (
+-                    "current_installed_subject_sha256", "proposed_candidate_subject_sha256")))
++                    "current_installed_subject_sha256", "proposed_candidate_subject_sha256"))
++            v05_freeze = (
++                v05_status and (whole_volume_freeze or v05_producer or v05_scope or v05_author)
++            ) or (
++                (v05_producer or v05_author or (whole_volume_freeze and v05_scope))
++                and (nested_subject or v05_author)
++            )
+             if whole_volume_freeze or v05_freeze:
+                 # Inspect original declarations before JSON last-wins can
+                 # disguise this controlled representation as a legacy one.
