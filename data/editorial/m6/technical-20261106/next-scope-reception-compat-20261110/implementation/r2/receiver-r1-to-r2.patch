@@ -1,0 +1,20 @@
+--- a/receive_title_aware_rolling_slices_20261110.py
++++ b/receive_title_aware_rolling_slices_20261110.py
+@@ -132,7 +132,7 @@
+     if selected == 'v08-907-922':
+         b.need(contract['notes_additions'] == 1 and contract['accepted_note_additions'] == [{'path': 'translation/en/units/SU-000914.json', 'pointer': '/segments/53/notes'}], 'only explicitly selected complete V08 SU914 P54 missing-note addition')
+     elif selected == 'v09-1131-1146':
+-        b.need(contract['notes_additions'] == 1 and contract['accepted_note_additions'] == [{'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/38/notes'}], 'only explicitly selected complete V09 SU1141 P39 missing-note addition')
++        b.need(contract['notes_additions'] == 2 and contract['accepted_note_additions'] == [{'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/18/notes'}, {'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/38/notes'}], 'only explicitly selected complete V09 SU1141 P19 and P39 missing-note additions')
+     else:
+         b.need(contract['notes_additions'] == 0, 'complete notes preserved in old scopes')
+     if selected in ('v06-522-537', 'v08-907-922', 'v07-692-707'):
+@@ -157,7 +157,7 @@
+     b.need(type(selected_notes) is list, 'explicit note-addition selection list')
+     if selected_notes or scope_contract.get('notes_additions', 0):
+         if scope_contract.get('slice') == 'v09-1131-1146':
+-            b.need(scope == scope_for('v09-1131-1146') and scope_contract.get('notes_additions') == 1 and selected_notes == [{'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/38/notes'}], 'only exact explicitly selected V09 note scope')
++            b.need(scope == scope_for('v09-1131-1146') and scope_contract.get('notes_additions') == 2 and selected_notes == [{'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/18/notes'}, {'path': 'translation/en/units/SU-001141.json', 'pointer': '/segments/38/notes'}], 'only exact explicitly selected V09 P19 and P39 note scope')
+         else:
+             b.need(scope_contract.get('slice') == 'v08-907-922' and scope == scope_for('v08-907-922') and scope_contract.get('notes_additions') == 1 and selected_notes == [{'path': 'translation/en/units/SU-000914.json', 'pointer': '/segments/53/notes'}], 'only exact explicitly selected V08 note scope')
+     for row in changes:

@@ -257,3 +257,5 @@ Drive最近已下载核SHA的231916B增量至440e197，覆盖253单元，依赖0
 2026-11-10T06:20:13+00:00 v06-538-553 exact reception: sole outlet `/root/continue_m6_reading` received actual A `data/editorial/m6/v06/adjudication-538-553-continuation-20261110/output-locks.json`; 16 new units/1020 paragraphs, 10 exact en changes/1010 retained, 0 exact title changes and 0 complete note additions; all unselected titles/full notes/source/TIDs/presentation/draft states preserved. Current cumulative 615 units/36720 source paragraphs/841 en changes/2 complete-note additions. No whole-volume/M6 approval or M7. Prior native projection is not current; V04 presentation and note additions unsupported. Installation evidence `data/editorial/m6/v06/installation-538-553-continuation-20261110.md`. No helper commit, GitHub/Drive or native write.
 
 2026-11-10T06:20:13+00:00 V06 538—553准确安装：累计615单元36720段（30.42%），841处en、2整注、题名3另计。A首冻至安装2044.43514秒，完整包括窄读取兼容与r1两冗余pin拒绝后r2独立修复；正式scoped QA仅一次，安装零QA。正文正式4/13，Drive原频率下包，GitHub未上传。
+
+2026-11-10 V09准确范围receiver已独立审阅r2：仅两行原V09合同/白名单改为1141P19→P39两个完整note add、notes2；9新合成及独立8项通过，旧14/19不重跑，其余scope/算法原样。原r1及其只准P39条件保历史，r2非文学接受，真实A仍在完成；显式before_sha256:null读取兼容另处办理，不冒已包含。
