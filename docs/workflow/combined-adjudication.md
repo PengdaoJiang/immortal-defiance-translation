@@ -290,3 +290,29 @@ quality, acceptance and installation remain unchecked. Roles still personally
 read, read back and first-freeze; the unchanged existing receiver and one
 applicable scoped QA retain their jobs. This optional check is not another
 mandatory gate or a new acceptance layer.
+
+## Complete existing unit-note replacement
+
+The independently reviewed narrow `/notes` extension is applied. Its exact
+18-field producer contract is retained in
+`data/editorial/m6/technical-20261106/unit-note-replacement-20261110/author/UNIT_NOTES_CONTRACT.md`;
+that original describes its pre-review candidate state. The adjacent
+`APPLICATION.json` records the actual applied code and independent result.
+
+Use the existing `changes` array, not a new carrier or segment-note alias.
+Required fields are `path`, `pointer`, `target_unit_id`, `source_unit_id`,
+`source_unit_critical_sha256`, `source_paragraph_ids`, `source_anchors`,
+`base_git_revision`, `base_file_bytes`, `base_file_sha256`, `base_git_blob`,
+`op`, `before_present`, `before`, `after_present`, `after`,
+`before_utf8_sha256`, and `after_utf8_sha256`. Only a complete nonempty string
+to distinct complete nonempty string replacement is supported. Both presence
+flags are true. The whole current unit/source identity and exactly one actual
+affected paragraph anchor remain mandatory. Put reasoning in the readable
+P/C/A judgment, not extra operation aliases.
+
+The normalized `unit_notes` operation and `unit_note_replacements` receipt
+count are separate from English edits and segment-note additions/replacements.
+The bounded self-file checker grants no acceptance; actual P/C/A, complete
+value authentication, whole-unit inverse preservation, current HEAD and pins,
+and the one existing all-selected-unit scoped QA still apply. Existing frozen
+originals remain unchanged. A new configured address never confers acceptance.

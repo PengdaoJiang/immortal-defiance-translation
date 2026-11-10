@@ -428,6 +428,44 @@ def _title_delta(snapshot, component, plock, poutputs, pedges, cedges,
     return row, change
 
 
+
+def _unit_note_change(snapshot, change, pedges, bases, index):
+    """Only complete existing unit.notes string replacement, no field aliases."""
+    required = {'path', 'pointer', 'target_unit_id', 'source_unit_id',
+                'source_unit_critical_sha256', 'source_paragraph_ids', 'source_anchors',
+                'base_git_revision', 'base_file_bytes', 'base_file_sha256', 'base_git_blob',
+                'op', 'before_present', 'before', 'after_present', 'after',
+                'before_utf8_sha256', 'after_utf8_sha256'}
+    b.need(set(change) == required and change['pointer'] == '/notes', 'exact unit-note replacement fields; no segment/title/alias fields')
+    path = change['path']; unit = TARGET.fullmatch(path)[1]
+    b.need(change['target_unit_id'] == change['source_unit_id'] == unit, 'unit-note exact whole-unit identity')
+    b.need(path in pedges and _same(pedges[path], bases[path]), 'unit-note P must directly select current whole target base')
+    for kind in ('units', 'paragraphs'):
+        row = index['files'][kind]
+        b.need(row['path'] in pedges and _same(pedges[row['path']], row), 'unit-note P must directly select authenticated source ' + kind)
+    b.need(type(change['base_file_bytes']) is int and change['base_file_bytes'] == bases[path]['bytes'] and type(change['base_file_sha256']) is str and change['base_file_sha256'].lower() == bases[path]['sha256'].lower(), 'unit-note current whole target base mismatch')
+    b.need(type(change['base_git_blob']) is str and b.OID.fullmatch(change['base_git_blob']) and change['base_git_blob'] == snapshot.ref(path), 'unit-note current whole target Git identity mismatch')
+    b.need(change['op'] == 'replace' and change['before_present'] is True and change['after_present'] is True, 'unit-note only existing present-to-present replacement')
+    for name in ('before', 'after'):
+        b.need(type(change[name]) is str and bool(change[name].strip()), 'unit-note complete nonempty strings required')
+        b.need(type(change[name + '_utf8_sha256']) is str and b.sha(change[name].encode()) == change[name + '_utf8_sha256'].lower(), 'unit-note exact full-value ' + name + ' hash mismatch')
+    b.need(change['before'] != change['after'], 'unit-note requires changed complete value')
+
+
+def _unit_note_operation(change, source_unit, paragraphs, document):
+    unit = source_unit['source_unit_id']
+    b.need(change['target_unit_id'] == change['source_unit_id'] == unit == document['source_unit_id'], 'unit-note whole-unit correspondence')
+    digest = change['source_unit_critical_sha256']
+    b.need(type(digest) is str and digest.lower() == source_unit['critical_sha256'].lower() == document['source_critical_sha256'].lower(), 'unit-note complete critical unit basis mismatch')
+    ids = change['source_paragraph_ids']; anchors = change['source_anchors']
+    b.need(type(ids) is list and len(ids) == 1 and type(ids[0]) is str and ids[0] in paragraphs and paragraphs[ids[0]]['source_unit_id'] == unit, 'unit-note one actual affected source paragraph required')
+    b.need(type(anchors) is list and len(anchors) == 1 and type(anchors[0]) is dict and set(anchors[0]) == {'source_paragraph_id', 'source_line', 'critical_sha256', 'patch_ids'}, 'unit-note one exact affected paragraph anchor required')
+    anchor = anchors[0]; paragraph = paragraphs[ids[0]]
+    b.need(anchor['source_paragraph_id'] == ids[0] and type(anchor['source_line']) is int and anchor['source_line'] == paragraph['source_line'], 'unit-note affected paragraph identity or line mismatch')
+    b.need(type(anchor['critical_sha256']) is str and anchor['critical_sha256'].lower() == paragraph['critical_sha256'].lower() and type(anchor['patch_ids']) is list and anchor['patch_ids'] == paragraph['patch_ids'], 'unit-note affected paragraph hash or patch mismatch')
+    return {key: change[key] for key in ('op', 'pointer', 'before_present', 'before', 'after_present', 'after')}
+
+
 def _title_operation(change, source_unit, document):
     """Pure complete heading binding, independent of paragraph anchors."""
     unit = source_unit['source_unit_id']
@@ -590,7 +628,9 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
             path = change.get('path')
             field_pointer = change.get('pointer', change.get('field'))
             b.need(type(path) is str and TARGET.fullmatch(path) and path in bases, 'change outside exact target allowlist')
-            b.need(type(field_pointer) is str and b.FIELD.fullmatch(field_pointer), 'scoped existing segment content only')
+            b.need(type(field_pointer) is str and (b.FIELD.fullmatch(field_pointer) or field_pointer == '/notes'), 'scoped segment content or exact unit-note replacement only')
+            if field_pointer == '/notes':
+                _unit_note_change(snapshot, change, pedges, bases, index)
             key = (path, field_pointer)
             b.need(key not in occupied, 'duplicate or overlapping changes')
             occupied.add(key)
@@ -630,6 +670,24 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     for component_id, producer, counter, delta_path, delta_pointer, change in pending_changes:
         path = change['path']
         pointer = change.get('pointer', change.get('field'))
+        if pointer == '/notes':
+            unit = TARGET.fullmatch(path)[1]
+            operation = _unit_note_operation(change, source_units[unit], paragraphs, base_docs[path])
+            output[path] = b.apply_content_changes(output[path], [operation])
+            normalized.append({'path': path, 'pointer': '/notes', 'field_kind': 'unit_notes',
+                               'operation': 'replace', 'before_present': True, 'after_present': True,
+                               'target': unit, 'source_ids': change['source_paragraph_ids'],
+                               'source_critical_sha256': change['source_unit_critical_sha256'],
+                               'source_unit_critical_sha256': change['source_unit_critical_sha256'],
+                               'source_anchors': copy.deepcopy(change['source_anchors']),
+                               'before_sha256': b.sha(change['before'].encode()),
+                               'after_sha256': b.sha(change['after'].encode()),
+                               'component_id': component_id, 'producer_task_id': producer,
+                               'counter_reviewer_task_id': counter, 'delta_path': delta_path,
+                               'delta_pointer': delta_pointer, 'native_mutation_supported': False,
+                               'base_git_revision_provenance': change['base_git_revision'],
+                               'historical_base_object_read': False})
+            continue
         match = b.FIELD.fullmatch(pointer)
         segment_index = int(match[1])
         b.need(segment_index < len(base_docs[path]['segments']), 'segment bounds')

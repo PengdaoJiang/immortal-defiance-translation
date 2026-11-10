@@ -145,10 +145,30 @@ def check(repository, root, role, task, pairs):
                 need(type(change) is dict, 'P change object')
                 target = path(change.get('path')).as_posix()
                 pointer = change.get('pointer')
-                need(re.fullmatch(r'translation/en/units/SU-[0-9]{6}\.json', target) and type(pointer) is str and FIELD.fullmatch(pointer), 'P target path and canonical field pointer')
+                need(re.fullmatch(r'translation/en/units/SU-[0-9]{6}\.json', target) and type(pointer) is str and (FIELD.fullmatch(pointer) or pointer == '/notes'), 'P target path and canonical field pointer')
                 need((target, pointer) not in seen, 'duplicate P path/pointer')
                 seen.add((target, pointer))
                 unit = pathlib.PurePosixPath(target).stem
+                if pointer == '/notes':
+                    required = {'path', 'pointer', 'target_unit_id', 'source_unit_id', 'source_unit_critical_sha256',
+                                'source_paragraph_ids', 'source_anchors', 'base_git_revision', 'base_file_bytes',
+                                'base_file_sha256', 'base_git_blob', 'op', 'before_present', 'before',
+                                'after_present', 'after', 'before_utf8_sha256', 'after_utf8_sha256'}
+                    need(set(change) == required and change['target_unit_id'] == change['source_unit_id'] == unit, 'P exact unit-note fields and whole-unit identities')
+                    need(change['op'] == 'replace' and change['before_present'] is True and change['after_present'] is True, 'P unit-note replacement presence')
+                    need(all(type(change[k]) is str and bool(change[k].strip()) for k in ('before', 'after')) and change['before'] != change['after'], 'P unit-note complete changed nonempty strings')
+                    for key in ('source_unit_critical_sha256', 'base_file_sha256', 'before_utf8_sha256', 'after_utf8_sha256'):
+                        need(type(change[key]) is str and HEX.fullmatch(change[key]), 'P unit-note SHA256 shape')
+                    for key in ('before', 'after'):
+                        need(hashlib.sha256(change[key].encode()).hexdigest() == change[key + '_utf8_sha256'].lower(), 'P unit-note own full-value hash')
+                    need(type(change['base_file_bytes']) is int and change['base_file_bytes'] > 0, 'P unit-note base byte count shape')
+                    need(all(type(change[k]) is str and re.fullmatch(r'[0-9a-f]{40}', change[k]) for k in ('base_git_revision', 'base_git_blob')) and change['base_git_revision'] == delta.get('base_git_revision'), 'P unit-note base revision/blob shape and own revision correspondence')
+                    ids = change['source_paragraph_ids']; anchors = change['source_anchors']
+                    need(type(ids) is list and len(ids) == 1 and type(ids[0]) is str and re.fullmatch(unit + r'-P[0-9]{4}', ids[0]), 'P unit-note affected paragraph shape')
+                    need(type(anchors) is list and len(anchors) == 1 and type(anchors[0]) is dict and set(anchors[0]) == {'source_paragraph_id', 'source_line', 'critical_sha256', 'patch_ids'}, 'P unit-note exact affected anchor fields')
+                    anchor = anchors[0]
+                    need(anchor['source_paragraph_id'] == ids[0] and type(anchor['source_line']) is int and anchor['source_line'] > 0 and type(anchor['critical_sha256']) is str and HEX.fullmatch(anchor['critical_sha256']) and type(anchor['patch_ids']) is list and all(type(v) is str for v in anchor['patch_ids']), 'P unit-note affected anchor shape')
+                    continue
                 need(type(change.get('target_segment_id')) is str and re.fullmatch(unit + r'-T[0-9]{4}', change['target_segment_id']), 'P target segment identity shape')
                 source_ids = change.get('source_paragraph_ids')
                 need(type(source_ids) is list and len(source_ids) == 1 and type(source_ids[0]) is str and re.fullmatch(unit + r'-P[0-9]{4}', source_ids[0]), 'P canonical source paragraph identity shape')

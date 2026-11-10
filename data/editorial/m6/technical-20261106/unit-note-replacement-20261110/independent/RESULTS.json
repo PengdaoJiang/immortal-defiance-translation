@@ -1,0 +1,209 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "name": "static-preservation-and-minimality",
+      "status": "PASS",
+      "seconds": 0.11633885803166777,
+      "detail": {
+        "changed_existing_functions": {
+          "combined_adjudication.py": [
+            "prepare_combined_adjudication"
+          ],
+          "scoped_source.py": [
+            "candidate_source_anchors",
+            "qa"
+          ],
+          "check_role_draft.py": [
+            "check"
+          ],
+          "receive_rolling_slices.py": [
+            "slice_config",
+            "check_operation_scope",
+            "check_scope_input",
+            "census",
+            "validate_qa",
+            "install"
+          ]
+        },
+        "guard_functions_and_constants_unchanged": true,
+        "old_typed_combined_and_checker_AST_exact_after_narrow_branch_removal": true,
+        "QA_call_AST_unchanged": true,
+        "applied_two_scope_merge_required": true
+      }
+    },
+    {
+      "name": "exact-18-fields-full-values",
+      "status": "PASS",
+      "seconds": 0.0005693690618500113,
+      "detail": {
+        "exact_fields": 18,
+        "invalid_cases_rejected": 32,
+        "complete_value_inverse": true
+      }
+    },
+    {
+      "name": "complete-source-target-base-bindings",
+      "status": "PASS",
+      "seconds": 0.00024203502107411623,
+      "detail": {
+        "binding_mutations_rejected": 17,
+        "revision_delta_correspondence_guard": "unchanged exact original prepare AST"
+      }
+    },
+    {
+      "name": "separate-unit-paragraph-anchor",
+      "status": "PASS",
+      "seconds": 9.041605517268181e-05,
+      "detail": {
+        "candidate_source_anchors_checked": 2,
+        "candidate_paragraph_anchors_checked": 1,
+        "candidate_title_anchors_checked": 0,
+        "candidate_unit_note_anchors_checked": 1
+      }
+    },
+    {
+      "name": "whole-unit-inverse-and-independent-counts",
+      "status": "PASS",
+      "seconds": 0.0571706669870764,
+      "detail": {
+        "whole_scope": [
+          16,
+          1077
+        ],
+        "separate_counts": [
+          3,
+          0,
+          1
+        ],
+        "whole_unit_drift_cases_rejected": 9,
+        "new_invalid_old_values_rejected": 4,
+        "miscounts_rejected": 3
+      }
+    },
+    {
+      "name": "single-all-scope-QA-contract",
+      "status": "PASS",
+      "seconds": 0.00476327002979815,
+      "detail": {
+        "single_full_scope_QA_contract": [
+          1,
+          16,
+          1077
+        ],
+        "anchor_operation_counts": [
+          4,
+          3,
+          0,
+          1
+        ],
+        "invalid_cases_rejected": 7
+      }
+    },
+    {
+      "name": "legacy-typed-operations-remain-valid",
+      "status": "PASS",
+      "seconds": 0.0024307789281010628,
+      "detail": [
+        {
+          "scope": "v08-907-922",
+          "en": 1,
+          "title": 1,
+          "segment_add": 1,
+          "segment_replace": 0
+        },
+        {
+          "scope": "v06-586-601",
+          "en": 1,
+          "title": 0,
+          "segment_add": 0,
+          "segment_replace": 1
+        }
+      ]
+    },
+    {
+      "name": "checker-four-own-files-no-dependencies",
+      "status": "PASS",
+      "seconds": 0.044349773903377354,
+      "detail": {
+        "read_files": 4,
+        "own_synthetic_bytes": 2476,
+        "dependency_files_read": 0,
+        "acceptance_checked": false,
+        "fifth_child_applicable": false,
+        "fifth_child_read_files": 1
+      }
+    }
+  ],
+  "seconds": 0.3430320000043139,
+  "instrumented_code_reads": [
+    {
+      "path": "unit-note-replacement-20261110/RESULTS.json",
+      "bytes": 3913,
+      "sha256": "bec844a3f50af853358b9af362e9d5d2aa19208cf7e2d550d67e4daf980f775f"
+    },
+    {
+      "path": "unit-note-replacement-20261110/combined_adjudication.py",
+      "bytes": 67058,
+      "sha256": "7047663dc71ce57a0bce1ff59e0db5a70b1c8fa1ea5b7d760ea33879f16bb3b7"
+    },
+    {
+      "path": "latest-main/scripts/optimized_translation/combined_adjudication.py",
+      "bytes": 61502,
+      "sha256": "90e46073f6108b5926245fe8a03cca72b81b5713c624423a260df9376c6dc157"
+    },
+    {
+      "path": "unit-note-replacement-20261110/scoped_source.py",
+      "bytes": 9586,
+      "sha256": "f96b59c2905354b513e4eaa0e44b076eba592ed5d8e85c64f0dec09c19ff96de"
+    },
+    {
+      "path": "latest-main/scripts/optimized_translation/scoped_source.py",
+      "bytes": 7765,
+      "sha256": "73d4ea4bd3b9663e05f66160b3dc291dba6f03c83852f4b30dd3eb6f32186da3"
+    },
+    {
+      "path": "unit-note-replacement-20261110/check_role_draft.py",
+      "bytes": 17932,
+      "sha256": "cf9a658de184c34efb54bf0897465c426ce7cb0bcfb833d501480f300dc6cd46"
+    },
+    {
+      "path": "latest-main/scripts/optimized_translation/check_role_draft.py",
+      "bytes": 15110,
+      "sha256": "8d09af6943c455d123c180f41cd0d1e97b082133b9aca51f6414589a082a785a"
+    },
+    {
+      "path": "unit-note-replacement-20261110/receive_rolling_slices.py",
+      "bytes": 48213,
+      "sha256": "ce89173a1b611a12a7c8a41ab13ae02bae16ee28ff585c303056e05e3df37e31"
+    },
+    {
+      "path": "configured-reception-v2-20261110/receive_rolling_slices.py",
+      "bytes": 44262,
+      "sha256": "d257ef7069c238aaa2955a146fd85f1083b69185aadcce80c6ee868d6fea6536"
+    },
+    {
+      "path": "latest-main/scripts/optimized_translation/mainline_bridge.py",
+      "bytes": 20780,
+      "sha256": "b5c0b738c82ba5f17cda1c2a1543122897c19cc7399867aa97db123a8568a2bf"
+    },
+    {
+      "path": "configured-reception-applied-20261110/receive_rolling_slices.py",
+      "bytes": 44431,
+      "sha256": "83acb1d552bbfcd1c0a3f46a82bb48a6c09be4286f3a84f08a133f0d37ec6e43"
+    },
+    {
+      "path": "latest-main/scripts/optimized_translation/entry.py",
+      "bytes": 4848,
+      "sha256": "809711cbe02c0be47bbb5df1fb7837cb195d99b7cec5b76208f122269fc5bb07"
+    }
+  ],
+  "instrumented_file_reads": 12,
+  "instrumented_read_bytes": 345400,
+  "project_imports": 0,
+  "real_literary_source_P_C_A_reads": 0,
+  "Git_subprocess_calls": 0,
+  "real_reader_prepare_QA_install_native_cold_calls": 0,
+  "candidate_code_bytes": 142789,
+  "candidate_net_added_bytes": 14150
+}
