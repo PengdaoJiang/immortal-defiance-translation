@@ -1,0 +1,32 @@
+--- a/scripts/optimized_translation/combined_adjudication.py
++++ b/scripts/optimized_translation/combined_adjudication.py
+@@ -494,10 +494,6 @@
+             b.need(type(change['base_git_blob']) is str and b.OID.fullmatch(change['base_git_blob']) and change['base_git_blob'] == snapshot.ref(path), 'explicit target base Git identity mismatch')
+         if 'zh_critical' in change:
+             b.need(type(change['zh_critical']) is str and change['zh_critical'] == paragraph['zh_critical'], 'explicit critical source text mismatch')
+-        for value_field in ('before', 'after'):
+-            for hash_field in (value_field + '_utf8_sha256', value_field + '_sha256'):
+-                if hash_field in change:
+-                    b.need(type(change.get(value_field)) is str and type(change[hash_field]) is str and b.sha(change[value_field].encode()) == change[hash_field].lower(), 'explicit ' + hash_field + ' mismatch')
+         if 'source' in change:
+             explicit_source = change['source']
+             b.need(type(explicit_source) is dict and set(explicit_source) <= {'path', 'selector', 'critical_sha256', 'zh_critical', 'patch_ids', 'source_line'} and explicit_source.get('path') == index['files']['paragraphs']['path'] and explicit_source.get('selector') == {'paragraph_id': source_ids[0]}, 'explicit source reader correspondence')
+@@ -536,6 +532,18 @@
+             operation = {field: change[field] for field in ('op', 'before_present', 'before', 'after_present', 'after')}
+             operation['pointer'] = pointer
+         output[path] = b.apply_content_changes(output[path], [operation])
++        # Typed content application above authenticates actual absence and add
++        # semantics. Only the observed missing-note before_sha256 may be null.
++        missing_note_add = (kind == 'notes' and 'notes' not in segment
++                            and operation['op'] == 'add'
++                            and operation['before_present'] is False
++                            and operation['before'] is None)
++        for value_field in ('before', 'after'):
++            for hash_field in (value_field + '_utf8_sha256', value_field + '_sha256'):
++                if hash_field in change:
++                    if hash_field == 'before_sha256' and change[hash_field] is None and missing_note_add:
++                        continue
++                    b.need(type(change.get(value_field)) is str and type(change[hash_field]) is str and b.sha(change[value_field].encode()) == change[hash_field].lower(), 'explicit ' + hash_field + ' mismatch')
+         normalized.append({'path': path, 'pointer': pointer, 'field_kind': kind, 'operation': operation['op'], 'before_present': operation['before_present'], 'after_present': operation['after_present'], 'target': target, 'source_ids': source_ids, 'source_critical_sha256': source_hash, 'before_sha256': b.sha(change['before'].encode()) if type(change['before']) is str else None, 'after_sha256': b.sha(change['after'].encode()) if type(change['after']) is str else None, 'component_id': component_id, 'producer_task_id': producer, 'counter_reviewer_task_id': counter, 'delta_path': delta_path, 'delta_pointer': delta_pointer, 'native_mutation_supported': kind == 'en' and 'notes' not in segment and 'presentation' not in segment})
+         if 'source_anchors' in change:
+             normalized[-1].update(base_git_revision_provenance=change.get('base_git_revision', change.get('base_commit')), historical_base_object_read=False)

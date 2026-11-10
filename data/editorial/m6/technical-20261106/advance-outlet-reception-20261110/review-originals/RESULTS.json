@@ -1,0 +1,159 @@
+{
+  "format": "missing-note-hash-independent-review/v1",
+  "reviewer_task_id": "/root/resume_translation_work/review_missing_note_hash",
+  "source_sha256": "aeee98bfde3a790a4776111de7f2686fb4bc4719d1c51b89b4fb60bd5daccba7",
+  "candidate_sha256": "0f6a952d370346c0eccf7b54da23c40a3ed5e15185127fd9533d71b06834e073",
+  "author_manifest_sha256": "bda02a719385fcec4f5875f555a309ef3fd7e70bb7f56383e692e8a678e2ea48",
+  "all_author_input_and_artifact_pins_verified": true,
+  "protected_originals_rechecked_unchanged": true,
+  "changed_top_level_functions": [
+    "prepare_combined_adjudication"
+  ],
+  "exact_other_functions_and_nonfunction_text_unchanged": true,
+  "patch_matches_exact_diff": true,
+  "independent_synthetic_cases": 19,
+  "accepted": 4,
+  "rejected": 15,
+  "all_passed": true,
+  "external_or_out_of_scope_audit_violations": [],
+  "audited_filesystem_mutations": 209,
+  "audit_scope": "Independent synthetic execution after imports, including temporary file creation and cleanup; all writes restricted to this review directory. No subprocess or socket actions permitted.",
+  "author_old_suite_executions": 0,
+  "real_A_reads_or_prepares": 0,
+  "QA_entry_tree_install_or_native_calls": 0,
+  "results": [
+    {
+      "label": "same segment en + note; note_first=True",
+      "expected": "accept",
+      "result": "PASS",
+      "changes": 2,
+      "pure_apply_calls": 2
+    },
+    {
+      "label": "same segment en + note; note_first=False",
+      "expected": "accept",
+      "result": "PASS",
+      "changes": 2,
+      "pure_apply_calls": 2
+    },
+    {
+      "label": "two components with separate genuine missing note adds",
+      "expected": "accept",
+      "result": "PASS",
+      "changes": 2,
+      "pure_apply_calls": 2
+    },
+    {
+      "label": "valid note first, later en bad after hash returns no output",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "explicit after_sha256 mismatch",
+      "pure_apply_calls": 2
+    },
+    {
+      "label": "valid en first, later note bad hash returns no output",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "explicit after_sha256 mismatch",
+      "pure_apply_calls": 2
+    },
+    {
+      "label": "null before canonical + null utf8 alias must reject",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "explicit before_utf8_sha256 mismatch",
+      "pure_apply_calls": 1
+    },
+    {
+      "label": "conflicting simultaneous after aliases: after_sha256",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "explicit after_sha256 mismatch",
+      "pure_apply_calls": 1
+    },
+    {
+      "label": "conflicting simultaneous after aliases: after_utf8_sha256",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "explicit after_utf8_sha256 mismatch",
+      "pure_apply_calls": 1
+    },
+    {
+      "label": "both matching after aliases with typed null-before",
+      "expected": "accept",
+      "result": "PASS",
+      "changes": 1,
+      "pure_apply_calls": 1
+    },
+    {
+      "label": "good add then present note null before hash: None",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "explicit before_sha256 mismatch",
+      "pure_apply_calls": 2
+    },
+    {
+      "label": "good add then present note null before hash: ''",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "explicit before_sha256 mismatch",
+      "pure_apply_calls": 2
+    },
+    {
+      "label": "good add then present note null before hash: 'existing synthetic note'",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "explicit before_sha256 mismatch",
+      "pure_apply_calls": 2
+    },
+    {
+      "label": "duplicate typed add to identical pointer",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "duplicate or overlapping changes",
+      "pure_apply_calls": 0
+    },
+    {
+      "label": "typed add conflicting source aliases",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "contradictory source ID bindings",
+      "pure_apply_calls": 0
+    },
+    {
+      "label": "typed add conflicting target aliases",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "contradictory explicit target binding",
+      "pure_apply_calls": 0
+    },
+    {
+      "label": "typed add conflicting pointer/field aliases",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "contradictory change field selector",
+      "pure_apply_calls": 0
+    },
+    {
+      "label": "typed add conflicting C identity aliases",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "locked role identity correspondence or task identity disagreement",
+      "pure_apply_calls": 0
+    },
+    {
+      "label": "typed add stale explicit target base",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "selected direct input changed: translation/en/units/SU-000001.json",
+      "pure_apply_calls": 0
+    },
+    {
+      "label": "end-of-prepare advanced snapshot rejects local note payload",
+      "expected": "reject",
+      "result": "PASS",
+      "rejection": "independent synthetic checkout advanced",
+      "pure_apply_calls": 1
+    }
+  ]
+}

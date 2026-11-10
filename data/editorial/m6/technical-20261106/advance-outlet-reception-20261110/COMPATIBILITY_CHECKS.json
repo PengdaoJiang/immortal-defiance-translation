@@ -1,0 +1,159 @@
+{
+  "format": "m6-missing-note-evidence-reuse/v1",
+  "checker_task_id": "/root/advance_translation_m6/prepare_scoped_m6_reception",
+  "observed_head": "e69c5c55203ee812bef377cfc225863692563b16",
+  "source_sha256": "aeee98bfde3a790a4776111de7f2686fb4bc4719d1c51b89b4fb60bd5daccba7",
+  "candidate_sha256": "0f6a952d370346c0eccf7b54da23c40a3ed5e15185127fd9533d71b06834e073",
+  "candidate_status": "not applied; exact source still baseline",
+  "author_task_id": "/root/continue_m6_reading/support_missing_note_hash",
+  "independent_reviewer_task_id": "/root/resume_translation_work/review_missing_note_hash",
+  "source_input_pins_current_and_tracked": [
+    {
+      "path": "scripts/optimized_translation/combined_adjudication.py",
+      "bytes": 47989,
+      "sha256": "aeee98bfde3a790a4776111de7f2686fb4bc4719d1c51b89b4fb60bd5daccba7",
+      "tracked_current_bytes_equal": true
+    },
+    {
+      "path": "scripts/optimized_translation/mainline_bridge.py",
+      "bytes": 20780,
+      "sha256": "b5c0b738c82ba5f17cda1c2a1543122897c19cc7399867aa97db123a8568a2bf",
+      "tracked_current_bytes_equal": true
+    },
+    {
+      "path": "scripts/optimized_translation/scoped_source.py",
+      "bytes": 7765,
+      "sha256": "73d4ea4bd3b9663e05f66160b3dc291dba6f03c83852f4b30dd3eb6f32186da3",
+      "tracked_current_bytes_equal": true
+    },
+    {
+      "path": "scripts/optimized_translation/test_combined_adjudication.py",
+      "bytes": 33520,
+      "sha256": "36e179688c6d6d6b27cd9d36ca6763bf722ee8af770c71d08b0b651e69e14449",
+      "tracked_current_bytes_equal": true
+    },
+    {
+      "path": "data/editorial/m6/v09/read-1131-1146-continuation-20261110/output-locks.json",
+      "bytes": 15129,
+      "sha256": "399d743aa8abb4486bafda22dc0db1aeeba7057aedb2266c24ec04b233f557da",
+      "tracked_current_bytes_equal": true
+    },
+    {
+      "path": "data/editorial/m6/v09/read-1131-1146-continuation-20261110/changes.json",
+      "bytes": 29192,
+      "sha256": "34141b7f916d33e423c0910ef642d2bcf14a008a65394493d027078df309a40f",
+      "tracked_current_bytes_equal": true
+    },
+    {
+      "path": "data/editorial/m6/v09/revision-1141-p19-continuation-20261110/output-locks.json",
+      "bytes": 7303,
+      "sha256": "c68cdb01f134edfecacd377c1bd0bcf8223081bb556fc94b5211a614b86ec827",
+      "tracked_current_bytes_equal": true
+    },
+    {
+      "path": "data/editorial/m6/v09/revision-1141-p19-continuation-20261110/changes.json",
+      "bytes": 7156,
+      "sha256": "85430e240ae58f10a52d84e27301038d271de144cb8789a8a79016b83412d4b4",
+      "tracked_current_bytes_equal": true
+    },
+    {
+      "path": "translation/en/units/SU-001141.json",
+      "bytes": 18419,
+      "sha256": "38d64658b6c2bd107f016d61941546b722129425347d806d7ec4651cf7980858",
+      "git_blob": "dbf45d2bf7d2b90a8df8a282858227ce9469976b",
+      "tracked_current_bytes_equal": true
+    }
+  ],
+  "author_manifest": {
+    "path": "missing-note-hash-compat-20261110/MANIFEST.json",
+    "bytes": 4513,
+    "sha256": "bda02a719385fcec4f5875f555a309ef3fd7e70bb7f56383e692e8a678e2ea48"
+  },
+  "independent_review_report": {
+    "path": "missing-note-hash-independent-review-resumed-20261110/REPORT.md",
+    "bytes": 10720,
+    "sha256": "6b4ac252e491cf434b43815ce9e085af4c33a1ef270c25f2743e788f6c589b1e"
+  },
+  "independent_review_results": {
+    "path": "missing-note-hash-independent-review-resumed-20261110/RESULTS.json",
+    "bytes": 5240,
+    "sha256": "31ec48519796f25093cf1395c576ae9f8de637a403f27d07884a5aa7741dc0cd"
+  },
+  "independent_review_script": {
+    "path": "missing-note-hash-independent-review-resumed-20261110/verify_independent_boundaries.py",
+    "bytes": 17893,
+    "sha256": "23c5f86def5feaeaf89b9e2ae6ca42bd57dced99c92e7e2d86ba23e3275885f3"
+  },
+  "SHA256SUMS_rows_verified": {
+    "missing-note-hash-compat-20261110": [
+      "FUNCTION_PRESERVATION.json",
+      "LOCKED_NOTE_OBSERVATIONS.json",
+      "MANIFEST.json",
+      "REPORT.md",
+      "baseline-synthetic-gap.log",
+      "combined_adjudication.patch",
+      "combined_adjudication.py",
+      "observe_locked_notes.py",
+      "synthetic-tests.log",
+      "test_missing_note_hash.py"
+    ],
+    "missing-note-hash-independent-review-resumed-20261110": [
+      "REPORT.md",
+      "RESULTS.json",
+      "verify_independent_boundaries.py",
+      "independent-tests.log",
+      "READONLY_GIT_SNAPSHOT.txt",
+      "INVOCATION.txt",
+      "attempt-1-test.log",
+      "attempt-1-invocation.txt"
+    ]
+  },
+  "only_changed_function": [
+    "prepare_combined_adjudication"
+  ],
+  "exact_other_functions_and_nonfunction_text_unchanged": true,
+  "exact_diff_matches_old_patch": true,
+  "author_tests_reused_not_reexecuted": {
+    "tests": 24,
+    "cases": 74,
+    "passed": true
+  },
+  "independent_cases_reused_not_reexecuted": {
+    "cases": 19,
+    "accepts": 4,
+    "rejects": 15,
+    "passed": true
+  },
+  "review_identity_limit": "Retained report/script/log/byte pins and distinct canonical task identities checked; this check is not a new execution attestation for the prior run.",
+  "receiver_two_note_guard_reused": {
+    "slice": "v09-1131-1146",
+    "notes_additions": 2,
+    "accepted_note_additions": [
+      {
+        "path": "translation/en/units/SU-001141.json",
+        "pointer": "/segments/18/notes"
+      },
+      {
+        "path": "translation/en/units/SU-001141.json",
+        "pointer": "/segments/38/notes"
+      }
+    ],
+    "title_changes_allowed": false
+  },
+  "real_A_reads": 0,
+  "real_A_prepares": 0,
+  "real_QA_runs": 0,
+  "new_or_old_synthetic_suite_runs": 0,
+  "project_imports": 0,
+  "source_admission_or_fullbook_runs": 0,
+  "formal_source_or_prose_or_ledger_status_index_ref_native_remote_writes": false,
+  "continuation_totals_observed_unchanged": {
+    "units": 615,
+    "paragraphs": 36720,
+    "en_changes": 841,
+    "notes_additions": 2
+  },
+  "launch_pycache_prefix": "[historical staging path omitted]",
+  "launch_pycache_prefix_remains_absent": true,
+  "created_at_utc": "2026-11-10T08:09:24.189127+00:00"
+}

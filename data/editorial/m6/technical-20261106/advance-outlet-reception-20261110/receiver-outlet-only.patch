@@ -1,0 +1,11 @@
+--- a/resumed-outlet-reception-20261110/receive_rolling_slices.py
++++ b/advance-outlet-reception-20261110/receive_rolling_slices.py
+@@ -47,7 +47,7 @@
+ import combined_adjudication as combined
+ from entry import verify_pipeline
+ 
+-OUTLET = '/root/resume_translation_work'
++OUTLET = '/root/advance_translation_m6'
+ INDEX_SHA = '9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca'
+ CONTINUATION = 'docs/workflow/continuation-20260919.md'
+ SUMMARY = re.compile(r'^本轮本地累计(?P<units>[0-9]+)单元、(?P<paragraphs>[0-9]+)源段(?P<middle>[^\n]*?)按全书120697源段计落稿覆盖(?P<percent>[0-9]+\.[0-9]+)%；实际(?P<en_changes>[0-9]+)处en改动、(?P<notes_additions>[0-9]+)处完整notes新增。', re.M)

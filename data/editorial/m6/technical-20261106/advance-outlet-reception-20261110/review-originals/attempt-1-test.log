@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 354, in <module>
+    main()
+  File "[historical staging path omitted]", line 233, in main
+    apply_case('same segment en + note; note_first=' + str(note_first), same_segment_pair(note_first), expected_applications=2, after_check=check_pair)
+  File "[historical staging path omitted]", line 125, in apply_case
+    value = f.prepare()
+            ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 167, in prepare
+    with tempfile.TemporaryDirectory() as folder:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 950, in __exit__
+    self.cleanup()
+  File "[historical staging path omitted]", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "[historical staging path omitted]", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "[historical staging path omitted]", line 759, in rmtree
+    _rmtree_safe_fd(stack, onexc)
+  File "[historical staging path omitted]", line 698, in _rmtree_safe_fd
+    os.unlink(entry.name, dir_fd=topfd)
+  File "[historical staging path omitted]", line 74, in audit
+    raise AssertionError('write outside review directory: ' + str(path))
+AssertionError: write outside review directory: index.json
