@@ -1,0 +1,154 @@
+--- a/receive_title_aware_rolling_slices_20261110.py
++++ b/receive_title_aware_rolling_slices_20261110.py
+@@ -68,6 +68,9 @@
+     'v04-273-288': {'volume': 'v04', 'first': 273, 'last': 288, 'previous': 272},
+     'v07-676-691': {'volume': 'v07', 'first': 676, 'last': 691, 'previous': 675},
+     'v08-891-906': {'volume': 'v08', 'first': 891, 'last': 906, 'previous': 890},
++    'v08-907-922': {'volume': 'v08', 'first': 907, 'last': 922, 'previous': 906},
++    'v04-289-304': {'volume': 'v04', 'first': 289, 'last': 304, 'previous': 288},
++    'v06-538-553': {'volume': 'v06', 'first': 538, 'last': 553, 'previous': 537},
+ }
+ COUNT_KEYS = ('units', 'paragraphs', 'en_changes', 'notes_additions')
+ PROTECTED = (
+@@ -96,7 +99,7 @@
+ 
+ 
+ def scope_for(name):
+-    b.need(name in SLICES, 'only the three assigned M6 slices are supported')
++    b.need(name in SLICES, 'only explicitly mapped M6 slices are supported')
+     selected = SLICES[name]
+     return ['translation/en/units/SU-%06d.json' % number for number in range(selected['first'], selected['last'] + 1)]
+ 
+@@ -116,15 +119,20 @@
+                 'en_changes', 'changed_unit_files', 'preserved_missing_segment_notes',
+                 'preserved_present_segment_notes', 'notes_additions', 'scope_previously_counted',
+                 'final_a_lock', 'role_ids'}
+-    if selected == 'v06-522-537': required.add('title_changes')
++    if selected in ('v06-522-537', 'v08-907-922'): required.add('title_changes')
++    if selected == 'v08-907-922': required.add('accepted_note_additions')
+     b.need(type(contract) is dict and set(contract) == required, 'exact explicit actual-scope input contract')
+     b.need(contract['format'] == 'm6-next-slice-reception-scope/v1' and contract['base_commit'] == snapshot.commit and contract['slice'] == selected, 'current actual-scope selection')
+     b.need(contract['scope_units'] == scope_for(selected) and contract['scope_previously_counted'] is False, 'exact assigned uncounted ordered slice scope')
+     for key in ('scope_paragraphs', 'en_changes', 'changed_unit_files', 'preserved_missing_segment_notes', 'preserved_present_segment_notes', 'notes_additions'):
+         strict_count(contract[key], key, positive=key == 'scope_paragraphs')
+-    b.need(contract['changed_unit_files'] <= len(scope_for(selected)) and contract['notes_additions'] == 0, 'bounded content reception; complete notes preserved')
+-    if selected == 'v06-522-537':
+-        b.need(type(contract['title_changes']) is int and contract['title_changes'] == 1, 'V06 exact complete body-plus-one-title candidate required')
++    b.need(contract['changed_unit_files'] <= len(scope_for(selected)), 'bounded content reception')
++    if selected == 'v08-907-922':
++        b.need(contract['notes_additions'] == 1 and contract['accepted_note_additions'] == [{'path': 'translation/en/units/SU-000914.json', 'pointer': '/segments/53/notes'}], 'only explicitly selected complete V08 SU914 P54 missing-note addition')
++    else:
++        b.need(contract['notes_additions'] == 0, 'complete notes preserved in old scopes')
++    if selected in ('v06-522-537', 'v08-907-922'):
++        b.need(type(contract['title_changes']) is int and contract['title_changes'] == 1, 'exact complete body-plus-one-title candidate required')
+     row = contract['final_a_lock']
+     b.need(type(row) is dict and set(row) == {'commit', 'path', 'bytes', 'sha256', 'git_blob'} and row['commit'] == snapshot.commit and row['path'] == b.safe_path(final_a_lock), 'externally selected exact current final A root')
+     strict_count(row['bytes'], 'final A bytes', positive=True)
+@@ -136,19 +144,28 @@
+ 
+ 
+ def census(before, after, changes, scope_contract):
+-    """Inverse every scoped field, allowing only exact selected en/title edits."""
++    """Inverse every field; only selected V08 permits one full missing-note add."""
+     scope = scope_contract['scope_units']
+     b.need(list(before) == scope and list(after) == scope, 'exact ordered selected-unit census scope')
+     b.need(type(changes) is list, 'explicit accepted operation list')
+     expected = {}
++    selected_notes = scope_contract.get('accepted_note_additions', [])
++    b.need(type(selected_notes) is list, 'explicit note-addition selection list')
++    if selected_notes or scope_contract.get('notes_additions', 0):
++        b.need(scope_contract.get('slice') == 'v08-907-922' and scope == scope_for('v08-907-922') and scope_contract.get('notes_additions') == 1 and selected_notes == [{'path': 'translation/en/units/SU-000914.json', 'pointer': '/segments/53/notes'}], 'only exact explicitly selected V08 note scope')
+     for row in changes:
+-        b.need(type(row) is dict and row.get('field_kind') in ('en', 'chapter_title_en') and row.get('operation') == 'replace' and row.get('before_present') is True and row.get('after_present') is True, 'only accepted exact en/title replacements; no note/presentation changes')
++        b.need(type(row) is dict and row.get('field_kind') in ('en', 'chapter_title_en', 'notes'), 'only accepted exact content operations')
+         key = (row.get('path'), row.get('pointer'))
+         is_title = row['field_kind'] == 'chapter_title_en'
+-        b.need(key not in expected and key[0] in scope and type(key[1]) is str and ((is_title and key[1] == '/chapter_title_en' and scope_contract.get('title_changes') == 1) or (not is_title and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en', key[1]))), 'unique scoped accepted en/title pointer')
++        is_note = row['field_kind'] == 'notes'
++        if is_note:
++            b.need(row.get('operation') == 'add' and row.get('before_present') is False and row.get('after_present') is True and row.get('before_sha256') is None and {'path': key[0], 'pointer': key[1]} in selected_notes, 'only exact selected missing-to-full-note addition')
++        else:
++            b.need(row.get('operation') == 'replace' and row.get('before_present') is True and row.get('after_present') is True, 'exact en/title replacement presence')
++        b.need(key not in expected and key[0] in scope and type(key[1]) is str and ((is_title and key[1] == '/chapter_title_en' and scope_contract.get('title_changes') == 1) or (is_note and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/notes', key[1])) or (row['field_kind'] == 'en' and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en', key[1]))), 'unique scoped accepted content pointer')
+         expected[key] = row
+     actual = set()
+-    paragraphs = missing = present = title_changes = 0
++    paragraphs = missing = present = title_changes = notes_additions = 0
+     changed_files = set()
+     for path, old in before.items():
+         new = after[path]
+@@ -163,35 +180,44 @@
+             reverse['chapter_title_en'] = old['chapter_title_en']
+         for index, (left, right) in enumerate(zip(old['segments'], new['segments'])):
+             b.need(type(left) is dict and type(right) is dict and type(left.get('en')) is str and type(right.get('en')) is str, 'exact English paragraph strings')
+-            b.need(('notes' in left) == ('notes' in right) and ('notes' not in left or b.canonical(left['notes']) == b.canonical(right['notes'])), 'complete segment notes and missing/null/empty presence unchanged')
+-            if 'notes' in left: present += 1
+-            else: missing += 1
++            note_key = (path, '/segments/%d/notes' % index)
++            if 'notes' not in left and 'notes' in right:
++                b.need(note_key in expected and expected[note_key]['field_kind'] == 'notes' and type(right['notes']) is str and bool(right['notes'].strip()) and b.sha(right['notes'].encode()) == expected[note_key].get('after_sha256'), 'exact selected complete new note identity; no empty/null substitute')
++                actual.add(note_key); changed_files.add(path); notes_additions += 1
++                del reverse['segments'][index]['notes']
++            else:
++                b.need(('notes' in left) == ('notes' in right) and ('notes' not in left or b.canonical(left['notes']) == b.canonical(right['notes'])), 'all unselected complete segment notes and missing/null/empty presence unchanged')
++                if 'notes' in left: present += 1
++                else: missing += 1
+             if left['en'] != right['en']:
+-                actual.add((path, '/segments/%d/en' % index))
++                key = (path, '/segments/%d/en' % index)
++                b.need(key in expected and expected[key]['field_kind'] == 'en' and b.sha(left['en'].encode()) == expected[key].get('before_sha256') and b.sha(right['en'].encode()) == expected[key].get('after_sha256'), 'exact selected complete English before/after identities')
++                actual.add(key)
+                 changed_files.add(path)
+                 reverse['segments'][index]['en'] = left['en']
+-        b.need(b.canonical(reverse) == b.canonical(old), 'entire unit preserved except exact accepted en/title: full notes/source/TIDs/presentation/status')
++        b.need(b.canonical(reverse) == b.canonical(old), 'entire unit preserved except exact accepted en/title/note addition: unselected full notes/source/TIDs/presentation/status')
+         b.need(old.get('status') == new.get('status') == 'draft', 'no status promotion')
+     b.need(actual == set(expected), 'all and only the exact accepted operation pointers')
+-    found = {'scope_paragraphs': paragraphs, 'en_changes': len(actual) - title_changes, 'changed_unit_files': len(changed_files),
+-             'preserved_missing_segment_notes': missing, 'preserved_present_segment_notes': present, 'notes_additions': 0}
++    found = {'scope_paragraphs': paragraphs, 'en_changes': len(actual) - title_changes - notes_additions, 'changed_unit_files': len(changed_files),
++             'preserved_missing_segment_notes': missing, 'preserved_present_segment_notes': present, 'notes_additions': notes_additions}
+     if 'title_changes' in scope_contract: found['title_changes'] = title_changes
+     else: b.need(title_changes == 0, 'no title edits in en-only scope')
+     for key, value in found.items():
+         strict_count(scope_contract.get(key), key)
+         b.need(scope_contract[key] == value, 'actual-scope count mismatch: ' + key)
+-    b.need(missing + present == paragraphs, 'whole-scope notes census')
+-    preserved = 'unselected_unit_titles_full_notes_source_bindings_presentation_draft_status_preserved' if title_changes else 'unit_titles_full_notes_source_bindings_presentation_draft_status_preserved'
++    b.need(missing + present + notes_additions == paragraphs, 'whole-scope notes census including only selected additions')
++    preserved = 'unselected_unit_titles_and_notes_source_bindings_presentation_draft_status_preserved' if notes_additions else ('unselected_unit_titles_full_notes_source_bindings_presentation_draft_status_preserved' if title_changes else 'unit_titles_full_notes_source_bindings_presentation_draft_status_preserved')
+     return {**found, 'scope_units': len(scope), 'unchanged_en_paragraphs': paragraphs - found['en_changes'], preserved: True}
+ 
+ 
+ def validate_qa(qa, scope_contract, before):
+     b.need(type(qa) is dict and qa.get('valid') is True and qa.get('new_approval') is False and qa.get('validation_only') is True and qa.get('production_authorized') is False and qa.get('entry_authorized') is False and qa.get('errors') == [] and qa.get('warnings') == [], 'completed scoped validation-only QA flags')
+-    for key, expected in [('calls', 1), ('translation_files', len(before)), ('candidate_source_anchors_checked', scope_contract['en_changes'] + scope_contract.get('title_changes', 0))]:
++    paragraph_operations = scope_contract['en_changes'] + scope_contract['notes_additions']
++    for key, expected in [('calls', 1), ('translation_files', len(before)), ('candidate_source_anchors_checked', paragraph_operations + scope_contract.get('title_changes', 0))]:
+         strict_count(qa.get(key), key)
+         b.need(qa[key] == expected, 'exact QA count: ' + key)
+     if scope_contract.get('title_changes', 0):
+-        b.need(type(qa.get('candidate_paragraph_anchors_checked')) is int and qa['candidate_paragraph_anchors_checked'] == scope_contract['en_changes'] and type(qa.get('candidate_title_anchors_checked')) is int and qa['candidate_title_anchors_checked'] == scope_contract['title_changes'], 'separate exact paragraph/title QA anchor counts')
++        b.need(type(qa.get('candidate_paragraph_anchors_checked')) is int and qa['candidate_paragraph_anchors_checked'] == paragraph_operations and type(qa.get('candidate_title_anchors_checked')) is int and qa['candidate_title_anchors_checked'] == scope_contract['title_changes'], 'separate exact paragraph-operation/title QA anchor counts')
+     for key in ('source_selected_bytes', 'source_index_bytes'):
+         strict_count(qa.get(key), key, positive=True)
+     counts = qa.get('status_counts')
+@@ -328,15 +354,15 @@
+              'scope_input_sha256': args.scope_sha256, 'totals_input_sha256': args.totals_sha256,
+              'totals_before': state['totals_before'], 'totals_after': state['totals_after'],
+              'protected_git_objects': state['protected'], 'new_whole_volume_or_M6_approval': False, 'M7_started': False,
+-             'QA_calls_added_at_install': 0, 'parent_dispatch_prose_sync_required_before_commit': True, 'native_projection': 'not updated; V04 presentation remains unsupported; prior native projection is not current',
++             'QA_calls_added_at_install': 0, 'parent_dispatch_prose_sync_required_before_commit': True, 'native_projection': 'not updated; V04 presentation and note additions remain unsupported; prior native projection is not current',
+              'remote_write': False, 'commit_by_helper': False, 'operation_time_UTC': when}
+     payloads = {plain_target(path): raw for path, raw in state['patches'].items()}
+     records = [('PREPARED.json', state['prepared_raw']), ('QA.json', state['qa_raw']), ('plan.json', state['plan_raw']),
+                ('SCOPE_INPUT.json', state['scope_raw']), ('TOTALS_INPUT.json', state['totals_raw']), ('INSTALLATION_CHECKS.json', b.canonical(proof))]
+     for name, raw in records: payloads[plain_target(state['technical'] + '/' + name)] = raw
+-    record = ('# M6 %s exact local reception\n\nUTC %s. Sole formal outlet `%s` receives actual final A `%s`, with real role IDs %s. The helper creates no literary judgment. The complete readable final adjudication and selected original P/C chain retain their own dispositions, actual uses, source uncertainties, cultural/naming alternatives, voice/disclosure limits and full notes unchanged. No original is rewritten or re-signed.\n\nExact actual scope: %d new units/%d source paragraphs, %d accepted en replacements plus %d exact title replacements in %d target files, %d unchanged en paragraphs. All %d absent segment-note keys and %d present complete segment notes preserve their exact values/presence; complete unit notes, all unselected titles, source/TID bindings, presentation fields and draft statuses are unchanged. Read-only interfaces are not additional approved coverage. No whole-volume/M6 acceptance or M7 work is inferred.\n\nAuthenticated preparation base `%s`, plan SHA256 `%s`. Existing scoped QA ran once over the complete assigned scope with zero errors/warnings; installation adds zero QA, cold/fullbook/source rebuild or native operations. Evidence: `%s/`. Current cumulative totals, checked against the single primary continuation summary: %s -> %s. This scope was explicitly uncounted and its existing rolling boundary was verified.\n\nThe existing pipeline evidence-handoff and atomic file-set writer provide exact-byte verification and ordinary-Exception rollback, not KeyboardInterrupt/crash/power-loss multi-file atomicity. INTENT and RESULT remain outside the file-set transaction; inspect uncertain outcomes before any retry. Parent owns synchronizing stale P/C dispatch prose and the subsequent local commit. Source, M5, receipts, packages, metadata, code, current approvals and selected locked originals remain unchanged. No staging, commits, refs, native or remote writes by helper. V04 presentation remains unsupported in native; prior native projection is not claimed current.\n' % (args.slice, when, OUTLET, plan['adjudication']['path'], ', '.join('`%s`' % role for role in plan['role_ids']), state['proof']['scope_units'], state['proof']['scope_paragraphs'], state['proof']['en_changes'], state['proof'].get('title_changes', 0), state['proof']['changed_unit_files'], state['proof']['unchanged_en_paragraphs'], state['proof']['preserved_missing_segment_notes'], state['proof']['preserved_present_segment_notes'], s.commit, args.plan_sha256, state['technical'], json.dumps(state['totals_before'], sort_keys=True), json.dumps(state['totals_after'], sort_keys=True))).encode()
++    record = ('# M6 %s exact local reception\n\nUTC %s. Sole formal outlet `%s` receives actual final A `%s`, with real role IDs %s. The helper creates no literary judgment. The complete readable final adjudication and selected original P/C chain retain their own dispositions, actual uses, source uncertainties, cultural/naming alternatives, voice/disclosure limits and complete selected notes. No original is rewritten or re-signed.\n\nExact actual scope: %d new units/%d source paragraphs, %d accepted en replacements plus %d exact title replacements and %d complete missing-to-full-note additions in %d target files, %d unchanged en paragraphs. All %d unselected absent segment-note keys and %d already-present complete segment notes preserve their exact values/presence; complete unit notes, all unselected titles, source/TID bindings, presentation fields and draft statuses are unchanged. Read-only interfaces are not additional approved coverage. No whole-volume/M6 acceptance or M7 work is inferred.\n\nAuthenticated preparation base `%s`, plan SHA256 `%s`. Existing scoped QA ran once over the complete assigned scope with zero errors/warnings; installation adds zero QA, cold/fullbook/source rebuild or native operations. Evidence: `%s/`. Current cumulative totals, checked against the single primary continuation summary: %s -> %s. This scope was explicitly uncounted and its existing rolling boundary was verified.\n\nThe existing pipeline evidence-handoff and atomic file-set writer provide exact-byte verification and ordinary-Exception rollback, not KeyboardInterrupt/crash/power-loss multi-file atomicity. INTENT and RESULT remain outside the file-set transaction; inspect uncertain outcomes before any retry. Parent owns synchronizing stale P/C dispatch prose and the subsequent local commit. Source, M5, receipts, packages, metadata, code, current approvals and selected locked originals remain unchanged. No staging, commits, refs, native or remote writes by helper. V04 presentation and note additions remain unsupported in native; prior native projection is not claimed current.\n' % (args.slice, when, OUTLET, plan['adjudication']['path'], ', '.join('`%s`' % role for role in plan['role_ids']), state['proof']['scope_units'], state['proof']['scope_paragraphs'], state['proof']['en_changes'], state['proof'].get('title_changes', 0), state['proof']['notes_additions'], state['proof']['changed_unit_files'], state['proof']['unchanged_en_paragraphs'], state['proof']['preserved_missing_segment_notes'], state['proof']['preserved_present_segment_notes'], s.commit, args.plan_sha256, state['technical'], json.dumps(state['totals_before'], sort_keys=True), json.dumps(state['totals_after'], sort_keys=True))).encode()
+     payloads[plain_target(state['installation'])] = record
+-    extra = '\n%s %s exact reception: sole outlet `%s` received actual A `%s`; %d new units/%d paragraphs, %d exact en changes/%d retained, %d exact title changes; all other titles/full notes/source/TIDs/presentation/draft states preserved. Current cumulative %d units/%d source paragraphs/%d en changes/%d complete-note additions. No whole-volume/M6 approval or M7. Prior native projection is not current; V04 presentation unsupported. Installation evidence `%s`. No helper commit, GitHub/Drive or native write.\n' % (when, args.slice, OUTLET, plan['adjudication']['path'], state['proof']['scope_units'], state['proof']['scope_paragraphs'], state['proof']['en_changes'], state['proof']['unchanged_en_paragraphs'], state['proof'].get('title_changes', 0), *(state['totals_after'][key] for key in COUNT_KEYS), state['installation'])
++    extra = '\n%s %s exact reception: sole outlet `%s` received actual A `%s`; %d new units/%d paragraphs, %d exact en changes/%d retained, %d exact title changes and %d complete note additions; all unselected titles/full notes/source/TIDs/presentation/draft states preserved. Current cumulative %d units/%d source paragraphs/%d en changes/%d complete-note additions. No whole-volume/M6 approval or M7. Prior native projection is not current; V04 presentation and note additions unsupported. Installation evidence `%s`. No helper commit, GitHub/Drive or native write.\n' % (when, args.slice, OUTLET, plan['adjudication']['path'], state['proof']['scope_units'], state['proof']['scope_paragraphs'], state['proof']['en_changes'], state['proof']['unchanged_en_paragraphs'], state['proof'].get('title_changes', 0), state['proof']['notes_additions'], *(state['totals_after'][key] for key in COUNT_KEYS), state['installation'])
+     payloads[plain_target(CONTINUATION)] = (state['updated_continuation'] + extra).encode()
+     b.need(not git('diff', '--name-only') and not git('diff', '--cached', '--name-only'), 'clean prestate immediately before sole writer')
+     b.recheck_plan(s, plan, args.plan_sha256)
