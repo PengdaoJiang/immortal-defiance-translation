@@ -1,0 +1,44 @@
+test_01_baseline_control_and_optional_acceptance (__main__.IndependentTitleMetadataReview.test_01_baseline_control_and_optional_acceptance) ... ok
+test_02_all_required_keys_and_unknown_keys_are_closed (__main__.IndependentTitleMetadataReview.test_02_all_required_keys_and_unknown_keys_are_closed) ... ok
+test_03_candidate_and_source_require_exact_container_and_members (__main__.IndependentTitleMetadataReview.test_03_candidate_and_source_require_exact_container_and_members) ... 
+  test_03_candidate_and_source_require_exact_container_and_members (__main__.IndependentTitleMetadataReview.test_03_candidate_and_source_require_exact_container_and_members) (side='candidate', value='set()') ... ERROR
+test_04_order_case_and_every_metadata_identity_must_match (__main__.IndependentTitleMetadataReview.test_04_order_case_and_every_metadata_identity_must_match) ... ok
+test_05_heading_only_and_no_new_id_naming_rule (__main__.IndependentTitleMetadataReview.test_05_heading_only_and_no_new_id_naming_rule) ... ok
+test_06_optional_metadata_cannot_bypass_original_guards (__main__.IndependentTitleMetadataReview.test_06_optional_metadata_cannot_bypass_original_guards) ... ok
+test_07_selection_and_direct_edges_remain_required (__main__.IndependentTitleMetadataReview.test_07_selection_and_direct_edges_remain_required) ... ok
+test_08_legacy_metadata_absence_behavior_and_no_mutation (__main__.IndependentTitleMetadataReview.test_08_legacy_metadata_absence_behavior_and_no_mutation) ... ok
+test_09_normalized_operation_contains_no_metadata_write (__main__.IndependentTitleMetadataReview.test_09_normalized_operation_contains_no_metadata_write) ... ok
+
+======================================================================
+ERROR: test_03_candidate_and_source_require_exact_container_and_members (__main__.IndependentTitleMetadataReview.test_03_candidate_and_source_require_exact_container_and_members) (side='candidate', value='set()')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 125, in test_03_candidate_and_source_require_exact_container_and_members
+    self.assertEqual(outcome(f), ('rejected', 'title heading patch IDs require unique nonempty strings in a list'))
+                     ^^^^^^^^^^
+  File "[historical staging path omitted]", line 90, in outcome
+    return ('accepted', case.read(module))
+                        ^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in read
+    row = dict(path=P, bytes=len(b.canonical(delta)), sha256=b.sha(b.canonical(delta)))
+                                 ^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 22, in canonical
+    def canonical(v):return json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type set is not JSON serializable
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.012s
+
+FAILED (errors=1)

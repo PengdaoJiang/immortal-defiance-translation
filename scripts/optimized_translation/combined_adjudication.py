@@ -188,7 +188,7 @@ def _title_delta(snapshot, component, plock, poutputs, pedges, cedges,
                 'base_git_revision', 'base_file_bytes', 'base_file_sha256',
                 'base_git_blob', 'before', 'after', 'before_utf8_sha256',
                 'after_utf8_sha256', 'reason'}
-    b.need(set(change) == required and change['pointer'] == '/chapter_title_en', 'exact observed title fields; no segment or source mutation')
+    b.need(required <= set(change) <= required | {'patch_ids'} and change['pointer'] == '/chapter_title_en', 'exact observed title fields; no segment or source mutation')
     target = change['path']
     b.need(type(target) is str and TARGET.fullmatch(target) and target in bases, 'title outside exact target allowlist')
     b.need(target in pedges and _same(pedges[target], bases[target]), 'P must directly select current title target base')
@@ -212,6 +212,12 @@ def _title_operation(change, source_unit, document):
     b.need(type(change['source_title_zh']) is str and change['source_title_zh'] == source_unit['title_zh'] and type(change['heading_critical']) is str and change['heading_critical'] == source_unit['heading_critical'], 'title source heading text mismatch')
     b.need(type(change['source_anchor_sha256']) is str and change['source_anchor_sha256'].lower() == source_unit['source_anchor_sha256'].lower() == b.sha(source_unit['heading_critical'].encode()), 'title source heading hash mismatch')
     b.need(type(change['source_unit_critical_sha256']) is str and change['source_unit_critical_sha256'].lower() == source_unit['critical_sha256'].lower() == document['source_critical_sha256'].lower(), 'title authenticated source unit basis mismatch')
+    if 'patch_ids' in change:
+        # SourceUnit.patch_ids is heading_record.patch_ids, not the union of
+        # body paragraph patches in source-unit evidence summaries.
+        for patch_ids in (change['patch_ids'], source_unit.get('patch_ids')):
+            b.need(type(patch_ids) is list and all(type(value) is str and value for value in patch_ids) and len(set(patch_ids)) == len(patch_ids), 'title heading patch IDs require unique nonempty strings in a list')
+        b.need(change['patch_ids'] == source_unit['patch_ids'], 'title heading patch identity mismatch')
     return {'op': 'replace', 'pointer': '/chapter_title_en', 'before_present': True,
             'before': change['before'], 'after_present': True, 'after': change['after']}
 

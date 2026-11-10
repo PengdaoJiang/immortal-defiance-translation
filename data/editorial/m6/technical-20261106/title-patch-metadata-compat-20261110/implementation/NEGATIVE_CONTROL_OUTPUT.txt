@@ -1,0 +1,26 @@
+test_explicit_empty_patch_ids_match_authenticated_empty_heading (__main__.TitlePatchMetadataTests.test_explicit_empty_patch_ids_match_authenticated_empty_heading) ... ERROR
+
+======================================================================
+ERROR: test_explicit_empty_patch_ids_match_authenticated_empty_heading (__main__.TitlePatchMetadataTests.test_explicit_empty_patch_ids_match_authenticated_empty_heading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 104, in test_explicit_empty_patch_ids_match_authenticated_empty_heading
+    self.assertEqual(f.operation()['after'], 'New synthetic title')
+                     ^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 86, in operation
+    _, change = self.read_delta()
+                ^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 81, in read_delta
+    return c._title_delta(snapshot, component, plock, {TITLE: row},
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 191, in _title_delta
+    b.need(set(change) == required and change['pointer'] == '/chapter_title_en', 'exact observed title fields; no segment or source mutation')
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: exact observed title fields; no segment or source mutation
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
