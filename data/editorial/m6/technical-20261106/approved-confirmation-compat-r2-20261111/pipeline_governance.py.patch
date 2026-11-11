@@ -1,0 +1,65 @@
+--- pipeline_governance.py.before
++++ pipeline_governance.py.after
+@@ -118,6 +118,52 @@
+         quoted = re.fullmatch(r"`([^`\r\n]+)`", value)
+         return quoted[1] if quoted else None
+     return value or None
++
++
++def _matches_v07_narrow_confirmation(document, expected_producer_task_id=None):
++    """Read only the observed frozen V07 two-carrier structured attestation.
++
++    This is representation parsing, not acceptance; exact receipt/output locks,
++    selected deltas, inherited whole approval and governed subject stay checked
++    by the existing callers. Legacy string confirmations are unchanged.
++    """
++    producer = "/root/resume_m6_and_backup/produce_v07_clan_correction"
++    current = "6252A5DA157D2E60B8B7624E2F5A47BAEB7DEFB8B299033764662E498F92E50B"
++    successor = "25BBF9502EB3FD62A5D95BB14436782094F6C053BF6EF02089EBF42EAC7D7AA7"
++    if not (type(document) is dict and type(document.get("schema_version")) is int
++            and document["schema_version"] == 1 and document.get("role") == "producer"
++            and document.get("stage") == "M6" and document.get("scope_id") == "TR-V07"
++            and document.get("task_id") == document.get("producer_task_id") == producer
++            and expected_producer_task_id in (None, producer)
++            and document.get("frozen") is True and document.get("first_freeze") is True
++            and _parse_timezone_aware_iso8601(document.get("first_frozen_at_utc")) is not None
++            and document.get("subject_sha256") == document.get("candidate_subject_sha256") == successor
++            and document.get("current_installed_subject_sha256") == current
++            and document.get("scope") == {"scope_id": "TR-V07", "kind": "volume", "volume_id": "V07",
++                "source_unit_ids": [f"SU-{n:06d}" for n in range(644, 875)]}):
++        return False
++    reading = document.get("actual_read_scope")
++    confirmation = document.get("producer_confirmation")
++    if not (type(reading) is dict and type(confirmation) is dict
++            and reading.get("changed_carrier_units") == ["SU-000874"]
++            and reading.get("changed_source_paragraph_ids") == ["SU-000874-P0024", "SU-000874-P0050"]
++            and type(reading.get("complete_affected_unit_bilingual_and_final_English_paragraphs")) is int
++            and reading["complete_affected_unit_bilingual_and_final_English_paragraphs"] == 57
++            and type(reading.get("other_full_volume_personal_reading")) is int
++            and reading["other_full_volume_personal_reading"] == 0):
++        return False
++    return (confirmation.get("confirmed_by") == confirmation.get("author") == producer
++            and all(confirmation.get(key) is True for key in (
++                "complete_own_three_final_children_personally_read_before_first_freeze",
++                "complete_affected_title_and_unit_notes_read", "exact_two_after_strings_confirmed",
++                "no_literary_candidate_change_after_final_English_round",
++                "unchanged_valid_whole_volume_P_C_A_reading_and_judgments_inherited_not_reassigned",
++                "full_scope_subject_calculation_is_identity_not_literary_reading"))
++            and confirmation.get("whole_volume_13152_English_reread_by_this_author") is False
++            and all(type(confirmation.get(key)) is int and confirmation[key] == 57 for key in (
++                "complete_affected_SU874_bilingual_paragraphs", "separate_final_candidate_SU874_English_paragraphs"))
++            and isinstance(confirmation.get("complete_own_three_final_children_readback_scope"), str)
++            and bool(confirmation["complete_own_three_final_children_readback_scope"].strip()))
+ 
+ 
+ def _parse_dossier_subject_sha256(
+@@ -286,7 +332,8 @@
+                         and isinstance(scope, str)
+                         and re.fullmatch(r"TR-(?:META|V(?:0[1-9]|1[0-3]))", scope)
+                         and document.get("frozen") is True
+-                        and isinstance(confirmation, str) and confirmation.strip()
++                        and ((isinstance(confirmation, str) and confirmation.strip())
++                             or _matches_v07_narrow_confirmation(document, expected_producer_task_id))
+                     ):
+                         return None
+                 elif document.get("role") == "actual whole-volume literary producer":

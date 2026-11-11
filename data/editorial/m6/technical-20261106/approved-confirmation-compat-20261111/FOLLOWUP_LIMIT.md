@@ -1,0 +1,5 @@
+# Additional actual-path limit before review or application
+
+The preserved first receiver-only patch is **insufficient and must not be applied as a complete repair**. Reading pipeline_governance.py::_parse_dossier_subject_sha256 confirms that the real frozen P also has candidate_subject_sha256, and the existing role=producer branch requires producer_confirmation to be a string. Thus the same structured-confirmation representation must be narrowly supported in that existing subject parser, without rewriting the original P. No real prepare/QA has been attempted.
+
+A successor candidate must bind the actual observed narrow V07 producer protocol and author, exact governed scope/old-new subject declarations, actual limited reading and structured after/readback confirmation; legacy strings and every unrelated whole-volume interpretation stay unchanged. Independent technical review is still required. The first patch and its 19 pure-predicate observations are retained as partial work, not acceptance of a working end-to-end route.

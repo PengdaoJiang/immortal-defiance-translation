@@ -1,0 +1,16 @@
+--- receive_volume.py.before
++++ receive_volume.py.after
+@@ -1386,8 +1386,11 @@
+              'receipt predates role freeze')
+         roots.append(root)
+     producer = roots[0]
+-    need(producer.get('frozen') is True and type(producer.get('producer_confirmation')) is str and
+-         producer['producer_confirmation'].strip(), 'actual first-frozen narrow P confirmation required')
++    confirmation = producer.get('producer_confirmation')
++    need(producer.get('frozen') is True and
++         ((type(confirmation) is str and confirmation.strip()) or
++          governance._matches_v07_narrow_confirmation(producer, ROLE_IDS[0])),
++         'actual first-frozen narrow P confirmation required')
+     digest = governance._parse_dossier_subject_sha256(json.dumps(producer, ensure_ascii=False),
+         suffix='.json', expected_producer_task_id=ROLE_IDS[0])
+     need(digest == FINAL_SUBJECT and producer.get('scope') == CONTRACT['scope'] and
