@@ -1,0 +1,26 @@
+--- receive_volume_candidate_r1.py
++++ receive_volume_candidate_r2.py
+@@ -879,7 +879,8 @@
+              root.get('current_installed_subject_sha256') == V08_BASE and
+              root.get('inherited_candidate_subject_sha256') == V08_EIGHT and
+              root.get('candidate_subject_sha256') == FINAL_SUBJECT and
+-             (i == 1 or root.get('subject_sha256') == FINAL_SUBJECT),
++             ((i == 1 and 'subject_sha256' not in root) or
++              root.get('subject_sha256') == FINAL_SUBJECT),
+              'actual bounded-author view/governed subject disagreement')
+         need(own['scope']['source_unit_ids'] == ['SU-000942', 'SU-000951'] and
+              own['scope']['changed_paragraph_ids'] == V08_FOUR_PARAGRAPHS and
+@@ -892,6 +893,13 @@
+         if i == 1:
+             producer_frozen = datetime.fromisoformat(roots[0]['first_frozen_at_utc'].replace('Z', '+00:00'))
+             need(view_frozen >= producer_frozen, 'C view cannot predate selected P view')
++            adjudicator_frozen = datetime.fromisoformat(
++                roots[2]['first_frozen_at_utc'].replace('Z', '+00:00'))
++            need(adjudicator_frozen.tzinfo is not None and
++                 adjudicator_frozen.utcoffset() == timezone.utc.utcoffset(None) and
++                 view_frozen.utcoffset() == timezone.utc.utcoffset(None) and
++                 adjudicator_frozen >= view_frozen,
++                 'final A and selected C require aware UTC freezes; A cannot predate C view')
+         conf = root.get('inheritance_confirmation')
+         own_key = ('owns_only_four_new_en_afters', 'reviews_only_four_new_en_afters')[i]
+         keys = {'confirmed_by', 'own_original_output_lock', 'inherited_producer_output_lock',
