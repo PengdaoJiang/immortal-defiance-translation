@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "role": "independent_counter",
+  "task_id": "/root/continue_m6_correction/review_v12_1905_1928",
+  "stage": "M6",
+  "scope_id": "TR-V12:SU1905-1928",
+  "assigned_repository_revision": "fe2ee225e3700fe46972061cc36e2522afde5f17",
+  "candidate_BASE_revision": "af4f60fe5147c83390312a2dfc0fdea26c9cd65e",
+  "producer_task_id": "/root/continue_m6_correction/produce_v12_1905_1928",
+  "producer_four_full_files": [
+    {
+      "path": "data/editorial/m6/v12/read-1905-1928-continued-20261111/input-locks.json",
+      "bytes": 58724,
+      "sha256": "0aa855d67b585b49ce4b72741e52f00c958aae813f14faf06efea255f7854c87"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1905-1928-continued-20261111/producer-reading.md",
+      "bytes": 14136,
+      "sha256": "f1396a7cfd0b3cd221bf5dfd8a1606741e977deb9bccb88ce9a2cb2454f5c66b"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1905-1928-continued-20261111/changes.json",
+      "bytes": 29214,
+      "sha256": "a803243cc5ce3269a108594098de95402114ead09adcb949757b1558ae0f63e8"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1905-1928-continued-20261111/output-locks.json",
+      "bytes": 4537,
+      "sha256": "619e8ea81dc7043fba9466e64ad3b4fea04416b858c43b1376b655e32ef0fa9a"
+    }
+  ],
+  "candidate_definition": "Exactly the 24 BASE units plus the 11 complete /changes/0–10 en replacements in the pinned P changes.json; no title or note changes. All complete before/after pairs personally read. No replacement full-unit payload is created.",
+  "fixed_source": {
+    "index": {
+      "path": "../pinned-source-index-v2.json",
+      "bytes": 539241,
+      "sha256": "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca"
+    },
+    "bound_pin_locations_in_P_input": [
+      "/source_index",
+      "/source_guards_git_blobs",
+      "/source_domain_files",
+      "/current_direct_inputs/26",
+      "/current_direct_inputs/27",
+      "/scope_units",
+      "/interfaces"
+    ],
+    "access": "Current scoped_source.read with mainline_bridge.Snapshot at candidate BASE. Authenticated selected ranges only. Full source-file SHA256 values are inherited pins, not recomputed by C.",
+    "selected_source_units": "SU1905–1928 complete; SU1904 and SU1929 selected interface windows only",
+    "unique_full_scope_source_range_bytes": 950172,
+    "interface_two_unit_source_range_bytes": 72616,
+    "interface_literary_read": "Only 1904P50–57 and 1929P1–8, not all 101 paragraphs returned within those two unit ranges.",
+    "full_source_rehashes": 0,
+    "cold_admissions": 0
+  },
+  "bound_P_input_entry_references": {
+    "manifest": "producer_four_full_files input-locks.json, exact locked content; zero-based /current_direct_inputs indices below retain its commit/blob/bytes/SHA pins without duplicating the manifest.",
+    "0–23": "All 24 complete candidate bilingual units and titles/unit.notes, with 41 complete present notes and 1352 absent notes keys; separate full candidate English pass.",
+    "24–25": "16 interface bilingual paragraphs, two titles and complete unit.notes; one present note and 15 absent notes keys.",
+    "26–27": "Source carrier pins only; selected-range reading as fixed_source, not whole-file literary reading.",
+    "28–31": "Full AGENTS.md, style guide, taste profile, prior installation record.",
+    "33": "Full prior A adjudication.md only, with later corrections bound below; no new whole prior slice reading.",
+    "36–59": "Personally read every selected nomenclature record, original P/C/A fragment and production scope stated in these entries, with two overrides below.",
+    "overrides": {
+      "59": "production-SU1928.md full file.",
+      "51": "group-opinions.md lines 1–65 actually read, not merely 10–24."
+    },
+    "not_claimed_as_personally_read_original_files": [
+      32,
+      34,
+      35
+    ]
+  },
+  "additional_exact_original_input_groups": [
+    {
+      "prefix": "data/nomenclature/batches/attempts/",
+      "entries": [
+        {
+          "file": "M3-N2N4-20261011-ORGANIZATIONS.final-20261013.producer.json",
+          "git_blob_at_BASE": "321ec7e92e579e783c321082d4bb6b7c1c961474",
+          "personal_read_scope": "complete /item_records/113/exact_current_projection/rendering_candidates/0 and /1"
+        },
+        {
+          "file": "M3-N2N4-20261011-OTHER.cultural-20261022.producer.reading.json",
+          "git_blob_at_BASE": "fbc52a9d4ddfa5cca7d7a43d7ec85b867cf40c2d",
+          "personal_read_scope": "complete /document/item_records/119"
+        },
+        {
+          "file": "M3-N2N4-20261011-OTHER.cultural-20261022-counter/counter-review.json",
+          "git_blob_at_BASE": "7bfd25df746adec75feac8c644b70f2a5f2a22cb",
+          "personal_read_scope": "complete /item_reviews/119"
+        },
+        {
+          "file": "M3-N2N4-20261011-OTHER.cultural-20261022-adjudication/adjudication.json",
+          "git_blob_at_BASE": "76b5fcfe3180d193be007b10671ea5bb39b3a3f2",
+          "personal_read_scope": "complete /item_adjudications/119"
+        },
+        {
+          "file": "M3-N2N4-20261011-TECHNIQUES.m5-eight-source-20261023.producer.reading.json",
+          "git_blob_at_BASE": "d6eee6fdff364fb36e0e17fa26f1ffb276fa87e0",
+          "personal_read_scope": "complete /document/item_records/77, /133 and /136"
+        },
+        {
+          "file": "M3-N2N4-20261011-TECHNIQUES.m5-eight-source-20261023-counter/counter-review.json",
+          "git_blob_at_BASE": "4fc3d1e598755502ae7460bdc83a8d34ca7050ae",
+          "personal_read_scope": "complete /item_reviews/77, /133 and /136"
+        },
+        {
+          "file": "M3-N2N4-20261011-TECHNIQUES.m5-eight-source-20261023-adjudication/adjudication.json",
+          "git_blob_at_BASE": "74a2fbde355b3b47bec614208f1f156b726ea99c",
+          "personal_read_scope": "complete /item_adjudications/77, /133 and /136"
+        }
+      ]
+    },
+    {
+      "prefix": "data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/",
+      "entries": [
+        {
+          "file": "01a1154b-0615-7310-a33f-60e1ccc150a7/producer.md",
+          "git_blob_at_BASE": "13935a27f47f5ba919b6f7f8269ec248c6e8e9c9",
+          "personal_read_scope": "lines 413–443; complete local province/temple conditions"
+        },
+        {
+          "file": "01a11617-3144-7942-ac64-85f15ffa55a8/counter-review.md",
+          "git_blob_at_BASE": "d94bd7726cf3350700ab9ed67ecfd1cdd1b62a59",
+          "personal_read_scope": "full file, including G1–G8 and limitations"
+        },
+        {
+          "file": "01a11617-3144-7942-ac64-85f15ffa55a8/review-index.md",
+          "git_blob_at_BASE": "cbbbff57363aba252b1680b5f45b462ff6940a33",
+          "personal_read_scope": "lines 172 and 174; lines 361–364; NOM-001335 and NOM-003126 entries complete"
+        }
+      ]
+    },
+    {
+      "prefix": "data/nomenclature/batches/attempts/M3-other-20261007-complete/",
+      "entries": [
+        {
+          "file": "adjudication.md",
+          "git_blob_at_BASE": "4904659bfddf229c2c56488fe95c78d48fe44d75",
+          "personal_read_scope": "full file"
+        },
+        {
+          "file": "original-evidence/01a115a4-fd20-7ed3-adef-4851dc6fbba5/literary.md",
+          "git_blob_at_BASE": "dffe247e540285e53d9beb4058c880a99b4c9dda",
+          "personal_read_scope": "line 31 complete selected row"
+        },
+        {
+          "file": "original-evidence/01a115a4-fd20-7ed3-adef-4851dc6fbba5/usage.md",
+          "git_blob_at_BASE": "51c93fd45f228468bfab27c20fdff4ed1a0f1e90",
+          "personal_read_scope": "line 97 complete selected paragraph"
+        },
+        {
+          "file": "original-evidence/01a115fc-be34-7e60-bb59-a63f1206944a/item-review.md",
+          "git_blob_at_BASE": "73d015a5db2db733c81a84a8fd8514fd8514ea6a",
+          "personal_read_scope": "line 126 complete selected item"
+        }
+      ]
+    },
+    {
+      "prefix": "data/nomenclature/batches/attempts/M3-techniques-20261011-delegated-final/",
+      "entries": [
+        {
+          "file": "adjudication.md",
+          "git_blob_at_BASE": "92f6672b0918689142371d06a688b804bb97e249",
+          "personal_read_scope": "full file"
+        },
+        {
+          "file": "original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/discovered-surfaces.tsv",
+          "git_blob_at_BASE": "82c23acff291c39264a369a6ec7b3177f5828512",
+          "personal_read_scope": "lines 45–46 complete rows"
+        },
+        {
+          "file": "original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/selections.tsv",
+          "git_blob_at_BASE": "9911232f4c5bc6f496c3b549cf8e6583cd69df67",
+          "personal_read_scope": "lines 79, 135, 138 complete rows"
+        },
+        {
+          "file": "original-evidence/01a11600-c1a8-7021-beb5-2532c12b1479/use-rules.md",
+          "git_blob_at_BASE": "303020eb5d715bae89a6f01fa2722fc5e65d50a6",
+          "personal_read_scope": "line 42 complete paragraph"
+        },
+        {
+          "file": "original-evidence/01a11632-d628-74a0-9637-ec56e528431c/surface-review.tsv",
+          "git_blob_at_BASE": "49204671b9be300773a4915abcbdd4ed59c3f507",
+          "personal_read_scope": "lines 45–46 complete rows"
+        },
+        {
+          "file": "original-evidence/01a11632-d628-74a0-9637-ec56e528431c/item-review.tsv",
+          "git_blob_at_BASE": "43741c42da855658c96b97cd2e9f8c81fdd92f76",
+          "personal_read_scope": "lines 79, 135, 138 complete rows"
+        },
+        {
+          "file": "original-evidence/01a11632-d628-74a0-9637-ec56e528431c/form-review.tsv",
+          "git_blob_at_BASE": "6b1a20769b510e9598d92575659a9d5cd13381bd",
+          "personal_read_scope": "line 5 complete row"
+        }
+      ]
+    },
+    {
+      "prefix": "data/editorial/m5/local-20261102/v12-1905-1912/local-issues/",
+      "entries": [
+        {
+          "file": "producer/1905-guixu-threat-P.md",
+          "git_blob_at_BASE": "130563a5f6acbab48d724f83ce1a3728cd1e36f8",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "producer/1905-immortal-emperor-P.md",
+          "git_blob_at_BASE": "ade3971ecc056211d41550bd7bb83fd6ac7293fb",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "counter-review/1905-local-joints-C.md",
+          "git_blob_at_BASE": "8c1ec4a6a068cc72e5f1bde5e79976b0d4751abc",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "adjudication/1905-local-joints-A.md",
+          "git_blob_at_BASE": "672d1f2430881c7b987e464854c368326415237d",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "producer/1909-count-true-god-P.md",
+          "git_blob_at_BASE": "b628298f94070d2721d62935ace25042bca235e1",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "counter-review/1909-C.md",
+          "git_blob_at_BASE": "332d8e3f684d035e78f897e6d78e29a407e65026",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "adjudication/1909-A.md",
+          "git_blob_at_BASE": "60e8418196ba83226a183698da0f76fb85089888",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "producer/1910-three-source-surfaces-P.md",
+          "git_blob_at_BASE": "0671bb46d3ab620b7079fd6090a229bc3c662af0",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "counter-review/1910-C.md",
+          "git_blob_at_BASE": "93791b5a999f0e4ed53fb07b64ae18fdd07a266e",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "adjudication/1910-A.md",
+          "git_blob_at_BASE": "12498a6133b18b3eddedfd7ce91de07336f582d7",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "producer/1911-charge-aura-P.md",
+          "git_blob_at_BASE": "8fcac32d2ee2d0f5f26329ea7adab4201399892a",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "counter-review/1911-C.md",
+          "git_blob_at_BASE": "4c2abfe8c1f2b7ae22c77dc1d92d97ca46544f4a",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "adjudication/1911-A.md",
+          "git_blob_at_BASE": "2de0ce9ddccb81bda5da20415808613bba52e99e",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "producer/1912-ancestor-surface-P-supplement.md",
+          "git_blob_at_BASE": "e4010c074626fd553bf61d97f5858e4c9862288e",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "counter-review/1912-C.md",
+          "git_blob_at_BASE": "7a108967e0cd9ec2e9c23cbd5b3a954e251f5762",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        },
+        {
+          "file": "adjudication/1912-A.md",
+          "git_blob_at_BASE": "6ca08b0d7a38351dacb9e62a6a9b9e3f2555d9bb",
+          "personal_read_scope": "full file; complete local before/after, note and competing-reading conditions"
+        }
+      ]
+    },
+    {
+      "prefix": "data/editorial/m5/local-20261102/v12-1913-1920/local-issues/",
+      "entries": [
+        {
+          "file": "producer/1913-channel-tian-loss-P.md",
+          "git_blob_at_BASE": "5e60b419a6227a1529497fd64d3e825416ac52b7",
+          "personal_read_scope": "full file; complete P/C/P2/C2/A chain, not initial-P-only approval"
+        },
+        {
+          "file": "counter-review/1913-channel-tian-loss-C.md",
+          "git_blob_at_BASE": "c74d676171148d7e4063b67069187b0aee9dbcc0",
+          "personal_read_scope": "full file; complete P/C/P2/C2/A chain, not initial-P-only approval"
+        },
+        {
+          "file": "producer-successor/1913-P21-P22-P2.md",
+          "git_blob_at_BASE": "74ca88d281b213ff0c6ca023ff5eb51a278b6df8",
+          "personal_read_scope": "full file; complete P/C/P2/C2/A chain, not initial-P-only approval"
+        },
+        {
+          "file": "counter-review/1913-P21-P22-C2.md",
+          "git_blob_at_BASE": "2163f186de2a6eab6109972ec6654f7ee248a7f0",
+          "personal_read_scope": "full file; complete P/C/P2/C2/A chain, not initial-P-only approval"
+        },
+        {
+          "file": "adjudication/1913-A.md",
+          "git_blob_at_BASE": "38ea6ad2bb5c8f93da53c497ae343ca7a2544f79",
+          "personal_read_scope": "full file; complete P/C/P2/C2/A chain, not initial-P-only approval"
+        }
+      ]
+    },
+    {
+      "prefix": "data/editorial/m5/local-20261102/v12-1921-1928/local-issues/",
+      "entries": [
+        {
+          "file": "producer/1928-earlier-sweep-P.md",
+          "git_blob_at_BASE": "ce44ede32db0d7d99188aa3dd2f66cb64891dedf",
+          "personal_read_scope": "full file; complete P/C/P2/C2/A chain, current Earlier joint not superseded having version"
+        },
+        {
+          "file": "counter-review/1928-earlier-sweep-C.md",
+          "git_blob_at_BASE": "4d8ba2bd0e2d4ab6b6135067cae80e3691efeb03",
+          "personal_read_scope": "full file; complete P/C/P2/C2/A chain, current Earlier joint not superseded having version"
+        },
+        {
+          "file": "producer-successor/1928-P32-P2.md",
+          "git_blob_at_BASE": "aded91bc584085a67278818a6d337b36a7054b71",
+          "personal_read_scope": "full file; complete P/C/P2/C2/A chain, current Earlier joint not superseded having version"
+        },
+        {
+          "file": "counter-review/1928-P32-C2.md",
+          "git_blob_at_BASE": "500c8fac622eb5558db017f0511e6be5f3ce0212",
+          "personal_read_scope": "full file; complete P/C/P2/C2/A chain, current Earlier joint not superseded having version"
+        },
+        {
+          "file": "adjudication/1928-P32-A.md",
+          "git_blob_at_BASE": "26b8a5d85abbfb692518f21441b59f41a55aaf71",
+          "personal_read_scope": "full file; complete P/C/P2/C2/A chain, current Earlier joint not superseded having version"
+        }
+      ]
+    }
+  ],
+  "later_upstream_clarification_edges": [
+    {
+      "path": "data/editorial/m6/v12/read-1881-1904-continued-20261111/final-adjudication-received-20261111.md",
+      "bytes": 3616,
+      "sha256": "fbd8fdac9e43c994eb549ba992a901a1eecd592c2f699df2b863bf52a64ddc6f"
+    },
+    {
+      "path": "data/editorial/m6/v12/adjudication-1881-1904-continued-20261111/summary-clarification-20261111.md",
+      "bytes": 4624,
+      "sha256": "6b6322882b3db5df9813f9ba2909ecf79245cadc90c92adf6d04c68483229fef"
+    }
+  ],
+  "additional_input_pin_method": "BASE commit plus exact repository path and Git blob is an immutable full-carrier binding. Selected read scope is separate; large nomenclature carriers were not read in full merely to supply a second digest. Later clarification edges are locked by actual bytes/SHA256.",
+  "limits": [
+    "No whole workflow or whole M3/M5/M6 history read.",
+    "No source correction, formal translation installation, ID/control/core edits, QA, prepare, commit, upload or native pack.",
+    "1880P52 is only an inherited out-of-scope volume-end follow-up, not a hold on this slice.",
+    "Current unit.notes are preserved as historical production metadata; their draft status wording is not silently rewritten by C."
+  ]
+}
