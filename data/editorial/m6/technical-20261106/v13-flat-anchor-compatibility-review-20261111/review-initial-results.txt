@@ -1,0 +1,256 @@
+test_01_exact_identity_and_semantic_minimality (__main__.Review.test_01_exact_identity_and_semantic_minimality) ... ok
+test_02_actual_five_are_metadata_only_exact_views (__main__.Review.test_02_actual_five_are_metadata_only_exact_views) ... ok
+test_03_nonempty_patch_gap_is_exact_canonical_equivalent (__main__.Review.test_03_nonempty_patch_gap_is_exact_canonical_equivalent) ... ERROR
+test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor (__main__.Review.test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor) ... 
+  test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor (__main__.Review.test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor) (updates={'source_patch_ids': ['synthetic-a', 'synthetic-z']}) ... ERROR
+  test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor (__main__.Review.test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor) (updates={'source_critical_sha256': 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'}) ... ERROR
+  test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor (__main__.Review.test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor) (updates={'source_line': 101}) ... ERROR
+  test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor (__main__.Review.test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor) (updates={'source_paragraph_ids': ['SU-000001-P0002']}) ... ERROR
+test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) ... 
+  test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (missing='source_patch_ids') ... ERROR
+  test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (missing='base_git_blob') ... ERROR
+  test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (missing='base_git_revision') ... ERROR
+  test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (mixed={'base_commit': 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'}) ... ERROR
+  test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (mixed={'target': 'SU-000001-T0001'}) ... ERROR
+  test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (mixed={'source_ids': ['SU-000001-P0001']}) ... ERROR
+test_06_existing_protocol_views_bypass_without_new_interpretation (__main__.Review.test_06_existing_protocol_views_bypass_without_new_interpretation) ... ERROR
+test_07_frozen_roles_acceptance_and_current_target_still_bind (__main__.Review.test_07_frozen_roles_acceptance_and_current_target_still_bind) ... ERROR
+
+======================================================================
+ERROR: test_03_nonempty_patch_gap_is_exact_canonical_equivalent (__main__.Review.test_03_nonempty_patch_gap_is_exact_canonical_equivalent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 177, in test_03_nonempty_patch_gap_is_exact_canonical_equivalent
+    self.reject(make_flat(), 'complete observed V04', old)
+                ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor (__main__.Review.test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor) (updates={'source_patch_ids': ['synthetic-a', 'synthetic-z']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 206, in test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor
+    self.reject(edit(make_flat(), updates), label)
+                     ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor (__main__.Review.test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor) (updates={'source_critical_sha256': 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 206, in test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor
+    self.reject(edit(make_flat(), updates), label)
+                     ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor (__main__.Review.test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor) (updates={'source_line': 101})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 206, in test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor
+    self.reject(edit(make_flat(), updates), label)
+                     ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor (__main__.Review.test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor) (updates={'source_paragraph_ids': ['SU-000001-P0002']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 206, in test_04_source_patch_order_and_unit_hash_cannot_replace_paragraph_anchor
+    self.reject(edit(make_flat(), updates), label)
+                     ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (missing='source_patch_ids')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 211, in test_05_partial_and_mixed_groups_remain_closed
+    self.reject(edit(make_flat(), remove=field), 'complete')
+                     ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (missing='base_git_blob')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 211, in test_05_partial_and_mixed_groups_remain_closed
+    self.reject(edit(make_flat(), remove=field), 'complete')
+                     ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (missing='base_git_revision')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 211, in test_05_partial_and_mixed_groups_remain_closed
+    self.reject(edit(make_flat(), remove=field), 'complete')
+                     ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (mixed={'base_commit': 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 215, in test_05_partial_and_mixed_groups_remain_closed
+    self.reject(edit(make_flat(), updates), 'complete unmixed')
+                     ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (mixed={'target': 'SU-000001-T0001'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 215, in test_05_partial_and_mixed_groups_remain_closed
+    self.reject(edit(make_flat(), updates), 'complete unmixed')
+                     ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_05_partial_and_mixed_groups_remain_closed (__main__.Review.test_05_partial_and_mixed_groups_remain_closed) (mixed={'source_ids': ['SU-000001-P0001']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 215, in test_05_partial_and_mixed_groups_remain_closed
+    self.reject(edit(make_flat(), updates), 'complete unmixed')
+                     ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_06_existing_protocol_views_bypass_without_new_interpretation (__main__.Review.test_06_existing_protocol_views_bypass_without_new_interpretation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 218, in test_06_existing_protocol_views_bypass_without_new_interpretation
+    f = make_flat(canonical=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+======================================================================
+ERROR: test_07_frozen_roles_acceptance_and_current_target_still_bind (__main__.Review.test_07_frozen_roles_acceptance_and_current_target_still_bind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 237, in test_07_frozen_roles_acceptance_and_current_target_still_bind
+    f = make_flat()
+        ^^^^^^^^^^^
+  File "[historical staging path omitted]", line 69, in make_flat
+    row = f.evidence(path)
+          ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 75, in evidence
+    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21, in need
+    if not condition:raise Rejected(message)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+mainline_bridge.Rejected: admitted source version changed
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.093s
+
+FAILED (errors=13)
