@@ -1,0 +1,607 @@
+--- a/receive_volume.py
++++ b/receive_volume.py
+@@ -1099,6 +1099,585 @@
+                       'installation_record': 'Separate record remains the sole parent responsibility.'}, indent=2))
+ 
+ 
++# This explicit branch is deliberately restricted to the evidenced V07 amendment.
++# It never changes the default draft -> approved reception path above.
++NARROW_CONTRACT_FORMAT = 'm6-approved-narrow-amendment-input/v1'
++NARROW_FORMAT = 'reviewed-approved-narrow-amendment-byte-set/v1'
++NARROW_APPROVED_COMMIT = '78b7479ae0b95cf8400ed164fd1be6772d66d7f1'
++NARROW_BASE_SUBJECT = '6252A5DA157D2E60B8B7624E2F5A47BAEB7DEFB8B299033764662E498F92E50B'
++NARROW_OLD_IDS = ['RCP-20261111-0001', 'RCP-20261111-0002', 'RCP-20261111-0003']
++NARROW_RECEPTION = 'data/editorial/m6/technical-20261106/v07-volume-reception-20261111/manifest.json'
++NARROW_QA = str(Path(NARROW_RECEPTION).parent / 'final-approved-qa.json')
++NARROW_QA_SHA = '0e6fdf4119d6ed313770ef4701afcacc88bad4e4ca668121e6bb8e1b067d2056'
++NARROW_ROLE_PATHS = ['data/editorial/m6/v07/volume-' + role +
++                     '-canonical-resumed-20261111/output-locks.json'
++                     for role in ('producer', 'counter', 'adjudication')]
++NARROW_SOURCE_IDS = ['SU-000874-P0024', 'SU-000874-P0050']
++
++
++def configure_narrow(contract):
++    global CONTRACT, SCOPE_ID, VOLUME_ID, UNIT_IDS, UNIT_PATHS, ALLOW, COUNTS
++    global BASE_SUBJECT, FINAL_SUBJECT, ROLE_IDS, ROLE_PATHS, ROLE_SHA, ROLE_INPUT_PATHS, P_INPUT_SHA
++    keys = {'format', 'formal_writer_task_id', 'head', 'pipeline_code', 'scope', 'counts',
++            'base_subject_sha256', 'final_subject_sha256', 'roles', 'receipt_ids', 'created_at',
++            'contexts', 'stage_notes', 'receipt_notes', 'approved_prestate', 'amendment'}
++    need(type(contract) is dict and set(contract) == keys and
++         contract['format'] == NARROW_CONTRACT_FORMAT, 'exact approved-narrow contract fields')
++    need(contract['formal_writer_task_id'] == WRITER and type(contract['head']) is str and
++         re.fullmatch('[0-9a-f]{40}', contract['head']), 'actual sole writer / exact HEAD')
++    code = contract['pipeline_code']
++    need(type(code) is dict and set(code) == {'scripts_tree', 'source_files', 'source_bytes'} and
++         type(code['scripts_tree']) is str and re.fullmatch('[0-9a-f]{40}', code['scripts_tree']),
++         'exact pipeline code identity')
++    for name in ('source_files', 'source_bytes'):
++        strict_count(code[name], name, positive=True)
++    units = ['SU-%06d' % n for n in range(644, 875)]
++    scope = {'scope_id': 'TR-V07', 'kind': 'volume', 'volume_id': 'V07', 'source_unit_ids': units}
++    need(contract['scope'] == scope, 'only exact full governed TR-V07 scope is supported')
++    counts = contract['counts']
++    need(type(counts) is dict and counts == {'units': 231, 'paragraphs': 13152,
++         'changed_en': 2, 'changed_unit_files': 1, 'present_segment_notes': 30,
++         'missing_segment_notes': 13122, 'affected_paragraphs': 57} and
++         all(type(v) is int for v in counts.values()), 'exact full / affected V07 counts')
++    need(contract['base_subject_sha256'] == NARROW_BASE_SUBJECT and
++         type(contract['final_subject_sha256']) is str and
++         re.fullmatch('[0-9A-F]{64}', contract['final_subject_sha256']) and
++         contract['final_subject_sha256'] != NARROW_BASE_SUBJECT, 'explicit old / successor subjects')
++    roles = contract['roles']
++    need(type(roles) is list and len(roles) == 3, 'three actual narrow P/C/A roles')
++    for role in roles:
++        need(type(role) is dict and set(role) == {'task_id', 'output_lock', 'input_lock'} and
++             type(role['task_id']) is str and role['task_id'], 'exact actual narrow role')
++        for name in ('output_lock', 'input_lock'):
++            check_row(role[name])
++            need(role[name]['path'].endswith('/' + name.replace('_', '-') + 's.json'),
++                 'exact role lock address')
++        need(Path(role['output_lock']['path']).parent == Path(role['input_lock']['path']).parent,
++             'same role domain directory')
++    need(len({r['task_id'] for r in roles}) == 3 and
++         len({r['output_lock']['path'] for r in roles}) == 3 and
++         not ({r['output_lock']['path'] for r in roles} & set(NARROW_ROLE_PATHS)),
++         'three distinct actual tasks / new immutable outputs')
++    ids = contract['receipt_ids']
++    need(type(ids) is list and len(ids) == len(set(ids)) == 3 and
++         all(type(x) is str and re.fullmatch(r'RCP-[0-9]{8}-[0-9]{4}', x) for x in ids) and
++         not (set(ids) & set(NARROW_OLD_IDS)), 'three new distinct parent-allocated IDs')
++    need(type(contract['contexts']) is list and len(contract['contexts']) == 3 and
++         all(c in ('full-context', 'isolated-context', 'blind-review') for c in contract['contexts']) and
++         contract['contexts'][2] == 'full-context', 'actual narrow contexts; final A reconciles full context')
++    need(type(contract['created_at']) is str and
++         re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', contract['created_at']),
++         'UTC receipt timestamp with seconds')
++    datetime.fromisoformat(contract['created_at'].replace('Z', '+00:00'))
++    for values in ([contract['stage_notes']], contract['receipt_notes']):
++        need(type(values) is list and len(values) in (1, 3) and
++             all(type(v) is str and v.strip() and not any(c in v for c in '\t\r\n') for v in values),
++             'explicit single-line narrow notes')
++    need(len(contract['receipt_notes']) == 3, 'three receipt notes')
++    inherited = contract['approved_prestate']
++    need(type(inherited) is dict and set(inherited) == {'commit', 'stage', 'receipt_ids',
++         'roles', 'reception_manifest', 'qa_report'} and inherited['commit'] == NARROW_APPROVED_COMMIT and
++         inherited['receipt_ids'] == NARROW_OLD_IDS and type(inherited['stage']) is dict and
++         set(inherited['stage']) == STAGE_KEYS and inherited['stage']['status'] == 'approved',
++         'exact original approved stage / commit / receipts')
++    rows = inherited['roles']
++    need(type(rows) is list and len(rows) == 3 and
++         [r.get('path') for r in rows] == NARROW_ROLE_PATHS, 'exact inherited whole P/C/A roots')
++    for row in rows + [inherited['reception_manifest'], inherited['qa_report']]:
++        check_row(row)
++    need(inherited['reception_manifest']['path'] == NARROW_RECEPTION and
++         inherited['qa_report']['path'] == NARROW_QA and
++         inherited['qa_report']['sha256'] == NARROW_QA_SHA, 'original retained whole reception / QA pins')
++    amendment = contract['amendment']
++    need(type(amendment) is dict and set(amendment) == {'source_unit_ids', 'changes'} and
++         amendment['source_unit_ids'] == ['SU-000874'] and type(amendment['changes']) is list and
++         len(amendment['changes']) == 2, 'only complete affected carrier SU874')
++    seen = set()
++    for change in amendment['changes']:
++        need(type(change) is dict and set(change) == {'path', 'pointer', 'target', 'source_ids',
++             'before_sha256', 'after_sha256'} and change['path'] == 'translation/en/units/SU-000874.json'
++             and type(change['pointer']) is str and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en', change['pointer'])
++             and type(change['source_ids']) is list and len(change['source_ids']) == 1 and
++             change['source_ids'][0] in NARROW_SOURCE_IDS and change['source_ids'][0] not in seen and
++             type(change['target']) is str and re.fullmatch(r'SU-000874-T[0-9]{4}', change['target']),
++             'only exact two evidenced English source-bound addresses')
++        seen.add(change['source_ids'][0])
++        need(all(type(change[k]) is str and re.fullmatch('[0-9a-f]{64}', change[k])
++                 for k in ('before_sha256', 'after_sha256')) and
++             change['before_sha256'] != change['after_sha256'], 'exact changed English hashes')
++    CONTRACT = copy.deepcopy(contract)
++    SCOPE_ID, VOLUME_ID, UNIT_IDS = scope['scope_id'], scope['volume_id'], units
++    UNIT_PATHS = ['translation/en/units/' + unit + '.json' for unit in units]
++    ALLOW = {'translation/en/units/SU-000874.json', CONTROL, REGISTRY}
++    COUNTS = dict(counts)
++    BASE_SUBJECT, FINAL_SUBJECT = contract['base_subject_sha256'], contract['final_subject_sha256']
++    ROLE_IDS = [r['task_id'] for r in roles]
++    ROLE_PATHS = [r['output_lock']['path'] for r in roles]
++    ROLE_INPUT_PATHS = [r['input_lock']['path'] for r in roles]
++    ROLE_SHA = [r['output_lock']['sha256'].upper() for r in roles]
++    P_INPUT_SHA = roles[0]['input_lock']['sha256'].upper()
++
++
++def narrow_caller(args):
++    need(args.formal_writer_task_id == WRITER, 'only the actual sole parent may prepare/apply an approved amendment')
++    need(args.head == CONTRACT['head'] and args.created_at == CONTRACT['created_at'], 'exact narrow HEAD / timestamp')
++
++
++def narrow_chain(p, governance, repo, registry, ids, stage, digest, *, selected=None):
++    selected = ids if selected is None else selected
++    report = governance.validate_selected_task_receipts(selected, registry, workspace_root=repo,
++                                                        include_review_ancestors=False)
++    need(report.get('valid') and set(report['validated_output_receipt_ids']) == set(selected),
++         'selected narrow/inherited receipt validation failed: ' + '; '.join(report.get('errors', [])[:8]))
++    artifact = p.validate_codex_artifact_receipts(stage, report, stage='M6', scope_id=SCOPE_ID,
++        producer_required=True, review_required=True, acceptance_required=True,
++        validate_references=True, subject_sha256=digest)
++    need(artifact.get('valid') and artifact.get('receipt_chain_accepted'),
++         'approved scope chain / subject rejected: ' + '; '.join(artifact.get('errors', [])[:8]))
++    resolved = governance.resolve_accepted_receipt_scope(report, stage='M6', scope_id=SCOPE_ID,
++                                                       subject_sha256=digest)
++    need(resolved.get('valid'), 'not exactly one accepted scope adjudication')
++    return report, artifact
++
++
++def narrow_registry(p, old_raw, new_rows):
++    """Keep creation order; old selected rows change only lifecycle and notes."""
++    rows = list(csv.DictReader(io.StringIO(old_raw.decode()), delimiter='\t'))
++    need(p._tsv_rows_text(p.TASK_RECEIPT_HEADER, rows).encode() == old_raw,
++         'exact receipt TSV roundtrip required')
++    by_id = {row['receipt_id']: row for row in rows}
++    need(len(by_id) == len(rows) and all(i in by_id for i in NARROW_OLD_IDS), 'unique old registry IDs')
++    need([row['receipt_id'] for row in new_rows] == CONTRACT['receipt_ids'] and
++         not (set(by_id) & set(CONTRACT['receipt_ids'])), 'new receipt IDs must never be reused')
++    changed = copy.deepcopy(rows)
++    for row in changed:
++        if row['receipt_id'] in NARROW_OLD_IDS:
++            index = NARROW_OLD_IDS.index(row['receipt_id'])
++            need(row['status'] == ('accepted' if index == 2 else 'completed'), 'old chain already retired')
++            row['status'] = 'superseded'
++            row['notes'] = row['notes'] + ' Superseded by ' + CONTRACT['receipt_ids'][index] + ': ' + CONTRACT['stage_notes']
++    result = p._tsv_rows_text(p.TASK_RECEIPT_HEADER, changed + new_rows).encode()
++    narrow_registry_invariants(p, old_raw, result, new_rows)
++    return result
++
++
++def narrow_registry_invariants(p, old_raw, new_raw, new_rows):
++    old = list(csv.DictReader(io.StringIO(old_raw.decode()), delimiter='\t'))
++    new = list(csv.DictReader(io.StringIO(new_raw.decode()), delimiter='\t'))
++    need(len(new) == len(old) + 3 and new[-3:] == new_rows and
++         p._tsv_rows_text(p.TASK_RECEIPT_HEADER, new).encode() == new_raw, 'exact append-three registry shape')
++    old_lines, new_lines = old_raw.splitlines(keepends=True), new_raw.splitlines(keepends=True)
++    need(old_lines[0] == new_lines[0], 'registry header changed')
++    for i, (before, after) in enumerate(zip(old, new)):
++        if before['receipt_id'] not in NARROW_OLD_IDS:
++            need(old_lines[i + 1] == new_lines[i + 1], 'unselected registry row bytes changed')
++        else:
++            restored = dict(after, status=before['status'], notes=before['notes'])
++            index = NARROW_OLD_IDS.index(before['receipt_id'])
++            expected_note = before['notes'] + ' Superseded by ' + CONTRACT['receipt_ids'][index] + ': ' + CONTRACT['stage_notes']
++            need(restored == before and after['status'] == 'superseded' and after['notes'] == expected_note,
++                 'old receipt immutable field / lifecycle changed')
++
++
++def narrow_m4_authorized(snapshot, repo, p, governance):
++    """Inherit the actual accepted M4 boundary at the approved Git revision.
++
++    No corpus build, source scan, global gate replay, or fresh M4 literary claim.
++    Same Git objects plus the current selected six receipts bind that inheritance.
++    """
++    gate = snapshot.doc('data/editorial/gate.json')
++    need(gate['editorial_decisions'] and all(v is True for v in gate['editorial_decisions'].values()),
++         'existing M4 gate is not accepted')
++    paths = {'data/editorial/gate.json'}
++    paths.update(row['path'] for group in gate['artifact_locks'].values() for row in group)
++    for path in sorted(paths):
++        prior = snapshot.git('rev-parse', NARROW_APPROVED_COMMIT + ':' + path).strip().decode()
++        need(snapshot.ref(path) == prior, 'M4 inheritance differs from approved baseline: ' + path)
++    specs = [('data/editorial/pilot-approval.json', 'approved', 'PROJECT-M4-PILOT'),
++             ('data/editorial/style-freeze.json', 'frozen', 'PROJECT-M4-STYLE')]
++    documents, selected = [], []
++    for path, status, scope_id in specs:
++        doc = snapshot.doc(path)
++        need(doc['status'] == status, 'M4 control not approved/frozen')
++        ids = [doc[field] for field in ('producer_receipt_id', 'review_receipt_id', 'adjudication_receipt_id')]
++        selected.extend(ids)
++        documents.append((path, doc, scope_id, ids))
++    need(len(set(selected)) == 6, 'six distinct inherited M4 receipts')
++    receipts = governance.validate_selected_task_receipts(selected, live(repo, REGISTRY), workspace_root=repo,
++                                                        include_review_ancestors=False)
++    need(receipts.get('valid'), 'current inherited M4 receipts rejected')
++    prior_rows = {r['receipt_id']: r for r in csv.DictReader(io.StringIO(
++        snapshot.git('show', NARROW_APPROVED_COMMIT + ':' + REGISTRY).decode()), delimiter='\t')}
++    need(all({k: receipts['by_id'][i][k] for k in p.TASK_RECEIPT_HEADER} == prior_rows.get(i)
++             for i in selected), 'inherited M4 receipt provenance changed since approval')
++    outputs = []
++    for path, doc, scope_id, ids in documents:
++        errors = governance.validate_receipt_chain(receipts, producer_receipt_id=ids[0],
++            review_receipt_id=ids[1], adjudication_receipt_id=ids[2], stage='M4', scope_id=scope_id,
++            dossier_path=doc['dossier_path'], subject_sha256=p.governed_subject_sha256(doc))
++        need(not errors, 'inherited M4 chain / governed subject rejected: ' + '; '.join(errors))
++        for receipt_id in ids:
++            output = receipts['by_id'][receipt_id]['output_path']
++            outputs.append(output)
++            need(snapshot.ref(output) == snapshot.git('rev-parse', NARROW_APPROVED_COMMIT + ':' + output).strip().decode(),
++                 'M4 accepted output changed since approved baseline')
++    return {'basis': NARROW_APPROVED_COMMIT, 'selected_receipt_ids': selected,
++            'unchanged_gate_paths': sorted(paths), 'selected_output_paths': outputs,
++            'scope': 'inherited-existing-M4-only'}
++
++
++def narrow_prestate(snapshot, repo, p, governance):
++    inherited = CONTRACT['approved_prestate']
++    snapshot.git('merge-base', '--is-ancestor', NARROW_APPROVED_COMMIT, snapshot.commit)
++    control = snapshot.doc(CONTROL)
++    rows = [r for r in control['packages'] if r['scope_id'] == SCOPE_ID]
++    need(len(rows) == 1 and rows[0]['m6'] == inherited['stage'], 'selected M6 is not the exact approved prestate')
++    prior = js(snapshot.git('show', NARROW_APPROVED_COMMIT + ':' + CONTROL))
++    need(next(r for r in prior['packages'] if r['scope_id'] == SCOPE_ID)['m6'] == inherited['stage'],
++         'approved stage differs from original approved commit')
++    for row in inherited['roles'] + [inherited['reception_manifest'], inherited['qa_report']]:
++        verify_row(snapshot, repo, row)
++    previous = snapshot.doc(NARROW_RECEPTION)
++    old_qa = snapshot.doc(NARROW_QA)
++    need(previous['format'] == FORMAT and previous['scope'] == CONTRACT['scope'] and
++         previous['subject_sha256'] == BASE_SUBJECT and previous['receipt_ids'] == NARROW_OLD_IDS and
++         previous['final_stage'] == inherited['stage'] and previous['qa_calls'] == 1 and
++         previous['qa_report_sha256'] == NARROW_QA_SHA and old_qa['valid'] is True and
++         old_qa['translation_files'] == 231 and old_qa['status_counts'] == {'approved': 231},
++         'original full approved QA / scope / subject / chain mismatch')
++    bases, identities = [], {}
++    for path in UNIT_PATHS:
++        raw = snapshot.read(path)
++        need(snapshot.ref(path) == snapshot.git('rev-parse', NARROW_APPROVED_COMMIT + ':' + path).strip().decode(),
++             'approved target Git identity changed: ' + path)
++        need(previous['payloads'][path] == {'bytes': len(raw), 'sha256': sha(raw)},
++             'approved target no longer equals original whole QA payload: ' + path)
++        bases.append(js(raw))
++        identities[path] = {'git_blob': snapshot.ref(path), 'bytes': len(raw), 'sha256': sha(raw)}
++    unit_invariants(bases)
++    need(all(doc['status'] == 'approved' for doc in bases) and
++         subject(p, CONTRACT['scope'], bases) == BASE_SUBJECT, 'old approved target status / complete subject')
++    old_raw = snapshot.read(REGISTRY)
++    prior_rows = {r['receipt_id']: r for r in csv.DictReader(io.StringIO(
++        snapshot.git('show', NARROW_APPROVED_COMMIT + ':' + REGISTRY).decode()), delimiter='\t')}
++    current_rows = {r['receipt_id']: r for r in csv.DictReader(io.StringIO(old_raw.decode()), delimiter='\t')}
++    need(all(current_rows.get(i) == prior_rows[i] for i in NARROW_OLD_IDS), 'old receipt provenance changed since approval')
++    narrow_chain(p, governance, repo, live(repo, REGISTRY), NARROW_OLD_IDS, inherited['stage'], BASE_SUBJECT)
++    m4 = narrow_m4_authorized(snapshot, repo, p, governance)
++    return control, bases, identities, old_raw, m4
++
++
++def narrow_roles(snapshot, repo, governance):
++    roots = []
++    for index, role in enumerate(CONTRACT['roles']):
++        verify_row(snapshot, repo, role['output_lock'])
++        verify_row(snapshot, repo, role['input_lock'])
++        root = snapshot.doc(role['output_lock']['path'])
++        governance.verify_handoff_files(root, kind='outputs', workspace_root=repo)
++        outputs = root.get('outputs', root.get('files'))
++        need(type(outputs) is list and sum(same_frozen_input_member(r, role['input_lock']) for r in outputs) == 1,
++             'one exact current role input lock')
++        need(root.get(('producer_task_id', 'counter_reviewer_task_id', 'adjudicator_task_id')[index]) == role['task_id'],
++             'current actual narrow role identity changed')
++        frozen = root.get('first_frozen_at_utc', root.get('frozen_at_utc'))
++        need(type(frozen) is str, 'explicit actual role freeze time')
++        frozen_at = datetime.fromisoformat(frozen.replace('Z', '+00:00'))
++        need(frozen_at.tzinfo is not None and datetime.fromisoformat(CONTRACT['created_at'].replace('Z', '+00:00')) >= frozen_at,
++             'receipt predates role freeze')
++        roots.append(root)
++    producer = roots[0]
++    need(producer.get('frozen') is True and type(producer.get('producer_confirmation')) is str and
++         producer['producer_confirmation'].strip(), 'actual first-frozen narrow P confirmation required')
++    digest = governance._parse_dossier_subject_sha256(json.dumps(producer, ensure_ascii=False),
++        suffix='.json', expected_producer_task_id=ROLE_IDS[0])
++    need(digest == FINAL_SUBJECT and producer.get('scope') == CONTRACT['scope'] and
++         producer.get('current_installed_subject_sha256') == BASE_SUBJECT and
++         type(producer.get('actual_read_scope')) is dict and
++         producer['actual_read_scope'].get('changed_carrier_units') == CONTRACT['amendment']['source_unit_ids'] and
++         producer['actual_read_scope'].get('changed_source_paragraph_ids') == NARROW_SOURCE_IDS and
++         producer['actual_read_scope'].get('complete_affected_unit_bilingual_and_final_English_paragraphs') == 57 and
++         producer['actual_read_scope'].get('other_full_volume_personal_reading') == 0,
++         'new P must bind full governed subject and separately declare actual narrow read scope')
++    inherited = CONTRACT['approved_prestate']
++    members = list(snapshot_rows(snapshot.doc(ROLE_INPUT_PATHS[0])))
++    for row in inherited['roles'] + [inherited['reception_manifest'], inherited['qa_report']]:
++        need(any(same_frozen_input_member(member, row) for member in members),
++             'new P must explicitly inherit exact old whole P/C/A / reception / QA')
++    return roots
++
++
++def snapshot_rows(value):
++    # Same direct-manifest identity reader as the existing combined adapter.
++    if type(value) is dict:
++        if {'path', 'bytes', 'sha256'} <= set(value):
++            yield value
++        for child in value.values():
++            yield from snapshot_rows(child)
++    elif type(value) is list:
++        for child in value:
++            yield from snapshot_rows(child)
++
++
++def narrow_source_scope(snapshot):
++    """Reject expanded A target carriers BEFORE the combined adapter reads source."""
++    inputs = snapshot.doc(ROLE_INPUT_PATHS[2])
++    flat = 'complete_locked_P_C_chain' in inputs or 'target_inputs' in inputs
++    need(not (flat and 'target_bases' in inputs), 'ambiguous A target carrier aliases')
++    rows = inputs.get('target_inputs' if flat else 'target_bases')
++    expected = ['translation/en/units/' + unit + '.json'
++                for unit in CONTRACT['amendment']['source_unit_ids']]
++    need(type(rows) is list and all(type(row) is dict for row in rows) and
++         [row.get('path') for row in rows] == expected,
++         'A target carriers must be exact affected units before any source range read')
++
++
++def narrow_plan(plan, patches):
++    paths = ['translation/en/units/' + unit + '.json' for unit in CONTRACT['amendment']['source_unit_ids']]
++    need(plan['scope_units'] == paths and set(patches) == set(paths) and
++         set(plan['role_ids']) == set(ROLE_IDS) and len(plan['components']) == 1 and
++         same_row(plan['components'][0]['producer_output_lock'], CONTRACT['roles'][0]['output_lock']) and
++         same_row(plan['components'][0]['counter_output_lock'], CONTRACT['roles'][1]['output_lock']),
++         'A must contain exactly the narrow carriers and actual P/C/A component')
++    expected = CONTRACT['amendment']['changes']
++    fields = set(expected[0])
++    actual = []
++    for row in plan['changes']:
++        need(row.get('field_kind') == 'en' and row.get('operation') == 'replace' and
++             row.get('before_present') is True and row.get('after_present') is True,
++             'only existing English replacements in approved amendment')
++        actual.append({key: row.get(key) for key in fields})
++    key = lambda row: (row['path'], row['pointer'])
++    need(sorted(actual, key=key) == sorted(expected, key=key), 'A expanded / changed the exact amendment addresses or bytes')
++
++
++def narrow_receipt_rows(p):
++    rows = []
++    for i in range(3):
++        rows.append(dict(zip(p.TASK_RECEIPT_HEADER, [CONTRACT['receipt_ids'][i], ROLE_IDS[i],
++            ('producer', 'counter-reviewer', 'adjudicator')[i], 'M6', SCOPE_ID,
++            (P_INPUT_SHA, ROLE_SHA[0], ROLE_SHA[1])[i], ROLE_PATHS[i], ROLE_SHA[i],
++            '' if i == 0 else CONTRACT['receipt_ids'][i - 1], CONTRACT['contexts'][i],
++            'accepted' if i == 2 else 'completed', CONTRACT['created_at'], CONTRACT['receipt_notes'][i]], strict=True)))
++    return rows
++
++
++def narrow_stage():
++    ids = CONTRACT['receipt_ids']
++    return {'status': 'approved', 'producer_receipt_id': ids[0], 'review_receipt_id': ids[1],
++            'adjudication_receipt_id': ids[2], 'dossier_path': ROLE_PATHS[0],
++            'updated_at': CONTRACT['created_at'], 'notes': CONTRACT['stage_notes']}
++
++
++def narrow_qa(qa):
++    need(qa.get('valid') is True and qa['translation_files'] == 1 and
++         qa['status_counts'] == {'approved': 1} and len(qa['files']) == 1 and
++         [r['source_unit_id'] for r in qa['files']] == CONTRACT['amendment']['source_unit_ids'] and
++         sum(r['source_paragraphs_total'] for r in qa['files']) == 57 and
++         sum(r['source_paragraphs_covered'] for r in qa['files']) == 57 and
++         all(r['complete_source_coverage'] and r['empty_english_segments'] == 0 and r['title_translated']
++             for r in qa['files']), 'single complete approved affected-carrier QA failed')
++
++
++def prepare_narrow(args, repo, out, modules):
++    narrow_caller(args)
++    need(not out.exists(), 'new narrow preparation directory only')
++    b, combined, source, verify_pipeline = modules
++    index = repo.parent / 'pinned-source-index-v2.json'
++    snapshot = b.Snapshot(repo, args.head, index, INDEX_SHA)
++    snapshot.unchanged_head()
++    status_check(snapshot)
++    need(verify_pipeline(snapshot) == CONTRACT['pipeline_code'], 'actual pipeline pin mismatch')
++    p, governance = load_pipeline(repo)
++    control, bases, identities, old_registry, m4 = narrow_prestate(snapshot, repo, p, governance)
++    narrow_roles(snapshot, repo, governance)
++    # Reject an expanded A before the adapter can request a wider source range.
++    narrow_source_scope(snapshot)
++    plan, patches = combined.prepare_combined_adjudication(snapshot, ROLE_PATHS[2], index, INDEX_SHA)
++    narrow_plan(plan, patches)
++    final = [js(patches.get(path, snapshot.read(path))) for path in UNIT_PATHS]
++    unit_invariants(final)
++    census(bases, final, plan['changes'], patches)
++    need(all(doc['status'] == 'approved' for doc in final) and
++         subject(p, CONTRACT['scope'], final) == FINAL_SUBJECT, 'complete new approved subject mismatch')
++    selected = source.read(snapshot, index, INDEX_SHA, CONTRACT['amendment']['source_unit_ids'])
++    need([row['source_unit_id'] for row in selected['units']] == CONTRACT['amendment']['source_unit_ids'] and
++         all(row['volume_id'] == VOLUME_ID for row in selected['units']) and
++         len(selected['paragraphs']) == 57, 'exact narrow source coverage')
++    affected = [d for d in final if d['source_unit_id'] in CONTRACT['amendment']['source_unit_ids']]
++    need([s['source_paragraph_ids'] for d in affected for s in d['segments']] ==
++         [[r['paragraph_id']] for r in selected['paragraphs']], 'complete one-to-one affected paragraph order')
++    status_rows = p._read_exact_tsv_rows(live(repo, STATUS), STATUS_HEADER, label='approved alignment')
++    selected_rows = [r for r in status_rows if r['source_unit_id'] in UNIT_IDS]
++    need(len(selected_rows) == COUNTS['units'] and [r['source_unit_id'] for r in selected_rows] == UNIT_IDS and
++         all(r['translation_status'] == 'approved' and r['volume_id'] == VOLUME_ID for r in selected_rows),
++         'entire original scope alignment must already be approved')
++    need(json_bytes(control, snapshot.read(CONTROL)) == snapshot.read(CONTROL),
++         'work-package control must roundtrip byte-for-byte before scoped replacement')
++    final_control = copy.deepcopy(control)
++    stage = narrow_stage()
++    next(r for r in final_control['packages'] if r['scope_id'] == SCOPE_ID)['m6'] = stage
++    control_invariants(control, final_control, stage)
++    receipt_rows = narrow_receipt_rows(p)
++    registry = narrow_registry(p, old_registry, receipt_rows)
++    guards = {}
++    for row in plan['direct_inputs']:
++        rel = row['path']
++        guards[rel] = ({'kind': 'admitted', 'git_blob': snapshot.ref(rel), 'stat': stat_identity(live(repo, rel))}
++                       if rel in snapshot.admitted or rel in snapshot.admission_guards else guard(snapshot, repo, rel))
++    for rel in set(UNIT_PATHS + [STATUS, CONTROL, REGISTRY, NARROW_RECEPTION, NARROW_QA] + NARROW_ROLE_PATHS):
++        guards[rel] = guard(snapshot, repo, rel)
++    for rel in m4['selected_output_paths']:
++        guards[rel] = guard(snapshot, repo, rel)
++    for rel in m4['unchanged_gate_paths']:
++        # Inherited Git objects, not a reread/hash of entire locked tables or source.
++        guards.setdefault(rel, {'kind': 'admitted', 'git_blob': snapshot.ref(rel), 'stat': stat_identity(live(repo, rel))})
++    index_record = {'bytes': index.stat().st_size, 'sha256': sha(index.read_bytes())}
++    need(index_record == {'bytes': INDEX_BYTES, 'sha256': INDEX_SHA}, 'source index pin drift')
++    outside(out, repo)
++    out.mkdir(parents=True)
++    targets = out / 'affected-approved-units'
++    targets.mkdir()
++    for path, raw in patches.items():
++        (targets / Path(path).name).write_bytes(raw)
++    selected_status = out / 'affected-approved-status.tsv'
++    selected_status.write_text(p._tsv_rows_text(STATUS_HEADER, [r for r in selected_rows if
++        r['source_unit_id'] in CONTRACT['amendment']['source_unit_ids']]), encoding='utf-8', newline='')
++    candidate_registry = out / 'combined-receipts.tsv'
++    candidate_registry.write_bytes(registry)
++    report, artifact = narrow_chain(p, governance, repo, candidate_registry, CONTRACT['receipt_ids'], stage,
++                                   FINAL_SUBJECT, selected=NARROW_OLD_IDS + CONTRACT['receipt_ids'])
++    corpus = p.Corpus(volumes=[], units=[p.SourceUnit(**r) for r in selected['units']],
++        paragraphs=[p.Paragraph(**r) for r in selected['paragraphs']], paratext_paragraphs=[], coverage={})
++    # True is confined here: exact original approved prestate, unchanged accepted
++    # M4, narrow final A, and the complete new receipt subject have all been checked.
++    qa = p.validate_translation_units(corpus, translation_dir=targets, status_path=selected_status,
++        pilot_entry_authorized=False, formal_entry_authorized=True, validation_only=True)
++    (out / 'affected-approved-qa.json').write_bytes(json_bytes(qa))
++    narrow_qa(qa)
++    payloads = dict(patches)
++    payloads.update({CONTROL: json_bytes(final_control, snapshot.read(CONTROL)), REGISTRY: registry})
++    need(set(payloads) == ALLOW and len(payloads) == 3, 'only affected target / M6 stage / receipt registry payloads')
++    payload_records = {}
++    for rel, raw in sorted(payloads.items()):
++        target = out / 'payloads' / rel
++        target.parent.mkdir(parents=True, exist_ok=True)
++        target.write_bytes(raw)
++        payload_records[rel] = {'bytes': len(raw), 'sha256': sha(raw)}
++    (out / 'combined-plan.json').write_bytes(json_bytes(plan))
++    (out / 'selected-artifact-check.json').write_bytes(json_bytes(artifact))
++    (out / 'selected-receipt-check.json').write_bytes(json_bytes({'valid': report['valid'],
++        'validated_output_receipt_ids': report['validated_output_receipt_ids'], 'errors': report.get('errors', [])}))
++    check_guards(snapshot, repo, guards)
++    snapshot.unchanged_head()
++    status_check(snapshot)
++    need(verify_pipeline(snapshot) == CONTRACT['pipeline_code'], 'pipeline changed during narrow preparation')
++    manifest = {'format': NARROW_FORMAT, 'repo': str(repo), 'head': args.head,
++        'formal_writer_task_id': WRITER, 'contract_sha256': args.contract_sha256,
++        'script_sha256': sha(Path(__file__).read_bytes()), 'source_index': index_record,
++        'pipeline_code': CONTRACT['pipeline_code'], 'subject_sha256': FINAL_SUBJECT,
++        'base_subject_sha256': BASE_SUBJECT, 'scope': CONTRACT['scope'],
++        'amendment': CONTRACT['amendment'], 'receipt_ids': CONTRACT['receipt_ids'],
++        'retired_receipt_ids': NARROW_OLD_IDS, 'final_stage': stage, 'counts': COUNTS,
++        'created_at': CONTRACT['created_at'], 'contexts': CONTRACT['contexts'],
++        'payloads': payload_records, 'prestate_guards': guards,
++        'official_before_sha256': sha(old_registry), 'old_approved_target_identities': identities,
++        'inherited_m4': m4, 'inherited_whole_qa_sha256': NARROW_QA_SHA,
++        'qa_calls': 1, 'qa_report_sha256': sha((out / 'affected-approved-qa.json').read_bytes()),
++        'formal_installation': False}
++    raw = json_bytes(manifest)
++    (out / 'manifest.json').write_bytes(raw)
++    print(json.dumps({'prepared': str(out), 'manifest_sha256': sha(raw), 'formal_installation': False,
++                      'full_subject_units': 231, 'qa_units': 1, 'qa_paragraphs': 57, 'formal_payloads': 3}, indent=2))
++
++
++def apply_narrow(args, repo, out, modules):
++    narrow_caller(args)
++    need(type(args.manifest_sha256) is str and re.fullmatch('[0-9a-fA-F]{64}', args.manifest_sha256),
++         'reviewed explicit narrow manifest SHA required')
++    raw = (out / 'manifest.json').read_bytes()
++    need(sha(raw) == args.manifest_sha256.lower(), 'reviewed narrow manifest drift')
++    m = js(raw)
++    need(m['format'] == NARROW_FORMAT and m['repo'] == str(repo) and m['head'] == args.head and
++         m['formal_writer_task_id'] == WRITER and m['contract_sha256'] == args.contract_sha256 and
++         m['script_sha256'] == sha(Path(__file__).read_bytes()) and not m['formal_installation'] and
++         m['pipeline_code'] == CONTRACT['pipeline_code'] and m['scope'] == CONTRACT['scope'] and
++         m['amendment'] == CONTRACT['amendment'] and m['counts'] == COUNTS and
++         m['receipt_ids'] == CONTRACT['receipt_ids'] and m['retired_receipt_ids'] == NARROW_OLD_IDS and
++         m['final_stage'] == narrow_stage() and m['contexts'] == CONTRACT['contexts'] and
++         m['created_at'] == CONTRACT['created_at'] and m['subject_sha256'] == FINAL_SUBJECT and
++         m['base_subject_sha256'] == BASE_SUBJECT and m['inherited_whole_qa_sha256'] == NARROW_QA_SHA and
++         set(m['payloads']) == ALLOW and m['qa_calls'] == 1, 'exact reviewed narrow preparation contract')
++    qa_raw = (out / 'affected-approved-qa.json').read_bytes()
++    need(sha(qa_raw) == m['qa_report_sha256'], 'prepared affected QA bytes changed')
++    narrow_qa(js(qa_raw))
++    b, _combined, source, verify_pipeline = modules
++    index = repo.parent / 'pinned-source-index-v2.json'
++    snapshot = b.Snapshot(repo, args.head, index, INDEX_SHA)
++    snapshot.unchanged_head()
++    status_check(snapshot)
++    need(verify_pipeline(snapshot) == m['pipeline_code'], 'pipeline source differs from one-QA preparation')
++    p, governance = load_pipeline(repo)
++    control, bases, identities, old_registry, m4 = narrow_prestate(snapshot, repo, p, governance)
++    need(sha(old_registry) == m['official_before_sha256'] and identities == m['old_approved_target_identities'] and
++         m4 == m['inherited_m4'], 'approved preparation prestate drift')
++    narrow_roles(snapshot, repo, governance)
++    payloads = {}
++    for rel, record in m['payloads'].items():
++        path = live(out / 'payloads', rel)
++        need(path.is_file(), 'missing narrow staged payload')
++        data = path.read_bytes()
++        need({'bytes': len(data), 'sha256': sha(data)} == record, 'prepared payload bytes changed: ' + rel)
++        payloads[live(repo, rel)] = data
++    staged_control = js(payloads[live(repo, CONTROL)])
++    control_invariants(control, staged_control, m['final_stage'])
++    narrow_registry_invariants(p, old_registry, payloads[live(repo, REGISTRY)], narrow_receipt_rows(p))
++    final = [js(payloads.get(live(repo, path), snapshot.read(path))) for path in UNIT_PATHS]
++    unit_invariants(final)
++    # Recheck exact two prepared en edits without rerunning combined/source QA.
++    changes = [{**row, 'field_kind': 'en', 'operation': 'replace', 'before_present': True, 'after_present': True}
++               for row in CONTRACT['amendment']['changes']]
++    target_patches = {rel: payloads[live(repo, rel)] for rel in ALLOW if rel not in (CONTROL, REGISTRY)}
++    census(bases, final, changes, target_patches)
++    need(all(d['status'] == 'approved' for d in final) and subject(p, CONTRACT['scope'], final) == FINAL_SUBJECT,
++         'prepared approved complete subject changed')
++    narrow_chain(p, governance, repo, out / 'payloads' / REGISTRY, m['receipt_ids'], m['final_stage'], FINAL_SUBJECT,
++                 selected=NARROW_OLD_IDS + m['receipt_ids'])
++    handoff = p._prepare_install_evidence_handoff(payloads, bindings=None)
++    need(handoff is None, 'unexpected evidence alias handoff')
++    check_guards(snapshot, repo, m['prestate_guards'])
++    need({'bytes': index.stat().st_size, 'sha256': sha(index.read_bytes())} == m['source_index'], 'source index drift')
++    source.read(snapshot, index, INDEX_SHA, CONTRACT['amendment']['source_unit_ids'])
++    snapshot.unchanged_head()
++    status_check(snapshot)
++    need(verify_pipeline(snapshot) == m['pipeline_code'], 'pipeline changed before approved installation')
++
++    def verify_exact_install():
++        for path, expected in payloads.items():
++            need(path.read_bytes() == expected, 'installed narrow payload differs: ' + str(path))
++        control_invariants(control, js(live(repo, CONTROL).read_bytes()), m['final_stage'])
++        narrow_registry_invariants(p, old_registry, live(repo, REGISTRY).read_bytes(), narrow_receipt_rows(p))
++        narrow_chain(p, governance, repo, live(repo, REGISTRY), m['receipt_ids'], m['final_stage'], FINAL_SUBJECT,
++                     selected=NARROW_OLD_IDS + m['receipt_ids'])
++        check_guards(snapshot, repo, m['prestate_guards'], installed=True)
++        need(sha(index.read_bytes()) == INDEX_SHA, 'source index changed during approved installation')
++        source.read(snapshot, index, INDEX_SHA, CONTRACT['amendment']['source_unit_ids'])
++        snapshot.unchanged_head()
++        status_check(snapshot, installed=True)
++        need(verify_pipeline(snapshot) == m['pipeline_code'], 'pipeline changed during approved installation')
++
++    try:
++        p._install_with_evidence_handoff(payloads, verify=verify_exact_install, handoff=handoff)
++    except Exception:
++        check_guards(snapshot, repo, m['prestate_guards'])
++        snapshot.unchanged_head()
++        status_check(snapshot)
++        raise
++    print(json.dumps({'installed': True, 'scope_id': SCOPE_ID, 'subject_sha256': FINAL_SUBJECT,
++                      'receipt_ids': m['receipt_ids'], 'retired_receipt_ids': NARROW_OLD_IDS,
++                      'qa_calls_during_apply': 0, 'formal_payloads': 3,
++                      'installation_record': 'Separate record remains the sole parent responsibility.'}, indent=2))
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--mode', choices=['prepare', 'apply'], default='prepare')
+@@ -1118,11 +1697,16 @@
+     outside(contract_path, repo)
+     raw = contract_path.read_bytes()
+     need(sha(raw) == args.contract_sha256, 'external exact input contract pin mismatch')
+-    configure(js(raw))
++    contract = js(raw)
++    narrow = type(contract) is dict and contract.get("format") == NARROW_CONTRACT_FORMAT
++    (configure_narrow if narrow else configure)(contract)
+     args.head = CONTRACT['head']
+     args.created_at = CONTRACT['created_at']
+     modules = load_modules(repo)
+-    (prepare if args.mode == 'prepare' else apply)(args, repo, out, modules)
++    if narrow:
++        (prepare_narrow if args.mode == 'prepare' else apply_narrow)(args, repo, out, modules)
++    else:
++        (prepare if args.mode == 'prepare' else apply)(args, repo, out, modules)
+ 
+ 
+ if __name__ == '__main__':

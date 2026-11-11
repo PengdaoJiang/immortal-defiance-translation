@@ -1,0 +1,110 @@
+{
+  "format": "approved-narrow-receiver-technical-delivery/v1",
+  "scope": "Technical branch only; no real prepare, source-range read, QA or installation was run.",
+  "receiver_runtime_location": "H/volume-scope-candidate-20261110/receive_volume.py",
+  "before": {
+    "bytes": 67286,
+    "sha256": "9444232f30d98bf68c6ad4fe32a98c10a4cee7dd33552e9e4b8639c45908428d"
+  },
+  "after": {
+    "bytes": 105951,
+    "sha256": "a0c6167067e0a4d763fd6107f15a5bfb38e8d1d18b96f9b36d794a28bd09687c"
+  },
+  "exact_patch": {
+    "path": "receive-volume-approved-narrow.patch",
+    "bytes": 40134,
+    "sha256": "018075d9eb3faf557705f5e7438d526c1899257361e828deb5c7cdd4337738ea",
+    "reverse_reconstructs_before": true
+  },
+  "default_compatibility": {
+    "unchanged_existing_functions": 36,
+    "source_sha_and_ast_sha_match": true,
+    "unchanged_prefix_sha256": "26cebf523e546d9660dc8c0a384f870534d12aa5bd3005374d01a315e76fc690",
+    "only_existing_function_changed": "main; exact-format dispatch only"
+  },
+  "new_functions": [
+    "configure_narrow",
+    "narrow_caller",
+    "narrow_chain",
+    "narrow_registry",
+    "narrow_registry_invariants",
+    "narrow_m4_authorized",
+    "narrow_prestate",
+    "narrow_roles",
+    "snapshot_rows",
+    "narrow_source_scope",
+    "narrow_plan",
+    "narrow_receipt_rows",
+    "narrow_stage",
+    "narrow_qa",
+    "prepare_narrow",
+    "apply_narrow"
+  ],
+  "test_result": {
+    "tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "kind": "tiny synthetic only",
+    "test_script_sha256": "71a838a73196c0bc0f8857c05168de71d29579d3c534795318489b02eefe23ac",
+    "log_sha256": "f0048a46f2a734559885c6bc3ad5fcc207ce90600a398f8f848b98e2eb075fd3",
+    "scaled_fixture": {
+      "full_target_identities": 3,
+      "affected_units": 1,
+      "affected_paragraphs": 57,
+      "whole_target_paragraphs": 59,
+      "qa_calls_prepare": 1,
+      "qa_calls_apply": 0,
+      "source_read_calls_prepare_apply": 4,
+      "all_source_selections": [
+        "SU-000874"
+      ]
+    },
+    "real_existing_functions_used": [
+      "combined.prepare_combined_adjudication",
+      "scoped_source.read",
+      "novel_pipeline.validate_translation_units",
+      "pipeline_governance.validate_selected_task_receipts",
+      "novel_pipeline.validate_codex_artifact_receipts",
+      "pipeline_governance.resolve_accepted_receipt_scope",
+      "novel_pipeline._prepare_install_evidence_handoff",
+      "novel_pipeline._install_with_evidence_handoff"
+    ],
+    "test_doubles": [
+      "Snapshot Git/HEAD and code-attestation IO",
+      "explicit scaled runtime globals after separately testing fixed public contract",
+      "synthetic admitted source basis and prior whole-QA fixture only"
+    ]
+  },
+  "project_python_changed": false,
+  "formal_writer_and_ids": "Parent only; no new formal receipt IDs allocated by this work.",
+  "limits": [
+    "V07 exact original approved commit/subject/three receipts only",
+    "Only SU874 P24/P50 existing English replacements; one full 57-paragraph carrier QA",
+    "Full 231-target subject calculation is identity, not a new literary read or whole-volume QA",
+    "Default whole route unchanged",
+    "Ordinary in-process Exception rollback only; no crash/power-loss atomicity claim",
+    "Independent technical review and real frozen new P/C/A remain required before parent real prepare/apply"
+  ],
+  "artifacts": {
+    "README.md": {
+      "bytes": 7484,
+      "sha256": "f7622f0447535d20d9711961a0e3fe4917ada6d2473c96a26de52aab11f09740"
+    },
+    "default-function-baseline.json": {
+      "bytes": 7748,
+      "sha256": "4ee120cf1429c960fee0cbbb570703e8929ec1709df53418838d139df0172271"
+    },
+    "receive-volume-approved-narrow.patch": {
+      "bytes": 40134,
+      "sha256": "018075d9eb3faf557705f5e7438d526c1899257361e828deb5c7cdd4337738ea"
+    },
+    "test_approved_narrow.py": {
+      "bytes": 30412,
+      "sha256": "71a838a73196c0bc0f8857c05168de71d29579d3c534795318489b02eefe23ac"
+    },
+    "tiny-tests.txt": {
+      "bytes": 2559,
+      "sha256": "f0048a46f2a734559885c6bc3ad5fcc207ce90600a398f8f848b98e2eb075fd3"
+    }
+  }
+}
