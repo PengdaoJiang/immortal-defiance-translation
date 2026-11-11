@@ -1,0 +1,13 @@
+--- existing/receive_rolling_slices.py
++++ existing/receive_rolling_slices.py
+@@ -52,6 +52,10 @@
+ CONTINUATION = 'docs/workflow/continuation-20260919.md'
+ SUMMARY = re.compile(r'^本轮本地累计(?P<units>[0-9]+)单元、(?P<paragraphs>[0-9]+)源段(?P<middle>[^\n]*?)按全书120697源段计落稿覆盖(?P<percent>[0-9]+\.[0-9]+)%；实际(?P<en_changes>[0-9]+)处en改动、(?P<notes_additions>[0-9]+)处完整notes新增。', re.M)
+ SLICES = {
++    'v12-1825-1840': {'volume': 'v12', 'first': 1825, 'last': 1840, 'previous': 1824},
++    'v13-2012-2027': {'volume': 'v13', 'first': 2012, 'last': 2027, 'previous': 2011},
++    'v08-1099-1122': {'volume': 'v08', 'first': 1099, 'last': 1122, 'previous': 1098},
++    'v09-1307-1322': {'volume': 'v09', 'first': 1307, 'last': 1322, 'previous': 1306},
+     'v12-1809-1824': {'volume': 'v12', 'first': 1809, 'last': 1824, 'previous': 1808},
+     'v09-1291-1306': {'volume': 'v09', 'first': 1291, 'last': 1306, 'previous': 1290, 'note_additions': [{'path': 'translation/en/units/SU-001300.json', 'pointer': '/segments/50/notes'}]},
+     'v08-1083-1098': {'volume': 'v08', 'first': 1083, 'last': 1098, 'previous': 1082, 'note_additions': [{'path': 'translation/en/units/SU-001086.json', 'pointer': '/segments/0/notes'}]},
