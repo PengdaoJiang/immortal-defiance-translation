@@ -1,0 +1,8 @@
+{
+  "initial_test_source_sha256": "56f1631cb91c21ee6ced3aa28152b84c2cd2aa3c77975ea4cadc084f6c40d7ec",
+  "production_candidate_changed": false,
+  "initial_result": "9 tests / 22 subcases; 1 test_05 instrumentation assertion failed",
+  "cause": "The shortened-scope test changed UNIT_IDS but retained the old paragraph count, so the unchanged earlier segment-count gate correctly rejected before the new scope gate.",
+  "correction": "Change only the shortened-scope test local COUNTS to 87 units/paragraphs, allowing the intended exact-V13-scope guard to be observed.",
+  "rerun_scope": "Only failed test_05; full group and flat tests not rerun."
+}

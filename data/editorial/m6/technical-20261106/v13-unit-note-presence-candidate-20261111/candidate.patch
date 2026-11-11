@@ -1,0 +1,69 @@
+--- a/receive_volume.py
++++ b/receive_volume.py
+@@ -676,13 +676,31 @@
+         milestone_id='M6', scope=scope, documents=documents)
+ 
+ 
+-def unit_invariants(documents):
++def unit_invariants(documents, *, note_baseline=None):
+     need([d['source_unit_id'] for d in documents] == UNIT_IDS, 'ordered exact target IDs')
+     segments = [s for d in documents for s in d['segments']]
+     need(len(segments) == COUNTS['paragraphs'], 'exact whole-volume segment count')
+     need(sum('notes' in s for s in segments) == COUNTS['present_segment_notes'],
+          'segment note presence census changed')
+-    need(all('notes' in d for d in documents), 'complete unit notes must remain present')
++    if note_baseline is None:
++        need(all('notes' in d for d in documents), 'complete unit notes must remain present')
++        return
++    # Only the observed whole V13 may retain missing unit notes. Callers supply
++    # the authenticated pre-install snapshot, never the staged/final documents.
++    need(CONTRACT.get('format') == CONTRACT_FORMAT and SCOPE_ID == 'TR-V13'
++         and VOLUME_ID == 'V13'
++         and UNIT_IDS == ['SU-%06d' % n for n in range(1992, 2080)],
++         'baseline note comparison is only for exact whole V13')
++    need(type(note_baseline) is list and len(note_baseline) == len(UNIT_IDS)
++         and all(type(d) is dict and d.get('source_unit_id') == unit
++                 for unit, d in zip(UNIT_IDS, note_baseline)),
++         'ordered complete V13 unit-note baseline required')
++    for old, new in zip(note_baseline, documents):
++        need(('notes' in new) == ('notes' in old)
++             and ('notes' not in old or
++                  (type(old['notes']) is str and type(new['notes']) is str
++                   and new['notes'] == old['notes'])),
++             'complete V13 unit note value/presence must match exact baseline')
+ 
+ 
+ def control_invariants(before, after, final_stage):
+@@ -1045,8 +1063,9 @@
+          'controlled volume plan membership/count mismatch')
+     bases = [snapshot.doc(x) for x in UNIT_PATHS]
+     literary = [js(en_patches.get(x, snapshot.read(x))) for x in UNIT_PATHS]
+-    unit_invariants(bases)
+-    unit_invariants(literary)
++    unit_note_baseline = bases if SCOPE_ID == 'TR-V13' else None
++    unit_invariants(bases, note_baseline=unit_note_baseline)
++    unit_invariants(literary, note_baseline=unit_note_baseline)
+     need(subject(p, scope, bases) == BASE_SUBJECT, 'current candidate baseline subject changed')
+     census(bases, literary, changes, en_patches)
+     need(subject(p, scope, literary) == FINAL_SUBJECT, 'exact accepted candidate subject mismatch')
+@@ -1261,8 +1280,10 @@
+     need(sha(old_receipts).upper() == m['official_before_sha256'].upper(), 'official receipt registry drift')
+     staged_control = js(payloads[live(repo, CONTROL)])
+     control_invariants(control_before, staged_control, m['final_stage'])
++    unit_note_baseline = ([snapshot.doc(path) for path in UNIT_PATHS]
++                          if SCOPE_ID == 'TR-V13' else None)
+     staged_docs = [js(payloads[live(repo, rel)]) for rel in UNIT_PATHS]
+-    unit_invariants(staged_docs)
++    unit_invariants(staged_docs, note_baseline=unit_note_baseline)
+     need(all(x['status'] == 'approved' for x in staged_docs) and
+          subject(p, m['scope'], staged_docs) == FINAL_SUBJECT, 'staged final target status/subject drift')
+     selected_chain(p, governance, repo, out / 'payloads' / REGISTRY,
+@@ -1284,7 +1305,7 @@
+         for path, expected in payloads.items():
+             need(path.read_bytes() == expected, 'installed payload differs: ' + str(path))
+         installed_docs = [js(live(repo, rel).read_bytes()) for rel in UNIT_PATHS]
+-        unit_invariants(installed_docs)
++        unit_invariants(installed_docs, note_baseline=unit_note_baseline)
+         need(all(d['status'] == 'approved' for d in installed_docs) and
+              subject(p, m['scope'], installed_docs) == FINAL_SUBJECT,
+              'installed final subject/status mismatch')

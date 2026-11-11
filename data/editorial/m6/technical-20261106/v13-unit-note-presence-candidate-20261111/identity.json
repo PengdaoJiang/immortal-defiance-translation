@@ -1,0 +1,119 @@
+{
+  "author_task_id": "/root/continue_m6_correction/prepare_v13_anchor_compatibility",
+  "author_role": "Technical unit-note presence compatibility candidate author only",
+  "formal_writer_task_id": "/root/continue_m6_correction",
+  "assigned_HEAD": "3e10a46e9e6cf5b424ee0fc73461d7c4cd16a26c",
+  "delivery_observed_HEAD": "7cf5c0cd8cfbe98555a52bcf966b96af95e1944e",
+  "status": "Candidate only; actual independent review and parent application pending",
+  "active_receiver_before_and_after": {
+    "path": "volume-scope-candidate-20261110/receive_volume.py",
+    "bytes": 120197,
+    "sha256": "c3107590ac9827f1a0f92a12a165f59128adcc6f6c6101e39543fb8c7ec01cef"
+  },
+  "artifacts": [
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-unit-note-presence-candidate-20261111/receive_volume.py",
+      "bytes": 121624,
+      "sha256": "d52aad98eddbfb014f515c29af35d7d525ff892acb3155a14058e1f8a8f0b1cd"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-unit-note-presence-candidate-20261111/candidate.patch",
+      "bytes": 4018,
+      "sha256": "c7c684a445e7845c4ef501273b6e14b6fa21c2b19d34bc7fb5dee6316adc051f"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-unit-note-presence-candidate-20261111/focused_tests.py",
+      "bytes": 17486,
+      "sha256": "633323d7cd4f138bec29ae124e2e594194e50c0704a9e9d60b00487ec7fa8759"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-unit-note-presence-candidate-20261111/observed-note-presence.json",
+      "bytes": 3854,
+      "sha256": "b6c25b03a377bbf7acd5edfff7e2fcc290c37bbccbbe3e9663179fb62ebcbb2b"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-unit-note-presence-candidate-20261111/test-initial-results.json",
+      "bytes": 808,
+      "sha256": "edf47c8e1044505a6d5cc866082384242e60b829c0fcc318c14fca85c3bd7d96"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-unit-note-presence-candidate-20261111/test-initial-results.txt",
+      "bytes": 2502,
+      "sha256": "8670bcae3b6b74e3a5d69e6eb806c8d92d9320cead9adb44afe9f92233635b7a"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-unit-note-presence-candidate-20261111/test-correction.json",
+      "bytes": 648,
+      "sha256": "b2e032b43847497724f8c86659c9747618e0a0b2ca20e5f3b54fbc94ab2eb61b"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-unit-note-presence-candidate-20261111/test-correction-results.json",
+      "bytes": 436,
+      "sha256": "f5739a9aae676e72ec0cdc4fb3ac2cef9e7b1a361c8094e4afa2ef1f9024e9ac"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-unit-note-presence-candidate-20261111/test-correction-results.txt",
+      "bytes": 268,
+      "sha256": "01918b0fdcfd36406d13c13f35d0364a25c8cb212151e2816b45819bdb4d15aa"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-unit-note-presence-candidate-20261111/author-report.md",
+      "bytes": 6917,
+      "sha256": "f00a22c737381b979622e710f82720241507aa5411106262ac18f4d813fe9758"
+    }
+  ],
+  "patch_additions": 27,
+  "patch_deletions": 6,
+  "contract_schema_changed": false,
+  "new_python_API": "unit_invariants(documents, *, note_baseline=None)",
+  "changed_functions": [
+    "unit_invariants",
+    "prepare",
+    "apply"
+  ],
+  "other_functions_including_all_narrow_byte_identical": true,
+  "prepare_apply_AST_identical_except_explicit_note_baseline_wiring": true,
+  "ordinary_and_narrow_all_present_requirement_preserved": true,
+  "patch_dry_run": "Passed read-only patch --dry-run -p1 against unchanged external active helper",
+  "first_run": {
+    "tests": 9,
+    "subcases": 22,
+    "failures": 1,
+    "errors": 0,
+    "failure": "test_05 shortened-scope fixture did not also shorten its paragraph count; unchanged earlier segment-count guard correctly rejected"
+  },
+  "correction_run": {
+    "tests": 1,
+    "subcases": 3,
+    "passed": true,
+    "production_candidate_changed": false,
+    "whole_group_repeated": false
+  },
+  "this_candidate": {
+    "actual_target_note_census_units": 88,
+    "present": 53,
+    "missing": 35,
+    "actual_prepare_calls": 0,
+    "synthetic_prepare_calls": 0,
+    "source_container_reads": 0,
+    "QA_calls": 0,
+    "formal_writes": 0,
+    "active_source_modified": false,
+    "committed": false,
+    "uploaded": false
+  },
+  "prior_real_V13_preflight": {
+    "full_scope_source_read_occurred": true,
+    "QA_calls": 0,
+    "formal_writes": 0,
+    "out_directory_created": false,
+    "record": "data/editorial/m6/technical-20261106/v13-volume-reception-20261111/PREFLIGHT_RECORD.json"
+  },
+  "not_reopened": [
+    "flat anchor candidate or its 82 cases",
+    "old full suite",
+    "real prepare/source",
+    "QA/native/cold/sourcehash",
+    "V08r3 incomplete work"
+  ]
+}

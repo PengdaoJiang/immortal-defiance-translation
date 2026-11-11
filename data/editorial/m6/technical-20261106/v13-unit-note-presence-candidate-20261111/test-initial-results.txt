@@ -1,0 +1,27 @@
+test_01_exact_observed_53_35_shape_and_readonly_comparison (__main__.FocusedTests.test_01_exact_observed_53_35_shape_and_readonly_comparison) ... ok
+test_02_added_dropped_changed_and_count_preserving_note_swap_rejected (__main__.FocusedTests.test_02_added_dropped_changed_and_count_preserving_note_swap_rejected) ... ok
+test_03_wrong_document_or_baseline_order_count_and_types_rejected (__main__.FocusedTests.test_03_wrong_document_or_baseline_order_count_and_types_rejected) ... ok
+test_04_segment_counts_and_note_census_unchanged (__main__.FocusedTests.test_04_segment_counts_and_note_census_unchanged) ... ok
+test_05_ordinary_and_V07_default_all_present_behavior_unchanged (__main__.FocusedTests.test_05_ordinary_and_V07_default_all_present_behavior_unchanged) ... FAIL
+test_06_unchanged_functions_and_narrow_paths_exact (__main__.FocusedTests.test_06_unchanged_functions_and_narrow_paths_exact) ... ok
+test_07_prepare_apply_other_logic_exact_after_removing_note_wiring (__main__.FocusedTests.test_07_prepare_apply_other_logic_exact_after_removing_note_wiring) ... ok
+test_08_isolated_prepare_and_apply_call_wiring_uses_preinstall_snapshot (__main__.FocusedTests.test_08_isolated_prepare_and_apply_call_wiring_uses_preinstall_snapshot) ... ok
+test_09_complete_document_census_and_lifecycle_inversion_still_preserve_notes (__main__.FocusedTests.test_09_complete_document_census_and_lifecycle_inversion_still_preserve_notes) ... ok
+
+======================================================================
+FAIL: test_05_ordinary_and_V07_default_all_present_behavior_unchanged (__main__.FocusedTests.test_05_ordinary_and_V07_default_all_present_behavior_unchanged)
+----------------------------------------------------------------------
+RuntimeError: exact whole-volume segment count
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 196, in test_05_ordinary_and_V07_default_all_present_behavior_unchanged
+    with self.assertRaisesRegex(RuntimeError, 'only for exact whole V13'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "only for exact whole V13" does not match "exact whole-volume segment count"
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.181s
+
+FAILED (failures=1)
