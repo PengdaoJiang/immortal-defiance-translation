@@ -1,0 +1,8 @@
+{
+  "initial_test_source_sha256": "5b2611ce7966083ccd33546ab1d9bbda4a9bfd7fbc067ee2bf1ebd5431d2d92d",
+  "initial_result": "12 tests / 82 subcases; 1 fixture instrumentation assertion failed",
+  "cause": "Fixture construction already records synthetic source evidence reads before prepare.",
+  "correction": "Clear only f.read_paths immediately before the existing prepare-only observation.",
+  "production_candidate_changed": false,
+  "rerun_scope": "Only test_02; no other test method rerun; no real source or real prepare."
+}

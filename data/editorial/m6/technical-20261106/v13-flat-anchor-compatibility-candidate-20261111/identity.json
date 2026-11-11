@@ -1,0 +1,102 @@
+{
+  "author_task_id": "/root/continue_m6_correction/prepare_v13_anchor_compatibility",
+  "formal_writer_task_id": "/root/continue_m6_correction",
+  "assigned_fixed_checkout_HEAD": "5966ee5bd85ee9765b7941f85cbea89a5aee46fc",
+  "delivery_observed_HEAD": "893f09c00b1230a390e42bbbeee59f46cc02a2d7",
+  "HEAD_changed_concurrently": true,
+  "status": "technical candidate only; independent review and parent application pending",
+  "active_before_and_after": {
+    "path": "scripts/optimized_translation/combined_adjudication.py",
+    "bytes": 71422,
+    "sha256": "034d082084643d3ab3b967cba16923eee886dd244ee8eef554f74f3e9f9445c2"
+  },
+  "frozen_input_identities": [
+    {
+      "path": "data/editorial/m6/v13/volume-producer-continued-20261111/output-locks.json",
+      "bytes": 7831,
+      "sha256": "91377d316f6f77da9189763778d0bad4daa7487956e0f9ea6db204a6c1b79956"
+    },
+    {
+      "path": "data/editorial/m6/v13/volume-producer-continued-20261111/changes.json",
+      "bytes": 11423,
+      "sha256": "23b843a9bfb3ebe7ed9c393ecbc62ab4fa086d870789f40e688cf9310c207735"
+    },
+    {
+      "path": "data/editorial/m6/v13/volume-adjudication-continued-20261111/output-locks.json",
+      "bytes": 9251,
+      "sha256": "4701ae4cce7e6b87da7868603bcf4a960c265f209aac2e12e3389c3c8e26e485"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-flat-anchor-compatibility-candidate-20261111/combined_adjudication.py",
+      "bytes": 74278,
+      "sha256": "8e7b4257ee51c1e4e2630caeacef2b1205b104cc83370b9267031b913fb19fde"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-flat-anchor-compatibility-candidate-20261111/candidate.patch",
+      "bytes": 3839,
+      "sha256": "99bf45f64167b552d5ff5963f3889468da0cd80a8bb062d6b5bb6395f470fd10"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-flat-anchor-compatibility-candidate-20261111/focused_tests.py",
+      "bytes": 13220,
+      "sha256": "0cfb65dfc941faebaf50ac198593bea057c5d961aef2885e416ed1fc36f00777"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-flat-anchor-compatibility-candidate-20261111/test-initial-results.json",
+      "bytes": 611,
+      "sha256": "da160687622dc41067c01c9512941933cc8b51f94b971d064364765c830ee65b"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-flat-anchor-compatibility-candidate-20261111/test-initial-results.txt",
+      "bytes": 2602,
+      "sha256": "f1ed639fc45b1f307e0e4dac8906406e0e87a214240d5538c034c0b56986dd8a"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-flat-anchor-compatibility-candidate-20261111/test-correction.json",
+      "bytes": 528,
+      "sha256": "eacfbd1809b22e72499984b555dd0cfed60fc8c07e0ed7dd493b89c8d51c264d"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-flat-anchor-compatibility-candidate-20261111/test-correction-results.json",
+      "bytes": 307,
+      "sha256": "e2d31bdde9b9d5acb09e5da3931c1897d5ae9da64c01a4a3d79b677a29f0261f"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-flat-anchor-compatibility-candidate-20261111/test-correction-results.txt",
+      "bytes": 294,
+      "sha256": "1a5c8764ffbdb8da247424f5e5b85b2bbf7b6402bf963f526650e1406b394dae"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-flat-anchor-compatibility-candidate-20261111/author-report.md",
+      "bytes": 6046,
+      "sha256": "97ae0bb5cda61b8fac695cfe4395ae18488dc3942193f76d3ef8e24354b88f66"
+    }
+  ],
+  "patch_additions": 50,
+  "patch_deletions": 0,
+  "patch_check": "git apply --check passed; no application",
+  "scope": "new _flat_patch_view function and one accepted-change call after unchanged _nested_base_view",
+  "first_run": {
+    "tests": 12,
+    "subcases": 82,
+    "failures": 1,
+    "errors": 0,
+    "failure": "test_02 read-path instrumentation included fixture construction; production behavior checks passed"
+  },
+  "correction_run": {
+    "tests": 1,
+    "passed": true,
+    "candidate_changed": false,
+    "full_group_repeated": false
+  },
+  "real_prepare_calls": 0,
+  "formal_QA_runs": 0,
+  "real_source_container_reads": 0,
+  "actual_literary_approval": false,
+  "committed": false,
+  "uploaded": false,
+  "active_source_modified": false,
+  "concurrent_HEAD_change_parent_confirmation": "Parent confirmed known normal movement for other scope; candidate bound to unchanged exact active-source SHA; no history replay/rebase or repeated test."
+}

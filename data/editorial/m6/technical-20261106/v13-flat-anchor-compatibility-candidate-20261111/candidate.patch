@@ -1,0 +1,66 @@
+--- a/scripts/optimized_translation/combined_adjudication.py
++++ b/scripts/optimized_translation/combined_adjudication.py
+@@ -404,6 +404,55 @@
+     return {**change, 'base_git_blob': descriptor['git_blob'],
+             'base_file_bytes': descriptor['bytes'],
+             'base_file_sha256': descriptor['sha256'], 'patch_ids': patches}
++
++
++def _flat_patch_view(change, delta_revision):
++    """Read the observed complete flat source_patch_ids group without edits.
++
++    Canonical, nested and source_anchors protocols retain their old readers.
++    Only the missing flat patch spelling is normalized; every source/current
++    target check below still authenticates the frozen change independently.
++    """
++    flat_base = {'base_git_revision', 'base_git_blob',
++                 'base_file_bytes', 'base_file_sha256'}
++    if ('base_target' in change or 'source_anchors' in change
++            or 'patch_ids' in change or 'source_patch_ids' not in change
++            or not (flat_base & change.keys())):
++        return change
++    required = {'path', 'source_paragraph_ids', 'source_line',
++                'source_critical_sha256', 'source_patch_ids',
++                'target_segment_id'} | flat_base
++    aliases = {'sourceIDs', 'source_ids', 'paragraph_id', 'source',
++               'target', 'target_baseline', 'target_segment_ids'}
++    b.need(required <= change.keys() and not (aliases & change.keys())
++           and not any(key.startswith('base_') and key not in flat_base
++                       for key in change),
++           'complete unmixed observed V13 flat source/base identity fields required')
++    b.need(type(change['base_git_revision']) is str
++           and b.OID.fullmatch(change['base_git_revision'])
++           and change['base_git_revision'] == delta_revision,
++           'flat change and delta base revision provenance conflict')
++    b.need(type(change['path']) is str and TARGET.fullmatch(change['path'])
++           and type(change['base_git_blob']) is str
++           and b.OID.fullmatch(change['base_git_blob'])
++           and type(change['base_file_bytes']) is int
++           and change['base_file_bytes'] >= 0
++           and type(change['base_file_sha256']) is str
++           and HEX64.fullmatch(change['base_file_sha256']),
++           'flat target path, content and Git identity types')
++    source_ids, patches = change['source_paragraph_ids'], change['source_patch_ids']
++    b.need(type(source_ids) is list and len(source_ids) == 1
++           and type(source_ids[0]) is str and bool(source_ids[0])
++           and type(change['target_segment_id']) is str
++           and bool(change['target_segment_id'])
++           and type(change['source_line']) is int and change['source_line'] > 0
++           and type(change['source_critical_sha256']) is str
++           and HEX64.fullmatch(change['source_critical_sha256'])
++           and type(patches) is list
++           and all(type(value) is str and bool(value) for value in patches)
++           and len(set(patches)) == len(patches),
++           'flat source paragraph, line, hash, target and patch identity types')
++    return {**change, 'patch_ids': patches}
+ 
+ 
+ def _git_show_target(snapshot, descriptor, current_base, selected):
+@@ -676,6 +725,7 @@
+             change = changes[int(CHANGE.fullmatch(pointer)[1])]
+             b.need(type(change) is dict, 'change record')
+             change = _nested_base_view(change, delta.get('base_git_revision'))
++            change = _flat_patch_view(change, delta.get('base_git_revision'))
+             v04_fields = {'source_anchors', 'base_git_revision', 'base_file_bytes', 'base_file_sha256'}
+             b.need(not any(key.startswith('base_file_') and key not in v04_fields for key in change), 'unsupported explicit base file identity field')
+             if set(change) & v04_fields:
