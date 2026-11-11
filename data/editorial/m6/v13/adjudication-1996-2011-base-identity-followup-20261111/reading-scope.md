@@ -1,0 +1,11 @@
+# 本次元数据后继的真实范围
+
+作者仍为 `/root/resume_m6_and_backup/adjudicate_v13_1996_2011`，固定核对Git `5ad9cd977a6aea3af31d302cea600be1cec8aca7`。本次不是新文学阅读或新独立A。
+
+原文学A四件的准确身份由Git字节认证，原完整文学报告与原reading-scope只作本人既有阅读和判断的provenance接续。原input-locks的八个候选冒充base错误不继承为当前输入。原P/C两根及六子件身份不变；已有必要P/C直接输入选择保留，按新旧Git blob相同认证未变，不重新展开大领域文件或全链。原A自身四件不进入任何P/C角色直接输入。
+
+本次直接按P target_bases的独立列表读取16个Git目标原始字节，认证每行bytes、SHA256与Git blob；不从含候选的同路径合并字典取base。随后仅在内存按P原字符串替换配方应用十条完整before/after，对照独立candidate_reconstruction的16个结果身份。该技术字节读取不计为再次文学阅读949段。source_inputs只继承既有认证身份并核对Git blob及guard；本次scoped_source调用0、源正文范围读取0、全源hash0。
+
+原A已完成的949完整双语/候选阅读、另轮949连续最终英语、16题、13完整非空unit.notes/3缺键、60完整非空段注/29空串/860缺键及1995尾6段/2012首12段实读全部接续，不增加或缩减原实读声明。原27件必要领域原件和历史责任仍以原准确范围为准，不声称本次重读或重裁。
+
+本次本人全文读回新adjudication.md、reading-scope.md与input-locks.json后，才首次冻结本域output-locks.json。可选check_role_draft调用0；prepare、QA、native、cold和全库测试均0。只有本域四件新增，无候选全段镜像、原报告复制、正文修改、原锁改写、Git写或远端行为。独立技术窄核及正式接收由父任务另行安排，本次尚未安装或卷批准。
