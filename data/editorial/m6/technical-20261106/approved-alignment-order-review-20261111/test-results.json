@@ -1,0 +1,161 @@
+{
+  "reviewer_task_id": "/root/continue_m6_correction/review_v07_alignment_order",
+  "mode": "AST and pure predicate only; no receiver/pipeline import or prepare/QA execution",
+  "identities": {
+    "before_bytes": 106057,
+    "before_sha256": "3494b85f7955b863dc761d29bfeece0d6acc68166a2a5a1e291a96a413583b5e",
+    "candidate_bytes": 106062,
+    "candidate_sha256": "d40d8245db018d61631b1ce0618d950098e264b2a69d5f522b7892a7b20151e8",
+    "patch_sha256": "13cf7f748af9c121b6e02c823548a5a8c92c76a6a921c39c7fb9dbaec6b57a13",
+    "candidate_json_sha256": "48f7ae331ced14d3d9743fe96d6dec5e825324e850b697ff7d389da6c388b00c"
+  },
+  "only_ast_change": "alignment ordered list equality -> exact set equality",
+  "delta_bytes": 5,
+  "fixed_scope": {
+    "units": 231,
+    "unique": 231,
+    "first": "SU-000644",
+    "last": "SU-000874"
+  },
+  "actual_metadata": {
+    "selected_rows": 231,
+    "unique_ids": 231,
+    "first_physical": "SU-000652",
+    "all_approved": true,
+    "all_volume_v07": true
+  },
+  "predicate_tests": [
+    {
+      "case": "actual_231_noncanonical_physical_order",
+      "selected_count": 231,
+      "selected_unique_ids": 231,
+      "old": false,
+      "candidate": true,
+      "pass": true
+    },
+    {
+      "case": "canonical_231",
+      "selected_count": 231,
+      "selected_unique_ids": 231,
+      "old": true,
+      "candidate": true,
+      "pass": true
+    },
+    {
+      "case": "reverse_231",
+      "selected_count": 231,
+      "selected_unique_ids": 231,
+      "old": false,
+      "candidate": true,
+      "pass": true
+    },
+    {
+      "case": "duplicate_plus_missing_same_count_231",
+      "selected_count": 231,
+      "selected_unique_ids": 230,
+      "old": false,
+      "candidate": false,
+      "pass": true
+    },
+    {
+      "case": "missing_one_230",
+      "selected_count": 230,
+      "selected_unique_ids": 230,
+      "old": false,
+      "candidate": false,
+      "pass": true
+    },
+    {
+      "case": "extra_in_scope_duplicate_232",
+      "selected_count": 232,
+      "selected_unique_ids": 231,
+      "old": false,
+      "candidate": false,
+      "pass": true
+    },
+    {
+      "case": "wrong_member_replaces_required_id",
+      "selected_count": 230,
+      "selected_unique_ids": 230,
+      "old": false,
+      "candidate": false,
+      "pass": true
+    },
+    {
+      "case": "wrong_volume_id",
+      "selected_count": 231,
+      "selected_unique_ids": 231,
+      "old": false,
+      "candidate": false,
+      "pass": true
+    },
+    {
+      "case": "wrong_translation_status",
+      "selected_count": 231,
+      "selected_unique_ids": 231,
+      "old": false,
+      "candidate": false,
+      "pass": true
+    },
+    {
+      "case": "empty",
+      "selected_count": 0,
+      "selected_unique_ids": 0,
+      "old": false,
+      "candidate": false,
+      "pass": true
+    },
+    {
+      "case": "unselected_outside_scope_row_remains_irrelevant",
+      "selected_count": 231,
+      "selected_unique_ids": 231,
+      "old": true,
+      "candidate": true,
+      "pass": true
+    }
+  ],
+  "affected_qa_status_selection_tests": [
+    {
+      "case": "actual",
+      "ids": [
+        "SU-000874"
+      ],
+      "pass": true
+    },
+    {
+      "case": "canonical",
+      "ids": [
+        "SU-000874"
+      ],
+      "pass": true
+    },
+    {
+      "case": "reverse",
+      "ids": [
+        "SU-000874"
+      ],
+      "pass": true
+    }
+  ],
+  "synthetic_existing_narrow_qa_assertion": {
+    "accept_exact_SU874": true,
+    "reject_wrong_id": true
+  },
+  "selected_rows_load_lines": [
+    1514,
+    1514,
+    1515,
+    1546
+  ],
+  "real_prepare_calls": 0,
+  "real_qa_calls": 0,
+  "formal_writes": 0,
+  "source_corpus_reads": 0,
+  "source_rehash_calls": 0,
+  "limits": [
+    "No full prepare/apply or actual QA was run.",
+    "No frozen P/C/A, literary text, source content or source index was read or changed.",
+    "No cold/native admission, old suite, whole repository mirror, commit or remote action."
+  ],
+  "pass": true
+}

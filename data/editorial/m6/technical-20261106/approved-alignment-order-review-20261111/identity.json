@@ -1,0 +1,66 @@
+{
+  "format": "independent-approved-alignment-order-technical-review/v1",
+  "reviewer_task_id": "/root/continue_m6_correction/review_v07_alignment_order",
+  "formal_writer_task_id": "/root/continue_m6_correction",
+  "created_at": "2026-11-11T16:36:10Z",
+  "verdict": "PASS",
+  "scope": "exact five-byte candidate only; no literary acceptance or actual prepare/QA/apply attestation",
+  "candidate_applied_by_reviewer": false,
+  "candidate_identities": {
+    "before_bytes": 106057,
+    "before_sha256": "3494b85f7955b863dc761d29bfeece0d6acc68166a2a5a1e291a96a413583b5e",
+    "candidate_bytes": 106062,
+    "candidate_sha256": "d40d8245db018d61631b1ce0618d950098e264b2a69d5f522b7892a7b20151e8",
+    "patch_sha256": "13cf7f748af9c121b6e02c823548a5a8c92c76a6a921c39c7fb9dbaec6b57a13",
+    "candidate_json_sha256": "48f7ae331ced14d3d9743fe96d6dec5e825324e850b697ff7d389da6c388b00c"
+  },
+  "input_locations": {
+    "receiver_relative_to_checkout_parent": "volume-scope-candidate-20261110/receive_volume.py",
+    "candidate_relative_to_checkout": "data/editorial/m6/technical-20261106/approved-alignment-order-candidate-20261111",
+    "actual_alignment_metadata_relative_to_checkout": "data/alignment/status.tsv"
+  },
+  "checks": {
+    "alignment_predicate_cases": 11,
+    "affected_status_selector_cases": 3,
+    "synthetic_narrow_qa_assertion_cases": 2,
+    "exact_patch_and_hashes": true,
+    "only_one_ast_change": true,
+    "fixed_unique_scope_count_231": true,
+    "selected_rows_downstream_no_positional_dependency": true,
+    "all_final_tests_passed": true
+  },
+  "real_operations": {
+    "prepare_calls": 0,
+    "qa_calls": 0,
+    "apply_calls": 0,
+    "formal_writes": 0,
+    "source_corpus_reads": 0,
+    "source_rehash_calls": 0,
+    "old_suite_runs": 0,
+    "cold_native_runs": 0,
+    "remote_operations": 0
+  },
+  "artifacts": [
+    {
+      "path": "data/editorial/m6/technical-20261106/approved-alignment-order-review-20261111/review.md",
+      "bytes": 5922,
+      "sha256": "ad58787afe3441b112baa19c12110c60314a82cf90a918881a79270cc8b7388d"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/approved-alignment-order-review-20261111/test_predicate.py",
+      "bytes": 11075,
+      "sha256": "c2a1c2365ba6f416e44cfe6727fbcdf589b830ee3319b9e06f5aa680ef6427ae"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/approved-alignment-order-review-20261111/test-results.json",
+      "bytes": 3965,
+      "sha256": "0606a43060bf9236a47ad5adfb893d0443ed194dae094dc05caf9cbb74f9d98d"
+    }
+  ],
+  "limits": [
+    "No full prepare/apply or actual QA was run.",
+    "No frozen P/C/A, literary text, source content or source index was read or changed.",
+    "No cold/native admission, old suite, whole repository mirror, commit or remote action."
+  ],
+  "harness_note": "First local harness evaluation failed on eval comprehension namespace; harness only corrected; final run exit 0."
+}
