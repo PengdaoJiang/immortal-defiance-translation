@@ -756,3 +756,5 @@ Drive新增量cut4e31f1e6e749c865e12712bae3c9e3fe0830786e已上传并完整raw�
 本cut含1690单元98366源段、2049en/19整注新增、7已批卷，V07两族名approved successor已闭合，V09新增1253段已装；V11完成C/V13整卷P/V08原新P真实view及技术r1明确BLOCKED证据保留。进行中的未冻C view/A/r2不冒已备。项目根/备份父/新文件均同一sole-owner私有，无共享变化；临时下载bundle验证文件未留重复pack。无全源重hash、全库QA、cold/native、全历史镜像或GitHub上传。
 
 V08 strict两组件r2经同一独立技术审相关差分与实际新P/C metadata核验PASS，已按exactSHA应用receiver0608c4e2a45aa13fa0b7c2b05003e6f63131e30367cc3f4f9602f8209b766a15；不重跑无关suite，尚无V08真实prepare/QA/整卷安装。V11同一真实C本人另冻两个仅root的component32/component1接收视图，原C全部字段与同三子件原样直引，只增明确组件绑定与视图时点，未复制input或改core reader；A增读metadata不重做1371文学阅读。V10新P `/root/continue_m6_correction/produce_v10_1532_1555`接24新单元完整双语及另轮英语，当前未冻，未加计覆盖。
+
+V12新P `/root/continue_m6_correction/produce_v12_1881_1904` 已按24新单元启动，未冻未加计。受控volume receiver仅加V13既有volume selector，rolling helper仅加1532–1555/1881–1904两行配置，逆替换逐byte还原此前准确代码；全部P/C/A/实际scope/subject/QA/写集和回滚逻辑未变，不重跑旧suite，不由配置新增接受。准确身份见technical-20261106/continued-scope-bindings-20261111/identity.json。
