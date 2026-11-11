@@ -1,0 +1,45 @@
+--- receive_volume.py.before
++++ receive_volume.py.after
+@@ -1367,6 +1367,31 @@
+     return control, bases, identities, old_raw, m4
+ 
+ 
++def narrow_producer_confirmed(producer, expected_producer):
++    # Existing string attestation remains accepted. The observed frozen P uses
++    # structured self-attestation; exact role/output/input bytes remain pinned.
++    confirmation = producer.get('producer_confirmation')
++    if type(confirmation) is str:
++        return bool(confirmation.strip())
++    if type(confirmation) is not dict:
++        return False
++    return (confirmation.get('confirmed_by') == expected_producer and
++            confirmation.get('author') == expected_producer and
++            all(confirmation.get(key) is True for key in (
++                'complete_own_three_final_children_personally_read_before_first_freeze',
++                'complete_affected_title_and_unit_notes_read',
++                'exact_two_after_strings_confirmed',
++                'no_literary_candidate_change_after_final_English_round',
++                'unchanged_valid_whole_volume_P_C_A_reading_and_judgments_inherited_not_reassigned',
++                'full_scope_subject_calculation_is_identity_not_literary_reading')) and
++            confirmation.get('whole_volume_13152_English_reread_by_this_author') is False and
++            all(type(confirmation.get(key)) is int and confirmation[key] == 57 for key in (
++                'complete_affected_SU874_bilingual_paragraphs',
++                'separate_final_candidate_SU874_English_paragraphs')) and
++            type(confirmation.get('complete_own_three_final_children_readback_scope')) is str and
++            bool(confirmation['complete_own_three_final_children_readback_scope'].strip()))
++
++
+ def narrow_roles(snapshot, repo, governance):
+     roots = []
+     for index, role in enumerate(CONTRACT['roles']):
+@@ -1386,8 +1411,8 @@
+              'receipt predates role freeze')
+         roots.append(root)
+     producer = roots[0]
+-    need(producer.get('frozen') is True and type(producer.get('producer_confirmation')) is str and
+-         producer['producer_confirmation'].strip(), 'actual first-frozen narrow P confirmation required')
++    need(producer.get('frozen') is True and narrow_producer_confirmed(producer, ROLE_IDS[0]),
++         'actual first-frozen narrow P confirmation required')
+     digest = governance._parse_dossier_subject_sha256(json.dumps(producer, ensure_ascii=False),
+         suffix='.json', expected_producer_task_id=ROLE_IDS[0])
+     need(digest == FINAL_SUBJECT and producer.get('scope') == CONTRACT['scope'] and
