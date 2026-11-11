@@ -1,0 +1,17 @@
+{
+  "format": "selected-prepare-pre-QA-failure/v1",
+  "writer": "/root/continue_m6_correction",
+  "recorded_at_utc": "2026-11-11T19:37:53.787791+00:00",
+  "base_commit": "0e2a78d1d59d438d583249c45ef718403b1383e8",
+  "actual_final_A_view": "data/editorial/m6/v12/adjudication-1905-1928-reception-view-v2-20261111/output-locks.json",
+  "A_view_sha256": "4bc86480abfe8d923d56ff07dbbfd204030606880d8eda1f7389198bfcee9173",
+  "failed_check": "C-to-P locked identity correspondence",
+  "location": "combined_adjudication.py:82 via _counter_producer",
+  "reason": "Actual C root already records exact P identity under reviewed_producer but lacks canonical top-level producer_task_id.",
+  "prepared_directory_exists": false,
+  "QA_calls": 0,
+  "formal_writes": 0,
+  "uncertain_operation": false,
+  "correction_requested": "Same actual C creates one root-only canonical identity view with all original outputs unchanged; same actual A then consumes it with a root-only view, no literary reread or core change.",
+  "intermediate_shape_issue_caught_without_prepare": "Original A direct_P_C_inputs eight role-tagged artifact rows were represented by same author as canonical one-component declared dependency selection in v2 before this attempt."
+}
