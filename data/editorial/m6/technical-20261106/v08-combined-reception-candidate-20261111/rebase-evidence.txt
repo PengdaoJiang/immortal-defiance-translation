@@ -1,0 +1,15 @@
+Previous base reconstructed by reversing only the exact parent-reviewed approved-alignment-order candidate patch; reconstructed SHA equals previously inspected 3494 baseline.
+Old base bytes=106057 SHA256=3494b85f7955b863dc761d29bfeece0d6acc68166a2a5a1e291a96a413583b5e
+New base bytes=106062 SHA256=d40d8245db018d61631b1ce0618d950098e264b2a69d5f522b7892a7b20151e8
+V08 build reads exact new base, does not install or overwrite it, and preserves this correction.
+--- 3494-original-base
++++ d40d-current-reviewed-base
+@@ -1511,7 +1511,7 @@
+          [[r['paragraph_id']] for r in selected['paragraphs']], 'complete one-to-one affected paragraph order')
+     status_rows = p._read_exact_tsv_rows(live(repo, STATUS), STATUS_HEADER, label='approved alignment')
+     selected_rows = [r for r in status_rows if r['source_unit_id'] in UNIT_IDS]
+-    need(len(selected_rows) == COUNTS['units'] and [r['source_unit_id'] for r in selected_rows] == UNIT_IDS and
++    need(len(selected_rows) == COUNTS['units'] and {r['source_unit_id'] for r in selected_rows} == set(UNIT_IDS) and
+          all(r['translation_status'] == 'approved' and r['volume_id'] == VOLUME_ID for r in selected_rows),
+          'entire original scope alignment must already be approved')
+     need(json_bytes(control, snapshot.read(CONTROL)) == snapshot.read(CONTROL),
