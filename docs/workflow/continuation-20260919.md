@@ -723,4 +723,8 @@ V07新真实C `/root/continue_m6_correction/review_v07_clan_correction`已冻结
 
 V09 `/root/continue_m6_correction/adjudicate_v09_1371_1394`进行1253段独立A；V11 `/root/continue_m6_correction/review_v11_1652_1675`进行1371段C，已报1659P17把身前人写作man的具体必修，待真实窄P后同C补读首冻；V13 `/root/continue_m6_correction/produce_v13_whole_volume`进行5141段整卷P。以上均实际Astra/xhigh，不继承未冻旧作者读量。
 
-V07受控approved-narrow实际P结构确认与旧str字段存在两处表示差异（receiver与既有subject parser）；首receiver-only候选不足，未应用。r2候选只兼容准确真实author、全scope/旧新subject/两锚57段/结构确认，独立技术C `/root/continue_m6_correction/review_confirmation_compatibility`正在审。旧文学原件不重签，不降approved绕过。未执行真实prepare/QA或正式窄安装；当前正式1666/97113、2025en/19整注新增、7注册卷及V07已知两处条件保持。
+V07受控approved-narrow实际P结构确认与旧str字段存在两处表示差异（receiver与既有subject parser）；首receiver-only候选不足、未应用且保留。准确r2经独立技术C `/root/continue_m6_correction/review_confirmation_compatibility` 91项有界核验通过，已逐byte应用并提交dc7edb449，不重跑同态旧suite。新真实A已首冻并完整接收，两处完整after原样接受，0新必修/hold；仅SU874受影响57段进入待执行首次QA，全卷旧批准有效。旧文学原件不重签，不降approved绕过；尚未正式窄安装。当前正式1666/97113、2025en/19整注新增、7注册卷不冒前进。
+
+V08新独立窄C `/root/continue_m6_correction/review_v08_name_repairs` 已首冻，实读31双语及31另轮最终英语，四完整after原样建议采用，0新必修/hold；旧8与新4保持不同真实P/C组件。新整卷A接准确合成，不继承未冻旧A读量。现单组件volume reader需要有界两组件兼容，技术候选 `/root/continue_m6_correction/prepare_v08_combined_reception` 仅写候选不应用、不代文学确认；保留全scope/subject/实际作者和既有效读责，不重签或镜像整链。
+
+V11原C已完成1371双语及1371最终英语，1659P17性别误指为唯一必修，明确未冻结检查点留原域。真实新窄P `/root/continue_m6_correction/produce_v11_gender_repair` 处理后，同一C补读准确差分并首次冻结；不把检查点冒通过。
