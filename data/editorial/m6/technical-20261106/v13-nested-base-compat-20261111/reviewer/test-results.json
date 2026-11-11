@@ -1,0 +1,208 @@
+{
+  "reviewer_task_id": "/root/resume_m6_and_backup/review_v13_nested_base",
+  "methods": 7,
+  "failures": 0,
+  "errors": 0,
+  "success": true,
+  "cases": [
+    {
+      "case": "nonempty patch list positive; byte/roles/provenance/no-full-read/no-old-Git",
+      "expected": "accept",
+      "actual": "accept"
+    },
+    {
+      "case": "A/P legitimately select changed current bytes, nested still old",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "V04 current target base identity mismatch"
+    },
+    {
+      "case": "nested-bytes-bool",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "nested base_target content and Git identity types"
+    },
+    {
+      "case": "nested-unknown-key",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "exact V13 nested base_target fields required"
+    },
+    {
+      "case": "unknown-base-field",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "complete unmixed observed V13 nested source/base identity fields required"
+    },
+    {
+      "case": "matching-flat-alias",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "complete unmixed observed V13 nested source/base identity fields required"
+    },
+    {
+      "case": "matching-patch-alias",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "complete unmixed observed V13 nested source/base identity fields required"
+    },
+    {
+      "case": "source-line-bool",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "nested source paragraph, line, hash, target and patch identity types"
+    },
+    {
+      "case": "nested-commit-bool",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "nested change, target and delta base revision provenance conflict"
+    },
+    {
+      "case": "missing-source-patches",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "complete unmixed observed V13 nested source/base identity fields required"
+    },
+    {
+      "case": "missing-base-target",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "complete observed V04 source/base identity fields or V12 flat source/base identity fields required"
+    },
+    {
+      "case": "paragraph-hash",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "source paragraph anchor mismatch"
+    },
+    {
+      "case": "unit-hash-is-not-paragraph",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "source paragraph anchor mismatch"
+    },
+    {
+      "case": "reordered-patches",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "explicit source patch identity mismatch"
+    },
+    {
+      "case": "unknown-patch",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "explicit source patch identity mismatch"
+    },
+    {
+      "case": "different-TID",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "exact target and source binding"
+    },
+    {
+      "case": "different-paragraph",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "exact target and source binding"
+    },
+    {
+      "case": "wrong-line",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "explicit source line mismatch"
+    },
+    {
+      "case": "admission guard/index disagreement",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "snapshot admission correspondence"
+    },
+    {
+      "case": "selected synthetic paragraph bytes corrupted",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "selected source bytes changed"
+    },
+    {
+      "case": "unknown external index identity",
+      "expected": "reject",
+      "actual": "reject"
+    },
+    {
+      "case": "delta edited without exact new P/C/A locks",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "selected direct input changed: fixture/old/P/changes.json"
+    },
+    {
+      "case": "wrong typed before despite complete nested identity",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "exact typed before content"
+    },
+    {
+      "case": "nested view cannot claim flat unit-note protocol",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "exact unit-note replacement fields; no segment/title/alias fields"
+    },
+    {
+      "case": "real Snapshot guard admitted reference-only and unauthenticated no fallback",
+      "expected": "accept-admitted/reject-full-read/reject-unadmitted",
+      "actual": "accept-admitted/reject-full-read/reject-unadmitted"
+    }
+  ],
+  "format": "v13-nested-base-compat-independent-C-results/v1",
+  "case_records": 25,
+  "first_run": true,
+  "seconds": 0.127,
+  "test_program_identity": {
+    "filename": "check_nested.py",
+    "bytes": 10002,
+    "sha256": "076678f25a45c387752a908cecb14ff699674df2da712f7ac202fd82be09f615",
+    "retention": "Disposable synthetic reviewer scratch outside checkout; durable case outcomes and scope are recorded here. No downstream runtime dependency."
+  },
+  "independent_execution": {
+    "methods": 7,
+    "case_records": 25,
+    "passes": 25,
+    "failures": 0,
+    "errors": 0,
+    "mode": "python -B; existing tiny Fixture plus independent mutations; all temporary source bytes under external reviewer scratch; candidate imported by path without copying project"
+  },
+  "reused_producer_results": {
+    "new_tiny_methods": 19,
+    "selected_old_methods": 17,
+    "status": "Recorded producer passes inherited after full locked test/log review, not rerun by C",
+    "early_fixture_failures": "Two disclosed producer fixture-only failures retained; independent C first run passed"
+  },
+  "exact_patch_reconstruction": true,
+  "formal_reader_matches_locked_before": true,
+  "code_review": {
+    "blocking_findings": 0,
+    "candidate_changes": "58 insertions: local nested memory view and one accepted-change entry call; no source guard/index/read/content semantics modifications",
+    "unknown_scope": "Exact nested five-key descriptor and unknown base identity fields fail closed; documentary source text remains non-authoritative, not generalized schema support",
+    "nonblocking_findings": [
+      {
+        "id": "DOC-1",
+        "target": "producer/commands.md lines 26-42",
+        "finding": "Printed old-test selectors repeat the final method component. This literal command is not runnable as printed.",
+        "minimal_correction": "For each selector use module.Class.method once, matching the named methods in selected-regressions.log. This C addendum records the correction without rewriting frozen producer bytes.",
+        "impact": "Documentation reproducibility only. P final 17-method log is a recorded producer result, not independently rerun or claimed as shell-transcript proof."
+      }
+    ]
+  },
+  "real_scope_reader_runs": 0,
+  "real_scoped_QA_runs": 0,
+  "real_source_reads_or_hashes": 0,
+  "full_test_runs": 0,
+  "full_corpus_QA_runs": 0,
+  "cold_runs": 0,
+  "native_runs": 0,
+  "git_operations": 0,
+  "formal_code_or_prose_modified": false,
+  "frozen_literary_outputs_modified": false,
+  "literary_approval": false,
+  "formal_installation": false
+}

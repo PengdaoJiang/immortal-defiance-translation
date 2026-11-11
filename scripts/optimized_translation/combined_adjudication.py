@@ -349,6 +349,63 @@ def _retained_scope(snapshot, declaration, bases, poutputs, pedges, cedges, delt
 
 
 
+def _nested_base_view(change, delta_revision):
+    """Read only the complete observed V13 nested identity group in memory.
+
+    The frozen delta remains authority; this view reuses the existing exact
+    current-base and authenticated selected-paragraph checks without changing
+    its bytes, role responsibility or delta path/pointer provenance.
+    """
+    if 'base_target' not in change:
+        return change
+    required = {'path', 'source_paragraph_ids', 'source_line',
+                'source_critical_sha256', 'source_patch_ids',
+                'target_segment_id', 'base_git_revision', 'base_target'}
+    aliases = {'source_anchors', 'sourceIDs', 'source_ids', 'paragraph_id',
+               'patch_ids', 'source', 'target', 'target_baseline',
+               'target_segment_ids'}
+    b.need(required <= change.keys() and not (aliases & change.keys())
+           and not any(key.startswith('base_') and key not in
+                       {'base_git_revision', 'base_target'} for key in change),
+           'complete unmixed observed V13 nested source/base identity fields required')
+    descriptor = change['base_target']
+    b.need(type(descriptor) is dict and set(descriptor) ==
+           {'commit', 'path', 'git_blob', 'bytes', 'sha256'},
+           'exact V13 nested base_target fields required')
+    b.need(type(change['base_git_revision']) is str
+           and b.OID.fullmatch(change['base_git_revision'])
+           and change['base_git_revision'] == delta_revision
+           and type(descriptor['commit']) is str
+           and b.OID.fullmatch(descriptor['commit'])
+           and descriptor['commit'] == change['base_git_revision'],
+           'nested change, target and delta base revision provenance conflict')
+    b.need(type(change['path']) is str and TARGET.fullmatch(change['path'])
+           and type(descriptor['path']) is str
+           and descriptor['path'] == change['path'],
+           'nested base_target exact change path mismatch')
+    b.need(type(descriptor['git_blob']) is str
+           and b.OID.fullmatch(descriptor['git_blob'])
+           and type(descriptor['bytes']) is int and descriptor['bytes'] >= 0
+           and type(descriptor['sha256']) is str
+           and HEX64.fullmatch(descriptor['sha256']),
+           'nested base_target content and Git identity types')
+    source_ids, patches = change['source_paragraph_ids'], change['source_patch_ids']
+    b.need(type(source_ids) is list and len(source_ids) == 1
+           and type(source_ids[0]) is str and bool(source_ids[0])
+           and type(change['target_segment_id']) is str
+           and bool(change['target_segment_id'])
+           and type(change['source_line']) is int and change['source_line'] > 0
+           and type(change['source_critical_sha256']) is str
+           and HEX64.fullmatch(change['source_critical_sha256'])
+           and type(patches) is list
+           and all(type(value) is str and bool(value) for value in patches)
+           and len(set(patches)) == len(patches),
+           'nested source paragraph, line, hash, target and patch identity types')
+    return {**change, 'base_git_blob': descriptor['git_blob'],
+            'base_file_bytes': descriptor['bytes'],
+            'base_file_sha256': descriptor['sha256'], 'patch_ids': patches}
+
+
 def _git_show_target(snapshot, descriptor, current_base, selected):
     """Observed V03 historical reader is provenance, not an old-object dependency.
 
@@ -618,6 +675,7 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         for pointer in accepted:
             change = changes[int(CHANGE.fullmatch(pointer)[1])]
             b.need(type(change) is dict, 'change record')
+            change = _nested_base_view(change, delta.get('base_git_revision'))
             v04_fields = {'source_anchors', 'base_git_revision', 'base_file_bytes', 'base_file_sha256'}
             b.need(not any(key.startswith('base_file_') and key not in v04_fields for key in change), 'unsupported explicit base file identity field')
             if set(change) & v04_fields:
