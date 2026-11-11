@@ -1,0 +1,17 @@
+{
+  "format": "m6-parent-contract-timestamp-preflight/v1",
+  "base_commit": "935387a64b2ea91fd1ec3b62c72adf074c2f74e2",
+  "failed_contract_sha256": "e2357a0eda175219a67140165a18605fcb32f2a25340c3a28e63ac58a364ea4e",
+  "error": "created_at must be UTC RFC-3339 with seconds",
+  "cause": "Parent used seconds with +00:00; the existing receipt registry requires seconds with literal Z.",
+  "correction": "Parent contract created_at=2026-11-11T18:13:12Z; no reader or literary changes.",
+  "QA_calls_before_failure": 0,
+  "formal_writes_before_failure": 0,
+  "actual_full_scope_source_read_occurred": true,
+  "failed_staging_bytes": 3904477,
+  "successful_staging_bytes": 8694799,
+  "staging_not_added_to_Git": true,
+  "no_cleanup_authorized_or_attempted": true,
+  "final_QA_calls_total": 1,
+  "apply_QA_calls": 0
+}
