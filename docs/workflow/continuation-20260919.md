@@ -742,3 +742,9 @@ V07首次真实prepare在原alignment物理行序检查拒绝，actual231行均a
 真实独立P/C/A24单元1253段已按累计22一次准确安装，1231留段、24题与unit.notes、26完整段注/1227缺键全部保留。四项Inner Realm后继有效，Gate of Emptiness现行选择未误改；1370非帝旨接口、1375同瓶黑/紫源面、1390一次吞饮相当三口的上游说明错误由实际A明确排除，正确正文未据错误摘要改动。首prepare在metadata双选择键歧义处、QA前拒绝，原A本人另做一键名接收view，旧冻结四件不改，不重复1253文学阅读。成功prepare一次1253段QA零错误/警告，install新增QA0。累计1690单元98366段（81.50%）、2049en/19整注新增，其余题注分账保持；7正文卷批准，M6未完成，M7未启。
 
 当前新就绪：V11真实C已首冻接受原32+窄P新1，1659P17必修关闭，待新独立整片A；V13真实整卷P已首冻5141最终英语及必要中文、5en提案/84旧after保留，待独立整卷C。V08真实wholeA继续8+4合成终读，原新P本人补准确继承view，技术两组件候选独立审进行；未将未装提案加计落稿。GitHub不主动上传，Drive按原频率下一增量。
+
+### 2026-11-11 当前真实下游及有界技术返修
+
+V11 `/root/continue_m6_correction/adjudicate_v11_1652_1675`已接原32+新1与同一完整C，实际1371双语及另轮英语A进行；V13 `/root/continue_m6_correction/review_v13_whole_volume`已接真实5141段整卷P及5提案/84旧after继承，独立整卷C进行。V08 `/root/continue_m6_correction/adjudicate_v08_whole_volume`实际整卷终读进行；新窄P本人full-governed-subject继承view已冻，不改变26/26实际读责或旧8作者，原新C正读准确view并写自己的31/31继承view。
+
+V08两组件技术r1独立审BLOCKED两处明确metadata边界：final A不能早于所选新C首冻；新C若有subject_sha256必须与candidate一致。普通/V07/apply函数和全scope/notes/254retention/三primaryreceipt及五实际身份检查保持。原作者只另写r2两处差分，旧r1与独立审原件不改，原审随后只复核相关差分；尚未应用V08候选，不把有界测试当真实prepare/QA或文学批准。现实际1690单元98366段、2049en/19整注、7卷已批，V07两族名缺陷已闭合。GitHub无上传、native非当前、M6未完/M7未启。
