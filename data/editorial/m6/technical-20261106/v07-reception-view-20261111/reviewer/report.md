@@ -1,0 +1,43 @@
+# V07 同一真实文学A接收视图：独立技术C
+
+结论：支持本次不可变metadata视图，未发现必修。仅支持既有receiver表示兼容及原判断保真，不替文学A签署，不声称已prepare、QA或安装。
+
+## 输入与责任
+
+审查者：/root/resume_m6_and_backup/review_v07_reception_view。唯一正式出口仍/root/resume_m6_and_backup；已读AGENTS及当前continuation有效边界，不派生、不写受控代码/正文/旧冻件/Git/远端。
+
+钉定新视图提交26d633dd1473c0806c821e222a6f972784122828。执行检查前后观察HEAD均为7915e74f01c739f9d99f62fdc8e121d88cab5c0a；并列记录，不把别域提交当作输入变化或重验全库理由。
+
+原真正文学A/root/resume_m6_and_backup/adjudicate_v07_whole_volume及其P/C实际身份、TR-V07/SU644–874/full-context、规范完成但未安装status完全相同。原阅读revision 08a8ebdef68f5f936ffe63fa6a29b3bcc7f42c6d、文学首冻2026-11-11T10:11:39.096332+00:00未改；新a715a07d2460493907790c26f1b0504faea27878及10:20:56.635786仅为metadata视图。原四件精确身份受新input/root明确继承，原阅读13152英语/195critical/P5C4/16片A和安装/29完整M5注不伪称重读。
+
+## 已核同值及有限读取
+
+新旧candidate整个对象同值：只有whole_volume26一个component，P/C根身份不变，accepted_change_pointers恰为/changes/0..25；最终delta仍原30580B/26项。两subject保持：installed 809CD3A4DFBB9A4E3D9421CEA74B0AC5ED8B4D43C40E59810DF5794A8CAA9DA2；candidate 6252A5DA157D2E60B8B7624E2F5A47BAEB7DEFB8B299033764662E498F92E50B。231 BASE清单、source_inputs、643/875接口、direct_P_C_inputs及重建描述逐项同值；P input BASE表亦同值。未重新读取231份目标文件或计算subject。
+
+实际解析18个C指名旧delta的数组/选择与地址元数据，未hash18旧delta或展开旧文学全链。18个根实际均为object，数组均在/changes；352原选择严格分为350唯一en＋704题index0＋757P57完整notes index0。新18列表保原容器身份与顺序，仅这2项退出en-only列表，另以确切容器/数组index/目标pointer单列保留；题容器和原空末容器仍有空选择行，未静默丢操作。350个实际path/pointer/TID/sourceID元数据经现有pure retained_address接受；其文档为ID-only合成载体，不是当前正文验证。
+
+原A第4节正文1305字符完整逐字包含于新MD#s657p62。旧delta/changes/1的完整after及最终P/changes/12完整after分别精确出现在旧/新A载体；新before等于旧after，整段仅Land of Yao Spirits→Yao-Spirit Lands，完整stones句原样。349完整留文＋1后继及2非en完整保真的实际当前值结论继承有效原A，未额外重跑350 current-body比较；正式prepare仍需既有完整对象census。
+
+源只读既有认证index539241B，SHA 9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca；源容器与patch/原小说guard只核钉定Git blob标识。源容器/原小说全文读取与hash为0，无源重建。旧delta解析包含其已有字段；有限初始抽样输出亦带出部分既存critical字串，未另取中文源、未据此作文学判断或扩大中文阅读。
+
+## 实际反例与接收限制
+
+4个实际选择元数据变体均按预期拒绝：越界index、重复index、704题混入、删除657。原receiver纯函数AST的2-en小模型通过1正例、拒绝8反例：越界、重复、notes混入、后继丢失、缺精确后继处分、缺当前A自有carrier、错误excerpt、旧C selected_indices格式。实际异常消息见results.json，共12拒绝/1接受，不泛称全套全绿。
+
+receiver67279B/SHA e91bb90a840f62facc93b3b8bdac1174a0d9505766fb03d1a83979ff8026f687保持；WRITER为当前唯一主任务，V07为已有literal登记。新标准list/array_locator/selected_array_indices可直接由既有verify_retained_afters消费，空索引合法，无需修改代码。正式contract需retained_selection={role_input_index:2,pointer:/retained_en_selection}，retained_installed_afters=350；唯一superseded_afters指定旧652–659 delta index1及新A自有adjudication.md的确切完整判断excerpt。
+
+保留既有限制：receiver仍en-only，不把独立题注直接送入该函数；题注完整值由原A独立保留处分及唯一正式prepare的完整对象census保护。tiny transport是mock，不证明真实snapshot身份或正文/source当前值。未执行configure整契约、真实reader/prepare/apply、QA/native/cold、全套/全库测试、231正文或350 after全量复核，未新增文学判断、收据或安装。
+
+## 精确主输入
+
+路径均在data/editorial/m6/v07/：
+- 原A root：11426B，24d05252cf138b15694bafcff39167bf2744968f4264b6e7fd7adf4c6f275e60。
+- 新A root：13880B，1698399897436efd61f2110ee6339967dc45d72103e737cfed5be0fd33443700。
+- 新input：76009B，4f8bf0592754f520e89f231f6a36030a20d63fca304412424caceccdadf79e48。
+- 新adjudication：4684B，f960768ab7b13fdefbc3d39ffe47b7529b0e64eff219decda29c5c3e704254f4。
+- 新reading-scope：2920B，a0fe67de824c78584eb015bc2c68b637416dd814f2abbf06d294180aee5bc312。
+- 最终P root：9173B，55fc8ac3f67dab5fd17f6ec7a072c5e4d0feae2f4249e144f6899a5e0c192d39。
+- 实际C root：13391B，ae99b3530a63e0dce9ae9bdb033b71b3beb046b0af6e2c896bbe793239db74d0。
+- 最终26 delta：30580B，74c3e05569b277a7855059ed428c2c2f64af20d20df6d77665245650bc2d7869。
+
+同域input-locks.json记录13份有限角色文件精确身份；results.json记录全部反例实际异常与认证源blob。复现脚本仅位于R.parent/v07-reception-view-check-20261111/review_metadata.py，不写受控代码。不建议因未变文件再次运行本审查；后续只由唯一出口正常正式prepare。
