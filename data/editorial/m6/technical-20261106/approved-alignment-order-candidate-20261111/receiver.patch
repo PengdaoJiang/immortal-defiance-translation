@@ -1,0 +1,11 @@
+--- receive_volume.py
++++ receive_volume.py
+@@ -1511,7 +1511,7 @@
+          [[r['paragraph_id']] for r in selected['paragraphs']], 'complete one-to-one affected paragraph order')
+     status_rows = p._read_exact_tsv_rows(live(repo, STATUS), STATUS_HEADER, label='approved alignment')
+     selected_rows = [r for r in status_rows if r['source_unit_id'] in UNIT_IDS]
+-    need(len(selected_rows) == COUNTS['units'] and [r['source_unit_id'] for r in selected_rows] == UNIT_IDS and
++    need(len(selected_rows) == COUNTS['units'] and {r['source_unit_id'] for r in selected_rows} == set(UNIT_IDS) and
+          all(r['translation_status'] == 'approved' and r['volume_id'] == VOLUME_ID for r in selected_rows),
+          'entire original scope alignment must already be approved')
+     need(json_bytes(control, snapshot.read(CONTROL)) == snapshot.read(CONTROL),

@@ -728,3 +728,5 @@ V07受控approved-narrow实际P结构确认与旧str字段存在两处表示差�
 V08新独立窄C `/root/continue_m6_correction/review_v08_name_repairs` 已首冻，实读31双语及31另轮最终英语，四完整after原样建议采用，0新必修/hold；旧8与新4保持不同真实P/C组件。新整卷A接准确合成，不继承未冻旧A读量。现单组件volume reader需要有界两组件兼容，技术候选 `/root/continue_m6_correction/prepare_v08_combined_reception` 仅写候选不应用、不代文学确认；保留全scope/subject/实际作者和既有效读责，不重签或镜像整链。
 
 V11原C已完成1371双语及1371最终英语，1659P17性别误指为唯一必修，明确未冻结检查点留原域。真实新窄P `/root/continue_m6_correction/produce_v11_gender_repair` 处理后，同一C补读准确差分并首次冻结；不把检查点冒通过。
+
+V07首次真实prepare在原alignment物理行序检查拒绝，actual231行均approved且完整，首行652是保留的历史排布而非644。尚未建prepared目录、QA0、正式写0；并非文学或内容冲突。不重排台账，最小候选只将有序判等改成count加exact-ID-set，独立技术C审后再用新contract重试。V09新真实A已首冻接受累计22/1231留，1253双语及1253最终英语、26整注/1227缺键完整；本地接收随后进行。V11新窄P1en首冻，原32另计；同C补读中，已被P锁定的未冻检查点保原字节，最终读域另写final-reading-scope，不破坏直接依赖。
