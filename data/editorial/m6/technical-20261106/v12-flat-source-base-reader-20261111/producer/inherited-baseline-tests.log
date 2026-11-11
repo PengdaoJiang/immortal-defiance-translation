@@ -1,0 +1,22 @@
+Focused inherited suites: test_combined_adjudication + test_v07_anchor_format
+89 tests; 88 passed; 1 pre-existing message-regex failure.
+
+======================================================================
+FAIL: test_binding_field_operation_rejected (test_combined_adjudication.CombinedReaderTests.test_binding_field_operation_rejected)
+----------------------------------------------------------------------
+mainline_bridge.Rejected: scoped segment content or exact unit-note replacement only
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 426, in test_binding_field_operation_rejected
+    self.reject(f, 'segment content only')
+  File "[historical staging path omitted]", line 184, in reject
+    with self.assertRaisesRegex(b.Rejected, text or '.'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "segment content only" does not match "scoped segment content or exact unit-note replacement only"
+
+----------------------------------------------------------------------
+Ran 89 tests in 0.421s
+
+FAILED (failures=1)

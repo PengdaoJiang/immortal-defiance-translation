@@ -1,0 +1,95 @@
+{
+  "reviewer_task_id": "/root/resume_m6_and_backup/review_v12_flat_reader",
+  "status": "passed independent technical review for the exact candidate and observed bounded protocol; not installed",
+  "head": "feb1050529e5c2490b88b62e5b13a8d07982abfe",
+  "base_module_sha256": "ce4a0f54b5579a3e2b3a0e86f3055d4707b697ee9136719d1a57e8554707514e",
+  "patch_sha256": "57e3dae9bb3ee0d11b7c31d1ebe4295f276c50071a3bf2d7a44cb8c3ca93fee0",
+  "candidate_sha256": "865e3028179aa896917cc81f5eb1c0c5447b2ff412a1a50d2f971b31cd4cdd94",
+  "independent_patch_replay": {
+    "fuzz": 0,
+    "exact_candidate_bytes_match": true,
+    "only_one_module_copied": true
+  },
+  "independent_boundary_tests": {
+    "tests": 14,
+    "passed": 14,
+    "failed": 0
+  },
+  "producer_focused_tests_independently_rerun": {
+    "tests": 23,
+    "passed": 23,
+    "failed": 0
+  },
+  "inherited_original": {
+    "tests": 100,
+    "passed": 99,
+    "failed": 1
+  },
+  "inherited_candidate": {
+    "tests": 100,
+    "passed": 99,
+    "failed": 1
+  },
+  "preexisting_failure": "test_binding_field_operation_rejected: obsolete message regex; prohibited operation correctly rejected in both original and candidate",
+  "actual_reader": {
+    "calls": 2,
+    "source_range_reads_per_call": 1,
+    "source_selected_bytes_per_call": 610314,
+    "total_selected_source_bytes": 1220628,
+    "components": 2,
+    "scope_units": 16,
+    "paragraphs": 879,
+    "changes": 8,
+    "en_replacements": 7,
+    "missing_note_additions": 1,
+    "in_memory_payloads": 5,
+    "exact_changed_set_and_all_target_documents_match": true,
+    "protected_files": 37,
+    "protected_originals_match_selected_Git_and_remain_unchanged": true
+  },
+  "not_run": [
+    "formal entry.prepare",
+    "scoped QA",
+    "candidate_tree or prepare_tree",
+    "Git installation",
+    "native or cold",
+    "whole-source hashing or admission",
+    "fullbook or full-history replay",
+    "remote upload"
+  ],
+  "limits": "Exact module/delta/A/source/target identities only. No literary judgment, approval, re-signing or installation. Existing regex-only test debt remains. Sole writer must run applicable formal scope steps after applying.",
+  "artifacts": {
+    "data/editorial/m6/technical-20261106/v12-flat-source-base-reader-20261111/reviewer/actual-reader-result.json": {
+      "bytes": 6052,
+      "sha256": "32d0cfec5cd47a4053212a4ba937a5858c97d4629c1e45e5657c2b1c9e677955"
+    },
+    "data/editorial/m6/technical-20261106/v12-flat-source-base-reader-20261111/reviewer/actual-reader-stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data/editorial/m6/technical-20261106/v12-flat-source-base-reader-20261111/reviewer/independent-tests.log": {
+      "bytes": 2329,
+      "sha256": "354c184a8201d7497cc4c3b684df3b3d80af5e597002345e93799766f61ef969"
+    },
+    "data/editorial/m6/technical-20261106/v12-flat-source-base-reader-20261111/reviewer/independent_checks.py": {
+      "bytes": 15262,
+      "sha256": "fe62de9e30f482290f1ce4af7a56df09aa69610ff58aa6774a3abef07a1c803f"
+    },
+    "data/editorial/m6/technical-20261106/v12-flat-source-base-reader-20261111/reviewer/inherited-candidate-100.log": {
+      "bytes": 1317,
+      "sha256": "5ca6ed9e420a10d4675fe20886e0543926765a36fc568f27f46de7a76cb300a7"
+    },
+    "data/editorial/m6/technical-20261106/v12-flat-source-base-reader-20261111/reviewer/inherited-original-100.log": {
+      "bytes": 1317,
+      "sha256": "96a85d4407da32f4212a85fa87886948f193b2130c53ac072ac94d585e23f2dc"
+    },
+    "data/editorial/m6/technical-20261106/v12-flat-source-base-reader-20261111/reviewer/producer-tests-rerun.log": {
+      "bytes": 3590,
+      "sha256": "7936195c46a45f8612bb95c001ffb01a092d4889192a7c31d043063e2abf9ab4"
+    },
+    "data/editorial/m6/technical-20261106/v12-flat-source-base-reader-20261111/reviewer/review.md": {
+      "bytes": 7992,
+      "sha256": "5d1456b4cba3f935956cf88e58bbe17a8b3fea73f3d169f2c0824cf203c385b2"
+    }
+  }
+}
