@@ -1,0 +1,20 @@
+{
+  "format": "m6-real-reception-preflight-failure/v1",
+  "at": "2026-11-11T17:48:46.885198+00:00",
+  "formal_writer": "/root/continue_m6_correction",
+  "scope": "TR-V13",
+  "base_commit": "78e0f75beed36d056c60d74868bdbcc002e6081d",
+  "receiver_sha256": "c3107590ac9827f1a0f92a12a165f59128adcc6f6c6101e39543fb8c7ec01cef",
+  "contract_sha256": "05327267647bf0a111e261850f739b65d3f986637105fa571df6d5ba1d7b1d7a",
+  "operation": "first actual whole-volume prepare",
+  "outcome": "known failed before output directory creation, final-approved QA or formal payload writes",
+  "exact_error": "complete unit notes must remain present",
+  "cause": "unit_invariants assumed every unit has notes, but the actual accepted V13 baseline has 53 present and 35 missing unit.notes. Missing keys must remain missing.",
+  "actual_full_scope_source_read_occurred_before_failure": true,
+  "QA_calls": 0,
+  "formal_writes": 0,
+  "out_directory_exists": false,
+  "uncertain_installation": false,
+  "unchanged_P_C_A_and_target_bytes": true,
+  "retry": "only after independently reviewed bounded note-presence correction; do not add notes to prose"
+}
