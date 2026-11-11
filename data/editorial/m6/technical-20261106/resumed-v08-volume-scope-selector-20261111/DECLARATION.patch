@@ -1,0 +1,11 @@
+--- existing_external_volume_receiver
++++ same_external_receiver_literal_V08_scope_only
+@@ -177,7 +177,7 @@
+         strict_count(code[key], key, positive=True)
+     scope = contract['scope']
+     need(type(scope) is dict and set(scope) == {'scope_id', 'kind', 'volume_id', 'source_unit_ids'}
+-         and scope['kind'] == 'volume' and scope['volume_id'] in ('V02', 'V03', 'V04', 'V05', 'V06', 'V07')
++         and scope['kind'] == 'volume' and scope['volume_id'] in ('V02', 'V03', 'V04', 'V05', 'V06', 'V07', 'V08')
+          and scope['scope_id'] == 'TR-' + scope['volume_id'], 'supported exact volume scope')
+     units = scope['source_unit_ids']
+     need(type(units) is list and units and all(type(x) is str and re.fullmatch('SU-[0-9]{6}', x)
