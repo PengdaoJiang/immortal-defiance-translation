@@ -1,0 +1,9 @@
+# Exact rolling helper byte recovery
+
+Recovered candidate.py is exactly 54,830 bytes, SHA256 f4bcd93b9e366735763d7dd45a1aba1741b4f4f9657a0dd5c50730997dc4d697. It is staged only in this new technical domain, not installed.
+
+Recovery starts with the prior recovery worker’s 43,883-byte c2e34651555fb90dfeac8a7ca6605d5419921718e37ee21b539a40c97110d12e intermediate. Its preceding four verified transitions are in the recovery root rolling-recovery-chain.json, starting with the retained advance-next-four-scopes-reception snapshot. recover.py records the continuation; chain.json records exact intermediate identities and patch origins.
+
+The configured-reception patch was authored before two concurrent scope rows. Remove only those two rows, apply the exact reviewed patches, verify the reviewed v2 hash, restore the same rows, and verify the actual application hash. Unit-note replacement uses only the rolling receiver section of its multi-file patch, similarly verifies its reviewed hash and restores the same two rows. No core files were patched. Later exact patches follow the recorded application/registration identities. Final literals use only recorded rows and the current writer; the insertion boundary within SLICES is resolved against the recorded full-file digest. No identity was substituted or historical record rewritten.
+
+Validation: exact expected whole-helper SHA256 and byte count; compile without execution; static OUTLET and four latest scope checks including SU1428 exact title selection. Existing scope data and all logic are preserved by whole-file identity. No real reception, import, prepare, QA, installation, source read, old test suite, commit or upload. Runtime execution and environment dependencies remain unchecked intentionally; the sole formal writer decides any installation.

@@ -1,0 +1,50 @@
+{
+  "task_id": "/root/continue_m6_correction/recover_verified_m6_checkout",
+  "source_commit": "2e0224a1669463cc569e62a559620132805a0d7b",
+  "entrypoint": "scripts/optimized_translation/scoped_source.py:build",
+  "actual_invocation": "python -B stdin: Snapshot(repo, \"2e0224a1669463cc569e62a559620132805a0d7b\"); build(snapshot, repo / \"data/editorial/m6/technical-20261106/disaster-runtime-assets-20261111/pinned-source-index-v2.json\")",
+  "started_utc": "2026-11-11T23:20:30.738895+00:00",
+  "ended_utc": "2026-11-11T23:20:33.243434+00:00",
+  "elapsed_seconds": 2.5045243650001794,
+  "scan_once": true,
+  "build_calls": 1,
+  "sources": [
+    {
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "git_blob": "7f758782301b3b461025d0588a3020750e0bb96a",
+      "bytes": 1370066
+    },
+    {
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "git_blob": "8cd1269448fddc7eb07cd40cf13cd9e3a488d08c",
+      "bytes": 80836528
+    }
+  ],
+  "source_read_bytes": 82206594,
+  "build_result": {
+    "index_sha256": "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca",
+    "index_bytes": 539241,
+    "import_read_bytes": 82206594,
+    "seconds": 2.498136775000603
+  },
+  "expected": {
+    "bytes": 539241,
+    "sha256": "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca"
+  },
+  "actual": {
+    "bytes": 539241,
+    "sha256": "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca"
+  },
+  "exact_match": true,
+  "output": "data/editorial/m6/technical-20261106/disaster-runtime-assets-20261111/pinned-source-index-v2.json",
+  "scope": "One expressly authorized disaster-recovery source index build using unmodified regular entrypoint. The entrypoint includes Git-blob identity checks, whole-file SHA256 and per-unit range hashes in this single build.",
+  "not_performed": [
+    "No additional whole-source hash pass",
+    "No second build",
+    "No QA or admission/acceptance operation",
+    "No cold/native backup",
+    "No H index copy",
+    "No commit or upload",
+    "No old frozen artifact changes"
+  ]
+}

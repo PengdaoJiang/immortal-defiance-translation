@@ -1,0 +1,79 @@
+--- configured-reception-v2-20261110/receive_rolling_slices.py
++++ unit-note-replacement-20261110/receive_rolling_slices.py
+@@ -98,0 +99,2 @@
++    'v04-353-368': {'volume': 'v04', 'first': 353, 'last': 368, 'previous': 352, 'en_changes': 3,
++                    'unit_note_replacements': [{'path': 'translation/en/units/SU-000353.json', 'pointer': '/notes'}]},
+@@ -131 +133 @@
+-    b.need(type(row) is dict and base <= set(row) <= base | {'title_replacements', 'note_additions', 'note_replacements', 'en_changes'}, 'known explicit slice configuration keys only')
++    b.need(type(row) is dict and base <= set(row) <= base | {'title_replacements', 'note_additions', 'note_replacements', 'unit_note_replacements', 'en_changes'}, 'known explicit slice configuration keys only')
+@@ -137 +139 @@
+-    for key in ('title_replacements', 'note_additions', 'note_replacements'):
++    for key in ('title_replacements', 'note_additions', 'note_replacements', 'unit_note_replacements'):
+@@ -144 +146 @@
+-            b.need(address not in selected and (choice['pointer'] == '/chapter_title_en' if key == 'title_replacements' else re.fullmatch(r'/segments/(0|[1-9][0-9]*)/notes', choice['pointer'])), 'unique correctly typed configured address: ' + key)
++            b.need(address not in selected and (choice['pointer'] == '/chapter_title_en' if key == 'title_replacements' else choice['pointer'] == '/notes' if key == 'unit_note_replacements' else re.fullmatch(r'/segments/(0|[1-9][0-9]*)/notes', choice['pointer'])), 'unique correctly typed configured address: ' + key)
+@@ -172 +174 @@
+-    for count, choices in (('title_changes', row.get('title_replacements', [])), ('note_replacements', row.get('note_replacements', []))):
++    for count, choices in (('title_changes', row.get('title_replacements', [])), ('note_replacements', row.get('note_replacements', [])), ('unit_note_replacements', row.get('unit_note_replacements', []))):
+@@ -177 +179 @@
+-    for key, choices in (('accepted_note_additions', row.get('note_additions', [])), ('accepted_note_replacements', row.get('note_replacements', []))):
++    for key, choices in (('accepted_note_additions', row.get('note_additions', [])), ('accepted_note_replacements', row.get('note_replacements', [])), ('accepted_unit_note_replacements', row.get('unit_note_replacements', []))):
+@@ -193,0 +196 @@
++    if configured.get('unit_note_replacements'): required.update(('unit_note_replacements', 'accepted_unit_note_replacements'))
+@@ -219,0 +223 @@
++    selected_unit_replacements = configured.get('unit_note_replacements', [])
+@@ -221 +225 @@
+-        b.need(type(row) is dict and row.get('field_kind') in ('en', 'chapter_title_en', 'notes'), 'only accepted exact content operations')
++        b.need(type(row) is dict and row.get('field_kind') in ('en', 'chapter_title_en', 'notes', 'unit_notes'), 'only accepted exact content operations')
+@@ -224,0 +229,3 @@
++        is_unit_note = row['field_kind'] == 'unit_notes'
++        if is_unit_note:
++            b.need(row.get('operation') == 'replace' and row.get('before_present') is True and row.get('after_present') is True and {'path': key[0], 'pointer': key[1]} in selected_unit_replacements, 'only exact selected present-to-present complete unit-note replacement')
+@@ -234 +241 @@
+-        b.need(key not in expected and key[0] in scope and type(key[1]) is str and ((is_title and key[1] == '/chapter_title_en') or (is_note and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/notes', key[1])) or (row['field_kind'] == 'en' and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en', key[1]))), 'unique scoped accepted content pointer')
++        b.need(key not in expected and key[0] in scope and type(key[1]) is str and ((is_unit_note and key[1] == '/notes') or (is_title and key[1] == '/chapter_title_en') or (is_note and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/notes', key[1])) or (row['field_kind'] == 'en' and re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en', key[1]))), 'unique scoped accepted content pointer')
+@@ -237 +244 @@
+-    paragraphs = missing = present = title_changes = notes_additions = note_replacements = 0
++    paragraphs = missing = present = title_changes = notes_additions = note_replacements = unit_note_replacements = 0
+@@ -249,0 +257,6 @@
++        b.need(('notes' in old) == ('notes' in new), 'unit-note presence unchanged')
++        if 'notes' in old and b.canonical(old['notes']) != b.canonical(new['notes']):
++            key = (path, '/notes')
++            b.need(key in expected and expected[key]['field_kind'] == 'unit_notes' and expected[key]['operation'] == 'replace' and type(old['notes']) is str and bool(old['notes'].strip()) and type(new['notes']) is str and bool(new['notes'].strip()) and b.sha(old['notes'].encode()) == expected[key].get('before_sha256') and b.sha(new['notes'].encode()) == expected[key].get('after_sha256'), 'exact selected complete unit-note before/after identities; no missing/null/empty substitute')
++            actual.add(key); changed_files.add(path); unit_note_replacements += 1
++            reverse['notes'] = old['notes']
+@@ -271 +284 @@
+-        b.need(b.canonical(reverse) == b.canonical(old), 'entire unit preserved except exact accepted en/title/note operations: unselected full notes/source/TIDs/presentation/status')
++        b.need(b.canonical(reverse) == b.canonical(old), 'entire unit preserved except exact accepted en/title/segment-note/unit-note operations: unselected full notes/source/TIDs/presentation/status')
+@@ -274 +287 @@
+-    found = {'scope_paragraphs': paragraphs, 'en_changes': len(actual) - title_changes - notes_additions - note_replacements, 'changed_unit_files': len(changed_files),
++    found = {'scope_paragraphs': paragraphs, 'en_changes': len(actual) - title_changes - notes_additions - note_replacements - unit_note_replacements, 'changed_unit_files': len(changed_files),
+@@ -279,0 +293,2 @@
++    if 'unit_note_replacements' in scope_contract: found['unit_note_replacements'] = unit_note_replacements
++    else: b.need(unit_note_replacements == 0, 'no unit-note replacements in old scopes')
+@@ -284,0 +300 @@
++    if unit_note_replacements: found['accepted_unit_note_replacements'] = selected_unit_replacements
+@@ -285,0 +302 @@
++    if unit_note_replacements: preserved = 'unselected_titles_unit_notes_segment_notes_source_bindings_presentation_draft_status_preserved'
+@@ -292 +309,2 @@
+-    for key, expected in [('calls', 1), ('translation_files', len(before)), ('candidate_source_anchors_checked', paragraph_operations + scope_contract.get('title_changes', 0))]:
++    unit_note_operations = scope_contract.get('unit_note_replacements', 0)
++    for key, expected in [('calls', 1), ('translation_files', len(before)), ('candidate_source_anchors_checked', paragraph_operations + scope_contract.get('title_changes', 0) + unit_note_operations)]:
+@@ -295,2 +313,5 @@
+-    if scope_contract.get('title_changes', 0):
+-        b.need(type(qa.get('candidate_paragraph_anchors_checked')) is int and qa['candidate_paragraph_anchors_checked'] == paragraph_operations and type(qa.get('candidate_title_anchors_checked')) is int and qa['candidate_title_anchors_checked'] == scope_contract['title_changes'], 'separate exact paragraph-operation/title QA anchor counts')
++    if scope_contract.get('title_changes', 0) or unit_note_operations:
++        b.need(type(qa.get('candidate_paragraph_anchors_checked')) is int and qa['candidate_paragraph_anchors_checked'] == paragraph_operations and type(qa.get('candidate_title_anchors_checked')) is int and qa['candidate_title_anchors_checked'] == scope_contract.get('title_changes', 0), 'separate exact paragraph-operation/title QA anchor counts')
++    if unit_note_operations:
++        strict_count(qa.get('candidate_unit_note_anchors_checked'), 'candidate_unit_note_anchors_checked')
++        b.need(qa['candidate_unit_note_anchors_checked'] == unit_note_operations, 'separate exact unit-note QA anchor count')
+@@ -436,0 +458,2 @@
++    if state['proof'].get('unit_note_replacements', 0):
++        proof['native_projection'] += '; unit-note replacement also unsupported'
+@@ -443,0 +467,3 @@
++    if state['proof'].get('unit_note_replacements', 0):
++        record = record.replace(b'complete unit notes, all unselected titles,', b'all unselected complete unit notes and titles,')
++        record += ('\nComplete existing unit-note replacements: %d at %s; counted separately from en, segment-note additions and replacements. Each before/after is a full nonempty string; the whole-unit inverse check preserves all other fields. Unit-note replacement is unsupported in native.\n' % (state['proof']['unit_note_replacements'], json.dumps(state['proof']['accepted_unit_note_replacements'], sort_keys=True))).encode()
+@@ -447,0 +474,2 @@
++    if state['proof'].get('unit_note_replacements', 0):
++        extra += ('Complete unit-note replacements in this scope: %d at %s; separate from en, cumulative segment-note additions and segment-note replacements. Native unit-note replacement unsupported.\n' % (state['proof']['unit_note_replacements'], json.dumps(state['proof']['accepted_unit_note_replacements'], sort_keys=True)))
