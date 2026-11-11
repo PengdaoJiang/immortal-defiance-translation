@@ -56,20 +56,28 @@ class Snapshot:
    meta,name=raw.split(b'\t',1);mode,kind,oid=meta.decode().split();need(name.decode()==path and kind=='blob' and mode=='100644','plain tracked file')
    self.refs[path]=oid
   return self.refs[path]
- def read(self,path):
+ def _is_source_container(self,path):
+  # Reuse the existing source route's paths; identical ordinary blobs stay ordinary.
+  from scoped_source import SOURCE_FILES
+  safe_path(path);return path in self.admitted or path in SOURCE_FILES.values()
+ def read(self,path,*,source_admission=False):
+  source=self._is_source_container(path)
+  need(not source or source_admission is True,'whole source read forbidden; use authenticated scoped_source.read')
+  need(not source_admission or (source and not self.admitted and not self.admission_guards),'explicit first source admission only')
   oid=self.ref(path)
   if oid not in self.cache:
    raw=self.git('cat-file','blob',oid);need(hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==oid,'Git content identity');self.cache[oid]=raw;self.read_bytes+=len(raw)
   return self.cache[oid]
  def doc(self,path):return strict_json(self.read(path))
  def evidence(self,path):
-  if path in self.admitted:
+  if self._is_source_container(path):
+   need(path in self.admitted and self.admission_guards,'explicit authenticated source admission is required')
    row=self.admitted[path];need(self.ref(path)==row['git_blob'],'admitted source version changed');return {'commit':self.commit,'path':path,'git_blob':row['git_blob'],'bytes':row['bytes'],'sha256':row['sha256']}
   raw=self.read(path);return {'commit':self.commit,'path':path,'git_blob':self.ref(path),'bytes':len(raw),'sha256':sha(raw)}
  def identity_ref(self,path):return {'commit':self.commit,'path':path,'git_blob':self.ref(path)}
  def verify(self,row):
-  if row['path'] in self.admitted:
-   known=self.evidence(row['path']);need(known['bytes']==row['bytes'] and known['sha256']==row['sha256'].lower(),'selected admitted input changed');return None
+  if self._is_source_container(row['path']):
+   known=self.evidence(row['path']);need(type(row.get('bytes'))is int and known['bytes']==row['bytes'] and type(row.get('sha256'))is str and known['sha256']==row['sha256'].lower() and ('git_blob' not in row or row['git_blob']==known['git_blob']),'selected admitted input changed');return None
   raw=self.read(row['path']);need(len(raw)==row['bytes'] and sha(raw)==row['sha256'].lower(),'selected direct input changed: '+row['path']);return raw
  def unchanged_head(self):need(self.git('rev-parse','HEAD').strip().decode()==self.commit,'checkout advanced; prepare from current exact Git commit')
 

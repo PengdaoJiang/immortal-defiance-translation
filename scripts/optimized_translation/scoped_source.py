@@ -16,7 +16,7 @@ def check_basis(snapshot):
 def build(snapshot,output):
  check_basis(snapshot);start=time.monotonic();index={'format':'pinned-source-ranges/v1','guards':{p:snapshot.ref(p) for p in SOURCE_GUARDS},'files':{}}
  for kind,path in SOURCE_FILES.items():
-  raw=snapshot.read(path);ranges={};offset=0
+  raw=snapshot.read(path,source_admission=True);ranges={};offset=0
   for line in raw.splitlines(keepends=True):
    row=strict_json(line);unit=row.get('source_unit_id');need(type(unit)is str,'source unit binding')
    if unit not in ranges:ranges[unit]={'offset':offset,'bytes':0,'rows':0}

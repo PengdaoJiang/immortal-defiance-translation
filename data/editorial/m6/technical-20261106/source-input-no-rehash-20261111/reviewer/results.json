@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task_id": "/root/resume_m6_and_backup/review_source_identity_guard",
+  "status": "supports-exact-candidate-with-inherited-trust-boundary; no-mandatory-revision",
+  "independent_tests": {
+    "count": 8,
+    "seconds": 0.976,
+    "passed": 8,
+    "failed": 0,
+    "actual_checkout_imported": true
+  },
+  "boundary_probe": "observed inherited partial-guards trust limit; full KNOWN_BASIS rejects changed synthetic guard before source read",
+  "producer_tests_inherited_not_rerun": 17,
+  "exact_candidate_code": [
+    {
+      "path": "scripts/optimized_translation/mainline_bridge.py",
+      "bytes": 21601,
+      "sha256": "489833e544ae5143483bdac172a63bf13f72195efb321676c1d36d20e3a0daf6"
+    },
+    {
+      "path": "scripts/optimized_translation/scoped_source.py",
+      "bytes": 9608,
+      "sha256": "ebfe9069e0a9eedd309d93942462d77721d5f266d97190ad4f4a3b8ec46e2f56"
+    },
+    {
+      "path": "scripts/optimized_translation/test_source_identity_guard.py",
+      "bytes": 13570,
+      "sha256": "9ed6aeae14c36e942c827aa4ad7e36ec995fad39cbc254b9579b652741c9013d"
+    }
+  ],
+  "mandatory_revisions": [],
+  "limitations": [
+    "only trusted established external source index and KNOWN_BASIS route",
+    "not an OS/filesystem interceptor",
+    "does not newly certify complete guards key sets",
+    "no full suite or real source operations"
+  ],
+  "real_source_read_or_hash": false,
+  "controlled_code_or_literary_write": false,
+  "project_git_write": false
+}
