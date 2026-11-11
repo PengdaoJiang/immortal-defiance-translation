@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "role": "counter-reviewer",
+  "task_id": "/root/continue_m6_correction/review_v11_1652_1675",
+  "counter_reviewer_task_id": "/root/continue_m6_correction/review_v11_1652_1675",
+  "producer_task_ids": [
+    "/root/resume_m6_and_backup/produce_v11_1652_1675",
+    "/root/continue_m6_correction/produce_v11_gender_repair"
+  ],
+  "base_git_revision": "076fc534eb9f735cf0073dd0cb3c6fc44ec2ddb0",
+  "runtime": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "xhigh",
+    "fork_turns": "none",
+    "actual_independent_actor": true,
+    "delegation": false
+  },
+  "scope": {
+    "volume": "V11",
+    "first_source_unit": "SU-001652",
+    "last_source_unit": "SU-001675",
+    "unit_count": 24,
+    "paragraph_count": 1371,
+    "adjacent_interface_paragraph_count": 28
+  },
+  "status": "completed independent C; recommends exact combined candidate with stated limits; not final A, installation or M6 acceptance",
+  "first_freeze_utc": "2026-11-11T16:41:33Z",
+  "freeze_clock_basis": "Actual clock.curr_time after complete final child readback; no filesystem-clock inference.",
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v11/counter-1652-1675-continued-20261111/counter-review.md",
+      "bytes": 23056,
+      "sha256": "eeb0ebeb5102efe301e3809f31b171e7126ce392b6b0a465027429dd328a1c43",
+      "personally_read_complete_before_first_freeze": true
+    },
+    {
+      "path": "data/editorial/m6/v11/counter-1652-1675-continued-20261111/final-reading-scope.md",
+      "bytes": 8881,
+      "sha256": "fc3cb8576442ed7eb6b57f8247c5a33f61490942b1bd379fb01a27fdf04f802d",
+      "personally_read_complete_before_first_freeze": true
+    },
+    {
+      "path": "data/editorial/m6/v11/counter-1652-1675-continued-20261111/input-locks.json",
+      "bytes": 36863,
+      "sha256": "9a15a4057a25b55091c806d052bd4657c478da0ad57ec5a22311d906cf692c6b",
+      "personally_read_complete_before_first_freeze": true
+    }
+  ],
+  "author_confirmation": {
+    "confirmed_by": "/root/continue_m6_correction/review_v11_1652_1675",
+    "all_three_exact_final_children_personally_read_complete": true,
+    "readback_completed_before_utc": "2026-11-11T16:41:33Z",
+    "readback_method": "Complete raw text in contiguous visible blocks. counter-review.md fully reread after correcting own Chinese name and phantom-label slips; final-reading-scope.md and input-locks.json not changed after full readback.",
+    "not_a_proxy_signature": true,
+    "preserved_checkpoint_unchanged": true
+  },
+  "producer_components": [
+    {
+      "producer_task_id": "/root/resume_m6_and_backup/produce_v11_1652_1675",
+      "output_lock_path": "data/editorial/m6/v11/read-1652-1675-reception-view-20261111/output-locks.json",
+      "change_file": "data/editorial/m6/v11/read-1652-1675-resumed-20261111/changes.json",
+      "change_count": 32,
+      "disposition": "recommend adoption with complete counter-review conditions"
+    },
+    {
+      "producer_task_id": "/root/continue_m6_correction/produce_v11_gender_repair",
+      "output_lock_path": "data/editorial/m6/v11/read-1659-P17-followup-gender-20261111/output-locks.json",
+      "change_file": "data/editorial/m6/v11/read-1659-P17-followup-gender-20261111/changes.json",
+      "change_count": 1,
+      "disposition": "recommend adoption with complete counter-review conditions"
+    }
+  ],
+  "candidate": {
+    "effective_en_replacements": 33,
+    "operation_rule": "32 original plus 1 new exactly once; no duplicated original operations.",
+    "candidate_identity_location": "input-locks.json /candidate_units; separate from /target_bases",
+    "all_titles_and_note_values_presence_states_unchanged": true
+  },
+  "personal_reading": {
+    "unique_full_bilingual_paragraphs": 1371,
+    "separate_original_candidate_english_paragraphs": 1371,
+    "bilingual_titles": 24,
+    "complete_unit_notes": 24,
+    "complete_present_segment_notes": 30,
+    "missing_segment_notes": 1341,
+    "empty_segment_note_strings": 0,
+    "first_round_completed_before_utc": "2026-11-11T16:09:37Z",
+    "separate_full_english_completed_before_utc": "2026-11-11T16:13:47Z",
+    "narrow_followup_bilingual_ranges": [
+      "SU1658P58–64",
+      "SU1659P1–25"
+    ],
+    "narrow_followup_bilingual_paragraphs": 32,
+    "narrow_followup_separate_final_english_paragraphs": 32,
+    "narrow_both_rounds_completed_before_utc": "2026-11-11T16:32:03Z",
+    "overlap_not_added_to_unique_coverage": true,
+    "outer_source_visits": 0
+  },
+  "disposition": {
+    "recommendation": "adopt exact combined candidate with all stated limits; independent A required",
+    "resolved_mandatory_issue": "C-1659-17 by exact new producer after ce07dcd70e0deeb017e5524ad2c7f15e4c8b56aca07d6920155a1a1e7f1ae3c1",
+    "remaining_mandatory_revisions": 0,
+    "new_local_holds": 0,
+    "source_uncertainties_and_interpretive_costs": "Retained and explicitly disposed in counter-review; no source correction."
+  },
+  "output_scope": "Only three new final children locked here; root is not self-referential. The preserved reading-scope.md historical checkpoint is not a final output and is not rewritten.",
+  "restrictions_observed": {
+    "formal_target_source_title_note_write": false,
+    "old_lock_or_checkpoint_write": false,
+    "code_receipt_approval_write": false,
+    "git_remote_write": false,
+    "full_source_read_or_hash": false,
+    "prepare_qa_cold_native_run": false,
+    "subagent_peer_calls": 0,
+    "m6_accepted": false,
+    "m7_started": false
+  },
+  "next_step": "Deliver exact two-P chain plus this genuine independent C to a distinct adjudicator. Stop current scope.",
+  "producer_task_id": "/root/continue_m6_correction/produce_v11_gender_repair",
+  "producer_output_lock": {
+    "path": "data/editorial/m6/v11/read-1659-P17-followup-gender-20261111/output-locks.json",
+    "bytes": 4460,
+    "sha256": "b814db1f24826691a73fbf4bd73117f812141c604b7a6a4a9045614450ab049e"
+  },
+  "view_of": {
+    "path": "data/editorial/m6/v11/counter-1652-1675-continued-20261111/output-locks.json",
+    "bytes": 5588,
+    "sha256": "074da26383c5ba336aad82b98d96b518962981ca95d45469c7082dec25e757d0"
+  },
+  "metadata_view": {
+    "kind": "component-binding reception view only",
+    "selected_component_change_count": 1,
+    "selected_component_producer_task_id": "/root/continue_m6_correction/produce_v11_gender_repair",
+    "selected_component_producer_output_lock": {
+      "path": "data/editorial/m6/v11/read-1659-P17-followup-gender-20261111/output-locks.json",
+      "bytes": 4460,
+      "sha256": "b814db1f24826691a73fbf4bd73117f812141c604b7a6a4a9045614450ab049e"
+    },
+    "actual_counter_reviewer_task_id": "/root/continue_m6_correction/review_v11_1652_1675",
+    "view_clock_utc": "2026-11-11T16:54:51Z",
+    "view_clock_basis": "Actual clock.curr_time sampled for this two-view creation, before complete proposed-root readback and first write. Distinct from the original literary first_freeze_utc.",
+    "view_scope": "Only this new output-locks root. Original C root and three final children, and historical checkpoint, remain byte-for-byte unchanged. No child or input manifest is copied.",
+    "identity_partition": "Top-level singular producer_task_id and producer_output_lock select this one component for the existing reader. They do not reassign the complete 33-operation review to one P. Original producer_task_ids and producer_components retain both actual authors and the whole-C evidence.",
+    "inherited_field_scope": "All fields inherited from view_of, including first_freeze_utc, author_confirmation, outputs, candidate, personal_reading, disposition, output_scope and next_step, describe the original complete literary C. This view adds no literary reading or judgment.",
+    "unchanged_literature": "Original 32 plus new 1 exactly once; all after values, conclusions, conditions, 1371-paragraph reading and 32-paragraph followup remain unchanged and attributed as before.",
+    "static_reader_reading": "Current scripts/optimized_translation/combined_adjudication.py _counter_lock_id, _counter_producer, _role, _selected_edges and canonical direct_P_C_inputs component branch read. A must select canonical per-component edges, not flat-chain aliases or role-group single-component input. Original C input-locks directly declares both selected exact P roots.",
+    "checks": "Exact original root, all three C child hashes and selected P root checked. Each inherited parsed field equals the original; outputs are identical, exactly one input-locks child, no files alias. Only component-binding and view metadata added. No prepare, QA, source read/hash or Git/remote write.",
+    "confirmation": "The same actual C personally reads this complete proposed root before its first write; original literary children are identity-checked only, not reread or resigned."
+  }
+}
