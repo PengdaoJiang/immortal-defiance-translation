@@ -1,0 +1,1 @@
+The actual V09 A author reported one descriptive readback line-count typo after freeze: input-locks.json was 868 lines, not 869. The author actually read 1–450,451–850,851–end. Preserve the frozen root and exact identity; this correction does not alter its dispositions or source/target bindings. No independent reader certifies the author reading from the line count.
