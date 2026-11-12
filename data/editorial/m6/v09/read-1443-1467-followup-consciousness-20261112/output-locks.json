@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "role": "producer",
+  "task_id": "/root/continue_m6_correction/produce_v09_1443_1467",
+  "producer_task_id": "/root/continue_m6_correction/produce_v09_1443_1467",
+  "canonical_task_id": "/root/continue_m6_correction/produce_v09_1443_1467",
+  "actual_literary_producer": "/root/continue_m6_correction/produce_v09_1443_1467",
+  "stage": "M6",
+  "scope_id": "TR-V09",
+  "base_git_revision": "be1eb66f2c9ca59a59d131f742f9702ffef51998",
+  "evidence_git_revision": "17ca18a4c4d605165b5af7c4e353624c25182234",
+  "status": "producer_candidate_frozen_for_independent_C_A",
+  "frozen": true,
+  "first_freeze": true,
+  "scope": {
+    "first_source_unit": "SU-001443",
+    "last_source_unit": "SU-001467",
+    "units": 25,
+    "paragraphs": 1421,
+    "volume": "V09",
+    "next_unit_volume": "V10",
+    "cross_volume": false
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v09/read-1443-1467-followup-consciousness-20261112/changes.json",
+      "bytes": 110121,
+      "sha256": "e18f9071f893700483b8e0b811153041580c24d654f1a93c8dde007b6fb59469"
+    },
+    {
+      "path": "data/editorial/m6/v09/read-1443-1467-followup-consciousness-20261112/input-locks.json",
+      "bytes": 31906,
+      "sha256": "ccf5281b7da73119b6ad25c089f994691884ed916e3549031826fef55926553f"
+    },
+    {
+      "path": "data/editorial/m6/v09/read-1443-1467-followup-consciousness-20261112/producer-reading.md",
+      "bytes": 13358,
+      "sha256": "a054a47e517b849690b3058aaaa3baea820d8f0ce4a68e66ad5527e2a63de5c6"
+    }
+  ],
+  "candidate": {
+    "change_file": {
+      "path": "data/editorial/m6/v09/read-1443-1467-followup-consciousness-20261112/changes.json",
+      "bytes": 110121,
+      "sha256": "e18f9071f893700483b8e0b811153041580c24d654f1a93c8dde007b6fb59469"
+    },
+    "en_change_count": 67,
+    "note_replace_count": 1,
+    "note_addition_count": 0,
+    "note_deletion_count": 0,
+    "title_change_count": 0,
+    "retained_body_paragraphs": 1354,
+    "old_objects_exactly_retained": 24,
+    "old_overlap_successors": [
+      "V09-1443-1467-P-012",
+      "V09-1443-1467-P-026"
+    ],
+    "new_en_objects": 41,
+    "exact_selection": "Apply /changes/0 through /changes/67 once to the exact original 25 be1 target_bases. The last object replaces existing SU1464 P14 segment.notes. Do not apply the old P26 separately.",
+    "new_holds": 0,
+    "installed": false
+  },
+  "actual_reading": {
+    "inherited_personal_full_bilingual_paragraphs": 1421,
+    "inherited_personal_full_final_English_paragraphs": 1421,
+    "new_personal_continuous_bilingual_paragraphs": 285,
+    "new_separate_final_combined_English_paragraphs": 285,
+    "new_title_and_complete_unit_notes": 11,
+    "new_present_segment_notes_read": 11,
+    "new_missing_segment_note_keys_read": 274,
+    "new_empty_segment_notes_read": 0,
+    "unchanged_paragraphs_outside_new_reread": 1136,
+    "scope_reference": "data/editorial/m6/v09/read-1443-1467-followup-consciousness-20261112/input-locks.json#/actual_new_reading",
+    "count_limit": "285 newly reread paragraphs overlap the inherited 1421; no new full-slice or extra coverage claim."
+  },
+  "note_state": {
+    "present": 36,
+    "existing_replaced": 1,
+    "existing_unchanged": 35,
+    "empty": 0,
+    "missing_keys": 1385,
+    "unit_notes_unchanged": 25,
+    "titles_unchanged": 25
+  },
+  "author_confirmation": {
+    "confirmed_by": "/root/continue_m6_correction/produce_v09_1443_1467",
+    "new_bilingual_and_separate_English_reading_complete": true,
+    "complete_artifact_readback": true,
+    "readback_details": {
+      "changes.json": "All 1655 lines personally read in consecutive untruncated ranges 1–250, 251–500, 501–750, 751–1000, 1001–1250, 1251–1500 and 1501–1655. Complete before/after, reasons, source/base fields and existing-note presence read.",
+      "input-locks.json": "All 737 lines personally read in consecutive untruncated ranges 1–260, 261–520 and 521–737.",
+      "producer-reading.md": "All 73 lines personally read in full. The final confirmation and short-reference wording were then reread before first freeze.",
+      "output-locks.json": "Complete 100-line draft personally read in full. Final confirmation and exact output identities read again before first freeze; frozen root read again before handoff."
+    },
+    "confirmation_scope": "Same actual P owns the cumulative successor and new reading. The independent checkpoint is not final C/A. Root own identity is external, avoiding self-hash.",
+    "confirmed_at_utc": "2026-11-12T01:34:42.859321+00:00"
+  },
+  "sole_formal_writer": "/root/continue_m6_correction",
+  "independent_C_A": "Final independent C and distinct A remain required; not performed by this producer.",
+  "boundaries": [
+    "Only this new four-file domain written; predecessor four files and formal prose unchanged.",
+    "No prepare, QA, formal ID allocation, installation, full-source rehash, build, cold admission, native replay, global checks, commit or upload.",
+    "No helpers or M7 work."
+  ],
+  "bounded_base_confirmation": "All 25 working target files and 2 interfaces still match the fixed be1 byte identities at the bounded follow-up check; this is not literary QA.",
+  "frozen_at_utc": "2026-11-12T01:35:00.090378+00:00"
+}
