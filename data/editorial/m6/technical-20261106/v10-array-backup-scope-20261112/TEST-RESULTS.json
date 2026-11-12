@@ -1,0 +1,65 @@
+{
+  "candidate_sha256": "1805acf85df66cd5e0d1a8074ecdea51f84de6db483deee61d95d9b74ded0565",
+  "tests": [
+    {
+      "case": "exact reviewed transition",
+      "result": "pass"
+    },
+    {
+      "case": "unknown script rejected",
+      "result": "expected rejection",
+      "reason": "out-of-scope or destructive path: scripts/other.py"
+    },
+    {
+      "case": "wrong before hash",
+      "result": "expected rejection",
+      "reason": "only independently reviewed exact V10 array reader transition"
+    },
+    {
+      "case": "wrong after hash",
+      "result": "expected rejection",
+      "reason": "only independently reviewed exact V10 array reader transition"
+    },
+    {
+      "case": "core add rejected",
+      "result": "expected rejection",
+      "reason": "only independently reviewed exact V10 array reader transition"
+    },
+    {
+      "case": "core delete rejected",
+      "result": "expected rejection",
+      "reason": "out-of-scope or destructive path: scripts/optimized_translation/combined_adjudication.py"
+    },
+    {
+      "case": "revert after reviewed transition rejected",
+      "result": "expected rejection",
+      "reason": "only independently reviewed exact V10 array reader transition"
+    },
+    {
+      "case": "unreviewed intermediate then exact final rejected",
+      "result": "expected rejection",
+      "reason": "only independently reviewed exact V10 array reader transition"
+    },
+    {
+      "case": "unchanged later core at wrong final rejected",
+      "result": "expected rejection",
+      "reason": "exact reviewed reader must remain at checkpoint cut"
+    },
+    {
+      "case": "merge rejected",
+      "result": "expected rejection",
+      "reason": "merge/root increment requires separate review"
+    },
+    {
+      "case": "real bounded current increment per-commit guard",
+      "result": "pass",
+      "head": "1d3af1079700755badcdc2043156fc47bc7c5900",
+      "base": "e7fd9b05cec72482b13086a8b27426d34072f0a5",
+      "commits": 7,
+      "touched_paths": 39,
+      "core_in_touched": true
+    }
+  ],
+  "count": 11,
+  "scope": "only extracted per-commit scope block; no build/bundle, source, QA, prepare, upload, commit or integration"
+}
