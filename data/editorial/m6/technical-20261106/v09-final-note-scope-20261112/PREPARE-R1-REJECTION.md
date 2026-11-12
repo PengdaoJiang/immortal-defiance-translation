@@ -1,0 +1,3 @@
+# Actual first preparation rejection
+
+At HEAD 64d723176, the existing prepare rejected `explicit participating role direct inputs` before output directory/QA creation and before any target write. The A input used a flat list of role artifact identities under direct_P_C_inputs, not the existing component-scoped producer_inputs/counter_inputs envelope. QA calls: 0. Formal target changes: 0. No retry has yet occurred. Actual A was asked to retain its frozen originals and personally issue a correctly bound reception view; no literary judgment or core relaxation is inferred from this technical rejection.
