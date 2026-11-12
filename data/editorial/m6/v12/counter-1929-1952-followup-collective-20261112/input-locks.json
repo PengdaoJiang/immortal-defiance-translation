@@ -1,0 +1,322 @@
+{
+  "format": "m6-literary-counter-continuation-inputs/v1",
+  "counter_reviewer_task_id": "/root/continue_m6_correction/review_v12_1929_1952_astra",
+  "producer_task_id": "/root/continue_m6_correction/produce_v12_1929_1952",
+  "fixed_git_revision": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+  "candidate_base_git_revision": "ca03667d68f978dd18fc7fba405095d0c235704b",
+  "scope_id": "TR-V12:SU1929-1952",
+  "producer_output_lock": {
+    "path": "data/editorial/m6/v12/read-1929-1952-followup-collective-20261112/output-locks.json",
+    "bytes": 6136,
+    "sha256": "53f2edf16d7320168d7a60b20d9bbc9b0bf715eb33c5b0069edab8f9b905ec11"
+  },
+  "producer_locked_children": [
+    {
+      "path": "data/editorial/m6/v12/read-1929-1952-followup-collective-20261112/changes.json",
+      "bytes": 30573,
+      "sha256": "2dc8eaeb4a7a7a7adeaf5cd2805488159898d54314fc859136f8bbd1eecba620"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1929-1952-followup-collective-20261112/input-locks.json",
+      "bytes": 38734,
+      "sha256": "3cbeec701328c87405e737fe5c6a7ad33537ef30057de2548810f8376ff04d94"
+    },
+    {
+      "path": "data/editorial/m6/v12/read-1929-1952-followup-collective-20261112/producer-reading.md",
+      "bytes": 14203,
+      "sha256": "a8a3974955fe14c991b3d8720f6b8d9012e5aa29482b6ba056f160c6f4579f12"
+    }
+  ],
+  "new_P_read_scope": "本人完整亲读根、完整12对象changes、完整input-locks及producer-reading。input按连续字符0:14000、14000:28000、28000:end；changes按0:16000、16000:end，均无截断。真实作者仍为原P。",
+  "prior_own_counter": {
+    "root": {
+      "path": "data/editorial/m6/v12/counter-1929-1952-astra-20261111/output-locks.json",
+      "bytes": 4428,
+      "sha256": "ca6dbf47dfbb43c0d626e2e267b6e589f0a2d7008e515f6375ff93a99ec78e3b"
+    },
+    "children": [
+      {
+        "path": "data/editorial/m6/v12/counter-1929-1952-astra-20261111/input-locks.json",
+        "bytes": 9831,
+        "sha256": "fe140b09c4ad7fb605bb64ba169b671d5f6e5a4706a9000af631deaad1c90cf3"
+      },
+      {
+        "path": "data/editorial/m6/v12/counter-1929-1952-astra-20261111/counter-review.md",
+        "bytes": 17407,
+        "sha256": "e73fb66bcff861c353d5cb77bde5b4a6cd9b27c8a7826159781a523b938b2d9a"
+      },
+      {
+        "path": "data/editorial/m6/v12/counter-1929-1952-astra-20261111/reading-scope.md",
+        "bytes": 6569,
+        "sha256": "ec8dc4c1f66a1fbed4cd49a29760e132ebd210a04abd3e2dc1f15b76d10066d8"
+      }
+    ],
+    "scope": "同一本人已实际完成1397双语、另轮1397候选英语、全部题注及38接口。原四件字节未变，继承实际阅读，不虚称本轮重跑；旧报告两处计时概括在本后继明确纠正。"
+  },
+  "bounded_naming_chain": [
+    {
+      "root": {
+        "path": "data/editorial/m6/v12/collective-naming-closure-20261112/producer/output-locks.json",
+        "bytes": 4788,
+        "sha256": "431c9c0e77208885abf49be48b21be5681e1e6be07ff4abae7404db928d55051"
+      },
+      "actual_role": "/root/continue_m6_correction/resolve_collective_naming_uses",
+      "new_read": "根和producer-reading.md全文；changes-v12.json /changes/15、/16完整对象；reading-scope.json /actual_uses/33..37完整对象；input-locks仅顶层标量及inheritance_limit。",
+      "child_identity_reference": "root /outputs/0、/2、/3、/4；每件准确path/bytes/SHA已锁在该根。未读changes-v11载体全文；其根内身份核对不算文学阅读。"
+    },
+    {
+      "root": {
+        "path": "data/editorial/m6/v12/collective-naming-closure-20261112/counter/output-locks.json",
+        "bytes": 4189,
+        "sha256": "19d79a768184db725edf3aa0c1f7cf44662b1dc4edc42cb77b9217fdb670cbd2"
+      },
+      "actual_role": "/root/continue_m6_correction/review_collective_naming_uses",
+      "new_read": "根、counter-review.md、reading-scope.md全文；input-locks仅顶层标量身份。",
+      "child_identity_reference": "root /outputs/0..2，准确身份和地址不另镜像。"
+    },
+    {
+      "root": {
+        "path": "data/editorial/m6/v12/collective-naming-closure-20261112/adjudication/output-locks.json",
+        "bytes": 11799,
+        "sha256": "eb43ef9077f5745f6f58ad687d28ba4796fc63f0e640f46d52320fc21bda8ba1"
+      },
+      "actual_role": "/root/continue_m6_correction/adjudicate_collective_naming_uses",
+      "new_read": "根、adjudication.md、reading-scope.md全文；input-locks仅顶层标量身份/identity_purpose/author_confirmation，未读其全部personally_read_originals。",
+      "child_identity_reference": "root /outputs/0..2，准确身份和地址不另镜像。"
+    }
+  ],
+  "newly_consumed_old_originals": [
+    {
+      "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+      "path": "data/nomenclature/batches/attempts/M3-organizations-20261007-complete/use-review-inherited.md",
+      "git_blob": "d0e44f94127c44bcdec9292d1a677f7ffed67216",
+      "bytes": 142168,
+      "sha256": "885153dafbf2338fbec00bfebc6dd0bc079e17792135685a710fb1a0b77915f5",
+      "actual_read": "完整L15、L31；历史方案和实际条件，不据此恢复上位准根。"
+    },
+    {
+      "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+      "path": "data/editorial/m6/v12/read-1857-1880-resumed-20261111/producer-reading.md",
+      "git_blob": "68594154dd26db57cd146c3c654fb22f901da2a4",
+      "bytes": 20164,
+      "sha256": "cedf6c5f931b2464f9e4e2d9beb36db56216ed4604a347347756c69abc509c42",
+      "actual_read": "完整L1、3、7、11、33、51、79、88、92。"
+    },
+    {
+      "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+      "path": "data/editorial/m6/v12/counter-1857-1880-resumed-20261111/counter-review.md",
+      "git_blob": "83c04330063101f0b1ad6b6accbeef68833f1d44",
+      "bytes": 22422,
+      "sha256": "c7d23978b99df1d4b400804265ed5c3e847d372bb276c1c8c40fc6135864403b",
+      "actual_read": "完整L1–12、53–58。"
+    },
+    {
+      "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+      "path": "data/editorial/m6/v12/adjudication-1857-1880-resumed-20261111/adjudication.md",
+      "git_blob": "4c49b09a100fea50ed4e596b3c697b7b3543c004",
+      "bytes": 20245,
+      "sha256": "be275e4c01773259b0af236b954b479ca854bbe8cf520569165a987d0232ecee",
+      "actual_read": "完整L1、3、9、37、53、84、92、98。"
+    }
+  ],
+  "inherited_necessary_old_naming": {
+    "manifest": {
+      "path": "data/editorial/m6/v12/read-1929-1952-continued-20261111/input-locks.json",
+      "bytes": 46212,
+      "sha256": "cb6e15bd6f00b07aead8c4a4444d82961e095b572b0e19400d922efb2909d5ed"
+    },
+    "prior_own_read_binding": "data/editorial/m6/v12/counter-1929-1952-astra-20261111/input-locks.json",
+    "selectors": [
+      "/direct_original_inputs/24..26 TITLES88 P/C/A",
+      "/direct_original_inputs/33 TITLES88旧实际候选",
+      "/direct_original_inputs/36..40 AH07原P/C/A及item90",
+      "/direct_original_inputs/52..57 20261104完整六原件",
+      "/direct_original_inputs/65..73 前片真实判断、接收及有限元数据"
+    ],
+    "limit": "继承本人原C已实际完成的准确阅读范围，不把旧P的personally_read或本轮窄P/C/A的380段转署本人；前片五锚完整changes对象另已绑定于旧C input additional_exact_original。"
+  },
+  "source_access": {
+    "route": "scoped_source.read(Snapshot(d71bd9a81f615ed29d8b0a1e962e06f35f22ba05), existing pinned index, selected unit IDs)",
+    "index": {
+      "path": "../pinned-source-index-v2.json",
+      "bytes": 539241,
+      "sha256": "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca"
+    },
+    "range_identity_references": [
+      {
+        "manifest": "data/editorial/m6/v12/read-1929-1952-followup-collective-20261112/input-locks.json",
+        "pointer": "/source_access/new_selected_ranges",
+        "units": [
+          "SU-001695",
+          "SU-001880",
+          "SU-001900",
+          "SU-001930",
+          "SU-001931",
+          "SU-001934",
+          "SU-001944"
+        ]
+      },
+      {
+        "manifest": "data/editorial/m6/v12/read-1929-1952-continued-20261111/input-locks.json",
+        "pointers": [
+          "/source_ranges/paragraphs/selected_ranges/SU-001939",
+          "/source_ranges/paragraphs/selected_ranges/SU-001940",
+          "/source_ranges/units/selected_ranges/SU-001939",
+          "/source_ranges/units/selected_ranges/SU-001940"
+        ]
+      }
+    ],
+    "limit": "容器身份继承既有认证索引，未全源读取/hash或build。访问器获得单元包络不等于整章文学新覆盖。实际所读仅下列189段、9题及9完整unit.notes。"
+  },
+  "new_actual_windows": [
+    {
+      "unit": "SU-001930",
+      "paragraphs": "P1..P8",
+      "count": 8,
+      "purpose": "affected",
+      "target_identity": {
+        "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+        "path": "translation/en/units/SU-001930.json",
+        "git_blob": "9a989f60cb99843036cd07d9c2d958ac4114f511",
+        "bytes": 19560,
+        "sha256": "b5da67db20db187d2e3e046d3cf2062bbb79c5ca771a411c54d068334f7e995d"
+      }
+    },
+    {
+      "unit": "SU-001931",
+      "paragraphs": "P1..P14",
+      "count": 14,
+      "purpose": "affected",
+      "target_identity": {
+        "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+        "path": "translation/en/units/SU-001931.json",
+        "git_blob": "ec6b7dd5ce2ee4988a01a2fffb4e556f3f224bd8",
+        "bytes": 21688,
+        "sha256": "4298a0cf0291313fe05df11728cf65a27ec67f691dd16ec85c4fd167ec9d85c5"
+      }
+    },
+    {
+      "unit": "SU-001934",
+      "paragraphs": "P50..P63",
+      "count": 14,
+      "purpose": "affected",
+      "target_identity": {
+        "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+        "path": "translation/en/units/SU-001934.json",
+        "git_blob": "c591d6dc1f42e42d5d386cc44e1b1811da7607ce",
+        "bytes": 19833,
+        "sha256": "970db836abb8dede3a27d65ba893bf8ef1dfb27e5512a8edfc63b7072607e0fb"
+      }
+    },
+    {
+      "unit": "SU-001944",
+      "paragraphs": "P15..P35",
+      "count": 21,
+      "purpose": "affected",
+      "target_identity": {
+        "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+        "path": "translation/en/units/SU-001944.json",
+        "git_blob": "14b4172bdc5835307f2f8995e4fe9227dc156b3e",
+        "bytes": 19141,
+        "sha256": "4c45a17f6cad1f1116fb020e54d1ac477dc8b31e1be20f553e55f5a9cbf032fd"
+      }
+    },
+    {
+      "unit": "SU-001695",
+      "paragraphs": "P1..P14",
+      "count": 14,
+      "purpose": "support",
+      "target_identity": {
+        "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+        "path": "translation/en/units/SU-001695.json",
+        "git_blob": "83c44083841090c4958cd5e250860586cde29b06",
+        "bytes": 18994,
+        "sha256": "6923beab7cfde5b9fe782c71b5afb659dcad9d3d0ede16bef07f8c7885a0a071"
+      }
+    },
+    {
+      "unit": "SU-001880",
+      "paragraphs": "P44..P60",
+      "count": 17,
+      "purpose": "support",
+      "target_identity": {
+        "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+        "path": "translation/en/units/SU-001880.json",
+        "git_blob": "131823e538dd23be007432794c7d619388a16d38",
+        "bytes": 20567,
+        "sha256": "9a136fdb81d451b388e9e509894b6f9aa8d0c0a570c1c9b6549bd687025dc0d7"
+      }
+    },
+    {
+      "unit": "SU-001900",
+      "paragraphs": "P1..P25",
+      "count": 25,
+      "purpose": "support",
+      "target_identity": {
+        "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+        "path": "translation/en/units/SU-001900.json",
+        "git_blob": "2929a2efa051e9ad5de7c4cd6b91cc0e51c14ed5",
+        "bytes": 19634,
+        "sha256": "937897b9d5c2932b26be04fdfc27b6b8ca32a772479b730699e761968951ab76"
+      }
+    },
+    {
+      "unit": "SU-001939",
+      "paragraphs": "P1..P56",
+      "count": 56,
+      "purpose": "clarification",
+      "target_identity": {
+        "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+        "path": "translation/en/units/SU-001939.json",
+        "git_blob": "644157a33c62e885c7a8df6c87bcd7fefb0c7e58",
+        "bytes": 19304,
+        "sha256": "c3b3477226659d161263560bad24498742287201bcbc698f836cdb84cedcaa82"
+      }
+    },
+    {
+      "unit": "SU-001940",
+      "paragraphs": "P34..P53",
+      "count": 20,
+      "purpose": "clarification",
+      "target_identity": {
+        "commit": "d71bd9a81f615ed29d8b0a1e962e06f35f22ba05",
+        "path": "translation/en/units/SU-001940.json",
+        "git_blob": "3c3a9d755d8f85126bccfee444ed5057d26c942c",
+        "bytes": 18827,
+        "sha256": "d35c70748268034628ff519d06bf26289c0920c4e1fc89f435889a65d67d3b7f"
+      }
+    }
+  ],
+  "candidate_composition": {
+    "scope": "累计12 EN一次应用原24份ca03667d基底，不在旧10之上叠12。",
+    "new_collective_indexes": [
+      0,
+      1,
+      2,
+      10,
+      11
+    ],
+    "unchanged_old_indexes": "/changes/3..9；完整dict逐键逐值与顺序亲核同旧P。",
+    "bounded_checks": "全部12个before与各自原ca03667d字段相同，6个改动单元的base bytes/SHA相合。此为精确直接对象核对，不是QA或准入。",
+    "affected_read_projection": "五锚四窗57段使用同P新12 EN最终组合，含1931P5原Earth Order；另轮完整读同57段英语。",
+    "support_projection": "1695/1900读固定cut当前英文；1880P52同时读当前before及新窄P已获A的after，其余支持窗留文。不把1880纳入本累计12或代签其整片。"
+  },
+  "new_read_counts": {
+    "bilingual_total": 189,
+    "affected": 57,
+    "supporting": 56,
+    "clarification": 76,
+    "bilingual_titles": 9,
+    "complete_unit_notes": 9,
+    "present_segment_notes": 5,
+    "empty_segment_notes": 0,
+    "missing_segment_note_keys": 184,
+    "separate_final_candidate_English": 57,
+    "separate_English_titles": 4,
+    "separate_English_unit_notes": 4,
+    "separate_English_present_notes": 1,
+    "separate_English_missing_keys": 56
+  },
+  "instruction_identity": "AGENTS固定cut blob 7d90612139b86f9df8c11440847f71bafefe7331 与本人原已完整阅读版本相同；不重读整workflow。",
+  "read_and_write_limits": "无A整片WIP、无全史/全库重跑、无派生互投；只本新域四件，旧C/P及正文不改。共享HEAD后续推进不改变固定cut阅读。元数据、散列与读取声明均不代替已完成的文学判断。"
+}
