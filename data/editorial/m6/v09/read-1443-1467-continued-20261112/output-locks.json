@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "producer",
+  "task_id": "/root/continue_m6_correction/produce_v09_1443_1467",
+  "producer_task_id": "/root/continue_m6_correction/produce_v09_1443_1467",
+  "canonical_task_id": "/root/continue_m6_correction/produce_v09_1443_1467",
+  "actual_literary_producer": "/root/continue_m6_correction/produce_v09_1443_1467",
+  "stage": "M6",
+  "scope_id": "TR-V09",
+  "base_git_revision": "be1eb66f2c9ca59a59d131f742f9702ffef51998",
+  "status": "producer_candidate_frozen_for_independent_C_A",
+  "frozen": true,
+  "scope": {
+    "first_source_unit": "SU-001443",
+    "last_source_unit": "SU-001467",
+    "units": 25,
+    "paragraphs": 1421,
+    "volume": "V09",
+    "cross_volume": false,
+    "next_unit_volume": "V10"
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/m6/v09/read-1443-1467-continued-20261112/changes.json",
+      "bytes": 42269,
+      "sha256": "119a60619a98a9ac094c06155d279ce08f9b45bdcd7228c9a24319aed63449ea"
+    },
+    {
+      "path": "data/editorial/m6/v09/read-1443-1467-continued-20261112/input-locks.json",
+      "bytes": 98396,
+      "sha256": "11e8bf6a7338616f2eaa544aac091293061e4e1750133c16f963d7bb7c860ea6"
+    },
+    {
+      "path": "data/editorial/m6/v09/read-1443-1467-continued-20261112/producer-reading.md",
+      "bytes": 12768,
+      "sha256": "fdf473acb92cb888dbff184691d4ffcd075dfec515bc4e18ae4e075ad83b7296"
+    }
+  ],
+  "candidate": {
+    "change_file": {
+      "path": "data/editorial/m6/v09/read-1443-1467-continued-20261112/changes.json",
+      "bytes": 42269,
+      "sha256": "119a60619a98a9ac094c06155d279ce08f9b45bdcd7228c9a24319aed63449ea"
+    },
+    "en_change_count": 26,
+    "title_change_count": 0,
+    "note_change_count": 0,
+    "retained_body_paragraphs": 1395,
+    "target_units": 25,
+    "target_paragraphs": 1421,
+    "exact_selection": "Apply /changes/0 through /changes/25 once to the exact 25 target_bases; no other fields. No alternate candidate.",
+    "new_holds": 0,
+    "installed": false
+  },
+  "actual_reading": {
+    "units": 25,
+    "paragraphs": 1421,
+    "bilingual_paragraphs_personally_read": 1421,
+    "separate_final_candidate_English_paragraphs_personally_read": 1421,
+    "changed_en_paragraphs": 26,
+    "retained_en_paragraphs": 1395,
+    "unchanged_titles": 25,
+    "unchanged_unit_notes": 25,
+    "present_segment_notes": 36,
+    "empty_segment_notes": 0,
+    "missing_segment_note_keys": 1385,
+    "new_holds": 0
+  },
+  "interface_reading": "20 bilingual paragraphs: SU1442 last 10 and SU1468 first 10, plus both titles and complete unit.notes. No additional coverage or full-unit claim.",
+  "author_confirmation": {
+    "confirmed_by": "/root/continue_m6_correction/produce_v09_1443_1467",
+    "personal_bilingual_and_English_reading_complete": true,
+    "complete_artifact_readback": true,
+    "confirmation_scope": "This actual P owns the new literary decisions and reading, not inherited authorship or C/A. Root own bytes/SHA are external to avoid a self-hash cycle.",
+    "readback_details": {
+      "changes.json": "All 638 lines personally read in full, ranges 1–260, 261–510 and 511–638. Complete before/after and reasons match the separate 1421-paragraph final English pass.",
+      "input-locks.json": "All original 2161 lines personally read in full in six untruncated consecutive sections. Added selected-use original and technical-reference identities, and amended remaining-work wording, then personally read every added/revised field before freeze. No literary judgment changed.",
+      "producer-reading.md": "All 57 lines personally read in one complete untruncated display.",
+      "output-locks.json": "Complete draft personally read before first freeze, including the complete final confirmation and updated output identities. The final frozen root is read again before handoff; its own identity is external."
+    },
+    "confirmed_at_utc": "2026-11-12T01:03:37.095558+00:00"
+  },
+  "sole_formal_writer": "/root/continue_m6_correction",
+  "independent_C_A": "not performed by this producer; required",
+  "boundaries": [
+    "Only the four authorized deliverables written; no formal translation, old lock, core, workflow, source or control edits.",
+    "No prepare, QA, ID allocation, installation, full-source rehash, source build, native replay, global check, commit or upload.",
+    "No helpers and no new M7 work."
+  ],
+  "bounded_base_confirmation": "All 25 current target file bytes and both interfaces still match the fixed be1 bases used for the bilingual and separate English reading. This is a bounded identity check, not QA or a new literary pass.",
+  "first_freeze": true,
+  "frozen_at_utc": "2026-11-12T01:03:37.095558+00:00"
+}
