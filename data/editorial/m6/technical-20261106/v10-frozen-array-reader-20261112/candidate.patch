@@ -1,0 +1,22 @@
+--- a/scripts/optimized_translation/combined_adjudication.py
++++ b/scripts/optimized_translation/combined_adjudication.py
+@@ -705,6 +705,19 @@
+         delta_paths.add(delta_path)
+         b.need(delta_path in poutputs and _same(delta_row, poutputs[delta_path]), 'delta must be its producer exact frozen output')
+         delta = snapshot.doc(delta_path)
++        # Exact historical P carrier: preserve its frozen raw array and derive
++        # only the missing envelope from its already authenticated P root.
++        if type(delta) is list:
++            b.need(delta_path == 'data/editorial/m6/v10/read-1580-1603-followup-extents-20261112/changes.json'
++                   and delta_row['bytes'] == 21836
++                   and delta_row['sha256'].lower() == 'd20f05e6dbf6467f4ecac4dc21db0d748a0501853a1f874b8fcf690b5994b281'
++                   and producer == '/root/continue_m6_correction/produce_v10_1580_1603'
++                   and plock.get('base_git_revision') == 'b527a9f99e7a7d256dc92d28a1b224d4d35ae5bb'
++                   and plock.get('candidate_en_changes') == 15 and len(delta) == 15,
++                   'only exact frozen V10 cumulative array carrier is supported')
++            delta = {'producer_task_id': producer,
++                     'base_git_revision': plock['base_git_revision'],
++                     'change_count': len(delta), 'changes': delta}
+         _id(delta, 'producer_task_id', producer)
+         changes = delta.get('changes')
+         b.need(type(changes) is list, 'explicit component changes')

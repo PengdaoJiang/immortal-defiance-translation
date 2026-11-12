@@ -1,0 +1,54 @@
+{
+  "scope": "candidate insertion plus selected existing predicates only; no prepare, QA, source read, target mutation or whole integration run",
+  "tests": [
+    {
+      "test": "exact original fifteen",
+      "result": "pass; original objects unchanged"
+    },
+    {
+      "test": "wrong delta_path",
+      "result": "expected rejection"
+    },
+    {
+      "test": "wrong producer",
+      "result": "expected rejection"
+    },
+    {
+      "test": "wrong delta bytes",
+      "result": "expected rejection"
+    },
+    {
+      "test": "wrong delta sha256",
+      "result": "expected rejection"
+    },
+    {
+      "test": "wrong P base_git_revision",
+      "result": "expected rejection"
+    },
+    {
+      "test": "wrong P candidate_en_changes",
+      "result": "expected rejection"
+    },
+    {
+      "test": "fourteen-object array",
+      "result": "expected rejection"
+    },
+    {
+      "test": "sixteen-object array",
+      "result": "expected rejection"
+    },
+    {
+      "test": "ordinary object identity unchanged",
+      "result": "pass; original objects unchanged"
+    },
+    {
+      "test": "changed carrier bytes fail exact SHA identity",
+      "result": "pass"
+    },
+    {
+      "test": "unchanged canonical all-selected guard rejects missing duplicate physical-only selectors",
+      "result": "pass"
+    }
+  ],
+  "count": 12
+}
