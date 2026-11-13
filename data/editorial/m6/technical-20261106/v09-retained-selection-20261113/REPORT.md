@@ -1,0 +1,9 @@
+# V09 installed-after verification, finite and read-only
+
+All389 selected old approved field values exactly match their current addressed values:381 EN,7 complete segment notes,1 chapter title. No missing fields or mismatches. These are19 genuine installed fragments, selected through the pinned READINESS record,18 exact reception plans and the first fragment's actual installation/A evidence. Selected actual delta bytes and accepted pointers are bound to actual P/C/A roots;120 selected metadata file identities verified.
+
+159 necessary current target JSON files were read once (3,095,333 bytes total) to address these389 fields. This is not a read of all345 V09 units, source containers or whole library. Complete old after strings and hashes, exact delta selectors, original role roots, plan/installation identity, and current file byte identities are retained in SELECTION.json for later reuse. No source payload was read and no preparation, QA, acceptance or production edit occurred.
+
+Old rolling7 paragraph notes and1 title remain separate from381 EN. They are not new unit.notes and are not counted as future unchanged-retained fields until final candidate comparison. Last1443–1467 cumulative67EN+one1464P14note is selected once, not added to obsolete26. The existing full-field guards must continue protecting all unrelated unit.notes, source/title/notes and missing states.
+
+Final P/C/A was not consumed. No comparison to unfrozen cumulative draft was made; overlap and retained/superseded decision are explicitly null. Actual final roots/delta will determine overlaps and any true literary supersession. This technical mapping does not claim A wrote nonexistent old-index judgments. If current target identities later change, reuse is conditional on comparing these exact pins and resolving real changed addresses, not assuming the old match remains current.
