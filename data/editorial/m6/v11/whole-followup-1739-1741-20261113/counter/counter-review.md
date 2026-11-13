@@ -1,0 +1,27 @@
+# Independent narrow C: 1739–1741 six fields
+
+Support the six exact complete EN proposals, pending independent A. Actual personal reading:1739P10–34,1740P33–37,1741P19–25,37 bilingual paragraphs followed by a separate37-paragraph combined-English round. All three titles and complete literal unit.notes were read; all37 segmentnotes are absent. Complete P root/four children and six full before/after/source/base objects were read. No production explanation is newly claimed read in this turn. Old whole C/checkpoints unchanged; earlier omissions are not exemptions.
+
+## Five historical-owner names
+
+1739P12 begins with the source's seventh soul, not an editorial correction to seventh po. Violet, rage/madness, Tianyunzi's swallowing, should-have-merged and the vague feeling of absence are retained. The later that seventh po soul is a clear local reference; it does not require duplicating the full title or changing the owner to the current first soul. P13–17 keep the rival possibility of mistaken feeling and the uncertain gray-clad double. The first short name denotes the historical source of these attributes, not seven separate colors or a new fused person.
+
+P19 names the six known figures and says Qingshui/Situ did not surprise Wang Lin. P20 immediately undercuts his diagnostic method with the other four's souls of fate. P23 might even and feeling preserve a possible solution, not a certified fusion mechanism. P24/25 explicitly compare an untrue vision with a true one. LaterP30perhaps, P31may once, P32past-versus-now andP34perhaps preserve the hypothesis of independent individuals after repeated rebirths. Nothing in the short-name edits returns them permanently to a single identity. Existing P21/P31/P32 pronouns and explicit full heads stay; they are not mechanically forced into lexical repetition.
+
+1740P35 is Xie Qing's conditional warning addressed to his master. If I do not die controls the feared merging and Wang Lin's death. P34 distinguishes five separated po from two still to gather;P36/37 describe seals, death, awakening and possible departure in sequence. No already completed merger, first-soul substitution or unspoken consent is supplied.
+
+My exact unchanged PERSONS/TITLES original readings and newly recovered BS selection from my1736C remain the evidence, checked as the same bytes. PERSONS Seven Colors as a standalone name competes with TITLES Seven-Colored and its compound-linkage rationale. BS AY08/form discussion guards full-head/color/soul/memory distinctions and rejects universal full-title expansion, but is not a new Seven Colors rule. This C makes a new finite choice at these five anchors, not a priorlocal15A extension.
+
+I prefer the nominal short form for these explicit bare-owner constructions: it retains source brevity without adding Immortal Venerable. The adjectival alternative without a head has a real naturalness cost; full-head repetition is clear but expands the bare wording. Seven Colors' is defensible for this s-ending proper name, with a plural-looking cost; the single historical owner is clear fromP10and the soul discussion. Of Seven Colors is a viable heavier possessive alternative, not ungrammatical. Old advice to avoid Seven Colors's does not preapprove this new terminal-apostrophe use. The selected compact wording is acceptable here, not a global grammar or nomenclature priority rule.
+
+## 1741P22 mist beast
+
+I freshly read current SPECIES27 P/C/A, necessary original item and candidate objects behind its references, old decisions-inherited38, item-review36 and complete old adjudication. The original scope is bounded toNOM756, not all雾 compounds; oldC explicitly rejects shared-root-implies-shared-genealogy, and the nine-headed and half-transformed cases retain separate limits. The original item describes creatures formed from mist rather than ordinary beasts hiding in weather, and the old P prefers beast over the broader monster. None of this alone proves every later mist creature has the original cauldron genealogy.
+
+The exact pinned actual-use line13799 (1-based, index13798) explicitly binds SU1741P22 to NOM756/REND4826/mist beast. The neighboring index13799 is an eyefish record and is not the evidence. The raw source's n4_complete=false is preserved as historical payload state, not silently promoted to a standalone literary approval; the current controlled rendering and actual P/C/A supply that context. The precise binding and this scene, where the generals' huge creature whimpers, trembles and refuses to proceed during their search, justify the controlled name without inventing heads, lineage or a new animal.
+
+Fog beast would be understandable descriptive English, but it needlessly varies this specifically bound recurring name. Mist beast preserves the beast head and the accepted form. Later fog in the same paragraph remains atmospheric fog, not a second animal or a global word substitution. Huge, whimpered, trembled, not daring, subsequent rumbling and the world-wide aura remain. P23/25 retain the generals' surprise and mistaken-or-open question about who found the Third Soul; the lexical repair does not alter their knowledge.
+
+## Limit
+
+Accept exactsix only, zero note changes. No1742 candidate has been read or approved here. No whole integration/QA/installation/commit/upload/M7. The full-volume result still depends on the remaining actual review and exact final combination; old frozen judgments remain historical, not retroactively rewritten.
