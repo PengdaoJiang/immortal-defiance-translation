@@ -1,0 +1,12 @@
+# V09 finite tail notes proposal and 1424 retention
+
+Real producer `/root/resume_translation_work/v09_whole_producer`. Four complete unit.notes replacements append factual corrections while retaining every byte of each prior notes string. Original M5 files, prose and segment notes remain unchanged. This is a producer proposal, not C/A acceptance.
+
+1404: the remembered vision concerns Yunluo's own death, not Wang Lin's. Preserve the indistinct face, nine-colored left eye, her present reaction and the vision's uncertain status. Later Yue’er/title corrections remain effective.
+1421: Qingshui, not Qinglin, recognizes and protects Wang Lin as Bai Fan's later-generation inheritor. The following spaced Qing Shui denotes the same Qingshui; gratitude must not invert protector and beneficiary. Preserve conditional betrayal and avoid biological descent/direct tuition inventions.
+1441: one mosquito beast first drinks blood from a blood river, not black water; the whole swarm follows. Current prose is correct. No new trial or substance is added.
+1442: right-eye thunderlight and left-eye nine-colored flame fuse with the nine attendant thunders in the pattern behind him. The old commentary's hands are wrong. Nine colors are not nine flames; the subsequent right-hand movement and full source-uncertainty notes remain untouched.
+
+1424P27/P36: retain cultivator of intangible fire, zero EN changes. Actual current TITLES /333 NOM-003207 selects this exact category main and an intangible-fire cultivator as short form. It distinguishes the capability-derived personal class from ABILITIES28 immaterial fire. Prior concrete M6 P16/29, C40 and A23/24/66 already support this classification. The initial unfrozen comparison overlooked that separate owner and overweighted same-scene uniformity; it was withdrawn before freezing. Preserve the complete two comparison objects and original changing reasoning as history, not effective payload. The same scene's explicit the fire and cause/effect also prevent a necessary two-power ambiguity. No global synonym license follows.
+
+All four English correction attachments have been composed against the exact old statements and personally read independently. No full old-file reread is claimed where printed output was truncated; exact consumed sections are in input locks. No reviewer reading substitutes for mine. Final cumulative P awaits actual tail C/A, and no formal target has been written.
