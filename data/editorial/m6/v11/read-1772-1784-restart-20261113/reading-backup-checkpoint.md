@@ -1,0 +1,13 @@
+# New actual P unfinished checkpoint
+Task /root/resume_translation_work/v11_producer_1772. No literary reading inherited from parent or prior roles. No freeze/QA/installation.
+
+AGENTS personally read. Source only authenticated scoped_source.read with fixed index. Completed actual bilingual SU1772 all51 and SU1773 P1–25, titles/complete unit.notes and all present paragraph notes included. No independent English round yet. 1771 interface waits predecessor actual installation.
+
+1772: successive memories versus actual replaced recollections, two-month method versus five-month competition, eight gates and false tree/python reveal are preserved. P23 andP37 broken-source notes fully read and retained. Exact physical hundred-zhang vicinity and python length are not radiance. Potential P10–11/P31 Xiangang and P10 collective-name successors require real roots; P42 'little over' may narrow 十多 unmeasured magnitude. No change yet accepted/frozen.
+1773P1–25: half-shichen, half sixty-year cycle and three-to-five selection preserved; Donglin Planet/Continent local ambiguity note read fully, no silent Chinese repair. Sudao expulsion/admiration/memory counterfactual past tenses maintained. P7/P25 collective-name successor requires exact local P/C/A.
+
+## Bilingual checkpoint 2
+Personally completed SU1772–1776 all271 paragraphs plus1777P1–25 (296 total). Complete titles/unit notes/segment notes read. No independent English round yet; no frozen proposal.
+1773 continues source sedan-chair/favored-children and low-priced/lower-ranked notes retained; explicit radiance in47/55 already idiomatic, not forced spatial units. 1774 memory figures' perceptions conform to Sudao, token/pendant/slip source variants retained, not real historical deaths; first place and eight gates exposed stepwise.
+1775 all56: embodied seven then eighth water is illusory memory possibility, not lasting actual attainment; two-layers/tenths note and eight/other-eight tension retained. Many current capital Origins and 'Seven-Color' must be checked against actual effective roots, not indiscriminately standardised. 1776 source gate nearly3tenths→self-opens→half-open is sequence, not contradiction. Xie Qing's seals/teacher-pupil reciprocity preserved. Zhan free mind then dissolving beyond gate remains tragic release; no claim of survival. P27 此一次 not强first, existing In this head-on clash retained. Xiangang mainland/barrier/aura/title need exact place short-form root.
+1777P1–25: final opening changes scene, missing initial洞府界 inP2 has scene established P5/P6 but assess independent flow; promised那里 note fully retained. Home split between continent and Five-Element Planet is central hesitation, not an error to flatten.
