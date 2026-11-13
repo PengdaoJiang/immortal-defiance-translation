@@ -1,0 +1,41 @@
+--- runtime-next.py
++++ candidate-next.py
+@@ -113,6 +113,23 @@
+         return {'drive_id': PREV, 'bytes': len(raw), 'sha256': sha(raw),
+                 'local_head': base, 'members': [dict(path=n, bytes=len(z.read(n)), sha256=sha(z.read(n))) for n in sorted(MEMBERS)]}
+ 
++def preproject_approved(packages, project, gate):
++    # Exact known package census; 13 approved bodies are NOT PROJECT approval.
++    bodies = {f'TR-V{i:02d}' for i in range(1, 14)}
++    require(type(packages) is list and all(type(p) is dict for p in packages),
++            'package census must be a list of objects')
++    ids = [p.get('scope_id') for p in packages]
++    require(all(type(i) is str for i in ids) and len(ids) == len(set(ids))
++            and set(ids) == bodies | {'TR-META'}, 'exact unique thirteen body packages and META required')
++    approved = sorted(p['scope_id'] for p in packages
++                      if p['scope_id'] in bodies and p['m6']['status'] == 'approved')
++    require(any(p['scope_id'] == 'TR-META' and p['m6']['status'] == 'approved'
++                for p in packages), 'metadata not approved')
++    require(project['status'] == 'not-started', 'PROJECT state outside restored scope')
++    require(gate['bilingual_edit_approved'] is False and gate['local_master_accepted'] is False,
++            'PROJECT/M7 boundary')
++    return approved
++
+ def build(repo, head, output, units, paragraphs, summary, previous_zip):
+     repo, output = Path(repo).resolve(), Path(output).resolve()
+     require(re.fullmatch('[0-9a-f]{40}', head) and re.fullmatch('[0-9a-f]{40}', BASE), 'full immutable SHA required')
+@@ -124,12 +141,9 @@
+     require(output.suffix == '.zip' and output.parent.is_dir(), 'existing output parent and .zip required')
+     require(0 <= units <= 2079 and 0 <= paragraphs <= 120697, 'coverage range')
+     packages = committed_json(repo, head, 'data/editorial/translation-work-packages.json')['packages']
+-    approved = sorted(p['scope_id'] for p in packages if p['scope_id'].startswith('TR-V') and p['m6']['status'] == 'approved')
+-    require(len(approved) < 13, 'final boundary needs separately reviewed adaptation')
+-    require(any(p['scope_id'] == 'TR-META' and p['m6']['status'] == 'approved' for p in packages), 'metadata not approved')
+-    require(committed_json(repo, head, 'data/editorial/bilingual-edit-approval.json')['status'] == 'not-started', 'PROJECT state outside restored scope')
++    project = committed_json(repo, head, 'data/editorial/bilingual-edit-approval.json')
+     gate = committed_json(repo, head, 'data/editorial/delivery-gate.json')['editorial_decisions']
+-    require(gate['bilingual_edit_approved'] is False and gate['local_master_accepted'] is False, 'PROJECT/M7 boundary')
++    approved = preproject_approved(packages, project, gate)
+     previous = verify_previous(Path(previous_zip), BASE, PREVSHA)
+     commits = git(repo, 'rev-list', f'{BASE}..{head}').decode().splitlines()
+     require(len(commits) <= 300, 'commit cap')

@@ -1,0 +1,11 @@
+# Independent pre-PROJECT backup admission review
+
+PASS for exact candidate next.py, 17529 bytes, SHA256 07cb899d946fe50dd20adf3a58e0769e6b10fcb264ae354a24f5a5d54d0a6326. Candidate FROZEN and every declared child verified against their pinned bytes. Seven independent pure tests pass.
+
+The change admits zero through thirteen approved bodies only within the exact unique TR-V01..TR-V13 plus TR-META census, with META approved, PROJECT status exactly not-started, and both bilingual_edit_approved and local_master_accepted exactly False. Unknown, duplicate, missing IDs, unapproved META, later PROJECT states, and truthy/false-like nonboolean gate substitutions reject. Current three selected small governance documents yield eleven approved bodies. No statement that future literary approval has occurred.
+
+Independent byte-level reverse reconstruction proves the complete runtime differs only by the new census helper and replacement of the old contiguous admission gate. All source/target path admission, exact script and reader pins, per-commit checks, previous ZIP and chain checks, object/ZIP/bundle caps, git behavior, checkpoint/README false PROJECT declarations and remaining code are unchanged. Current 3f51890 / private-drive-daee611d147c062750 / ba47bcb47d2c3c5ad4e695fb3abc15eba0ac740fd895d8a5d6708b3021feb805 chain anchors are byte-identical.
+
+Safe to install this exact candidate while those runtime anchors remain current. If a later verified backup changes anchors before installation, retain the then-current three anchors rather than reverting them; no other unreviewed alteration is covered. This is backup packaging admission, not literary or PROJECT acceptance. PROJECT beginning/acceptance and M7 remain forbidden and require separate real-state review. Body m6 statuses other than approved retain their preexisting non-counting behavior; this does not validate literary dossiers, which belong to reception.
+
+No actual build, installation, commit, upload, pipeline import, full-source read, target-corpus scan or QA performed. Tests AST-extract only require/preproject_approved and read only the three selected governance JSON documents plus small candidate/runtime code/evidence.
