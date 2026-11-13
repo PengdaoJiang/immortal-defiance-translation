@@ -1,0 +1,13 @@
+# M6 factual corrections to the SU1395 production commentary
+
+Original commentary: `data/editorial/m5/local-20261030/v09-1395-1402/production-SU-001395.md`. Its frozen text remains unchanged. The following corrections supersede only the specified inaccurate scene descriptions, including repeated versions under “完整文学关系、语势与未知”.
+
+1. The young man on the hired boat and his attendant are not identified as boatmen. The young man looks almost exactly like Wang Lin (P1–4), while the attendant praises him, brings and pours wine, worries about the hire charge, and urges him to leave (P6–8, P13–16, P23–29). The young man invites Wang Lin aboard and asks his name (P11–19). References in the old commentary to “船夫” speaking, resembling someone, or praising poetry must be read with these actual speaker distinctions. The admired verses were recited by the young man, not by Wang Lin; the attendant's praise is immediately qualified by the young man's statement that they came from an ancient poet (P6–7). Neither a boatman's occupation nor a reincarnated identity is established by this scene.
+
+2. The statement in the self-check account that P20 clarifies “把船避开的是水” is incorrect. P20 describes the gentle sound of water beside the boat and the boat passing beneath the stone bridge, then being rowed slowly onward while the singing and dancing continue. It does not describe water avoiding or parting around the boat.
+
+3. The old summary of Wang Lin asking about his parents and of “村人如何知道父母” misassigns the exchange. Wang Lin asks whether this is Zhao (P32); the young man nods and asks whether he is an immortal (P33–34). Wang Lin then himself supplies Wang Tianshui's and Zhou Yingsu's names and the family details while murmuring to himself (P35). The young man is stunned by hearing them (P36). No villager supplies those names to Wang Lin here, and no unexplained prior knowledge by villagers needs to be inferred. The names, Zhou Family Village's accepted form and its limited family implications remain unchanged.
+
+4. The wine distinctions remain valid, but the old description of dragon-blood wine as “后面” must not establish a new later episode in this exchange. P24 identifies the purchased osmanthus wine; P30 expressly says the jug Wang Lin produces is not dragon blood. This note does not merge either wine with the earlier dragon-blood scene.
+
+All remaining valid commentary, original independent naming dispositions, qualifications about the trial and identities, and later time/character boundaries remain effective. The current chapter prose and every segment note remain unchanged. These corrections withdraw inaccurate commentary, not the frozen historical record or its authorship, and do not claim a new full-chapter M5 review.

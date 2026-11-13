@@ -1,0 +1,11 @@
+# M6 factual corrections to the SU1396 production commentary
+
+Original commentary: `data/editorial/m5/local-20261030/v09-1395-1402/production-SU-001396.md`. Its frozen text remains unchanged. These corrections supersede the following inaccurate descriptions only.
+
+1. The statement that the herb in P4 and the water-moon herb in P7 must be kept separate is incorrect. P4 describes picking a few leaves; P5–6 turn to Wang Lin watching; P7 resumes putting the picked water-moon leaves away. This is one continuous picking action. The existing independent `local-names-01/adjudication/1395-1396-local-names-A.md`, section 3, expressly accepts that local co-reference. The later repeated assertion that both P4 and P9 are excluded from the name must therefore distinguish them: P4 refers to the same plant in this action; P9's unspecified herbs taken from the pouch are not established as water-moon herb. This does not require changing P4's descriptive English “a herb” into its full name or identifying the plant as a real-world fungus or medicinal species. P9–10 neither prove nor license a general therapeutic claim.
+
+2. The old phrase “王林琴声” assigns the zither to the wrong person and narrative level. In P33 Wang Lin waits at the summit, remembering how Li Muwan had waited for his return at the Cloudheaven School with the yearning notes of her zither. The passage does not describe Wang Lin playing a zither at the summit. Its memory frame, longing, four days of waiting, and subsequent fifth-day arrival remain unchanged.
+
+3. The old list of the girl's emotions includes “脸红”. That added blush is not supported by the described encounter and is withdrawn. Her fear, curiosity, amazement, awkward laugh, caution, and later delight should retain their actual moments and speakers; neither nervousness nor a pounding heart is to be expanded into blushing or proof of romantic shyness.
+
+All other valid commentary and the original independent naming judgment remain effective. The current prose and all segment notes remain unchanged. These are bounded corrections to commentary, not changes to the source, new botanical findings, a withdrawal of the existing naming acceptance, or a re-signature of the old M5 work.
