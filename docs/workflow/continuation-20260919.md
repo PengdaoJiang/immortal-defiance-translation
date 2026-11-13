@@ -2,6 +2,13 @@
 
 ## 当前执行入口
 
+### 2026-11-13 UTC 最终入口有界修复已安装（03:07）
+
+- V2六件精确代码已安装，独立接受限定本项目有界继承路径：61原合成＋12独立事务/损坏/竞态测试通过，V1两锁漏洞已修。脚本式和包式的freeze-stage M6 / milestones --m6-only四入口真实smoke均在缺少精确manifest时拒绝，明确无重型fallback。下一步须真实13卷/META及PROJECT证据，当前10/13，不能把修复当验收。
+- 有界入口复用已认证不可变源/历史M5/真实whole QA；必要当前锁完整性、2083最终文件capture与新ZIP成员验证仍保留。未知差异、缺证明或漂移拒绝。还未有最终13卷selection、真实新freeze/PROJECT accepted，M7不启。
+- 安装编排有一次已纠正事故：第一次取V2不存在original_pipeline字段在写前失败，但同shell错误继续旧freeze，立即中断；核无残余进程、tracked无变、无新M6 ZIP，不能确认中断前源读取extent。后改分步fail-closed，精确安装成功后才运行四入口拒绝smoke。详INSTALLED_V2/INSTALLED_ENTRY_SMOKE。
+- 新代码尚待下一原频率备份；精确六文件备份白名单候选独立复核中，禁止泛开scripts或绕过校验。
+
 ### 2026-11-13 UTC 02:58 云备份核验
 
 - 原频率增量cut `f2e43454e3ce5e838d4206e4a88dcc62561b1f8b` 已上传原私有高频目录并下载回验：Drive `private-drive-3b96572e78f9138d91`，928468B，SHA `70495319c7903354a3310e9739346dac52239283de70aa522a5b3f38f19ad75a`；全部六成员SHA和bundle verify通过，前置2a83ee9，非独立全史。

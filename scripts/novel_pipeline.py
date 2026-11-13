@@ -4406,8 +4406,9 @@ def validate_metadata_translation(
     translation_path: Path = METADATA_TRANSLATION_PATH,
     pilot_entry_authorized: bool = True,
     formal_entry_authorized: bool = True,
+    captured_document: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    if not translation_path.exists():
+    if captured_document is None and not translation_path.exists():
         return {
             "valid": True,
             "present": False,
@@ -4421,7 +4422,7 @@ def validate_metadata_translation(
         }
     errors: list[str] = []
     warnings: list[str] = []
-    document = load_json(translation_path)
+    document = captured_document if captured_document is not None else load_json(translation_path)
     allowed_keys = {
         "schema_version",
         "metadata_translation_id",
@@ -17427,6 +17428,8 @@ def validate_translation_work_packages(
     translation_dir: Path = TRANSLATION_DIR,
     metadata_path: Path = METADATA_TRANSLATION_PATH,
     m5_historical: bool = False,
+    captured_documents: dict[str, dict[str, Any]] | None = None,
+    captured_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Validate volume-level M5 production and M6 literary review chains.
 
@@ -17475,23 +17478,27 @@ def validate_translation_work_packages(
             f"plus TR-META; expected {expected_scope_ids}, got {actual_scope_ids}"
         )
 
-    target_documents: dict[str, dict[str, Any]] = {}
-    for unit_path in sorted(translation_dir.glob("*.json")):
-        try:
-            value = load_json(unit_path)
-        except PipelineError:
-            continue
-        source_unit_id = value.get("source_unit_id")
-        if isinstance(source_unit_id, str):
-            target_documents[source_unit_id] = value
-    metadata_document: dict[str, Any] | None = None
-    if metadata_path.exists():
-        try:
-            candidate = load_json(metadata_path)
-            if isinstance(candidate, dict):
-                metadata_document = candidate
-        except PipelineError:
-            pass
+    if captured_documents is not None:
+        target_documents = captured_documents
+        metadata_document = captured_metadata
+    else:
+        target_documents: dict[str, dict[str, Any]] = {}
+        for unit_path in sorted(translation_dir.glob("*.json")):
+            try:
+                value = load_json(unit_path)
+            except PipelineError:
+                continue
+            source_unit_id = value.get("source_unit_id")
+            if isinstance(source_unit_id, str):
+                target_documents[source_unit_id] = value
+        metadata_document: dict[str, Any] | None = None
+        if metadata_path.exists():
+            try:
+                candidate = load_json(metadata_path)
+                if isinstance(candidate, dict):
+                    metadata_document = candidate
+            except PipelineError:
+                pass
 
     receipts = _validate_document_receipts(document)
     if not receipts["valid"]:
@@ -17802,6 +17809,7 @@ def validate_target_stage_snapshot(
     current_machine_facts: dict[str, Any],
     historical_acceptance: bool,
     volume_plan: dict[str, Any] | None = None,
+    captured_entries: list[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     document = load_json(path)
     replayed_totals: dict[str, Any] | None = None
@@ -17955,7 +17963,8 @@ def validate_target_stage_snapshot(
             except (OSError, zipfile.BadZipFile) as exc:
                 errors.append(f"{label} archive cannot be read: {exc}")
         if not historical_acceptance:
-            current_entries = _target_tree_entries(corpus)
+            current_entries = (captured_entries if captured_entries is not None
+                               else _target_tree_entries(corpus))
             if any(row["sha256"] is None for row in current_entries):
                 errors.append(f"{label} cannot freeze a target tree with missing files")
             elif normalized_files != sorted(
@@ -18427,38 +18436,53 @@ def validate_translation_issues(
     issues_path: Path = TRANSLATION_ISSUES_PATH,
     translation_dir: Path = TRANSLATION_DIR,
     metadata_path: Path = METADATA_TRANSLATION_PATH,
+    captured_documents: dict[str, dict[str, Any]] | None = None,
+    captured_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Validate the target-text issue ledger used by M6 and M7."""
     errors: list[str] = []
     known_units = {unit.source_unit_id for unit in corpus.units}
-    known_target_segments: set[str] = set()
-    for path in sorted(translation_dir.glob("*.json")):
-        try:
-            document = load_json(path)
-        except PipelineError as exc:
-            errors.append(f"cannot inspect target segment scopes in {path.name}: {exc}")
-            continue
-        segments = document.get("segments", [])
-        if isinstance(segments, list):
-            for segment in segments:
-                if isinstance(segment, dict) and isinstance(
-                    segment.get("target_segment_id"), str
-                ):
-                    known_target_segments.add(segment["target_segment_id"])
-    known_metadata_segments: set[str] = set()
-    if metadata_path.exists():
-        try:
-            metadata_document = load_json(metadata_path)
-        except PipelineError as exc:
-            errors.append(f"cannot inspect metadata issue scopes: {exc}")
-        else:
-            segments = metadata_document.get("segments", [])
+    if captured_documents is not None:
+        known_target_segments = {
+            segment["target_segment_id"]
+            for document in captured_documents.values()
+            for segment in document.get("segments", [])
+            if isinstance(segment, dict) and isinstance(segment.get("target_segment_id"), str)
+        }
+        known_metadata_segments = {
+            segment["target_segment_id"]
+            for segment in (captured_metadata or {}).get("segments", [])
+            if isinstance(segment, dict) and isinstance(segment.get("target_segment_id"), str)
+        }
+    else:
+        known_target_segments: set[str] = set()
+        for path in sorted(translation_dir.glob("*.json")):
+            try:
+                document = load_json(path)
+            except PipelineError as exc:
+                errors.append(f"cannot inspect target segment scopes in {path.name}: {exc}")
+                continue
+            segments = document.get("segments", [])
             if isinstance(segments, list):
                 for segment in segments:
                     if isinstance(segment, dict) and isinstance(
                         segment.get("target_segment_id"), str
                     ):
-                        known_metadata_segments.add(segment["target_segment_id"])
+                        known_target_segments.add(segment["target_segment_id"])
+        known_metadata_segments: set[str] = set()
+        if metadata_path.exists():
+            try:
+                metadata_document = load_json(metadata_path)
+            except PipelineError as exc:
+                errors.append(f"cannot inspect metadata issue scopes: {exc}")
+            else:
+                segments = metadata_document.get("segments", [])
+                if isinstance(segments, list):
+                    for segment in segments:
+                        if isinstance(segment, dict) and isinstance(
+                            segment.get("target_segment_id"), str
+                        ):
+                            known_metadata_segments.add(segment["target_segment_id"])
 
     try:
         with issues_path.open(
@@ -27300,49 +27324,12 @@ def _command_bounded_m5_status() -> int:
     return 0 if row["state"] == "accepted" else 2
 
 
-def _command_bounded_m6_status() -> int:
+def _command_bounded_m6_status(args: argparse.Namespace) -> int:
     try:
-        from scripts import m5_bounded_freeze
+        from scripts import m6_final_reuse
     except ModuleNotFoundError:
-        import m5_bounded_freeze  # type: ignore[no-redef]
-    prepared = m5_bounded_freeze.prepare_m6(sys.modules[__name__])
-    guard = prepared.guard
-    gate = load_json(GATE_PATH)
-    upstream_decisions = validate_editorial_decisions(gate)
-    upstream_locks = validate_gate_artifact_locks(gate, upstream_decisions)
-    delivery = validate_delivery_gate()
-    approval = m5_bounded_freeze._json(
-        guard.add(BILINGUAL_EDIT_APPROVAL_PATH.relative_to(ROOT).as_posix()), sys.modules[__name__])
-    m5_bounded_freeze._watch_receipts(sys.modules[__name__], guard, approval)
-    snapshot_doc = m5_bounded_freeze._json(
-        guard.add(M6_TARGET_SNAPSHOT_PATH.relative_to(ROOT).as_posix()), sys.modules[__name__])
-    if snapshot_doc.get("status") == "frozen" or M6_TARGET_ARCHIVE_PATH.exists():
-        guard.add(M6_TARGET_ARCHIVE_PATH.relative_to(ROOT).as_posix())
-    for refs in load_json(DELIVERY_GATE_PATH).get("artifact_locks", {}).values():
-        for ref in refs:
-            guard.add(ref["path"])
-    decisions = {**upstream_decisions, **delivery["decisions"]}
-    locks = {"verified": {**upstream_locks["verified"], **delivery["artifact_locks"]["verified"]},
-             "states": {**upstream_locks["states"], **delivery["artifact_locks"]["states"]}}
-    contract = validate_milestone_contract()
-    definitions = {row["milestone_id"]: row for row in contract["milestones"]}
-    plan = validate_translation_volume_plan(prepared.corpus)
-    totals = build_translation_volume_rollup(prepared.corpus, prepared.translation, plan)["totals"]
-    row, approval_report, snapshot_report = _evaluate_m6_stage(
-        audit={"critical": {"sha256": prepared.critical}}, corpus=prepared.corpus,
-        volume_plan=plan, rows={"M5": prepared.upstream_row}, definitions=definitions,
-        delivery=delivery, decisions=decisions, locks=locks,
-        translation_report=prepared.translation, translation_issues=prepared.issues,
-        metadata=prepared.translation["metadata"], totals=totals)
-    guard.verify()
-    print(json.dumps({"scope": "M6-current-bounded-only", "milestone": row,
-                      "upstream_m5": prepared.upstream_row,
-                      "entry_authorized": prepared.upstream_row["state"] == "accepted",
-                      "snapshot_complete": snapshot_report.get("complete"),
-                      "approval_complete": approval_report.get("complete"),
-                      "note": "Current M4 boundary and immutable accepted M5 archive verified; current M6 edits are checked separately. No global M0-M4 replay, M7 evaluation, literary acceptance or production dispatch is performed."},
-                     ensure_ascii=False, sort_keys=True))
-    return 0 if row["state"] == "accepted" else 2
+        import m6_final_reuse
+    return m6_final_reuse.command_status(sys.modules[__name__], args)
 
 
 def command_milestones(args: argparse.Namespace) -> int:
@@ -27350,7 +27337,7 @@ def command_milestones(args: argparse.Namespace) -> int:
         if (getattr(args, "m5_only", False) or getattr(args, "editorial_store", None) is not None
                 or getattr(args, "m3_evidence_commit", None) is not None or getattr(args, "refresh", False)):
             raise PipelineError("--m6-only cannot be combined with --m5-only, global refresh, editorial-store, or alternate M3 evidence")
-        return _command_bounded_m6_status()
+        return _command_bounded_m6_status(args)
     if getattr(args, "m5_only", False):
         if getattr(args, "editorial_store", None) is not None or getattr(args, "m3_evidence_commit", None) is not None or getattr(args, "refresh", False):
             raise PipelineError("--m5-only cannot be combined with global refresh, editorial-store, or alternate M3 evidence")
@@ -27410,6 +27397,14 @@ def _write_deterministic_target_archive(
 
 def command_freeze_stage(args: argparse.Namespace) -> int:
     stage = args.stage.upper()
+    if stage == "M6":
+        if getattr(args, "m3_evidence_commit", None) is not None:
+            raise PipelineError("M6 reuse cannot fall back to global source preparation")
+        try:
+            from scripts import m6_final_reuse
+        except ModuleNotFoundError:
+            import m6_final_reuse
+        return m6_final_reuse.command_freeze(sys.modules[__name__], args)
     bounded = None
     if stage in {"M5", "M6"} and getattr(args, "m3_evidence_commit", None) is None:
         try:
@@ -27899,6 +27894,8 @@ def build_parser() -> argparse.ArgumentParser:
                             help="Read frozen historical controls without inferring current whole-stage acceptance")
     milestones.add_argument("--m3-evidence-commit", default=None,
                             help="exact local Git revision for absent locked M3 attachment originals")
+    milestones.add_argument("--m6-reuse-input", type=Path, default=None)
+    milestones.add_argument("--m6-reuse-input-sha256", default=None)
     milestones.set_defaults(func=command_milestones)
     freeze_stage = subparsers.add_parser(
         "freeze-stage",
@@ -27907,6 +27904,8 @@ def build_parser() -> argparse.ArgumentParser:
     freeze_stage.add_argument("stage", choices=("M5", "M6", "m5", "m6"))
     freeze_stage.add_argument("--m3-evidence-commit", default=None,
                               help="exact local Git revision for absent locked M3 attachment originals; no change to stage authorization")
+    freeze_stage.add_argument("--m6-reuse-input", type=Path, default=None)
+    freeze_stage.add_argument("--m6-reuse-input-sha256", default=None)
     freeze_stage.set_defaults(func=command_freeze_stage)
     master = subparsers.add_parser(
         "master",

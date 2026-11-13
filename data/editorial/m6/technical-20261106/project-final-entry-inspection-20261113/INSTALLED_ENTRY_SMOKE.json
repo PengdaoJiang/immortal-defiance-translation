@@ -1,0 +1,51 @@
+{
+  "status": "all four actual installed entry forms reject missing exact manifest before preparation",
+  "cases": [
+    {
+      "entry": [
+        "scripts/novel_pipeline.py"
+      ],
+      "args": [
+        "freeze-stage",
+        "M6"
+      ],
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"[historical staging path omitted]\", line 27948, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"[historical staging path omitted]\", line 27939, in main\n    return int(args.func(args))\n               ^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 27407, in command_freeze_stage\n    return m6_final_reuse.command_freeze(sys.modules[__name__], args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 224, in command_freeze\n    prepared=prepare(p,args);delivery=_delivery(p,prepared)\n             ^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 84, in prepare\n    k.need(path is not None and pin is not None,'explicit exact M6 reuse input required; no heavy fallback')\n  File \"[historical staging path omitted]\", line 16, in need\n    raise Rejected(message)\nreuse_kernel.Rejected: explicit exact M6 reuse input required; no heavy fallback\n"
+    },
+    {
+      "entry": [
+        "scripts/novel_pipeline.py"
+      ],
+      "args": [
+        "milestones",
+        "--m6-only"
+      ],
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"[historical staging path omitted]\", line 27948, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"[historical staging path omitted]\", line 27939, in main\n    return int(args.func(args))\n               ^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 199, in checked\n    return function(args)\n           ^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 27340, in command_milestones\n    return _command_bounded_m6_status(args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 27332, in _command_bounded_m6_status\n    return m6_final_reuse.command_status(sys.modules[__name__], args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 250, in command_status\n    prepared=prepare(p,args);delivery=_delivery(p,prepared)\n             ^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 84, in prepare\n    k.need(path is not None and pin is not None,'explicit exact M6 reuse input required; no heavy fallback')\n  File \"[historical staging path omitted]\", line 16, in need\n    raise Rejected(message)\nreuse_kernel.Rejected: explicit exact M6 reuse input required; no heavy fallback\n"
+    },
+    {
+      "entry": [
+        "-m",
+        "scripts.novel_pipeline"
+      ],
+      "args": [
+        "freeze-stage",
+        "M6"
+      ],
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"[historical staging path omitted]\", line 27948, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"[historical staging path omitted]\", line 27939, in main\n    return int(args.func(args))\n               ^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 27407, in command_freeze_stage\n    return m6_final_reuse.command_freeze(sys.modules[__name__], args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 224, in command_freeze\n    prepared=prepare(p,args);delivery=_delivery(p,prepared)\n             ^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 84, in prepare\n    k.need(path is not None and pin is not None,'explicit exact M6 reuse input required; no heavy fallback')\n  File \"[historical staging path omitted]\", line 16, in need\n    raise Rejected(message)\nscripts.reuse_kernel.Rejected: explicit exact M6 reuse input required; no heavy fallback\n"
+    },
+    {
+      "entry": [
+        "-m",
+        "scripts.novel_pipeline"
+      ],
+      "args": [
+        "milestones",
+        "--m6-only"
+      ],
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"[historical staging path omitted]\", line 27948, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"[historical staging path omitted]\", line 27939, in main\n    return int(args.func(args))\n               ^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 199, in checked\n    return function(args)\n           ^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 27340, in command_milestones\n    return _command_bounded_m6_status(args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 27332, in _command_bounded_m6_status\n    return m6_final_reuse.command_status(sys.modules[__name__], args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 250, in command_status\n    prepared=prepare(p,args);delivery=_delivery(p,prepared)\n             ^^^^^^^^^^^^^^^\n  File \"[historical staging path omitted]\", line 84, in prepare\n    k.need(path is not None and pin is not None,'explicit exact M6 reuse input required; no heavy fallback')\n  File \"[historical staging path omitted]\", line 16, in need\n    raise Rejected(message)\nscripts.reuse_kernel.Rejected: explicit exact M6 reuse input required; no heavy fallback\n"
+    }
+  ]
+}
