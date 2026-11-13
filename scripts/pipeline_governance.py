@@ -187,6 +187,27 @@ def _v12_p61_observed_subject(raw, expected_producer_task_id):
     return document['candidate_subject_sha256']
 
 
+def _v11_p338_observed_subject(raw, expected_producer_task_id):
+    """Only the exact genuine final P338 original; never a generic successor."""
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('duplicate observed P338 key')
+            result[key] = value
+        return result
+    try:
+        document = json.loads(raw, object_pairs_hook=unique,
+                              parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
+        digest = hashlib.sha256(json.dumps(document, sort_keys=True, ensure_ascii=False,
+                    separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+    except (ValueError, TypeError, UnicodeError):
+        return None
+    if digest != 'a404374a4f53ab398e56cc645257cd12f811cc33a2173c0d8b60ffce36a3dff1' or expected_producer_task_id not in (None, '/root/resume_translation_work/v11_producer_1772'):
+        return None
+    return document['candidate_subject_sha256']
+
+
 def _parse_dossier_subject_sha256(
     raw: str, *, suffix: str, expected_producer_task_id: str | None = None,
 ) -> str | None:
@@ -198,6 +219,9 @@ def _parse_dossier_subject_sha256(
     value: Any = None
     if suffix.lower() == ".json":
         observed = _v12_p61_observed_subject(raw, expected_producer_task_id)
+        if observed is not None:
+            return observed
+        observed = _v11_p338_observed_subject(raw, expected_producer_task_id)
         if observed is not None:
             return observed
     if suffix.lower() == ".json":

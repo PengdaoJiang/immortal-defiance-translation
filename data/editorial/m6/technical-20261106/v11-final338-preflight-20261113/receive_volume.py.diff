@@ -1,0 +1,85 @@
+--- ../volume-scope-candidate-20261110/receive_volume.py
++++ receive_volume.py
+@@ -621,13 +621,64 @@
+          'parent contract must select the exact full final A successor section')
+ 
+ 
++# Exact technical selector, explicitly not a field added to frozen A input.
++V11_FINAL338_RETENTION_SELECTOR = {'role_input_index': 2, 'pointer': '/__technical_v11_final338_retention__'}
++V11_FINAL338_RETENTION = {'path': 'data/editorial/m6/technical-20261106/v11-retained-selection-20261113/SELECTION.json', 'bytes': 253316, 'sha256': '80530093596d132db5868d76de873fd3e324b20ce12a1de42f057f98467a6958'}
++V11_FINAL338_ROLE_PINS = {'data/editorial/m6/v11/volume-producer-final-338-20261113/output-locks.json': {'path': 'data/editorial/m6/v11/volume-producer-final-338-20261113/output-locks.json', 'bytes': 6312, 'sha256': 'd03b83f22f2b2c3a37a939253f672abe5b104978ac9e4c1c710dfbd6dfa0e93d'}, 'data/editorial/m6/v11/volume-counter-final-338-20261113/output-locks.json': {'path': 'data/editorial/m6/v11/volume-counter-final-338-20261113/output-locks.json', 'bytes': 5750, 'sha256': '38a1780b603bf19b676844e754d976d561cd653d0db2ce2ed7d7af464a47b9ab'}, 'data/editorial/m6/v11/volume-adjudication-restart-20261113/output-locks.json': {'path': 'data/editorial/m6/v11/volume-adjudication-restart-20261113/output-locks.json', 'bytes': 9175, 'sha256': 'e3879c226ac89e54a59ace97c292db88c7587b80848e71923c3dcb9370e96a41'}, 'data/editorial/m6/v11/volume-producer-final-338-20261113/producer-reading.md': {'path': 'data/editorial/m6/v11/volume-producer-final-338-20261113/producer-reading.md', 'bytes': 4311, 'sha256': '9c43b4a4892872441b595d2fcfe623ba9a1fedb185cf599084d583430ca81192'}, 'data/editorial/m6/v11/volume-producer-final-338-20261113/reading-scope.md': {'path': 'data/editorial/m6/v11/volume-producer-final-338-20261113/reading-scope.md', 'bytes': 1740, 'sha256': 'd1b91054fe9dbc382b7ad6a361fb9cedad11ab23b274ae821b29adba884ca6de'}, 'data/editorial/m6/v11/volume-producer-final-338-20261113/input-locks.json': {'path': 'data/editorial/m6/v11/volume-producer-final-338-20261113/input-locks.json', 'bytes': 28553, 'sha256': '99bff003f76806cb870e425d270ddecd39f9d7cb17e4ac8d3d26b8c22878499d'}, 'data/editorial/m6/v11/volume-producer-final-338-20261113/changes.json': {'path': 'data/editorial/m6/v11/volume-producer-final-338-20261113/changes.json', 'bytes': 757649, 'sha256': '72fb5688f0cecdcd60eded2ef6c5d8705fbdc217c12359cd97b488a3bdb39559'}, 'data/editorial/m6/v11/volume-counter-final-338-20261113/counter-review.md': {'path': 'data/editorial/m6/v11/volume-counter-final-338-20261113/counter-review.md', 'bytes': 5955, 'sha256': '5a050e3cf111347d9557407115e800ef8eb53d969359ece636baa01f1aad9c30'}, 'data/editorial/m6/v11/volume-counter-final-338-20261113/reading-scope.json': {'path': 'data/editorial/m6/v11/volume-counter-final-338-20261113/reading-scope.json', 'bytes': 5594, 'sha256': '756215f332a7e024445fe35429bfac0dd7022fd640da6fb32c27966250c3a4f5'}, 'data/editorial/m6/v11/volume-counter-final-338-20261113/input-locks.json': {'path': 'data/editorial/m6/v11/volume-counter-final-338-20261113/input-locks.json', 'bytes': 21782, 'sha256': 'a3304ca1491cd03d314ef9d515eb19df15742d5829eb652b2a0358dbc439743f'}, 'data/editorial/m6/v11/volume-adjudication-restart-20261113/adjudication.md': {'path': 'data/editorial/m6/v11/volume-adjudication-restart-20261113/adjudication.md', 'bytes': 11604, 'sha256': '84642a9bf8d722604da29897856d1644068840dbc883276c90ddc73df072af07'}, 'data/editorial/m6/v11/volume-adjudication-restart-20261113/reading-scope.json': {'path': 'data/editorial/m6/v11/volume-adjudication-restart-20261113/reading-scope.json', 'bytes': 2113, 'sha256': '362d77052a84d75fbd21f16ec8c20fed4d1e8b9d7d6f37d52bf6ea4add620ec5'}, 'data/editorial/m6/v11/volume-adjudication-restart-20261113/input-locks.json': {'path': 'data/editorial/m6/v11/volume-adjudication-restart-20261113/input-locks.json', 'bytes': 5202, 'sha256': '9a1c2c925cb6288fab5518272ea4a0b81e0fcd2315a15b7a64f428be94c4924b'}, 'data/editorial/m6/v11/volume-producer-restart-20261113/input-locks.json': {'path': 'data/editorial/m6/v11/volume-producer-restart-20261113/input-locks.json', 'bytes': 227282, 'sha256': 'fa795d7a8e58f9082934b3f1424aaeedf38083b0a924a0b3535bb5c940aab746'}}
++V11_FINAL338_A_PATH = 'data/editorial/m6/v11/volume-adjudication-restart-20261113/output-locks.json'
++
++
++def v11_final338_exact(snapshot, root):
++    if ROLE_PATHS[2] != V11_FINAL338_A_PATH:
++        return False
++    for row in V11_FINAL338_ROLE_PINS.values():
++        snapshot.verify(row)
++    need(root == snapshot.doc(V11_FINAL338_A_PATH), 'exact V11 final A required')
++    need(root['accepted_change_indices'] == list(range(338)) and
++         root['mandatory_changes'] == [], 'actual complete V11 decision')
++    return True
++
++
++def v11_final338_retained_rows(snapshot, bases, literary, aroot):
++    need(v11_final338_exact(snapshot, aroot) and
++         CONTRACT['retained_selection'] == V11_FINAL338_RETENTION_SELECTOR,
++         'exact V11 technical retention selector required')
++    snapshot.verify(V11_FINAL338_RETENTION)
++    selection = snapshot.doc(V11_FINAL338_RETENTION['path'])
++    need(selection['counts'] == {'total_old_fields':254,'old_en':253,'old_notes':1,
++         'overlaps':17,'overlap_en':17,'retained_en':236} and
++         COUNTS['retained_installed_afters'] == 253,
++         'V11 exact old EN and separately retained note census')
++    # The table is mechanical evidence of which installed old after each accepted
++    # current before denotes. It adds no approval and does not change any root.
++    expected = {(x['delta_path'],x['change_index']) for x in selection['overlap']}
++    actual = {(x['delta_path'],x['change_index']) for x in CONTRACT['superseded_afters']}
++    need(len(expected) == 17 and actual == expected, 'exact V11 installed supersession set')
++    for item in selection['overlap']:
++        need(item['new_index'] in aroot['accepted_change_indices'], 'V11 supersession must be actually accepted')
++    # Old rolling note SU1632P26 remains complete and separate from the one
++    # approved M5 note replacement SU1768P8. No title or unit-note exception.
++    need(len(selection['notes']) == 1, 'V11 exact rolling note')
++    note = selection['notes'][0]
++    need(note['path'] == 'translation/en/units/SU-001632.json' and
++         note['pointer'] == '/segments/25/notes', 'V11 fixed retained note address')
++    n = UNIT_PATHS.index(note['path'])
++    need(json_pointer(bases[n],note['pointer']) == note['after'] and
++         json_pointer(literary[n],note['pointer']) == note['after'], 'V11 complete rolling note lost')
++    return selection['selected_installed_en']
++
++
+ def verify_retained_afters(snapshot, repo, bases, literary, changes, aroot):
+     selection = CONTRACT['retained_selection']
+-    manifest = snapshot.doc(ROLE_INPUT_PATHS[selection['role_input_index']])
+-    rows = json_pointer(manifest, selection['pointer'])
++    if ROLE_PATHS[2] == V11_FINAL338_A_PATH:
++        rows = v11_final338_retained_rows(snapshot, bases, literary, aroot)
++    else:
++        manifest = snapshot.doc(ROLE_INPUT_PATHS[selection['role_input_index']])
++        rows = json_pointer(manifest, selection['pointer'])
+     need(type(rows) is list and (rows or COUNTS['retained_installed_afters'] == 0),
+          'explicit selected installed-after evidence list required')
+-    paths, seen, used_supersessions, joint_seen = [], set(), set(), set()
++    paths = [V11_FINAL338_RETENTION['path']] if ROLE_PATHS[2] == V11_FINAL338_A_PATH else []
++    seen, used_supersessions, joint_seen = set(), set(), set()
+     nested_totals = [0, 0, 0]
+     forms = set()
+     supersessions = {(x['delta_path'], x['change_index']): x for x in CONTRACT['superseded_afters']}
+@@ -1391,8 +1442,12 @@
+     c_input = snapshot.doc(ROLE_INPUT_PATHS[1])
+     a_input = snapshot.doc(ROLE_INPUT_PATHS[2])
+     scope = CONTRACT['scope']
+-    need(roots[0]['scope'] == c_input['scope'] == a_input['scope'] == scope,
+-         'P/C/A exact ordered scope disagreement')
++    if v11_final338_exact(snapshot, roots[2]):
++        need(roots[0]['scope'] == roots[2]['scope'] == scope and
++             c_input['scope_id'] == scope['scope_id'], 'V11 exact genuine role scope')
++    else:
++        need(roots[0]['scope'] == c_input['scope'] == a_input['scope'] == scope,
++             'P/C/A exact ordered scope disagreement')
+     for root in roots:
+         if 'scope' in root:
+             need(root['scope'] == scope, 'role root scope disagrees')

@@ -1,0 +1,7 @@
+# V5 exact backup admission, inactive
+
+8 pure positive/negative tests pass. Only reader_transition and reader_cut changed, plus one exact two-path before/after constant. All prior constants and functions (including BASE/PREV/PREVSHA, allowed paths, per-commit checks, size caps, previous-chain identity, 13-volume census, PROJECT not-started and M7 false) are AST/value unchanged. No build/upload, install or runtime anchor edit.
+
+V5 is subordinate to independent review of the exact adapter identities in BASE_IDENTITY.json and CODE_BEFORE_AFTER.json. If any candidate byte changes, this candidate must be regenerated and independently re-frozen before activation. Admission does not imply literary approval or installation.
+
+The external receive_volume.py runtime path is outside the Git repository and outside allowed backup paths; V5 does NOT add it. Its full new candidate is saved under data/editorial/m6/technical-20261106/v11-final338-preflight-20261113/receive_volume.py with CODE_BEFORE_AFTER identities. Existing helper permits this evidence path, but only committed files enter its bundle. Therefore recovery requires parent to commit the exact candidate/identity/FROZEN evidence, then the normal successful backup; restoring that Git evidence recovers wrapper bytes for later deliberate exact-hash external installation. No claim is made that external /tmp runtime is automatically bundled. The same caveat applies to this new helper candidate itself until committed and backed up.

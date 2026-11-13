@@ -1,0 +1,34 @@
+--- V4preproject runtime
++++ V5 candidate
+@@ -72,17 +72,23 @@
+ # Fixed V12 representation-reader candidates only; activation remains independently reviewed.
+ READER_TRANSITIONS = {'scripts/pipeline_governance.py': {'before': {'bytes': 71304, 'sha256': '4be7b792367d574c8bce97d5aa17784aa49737c6ddc7fcbf6c6a494ece59a1f9'}, 'after': {'bytes': 72505, 'sha256': '38f1f9a58bb3f54c8b70406803e21b7037e40184afa4c138fb16d5cee88d06b2'}}, 'scripts/optimized_translation/combined_adjudication.py': {'before': {'bytes': 75290, 'sha256': '0d3abdfb7470638c1be99ece6ac6941c4d1c4bad1f2899c7482f6591dcca6e61'}, 'after': {'bytes': 80880, 'sha256': '5cc4cfaf7f37ec3f95bc1bd4f1328e12a2aef6e3b218da0f26174585ac613f33'}}}
+ 
++# Exact V11 final338 candidate pair; activation requires independent review.
++FINAL338_TRANSITIONS = {'scripts/pipeline_governance.py': {'before': {'bytes': 72505, 'sha256': '38f1f9a58bb3f54c8b70406803e21b7037e40184afa4c138fb16d5cee88d06b2'}, 'after': {'bytes': 73674, 'sha256': 'feb9d718af4aaada1b558f3262dd2aa00818db381b5fe431c0918f0e673d880d'}}, 'scripts/optimized_translation/combined_adjudication.py': {'before': {'bytes': 80880, 'sha256': '5cc4cfaf7f37ec3f95bc1bd4f1328e12a2aef6e3b218da0f26174585ac613f33'}, 'after': {'bytes': 90127, 'sha256': '1f813ec7b907f8ac7f2485fc8c1a5d7226b4854cec0ce5431802b36cd69baca7'}}}
++
+ def reader_transition(path, status, before, after):
+-    rule = READER_TRANSITIONS.get(path)
+-    return bool(rule is not None and status == 'M' and type(before) is bytes
+-                and type(after) is bytes and len(before) == rule['before']['bytes']
+-                and sha(before) == rule['before']['sha256']
+-                and len(after) == rule['after']['bytes'] and sha(after) == rule['after']['sha256'])
++    rules = (READER_TRANSITIONS.get(path), FINAL338_TRANSITIONS.get(path))
++    return any(rule is not None and status == 'M' and type(before) is bytes
++               and type(after) is bytes and len(before) == rule['before']['bytes']
++               and sha(before) == rule['before']['sha256']
++               and len(after) == rule['after']['bytes'] and sha(after) == rule['after']['sha256']
++               for rule in rules)
+ 
+ def reader_cut(path, data):
+-    rule = READER_TRANSITIONS.get(path)
+-    return bool(rule is not None and type(data) is bytes
+-                and len(data) == rule['after']['bytes'] and sha(data) == rule['after']['sha256'])
++    rules = (READER_TRANSITIONS.get(path), FINAL338_TRANSITIONS.get(path))
++    return any(rule is not None and type(data) is bytes
++               and len(data) == rule['after']['bytes'] and sha(data) == rule['after']['sha256']
++               for rule in rules)
++
+ 
+ def allowed(path):
+     return (path == CORE or path in REVIEWED_SCRIPTS or path in READER_TRANSITIONS or path in EXACT or re.fullmatch(r'translation/en/units/SU-\d{6}\.json', path)

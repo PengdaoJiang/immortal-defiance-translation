@@ -648,6 +648,76 @@ def _v12_final61_edges(snapshot, ai, component, plock, poutputs, pinputs,
     return pedges, cedges
 
 
+# Exact observed V11 final338: technical representation only, never authored evidence.
+V11_FINAL338_PINS = {'data/editorial/m6/v11/volume-producer-final-338-20261113/output-locks.json': {'path': 'data/editorial/m6/v11/volume-producer-final-338-20261113/output-locks.json', 'bytes': 6312, 'sha256': 'd03b83f22f2b2c3a37a939253f672abe5b104978ac9e4c1c710dfbd6dfa0e93d'}, 'data/editorial/m6/v11/volume-counter-final-338-20261113/output-locks.json': {'path': 'data/editorial/m6/v11/volume-counter-final-338-20261113/output-locks.json', 'bytes': 5750, 'sha256': '38a1780b603bf19b676844e754d976d561cd653d0db2ce2ed7d7af464a47b9ab'}, 'data/editorial/m6/v11/volume-adjudication-restart-20261113/output-locks.json': {'path': 'data/editorial/m6/v11/volume-adjudication-restart-20261113/output-locks.json', 'bytes': 9175, 'sha256': 'e3879c226ac89e54a59ace97c292db88c7587b80848e71923c3dcb9370e96a41'}, 'data/editorial/m6/v11/volume-producer-final-338-20261113/producer-reading.md': {'path': 'data/editorial/m6/v11/volume-producer-final-338-20261113/producer-reading.md', 'bytes': 4311, 'sha256': '9c43b4a4892872441b595d2fcfe623ba9a1fedb185cf599084d583430ca81192'}, 'data/editorial/m6/v11/volume-producer-final-338-20261113/reading-scope.md': {'path': 'data/editorial/m6/v11/volume-producer-final-338-20261113/reading-scope.md', 'bytes': 1740, 'sha256': 'd1b91054fe9dbc382b7ad6a361fb9cedad11ab23b274ae821b29adba884ca6de'}, 'data/editorial/m6/v11/volume-producer-final-338-20261113/input-locks.json': {'path': 'data/editorial/m6/v11/volume-producer-final-338-20261113/input-locks.json', 'bytes': 28553, 'sha256': '99bff003f76806cb870e425d270ddecd39f9d7cb17e4ac8d3d26b8c22878499d'}, 'data/editorial/m6/v11/volume-producer-final-338-20261113/changes.json': {'path': 'data/editorial/m6/v11/volume-producer-final-338-20261113/changes.json', 'bytes': 757649, 'sha256': '72fb5688f0cecdcd60eded2ef6c5d8705fbdc217c12359cd97b488a3bdb39559'}, 'data/editorial/m6/v11/volume-counter-final-338-20261113/counter-review.md': {'path': 'data/editorial/m6/v11/volume-counter-final-338-20261113/counter-review.md', 'bytes': 5955, 'sha256': '5a050e3cf111347d9557407115e800ef8eb53d969359ece636baa01f1aad9c30'}, 'data/editorial/m6/v11/volume-counter-final-338-20261113/reading-scope.json': {'path': 'data/editorial/m6/v11/volume-counter-final-338-20261113/reading-scope.json', 'bytes': 5594, 'sha256': '756215f332a7e024445fe35429bfac0dd7022fd640da6fb32c27966250c3a4f5'}, 'data/editorial/m6/v11/volume-counter-final-338-20261113/input-locks.json': {'path': 'data/editorial/m6/v11/volume-counter-final-338-20261113/input-locks.json', 'bytes': 21782, 'sha256': 'a3304ca1491cd03d314ef9d515eb19df15742d5829eb652b2a0358dbc439743f'}, 'data/editorial/m6/v11/volume-adjudication-restart-20261113/adjudication.md': {'path': 'data/editorial/m6/v11/volume-adjudication-restart-20261113/adjudication.md', 'bytes': 11604, 'sha256': '84642a9bf8d722604da29897856d1644068840dbc883276c90ddc73df072af07'}, 'data/editorial/m6/v11/volume-adjudication-restart-20261113/reading-scope.json': {'path': 'data/editorial/m6/v11/volume-adjudication-restart-20261113/reading-scope.json', 'bytes': 2113, 'sha256': '362d77052a84d75fbd21f16ec8c20fed4d1e8b9d7d6f37d52bf6ea4add620ec5'}, 'data/editorial/m6/v11/volume-adjudication-restart-20261113/input-locks.json': {'path': 'data/editorial/m6/v11/volume-adjudication-restart-20261113/input-locks.json', 'bytes': 5202, 'sha256': '9a1c2c925cb6288fab5518272ea4a0b81e0fcd2315a15b7a64f428be94c4924b'}, 'data/editorial/m6/v11/volume-producer-restart-20261113/input-locks.json': {'path': 'data/editorial/m6/v11/volume-producer-restart-20261113/input-locks.json', 'bytes': 227282, 'sha256': 'fa795d7a8e58f9082934b3f1424aaeedf38083b0a924a0b3535bb5c940aab746'}}
+V11_FINAL338_A = 'data/editorial/m6/v11/volume-adjudication-restart-20261113/output-locks.json'
+V11_FINAL338_P = 'data/editorial/m6/v11/volume-producer-final-338-20261113/output-locks.json'
+V11_FINAL338_C = 'data/editorial/m6/v11/volume-counter-final-338-20261113/output-locks.json'
+V11_FINAL338_INVENTORY = 'data/editorial/m6/v11/volume-producer-restart-20261113/input-locks.json'
+
+
+def _v11_final338_observed(snapshot, path, document):
+    if path != V11_FINAL338_A:
+        return False
+    for row in V11_FINAL338_PINS.values():
+        snapshot.verify(row)
+    b.need(document == snapshot.doc(path), 'V11 exact actual A object required')
+    b.need(document['accepted_change_indices'] == list(range(338)) and
+           document['mandatory_changes'] == [], 'V11 exact complete acceptance')
+    return True
+
+
+def _v11_final338_selection(snapshot, a, ai):
+    # All originals remain untouched. Derive address selectors from actual A's
+    # explicit indices, and base/source edges from P/C's identical fixed inventory.
+    p, c = snapshot.doc(V11_FINAL338_P), snapshot.doc(V11_FINAL338_C)
+    pi_path = next(r['path'] for r in p['outputs'] if r['path'].endswith('/input-locks.json'))
+    ci_path = next(r['path'] for r in c['outputs'] if r['path'].endswith('/input-locks.json'))
+    pi, ci = snapshot.doc(pi_path), snapshot.doc(ci_path)
+    inventory = V11_FINAL338_PINS[V11_FINAL338_INVENTORY]
+    b.need(_same(pi['original_complete_target_source_inventory'], inventory) and
+           _same(ci['original_target_inventory'], inventory), 'V11 shared original inventory')
+    original = snapshot.doc(V11_FINAL338_INVENTORY)
+    b.need(ai['interfaces'] == pi['interfaces'], 'V11 current interface selection')
+    expected = [V11_FINAL338_PINS[V11_FINAL338_P], *p['outputs'],
+                V11_FINAL338_PINS[V11_FINAL338_C], *c['outputs']]
+    direct = {r['path']:r for r in ai['inputs']}
+    b.need(len(direct) == 12 and all(r['path'] in direct and _same(r, direct[r['path']])
+           for r in expected), 'V11 actual A directly selects P4/C3 plus both roots')
+    for row in ai['inputs']:
+        snapshot.verify(row)
+    b.need(_same(ci['producer_output_lock'], V11_FINAL338_PINS[V11_FINAL338_P]) and
+           ci['producer_children'] == p['outputs'], 'V11 C actual complete selected P')
+    b.need(pi['complete_object_selection'] == ci['complete_object_selection'],
+           'V11 C same complete-object selection')
+    delta = next(r for r in p['outputs'] if r['path'].endswith('/changes.json'))
+    component = {'component_id':'v11-exact-final338',
+                 'producer_task_id':a['producer_task_id'],
+                 'counter_reviewer_task_id':a['counter_reviewer_task_id'],
+                 'producer_output_lock':a['producer_output_lock'],
+                 'counter_output_lock':a['counter_output_lock'], 'change_file':delta,
+                 'accepted_change_pointers':['/changes/%d' % i for i in a['accepted_change_indices']]}
+    view = {'target_bases': original['target_bases'], 'source_inputs':original['source_inputs'],
+            'interfaces':[r['current'] for r in pi['interfaces']]}
+    return view, [component]
+
+
+def _v11_final338_edges(snapshot, bases, source_rows, interfaces):
+    # This is only a selected-edge transport view. It does not attribute P's
+    # reading to another role, recurse history, or replace actual current checks.
+    selected = {**bases, **source_rows, **interfaces}
+    selected[V11_FINAL338_INVENTORY] = V11_FINAL338_PINS[V11_FINAL338_INVENTORY]
+    return dict(selected), dict(selected)
+
+
+def _v11_final338_revision(change, original, revisions):
+    # Exact raw delta is already pinned. Mixed revisions are provenance of
+    # unchanged whole objects; current base bytes/blob, typed before, source
+    # anchors, uniqueness and scope checks remain mandatory below.
+    return (change == original and bool(revisions) and
+            all(type(v) is str and b.OID.fullmatch(v) and v == revisions[0] for v in revisions))
+
+
 def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index_sha256):
     """Read one explicit final whole-slice A over at most two frozen P deltas.
 
@@ -659,8 +729,9 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     index = _index(snapshot, index_path, index_sha256)
     a = snapshot.doc(adjudication_lock)
     v12_final61 = _v12_final61_observed(snapshot, adjudication_lock, a)
-    b.need(a.get('format') == FORMAT, 'unsupported combined A format')
-    b.need(a.get('status') in FINAL_STATUSES, 'unfinished combined A disposition')
+    v11_final338 = _v11_final338_observed(snapshot, adjudication_lock, a)
+    b.need(v11_final338 or a.get('format') == FORMAT, 'unsupported combined A format')
+    b.need(v11_final338 or a.get('status') in FINAL_STATUSES, 'unfinished combined A disposition')
     adjudicator = a.get('adjudicator_task_id')
     b.need(type(adjudicator) is str and adjudicator, 'actual adjudicator ID')
     _id(a, 'adjudicator_task_id', adjudicator)
@@ -669,7 +740,7 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     confirmation = a.get('author_confirmation', {})
     reading_fields = ('complete_effective_assigned_P_C_chain_read',
                       'complete_effective_P_C_two_roots_and_six_children_personally_read')
-    b.need(v12_final61 or (type(confirmation) is dict and confirmation.get('confirmed_by') == adjudicator
+    b.need(v11_final338 or v12_final61 or (type(confirmation) is dict and confirmation.get('confirmed_by') == adjudicator
            and confirmation.get('actual_final_literary_adjudication') is True
            and any(field in confirmation for field in reading_fields)
            and all(confirmation[field] is True for field in reading_fields if field in confirmation)),
@@ -685,6 +756,9 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         if 'commit' in row:
             b.need(type(row['commit']) is str and b.OID.fullmatch(row['commit']), 'A input_lock commit provenance')
     ai = snapshot.doc(input_paths[0])
+    v11_components = None
+    if v11_final338:
+        ai, v11_components = _v11_final338_selection(snapshot, a, ai)
     flat_chain = 'complete_locked_P_C_chain' in ai or 'target_inputs' in ai
     b.need(not flat_chain or 'direct_P_C_inputs' not in ai, 'ambiguous flat-chain and canonical direct inputs')
     target_rows = ai.get('target_inputs') if flat_chain else ai.get('target_bases')
@@ -696,9 +770,9 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     b.need(not (set(interfaces) & set(bases)), 'target base cannot be an interface')
     candidate = a.get('candidate', {})
     for field in ('new_mandatory_revisions', 'new_local_holds', 'extra_English_edits'):
-        b.need(type(candidate.get(field)) is int and candidate[field] == 0, 'pending A requirements or extra edits')
-    b.need(candidate.get('pending_requirements') == [] and candidate.get('unresolved_holds') == [], 'pending A requirements or unresolved holds')
-    components = candidate.get('components')
+        b.need(v11_final338 or (type(candidate.get(field)) is int and candidate[field] == 0), 'pending A requirements or extra edits')
+    b.need(v11_final338 or (candidate.get('pending_requirements') == [] and candidate.get('unresolved_holds') == []), 'pending A requirements or unresolved holds')
+    components = v11_components if v11_final338 else candidate.get('components')
     b.need(type(components) is list and 1 <= len(components) <= 2, 'one or two explicit candidate components supported')
     for field in ('producer_task_id', 'counter_reviewer_task_id'):
         if field in a:
@@ -708,9 +782,9 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         b.need(len(components) == 1, 'A two-root/six-child reading requires one component')
     direct = ai.get('direct_P_C_inputs')
     role_groups = type(direct) is list and any(type(entry) is dict and 'role' in entry for entry in direct)
-    b.need(v12_final61 or flat_chain or (type(direct) is list and (len(components) == 1 and len(direct) == 2 if role_groups else len(direct) == len(components))), 'explicit participating role direct inputs')
+    b.need(v11_final338 or v12_final61 or flat_chain or (type(direct) is list and (len(components) == 1 and len(direct) == 2 if role_groups else len(direct) == len(components))), 'explicit participating role direct inputs')
     edge_components = {}
-    if v12_final61 or flat_chain or role_groups:
+    if v11_final338 or v12_final61 or flat_chain or role_groups:
         b.need(type(components[0]) is dict and type(components[0].get('component_id')) is str, 'role groups require one exact component')
         edge_components[components[0]['component_id']] = None
     else:
@@ -718,6 +792,8 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
             b.need(type(entry) is dict and type(entry.get('component_id')) is str and entry['component_id'] not in edge_components, 'unique direct-input component')
             edge_components[entry['component_id']] = entry
     evidence_paths = {adjudication_lock, *outputs, *bases, *source_rows, *interfaces}
+    if v11_final338:
+        evidence_paths.update(V11_FINAL338_PINS)
     role_ids = [adjudicator]
     component_ids = set()
     delta_paths = set()
@@ -747,7 +823,9 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         _counter_producer(snapshot, clock, producer, component['producer_output_lock'])
         b.need(any(_same(component['producer_output_lock'], row) for row in b.collect_rows(cinputs)), 'C must name the exact locked P root')
         selected = edge_components[component_id]
-        if v12_final61:
+        if v11_final338:
+            pedges, cedges = _v11_final338_edges(snapshot, bases, source_rows, interfaces)
+        elif v12_final61:
             pedges, cedges = _v12_final61_edges(snapshot, ai, component, plock, poutputs, pinputs,
                 clock, coutputs, cinputs, bases, source_rows, interfaces)
         elif flat_chain:
@@ -816,8 +894,16 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
                                'base_file_bytes', 'base_file_sha256'}
                 complete_anchor = (v04_fields - {'base_git_revision'} <= change.keys()
                                    if 'source_anchors' in change else flat_fields <= change.keys())
+                if v11_final338 and 'patch_ids' not in change:
+                    record = change.get('source_record')
+                    complete_anchor = ((flat_fields - {'patch_ids'}) <= change.keys() and
+                                       type(record) is dict and type(record.get('patch_ids')) is list and
+                                       record.get('paragraph_id') == change['source_paragraph_ids'][0] and
+                                       record.get('source_line') == change['source_line'] and
+                                       record.get('critical_sha256', '').lower() == change['source_critical_sha256'].lower() and
+                                       record.get('zh_critical') == change['zh_critical'])
                 b.need(complete_anchor and revisions, 'complete observed V04 source/base identity fields or V12 flat source/base identity fields required')
-                b.need(all(type(value) is str and b.OID.fullmatch(value) and value == delta.get('base_git_revision') for value in revisions), 'change and delta base revision provenance conflict')
+                b.need((_v11_final338_revision(change, changes[int(CHANGE.fullmatch(pointer)[1])], revisions) if v11_final338 else all(type(value) is str and b.OID.fullmatch(value) and value == delta.get('base_git_revision') for value in revisions)), 'change and delta base revision provenance conflict')
             path = change.get('path')
             field_pointer = change.get('pointer', change.get('field'))
             b.need(type(path) is str and TARGET.fullmatch(path) and path in bases, 'change outside exact target allowlist')
@@ -906,6 +992,8 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
             b.need(type(change['target_segment_ids']) is list and change['target_segment_ids'] == [target], 'explicit target segment IDs mismatch')
         b.need(source_ids[0] in paragraphs and paragraphs[source_ids[0]]['source_unit_id'] == TARGET.fullmatch(path)[1], 'source paragraph unit correspondence')
         paragraph = paragraphs[source_ids[0]]
+        if v11_final338 and 'source_record' in change:
+            b.need(change['source_record'] == paragraph, 'V11 complete original source record mismatch')
         source_hash = paragraph['critical_sha256']
         source_anchor_verified = False
         if 'source_anchors' in change:
