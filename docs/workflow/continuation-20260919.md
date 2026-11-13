@@ -2,6 +2,11 @@
 
 ## 当前执行入口
 
+### 2026-11-13 UTC 03:34 云备份核验
+
+- 原频率增量cut `c15d0b67be08799a056097a5fc45f1a9a48ac09f` 已上传原私有高频目录并回读验证：Drive `private-drive-ac606dc0efc6fcf0ef`，235962B，SHA `1f08e1b0ac12f4f085c5e7b02fb78e3caa60e163f98ee82e17c17bf8c6963cf3`；六成员SHA和bundle verify均通过。前置f2e4345，非独立全史。
+- 本包覆盖全2079单元120697段滚动稿、10/13整卷批准、真实V12 P31冻结及未冻V09/V11 P和V12 C/A快照，含实际安装的最终入口V2及独立测试/四入口fail-closed核验。新6件core已通过精确备份白名单独立复核；PROJECT未验收、M7未启，无GitHub写入。
+
 ### 2026-11-13 UTC 最终入口有界修复已安装（03:07）
 
 - V2六件精确代码已安装，独立接受限定本项目有界继承路径：61原合成＋12独立事务/损坏/竞态测试通过，V1两锁漏洞已修。脚本式和包式的freeze-stage M6 / milestones --m6-only四入口真实smoke均在缺少精确manifest时拒绝，明确无重型fallback。下一步须真实13卷/META及PROJECT证据，当前10/13，不能把修复当验收。
