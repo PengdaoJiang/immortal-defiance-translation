@@ -1,0 +1,134 @@
+--- base/receive_volume.py
++++ candidate/receive_volume.py
+@@ -35,6 +35,16 @@
+                  'source_critical_sha256', 'updated_at', 'notes')
+ STAGE_KEYS = {'status', 'producer_receipt_id', 'review_receipt_id',
+               'adjudication_receipt_id', 'dossier_path', 'updated_at', 'notes'}
++# Only these newly admitted whole ranges; legacy scopes retain their guards.
++FINAL_WHOLE_SCOPES = {'V09': (1123, 1467, 19134),
++                      'V11': (1604, 1784, 9999),
++                      'V12': (1785, 1991, 11717)}
++EXISTING_NOTE_REPLACEMENTS = {
++    'V11': ('translation/en/units/SU-001768.json', '/segments/7/notes',
++            'SU-001768-T0008', 'SU-001768-P0008'),
++    'V12': ('translation/en/units/SU-001787.json', '/segments/11/notes',
++            'SU-001787-T0012', 'SU-001787-P0012'),
++}
+ CONTRACT = None
+ 
+ 
+@@ -177,7 +187,7 @@
+         strict_count(code[key], key, positive=True)
+     scope = contract['scope']
+     need(type(scope) is dict and set(scope) == {'scope_id', 'kind', 'volume_id', 'source_unit_ids'}
+-         and scope['kind'] == 'volume' and scope['volume_id'] in ('V02', 'V03', 'V04', 'V05', 'V06', 'V07', 'V08', 'V10', 'V13')
++         and scope['kind'] == 'volume' and scope['volume_id'] in ('V02', 'V03', 'V04', 'V05', 'V06', 'V07', 'V08', 'V09', 'V10', 'V11', 'V12', 'V13')
+          and scope['scope_id'] == 'TR-' + scope['volume_id'], 'supported exact volume scope')
+     units = scope['source_unit_ids']
+     need(type(units) is list and units and all(type(x) is str and re.fullmatch('SU-[0-9]{6}', x)
+@@ -187,14 +197,25 @@
+     counts = contract['counts']
+     count_keys = {'units', 'paragraphs', 'changed_en', 'changed_unit_files',
+                   'present_segment_notes', 'missing_segment_notes', 'retained_installed_afters'}
++    if scope['volume_id'] in EXISTING_NOTE_REPLACEMENTS:
++        count_keys.add('changed_segment_notes')
+     need(type(counts) is dict and set(counts) == count_keys, 'exact explicit count contract')
++    if scope['volume_id'] in EXISTING_NOTE_REPLACEMENTS:
++        need(type(counts['changed_segment_notes']) is int and counts['changed_segment_notes'] == 1,
++             'exactly one approved existing complete segment-note replacement')
++    if scope['volume_id'] in FINAL_WHOLE_SCOPES:
++        first, last, paragraphs = FINAL_WHOLE_SCOPES[scope['volume_id']]
++        need(units == ['SU-%06d' % n for n in range(first, last + 1)]
++             and counts['units'] == last - first + 1 and counts['paragraphs'] == paragraphs,
++             'exact new whole-volume source range and count')
+     for name, value in counts.items():
+         strict_count(value, name, positive=name in ('units', 'paragraphs'))
+     need(counts['units'] == len(units) and counts['paragraphs'] ==
+          counts['present_segment_notes'] + counts['missing_segment_notes']
+          and counts['changed_en'] <= counts['paragraphs']
+          and counts['changed_unit_files'] <= counts['units']
+-         and (counts['changed_en'] == 0) == (counts['changed_unit_files'] == 0), 'count bounds')
++         and (counts['changed_en'] + counts.get('changed_segment_notes', 0) == 0)
++         == (counts['changed_unit_files'] == 0), 'count bounds')
+     for key in ('base_subject_sha256', 'final_subject_sha256'):
+         need(type(contract[key]) is str and re.fullmatch('[0-9A-F]{64}', contract[key]),
+              'explicit exact uppercase literary subject identity')
+@@ -297,6 +318,8 @@
+ 
+ def census(bases, literary, changes, patches):
+     """Invert complete selected documents; only accepted exact en may differ."""
++    if VOLUME_ID in EXISTING_NOTE_REPLACEMENTS:
++        return census_existing_note(bases, literary, changes, patches)
+     need(len(bases) == len(literary) == COUNTS['units'], 'complete selected census')
+     expected = {}
+     for row in changes:
+@@ -330,6 +353,69 @@
+     need(actual == set(expected) and len(actual) == COUNTS['changed_en'] and
+          len(changed_files) == COUNTS['changed_unit_files'] and set(patches) == changed_files,
+          'all and only exact accepted changes/payload files/counts')
++
++
++
++def census_existing_note(bases, literary, changes, patches):
++    """One exact existing whole-note replacement plus ordinary EN changes.
++
++    A real combined-reader plan must already authenticate P/C/A and typed source
++    anchors. This adds no role/receipt/QA bypass and cannot add/delete notes.
++    """
++    need(VOLUME_ID in EXISTING_NOTE_REPLACEMENTS and COUNTS['changed_segment_notes'] == 1,
++         'explicit one-note whole contract')
++    permitted = EXISTING_NOTE_REPLACEMENTS[VOLUME_ID]
++    need(len(bases) == len(literary) == COUNTS['units'], 'complete selected census')
++    expected = {}
++    for row in changes:
++        need(type(row) is dict and row.get('field_kind') in ('en', 'notes')
++             and row.get('operation') == 'replace' and row.get('before_present') is True
++             and row.get('after_present') is True, 'existing EN/note replacements only')
++        key = (row.get('path'), row.get('pointer'))
++        need(key[0] in UNIT_PATHS and type(key[1]) is str and key not in expected,
++             'unique exact scoped replacement address')
++        if row['field_kind'] == 'notes':
++            need(key == permitted[:2] and row.get('target') == permitted[2]
++                 and row.get('source_ids') == [permitted[3]], 'only exact admitted complete note carrier')
++        else:
++            need(re.fullmatch(r'/segments/(0|[1-9][0-9]*)/en', key[1]), 'exact accepted EN pointer')
++        expected[key] = row
++    actual, changed_files = set(), set()
++    en_count = note_count = 0
++    for path, old, new in zip(UNIT_PATHS, bases, literary):
++        need(type(old['segments']) is list and type(new['segments']) is list and
++             len(old['segments']) == len(new['segments']), 'complete unchanged segment array')
++        restored = copy.deepcopy(new)
++        for i, (left, right) in enumerate(zip(old['segments'], new['segments'])):
++            need(type(left['en']) is str and type(right['en']) is str, 'exact English strings')
++            for field in ('en', 'notes'):
++                if field == 'notes':
++                    need(('notes' in left) == ('notes' in right), 'no note add/delete/missing-key mutation')
++                    if 'notes' not in left:
++                        continue
++                if left[field] == right[field]:
++                    continue
++                need(type(left[field]) is str and type(right[field]) is str, 'complete existing string replacement')
++                key = (path, '/segments/%d/%s' % (i, field))
++                need(key in expected and expected[key]['field_kind'] == field, 'unaccepted field replacement')
++                row = expected[key]
++                need(row['before_sha256'] == sha(left[field].encode())
++                     and row['after_sha256'] == sha(right[field].encode())
++                     and row['target'] == left['target_segment_id']
++                     and row['source_ids'] == left['source_paragraph_ids'], 'exact complete replacement bytes and anchors')
++                if field == 'notes':
++                    need(key == permitted[:2] and left['target_segment_id'] == permitted[2]
++                         and left['source_paragraph_ids'] == [permitted[3]], 'exact note source/target carrier')
++                    note_count += 1
++                else:
++                    en_count += 1
++                actual.add(key); changed_files.add(path)
++                restored['segments'][i][field] = left[field]
++        need(restored == old, 'unit changed outside accepted EN and complete note: title/presence/source/TID/order/status')
++    need(actual == set(expected) and en_count == COUNTS['changed_en']
++         and note_count == COUNTS['changed_segment_notes']
++         and len(changed_files) == COUNTS['changed_unit_files'] and set(patches) == changed_files,
++         'all and only declared EN/note changes, complete payload files and separate counts')
+ 
+ 
+ def unambiguous(change, names, required=True):
