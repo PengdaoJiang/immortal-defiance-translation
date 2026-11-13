@@ -1,0 +1,59 @@
+# M6 PROJECT readiness: bounded read-only inspection
+
+Observed HEAD e3f704c3ffa5d860699a793d070945d12485d706. No PROJECT prepare/freeze/QA, source scan, target corpus scan, literary approval, installation, commit, or backup performed. This checklist is not an acceptance input or new gate.
+
+## Verified present state
+Work-package control records twelve approved body volumes, only V09 not-started, and TR-META approved (23 items, RCP-20261106-0001/0002/0003). PROJECT approval and M6 snapshot are both not-started placeholders; M6 target ZIP absent. These are control observations, not an independent revalidation of all installed prose or receipts. V11's recorded approval is RCP-20261113-0007/0008/0009.
+
+Installed novel_pipeline dispatches M6 freeze and M6-only status to m6_final_reuse. Its stale module docstring says candidate/not activated; actual dispatch and INSTALLED_V2.json establish installation. Earlier route.md's old m5_bounded_freeze.prepare_m6 description is superseded for this route. Do not follow that old route to source rebuild/full structural validation.
+
+## Actual literary responsibilities, not invented workload
+AGENTS.md requires retained accepted judgments, actual distinct producer/counter-reviewer/adjudicator identities, complete effective locked chains and recorded cross-volume continuity. milestones.md M6 exit requires recorded bilingual counter-review/adjudication of whole-book terminology, names, register and cross-chapter narrative continuity. Neither inspected rule creates a requirement for each PROJECT role to reread every unchanged paragraph anew.
+
+P must author the real project-level acceptance dossier for the exact final candidate: account for complete thirteen body packages and META, inherit their actual scope/conditions/limits and unchanged approved decisions, and give a reasoned disposition of whole-book interfaces, terminology, names, register, narrative continuity and remaining issues. Mechanical packaging is not this judgment. New concrete defects go through their responsible independent literary chain; no blanket replacement of earlier approvals.
+C independently examines P's exact locked dossier and selected effective evidence, checks its actual claims and unresolved/conflicting cross-volume conclusions, records necessary bilingual verification and objections. A independently reads complete effective P/C locked chain, explicitly disposes of C and retained qualifications and accepts/holds the exact candidate. These are implementation of existing role rules, not a mandate for three new full-corpus rereads. Each role's new versus inherited reading scope must be truthful. Any newly required paragraph reading is justified by the real issue/interface, not navigation list size.
+
+## Reusable real evidence
+- Unchanged authenticated source index and selected source/naming/style/M2–M5 basis; no new source admission unless it changed.
+- Real accepted M5 approval, snapshot, archive and receipts. Installed final helper selects exact historical original/recovery provenance, not fabricated historical machine report. Preserve admission limitations.
+- Thirteen actual whole-reception manifest/QA pairs, their receipt chains and original literary outputs, exact installed payload identities and status-row provenance. Currently only twelve are available as approved controls; V09 still missing.
+- V07 original whole reception PLUS actual narrow SU874 successor, not substitution of narrow QA for whole-volume QA.
+- META's complete 23-item accepted chain and current unchanged metadata evidence; it is checked by actual metadata/package validators, not counted as a fourteenth whole volume.
+- Existing source uncertainties, mandatory notes, voice/disclosure/cultural limits remain effective. No package counts or technical PASS substitutes for their literary responsibility.
+
+## Real technical inputs still needed at final boundary
+1. Complete genuine V09 reception; select final immutable HEAD with all authorized artifacts committed and worktree matching selected originals.
+2. Exact externally selected m6-final-reuse-input/v1 JSON and lowercase SHA: format, expected_head, source_index(path+SHA), whole_receptions, historical_acceptance_evidence, formal_writer_task_id. Installed code currently pins sole writer /root/resume_translation_work. Source index is 539241 bytes SHA 9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca.
+3. Exactly thirteen unique whole selectors, each {manifest,manifest_sha256,qa,qa_sha256,status_commit,successor}; V07 successor has its own manifest+QA pins. Choose actual status installation cuts, not current status by guess. Existing implementation-plan records leads for older volumes; V09/V10/V11/V12 final selections require assembling/verifying against their real reception evidence. This inspection did not execute compatibility tests across all thirteen; cannot claim final combination already passes. V10/V11/V12 each now have manifest.json and final-approved-qa.json in their volume-reception directories.
+4. Existing validator applicability checks are exact AST/dependency checks. Any drift not supported must fail rather than trigger full fallback. Source basis is immutable Git proof, historical provenance exact selected originals. Current complete target bytes are necessarily captured once per final helper invocation (2079 JSON plus four controls), hashed/compared against prior certified identities; metadata, work-package/receipt, status and issue checks remain real. This is not zero-read and not a new full bilingual/structural QA scan. Freeze ZIP verifies exact 2083 members. Avoid redundant invocation for status polling.
+5. Actual final M6 snapshot/archive, source SHA and target tree SHA must exist before final PROJECT subject is fixed. Approval document governed projection includes schema/source/target/notes, excludes status/receipt/dossier/timestamps. Finalize substantive notes before locking producer; do not equate governed subject to ZIP hash.
+6. Three real distinct PROJECT M6 task identities and canonical input manifest; P completed, C completed reviewing P, A accepted reviewing C. Assembly validates actual outputs and append-only receipts, but does not itself accept M6. Producer dossier_path must point to producer's own output.
+7. Final approved approval control, timezone-aware updated_at, exact receipt IDs; delivery gate bilingual_edit_approved true and exact approval/snapshot/ZIP locks. Preserve M5 locks, local_master_accepted false. Real bounded M6-only exit check must return accepted. Stop at M6; no M7/native re-admission/master/publication.
+
+## Confirmed backup blocker before PROJECT starts
+Current [historical staging path omitted] v5 preproject_approved requires project.status == not-started and gate bilingual_edit_approved == false, local_master_accepted == false. It allows thirteen approved volumes but not PROJECT in-review/accepted. Its path allowlist excludes final approval, snapshot, history ZIP and delivery gate, and also metadata/issues if genuinely changed. Thus merely leaving status not-started does not make a frozen final snapshot backup admissible.
+
+A separately reviewed narrow extension is needed BEFORE changing these states: explicit final paths, truthful pending/in-review/frozen/accepted evidence-derived checkpoint metadata, exact identity/provenance for final locks and M7 false, while keeping chain/ancestor/each-commit/path/object/member/ZIP checks. Do not just relax status or replace false with true. Current caps: object8MiB, aggregate32MiB, bundle16MiB, ZIP17MiB, paths2000. The eventual final archive size is not yet known; these caps may be inadequate and must be measured/planned without pretending a known overrun. Keep latest BASE/PREV/PREVSHA, not any stale fixture anchors. Do not broaden to all data/ or add external runtime paths.
+
+## Limits and immediate preparation opportunity
+This checklist inspected selected code/rules/controls only. It did not verify all 2079 target statuses, count unresolved issues, recursively validate all literary originals, establish final13 dialect compatibility, measure future ZIP size, or produce a selected final input. Those are not silently declared complete. While V09 continues, safely prepare/review the exact final selector and backup state/path design against real existing evidence, without starting PROJECT approval or manufacturing the missing thirteenth acceptance.
+
+Sources: AGENTS.md current-construction/editorial rules; docs/workflow/milestones.md M6; scripts/m6_final_reuse.py; scripts/reuse_kernel.py; scripts/capture_archive.py; scripts/novel_pipeline.py governed_subject_payload and validate_delivery_approval; project-final-entry-inspection-20261113/INSTALLED_V2.json and IMPLEMENTATION_PLAN.md; current translation-work-packages.json, bilingual-edit-approval.json, m6-bilingual-approved-snapshot.json; current backup runtime source. Older m6-project-exit-inspection-20261111/route.md used only with superseded-route caveat above.
+
+## Exact path/state handoff for narrow backup implementation
+
+Always-needed new PROJECT-stage allowances (four exact paths, not directories):
+- data/editorial/m6-bilingual-approved-snapshot.json: existing not-started placeholder -> actual frozen snapshot; remains frozen evidence through acceptance.
+- data/editorial/history/M6-bilingual-approved.zip: absent -> exact final frozen archive; immutable after acceptance. No other history archive is implied.
+- data/editorial/bilingual-edit-approval.json: not-started -> in-review (if recorded during P/C/A) -> approved only after real accepted chain. `stale` is schema-supported but not a successful state; do not silently allow as accepted.
+- data/editorial/delivery-gate.json: preserve all upstream decisions/locks; bilingual_edit_approved false until actual PROJECT accepted, then true with exact three M6 locks. local_master_accepted remains false throughout.
+
+Already allowed, no new root exception required:
+- Actual selected PROJECT input/output dossiers under data/editorial/m6/<actual-domain-directory>/, including technical final-selector/review evidence. Existing allowance is already data/editorial/m6/ with path-component safety checks; this is not permission to add a new blanket data/ allowance.
+- data/governance/task-receipts.tsv (append real M6 PROJECT chain), docs/workflow/continuation-20260919.md (real status record), data/editorial/translation-work-packages.json and data/alignment/status.tsv, translation/en/units/SU-NNNNNN.json. Final PROJECT acceptance alone does not require another rewrite of all unit/status/package files.
+- Existing exact reviewed code identity paths are allowed only under their existing transition rules. No new script change is implied by final acceptance.
+
+Conditional, not automatically needed:
+- translation/en/metadata.json and data/editorial/translation-issues.tsv are captured by final archive but unchanged accepted files need no added incremental diff allowance. Admit these exact paths only if real authorized issue resolution/metadata changes require them, retaining literary provenance. Do not broaden translation/en/ or data/editorial/.
+
+Backup state cases must distinguish (a)13/13 approved + PROJECT not started, no frozen artifact yet; (b)real frozen snapshot/ZIP with PROJECT not-started or in-review and gate false; (c)real accepted PROJECT with approved control, verified accepted chain, frozen evidence and gate true. In every case M7 false. If P/C/A dossiers exist under m6 while approval control is still not-started, report actual dossier work truthfully rather than saying no PROJECT work exists. Gate-true without real accepted evidence, inconsistent locks, unknown state, scope gaps and unsupported final artifact drift must reject. Existing exact path validation, every-commit checks, size constraints and chain/member verification continue for all cases.
