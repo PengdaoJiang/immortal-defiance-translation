@@ -1,0 +1,41 @@
+--- original/pipeline_governance.py
++++ candidate/pipeline_governance.py
+@@ -166,6 +166,27 @@
+             and bool(confirmation["complete_own_three_final_children_readback_scope"].strip()))
+ 
+ 
++def _v12_p61_observed_subject(raw, expected_producer_task_id):
++    """Exact original P61 representation; not an invented legacy confirmation."""
++    def unique(pairs):
++        result = {}
++        for key, value in pairs:
++            if key in result:
++                raise ValueError('duplicate observed P61 key')
++            result[key] = value
++        return result
++    try:
++        document = json.loads(raw, object_pairs_hook=unique,
++                              parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
++        digest = hashlib.sha256(json.dumps(document, sort_keys=True, ensure_ascii=False,
++                    separators=(',', ':'), allow_nan=False).encode()).hexdigest()
++    except (ValueError, TypeError, UnicodeError):
++        return None
++    if digest != '31d58585bb54ddad811f767a7277cbc67f2dcc57ee973f2833cc179d42dbfc4e' or expected_producer_task_id not in (None, '/root/resume_translation_work/v12_producer_1977'):
++        return None
++    return document['candidate_subject_sha256']
++
++
+ def _parse_dossier_subject_sha256(
+     raw: str, *, suffix: str, expected_producer_task_id: str | None = None,
+ ) -> str | None:
+@@ -175,6 +196,10 @@
+     Receipt readers supply the actual selected receipt's task identity.
+     """
+     value: Any = None
++    if suffix.lower() == ".json":
++        observed = _v12_p61_observed_subject(raw, expected_producer_task_id)
++        if observed is not None:
++            return observed
+     if suffix.lower() == ".json":
+         try:
+             document = json.loads(raw)

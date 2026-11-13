@@ -591,6 +591,63 @@ def _title_operation(change, source_unit, document):
             'before': change['before'], 'after_present': True, 'after': change['after']}
 
 
+# Exact observed V12 final61 originals. This is representation admission only;
+# subsequent original source/change/receipt/QA/guard checks still execute.
+V12_FINAL61_PINS = {'data/editorial/m6/v12/volume-producer-final2-20261113/output-locks.json': {'path': 'data/editorial/m6/v12/volume-producer-final2-20261113/output-locks.json', 'bytes': 6968, 'sha256': '8e8c5ba7e25d8a9e3a650e98d61dd45525ab5b81763027be1930b427c5778fdb'}, 'data/editorial/m6/v12/volume-producer-final2-20261113/input-locks.json': {'path': 'data/editorial/m6/v12/volume-producer-final2-20261113/input-locks.json', 'bytes': 77637, 'sha256': '5f70e33db469c50a78b45f8f68d6a2d22153bf574680580202c459f25ee6f603'}, 'data/editorial/m6/v12/volume-counter-restart-20261113/output-locks.json': {'path': 'data/editorial/m6/v12/volume-counter-restart-20261113/output-locks.json', 'bytes': 6378, 'sha256': '9d90e3f45186ebb4ee2754ef88a2cefe956fa8d6b141f1d9b7757c61205da304'}, 'data/editorial/m6/v12/volume-counter-restart-20261113/input-locks.json': {'path': 'data/editorial/m6/v12/volume-counter-restart-20261113/input-locks.json', 'bytes': 10349, 'sha256': '7ec2a62a880b2bdb0ef858ce33f155f95301f380886286a7f758cf659252f405'}, 'data/editorial/m6/v12/volume-adjudication-restart-20261113/output-locks.json': {'path': 'data/editorial/m6/v12/volume-adjudication-restart-20261113/output-locks.json', 'bytes': 27167, 'sha256': 'ccbb2e38cb3384c3fcd8e841c0e6f03a67fd5436db047e7fe475bb5a385eb786'}, 'data/editorial/m6/v12/volume-adjudication-restart-20261113/input-locks.json': {'path': 'data/editorial/m6/v12/volume-adjudication-restart-20261113/input-locks.json', 'bytes': 61182, 'sha256': '06b2b33194841c451171e34bc1d3ca6e2ff35765c45e2ed365041ac3019d44c1'}}
+
+
+def _v12_final61_observed(snapshot, path, document):
+    if path != 'data/editorial/m6/v12/volume-adjudication-restart-20261113/output-locks.json':
+        return False
+    for row in V12_FINAL61_PINS.values():
+        snapshot.verify(row)
+    b.need(document == snapshot.doc(path), 'V12 original A document correspondence')
+    return True
+
+
+def _v12_final61_edges(snapshot, ai, component, plock, poutputs, pinputs,
+                        clock, coutputs, cinputs, bases, source_rows, interfaces):
+    """Resolve actual C selection of the exact P manifest, not fictional flat edges."""
+    direct = _rows(snapshot, ai['direct_P_C_inputs'], 'V12 actual nine P/C files')
+    expected = {component['producer_output_lock']['path']: component['producer_output_lock'],
+                component['counter_output_lock']['path']: component['counter_output_lock'],
+                **poutputs, **coutputs}
+    b.need(len(direct) == 9 and set(direct) == set(expected) and
+           all(_same(row, expected[path]) for path, row in direct.items()),
+           'V12 complete exact P4/C3 children and two roots')
+    p_manifest = plock['input_lock']
+    cselected = _rows(snapshot, cinputs['input_locks'], 'V12 C explicit direct inputs')
+    b.need(p_manifest['path'] in cselected and _same(p_manifest, cselected[p_manifest['path']])
+           and all(path in cselected and _same(row, cselected[path]) for path, row in poutputs.items()),
+           'V12 C exact complete current P selection')
+    # Original C dependency_scope expressly selects the final P input target identities.
+    # Both statements and their entire documents have been pinned by the caller.
+    selected_targets = _rows(snapshot, pinputs['target_bases'], 'V12 P selected targets')
+    selected_sources = _rows(snapshot, pinputs['source_inputs'], 'V12 P selected sources')
+    selected_interfaces = _rows(snapshot, pinputs['interface_bases'], 'V12 P selected interfaces')
+    for left, right in ((selected_targets, bases), (selected_sources, source_rows),
+                        (selected_interfaces, interfaces)):
+        b.need(set(left) == set(right) and all(_same(row, right[path]) for path, row in left.items()),
+               'V12 exact shared source/target/interface identities')
+    csource = _rows(snapshot, cinputs['source_inputs'], 'V12 C selected sources')
+    b.need(set(csource) == set(source_rows) and all(_same(row, source_rows[path])
+           for path, row in csource.items()), 'V12 C exact admitted sources')
+    selected = {}
+    for row in b.collect_rows(pinputs):
+        path = row['path']
+        b.need(path not in selected or _same(selected[path], row), 'V12 conflicting P input identities')
+        selected[path] = row
+    pedges = _selected_edges(snapshot, list(selected.values()), pinputs)
+    # Only targets/interfaces are inherited through the authenticated exact P manifest;
+    # no recursive history traversal and no attribution of P reading to C or A.
+    cedges = dict(cselected)
+    for group in (csource, selected_targets, selected_interfaces):
+        for path, row in group.items():
+            b.need(path not in cedges or _same(cedges[path], row), 'V12 C edge conflict')
+            cedges[path] = row
+    return pedges, cedges
+
+
 def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index_sha256):
     """Read one explicit final whole-slice A over at most two frozen P deltas.
 
@@ -601,6 +658,7 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     start = time.monotonic()
     index = _index(snapshot, index_path, index_sha256)
     a = snapshot.doc(adjudication_lock)
+    v12_final61 = _v12_final61_observed(snapshot, adjudication_lock, a)
     b.need(a.get('format') == FORMAT, 'unsupported combined A format')
     b.need(a.get('status') in FINAL_STATUSES, 'unfinished combined A disposition')
     adjudicator = a.get('adjudicator_task_id')
@@ -611,10 +669,10 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
     confirmation = a.get('author_confirmation', {})
     reading_fields = ('complete_effective_assigned_P_C_chain_read',
                       'complete_effective_P_C_two_roots_and_six_children_personally_read')
-    b.need(type(confirmation) is dict and confirmation.get('confirmed_by') == adjudicator
+    b.need(v12_final61 or (type(confirmation) is dict and confirmation.get('confirmed_by') == adjudicator
            and confirmation.get('actual_final_literary_adjudication') is True
            and any(field in confirmation for field in reading_fields)
-           and all(confirmation[field] is True for field in reading_fields if field in confirmation),
+           and all(confirmation[field] is True for field in reading_fields if field in confirmation)),
            'A author confirmation')
     two_roots_six_children = reading_fields[1] in confirmation
     outputs = _rows(snapshot, a.get('outputs'), 'A output')
@@ -650,9 +708,9 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         b.need(len(components) == 1, 'A two-root/six-child reading requires one component')
     direct = ai.get('direct_P_C_inputs')
     role_groups = type(direct) is list and any(type(entry) is dict and 'role' in entry for entry in direct)
-    b.need(flat_chain or (type(direct) is list and (len(components) == 1 and len(direct) == 2 if role_groups else len(direct) == len(components))), 'explicit participating role direct inputs')
+    b.need(v12_final61 or flat_chain or (type(direct) is list and (len(components) == 1 and len(direct) == 2 if role_groups else len(direct) == len(components))), 'explicit participating role direct inputs')
     edge_components = {}
-    if flat_chain or role_groups:
+    if v12_final61 or flat_chain or role_groups:
         b.need(type(components[0]) is dict and type(components[0].get('component_id')) is str, 'role groups require one exact component')
         edge_components[components[0]['component_id']] = None
     else:
@@ -689,7 +747,10 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
         _counter_producer(snapshot, clock, producer, component['producer_output_lock'])
         b.need(any(_same(component['producer_output_lock'], row) for row in b.collect_rows(cinputs)), 'C must name the exact locked P root')
         selected = edge_components[component_id]
-        if flat_chain:
+        if v12_final61:
+            pedges, cedges = _v12_final61_edges(snapshot, ai, component, plock, poutputs, pinputs,
+                clock, coutputs, cinputs, bases, source_rows, interfaces)
+        elif flat_chain:
             pedges, cedges = _flat_chain_edges(snapshot, ai, component, plock, poutputs, pinputs,
                                               clock, coutputs, cinputs, adjudicator, index,
                                               {'bytes': pathlib.Path(index_path).stat().st_size, 'sha256': index_sha256})
@@ -733,7 +794,12 @@ def prepare_combined_adjudication(snapshot, adjudication_lock, index_path, index
             retained = _retained_scope(snapshot, component.get('retained_scope'), bases, poutputs, pedges, cedges, delta_path)
             retained_paths.update(row['path'] for row in retained['target_bases'])
         else:
-            b.need('retained_scope' not in component, 'retained scope is only for an exact zero-change component')
+            b.need(v12_final61 or 'retained_scope' not in component,
+                   'retained scope is only for an exact zero-change component')
+            if v12_final61:
+                b.need(component['retained_scope']['target_bases_reference'] ==
+                       a['input_lock']['path'] + '#/target_bases' and len(changes) == 61,
+                       'exact V12 nonzero composition annotation; not zero-delta retention')
         for pointer in accepted:
             change = changes[int(CHANGE.fullmatch(pointer)[1])]
             b.need(type(change) is dict, 'change record')

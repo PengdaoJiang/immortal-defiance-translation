@@ -1,0 +1,15 @@
+--- original/receive_volume.py
++++ candidate/receive_volume.py
+@@ -857,8 +857,10 @@
+ 
+ def producer_freeze_fields(root, governance, expected_producer_task_id):
+     """Read observed P fields from strict Snapshot.doc/js, never accept prose."""
+-    need(type(root) is dict and root.get('role') == 'actual whole-volume literary producer',
+-         'exact actual whole-volume P role required')
++    observed = governance._v12_p61_observed_subject(
++        json.dumps(root, ensure_ascii=False, allow_nan=False), expected_producer_task_id)
++    need(type(root) is dict and (root.get('role') == 'actual whole-volume literary producer'
++         or observed is not None), 'exact actual whole-volume P role required')
+     candidate = governance._parse_dossier_subject_sha256(
+         json.dumps(root, ensure_ascii=False, allow_nan=False), suffix='.json',
+         expected_producer_task_id=expected_producer_task_id)

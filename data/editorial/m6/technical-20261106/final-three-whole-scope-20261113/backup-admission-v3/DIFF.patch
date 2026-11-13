@@ -1,0 +1,61 @@
+--- current-runtime-builder
++++ inactive-candidate
+@@ -69,8 +69,23 @@
+     require(type(data) is bytes and len(data) == pin['bytes'] and sha(data) == pin['sha256'],
+             'exact reviewed final script must remain at checkpoint cut')
+ 
++# Fixed V12 representation-reader candidates only; activation remains independently reviewed.
++READER_TRANSITIONS = {'scripts/pipeline_governance.py': {'before': {'bytes': 71304, 'sha256': '4be7b792367d574c8bce97d5aa17784aa49737c6ddc7fcbf6c6a494ece59a1f9'}, 'after': {'bytes': 72505, 'sha256': '38f1f9a58bb3f54c8b70406803e21b7037e40184afa4c138fb16d5cee88d06b2'}}, 'scripts/optimized_translation/combined_adjudication.py': {'before': {'bytes': 75290, 'sha256': '0d3abdfb7470638c1be99ece6ac6941c4d1c4bad1f2899c7482f6591dcca6e61'}, 'after': {'bytes': 80880, 'sha256': '5cc4cfaf7f37ec3f95bc1bd4f1328e12a2aef6e3b218da0f26174585ac613f33'}}}
++
++def reader_transition(path, status, before, after):
++    rule = READER_TRANSITIONS.get(path)
++    return bool(rule is not None and status == 'M' and type(before) is bytes
++                and type(after) is bytes and len(before) == rule['before']['bytes']
++                and sha(before) == rule['before']['sha256']
++                and len(after) == rule['after']['bytes'] and sha(after) == rule['after']['sha256'])
++
++def reader_cut(path, data):
++    rule = READER_TRANSITIONS.get(path)
++    return bool(rule is not None and type(data) is bytes
++                and len(data) == rule['after']['bytes'] and sha(data) == rule['after']['sha256'])
++
+ def allowed(path):
+-    return (path == CORE or path in REVIEWED_SCRIPTS or path in EXACT or re.fullmatch(r'translation/en/units/SU-\d{6}\.json', path)
++    return (path == CORE or path in REVIEWED_SCRIPTS or path in READER_TRANSITIONS or path in EXACT or re.fullmatch(r'translation/en/units/SU-\d{6}\.json', path)
+             or path.startswith('data/editorial/m6/')) and not any(
+                 p in ('', '.', '..') for p in path.split('/'))
+ 
+@@ -126,10 +141,17 @@
+         for status, path in changes(repo, parents[0], c):
+             require(status in ('A','M') and allowed(path), 'out-of-scope or destructive path: '+path)
+             if path == CORE:
+-                require(status == 'M'
++                require((status == 'M'
+                         and sha(git(repo, 'show', parents[0]+':'+path)) == CORE_BEFORE
+-                        and sha(git(repo, 'show', c+':'+path)) == CORE_AFTER,
+-                        'only independently reviewed exact V10 array reader transition')
++                        and sha(git(repo, 'show', c+':'+path)) == CORE_AFTER)
++                        or reader_transition(path, status,
++                            git(repo, 'show', parents[0]+':'+path) if status == 'M' else None,
++                            git(repo, 'show', c+':'+path)),
++                        'only independently reviewed exact reader transitions')
++            elif path in READER_TRANSITIONS:
++                require(reader_transition(path, status,
++                        git(repo, 'show', parents[0]+':'+path) if status == 'M' else None,
++                        git(repo, 'show', c+':'+path)), 'exact V12 reader transition')
+             if path in REVIEWED_SCRIPTS:
+                 verify_reviewed_script(path, status,
+                     git(repo, 'show', parents[0]+':'+path) if status == 'M' else None,
+@@ -138,8 +160,11 @@
+             require(mode in ('100644', '100755'), 'nonregular intermediate member')
+             touched.add(path)
+     if CORE in touched:
+-        require(sha(git(repo, 'show', head+':'+CORE)) == CORE_AFTER,
++        require(sha(git(repo, 'show', head+':'+CORE)) == CORE_AFTER
++                or reader_cut(CORE, git(repo, 'show', head+':'+CORE)),
+                 'exact reviewed reader must remain at checkpoint cut')
++    for path in sorted((touched & set(READER_TRANSITIONS)) - {CORE}):
++        require(reader_cut(path, git(repo, 'show', head+':'+path)), 'exact final V12 reader cut')
+     for path in sorted(touched & set(REVIEWED_SCRIPTS)):
+         verify_reviewed_script_cut(path, git(repo, 'show', head+':'+path))
+     require(len(touched) <= MAX_PATHS, 'changed-path cap')
