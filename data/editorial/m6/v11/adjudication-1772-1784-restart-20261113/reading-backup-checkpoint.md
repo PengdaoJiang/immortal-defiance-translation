@@ -1,0 +1,11 @@
+# Actual unfinished A reading
+Task /root/resume_translation_work/v11_adjudicate_1772. AGENTS complete and P/C roots read. Own full bilingual main reading completed1772–1776,271/744 paragraphs, all titles/literal unit.notes/present segmentnotes. No English-only second round yet. Not frozen, not accepted, noQA or installation.
+Actual observations: Sudao prior history versus Wang Lin altered memory remains correctly timed;321 branches/thirty qualifiers and half-sixty-cycle retained; third-soul memory world not real Xiangang, water/eight perfected Origins remain temporary.1775P28 source layers/tenths andP44eight/other-eight remain exact noted tensions.1776 bloodline restriction remains source nonspecific; cloaked-soul substitution and two seals sequenced;Zhan death outsidegate not successful living arrival. No new mandatory at this partial point. Necessary naming/original judgments and remaining473main+24interfaces plus independent full English still pending.
+Full bilingual main744 complete1772–1784 with all13titles/literal wholeunitnotes/allpresentsegmentnotes. No main output truncated. Core narration retains coerced rebirth distinct from voluntary departure, no ethical sanitization, temporary memory perfection versus real waterminorattainment, NineSuns joint exception to no-one wording.1780three/two-day sequence,1784lateentry whileclosing retained not rechronologized. No new mandatory yet. Separate English, interfaces and full dependency reading pending.
+
+## 本人 A 接续实读检查点（未冻结）
+完整独立候选英语轮已完成余下1780–1784及24接口，累计744+24。合并输出1783P36–44截断处已另读1783P30–47完整补齐。全题、完整unit.notes、所有现存段注均已读；此轮未发现片内新增mandatory。1771P50/P53仍保持原接口，不替窄后继签字。
+已全文实际读P producer-reading及reading-checkpoint、C counter-review及reading-scope；此前P/C根、P reading-scope、C input-locks已经本人读。P changes全文及P input-locks除原件表外仍未完整读。
+必要原件按P input-locks零基编号0–28已实际全部读：0/3/6/9为指定item_records完整实质字段排除actual_uses；1/2/4/5/7/8/10/11指定C/A完整项；12–17全文；18 L1–94；19全文275行分三次；20–28各全文。并未将production-notes内指向未开原件冒成本人已读。29–63尚待。read-originals.py从明确Git commit读取，可逐件继续；不得读取全源容器。Python用-B和每次全新外部/tmp pycache前缀。
+实际根继续支持保Xiangang，不据旧散文ImmortalAstral误引改正文；集称为有界真实后继，非宗门词表。Emptiness-Ordeal与独立ProfoundOrdeal不混；sevenfold ambush原P2/C2/A2已实读，保七项布局、异常源句披露，不写零死亡或七次杀成。两层比例阈值注含两处less than，准确保留；源时点和回指胜过同音校字。
+当前尚无最终judgment/reading-scope/input-locks/output-locks；未prepare/QA/install/commit/upload。
