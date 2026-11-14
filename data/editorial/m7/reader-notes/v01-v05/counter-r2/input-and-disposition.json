@@ -1,0 +1,45 @@
+{
+  "format": "m7-reader-note-C2-input-disposition/v1",
+  "role": "counter-review",
+  "counter_reviewer_task_id": "/root/m7_notes_opening_c",
+  "producer_task_id": "/root/m7_notes_opening",
+  "basis_commit": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+  "scope": "V01-V05 and all 23 META, exact reader apparatus only. One out-of-range name witness in V12, no new content in V12.",
+  "effective_chain": [
+    {"path": "data/editorial/m7/reader-notes/v01-v05/producer/output-locks.json", "bytes": 1132, "sha256": "cbadd82c6013d4bd8e8fc625f9d08102a42ccb4e4f81da667b18018118910cd1", "consume": "whole P1 lock + both complete bound outputs; all 56 proposed attachments, 13 other dispositions and 23 items"},
+    {"path": "data/editorial/m7/reader-notes/v01-v05/counter/output-locks.json", "bytes": 1150, "sha256": "b6174d86b694076146ad216d07268c41d13ab4e8d756c4f51224429307031635", "consume": "actual previous independent C1 of the same reviewer, whole lock + both bound outputs and all dispositions; historical 438 defect remains true of P1 only"},
+    {"path": "data/editorial/m7/reader-notes/v01-v05/producer-r2/output-locks.json", "bytes": 1165, "sha256": "c21b12d86cdb3325c3a61de8ee0c2f859d955425a0f4981b25e1edbad9dc53ed", "consume": "whole lock + delta.json (14399 bytes, SHA 43bd125bb2833e901e276378afa3fbef9d859c44f9dcf42ce87a7e15bc0bd77e) + producer.md (4785 bytes, SHA 5236b919b3967107f272b698f92a4e7253493fe21b9b0be989c7f2298332d0f6), both complete"}
+  ],
+  "text_disposition": {
+    "support_exact_P2_replaces_index": 0,
+    "source_id": "SU-000438-P0011",
+    "target_id": "SU-000438-T0011",
+    "P1_reader_sha256": "61f6054f0078f454831478bd9d41ee3e2237cac1ea12ae2ae49e30c8fe3e7419",
+    "P2_reader_sha256": "0538e74f2a3c232209488e2446985158b5c33f387945c1e39aab45ca8b176072",
+    "P2_utf8_bytes": 724,
+    "reader_text_repairs_outstanding": 0,
+    "other_reader_text_edits": 0
+  },
+  "placement_disposition": {
+    "support_all_18_existing_P2_rows": true,
+    "P2_existing_origin_count": 20,
+    "P2_default_origins_examined": 36,
+    "C2_additional_condition_for_A": {
+      "original_anchors": ["SU-000369-P0049"],
+      "after_paragraph": "SU-000374-P0018",
+      "boundary_en_sha256": "032fde6435343a22b445276faa69a8b42452dd32f3592ef4d2e3d8cbd501a03f",
+      "boundary_critical_sha256": "84efb92cc6df3089b140ff192413ed330f1ff0ee202ba76dc5cecccc2504625e",
+      "reason": "The complete unchanged 369 note already cites the formal full name Soul-Extraction Art and short Soul Extraction. 371P7 introduces the short form; 374P18 actually gives the full form. Keep the original neutral opt-in reference, not a new annotation at the later location; never auto-expand it in normal order before the end of 374P18.",
+      "unchanged_reader_sha256": "9dfcdcd889c3266db9c5d2bc709aa0fb7f7e0b80b49a0ab75b9d8f8544b80cf1",
+      "evidence": [
+        {"path":"translation/en/units/SU-000369.json","sha256":"48360d6fba3f74e21d5f241dd290f26ecef9d99e4c960832df29c84f29f9de3b","pointer":"/segments/48/en","source_id":"SU-000369-P0049"},
+        {"path":"translation/en/units/SU-000371.json","sha256":"fcf8492ad264a6d57a1e08b41f04047a824a1431fee2ee525372752f2dbe3b64","pointer":"/segments/6/en","source_id":"SU-000371-P0007","en_sha256":"69906b34808a2319a9106692383de7865a9db3db5f556bbdb806d8f9b43bda5a","critical_sha256":"3dc1e7341ac4ab9f1776823067230693c272e7aa1902f2d3e3e8726499100348"},
+        {"path":"translation/en/units/SU-000374.json","sha256":"637c6f7cfd9d020bbc8fa211d6ad194d9302e3f8d095c0d6fa3bda54a2e0658d","pointer":"/segments/17/en","source_id":"SU-000374-P0018"},
+        {"path":"data/editorial/m5/local-20261028/v04-366-373/local-issues/adjudication/three-arts-name-interface.md","sha256":"e83fe59284530ee0a48081f5f16e5d423eb1d254b5870a6cb9e7d5839eec4cee","read":"operative translation-interface decision, especially lines 30 and 34"}
+      ]
+    },
+    "with_condition_if_selected_by_A": {"delayed_groups":19,"delayed_origin_count":21,"local_defaults":35,"origin_count":56,"distinct_reader_text_count":55},
+    "status":"C2 placement proposal only; compatible with P2's expressly allowed late back-of-book scheme. No change to any locked P2/P1 prose and no A decision by C."
+  },
+  "actual_reading": "C1 whole effective P1/counter files and prior actual bilingual readings retained under their original identity. C2 read complete P2 inputs, all 56 complete resolved notes and 18 actual proposed bilingual boundaries, 438P10-14 in sequence, 369, 371 and 374 actual technique uses, cross-volume NOM-001383 L1383/145P47/1908P18 and necessary contextual/first-use tests. Metadata and four spans are inherited from C1 and re-bound, not newly visually inspected. Exact known source-row IDs refer to data/source/history/paragraphs-BFB1F7BD9B4C.jsonl. Current names were checked in the novel; a register entry or an excluded future name is not prior disclosure. No whole-novel literary reread, global cold admission, master inspection or remote use."
+}

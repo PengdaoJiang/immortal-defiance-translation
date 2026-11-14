@@ -1,0 +1,434 @@
+{
+  "id_origin": "host stdout.jsonl line 1 thread.started/thread_id",
+  "role": "producer",
+  "producer_task_id": "01a1d7bd-90b6-7433-b727-6695671ec307",
+  "stage": "M7",
+  "scope": "V13 SU-001992..SU-002079, reader-note selection",
+  "status": "P首次冻结，待不同身份的独立C与A",
+  "first_frozen_at_utc": "2026-11-14T02:14:33.587371+00:00",
+  "fixed_git_revision": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+  "source_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+  "target_tree_sha256": "CDE20DE6CADB2283C6C0F0F3B9BDDCB7A6596353AB6301F4D88BB0094A1C05D6",
+  "v13_subject_sha256": "2A17E53333A21D5E54E564CCE9DED3B6E8E690FB7DAD3B66BEBD360737388A78",
+  "v13_reception": {
+    "manifest": "data/editorial/m6/technical-20261106/v13-volume-reception-20261111/manifest.json",
+    "manifest_sha256": "78c1b70f55d8777badc0ed1c5407fa8e19ddcbdd9f81af22174fa753328374a0",
+    "qa": "data/editorial/m6/technical-20261106/v13-volume-reception-20261111/final-approved-qa.json",
+    "qa_sha256": "8c1ee8755df2be59a542b4a41595609b66109b759966ad37c01c5aae9e1a7271",
+    "status_commit": "349a1e0b286a86d79be4efa291f7caa7128d953c",
+    "successor": null
+  },
+  "source_original": {
+    "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+    "bytes": 80836528,
+    "sha256": "BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD",
+    "scope": "指定源快照身份继承；按ID使用zh_critical，264个有注段的原字段另核段摘要。"
+  },
+  "target_inputs": {
+    "path_template": "translation/en/units/SU-{unit:06d}.json",
+    "unit_range_inclusive": [
+      1992,
+      2079
+    ],
+    "exact_each_file_bytes_and_sha256_in": "data/editorial/m6/technical-20261106/v13-volume-reception-20261111/manifest.json#/payloads",
+    "corroborating_frozen_path_sha256_table": "data/editorial/m6-bilingual-approved-snapshot.json#/files",
+    "verified_local_88": true
+  },
+  "inputs": [
+    {
+      "path": "data/editorial/m6/project-20261114/actual-freeze-input.json",
+      "bytes": 7854,
+      "sha256": "6CCD76D37F073022425596719D1AC199AD150BF750CF3ACBBDA9AC828FA4D43A",
+      "read_scope": "V13整卷选择、版本及null后继"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-volume-reception-20261111/manifest.json",
+      "bytes": 53562,
+      "sha256": "78C1B70F55D8777BADC0ED1C5407FA8E19DDCBDD9F81AF22174FA753328374A0",
+      "read_scope": "受理职责、精确subject及88个译件身份"
+    },
+    {
+      "path": "data/editorial/m6/technical-20261106/v13-volume-reception-20261111/final-approved-qa.json",
+      "bytes": 28481,
+      "sha256": "8C1EE8755DF2BE59A542B4A41595609B66109B759966AD37C01C5AAE9E1A7271",
+      "read_scope": "已接收QA身份，未重跑"
+    },
+    {
+      "path": "data/editorial/m6-bilingual-approved-snapshot.json",
+      "bytes": 311504,
+      "sha256": "4CFB85AA5A76C8BABC5CB4B79E8B001E9FC670FF87840C23D81B1187B59F6D0E",
+      "read_scope": "源／译树身份及本卷88个文件摘要"
+    },
+    {
+      "path": "data/editorial/m6/project-20261114/adjudication/adjudication.md",
+      "bytes": 15968,
+      "sha256": "816EEF25F6BD01AF839C82CD40938EF344F8FE75ED34F3E0445748313746CFA0",
+      "read_scope": "PROJECT全文；仅依涉卷、注释、读者呈现及继承限制"
+    },
+    {
+      "path": "data/editorial/m6/v13/volume-adjudication-continued-20261111/adjudication.md",
+      "bytes": 17143,
+      "sha256": "4E9BB403F08D453BE04DD4B11E5266B8DD7A0A5278758A5322ADBC1B98D50F9E",
+      "read_scope": "整卷A全文"
+    },
+    {
+      "path": "data/editorial/m6/v13/volume-producer-continued-20261111/input-locks.json",
+      "bytes": 58975,
+      "sha256": "2053F7D0683A39AFBA0DA3D7706530FA2DA454D5079789CF028932528655CEB2",
+      "read_scope": "necessary_domain_originals原件导航"
+    },
+    {
+      "path": "data/editorial/m6/v13/volume-adjudication-continued-20261111/input-locks.json",
+      "bytes": 34742,
+      "sha256": "227357CD472408184BA6E47016C82E9F29AF7EB1974917F1FB1CEEFA6DCE3D71",
+      "read_scope": "实际原件选择与源身份"
+    },
+    {
+      "path": "data/editorial/m6/v13/volume-producer-continued-20261111/producer-reading.md",
+      "bytes": 16326,
+      "sha256": "027A987545ABE28118A0ED7404E6B5AFF9341B45CEB7E336B33FE672DD609709",
+      "read_scope": "本卷分片继承、注释及披露相关段"
+    },
+    {
+      "path": "data/editorial/m6/v13/volume-counter-continued-20261111/counter-review.md",
+      "bytes": 15743,
+      "sha256": "919BE81E8DC7F9AC941DF3EE820B7A8D60EB6C8F289CCC485118F366457F4491",
+      "read_scope": "本卷注释、分片及限度相关段"
+    },
+    {
+      "path": "data/editorial/m6/v13/adjudication-1992-1995-20261106/job-01/adjudication.md",
+      "bytes": 17992,
+      "sha256": "D33FC8F7B4E21882E4852C08A41153458249E9C0C6F8694FF009B8A3703C5BF1",
+      "read_scope": "八项及旧有效链接收中与注相关的处分"
+    },
+    {
+      "path": "data/editorial/m6/v13/adjudication-1996-2011-resumed-20261111/adjudication.md",
+      "bytes": 25392,
+      "sha256": "F1AF67724160F2D8BFBFD63C896965D852B3D9DEBB245CBF391B8A91C9355408",
+      "read_scope": "六十完整段注及全部题注一节"
+    },
+    {
+      "path": "data/editorial/m6/v13/adjudication-1996-2011-base-identity-followup-20261111/adjudication.md",
+      "bytes": 3135,
+      "sha256": "0868BD7CDE83ED6D32A1C857AD0F9D07D45F2BE416034B2238F2BC85A312BFE6",
+      "read_scope": "同A基底身份修订范围"
+    },
+    {
+      "path": "data/editorial/m6/v13/adjudication-1996-2011-base-identity-canonical-followup-20261111/adjudication.md",
+      "bytes": 2208,
+      "sha256": "FD7DDCAAAD313E1308AC5672E7477C8A61429D6C8C70A6A431D5780A5D54B374",
+      "read_scope": "同A canonical包装后继范围"
+    },
+    {
+      "path": "data/editorial/m6/v13/adjudication-2012-2027-resumed-20261111/adjudication.md",
+      "bytes": 21254,
+      "sha256": "A73C85BE9E1D3D9E910DC61F166A72CE9689E19E4AFF0481E2E8ABC1033BF1D9",
+      "read_scope": "五十九个完整非空段注及题注一节"
+    },
+    {
+      "path": "data/editorial/m6/v13/adjudication-2028-2043-resumed-20261111/adjudication.md",
+      "bytes": 20421,
+      "sha256": "07D880305F6965DE27AD48054B470B6E9581B819DB10EE83EF4A46FBD409DFCE",
+      "read_scope": "完整注、文化代价、2038等指明局部场景"
+    },
+    {
+      "path": "data/editorial/m6/v13/adjudication-2044-2067-resumed-20261111/adjudication.md",
+      "bytes": 22036,
+      "sha256": "E20DE428F4B7EB328E23CC080A8E8E14EEAF17B35C6281DD972A999BE85FD5DD",
+      "read_scope": "分单元的注例、名称文化、2067P55及英语轮的接受条件"
+    },
+    {
+      "path": "data/editorial/m6/v13/adjudication-2068-2079-resumed-20261111/adjudication.md",
+      "bytes": 15165,
+      "sha256": "3830A1B13022FDDAA3FC3B3FC14045F30568BFA519BBF7A712B2A2279E8E569D",
+      "read_scope": "三处源疑、十二单元完整判断及保留限制"
+    }
+  ],
+  "local_evidence": [
+    {
+      "path": "data/alignment/batches/attempts/m1-v13-07-recovery-source-issues-20261104/2073-A/procedural-classification-addendum.md",
+      "bytes": 19685,
+      "sha256": "8E68A4A073674D6714F18383BB37A0A4F46E6579F7BFF0032F01FBFCD22942FB"
+    },
+    {
+      "path": "data/alignment/batches/attempts/m1-v13-07-recovery-source-issues-20261104/2074-A/procedural-addendum-m5-local.md",
+      "bytes": 11813,
+      "sha256": "C9C0989E54EF401FC843E72C3BEE7EE641BE2ED4C9824E9BBDE30435A79FE8F8"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-1992-1999/local-issues/adjudication/1995-group3-attunement-merging-refinement-A.md",
+      "bytes": 14551,
+      "sha256": "9995643B69B4749878A1C666435200FAF04788D8BC63BA120F89ED52D556E615"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-1992-1999/local-issues/adjudication/1999-heading-A.md",
+      "bytes": 8452,
+      "sha256": "A4C4ACA26C9948BA34376E5CD239D2FBC31020D82ECD959067ED804804423D5F"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2000-2007/local-culture-03/adjudication/2007-viscera-and-organs-A.md",
+      "bytes": 17559,
+      "sha256": "861F0571E17BA3669256EFC3F707B7D1C79431887CEA96A9B27503B6141AB6B9"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2000-2007/local-issues-02/adjudication/2004-qin-sun-and-jiao-A.md",
+      "bytes": 18744,
+      "sha256": "33C5AE4BEBFDAA51B85DDFF768332D0D03C207432D2CA7489B2FC111AF35F7AA"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2008-2015/local-issues-01/adjudication/2015-gift-and-address-A.md",
+      "bytes": 17542,
+      "sha256": "CCB9EDBF4B9CF9581819CE50BE5A9E91DE87F06E4D30D06A98928B811F95AD2E"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2008-2015/local-names-01/adjudication/2011-ranks-and-lineages-A.md",
+      "bytes": 30084,
+      "sha256": "B9342CBEB513BC4F342F4E2E2F0127C0DE894199D56CF9CFBE6D0AF7231ADC7B"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2024-2031/local-issues/adjudication/2025-title-bond-and-extremes-A.md",
+      "bytes": 16318,
+      "sha256": "C308E937EF3D6E4DD2F518593AAE3F6766895E0A35929932216B8E9C7845A25B"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2024-2031/local-issues/adjudication/2027-motion-body-and-measures-A.md",
+      "bytes": 26826,
+      "sha256": "697FB0E62D8428845BCA9394A51DF778C29D89E063E1F5A46D27C5DE4C67E7E7"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2024-2031/local-issues/adjudication/2027-six-mist-beasts-A.md",
+      "bytes": 20336,
+      "sha256": "474DF8C05073D76F28DFE973FC521A0CCF21033EA9C192BD65BEB012CA659E1F"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2024-2031/local-issues/adjudication/2030-sea-location-and-count-A.md",
+      "bytes": 27325,
+      "sha256": "219741376081F329E8C5A5A47520C6069B9BD7808FB8F47AC1AD9F766E26F525"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2032-2039/local-culture-02/adjudication/2038-P40-inscription-A.md",
+      "bytes": 10983,
+      "sha256": "BC7C51EFD29E1796C8806C71D55973E247EEA74EA0310A10AAA7003DBB5BC894"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2032-2039/local-issues-01/adjudication/2036-P3-A2.md",
+      "bytes": 10573,
+      "sha256": "45CBEDC7031E5AAF4CCFD1EA3089812C48AB87E721634E071CF562CCC99BA3E8"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2040-2047/recovery-SU2045/A.md",
+      "bytes": 10652,
+      "sha256": "0E6996F45DADC51CD8250522FC5C5FBADE6EA8850643F4AC4F6074C38D36A6DA"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2040-2047/recovery-SU2046/A.md",
+      "bytes": 11064,
+      "sha256": "8EA35661FD045EF4BF8BBB60C5D317286415FCCEC52C8738BA1FBF3A3BB4B453"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2048-2055/local-issues/adjudication/2051-lament-and-two-surfaces-A.md",
+      "bytes": 22517,
+      "sha256": "ECA212FC4F49E21152CBC8EC14BBCADCEFC6A1ADA4339529A9983098DFEF0F9B"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2048-2055/local-issues/adjudication/2054-six-extremes-recovery-A.md",
+      "bytes": 16327,
+      "sha256": "9AC83DB60CD916A937CC8FE0DC8E2A258C57196776BAD6DD32E7A05C2ABC8398"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2048-2055/recovery-SU2053/A.md",
+      "bytes": 14112,
+      "sha256": "32A2C698E6E9F17921FA57E2049332CCBE97E401433E4C7874A8420813498FEF"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2056-2063/recovery-SU2063/A.md",
+      "bytes": 22248,
+      "sha256": "11E051D1A81710E6F248D101443FFEEFAFA23E430E7DE66332145F77724D4629"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2068/A.md",
+      "bytes": 13130,
+      "sha256": "299570B37E8E58F5F773FEF64B6E06D20F94019534321A74EDB8232240D6BDEC"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2068/P2-delta.json",
+      "bytes": 4649,
+      "sha256": "77BF9960425686B57E36DB395B2FB365BCAFB9047DACC3CFCC134A039803B57D"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2069/A.md",
+      "bytes": 14928,
+      "sha256": "E2A9299FC15BCB8D932552011F5A78D8C5B5E7C00323A65229BEEA07DD9241E9"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2070/A.md",
+      "bytes": 12094,
+      "sha256": "1EC7F5CEFED0AAE216503C007AF618E3752606208238A1D04B8EEF9D91B18EF5"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2071/A.md",
+      "bytes": 10591,
+      "sha256": "795D7C9C4639D05BFDE6F680828AFA7074E22D5014FEE94F27B70930270A2108"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/adjudication/A2065.md",
+      "bytes": 12425,
+      "sha256": "3A44D986320D5741E252F7798FEF44743D28E2074ECF1F0F1434331AC91A861C"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/adjudication/local-use-dispositions.json",
+      "bytes": 5788,
+      "sha256": "F7D3350FECA95E90D24A0E51592138D703D834DBBBE8892368DD18A6451C24B1"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/counter2065/counter-review.md",
+      "bytes": 19006,
+      "sha256": "B102B0E0DE11577E5F20EC406C46BD3C8F18A73FCA1C645E7D7BB5129E833B51"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/producer2065-p2/producer-response.md",
+      "bytes": 10434,
+      "sha256": "29C50E72D19936F0838FA3213B81C0226DBE9A32ECF3B95923C0797C9CD4B932"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/producer2065/naming-and-source-returns.json",
+      "bytes": 5281,
+      "sha256": "C9DCFD0FBE3E938605DDEA3E0D1981773FFC8AE56FFE20D21CE642BE38768364"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2067/A.md",
+      "bytes": 15274,
+      "sha256": "D993E16A268D31BB13609504EB4FCE35D03F509A826FA8E0E08ED6FB25961668"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2067/A2.md",
+      "bytes": 5154,
+      "sha256": "3199935B001062EF586A72F5EA041CD5DEF809A2E503DC554E2BC5E11736D9B5"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2075/A.md",
+      "bytes": 12937,
+      "sha256": "E4FA3EC783947C9D067D160201DBE43F83BB0799E2FBAA5EE40AB047E3F303D0"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2076/A.md",
+      "bytes": 12380,
+      "sha256": "CE11C340F246493939D2F4C5BDC665F528F9D534994ABB1613D25B6778D5F004"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2076/P2-delta.json",
+      "bytes": 4178,
+      "sha256": "BAD100BBDE2F8FA5EDF668AE9CC30B92396E65AECB5C1AF7E705177517ED570D"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2077/A.md",
+      "bytes": 13463,
+      "sha256": "5EF6336CB24D66352B7977FFD28CBBB35423FCF9B39AB2931002E766ED34B553"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2078/A.md",
+      "bytes": 13734,
+      "sha256": "22A66EC42CD7B840BF480530F05109D4E8BAC81F24A2B99ADEC715CA17AD2349"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2078/P2-delta.json",
+      "bytes": 6348,
+      "sha256": "34848E39EF8613D68442D575638BD75A1302B8FF131BE578C74A7FCBFF0A3FB1"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2079/A-P3.md",
+      "bytes": 5677,
+      "sha256": "FBCA09B4ED052AC04383B7535008F5ADAC3ED2E8A1C3965F273A88CF54966625"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2079/A.md",
+      "bytes": 14983,
+      "sha256": "DC616FC9398BBBA3870D45E3E02632FF1CD8D01D7F1831AE8097BE50702B8F39"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2072/A.md",
+      "bytes": 20698,
+      "sha256": "12FE310B5CBC0463F58F129C046FB7E567085D8F2FE13388F1A1F1BD22330731"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2073-A/adjudication-A3.md",
+      "bytes": 13408,
+      "sha256": "5F8BBE4C6CB1335B0E790418BD1A2BD7EE2B10299F9AEDC6B14A7DC5BB787063"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2073-A/adjudication.md",
+      "bytes": 24246,
+      "sha256": "2A824BF3FE37FD09B31C19E96C6AD148196388FEBC3E62D05398445B8AF357C6"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2073-A/p4-metadata-applicability.md",
+      "bytes": 2877,
+      "sha256": "F33A187AF8B1DB980C869E1546D5DF43E6B4875218D3F0BCE088BAAC4B834514"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2073-P1/producer-evidence.md",
+      "bytes": 11796,
+      "sha256": "5CDCDCE22241EE62C355E9B127F5BDE411C01BBABC2C780D51E80E1B172CB55A"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2074-A/adjudication-A2.md",
+      "bytes": 6503,
+      "sha256": "D15823180877CC3EE398BF82A73298647BBD3A11A63DEA29B7FE331F5445D37E"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2074-A/adjudication.md",
+      "bytes": 18302,
+      "sha256": "05068B229A334A9418EAF04F2D6D3479871F4B054C79F3EE45CB25C417AD3F15"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2074-A/procedural-addendum-m5-local.md",
+      "bytes": 3270,
+      "sha256": "CE1228EE205BE05F3F2684346172C502A3B5D0FD6867451091F143028FFED071"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2074-P1/producer-evidence.md",
+      "bytes": 11643,
+      "sha256": "65D6D090E86A404AB355CF61547D23BC9ADB1D9F2FCC8277C03405BA316FFE4E"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/local-source-issues.json",
+      "bytes": 4867,
+      "sha256": "0F8D0D102FE0EC24788E167911A2D1B4CE1D898ABF9406DA1F0A7A37D18E87A3"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/receipt.md",
+      "bytes": 1724,
+      "sha256": "FCCFC9D28DCD6224A6639C0694A84186840323EB6985595C2D2FDC88096DD144"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v13-2072-2079/volume-producer-dossier.md",
+      "bytes": 18124,
+      "sha256": "BE6488D173CBFCB3E085FE7AF8909103A02B9E72F420C806F0A68EB780A66675"
+    },
+    {
+      "path": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.final-20261013/complete-package-condition-carriers.jsonl",
+      "bytes": 1197306,
+      "sha256": "2C062CE52B3124463D58100FDAAA1F9384238F5CE76E7325AFD548F19C4C18CF"
+    }
+  ],
+  "local_evidence_read_scope": "仅生产稿及selection所指锚、处置节、字段及必要上下文；整文件hash用于定位，不声明全读。",
+  "workspace_rules": {
+    "path": "AGENTS.md",
+    "bytes": 21510,
+    "sha256": "E78235DC258605D853C6C0E6C9FA4F289B791F0875D4FDDF561693028A2826F9"
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/m7/reader-notes/v13/producer/job-01/production.md",
+      "bytes": 8910,
+      "sha256": "76DEAD02969E25984812CC4AF10F6810F4A6CF26DC10E867D3BB2CBE2A559B90"
+    },
+    {
+      "path": "data/editorial/m7/reader-notes/v13/producer/job-01/selection.json",
+      "bytes": 52360,
+      "sha256": "86B0956581A1445AE59BC6B1C4BCE5C2898813C9ADD9F192245F4B13D57ABD3D"
+    }
+  ],
+  "producer_confirmation": "本人确认该准确生产稿及逐项选择为本人的P输出。读者说明的实际地址、受众与未决范围已经复核；本锁不授C/A、安装或M7接受。",
+  "self_hash": "separately reported at handoff"
+}

@@ -1,0 +1,1855 @@
+{
+  "role": "producer",
+  "task_id": "01a1d7bd-90b6-7433-b727-6695671ec307",
+  "revision": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+  "scope": "V13 SU-001992..SU-002079",
+  "source": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+  "source_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+  "target_tree_sha256": "CDE20DE6CADB2283C6C0F0F3B9BDDCB7A6596353AB6301F4D88BB0094A1C05D6",
+  "selection_counts": {
+    "reader_full": 226,
+    "reader_choice": 7,
+    "optional_off": 5,
+    "internal": 23,
+    "embedded_admin": 3
+  },
+  "actions": {
+    "reader_full": "按锚完整外显原 notes；原因见该片裁定、段内原注及生产稿。",
+    "reader_choice": "P选择完整外显原 notes；该处的既有保留未决定M7一定外显，另由C/A审。",
+    "optional_off": "局部字面异形已留原件，叙事关系清楚。P不选择附注。",
+    "internal": "制作证据，原样留档。依据或条件保在本段en中，不另显。",
+    "embedded_admin": "附随历史管理记录；显示同段完整en一次，边界见embedded。"
+  },
+  "address_rule": "units 内所列数字 p 为源段序。精确源ID为 unit + \"-P\" + p四位补零，目标同形以T替P。notes字段为 path#/segments/{p-1}/notes，en字段只替换最后键。每行已核一对一。除 titles/embedded 内的 utf8 半开范围外，选择永远是完整解码字段；不trim、不拼工作记录。",
+  "coverage_rule": "每单元1..paragraph_count减去本行五个分类和explicit_empty的并集是缺键全集；没有额外段注输出。显空保空。unit_notes=internal指完整/notes，missing指键不存在；title_projection的两部分见titles。",
+  "presentation": "reader_full及reader_choice原串各一次，默认本单元章末，段后或题名有可寻锚；连续正文不主动预展后知内容。需要共享的注保持同一单元可达，不在缺键处新增副本。embedded在本段en内原位完整显示。",
+  "titles": [
+    {
+      "unit": "SU-001999",
+      "anchor": "translation/en/units/SU-001999.json#/chapter_title_en",
+      "field": "translation/en/units/SU-001999.json#/notes",
+      "retain_complete_accepted_field": {
+        "utf8": [
+          0,
+          420
+        ],
+        "sha256": "5CDA925F47035E75051A7C4EE461F50CA861B9F3853DB45634EC14364F92180E"
+      },
+      "internal_pointer_and_separator": {
+        "utf8": [
+          0,
+          95
+        ],
+        "sha256": "6A3DAC6DC4B022380AA80CEE1D1D1B172C3BD7B46A349AC6209C1E4B07F84A19"
+      },
+      "reader_verbatim_including_Title_note_label": {
+        "utf8": [
+          95,
+          420
+        ],
+        "sha256": "530A0E03E59ACBC50635D9D6154D37AED22ADF92BEF2E4484AAAE41B889A66D4"
+      },
+      "A": "data/editorial/m5/local-20261102/v13-1992-1999/local-issues/adjudication/1999-heading-A.md"
+    },
+    {
+      "unit": "SU-002025",
+      "anchor": "translation/en/units/SU-002025.json#/chapter_title_en",
+      "field": "translation/en/units/SU-002025.json#/notes",
+      "retain_complete_accepted_field": {
+        "utf8": [
+          0,
+          335
+        ],
+        "sha256": "D58A6341D56612638B8E5F5FC3ACF0BA63FD48A49B2F02FF4F8A996578D60EA1"
+      },
+      "internal_pointer_and_separator": {
+        "utf8": [
+          0,
+          86
+        ],
+        "sha256": "CD9A1F10AD34FDD733EE3E849CD9196CD91CA398879A98D8239700694752BA7E"
+      },
+      "reader_verbatim_including_Title_note_label": {
+        "utf8": [
+          86,
+          335
+        ],
+        "sha256": "E88A2BAD54DDB22E6B831F1E38103F8DA6567803F571BCAB719AA23BA9453380"
+      },
+      "A": "data/editorial/m5/local-20261102/v13-2024-2031/local-issues/adjudication/2025-title-bond-and-extremes-A.md"
+    }
+  ],
+  "embedded": [
+    {
+      "pid": "SU-002073-P0029",
+      "en": "translation/en/units/SU-002073.json#/segments/28/en",
+      "keep_once_whole": {
+        "utf8": [
+          0,
+          755
+        ],
+        "sha256": "73E161425D07037B2EAB2A4F00A3C97EC6865C92DE34ED72026EEEBF710C3064"
+      },
+      "narrative": {
+        "utf8": [
+          0,
+          491
+        ],
+        "sha256": "154DE50762CCAE59D99B7FBE59E678B284A94B3205B2ED73FCFAE9A566CE3D7A"
+      },
+      "marker_in_narrative": {
+        "utf8": [
+          242,
+          254
+        ],
+        "sha256": "CBA613B8EA004A950A87E63A931524602BDA8F16AE5214F99C021EF50A544C0C"
+      },
+      "blank_line": {
+        "utf8": [
+          491,
+          493
+        ],
+        "sha256": "75A11DA44C802486BC6F65640AA48A730F0F684C5C07A42BA3CD1735EB3FB070"
+      },
+      "full_source_note_including_label": {
+        "utf8": [
+          493,
+          755
+        ],
+        "sha256": "70B7B8C31809AA89E916473EF1E62F909A4D223EA28B1EE12AEB65E3F926CDEE"
+      },
+      "suppress_full_management_field": "translation/en/units/SU-002073.json#/segments/28/notes",
+      "source_issue": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/local-source-issues.json#/issues/0",
+      "local_english_A": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2073-A/adjudication-A3.md",
+      "source_A_addendum": "data/alignment/batches/attempts/m1-v13-07-recovery-source-issues-20261104/2073-A/procedural-classification-addendum.md"
+    },
+    {
+      "pid": "SU-002073-P0034",
+      "en": "translation/en/units/SU-002073.json#/segments/33/en",
+      "keep_once_whole": {
+        "utf8": [
+          0,
+          580
+        ],
+        "sha256": "985A9F4021173C074BCC59AFAB8A08973783F3B2D1086103497CB0E2BC8856A1"
+      },
+      "narrative": {
+        "utf8": [
+          0,
+          316
+        ],
+        "sha256": "0A03A830C2E6E1B70267E49F1E21C2BB7D980266FEEE1D632CAE913A35F58745"
+      },
+      "marker_in_narrative": {
+        "utf8": [
+          129,
+          163
+        ],
+        "sha256": "FAFF5959C30C0135FCF3E6E44CC75340BAE1F9E4E493A1E74C1C26C9AD4C3403"
+      },
+      "blank_line": {
+        "utf8": [
+          316,
+          318
+        ],
+        "sha256": "75A11DA44C802486BC6F65640AA48A730F0F684C5C07A42BA3CD1735EB3FB070"
+      },
+      "full_source_note_including_label": {
+        "utf8": [
+          318,
+          580
+        ],
+        "sha256": "A707A8D3897C74E6A210C1298CA5A12EAF2BE51FC3EB8BCD7B5C47E8A5CB0AA0"
+      },
+      "suppress_full_management_field": "translation/en/units/SU-002073.json#/segments/33/notes",
+      "source_issue": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/local-source-issues.json#/issues/1",
+      "local_english_A": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2073-A/adjudication-A3.md",
+      "source_A_addendum": "data/alignment/batches/attempts/m1-v13-07-recovery-source-issues-20261104/2073-A/procedural-classification-addendum.md"
+    },
+    {
+      "pid": "SU-002074-P0001",
+      "en": "translation/en/units/SU-002074.json#/segments/0/en",
+      "keep_once_whole": {
+        "utf8": [
+          0,
+          679
+        ],
+        "sha256": "AD050AA98C3EC5B22A3EB4A66528D453A62704430AF83BF154DBD218D694D502"
+      },
+      "narrative": {
+        "utf8": [
+          0,
+          341
+        ],
+        "sha256": "288AFB64D3408AED0B945C1E8CE2352A09CCEFE5936E9C8B3AD18E44FDDD369D"
+      },
+      "marker_in_narrative": {
+        "utf8": [
+          260,
+          262
+        ],
+        "sha256": "F0E58A161419107801E6303798154089158AC0C510701EEDD995DD3361D2F798"
+      },
+      "blank_line": {
+        "utf8": [
+          341,
+          343
+        ],
+        "sha256": "75A11DA44C802486BC6F65640AA48A730F0F684C5C07A42BA3CD1735EB3FB070"
+      },
+      "full_source_note_including_label": {
+        "utf8": [
+          343,
+          679
+        ],
+        "sha256": "FD445B37583505C7A6F5BFF884887D8E381BB49ED6F1FADE1C160ED7BEA54DBF"
+      },
+      "suppress_full_management_field": "translation/en/units/SU-002074.json#/segments/0/notes",
+      "source_issue": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/local-source-issues.json#/issues/2",
+      "local_english_A": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2074-A/adjudication-A2.md",
+      "source_A_addendum": "data/alignment/batches/attempts/m1-v13-07-recovery-source-issues-20261104/2074-A/procedural-addendum-m5-local.md"
+    }
+  ],
+  "shared_note_dependencies": [
+    {
+      "uses": [
+        "SU-001995-P0020",
+        "SU-001995-P0021",
+        "SU-001995-P0024"
+      ],
+      "reader_note": "translation/en/units/SU-001995.json#/segments/21/notes",
+      "owner": "SU-001995-P0022",
+      "A": "data/editorial/m5/local-20261102/v13-1992-1999/local-issues/adjudication/1995-group3-attunement-merging-refinement-A.md",
+      "reason": "通融炼在P22解释，同组询问与自忖不能前挪定义。"
+    },
+    {
+      "uses": [
+        "SU-002004-P0017",
+        "SU-002004-P0037"
+      ],
+      "reader_note": "translation/en/units/SU-002004.json#/segments/12/notes",
+      "owner": "SU-002004-P0013",
+      "A": "data/editorial/m5/local-20261102/v13-2000-2007/local-issues-02/adjudication/2004-qin-sun-and-jiao-A.md",
+      "reason": "后两次琴声共用首次短乐器注。"
+    },
+    {
+      "uses": [
+        "SU-002007-P0042",
+        "SU-002007-P0051",
+        "SU-002007-P0055"
+      ],
+      "reader_note": "translation/en/units/SU-002007.json#/segments/40/notes",
+      "owner": "SU-002007-P0041",
+      "A": "data/editorial/m5/local-20261102/v13-2000-2007/local-culture-03/adjudication/2007-viscera-and-organs-A.md",
+      "reason": "五脏六腑的分组注只发在P41。"
+    },
+    {
+      "uses": [
+        "SU-002011-P0019",
+        "SU-002011-P0020"
+      ],
+      "reader_note": "translation/en/units/SU-002011.json#/segments/17/notes",
+      "owner": "SU-002011-P0018",
+      "A": "data/editorial/m5/local-20261102/v13-2008-2015/local-names-01/adjudication/2011-ranks-and-lineages-A.md",
+      "reason": "Jin受封及煞气仍是谈论者的解释。"
+    },
+    {
+      "uses": [
+        "SU-002011-P0023",
+        "SU-002011-P0025"
+      ],
+      "reader_note": "translation/en/units/SU-002011.json#/segments/23/notes",
+      "owner": "SU-002011-P0024",
+      "A": "data/editorial/m5/local-20261102/v13-2008-2015/local-names-01/adjudication/2011-ranks-and-lineages-A.md",
+      "reason": "P23是气息比况；P25才复说家系，不能把前者认成正式受封。"
+    },
+    {
+      "uses": [
+        "SU-002011-P0028",
+        "SU-002011-P0030",
+        "SU-002011-P0031",
+        "SU-002011-P0032"
+      ],
+      "reader_note": "translation/en/units/SU-002011.json#/segments/28/notes",
+      "owner": "SU-002011-P0029",
+      "A": "data/editorial/m5/local-20261102/v13-2008-2015/local-names-01/adjudication/2011-ranks-and-lineages-A.md",
+      "reason": "杖／煞的称呼到P31的反驳才明；亲卫、死士与煞并非三个群体。"
+    },
+    {
+      "uses": [
+        "SU-002015-P0014"
+      ],
+      "reader_note": "translation/en/units/SU-002015.json#/segments/8/notes",
+      "owner": "SU-002015-P0009",
+      "A": "data/editorial/m5/local-20261102/v13-2008-2015/local-issues-01/adjudication/2015-gift-and-address-A.md",
+      "reason": "同一师赠信宝的再称。"
+    },
+    {
+      "uses": [
+        "SU-002027-P0024"
+      ],
+      "reader_note": "translation/en/units/SU-002027.json#/segments/13/notes",
+      "owner": "SU-002027-P0014",
+      "A": "data/editorial/m5/local-20261102/v13-2024-2031/local-issues/adjudication/2027-six-mist-beasts-A.md",
+      "reason": "P24自有起身注；螓首的文化解释仍在P14。"
+    },
+    {
+      "uses": [
+        "SU-002027-P0044"
+      ],
+      "reader_note": "translation/en/units/SU-002027.json#/segments/41/notes",
+      "owner": "SU-002027-P0042",
+      "A": "data/editorial/m5/local-20261102/v13-2024-2031/local-issues/adjudication/2027-motion-body-and-measures-A.md",
+      "reason": "likewise与七八百丈不消除百丈到七八丈的张力。"
+    },
+    {
+      "uses": [
+        "SU-002030-P0042",
+        "SU-002030-P0047",
+        "SU-002030-P0048",
+        "SU-002030-P0049",
+        "SU-002030-P0053"
+      ],
+      "reader_note": "translation/en/units/SU-002030.json#/segments/43/notes",
+      "owner": "SU-002030-P0044",
+      "A": "data/editorial/m5/local-20261102/v13-2024-2031/local-issues/adjudication/2030-sea-location-and-count-A.md",
+      "reason": "九／八冲突及其后的递减共用P44数量注。"
+    },
+    {
+      "uses": [
+        "SU-002045-P0027",
+        "SU-002045-P0029"
+      ],
+      "reader_note": "translation/en/units/SU-002045.json#/segments/25/notes",
+      "owner": "SU-002045-P0026",
+      "A": "data/editorial/m5/local-20261102/v13-2040-2047/recovery-SU2045/A.md",
+      "reason": "皇子出身与受封爵位不同，依同节封王注。"
+    },
+    {
+      "uses": [
+        "SU-002051-P0033",
+        "SU-002051-P0034",
+        "SU-002051-P0035",
+        "SU-002051-P0036",
+        "SU-002051-P0037",
+        "SU-002051-P0038",
+        "SU-002051-P0039"
+      ],
+      "reader_note": "translation/en/units/SU-002051.json#/segments/39/notes",
+      "owner": "SU-002051-P0040",
+      "A": "data/editorial/m5/local-20261102/v13-2048-2055/local-issues/adjudication/2051-lament-and-two-surfaces-A.md",
+      "reason": "七个缺键与P40整注的同一场悲吼。"
+    },
+    {
+      "uses": [
+        "SU-002053-P0001"
+      ],
+      "reader_note": "translation/en/units/SU-002053.json#/segments/1/notes",
+      "owner": "SU-002053-P0002",
+      "A": "data/editorial/m5/local-20261102/v13-2048-2055/recovery-SU2053/A.md",
+      "reason": "第五／第六桥属于同一知觉限度。"
+    },
+    {
+      "uses": [
+        "translation/en/units/SU-002053.json#/chapter_title_en"
+      ],
+      "reader_note": "translation/en/units/SU-002053.json#/segments/51/notes",
+      "owner": "SU-002053-P0052",
+      "A": "data/editorial/m5/local-20261102/v13-2048-2055/recovery-SU2053/A.md",
+      "reason": "标题与P52整注同交付；章末给排序／年代两读。"
+    },
+    {
+      "uses": [
+        "SU-002054-P0033",
+        "SU-002054-P0037"
+      ],
+      "reader_note": "translation/en/units/SU-002054.json#/segments/26/notes",
+      "owner": "SU-002054-P0027",
+      "A": "data/editorial/m5/local-20261102/v13-2048-2055/local-issues/adjudication/2054-six-extremes-recovery-A.md",
+      "reason": "天地二极与五行土同时出现。"
+    },
+    {
+      "uses": [
+        "SU-002063-P0043",
+        "SU-002063-P0044",
+        "SU-002063-P0045",
+        "SU-002063-P0046",
+        "SU-002063-P0047",
+        "SU-002063-P0048",
+        "SU-002063-P0049",
+        "SU-002063-P0051"
+      ],
+      "reader_note": "translation/en/units/SU-002063.json#/segments/49/notes",
+      "owner": "SU-002063-P0050",
+      "A": "data/editorial/m5/local-20261102/v13-2056-2063/recovery-SU2063/A.md",
+      "reason": "P43–49七缺键依本章P50，P51交代王林复诵和末尾似然，同场读完。"
+    }
+  ],
+  "domain_only": [
+    {
+      "uses": [
+        "SU-002065-P0022",
+        "SU-002065-P0053"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/adjudication/A2065.md",
+      "section": "S01 / S02及回流及验证边界",
+      "reader_additions": 0,
+      "disposition": "保源疑档案。P22 perhaps仅限能有机会，必定有机会也非必然晋级；P53生存反条件未说完，无自伤动作。",
+      "producer_source_returns": [
+        "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/producer2065/naming-and-source-returns.json#/source_reading_returns/0",
+        "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/producer2065/naming-and-source-returns.json#/source_reading_returns/1"
+      ],
+      "counter": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/counter2065/counter-review.md",
+      "producer_response": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/producer2065-p2/producer-response.md"
+    },
+    {
+      "uses": [
+        "SU-002065-P0024"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/adjudication/A2065.md",
+      "section": "N02",
+      "reader_additions": 0,
+      "disposition": "赤魂子猜想的职位和依附；不另加持位者或今古同人。"
+    },
+    {
+      "uses": [
+        "SU-002067-P0055"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2067/A2.md",
+      "section": "对P2和C2的明确处置；最终接收条件3",
+      "reader_additions": 0,
+      "disposition": "省去从洞府界。源疑随档案保留，不补明来处。",
+      "additional_A": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2067/A.md",
+      "source_direction_carrier": "data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.final-20261013/complete-package-condition-carriers.jsonl",
+      "carrier_selection": "第4物理记录/current_content_utf8第527行，只用2067P55、2068P28的方向限制。"
+    },
+    {
+      "uses": [
+        "SU-002068-P0028",
+        "SU-002068-P0047"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2068/A.md",
+      "section": "C3；P38与C4",
+      "reader_additions": 0,
+      "disposition": "一条来向、一条别／被；两条已裁移出读者正文，原注精确地址见withdrawn。"
+    },
+    {
+      "uses": [
+        "SU-002069-P0007",
+        "SU-002069-P0032",
+        "SU-002069-P0048",
+        "SU-002069-P0059"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2069/A.md",
+      "section": "四个疑形",
+      "reader_additions": 0,
+      "disposition": "显相、婴儿身份的双重疑似、头骨来临与十年进展的有界读法留制作证据。"
+    },
+    {
+      "uses": [
+        "SU-002070-P0002",
+        "SU-002070-P0023",
+        "SU-002070-P0031",
+        "SU-002070-P0036",
+        "SU-002070-P0047",
+        "SU-002070-P0052",
+        "SU-002070-P0061"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2070/A.md",
+      "section": "领域回流、接收条件与停止边界第1项；C1–C8",
+      "reader_additions": 0,
+      "disposition": "桃园比拟、数年、沉默范围、叠字、临终比拟、婚后首语及泪水时间各随域内证据。"
+    },
+    {
+      "uses": [
+        "SU-002071-P0003",
+        "SU-002071-P0042"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2071/A.md",
+      "section": "A04 / A03",
+      "reader_additions": 0,
+      "disposition": "He悬置与量不释，提前选定主体或补世界定义会误导。"
+    },
+    {
+      "uses": [
+        "SU-002072-P0043"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2072/A.md",
+      "section": "P43",
+      "reader_additions": 0,
+      "disposition": "只保当前皇位原句，裁决明取缺键。"
+    },
+    {
+      "uses": [
+        "SU-002076-P0017",
+        "SU-002076-P0029"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2076/A.md",
+      "section": "C2 / C1",
+      "reader_additions": 0,
+      "disposition": "身体到尸体与罗盘短式均由上下文呈现，旧注已删。"
+    },
+    {
+      "uses": [
+        "SU-002077-P0038"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2077/A.md",
+      "section": "A06",
+      "reader_additions": 0,
+      "disposition": "疏灯回首只作谋算反转；保无注；无须前揭尾章女子。"
+    },
+    {
+      "uses": [
+        "SU-002078-P0007",
+        "SU-002078-P0013",
+        "SU-002078-P0021",
+        "SU-002078-P0023",
+        "SU-002078-P0046"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2078/A.md",
+      "section": "五条读者 notes：全部移出正文，保原记录",
+      "reader_additions": 0,
+      "disposition": "重复借、来临、磁磁、头骨与寞长留原工作记录。"
+    },
+    {
+      "uses": [
+        "SU-002063-P0030",
+        "SU-002063-P0034"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2056-2063/recovery-SU2063/A.md",
+      "section": "标题、P30/P34 的心亡句",
+      "reader_additions": 0,
+      "disposition": "心亡与忘的联想留在话中。字形损失不另加脚注。"
+    },
+    {
+      "uses": [
+        "SU-002038-P0040"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2032-2039/local-culture-02/adjudication/2038-P40-inscription-A.md",
+      "section": "碑上小字、读者负担及显空注",
+      "reader_additions": 0,
+      "disposition": "四句碑语留并置，不移入研究的同义词。"
+    },
+    {
+      "uses": [
+        "SU-002036-P0003"
+      ],
+      "domain_path": "data/editorial/m5/local-20261102/v13-2032-2039/local-issues-01/adjudication/2036-P3-A2.md",
+      "section": "P2及显空注处分",
+      "reader_additions": 0,
+      "disposition": "保肉身三族及星数比较，1994的Saint实质注在彼处仍有效。"
+    }
+  ],
+  "withdrawn": [
+    {
+      "pid": "SU-002068-P0028",
+      "archived_full_note": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2068/P2-delta.json#/changes/1/before/notes",
+      "reader_additions": 0
+    },
+    {
+      "pid": "SU-002068-P0047",
+      "archived_full_note": "data/editorial/m5/local-20261102/v13-2064-2071/production-SU2068/P2-delta.json#/changes/3/before/notes",
+      "reader_additions": 0
+    },
+    {
+      "pid": "SU-002076-P0017",
+      "archived_full_note": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2076/P2-delta.json#/1/before/notes",
+      "reader_additions": 0
+    },
+    {
+      "pid": "SU-002076-P0029",
+      "archived_full_note": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2076/P2-delta.json#/2/before/notes",
+      "reader_additions": 0
+    },
+    {
+      "pid": "SU-002078-P0007",
+      "archived_full_note": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2078/P2-delta.json#/changes/0/before/notes",
+      "reader_additions": 0
+    },
+    {
+      "pid": "SU-002078-P0013",
+      "archived_full_note": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2078/P2-delta.json#/changes/1/before/notes",
+      "reader_additions": 0
+    },
+    {
+      "pid": "SU-002078-P0021",
+      "archived_full_note": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2078/P2-delta.json#/changes/2/before/notes",
+      "reader_additions": 0
+    },
+    {
+      "pid": "SU-002078-P0023",
+      "archived_full_note": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2078/P2-delta.json#/changes/3/before/notes",
+      "reader_additions": 0
+    },
+    {
+      "pid": "SU-002078-P0046",
+      "archived_full_note": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2078/P2-delta.json#/changes/5/before/notes",
+      "reader_additions": 0
+    }
+  ],
+  "domain_json_addresses_for_2065": {
+    "SU-002065-P0022": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/adjudication/local-use-dispositions.json#/entries/8",
+    "SU-002065-P0024": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/adjudication/local-use-dispositions.json#/entries/3",
+    "SU-002065-P0053": "data/editorial/m5/local-20261102/v13-2064-2071/recovery-SU2064-2065/adjudication/local-use-dispositions.json#/entries/9"
+  },
+  "units": [
+    {
+      "unit": "SU-001992",
+      "path": "translation/en/units/SU-001992.json",
+      "paragraph_count": 52,
+      "unit_notes": "internal",
+      "reader_full": [
+        1,
+        38,
+        42
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-001993",
+      "path": "translation/en/units/SU-001993.json",
+      "paragraph_count": 50,
+      "unit_notes": "internal",
+      "reader_full": [
+        43
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-001994",
+      "path": "translation/en/units/SU-001994.json",
+      "paragraph_count": 64,
+      "unit_notes": "internal",
+      "reader_full": [
+        12,
+        14,
+        49
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-001995",
+      "path": "translation/en/units/SU-001995.json",
+      "paragraph_count": 55,
+      "unit_notes": "internal",
+      "reader_full": [
+        5,
+        22,
+        39,
+        54
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-001996",
+      "path": "translation/en/units/SU-001996.json",
+      "paragraph_count": 63,
+      "unit_notes": "internal",
+      "reader_full": [
+        24,
+        33,
+        52
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-001997",
+      "path": "translation/en/units/SU-001997.json",
+      "paragraph_count": 56,
+      "unit_notes": "internal",
+      "reader_full": [
+        5,
+        28,
+        40,
+        49
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-001998",
+      "path": "translation/en/units/SU-001998.json",
+      "paragraph_count": 59,
+      "unit_notes": "internal",
+      "reader_full": [
+        15,
+        18,
+        20,
+        39,
+        45
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-001999",
+      "path": "translation/en/units/SU-001999.json",
+      "paragraph_count": 60,
+      "unit_notes": "title_projection",
+      "reader_full": [
+        2,
+        25,
+        28,
+        32,
+        49
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002000",
+      "path": "translation/en/units/SU-002000.json",
+      "paragraph_count": 68,
+      "unit_notes": "internal",
+      "reader_full": [
+        8,
+        13,
+        34,
+        46
+      ],
+      "explicit_empty": [
+        12,
+        36,
+        41,
+        56,
+        61
+      ]
+    },
+    {
+      "unit": "SU-002001",
+      "path": "translation/en/units/SU-002001.json",
+      "paragraph_count": 65,
+      "unit_notes": "internal",
+      "reader_full": [
+        17,
+        27,
+        45
+      ],
+      "explicit_empty": [
+        25,
+        56
+      ]
+    },
+    {
+      "unit": "SU-002002",
+      "path": "translation/en/units/SU-002002.json",
+      "paragraph_count": 57,
+      "unit_notes": "internal",
+      "reader_full": [
+        8,
+        9,
+        19,
+        35,
+        40,
+        52
+      ],
+      "explicit_empty": [
+        5,
+        7
+      ]
+    },
+    {
+      "unit": "SU-002003",
+      "path": "translation/en/units/SU-002003.json",
+      "paragraph_count": 57,
+      "unit_notes": "internal",
+      "reader_full": [
+        3,
+        25,
+        47
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002004",
+      "path": "translation/en/units/SU-002004.json",
+      "paragraph_count": 66,
+      "unit_notes": "internal",
+      "reader_full": [
+        13,
+        59,
+        62
+      ],
+      "explicit_empty": [
+        17,
+        37
+      ]
+    },
+    {
+      "unit": "SU-002005",
+      "path": "translation/en/units/SU-002005.json",
+      "paragraph_count": 55,
+      "unit_notes": "internal",
+      "reader_full": [
+        4,
+        6,
+        37
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002006",
+      "path": "translation/en/units/SU-002006.json",
+      "paragraph_count": 57,
+      "unit_notes": "internal",
+      "reader_full": [
+        36,
+        55
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002007",
+      "path": "translation/en/units/SU-002007.json",
+      "paragraph_count": 58,
+      "unit_notes": "internal",
+      "reader_full": [
+        26,
+        30,
+        36,
+        41,
+        53,
+        56
+      ],
+      "explicit_empty": [
+        42,
+        51,
+        55
+      ]
+    },
+    {
+      "unit": "SU-002008",
+      "path": "translation/en/units/SU-002008.json",
+      "paragraph_count": 55,
+      "unit_notes": "internal",
+      "reader_full": [
+        11,
+        41
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002009",
+      "path": "translation/en/units/SU-002009.json",
+      "paragraph_count": 52,
+      "unit_notes": "missing",
+      "reader_full": [
+        18
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002010",
+      "path": "translation/en/units/SU-002010.json",
+      "paragraph_count": 63,
+      "unit_notes": "missing",
+      "reader_full": [
+        8,
+        9,
+        51,
+        58
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002011",
+      "path": "translation/en/units/SU-002011.json",
+      "paragraph_count": 58,
+      "unit_notes": "missing",
+      "reader_full": [
+        9,
+        18,
+        24,
+        29,
+        35,
+        48
+      ],
+      "explicit_empty": [
+        19,
+        20,
+        23,
+        25,
+        28,
+        30,
+        31,
+        32,
+        37,
+        38,
+        39,
+        42,
+        53,
+        55,
+        56
+      ]
+    },
+    {
+      "unit": "SU-002012",
+      "path": "translation/en/units/SU-002012.json",
+      "paragraph_count": 63,
+      "unit_notes": "missing",
+      "reader_full": [
+        8,
+        17,
+        30,
+        55
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002013",
+      "path": "translation/en/units/SU-002013.json",
+      "paragraph_count": 50,
+      "unit_notes": "missing",
+      "reader_full": [
+        9,
+        18,
+        40,
+        45
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002014",
+      "path": "translation/en/units/SU-002014.json",
+      "paragraph_count": 63,
+      "unit_notes": "missing",
+      "reader_full": [
+        12,
+        14,
+        16,
+        20,
+        27,
+        43,
+        50,
+        53
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002015",
+      "path": "translation/en/units/SU-002015.json",
+      "paragraph_count": 54,
+      "unit_notes": "missing",
+      "reader_full": [
+        3,
+        8,
+        9,
+        25,
+        32,
+        37
+      ],
+      "explicit_empty": [
+        14,
+        35,
+        36,
+        46
+      ]
+    },
+    {
+      "unit": "SU-002016",
+      "path": "translation/en/units/SU-002016.json",
+      "paragraph_count": 59,
+      "unit_notes": "internal",
+      "reader_full": [
+        51
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002017",
+      "path": "translation/en/units/SU-002017.json",
+      "paragraph_count": 52,
+      "unit_notes": "internal",
+      "reader_full": [
+        2,
+        37
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002018",
+      "path": "translation/en/units/SU-002018.json",
+      "paragraph_count": 60,
+      "unit_notes": "internal",
+      "reader_full": [
+        14
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002019",
+      "path": "translation/en/units/SU-002019.json",
+      "paragraph_count": 48,
+      "unit_notes": "internal",
+      "reader_full": [
+        26,
+        33
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002020",
+      "path": "translation/en/units/SU-002020.json",
+      "paragraph_count": 55,
+      "unit_notes": "internal",
+      "reader_full": [
+        36,
+        39
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002021",
+      "path": "translation/en/units/SU-002021.json",
+      "paragraph_count": 58,
+      "unit_notes": "internal",
+      "reader_full": [
+        1,
+        31,
+        39,
+        47
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002022",
+      "path": "translation/en/units/SU-002022.json",
+      "paragraph_count": 50,
+      "unit_notes": "internal",
+      "reader_full": [
+        10,
+        14
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002023",
+      "path": "translation/en/units/SU-002023.json",
+      "paragraph_count": 55,
+      "unit_notes": "internal",
+      "reader_full": [
+        23,
+        34,
+        36,
+        48,
+        51
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002024",
+      "path": "translation/en/units/SU-002024.json",
+      "paragraph_count": 52,
+      "unit_notes": "internal",
+      "reader_full": [
+        14,
+        17,
+        22,
+        25,
+        48
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002025",
+      "path": "translation/en/units/SU-002025.json",
+      "paragraph_count": 62,
+      "unit_notes": "title_projection",
+      "reader_full": [
+        41,
+        50,
+        53
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002026",
+      "path": "translation/en/units/SU-002026.json",
+      "paragraph_count": 59,
+      "unit_notes": "internal",
+      "reader_full": [
+        15
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002027",
+      "path": "translation/en/units/SU-002027.json",
+      "paragraph_count": 48,
+      "unit_notes": "internal",
+      "reader_full": [
+        6,
+        11,
+        14,
+        22,
+        24,
+        30,
+        32,
+        39,
+        42
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002028",
+      "path": "translation/en/units/SU-002028.json",
+      "paragraph_count": 49,
+      "unit_notes": "internal",
+      "reader_full": [
+        7,
+        13,
+        17,
+        18
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002029",
+      "path": "translation/en/units/SU-002029.json",
+      "paragraph_count": 49,
+      "unit_notes": "internal",
+      "reader_full": [
+        10,
+        11,
+        21,
+        47
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002030",
+      "path": "translation/en/units/SU-002030.json",
+      "paragraph_count": 54,
+      "unit_notes": "internal",
+      "reader_full": [
+        15,
+        44
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002031",
+      "path": "translation/en/units/SU-002031.json",
+      "paragraph_count": 60,
+      "unit_notes": "internal",
+      "reader_full": [
+        21,
+        22,
+        26,
+        36,
+        41,
+        46,
+        49
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002032",
+      "path": "translation/en/units/SU-002032.json",
+      "paragraph_count": 57,
+      "unit_notes": "missing",
+      "reader_full": [
+        4,
+        9,
+        11,
+        17,
+        18
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002033",
+      "path": "translation/en/units/SU-002033.json",
+      "paragraph_count": 58,
+      "unit_notes": "missing",
+      "reader_full": [
+        42,
+        50
+      ],
+      "explicit_empty": [
+        23,
+        24,
+        29
+      ]
+    },
+    {
+      "unit": "SU-002034",
+      "path": "translation/en/units/SU-002034.json",
+      "paragraph_count": 53,
+      "unit_notes": "missing",
+      "reader_full": [
+        8
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002035",
+      "path": "translation/en/units/SU-002035.json",
+      "paragraph_count": 55,
+      "unit_notes": "missing",
+      "reader_full": [
+        42
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002036",
+      "path": "translation/en/units/SU-002036.json",
+      "paragraph_count": 57,
+      "unit_notes": "missing",
+      "reader_full": [
+        19
+      ],
+      "explicit_empty": [
+        3
+      ]
+    },
+    {
+      "unit": "SU-002037",
+      "path": "translation/en/units/SU-002037.json",
+      "paragraph_count": 53,
+      "unit_notes": "missing",
+      "reader_full": [
+        11,
+        14
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002038",
+      "path": "translation/en/units/SU-002038.json",
+      "paragraph_count": 52,
+      "unit_notes": "missing",
+      "explicit_empty": [
+        40
+      ]
+    },
+    {
+      "unit": "SU-002039",
+      "path": "translation/en/units/SU-002039.json",
+      "paragraph_count": 58,
+      "unit_notes": "missing",
+      "reader_full": [
+        16,
+        33,
+        43
+      ],
+      "explicit_empty": [
+        7
+      ]
+    },
+    {
+      "unit": "SU-002040",
+      "path": "translation/en/units/SU-002040.json",
+      "paragraph_count": 52,
+      "unit_notes": "internal",
+      "reader_full": [
+        44,
+        47
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002041",
+      "path": "translation/en/units/SU-002041.json",
+      "paragraph_count": 53,
+      "unit_notes": "internal",
+      "reader_full": [
+        13,
+        41,
+        47
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002042",
+      "path": "translation/en/units/SU-002042.json",
+      "paragraph_count": 48,
+      "unit_notes": "internal",
+      "reader_full": [
+        27,
+        39
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002043",
+      "path": "translation/en/units/SU-002043.json",
+      "paragraph_count": 61,
+      "unit_notes": "internal",
+      "reader_full": [
+        10
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002044",
+      "path": "translation/en/units/SU-002044.json",
+      "paragraph_count": 59,
+      "unit_notes": "internal",
+      "reader_full": [
+        21,
+        37,
+        49,
+        52
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002045",
+      "path": "translation/en/units/SU-002045.json",
+      "paragraph_count": 67,
+      "unit_notes": "internal",
+      "reader_full": [
+        7,
+        26,
+        56,
+        66
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002046",
+      "path": "translation/en/units/SU-002046.json",
+      "paragraph_count": 57,
+      "unit_notes": "internal",
+      "reader_choice": [
+        17,
+        20
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002047",
+      "path": "translation/en/units/SU-002047.json",
+      "paragraph_count": 61,
+      "unit_notes": "internal",
+      "reader_full": [
+        33
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002048",
+      "path": "translation/en/units/SU-002048.json",
+      "paragraph_count": 63,
+      "unit_notes": "internal",
+      "reader_full": [
+        7,
+        20,
+        62
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002049",
+      "path": "translation/en/units/SU-002049.json",
+      "paragraph_count": 64,
+      "unit_notes": "internal",
+      "reader_full": [
+        2,
+        38,
+        40
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002050",
+      "path": "translation/en/units/SU-002050.json",
+      "paragraph_count": 63,
+      "unit_notes": "internal",
+      "reader_full": [
+        6,
+        49
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002051",
+      "path": "translation/en/units/SU-002051.json",
+      "paragraph_count": 68,
+      "unit_notes": "internal",
+      "reader_full": [
+        40,
+        55,
+        59
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002052",
+      "path": "translation/en/units/SU-002052.json",
+      "paragraph_count": 66,
+      "unit_notes": "internal",
+      "reader_full": [
+        1,
+        9
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002053",
+      "path": "translation/en/units/SU-002053.json",
+      "paragraph_count": 62,
+      "unit_notes": "internal",
+      "reader_full": [
+        2,
+        8,
+        45,
+        52
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002054",
+      "path": "translation/en/units/SU-002054.json",
+      "paragraph_count": 53,
+      "unit_notes": "internal",
+      "reader_full": [
+        27,
+        43,
+        45,
+        47
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002055",
+      "path": "translation/en/units/SU-002055.json",
+      "paragraph_count": 54,
+      "unit_notes": "internal",
+      "reader_full": [
+        33,
+        48
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002056",
+      "path": "translation/en/units/SU-002056.json",
+      "paragraph_count": 65,
+      "unit_notes": "missing",
+      "reader_full": [
+        7,
+        21,
+        58,
+        59
+      ],
+      "explicit_empty": [
+        17,
+        22
+      ]
+    },
+    {
+      "unit": "SU-002057",
+      "path": "translation/en/units/SU-002057.json",
+      "paragraph_count": 66,
+      "unit_notes": "missing",
+      "reader_full": [
+        5,
+        13,
+        50
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002058",
+      "path": "translation/en/units/SU-002058.json",
+      "paragraph_count": 61,
+      "unit_notes": "missing",
+      "explicit_empty": [
+        51
+      ]
+    },
+    {
+      "unit": "SU-002059",
+      "path": "translation/en/units/SU-002059.json",
+      "paragraph_count": 60,
+      "unit_notes": "missing",
+      "reader_full": [
+        1,
+        17,
+        58
+      ],
+      "explicit_empty": [
+        4,
+        23,
+        33,
+        43
+      ]
+    },
+    {
+      "unit": "SU-002060",
+      "path": "translation/en/units/SU-002060.json",
+      "paragraph_count": 54,
+      "unit_notes": "missing",
+      "reader_full": [
+        12,
+        35,
+        39,
+        43,
+        45,
+        53
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002061",
+      "path": "translation/en/units/SU-002061.json",
+      "paragraph_count": 66,
+      "unit_notes": "internal",
+      "reader_full": [
+        25
+      ],
+      "explicit_empty": [
+        1
+      ]
+    },
+    {
+      "unit": "SU-002062",
+      "path": "translation/en/units/SU-002062.json",
+      "paragraph_count": 59,
+      "unit_notes": "missing",
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002063",
+      "path": "translation/en/units/SU-002063.json",
+      "paragraph_count": 68,
+      "unit_notes": "missing",
+      "reader_full": [
+        50
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002064",
+      "path": "translation/en/units/SU-002064.json",
+      "paragraph_count": 62,
+      "unit_notes": "internal",
+      "reader_full": [
+        12,
+        23
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002065",
+      "path": "translation/en/units/SU-002065.json",
+      "paragraph_count": 62,
+      "unit_notes": "missing",
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002066",
+      "path": "translation/en/units/SU-002066.json",
+      "paragraph_count": 57,
+      "unit_notes": "missing",
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002067",
+      "path": "translation/en/units/SU-002067.json",
+      "paragraph_count": 62,
+      "unit_notes": "missing",
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002068",
+      "path": "translation/en/units/SU-002068.json",
+      "paragraph_count": 51,
+      "unit_notes": "missing",
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002069",
+      "path": "translation/en/units/SU-002069.json",
+      "paragraph_count": 69,
+      "unit_notes": "missing",
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002070",
+      "path": "translation/en/units/SU-002070.json",
+      "paragraph_count": 63,
+      "unit_notes": "missing",
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002071",
+      "path": "translation/en/units/SU-002071.json",
+      "paragraph_count": 69,
+      "unit_notes": "missing",
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002072",
+      "path": "translation/en/units/SU-002072.json",
+      "paragraph_count": 52,
+      "unit_notes": "missing",
+      "reader_full": [
+        15
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002073",
+      "path": "translation/en/units/SU-002073.json",
+      "paragraph_count": 63,
+      "unit_notes": "internal",
+      "reader_choice": [
+        30,
+        38
+      ],
+      "optional_off": [
+        3,
+        19
+      ],
+      "internal": [
+        11,
+        39,
+        40,
+        51,
+        61,
+        62
+      ],
+      "embedded_admin": [
+        29,
+        34
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002074",
+      "path": "translation/en/units/SU-002074.json",
+      "paragraph_count": 54,
+      "unit_notes": "internal",
+      "reader_choice": [
+        36
+      ],
+      "optional_off": [
+        5,
+        6,
+        47
+      ],
+      "internal": [
+        13,
+        14,
+        15,
+        20,
+        22,
+        24,
+        26,
+        32,
+        33,
+        34,
+        38,
+        44,
+        45,
+        46,
+        50,
+        52,
+        54
+      ],
+      "embedded_admin": [
+        1
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002075",
+      "path": "translation/en/units/SU-002075.json",
+      "paragraph_count": 64,
+      "unit_notes": "missing",
+      "reader_full": [
+        12,
+        49
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002076",
+      "path": "translation/en/units/SU-002076.json",
+      "paragraph_count": 59,
+      "unit_notes": "missing",
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002077",
+      "path": "translation/en/units/SU-002077.json",
+      "paragraph_count": 43,
+      "unit_notes": "missing",
+      "reader_full": [
+        19
+      ],
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002078",
+      "path": "translation/en/units/SU-002078.json",
+      "paragraph_count": 60,
+      "unit_notes": "missing",
+      "explicit_empty": []
+    },
+    {
+      "unit": "SU-002079",
+      "path": "translation/en/units/SU-002079.json",
+      "paragraph_count": 88,
+      "unit_notes": "missing",
+      "reader_choice": [
+        6,
+        29
+      ],
+      "explicit_empty": []
+    }
+  ],
+  "late_decision_evidence": {
+    "2073": {
+      "A": [
+        "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2073-A/adjudication.md",
+        "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2073-A/adjudication-A3.md",
+        "data/editorial/m6/v13/adjudication-2068-2079-resumed-20261111/adjudication.md"
+      ],
+      "original_P_scope": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2073-P1/producer-evidence.md",
+      "decisions": [
+        {
+          "pids": [
+            "SU-002073-P0003",
+            "SU-002073-P0019"
+          ],
+          "reason": "低层源形及未校状态有据；再提升、为弟子喜悦已可从完整句读出，保原注作可选，P不选。"
+        },
+        {
+          "pids": [
+            "SU-002073-P0030",
+            "SU-002073-P0038"
+          ],
+          "reason": "陈述传入／entering的行动与传送机制之别，以及15天与一周的口头比较。P选原注，保人物记忆，不算成八天。当地A要求留原记录，公开方式属本P选择。"
+        },
+        {
+          "pids": [
+            "SU-002073-P0011",
+            "SU-002073-P0051",
+            "SU-002073-P0061"
+          ],
+          "reason": "补丁层级、姓名提案与当前试炼用名的制作记录。P51的先前pending随本锚A处置继承。"
+        },
+        {
+          "pids": [
+            "SU-002073-P0039",
+            "SU-002073-P0040",
+            "SU-002073-P0062"
+          ],
+          "reason": "忧虑中的预测、具全二十七星且虚化融合才能比较、许是与似崩的双重限定已在说者与句法中。不把比较改成授职或崩塌实事。"
+        },
+        {
+          "pids": [
+            "SU-002073-P0029",
+            "SU-002073-P0034"
+          ],
+          "reason": "en内完整可见；不再把内部保留意见、历史hold、重引的源词附第二遍。"
+        }
+      ]
+    },
+    "2074": {
+      "A": [
+        "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2074-A/adjudication.md",
+        "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2074-A/adjudication-A2.md",
+        "data/editorial/m6/v13/adjudication-2068-2079-resumed-20261111/adjudication.md"
+      ],
+      "original_P_scope": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2073-2074/2074-P1/producer-evidence.md",
+      "decisions": [
+        {
+          "pids": [
+            "SU-002074-P0001"
+          ],
+          "reason": "en的四句叙述和¹接空行、Source note标题、编号与整注；管理字段末尾虽逐字重引，只出en一次。"
+        },
+        {
+          "pids": [
+            "SU-002074-P0005",
+            "SU-002074-P0006",
+            "SU-002074-P0047"
+          ],
+          "reason": "三处低层字形关系。递进、轻影响与所见/似的反差由正文给出；P不选额外段注，保内部源面。"
+        },
+        {
+          "pids": [
+            "SU-002074-P0013",
+            "SU-002074-P0014",
+            "SU-002074-P0015",
+            "SU-002074-P0020"
+          ],
+          "reason": "无署名的发言、十二天对旧时头两天、可能退去、明日伤亡都在话语中；P21点名武封不能回填说者。"
+        },
+        {
+          "pids": [
+            "SU-002074-P0022",
+            "SU-002074-P0024",
+            "SU-002074-P0026"
+          ],
+          "reason": "神念讯息、三损七劫的内部层次、九柱及似宽；三损七劫原注本身明确不把结构讲解插进退场。"
+        },
+        {
+          "pids": [
+            "SU-002074-P0032",
+            "SU-002074-P0033",
+            "SU-002074-P0034"
+          ],
+          "reason": "师尊是情义称呼、撤的是感受的压力、古道的察觉为王林推断；不足百与近百相容。"
+        },
+        {
+          "pids": [
+            "SU-002074-P0036"
+          ],
+          "reason": "断臂的具体形象在保 cut away 与牺牲性时减弱。P37证退出，原注给出隐喻和非截肢／杀死的界限；P选完整原注，章末供回读。"
+        },
+        {
+          "pids": [
+            "SU-002074-P0038",
+            "SU-002074-P0044",
+            "SU-002074-P0045",
+            "SU-002074-P0052",
+            "SU-002074-P0054"
+          ],
+          "reason": "十一是选择到场的人；三是反事实中本方护持者；最后三日过一日、八人、千丈、末日、另两个时辰各依原数。不以算式、小时或死亡解释代替原叙述。"
+        },
+        {
+          "pids": [
+            "SU-002074-P0046",
+            "SU-002074-P0050"
+          ],
+          "reason": "百倍后是实崩；消失者去向与生死未交代。工作注限后续使用。"
+        }
+      ]
+    }
+  },
+  "presentation_choices": [
+    {
+      "pids": [
+        "SU-002079-P0006",
+        "SU-002079-P0029"
+      ],
+      "local_A": [
+        "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2079/A.md",
+        "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2079/A-P3.md"
+      ],
+      "reason": "尾章A保候选注，未预定出版脚注。P取原注，章终后给pronoun与闻讯的得失。"
+    },
+    {
+      "pids": [
+        "SU-002046-P0017",
+        "SU-002046-P0020"
+      ],
+      "local_A": [
+        "data/editorial/m5/local-20261102/v13-2040-2047/recovery-SU2046/A.md"
+      ],
+      "reason": "释义证据不可拆。原A特别说明P17所点P20不是已定发布脚注。P选择读完两段后给原注，让绝对陈述与失败会死并存。"
+    }
+  ],
+  "title_projection_limit": "1999完整联合420 B，其第二行325 B独自构成完整读者题注。2025的A特别规定335 B完整unit.notes的导航行也属于准入联合；机器须绑定全串身份并保首行，所截249 B仅为本P拟呈现的读者层。不得将显示投影作接受原件的替代。若下游只能以删首行方式接收，保全联合、单列该接口交C/A，不能径删或把出处当小说。",
+  "additional_local_basis": {
+    "SU-002072-P0015": "data/editorial/m5/local-20261102/v13-2072-2079/recovery-SU2072/A.md",
+    "SU-002075-P0012/P0049": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2075/A.md",
+    "SU-002077-P0019": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2077/A.md",
+    "SU-002079-P0006": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2079/A.md",
+    "SU-002079-P0029": "data/editorial/m5/local-20261102/v13-2072-2079/production-SU2079/A-P3.md"
+  }
+}
