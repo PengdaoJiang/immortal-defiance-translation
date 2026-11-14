@@ -22,6 +22,7 @@ OUT = Path("build/m7/reader-note-assembly")
 INDEX = "data/editorial/m6/technical-20261106/disaster-runtime-assets-20261111/pinned-source-index-v2.json"
 INDEX_SHA = "9f66429f65707362a264a8958255d9ab15a64ee0939ba8efc5a4701690b2a0ca"
 BASE_REV = "f4c902e75c1f226fde45d24832091b477adb6bd8"
+V12_A_LOCK_SHA = "9f915bb4536fc7717f55eb6eba341fc0222396c4107baf01858610f86efdb090"
 ACCEPTED_SUCCESSOR_FILES = {
     "translation/en/units/SU-000920.json": "64912248f193455a2ec62dcf4e24130b2f02b65422f0983c72ed9ab489c9cb57",
     "translation/en/units/SU-001761.json": "7cf9f4b5a7a6edbb913355329a8df68cc436b0a6a3535c29490eb7e9f05c1f50",
@@ -572,6 +573,14 @@ def process_v09(rows, holds):
 
 def validate_placement_actual(p):
     tid = p["target_id"]
+    if tid.endswith("-H"):
+        uid = tid[:-2]
+        guard_target_file(f"translation/en/units/{uid}.json")
+        if (p["source_ids"] != [uid] or p["en_sha256"] != digest(chapter_label(uid).encode())
+                or p["position"] != "chapter-end"):
+            raise ValueError(f"A chapter-heading placement drift: {tid}")
+        pipeline._master_external_text(p, {})
+        return
     uid, number = tid.rsplit("-T", 1)
     path = f"translation/en/units/{uid}.json"
     _, segment, _ = target(path, f"/segments/{int(number)-1}/en", tid)
@@ -860,18 +869,109 @@ def process_v11(rows, holds):
 
 def process_v12(rows, holds):
     group = "v12"
-    selection = obj(str(BASE / group / FROZEN[group][0]))
-    cross = {"SU-001948-T0054": "SU-001949-T0023"}
-    for uid, unit in selection["units"].items():
-        for n in unit["emit_whole"]:
-            tid = f"{uid}-T{n:04d}"
-            add(rows, holds, group, f"translation/en/units/{uid}.json",
-                f"/segments/{n-1}/notes", tid, [f"{uid}-P{n:04d}"],
-                position="after-segment" if tid in cross else "chapter-end",
-                after_id=cross.get(tid), label="frozen P candidate; C/A not accepted")
-    for r in selection["title_notes"]:
-        add_title(rows, holds, group, r["unit"], r["display_line_utf8"],
-                  label="frozen P title candidate; C/A not accepted")
+    p_path = str(BASE / group / FROZEN[group][0])
+    a_path = str(BASE / group / "adjudication/job-01/disposition.json")
+    a_lock_path = str(BASE / group / "adjudication/job-01/output-locks.json")
+    if digest(read(a_lock_path)) != V12_A_LOCK_SHA:
+        raise ValueError("V12 A output lock differs from reported final adjudication")
+    locked(a_path, a_lock_path)
+    p, a = obj(p_path), obj(a_path)
+    if (a["status"] != "final-adjudicated-selection; pending sole formal installation"
+            or a["unresolved_holds"] or a["segments"]):
+        raise ValueError("V12 A status/hold/segment contract mismatch")
+    expected_roles = ("producer", "counter", "two-use-producer", "two-use-counter")
+    if tuple(item["role"] for item in a["input_locks"]) != expected_roles:
+        raise ValueError("V12 A four-input chain differs")
+    for item in a["input_locks"]:
+        raw = read(item["path"])
+        if len(raw) != item["bytes"] or digest(raw) != item["sha256"].lower():
+            raise ValueError(f"V12 A input lock drift: {item['role']}")
+        upstream_lock = json.loads(raw)
+        for output in upstream_lock["outputs"]:
+            original = read(output["path"])
+            if len(original) != output["bytes"] or digest(original) != output["sha256"].lower():
+                raise ValueError(f"V12 frozen {item['role']} output drift: {output['path']}")
+    p_lock = a["input_locks"][0]["path"]
+    locked(p_path, p_lock)
+    two_use_path = str(BASE / group / "two-use-producer/job-01/selection.json")
+    two_use_lock = str(BASE / group / "two-use-producer/job-01/output-locks.json")
+    locked(two_use_path, two_use_lock)
+    two_use = obj(two_use_path)
+    owners = {f"{uid}-T{n:04d}" for uid, unit in p["units"].items()
+              for n in unit["emit_whole"]}
+    owners.update(r["unit"] + "-H" for r in p["title_notes"])
+    placements = a["placements"]
+    if (len(owners) != 427 or len(placements) != 427
+            or {r["target_id"] for r in placements} != owners):
+        raise ValueError("V12 A exact 427-owner set mismatch")
+    counts = {position: sum(r["position"] == position for r in placements)
+              for position in ("chapter-end", "adjacent", "after-segment")}
+    if counts != a["counts"] or counts != {"chapter-end": 423, "adjacent": 3, "after-segment": 1}:
+        raise ValueError("V12 A 423/3/1 position count mismatch")
+    titles = {r["unit"] + "-H": r for r in p["title_notes"]}
+    for row in placements:
+        tid = row["target_id"]
+        validate_placement_actual(row)
+        if tid in titles:
+            original = titles[tid]
+            if (row["source"]["path"] != f"translation/en/units/{original['unit']}.json"
+                    or row["source"]["pointer"] != "/notes"
+                    or row["source"]["utf8_range"] != original["display_line_utf8"]):
+                raise ValueError(f"V12 A title original drift: {tid}")
+        elif tid in ("SU-001816-T0050", "SU-001913-T0008"):
+            index = 0 if tid == "SU-001816-T0050" else 1
+            proposal = two_use["proposals"][index]
+            reader = proposal["reader_text"].encode()
+            if (row["source"]["path"] != two_use_path
+                    or row["source"]["pointer"] != f"/proposals/{index}/reader_text"
+                    or proposal["target_id"] != tid
+                    or proposal["source_ids"] != row["source_ids"]
+                    or proposal["en_sha256"].lower() != row["en_sha256"].lower()
+                    or proposal["reader_utf8"]["bytes"] != len(reader)
+                    or proposal["reader_utf8"]["sha256"].lower() != digest(reader)
+                    or row["reader_sha256"].lower() != digest(reader)):
+                raise ValueError(f"V12 A frozen two-use text drift: {tid}")
+        else:
+            uid, number = tid.rsplit("-T", 1)
+            if (row["source"]["path"] != f"translation/en/units/{uid}.json"
+                    or row["source"].get("pointer") != f"/segments/{int(number)-1}/notes"):
+                raise ValueError(f"V12 A complete original note drift: {tid}")
+        rows.append({"group": group, "status": "V12 A adjudicated; awaiting sole formal integration",
+                     "placement": row, "recommended_outlet": "placements; V12 A"})
+    by_id = {r["placement"]["target_id"]: r for r in rows if r["group"] == group}
+    if len(a["shared_uses"]) != 21 or len(p["shared_note_context"]) != 21:
+        raise ValueError("V12 A shared-context count mismatch")
+    for use in a["shared_uses"]:
+        source_context = p["shared_note_context"][use["index"]]
+        if (use["note_target"] != source_context["owner"].replace("-P", "-T")
+                or use["dependent"]["target_id"] != source_context["at"].replace("-P", "-T")
+                or use["key"] != source_context["key"]):
+            raise ValueError(f"V12 A shared-context mismatch: {use['index']}")
+        tid = use["dependent"]["target_id"]
+        uid, number = tid.rsplit("-T", 1)
+        _, segment, _ = target(f"translation/en/units/{uid}.json",
+                               f"/segments/{int(number)-1}/en", tid)
+        if (segment["source_paragraph_ids"] != use["dependent"]["source_ids"]
+                or digest(segment["en"].encode()) != use["dependent"]["en_sha256"]):
+            raise ValueError(f"V12 dependent current en drift: {tid}")
+        if (use["key"] == "absent" and "notes" in segment) or (
+                use["key"] == "blank" and segment.get("notes") != ""):
+            raise ValueError(f"V12 dependent note key changed: {tid}")
+        by_id[use["note_target"]].setdefault("related_uses_not_reprinted", []).append(tid)
+    for constraint in a["chapter_end_constraints"]:
+        origin = constraint["origin"]
+        last = constraint["after_last"]
+        uid = origin[:9]
+        if (by_id[origin]["placement"]["position"] != "chapter-end"
+                or last["target_id"][:9] != uid
+                or obj(f"translation/en/units/{uid}.json")["segments"][-1]["target_segment_id"] != last["target_id"]
+                or release_record(last["target_id"]) != last):
+            raise ValueError(f"V12 chapter-end boundary drift: {origin}")
+    if [r["target_id"] for r in placements if r["position"] == "after-segment"] != ["SU-001948-T0054"]:
+        raise ValueError("V12 cross-chapter release scope drift")
+    for distinct in a["distinct_occurrences_with_identical_text"]:
+        if len({by_id[tid]["placement"]["reader_sha256"] for tid in distinct}) != 1:
+            raise ValueError(f"V12 distinct same-text owners drift: {distinct}")
 
 
 def process_v13(rows, holds):
@@ -1021,7 +1121,7 @@ def selection_projection(rows):
             note = ptr(obj(source["path"]), source["pointer"])
             segments[p["target_id"]] = digest((segment["en"] + "\0" + note).encode())
             continue
-        if route in ("placements; V10 A", "placements; V11 A"):
+        if route in ("placements; V10 A", "placements; V11 A", "placements; V12 A"):
             validate_placement_actual(p)
             placements.append(p)
             continue
@@ -1076,7 +1176,7 @@ def main():
                 pipeline._master_external_text(placement, cache)
     result = {"coverage": "partial", "status": "mechanical assembly only; listed A scopes verified, other scopes await effective C/A; not formally installed",
               "groups": args.groups, "rows": rows, "holds": holds,
-              "adjudicated_groups_not_installed": [g for g in ("v01-v05", "v10", "v11") if g in args.groups],
+              "adjudicated_groups_not_installed": [g for g in ("v01-v05", "v10", "v11", "v12") if g in args.groups],
               "non_note_dispositions": non_note_dispositions(args.groups),
               "late_groups": {g: {"selection": str(BASE / g / p),
                                   "reason": "no P output lock observed; excluded from frozen preview"}

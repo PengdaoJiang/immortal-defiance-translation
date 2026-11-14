@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "stage": "M7",
+  "scope_id": "technical-reader-origin-diff-review",
+  "role": "independent-technical-review",
+  "task_id": "01a1d7f6-ec1f-72c0-b09f-068649288b46",
+  "identity_source": {
+    "path": "data/editorial/m7/technical/reader-origin-diff-review/job-01/stdout.jsonl",
+    "line": 1,
+    "event": {
+      "type": "thread.started",
+      "thread_id": "01a1d7f6-ec1f-72c0-b09f-068649288b46"
+    }
+  },
+  "frozen": true,
+  "status": "completed",
+  "disposition": "conditional-technical-pass-for-exact-reviewed-combination",
+  "current_exporter_covered": false,
+  "files": [
+    {
+      "path": "data/editorial/m7/technical/reader-origin-diff-review/job-01/review.md",
+      "sha256": "0D24AB8C2D22C355538502C4C82317FCD67F061278580EE9FC87182B0DDD8953",
+      "bytes": 8592
+    },
+    {
+      "path": "data/editorial/m7/technical/reader-origin-diff-review/job-01/reviewer_checks.py",
+      "sha256": "30690F3DFD2BA3360B9AB830224B3E19C6DEB35C2A6D6475EB76C5D1BEF6F6E4",
+      "bytes": 7507
+    }
+  ],
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "E78235DC258605D853C6C0E6C9FA4F289B791F0875D4FDDF561693028A2826F9"
+    },
+    {
+      "path": "data/editorial/m7/technical/final-reception/write_steps.py",
+      "sha256": "1F7C0BEA5C849B68EA13754D44DF93FDD2696F04BC13B477DEEFAD3EFBF2EB0D"
+    },
+    {
+      "path": "data/editorial/m7/technical/final-reception/check_current.py",
+      "sha256": "29C51279304D05751CE5B46940BF98D10069A56CB9E2F10A7CF003668EE5C4E9"
+    },
+    {
+      "path": "scripts/novel_pipeline.py",
+      "sha256": "1A2BB912AEA78DCC677B859BF5576114D9C3A6DBAAF60629F7B2732F06780DC2",
+      "git_revision": "9b1ea5dcdcf13c21bb1c6986fb6a6508597be4b8"
+    },
+    {
+      "path": "scripts/master_note_text.py",
+      "sha256": "61C9BE28A7FAF62206FCE94E6D378939F3E6C3429AE0326B95ADC5869F521AB2",
+      "git_revision": "9b1ea5dcdcf13c21bb1c6986fb6a6508597be4b8"
+    },
+    {
+      "path": "scripts/read_master_chapter.py",
+      "sha256": "7D2B7CFC9FB7D1E495130FA63528BC0F705444C61320C74A7C20C27076250F20",
+      "git_revision": "9b1ea5dcdcf13c21bb1c6986fb6a6508597be4b8"
+    },
+    {
+      "path": "data/editorial/m7/technical/final-reception/test_render_witness.py",
+      "sha256": "0C4C6D1DE98D2A653B2805E48F7872F8AABF884E8891D4EBACB631C45E636750"
+    },
+    {
+      "path": "tests/test_m7_master_domain_witness.py",
+      "sha256": "067F13ABE69EFCF2D07E57885CB6402056E7CB542CE85CC028F22754C851DEF5"
+    }
+  ],
+  "historical_reader": {
+    "path": "data/editorial/m7/technical/final-reception/check_current.py",
+    "sha256": "BBF945CFA93544B517469EEBA6042D296BC8CD65A86C290CC9C552DFDB805049",
+    "git_revision": "b6274baa8a0c25eac04be39ba23bd4e95a2490ce"
+  },
+  "validation": {
+    "assigned_narrow_tests_passed": 6,
+    "assigned_narrow_tests_total": 6,
+    "real_in_memory_previews": 2,
+    "real_placements": 15,
+    "real_source_edges": 21,
+    "real_composite_placements": 5,
+    "supplemental_first_run": "passed-with-exact-inputs",
+    "later_rerun": "refused-at-input-hash-assertion-before-checks",
+    "changed_reader_functions": [
+      "watch_selection_origins",
+      "prepare_current"
+    ],
+    "writer_byte_identical_to_historical_revision": true
+  },
+  "observed_out_of_scope_versions": [
+    {
+      "path": "scripts/novel_pipeline.py",
+      "sha256": "7921A49A6A530A468D49E13B68A36C7C02ADB17423AEC594F8E0074CB36DF0EC",
+      "reviewed": false
+    },
+    {
+      "path": "scripts/read_master_chapter.py",
+      "sha256": "6CF32A81DC0695F24B3188832223BBCB8053D6A061454F7FA0950641A81008F3",
+      "reviewed": false
+    }
+  ],
+  "limits": [
+    "Pass applies only to the exact writer, reader and exporter hashes listed as reviewed inputs.",
+    "The concurrently introduced original input protocol is outside this review; the specified reader does not enumerate that new origin edge.",
+    "Existing literary selection, en approval, sole-writer authority, transaction and QA/MASTER responsibilities are unchanged; no new authorization gate is added."
+  ],
+  "formal_outputs_written": false,
+  "new_literary_acceptance": false,
+  "final_qa_accepted": false,
+  "master_accepted": false
+}

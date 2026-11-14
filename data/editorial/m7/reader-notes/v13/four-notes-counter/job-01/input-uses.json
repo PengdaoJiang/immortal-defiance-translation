@@ -1,0 +1,211 @@
+{
+  "stage": "M7",
+  "role": "counter-reviewer",
+  "task_id": "01a1d7fd-1e39-7252-8b8e-6fa98f29f21b",
+  "scope": "V13 四条章末读者后值及原锚。C 支持，待卷 A。",
+  "fixed_git_revision": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+  "producer_manifest": {
+    "path": "data/editorial/m7/reader-notes/v13/four-notes-producer/job-01/output-locks.json",
+    "bytes": 1852,
+    "sha256": "F5CD7BAC7B11D8FAA6583FD203FEED0074B71E89F248CCABE61525A89F77D978"
+  },
+  "volume_producer_manifest": {
+    "path": "data/editorial/m7/reader-notes/v13/producer/job-01/output-locks.json",
+    "bytes": 19864,
+    "sha256": "E2E24C5DE9CEA0C83161E8453CC58EEBF880F97D1F944EEEC3CD3B38ECFD6CDB"
+  },
+  "volume_counter_manifest": {
+    "path": "data/editorial/m7/reader-notes/v13/counter/job-01/output-locks.json",
+    "bytes": 4564,
+    "sha256": "1169AFC7F121073D2EA63352021ACFC29398851CC7726F8851CE093EFA4A63CB"
+  },
+  "upstream_evidence": {
+    "input_index": {
+      "path": "data/editorial/m7/reader-notes/v13/four-notes-producer/job-01/input-locks.json",
+      "bytes": 32940,
+      "sha256": "2C522F8BEFE845CBC9BEAA77CADBE0FE604F5F282E60F6BDBFD2C20054FA4717"
+    },
+    "responsibility_pointer": "/responsibility",
+    "responsibility_use": "M1 各单元收据及实名，M5 四处英语原责、2046 顶层元数据后继、三处内嵌源疑原责，M6 三分片、卷与 PROJECT 的既有角色依此索引；未重作上游 P/C/A。",
+    "exact_versions_pointer": "/files",
+    "source_and_target_use": "按各行 bilingual_ordinals_read 在源段落历史 JSONL 取 zh_critical，在四份正式单元取对应 segments/en；另核对应四个源题头、原旧整注及下列例外。载体全文件校验与文学实读分开。",
+    "local_judgments": "逐行 p_evidence 指向输入索引中该行的 M5_scoped_originals 与 M6_fragment_A；实取其中本锚论证、原锚处分和后继适用界线。1998 的两项 BASE/status 后继只纠正元数据。",
+    "reception": "按 /files 对应的 actual-freeze-input 卷十三 manifest（successor 为 null）、正式 manifest 的 final_stage 和四个 payloads、PROJECT bounded accepted report 核接收对象；整卷和 PROJECT 其余覆盖与 QA 继承。"
+  },
+  "placements_source": {
+    "path": "data/editorial/m7/reader-notes/v13/four-notes-producer/job-01/selection.json",
+    "bytes": 2731,
+    "sha256": "01183052F287968395A09D0F76089CF5423A038D7F214980CCDFED54B97ABB67"
+  },
+  "reader_text_carrier": {
+    "path": "data/editorial/m7/reader-notes/v13/four-notes-producer/job-01/producer.md",
+    "bytes": 4944,
+    "sha256": "A735077BE5926244B895560867620C910FCF4B776229989B8CC1A0558DB3DEB9"
+  },
+  "volume_counter_returns_source": {
+    "path": "data/editorial/m7/reader-notes/v13/counter/job-01/disposition.json",
+    "bytes": 17775,
+    "sha256": "2F073DE329C780C4793F3C321A562A2C16DC4847F51E90A6B3E55C5AF224227E"
+  },
+  "address_rule": "p_placement 相对于 placements_source；p_evidence 相对于 upstream_evidence.input_index；volume_c_return 相对于 volume_counter_returns_source。old_notes_pointer 相对于各行 p_evidence 的 target_file。whole_reader_utf8_range 从 reader_text_carrier 原文件起算，左闭右开。每行采用 P 原 placement；不在同锚叠投旧 notes。",
+  "actual_uses": [
+    {
+      "target_id": "SU-001998-T0018",
+      "source_ids": [
+        "SU-001998-P0018"
+      ],
+      "p_placement": "/placements/0",
+      "volume_c_return": "/pending_revisions/1",
+      "p_evidence": "/actual_uses/0",
+      "bilingual_ordinals_read": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        58,
+        59
+      ],
+      "en_sha256": "7caf4fa5b834fb3de8a3c2216d2fed6212377c1c3dd3358c0f33127dae9a4acf",
+      "old_notes_pointer": "/segments/17/notes",
+      "old_reader_sha256": "D93C087A5C6FF4E879618CA472EF9F64030DBA2A2376C5F7E882A8A6EB61579A",
+      "whole_reader_utf8_range": [
+        338,
+        724
+      ],
+      "reader_bytes": 386,
+      "reader_sha256": "20f245411e921dadf8db9a240233947ec6a3acddd8deadc9809694d7f6c682e1",
+      "counter_disposition": "support_exact_whole_once_at_original_chapter_end"
+    },
+    {
+      "target_id": "SU-002046-T0017",
+      "source_ids": [
+        "SU-002046-P0017"
+      ],
+      "p_placement": "/placements/1",
+      "volume_c_return": "/pending_revisions/2",
+      "p_evidence": "/actual_uses/1",
+      "bilingual_ordinals_read": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        56,
+        57
+      ],
+      "en_sha256": "84a86924b29047f36cb3e05a8059547dde37b892accd5c5dc7be0fd1883ce6af",
+      "old_notes_pointer": "/segments/16/notes",
+      "old_reader_sha256": "ACD20634D44259E5731FA245DCA85620BFF1EB070AD322AF7088EFFD818E4A1B",
+      "whole_reader_utf8_range": [
+        1404,
+        1723
+      ],
+      "reader_bytes": 319,
+      "reader_sha256": "fe8749c81d1d167704062112a3daf3a64dfed976a167e851e39fdd58056bdd2d",
+      "counter_disposition": "support_exact_whole_once_at_original_chapter_end"
+    },
+    {
+      "target_id": "SU-002073-T0038",
+      "source_ids": [
+        "SU-002073-P0038"
+      ],
+      "p_placement": "/placements/2",
+      "volume_c_return": "/pending_revisions/3",
+      "p_evidence": "/actual_uses/2",
+      "bilingual_ordinals_read": [
+        29,
+        35,
+        36,
+        37,
+        38,
+        39,
+        42,
+        43,
+        62,
+        63
+      ],
+      "en_sha256": "ab27ee907ad2ec08d31e251795050e55719fc2aba44440cc17e594361e9d083e",
+      "old_notes_pointer": "/segments/37/notes",
+      "old_reader_sha256": "79B46B78237B571A317ED07F610E9E090A0869C6B5DDCAA61C5F6E4E96725824",
+      "whole_reader_utf8_range": [
+        2298,
+        2628
+      ],
+      "reader_bytes": 330,
+      "reader_sha256": "f8402b69f94f151b0dc452bc53db0882a0b4c647e9ef4fb49de66f96e967630e",
+      "counter_disposition": "support_exact_whole_once_at_original_chapter_end"
+    },
+    {
+      "target_id": "SU-002074-T0036",
+      "source_ids": [
+        "SU-002074-P0036"
+      ],
+      "p_placement": "/placements/3",
+      "volume_c_return": "/pending_revisions/4",
+      "p_evidence": "/actual_uses/3",
+      "bilingual_ordinals_read": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        53,
+        54
+      ],
+      "en_sha256": "d1f8576b0462f379fd3e740c4f9b837b7e3455477c641812f32a8d5948773c02",
+      "old_notes_pointer": "/segments/35/notes",
+      "old_reader_sha256": "626C9BDC5F4D2DE5F6116C2E326C90502DB0D8696EE151EDF98A8F840148B252",
+      "whole_reader_utf8_range": [
+        3236,
+        3529
+      ],
+      "reader_bytes": 293,
+      "reader_sha256": "f28b99db1141eb3ab0e823512a4645e057406c0d7c37f5dfd6b943f44d658681",
+      "counter_disposition": "support_exact_whole_once_at_original_chapter_end"
+    }
+  ],
+  "companion": {
+    "target_id": "SU-002046-T0020",
+    "source_ids": [
+      "SU-002046-P0020"
+    ],
+    "source": "translation/en/units/SU-002046.json",
+    "pointer": "/segments/19/notes",
+    "en_sha256": "234C9E47AF9F136F34C8A6FB4DAF16F12B72B1B8FDF5C3BEE11BE4F5015B5668",
+    "reader_sha256": "9F7E71BE08DC4046CCDF65EC0B44AE028A65C11AFCEA67EE7C6A8898ABF0ABF7",
+    "reader_bytes": 248,
+    "position": "chapter-end",
+    "use": "独立 P20 原注，卷 P/C 既有选择；如卷 A 采用，排于 P17 之后一次。仅核接口。"
+  },
+  "embedded": {
+    "volume_producer_selection": {
+      "path": "data/editorial/m7/reader-notes/v13/producer/job-01/selection.json",
+      "bytes": 52360,
+      "sha256": "86B0956581A1445AE59BC6B1C4BCE5C2898813C9ADD9F192245F4B13D57ABD3D"
+    },
+    "pointer": "/embedded",
+    "target_ids": [
+      "SU-002073-T0029",
+      "SU-002073-T0034",
+      "SU-002074-T0001"
+    ],
+    "use": "仅对照整段 en 与 keep_once_whole；原位一次，无额外投放。"
+  }
+}
