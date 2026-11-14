@@ -2,6 +2,11 @@
 
 ## 当前执行入口
 
+### M7 completed and stopped — 2026-11-14
+
+M7 is formally accepted by the existing milestone computation: `data/editorial/m7/master/reception/installed-master.json` (SHA256 `D31BE800BB316C8310422FA66400BA264A35BD309596C5D21AC71031ED2F6CBD`). Final QA has its genuine separate 0013–0015 chain; MASTER has 0016–0018. All six final QA checks passed, M7 machine/decision/lock state accepted with no blockers. Canonical three-file bytes are unchanged from the exact candidate; reader chapter-end access repair retains its own successor witness. The authorized M7 work stops here; no M8, further literary changes, efficiency research, publication or distribution is started. The previous takeover entry below remains historical authority evidence. Final backup is being completed in the already authorized private Drive backup space; the backup receipt, not this paragraph, proves delivery.
+
+
 
 ### 2026-11-14 M7 再接续（2026-11-14T04:01:53.074280+00:00）
 

@@ -1,0 +1,111 @@
+{
+  "operation": "install-master",
+  "writer_task_id": "/root/prepare_m7_repository",
+  "request": {
+    "path": "data/editorial/m7/master/reception/install-request.json",
+    "sha256": "9CC4367B3E83447CC3750F643DD1EC4CF4B9A1B10F40174D74806389D7A11EF5"
+  },
+  "expected_head": "8380f8ec6609f0c1e98c79edd906e638d3941fc1",
+  "execution_entry": {
+    "path": "docs/workflow/continuation-20260919.md",
+    "bytes": 332617,
+    "sha256": "745150AF9EAD99EF57056E819BB55E3A0BDB7CA9A84D0AB1018535BBB29F159B"
+  },
+  "code": [
+    {
+      "path": "scripts/novel_pipeline.py",
+      "bytes": 1405893,
+      "sha256": "CD27E29C2FD5AFD831F487066755B9C85ADA29D7F7EB9CD2E10FCF90294B759E"
+    },
+    {
+      "path": "data/editorial/m7/technical/final-reception/check_current.py",
+      "bytes": 34409,
+      "sha256": "BA233E176F1A6F51DBD9D820CBD986A74075D5AF012173FFF629571C866F88FC"
+    },
+    {
+      "path": "data/editorial/m7/technical/final-reception/write_steps.py",
+      "bytes": 36566,
+      "sha256": "1F7C0BEA5C849B68EA13754D44DF93FDD2696F04BC13B477DEEFAD3EFBF2EB0D"
+    }
+  ],
+  "scope": "actual deterministic operation; no new literary role/approval inferred",
+  "generated_at": "2026-11-14T05:40:19.888967+00:00",
+  "facts": {
+    "source_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "translation_snapshot_sha256": "9140D45C3BAE345CA67331DBB1DCAA0E275A011364C59B9E675ED9E5DB01A809",
+    "current_target_tree_sha256": "E0866A03C0C2A0D05F356B9941333A765D87A7F5189E8684DA1DA3DB7CF024A5",
+    "historical_M6_target_tree_sha256": "CDE20DE6CADB2283C6C0F0F3B9BDDCB7A6596353AB6301F4D88BB0094A1C05D6",
+    "current_checks": {
+      "current_translation_qa_valid": true,
+      "current_source_units_approved": true,
+      "current_metadata_approved": true,
+      "translation_issue_ledger_valid": true,
+      "no_unresolved_high_severity_target_text_blockers": true
+    },
+    "source_units": 2079,
+    "source_paragraphs": 120697,
+    "metadata_items": 23,
+    "M7_milestone": {
+      "milestone_id": "M7",
+      "title_zh": "全书总校与本地主母版冻结",
+      "state": "accepted",
+      "dependencies": {
+        "M6": "accepted"
+      },
+      "machine_profile": "local-master-freeze-v1",
+      "machine_checks": {
+        "bilingual_edit_accepted": true,
+        "current_translation_qa_valid": true,
+        "current_source_units_approved": true,
+        "current_metadata_approved": true,
+        "translation_issue_ledger_valid": true,
+        "no_unresolved_high_severity_target_text_blockers": true,
+        "local_master_artifacts_valid": true,
+        "local_master_approval_valid": true
+      },
+      "machine_pass": true,
+      "decisions": {
+        "local_master_accepted": true
+      },
+      "lock_state": "verified",
+      "lock_groups": {
+        "local_master_accepted": "verified"
+      },
+      "progress": {
+        "current": 6,
+        "total": 6,
+        "unit": "final master QA checks"
+      },
+      "blockers": [],
+      "evidence_digest": "D408476C0A0C85CB3F6412D7037F94EEC6C6D9CD69882418C660DAE9A6D5AF79"
+    },
+    "MASTER_subject_sha256": "FFB853EB51DFC72039579D0FF2EC1EC51172C3B5CAD177A07B306F3C2AF3C9B3",
+    "M7_master_accepted": true
+  },
+  "before": {
+    "data/editorial/book-master-approval.json": "B125293B4CA0D18AF75EFEB52FBDC12888F8449D8527F5B3103EDDD04D270B44",
+    "data/governance/task-receipts.tsv": "89504A4FA6526892FCC4E4BC131EA9B96944C169A0BE80526D187D824908E737",
+    "data/editorial/delivery-gate.json": "1878E3E43BC50CEC619F26E0CC7754AFBCC4390B209C6044E518697441D4835B",
+    "data/editorial/m7/master/reception/installed-master.json": null
+  },
+  "outputs": [
+    {
+      "path": "data/editorial/book-master-approval.json",
+      "bytes": 1414,
+      "sha256": "0BAC61009B63A735CFDD02591068F1047A0CF472D2EB8694CBC9234A1F4C1BF2"
+    },
+    {
+      "path": "data/editorial/delivery-gate.json",
+      "bytes": 1971,
+      "sha256": "A4936F3C0C929B36BC1CCE51424F2E8B2F9154F033759FAEE9A619337C3111F5"
+    },
+    {
+      "path": "data/governance/task-receipts.tsv",
+      "bytes": 2104358,
+      "sha256": "108BEF00693765973EFFC12DAD7D4BC47632179C41AA0DA8FDB301B934D409FF"
+    }
+  ],
+  "immutable_read_set_files": 2284,
+  "immutable_read_set_sha256": "FB93F447CDD4987E6919A23956D7B12B4694EF3C3E2FD3D60CB279ADA9A5A637",
+  "literary_content_or_receipt_authored": false
+}
