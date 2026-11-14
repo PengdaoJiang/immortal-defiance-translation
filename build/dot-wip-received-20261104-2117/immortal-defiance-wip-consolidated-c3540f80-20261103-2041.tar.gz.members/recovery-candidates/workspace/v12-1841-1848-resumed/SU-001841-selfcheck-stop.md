@@ -1,0 +1,5 @@
+# SU1841 actual producer stop
+/root/resume_1307_1314_drafts, M5 only.
+Full54 source plus1840P51–57 necessary before-scene14:36:55Z; actual first54 English14:41:53Z; full54 bilingual14:42:33Z; independent continuous full English14:43:53Z; final P10 difference-in-location note and four whole carrier proposal actually confirmed14:47:43Z.
+1841-four-surfaces-P.md first exact file C0CCC40FE264BBF0381F3A75498268136E52B29D8CDA9395B03B56B12817186D sent root for formal placement/independent C/A. It is four joints P10/20/35/45 only, not accepted. Other50 checked; full selfchecked-working is20229B/6561F69B8D8CEBD0A5273A0DF64A6AF1E849F99B8F45B4DBB90439CA0FD909F6. Do not rerun full checks. Research MOE疵/眥/眦 actually opened14:43:10, locked necessary attachment. No technical QA/diff tool.
+Root first actual partial extraction had a print-key error after saving1841–45; confirmed five files existed, then saved only1846–48. All8 native source files are now present; actual8 targets missing at14:36. Only1845P2GLOBAL0006. No uncertain writes remain.

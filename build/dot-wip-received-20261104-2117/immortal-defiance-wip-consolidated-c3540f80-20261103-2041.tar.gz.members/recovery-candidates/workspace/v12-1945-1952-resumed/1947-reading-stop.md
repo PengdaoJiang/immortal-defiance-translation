@@ -1,0 +1,1 @@
+SU1947: 57 source read 10:07:27; complete bilingual paired read 10:16:39; separate complete English read 10:17:12 UTC. Four local name/surface joints await independent C/A. Post-read only Caiwei → Cai Wei first-production choice changed in P1/P27/P36/P55 after MOE surname evidence, all four re-read 10:18:38. No formal write/QA. 1945 and 1946 remain independent chains, not final.

@@ -1,0 +1,17 @@
+# Original P work state — 1897–1904 / 489
+2026-11-02 20:48 UTC. Only this candidate tree writable by this producer; root owns formal/Git.
+
+Native eight units verified 102/54/62/53/54/52/55/57, display1906–1913 occurrence1. All actual paragraph patch_ids empty. source-reading.json contains exact native units/paragraph records including necessary1896.
+
+1897: complete102 translation in candidates/SU-001897.json; working1897-en.txt is first English and working1897-en-reviewed.txt is the selfchecked continuous-English reading text. Actual source+EN paired read completed in three full groups1–35/36–70/71–102; separate full continuous English read20:45. Ordinary prefreeze fixes:29simile,48set/most,51time+quote continuation,61thunder body's spatial modifier,74voice exit,88demand,90three colors,99destruction event. No claimed independent C/A for those ordinary author edits. Held only names01 seven complete zero-note carriers and surfaces01 three complete EN+mandatory-note carriers, first final packets delivered20:48. Formal0; not whole ready.
+
+Actual new bounded roots read:0079 current61/62 full exact projections, original n items1375/1377, BA producer/field-rationale, BF relevant full scope/item conditions, old completeA66A59021...; currentC/A exact61/62. TITLES85 GrandVenerable full projection+currentC/A. OTHER44 full projection/currentC/A, BP literary78/usage97; OTHER40 full source item/selected current embodiedOrigin, BP106/usage93–94. CULTURE93 current selected/meaning boundary+CU item-index11/full combined row, CU actual override, DD item93/U8, currentC/A item9. Old culturefullA actual prior valid read inherited; not claimed new full external visit. The two truncated broad displays were not complete readings of unrelated records; subsequent targeted full selected fields/conditions used. Whole myth/religion external facts not newly asserted. Existing originalspirit,EmptinessMystery/Ordeal,ProfoundOrdeal,LiGuang lowercasebow/arrow,GreatHeavenlyVenerable,SevenColoredImmortalVenerable,VermilionBirdPlanet,AbodeWorld,TempleoftheGreenDemonScorpion,convictionart carry prior actual complete effective inputs only.
+
+1898–1904: extracted only; source/translation/read work not yet complete. No final claimed.
+
+## 2026-11-03 04:54 UTC actual resumed state
+1897 complete names C and three-surfaces C consumed. Names C01–06 supported; P95 direction only new P2 proposed, original across rejected. Surfaces three supported but independent A pending. Original whole102 double-read inherited. No final installation claimed.
+1898 complete54 translation, full paired source-English read and separate continuous English read done before this wake; candidates/SU-001898.json and working/1898-en-reviewed.txt saved. Thin surfaces02 P plus3 carriers first accurately delivered parent04:53, held actual P7/P30/P51 source constructions. Previous extracted-only wording is superseded for1898 only.
+1899–1904 extracted only, not yet translated/read. 1903/04 imperial-edict root positive navigation received from root, to read on actual use; later-owner Immortal Emperor shared root remains P3 responsibility, do not parallel research.
+
+1899: complete62 draft and full paired/independent English read04:57. Prefreeze selfcheckP13 restored approvedHold!, P43 English pressure phrasing adjusted. Three complete local joints P39/P43/P48 held, thinP local-issues02 first confirmation prepared. Current WangPing/SealedRealm variants/Immobilization scoped full inputs actually consumed; no claim full unmatched history absent.

@@ -1,0 +1,9 @@
+# M5 standalone26 fourth increment
+
+Private Drive folderprivate-drive-e1183a6a53f816037b. Fixed2c45ca64de9297d00c686500580ac0f5635ad94a/tree0b173d6fd30d7f25d1d484a715c69c6dc4d1db50:1768 complete drafts/102927 source paragraphs,11/14 produced,accepted0. Adds1759/54,1775/56,1776/52 after08:30 fixed point, total3/162. Subsequent1760,1768 and three-draft root corrections are NOT counted in this fixed point.08:30 scheduled baseline unchanged.
+
+Git increment Drive1XG5pVBvzq29vTFCd5CFFTXdVar3E6HZm, immortal-defiance-increment-2c45ca64-20261102-0850.bundle,142077B,SHA256 965edb8565624d48f6250a637ecfccc321c85cd6f52bca9816f2f48f7c1ad084. Prerequisite85dbcd2a421ed9951a418b011161b2adcba8ef5c. Existing tool verified bundle/ref/tree; actual remote raw downloaded/byte-equal.
+
+WIP Drive1JMWsqVwDY1ouzQ-rq0-Stf9nCgMZm1Nv, immortal-defiance-wip-increment-2c45ca64-20261102-0850.tar.gz,1304593B,SHA256 c86974a7e08c1a8c1f2bf44127dbff5809e077bf6053baabcc3a04e5b381cddb. Actual remote raw downloaded/byte-equal,72 new members and active index verified. Required base completed manifestprivate-drive-3f83e397662a22c12a; prior deltas14wb9456xfKcfol096ONfs_ZSsUlgHCTX,10Efno_w5O7aSbBu_SY2b5IeYqDseuQdE,1trpINGaGo1tBELZEperwKTNU6RZfN0Ev. WIP26+4=5 archives. Original Git/LFS and cumulative26 plus ordered Git increments remain required; preceding receipt1Uer1-djkSrnKfT0-BPAOsdNmRYMZSpFM holds exact prior edges. Old backups preserved, no repeated unchanged full restore.
+
+Capture ended08:50:12.936912Z, non-global-atomic; changed_after_capture empty. Six explicitly excluded new-after-inventory files: four1779 root-reading files(CULTURE19,PLACES17/74,TECHNIQUES122),1768-P8-A2 candidate,1769-source-C candidate. Exact paths in RESTORE-WIP.json. Later formal receipts and ready/revised稿 require next increment. Prior excluded0830 final-audit now included. No permissions changed.

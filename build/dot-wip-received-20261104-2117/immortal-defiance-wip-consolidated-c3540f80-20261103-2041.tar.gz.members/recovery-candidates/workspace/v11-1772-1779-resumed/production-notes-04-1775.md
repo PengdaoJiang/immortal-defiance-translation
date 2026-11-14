@@ -1,0 +1,142 @@
+# M5 V11 SU1772–1779：原P生产记录
+
+实际原P `/root/resume_1331_1338_drafts`；2026-11-02；唯一候选目录 `[historical staging path omitted]`。正式原件及提交只有root；本说明不称全章accepted、不签M6/M7。实际native源量51/58/54/56/52/68/57/64=460，显示1781–1788 occurrence1；入口时八formal缺席与无重派已实核。其他作者不交叉。
+
+## Delivery01：SU1774完整54段，首次最终确认
+
+完整候选 `SU-001774.json` **18988 B / C860AED198DE9125CC38DD1EACAC384F368504D3358204C8F26BC6BA1D3ADA18**；唯一正式英语目标 `translation/en/units/SU-001774.json`。完整标题 **Sudao's Memories Shift; Heaven and Earth Collapse**。本件说明唯一正式目标 `data/editorial/m5/local-20261102/v11-1772-1779/production-notes.md`，首次新批版本，无应继承旧prefix。全文54段均明确无文学注，以native缺省notes键表示；unit-level notes是生产说明指针不是另加小说注。
+
+源：SU1774单元critical **7070A48E18B70B26D2FC5430E4A5431DC703214B5BE173AC9D3F3A02BD4F0413**；显示第1783章《苏忆一变天地崩》、occurrence1，原生source行108569–108623，54段。全库critical **B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0**；`data/source/history/paragraphs-BFB1F7BD9B4C.jsonl` 与当前native生成源一致提取。只本1774各paragraph patch_ids均空；不把此事实套其余单元，1772P26/1773P54/1775P11及P16等真实patch分别保原。
+
+## 实际文学阅读与本次关闭
+
+1774完整中文54段07:46实读，完整英语07:56成；逐段源英07:56:49、另轮独立连续英语07:57完成，不用机械状态代文学工作。P8明确Wang Lin施掌主体，P47补回last pendant属进入者范围，P51明确I,Sudao身份声口，均在上述完整双核前收口。本次08:06:36完整实际读周立新C/A后，08:07仅对1774 P29–36原中文及相邻英文作同owner/新声口责任核，不重做其余有效全文核读。全章现无独立未决joint。
+
+当前其他完整候选不是本交付：1772周立P6退回、P23/P37独立源面；1773P48源面；1775标题/P28源面。它们不夹进本54段接收，名字已准不等源面已准。1776–79仍按真实生产进度推进。
+
+## 周立：真实新准链及本章后用限度
+
+完整原P `data/editorial/m5/local-20261102/v11-1772-1779/local-issues/producer/1772-zhou-li-P.md`7609B/5A7B0BB8E74C61109C5B5A443866A73343A6153DCB0C5908C81D1DAF91020465；必要研究 `data/research/m5/local-20261102/1772-zhou-li-P-sources.md`2167B/39ABE6FEB3318DCF52CEFEBBCAA4D02FB7D43171D511072EAA5FFE3C5C3C17CC均本原P自己制作及实际研究。新C `local-issues/counter-review/1772-zhou-li-C.md`9214B/9E420C404F9B4F0DA2615AA3D524D46CD34EE279007EA1EDB5801B1DF91EBA1B、新A `local-issues/adjudication/1772-zhou-li-A.md`11288B/E8BB540D349FA26523B43E39520E7C3412D842B79CD9C60C9025AF4F4386C8AF均完整实际消费。
+
+姓名Zhou Li/no-note已准，原P1/P8/P14三个完整joint准，P6的施受和成道当天关系确退；A没有全面禁过去完成时，也不认证原句必读反杀。原P6退史保，独立P2另交。这些真实处分不被本后用吞掉。
+
+本章P29–36是同一被改变记忆中的大师兄：Wang Lin决意杀他、他怨恨Sudao、正在疗伤、山崩后逃出、被Wang Lin按头死亡。不是1772P6回顾中后来仙尊成道当天的原史死亡重演，也不是断言现实周立又死一次。P34为平静当面称名，P35两个字用two syllables保英语实际两音节而不释Zhou或Li字义；P36直接明死亡，不提前给山崩即死。P32/33中him回接清楚，不能机械套P6的双男代词缺陷。
+
+A保姓界为正面普通人名结构判断，非小说明说族谱。Zhouli保整体音且不显姓界是真竞争；选Zhou Li以当前普通称名可辨性优先，standing释名会添外号/德性。拼音失汉字意象和无注代价都继承；本章没有新谱系、历史同人、书面释名或称号结构触发不同owner。新完整句仍我负责，不称A预签本54段或所有周立后文。
+
+## 既准根：本次实际接口，不只主头套串
+
+- Sudao为PERSONS198/NOM3337的第三魂原史人物，非PERSONS83/NOM1237另一儒师。本批current完整P/C/A与原current-decisionsL64、item-reviewL205、use-reviewL25、current-producerL29实际读；旧A3415B2C2D81753D6548150B3CB2C43CF9FA16E29CE108C437821808AE61DE2C1有效完整责任继承。标题用Sudao's memories与P51I,Sudao都是原身份/改忆声口，非为Wang Lin登记新姓名。
+- TECHNIQUES126/NOM1307 **Heavenly Art of the Cloud Dao**及明确short **the Cloud Dao art**：current完整P/C/A、本批原BZ selections.tsvL128与CG item-review.tsvL128实际读；旧A7C4313198B3431E229A969D097ACF803B271142E86B1464A3F6D2D323D5AE2D6有效已读。入门口诀达到圆满不是整个术所有层级通晓；P30是周立怨言的未实现愿望，不让虚拟反事实变事实。
+- ORG119/NOM1304 **Donglin School**、114/NOM1281 **Purple Sun School**；本批producer-inheritedL19/L34、item-opinionsL121/L116、group-opinions完整G01、use-review-inheritedL11与current各P/C/A实读。旧A FF44D2670607A5582682B89FA6960F55014E079D913DE404E13E158386CEAC16有效。原地点P散文Donglin Sect不压现行School主形。
+- 九宗十三门实际TITLES88/NOM1269主形 **Nine Sects and Thirteen Schools**，current完整P/C/A已读。旧AH L249完整字段通过明确Git340d9c4e502b9ae3a60f0f9593f50b4d82941674的TITLES.cultural current-assets/final-m2/exact-P-scope-handoffs.jsonl L89 `effective_sources.strategy_P.complete_line`实际读取，原P4511FF606C1F70447404C362745BE24123BAC49F63520D3991898E769EA39134。原旧散文Schools/Orders不变新主形；源分说才nine sects/thirteen schools，未补制度高低或改竞赛实际数。
+- Kunpeng为PERSONS89/NOM1309整体人名；本批current完整P/C/A及inherited-decisionsL26、item-reviewL96已实际读。不是Kun姓Peng名、不混鲲鹏子/神鸟，文化名回响不自动添形体能力。对手怒吼、攻击与慌张均当前人物声口/行为。
+- Donglin Pool为PLACES155/NOM1306，原AYproducerL384/L396、CCreview-indexL164、counter-review完整例外/G1–G8、additional-usesL66及旧整A4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93本轮已实际读。记忆内池/真池不混，P54唯一未毁的池保本场条件，不认证一般无敌。
+- 量词li/zhang、spiritual consciousness、supernatural power(s)、the Heavenly Dao、Immortal Astral Continent、Daogu等继承自己以前有效完整根读取与实际owner条件，未发明把普通道/力/气都术名化的新许可。
+
+## 完整文学保真与限度
+
+P1–12保草分开道路、蓝袍青年先袭、指破剑与青年身毁、第二少年被拍落及P9不滥杀的区分，不添第二少年死亡。P13以后观者的实力评价、师尊预期奖励各有声源；P21–27昆鹏原史第三/眼前投令逃走分层，不把他已死或新再生写入此章。王林夺令牌来刺激记忆是自己的判断/计划。P29杀周立发生在改忆场景，与原史回顾保持双层。P35thunder became eternal保残酷终止意象，不添酷刑步骤。P40原中文玉牌和玉简分别jade tablets/jade slips，余段玉佩用jade pendants，令牌用tokens；不为顺口静校原物称，不凭英文分词新造多套竞赛制度。
+
+P47取最后一枚明确属于进入该关的人，不写最后一件全宇宙玉物；雾仍隔一层、还差一丝说明现有刺激尚不足。P49–51借原Sudao声口宣布第一，紧接天地崩、诸人虚影散，保持宣言与此刻崩解时序，不补后来真实宗门比赛名次。P52–54八门气息/门的位置浮现、天地毁而池独留；这里到此止，不提前叙述1775池水机制或八本源成就。
+
+本次整稿首次准确字节与正式目标已本人确认。未变搬移/结构源绑定/root标准接收由root既有技术入口承担；没有新机械脚本、重复同态QA或再cmp要求。后续若真实内容或目标改变才回原P。
+
+## Delivery02：SU1772完整51段，2026-11-02 08:18 UTC首次最终确认
+
+原P仍`/root/resume_1331_1338_drafts`。最终候选`SU-001772-r2.json` **19214 B / 67A7346FE87B590BC91AC93349CC76B319699EB8FE744800B123EFEFD5D5F012**，准确正式目标`translation/en/units/SU-001772.json`。本累计说明目标仍本批`production-notes.md`，严格保Delivery01的8071B原字节前缀，不回写旧签字。标题 **Swallowing Clouds, Breathing Mist—a Gate Appears**。这是未装稿的首次整51交付，不是正式replacement，不称整章accepted。
+
+源单元critical `995C753A7761BE02BF1E895B79D4BD26B1EBA6BE00F9489AD7C67B020BDB8608`；实际显示1781《吞云吐雾一门现》occurrence1，source_line108454–108505。全库critical及原生历史沿本说明首节。P26真实GLOBAL-0140已在生成中文内；其余逐段patch事实沿最初native抽取，不能拿unit.patch_ids空冒全段无patch。完整51中文/英语逐段核07:44、独立连续英语读07:45有效继承。本次只读新实际处分和受影响局部，不声称重做全篇。
+
+### 周立P6后继与原姓名三联合
+
+原`local-issues/producer/1772-zhou-li-P.md`、研究及原C/A的完整有效读取与限制见Delivery01，原P6的134B退句不追认。本P独立后继`local-issues/producer-successor/1772-P6-P2.md`3677B/EB992443CA6568D566FAF50968BC04A629E8CC9C588CD071FCBFB406D03AE020，在08:10前完成源P5–7/新句连续性核。正式新C2 `local-issues/counter-review/1772-P6-C2.md`5811B/0189B5BADADF889943C1ABF15433B34EA72A458DCB7C2C1DDF6C9EA149CCB43A、新A2 `local-issues/adjudication/1772-P6-A2.md`6988B/668771708051CBC1EE6EAB183AE6F3F6F627E2CFEBFD0A56AB4405932191C8F6，08:16完整实际消费；不是只取摘要/自动抄C例句。
+
+P6精确新完整无注句为：On the day the Seven-Colored Immortal Venerable attained the Dao, he captured Zhou Li and killed him with savage cruelty.
+121B/E2CA274AC59B834B618F05B477F1A98DEFF9597529054D8F0B6C6BAF42BC053B。时间从句仙尊为随后he的明确主语，captured的明确宾语Zhou Li给killed him稳定受事；同一day覆盖擒与杀，简单过去时承接P5旧史/P7回忆层，不认证现在改忆里的周立已经被杀。As for撤去有显式转题损失，直接姓名及上下文仍使下场转接清楚。残忍强度保而不添刑法。原A没有判旧句必定反杀或禁止had，本次不把正确窄修变全章时态清洗。确定无注省notes键。
+
+原P1/P8/P14及Zhou Li根的完整无注联合原样保。名字姓界/拼音义损/不添族谱与同一人物原史和改忆层限制全部继承。本次P6之外三段没有再改英文或注态。
+
+### P23/P37两真实源面：原完整英语与整必注
+
+两个原P为`local-issues/producer/1772-seven-surroundings-P.md`3077B/1916DA31270340E3351EF649E4D327B717DCBCFAF49772A3DD6A4A4705CCC9F8、`1772-cloud-pupils-P.md`3302B/506A8102379C5025CD497F7337CFD9CBBCA6447D70479BA0F1C730C9163555A1。共同新C `local-issues/counter-review/1772-P23-P37-C.md`8211B/6923D71910EC720A9A01142E8B8712A048ECA5ED1974415E8F1EEBD80DEC15B4、A `local-issues/adjudication/1772-P23-P37-A.md`10825B/5E7D70227B79029D1C6B4B8C3B87EE43415E02E3582EA2E8FAE5893576B11090于08:10:56完整实读。
+
+P23 around him读七为其，是当前主体/附近天地的具体解释。七真实数义没有变空字；seven surrounding heavens and earths会添可数世界及复数，原段没有七个空间对象，但the surrounding heaven and earth+披露注仍是真强竞争。P22–24与P28支撑当前王林修术的所处空间；不能借后八门/七本源倒给本七字计数。原全文的迹象、unless条件与不到剧变不能定位真门均保；不校中文。
+
+P37 swirling以P24同一眼内云雾缭绕及P37–38眼中状态为有限正证。P33–36吸云/身体云气运动不能直接证明眼内必须旋转，P38也不独自证明运动。仅clouds and mist+明确注可不承诺运动，是有效竞争，不是删除源文已被证明的运动。当前采用回旋流动有可视新增/潜在涡旋联想，整必注明示推读及中文未改；选择→旋转并未获源字补丁。原完整英语140B与原整必注230B一起保，不能拆注后宣已准。
+
+最终51仅P23/P37有文学注，其余49确定无注。所有已准完整joint均按实际载体而非只词头继承，未用源面批准套整章。
+
+### 本批Xiangang Continent根恢复及旧说明澄清
+
+Delivery01最后准根条将 **Immortal Astral Continent**写成有效继承，这是本P误引，现明确撤销该表述，不修改原8071B签字前缀。已正式1774正文没有此串，标题/54英语/无注态均不改。
+
+08:12起实际读取current `data/nomenclature/batches/attempts/M3-N2N4-20261011-PLACES.m5-three-existing-20261022.producer.reading.json`声明reader的`/item_records/146`：NOM1226、ENT0571、REND002764，主形 **Xiangang Continent**，没有Immortal Astral可选形。08:16–17又实际完整读匹配current counter`/item_reviews/146`与adjudication`/item_adjudications/146`（以item_id=NOM-001226确核，不以物理list邻项替根）。其明确继承完整原P/C/A，不冒本轮新审。
+
+原P准确域 `data/nomenclature/batches/attempts/M3-places-20261007-local-issues/original-evidence/01a1154b-0615-7310-a33f-60e1ccc150a7/producer.md` L275完整实读：仙罡为整体专根，大陆地类保，Xiangang两节；Immortal Astral会预定罡为astral，原最低义没有这种宗教星象定义。对应C `original-evidence/01a11617-3144-7942-ac64-85f15ffa55a8/review-index.md`L155及完整共享G1–G8实际消费；Xiangang在洞府外不等Outer Realm，记忆/梦内地点同名不等真实到达。旧完整A `M3-places-20261011-delegated-final/adjudication.md`4FA65140CA996F25B771BA44551C5B224F95D1CCE9DD1A10AA73ABB421EB9A93先前本批已全文实际读，其有效条件继承。本次不重裁此根，不以其他原P散文偶现译名作新变体许可。
+
+只本1772–79实际在制文本有界核：未装1772 P10/P11/P31.en；1773 P53.en及P11.notes；1775 P34/P45/P54/P56.en，共8正文串+1注串恢复Xiangang Continent。原未装JSON保留、另名r2，不算正式替换。没有触任何已冻joint：1772 P1/P6/P8/P14/P23/P37、1773P48、1775题/P28均不含误串。本稿1772另三正文完整源与新英语08:17实际局部对读，仍是记忆内宗门地域、术名望与云下凡人，不改真实/记忆层。原1772其他字段不变。1773/75仍按各独立链held，本说明未夹交其整稿。
+
+### 本章节奏与原有效全文责任
+
+首部原史资格与名次、五个月后竞赛、后来被逐与杀害，和当前苏道传术三天后角色反向恨意不混；王林在改忆中不是被另立正式姓名。修炼云术与真实成效之间有慢慢学习/眼内迷幻/变云霆的层进，不从云气现象造新瞳术。P23/P28扭曲仍是迹象，不提前全体记忆崩毁。P41–47观看云雨控制、人形显出、心念化剑化物和更高理解均归王林所悟；末惊动东临大师兄是当时反应，不抢后面比赛结果。P51师尊喜色处收住，不提前1773祭台。
+
+当前最终whole及准确目标首次本人确认；root按现有标准入口负责技术接收与原字节安装。没有新机械脚本/同态QA/重复cmp，无需把未变搬移返作者。后续真实内容/目标改变另行处理。
+
+## Delivery03：SU1773完整58段，2026-11-02 08:22 UTC首次最终确认
+
+原P `/root/resume_1331_1338_drafts`。最终`SU-001773-r2.json` **20629 B / 16D9D0444E888ECD08E814332D654BC7B3A649366155BA39A7915B982AB9B294**，准确正式目标`translation/en/units/SU-001773.json`。标题 **Heaven and Earth in a Demonic Palm—the First Trial**。累计说明仅在已接Delivery02的15418B后追加，目标不变。新稿首次接收不是正式replacement、不是全章accepted。
+
+源unitcritical `CCE1B2926C481A382640895BB9DD835784093773121B97DFA7DE074D5F977C44`，显示第1782章《魔掌乾坤第一关》occurrence1；58源段，全库critical/历史源沿首节。P54原GLOBAL-0001已按native生成中文继承，不把unit空patch等同全段空。全文源英对读07:51–52、另轮连续英语07:52–53实际完成有效继承；08:21完整消费新C/A后仅必要P11/P30/P47–49/P53和同一周立实际用法核接，不重复全文。
+
+### 唯一新源面P48的完整链及处分
+
+原P `local-issues/producer/1773-lower-ranked-disciples-P.md`3168B/0795F4A3D12F9E37247B0ACE78302BA4839B435960328B6CC5E263D56C69BFCF；新C `local-issues/counter-review/1773-lower-ranked-disciples-C.md`5348B/9835BB9AE7C4BA0D2652EC90CCCA3B09440CAF65A9F8015B342828BDE4B34FE2；新A `local-issues/adjudication/1773-lower-ranked-disciples-A.md`7641B/243E507265586C9B50051AA6FC6C74CB1A9F0B55ED706F62794CC695AD75B607，已完整实际读。P48两句英语和原整必注原样进入最终稿，未只接受lower-ranked词头。
+
+本场P7/P23/P29/P30四处低阶、同一参加者集齐、入口出现后同一群体被光卷送及P49师尊留下，是等级回指正证；不是价/阶近音足以校字。low-priced有保市场词面的优点，若购买/讥讽另有证可成立，当前无此转调。all the participating disciples配注可行且少猜目标字，却删除修饰层次。lower-ranked并非比赛已排名、正式品级或年龄；本P旧“low-level更像游戏参数”不能升级为词语本来不能自然用，采C/A对此的收窄。原价格义确失，必注不得删、不得改成typo已定。
+
+P47新出现巨大vortex，末句within it保持容器；P48首it有源明确漩涡和该英文邻接支持，不回指最后一个world就自动误判。此接口英文未变：P47出现vortex及其中world，P49进入然后片刻消失。本A未签P47/P49全句，我负责这两原有效读本的实际邻接。P48广场地点压缩仍由前后共同限域；streaks有细长迹线而未全保长虹的虹意象，不能说全无长度。straight into较源直奔而去先落实抵达，真实有分拍压缩，但后P49无中间转折地进入，尚未提前写消失。以上仅当处有限取舍，不作全书省地点/运动/结果的许可。
+
+### 另两源面按既有效完整准边本职后用
+
+P11中文东临星真实保留在注。原AY PLACES producer L396明确当地最低Donglin was so vast，不强将记忆内宗门移成早同名planet、也不暗改星为宗。本批已经实际读该完整行、对应C共享限制及完整旧A4FA65140…；正文按其空间广阔/宗门诸峰逻辑承担新句。P11现注只将误串Immortal Astral Continent恢复Xiangang Continent；不动原中文、正文或这条注的其余判断。详Delivery02准根纠正，不把本新P48A冒为P11批准。
+
+P30原轿子字面sedan chair竞争明确，完整后用采用favored children并整注披露。真实既有链为 `data/editorial/m5/local-20261101/v11-1700-1707/local-issues/producer/1700-three-interfaces-P.md`、同stem C/A，旧A26115B/4DF678DBE2DE70667902CF42B39567B300937EED17731172A7E0C218CB7C45A3，自己此前已实际完整消费。它只是当地寻找突出弟子的可回用释读条件，不是辞书证明轿子必错。这里宗主/太上长老/执事观看低阶大比择才，与原资格竞争声口同实质，无新增车舆、身份或机构信息；完整新P30由我负责，不冒旧A预签新句。源仍不改。
+
+### 姓名、尺度与叙事层
+
+Zhou Li当前同owner准链及P6旧退/P2接受见前两Delivery，已完整消费；本1773 P12/P13/P21/P34/P40/P42/P44/P46/P55/P57各实际源英08:21核同。P13/P40–42/P55–57保原史回顾与当前嫉恨相反，不把后来道侣关系变当前早已结伴；P57原虐待未杀与1772成道后杀害有不同时间。姓名是普通周姓立名的有据选择，不新补族谱或意义绰号。周立是前史天才而目前关注移向Wang Lin，角色不因同根被写成同一结果。
+
+Qin Mei沿0080 current100/NOM1308及原完整A F011570CA49C31B70A3C48F67B9738D6704ACCA7A8C534A963A7D90312BF0211本批07:47实际读，秦姓/梅名，不把似乎倾慕证实成早已恋爱。Sudao仍第三魂，不混赵国儒师；School/Cloud Dao art/九宗十三门完整根见Delivery01。Supreme Elders、stewards沿有效TITLES角色范围，不添现代考试职级。half a sixty-year cycle保半甲子，以本批已读MEASURES8完整P/C/A的六十年周期用法，不折成现代确历或年龄阶层。
+
+标题魔掌是叙事比喻，未立一个Demonic Palm新术名或魔族身体。门牌/玉佩竞赛道具、八关分别有实际功能，P50–58幻境世界、令牌争夺、苏道旧史失利及王林改忆意图分层；令牌被夺不补主人必死，P57明确未杀。P53恢复Xiangang Continent与整注纠正同属Delivery02限定恢复，不接触任何已冻P48joint。
+
+最终仅P11/P30/P48有文学注，其余55无注；所有源/目标段一一对应沿原文学制作，不新建机械脚本或同态QA。当前无剩余独立hold，root可按首次确认原字节正式接；未变搬移不再返作者cmp。
+
+## Delivery04：SU1775完整56段，2026-11-02 08:42 UTC首次最终确认
+
+原P `/root/resume_1331_1338_drafts`。最终候选 `SU-001775-r3.json` **19542 B / 70B5B98D878986A05D804C2F8237D8A3724F66CEAC6C483BE5E5B215B7815497**，准确正式目标 `translation/en/units/SU-001775.json`。标题 **From Fish to Dragon in Donglin Pool!!**。累计说明从已正式Delivery03的21077B严格追加，正式目标仍本批`production-notes.md`。这是完整draft首次接收，不是正式replacement或全章accepted。
+
+实际源显示第1784章《东临池内鱼龙变！！》，occurrence1，unitcritical `4C486099C00A18406F86A994AAEC2FAA9F0698350F04CEC63F9A1FCFCA7F8F4A`。P11/P16的GLOBAL-0001按native已生成中文实际消费，unitpatch空不冒段无patch。全56源英逐段08:04:30、独立连续英语08:04:47真实完成，原有效读责继承；08:32原C/A消费及P25/P28–35/P37必要源重见，08:41完整C2/A2消费后仅新整注和P27–29连续性核接，不重做全章。
+
+### 两对象及后继处分
+
+完整原P `local-issues/producer/1775-pool-title-level-P.md`4798B/C3F4B00E66FA8E102FC4FCA3B72D997E0E68CE35A512BB8441EB12D3A84EBC69；研究 `data/research/m5/local-20261102/1775-fish-dragon-P-sources.md`1847B/4EF6D8B6C9035810D7732856DF1AAF66C4F130327584D203004DB9256A1F3E4C。原C `local-issues/counter-review/1775-pool-title-level-C.md`9288B/E31C2A230A7CE923C34BC2798D95CA06202025AC56A86C4FF29F5750168C3822；原A `local-issues/adjudication/1775-pool-title-level-A.md`10733B/B4C888E4E9EBAD10771CEE46ED9031283EDBE8C3BE9247B9B9798C954F044272，均完整实际消费。
+
+题名完整无注原样准。鱼龙可有传统表演并可指人群优劣混杂的词义，鱼跃龙门的晋升联想亦强；此题以鱼到龙的方向化写法突出本章骤增本源/境界，属于有代价选择，并非词典证明原题明写鱼化龙或直接借某一典故。没有补carp/Dragon Gate，没有把王林具现本源断言成真鱼化龙。题名先行的变化暗示和解释方向保留责任，记忆中获得与实际永久修为不能混。
+
+P28原正文200B本来有less than，并未写精确20%；原必注却把前后不足三成/不足两成压成裸分数余量，实质夸大了证据确定性。原A窄退旧联合，而非要求正文改数。P2 `local-issues/producer-successor/1775-P28-P2.md`3794B/68ECC149B5AD64B6ECA914D1598FD511AF29A0FC47D917A772737D9D2E2AB76E，由我实际确认新完整联合；C2 `local-issues/counter-review/1775-P28-C2.md`5319B/AF9DB09E0D785843DC762B82FEF608E63282B1E2EB972F06647F5B47FA7BDCD3；A2 `local-issues/adjudication/1775-P28-A2.md`7935B/C67DC799C46F0DEC1517A84BCFF3DB72969E925B7D1150BB0FA5172CBF1AC540。08:41全文实读后，本稿准确组合原200B整英文+新294B整必注；不是只拼两less than或先装无注正文。旧P/C/A和旧JSON全部保留，旧联合不追认。
+
+新注明确“preceding remainder of less than three tenths”“explicit remainder of less than two tenths later”，explicit指实际阈值被明写，不指精确余量。P29–34没有另写耗水，P35“这所剩不足两成”回指P28余水，P37才耗尽，这一事件连续是比例读的正证，不靠数字排列或层/成同音就校源。层状水深是真竞争，P20下降也容空间画面；当前比例读失去层的空间义，整注明确披露而不认证错字/异文。中文仍不到两层，mandatory注不删。
+
+### 原已准根及本职全稿边界
+
+Donglin Pool沿PLACES155及AY384/396、C164/完整G1–G8和旧A4FA65140…本批实际完整读的条件；这里为记忆内宗门池，不提前当真实获得。OTHER40/NOM1310当前主形 **embodied Origin**，current P/C/A40与原 `M3-other-20261007-complete/original-evidence/01a115a4-fd20-7ed3-adef-4851dc6fbba5/literary.md`L106、usage L53/L94、C `01a115fc-be34-7e60-bb59-a63f1206944a/item-review.md`L47实际08:02读，旧整A88BE5C33E5D969608D411F2DAE71A19CBFC3ECAA7BCBF1190AE13BF646FA4375全文实读；不是沿旧essence拼形。各具本源身可融合，英文不推唯一True Self或佛教法身体系。
+
+本源沿CULTURE22及已有效ABIL fire/thunder/life-death/cause-effect/restriction等完整适用根；源有形与无形分别，六身之后第七禁制、风第八不改先后。Emptiness-Spirit / Emptiness-Mystery已准带连字符境界形，不套普通空虚；大成fully developed与圆满perfection分别。PERSONS71 Venerable Sanling按本批已实际读current P/C/A及旧inherited-decisions147/item-review78，不拆San姓。P40九之极化归一仍为角色理解的数象，不添81或另证文化典源。
+
+Delivery02已披露的未装Xiangang根恢复仅本稿P34/P45/P54/P56四英文，当前r2保旧JSON后完成；r3只在r2之上换P28整注。真实主形Xiangang Continent来自PLACES146完整条件，不据原散文错误变体。四根字段没有碰题/P28已冻联合；这里分别是宗主修为/规则、传说八门、王林将去与第三魂记忆散去的归属，不混记忆与真实到达。1774旧说明误引已在Delivery02纠正，旧签字前缀不改。
+
+P44原八门与其余八门的数字张力保在原整注，没有为了前后整齐改七；P7原拟用池水修炼与后来虚构身/第三魂消散分层，末没有说王林永远取得全部八身。P23道统传承/王林当下学习不改成一学即永久无损；P31风行星图形不添宇宙坐标。最终仅P28和P44两文学注，其他54无注；旧全稿源英和独立英语责任保留。
+
+本稿现无剩余hold，最终whole及正式目标首次本人确认。root现有标准入口承担技术结构与原字节安装，不另搭工具、同态QA或作者末cmp；真实文字/目标改变才返作者。

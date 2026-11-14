@@ -1,0 +1,40 @@
+{
+  "kind": "adjacent-evidence-identity-preparation-ONLY-no-live-count-or-QA-replay",
+  "prepared_at": "2026-11-02T13:09:51.023652+00:00",
+  "report_slot_utc": "2026-11-02T14:30:00+00:00",
+  "configuration": {
+    "path": "[historical staging path omitted]",
+    "sha256": "f76f23e6205c6ad43e8e2412a67a23ad07510c0880b32f4cdab24a7f93e4d8cf"
+  },
+  "adjacent_scheduled_baseline": {
+    "raw_path": "[historical staging path omitted]",
+    "raw_bytes": 70096,
+    "raw_sha256": "7809605d85581835c87a4b3b1b9c8b1278ea16af44047db3387657cf55144584",
+    "formal_path": "data/editorial/m5/local-20261102/progress-report-1130.json",
+    "formal_sha256": "8d34677c153ee9690d473bbd807f87b21d5bf14bc791690778dc7c20c60a48e8",
+    "raw_and_enriched_formal_intentionally_differ": true,
+    "head": "c185a1aeafded6e70fda1f6a2bd207487a7b56e8",
+    "report_slot_utc": "2026-11-02T11:30:00+00:00",
+    "collected_at": "2026-11-02T11:30:25.869472+00:00",
+    "drafts": 1792,
+    "source_paragraphs": 104267,
+    "percent": 86.38739985252326,
+    "actual_elapsed_source_paragraphs_per_hour": 501.2477875930351,
+    "prior_rate_metric_used": "actual_elapsed_source_paragraphs_per_hour ONLY; never context rate",
+    "message_id": "Sentinel_b1c8e46b9a888191a60ca196f2c988e4",
+    "sent_at_utc": "2026-11-02T11:35:34.948332+00:00",
+    "final_audit_path": "[historical staging path omitted]",
+    "final_audit_sha256": "d0210b38bbe1c5ba557be3063719dbcb124e605575143fcca801aaef40ea280f",
+    "is_explicit_adjacent_scheduled_report": true
+  },
+  "calculation_contract": {
+    "denominator": "complete draft source paragraphs / 120697; units / 2079 secondary",
+    "adjacent_net_delta": "final complete draft coverage/count minus explicit baseline",
+    "actual_elapsed_rate": "net source-paragraph delta * 3600 / (actual collected_at - baseline collected_at)",
+    "rate_change_percent": "(current_actual_elapsed_rate / prior_actual_elapsed_rate - 1) * 100 only for finite positive prior rate",
+    "revision_coverage": "zero; count each complete new draft once"
+  },
+  "capture_not_before": "2026-11-02T14:30:00+00:00",
+  "errors": [],
+  "limits": "Only explicit adjacent raw/formal/existing-audit identity and semantic bindings checked. No current source/formal unit read, full-history QA, capture, formal write, commit, upload, acceptance or user message."
+}

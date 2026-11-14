@@ -1,0 +1,11 @@
+# Original producer actual stop
+
+2026-11-03T16:16:50Z. /root/resume_1331_1338_drafts.
+Authorized1985–1991 seven411;1992 V13 paused. All411 source-English and separate continuous English readings complete.
+Formal root receipts:1985 a5d65943,1986 736e10a1,1987 b4e90758,1989 279771c2. Four218 formally installed; no post-cmp required. Formal canonical through notes04 31768B/F771FC12792B9BCF4342F9144B733A81450487CCCE013DE45AA6249CCC1608CF.
+1988 final-r2 first confirmed, root reception pending: [historical staging path omitted]. FullP/C/P2/C2/twoA consumed. P63only void double→void clone227/no-note; other67 literaryfields unchanged; target IDs native and metadatafactstring, existing schemaPASS. notes05 40440B/0D9F8B326BF495179C9BD8FCD1AFDB1D19D7DF85BEE7EBC939EFD82E715B3755 preserves complete04prefix. Do not claim formallyinstalled before rootreceipt. notes05 transparently corrects notes04 exampleHai Zi→Haizi; actualEN neverchanged bythatnote.
+1989final19964B/8884E49B95C88B544158436EA37BF5C81B22F721DDF1CBE28ACAA641F0EDC35A already rootinstalled. P17rise/P28ripples/P29blackthreads/nospiderweb navigationcorrection recorded; P18nextparagrapharrival trulyP19, original3notes preserved.
+1990held63 20884B/A29743A1D507CD6BE263419F669C9FF62BA5B3A998861BA50472CEC323CCDF52. FourjointP/C fullread, A pending. WorkingJSONpairedrefinements valid; plaintextfirstdraftnotfinal. TargetIDs already native. Title48/no-note;P2 171+249,P10 381+254,P31 177+192.
+1991held62 21400B/77D32F71C0EE9FFA2D2C7B37FFD6FCAF3437FF0E36654FDE83868DA1348B1378. P5 289+258,P43 246+254,P60 129+252. P12635B/F4F50112F5EB66A85E523FF8BFF50E954B7E9ACD22D6DE4A5C3606446AF91823 and research2671B/DED52340F909E82727D130821DAA264DD5EE8CA45BF5B1603215700FDC1AFC95 firstconfirmed15:56:58; pendingC/A. CurrentORG112 pointer corrected beforefirstexternalconfirmation; do notuse initialunconfirmed12611hash. SchemaPASS.
+Separate independentA2004completed anddelivered: [historical staging path omitted]. Fivewholejointaccept, P59onlyP2;threewholemandatorynotes/twoexplicit-empty preserved. Not producer2004;notwhole66approval.
+Root soleformal/Git. No postcmp, no repeatedfullQA/newrange. Resume only actual newA/return and orderlyfullfinal plus latestactualcanonicalprefix.

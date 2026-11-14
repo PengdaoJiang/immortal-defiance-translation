@@ -1,0 +1,65 @@
+--- a/audit-0530-report-20261102/audit-0830.py
++++ b/audit-0530-report-20261102/audit-0830.py
+@@ -74,6 +74,12 @@
+     rate = b['actual_elapsed_source_paragraphs_per_hour']
+     if rate is not None and (type(rate) not in (int, float) or not math.isfinite(rate) or rate < 0):
+         raise ValueError('Baseline speed must be finite nonnegative actual elapsed rate or null')
++    comparison = c.get('speed_comparison')
++    if comparison is not None and (not isinstance(comparison, dict) or
++            comparison.get('enabled') is not False or
++            not isinstance(comparison.get('reason'), str) or
++            not comparison['reason'].startswith('unavailable: ')):
++        raise ValueError('speed_comparison may only explicitly disable comparison with an unavailable reason')
+     CONFIG = c; CONFIG_PATH = path; CONFIG_SHA = sha(raw)
+     BASE = local(b['raw_file']); BASE_SHA = b['raw_sha256']; BASE_HEAD = b['head']
+     BASE_PARAS = b['source_paragraphs']; BASE_DRAFTS = b['drafts']; BASE_FORMAL = b['formal_path']
+@@ -183,6 +189,28 @@
+             errors.append(prefix + ' ' + side + ' bad entries nonempty')
+     if not snapshot.get('stable'):
+         errors.append(prefix + ' snapshot unstable')
++
++def formal_metrics_match(raw, formal, audit, baseline_config):
++    """Permit only the pinned 9h baseline's two explicitly declared reporting corrections."""
++    expected = dict(raw['metrics'])
++    overrides = baseline_config.get('formal_metric_overrides', {})
++    if overrides:
++        permitted = {'rate_change_percent': None,
++                     'speed_comparison_status': 'unavailable: adjacent 3h timed snapshots missing; observed window approximately nine hours'}
++        if overrides != permitted:
++            return False
++        try:
++            previous = audit['adjacent_scheduled_baseline']
++            nominal = (parse_utc(raw['report_slot_utc']) - parse_utc(previous['report_slot_utc'])).total_seconds()
++            elapsed = (parse_utc(raw['collected_at']) - parse_utc(raw['baseline_collected_at'])).total_seconds()
++            if (nominal != 32400 or raw['metrics']['scheduled_slot_interval_seconds'] != nominal or
++                    previous['collected_at'] != raw['baseline_collected_at'] or elapsed <= 0 or
++                    not math.isclose(raw['metrics']['actual_elapsed_seconds'], elapsed, rel_tol=1e-12)):
++                return False
++        except (KeyError, TypeError, ValueError):
++            return False
++        expected.update(overrides)
++    return formal.get('metrics') == expected
+ 
+ def baseline_evidence(errors):
+     """Identity/semantic binding only; does not count any live/formal tree or replay QA."""
+@@ -210,8 +238,8 @@
+     formal_head = f.get('fixed_head', f.get('head'))
+     if formal_head != BASE_HEAD or f.get('collected_at') != BASE_COLLECTED or f.get('immutable_capture_sha256') != BASE_SHA:
+         errors.append('adjacent enriched formal/raw HEAD/time/hash binding mismatch')
+-    if f.get('metrics') != b['metrics']:
+-        errors.append('adjacent enriched formal/raw metrics mismatch')
++    if not formal_metrics_match(b, f, a, cfg):
++        errors.append('adjacent enriched formal/raw metrics mismatch outside explicitly verified reporting corrections')
+     ff = f.get('facts', f.get('committed', {}))
+     if any(ff.get(k) != b['committed'][k] for k in ('statuses', 'drafts', 'source_paragraphs')):
+         errors.append('adjacent enriched formal/raw coverage facts mismatch')
+@@ -261,6 +289,9 @@
+     if rate is None: status = 'unavailable: nonpositive actual elapsed interval'
+     elif BASE_RATE is None: status = 'unavailable: adjacent baseline prior actual elapsed rate is null'
+     elif BASE_RATE == 0: status = 'unavailable: adjacent baseline prior actual elapsed rate is zero'
++    if CONFIG.get('speed_comparison', {}).get('enabled') is False:
++        compare = None
++        status = CONFIG['speed_comparison']['reason']
+     nominal = (SLOT - BASE_SLOT).total_seconds()
+     return {'percent': facts['source_paragraphs'] / SOURCE_PARAS * 100,
+             'unit_percent': facts['drafts'] / SOURCE_UNITS * 100,

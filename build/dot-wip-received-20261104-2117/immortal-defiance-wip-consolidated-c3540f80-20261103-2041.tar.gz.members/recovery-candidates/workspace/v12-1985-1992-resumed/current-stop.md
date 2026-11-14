@@ -1,0 +1,11 @@
+# Original producer actual stop
+
+2026-11-03T16:38:11Z. /root/resume_1331_1338_drafts.
+Authorized1985–1991 seven411;1992 V13 paused. All411 source-English and separate continuous English readings complete. AllnecessarylocalP/C/Aforseven now genuinelyconsumed; no unsubmittedreturnP.
+Root actualformal receipts:1985a5d65943,1986 736e10a1,1987b4e90758,1989 279771c2,1988 7a7b18ab,1990 2ae5ba6e. Six349 formallyinstalled, no post-cmp. Actualcanonical throughnotes06 48498B/76DEFF9C65E9212FF925DBF30BB3888F2F830EB675A96282D5B40BCF07A89B86.
+1991first-final delivered16:38:11, rootinstallpending: [historical staging path omitted]. Formal targettranslation/en/units/SU-001991.json. CompleteC/Aread16:35:55; unchanged3exactENand258/254/252mandatorynotes. Onlyunit.notes updatedpending→adjudicatedfactstring; nativeIDs unchanged; existing schemaPASS. production-notes-07.md57731B/B63B4FAE9D94B0EFFD8AD9B7A825CC818D0B6DB66CC4D38746575399A068392D preservesactual06fullprefix. Targetdata/editorial/m5/local-20261102/v12-1985-1992/production-notes.md. Do not claim7/411installed until rootactualreceipt.
+1990final20925B/ED00571D18FEBF07FBEBC83B1FE8A433454E5D702F46482292080046078C28F3 alreadyformal. Fouroriginaljoint/titleabsent3mandatorynotes; literaryunchanged. notes06recordsoldJiudi navigationcorrectionandAactualcosts.
+1988final-r2 22118B/D71A8CA44BE053A9DC15B8AA6377ADA259F7E972215E0585F80A739F08905D6C formal. P63voiddouble→voidclone227/no-note, old228rejectedkept;1969differentpositionjointand214note notwithdrawn. notes05transparentnotes04exampleHaiZi→Haizi correction; allactualENalreadyHaizi.
+1989final19964B/8884E49B95C88B544158436EA37BF5C81B22F721DDF1CBE28ACAA641F0EDC35A formal. P17rise/P28ripples/P29blackthreads/nospiderweb navigationcorrected inproduction; P18nextparagrapharrival trulyP19, original3notes preserved.
+Preserveoldheld/working/P/C/Aandtechnicalrejecthistories. No repeatedfullQA/authorpostcmp, noformal/Git/backupwriterhere. Rootsoleoutlet. Awaitnewexplicitassignment; do notstart1992 or otherV13range.
+SeparateindependentA2004completed/delivered: [historical staging path omitted]; fivewholeaccepted, onlyP59P2,3mandatorynotes/2explicit-empty. Notproducer2004/notwhole66acceptance.

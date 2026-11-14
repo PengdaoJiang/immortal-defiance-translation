@@ -1,0 +1,9 @@
+# M5 standalone26 second increment
+
+Private Drive folderprivate-drive-e1183a6a53f816037b, no permissions changed. Fixed26267bcfb9474ddede469056da18c59675347aec, tree6389f162d8ca92424b3e136f1862388eb86adebb:1760 complete drafts/102491 source paragraphs,11/14 produced,accepted0. Four new complete drafts since41d507f1:1756/56,1757/63,1765/59,1766/61, total4/239. Later1774 not included in this fixed point.
+
+Git: Drive1ixvXrZQVBs9fv-gpp4y80zWX2Jmty_Uk, immortal-defiance-increment-26267bcf-20261102-0808.bundle,178186B,SHA256 8f7bf4676ea25c52ed1cdd6ffd2c4245e7ef252be0d9a4ab707de746f5276294. Prerequisite41d507f1451cc1d4927125210b204585f76dd734. Stable tool verified bundle/ref/tree and actual remote raw is byte-equal.
+
+WIP: Drive10Efno_w5O7aSbBu_SY2b5IeYqDseuQdE, immortal-defiance-wip-increment-26267bcf-20261102-0808.tar.gz,1293868B,SHA256 fea7e6bdcfe07818f6be4b18d007dbb5e3c3edbd459e0966bca9c0aedd4acf06. Actual remote raw is byte-equal; stable verify passed63 new members and active index. Requires standalone26 completed manifestprivate-drive-3f83e397662a22c12a plus first WIP delta14wb9456xfKcfol096ONfs_ZSsUlgHCTX. Chain26+2=3 archives. Original Git/LFS, new cumulative manifestprivate-drive-8cdf905f862a7db0c1 and first Git increment1g7V1W7bWWWqr855UT9TenFgYCZIlx-f6 remain explicit requirements. Prior receipt1bXwNvvV3VoXBCPjGgJU3iLqe7Z5j_-jS; base remote restore receipt1mdfCR_CAgLNYGUHPRYm5dxWwv-7A5rYA. No repeat unchanged full restore, no old backup deletion.
+
+Capture ended2026-11-02T08:08:30.958797Z, not global atomic. changed_after_capture empty; newly appearing adjudicate-1758-two-surfaces/1758-two-surfaces-A.md excluded, to capture next increment. Previously excluded1766 producer source-joint files are now included. Later candidates/formal arrivals never counted in the fixed point.
