@@ -4,6 +4,15 @@
 
 2026-11-14：M6 全书已接受，原 Dot 正式写入已停；用户授权本机主任务 `01a0b8cd-4168-7bb2-a7fd-afa33b150d85` 从 `f4c902e75c1f226fde45d24832091b477adb6bd8` 接管 M7。只做本地总校、读者注、QA 和母版，完成即停止；不上传、不推送、不发布。所有辅助只读本份有效输入，首次冻结后由不同真实角色接审；不得动上游锁稿或另行正式写入。
 
+**当前已预算暂停（2026-11-14 11:22，上海；覆盖下方续作授权）：** 用户在原协调会话 `01a0b8c1-7ced-7c41-b368-e277ca11bdab` 的真实消息 `01a1d811-e851-7240-bae6-fb15adf552ac` 要求“额度预算快到了，安全点停机，准备提交Github”。本机主任务收到后停止新派工；本次只收存已有成果和未完成断点、限定本地提交，不再施工，不自行推送。所有本任务原生辅助均已结束；三项在途 CLI 在无待完成文件写入的安全点停止，其中卷十三于 11:21:48 自行完成，卷九和卷六至八局部 C 于 11:21:51—52 停止。进程核查无存活的本项目 M7 CLI 或其施工包装器。预算恢复不等于自动复工，须用户另行授权；协调端负责本轮远端核对及 GitHub 同步准备。
+
+- 已正式安装的三处正文和六条收据不回退，M6 冻结原件不动。七组读者注现有 **5/7 组终裁原件完成（71.4%，仅组数比例，不是 M7 总完成率）**：前五卷加 META、卷十、卷十一、卷十二及卷十三。正式 `reader-notes.json` 仍为 `partial`、初始 10 条；最终 QA、MASTER 与母版校验清单仍为 `not-started`，`build/master/` 无冻结母稿。
+- 卷十三 A `01a1d802-5a63-7520-a23d-9355e448947a` 在停机前完成首次冻结，实际 request 为 completed/exit 0。原件位于 `data/editorial/m7/reader-notes/v13/adjudication/job-01/`，锁 SHA256 `9D81C5A1CE1D63362CEB5083B2BB4FAAC0ED479516320C58C919A61A8842C405`；235 条外注、3 处完整内嵌说明，五退项闭合、无局部 hold。只保全锁定结果，尚未接入汇编或正式选择。
+- 卷九 A `01a1d805-a06f-7df1-ad6d-2809f595da3c` 在 `data/editorial/m7/reader-notes/v09/adjudication/job-01/` 留有 **未冻结** `adjudication.md`（22,052 bytes，SHA256 `95C1DB2EE507DE64389628644DACE73032DC42C3105AF9748801E3DF3B4F2F00`），没有 disposition、output-locks 或最终 result。request 的 failed/exit 1 是本次预算停机，不是文学拒绝；保留 request 与原 stdout，不能凭草稿措辞算作接受。复工须按现有 P/C 及单族名后继的准确根继续真实独立 A，复用其未完成阅读证据，不代旧任务签名。
+- 卷六至八局部 P `01a1d7f4-9f8e-7613-9f19-06ec0fc44466` 的 19 原锚、21 投放行已首次冻结，`local-notes-producer/job-01/output-locks.json` SHA256 `21C96E7AEB1C50736E4EC12E0851B3C1B7EC4B961D9F2B9569690DDE27C20C2F`。局部 C `01a1d80e-f7f6-7890-b2e9-fc054c69dc4a` 在 `local-notes-counter/job-01/` 只留下实际阅读 stdout/request，未形成 counter-review、disposition 或锁；failed/exit 1 同样由预算停止。下一步完成这份局部 C，再派不同真实卷级 A；不重签原 P/C、不把这次未完成 C 算成通过。
+- `/root/m7_notes_assembly` 本轮只读核新 P 与安装记录、未改文件，现有汇编仍只接四组 A（378 segments、480 placements）。卷六至八新 P、13 段＋3 领域 original 主动查分层，以及卷十三 A 尚未接入；旧候选试排不能代替这些最终整合。`/root/m7_master_producer` 仅读 M7 合同、收据合同和四份 M6 接收记录，未形成草稿或任何冻结输出，未读 M7 文学及注释有效链，不计为最终文学生产完成。两者均已交接停止，不自动恢复。
+- 经另行授权后的顺序：完成卷九 A 与卷六至八局部 C／卷 A；沿同一出口接齐七组有效选择及原注另查；一次生成准确全书候选母版；随后完成真实最终 QA 和独立 MASTER 责任链，正式接收后停止。此次停机不补齐未做的检查、不重跑全库、不新增收据或接受层。
+
 以[正式 M6](../../data/editorial/m6/project-20261114/reception/actual-bounded-accepted-report.json)和[现有 M7 合同](milestones.md)为准，历史待办不再派发。上限 16 名施工辅助；文学总校、跨卷连续性及必要读者注并行，新增判断、最终 QA 与母版按各自对象独立审裁。本协调端只做输出技术，不是第二文学写入端。
 
 现有母版出口已接[读者注选择](../../data/editorial/m7/reader-notes.json)与已裁书名样式。初始 10 条独立注只是部分已裁实例，正式主任务依各卷有效结论完成该文件；单元／段内的制作笔记不可一律导出，已嵌入正文的读者注不重复。局部试排可用 `preview=True`；全书选择未就绪时 `master` 在全局构建前停止。书名样式随双语 JSONL 保存；`scripts/read_master_chapter.py <双语JSONL> --unit SU-000216` 可按需读单章，不建立全书 HTML 副本。试排不是冻结或终裁。
