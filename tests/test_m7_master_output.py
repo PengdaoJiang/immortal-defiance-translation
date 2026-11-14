@@ -169,6 +169,33 @@ class MasterOutput(unittest.TestCase):
                 p.PipelineError, "both endpoints"):
             self.render()
 
+    def test_composite_checks_each_origin_bytes_and_order(self):
+        place, note, path = self.origin()
+        self.selection["segments"] = {}
+        ref = place.pop("source")
+        first = {"source":dict(ref, utf8_range=[0,9]), "reader_sha256":hashlib.sha256(b"Internal.").hexdigest()}
+        second = {"source":ref, "reader_sha256":place["reader_sha256"]}
+        parts = [first, second]
+        values = ["Internal.", note]
+        place.update(parts=parts, reader_sha256=hashlib.sha256(
+            json.dumps(values, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest())
+        out = self.render()
+        rows = list(map(json.loads, out["build/master/immortal-defiance.bilingual.jsonl"].splitlines()))
+        self.assertEqual(rows[-2]["reader_note"], {"paragraphs":values})
+        for change in ({"parts":parts[::-1]}, {"parts":[first]}, {"source":ref},
+                       {"parts":[first, dict(second, reader_sha256="0"*64)]},
+                       {"parts":[first, dict(second, source=dict(ref, sha256="1"*64))]},
+                       {"parts":[first, dict(second, source=dict(ref, path="../foreign.json"))]},
+                       {"origin_marker":False}):
+            with self.subTest(change=change), patch.dict(place, change), self.assertRaises(p.PipelineError):
+                self.render()
+
+    def test_silent_origin_flag_cannot_be_ambiguous(self):
+        place, _, _ = self.disclosure()
+        for value in (True, "false", 0, None):
+            with self.subTest(value=value), patch.dict(place, origin_marker=value), self.assertRaises(p.PipelineError):
+                self.render()
+
     def test_after_segment_checks_actual_reading_order(self):
         place, _, _ = self.disclosure()
         self.unit["segments"].reverse()  # Labels still increase from origin to release, but not the prose.

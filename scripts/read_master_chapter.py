@@ -4,14 +4,38 @@ import json
 import re
 
 if __package__:
-    from .translation_presentation import en_hash, need, render_segment
+    from .master_note_text import note_digest, note_parts
+    from .translation_presentation import PresentationError, need, render_segment
 else:
-    from translation_presentation import en_hash, need, render_segment
+    from master_note_text import note_digest, note_parts
+    from translation_presentation import PresentationError, need, render_segment
 
 
 _TARGET = r'(?:SU-[0-9]{6}-(?:T[0-9]{4}|H)|META-EN-T[0-9]{4})'
 _PARAGRAPH = r'SU-[0-9]{6}-T[0-9]{4}'
 _SHA = r'[0-9a-f]{64}'
+# V01–V05 disposition, reader_sources row 39: strong markers are semantic
+# in this exact note. Other notes and the unchanged novel are not Markdown.
+_STRONG_NOTE = ('SU-000405-T0023', '9bfb9e25454bd6d8d67c410ee43595814f045abf9c15f327ce5945fbcb1195b6')
+
+
+def _parts(value):
+    try:
+        return note_parts(value)
+    except ValueError as exc:
+        raise PresentationError('invalid reader note: ' + str(exc)) from exc
+
+
+def _note_html(value, origins):
+    parts = _parts(value)
+    if len(parts) == 1:
+        text = html.escape(parts[0])
+        if _STRONG_NOTE[0] in origins and note_digest(value) == _STRONG_NOTE[1]:
+            return ''.join('<strong>' + piece + '</strong>' if i % 2 else piece
+                           for i, piece in enumerate(text.split('**')))
+        return text
+    # Paragraph boundaries belong to layout; no character is added to a part.
+    return ''.join('<p>' + html.escape(p) + '</p>' for p in parts)
 
 
 def _matches(value, pattern):
@@ -46,7 +70,9 @@ def _deferred(row):
     current, _ = _anchor(row.get('target_segment_id'), row.get('source_ids'), paragraph=bool(releases))
     seen = set()
     for ref in refs:
-        need(isinstance(ref, dict) and set(ref) == {'after_target_id','after_source_ids','reader_sha256'},
+        fields = {'after_target_id','after_source_ids','reader_sha256'}
+        need(isinstance(ref, dict) and (set(ref) == fields or
+             (set(ref) == fields | {'origin_marker'} and ref['origin_marker'] is False)),
              'invalid deferred reader-note reference fields')
         after, _ = _anchor(ref['after_target_id'], ref['after_source_ids'], paragraph=True)
         digest = ref['reader_sha256']
@@ -57,7 +83,8 @@ def _deferred(row):
         need(isinstance(release, dict) and set(release) == {'origins','text','reader_sha256'},
              'invalid released reader-note fields')
         digest, text, origins = release['reader_sha256'], release['text'], release['origins']
-        need(isinstance(text, str) and text.strip() and _matches(digest, _SHA) and en_hash(text) == digest,
+        _parts(text)
+        need(_matches(digest, _SHA) and note_digest(text) == digest,
              'invalid released reader-note text or hash')
         need(digest not in seen and isinstance(origins, list) and origins, 'duplicate or unanchored released reader note')
         seen.add(digest)
@@ -84,12 +111,11 @@ def _notes(row, chapter_end=None, local_refs=None):
         need(chapter_end is not None and isinstance(delayed, list) and delayed,
              'invalid or misplaced chapter-end reader notes')
     seen = set()
-    def note_text(value):
-        need(isinstance(value, str) and value.strip(), 'invalid reader note')
-        key = value.strip()
-        need(key not in seen and key not in row['en'], 'duplicate or embedded reader note')
+    def note_text(value, origins):
+        key = tuple(x.strip() for x in _parts(value))
+        need(key not in seen and '\n\n'.join(key) not in row['en'], 'duplicate or embedded reader note')
         seen.add(key)
-        return html.escape(value)
+        return _note_html(value, origins)
     refs, releases = _deferred(row)
     if local_refs is not None and (refs or releases):
         current = _anchor(row['target_segment_id'], row['source_ids'])
@@ -104,16 +130,19 @@ def _notes(row, chapter_end=None, local_refs=None):
                     need(local_refs.pop(pair, None) == current, 'missing or mismatched earlier in-chapter note reference')
     released = ''.join('<aside aria-label="Released reader note">Note to ' +
                        ', '.join(html.escape(o['target_id']) for o in r['origins']) + ': ' +
-                       note_text(r['text']) + '</aside>' for r in releases)
-    inline = ''.join('<aside aria-label="Reader note">' + note_text(v) + '</aside>' for v in values)
+                       note_text(r['text'], [o['target_id'] for o in r['origins']]) + '</aside>' for r in releases)
+    origin = (row['target_segment_id'],)
+    inline = ''.join('<aside aria-label="Reader note">' + note_text(v, origin) + '</aside>' for v in values)
     for v in delayed:
         target = html.escape(row['target_segment_id'], quote=True)
         chapter_end.append('<aside aria-label="Chapter-end reader note"><a href="#%s">%s</a>: %s</aside>'
-                           % (target, target, note_text(v)))
+                           % (target, target, note_text(v, origin)))
     neutral = []
     for ref in refs:
-        need(all(en_hash(v) != ref['reader_sha256'] for v in values + delayed),
+        need(all(note_digest(v) != ref['reader_sha256'] for v in values + delayed),
              'deferred reader note is already present at origin')
+        if ref.get('origin_marker') is False:
+            continue
         neutral.append('<small>Reader note follows %s. Optional early lookup (spoilers): '
                        '<code>--lookup-note %s --note-sha256 %s</code></small>' %
                        (html.escape(ref['after_target_id']), html.escape(row['target_segment_id']), ref['reader_sha256']))
@@ -220,7 +249,7 @@ def lookup_master_note(lines, origin, sha=None):
                      [_anchor(o['target_id'], o['source_ids']) for o in release['origins']],
                      'missing or mismatched lookup release')
                 results.append('<aside>Note to %s (normally after %s): %s</aside>' %
-                               (html.escape(origin), html.escape(target), html.escape(release['text'])))
+                               (html.escape(origin), html.escape(target), _note_html(release['text'], (origin,))))
                 del pending[digest]
             if not pending:
                 break

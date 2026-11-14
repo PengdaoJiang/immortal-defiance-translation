@@ -8,7 +8,7 @@ from types import SimpleNamespace as NS
 from unittest.mock import patch
 
 from scripts import novel_pipeline as pipeline
-from scripts.read_master_chapter import render_master_chapter
+from scripts.read_master_chapter import lookup_master_note, render_master_chapter
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -175,3 +175,133 @@ class RealMasterDomainWitness(unittest.TestCase):
                     self.assertLess(rendered.index(note), rendered.index(following))
                 if a[:9] != b[:9]:
                     self.assertNotIn(note, html.unescape(render_master_chapter(lines, a[:9]).decode()))
+
+    def test_frozen_v06_v08_composite_and_unmarked_apparatus_preview(self):
+        # Frozen P proposals, never a new literary A or an installed selection.
+        folder = "data/editorial/m7/reader-notes/v06-v08/producer/job-01"
+        selection = folder + "/selection.json"
+        lock_raw = (ROOT / folder / "output-locks.json").read_bytes()
+        self.assertEqual(sha(lock_raw), "c2656d736345deefbf74432882f946e2527864f878f7561bc6a96a59cefe2e96")
+        p_pin = next(x["sha256"] for x in json.loads(lock_raw)["files"] if x["path"] == selection)
+        raw = (ROOT / selection).read_bytes()
+        self.assertEqual(sha(raw), p_pin)
+        producer = json.loads(raw)
+        indexed = [(i, x) for i, x in enumerate(producer["segment_notes"])
+                   if x["placement"] == "indexed_apparatus_only"]
+        externals = [(i, x) for i, x in enumerate(producer["other_carriers"]) if "reader_addendum" in x]
+        self.assertEqual([x["target"] for _, x in indexed], [
+            "SU-000923-T0009", "SU-000923-T0019", "SU-000924-T0057", "SU-000927-T0042",
+            "SU-000929-T0041", "SU-000959-T0037", "SU-000961-T0046", "SU-000962-T0076", "SU-000979-T0004"])
+        self.assertEqual([(x["anchor"]["target"], len(x["take"])) for _, x in externals], [
+            ("SU-000572-T0071", 1), ("SU-000573-T0036", 1), ("SU-000574-T0052", 2), ("SU-000753-T0015", 1)])
+        end = "SU-001122-T0068"
+        units = sorted({tid[:9] for tid in [end, *(x["target"] for _, x in indexed),
+                                           *(x["anchor"]["target"] for _, x in externals)]})
+        snap = json.loads((ROOT / "data/editorial/m6-bilingual-approved-snapshot.json").read_bytes())
+        locked = {x["path"]: x["sha256"].lower() for x in snap["files"]}
+        prose = {}
+        for uid in units:
+            path = "translation/en/units/" + uid + ".json"
+            raw = (ROOT / path).read_bytes()
+            self.assertEqual(sha(raw), locked[path])
+            segments = json.loads(raw)["segments"]
+            if uid == end[:9]:
+                self.assertEqual(segments[-1]["target_segment_id"], end)
+            prose.update((s["target_segment_id"], s) for s in segments)
+
+        def anchor(tid):
+            s = prose[tid]
+            return dict(target_id=tid, source_ids=s["source_paragraph_ids"], en_sha256=sha(s["en"].encode()))
+
+        def literal(ref, value):
+            return {"source": ref, "reader_sha256": sha(value.encode())}
+
+        def composite(parts, texts):
+            return dict(parts=parts, reader_sha256=sha(json.dumps(texts, ensure_ascii=False,
+                                                                  separators=(",", ":")).encode()))
+
+        placements, expected = [], {}
+        for i, x in indexed:
+            tid = x["target"]
+            text = prose[tid]["notes"]
+            original = literal(dict(path=x["path"], sha256=locked[x["path"]], pointer=x["pointer"]), text)
+            self.assertEqual(original["reader_sha256"], x["sha256"])
+            expected[tid] = text
+            note = original
+            if x["action"] == "reader_english_and_full_original":
+                english = x["reader_text"]
+                p_ref = dict(path=selection, sha256=p_pin, pointer=f"/segment_notes/{i}/reader_text")
+                note = composite([literal(p_ref, english), original], [english, text])
+                expected[tid] = {"paragraphs": [english, text]}
+            placements.append(dict(anchor(tid), **note, position="after-segment", after=anchor(end), origin_marker=False))
+
+        for i, x in externals:
+            tid = x["anchor"]["target"]
+            parts, texts = [], []
+            for fragment in x["take"]:
+                raw = (ROOT / fragment["path"]).read_bytes()
+                # P identifies a one-based line and a half-open Unicode character range.
+                # Resolve only that range to exact UTF-8; do not normalize line endings.
+                lines = raw.splitlines(keepends=True)
+                line_no, (a, b) = fragment["line"] - 1, fragment["chars"]
+                line = lines[line_no].decode()
+                base = sum(map(len, lines[:line_no]))
+                span = [base + len(line[:n].encode()) for n in (a, b)]
+                value = line[a:b]
+                part = literal(dict(path=fragment["path"], sha256=sha(raw), utf8_range=span), value)
+                self.assertEqual(part["reader_sha256"], fragment["sha256"])
+                parts.append(part)
+                texts.append(value)
+            texts.append(x["reader_addendum"])
+            parts.append(literal(dict(path=selection, sha256=p_pin,
+                                      pointer=f"/other_carriers/{i}/reader_addendum"), texts[-1]))
+            # Adjacent is a local transport witness for the composite, not an approved P/A position.
+            placements.append(dict(anchor(tid), **composite(parts, texts), position="adjacent"))
+            expected[tid] = {"paragraphs": texts}
+
+        with patch.object(pipeline, "_read_master_selection",
+                          return_value={"coverage":"partial", "segments":{}, "placements":placements}):
+            result = pipeline.build_expected_master_artifacts(
+                self.corpus(units), critical_sha256=snap["source_critical_sha256"],
+                translation_snapshot=snap["translation_snapshot_sha256"], preview=True)
+        plain = result["build/master/immortal-defiance.en.txt"].decode()
+        lines = result["build/master/immortal-defiance.bilingual.jsonl"].splitlines()
+        rows = {r["target_segment_id"]: r for r in map(json.loads, lines)}
+        pages = {uid: html.unescape(render_master_chapter(lines, uid).decode()) for uid in units}
+        releases = rows[end]["released_reader_notes"]
+        self.assertEqual([r["origins"] for r in releases], [
+            [{"target_id": x["target"], "source_ids": x["source"]}] for _, x in indexed])
+        self.assertFalse(any("released_reader_notes" in r for t, r in rows.items() if t != end))
+        self.assertNotIn("[Reader note after ", plain)
+        self.assertNotIn("Reader note follows", "".join(pages.values()))
+        self.assertNotIn("--lookup-note", "".join(pages.values()))
+        def paragraphs(note):
+            return [note] if isinstance(note, str) else note["paragraphs"]
+
+        tail_order = [prose[end]["en"]]
+        for (_, x), release in zip(indexed, releases):
+            tid = x["target"]
+            with self.subTest(unmarked_origin=tid):
+                self.assertEqual(release["text"], expected[tid])
+                self.assertEqual(rows[tid]["en"], prose[tid]["en"])
+                self.assertTrue({"reader_note", "reader_notes", "chapter_end_reader_notes"}.isdisjoint(rows[tid]))
+                lookup = html.unescape(lookup_master_note(lines, tid, release["reader_sha256"]).decode())
+                for value in paragraphs(expected[tid]):
+                    self.assertNotIn(value, pages[tid[:9]])
+                    self.assertEqual(lookup.count(value), 1)
+                    tail_order.append(value)
+        for page in [plain, pages[end[:9]]]:
+            offsets = [page.index(value) for value in tail_order]
+            self.assertEqual(offsets, sorted(offsets))
+            for value in tail_order[1:]:
+                self.assertEqual(page.count(value), 1)
+        for _, x in externals:
+            tid = x["anchor"]["target"]
+            with self.subTest(external_composite=tid):
+                self.assertEqual(rows[tid]["reader_note"], expected[tid])
+                for page in (plain, pages[tid[:9]]):
+                    texts = expected[tid]["paragraphs"]
+                    offsets = [page.index(v) for v in [prose[tid]["en"], *texts]]
+                    self.assertEqual(offsets, sorted(offsets))
+                    for v in texts:
+                        self.assertEqual(page.count(v), 1)

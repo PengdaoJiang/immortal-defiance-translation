@@ -61,6 +61,79 @@ class ReaderText(HTMLParser):
 
 
 class ChapterPresentationTests(unittest.TestCase):
+    def test_silent_indexed_note_preserves_ordered_parts_without_origin_markup(self):
+        early, late, origin, at, rows, _ = self.delayed_rows()
+        parts = ['Exact <b>evidence</b> & no added stop', '精确的书面说明']
+        value = {'paragraphs':parts}
+        digest = hashlib.sha256(json.dumps(parts,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+        for earlier in rows[:2]:
+            earlier['reader_note_refs'][0].update(reader_sha256=digest, origin_marker=False)
+        at['released_reader_notes'][0].update(reader_sha256=digest, text=value)
+        early_html = render_master_chapter(lines(rows), early).decode()
+        expected = render_master_chapter(lines([{k:v for k,v in r.items() if k != 'reader_note_refs'}
+                                                for r in rows[:2]]), early).decode()
+        self.assertEqual(early_html, expected)  # not even a neutral mark or hidden spoiler
+        for page in (render_master_chapter(lines(rows), late).decode(),
+                     lookup_master_note(lines(rows), origin['target_segment_id']).decode()):
+            self.assertEqual(page.count('<aside'), 1)
+            self.assertIn('<p>Exact &lt;b&gt;evidence&lt;/b&gt; &amp; no added stop</p><p>精确的书面说明</p>', page)
+            self.assertIn(origin['target_segment_id'],page)
+        for wrong in (0, None, 'false', True):
+            rows[0]['reader_note_refs'][0]['origin_marker'] = wrong
+            with self.subTest(wrong=wrong), self.assertRaisesRegex(PresentationError, 'reference fields'):
+                render_master_chapter(lines(rows), early)
+        rows[0]['reader_note_refs'][0]['origin_marker'] = False
+        for invalid in ({'paragraphs':list(reversed(parts))}, {'paragraphs':parts[:1]},
+                        {'paragraphs':[None, 'note']}, {'paragraphs':parts, 'separator':'invented'}):
+            at['released_reader_notes'][0]['text'] = invalid
+            with self.subTest(invalid=invalid), self.assertRaises(PresentationError):
+                lookup_master_note(lines(rows),origin['target_segment_id'])
+
+    def test_local_composite_notes_are_one_aside_with_separate_paragraphs(self):
+        unit = 'SU-000574'
+        note = {'paragraphs':['One', 'Two', 'Three & four']}
+        body = '<p>One</p><p>Two</p><p>Three &amp; four</p>'
+        for fields in ({'reader_note':note}, {'reader_notes':[note]},
+                       {'chapter_end_reader_notes':[note]}):
+            rows = [heading(unit,'A title'),paragraph(unit,52,'Current prose.', **fields)]
+            page = render_master_chapter(lines(rows),unit).decode()
+            self.assertEqual(page.count('<aside'),1)
+            self.assertEqual(page.count(body),1)
+
+    def test_405p23_exact_approved_note_strong_markup_without_changing_prose(self):
+        base = ROOT / 'data/editorial/m7/reader-notes/v01-v05'
+        a = json.loads((base / 'adjudication/job-01/disposition.json').read_bytes())
+        source = json.loads((ROOT / a['selection']['path']).read_bytes())['visible'][39]
+        start, end = a['reader_sources']['domain_english_utf8_ranges_by_visible_index']['39']
+        note = (ROOT / source['source']['path']).read_bytes()[start:end].decode('utf-8')
+        self.assertEqual(len(note.encode()), 809)
+        self.assertEqual(hashlib.sha256(note.encode()).hexdigest(), source['reader_sha256'])
+        doc = json.loads((ROOT / source['unit']).read_bytes())
+        unit = 'SU-000405'
+        p23 = doc['segments'][22]
+        p30 = doc['segments'][29]
+        ref = {'after_target_id':p30['target_segment_id'], 'after_source_ids':p30['source_paragraph_ids'],
+               'reader_sha256':source['reader_sha256']}
+        release = {'origins':[{'target_id':p23['target_segment_id'], 'source_ids':p23['source_paragraph_ids']}],
+                   'reader_sha256':source['reader_sha256'], 'text':note}
+        rows = [heading(unit, 'Title'), paragraph(unit,23,p23['en'],reader_note_refs=[ref]),
+                paragraph(unit,30,p30['en'],released_reader_notes=[release])]
+        for page in (render_master_chapter(lines(rows),unit).decode(),
+                     lookup_master_note(lines(rows),p23['target_segment_id']).decode()):
+            self.assertEqual(page.count('<strong>'),5)
+            for marked in ('上亿魂幡','魂幡','魂魄','那些魂魄','十二个主魂'):
+                self.assertIn('<strong>' + marked + '</strong>',page)
+            self.assertNotIn('**',page)
+        view = ReaderText()
+        view.feed(render_master_chapter(lines(rows),unit).decode())
+        self.assertEqual(view.fields[1:3],[['p',p23['en']], ['p',p30['en']]])
+        self.assertEqual(view.fields[-1][1], 'Note to ' + p23['target_segment_id'] + ': ' + note.replace('**',''))
+        for row in (paragraph(unit,24,'Other origin.',reader_note=note),
+                    paragraph(unit,23,'Body **not markup**.',reader_note=note + ' Different version.')):
+            page = render_master_chapter(lines([rows[0], row]),unit).decode()
+            self.assertNotIn('<strong>',page)
+            self.assertIn('**魂幡**',page)
+
     def delayed_rows(self, same_chapter=False):
         early = 'SU-001948'
         late = early if same_chapter else 'SU-001949'

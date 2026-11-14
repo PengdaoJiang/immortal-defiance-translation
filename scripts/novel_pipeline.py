@@ -66,8 +66,10 @@ except ModuleNotFoundError:  # Direct execution: python scripts/novel_pipeline.p
 
 try:
     from scripts.translation_presentation import PresentationError, validate_presentation
+    from scripts.master_note_text import note_digest, note_parts
 except ModuleNotFoundError:  # Direct execution: python scripts/novel_pipeline.py
     from translation_presentation import PresentationError, validate_presentation
+    from master_note_text import note_digest, note_parts
 
 TASK_RECEIPT_CONTEXT_POLICIES = _pipeline_governance.TASK_RECEIPT_CONTEXT_POLICIES
 TASK_RECEIPT_HEADER = _pipeline_governance.TASK_RECEIPT_HEADER
@@ -1664,6 +1666,7 @@ def build_input_fingerprint(
         LOCAL_MASTER_CHECKSUMS_PATH,
         ROOT / "data/editorial/m7/reader-notes.json",
         Path(__file__).with_name("translation_presentation.py").resolve(),
+        Path(__file__).with_name("master_note_text.py").resolve(),
         Path(__file__).with_name("read_master_chapter.py").resolve(),
         FINAL_QA_PATH,
         TRANSLATION_ISSUES_PATH,
@@ -1915,7 +1918,8 @@ def build_input_fingerprint(
     if (ROOT / "data/editorial/m7/reader-notes.json").is_file():
         _, placed = _master_reader_notes(preview=True)
         paths.extend(_master_note_domain_path(name) for name in {
-            row["source"]["path"] for rows in placed.values() for row in rows
+            part["source"]["path"] for rows in placed.values() for row in rows
+            for part in row.get("parts", [row])
         })
     if master_root.exists():
         paths.extend(sorted(path for path in master_root.rglob("*") if path.is_file()))
@@ -18613,6 +18617,21 @@ def _master_hex(value):
     return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
 
 
+def _master_validate_note_source(ref, key):
+    if (not isinstance(ref, dict) or not {"path", "sha256"} <= ref.keys()
+            or set(ref) - {"path", "sha256", "pointer", "utf8_range"} or not _master_hex(ref["sha256"])):
+        raise PipelineError(f"invalid master reader-note origin: {key}")
+    _master_note_domain_path(ref["path"])
+    if "pointer" in ref and (not isinstance(ref["pointer"], str) or not ref["pointer"].startswith("/")
+                             or re.search(r"~(?![01])", ref["pointer"])):
+        raise PipelineError(f"invalid reader-note JSON pointer: {key}")
+    if "utf8_range" in ref:
+        span = ref["utf8_range"]
+        if (not isinstance(span, list) or len(span) != 2 or not all(type(i) is int for i in span)
+                or not 0 <= span[0] < span[1]):
+            raise PipelineError(f"invalid reader-note UTF-8 range: {key}")
+
+
 def _master_reader_notes(*, preview: bool):
     selection = _read_master_selection()
     coverage = selection.get("coverage")
@@ -18629,11 +18648,19 @@ def _master_reader_notes(*, preview: bool):
     if not isinstance(placements, list):
         raise PipelineError("master note placements must be an array")
     for row in placements:
-        required = {"target_id", "source_ids", "en_sha256", "reader_sha256", "source", "position"}
-        if not isinstance(row, dict) or set(row) != (
-                required | {"after"} if row.get("position") == "after-segment" else required):
+        if not isinstance(row, dict):
             raise PipelineError("invalid master reader-note placement fields")
-        key, ids, ref = row["target_id"], row["source_ids"], row["source"]
+        required = {"target_id", "source_ids", "en_sha256", "reader_sha256", "position",
+                    "parts" if "parts" in row else "source"}
+        if row.get("position") == "after-segment":
+            required.add("after")
+            if "origin_marker" in row:
+                if row["origin_marker"] is not False:
+                    raise PipelineError("origin_marker override must be false")
+                required.add("origin_marker")
+        if set(row) != required:
+            raise PipelineError("invalid master reader-note placement fields")
+        key, ids = row["target_id"], row["source_ids"]
         if (not isinstance(key, str) or not re.fullmatch(r"(?:SU-[0-9]{6}-(?:H|T[0-9]{4})|META-EN-T[0-9]{4})", key)
                 or not isinstance(ids, list) or not ids or not all(isinstance(i, str) and i for i in ids)
                 or len(set(ids)) != len(ids) or not _master_hex(row["en_sha256"])
@@ -18652,18 +18679,14 @@ def _master_reader_notes(*, preview: bool):
                                for i in ids_after)
                     or len(set(ids_after)) != len(ids_after) or not _master_hex(after["en_sha256"])):
                 raise PipelineError(f"invalid reader-note release anchor: {key}")
-        if (not isinstance(ref, dict) or not {"path", "sha256"} <= ref.keys()
-                or set(ref) - {"path", "sha256", "pointer", "utf8_range"} or not _master_hex(ref["sha256"])):
-            raise PipelineError(f"invalid master reader-note origin: {key}")
-        _master_note_domain_path(ref["path"])
-        if "pointer" in ref and (not isinstance(ref["pointer"], str) or not ref["pointer"].startswith("/")
-                                 or re.search(r"~(?![01])", ref["pointer"])):
-            raise PipelineError(f"invalid reader-note JSON pointer: {key}")
-        if "utf8_range" in ref:
-            span = ref["utf8_range"]
-            if (not isinstance(span, list) or len(span) != 2 or not all(type(i) is int for i in span)
-                    or not 0 <= span[0] < span[1]):
-                raise PipelineError(f"invalid reader-note UTF-8 range: {key}")
+        if "parts" in row:
+            parts = row["parts"]
+            if (not isinstance(parts, list) or len(parts) < 2
+                    or not all(isinstance(part, dict) and set(part) == {"source", "reader_sha256"}
+                               and _master_hex(part["reader_sha256"]) for part in parts)):
+                raise PipelineError(f"invalid ordered reader-note parts: {key}")
+        for part in row.get("parts", [row]):
+            _master_validate_note_source(part["source"], key)
         if any(old["reader_sha256"] == row["reader_sha256"] for old in grouped[key]):
             raise PipelineError(f"duplicate note on anchor: {key}")
         grouped[key].append(row)
@@ -18672,6 +18695,12 @@ def _master_reader_notes(*, preview: bool):
 
 def _master_external_text(row, cache):
     """Read only explicitly selected bytes, never infer reader prose from editorial records."""
+    if "parts" in row:
+        value = {"paragraphs": [_master_external_text(dict(part, target_id=row["target_id"]), cache)
+                                for part in row["parts"]]}
+        if note_digest(value) != row["reader_sha256"]:
+            raise PipelineError(f"ordered reader-note text drift at {row['target_id']}")
+        return value
     ref = row["source"]
     path = ref["path"]
     try:
@@ -18729,6 +18758,7 @@ def build_expected_master_artifacts(
     releases = defaultdict(list)
     pending = {}
     released = set()
+    origin_order = {}
     for origin, placements in placed.items():
         for choice in placements:
             if choice["position"] != "after-segment":
@@ -18764,13 +18794,17 @@ def build_expected_master_artifacts(
                 after = placement["after"]
                 digest = placement["reader_sha256"]
                 pending[(target_id, digest)] = value
+                origin_order.setdefault(target_id, len(origin_order))
                 withheld.append(value)
-                refs.append({"after_target_id": after["target_id"], "after_source_ids": after["source_ids"],
-                             "reader_sha256": digest})
+                ref = {"after_target_id": after["target_id"], "after_source_ids": after["source_ids"],
+                       "reader_sha256": digest}
+                if "origin_marker" in placement:
+                    ref["origin_marker"] = False
+                refs.append(ref)
             else:
                 (delayed if placement["position"] == "chapter-end" else notes).append(value)
-        combined = [n.strip() for n in notes + delayed + withheld]
-        if len(set(combined)) != len(combined) or any(n in english for n in combined):
+        combined = [tuple(p.strip() for p in note_parts(n)) for n in notes + delayed + withheld]
+        if len(set(combined)) != len(combined) or any("\n\n".join(parts) in english for parts in combined):
             raise PipelineError(f"duplicate or already embedded reader note: {target_id}")
         fields = ({"reader_note": notes[0]} if len(notes) == 1
                   else {"reader_notes": notes} if notes else {})
@@ -18790,9 +18824,15 @@ def build_expected_master_artifacts(
         local_notes = fields.get("reader_notes", []) + fields.get("chapter_end_reader_notes", [])
         if "reader_note" in fields:
             local_notes = local_notes + [fields["reader_note"]]
-        already = {v.strip() for v in local_notes}
+        already = {tuple(p.strip() for p in note_parts(v)) for v in local_notes}
         forwarded = {ref["reader_sha256"] for ref in fields.get("reader_note_refs", [])}
-        for choice in releases[target_id]:
+        choices = releases[target_id]
+        # Indexed entries are ordered by their actual book anchors, not the order
+        # in which independent volume selections happened to reach the installer.
+        indexed = iter(sorted((c for c in choices if c.get("origin_marker") is False),
+                              key=lambda c: origin_order.get(c["target_id"], -1)))
+        for slot in choices:
+            choice = next(indexed) if slot.get("origin_marker") is False else slot
             after = choice["after"]
             origin = choice["target_id"]
             digest = choice["reader_sha256"]
@@ -18802,21 +18842,25 @@ def build_expected_master_artifacts(
                 raise PipelineError(f"reader-note release precedes origin: {origin} -> {target_id}")
             value = pending.pop((origin, digest))
             if digest not in batches:
-                if digest in forwarded or value.strip() in already or value.strip() in english:
+                key = tuple(p.strip() for p in note_parts(value))
+                if digest in forwarded or key in already or "\n\n".join(key) in english:
                     raise PipelineError(f"duplicate or already embedded release note: {target_id}")
-                already.add(value.strip())
+                already.add(key)
                 batches[digest] = {"origins": [], "reader_sha256": digest, "text": value}
+            elif batches[digest]["text"] != value:
+                raise PipelineError(f"ambiguous single/composite release text: {target_id}")
             batches[digest]["origins"].append({"target_id": origin, "source_ids": choice["source_ids"]})
         fields["released_reader_notes"] = list(batches.values())
 
     def append_adjacent(fields):
         for release in fields.get("released_reader_notes", []):
             origins = ", ".join(o["target_id"] for o in release["origins"])
-            english_blocks.append(f"Reader note ({origins}): " + release["text"])
+            english_blocks.append(f"Reader note ({origins}): " + "\n\n".join(note_parts(release["text"])))
         for note in fields.get("reader_notes", [fields["reader_note"]] if "reader_note" in fields else []):
-            english_blocks.append("Reader note: " + note)
+            english_blocks.append("Reader note: " + "\n\n".join(note_parts(note)))
         for ref in fields.get("reader_note_refs", []):
-            english_blocks.append("[Reader note after " + ref["after_target_id"] + ".]")
+            if ref.get("origin_marker", True):
+                english_blocks.append("[Reader note after " + ref["after_target_id"] + ".]")
     metadata_source = build_metadata_source(corpus)
     metadata_document = load_json(METADATA_TRANSLATION_PATH)
     metadata_segments = metadata_document.get("segments")
@@ -18977,7 +19021,7 @@ def build_expected_master_artifacts(
                 )
                 target_segment_count += 1
             for anchor, note in end_notes:
-                english_blocks.append(f"Chapter-end note ({anchor}): " + note)
+                english_blocks.append(f"Chapter-end note ({anchor}): " + "\n\n".join(note_parts(note)))
 
     # A scoped preview may omit other chapters, but must not lose an anchor in
     # the selected chapter(s). All metadata is part of every canonical preview.
