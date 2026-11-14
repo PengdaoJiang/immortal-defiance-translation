@@ -1,0 +1,13 @@
+# Actual thirteen whole metadata selection
+
+All thirteen real whole manifest/QA/status_commit selections plus actual V07 narrow successor pass metadata compatibility under currently installed reuse_kernel and m6_final_reuse validator-applicability predicates. V09 installation cut resolved to e5a497a4f33c640867083e2f1548edf8c0056410; no thirteenth approval fabricated. Twelve earlier selections are inherited unchanged.
+
+Verified actual manifest/QA SHA relations, scope/order, full approved QA rows, all original status TSV payload identities at exact selected commits, V07 whole+successor relationships, exact current package final_stage matches, and ordered2079-unit partition/120697 total paragraphs from retained QA reports. Compared historical validator AST/presentation dependency to current installed code using the exact pure installed applicability function. All thirteen manifests/QA (including successor) match committed originals at observed HEAD d9ba7da89c8349a19587f58bd7031c6b73cfc4b7. This observed HEAD is NOT selected as final freeze HEAD.
+
+Selected source-index539241-byte SHA and exact two historical provenance original bytes verified. This inspected the certified index and historical evidence only, not source bodies. META current package remains approved; its actual full metadata/receipt validation remains in final entry, not newly claimed here.
+
+FINAL_INPUT_TEMPLATE_NOT_EXECUTABLE.json includes exact thirteen selectors, V07 successor, source-index address/SHA, existing exact historical proofs and sole formal writer. expected_head is deliberately null. Parent must supply actual final committed HEAD AFTER backup/checkpoint arrangements, then compute template's final input SHA. Do not pass this null template to final prepare or treat its current hash as final input identity.
+
+The actual kernel loop prefix was executed only up to target payload comparison; target/source/capture not called. Current2079 payload identity, complete target capture/2083 archive members, global status-target relations, metadata, issues, selected real receipt validation, guarded source basis/code/worktree drift, archive bytes and PROJECT final acceptance remain mandatory in real bounded final entry. Prior QA reuse is not a new QA pass and does not certify unexamined future changes. No final freeze/status/QA/build/install/commit/upload performed.
+
+Evidence: THIRTEEN_SELECTION.json, METADATA_RESULTS.json, APPLICABILITY_RESULTS.json; reproducible bounded scripts inspect_thirteen.py and check_metadata_applicability.py. Existing earlier frozen partial selection/review files were not modified.
