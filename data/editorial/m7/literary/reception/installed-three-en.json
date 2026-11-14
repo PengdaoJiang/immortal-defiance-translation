@@ -1,0 +1,92 @@
+{
+  "operation": "install-successor",
+  "writer_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "request": {
+    "path": "data/editorial/m7/literary/reception/three-en-request.json",
+    "sha256": "1D2C3FC949654AAE0A0FEFF8A733FF1072A78915FFAA485BC48F1519052A0478"
+  },
+  "expected_head": "5661e962a21c1ec47abcc59192310c72d5ab2974",
+  "execution_entry": {
+    "path": "docs/workflow/continuation-20260919.md",
+    "bytes": 326756,
+    "sha256": "50F241E7B60D72B84D3DC7BB3497C3B0314A60D8F1D0C5FF5205C600652A6B15"
+  },
+  "code": [
+    {
+      "path": "scripts/novel_pipeline.py",
+      "bytes": 1405893,
+      "sha256": "CD27E29C2FD5AFD831F487066755B9C85ADA29D7F7EB9CD2E10FCF90294B759E"
+    },
+    {
+      "path": "data/editorial/m7/technical/final-reception/check_current.py",
+      "bytes": 34409,
+      "sha256": "BA233E176F1A6F51DBD9D820CBD986A74075D5AF012173FFF629571C866F88FC"
+    },
+    {
+      "path": "data/editorial/m7/technical/final-reception/write_steps.py",
+      "bytes": 36566,
+      "sha256": "1F7C0BEA5C849B68EA13754D44DF93FDD2696F04BC13B477DEEFAD3EFBF2EB0D"
+    }
+  ],
+  "scope": "actual deterministic operation; no new literary role/approval inferred",
+  "generated_at": "2026-11-14T03:04:15.592840+00:00",
+  "facts": {
+    "source_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+    "translation_snapshot_sha256": "9140D45C3BAE345CA67331DBB1DCAA0E275A011364C59B9E675ED9E5DB01A809",
+    "current_target_tree_sha256": "E0866A03C0C2A0D05F356B9941333A765D87A7F5189E8684DA1DA3DB7CF024A5",
+    "historical_M6_target_tree_sha256": "CDE20DE6CADB2283C6C0F0F3B9BDDCB7A6596353AB6301F4D88BB0094A1C05D6",
+    "current_checks": {
+      "current_translation_qa_valid": true,
+      "current_source_units_approved": true,
+      "current_metadata_approved": true,
+      "translation_issue_ledger_valid": true,
+      "no_unresolved_high_severity_target_text_blockers": true
+    },
+    "source_units": 2079,
+    "source_paragraphs": 120697,
+    "metadata_items": 23,
+    "installed_scoped_qa": {
+      "valid": true,
+      "units": 3,
+      "paragraphs": 169,
+      "errors": []
+    },
+    "current_local_chains_accepted": true,
+    "current_local_chain_count": 2,
+    "complete_historical_package_responsibility": true,
+    "new_M6_approval": false,
+    "M7_master_accepted": false
+  },
+  "before": {
+    "data/governance/task-receipts.tsv": "26BE461205E6BFD65A060AF271D1B4A073E36266A148A565EE227C1B7123E67D",
+    "translation/en/units/SU-000920.json": "6ADBB59B208DCD99C17BDFD1A27EF91C4EE3CB855746D3184A792D443239AE63",
+    "translation/en/units/SU-001761.json": "976175685C3DCAAA306E28851E572CEEF044A5215710521EAB80D1AF72A7C28E",
+    "translation/en/units/SU-001740.json": "A8F8310809ED2C8EEBCB894C5A819E25DA9AC340C3046904112B2BBABB77E1A7",
+    "data/editorial/m7/literary/reception/installed-three-en.json": null
+  },
+  "outputs": [
+    {
+      "path": "data/governance/task-receipts.tsv",
+      "bytes": 2101378,
+      "sha256": "386F6B38C50B155CDEC6EB18AEF9649A4CDE1BF18C723CE33D9F4854FEE8208B"
+    },
+    {
+      "path": "translation/en/units/SU-000920.json",
+      "bytes": 19239,
+      "sha256": "64912248F193455A2EC62DCF4E24130B2F02B65422F0983C72ED9AB489C9CB57"
+    },
+    {
+      "path": "translation/en/units/SU-001740.json",
+      "bytes": 18777,
+      "sha256": "7D620A578DF7DFC74B4D12D7A0E672FCAB08C28575354CFA81552AD27D43CAB4"
+    },
+    {
+      "path": "translation/en/units/SU-001761.json",
+      "bytes": 18729,
+      "sha256": "7CF9F4B5A7A6EDBB913355329A8DF68CC436B0A6A3535C29490EB7E9F05C1F50"
+    }
+  ],
+  "immutable_read_set_files": 2228,
+  "immutable_read_set_sha256": "FA162BDCC3491B44018352A026018403FF7A38DE036F147EA725AA0370832763",
+  "literary_content_or_receipt_authored": false
+}

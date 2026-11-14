@@ -1,0 +1,110 @@
+{
+  "operation": "install-successor",
+  "writer_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "expected_head": "5661e962a21c1ec47abcc59192310c72d5ab2974",
+  "execution_entry": {
+    "path": "docs/workflow/continuation-20260919.md",
+    "bytes": 326756,
+    "sha256": "50F241E7B60D72B84D3DC7BB3497C3B0314A60D8F1D0C5FF5205C600652A6B15"
+  },
+  "code": [
+    {
+      "path": "scripts/novel_pipeline.py",
+      "bytes": 1405893,
+      "sha256": "CD27E29C2FD5AFD831F487066755B9C85ADA29D7F7EB9CD2E10FCF90294B759E"
+    },
+    {
+      "path": "data/editorial/m7/technical/final-reception/check_current.py",
+      "bytes": 34409,
+      "sha256": "BA233E176F1A6F51DBD9D820CBD986A74075D5AF012173FFF629571C866F88FC"
+    },
+    {
+      "path": "data/editorial/m7/technical/final-reception/write_steps.py",
+      "bytes": 36566,
+      "sha256": "1F7C0BEA5C849B68EA13754D44DF93FDD2696F04BC13B477DEEFAD3EFBF2EB0D"
+    }
+  ],
+  "before": {
+    "data/governance/task-receipts.tsv": "26BE461205E6BFD65A060AF271D1B4A073E36266A148A565EE227C1B7123E67D",
+    "translation/en/units/SU-000920.json": "6ADBB59B208DCD99C17BDFD1A27EF91C4EE3CB855746D3184A792D443239AE63",
+    "translation/en/units/SU-001761.json": "976175685C3DCAAA306E28851E572CEEF044A5215710521EAB80D1AF72A7C28E",
+    "translation/en/units/SU-001740.json": "A8F8310809ED2C8EEBCB894C5A819E25DA9AC340C3046904112B2BBABB77E1A7",
+    "data/editorial/m7/literary/reception/installed-three-en.json": null
+  },
+  "result_path": "data/editorial/m7/literary/reception/installed-three-en.json",
+  "current_successors": [],
+  "inputs": {
+    "groups": [
+      {
+        "delta": {
+          "path": "data/editorial/m7/literary/producer/proposed-changes.json",
+          "bytes": 2000,
+          "sha256": "11FC8FFC7D966253CAB4741E592ECD09915550DAF5F9E6D9A96FC2A480802BC7"
+        },
+        "receipt_candidate": {
+          "path": "data/editorial/m7/literary/reception/receipt-candidate.tsv",
+          "bytes": 1874,
+          "sha256": "0F53051FB0EBB4EC9E865ECB5C072351A2253173B4EC77C6508AF2623A2FED07"
+        },
+        "receipts": {
+          "producer_receipt_id": "RCP-20261114-0007",
+          "review_receipt_id": "RCP-20261114-0008",
+          "adjudication_receipt_id": "RCP-20261114-0009",
+          "dossier_path": "data/editorial/m7/literary/producer/producer-dossier.md"
+        },
+        "role_locks": {
+          "producer": {
+            "path": "data/editorial/m7/literary/producer/output-locks.json",
+            "bytes": 1216,
+            "sha256": "0FC511C5C1083B0E879B6FA499CAF154B459D4EB3D486539C442C87069479A45"
+          },
+          "counter-reviewer": {
+            "path": "data/editorial/m7/literary/counter/job-01/output-locks.json",
+            "bytes": 1474,
+            "sha256": "78C102B70227CBBC2CA716FC5A3A321F498479DBB8A52F923E5AC9139DC36B2D"
+          },
+          "adjudicator": {
+            "path": "data/editorial/m7/literary/adjudication/output-locks.json",
+            "bytes": 1807,
+            "sha256": "DE772B0A9B5EC14667BC4C75BFFBE6B0769379FA7431294CFF27B17FE36B4658"
+          }
+        }
+      },
+      {
+        "delta": {
+          "path": "data/editorial/m7/literary/su1740/producer/job-01/proposed-changes.json",
+          "bytes": 1606,
+          "sha256": "1765C92F376A9EFEF6736062641E0B4517A989558CD070CCB3250A430F0B6284"
+        },
+        "receipt_candidate": {
+          "path": "data/editorial/m7/literary/su1740/reception/receipt-candidate.tsv",
+          "bytes": 1760,
+          "sha256": "BDCC92BA09217EBD3880960C42C407B42D340BFD13990A4C9F61D6150D02961C"
+        },
+        "receipts": {
+          "producer_receipt_id": "RCP-20261114-0010",
+          "review_receipt_id": "RCP-20261114-0011",
+          "adjudication_receipt_id": "RCP-20261114-0012",
+          "dossier_path": "data/editorial/m7/literary/su1740/producer/job-01/producer-dossier.md"
+        },
+        "role_locks": {
+          "producer": {
+            "path": "data/editorial/m7/literary/su1740/producer/job-01/output-locks.json",
+            "bytes": 1411,
+            "sha256": "09798C19B7AF9C545460DB7C6CB55A28444BD19892CAEAD550AD2ADA2901A34F"
+          },
+          "counter-reviewer": {
+            "path": "data/editorial/m7/literary/su1740/counter/job-01/output-locks.json",
+            "bytes": 1385,
+            "sha256": "68EBE05E70853552A10096F716A4ADCB45CE9EABFCD768E59C172BC8498341AD"
+          },
+          "adjudicator": {
+            "path": "data/editorial/m7/literary/su1740/adjudication/job-01/output-locks.json",
+            "bytes": 1765,
+            "sha256": "65383483E4942CD2D590AD9D7AEADC3C20E5A3EF3AD0D30F9E3A31524BA0E22A"
+          }
+        }
+      }
+    ]
+  }
+}
