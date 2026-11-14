@@ -1,0 +1,64 @@
+{
+  "role": "final-adjudicator",
+  "adjudicator_task_id": "01a1d7da-5817-7100-a3f2-d127129a152d",
+  "producer_task_id": "/root/m7_notes_opening",
+  "counter_reviewer_task_id": "/root/m7_notes_opening_c",
+  "formal_writer_task_id": "01a0b8cd-4168-7bb2-a7fd-afa33b150d85",
+  "basis_commit": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+  "scope": "M7 reader notes for SU-000001..SU-000457 and all 23 TR-META items; existing SU216 title presentation",
+  "status": "finally adjudicated for scoped local integration",
+  "literary_holds": [],
+  "selection": {
+    "path": "data/editorial/m7/reader-notes/v01-v05/producer/selection.json",
+    "sha256": "3a2521a034095fddb87bcfc75c60838404436fa2818c414b8d93656718bd0280",
+    "accept_origins": "/visible",
+    "accept_ancillary": "/other",
+    "accept_metadata": "/metadata",
+    "order": "source order; preserve it for distinct reader texts due at the same boundary"
+  },
+  "text_successor": {
+    "path": "data/editorial/m7/reader-notes/v01-v05/producer-r2/delta.json",
+    "sha256": "43bd125bb2833e901e276378afa3fbef9d859c44f9dcf42ce87a7e15bc0bd77e",
+    "accept_once": "/replaces/0",
+    "origin_row": "/visible/51",
+    "reader_pointer": "/replaces/0/candidate_english",
+    "reject_reader_sha256": "61f6054f0078f454831478bd9d41ee3e2237cac1ea12ae2ae49e30c8fe3e7419",
+    "accept_reader_sha256": "0538e74f2a3c232209488e2446985158b5c33f387945c1e39aab45ca8b176072",
+    "utf8_bytes": 724
+  },
+  "reader_sources": {
+    "segment_notes": "For every row with source_pointer, take the complete decoded string from unit at source_pointer. Bind the unit file hash from its selected volume_basis manifest payload.",
+    "domain_english": "For the following zero-based visible indices use the row's source.path and source.sha256 with the indicated half-open UTF-8 byte range of that exact file.",
+    "domain_english_utf8_ranges_by_visible_index": {
+      "24": [52036, 52665],
+      "32": [11213, 11712],
+      "33": [32272, 32897],
+      "34": [35869, 36416],
+      "39": [27592, 28401],
+      "47": [26627, 27030],
+      "48": [27032, 27506],
+      "49": [27508, 28064],
+      "55": [19341, 19850]
+    },
+    "new_english_P1": "Rows 26, 27, 28, 29, 30, 46 and 50 use the complete decoded /visible/{index}/candidate_english in selection.path. Row 31 uses /visible/28/candidate_english with its own origin. Row 51 uses text_successor only.",
+    "preserve": "Check reader_sha256 and utf8_bytes on the decoded value or exact byte excerpt, using the successor fields for row 51. Retain all source Chinese and interpret the strong markers within row 39 as emphasis."
+  },
+  "sequential_disclosure": {
+    "accept_P2_pointer_in_text_successor_file": "/disclosure/delays",
+    "accept_all_P2_delay_indices_inclusive": [0, 17],
+    "add_C2": {
+      "path": "data/editorial/m7/reader-notes/v01-v05/counter-r2/input-and-disposition.json",
+      "sha256": "91f089f3b50aa9e57ccf16d9f88dd33ca0004066de7c2d1430e15e822136a95b",
+      "pointer": "/placement_disposition/C2_additional_condition_for_A",
+      "origin": "SU-000369-T0049",
+      "after": {"target_id": "SU-000374-T0018", "source_ids": ["SU-000374-P0018"], "en_sha256": "032fde6435343a22b445276faa69a8b42452dd32f3592ef4d2e3d8cbd501a03f"}
+    },
+    "original_attachment": "Every origin retains its actual target_id, source_paragraph_ids and complete en hash. Lookup by each origin is available offline, including before the disclosure boundary.",
+    "delayed": "For each listed origin emit position after-segment. Resolve after_paragraph to the actual later segment and bind its target_segment_id, source_paragraph_ids, and boundary_en_sha256 as after.target_id, after.source_ids, after.en_sha256. Check the complete critical paragraph against boundary_critical_sha256. Display after the entire later paragraph; only a neutral lookup marker at origin.",
+    "default": "All 35 other origins allow adjacent display after the complete original paragraph. For the current master interface use segments for 26 adjacent whole segment notes, placements for all 18 domain attachments and the 12 delayed whole segment notes. Emit each origin once across both collections.",
+    "shared": "Rows 28 and 31 have two separately usable original references. At SU-000365-T0003 group the common reader SHA cd5c8b6da804041a00f6d919f4801264428522055333b949a841c7ad6967bb40 into one printed note identifying both origins. Rows 17 and 18 both fall due at SU-000108-T0025 and print as two distinct notes.",
+    "later_endnotes": "A genuinely later separate endnotes placement satisfying every threshold is also literarily acceptable. An early individual chapter must support deliberate local consultation without loading the later note in its normal reading stream."
+  },
+  "presentation_authority_pointer_in_text_successor_file": "/presentation_authority",
+  "counts": {"origin_references": 56, "distinct_reader_texts": 55, "distinct_new_english": 8, "delayed_boundary_groups": 19, "delayed_origins": 21, "adjacent_origins": 35, "metadata_additions": 0, "italic_title_runs": 4}
+}

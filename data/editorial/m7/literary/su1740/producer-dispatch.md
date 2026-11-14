@@ -1,0 +1,7 @@
+# M7 局部后继：谢青说出的结局
+
+本机唯一正式写手 01a0b8cd-4168-7bb2-a7fd-afa33b150d85 于用户原消息 01a1d7b7-c152-7a23-829a-a8206483cc95 获准完成M7本地即停。你是新发现的单段后继实际独立文学P。M6已接受，基点 f4c902e75c1f226fde45d24832091b477adb6bd8，初次M7正文总校已裁920T33/1761T49，不属于此次范围，也不需重审。本点在读者注反审中发现，但只是正文问题，不假造脚注修补。
+
+完整读 translation/en/units/SU-001740.json 的谢青发言和必要相邻现场，对照 data/source/history/paragraphs-BFB1F7BD9B4C.jsonl 中 1740P34–35、相关实际谓语/指代，不只扫词频，另查必要的 V11 局部P/C/A和全卷有效责任（见 data/editorial/m6/project-20261114/actual-freeze-input.json 的 V11 实际根，若有相反旧裁准确处置）。原句末为“若我不死，他们会死……”；当前英句只到“they will...”，次段“师尊会死……”另有主语。请以最小必要的整字段后值恢复说出来的威胁，保谢青语气、停顿/未结束引语、两魄指称与次段不混；若有充分文本理由反对修也如实给出。不再选其他段。单独新实读本书材料，不参考已有英译、平台或外网。
+
+只写本 job producer-dossier.md、proposed-changes.json、input-manifest.json、output-locks.json。若修改，采用现有 data/editorial/m7/literary/producer/proposed-changes.json 的字段形状（自真实 thread.started id、M6 baseline commit/tree、单个 change 的 source_paragraph_id,target_segment_id,source_line,source_paragraph_critical_sha256,path,base_file_sha256,pointer,before,after）；issued as one new M7/PROJECT supplement, not a new global reading or re-sign. 单元1740未被前两改触动；局部旧源/目标全字段真哈希独立核。读者文案只在精确 after，不要动正式树或前稿。P dossier应有单独行 subject_sha256: HASH （本次单项delta原字节SHA，大写）及 input_manifest: 项目相对路径；内容要交代实际现场、负责范围、确切必要与既有工作继承。输出锁含 role=producer,task_id,stage=M7,scope_id=PROJECT,status=completed,frozen=true,context_policy和实际阅读限度、subject_sha256,确认、 outputs(path bytes sha256)。回读首次冻结并报告真实身份/自SHA；不派生、互投、改代码/正式档、收据、Git或外发。
