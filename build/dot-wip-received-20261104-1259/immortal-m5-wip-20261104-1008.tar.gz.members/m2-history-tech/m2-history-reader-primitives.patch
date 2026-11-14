@@ -1,0 +1,232 @@
+--- a/scripts/novel_pipeline.py
++++ b/scripts/novel_pipeline.py
+@@ -13258,32 +13258,65 @@
+ 
+ def _m2_source_predecessor_corpus(
+     corpus: Corpus, critical_sha256: str, receipts: dict[str, Any],
+-    source_inputs: tuple[Path, Path, Path], *, prior_critical_sha256: str,
++    source_inputs: tuple[Any, Any, Any], *, prior_critical_sha256: str,
++    evidence_view: Any = None,
+ ) -> tuple[Corpus, str]:
+-    """Select the exact old source only after the actual source/M1 precheck.
++    """Reconstruct old source from exact locked bytes, never from a search.
+ 
+-    This returns data for historical validation, not a guard result or a new
+-    M2/M3/M4 acceptance. Callers must still validate all signed old controls.
++    The strict actual source/M1 precheck is mandatory; this is not acceptance.
++    When supplied, the same-root pinned view owns all historical source reads.
+     """
+-    if (not isinstance(source_inputs, tuple) or len(source_inputs) != 3
+-            or any(not isinstance(path, _NativePath) or not path.resolve().is_relative_to(ROOT.resolve())
+-                   or not path.is_file() for path in source_inputs)):
+-        raise PipelineError("M2 source predecessor requires the exact three source evidence paths")
+-    witness = load_json(source_inputs[0])
++    if evidence_view is None:
++        if (not isinstance(source_inputs, tuple) or len(source_inputs) != 3
++                or any(not isinstance(path, _NativePath) or not path.resolve().is_relative_to(ROOT.resolve())
++                       or not path.is_file() for path in source_inputs)):
++            raise PipelineError("M2 source predecessor requires the exact three source evidence paths")
++        witness = load_json(source_inputs[0])
++    else:
++        if __package__:
++            from . import editorial_delta as editorial
++        else:
++            import editorial_delta as editorial
++        if (type(evidence_view) not in {editorial.PinnedEditorialView, editorial.GitPinnedEditorialView}
++                or evidence_view._root != _NativePath(ROOT).resolve()
++                or not isinstance(source_inputs, tuple) or len(source_inputs) != 3):
++            raise PipelineError("M2 historical source requires an exact same-root pinned view")
++        def read_locked(ref):
++            if (not isinstance(ref, dict) or set(ref) != {"path", "sha256"}
++                    or not isinstance(ref.get("sha256"), str)
++                    or not re.fullmatch(r"[A-F0-9]{64}", ref["sha256"])):
++                raise PipelineError("M2 historical source requires exact locked references")
++            raw = evidence_view.read_bytes(ref["path"])
++            if sha256_bytes(raw) != ref["sha256"]:
++                raise PipelineError("M2 historical source bytes differ from their lock")
++            return raw
++        evidence_view.verify()
++        witness = json.loads(read_locked(source_inputs[0]))
+     if (witness.get("before_critical_sha256") != prior_critical_sha256
+             or witness.get("after_critical_sha256") != critical_sha256
+             or prior_critical_sha256 == critical_sha256):
+         raise PipelineError("M2 source predecessor old/new critical binding differs")
+     # Never replace this real precheck with a boolean or validator callback.
+-    _m1_source_successor_reconstructor(corpus, receipts, source_inputs)
++    if evidence_view is None:
++        _m1_source_successor_reconstructor(corpus, receipts, source_inputs)
++    else:
++        _m1_source_successor_reconstructor(corpus, receipts, source_inputs, evidence_view=evidence_view)
+     config = load_config()
+     _, _, lines, _ = read_and_validate_baseline(config)
+     before_ref = witness["before_ledgers"]["data/editorial/patches.json"]
+-    before_path = _m2_locked_reference(before_ref)
+-    records, _ = apply_patches(lines, {**config, "patches_path": before_path.relative_to(ROOT).as_posix()})
++    if evidence_view is None:
++        before_path = _m2_locked_reference(before_ref)
++        records, _ = apply_patches(lines, {**config, "patches_path": before_path.relative_to(ROOT).as_posix()})
++        critical_bytes = source_inputs[2].read_bytes()
++    else:
++        issue_ref = witness["before_ledgers"]["data/editorial/issues.tsv"]
++        records, _ = _apply_patch_document(lines, config, json.loads(read_locked(before_ref)), read_locked(issue_ref))
++        critical_bytes = read_locked(source_inputs[2])
+     raw = ("\r\n".join(record.text for record in records) + "\r\n").encode("utf-8")
+-    if (sha256_bytes(raw) != prior_critical_sha256 or source_inputs[2].read_bytes() != raw):
++    if sha256_bytes(raw) != prior_critical_sha256 or critical_bytes != raw:
+         raise PipelineError("M2 source predecessor standard reconstruction differs from the exact old critical")
++    if evidence_view is not None:
++        evidence_view.verify()
+     return segment_corpus(records, lines, config), prior_critical_sha256
+ 
+ 
+@@ -13326,35 +13359,59 @@
+ 
+ 
+ def _m2_source_generated_metadata(
+-    old_corpus: Corpus, corpus: Corpus, old_critical_path: Path,
++    old_corpus: Corpus, corpus: Corpus, old_critical_path: Path | None = None,
++    *, evidence_view: Any = None, metadata_refs: dict[str, dict[str, str]] | None = None,
+ ) -> list[dict[str, str]]:
+-    """Check exactly the two standard metadata projections; write nothing."""
+-    def projection(path: Path, records: Any) -> str:
+-        path = path.resolve()
+-        if not path.is_relative_to(ROOT.resolve()) or not path.is_file():
+-            raise PipelineError("M2 generated-source witness path is missing or outside the workspace")
++    """Check standard projections against explicit locked originals; write nothing."""
++    def projection(raw: bytes, records: Any, label: str) -> str:
++        handle = io.BytesIO(raw)
+         digest = hashlib.sha256()
+-        with path.open("rb") as handle:
+-            for record in records:
+-                # Exact existing write_jsonl(asdict(record)) format, streamed
+-                # against the original file instead of copying an 80MB tree.
+-                expected = (json.dumps(asdict(record), ensure_ascii=False) + "\n").encode("utf-8")
+-                if handle.readline() != expected:
+-                    raise PipelineError("M2 generated-source witness is not its exact standard corpus projection: " + path.relative_to(ROOT).as_posix())
+-                digest.update(expected)
+-            if handle.read(1):
+-                raise PipelineError("M2 generated-source witness has extra projection rows")
++        for record in records:
++            expected = (json.dumps(asdict(record), ensure_ascii=False) + "\n").encode("utf-8")
++            if handle.readline() != expected:
++                raise PipelineError("M2 generated-source witness is not its exact standard corpus projection: " + label)
++            digest.update(expected)
++        if handle.read(1):
++            raise PipelineError("M2 generated-source witness has extra projection rows")
+         return digest.hexdigest().upper()
++    logicals = {"build/manifests/paragraphs.jsonl": "paragraphs",
++                "build/manifests/source-units.jsonl": "units"}
++    if evidence_view is not None:
++        if __package__:
++            from . import editorial_delta as editorial
++        else:
++            import editorial_delta as editorial
++        if (type(evidence_view) not in {editorial.PinnedEditorialView, editorial.GitPinnedEditorialView}
++                or evidence_view._root != _NativePath(ROOT).resolve()
++                or not isinstance(metadata_refs, dict) or set(metadata_refs) != set(logicals)):
++            raise PipelineError("M2 generated-source witnesses require exact same-root pinned references")
++        evidence_view.verify()
++    elif metadata_refs is not None or not isinstance(old_critical_path, _NativePath):
++        raise PipelineError("M2 generated-source witnesses require explicit original paths")
+     result = []
+-    for logical, attribute in (("build/manifests/paragraphs.jsonl", "paragraphs"),
+-                               ("build/manifests/source-units.jsonl", "units")):
+-        # This is the known standard build layout rooted at the signed old
+-        # critical; no directory search or arbitrary sibling alias is accepted.
+-        old_path = old_critical_path.parent / Path(logical).relative_to("build")
+-        old_sha = projection(old_path, getattr(old_corpus, attribute))
+-        current_sha = projection(ROOT / logical, getattr(corpus, attribute))
+-        result.append({"logical": logical, "path": old_path.relative_to(ROOT).as_posix(),
+-            "sha256": old_sha, "current_sha256": current_sha})
++    for logical, attribute in logicals.items():
++        if evidence_view is None:
++            old_path = (old_critical_path.parent / Path(logical).relative_to("build")).resolve()
++            if not old_path.is_relative_to(ROOT.resolve()) or not old_path.is_file():
++                raise PipelineError("M2 generated-source witness path is missing or outside the workspace")
++            old_raw, old_label = old_path.read_bytes(), old_path.relative_to(ROOT).as_posix()
++        else:
++            ref = metadata_refs[logical]
++            if (not isinstance(ref, dict) or set(ref) != {"path", "sha256"}
++                    or not isinstance(ref.get("sha256"), str)
++                    or not re.fullmatch(r"[A-F0-9]{64}", ref["sha256"])):
++                raise PipelineError("M2 generated-source witness needs an exact locked reference")
++            old_raw, old_label = evidence_view.read_bytes(ref["path"]), ref["path"]
++            if sha256_bytes(old_raw) != ref["sha256"]:
++                raise PipelineError("M2 generated-source witness differs from its lock")
++        current_path = (ROOT / logical).resolve()
++        if not current_path.is_relative_to(ROOT.resolve()) or not current_path.is_file():
++            raise PipelineError("M2 current generated-source witness is missing")
++        old_sha = projection(old_raw, getattr(old_corpus, attribute), old_label)
++        current_sha = projection(current_path.read_bytes(), getattr(corpus, attribute), logical)
++        result.append({"logical": logical, "path": old_label, "sha256": old_sha, "current_sha256": current_sha})
++    if evidence_view is not None:
++        evidence_view.verify()
+     return result
+ 
+ 
+--- /dev/null
++++ b/tests/test_m2_exact_history_readers.py
+@@ -0,0 +1,63 @@
++import hashlib
++import json
++import subprocess
++import tempfile
++import unittest
++from dataclasses import dataclass, asdict
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++from scripts import novel_pipeline as p
++from scripts import editorial_delta as editorial
++
++@dataclass
++class Row:
++    key: str
++
++class ExplicitProjectionTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.root = Path(self.tmp.name)
++        subprocess.run(['git','init','-q',str(self.root)],check=True)
++        old=SimpleNamespace(paragraphs=[Row('old')],units=[Row('unit')])
++        self.old=old; self.current=SimpleNamespace(paragraphs=[Row('new')],units=[Row('unit')])
++        self.refs={}
++        for logical, attr in [('build/manifests/paragraphs.jsonl','paragraphs'),('build/manifests/source-units.jsonl','units')]:
++            original='data/source/history/'+Path(logical).name
++            raw=''.join(json.dumps(asdict(x),ensure_ascii=False)+'\n' for x in getattr(old,attr)).encode()
++            target=self.root/original;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
++            self.refs[logical]={'path':original,'sha256':hashlib.sha256(raw).hexdigest().upper()}
++            current=self.root/logical;current.parent.mkdir(parents=True,exist_ok=True)
++            current.write_text(''.join(json.dumps(asdict(x),ensure_ascii=False)+'\n' for x in getattr(self.current,attr)),encoding='utf-8')
++        subprocess.run(['git','-C',str(self.root),'add','data'],check=True)
++        subprocess.run(['git','-C',str(self.root),'-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','fixture'],check=True)
++        oid=subprocess.check_output(['git','-C',str(self.root),'rev-parse','HEAD'],text=True).strip()
++        self.view=editorial.GitPinnedEditorialView(self.root,[dict(v,storage_path=v['path']) for v in self.refs.values()],commit_oid=oid)
++        self.patch=patch.object(p,'ROOT',p.Path(self.root));self.patch.start()
++    def tearDown(self):
++        self.patch.stop();self.tmp.cleanup()
++    def verify(self,**kw):
++        return p._m2_source_generated_metadata(self.old,self.current,evidence_view=self.view,metadata_refs=kw.get('refs',self.refs))
++    def test_git_originals_not_critical_siblings(self):
++        result=self.verify()
++        self.assertEqual([x['sha256'] for x in result],[self.refs[x['logical']]['sha256'] for x in result])
++        self.assertFalse((self.root/'build/zh-critical.txt').exists())
++    def test_wrong_signed_hash_is_rejected(self):
++        refs={k:dict(v) for k,v in self.refs.items()};refs[next(iter(refs))]['sha256']='0'*64
++        with self.assertRaises(p.PipelineError):self.verify(refs=refs)
++    def test_missing_or_extra_metadata_ref_rejected(self):
++        refs=dict(self.refs);refs.pop(next(iter(refs)))
++        with self.assertRaises(p.PipelineError):self.verify(refs=refs)
++    def test_current_metadata_extra_row_rejected(self):
++        path=self.root/'build/manifests/paragraphs.jsonl';path.write_bytes(path.read_bytes()+b'{}\n')
++        with self.assertRaises(p.PipelineError):self.verify()
++    def test_different_root_view_rejected(self):
++        with tempfile.TemporaryDirectory() as other:
++            with patch.object(p,'ROOT',p.Path(other)):
++                with self.assertRaises(p.PipelineError):self.verify()
++    def test_predecessor_rejects_callback_in_place_of_pinned_view(self):
++        with self.assertRaises(p.PipelineError):
++            p._m2_source_predecessor_corpus(None,'x',{},({}, {}, {}),prior_critical_sha256='y',evidence_view=lambda *_: b'')
++
++if __name__ == '__main__':unittest.main()
