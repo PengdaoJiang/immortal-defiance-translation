@@ -268,10 +268,8 @@ def watch_selection_origins(guard, selection=None):
                  and all(isinstance(part, dict) and set(part) == {"source", "reader_sha256"}
                          and p._master_hex(part["reader_sha256"]) for part in parts),
                  "invalid ordered reader-note parts")
-        else:
-            parts = [row]
-        for part in parts:
-            ref = part.get("source")
+        for part in p._master_placement_inputs(row):
+            ref = part.get("source") if isinstance(part, dict) else None
             p._master_validate_note_source(ref, row.get("target_id"))
             guard.add(ref["path"], ref["sha256"].upper())
 

@@ -71,8 +71,9 @@ def _deferred(row):
     seen = set()
     for ref in refs:
         fields = {'after_target_id','after_source_ids','reader_sha256'}
-        need(isinstance(ref, dict) and (set(ref) == fields or
-             (set(ref) == fields | {'origin_marker'} and ref['origin_marker'] is False)),
+        need(isinstance(ref, dict) and fields <= ref.keys() <= fields | {'origin_marker','original_sha256'}
+             and ('origin_marker' not in ref or ref['origin_marker'] is False)
+             and ('original_sha256' not in ref or _matches(ref['original_sha256'], _SHA)),
              'invalid deferred reader-note reference fields')
         after, _ = _anchor(ref['after_target_id'], ref['after_source_ids'], paragraph=True)
         digest = ref['reader_sha256']
@@ -80,7 +81,8 @@ def _deferred(row):
              'invalid or duplicate deferred reader-note reference')
         seen.add(digest)
     for release in releases:
-        need(isinstance(release, dict) and set(release) == {'origins','text','reader_sha256'},
+        fields = {'origins','text','reader_sha256'}
+        need(isinstance(release, dict) and fields <= release.keys() <= fields | {'originals'},
              'invalid released reader-note fields')
         digest, text, origins = release['reader_sha256'], release['text'], release['origins']
         _parts(text)
@@ -89,11 +91,23 @@ def _deferred(row):
         need(digest not in seen and isinstance(origins, list) and origins, 'duplicate or unanchored released reader note')
         seen.add(digest)
         targets = set()
+        bound = set()
         for origin in origins:
-            need(isinstance(origin, dict) and set(origin) == {'target_id','source_ids'}, 'invalid released note origin fields')
+            fields = {'target_id','source_ids'}
+            need(isinstance(origin, dict) and fields <= origin.keys() <= fields | {'original_sha256'},
+                 'invalid released note origin fields')
+            if 'original_sha256' in origin:
+                need(_matches(origin['original_sha256'], _SHA), 'invalid released original hash')
+                bound.add(origin['original_sha256'])
             target, _ = _anchor(origin['target_id'], origin['source_ids'])
             need(_deferred_origin_before(target, current) and target not in targets, 'invalid or duplicate released note origin')
             targets.add(target)
+        originals = release.get('originals', {})
+        need(isinstance(originals, dict) and set(originals) == bound and
+             bool(bound) == ('originals' in release), 'missing or unbound released originals')
+        for sha, value in originals.items():
+            need(isinstance(value, str) and value.strip() and '\0' not in value and note_digest(value) == sha,
+                 'invalid released original bytes or hash')
     return refs, releases
 
 
@@ -122,15 +136,22 @@ def _notes(row, chapter_end=None, local_refs=None):
         unit = current[0][:9]
         for ref in refs:
             if ref['after_target_id'][:9] == unit:
-                local_refs[(current, ref['reader_sha256'])] = (ref['after_target_id'], tuple(ref['after_source_ids']))
+                local_refs[(current, ref['reader_sha256'])] = (
+                    (ref['after_target_id'], tuple(ref['after_source_ids'])), ref.get('original_sha256'))
         for release in releases:
             for o in release['origins']:
                 if o['target_id'][:9] == unit:
                     pair = (_anchor(o['target_id'], o['source_ids']), release['reader_sha256'])
-                    need(local_refs.pop(pair, None) == current, 'missing or mismatched earlier in-chapter note reference')
+                    need(local_refs.pop(pair, None) == (current, o.get('original_sha256')),
+                         'missing or mismatched earlier in-chapter note reference')
+    def original_links(release):
+        return ''.join('<small>Read the original note: <code>--lookup-original %s --note-sha256 %s</code></small>'
+                       % (html.escape(o['target_id']), release['reader_sha256'])
+                       for o in release['origins'] if 'original_sha256' in o)
     released = ''.join('<aside aria-label="Released reader note">Note to ' +
                        ', '.join(html.escape(o['target_id']) for o in r['origins']) + ': ' +
-                       note_text(r['text'], [o['target_id'] for o in r['origins']]) + '</aside>' for r in releases)
+                       note_text(r['text'], [o['target_id'] for o in r['origins']]) + original_links(r) +
+                       '</aside>' for r in releases)
     origin = (row['target_segment_id'],)
     inline = ''.join('<aside aria-label="Reader note">' + note_text(v, origin) + '</aside>' for v in values)
     for v in delayed:
@@ -217,8 +238,8 @@ def render_master_metadata(lines):
     return _document('Book metadata', '<h1>Book metadata</h1>' + '\n'.join(items))
 
 
-def lookup_master_note(lines, origin, sha=None):
-    """Explicit spoiler lookup: authenticate the exact origin ↔ release edges from this JSONL."""
+def _lookup(lines, origin, sha, *, original):
+    """Resolve only an exact reciprocal origin → release → original binding."""
     need(_matches(origin, _TARGET), 'invalid lookup origin')
     need(sha is None or _matches(sha, _SHA), 'invalid lookup note hash')
     pending = {}
@@ -232,28 +253,47 @@ def lookup_master_note(lines, origin, sha=None):
             need(origin_anchor is None, 'duplicate lookup origin')
             origin_anchor = _anchor(target, row.get('source_ids'))
             refs, _ = _deferred(row)
-            pending = {r['reader_sha256']: _anchor(r['after_target_id'], r['after_source_ids'], paragraph=True)
-                       for r in refs if sha is None or r['reader_sha256'] == sha}
+            need(not original or sha is not None or sum('original_sha256' in r for r in refs) <= 1,
+                 'several notes on this origin: specify --note-sha256')
+            pending = {r['reader_sha256']: (_anchor(r['after_target_id'], r['after_source_ids'], paragraph=True),
+                                            r.get('original_sha256'))
+                       for r in refs if (sha is None or r['reader_sha256'] == sha)
+                       and (not original or 'original_sha256' in r)}
             need(pending, 'no matching deferred note on this origin')
         elif pending:
-            due = [d for d, (after, _) in pending.items() if after == target]
+            due = [d for d, ((after, _), _) in pending.items() if after == target]
             if not due:
                 continue
             anchor = _anchor(target, row.get('source_ids'), paragraph=True)
             _, releases = _deferred(row)
             by_hash = {r['reader_sha256']:r for r in releases}
             for digest in due:
-                need(anchor == pending[digest], 'lookup release source mismatch')
+                expected, bound = pending[digest]
+                need(anchor == expected, 'lookup release source mismatch')
                 release = by_hash.get(digest)
-                need(release is not None and origin_anchor in
-                     [_anchor(o['target_id'], o['source_ids']) for o in release['origins']],
+                matched = next((o for o in release['origins'] if _anchor(o['target_id'], o['source_ids']) == origin_anchor),
+                               None) if release is not None else None
+                need(matched is not None and matched.get('original_sha256') == bound,
                      'missing or mismatched lookup release')
-                results.append('<aside>Note to %s (normally after %s): %s</aside>' %
+                results.append(release['originals'][bound].encode('utf-8') if original else
+                               '<aside>Note to %s (normally after %s): %s</aside>' %
                                (html.escape(origin), html.escape(target), _note_html(release['text'], (origin,))))
                 del pending[digest]
             if not pending:
                 break
     need(origin_anchor is not None and not pending, 'lookup origin or later release not found')
+    return results
+
+
+def lookup_master_original(lines, origin, sha=None):
+    """Return exactly the selected original UTF-8 bytes, not a rendered page."""
+    result, = _lookup(lines, origin, sha, original=True)
+    return result
+
+
+def lookup_master_note(lines, origin, sha=None):
+    """Explicit spoiler lookup; only the default reader text is rendered."""
+    results = _lookup(lines, origin, sha, original=False)
     title = 'Deliberate reader-note lookup (spoilers)'
     return _document(title, '<h1>' + title + '</h1>' + ''.join(results))
 
@@ -269,14 +309,18 @@ if __name__ == '__main__':
     mode.add_argument('--unit', help='source unit, e.g. SU-000216')
     mode.add_argument('--metadata', action='store_true', help='book/volume metadata in canonical order')
     mode.add_argument('--lookup-note', metavar='ORIGIN_TARGET_ID', help='deliberately reveal deferred notes at their original anchor (spoilers)')
-    parser.add_argument('--note-sha256', help='limit explicit lookup to one note digest')
-    parser.add_argument('--output', type=Path, help='new local HTML file (default: UTF-8 stdout)')
+    mode.add_argument('--lookup-original', metavar='ORIGIN_TARGET_ID', help='read the exact original UTF-8 bytes linked to one deferred note')
+    parser.add_argument('--note-sha256', help='limit explicit lookup to one default reader-note digest')
+    parser.add_argument('--output', type=Path, help='new local file (default: UTF-8 stdout; HTML except when reading an original)')
     args = parser.parse_args()
     try:
-        need(args.note_sha256 is None or args.lookup_note is not None, '--note-sha256 requires --lookup-note')
+        need(args.note_sha256 is None or args.lookup_note is not None or args.lookup_original is not None,
+             '--note-sha256 requires --lookup-note or --lookup-original')
         with args.bilingual_jsonl.open(encoding='utf-8') as source:
             if args.lookup_note is not None:
                 chapter = lookup_master_note(source, args.lookup_note, args.note_sha256)
+            elif args.lookup_original is not None:
+                chapter = lookup_master_original(source, args.lookup_original, args.note_sha256)
             else:
                 chapter = render_master_metadata(source) if args.metadata else render_master_chapter(source, args.unit)
         if args.output is None:

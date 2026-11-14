@@ -23,6 +23,20 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def frozen_markdown_fragment(fragment):
+    raw = (ROOT / fragment["path"]).read_bytes()
+    lines = raw.splitlines(keepends=True)
+    line_no, (a, b) = fragment["line"] - 1, fragment["chars"]
+    line = lines[line_no].decode()
+    base = sum(map(len, lines[:line_no]))
+    span = [base + len(line[:n].encode()) for n in (a, b)]
+    text = line[a:b]
+    if sha(text.encode()) != fragment["sha256"]:
+        raise AssertionError(f"fragment differs from frozen P: {fragment}")
+    ref = {"path": fragment["path"], "sha256": sha(raw), "utf8_range": span}
+    return {"source": ref, "reader_sha256": fragment["sha256"]}, text
+
+
 class RealMasterDomainWitness(unittest.TestCase):
     def corpus(self, ids=IDS):
         # Reuse the accepted range index. No source rebuild or whole-book scan.
@@ -239,17 +253,7 @@ class RealMasterDomainWitness(unittest.TestCase):
             tid = x["anchor"]["target"]
             parts, texts = [], []
             for fragment in x["take"]:
-                raw = (ROOT / fragment["path"]).read_bytes()
-                # P identifies a one-based line and a half-open Unicode character range.
-                # Resolve only that range to exact UTF-8; do not normalize line endings.
-                lines = raw.splitlines(keepends=True)
-                line_no, (a, b) = fragment["line"] - 1, fragment["chars"]
-                line = lines[line_no].decode()
-                base = sum(map(len, lines[:line_no]))
-                span = [base + len(line[:n].encode()) for n in (a, b)]
-                value = line[a:b]
-                part = literal(dict(path=fragment["path"], sha256=sha(raw), utf8_range=span), value)
-                self.assertEqual(part["reader_sha256"], fragment["sha256"])
+                part, value = frozen_markdown_fragment(fragment)
                 parts.append(part)
                 texts.append(value)
             texts.append(x["reader_addendum"])
@@ -305,3 +309,135 @@ class RealMasterDomainWitness(unittest.TestCase):
                     self.assertEqual(offsets, sorted(offsets))
                     for v in texts:
                         self.assertEqual(page.count(v), 1)
+
+    def test_frozen_counter_reader_english_and_explicit_original(self):
+        from scripts.read_master_chapter import lookup_master_original
+        base = "data/editorial/m7/reader-notes/v06-v08"
+
+        def pinned_json(ref):
+            raw = (ROOT / ref["path"]).read_bytes()
+            self.assertEqual((len(raw), sha(raw)), (ref["bytes"], ref["sha256"]))
+            return json.loads(raw)
+
+        raw = (ROOT / base / "counter/job-01/output-locks.json").read_bytes()
+        self.assertEqual(sha(raw), "fc6f9ce8882de7e4b87bc4db415783b87eb1b7cf0497484dbe49951ad5f2b648")
+        lock = json.loads(raw)
+        counter = pinned_json(next(f for f in lock["files"] if f["path"].endswith("/disposition.json")))
+        self.assertEqual(counter["review_of"], lock["reviewed_manifest"])
+        p_lock = pinned_json(counter["review_of"])
+        self.assertNotEqual(p_lock["task_id"], lock["task_id"])
+        self.assertEqual(counter["task_id"], lock["task_id"])
+        self.assertIn(counter["selection"], p_lock["files"])
+        producer = pinned_json(counter["selection"])
+        access = counter["original_access"]
+        seg = "segment_notes"
+        other = "other_carriers"
+        separate = [(seg, i) for i in access["separate_reader_version_segment_indices"]]
+        domain = [(other, i) for i in access["separate_reader_version_domain_original_indices"]]
+        private = [(other, i) for i in access["domain_evidence_only_indices"]]
+        self.assertEqual((len(separate), len(domain), len(private)), (13, 3, 10))
+        self.assertTrue(set(domain).isdisjoint(private))
+        # No A is implied. C explicitly flags SU474T43's proposed English for repair.
+        self.assertEqual([(counter[k][i]["anchor"], counter[k][i]["issue"]) for k, i in separate + domain
+                          if counter[k][i]["reader_text"] == "revise"], [("SU-000474-T0043", "unsettled-correspondence")])
+        coords = separate + domain + private
+        ends = counter["endpoints"]
+        units = sorted({counter[k][i]["anchor"][:9] for k, i in coords} | {x["target_id"][:9] for x in ends.values()})
+        snap = json.loads((ROOT / "data/editorial/m6-bilingual-approved-snapshot.json").read_bytes())
+        locked = {r["path"]: r["sha256"].lower() for r in snap["files"]}
+        prose = {}
+        for uid in units:
+            path = "translation/en/units/" + uid + ".json"
+            raw = (ROOT / path).read_bytes()
+            self.assertEqual(sha(raw), locked[path])
+            segments = json.loads(raw)["segments"]
+            for end in ends.values():
+                if end["target_id"][:9] == uid:
+                    self.assertEqual(segments[-1]["target_segment_id"], end["target_id"])
+            prose.update((s["target_segment_id"], s) for s in segments)
+
+        places, originals, evidence, cases = [], {}, {}, {}
+        for k, i in coords:
+            item, action = producer[k][i], counter[k][i]
+            tid, ptr = action["anchor"], f"/{k}/{i}"
+            self.assertEqual(action["p"], ptr)
+            self.assertEqual(item["target"] if k == seg else item["anchor"]["target"], tid)
+            english = item["reader_text"]
+            end = ends[action["after"]]
+            place = dict(target_id=tid, source_ids=prose[tid]["source_paragraph_ids"],
+                         en_sha256=sha(prose[tid]["en"].encode()), reader_sha256=sha(english.encode()),
+                         source=dict(path=counter["selection"]["path"], sha256=counter["selection"]["sha256"],
+                                     pointer=ptr + "/reader_text"), position="after-segment", after=end)
+            if action["reader_access"] == "appendix_lookup_only":
+                place["origin_marker"] = False
+                self.assertEqual(tid, "SU-000979-T0004")
+            else:
+                self.assertEqual(action["reader_access"], "neutral_origin_then_release")
+            if k == seg:
+                original = prose[tid]["notes"]
+                pin = sha(original.encode())
+                self.assertEqual(pin, item["sha256"])
+                place["original"] = dict(reader_sha256=pin, source=dict(path=item["path"], sha256=locked[item["path"]],
+                                                                      pointer=item["pointer"]))
+                originals[tid] = original
+            elif (k, i) in domain:
+                self.assertTrue(item["publish_original_alongside"])
+                fragment, = item["take"]
+                place["original"], originals[tid] = frozen_markdown_fragment(fragment)
+            else:
+                self.assertFalse(item["publish_original_alongside"])
+                evidence[tid] = [frozen_markdown_fragment(f)[1] for f in item["take"]]
+            places.append(place)
+            cases[tid] = (end["target_id"], english, place["reader_sha256"])
+
+        self.assertEqual(len(originals["SU-001122-T0024"].encode()), 684)
+        multiline = originals["SU-001015-T0005"].encode()
+        self.assertEqual((len(multiline), multiline.index(b"\n\n"), len(multiline[556:])), (1505, 554, 949))
+        with patch.object(pipeline, "_read_master_selection",
+                          return_value={"coverage":"partial", "segments":{}, "placements":places}):
+            result = pipeline.build_expected_master_artifacts(
+                self.corpus(units), critical_sha256=snap["source_critical_sha256"],
+                translation_snapshot=snap["translation_snapshot_sha256"], preview=True)
+        lines = result["build/master/immortal-defiance.bilingual.jsonl"].splitlines()
+        rows = {r["target_segment_id"]: r for r in map(json.loads, lines)}
+        plain = result["build/master/immortal-defiance.en.txt"].decode()
+        pages = {x["target_id"]:html.unescape(render_master_chapter(lines, x["target_id"][:9]).decode())
+                 for x in ends.values()}
+        self.assertEqual(plain.count("--lookup-original TARGET_ID"), 1)
+        guide = plain.index("--lookup-original TARGET_ID")
+        self.assertGreater(guide, plain.rindex("[Original: "))
+        self.assertEqual(plain.count("[Original: "), 16)
+        self.assertNotIn("Reader note follows", render_master_chapter(lines, "SU-000979").decode())
+        for tid, (end, english, pin) in cases.items():
+            with self.subTest(origin=tid):
+                release, = [r for r in rows[end]["released_reader_notes"] if r["reader_sha256"] == pin]
+                self.assertEqual(release["text"], english)
+                entry, = [o for o in release["origins"] if o["target_id"] == tid]
+                ref, = [r for r in rows[tid]["reader_note_refs"] if r["reader_sha256"] == pin]
+                self.assertEqual(entry["source_ids"], prose[tid]["source_paragraph_ids"])
+                self.assertEqual(ref.get("origin_marker", True), tid != "SU-000979-T0004")
+                for rendered in (plain, pages[end]):
+                    self.assertEqual(rendered.count(english), 1)
+                    self.assertGreater(rendered.index(english), rendered.index(prose[end]["en"]))
+                if tid in originals:
+                    original = originals[tid]
+                    digest = sha(original.encode())
+                    self.assertEqual((entry["original_sha256"], ref["original_sha256"]), (digest, digest))
+                    self.assertEqual(release["originals"][digest], original)
+                    self.assertEqual(plain.count(f"[Original: {tid}]"), 1)
+                    self.assertEqual(lookup_master_original(lines, tid, pin), original.encode())
+                    self.assertEqual(lookup_master_original(lines, tid), original.encode())
+                    # Full texts, not isolated Chinese phrases that may be quoted legitimately.
+                    for rendered in (plain, pages[end], html.unescape(lookup_master_note(lines, tid, pin).decode())):
+                        self.assertNotIn(original, rendered)
+                else:
+                    self.assertNotIn("original_sha256", ref)
+                    self.assertNotIn("original_sha256", entry)
+                    self.assertFalse(release.get("originals"))
+                    self.assertNotIn(f"[Original: {tid}]", plain)
+                    with self.assertRaises(ValueError):
+                        lookup_master_original(lines, tid, pin)
+                    for source_only in evidence[tid]:
+                        self.assertNotIn(source_only, plain)
+                        self.assertNotIn(source_only, pages[end])
+                        self.assertNotIn(source_only, json.dumps(release, ensure_ascii=False))

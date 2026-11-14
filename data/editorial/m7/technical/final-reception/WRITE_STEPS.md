@@ -142,15 +142,19 @@ old job-tree replay occurs.
 The render-specific witness also follows the current exporter's ordered
 `placements[].parts[*].source` representation (at least two parts), validates
 each source with the exporter's existing source validator, and guards every
-exact origin hash. Single-source placement remains supported. `origin_marker`
+exact origin hash. Source traversal now uses the exporter's one shared
+`_master_placement_inputs(row)` iterator, including lookup-only `original`
+sources, rather than another adapter-maintained source-field list.
+Single-source placement remains supported. `origin_marker`
 is not interpreted or rewritten by this adapter; the actual exporter handles
 the existing marker protocol. Shared `master_note_text.py` and the offline
 reader script are guarded from preparation through rendering/readback. This
 adds no literary gate and does not change the core writer bytes.
 
-`test_render_witness.py` adds six passing isolated tests: single source, every
+`test_render_witness.py` adds seven passing isolated tests: single source, every
 ordered-part origin, later-part hash refusal, invalid part-list refusal,
-unchanged `origin_marker=False`, and shared semantic-script drift. No actual
+unchanged `origin_marker=False`, shared semantic-script drift, and lookup-only
+original-file drift refusal without modifying the placement. No actual
 selection, final A, master or approval is produced by these witness tests.
 
 ## 3. Receive actual final-QA control and its three receipts

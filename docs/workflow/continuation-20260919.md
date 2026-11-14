@@ -20,6 +20,8 @@
 
 **卷后无号与组合注（技术已就绪）：** 延迟行可加 `origin_marker:false`；正文原处不出号，卷末按原锚列出，仍可按原 TID 主动查询。卷八九项的披露锚是末段 `SU-001122-T0068`。一条注含多件原文时，用有序 `parts:[{source,reader_sha256},…]` 代替单一 `source`；每部分独立绑定原件，整行摘要为准确文本列表的紧凑 UTF-8 JSON（不转义非 ASCII）的 SHA256，一条注分段显示，不补标点。见[九条卷后注及四条组合注的可执行例子](../../tests/test_m7_master_domain_witness.py)；这是冻结 P 的试排，不替代 C/A。405P23 按前五卷真实 A 显示整注五处强调，正文不改。正式整合沿用同一出口；读写端共用 `scripts/master_note_text.py`，不漏带此文件。
 
+**默认英文与原注另查：** 同一延迟行可附 `original:{source,reader_sha256}`，绑定一个完整段字段或精确领域原注；`source`／`parts` 只承载获准顺读的文字。卷末英文旁的短标可用 `python scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl --lookup-original SU-001122-T0024` 主动取回准确 UTF-8；`--lookup-note` 仍只显示读者说明。已用[冻结反审的 13 个段字段＋3 份领域原注](../../tests/test_m7_master_domain_witness.py)局部试排，10 项仅制作依据未开放。979P4 的早期 P 双段示例不代表当前可默认并排；474P43 的英文仍以修订终裁为准。技术验证不改变选文、安装或接受状态。
+
 ### 上轮停止记录：M6 已接受（以下为历史）
 
 - 唯一正式写入任务 `/root/resume_translation_work` 已在 `fabd0bc67b5e00042d066e42b94c98fc8aaf0a12` 完成真实 PROJECT 接收：13/13 卷、2079 单元、120697 段及 23 META 项。真实独立整书 P/C/A 回执为 `RCP-20261114-0004/0005/0006`；原强制整注、源疑与阅读范围限度保留。

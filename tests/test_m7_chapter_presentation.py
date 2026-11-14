@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from scripts.translation_presentation import PresentationError
-from scripts.read_master_chapter import lookup_master_note, render_master_chapter, render_master_metadata
+from scripts.read_master_chapter import lookup_master_note, lookup_master_original, render_master_chapter, render_master_metadata
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +61,95 @@ class ReaderText(HTMLParser):
 
 
 class ChapterPresentationTests(unittest.TestCase):
+    def original_rows(self, same_chapter=False):
+        early, late, origin, at, rows, digest = self.delayed_rows(same_chapter)
+        release = at['released_reader_notes'][0]
+        release['originals'] = {}
+        bound = {}
+        for row, marker, text in ((origin, False, ' 精确原文 A<&>。\r\n末行  '),
+                                  (rows[0], True, '原注 B—not A.')):
+            sha = hashlib.sha256(text.encode()).hexdigest()
+            tid = row['target_segment_id']
+            bound[tid] = text
+            row['reader_note_refs'][0]['original_sha256'] = sha
+            if not marker:
+                row['reader_note_refs'][0]['origin_marker'] = False
+            next(o for o in release['origins'] if o['target_id'] == tid)['original_sha256'] = sha
+            release['originals'][sha] = text
+        return early, late, origin, at, rows, digest, bound
+
+    def test_original_only_on_request_and_exact_across_shared_default_text(self):
+        early, late, origin, _, rows, digest, bound = self.original_rows()
+        early_page = render_master_chapter(lines(rows), early).decode()
+        late_page = render_master_chapter(lines(rows), late).decode()
+        self.assertNotIn('--lookup-original', early_page)
+        self.assertNotIn('--lookup-note ' + origin['target_segment_id'], early_page)
+        self.assertEqual(late_page.count('<aside'),1)
+        for tid, original in bound.items():
+            self.assertIn(f'--lookup-original {tid} --note-sha256 {digest}', late_page)
+            self.assertEqual(lookup_master_original(lines(rows),tid),original.encode())
+            self.assertEqual(lookup_master_original(lines(rows),tid,digest),original.encode())
+            for page in (early_page,late_page, lookup_master_note(lines(rows),tid,digest).decode()):
+                self.assertNotIn(original.strip()[:5],page)
+        for tid, sha in ((origin['target_segment_id'], 'f'*64), (late+'-T0022',digest)):
+            with self.assertRaises(PresentationError):
+                lookup_master_original(lines(rows),tid,sha)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'bilingual.jsonl'
+            path.write_text(''.join(lines(rows)), encoding='utf-8')
+            tid = origin['target_segment_id']
+            cmd = [sys.executable, '-B', str(ROOT/'scripts/read_master_chapter.py'), str(path),
+                   '--lookup-original', tid, '--note-sha256', digest]
+            exact = bound[tid].encode()
+            self.assertEqual(subprocess.run(cmd, capture_output=True, check=True).stdout, exact)
+            output = path.with_suffix('.txt')
+            subprocess.run(cmd + ['--output',str(output)], capture_output=True, check=True)
+            self.assertEqual(output.read_bytes(), exact)
+            self.assertNotEqual(subprocess.run(cmd + ['--output',str(output)], capture_output=True).returncode,0)
+
+    def test_original_verifies_full_binding_and_rejects_unbound_or_ambiguous(self):
+        _, _, origin, _, rows, digest = self.delayed_rows()
+        with self.assertRaises(PresentationError):
+            lookup_master_original(lines(rows),origin['target_segment_id'],digest)
+        early, _, origin, at, rows, digest, _ = self.original_rows(True)
+        tid = origin['target_segment_id']
+        ref = origin['reader_note_refs'][0]
+        release = at['released_reader_notes'][0]
+        original = ref['original_sha256']
+        foreign = rows[0]['reader_note_refs'][0]['original_sha256']
+        # Both originals are valid bytes for this common default. Exact original binding
+        # must match at both ends, not merely occur somewhere in the same release.
+        ref['original_sha256'] = foreign
+        for read in (lambda:lookup_master_original(lines(rows),tid,digest),
+                     lambda:lookup_master_note(lines(rows),tid,digest),
+                     lambda:render_master_chapter(lines(rows),early)):
+            with self.assertRaises(PresentationError):
+                read()
+        ref['original_sha256'] = original
+        exact = release['originals']
+        for bad in (None, {}, {original:exact[original]}, {**exact,'0'*64:'Extra'},
+                    {**exact,original:exact[original].strip()}, {**exact, original: ['one','two']}):
+            release['originals'] = bad
+            with self.assertRaises(PresentationError):
+                lookup_master_original(lines(rows),tid,digest)
+        release['originals'] = exact
+        second = 'Second default text.'
+        second_sha = hashlib.sha256(second.encode()).hexdigest()
+        extra = dict(ref,reader_sha256=second_sha)
+        origin['reader_note_refs'].append(extra)
+        at['released_reader_notes'].append({'reader_sha256':second_sha, 'text':second,
+            'origins':[{'target_id':tid,'source_ids':origin['source_ids'],'original_sha256':original}],
+            'originals':{original:exact[original]}})
+        with self.assertRaisesRegex(PresentationError,'specify --note-sha256'):
+            lookup_master_original(lines(rows),tid)
+        self.assertEqual(lookup_master_original(lines(rows),tid,second_sha),exact[original].encode())
+        del extra['original_sha256']
+        second_release = at['released_reader_notes'][1]
+        del second_release['originals'], second_release['origins'][0]['original_sha256']
+        self.assertEqual(lookup_master_original(lines(rows),tid),exact[original].encode())
+        with self.assertRaises(PresentationError):
+            lookup_master_original(lines(rows),tid,second_sha)
+
     def test_silent_indexed_note_preserves_ordered_parts_without_origin_markup(self):
         early, late, origin, at, rows, _ = self.delayed_rows()
         parts = ['Exact <b>evidence</b> & no added stop', '精确的书面说明']

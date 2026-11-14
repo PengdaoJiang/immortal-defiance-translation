@@ -80,6 +80,21 @@ class RenderWitnessTests(unittest.TestCase):
             with self.assertRaisesRegex(a.p.PipelineError, "watched input drifted"):
                 guard.verify()
 
+    def test_lookup_only_original_is_watched_and_file_drift_refuses(self):
+        with TemporaryDirectory(prefix="m7-witness-lookup-original-") as folder:
+            root, guard, names, refs, row = self.fixture(folder)
+            row.update(source=refs[0], position="after-segment", origin_marker=False,
+                       after={"target_id": "SU-000001-T0002", "source_ids": ["SU-000001-P0002"], "en_sha256": "4" * 64},
+                       original={"source": refs[1], "reader_sha256": "5" * 64})
+            before = copy.deepcopy(row)
+            a.watch_selection_origins(guard, {"placements": [row]})
+            self.assertEqual(set(guard.files), set(names))
+            self.assertEqual(row, before)
+            guard.verify()
+            (root / refs[1]["path"]).write_bytes(b'{"note":"changed lookup-only original"}')
+            with self.assertRaisesRegex(a.p.PipelineError, "watched input drifted"):
+                guard.verify()
+
 
 if __name__ == "__main__":
     unittest.main()

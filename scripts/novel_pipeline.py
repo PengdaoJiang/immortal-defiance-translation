@@ -1919,7 +1919,7 @@ def build_input_fingerprint(
         _, placed = _master_reader_notes(preview=True)
         paths.extend(_master_note_domain_path(name) for name in {
             part["source"]["path"] for rows in placed.values() for row in rows
-            for part in row.get("parts", [row])
+            for part in _master_placement_inputs(row)
         })
     if master_root.exists():
         paths.extend(sorted(path for path in master_root.rglob("*") if path.is_file()))
@@ -18632,6 +18632,12 @@ def _master_validate_note_source(ref, key):
             raise PipelineError(f"invalid reader-note UTF-8 range: {key}")
 
 
+def _master_placement_inputs(row):
+    yield from row.get("parts", [row])
+    if "original" in row:
+        yield row["original"]
+
+
 def _master_reader_notes(*, preview: bool):
     selection = _read_master_selection()
     coverage = selection.get("coverage")
@@ -18654,6 +18660,12 @@ def _master_reader_notes(*, preview: bool):
                     "parts" if "parts" in row else "source"}
         if row.get("position") == "after-segment":
             required.add("after")
+            if "original" in row:
+                original = row["original"]
+                if (not isinstance(original, dict) or set(original) != {"source", "reader_sha256"}
+                        or not _master_hex(original["reader_sha256"])):
+                    raise PipelineError("invalid lookup-only reader-note original")
+                required.add("original")
             if "origin_marker" in row:
                 if row["origin_marker"] is not False:
                     raise PipelineError("origin_marker override must be false")
@@ -18685,7 +18697,7 @@ def _master_reader_notes(*, preview: bool):
                     or not all(isinstance(part, dict) and set(part) == {"source", "reader_sha256"}
                                and _master_hex(part["reader_sha256"]) for part in parts)):
                 raise PipelineError(f"invalid ordered reader-note parts: {key}")
-        for part in row.get("parts", [row]):
+        for part in _master_placement_inputs(row):
             _master_validate_note_source(part["source"], key)
         if any(old["reader_sha256"] == row["reader_sha256"] for old in grouped[key]):
             raise PipelineError(f"duplicate note on anchor: {key}")
@@ -18775,6 +18787,7 @@ def build_expected_master_artifacts(
         notes = []
         delayed = []
         withheld = []
+        lookup_only = []
         refs = []
         if target_id in emitted_notes:
             raise PipelineError(f"duplicate master note anchor: {target_id}")
@@ -18793,11 +18806,17 @@ def build_expected_master_artifacts(
             if placement["position"] == "after-segment":
                 after = placement["after"]
                 digest = placement["reader_sha256"]
-                pending[(target_id, digest)] = value
                 origin_order.setdefault(target_id, len(origin_order))
                 withheld.append(value)
                 ref = {"after_target_id": after["target_id"], "after_source_ids": after["source_ids"],
                        "reader_sha256": digest}
+                original = None
+                if "original" in placement:
+                    binding = placement["original"]
+                    ref["original_sha256"] = binding["reader_sha256"]
+                    original = _master_external_text(dict(binding, target_id=target_id), note_sources)
+                    lookup_only.append(original)
+                pending[(target_id, digest)] = (value, original)
                 if "origin_marker" in placement:
                     ref["origin_marker"] = False
                 refs.append(ref)
@@ -18806,6 +18825,9 @@ def build_expected_master_artifacts(
         combined = [tuple(p.strip() for p in note_parts(n)) for n in notes + delayed + withheld]
         if len(set(combined)) != len(combined) or any("\n\n".join(parts) in english for parts in combined):
             raise PipelineError(f"duplicate or already embedded reader note: {target_id}")
+        if any(original in public for original in lookup_only for public in
+               (english, *(p for n in notes + delayed + withheld for p in note_parts(n)))):
+            raise PipelineError(f"lookup-only original embedded in default reading: {target_id}")
         fields = ({"reader_note": notes[0]} if len(notes) == 1
                   else {"reader_notes": notes} if notes else {})
         if delayed:
@@ -18840,7 +18862,7 @@ def build_expected_master_artifacts(
                 raise PipelineError(f"reader-note release source/English drift: {target_id}")
             if (origin, digest) not in pending:
                 raise PipelineError(f"reader-note release precedes origin: {origin} -> {target_id}")
-            value = pending.pop((origin, digest))
+            value, original_text = pending.pop((origin, digest))
             if digest not in batches:
                 key = tuple(p.strip() for p in note_parts(value))
                 if digest in forwarded or key in already or "\n\n".join(key) in english:
@@ -18849,13 +18871,36 @@ def build_expected_master_artifacts(
                 batches[digest] = {"origins": [], "reader_sha256": digest, "text": value}
             elif batches[digest]["text"] != value:
                 raise PipelineError(f"ambiguous single/composite release text: {target_id}")
-            batches[digest]["origins"].append({"target_id": origin, "source_ids": choice["source_ids"]})
+            origin_record = {"target_id": origin, "source_ids": choice["source_ids"]}
+            if "original" in choice:
+                original_sha = choice["original"]["reader_sha256"]
+                origin_record["original_sha256"] = original_sha
+                batches[digest].setdefault("originals", {})[original_sha] = original_text
+            batches[digest]["origins"].append(origin_record)
+        lookup_only = {v for batch in batches.values() for v in batch.get("originals", {}).values()}
+        if lookup_only:
+            visible = [english, *(p for n in local_notes for p in note_parts(n)),
+                       *(p for batch in batches.values() for p in note_parts(batch["text"]))]
+            if any(original in public for original in lookup_only for public in visible):
+                raise PipelineError(f"lookup-only original embedded at release: {target_id}")
         fields["released_reader_notes"] = list(batches.values())
 
+    original_lookup_used = False
+
     def append_adjacent(fields):
+        nonlocal original_lookup_used
         for release in fields.get("released_reader_notes", []):
             origins = ", ".join(o["target_id"] for o in release["origins"])
-            english_blocks.append(f"Reader note ({origins}): " + "\n\n".join(note_parts(release["text"])))
+            block = f"Reader note ({origins}): " + "\n\n".join(note_parts(release["text"]))
+            for origin in release["origins"]:
+                if "original_sha256" not in origin:
+                    continue
+                original_lookup_used = True
+                target = origin["target_id"]
+                option = (" --note-sha256 " + release["reader_sha256"]
+                          if sum("original" in item for item in placed[target]) > 1 else "")
+                block += f"\n[Original: {target}{option}]"
+            english_blocks.append(block)
         for note in fields.get("reader_notes", [fields["reader_note"]] if "reader_note" in fields else []):
             english_blocks.append("Reader note: " + "\n\n".join(note_parts(note)))
         for ref in fields.get("reader_note_refs", []):
@@ -19029,6 +19074,11 @@ def build_expected_master_artifacts(
         raise PipelineError("master did not emit every selected reader note")
     if pending or released != set(releases):
         raise PipelineError("missing reader-note release paragraph")
+    if original_lookup_used:
+        english_blocks.append("Original notes (optional): From the project folder, run "
+                              "python scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl "
+                              "--lookup-original TARGET_ID. Replace TARGET_ID with the reference after Original:, "
+                              "including --note-sha256 if shown.")
     english_bytes = ("\n\n".join(english_blocks) + "\n").encode("utf-8")
     bilingual_bytes = "".join(
         json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"

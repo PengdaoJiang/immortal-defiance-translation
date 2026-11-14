@@ -196,6 +196,46 @@ class MasterOutput(unittest.TestCase):
             with self.subTest(value=value), patch.dict(place, origin_marker=value), self.assertRaises(p.PipelineError):
                 self.render()
 
+    def test_original_is_opt_in_exact_and_not_another_default_note(self):
+        place, note, release = self.disclosure()
+        path = p.ROOT / "data/editorial/m7/original.txt"
+        raw = " 原注\r\n保留空行\n\n及尾空格 ".encode()
+        path.write_bytes(raw)
+        digest = hashlib.sha256(raw).hexdigest()
+        source = {"path":path.relative_to(p.ROOT).as_posix(), "sha256":digest}
+        binding = {"source":source, "reader_sha256":digest}
+        place.update(original=binding, origin_marker=False)
+        self.assertEqual(list(p._master_placement_inputs(place)), [place,binding])
+        out = self.render()
+        plain = out["build/master/immortal-defiance.en.txt"].decode()
+        rows = list(map(json.loads, out["build/master/immortal-defiance.bilingual.jsonl"].splitlines()))
+        self.assertNotIn(raw.decode(), plain)
+        self.assertNotIn(raw.decode(), str(rows[-2]))
+        self.assertNotIn(place["reader_sha256"], plain)
+        self.assertIn(f"[Original: {self.key}]", plain)
+        self.assertEqual(rows[-1]["released_reader_notes"][0]["originals"], {digest:raw.decode()})
+        for change in ({"reader_sha256":"9"*64}, {"source":dict(source, sha256="9"*64)},
+                       {"source":dict(source, path="../outside.txt")}, {"extra":True}):
+            with self.subTest(change=change), patch.dict(binding,change), self.assertRaises(p.PipelineError):
+                self.render()
+        with patch.dict(place, original={"source":place["source"],"reader_sha256":place["reader_sha256"]}), \
+                self.assertRaisesRegex(p.PipelineError, "original embedded"):
+            self.render()
+        # Re-selecting the original as a second public note must not bypass lookup-only placement.
+        self.selection["placements"].append(dict(target_id=self.key, source_ids=place["source_ids"],
+                en_sha256=place["en_sha256"], position="adjacent", **binding))
+        with self.assertRaisesRegex(p.PipelineError, "original embedded"):
+            self.render()
+        self.selection["placements"][-1].update(place["after"])
+        with self.assertRaisesRegex(p.PipelineError, "original embedded"):
+            self.render()
+        self.selection["placements"].pop()
+        with patch.dict(place, position="adjacent"), self.assertRaises(p.PipelineError):
+            self.render()
+        path.unlink()
+        with self.assertRaisesRegex(p.PipelineError, "cannot read selected"):
+            self.render()
+
     def test_after_segment_checks_actual_reading_order(self):
         place, _, _ = self.disclosure()
         self.unit["segments"].reverse()  # Labels still increase from origin to release, but not the prose.
