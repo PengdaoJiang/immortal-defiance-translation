@@ -1,0 +1,373 @@
+{
+  "scope": "TR-V12; SU-001785..SU-001991; M7 reader-note C",
+  "counter_task_id": "01a1d7d2-f26a-79d1-bd22-5c1dcd68fc7e",
+  "producer_task_id": "01a1d7bd-90b6-7b81-a7ef-628ae1d68b50",
+  "status": "local-revisions-required-for-reader-presentation; pending independent A",
+  "producer_lock": {
+    "path": "data/editorial/m7/reader-notes/v12/producer/job-01/output-locks.json",
+    "bytes": 13629,
+    "sha256": "95DCFA80575329E7EE81E2DA87BE220F11E26067928FB30FC782E2201F810A24"
+  },
+  "selection": {
+    "path": "data/editorial/m7/reader-notes/v12/producer/job-01/selection.json",
+    "bytes": 39836,
+    "sha256": "881EB2C04893E73D7687251AA117A2D61C99191545BB16EB1D06F922CAB27734"
+  },
+  "resolution": {
+    "base": "/units/*/emit_whole in selection.json; for each (unit,n), pair its complete /segments/{n-1}/notes with its own complete /segments/{n-1}/en and target/source IDs in the pinned unit.",
+    "default_position": "chapter-end",
+    "order": "Within each chapter, title first, then note owners by source paragraph order. At either held anchor the original complete note precedes any new companion. A delayed note releases only at its specified later segment.",
+    "blank": "/units/*/blank: keep present empty; emit none.",
+    "absent": "Complement of emit_whole and blank through end: keep missing; emit none.",
+    "scope_of_overrides": "Each listed adjacent or after-segment row replaces the default occurrence, never adds a duplicate. Two title rows are additional. Holds qualify their original rows and any new wording; they are not extra occurrences of the old text."
+  },
+  "counts": {
+    "p_existing_paragraph_notes": 425,
+    "title_notes": 2,
+    "chapter_end_paragraph_notes_proposed": 421,
+    "chapter_end_titles": 2,
+    "adjacent_paragraph_notes_proposed": 3,
+    "after_segment_paragraph_notes": 1,
+    "distinct_current_reader_sources_with_mandatory_followup": 2,
+    "existing_reader_texts_retained_complete": 427
+  },
+  "mandatory_followup": [
+    {
+      "origin": {
+        "target_id": "SU-001816-T0050",
+        "source_ids": [
+          "SU-001816-P0050"
+        ],
+        "en_sha256": "04e6bc4fa2d67bbc1b07a70141fa77e6abade75ea31febeaaaec74d0b3de693d"
+      },
+      "old_note": {
+        "target_id": "SU-001816-T0050",
+        "source_ids": [
+          "SU-001816-P0050"
+        ],
+        "en_sha256": "04e6bc4fa2d67bbc1b07a70141fa77e6abade75ea31febeaaaec74d0b3de693d",
+        "reader_sha256": "8ee17d3eb5e0d4bcbae98b2498480e846d5661d05bd7617efa06960070f5a2fd",
+        "source": {
+          "path": "translation/en/units/SU-001816.json",
+          "sha256": "24078175f336c5bc82864212543f876c3c0fa51e7adf4865b41f8c7a84b8f4b3",
+          "pointer": "/segments/49/notes"
+        },
+        "position": "chapter-end"
+      },
+      "action": "retain-complete-and-supply-readable-character-contrast",
+      "required_meaning": "At P31 the written 极 in 八极 carries the sense of extremes. At P50 级 in 八级 can mean grade or level. Both calls read Eight Extremes in this English text. Leave the Chinese unresolved.",
+      "delivery": "P-confirmed M7 companion at the same anchor and position, immediately after the inherited note; no extra copy or intervening note. A may dispose of another equally precise presentation.",
+      "evidence": [
+        "SU-001816-P0031",
+        "SU-001816-P0050"
+      ]
+    },
+    {
+      "origin": {
+        "target_id": "SU-001913-T0008",
+        "source_ids": [
+          "SU-001913-P0008"
+        ],
+        "en_sha256": "d833227f28f1857ed2a6e9c46bb754767b5196550b6dd114ace1613bec30c5a5"
+      },
+      "old_note": {
+        "target_id": "SU-001913-T0008",
+        "source_ids": [
+          "SU-001913-P0008"
+        ],
+        "en_sha256": "d833227f28f1857ed2a6e9c46bb754767b5196550b6dd114ace1613bec30c5a5",
+        "reader_sha256": "85ff69f94a61f9e71516e6127897b231f3bd31fa22af19a60d5eedce33f6b9e5",
+        "source": {
+          "path": "translation/en/units/SU-001913.json",
+          "sha256": "79ca5065e660f1d970b6e82036eca631b5e5da4375f904b510ffcede9d9f5538",
+          "pointer": "/segments/7/notes"
+        },
+        "position": "chapter-end"
+      },
+      "action": "retain-complete-and-resolve-reader-locators",
+      "locator_map": [
+        {
+          "in_note": "SU1909 P17",
+          "anchor": {
+            "target_id": "SU-001909-T0017",
+            "source_ids": [
+              "SU-001909-P0017"
+            ],
+            "en_sha256": "741d1511cf4151adf87e7ac79b0536ca9362a72b50975e3a8ba64c02611aa2cf"
+          },
+          "reader_chapter": 1918,
+          "reader_title": "The Body Is the Dao!"
+        },
+        {
+          "in_note": "P10",
+          "anchor": {
+            "target_id": "SU-001913-T0010",
+            "source_ids": [
+              "SU-001913-P0010"
+            ],
+            "en_sha256": "c7304d5cf6e585cbb5e5da7ed6a2fad8d4398177613033e2ec6baa73f064fd0d"
+          },
+          "reader_chapter": 1922
+        },
+        {
+          "in_note": "P11",
+          "anchor": {
+            "target_id": "SU-001913-T0011",
+            "source_ids": [
+              "SU-001913-P0011"
+            ],
+            "en_sha256": "e3e2b6e48ee4a179f119562f18eb46c001ac952476eedde4c52e73b54051df7a"
+          },
+          "reader_chapter": 1922
+        }
+      ],
+      "delivery": "Keep one complete note at P8. Give a reader-visible locator alongside it or equivalent usable labels. Only P8 presentation is open; its two dependent uses consume that result. No additional printing at the referenced paragraphs."
+    }
+  ],
+  "proposed_adjacent_instead_of_default": [
+    {
+      "target_id": "SU-001904-T0049",
+      "source_ids": [
+        "SU-001904-P0049"
+      ],
+      "en_sha256": "8b26fc62296a5f80aa1e8f29543108a3d8f2590f678cae4ac1d0cf808021d4fb",
+      "reader_sha256": "4f5c1748c5eda1452be626bd414ce668f51da28b3a65fb54739cca267247c88a",
+      "source": {
+        "path": "translation/en/units/SU-001904.json",
+        "sha256": "1a3626838a3a70f226330c6917f6983e5740d4bf53c92b29ade1c8544bc5ef40",
+        "pointer": "/segments/48/notes"
+      },
+      "position": "adjacent"
+    },
+    {
+      "target_id": "SU-001969-T0023",
+      "source_ids": [
+        "SU-001969-P0023"
+      ],
+      "en_sha256": "b959220687c4ca8dc4947c23dd45c8559ec9bbf83aab18b60559480e55eb1840",
+      "reader_sha256": "f80f5242b0c1e8f94250455284f247f610f649042ff0fb4b25486c203ff2ae61",
+      "source": {
+        "path": "translation/en/units/SU-001969.json",
+        "sha256": "d0d4b3140f41d161d840a063c9a165c556f2e7706a062b67f25e9bc84682716a",
+        "pointer": "/segments/22/notes"
+      },
+      "position": "adjacent"
+    },
+    {
+      "target_id": "SU-001975-T0049",
+      "source_ids": [
+        "SU-001975-P0049"
+      ],
+      "en_sha256": "fb365c0a4377073506cb4b395fa39c0b7a8ce0c123e6559c73e599eeac867a09",
+      "reader_sha256": "4d940fd9ba3d8d0c80cd8c9d5bf9c4dc2dac9e926c464755a4deab0c7a82840c",
+      "source": {
+        "path": "translation/en/units/SU-001975.json",
+        "sha256": "a712e03361e5753adf545c65061e6240995d428401163540cc484780f84947f8",
+        "pointer": "/segments/48/notes"
+      },
+      "position": "adjacent"
+    }
+  ],
+  "deferred_placement": {
+    "target_id": "SU-001948-T0054",
+    "source_ids": [
+      "SU-001948-P0054"
+    ],
+    "en_sha256": "1862ccb2655ae5f2dbcc87b0f1b8961511a68da3745229dc5f95e0fbd1c649dc",
+    "reader_sha256": "122bf465600cf0d229324329cbcfb607951fcbe0d48db0c7f750f2277f9d9bdb",
+    "source": {
+      "path": "translation/en/units/SU-001948.json",
+      "sha256": "694755a3fc453f51939da098f94037815aeeabaa3a42576e77195ef27b734198",
+      "pointer": "/segments/53/notes"
+    },
+    "position": "after-segment",
+    "after": {
+      "target_id": "SU-001949-T0023",
+      "source_ids": [
+        "SU-001949-P0023"
+      ],
+      "en_sha256": "8d5a375f78e08a685200b9a4a70636283f3967beb35fbc96beb5a6f5dc9ce68c"
+    }
+  },
+  "chapter_end_title_placements": [
+    {
+      "target_id": "SU-001865-H",
+      "source_ids": [
+        "SU-001865"
+      ],
+      "en_sha256": "fe93ea9d35f15dc0eead4bd8c3a87d16b450c4c24440a9aab75bb3f826392a06",
+      "reader_sha256": "b3db324b611fbc3d89aec84a18274b99886ff7c67ae2a52821b9e3b62c3a2f2c",
+      "source": {
+        "path": "translation/en/units/SU-001865.json",
+        "sha256": "c243749546c4a4bca06072263f3e1469cb2c6a0c8c870ed17ffae56222db3fac",
+        "pointer": "/notes",
+        "utf8_range": [
+          86,
+          325
+        ]
+      },
+      "position": "chapter-end"
+    },
+    {
+      "target_id": "SU-001927-H",
+      "source_ids": [
+        "SU-001927"
+      ],
+      "en_sha256": "945faec3272999b6798f1b1fb419db6bc61e230b514977cc1dea2e3ea2d47102",
+      "reader_sha256": "efdf0b0acaffc4d4001503bac86855722609a518d5f8ed2f2fa49cd6587e0dc2",
+      "source": {
+        "path": "translation/en/units/SU-001927.json",
+        "sha256": "b7418b19d0d57023b6294f6af949e6a9b92e3dd53669c225f2737396fd858d7f",
+        "pointer": "/notes",
+        "utf8_range": [
+          86,
+          256
+        ]
+      },
+      "position": "chapter-end"
+    }
+  ],
+  "final_reveal": {
+    "placement": {
+      "target_id": "SU-001991-T0043",
+      "source_ids": [
+        "SU-001991-P0043"
+      ],
+      "en_sha256": "7279447e8c59efe3c651737bf83fbed3c2ad9528a6f21fd7b5439eeeeb58c79e",
+      "reader_sha256": "8f63b07734b6925ed5de78aeabffe1dc5946da18a7a64063286de07febaaeb6e",
+      "source": {
+        "path": "translation/en/units/SU-001991.json",
+        "sha256": "ef35dada5065626aecba7bcd1ffaf850f8586fe0789eb2dbbbb0ab2ae0d21cca",
+        "pointer": "/segments/42/notes"
+      },
+      "position": "chapter-end"
+    },
+    "last_paragraph": {
+      "target_id": "SU-001991-T0062",
+      "source_ids": [
+        "SU-001991-P0062"
+      ],
+      "en_sha256": "53e522f80ad251780da56917ce5d27a442e55c17af6fd4a9b3e2d6fb60076c0d"
+    },
+    "keep_separate_from": {
+      "target_id": "SU-001991-T0060",
+      "source_ids": [
+        "SU-001991-P0060"
+      ],
+      "en_sha256": "8abe895b85a9286cc90ff064b5fca95c37891b19c6ebf697b673da8547aaba54"
+    },
+    "order": "Print all chapter-end notes after final paragraph. No early display at P43, P55 or P60."
+  },
+  "shared_note_context": {
+    "source_pointer": "/shared_note_context",
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "decision": "Use each original P owner/at pair exactly as listed. Preserve the dependent key state. Print once at its owner, subject to the position overrides. The preceding chapter of the broken command receives no text of the later note.",
+    "needs_locator_followup": [
+      19,
+      20
+    ],
+    "explanation": "counter-review.md, 二十一个承接用途",
+    "adjacent_owner_recommended": [
+      16
+    ]
+  },
+  "equal_text_distinct_owners": [
+    [
+      "SU-001874-T0007",
+      "SU-001876-T0035"
+    ],
+    [
+      "SU-001935-T0031",
+      "SU-001936-T0068",
+      "SU-001937-T0018"
+    ]
+  ],
+  "omitted_new_note_dispositions": {
+    "p_in_prose": "/in_prose indices 0..7: keep in en, never reprint its selected slice",
+    "p_independent_choices": "/independent_choices_not_selected indices 0..2: concur",
+    "p_other_empty_selections": [
+      "standalone_note_already_embedded_in_en",
+      "dossier_only_reader_text_selected"
+    ],
+    "p_optional_new_text": "No freestanding note at another source anchor. Two existing anchors have reader-presentation holds above.",
+    "added_embedded": {
+      "target_id": "SU-001955-T0013",
+      "source_ids": [
+        "SU-001955-P0013"
+      ],
+      "en_sha256": "d9789c9e1a851125b9dcf38d7f3445f703a4d0ffb3745ad410b51e3750d126e0",
+      "source": {
+        "path": "translation/en/units/SU-001955.json",
+        "sha256": "b50d28cac32bf2ebe790c70e37a72826d9377cabfda0dcfd671df1a31a462b6c",
+        "pointer": "/segments/12/en",
+        "utf8_range": [
+          181,
+          234
+        ]
+      },
+      "disposition": "retain in voice; preserve explicit blank; do not reprint 1949P57 note here."
+    },
+    "volume_title": {
+      "target_id": "META-EN-T0022",
+      "source_ids": [
+        "V12-H"
+      ],
+      "disposition": "no additional volume-title note proposed by V12 C"
+    },
+    "other_unit_notes": "Keep all other unit.notes bytes internal, including management lines following a path and trailing newlines."
+  },
+  "additional_read_evidence": [
+    {
+      "path": "data/editorial/m6-bilingual-approved-snapshot.json",
+      "bytes": 311504,
+      "sha256": "4CFB85AA5A76C8BABC5CB4B79E8B001E9FC670FF87840C23D81B1187B59F6D0E"
+    },
+    {
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "bytes": 1370066,
+      "sha256": "8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141"
+    },
+    {
+      "path": "translation/en/metadata.json",
+      "bytes": 5425,
+      "sha256": "2C1A10215BD1245D7D94BAF14DBD5E58503B0387DD6BA79114014F972D34226C"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v12-1809-1816/production-SU-001816.md",
+      "bytes": 10673,
+      "sha256": "D99F42E5C5973EA753B91AAE1BDE2AB65F43BD20A191558B557C1D4D03741D7A"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v12-1913-1920/local-issues/adjudication/1913-A.md",
+      "bytes": 15230,
+      "sha256": "D65DF1590AF40F66A7C5AA234D3C5C6B31E299460C534140D238FBB12C802C62"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v12-1953-1960/local-issues-02/adjudication/1955-three-local-joints-A.md",
+      "bytes": 17956,
+      "sha256": "74AD2C14644CEFD518D1F95486988C2EEE3E5CD6FBABB2E91231B6E88E036BEF"
+    }
+  ]
+}

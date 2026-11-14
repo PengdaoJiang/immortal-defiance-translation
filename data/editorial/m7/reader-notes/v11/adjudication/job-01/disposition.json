@@ -1,0 +1,210 @@
+{
+  "stage": "M7",
+  "role": "adjudication",
+  "task_id": "01a1d7e5-b23b-70e3-9e7b-fa3bcc70bae0",
+  "producer_task_id": "01a1d7bd-90b3-7d41-8f6e-1fa2ea10a78b",
+  "counter_reviewer_task_id": "01a1d7d2-f26a-7950-a071-e12a0c6508f9",
+  "scope": {
+    "volume": "V11",
+    "units_inclusive": [
+      "SU-001604",
+      "SU-001784"
+    ],
+    "volume_heading": "META-EN-T0021",
+    "volume_source_id": "V11-H"
+  },
+  "status": "accepted_volume_reader_note_selection_pending_formal_installation",
+  "inputs": {
+    "producer_manifest": {
+      "path": "data/editorial/m7/reader-notes/v11/producer/job-01/output-locks.json",
+      "bytes": 11141,
+      "sha256": "5A83921A30D373F233C6B6B1A0B9685C641FBC45A66F321FE982D03712864A38"
+    },
+    "counter_manifest": {
+      "path": "data/editorial/m7/reader-notes/v11/counter/job-01/output-locks.json",
+      "bytes": 1200,
+      "sha256": "A65FF87EDFD5EE81E667C0781494DA295BEF1109A5A9410AE8FA441C4966931F"
+    },
+    "P": {
+      "path": "data/editorial/m7/reader-notes/v11/producer/job-01/selection.json",
+      "bytes": 26930,
+      "sha256": "FFBCD14BD360EADC2BFB9717946B9974B6B027E7E28CC829E766E10CFB7148F0"
+    },
+    "C": {
+      "path": "data/editorial/m7/reader-notes/v11/counter/job-01/disposition.json",
+      "bytes": 12863,
+      "sha256": "D9334831A9179BCDAC042AFF96267E7160880243C168265473A6C0E46722AA9E"
+    },
+    "git_revision": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+    "translation_tree_sha256": "CDE20DE6CADB2283C6C0F0F3B9BDDCB7A6596353AB6301F4D88BB0094A1C05D6",
+    "source": {
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "bytes": 80836528,
+      "sha256": "BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD"
+    },
+    "m6_freeze_input": {
+      "path": "data/editorial/m6/project-20261114/actual-freeze-input.json",
+      "bytes": 7854,
+      "sha256": "6CCD76D37F073022425596719D1AC199AD150BF750CF3ACBBDA9AC828FA4D43A"
+    },
+    "whole_reception": {
+      "path": "data/editorial/m6/project-20261114/actual-freeze-input.json",
+      "pointer": "/whole_receptions/10",
+      "subject_sha256": "ABEFE4E4B50A2AC4503D58B1ECF35CD510F0A0C7445A8695BE820EE0F9D2469B",
+      "successor": null
+    },
+    "unit_file_pins": {
+      "manifest": {
+        "path": "data/editorial/m6/technical-20261106/v11-volume-reception-20261113/manifest.json",
+        "bytes": 91087,
+        "sha256": "D37CE064FC91343BAF2F24A594580744F242CAC29316FFBEA9CEBDE742FE8103"
+      },
+      "pointer": "/payloads",
+      "key": "project-relative unit file path"
+    }
+  },
+  "selection": {
+    "member_source": "P",
+    "member_pointers": [
+      "/groups/0/segment_notes/display_full",
+      "/groups/1/segment_notes/display_full",
+      "/groups/2/segment_notes/display_full",
+      "/groups/3/segment_notes/display_full",
+      "/groups/4/segment_notes/display_full",
+      "/groups/5/segment_notes/display_full",
+      "/groups/6/segment_notes/display_full",
+      "/groups/7/segment_notes/display_full"
+    ],
+    "resolve": {
+      "file_pattern": "translation/en/units/{source_unit_id}.json",
+      "unit_id": "target_id before -T",
+      "segment_key": "target_segment_id",
+      "source_ids": "source_paragraph_ids",
+      "prose_field": "en",
+      "reader_field": "notes",
+      "reader_extent": "entire decoded UTF-8 field"
+    },
+    "default_position": "adjacent",
+    "overlay": {
+      "source": "C",
+      "pointer": "/content/position_overrides_and_reviewed_P_exceptions",
+      "row_indices_inclusive": [
+        0,
+        8
+      ],
+      "join_key": "target_id",
+      "project_fields": [
+        "target_id",
+        "source_ids",
+        "en_sha256",
+        "reader_sha256",
+        "source",
+        "position"
+      ],
+      "operation": "set position of existing member once; verify whole file, source_ids, en and note against that row",
+      "context_anchor_role": "evidence_only"
+    },
+    "chapter_end_owner_ids": [
+      "SU-001623-T0023",
+      "SU-001644-T0036",
+      "SU-001647-T0041",
+      "SU-001649-T0054",
+      "SU-001681-T0051",
+      "SU-001731-T0015"
+    ],
+    "chapter_end_last_prose": [
+      "SU-001623-T0055",
+      "SU-001644-T0057",
+      "SU-001647-T0053",
+      "SU-001649-T0055",
+      "SU-001681-T0053",
+      "SU-001731-T0064"
+    ],
+    "chapter_end_rule": "Original owner supplies the neutral call and lookup. Display the entire body once after all same-unit prose, with owner address. The last-prose array parallels the owner array; it does not create another note or call.",
+    "counts": {
+      "owners": 238,
+      "adjacent": 232,
+      "chapter-end": 6,
+      "after-segment": 0,
+      "cross_chapter": 0
+    },
+    "expected_group_sizes": [
+      33,
+      33,
+      30,
+      21,
+      28,
+      31,
+      31,
+      31
+    ]
+  },
+  "other_dispositions": {
+    "P_position_proposal": {
+      "superseded": [
+        "/placement",
+        "/deferred_visible_note_bodies"
+      ],
+      "effective": "selection.overlay"
+    },
+    "P_accepted_in_full": {
+      "/unit_notes": "internal_only_entire_field",
+      "/missing_notes": "preserve_absence",
+      "/absent_key_depending_on_earlier_note": "link_each_absent_key_carrier_to_required_note_only",
+      "/link_rule": "same_owner_reachable_across_pagination",
+      "/other_paired_readings": "preserve_all_four_exact_sequences",
+      "/explanation_already_in_prose": "preserve_both_sequences_in_prose_only",
+      "/separately_marked_editorial_notes_in_en": "empty",
+      "/additional_note_text": "empty",
+      "/elected_no_new_gloss": "no_new_body_at_any_listed_anchor",
+      "/standalone_note_sourced_only_from_a_domain_dossier": "empty",
+      "/presentation_provenance": "retain_actual_historical_mandates_and_distinguish_M7_decision"
+    },
+    "C_accepted_in_full": [
+      "/content",
+      "/other_P_dispositions",
+      "/same_text_distinct_anchors",
+      "/titles"
+    ],
+    "shared_owner_references": {
+      "source": "P",
+      "pointer": "/absent_key_depending_on_earlier_note",
+      "from": "absent_key_carriers[*].segment",
+      "to": "required_note.segment",
+      "body_identity": "owner TID + required_note.sha256",
+      "owner_count": 5,
+      "dependent_count": 8,
+      "additional_bodies": 0
+    },
+    "distinct_calls_same_text": {
+      "source": "C",
+      "pointer": "/same_text_distinct_anchors",
+      "pairs": 2,
+      "action": "keep every listed owner at own display point once"
+    },
+    "heads": {
+      "chapter_ids": "each SU in inclusive scope with suffix -H",
+      "volume_id": "META-EN-T0021",
+      "volume_evidence": {
+        "source": "C",
+        "pointer": "/titles/volume_title"
+      },
+      "added_note_bodies": 0
+    }
+  },
+  "prose_dependency": {
+    "source": "C",
+    "pointer": "/refer_to_literary_copyedit/0",
+    "target_id": "SU-001740-T0034",
+    "disposition": "confirm deficit in pinned prose; successor wording belongs to separate literary P/C/A",
+    "reader_note_operation": "none",
+    "affects": "T0034 final English only",
+    "reader_note_holds": [],
+    "unaffected_owner_ids": [
+      "SU-001740-T0038",
+      "SU-001740-T0041"
+    ],
+    "current_en_sha256": "BA5707AF92B07AE4808A8C11AEA01C4EB1B9AB7C004F593ED925749078A794E0"
+  },
+  "reasoning": "data/editorial/m7/reader-notes/v11/adjudication/job-01/adjudication.md"
+}
