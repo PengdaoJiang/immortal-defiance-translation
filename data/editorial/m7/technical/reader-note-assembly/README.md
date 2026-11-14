@@ -33,3 +33,8 @@ Five adjudicated groups project to 378 segments and 715 placements with zero mec
 ## 2026-11-14 V09 job-02 A integration
 
 V09 now consumes the exact real job-02 A disposition (247 segments / 56 placements), never the old unfrozen draft or prior P book-end proposal. Required later releases are 1297T21 to 2056T30 and 1376T26 to 2055T31; 2079 is rejected. The 1339T12/T24 two-origin body is printed once after T25. Six positive/negative checks were independently rerun, including a bounded exporter witness. Six A groups project to 625 segments and 771 placements, no mechanical holds, still partial. V06-V08 final A remains outstanding. Formal reader selection is unchanged.
+
+
+## 2026-11-14 all seven A groups integrated mechanically
+
+V06-V08 consumes the exact final A table of 283 placements with no old-P union: nine unmarked origins and 26 lookup-only originals preserved. Six independent positive/negative checks passed. All seven adjudicated scopes now project to 625 segments and 1054 placements, no holds. The assembly output remains partial by design; the sole formal installer separately prepares the complete selection and runs canonical reception. No literary judgment or master acceptance follows from these counts.

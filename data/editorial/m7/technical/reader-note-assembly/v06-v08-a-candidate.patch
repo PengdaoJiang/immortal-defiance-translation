@@ -1,0 +1,257 @@
+--- prepare.py
++++ prepare.py
+@@ -605,9 +605,10 @@
+         guard_target_file(f"translation/en/units/{uid}.json")
+         if (p["source_ids"] != [uid] or p["en_sha256"] != digest(chapter_label(uid).encode())
+                 or not (p["position"] == "chapter-end" or
+-                        (tid == "SU-001167-H" and p["position"] == "after-segment"
+-                         and p["after"]["target_id"] == "SU-001167-T0026"
+-                         and release_record("SU-001167-T0026") == p["after"]))):
++                        (tid in {"SU-001167-H": "SU-001167-T0026", "SU-000705-H": "SU-000874-T0057", "SU-000776-H": "SU-000874-T0057", "SU-001101-H": "SU-001122-T0068"}
++                         and p["position"] == "after-segment"
++                         and p["after"]["target_id"] == {"SU-001167-H": "SU-001167-T0026", "SU-000705-H": "SU-000874-T0057", "SU-000776-H": "SU-000874-T0057", "SU-001101-H": "SU-001122-T0068"}[tid]
++                         and release_record(p["after"]["target_id"]) == p["after"]))):
+             raise ValueError(f"A chapter-heading placement drift: {tid}")
+         pipeline._master_external_text(p, {})
+         return
+@@ -623,177 +624,43 @@
+ 
+ 
+ def process_v06_v08(rows, holds):
+-    group = "v06-v08"
+-    selection_path = str(BASE / group / FROZEN[group][0])
+-    selection = obj(selection_path)
+-    for i, r in enumerate(selection["segment_notes"]):
+-        tid = r["target"]
+-        if digest(ptr(obj(r["path"]), r["pointer"]).encode()) != r["sha256"].lower():
+-            holds.append({"group": group, "target_id": tid,
+-                          "reason": "P's complete original note SHA no longer matches"})
+-            continue
+-        if r["placement"] == "indexed_apparatus_only":
+-            end = "SU-001122-T0068"
+-            if volume_release(tid) != end:
+-                raise ValueError(f"P unmarked apparatus outside V08: {tid}")
+-            original = ptr(obj(r["path"]), r["pointer"])
+-            original_part = {"source": {"path": r["path"], "sha256": digest(read(r["path"])),
+-                                        "pointer": r["pointer"]},
+-                             "reader_sha256": digest(original.encode())}
+-            if r["action"] == "reader_full_original":
+-                add(rows, holds, group, r["path"], r["host_en_pointer"], tid, r["source"],
+-                    source_path=r["path"], source_pointer=r["pointer"],
+-                    expected_reader=r["sha256"], position="after-segment", after_id=end,
+-                    origin_marker=False,
+-                    label="frozen P unmarked V08 apparatus candidate; C/A not accepted")
+-            elif r["action"] == "reader_english_and_full_original":
+-                english = r["reader_text"]
+-                english_part = {"source": {"path": selection_path,
+-                                           "sha256": digest(read(selection_path)),
+-                                           "pointer": f"/segment_notes/{i}/reader_text"},
+-                                "reader_sha256": digest(english.encode())}
+-                add_composite(rows, holds, group, r["path"], r["host_en_pointer"],
+-                              tid, r["source"], [english_part, original_part],
+-                              [english, original], after_id=end, origin_marker=False,
+-                              label="frozen P bilingual unmarked apparatus candidate; C/A not accepted")
+-            else:
+-                holds.append({"group": group, "target_id": tid,
+-                              "reason": f"unknown unmarked apparatus action {r['action']!r}"})
+-            continue
+-        if r["placement"] != "linked_volume_endnote":
+-            holds.append({"group": group, "target_id": tid,
+-                          "reason": f"unrecognized P segment placement {r['placement']!r}"})
+-            continue
+-        if r["action"] == "reader_full_original":
+-            source_path, source_pointer, expected = r["path"], r["pointer"], r["sha256"]
+-        elif r["action"] == "reader_english_and_full_original":
+-            source_path, source_pointer = selection_path, f"/segment_notes/{i}/reader_text"
+-            expected = digest(r["reader_text"].encode())
+-        else:
+-            holds.append({"group": group, "target_id": tid,
+-                          "reason": f"unrecognized segment action {r['action']!r}"})
+-            continue
+-        end = volume_release(tid)
+-        add(rows, holds, group, r["path"], r["host_en_pointer"], tid, r["source"],
+-            source_path=source_path, source_pointer=source_pointer,
+-            expected_reader=expected,
+-            position="adjacent" if tid == end else "after-segment",
+-            after_id=None if tid == end else end,
+-            label="frozen P volume-end candidate; C/A not accepted")
+-        if r["action"] == "reader_english_and_full_original" and rows[-1]["placement"]["target_id"] == tid:
+-            rows[-1]["full_original_retained"] = {"path": r["path"], "pointer": r["pointer"],
+-                                                  "sha256": r["sha256"]}
+-    for i, r in enumerate(selection["other_carriers"]):
+-        anchor = r["anchor"]
+-        tid = anchor["target"]
+-        if tid == "SU-000705 heading" and r["action"] == "reader_domain_original":
+-            take = r["take"][0]
+-            try:
+-                span = line_range(take["path"], take["line"], *take["chars"],
+-                                  expected=take["sha256"])
+-                add_title(rows, holds, group, "SU-000705", span,
+-                          expected=take["sha256"], source_path=take["path"], source_pointer="",
+-                          after_id=volume_release("SU-000705-T0001"),
+-                          label="frozen P title candidate; C/A not accepted")
+-            except (ValueError, KeyError, UnicodeError, OSError) as exc:
+-                holds.append({"group": group, "target_id": "SU-000705-H", "reason": str(exc)})
+-            continue
+-        if not re.fullmatch(r"SU-\d{6}-T\d{4}", tid):
+-            holds.append({"group": group, "target_id": tid,
+-                          "reason": "non-segment carrier requires exact rendered heading or metadata binding"})
+-            continue
+-        if r.get("reader_addendum"):
+-            if r["action"] != "reader_domain_original":
+-                holds.append({"group": group, "target_id": tid,
+-                              "reason": "addendum action is not original-domain selection"})
+-                continue
+-            parts, texts = [], []
+-            try:
+-                for fragment in r["take"]:
+-                    span = line_range(fragment["path"], fragment["line"], *fragment["chars"],
+-                                      expected=fragment["sha256"])
+-                    value = read(fragment["path"])[span[0]:span[1]].decode("utf-8")
+-                    parts.append({"source": {"path": fragment["path"],
+-                                             "sha256": digest(read(fragment["path"])),
+-                                             "utf8_range": span},
+-                                  "reader_sha256": digest(value.encode())})
+-                    texts.append(value)
+-                addendum = r["reader_addendum"]
+-                parts.append({"source": {"path": selection_path,
+-                                         "sha256": digest(read(selection_path)),
+-                                         "pointer": f"/other_carriers/{i}/reader_addendum"},
+-                              "reader_sha256": digest(addendum.encode())})
+-                texts.append(addendum)
+-                add_composite(rows, holds, group, anchor["path"], anchor["pointer"],
+-                              tid, anchor["source"], parts, texts,
+-                              after_id=volume_release(tid),
+-                              label="frozen P ordered-parts volume-end candidate; C/A not accepted")
+-                if rows and rows[-1]["placement"]["target_id"] == tid and r.get("also_attaches_to"):
+-                    rows[-1]["related_uses_not_reprinted"] = r["also_attaches_to"]
+-            except (ValueError, KeyError, IndexError, UnicodeError, OSError) as exc:
+-                holds.append({"group": group, "target_id": tid, "reason": str(exc)})
+-            continue
+-        if r["action"] == "reader_english_from_domain":
+-            if r.get("reader_addendum"):
+-                holds.append({"group": group, "target_id": tid,
+-                              "reason": "P reader text plus addendum would require unpinned byte composition"})
+-                continue
+-            source_path, source_pointer, span = selection_path, f"/other_carriers/{i}/reader_text", None
+-            expected = digest(r["reader_text"].encode())
+-        elif r["action"] == "reader_domain_original":
+-            if len(r["take"]) != 1:
+-                holds.append({"group": group, "target_id": tid,
+-                              "reason": "multiple source takes cannot be concatenated into a new reader body"})
+-                continue
+-            take = r["take"][0]
+-            try:
+-                span = line_range(take["path"], take["line"], *take["chars"],
+-                                  expected=take["sha256"])
+-            except (ValueError, KeyError, UnicodeError, OSError) as exc:
+-                holds.append({"group": group, "target_id": tid, "reason": str(exc)})
+-                continue
+-            source_path, source_pointer, expected = take["path"], "", take["sha256"]
+-        else:
+-            holds.append({"group": group, "target_id": tid,
+-                          "reason": f"unrecognized other carrier action {r['action']!r}"})
+-            continue
+-        end = volume_release(tid)
+-        add(rows, holds, group, anchor["path"], anchor["pointer"], tid, anchor["source"],
+-            source_path=source_path, source_pointer=source_pointer, utf8_range=span,
+-            expected_reader=expected, position="adjacent" if tid == end else "after-segment",
+-            after_id=None if tid == end else end,
+-            label="frozen P volume-end candidate; C/A not accepted")
+-        if rows and rows[-1]["placement"]["target_id"] == tid:
+-            if r["action"] == "reader_english_from_domain":
+-                rows[-1]["full_original_retained"] = r["take"]
+-            if r.get("also_attaches_to"):
+-                rows[-1]["related_uses_not_reprinted"] = r["also_attaches_to"]
+-    for r in selection["unit_notes"]["selections"]:
+-        uid = Path(r["anchor"]["path"]).stem
+-        field = obj(r["anchor"]["path"])["notes"]
+-        first, last = r["chars"]
+-        if not 0 <= first < last <= len(field):
+-            holds.append({"group": group, "target_id": uid + "-H",
+-                          "reason": "title character span outside original field"})
+-            continue
+-        span = [len(field[:first].encode()), len(field[:last].encode())]
+-        add_title(rows, holds, group, uid, span, expected=r["sha256"],
+-                  after_id=volume_release(uid + "-T0001"),
+-                  label="frozen P title candidate; C/A not accepted")
+-    own = [row for row in rows if row["group"] == group]
+-    indexed = [row for row in own if row["placement"].get("origin_marker") is False]
+-    composites = [row for row in own if "parts" in row["placement"]]
+-    if (len(indexed) != 9 or len(composites) != 5 or len(own) != 253
+-            or sum("full_original_retained" in row for row in own) != 25):
+-        raise ValueError("V06–V08 frozen P 9 unmarked / 4 addenda / original evidence projection mismatch")
+-    for i, r in enumerate(selection["other_carriers"]):
+-        if "reader_addendum" in r:
+-            tid = r["anchor"]["target"]
+-            match = [row for row in own if row["placement"]["target_id"] == tid]
+-            if (len(match) != 1 or len(match[0]["placement"].get("parts", [])) != len(r["take"]) + 1
+-                    or match[0]["placement"]["parts"][-1]["source"].get("pointer")
+-                    != f"/other_carriers/{i}/reader_addendum"):
+-                raise ValueError(f"V06–V08 complete P addendum omitted: {tid}")
++    """Consume the exact final A table without legacy candidate union."""
++    prefix = str(BASE / "v06-v08" / "adjudication/job-01")
++    lock_path, a_path = prefix + "/output-locks.json", prefix + "/disposition.json"
++    if digest(read(lock_path)) != "48d01af4a2520014b491dab6812ca9b207e33fe92de732ff4b36edd7dc9613ab":
++        raise ValueError("V06-V08 final A root drift")
++    locked(a_path, lock_path)
++    a = obj(a_path)
++    if (a["status"] != "accepted_exact_reader_note_selection_not_installed"
++            or a["mandatory_repairs"] or a["literary_holds"]
++            or a["assembly"]["segments"] or a["assembly"]["coverage"] != "partial"):
++        raise ValueError("V06-V08 A status/hold/route mismatch")
++    for ref in a["input_roots"]:
++        raw = read(ref["path"])
++        if len(raw) != ref["bytes"] or digest(raw) != ref["sha256"].lower():
++            raise ValueError("V06-V08 effective role root drift")
++        lock = json.loads(raw)
++        for member in lock.get("outputs", lock.get("files", [])):
++            member_raw = read(member["path"])
++            if len(member_raw) != member["bytes"] or digest(member_raw) != member["sha256"].lower():
++                raise ValueError("V06-V08 effective role member drift: " + member["path"])
++    placements = a["placements"]
++    identity = a["assembly"]["full_table_identity"]
++    canonical = json.dumps(placements, ensure_ascii=False, separators=(",", ":")).encode()
++    if len(placements) != 283 or digest(canonical) != identity["canonical_json_sha256"]:
++        raise ValueError("V06-V08 exact full table drift")
++    if len(a["placement_provenance"]) != 283:
++        raise ValueError("V06-V08 provenance rows mismatch")
++    if sum(p.get("origin_marker") is False for p in placements) != 9:
++        raise ValueError("V06-V08 nine unmarked entries mismatch")
++    for p in placements:
++        if p["position"] != "after-segment" or p["after"] != release_record(volume_release(p["target_id"])):
++            raise ValueError("V06-V08 actual volume endpoint drift")
++        validate_placement_actual(p)
++        if "original" in p:
++            pipeline._master_external_text(p["original"], {})
++        rows.append({"group": "v06-v08", "status": "V06-V08 final A; awaiting sole formal integration",
++                     "placement": p, "recommended_outlet": "placements; V06-V08 A"})
+ 
+ 
+ def process_v11(rows, holds):
+@@ -1218,7 +1085,7 @@
+             note = ptr(obj(source["path"]), source["pointer"])
+             segments[p["target_id"]] = digest((segment["en"] + "\0" + note).encode())
+             continue
+-        if route in ("placements; V09 A", "placements; V10 A", "placements; V11 A", "placements; V12 A", "placements; V13 A"):
++        if route in ("placements; V06-V08 A", "placements; V09 A", "placements; V10 A", "placements; V11 A", "placements; V12 A", "placements; V13 A"):
+             validate_placement_actual(p)
+             placements.append(p)
+             continue
+@@ -1273,9 +1140,9 @@
+                 pipeline._master_external_text(placement, cache)
+     result = {"coverage": "partial", "status": "mechanical assembly only; listed A scopes verified, other scopes await effective C/A; not formally installed",
+               "groups": args.groups, "rows": rows, "holds": holds,
+-              "adjudicated_groups_not_installed": [g for g in ("v01-v05", "v09", "v10", "v11", "v12", "v13") if g in args.groups],
++              "adjudicated_groups_not_installed": [g for g in ("v01-v05", "v06-v08", "v09", "v10", "v11", "v12", "v13") if g in args.groups],
+               "non_note_dispositions": non_note_dispositions(args.groups),
+-              "responsibility_holds": [g for g in ("v06-v08",) if g in args.groups],
++              "responsibility_holds": [],
+               "late_groups": {g: {"selection": str(BASE / g / p),
+                                   "reason": "no P output lock observed; excluded from frozen preview"}
+                               for g, (p, lock) in FROZEN.items() if not (ROOT / BASE / g / lock).is_file()},
+@@ -1298,3 +1165,4 @@
+ 
+ if __name__ == "__main__":
+     main()
++
