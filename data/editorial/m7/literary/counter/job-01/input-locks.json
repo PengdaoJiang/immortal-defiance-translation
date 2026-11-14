@@ -1,0 +1,236 @@
+{
+  "stage": "M7",
+  "scope_id": "PROJECT",
+  "role": "counter-reviewer",
+  "task_id": "01a1d7c4-ec53-72e1-894b-e3b512f2a3e9",
+  "context_policy": "full-context",
+  "base_commit": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+  "source_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+  "base_target_tree_sha256": "CDE20DE6CADB2283C6C0F0F3B9BDDCB7A6596353AB6301F4D88BB0094A1C05D6",
+  "producer_lock": {
+    "path": "data/editorial/m7/literary/producer/output-locks.json",
+    "bytes": 1216,
+    "sha256": "0FC511C5C1083B0E879B6FA499CAF154B459D4EB3D486539C442C87069479A45"
+  },
+  "producer_task_id": "/root/m7_literary_producer",
+  "subject_sha256": "11FC8FFC7D966253CAB4741E592ECD09915550DAF5F9E6D9A96FC2A480802BC7",
+  "producer_read": "Entire lock and all three complete outputs selected by its outputs array (verified exact sizes and SHA-256).",
+  "effective_inputs": [
+    {
+      "path": "data/editorial/m6/project-20261114/reception/actual-bounded-accepted-report.json",
+      "sha256": "34318EC508C0D6A737E93BD197F76F578CB85FF13F40A9D5327397CF29607599",
+      "use": "complete M6 status and scope"
+    },
+    {
+      "path": "data/editorial/m6/project-20261114/adjudication/adjudication.md",
+      "sha256": "816EEF25F6BD01AF839C82CD40938EF344F8FE75ED34F3E0445748313746CFA0",
+      "use": "complete M6 PROJECT literary A, preserving its reading limits"
+    },
+    {
+      "path": "data/editorial/m6/project-20261114/actual-freeze-input.json",
+      "sha256": "6CCD76D37F073022425596719D1AC199AD150BF750CF3ACBBDA9AC828FA4D43A",
+      "use": "whole_receptions, all 13 manifests and V07 successor checked by explicit path/hash; selected subject and receipt fields only. No QA rerun or scratch lookup"
+    },
+    {
+      "path": "data/editorial/m6/project-20261114/adjudication/input-manifest.json",
+      "sha256": "EE28ACF24079F27829D48E30B25F2798FE869B2D0CE9A95A2EA49355E05815BB",
+      "use": "direct_documentary_inputs selected below"
+    },
+    {
+      "path": "data/editorial/m6-bilingual-approved-snapshot.json",
+      "sha256": "4CFB85AA5A76C8BABC5CB4B79E8B001E9FC670FF87840C23D81B1187B59F6D0E",
+      "use": "source and target digests; files[].path/sha256 for selected units and META"
+    },
+    {
+      "path": "data/source/history/paragraphs-BFB1F7BD9B4C.jsonl",
+      "sha256": "BFB1F7BD9B4CC9C5E24F211E1BA83B0241C9D18CF65C034AFBB8931B7E1D60AD",
+      "use": "zh_critical by paragraph_id in ranges below; both proposed anchors, source_line and critical_sha256"
+    },
+    {
+      "path": "data/source/history/source-units-8E0A7047DCB2.jsonl",
+      "sha256": "8E0A7047DCB2B6A968360736C9C8F6B8F2CE8A27A87B0ECB0BE37D7A449E6141",
+      "use": "volume_id and true final paragraph_count at all twelve cuts"
+    },
+    {
+      "path": "data/editorial/m5/local-20261028/metadata/input-manifest.json",
+      "sha256": "F066D51B08B8F746810217B14F5CFCFA835C372DC7A317DE5137A4CE81E973FA",
+      "use": "source_metadata.items, all 23"
+    },
+    {
+      "path": "translation/en/metadata.json",
+      "sha256": "2C1A10215BD1245D7D94BAF14DBD5E58503B0387DD6BA79114014F972D34226C",
+      "use": "all 23 segments and complete root notes"
+    },
+    {
+      "path": "data/editorial/m6/v08/adjudication-907-922-continuation-20261110/adjudication.md",
+      "sha256": "D00F94600A464CD9467CABBF861DA823AC47E355076943CEC15578AAAE8B5BF6",
+      "use": "920P33/34, /changes/9–10 and retained tree-identity limits"
+    },
+    {
+      "path": "data/editorial/m6/v11/adjudication-1748-1771-restart-20261113/adjudication.md",
+      "sha256": "6FC9BA12B83BA85BDE3010AB273B0467B3EA30D34ADCFED2C62CE283A3453176",
+      "use": "1761P48 /changes/43 and stated measurement/extent distinction, P14/24 duration anchors"
+    },
+    {
+      "path": "data/editorial/m5/local-20261102/v11-1756-1763/production-SU1761.md",
+      "sha256": "C458709E321686C09728935AA2CB4E5971F4D49596B081B7538DF144F0D2566F",
+      "use": "P38/43/49/53 generic 神通 scope (line 24)"
+    }
+  ],
+  "documentary_selections": [
+    {
+      "path": "data/editorial/m6/metadata/adjudication-20261106/adjudication.md",
+      "sha256": "8FB553386C807120E78FFA5D065AFB3902871EFECFE05DCDE8EE0CD548B49E44",
+      "selected_read": "50–67"
+    },
+    {
+      "path": "data/editorial/m6/v01/volume-adjudication-20261109/adjudication.md",
+      "sha256": "CC208CE56365DFD94490C36086080E10EB434641B4045BE348DEBDC4AD65F8D5",
+      "selected_read": "33"
+    },
+    {
+      "path": "data/editorial/m6/v02/volume-adjudication-20261110/adjudication.md",
+      "sha256": "C08DB7A31846C607BB959CECECB91244327E5F5AADAFC2C3AECFC5289E631BBD",
+      "selected_read": "46"
+    },
+    {
+      "path": "data/editorial/m6/v03/volume-adjudication-20261110/adjudication.md",
+      "sha256": "BFE6989C965C2F01213EAA1FC217B61B898BC7C852A738F93A1D0394DC94A6AA",
+      "selected_read": "29"
+    },
+    {
+      "path": "data/editorial/m6/v04/volume-adjudication-20261110/adjudication.md",
+      "sha256": "3A736E1BF51527A9632E53271E911FC56EC3D7E50804F1E374E2B0637DC9B3CD",
+      "selected_read": "117"
+    },
+    {
+      "path": "data/editorial/m6/v05/volume-adjudication-20261110/adjudication.md",
+      "sha256": "003A47860C2A7082056E7ED0627C8335443F4E16B4F76867AADECAB68371C00D",
+      "selected_read": "25"
+    },
+    {
+      "path": "data/editorial/m6/v06/volume-adjudication-20261110/adjudication.md",
+      "sha256": "8DE675612227B2030ADE824792E54D5D862CCEEC4DC704ED1AA15F430F4BD442",
+      "selected_read": "26"
+    },
+    {
+      "path": "data/editorial/m6/v07/volume-adjudication-canonical-resumed-20261111/adjudication.md",
+      "sha256": "F960768AB7B13FDEFBC3D39FFE47B7529B0E64EFF219DECDA29C5C3E704254F4",
+      "selected_read": "7"
+    },
+    {
+      "path": "data/editorial/m6/v07/clan-correction-adjudication-continued-20261111/adjudication.md",
+      "sha256": "9C7688818CF0E701760B290F08799957C2525F6FA22E78796221D374E2E0F7A1",
+      "selected_read": "19–34"
+    },
+    {
+      "path": "data/editorial/m6/v08/volume-adjudication-six-followup-final-20261111/adjudication.md",
+      "sha256": "0A0F5F1E502B677303EFD93F876A934F2339B63155FE2F1CB33A1C46596F7EC2",
+      "selected_read": "30–69"
+    },
+    {
+      "path": "data/editorial/m6/v09/volume-adjudication-restart-20261113/adjudication.md",
+      "sha256": "350BCFD2773464698145C31B86F6D5D8E61B27C5D382BE3E17C6CA4311625432",
+      "selected_read": "39–49"
+    },
+    {
+      "path": "data/editorial/m6/v10/volume-adjudication-restart-20261113/adjudication.md",
+      "sha256": "39CA7109CD48BF51E0158FDE0DD7DAC74E18E0C9F1D249659416C5C1E43D32A7",
+      "selected_read": "11–23"
+    },
+    {
+      "path": "data/editorial/m6/v11/volume-adjudication-restart-20261113/adjudication.md",
+      "sha256": "84642A9BF8D722604DA29897856D1644068840DBC883276C90DDC73DF072AF07",
+      "selected_read": "19–25"
+    },
+    {
+      "path": "data/editorial/m6/v12/volume-adjudication-restart-20261113/adjudication.md",
+      "sha256": "392EEBEB2ACFF3E4E4441BBC2743A91D31EEEA913E176A4E37899DD1CC2D5AF0",
+      "selected_read": "47–54"
+    },
+    {
+      "path": "data/editorial/m6/v13/volume-adjudication-continued-20261111/adjudication.md",
+      "sha256": "4E9BB403F08D453BE04DD4B11E5266B8DD7A0A5278758A5322ADBC1B98D50F9E",
+      "selected_read": "76–103"
+    },
+    {
+      "path": "data/editorial/m6/v09/volume-adjudication-restart-20261113/erratum-qingshui-character-20261114.md",
+      "sha256": "54FA05A902DFC0D78E476BFF2411D92C74A75A24A93E8E9C14889636C5C6ACC6",
+      "selected_read": "whole"
+    },
+    {
+      "path": "data/editorial/m6/v09/producer-followup-unit-notes-successor-20261113/correction-SU-001395.md",
+      "sha256": "4FF6A19B1315E9E63F426D5C2B208AC38EEC3EA9B13F0FF67BE4CD30E1335B36",
+      "selected_read": "§5 (line 13)"
+    },
+    {
+      "path": "data/editorial/m6/v07/volume-adjudication-resumed-20261111/adjudication.md",
+      "sha256": "68D0EF5C6679BFA030F7621700592D17D7F7FFDF2EB47931115692EE834861CA",
+      "selected_read": "126–131"
+    }
+  ],
+  "fresh_bilingual_read": {
+    "unit_count": 55,
+    "paragraph_count": 309,
+    "locator": "Each SU ordinal selects translation/en/units/SU-######.json at its files[] member hash in the specified M6 snapshot. Inclusive paragraph ordinals select the source paragraph_id, matching segment.source_paragraph_ids and complete en. Present notes and presentation in displayed segments included. Unique pairs counted once. Index scans and documentary quotations excluded.",
+    "ranges": [
+      "1:1-6",
+      "55:32-39",
+      "56:22-25",
+      "57:1-4",
+      "125:103-106",
+      "126:1-4",
+      "144:15-18",
+      "185:94-97",
+      "186:1-4",
+      "216:38,43",
+      "254:7-13",
+      "390:75-78",
+      "391:1-4",
+      "457:46-49",
+      "458:1-4",
+      "578:4-7,18-27,34-37",
+      "643:60-63",
+      "644:1-4",
+      "874:23-25,49-57",
+      "875:1-4",
+      "920:18-38",
+      "1004:4-6",
+      "1010:26-28",
+      "1044:23-25",
+      "1048:7-9",
+      "1052:11-13",
+      "1053:17-19",
+      "1122:65-68",
+      "1123:1-4",
+      "1174:39-43",
+      "1249:24-29,44-46",
+      "1271:4-8,38-41",
+      "1395:50-62",
+      "1467:51-56",
+      "1468:1-5",
+      "1603:69-72",
+      "1604:1-4",
+      "1756:43-46",
+      "1761:36-52",
+      "1776:16-19",
+      "1784:59-62",
+      "1785:1-4",
+      "1907:53-55",
+      "1935:29-35",
+      "1936:67-69",
+      "1937:17-19",
+      "1952:43-45",
+      "1954:58-60",
+      "1961:20-22",
+      "1991:58-62",
+      "1992:1-4",
+      "2072:43-46",
+      "2073:28-30,33-35",
+      "2074:1-2",
+      "2079:70-88"
+    ]
+  },
+  "metadata_read": "PT-000001-P0001–P0010 and V01-H–V13-H, complete Chinese and English paired by ID/order, plus complete target root notes.",
+  "limits": "M6 supplies prior full coverage. No new continuous whole-book reading, global glyph or name audit, source repair, apparatus selection, rendering, QA, MASTER disposition or receipt. Documentary selections identify reasoning relied upon; original role reading statements are not C reading counts."
+}
