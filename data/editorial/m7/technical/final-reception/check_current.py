@@ -249,16 +249,31 @@ def inherited_package_check(corpus, plan, translation, metadata, documents, meta
 
 
 def watch_selection_origins(guard, selection=None):
-    """Watch only the existing explicitly selected external reader originals."""
+    """Watch exporter-selected originals and shared rendering/reading semantics.
+
+    No placement, origin-marker or literary disposition is manufactured here.
+    The exporter remains responsible for the complete placement protocol.
+    """
+    for name in ("scripts/master_note_text.py", "scripts/read_master_chapter.py"):
+        guard.add(name)
     if selection is None:
         selection = document(guard.add("data/editorial/m7/reader-notes.json"))
     placements = selection.get("placements", [])
     need(isinstance(placements, list), "reader-note placements must be an array")
     for row in placements:
-        ref = row.get("source") if isinstance(row, dict) else None
-        need(isinstance(ref, dict) and isinstance(ref.get("path"), str)
-             and isinstance(ref.get("sha256"), str), "explicit selected reader origin missing")
-        guard.add(ref["path"], ref["sha256"].upper())
+        need(isinstance(row, dict), "reader-note placement must be an object")
+        if "parts" in row:
+            parts = row["parts"]
+            need(isinstance(parts, list) and len(parts) >= 2
+                 and all(isinstance(part, dict) and set(part) == {"source", "reader_sha256"}
+                         and p._master_hex(part["reader_sha256"]) for part in parts),
+                 "invalid ordered reader-note parts")
+        else:
+            parts = [row]
+        for part in parts:
+            ref = part.get("source")
+            p._master_validate_note_source(ref, row.get("target_id"))
+            guard.add(ref["path"], ref["sha256"].upper())
 
 
 def bind_en_role_locks(guard, refs, report, binding, subject, scope):
@@ -335,6 +350,7 @@ def prepare_current(expected_head, pipeline_sha256, *, successor=None):
     guard.add("scripts/novel_pipeline.py", pipeline_sha256)
     for name in ("scripts/pipeline_governance.py", "scripts/project_paths.py", "scripts/editorial_delta.py",
                  "scripts/m5_bounded_freeze.py", "scripts/translation_presentation.py",
+                 "scripts/master_note_text.py", "scripts/read_master_chapter.py",
                  "scripts/optimized_translation/mainline_bridge.py",
                  Path(__file__).relative_to(ROOT).as_posix()):
         guard.add(name)
