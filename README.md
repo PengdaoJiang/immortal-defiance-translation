@@ -2,6 +2,8 @@
 
 本项目以中文通读、校勘、文化考据和文学英译为主体，关注语义、人物声音与叙事节奏。程序辅助精确对齐、取证和完整性检查，不替代文学判断。目标语言为英语。
 
+**快速入口：**[英文全文](translation/en/master/immortal-defiance.en.txt) · [中英对照](translation/en/master/immortal-defiance.bilingual.jsonl) · [人物／地名译名](data/termbase/entities.tsv) · [术语译名](data/termbase/terms.tsv) · [别名／称号](data/termbase/aliases.tsv)
+
 ## 阅读已完成译文
 
 - [英文全文](translation/en/master/immortal-defiance.en.txt)
@@ -9,6 +11,20 @@
 - [原母版说明](translation/en/master/manifest.json)与[冻结依据](data/editorial/local-master-checksums.json)
 
 成品固定放在 `translation/en/master/`，不以 `build/` 或旧施工树为阅读前置。仓库仍为私有，阅读和技术整理不构成公开发布授权。
+
+## 中英译名词典（正式译名表）
+
+查本书实际采用的译名，请从以下正式表开始，无需先读施工记录或研究候选：
+
+| 想查什么 | 直接打开 | 中文 → 英文列 |
+| --- | --- | --- |
+| 人物、地点、组织、法宝等具名事物 | [实体译名表](data/termbase/entities.tsv) | `zh_canonical` → `en_preferred` |
+| 境界、功法、概念及通用术语 | [术语译名表](data/termbase/terms.tsv) | `zh` → `en_preferred` |
+| 昵称、化名、称号及对应实体 | [别名表](data/termbase/aliases.tsv) | `zh_alias` → `en_alias` |
+
+采用值看 `status=approved` 的行；`deprecated` 是已退役记录，不作当前推荐。可以按中文或英文搜索表格，但同字不同义须结合条目 ID、类别、释义／适用范围和备注区分；别名还需看有效区间，不能用于不适用的章节。正文中的词形、大小写及称谓变化以已裁的具体用法为准。
+
+目前这是可查阅的正式 TSV 底表，不是另建的一套词库，也尚未提供统一双向搜索界面。[英文先例](data/nomenclature/english-precedents.tsv)和[译名候选](data/nomenclature/rendering-candidates.tsv)供追查研究过程，包含未采用、否决或退役内容，**不能整表当作本书最终译名词典**。
 
 ## 完工状态与维护
 
