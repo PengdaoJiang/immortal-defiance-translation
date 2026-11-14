@@ -18,7 +18,7 @@
 git clone -c core.longpaths=true https://github.com/PengdaoJiang/immortal-defiance-translation.git
 ```
 
-使用 Python 3，在仓库根运行：
+使用 Python 3.11 及以上，在仓库根运行：
 
 ```text
 python -B scripts/restore_master.py --repository .
@@ -40,6 +40,8 @@ python -B scripts/read_master_chapter.py build/master/immortal-defiance.bilingua
 ```
 
 完整 JSONL、三份母版及绑定的阅读器共同承载已接受成果；单独 TXT、孤章 HTML 或摘录不自动成为等价、可独立发布的版本。恢复不会修补被删改的领域原件，也不替代正常 Git/LFS 获取。
+
+2026-11-14 已在无 `build/`、不共享 Git 对象的 Windows 干净克隆中验证：恢复三件共 81,528,860 字节，与冻结母版二进制直接比对完全一致；重复调用不改已有文件，单章阅读及原注查阅可用。已锁阅读器按准确原字节存入 Git，不再被通用换行规则改写。恢复窄测 9 项通过；1 项真实符号链接创建因本机权限跳过，模拟符号链接／目录联接拒绝检查通过。此验证不是新增文学验收，也不宣称已在其他操作系统实测。
 
 ## 文本与证据
 
