@@ -4,8 +4,8 @@
   "metadata_closeout": "completed-old-metadata-and-directory-removed",
   "location_bindings": null,
   "post_m7_build_retirement_20261115": {
-    "status": "delivery-migrated-evidence-preserved-physical-removal-blocked",
-    "scope": "User authorized complete emptying of build after exact delivery relocation and evidence retention; literary construction remains stopped. No remote push or visibility change.",
+    "status": "completed-delivery-relocation-build-empty-and-current-read-verified",
+    "scope": "User authorized complete emptying of build after exact delivery relocation and evidence retention, then explicitly authorized GitHub synchronization of this closeout. Literary construction remains stopped; repository visibility remains private.",
     "delivery_commit": "f301f06b0897ef9c4d235ad88aceda3afe762080",
     "delivery_directory": "translation/en/master",
     "delivery_files": 3,
@@ -33,11 +33,15 @@
       "reader_smoke": "SU-000216 chapter renders 26129 bytes; SU-001122-T0024 exact-original lookup returns 684 bytes from the relocated JSONL."
     },
     "physical_removal": {
-      "performed": false,
-      "reason": "Execution environment blocked the explicit native PowerShell deletion before it ran. No alternative deletion route was attempted.",
-      "remaining_expected_files": 1165,
-      "remaining_expected_logical_bytes": 290061710,
-      "completion_condition": "User executes the guarded PowerShell deletion, then observe build with zero files and zero child directories and repeat the read-only delivery check without recreating build."
+      "performed": true,
+      "method": "The environment blocked the agent deletion; the user then executed the guarded native PowerShell command successfully. The agent independently observed the empty directory and repeated the read-only delivery check.",
+      "removed_files": 1165,
+      "removed_logical_bytes": 290061710,
+      "remaining_files": 0,
+      "remaining_child_directories": 0,
+      "remaining_logical_bytes": 0,
+      "post_delete_check": "restore_master.py --check returned checked with created=[] and exactly the three translation/en/master files. build remained empty afterwards. Original historical evidence remains reachable from main.",
+      "accounting_limit": "Removed file lengths are not whole-project net disk savings: 81528860 delivery bytes were relocated, and unique historical versions were retained in Git."
     }
   },
   "naming_internal_cross_domain_reuse_20261027": {
