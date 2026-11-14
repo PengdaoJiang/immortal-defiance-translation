@@ -2,6 +2,13 @@
 
 ## 当前执行入口
 
+### 2026-11-14 当前收口：M6 已接受，M7 停止
+
+- 唯一正式写入任务 `/root/resume_translation_work` 已在 `fabd0bc67b5e00042d066e42b94c98fc8aaf0a12` 完成真实 PROJECT 接收：13/13 卷、2079 单元、120697 段及 23 META 项。真实独立整书 P/C/A 回执为 `RCP-20261114-0004/0005/0006`；原强制整注、源疑与阅读范围限度保留。
+- 已审 V2 接收器在可回滚事务内只执行一次真实有界最终 status，退出 0、M6 `accepted`、blockers 空、三个 M6 交付锁 verified。完整原始输出、实际请求、安装确认见 `data/editorial/m6/project-20261114/reception/`。没有重复全源准入或全库 QA，没有启动 M7。
+- 正式冻结 ZIP `data/editorial/history/M6-bilingual-approved.zip` 为 12034188 B，SHA256 `4C584A967E52D7F3BADE1F1CC2CA8A9AABC3D20768B149261F7897C081DBD38A`。最终 accepted 增量备份已于 UTC 00:40 上传并全包、六成员和 bundle 回读验证，见下方最近备份记录。
+- 用户随后明确要求“启动一次Github提交合并”。本次仅授权向既有私有仓库同步实际已验收版本及必要原始历史/证据；不强推、不覆盖其他端工作、不改写既有提交身份、不公开发布、不启动 M7。已核远端 main `2dc14fd65a4ffaef07b53bbef02ccd6a115ec058` 是本地主线祖先；正在核可用安全传输路线，尚未宣称推送完成。
+
 ### 2026-11-14 UTC 00:40 云备份核验
 
 - 原频率增量cut `fabd0bc67b5e00042d066e42b94c98fc8aaf0a12` 已上传原私有高频目录并回读验证：Drive `private-drive-0ec6d8e2bf7e54b530`，78201B，SHA `5613a813b2eedb35af354f0d5b3d0ba75305b29604714a72c603952c477fe32b`；六成员SHA和bundle verify均通过。前置b8fbc33，非独立全史。
