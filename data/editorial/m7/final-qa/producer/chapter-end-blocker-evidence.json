@@ -1,0 +1,42 @@
+{
+  "task_id": "/root/prepare_final_qa_p",
+  "observed_at": "2026-11-14T04:42:50.194249+00:00",
+  "status": "blocking reader-access finding before P freeze",
+  "code": {
+    "path": "scripts/read_master_chapter.py",
+    "sha256": "74584FAD3FB021C6D9A66B5269AFB1CEFF3F320B0882397C1FF80B4E68EC8C47"
+  },
+  "candidate_jsonl_sha256": "0D0CD35EABE17980792C2AB13037E5431423479A6A5239EB2B0371E755710263",
+  "chapter_end_origins": 477,
+  "chapter_end_bodies": 477,
+  "cases": [
+    {
+      "origin": "SU-001681-T0051",
+      "lookup_result": "no matching deferred note on this origin",
+      "at_origin_neutral_lookup_or_link": false,
+      "chapter_end_backlink_present": true,
+      "complete_note_preserved": true
+    },
+    {
+      "origin": "SU-001927-H",
+      "lookup_result": "no matching deferred note on this origin",
+      "at_origin_neutral_lookup_or_link": false,
+      "chapter_end_backlink_present": true,
+      "complete_note_preserved": true
+    },
+    {
+      "origin": "SU-001927-T0038",
+      "lookup_result": "no matching deferred note on this origin",
+      "at_origin_neutral_lookup_or_link": false,
+      "chapter_end_backlink_present": true,
+      "complete_note_preserved": true
+    }
+  ],
+  "applicable_conditions": [
+    "V11 A: six chapter-end notes retain original-paragraph note number and backreference; original anchor can be deliberately consulted.",
+    "V12 A: original anchors are consultable and deferred notes do not auto-expand during first reading.",
+    "V13 A: chapter-end entries retain original paragraph or heading identity; root and final QA must verify actual presentation."
+  ],
+  "narrow_repair": "Reader-only support for neutral chapter-end origin entry and deliberate local lookup with exact original anchor; preserve unchanged complete notes and default chapter-end timing. No new literary wording or selection change requested.",
+  "formal_mutation": false
+}

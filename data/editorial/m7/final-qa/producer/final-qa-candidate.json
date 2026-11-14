@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "in-review",
+  "source_critical_sha256": "B180D64612979A7DFBAD0572F4C7BBE7FDA3C52F931AC77435A56DABF93DD8C0",
+  "translation_snapshot_sha256": "9140D45C3BAE345CA67331DBB1DCAA0E275A011364C59B9E675ED9E5DB01A809",
+  "checks": [
+    {
+      "check_id": "source-critical-identity",
+      "passed": true,
+      "evidence": "data/editorial/m7/final-qa/producer/reader-successor/machine-evidence.json#/facts/source_critical_sha256; original source reader revalidated the exact four retained corpus originals and unchanged source basis."
+    },
+    {
+      "check_id": "translation-snapshot-identity",
+      "passed": true,
+      "evidence": "data/editorial/m7/final-qa/producer/reader-successor/machine-evidence.json#/facts/translation_snapshot_sha256; current M7 snapshot 9140D45C3BAE345CA67331DBB1DCAA0E275A011364C59B9E675ED9E5DB01A809 is distinct from fixed M6 tree; exact selection/checksum/issues are bound by final-input-manifest.json."
+    },
+    {
+      "check_id": "unit-and-metadata-coverage",
+      "passed": true,
+      "evidence": "data/editorial/m7/final-qa/producer/reader-successor/machine-evidence.json#/actual_reader/record_counts; exact 2079 units, 120697 paragraphs, 23 metadata items, and 122799 canonical bilingual rows; full current coverage validators passed."
+    },
+    {
+      "check_id": "bilingual-approval",
+      "passed": true,
+      "evidence": "data/editorial/m7/final-qa/producer/reader-successor/machine-evidence.json#/effective_bilingual_basis; all unchanged M6 package responsibility plus the actual two registered M7 local P/C/A chains for 920T33, 1761T49 and 1740T34; exact seven-A reader selection proved, with all inherited limits."
+    },
+    {
+      "check_id": "no-high-severity-target-blockers",
+      "passed": true,
+      "evidence": "data/editorial/m7/final-qa/producer/reader-successor/machine-evidence.json#/facts/current_checks; current issue ledger valid with no unresolved high-severity target blockers. The separately discovered reader-access blocker is preserved and closed by reader-successor/chapter-end-supplement.json across all 477 affected origins."
+    },
+    {
+      "check_id": "rebuild-verification",
+      "passed": true,
+      "evidence": "data/editorial/m7/final-qa/producer/reader-successor/machine-evidence.json#/canonical_rebuild_equal; exact recursive three-file inventory and fresh canonical bytes match. All actual chapters/metadata render; 377 deferred and 26 original lookups plus 477 chapter-end successor lookups pass; no premature note-body display."
+    }
+  ],
+  "producer_receipt_id": null,
+  "review_receipt_id": null,
+  "adjudication_receipt_id": null,
+  "dossier_path": "data/editorial/m7/final-qa/producer/producer-dossier.md",
+  "updated_at": "2026-11-14T04:49:49.453301+00:00",
+  "notes": "Six QA checks bind the exact frozen canonical candidate and the explicitly locked reader-only successor. The independent final-QA receipt chain determines acceptance; this control is not MASTER acceptance."
+}

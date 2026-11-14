@@ -1,0 +1,71 @@
+{
+  "task_id": "/root/prepare_final_qa_p",
+  "checked_at": "2026-11-14T04:47:31.281305+00:00",
+  "successor_reader_sha256": "9864C66A4411D1657D46DBA48743EA96E5DFB0477F6686168DB7E904FA19B865",
+  "root_successor_evidence": {
+    "path": "data/editorial/m7/reader-notes/reception/chapter-end-reader-successor-check.json",
+    "bytes": 1231,
+    "sha256": "785C735E941DF4E5DD7BFE7FB8D383224F2F3419A0C00140CBC2B645BEE3B2C2"
+  },
+  "initial_reader_failure_evidence": {
+    "path": "data/editorial/m7/final-qa/producer/chapter-end-blocker-evidence.json",
+    "bytes": 1947,
+    "sha256": "3918A64F6275B58E0BAAF6191AD04AD082CBBD53B7AA251E7C07AA229F69F023"
+  },
+  "old_failure_preserved": true,
+  "changed_input_comparison": [
+    {
+      "path": "scripts/read_master_chapter.py",
+      "before": "74584FAD3FB021C6D9A66B5269AFB1CEFF3F320B0882397C1FF80B4E68EC8C47",
+      "after": "9864C66A4411D1657D46DBA48743EA96E5DFB0477F6686168DB7E904FA19B865"
+    }
+  ],
+  "all_chapter_end_origins": 477,
+  "neutral_origin_links": 477,
+  "no_early_note_body": 477,
+  "exact_chapter_end_single_body": 477,
+  "explicit_full_note_lookups": 477,
+  "tested_set_sha256": "226598ED14E66BA0848F7EF03A3122F9627E11ED6697A4EDEA4B53C231C40B94",
+  "negative_lookups": [
+    {
+      "origin": "SU-001681-T0051",
+      "test": "wrong-hash",
+      "rejected": true,
+      "reason": "no matching deferred note on this origin"
+    },
+    {
+      "origin": "SU-001681-T0051",
+      "test": "unbound-original",
+      "rejected": true,
+      "reason": "no matching deferred note on this origin"
+    },
+    {
+      "origin": "SU-001927-H",
+      "test": "wrong-hash",
+      "rejected": true,
+      "reason": "no matching deferred note on this origin"
+    },
+    {
+      "origin": "SU-001927-H",
+      "test": "unbound-original",
+      "rejected": true,
+      "reason": "no matching deferred note on this origin"
+    },
+    {
+      "origin": "SU-001927-T0038",
+      "test": "wrong-hash",
+      "rejected": true,
+      "reason": "no matching deferred note on this origin"
+    },
+    {
+      "origin": "SU-001927-T0038",
+      "test": "unbound-original",
+      "rejected": true,
+      "reason": "no matching deferred note on this origin"
+    }
+  ],
+  "previous_blocker_closed": true,
+  "canonical_rebuild_and_full_reader_run": "reader-successor/machine-evidence.json",
+  "new_literary_approval": false,
+  "formal_outputs_written": false
+}
