@@ -1,0 +1,40 @@
+{
+  "format": "m7-local-reader-note-counter-inputs/v1",
+  "basis_commit": "f4c902e75c1f226fde45d24832091b477adb6bd8",
+  "reviewer_task_id": "/root/m7_notes_opening_c",
+  "producer_task_id": "01a1d7dc-168d-78c1-aa56-95afa237af47",
+  "scope": "SU-001997-P0049 / SU-001997-T0049, reader projection only",
+  "frozen_local_P": [
+    {"path":"data/editorial/m7/reader-notes/v13/su1997-note-producer/job-01/output-locks.json","bytes":5696,"sha256":"0C6B095545D064322BBE86151180AAC16496A1D4659463910A56C5635B8BDE57","read":"complete lock"},
+    {"path":"data/editorial/m7/reader-notes/v13/su1997-note-producer/job-01/producer.md","bytes":3076,"sha256":"25CEF2548D12FCC9157DE192ACD2F0431CC45ACE76E431A303823871ECE113D6","read":"complete"},
+    {"path":"data/editorial/m7/reader-notes/v13/su1997-note-producer/job-01/proposal.json","bytes":1457,"sha256":"FE3CB1E131C87895935ECC157BD0164A1F6C4F775059C0F64FD3CB2298E000D4","read":"complete; exact no-marker/no-placement/no-reader-text successor"}
+  ],
+  "displaced_reader_selection": {
+    "old_volume_P_lock_path":"data/editorial/m7/reader-notes/v13/producer/job-01/output-locks.json",
+    "old_volume_P_lock_sha256":"E2E24C5DE9CEA0C83161E8453CC58EEBF880F97D1F944EEEC3CD3B38ECFD6CDB",
+    "selection_path":"data/editorial/m7/reader-notes/v13/producer/job-01/selection.json",
+    "selection_sha256":"86B0956581A1445AE59BC6B1C4BCE5C2898813C9ADD9F192245F4B13D57ABD3D",
+    "selected_member":"/units/5/reader_full/3",
+    "ordinal":49,
+    "other_reading":"1992–1999 portion of volume P production.md only as concerns 1997P49; selector addressing/coverage rules and dependency fields only for connections to that anchor; no literary verdict on any other volume-13 reader issue"
+  },
+  "evidence_selectors": [
+    "Use the exact original paths and SHA values from the local P lock /inputs/0..15. /inputs/0: generated critical rows SU1997P46-52, not a whole-book rereading. /inputs/1: actual T46-53, nonempty whole T49 note, absence of note fields T50/51, unit notes. /inputs/2: payload for this one installed SU. No whole-book checksum required to read a selected paragraph.",
+    "/inputs/3..7: production-SU1997.md L34,48,86-88; M5 P/C/A operative passages and exact P49 en/note object (M5 P L26,64-68,167-181; C L81-85,182-188; A L13-15,90-94,190-196); local research extract L45 only. Earlier identities and chain are inherited, not new judgments of C.",
+    "/inputs/8..10: M6 regional P and C 1997 passages and regional literary A L48,78-83. /inputs/11..12: two metadata/canonical followups and explicit inheritance of the original literary decision, not a replacement source reading. /inputs/13..15: scoped volume P as above.",
+    "The producer's native identity was independently checked at the first thread.started line of su1997-note-producer/job-01/stdout.jsonl. Job logs, procedural prompts and other unrelated material were not used as literary evidence."
+  ],
+  "actual_fields": {
+    "source_P49_sha256":"87946438764C563923C86779B92679348213FC9BF62942B3F6EBE27C80D67FF2",
+    "source_P50_sha256":"3D43B4A39074A02D8FD49C843A9F1BD5208CE884CE4FA19FF3A31D0E050A1DB9",
+    "target_unit_sha256":"63CA8F778E6AD95449C52D1D12A3C722AF7CF5B64D4802E0C94959AAD250D31F",
+    "target_en_T49_sha256":"67CE8744C464954D1BA186252730D83402F6735FC480F23F04622711DAB1CC26",
+    "target_en_T50_sha256":"AA715F1226463C17874BF8999CF128AAB0221FD4325EE5BF56F0F6B904118EF8",
+    "target_en_T51_sha256":"9438B0C536EFA3E2652F4D2481D4C128C6E43A99097E0CBACE6546537E48FA1D",
+    "old_T49_note_sha256":"D9392462EBD78AD751C94CAB8B7298EA36BAD2CDE3E85D7D2CA06CC0F0863933",
+    "old_note_utf8_range":[0,250],
+    "proposed_projection":{"reader_text":null,"emit_marker":false,"placements":[]},
+    "unchanged":"source, title, all installed en and notes fields including nonempty T49, historical approved evidence and signed originals"
+  },
+  "recommendation":"support exact local P; no textual repair required; independent final volume A outstanding"
+}

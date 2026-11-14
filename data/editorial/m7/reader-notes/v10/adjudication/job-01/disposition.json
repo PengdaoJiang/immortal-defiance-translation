@@ -1,0 +1,479 @@
+{
+  "role": "V10 reader-note adjudication",
+  "task_id": "01a1d7dc-5ac4-7a22-9bb6-2fe9bf1b3eea",
+  "scope": [
+    1468,
+    1603
+  ],
+  "status": "final literary disposition for this scope; local integration by sole formal writer pending",
+  "producer_selection": {
+    "path": "data/editorial/m7/reader-notes/v10/producer/job-01/selection.json",
+    "bytes": 52578,
+    "sha256": "035a5a8c1ade220ea099e3291238a9c0589dc7dfab4cbdade82edb066afe77ff"
+  },
+  "counter_disposition": {
+    "path": "data/editorial/m7/reader-notes/v10/counter/job-01/disposition.json",
+    "bytes": 7282,
+    "sha256": "570ea3d237cc589d0e5cb259dbdf3ab73d423dc521f66658aa9562a643aa82dd"
+  },
+  "apply_in_order": [
+    {
+      "op": "load",
+      "source": "producer_selection"
+    },
+    {
+      "op": "apply_rfc6902",
+      "source": "counter_disposition",
+      "pointer": "/patch"
+    },
+    {
+      "op": "apply_rfc6902",
+      "source": "this_document",
+      "pointer": "/adjudicator_patch"
+    }
+  ],
+  "adjudicator_patch": [
+    {
+      "op": "test",
+      "path": "/display_verbatim/86/paragraph_id",
+      "value": "SU-001561-P0047"
+    },
+    {
+      "op": "test",
+      "path": "/display_verbatim/86/present_after",
+      "value": "SU-001561-P0047"
+    },
+    {
+      "op": "replace",
+      "path": "/display_verbatim/86/present_after",
+      "value": "SU-001561-P0052"
+    }
+  ],
+  "complete_disposition": {
+    "display_verbatim": "use all 135 whole strings at their pinned pointers",
+    "integral_explanations": "keep all ten in full original fields",
+    "no_note_evidence": "all fifteen dispositions accepted with their limits",
+    "segments_without_notes": "preserve all 7875 absent keys and the three shared scopes",
+    "unit_notes": "all internal",
+    "all_titles": "retain every title verbatim; no separate chapter note",
+    "volume_heading": {
+      "target_id": "META-EN-T0020",
+      "source_ids": [
+        "V10-H"
+      ],
+      "separate_note": false
+    },
+    "additional_notes_from_domain": [],
+    "rewrites_or_new_notes": [],
+    "standalone_notes_embedded_in_en": [],
+    "holds": []
+  },
+  "counts": {
+    "note_owners": 135,
+    "nonempty_reader_displays": 135,
+    "at_owner": 121,
+    "after_later_paragraph": 14,
+    "shared_groups": 3,
+    "distinct_application_paragraphs": 139,
+    "ordinary_segments": 120,
+    "placement_rows": 17,
+    "unique_placement_displays": 15
+  },
+  "shared_groups": [
+    {
+      "owner": "SU-001494-P0031",
+      "applies_to": [
+        "SU-001494-P0029",
+        "SU-001494-P0030",
+        "SU-001494-P0031"
+      ],
+      "present_after": "SU-001494-P0031",
+      "reader_sha256": "d112096c671ad9d17923b8b30ad332dd37f2f481f4c9c3dbf3da99e60b2aa943"
+    },
+    {
+      "owner": "SU-001561-P0047",
+      "applies_to": [
+        "SU-001561-P0047",
+        "SU-001561-P0049"
+      ],
+      "present_after": "SU-001561-P0052",
+      "reader_sha256": "c7c14917a5b7825874f9d00e6c7be4bb718b5adb6f64527ed7d45ee925edf7d3"
+    },
+    {
+      "owner": "SU-001563-P0048",
+      "applies_to": [
+        "SU-001563-P0048",
+        "SU-001563-P0052"
+      ],
+      "present_after": "SU-001563-P0052",
+      "reader_sha256": "930bbf13585c40a51d5251431fa1bead41ee9b8dcb039117d08bf198d1da66ac"
+    }
+  ],
+  "integration": {
+    "segments_from": "For each resolved display_verbatim row with present_after == paragraph_id and only one applicable anchor (defaults to paragraph_id), select its actual target_segment_id with lowercase SHA256(UTF8(complete en + U+0000 + complete notes)). The remaining owners are covered exclusively by placements. See the bounded note relationships in shared_groups.",
+    "segments_count": 120,
+    "segments_canonical_sha256": "201e2d64c38cd0e8c92d6e20b57e0b2e14970caf255aa6ef0b332b9379c39476",
+    "segments_digest_encoding": "Sorted JSON object of the 120 target IDs and pair digests, UTF-8 without padding, spaces or final newline.",
+    "placements": [
+      {
+        "target_id": "SU-001494-T0029",
+        "source_ids": [
+          "SU-001494-P0029"
+        ],
+        "en_sha256": "5c1e8ec113acdca3d683e1ed3e91976d181b607efbec7e23dcd06acc720d4351",
+        "reader_sha256": "d112096c671ad9d17923b8b30ad332dd37f2f481f4c9c3dbf3da99e60b2aa943",
+        "source": {
+          "path": "translation/en/units/SU-001494.json",
+          "sha256": "255a106961d5eda3851b8944fbc9ec830103075fc5ddcdb0dc228b1e0c04d73c",
+          "pointer": "/segments/30/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001494-T0031",
+          "source_ids": [
+            "SU-001494-P0031"
+          ],
+          "en_sha256": "b59898bf1e0cf0b4d1d9990b60362f50159e8b3f6f1be09ac851baaac47af819"
+        }
+      },
+      {
+        "target_id": "SU-001494-T0030",
+        "source_ids": [
+          "SU-001494-P0030"
+        ],
+        "en_sha256": "6734d5e5cc5bd15c6c976f02ac549b192382d42cddff2f59e75d5f70012d9c09",
+        "reader_sha256": "d112096c671ad9d17923b8b30ad332dd37f2f481f4c9c3dbf3da99e60b2aa943",
+        "source": {
+          "path": "translation/en/units/SU-001494.json",
+          "sha256": "255a106961d5eda3851b8944fbc9ec830103075fc5ddcdb0dc228b1e0c04d73c",
+          "pointer": "/segments/30/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001494-T0031",
+          "source_ids": [
+            "SU-001494-P0031"
+          ],
+          "en_sha256": "b59898bf1e0cf0b4d1d9990b60362f50159e8b3f6f1be09ac851baaac47af819"
+        }
+      },
+      {
+        "target_id": "SU-001496-T0021",
+        "source_ids": [
+          "SU-001496-P0021"
+        ],
+        "en_sha256": "dd940518ebaa73f8b274a1870f038290dddd9991774cd6655a2801cf76096888",
+        "reader_sha256": "2656215130e4511f06e496b4a29c5aaa9af3564081ea4a44f711d43a7c33fa4a",
+        "source": {
+          "path": "translation/en/units/SU-001496.json",
+          "sha256": "17afc69a2c61e73214e5fe28e0ecdfd5b0365d786d6811a7726c36368965a3f1",
+          "pointer": "/segments/20/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001496-T0022",
+          "source_ids": [
+            "SU-001496-P0022"
+          ],
+          "en_sha256": "d172df4a19cf529d150a9368d01f0a5f7d2bc7dade4b3a70c1aa95ed543f8556"
+        }
+      },
+      {
+        "target_id": "SU-001506-T0037",
+        "source_ids": [
+          "SU-001506-P0037"
+        ],
+        "en_sha256": "ba3389e7265d59c32181b7b900770f865798702b6ec329bfe78651b250c07b07",
+        "reader_sha256": "d84dbb6750d16097e5f7443cd3de22ad5965bca473c7d76ec78979398507591a",
+        "source": {
+          "path": "translation/en/units/SU-001506.json",
+          "sha256": "3a312462b14b5258a67c1bb9b404de4b5525a2750d52decdf2e61d0593fabe5d",
+          "pointer": "/segments/36/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001506-T0060",
+          "source_ids": [
+            "SU-001506-P0060"
+          ],
+          "en_sha256": "596764f392a8bcaa94f419471418b61674c00af11bb38aa10d8a95d13424c367"
+        }
+      },
+      {
+        "target_id": "SU-001514-T0001",
+        "source_ids": [
+          "SU-001514-P0001"
+        ],
+        "en_sha256": "13da3c1173d45f4dba1e3a111f63ca72ba9a7b2f907c65ed05efa3cc9ad5427b",
+        "reader_sha256": "647c54dd072f8a075dc53f6f6342ceea422d02fbc390e2bb4af65f495c7c2a7a",
+        "source": {
+          "path": "translation/en/units/SU-001514.json",
+          "sha256": "8765bd2035803a9c3e3afce04a59052b9f111a422d53d9b8ca88e63f69b7a2fe",
+          "pointer": "/segments/0/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001514-T0009",
+          "source_ids": [
+            "SU-001514-P0009"
+          ],
+          "en_sha256": "ad092ab3097f91f762dddcb7b107c1f92b14087c266c9d3ac0a5972e15b350a9"
+        }
+      },
+      {
+        "target_id": "SU-001515-T0003",
+        "source_ids": [
+          "SU-001515-P0003"
+        ],
+        "en_sha256": "f82db60ca3bda3e1d357e842334e719f80dd2d2f3e8d62b36fe441d8814c5f89",
+        "reader_sha256": "4ff382aa0b574212869550e67087156b6b583bf3fa60e69ab6d81efb87139130",
+        "source": {
+          "path": "translation/en/units/SU-001515.json",
+          "sha256": "b16a087acb1f1877426eec2baf028fdc76e1cefa367c96f12740cdd6192ea1ae",
+          "pointer": "/segments/2/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001515-T0004",
+          "source_ids": [
+            "SU-001515-P0004"
+          ],
+          "en_sha256": "8088c3ec95819fdf49e4cfb38b1cc919a702202427888d6abdc5f6fe182f1a9e"
+        }
+      },
+      {
+        "target_id": "SU-001520-T0027",
+        "source_ids": [
+          "SU-001520-P0027"
+        ],
+        "en_sha256": "834b362f92b8b0d335b2ee974c7f125e17c230652d591034d11e4b6fee0cadf9",
+        "reader_sha256": "8abb7d4bf6ebcd96df9b19d87145f4386605f4de9efbe37127d10c2438e56b3a",
+        "source": {
+          "path": "translation/en/units/SU-001520.json",
+          "sha256": "05274712e81adb82dc7bbb0c66a6d6a7e4d7965425f560283f872631ce74f0a7",
+          "pointer": "/segments/26/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001520-T0028",
+          "source_ids": [
+            "SU-001520-P0028"
+          ],
+          "en_sha256": "57f2570d135e50b7c226f6c90c1d7c6c19aeb01ef27d34d4c1aa682a3e3f004d"
+        }
+      },
+      {
+        "target_id": "SU-001536-T0038",
+        "source_ids": [
+          "SU-001536-P0038"
+        ],
+        "en_sha256": "b7f0dfc90b61a2992059daed727980cbe4fa2d53159e005ac7bd9817d033fa13",
+        "reader_sha256": "1d368ba0d958e78d24296eddcde66ce181d5850d1e89c5c5cb89c835a77b8734",
+        "source": {
+          "path": "translation/en/units/SU-001536.json",
+          "sha256": "7a50d0b036e044d633e37dcae3ae9a8cfb563e90a26550139ad2f11b96940cf8",
+          "pointer": "/segments/37/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001536-T0039",
+          "source_ids": [
+            "SU-001536-P0039"
+          ],
+          "en_sha256": "c1d9c77d161dbcadffe72bcd244759479b4488d4801d7c6dd331e4ee55104e83"
+        }
+      },
+      {
+        "target_id": "SU-001540-T0024",
+        "source_ids": [
+          "SU-001540-P0024"
+        ],
+        "en_sha256": "c62712d0aadef12b9d09c8c808eb85d3ab2bdffe2cf589931ba953ada990aa6b",
+        "reader_sha256": "828a24fbf95aebdd8443d88a2d5acee5bb4249f65ec676754dd2121d39d6d5ca",
+        "source": {
+          "path": "translation/en/units/SU-001540.json",
+          "sha256": "a0fd891072df47776955f0622a8966afda5668b91cf43161eaccd6237b106472",
+          "pointer": "/segments/23/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001540-T0025",
+          "source_ids": [
+            "SU-001540-P0025"
+          ],
+          "en_sha256": "c62ddfc4be14e51e9b877bc656090469e8f9f4c7bcf33f66501623cf2d76ce92"
+        }
+      },
+      {
+        "target_id": "SU-001547-T0047",
+        "source_ids": [
+          "SU-001547-P0047"
+        ],
+        "en_sha256": "28e7a3875d81ebdec0174439e40831289b3dbd6058838b44887992b051bbc1c6",
+        "reader_sha256": "8c55ca336bc4039c4e7bc7fde9de9b7168393cb506c181e6054e05d37c4df96a",
+        "source": {
+          "path": "translation/en/units/SU-001547.json",
+          "sha256": "a82d697d079cb075b96fb878011b90f913a858ed9c1f362dfbd3e821842bc83e",
+          "pointer": "/segments/46/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001547-T0048",
+          "source_ids": [
+            "SU-001547-P0048"
+          ],
+          "en_sha256": "abf3fa2fbcecc941bbe58fda8702b696100716e4a58811c56b9b2f8b58d29af3"
+        }
+      },
+      {
+        "target_id": "SU-001551-T0034",
+        "source_ids": [
+          "SU-001551-P0034"
+        ],
+        "en_sha256": "91872bd36bfd8ed53425503afe19f3e13471e5200af169c9f79251b5c041abd3",
+        "reader_sha256": "a027865dac9d8d719b9ea7fdcde91bf17dfe05021e6d7c8539df98eba181e261",
+        "source": {
+          "path": "translation/en/units/SU-001551.json",
+          "sha256": "c0b560e9092c9092ea0f90c8df16ad10c2c3a1e44af9d8238d3380bd08623bad",
+          "pointer": "/segments/33/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001551-T0035",
+          "source_ids": [
+            "SU-001551-P0035"
+          ],
+          "en_sha256": "c6e8b212d618d4d42a18f213095bfac7609b6c277607ecd7f0bee435505ef582"
+        }
+      },
+      {
+        "target_id": "SU-001554-T0004",
+        "source_ids": [
+          "SU-001554-P0004"
+        ],
+        "en_sha256": "85333512c521f6a91f32262569b002046b1f7693abfc124d278818c0a83ea886",
+        "reader_sha256": "d9f790c7315f327d08d9bf912af875f1c5b54dfdce64df970b223e96917dd443",
+        "source": {
+          "path": "translation/en/units/SU-001554.json",
+          "sha256": "4ab5a372c92fdac41e65eef0c653b3f6f044ff481244703b946979a573ecc046",
+          "pointer": "/segments/3/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001554-T0010",
+          "source_ids": [
+            "SU-001554-P0010"
+          ],
+          "en_sha256": "e9a11ac41d6cf0739f324654be109bdbf5caeec36a2d545cc4304c370492be5c"
+        }
+      },
+      {
+        "target_id": "SU-001557-T0012",
+        "source_ids": [
+          "SU-001557-P0012"
+        ],
+        "en_sha256": "c6a13597a4ded8404df33f606fedba3a4161bb77c28ea4dbe6f8bac83f651237",
+        "reader_sha256": "2af05dbf2bd7551749efa2d1fa0ad923042ceccd2efac4c04168d4503dbeb9f7",
+        "source": {
+          "path": "translation/en/units/SU-001557.json",
+          "sha256": "51d5a54b9bf89207b9f69d677f8863b11bc27b713928a6358f6a3693840ecf57",
+          "pointer": "/segments/11/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001557-T0014",
+          "source_ids": [
+            "SU-001557-P0014"
+          ],
+          "en_sha256": "55f94eddc1567b4c81284b8f36fd6221b0f8d562bfaff78c663448d2388ce989"
+        }
+      },
+      {
+        "target_id": "SU-001558-T0025",
+        "source_ids": [
+          "SU-001558-P0025"
+        ],
+        "en_sha256": "37a082767b72a526f87fb40bf5d47a70ed5b935ca0e1dc7a0a40fdd6fb9a385f",
+        "reader_sha256": "6d79254bc4f552308fac6e9c1d40390638d95c3dbcfcac5b0bfb59d0e9c2cbbd",
+        "source": {
+          "path": "translation/en/units/SU-001558.json",
+          "sha256": "4ce9f16674a4770c16f3a09527c1c06cf45587ef8295853ccf96991a5d522ed0",
+          "pointer": "/segments/24/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001558-T0027",
+          "source_ids": [
+            "SU-001558-P0027"
+          ],
+          "en_sha256": "3a519a8e80174fc8182a392803dfcf866b3b0b4e4fbc226e0e248f47b82cb8d7"
+        }
+      },
+      {
+        "target_id": "SU-001561-T0047",
+        "source_ids": [
+          "SU-001561-P0047"
+        ],
+        "en_sha256": "cb5b7a5892091ba1e0112ff1ae66900fea3efbc7691566745fa423543fdf8944",
+        "reader_sha256": "c7c14917a5b7825874f9d00e6c7be4bb718b5adb6f64527ed7d45ee925edf7d3",
+        "source": {
+          "path": "translation/en/units/SU-001561.json",
+          "sha256": "3eb89d99d0bad88f6ca4f00faa95d7e9833e95becf491cb677e3f472ae2ff837",
+          "pointer": "/segments/46/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001561-T0052",
+          "source_ids": [
+            "SU-001561-P0052"
+          ],
+          "en_sha256": "8749372e547b32fbd4f0b0ea769bf17084d7582eb1cfa379a2988a2b6ec02198"
+        }
+      },
+      {
+        "target_id": "SU-001561-T0049",
+        "source_ids": [
+          "SU-001561-P0049"
+        ],
+        "en_sha256": "14f9b3d2517d8b1945bb6c1e7b510de129c50f8a5654374d17bec4479c5b4dfc",
+        "reader_sha256": "c7c14917a5b7825874f9d00e6c7be4bb718b5adb6f64527ed7d45ee925edf7d3",
+        "source": {
+          "path": "translation/en/units/SU-001561.json",
+          "sha256": "3eb89d99d0bad88f6ca4f00faa95d7e9833e95becf491cb677e3f472ae2ff837",
+          "pointer": "/segments/46/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001561-T0052",
+          "source_ids": [
+            "SU-001561-P0052"
+          ],
+          "en_sha256": "8749372e547b32fbd4f0b0ea769bf17084d7582eb1cfa379a2988a2b6ec02198"
+        }
+      },
+      {
+        "target_id": "SU-001563-T0048",
+        "source_ids": [
+          "SU-001563-P0048"
+        ],
+        "en_sha256": "c8e1092c256898b6ddddc86289b7f1431d11bba801e30fb7509ccf1b3fbec7f0",
+        "reader_sha256": "930bbf13585c40a51d5251431fa1bead41ee9b8dcb039117d08bf198d1da66ac",
+        "source": {
+          "path": "translation/en/units/SU-001563.json",
+          "sha256": "23a3a7e30c73f8c46c860c31b6f976bffc11e6a22f29729cd89e72cb1282e6f9",
+          "pointer": "/segments/47/notes"
+        },
+        "position": "after-segment",
+        "after": {
+          "target_id": "SU-001563-T0052",
+          "source_ids": [
+            "SU-001563-P0052"
+          ],
+          "en_sha256": "e3c4027aab76b614b86e499d9a549966f59868d38b199f8e9bcbf4034c893629"
+        }
+      }
+    ],
+    "position_rule": "Display once after the complete destination paragraph. At earlier applicable paragraphs give only neutral references for default reading. The destination itself is an applicable paragraph if listed in shared_groups. At 1494 and 1563 it is already the display carrier. Do not add a simultaneous adjacent copy or a self-edge. At 1561 the destination is corroborating context only. Do not deduplicate across destinations."
+  },
+  "boundary": "Selection and placements for this pinned volume only. Literary acceptance of these reader uses does not perform installation, final QA or MASTER acceptance."
+}
