@@ -1,6 +1,8 @@
-# English translation units
+# Accepted English translation
 
-Formal translation has not started. One JSON file will represent one physical source unit: `units/SU-000001.json`. Every file must conform to `schemas/translation-unit.schema.json`, declare the exact unit-level `source_critical_sha256`, and align every English target segment to one or more stable source paragraph IDs.
+M7 was accepted on 2026-11-14 and literary construction is stopped. Read the [complete English text](master/immortal-defiance.en.txt) or the [bilingual master](master/immortal-defiance.bilingual.jsonl). The three files in `master/` retain the accepted bytes; `build/` is not a reading dependency. From the repository root, `python -B scripts/restore_master.py --check` checks the current delivery without writing; omit `--check` only to restore missing delivery files. Neither operation grants a new literary approval or resumes work.
+
+The files in `units/` are the structured source-aligned originals, not a second unfinished draft. Each JSON file represents one physical source unit: `units/SU-000001.json`. Every file conforms to `schemas/translation-unit.schema.json`, declares the exact unit-level `source_critical_sha256`, and aligns every English target segment to one or more stable source paragraph IDs. The following contracts describe production and any separately authorized future revision, not current dispatch.
 
 `pilot-draft` and `draft` may be incomplete. `review` and `approved` must cover every source paragraph. Repeating a source paragraph ID across target segments explicitly represents one-to-many alignment, while listing several source IDs on one target segment represents many-to-one alignment. A changed source hash makes the target stale and blocks approval.
 

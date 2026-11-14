@@ -1,11 +1,13 @@
 """Small exact-byte recovery fixtures; no literary or whole-corpus QA."""
 import json
+import io
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+from contextlib import redirect_stdout
 
 from scripts import restore_master as r
 from scripts import m5_bounded_freeze as bounded
@@ -30,31 +32,86 @@ class RestoreTests(unittest.TestCase):
                           publish=publish_noreplace, boundary=guard.verify)
         return guard, control, artifacts, operations
 
+    def test_check_missing_never_creates_destination_or_build(self):
+        with TemporaryDirectory() as folder:
+            guard, control, _, operations = self.fixture(folder)
+            before = list(guard.root.rglob("*"))
+            with self.assertRaisesRegex(ValueError, "accepted master files missing"):
+                r.check_files(guard, control, boundary=operations["boundary"])
+            self.assertEqual(list(guard.root.rglob("*")), before)
+            self.assertFalse((guard.root / "build").exists())
+
+    def test_restore_and_readonly_check_never_resolve_build(self):
+        with TemporaryDirectory() as folder:
+            guard, control, artifacts, operations = self.fixture(folder)
+            actual_path = guard._path
+            def domain_only(name):
+                self.assertFalse(name == "build" or name.startswith("build/"), name)
+                return actual_path(name)
+            with patch.object(guard, "_path", side_effect=domain_only):
+                r.restore_files(guard, control, artifacts, **operations)
+                before = {str(p): guard._signature(p.stat()) for p in guard.root.rglob("*")}
+                result = r.check_files(guard, control, boundary=operations["boundary"])
+                self.assertEqual(result["status"], "checked")
+                self.assertTrue(all(n.startswith(r.MASTER_DIR + "/") for n in result["matched"]))
+                self.assertEqual({str(p): guard._signature(p.stat()) for p in guard.root.rglob("*")}, before)
+            self.assertFalse((guard.root / "build").exists())
+
+    def test_check_refuses_partial_or_drift_without_repair(self):
+        for drift in (False, True):
+            with self.subTest(drift=drift), TemporaryDirectory() as folder:
+                guard, control, artifacts, operations = self.fixture(folder)
+                name = sorted(artifacts)[0]
+                path = guard._path(r.domain_name(name))
+                path.parent.mkdir(parents=True)
+                raw = b"unaccepted drift" if drift else artifacts[name]
+                path.write_bytes(raw)
+                before = guard._signature(path.stat())
+                with self.assertRaisesRegex(ValueError, "differs from frozen|files missing"):
+                    r.check_files(guard, control, boundary=operations["boundary"])
+                self.assertEqual(list(path.parent.iterdir()), [path])
+                self.assertEqual(path.read_bytes(), raw)
+                self.assertEqual(guard._signature(path.stat()), before)
+                self.assertFalse((guard.root / "build").exists())
+
+    def test_cli_check_selects_readonly_preparation_not_restoration(self):
+        with TemporaryDirectory() as folder:
+            guard, control, artifacts, operations = self.fixture(folder)
+            r.restore_files(guard, control, artifacts, **operations)
+            with patch.object(r, "prepare", return_value=(guard, control, None, operations)) as prep, \
+                 patch.object(r, "restore_files", side_effect=AssertionError("check must not restore")), \
+                 patch("sys.argv", ["restore_master.py", "--repository", folder, "--check"]), \
+                 redirect_stdout(io.StringIO()) as output:
+                r.main()
+            prep.assert_called_once_with(Path(folder), check=True)
+            self.assertEqual(json.loads(output.getvalue())["status"], "checked")
+
     def test_missing_partial_and_idempotent_keep_existing_bytes_and_identity(self):
         for retained in (0, 1, 2, 3):
             with self.subTest(retained=retained), TemporaryDirectory() as folder:
                 guard, control, artifacts, operations = self.fixture(folder)
                 before = {}
                 for name in sorted(artifacts)[:retained]:
-                    path = guard._path(name)
+                    path = guard._path(r.domain_name(name))
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_bytes(artifacts[name])
                     before[name] = guard._signature(path.stat())
                 result = r.restore_files(guard, control, artifacts, **operations)
                 self.assertEqual(len(result["created"]), 3 - retained)
-                self.assertEqual({name: guard._signature(guard._path(name).stat()) for name in before}, before)
+                self.assertEqual({name: guard._signature(guard._path(r.domain_name(name)).stat()) for name in before}, before)
                 for name, raw in artifacts.items():
-                    self.assertEqual(guard._path(name).read_bytes(), raw)
+                    self.assertEqual(guard._path(r.domain_name(name)).read_bytes(), raw)
                 complete = r.inventory(guard, r.frozen_files(control))
                 self.assertEqual(r.restore_files(guard, control, artifacts, **operations)["status"], "already-present")
                 self.assertEqual(r.inventory(guard, r.frozen_files(control)), complete)
                 self.assertEqual((guard.root / "accepted-control.json").read_bytes(), b"unchanged accepted evidence")
+                self.assertFalse((guard.root / "build").exists())
 
     def test_drift_with_missing_refuses_every_write(self):
         with TemporaryDirectory() as folder:
             guard, control, artifacts, operations = self.fixture(folder)
             name = sorted(artifacts)[0]
-            bad = guard._path(name)
+            bad = guard._path(r.domain_name(name))
             bad.parent.mkdir(parents=True)
             bad.write_bytes(b"do not overwrite")
             with self.assertRaisesRegex(ValueError, "differs from frozen"):
@@ -66,7 +123,7 @@ class RestoreTests(unittest.TestCase):
         for directory in (False, True):
             with self.subTest(directory=directory), TemporaryDirectory() as folder:
                 guard, control, artifacts, operations = self.fixture(folder)
-                extra = guard.root / "build/master/unknown"
+                extra = guard.root / r.MASTER_DIR / "unknown"
                 extra.parent.mkdir(parents=True)
                 extra.mkdir() if directory else extra.write_bytes(b"not disposable")
                 with self.assertRaisesRegex(ValueError, "unexpected master"):
@@ -77,7 +134,7 @@ class RestoreTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             guard, control, artifacts, operations = self.fixture(folder)
             name = sorted(artifacts)[0]
-            path = guard._path(name)
+            path = guard._path(r.domain_name(name))
             path.parent.mkdir(parents=True)
             original = guard.root / "original"
             original.write_bytes(artifacts[name])
@@ -93,7 +150,7 @@ class RestoreTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             guard, control, artifacts, operations = self.fixture(folder)
             name = sorted(artifacts)[0]
-            path = guard._path(name)
+            path = guard._path(r.domain_name(name))
             path.parent.mkdir(parents=True)
             staged = guard.root / "interrupted-staging-original"
             staged.write_bytes(artifacts[name])
@@ -102,7 +159,7 @@ class RestoreTests(unittest.TestCase):
             self.assertEqual(path.stat().st_nlink, 2)
             result = r.restore_files(guard, control, artifacts, **operations)
             self.assertEqual(result["status"], "restored")
-            self.assertEqual(result["matched"], [name])
+            self.assertEqual(result["matched"], [r.domain_name(name)])
             self.assertEqual(guard._signature(path.stat()), before)
             self.assertEqual(staged.read_bytes(), artifacts[name])
 
@@ -110,7 +167,7 @@ class RestoreTests(unittest.TestCase):
         for method in ("is_symlink", "is_junction"):
             with self.subTest(method=method), TemporaryDirectory() as folder:
                 guard, control, artifacts, operations = self.fixture(folder)
-                output = guard.root / "build/master"
+                output = guard.root / r.MASTER_DIR
                 output.mkdir(parents=True)
                 with patch.object(Path, method, lambda path: path == output, create=True):
                     with self.assertRaisesRegex(ValueError, "linked"):
@@ -127,12 +184,13 @@ class RestoreTests(unittest.TestCase):
                     artifacts[sorted(artifacts)[0]] += b"changed"
                 with self.assertRaisesRegex(ValueError, "differs"):
                     r.restore_files(guard, control, artifacts, **operations)
-                self.assertFalse((guard.root / "build/master").exists())
+                self.assertFalse((guard.root / r.MASTER_DIR).exists())
+                self.assertFalse((guard.root / "build").exists())
 
     def test_publication_failure_retains_exact_partial_and_retry_converges(self):
         with TemporaryDirectory() as folder:
             guard, control, artifacts, operations = self.fixture(folder)
-            retained = guard._path("build/master/manifest.json")
+            retained = guard._path(r.domain_name("build/master/manifest.json"))
             retained.parent.mkdir(parents=True)
             retained.write_bytes(artifacts["build/master/manifest.json"])
             sig = guard._signature(retained.stat())
@@ -145,7 +203,7 @@ class RestoreTests(unittest.TestCase):
             with self.assertRaisesRegex(OSError, "injected"):
                 r.restore_files(guard, control, artifacts, **{**operations, "publish": fail_second})
             self.assertEqual(len(list(retained.parent.iterdir())), 2)
-            self.assertEqual(calls[0].read_bytes(), artifacts[calls[0].relative_to(guard.root).as_posix()])
+            self.assertEqual(calls[0].read_bytes(), artifacts["build/master/" + calls[0].name])
             self.assertEqual(guard._signature(retained.stat()), sig)
             self.assertEqual(r.restore_files(guard, control, artifacts, **operations)["status"], "restored")
 
@@ -173,7 +231,7 @@ class RestoreTests(unittest.TestCase):
                 guard.verify()
             with self.assertRaisesRegex(ValueError, "drifted"):
                 r.restore_files(guard, control, artifacts, **{**operations, "boundary": changed_input})
-            self.assertFalse(list((guard.root / "build/master").glob("*")))
+            self.assertFalse(list((guard.root / r.MASTER_DIR).glob("*")))
 
 
 if __name__ == "__main__":

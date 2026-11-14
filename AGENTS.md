@@ -2,6 +2,12 @@
 
 This repository is a traceable literary translation project for 《仙逆》. English is the user-confirmed target language. Do not start pilot translation until the complete Chinese alignment and Chinese nomenclature-research stages pass their separate gates.
 
+## Completed M7: delivery and storage — 2026-11-15
+
+M7 is accepted and literary construction remains stopped. The earlier M6 dispatch and takeover descriptions below are historical, not active work. The accepted full-book delivery lives in `translation/en/master/`: the English text, bilingual JSONL and original manifest retain their frozen bytes. `scripts/restore_master.py` restores only this delivery location; `--check` reads it without writing. Frozen `build/master/` path fields describe the original acceptance location, not a current storage dependency or a request to reconstruct that directory. Do not rewrite or re-sign the old controls to change those fields.
+
+`build/` is disposable working space, not a permanent publication or evidence home. Completed project handoff requires it to be empty after selected necessary originals have been retained in their domains and actual delivery reading has been verified without it. Normal reading, checking or restoring the completed delivery must not recreate `build/`. Preserve the original independent judgments and historical acceptance; storage retirement grants no new literary approval or production authorization.
+
 ## Multi-host exchange and formal responsibility — 2026-11-09 (Asia/Shanghai)
 
 The existing private GitHub repository `PengdaoJiang/immortal-defiance-translation` is the shared version and evidence exchange channel, not a desktop-only backup. Within an explicitly authorized task and exchange scope, participants on different hosts may fetch and exchange scoped commits through task branches; only the currently authorized formal main integrates literary changes into `main`, allocates formal IDs and installs formal results. A commit, push or branch merge does not confer literary acceptance. Keep one formal integration outlet across all hosts, not one per machine; the role is transferable and is not permanently bound to a desktop, Dot or a historical task ID. An explicitly authorized technical/documentation change may be committed and pushed by its assigned coordinator without making that coordinator a literary producer, reviewer or installer.

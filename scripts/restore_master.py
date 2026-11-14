@@ -15,6 +15,9 @@ from types import SimpleNamespace
 RESULT = "data/editorial/m7/master/reception/installed-master.json"
 CHECKSUMS = "data/editorial/local-master-checksums.json"
 GATE = "data/editorial/delivery-gate.json"
+MASTER_DIR = "translation/en/master"
+# Frozen controls retain these original logical identities byte-for-byte.
+# Physical consumption has one fixed domain home, never a legacy-path fallback.
 CANONICAL = frozenset("build/master/" + name for name in (
     "immortal-defiance.en.txt", "immortal-defiance.bilingual.jsonl", "manifest.json"))
 
@@ -26,6 +29,11 @@ def require(condition, message):
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest().upper()
+
+
+def domain_name(logical):
+    require(logical in CANONICAL, "unknown canonical master identity")
+    return MASTER_DIR + "/" + Path(logical).name
 
 
 def frozen_files(control):
@@ -50,15 +58,15 @@ def inventory(guard, expected):
     Exact regular hardlinks are only read, never modified, including an intact
     publication whose temporary source survived a process interruption.
     """
-    root = guard._path("build/master")
+    root = guard._path(MASTER_DIR)
     if not root.exists():
         return {}
     require(root.is_dir(), "master output is not a directory")
     actual = {}
     for path in root.iterdir():
-        name = path.relative_to(guard.root).as_posix()
-        require(name in expected, "unexpected master member: " + name)
-        path = guard._path(name)
+        name = "build/master/" + path.name
+        require(name in expected, "unexpected master member: " + path.name)
+        path = guard._path(domain_name(name))
         st = path.stat()
         require(stat.S_ISREG(st.st_mode), "master member is not a regular file: " + name)
         raw = path.read_bytes()
@@ -66,6 +74,17 @@ def inventory(guard, expected):
                 "existing master differs from frozen bytes: " + name)
         actual[name] = guard._signature(st)
     return actual
+
+
+def check_files(guard, control, *, boundary):
+    """Read current domain bytes and their accepted inputs; never restore."""
+    expected = frozen_files(control)
+    actual = inventory(guard, expected)
+    missing = CANONICAL - actual.keys()
+    require(not missing, "accepted master files missing: " + ", ".join(domain_name(n) for n in sorted(missing)))
+    boundary()
+    require(inventory(guard, expected) == actual, "master changed during read-only check")
+    return {"status": "checked", "created": [], "matched": [domain_name(n) for n in sorted(actual)]}
 
 
 def restore_files(guard, control, artifacts, *, atomic_write, publish, boundary):
@@ -83,28 +102,29 @@ def restore_files(guard, control, artifacts, *, atomic_write, publish, boundary)
     boundary()
     missing = sorted(CANONICAL - previous.keys(), key=lambda name: (name.endswith("/manifest.json"), name))
     if not missing:
-        return {"status": "already-present", "created": [], "matched": sorted(previous)}
-    build = guard._path("build")
-    build.mkdir(exist_ok=True)
+        return {"status": "already-present", "created": [], "matched": [domain_name(n) for n in sorted(previous)]}
+    staging_parent = guard._path("translation/en")
+    staging_parent.mkdir(parents=True, exist_ok=True)
     # Staging is regenerable and outside the canonical three-member directory.
-    with tempfile.TemporaryDirectory(prefix=".restore-master-", dir=build) as folder:
+    with tempfile.TemporaryDirectory(prefix=".restore-master-", dir=staging_parent) as folder:
         staging = Path(folder).resolve(strict=True)
         for name in missing:
             atomic_write(staging / Path(name).name, artifacts[name])
         require(inventory(guard, expected) == previous, "master changed while staging")
         boundary()
-        guard._path("build/master").mkdir(exist_ok=True)
+        guard._path(MASTER_DIR).mkdir(exist_ok=True)
         for name in missing:
-            destination = guard._path(name)
+            destination = guard._path(domain_name(name))
             staged = staging / destination.name
             publish(staged, destination)  # Never replace or remove a public path.
             staged.unlink()
         require(set(inventory(guard, expected)) == CANONICAL, "restored master is incomplete")
         boundary()
-    return {"status": "restored", "created": missing, "matched": sorted(previous)}
+    return {"status": "restored", "created": [domain_name(n) for n in missing],
+            "matched": [domain_name(n) for n in sorted(previous)]}
 
 
-def prepare(repository):
+def prepare(repository, *, check=False):
     """Inherit the actual accepted roots, not another full final-QA admission."""
     root = Path(repository).resolve(strict=True)
     sys.path.insert(0, str(root))
@@ -139,7 +159,10 @@ def prepare(repository):
         guard.add_ref(ref)
     control = a.document(guard.add(CHECKSUMS))
     expected = frozen_files(control)
-    inventory(guard, expected)  # Refuse drift before any reconstruction or write.
+    actual = inventory(guard, expected)  # Refuse drift before any reconstruction or write.
+    if check:
+        missing = CANONICAL - actual.keys()
+        require(not missing, "accepted master files missing: " + ", ".join(domain_name(n) for n in sorted(missing)))
     corpus = a.load_corpus(guard)
     for path in p._target_tree_paths(corpus):
         guard.add(path.relative_to(root).as_posix())
@@ -169,8 +192,8 @@ def prepare(repository):
         guard.verify()
         a.require_head(head)
     boundary()
-    artifacts = p.build_expected_master_artifacts(corpus, critical_sha256=a.CRITICAL,
-                                                 translation_snapshot=snapshot)
+    artifacts = None if check else p.build_expected_master_artifacts(
+        corpus, critical_sha256=a.CRITICAL, translation_snapshot=snapshot)
     boundary()
     return guard, control, artifacts, dict(atomic_write=p.atomic_write_bytes,
         publish=platform_api.publish_noreplace, boundary=boundary)
@@ -179,10 +202,12 @@ def prepare(repository):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", type=Path, default=Path.cwd(), help="Git checkout (default: current directory)")
+    parser.add_argument("--check", action="store_true", help="read-only check of accepted inputs and translation/en/master; refuse missing files")
     args = parser.parse_args()
     try:
-        guard, control, artifacts, operations = prepare(args.repository)
-        result = restore_files(guard, control, artifacts, **operations)
+        guard, control, artifacts, operations = prepare(args.repository, check=args.check)
+        result = (check_files(guard, control, boundary=operations["boundary"]) if args.check else
+                  restore_files(guard, control, artifacts, **operations))
         print(json.dumps(result, ensure_ascii=False))
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(1, "REFUSED: " + str(exc) +

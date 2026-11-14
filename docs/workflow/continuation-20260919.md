@@ -2,6 +2,10 @@
 
 ## 当前执行入口
 
+### 完工维护位置 — 2026-11-15
+
+M7 已接受，文学施工继续停止。当前全文成品在 `translation/en/master/`；从仓库根运行 `python -B scripts/restore_master.py --check` 只读核对，缺件时去掉 `--check` 只恢复该成品位置。`build/` 不再承担完工交付或日常读取依赖，用户已授权本次核清必要原件后彻底清空。历史冻结文件和下列接管／派工记录保留原接受含义，不把其中的旧路径、待办或复工指令当作当前施工授权；物理清退实绩记在既有存储收尾记录，不以本段代替完成证明。
+
 ### M7 completed and stopped — 2026-11-14
 
 M7 is formally accepted by the existing milestone computation: `data/editorial/m7/master/reception/installed-master.json` (SHA256 `D31BE800BB316C8310422FA66400BA264A35BD309596C5D21AC71031ED2F6CBD`). Final QA has its genuine separate 0013–0015 chain; MASTER has 0016–0018. All six final QA checks passed, M7 machine/decision/lock state accepted with no blockers. Canonical three-file bytes are unchanged from the exact candidate; reader chapter-end access repair retains its own successor witness. The authorized M7 work stops here; no M8, further literary changes, efficiency research, publication or distribution is started. The previous takeover entry below remains historical authority evidence. Final backup is being completed in the already authorized private Drive backup space; the backup receipt, not this paragraph, proves delivery.

@@ -2,15 +2,23 @@
 
 本项目以中文通读、校勘、文化考据和文学英译为主体，关注语义、人物声音与叙事节奏。程序辅助精确对齐、取证和完整性检查，不替代文学判断。目标语言为英语。
 
-## 从这里接续
+## 阅读已完成译文
 
-- **当前状态、暂停／复工、有效版本及待办只有一个入口：**[施工主任务续作入口](docs/workflow/continuation-20260919.md#当前执行入口)。
+- [英文全文](translation/en/master/immortal-defiance.en.txt)
+- [完整中英对齐母版](translation/en/master/immortal-defiance.bilingual.jsonl)
+- [原母版说明](translation/en/master/manifest.json)与[冻结依据](data/editorial/local-master-checksums.json)
+
+成品固定放在 `translation/en/master/`，不以 `build/` 或旧施工树为阅读前置。仓库仍为私有，阅读和技术整理不构成公开发布授权。
+
+## 完工状态与维护
+
+- [原施工入口](docs/workflow/continuation-20260919.md#当前执行入口)保存完工边界及历史授权，不是新派工清单；下述恢复与检查均不恢复施工。
 - M7 已于 2026-11-14 完成全书总校与本地主母版验收，文学施工已停止。实际接收与独立责任见 [M7 接收记录](data/editorial/m7/master/reception/installed-master.json)；恢复文件或拉取仓库不启动下一阶段、不重新授予文学接受。
 - [AGENTS.md](AGENTS.md)规定源文、文学责任与权限；[里程碑合同](docs/workflow/milestones.md)定义接受条件，不另维护第二份运行状态。
 - [现有私有GitHub仓库](https://github.com/PengdaoJiang/immortal-defiance-translation)是多端版本与证据交换通道。已授权工作可用任务分支交付；全项目仅有一个当前正式文学合并／ID／安装出口，可跨端交接。提交、推送、技术验证与文学接受不是同一件事，拉取仓库不自动复工。
 - [有界读写入口](docs/workflow/optimized-translation.md)保留其实际技术适用范围；历史暂停的效率研究不作为已完成文学工作的前置。仓库继续私有；本地主母版验收、文件恢复及私有同步均不授权公开发布、分发或修改共享权限。
 
-## 从干净克隆恢复已接受母版
+## 核对或恢复已接受母版
 
 保留正常 Git 历史和所需领域原件；历史 LFS 原件按需由 Git LFS 获取。Windows 的 Git 克隆需允许仓库内已有的长路径（仅设置该克隆，不改全机配置）：
 
@@ -18,7 +26,13 @@
 git clone -c core.longpaths=true https://github.com/PengdaoJiang/immortal-defiance-translation.git
 ```
 
-使用 Python 3.11 及以上，在仓库根运行：
+使用 Python 3.11 及以上，在仓库根只读核对现有成品：
+
+```text
+python -B scripts/restore_master.py --repository . --check
+```
+
+仅在成品缺失时恢复：
 
 ```text
 python -B scripts/restore_master.py --repository .
@@ -28,15 +42,15 @@ python -B scripts/restore_master.py --repository .
 
 | 恢复结果 | 用途 |
 | --- | --- |
-| `build/master/immortal-defiance.en.txt` | 连续英文正文及默认读者注 |
-| `build/master/immortal-defiance.bilingual.jsonl` | 中英对齐、原注、顺序及样式信息 |
-| `build/master/manifest.json` | 该准确母版的身份与范围 |
+| `translation/en/master/immortal-defiance.en.txt` | 连续英文正文及默认读者注 |
+| `translation/en/master/immortal-defiance.bilingual.jsonl` | 中英对齐、原注、顺序及样式信息 |
+| `translation/en/master/manifest.json` | 该准确母版的原始身份与范围 |
 
-这三份文件是可重建的本地输出，不新增完整副本到 Git。正式内容身份仍以 [冻结清单](data/editorial/local-master-checksums.json)为准。使用接受版本的阅读器查看单章或主动查阅附注：
+三份成品按准确原字节归入 Git，不再保留 `build/master/` 副本。正式内容身份仍以 [冻结清单](data/editorial/local-master-checksums.json)为准；清单及原 manifest 中的旧路径保留为接受时的历史事实，不是当前寻址表。恢复／检查只读写上述固定成品位置，不创建或读取 `build/`。使用接受版本的阅读器查看单章或主动查阅附注：
 
 ```text
-python -B scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl --unit SU-000216 --output chapter-216.html
-python -B scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl --lookup-original SU-001122-T0024
+python -B scripts/read_master_chapter.py translation/en/master/immortal-defiance.bilingual.jsonl --unit SU-000216 --output chapter-216.html
+python -B scripts/read_master_chapter.py translation/en/master/immortal-defiance.bilingual.jsonl --lookup-original SU-001122-T0024
 ```
 
 完整 JSONL、三份母版及绑定的阅读器共同承载已接受成果；单独 TXT、孤章 HTML 或摘录不自动成为等价、可独立发布的版本。恢复不会修补被删改的领域原件，也不替代正常 Git/LFS 获取。
