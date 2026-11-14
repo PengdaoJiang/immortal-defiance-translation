@@ -1,0 +1,391 @@
+..E........E.......F.......EEEEEEEEEFFFF.FFFFFFFF..FEEE
+======================================================================
+ERROR: test_assembler_and_receipt_preflight_use_new_version (tests.test_m2_external_route.ExternalRouteTests.test_assembler_and_receipt_preflight_use_new_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 445, in test_assembler_and_receipt_preflight_use_new_version
+    p._preflight_m2_accepted_batch_bundle(self.fx.registry)
+  File "[historical staging path omitted]", line 28042, in _preflight_m2_accepted_batch_bundle
+    return _preflight_m2_external_receipts(receipt_path, project=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 13718, in _preflight_m2_external_receipts
+    raise PipelineError("M2 v2 receipt preflight requires complete argued screening and valid required N1 evidence: " + "; ".join(report["errors"][:12]))
+scripts.novel_pipeline.PipelineError: M2 v2 receipt preflight requires complete argued screening and valid required N1 evidence: M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection
+
+======================================================================
+ERROR: test_m3_only_consumes_formally_accepted_current_projection (tests.test_m2_external_route.ExternalRouteTests.test_m3_only_consumes_formally_accepted_current_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 590, in test_m3_only_consumes_formally_accepted_current_projection
+    p.m3_n2n4_batch_input_manifest_sha256('M3-N2N4-TEST',['NOM-000001'],item_owners={'NOM-000001':self.fx.item},tables=self.fx.tables,m2_snapshot_path=self.fx.snapshot)
+  File "[historical staging path omitted]", line 9857, in m3_n2n4_batch_input_manifest_sha256
+    require_m2_external_acceptance_for_m3(m2_snapshot_path,
+  File "[historical staging path omitted]", line 13577, in require_m2_external_acceptance_for_m3
+    raise PipelineError("Accepted M2 P input manifest differs from its receipt")
+scripts.novel_pipeline.PipelineError: Accepted M2 P input manifest differs from its receipt
+
+======================================================================
+ERROR: test_v1_report_matches_locked_pipeline_except_reviewed_legacy_retirement (tests.test_m2_external_route.ExternalRouteTests.test_v1_report_matches_locked_pipeline_except_reviewed_legacy_retirement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 386, in test_v1_report_matches_locked_pipeline_except_reviewed_legacy_retirement
+    self.assertEqual(p.sha256_bytes(path.read_bytes()),'E595B2597F182D6238DCBD3DA540C9103BD518CED93F0D488A37FCCCA046BAD3')
+                                    ^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './build/cli-construction/root-m2-route-adoption-20261004-a/before/scripts/novel_pipeline.py'
+
+======================================================================
+ERROR: test_versioned_repair_transaction_preserves_m1_and_atomic_acceptance (tests.test_m2_external_route.ExternalRouteTests.test_versioned_repair_transaction_preserves_m1_and_atomic_acceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 570, in test_versioned_repair_transaction_preserves_m1_and_atomic_acceptance
+    complete=p.assemble_m2_repair(proposed,captured_at='2026-10-03T11:00:00Z')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 25215, in assemble_m2_repair
+    return _assemble_m2_external_repair(root, captured_at=captured_at, dry_run=dry_run,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 16060, in _assemble_m2_external_repair
+    evidence_report = _install_with_evidence_handoff(payloads, verify=verify, handoff=handoff)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 22589, in _install_with_evidence_handoff
+    _atomic_replace_file_set(payloads, verify=verify)
+  File "[historical staging path omitted]", line 22478, in _atomic_replace_file_set
+    verify()
+  File "[historical staging path omitted]", line 16059, in verify
+    raise PipelineError("M2 v2 formal transaction verification failed")
+scripts.novel_pipeline.PipelineError: M2 v2 formal transaction verification failed
+
+======================================================================
+ERROR: test_m0_after_agents_and_before_witness_hash_drift_rejected (tests.test_m2_external_foundation.ExternalFoundationTests.test_m0_after_agents_and_before_witness_hash_drift_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 111, in test_m0_after_agents_and_before_witness_hash_drift_rejected
+    self.foundation()
+  File "[historical staging path omitted]", line 19, in foundation
+    prior=json.loads((PROJECT/'data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json').read_text(encoding='utf-8'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json'
+
+======================================================================
+ERROR: test_m0_core_target_identity_use_governance_are_rejected (tests.test_m2_external_foundation.ExternalFoundationTests.test_m0_core_target_identity_use_governance_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 88, in test_m0_core_target_identity_use_governance_are_rejected
+    self.foundation()
+  File "[historical staging path omitted]", line 19, in foundation
+    prior=json.loads((PROJECT/'data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json').read_text(encoding='utf-8'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json'
+
+======================================================================
+ERROR: test_m0_dag_and_non_m2_changes_are_rejected (tests.test_m2_external_foundation.ExternalFoundationTests.test_m0_dag_and_non_m2_changes_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 98, in test_m0_dag_and_non_m2_changes_are_rejected
+    self.foundation()
+  File "[historical staging path omitted]", line 19, in foundation
+    prior=json.loads((PROJECT/'data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json').read_text(encoding='utf-8'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json'
+
+======================================================================
+ERROR: test_m0_technical_self_review_is_rejected (tests.test_m2_external_foundation.ExternalFoundationTests.test_m0_technical_self_review_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 121, in test_m0_technical_self_review_is_rejected
+    self.foundation()
+  File "[historical staging path omitted]", line 19, in foundation
+    prior=json.loads((PROJECT/'data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json').read_text(encoding='utf-8'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json'
+
+======================================================================
+ERROR: test_m2_progress_uses_input_dispositions_while_m1_remains_accepted (tests.test_m2_external_foundation.ExternalFoundationTests.test_m2_progress_uses_input_dispositions_while_m1_remains_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 131, in test_m2_progress_uses_input_dispositions_while_m1_remains_accepted
+    contract=json.loads((CANDIDATE/'data/editorial/milestones.json').read_text(encoding='utf-8'))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '[historical staging path omitted]'
+
+======================================================================
+ERROR: test_missing_technical_chain_does_not_inherit_acceptance (tests.test_m2_external_foundation.ExternalFoundationTests.test_missing_technical_chain_does_not_inherit_acceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 83, in test_missing_technical_chain_does_not_inherit_acceptance
+    self.foundation(include_chain=False)
+  File "[historical staging path omitted]", line 19, in foundation
+    prior=json.loads((PROJECT/'data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json').read_text(encoding='utf-8'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json'
+
+======================================================================
+ERROR: test_positive_exact_transition_keeps_m0_subject_and_m1_unsigned (tests.test_m2_external_foundation.ExternalFoundationTests.test_positive_exact_transition_keeps_m0_subject_and_m1_unsigned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 73, in test_positive_exact_transition_keeps_m0_subject_and_m1_unsigned
+    self.foundation()
+  File "[historical staging path omitted]", line 19, in foundation
+    prior=json.loads((PROJECT/'data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json').read_text(encoding='utf-8'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json'
+
+======================================================================
+ERROR: test_policy_missing_new_c_and_prior_drift_are_rejected (tests.test_m2_bounded_review.PolicyCompatibilityTests.test_policy_missing_new_c_and_prior_drift_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 205, in test_policy_missing_new_c_and_prior_drift_are_rejected
+    self.policy()
+  File "[historical staging path omitted]", line 164, in policy
+    self.foundation()
+  File "[historical staging path omitted]", line 19, in foundation
+    prior=json.loads((PROJECT/'data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json').read_text(encoding='utf-8'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json'
+
+======================================================================
+ERROR: test_policy_prior_technical_evidence_drift_is_rejected (tests.test_m2_bounded_review.PolicyCompatibilityTests.test_policy_prior_technical_evidence_drift_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 218, in test_policy_prior_technical_evidence_drift_is_rejected
+    self.policy()
+  File "[historical staging path omitted]", line 164, in policy
+    self.foundation()
+  File "[historical staging path omitted]", line 19, in foundation
+    prior=json.loads((PROJECT/'data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json').read_text(encoding='utf-8'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json'
+
+======================================================================
+ERROR: test_policy_update_keeps_prior_proof_and_both_technical_chains (tests.test_m2_bounded_review.PolicyCompatibilityTests.test_policy_update_keeps_prior_proof_and_both_technical_chains)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 197, in test_policy_update_keeps_prior_proof_and_both_technical_chains
+    self.policy()
+  File "[historical staging path omitted]", line 164, in policy
+    self.foundation()
+  File "[historical staging path omitted]", line 19, in foundation
+    prior=json.loads((PROJECT/'data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json').read_text(encoding='utf-8'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './data/governance/incidents/M0-OPERATIONAL-COMPATIBILITY-20261003.json'
+
+======================================================================
+FAIL: test_positive_reuse_and_new_research_require_real_package_links (tests.test_m2_external_route.ExternalRouteTests.test_positive_reuse_and_new_research_require_real_package_links) (mode='new-research')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 222, in test_positive_reuse_and_new_research_require_real_package_links
+    self.assertTrue(report['valid'],report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME view requires the current accepted PROJECT P/C/A']
+
+======================================================================
+FAIL: test_checked_negative_needs_exact_adjudication_scope (tests.test_m2_bounded_review.BoundedReviewTests.test_checked_negative_needs_exact_adjudication_scope) (adjudication=[{'group_id': 'M2-SCREEN-001', 'record_sha256': '0E5D2EE5E54196593034C3FD9C6A89C2F9CB610665232614CB87B9F73A37FDBE', 'disposition': 'accepted', 'checked_input_ids': ['item:NOM-000001']}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 61, in test_checked_negative_needs_exact_adjudication_scope
+    result = self.project([checked], adjudication)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection']
+
+======================================================================
+FAIL: test_every_positive_group_and_input_needs_review (tests.test_m2_bounded_review.BoundedReviewTests.test_every_positive_group_and_input_needs_review) (mode='reuse', records=[{'group_id': 'M2-SCREEN-001', 'record_sha256': 'FC70ECA93149C4A8CA90B60850022EDAE4FEB86656831332378534025CB9E425', 'disposition': 'pass', 'checked_input_ids': ['TP-001']}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 52, in test_every_positive_group_and_input_needs_review
+    result = self.project(records)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection']
+
+======================================================================
+FAIL: test_every_positive_group_and_input_needs_review (tests.test_m2_bounded_review.BoundedReviewTests.test_every_positive_group_and_input_needs_review) (mode='new-research', records=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 52, in test_every_positive_group_and_input_needs_review
+    result = self.project(records)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME view requires the current accepted PROJECT P/C/A']
+
+======================================================================
+FAIL: test_every_positive_group_and_input_needs_review (tests.test_m2_bounded_review.BoundedReviewTests.test_every_positive_group_and_input_needs_review) (mode='new-research', records=[{'group_id': 'M2-SCREEN-001', 'record_sha256': '9191CAC15205D73B5D02944FEE3742A1AA72E7FE5A3F2A7C94BFDFEC4E6E8EAC', 'disposition': 'pass', 'checked_input_ids': ['TP-001']}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 52, in test_every_positive_group_and_input_needs_review
+    result = self.project(records)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME view requires the current accepted PROJECT P/C/A']
+
+======================================================================
+FAIL: test_group_and_sample_missing_duplicate_unknown_hash_are_rejected (tests.test_m2_bounded_review.BoundedReviewTests.test_group_and_sample_missing_duplicate_unknown_hash_are_rejected) (records=[{'group_id': 'M2-SCREEN-UNKNOWN', 'record_sha256': '0E5D2EE5E54196593034C3FD9C6A89C2F9CB610665232614CB87B9F73A37FDBE', 'disposition': 'pass'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 102, in test_group_and_sample_missing_duplicate_unknown_hash_are_rejected
+    self.assertFalse(self.project(records)['complete'])
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection']
+
+======================================================================
+FAIL: test_group_and_sample_missing_duplicate_unknown_hash_are_rejected (tests.test_m2_bounded_review.BoundedReviewTests.test_group_and_sample_missing_duplicate_unknown_hash_are_rejected) (records=[{'group_id': 'M2-SCREEN-001', 'record_sha256': '0000000000000000000000000000000000000000000000000000000000000000', 'disposition': 'pass'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 102, in test_group_and_sample_missing_duplicate_unknown_hash_are_rejected
+    self.assertFalse(self.project(records)['complete'])
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection']
+
+======================================================================
+FAIL: test_group_and_sample_missing_duplicate_unknown_hash_are_rejected (tests.test_m2_bounded_review.BoundedReviewTests.test_group_and_sample_missing_duplicate_unknown_hash_are_rejected) (records=[{'group_id': 'M2-SCREEN-001', 'record_sha256': '0E5D2EE5E54196593034C3FD9C6A89C2F9CB610665232614CB87B9F73A37FDBE', 'disposition': 'pass', 'checked_input_ids': []}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 102, in test_group_and_sample_missing_duplicate_unknown_hash_are_rejected
+    self.assertFalse(self.project(records)['complete'])
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection']
+
+======================================================================
+FAIL: test_group_and_sample_missing_duplicate_unknown_hash_are_rejected (tests.test_m2_bounded_review.BoundedReviewTests.test_group_and_sample_missing_duplicate_unknown_hash_are_rejected) (records=[{'group_id': 'M2-SCREEN-001', 'record_sha256': '0E5D2EE5E54196593034C3FD9C6A89C2F9CB610665232614CB87B9F73A37FDBE', 'disposition': 'pass', 'checked_input_ids': ['TP-001', 'TP-001']}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 102, in test_group_and_sample_missing_duplicate_unknown_hash_are_rejected
+    self.assertFalse(self.project(records)['complete'])
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection']
+
+======================================================================
+FAIL: test_group_and_sample_missing_duplicate_unknown_hash_are_rejected (tests.test_m2_bounded_review.BoundedReviewTests.test_group_and_sample_missing_duplicate_unknown_hash_are_rejected) (records=[{'group_id': 'M2-SCREEN-001', 'record_sha256': '0E5D2EE5E54196593034C3FD9C6A89C2F9CB610665232614CB87B9F73A37FDBE', 'disposition': 'pass', 'checked_input_ids': ['TP-999']}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 102, in test_group_and_sample_missing_duplicate_unknown_hash_are_rejected
+    self.assertFalse(self.project(records)['complete'])
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection']
+
+======================================================================
+FAIL: test_historical_merge_cannot_use_negative_exemption (tests.test_m2_bounded_review.BoundedReviewTests.test_historical_merge_cannot_use_negative_exemption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 90, in test_historical_merge_cannot_use_negative_exemption
+    result = self.project([self.record()])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection']
+
+======================================================================
+FAIL: test_identity_change_cannot_use_negative_exemption (tests.test_m2_bounded_review.BoundedReviewTests.test_identity_change_cannot_use_negative_exemption) (change='declared')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 77, in test_identity_change_cannot_use_negative_exemption
+    result = self.project([self.record()])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection']
+
+======================================================================
+FAIL: test_identity_change_cannot_use_negative_exemption (tests.test_m2_bounded_review.BoundedReviewTests.test_identity_change_cannot_use_negative_exemption) (change='kind')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 75, in test_identity_change_cannot_use_negative_exemption
+    self.assertFalse(self.project([])['complete'])
+                     ^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME view requires the current accepted PROJECT P/C/A']
+
+======================================================================
+FAIL: test_unchecked_negative_omitted_and_partial_negative_scope (tests.test_m2_bounded_review.BoundedReviewTests.test_unchecked_negative_omitted_and_partial_negative_scope) (records=[{'group_id': 'M2-SCREEN-001', 'record_sha256': '0E5D2EE5E54196593034C3FD9C6A89C2F9CB610665232614CB87B9F73A37FDBE', 'disposition': 'pass', 'checked_input_ids': ['TP-001']}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 42, in test_unchecked_negative_omitted_and_partial_negative_scope
+    result = self.project(records)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 17, in project
+    self.assertTrue(report['valid'], report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection']
+
+----------------------------------------------------------------------
+Ran 48 tests in 1.310s
+
+FAILED (failures=14, errors=14)

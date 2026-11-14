@@ -1,0 +1,167 @@
+======================================================================
+ERROR: test_inherited_manifest_preserves_old_global_hashes_and_all_items (tests.test_m2_accepted_successor.SuccessorContractTests.test_inherited_manifest_preserves_old_global_hashes_and_all_items)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 138, in test_inherited_manifest_preserves_old_global_hashes_and_all_items
+    self.assertEqual(p._m3_inherited_m2_input_sha256(**args), digest)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 14376, in _m3_inherited_m2_input_sha256
+    manifest = _m3_locked_input_manifest(producer, producer_receipt, batch_id,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 14162, in _m3_locked_input_manifest
+    _, manifest_raw = _m3_selected_domain_evidence(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 9781, in _m3_selected_domain_evidence
+    return _m2_domain_original_bytes(ref, list(dict.fromkeys(choices)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 13286, in _m2_domain_original_bytes
+    raise PipelineError(f"M2 exact domain original missing or drifted: {ref['path']} / {ref['sha256']}")
+scripts.novel_pipeline.PipelineError: M2 exact domain original missing or drifted: manifest.json / EDCA8990E623E6EE023D64E2F36B85F6B16005AE982AAD3C6FD0479697DAF6E7
+
+======================================================================
+ERROR: test_post_m2_m3_registry_closes_packages_only (tests.test_m2_accepted_successor.SuccessorContractTests.test_post_m2_m3_registry_closes_packages_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 21166, in _read_exact_tsv_rows
+    with path.open("r", encoding="utf-8", newline="") as handle:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 99, in open
+    return target.open(mode, buffering=buffering, encoding=encoding, errors=errors, newline=newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '[historical staging path omitted]'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 108, in test_post_m2_m3_registry_closes_packages_only
+    _, incoming, scopes = p._prepare_m3_successor_registry(candidate_path, after_m2_successor=True, **args)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 25086, in _prepare_m3_successor_registry
+    for row in _read_exact_tsv_rows(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21169, in _read_exact_tsv_rows
+    raise PipelineError(f"{label} is missing: {path}") from exc
+scripts.novel_pipeline.PipelineError: official M3 package declarations is missing: [historical staging path omitted]
+
+======================================================================
+ERROR: test_assembler_and_receipt_preflight_use_new_version (tests.test_m2_external_route.ExternalRouteTests.test_assembler_and_receipt_preflight_use_new_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 445, in test_assembler_and_receipt_preflight_use_new_version
+    p._preflight_m2_accepted_batch_bundle(self.fx.registry)
+  File "[historical staging path omitted]", line 26798, in _preflight_m2_accepted_batch_bundle
+    return _preflight_m2_external_receipts(receipt_path, project=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 13124, in _preflight_m2_external_receipts
+    raise PipelineError("M2 v2 receipt preflight requires complete argued screening and valid required N1 evidence: " + "; ".join(report["errors"][:12]))
+scripts.novel_pipeline.PipelineError: M2 v2 receipt preflight requires complete argued screening and valid required N1 evidence: M2 accepted NAME view: M2 NAME witness is not bound to the accepted Chinese projection
+
+======================================================================
+ERROR: test_m3_only_consumes_formally_accepted_current_projection (tests.test_m2_external_route.ExternalRouteTests.test_m3_only_consumes_formally_accepted_current_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 590, in test_m3_only_consumes_formally_accepted_current_projection
+    p.m3_n2n4_batch_input_manifest_sha256('M3-N2N4-TEST',['NOM-000001'],item_owners={'NOM-000001':self.fx.item},tables=self.fx.tables,m2_snapshot_path=self.fx.snapshot)
+  File "[historical staging path omitted]", line 9700, in m3_n2n4_batch_input_manifest_sha256
+    require_m2_external_acceptance_for_m3(m2_snapshot_path,
+  File "[historical staging path omitted]", line 12983, in require_m2_external_acceptance_for_m3
+    raise PipelineError("Accepted M2 P input manifest differs from its receipt")
+scripts.novel_pipeline.PipelineError: Accepted M2 P input manifest differs from its receipt
+
+======================================================================
+ERROR: test_v1_report_matches_locked_pipeline_except_reviewed_legacy_retirement (tests.test_m2_external_route.ExternalRouteTests.test_v1_report_matches_locked_pipeline_except_reviewed_legacy_retirement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 386, in test_v1_report_matches_locked_pipeline_except_reviewed_legacy_retirement
+    self.assertEqual(p.sha256_bytes(path.read_bytes()),'E595B2597F182D6238DCBD3DA540C9103BD518CED93F0D488A37FCCCA046BAD3')
+                                    ^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: './build/cli-construction/root-m2-route-adoption-20261004-a/before/scripts/novel_pipeline.py'
+
+======================================================================
+ERROR: test_versioned_repair_transaction_preserves_m1_and_atomic_acceptance (tests.test_m2_external_route.ExternalRouteTests.test_versioned_repair_transaction_preserves_m1_and_atomic_acceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 570, in test_versioned_repair_transaction_preserves_m1_and_atomic_acceptance
+    complete=p.assemble_m2_repair(proposed,captured_at='2026-10-03T11:00:00Z')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 23971, in assemble_m2_repair
+    return _assemble_m2_external_repair(root, captured_at=captured_at, dry_run=dry_run,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 14846, in _assemble_m2_external_repair
+    evidence_report = _install_with_evidence_handoff(payloads, verify=verify, handoff=handoff)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 21345, in _install_with_evidence_handoff
+    _atomic_replace_file_set(payloads, verify=verify)
+  File "[historical staging path omitted]", line 21234, in _atomic_replace_file_set
+    verify()
+  File "[historical staging path omitted]", line 14845, in verify
+    raise PipelineError("M2 v2 formal transaction verification failed")
+scripts.novel_pipeline.PipelineError: M2 v2 formal transaction verification failed
+
+======================================================================
+ERROR: test_pending_rows_use_acyclic_producer_snapshot (tests.test_m2_upstream_snapshot.M2UpstreamSnapshotTests.test_pending_rows_use_acyclic_producer_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 33, in test_pending_rows_use_acyclic_producer_snapshot
+    snapshot_raw = SNAPSHOT.read_bytes()
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '[historical staging path omitted]'
+
+======================================================================
+ERROR: setUpClass (tests.test_nomenclature.NomenclatureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 2050, in load_json
+    value = json.loads(path.read_text(encoding="utf-8"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 99, in open
+    return target.open(mode, buffering=buffering, encoding=encoding, errors=errors, newline=newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '[historical staging path omitted]'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 107, in setUpClass
+    config = pipeline.load_config()
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 2495, in load_config
+    return load_json(CONFIG_PATH)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "[historical staging path omitted]", line 2055, in load_json
+    raise PipelineError(f"Required file is missing: {path}") from exc
+novel_pipeline.PipelineError: Required file is missing: [historical staging path omitted]
+
+======================================================================
+FAIL: test_positive_reuse_and_new_research_require_real_package_links (tests.test_m2_external_route.ExternalRouteTests.test_positive_reuse_and_new_research_require_real_package_links) (mode='new-research')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[historical staging path omitted]", line 222, in test_positive_reuse_and_new_research_require_real_package_links
+    self.assertTrue(report['valid'],report['errors'])
+AssertionError: False is not true : ['M2 accepted NAME view: M2 NAME view requires the current accepted PROJECT P/C/A']
+
+----------------------------------------------------------------------
+Ran 67 tests in 1.043s
+
+FAILED (failures=1, errors=8, skipped=3)
