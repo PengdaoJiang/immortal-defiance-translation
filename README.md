@@ -5,10 +5,41 @@
 ## 从这里接续
 
 - **当前状态、暂停／复工、有效版本及待办只有一个入口：**[施工主任务续作入口](docs/workflow/continuation-20260919.md#当前执行入口)。
-- 当前阶段为继承已接受M5的M6全书双语反审、必要修订和裁定，完成M6后停止。本机在2026-11-06批次收口后保持暂停；2026-11-09只修订跨端协作约定并提交、推送，不恢复施工。跨端接管按用户明确授权与上述入口接续，正式主任务不永久绑定某台机器或历史任务。
+- M7 已于 2026-11-14 完成全书总校与本地主母版验收，文学施工已停止。实际接收与独立责任见 [M7 接收记录](data/editorial/m7/master/reception/installed-master.json)；恢复文件或拉取仓库不启动下一阶段、不重新授予文学接受。
 - [AGENTS.md](AGENTS.md)规定源文、文学责任与权限；[里程碑合同](docs/workflow/milestones.md)定义接受条件，不另维护第二份运行状态。
 - [现有私有GitHub仓库](https://github.com/PengdaoJiang/immortal-defiance-translation)是多端版本与证据交换通道。已授权工作可用任务分支交付；全项目仅有一个当前正式文学合并／ID／安装出口，可跨端交接。提交、推送、技术验证与文学接受不是同一件事，拉取仓库不自动复工。
-- 2026-11-09三文档修订没有启动或接入实验。后续另获用户授权的优化技术接入，见[有界读写与恢复入口](docs/workflow/optimized-translation.md)及其实际验证范围；历史暂停的效率研究不作为文学施工前置。测试替换稿不能混入正式正文；技术接入不自行指定或启动文学主任务。M7、公开发布及共享权限变更未因此授权。
+- [有界读写入口](docs/workflow/optimized-translation.md)保留其实际技术适用范围；历史暂停的效率研究不作为已完成文学工作的前置。仓库继续私有；本地主母版验收、文件恢复及私有同步均不授权公开发布、分发或修改共享权限。
+
+## 从干净克隆恢复已接受母版
+
+保留正常 Git 历史和所需领域原件；历史 LFS 原件按需由 Git LFS 获取。Windows 的 Git 克隆需允许仓库内已有的长路径（仅设置该克隆，不改全机配置）：
+
+```text
+git clone -c core.longpaths=true https://github.com/PengdaoJiang/immortal-defiance-translation.git
+```
+
+使用 Python 3，在仓库根运行：
+
+```text
+python -B scripts/restore_master.py --repository .
+```
+
+入口只恢复已接受的准确字节，不运行文学施工、不重做审裁、不改控制或锁稿。它按现有 M7 接收记录、实际输入和冻结清单复建三份文件，核对冻结 SHA-256 后只补缺件；已有且吻合的普通文件保留，漂移、未知文件、符号链接或目录联接明确拒绝，不自动覆盖。完全缺失或部分缺失均可恢复，重复调用不会重写正确文件。每份文件完整暂存后才发布，异常时不回删已存在的文件；可能留下可重试的准确子集，只有三份全部吻合才报告恢复成功。
+
+| 恢复结果 | 用途 |
+| --- | --- |
+| `build/master/immortal-defiance.en.txt` | 连续英文正文及默认读者注 |
+| `build/master/immortal-defiance.bilingual.jsonl` | 中英对齐、原注、顺序及样式信息 |
+| `build/master/manifest.json` | 该准确母版的身份与范围 |
+
+这三份文件是可重建的本地输出，不新增完整副本到 Git。正式内容身份仍以 [冻结清单](data/editorial/local-master-checksums.json)为准。使用接受版本的阅读器查看单章或主动查阅附注：
+
+```text
+python -B scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl --unit SU-000216 --output chapter-216.html
+python -B scripts/read_master_chapter.py build/master/immortal-defiance.bilingual.jsonl --lookup-original SU-001122-T0024
+```
+
+完整 JSONL、三份母版及绑定的阅读器共同承载已接受成果；单独 TXT、孤章 HTML 或摘录不自动成为等价、可独立发布的版本。恢复不会修补被删改的领域原件，也不替代正常 Git/LFS 获取。
 
 ## 文本与证据
 
