@@ -46,7 +46,7 @@ python -B scripts/restore_master.py --repository .
 | `translation/en/master/immortal-defiance.bilingual.jsonl` | 中英对齐、原注、顺序及样式信息 |
 | `translation/en/master/manifest.json` | 该准确母版的原始身份与范围 |
 
-三份成品按准确原字节归入 Git，不再保留 `build/master/` 副本。正式内容身份仍以 [冻结清单](data/editorial/local-master-checksums.json)为准；清单及原 manifest 中的旧路径保留为接受时的历史事实，不是当前寻址表。恢复／检查只读写上述固定成品位置，不创建或读取 `build/`。使用接受版本的阅读器查看单章或主动查阅附注：
+三份成品按准确原字节归入 Git，`build/master/` 旧副本不再作为成品输入；[既有收尾记录](data/governance/incidents/build-storage-closeout-20261027.json)区分依赖退役与物理删除实绩。正式内容身份仍以 [冻结清单](data/editorial/local-master-checksums.json)为准；清单及原 manifest 中的旧路径保留为接受时的历史事实，不是当前寻址表。恢复／检查只读写上述固定成品位置，不创建或读取 `build/`。使用接受版本的阅读器查看单章或主动查阅附注：
 
 ```text
 python -B scripts/read_master_chapter.py translation/en/master/immortal-defiance.bilingual.jsonl --unit SU-000216 --output chapter-216.html
