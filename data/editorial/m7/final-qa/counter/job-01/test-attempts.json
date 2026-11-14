@@ -1,0 +1,20 @@
+{
+  "task_id": "/root/review_final_qa_astra",
+  "scope": "C-owned check harness attempts; not findings against frozen formal artifacts",
+  "attempts": [
+    {
+      "result": "stopped before current preparation",
+      "exception": "KeyError: 'outputs'",
+      "cause": "C initially read every A lock using outputs; the existing V06-V08 and V11 locks use files.",
+      "disposition": "C reader supports the observed outputs or files collections. No upstream schema or bytes changed. This failed attempt is not recorded as a QA pass."
+    },
+    {
+      "result": "current validators, canonical comparison and seven-A equality passed; later isolated-row reader check stopped",
+      "exception": "PresentationError: missing or mismatched earlier in-chapter note reference",
+      "cause": "C called _notes for an isolated row with an empty local_refs context; the row also released a prior local note. Complete chapter rendering had the needed earlier context.",
+      "disposition": "For this isolated origin-only assertion, use local_refs=None. Full-chapter rendering retains actual reciprocal context and is independently checked. Formal reader unchanged; the interrupted full run is not recorded as complete."
+    }
+  ],
+  "formal_outputs_written": false,
+  "receipts_written": false
+}
